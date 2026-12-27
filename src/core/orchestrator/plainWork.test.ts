@@ -10,6 +10,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { mergeEffectOf } from "@shared/cards";
 import type { ChangePresentation, StagedChangePresentation } from "@shared/changePresentation";
+import { splitSettleFacts } from "@shared/settleFacts";
 import { describe, expect, it, vi } from "vitest";
 import {
   bundledRunbooks,
@@ -172,14 +173,17 @@ describe("a plain job", () => {
     writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
     await endTurn(t.crewmate, t.taskId, "The jump is higher.");
     await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
-    const body = t.merges()[0]?.body;
+    // The strip of facts under the words fills in by itself, such as with the count of changed lines.
+    const words = () => splitSettleFacts(t.merges()[0]?.body ?? "")?.body;
+    const before = words();
+    expect(before).toContain("The jump is higher.");
     await t.h.supervisor.steer.steerCrewmate(t.taskId, "The notebook changed.", "firstmate");
     await tick();
     await endTurn(t.crewmate, t.taskId, "Nothing to change.");
     // The report is sorted once the offer is decided.
     await vi.waitFor(() => expect(t.h.sorts).toHaveLength(2));
     expect(t.stories).toHaveLength(1);
-    expect(t.merges()[0]?.body).toBe(body);
+    expect(words()).toBe(before);
   });
 
   it("holds no story tool while no page is approved", async () => {

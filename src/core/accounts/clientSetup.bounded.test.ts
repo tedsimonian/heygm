@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { clientSetupWords } from "@shared/clientSetup";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { expect, it } from "vitest";
 import { DeviceSignIns } from "../devices/deviceSignIns";
@@ -129,6 +130,7 @@ it("records one operation and refreshes the target group without forwarding a co
     const tasks = new TaskService({ db, strict: true });
     const setup = clientSetup({
       tasks,
+      setupNotice: () => {},
       computerPort: {
         at: (device) => ({
           supports: (change) => change === "prompts-reach-you" && device === "studio",
@@ -152,5 +154,68 @@ it("records one operation and refreshes the target group without forwarding a co
   } finally {
     signIns.dispose();
     db.close();
+  }
+});
+
+// docs/subscriptions-tab.md: an install says where it stands, how it ended, and why it failed.
+it("tells each step of an install and what stopped one that failed", async () => {
+  const killed = Object.assign(new Error("timed out"), { killed: true });
+  const cases = [
+    { fails: undefined, ready: true, end: { step: "ready" } },
+    { fails: undefined, ready: false, end: { step: "failed", why: "install" } },
+    {
+      fails: { at: "curl", error: new Error("offline") },
+      end: { step: "failed", why: "download" },
+    },
+    { fails: { at: "curl", error: killed }, end: { step: "failed", why: "time" } },
+    { fails: { at: "bash", error: new Error("exit 1") }, end: { step: "failed", why: "install" } },
+    { fails: { at: "bash", error: killed }, end: { step: "failed", why: "time" } },
+  ];
+  for (const { fails, ready, end } of cases) {
+    const db = openInMemoryDatabase();
+    try {
+      const notices: string[] = [];
+      const seen: unknown[] = [];
+      let checks = 0;
+      const setup = clientSetup({
+        tasks: new TaskService({ db, strict: true }),
+        setupNotice: (words) => notices.push(words),
+        computerPort: {
+          at: () => ({
+            supports: () => true,
+            signIns: {
+              clients: {
+                missing: async () => [],
+                install: (client, report) =>
+                  installClient(
+                    client,
+                    (which, hear) =>
+                      runClientInstaller(
+                        which,
+                        async (program) => {
+                          seen.push(setup.states({})[0]?.step);
+                          if (fails?.at === program) throw fails.error;
+                        },
+                        "linux",
+                        hear,
+                      ),
+                    async () => ({ state: ready && checks++ > 0 ? "ready" : "missing" }),
+                    report,
+                  ),
+              },
+            },
+          }),
+        },
+      });
+      expect(setup.states({})).toEqual([]);
+      expect(await setup.install("claude")).toBe(end.step === "ready");
+      expect(seen).toEqual(fails?.at === "curl" ? ["downloading"] : ["downloading", "installing"]);
+      const [state] = setup.states({});
+      expect(state).toMatchObject({ client: "claude", ...end });
+      expect(setup.states({ deviceId: "studio" })).toEqual([]);
+      expect(notices).toEqual(state ? [clientSetupWords(state)] : []);
+    } finally {
+      db.close();
+    }
   }
 });

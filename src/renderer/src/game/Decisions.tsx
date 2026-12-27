@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Button } from "../design";
 import type { HeadingRef } from "./GamePath";
 import { decide, useGamePath } from "./gamePathStore";
+import { fits, TextBox, useTalking } from "./TextBox";
 
 /**
  * Everything decided about the open game (docs/game-notebook.md, "The
@@ -123,13 +124,16 @@ function DecisionForm({
   const [says, setSays] = useState(fact.says);
   const [why, setWhy] = useState(fact.why ?? "");
   const id = useId();
+  const talking = useTalking();
+  const max = GAME_NOTEBOOK_LIMITS.says;
+  const ready = says.trim() !== "" && fits(says, max) && fits(why, max) && !talking;
   return (
     <form
       className="fm-game-decision-form"
       onSubmit={(event) => {
         event.preventDefault();
         const reason = why.trim();
-        if (says.trim()) void onSave({ says: says.trim(), ...(reason ? { why: reason } : {}) });
+        if (ready) void onSave({ says: says.trim(), ...(reason ? { why: reason } : {}) });
       }}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
@@ -143,27 +147,26 @@ function DecisionForm({
         </p>
       )}
       <label htmlFor={`${id}-says`}>{m.gameDecisionSays()}</label>
-      <textarea
+      <TextBox
         id={`${id}-says`}
-        className="fm-game-text"
+        marker="decision-says"
         rows={2}
-        maxLength={GAME_NOTEBOOK_LIMITS.says}
+        max={GAME_NOTEBOOK_LIMITS.says}
         value={says}
-        // biome-ignore lint/a11y/noAutofocus: the field opens on the person's own press.
         autoFocus
-        onChange={(event) => setSays(event.target.value)}
+        onChange={setSays}
       />
       <label htmlFor={`${id}-why`}>{m.gameDecisionReason()}</label>
-      <textarea
+      <TextBox
         id={`${id}-why`}
-        className="fm-game-text"
+        marker="decision-why"
         rows={2}
-        maxLength={GAME_NOTEBOOK_LIMITS.says}
+        max={GAME_NOTEBOOK_LIMITS.says}
         value={why}
-        onChange={(event) => setWhy(event.target.value)}
+        onChange={setWhy}
       />
       <div className="fm-game-row">
-        <Button type="submit" size="sm" disabled={!says.trim()} pending={busy}>
+        <Button type="submit" size="sm" disabled={!ready} pending={busy}>
           {m.gameDecisionSave()}
         </Button>
         <Button type="button" variant="secondary" size="sm" onClick={onCancel}>

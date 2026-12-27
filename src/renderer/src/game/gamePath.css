@@ -338,6 +338,51 @@
   font-size: var(--text-md);
   resize: vertical;
 }
+.fm-game-box {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.fm-game-form .fm-game-box {
+  flex: 1 1 240px;
+}
+.fm-game-box > [role="status"]:empty {
+  position: absolute;
+}
+.fm-game-box-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.fm-game-box .fm-game-text {
+  flex: 1;
+  min-width: 0;
+  max-height: 40vh;
+  /* The box grows with its words, then scrolls. */
+  field-sizing: content;
+}
+.fm-game-box .fm-game-text[rows="1"] {
+  resize: none;
+}
+.fm-game-box .fm-game-text:is([rows="3"], [rows="4"]) {
+  /* A big box says that a long text is welcome. */
+  min-height: 128px;
+}
+.fm-game-box .fm-game-text:read-only {
+  opacity: 0.6;
+}
+.fm-game-box[data-drop="over"] .fm-game-text {
+  border-color: var(--accent);
+}
+.fm-game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.fm-game-field {
+  display: grid;
+  gap: var(--space-2);
+}
 .fm-game-text::placeholder {
   color: var(--fg-3);
 }
@@ -355,10 +400,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-}
-.fm-game-form .fm-game-text {
-  flex: 1 1 240px;
-  width: auto;
 }
 
 /* Checks, files and rows */

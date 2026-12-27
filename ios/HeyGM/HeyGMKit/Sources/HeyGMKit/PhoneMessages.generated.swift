@@ -55,6 +55,7 @@ public enum PhoneMessages {
     public static func `accountsArrivalReconnecting`(`computer`: String) -> String { PhoneWords.format("accountsArrivalReconnecting", [`computer`]) }
     public static func `accountsClaudeAlreadyConnected`() -> String { PhoneWords.format("accountsClaudeAlreadyConnected", []) }
     public static func `accountsClaudeChecking`() -> String { PhoneWords.format("accountsClaudeChecking", []) }
+    public static func `accountsClaudeInWsl`() -> String { PhoneWords.format("accountsClaudeInWsl", []) }
     public static func `accountsClaudeInstallFirst`() -> String { PhoneWords.format("accountsClaudeInstallFirst", []) }
     public static func `accountsClaudeLoginCrashed`(`error`: String) -> String { PhoneWords.format("accountsClaudeLoginCrashed", [`error`]) }
     public static func `accountsClaudeLoginCrashedThere`(`error`: String) -> String { PhoneWords.format("accountsClaudeLoginCrashedThere", [`error`]) }
@@ -418,6 +419,14 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
+    public static func `accountsSetupDownloading`(`client`: String) -> String { PhoneWords.format("accountsSetupDownloading", [`client`]) }
+    public static func `accountsSetupFailed`(`client`: String) -> String { PhoneWords.format("accountsSetupFailed", [`client`]) }
+    public static func `accountsSetupFailedDownload`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedDownload", [`client`]) }
+    public static func `accountsSetupFailedTime`(`client`: String) -> String { PhoneWords.format("accountsSetupFailedTime", [`client`]) }
+    public static func `accountsSetupInstalling`(`client`: String) -> String { PhoneWords.format("accountsSetupInstalling", [`client`]) }
+    public static func `accountsSetupReady`(`client`: String) -> String { PhoneWords.format("accountsSetupReady", [`client`]) }
+    public static func `accountsSetupReadyClaude`(`client`: String) -> String { PhoneWords.format("accountsSetupReadyClaude", [`client`]) }
+    public static func `accountsSetupWorking`(`client`: String) -> String { PhoneWords.format("accountsSetupWorking", [`client`]) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
     public static func `accountsStopCommand`() -> String { PhoneWords.format("accountsStopCommand", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
@@ -2668,6 +2677,8 @@ public enum PhoneMessages {
     public static func `gameArtistTitle`() -> String { PhoneWords.format("gameArtistTitle", []) }
     public static func `gameArtistWhy`() -> String { PhoneWords.format("gameArtistWhy", []) }
     public static func `gameAskHelp`() -> String { PhoneWords.format("gameAskHelp", []) }
+    public static func `gameAttach`() -> String { PhoneWords.format("gameAttach", []) }
+    public static func `gameAttachWhy`() -> String { PhoneWords.format("gameAttachWhy", []) }
     public static func `gameBack`() -> String { PhoneWords.format("gameBack", []) }
     public static func `gameBuildPart`() -> String { PhoneWords.format("gameBuildPart", []) }
     public static func `gameBuildTitle`() -> String { PhoneWords.format("gameBuildTitle", []) }
@@ -2806,7 +2817,6 @@ public enum PhoneMessages {
     public static func `gameIdea8`() -> String { PhoneWords.format("gameIdea8", []) }
     public static func `gameIdea9`() -> String { PhoneWords.format("gameIdea9", []) }
     public static func `gameIdeasMore`() -> String { PhoneWords.format("gameIdeasMore", []) }
-    public static func `gameIdeasShow`() -> String { PhoneWords.format("gameIdeasShow", []) }
     public static func `gameKeepGoing`() -> String { PhoneWords.format("gameKeepGoing", []) }
     public static func `gameLanguageNone`() -> String { PhoneWords.format("gameLanguageNone", []) }
     public static func `gameLanguageTitle`() -> String { PhoneWords.format("gameLanguageTitle", []) }
@@ -2889,7 +2899,6 @@ public enum PhoneMessages {
     public static func `gamePickMany`() -> String { PhoneWords.format("gamePickMany", []) }
     public static func `gamePictureFailed`() -> String { PhoneWords.format("gamePictureFailed", []) }
     public static func `gamePictureGone`() -> String { PhoneWords.format("gamePictureGone", []) }
-    public static func `gamePictureKindRefused`() -> String { PhoneWords.format("gamePictureKindRefused", []) }
     public static func `gamePictureMine`() -> String { PhoneWords.format("gamePictureMine", []) }
     public static func `gamePictureOther`() -> String { PhoneWords.format("gamePictureOther", []) }
     public static func `gamePictureTooLarge`() -> String { PhoneWords.format("gamePictureTooLarge", []) }
@@ -2986,6 +2995,7 @@ public enum PhoneMessages {
     public static func `gameSmallHint`() -> String { PhoneWords.format("gameSmallHint", []) }
     public static func `gameSmallLabel`() -> String { PhoneWords.format("gameSmallLabel", []) }
     public static func `gameSmallMake`() -> String { PhoneWords.format("gameSmallMake", []) }
+    public static func `gameSpeak`() -> String { PhoneWords.format("gameSpeak", []) }
     public static func `gameSpeaksFirst`(`language`: String) -> String { PhoneWords.format("gameSpeaksFirst", [`language`]) }
     public static func `gameSpeaksMore`() -> String { PhoneWords.format("gameSpeaksMore", []) }
     public static func `gameSpeaksPick`() -> String { PhoneWords.format("gameSpeaksPick", []) }
@@ -3020,10 +3030,10 @@ public enum PhoneMessages {
     public static func `gameStyleToon`() -> String { PhoneWords.format("gameStyleToon", []) }
     public static func `gameStyleWhy`() -> String { PhoneWords.format("gameStyleWhy", []) }
     public static func `gameTitle`() -> String { PhoneWords.format("gameTitle", []) }
+    public static func `gameTooLong`() -> String { PhoneWords.format("gameTooLong", []) }
     public static func `gameWayExisting`() -> String { PhoneWords.format("gameWayExisting", []) }
     public static func `gameWayHelp`() -> String { PhoneWords.format("gameWayHelp", []) }
     public static func `gameWayIdea`() -> String { PhoneWords.format("gameWayIdea", []) }
-    public static func `gameWayPicture`() -> String { PhoneWords.format("gameWayPicture", []) }
     public static func `gameWhole`(`step`: String) -> String { PhoneWords.format("gameWhole", [`step`]) }
     public static func `gameWorkAgent`() -> String { PhoneWords.format("gameWorkAgent", []) }
     public static func `gameWorkCode`() -> String { PhoneWords.format("gameWorkCode", []) }
@@ -10996,6 +11006,7 @@ extension PhoneWords {
         "accountsArrivalReconnecting": ["computer"],
         "accountsClaudeAlreadyConnected": [],
         "accountsClaudeChecking": [],
+        "accountsClaudeInWsl": [],
         "accountsClaudeInstallFirst": [],
         "accountsClaudeLoginCrashed": ["error"],
         "accountsClaudeLoginCrashedThere": ["error"],
@@ -11359,6 +11370,14 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
+        "accountsSetupDownloading": ["client"],
+        "accountsSetupFailed": ["client"],
+        "accountsSetupFailedDownload": ["client"],
+        "accountsSetupFailedTime": ["client"],
+        "accountsSetupInstalling": ["client"],
+        "accountsSetupReady": ["client"],
+        "accountsSetupReadyClaude": ["client"],
+        "accountsSetupWorking": ["client"],
         "accountsSignInNoAnswer": ["name"],
         "accountsStopCommand": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
@@ -13609,6 +13628,8 @@ extension PhoneWords {
         "gameArtistTitle": [],
         "gameArtistWhy": [],
         "gameAskHelp": [],
+        "gameAttach": [],
+        "gameAttachWhy": [],
         "gameBack": [],
         "gameBuildPart": [],
         "gameBuildTitle": [],
@@ -13747,7 +13768,6 @@ extension PhoneWords {
         "gameIdea8": [],
         "gameIdea9": [],
         "gameIdeasMore": [],
-        "gameIdeasShow": [],
         "gameKeepGoing": [],
         "gameLanguageNone": [],
         "gameLanguageTitle": [],
@@ -13830,7 +13850,6 @@ extension PhoneWords {
         "gamePickMany": [],
         "gamePictureFailed": [],
         "gamePictureGone": [],
-        "gamePictureKindRefused": [],
         "gamePictureMine": [],
         "gamePictureOther": [],
         "gamePictureTooLarge": [],
@@ -13927,6 +13946,7 @@ extension PhoneWords {
         "gameSmallHint": [],
         "gameSmallLabel": [],
         "gameSmallMake": [],
+        "gameSpeak": [],
         "gameSpeaksFirst": ["language"],
         "gameSpeaksMore": [],
         "gameSpeaksPick": [],
@@ -13961,10 +13981,10 @@ extension PhoneWords {
         "gameStyleToon": [],
         "gameStyleWhy": [],
         "gameTitle": [],
+        "gameTooLong": [],
         "gameWayExisting": [],
         "gameWayHelp": [],
         "gameWayIdea": [],
-        "gameWayPicture": [],
         "gameWhole": ["step"],
         "gameWorkAgent": [],
         "gameWorkCode": [],

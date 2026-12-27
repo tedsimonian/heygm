@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { GAME_WAYS } from "../game/answers";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
-import { gameListingSchema, gameNameSchema, gameViewSchema, pathChangeSchema } from "../game/path";
+import { gameListingSchema, gameStartSchema, gameViewSchema, pathChangeSchema } from "../game/path";
 import type { ChannelDeclaration } from "./common";
 
 const repoId = z.string().min(1).max(64);
@@ -27,7 +26,7 @@ export const gameChannels = {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([repoId, z.strictObject({ name: gameNameSchema, way: z.enum(GAME_WAYS) })]),
+    request: z.tuple([repoId, gameStartSchema]),
     response: gameViewSchema,
   },
   "inf:game:change": {

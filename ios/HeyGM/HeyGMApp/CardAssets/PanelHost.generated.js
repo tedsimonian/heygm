@@ -8580,6 +8580,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking Claude Code...`;
   }
+  function accountsClaudeInWsl() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل Claude Code لديك داخل WSL؟ يعمل HeyGM على Windows، لذلك يحتاج إلى نسخة هنا أيضًا. تبقى نسختك في WSL كما هي.`;
+      case "cs":
+        return `Máte Claude Code ve WSL? HeyGM běží ve Windows, takže potřebuje kopii i tady. Vaše kopie ve WSL zůstane beze změny.`;
+      case "de":
+        return `Ist dein Claude Code in WSL? HeyGM läuft unter Windows und braucht deshalb auch hier eine Kopie. Deine Kopie in WSL bleibt, wie sie ist.`;
+      case "es":
+        return `¿Tienes Claude Code dentro de WSL? HeyGM funciona en Windows, así que también necesita una copia aquí. Tu copia de WSL se queda como está.`;
+      case "fr":
+        return `Votre Claude Code est dans WSL ? HeyGM fonctionne sous Windows et a donc aussi besoin d’une copie ici. Votre copie dans WSL reste telle quelle.`;
+      case "ja":
+        return `Claude Code は WSL の中にありますか？HeyGM は Windows で動くため、こちらにも必要です。WSL 側はそのまま残ります。`;
+      case "ko":
+        return `Claude Code가 WSL 안에 있나요? HeyGM은 Windows에서 실행되므로 여기에도 필요합니다. WSL에 있는 것은 그대로 유지됩니다.`;
+      case "pl":
+        return `Masz Claude Code w WSL? HeyGM działa w systemie Windows, więc potrzebuje kopii także tutaj. Twoja kopia w WSL pozostanie bez zmian.`;
+      case "pt-BR":
+        return `Seu Claude Code está dentro do WSL? O HeyGM roda no Windows, então também precisa de uma cópia aqui. Sua cópia no WSL continua como está.`;
+      case "ru":
+        return `Ваш Claude Code установлен в WSL? HeyGM работает в Windows, поэтому копия нужна и здесь. Копия в WSL останется без изменений.`;
+      case "vi":
+        return `Claude Code của bạn nằm trong WSL? HeyGM chạy trên Windows nên cũng cần một bản ở đây. Bản trong WSL vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `你的 Claude Code 装在 WSL 里吗？HeyGM 在 Windows 上运行，所以这里也需要安装一份。WSL 里的那份保持不变。`;
+      case "zh-Hant":
+        return `你的 Claude Code 裝在 WSL 裡嗎？HeyGM 在 Windows 上執行，所以這裡也需要安裝一份。WSL 裡的那份維持不變。`;
+      case "en-XA":
+        return `[Îš ýöûŕ Çļáûðé Çöðé îñšîðé ŴŠĻ? ĤéýĜṀ ŕûñš öñ Ŵîñðöŵš, šö îţ ñééðš á çöþý ĥéŕé ţöö. Ýöûŕ ŴŠĻ çöþý šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.‬`;
+    }
+    return `Is your Claude Code inside WSL? HeyGM runs on Windows, so it needs a copy here too. Your WSL copy stays as it is.`;
+  }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -22198,6 +22233,294 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Used a saved reset on ‬${account}‮. HeyGM is checking its allowance again.‬`;
     }
     return `Used a saved reset on ${account}. HeyGM is checking its allowance again.`;
+  }
+  function accountsSetupDownloading(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 1 من 2: جارٍ تنزيل مثبّت ${client}.`;
+      case "cs":
+        return `Krok 1 ze 2: stahuje se instalátor ${client}.`;
+      case "de":
+        return `Schritt 1 von 2: Installationsprogramm für ${client} wird heruntergeladen.`;
+      case "es":
+        return `Paso 1 de 2: descargando el instalador de ${client}.`;
+      case "fr":
+        return `Étape 1 sur 2 : téléchargement du programme d’installation de ${client}.`;
+      case "ja":
+        return `ステップ 1/2：${client} のインストーラーをダウンロードしています。`;
+      case "ko":
+        return `1/2단계: ${client} 설치 프로그램을 다운로드하는 중입니다.`;
+      case "pl":
+        return `Krok 1 z 2: pobieranie instalatora ${client}.`;
+      case "pt-BR":
+        return `Etapa 1 de 2: baixando o instalador do ${client}.`;
+      case "ru":
+        return `Шаг 1 из 2: скачивается установщик ${client}.`;
+      case "vi":
+        return `Bước 1/2: đang tải trình cài đặt ${client}.`;
+      case "zh-Hans":
+        return `第 1 步（共 2 步）：正在下载 ${client} 安装程序。`;
+      case "zh-Hant":
+        return `第 1 步（共 2 步）：正在下載 ${client} 安裝程式。`;
+      case "en-XA":
+        return `[Šţéþ 1 öƒ 2: ðöŵñļöáðîñĝ ţĥé ${client} îñšţáļļéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 1 of 2: downloading the ‬${client}‮ installer.‬`;
+    }
+    return `Step 1 of 2: downloading the ${client} installer.`;
+  }
+  function accountsSetupFailed(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُثبَّت ${client}. حاول مرة أخرى.`;
+      case "cs":
+        return `Instalace ${client} se nezdařila. Zkuste to znovu.`;
+      case "de":
+        return `${client} wurde nicht installiert. Versuche es noch einmal.`;
+      case "es":
+        return `${client} no se instaló. Inténtalo de nuevo.`;
+      case "fr":
+        return `${client} n’a pas été installé. Réessayez.`;
+      case "ja":
+        return `${client} をインストールできませんでした。もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치에 실패했습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zainstalować ${client}. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `${client} não foi instalado. Tente de novo.`;
+      case "ru":
+        return `${client} не установлен. Попробуйте ещё раз.`;
+      case "vi":
+        return `Chưa cài được ${client}. Hãy thử lại.`;
+      case "zh-Hans":
+        return `${client} 未能安装。请重试。`;
+      case "zh-Hant":
+        return `${client} 未能安裝。請再試一次。`;
+      case "en-XA":
+        return `[${client} ðîð ñöţ îñšţáļļ. Ţŕý áĝáîñ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ did not install. Try again.‬`;
+    }
+    return `${client} did not install. Try again.`;
+  }
+  function accountsSetupFailedDownload(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تنزيل مثبّت ${client}. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Instalátor ${client} se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.`;
+      case "de":
+        return `Das Installationsprogramm für ${client} wurde nicht heruntergeladen. Prüfe deine Internetverbindung und versuche es noch einmal.`;
+      case "es":
+        return `No se pudo descargar el instalador de ${client}. Comprueba tu conexión a internet e inténtalo de nuevo.`;
+      case "fr":
+        return `Le programme d’installation de ${client} n’a pas pu être téléchargé. Vérifiez votre connexion internet, puis réessayez.`;
+      case "ja":
+        return `${client} のインストーラーをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치 프로그램을 다운로드하지 못했습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się pobrać instalatora ${client}. Sprawdź połączenie z internetem i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O instalador do ${client} não foi baixado. Verifique sua conexão com a internet e tente de novo.`;
+      case "ru":
+        return `Не удалось скачать установщик ${client}. Проверьте подключение к интернету и попробуйте ещё раз.`;
+      case "vi":
+        return `Không tải được trình cài đặt ${client}. Hãy kiểm tra kết nối internet rồi thử lại.`;
+      case "zh-Hans":
+        return `${client} 安装程序未能下载。请检查网络连接，然后重试。`;
+      case "zh-Hant":
+        return `${client} 安裝程式未能下載。請檢查網路連線，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ${client} îñšţáļļéŕ ðîð ñöţ ðöŵñļöáð. Çĥéçķ ýöûŕ îñţéŕñéţ çöññéçţîöñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${client}‮ installer did not download. Check your internet connection, then try again.‬`;
+    }
+    return `The ${client} installer did not download. Check your internet connection, then try again.`;
+  }
+  function accountsSetupFailedTime(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استغرق تثبيت ${client} وقتًا طويلًا، فأوقفه HeyGM. حاول مرة أخرى.`;
+      case "cs":
+        return `Instalace ${client} trvala příliš dlouho, proto ji HeyGM zastavil. Zkuste to znovu.`;
+      case "de":
+        return `Die Installation von ${client} hat zu lange gedauert, deshalb hat HeyGM sie beendet. Versuche es noch einmal.`;
+      case "es":
+        return `La instalación de ${client} tardó demasiado y HeyGM la detuvo. Inténtalo de nuevo.`;
+      case "fr":
+        return `L’installation de ${client} a pris trop de temps, HeyGM l’a donc arrêtée. Réessayez.`;
+      case "ja":
+        return `${client} のインストールに時間がかかりすぎたため、HeyGM が停止しました。もう一度お試しください。`;
+      case "ko":
+        return `${client} 설치가 너무 오래 걸려 HeyGM이 중지했습니다. 다시 시도하세요.`;
+      case "pl":
+        return `Instalowanie ${client} trwało zbyt długo, więc HeyGM je zatrzymał. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `A instalação do ${client} demorou demais, então o HeyGM a interrompeu. Tente de novo.`;
+      case "ru":
+        return `Установка ${client} заняла слишком много времени, и HeyGM остановил её. Попробуйте ещё раз.`;
+      case "vi":
+        return `Cài ${client} mất quá nhiều thời gian nên HeyGM đã dừng lại. Hãy thử lại.`;
+      case "zh-Hans":
+        return `安装 ${client} 用时过长，HeyGM 已停止安装。请重试。`;
+      case "zh-Hant":
+        return `安裝 ${client} 花費太久，HeyGM 已停止安裝。請再試一次。`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ ${client} ţööķ ţöö ļöñĝ, šö ĤéýĜṀ šţöþþéð îţ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Installing ‬${client}‮ took too long, so HeyGM stopped it. Try again.‬`;
+    }
+    return `Installing ${client} took too long, so HeyGM stopped it. Try again.`;
+  }
+  function accountsSetupInstalling(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة 2 من 2: جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق، ولن تُفتح نافذة أخرى.`;
+      case "cs":
+        return `Krok 2 ze 2: instaluje se ${client}. Může to trvat několik minut a žádné další okno se neotevře.`;
+      case "de":
+        return `Schritt 2 von 2: ${client} wird installiert. Das kann ein paar Minuten dauern, und es öffnet sich kein weiteres Fenster.`;
+      case "es":
+        return `Paso 2 de 2: instalando ${client}. Puede tardar unos minutos y no se abre ninguna otra ventana.`;
+      case "fr":
+        return `Étape 2 sur 2 : installation de ${client}. Cela peut prendre quelques minutes, et aucune autre fenêtre ne s’ouvre.`;
+      case "ja":
+        return `ステップ 2/2：${client} をインストールしています。数分かかることがあり、別のウィンドウは開きません。`;
+      case "ko":
+        return `2/2단계: ${client} 설치 중입니다. 몇 분 걸릴 수 있으며 다른 창은 열리지 않습니다.`;
+      case "pl":
+        return `Krok 2 z 2: instalowanie ${client}. Może to potrwać kilka minut i nie otworzy się żadne inne okno.`;
+      case "pt-BR":
+        return `Etapa 2 de 2: instalando ${client}. Isso pode levar alguns minutos, e nenhuma outra janela se abre.`;
+      case "ru":
+        return `Шаг 2 из 2: устанавливается ${client}. Это может занять несколько минут, другое окно не откроется.`;
+      case "vi":
+        return `Bước 2/2: đang cài ${client}. Việc này có thể mất vài phút và không có cửa sổ nào khác mở ra.`;
+      case "zh-Hans":
+        return `第 2 步（共 2 步）：正在安装 ${client}。这可能需要几分钟，不会打开其他窗口。`;
+      case "zh-Hant":
+        return `第 2 步（共 2 步）：正在安裝 ${client}。這可能需要幾分鐘，不會開啟其他視窗。`;
+      case "en-XA":
+        return `[Šţéþ 2 öƒ 2: îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš, áñð ñö öţĥéŕ ŵîñðöŵ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Step 2 of 2: installing ‬${client}‮. This can take a few minutes, and no other window opens.‬`;
+    }
+    return `Step 2 of 2: installing ${client}. This can take a few minutes, and no other window opens.`;
+  }
+  function accountsSetupReady(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تثبيت ${client}.`;
+      case "cs":
+        return `Nainstalováno: ${client}.`;
+      case "de":
+        return `${client} ist installiert.`;
+      case "es":
+        return `${client} está instalado.`;
+      case "fr":
+        return `${client} est installé.`;
+      case "ja":
+        return `${client} をインストールしました。`;
+      case "ko":
+        return `${client} 설치가 완료되었습니다.`;
+      case "pl":
+        return `Zainstalowano ${client}.`;
+      case "pt-BR":
+        return `${client} está instalado.`;
+      case "ru":
+        return `${client} установлен.`;
+      case "vi":
+        return `Đã cài ${client}.`;
+      case "zh-Hans":
+        return `${client} 已安装。`;
+      case "zh-Hant":
+        return `${client} 已安裝。`;
+      case "en-XA":
+        return `[${client} îš îñšţáļļéð. ~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ is installed.‬`;
+    }
+    return `${client} is installed.`;
+  }
+  function accountsSetupReadyClaude(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تثبيت ${client}. اضغط على Claude لتسجيل الدخول.`;
+      case "cs":
+        return `Nainstalováno: ${client}. Přihlaste se stisknutím Claude.`;
+      case "de":
+        return `${client} ist installiert. Klicke auf Claude, um dich anzumelden.`;
+      case "es":
+        return `${client} está instalado. Pulsa Claude para iniciar sesión.`;
+      case "fr":
+        return `${client} est installé. Appuyez sur Claude pour vous connecter.`;
+      case "ja":
+        return `${client} をインストールしました。Claude を押してサインインしてください。`;
+      case "ko":
+        return `${client} 설치가 완료되었습니다. Claude를 눌러 로그인하세요.`;
+      case "pl":
+        return `Zainstalowano ${client}. Naciśnij Claude, aby się zalogować.`;
+      case "pt-BR":
+        return `${client} está instalado. Clique em Claude para entrar.`;
+      case "ru":
+        return `${client} установлен. Нажмите Claude, чтобы войти.`;
+      case "vi":
+        return `Đã cài ${client}. Nhấn Claude để đăng nhập.`;
+      case "zh-Hans":
+        return `${client} 已安装。按 Claude 登录。`;
+      case "zh-Hant":
+        return `${client} 已安裝。按 Claude 登入。`;
+      case "en-XA":
+        return `[${client} îš îñšţáļļéð. Þŕéšš Çļáûðé ţö šîĝñ îñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${client}‮ is installed. Press Claude to sign in.‬`;
+    }
+    return `${client} is installed. Press Claude to sign in.`;
+  }
+  function accountsSetupWorking(input2) {
+    const client = input2.client;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تثبيت ${client}. قد يستغرق ذلك بضع دقائق.`;
+      case "cs":
+        return `Instaluje se ${client}. Může to trvat několik minut.`;
+      case "de":
+        return `${client} wird installiert. Das kann ein paar Minuten dauern.`;
+      case "es":
+        return `Instalando ${client}. Puede tardar unos minutos.`;
+      case "fr":
+        return `Installation de ${client}. Cela peut prendre quelques minutes.`;
+      case "ja":
+        return `${client} をインストールしています。数分かかることがあります。`;
+      case "ko":
+        return `${client} 설치 중입니다. 몇 분 걸릴 수 있습니다.`;
+      case "pl":
+        return `Instalowanie ${client}. Może to potrwać kilka minut.`;
+      case "pt-BR":
+        return `Instalando ${client}. Isso pode levar alguns minutos.`;
+      case "ru":
+        return `Устанавливается ${client}. Это может занять несколько минут.`;
+      case "vi":
+        return `Đang cài ${client}. Việc này có thể mất vài phút.`;
+      case "zh-Hans":
+        return `正在安装 ${client}。这可能需要几分钟。`;
+      case "zh-Hant":
+        return `正在安裝 ${client}。這可能需要幾分鐘。`;
+      case "en-XA":
+        return `[Îñšţáļļîñĝ ${client}. Ţĥîš çáñ ţáķé á ƒéŵ ɱîñûţéš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Installing ‬${client}‮. This can take a few minutes.‬`;
+    }
+    return `Installing ${client}. This can take a few minutes.`;
   }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
@@ -102975,6 +103298,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Help me choose`;
   }
+  function gameAttach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف صورًا أو ملفات`;
+      case "cs":
+        return `Přidat obrázky nebo soubory`;
+      case "de":
+        return `Bilder oder Dateien hinzufügen`;
+      case "es":
+        return `Añadir imágenes o archivos`;
+      case "fr":
+        return `Ajouter des images ou des fichiers`;
+      case "ja":
+        return `画像やファイルを追加`;
+      case "ko":
+        return `그림이나 파일 추가`;
+      case "pl":
+        return `Dodaj obrazy lub pliki`;
+      case "pt-BR":
+        return `Adicionar imagens ou arquivos`;
+      case "ru":
+        return `Добавить картинки или файлы`;
+      case "vi":
+        return `Thêm ảnh hoặc tệp`;
+      case "zh-Hans":
+        return `添加图片或文件`;
+      case "zh-Hant":
+        return `加入圖片或檔案`;
+      case "en-XA":
+        return `[Åðð þîçţûŕéš öŕ ƒîļéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add pictures or files‬`;
+    }
+    return `Add pictures or files`;
+  }
+  function gameAttachWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنظر إلى هذه الملفات فقط. لا أنسخها أبدًا إلى لعبتك.`;
+      case "cs":
+        return `Na tyto soubory se jen dívám. Nikdy je do vaší hry nekopíruji.`;
+      case "de":
+        return `Ich schaue mir diese Dateien nur an. Ich kopiere sie nie in dein Spiel.`;
+      case "es":
+        return `Solo miro estos archivos. Nunca los copio en tu juego.`;
+      case "fr":
+        return `Je regarde seulement ces fichiers. Je ne les copie jamais dans votre jeu.`;
+      case "ja":
+        return `これらのファイルは見るだけです。ゲームにコピーすることはありません。`;
+      case "ko":
+        return `이 파일들은 보기만 해요. 게임에 복사하지 않아요.`;
+      case "pl":
+        return `Tylko oglądam te pliki. Nigdy nie kopiuję ich do twojej gry.`;
+      case "pt-BR":
+        return `Eu só olho estes arquivos. Nunca copio nada deles para o seu jogo.`;
+      case "ru":
+        return `Я только смотрю на эти файлы. Я никогда не копирую их в вашу игру.`;
+      case "vi":
+        return `Tôi chỉ xem các tệp này. Tôi không bao giờ chép chúng vào trò chơi của bạn.`;
+      case "zh-Hans":
+        return `我只看这些文件，绝不会把它们复制到你的游戏里。`;
+      case "zh-Hant":
+        return `我只看這些檔案，絕不會把它們複製到你的遊戲裡。`;
+      case "en-XA":
+        return `[Î öñļý ļööķ áţ ţĥéšé ƒîļéš. Î ñéṽéŕ çöþý ţĥéɱ îñţö ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I only look at these files. I never copy them into your game.‬`;
+    }
+    return `I only look at these files. I never copy them into your game.`;
+  }
   function gameBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -107838,41 +108231,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Three more ideas`;
   }
-  function gameIdeasShow() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `عرض أفكار`;
-      case "cs":
-        return `Ukázat nápady`;
-      case "de":
-        return `Zeig mir Ideen`;
-      case "es":
-        return `Enséñame ideas`;
-      case "fr":
-        return `Me montrer des idées`;
-      case "ja":
-        return `アイデアを見る`;
-      case "ko":
-        return `아이디어 보기`;
-      case "pl":
-        return `Pokaż mi pomysły`;
-      case "pt-BR":
-        return `Mostrar ideias`;
-      case "ru":
-        return `Показать идеи`;
-      case "vi":
-        return `Cho tôi xem ý tưởng`;
-      case "zh-Hans":
-        return `给我看些想法`;
-      case "zh-Hant":
-        return `給我看些點子`;
-      case "en-XA":
-        return `[Šĥöŵ ɱé îðéáš ~~~~~]`;
-      case "ar-XB":
-        return `‮Show me ideas‬`;
-    }
-    return `Show me ideas`;
-  }
   function gameKeepGoing() {
     switch (currentLanguage()) {
       case "ar":
@@ -109207,72 +109565,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameNameHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `يمكنك تغييره لاحقًا`;
+        return `اتركه فارغًا إن لم يكن لديك اسم بعد. يمكنك تغييره لاحقًا.`;
       case "cs":
-        return `Později ho můžete změnit`;
+        return `Nechte prázdné, pokud ho ještě nemáte. Později ho můžete změnit.`;
       case "de":
-        return `Du kannst ihn später ändern`;
+        return `Lass das Feld leer, wenn du noch keinen hast. Du kannst ihn später ändern.`;
       case "es":
-        return `Puedes cambiarlo más tarde`;
+        return `Déjalo vacío si aún no tienes uno. Puedes cambiarlo más tarde.`;
       case "fr":
-        return `Vous pourrez le changer plus tard`;
+        return `Laissez vide si vous n’en avez pas encore. Vous pourrez le changer plus tard.`;
       case "ja":
-        return `あとで変えられます`;
+        return `まだなければ空のままでかまいません。あとで変えられます。`;
       case "ko":
-        return `나중에 바꿀 수 있어요`;
+        return `아직 없으면 비워 두세요. 나중에 바꿀 수 있어요.`;
       case "pl":
-        return `Możesz ją później zmienić`;
+        return `Zostaw puste, jeśli jeszcze jej nie masz. Możesz ją później zmienić.`;
       case "pt-BR":
-        return `Você pode mudar depois`;
+        return `Deixe vazio se ainda não tiver um. Você pode mudar depois.`;
       case "ru":
-        return `Его можно изменить позже`;
+        return `Оставьте пустым, если названия ещё нет. Его можно изменить позже.`;
       case "vi":
-        return `Bạn có thể đổi sau`;
+        return `Để trống nếu bạn chưa có tên. Bạn có thể đổi sau.`;
       case "zh-Hans":
-        return `以后可以改`;
+        return `还没有名字就留空。以后可以改。`;
       case "zh-Hant":
-        return `以後可以改`;
+        return `還沒有名字就留空。以後可以改。`;
       case "en-XA":
-        return `[Ýöû çáñ çĥáñĝé îţ ļáţéŕ ~~~~~~~~]`;
+        return `[Ļéáṽé îţ éɱþţý îƒ ýöû ĥáṽé ñöñé ýéţ. Ýöû çáñ çĥáñĝé îţ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You can change it later‬`;
+        return `‮Leave it empty if you have none yet. You can change it later.‬`;
     }
-    return `You can change it later`;
+    return `Leave it empty if you have none yet. You can change it later.`;
   }
   function gameNameLabel() {
     switch (currentLanguage()) {
       case "ar":
-        return `اسم مؤقت`;
+        return `اسم لعبتك`;
       case "cs":
-        return `Zatímní název`;
+        return `Název vaší hry`;
       case "de":
-        return `Vorläufiger Name`;
+        return `Name deines Spiels`;
       case "es":
-        return `Nombre por ahora`;
+        return `Nombre de tu juego`;
       case "fr":
-        return `Nom provisoire`;
+        return `Nom de votre jeu`;
       case "ja":
-        return `仮の名前`;
+        return `ゲームの名前`;
       case "ko":
-        return `임시 이름`;
+        return `게임 이름`;
       case "pl":
-        return `Nazwa na teraz`;
+        return `Nazwa twojej gry`;
       case "pt-BR":
-        return `Nome por enquanto`;
+        return `Nome do seu jogo`;
       case "ru":
-        return `Название на первое время`;
+        return `Название вашей игры`;
       case "vi":
-        return `Tên tạm thời`;
+        return `Tên trò chơi của bạn`;
       case "zh-Hans":
-        return `暂定名称`;
+        return `游戏名称`;
       case "zh-Hant":
-        return `暫定名稱`;
+        return `遊戲名稱`;
       case "en-XA":
-        return `[Ñáɱé ƒöŕ ñöŵ ~~~~]`;
+        return `[Ñáɱé öƒ ýöûŕ ĝáɱé ~~~~~~]`;
       case "ar-XB":
-        return `‮Name for now‬`;
+        return `‮Name of your game‬`;
     }
-    return `Name for now`;
+    return `Name of your game`;
   }
   function gameNewTitle() {
     switch (currentLanguage()) {
@@ -110685,107 +111043,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePictureFailed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّرت إضافة هذه الصورة. حاول مرة أخرى.`;
+        return `تعذّرت إضافة هذا الملف. حاول مرة أخرى.`;
       case "cs":
-        return `Tento obrázek se nepodařilo přidat. Zkuste to znovu.`;
+        return `Tento soubor se nepodařilo přidat. Zkuste to prosím znovu.`;
       case "de":
-        return `Ich konnte dieses Bild nicht hinzufügen. Bitte versuch es noch einmal.`;
+        return `Ich konnte diese Datei nicht hinzufügen. Bitte versuch es noch einmal.`;
       case "es":
-        return `No he podido añadir esta imagen. Inténtalo de nuevo.`;
+        return `No pude añadir este archivo. Inténtalo de nuevo.`;
       case "fr":
-        return `Je n’ai pas pu ajouter cette image. Veuillez réessayer.`;
+        return `Je n’ai pas pu ajouter ce fichier. Veuillez réessayer.`;
       case "ja":
-        return `この画像を追加できませんでした。もう一度お試しください。`;
+        return `このファイルを追加できませんでした。もう一度お試しください。`;
       case "ko":
-        return `이 그림을 추가하지 못했어요. 다시 시도하세요.`;
+        return `이 파일을 추가하지 못했어요. 다시 시도해 주세요.`;
       case "pl":
-        return `Nie udało się dodać tego obrazka. Spróbuj ponownie.`;
+        return `Nie udało mi się dodać tego pliku. Spróbuj ponownie.`;
       case "pt-BR":
-        return `Não consegui adicionar esta imagem. Tente de novo.`;
+        return `Não consegui adicionar este arquivo. Tente de novo.`;
       case "ru":
-        return `Не удалось добавить эту картинку. Попробуйте ещё раз.`;
+        return `Не удалось добавить этот файл. Попробуйте ещё раз.`;
       case "vi":
-        return `Tôi không thêm được hình này. Vui lòng thử lại.`;
+        return `Tôi không thêm được tệp này. Hãy thử lại.`;
       case "zh-Hans":
-        return `我无法添加这张图片。请重试。`;
+        return `我没能添加这个文件。请再试一次。`;
       case "zh-Hant":
-        return `我無法加入這張圖片。請再試一次。`;
+        return `我沒能加入這個檔案。請再試一次。`;
       case "en-XA":
-        return `[Î çöûļð ñöţ áðð ţĥîš þîçţûŕé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Î çöûļð ñöţ áðð ţĥîš ƒîļé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I could not add this picture. Please try again.‬`;
+        return `‮I could not add this file. Please try again.‬`;
     }
-    return `I could not add this picture. Please try again.`;
+    return `I could not add this file. Please try again.`;
   }
   function gamePictureGone() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم تعد هذه الصورة موجودة.`;
+        return `لم يعد هذا الملف موجودًا.`;
       case "cs":
-        return `Tento obrázek už tam není.`;
+        return `Tento soubor už tam není.`;
       case "de":
-        return `Dieses Bild ist nicht mehr da.`;
+        return `Diese Datei ist nicht mehr da.`;
       case "es":
-        return `Esta imagen ya no está ahí.`;
+        return `Este archivo ya no está.`;
       case "fr":
-        return `Cette image n’est plus là.`;
+        return `Ce fichier n’est plus là.`;
       case "ja":
-        return `この画像はもうありません。`;
+        return `このファイルはもうありません。`;
       case "ko":
-        return `이 그림은 이제 없어요.`;
+        return `이 파일은 더 이상 없어요.`;
       case "pl":
-        return `Tego obrazka już nie ma.`;
+        return `Tego pliku już nie ma.`;
       case "pt-BR":
-        return `Esta imagem não está mais lá.`;
+        return `Este arquivo não está mais lá.`;
       case "ru":
-        return `Этой картинки больше нет.`;
+        return `Этого файла больше нет.`;
       case "vi":
-        return `Hình này không còn ở đó nữa.`;
+        return `Tệp này không còn ở đó.`;
       case "zh-Hans":
-        return `这张图片已经不在了。`;
+        return `这个文件已经不在了。`;
       case "zh-Hant":
-        return `這張圖片已經不在了。`;
+        return `這個檔案已經不在了。`;
       case "en-XA":
-        return `[Ţĥîš þîçţûŕé îš ñö ļöñĝéŕ ţĥéŕé. ~~~~~~~~~~~]`;
+        return `[Ţĥîš ƒîļé îš ñö ļöñĝéŕ ţĥéŕé. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This picture is no longer there.‬`;
+        return `‮This file is no longer there.‬`;
     }
-    return `This picture is no longer there.`;
-  }
-  function gamePictureKindRefused() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يمكنني استخدام هذه الصورة. اختر ملف PNG أو JPG أو WebP أو GIF.`;
-      case "cs":
-        return `Tento obrázek nejde použít. Vyberte soubor PNG, JPG, WebP nebo GIF.`;
-      case "de":
-        return `Dieses Bild kann ich nicht verwenden. Wähl eine PNG-, JPG-, WebP- oder GIF-Datei.`;
-      case "es":
-        return `No puedo usar esta imagen. Elige un archivo PNG, JPG, WebP o GIF.`;
-      case "fr":
-        return `Je ne peux pas utiliser cette image. Choisissez un fichier PNG, JPG, WebP ou GIF.`;
-      case "ja":
-        return `この画像は使えません。PNG、JPG、WebP、GIF のいずれかを選んでください。`;
-      case "ko":
-        return `사용할 수 없는 그림이에요. PNG, JPG, WebP 또는 GIF 파일을 고르세요.`;
-      case "pl":
-        return `Nie mogę użyć tego obrazka. Wybierz plik PNG, JPG, WebP lub GIF.`;
-      case "pt-BR":
-        return `Não consigo usar esta imagem. Escolha um arquivo PNG, JPG, WebP ou GIF.`;
-      case "ru":
-        return `Эту картинку использовать нельзя. Выберите файл PNG, JPG, WebP или GIF.`;
-      case "vi":
-        return `Tôi không dùng được hình này. Hãy chọn tệp PNG, JPG, WebP hoặc GIF.`;
-      case "zh-Hans":
-        return `我无法使用这张图片。请选择 PNG、JPG、WebP 或 GIF 文件。`;
-      case "zh-Hant":
-        return `我無法使用這張圖片。請選擇 PNG、JPG、WebP 或 GIF 檔案。`;
-      case "en-XA":
-        return `[Ţĥîš îš ñöţ á þîçţûŕé Î çáñ ûšé. Çĥööšé á ÞÑĜ, ĴÞĜ, ŴéƀÞ öŕ ĜÎƑ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This is not a picture I can use. Choose a PNG, JPG, WebP or GIF file.‬`;
-    }
-    return `This is not a picture I can use. Choose a PNG, JPG, WebP or GIF file.`;
+    return `This file is no longer there.`;
   }
   function gamePictureMine() {
     switch (currentLanguage()) {
@@ -110825,72 +111148,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePictureOther() {
     switch (currentLanguage()) {
       case "ar":
-        return `للأجواء فقط`;
+        return `للاطلاع فقط`;
       case "cs":
-        return `Jen pro náladu`;
+        return `Jen na podívání`;
       case "de":
-        return `Nur für die Stimmung`;
+        return `Nur zum Ansehen`;
       case "es":
-        return `Solo ambiente`;
+        return `Solo para mirar`;
       case "fr":
-        return `Ambiance seulement`;
+        return `Juste à regarder`;
       case "ja":
-        return `雰囲気の参考のみ`;
+        return `見るだけ`;
       case "ko":
-        return `분위기 참고용`;
+        return `보기만 해요`;
       case "pl":
-        return `Tylko nastrój`;
+        return `Tylko do obejrzenia`;
       case "pt-BR":
-        return `Só pelo clima`;
+        return `Só para olhar`;
       case "ru":
-        return `Только настроение`;
+        return `Только посмотреть`;
       case "vi":
-        return `Chỉ để lấy cảm hứng`;
+        return `Chỉ để xem`;
       case "zh-Hans":
-        return `仅作氛围参考`;
+        return `仅供查看`;
       case "zh-Hant":
-        return `僅作氛圍參考`;
+        return `僅供查看`;
       case "en-XA":
-        return `[Ṁööð öñļý ~~~]`;
+        return `[Öñļý ţö ļööķ áţ ~~~~~]`;
       case "ar-XB":
-        return `‮Mood only‬`;
+        return `‮Only to look at‬`;
     }
-    return `Mood only`;
+    return `Only to look at`;
   }
   function gamePictureTooLarge() {
     switch (currentLanguage()) {
       case "ar":
-        return `حجم هذه الصورة أكبر من 50 ميغابايت. اختر صورة أصغر.`;
+        return `هذا الملف أكبر من 50 ميغابايت. اختر ملفًا أصغر.`;
       case "cs":
-        return `Tento obrázek má víc než 50 MB. Vyberte menší.`;
+        return `Tento soubor je větší než 50 MB. Vyberte menší.`;
       case "de":
-        return `Dieses Bild ist größer als 50 MB. Wähl ein kleineres.`;
+        return `Diese Datei ist größer als 50 MB. Wähle eine kleinere.`;
       case "es":
-        return `Esta imagen ocupa más de 50 MB. Elige una más pequeña.`;
+        return `Este archivo ocupa más de 50 MB. Elige uno más pequeño.`;
       case "fr":
-        return `Cette image dépasse 50 Mo. Choisissez-en une plus petite.`;
+        return `Ce fichier dépasse 50 Mo. Choisissez-en un plus petit.`;
       case "ja":
-        return `この画像は 50 MB を超えています。もっと小さいものを選んでください。`;
+        return `このファイルは 50 MB を超えています。もっと小さいものを選んでください。`;
       case "ko":
-        return `이 그림은 50MB보다 커요. 더 작은 것을 고르세요.`;
+        return `이 파일은 50MB보다 커요. 더 작은 파일을 골라 주세요.`;
       case "pl":
-        return `Ten obrazek ma ponad 50 MB. Wybierz mniejszy.`;
+        return `Ten plik ma ponad 50 MB. Wybierz mniejszy.`;
       case "pt-BR":
-        return `Esta imagem tem mais de 50 MB. Escolha uma menor.`;
+        return `Este arquivo tem mais de 50 MB. Escolha um menor.`;
       case "ru":
-        return `Эта картинка больше 50 МБ. Выберите поменьше.`;
+        return `Этот файл больше 50 МБ. Выберите файл поменьше.`;
       case "vi":
-        return `Hình này lớn hơn 50 MB. Hãy chọn hình nhỏ hơn.`;
+        return `Tệp này lớn hơn 50 MB. Hãy chọn tệp nhỏ hơn.`;
       case "zh-Hans":
-        return `这张图片超过 50 MB。请选一张更小的。`;
+        return `这个文件超过 50 MB。请选一个小一点的。`;
       case "zh-Hant":
-        return `這張圖片超過 50 MB。請選一張更小的。`;
+        return `這個檔案超過 50 MB。請選一個小一點的。`;
       case "en-XA":
-        return `[Ţĥîš þîçţûŕé îš ļáŕĝéŕ ţĥáñ 50 ṀƁ. Çĥööšé á šɱáļļéŕ öñé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƒîļé îš ļáŕĝéŕ ţĥáñ 50 ṀƁ. Çĥööšé á šɱáļļéŕ öñé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This picture is larger than 50 MB. Choose a smaller one.‬`;
+        return `‮This file is larger than 50 MB. Choose a smaller one.‬`;
     }
-    return `This picture is larger than 50 MB. Choose a smaller one.`;
+    return `This file is larger than 50 MB. Choose a smaller one.`;
   }
   function gamePicturesAddMine() {
     switch (currentLanguage()) {
@@ -111000,37 +111323,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePicturesFull() {
     switch (currentLanguage()) {
       case "ar":
-        return `في هذه اللعبة 40 صورة بالفعل.`;
+        return `تحتوي هذه اللعبة على 40 ملفًا بالفعل.`;
       case "cs":
-        return `Tato hra už má 40 obrázků.`;
+        return `Tato hra už má 40 souborů.`;
       case "de":
-        return `Dieses Spiel hat schon 40 Bilder.`;
+        return `Dieses Spiel hat schon 40 Dateien.`;
       case "es":
-        return `Este juego ya tiene 40 imágenes.`;
+        return `Este juego ya tiene 40 archivos.`;
       case "fr":
-        return `Ce jeu a déjà 40 images.`;
+        return `Ce jeu a déjà 40 fichiers.`;
       case "ja":
-        return `このゲームにはすでに画像が 40 枚あります。`;
+        return `このゲームにはすでに 40 個のファイルがあります。`;
       case "ko":
-        return `이 게임에는 이미 그림이 40장 있어요.`;
+        return `이 게임에는 이미 파일이 40개 있어요.`;
       case "pl":
-        return `Ta gra ma już 40 obrazków.`;
+        return `Ta gra ma już 40 plików.`;
       case "pt-BR":
-        return `Este jogo já tem 40 imagens.`;
+        return `Este jogo já tem 40 arquivos.`;
       case "ru":
-        return `В этой игре уже 40 картинок.`;
+        return `В этой игре уже 40 файлов.`;
       case "vi":
-        return `Trò chơi này đã có 40 hình.`;
+        return `Trò chơi này đã có 40 tệp.`;
       case "zh-Hans":
-        return `这个游戏已经有 40 张图片。`;
+        return `这个游戏已经有 40 个文件。`;
       case "zh-Hant":
-        return `這個遊戲已經有 40 張圖片。`;
+        return `這個遊戲已經有 40 個檔案。`;
       case "en-XA":
-        return `[Ţĥîš ĝáɱé áļŕéáðý ĥáš 40 þîçţûŕéš. ~~~~~~~~~~~~]`;
+        return `[Ţĥîš ĝáɱé áļŕéáðý ĥáš 40 ƒîļéš. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This game already has 40 pictures.‬`;
+        return `‮This game already has 40 files.‬`;
     }
-    return `This game already has 40 pictures.`;
+    return `This game already has 40 files.`;
   }
   function gamePicturesTitle() {
     switch (currentLanguage()) {
@@ -111175,37 +111498,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gamePitchWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `تكفي جملة واحدة: ماذا يفعل اللاعب، وما الذي يصعّب ذلك؟`;
+        return `تكفي جملة واحدة، والنص الطويل مناسب أيضًا. ماذا يفعل اللاعب، وما الذي يصعّب ذلك؟`;
       case "cs":
-        return `Stačí jedna věta: co hráč dělá a co mu to ztěžuje?`;
+        return `Stačí jedna věta a dlouhý text je také v pořádku. Co hráč dělá a co mu to ztěžuje?`;
       case "de":
-        return `Ein Satz reicht: Was tut man im Spiel, und was macht es schwer?`;
+        return `Ein Satz reicht, ein langer Text ist auch gut. Was tut man im Spiel, und was macht es schwer?`;
       case "es":
-        return `Basta una frase: ¿qué se hace en el juego y qué lo hace difícil?`;
+        return `Basta una frase, y un texto largo también vale. ¿Qué se hace en el juego y qué lo hace difícil?`;
       case "fr":
-        return `Une phrase suffit : que fait-on dans le jeu, et qu’est-ce qui le rend difficile ?`;
+        return `Une phrase suffit, et un long texte convient aussi. Que fait-on dans le jeu, et qu’est-ce qui le rend difficile ?`;
       case "ja":
-        return `一文で十分です。遊ぶ人は何をして、何がそれを難しくしますか？`;
+        return `一文で十分ですが、長い文章でもかまいません。遊ぶ人は何をして、何がそれを難しくしますか？`;
       case "ko":
-        return `한 문장이면 돼요. 플레이어는 무엇을 하고, 무엇이 그걸 어렵게 하나요?`;
+        return `한 문장이면 되고, 긴 글도 좋아요. 플레이어는 무엇을 하고, 무엇이 그걸 어렵게 하나요?`;
       case "pl":
-        return `Wystarczy jedno zdanie: co robi gracz i co to utrudnia?`;
+        return `Wystarczy jedno zdanie, a długi tekst też jest dobry. Co robi gracz i co to utrudnia?`;
       case "pt-BR":
-        return `Uma frase basta: o que se faz no jogo e o que o torna difícil?`;
+        return `Uma frase basta, e um texto longo também serve. O que se faz no jogo e o que o torna difícil?`;
       case "ru":
-        return `Хватит одного предложения: что делает игрок и что ему мешает?`;
+        return `Хватит одного предложения, но и длинный текст подойдёт. Что делает игрок и что ему мешает?`;
       case "vi":
-        return `Một câu là đủ: người chơi làm gì, và điều gì khiến việc đó khó?`;
+        return `Một câu là đủ, viết dài cũng được. Người chơi làm gì, và điều gì khiến việc đó khó?`;
       case "zh-Hans":
-        return `一句话就够：玩家做什么，难在哪里？`;
+        return `一句话就够，写长一点也可以。玩家做什么，难在哪里？`;
       case "zh-Hant":
-        return `一句話就夠：玩家做什麼，難在哪裡？`;
+        return `一句話就夠，寫長一點也可以。玩家做什麼，難在哪裡？`;
       case "en-XA":
-        return `[Öñé šéñţéñçé îš éñöûĝĥ: ŵĥáţ ðöéš ţĥé þļáýéŕ ðö, áñð ŵĥáţ ɱáķéš îţ ĥáŕð? ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñé šéñţéñçé îš éñöûĝĥ, áñð á ļöñĝ ţéẋţ îš ƒîñé ţöö. Ŵĥáţ ðöéš ţĥé þļáýéŕ ðö, áñð ŵĥáţ ɱáķéš îţ ĥáŕð? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮One sentence is enough: what does the player do, and what makes it hard?‬`;
+        return `‮One sentence is enough, and a long text is fine too. What does the player do, and what makes it hard?‬`;
     }
-    return `One sentence is enough: what does the player do, and what makes it hard?`;
+    return `One sentence is enough, and a long text is fine too. What does the player do, and what makes it hard?`;
   }
   function gamePlainAfter() {
     switch (currentLanguage()) {
@@ -114155,6 +114478,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make this change`;
   }
+  function gameSpeak() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدث بدلًا من الكتابة`;
+      case "cs":
+        return `Mluvit místo psaní`;
+      case "de":
+        return `Sprechen statt tippen`;
+      case "es":
+        return `Hablar en vez de escribir`;
+      case "fr":
+        return `Parler au lieu de taper`;
+      case "ja":
+        return `入力の代わりに話す`;
+      case "ko":
+        return `입력 대신 말하기`;
+      case "pl":
+        return `Mów zamiast pisać`;
+      case "pt-BR":
+        return `Falar em vez de digitar`;
+      case "ru":
+        return `Говорить вместо набора`;
+      case "vi":
+        return `Nói thay vì gõ`;
+      case "zh-Hans":
+        return `用说话代替打字`;
+      case "zh-Hant":
+        return `用說話代替打字`;
+      case "en-XA":
+        return `[Ţáļķ îñšţéáð öƒ ţýþîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Talk instead of typing‬`;
+    }
+    return `Talk instead of typing`;
+  }
   function gameSpeaksFirst(input2) {
     const language2 = input2.language;
     switch (currentLanguage()) {
@@ -115348,40 +115706,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your game`;
   }
+  function gameTooLong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا النص طويل جدًا. لم يُقطع منه شيء، فاختصره من فضلك.`;
+      case "cs":
+        return `Je to příliš dlouhé. Nic se neuřízne, takže to prosím zkraťte.`;
+      case "de":
+        return `Das ist zu lang. Es wird nichts abgeschnitten, also kürze es bitte.`;
+      case "es":
+        return `Es demasiado largo. No se corta nada, así que acórtalo un poco.`;
+      case "fr":
+        return `C’est trop long. Rien n’est coupé, alors raccourcissez un peu.`;
+      case "ja":
+        return `長すぎます。切り取られてはいないので、短くしてください。`;
+      case "ko":
+        return `너무 길어요. 잘린 내용은 없으니 조금 줄여 주세요.`;
+      case "pl":
+        return `To jest za długie. Nic nie zostaje ucięte, więc skróć tekst.`;
+      case "pt-BR":
+        return `Está longo demais. Nada é cortado, então encurte um pouco.`;
+      case "ru":
+        return `Слишком длинно. Ничего не обрезано, поэтому сократите текст.`;
+      case "vi":
+        return `Nội dung này quá dài. Không có gì bị cắt, nên bạn hãy rút ngắn lại.`;
+      case "zh-Hans":
+        return `内容太长了。没有任何文字被截掉，请缩短一些。`;
+      case "zh-Hant":
+        return `內容太長了。沒有任何文字被截掉，請縮短一些。`;
+      case "en-XA":
+        return `[Ţĥîš îš ţöö ļöñĝ. Ñöţĥîñĝ îš çûţ öƒƒ, šö þļéášé ɱáķé îţ šĥöŕţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is too long. Nothing is cut off, so please make it shorter.‬`;
+    }
+    return `This is too long. Nothing is cut off, so please make it shorter.`;
+  }
   function gameWayExisting() {
     switch (currentLanguage()) {
       case "ar":
-        return `فتح لعبة بدأتها`;
+        return `ابدأ من لعبة موجودة`;
       case "cs":
-        return `Otevřít rozdělanou hru`;
+        return `Začít od existující hry`;
       case "de":
-        return `Ein begonnenes Spiel öffnen`;
+        return `Mit einem vorhandenen Spiel beginnen`;
       case "es":
-        return `Abrir un juego que empecé`;
+        return `Empezar con un juego que ya existe`;
       case "fr":
-        return `Ouvrir un jeu que j’ai commencé`;
+        return `Partir d’un jeu existant`;
       case "ja":
-        return `作りかけのゲームを開く`;
+        return `今あるゲームから始める`;
       case "ko":
-        return `만들던 게임 열기`;
+        return `이미 있는 게임으로 시작하기`;
       case "pl":
-        return `Otwórz zaczętą grę`;
+        return `Zacznij od istniejącej gry`;
       case "pt-BR":
-        return `Abrir um jogo que comecei`;
+        return `Começar com um jogo que já existe`;
       case "ru":
-        return `Открыть начатую игру`;
+        return `Начать с готовой игры`;
       case "vi":
-        return `Mở trò chơi tôi đã bắt đầu`;
+        return `Bắt đầu từ một trò chơi có sẵn`;
       case "zh-Hans":
-        return `打开我已开始的游戏`;
+        return `从已有的游戏开始`;
       case "zh-Hant":
-        return `開啟我已開始的遊戲`;
+        return `從已有的遊戲開始`;
       case "en-XA":
-        return `[Öþéñ á ĝáɱé Î šţáŕţéð ~~~~~~~]`;
+        return `[Šţáŕţ ƒŕöɱ áñ éẋîšţîñĝ ĝáɱé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open a game I started‬`;
+        return `‮Start from an existing game‬`;
     }
-    return `Open a game I started`;
+    return `Start from an existing game`;
   }
   function gameWayHelp() {
     switch (currentLanguage()) {
@@ -115421,72 +115814,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameWayIdea() {
     switch (currentLanguage()) {
       case "ar":
-        return `لدي فكرة`;
+        return `ابدأ من فكرة`;
       case "cs":
-        return `Mám nápad`;
+        return `Začít od nápadu`;
       case "de":
-        return `Ich habe eine Idee`;
+        return `Mit einer Idee beginnen`;
       case "es":
-        return `Tengo una idea`;
+        return `Empezar con una idea`;
       case "fr":
-        return `J’ai une idée`;
+        return `Partir d’une idée`;
       case "ja":
-        return `アイデアがある`;
+        return `アイデアから始める`;
       case "ko":
-        return `아이디어가 있어요`;
+        return `아이디어로 시작하기`;
       case "pl":
-        return `Mam pomysł`;
+        return `Zacznij od pomysłu`;
       case "pt-BR":
-        return `Tenho uma ideia`;
+        return `Começar com uma ideia`;
       case "ru":
-        return `У меня есть идея`;
+        return `Начать с идеи`;
       case "vi":
-        return `Tôi có ý tưởng`;
+        return `Bắt đầu từ một ý tưởng`;
       case "zh-Hans":
-        return `我有想法`;
+        return `从一个想法开始`;
       case "zh-Hant":
-        return `我有點子`;
+        return `從一個想法開始`;
       case "en-XA":
-        return `[Î ĥáṽé áñ îðéá ~~~~~]`;
+        return `[Šţáŕţ ƒŕöɱ áñ îðéá ~~~~~~]`;
       case "ar-XB":
-        return `‮I have an idea‬`;
+        return `‮Start from an idea‬`;
     }
-    return `I have an idea`;
-  }
-  function gameWayPicture() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `البدء من صورة`;
-      case "cs":
-        return `Začít obrázkem`;
-      case "de":
-        return `Mit einem Bild anfangen`;
-      case "es":
-        return `Empezar con una imagen`;
-      case "fr":
-        return `Partir d’une image`;
-      case "ja":
-        return `画像から始める`;
-      case "ko":
-        return `그림으로 시작하기`;
-      case "pl":
-        return `Zacznij od obrazka`;
-      case "pt-BR":
-        return `Começar por uma imagem`;
-      case "ru":
-        return `Начать с картинки`;
-      case "vi":
-        return `Bắt đầu từ một hình ảnh`;
-      case "zh-Hans":
-        return `从一张图片开始`;
-      case "zh-Hant":
-        return `從一張圖片開始`;
-      case "en-XA":
-        return `[Šţáŕţ ƒŕöɱ á þîçţûŕé ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Start from a picture‬`;
-    }
-    return `Start from a picture`;
+    return `Start from an idea`;
   }
   function gameWhole(input2) {
     const step = input2.step;
@@ -371802,6 +372160,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsArrivalReconnecting,
     accountsClaudeAlreadyConnected,
     accountsClaudeChecking,
+    accountsClaudeInWsl,
     accountsClaudeInstallFirst,
     accountsClaudeLoginCrashed,
     accountsClaudeLoginCrashedThere,
@@ -372165,6 +372524,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSetupDownloading,
+    accountsSetupFailed,
+    accountsSetupFailedDownload,
+    accountsSetupFailedTime,
+    accountsSetupInstalling,
+    accountsSetupReady,
+    accountsSetupReadyClaude,
+    accountsSetupWorking,
     accountsSignInNoAnswer,
     accountsStopCommand,
     accountsUseSavedResetsSignInFirst,
@@ -374235,6 +374602,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameArtistTitle,
     gameArtistWhy,
     gameAskHelp,
+    gameAttach,
+    gameAttachWhy,
     gameBack,
     gameBuildPart,
     gameBuildTitle,
@@ -374373,7 +374742,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeasMore,
-    gameIdeasShow,
     gameKeepGoing,
     gameLanguageNone,
     gameLanguageTitle,
@@ -374456,7 +374824,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePickMany,
     gamePictureFailed,
     gamePictureGone,
-    gamePictureKindRefused,
     gamePictureMine,
     gamePictureOther,
     gamePictureTooLarge,
@@ -374553,6 +374920,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSmallHint,
     gameSmallLabel,
     gameSmallMake,
+    gameSpeak,
     gameSpeaksFirst,
     gameSpeaksMore,
     gameSpeaksPick,
@@ -374587,10 +374955,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStyleToon,
     gameStyleWhy,
     gameTitle,
+    gameTooLong,
     gameWayExisting,
     gameWayHelp,
     gameWayIdea,
-    gameWayPicture,
     gameWhole,
     gameWorkAgent,
     gameWorkCode,
@@ -381328,6 +381696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsArrivalReconnecting": ["computer"],
     "accountsClaudeAlreadyConnected": [],
     "accountsClaudeChecking": [],
+    "accountsClaudeInWsl": [],
     "accountsClaudeInstallFirst": [],
     "accountsClaudeLoginCrashed": ["error"],
     "accountsClaudeLoginCrashedThere": ["error"],
@@ -381691,6 +382060,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSetupDownloading": ["client"],
+    "accountsSetupFailed": ["client"],
+    "accountsSetupFailedDownload": ["client"],
+    "accountsSetupFailedTime": ["client"],
+    "accountsSetupInstalling": ["client"],
+    "accountsSetupReady": ["client"],
+    "accountsSetupReadyClaude": ["client"],
+    "accountsSetupWorking": ["client"],
     "accountsSignInNoAnswer": ["name"],
     "accountsStopCommand": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
@@ -383761,6 +384138,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameArtistTitle": [],
     "gameArtistWhy": [],
     "gameAskHelp": [],
+    "gameAttach": [],
+    "gameAttachWhy": [],
     "gameBack": [],
     "gameBuildPart": [],
     "gameBuildTitle": [],
@@ -383899,7 +384278,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeasMore": [],
-    "gameIdeasShow": [],
     "gameKeepGoing": [],
     "gameLanguageNone": [],
     "gameLanguageTitle": [],
@@ -383982,7 +384360,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePickMany": [],
     "gamePictureFailed": [],
     "gamePictureGone": [],
-    "gamePictureKindRefused": [],
     "gamePictureMine": [],
     "gamePictureOther": [],
     "gamePictureTooLarge": [],
@@ -384079,6 +384456,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSmallHint": [],
     "gameSmallLabel": [],
     "gameSmallMake": [],
+    "gameSpeak": [],
     "gameSpeaksFirst": ["language"],
     "gameSpeaksMore": [],
     "gameSpeaksPick": [],
@@ -384113,10 +384491,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStyleToon": [],
     "gameStyleWhy": [],
     "gameTitle": [],
+    "gameTooLong": [],
     "gameWayExisting": [],
     "gameWayHelp": [],
     "gameWayIdea": [],
-    "gameWayPicture": [],
     "gameWhole": ["step"],
     "gameWorkAgent": [],
     "gameWorkCode": [],
@@ -405165,6 +405543,17 @@ ${FRAME_KEYBOARD_SCRIPT}
   record(string(), allowanceReaderOfferSchema);
   const setupClient = _enum(["claude", "codex"]);
   array(setupClient).max(2);
+  const clientSetupStep = _enum(["working", "downloading", "installing", "ready", "failed"]);
+  const clientSetupFailure = _enum(["download", "time", "install"]);
+  const clientSetupStateSchema = object({
+    client: setupClient,
+    step: clientSetupStep,
+    /** Set with `failed`. */
+    why: clientSetupFailure.optional(),
+    /** Milliseconds since the click. */
+    running: number().nonnegative()
+  });
+  array(clientSetupStateSchema).max(2);
   const customNetworkModeSchema = _enum(["public", "private", "local"]);
   const customApiAnswerSchema = object({
     address: string().max(64),

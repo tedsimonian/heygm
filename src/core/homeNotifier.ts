@@ -66,5 +66,13 @@ export function startHomeNotifier({
       };
     },
   });
-  return { notifier, someoneHere };
+  /** Says one line here while no window is in front, such as how an install ended (`clientSetup`). */
+  const notice = (words: string) => {
+    const { notifications } = host;
+    if (!notifications.supported() || !settings.getNotificationsEnabled()) return;
+    if (notifications.focused()) return;
+    // i18n-exempt: the app's name.
+    notifications.show({ title: "HeyGM", body: words });
+  };
+  return { notifier, someoneHere, notice };
 }

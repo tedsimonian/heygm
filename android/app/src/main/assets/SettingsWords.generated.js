@@ -29280,6 +29280,17 @@ ${events}` : prompt;
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
   const setupClient = _enum(["claude", "codex"]);
   array(setupClient).max(2);
+  const clientSetupStep = _enum(["working", "downloading", "installing", "ready", "failed"]);
+  const clientSetupFailure = _enum(["download", "time", "install"]);
+  const clientSetupStateSchema = object({
+    client: setupClient,
+    step: clientSetupStep,
+    /** Set with `failed`. */
+    why: clientSetupFailure.optional(),
+    /** Milliseconds since the click. */
+    running: number().nonnegative()
+  });
+  array(clientSetupStateSchema).max(2);
   const customFileWarningSchema = _enum([
     /** `apiKey`: the key is typed on each computer instead. */
     "key",

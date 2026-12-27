@@ -164,7 +164,7 @@ describe.skipIf(process.platform === "win32")("a Windows game on the person's sc
     const { state, run, pressedLeft } = setUp();
     // Everything the plan needs, less enough to end while the first key is held.
     const running = run({ spareMs: 700 - longestPlay(plan, 0) });
-    await pressedLeft().catch(() => {});
+    await Promise.race([pressedLeft().catch(() => {}), running]);
     const { seen } = await running;
     expect(seen.end).toBeNull();
     expect(seen.doubt).toBe("The test reached its fixed end time.");

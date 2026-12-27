@@ -59598,6 +59598,96 @@
         }
       }
     },
+    "inf:auth:has-wsl": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:auth:client-setups": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "maxItems": 2,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "client": {
+              "type": "string",
+              "enum": [
+                "claude",
+                "codex"
+              ]
+            },
+            "step": {
+              "type": "string",
+              "enum": [
+                "working",
+                "downloading",
+                "installing",
+                "ready",
+                "failed"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "enum": [
+                "download",
+                "time",
+                "install"
+              ]
+            },
+            "running": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "client",
+            "step",
+            "running"
+          ]
+        }
+      }
+    },
     "inf:auth:install-client": {
       "effect": "change",
       "reach": "views",
@@ -177452,7 +177542,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -177507,7 +177597,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -177815,6 +177905,31 @@
                   "picture",
                   "existing"
                 ]
+              },
+              "pitch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000
+              },
+              "genre": {
+                "type": "string",
+                "enum": [
+                  "action2d",
+                  "roguelike_survival2d",
+                  "puzzle_strategy2d",
+                  "rpg2d",
+                  "story",
+                  "small3d",
+                  "action3d",
+                  "strategy3d",
+                  "horror",
+                  "farming",
+                  "racing",
+                  "sports",
+                  "rhythm",
+                  "idle",
+                  "not_sure"
+                ]
               }
             },
             "required": [
@@ -178019,7 +178134,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -178074,7 +178189,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -178471,7 +178586,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -178526,7 +178641,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -179022,7 +179137,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -179077,7 +179192,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -180498,7 +180613,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -180553,7 +180668,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",

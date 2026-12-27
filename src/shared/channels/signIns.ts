@@ -8,7 +8,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
-import { missingClientsSchema, setupClient } from "../clientSetup";
+import { clientSetupStatesSchema, missingClientsSchema, setupClient } from "../clientSetup";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -62,6 +62,8 @@ import { type ChannelDeclaration, okSchema } from "./common";
 /** Sign-ins: subscriptions and their accounts, custom API connections, where projects live, and integrations. */
 /** The computer that runs work a change is for; absent, it is this Mac's own. */
 const DEVICE = z.string().min(1).max(64).optional();
+/** The computer whose installs are read, named as `DEVICE` is. */
+const SETUP_PLACE = z.object({ deviceId: DEVICE });
 /** Returned when starting a sign-in on a computer that runs work; steps arrive as `inf:devices:sign-in`. */
 const signInStartedSchema = z.object({ signInId: signInIdSchema });
 
@@ -75,6 +77,20 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([DEVICE]),
     response: missingClientsSchema,
+  },
+  "inf:auth:has-wsl": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([SETUP_PLACE]),
+    response: z.boolean(),
+  },
+  "inf:auth:client-setups": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([SETUP_PLACE]),
+    response: clientSetupStatesSchema,
   },
   "inf:auth:install-client": {
     effect: "change",

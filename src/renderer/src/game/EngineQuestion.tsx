@@ -16,6 +16,7 @@ import type { HeadingRef } from "./GamePath";
 import { askAbout, chooseEngine, step as stepBy, useGamePath } from "./gamePathStore";
 import { FEATURE_WORDS, GENRE_WORDS, noteWords, STYLE_WORDS, targetWord } from "./gameWords";
 import { helpDraft, QuestionHead } from "./Question";
+import { fits, TextBox, useTalking } from "./TextBox";
 
 /**
  * Two suggestions with their reasons, then the person's own way: any listed
@@ -234,26 +235,20 @@ function EngineCard({
 
 function OtherEngine({ busy }: { busy: boolean }) {
   const [name, setName] = useState("");
+  const talking = useTalking();
   const id = useId();
+  const ready = name.trim() !== "" && fits(name, 80) && !talking;
   return (
     <form
       className="fm-game-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (name.trim()) void chooseEngine(engineNamed(name));
+        if (ready) void chooseEngine(engineNamed(name));
       }}
     >
       <label htmlFor={id}>{m.gameEngineOtherLabel()}</label>
-      <input
-        id={id}
-        className="fm-game-text"
-        value={name}
-        maxLength={80}
-        // biome-ignore lint/a11y/noAutofocus: the field opens on the person's own press.
-        autoFocus
-        onChange={(event) => setName(event.target.value)}
-      />
-      <Button type="submit" size="lg" disabled={!name.trim()} pending={busy}>
+      <TextBox id={id} marker="engine" value={name} max={80} autoFocus onChange={setName} />
+      <Button type="submit" size="lg" disabled={!ready} pending={busy}>
         {m.gameContinue()}
       </Button>
     </form>

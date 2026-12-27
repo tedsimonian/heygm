@@ -49,6 +49,7 @@ accountsArrivalAway	computer
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
 accountsClaudeChecking		
+accountsClaudeInWsl		
 accountsClaudeInstallFirst		
 accountsClaudeLoginCrashed	error	
 accountsClaudeLoginCrashedThere	error	
@@ -412,6 +413,14 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
+accountsSetupDownloading	client	
+accountsSetupFailed	client	
+accountsSetupFailedDownload	client	
+accountsSetupFailedTime	client	
+accountsSetupInstalling	client	
+accountsSetupReady	client	
+accountsSetupReadyClaude	client	
+accountsSetupWorking	client	
 accountsSignInNoAnswer	name	
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	
@@ -2662,6 +2671,8 @@ gameArtistMe
 gameArtistTitle		
 gameArtistWhy		
 gameAskHelp		
+gameAttach		
+gameAttachWhy		
 gameBack		
 gameBuildPart		
 gameBuildTitle		
@@ -2800,7 +2811,6 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeasMore		
-gameIdeasShow		
 gameKeepGoing		
 gameLanguageNone		
 gameLanguageTitle		
@@ -2883,7 +2893,6 @@ gamePathUnreadable
 gamePickMany		
 gamePictureFailed		
 gamePictureGone		
-gamePictureKindRefused		
 gamePictureMine		
 gamePictureOther		
 gamePictureTooLarge		
@@ -2980,6 +2989,7 @@ gameSmallExample
 gameSmallHint		
 gameSmallLabel		
 gameSmallMake		
+gameSpeak		
 gameSpeaksFirst	language	
 gameSpeaksMore		
 gameSpeaksPick		
@@ -3014,10 +3024,10 @@ gameStyleTitle
 gameStyleToon		
 gameStyleWhy		
 gameTitle		
+gameTooLong		
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
-gameWayPicture		
 gameWhole	step	
 gameWorkAgent		
 gameWorkCode		

@@ -29,6 +29,22 @@ When asked to implement, make the smallest change that works and add these deter
 - Offer an opt-in preview and copy action for concise notes. Include a bounded sequence of relevant state transitions, expected outcome and space for the tester's words. Exclude account IDs, chat, credentials, raw input streams and personal paths. Keep reports local unless the user has authorized collection.
 - Where approved data exists, use a denominator of players who reached the area with a comparable observation window. Check alternate routes, retries and build differences. Treat censored sessions as unknown. Without data, use a short observed session and clearly state sample size.
 
+## Play the whole game
+
+Parts that pass their own tests can still add up to a game nobody can play. Once a build has a start and an ending, have someone play the whole of it again as it grows, about every 20 merged changes and before anyone outside the team sees it.
+
+- Start from first launch in a clean profile, on the build a player would get. Use only the real controls. Do not open a screen by name, jump to a state or use a debug tool, because a missing way in is one of the faults to find.
+- Play it at the smallest window the game supports as well, and reach the buttons on the end screen.
+- Write one row per run: seed or map, length, how it ended and what caused that. Try about eight runs on different maps or choices where the game has them. If most end the same way or at the same minute, look for one rule deciding the whole game before tuning anything else.
+- List what stopped the fun, worst first. Say how far each run got. A run cut short is not a pass.
+- An automatic player can count endings over many runs. Rule out its own bad play before blaming the balance. It never judges fun.
+
+A game that needs many hours to finish may use real saves made by play at each chapter, with at least one unbroken run before a release.
+
+A test game must leave the person's computer alone. Run it in a window they agreed to or on a separate virtual screen, never in a hidden window on their own desktop. Give every run an end time, stop it when that passes and make sure the mouse and keyboard are free afterward.
+
+When players send notes, split each note into single points, join points that say the same thing and count them. Put broken rules before looks. Tell the players what changed and in which version.
+
 ## Recheck
 
 Replay from a clean start and from the shortcut. If they differ, reproduce the missing history. Check reset twice, inspect the copied note and verify the release configuration. Return observations, competing explanations and the next change that could disprove one. Avoid reporting a fix based on a drop-off graph alone.

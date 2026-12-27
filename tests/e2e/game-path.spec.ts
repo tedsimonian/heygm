@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { FILE_WORDS } from "../../src/shared/composer";
 import { PATH_STEPS } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import {
@@ -12,6 +14,7 @@ import {
   smallChange,
   smallChangeTurns,
 } from "./scenarios/smallChange";
+import { provideSpeech, waitForSpeechCapture } from "./speech";
 import { shownCard, stageAtRest } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -41,8 +44,16 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
     await test.step("start a game from a small idea", async () => {
       await page.locator("[data-open-game-path]").click();
       await picture(page, "1-new-game");
-      await page.locator('[data-game-way="help"]').click();
-      await page.getByLabel(m.gameNameLabel()).fill("Moth Post");
+      await expect(page.locator("[data-game-way]")).toHaveCount(2);
+      await page.locator('[data-game-way="idea"]').click();
+      await picture(page, "1b-start-from-an-idea");
+      // Someone with no idea presses twice, and types nothing.
+      await page.locator("[data-game-ideas]").click();
+      await expect(page.locator("[data-game-idea]")).toHaveCount(3);
+      await page.locator('[data-game-idea="action2d"]').click();
+      await expect(page.locator('[data-game-text="pitch"]')).toHaveValue(m.gameIdea1());
+      await picture(page, "1c-help-me-find-an-idea");
+      await page.locator('[data-game-text="name"]').fill("Moth Post");
       await page.keyboard.press("Enter");
       await at(page, "idea/levels");
       await picture(page, "2-levels");
@@ -91,9 +102,11 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await goOn(page);
     });
     await test.step("pick an idea and shape it", async () => {
+      // The idea told on the first screen is not asked again, and Back still shows it.
+      await at(page, "idea/genre");
+      await page.getByText(m.gameBack(), { exact: true }).click();
       await at(page, "idea/pitch");
       await picture(page, "4-idea");
-      await page.locator('[data-game-idea="action2d"]').click();
       await expect(page.getByRole("textbox")).toHaveValue(m.gameIdea1());
       await goOn(page);
       // The idea already says what kind of game it is.
@@ -301,6 +314,198 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
   }
 });
 
+/** What a person pasted here once, and lost the end of. */
+const FERRY =
+  "You steer a small ferry across a river at night. You pick up passengers, miss the rocks, and spend your coins on a better boat.";
+const LONG = `${FERRY}\n\n${"The river gets faster, and the fog comes in. ".repeat(60)}`.trim();
+const SPOKEN = "and a lighthouse keeper waves";
+
+test("a long idea, spoken words and files all arrive whole", async () => {
+  test.setTimeout(170_000);
+  const launched = await launchApp({ withMockProvider: true, voiceTranscript: SPOKEN });
+  try {
+    const { page, app } = launched;
+    await provideSpeech(page);
+    await voiceSettled(page);
+    const give = join(launched.userDataDir, "to-attach");
+    mkdirSync(give);
+    // e2e-fixture: input -- the files the person attaches to the idea.
+    writeFileSync(join(give, "river.png"), "a picture");
+    // e2e-fixture: input -- the files the person attaches to the idea.
+    writeFileSync(join(give, "My notes.txt"), "a page of notes");
+    const choose = (file: string) =>
+      app.evaluate(
+        ({ dialog }, path) => {
+          dialog.showOpenDialog = (async () => ({
+            canceled: false,
+            filePaths: [path],
+          })) as unknown as typeof dialog.showOpenDialog;
+        },
+        join(give, file),
+      );
+    const talk = async (box: Locator) => {
+      const before = (await box.inputValue()).trimEnd();
+      await box.press("End");
+      const row = page.locator("[data-game-box]").filter({ has: box });
+      await row.locator("[data-game-speak]").click();
+      await expect(row.locator("[data-dictation-mark]")).toHaveAttribute(
+        "data-dictation-mark",
+        "recording",
+      );
+      await waitForSpeechCapture(page);
+      await picture(page, "30-talking");
+      await row.getByRole("button", { name: m.uiVoiceAccept() }).click();
+      await expect(box).toHaveValue(before ? `${before} ${SPOKEN} ` : `${SPOKEN} `);
+    };
+    const pitch = page.locator('[data-game-text="pitch"]');
+    const name = page.locator('[data-game-text="name"]');
+    await test.step("paste the whole idea, talk, and add two files", async () => {
+      await page.locator("[data-open-game-path]").click();
+      await page.locator('[data-game-way="idea"]').click();
+      await expect(pitch).toBeFocused();
+      await pitch.fill(LONG);
+      await expect(pitch).toHaveValue(LONG);
+      await talk(pitch);
+      for (const file of ["river.png", "My notes.txt"]) {
+        await choose(file);
+        await page.locator("[data-game-attach]").click();
+        await expect(page.locator(`[data-game-file="${file}"]`)).toBeVisible();
+      }
+      await picture(page, "31-idea-with-files");
+    });
+    await test.step("leaving the screen keeps the idea and its files", async () => {
+      await pressKey(page.locator("[data-game-attach]"), "Escape");
+      await expect(page.locator("[data-game-path]")).toBeHidden();
+      await page.locator("[data-open-game-path]").click();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
+      await expect(page.locator("[data-game-file]")).toHaveCount(2);
+      // Two ideas pressed in a row: the second takes the first one's place, below the person's own words.
+      await page.locator("[data-game-ideas]").click();
+      for (const n of [0, 1]) await page.locator("[data-game-idea]").nth(n).click();
+      const second = await page.locator("[data-game-idea]").nth(1).innerText();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN}\n${second}`);
+      await pitch.fill(`${LONG} ${SPOKEN}`);
+    });
+    await test.step("a name that is too long is said to be, and never cut", async () => {
+      await name.fill(FERRY);
+      await expect(name).toHaveValue(FERRY);
+      await expect(page.getByText(m.gameTooLong())).toBeVisible();
+      await expect(page.locator("[data-game-start]")).toBeDisabled();
+      await picture(page, "32-name-too-long");
+      await name.fill("");
+      await talk(name);
+      await name.fill("Little Ferry");
+      await page.locator("[data-game-start]").click();
+      await at(page, "idea/levels");
+      await expect(page.locator("[data-game-error]")).toHaveCount(0);
+    });
+    const folder = join(launched.userDataDir, "fleet", "little-ferry");
+    await test.step("walk on to Demo with long answers", async () => {
+      await page.locator("[data-game-all-new]").click();
+      await goOn(page);
+      for (const place of ["purpose", "hours", "platforms", "gameLanguages"]) {
+        await at(page, `idea/${place}`);
+        await page.locator("[data-game-skip]").click();
+      }
+      await at(page, "idea/genre");
+      await answer(page, "action2d").check();
+      await goOn(page);
+      for (const place of ["feelings", "features"]) {
+        await at(page, `idea/${place}`);
+        await page.locator("[data-game-skip]").click();
+      }
+      await at(page, "idea/retry");
+      const retry = page.locator('[data-game-text="retry"]');
+      await retry.fill(LONG);
+      await talk(retry);
+      await picture(page, "33-long-retry");
+      await goOn(page);
+      await at(page, "idea/pictures");
+      await expect(page.locator(`[data-game-file="river.png"]`)).toBeVisible();
+      await expect(page.locator(`[data-game-file="My-notes.txt"]`)).toBeVisible();
+      await picture(page, "34-files-kept");
+      await goOn(page);
+      await page.locator("[data-game-skip]").click();
+      await page.locator("[data-game-go-on]").click();
+      for (let n = 0; n < 2; n++) await page.locator("[data-game-skip]").click();
+      await at(page, "prototype/engine");
+      await page.locator('[data-game-engine-way="other"]').click();
+      const engine = page.locator('[data-game-text="engine"]');
+      await engine.fill(FERRY);
+      await expect(engine).toHaveValue(FERRY);
+      await expect(page.getByText(m.gameTooLong())).toBeVisible();
+      await engine.fill("");
+      await talk(engine);
+      await picture(page, "35-engine");
+      await engine.press("Enter");
+      await at(page, "prototype/engineReady");
+      await goOn(page);
+      await at(page, "prototype/roughGame");
+      await pressKey(answer(page, "change"), "Space");
+      const change = page.locator('[data-game-text="small-change"]');
+      await change.fill(FERRY);
+      await talk(change);
+      await choose("river.png");
+      await page.locator("[data-game-box]").getByRole("button", { name: FILE_WORDS.add }).click();
+      await expect(change).toHaveValue(`${FERRY} ${SPOKEN} game/art/river-2.png`);
+      await picture(page, "36-small-change");
+      await answer(page, "yes").check();
+      await goOn(page);
+      await page.locator("[data-game-go-on]").click();
+      for (const place of [
+        "plan/size",
+        "plan/style",
+        "plan/palette",
+        "plan/artist",
+        "plan/gamePlan",
+      ]) {
+        await at(page, place);
+        await page.locator("[data-game-skip]").click();
+      }
+      await page.locator("[data-game-go-on]").click();
+      await at(page, "build/gamePart");
+      await page.locator("[data-game-skip]").click();
+      await page.locator("[data-game-go-on]").click();
+      await at(page, "demo/demoGame");
+      await picture(page, "37-demo");
+    });
+    await test.step("the game's files hold every word", async () => {
+      const read = (file: string) => readFileSync(join(folder, "game", file), "utf8");
+      const saved = JSON.parse(read("journey.json"));
+      expect(saved.answers.pitch).toBe(`${LONG} ${SPOKEN}`);
+      expect(saved.answers.retry).toBe(`${LONG} ${SPOKEN}`);
+      expect(read("concept.md")).toContain("spend your coins on a better boat.");
+      expect(read("concept.md")).toContain("My-notes.txt");
+      expect(read("art/My-notes.txt")).toBe("a page of notes");
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("an existing game opens from its folder", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page, app } = launched;
+    const folder = join(launched.userDataDir, "old-ferry");
+    mkdirSync(folder);
+    execFileSync("git", ["init", "-q", folder]);
+    await app.evaluate(({ dialog }, path) => {
+      dialog.showOpenDialog = (async () => ({
+        canceled: false,
+        filePaths: [path],
+      })) as unknown as typeof dialog.showOpenDialog;
+    }, folder);
+    await page.locator("[data-open-game-path]").click();
+    await page.locator('[data-game-way="existing"]').click();
+    await at(page, "idea/levels");
+    await expect(page.getByRole("button", { name: "old-ferry", exact: true })).toBeVisible();
+    await picture(page, "40-existing");
+  } finally {
+    await launched.close();
+  }
+});
+
 test("the first version starts from its button, with nothing to send", async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ withMockProvider: true });
@@ -345,9 +550,9 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
     await page.locator("[data-open-game-path]").click();
     await page.getByRole("button", { name: /Moth Post/ }).click();
     await at(page, "prototype/roughGame");
-    await expect(page.locator("[data-game-small-change]")).toHaveCount(0);
+    await expect(page.locator('[data-game-text="small-change"]')).toHaveCount(0);
     await pressKey(answer(page, "change"), "Space");
-    const words = page.locator("[data-game-small-change]");
+    const words = page.locator('[data-game-text="small-change"]');
     await expect(words).toBeVisible();
     await picture(page, "22-small-change");
     await words.fill(SMALL_CHANGE_WORDS);
