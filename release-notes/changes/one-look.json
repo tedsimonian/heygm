@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "one-look",
+      "kind": "improvement",
+      "area": "other",
+      "title": "One look for every button, list and box",
+      "body": "Dropdowns, checkboxes, sliders, switches, buttons and text fields share one look made for HeyGM, in Dark, Light and every theme. The small text is larger, groups in a dropdown stand in a box under their own name, and Escape closes an open list without leaving the page.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

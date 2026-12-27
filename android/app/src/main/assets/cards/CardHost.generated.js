@@ -396002,7 +396002,7 @@ ${FRAME_TAG_SCRIPT}
       return;
     }
     if (event.key !== "Escape" || !caps.escape || event.repeat || quieted === event) return;
-    if (document.querySelector("dialog:modal, :popover-open")) return;
+    if (document.querySelector("dialog:modal, :popover-open, select:open")) return;
     if (target && target.tagName === "INPUT" && target.type === "search" && target.value !== "") return;
     post({ type: "escape" });
   });`;
@@ -398781,7 +398781,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-UPlfr2K2pdW7cuR5C6f+Sk/vyJfN/FXzhFLPqG+Xkpk=";
+  const FRAME_BRIDGE_SHA256 = "sha256-tAOAXGmkqV/FVBmi+5XROZKtXaqSOehQvYe3c8PDujM=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -405308,6 +405308,346 @@ ${FRAME_KEYBOARD_SCRIPT}
   function drawnParts(html) {
     return withWordings(withTradeoffCharts(withAppParts(html)));
   }
+  const controlsCss = `/*
+ * The parts a person fills in: dropdowns, checkboxes, radios, sliders and
+ * number fields (design skill README, "Controls"). Each rule names the plain
+ * element, so every screen and card has one look without styling its own, and
+ * a screen sets only a control's width. \`:where\` keeps the rules weaker than
+ * any class. A dropdown stays a real select, so its keys, its form value and
+ * what a screen reader says are the browser's own.
+ */
+:root,
+[data-theme] {
+  --control-height: 40px;
+  --control-line: color-mix(in srgb, var(--fg-1) 22%, var(--bg-0));
+  --control-edge: var(--acrylic-border);
+  --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 3h2v2H1zM3 5h2v2H3zM5 7h2v2H5zM7 5h2v2H7zM9 3h2v2H9z'/%3E%3C/svg%3E");
+  --control-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6h2v2H1zM3 8h2v2H3zM5 6h2v2H5zM7 4h2v2H7zM9 2h2v2H9z'/%3E%3C/svg%3E");
+}
+
+/* ---------- dropdown ---------- */
+:where(select) {
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0 14px 0 var(--space-4);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--surface-input);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+:where(select:dir(rtl)) {
+  padding: 0 var(--space-4) 0 14px;
+}
+:where(select:hover:enabled) {
+  border-color: var(--control-edge);
+}
+:where(select:focus-visible) {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+:where(select:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+@supports (appearance: base-select) {
+  :where(select:not([multiple], [size])) {
+    appearance: base-select;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+    box-sizing: border-box;
+    min-width: anchor-size(self-inline);
+    max-width: min(480px, calc(100vw - 2 * var(--space-4)));
+    max-height: 340px;
+    margin-block: 6px;
+    padding: 6px;
+    border: 2px solid var(--control-edge);
+    border-radius: var(--radius-m);
+    background: var(--bg-2);
+    color: var(--fg-1);
+    box-shadow: var(--shadow-2);
+    scrollbar-width: thin;
+    scrollbar-color: var(--control-edge) transparent;
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+      opacity var(--dur-fast),
+      translate var(--dur-fast) var(--ease-out),
+      display var(--dur-fast) allow-discrete,
+      overlay var(--dur-fast) allow-discrete;
+  }
+  select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  select::picker-icon {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--fg-3);
+    mask: var(--control-chevron);
+    transition: rotate var(--dur-fast) var(--ease-out);
+  }
+  select:open {
+    border-color: var(--control-edge);
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+  :where(select option) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: var(--radius-s);
+    color: var(--fg-2);
+    font-family: inherit;
+    font-size: var(--text-base);
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    outline: none;
+  }
+  select option:is(:hover, :focus-visible):enabled {
+    background: var(--bg-3);
+    color: var(--fg-1);
+    box-shadow: none;
+  }
+  select option:checked {
+    background: var(--accent-dim);
+    color: var(--fg-1);
+  }
+  select option:disabled {
+    color: var(--fg-3);
+    cursor: default;
+  }
+  select option::checkmark {
+    content: "";
+    order: 1;
+    flex: none;
+    margin-inline-start: auto;
+    width: 12px;
+    height: 12px;
+    background: var(--ok);
+    mask: var(--control-tick);
+  }
+  /* A group is a box of its own: its name on a band that stays in sight
+     while the group scrolls, its options under it (core/SelectGroup). */
+  select optgroup {
+    display: block;
+    border: 2px solid var(--control-line);
+    border-radius: var(--radius-s);
+    background: var(--bg-1);
+    overflow: clip;
+    font: inherit;
+  }
+  select optgroup:not(:first-child) {
+    margin-top: var(--space-2);
+  }
+  select optgroup:not(:last-child) {
+    margin-bottom: var(--space-2);
+  }
+  select optgroup + optgroup {
+    margin-top: 0;
+  }
+  select optgroup legend {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 6px 10px;
+    border-bottom: 2px solid var(--control-line);
+    background: var(--bg-3);
+    color: var(--fg-1);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  select optgroup option {
+    border-radius: 0;
+    padding-inline-start: 20px;
+  }
+}
+
+/* ---------- checkbox and radio ---------- */
+:where(input:is([type="checkbox"], [type="radio"])) {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--control-edge);
+  border-radius: var(--radius-s);
+  background: var(--surface-input);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+:where(input[type="radio"]) {
+  border-radius: 50%;
+}
+:where(input:is([type="checkbox"], [type="radio"]):disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+:where(input[type="checkbox"]:is(:checked, :indeterminate)) {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+:where(input[type="checkbox"])::before {
+  content: none;
+}
+:where(input[type="checkbox"]:checked)::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--on-accent);
+  mask: var(--control-tick);
+}
+:where(input[type="checkbox"]:indeterminate)::before {
+  content: "";
+  width: 10px;
+  height: 2px;
+  background: var(--on-accent);
+  mask: none;
+}
+:where(input[type="radio"]:checked) {
+  border-color: var(--accent);
+}
+:where(input[type="radio"]:checked)::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- slider ---------- */
+/* The filled part follows the thumb by a view timeline, so no script writes the value into a style. */
+@property --range-filled {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@keyframes range-filled {
+  from {
+    --range-filled: 0%;
+  }
+  to {
+    --range-filled: 100%;
+  }
+}
+:where(input[type="range"]) {
+  timeline-scope: --range-thumb;
+  animation: range-filled linear both;
+  animation-timeline: --range-thumb;
+  animation-range: contain;
+  animation-direction: reverse;
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  cursor: pointer;
+}
+:where(input[type="range"]:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--range-filled),
+    var(--control-line) var(--range-filled)
+  );
+}
+input[type="range"]:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--accent) var(--range-filled),
+    var(--control-line) var(--range-filled)
+  );
+}
+input[type="range"]::-webkit-slider-thumb {
+  view-timeline: --range-thumb inline;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--fg-1);
+}
+
+/* ---------- number ---------- */
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* ---------- scrollbar ---------- */
+/* A square-cornered bar with no arrows, on nothing: a scroller that hides its bar still does. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--radius-s);
+  background: var(--control-line) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fg-3);
+}
+`;
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
 [data-in-place-reveal="drift"] {
   animation: in-place-reveal var(--dur-fast) var(--ease-out);
@@ -405414,7 +405754,7 @@ details[open]::details-content {
   --line-2: rgba(47, 38, 48, 0.34);
   --fg-1: #2a212c;
   --fg-2: #5e525f;
-  --fg-3: #776a78;
+  --fg-3: #6e6270;
   --accent: #0f6b4c;
   --accent-strong: #0a5139;
   --accent-hover: #0a5139; /* halfway to --accent-strong: --accent-strong itself leaves --on-accent at 3.8:1 */
@@ -405794,13 +406134,13 @@ details[open]::details-content {
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
     var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
-  --text-xs: 12px; /* micro labels, uppercase tracked */
-  --text-sm: 13px; /* secondary, metadata */
-  --text-base: 14.5px; /* body */
-  --text-md: 17px; /* card titles, input text */
-  --text-lg: 21px; /* section titles */
-  --text-xl: 30px; /* card headlines */
-  --text-display: 46px; /* null-state greeting */
+  --text-xs: 14px; /* micro labels, uppercase tracked */
+  --text-sm: 14px; /* secondary, metadata */
+  --text-base: 15px; /* body */
+  --text-md: 16px; /* card titles, input text */
+  --text-lg: 19px; /* section titles */
+  --text-xl: 26px; /* card headlines */
+  --text-display: 40px; /* null-state greeting */
   --leading-tight: 1.15;
   --leading-body: 1.55;
   --tracking-label: 0.09em; /* uppercase micro labels */
@@ -406311,7 +406651,7 @@ a:hover {
   .inf-plan-steps li > span { color: var(--fg-1); }
   /* A part's careful review tick, under its start and condition lines, and the planner's reason for recommending it. */
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
-  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
+  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(20px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
   /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
   .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
@@ -406398,35 +406738,33 @@ a:hover {
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: var(--space-2); border-bottom: 1px solid var(--line-1); text-align: start; }
   th { color: var(--fg-1); font-weight: 500; }
-  input, select, textarea {
+  /* A dropdown, checkbox, radio and slider take their look from design/controls.css. */
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea) {
+    min-height: var(--control-height); max-width: 100%;
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
-    background: var(--surface-input); border: 1px solid var(--line-1);
-    border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); outline: none;
+    background: var(--surface-input); border: 2px solid var(--control-line);
+    border-radius: var(--radius-m); padding: 8px 14px; outline: none;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--line-2); box-shadow: var(--focus-ring); }
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea):focus { border-color: var(--control-edge); box-shadow: var(--focus-ring); }
   /* Questions in the body (inline decisions, contract 4.22): a fieldset is
      one question, its legend the ask and each option a row of its own. The
      author may present a question however it reads best; these rules only
      keep a plain form on-brand. */
   fieldset {
     min-width: 0; margin: 0 0 var(--space-2); padding: var(--space-1) var(--space-3) var(--space-3);
-    border: 1px solid var(--line-1); border-radius: var(--radius-m);
+    border: 2px solid var(--control-line); border-radius: var(--radius-m);
   }
   legend { padding: 0 var(--space-1); color: var(--fg-1); font-weight: 500; }
-  input:is([type="radio"], [type="checkbox"], [type="range"]) {
-    padding: 0; border: none; background: none; accent-color: var(--accent);
-  }
-  input:is([type="radio"], [type="checkbox"]) { flex: none; margin: 0; }
   /* An option row is one paragraph with a hanging indent: the box sits in
      the indent, so its words, a linked task key and its tags flow as text and
      a wrapped line starts under the first word. A flex row made each of those
      pieces a column of its own. */
   label:has(> input:is([type="radio"], [type="checkbox"])) {
-    display: flow-root; padding-inline-start: calc(13px + var(--space-2)); cursor: pointer;
+    display: flow-root; padding-block: 6px; padding-inline-start: calc(20px + var(--space-2)); cursor: pointer;
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
-    float: inline-start; margin-block-start: calc((1lh - 13px) / 2);
-    margin-inline-start: calc(-13px - var(--space-2));
+    float: inline-start; margin-block-start: calc((1lh - 20px) / 2);
+    margin-inline-start: calc(-20px - var(--space-2));
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) + label { margin-top: var(--space-1); }
   /* A Build row's choices sit on one line, where the stacked rows' gap would lower all but the first. */
@@ -406454,7 +406792,7 @@ a:hover {
   .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
     float: none; position: absolute; margin: 0;
     inset-block-start: var(--space-2); inset-inline-start: var(--space-2);
-    border-radius: 50%; background: var(--bg-1); box-shadow: 0 0 0 3px var(--bg-1);
+    box-shadow: 0 0 0 3px var(--bg-1);
   }
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
     display: block; margin-top: var(--space-1);
@@ -406472,10 +406810,10 @@ a:hover {
      the question takes the ring away. */
   label[data-inf-default-label]::after { content: "${DEFAULT_WORDS}"; }
   input[data-inf-default-ring]:is([type="radio"], [type="checkbox"]) {
-    appearance: none; box-sizing: border-box; width: 13px; height: 13px;
-    border: 1.5px solid var(--accent); border-radius: 50%; background: transparent;
+    appearance: none; box-sizing: border-box; width: 20px; height: 20px;
+    border: 2px solid var(--accent); border-radius: 50%; background: transparent;
   }
-  input[data-inf-default-ring][type="checkbox"] { border-radius: 3px; }
+  input[data-inf-default-ring][type="checkbox"] { border-radius: var(--radius-s); }
   /* What the code does now (data-inf-current, INF-3598): the same pill in
      outline only, leading the option's words, while Recommended follows them;
      each pill stays whole on its line. */
@@ -406599,7 +406937,7 @@ a:hover {
      the row's words, or full width under a select. */
   textarea[data-inf-write-in-field] {
     display: block; min-height: 0; max-height: calc(3lh + 2 * var(--space-1) + 2px);
-    margin: var(--space-1) 0 0; margin-inline-start: calc(13px + var(--space-2)); width: calc(100% - 13px - var(--space-2));
+    margin: var(--space-1) 0 0; margin-inline-start: calc(20px + var(--space-2)); width: calc(100% - 20px - var(--space-2));
     padding: var(--space-1) var(--space-3); font-size: var(--text-sm); line-height: var(--leading-body);
     resize: none; field-sizing: content;
   }
@@ -406614,9 +406952,9 @@ a:hover {
   [data-inf-write-in-count][data-inf-band="over"] { color: var(--warn); }
   [data-inf-write-in-count][hidden] { display: none; }
   button, [data-inf-action] {
-    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 500;
-    color: var(--fg-1); background: transparent; border: 1px solid var(--line-2);
-    border-radius: var(--radius-m); padding: var(--space-1) var(--space-3); cursor: pointer;
+    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600;
+    color: var(--fg-1); background: transparent; border: 2px solid var(--control-edge);
+    border-radius: var(--radius-m); padding: 5px var(--space-3); cursor: pointer;
     transition: background var(--dur-fast) var(--ease-out);
   }
   /* A tab takes no corners from the button above: an author's underline under its words
@@ -406636,6 +406974,7 @@ a:hover {
       typographyCss,
       spacingCss,
       effectsCss,
+      controlsCss,
       revealsCss,
       frameFontFaces(),
       FRAME_BASE_STYLE
@@ -419867,7 +420206,7 @@ svg { ${pinned} }
     { name: "--line-2", dark: "rgba(246, 240, 234, 0.28)", light: "rgba(47, 38, 48, 0.34)" },
     { name: "--fg-1", dark: "#f6f0ea", light: "#2a212c" },
     { name: "--fg-2", dark: "#c8bfc9", light: "#5e525f" },
-    { name: "--fg-3", dark: "#a297a6", light: "#776a78" },
+    { name: "--fg-3", dark: "#a297a6", light: "#6e6270" },
     { name: "--accent", dark: "#7fd8b5", light: "#0f6b4c" },
     { name: "--accent-strong", dark: "#5cc49c", light: "#0a5139" },
     { name: "--accent-hover", dark: "#9be3c7", light: "#0a5139" },

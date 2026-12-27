@@ -108,14 +108,6 @@ function SignInList({
                     value={signIn.automatic ? "automatic" : "ask"}
                     disabled={!signIn.id || busy(signIn.site)}
                     onChange={(event) => onAutomatic(signIn, event.target.value === "automatic")}
-                    style={{
-                      font: "inherit",
-                      color: "var(--fg-1)",
-                      background: "var(--bg-2)",
-                      border: "1px solid var(--line-2)",
-                      borderRadius: "var(--radius-s)",
-                      padding: "var(--space-1) var(--space-2)",
-                    }}
                   >
                     <option value="ask">{ASK_EACH_TIME_LABEL}</option>
                     <option value="automatic">{USE_WITHOUT_ASKING_LABEL}</option>

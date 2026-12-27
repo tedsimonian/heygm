@@ -1,5 +1,6 @@
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "@shared/plugins/bridge";
 import { frameFontUrl, PANEL_ROOT_ID } from "@shared/plugins/frameDocument";
+import controlsCss from "../../design/controls.css?raw";
 import revealsCss from "../../design/reveals.css?raw";
 import colorsCss from "../../design/tokens/colors.css?raw";
 import effectsCss from "../../design/tokens/effects.css?raw";
@@ -468,7 +469,7 @@ export const FRAME_BASE_STYLE = `
   .inf-plan-steps li > span { color: var(--fg-1); }
   /* A part's careful review tick, under its start and condition lines, and the planner's reason for recommending it. */
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
-  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
+  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(20px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
   /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
   .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
@@ -555,35 +556,33 @@ export const FRAME_BASE_STYLE = `
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: var(--space-2); border-bottom: 1px solid var(--line-1); text-align: start; }
   th { color: var(--fg-1); font-weight: 500; }
-  input, select, textarea {
+  /* A dropdown, checkbox, radio and slider take their look from design/controls.css. */
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea) {
+    min-height: var(--control-height); max-width: 100%;
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
-    background: var(--surface-input); border: 1px solid var(--line-1);
-    border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); outline: none;
+    background: var(--surface-input); border: 2px solid var(--control-line);
+    border-radius: var(--radius-m); padding: 8px 14px; outline: none;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--line-2); box-shadow: var(--focus-ring); }
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea):focus { border-color: var(--control-edge); box-shadow: var(--focus-ring); }
   /* Questions in the body (inline decisions, contract 4.22): a fieldset is
      one question, its legend the ask and each option a row of its own. The
      author may present a question however it reads best; these rules only
      keep a plain form on-brand. */
   fieldset {
     min-width: 0; margin: 0 0 var(--space-2); padding: var(--space-1) var(--space-3) var(--space-3);
-    border: 1px solid var(--line-1); border-radius: var(--radius-m);
+    border: 2px solid var(--control-line); border-radius: var(--radius-m);
   }
   legend { padding: 0 var(--space-1); color: var(--fg-1); font-weight: 500; }
-  input:is([type="radio"], [type="checkbox"], [type="range"]) {
-    padding: 0; border: none; background: none; accent-color: var(--accent);
-  }
-  input:is([type="radio"], [type="checkbox"]) { flex: none; margin: 0; }
   /* An option row is one paragraph with a hanging indent: the box sits in
      the indent, so its words, a linked task key and its tags flow as text and
      a wrapped line starts under the first word. A flex row made each of those
      pieces a column of its own. */
   label:has(> input:is([type="radio"], [type="checkbox"])) {
-    display: flow-root; padding-inline-start: calc(13px + var(--space-2)); cursor: pointer;
+    display: flow-root; padding-block: 6px; padding-inline-start: calc(20px + var(--space-2)); cursor: pointer;
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
-    float: inline-start; margin-block-start: calc((1lh - 13px) / 2);
-    margin-inline-start: calc(-13px - var(--space-2));
+    float: inline-start; margin-block-start: calc((1lh - 20px) / 2);
+    margin-inline-start: calc(-20px - var(--space-2));
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) + label { margin-top: var(--space-1); }
   /* A Build row's choices sit on one line, where the stacked rows' gap would lower all but the first. */
@@ -611,7 +610,7 @@ export const FRAME_BASE_STYLE = `
   .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
     float: none; position: absolute; margin: 0;
     inset-block-start: var(--space-2); inset-inline-start: var(--space-2);
-    border-radius: 50%; background: var(--bg-1); box-shadow: 0 0 0 3px var(--bg-1);
+    box-shadow: 0 0 0 3px var(--bg-1);
   }
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
     display: block; margin-top: var(--space-1);
@@ -629,10 +628,10 @@ export const FRAME_BASE_STYLE = `
      the question takes the ring away. */
   label[data-inf-default-label]::after { content: "${DEFAULT_WORDS}"; }
   input[data-inf-default-ring]:is([type="radio"], [type="checkbox"]) {
-    appearance: none; box-sizing: border-box; width: 13px; height: 13px;
-    border: 1.5px solid var(--accent); border-radius: 50%; background: transparent;
+    appearance: none; box-sizing: border-box; width: 20px; height: 20px;
+    border: 2px solid var(--accent); border-radius: 50%; background: transparent;
   }
-  input[data-inf-default-ring][type="checkbox"] { border-radius: 3px; }
+  input[data-inf-default-ring][type="checkbox"] { border-radius: var(--radius-s); }
   /* What the code does now (data-inf-current, INF-3598): the same pill in
      outline only, leading the option's words, while Recommended follows them;
      each pill stays whole on its line. */
@@ -756,7 +755,7 @@ export const FRAME_BASE_STYLE = `
      the row's words, or full width under a select. */
   textarea[data-inf-write-in-field] {
     display: block; min-height: 0; max-height: calc(3lh + 2 * var(--space-1) + 2px);
-    margin: var(--space-1) 0 0; margin-inline-start: calc(13px + var(--space-2)); width: calc(100% - 13px - var(--space-2));
+    margin: var(--space-1) 0 0; margin-inline-start: calc(20px + var(--space-2)); width: calc(100% - 20px - var(--space-2));
     padding: var(--space-1) var(--space-3); font-size: var(--text-sm); line-height: var(--leading-body);
     resize: none; field-sizing: content;
   }
@@ -771,9 +770,9 @@ export const FRAME_BASE_STYLE = `
   [data-inf-write-in-count][data-inf-band="over"] { color: var(--warn); }
   [data-inf-write-in-count][hidden] { display: none; }
   button, [data-inf-action] {
-    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 500;
-    color: var(--fg-1); background: transparent; border: 1px solid var(--line-2);
-    border-radius: var(--radius-m); padding: var(--space-1) var(--space-3); cursor: pointer;
+    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600;
+    color: var(--fg-1); background: transparent; border: 2px solid var(--control-edge);
+    border-radius: var(--radius-m); padding: 5px var(--space-3); cursor: pointer;
     transition: background var(--dur-fast) var(--ease-out);
   }
   /* A tab takes no corners from the button above: an author's underline under its words
@@ -796,6 +795,7 @@ export function frameStylesheet(): string {
     typographyCss,
     spacingCss,
     effectsCss,
+    controlsCss,
     revealsCss,
     frameFontFaces(),
     FRAME_BASE_STYLE,
@@ -854,6 +854,7 @@ export function panelStylesheet(autoHeight = false): string {
     typographyCss,
     spacingCss,
     effectsCss,
+    controlsCss,
     revealsCss,
     frameFontFaces(),
     PANEL_BASE_STYLE,

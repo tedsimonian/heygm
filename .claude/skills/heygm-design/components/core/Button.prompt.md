@@ -5,7 +5,7 @@ The standard action button; primary is an ice-cyan fill with dark text, everythi
 ```
 Variants: primary / secondary (hairline) / ghost / danger (outline).
 Under the pointer a primary fills `--accent-hover`, on which its `--on-accent` words still read at least 4.5:1; never `--accent-strong`, which drops Light's dark words below that (`docs/themes.md`, "Words on the accent").
-Sizes sm/md/lg.
+Sizes sm/md/lg: 34, 40 and 52px high.
 Sentence case labels, never uppercase.
 
 A button may show the key that presses it (`keys`), inside the button after its label: quiet mono at `--text-sm`, in the button's own text color at six tenths, with no keycap, border or extra padding.
