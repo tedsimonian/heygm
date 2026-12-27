@@ -20,7 +20,7 @@ The map is one committed file. HeyGM runs its commands from the game's folder, o
       "run": "node --test test/score.test.js",
       "mustFail": "node --test test/score.broken.test.js"
     },
-    { "id": "first-round", "kind": "play", "what": "A player can start, score and lose", "run": "node test/play.js", "seconds": 180 }
+    { "id": "first-round", "kind": "play", "what": "A player can walk and jump", "plan": "play/first-round.json" }
   ],
   "actions": [
     { "id": "clear-row", "does": "Fill a row to clear it", "checks": ["score", "first-round"] }
@@ -49,7 +49,7 @@ The map is one committed file. HeyGM runs its commands from the game's folder, o
 ## Playing the game
 A `play` check does what a player does: press keys, wait for the game to answer, and read what happened. Reading the score from the code is a `rules` check.
 
-For a web page, or a Linux program on a Linux computer, let HeyGM play: give the check a `plan` file in place of `run`, such as `"plan": "play/first-round.json"`. HeyGM asks the person, presses the keys, looks at the pictures and also catches a freeze, a blank picture, errors in the log and slow drawing. It then plays once more with no keys, and that play must fail, so a plan that would pass with nobody playing proves nothing.
+For a web page, or a Linux program on a Linux computer, write a `plan` and let HeyGM play it in the app's own browser. A script of your own needs a tool such as Playwright, which the person's computer often lacks, even when yours has it. Write one only for what a plan cannot see, with tools the project already names. HeyGM asks the person, presses the keys, looks at the pictures and also catches a freeze, a blank picture, errors in the log and slow drawing. It then plays once more with no keys, and that play must fail, so a plan that would pass with nobody playing proves nothing.
 
 ```json
 {
