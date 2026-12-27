@@ -6782,6 +6782,7 @@
 "settingsAutomationTurnOnLabel" = "この自動化をオンにする";
 "settingsAutomationTurnOnQuestion" = "このジョブをオンにしますか？";
 "settingsAutomationUnreadable" = "自動化を今は読み込めません。";
+"settingsAutomationUnsaved" = "保存していない変更があります";
 "settingsAutomationUpdateForTimes" = "この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。";
 "settingsAutomationUpdateHomeForTimes" = "自動化に1日複数の時刻を設定する前に、GMがいるコンピューターのHeyGMをアップデートしてください。";
 "settingsAutomationUseOnNote" = "設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。";

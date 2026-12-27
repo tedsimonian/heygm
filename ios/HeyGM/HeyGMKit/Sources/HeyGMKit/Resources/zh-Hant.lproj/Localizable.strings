@@ -6782,6 +6782,7 @@
 "settingsAutomationTurnOnLabel" = "開啟這項自動化";
 "settingsAutomationTurnOnQuestion" = "要開啟這個任務嗎？";
 "settingsAutomationUnreadable" = "目前無法讀取你的自動化。";
+"settingsAutomationUnsaved" = "變更尚未儲存";
 "settingsAutomationUpdateForTimes" = "此自動化每天執行多次，此版本的應用程式無法顯示。請更新應用程式後再變更它。";
 "settingsAutomationUpdateHomeForTimes" = "在為自動化設定每天多個時間之前，請先更新你的 GM 所在的電腦上的 HeyGM。";
 "settingsAutomationUseOnNote" = "它的整合在 設定 → 整合 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。";

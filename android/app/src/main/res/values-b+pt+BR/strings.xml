@@ -8055,6 +8055,7 @@
     <string name="settingsAutomationTurnOnLabel">Ativar esta automação</string>
     <string name="settingsAutomationTurnOnQuestion">Ativar esta tarefa?</string>
     <string name="settingsAutomationUnreadable">Não é possível ler suas automações agora.</string>
+    <string name="settingsAutomationUnsaved">Alterações não salvas</string>
     <string name="settingsAutomationUpdateForTimes">Esta automação roda várias vezes ao dia, o que esta versão do app não consegue mostrar. Atualize o app para alterá-la.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Atualize o HeyGM no computador onde seu GM mora antes de dar a uma automação vários horários por dia.</string>
     <string name="settingsAutomationUseOnNote">O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.</string>

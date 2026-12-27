@@ -327,7 +327,13 @@
           "ar-XB home/crewmate-tab-streaming",
           "en-XA home/crewmate-tab-pending-send",
           "pl home/crew-remote-away",
-          "en-XA home/crew-planes"
+          "en-XA home/crew-planes",
+          "ar-XB home/usage-cost-filters",
+          "pl home/usage-cost-filters",
+          "en-XA home/usage-cost-filters",
+          "en-XA home/fact-labels",
+          "pl home/fact-labels",
+          "ar-XB home/fact-labels"
         ],
         "issues": [
           "span vertical overflow"
@@ -627,7 +633,10 @@
           "ar-XB home/card-find-step-refind",
           "pl home/card-find-step-refind",
           "en-XA home/card-find-step-refind",
-          "en-XA home/card-thread-fold"
+          "en-XA home/card-thread-fold",
+          "en-XA home/thread-who-column",
+          "pl home/thread-who-column",
+          "ar-XB home/thread-who-column"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -645,11 +654,8 @@
         "on": [
           "ar-XB home/sent-rows",
           "ar-XB home/thread-settings-caret",
-          "ar-XB home/thread-who-column",
           "pl home/sent-rows",
-          "pl home/thread-settings-caret",
-          "pl home/thread-who-column",
-          "en-XA home/thread-who-column"
+          "pl home/thread-settings-caret"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -771,20 +777,6 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/usage-cost-filters",
-          "pl home/usage-cost-filters",
-          "en-XA home/usage-cost-filters",
-          "en-XA home/fact-labels",
-          "pl home/fact-labels",
-          "ar-XB home/fact-labels"
-        ],
-        "issues": [
-          "span vertical overflow",
-          "span vertical overflow"
         ]
       },
       {

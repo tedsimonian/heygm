@@ -17,7 +17,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
-const WORDS = "Walk through the harbor at night and list what looks wrong.";
+const WORDS = "Walk the moth along the harbor wall and list each spot where it gets stuck.";
 
 async function openJobs(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -43,6 +43,8 @@ test("a new job keeps its words, says what is missing, and picks a day by keys",
       await focusOn(words);
       await typeInto(words, WORDS);
       await expect(tab.getByRole("alert")).toHaveCount(0);
+      // Starting clean is offered at once, not only after coming back.
+      await expect(tab.locator("[data-automation-discard]")).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(tab).toHaveCount(0);
       tab = await openJobs(page);
@@ -65,6 +67,16 @@ test("a new job keeps its words, says what is missing, and picks a day by keys",
       await expect(tab.getByRole("dialog")).toHaveCount(0);
       await expect(day).toBeFocused();
       await page.keyboard.press("Enter");
+      await expect(held).toHaveCount(1);
+      await page.keyboard.press("Enter");
+      // The first minute of today has passed: the page says so and goes to the time.
+      const time = tab.getByLabel(m.settingsAutomationTimeOfDay(), { exact: true });
+      await time.fill("00:00");
+      await pressKey(tab.locator("[data-automation-enable]"), "Enter");
+      await expect(tab.getByRole("alert")).toHaveText(m.settingsAutomationPassed());
+      await expect(time).toBeFocused();
+      await pressKey(day, "Enter");
+      await expect(held).toHaveCount(1);
       await page.keyboard.press("PageDown");
       await page.keyboard.press("ArrowRight");
       await expect(held).not.toHaveAttribute("data-day", today ?? "");
@@ -82,6 +94,16 @@ test("a new job keeps its words, says what is missing, and picks a day by keys",
       await expect(row.getByRole("button")).toBeFocused();
       await expect(row.getByRole("switch")).toBeChecked();
       await expect(add).toHaveText(m.settingsAutomationNew());
+    });
+
+    await test.step("a change left behind on a saved job shows in the list", async () => {
+      const row = tab.locator("[data-automation-row]");
+      await expect(row).not.toContainText(m.settingsAutomationUnsaved());
+      await pressKey(row.getByRole("button"), "Enter");
+      await focusOn(words);
+      await typeInto(words, " And the music.");
+      await pressKey(tab.locator("[data-automation-back]"), "Enter");
+      await expect(row).toContainText(m.settingsAutomationUnsaved());
     });
   } finally {
     await close();
