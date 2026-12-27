@@ -138,6 +138,9 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
         /^(found|missing)$/,
       );
       await picture(page, "9c-looked");
+      // What the app cannot find it says how to install, on this very screen.
+      if ((await page.locator('[data-game-engine-here="missing"]').count()) > 0)
+        await expect(page.locator('[data-engine-setup="godot"] li')).toHaveCount(3);
       await page.getByText(m.gameBack(), { exact: true }).click();
       await page.locator('[data-game-engine-way="other"]').click();
       await page.getByLabel(m.gameEngineOtherLabel()).fill("School Engine");

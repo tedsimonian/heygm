@@ -66,6 +66,20 @@ describe("finding engines", () => {
     ).toMatchObject({ state: "missing", path: null, pointed: false });
   });
 
+  it("finds Unreal's editor deep inside the folder it was unpacked into", async () => {
+    const home = scratchDir("engines-");
+    const editor = program(join(home, "Unreal 5.6/Engine/Binaries/Linux/UnrealEditor"));
+    for (const pointed of [home, join(home, "Unreal 5.6")])
+      expect(
+        await findEngine("unreal", {
+          platform: "linux",
+          env: { PATH: "" },
+          home: scratchDir("engines-"),
+          pointed: { unreal: pointed },
+        }),
+      ).toMatchObject({ state: "found", path: editor, pointed: true });
+  });
+
   it("does not take a file that cannot run", async () => {
     const bin = scratchDir("engines-");
     writeFileSync(join(bin, "love"), "", { mode: 0o644 });

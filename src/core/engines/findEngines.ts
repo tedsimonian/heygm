@@ -23,6 +23,8 @@ type Place = {
   linux?: readonly string[];
   /** The program's own name in a folder the person points to. */
   inside: RegExp;
+  /** Folders its program sits in, inside the folder the person points to. */
+  deep?: readonly string[];
   /** Asks the program for its version; only for one that answers without opening a window. */
   version?: readonly string[];
 };
@@ -57,6 +59,7 @@ const PLACES: Record<EngineId, Place> = {
     windows: ["%ProgramFiles%/Epic Games/UE_*/Engine/Binaries/Win64/UnrealEditor.exe"],
     linux: ["~/UnrealEngine*/Engine/Binaries/Linux/UnrealEditor"],
     inside: /^UnrealEditor(\.exe)?$/i,
+    deep: ["Engine/Binaries/Win64", "Engine/Binaries/Linux"],
   },
   gamemaker: {
     windows: [
@@ -181,14 +184,15 @@ export async function onSearchPath(
 
 /** The engine's program in a folder the person pointed to, or in a folder just inside it. */
 export async function programIn(id: EngineId, folder: string): Promise<string | null> {
-  const { inside } = PLACES[id];
+  const { inside, deep = [] } = PLACES[id];
   const read = (at: string): Promise<Dirent[]> =>
     readdir(at, { withFileTypes: true }).catch(() => []);
   const entries = await read(folder);
-  const levels = [
+  const near = [
     folder,
     ...entries.filter((entry) => entry.isDirectory()).map((entry) => join(folder, entry.name)),
   ];
+  const levels = [...near, ...near.flatMap((at) => deep.map((inner) => join(at, inner)))];
   for (const at of levels)
     for (const entry of await read(at)) {
       const file = join(at, entry.name);

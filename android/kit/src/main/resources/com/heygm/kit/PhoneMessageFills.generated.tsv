@@ -2882,6 +2882,7 @@ gameReadyLooking
 gameReadyMissing		
 gameReadyNeeds	engine,tool	
 gameReadyOther		
+gameReadyStuck		
 gameReadyTeach		
 gameReadyTitle	engine	
 gameReadyUnknown		
@@ -5087,6 +5088,8 @@ playtestError
 playtestFailed		
 playtestGet		
 playtestGetLabel	engine	
+playtestHow		
+playtestHowLabel	engine	
 playtestInstalled		
 playtestLatest		
 playtestLook		
@@ -5100,6 +5103,21 @@ playtestPassed
 playtestScreen		
 playtestScreenNote		
 playtestSection		
+playtestStepAbsent	engine	
+playtestStepAllow		
+playtestStepChoose	button	
+playtestStepChooseThere	button	
+playtestStepCommand	command	
+playtestStepFile	button,file	
+playtestStepFollow	button	
+playtestStepLook	button	
+playtestStepOpen		
+playtestStepPage	button	
+playtestStepPress	path,program	
+playtestStepRestart		
+playtestStepSignIn	program	
+playtestStepUbuntu	command	
+playtestStepUnpack		
 policyAsksFirst		
 policyCareBound		
 policyHelper		
