@@ -4941,6 +4941,9 @@
 "planStepCommand" = "The command it runs";
 "planStepYou" = "You";
 "playtestAllowed" = "Tested without asking";
+"playtestAndroid" = "Android emulator";
+"playtestAndroidNoPhone" = "No virtual phone yet";
+"playtestAndroidNote" = "Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.";
 "playtestAskAct" = "Test";
 "playtestAskAgain" = "Ask again";
 "playtestAskAgainLabel" = "%1$@: ask again before testing";

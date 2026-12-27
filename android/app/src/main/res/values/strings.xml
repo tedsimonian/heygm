@@ -5632,6 +5632,9 @@
     <string name="planStepCommand">The command it runs</string>
     <string name="planStepYou">You</string>
     <string name="playtestAllowed">Tested without asking</string>
+    <string name="playtestAndroid">Android emulator</string>
+    <string name="playtestAndroidNoPhone">No virtual phone yet</string>
+    <string name="playtestAndroidNote">Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.</string>
     <string name="playtestAskAct">Test</string>
     <string name="playtestAskAgain">Ask again</string>
     <string name="playtestAskAgainLabel">%1$s: ask again before testing</string>

@@ -87402,6 +87402,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -87433,7 +87448,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -87530,7 +87546,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -87567,6 +87584,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",
@@ -87702,6 +87720,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -87733,7 +87766,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -87830,7 +87864,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -87867,6 +87902,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",
@@ -88032,6 +88068,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -88063,7 +88114,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -88160,7 +88212,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -88197,6 +88250,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",
@@ -88342,6 +88396,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -88373,7 +88442,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -88470,7 +88540,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -88507,6 +88578,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",
@@ -88644,6 +88716,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -88675,7 +88762,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -88772,7 +88860,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -88809,6 +88898,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",
@@ -207601,6 +207691,21 @@
               }
             ]
           },
+          "android": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "no-phone",
+                  "missing"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "asks": {
             "type": "array",
             "items": {
@@ -207632,7 +207737,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "holdsMs": {
@@ -207729,7 +207835,8 @@
                   "enum": [
                     "web",
                     "linux",
-                    "windows"
+                    "windows",
+                    "android"
                   ]
                 },
                 "result": {
@@ -207766,6 +207873,7 @@
           "engines",
           "system",
           "linuxScreen",
+          "android",
           "asks",
           "games",
           "playing",

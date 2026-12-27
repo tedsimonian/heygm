@@ -4941,6 +4941,9 @@
 "planStepCommand" = "実行するコマンド";
 "planStepYou" = "あなた";
 "playtestAllowed" = "確認なしでテスト";
+"playtestAndroid" = "Android エミュレーター";
+"playtestAndroidNoPhone" = "仮想スマートフォンがまだありません";
+"playtestAndroidNote" = "Android ゲームは、作成した仮想スマートフォンのコピーを使って、画面に表示せずにテストします。必要なのは Android ゲームの場合だけです。";
 "playtestAskAct" = "テスト";
 "playtestAskAgain" = "再び確認する";
 "playtestAskAgainLabel" = "%1$@：テスト前に再び確認する";

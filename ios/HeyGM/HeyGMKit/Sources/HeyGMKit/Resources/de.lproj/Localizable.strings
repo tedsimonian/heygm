@@ -4941,6 +4941,9 @@
 "planStepCommand" = "Der Befehl, den er ausführt";
 "planStepYou" = "Du";
 "playtestAllowed" = "Ohne Nachfrage getestet";
+"playtestAndroid" = "Android-Emulator";
+"playtestAndroidNoPhone" = "Noch kein virtuelles Handy";
+"playtestAndroidNote" = "Android-Spiele werden unsichtbar auf einer Kopie eines virtuellen Handys getestet, das Sie angelegt haben. Sie brauchen das nur für Android-Spiele.";
 "playtestAskAct" = "Testen";
 "playtestAskAgain" = "Wieder fragen";
 "playtestAskAgainLabel" = "%1$@: vor dem Testen wieder fragen";

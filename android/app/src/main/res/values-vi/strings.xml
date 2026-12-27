@@ -5460,6 +5460,9 @@
     <string name="planStepCommand">Lệnh mà nó chạy</string>
     <string name="planStepYou">Bạn</string>
     <string name="playtestAllowed">Kiểm tra không cần hỏi</string>
+    <string name="playtestAndroid">Trình giả lập Android</string>
+    <string name="playtestAndroidNoPhone">Chưa có điện thoại ảo</string>
+    <string name="playtestAndroidNote">Trò chơi Android được kiểm thử ngoài tầm nhìn, trên bản sao của điện thoại ảo bạn đã tạo. Bạn chỉ cần mục này cho trò chơi Android.</string>
     <string name="playtestAskAct">Kiểm tra</string>
     <string name="playtestAskAgain">Hỏi lại</string>
     <string name="playtestAskAgainLabel">%1$s: hỏi lại trước khi kiểm tra</string>

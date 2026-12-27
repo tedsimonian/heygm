@@ -1,5 +1,8 @@
 {
   "playtestAllowed": "Testowane bez pytania",
+  "playtestAndroid": "Emulator Androida",
+  "playtestAndroidNoPhone": "Nie ma jeszcze wirtualnego telefonu",
+  "playtestAndroidNote": "Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.",
   "playtestAskAct": "Testuj",
   "playtestAskAgain": "Pytaj ponownie",
   "playtestAskAgainLabel": "{game}: pytaj ponownie przed testem",

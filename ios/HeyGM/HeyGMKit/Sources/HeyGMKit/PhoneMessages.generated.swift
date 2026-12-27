@@ -5118,6 +5118,9 @@ public enum PhoneMessages {
     public static func `planStepCommand`() -> String { PhoneWords.format("planStepCommand", []) }
     public static func `planStepYou`() -> String { PhoneWords.format("planStepYou", []) }
     public static func `playtestAllowed`() -> String { PhoneWords.format("playtestAllowed", []) }
+    public static func `playtestAndroid`() -> String { PhoneWords.format("playtestAndroid", []) }
+    public static func `playtestAndroidNoPhone`() -> String { PhoneWords.format("playtestAndroidNoPhone", []) }
+    public static func `playtestAndroidNote`() -> String { PhoneWords.format("playtestAndroidNote", []) }
     public static func `playtestAskAct`() -> String { PhoneWords.format("playtestAskAct", []) }
     public static func `playtestAskAgain`() -> String { PhoneWords.format("playtestAskAgain", []) }
     public static func `playtestAskAgainLabel`(`game`: String) -> String { PhoneWords.format("playtestAskAgainLabel", [`game`]) }
@@ -15992,6 +15995,9 @@ extension PhoneWords {
         "planStepCommand": [],
         "planStepYou": [],
         "playtestAllowed": [],
+        "playtestAndroid": [],
+        "playtestAndroidNoPhone": [],
+        "playtestAndroidNote": [],
         "playtestAskAct": [],
         "playtestAskAgain": [],
         "playtestAskAgainLabel": ["game"],

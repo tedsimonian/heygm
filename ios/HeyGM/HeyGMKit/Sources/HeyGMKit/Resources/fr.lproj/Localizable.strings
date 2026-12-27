@@ -4941,6 +4941,9 @@
 "planStepCommand" = "La commande qu’il exécute";
 "planStepYou" = "Vous";
 "playtestAllowed" = "Testés sans demander";
+"playtestAndroid" = "Émulateur Android";
+"playtestAndroidNoPhone" = "Pas encore de téléphone virtuel";
+"playtestAndroidNote" = "Les jeux Android sont testés hors de vue, sur une copie d’un téléphone virtuel que vous avez créé. Vous n’en avez besoin que pour les jeux Android.";
 "playtestAskAct" = "Tester";
 "playtestAskAgain" = "Redemander";
 "playtestAskAgainLabel" = "%1$@ : redemander avant de tester";
