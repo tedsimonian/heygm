@@ -385,16 +385,12 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(stray.dir, ["config", "user.email", "x@x"]);
     await git(stray.dir, ["config", "user.name", "x"]);
     const next = await copies.prepare("t-next", { origin });
-    expect(await nameOn(next.dir)).toBe(
-      "User <user@example.test> | User <user@example.test>",
-    );
+    expect(await nameOn(next.dir)).toBe("User <user@example.test> | User <user@example.test>");
 
     await git(stray.dir, ["config", "user.name", "x"]);
     await git(stray.dir, ["config", "author.email", "x@x"]);
     await copies.prepare("t-next", { origin });
-    expect(await nameOn(next.dir)).toBe(
-      "User <user@example.test> | User <user@example.test>",
-    );
+    expect(await nameOn(next.dir)).toBe("User <user@example.test> | User <user@example.test>");
   });
 
   // INF-4195's plan: the home sends the branch its record holds, and the
