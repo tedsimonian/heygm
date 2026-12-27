@@ -730,7 +730,7 @@ describe("CrewSupervisor", () => {
       expect(signIn?.body).toBe(
         device
           ? "The helper on Mac mini could not reach Claude, which needs you to sign in again on Mac mini."
-          : claudeAccessRefusedText("The crewmate", "organization"),
+          : claudeAccessRefusedText("The helper", "organization"),
       );
       // Its title names the refused access too, never a sign-in to redo.
       expect(signIn?.title).toBe(device ? PROVIDER_SIGN_IN_TITLE : CLAUDE_ACCESS_SIGN_IN_TITLE);

@@ -72870,13 +72870,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Zpráva pro člena posádky ${crewmate} je uložená, ale ${count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.`;
+            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.`;
           case "few":
-            return `Zpráva pro člena posádky ${crewmate} je uložená, ale ${count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
           case "many":
-            return `Zpráva pro člena posádky ${crewmate} je uložená, ale ${count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
           default:
-            return `Zpráva pro člena posádky ${crewmate} je uložená, ale ${count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
+            return `Zpráva pro pomocníka ${crewmate} je uložená, ale ${count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
@@ -72936,13 +72936,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `Сообщение члену экипажа ${crewmate} сохранено, но ${count} изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.`;
+            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.`;
           case "few":
-            return `Сообщение члену экипажа ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
           case "many":
-            return `Сообщение члену экипажа ${crewmate} сохранено, но ${count} изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
           default:
-            return `Сообщение члену экипажа ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
+            return `Сообщение помощнику ${crewmate} сохранено, но ${count} изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -133095,37 +133095,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const review = input2.review;
     switch (currentLanguage()) {
       case "ar":
-        return `تحقّق عضو الطاقم من ${repair}؛ وراجعت جهة مستقلة ${review}، وسجل التحقق السابق يخص ${proof}.`;
+        return `تحقّق المساعد من ${repair}؛ وراجعت جهة مستقلة ${review}، وسجل التحقق السابق يخص ${proof}.`;
       case "cs":
         return `Autor změny zkontroloval verzi ${repair}; nezávislé posouzení četlo verzi ${review} a dřívější záznam ověření se týká verze ${proof}.`;
       case "de":
-        return `Das Crewmitglied prüfte ${repair}; die unabhängige Prüfung betraf ${review}, der frühere Validierungsnachweis ${proof}.`;
+        return `Der Helfer prüfte ${repair}; die unabhängige Prüfung betraf ${review}, der frühere Validierungsnachweis ${proof}.`;
       case "es":
-        return `El miembro de la tripulación comprobó ${repair}; la revisión independiente examinó ${review} y el registro anterior de validación corresponde a ${proof}.`;
+        return `El ayudante comprobó ${repair}; la revisión independiente examinó ${review} y el registro anterior de validación corresponde a ${proof}.`;
       case "fr":
-        return `Le membre d’équipage a vérifié ${repair} ; la revue indépendante a examiné ${review} et le relevé de validation précédent concerne ${proof}.`;
+        return `L’assistant a vérifié ${repair} ; la revue indépendante a examiné ${review} et le relevé de validation précédent concerne ${proof}.`;
       case "ja":
-        return `クルーは ${repair} を確認しました。独立レビューの対象は ${review}、以前の検証記録の対象は ${proof} です。`;
+        return `ヘルパーは ${repair} を確認しました。独立レビューの対象は ${review}、以前の検証記録の対象は ${proof} です。`;
       case "ko":
-        return `크루가 ${repair}을(를) 확인했습니다. 독립 검토는 ${review}에, 이전 검증 기록은 ${proof}에 해당합니다.`;
+        return `도우미가 ${repair}을(를) 확인했습니다. 독립 검토는 ${review}에, 이전 검증 기록은 ${proof}에 해당합니다.`;
       case "pl":
-        return `Członek załogi sprawdził ${repair}; niezależna recenzja dotyczy ${review}, a wcześniejszy zapis sprawdzenia – ${proof}.`;
+        return `Pomocnik sprawdził ${repair}; niezależna recenzja dotyczy ${review}, a wcześniejszy zapis sprawdzenia – ${proof}.`;
       case "pt-BR":
-        return `O tripulante verificou ${repair}; a revisão independente analisou ${review} e o registro de validação anterior corresponde a ${proof}.`;
+        return `O ajudante verificou ${repair}; a revisão independente analisou ${review} e o registro de validação anterior corresponde a ${proof}.`;
       case "ru":
-        return `Участник команды проверил ${repair}; независимое ревью относится к ${review}, а прежняя запись о проверке — к ${proof}.`;
+        return `Помощник проверил ${repair}; независимое ревью относится к ${review}, а прежняя запись о проверке — к ${proof}.`;
       case "vi":
-        return `Thành viên phi hành đoàn đã kiểm tra ${repair}; đánh giá độc lập xem xét ${review} và hồ sơ kiểm chứng trước đó thuộc về ${proof}.`;
+        return `Trợ thủ đã kiểm tra ${repair}; đánh giá độc lập xem xét ${review} và hồ sơ kiểm chứng trước đó thuộc về ${proof}.`;
       case "zh-Hans":
-        return `船员检查了 ${repair}；独立审查针对 ${review}，先前的验证记录对应 ${proof}。`;
+        return `助手检查了 ${repair}；独立审查针对 ${review}，先前的验证记录对应 ${proof}。`;
       case "zh-Hant":
-        return `船員檢查了 ${repair}；獨立審查針對 ${review}，先前的驗證記錄對應 ${proof}。`;
+        return `助手檢查了 ${repair}；獨立審查針對 ${review}，先前的驗證記錄對應 ${proof}。`;
       case "en-XA":
-        return `[Ţĥé ƀûîļðéŕ çĥéçķéð ${repair}; îñðéþéñðéñţ ŕéṽîéŵ ŕéáð ${review}, áñð ţĥé éáŕļîéŕ ṽáļîðáţîöñ ŕéçöŕð îš ƒöŕ ${proof}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ĥéļþéŕ çĥéçķéð ${repair}; îñðéþéñðéñţ ŕéṽîéŵ ŕéáð ${review}, áñð ţĥé éáŕļîéŕ ṽáļîðáţîöñ ŕéçöŕð îš ƒöŕ ${proof}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The builder checked ‬${repair}‮; independent review read ‬${review}‮, and the earlier validation record is for ‬${proof}‮.‬`;
+        return `‮The helper checked ‬${repair}‮; independent review read ‬${review}‮, and the earlier validation record is for ‬${proof}‮.‬`;
     }
-    return `The builder checked ${repair}; independent review read ${review}, and the earlier validation record is for ${proof}.`;
+    return `The helper checked ${repair}; independent review read ${review}, and the earlier validation record is for ${proof}.`;
   }
   function mergeReviewChangesRunbook(input2) {
     const who = input2.who;
@@ -171151,7 +171151,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `el GM la reinició en una conversación nueva, porque la app se cerró de forma inesperada dos veces seguidas mientras se ejecutaba su turno; la anterior se conserva`;
       case "fr":
-        return `le GM a relancé l’équipier dans une nouvelle conversation, car l’app s’est arrêtée de façon inattendue deux fois de suite pendant son tour ; la précédente est conservée`;
+        return `le GM a relancé l’assistant dans une nouvelle conversation, car l’app s’est arrêtée de façon inattendue deux fois de suite pendant son tour ; la précédente est conservée`;
       case "ja":
         return `ターンの実行中にアプリが2回続けて予期せず停止したため、GMが新しい会話で再開しました。以前の会話は残っています`;
       case "ko":
@@ -171159,7 +171159,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `GM uruchomił je ponownie w nowej rozmowie, bo aplikacja dwukrotnie z rzędu nieoczekiwanie zatrzymała się w trakcie jego tury; wcześniejsza rozmowa zostaje zachowana`;
       case "pt-BR":
-        return `o GM reiniciou o tripulante em uma nova conversa, porque o app parou inesperadamente duas vezes seguidas durante o turno dele; a anterior fica guardada`;
+        return `o GM reiniciou o ajudante em uma nova conversa, porque o app parou inesperadamente duas vezes seguidas durante o turno dele; a anterior fica guardada`;
       case "ru":
         return `GM перезапустил его в новом разговоре, потому что приложение дважды подряд неожиданно остановилось во время его хода; прежний разговор сохранён`;
       case "vi":
@@ -171186,7 +171186,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `el GM la reinició en una conversación nueva, porque el proveedor seguía rechazando sus solicitudes de la misma manera; la anterior se conserva`;
       case "fr":
-        return `le GM a relancé l’équipier dans une nouvelle conversation, car le fournisseur refusait sans cesse ses requêtes de la même façon ; la précédente est conservée`;
+        return `le GM a relancé l’assistant dans une nouvelle conversation, car le fournisseur refusait sans cesse ses requêtes de la même façon ; la précédente est conservée`;
       case "ja":
         return `プロバイダーが同じようにリクエストを拒否し続けたため、GMが新しい会話で再開しました。以前の会話は残っています`;
       case "ko":
@@ -171194,7 +171194,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `GM uruchomił je ponownie w nowej rozmowie, bo dostawca wciąż w ten sam sposób odrzucał jego żądania; wcześniejsza rozmowa zostaje zachowana`;
       case "pt-BR":
-        return `o GM reiniciou o tripulante em uma nova conversa, porque o provedor continuou recusando os pedidos dele da mesma forma; a anterior fica guardada`;
+        return `o GM reiniciou o ajudante em uma nova conversa, porque o provedor continuou recusando os pedidos dele da mesma forma; a anterior fica guardada`;
       case "ru":
         return `GM перезапустил его в новом разговоре, потому что провайдер раз за разом одинаково отклонял его запросы; прежний разговор сохранён`;
       case "vi":
@@ -179601,7 +179601,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `leyó que su conversación se condensó, junto con la relectura de su registro`;
       case "fr":
-        return `l’équipier a appris que sa conversation avait été repliée, en relisant la fiche de sa tâche`;
+        return `l’assistant a appris que sa conversation avait été repliée, en relisant la fiche de sa tâche`;
       case "ja":
         return `会話が要約にまとめられたことを、記録の読み直しとともに読み取りました`;
       case "ko":
@@ -179609,7 +179609,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `odczytano informację o zwinięciu rozmowy wraz z ponownym odczytem dziennika zadania`;
       case "pt-BR":
-        return `o tripulante leu que a conversa dele foi recolhida, junto com a releitura do registro`;
+        return `o ajudante leu que a conversa dele foi recolhida, junto com a releitura do registro`;
       case "ru":
         return `он узнал, что его разговор свёрнут, вместе с повторным чтением журнала задачи`;
       case "vi":
@@ -185142,7 +185142,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `بدأ ${who}.`;
       case "cs":
-        return `Člen posádky ${who} začal pracovat.`;
+        return `Pomocník ${who} začal pracovat.`;
       case "de":
         return `${who} hat gestartet.`;
       case "es":
@@ -185250,7 +185250,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `بدأ ${who} باستخدام ${model}.`;
       case "cs":
-        return `Člen posádky ${who} začal pracovat na modelu ${model}.`;
+        return `Pomocník ${who} začal pracovat na modelu ${model}.`;
       case "de":
         return `${who} hat mit ${model} gestartet.`;
       case "es":
