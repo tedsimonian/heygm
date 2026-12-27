@@ -2662,6 +2662,8 @@ gameArtistMe
 gameArtistTitle		
 gameArtistWhy		
 gameAskHelp		
+gameAttach		
+gameAttachWhy		
 gameBack		
 gameBuildPart		
 gameBuildTitle		
@@ -2781,7 +2783,6 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeasMore		
-gameIdeasShow		
 gameKeepGoing		
 gameLanguageNone		
 gameLanguageTitle		
@@ -2864,7 +2865,6 @@ gamePathUnreadable
 gamePickMany		
 gamePictureFailed		
 gamePictureGone		
-gamePictureKindRefused		
 gamePictureMine		
 gamePictureOther		
 gamePictureTooLarge		
@@ -2961,6 +2961,7 @@ gameSmallExample
 gameSmallHint		
 gameSmallLabel		
 gameSmallMake		
+gameSpeak		
 gameSpeaksFirst	language	
 gameSpeaksMore		
 gameSpeaksPick		
@@ -2995,10 +2996,10 @@ gameStyleTitle
 gameStyleToon		
 gameStyleWhy		
 gameTitle		
+gameTooLong		
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
-gameWayPicture		
 gameWhole	step	
 gameWorkAgent		
 gameWorkCode		

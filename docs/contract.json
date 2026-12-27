@@ -177268,7 +177268,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -177323,7 +177323,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -177631,6 +177631,31 @@
                   "picture",
                   "existing"
                 ]
+              },
+              "pitch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10000
+              },
+              "genre": {
+                "type": "string",
+                "enum": [
+                  "action2d",
+                  "roguelike_survival2d",
+                  "puzzle_strategy2d",
+                  "rpg2d",
+                  "story",
+                  "small3d",
+                  "action3d",
+                  "strategy3d",
+                  "horror",
+                  "farming",
+                  "racing",
+                  "sports",
+                  "rhythm",
+                  "idle",
+                  "not_sure"
+                ]
               }
             },
             "required": [
@@ -177835,7 +177860,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -177890,7 +177915,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -178287,7 +178312,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -178342,7 +178367,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -178838,7 +178863,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -178893,7 +178918,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",
@@ -180046,7 +180071,7 @@
                   "pitch": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "genre": {
                     "type": "string",
@@ -180101,7 +180126,7 @@
                   "retry": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 400
+                    "maxLength": 10000
                   },
                   "size": {
                     "type": "string",

@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { constants, promises as fs } from "node:fs";
 import { basename, extname, join } from "node:path";
-import { type GameWay, picksOf } from "@shared/game/answers";
+import { picksOf } from "@shared/game/answers";
 import {
   applyChange,
   GAME_PICTURES_MAX,
   type GameListing,
+  type GameStart,
   type GameView,
   JOURNEY_VERSION,
   type Journey,
@@ -23,7 +24,6 @@ const FOLDER = "game";
 const JOURNEY = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
 const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
-const PICTURE_KINDS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 
 type Read =
   | { kind: "none" }
@@ -76,11 +76,11 @@ export class GamePaths {
   }
 
   /** Starts a path in a project; one that has a path already is opened as it is. */
-  start(repoId: string, spec: { name: string; way: GameWay }): Promise<GameView> {
+  start(repoId: string, spec: GameStart): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
       const found = await this.read(repo);
       if (found.kind !== "none") return this.view(repo, this.journeyOf(found));
-      const journey = newJourney(spec.name, spec.way, this.now());
+      const journey = newJourney(spec, this.now());
       return this.write(repo, journey, true);
     });
   }
@@ -93,12 +93,11 @@ export class GamePaths {
     });
   }
 
-  /** Copies a picture on this computer into the game's `art` folder. */
+  /** Copies a picture or any other file on this computer into the game's `art` folder. */
   addPicture(repoId: string, path: string, mine: boolean): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
       const journey = this.journeyOf(await this.read(repo));
-      const kind = extname(path).toLowerCase();
-      if (!PICTURE_KINDS.has(kind)) throw new Error(m.gamePictureKindRefused());
+      const kind = /^\.[a-z0-9]{1,10}$/.exec(extname(path).toLowerCase())?.[0] ?? "";
       if (journey.pictures.length >= GAME_PICTURES_MAX) throw new Error(m.gamePicturesFull());
       const stat = await fs.stat(path).catch(() => null);
       if (!stat?.isFile()) throw new Error(m.gamePictureGone());
@@ -109,7 +108,7 @@ export class GamePaths {
           .normalize("NFKD")
           .replace(/[^\w-]+/g, "-")
           .replace(/^-+|-+$/g, "")
-          .slice(0, 60) || "picture";
+          .slice(0, 60) || "file";
       const file = await copyUnderFreeName(path, folder, base, kind);
       const picture = { file, mine, at: this.now() };
       return this.write(repo, { ...journey, pictures: [...journey.pictures, picture] }, false);

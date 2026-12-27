@@ -1,12 +1,11 @@
-import type { GameWay } from "./answers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
-import type { GameListing, GameView, PathChange } from "./path";
+import type { GameListing, GameStart, GameView, PathChange } from "./path";
 
 /** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md). */
 export type GameApi = {
   list: () => Promise<GameListing[]>;
   open: (repoId: string) => Promise<GameView>;
-  start: (repoId: string, spec: { name: string; way: GameWay }) => Promise<GameView>;
+  start: (repoId: string, spec: GameStart) => Promise<GameView>;
   change: (repoId: string, change: PathChange) => Promise<GameView>;
   /** What the person asked to remember for their next games. */
   memory: () => Promise<GameMemory>;

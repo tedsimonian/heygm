@@ -74,7 +74,7 @@ describe("GamePaths", () => {
     await paths.change("r1", { set: { pitch: "A moth.\n# Not a heading" } });
     expect(existsSync(join(game, "concept.md"))).toBe(false);
     const view = await paths.change("r1", { step: { id: "idea", to: "passed" } });
-    expect(read("concept.md")).toContain("- **In one sentence:** A moth. # Not a heading");
+    expect(read("concept.md")).toContain("- **The idea, in their words:** A moth. # Not a heading");
     expect(read("concept.md")).toContain("_Not answered yet._");
     expect(view.kept).toBe(true);
     expect(git(path, "ls-files")).toContain("game/concept.md");
@@ -160,8 +160,22 @@ describe("GamePaths", () => {
     await expect(paths.addPicture("r1", join(from, "folder.png"), true)).rejects.toThrow(
       m.gamePictureGone(),
     );
-    await expect(paths.addPicture("r1", join(from, "notes.txt"), true)).rejects.toThrow(
-      m.gamePictureKindRefused(),
-    );
+    writeFileSync(join(from, "My notes.TXT"), "a ferry");
+    const { journey: noted } = await paths.addPicture("r1", join(from, "My notes.TXT"), false);
+    expect(noted.pictures.at(-1)).toMatchObject({ file: "My-notes.txt", mine: false });
+  });
+
+  it("starts with the whole idea the person wrote, however long", async () => {
+    const { paths, read } = setUp();
+    const pitch = `You steer a small ferry. ${"More about the river. ".repeat(200)}`.trim();
+    const { journey } = await paths.start("r1", {
+      name: "Little Ferry",
+      way: "idea",
+      pitch,
+      genre: "action2d",
+    });
+    expect(journey.answers).toMatchObject({ pitch, genre: "action2d", look: "2d" });
+    await paths.change("r1", { step: { id: "idea", to: "skipped" } });
+    expect(read("concept.md")).toContain(pitch);
   });
 });

@@ -1,5 +1,6 @@
-import type { GameWay } from "@shared/game/answers";
+import { GAME_PITCH_MAX } from "@shared/game/answers";
 import {
+  GAME_NAME_MAX,
   type GameView,
   isOpenStep,
   type OpenStepId,
@@ -34,10 +35,12 @@ import {
   useGamePath,
 } from "./gamePathStore";
 import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
+import { type Idea, IdeaBox } from "./IdeaBox";
 import { RememberedChoices } from "./PastChoices";
 import { Question } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StepMap } from "./StepMap";
+import { fits, TextBox, useTalking } from "./TextBox";
 import "./gamePath.css";
 
 /**
@@ -190,24 +193,12 @@ function StepBar() {
   );
 }
 
-const WAYS: readonly { id: GameWay; words: () => string }[] = [
-  { id: "idea", words: m.gameWayIdea },
-  { id: "help", words: m.gameWayHelp },
-  { id: "picture", words: m.gameWayPicture },
-  { id: "existing", words: m.gameWayExisting },
-];
-
 function Games({ heading }: { heading: HeadingRef }) {
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
   // The folder picker shows this computer's folders, so only its own window offers one.
   const view = useShellStore((s) => isView(s.thisMac));
-  const [way, setWay] = useState<GameWay | null>(null);
-  const [name, setName] = useState("");
-  const field = useId();
-  const start = () => {
-    if (way) void startGame(name.trim() || m.gameNameDefault(), way);
-  };
+  const [fromIdea, setFromIdea] = useState(false);
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
@@ -215,48 +206,30 @@ function Games({ heading }: { heading: HeadingRef }) {
       </h1>
       <p className="fm-game-why">{m.gameNewWhy()}</p>
       <div className="fm-game-options" data-columns="2">
-        {WAYS.filter((option) => !(view && option.id === "existing")).map((option) => (
+        <button
+          type="button"
+          className="fm-game-option"
+          data-game-way="idea"
+          aria-expanded={fromIdea}
+          aria-pressed={fromIdea}
+          disabled={busy}
+          onClick={() => setFromIdea(true)}
+        >
+          {m.gameWayIdea()}
+        </button>
+        {!view && (
           <button
-            key={option.id}
             type="button"
             className="fm-game-option"
-            data-game-way={option.id}
-            aria-pressed={way === option.id}
+            data-game-way="existing"
             disabled={busy}
-            onClick={() => {
-              setWay(option.id);
-              if (option.id === "existing") void startGame("", "existing");
-            }}
+            onClick={() => void startGame({ name: m.gameNameDefault(), way: "existing" })}
           >
-            {option.words()}
+            {m.gameWayExisting()}
           </button>
-        ))}
+        )}
       </div>
-      {way && way !== "existing" && (
-        <form
-          className="fm-game-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            start();
-          }}
-        >
-          <label htmlFor={field}>{m.gameNameLabel()}</label>
-          <input
-            id={field}
-            className="fm-game-text"
-            value={name}
-            maxLength={80}
-            placeholder={m.gameNameDefault()}
-            // biome-ignore lint/a11y/noAutofocus: the field opens on the person's own press.
-            autoFocus
-            onChange={(event) => setName(event.target.value)}
-          />
-          <span className="fm-game-small">{m.gameNameHint()}</span>
-          <Button type="submit" size="lg" pending={busy}>
-            {m.gameCreate()}
-          </Button>
-        </form>
-      )}
+      {fromIdea && <FromIdea />}
       {games && games.length > 0 && (
         <>
           <h2 className="fm-game-subtitle">{m.gameKeepGoing()}</h2>
@@ -285,6 +258,90 @@ function Games({ heading }: { heading: HeadingRef }) {
         </>
       )}
     </>
+  );
+}
+
+/** The first screen's one form: the idea, files to look at, and a name when there is one. */
+function FromIdea() {
+  const busy = useGamePath((s) => s.busy);
+  const talking = useTalking();
+  const [idea, setIdea] = useState<Idea>({ text: "" });
+  const [files, setFiles] = useState<string[]>([]);
+  const [name, setName] = useState("");
+  const ideaId = useId();
+  const nameId = useId();
+  const ready = fits(idea.text, GAME_PITCH_MAX) && fits(name, GAME_NAME_MAX) && !talking;
+  const start = () => {
+    if (!ready) return;
+    const pitch = idea.text.trim();
+    void startGame(
+      {
+        name: name.trim() || m.gameNameDefault(),
+        way: "idea",
+        ...(pitch ? { pitch } : {}),
+        ...(pitch && idea.genre ? { genre: idea.genre } : {}),
+      },
+      files,
+    );
+  };
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        start();
+      }}
+    >
+      <div className="fm-game-field">
+        <label htmlFor={ideaId}>{m.gamePitchTitle()}</label>
+        <span className="fm-game-small">{m.gamePitchWhy()}</span>
+        <IdeaBox
+          id={ideaId}
+          idea={idea.text}
+          autoFocus
+          onIdea={setIdea}
+          onAttach={(paths) => setFiles((now) => [...new Set([...now, ...paths])])}
+        />
+        {files.length > 0 && (
+          <>
+            <ul className="fm-game-files">
+              {files.map((path) => {
+                const file = path.split(/[\\/]/).at(-1) ?? path;
+                return (
+                  <li key={path} data-game-file={file}>
+                    <span>{file}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={m.uiVoiceRemove({ name: file })}
+                      onClick={() => setFiles((now) => now.filter((one) => one !== path))}
+                    >
+                      ×
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            <span className="fm-game-small">{m.gameAttachWhy()}</span>
+          </>
+        )}
+      </div>
+      <div className="fm-game-field">
+        <label htmlFor={nameId}>{m.gameNameLabel()}</label>
+        <span className="fm-game-small">{m.gameNameHint()}</span>
+        <TextBox
+          id={nameId}
+          marker="name"
+          max={GAME_NAME_MAX}
+          hint={m.gameNameDefault()}
+          value={name}
+          onChange={setName}
+        />
+      </div>
+      <Button type="submit" size="lg" pending={busy} disabled={!ready} data-game-start="">
+        {m.gameCreate()}
+      </Button>
+    </form>
   );
 }
 

@@ -9,6 +9,31 @@ every question can be skipped, every step can be opened again, and a person who 
 **Help me choose** on any question puts it in the message box as a draft for the GM, and nothing is sent until the person sends it.
 The GM is the one agent people talk to; code and older text say first mate.
 
+## The first screen
+
+The first screen has two choices, and each does what its words say.
+
+- **Start from an idea** opens one form: the idea in the person's own words, pictures and files to look at, and a name that can stay empty.
+  **Help me find an idea** shows three small ideas, and a press on one fills the idea in, so a person with no idea types nothing.
+  An idea picked after the person has written something goes below their words and never replaces them.
+- **Start from an existing game** asks for the game's folder and takes its name from it.
+  A window onto another computer does not offer it, because the folder is on that computer.
+
+`inf:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
+The files are copied in after that, one at a time.
+The idea told here is not asked again on the way forward, and **Back** still shows it.
+
+## Writing and talking
+
+Every text box of the path is one component, `TextBox` in `src/renderer/src/game/TextBox.tsx`.
+
+- Nothing is ever cut off.
+  Text over a box's limit stays in the box, one line says that it is too long and by how much, and the button waits until it fits.
+- The microphone button, and the dictation key, write into the box that has the focus (`docs/composer.md`, "Where the words go").
+  The button is hidden when dictation is off, when this computer cannot do it, and during a call.
+- The idea, what happens when the player fails, and a small change also take files, by button or by dropping them on the box.
+  Any kind of file up to 50 MB is copied to `game/art/` as something to look at, never to ship.
+
 ## The steps
 
 `PATH_STEPS` in `src/shared/game/path.ts` names eight big steps:
@@ -30,7 +55,7 @@ The first seven have questions (`OPEN_STEPS`), in smaller steps that `partsOf` l
 Prototype builds only the core game loop: what the player does again and again, and what makes the game special.
 The engine comes when building starts, and the look only after the core, so nobody spends work on art before the game is fun.
 Whether the game is flat is asked with the idea, because the engine depends on it.
-Someone who starts from a picture is asked for it before the idea.
+A game that an earlier version started from a picture is asked for the picture before the idea.
 
 Build and Demo are a loop.
 Each round builds one small finished part and shows it to people, and after the demo **Build the next part** goes back to Build.
