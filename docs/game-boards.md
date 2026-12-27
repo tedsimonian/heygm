@@ -11,10 +11,10 @@ The person opens boards from the joined points button in the top bar or by the c
 | --- | --- | --- |
 | What it is | `.heygm/boards/<id>.json` in the game | A personal panel or plugin (`docs/personal-panels.md`) |
 | Holds code | No, so opening one asks for no consent | Yes, with the consent a panel has |
-| Draws with | The parts, by name | The same parts, imported from `@heygm/ui` |
+| Draws with | Google's parts and ours, by name | Our parts, imported from `@heygm/ui` |
 | Writes the game's files | Yes | No, not yet |
 
-The parts live once, in `src/renderer/src/design/game/`, and both ways draw them from there.
+Our own parts live once, in `src/renderer/src/design/game/`, and both ways draw them from there.
 
 ## The file
 
@@ -23,28 +23,49 @@ The parts live once, in `src/renderer/src/design/game/`, and both ways draw them
 `components` is a flat list; the one with the id `root` is the whole board, and `{"@path": "/powers/0/damage"}` is a value of the game.
 A board shows JSON alone: a CSV, a database or an engine's own resource file does not work yet.
 
-The way of writing follows A2UI 1.0 (https://github.com/google/A2UI, Apache 2.0): the flat list, the ids and `@path`.
-None of its code is here.
-Its own React renderer was measured on 2026-12-27 at 393 KB before compression, needs zod 3 beside the app's zod 4, and has no part for a game.
-Because the shape is the same, its renderer can take the place of ours later with our parts as its catalog.
+A dash in an id is read as `_`, because Google's library takes no dash and helpers write them.
+
+## Google's library
+
+A board is written in A2UI 1.0 and drawn by Google's library for it (`@a2ui/react`, `@a2ui/web_core` and `@a2ui/markdown-it`, https://github.com/google/A2UI, Apache 2.0).
+`src/renderer/src/boards/BoardSurface.tsx` is the only file that touches it, and it loads with the first board, not with the window.
+It gives the library one catalog: the parts of Google's basic catalog that a board may name, and our own for games.
+
+The game's data stays with `useBoard.ts`.
+The library's own copy follows it, and what one of Google's parts writes there becomes an edit, so undo, saving and the check against the game's file are the same for every part.
+Google's `ChoicePicker` writes a list even for one choice; `kept()` puts the one text back.
+
+These parts of Google's are left out:
+
+- `Slider` has no box to type in and no unit; `Stat` is ours.
+- `TextField` with the variant `number` would write a number as text.
+- `Button` and `Modal` call an agent or need one that does.
+- `Image`, `Video` and `AudioPlayer` load an address from the web; our `picture` reads a file of the game.
+- `Icon`, `List` and `DateTimeInput` wait for a game that needs them.
+
+The look comes from the `--a2ui-` names in `boards.css`, each set to one of the app's tokens.
+The library is built on zod 3 and the app on zod 4, so two casts in `BoardSurface.tsx` join their types; each runs on its own copy.
+When the library refuses a board or fails, the board says so like any other problem, and the window stays up.
 
 ## The parts
 
 `src/shared/boards/parts.ts` describes each part once, as a schema.
 The schema checks a file, and `partsPage()` turns it into the page in the `game-boards` skill, so a helper never reads of a part that is not there; `gameBoards.test.ts` compares the two.
+`BoardSurface.test.tsx` holds the schemas of Google's parts to Google's own.
 
-| Part | For |
-| --- | --- |
-| `Column`, `Row`, `Tabs`, `Card`, `Text` | Laying a board out |
-| `TextField`, `Slider`, `CheckBox`, `ChoicePicker` | One value |
-| `Collection` | Many of one kind as cards |
-| `Table` | Many of one kind as a sheet |
-| `SkillTree` | Points joined by lines, and trying a build |
-| `Curve` | A number for each step |
-| `Chances` | A drop table, with its real chances |
-| `MapGrid` | A grid to paint |
+| Part | Whose | For |
+| --- | --- | --- |
+| `Column`, `Row`, `Tabs`, `Card`, `Divider`, `Text` | Google's | Laying a board out |
+| `TextField`, `CheckBox`, `ChoicePicker` | Google's | One text, yes or no, or choice |
+| `Stat` | Ours | One number |
+| `Collection` | Ours | Many of one kind as cards |
+| `Table` | Ours | Many of one kind as a sheet |
+| `SkillTree` | Ours | Points joined by lines, and trying a build |
+| `Curve` | Ours | A number for each step |
+| `Chances` | Ours | A drop table, with its real chances |
+| `MapGrid` | Ours | A grid to paint |
 
-A new part needs its schema, its component, a case in `src/renderer/src/boards/BoardParts.tsx`, its words in every language, the keyboard, a place in `UiKitGallery` and the skill's page.
+A new part of ours needs its schema, its component, a case in `BoardSurface.tsx`, its words in every language, the keyboard, a place in `UiKitGallery` and the skill's page.
 Add one when a game's system cannot be shown with those here, not before.
 
 ## Edits

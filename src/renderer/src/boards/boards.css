@@ -93,8 +93,7 @@
   line-height: var(--leading-body);
 }
 [data-boards-head] p,
-[data-boards-status],
-[data-board-text="note"] {
+[data-boards-status] {
   color: var(--fg-2);
   font-size: var(--text-sm);
 }
@@ -123,26 +122,66 @@
   margin: 0 auto;
   text-align: center;
 }
-[data-board-column],
-[data-board-card] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+/* Google's A2UI parts in the app's look: its library reads these names. */
+[data-boards-main] {
+  --a2ui-color-background: var(--bg-0);
+  --a2ui-color-on-background: var(--fg-1);
+  --a2ui-color-surface: var(--bg-1);
+  --a2ui-color-on-surface: var(--fg-1);
+  --a2ui-color-primary: var(--accent);
+  --a2ui-color-on-primary: var(--accent-ink);
+  --a2ui-color-secondary: var(--bg-2);
+  --a2ui-color-on-secondary: var(--fg-1);
+  --a2ui-color-input: var(--bg-1);
+  --a2ui-color-on-input: var(--fg-1);
+  --a2ui-color-border: var(--line-2);
+  --a2ui-border: 1px solid var(--line-2);
+  --a2ui-border-radius: var(--radius-m);
+  --a2ui-text-caption-color: var(--fg-2);
+  --a2ui-spacing-xs: var(--space-1);
+  --a2ui-spacing-s: var(--space-2);
+  --a2ui-spacing-m: var(--space-3);
+  --a2ui-spacing-l: var(--space-5);
+  --a2ui-font-size-xs: var(--text-sm);
+  --a2ui-font-size-s: var(--text-sm);
+  --a2ui-font-size-m: var(--text-base);
+  --a2ui-font-size-l: var(--text-md);
+  --a2ui-label-font-weight: 400;
+  --a2ui-column-gap: var(--space-4);
+  --a2ui-row-gap: var(--space-5);
+  --a2ui-card-padding: var(--space-5);
+  --a2ui-card-margin: 0;
+  --a2ui-card-box-shadow: none;
+  --a2ui-card-border: 1px solid var(--line-1);
+  --a2ui-checkbox-margin: 0;
+  --a2ui-textfield-border-radius: var(--radius-s);
+  --a2ui-textfield-padding: var(--space-2) var(--space-3);
+  --a2ui-tabs-border: 1px solid var(--line-1);
+  --a2ui-tabs-header-color-active: var(--fg-1);
+  --a2ui-tabs-content-padding: var(--space-4) 0 0;
+  --a2ui-choicepicker-chip-background-selected: var(--accent-dim);
+}
+[data-boards-main] a2ui-basic-row {
+  flex-wrap: wrap;
+}
+[data-board-part] {
   min-width: 0;
 }
-[data-board-row] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-5);
-}
-[data-board-row] > * {
+[data-boards-main] :is(a2ui-basic-row > *, a2ui-basic-row > * > [data-board-part]) {
   flex: 1 1 320px;
   min-width: 0;
 }
-[data-board-card] {
-  padding: var(--space-5);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
-  background: var(--bg-1);
+[data-boards-main] :is(.a2ui-tab-button, .a2ui-chip, .a2ui-textfield, .a2ui-checkbox) {
+  font: inherit;
+}
+[data-boards-main] :is(.a2ui-chip-selected, .a2ui-chip-selected:hover) {
+  color: var(--fg-1);
+  border-color: var(--accent);
+}
+[data-boards-main] input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+[data-boards-main] :is(.a2ui-tab-button, .a2ui-chip, .a2ui-textfield, input):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }

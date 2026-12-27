@@ -1,12 +1,16 @@
 import { type BoardListing, readBoard } from "@shared/boards/board";
 import * as m from "@shared/i18n/messages.generated";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
-import { BoardParts } from "./BoardParts";
+import { PanelBoundary } from "../personal/panelBoundary";
 import { useBoard } from "./useBoard";
 import "./boards.css";
 
+// Google's library loads with the first board, not with the window.
+const BoardSurface = lazy(() =>
+  import("./BoardSurface").then((loaded) => ({ default: loaded.BoardSurface })),
+);
 const keyOf = ({ repoId, id }: { repoId: string; id: string }) => `${repoId}/${id}`;
 /** The board open last, kept while the window runs. */
 let lastOpen: string | null = null;
@@ -103,10 +107,14 @@ function OpenBoard({ listing }: { listing: BoardListing }) {
   const { repoId, id } = listing;
   const held = useBoard(repoId, id);
   const { view, data, trouble, busy, edit, undo, redo, canUndo, canRedo, flush } = held;
+  // The same file read again is the same board, so an open tab stays open.
+  const file = view ? JSON.stringify(view.file) : null;
   const board = useMemo(() => {
-    const read = view && readBoard(view.file);
+    const read = file === null ? null : readBoard(JSON.parse(file));
     return read && "board" in read ? read.board : null;
-  }, [view]);
+  }, [file]);
+  /** What Google's library threw at this file, told like any other problem of the board. */
+  const [refused, setRefused] = useState<{ file: string | null; why: string } | null>(null);
   const readPicture = useCallback(
     (path: string) => window.heygm.game.boardPicture(repoId, path),
     [repoId],
@@ -131,7 +139,7 @@ function OpenBoard({ listing }: { listing: BoardListing }) {
         {trouble?.kind === "failed" && <p role="alert">{trouble.why}</p>}
       </main>
     );
-  const { problems } = view;
+  const problems = refused?.file === file ? [...view.problems, refused.why] : view.problems;
   return (
     <main data-boards-main="">
       <header data-boards-head="">
@@ -191,7 +199,17 @@ function OpenBoard({ listing }: { listing: BoardListing }) {
         </div>
       )}
       {board && Object.keys(data).length > 0 && (
-        <BoardParts board={board} data={data} onEdit={edit} readPicture={readPicture} />
+        <PanelBoundary
+          key={file}
+          card
+          onStop={(error) =>
+            setRefused({ file, why: error instanceof Error ? error.message : String(error) })
+          }
+        >
+          <Suspense fallback={null}>
+            <BoardSurface board={board} data={data} onEdit={edit} readPicture={readPicture} />
+          </Suspense>
+        </PanelBoundary>
       )}
     </main>
   );

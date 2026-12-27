@@ -63,6 +63,7 @@ const WRONG = {
   twice: (id: string) => `"${id}" is used twice`,
   unseen: (id: string) => `"${id}" is never shown`,
   nothing: (path: string, file: string | undefined) => `nothing is at ${path} in ${file}`,
+  value: (part: string) => `its value is not of the kind a ${part} edits`,
   sameRecord: "two records have the same id",
   noKey: (key: string) => `no record has ${key}`,
   noOptions: (key: string) => `the choice ${key} needs options`,
@@ -134,6 +135,15 @@ const FITS: Record<Field["kind"], (value: Json) => boolean> = {
   picture: (value) => typeof value === "string",
 };
 
+/** Whether a part that edits one value can edit this one and leave it the kind it is. */
+function fitsPart(part: BoardComponent, value: Json): boolean {
+  if (part.component === "Stat") return typeof value === "number";
+  if (part.component === "CheckBox") return typeof value === "boolean";
+  if (part.component === "ChoicePicker" && part.variant === "multipleSelection")
+    return FITS.tags(value);
+  return typeof value === "string";
+}
+
 /** What a board and the game's data disagree about: a place that is not there, a value of another kind. */
 export function dataProblems(board: Board, data: BoardData): string[] {
   const problems: string[] = [];
@@ -142,6 +152,8 @@ export function dataProblems(board: Board, data: BoardData): string[] {
     for (const path of boundOf(part))
       if (valueAt(data, placeOf(path)) === undefined)
         say(part, WRONG.nothing(path, board.data[placeOf(path)[0] ?? ""]));
+    const one = "value" in part ? valueAt(data, placeOf(part.value["@path"])) : undefined;
+    if (one !== undefined && !fitsPart(part, one)) say(part, WRONG.value(part.component));
     const items =
       part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : undefined;
     if (items) {
@@ -150,7 +162,7 @@ export function dataProblems(board: Board, data: BoardData): string[] {
       if (ids.size < entries.length) say(part, WRONG.sameRecord);
       const named = [
         ...("name" in part ? [part.name] : []),
-        ...("weight" in part ? [part.weight] : []),
+        ...(part.component === "Chances" ? [part.weight] : []),
       ];
       for (const key of named)
         if (

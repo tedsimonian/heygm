@@ -29,6 +29,35 @@ const FILES = {
     { id: "heart", name: "Heart", cost: 1, life: 10, x: 100, y: 0, links: ["oak"] },
     { id: "oak", name: "Oak Skin", cost: 2, life: 25, x: 200, y: 60, links: [] },
   ],
+  "data/rules.json": { hero: "Moth", hard: false, luck: 2, mood: "calm" },
+  // Google's parts from its A2UI library, with one of ours among them.
+  ".heygm/boards/rules.json": {
+    version: 1,
+    title: "Rules",
+    data: { rules: "data/rules.json" },
+    components: [
+      {
+        id: "root",
+        component: "Tabs",
+        tabs: ["Hero", "World"].map((title) => ({ title, child: title })),
+      },
+      { id: "Hero", component: "Card", child: "hero" },
+      { id: "hero", component: "Column", children: ["head", "name", "line", "row"] },
+      { id: "head", component: "Text", text: "### Who you play" },
+      { id: "name", component: "TextField", label: "Hero", value: at("/rules/hero") },
+      { id: "line", component: "Divider" },
+      { id: "row", component: "Row", children: ["hard", "luck"] },
+      { id: "hard", component: "CheckBox", label: "Hard mode", value: at("/rules/hard") },
+      { id: "luck", component: "Stat", label: "Luck", value: at("/rules/luck"), min: 0, max: 10 },
+      {
+        id: "World",
+        component: "ChoicePicker",
+        label: "Mood",
+        value: at("/rules/mood"),
+        options: ["calm", "wild"].map((value) => ({ value, label: `Very ${value}` })),
+      },
+    ],
+  },
   ".heygm/boards/powers.json": {
     version: 1,
     title: "Powers",
@@ -131,6 +160,28 @@ test("a change on a board is a change in the game, and the crewmate at work hear
       await expect.poll(() => read("data/powers.json")[0].damage).toBe(10);
       await page.getByRole("button", { name: m.boardRedo(), exact: true }).click();
       await expect.poll(() => read("data/powers.json")[0].damage).toBe(14);
+    });
+
+    await test.step("Google's parts change the game too, and keep each value its kind", async () => {
+      await page.locator('[data-boards-item="rules"]').click();
+      await expect(page.getByRole("heading", { name: "Who you play" })).toBeVisible();
+      await page.getByLabel("Hero", { exact: true }).last().fill("Luna");
+      await page.getByLabel("Hard mode").check();
+      await page.getByRole("slider", { name: "Luck" }).fill("7");
+      await picture(page, "5-google");
+      await page.getByRole("tab", { name: "World" }).click();
+      await page.getByRole("button", { name: "Very wild" }).click();
+      await picture(page, "6-google-choice");
+      await expect
+        .poll(() => read("data/rules.json"))
+        .toEqual({ hero: "Luna", hard: true, luck: 7, mood: "wild" });
+      // What the game holds after an undo is what the part shows, and its tab stays open.
+      await page.getByRole("button", { name: m.boardUndo(), exact: true }).click();
+      await expect.poll(() => read("data/rules.json").mood).toBe("calm");
+      await expect(page.getByRole("button", { name: "Very calm" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
     });
 
     await test.step("move and join points of the tree, by mouse and by keyboard", async () => {

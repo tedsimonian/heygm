@@ -5,7 +5,7 @@ description: "Make a HeyGM board: a screen where the person sees and edits one s
 
 # Game boards
 
-A board is one file, `.heygm/boards/<name>.json`, and holds no code. It puts HeyGM's ready parts over the game's own JSON data. The person clicks and edits in HeyGM under Game boards, and each change is written into those same data files.
+A board is one file, `.heygm/boards/<name>.json`, and holds no code. It is written in Google's A2UI 1.0 and puts ready parts over the game's own JSON data. The person clicks and edits in HeyGM under Game boards, and each change is written into those same data files.
 
 1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the board. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
 2. **Write the board.** `data` names the files. A value of the game is `{"@path": "/<name>/<key>/<key>"}`. Components are a flat list; the one with the id `root` is the whole board, and others are named by id.
@@ -27,7 +27,7 @@ A board is one file, `.heygm/boards/<name>.json`, and holds no code. It puts Hey
       { "key": "icon", "label": "Picture", "kind": "picture" }
     ] },
     { "id": "drops", "component": "Column", "children": ["luck", "odds"] },
-    { "id": "luck", "component": "Slider", "label": "Luck", "value": { "@path": "/rules/luck" }, "min": 0, "max": 10 },
+    { "id": "luck", "component": "Stat", "label": "Luck", "value": { "@path": "/rules/luck" }, "min": 0, "max": 10 },
     { "id": "odds", "component": "Chances", "items": { "@path": "/powers" }, "name": "name" }
   ]
 }
@@ -35,7 +35,7 @@ A board is one file, `.heygm/boards/<name>.json`, and holds no code. It puts Hey
 
 ## The parts
 
-`?` is optional, `= x` the usual value. A key such as `effect/damage` reaches inside a record. A picture is a path in the game.
+Column to ChoicePicker are A2UI's own; the rest are HeyGM's, for games. No others work. `?` is optional, `= x` the usual value. A key such as `effect/damage` reaches inside a record. A picture is a path in the game.
 
 ```
 Column {children: [string]}
@@ -44,18 +44,20 @@ Row {children: [string]}
   Its children, side by side; they wrap.
 Tabs {tabs: [{title: string, child: string}]}
   One child at a time, picked by its title.
-Card {title?: string, children: [string]}
-  A framed group with a title.
-Text {text: string|@path, variant?: heading|body|note = body}
-  Words, or a value of the game shown as words.
-TextField {label: string, value: @path, long?: boolean = false}
+Card {child: string}
+  A frame around one child.
+Divider {}
+  A line between two children.
+Text {text: string|@path, variant?: body|caption = body}
+  Words, or a value of the game shown as words. Markdown: ### starts a heading.
+TextField {label: string, value: @path, variant?: shortText|longText = shortText}
   Edits one text.
-Slider {label: string, value: @path, min: number, max: number, step?: number, unit?: string}
-  Edits one number, by sliding or typing.
 CheckBox {label: string, value: @path}
   Edits one yes or no.
-ChoicePicker {label: string, value: @path, options: [{label: string, value: string|number|boolean}]}
-  Edits one value picked from a list.
+ChoicePicker {label: string, value: @path, options: [{label: string, value: string}], variant?: mutuallyExclusive|multipleSelection = mutuallyExclusive, displayStyle?: checkbox|chips = chips}
+  Edits one text picked from a few, or with multipleSelection a list of texts.
+Stat {label: string, value: @path, min: number, max: number, step?: number, unit?: string}
+  Edits one number, by sliding or typing.
 Collection {items: @path, name: string, fields: [Field], picture?: string, group?: string}
   Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it. group is a key to filter by, such as rarity.
 Table {items: @path, name: string, fields: [Field]}

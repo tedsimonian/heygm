@@ -13,7 +13,7 @@ const tree = {
     { id: "root", component: "Column", children: ["points", "nodes"] },
     {
       id: "points",
-      component: "Slider",
+      component: "Stat",
       label: "Points per level",
       value: { "@path": "/tree/perLevel" },
       min: 1,
@@ -65,6 +65,19 @@ describe("a board's file", () => {
   ])("names what is wrong with %s", (_, part, words) => {
     const components = [...tree.components.slice(0, 2), { id: "nodes", ...part }];
     expect(problemsOf({ ...tree, components })).toMatch(words);
+  });
+
+  it("takes a dash in an id, which Google's library does not", () => {
+    const read = readBoard({
+      ...tree,
+      components: [
+        { id: "root", component: "Card", child: "the-tree" },
+        { ...tree.components[2], id: "the-tree" },
+      ],
+    });
+    expect(read).toMatchObject({
+      board: { components: [{ child: "the_tree" }, { id: "the_tree" }] },
+    });
   });
 
   it("refuses a part shown twice, never shown or inside itself", () => {

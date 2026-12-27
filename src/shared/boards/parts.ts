@@ -3,15 +3,20 @@ import { z } from "zod";
 /**
  * The parts a board is built from (docs/game-boards.md, "The parts"), each
  * described once: this schema checks a board's file, and `partsPage` turns
- * the same schema into the page a helper reads. The way a board is written
- * follows A2UI 1.0 (https://a2ui.org): a flat list of named components, and
- * `{"@path": "/file/place"}` for a value that lives in the game's data.
+ * the same schema into the page a helper reads. A board is written in
+ * Google's A2UI 1.0 (https://a2ui.org) and drawn by its library: a flat list
+ * of named components, and `{"@path": "/file/place"}` for a value that lives
+ * in the game's data.
  */
 
 // These words are read by a helper, in English.
 
 // i18n-exempt: the parts page and its refusals, served to a crewmate in English
-const id = z.string().regex(/^[A-Za-z][\w-]{0,63}$/, "a name of letters, digits, _ and -");
+const id = z
+  .string()
+  .regex(/^[A-Za-z][\w-]{0,63}$/, "a name of letters, digits, _ and -")
+  // A2UI takes no dash in an id, and helpers write them.
+  .transform((name) => name.replaceAll("-", "_"));
 const words = z.string().min(1).max(200);
 /** A key in a record; `effect/damage` reaches a value inside another. */
 const key = z.string().min(1).max(120);
@@ -51,8 +56,14 @@ const fields = z.array(fieldSchema).min(1).max(40);
 const children = z.array(id).min(1).max(60);
 const about = (text: string) => ({ description: text });
 
+/**
+ * Google's parts, from A2UI's basic catalog: each takes no more than Google's
+ * own schema does, so its library accepts whatever passes here
+ * (`BoardSurface.test.ts`). Left out are the parts that call an agent, load
+ * something from the web, or would write a number as words.
+ */
 // i18n-exempt: the parts page and its refusals, served to a crewmate in English
-const PART_SCHEMAS = {
+const GOOGLE_SCHEMAS = {
   Column: z.strictObject({ children }).meta(about("Its children, one under another.")),
   Row: z.strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
   Tabs: z
@@ -63,19 +74,40 @@ const PART_SCHEMAS = {
         .max(12),
     })
     .meta(about("One child at a time, picked by its title.")),
-  Card: z
-    .strictObject({ title: words.optional(), children })
-    .meta(about("A framed group with a title.")),
+  Card: z.strictObject({ child: id }).meta(about("A frame around one child.")),
+  Divider: z.strictObject({}).meta(about("A line between two children.")),
   Text: z
     .strictObject({
       text: z.union([z.string().max(2000), bound]),
-      variant: z.enum(["heading", "body", "note"]).default("body"),
+      variant: z.enum(["body", "caption"]).default("body"),
     })
-    .meta(about("Words, or a value of the game shown as words.")),
+    .meta(about("Words, or a value of the game shown as words. Markdown: ### starts a heading.")),
   TextField: z
-    .strictObject({ label: words, value: bound, long: z.boolean().default(false) })
+    .strictObject({
+      label: words,
+      value: bound,
+      variant: z.enum(["shortText", "longText"]).default("shortText"),
+    })
     .meta(about("Edits one text.")),
-  Slider: z
+  CheckBox: z.strictObject({ label: words, value: bound }).meta(about("Edits one yes or no.")),
+  ChoicePicker: z
+    .strictObject({
+      label: words,
+      value: bound,
+      options: z
+        .array(z.strictObject({ label: words, value: z.string().max(200) }))
+        .min(2)
+        .max(100),
+      variant: z.enum(["mutuallyExclusive", "multipleSelection"]).default("mutuallyExclusive"),
+      displayStyle: z.enum(["checkbox", "chips"]).default("chips"),
+    })
+    .meta(about("Edits one text picked from a few, or with multipleSelection a list of texts.")),
+} as const;
+
+/** Our own parts, for what games have and Google's catalog does not. */
+// i18n-exempt: the parts page and its refusals, served to a crewmate in English
+const GAME_SCHEMAS = {
+  Stat: z
     .strictObject({
       label: words,
       value: bound,
@@ -85,10 +117,6 @@ const PART_SCHEMAS = {
       unit: z.string().max(20).optional(),
     })
     .meta(about("Edits one number, by sliding or typing.")),
-  CheckBox: z.strictObject({ label: words, value: bound }).meta(about("Edits one yes or no.")),
-  ChoicePicker: z
-    .strictObject({ label: words, value: bound, options: z.array(option).min(2).max(100) })
-    .meta(about("Edits one value picked from a list.")),
   Collection: z
     .strictObject({
       items: bound,
@@ -170,6 +198,9 @@ const PART_SCHEMAS = {
     ),
 } as const;
 
+const PART_SCHEMAS = { ...GOOGLE_SCHEMAS, ...GAME_SCHEMAS };
+export const GOOGLE_PARTS = Object.keys(GOOGLE_SCHEMAS) as (keyof typeof GOOGLE_SCHEMAS)[];
+export const GAME_PARTS = Object.keys(GAME_SCHEMAS) as (keyof typeof GAME_SCHEMAS)[];
 export type PartName = keyof typeof PART_SCHEMAS;
 export const PART_NAMES = Object.keys(PART_SCHEMAS) as PartName[];
 export type PartProps<Name extends PartName> = z.output<(typeof PART_SCHEMAS)[Name]>;
@@ -190,7 +221,9 @@ export const childrenOf = (part: BoardComponent): string[] =>
     ? part.tabs.map(({ child }) => child)
     : "children" in part
       ? part.children
-      : [];
+      : "child" in part
+        ? [part.child]
+        : [];
 
 /** A component read from a file, or what is wrong with it. */
 export function readComponent(raw: unknown): { part: BoardComponent } | { problem: string } {

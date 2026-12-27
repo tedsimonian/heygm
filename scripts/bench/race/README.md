@@ -96,10 +96,11 @@ Claude Sonnet, thousands of tokens above an empty helper's. The marks were writt
 |---|---|---|
 | Plain AI, building its own editor | 28, 27 | 616, 593 |
 | With the `game-boards` skill, first version | 24, 22 | 101, 100 |
-| With the skill as shipped | 33, 28 | 84, 82 |
+| With one-way lines | 33, 28 | 84, 82 |
+| On Google's A2UI library, as shipped | 31, 30 | 72, 83 |
 
-**About the same tokens: a tie on cost.** All four boards were right on the first try, so no command to check them was added.
+**About the same tokens: a tie on cost.** Five of the six boards opened at once. The sixth named its parts with a dash, which Google's library refuses; the app now takes a dash, and that board opens unchanged.
 Plain AI's editors were good. What they lack: each is a program of its own that needs Python and an open terminal window, and a helper at work hears nothing of a change.
-The first version had no one-way lines, so both its runs changed the game's rule to fit the tree. That is why `oneWay` exists; both later runs kept the rule.
+The first version had no one-way lines, so both its runs changed the game's rule to fit the tree. That is why `oneWay` exists; all later runs kept the rule.
 
 What this does not show: two runs a side, one small game, one kind of AI, no blind judges, and not the cost of the GM's turn, which is the same on both sides.
