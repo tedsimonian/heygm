@@ -145,12 +145,15 @@ The app reads the repository again and refuses when the waiting change is no lon
 A file that cannot be read, is not text, is not valid JSON, names a grant, holds a key its schema does not take, or holds an invalid value is a fault named by its path.
 A rule file with no partner, an empty prompt, a key that is not lowercase words, a schedule under the floor, a time zone that does not exist, or a changed `once` time that has passed is a fault too.
 A key of lowercase words longer than 64 characters is the same fault, whose words name the limit and say a shorter name passes (`badRuleKeyOf`).
+A game's map (`docs/game-map.md`) and notebook (`docs/game-notebook.md`) live in the folder too and have readers of their own (`hasItsOwnReader`), so they are no fault and no line on a merge card.
+A part of the app that keeps a committed file here adds it there; `tests/project-folder-owners.test.ts` refuses one that does not.
 Any other file in the folder is named as one the app does not read.
 
 A fault holds back only what it declares: a rule file holds back its own rule, `settings.json` holds back the settings, and the rest stays applied.
 Whatever is held back keeps its last applied version.
 Settings → Projects names each fault and the commit read, on the project's page.
 The first mate hears once per default-branch commit that holds faults (the `project-files-faulty` wake) and tells the captain on a note.
+A file the app does not read holds nothing back, so it shows in Settings alone and never reaches the first mate or a note (`isWorthTelling`).
 
 ## Runbooks
 

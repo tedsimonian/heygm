@@ -9,10 +9,11 @@ import { openWindow } from "./window";
 
 /**
  * A person's report on a window that controls another computer: "the text
- * line is just too long", its words running under the centred All projects
- * pill. At the smallest window, with that computer's long name and the work
- * notice folded into the bar, the bar's left part stops short of the pill:
- * the name is cut, and the folded line stays whole and pressable.
+ * line is just too long", its words running under the All projects pill.
+ * At the smallest window, with that computer's long name and the work notice
+ * folded into the bar, the pill, the name and the folded line stand beside
+ * each other and stop short of the bar's own words: the name is cut, and the
+ * folded line stays whole and pressable.
  */
 
 const PROJECTS = [
@@ -40,7 +41,7 @@ const box = (selector: string) => {
   return element ? element.getBoundingClientRect() : null;
 };
 
-test("the bar's left part stops short of the project pill at the smallest window", async () => {
+test("the bar's left part keeps to itself at the smallest window", async () => {
   const home = subscribed(await seededHome({ projects: PROJECTS }));
   const bridge = fakeBridge(home);
   bridge.answer("inf:devices:this-mac", CONTROLLING);
@@ -56,12 +57,19 @@ test("the bar's left part stops short of the project pill at the smallest window
   await userEvent.click(page.getByRole("button", { name: m.viewWorkNotNow(), exact: true }));
   await expect.poll(() => box("[data-work-setup-line]")).not.toBeNull();
 
-  // Section: everything at the bar's left ends before the pill begins.
+  // Section: the pill, the name, the folded line and the bar's words follow each other, none over another.
+  const parts = [
+    "[data-project-focus-pill]",
+    "[data-remote-control]",
+    "[data-work-setup-line]",
+    "[data-topbar-nav]",
+  ];
   await expect
     .poll(() => {
-      const start = box("[data-topbar-start]");
-      const pill = box("[data-project-focus-pill]");
-      return start && pill ? pill.left - start.right : null;
+      const boxes = parts.map(box);
+      return Math.min(
+        ...boxes.slice(1).map((next, at) => (next?.left ?? 0) - (boxes[at]?.right ?? Infinity)),
+      );
     })
     .toBeGreaterThanOrEqual(0);
   const work = box("[data-work-setup-line]") as DOMRect;

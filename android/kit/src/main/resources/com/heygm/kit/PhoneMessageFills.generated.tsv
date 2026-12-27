@@ -10121,6 +10121,10 @@ shellFactNeedsYou	count	count
 shellFactProblem	count	count
 shellFactWorking	count	
 shellFacts		
+shellFindDo		
+shellFindEverything		
+shellFindGame		
+shellFindWork		
 shellFinishedClear		
 shellFinishedEmpty		
 shellFinishedTitle		
@@ -10286,28 +10290,34 @@ storyAddChoice
 storyAddFact		
 storyAddPage		
 storyAddScene		
+storyAddSceneLast		
 storyAddVariable		
 storyAliases		
 storyAliasesHint		
+storyAllApproved		
 storyApprove		
+storyApprovePage		
+storyApproveScene		
 storyApproved		
 storyAskPlaceholder		
+storyBack		
+storyBackWorld		
 storyBeats		
 storyBeatsHint		
 storyBelieved		
+storyBoard		
 storyBody		
 storyCardAlso	names	
 storyCardConnected		
 storyCardEmpty		
 storyCardFirst		
 storyCardFix		
-storyCardHere		
-storyCardHereHint		
 storyCardLess		
 storyCardMeant	name	
 storyCardMore		
 storyCardNowhere		
 storyChanged		
+storyChapterEmpty		
 storyChapterTitle		
 storyChapters		
 storyChaptersHint		
@@ -10330,10 +10340,15 @@ storyConnect
 storyConnectHow		
 storyConnections		
 storyDraft		
+storyEarlier		
+storyEditChapters		
+storyEditDone		
+storyEditWords		
 storyEffects		
 storyEffectsHint		
 storyEmptyBody		
 storyEmptyTitle		
+storyEndsHere		
 storyFactText		
 storyFacts		
 storyFactsHint		
@@ -10342,10 +10357,11 @@ storyFailedNoModel
 storyFailedProvider		
 storyFailedTimeout		
 storyFailedUnreadable		
-storyFind		
+storyFromChoice	choice	
 storyFromHelper		
 storyFromWriter	model	
 storyHere		
+storyInNoScene		
 storyKindCharacter		
 storyKindGroup		
 storyKindItem		
@@ -10356,8 +10372,12 @@ storyKindRules
 storyKindScene		
 storyKindSecret		
 storyKindTerm		
-storyMissing	words	
+storyLater		
+storyMadeWith		
+storyMore		
 storyMoveDown	name	
+storyMoveEarlier	name	
+storyMoveLater	name	
 storyMoveUp	name	
 storyMoved		
 storyMovedKeep		
@@ -10366,10 +10386,15 @@ storyNamedIn
 storyNewTitle	title	
 storyNo		
 storyNoProject		
+storyNoScenes		
 storyNote		
+storyOnlyApproved		
+storyOpenPage		
+storyOrder		
+storyOrderDone		
 storyOutline		
 storyPageTitle		
-storyPagesSection		
+storyPlayerChooses		
 storyProblemChoiceOpen	choice	
 storyProblemLinkGone		
 storyProblemMismatch	expression	
@@ -10383,11 +10408,14 @@ storyProblemUnreachable
 storyProblemUnreadable	expression	
 storyProblems		
 storyProject		
+storyRemembersAfter		
 storyRemove		
 storyRemoveNamed	name	
 storyRemoved	name	
 storyRevealedIn		
 storyRevealedNever		
+storyRowClose		
+storyRowOpen		
 storySaveFailed		
 storyScenesLoose		
 storyScript		
@@ -10412,6 +10440,7 @@ storySuggestionUse
 storySuggestionUseHint		
 storySuggestions		
 storySynopsis		
+storyThen		
 storyTitle		
 storyTrue		
 storyUndo		
@@ -10427,8 +10456,12 @@ storyVariableValues
 storyVariables		
 storyVariablesHint		
 storyWaiting	count	count
+storyWaitsForYou		
+storyWhatChange		
 storyWhen		
 storyWhenHint		
+storyWorld		
+storyWorldEmpty		
 storyWrite		
 storyWriteHelp		
 storyWriterAuto		
