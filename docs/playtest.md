@@ -19,6 +19,7 @@ What was allowed is kept in `playtest.json` in the app's own data on that comput
 The app knows 16 engines by name (`src/shared/engines.ts`) and works with any other, because a plan names only the finished game.
 The check looks for program names on the search path and in each engine's usual folders, and takes the newest.
 It asks only command-line programs for their version, so no engine's window opens, and it installs nothing.
+A program that is only half of what an engine needs counts as missing: MonoGame needs the .NET SDK, and the .NET that only runs programs lists none.
 A missing engine shows the maker's own download page and the steps to install it, and the person can point to the folder it is in.
 Construct 3 and Twine run in a browser and need nothing.
 

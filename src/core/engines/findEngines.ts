@@ -27,6 +27,8 @@ type Place = {
   deep?: readonly string[];
   /** Asks the program for its version; only for one that answers without opening a window. */
   version?: readonly string[];
+  /** The program alone is not enough: with no version to name, the engine is missing. */
+  needsVersion?: true;
 };
 
 const NODE: Place = { names: ["node"], inside: /^node(\.exe)?$/i, version: ["--version"] };
@@ -103,7 +105,13 @@ const PLACES: Record<EngineId, Place> = {
   phaser: NODE,
   babylonjs: NODE,
   playcanvas: NODE,
-  monogame: { names: ["dotnet"], inside: /^dotnet(\.exe)?$/i, version: ["--version"] },
+  // .NET that only runs finished programs has the same dotnet, and lists no SDK.
+  monogame: {
+    names: ["dotnet"],
+    inside: /^dotnet(\.exe)?$/i,
+    version: ["--list-sdks"],
+    needsVersion: true,
+  },
   love: {
     names: ["love"],
     windows: ["%ProgramFiles%/LOVE/love.exe", "%ProgramFiles(x86)%/LOVE/love.exe"],
@@ -207,13 +215,20 @@ export function versionInPath(path: string): string | null {
   return found?.[1] ?? null;
 }
 
+/** The version in a program's answer: of a list with one on each line, the last, which is the newest. */
+export function versionSaid(said: string): string | null {
+  const version = /\d+(?:\.\d+)+[\w.-]*/;
+  const listed = said.split("\n").filter((line) => line.search(version) === 0);
+  return (listed.at(-1) ?? said).match(version)?.[0].slice(0, 100) ?? null;
+}
+
 function askVersion(program: string, args: readonly string[]): Promise<string | null> {
   return new Promise((resolve) => {
     execFile(
       program,
       [...args],
       { env: hostEnv(), timeout: 10_000, windowsHide: true, encoding: "utf8" },
-      (_error, said) => resolve(said.match(/\d+(?:\.\d+)+[\w.-]*/)?.[0]?.slice(0, 100) ?? null),
+      (_error, said) => resolve(versionSaid(said)),
     );
   });
 }
@@ -244,9 +259,9 @@ export async function findEngine(id: EngineId, look: EngineLook = {}): Promise<E
     path = (at && (await placesMatching(at))[0]) || null;
   }
   if (!path) return { ...row, state: "missing" };
-  const version =
-    (place.version ? await (look.version ?? askVersion)(path, place.version) : null) ??
-    versionInPath(path);
+  const said = place.version ? await (look.version ?? askVersion)(path, place.version) : null;
+  if (place.needsVersion && !said) return { ...row, state: "missing" };
+  const version = said ?? versionInPath(path);
   return { ...row, state: "found", path, version, pointed: own !== null };
 }
 
