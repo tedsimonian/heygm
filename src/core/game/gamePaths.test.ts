@@ -163,6 +163,11 @@ describe("GamePaths", () => {
     writeFileSync(join(from, "My notes.TXT"), "a ferry");
     const { journey: noted } = await paths.addPicture("r1", join(from, "My notes.TXT"), false);
     expect(noted.pictures.at(-1)).toMatchObject({ file: "My-notes.txt", mine: false });
+    // A pasted screenshot is in no folder, so it comes whole, and its name leads nowhere.
+    const data = Buffer.from("shot").toString("base64");
+    const { journey: shot } = await paths.addPicture("r1", { name: "../../shot.png", data }, false);
+    expect(shot.pictures.at(-1)).toMatchObject({ file: "shot.png", mine: false });
+    expect(readFileSync(join(game, "art", "shot.png"), "utf8")).toBe("shot");
   });
 
   it("writes the person's own words where a listed answer would stand, and beside a list", async () => {

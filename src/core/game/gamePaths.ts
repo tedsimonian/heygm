@@ -4,6 +4,7 @@ import { basename, extname, join } from "node:path";
 import { picksOf } from "@shared/game/answers";
 import {
   applyChange,
+  GAME_FILE_MAX_BYTES,
   GAME_PICTURES_MAX,
   type GameListing,
   type GameStart,
@@ -11,6 +12,7 @@ import {
   JOURNEY_VERSION,
   type Journey,
   newJourney,
+  type PastedFile,
   type PathChange,
   readJourney,
 } from "@shared/game/path";
@@ -23,7 +25,6 @@ import { gamePages } from "./gamePages";
 const GAME_FOLDER = "game";
 const JOURNEY_FILE = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
-const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
 /** What a window can show of a file, by its ending. */
 const SHOWN: Partial<Record<string, string>> = {
   ".png": "image/png",
@@ -119,15 +120,18 @@ export class GamePaths {
     await this.change(repoId, { set: { gamePlan: "yes" }, step: { id: "plan", to: "passed" } });
   }
 
-  /** Copies a picture or any other file on this computer into the game's `art` folder. */
-  addPicture(repoId: string, path: string, mine: boolean): Promise<GameView> {
+  /** Copies a picture or any other file on this computer, or a pasted one, into the game's `art` folder. */
+  addPicture(repoId: string, from: string | PastedFile, mine: boolean): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
       const journey = this.journeyOf(await this.read(repo));
+      const path = typeof from === "string" ? from : from.name;
       const kind = /^\.[a-z0-9]{1,10}$/.exec(extname(path).toLowerCase())?.[0] ?? "";
       if (journey.pictures.length >= GAME_PICTURES_MAX) throw new Error(m.gamePicturesFull());
-      const stat = await fs.stat(path).catch(() => null);
-      if (!stat?.isFile()) throw new Error(m.gamePictureGone());
-      if (stat.size > PICTURE_MAX_BYTES) throw new Error(m.gamePictureTooLarge());
+      if (typeof from === "string") {
+        const stat = await fs.stat(path).catch(() => null);
+        if (!stat?.isFile()) throw new Error(m.gamePictureGone());
+        if (stat.size > GAME_FILE_MAX_BYTES) throw new Error(m.gamePictureTooLarge());
+      }
       const folder = await this.folder(repo, "art");
       const base =
         basename(path, extname(path))
@@ -135,7 +139,7 @@ export class GamePaths {
           .replace(/[^\w-]+/g, "-")
           .replace(/^-+|-+$/g, "")
           .slice(0, 60) || "file";
-      const file = await copyUnderFreeName(path, folder, base, kind);
+      const file = await copyUnderFreeName(from, folder, base, kind);
       const picture = { file, mine, at: this.now() };
       return this.write(repo, { ...journey, pictures: [...journey.pictures, picture] }, false);
     });
@@ -298,11 +302,18 @@ export class GamePaths {
 
 const digest = (text: string) => createHash("sha256").update(text).digest("hex");
 
-async function copyUnderFreeName(from: string, folder: string, base: string, kind: string) {
+async function copyUnderFreeName(
+  from: string | PastedFile,
+  folder: string,
+  base: string,
+  kind: string,
+) {
   for (let n = 1; ; n++) {
     const name = n === 1 ? `${base}${kind}` : `${base}-${n}${kind}`;
     try {
-      await fs.copyFile(from, join(folder, name), constants.COPYFILE_EXCL);
+      if (typeof from === "string")
+        await fs.copyFile(from, join(folder, name), constants.COPYFILE_EXCL);
+      else await fs.writeFile(join(folder, name), Buffer.from(from.data, "base64"), { flag: "wx" });
       return name;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "EEXIST" || n >= 1000) throw error;

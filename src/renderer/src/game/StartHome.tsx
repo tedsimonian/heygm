@@ -104,9 +104,9 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
   };
   const chips = (
     <FileChips
-      files={files.map(({ path, name, picture }) => ({ id: path, name, picture }))}
-      onRemove={(path) => {
-        writeNewGame({ files: files.filter((one) => one.path !== path) });
+      files={files}
+      onRemove={(gone) => {
+        writeNewGame({ files: files.filter((one) => one.id !== gone) });
         box()?.focus();
       }}
     />

@@ -23,7 +23,7 @@ import { useShellStore } from "../app/store";
 import { mainDestination } from "../attachments/destinations";
 import { giveFiles } from "../attachments/intake";
 import { openTask } from "../plugins/point/openTask";
-import type { AddedFile } from "./addedFiles";
+import { type AddedFile, toCopy } from "./addedFiles";
 import type { Idea } from "./IdeaBox";
 
 /**
@@ -408,13 +408,13 @@ export async function addPicture(mine: boolean): Promise<void> {
 }
 
 /** Copies files into the game for the GM to look at, and answers their names there. */
-export async function attachFiles(files: readonly Pick<AddedFile, "path">[]): Promise<string[]> {
+export async function attachFiles(files: readonly AddedFile[]): Promise<string[]> {
   const { game } = read();
   if (!game) return [];
   const before = game.journey.pictures.length;
   await run(m.gamePictureFailed(), async () => {
-    for (const { path } of files) {
-      const view = await window.heygm.game.addPicture(game.repoId, path, false);
+    for (const file of files) {
+      const view = await window.heygm.game.addPicture(game.repoId, await toCopy(file), false);
       if (read().game?.repoId === view.repoId) set({ game: view });
     }
   });

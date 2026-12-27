@@ -11,7 +11,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
-import { PASTE_PICTURE_PNG_BASE64 } from "./prompt";
+import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
   SMALL_CHANGE_CLOSING,
@@ -484,6 +484,12 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(chips).toHaveCount(1);
       await attach(pitch, "My notes.txt");
       await expect(chips).toHaveCount(2);
+      // A pasted screenshot is in no folder.
+      await pastePictures(pitch, [{ name: "shot.png" }]);
+      await expect(chips).toHaveCount(3);
+      await expect(chips.nth(2).locator("img")).toBeVisible();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
+      await picture(page, "41-pasted");
     });
     await test.step("leaving the screen keeps the idea and its files", async () => {
       // Escape first closes the hint of the button under the mouse.
@@ -493,7 +499,7 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(page.locator("[data-game-start-screen]")).toBeHidden();
       await openStart(page);
       await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
-      await expect(chips).toHaveCount(2);
+      await expect(chips).toHaveCount(3);
       // An idea picked now goes below the person's own words, and a second one takes its place.
       for (const n of [0, 1]) {
         await page.locator("[data-game-ideas]").click();
@@ -513,6 +519,7 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
+      await expect(page.locator('[data-game-file="shot.png"] img')).toBeVisible();
       await picture(page, "42-idea-page");
       const name = page.locator('[data-game-text="name"]');
       await name.fill(FERRY);

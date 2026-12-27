@@ -79,6 +79,14 @@ export const gamePictureSchema = z.strictObject({
 });
 export type GamePicture = z.infer<typeof gamePictureSchema>;
 export const GAME_PICTURES_MAX = 40;
+/** The largest file a game takes; `gameFilesTooBig` and `gamePictureTooLarge` say it. */
+export const GAME_FILE_MAX_BYTES = 50 * 1024 * 1024;
+/** A pasted file that is in no folder, such as a screenshot. */
+export const pastedFileSchema = z.strictObject({
+  name: z.string().min(1).max(255),
+  data: z.base64().max(Math.ceil(GAME_FILE_MAX_BYTES / 3) * 4),
+});
+export type PastedFile = z.infer<typeof pastedFileSchema>;
 
 /**
  * Version 1 had no rounds, and Demo came before Plan. Version 2 never knew
