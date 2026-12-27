@@ -182341,13 +182341,20 @@
             },
             "problem": {
               "type": "string"
+            },
+            "shows": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           "required": [
             "repoId",
             "game",
             "id",
-            "title"
+            "title",
+            "shows"
           ]
         }
       }

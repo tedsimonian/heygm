@@ -109,6 +109,9 @@
 [data-editors-head] > div {
   margin-inline-end: auto;
 }
+[data-editors-head] > div > :is(button, span) {
+  margin-block-end: var(--space-2);
+}
 [data-editors-head] > div > p {
   color: var(--fg-2);
   font-size: var(--text-sm);

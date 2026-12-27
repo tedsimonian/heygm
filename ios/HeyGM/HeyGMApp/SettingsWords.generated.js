@@ -24049,9 +24049,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "yesno",
     "choice",
     "tags",
-    "picture"
+    "picture",
+    "pick",
+    "list"
   ];
-  const fieldSchema = strictObject({
+  const plainField = {
     key,
     label: words$1,
     kind: _enum(FIELD_KINDS).default("text"),
@@ -24061,8 +24063,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     unit: string().max(20).optional(),
     options: array(option).max(100).optional(),
     /** A record may go without it, and the person switches it on or off for each one. */
-    optional: boolean().optional()
+    optional: boolean().optional(),
+    /** Where a pick's choices are: any list of the game this editor names. */
+    from: bound.optional(),
+    /** The key those records are called by. */
+    name: key.optional()
+  };
+  const withRows = (inside) => strictObject({
+    ...plainField,
+    fields: array(inside).max(40).optional(),
+    kinds: array(
+      strictObject({ value: words$1, label: words$1, fields: array(inside).max(40).default([]) })
+    ).min(1).max(100).optional(),
+    by: key.optional(),
+    weight: key.optional()
   });
+  const fieldSchema = withRows(withRows(strictObject(plainField)));
   const fields = array(fieldSchema).min(1).max(40);
   const children = array(id$1).min(1).max(60);
   const about = (text) => ({ description: text });
@@ -24110,6 +24126,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).meta(
       about(
         "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+      )
+    ),
+    Record: strictObject({ value: bound, fields }).meta(
+      about(
+        "The fields of one thing that is in no list of its kind: the player, the rules of a game."
       )
     ),
     Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
@@ -24186,7 +24207,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: string(),
     about: string().optional(),
     /** What is wrong with its file; an editor with a problem still lists, so it can be mended. */
-    problem: string().optional()
+    problem: string().optional(),
+    /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
+    shows: array(string())
   });
   const editorViewSchema = strictObject({
     repoId: string(),

@@ -227,6 +227,7 @@ test("editors follow each game's own lists, links and kinds", async () => {
       await button.click();
       await expect(button).toBeDisabled();
     };
+    await shot(page, "start");
     await page
       .locator("[data-topbar]")
       .getByRole("button", { name: m.editorsTitle() })
@@ -236,9 +237,9 @@ test("editors follow each game's own lists, links and kinds", async () => {
     await go("foes");
     await main.getByRole("button", { name: /Ash Knight/ }).click();
     await expect(row("Loot 1")).toContainText("25%");
-    await expect(row("Loot 1").getByRole("combobox", { name: "Item" })).toHaveText(/Cinder Fang/);
+    await expect(row("Loot 1").getByRole("combobox", { name: /Item/ })).toHaveText(/Cinder Fang/);
     await btn(m.editorRowAdd({ name: "Loot" })).click();
-    await row("Loot 3").getByRole("combobox", { name: "Item" }).selectOption("Ash Helm");
+    await row("Loot 3").getByRole("combobox", { name: /Item/ }).selectOption("Ash Helm");
     await row("Loot 3").getByRole("spinbutton", { name: "Weight" }).fill("4");
     await expect(row("Loot 1")).toContainText("12.5%");
     await btn(m.editorRowUp({ name: "Loot 3" })).click();
@@ -260,7 +261,7 @@ test("editors follow each game's own lists, links and kinds", async () => {
     await second.getByRole("combobox", { name: "Item" }).selectOption("Old Coin");
     await btn(m.editorRowAdd({ name: "What it does" })).click();
     await row("What it does 2")
-      .getByRole("combobox", { name: "When" })
+      .getByRole("combobox", { name: /When/ })
       .selectOption("You are hurt");
     await shot(page, "rule");
     await save();

@@ -58,7 +58,7 @@ export function GameField({
   const look = bare && !boxed ? cellLook : undefined;
   const linked = useContext(OpenLink);
   const open =
-    kind === "pick" && !bare && field.from && textOf(value) !== ""
+    kind === "pick" && !(bare && !boxed) && field.from && textOf(value) !== ""
       ? linked(field.from["@path"], textOf(value))
       : null;
   if (kind === "list") {
@@ -134,7 +134,25 @@ export function GameField({
         }
       />
     );
-  if (bare) return control;
+  const goes = open && (
+    <Button
+      size="sm"
+      variant="ghost"
+      aria-label={`${m.editorOpenLink()}: ${shownAs({ ...field, kind, key: "" }, value)}`}
+      onClick={open}
+    >
+      {m.editorOpenLink()}
+    </Button>
+  );
+  if (bare)
+    return goes ? (
+      <span style={{ ...row("var(--space-1)"), flexWrap: "nowrap" }}>
+        {control}
+        {goes}
+      </span>
+    ) : (
+      control
+    );
   return (
     <div style={{ ...column("var(--space-1)"), minWidth: 0 }}>
       <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
@@ -146,16 +164,7 @@ export function GameField({
             {field.unit ? ` (${field.unit})` : ""}
           </label>
         )}
-        {open && (
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-label={`${m.editorOpenLink()}: ${shownAs({ ...field, kind, key: "" }, value)}`}
-            onClick={open}
-          >
-            {m.editorOpenLink()}
-          </Button>
-        )}
+        {goes}
         {aside}
       </span>
       {kind === "picture" && (

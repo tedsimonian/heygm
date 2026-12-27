@@ -91386,6 +91386,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Back`;
   }
+  function editorBackTo(input2) {
+    const editor = input2.editor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى ${editor}`;
+      case "cs":
+        return `Zpět na ${editor}`;
+      case "de":
+        return `Zurück zu ${editor}`;
+      case "es":
+        return `Volver a ${editor}`;
+      case "fr":
+        return `Retour à ${editor}`;
+      case "ja":
+        return `${editor} に戻る`;
+      case "ko":
+        return `${editor}(으)로 돌아가기`;
+      case "pl":
+        return `Wróć do: ${editor}`;
+      case "pt-BR":
+        return `Voltar para ${editor}`;
+      case "ru":
+        return `Назад: ${editor}`;
+      case "vi":
+        return `Quay lại ${editor}`;
+      case "zh-Hans":
+        return `返回${editor}`;
+      case "zh-Hant":
+        return `返回${editor}`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ${editor} ~~~]`;
+      case "ar-XB":
+        return `‮Back to ‬${editor}`;
+    }
+    return `Back to ${editor}`;
+  }
   function editorChance() {
     switch (currentLanguage()) {
       case "ar":
@@ -93501,6 +93537,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `about 1 in ${count}`;
   }
+  function editorOpenLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function editorPickGone(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: لم يعد في لعبتك`;
+      case "cs":
+        return `${name}: už není ve tvé hře`;
+      case "de":
+        return `${name}: nicht mehr in deinem Spiel`;
+      case "es":
+        return `${name}: ya no está en tu juego`;
+      case "fr":
+        return `${name} : n’est plus dans ton jeu`;
+      case "ja":
+        return `${name}:もうゲームにありません`;
+      case "ko":
+        return `${name}: 이제 게임에 없음`;
+      case "pl":
+        return `${name}: nie ma już w twojej grze`;
+      case "pt-BR":
+        return `${name}: não está mais no seu jogo`;
+      case "ru":
+        return `${name}: больше нет в игре`;
+      case "vi":
+        return `${name}: không còn trong trò chơi`;
+      case "zh-Hans":
+        return `${name}:已不在你的游戏中`;
+      case "zh-Hant":
+        return `${name}:已不在你的遊戲中`;
+      case "en-XA":
+        return `[${name}: ñö ļöñĝéŕ îñ ýöûŕ ĝáɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮: no longer in your game‬`;
+    }
+    return `${name}: no longer in your game`;
+  }
+  function editorPickNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختر بعد`;
+      case "cs":
+        return `Zatím nevybráno`;
+      case "de":
+        return `Noch nichts gewählt`;
+      case "es":
+        return `Sin elegir todavía`;
+      case "fr":
+        return `Pas encore choisi`;
+      case "ja":
+        return `まだ選ばれていません`;
+      case "ko":
+        return `아직 선택 안 함`;
+      case "pl":
+        return `Jeszcze nie wybrano`;
+      case "pt-BR":
+        return `Ainda não escolhido`;
+      case "ru":
+        return `Пока не выбрано`;
+      case "vi":
+        return `Chưa chọn`;
+      case "zh-Hans":
+        return `尚未选择`;
+      case "zh-Hant":
+        return `尚未選擇`;
+      case "en-XA":
+        return `[Ñöţ þîçķéð ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Not picked yet‬`;
+    }
+    return `Not picked yet`;
+  }
   function editorPickOne() {
     switch (currentLanguage()) {
       case "ar":
@@ -94699,6 +94841,149 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Remove ‬${name}`;
     }
     return `Remove ${name}`;
+  }
+  function editorRowAdd(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة إلى ${name}`;
+      case "cs":
+        return `Přidat: ${name}`;
+      case "de":
+        return `Zu ${name} hinzufügen`;
+      case "es":
+        return `Añadir a ${name}`;
+      case "fr":
+        return `Ajouter à ${name}`;
+      case "ja":
+        return `${name} に追加`;
+      case "ko":
+        return `${name}에 추가`;
+      case "pl":
+        return `Dodaj do: ${name}`;
+      case "pt-BR":
+        return `Adicionar a ${name}`;
+      case "ru":
+        return `Добавить: ${name}`;
+      case "vi":
+        return `Thêm vào ${name}`;
+      case "zh-Hans":
+        return `添加到${name}`;
+      case "zh-Hant":
+        return `新增到${name}`;
+      case "en-XA":
+        return `[Åðð ţö ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Add to ‬${name}`;
+    }
+    return `Add to ${name}`;
+  }
+  function editorRowDown(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل لأسفل: ${name}`;
+      case "cs":
+        return `Posunout dolů: ${name}`;
+      case "de":
+        return `Nach unten: ${name}`;
+      case "es":
+        return `Bajar: ${name}`;
+      case "fr":
+        return `Descendre : ${name}`;
+      case "ja":
+        return `下へ移動:${name}`;
+      case "ko":
+        return `아래로 이동: ${name}`;
+      case "pl":
+        return `Przesuń w dół: ${name}`;
+      case "pt-BR":
+        return `Mover para baixo: ${name}`;
+      case "ru":
+        return `Переместить вниз: ${name}`;
+      case "vi":
+        return `Chuyển xuống: ${name}`;
+      case "zh-Hans":
+        return `下移:${name}`;
+      case "zh-Hant":
+        return `下移:${name}`;
+      case "en-XA":
+        return `[Ṁöṽé ðöŵñ: ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Move down: ‬${name}`;
+    }
+    return `Move down: ${name}`;
+  }
+  function editorRowUp(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل لأعلى: ${name}`;
+      case "cs":
+        return `Posunout nahoru: ${name}`;
+      case "de":
+        return `Nach oben: ${name}`;
+      case "es":
+        return `Subir: ${name}`;
+      case "fr":
+        return `Monter : ${name}`;
+      case "ja":
+        return `上へ移動:${name}`;
+      case "ko":
+        return `위로 이동: ${name}`;
+      case "pl":
+        return `Przesuń w górę: ${name}`;
+      case "pt-BR":
+        return `Mover para cima: ${name}`;
+      case "ru":
+        return `Переместить вверх: ${name}`;
+      case "vi":
+        return `Chuyển lên: ${name}`;
+      case "zh-Hans":
+        return `上移:${name}`;
+      case "zh-Hant":
+        return `上移:${name}`;
+      case "en-XA":
+        return `[Ṁöṽé ûþ: ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Move up: ‬${name}`;
+    }
+    return `Move up: ${name}`;
+  }
+  function editorRowsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء بعد`;
+      case "cs":
+        return `Zatím nic`;
+      case "de":
+        return `Noch nichts`;
+      case "es":
+        return `Nada todavía`;
+      case "fr":
+        return `Rien pour l’instant`;
+      case "ja":
+        return `まだありません`;
+      case "ko":
+        return `아직 없음`;
+      case "pl":
+        return `Jeszcze nic`;
+      case "pt-BR":
+        return `Nada ainda`;
+      case "ru":
+        return `Пока ничего`;
+      case "vi":
+        return `Chưa có gì`;
+      case "zh-Hans":
+        return `还没有`;
+      case "zh-Hant":
+        return `還沒有`;
+      case "en-XA":
+        return `[Ñöñé ýéţ ~~~]`;
+      case "ar-XB":
+        return `‮None yet‬`;
+    }
+    return `None yet`;
   }
   function editorSame() {
     switch (currentLanguage()) {
@@ -387160,6 +387445,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorAskWords,
     editorAsked,
     editorBack,
+    editorBackTo,
     editorChance,
     editorChanceAlways,
     editorChanceMostly,
@@ -387217,6 +387503,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorNothingFound,
     editorNothingYet,
     editorOneIn,
+    editorOpenLink,
+    editorPickGone,
+    editorPickNone,
     editorPickOne,
     editorProblem,
     editorProblemWhy,
@@ -387251,6 +387540,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorRedo,
     editorRemove,
     editorRemoveOne,
+    editorRowAdd,
+    editorRowDown,
+    editorRowUp,
+    editorRowsNone,
     editorSame,
     editorSave,
     editorSaveCount,
@@ -397045,6 +397338,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorAskWords": ["editor", "game", "words"],
     "editorAsked": [],
     "editorBack": [],
+    "editorBackTo": ["editor"],
     "editorChance": [],
     "editorChanceAlways": [],
     "editorChanceMostly": [],
@@ -397102,6 +397396,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorNothingFound": [],
     "editorNothingYet": [],
     "editorOneIn": ["count"],
+    "editorOpenLink": [],
+    "editorPickGone": ["name"],
+    "editorPickNone": [],
     "editorPickOne": [],
     "editorProblem": [],
     "editorProblemWhy": [],
@@ -397136,6 +397433,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorRedo": [],
     "editorRemove": [],
     "editorRemoveOne": ["name"],
+    "editorRowAdd": ["name"],
+    "editorRowDown": ["name"],
+    "editorRowUp": ["name"],
+    "editorRowsNone": [],
     "editorSame": [],
     "editorSave": [],
     "editorSaveCount": ["count"],
@@ -420641,9 +420942,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "yesno",
     "choice",
     "tags",
-    "picture"
+    "picture",
+    "pick",
+    "list"
   ];
-  const fieldSchema = strictObject({
+  const plainField = {
     key,
     label: words$3,
     kind: _enum(FIELD_KINDS).default("text"),
@@ -420653,8 +420956,22 @@ ${FRAME_KEYBOARD_SCRIPT}
     unit: string().max(20).optional(),
     options: array(option).max(100).optional(),
     /** A record may go without it, and the person switches it on or off for each one. */
-    optional: boolean().optional()
+    optional: boolean().optional(),
+    /** Where a pick's choices are: any list of the game this editor names. */
+    from: bound.optional(),
+    /** The key those records are called by. */
+    name: key.optional()
+  };
+  const withRows = (inside) => strictObject({
+    ...plainField,
+    fields: array(inside).max(40).optional(),
+    kinds: array(
+      strictObject({ value: words$3, label: words$3, fields: array(inside).max(40).default([]) })
+    ).min(1).max(100).optional(),
+    by: key.optional(),
+    weight: key.optional()
   });
+  const fieldSchema = withRows(withRows(strictObject(plainField)));
   const fields = array(fieldSchema).min(1).max(40);
   const children = array(id$2).min(1).max(60);
   const about = (text) => ({ description: text });
@@ -420702,6 +421019,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).meta(
       about(
         "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity."
+      )
+    ),
+    Record: strictObject({ value: bound, fields }).meta(
+      about(
+        "The fields of one thing that is in no list of its kind: the player, the rules of a game."
       )
     ),
     Table: strictObject({ items: bound, name: key, fields }).meta(about("Many of one kind as a sheet, to compare and edit numbers side by side.")),
@@ -420778,7 +421100,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     title: string(),
     about: string().optional(),
     /** What is wrong with its file; an editor with a problem still lists, so it can be mended. */
-    problem: string().optional()
+    problem: string().optional(),
+    /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
+    shows: array(string())
   });
   const editorViewSchema = strictObject({
     repoId: string(),
@@ -429123,11 +429447,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     border-color: var(--control-edge);
   }
   select:open::picker-icon {
-<<<<<<< HEAD
-    rotate: 180deg; /* physical: half a turn, which mirrors to itself */
-=======
     rotate: 180deg; /* physical: it flips up, the same both ways */
->>>>>>> origin/claude/project-thread-lnhuqr
   }
   :where(select option) {
     box-sizing: border-box;

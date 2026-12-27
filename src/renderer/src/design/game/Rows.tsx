@@ -41,16 +41,8 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
         const fields = fieldsOfRow(list, row);
         const kind = kindOf(list, row);
         // A row with kinds is headed by its kind, any other by its first field.
-        const [head, rest] = field.kinds ? [[], fields] : [fields.slice(0, 1), fields.slice(1)];
-        const part = (some: readonly Field[]) => (
-          <GameRecord
-            fields={some}
-            value={row}
-            name={called}
-            onEdit={(at, now) => onEdit([String(n), ...at], now)}
-            readPicture={readPicture}
-          />
-        );
+        const heads = !field.kinds && fields[0]?.kind !== "list" && !fields[0]?.optional;
+        const [head, rest] = heads ? [fields.slice(0, 1), fields.slice(1)] : [[], fields];
         return (
           // biome-ignore lint/a11y/useSemanticElements: a fieldset would draw a frame of its own
           <div
@@ -67,7 +59,8 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
               borderRadius: "var(--radius-m)",
             }}
           >
-            <div style={{ ...line("var(--space-1)"), flexWrap: "nowrap", alignItems: "flex-end" }}>
+            <div style={{ ...line("var(--space-1)"), flexWrap: "nowrap" }}>
+              <span style={{ ...small, minWidth: 16 }}>{n + 1}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 {field.kinds && (
                   <GameField
@@ -82,19 +75,19 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
                     onChange={(to) => onEdit([String(n)], ofKind(list, row, String(to)))}
                   />
                 )}
-                {part(head)}
+                {head.map((one) => (
+                  <GameField
+                    key={one.key}
+                    bare
+                    boxed
+                    field={{ ...one, label: `${called}, ${one.label}` }}
+                    value={valueAt(row, placeOf(one.key))}
+                    onChange={(now, inside = []) =>
+                      onEdit([String(n), ...placeOf(one.key), ...inside], now)
+                    }
+                  />
+                ))}
               </div>
-              <span
-                style={{
-                  ...small,
-                  color: "var(--fg-1)",
-                  minWidth: field.weight ? 44 : 16,
-                  textAlign: "end",
-                  lineHeight: "28px",
-                }}
-              >
-                {field.weight ? `${written(all > 0 ? (weightOf(row) / all) * 100 : 0, 1)}%` : n + 1}
-              </span>
               <IconButton
                 label={m.editorRowUp({ name: called })}
                 size={28}
@@ -126,13 +119,38 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
             </div>
             {rest.length > 0 && (
               <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(130px, 100%), 1fr))",
-                  gap: "var(--space-2) var(--space-3)",
-                }}
+                style={{ ...line("var(--space-2)"), flexWrap: "nowrap", alignItems: "flex-end" }}
               >
-                {part(rest)}
+                <div
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(130px, 100%), 1fr))",
+                    gap: "var(--space-2) var(--space-3)",
+                  }}
+                >
+                  <GameRecord
+                    fields={rest}
+                    value={row}
+                    name={called}
+                    onEdit={(at, now) => onEdit([String(n), ...at], now)}
+                    readPicture={readPicture}
+                  />
+                </div>
+                {field.weight && (
+                  <span
+                    style={{
+                      ...small,
+                      minWidth: 48,
+                      lineHeight: "40px",
+                      textAlign: "end",
+                      color: "var(--fg-1)",
+                    }}
+                  >
+                    {written(all > 0 ? (weightOf(row) / all) * 100 : 0, 1)}%
+                  </span>
+                )}
               </div>
             )}
           </div>
