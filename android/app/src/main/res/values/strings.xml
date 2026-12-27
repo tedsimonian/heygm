@@ -1234,6 +1234,7 @@
     <string name="cardMoveBackStayHere">Stay on current provider</string>
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
     <string name="cardNewChoices">Other choices</string>
+    <string name="cardNewChoicesConfirm">This card closes. Your GM thinks of other choices and asks you again.</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -1671,7 +1672,7 @@
     <string name="cardThreadWaitReworkChecks">Answered. Checks are running on the new version, and this card comes back to you when they finish.</string>
     <string name="cardThreadWhoCaptain">you</string>
     <string name="cardThreadWhoCrewmate">helper</string>
-    <string name="cardThreadWhoFirstmate">mate</string>
+    <string name="cardThreadWhoFirstmate">GM</string>
     <string name="cardThreadWhoHost">app</string>
     <string name="cardThreadWorking">working</string>
     <string name="cardThreadWrittenAfterClose">Written after the card closed</string>
@@ -10379,10 +10380,14 @@
     <string name="settingsUsageAdviceTool">“%1$s” fills much of the conversation</string>
     <string name="settingsUsageAdviceToolDraft">“%1$s” fills much of our conversations. Ask it for shorter answers where that is enough.</string>
     <string name="settingsUsageAdviceToolNote">Long answers are read again with every step. Ask for shorter ones.</string>
+    <string name="settingsUsageAllNumbers">All the numbers</string>
     <string name="settingsUsageAttributionRecorded">Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.</string>
     <string name="settingsUsageAttributionRequested">Named by the model the app asked for; the provider did not say which model answered.</string>
     <string name="settingsUsageAttributionServed">Named by the provider that answered.</string>
     <string name="settingsUsageBarsPriced">Bars show only priced activity. Unpriced activity is left out.</string>
+    <string name="settingsUsageByGame">By game</string>
+    <string name="settingsUsageByTool">By tool</string>
+    <string name="settingsUsageByWork">By work</string>
     <string name="settingsUsageCloseDetails">Close details</string>
     <string name="settingsUsageConnectionAdd">Add connection</string>
     <string name="settingsUsageConnectionAddHeader">Add header</string>
@@ -10496,9 +10501,11 @@
     <string name="settingsUsageDailyHeading">Daily usage</string>
     <string name="settingsUsageDailyValues">Daily values</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">Each day</string>
     <string name="settingsUsageEmptyLead">Usage appears after the GM or a helper finishes a model response.</string>
     <string name="settingsUsageEmptyNote">Nothing here means no records, not a measured zero.</string>
     <string name="settingsUsageEmptyTitle">No recorded activity</string>
+    <string name="settingsUsageEverythingElse">Everything else</string>
     <string name="settingsUsageFigureCacheRead">Cache read</string>
     <string name="settingsUsageFigureCacheWrite">Cache write</string>
     <string name="settingsUsageFigureInput">Input</string>
@@ -10538,6 +10545,7 @@
     <string name="settingsUsageNoSplit">No estimate here is split by category.</string>
     <string name="settingsUsageNotAvailable">Not available</string>
     <string name="settingsUsageNothingRecorded">Nothing recorded yet</string>
+    <string name="settingsUsageOneWay">One way to spend less</string>
     <string name="settingsUsageOpenModel">Open a model to see its recorded usage.</string>
     <string name="settingsUsagePeriod30d">Last 30 days</string>
     <string name="settingsUsagePeriod7d">Last 7 days</string>
@@ -10594,6 +10602,7 @@
     <string name="settingsUsageSeeLess">See less</string>
     <string name="settingsUsageSeeMore">See more</string>
     <string name="settingsUsageShowAs">Show usage as</string>
+    <string name="settingsUsageShowBy">Show where it went</string>
     <string name="settingsUsageSkillsList">Skills</string>
     <string name="settingsUsageSkillsNone">No skill opened in this selection.</string>
     <string name="settingsUsageSortHighestCost">Highest cost</string>
@@ -10641,6 +10650,9 @@
     <string name="settingsUsageTryAgain">Try again</string>
     <string name="settingsUsageUnitTokens">Tokens</string>
     <string name="settingsUsageUnitUsd">Estimated $</string>
+    <string name="settingsUsageWeek">The last 7 days</string>
+    <string name="settingsUsageWeekAbout">in the last 7 days, about.</string>
+    <string name="settingsUsageWeekBefore">in the last 7 days, about. The 7 days before: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Your conversation</string>
     <string name="settingsUsageWhereHeading">Where it went</string>
@@ -11287,6 +11299,8 @@
     <string name="shellWorkJoinFailed">That did not reach your GM. Try again.</string>
     <string name="shellWorkLater">For later</string>
     <string name="shellWorkLeaveOut">Leave it out</string>
+    <string name="shellWorkLeftOut">You left it out.</string>
+    <string name="shellWorkLeftOutWhy">It is still saved, so you can add it later.</string>
     <string name="shellWorkLog">Everything that happened</string>
     <string name="shellWorkMore">Show %1$s more</string>
     <string name="shellWorkNeedsYou">Needs you</string>

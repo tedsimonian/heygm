@@ -1059,6 +1059,7 @@ public enum PhoneMessages {
     public static func `cardMoveBackStayHere`() -> String { PhoneWords.format("cardMoveBackStayHere", []) }
     public static func `cardMoveBackTitle`(`provider`: String) -> String { PhoneWords.format("cardMoveBackTitle", [`provider`]) }
     public static func `cardNewChoices`() -> String { PhoneWords.format("cardNewChoices", []) }
+    public static func `cardNewChoicesConfirm`() -> String { PhoneWords.format("cardNewChoicesConfirm", []) }
     public static func `cardNoteAnnotate`() -> String { PhoneWords.format("cardNoteAnnotate", []) }
     public static func `cardNoteCancel`() -> String { PhoneWords.format("cardNoteCancel", []) }
     public static func `cardNoteCommentLabel`() -> String { PhoneWords.format("cardNoteCommentLabel", []) }
@@ -9466,10 +9467,14 @@ public enum PhoneMessages {
     public static func `settingsUsageAdviceTool`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceTool", [`tool`]) }
     public static func `settingsUsageAdviceToolDraft`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceToolDraft", [`tool`]) }
     public static func `settingsUsageAdviceToolNote`() -> String { PhoneWords.format("settingsUsageAdviceToolNote", []) }
+    public static func `settingsUsageAllNumbers`() -> String { PhoneWords.format("settingsUsageAllNumbers", []) }
     public static func `settingsUsageAttributionRecorded`() -> String { PhoneWords.format("settingsUsageAttributionRecorded", []) }
     public static func `settingsUsageAttributionRequested`() -> String { PhoneWords.format("settingsUsageAttributionRequested", []) }
     public static func `settingsUsageAttributionServed`() -> String { PhoneWords.format("settingsUsageAttributionServed", []) }
     public static func `settingsUsageBarsPriced`() -> String { PhoneWords.format("settingsUsageBarsPriced", []) }
+    public static func `settingsUsageByGame`() -> String { PhoneWords.format("settingsUsageByGame", []) }
+    public static func `settingsUsageByTool`() -> String { PhoneWords.format("settingsUsageByTool", []) }
+    public static func `settingsUsageByWork`() -> String { PhoneWords.format("settingsUsageByWork", []) }
     public static func `settingsUsageCloseDetails`() -> String { PhoneWords.format("settingsUsageCloseDetails", []) }
     public static func `settingsUsageConnectionAdd`() -> String { PhoneWords.format("settingsUsageConnectionAdd", []) }
     public static func `settingsUsageConnectionAddHeader`() -> String { PhoneWords.format("settingsUsageConnectionAddHeader", []) }
@@ -9565,9 +9570,11 @@ public enum PhoneMessages {
     public static func `settingsUsageDailyHeading`() -> String { PhoneWords.format("settingsUsageDailyHeading", []) }
     public static func `settingsUsageDailyValues`() -> String { PhoneWords.format("settingsUsageDailyValues", []) }
     public static func `settingsUsageDayValue`(`date`: String, `value`: String) -> String { PhoneWords.format("settingsUsageDayValue", [`date`, `value`]) }
+    public static func `settingsUsageEachDay`() -> String { PhoneWords.format("settingsUsageEachDay", []) }
     public static func `settingsUsageEmptyLead`() -> String { PhoneWords.format("settingsUsageEmptyLead", []) }
     public static func `settingsUsageEmptyNote`() -> String { PhoneWords.format("settingsUsageEmptyNote", []) }
     public static func `settingsUsageEmptyTitle`() -> String { PhoneWords.format("settingsUsageEmptyTitle", []) }
+    public static func `settingsUsageEverythingElse`() -> String { PhoneWords.format("settingsUsageEverythingElse", []) }
     public static func `settingsUsageFigureCacheRead`() -> String { PhoneWords.format("settingsUsageFigureCacheRead", []) }
     public static func `settingsUsageFigureCacheWrite`() -> String { PhoneWords.format("settingsUsageFigureCacheWrite", []) }
     public static func `settingsUsageFigureInput`() -> String { PhoneWords.format("settingsUsageFigureInput", []) }
@@ -9607,6 +9614,7 @@ public enum PhoneMessages {
     public static func `settingsUsageNoSplit`() -> String { PhoneWords.format("settingsUsageNoSplit", []) }
     public static func `settingsUsageNotAvailable`() -> String { PhoneWords.format("settingsUsageNotAvailable", []) }
     public static func `settingsUsageNothingRecorded`() -> String { PhoneWords.format("settingsUsageNothingRecorded", []) }
+    public static func `settingsUsageOneWay`() -> String { PhoneWords.format("settingsUsageOneWay", []) }
     public static func `settingsUsageOpenModel`() -> String { PhoneWords.format("settingsUsageOpenModel", []) }
     public static func `settingsUsagePeriod30d`() -> String { PhoneWords.format("settingsUsagePeriod30d", []) }
     public static func `settingsUsagePeriod7d`() -> String { PhoneWords.format("settingsUsagePeriod7d", []) }
@@ -9663,6 +9671,7 @@ public enum PhoneMessages {
     public static func `settingsUsageSeeLess`() -> String { PhoneWords.format("settingsUsageSeeLess", []) }
     public static func `settingsUsageSeeMore`() -> String { PhoneWords.format("settingsUsageSeeMore", []) }
     public static func `settingsUsageShowAs`() -> String { PhoneWords.format("settingsUsageShowAs", []) }
+    public static func `settingsUsageShowBy`() -> String { PhoneWords.format("settingsUsageShowBy", []) }
     public static func `settingsUsageSkillsList`() -> String { PhoneWords.format("settingsUsageSkillsList", []) }
     public static func `settingsUsageSkillsNone`() -> String { PhoneWords.format("settingsUsageSkillsNone", []) }
     public static func `settingsUsageSortHighestCost`() -> String { PhoneWords.format("settingsUsageSortHighestCost", []) }
@@ -9710,6 +9719,9 @@ public enum PhoneMessages {
     public static func `settingsUsageTryAgain`() -> String { PhoneWords.format("settingsUsageTryAgain", []) }
     public static func `settingsUsageUnitTokens`() -> String { PhoneWords.format("settingsUsageUnitTokens", []) }
     public static func `settingsUsageUnitUsd`() -> String { PhoneWords.format("settingsUsageUnitUsd", []) }
+    public static func `settingsUsageWeek`() -> String { PhoneWords.format("settingsUsageWeek", []) }
+    public static func `settingsUsageWeekAbout`() -> String { PhoneWords.format("settingsUsageWeekAbout", []) }
+    public static func `settingsUsageWeekBefore`(`before`: String) -> String { PhoneWords.format("settingsUsageWeekBefore", [`before`]) }
     public static func `settingsUsageWhereFirstmate`() -> String { PhoneWords.format("settingsUsageWhereFirstmate", []) }
     public static func `settingsUsageWhereFirstmateNote`() -> String { PhoneWords.format("settingsUsageWhereFirstmateNote", []) }
     public static func `settingsUsageWhereHeading`() -> String { PhoneWords.format("settingsUsageWhereHeading", []) }
@@ -10302,6 +10314,8 @@ public enum PhoneMessages {
     public static func `shellWorkJoinFailed`() -> String { PhoneWords.format("shellWorkJoinFailed", []) }
     public static func `shellWorkLater`() -> String { PhoneWords.format("shellWorkLater", []) }
     public static func `shellWorkLeaveOut`() -> String { PhoneWords.format("shellWorkLeaveOut", []) }
+    public static func `shellWorkLeftOut`() -> String { PhoneWords.format("shellWorkLeftOut", []) }
+    public static func `shellWorkLeftOutWhy`() -> String { PhoneWords.format("shellWorkLeftOutWhy", []) }
     public static func `shellWorkLog`() -> String { PhoneWords.format("shellWorkLog", []) }
     public static func `shellWorkMore`(`count`: String) -> String { PhoneWords.format("shellWorkMore", [`count`]) }
     public static func `shellWorkNeedsYou`() -> String { PhoneWords.format("shellWorkNeedsYou", []) }
@@ -12235,6 +12249,7 @@ extension PhoneWords {
         "cardMoveBackStayHere": [],
         "cardMoveBackTitle": ["provider"],
         "cardNewChoices": [],
+        "cardNewChoicesConfirm": [],
         "cardNoteAnnotate": [],
         "cardNoteCancel": [],
         "cardNoteCommentLabel": [],
@@ -20642,10 +20657,14 @@ extension PhoneWords {
         "settingsUsageAdviceTool": ["tool"],
         "settingsUsageAdviceToolDraft": ["tool"],
         "settingsUsageAdviceToolNote": [],
+        "settingsUsageAllNumbers": [],
         "settingsUsageAttributionRecorded": [],
         "settingsUsageAttributionRequested": [],
         "settingsUsageAttributionServed": [],
         "settingsUsageBarsPriced": [],
+        "settingsUsageByGame": [],
+        "settingsUsageByTool": [],
+        "settingsUsageByWork": [],
         "settingsUsageCloseDetails": [],
         "settingsUsageConnectionAdd": [],
         "settingsUsageConnectionAddHeader": [],
@@ -20741,9 +20760,11 @@ extension PhoneWords {
         "settingsUsageDailyHeading": [],
         "settingsUsageDailyValues": [],
         "settingsUsageDayValue": ["date", "value"],
+        "settingsUsageEachDay": [],
         "settingsUsageEmptyLead": [],
         "settingsUsageEmptyNote": [],
         "settingsUsageEmptyTitle": [],
+        "settingsUsageEverythingElse": [],
         "settingsUsageFigureCacheRead": [],
         "settingsUsageFigureCacheWrite": [],
         "settingsUsageFigureInput": [],
@@ -20783,6 +20804,7 @@ extension PhoneWords {
         "settingsUsageNoSplit": [],
         "settingsUsageNotAvailable": [],
         "settingsUsageNothingRecorded": [],
+        "settingsUsageOneWay": [],
         "settingsUsageOpenModel": [],
         "settingsUsagePeriod30d": [],
         "settingsUsagePeriod7d": [],
@@ -20839,6 +20861,7 @@ extension PhoneWords {
         "settingsUsageSeeLess": [],
         "settingsUsageSeeMore": [],
         "settingsUsageShowAs": [],
+        "settingsUsageShowBy": [],
         "settingsUsageSkillsList": [],
         "settingsUsageSkillsNone": [],
         "settingsUsageSortHighestCost": [],
@@ -20886,6 +20909,9 @@ extension PhoneWords {
         "settingsUsageTryAgain": [],
         "settingsUsageUnitTokens": [],
         "settingsUsageUnitUsd": [],
+        "settingsUsageWeek": [],
+        "settingsUsageWeekAbout": [],
+        "settingsUsageWeekBefore": ["before"],
         "settingsUsageWhereFirstmate": [],
         "settingsUsageWhereFirstmateNote": [],
         "settingsUsageWhereHeading": [],
@@ -21478,6 +21504,8 @@ extension PhoneWords {
         "shellWorkJoinFailed": [],
         "shellWorkLater": [],
         "shellWorkLeaveOut": [],
+        "shellWorkLeftOut": [],
+        "shellWorkLeftOutWhy": [],
         "shellWorkLog": [],
         "shellWorkMore": ["count"],
         "shellWorkNeedsYou": [],

@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Оставить текущего провайдера";
 "cardMoveBackTitle" = "Вернуть вашего GM к провайдеру %1$@?";
 "cardNewChoices" = "Другие варианты";
+"cardNewChoicesConfirm" = "Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.";
 "cardNoteAnnotate" = "Пометить";
 "cardNoteCancel" = "Отменить";
 "cardNoteCommentLabel" = "Комментарий к этой части";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "«%1$@» занимает большую часть разговора";
 "settingsUsageAdviceToolDraft" = "«%1$@» занимает большую часть наших разговоров. Запрашивай ответы короче там, где этого достаточно.";
 "settingsUsageAdviceToolNote" = "Длинные ответы перечитываются на каждом шаге. Попросите делать их короче.";
+"settingsUsageAllNumbers" = "Все цифры";
 "settingsUsageAttributionRecorded" = "Часть записей сделана до того, как модели стали учитываться раздельно: в них указана модель, записанная тогда, а старые итоги Claude могут включать другие модели.";
 "settingsUsageAttributionRequested" = "Названа по модели, которую запросило приложение; провайдер не сообщил, какая модель ответила.";
 "settingsUsageAttributionServed" = "Названа по ответу провайдера.";
 "settingsUsageBarsPriced" = "Столбцы показывают только активность с ценой. Активность без цены не учтена.";
+"settingsUsageByGame" = "По играм";
+"settingsUsageByTool" = "По инструментам";
+"settingsUsageByWork" = "По работе";
 "settingsUsageCloseDetails" = "Закрыть подробности";
 "settingsUsageConnectionAdd" = "Добавить подключение";
 "settingsUsageConnectionAddHeader" = "Добавить заголовок";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Использование по дням";
 "settingsUsageDailyValues" = "Значения по дням";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "По дням";
 "settingsUsageEmptyLead" = "Данные об использовании появятся, когда GM или помощник получит ответ модели.";
 "settingsUsageEmptyNote" = "Пустота здесь означает, что записей нет, а не что измерен ноль.";
 "settingsUsageEmptyTitle" = "Нет записанной активности";
+"settingsUsageEverythingElse" = "Всё остальное";
 "settingsUsageFigureCacheRead" = "Чтение кэша";
 "settingsUsageFigureCacheWrite" = "Запись кэша";
 "settingsUsageFigureInput" = "Ввод";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "Ни одна оценка здесь не разбита по категориям.";
 "settingsUsageNotAvailable" = "Нет данных";
 "settingsUsageNothingRecorded" = "Пока ничего не записано";
+"settingsUsageOneWay" = "Как потратить меньше";
 "settingsUsageOpenModel" = "Откройте модель, чтобы увидеть её записанное использование.";
 "settingsUsagePeriod30d" = "Последние 30 дней";
 "settingsUsagePeriod7d" = "Последние 7 дней";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "Показать меньше";
 "settingsUsageSeeMore" = "Показать ещё";
 "settingsUsageShowAs" = "Показывать как";
+"settingsUsageShowBy" = "Показать, на что ушло";
 "settingsUsageSkillsList" = "Навыки";
 "settingsUsageSkillsNone" = "В этой выборке навыки не открывались.";
 "settingsUsageSortHighestCost" = "Сначала дорогие";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Повторить";
 "settingsUsageUnitTokens" = "Токены";
 "settingsUsageUnitUsd" = "Оценка, $";
+"settingsUsageWeek" = "Последние 7 дней";
+"settingsUsageWeekAbout" = "за последние 7 дней, примерно.";
+"settingsUsageWeekBefore" = "за последние 7 дней, примерно. 7 дней до этого: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Ваш разговор";
 "settingsUsageWhereHeading" = "Куда ушло";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "Это не дошло до вашего GM. Попробуйте ещё раз.";
 "shellWorkLater" = "На потом";
 "shellWorkLeaveOut" = "Не добавлять";
+"shellWorkLeftOut" = "Вы решили не добавлять.";
+"shellWorkLeftOutWhy" = "Работа сохранена, её можно добавить позже.";
 "shellWorkLog" = "Всё, что произошло";
 "shellWorkMore" = "Показать ещё %1$@";
 "shellWorkNeedsYou" = "Ждёт вас";

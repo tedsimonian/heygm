@@ -14,7 +14,7 @@ import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { settingsSection } from "./settings";
 import { starterFor } from "./starters";
-import { usageSummary, usageTab } from "./usage";
+import { openUsageNumbers, usageSummary, usageTab } from "./usage";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /** Saves a checked no-key connection, makes it the first mate's, and has it answer one prompt. */
@@ -111,7 +111,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
     }
     // Leave room for Cost per task and keep the whole Usage overview in both captures.
     await resizeWindow(app, page, { width: 1200, height: 1550 });
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     const usage = usageTab(page);
     for (const unit of ["tokens", "usd"] as const) {
       await usage.unit(unit).check();

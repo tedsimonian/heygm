@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Ở lại trên nhà cung cấp hiện tại";
 "cardMoveBackTitle" = "Chuyển GM của bạn trở lại %1$@?";
 "cardNewChoices" = "Lựa chọn khác";
+"cardNewChoicesConfirm" = "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.";
 "cardNoteAnnotate" = "Ghi chú";
 "cardNoteCancel" = "Hủy";
 "cardNoteCommentLabel" = "Nhận xét về phần này";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "“%1$@” chiếm nhiều phần của cuộc trò chuyện";
 "settingsUsageAdviceToolDraft" = "“%1$@” chiếm nhiều phần trong các cuộc trò chuyện của chúng ta. Hãy lấy kết quả ngắn hơn ở những chỗ như vậy là đủ.";
 "settingsUsageAdviceToolNote" = "Kết quả dài được đọc lại ở mỗi bước. Hãy yêu cầu kết quả ngắn hơn.";
+"settingsUsageAllNumbers" = "Tất cả con số";
 "settingsUsageAttributionRecorded" = "Một số mục ghi đến từ thời điểm các mô hình chưa được tách riêng: chúng ghi tên mô hình tại thời điểm đó, và tổng số cũ của Claude có thể bao gồm các mô hình khác.";
 "settingsUsageAttributionRequested" = "Ghi theo tên mô hình ứng dụng yêu cầu; nhà cung cấp không cho biết mô hình nào đã trả lời.";
 "settingsUsageAttributionServed" = "Ghi theo tên do nhà cung cấp đã trả lời báo về.";
 "settingsUsageBarsPriced" = "Các cột chỉ hiển thị hoạt động có đơn giá. Hoạt động chưa có đơn giá không được tính.";
+"settingsUsageByGame" = "Theo trò chơi";
+"settingsUsageByTool" = "Theo công cụ";
+"settingsUsageByWork" = "Theo công việc";
 "settingsUsageCloseDetails" = "Đóng chi tiết";
 "settingsUsageConnectionAdd" = "Thêm kết nối";
 "settingsUsageConnectionAddHeader" = "Thêm tiêu đề (header)";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Sử dụng hằng ngày";
 "settingsUsageDailyValues" = "Giá trị hằng ngày";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "Từng ngày";
 "settingsUsageEmptyLead" = "Dữ liệu sử dụng xuất hiện sau khi GM hoặc trợ thủ hoàn thành một phản hồi từ mô hình.";
 "settingsUsageEmptyNote" = "Trống ở đây nghĩa là chưa có mục ghi nào, không phải số đo bằng 0.";
 "settingsUsageEmptyTitle" = "Chưa có hoạt động nào được ghi nhận";
+"settingsUsageEverythingElse" = "Mọi thứ khác";
 "settingsUsageFigureCacheRead" = "Đọc bộ nhớ đệm";
 "settingsUsageFigureCacheWrite" = "Ghi bộ nhớ đệm";
 "settingsUsageFigureInput" = "Đầu vào";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "Không có ước tính nào ở đây được tách theo hạng mục.";
 "settingsUsageNotAvailable" = "Không có sẵn";
 "settingsUsageNothingRecorded" = "Chưa có gì được ghi nhận";
+"settingsUsageOneWay" = "Một cách để tốn ít hơn";
 "settingsUsageOpenModel" = "Mở một mô hình để xem dữ liệu sử dụng đã ghi nhận.";
 "settingsUsagePeriod30d" = "30 ngày qua";
 "settingsUsagePeriod7d" = "7 ngày qua";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "Xem ít hơn";
 "settingsUsageSeeMore" = "Xem thêm";
 "settingsUsageShowAs" = "Hiển thị sử dụng theo";
+"settingsUsageShowBy" = "Xem đã dùng vào đâu";
 "settingsUsageSkillsList" = "Kỹ năng";
 "settingsUsageSkillsNone" = "Không có kỹ năng nào được mở trong lựa chọn này.";
 "settingsUsageSortHighestCost" = "Chi phí cao nhất";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Thử lại";
 "settingsUsageUnitTokens" = "Token";
 "settingsUsageUnitUsd" = "$ ước tính";
+"settingsUsageWeek" = "7 ngày qua";
+"settingsUsageWeekAbout" = "trong 7 ngày qua, ước chừng.";
+"settingsUsageWeekBefore" = "trong 7 ngày qua, ước chừng. 7 ngày trước đó: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Cuộc trò chuyện của bạn";
 "settingsUsageWhereHeading" = "Phân bổ công việc";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "GM của bạn chưa nhận được. Hãy thử lại.";
 "shellWorkLater" = "Để sau";
 "shellWorkLeaveOut" = "Không thêm";
+"shellWorkLeftOut" = "Bạn đã không thêm việc này.";
+"shellWorkLeftOutWhy" = "Nó vẫn được lưu, bạn có thể thêm sau.";
 "shellWorkLog" = "Mọi điều đã xảy ra";
 "shellWorkMore" = "Hiện thêm %1$@";
 "shellWorkNeedsYou" = "Cần bạn";

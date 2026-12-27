@@ -619,8 +619,11 @@ export const FRAME_BASE_STYLE = `
     box-shadow: 0 0 0 3px var(--bg-1);
   }
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
-    display: block; margin-top: var(--space-1);
+    margin-top: var(--space-1);
   }
+  /* A list keeps its own display: it centers its words beside its arrow. */
+  label > textarea, label > input:not([type="radio"], [type="checkbox"], [type="range"]) { display: block; }
+  label > select { display: flex; }
   /* One question at a time (docs/card-authoring.md): framePagesScript.ts marks
      the pages and which one shows. A page is its question in the title's face
      and its tiles, whose edge says what is picked; the person's own words have

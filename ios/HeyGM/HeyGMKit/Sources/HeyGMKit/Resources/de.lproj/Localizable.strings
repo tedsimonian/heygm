@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Beim aktuellen Anbieter bleiben";
 "cardMoveBackTitle" = "Deinen GM zurück zu %1$@ verschieben?";
 "cardNewChoices" = "Andere Vorschläge";
+"cardNewChoicesConfirm" = "Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.";
 "cardNoteAnnotate" = "Anmerken";
 "cardNoteCancel" = "Abbrechen";
 "cardNoteCommentLabel" = "Diesen Teil kommentieren";
@@ -1336,7 +1337,7 @@
 "cardThreadWaitReworkChecks" = "Beantwortet. Die Überprüfungen laufen für die neue Version, und diese Karte kommt zu dir zurück, sobald sie fertig sind.";
 "cardThreadWhoCaptain" = "du";
 "cardThreadWhoCrewmate" = "Helfer";
-"cardThreadWhoFirstmate" = "Offizier";
+"cardThreadWhoFirstmate" = "GM";
 "cardThreadWhoHost" = "App";
 "cardThreadWorking" = "arbeitet";
 "cardThreadWrittenAfterClose" = "Geschrieben, nachdem die Karte geschlossen wurde";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "„%1$@“ füllt einen großen Teil der Unterhaltung";
 "settingsUsageAdviceToolDraft" = "„%1$@“ füllt einen großen Teil unserer Unterhaltungen. Lass dir kürzere Antworten geben, wo das reicht.";
 "settingsUsageAdviceToolNote" = "Lange Antworten werden bei jedem Schritt erneut gelesen. Bitte um kürzere.";
+"settingsUsageAllNumbers" = "Alle Zahlen";
 "settingsUsageAttributionRecorded" = "Manche Einträge stammen aus der Zeit, bevor Modelle getrennt erfasst wurden: Sie nennen das damals erfasste Modell, und ältere Claude-Summen können andere Modelle enthalten.";
 "settingsUsageAttributionRequested" = "Benannt nach dem Modell, das die App angefragt hat; der Anbieter hat nicht gesagt, welches Modell geantwortet hat.";
 "settingsUsageAttributionServed" = "Benannt vom Anbieter, der geantwortet hat.";
 "settingsUsageBarsPriced" = "Die Balken zeigen nur Aktivität mit Preis. Aktivität ohne Preis ist weggelassen.";
+"settingsUsageByGame" = "Nach Spiel";
+"settingsUsageByTool" = "Nach Werkzeug";
+"settingsUsageByWork" = "Nach Arbeit";
 "settingsUsageCloseDetails" = "Details schließen";
 "settingsUsageConnectionAdd" = "Verbindung hinzufügen";
 "settingsUsageConnectionAddHeader" = "Header hinzufügen";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Tägliche Nutzung";
 "settingsUsageDailyValues" = "Tageswerte";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "Jeder Tag";
 "settingsUsageEmptyLead" = "Die Nutzung erscheint, sobald dein GM oder ein Helfer eine Modellantwort abschließt.";
 "settingsUsageEmptyNote" = "Nichts hier heißt: keine Einträge, nicht eine gemessene Null.";
 "settingsUsageEmptyTitle" = "Keine erfasste Aktivität";
+"settingsUsageEverythingElse" = "Alles andere";
 "settingsUsageFigureCacheRead" = "Cache lesen";
 "settingsUsageFigureCacheWrite" = "Cache schreiben";
 "settingsUsageFigureInput" = "Eingabe";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "Keine Schätzung hier ist nach Kategorie aufgeteilt.";
 "settingsUsageNotAvailable" = "Nicht verfügbar";
 "settingsUsageNothingRecorded" = "Noch nichts erfasst";
+"settingsUsageOneWay" = "So gibst du weniger aus";
 "settingsUsageOpenModel" = "Öffne ein Modell, um seine erfasste Nutzung zu sehen.";
 "settingsUsagePeriod30d" = "Letzte 30 Tage";
 "settingsUsagePeriod7d" = "Letzte 7 Tage";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "Weniger anzeigen";
 "settingsUsageSeeMore" = "Mehr anzeigen";
 "settingsUsageShowAs" = "Nutzung anzeigen als";
+"settingsUsageShowBy" = "Zeigen, wohin es ging";
 "settingsUsageSkillsList" = "Skills";
 "settingsUsageSkillsNone" = "In dieser Auswahl wurde kein Skill geöffnet.";
 "settingsUsageSortHighestCost" = "Höchste Kosten";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Erneut versuchen";
 "settingsUsageUnitTokens" = "Tokens";
 "settingsUsageUnitUsd" = "Geschätzt $";
+"settingsUsageWeek" = "Die letzten 7 Tage";
+"settingsUsageWeekAbout" = "in den letzten 7 Tagen, ungefähr.";
+"settingsUsageWeekBefore" = "in den letzten 7 Tagen, ungefähr. Die 7 Tage davor: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Deine Unterhaltung";
 "settingsUsageWhereHeading" = "Wofür es verwendet wurde";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "Das kam nicht bei deinem GM an. Versuch es noch einmal.";
 "shellWorkLater" = "Für später";
 "shellWorkLeaveOut" = "Weglassen";
+"shellWorkLeftOut" = "Du hast es weggelassen.";
+"shellWorkLeftOutWhy" = "Es ist weiter gespeichert, du kannst es später hinzufügen.";
 "shellWorkLog" = "Alles, was passiert ist";
 "shellWorkMore" = "%1$@ weitere zeigen";
 "shellWorkNeedsYou" = "Braucht dich";

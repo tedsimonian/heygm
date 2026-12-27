@@ -43,6 +43,7 @@ import { type ShownRound, shownStrip, stripRoundHeight, type TurnRound } from ".
 import { TurnWords } from "./TurnWords";
 import { replyText, revertControlFor, revertibleFor } from "./takeBack";
 import { useReadOut } from "./turnReadOut";
+import { useStudio } from "./work/studio";
 import "./lastTurn.css";
 
 /**
@@ -387,7 +388,7 @@ function MateLine({
                   {turn !== undefined && shown.kind !== "working" ? (
                     <TurnWords parts={parts} arriving={arriving} settledRef={mateRef} />
                   ) : (
-                    <span className="words" data-last-turn-words="" ref={mateRef}>
+                    <span className="words" dir="auto" data-last-turn-words="" ref={mateRef}>
                       {mateWords}
                     </span>
                   )}
@@ -445,7 +446,7 @@ function CardName({
     </svg>
   );
   const words = (
-    <span className="words" data-last-turn-words="" ref={ref}>
+    <span className="words" dir="auto" data-last-turn-words="" ref={ref}>
       {card.title}
     </span>
   );
@@ -595,7 +596,7 @@ export function LastTurnRound({
                 <TurnWords parts={spoken.parts} arriving={spoken.arriving} settledRef={youRef} />
               ) : null
             ) : (
-              <span className="words" data-last-turn-words="" ref={youRef}>
+              <span className="words" dir="auto" data-last-turn-words="" ref={youRef}>
                 {you}
               </span>
             )}
@@ -656,7 +657,7 @@ function PressRow({
         data-choice={press.kind === "choice" ? "" : undefined}
         title={fit.title}
       >
-        <span className="words" data-last-turn-words="" ref={ref}>
+        <span className="words" dir="auto" data-last-turn-words="" ref={ref}>
           {words}
         </span>
       </span>
@@ -784,6 +785,7 @@ export function LastTurn() {
   const thisMac = useShellStore((s) => s.thisMac);
   const focus = conversationFocus(useProjectFocus());
   const cardUp = useCardUp();
+  const listOpen = useStudio((s) => s.tray !== null);
   // The revert control stands until the minute ends, then a render takes it away.
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -949,6 +951,8 @@ export function LastTurn() {
 
   // The conversation's Everything holds the live turn too; its Cards view holds no words.
   if (rounds.length === 0 || (conversationShown && !(cardsView && livesHere))) return null;
+  // A list open over the studio takes the room the rounds stand in.
+  if (listOpen && !cardUp) return null;
   return (
     <div
       data-last-turn=""

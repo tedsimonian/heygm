@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "البقاء على المزوّد الحالي";
 "cardMoveBackTitle" = "هل تعيد GM إلى %1$@؟";
 "cardNewChoices" = "خيارات أخرى";
+"cardNewChoicesConfirm" = "تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.";
 "cardNoteAnnotate" = "إضافة ملاحظة";
 "cardNoteCancel" = "إلغاء";
 "cardNoteCommentLabel" = "تعليق على هذا الجزء";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "«%1$@» يملأ جزءًا كبيرًا من المحادثة";
 "settingsUsageAdviceToolDraft" = "«%1$@» يملأ جزءًا كبيرًا من محادثاتنا. اطلب نتائج أقصر حيث يكفي ذلك.";
 "settingsUsageAdviceToolNote" = "تُقرأ النتائج الطويلة من جديد مع كل خطوة. اطلب نتائج أقصر.";
+"settingsUsageAllNumbers" = "كل الأرقام";
 "settingsUsageAttributionRecorded" = "بعض السجلات أقدم من فصل النماذج بعضها عن بعض: تذكر النموذج المسجّل حينها، وقد تشمل مجاميع Claude الأقدم نماذج أخرى.";
 "settingsUsageAttributionRequested" = "الاسم هو النموذج الذي طلبه التطبيق؛ لم يذكر المزوّد أي نموذج أجاب.";
 "settingsUsageAttributionServed" = "الاسم كما ذكره المزوّد الذي أجاب.";
 "settingsUsageBarsPriced" = "تعرض الأعمدة النشاط الذي له سعر فقط. النشاط الذي لا سعر له مستثنى.";
+"settingsUsageByGame" = "حسب اللعبة";
+"settingsUsageByTool" = "حسب الأداة";
+"settingsUsageByWork" = "حسب العمل";
 "settingsUsageCloseDetails" = "إغلاق التفاصيل";
 "settingsUsageConnectionAdd" = "إضافة اتصال";
 "settingsUsageConnectionAddHeader" = "إضافة ترويسة";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "الاستخدام اليومي";
 "settingsUsageDailyValues" = "القيم اليومية";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "كل يوم";
 "settingsUsageEmptyLead" = "يظهر الاستخدام بعد أن يُنهي GM أو مساعد ردًّا من نموذج.";
 "settingsUsageEmptyNote" = "خلوّ هذا المكان يعني عدم وجود سجلات، لا صفرًا مُقاسًا.";
 "settingsUsageEmptyTitle" = "لا نشاط مسجّل";
+"settingsUsageEverythingElse" = "كل ما تبقّى";
 "settingsUsageFigureCacheRead" = "قراءة الذاكرة المؤقتة";
 "settingsUsageFigureCacheWrite" = "كتابة الذاكرة المؤقتة";
 "settingsUsageFigureInput" = "الإدخال";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "لا يوجد تقدير هنا مقسّم حسب الفئة.";
 "settingsUsageNotAvailable" = "غير متاح";
 "settingsUsageNothingRecorded" = "لم يُسجَّل شيء بعد";
+"settingsUsageOneWay" = "طريقة لإنفاق أقل";
 "settingsUsageOpenModel" = "افتح نموذجًا لترى استخدامه المسجّل.";
 "settingsUsagePeriod30d" = "آخر 30 يومًا";
 "settingsUsagePeriod7d" = "آخر 7 أيام";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "عرض أقل";
 "settingsUsageSeeMore" = "عرض المزيد";
 "settingsUsageShowAs" = "عرض الاستخدام بـ";
+"settingsUsageShowBy" = "عرض أين أُنفق";
 "settingsUsageSkillsList" = "المهارات";
 "settingsUsageSkillsNone" = "لم تُفتح أي مهارة في هذا التحديد.";
 "settingsUsageSortHighestCost" = "الأعلى تكلفة";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "إعادة المحاولة";
 "settingsUsageUnitTokens" = "رموز";
 "settingsUsageUnitUsd" = "$ تقديري";
+"settingsUsageWeek" = "آخر 7 أيام";
+"settingsUsageWeekAbout" = "تقريبًا في آخر 7 أيام.";
+"settingsUsageWeekBefore" = "تقريبًا في آخر 7 أيام. وفي الأيام السبعة التي قبلها: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "محادثتك";
 "settingsUsageWhereHeading" = "أين ذهب";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "لم يصل ذلك إلى GM. حاول مرة أخرى.";
 "shellWorkLater" = "لاحقًا";
 "shellWorkLeaveOut" = "اتركه خارجها";
+"shellWorkLeftOut" = "تركته خارج اللعبة.";
+"shellWorkLeftOutWhy" = "ما زال محفوظًا، ويمكنك إضافته لاحقًا.";
 "shellWorkLog" = "كل ما حدث";
 "shellWorkMore" = "عرض %1$@ أخرى";
 "shellWorkNeedsYou" = "بانتظارك";

@@ -1352,6 +1352,7 @@
     <string name="cardMoveBackStayHere">Оставить текущего провайдера</string>
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
     <string name="cardNewChoices">Другие варианты</string>
+    <string name="cardNewChoicesConfirm">Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -10989,10 +10990,14 @@
     <string name="settingsUsageAdviceTool">«%1$s» занимает большую часть разговора</string>
     <string name="settingsUsageAdviceToolDraft">«%1$s» занимает большую часть наших разговоров. Запрашивай ответы короче там, где этого достаточно.</string>
     <string name="settingsUsageAdviceToolNote">Длинные ответы перечитываются на каждом шаге. Попросите делать их короче.</string>
+    <string name="settingsUsageAllNumbers">Все цифры</string>
     <string name="settingsUsageAttributionRecorded">Часть записей сделана до того, как модели стали учитываться раздельно: в них указана модель, записанная тогда, а старые итоги Claude могут включать другие модели.</string>
     <string name="settingsUsageAttributionRequested">Названа по модели, которую запросило приложение; провайдер не сообщил, какая модель ответила.</string>
     <string name="settingsUsageAttributionServed">Названа по ответу провайдера.</string>
     <string name="settingsUsageBarsPriced">Столбцы показывают только активность с ценой. Активность без цены не учтена.</string>
+    <string name="settingsUsageByGame">По играм</string>
+    <string name="settingsUsageByTool">По инструментам</string>
+    <string name="settingsUsageByWork">По работе</string>
     <string name="settingsUsageCloseDetails">Закрыть подробности</string>
     <string name="settingsUsageConnectionAdd">Добавить подключение</string>
     <string name="settingsUsageConnectionAddHeader">Добавить заголовок</string>
@@ -11118,9 +11123,11 @@
     <string name="settingsUsageDailyHeading">Использование по дням</string>
     <string name="settingsUsageDailyValues">Значения по дням</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">По дням</string>
     <string name="settingsUsageEmptyLead">Данные об использовании появятся, когда GM или помощник получит ответ модели.</string>
     <string name="settingsUsageEmptyNote">Пустота здесь означает, что записей нет, а не что измерен ноль.</string>
     <string name="settingsUsageEmptyTitle">Нет записанной активности</string>
+    <string name="settingsUsageEverythingElse">Всё остальное</string>
     <string name="settingsUsageFigureCacheRead">Чтение кэша</string>
     <string name="settingsUsageFigureCacheWrite">Запись кэша</string>
     <string name="settingsUsageFigureInput">Ввод</string>
@@ -11160,6 +11167,7 @@
     <string name="settingsUsageNoSplit">Ни одна оценка здесь не разбита по категориям.</string>
     <string name="settingsUsageNotAvailable">Нет данных</string>
     <string name="settingsUsageNothingRecorded">Пока ничего не записано</string>
+    <string name="settingsUsageOneWay">Как потратить меньше</string>
     <string name="settingsUsageOpenModel">Откройте модель, чтобы увидеть её записанное использование.</string>
     <string name="settingsUsagePeriod30d">Последние 30 дней</string>
     <string name="settingsUsagePeriod7d">Последние 7 дней</string>
@@ -11216,6 +11224,7 @@
     <string name="settingsUsageSeeLess">Показать меньше</string>
     <string name="settingsUsageSeeMore">Показать ещё</string>
     <string name="settingsUsageShowAs">Показывать как</string>
+    <string name="settingsUsageShowBy">Показать, на что ушло</string>
     <string name="settingsUsageSkillsList">Навыки</string>
     <string name="settingsUsageSkillsNone">В этой выборке навыки не открывались.</string>
     <string name="settingsUsageSortHighestCost">Сначала дорогие</string>
@@ -11263,6 +11272,9 @@
     <string name="settingsUsageTryAgain">Повторить</string>
     <string name="settingsUsageUnitTokens">Токены</string>
     <string name="settingsUsageUnitUsd">Оценка, $</string>
+    <string name="settingsUsageWeek">Последние 7 дней</string>
+    <string name="settingsUsageWeekAbout">за последние 7 дней, примерно.</string>
+    <string name="settingsUsageWeekBefore">за последние 7 дней, примерно. 7 дней до этого: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Ваш разговор</string>
     <string name="settingsUsageWhereHeading">Куда ушло</string>
@@ -11945,6 +11957,8 @@
     <string name="shellWorkJoinFailed">Это не дошло до вашего GM. Попробуйте ещё раз.</string>
     <string name="shellWorkLater">На потом</string>
     <string name="shellWorkLeaveOut">Не добавлять</string>
+    <string name="shellWorkLeftOut">Вы решили не добавлять.</string>
+    <string name="shellWorkLeftOutWhy">Работа сохранена, её можно добавить позже.</string>
     <string name="shellWorkLog">Всё, что произошло</string>
     <string name="shellWorkMore">Показать ещё %1$s</string>
     <string name="shellWorkNeedsYou">Ждёт вас</string>

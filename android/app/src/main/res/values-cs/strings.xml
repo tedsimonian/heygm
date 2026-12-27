@@ -1352,6 +1352,7 @@
     <string name="cardMoveBackStayHere">Zůstat u současného poskytovatele</string>
     <string name="cardMoveBackTitle">Přesunout vašeho GM zpět k poskytovateli %1$s?</string>
     <string name="cardNewChoices">Jiné možnosti</string>
+    <string name="cardNewChoicesConfirm">Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.</string>
     <string name="cardNoteAnnotate">Připomínkovat</string>
     <string name="cardNoteCancel">Zrušit</string>
     <string name="cardNoteCommentLabel">Komentovat tuto část</string>
@@ -1837,7 +1838,7 @@
     <string name="cardThreadWaitReworkChecks">Zodpovězeno. Na nové verzi běží kontroly a tato karta se vám vrátí, až doběhnou.</string>
     <string name="cardThreadWhoCaptain">vy</string>
     <string name="cardThreadWhoCrewmate">pomocníci</string>
-    <string name="cardThreadWhoFirstmate">důstojník</string>
+    <string name="cardThreadWhoFirstmate">GM</string>
     <string name="cardThreadWhoHost">aplikace</string>
     <string name="cardThreadWorking">pracuje</string>
     <string name="cardThreadWrittenAfterClose">Napsáno po zavření karty</string>
@@ -10989,10 +10990,14 @@
     <string name="settingsUsageAdviceTool">„%1$s“ zabírá velkou část konverzace</string>
     <string name="settingsUsageAdviceToolDraft">„%1$s“ zabírá velkou část našich konverzací. Žádej kratší odpovědi tam, kde to stačí.</string>
     <string name="settingsUsageAdviceToolNote">Dlouhé odpovědi se čtou znovu při každém kroku. Požádejte o kratší.</string>
+    <string name="settingsUsageAllNumbers">Všechna čísla</string>
     <string name="settingsUsageAttributionRecorded">Některé položky pocházejí z doby, kdy se modely ještě nerozlišovaly: uvádějí model zaznamenaný tehdy a starší součty pro Claude mohou zahrnovat i jiné modely.</string>
     <string name="settingsUsageAttributionRequested">Název podle modelu, který aplikace vyžádala; poskytovatel neuvedl, který model odpověděl.</string>
     <string name="settingsUsageAttributionServed">Název uvedl poskytovatel, který odpověděl.</string>
     <string name="settingsUsageBarsPriced">Sloupce ukazují jen aktivitu s cenou. Aktivita bez ceny je vynechána.</string>
+    <string name="settingsUsageByGame">Podle hry</string>
+    <string name="settingsUsageByTool">Podle nástroje</string>
+    <string name="settingsUsageByWork">Podle práce</string>
     <string name="settingsUsageCloseDetails">Zavřít podrobnosti</string>
     <string name="settingsUsageConnectionAdd">Přidat připojení</string>
     <string name="settingsUsageConnectionAddHeader">Přidat hlavičku</string>
@@ -11118,9 +11123,11 @@
     <string name="settingsUsageDailyHeading">Denní využití</string>
     <string name="settingsUsageDailyValues">Denní hodnoty</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">Každý den</string>
     <string name="settingsUsageEmptyLead">Využití se zobrazí, jakmile GM nebo pomocník dokončí odpověď modelu.</string>
     <string name="settingsUsageEmptyNote">Prázdné místo znamená žádné položky, ne naměřenou nulu.</string>
     <string name="settingsUsageEmptyTitle">Žádná zaznamenaná aktivita</string>
+    <string name="settingsUsageEverythingElse">Všechno ostatní</string>
     <string name="settingsUsageFigureCacheRead">Čtení z mezipaměti</string>
     <string name="settingsUsageFigureCacheWrite">Zápis do mezipaměti</string>
     <string name="settingsUsageFigureInput">Vstup</string>
@@ -11160,6 +11167,7 @@
     <string name="settingsUsageNoSplit">Žádný odhad zde není rozdělen podle kategorií.</string>
     <string name="settingsUsageNotAvailable">Není k dispozici</string>
     <string name="settingsUsageNothingRecorded">Zatím nic nezaznamenáno</string>
+    <string name="settingsUsageOneWay">Jeden způsob, jak utratit méně</string>
     <string name="settingsUsageOpenModel">Otevřete model a uvidíte jeho zaznamenané využití.</string>
     <string name="settingsUsagePeriod30d">Posledních 30 dní</string>
     <string name="settingsUsagePeriod7d">Posledních 7 dní</string>
@@ -11216,6 +11224,7 @@
     <string name="settingsUsageSeeLess">Zobrazit méně</string>
     <string name="settingsUsageSeeMore">Zobrazit další</string>
     <string name="settingsUsageShowAs">Zobrazit využití jako</string>
+    <string name="settingsUsageShowBy">Ukázat, kam to šlo</string>
     <string name="settingsUsageSkillsList">Dovednosti</string>
     <string name="settingsUsageSkillsNone">V tomto výběru nebyla otevřena žádná dovednost.</string>
     <string name="settingsUsageSortHighestCost">Nejvyšší náklady</string>
@@ -11263,6 +11272,9 @@
     <string name="settingsUsageTryAgain">Zkusit znovu</string>
     <string name="settingsUsageUnitTokens">Tokeny</string>
     <string name="settingsUsageUnitUsd">Odhad v $</string>
+    <string name="settingsUsageWeek">Posledních 7 dní</string>
+    <string name="settingsUsageWeekAbout">za posledních 7 dní, přibližně.</string>
+    <string name="settingsUsageWeekBefore">za posledních 7 dní, přibližně. Předchozích 7 dní: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Vaše konverzace</string>
     <string name="settingsUsageWhereHeading">Kam šlo využití</string>
@@ -11945,6 +11957,8 @@
     <string name="shellWorkJoinFailed">K vašemu GM to nedorazilo. Zkuste to znovu.</string>
     <string name="shellWorkLater">Na později</string>
     <string name="shellWorkLeaveOut">Nechat být</string>
+    <string name="shellWorkLeftOut">Nechali jste to být.</string>
+    <string name="shellWorkLeftOutWhy">Pořád je to uložené, takže to můžete přidat později.</string>
     <string name="shellWorkLog">Vše, co se stalo</string>
     <string name="shellWorkMore">Zobrazit další: %1$s</string>
     <string name="shellWorkNeedsYou">Čeká na vás</string>

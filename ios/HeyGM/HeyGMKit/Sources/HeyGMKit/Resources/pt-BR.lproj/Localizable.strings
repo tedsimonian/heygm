@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Ficar no provedor atual";
 "cardMoveBackTitle" = "Trazer seu GM de volta para %1$@?";
 "cardNewChoices" = "Outras opções";
+"cardNewChoicesConfirm" = "Este cartão se fecha. Seu GM pensa em outras opções e pergunta de novo.";
 "cardNoteAnnotate" = "Anotar";
 "cardNoteCancel" = "Cancelar";
 "cardNoteCommentLabel" = "Comentar esta parte";
@@ -1336,7 +1337,7 @@
 "cardThreadWaitReworkChecks" = "Respondido. As verificações estão em execução na nova versão, e este cartão volta para você quando terminarem.";
 "cardThreadWhoCaptain" = "você";
 "cardThreadWhoCrewmate" = "ajudante";
-"cardThreadWhoFirstmate" = "imediato";
+"cardThreadWhoFirstmate" = "GM";
 "cardThreadWhoHost" = "app";
 "cardThreadWorking" = "trabalhando";
 "cardThreadWrittenAfterClose" = "Escrito depois que o cartão foi fechado";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "“%1$@” ocupa boa parte da conversa";
 "settingsUsageAdviceToolDraft" = "“%1$@” ocupa boa parte das nossas conversas. Peça respostas mais curtas onde isso bastar.";
 "settingsUsageAdviceToolNote" = "Respostas longas são lidas de novo a cada etapa. Peça respostas mais curtas.";
+"settingsUsageAllNumbers" = "Todos os números";
 "settingsUsageAttributionRecorded" = "Alguns registros são de antes de os modelos serem guardados separadamente: eles nomeiam o modelo registrado na época, e totais antigos do Claude podem incluir outros modelos.";
 "settingsUsageAttributionRequested" = "Nomeado pelo modelo que o app pediu; o provedor não disse qual modelo respondeu.";
 "settingsUsageAttributionServed" = "Nomeado pelo provedor que respondeu.";
 "settingsUsageBarsPriced" = "As barras mostram só a atividade com preço. A atividade sem preço fica de fora.";
+"settingsUsageByGame" = "Por jogo";
+"settingsUsageByTool" = "Por ferramenta";
+"settingsUsageByWork" = "Por trabalho";
 "settingsUsageCloseDetails" = "Fechar detalhes";
 "settingsUsageConnectionAdd" = "Adicionar conexão";
 "settingsUsageConnectionAddHeader" = "Adicionar cabeçalho";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Uso diário";
 "settingsUsageDailyValues" = "Valores diários";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "Cada dia";
 "settingsUsageEmptyLead" = "O uso aparece depois que o GM ou um ajudante termina uma resposta de um modelo.";
 "settingsUsageEmptyNote" = "Nada aqui significa que não há registros, não que foi medido zero.";
 "settingsUsageEmptyTitle" = "Nenhuma atividade registrada";
+"settingsUsageEverythingElse" = "Todo o resto";
 "settingsUsageFigureCacheRead" = "Leitura de cache";
 "settingsUsageFigureCacheWrite" = "Gravação em cache";
 "settingsUsageFigureInput" = "Entrada";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "Nenhuma estimativa aqui está dividida por categoria.";
 "settingsUsageNotAvailable" = "Indisponível";
 "settingsUsageNothingRecorded" = "Nada registrado ainda";
+"settingsUsageOneWay" = "Um jeito de gastar menos";
 "settingsUsageOpenModel" = "Abra um modelo para ver o uso registrado dele.";
 "settingsUsagePeriod30d" = "Últimos 30 dias";
 "settingsUsagePeriod7d" = "Últimos 7 dias";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "Ver menos";
 "settingsUsageSeeMore" = "Ver mais";
 "settingsUsageShowAs" = "Mostrar o uso em";
+"settingsUsageShowBy" = "Mostrar para onde foi";
 "settingsUsageSkillsList" = "Habilidades";
 "settingsUsageSkillsNone" = "Nenhuma habilidade aberta nesta seleção.";
 "settingsUsageSortHighestCost" = "Maior custo";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Tentar de novo";
 "settingsUsageUnitTokens" = "Tokens";
 "settingsUsageUnitUsd" = "$ estimados";
+"settingsUsageWeek" = "Os últimos 7 dias";
+"settingsUsageWeekAbout" = "nos últimos 7 dias, mais ou menos.";
+"settingsUsageWeekBefore" = "nos últimos 7 dias, mais ou menos. Nos 7 dias antes: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Sua conversa";
 "settingsUsageWhereHeading" = "Para onde foi";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "Isso não chegou ao seu GM. Tente de novo.";
 "shellWorkLater" = "Para depois";
 "shellWorkLeaveOut" = "Deixar de fora";
+"shellWorkLeftOut" = "Você deixou de fora.";
+"shellWorkLeftOutWhy" = "Continua salvo, então você pode adicionar depois.";
 "shellWorkLog" = "Tudo o que aconteceu";
 "shellWorkMore" = "Mostrar mais %1$@";
 "shellWorkNeedsYou" = "Precisa de você";

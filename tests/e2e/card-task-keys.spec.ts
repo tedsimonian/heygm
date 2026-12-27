@@ -42,7 +42,7 @@ import {
   taskKeyPart,
 } from "./rails";
 import { cardSurface, clickInBody, showCard, shownCard, shownEntry, stageAtRest } from "./stack";
-import { seedUsageLedger, usageTab } from "./usage";
+import { openUsageNumbers, seedUsageLedger, usageTab } from "./usage";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -1000,7 +1000,7 @@ test("a task key in Settings › Usage opens its summary there, and a click open
   try {
     const { app, page } = launched;
     await resizeWindow(app, page, { width: 1440, height: 900 });
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     const tab = usageTab(page);
     const row = tab.tasks.first();
     const key = (await row.getAttribute("data-usage-task")) ?? "";

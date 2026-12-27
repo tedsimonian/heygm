@@ -1175,6 +1175,7 @@
     <string name="cardMoveBackStayHere">現在のプロバイダのままにする</string>
     <string name="cardMoveBackTitle">GMを %1$s に戻しますか？</string>
     <string name="cardNewChoices">別の選択肢</string>
+    <string name="cardNewChoicesConfirm">このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。</string>
     <string name="cardNoteAnnotate">注釈を付ける</string>
     <string name="cardNoteCancel">キャンセル</string>
     <string name="cardNoteCommentLabel">この部分へのコメント</string>
@@ -10074,10 +10075,14 @@
     <string name="settingsUsageAdviceTool">「%1$s」が会話の多くを占めています</string>
     <string name="settingsUsageAdviceToolDraft">「%1$s」が会話の多くを占めています。足りる場合は短い結果にしてください。</string>
     <string name="settingsUsageAdviceToolNote">長い結果は手順のたびに読み直されます。短くするよう頼みましょう。</string>
+    <string name="settingsUsageAllNumbers">すべての数字</string>
     <string name="settingsUsageAttributionRecorded">一部の記録はモデルを分けて記録する前のものです。当時記録されたモデル名を示しており、古い Claude の合計には他のモデルが含まれることがあります。</string>
     <string name="settingsUsageAttributionRequested">アプリが要求したモデル名です。どのモデルが応答したかをプロバイダーは示していません。</string>
     <string name="settingsUsageAttributionServed">応答したプロバイダーが示したモデル名です。</string>
     <string name="settingsUsageBarsPriced">棒には価格のあるアクティビティのみを表示します。価格のないアクティビティは含まれません。</string>
+    <string name="settingsUsageByGame">ゲーム別</string>
+    <string name="settingsUsageByTool">ツール別</string>
+    <string name="settingsUsageByWork">作業別</string>
     <string name="settingsUsageCloseDetails">詳細を閉じる</string>
     <string name="settingsUsageConnectionAdd">接続を追加</string>
     <string name="settingsUsageConnectionAddHeader">ヘッダーを追加</string>
@@ -10185,9 +10190,11 @@
     <string name="settingsUsageDailyHeading">日別の使用量</string>
     <string name="settingsUsageDailyValues">日別の値</string>
     <string name="settingsUsageDayValue">%1$s：%2$s</string>
+    <string name="settingsUsageEachDay">1日ごと</string>
     <string name="settingsUsageEmptyLead">GMかヘルパーがモデルの応答を1回終えると、使用量が表示されます。</string>
     <string name="settingsUsageEmptyNote">何も表示されないのは記録がないということで、ゼロと測定されたわけではありません。</string>
     <string name="settingsUsageEmptyTitle">記録されたアクティビティはありません</string>
+    <string name="settingsUsageEverythingElse">その他すべて</string>
     <string name="settingsUsageFigureCacheRead">キャッシュ読み取り</string>
     <string name="settingsUsageFigureCacheWrite">キャッシュ書き込み</string>
     <string name="settingsUsageFigureInput">入力</string>
@@ -10227,6 +10234,7 @@
     <string name="settingsUsageNoSplit">ここにある推定はどれもカテゴリ別に分かれていません。</string>
     <string name="settingsUsageNotAvailable">利用できません</string>
     <string name="settingsUsageNothingRecorded">まだ記録がありません</string>
+    <string name="settingsUsageOneWay">費用を減らす方法</string>
     <string name="settingsUsageOpenModel">モデルを開くと、記録された使用量が表示されます。</string>
     <string name="settingsUsagePeriod30d">過去30日間</string>
     <string name="settingsUsagePeriod7d">過去7日間</string>
@@ -10283,6 +10291,7 @@
     <string name="settingsUsageSeeLess">表示を減らす</string>
     <string name="settingsUsageSeeMore">さらに表示</string>
     <string name="settingsUsageShowAs">使用量の表示単位</string>
+    <string name="settingsUsageShowBy">使い道を表示</string>
     <string name="settingsUsageSkillsList">スキル</string>
     <string name="settingsUsageSkillsNone">この選択範囲で開かれたスキルはありません。</string>
     <string name="settingsUsageSortHighestCost">費用の高い順</string>
@@ -10330,6 +10339,9 @@
     <string name="settingsUsageTryAgain">再試行</string>
     <string name="settingsUsageUnitTokens">トークン</string>
     <string name="settingsUsageUnitUsd">推定 $</string>
+    <string name="settingsUsageWeek">過去7日間</string>
+    <string name="settingsUsageWeekAbout">過去7日間のおよその量です。</string>
+    <string name="settingsUsageWeekBefore">過去7日間のおよその量です。その前の7日間は%1$sでした。</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">あなたとの会話</string>
     <string name="settingsUsageWhereHeading">使われた先</string>
@@ -10958,6 +10970,8 @@
     <string name="shellWorkJoinFailed">GM に届きませんでした。もう一度お試しください。</string>
     <string name="shellWorkLater">あとで</string>
     <string name="shellWorkLeaveOut">入れない</string>
+    <string name="shellWorkLeftOut">入れないことにしました。</string>
+    <string name="shellWorkLeftOutWhy">保存されたままなので、後から入れられます。</string>
     <string name="shellWorkLog">これまでの出来事</string>
     <string name="shellWorkMore">あと%1$s件を表示</string>
     <string name="shellWorkNeedsYou">あなた待ち</string>

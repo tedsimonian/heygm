@@ -1293,6 +1293,7 @@
     <string name="cardMoveBackStayHere">Seguir en el proveedor actual</string>
     <string name="cardMoveBackTitle">¿Devolver a tu GM a %1$s?</string>
     <string name="cardNewChoices">Otras opciones</string>
+    <string name="cardNewChoicesConfirm">Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -1754,7 +1755,7 @@
     <string name="cardThreadWaitReworkChecks">Respondido. Las comprobaciones se están ejecutando en la nueva versión, y esta tarjeta vuelve a ti cuando terminen.</string>
     <string name="cardThreadWhoCaptain">tú</string>
     <string name="cardThreadWhoCrewmate">ayudante</string>
-    <string name="cardThreadWhoFirstmate">oficial</string>
+    <string name="cardThreadWhoFirstmate">GM</string>
     <string name="cardThreadWhoHost">app</string>
     <string name="cardThreadWorking">trabajando</string>
     <string name="cardThreadWrittenAfterClose">Escrita después de cerrarse la tarjeta</string>
@@ -10684,10 +10685,14 @@
     <string name="settingsUsageAdviceTool">“%1$s” ocupa gran parte de la conversación</string>
     <string name="settingsUsageAdviceToolDraft">“%1$s” ocupa gran parte de nuestras conversaciones. Pídele respuestas más cortas donde eso baste.</string>
     <string name="settingsUsageAdviceToolNote">Las respuestas largas se vuelven a leer en cada paso. Pide respuestas más cortas.</string>
+    <string name="settingsUsageAllNumbers">Todos los números</string>
     <string name="settingsUsageAttributionRecorded">Algunos registros son de antes de que los modelos se guardaran por separado: nombran el modelo registrado entonces, y los totales antiguos de Claude pueden incluir otros modelos.</string>
     <string name="settingsUsageAttributionRequested">Nombrado según el modelo que pidió la app; el proveedor no dijo qué modelo respondió.</string>
     <string name="settingsUsageAttributionServed">Nombrado por el proveedor que respondió.</string>
     <string name="settingsUsageBarsPriced">Las barras muestran solo la actividad con precio. La actividad sin precio queda fuera.</string>
+    <string name="settingsUsageByGame">Por juego</string>
+    <string name="settingsUsageByTool">Por herramienta</string>
+    <string name="settingsUsageByWork">Por trabajo</string>
     <string name="settingsUsageCloseDetails">Cerrar detalles</string>
     <string name="settingsUsageConnectionAdd">Agregar conexión</string>
     <string name="settingsUsageConnectionAddHeader">Agregar encabezado</string>
@@ -10807,9 +10812,11 @@
     <string name="settingsUsageDailyHeading">Uso diario</string>
     <string name="settingsUsageDailyValues">Valores diarios</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">Cada día</string>
     <string name="settingsUsageEmptyLead">El uso aparece cuando el GM o un ayudante termina una respuesta de un modelo.</string>
     <string name="settingsUsageEmptyNote">Que no haya nada aquí significa que no hay registros, no que se midió un cero.</string>
     <string name="settingsUsageEmptyTitle">Sin actividad registrada</string>
+    <string name="settingsUsageEverythingElse">Todo lo demás</string>
     <string name="settingsUsageFigureCacheRead">Lectura de caché</string>
     <string name="settingsUsageFigureCacheWrite">Escritura en caché</string>
     <string name="settingsUsageFigureInput">Entrada</string>
@@ -10849,6 +10856,7 @@
     <string name="settingsUsageNoSplit">Ninguna estimación de aquí está desglosada por categoría.</string>
     <string name="settingsUsageNotAvailable">No disponible</string>
     <string name="settingsUsageNothingRecorded">Todavía no hay nada registrado</string>
+    <string name="settingsUsageOneWay">Una forma de gastar menos</string>
     <string name="settingsUsageOpenModel">Abre un modelo para ver su uso registrado.</string>
     <string name="settingsUsagePeriod30d">Últimos 30 días</string>
     <string name="settingsUsagePeriod7d">Últimos 7 días</string>
@@ -10905,6 +10913,7 @@
     <string name="settingsUsageSeeLess">Ver menos</string>
     <string name="settingsUsageSeeMore">Ver más</string>
     <string name="settingsUsageShowAs">Mostrar el uso en</string>
+    <string name="settingsUsageShowBy">Mostrar en qué se gastó</string>
     <string name="settingsUsageSkillsList">Habilidades</string>
     <string name="settingsUsageSkillsNone">No se abrió ninguna habilidad en esta selección.</string>
     <string name="settingsUsageSortHighestCost">Mayor coste</string>
@@ -10952,6 +10961,9 @@
     <string name="settingsUsageTryAgain">Intentar de nuevo</string>
     <string name="settingsUsageUnitTokens">Tokens</string>
     <string name="settingsUsageUnitUsd">$ estimados</string>
+    <string name="settingsUsageWeek">Los últimos 7 días</string>
+    <string name="settingsUsageWeekAbout">en los últimos 7 días, más o menos.</string>
+    <string name="settingsUsageWeekBefore">en los últimos 7 días, más o menos. Los 7 días anteriores: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Tu conversación</string>
     <string name="settingsUsageWhereHeading">A dónde fue</string>
@@ -11616,6 +11628,8 @@
     <string name="shellWorkJoinFailed">Eso no llegó a tu GM. Inténtalo de nuevo.</string>
     <string name="shellWorkLater">Para después</string>
     <string name="shellWorkLeaveOut">Dejarlo fuera</string>
+    <string name="shellWorkLeftOut">Lo dejaste fuera.</string>
+    <string name="shellWorkLeftOutWhy">Sigue guardado, así que puedes añadirlo más tarde.</string>
     <string name="shellWorkLog">Todo lo que pasó</string>
     <string name="shellWorkMore">Mostrar %1$s más</string>
     <string name="shellWorkNeedsYou">Te necesita</string>

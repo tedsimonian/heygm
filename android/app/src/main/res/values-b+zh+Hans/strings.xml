@@ -1175,6 +1175,7 @@
     <string name="cardMoveBackStayHere">留在当前提供方</string>
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
     <string name="cardNewChoices">其他选择</string>
+    <string name="cardNewChoicesConfirm">这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。</string>
     <string name="cardNoteAnnotate">批注</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">对这个部分的评论</string>
@@ -10074,10 +10075,14 @@
     <string name="settingsUsageAdviceTool">“%1$s”占了对话的很大一部分</string>
     <string name="settingsUsageAdviceToolDraft">“%1$s”占了我们对话的很大一部分。在够用的地方请让它返回更短的结果。</string>
     <string name="settingsUsageAdviceToolNote">较长的结果在每一步都会被重新读取。可以要求更短的结果。</string>
+    <string name="settingsUsageAllNumbers">全部数字</string>
     <string name="settingsUsageAttributionRecorded">部分记录早于模型分开记录之前：它们写的是当时记录的模型，较早的 Claude 总计可能包含其他模型。</string>
     <string name="settingsUsageAttributionRequested">按应用请求的模型命名；服务商没有说明是哪个模型作答。</string>
     <string name="settingsUsageAttributionServed">由作答的服务商命名。</string>
     <string name="settingsUsageBarsPriced">柱形只显示已定价的活动，未定价的活动不计入。</string>
+    <string name="settingsUsageByGame">按游戏</string>
+    <string name="settingsUsageByTool">按工具</string>
+    <string name="settingsUsageByWork">按工作</string>
     <string name="settingsUsageCloseDetails">关闭详情</string>
     <string name="settingsUsageConnectionAdd">添加连接</string>
     <string name="settingsUsageConnectionAddHeader">添加请求头</string>
@@ -10185,9 +10190,11 @@
     <string name="settingsUsageDailyHeading">每日用量</string>
     <string name="settingsUsageDailyValues">每日数值</string>
     <string name="settingsUsageDayValue">%1$s：%2$s</string>
+    <string name="settingsUsageEachDay">每天</string>
     <string name="settingsUsageEmptyLead">GM 或助手完成一次模型回复后，这里会显示用量。</string>
     <string name="settingsUsageEmptyNote">这里为空表示没有记录，而不是测得为零。</string>
     <string name="settingsUsageEmptyTitle">没有记录的活动</string>
+    <string name="settingsUsageEverythingElse">其他全部</string>
     <string name="settingsUsageFigureCacheRead">缓存读取</string>
     <string name="settingsUsageFigureCacheWrite">缓存写入</string>
     <string name="settingsUsageFigureInput">输入</string>
@@ -10227,6 +10234,7 @@
     <string name="settingsUsageNoSplit">这里的估算都没有按类别拆分。</string>
     <string name="settingsUsageNotAvailable">不可用</string>
     <string name="settingsUsageNothingRecorded">尚无记录</string>
+    <string name="settingsUsageOneWay">一个省钱办法</string>
     <string name="settingsUsageOpenModel">打开一个模型，查看它的已记录用量。</string>
     <string name="settingsUsagePeriod30d">过去 30 天</string>
     <string name="settingsUsagePeriod7d">过去 7 天</string>
@@ -10283,6 +10291,7 @@
     <string name="settingsUsageSeeLess">收起</string>
     <string name="settingsUsageSeeMore">查看更多</string>
     <string name="settingsUsageShowAs">用量显示为</string>
+    <string name="settingsUsageShowBy">显示用在哪里</string>
     <string name="settingsUsageSkillsList">技能</string>
     <string name="settingsUsageSkillsNone">此选择范围内没有打开过技能。</string>
     <string name="settingsUsageSortHighestCost">费用最高</string>
@@ -10330,6 +10339,9 @@
     <string name="settingsUsageTryAgain">重试</string>
     <string name="settingsUsageUnitTokens">Token</string>
     <string name="settingsUsageUnitUsd">估算 $</string>
+    <string name="settingsUsageWeek">最近 7 天</string>
+    <string name="settingsUsageWeekAbout">最近 7 天的大概用量。</string>
+    <string name="settingsUsageWeekBefore">最近 7 天的大概用量。再往前 7 天：%1$s。</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">你的对话</string>
     <string name="settingsUsageWhereHeading">用在了哪里</string>
@@ -10958,6 +10970,8 @@
     <string name="shellWorkJoinFailed">没有送达你的 GM。请再试一次。</string>
     <string name="shellWorkLater">稍后</string>
     <string name="shellWorkLeaveOut">不加入</string>
+    <string name="shellWorkLeftOut">你选择了不加入。</string>
+    <string name="shellWorkLeftOutWhy">它仍然保存着，以后可以再加入。</string>
     <string name="shellWorkLog">发生过的一切</string>
     <string name="shellWorkMore">再显示 %1$s 项</string>
     <string name="shellWorkNeedsYou">需要你</string>

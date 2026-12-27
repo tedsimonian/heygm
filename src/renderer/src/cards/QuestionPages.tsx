@@ -130,7 +130,9 @@ function PageAnswer({
   // The box leads and the body follows, so a slow frame never takes a letter back.
   const [typed, setTyped] = useState(words?.value ?? "");
   const [asking, setAsking] = useState<Ask | null>(null);
-  const [asked, setAsked] = useState<Ask | null>(null);
+  // Each is asked once for a question; the last one asked is the one its line speaks of.
+  const [asks, setAsks] = useState<readonly Ask[]>([]);
+  const asked = asks.at(-1);
   const said = useRef(typed);
   useEffect(() => {
     // Words another window wrote arrive through the body.
@@ -180,7 +182,7 @@ function PageAnswer({
     const said = what === "new" ? m.cardPagesNewAsk(question) : m.cardPagesHelpAsk(question);
     void askAuthor(cardId, said, typed, collect).then((went) => {
       setAsking(null);
-      if (went) setAsked(what);
+      if (went) setAsks((before) => [...before, what]);
     });
   };
   return (
@@ -211,7 +213,7 @@ function PageAnswer({
           <Button
             variant="ghost"
             pending={asking === "help"}
-            disabled={asked === "help" || (remote && !asking)}
+            disabled={asks.includes("help") || (remote && !asking)}
             data-card-page-help=""
             onClick={() => ask("help")}
           >
@@ -244,7 +246,7 @@ function PageAnswer({
               variant="ghost"
               size="sm"
               pending={asking === "new"}
-              disabled={asked === "new" || (remote && !asking)}
+              disabled={asks.includes("new") || (remote && !asking)}
               data-card-page-new=""
               onClick={() => ask("new")}
             >

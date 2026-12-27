@@ -1093,7 +1093,7 @@ Every hint reads the installed map, the same keys the window resolves.
 A hint shows its key before a click, and only to someone who waits on the control, so a person who clicks quickly never learns it.
 The key reminder names it after the click (design skill `components/core/KeyReminder.prompt.md`):
 a mouse click on a control whose command has a key shows,
-under the top bar,
+in the bottom corner beside the message box,
 the key the control's own label shows and the command's words,
 for about five seconds (`--hold-key-reminder`),
 fading in and out over `--dur-fast`.

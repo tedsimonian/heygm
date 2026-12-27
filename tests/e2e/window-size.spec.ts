@@ -112,8 +112,9 @@ for (const size of UI_SIZES) {
             .first()
             .evaluate(
               (node) =>
+                // Its laid-out width: the stage may draw smaller to fit above the start row.
                 (node as HTMLCanvasElement).width -
-                Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+                Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
             ),
         )
         .toBe(0);
@@ -122,7 +123,7 @@ for (const size of UI_SIZES) {
         .first()
         .evaluate((node) => ({
           actual: (node as HTMLCanvasElement).width,
-          expected: Math.round(node.getBoundingClientRect().width * devicePixelRatio),
+          expected: Math.round((node as HTMLElement).offsetWidth * devicePixelRatio),
         }));
       // Collapsed panel headers take no card room, so only expanded docks
       // have room to give back by folding. They expand before any card is

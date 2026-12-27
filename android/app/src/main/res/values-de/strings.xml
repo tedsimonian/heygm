@@ -1234,6 +1234,7 @@
     <string name="cardMoveBackStayHere">Beim aktuellen Anbieter bleiben</string>
     <string name="cardMoveBackTitle">Deinen GM zurück zu %1$s verschieben?</string>
     <string name="cardNewChoices">Andere Vorschläge</string>
+    <string name="cardNewChoicesConfirm">Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.</string>
     <string name="cardNoteAnnotate">Anmerken</string>
     <string name="cardNoteCancel">Abbrechen</string>
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
@@ -1671,7 +1672,7 @@
     <string name="cardThreadWaitReworkChecks">Beantwortet. Die Überprüfungen laufen für die neue Version, und diese Karte kommt zu dir zurück, sobald sie fertig sind.</string>
     <string name="cardThreadWhoCaptain">du</string>
     <string name="cardThreadWhoCrewmate">Helfer</string>
-    <string name="cardThreadWhoFirstmate">Offizier</string>
+    <string name="cardThreadWhoFirstmate">GM</string>
     <string name="cardThreadWhoHost">App</string>
     <string name="cardThreadWorking">arbeitet</string>
     <string name="cardThreadWrittenAfterClose">Geschrieben, nachdem die Karte geschlossen wurde</string>
@@ -10379,10 +10380,14 @@
     <string name="settingsUsageAdviceTool">„%1$s“ füllt einen großen Teil der Unterhaltung</string>
     <string name="settingsUsageAdviceToolDraft">„%1$s“ füllt einen großen Teil unserer Unterhaltungen. Lass dir kürzere Antworten geben, wo das reicht.</string>
     <string name="settingsUsageAdviceToolNote">Lange Antworten werden bei jedem Schritt erneut gelesen. Bitte um kürzere.</string>
+    <string name="settingsUsageAllNumbers">Alle Zahlen</string>
     <string name="settingsUsageAttributionRecorded">Manche Einträge stammen aus der Zeit, bevor Modelle getrennt erfasst wurden: Sie nennen das damals erfasste Modell, und ältere Claude-Summen können andere Modelle enthalten.</string>
     <string name="settingsUsageAttributionRequested">Benannt nach dem Modell, das die App angefragt hat; der Anbieter hat nicht gesagt, welches Modell geantwortet hat.</string>
     <string name="settingsUsageAttributionServed">Benannt vom Anbieter, der geantwortet hat.</string>
     <string name="settingsUsageBarsPriced">Die Balken zeigen nur Aktivität mit Preis. Aktivität ohne Preis ist weggelassen.</string>
+    <string name="settingsUsageByGame">Nach Spiel</string>
+    <string name="settingsUsageByTool">Nach Werkzeug</string>
+    <string name="settingsUsageByWork">Nach Arbeit</string>
     <string name="settingsUsageCloseDetails">Details schließen</string>
     <string name="settingsUsageConnectionAdd">Verbindung hinzufügen</string>
     <string name="settingsUsageConnectionAddHeader">Header hinzufügen</string>
@@ -10496,9 +10501,11 @@
     <string name="settingsUsageDailyHeading">Tägliche Nutzung</string>
     <string name="settingsUsageDailyValues">Tageswerte</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">Jeder Tag</string>
     <string name="settingsUsageEmptyLead">Die Nutzung erscheint, sobald dein GM oder ein Helfer eine Modellantwort abschließt.</string>
     <string name="settingsUsageEmptyNote">Nichts hier heißt: keine Einträge, nicht eine gemessene Null.</string>
     <string name="settingsUsageEmptyTitle">Keine erfasste Aktivität</string>
+    <string name="settingsUsageEverythingElse">Alles andere</string>
     <string name="settingsUsageFigureCacheRead">Cache lesen</string>
     <string name="settingsUsageFigureCacheWrite">Cache schreiben</string>
     <string name="settingsUsageFigureInput">Eingabe</string>
@@ -10538,6 +10545,7 @@
     <string name="settingsUsageNoSplit">Keine Schätzung hier ist nach Kategorie aufgeteilt.</string>
     <string name="settingsUsageNotAvailable">Nicht verfügbar</string>
     <string name="settingsUsageNothingRecorded">Noch nichts erfasst</string>
+    <string name="settingsUsageOneWay">So gibst du weniger aus</string>
     <string name="settingsUsageOpenModel">Öffne ein Modell, um seine erfasste Nutzung zu sehen.</string>
     <string name="settingsUsagePeriod30d">Letzte 30 Tage</string>
     <string name="settingsUsagePeriod7d">Letzte 7 Tage</string>
@@ -10594,6 +10602,7 @@
     <string name="settingsUsageSeeLess">Weniger anzeigen</string>
     <string name="settingsUsageSeeMore">Mehr anzeigen</string>
     <string name="settingsUsageShowAs">Nutzung anzeigen als</string>
+    <string name="settingsUsageShowBy">Zeigen, wohin es ging</string>
     <string name="settingsUsageSkillsList">Skills</string>
     <string name="settingsUsageSkillsNone">In dieser Auswahl wurde kein Skill geöffnet.</string>
     <string name="settingsUsageSortHighestCost">Höchste Kosten</string>
@@ -10641,6 +10650,9 @@
     <string name="settingsUsageTryAgain">Erneut versuchen</string>
     <string name="settingsUsageUnitTokens">Tokens</string>
     <string name="settingsUsageUnitUsd">Geschätzt $</string>
+    <string name="settingsUsageWeek">Die letzten 7 Tage</string>
+    <string name="settingsUsageWeekAbout">in den letzten 7 Tagen, ungefähr.</string>
+    <string name="settingsUsageWeekBefore">in den letzten 7 Tagen, ungefähr. Die 7 Tage davor: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Deine Unterhaltung</string>
     <string name="settingsUsageWhereHeading">Wofür es verwendet wurde</string>
@@ -11287,6 +11299,8 @@
     <string name="shellWorkJoinFailed">Das kam nicht bei deinem GM an. Versuch es noch einmal.</string>
     <string name="shellWorkLater">Für später</string>
     <string name="shellWorkLeaveOut">Weglassen</string>
+    <string name="shellWorkLeftOut">Du hast es weggelassen.</string>
+    <string name="shellWorkLeftOutWhy">Es ist weiter gespeichert, du kannst es später hinzufügen.</string>
     <string name="shellWorkLog">Alles, was passiert ist</string>
     <string name="shellWorkMore">%1$s weitere zeigen</string>
     <string name="shellWorkNeedsYou">Braucht dich</string>

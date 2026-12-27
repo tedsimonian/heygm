@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Stay on current provider";
 "cardMoveBackTitle" = "Move your GM back to %1$@?";
 "cardNewChoices" = "Other choices";
+"cardNewChoicesConfirm" = "This card closes. Your GM thinks of other choices and asks you again.";
 "cardNoteAnnotate" = "Annotate";
 "cardNoteCancel" = "Cancel";
 "cardNoteCommentLabel" = "Comment on this part";
@@ -1336,7 +1337,7 @@
 "cardThreadWaitReworkChecks" = "Answered. Checks are running on the new version, and this card comes back to you when they finish.";
 "cardThreadWhoCaptain" = "you";
 "cardThreadWhoCrewmate" = "helper";
-"cardThreadWhoFirstmate" = "mate";
+"cardThreadWhoFirstmate" = "GM";
 "cardThreadWhoHost" = "app";
 "cardThreadWorking" = "working";
 "cardThreadWrittenAfterClose" = "Written after the card closed";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "“%1$@” fills much of the conversation";
 "settingsUsageAdviceToolDraft" = "“%1$@” fills much of our conversations. Ask it for shorter answers where that is enough.";
 "settingsUsageAdviceToolNote" = "Long answers are read again with every step. Ask for shorter ones.";
+"settingsUsageAllNumbers" = "All the numbers";
 "settingsUsageAttributionRecorded" = "Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.";
 "settingsUsageAttributionRequested" = "Named by the model the app asked for; the provider did not say which model answered.";
 "settingsUsageAttributionServed" = "Named by the provider that answered.";
 "settingsUsageBarsPriced" = "Bars show only priced activity. Unpriced activity is left out.";
+"settingsUsageByGame" = "By game";
+"settingsUsageByTool" = "By tool";
+"settingsUsageByWork" = "By work";
 "settingsUsageCloseDetails" = "Close details";
 "settingsUsageConnectionAdd" = "Add connection";
 "settingsUsageConnectionAddHeader" = "Add header";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Daily usage";
 "settingsUsageDailyValues" = "Daily values";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "Each day";
 "settingsUsageEmptyLead" = "Usage appears after the GM or a helper finishes a model response.";
 "settingsUsageEmptyNote" = "Nothing here means no records, not a measured zero.";
 "settingsUsageEmptyTitle" = "No recorded activity";
+"settingsUsageEverythingElse" = "Everything else";
 "settingsUsageFigureCacheRead" = "Cache read";
 "settingsUsageFigureCacheWrite" = "Cache write";
 "settingsUsageFigureInput" = "Input";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "No estimate here is split by category.";
 "settingsUsageNotAvailable" = "Not available";
 "settingsUsageNothingRecorded" = "Nothing recorded yet";
+"settingsUsageOneWay" = "One way to spend less";
 "settingsUsageOpenModel" = "Open a model to see its recorded usage.";
 "settingsUsagePeriod30d" = "Last 30 days";
 "settingsUsagePeriod7d" = "Last 7 days";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "See less";
 "settingsUsageSeeMore" = "See more";
 "settingsUsageShowAs" = "Show usage as";
+"settingsUsageShowBy" = "Show where it went";
 "settingsUsageSkillsList" = "Skills";
 "settingsUsageSkillsNone" = "No skill opened in this selection.";
 "settingsUsageSortHighestCost" = "Highest cost";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Try again";
 "settingsUsageUnitTokens" = "Tokens";
 "settingsUsageUnitUsd" = "Estimated $";
+"settingsUsageWeek" = "The last 7 days";
+"settingsUsageWeekAbout" = "in the last 7 days, about.";
+"settingsUsageWeekBefore" = "in the last 7 days, about. The 7 days before: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Your conversation";
 "settingsUsageWhereHeading" = "Where it went";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "That did not reach your GM. Try again.";
 "shellWorkLater" = "For later";
 "shellWorkLeaveOut" = "Leave it out";
+"shellWorkLeftOut" = "You left it out.";
+"shellWorkLeftOutWhy" = "It is still saved, so you can add it later.";
 "shellWorkLog" = "Everything that happened";
 "shellWorkMore" = "Show %1$@ more";
 "shellWorkNeedsYou" = "Needs you";

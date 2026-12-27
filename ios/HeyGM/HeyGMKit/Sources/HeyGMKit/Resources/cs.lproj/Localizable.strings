@@ -995,6 +995,7 @@
 "cardMoveBackStayHere" = "Zůstat u současného poskytovatele";
 "cardMoveBackTitle" = "Přesunout vašeho GM zpět k poskytovateli %1$@?";
 "cardNewChoices" = "Jiné možnosti";
+"cardNewChoicesConfirm" = "Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.";
 "cardNoteAnnotate" = "Připomínkovat";
 "cardNoteCancel" = "Zrušit";
 "cardNoteCommentLabel" = "Komentovat tuto část";
@@ -1336,7 +1337,7 @@
 "cardThreadWaitReworkChecks" = "Zodpovězeno. Na nové verzi běží kontroly a tato karta se vám vrátí, až doběhnou.";
 "cardThreadWhoCaptain" = "vy";
 "cardThreadWhoCrewmate" = "pomocníci";
-"cardThreadWhoFirstmate" = "důstojník";
+"cardThreadWhoFirstmate" = "GM";
 "cardThreadWhoHost" = "aplikace";
 "cardThreadWorking" = "pracuje";
 "cardThreadWrittenAfterClose" = "Napsáno po zavření karty";
@@ -9156,10 +9157,14 @@
 "settingsUsageAdviceTool" = "„%1$@“ zabírá velkou část konverzace";
 "settingsUsageAdviceToolDraft" = "„%1$@“ zabírá velkou část našich konverzací. Žádej kratší odpovědi tam, kde to stačí.";
 "settingsUsageAdviceToolNote" = "Dlouhé odpovědi se čtou znovu při každém kroku. Požádejte o kratší.";
+"settingsUsageAllNumbers" = "Všechna čísla";
 "settingsUsageAttributionRecorded" = "Některé položky pocházejí z doby, kdy se modely ještě nerozlišovaly: uvádějí model zaznamenaný tehdy a starší součty pro Claude mohou zahrnovat i jiné modely.";
 "settingsUsageAttributionRequested" = "Název podle modelu, který aplikace vyžádala; poskytovatel neuvedl, který model odpověděl.";
 "settingsUsageAttributionServed" = "Název uvedl poskytovatel, který odpověděl.";
 "settingsUsageBarsPriced" = "Sloupce ukazují jen aktivitu s cenou. Aktivita bez ceny je vynechána.";
+"settingsUsageByGame" = "Podle hry";
+"settingsUsageByTool" = "Podle nástroje";
+"settingsUsageByWork" = "Podle práce";
 "settingsUsageCloseDetails" = "Zavřít podrobnosti";
 "settingsUsageConnectionAdd" = "Přidat připojení";
 "settingsUsageConnectionAddHeader" = "Přidat hlavičku";
@@ -9249,9 +9254,11 @@
 "settingsUsageDailyHeading" = "Denní využití";
 "settingsUsageDailyValues" = "Denní hodnoty";
 "settingsUsageDayValue" = "%1$@: %2$@";
+"settingsUsageEachDay" = "Každý den";
 "settingsUsageEmptyLead" = "Využití se zobrazí, jakmile GM nebo pomocník dokončí odpověď modelu.";
 "settingsUsageEmptyNote" = "Prázdné místo znamená žádné položky, ne naměřenou nulu.";
 "settingsUsageEmptyTitle" = "Žádná zaznamenaná aktivita";
+"settingsUsageEverythingElse" = "Všechno ostatní";
 "settingsUsageFigureCacheRead" = "Čtení z mezipaměti";
 "settingsUsageFigureCacheWrite" = "Zápis do mezipaměti";
 "settingsUsageFigureInput" = "Vstup";
@@ -9291,6 +9298,7 @@
 "settingsUsageNoSplit" = "Žádný odhad zde není rozdělen podle kategorií.";
 "settingsUsageNotAvailable" = "Není k dispozici";
 "settingsUsageNothingRecorded" = "Zatím nic nezaznamenáno";
+"settingsUsageOneWay" = "Jeden způsob, jak utratit méně";
 "settingsUsageOpenModel" = "Otevřete model a uvidíte jeho zaznamenané využití.";
 "settingsUsagePeriod30d" = "Posledních 30 dní";
 "settingsUsagePeriod7d" = "Posledních 7 dní";
@@ -9347,6 +9355,7 @@
 "settingsUsageSeeLess" = "Zobrazit méně";
 "settingsUsageSeeMore" = "Zobrazit další";
 "settingsUsageShowAs" = "Zobrazit využití jako";
+"settingsUsageShowBy" = "Ukázat, kam to šlo";
 "settingsUsageSkillsList" = "Dovednosti";
 "settingsUsageSkillsNone" = "V tomto výběru nebyla otevřena žádná dovednost.";
 "settingsUsageSortHighestCost" = "Nejvyšší náklady";
@@ -9394,6 +9403,9 @@
 "settingsUsageTryAgain" = "Zkusit znovu";
 "settingsUsageUnitTokens" = "Tokeny";
 "settingsUsageUnitUsd" = "Odhad v $";
+"settingsUsageWeek" = "Posledních 7 dní";
+"settingsUsageWeekAbout" = "za posledních 7 dní, přibližně.";
+"settingsUsageWeekBefore" = "za posledních 7 dní, přibližně. Předchozích 7 dní: %1$@.";
 "settingsUsageWhereFirstmate" = "GM";
 "settingsUsageWhereFirstmateNote" = "Vaše konverzace";
 "settingsUsageWhereHeading" = "Kam šlo využití";
@@ -9968,6 +9980,8 @@
 "shellWorkJoinFailed" = "K vašemu GM to nedorazilo. Zkuste to znovu.";
 "shellWorkLater" = "Na později";
 "shellWorkLeaveOut" = "Nechat být";
+"shellWorkLeftOut" = "Nechali jste to být.";
+"shellWorkLeftOutWhy" = "Pořád je to uložené, takže to můžete přidat později.";
 "shellWorkLog" = "Vše, co se stalo";
 "shellWorkMore" = "Zobrazit další: %1$@";
 "shellWorkNeedsYou" = "Čeká na vás";

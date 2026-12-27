@@ -1175,6 +1175,7 @@
     <string name="cardMoveBackStayHere">Ở lại trên nhà cung cấp hiện tại</string>
     <string name="cardMoveBackTitle">Chuyển GM của bạn trở lại %1$s?</string>
     <string name="cardNewChoices">Lựa chọn khác</string>
+    <string name="cardNewChoicesConfirm">Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.</string>
     <string name="cardNoteAnnotate">Ghi chú</string>
     <string name="cardNoteCancel">Hủy</string>
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
@@ -10074,10 +10075,14 @@
     <string name="settingsUsageAdviceTool">“%1$s” chiếm nhiều phần của cuộc trò chuyện</string>
     <string name="settingsUsageAdviceToolDraft">“%1$s” chiếm nhiều phần trong các cuộc trò chuyện của chúng ta. Hãy lấy kết quả ngắn hơn ở những chỗ như vậy là đủ.</string>
     <string name="settingsUsageAdviceToolNote">Kết quả dài được đọc lại ở mỗi bước. Hãy yêu cầu kết quả ngắn hơn.</string>
+    <string name="settingsUsageAllNumbers">Tất cả con số</string>
     <string name="settingsUsageAttributionRecorded">Một số mục ghi đến từ thời điểm các mô hình chưa được tách riêng: chúng ghi tên mô hình tại thời điểm đó, và tổng số cũ của Claude có thể bao gồm các mô hình khác.</string>
     <string name="settingsUsageAttributionRequested">Ghi theo tên mô hình ứng dụng yêu cầu; nhà cung cấp không cho biết mô hình nào đã trả lời.</string>
     <string name="settingsUsageAttributionServed">Ghi theo tên do nhà cung cấp đã trả lời báo về.</string>
     <string name="settingsUsageBarsPriced">Các cột chỉ hiển thị hoạt động có đơn giá. Hoạt động chưa có đơn giá không được tính.</string>
+    <string name="settingsUsageByGame">Theo trò chơi</string>
+    <string name="settingsUsageByTool">Theo công cụ</string>
+    <string name="settingsUsageByWork">Theo công việc</string>
     <string name="settingsUsageCloseDetails">Đóng chi tiết</string>
     <string name="settingsUsageConnectionAdd">Thêm kết nối</string>
     <string name="settingsUsageConnectionAddHeader">Thêm tiêu đề (header)</string>
@@ -10185,9 +10190,11 @@
     <string name="settingsUsageDailyHeading">Sử dụng hằng ngày</string>
     <string name="settingsUsageDailyValues">Giá trị hằng ngày</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
+    <string name="settingsUsageEachDay">Từng ngày</string>
     <string name="settingsUsageEmptyLead">Dữ liệu sử dụng xuất hiện sau khi GM hoặc trợ thủ hoàn thành một phản hồi từ mô hình.</string>
     <string name="settingsUsageEmptyNote">Trống ở đây nghĩa là chưa có mục ghi nào, không phải số đo bằng 0.</string>
     <string name="settingsUsageEmptyTitle">Chưa có hoạt động nào được ghi nhận</string>
+    <string name="settingsUsageEverythingElse">Mọi thứ khác</string>
     <string name="settingsUsageFigureCacheRead">Đọc bộ nhớ đệm</string>
     <string name="settingsUsageFigureCacheWrite">Ghi bộ nhớ đệm</string>
     <string name="settingsUsageFigureInput">Đầu vào</string>
@@ -10227,6 +10234,7 @@
     <string name="settingsUsageNoSplit">Không có ước tính nào ở đây được tách theo hạng mục.</string>
     <string name="settingsUsageNotAvailable">Không có sẵn</string>
     <string name="settingsUsageNothingRecorded">Chưa có gì được ghi nhận</string>
+    <string name="settingsUsageOneWay">Một cách để tốn ít hơn</string>
     <string name="settingsUsageOpenModel">Mở một mô hình để xem dữ liệu sử dụng đã ghi nhận.</string>
     <string name="settingsUsagePeriod30d">30 ngày qua</string>
     <string name="settingsUsagePeriod7d">7 ngày qua</string>
@@ -10283,6 +10291,7 @@
     <string name="settingsUsageSeeLess">Xem ít hơn</string>
     <string name="settingsUsageSeeMore">Xem thêm</string>
     <string name="settingsUsageShowAs">Hiển thị sử dụng theo</string>
+    <string name="settingsUsageShowBy">Xem đã dùng vào đâu</string>
     <string name="settingsUsageSkillsList">Kỹ năng</string>
     <string name="settingsUsageSkillsNone">Không có kỹ năng nào được mở trong lựa chọn này.</string>
     <string name="settingsUsageSortHighestCost">Chi phí cao nhất</string>
@@ -10330,6 +10339,9 @@
     <string name="settingsUsageTryAgain">Thử lại</string>
     <string name="settingsUsageUnitTokens">Token</string>
     <string name="settingsUsageUnitUsd">$ ước tính</string>
+    <string name="settingsUsageWeek">7 ngày qua</string>
+    <string name="settingsUsageWeekAbout">trong 7 ngày qua, ước chừng.</string>
+    <string name="settingsUsageWeekBefore">trong 7 ngày qua, ước chừng. 7 ngày trước đó: %1$s.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Cuộc trò chuyện của bạn</string>
     <string name="settingsUsageWhereHeading">Phân bổ công việc</string>
@@ -10958,6 +10970,8 @@
     <string name="shellWorkJoinFailed">GM của bạn chưa nhận được. Hãy thử lại.</string>
     <string name="shellWorkLater">Để sau</string>
     <string name="shellWorkLeaveOut">Không thêm</string>
+    <string name="shellWorkLeftOut">Bạn đã không thêm việc này.</string>
+    <string name="shellWorkLeftOutWhy">Nó vẫn được lưu, bạn có thể thêm sau.</string>
     <string name="shellWorkLog">Mọi điều đã xảy ra</string>
     <string name="shellWorkMore">Hiện thêm %1$s</string>
     <string name="shellWorkNeedsYou">Cần bạn</string>

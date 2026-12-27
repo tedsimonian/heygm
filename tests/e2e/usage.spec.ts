@@ -33,6 +33,7 @@ import { shownCard } from "./stack";
 import {
   focusOnModel,
   focusOnTask,
+  openUsageNumbers,
   SEEDED_COST_PROJECT,
   SEEDED_TASKS,
   SEEDED_USAGE_TASKS,
@@ -74,7 +75,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
     });
 
     await test.step("Open Usage from command search lands on the unit switch, in estimated dollars", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("usd")).toBeChecked();
       await expect(usage.unit("usd")).toBeFocused();
       const { models } = await usageSummary(page, { period: "30d", scope: "all" });
@@ -143,7 +144,7 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
     await test.step("Usage opens again in the unit chosen, with the period and work started over", async () => {
       await page.reload();
       await untilWindowCommands(page);
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("tokens")).toBeChecked();
       await expect(usage.period).toHaveValue("30d");
       await expect(usage.scope).toHaveValue("all");
@@ -172,7 +173,7 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
   try {
     const { app, page } = launched;
     const usage = usageTab(page);
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     const sort = usage.section.locator("[data-usage-sort]");
     const highestCostTitle = SEEDED_TASKS[0]?.[0];
     const newestTitle = SEEDED_TASKS[SEEDED_TASKS.length - 1]?.[0];
@@ -209,7 +210,7 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
     await expect(sort).toHaveValue("highest-cost");
     await pressKey(sort, "Escape");
     await expect(usage.section).toBeHidden();
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     await expect(sort).toHaveValue("newest");
   } finally {
     await launched.close();
@@ -250,7 +251,7 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
 
     await test.step("Where it went lists the Firstmate, each project with its kinds of work, then other work", async () => {
       await expect(promptInput(page)).toBeVisible();
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("usd")).toBeFocused();
       const { where } = await usageSummary(page, { period: "30d", scope: "all" });
       expect(where.projects.length).toBe(2);
@@ -290,7 +291,7 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
     });
 
     await test.step("a new period starts the list over at ten", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("tokens")).toBeFocused();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Shift+Tab");
@@ -319,7 +320,7 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
 
     await test.step("Usage names what stands out and lists tools and skills, the dearest first", async () => {
       await expect(promptInput(page)).toBeVisible();
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("usd")).toBeFocused();
       await expect(usage.tools).toHaveCount(8);
       expect((await names(usage.tools))[0]).toBe(m.settingsUsageToolRead());
@@ -369,13 +370,13 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
     });
 
     await test.step("Choose models goes to the Models board", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await pressKey(usage.adviceAction("model", "models"), "Enter");
       await expect(page.locator('[aria-controls="fm-subs-models-panel"]')).toBeFocused();
     });
 
     await test.step("Set a cost limit goes to the limit in Settings", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await pressKey(usage.adviceAction("task", "cost-limit"), "Enter");
       await expect(page.locator('[data-setting="cost-limit"] :focus')).toHaveCount(1);
     });
@@ -392,7 +393,7 @@ test("Usage preserves category coverage through the ledger, filters and model de
     const { app, page } = launched;
     const usage = usageTab(page);
     await expect(promptInput(page)).toBeVisible();
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     // Usage opens in dollars; category coverage is a token reading.
     await runFromSearch(app, page, "usage.unit");
     await expect(usage.unit("tokens")).toBeChecked();
@@ -485,7 +486,7 @@ test("Cost per task draws the median finished task and filters by project and ki
 
     await test.step("Usage opens in dollars and draws the median of every finished task", async () => {
       await expect(promptInput(page)).toBeVisible();
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usage.unit("usd")).toBeFocused();
       await expect(usage.cost).toBeVisible();
       await expect(usage.costLines.first()).toBeVisible();
@@ -545,7 +546,7 @@ test("Cost per task draws the median finished task and filters by project and ki
     await test.step("the filters are back at All when Usage opens again", async () => {
       await page.reload();
       await untilWindowCommands(page);
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(projects.locator("[data-usage-cost-all]")).toBeChecked();
       await expect(kinds.locator("[data-usage-cost-all]")).toBeChecked();
       await readsAs({ projects: null, kinds: null });
@@ -795,7 +796,7 @@ test("the top bar's Wrapped door opens Wrapped in December and quiets once used,
     });
 
     await test.step("Usage's Wrapped button sits in its header, and the milestone strip has none", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       const usage = page.locator('[data-settings-section="usage"]');
       await expect(usage.locator("[data-usage-milestone]")).toBeVisible();
       await expect(usage.locator("[data-usage-milestone] [data-usage-wrapped-open]")).toHaveCount(

@@ -128,12 +128,19 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
   function overLimit(group) {
     return typedOf(pickedWriteIn(group)).length > WRITTEN_MAX;
   }
+  // A picked Something else holds the default until its field has words that
+  // fit, even on a question the captain may skip: empty words answer nothing,
+  // and no button sends a cut answer.
+  function waitsForWords(group) {
+    var row = pickedWriteIn(group);
+    return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
+  }
   // A skip's Default is what the card proposed, never the captain's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
   function focusUnpicked() {
-    var group = questions().find(function (group) { return overLimit(group) || (group.required && !hasAnswer(answerOf(group))); });
+    var group = questions().find(function (group) { return waitsForWords(group) || (group.required && !hasAnswer(answerOf(group))); });
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
@@ -354,9 +361,7 @@ ${FRAME_PAGES_SCRIPT}
       var answer = answerOf(group, seq !== undefined);
       answers.push(answer);
       if (answer.skipped) defaults += 1;
-      // A Something else past its limit holds the default even on a
-      // question the captain may skip, so no button sends a cut answer.
-      if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
+      if ((!group.required || hasAnswer(answer)) && !waitsForWords(group)) answered += 1;
       if (answer.changed) changed += 1;
       // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or

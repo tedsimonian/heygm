@@ -41379,6 +41379,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Other choices`;
   }
+  function cardNewChoicesConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.`;
+      case "cs":
+        return `Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.`;
+      case "de":
+        return `Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.`;
+      case "es":
+        return `Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.`;
+      case "fr":
+        return `Cette carte se ferme. Votre GM cherche d’autres choix et vous repose la question.`;
+      case "ja":
+        return `このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。`;
+      case "ko":
+        return `이 카드는 닫혀요. GM이 다른 선택지를 생각해서 다시 물어봐요.`;
+      case "pl":
+        return `Ta karta się zamknie. Twój GM wymyśli inne propozycje i zapyta cię jeszcze raz.`;
+      case "pt-BR":
+        return `Este cartão se fecha. Seu GM pensa em outras opções e pergunta de novo.`;
+      case "ru":
+        return `Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.`;
+      case "vi":
+        return `Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.`;
+      case "zh-Hans":
+        return `这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。`;
+      case "zh-Hant":
+        return `這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð çļöšéš. Ýöûŕ ĜṀ ţĥîñķš öƒ öţĥéŕ çĥöîçéš áñð ášķš ýöû áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card closes. Your GM thinks of other choices and asks you again.‬`;
+    }
+    return `This card closes. Your GM thinks of other choices and asks you again.`;
+  }
   function cardNoteAnnotate() {
     switch (currentLanguage()) {
       case "ar":
@@ -56643,21 +56678,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `GM`;
       case "cs":
-        return `důstojník`;
+        return `GM`;
       case "de":
-        return `Offizier`;
+        return `GM`;
       case "es":
-        return `oficial`;
+        return `GM`;
       case "fr":
-        return `second`;
+        return `GM`;
       case "ja":
         return `GM`;
       case "ko":
         return `GM`;
       case "pl":
-        return `oficer`;
+        return `GM`;
       case "pt-BR":
-        return `imediato`;
+        return `GM`;
       case "ru":
         return `GM`;
       case "vi":
@@ -56667,11 +56702,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `GM`;
       case "en-XA":
-        return `[ɱáţé ~~]`;
+        return `[ĜṀ ~]`;
       case "ar-XB":
-        return `‮mate‬`;
+        return `‮GM‬`;
     }
-    return `mate`;
+    return `GM`;
   }
   function cardThreadWhoHost() {
     switch (currentLanguage()) {
@@ -314023,6 +314058,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Long answers are read again with every step. Ask for shorter ones.`;
   }
+  function settingsUsageAllNumbers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل الأرقام`;
+      case "cs":
+        return `Všechna čísla`;
+      case "de":
+        return `Alle Zahlen`;
+      case "es":
+        return `Todos los números`;
+      case "fr":
+        return `Tous les chiffres`;
+      case "ja":
+        return `すべての数字`;
+      case "ko":
+        return `모든 수치`;
+      case "pl":
+        return `Wszystkie liczby`;
+      case "pt-BR":
+        return `Todos os números`;
+      case "ru":
+        return `Все цифры`;
+      case "vi":
+        return `Tất cả con số`;
+      case "zh-Hans":
+        return `全部数字`;
+      case "zh-Hant":
+        return `所有數字`;
+      case "en-XA":
+        return `[Åļļ ţĥé ñûɱƀéŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮All the numbers‬`;
+    }
+    return `All the numbers`;
+  }
   function settingsUsageAttributionRecorded() {
     switch (currentLanguage()) {
       case "ar":
@@ -314162,6 +314232,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Bars show only priced activity. Unpriced activity is left out.‬`;
     }
     return `Bars show only priced activity. Unpriced activity is left out.`;
+  }
+  function settingsUsageByGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب اللعبة`;
+      case "cs":
+        return `Podle hry`;
+      case "de":
+        return `Nach Spiel`;
+      case "es":
+        return `Por juego`;
+      case "fr":
+        return `Par jeu`;
+      case "ja":
+        return `ゲーム別`;
+      case "ko":
+        return `게임별`;
+      case "pl":
+        return `Według gry`;
+      case "pt-BR":
+        return `Por jogo`;
+      case "ru":
+        return `По играм`;
+      case "vi":
+        return `Theo trò chơi`;
+      case "zh-Hans":
+        return `按游戏`;
+      case "zh-Hant":
+        return `依遊戲`;
+      case "en-XA":
+        return `[Ɓý ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮By game‬`;
+    }
+    return `By game`;
+  }
+  function settingsUsageByTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب الأداة`;
+      case "cs":
+        return `Podle nástroje`;
+      case "de":
+        return `Nach Werkzeug`;
+      case "es":
+        return `Por herramienta`;
+      case "fr":
+        return `Par outil`;
+      case "ja":
+        return `ツール別`;
+      case "ko":
+        return `도구별`;
+      case "pl":
+        return `Według narzędzia`;
+      case "pt-BR":
+        return `Por ferramenta`;
+      case "ru":
+        return `По инструментам`;
+      case "vi":
+        return `Theo công cụ`;
+      case "zh-Hans":
+        return `按工具`;
+      case "zh-Hant":
+        return `依工具`;
+      case "en-XA":
+        return `[Ɓý ţööļ ~~~]`;
+      case "ar-XB":
+        return `‮By tool‬`;
+    }
+    return `By tool`;
+  }
+  function settingsUsageByWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب العمل`;
+      case "cs":
+        return `Podle práce`;
+      case "de":
+        return `Nach Arbeit`;
+      case "es":
+        return `Por trabajo`;
+      case "fr":
+        return `Par travail`;
+      case "ja":
+        return `作業別`;
+      case "ko":
+        return `작업별`;
+      case "pl":
+        return `Według pracy`;
+      case "pt-BR":
+        return `Por trabalho`;
+      case "ru":
+        return `По работе`;
+      case "vi":
+        return `Theo công việc`;
+      case "zh-Hans":
+        return `按工作`;
+      case "zh-Hant":
+        return `依工作`;
+      case "en-XA":
+        return `[Ɓý ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮By work‬`;
+    }
+    return `By work`;
   }
   function settingsUsageCloseDetails() {
     switch (currentLanguage()) {
@@ -318104,6 +318279,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${date2}: ${value}`;
   }
+  function settingsUsageEachDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "cs":
+        return `Každý den`;
+      case "de":
+        return `Jeder Tag`;
+      case "es":
+        return `Cada día`;
+      case "fr":
+        return `Chaque jour`;
+      case "ja":
+        return `1日ごと`;
+      case "ko":
+        return `하루하루`;
+      case "pl":
+        return `Każdy dzień`;
+      case "pt-BR":
+        return `Cada dia`;
+      case "ru":
+        return `По дням`;
+      case "vi":
+        return `Từng ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[Éáçĥ ðáý ~~~]`;
+      case "ar-XB":
+        return `‮Each day‬`;
+    }
+    return `Each day`;
+  }
   function settingsUsageEmptyLead() {
     switch (currentLanguage()) {
       case "ar":
@@ -318208,6 +318418,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No recorded activity‬`;
     }
     return `No recorded activity`;
+  }
+  function settingsUsageEverythingElse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ما تبقّى`;
+      case "cs":
+        return `Všechno ostatní`;
+      case "de":
+        return `Alles andere`;
+      case "es":
+        return `Todo lo demás`;
+      case "fr":
+        return `Tout le reste`;
+      case "ja":
+        return `その他すべて`;
+      case "ko":
+        return `나머지 전부`;
+      case "pl":
+        return `Cała reszta`;
+      case "pt-BR":
+        return `Todo o resto`;
+      case "ru":
+        return `Всё остальное`;
+      case "vi":
+        return `Mọi thứ khác`;
+      case "zh-Hans":
+        return `其他全部`;
+      case "zh-Hant":
+        return `其他全部`;
+      case "en-XA":
+        return `[Éṽéŕýţĥîñĝ éļšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Everything else‬`;
+    }
+    return `Everything else`;
   }
   function settingsUsageFigureCacheRead() {
     switch (currentLanguage()) {
@@ -319582,6 +319827,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nothing recorded yet‬`;
     }
     return `Nothing recorded yet`;
+  }
+  function settingsUsageOneWay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طريقة لإنفاق أقل`;
+      case "cs":
+        return `Jeden způsob, jak utratit méně`;
+      case "de":
+        return `So gibst du weniger aus`;
+      case "es":
+        return `Una forma de gastar menos`;
+      case "fr":
+        return `Une façon de dépenser moins`;
+      case "ja":
+        return `費用を減らす方法`;
+      case "ko":
+        return `덜 쓰는 방법 하나`;
+      case "pl":
+        return `Jeden sposób, by wydać mniej`;
+      case "pt-BR":
+        return `Um jeito de gastar menos`;
+      case "ru":
+        return `Как потратить меньше`;
+      case "vi":
+        return `Một cách để tốn ít hơn`;
+      case "zh-Hans":
+        return `一个省钱办法`;
+      case "zh-Hant":
+        return `一個省錢方法`;
+      case "en-XA":
+        return `[Öñé ŵáý ţö šþéñð ļéšš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮One way to spend less‬`;
+    }
+    return `One way to spend less`;
   }
   function settingsUsageOpenModel() {
     switch (currentLanguage()) {
@@ -321564,6 +321844,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show usage as`;
   }
+  function settingsUsageShowBy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أين أُنفق`;
+      case "cs":
+        return `Ukázat, kam to šlo`;
+      case "de":
+        return `Zeigen, wohin es ging`;
+      case "es":
+        return `Mostrar en qué se gastó`;
+      case "fr":
+        return `Voir où c’est passé`;
+      case "ja":
+        return `使い道を表示`;
+      case "ko":
+        return `어디에 썼는지 보기`;
+      case "pl":
+        return `Pokaż, na co poszło`;
+      case "pt-BR":
+        return `Mostrar para onde foi`;
+      case "ru":
+        return `Показать, на что ушло`;
+      case "vi":
+        return `Xem đã dùng vào đâu`;
+      case "zh-Hans":
+        return `显示用在哪里`;
+      case "zh-Hant":
+        return `顯示用在哪裡`;
+      case "en-XA":
+        return `[Šĥöŵ ŵĥéŕé îţ ŵéñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show where it went‬`;
+    }
+    return `Show where it went`;
+  }
   function settingsUsageSkillsList() {
     switch (currentLanguage()) {
       case "ar":
@@ -323222,6 +323537,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Estimated $‬`;
     }
     return `Estimated $`;
+  }
+  function settingsUsageWeek() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر 7 أيام`;
+      case "cs":
+        return `Posledních 7 dní`;
+      case "de":
+        return `Die letzten 7 Tage`;
+      case "es":
+        return `Los últimos 7 días`;
+      case "fr":
+        return `Les 7 derniers jours`;
+      case "ja":
+        return `過去7日間`;
+      case "ko":
+        return `지난 7일`;
+      case "pl":
+        return `Ostatnie 7 dni`;
+      case "pt-BR":
+        return `Os últimos 7 dias`;
+      case "ru":
+        return `Последние 7 дней`;
+      case "vi":
+        return `7 ngày qua`;
+      case "zh-Hans":
+        return `最近 7 天`;
+      case "zh-Hant":
+        return `最近 7 天`;
+      case "en-XA":
+        return `[Ţĥé ļášţ 7 ðáýš ~~~~~]`;
+      case "ar-XB":
+        return `‮The last 7 days‬`;
+    }
+    return `The last 7 days`;
+  }
+  function settingsUsageWeekAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقريبًا في آخر 7 أيام.`;
+      case "cs":
+        return `za posledních 7 dní, přibližně.`;
+      case "de":
+        return `in den letzten 7 Tagen, ungefähr.`;
+      case "es":
+        return `en los últimos 7 días, más o menos.`;
+      case "fr":
+        return `ces 7 derniers jours, environ.`;
+      case "ja":
+        return `過去7日間のおよその量です。`;
+      case "ko":
+        return `지난 7일 동안 대략 쓴 양입니다.`;
+      case "pl":
+        return `w ostatnich 7 dniach, w przybliżeniu.`;
+      case "pt-BR":
+        return `nos últimos 7 dias, mais ou menos.`;
+      case "ru":
+        return `за последние 7 дней, примерно.`;
+      case "vi":
+        return `trong 7 ngày qua, ước chừng.`;
+      case "zh-Hans":
+        return `最近 7 天的大概用量。`;
+      case "zh-Hant":
+        return `最近 7 天的大概用量。`;
+      case "en-XA":
+        return `[îñ ţĥé ļášţ 7 ðáýš, áƀöûţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮in the last 7 days, about.‬`;
+    }
+    return `in the last 7 days, about.`;
+  }
+  function settingsUsageWeekBefore(input2) {
+    const before = input2.before;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقريبًا في آخر 7 أيام. وفي الأيام السبعة التي قبلها: ${before}.`;
+      case "cs":
+        return `za posledních 7 dní, přibližně. Předchozích 7 dní: ${before}.`;
+      case "de":
+        return `in den letzten 7 Tagen, ungefähr. Die 7 Tage davor: ${before}.`;
+      case "es":
+        return `en los últimos 7 días, más o menos. Los 7 días anteriores: ${before}.`;
+      case "fr":
+        return `ces 7 derniers jours, environ. Les 7 jours d’avant : ${before}.`;
+      case "ja":
+        return `過去7日間のおよその量です。その前の7日間は${before}でした。`;
+      case "ko":
+        return `지난 7일 동안 대략 쓴 양입니다. 그 전 7일: ${before}.`;
+      case "pl":
+        return `w ostatnich 7 dniach, w przybliżeniu. 7 dni wcześniej: ${before}.`;
+      case "pt-BR":
+        return `nos últimos 7 dias, mais ou menos. Nos 7 dias antes: ${before}.`;
+      case "ru":
+        return `за последние 7 дней, примерно. 7 дней до этого: ${before}.`;
+      case "vi":
+        return `trong 7 ngày qua, ước chừng. 7 ngày trước đó: ${before}.`;
+      case "zh-Hans":
+        return `最近 7 天的大概用量。再往前 7 天：${before}。`;
+      case "zh-Hant":
+        return `最近 7 天的大概用量。再往前 7 天：${before}。`;
+      case "en-XA":
+        return `[îñ ţĥé ļášţ 7 ðáýš, áƀöûţ. Ţĥé 7 ðáýš ƀéƒöŕé: ${before}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮in the last 7 days, about. The 7 days before: ‬${before}‮.‬`;
+    }
+    return `in the last 7 days, about. The 7 days before: ${before}.`;
   }
   function settingsUsageWhereFirstmate() {
     switch (currentLanguage()) {
@@ -345852,6 +346273,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Leave it out‬`;
     }
     return `Leave it out`;
+  }
+  function shellWorkLeftOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تركته خارج اللعبة.`;
+      case "cs":
+        return `Nechali jste to být.`;
+      case "de":
+        return `Du hast es weggelassen.`;
+      case "es":
+        return `Lo dejaste fuera.`;
+      case "fr":
+        return `Vous l’avez laissé de côté.`;
+      case "ja":
+        return `入れないことにしました。`;
+      case "ko":
+        return `넣지 않기로 했습니다.`;
+      case "pl":
+        return `Pominięto to.`;
+      case "pt-BR":
+        return `Você deixou de fora.`;
+      case "ru":
+        return `Вы решили не добавлять.`;
+      case "vi":
+        return `Bạn đã không thêm việc này.`;
+      case "zh-Hans":
+        return `你选择了不加入。`;
+      case "zh-Hant":
+        return `你選擇了不加入。`;
+      case "en-XA":
+        return `[Ýöû ļéƒţ îţ öûţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮You left it out.‬`;
+    }
+    return `You left it out.`;
+  }
+  function shellWorkLeftOutWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال محفوظًا، ويمكنك إضافته لاحقًا.`;
+      case "cs":
+        return `Pořád je to uložené, takže to můžete přidat později.`;
+      case "de":
+        return `Es ist weiter gespeichert, du kannst es später hinzufügen.`;
+      case "es":
+        return `Sigue guardado, así que puedes añadirlo más tarde.`;
+      case "fr":
+        return `Il reste enregistré, vous pourrez l’ajouter plus tard.`;
+      case "ja":
+        return `保存されたままなので、後から入れられます。`;
+      case "ko":
+        return `그대로 저장되어 있어 나중에 넣을 수 있습니다.`;
+      case "pl":
+        return `Nadal jest zapisane, więc możesz dodać to później.`;
+      case "pt-BR":
+        return `Continua salvo, então você pode adicionar depois.`;
+      case "ru":
+        return `Работа сохранена, её можно добавить позже.`;
+      case "vi":
+        return `Nó vẫn được lưu, bạn có thể thêm sau.`;
+      case "zh-Hans":
+        return `它仍然保存着，以后可以再加入。`;
+      case "zh-Hant":
+        return `它仍然保存著，以後可以再加入。`;
+      case "en-XA":
+        return `[Îţ îš šţîļļ šáṽéð, šö ýöû çáñ áðð îţ ļáţéŕ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is still saved, so you can add it later.‬`;
+    }
+    return `It is still saved, so you can add it later.`;
   }
   function shellWorkLog() {
     switch (currentLanguage()) {
@@ -381078,6 +381569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardMoveBackStayHere,
     cardMoveBackTitle,
     cardNewChoices,
+    cardNewChoicesConfirm,
     cardNoteAnnotate,
     cardNoteCancel,
     cardNoteCommentLabel,
@@ -388253,10 +388745,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageAdviceTool,
     settingsUsageAdviceToolDraft,
     settingsUsageAdviceToolNote,
+    settingsUsageAllNumbers,
     settingsUsageAttributionRecorded,
     settingsUsageAttributionRequested,
     settingsUsageAttributionServed,
     settingsUsageBarsPriced,
+    settingsUsageByGame,
+    settingsUsageByTool,
+    settingsUsageByWork,
     settingsUsageCloseDetails,
     settingsUsageConnectionAdd,
     settingsUsageConnectionAddHeader,
@@ -388352,9 +388848,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageDailyHeading,
     settingsUsageDailyValues,
     settingsUsageDayValue,
+    settingsUsageEachDay,
     settingsUsageEmptyLead,
     settingsUsageEmptyNote,
     settingsUsageEmptyTitle,
+    settingsUsageEverythingElse,
     settingsUsageFigureCacheRead,
     settingsUsageFigureCacheWrite,
     settingsUsageFigureInput,
@@ -388394,6 +388892,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageNoSplit,
     settingsUsageNotAvailable,
     settingsUsageNothingRecorded,
+    settingsUsageOneWay,
     settingsUsageOpenModel,
     settingsUsagePeriod30d,
     settingsUsagePeriod7d,
@@ -388450,6 +388949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageSeeLess,
     settingsUsageSeeMore,
     settingsUsageShowAs,
+    settingsUsageShowBy,
     settingsUsageSkillsList,
     settingsUsageSkillsNone,
     settingsUsageSortHighestCost,
@@ -388497,6 +388997,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageTryAgain,
     settingsUsageUnitTokens,
     settingsUsageUnitUsd,
+    settingsUsageWeek,
+    settingsUsageWeekAbout,
+    settingsUsageWeekBefore,
     settingsUsageWhereFirstmate,
     settingsUsageWhereFirstmateNote,
     settingsUsageWhereHeading,
@@ -389089,6 +389592,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellWorkJoinFailed,
     shellWorkLater,
     shellWorkLeaveOut,
+    shellWorkLeftOut,
+    shellWorkLeftOutWhy,
     shellWorkLog,
     shellWorkMore,
     shellWorkNeedsYou,
@@ -390839,6 +391344,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardMoveBackStayHere": [],
     "cardMoveBackTitle": ["provider"],
     "cardNewChoices": [],
+    "cardNewChoicesConfirm": [],
     "cardNoteAnnotate": [],
     "cardNoteCancel": [],
     "cardNoteCommentLabel": [],
@@ -398014,10 +398520,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageAdviceTool": ["tool"],
     "settingsUsageAdviceToolDraft": ["tool"],
     "settingsUsageAdviceToolNote": [],
+    "settingsUsageAllNumbers": [],
     "settingsUsageAttributionRecorded": [],
     "settingsUsageAttributionRequested": [],
     "settingsUsageAttributionServed": [],
     "settingsUsageBarsPriced": [],
+    "settingsUsageByGame": [],
+    "settingsUsageByTool": [],
+    "settingsUsageByWork": [],
     "settingsUsageCloseDetails": [],
     "settingsUsageConnectionAdd": [],
     "settingsUsageConnectionAddHeader": [],
@@ -398113,9 +398623,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageDailyHeading": [],
     "settingsUsageDailyValues": [],
     "settingsUsageDayValue": ["date", "value"],
+    "settingsUsageEachDay": [],
     "settingsUsageEmptyLead": [],
     "settingsUsageEmptyNote": [],
     "settingsUsageEmptyTitle": [],
+    "settingsUsageEverythingElse": [],
     "settingsUsageFigureCacheRead": [],
     "settingsUsageFigureCacheWrite": [],
     "settingsUsageFigureInput": [],
@@ -398155,6 +398667,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageNoSplit": [],
     "settingsUsageNotAvailable": [],
     "settingsUsageNothingRecorded": [],
+    "settingsUsageOneWay": [],
     "settingsUsageOpenModel": [],
     "settingsUsagePeriod30d": [],
     "settingsUsagePeriod7d": [],
@@ -398211,6 +398724,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageSeeLess": [],
     "settingsUsageSeeMore": [],
     "settingsUsageShowAs": [],
+    "settingsUsageShowBy": [],
     "settingsUsageSkillsList": [],
     "settingsUsageSkillsNone": [],
     "settingsUsageSortHighestCost": [],
@@ -398258,6 +398772,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageTryAgain": [],
     "settingsUsageUnitTokens": [],
     "settingsUsageUnitUsd": [],
+    "settingsUsageWeek": [],
+    "settingsUsageWeekAbout": [],
+    "settingsUsageWeekBefore": ["before"],
     "settingsUsageWhereFirstmate": [],
     "settingsUsageWhereFirstmateNote": [],
     "settingsUsageWhereHeading": [],
@@ -398850,6 +399367,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellWorkJoinFailed": [],
     "shellWorkLater": [],
     "shellWorkLeaveOut": [],
+    "shellWorkLeftOut": [],
+    "shellWorkLeftOutWhy": [],
     "shellWorkLog": [],
     "shellWorkMore": ["count"],
     "shellWorkNeedsYou": [],
@@ -405807,7 +406326,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (picks.length) {
         var mine = picks.find(function (control) { return control.hasAttribute("data-inf-recommended"); });
         page.pick = { name: picks[0].name, picked: picks.filter(function (control) { return control.checked; }).map(function (control) { return wording(labelOf(control)).text; }) };
-        if (mine) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
+        if (mine && !picks.concat(Array.prototype.filter.call(root.querySelectorAll("input[data-inf-write-in]"), rowPicked)).some(function (control) { return isWriteIn(control); })) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
       }
       if (field) page.words = { name: field.name, value: field.value, hint: picks.length ? wording(labelOf(field)).text : "" };
       return page;
@@ -406316,12 +406835,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function overLimit(group) {
     return typedOf(pickedWriteIn(group)).length > WRITTEN_MAX;
   }
+  // A picked Something else holds the default until its field has words that
+  // fit, even on a question the captain may skip: empty words answer nothing,
+  // and no button sends a cut answer.
+  function waitsForWords(group) {
+    var row = pickedWriteIn(group);
+    return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
+  }
   // A skip's Default is what the card proposed, never the captain's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
   function focusUnpicked() {
-    var group = questions().find(function (group) { return overLimit(group) || (group.required && !hasAnswer(answerOf(group))); });
+    var group = questions().find(function (group) { return waitsForWords(group) || (group.required && !hasAnswer(answerOf(group))); });
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
@@ -406542,9 +407068,7 @@ ${FRAME_PAGES_SCRIPT}
       var answer = answerOf(group, seq !== undefined);
       answers.push(answer);
       if (answer.skipped) defaults += 1;
-      // A Something else past its limit holds the default even on a
-      // question the captain may skip, so no button sends a cut answer.
-      if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
+      if ((!group.required || hasAnswer(answer)) && !waitsForWords(group)) answered += 1;
       if (answer.changed) changed += 1;
       // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
@@ -409945,7 +410469,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-juw/mrGkb7a6dwJ3aRtX7M2NRZYPON3ajrzGmVrAITI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-9l0UlRsR6bSU5iI8pFVBNM7kgnxcUPh+7hPv6Pkn1kQ=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

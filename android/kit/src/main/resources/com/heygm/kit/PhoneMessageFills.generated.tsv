@@ -1053,6 +1053,7 @@ cardMoveBackStay	provider
 cardMoveBackStayHere		
 cardMoveBackTitle	provider	
 cardNewChoices		
+cardNewChoicesConfirm		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -9460,10 +9461,14 @@ settingsUsageAdviceTaskTools
 settingsUsageAdviceTool	tool	
 settingsUsageAdviceToolDraft	tool	
 settingsUsageAdviceToolNote		
+settingsUsageAllNumbers		
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
 settingsUsageBarsPriced		
+settingsUsageByGame		
+settingsUsageByTool		
+settingsUsageByWork		
 settingsUsageCloseDetails		
 settingsUsageConnectionAdd		
 settingsUsageConnectionAddHeader		
@@ -9559,9 +9564,11 @@ settingsUsageDailyChartUsd
 settingsUsageDailyHeading		
 settingsUsageDailyValues		
 settingsUsageDayValue	date,value	
+settingsUsageEachDay		
 settingsUsageEmptyLead		
 settingsUsageEmptyNote		
 settingsUsageEmptyTitle		
+settingsUsageEverythingElse		
 settingsUsageFigureCacheRead		
 settingsUsageFigureCacheWrite		
 settingsUsageFigureInput		
@@ -9601,6 +9608,7 @@ settingsUsageNoActivity
 settingsUsageNoSplit		
 settingsUsageNotAvailable		
 settingsUsageNothingRecorded		
+settingsUsageOneWay		
 settingsUsageOpenModel		
 settingsUsagePeriod30d		
 settingsUsagePeriod7d		
@@ -9657,6 +9665,7 @@ settingsUsageScopeTask
 settingsUsageSeeLess		
 settingsUsageSeeMore		
 settingsUsageShowAs		
+settingsUsageShowBy		
 settingsUsageSkillsList		
 settingsUsageSkillsNone		
 settingsUsageSortHighestCost		
@@ -9704,6 +9713,9 @@ settingsUsageToolsTask	task
 settingsUsageTryAgain		
 settingsUsageUnitTokens		
 settingsUsageUnitUsd		
+settingsUsageWeek		
+settingsUsageWeekAbout		
+settingsUsageWeekBefore	before	
 settingsUsageWhereFirstmate		
 settingsUsageWhereFirstmateNote		
 settingsUsageWhereHeading		
@@ -10296,6 +10308,8 @@ shellWorkJoinAsked
 shellWorkJoinFailed		
 shellWorkLater		
 shellWorkLeaveOut		
+shellWorkLeftOut		
+shellWorkLeftOutWhy		
 shellWorkLog		
 shellWorkMore	count	
 shellWorkNeedsYou		
