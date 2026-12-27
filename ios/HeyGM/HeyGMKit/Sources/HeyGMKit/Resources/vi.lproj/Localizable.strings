@@ -2774,6 +2774,13 @@
 "gamePitchHint" = "Một con bướm đêm đưa thư qua khu vườn tối, nhưng mỗi ánh đèn đều kéo nó lệch đường.";
 "gamePitchTitle" = "Ý tưởng của bạn là gì?";
 "gamePitchWhy" = "Một câu là đủ: người chơi làm gì, và điều gì khiến việc đó khó?";
+"gamePlainAfter" = "Trò chơi của bạn với thay đổi này.";
+"gamePlainBefore" = "Trò chơi của bạn như trước đây.";
+"gamePlainNoPicture" = "Thay đổi nhỏ không kèm hình.";
+"gamePlainRisk" = "Chưa đánh giá. Thay đổi nhỏ do AI thường làm, không thêm gì.";
+"gamePlainSafe" = "Trò chơi của bạn vẫn nguyên vẹn";
+"gamePlainSafeWhy" = "Thay đổi này nằm trong bản sao riêng cho đến khi bạn đồng ý.";
+"gamePlainUnchecked" = "Chỉ các kiểm tra riêng của trò chơi được chạy, nếu có. Phần thay đổi là lời của trợ thủ.";
 "gamePlanDemo" = "Chuẩn bị bản demo cùng GM";
 "gamePlanTitle" = "Kế hoạch cho trò chơi đã xong chưa?";
 "gamePlanWhole" = "Lên kế hoạch cả trò chơi cùng GM";
@@ -2847,6 +2854,10 @@
 "gameSkillDesign" = "Thiết kế trò chơi";
 "gameSkillRelease" = "Phát hành trò chơi";
 "gameSkip" = "Bỏ qua lúc này";
+"gameSmallExample" = "Cú nhảy quá thấp";
+"gameSmallHint" = "Một AI thường sẽ làm ngay. Với việc lớn, hãy nói chuyện với GM.";
+"gameSmallLabel" = "Điều nhỏ nào cần thay đổi?";
+"gameSmallMake" = "Thực hiện thay đổi này";
 "gameSpeaksFirst" = "Bạn viết trò chơi bằng ngôn ngữ này trước: %1$@";
 "gameSpeaksMore" = "Ngôn ngữ khác";
 "gameSpeaksPick" = "Chọn một";

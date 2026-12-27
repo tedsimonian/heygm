@@ -2883,6 +2883,13 @@ public enum PhoneMessages {
     public static func `gamePitchHint`() -> String { PhoneWords.format("gamePitchHint", []) }
     public static func `gamePitchTitle`() -> String { PhoneWords.format("gamePitchTitle", []) }
     public static func `gamePitchWhy`() -> String { PhoneWords.format("gamePitchWhy", []) }
+    public static func `gamePlainAfter`() -> String { PhoneWords.format("gamePlainAfter", []) }
+    public static func `gamePlainBefore`() -> String { PhoneWords.format("gamePlainBefore", []) }
+    public static func `gamePlainNoPicture`() -> String { PhoneWords.format("gamePlainNoPicture", []) }
+    public static func `gamePlainRisk`() -> String { PhoneWords.format("gamePlainRisk", []) }
+    public static func `gamePlainSafe`() -> String { PhoneWords.format("gamePlainSafe", []) }
+    public static func `gamePlainSafeWhy`() -> String { PhoneWords.format("gamePlainSafeWhy", []) }
+    public static func `gamePlainUnchecked`() -> String { PhoneWords.format("gamePlainUnchecked", []) }
     public static func `gamePlanDemo`() -> String { PhoneWords.format("gamePlanDemo", []) }
     public static func `gamePlanTitle`() -> String { PhoneWords.format("gamePlanTitle", []) }
     public static func `gamePlanWhole`() -> String { PhoneWords.format("gamePlanWhole", []) }
@@ -2956,6 +2963,10 @@ public enum PhoneMessages {
     public static func `gameSkillDesign`() -> String { PhoneWords.format("gameSkillDesign", []) }
     public static func `gameSkillRelease`() -> String { PhoneWords.format("gameSkillRelease", []) }
     public static func `gameSkip`() -> String { PhoneWords.format("gameSkip", []) }
+    public static func `gameSmallExample`() -> String { PhoneWords.format("gameSmallExample", []) }
+    public static func `gameSmallHint`() -> String { PhoneWords.format("gameSmallHint", []) }
+    public static func `gameSmallLabel`() -> String { PhoneWords.format("gameSmallLabel", []) }
+    public static func `gameSmallMake`() -> String { PhoneWords.format("gameSmallMake", []) }
     public static func `gameSpeaksFirst`(`language`: String) -> String { PhoneWords.format("gameSpeaksFirst", [`language`]) }
     public static func `gameSpeaksMore`() -> String { PhoneWords.format("gameSpeaksMore", []) }
     public static func `gameSpeaksPick`() -> String { PhoneWords.format("gameSpeaksPick", []) }
@@ -13746,6 +13757,13 @@ extension PhoneWords {
         "gamePitchHint": [],
         "gamePitchTitle": [],
         "gamePitchWhy": [],
+        "gamePlainAfter": [],
+        "gamePlainBefore": [],
+        "gamePlainNoPicture": [],
+        "gamePlainRisk": [],
+        "gamePlainSafe": [],
+        "gamePlainSafeWhy": [],
+        "gamePlainUnchecked": [],
         "gamePlanDemo": [],
         "gamePlanTitle": [],
         "gamePlanWhole": [],
@@ -13819,6 +13837,10 @@ extension PhoneWords {
         "gameSkillDesign": [],
         "gameSkillRelease": [],
         "gameSkip": [],
+        "gameSmallExample": [],
+        "gameSmallHint": [],
+        "gameSmallLabel": [],
+        "gameSmallMake": [],
         "gameSpeaksFirst": ["language"],
         "gameSpeaksMore": [],
         "gameSpeaksPick": [],

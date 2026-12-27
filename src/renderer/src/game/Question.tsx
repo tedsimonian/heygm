@@ -71,6 +71,7 @@ import {
   WORK_WORDS,
 } from "./gameWords";
 import { PastChoiceLine } from "./PastChoices";
+import { SmallChange } from "./SmallChange";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
 
 export type QuestionProps = {
@@ -411,6 +412,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
             words={(id) => PLAYED_WORDS[id]()}
             onPick={(id) => one(question, id)}
           />
+          {value[question] === "change" && <SmallChange answers={{ [question]: "change" }} />}
         </>
       );
     case "gamePlan":

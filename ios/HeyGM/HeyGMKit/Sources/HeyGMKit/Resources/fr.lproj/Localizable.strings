@@ -2774,6 +2774,13 @@
 "gamePitchHint" = "Un papillon de nuit porte des lettres dans un jardin sombre, mais chaque lumière le détourne de sa route.";
 "gamePitchTitle" = "Quelle est votre idée ?";
 "gamePitchWhy" = "Une phrase suffit : que fait-on dans le jeu, et qu’est-ce qui le rend difficile ?";
+"gamePlainAfter" = "Ton jeu avec ce changement.";
+"gamePlainBefore" = "Ton jeu tel qu'il était.";
+"gamePlainNoPicture" = "Un petit changement arrive sans image.";
+"gamePlainRisk" = "Non évalué. Une IA simple, sans ajout, fait les petits changements.";
+"gamePlainSafe" = "Ton jeu est intact";
+"gamePlainSafeWhy" = "Ce changement attend dans sa propre copie jusqu'à ton accord.";
+"gamePlainUnchecked" = "Seules les vérifications propres à ton jeu ont été faites, s'il en a. Ce qui a changé est raconté avec les mots de l'assistant.";
 "gamePlanDemo" = "Préparer la démo avec le GM";
 "gamePlanTitle" = "Le plan de votre jeu est-il prêt ?";
 "gamePlanWhole" = "Planifier le jeu entier avec le GM";
@@ -2847,6 +2854,10 @@
 "gameSkillDesign" = "Conception de jeux";
 "gameSkillRelease" = "Publier un jeu";
 "gameSkip" = "Passer pour l’instant";
+"gameSmallExample" = "Le saut est trop bas";
+"gameSmallHint" = "Une IA simple s'en charge tout de suite. Pour quelque chose de grand, parle au GM.";
+"gameSmallLabel" = "Quelle petite chose doit changer ?";
+"gameSmallMake" = "Faire ce changement";
 "gameSpeaksFirst" = "Vous écrivez d’abord le jeu dans cette langue : %1$@";
 "gameSpeaksMore" = "Une autre langue";
 "gameSpeaksPick" = "En choisir une";

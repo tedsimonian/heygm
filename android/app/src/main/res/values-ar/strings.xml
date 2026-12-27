@@ -3609,6 +3609,13 @@
     <string name="gamePitchHint">عثّة تحمل الرسائل عبر حديقة مظلمة، لكن كل ضوء يجذبها بعيدًا عن طريقها.</string>
     <string name="gamePitchTitle">ما فكرتك؟</string>
     <string name="gamePitchWhy">تكفي جملة واحدة: ماذا يفعل اللاعب، وما الذي يصعّب ذلك؟</string>
+    <string name="gamePlainAfter">لعبتك مع هذا التغيير.</string>
+    <string name="gamePlainBefore">لعبتك كما كانت.</string>
+    <string name="gamePlainNoPicture">التغيير الصغير يأتي بلا صورة.</string>
+    <string name="gamePlainRisk">بلا تقييم. التغييرات الصغيرة ينجزها ذكاء اصطناعي عادي دون إضافات.</string>
+    <string name="gamePlainSafe">لعبتك لم تُمس</string>
+    <string name="gamePlainSafeWhy">ينتظر هذا التغيير في نسخة خاصة به حتى توافق.</string>
+    <string name="gamePlainUnchecked">لم تُشغَّل إلا فحوص لعبتك نفسها، إن وُجدت. ما تغيّر مكتوب بكلمات المساعد.</string>
     <string name="gamePlanDemo">تجهيز العرض التجريبي مع GM</string>
     <string name="gamePlanTitle">هل خطة لعبتك جاهزة؟</string>
     <string name="gamePlanWhole">التخطيط للعبة كاملة مع GM</string>
@@ -3682,6 +3689,10 @@
     <string name="gameSkillDesign">تصميم الألعاب</string>
     <string name="gameSkillRelease">إصدار لعبة</string>
     <string name="gameSkip">تخطٍّ الآن</string>
+    <string name="gameSmallExample">القفزة منخفضة جدًا</string>
+    <string name="gameSmallHint">ينجزه ذكاء اصطناعي عادي فورًا. للأمور الكبيرة، تحدث مع GM.</string>
+    <string name="gameSmallLabel">ما الشيء الصغير الذي يجب تغييره؟</string>
+    <string name="gameSmallMake">نفّذ هذا التغيير</string>
     <string name="gameSpeaksFirst">تكتب اللعبة أولًا بهذه اللغة: %1$s</string>
     <string name="gameSpeaksMore">لغة أخرى</string>
     <string name="gameSpeaksPick">اختيار لغة</string>

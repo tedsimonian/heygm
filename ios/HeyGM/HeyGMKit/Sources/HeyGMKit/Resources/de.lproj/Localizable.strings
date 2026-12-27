@@ -2774,6 +2774,13 @@
 "gamePitchHint" = "Eine Motte trägt Briefe durch einen dunklen Garten, aber jedes Licht zieht sie vom Weg ab.";
 "gamePitchTitle" = "Was ist deine Idee?";
 "gamePitchWhy" = "Ein Satz reicht: Was tut man im Spiel, und was macht es schwer?";
+"gamePlainAfter" = "Dein Spiel mit dieser Änderung.";
+"gamePlainBefore" = "Dein Spiel, wie es war.";
+"gamePlainNoPicture" = "Eine kleine Änderung kommt ohne Bild.";
+"gamePlainRisk" = "Nicht bewertet. Kleine Änderungen macht eine einfache KI ohne Zusätze.";
+"gamePlainSafe" = "Dein Spiel ist unberührt";
+"gamePlainSafeWhy" = "Diese Änderung wartet in einer eigenen Kopie, bis du Ja sagst.";
+"gamePlainUnchecked" = "Nur die eigenen Prüfungen deines Spiels liefen, falls es welche hat. Was sich geändert hat, steht in den Worten des Helfers.";
 "gamePlanDemo" = "Die Demo mit dem GM vorbereiten";
 "gamePlanTitle" = "Ist der Plan für dein Spiel fertig?";
 "gamePlanWhole" = "Das ganze Spiel mit dem GM planen";
@@ -2847,6 +2854,10 @@
 "gameSkillDesign" = "Spieldesign";
 "gameSkillRelease" = "Ein Spiel veröffentlichen";
 "gameSkip" = "Vorerst überspringen";
+"gameSmallExample" = "Der Sprung ist zu niedrig";
+"gameSmallHint" = "Eine einfache KI macht das sofort. Über Großes sprich mit dem GM.";
+"gameSmallLabel" = "Welche Kleinigkeit soll sich ändern?";
+"gameSmallMake" = "Diese Änderung machen";
 "gameSpeaksFirst" = "Du schreibst das Spiel zuerst in dieser Sprache: %1$@";
 "gameSpeaksMore" = "Weitere Sprache";
 "gameSpeaksPick" = "Auswählen";

@@ -3089,6 +3089,13 @@
     <string name="gamePitchHint">蛾が暗い庭で手紙を届けます。でも、明かりがあるたびに引き寄せられてしまいます。</string>
     <string name="gamePitchTitle">どんなアイデアですか？</string>
     <string name="gamePitchWhy">一文で十分です。遊ぶ人は何をして、何がそれを難しくしますか？</string>
+    <string name="gamePlainAfter">この変更が入ったゲームです。</string>
+    <string name="gamePlainBefore">変更前のゲームです。</string>
+    <string name="gamePlainNoPicture">小さな変更には画像がありません。</string>
+    <string name="gamePlainRisk">未評価です。小さな変更は、何も加えない普通の AI が行います。</string>
+    <string name="gamePlainSafe">ゲームはそのままです</string>
+    <string name="gamePlainSafeWhy">この変更は、あなたが「はい」と言うまで別のコピーで待っています。</string>
+    <string name="gamePlainUnchecked">ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。</string>
     <string name="gamePlanDemo">GM とデモを準備する</string>
     <string name="gamePlanTitle">ゲームの計画はできましたか？</string>
     <string name="gamePlanWhole">GM とゲーム全体を計画する</string>
@@ -3162,6 +3169,10 @@
     <string name="gameSkillDesign">ゲームデザイン</string>
     <string name="gameSkillRelease">ゲームの公開</string>
     <string name="gameSkip">今はスキップ</string>
+    <string name="gameSmallExample">ジャンプが低すぎる</string>
+    <string name="gameSmallHint">普通の AI がすぐに行います。大きなことは GM に話してください。</string>
+    <string name="gameSmallLabel">どんな小さなことを変えますか？</string>
+    <string name="gameSmallMake">この変更をする</string>
     <string name="gameSpeaksFirst">ゲームは最初にこの言語で書きます：%1$s</string>
     <string name="gameSpeaksMore">ほかの言語</string>
     <string name="gameSpeaksPick">選択</string>

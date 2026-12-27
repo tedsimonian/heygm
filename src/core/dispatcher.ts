@@ -79,6 +79,7 @@ import {
   withMovedAccount,
 } from "./forge/projectAccountChoice";
 import { firstVersionTask } from "./game/firstVersion";
+import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -554,6 +555,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
       const { taskId } = await services.supervisor.intake.commission({
         ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
+        repoId,
+      });
+      return { taskId };
+    },
+    "inf:game:small-change": async (repoId, words) => {
+      await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...smallChangeTask(words),
         repoId,
       });
       return { taskId };
