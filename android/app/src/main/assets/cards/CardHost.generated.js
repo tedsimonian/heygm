@@ -103930,6 +103930,674 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start`;
   }
+  function gameDecisionBecause(input2) {
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب: ${why}`;
+      case "cs":
+        return `Proč: ${why}`;
+      case "de":
+        return `Warum: ${why}`;
+      case "es":
+        return `Por qué: ${why}`;
+      case "fr":
+        return `Pourquoi : ${why}`;
+      case "ja":
+        return `理由: ${why}`;
+      case "ko":
+        return `이유: ${why}`;
+      case "pl":
+        return `Dlaczego: ${why}`;
+      case "pt-BR":
+        return `Por quê: ${why}`;
+      case "ru":
+        return `Почему: ${why}`;
+      case "vi":
+        return `Lý do: ${why}`;
+      case "zh-Hans":
+        return `原因：${why}`;
+      case "zh-Hant":
+        return `原因：${why}`;
+      case "en-XA":
+        return `[Ŵĥý: ${why} ~~]`;
+      case "ar-XB":
+        return `‮Why: ‬${why}`;
+    }
+    return `Why: ${why}`;
+  }
+  function gameDecisionCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "cs":
+        return `Zrušit`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function gameDecisionChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير`;
+      case "cs":
+        return `Změnit`;
+      case "de":
+        return `Ändern`;
+      case "es":
+        return `Cambiar`;
+      case "fr":
+        return `Modifier`;
+      case "ja":
+        return `変える`;
+      case "ko":
+        return `바꾸기`;
+      case "pl":
+        return `Zmień`;
+      case "pt-BR":
+        return `Mudar`;
+      case "ru":
+        return `Изменить`;
+      case "vi":
+        return `Đổi`;
+      case "zh-Hans":
+        return `修改`;
+      case "zh-Hant":
+        return `修改`;
+      case "en-XA":
+        return `[Çĥáñĝé ~~]`;
+      case "ar-XB":
+        return `‮Change‬`;
+    }
+    return `Change`;
+  }
+  function gameDecisionChangeLabel(input2) {
+    const decision = input2.decision;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير: ${decision}`;
+      case "cs":
+        return `Změnit: ${decision}`;
+      case "de":
+        return `Ändern: ${decision}`;
+      case "es":
+        return `Cambiar: ${decision}`;
+      case "fr":
+        return `Modifier : ${decision}`;
+      case "ja":
+        return `変える: ${decision}`;
+      case "ko":
+        return `바꾸기: ${decision}`;
+      case "pl":
+        return `Zmień: ${decision}`;
+      case "pt-BR":
+        return `Mudar: ${decision}`;
+      case "ru":
+        return `Изменить: ${decision}`;
+      case "vi":
+        return `Đổi: ${decision}`;
+      case "zh-Hans":
+        return `修改：${decision}`;
+      case "zh-Hant":
+        return `修改：${decision}`;
+      case "en-XA":
+        return `[Çĥáñĝé: ${decision} ~~~]`;
+      case "ar-XB":
+        return `‮Change: ‬${decision}`;
+    }
+    return `Change: ${decision}`;
+  }
+  function gameDecisionFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ هذا القرار. حاول مرة أخرى.`;
+      case "cs":
+        return `Toto rozhodnutí se nepodařilo uložit. Zkuste to znovu.`;
+      case "de":
+        return `Ich konnte diese Entscheidung nicht speichern. Bitte versuch es noch einmal.`;
+      case "es":
+        return `No he podido guardar esta decisión. Inténtalo de nuevo.`;
+      case "fr":
+        return `Je n’ai pas pu enregistrer cette décision. Veuillez réessayer.`;
+      case "ja":
+        return `この内容を保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `이 내용을 저장하지 못했어요. 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się zapisać tej decyzji. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não consegui salvar esta decisão. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить это решение. Попробуйте ещё раз.`;
+      case "vi":
+        return `Tôi không lưu được quyết định này. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `我无法保存这个决定。请重试。`;
+      case "zh-Hant":
+        return `我無法儲存這個決定。請再試一次。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ šáṽé ţĥîš ðéçîšîöñ. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not save this decision. Please try again.‬`;
+    }
+    return `I could not save this decision. Please try again.`;
+  }
+  function gameDecisionHelpers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا قرار أحد المساعدين.`;
+      case "cs":
+        return `Rozhodl pomocník.`;
+      case "de":
+        return `Das hat ein Helfer entschieden.`;
+      case "es":
+        return `Esto lo decidió un ayudante.`;
+      case "fr":
+        return `C’est un assistant qui l’a décidé.`;
+      case "ja":
+        return `ヘルパーが決めました。`;
+      case "ko":
+        return `도우미가 정했어요.`;
+      case "pl":
+        return `To decyzja pomocnika.`;
+      case "pt-BR":
+        return `Um ajudante decidiu isto.`;
+      case "ru":
+        return `Это решил помощник.`;
+      case "vi":
+        return `Một trợ thủ đã quyết định điều này.`;
+      case "zh-Hans":
+        return `这是助手决定的。`;
+      case "zh-Hant":
+        return `這是幫手決定的。`;
+      case "en-XA":
+        return `[Å ĥéļþéŕ ðéçîðéð ţĥîš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A helper decided this.‬`;
+    }
+    return `A helper decided this.`;
+  }
+  function gameDecisionMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر هذا أثناء فتحك له. إليك أحدث نسخة. ألقِ نظرة ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Změnilo se to, zatímco jste to měli otevřené. Tady je nejnovější verze. Podívejte se na ni a zkuste to znovu.`;
+      case "de":
+        return `Das hat sich geändert, während du es offen hattest. Hier ist die neueste Fassung. Sieh sie dir an und versuch es noch einmal.`;
+      case "es":
+        return `Esto cambió mientras lo tenías abierto. Aquí está la versión más nueva. Mírala e inténtalo de nuevo.`;
+      case "fr":
+        return `Ce texte a changé pendant que vous l’aviez ouvert. Voici la dernière version. Regardez-la, puis réessayez.`;
+      case "ja":
+        return `開いている間に内容が変わりました。これが最新版です。確認してから、もう一度お試しください。`;
+      case "ko":
+        return `열어 둔 사이에 내용이 바뀌었어요. 이것이 최신 내용이에요. 살펴본 뒤 다시 시도하세요.`;
+      case "pl":
+        return `To się zmieniło, gdy było u Ciebie otwarte. Oto najnowsza wersja. Przejrzyj ją i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Isto mudou enquanto estava aberto. Aqui está a versão mais nova. Dê uma olhada e tente de novo.`;
+      case "ru":
+        return `Пока это было открыто, текст изменился. Вот самая новая версия. Посмотрите и попробуйте ещё раз.`;
+      case "vi":
+        return `Nội dung này đã thay đổi trong khi bạn đang mở. Đây là bản mới nhất. Hãy xem lại rồi thử lần nữa.`;
+      case "zh-Hans":
+        return `你打开期间内容有了变化。这是最新版本。请看一看，然后重试。`;
+      case "zh-Hant":
+        return `你開啟期間內容有了變化。這是最新版本。請看一看，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝéð ŵĥîļé ýöû ĥáð îţ öþéñ. Ĥéŕé îš ţĥé ñéŵéšţ ṽéŕšîöñ. Ţáķé á ļööķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This changed while you had it open. Here is the newest version. Take a look, then try again.‬`;
+    }
+    return `This changed while you had it open. Here is the newest version. Take a look, then try again.`;
+  }
+  function gameDecisionNow(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النص الآن: ${words2}`;
+      case "cs":
+        return `Teď tu stojí: ${words2}`;
+      case "de":
+        return `Jetzt steht da: ${words2}`;
+      case "es":
+        return `Ahora dice: ${words2}`;
+      case "fr":
+        return `Le texte est maintenant : ${words2}`;
+      case "ja":
+        return `現在の内容: ${words2}`;
+      case "ko":
+        return `지금 내용: ${words2}`;
+      case "pl":
+        return `Teraz brzmi tak: ${words2}`;
+      case "pt-BR":
+        return `Agora diz: ${words2}`;
+      case "ru":
+        return `Теперь здесь написано: ${words2}`;
+      case "vi":
+        return `Bây giờ là: ${words2}`;
+      case "zh-Hans":
+        return `现在的内容：${words2}`;
+      case "zh-Hant":
+        return `現在的內容：${words2}`;
+      case "en-XA":
+        return `[Îţ ñöŵ šáýš: ${words2} ~~~~~]`;
+      case "ar-XB":
+        return `‮It now says: ‬${words2}`;
+    }
+    return `It now says: ${words2}`;
+  }
+  function gameDecisionReason() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب (يمكنك تركه فارغًا)`;
+      case "cs":
+        return `Proč (může zůstat prázdné)`;
+      case "de":
+        return `Warum (kann leer bleiben)`;
+      case "es":
+        return `Por qué (puedes dejarlo vacío)`;
+      case "fr":
+        return `Pourquoi (vous pouvez laisser vide)`;
+      case "ja":
+        return `理由（空のままでもかまいません）`;
+      case "ko":
+        return `이유(비워 두어도 돼요)`;
+      case "pl":
+        return `Dlaczego (możesz zostawić puste)`;
+      case "pt-BR":
+        return `Por quê (pode deixar vazio)`;
+      case "ru":
+        return `Почему (можно оставить пустым)`;
+      case "vi":
+        return `Lý do (có thể để trống)`;
+      case "zh-Hans":
+        return `原因（可以留空）`;
+      case "zh-Hant":
+        return `原因（可以留空）`;
+      case "en-XA":
+        return `[Ŵĥý (ýöû çáñ ļéáṽé ţĥîš éɱþţý) ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Why (you can leave this empty)‬`;
+    }
+    return `Why (you can leave this empty)`;
+  }
+  function gameDecisionRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "cs":
+        return `Odebrat`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Supprimer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function gameDecisionSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "cs":
+        return `Uložit`;
+      case "de":
+        return `Speichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pl":
+        return `Zapisz`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function gameDecisionSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرار`;
+      case "cs":
+        return `Rozhodnutí`;
+      case "de":
+        return `Die Entscheidung`;
+      case "es":
+        return `La decisión`;
+      case "fr":
+        return `La décision`;
+      case "ja":
+        return `決めたこと`;
+      case "ko":
+        return `정한 것`;
+      case "pl":
+        return `Decyzja`;
+      case "pt-BR":
+        return `A decisão`;
+      case "ru":
+        return `Решение`;
+      case "vi":
+        return `Quyết định`;
+      case "zh-Hans":
+        return `决定`;
+      case "zh-Hant":
+        return `決定`;
+      case "en-XA":
+        return `[Ţĥé ðéçîšîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮The decision‬`;
+    }
+    return `The decision`;
+  }
+  function gameDecisionYours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا قرارك.`;
+      case "cs":
+        return `Rozhodli jste vy.`;
+      case "de":
+        return `Das hast du entschieden.`;
+      case "es":
+        return `Esto lo decidiste tú.`;
+      case "fr":
+        return `C’est vous qui l’avez décidé.`;
+      case "ja":
+        return `あなたが決めました。`;
+      case "ko":
+        return `내가 정했어요.`;
+      case "pl":
+        return `To Twoja decyzja.`;
+      case "pt-BR":
+        return `Você decidiu isto.`;
+      case "ru":
+        return `Это решили вы.`;
+      case "vi":
+        return `Bạn đã quyết định điều này.`;
+      case "zh-Hans":
+        return `这是你决定的。`;
+      case "zh-Hant":
+        return `這是你決定的。`;
+      case "en-XA":
+        return `[Ýöû ðéçîðéð ţĥîš. ~~~~~~]`;
+      case "ar-XB":
+        return `‮You decided this.‬`;
+    }
+    return `You decided this.`;
+  }
+  function gameDecisionsEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء هنا بعد. عندما يبدأ البناء، يُحفظ كل قرار هنا.`;
+      case "cs":
+        return `Zatím tu nic není. Jakmile začne stavba, každé rozhodnutí se uloží sem.`;
+      case "de":
+        return `Noch nichts da. Sobald gebaut wird, steht hier jede Entscheidung.`;
+      case "es":
+        return `Aún no hay nada. Cuando empiece la construcción, cada decisión se guardará aquí.`;
+      case "fr":
+        return `Rien pour l’instant. Dès que la construction commence, chaque décision est gardée ici.`;
+      case "ja":
+        return `まだ何もありません。制作が始まると、決めたことがここに残ります。`;
+      case "ko":
+        return `아직 아무것도 없어요. 만들기가 시작되면 정한 것이 여기에 남아요.`;
+      case "pl":
+        return `Jeszcze nic tu nie ma. Gdy zacznie się budowanie, każda decyzja trafi tutaj.`;
+      case "pt-BR":
+        return `Nada aqui ainda. Quando a construção começar, cada decisão fica guardada aqui.`;
+      case "ru":
+        return `Пока ничего нет. Когда начнётся сборка, каждое решение будет храниться здесь.`;
+      case "vi":
+        return `Chưa có gì ở đây. Khi bắt đầu xây dựng, mỗi quyết định sẽ được giữ ở đây.`;
+      case "zh-Hans":
+        return `这里还没有内容。开始制作后，每个决定都会保存在这里。`;
+      case "zh-Hant":
+        return `這裡還沒有內容。開始製作後，每個決定都會保存在這裡。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé ýéţ. Öñçé ƀûîļðîñĝ šţáŕţš, éáçĥ ðéçîšîöñ îš ķéþţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here yet. Once building starts, each decision is kept here.‬`;
+    }
+    return `Nothing here yet. Once building starts, each decision is kept here.`;
+  }
+  function gameDecisionsHide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء القرارات`;
+      case "cs":
+        return `Skrýt rozhodnutí`;
+      case "de":
+        return `Entscheidungen ausblenden`;
+      case "es":
+        return `Ocultar las decisiones`;
+      case "fr":
+        return `Masquer les décisions`;
+      case "ja":
+        return `決めたことを隠す`;
+      case "ko":
+        return `정한 것 숨기기`;
+      case "pl":
+        return `Ukryj decyzje`;
+      case "pt-BR":
+        return `Esconder as decisões`;
+      case "ru":
+        return `Скрыть решения`;
+      case "vi":
+        return `Ẩn các quyết định`;
+      case "zh-Hans":
+        return `隐藏决定`;
+      case "zh-Hant":
+        return `隱藏決定`;
+      case "en-XA":
+        return `[Ĥîðé ţĥé ðéçîšîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Hide the decisions‬`;
+    }
+    return `Hide the decisions`;
+  }
+  function gameDecisionsShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القرارات`;
+      case "cs":
+        return `Zobrazit rozhodnutí`;
+      case "de":
+        return `Entscheidungen zeigen`;
+      case "es":
+        return `Mostrar las decisiones`;
+      case "fr":
+        return `Afficher les décisions`;
+      case "ja":
+        return `決めたことを表示`;
+      case "ko":
+        return `정한 것 보기`;
+      case "pl":
+        return `Pokaż decyzje`;
+      case "pt-BR":
+        return `Mostrar as decisões`;
+      case "ru":
+        return `Показать решения`;
+      case "vi":
+        return `Hiện các quyết định`;
+      case "zh-Hans":
+        return `显示决定`;
+      case "zh-Hant":
+        return `顯示決定`;
+      case "en-XA":
+        return `[Šĥöŵ ţĥé ðéçîšîöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show the decisions‬`;
+    }
+    return `Show the decisions`;
+  }
+  function gameDecisionsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرارات الخاصة بلعبتك`;
+      case "cs":
+        return `Rozhodnutí o vaší hře`;
+      case "de":
+        return `Entscheidungen zu deinem Spiel`;
+      case "es":
+        return `Decisiones sobre tu juego`;
+      case "fr":
+        return `Décisions sur votre jeu`;
+      case "ja":
+        return `ゲームについて決めたこと`;
+      case "ko":
+        return `게임에 대해 정한 것`;
+      case "pl":
+        return `Decyzje dotyczące Twojej gry`;
+      case "pt-BR":
+        return `Decisões sobre o seu jogo`;
+      case "ru":
+        return `Решения о вашей игре`;
+      case "vi":
+        return `Các quyết định về trò chơi của bạn`;
+      case "zh-Hans":
+        return `关于你的游戏的决定`;
+      case "zh-Hant":
+        return `關於你的遊戲的決定`;
+      case "en-XA":
+        return `[Ðéçîšîöñš áƀöûţ ýöûŕ ĝáɱé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Decisions about your game‬`;
+    }
+    return `Decisions about your game`;
+  }
+  function gameDecisionsUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة هذه القرارات، لذلك لم أغيّر شيئًا.`;
+      case "cs":
+        return `Tato rozhodnutí se nepodařilo přečíst, takže se nic nezměnilo.`;
+      case "de":
+        return `Ich konnte diese Entscheidungen nicht lesen und habe deshalb nichts geändert.`;
+      case "es":
+        return `No pude leer estas decisiones, así que no cambié nada.`;
+      case "fr":
+        return `Je n’ai pas pu lire ces décisions, je n’ai donc rien changé.`;
+      case "ja":
+        return `決めたことを読み取れなかったため、何も変更していません。`;
+      case "ko":
+        return `정한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.`;
+      case "pl":
+        return `Nie udało się odczytać tych decyzji, więc nic nie zostało zmienione.`;
+      case "pt-BR":
+        return `Não consegui ler estas decisões, então não mudei nada.`;
+      case "ru":
+        return `Не удалось прочитать эти решения, поэтому ничего не изменено.`;
+      case "vi":
+        return `Tôi không đọc được các quyết định này nên không thay đổi gì.`;
+      case "zh-Hans":
+        return `我无法读取这些决定，所以没有做任何更改。`;
+      case "zh-Hant":
+        return `我無法讀取這些決定，所以沒有做任何變更。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ŕéáð ţĥéšé ðéçîšîöñš, šö Î çĥáñĝéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not read these decisions, so I changed nothing.‬`;
+    }
+    return `I could not read these decisions, so I changed nothing.`;
+  }
+  function gameDecisionsWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما اتفقت عليه أنت والمساعدون، حتى لا ينساه أحد. غيّر قرارًا هنا، وسيُبلَّغ من يعمل على ذلك الجزء.`;
+      case "cs":
+        return `Na čem jste se shodli vy a pomocníci, aby na to nikdo nezapomněl. Když tu něco změníte, dozví se to každý, kdo na té části pracuje.`;
+      case "de":
+        return `Was du und die Helfer festgelegt habt, damit es niemand vergisst. Ändere hier etwas, und wer gerade an diesem Teil arbeitet, erfährt es.`;
+      case "es":
+        return `Lo que tú y los ayudantes habéis decidido, para que nadie lo olvide. Cambia algo aquí y quien esté trabajando en esa parte se enterará.`;
+      case "fr":
+        return `Ce que vous et les assistants avez décidé, pour que personne ne l’oublie. Modifiez une décision ici, et ceux qui travaillent sur cette partie sont prévenus.`;
+      case "ja":
+        return `あなたとヘルパーが決めたことです。忘れられないようにここに残します。ここで変えると、その部分で作業中のヘルパーに伝わります。`;
+      case "ko":
+        return `나와 도우미가 정한 내용이에요. 아무도 잊지 않도록 여기에 남겨요. 여기서 바꾸면 그 부분을 작업 중인 도우미에게 알려요.`;
+      case "pl":
+        return `To, co ustaliliście Ty i pomocnicy, żeby nikt o tym nie zapomniał. Zmień coś tutaj, a dowie się o tym każdy, kto pracuje nad tą częścią.`;
+      case "pt-BR":
+        return `O que você e os ajudantes combinaram, para ninguém esquecer. Mude algo aqui, e quem estiver trabalhando nessa parte fica sabendo.`;
+      case "ru":
+        return `Что решили вы и помощники, чтобы никто этого не забыл. Измените решение здесь, и те, кто работает над этой частью, узнают об этом.`;
+      case "vi":
+        return `Những gì bạn và các trợ thủ đã chốt, để không ai quên. Đổi một quyết định ở đây, và ai đang làm phần đó sẽ được báo.`;
+      case "zh-Hans":
+        return `你和助手定下的内容，记在这里就不会有人忘记。在这里修改后，正在做那一部分的助手会收到通知。`;
+      case "zh-Hant":
+        return `你和幫手定下的內容，記在這裡就不會有人忘記。在這裡修改後，正在做那一部分的幫手會收到通知。`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû áñð ţĥé ĥéļþéŕš šéţţļéð öñ, šö ñöƀöðý ƒöŕĝéţš îţ. Çĥáñĝé öñé ĥéŕé, áñð ŵĥöéṽéŕ îš ŵöŕķîñĝ öñ ţĥáţ þáŕţ îš ţöļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What you and the helpers settled on, so nobody forgets it. Change one here, and whoever is working on that part is told.‬`;
+    }
+    return `What you and the helpers settled on, so nobody forgets it. Change one here, and whoever is working on that part is told.`;
+  }
   function gameDemoTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -371776,6 +372444,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameConsoleNote,
     gameContinue,
     gameCreate,
+    gameDecisionBecause,
+    gameDecisionCancel,
+    gameDecisionChange,
+    gameDecisionChangeLabel,
+    gameDecisionFailed,
+    gameDecisionHelpers,
+    gameDecisionMoved,
+    gameDecisionNow,
+    gameDecisionReason,
+    gameDecisionRemove,
+    gameDecisionSave,
+    gameDecisionSays,
+    gameDecisionYours,
+    gameDecisionsEmpty,
+    gameDecisionsHide,
+    gameDecisionsShow,
+    gameDecisionsTitle,
+    gameDecisionsUnreadable,
+    gameDecisionsWhy,
     gameDemoTitle,
     gameDemoWhy,
     gameDoneMissing,
@@ -381239,6 +381926,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameConsoleNote": [],
     "gameContinue": [],
     "gameCreate": [],
+    "gameDecisionBecause": ["why"],
+    "gameDecisionCancel": [],
+    "gameDecisionChange": [],
+    "gameDecisionChangeLabel": ["decision"],
+    "gameDecisionFailed": [],
+    "gameDecisionHelpers": [],
+    "gameDecisionMoved": [],
+    "gameDecisionNow": ["words"],
+    "gameDecisionReason": [],
+    "gameDecisionRemove": [],
+    "gameDecisionSave": [],
+    "gameDecisionSays": [],
+    "gameDecisionYours": [],
+    "gameDecisionsEmpty": [],
+    "gameDecisionsHide": [],
+    "gameDecisionsShow": [],
+    "gameDecisionsTitle": [],
+    "gameDecisionsUnreadable": [],
+    "gameDecisionsWhy": [],
     "gameDemoTitle": [],
     "gameDemoWhy": [],
     "gameDoneMissing": [],

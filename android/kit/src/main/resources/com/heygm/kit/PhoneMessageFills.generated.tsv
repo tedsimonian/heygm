@@ -2697,6 +2697,25 @@ gameComfortWhy
 gameConsoleNote		
 gameContinue		
 gameCreate		
+gameDecisionBecause	why	
+gameDecisionCancel		
+gameDecisionChange		
+gameDecisionChangeLabel	decision	
+gameDecisionFailed		
+gameDecisionHelpers		
+gameDecisionMoved		
+gameDecisionNow	words	
+gameDecisionReason		
+gameDecisionRemove		
+gameDecisionSave		
+gameDecisionSays		
+gameDecisionYours		
+gameDecisionsEmpty		
+gameDecisionsHide		
+gameDecisionsShow		
+gameDecisionsTitle		
+gameDecisionsUnreadable		
+gameDecisionsWhy		
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		

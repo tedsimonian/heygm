@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
 import { gameListingSchema, gameStartSchema, gameViewSchema, pathChangeSchema } from "../game/path";
 import type { ChannelDeclaration } from "./common";
@@ -48,6 +49,20 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([gameMemoryChangeSchema]),
     response: gameMemorySchema,
+  },
+  "inf:game:notebook": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId]),
+    response: gameNotebookSchema,
+  },
+  "inf:game:decide": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, gameDecisionSchema]),
+    response: gameNotebookSchema,
   },
   // Starts work on the first mate's computer, so every window of the home may ask.
   "inf:game:first-version": {

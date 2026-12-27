@@ -1,4 +1,5 @@
 import type { EngineChoice, PathAnswers } from "@shared/game/answers";
+import type { GameDecision, GameNotebookView } from "@shared/game/notebook";
 import type { GameMemory, GameMemoryChange } from "@shared/game/pastChoices";
 import {
   type GameListing,
@@ -32,8 +33,10 @@ export type GamePathState = {
   /** The game that is open, null on the first screen. */
   game: GameView | null;
   place: PathPlace;
-  /** The map of all the steps is shown in place of the question. */
-  map: boolean;
+  /** What is shown in place of the question: the map of all the steps, or the game's decisions. */
+  over: "map" | "decisions" | null;
+  /** The open game's decisions, null until read. */
+  notebook: GameNotebookView | null;
   /** A change is on its way; the screen's buttons wait for it. */
   busy: boolean;
   error: string | null;
@@ -44,7 +47,8 @@ export const useGamePath = create<GamePathState>()(() => ({
   memory: null,
   game: null,
   place: { step: "idea", question: null },
-  map: false,
+  over: null,
+  notebook: null,
   busy: false,
   error: null,
 }));
@@ -85,8 +89,39 @@ export function openGameStep(step: PathStepId): void {
 export const canOpenStep = (step: PathStepId, journey: Pick<Journey, "steps">): boolean =>
   isOpenStep(step) || stateOf(journey, step) !== "not-started";
 
-export const openMap = (): void => set({ map: true, error: null });
-export const closeMap = (): void => set({ map: false });
+export const openMap = (): void => set({ over: "map", error: null });
+export const closeOver = (): void => set({ over: null, error: null });
+
+export function openDecisions(): void {
+  set({ over: "decisions", notebook: null, error: null });
+  void readDecisions();
+}
+
+async function readDecisions(): Promise<void> {
+  const { game } = read();
+  if (!game) return;
+  try {
+    const notebook = await window.heygm.game.notebook(game.repoId);
+    if (read().game?.repoId === game.repoId) set({ notebook });
+  } catch (caught) {
+    set({ error: refusal(caught, m.gameDecisionsUnreadable()) });
+  }
+}
+
+/** Changes or removes one decision; when it was not saved, the newest page is shown beside why. */
+export async function decide(decision: GameDecision): Promise<boolean> {
+  const { game } = read();
+  if (!game) return false;
+  const notebook = await run(m.gameDecisionFailed(), () =>
+    window.heygm.game.decide(game.repoId, decision),
+  );
+  if (!notebook) {
+    await readDecisions();
+    return false;
+  }
+  if (read().game?.repoId === game.repoId) set({ notebook });
+  return true;
+}
 
 export async function readGames(): Promise<void> {
   try {
@@ -102,12 +137,12 @@ export async function readGames(): Promise<void> {
 }
 
 export function goTo(step: PathStepId, question: QuestionId | null): void {
-  set({ place: { step, question }, map: false, error: null });
+  set({ place: { step, question }, over: null, error: null });
 }
 
 export function showGames(): void {
   leavePath();
-  set({ game: null, map: false, error: null });
+  set({ game: null, over: null, error: null });
   void readGames();
 }
 
@@ -133,7 +168,7 @@ function firstQuestion(step: PathStepId, { journey }: GameView): QuestionId | nu
 
 function show(game: GameView): void {
   const { step } = game.journey;
-  set({ game, map: false, place: { step, question: firstQuestion(step, game) } });
+  set({ game, over: null, place: { step, question: firstQuestion(step, game) } });
 }
 
 export async function openGame(repoId: string): Promise<void> {
