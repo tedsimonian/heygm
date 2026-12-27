@@ -37,13 +37,22 @@ import { ComputerPages } from "./ComputerPages";
 import { CrewCloser } from "./CrewCloser";
 import { CrewPlaces, NOTHING_SAID, placeSpots, type TableSaid } from "./CrewPlaces";
 import { CrewSummary } from "./CrewSummary";
+import { CrewView, type ViewState, WHOLE_VIEW } from "./CrewView";
 import { closerPlace, HOLE_AIR } from "./closerPlace";
-import { type CanvasBox, layerOf } from "./crewCanvas";
+import { type CanvasBox, CLOSEST, layerOf } from "./crewCanvas";
 import { followCrewPointer, GLYPH_TARGET_CLASS } from "./crewPointer";
 import { type FocusLightInput, type FocusLightState, lightFrame, restedLight } from "./focusLight";
 import { type Box, CREW_HOVER, inCrewZone, placeCrewSummary, type SummaryRoom } from "./hover";
 import type { CrewRoster } from "./roster";
-import { type Camera, type CameraFrame, keepCameraPoint, sameRoom } from "./sceneCamera";
+import { savedView, saveView } from "./savedView";
+import {
+  boundCamera,
+  type Camera,
+  type CameraFrame,
+  keepCameraPoint,
+  sameRoom,
+} from "./sceneCamera";
+import type { SceneCamera } from "./sceneCameraInput";
 import {
   CREW_FIT,
   FRAME_SCENE_OFFSET_CSS,
@@ -106,6 +115,8 @@ export type CrewStageProps = {
   onAskGm?: (place: string) => void;
   /** Where a computer that is away can be looked after. */
   onDevices?: () => void;
+  /** Where the view's own buttons are drawn: over the stage, not in the scene that moves. */
+  viewHost?: HTMLElement | null | undefined;
   /** Where a summary may sit, in window coordinates; anywhere in the window when absent. */
   summaryRoom?: () => SummaryRoom;
   /** Room changes need placement even when neither the summary nor window resizes. */
@@ -169,6 +180,7 @@ export function CrewStage({
   onOpen,
   onAskGm,
   onDevices,
+  viewHost,
   summaryRoom,
   observeSummaryRoom,
   interactive = true,
@@ -188,6 +200,12 @@ export function CrewStage({
   const camera = useRef<Camera | null>(null);
   const cameraIntent = useRef<{ camera: Camera; room: CameraFrame["room"] } | null>(null);
   const paintedCenter = useRef<{ x: number; y: number } | null>(null);
+  // The view's own buttons, and what they can still do.
+  const sceneRef = useRef<SceneCamera | null>(null);
+  const [view, setView] = useState<ViewState>(WHOLE_VIEW);
+  const kept = useRef(false);
+  // A still frame is drawn again for the view it is seen from.
+  const [stillFrom, setStillFrom] = useState("");
   const applyCamera = useCallback((next: Camera | null) => {
     camera.current = next;
     const wrap = wrapRef.current;
@@ -196,6 +214,13 @@ export function CrewStage({
     const center = next ?? frame.rest;
     paintedCenter.current = center;
     if (viewRef.current) viewRef.current.scale = center.scale;
+    const state = {
+      moved: next !== null,
+      canZoomIn: center.scale < frame.closest * 0.998,
+      canZoomOut: center.scale > frame.rest.scale * 1.002,
+    };
+    setView((was) => (JSON.stringify(was) === JSON.stringify(state) ? was : state));
+    if (prefersReducedMotion()) setStillFrom(next ? `${next.scale}:${next.x}:${next.y}` : "");
     const parent = wrap.parentElement;
     if (next) {
       writeStyle(wrap, "--crew-camera-scale", String(next.scale));
@@ -214,6 +239,7 @@ export function CrewStage({
   const chooseCamera = useCallback(
     (next: Camera | null, frame = cameraFrame.current) => {
       cameraIntent.current = next && frame ? { camera: next, room: frame.room } : null;
+      if (frame) saveView(next, frame.room);
       applyCamera(next);
     },
     [applyCamera],
@@ -664,6 +690,7 @@ export function CrewStage({
       viewRef,
       cameraFrame,
       camera,
+      sceneRef,
       paintedCenter,
       chooseCamera,
       pointerRef,
@@ -768,8 +795,9 @@ export function CrewStage({
         writeStyle(canvas, "left", `${extent / 2 - middle.x}px`);
         writeStyle(canvas, "top", `${extent / 2 - middle.y}px`);
       }
-      const near = layerOf(nearRef.current, box);
-      const far = layerOf(farRef.current, box);
+      const scaleNow = camera.current?.scale ?? 0;
+      const near = layerOf(nearRef.current, box, scaleNow);
+      const far = layerOf(farRef.current, box, scaleNow);
       if (!near || !far) return;
       pictureRef.current = true;
       // The scene fits the room the open panels leave and slides into it
@@ -822,12 +850,26 @@ export function CrewStage({
             top: -halfHeight,
             bottom: halfHeight,
           },
+          closest: CLOSEST,
         };
         const previous = cameraFrame.current;
         cameraFrame.current = next;
+        if (!kept.current) {
+          // The board opens as it was left.
+          kept.current = true;
+          const own = savedView(next.room);
+          if (own) {
+            cameraIntent.current = { camera: own, room: next.room };
+            applyCamera(boundCamera(next, own));
+          }
+        }
         const current = camera.current;
-        // Rebounding during a resize or panel glide must not discard the chosen scene point.
-        if (intent && previous && !sameRoom(previous.room, next.room)) {
+        // Rebounding during a resize, a panel's glide or the board's growth must not discard the chosen scene point.
+        if (
+          intent &&
+          previous &&
+          !(sameRoom(previous.room, next.room) && sameRoom(previous.scene, next.scene))
+        ) {
           applyCamera(keepCameraPoint(next, intent.camera, intent.room));
         } else if (current) applyCamera(current);
         const root = document.documentElement;
@@ -923,7 +965,7 @@ export function CrewStage({
       publishTable(near.canvas, table);
       paintTable(near, far, box, table, now, reducedMotion);
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}:${stillFrom}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -943,8 +985,8 @@ export function CrewStage({
         const view = viewRef.current;
         // Given-back layers hold no picture; their first frame seen draws the still.
         if (!view || figuresGiveBack(true)) return;
-        const near = layerOf(nearRef.current, view.box);
-        const far = layerOf(farRef.current, view.box);
+        const near = layerOf(nearRef.current, view.box, view.scale);
+        const far = layerOf(farRef.current, view.box, view.scale);
         if (!near || !far) return;
         paintTable(near, far, view.box, table, view.now, true);
       });
@@ -1189,6 +1231,20 @@ export function CrewStage({
       {/* A permanent last slot keeps the summary above later-mounted stage
           controls, outside the fitted formation so its type is never scaled. */}
       <div ref={summaryStageRef} style={{ display: "contents" }} />
+      {viewHost &&
+        interactive &&
+        createPortal(
+          <CrewView
+            {...view}
+            onZoom={(way) => sceneRef.current?.zoom(way)}
+            onReset={() => {
+              // The buttons go once the view is back, so the keyboard stays on the stage.
+              wrapRef.current?.focus({ preventScroll: true });
+              sceneRef.current?.reset();
+            }}
+          />,
+          viewHost,
+        )}
       {summaryLayer && summaryHost ? createPortal(summaryLayer, summaryHost) : null}
     </div>
   );

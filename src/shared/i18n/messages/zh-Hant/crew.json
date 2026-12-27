@@ -49,5 +49,7 @@
   "crewSummaryReviewing": "審查中",
   "crewSummaryRunning": "執行中",
   "crewUnavailableComputer": "無法使用的電腦",
+  "crewViewControls": "面板檢視",
+  "crewViewReset": "重設檢視",
   "crewWorkComputers": "工作電腦"
 }

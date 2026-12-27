@@ -1980,6 +1980,8 @@
     <string name="crewSummaryReviewing">Đang rà soát</string>
     <string name="crewSummaryRunning">Đang chạy</string>
     <string name="crewUnavailableComputer">Máy tính không khả dụng</string>
+    <string name="crewViewControls">Góc nhìn bảng</string>
+    <string name="crewViewReset">Đặt lại góc nhìn</string>
     <string name="crewWorkComputers">Máy tính làm việc</string>
     <string name="crewmateAccountSwitchFailed">%2$s không thể chuyển tài khoản: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Bạn đã chuyển tác vụ này sang %1$s; nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>

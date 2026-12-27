@@ -49,5 +49,7 @@
   "crewSummaryReviewing": "レビュー中",
   "crewSummaryRunning": "実行中",
   "crewUnavailableComputer": "利用できないコンピューター",
+  "crewViewControls": "ボードの表示",
+  "crewViewReset": "表示をリセット",
   "crewWorkComputers": "作業コンピューター"
 }

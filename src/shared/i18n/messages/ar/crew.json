@@ -59,5 +59,7 @@
   "crewSummaryReviewing": "يراجع",
   "crewSummaryRunning": "قيد التشغيل",
   "crewUnavailableComputer": "حاسوب غير متاح",
+  "crewViewControls": "عرض اللوحة",
+  "crewViewReset": "إعادة ضبط العرض",
   "crewWorkComputers": "حواسيب العمل"
 }

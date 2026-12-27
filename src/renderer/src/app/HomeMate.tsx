@@ -253,6 +253,7 @@ export const HomeMate = memo(function HomeMate() {
     const timer = window.setTimeout(() => setCharacterBehindCards(true), duration);
     return () => window.clearTimeout(timer);
   }, [showCards]);
+  const [viewHost, setViewHost] = useState<HTMLDivElement | null>(null);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <div
@@ -277,6 +278,7 @@ export const HomeMate = memo(function HomeMate() {
           onOpen={openRecord}
           onAskGm={askGmFor}
           onDevices={openDevices}
+          viewHost={viewHost}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
           interactive={!showCards}
@@ -297,6 +299,7 @@ export const HomeMate = memo(function HomeMate() {
           />
         </CrewStage>
       </div>
+      <div ref={setViewHost} style={{ display: "contents" }} />
     </div>
   );
 });

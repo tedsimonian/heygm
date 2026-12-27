@@ -291,6 +291,11 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
     .sort()
     .join(" ");
   if (canvas.dataset.cartridgesAt !== at) canvas.dataset.cartridgesAt = at;
+  // How many each place holds past those it shows.
+  const piled = table.alone
+    ? ""
+    : [...table.shown().piles].map(([place, more]) => `${place}:${more}`).join(" ");
+  if (canvas.dataset.piled !== piled) canvas.dataset.piled = piled;
   // Each other computer: its side of the table, and whether it is arriving, dark, a console or a board.
   const computers = table
     .shown()

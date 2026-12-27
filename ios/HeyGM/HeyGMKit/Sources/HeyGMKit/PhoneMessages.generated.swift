@@ -1810,6 +1810,8 @@ public enum PhoneMessages {
     public static func `crewSummaryReviewing`() -> String { PhoneWords.format("crewSummaryReviewing", []) }
     public static func `crewSummaryRunning`() -> String { PhoneWords.format("crewSummaryRunning", []) }
     public static func `crewUnavailableComputer`() -> String { PhoneWords.format("crewUnavailableComputer", []) }
+    public static func `crewViewControls`() -> String { PhoneWords.format("crewViewControls", []) }
+    public static func `crewViewReset`() -> String { PhoneWords.format("crewViewReset", []) }
     public static func `crewWorkComputers`() -> String { PhoneWords.format("crewWorkComputers", []) }
     public static func `crewmateAccountSwitchFailed`(`detail`: String, `task`: String) -> String { PhoneWords.format("crewmateAccountSwitchFailed", [`detail`, `task`]) }
     public static func `crewmateAccountSwitchedNewConversation`(`account`: String) -> String { PhoneWords.format("crewmateAccountSwitchedNewConversation", [`account`]) }
@@ -12776,6 +12778,8 @@ extension PhoneWords {
         "crewSummaryReviewing": [],
         "crewSummaryRunning": [],
         "crewUnavailableComputer": [],
+        "crewViewControls": [],
+        "crewViewReset": [],
         "crewWorkComputers": [],
         "crewmateAccountSwitchFailed": ["detail", "task"],
         "crewmateAccountSwitchedNewConversation": ["account"],

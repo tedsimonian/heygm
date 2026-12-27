@@ -49,5 +49,7 @@
   "crewSummaryReviewing": "正在审查",
   "crewSummaryRunning": "运行中",
   "crewUnavailableComputer": "不可用的电脑",
+  "crewViewControls": "面板视图",
+  "crewViewReset": "重置视图",
   "crewWorkComputers": "工作电脑"
 }

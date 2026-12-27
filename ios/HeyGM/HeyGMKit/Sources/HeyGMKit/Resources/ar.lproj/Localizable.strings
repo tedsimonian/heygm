@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "يراجع";
 "crewSummaryRunning" = "قيد التشغيل";
 "crewUnavailableComputer" = "حاسوب غير متاح";
+"crewViewControls" = "عرض اللوحة";
+"crewViewReset" = "إعادة ضبط العرض";
 "crewWorkComputers" = "حواسيب العمل";
 "crewmateAccountSwitchFailed" = "تعذّر تبديل الحساب للمهمة %2$@: %1$@";
 "crewmateAccountSwitchedNewConversation" = "نقلت هذه المهمة إلى %1$@؛ وتبدأ محادثة جديدة هناك.";

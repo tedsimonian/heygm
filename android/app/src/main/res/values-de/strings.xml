@@ -2066,6 +2066,8 @@
     <string name="crewSummaryReviewing">Prüft</string>
     <string name="crewSummaryRunning">Läuft</string>
     <string name="crewUnavailableComputer">Nicht verfügbarer Computer</string>
+    <string name="crewViewControls">Ansicht des Boards</string>
+    <string name="crewViewReset">Ansicht zurücksetzen</string>
     <string name="crewWorkComputers">Arbeitscomputer</string>
     <string name="crewmateAccountSwitchFailed">Das Konto für %2$s konnte nicht gewechselt werden: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Du hast diese Aufgabe zu %1$s verschoben; sie beginnt dort eine neue Unterhaltung.</string>

@@ -2238,6 +2238,8 @@
     <string name="crewSummaryReviewing">Делает ревью</string>
     <string name="crewSummaryRunning">Выполняются</string>
     <string name="crewUnavailableComputer">Недоступный компьютер</string>
+    <string name="crewViewControls">Вид доски</string>
+    <string name="crewViewReset">Сбросить вид</string>
     <string name="crewWorkComputers">Рабочие компьютеры</string>
     <string name="crewmateAccountSwitchFailed">Задаче %2$s не удалось сменить аккаунт: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Вы перенесли эту задачу в аккаунт %1$s; там она начнёт новый разговор.</string>

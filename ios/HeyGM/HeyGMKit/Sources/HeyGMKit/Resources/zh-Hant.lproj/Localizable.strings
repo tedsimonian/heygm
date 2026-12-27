@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "審查中";
 "crewSummaryRunning" = "執行中";
 "crewUnavailableComputer" = "無法使用的電腦";
+"crewViewControls" = "面板檢視";
+"crewViewReset" = "重設檢視";
 "crewWorkComputers" = "工作電腦";
 "crewmateAccountSwitchFailed" = "無法切換 %2$@ 的帳戶：%1$@";
 "crewmateAccountSwitchedNewConversation" = "你已將此任務移到 %1$@；它會在那裡開始新對話。";

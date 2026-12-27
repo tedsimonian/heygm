@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "Đang rà soát";
 "crewSummaryRunning" = "Đang chạy";
 "crewUnavailableComputer" = "Máy tính không khả dụng";
+"crewViewControls" = "Góc nhìn bảng";
+"crewViewReset" = "Đặt lại góc nhìn";
 "crewWorkComputers" = "Máy tính làm việc";
 "crewmateAccountSwitchFailed" = "%2$@ không thể chuyển tài khoản: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Bạn đã chuyển tác vụ này sang %1$@; nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.";

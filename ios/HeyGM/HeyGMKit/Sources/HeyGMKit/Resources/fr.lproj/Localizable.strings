@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "En revue";
 "crewSummaryRunning" = "En cours";
 "crewUnavailableComputer" = "Ordinateur indisponible";
+"crewViewControls" = "Vue du plateau";
+"crewViewReset" = "Réinitialiser la vue";
 "crewWorkComputers" = "Ordinateurs de travail";
 "crewmateAccountSwitchFailed" = "Impossible de changer le compte de %2$@ : %1$@";
 "crewmateAccountSwitchedNewConversation" = "Vous avez déplacé cette tâche vers %1$@ ; elle y commence une nouvelle conversation.";

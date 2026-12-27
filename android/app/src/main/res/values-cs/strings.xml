@@ -2187,7 +2187,7 @@
     <string name="crewAPart">Část</string>
     <string name="crewAreaAsk">Požádat GM: %1$s</string>
     <string name="crewAreaAskDraft">Začni s: %1$s:</string>
-    <string name="crewAreaEmpty">Zatím tu nikdo nepracuje. Pošlu pomocníka, až to tvá hra bude potřebovat.</string>
+    <string name="crewAreaEmpty">Zatím tu nikdo nepracuje. Pošlu pomocníka, až to vaše hra bude potřebovat.</string>
     <plurals name="crewAreaHelpers">
         <item quantity="one">%2$s, %1$s pomocník</item>
         <item quantity="few">%2$s, %1$s pomocníci</item>
@@ -2238,6 +2238,8 @@
     <string name="crewSummaryReviewing">Posuzuje</string>
     <string name="crewSummaryRunning">Běží</string>
     <string name="crewUnavailableComputer">Nedostupný počítač</string>
+    <string name="crewViewControls">Zobrazení desky</string>
+    <string name="crewViewReset">Obnovit zobrazení</string>
     <string name="crewWorkComputers">Pracovní počítače</string>
     <string name="crewmateAccountSwitchFailed">Úkol %2$s nemohl přepnout účet: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Tento úkol je na váš pokyn přesunut na účet %1$s; začne tam novou konverzaci.</string>

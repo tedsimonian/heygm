@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "Делает ревью";
 "crewSummaryRunning" = "Выполняются";
 "crewUnavailableComputer" = "Недоступный компьютер";
+"crewViewControls" = "Вид доски";
+"crewViewReset" = "Сбросить вид";
 "crewWorkComputers" = "Рабочие компьютеры";
 "crewmateAccountSwitchFailed" = "Задаче %2$@ не удалось сменить аккаунт: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Вы перенесли эту задачу в аккаунт %1$@; там она начнёт новый разговор.";

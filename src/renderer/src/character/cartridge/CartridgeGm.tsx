@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
+import { CLOSEST } from "../crew/crewCanvas";
 import {
   takeCharacterEmote,
   takeCharacterMove,
@@ -193,7 +194,8 @@ function draw(
   face: GmFace,
   on: { t: number; look: number; press: number; stars: number; still: boolean },
 ): void {
-  const ratio = window.devicePixelRatio || 1;
+  // The view can come closer than full size (../crew/crewCanvas.ts).
+  const ratio = Math.max(CLOSEST, window.devicePixelRatio || 1);
   const width = Math.round(WIDTH * ratio);
   const height = Math.round(HEIGHT * ratio);
   if (canvas.width !== width || canvas.height !== height) {

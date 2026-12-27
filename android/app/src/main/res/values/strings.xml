@@ -2066,6 +2066,8 @@
     <string name="crewSummaryReviewing">Reviewing</string>
     <string name="crewSummaryRunning">Running</string>
     <string name="crewUnavailableComputer">Unavailable computer</string>
+    <string name="crewViewControls">Board view</string>
+    <string name="crewViewReset">Reset view</string>
     <string name="crewWorkComputers">Work computers</string>
     <string name="crewmateAccountSwitchFailed">%2$s could not switch accounts: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">You moved this task to %1$s; it starts a new conversation there.</string>

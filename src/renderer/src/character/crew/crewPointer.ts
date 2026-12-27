@@ -1,7 +1,7 @@
 import type { RefObject } from "react";
 import { crewHit } from "./hover";
 import { boundCamera, type Camera, type CameraFrame } from "./sceneCamera";
-import { followSceneBrowsing, followSceneCamera } from "./sceneCameraInput";
+import { followSceneBrowsing, followSceneCamera, type SceneCamera } from "./sceneCameraInput";
 import type { StageFrame } from "./stageFrame";
 
 // The pointer over the crew (./CrewStage.tsx): which crewmate
@@ -27,6 +27,8 @@ export type CrewPointer = {
   viewRef: RefObject<{ frame: StageFrame; scale: number } | null>;
   cameraFrame: RefObject<CameraFrame | null>;
   camera: RefObject<Camera | null>;
+  /** Set here, for the view's own buttons (./CrewView.tsx). */
+  sceneRef: RefObject<SceneCamera | null>;
   paintedCenter: RefObject<{ x: number; y: number } | null>;
   chooseCamera: (next: Camera | null, frame?: CameraFrame | null) => void;
   /** The pointer, in px from the formation's centre, while it is on the stage. */
@@ -48,6 +50,7 @@ export function followCrewPointer({
   viewRef,
   cameraFrame,
   camera,
+  sceneRef,
   paintedCenter,
   chooseCamera,
   pointerRef,
@@ -75,8 +78,11 @@ export function followCrewPointer({
     onStage(target) &&
     !layerRef.current?.contains(target) &&
     !target.closest(".fm-row-summary-layer, .fm-crew-summary-layer");
-  const stopCamera = followSceneCamera({
+  const view = followSceneCamera({
     stage: onBareStage,
+    keyed: (target) =>
+      document.documentElement.hasAttribute("data-crew-browsing") ||
+      (target instanceof Element && target.closest("[data-crew-view]") !== null),
     frame: () => cameraFrame.current,
     current: (frame) => camera.current ?? frame.rest,
     change: (next) => {
@@ -86,6 +92,7 @@ export function followCrewPointer({
     },
     invalidate,
   });
+  sceneRef.current = view;
   const focusTarget = (target: HTMLElement) => {
     const frame = cameraFrame.current;
     if (!frame) return;
@@ -216,26 +223,27 @@ export function followCrewPointer({
   window.addEventListener("blur", leave);
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("resize", invalidate);
-  const scene = wrapRef.current;
+  const wrapNow = wrapRef.current;
   const glideStarts = (e: TransitionEvent) => {
-    if (e.target !== scene) return;
+    if (e.target !== wrapNow) return;
     gliding = true;
     rect = null;
   };
   const glideEnds = (e: TransitionEvent) => {
-    if (e.target !== scene) return;
+    if (e.target !== wrapNow) return;
     gliding = false;
     rect = null;
   };
-  scene?.addEventListener("transitionrun", glideStarts);
-  scene?.addEventListener("transitionend", glideEnds);
-  scene?.addEventListener("transitioncancel", glideEnds);
+  wrapNow?.addEventListener("transitionrun", glideStarts);
+  wrapNow?.addEventListener("transitionend", glideEnds);
+  wrapNow?.addEventListener("transitioncancel", glideEnds);
   return () => {
-    stopCamera();
+    view.stop();
+    sceneRef.current = null;
     stopBrowsing();
-    scene?.removeEventListener("transitionrun", glideStarts);
-    scene?.removeEventListener("transitionend", glideEnds);
-    scene?.removeEventListener("transitioncancel", glideEnds);
+    wrapNow?.removeEventListener("transitionrun", glideStarts);
+    wrapNow?.removeEventListener("transitionend", glideEnds);
+    wrapNow?.removeEventListener("transitioncancel", glideEnds);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerover", onOver);
     window.removeEventListener("pointerdown", onDown, true);

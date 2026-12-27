@@ -1,4 +1,3 @@
-import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { taskStatusLabel, taskStatusOf } from "@shared/taskPresentation";
 import { type WorkArea, workAreaOf } from "@shared/workAreas";
@@ -210,5 +209,9 @@ function SmallCartridge({
       { shell, look, place, t: FILM_STILL },
     );
   }, [place, look, shell, pictures]);
-  return <canvas ref={ref} aria-hidden="true" />;
+  return (
+    <span aria-hidden="true">
+      <canvas ref={ref} />
+    </span>
+  );
 }

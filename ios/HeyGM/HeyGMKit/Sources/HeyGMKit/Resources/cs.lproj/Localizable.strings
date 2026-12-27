@@ -1680,7 +1680,7 @@
 "crewAPart" = "Část";
 "crewAreaAsk" = "Požádat GM: %1$@";
 "crewAreaAskDraft" = "Začni s: %1$@:";
-"crewAreaEmpty" = "Zatím tu nikdo nepracuje. Pošlu pomocníka, až to tvá hra bude potřebovat.";
+"crewAreaEmpty" = "Zatím tu nikdo nepracuje. Pošlu pomocníka, až to vaše hra bude potřebovat.";
 "crewComputerAway" = "Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.";
 "crewComputerAwayEmpty" = "Teď se k němu nedostanu. Nic na něm neběželo.";
 "crewComputerReady" = "Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.";
@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "Posuzuje";
 "crewSummaryRunning" = "Běží";
 "crewUnavailableComputer" = "Nedostupný počítač";
+"crewViewControls" = "Zobrazení desky";
+"crewViewReset" = "Obnovit zobrazení";
 "crewWorkComputers" = "Pracovní počítače";
 "crewmateAccountSwitchFailed" = "Úkol %2$@ nemohl přepnout účet: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Tento úkol je na váš pokyn přesunut na účet %1$@; začne tam novou konverzaci.";

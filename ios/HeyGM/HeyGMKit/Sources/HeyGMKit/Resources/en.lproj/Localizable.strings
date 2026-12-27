@@ -1719,6 +1719,8 @@
 "crewSummaryReviewing" = "Reviewing";
 "crewSummaryRunning" = "Running";
 "crewUnavailableComputer" = "Unavailable computer";
+"crewViewControls" = "Board view";
+"crewViewReset" = "Reset view";
 "crewWorkComputers" = "Work computers";
 "crewmateAccountSwitchFailed" = "%2$@ could not switch accounts: %1$@";
 "crewmateAccountSwitchedNewConversation" = "You moved this task to %1$@; it starts a new conversation there.";
