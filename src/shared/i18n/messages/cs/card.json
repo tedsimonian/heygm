@@ -465,7 +465,7 @@
   "cardLastPartWaiting": "Čeká",
   "cardLastPartWays": "„Spustit hned“ ho spustí. „Nechat čekat“ ho nechá, jak je, a tato karta se vrátí, jen pokud později skončí jiná část. Chcete-li ho změnit nebo vzdát, odpovězte zde.",
   "cardLeaveAside": "Dát stranou",
-  "cardLeaveAsideDecisionRest": "Dát stranou · dál čeká na vás; „Odmítnout“ ji ukončí",
+  "cardLeaveAsideDecisionRest": "Dát stranou · dál čeká na vás",
   "cardLeaveAsideRest": "Dát stranou · počká v části Úkoly a vrátí se, až se něco změní",
   "cardLeaveHide": "Skrýt",
   "cardLeaveHidePanelRest": "Skrýt · zobrazení zůstane dostupné",

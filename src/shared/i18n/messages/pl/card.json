@@ -465,7 +465,7 @@
   "cardLastPartWaiting": "Czeka",
   "cardLastPartWays": "„Uruchom teraz” uruchamia ją. „Niech czeka” zostawia ją bez zmian, a ta karta wróci tylko wtedy, gdy później zakończy się inna część. Aby ją zmienić lub porzucić, odpowiedz tutaj.",
   "cardLeaveAside": "Odłóż na bok",
-  "cardLeaveAsideDecisionRest": "Odłóż na bok · nadal czeka na ciebie; „Odmów” ją kończy",
+  "cardLeaveAsideDecisionRest": "Odłóż na bok · nadal czeka na ciebie",
   "cardLeaveAsideRest": "Odłóż na bok · czeka w Zadaniach, wróci, gdy coś się zmieni",
   "cardLeaveHide": "Ukryj",
   "cardLeaveHidePanelRest": "Ukryj · widok pozostaje dostępny",

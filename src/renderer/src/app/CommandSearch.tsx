@@ -31,12 +31,19 @@ import {
   searchableCard,
 } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
-import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import {
+  type CommandRow,
+  closestFirst,
+  commandRows,
+  selectedSearchIndex,
+  stepSelection,
+} from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import {
   type StorySearchRow,
   storySearchRows,
+  TYPED,
   useStoryBooks,
   type WorkSearchRow,
   workSearchRows,
@@ -152,28 +159,31 @@ function SearchPanel({
     typed ? found : found.filter((row) => row.refusal === null);
   const commands = only
     ? []
-    : offered(
-        commandRows(
-          query,
-          (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-          bindings,
-          {
-            devices: shell.devicesShown,
-            secrets: shell.secretsShown,
-            secretsTab: shell.secretsShown || shell.secretsSitesOnly,
-            calls: shell.callsShown,
-            browserDisabled: shell.browserDisabled,
-          },
-          panels,
-          thisDesktop().keys,
-          // The crew's pages are project groups while the crew animation is grouped by project.
-          crewRoster().byProject
-            ? {
-                "computers.previous": m.crewPreviousProjects(),
-                "computers.next": m.crewNextProjects(),
-              }
-            : {},
+    : closestFirst(
+        offered(
+          commandRows(
+            query,
+            (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+            bindings,
+            {
+              devices: shell.devicesShown,
+              secrets: shell.secretsShown,
+              secretsTab: shell.secretsShown || shell.secretsSitesOnly,
+              calls: shell.callsShown,
+              browserDisabled: shell.browserDisabled,
+            },
+            panels,
+            thisDesktop().keys,
+            // The crew's pages are project groups while the crew animation is grouped by project.
+            crewRoster().byProject
+              ? {
+                  "computers.previous": m.crewPreviousProjects(),
+                  "computers.next": m.crewNextProjects(),
+                }
+              : {},
+          ),
         ),
+        query,
       );
   const cards = includeCards
     ? cardSearchRows(
@@ -227,7 +237,7 @@ function SearchPanel({
         { heading: m.commandFirstMatesGroup(), rows: firstMates },
         { heading: m.shellFindGame(), rows: story },
         { heading: m.shellFindWork(), rows: work },
-        { heading: m.shellCardSearchGroup(), rows: cards },
+        { heading: m.shellCardSearchGroup(), rows: only ? cards : cards.slice(0, TYPED) },
         { heading: m.shellSettingSearchGroup(), rows: settings },
       ]
     : [

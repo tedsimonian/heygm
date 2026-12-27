@@ -11,12 +11,27 @@ import {
 import { DEFAULT_SAVED_KEYMAP, resolveBindings } from "@shared/keymap";
 import { describe, expect, it } from "vitest";
 import {
+  closestFirst,
   commandMatches,
   commandRows,
   SEARCHED_COMMANDS,
   selectedSearchIndex,
   stepSelection,
 } from "./commandRows";
+
+describe("closestFirst", () => {
+  it("puts what can't run now after what can, however close its name", () => {
+    const rows = [
+      { label: "Story mode", refusal: "Not now." },
+      { label: "Open the story", refusal: null },
+    ];
+    expect(closestFirst(rows, "story").map(({ label }) => label)).toEqual([
+      "Open the story",
+      "Story mode",
+    ]);
+    expect(closestFirst(rows, " ")).toEqual(rows);
+  });
+});
 
 describe("command search's list", () => {
   it("lists every window command but search itself, in the catalog's order", () => {

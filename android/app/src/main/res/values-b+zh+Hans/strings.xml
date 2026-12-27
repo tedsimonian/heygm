@@ -1127,7 +1127,7 @@
     <string name="cardLastPartWaiting">等待中</string>
     <string name="cardLastPartWays">立即开始会开始它。让它继续等会保持原样，只有之后另一部分完成时这张卡片才会回来。要修改或放弃它，请在这里回复。</string>
     <string name="cardLeaveAside">放到一边</string>
-    <string name="cardLeaveAsideDecisionRest">放到一边 · 仍在等你回复；拒绝即可结束</string>
+    <string name="cardLeaveAsideDecisionRest">放到一边 · 仍在等你回复</string>
     <string name="cardLeaveAsideRest">放到一边 · 在任务中等候，有变化时再回来</string>
     <string name="cardLeaveHide">隐藏</string>
     <string name="cardLeaveHidePanelRest">隐藏 · 视图仍可使用</string>
@@ -10977,6 +10977,7 @@
     <string name="storyAliases">其他名字</string>
     <string name="storyAliasesHint">用逗号分隔名字。</string>
     <string name="storyAllApproved">这里的内容都已批准。</string>
+    <string name="storyAppearsIn">出现在</string>
     <string name="storyApprove">批准</string>
     <string name="storyApprovePage">批准这一页</string>
     <string name="storyApproveScene">批准这个场景</string>
@@ -11000,6 +11001,7 @@
     <string name="storyCardNowhere">章节中还没有场景提到它。</string>
     <string name="storyChanged">你修改了这一页。助手仍然遵循你上次批准的版本。</string>
     <string name="storyChapterEmpty">这一章还没有场景。</string>
+    <string name="storyChapterNumber">第 %1$s 章</string>
     <string name="storyChapterTitle">章节名称</string>
     <string name="storyChapters">章节</string>
     <string name="storyChaptersHint">这里的顺序就是故事的顺序。场景从上到下进行，除非某个选项跳到别处。</string>

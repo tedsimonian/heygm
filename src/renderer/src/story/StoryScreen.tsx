@@ -13,6 +13,7 @@ import {
   storyWaiting,
 } from "@shared/story/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { typingTarget } from "../app/notTypingKeys";
 import { Button, GroupedPills } from "../design";
 import { focusWithRing } from "../design/focus";
 import { openGamePath } from "../game/gamePathStore";
@@ -61,6 +62,21 @@ export function StoryScreen() {
   /** The page left last, whose card gets focus back. */
   const left = useRef<string | null>(null);
   const [landing, setLanding] = useState<string | null>(null);
+  const adding = useRef(false);
+  const goBack = useRef<(() => void) | null>(null);
+
+  // Escape goes back one place, to the storyboard or the world, before it leaves the story.
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+      if (!goBack.current || event.composedPath().some(typingTarget)) return;
+      event.preventDefault();
+      goBack.current();
+    };
+    // Ahead of the window's own Escape, which leaves the screen.
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
+  }, []);
 
   const chosen =
     shelf?.books.find((held) => held.projectId === projectId)?.projectId ??
@@ -113,11 +129,13 @@ export function StoryScreen() {
     const last = left.current;
     left.current = at;
     if (at === last || document.activeElement !== document.body) return;
-    const to = main.current?.querySelector<HTMLElement>(
-      at === null ? `[data-story-item="${last}"]` : "[data-story-back]",
-    );
+    const find = (selector: string) => main.current?.querySelector<HTMLElement>(selector);
+    const to =
+      at === null
+        ? find(removed?.id === last ? "[data-story-undo]" : `[data-story-item="${last}"]`)
+        : find("[data-story-back]");
     if (to) focusWithRing(to);
-  }, [at, drawn]);
+  }, [at, drawn, removed]);
 
   if (!shelf) return <div data-story-screen="" />;
   if (!chosen) {
@@ -146,6 +164,16 @@ export function StoryScreen() {
     await read();
   };
   const add = async (kind: StoryPageKind) => {
+    // A double press makes one page.
+    if (adding.current) return;
+    adding.current = true;
+    try {
+      await addPage(kind);
+    } finally {
+      adding.current = false;
+    }
+  };
+  const addPage = async (kind: StoryPageKind) => {
     const title = m.storyUntitled({ kind: kindWord(kind) });
     const answer = await window.heygm.story.savePage({
       projectId: chosen,
@@ -172,6 +200,12 @@ export function StoryScreen() {
     setView(viewOf(draft.kind));
     open(null);
   };
+  goBack.current = place
+    ? () => {
+        setView(back);
+        void saveFirst().then(() => open(null));
+      }
+    : null;
   const saveFirst = async () => (await editor.current?.flush()) ?? null;
 
   return (
@@ -183,6 +217,7 @@ export function StoryScreen() {
               {m.storyRemoved({ name: removed.title })}
               <Button
                 variant="ghost"
+                data-story-undo=""
                 onClick={() => {
                   void window.heygm.story.remove({ pageId: removed.id, removed: false });
                   openPage(removed.id);
@@ -195,14 +230,7 @@ export function StoryScreen() {
           ) : null}
           {place && shown ? (
             <div>
-              <Button
-                variant="ghost"
-                data-story-back=""
-                onClick={() => {
-                  setView(back);
-                  void saveFirst().then(() => open(null));
-                }}
-              >
+              <Button variant="ghost" data-story-back="" onClick={() => goBack.current?.()}>
                 {back === "board" ? m.storyBack() : m.storyBackWorld()}
               </Button>
             </div>

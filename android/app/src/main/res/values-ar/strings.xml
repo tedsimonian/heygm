@@ -1407,7 +1407,7 @@
     <string name="cardLastPartWaiting">بالانتظار</string>
     <string name="cardLastPartWays">«ابدأ الآن» يبدؤه. «دعه ينتظر» يتركه كما هو، ولا تعود هذه البطاقة إلا إذا انتهى جزء آخر لاحقًا. لتغييره أو إسقاطه، رُدّ هنا.</string>
     <string name="cardLeaveAside">وضع جانبًا</string>
-    <string name="cardLeaveAsideDecisionRest">وضع جانبًا · لا تزال بانتظارك؛ الرفض ينهيها</string>
+    <string name="cardLeaveAsideDecisionRest">وضع جانبًا · لا تزال بانتظارك</string>
     <string name="cardLeaveAsideRest">وضع جانبًا · تنتظر في المهام وتعود عندما تتغيّر</string>
     <string name="cardLeaveHide">إخفاء</string>
     <string name="cardLeaveHidePanelRest">إخفاء · يبقى العرض متاحًا</string>
@@ -12622,6 +12622,7 @@
     <string name="storyAliases">أسماء أخرى</string>
     <string name="storyAliasesHint">افصل بين الأسماء بفاصلة.</string>
     <string name="storyAllApproved">تمت الموافقة على كل شيء هنا.</string>
+    <string name="storyAppearsIn">يظهر في</string>
     <string name="storyApprove">اعتماد</string>
     <string name="storyApprovePage">الموافقة على هذه الصفحة</string>
     <string name="storyApproveScene">الموافقة على هذا المشهد</string>
@@ -12645,6 +12646,7 @@
     <string name="storyCardNowhere">لم يذكره أي مشهد في فصولك بعد.</string>
     <string name="storyChanged">تغيرت هذه الصفحة. ما زال المساعدون يلتزمون بآخر نسخة معتمدة.</string>
     <string name="storyChapterEmpty">لا مشاهد في هذا الفصل بعد.</string>
+    <string name="storyChapterNumber">الفصل %1$s</string>
     <string name="storyChapterTitle">اسم الفصل</string>
     <string name="storyChapters">الفصول</string>
     <string name="storyChaptersHint">الترتيب هنا هو ترتيب قصتك. تجري المشاهد من الأعلى إلى الأسفل ما لم ينقل خيارٌ اللاعبَ إلى مكان آخر.</string>

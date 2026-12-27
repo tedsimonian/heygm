@@ -1127,7 +1127,7 @@
     <string name="cardLastPartWaiting">待機中</string>
     <string name="cardLastPartWays">今すぐ開始 で開始します。待たせておく ではそのままにし、後で別のパートが終わったときだけこのカードが戻ります。変更や取りやめは、ここに返信してください。</string>
     <string name="cardLeaveAside">脇に置く</string>
-    <string name="cardLeaveAsideDecisionRest">脇に置く · あなたの返答待ちのまま；お断りで終了</string>
+    <string name="cardLeaveAsideDecisionRest">脇に置く · あなたの返答待ちのまま</string>
     <string name="cardLeaveAsideRest">脇に置く · タスクで待機し、変化があると戻ります</string>
     <string name="cardLeaveHide">隠す</string>
     <string name="cardLeaveHidePanelRest">隠す · ビューは引き続き使えます</string>
@@ -10977,6 +10977,7 @@
     <string name="storyAliases">別の名前</string>
     <string name="storyAliasesHint">名前はカンマで区切ってください。</string>
     <string name="storyAllApproved">ここはすべて承認済みです。</string>
+    <string name="storyAppearsIn">登場する場面</string>
     <string name="storyApprove">承認</string>
     <string name="storyApprovePage">このページを承認</string>
     <string name="storyApproveScene">このシーンを承認</string>
@@ -11000,6 +11001,7 @@
     <string name="storyCardNowhere">章の中の場面には、まだ登場していません。</string>
     <string name="storyChanged">このページは変更されています。ヘルパーは前回承認された版に従います。</string>
     <string name="storyChapterEmpty">この章にはまだシーンがありません。</string>
+    <string name="storyChapterNumber">第%1$s章</string>
     <string name="storyChapterTitle">章の名前</string>
     <string name="storyChapters">章</string>
     <string name="storyChaptersHint">ここでの順番が物語の順番です。選択肢で別の場所へ飛ばないかぎり、シーンは上から下へ進みます。</string>

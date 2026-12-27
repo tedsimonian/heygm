@@ -13,9 +13,9 @@ export function chapterStrips(book: Pick<StoryBook, "pages" | "outline">): Scene
   const loose = new Map(
     book.pages.filter(({ draft }) => draft.kind === "scene").map((page) => [page.id, page]),
   );
-  const strips: SceneStrip[] = book.outline.chapters.map(({ id, title, scenes }) => ({
+  const strips: SceneStrip[] = book.outline.chapters.map(({ id, title, scenes }, at) => ({
     id,
-    title: title || m.storyChapterTitle(),
+    title: title || m.storyChapterNumber({ number: String(at + 1) }),
     scenes: scenes.flatMap((scene) => {
       const page = loose.get(scene);
       loose.delete(scene);

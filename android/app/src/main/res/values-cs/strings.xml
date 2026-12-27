@@ -1295,7 +1295,7 @@
     <string name="cardLastPartWaiting">Čeká</string>
     <string name="cardLastPartWays">„Spustit hned“ ho spustí. „Nechat čekat“ ho nechá, jak je, a tato karta se vrátí, jen pokud později skončí jiná část. Chcete-li ho změnit nebo vzdát, odpovězte zde.</string>
     <string name="cardLeaveAside">Dát stranou</string>
-    <string name="cardLeaveAsideDecisionRest">Dát stranou · dál čeká na vás; „Odmítnout“ ji ukončí</string>
+    <string name="cardLeaveAsideDecisionRest">Dát stranou · dál čeká na vás</string>
     <string name="cardLeaveAsideRest">Dát stranou · počká v části Úkoly a vrátí se, až se něco změní</string>
     <string name="cardLeaveHide">Skrýt</string>
     <string name="cardLeaveHidePanelRest">Skrýt · zobrazení zůstane dostupné</string>
@@ -11964,6 +11964,7 @@
     <string name="storyAliases">Další jména</string>
     <string name="storyAliasesHint">Jména oddělte čárkou.</string>
     <string name="storyAllApproved">Vše je tu schváleno.</string>
+    <string name="storyAppearsIn">Objevuje se v</string>
     <string name="storyApprove">Schválit</string>
     <string name="storyApprovePage">Schválit tuto stránku</string>
     <string name="storyApproveScene">Schválit tuto scénu</string>
@@ -11987,6 +11988,7 @@
     <string name="storyCardNowhere">Žádná scéna v kapitolách to zatím nezmiňuje.</string>
     <string name="storyChanged">Tato stránka je změněná. Pomocníci se stále řídí naposledy schválenou verzí.</string>
     <string name="storyChapterEmpty">V této kapitole zatím nejsou scény.</string>
+    <string name="storyChapterNumber">Kapitola %1$s</string>
     <string name="storyChapterTitle">Název kapitoly</string>
     <string name="storyChapters">Kapitoly</string>
     <string name="storyChaptersHint">Pořadí zde je pořadím vašeho příběhu. Scény jdou shora dolů, pokud volba neskočí jinam.</string>

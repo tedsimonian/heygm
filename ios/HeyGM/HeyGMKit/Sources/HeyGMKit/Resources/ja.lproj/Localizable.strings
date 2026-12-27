@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "待機中";
 "cardLastPartWays" = "今すぐ開始 で開始します。待たせておく ではそのままにし、後で別のパートが終わったときだけこのカードが戻ります。変更や取りやめは、ここに返信してください。";
 "cardLeaveAside" = "脇に置く";
-"cardLeaveAsideDecisionRest" = "脇に置く · あなたの返答待ちのまま；お断りで終了";
+"cardLeaveAsideDecisionRest" = "脇に置く · あなたの返答待ちのまま";
 "cardLeaveAsideRest" = "脇に置く · タスクで待機し、変化があると戻ります";
 "cardLeaveHide" = "隠す";
 "cardLeaveHidePanelRest" = "隠す · ビューは引き続き使えます";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "別の名前";
 "storyAliasesHint" = "名前はカンマで区切ってください。";
 "storyAllApproved" = "ここはすべて承認済みです。";
+"storyAppearsIn" = "登場する場面";
 "storyApprove" = "承認";
 "storyApprovePage" = "このページを承認";
 "storyApproveScene" = "このシーンを承認";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "章の中の場面には、まだ登場していません。";
 "storyChanged" = "このページは変更されています。ヘルパーは前回承認された版に従います。";
 "storyChapterEmpty" = "この章にはまだシーンがありません。";
+"storyChapterNumber" = "第%1$@章";
 "storyChapterTitle" = "章の名前";
 "storyChapters" = "章";
 "storyChaptersHint" = "ここでの順番が物語の順番です。選択肢で別の場所へ飛ばないかぎり、シーンは上から下へ進みます。";

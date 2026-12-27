@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "Đang chờ";
 "cardLastPartWays" = "Chọn Khởi chạy ngay để bắt đầu. Chọn Tiếp tục để chờ sẽ giữ nguyên như hiện tại, và thẻ này chỉ quay lại nếu có phần khác hoàn thành sau đó. Để thay đổi hoặc bỏ qua, hãy trả lời tại đây.";
 "cardLeaveAside" = "Đặt sang một bên";
-"cardLeaveAsideDecisionRest" = "Đặt sang một bên · vẫn đang chờ bạn; Từ chối sẽ kết thúc thẻ";
+"cardLeaveAsideDecisionRest" = "Đặt sang một bên · vẫn đang chờ bạn";
 "cardLeaveAsideRest" = "Đặt sang một bên · chờ trong Tác vụ, quay lại khi có thay đổi";
 "cardLeaveHide" = "Ẩn";
 "cardLeaveHidePanelRest" = "Ẩn · chế độ xem vẫn có thể mở lại";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "Tên khác";
 "storyAliasesHint" = "Đặt dấu phẩy giữa các tên.";
 "storyAllApproved" = "Mọi thứ ở đây đã được duyệt.";
+"storyAppearsIn" = "Xuất hiện trong";
 "storyApprove" = "Duyệt";
 "storyApprovePage" = "Duyệt trang này";
 "storyApproveScene" = "Duyệt cảnh này";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "Chưa có cảnh nào trong các chương nhắc đến.";
 "storyChanged" = "Bạn đã sửa trang này. Các trợ thủ vẫn làm theo bản bạn duyệt lần trước.";
 "storyChapterEmpty" = "Chương này chưa có cảnh nào.";
+"storyChapterNumber" = "Chương %1$@";
 "storyChapterTitle" = "Tên chương";
 "storyChapters" = "Các chương";
 "storyChaptersHint" = "Thứ tự ở đây là thứ tự câu chuyện của bạn. Các cảnh diễn ra từ trên xuống, trừ khi một lựa chọn nhảy sang chỗ khác.";

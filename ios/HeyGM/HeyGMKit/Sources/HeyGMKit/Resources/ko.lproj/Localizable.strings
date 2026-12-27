@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "대기 중";
 "cardLastPartWays" = "지금 시작을 누르면 시작해요. 계속 기다리게 두기를 누르면 그대로 두고, 나중에 다른 부분이 끝날 때만 이 카드가 다시 돌아와요. 바꾸거나 중단하려면 여기에 답장하세요.";
 "cardLeaveAside" = "치워 두기";
-"cardLeaveAsideDecisionRest" = "치워 두기 · 계속 답변을 기다려요; 거절하면 끝나요";
+"cardLeaveAsideDecisionRest" = "치워 두기 · 계속 답변을 기다려요";
 "cardLeaveAsideRest" = "치워 두기 · 작업에서 기다리다가 바뀌면 다시 나와요";
 "cardLeaveHide" = "숨기기";
 "cardLeaveHidePanelRest" = "숨기기 · 보기는 계속 쓸 수 있어요";
@@ -9989,6 +9989,7 @@
 "storyAliases" = "다른 이름";
 "storyAliasesHint" = "이름 사이에 쉼표를 넣어 주세요.";
 "storyAllApproved" = "여기는 모두 승인됐어요.";
+"storyAppearsIn" = "나오는 장면";
 "storyApprove" = "승인";
 "storyApprovePage" = "이 페이지 승인";
 "storyApproveScene" = "이 장면 승인";
@@ -10012,6 +10013,7 @@
 "storyCardNowhere" = "아직 챕터의 어떤 장면에도 나오지 않습니다.";
 "storyChanged" = "이 페이지가 바뀌었어요. 도우미들은 아직 지난번에 승인한 버전을 따라요.";
 "storyChapterEmpty" = "이 장에는 아직 장면이 없어요.";
+"storyChapterNumber" = "%1$@장";
 "storyChapterTitle" = "장 이름";
 "storyChapters" = "장";
 "storyChaptersHint" = "여기 순서가 이야기의 순서예요. 선택지가 다른 곳으로 건너뛰지 않으면 장면은 위에서 아래로 이어져요.";

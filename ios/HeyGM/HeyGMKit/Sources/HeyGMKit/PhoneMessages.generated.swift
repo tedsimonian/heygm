@@ -10321,6 +10321,7 @@ public enum PhoneMessages {
     public static func `storyAliases`() -> String { PhoneWords.format("storyAliases", []) }
     public static func `storyAliasesHint`() -> String { PhoneWords.format("storyAliasesHint", []) }
     public static func `storyAllApproved`() -> String { PhoneWords.format("storyAllApproved", []) }
+    public static func `storyAppearsIn`() -> String { PhoneWords.format("storyAppearsIn", []) }
     public static func `storyApprove`() -> String { PhoneWords.format("storyApprove", []) }
     public static func `storyApprovePage`() -> String { PhoneWords.format("storyApprovePage", []) }
     public static func `storyApproveScene`() -> String { PhoneWords.format("storyApproveScene", []) }
@@ -10344,6 +10345,7 @@ public enum PhoneMessages {
     public static func `storyCardNowhere`() -> String { PhoneWords.format("storyCardNowhere", []) }
     public static func `storyChanged`() -> String { PhoneWords.format("storyChanged", []) }
     public static func `storyChapterEmpty`() -> String { PhoneWords.format("storyChapterEmpty", []) }
+    public static func `storyChapterNumber`(`number`: String) -> String { PhoneWords.format("storyChapterNumber", [`number`]) }
     public static func `storyChapterTitle`() -> String { PhoneWords.format("storyChapterTitle", []) }
     public static func `storyChapters`() -> String { PhoneWords.format("storyChapters", []) }
     public static func `storyChaptersHint`() -> String { PhoneWords.format("storyChaptersHint", []) }
@@ -21482,6 +21484,7 @@ extension PhoneWords {
         "storyAliases": [],
         "storyAliasesHint": [],
         "storyAllApproved": [],
+        "storyAppearsIn": [],
         "storyApprove": [],
         "storyApprovePage": [],
         "storyApproveScene": [],
@@ -21505,6 +21508,7 @@ extension PhoneWords {
         "storyCardNowhere": [],
         "storyChanged": [],
         "storyChapterEmpty": [],
+        "storyChapterNumber": ["number"],
         "storyChapterTitle": [],
         "storyChapters": [],
         "storyChaptersHint": [],

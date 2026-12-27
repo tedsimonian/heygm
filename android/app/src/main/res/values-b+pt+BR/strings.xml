@@ -1239,7 +1239,7 @@
     <string name="cardLastPartWaiting">Esperando</string>
     <string name="cardLastPartWays">Começar agora a começa. Deixar esperando a deixa como está, e este cartão só volta se outra parte terminar depois. Para mudá-la ou abandoná-la, responda aqui.</string>
     <string name="cardLeaveAside">Deixar de lado</string>
-    <string name="cardLeaveAsideDecisionRest">Deixar de lado · ainda espera por você; Recusar encerra</string>
+    <string name="cardLeaveAsideDecisionRest">Deixar de lado · ainda espera por você</string>
     <string name="cardLeaveAsideRest">Deixar de lado · aguarda em Tarefas, volta quando mudar</string>
     <string name="cardLeaveHide">Ocultar</string>
     <string name="cardLeaveHidePanelRest">Ocultar · a visualização continua disponível</string>
@@ -11635,6 +11635,7 @@
     <string name="storyAliases">Outros nomes</string>
     <string name="storyAliasesHint">Separe os nomes com vírgulas.</string>
     <string name="storyAllApproved">Tudo aqui está aprovado.</string>
+    <string name="storyAppearsIn">Aparece em</string>
     <string name="storyApprove">Aprovar</string>
     <string name="storyApprovePage">Aprovar esta página</string>
     <string name="storyApproveScene">Aprovar esta cena</string>
@@ -11658,6 +11659,7 @@
     <string name="storyCardNowhere">Nenhuma cena dos seus capítulos cita isso ainda.</string>
     <string name="storyChanged">Você mudou esta página. Os ajudantes ainda seguem a última versão que você aprovou.</string>
     <string name="storyChapterEmpty">Este capítulo ainda não tem cenas.</string>
+    <string name="storyChapterNumber">Capítulo %1$s</string>
     <string name="storyChapterTitle">Nome do capítulo</string>
     <string name="storyChapters">Capítulos</string>
     <string name="storyChaptersHint">A ordem aqui é a ordem da sua história. As cenas vão de cima para baixo, a menos que uma escolha pule para outro lugar.</string>

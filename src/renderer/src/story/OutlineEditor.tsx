@@ -84,7 +84,7 @@ export function OutlineEditor({
             <>
               {chapters.map((chapter, at) => {
                 const scenes = chapter.scenes.filter((id) => titles.has(id));
-                const name = chapter.title || m.storyChapterTitle();
+                const name = chapter.title || m.storyChapterNumber({ number: String(at + 1) });
                 return (
                   <section key={chapter.id} data-story-choice="" aria-label={name}>
                     <div data-story-row="">

@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "بالانتظار";
 "cardLastPartWays" = "«ابدأ الآن» يبدؤه. «دعه ينتظر» يتركه كما هو، ولا تعود هذه البطاقة إلا إذا انتهى جزء آخر لاحقًا. لتغييره أو إسقاطه، رُدّ هنا.";
 "cardLeaveAside" = "وضع جانبًا";
-"cardLeaveAsideDecisionRest" = "وضع جانبًا · لا تزال بانتظارك؛ الرفض ينهيها";
+"cardLeaveAsideDecisionRest" = "وضع جانبًا · لا تزال بانتظارك";
 "cardLeaveAsideRest" = "وضع جانبًا · تنتظر في المهام وتعود عندما تتغيّر";
 "cardLeaveHide" = "إخفاء";
 "cardLeaveHidePanelRest" = "إخفاء · يبقى العرض متاحًا";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "أسماء أخرى";
 "storyAliasesHint" = "افصل بين الأسماء بفاصلة.";
 "storyAllApproved" = "تمت الموافقة على كل شيء هنا.";
+"storyAppearsIn" = "يظهر في";
 "storyApprove" = "اعتماد";
 "storyApprovePage" = "الموافقة على هذه الصفحة";
 "storyApproveScene" = "الموافقة على هذا المشهد";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "لم يذكره أي مشهد في فصولك بعد.";
 "storyChanged" = "تغيرت هذه الصفحة. ما زال المساعدون يلتزمون بآخر نسخة معتمدة.";
 "storyChapterEmpty" = "لا مشاهد في هذا الفصل بعد.";
+"storyChapterNumber" = "الفصل %1$@";
 "storyChapterTitle" = "اسم الفصل";
 "storyChapters" = "الفصول";
 "storyChaptersHint" = "الترتيب هنا هو ترتيب قصتك. تجري المشاهد من الأعلى إلى الأسفل ما لم ينقل خيارٌ اللاعبَ إلى مكان آخر.";

@@ -1183,7 +1183,7 @@
     <string name="cardLastPartWaiting">Wartet</string>
     <string name="cardLastPartWays">Jetzt starten startet ihn. Weiter warten lassen lässt ihn, wie er ist, und diese Karte kommt nur zurück, wenn später ein anderer Teil fertig wird. Um ihn zu ändern oder aufzugeben, antworte hier.</string>
     <string name="cardLeaveAside">Beiseitelegen</string>
-    <string name="cardLeaveAsideDecisionRest">Beiseitelegen · wartet weiter auf dich; Ablehnen beendet sie</string>
+    <string name="cardLeaveAsideDecisionRest">Beiseitelegen · wartet weiter auf dich</string>
     <string name="cardLeaveAsideRest">Beiseitelegen · wartet in Aufgaben, kommt zurück, sobald sich etwas ändert</string>
     <string name="cardLeaveHide">Ausblenden</string>
     <string name="cardLeaveHidePanelRest">Ausblenden · die Ansicht bleibt verfügbar</string>
@@ -11306,6 +11306,7 @@
     <string name="storyAliases">Andere Namen</string>
     <string name="storyAliasesHint">Trenne die Namen mit einem Komma.</string>
     <string name="storyAllApproved">Hier ist alles freigegeben.</string>
+    <string name="storyAppearsIn">Kommt vor in</string>
     <string name="storyApprove">Freigeben</string>
     <string name="storyApprovePage">Diese Seite freigeben</string>
     <string name="storyApproveScene">Diese Szene freigeben</string>
@@ -11329,6 +11330,7 @@
     <string name="storyCardNowhere">Noch keine Szene in deinen Kapiteln nennt es.</string>
     <string name="storyChanged">Du hast diese Seite geändert. Die Helfer halten sich noch an die Fassung, die du zuletzt freigegeben hast.</string>
     <string name="storyChapterEmpty">In diesem Kapitel gibt es noch keine Szenen.</string>
+    <string name="storyChapterNumber">Kapitel %1$s</string>
     <string name="storyChapterTitle">Name des Kapitels</string>
     <string name="storyChapters">Kapitel</string>
     <string name="storyChaptersHint">Die Reihenfolge hier ist die Reihenfolge deiner Geschichte. Szenen laufen von oben nach unten, außer eine Auswahl springt woanders hin.</string>

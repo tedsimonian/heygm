@@ -10315,6 +10315,7 @@ storyAddVariable
 storyAliases		
 storyAliasesHint		
 storyAllApproved		
+storyAppearsIn		
 storyApprove		
 storyApprovePage		
 storyApproveScene		
@@ -10338,6 +10339,7 @@ storyCardMore
 storyCardNowhere		
 storyChanged		
 storyChapterEmpty		
+storyChapterNumber	number	
 storyChapterTitle		
 storyChapters		
 storyChaptersHint		

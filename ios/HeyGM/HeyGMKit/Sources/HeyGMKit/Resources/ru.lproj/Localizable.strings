@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "Ждёт";
 "cardLastPartWays" = "«Запустить сейчас» запускает её. «Оставить ждать» оставляет всё как есть, и эта карточка вернётся, только если позже завершится другая часть. Чтобы изменить или снять её, ответьте здесь.";
 "cardLeaveAside" = "Отложить";
-"cardLeaveAsideDecisionRest" = "Отложить · всё ещё ждёт вас; «Отклонить» завершает её";
+"cardLeaveAsideDecisionRest" = "Отложить · всё ещё ждёт вас";
 "cardLeaveAsideRest" = "Отложить · ждёт в «Задачах», вернётся, когда изменится";
 "cardLeaveHide" = "Скрыть";
 "cardLeaveHidePanelRest" = "Скрыть · вид остаётся доступен";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "Другие имена";
 "storyAliasesHint" = "Разделяйте имена запятыми.";
 "storyAllApproved" = "Здесь всё одобрено.";
+"storyAppearsIn" = "Появляется в";
 "storyApprove" = "Одобрить";
 "storyApprovePage" = "Одобрить эту страницу";
 "storyApproveScene" = "Одобрить эту сцену";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "Ни одна сцена в главах пока это не упоминает.";
 "storyChanged" = "Страница изменена. Помощники пока следуют последней одобренной версии.";
 "storyChapterEmpty" = "В этой главе пока нет сцен.";
+"storyChapterNumber" = "Глава %1$@";
 "storyChapterTitle" = "Название главы";
 "storyChapters" = "Главы";
 "storyChaptersHint" = "Порядок здесь — это порядок вашей истории. Сцены идут сверху вниз, если выбор не ведёт в другое место.";

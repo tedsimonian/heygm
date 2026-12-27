@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "Czeka";
 "cardLastPartWays" = "„Uruchom teraz” uruchamia ją. „Niech czeka” zostawia ją bez zmian, a ta karta wróci tylko wtedy, gdy później zakończy się inna część. Aby ją zmienić lub porzucić, odpowiedz tutaj.";
 "cardLeaveAside" = "Odłóż na bok";
-"cardLeaveAsideDecisionRest" = "Odłóż na bok · nadal czeka na ciebie; „Odmów” ją kończy";
+"cardLeaveAsideDecisionRest" = "Odłóż na bok · nadal czeka na ciebie";
 "cardLeaveAsideRest" = "Odłóż na bok · czeka w Zadaniach, wróci, gdy coś się zmieni";
 "cardLeaveHide" = "Ukryj";
 "cardLeaveHidePanelRest" = "Ukryj · widok pozostaje dostępny";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "Inne imiona i nazwy";
 "storyAliasesHint" = "Oddziel je przecinkami.";
 "storyAllApproved" = "Wszystko tutaj jest zatwierdzone.";
+"storyAppearsIn" = "Pojawia się w";
 "storyApprove" = "Zatwierdź";
 "storyApprovePage" = "Zatwierdź tę stronę";
 "storyApproveScene" = "Zatwierdź tę scenę";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "Żadna scena w rozdziałach jeszcze o tym nie wspomina.";
 "storyChanged" = "Ta strona ma zmiany. Pomocnicy nadal trzymają się ostatniej zatwierdzonej wersji.";
 "storyChapterEmpty" = "W tym rozdziale nie ma jeszcze scen.";
+"storyChapterNumber" = "Rozdział %1$@";
 "storyChapterTitle" = "Nazwa rozdziału";
 "storyChapters" = "Rozdziały";
 "storyChaptersHint" = "Kolejność tutaj to kolejność twojej historii. Sceny idą z góry na dół, chyba że wybór przeskoczy gdzie indziej.";

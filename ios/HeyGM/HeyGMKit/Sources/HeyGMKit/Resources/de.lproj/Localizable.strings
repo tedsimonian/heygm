@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "Wartet";
 "cardLastPartWays" = "Jetzt starten startet ihn. Weiter warten lassen lässt ihn, wie er ist, und diese Karte kommt nur zurück, wenn später ein anderer Teil fertig wird. Um ihn zu ändern oder aufzugeben, antworte hier.";
 "cardLeaveAside" = "Beiseitelegen";
-"cardLeaveAsideDecisionRest" = "Beiseitelegen · wartet weiter auf dich; Ablehnen beendet sie";
+"cardLeaveAsideDecisionRest" = "Beiseitelegen · wartet weiter auf dich";
 "cardLeaveAsideRest" = "Beiseitelegen · wartet in Aufgaben, kommt zurück, sobald sich etwas ändert";
 "cardLeaveHide" = "Ausblenden";
 "cardLeaveHidePanelRest" = "Ausblenden · die Ansicht bleibt verfügbar";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "Andere Namen";
 "storyAliasesHint" = "Trenne die Namen mit einem Komma.";
 "storyAllApproved" = "Hier ist alles freigegeben.";
+"storyAppearsIn" = "Kommt vor in";
 "storyApprove" = "Freigeben";
 "storyApprovePage" = "Diese Seite freigeben";
 "storyApproveScene" = "Diese Szene freigeben";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "Noch keine Szene in deinen Kapiteln nennt es.";
 "storyChanged" = "Du hast diese Seite geändert. Die Helfer halten sich noch an die Fassung, die du zuletzt freigegeben hast.";
 "storyChapterEmpty" = "In diesem Kapitel gibt es noch keine Szenen.";
+"storyChapterNumber" = "Kapitel %1$@";
 "storyChapterTitle" = "Name des Kapitels";
 "storyChapters" = "Kapitel";
 "storyChaptersHint" = "Die Reihenfolge hier ist die Reihenfolge deiner Geschichte. Szenen laufen von oben nach unten, außer eine Auswahl springt woanders hin.";

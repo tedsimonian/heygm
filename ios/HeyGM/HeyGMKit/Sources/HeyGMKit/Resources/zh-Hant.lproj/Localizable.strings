@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "等待中";
 "cardLastPartWays" = "立即開始會開始它。讓它繼續等會保持原樣，只有之後另一部分完成時這張卡片才會回來。要修改或放棄它，請在這裡回覆。";
 "cardLeaveAside" = "放到一旁";
-"cardLeaveAsideDecisionRest" = "放到一旁 · 仍在等你回覆；拒絕即可結束";
+"cardLeaveAsideDecisionRest" = "放到一旁 · 仍在等你回覆";
 "cardLeaveAsideRest" = "放到一旁 · 留在任務中，有變動時再回來";
 "cardLeaveHide" = "隱藏";
 "cardLeaveHidePanelRest" = "隱藏 · 這個檢視仍可使用";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "其他名字";
 "storyAliasesHint" = "用逗號分隔名字。";
 "storyAllApproved" = "這裡的內容都已核准。";
+"storyAppearsIn" = "出現在";
 "storyApprove" = "核准";
 "storyApprovePage" = "核准這一頁";
 "storyApproveScene" = "核准這個場景";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "章節中還沒有場景提到它。";
 "storyChanged" = "你改了這一頁。幫手仍然遵循你上次核准的版本。";
 "storyChapterEmpty" = "這一章還沒有場景。";
+"storyChapterNumber" = "第 %1$@ 章";
 "storyChapterTitle" = "章節名稱";
 "storyChapters" = "章節";
 "storyChaptersHint" = "這裡的順序就是故事的順序。場景由上往下進行，除非某個選項跳到別處。";

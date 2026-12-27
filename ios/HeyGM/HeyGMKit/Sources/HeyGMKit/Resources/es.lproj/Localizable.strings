@@ -956,7 +956,7 @@
 "cardLastPartWaiting" = "Esperando";
 "cardLastPartWays" = "Empezar ahora la empieza. Dejar que espere la deja como está, y esta tarjeta solo vuelve si otra parte termina más adelante. Para cambiarla o abandonarla, responde aquí.";
 "cardLeaveAside" = "Apartar";
-"cardLeaveAsideDecisionRest" = "Apartar · sigue esperándote; Rechazar la termina";
+"cardLeaveAsideDecisionRest" = "Apartar · sigue esperándote";
 "cardLeaveAsideRest" = "Apartar · espera en Tareas y vuelve cuando cambie";
 "cardLeaveHide" = "Ocultar";
 "cardLeaveHidePanelRest" = "Ocultar · la vista sigue disponible";
@@ -9987,6 +9987,7 @@
 "storyAliases" = "Otros nombres";
 "storyAliasesHint" = "Separa los nombres con comas.";
 "storyAllApproved" = "Aquí todo está aprobado.";
+"storyAppearsIn" = "Aparece en";
 "storyApprove" = "Aprobar";
 "storyApprovePage" = "Aprobar esta página";
 "storyApproveScene" = "Aprobar esta escena";
@@ -10010,6 +10011,7 @@
 "storyCardNowhere" = "Ninguna escena de tus capítulos lo nombra todavía.";
 "storyChanged" = "Cambiaste esta página. Los ayudantes siguen la última versión que aprobaste.";
 "storyChapterEmpty" = "Este capítulo aún no tiene escenas.";
+"storyChapterNumber" = "Capítulo %1$@";
 "storyChapterTitle" = "Nombre del capítulo";
 "storyChapters" = "Capítulos";
 "storyChaptersHint" = "El orden de aquí es el orden de tu historia. Las escenas van de arriba abajo, salvo que una opción salte a otro lugar.";

@@ -1127,7 +1127,7 @@
     <string name="cardLastPartWaiting">Đang chờ</string>
     <string name="cardLastPartWays">Chọn Khởi chạy ngay để bắt đầu. Chọn Tiếp tục để chờ sẽ giữ nguyên như hiện tại, và thẻ này chỉ quay lại nếu có phần khác hoàn thành sau đó. Để thay đổi hoặc bỏ qua, hãy trả lời tại đây.</string>
     <string name="cardLeaveAside">Đặt sang một bên</string>
-    <string name="cardLeaveAsideDecisionRest">Đặt sang một bên · vẫn đang chờ bạn; Từ chối sẽ kết thúc thẻ</string>
+    <string name="cardLeaveAsideDecisionRest">Đặt sang một bên · vẫn đang chờ bạn</string>
     <string name="cardLeaveAsideRest">Đặt sang một bên · chờ trong Tác vụ, quay lại khi có thay đổi</string>
     <string name="cardLeaveHide">Ẩn</string>
     <string name="cardLeaveHidePanelRest">Ẩn · chế độ xem vẫn có thể mở lại</string>
@@ -10977,6 +10977,7 @@
     <string name="storyAliases">Tên khác</string>
     <string name="storyAliasesHint">Đặt dấu phẩy giữa các tên.</string>
     <string name="storyAllApproved">Mọi thứ ở đây đã được duyệt.</string>
+    <string name="storyAppearsIn">Xuất hiện trong</string>
     <string name="storyApprove">Duyệt</string>
     <string name="storyApprovePage">Duyệt trang này</string>
     <string name="storyApproveScene">Duyệt cảnh này</string>
@@ -11000,6 +11001,7 @@
     <string name="storyCardNowhere">Chưa có cảnh nào trong các chương nhắc đến.</string>
     <string name="storyChanged">Bạn đã sửa trang này. Các trợ thủ vẫn làm theo bản bạn duyệt lần trước.</string>
     <string name="storyChapterEmpty">Chương này chưa có cảnh nào.</string>
+    <string name="storyChapterNumber">Chương %1$s</string>
     <string name="storyChapterTitle">Tên chương</string>
     <string name="storyChapters">Các chương</string>
     <string name="storyChaptersHint">Thứ tự ở đây là thứ tự câu chuyện của bạn. Các cảnh diễn ra từ trên xuống, trừ khi một lựa chọn nhảy sang chỗ khác.</string>

@@ -1295,7 +1295,7 @@
     <string name="cardLastPartWaiting">Czeka</string>
     <string name="cardLastPartWays">„Uruchom teraz” uruchamia ją. „Niech czeka” zostawia ją bez zmian, a ta karta wróci tylko wtedy, gdy później zakończy się inna część. Aby ją zmienić lub porzucić, odpowiedz tutaj.</string>
     <string name="cardLeaveAside">Odłóż na bok</string>
-    <string name="cardLeaveAsideDecisionRest">Odłóż na bok · nadal czeka na ciebie; „Odmów” ją kończy</string>
+    <string name="cardLeaveAsideDecisionRest">Odłóż na bok · nadal czeka na ciebie</string>
     <string name="cardLeaveAsideRest">Odłóż na bok · czeka w Zadaniach, wróci, gdy coś się zmieni</string>
     <string name="cardLeaveHide">Ukryj</string>
     <string name="cardLeaveHidePanelRest">Ukryj · widok pozostaje dostępny</string>
@@ -11964,6 +11964,7 @@
     <string name="storyAliases">Inne imiona i nazwy</string>
     <string name="storyAliasesHint">Oddziel je przecinkami.</string>
     <string name="storyAllApproved">Wszystko tutaj jest zatwierdzone.</string>
+    <string name="storyAppearsIn">Pojawia się w</string>
     <string name="storyApprove">Zatwierdź</string>
     <string name="storyApprovePage">Zatwierdź tę stronę</string>
     <string name="storyApproveScene">Zatwierdź tę scenę</string>
@@ -11987,6 +11988,7 @@
     <string name="storyCardNowhere">Żadna scena w rozdziałach jeszcze o tym nie wspomina.</string>
     <string name="storyChanged">Ta strona ma zmiany. Pomocnicy nadal trzymają się ostatniej zatwierdzonej wersji.</string>
     <string name="storyChapterEmpty">W tym rozdziale nie ma jeszcze scen.</string>
+    <string name="storyChapterNumber">Rozdział %1$s</string>
     <string name="storyChapterTitle">Nazwa rozdziału</string>
     <string name="storyChapters">Rozdziały</string>
     <string name="storyChaptersHint">Kolejność tutaj to kolejność twojej historii. Sceny idą z góry na dół, chyba że wybór przeskoczy gdzie indziej.</string>

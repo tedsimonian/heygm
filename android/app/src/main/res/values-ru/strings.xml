@@ -1295,7 +1295,7 @@
     <string name="cardLastPartWaiting">Ждёт</string>
     <string name="cardLastPartWays">«Запустить сейчас» запускает её. «Оставить ждать» оставляет всё как есть, и эта карточка вернётся, только если позже завершится другая часть. Чтобы изменить или снять её, ответьте здесь.</string>
     <string name="cardLeaveAside">Отложить</string>
-    <string name="cardLeaveAsideDecisionRest">Отложить · всё ещё ждёт вас; «Отклонить» завершает её</string>
+    <string name="cardLeaveAsideDecisionRest">Отложить · всё ещё ждёт вас</string>
     <string name="cardLeaveAsideRest">Отложить · ждёт в «Задачах», вернётся, когда изменится</string>
     <string name="cardLeaveHide">Скрыть</string>
     <string name="cardLeaveHidePanelRest">Скрыть · вид остаётся доступен</string>
@@ -11964,6 +11964,7 @@
     <string name="storyAliases">Другие имена</string>
     <string name="storyAliasesHint">Разделяйте имена запятыми.</string>
     <string name="storyAllApproved">Здесь всё одобрено.</string>
+    <string name="storyAppearsIn">Появляется в</string>
     <string name="storyApprove">Одобрить</string>
     <string name="storyApprovePage">Одобрить эту страницу</string>
     <string name="storyApproveScene">Одобрить эту сцену</string>
@@ -11987,6 +11988,7 @@
     <string name="storyCardNowhere">Ни одна сцена в главах пока это не упоминает.</string>
     <string name="storyChanged">Страница изменена. Помощники пока следуют последней одобренной версии.</string>
     <string name="storyChapterEmpty">В этой главе пока нет сцен.</string>
+    <string name="storyChapterNumber">Глава %1$s</string>
     <string name="storyChapterTitle">Название главы</string>
     <string name="storyChapters">Главы</string>
     <string name="storyChaptersHint">Порядок здесь — это порядок вашей истории. Сцены идут сверху вниз, если выбор не ведёт в другое место.</string>
