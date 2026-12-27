@@ -2876,6 +2876,15 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeaChange		
+gameIdeaName1		
+gameIdeaName2		
+gameIdeaName3		
+gameIdeaName4		
+gameIdeaName5		
+gameIdeaName6		
+gameIdeaName7		
+gameIdeaName8		
+gameIdeaName9		
 gameIdeasMore		
 gameIdeasTitle		
 gameKeepGoing		
@@ -3141,6 +3150,10 @@ gameTooLong
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWebFailed		
+gameWebGet		
+gameWebTitle		
+gameWebWhy		
 gameWhereElsewhere		
 gameWherePick		
 gameWhereTitle		

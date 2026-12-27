@@ -3192,6 +3192,15 @@
     <string name="gameIdea8">You are a ghost who can only move things while nobody is looking.</string>
     <string name="gameIdea9">You cross a desert in a giant walking house, and every part you fix slows another.</string>
     <string name="gameIdeaChange">You can change every word of it.</string>
+    <string name="gameIdeaName1">Moth Mail</string>
+    <string name="gameIdeaName2">Above the Flood</string>
+    <string name="gameIdeaName3">One Candle</string>
+    <string name="gameIdeaName4">Lost and Found</string>
+    <string name="gameIdeaName5">Old Heroes</string>
+    <string name="gameIdeaName6">Big Snowball</string>
+    <string name="gameIdeaName7">Night Market</string>
+    <string name="gameIdeaName8">Quiet Ghost</string>
+    <string name="gameIdeaName9">Walking House</string>
     <string name="gameIdeasMore">Three more ideas</string>
     <string name="gameIdeasTitle">Which one makes you curious?</string>
     <string name="gameKeepGoing">Keep going with a game</string>
@@ -3457,6 +3466,10 @@
     <string name="gameWayExisting">Start from an existing game</string>
     <string name="gameWayHelp">Help me find an idea</string>
     <string name="gameWayIdea">Start from an idea</string>
+    <string name="gameWebFailed">I could not get a game from there. Check the address, and that you may open it.</string>
+    <string name="gameWebGet">Get my game</string>
+    <string name="gameWebTitle">What is its web address?</string>
+    <string name="gameWebWhy">I copy it to this computer. The game on the web stays as it is.</string>
     <string name="gameWhereElsewhere">The folder is on the computer where HeyGM runs, so pick it there.</string>
     <string name="gameWherePick">Pick its folder</string>
     <string name="gameWhereTitle">Where is your game?</string>

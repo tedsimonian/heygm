@@ -2773,6 +2773,15 @@
 "gameIdea8" = "You are a ghost who can only move things while nobody is looking.";
 "gameIdea9" = "You cross a desert in a giant walking house, and every part you fix slows another.";
 "gameIdeaChange" = "You can change every word of it.";
+"gameIdeaName1" = "Moth Mail";
+"gameIdeaName2" = "Above the Flood";
+"gameIdeaName3" = "One Candle";
+"gameIdeaName4" = "Lost and Found";
+"gameIdeaName5" = "Old Heroes";
+"gameIdeaName6" = "Big Snowball";
+"gameIdeaName7" = "Night Market";
+"gameIdeaName8" = "Quiet Ghost";
+"gameIdeaName9" = "Walking House";
 "gameIdeasMore" = "Three more ideas";
 "gameIdeasTitle" = "Which one makes you curious?";
 "gameKeepGoing" = "Keep going with a game";
@@ -3038,6 +3047,10 @@
 "gameWayExisting" = "Start from an existing game";
 "gameWayHelp" = "Help me find an idea";
 "gameWayIdea" = "Start from an idea";
+"gameWebFailed" = "I could not get a game from there. Check the address, and that you may open it.";
+"gameWebGet" = "Get my game";
+"gameWebTitle" = "What is its web address?";
+"gameWebWhy" = "I copy it to this computer. The game on the web stays as it is.";
 "gameWhereElsewhere" = "The folder is on the computer where HeyGM runs, so pick it there.";
 "gameWherePick" = "Pick its folder";
 "gameWhereTitle" = "Where is your game?";

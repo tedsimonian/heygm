@@ -2773,6 +2773,15 @@
 "gameIdea8" = "Eres un fantasma que solo puede mover cosas cuando nadie mira.";
 "gameIdea9" = "Cruzas un desierto en una casa gigante que camina, y cada pieza que arreglas frena otra.";
 "gameIdeaChange" = "Puedes cambiar cada palabra.";
+"gameIdeaName1" = "Correo de polillas";
+"gameIdeaName2" = "Sobre la inundación";
+"gameIdeaName3" = "Una sola vela";
+"gameIdeaName4" = "Objetos perdidos";
+"gameIdeaName5" = "Viejos héroes";
+"gameIdeaName6" = "Gran bola de nieve";
+"gameIdeaName7" = "Mercado nocturno";
+"gameIdeaName8" = "Fantasma discreto";
+"gameIdeaName9" = "La casa andante";
 "gameIdeasMore" = "Tres ideas más";
 "gameIdeasTitle" = "¿Cuál te da curiosidad?";
 "gameKeepGoing" = "Seguir con un juego";
@@ -3038,6 +3047,10 @@
 "gameWayExisting" = "Empezar con un juego que ya existe";
 "gameWayHelp" = "Ayúdame a encontrar una idea";
 "gameWayIdea" = "Empezar con una idea";
+"gameWebFailed" = "No pude traer un juego de ahí. Revisa la dirección y que tengas permiso para abrirlo.";
+"gameWebGet" = "Traer mi juego";
+"gameWebTitle" = "¿Cuál es su dirección web?";
+"gameWebWhy" = "Lo copio a este ordenador. El juego de la web se queda como está.";
 "gameWhereElsewhere" = "La carpeta está en el ordenador donde funciona HeyGM, así que elígela allí.";
 "gameWherePick" = "Elegir su carpeta";
 "gameWhereTitle" = "¿Dónde está tu juego?";

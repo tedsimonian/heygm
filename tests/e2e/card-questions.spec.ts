@@ -486,6 +486,8 @@ test("a question's Something else row takes the captain's own words to the autho
       select.dispatchEvent(new Event("change", { bubbles: true }));
     });
     await expect(everyField).toBeVisible();
+    // Empty, it holds the default too, though this question may be skipped.
+    await expect(send).toHaveAttribute("aria-disabled", "true");
     await everyField.evaluate((field: HTMLTextAreaElement) => {
       field.value = "Every minute for the first ten";
       field.dispatchEvent(new Event("input", { bubbles: true }));

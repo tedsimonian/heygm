@@ -1,6 +1,6 @@
 import {
   DECLINE_ACTION_ID,
-  DECLINE_LABEL,
+  NEW_CHOICES_LABEL,
   NOTE_DONE_ACTION_ID,
   NOTE_GOT_IT_LABEL,
 } from "@shared/cardLeave";

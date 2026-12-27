@@ -3400,6 +3400,15 @@
     <string name="gameIdea8">Jesteś duchem i możesz ruszać rzeczy tylko wtedy, gdy nikt nie patrzy.</string>
     <string name="gameIdea9">Przemierzasz pustynię w ogromnym chodzącym domu, a każda naprawiona część spowalnia inną.</string>
     <string name="gameIdeaChange">Możesz zmienić każde słowo.</string>
+    <string name="gameIdeaName1">Poczta ciem</string>
+    <string name="gameIdeaName2">Ponad powodzią</string>
+    <string name="gameIdeaName3">Jedna świeca</string>
+    <string name="gameIdeaName4">Biuro rzeczy znalezionych</string>
+    <string name="gameIdeaName5">Starzy bohaterowie</string>
+    <string name="gameIdeaName6">Wielka śnieżka</string>
+    <string name="gameIdeaName7">Nocny targ</string>
+    <string name="gameIdeaName8">Cichy duch</string>
+    <string name="gameIdeaName9">Kroczący dom</string>
     <string name="gameIdeasMore">Trzy kolejne pomysły</string>
     <string name="gameIdeasTitle">Co cię ciekawi?</string>
     <string name="gameKeepGoing">Wróć do gry</string>
@@ -3665,6 +3674,10 @@
     <string name="gameWayExisting">Zacznij od istniejącej gry</string>
     <string name="gameWayHelp">Pomóż mi znaleźć pomysł</string>
     <string name="gameWayIdea">Zacznij od pomysłu</string>
+    <string name="gameWebFailed">Nie udało mi się pobrać stamtąd gry. Sprawdź adres i czy masz do niej dostęp.</string>
+    <string name="gameWebGet">Pobierz moją grę</string>
+    <string name="gameWebTitle">Jaki jest jej adres w sieci?</string>
+    <string name="gameWebWhy">Skopiuję ją na ten komputer. Gra w sieci zostanie taka, jaka jest.</string>
     <string name="gameWhereElsewhere">Folder jest na komputerze, na którym działa HeyGM, więc wybierz go tam.</string>
     <string name="gameWherePick">Wybierz folder</string>
     <string name="gameWhereTitle">Gdzie jest twoja gra?</string>

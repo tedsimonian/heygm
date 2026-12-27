@@ -110520,6 +110520,321 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You can change every word of it.`;
   }
+  function gameIdeaName1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بريد العثة`;
+      case "cs":
+        return `Můří pošta`;
+      case "de":
+        return `Mottenpost`;
+      case "es":
+        return `Correo de polillas`;
+      case "fr":
+        return `Courrier des papillons`;
+      case "ja":
+        return `蛾の郵便屋さん`;
+      case "ko":
+        return `나방 우체부`;
+      case "pl":
+        return `Poczta ciem`;
+      case "pt-BR":
+        return `Correio das mariposas`;
+      case "ru":
+        return `Почта мотылька`;
+      case "vi":
+        return `Bướm đưa thư`;
+      case "zh-Hans":
+        return `飞蛾邮差`;
+      case "zh-Hant":
+        return `飛蛾郵差`;
+      case "en-XA":
+        return `[Ṁöţĥ Ṁáîļ ~~~]`;
+      case "ar-XB":
+        return `‮Moth Mail‬`;
+    }
+    return `Moth Mail`;
+  }
+  function gameIdeaName2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فوق الطوفان`;
+      case "cs":
+        return `Nad potopou`;
+      case "de":
+        return `Über der Flut`;
+      case "es":
+        return `Sobre la inundación`;
+      case "fr":
+        return `Au-dessus des eaux`;
+      case "ja":
+        return `洪水の上へ`;
+      case "ko":
+        return `홍수 위로`;
+      case "pl":
+        return `Ponad powodzią`;
+      case "pt-BR":
+        return `Acima da enchente`;
+      case "ru":
+        return `Выше потопа`;
+      case "vi":
+        return `Trên dòng lũ`;
+      case "zh-Hans":
+        return `洪水之上`;
+      case "zh-Hant":
+        return `洪水之上`;
+      case "en-XA":
+        return `[Åƀöṽé ţĥé Ƒļööð ~~~~~]`;
+      case "ar-XB":
+        return `‮Above the Flood‬`;
+    }
+    return `Above the Flood`;
+  }
+  function gameIdeaName3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شمعة واحدة`;
+      case "cs":
+        return `Jedna svíčka`;
+      case "de":
+        return `Eine Kerze`;
+      case "es":
+        return `Una sola vela`;
+      case "fr":
+        return `Une seule bougie`;
+      case "ja":
+        return `一本のろうそく`;
+      case "ko":
+        return `촛불 하나`;
+      case "pl":
+        return `Jedna świeca`;
+      case "pt-BR":
+        return `Uma única vela`;
+      case "ru":
+        return `Одна свеча`;
+      case "vi":
+        return `Một ngọn nến`;
+      case "zh-Hans":
+        return `一支蜡烛`;
+      case "zh-Hant":
+        return `一支蠟燭`;
+      case "en-XA":
+        return `[Öñé Çáñðļé ~~~~]`;
+      case "ar-XB":
+        return `‮One Candle‬`;
+    }
+    return `One Candle`;
+  }
+  function gameIdeaName4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفقودات`;
+      case "cs":
+        return `Ztráty a nálezy`;
+      case "de":
+        return `Fundbüro`;
+      case "es":
+        return `Objetos perdidos`;
+      case "fr":
+        return `Objets trouvés`;
+      case "ja":
+        return `忘れ物センター`;
+      case "ko":
+        return `분실물 센터`;
+      case "pl":
+        return `Biuro rzeczy znalezionych`;
+      case "pt-BR":
+        return `Achados e perdidos`;
+      case "ru":
+        return `Бюро находок`;
+      case "vi":
+        return `Đồ thất lạc`;
+      case "zh-Hans":
+        return `失物招领处`;
+      case "zh-Hant":
+        return `失物招領處`;
+      case "en-XA":
+        return `[Ļöšţ áñð Ƒöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Lost and Found‬`;
+    }
+    return `Lost and Found`;
+  }
+  function gameIdeaName5() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبطال قدامى`;
+      case "cs":
+        return `Staří hrdinové`;
+      case "de":
+        return `Alte Helden`;
+      case "es":
+        return `Viejos héroes`;
+      case "fr":
+        return `Vieux héros`;
+      case "ja":
+        return `老いた英雄たち`;
+      case "ko":
+        return `늙은 영웅들`;
+      case "pl":
+        return `Starzy bohaterowie`;
+      case "pt-BR":
+        return `Velhos heróis`;
+      case "ru":
+        return `Старые герои`;
+      case "vi":
+        return `Anh hùng già`;
+      case "zh-Hans":
+        return `迟暮英雄`;
+      case "zh-Hant":
+        return `遲暮英雄`;
+      case "en-XA":
+        return `[Öļð Ĥéŕöéš ~~~~]`;
+      case "ar-XB":
+        return `‮Old Heroes‬`;
+    }
+    return `Old Heroes`;
+  }
+  function gameIdeaName6() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كرة ثلج كبيرة`;
+      case "cs":
+        return `Velká sněhová koule`;
+      case "de":
+        return `Großer Schneeball`;
+      case "es":
+        return `Gran bola de nieve`;
+      case "fr":
+        return `Grosse boule de neige`;
+      case "ja":
+        return `大きな雪玉`;
+      case "ko":
+        return `커다란 눈덩이`;
+      case "pl":
+        return `Wielka śnieżka`;
+      case "pt-BR":
+        return `Grande bola de neve`;
+      case "ru":
+        return `Большой снежок`;
+      case "vi":
+        return `Quả cầu tuyết lớn`;
+      case "zh-Hans":
+        return `大雪球`;
+      case "zh-Hant":
+        return `大雪球`;
+      case "en-XA":
+        return `[Ɓîĝ Šñöŵƀáļļ ~~~~]`;
+      case "ar-XB":
+        return `‮Big Snowball‬`;
+    }
+    return `Big Snowball`;
+  }
+  function gameIdeaName7() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سوق الليل`;
+      case "cs":
+        return `Noční trh`;
+      case "de":
+        return `Nachtmarkt`;
+      case "es":
+        return `Mercado nocturno`;
+      case "fr":
+        return `Marché de nuit`;
+      case "ja":
+        return `夜の市場`;
+      case "ko":
+        return `야시장`;
+      case "pl":
+        return `Nocny targ`;
+      case "pt-BR":
+        return `Mercado noturno`;
+      case "ru":
+        return `Ночной рынок`;
+      case "vi":
+        return `Chợ đêm`;
+      case "zh-Hans":
+        return `夜市`;
+      case "zh-Hant":
+        return `夜市`;
+      case "en-XA":
+        return `[Ñîĝĥţ Ṁáŕķéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Night Market‬`;
+    }
+    return `Night Market`;
+  }
+  function gameIdeaName8() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شبح هادئ`;
+      case "cs":
+        return `Tichý duch`;
+      case "de":
+        return `Leiser Geist`;
+      case "es":
+        return `Fantasma discreto`;
+      case "fr":
+        return `Fantôme discret`;
+      case "ja":
+        return `静かな幽霊`;
+      case "ko":
+        return `조용한 유령`;
+      case "pl":
+        return `Cichy duch`;
+      case "pt-BR":
+        return `Fantasma quieto`;
+      case "ru":
+        return `Тихий призрак`;
+      case "vi":
+        return `Bóng ma lặng lẽ`;
+      case "zh-Hans":
+        return `安静的幽灵`;
+      case "zh-Hant":
+        return `安靜的幽靈`;
+      case "en-XA":
+        return `[Ǫûîéţ Ĝĥöšţ ~~~~]`;
+      case "ar-XB":
+        return `‮Quiet Ghost‬`;
+    }
+    return `Quiet Ghost`;
+  }
+  function gameIdeaName9() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البيت الماشي`;
+      case "cs":
+        return `Kráčející dům`;
+      case "de":
+        return `Laufendes Haus`;
+      case "es":
+        return `La casa andante`;
+      case "fr":
+        return `La maison qui marche`;
+      case "ja":
+        return `歩く家`;
+      case "ko":
+        return `걷는 집`;
+      case "pl":
+        return `Kroczący dom`;
+      case "pt-BR":
+        return `Casa andante`;
+      case "ru":
+        return `Шагающий дом`;
+      case "vi":
+        return `Ngôi nhà biết đi`;
+      case "zh-Hans":
+        return `行走的房子`;
+      case "zh-Hant":
+        return `行走的房子`;
+      case "en-XA":
+        return `[Ŵáļķîñĝ Ĥöûšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Walking House‬`;
+    }
+    return `Walking House`;
+  }
   function gameIdeasMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -119816,6 +120131,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Start from an idea‬`;
     }
     return `Start from an idea`;
+  }
+  function gameWebFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أتمكن من إحضار لعبة من هناك. تحقق من العنوان ومن أن لديك إذنًا بفتحها.`;
+      case "cs":
+        return `Odtud se mi hru nepodařilo získat. Zkontrolujte adresu a že ji smíte otevřít.`;
+      case "de":
+        return `Von dort konnte ich kein Spiel holen. Prüfe die Adresse und ob du es öffnen darfst.`;
+      case "es":
+        return `No pude traer un juego de ahí. Revisa la dirección y que tengas permiso para abrirlo.`;
+      case "fr":
+        return `Je n’ai pas pu récupérer de jeu à cette adresse. Vérifiez l’adresse et que vous avez le droit de l’ouvrir.`;
+      case "ja":
+        return `そこからゲームを取り込めませんでした。アドレスと、開く権限があるかを確認してください。`;
+      case "ko":
+        return `거기에서 게임을 가져오지 못했어요. 주소와 열 수 있는 권한이 있는지 확인해 주세요.`;
+      case "pl":
+        return `Nie udało mi się pobrać stamtąd gry. Sprawdź adres i czy masz do niej dostęp.`;
+      case "pt-BR":
+        return `Não consegui buscar um jogo aí. Confira o endereço e se você pode abri-lo.`;
+      case "ru":
+        return `Не удалось получить игру по этому адресу. Проверьте адрес и что у вас есть к ней доступ.`;
+      case "vi":
+        return `Tôi không lấy được trò chơi từ đó. Hãy kiểm tra địa chỉ và quyền mở của bạn.`;
+      case "zh-Hans":
+        return `没能从那里获取游戏。请检查网址，以及你是否有权打开它。`;
+      case "zh-Hant":
+        return `沒能從那裡取得遊戲。請檢查網址，以及你是否有權開啟它。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ĝéţ á ĝáɱé ƒŕöɱ ţĥéŕé. Çĥéçķ ţĥé áððŕéšš, áñð ţĥáţ ýöû ɱáý öþéñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not get a game from there. Check the address, and that you may open it.‬`;
+    }
+    return `I could not get a game from there. Check the address, and that you may open it.`;
+  }
+  function gameWebGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إحضار لعبتي`;
+      case "cs":
+        return `Získat moji hru`;
+      case "de":
+        return `Mein Spiel holen`;
+      case "es":
+        return `Traer mi juego`;
+      case "fr":
+        return `Récupérer mon jeu`;
+      case "ja":
+        return `ゲームを取り込む`;
+      case "ko":
+        return `내 게임 가져오기`;
+      case "pl":
+        return `Pobierz moją grę`;
+      case "pt-BR":
+        return `Buscar meu jogo`;
+      case "ru":
+        return `Получить мою игру`;
+      case "vi":
+        return `Lấy trò chơi của tôi`;
+      case "zh-Hans":
+        return `获取我的游戏`;
+      case "zh-Hant":
+        return `取得我的遊戲`;
+      case "en-XA":
+        return `[Ĝéţ ɱý ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Get my game‬`;
+    }
+    return `Get my game`;
+  }
+  function gameWebTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما عنوانها على الويب؟`;
+      case "cs":
+        return `Jaká je její webová adresa?`;
+      case "de":
+        return `Wie lautet die Webadresse?`;
+      case "es":
+        return `¿Cuál es su dirección web?`;
+      case "fr":
+        return `Quelle est son adresse web ?`;
+      case "ja":
+        return `ウェブのアドレスは何ですか？`;
+      case "ko":
+        return `게임의 웹 주소가 무엇인가요?`;
+      case "pl":
+        return `Jaki jest jej adres w sieci?`;
+      case "pt-BR":
+        return `Qual é o endereço na web?`;
+      case "ru":
+        return `Какой у игры веб-адрес?`;
+      case "vi":
+        return `Địa chỉ web của trò chơi là gì?`;
+      case "zh-Hans":
+        return `它的网址是什么？`;
+      case "zh-Hant":
+        return `它的網址是什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš îţš ŵéƀ áððŕéšš? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is its web address?‬`;
+    }
+    return `What is its web address?`;
+  }
+  function gameWebWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنسخها إلى هذا الكمبيوتر. تبقى اللعبة على الويب كما هي.`;
+      case "cs":
+        return `Zkopíruji ji do tohoto počítače. Hra na webu zůstane, jak je.`;
+      case "de":
+        return `Ich kopiere es auf diesen Computer. Das Spiel im Web bleibt, wie es ist.`;
+      case "es":
+        return `Lo copio a este ordenador. El juego de la web se queda como está.`;
+      case "fr":
+        return `Je le copie sur cet ordinateur. Le jeu sur le web reste comme il est.`;
+      case "ja":
+        return `このパソコンにコピーします。ウェブ上のゲームはそのままです。`;
+      case "ko":
+        return `이 컴퓨터로 복사해요. 웹에 있는 게임은 그대로 남아요.`;
+      case "pl":
+        return `Skopiuję ją na ten komputer. Gra w sieci zostanie taka, jaka jest.`;
+      case "pt-BR":
+        return `Eu copio o jogo para este computador. O jogo na web fica como está.`;
+      case "ru":
+        return `Я скопирую её на этот компьютер. Игра в интернете останется как есть.`;
+      case "vi":
+        return `Tôi sao chép nó về máy tính này. Trò chơi trên web vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `我会把它复制到这台电脑。网上的游戏保持不变。`;
+      case "zh-Hant":
+        return `我會把它複製到這台電腦。網路上的遊戲保持不變。`;
+      case "en-XA":
+        return `[Î çöþý îţ ţö ţĥîš çöɱþûţéŕ. Ţĥé ĝáɱé öñ ţĥé ŵéƀ šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I copy it to this computer. The game on the web stays as it is.‬`;
+    }
+    return `I copy it to this computer. The game on the web stays as it is.`;
   }
   function gameWhereElsewhere() {
     switch (currentLanguage()) {
@@ -214721,6 +215176,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Back`;
   }
+  function settingsAutomationBackToList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى المهام التلقائية`;
+      case "cs":
+        return `Zpět na automatické úkoly`;
+      case "de":
+        return `Zurück zu den automatischen Aufgaben`;
+      case "es":
+        return `Volver a las tareas automáticas`;
+      case "fr":
+        return `Retour aux tâches automatiques`;
+      case "ja":
+        return `自動ジョブに戻る`;
+      case "ko":
+        return `자동 작업으로 돌아가기`;
+      case "pl":
+        return `Wróć do automatycznych zadań`;
+      case "pt-BR":
+        return `Voltar às tarefas automáticas`;
+      case "ru":
+        return `Назад к автоматическим заданиям`;
+      case "vi":
+        return `Quay lại việc tự động`;
+      case "zh-Hans":
+        return `返回自动任务`;
+      case "zh-Hant":
+        return `返回自動任務`;
+      case "en-XA":
+        return `[Ɓáçķ ţö áûţöɱáţîç ĵöƀš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to automatic jobs‬`;
+    }
+    return `Back to automatic jobs`;
+  }
   function settingsAutomationBroughtNote(input2) {
     const runbook = input2.runbook;
     switch (currentLanguage()) {
@@ -215755,37 +216245,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `رسائل يتلقاها GM وفق جدول أو عند حدوث شيء. يمكنك أيضًا أن تطلب من GM إعداد واحدة.`;
+        return `ينفّذ الـ GM هذه المهام وحده. يمكنك أيضًا أن تقول له: «اختبر لعبتي كل صباح.»`;
       case "cs":
-        return `Zprávy, které váš GM dostává v naplánovaný čas nebo když se něco stane. Můžete také požádat svého GM, aby nějakou nastavil.`;
+        return `Tohle dělá váš GM sám. Můžete mu to i jen říct: „Každé ráno vyzkoušej moji hru.“`;
       case "de":
-        return `Nachrichten, die dein GM nach Zeitplan oder bei einem Ereignis bekommt. Du kannst deinen GM auch bitten, eine einzurichten.`;
+        return `Das macht dein GM von selbst. Du kannst es ihm auch einfach sagen: „Teste mein Spiel jeden Morgen.“`;
       case "es":
-        return `Indicaciones que tu GM recibe según una programación o cuando pasa algo. También puedes pedirle a tu GM que configure una.`;
+        return `Tu GM hace esto por su cuenta. También puedes decírselo: «Prueba mi juego cada mañana».`;
       case "fr":
-        return `Des consignes que votre GM reçoit selon une planification ou quand quelque chose se produit. Vous pouvez aussi demander à votre GM d’en créer une.`;
+        return `Votre GM fait cela tout seul. Vous pouvez aussi simplement lui dire : « Teste mon jeu chaque matin. »`;
       case "ja":
-        return `スケジュールに沿って、または何かが起きたときにGMに届くプロンプトです。GMに設定を頼むこともできます。`;
+        return `GM が自動で行います。「毎朝ゲームをテストして」と話しかけるだけでも作れます。`;
       case "ko":
-        return `일정에 따라 또는 어떤 일이 일어날 때 GM이 받는 메시지예요. GM에게 설정해 달라고 부탁할 수도 있어요.`;
+        return `GM이 스스로 하는 일입니다. “매일 아침 내 게임을 테스트해 줘”라고 말해도 됩니다.`;
       case "pl":
-        return `Wiadomości, które twój GM dostaje według harmonogramu lub gdy coś się wydarzy. Możesz też poprosić GM o skonfigurowanie automatyzacji.`;
+        return `Twój GM robi to sam. Możesz mu też po prostu powiedzieć: „Testuj moją grę każdego ranka”.`;
       case "pt-BR":
-        return `Pedidos que seu GM recebe em horários agendados ou quando algo acontece. Você também pode pedir ao seu GM para criar uma.`;
+        return `Seu GM faz isso sozinho. Você também pode só dizer: “Teste meu jogo toda manhã”.`;
       case "ru":
-        return `Сообщения, которые ваш GM получает по расписанию или когда что-то происходит. Можно и попросить GM настроить такую автоматизацию.`;
+        return `Ваш GM делает это сам. Можно и просто сказать: «Проверяй мою игру каждое утро».`;
       case "vi":
-        return `Các yêu cầu GM của bạn nhận theo lịch hoặc khi có sự kiện xảy ra. Bạn cũng có thể nhờ GM thiết lập.`;
+        return `GM của bạn tự làm những việc này. Bạn cũng có thể chỉ cần nói: “Thử game của tôi mỗi sáng.”`;
       case "zh-Hans":
-        return `按计划或在某事发生时发给你的 GM 的提示。你也可以让 GM 帮你设置一个。`;
+        return `你的 GM 会自己做这些事。你也可以直接告诉它：“每天早上测试我的游戏。”`;
       case "zh-Hant":
-        return `依排程或在某件事發生時傳給你的 GM 的提示。你也可以請 GM 幫你設定一個。`;
+        return `你的 GM 會自己做這些事。你也可以直接告訴它：「每天早上測試我的遊戲。」`;
       case "en-XA":
-        return `[Þŕöɱþţš ýöûŕ ĜṀ ĝéţš öñ á šçĥéðûļé öŕ ŵĥéñ šöɱéţĥîñĝ ĥáþþéñš. Ýöû çáñ áļšö ášķ ýöûŕ ĜṀ ţö šéţ öñé ûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ ðöéš ţĥéšé ƀý îţšéļƒ. Ýöû çáñ áļšö ĵûšţ ţéļļ îţ: “Ţéšţ ɱý ĝáɱé éṽéŕý ɱöŕñîñĝ.” ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Prompts your GM gets on a schedule or when something happens. You can also ask your GM to set one up.‬`;
+        return `‮Your GM does these by itself. You can also just tell it: “Test my game every morning.”‬`;
     }
-    return `Prompts your GM gets on a schedule or when something happens. You can also ask your GM to set one up.`;
+    return `Your GM does these by itself. You can also just tell it: “Test my game every morning.”`;
   }
   function settingsAutomationDetails() {
     switch (currentLanguage()) {
@@ -215895,37 +216385,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationEmpty() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد عمليات أتمتة بعد. أنشئ واحدة هنا، أو أخبر GM بما يجب تشغيله ومتى.`;
+        return `لا توجد مهام تلقائية بعد.`;
       case "cs":
-        return `Zatím žádné automatizace. Vytvořte si ji tady, nebo řekněte svému GM, co a kdy má spouštět.`;
+        return `Zatím žádné automatické úkoly.`;
       case "de":
-        return `Noch keine Automatisierungen. Erstell hier eine oder sag deinem GM, was wann laufen soll.`;
+        return `Noch keine automatischen Aufgaben.`;
       case "es":
-        return `Todavía no hay automatizaciones. Crea una aquí o dile a tu GM qué ejecutar y cuándo.`;
+        return `Aún no hay tareas automáticas.`;
       case "fr":
-        return `Aucune automatisation pour l’instant. Créez-en une ici, ou dites à votre GM quoi lancer et quand.`;
+        return `Aucune tâche automatique pour l’instant.`;
       case "ja":
-        return `自動化はまだありません。ここで作るか、何をいつ実行するかをGMに伝えてください。`;
+        return `自動ジョブはまだありません。`;
       case "ko":
-        return `아직 자동화가 없어요. 여기서 만들거나, GM에게 무엇을 언제 실행할지 말해 주세요.`;
+        return `아직 자동 작업이 없습니다.`;
       case "pl":
-        return `Nie ma jeszcze automatyzacji. Utwórz ją tutaj albo powiedz GM, co i kiedy ma uruchamiać.`;
+        return `Nie ma jeszcze automatycznych zadań.`;
       case "pt-BR":
-        return `Ainda não há automações. Crie uma aqui ou diga ao seu GM o que rodar e quando.`;
+        return `Ainda não há tarefas automáticas.`;
       case "ru":
-        return `Автоматизаций пока нет. Создайте её здесь или скажите GM, что и когда запускать.`;
+        return `Автоматических заданий пока нет.`;
       case "vi":
-        return `Chưa có tự động hóa nào. Hãy tạo tại đây, hoặc nói với GM cần chạy việc gì và vào lúc nào.`;
+        return `Chưa có việc tự động nào.`;
       case "zh-Hans":
-        return `还没有自动化。在这里新建一个，或告诉你的 GM 要运行什么、什么时候运行。`;
+        return `还没有自动任务。`;
       case "zh-Hant":
-        return `還沒有自動化。在這裡新增一個，或告訴你的 GM 要執行什麼、什麼時候執行。`;
+        return `還沒有自動任務。`;
       case "en-XA":
-        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé ĥéŕé, öŕ ţéļļ ýöûŕ ĜṀ ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö áûţöɱáţîç ĵöƀš ýéţ. ~~~~~~~~]`;
       case "ar-XB":
-        return `‮No automations yet. Make one here, or tell your GM what to run and when.‬`;
+        return `‮No automatic jobs yet.‬`;
     }
-    return `No automations yet. Make one here, or tell your GM what to run and when.`;
+    return `No automatic jobs yet.`;
   }
   function settingsAutomationEnable() {
     switch (currentLanguage()) {
@@ -218428,37 +218918,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationList() {
     switch (currentLanguage()) {
       case "ar":
-        return `عمليات الأتمتة`;
+        return `المهام التلقائية`;
       case "cs":
-        return `Automatizace`;
+        return `Automatické úkoly`;
       case "de":
-        return `Automatisierungen`;
+        return `Automatische Aufgaben`;
       case "es":
-        return `Automatizaciones`;
+        return `Tareas automáticas`;
       case "fr":
-        return `Automatisations`;
+        return `Tâches automatiques`;
       case "ja":
-        return `自動化`;
+        return `自動ジョブ`;
       case "ko":
-        return `자동화`;
+        return `자동 작업`;
       case "pl":
-        return `Automatyzacje`;
+        return `Automatyczne zadania`;
       case "pt-BR":
-        return `Automações`;
+        return `Tarefas automáticas`;
       case "ru":
-        return `Автоматизации`;
+        return `Автоматические задания`;
       case "vi":
-        return `Tự động hóa`;
+        return `Việc tự động`;
       case "zh-Hans":
-        return `自动化`;
+        return `自动任务`;
       case "zh-Hant":
-        return `自動化`;
+        return `自動任務`;
       case "en-XA":
-        return `[Åûţöɱáţîöñš ~~~~]`;
+        return `[Åûţöɱáţîç ĵöƀš ~~~~~]`;
       case "ar-XB":
-        return `‮Automations‬`;
+        return `‮Automatic jobs‬`;
     }
-    return `Automations`;
+    return `Automatic jobs`;
   }
   function settingsAutomationLocalTimeNote() {
     switch (currentLanguage()) {
@@ -218919,6 +219409,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Monday`;
   }
+  function settingsAutomationMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيارات أخرى`;
+      case "cs":
+        return `Další možnosti`;
+      case "de":
+        return `Weitere Optionen`;
+      case "es":
+        return `Más opciones`;
+      case "fr":
+        return `Plus d’options`;
+      case "ja":
+        return `その他のオプション`;
+      case "ko":
+        return `옵션 더 보기`;
+      case "pl":
+        return `Więcej opcji`;
+      case "pt-BR":
+        return `Mais opções`;
+      case "ru":
+        return `Другие параметры`;
+      case "vi":
+        return `Tùy chọn khác`;
+      case "zh-Hans":
+        return `更多选项`;
+      case "zh-Hant":
+        return `更多選項`;
+      case "en-XA":
+        return `[Ṁöŕé öþţîöñš ~~~~]`;
+      case "ar-XB":
+        return `‮More options‬`;
+    }
+    return `More options`;
+  }
   function settingsAutomationName() {
     switch (currentLanguage()) {
       case "ar":
@@ -218957,72 +219482,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationNamePlaceholder() {
     switch (currentLanguage()) {
       case "ar":
-        return `مراجعة أسبوعية`;
+        return `يؤخذ من كلماتك`;
       case "cs":
-        return `Týdenní přehled`;
+        return `Vznikne z vašich slov`;
       case "de":
-        return `Wochenrückblick`;
+        return `Entsteht aus deinen Worten`;
       case "es":
-        return `Revisión semanal`;
+        return `Sale de tus palabras`;
       case "fr":
-        return `Revue hebdomadaire`;
+        return `Tiré de vos mots`;
       case "ja":
-        return `毎週の振り返り`;
+        return `書いた言葉から付けます`;
       case "ko":
-        return `주간 검토`;
+        return `적은 말에서 만듭니다`;
       case "pl":
-        return `Przegląd tygodnia`;
+        return `Powstaje z twoich słów`;
       case "pt-BR":
-        return `Revisão semanal`;
+        return `Vem das suas palavras`;
       case "ru":
-        return `Еженедельный обзор`;
+        return `Берётся из ваших слов`;
       case "vi":
-        return `Rà soát hằng tuần`;
+        return `Lấy từ lời của bạn`;
       case "zh-Hans":
-        return `每周回顾`;
+        return `取自你写的话`;
       case "zh-Hant":
-        return `每週回顧`;
+        return `取自你寫的話`;
       case "en-XA":
-        return `[Ŵééķļý ŕéṽîéŵ ~~~~~]`;
+        return `[Ṁáðé ƒŕöɱ ýöûŕ ŵöŕðš ~~~~~~~]`;
       case "ar-XB":
-        return `‮Weekly review‬`;
+        return `‮Made from your words‬`;
     }
-    return `Weekly review`;
+    return `Made from your words`;
   }
   function settingsAutomationNew() {
     switch (currentLanguage()) {
       case "ar":
-        return `أتمتة جديدة`;
+        return `أضف مهمة`;
       case "cs":
-        return `Nová automatizace`;
+        return `Přidat úkol`;
       case "de":
-        return `Neue Automatisierung`;
+        return `Aufgabe hinzufügen`;
       case "es":
-        return `Nueva automatización`;
+        return `Añadir una tarea`;
       case "fr":
-        return `Nouvelle automatisation`;
+        return `Ajouter une tâche`;
       case "ja":
-        return `新しい自動化`;
+        return `ジョブを追加`;
       case "ko":
-        return `새 자동화`;
+        return `작업 추가`;
       case "pl":
-        return `Nowa automatyzacja`;
+        return `Dodaj zadanie`;
       case "pt-BR":
-        return `Nova automação`;
+        return `Adicionar uma tarefa`;
       case "ru":
-        return `Новая автоматизация`;
+        return `Добавить задание`;
       case "vi":
-        return `Tự động hóa mới`;
+        return `Thêm một việc`;
       case "zh-Hans":
-        return `新建自动化`;
+        return `添加任务`;
       case "zh-Hant":
-        return `新增自動化`;
+        return `新增任務`;
       case "en-XA":
-        return `[Ñéŵ áûţöɱáţîöñ ~~~~~]`;
+        return `[Åðð á ĵöƀ ~~~]`;
       case "ar-XB":
-        return `‮New automation‬`;
+        return `‮Add a job‬`;
     }
-    return `New automation`;
+    return `Add a job`;
   }
   function settingsAutomationNextRun() {
     switch (currentLanguage()) {
@@ -220048,41 +220573,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pick what happens.`;
   }
-  function settingsAutomationPickOne() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختر أتمتة لقراءتها أو تغييرها.`;
-      case "cs":
-        return `Vyberte automatizaci, kterou si chcete přečíst nebo změnit.`;
-      case "de":
-        return `Wähl eine Automatisierung, um sie zu lesen oder zu ändern.`;
-      case "es":
-        return `Elige una automatización para leerla o cambiarla.`;
-      case "fr":
-        return `Choisissez une automatisation pour la lire ou la modifier.`;
-      case "ja":
-        return `自動化を選ぶと、内容の確認や変更ができます。`;
-      case "ko":
-        return `읽거나 바꿀 자동화를 고르세요.`;
-      case "pl":
-        return `Wybierz automatyzację, aby ją przeczytać lub zmienić.`;
-      case "pt-BR":
-        return `Escolha uma automação para ler ou alterar.`;
-      case "ru":
-        return `Выберите автоматизацию, чтобы посмотреть или изменить её.`;
-      case "vi":
-        return `Chọn một tự động hóa để xem hoặc chỉnh sửa.`;
-      case "zh-Hans":
-        return `选择一项自动化来查看或更改。`;
-      case "zh-Hant":
-        return `選擇一項自動化來查看或變更。`;
-      case "en-XA":
-        return `[Þîçķ áñ áûţöɱáţîöñ ţö ŕéáð öŕ çĥáñĝé îţ. ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Pick an automation to read or change it.‬`;
-    }
-    return `Pick an automation to read or change it.`;
-  }
   function settingsAutomationPickTime() {
     switch (currentLanguage()) {
       case "ar":
@@ -220227,37 +220717,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationPrompt() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما تقوله لـ GM`;
+        return `ماذا يجب أن يفعل الـ GM؟`;
       case "cs":
-        return `Řekněte svému GM`;
+        return `Co má váš GM dělat?`;
       case "de":
-        return `Sag deinem GM`;
+        return `Was soll dein GM tun?`;
       case "es":
-        return `Dile a tu GM`;
+        return `¿Qué debe hacer tu GM?`;
       case "fr":
-        return `Dites à votre GM`;
+        return `Que doit faire votre GM ?`;
       case "ja":
-        return `GMに伝えること`;
+        return `GM に何をしてもらいますか？`;
       case "ko":
-        return `GM에게 전할 말`;
+        return `GM이 무엇을 할까요?`;
       case "pl":
-        return `Powiedz GM`;
+        return `Co ma zrobić twój GM?`;
       case "pt-BR":
-        return `Diga ao seu GM`;
+        return `O que seu GM deve fazer?`;
       case "ru":
-        return `Сообщение GM`;
+        return `Что должен сделать ваш GM?`;
       case "vi":
-        return `Yêu cầu gửi GM`;
+        return `GM của bạn nên làm gì?`;
       case "zh-Hans":
-        return `告诉你的 GM`;
+        return `你的 GM 要做什么？`;
       case "zh-Hant":
-        return `告訴你的 GM`;
+        return `你的 GM 要做什麼？`;
       case "en-XA":
-        return `[Ţéļļ ýöûŕ ĜṀ ~~~~]`;
+        return `[Ŵĥáţ šĥöûļð ýöûŕ ĜṀ ðö? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tell your GM‬`;
+        return `‮What should your GM do?‬`;
     }
-    return `Tell your GM`;
+    return `What should your GM do?`;
   }
   function settingsAutomationPromptAsSent() {
     switch (currentLanguage()) {
@@ -220297,37 +220787,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationPromptPlaceholder() {
     switch (currentLanguage()) {
       case "ar":
-        return `راجع مهامي المفتوحة واقترح أولويات هذا الأسبوع.`;
+        return `العب أحدث نسخة وأخبرني بما تعطّل.`;
       case "cs":
-        return `Projít mé otevřené úkoly a navrhnout priority na tento týden.`;
+        return `Zahraj si nejnovější verzi a řekni mi, co se rozbilo.`;
       case "de":
-        return `Sieh dir meine offenen Aufgaben an und schlag die Prioritäten für diese Woche vor.`;
+        return `Spiel die neueste Version und sag mir, was kaputt ist.`;
       case "es":
-        return `Revisa mis tareas abiertas y sugiere las prioridades de esta semana.`;
+        return `Juega la versión más nueva y dime qué se rompió.`;
       case "fr":
-        return `Passez en revue mes tâches ouvertes et proposez les priorités de cette semaine.`;
+        return `Joue à la dernière version et dis-moi ce qui ne marche plus.`;
       case "ja":
-        return `未完了のタスクを確認して、今週の優先事項を提案してください。`;
+        return `最新版を遊んで、壊れたところを教えて。`;
       case "ko":
-        return `열려 있는 작업을 검토하고 이번 주 우선순위를 제안해 줘.`;
+        return `최신 버전을 플레이하고 무엇이 고장 났는지 알려 줘.`;
       case "pl":
-        return `Przejrzyj moje otwarte zadania i zaproponuj priorytety na ten tydzień.`;
+        return `Zagraj w najnowszą wersję i powiedz mi, co się zepsuło.`;
       case "pt-BR":
-        return `Revise minhas tarefas abertas e sugira as prioridades desta semana.`;
+        return `Jogue a versão mais nova e me diga o que quebrou.`;
       case "ru":
-        return `Просмотреть мои открытые задачи и предложить приоритеты на эту неделю.`;
+        return `Сыграй в новейшую версию и скажи, что сломалось.`;
       case "vi":
-        return `Xem lại các tác vụ đang mở của tôi và gợi ý ưu tiên cho tuần này.`;
+        return `Chơi bản mới nhất và cho tôi biết chỗ nào hỏng.`;
       case "zh-Hans":
-        return `查看我未完成的任务，并建议本周的优先事项。`;
+        return `玩一玩最新版本，告诉我哪里坏了。`;
       case "zh-Hant":
-        return `看看我未完成的任務，並建議這週的優先事項。`;
+        return `玩一玩最新版本，告訴我哪裡壞了。`;
       case "en-XA":
-        return `[Ŕéṽîéŵ ɱý öþéñ ţášķš áñð šûĝĝéšţ ţĥîš ŵééķ'š þŕîöŕîţîéš. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þļáý ţĥé ñéŵéšţ ṽéŕšîöñ áñð ţéļļ ɱé ŵĥáţ ƀŕöķé. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Review my open tasks and suggest this week's priorities.‬`;
+        return `‮Play the newest version and tell me what broke.‬`;
     }
-    return `Review my open tasks and suggest this week's priorities.`;
+    return `Play the newest version and tell me what broke.`;
   }
   function settingsAutomationRemoveTime(input2) {
     const time2 = input2.time;
@@ -221227,37 +221717,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationSearch() {
     switch (currentLanguage()) {
       case "ar":
-        return `البحث في عمليات الأتمتة`;
+        return `ابحث عن مهمة`;
       case "cs":
-        return `Hledat automatizace`;
+        return `Najít úkol`;
       case "de":
-        return `Automatisierungen durchsuchen`;
+        return `Aufgabe finden`;
       case "es":
-        return `Buscar automatizaciones`;
+        return `Buscar una tarea`;
       case "fr":
-        return `Rechercher des automatisations`;
+        return `Trouver une tâche`;
       case "ja":
-        return `自動化を検索`;
+        return `ジョブを探す`;
       case "ko":
-        return `자동화 검색`;
+        return `작업 찾기`;
       case "pl":
-        return `Szukaj automatyzacji`;
+        return `Znajdź zadanie`;
       case "pt-BR":
-        return `Buscar automações`;
+        return `Encontrar uma tarefa`;
       case "ru":
-        return `Поиск автоматизаций`;
+        return `Найти задание`;
       case "vi":
-        return `Tìm tự động hóa`;
+        return `Tìm một việc`;
       case "zh-Hans":
-        return `搜索自动化`;
+        return `查找任务`;
       case "zh-Hant":
-        return `搜尋自動化`;
+        return `尋找任務`;
       case "en-XA":
-        return `[Šéáŕçĥ áûţöɱáţîöñš ~~~~~~]`;
+        return `[Ƒîñð á ĵöƀ ~~~~]`;
       case "ar-XB":
-        return `‮Search automations‬`;
+        return `‮Find a job‬`;
     }
-    return `Search automations`;
+    return `Find a job`;
   }
   function settingsAutomationSetUpByFirstMate() {
     switch (currentLanguage()) {
@@ -221894,37 +222384,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationTurnOnQuestion() {
     switch (currentLanguage()) {
       case "ar":
-        return `تشغيل هذه الأتمتة؟`;
+        return `هل تريد تشغيل هذه المهمة؟`;
       case "cs":
-        return `Zapnout tuto automatizaci?`;
+        return `Zapnout tento úkol?`;
       case "de":
-        return `Diese Automatisierung einschalten?`;
+        return `Diese Aufgabe einschalten?`;
       case "es":
-        return `¿Activar esta automatización?`;
+        return `¿Activar esta tarea?`;
       case "fr":
-        return `Activer cette automatisation ?`;
+        return `Activer cette tâche ?`;
       case "ja":
-        return `この自動化をオンにしますか？`;
+        return `このジョブをオンにしますか？`;
       case "ko":
-        return `이 자동화를 켤까요?`;
+        return `이 작업을 켤까요?`;
       case "pl":
-        return `Włączyć tę automatyzację?`;
+        return `Włączyć to zadanie?`;
       case "pt-BR":
-        return `Ativar esta automação?`;
+        return `Ativar esta tarefa?`;
       case "ru":
-        return `Включить эту автоматизацию?`;
+        return `Включить это задание?`;
       case "vi":
-        return `Bật tự động hóa này?`;
+        return `Bật việc này?`;
       case "zh-Hans":
-        return `打开这项自动化？`;
+        return `要开启这个任务吗？`;
       case "zh-Hant":
-        return `要開啟這項自動化嗎？`;
+        return `要開啟這個任務嗎？`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîöñ? ~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥîš ĵöƀ? ~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on this automation?‬`;
+        return `‮Turn on this job?‬`;
     }
-    return `Turn on this automation?`;
+    return `Turn on this job?`;
   }
   function settingsAutomationUnreadable() {
     switch (currentLanguage()) {
@@ -383392,6 +383882,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeaChange,
+    gameIdeaName1,
+    gameIdeaName2,
+    gameIdeaName3,
+    gameIdeaName4,
+    gameIdeaName5,
+    gameIdeaName6,
+    gameIdeaName7,
+    gameIdeaName8,
+    gameIdeaName9,
     gameIdeasMore,
     gameIdeasTitle,
     gameKeepGoing,
@@ -383657,6 +384156,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameWayExisting,
     gameWayHelp,
     gameWayIdea,
+    gameWebFailed,
+    gameWebGet,
+    gameWebTitle,
+    gameWebWhy,
     gameWhereElsewhere,
     gameWherePick,
     gameWhereTitle,
@@ -386098,6 +386601,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceWashValue,
     settingsAutomationAddTime,
     settingsAutomationBack,
+    settingsAutomationBackToList,
     settingsAutomationBroughtNote,
     settingsAutomationCancelCleared,
     settingsAutomationCancelEdited,
@@ -386209,6 +386713,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationMissedTime,
     settingsAutomationMon,
     settingsAutomationMonday,
+    settingsAutomationMore,
     settingsAutomationName,
     settingsAutomationNamePlaceholder,
     settingsAutomationNew,
@@ -386241,7 +386746,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationPickDateTime,
     settingsAutomationPickDays,
     settingsAutomationPickEvent,
-    settingsAutomationPickOne,
     settingsAutomationPickTime,
     settingsAutomationPreview,
     settingsAutomationPreviewNext,
@@ -393167,6 +393671,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeaChange": [],
+    "gameIdeaName1": [],
+    "gameIdeaName2": [],
+    "gameIdeaName3": [],
+    "gameIdeaName4": [],
+    "gameIdeaName5": [],
+    "gameIdeaName6": [],
+    "gameIdeaName7": [],
+    "gameIdeaName8": [],
+    "gameIdeaName9": [],
     "gameIdeasMore": [],
     "gameIdeasTitle": [],
     "gameKeepGoing": [],
@@ -393432,6 +393945,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameWayExisting": [],
     "gameWayHelp": [],
     "gameWayIdea": [],
+    "gameWebFailed": [],
+    "gameWebGet": [],
+    "gameWebTitle": [],
+    "gameWebWhy": [],
     "gameWhereElsewhere": [],
     "gameWherePick": [],
     "gameWhereTitle": [],
@@ -395873,6 +396390,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceWashValue": ["percent"],
     "settingsAutomationAddTime": [],
     "settingsAutomationBack": [],
+    "settingsAutomationBackToList": [],
     "settingsAutomationBroughtNote": ["runbook"],
     "settingsAutomationCancelCleared": [],
     "settingsAutomationCancelEdited": [],
@@ -395984,6 +396502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationMissedTime": [],
     "settingsAutomationMon": [],
     "settingsAutomationMonday": [],
+    "settingsAutomationMore": [],
     "settingsAutomationName": [],
     "settingsAutomationNamePlaceholder": [],
     "settingsAutomationNew": [],
@@ -396016,7 +396535,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationPickDateTime": [],
     "settingsAutomationPickDays": [],
     "settingsAutomationPickEvent": [],
-    "settingsAutomationPickOne": [],
     "settingsAutomationPickTime": [],
     "settingsAutomationPreview": [],
     "settingsAutomationPreviewNext": ["dates"],
@@ -406835,10 +407353,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function overLimit(group) {
     return typedOf(pickedWriteIn(group)).length > WRITTEN_MAX;
   }
-  // A picked Something else holds the default until its field has words that
-  // fit, even on a question the captain may skip: empty words answer nothing,
-  // and no button sends a cut answer.
-  function waitsForWords(group) {
+  // A picked Something else with no words says nothing yet, and too many
+  // words cannot be sent, so the question waits on the field either way.
+  function waitsOnField(group) {
     var row = pickedWriteIn(group);
     return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
   }
@@ -406847,7 +407364,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
   function focusUnpicked() {
-    var group = questions().find(function (group) { return waitsForWords(group) || (group.required && !hasAnswer(answerOf(group))); });
+    var group = questions().find(function (group) { return waitsOnField(group) || (group.required && !hasAnswer(answerOf(group))); });
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
@@ -407068,7 +407585,9 @@ ${FRAME_PAGES_SCRIPT}
       var answer = answerOf(group, seq !== undefined);
       answers.push(answer);
       if (answer.skipped) defaults += 1;
-      if ((!group.required || hasAnswer(answer)) && !waitsForWords(group)) answered += 1;
+      // A Something else past its limit holds the default even on a
+      // question the captain may skip, so no button sends a cut answer.
+      if ((!group.required || hasAnswer(answer)) && !waitsOnField(group)) answered += 1;
       if (answer.changed) changed += 1;
       // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
@@ -410469,7 +410988,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-9l0UlRsR6bSU5iI8pFVBNM7kgnxcUPh+7hPv6Pkn1kQ=";
+  const FRAME_BRIDGE_SHA256 = "sha256-v0ypL9ha2bwEmtaf9PiWpcsUYosBRgcg8dLpbGcDzek=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

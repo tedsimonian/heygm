@@ -3296,6 +3296,15 @@
     <string name="gameIdea8">Eres un fantasma que solo puede mover cosas cuando nadie mira.</string>
     <string name="gameIdea9">Cruzas un desierto en una casa gigante que camina, y cada pieza que arreglas frena otra.</string>
     <string name="gameIdeaChange">Puedes cambiar cada palabra.</string>
+    <string name="gameIdeaName1">Correo de polillas</string>
+    <string name="gameIdeaName2">Sobre la inundación</string>
+    <string name="gameIdeaName3">Una sola vela</string>
+    <string name="gameIdeaName4">Objetos perdidos</string>
+    <string name="gameIdeaName5">Viejos héroes</string>
+    <string name="gameIdeaName6">Gran bola de nieve</string>
+    <string name="gameIdeaName7">Mercado nocturno</string>
+    <string name="gameIdeaName8">Fantasma discreto</string>
+    <string name="gameIdeaName9">La casa andante</string>
     <string name="gameIdeasMore">Tres ideas más</string>
     <string name="gameIdeasTitle">¿Cuál te da curiosidad?</string>
     <string name="gameKeepGoing">Seguir con un juego</string>
@@ -3561,6 +3570,10 @@
     <string name="gameWayExisting">Empezar con un juego que ya existe</string>
     <string name="gameWayHelp">Ayúdame a encontrar una idea</string>
     <string name="gameWayIdea">Empezar con una idea</string>
+    <string name="gameWebFailed">No pude traer un juego de ahí. Revisa la dirección y que tengas permiso para abrirlo.</string>
+    <string name="gameWebGet">Traer mi juego</string>
+    <string name="gameWebTitle">¿Cuál es su dirección web?</string>
+    <string name="gameWebWhy">Lo copio a este ordenador. El juego de la web se queda como está.</string>
     <string name="gameWhereElsewhere">La carpeta está en el ordenador donde funciona HeyGM, así que elígela allí.</string>
     <string name="gameWherePick">Elegir su carpeta</string>
     <string name="gameWhereTitle">¿Dónde está tu juego?</string>

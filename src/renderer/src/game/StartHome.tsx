@@ -10,6 +10,7 @@ import { isView } from "../devices/viewWords";
 import { FileChips, readFiles, withFiles } from "./addedFiles";
 import { GmPicture } from "./GmPicture";
 import {
+  fetchExisting,
   findExisting,
   justTalk,
   openExisting,
@@ -29,7 +30,8 @@ type Sheet =
   | { kind: "ideas"; from: number }
   | { kind: "sure" }
   | { kind: "existing" }
-  | { kind: "found"; path: string; found: FoundGame };
+  | { kind: "web" }
+  | { kind: "found"; path: string; found: FoundGame; repoId?: string };
 
 /**
  * Where every game starts (docs/game-path.md, "The start"): one box for the
@@ -264,10 +266,10 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                     variant="secondary"
                     size="lg"
                     data-game-clone=""
+                    disabled={busy}
                     onClick={() => {
-                      const shell = useShellStore.getState();
-                      shell.setView("home");
-                      shell.beginDraft(m.welcomeStarterCloneWords());
+                      useGamePath.setState({ error: null });
+                      setSheet({ kind: "web" });
                     }}
                   >
                     {m.gameWhereWeb()}
@@ -277,6 +279,16 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   </Button>
                 </div>
               </>
+            )}
+            {sheet.kind === "web" && (
+              <OnTheWeb
+                problem={problem}
+                onFound={(one) => setSheet({ kind: "found", ...one })}
+                onBack={() => {
+                  useGamePath.setState({ error: null });
+                  setSheet({ kind: "existing" });
+                }}
+              />
             )}
             {sheet.kind === "found" && (
               <Found {...sheet} problem={problem} onOther={() => setSheet({ kind: "existing" })} />
@@ -295,9 +307,12 @@ function SheetFrame({ onClose, children }: { onClose: () => void; children: Reac
   // A button that is off while the app works lets go of the keyboard, so it is given back after.
   useEffect(() => {
     if (busy || root.current?.contains(document.activeElement)) return;
-    root.current
-      ?.querySelector<HTMLElement>(".fm-game-foot button:enabled, .fm-game-option")
-      ?.focus();
+    const first = (what: string) => root.current?.querySelector<HTMLElement>(what);
+    // The words to correct or the choice already made comes before any button.
+    (
+      first(".fm-game-text, input:checked") ??
+      first(".fm-game-foot button:enabled, .fm-game-option")
+    )?.focus();
   }, [busy]);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape goes back from any of its controls
@@ -376,14 +391,75 @@ const HOW_FAR: readonly { at: PathStepId; title: () => string; sub: () => string
   { at: "polish", title: m.gameFarNearly, sub: m.gameFarNearlySub },
 ];
 
+/** The longest address the box takes; a browser's own bar holds about as much. */
+const WEB_ADDRESS_MAX = 2000;
+// i18n-exempt: an address looks the same in every language
+const WEB_ADDRESS_LIKE = "https://github.com/you/your-game";
+
+/** Asks where a game on the web is, and copies it here (docs/game-path.md, "The start"). */
+function OnTheWeb({
+  problem,
+  onFound,
+  onBack,
+}: {
+  problem: ReactNode;
+  onFound: (found: NonNullable<Awaited<ReturnType<typeof fetchExisting>>>) => void;
+  onBack: () => void;
+}) {
+  const busy = useGamePath((s) => s.busy);
+  const talking = useTalking();
+  const [address, setAddress] = useState("");
+  const id = useId();
+  const ready = address.trim() !== "" && fits(address, WEB_ADDRESS_MAX) && !talking && !busy;
+  const get = () => {
+    if (ready) void fetchExisting(address).then((one) => one && onFound(one));
+  };
+  return (
+    <>
+      <h1 className="fm-game-title">
+        <label htmlFor={id}>{m.gameWebTitle()}</label>
+      </h1>
+      <p className="fm-game-why">{m.gameWebWhy()}</p>
+      <TextBox
+        id={id}
+        marker="web"
+        single
+        autoFocus
+        value={address}
+        max={WEB_ADDRESS_MAX}
+        hint={WEB_ADDRESS_LIKE}
+        onChange={setAddress}
+        onEnter={get}
+      />
+      {problem}
+      <div className="fm-game-foot">
+        <Button
+          size="lg"
+          pending={busy}
+          disabled={!ready && !busy}
+          data-game-web-get=""
+          onClick={get}
+        >
+          {m.gameWebGet()}
+        </Button>
+        <Button variant="ghost" size="lg" disabled={busy} onClick={onBack}>
+          {m.gameBack()}
+        </Button>
+      </div>
+    </>
+  );
+}
+
 function Found({
   path,
   found,
+  repoId,
   problem,
   onOther,
 }: {
   path: string;
   found: FoundGame;
+  repoId?: string;
   problem: ReactNode;
   onOther: () => void;
 }) {
@@ -420,7 +496,7 @@ function Found({
           size="lg"
           pending={busy}
           data-game-open-existing=""
-          onClick={() => void openExisting({ path, found }, at)}
+          onClick={() => void openExisting({ path, found, ...(repoId ? { repoId } : {}) }, at)}
         >
           {m.gameFoundOpen()}
         </Button>

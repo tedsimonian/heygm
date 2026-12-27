@@ -3296,6 +3296,15 @@
     <string name="gameIdea8">Vous êtes un fantôme qui ne peut déplacer les objets que lorsque personne ne regarde.</string>
     <string name="gameIdea9">Vous traversez un désert dans une maison géante qui marche, et chaque pièce réparée en ralentit une autre.</string>
     <string name="gameIdeaChange">Vous pouvez en changer chaque mot.</string>
+    <string name="gameIdeaName1">Courrier des papillons</string>
+    <string name="gameIdeaName2">Au-dessus des eaux</string>
+    <string name="gameIdeaName3">Une seule bougie</string>
+    <string name="gameIdeaName4">Objets trouvés</string>
+    <string name="gameIdeaName5">Vieux héros</string>
+    <string name="gameIdeaName6">Grosse boule de neige</string>
+    <string name="gameIdeaName7">Marché de nuit</string>
+    <string name="gameIdeaName8">Fantôme discret</string>
+    <string name="gameIdeaName9">La maison qui marche</string>
     <string name="gameIdeasMore">Trois autres idées</string>
     <string name="gameIdeasTitle">Lequel vous rend curieux ?</string>
     <string name="gameKeepGoing">Continuer un jeu</string>
@@ -3561,6 +3570,10 @@
     <string name="gameWayExisting">Partir d’un jeu existant</string>
     <string name="gameWayHelp">M’aider à trouver une idée</string>
     <string name="gameWayIdea">Partir d’une idée</string>
+    <string name="gameWebFailed">Je n’ai pas pu récupérer de jeu à cette adresse. Vérifiez l’adresse et que vous avez le droit de l’ouvrir.</string>
+    <string name="gameWebGet">Récupérer mon jeu</string>
+    <string name="gameWebTitle">Quelle est son adresse web ?</string>
+    <string name="gameWebWhy">Je le copie sur cet ordinateur. Le jeu sur le web reste comme il est.</string>
     <string name="gameWhereElsewhere">Le dossier est sur l’ordinateur où tourne HeyGM. Choisissez-le là-bas.</string>
     <string name="gameWherePick">Choisir son dossier</string>
     <string name="gameWhereTitle">Où est votre jeu ?</string>

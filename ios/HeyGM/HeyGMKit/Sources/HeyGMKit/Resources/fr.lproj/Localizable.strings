@@ -2773,6 +2773,15 @@
 "gameIdea8" = "Vous êtes un fantôme qui ne peut déplacer les objets que lorsque personne ne regarde.";
 "gameIdea9" = "Vous traversez un désert dans une maison géante qui marche, et chaque pièce réparée en ralentit une autre.";
 "gameIdeaChange" = "Vous pouvez en changer chaque mot.";
+"gameIdeaName1" = "Courrier des papillons";
+"gameIdeaName2" = "Au-dessus des eaux";
+"gameIdeaName3" = "Une seule bougie";
+"gameIdeaName4" = "Objets trouvés";
+"gameIdeaName5" = "Vieux héros";
+"gameIdeaName6" = "Grosse boule de neige";
+"gameIdeaName7" = "Marché de nuit";
+"gameIdeaName8" = "Fantôme discret";
+"gameIdeaName9" = "La maison qui marche";
 "gameIdeasMore" = "Trois autres idées";
 "gameIdeasTitle" = "Lequel vous rend curieux ?";
 "gameKeepGoing" = "Continuer un jeu";
@@ -3038,6 +3047,10 @@
 "gameWayExisting" = "Partir d’un jeu existant";
 "gameWayHelp" = "M’aider à trouver une idée";
 "gameWayIdea" = "Partir d’une idée";
+"gameWebFailed" = "Je n’ai pas pu récupérer de jeu à cette adresse. Vérifiez l’adresse et que vous avez le droit de l’ouvrir.";
+"gameWebGet" = "Récupérer mon jeu";
+"gameWebTitle" = "Quelle est son adresse web ?";
+"gameWebWhy" = "Je le copie sur cet ordinateur. Le jeu sur le web reste comme il est.";
 "gameWhereElsewhere" = "Le dossier est sur l’ordinateur où tourne HeyGM. Choisissez-le là-bas.";
 "gameWherePick" = "Choisir son dossier";
 "gameWhereTitle" = "Où est votre jeu ?";

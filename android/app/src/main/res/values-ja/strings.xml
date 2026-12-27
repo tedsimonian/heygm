@@ -3088,6 +3088,15 @@
     <string name="gameIdea8">あなたは幽霊。誰も見ていないときだけ物を動かせます。</string>
     <string name="gameIdea9">歩く巨大な家で砂漠を渡ります。どこかを直すたびに、別のどこかが遅くなります。</string>
     <string name="gameIdeaChange">どの言葉も変えられます。</string>
+    <string name="gameIdeaName1">蛾の郵便屋さん</string>
+    <string name="gameIdeaName2">洪水の上へ</string>
+    <string name="gameIdeaName3">一本のろうそく</string>
+    <string name="gameIdeaName4">忘れ物センター</string>
+    <string name="gameIdeaName5">老いた英雄たち</string>
+    <string name="gameIdeaName6">大きな雪玉</string>
+    <string name="gameIdeaName7">夜の市場</string>
+    <string name="gameIdeaName8">静かな幽霊</string>
+    <string name="gameIdeaName9">歩く家</string>
     <string name="gameIdeasMore">ほかのアイデアを 3 つ見る</string>
     <string name="gameIdeasTitle">どれが気になりますか？</string>
     <string name="gameKeepGoing">ゲームの続きをする</string>
@@ -3353,6 +3362,10 @@
     <string name="gameWayExisting">今あるゲームから始める</string>
     <string name="gameWayHelp">アイデア探しを手伝ってもらう</string>
     <string name="gameWayIdea">アイデアから始める</string>
+    <string name="gameWebFailed">そこからゲームを取り込めませんでした。アドレスと、開く権限があるかを確認してください。</string>
+    <string name="gameWebGet">ゲームを取り込む</string>
+    <string name="gameWebTitle">ウェブのアドレスは何ですか？</string>
+    <string name="gameWebWhy">このパソコンにコピーします。ウェブ上のゲームはそのままです。</string>
     <string name="gameWhereElsewhere">フォルダーは HeyGM が動いているパソコンにあるので、そちらで選んでください。</string>
     <string name="gameWherePick">フォルダーを選ぶ</string>
     <string name="gameWhereTitle">ゲームはどこにありますか？</string>

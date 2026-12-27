@@ -9,7 +9,7 @@
  * tool, and the test reads the card as shown, the record and what the
  * crewmate heard.
  */
-import { CARD_LEAVE, DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import { CARD_LEAVE, DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import {
@@ -21,7 +21,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
-import { DECLINE_WORDS } from "./captainWakes";
+import { NEW_CHOICES_WORDS } from "./captainWakes";
 import type { CrewmateSpec } from "./crewSession";
 
 fakeCrewTimersEachTest();

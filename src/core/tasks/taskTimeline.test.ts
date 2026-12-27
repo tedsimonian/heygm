@@ -857,8 +857,8 @@ it("words a record's own event lines and an offer's recommended mark in the wind
     "Merged pull request #612.",
   ];
   expect(own(record)).toEqual(english);
-  // The offer keeps its buttons in the order the card drew them, the default beside Decline.
-  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nDecline");
+  // The offer keeps its buttons in the order the card drew them, the default beside Other choices.
+  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nOther choices");
   // Agents read the same entries, in English, whatever the home speaks.
   const read = inLanguage("fr", () => world.timeline.sources("events"));
   expect(
@@ -875,8 +875,8 @@ it("words a record's own event lines and an offer's recommended mark in the wind
     "Demande de tirage #612 ouverte.",
     "Demande de tirage #612 fusionnée.",
   ]);
-  // The author's labels stay as written; the mark and the app's Decline are worded.
-  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nRefuser");
+  // The author's labels stay as written; the mark and the app's Other choices are worded.
+  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nD’autres choix");
   // The Activity row's link names the pull request in the worded line.
   const opened = french.activityLog.find((row) => row.kind === "pr_opened");
   expect(

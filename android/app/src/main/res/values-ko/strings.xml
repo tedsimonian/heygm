@@ -3088,6 +3088,15 @@
     <string name="gameIdea8">아무도 보지 않을 때만 물건을 움직일 수 있는 유령이에요.</string>
     <string name="gameIdea9">걸어 다니는 거대한 집으로 사막을 건너는데, 한 곳을 고칠 때마다 다른 곳이 느려져요.</string>
     <string name="gameIdeaChange">모든 단어를 바꿀 수 있어요.</string>
+    <string name="gameIdeaName1">나방 우체부</string>
+    <string name="gameIdeaName2">홍수 위로</string>
+    <string name="gameIdeaName3">촛불 하나</string>
+    <string name="gameIdeaName4">분실물 센터</string>
+    <string name="gameIdeaName5">늙은 영웅들</string>
+    <string name="gameIdeaName6">커다란 눈덩이</string>
+    <string name="gameIdeaName7">야시장</string>
+    <string name="gameIdeaName8">조용한 유령</string>
+    <string name="gameIdeaName9">걷는 집</string>
     <string name="gameIdeasMore">아이디어 세 개 더</string>
     <string name="gameIdeasTitle">어떤 것이 궁금한가요?</string>
     <string name="gameKeepGoing">만들던 게임 계속하기</string>
@@ -3353,6 +3362,10 @@
     <string name="gameWayExisting">이미 있는 게임으로 시작하기</string>
     <string name="gameWayHelp">아이디어 찾기 도와주세요</string>
     <string name="gameWayIdea">아이디어로 시작하기</string>
+    <string name="gameWebFailed">거기에서 게임을 가져오지 못했어요. 주소와 열 수 있는 권한이 있는지 확인해 주세요.</string>
+    <string name="gameWebGet">내 게임 가져오기</string>
+    <string name="gameWebTitle">게임의 웹 주소가 무엇인가요?</string>
+    <string name="gameWebWhy">이 컴퓨터로 복사해요. 웹에 있는 게임은 그대로 남아요.</string>
     <string name="gameWhereElsewhere">폴더는 HeyGM이 실행되는 컴퓨터에 있으니 거기에서 고르세요.</string>
     <string name="gameWherePick">폴더 고르기</string>
     <string name="gameWhereTitle">게임이 어디에 있나요?</string>

@@ -3088,6 +3088,15 @@
     <string name="gameIdea8">你是一个幽灵，只有在没人看的时候才能移动东西。</string>
     <string name="gameIdea9">你坐着一座会走路的巨大房子穿越沙漠，每修好一个部件，就会拖慢另一个。</string>
     <string name="gameIdeaChange">每个字都可以改。</string>
+    <string name="gameIdeaName1">飞蛾邮差</string>
+    <string name="gameIdeaName2">洪水之上</string>
+    <string name="gameIdeaName3">一支蜡烛</string>
+    <string name="gameIdeaName4">失物招领处</string>
+    <string name="gameIdeaName5">迟暮英雄</string>
+    <string name="gameIdeaName6">大雪球</string>
+    <string name="gameIdeaName7">夜市</string>
+    <string name="gameIdeaName8">安静的幽灵</string>
+    <string name="gameIdeaName9">行走的房子</string>
     <string name="gameIdeasMore">再来三个想法</string>
     <string name="gameIdeasTitle">哪个让你好奇？</string>
     <string name="gameKeepGoing">继续做一个游戏</string>
@@ -3353,6 +3362,10 @@
     <string name="gameWayExisting">从已有的游戏开始</string>
     <string name="gameWayHelp">帮我找个想法</string>
     <string name="gameWayIdea">从一个想法开始</string>
+    <string name="gameWebFailed">没能从那里获取游戏。请检查网址，以及你是否有权打开它。</string>
+    <string name="gameWebGet">获取我的游戏</string>
+    <string name="gameWebTitle">它的网址是什么？</string>
+    <string name="gameWebWhy">我会把它复制到这台电脑。网上的游戏保持不变。</string>
     <string name="gameWhereElsewhere">文件夹在运行 HeyGM 的电脑上，请在那里选择。</string>
     <string name="gameWherePick">选择文件夹</string>
     <string name="gameWhereTitle">你的游戏在哪里？</string>

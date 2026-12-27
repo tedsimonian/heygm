@@ -2773,6 +2773,15 @@
 "gameIdea8" = "あなたは幽霊。誰も見ていないときだけ物を動かせます。";
 "gameIdea9" = "歩く巨大な家で砂漠を渡ります。どこかを直すたびに、別のどこかが遅くなります。";
 "gameIdeaChange" = "どの言葉も変えられます。";
+"gameIdeaName1" = "蛾の郵便屋さん";
+"gameIdeaName2" = "洪水の上へ";
+"gameIdeaName3" = "一本のろうそく";
+"gameIdeaName4" = "忘れ物センター";
+"gameIdeaName5" = "老いた英雄たち";
+"gameIdeaName6" = "大きな雪玉";
+"gameIdeaName7" = "夜の市場";
+"gameIdeaName8" = "静かな幽霊";
+"gameIdeaName9" = "歩く家";
 "gameIdeasMore" = "ほかのアイデアを 3 つ見る";
 "gameIdeasTitle" = "どれが気になりますか？";
 "gameKeepGoing" = "ゲームの続きをする";
@@ -3038,6 +3047,10 @@
 "gameWayExisting" = "今あるゲームから始める";
 "gameWayHelp" = "アイデア探しを手伝ってもらう";
 "gameWayIdea" = "アイデアから始める";
+"gameWebFailed" = "そこからゲームを取り込めませんでした。アドレスと、開く権限があるかを確認してください。";
+"gameWebGet" = "ゲームを取り込む";
+"gameWebTitle" = "ウェブのアドレスは何ですか？";
+"gameWebWhy" = "このパソコンにコピーします。ウェブ上のゲームはそのままです。";
 "gameWhereElsewhere" = "フォルダーは HeyGM が動いているパソコンにあるので、そちらで選んでください。";
 "gameWherePick" = "フォルダーを選ぶ";
 "gameWhereTitle" = "ゲームはどこにありますか？";

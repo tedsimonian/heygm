@@ -11,7 +11,15 @@ import type { AddedFile } from "../game/addedFiles";
 import { fits, TextBox, useTalking } from "../game/TextBox";
 import { fillShownBodies } from "./draftFill";
 import type { CollectAnswers } from "./PrototypeBody";
-import { askAuthor, goToPage, openField, stepPage, usePage } from "./questionPages";
+import {
+  type Ask,
+  askAuthor,
+  goToPage,
+  markAsked,
+  openField,
+  stepPage,
+  usePage,
+} from "./questionPages";
 import "../game/gamePath.css";
 import "./questionPages.css";
 
@@ -50,12 +58,15 @@ export function QuestionPagesHead({ cardId, pages }: { cardId: string; pages: nu
  */
 export function QuestionPagesFoot({
   cardId,
+  offerId,
   pages,
   collect,
   canAsk,
   hasField,
 }: {
   cardId: string;
+  /** The card's body as it stands; a revised one can be asked again. */
+  offerId: string;
   pages: readonly FramePage[];
   collect: CollectAnswers;
   /** Whether the card's author can answer: help and new choices come from there. */
@@ -89,6 +100,7 @@ export function QuestionPagesFoot({
       <PageAnswer
         key={page.words?.name ?? page.pick?.name ?? at}
         cardId={cardId}
+        offerId={offerId}
         page={page}
         pages={pages.length}
         collect={collect}
@@ -101,11 +113,9 @@ export function QuestionPagesFoot({
   );
 }
 
-/** What a question can ask its card's author. */
-type Ask = "help" | "new";
-
 function PageAnswer({
   cardId,
+  offerId,
   page,
   pages,
   collect,
@@ -115,6 +125,7 @@ function PageAnswer({
   place,
 }: {
   cardId: string;
+  offerId: string;
   page: FramePage;
   pages: number;
   collect: CollectAnswers;
@@ -130,9 +141,9 @@ function PageAnswer({
   // The box leads and the body follows, so a slow frame never takes a letter back.
   const [typed, setTyped] = useState(words?.value ?? "");
   const [asking, setAsking] = useState<Ask | null>(null);
-  // Each is asked once for a question; the last one asked is the one its line speaks of.
-  const [asks, setAsks] = useState<readonly Ask[]>([]);
-  const asked = asks.at(-1);
+  // Each is asked once, and the last one says what comes.
+  const question = `${offerId} ${page.words?.name ?? page.pick?.name ?? page.title}`;
+  const asked = usePage(cardId).asked[question] ?? [];
   const said = useRef(typed);
   useEffect(() => {
     // Words another window wrote arrive through the body.
@@ -178,11 +189,11 @@ function PageAnswer({
   const remote = useShellStore((s) => s.sendingReplies[cardId] === true);
   const ask = (what: Ask) => {
     setAsking(what);
-    const question = { question: page.title };
-    const said = what === "new" ? m.cardPagesNewAsk(question) : m.cardPagesHelpAsk(question);
+    const about = { question: page.title };
+    const said = what === "new" ? m.cardPagesNewAsk(about) : m.cardPagesHelpAsk(about);
     void askAuthor(cardId, said, typed, collect).then((went) => {
       setAsking(null);
-      if (went) setAsks((before) => [...before, what]);
+      if (went) markAsked(cardId, question, what);
     });
   };
   return (
@@ -213,7 +224,7 @@ function PageAnswer({
           <Button
             variant="ghost"
             pending={asking === "help"}
-            disabled={asks.includes("help") || (remote && !asking)}
+            disabled={asked.includes("help") || (remote && !asking)}
             data-card-page-help=""
             onClick={() => ask("help")}
           >
@@ -239,14 +250,14 @@ function PageAnswer({
           {m.cardPagesRest()}
         </Button>
       </div>
-      {canAsk && (pick || asked) && (
+      {canAsk && (pick || asked.length > 0) && (
         <div className="fm-pages-row">
           {pick && (
             <Button
               variant="ghost"
               size="sm"
               pending={asking === "new"}
-              disabled={asks.includes("new") || (remote && !asking)}
+              disabled={asked.includes("new") || (remote && !asking)}
               data-card-page-new=""
               onClick={() => ask("new")}
             >
@@ -254,7 +265,8 @@ function PageAnswer({
             </Button>
           )}
           <span role="status" className="fm-pages-said">
-            {asked && (asked === "new" ? m.cardPagesNewSent() : m.cardPagesHelpSent())}
+            {asked.length > 0 &&
+              (asked.at(-1) === "new" ? m.cardPagesNewSent() : m.cardPagesHelpSent())}
           </span>
         </div>
       )}

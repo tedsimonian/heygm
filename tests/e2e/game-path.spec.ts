@@ -118,7 +118,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await picture(page, "05-first-room-started");
     });
     await test.step("see all eight steps, and why a later one waits", async () => {
-      await page.locator("[data-open-game-path]").click();
+      // The path shows the work at once, with no task in front of it.
       await at(page, "prototype");
       const steps = page.locator("[data-game-step]");
       expect(await steps.evaluateAll((all) => all.map((el) => el.dataset.gameStep))).toEqual([
@@ -515,7 +515,6 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(
         page.getByText(m.gameFirstVersionTask({ name: "You steer a small" })).first(),
       ).toBeVisible({ timeout: 30_000 });
-      await page.locator("[data-open-game-path]").click();
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
@@ -619,6 +618,8 @@ test("the first version starts from its button, with nothing to send", async () 
     await expect(
       page.getByText(m.gameFirstVersionTask({ name: "Moth Post" })).first(),
     ).toBeVisible();
+    await at(page, "prototype");
+    await expect(page.locator("[data-game-work]")).toHaveCount(1);
     await picture(page, "21-first-version-started");
   } finally {
     await launched.close();
@@ -706,8 +707,11 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
     await picture(page, "22-small-change");
     await words.fill(SMALL_CHANGE_WORDS);
     await pressKey(words, "Enter");
-    // Its task opened at once, and its card comes behind it.
-    await page.getByRole("button", { name: m.recordShowCard() }).click({ timeout: 60_000 });
+    // Its row stands on the page at once, and says when it waits for the person.
+    await expect(page.locator("[data-game-work]")).toHaveCount(1);
+    await at(page, "prototype");
+    await picture(page, "22-small-change-started");
+    await page.locator('[data-game-work="you"] button').click({ timeout: 60_000 });
     const card = shownCard(page, SMALL_CHANGE_WORDS);
     await expect(card).toBeVisible();
     await expect(
@@ -943,6 +947,25 @@ test("the next game knows what the person picked before, and asks before it reme
       await expect(page.locator("[data-game-past]")).toHaveCount(0);
       await expect(page.locator('[data-game-level="code:never"]')).not.toBeChecked();
     });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("one of our ideas brings its own name, and its first version shows on the path", async () => {
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    const pitch = await openStart(page);
+    await page.locator("[data-game-ideas]").click();
+    await page.getByText(m.gameIdea1()).click();
+    await expect(pitch).toHaveValue(m.gameIdea1());
+    await page.locator('[data-game-way="idea"]').click();
+    await at(page, "prototype");
+    await expect(
+      page.getByText(m.gameFirstVersionTask({ name: m.gameIdeaName1() })).first(),
+    ).toBeVisible({ timeout: 30_000 });
+    await picture(page, "60-named-idea");
   } finally {
     await launched.close();
   }

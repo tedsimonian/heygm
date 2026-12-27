@@ -2773,6 +2773,15 @@
 "gameIdea8" = "أنت شبح لا يستطيع تحريك الأشياء إلا عندما لا ينظر أحد.";
 "gameIdea9" = "تعبر الصحراء في بيت عملاق يمشي، وكل جزء تصلحه يبطئ جزءًا آخر.";
 "gameIdeaChange" = "يمكنك تغيير كل كلمة فيها.";
+"gameIdeaName1" = "بريد العثة";
+"gameIdeaName2" = "فوق الطوفان";
+"gameIdeaName3" = "شمعة واحدة";
+"gameIdeaName4" = "المفقودات";
+"gameIdeaName5" = "أبطال قدامى";
+"gameIdeaName6" = "كرة ثلج كبيرة";
+"gameIdeaName7" = "سوق الليل";
+"gameIdeaName8" = "شبح هادئ";
+"gameIdeaName9" = "البيت الماشي";
 "gameIdeasMore" = "ثلاث أفكار أخرى";
 "gameIdeasTitle" = "أيها يثير فضولك؟";
 "gameKeepGoing" = "متابعة لعبة";
@@ -3038,6 +3047,10 @@
 "gameWayExisting" = "ابدأ من لعبة موجودة";
 "gameWayHelp" = "ساعدني على إيجاد فكرة";
 "gameWayIdea" = "ابدأ من فكرة";
+"gameWebFailed" = "لم أتمكن من إحضار لعبة من هناك. تحقق من العنوان ومن أن لديك إذنًا بفتحها.";
+"gameWebGet" = "إحضار لعبتي";
+"gameWebTitle" = "ما عنوانها على الويب؟";
+"gameWebWhy" = "أنسخها إلى هذا الكمبيوتر. تبقى اللعبة على الويب كما هي.";
 "gameWhereElsewhere" = "المجلد على الجهاز الذي يعمل عليه HeyGM، فاختره من هناك.";
 "gameWherePick" = "اختر المجلد";
 "gameWhereTitle" = "أين لعبتك؟";
