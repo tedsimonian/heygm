@@ -44,6 +44,14 @@ const Ico = {
       <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
     </svg>
   ),
+  tree: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <circle cx="12" cy="5" r="2.5" />
+      <circle cx="5" cy="19" r="2.5" />
+      <circle cx="19" cy="19" r="2.5" />
+      <path d="M12 7.5V12M12 12 6.3 16.9M12 12l5.7 4.9" />
+    </svg>
+  ),
   back: (
     <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
       <path d="m15 18-6-6 6-6" />
@@ -77,6 +85,7 @@ const Ico = {
 export type TopBarProps = {
   view: ShellView;
   onStory: () => void;
+  onBoards: () => void;
   onSettings: () => void;
   onBack: () => void;
   /** Ref target for initial focus when Settings or the story opens. */
@@ -209,10 +218,18 @@ function WindowControls() {
   );
 }
 
-export function TopBar({ view, onStory, onSettings, onBack, backButtonRef }: TopBarProps) {
+export function TopBar({
+  view,
+  onStory,
+  onBoards,
+  onSettings,
+  onBack,
+  backButtonRef,
+}: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const settingsKeys = useCommandKeys("settings.open");
   const storyKeys = useCommandKeys("story.open");
+  const boardsKeys = useCommandKeys("boards.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
@@ -280,7 +297,9 @@ export function TopBar({ view, onStory, onSettings, onBack, backButtonRef }: Top
               ? m.gameTitle()
               : view === "story"
                 ? m.storyTitle()
-                : m.shellTopBarSettings()}
+                : view === "boards"
+                  ? m.boardsTitle()
+                  : m.shellTopBarSettings()}
           </span>
         )}
         {/* Which first mate the window shows, and the switcher while several are kept (docs/view.md). */}
@@ -314,6 +333,11 @@ export function TopBar({ view, onStory, onSettings, onBack, backButtonRef }: Top
         {view === "home" && (
           <IconButton label={m.storyTitle()} onClick={onStory} style={noDrag} {...storyKeys}>
             {Ico.book}
+          </IconButton>
+        )}
+        {view === "home" && (
+          <IconButton label={m.boardsTitle()} onClick={onBoards} style={noDrag} {...boardsKeys}>
+            {Ico.tree}
           </IconButton>
         )}
         {(view === "home" || view === "game") && <AmbientSoundControl />}

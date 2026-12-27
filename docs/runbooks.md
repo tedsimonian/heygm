@@ -315,6 +315,7 @@ Its first-mate guide sends a programs ask to one crewmate nudged to use `start_p
 Casual projects holds the small-project setup guidance.
 Game craft holds the guide that picks a game development skill for each job, and 19 skills copied from gamedev-craft under its MIT license (`resources/runbooks/game-craft/CREDITS.md`).
 Its crew section and its `game-map` skill hold what a crewmate does with a game's own checks (`docs/game-map.md`).
+Its `game-boards` skill holds how a crewmate makes a screen for one of a game's own systems (`docs/game-boards.md`).
 Its `game-code` skill holds the facts for choosing a game's coding language.
 Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.

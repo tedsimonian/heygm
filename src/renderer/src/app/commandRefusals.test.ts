@@ -402,6 +402,7 @@ describe("why a window command cannot run now", () => {
       "settings.keyboard",
       "whats-new.show",
       "story.open",
+      "boards.open",
       "size.larger",
     ] as const)
       expect(commandRefusal(id, HOME, CLEAR)).toBeNull();

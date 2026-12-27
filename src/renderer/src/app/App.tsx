@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
+import { BoardsScreen } from "../boards/BoardsScreen";
 import { followSharedCall } from "../call/callController";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { LinkInputPanelHost } from "../cards/share/LinkInputPanel";
@@ -222,7 +223,7 @@ export function App() {
         } else if (
           store.view === "settings" ||
           // A field on these screens keeps its own Escape, such as closing a list.
-          ((store.view === "game" || store.view === "story") && untaken)
+          ((store.view === "game" || store.view === "story" || store.view === "boards") && untaken)
         ) {
           store.setView("home");
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
@@ -336,6 +337,7 @@ export function App() {
           {view === "settings" && <SettingsScreen />}
           {view === "game" && !controlOff && <GamePath />}
           {view === "story" && !controlOff && <StoryScreen />}
+          {view === "boards" && !controlOff && <BoardsScreen />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>
@@ -354,6 +356,7 @@ export function App() {
       <TopBar
         view={view}
         onStory={() => setView("story")}
+        onBoards={() => setView("boards")}
         onSettings={() => setView("settings")}
         onBack={() => setView("home")}
         backButtonRef={backButtonRef}

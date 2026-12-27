@@ -11,6 +11,8 @@
   "commandAmbientToggleWords": "موسيقى, lofi, صوت, أجواء, إيقاف",
   "commandAutomationPauseAll": "إيقاف كل عمليات الأتمتة مؤقتًا",
   "commandAutomationPauseAllWords": "جدولة, مجدولة, متكررة, إيقاف",
+  "commandBoardsOpen": "فتح لوحات اللعبة",
+  "commandBoardsOpenWords": "القدرات, شجرة المهارات, العناصر, المستويات, التوازن, الغنائم",
   "commandBrowserAddress": "الانتقال إلى عنوان المتصفح",
   "commandBrowserAddressWords": "عنوان, رابط, فتح, متصفح, url",
   "commandBrowserCard": "العودة إلى البطاقة",

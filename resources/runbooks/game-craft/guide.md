@@ -44,6 +44,7 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Light, glow, colors, HUD size: gamedev-craft-visual-readability.
   - Stutter, frame rate: gamedev-craft-frame-pacing.
   - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
+  - The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-boards. It makes a screen for it in HeyGM, under Game boards.
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.

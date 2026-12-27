@@ -825,6 +825,7 @@
         "!src/core/orchestrator/settleService.localLand.git.test.ts",
         "!src/core/batches/workingBranchCombine.test.ts",
         "!src/core/workspace/clone.test.ts",
+        "!src/core/game/gameBoards.test.ts",
         "!src/core/game/gamePaths.test.ts",
         "!src/core/computers/copies.bounded.test.ts",
         "!src/core/orchestrator/reviewCopy.bounded.test.ts",

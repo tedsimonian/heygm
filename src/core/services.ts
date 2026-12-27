@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GameBoards } from "./game/gameBoards";
 import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
@@ -1659,6 +1660,19 @@ async function buildServices(
     runNote,
     repos,
     gamePaths: new GamePaths({ repos }),
+    gameBoards: new GameBoards({
+      repos,
+      atWork: (repoId) =>
+        tasks
+          .listLive()
+          .filter(
+            (task) =>
+              task.repoId === repoId &&
+              (task.activity === "starting" || task.activity === "running"),
+          )
+          .map(({ id }) => id),
+      tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    }),
     projectSetups,
     projectContributions,
     projectChanges,

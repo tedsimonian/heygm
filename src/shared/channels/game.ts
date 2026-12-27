@@ -1,4 +1,11 @@
 import { z } from "zod";
+import {
+  boardIdSchema,
+  boardListingSchema,
+  boardSavedSchema,
+  boardSaveSchema,
+  boardViewSchema,
+} from "../boards/board";
 import { GAME_WAYS } from "../game/answers";
 import { gameListingSchema, gameNameSchema, gameViewSchema, pathChangeSchema } from "../game/path";
 import type { ChannelDeclaration } from "./common";
@@ -50,5 +57,41 @@ export const gameChannels = {
     reach: "home",
     request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
     response: gameViewSchema,
+  },
+  // The boards helpers make for a game's own systems (docs/game-boards.md).
+  "inf:game:boards": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(boardListingSchema),
+  },
+  "inf:game:board": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, boardIdSchema]),
+    response: boardViewSchema,
+  },
+  "inf:game:board-save": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([boardSaveSchema]),
+    response: boardSavedSchema,
+  },
+  "inf:game:board-done": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, boardIdSchema]),
+    response: z.null(),
+  },
+  "inf:game:board-picture": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().min(1).max(300)]),
+    response: z.string().nullable(),
   },
 } as const satisfies Record<string, ChannelDeclaration>;

@@ -161,7 +161,11 @@ export type WindowFacts = {
 
 /** What stands where the home screen would. */
 const awayWords = (s: RefusalState): string =>
-  s.view === "story" ? m.storyHere() : m.refuseSettingsIsOpen();
+  s.view === "story"
+    ? m.storyHere()
+    : s.view === "boards"
+      ? m.boardsHere()
+      : m.refuseSettingsIsOpen();
 
 function cardRefusal(s: RefusalState): string | null {
   if (s.view !== "home") return awayWords(s);
@@ -540,6 +544,7 @@ const REFUSALS: Readonly<
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
+  "boards.open": (s) => (s.view === "boards" ? m.boardsHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

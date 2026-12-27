@@ -11,6 +11,7 @@ import { liveGates } from "../tasks/taskHolds";
 import { CAPTURE_DEVICES } from "@shared/captureDevices";
 import { LOAD_COMMAND, type LoadRun } from "@shared/load";
 import { formatDurationShort } from "@shared/quotaSignals";
+import { type BoardChangedFacts, renderBoardChanged } from "../game/boardWakes";
 import { JOB_ID } from "../jobs/jobManager";
 import { capWithOverflow } from "../overflow";
 import type { CaptureStopFacts } from "../placed/captureStopNotices";
@@ -38,6 +39,8 @@ export type JobFacts =
    */
   | CrewMemoryFacts
   | CaptureStopFacts
+  /** The person changed the game on one of its boards while its crewmate works. */
+  | BoardChangedFacts
   | {
       /** A background job ran past its bound and no longer counts as the task moving. */
       kind: "job-bound";
@@ -423,6 +426,7 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "heavy-run-over-ask": (facts) => renderOverAsk(facts),
   "crew-memory": (facts) => renderCrewMemory(facts),
   "capture-stopped": (facts) => renderCaptureStop(facts),
+  "board-changed": (facts) => renderBoardChanged(facts),
 };
 
 /** A check-back's steer under a captain gate: what still waits on them, and that this time asks them nothing. */

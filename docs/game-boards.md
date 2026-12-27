@@ -1,0 +1,81 @@
+# Game boards
+
+A board is a screen for one system of a person's game, such as its powers, its passive tree, its drops or a level.
+The person clicks, drags and types on it, and the game's own files change with it.
+A crewmate makes a board by putting ready parts together in one file; it writes no code for the screen.
+The person opens boards from the joined points button in the top bar or by the command `boards.open`.
+
+## Two ways to use the parts
+
+| | A board | A panel made of code |
+| --- | --- | --- |
+| What it is | `.heygm/boards/<id>.json` in the game | A personal panel or plugin (`docs/personal-panels.md`) |
+| Holds code | No, so opening one asks for no consent | Yes, with the consent a panel has |
+| Draws with | The parts, by name | The same parts, imported from `@heygm/ui` |
+| Writes the game's files | Yes | No, not yet |
+
+The parts live once, in `src/renderer/src/design/game/`, and both ways draw them from there.
+
+## The file
+
+`src/shared/boards/board.ts` reads it and names everything wrong with it.
+`data` gives each of the game's JSON files a name.
+`components` is a flat list; the one with the id `root` is the whole board, and `{"@path": "/powers/0/damage"}` is a value of the game.
+A board shows JSON alone: a CSV, a database or an engine's own resource file does not work yet.
+
+The way of writing follows A2UI 1.0 (https://github.com/google/A2UI, Apache 2.0): the flat list, the ids and `@path`.
+None of its code is here.
+Its own React renderer was measured on 2026-12-27 at 393 KB before compression, needs zod 3 beside the app's zod 4, and has no part for a game.
+Because the shape is the same, its renderer can take the place of ours later with our parts as its catalog.
+
+## The parts
+
+`src/shared/boards/parts.ts` describes each part once, as a schema.
+The schema checks a file, and `partsPage()` turns it into the page in the `game-boards` skill, so a helper never reads of a part that is not there; `gameBoards.test.ts` compares the two.
+
+| Part | For |
+| --- | --- |
+| `Column`, `Row`, `Tabs`, `Card`, `Text` | Laying a board out |
+| `TextField`, `Slider`, `CheckBox`, `ChoicePicker` | One value |
+| `Collection` | Many of one kind as cards |
+| `Table` | Many of one kind as a sheet |
+| `SkillTree` | Points joined by lines, and trying a build |
+| `Curve` | A number for each step |
+| `Chances` | A drop table, with its real chances |
+| `MapGrid` | A grid to paint |
+
+A new part needs its schema, its component, a case in `src/renderer/src/boards/BoardParts.tsx`, its words in every language, the keyboard, a place in `UiKitGallery` and the skill's page.
+Add one when a game's system cannot be shown with those here, not before.
+
+## Edits
+
+A part keeps nothing itself: it draws the game's value and tells its owner each edit.
+An edit is a place, what the person saw there and what they left.
+The window saves 400 ms after the hand rests, and keeps up to 200 steps to undo.
+Trying a build changes nothing.
+
+`src/core/game/gameBoards.ts` is the one writer.
+It takes all edits of a save or none.
+When the game's file no longer holds what the person saw, it writes nothing, and the window shows the file as it is now and says so.
+It refuses an edit that leaves a value of a kind its field cannot be.
+
+## The game's files
+
+Only the changed values are rewritten; the rest of the file keeps its lines and spaces (`src/shared/boards/jsonText.ts`).
+A path stays inside the game: no link, no hidden folder and no `..` is followed.
+When a board has rested for 20 seconds, or the person leaves it, its files are committed alone in a project the app made.
+In a folder the person brought, the files are written and their history is left to them.
+
+## Who hears of a change
+
+Every crewmate at work on that project is told once a board rests, with one short line for each change, as `Fire Ball (fire): damage 10 → 14`.
+A change that was undone is told to nobody.
+The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.
+**Ask the GM about this** puts the board's name in the message box, for the person to finish and send.
+
+A board that does not match the game's files still opens as far as it can, says what is wrong and offers **Ask the GM to fix it**.
+
+## Tests
+
+`src/shared/boards/*.test.ts`, `src/core/game/gameBoards.test.ts` and the journey `tests/e2e/game-boards.spec.ts`.
+The token race is `scripts/bench/race/jobs/board/`, with its results in `scripts/bench/race/README.md`.

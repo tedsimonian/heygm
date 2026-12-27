@@ -55,6 +55,7 @@ import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
+import type { GameBoards } from "./game/gameBoards";
 import type { GamePaths } from "./game/gamePaths";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
@@ -293,6 +294,8 @@ export type CoreServices = {
   repos: RepoRegistry;
   /** Each game's path from an idea to a release (docs/game-path.md). */
   gamePaths: GamePaths;
+  /** The boards of each game's own systems (docs/game-boards.md). */
+  gameBoards: GameBoards;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;

@@ -106,8 +106,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
-import type { GameWay } from "./game/answers";
-import type { GameListing, GameView, PathChange } from "./game/path";
+import type { GameApi } from "./gameApi";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -510,16 +509,7 @@ export type FirstmateApi = {
     forgetKept: (id: string) => Promise<{ id: string }>;
   };
   /** The path from an idea to a finished game (docs/game-path.md). */
-  game: {
-    list: () => Promise<GameListing[]>;
-    open: (repoId: string) => Promise<GameView>;
-    start: (repoId: string, spec: { name: string; way: GameWay }) => Promise<GameView>;
-    change: (repoId: string, change: PathChange) => Promise<GameView>;
-    /** Starts the crewmate that asks its questions and builds the first version. */
-    firstVersion: (repoId: string) => Promise<{ taskId: string }>;
-    /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
-    addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
-  };
+  game: GameApi;
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
     /** A folder dropped on the main message box: its setup card goes up, or the project it already is. */

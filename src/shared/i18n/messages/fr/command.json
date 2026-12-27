@@ -11,6 +11,8 @@
   "commandAmbientToggleWords": "musique, lofi, son, ambiance, arrêter",
   "commandAutomationPauseAll": "Mettre en pause toutes les automatisations",
   "commandAutomationPauseAllWords": "planifier, planifié, récurrent, arrêter",
+  "commandBoardsOpen": "Ouvrir les tableaux de jeu",
+  "commandBoardsOpenWords": "pouvoirs, arbre de compétences, objets, niveaux, équilibrage, butin",
   "commandBrowserAddress": "Aller à l’adresse du navigateur",
   "commandBrowserAddressWords": "adresse, url, lien, ouvrir, navigateur",
   "commandBrowserCard": "Revenir à la carte",

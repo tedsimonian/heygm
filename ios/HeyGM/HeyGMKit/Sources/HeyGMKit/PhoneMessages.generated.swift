@@ -677,6 +677,66 @@ public enum PhoneMessages {
     public static func `bedrockSignInStraightToAws`() -> String { PhoneWords.format("bedrockSignInStraightToAws", []) }
     public static func `bedrockSignInWhere`() -> String { PhoneWords.format("bedrockSignInWhere", []) }
     public static func `bedrockUnreachable`(`host`: String) -> String { PhoneWords.format("bedrockUnreachable", [`host`]) }
+    public static func `boardAdd`() -> String { PhoneWords.format("boardAdd", []) }
+    public static func `boardAll`() -> String { PhoneWords.format("boardAll", []) }
+    public static func `boardAllTogether`(`total`: String) -> String { PhoneWords.format("boardAllTogether", [`total`]) }
+    public static func `boardAskGm`() -> String { PhoneWords.format("boardAskGm", []) }
+    public static func `boardAskWords`(`board`: String, `game`: String) -> String { PhoneWords.format("boardAskWords", [`board`, `game`]) }
+    public static func `boardChance`() -> String { PhoneWords.format("boardChance", []) }
+    public static func `boardClose`() -> String { PhoneWords.format("boardClose", []) }
+    public static func `boardCopy`() -> String { PhoneWords.format("boardCopy", []) }
+    public static func `boardCurveHint`() -> String { PhoneWords.format("boardCurveHint", []) }
+    public static func `boardDataUnreadable`(`path`: String) -> String { PhoneWords.format("boardDataUnreadable", [`path`]) }
+    public static func `boardDropTest`(`count`: String) -> String { PhoneWords.format("boardDropTest", [`count`]) }
+    public static func `boardDropped`() -> String { PhoneWords.format("boardDropped", []) }
+    public static func `boardEditRefused`() -> String { PhoneWords.format("boardEditRefused", []) }
+    public static func `boardFind`() -> String { PhoneWords.format("boardFind", []) }
+    public static func `boardFix`() -> String { PhoneWords.format("boardFix", []) }
+    public static func `boardFixWords`(`board`: String, `game`: String, `problems`: String) -> String { PhoneWords.format("boardFixWords", [`board`, `game`, `problems`]) }
+    public static func `boardGone`() -> String { PhoneWords.format("boardGone", []) }
+    public static func `boardLoadFailed`() -> String { PhoneWords.format("boardLoadFailed", []) }
+    public static func `boardMap`() -> String { PhoneWords.format("boardMap", []) }
+    public static func `boardMapCell`(`column`: String, `row`: String, `tile`: String) -> String { PhoneWords.format("boardMapCell", [`column`, `row`, `tile`]) }
+    public static func `boardMapHint`() -> String { PhoneWords.format("boardMapHint", []) }
+    public static func `boardMapNarrower`() -> String { PhoneWords.format("boardMapNarrower", []) }
+    public static func `boardMapShorter`() -> String { PhoneWords.format("boardMapShorter", []) }
+    public static func `boardMapTaller`() -> String { PhoneWords.format("boardMapTaller", []) }
+    public static func `boardMapTiles`() -> String { PhoneWords.format("boardMapTiles", []) }
+    public static func `boardMapWider`() -> String { PhoneWords.format("boardMapWider", []) }
+    public static func `boardMoved`() -> String { PhoneWords.format("boardMoved", []) }
+    public static func `boardName`() -> String { PhoneWords.format("boardName", []) }
+    public static func `boardNew`() -> String { PhoneWords.format("boardNew", []) }
+    public static func `boardNothingFound`() -> String { PhoneWords.format("boardNothingFound", []) }
+    public static func `boardNothingYet`() -> String { PhoneWords.format("boardNothingYet", []) }
+    public static func `boardProblem`() -> String { PhoneWords.format("boardProblem", []) }
+    public static func `boardRedo`() -> String { PhoneWords.format("boardRedo", []) }
+    public static func `boardRemove`() -> String { PhoneWords.format("boardRemove", []) }
+    public static func `boardRemoveOne`(`name`: String) -> String { PhoneWords.format("boardRemoveOne", [`name`]) }
+    public static func `boardSaveFailed`() -> String { PhoneWords.format("boardSaveFailed", []) }
+    public static func `boardSaved`() -> String { PhoneWords.format("boardSaved", []) }
+    public static func `boardSaving`() -> String { PhoneWords.format("boardSaving", []) }
+    public static func `boardTagsHint`() -> String { PhoneWords.format("boardTagsHint", []) }
+    public static func `boardTreeClear`() -> String { PhoneWords.format("boardTreeClear", []) }
+    public static func `boardTreeEdit`() -> String { PhoneWords.format("boardTreeEdit", []) }
+    public static func `boardTreeHint`() -> String { PhoneWords.format("boardTreeHint", []) }
+    public static func `boardTreeJoin`() -> String { PhoneWords.format("boardTreeJoin", []) }
+    public static func `boardTreeJoinPick`() -> String { PhoneWords.format("boardTreeJoinPick", []) }
+    public static func `boardTreeMode`() -> String { PhoneWords.format("boardTreeMode", []) }
+    public static func `boardTreePoints`(`count`: String) -> String { PhoneWords.format("boardTreePoints", [`count`]) }
+    public static func `boardTreeTry`() -> String { PhoneWords.format("boardTreeTry", []) }
+    public static func `boardTreeTryHint`() -> String { PhoneWords.format("boardTreeTryHint", []) }
+    public static func `boardUndo`() -> String { PhoneWords.format("boardUndo", []) }
+    public static func `boardUnreadable`() -> String { PhoneWords.format("boardUnreadable", []) }
+    public static func `boardWeight`() -> String { PhoneWords.format("boardWeight", []) }
+    public static func `boardZoomAll`() -> String { PhoneWords.format("boardZoomAll", []) }
+    public static func `boardZoomIn`() -> String { PhoneWords.format("boardZoomIn", []) }
+    public static func `boardZoomOut`() -> String { PhoneWords.format("boardZoomOut", []) }
+    public static func `boardsAskOne`() -> String { PhoneWords.format("boardsAskOne", []) }
+    public static func `boardsAskWords`() -> String { PhoneWords.format("boardsAskWords", []) }
+    public static func `boardsEmptyBody`() -> String { PhoneWords.format("boardsEmptyBody", []) }
+    public static func `boardsEmptyTitle`() -> String { PhoneWords.format("boardsEmptyTitle", []) }
+    public static func `boardsHere`() -> String { PhoneWords.format("boardsHere", []) }
+    public static func `boardsTitle`() -> String { PhoneWords.format("boardsTitle", []) }
     public static func `bootOffRunAgain`() -> String { PhoneWords.format("bootOffRunAgain", []) }
     public static func `bootOffStopRefusedLinux`(`reason`: String, `user`: String) -> String { PhoneWords.format("bootOffStopRefusedLinux", [`reason`, `user`]) }
     public static func `bootOffStopRefusedMac`(`reason`: String, `user`: String) -> String { PhoneWords.format("bootOffStopRefusedMac", [`reason`, `user`]) }
@@ -1412,6 +1472,8 @@ public enum PhoneMessages {
     public static func `commandAmbientToggleWords`() -> String { PhoneWords.format("commandAmbientToggleWords", []) }
     public static func `commandAutomationPauseAll`() -> String { PhoneWords.format("commandAutomationPauseAll", []) }
     public static func `commandAutomationPauseAllWords`() -> String { PhoneWords.format("commandAutomationPauseAllWords", []) }
+    public static func `commandBoardsOpen`() -> String { PhoneWords.format("commandBoardsOpen", []) }
+    public static func `commandBoardsOpenWords`() -> String { PhoneWords.format("commandBoardsOpenWords", []) }
     public static func `commandBrowserAddress`() -> String { PhoneWords.format("commandBrowserAddress", []) }
     public static func `commandBrowserAddressWords`() -> String { PhoneWords.format("commandBrowserAddressWords", []) }
     public static func `commandBrowserCard`() -> String { PhoneWords.format("commandBrowserCard", []) }
@@ -11481,6 +11543,66 @@ extension PhoneWords {
         "bedrockSignInStraightToAws": [],
         "bedrockSignInWhere": [],
         "bedrockUnreachable": ["host"],
+        "boardAdd": [],
+        "boardAll": [],
+        "boardAllTogether": ["total"],
+        "boardAskGm": [],
+        "boardAskWords": ["board", "game"],
+        "boardChance": [],
+        "boardClose": [],
+        "boardCopy": [],
+        "boardCurveHint": [],
+        "boardDataUnreadable": ["path"],
+        "boardDropTest": ["count"],
+        "boardDropped": [],
+        "boardEditRefused": [],
+        "boardFind": [],
+        "boardFix": [],
+        "boardFixWords": ["board", "game", "problems"],
+        "boardGone": [],
+        "boardLoadFailed": [],
+        "boardMap": [],
+        "boardMapCell": ["column", "row", "tile"],
+        "boardMapHint": [],
+        "boardMapNarrower": [],
+        "boardMapShorter": [],
+        "boardMapTaller": [],
+        "boardMapTiles": [],
+        "boardMapWider": [],
+        "boardMoved": [],
+        "boardName": [],
+        "boardNew": [],
+        "boardNothingFound": [],
+        "boardNothingYet": [],
+        "boardProblem": [],
+        "boardRedo": [],
+        "boardRemove": [],
+        "boardRemoveOne": ["name"],
+        "boardSaveFailed": [],
+        "boardSaved": [],
+        "boardSaving": [],
+        "boardTagsHint": [],
+        "boardTreeClear": [],
+        "boardTreeEdit": [],
+        "boardTreeHint": [],
+        "boardTreeJoin": [],
+        "boardTreeJoinPick": [],
+        "boardTreeMode": [],
+        "boardTreePoints": ["count"],
+        "boardTreeTry": [],
+        "boardTreeTryHint": [],
+        "boardUndo": [],
+        "boardUnreadable": [],
+        "boardWeight": [],
+        "boardZoomAll": [],
+        "boardZoomIn": [],
+        "boardZoomOut": [],
+        "boardsAskOne": [],
+        "boardsAskWords": [],
+        "boardsEmptyBody": [],
+        "boardsEmptyTitle": [],
+        "boardsHere": [],
+        "boardsTitle": [],
         "bootOffRunAgain": [],
         "bootOffStopRefusedLinux": ["reason", "user"],
         "bootOffStopRefusedMac": ["reason", "user"],
@@ -12216,6 +12338,8 @@ extension PhoneWords {
         "commandAmbientToggleWords": [],
         "commandAutomationPauseAll": [],
         "commandAutomationPauseAllWords": [],
+        "commandBoardsOpen": [],
+        "commandBoardsOpenWords": [],
         "commandBrowserAddress": [],
         "commandBrowserAddressWords": [],
         "commandBrowserCard": [],

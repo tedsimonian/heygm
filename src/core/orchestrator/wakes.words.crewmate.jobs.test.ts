@@ -327,6 +327,36 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         "Your program `powershell.exe -NoProfile -File hog.ps1` asked for more memory on Windows PC than the system allows your task's programs: together they use 9.57 GB, at the 9.60 GB memory ceiling that every task's programs share there. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.",
     },
   ],
+  "board-changed": [
+    {
+      name: "a change kept in the project's history",
+      wake: {
+        facts: {
+          kind: "board-changed",
+          board: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: "abc1234",
+        },
+      },
+      words:
+        'The person just changed their game on its board "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nCommit abc1234 on the project\'s own branch holds it, in `data/powers.json`. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
+    },
+    {
+      name: "a change in a folder the person brought",
+      wake: {
+        facts: {
+          kind: "board-changed",
+          board: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: null,
+        },
+      },
+      words:
+        'The person just changed their game on its board "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nIt is in `data/powers.json` in the project\'s own folder, not committed yet. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
+    },
+  ],
   // INF-17679: the app names a program it stopped for opening the microphone.
   "capture-stopped": [
     {

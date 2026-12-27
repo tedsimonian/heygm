@@ -11,6 +11,8 @@
   "commandAmbientToggleWords": "music, lofi, sound, ambience, stop",
   "commandAutomationPauseAll": "Pause all automations",
   "commandAutomationPauseAllWords": "schedule, scheduled, recurring, stop",
+  "commandBoardsOpen": "Open the game boards",
+  "commandBoardsOpenWords": "powers, skill tree, items, levels, balance, drops",
   "commandBrowserAddress": "Go to the browser's address",
   "commandBrowserAddressWords": "address, url, link, open, browser",
   "commandBrowserCard": "Back to the card",

@@ -11,6 +11,8 @@
   "commandAmbientToggleWords": "音樂, lofi, 聲音, 背景音, 停止",
   "commandAutomationPauseAll": "暫停所有自動化",
   "commandAutomationPauseAllWords": "排程, 已排程, 定期, 停止",
+  "commandBoardsOpen": "開啟遊戲面板",
+  "commandBoardsOpenWords": "能力, 技能樹, 物品, 等級, 平衡, 掉落",
   "commandBrowserAddress": "前往瀏覽器網址列",
   "commandBrowserAddressWords": "網址, 位址, url, 連結, 開啟, 瀏覽器",
   "commandBrowserCard": "返回卡片",

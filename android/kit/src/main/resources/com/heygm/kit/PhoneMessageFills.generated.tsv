@@ -671,6 +671,66 @@ bedrockSignInSettingsNoKey
 bedrockSignInStraightToAws		
 bedrockSignInWhere		
 bedrockUnreachable	host	
+boardAdd		
+boardAll		
+boardAllTogether	total	
+boardAskGm		
+boardAskWords	board,game	
+boardChance		
+boardClose		
+boardCopy		
+boardCurveHint		
+boardDataUnreadable	path	
+boardDropTest	count	
+boardDropped		
+boardEditRefused		
+boardFind		
+boardFix		
+boardFixWords	board,game,problems	
+boardGone		
+boardLoadFailed		
+boardMap		
+boardMapCell	column,row,tile	
+boardMapHint		
+boardMapNarrower		
+boardMapShorter		
+boardMapTaller		
+boardMapTiles		
+boardMapWider		
+boardMoved		
+boardName		
+boardNew		
+boardNothingFound		
+boardNothingYet		
+boardProblem		
+boardRedo		
+boardRemove		
+boardRemoveOne	name	
+boardSaveFailed		
+boardSaved		
+boardSaving		
+boardTagsHint		
+boardTreeClear		
+boardTreeEdit		
+boardTreeHint		
+boardTreeJoin		
+boardTreeJoinPick		
+boardTreeMode		
+boardTreePoints	count	
+boardTreeTry		
+boardTreeTryHint		
+boardUndo		
+boardUnreadable		
+boardWeight		
+boardZoomAll		
+boardZoomIn		
+boardZoomOut		
+boardsAskOne		
+boardsAskWords		
+boardsEmptyBody		
+boardsEmptyTitle		
+boardsHere		
+boardsTitle		
 bootOffRunAgain		
 bootOffStopRefusedLinux	reason,user	
 bootOffStopRefusedMac	reason,user	
@@ -1406,6 +1466,8 @@ commandAmbientToggle
 commandAmbientToggleWords		
 commandAutomationPauseAll		
 commandAutomationPauseAllWords		
+commandBoardsOpen		
+commandBoardsOpenWords		
 commandBrowserAddress		
 commandBrowserAddressWords		
 commandBrowserCard		

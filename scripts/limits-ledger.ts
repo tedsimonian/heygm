@@ -1693,6 +1693,27 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a plan whose steps and waits last longer is refused, saying so; the crew splits it into several plans",
     ),
   },
+  "src/core/game/gameBoards.ts": {
+    PICTURE_MAX_BYTES: physical(
+      "a record whose picture is larger shows without it; the person points the record at a smaller picture",
+    ),
+  },
+  "src/shared/boards/board.ts": {
+    BOARD_FILE_MAX_BYTES: physical(
+      "the board says its file cannot be read and offers Ask the GM to fix it; the crewmate splits it into two boards",
+    ),
+    BOARD_DATA_MAX_BYTES: physical(
+      "the board names the game file it cannot read and offers Ask the GM to fix it; the crewmate splits that file",
+    ),
+  },
+  "src/shared/boards/changes.ts": {
+    LINES_MAX: physical(
+      "the notice says how many more changes there are, and the crewmate reads the game's file for them",
+    ),
+    VALUE_MAX: physical(
+      "a longer value is shown cut, and the crewmate reads the game's file for the whole",
+    ),
+  },
   "src/shared/story/pack.ts": {
     PACK_LIMIT: physical(
       "the answer ends by naming each approved page it left out, and the reader asks for those by name",

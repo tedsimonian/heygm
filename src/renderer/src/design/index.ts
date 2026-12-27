@@ -118,6 +118,22 @@ export { TaskStatusMark } from "./core/TaskStatusMark";
 export { TextArea, type TextAreaProps } from "./core/TextArea";
 export { useMinute } from "./core/useMinute";
 export { focusWithRing } from "./focus";
+// The parts of a game's boards (docs/game-boards.md), for a panel made of code.
+export { Collection, type CollectionProps } from "./game/Collection";
+export { DropChances, type DropChancesProps } from "./game/DropChances";
+export {
+  GameField,
+  type GameFieldProps,
+  GameRecord,
+  type GameRecordProps,
+  GameSlider,
+  type GameSliderProps,
+} from "./game/GameField";
+export { GameTable, type GameTableProps } from "./game/GameTable";
+export { LevelCurve, type LevelCurveProps } from "./game/LevelCurve";
+export { MapGrid, type MapGridProps, type MapTile } from "./game/MapGrid";
+export type { GameEdit, PictureReader } from "./game/parts";
+export { SkillTree, type SkillTreeProps } from "./game/SkillTree";
 export { usePopoverPresence } from "./motion";
 export { Disclosure, type DisclosureProps } from "./panel/Disclosure";
 export { Empty, type EmptyProps } from "./panel/Empty";

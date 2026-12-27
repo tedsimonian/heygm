@@ -558,6 +558,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "inf:game:add-picture": (repoId, path, mine) =>
       services.gamePaths.addPicture(repoId, path, mine),
+    // The boards of a game's own systems (docs/game-boards.md).
+    "inf:game:boards": () => services.gameBoards.list(),
+    "inf:game:board": (repoId, id) => services.gameBoards.open(repoId, id),
+    "inf:game:board-save": (change) => services.gameBoards.save(change),
+    "inf:game:board-done": (repoId, id) => services.gameBoards.done(repoId, id),
+    "inf:game:board-picture": (repoId, path) => services.gameBoards.picture(repoId, path),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

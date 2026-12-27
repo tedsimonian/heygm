@@ -1,0 +1,8 @@
+{
+  "boardsAskOne": "Den GM um ein Board bitten",
+  "boardsAskWords": "Mach mir ein Spiel-Board, auf dem ich Folgendes sehen und ändern kann: ",
+  "boardsEmptyBody": "Ein Board ist ein Bildschirm für einen Teil deines Spiels, etwa seine Kräfte, seinen Laden oder seine Levelaufstiege. Du klickst, ziehst und tippst dort, und dein Spiel ändert sich mit.",
+  "boardsEmptyTitle": "Noch keine Boards",
+  "boardsHere": "Die Spiel-Boards sind geöffnet",
+  "boardsTitle": "Spiel-Boards"
+}

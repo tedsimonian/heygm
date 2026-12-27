@@ -412,6 +412,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       stopAppPanels();
       services.jobs.disposeAll();
       services.stopGameChecks();
+      void services.gameBoards.stop();
       services.ticker.stop();
       services.corrections?.stop();
       services.tagging?.stop();

@@ -87,3 +87,19 @@ The page was frozen before Odile, Tomasz and Bashir were written, by an AI that 
 The older way, where the GM hands out a rough game in plain shapes, lost both its votes by a large margin and is gone.
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
+
+### 2026-12-27, a screen to change the game's own powers and talents (`jobs/board/`)
+
+Claude Sonnet, thousands of tokens above an empty helper's. The marks were written before any run.
+
+| Side | Runs | Lines added for it |
+|---|---|---|
+| Plain AI, building its own editor | 28, 27 | 616, 593 |
+| With the `game-boards` skill, first version | 24, 22 | 101, 100 |
+| With the skill as shipped | 33, 28 | 84, 82 |
+
+**About the same tokens: a tie on cost.** All four boards were right on the first try, so no command to check them was added.
+Plain AI's editors were good. What they lack: each is a program of its own that needs Python and an open terminal window, and a helper at work hears nothing of a change.
+The first version had no one-way lines, so both its runs changed the game's rule to fit the tree. That is why `oneWay` exists; both later runs kept the rule.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges, and not the cost of the GM's turn, which is the same on both sides.

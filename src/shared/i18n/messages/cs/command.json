@@ -11,6 +11,8 @@
   "commandAmbientToggleWords": "hudba, lofi, zvuk, atmosféra, zastavit",
   "commandAutomationPauseAll": "Pozastavit všechny automatizace",
   "commandAutomationPauseAllWords": "rozvrh, naplánované, opakované, zastavit",
+  "commandBoardsOpen": "Otevřít herní desky",
+  "commandBoardsOpenWords": "schopnosti, strom dovedností, předměty, úrovně, vyvážení, kořist",
   "commandBrowserAddress": "Přejít na adresu v prohlížeči",
   "commandBrowserAddressWords": "adresa, url, odkaz, otevřít, prohlížeč",
   "commandBrowserCard": "Zpět na kartu",

@@ -1095,6 +1095,19 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandStoryOpenWords());
     },
   },
+  "boards.open": {
+    get label() {
+      return m.commandBoardsOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandBoardsOpenWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();

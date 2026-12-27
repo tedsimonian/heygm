@@ -1,0 +1,8 @@
+{
+  "boardsAskOne": "Pedir un tablero al GM",
+  "boardsAskWords": "Haz un tablero de juego donde pueda ver y cambiar ",
+  "boardsEmptyBody": "Un tablero es una pantalla para una parte de tu juego, como sus poderes, su tienda o sus subidas de nivel. Haces clic, arrastras y escribes ahí, y tu juego cambia a la vez.",
+  "boardsEmptyTitle": "Todavía no hay tableros",
+  "boardsHere": "Los tableros de juego están abiertos",
+  "boardsTitle": "Tableros de juego"
+}
