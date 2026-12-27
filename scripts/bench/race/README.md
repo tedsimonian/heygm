@@ -213,3 +213,25 @@ An AI that knew nothing of the notebook wrote a week of messages from the owner 
 The first helper wrote down all three rules, the second read them, and the third wrote the change of mind. The two helpers it touched were told, and each changed the visiting days in its finished copy with nobody asking.
 
 What this does not show: one game and one run, with jobs chosen to depend on each other, which is what the notebook is for. Jobs that share nothing pay for the tool's text, about 400 tokens, and gain nothing. No GM passed anything on between helpers on either side, and a careful one could close part of the gap. The helpers ran outside the app's window. Tokens are thousands above an empty helper's; those of the two wakes were not reported.
+
+### 2026-12-27, five game design guides, with and without
+
+The guides: will this game work (pillars and what to leave out), "this is not fun" (kinds of fun and fixes), art direction, systems that fit together, and player feedback. An AI that had not seen a guide wrote four jobs for each, with ten hidden marks a job. Claude Sonnet did every job twice, once plain and once with the guide in its hands. Two Claude Opus judges a job did not know the sides and had the letters swapped. The pass marks were written first: a guide went to round two with more points and three votes of four, or after being shortened once if plain AI had under 85%.
+
+| Round one, two jobs each | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Will this game work | 66 | 63 | 2 to 2 | 27 | 36 |
+| "This is not fun" | 55 | 72 | 2 to 2 | 52 | 70 |
+| Art direction | 74 | 70 | 2 to 2 | 106 | 110 |
+| Systems that fit | 74 | 71 | 2 to 2 | 68 | 82 |
+| Player feedback | 75 | 76 | 2 to 2 | 76 | 77 |
+
+| Round two, new jobs, guides cut to about 250 words | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Will this game work | 65 | 68 | 2 to 2 | 59 | 58 |
+| "This is not fun" | 72 | 76 | 2 to 2 | 54 | 62 |
+
+**None of the five passed, so none goes in.** On every job both judges chose the same side, and in every row each side won one job of the two. Plain AI found the hidden cause, the unfair chair and the locked save without help.
+The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
+
+What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
