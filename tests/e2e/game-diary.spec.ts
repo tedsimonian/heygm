@@ -87,6 +87,8 @@ test("the studio shows a game while it is built, and it can be played early", as
     await picture(page, "3-runs");
     await fact.click();
     await expect(screen.locator("img")).toBeVisible();
+    // The line under the picture is read without scrolling.
+    await expectClearOf(page, tray.getByRole("status"), play);
     await picture(page, "4-first-picture");
     await play.click();
     const newest = pathToFileURL(join(copy, "game", "index.html")).href;
@@ -137,6 +139,7 @@ test("the studio shows a game while it is built, and it can be played early", as
         }
         // The sheet and the line that opened it never cover each other.
         await expectClearOf(page, fact, tray);
+        await expectClearOf(page, tray.getByRole("status"), play);
         await picture(page, `7-${theme}-${width}`);
         // A press beside the sheet closes it too.
         await page.mouse.click(8, height / 2);

@@ -22,7 +22,7 @@ export function DiaryFact({ diary }: { diary: ShownDiary }) {
   return (
     <>
       {picture ? (
-        <img src={picture} alt="" />
+        <img src={picture} alt="" className="fm-diary-chip" />
       ) : (
         <i className="fm-lamp" data-tone="work" aria-hidden="true" />
       )}

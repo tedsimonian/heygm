@@ -1,5 +1,5 @@
 /* The pictures of a game being built (docs/game-path.md, "The picture diary"). */
-.fm-fact img {
+.fm-diary-chip {
   width: 44px;
   height: 25px;
   margin-inline-start: -6px;
@@ -19,7 +19,7 @@
 }
 /* The picture, with the others in a column beside it that is never taller. */
 .fm-diary-view {
-  --shot-height: clamp(150px, 100vh - 470px, 340px);
+  --shot-height: clamp(150px, 100vh - var(--prompt-floor) - 446px, 340px);
   display: flex;
   justify-content: center;
   gap: var(--space-3);
