@@ -3322,6 +3322,11 @@
     <string name="gameMapLater">Přijde později</string>
     <string name="gameMapShow">Zobrazit mapu</string>
     <string name="gameMapTitle">Cesta k vaší hře</string>
+    <string name="gameMemoryEmpty">Zatím nic. Až ve dvou hrách zvolíte stejnou odpověď, zeptám se, jestli si ji mám pamatovat.</string>
+    <string name="gameMemoryForgetLabel">Zapomenout mou odpověď na: %1$s</string>
+    <string name="gameMemorySuggest">Navrhovat, co jste zvolili dříve</string>
+    <string name="gameMemoryTitle">Co si pamatuji pro vaše další hry</string>
+    <string name="gameMemoryUnreadable">Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.</string>
     <string name="gameMissingNote">Můžete pokračovat. Co chybí, zůstane označené, abyste se k tomu mohli vrátit.</string>
     <string name="gameMultiplayerNote">Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.</string>
     <string name="gameMyPick">Můj tip</string>
@@ -3357,6 +3362,13 @@
     <string name="gamePartRough">Jádro hry</string>
     <string name="gamePartSize">Velikost</string>
     <string name="gamePartYou">O vás</string>
+    <string name="gamePastForget">Zapomenout</string>
+    <string name="gamePastLast">Ve hře %2$s jste zvolili: %1$s</string>
+    <string name="gamePastRemember">Zapamatovat</string>
+    <string name="gamePastRemembered">Pamatuji si to pro vaše další hry. Pořád to můžete změnit.</string>
+    <string name="gamePastTwice">Totéž jste zvolili i ve hře %1$s. Mám si to pamatovat pro vaše další hry?</string>
+    <string name="gamePastUse">Použít znovu</string>
+    <string name="gamePastUsual">Obvykle volíte: %1$s</string>
     <string name="gamePathMissing">Tento projekt zatím nemá plán hry.</string>
     <string name="gamePathNewer">Tento plán hry vznikl v novějším HeyGM. Aktualizujte HeyGM, abyste ho mohli otevřít.</string>
     <string name="gamePathUnreadable">Soubor game/journey.json je poškozený, proto v něm nic neměním. Obnovte starší kopii a zkuste to znovu.</string>

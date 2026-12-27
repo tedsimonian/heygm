@@ -7,6 +7,7 @@ import {
   GAME_PITCH_MAX,
   GENRES,
   HOURS,
+  isPickedAgain,
   LANGUAGES_KNOWN,
   MORE_GAME_LANGUAGES,
   PALETTES,
@@ -23,6 +24,7 @@ import {
   WORK_WAYS,
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
+import { pastChoice } from "@shared/game/pastChoices";
 import { type GameView, looksFor, type QuestionId, stylesFor, tellsStory } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
@@ -54,6 +56,7 @@ import {
   LEVEL_WORDS,
   LOOK_WORDS,
   languageWord,
+  ownLanguageName,
   PALETTE_WORDS,
   PLATFORM_WORDS,
   PLAYED_WORDS,
@@ -67,6 +70,7 @@ import {
   storeWord,
   WORK_WORDS,
 } from "./gameWords";
+import { PastChoiceLine } from "./PastChoices";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
 
 export type QuestionProps = {
@@ -94,10 +98,16 @@ function PlainQuestion({
   heading: HeadingRef;
 }) {
   const answers = game.journey.answers;
+  const games = useGamePath((s) => s.games);
+  const memory = useGamePath((s) => s.memory);
+  const past = isPickedAgain(question)
+    ? pastChoice(question, { repoId: game.repoId, answers }, games ?? [], memory)
+    : null;
+  // A remembered answer is picked but not saved: the person still presses Continue.
   const [ready, setReady] = useState<Ready>(() =>
     question !== "pictures" && answers[question] !== undefined
       ? { [question]: answers[question] }
-      : null,
+      : (past?.remembered ?? null),
   );
   const busy = useGamePath((s) => s.busy);
   const words = QUESTION_WORDS[question];
@@ -119,6 +129,9 @@ function PlainQuestion({
       }}
     >
       <QuestionHead title={words.title()} why={words.why()} heading={heading} />
+      {past && isPickedAgain(question) && (
+        <PastChoiceLine id={question} past={past} ready={ready} onUse={setReady} />
+      )}
       <Body question={question} game={game} value={{ ...answers, ...ready }} onReady={setReady} />
       <div className="fm-game-foot">
         <Button type="button" variant="ghost" size="lg" onClick={() => void back()}>
@@ -522,12 +535,6 @@ function Body({ question, game, value, onReady }: BodyProps) {
   }
 }
 
-/** A language's name in itself, which its own readers find in any list. */
-const ownLanguageName = (tag: string) => {
-  const name = new Intl.DisplayNames([tag], { type: "language" }).of(tag) ?? tag;
-  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
-};
-
 type OptionProps = {
   type: "radio" | "checkbox";
   name: string;
@@ -728,6 +735,12 @@ function Levels({
   onReady: (ready: Ready) => void;
 }) {
   const [levels, setLevels] = useState<Partial<NonNullable<PathAnswers["levels"]>>>(value ?? {});
+  // A past answer used again fills it from outside.
+  const [from, setFrom] = useState(value);
+  if (from !== value) {
+    setFrom(value);
+    if (value) setLevels(value);
+  }
   const change = (next: typeof levels) => {
     setLevels(next);
     const { design, code, art, release } = next;

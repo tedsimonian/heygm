@@ -1,5 +1,11 @@
 import { z } from "zod";
-import { type AnswerId, type PathAnswers, pathAnswersSchema, SAFE } from "./answers";
+import {
+  type AnswerId,
+  type PathAnswers,
+  pathAnswersSchema,
+  pickedAgainSchema,
+  SAFE,
+} from "./answers";
 
 /**
  * The path from a first idea to a released game and after (docs/game-path.md):
@@ -106,6 +112,8 @@ export const gameListingSchema = z.object({
   step: stepIdSchema.nullable(),
   /** The listed engine it uses, for "you have used it before". */
   engine: z.string().nullable(),
+  /** What the next game may suggest again (`pastChoices.ts`); an older home sends none. */
+  past: z.object({ startedAt: z.string(), picks: pickedAgainSchema }).optional(),
   /** Why its path cannot be opened here. */
   problem: z.enum(["unreadable", "newer"]).nullable(),
 });

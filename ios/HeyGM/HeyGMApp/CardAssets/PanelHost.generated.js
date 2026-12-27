@@ -107759,6 +107759,182 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The way to your game`;
   }
+  function gameMemoryEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء بعد. عندما تختار الإجابة نفسها في لعبتين، سأسألك إن كان عليّ تذكّرها.`;
+      case "cs":
+        return `Zatím nic. Až ve dvou hrách zvolíte stejnou odpověď, zeptám se, jestli si ji mám pamatovat.`;
+      case "de":
+        return `Noch nichts. Wenn du in zwei Spielen dieselbe Antwort wählst, frage ich, ob ich sie mir merken soll.`;
+      case "es":
+        return `Nada todavía. Cuando elijas la misma respuesta en dos juegos, te preguntaré si debo recordarla.`;
+      case "fr":
+        return `Rien pour l’instant. Quand vous choisissez la même réponse dans deux jeux, je vous demande si je dois m’en souvenir.`;
+      case "ja":
+        return `まだありません。2 つのゲームで同じ答えを選ぶと、覚えるかどうかを確認します。`;
+      case "ko":
+        return `아직 없어요. 두 게임에서 같은 답을 고르면 기억할지 물어볼게요.`;
+      case "pl":
+        return `Jeszcze nic. Gdy w dwóch grach wybierzesz tę samą odpowiedź, zapytam, czy mam ją zapamiętać.`;
+      case "pt-BR":
+        return `Nada ainda. Quando você escolher a mesma resposta em dois jogos, eu pergunto se devo lembrar dela.`;
+      case "ru":
+        return `Пока ничего. Когда вы дадите один и тот же ответ в двух играх, я спрошу, нужно ли его запомнить.`;
+      case "vi":
+        return `Chưa có gì. Khi bạn chọn cùng một câu trả lời trong hai trò chơi, tôi sẽ hỏi có nên nhớ nó không.`;
+      case "zh-Hans":
+        return `还没有。当你在两个游戏中选了相同的答案时，我会问你要不要记住。`;
+      case "zh-Hant":
+        return `還沒有。當你在兩個遊戲中選了相同的答案時，我會問你要不要記住。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ýéţ. Ŵĥéñ ýöû þîçķ ţĥé šáɱé áñšŵéŕ îñ ţŵö ĝáɱéš, Î ášķ îƒ Î šĥöûļð ŕéɱéɱƀéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing yet. When you pick the same answer in two games, I ask if I should remember it.‬`;
+    }
+    return `Nothing yet. When you pick the same answer in two games, I ask if I should remember it.`;
+  }
+  function gameMemoryForgetLabel(input2) {
+    const question = input2.question;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسيان إجابتي عن: ${question}`;
+      case "cs":
+        return `Zapomenout mou odpověď na: ${question}`;
+      case "de":
+        return `Meine Antwort vergessen auf: ${question}`;
+      case "es":
+        return `Olvidar mi respuesta a: ${question}`;
+      case "fr":
+        return `Oublier ma réponse à : ${question}`;
+      case "ja":
+        return `この質問への答えを忘れる: ${question}`;
+      case "ko":
+        return `이 질문의 내 답 잊기: ${question}`;
+      case "pl":
+        return `Zapomnij moją odpowiedź na: ${question}`;
+      case "pt-BR":
+        return `Esquecer minha resposta a: ${question}`;
+      case "ru":
+        return `Забыть мой ответ на вопрос: ${question}`;
+      case "vi":
+        return `Quên câu trả lời của tôi cho: ${question}`;
+      case "zh-Hans":
+        return `忘记我对此问题的回答：${question}`;
+      case "zh-Hant":
+        return `忘記我對此問題的回答：${question}`;
+      case "en-XA":
+        return `[Ƒöŕĝéţ ɱý áñšŵéŕ ţö: ${question} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Forget my answer to: ‬${question}`;
+    }
+    return `Forget my answer to: ${question}`;
+  }
+  function gameMemorySuggest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اقتراح ما اخترته سابقًا`;
+      case "cs":
+        return `Navrhovat, co jste zvolili dříve`;
+      case "de":
+        return `Vorschlagen, was du früher gewählt hast`;
+      case "es":
+        return `Sugerir lo que elegiste antes`;
+      case "fr":
+        return `Suggérer ce que vous avez déjà choisi`;
+      case "ja":
+        return `前に選んだものを提案する`;
+      case "ko":
+        return `전에 고른 답 제안하기`;
+      case "pl":
+        return `Podpowiadaj Twoje wcześniejsze wybory`;
+      case "pt-BR":
+        return `Sugerir o que você já escolheu antes`;
+      case "ru":
+        return `Предлагать ваши прежние ответы`;
+      case "vi":
+        return `Gợi ý những gì bạn từng chọn`;
+      case "zh-Hans":
+        return `建议你以前选过的答案`;
+      case "zh-Hant":
+        return `建議你以前選過的答案`;
+      case "en-XA":
+        return `[Šûĝĝéšţ ŵĥáţ ýöû þîçķéð ƀéƒöŕé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Suggest what you picked before‬`;
+    }
+    return `Suggest what you picked before`;
+  }
+  function gameMemoryTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما أتذكّره لألعابك القادمة`;
+      case "cs":
+        return `Co si pamatuji pro vaše další hry`;
+      case "de":
+        return `Was ich mir für deine nächsten Spiele merke`;
+      case "es":
+        return `Lo que recuerdo para tus próximos juegos`;
+      case "fr":
+        return `Ce dont je me souviens pour vos prochains jeux`;
+      case "ja":
+        return `次のゲームのために覚えていること`;
+      case "ko":
+        return `다음 게임을 위해 기억하는 것`;
+      case "pl":
+        return `Co pamiętam dla Twoich następnych gier`;
+      case "pt-BR":
+        return `O que eu lembro para os seus próximos jogos`;
+      case "ru":
+        return `Что я помню для ваших следующих игр`;
+      case "vi":
+        return `Những gì tôi nhớ cho các trò chơi sau của bạn`;
+      case "zh-Hans":
+        return `我为你以后的游戏记住的内容`;
+      case "zh-Hant":
+        return `我為你以後的遊戲記住的內容`;
+      case "en-XA":
+        return `[Ŵĥáţ Î ŕéɱéɱƀéŕ ƒöŕ ýöûŕ ñéẋţ ĝáɱéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What I remember for your next games‬`;
+    }
+    return `What I remember for your next games`;
+  }
+  function gameMemoryUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.`;
+      case "cs":
+        return `Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.`;
+      case "de":
+        return `Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.`;
+      case "es":
+        return `No pude leer lo que recuerdo de tus juegos, así que no cambié nada.`;
+      case "fr":
+        return `Je n’ai pas pu lire ce dont je me souviens de vos jeux, je n’ai donc rien changé.`;
+      case "ja":
+        return `ゲームについて覚えていることを読み取れなかったため、何も変更していません。`;
+      case "ko":
+        return `게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.`;
+      case "pl":
+        return `Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.`;
+      case "pt-BR":
+        return `Não consegui ler o que lembro sobre os seus jogos, então não mudei nada.`;
+      case "ru":
+        return `Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.`;
+      case "vi":
+        return `Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.`;
+      case "zh-Hans":
+        return `我无法读取为你的游戏记住的内容，所以没有做任何更改。`;
+      case "zh-Hant":
+        return `我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ŕéáð ŵĥáţ Î ŕéɱéɱƀéŕ áƀöûţ ýöûŕ ĝáɱéš, šö Î çĥáñĝéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not read what I remember about your games, so I changed nothing.‬`;
+    }
+    return `I could not read what I remember about your games, so I changed nothing.`;
+  }
   function gameMissingNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -108987,6 +109163,255 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮About you‬`;
     }
     return `About you`;
+  }
+  function gamePastForget() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انسَه`;
+      case "cs":
+        return `Zapomenout`;
+      case "de":
+        return `Vergessen`;
+      case "es":
+        return `Olvidarlo`;
+      case "fr":
+        return `Oublier`;
+      case "ja":
+        return `忘れる`;
+      case "ko":
+        return `잊기`;
+      case "pl":
+        return `Zapomnij`;
+      case "pt-BR":
+        return `Esquecer`;
+      case "ru":
+        return `Забыть`;
+      case "vi":
+        return `Quên đi`;
+      case "zh-Hans":
+        return `忘记`;
+      case "zh-Hant":
+        return `忘記`;
+      case "en-XA":
+        return `[Ƒöŕĝéţ îţ ~~~]`;
+      case "ar-XB":
+        return `‮Forget it‬`;
+    }
+    return `Forget it`;
+  }
+  function gamePastLast(input2) {
+    const answer = input2.answer;
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في ${game} اخترت: ${answer}`;
+      case "cs":
+        return `Ve hře ${game} jste zvolili: ${answer}`;
+      case "de":
+        return `In ${game} hast du gewählt: ${answer}`;
+      case "es":
+        return `En ${game} elegiste: ${answer}`;
+      case "fr":
+        return `Dans ${game}, vous avez choisi : ${answer}`;
+      case "ja":
+        return `${game} で選んだもの: ${answer}`;
+      case "ko":
+        return `${game}에서 고른 답: ${answer}`;
+      case "pl":
+        return `W grze ${game} Twój wybór to: ${answer}`;
+      case "pt-BR":
+        return `Em ${game} você escolheu: ${answer}`;
+      case "ru":
+        return `В игре ${game} вы выбрали: ${answer}`;
+      case "vi":
+        return `Trong ${game} bạn đã chọn: ${answer}`;
+      case "zh-Hans":
+        return `你在 ${game} 中选了：${answer}`;
+      case "zh-Hant":
+        return `你在 ${game} 中選了：${answer}`;
+      case "en-XA":
+        return `[Îñ ${game} ýöû þîçķéð: ${answer} ~~~~~~]`;
+      case "ar-XB":
+        return `‮In ‬${game}‮ you picked: ‬${answer}`;
+    }
+    return `In ${game} you picked: ${answer}`;
+  }
+  function gamePastRemember() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تذكّره`;
+      case "cs":
+        return `Zapamatovat`;
+      case "de":
+        return `Merken`;
+      case "es":
+        return `Recordarlo`;
+      case "fr":
+        return `S’en souvenir`;
+      case "ja":
+        return `覚える`;
+      case "ko":
+        return `기억하기`;
+      case "pl":
+        return `Zapamiętaj`;
+      case "pt-BR":
+        return `Lembrar`;
+      case "ru":
+        return `Запомнить`;
+      case "vi":
+        return `Ghi nhớ`;
+      case "zh-Hans":
+        return `记住`;
+      case "zh-Hant":
+        return `記住`;
+      case "en-XA":
+        return `[Ŕéɱéɱƀéŕ îţ ~~~~]`;
+      case "ar-XB":
+        return `‮Remember it‬`;
+    }
+    return `Remember it`;
+  }
+  function gamePastRemembered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أتذكّر هذا لألعابك القادمة. ما زال بإمكانك تغييره.`;
+      case "cs":
+        return `Pamatuji si to pro vaše další hry. Pořád to můžete změnit.`;
+      case "de":
+        return `Ich merke mir das für deine nächsten Spiele. Du kannst es immer noch ändern.`;
+      case "es":
+        return `Recuerdo esto para tus próximos juegos. Aún puedes cambiarlo.`;
+      case "fr":
+        return `Je m’en souviens pour vos prochains jeux. Vous pouvez toujours le changer.`;
+      case "ja":
+        return `これを次のゲームのために覚えています。いつでも変更できます。`;
+      case "ko":
+        return `다음 게임을 위해 기억하고 있어요. 언제든 바꿀 수 있어요.`;
+      case "pl":
+        return `Pamiętam to dla Twoich następnych gier. Nadal możesz to zmienić.`;
+      case "pt-BR":
+        return `Vou lembrar disso nos seus próximos jogos. Você ainda pode mudar.`;
+      case "ru":
+        return `Я помню это для ваших следующих игр. Это всё ещё можно изменить.`;
+      case "vi":
+        return `Tôi nhớ điều này cho các trò chơi sau của bạn. Bạn vẫn có thể đổi.`;
+      case "zh-Hans":
+        return `我会为你以后的游戏记住这个选择。你仍然可以更改。`;
+      case "zh-Hant":
+        return `我會為你以後的遊戲記住這個選擇。你仍然可以更改。`;
+      case "en-XA":
+        return `[Î ŕéɱéɱƀéŕ ţĥîš ƒöŕ ýöûŕ ñéẋţ ĝáɱéš. Ýöû çáñ šţîļļ çĥáñĝé îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I remember this for your next games. You can still change it.‬`;
+    }
+    return `I remember this for your next games. You can still change it.`;
+  }
+  function gamePastTwice(input2) {
+    const game = input2.game;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اخترت هذا في ${game} أيضًا. هل أتذكّره لألعابك القادمة؟`;
+      case "cs":
+        return `Totéž jste zvolili i ve hře ${game}. Mám si to pamatovat pro vaše další hry?`;
+      case "de":
+        return `Das hast du auch in ${game} gewählt. Soll ich es mir für deine nächsten Spiele merken?`;
+      case "es":
+        return `También elegiste esto en ${game}. ¿Lo recuerdo para tus próximos juegos?`;
+      case "fr":
+        return `Vous avez aussi choisi cela dans ${game}. Dois-je m’en souvenir pour vos prochains jeux ?`;
+      case "ja":
+        return `${game} でもこれを選びました。次のゲームのために覚えておきますか？`;
+      case "ko":
+        return `${game}에서도 이것을 골랐어요. 다음 게임을 위해 기억할까요?`;
+      case "pl":
+        return `Tak samo było w grze ${game}. Czy mam to zapamiętać dla Twoich następnych gier?`;
+      case "pt-BR":
+        return `Você também escolheu isso em ${game}. Devo lembrar disso nos seus próximos jogos?`;
+      case "ru":
+        return `Вы выбрали это и в игре ${game}. Запомнить это для следующих игр?`;
+      case "vi":
+        return `Bạn cũng đã chọn điều này trong ${game}. Tôi có nên nhớ nó cho các trò chơi sau không?`;
+      case "zh-Hans":
+        return `你在 ${game} 中也选了这个。要我为你以后的游戏记住它吗？`;
+      case "zh-Hant":
+        return `你在 ${game} 中也選了這個。要我為你以後的遊戲記住它嗎？`;
+      case "en-XA":
+        return `[Ýöû þîçķéð ţĥîš îñ ${game} ţöö. Šĥöûļð Î ŕéɱéɱƀéŕ îţ ƒöŕ ýöûŕ ñéẋţ ĝáɱéš? ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You picked this in ‬${game}‮ too. Should I remember it for your next games?‬`;
+    }
+    return `You picked this in ${game} too. Should I remember it for your next games?`;
+  }
+  function gamePastUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدامه مجددًا`;
+      case "cs":
+        return `Použít znovu`;
+      case "de":
+        return `Wieder nehmen`;
+      case "es":
+        return `Usarlo otra vez`;
+      case "fr":
+        return `Reprendre`;
+      case "ja":
+        return `もう一度使う`;
+      case "ko":
+        return `다시 사용`;
+      case "pl":
+        return `Użyj ponownie`;
+      case "pt-BR":
+        return `Usar de novo`;
+      case "ru":
+        return `Использовать снова`;
+      case "vi":
+        return `Dùng lại`;
+      case "zh-Hans":
+        return `再次使用`;
+      case "zh-Hant":
+        return `再次使用`;
+      case "en-XA":
+        return `[Ûšé îţ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Use it again‬`;
+    }
+    return `Use it again`;
+  }
+  function gamePastUsual(input2) {
+    const answer = input2.answer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما تختاره عادةً: ${answer}`;
+      case "cs":
+        return `Obvykle volíte: ${answer}`;
+      case "de":
+        return `Das wählst du meistens: ${answer}`;
+      case "es":
+        return `Lo que sueles elegir: ${answer}`;
+      case "fr":
+        return `Ce que vous choisissez d’habitude : ${answer}`;
+      case "ja":
+        return `いつも選ぶもの: ${answer}`;
+      case "ko":
+        return `보통 고르는 답: ${answer}`;
+      case "pl":
+        return `Zwykle wybierasz: ${answer}`;
+      case "pt-BR":
+        return `O que você costuma escolher: ${answer}`;
+      case "ru":
+        return `Обычно вы выбираете: ${answer}`;
+      case "vi":
+        return `Bạn thường chọn: ${answer}`;
+      case "zh-Hans":
+        return `你通常选：${answer}`;
+      case "zh-Hant":
+        return `你通常選：${answer}`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ûšûáļļý þîçķ: ${answer} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What you usually pick: ‬${answer}`;
+    }
+    return `What you usually pick: ${answer}`;
   }
   function gamePathMissing() {
     switch (currentLanguage()) {
@@ -369811,6 +370236,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameMapLater,
     gameMapShow,
     gameMapTitle,
+    gameMemoryEmpty,
+    gameMemoryForgetLabel,
+    gameMemorySuggest,
+    gameMemoryTitle,
+    gameMemoryUnreadable,
     gameMissingNote,
     gameMultiplayerNote,
     gameMyPick,
@@ -369846,6 +370276,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePartRough,
     gamePartSize,
     gamePartYou,
+    gamePastForget,
+    gamePastLast,
+    gamePastRemember,
+    gamePastRemembered,
+    gamePastTwice,
+    gamePastUse,
+    gamePastUsual,
     gamePathMissing,
     gamePathNewer,
     gamePathUnreadable,
@@ -379208,6 +379645,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameMapLater": [],
     "gameMapShow": [],
     "gameMapTitle": [],
+    "gameMemoryEmpty": [],
+    "gameMemoryForgetLabel": ["question"],
+    "gameMemorySuggest": [],
+    "gameMemoryTitle": [],
+    "gameMemoryUnreadable": [],
     "gameMissingNote": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],
@@ -379243,6 +379685,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePartRough": [],
     "gamePartSize": [],
     "gamePartYou": [],
+    "gamePastForget": [],
+    "gamePastLast": ["answer", "game"],
+    "gamePastRemember": [],
+    "gamePastRemembered": [],
+    "gamePastTwice": ["game"],
+    "gamePastUse": [],
+    "gamePastUsual": ["answer"],
     "gamePathMissing": [],
     "gamePathNewer": [],
     "gamePathUnreadable": [],

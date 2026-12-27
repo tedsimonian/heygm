@@ -2695,6 +2695,11 @@
 "gameMapLater" = "Kommt später";
 "gameMapShow" = "Karte zeigen";
 "gameMapTitle" = "Der Weg zu deinem Spiel";
+"gameMemoryEmpty" = "Noch nichts. Wenn du in zwei Spielen dieselbe Antwort wählst, frage ich, ob ich sie mir merken soll.";
+"gameMemoryForgetLabel" = "Meine Antwort vergessen auf: %1$@";
+"gameMemorySuggest" = "Vorschlagen, was du früher gewählt hast";
+"gameMemoryTitle" = "Was ich mir für deine nächsten Spiele merke";
+"gameMemoryUnreadable" = "Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.";
 "gameMissingNote" = "Du kannst weitermachen. Was fehlt, bleibt markiert, damit du darauf zurückkommen kannst.";
 "gameMultiplayerNote" = "Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.";
 "gameMyPick" = "Mein Tipp";
@@ -2730,6 +2735,13 @@
 "gamePartRough" = "Spielkern";
 "gamePartSize" = "Größe";
 "gamePartYou" = "Über dich";
+"gamePastForget" = "Vergessen";
+"gamePastLast" = "In %2$@ hast du gewählt: %1$@";
+"gamePastRemember" = "Merken";
+"gamePastRemembered" = "Ich merke mir das für deine nächsten Spiele. Du kannst es immer noch ändern.";
+"gamePastTwice" = "Das hast du auch in %1$@ gewählt. Soll ich es mir für deine nächsten Spiele merken?";
+"gamePastUse" = "Wieder nehmen";
+"gamePastUsual" = "Das wählst du meistens: %1$@";
 "gamePathMissing" = "Dieses Projekt hat noch keinen Spielplan.";
 "gamePathNewer" = "Dieser Spielplan stammt aus einem neueren HeyGM. Aktualisiere HeyGM, um ihn zu öffnen.";
 "gamePathUnreadable" = "Die Datei game/journey.json ist beschädigt, darum habe ich sie nicht geändert. Stell eine ältere Kopie wieder her und versuch es noch einmal.";

@@ -3010,6 +3010,11 @@
     <string name="gameMapLater">あとで</string>
     <string name="gameMapShow">マップを表示</string>
     <string name="gameMapTitle">ゲーム完成までの道</string>
+    <string name="gameMemoryEmpty">まだありません。2 つのゲームで同じ答えを選ぶと、覚えるかどうかを確認します。</string>
+    <string name="gameMemoryForgetLabel">この質問への答えを忘れる: %1$s</string>
+    <string name="gameMemorySuggest">前に選んだものを提案する</string>
+    <string name="gameMemoryTitle">次のゲームのために覚えていること</string>
+    <string name="gameMemoryUnreadable">ゲームについて覚えていることを読み取れなかったため、何も変更していません。</string>
     <string name="gameMissingNote">このまま進めます。足りないものには印が残るので、あとで戻れます。</string>
     <string name="gameMultiplayerNote">オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。</string>
     <string name="gameMyPick">おすすめ</string>
@@ -3045,6 +3050,13 @@
     <string name="gamePartRough">ゲームの核</string>
     <string name="gamePartSize">大きさ</string>
     <string name="gamePartYou">あなたについて</string>
+    <string name="gamePastForget">忘れる</string>
+    <string name="gamePastLast">%2$s で選んだもの: %1$s</string>
+    <string name="gamePastRemember">覚える</string>
+    <string name="gamePastRemembered">これを次のゲームのために覚えています。いつでも変更できます。</string>
+    <string name="gamePastTwice">%1$s でもこれを選びました。次のゲームのために覚えておきますか？</string>
+    <string name="gamePastUse">もう一度使う</string>
+    <string name="gamePastUsual">いつも選ぶもの: %1$s</string>
     <string name="gamePathMissing">このプロジェクトには、まだゲームの計画がありません。</string>
     <string name="gamePathNewer">このゲームの計画は新しい HeyGM で作られています。開くには HeyGM を更新してください。</string>
     <string name="gamePathUnreadable">ファイル game/journey.json が壊れているため、変更していません。以前のコピーを復元してから、もう一度お試しください。</string>

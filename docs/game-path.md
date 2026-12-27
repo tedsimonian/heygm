@@ -80,6 +80,27 @@ Every answer is optional and comes from a closed list, except the idea, what hap
   An engine that reaches consoles only with outside help says so.
 - No question is about money, tax or law.
 
+## Your choices in the next game
+
+People who make a second game do not start from nothing.
+`pastChoice` in `src/shared/game/pastChoices.ts` compares the games' own answers with plain code: no model reads them, and it costs no tokens.
+
+- Above a question answered in an earlier game, one line says what the newest such game picked, and **Use it again** fills it in.
+- When a game gets the same answer as an earlier one, the line asks whether to remember it.
+  Nothing is remembered without that press.
+- A remembered answer is picked already when its question opens in a new game.
+  It is saved only when the person presses Continue, and any other answer is as easy to pick.
+- The path's first screen lists what is remembered, each with **Forget it**, and one switch turns all suggestions off.
+
+Only answers about the person, how they work and the look they like come back (`pickedAgainSchema` in `src/shared/game/answers.ts`).
+What a game is, such as its idea, kind, feelings and size, is asked fresh, so nobody is led down the same path twice.
+A look that the new game cannot have, such as pixel art for a 3D game, is not offered, and "My pick" stays marked beside a past choice.
+The engine step has its own rule, below.
+
+`GameMemories` (`src/core/game/gameMemories.ts`) is the one writer of `game-memory.json` in the app's own data.
+It holds only what the person asked to remember and the switch; past answers stay in each game's own files, so taking a game off the list takes its suggestions too.
+A file it cannot read is never written over, and then every question is asked as in a first game.
+
 ## The engine step
 
 `suggestEngines` in `src/shared/game/engineRules.ts` offers two engines with reasons, and names any other that is almost as good.

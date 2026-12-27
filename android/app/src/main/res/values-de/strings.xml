@@ -3114,6 +3114,11 @@
     <string name="gameMapLater">Kommt später</string>
     <string name="gameMapShow">Karte zeigen</string>
     <string name="gameMapTitle">Der Weg zu deinem Spiel</string>
+    <string name="gameMemoryEmpty">Noch nichts. Wenn du in zwei Spielen dieselbe Antwort wählst, frage ich, ob ich sie mir merken soll.</string>
+    <string name="gameMemoryForgetLabel">Meine Antwort vergessen auf: %1$s</string>
+    <string name="gameMemorySuggest">Vorschlagen, was du früher gewählt hast</string>
+    <string name="gameMemoryTitle">Was ich mir für deine nächsten Spiele merke</string>
+    <string name="gameMemoryUnreadable">Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.</string>
     <string name="gameMissingNote">Du kannst weitermachen. Was fehlt, bleibt markiert, damit du darauf zurückkommen kannst.</string>
     <string name="gameMultiplayerNote">Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.</string>
     <string name="gameMyPick">Mein Tipp</string>
@@ -3149,6 +3154,13 @@
     <string name="gamePartRough">Spielkern</string>
     <string name="gamePartSize">Größe</string>
     <string name="gamePartYou">Über dich</string>
+    <string name="gamePastForget">Vergessen</string>
+    <string name="gamePastLast">In %2$s hast du gewählt: %1$s</string>
+    <string name="gamePastRemember">Merken</string>
+    <string name="gamePastRemembered">Ich merke mir das für deine nächsten Spiele. Du kannst es immer noch ändern.</string>
+    <string name="gamePastTwice">Das hast du auch in %1$s gewählt. Soll ich es mir für deine nächsten Spiele merken?</string>
+    <string name="gamePastUse">Wieder nehmen</string>
+    <string name="gamePastUsual">Das wählst du meistens: %1$s</string>
     <string name="gamePathMissing">Dieses Projekt hat noch keinen Spielplan.</string>
     <string name="gamePathNewer">Dieser Spielplan stammt aus einem neueren HeyGM. Aktualisiere HeyGM, um ihn zu öffnen.</string>
     <string name="gamePathUnreadable">Die Datei game/journey.json ist beschädigt, darum habe ich sie nicht geändert. Stell eine ältere Kopie wieder her und versuch es noch einmal.</string>

@@ -2695,6 +2695,11 @@
 "gameMapLater" = "Comes later";
 "gameMapShow" = "Show the map";
 "gameMapTitle" = "The way to your game";
+"gameMemoryEmpty" = "Nothing yet. When you pick the same answer in two games, I ask if I should remember it.";
+"gameMemoryForgetLabel" = "Forget my answer to: %1$@";
+"gameMemorySuggest" = "Suggest what you picked before";
+"gameMemoryTitle" = "What I remember for your next games";
+"gameMemoryUnreadable" = "I could not read what I remember about your games, so I changed nothing.";
 "gameMissingNote" = "You can go on. What is missing stays marked, so you can come back to it.";
 "gameMultiplayerNote" = "Playing with others online is much harder to build. For a first game, start alone or on one screen.";
 "gameMyPick" = "My pick";
@@ -2730,6 +2735,13 @@
 "gamePartRough" = "Core game";
 "gamePartSize" = "Size";
 "gamePartYou" = "About you";
+"gamePastForget" = "Forget it";
+"gamePastLast" = "In %2$@ you picked: %1$@";
+"gamePastRemember" = "Remember it";
+"gamePastRemembered" = "I remember this for your next games. You can still change it.";
+"gamePastTwice" = "You picked this in %1$@ too. Should I remember it for your next games?";
+"gamePastUse" = "Use it again";
+"gamePastUsual" = "What you usually pick: %1$@";
 "gamePathMissing" = "This project has no game plan yet.";
 "gamePathNewer" = "A newer HeyGM made this game plan. Update HeyGM to open it.";
 "gamePathUnreadable" = "The file game/journey.json is damaged, so I did not change it. Restore an older copy, then try again.";
