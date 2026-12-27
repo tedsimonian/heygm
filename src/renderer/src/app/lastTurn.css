@@ -102,6 +102,14 @@
   [data-last-turn-pair]:is(:hover, :has(button:focus))::before {
   opacity: 1;
 }
+/* While the board stands closer than the whole of it, it may lie under the
+   strip, whose words stay readable on the same fill. */
+html[data-crew-closer-view] [data-last-turn]:not([data-last-turn-fade="hidden"])::before,
+html[data-crew-closer-view]
+  [data-last-turn][data-last-turn-fade="hidden"]
+  [data-last-turn-pair]::before {
+  opacity: 1;
+}
 /* Each round takes presses 5 px into the gap beside it and 6 px past its
    sides, so a press anywhere inside the lit strip opens a round: the one
    nearest it. The two reaches meet in the 10 px between rounds. */

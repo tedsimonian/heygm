@@ -22,7 +22,7 @@ export function ComputerPages({
     <nav
       className="fm-computer-pages"
       aria-label={byProject ? m.crewProjectGroups() : m.crewWorkComputers()}
-      style={{ top: extent / 2 + pagerUnder(viewportHeight) }}
+      style={{ top: `calc(${extent / 2 + pagerUnder(viewportHeight)}px - var(--crew-lane) / 2)` }}
     >
       <ComputerPageButton
         command="computers.previous"

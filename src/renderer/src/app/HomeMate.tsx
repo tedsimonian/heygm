@@ -44,12 +44,20 @@ function crewSummaryRoom(): SummaryRoom {
       top: box("[data-topbar]")?.bottom ?? 0,
       bottom: box("[data-prompt-dock]")?.top ?? window.innerHeight,
     },
+    foot: Math.min(
+      ...["[data-studio-facts]", "[data-last-turn]"].map(
+        (selector) => box(selector)?.top ?? window.innerHeight,
+      ),
+    ),
     avoid: [...document.querySelectorAll(RAIL_CONTENTS_SELECTOR)].map((panel) => {
       const { left, top, right, bottom } = panel.getBoundingClientRect();
       return { left, top, right, bottom };
     }),
   };
 }
+
+/** Which side each computer plugs in at, kept while the app runs, so nobody finds them moved after Settings. */
+const PORTS_HELD = new Map<string, number>();
 
 /** Reduced motion supplies no later frame after rail folds or an intrinsic
  * panel resize, so the room follows its layout independently of stage time. */
@@ -63,7 +71,7 @@ function observeCrewSummaryRoom(changed: () => void): () => void {
   const watch = () => {
     const next = new Set(
       document.querySelectorAll(
-        `${RAIL_CONTENTS_SELECTOR}, [data-rail], [data-topbar], [data-prompt-dock]`,
+        `${RAIL_CONTENTS_SELECTOR}, [data-rail], [data-topbar], [data-prompt-dock], [data-studio-facts], [data-last-turn]`,
       ),
     );
     for (const element of watched) if (!next.has(element)) sizes.unobserve(element);
@@ -224,7 +232,11 @@ export const HomeMate = memo(function HomeMate() {
     (firstRun?.gateOpen === true || showsStageGreeting(firstRun, showCards));
   const asked = Object.values(facts).some((fact) => nowGroupOf(fact.task) === "waiting");
   const [table] = useState(
-    () => new CartridgeTable({ placeOf: () => "code", stepsOf: () => 0, checks: () => false }),
+    () =>
+      new CartridgeTable(
+        { placeOf: () => "code", stepsOf: () => 0, checks: () => false },
+        PORTS_HELD,
+      ),
   );
   useMemo(() => {
     table.facts = {
@@ -259,7 +271,8 @@ export const HomeMate = memo(function HomeMate() {
   const [near, setNear] = useState(false);
   const [viewHost, setViewHost] = useState<HTMLDivElement | null>(null);
   return (
-    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    // Clipped, not hidden: a Tab to a helper out of view must not scroll the window (crewPointer.ts brings it in).
+    <div style={{ position: "absolute", inset: 0, overflow: "clip", pointerEvents: "none" }}>
       <div
         ref={frameRef}
         data-character-frame=""

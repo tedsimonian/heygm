@@ -11,7 +11,7 @@ const MARGIN = 12;
 export function closerPlace(
   pressed: Box,
   size: { width: number; height: number },
-  { within, avoid }: SummaryRoom,
+  { within, avoid, foot = within.bottom }: SummaryRoom,
 ): { x: number; y: number; most: number } {
   const middle = (within.left + within.right) / 2;
   let left = within.left;
@@ -22,7 +22,7 @@ export function closerPlace(
   left += MARGIN;
   right -= MARGIN + size.width;
   const top = within.top + MARGIN;
-  const most = Math.max(120, within.bottom - MARGIN - top);
+  const most = Math.max(120, Math.min(foot, within.bottom) - MARGIN - top);
   const height = Math.min(size.height, most);
   const after = pressed.right + BESIDE;
   const before = pressed.left - BESIDE - size.width;

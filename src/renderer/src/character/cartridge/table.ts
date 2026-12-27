@@ -277,7 +277,11 @@ export class CartridgeTable {
     piles: new Map(),
   };
 
-  constructor(public facts: TableFacts) {}
+  /** `ports`: which side each computer plugs in at, for a table that comes after this one. */
+  constructor(
+    public facts: TableFacts,
+    private readonly ports = new Map<string, number>(),
+  ) {}
 
   /** The table as last arranged. */
   shown(): TableFrame {
@@ -736,9 +740,15 @@ export class CartridgeTable {
     }
     for (const peer of fresh) {
       const taken = new Set([...this.boardsSeen.values()].map(({ port }) => port));
-      const free = PORTS.findIndex((_, port) => !taken.has(port));
+      const before = this.ports.get(peer.id);
+      const free =
+        before !== undefined && !taken.has(before)
+          ? before
+          : PORTS.findIndex((_, port) => !taken.has(port));
+      const port = free < 0 ? PORTS.length - 1 : free;
+      this.ports.set(peer.id, port);
       this.boardsSeen.set(peer.id, {
-        port: free < 0 ? PORTS.length - 1 : free,
+        port,
         since: already || turned ? Number.NEGATIVE_INFINITY : now,
         reachable: peer.reachable,
         turnedAt: Number.NEGATIVE_INFINITY,

@@ -17,6 +17,7 @@
   top: 0;
 }
 .fm-crew-place {
+  height: var(--crew-place-high);
   margin: 0;
   padding: 0;
   border: 0;
@@ -33,7 +34,7 @@
   box-shadow: 0 0 0 calc(3px / var(--crew-fit-scale)) var(--focus-ring-color, var(--accent));
 }
 .fm-crew-place-name,
-.fm-crew-tag > span {
+.fm-crew-tag > :is(span, button) {
   position: absolute;
   box-sizing: border-box;
   display: inline-flex;
@@ -70,7 +71,8 @@
 .fm-crew-tag {
   pointer-events: none;
 }
-.fm-crew-tag > span {
+.fm-crew-tag > :is(span, button) {
+  left: 0; /* physical: as above */
   transform-origin: 0 50%;
   transform: translateY(-50%) scale(calc(1 / var(--crew-fit-scale)));
 }
@@ -79,15 +81,17 @@
   color: var(--crew-family);
   line-height: 18px;
 }
-.fm-crew-tag[data-crew-pile] > span {
+.fm-crew-tag[data-crew-pile] > button {
   transform-origin: 50% 50%;
   transform: translate(-50%, -50%) scale(calc(1 / var(--crew-fit-scale)));
   padding: 1px 7px;
+  border: 0;
   border-radius: var(--radius-s);
   background: #f6f0ea;
   color: #2a212c;
   font-weight: 650;
   box-shadow: 0 2px 0 #0c0a0e;
+  cursor: pointer;
 }
 .fm-computer-name {
   padding: 2px 9px;
@@ -97,21 +101,29 @@
   color: var(--fg-1);
 }
 /* Beside the table the window's edge is near, so a long name takes more lines
-   and why the computer is away stands under it. */
+   and why the computer is away stands under it. The name is in the flow here,
+   so what can be pressed reaches round however many lines it takes. */
 .fm-crew-place[data-computer-beside] {
-  box-sizing: content-box;
-  /* The name starts 14px above the middle of its line; the place ends 12px under that, and
-     2px more round the last line. */
-  padding-bottom: calc(max(0px, var(--crew-name-high, 0px) - 24px) / var(--crew-fit-scale));
+  height: auto; /* the painter's is for a name of one line */
+  padding-top: calc(var(--crew-name-y) - 14px / var(--crew-fit-scale));
 }
 .fm-crew-place[data-computer-beside] .fm-computer-name {
+  position: relative;
+  left: calc(var(--crew-name-x) * var(--crew-fit-scale)); /* physical: as above */
+  top: 0;
   display: grid;
-  white-space: normal;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0 6px;
-  transform-origin: 50% 0;
-  transform: translate(-50%, calc(-14px / var(--crew-fit-scale)))
-    scale(calc(1 / var(--crew-fit-scale)));
+  white-space: normal;
+  zoom: calc(1 / var(--crew-fit-scale));
+  transform: translateX(-50%);
+}
+/* Measured from the left in every language; the name's own words run their own way. */
+[dir="rtl"] .fm-crew-place[data-computer-beside] {
+  direction: ltr;
+}
+[dir="rtl"] .fm-crew-place[data-computer-beside] .fm-computer-name {
+  direction: rtl;
 }
 .fm-crew-place[data-computer-beside]
   .fm-computer-name

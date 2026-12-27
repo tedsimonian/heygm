@@ -128,8 +128,6 @@ export function CrewPlaces({
             data-computer-asks={board.asks ? "" : undefined}
           >
             <span
-              // A new function each time, so new words are measured before they are painted.
-              ref={(name) => (sideways(board.side) ? holdNameHeight(name) : undefined)}
               className="fm-crew-place-name fm-computer-name"
               data-computer-cluster={cluster.id}
               data-computer-reachable={cluster.reachable}
@@ -161,22 +159,19 @@ export function CrewPlaces({
           data-crew-pile={place}
           aria-hidden="true"
         >
-          <span>+{formatNumber(more)}</span>
+          {/* The place's own button says the same to the keyboard. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            style={{ pointerEvents: interactive ? "auto" : "none" }}
+            onClick={() => onPress(place)}
+          >
+            +{formatNumber(more)}
+          </button>
         </span>
       ))}
     </div>
   );
-}
-
-/** A name beside the table may take more lines, and what can be pressed reaches round them all. */
-function holdNameHeight(name: HTMLElement | null) {
-  const place = name?.parentElement;
-  if (!name || !place) return;
-  const measure = () => write(place, { "--crew-name-high": `${name.offsetHeight}px` });
-  measure();
-  const sizes = new ResizeObserver(measure);
-  sizes.observe(name);
-  return () => sizes.disconnect();
 }
 
 const busyTone = ({ working }: Pick<BoardFrame, "working">) => (working > 0 ? "busy" : "ok");
@@ -220,7 +215,7 @@ export function placeSpots(
     write(element, {
       transform: `translate(${px(extent / 2 + spot.x)}, ${px(extent / 2 + spot.y)})`,
       width: px(spot.width),
-      height: px(spot.height),
+      "--crew-place-high": px(spot.height),
       opacity: String(Math.round(spot.alpha * 100) / 100),
     });
     if (spot.kind === "family" || spot.kind === "pile") continue;

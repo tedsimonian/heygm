@@ -13,6 +13,10 @@ import type { StageFrame } from "./stageFrame";
 
 /** The class a crewmate's name button takes while it stands in for its glyph. */
 export const GLYPH_TARGET_CLASS = "fm-computer-crew-target";
+/** The number on an area with more crewmates than it shows (./CrewPlaces.tsx). */
+const PILE = "[data-crew-pile]";
+/** What Tab stops at on the table. */
+const REACHED = "[data-crew-model-name], [data-crew-place]";
 const targetId = (target: Element | null) => target?.getAttribute("data-crew-model-name") ?? null;
 
 /** The painted stage a pointer is read against, and what its rest and its press change. */
@@ -142,6 +146,11 @@ export function followCrewPointer({
     // least 24 px where a crowded case holds crew closer than that, so
     // the pointer takes the nearest painted crewmate under it instead.
     const named = e.target.closest("[data-crew-model-name]");
+    // The number on a full area stands for everyone it counts, not for the crewmate under it.
+    if (e.target.closest(PILE)) {
+      setHovered(null);
+      return;
+    }
     const glyphTarget = named?.classList.contains(GLYPH_TARGET_CLASS) ?? false;
     const own = targetId(named);
     let id =
@@ -176,7 +185,7 @@ export function followCrewPointer({
     landed = null;
     const wrap = wrapRef.current;
     const view = viewRef.current;
-    if (!wrap || !view || !onBareStage(e.target)) return;
+    if (!wrap || !view || !onBareStage(e.target) || e.target.closest(PILE)) return;
     const named = e.target.closest("[data-crew-model-name]");
     if (named && !named.classList.contains(GLYPH_TARGET_CLASS)) return;
     const box = wrap.getBoundingClientRect();
@@ -213,6 +222,13 @@ export function followCrewPointer({
     if (e.target.closest(`.${GLYPH_TARGET_CLASS}, [data-crew-place]`)) e.stopPropagation();
     onOpenRef.current?.(id);
   };
+  // Tab in a view that stands closer brings what it reached into the room.
+  const onReach = (e: FocusEvent) => {
+    const { target } = e;
+    if (!camera.current || !(target instanceof HTMLElement) || !target.matches(REACHED)) return;
+    if (wrapRef.current?.contains(target) && target.matches(":focus-visible")) focusTarget(target);
+  };
+  window.addEventListener("focusin", onReach);
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerover", onOver, { passive: true });
   window.addEventListener("pointerdown", onDown, true);
@@ -244,6 +260,7 @@ export function followCrewPointer({
     wrapNow?.removeEventListener("transitionrun", glideStarts);
     wrapNow?.removeEventListener("transitionend", glideEnds);
     wrapNow?.removeEventListener("transitioncancel", glideEnds);
+    window.removeEventListener("focusin", onReach);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerover", onOver);
     window.removeEventListener("pointerdown", onDown, true);

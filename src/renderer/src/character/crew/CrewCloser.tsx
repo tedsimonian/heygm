@@ -1,7 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
 import { taskStatusLabel, taskStatusOf } from "@shared/taskPresentation";
 import { type WorkArea, workAreaOf } from "@shared/workAreas";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "../../design/core/Button";
 import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
@@ -32,6 +33,9 @@ const CLOSE = (
 
 /** The list shows this many before it asks. */
 const ROWS = 6;
+/** In a low window fewer, so Show all is seen without scrolling. */
+const LOW_ROWS = 4;
+const LOW_WINDOW = 760;
 
 export type CloserProps = {
   /** What was pressed: an area, `case` for the trays, or `@` and a computer's id. */
@@ -65,9 +69,8 @@ export function CrewCloser({
   ref,
 }: CloserProps) {
   const [every, setEvery] = useState(false);
-  // The list itself takes the focus, so its first Tab is its first control.
-  const headRef = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => headRef.current?.focus({ preventScroll: true }), []);
+  const rowsRef = useRef<HTMLUListElement>(null);
+  const first = window.innerHeight < LOW_WINDOW ? LOW_ROWS : ROWS;
   const area = workAreaOf(place);
   const cluster = place.startsWith("@")
     ? clusters.find(({ id }) => id === place.slice(1))
@@ -75,7 +78,12 @@ export function CrewCloser({
   const mates = said.places.find(({ key }) => key === place)?.mates ?? [];
   const title = cluster?.name ?? (area ? jobPlaceName(area) : m.crewResting());
   const away = cluster?.reachable === false;
-  const shown = every ? mates : mates.slice(0, ROWS);
+  const shown = every ? mates : mates.slice(0, first);
+  // The button goes as the others come, so the first of them takes its focus.
+  const showEvery = () => {
+    flushSync(() => setEvery(true));
+    rowsRef.current?.querySelectorAll("button")[first]?.focus();
+  };
   return (
     <div
       ref={ref}
@@ -85,9 +93,7 @@ export function CrewCloser({
       data-crew-closer={place}
     >
       <header>
-        <h2 ref={headRef} tabIndex={-1}>
-          {title}
-        </h2>
+        <h2 tabIndex={-1}>{title}</h2>
         <IconButton label={m.cardShareClose()} onClick={onClose}>
           {CLOSE}
         </IconButton>
@@ -95,7 +101,7 @@ export function CrewCloser({
       {cluster && <ComputerLine cluster={cluster} said={said} empty={mates.length === 0} />}
       {area && mates.length === 0 && <p>{m.crewAreaEmpty()}</p>}
       {shown.length > 0 && (
-        <ul>
+        <ul ref={rowsRef}>
           {shown.map((mate) => (
             <Mate
               key={mate.id}
@@ -109,7 +115,7 @@ export function CrewCloser({
         </ul>
       )}
       {mates.length > shown.length && (
-        <Button size="sm" variant="ghost" onClick={() => setEvery(true)}>
+        <Button size="sm" variant="ghost" onClick={showEvery}>
           {m.crewShowAll({ count: mates.length })}
         </Button>
       )}

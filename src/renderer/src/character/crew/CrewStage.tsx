@@ -59,6 +59,7 @@ import {
   FRAME_SCENE_OFFSET_CSS,
   frameScene,
   frameSceneScaleCss,
+  LANE_CSS,
   reservedIn,
   roomKeyOf,
   sceneGlide,
@@ -231,6 +232,7 @@ export function CrewStage({
       canZoomOut: center.scale > frame.rest.scale * 1.002,
     };
     setView((was) => (JSON.stringify(was) === JSON.stringify(state) ? was : state));
+    document.documentElement.toggleAttribute("data-crew-closer-view", state.moved);
     onNearRef.current?.(center.scale > 1);
     if (prefersReducedMotion()) setStillFrom(next ? `${next.scale}:${next.x}:${next.y}` : "");
     const parent = wrap.parentElement;
@@ -604,7 +606,10 @@ export function CrewStage({
     const at = closerPlace(box, size, room);
     writeStyle(panel, "max-height", px(at.most));
     writeStyle(panel, "transform", `translate(${px(at.x - middle.x)}, ${px(at.y - middle.y)})`);
-    if (!panel.hasAttribute("data-placed")) panel.setAttribute("data-placed", "");
+    if (panel.hasAttribute("data-placed")) return;
+    panel.setAttribute("data-placed", "");
+    // Shown now, so it can take the focus: its first Tab is its first control.
+    panel.querySelector("h2")?.focus({ preventScroll: true });
   }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: what the list shows sets its size
   useLayoutEffect(() => {
@@ -764,10 +769,10 @@ export function CrewStage({
       steppedRef.current = now;
       const light = lightRef.current;
       light.duration ??= motionToken(document.documentElement, "--dur-med");
-      const railsNow = sceneGlide(wrapRef.current).rails;
+      const { rails: railsNow, lane } = sceneGlide(wrapRef.current);
       table.room = {
         width: Math.max(1, viewportWidth - railsNow.left - railsNow.right),
-        height: Math.max(1, viewportHeight - reservedIn(viewportHeight, paged)),
+        height: Math.max(1, viewportHeight - reservedIn(viewportHeight, paged) - lane),
       };
       const frame = lightFrame(
         table.arrange(crewFrame, model.clusters(), now, reducedMotion),
@@ -837,14 +842,17 @@ export function CrewStage({
         width: viewportWidth,
         rails: glide.rails,
         reach: glide.reach,
-        heightFit: sceneHeightFit(frame.scene, viewportHeight, paged),
+        heightFit: sceneHeightFit(frame.scene, viewportHeight, paged, glide.lane),
       });
       if (wrapNow) {
         const parent = wrapNow.parentElement?.getBoundingClientRect();
         const intent = cameraIntent.current;
         const halfHeight = Math.max(extent / 2, frame.scene.halfHeight);
-        const roomHeight = Math.max(0, viewportHeight - reservedIn(viewportHeight, paged));
-        // The moved room keeps its vertical origin; only the viewport changes its height.
+        const roomHeight = Math.max(
+          0,
+          viewportHeight - reservedIn(viewportHeight, paged) - glide.lane,
+        );
+        // The moved room keeps its vertical origin; only the viewport and the messages change its height.
         const top = intent
           ? intent.room.top
           : (parent ? parent.top + parent.height / 2 : viewportHeight / 2) - roomHeight / 2;
@@ -1067,6 +1075,7 @@ export function CrewStage({
           // writes the scene's reach and, with several computers, its fit.
           "--crew-room-left": "var(--crew-stage-rail-left)",
           "--crew-room-right": "var(--crew-stage-rail-right)",
+          "--crew-lane": LANE_CSS,
           "--crew-reach-left": "0px",
           "--crew-reach-right": "0px",
           "--crew-rest-scale": frameSceneScaleCss("1"),
