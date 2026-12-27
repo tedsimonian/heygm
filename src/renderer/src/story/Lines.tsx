@@ -29,7 +29,7 @@ import { PageState } from "./storyParts";
 import { whenWords } from "./storyWords";
 
 const SPEAKERS: readonly StoryPageKind[] = ["character", "group"];
-const NEW_WHEN = "new when";
+const NEW_WHEN = "new-when";
 
 /** What a line can wait for: each yes-or-no thing the game remembers, and each word of a list. */
 const whensOf = (variables: readonly StoryVariable[]): string[] =>
@@ -53,7 +53,6 @@ function whenId(words: string, variables: readonly StoryVariable[]): string {
   // The words of a condition's own language can name nothing.
   const free = (id: string) =>
     !variables.some((held) => held.id === id) &&
-    // i18n-exempt: not shown, the words of the condition language
     !["and", "or", "not", "true", "false"].includes(id);
   if (free(base)) return base;
   let n = 2;
