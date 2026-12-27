@@ -16,6 +16,7 @@ import { CLAUDE_PROVIDER_ID, isOneActiveProvider, keepsOneAccount } from "@share
 import type { QuotaSnapshotView, RoutingSettings } from "@shared/quota";
 import type { AntigravityMoved, LimitRefusal } from "@shared/signIns";
 import { installClient, missingClients } from "../accounts/clientSetup";
+import { hasWsl } from "../accounts/wsl";
 import type { AccountVault } from "../pi/accountVault";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { customTokenConnectionsWithoutReader } from "../quota/readerless";
@@ -119,6 +120,7 @@ export function homeComputer(options: HomeComputerOptions): Computer {
     signIns: {
       clients: {
         missing: missingClients,
+        wsl: () => hasWsl(),
         install: (client, report) => installClient(client, undefined, undefined, report),
       },
       now: () => nowHere(options),

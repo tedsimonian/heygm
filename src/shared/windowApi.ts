@@ -1448,8 +1448,8 @@ export type FirstmateApi = {
   auth: {
     providers: () => Promise<ProviderView[]>;
     missingClients: (deviceId?: string) => Promise<SetupClient[]>;
-    /** Whether the first mate's computer is a Windows PC with a WSL distribution. */
-    hasWsl: () => Promise<boolean>;
+    /** Whether that computer is a Windows PC with a WSL distribution; one that runs work never says so. */
+    hasWsl: (deviceId?: string) => Promise<boolean>;
     /** Each install since the home started: where it stands, or how the last one ended. */
     clientSetups: (deviceId?: string) => Promise<ClientSetupState[]>;
     installClient: (client: SetupClient, deviceId?: string) => Promise<boolean>;

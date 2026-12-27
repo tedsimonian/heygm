@@ -193,7 +193,7 @@ it("tells each step of an install and what stopped one that failed", async () =>
                       runClientInstaller(
                         which,
                         async (program) => {
-                          seen.push(setup.states()[0]?.step);
+                          seen.push(setup.states({})[0]?.step);
                           if (fails?.at === program) throw fails.error;
                         },
                         "linux",
@@ -207,12 +207,12 @@ it("tells each step of an install and what stopped one that failed", async () =>
           }),
         },
       });
-      expect(setup.states()).toEqual([]);
+      expect(setup.states({})).toEqual([]);
       expect(await setup.install("claude")).toBe(end.step === "ready");
       expect(seen).toEqual(fails?.at === "curl" ? ["downloading"] : ["downloading", "installing"]);
-      const [state] = setup.states();
+      const [state] = setup.states({});
       expect(state).toMatchObject({ client: "claude", ...end });
-      expect(setup.states("studio")).toEqual([]);
+      expect(setup.states({ deviceId: "studio" })).toEqual([]);
       expect(notices).toEqual(state ? [clientSetupWords(state)] : []);
     } finally {
       db.close();

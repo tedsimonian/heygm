@@ -168,7 +168,9 @@ export function clientSetup(services: {
   // Kept past the end, so a window opened after an install still says how it went.
   const stands = new Map<string, { startedAt: number; endedAt?: number } & SetupStands>();
   return {
-    states: (device?: string): ClientSetupState[] =>
+    wsl: async ({ deviceId }: { deviceId?: string }): Promise<boolean> =>
+      (await clientsAt(deviceId)?.wsl?.()) ?? false,
+    states: ({ deviceId: device }: { deviceId?: string }): ClientSetupState[] =>
       SETUP_CLIENTS.flatMap((client) => {
         const at = stands.get(JSON.stringify([client, device]));
         if (!at) return [];

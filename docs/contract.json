@@ -59603,8 +59603,21 @@
       "reach": "views",
       "request": {
         "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
+          }
+        ],
         "items": false,
-        "maxItems": 0
+        "minItems": 1,
+        "maxItems": 1
       },
       "response": {
         "type": "boolean"
@@ -59617,12 +59630,18 @@
         "type": "array",
         "prefixItems": [
           {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
           }
         ],
         "items": false,
+        "minItems": 1,
         "maxItems": 1
       },
       "response": {

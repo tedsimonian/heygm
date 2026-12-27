@@ -237,11 +237,10 @@ export function ProviderChips({
   const claudeMissing =
     missing.includes("claude") && providers.some((p) => installerFor(p) === "claude");
   useEffect(() => {
-    // Only the first mate's own computer is asked: a computer that runs work says no such thing.
-    if (!claudeMissing || deviceId !== undefined) return;
+    if (!claudeMissing) return;
     let live = true;
     void window.heygm.auth
-      .hasWsl?.()
+      .hasWsl?.(deviceId)
       .then((answer) => {
         if (live) setWsl(answer);
       })

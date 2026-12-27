@@ -179,6 +179,8 @@ export type ComputerForgesSide = {
 export type ComputerSignInsSide = {
   readonly clients: {
     missing: () => Promise<SetupClient[]>;
+    /** Whether WSL is there (`hasWsl`); absent where the computer does not report it. */
+    wsl?: () => Promise<boolean>;
     /** `report` hears each step here; a computer that runs work reports none. */
     install: (client: SetupClient, report?: SetupReport) => Promise<boolean>;
   };

@@ -2,7 +2,6 @@ import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/i
 import { isOneActiveProvider } from "@shared/providers";
 import { clientSetup } from "../accounts/clientSetup";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
-import { hasWsl } from "../accounts/wsl";
 import type { CoreServices } from "../coreServices";
 import { accountKeyOn } from "../placed/placedAccounts";
 
@@ -59,7 +58,7 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
   const setupClients = clientSetup(services);
   return {
     "inf:auth:client-setups": setupClients.states,
-    "inf:auth:has-wsl": () => hasWsl(),
+    "inf:auth:has-wsl": setupClients.wsl,
     "inf:auth:missing-clients": setupClients.missing,
     "inf:auth:install-client": setupClients.install,
     "inf:accounts:remove": async (accountId, deviceId) => {
