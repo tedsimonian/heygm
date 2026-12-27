@@ -3,11 +3,21 @@ import { useShellStore } from "../app/store";
 import { showPageInBodies } from "./draftFill";
 import type { CollectAnswers } from "./PrototypeBody";
 
+/** What a question can ask its card's author. */
+export type Ask = "help" | "new";
+
 /**
  * Which page of its questions a card shows, "all" for the list of answers, whether its reply field is open,
- * and whether the page was asked for by a press, so the keyboard goes with it. */
-type Paging = { at: number | "all"; field: boolean; focus: boolean };
-const FIRST: Paging = { at: 0, field: false, focus: false };
+ * whether the page was asked for by a press, so the keyboard goes with it,
+ * and what each question already asked the author, by the card's body and the question.
+ */
+type Paging = {
+  at: number | "all";
+  field: boolean;
+  focus: boolean;
+  asked: Record<string, readonly Ask[]>;
+};
+const FIRST: Paging = { at: 0, field: false, focus: false, asked: {} };
 
 /**
  * Where the person is in each card that asks one question at a time
@@ -29,6 +39,12 @@ export function goToPage(cardId: string, at: number | "all", focus: boolean): vo
   write(cardId, { at, field: false, focus });
   showPageInBodies(cardId, at, focus);
 }
+
+/** Keeps that a question asked its author, so each ask goes once until the card's body is revised. */
+export const markAsked = (cardId: string, question: string, what: Ask): void => {
+  const { asked } = read(cardId);
+  write(cardId, { asked: { ...asked, [question]: [...(asked[question] ?? []), what] } });
+};
 
 /** One page on or back, from the last question on to the list of answers. */
 export function stepPage(cardId: string, pages: number, step: 1 | -1, focus: boolean): void {

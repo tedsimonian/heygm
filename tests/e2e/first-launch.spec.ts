@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
@@ -340,17 +341,37 @@ test("the start works by keys: an idea to begin from, a game that exists already
     await expect(box).toBeFocused();
   });
 
-  await test.step("a game on the web: the message box takes over with the words begun", async () => {
+  await test.step("a game on the web: a wrong address says so, a right one is found and opens", async () => {
     await pressKey(firstGame(page).locator('[data-game-way="existing"]'), "Enter");
     await pressKey(sheet("existing").locator("[data-game-clone]"), "Enter");
-    await expect(promptInput(page)).toBeFocused();
-    await expect(promptInput(page)).toHaveValue("Clone the project at ");
-    await expect(page.locator("[data-game-start-screen]")).toHaveCount(0);
+    const address = sheet("web").locator('[data-game-text="web"]');
+    const get = sheet("web").locator("[data-game-web-get]");
+    await expect(address).toBeFocused();
+    await expect(get).toBeDisabled();
+    await page.screenshot({ path: test.info().outputPath("start-web.png") });
+
+    const kept = join(scratchDir("heygm-greeting-web-"), "moth-post");
+    await address.fill(`${kept}-not-there`);
+    await address.press("Enter");
+    await expect(sheet("web").getByText(m.gameWebFailed())).toBeVisible();
+    await expect(address).toBeFocused();
+    await expect(address).toHaveValue(`${kept}-not-there`);
+    expect(await projects()).toEqual([]);
+    await page.screenshot({ path: test.info().outputPath("start-web-failed.png") });
+
+    // A repository on this disk stands in for one on the web.
+    execFileSync("git", ["init", "-q", "-b", "main", kept]);
+    const who = ["-c", "user.name=T", "-c", "user.email=t@example.com"];
+    execFileSync("git", ["-C", kept, ...who, "commit", "-q", "--allow-empty", "-m", "start"]);
+    await address.fill(kept);
+    await pressKey(get, "Enter");
+    await expect(sheet("found")).toContainText("moth-post");
+    await expect(sheet("found").getByRole("radio", { checked: true })).toBeFocused();
+    await page.screenshot({ path: test.info().outputPath("start-web-found.png") });
     expect(mockProvider.requests()).toBe(requests);
-    expect((await page.evaluate(() => window.heygm.app.firstRun())).firstTurnAt).toBeNull();
-    // Emptied again, the start is back, with the words it had.
-    await promptInput(page).fill("");
-    await expect(box).toHaveValue(/^my own words/);
+    await pressKey(sheet("found").locator("[data-game-open-existing]"), "Enter");
+    await expect(page.locator('[data-game-path$="/build"]')).toBeVisible();
+    expect(await projects()).toHaveLength(1);
   });
 });
 

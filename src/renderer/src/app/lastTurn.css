@@ -468,3 +468,10 @@ button[data-last-turn-bubble] {
 [data-last-turn-pair][data-taken-back] [data-last-turn-bubble="you"] .words {
   text-decoration: line-through;
 }
+
+/* Over the facts the older round would stand on the board in a low window. */
+@media (max-height: 860px) {
+  [data-last-turn-slot]:has([data-studio-facts]) [data-last-turn-pair][data-older] {
+    visibility: hidden;
+  }
+}

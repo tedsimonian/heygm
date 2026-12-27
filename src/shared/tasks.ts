@@ -314,13 +314,16 @@ export const LIVE_ONLY_DELIVERY_FIELDS = [
   "runChecks",
 ] as const satisfies readonly (typeof BOARD_DELIVERY_FIELDS)[number][];
 
-/** Whether a finished task's changes wait outside the project for the person to decide. */
-export const notJoined = (task: {
-  status: string;
-  delivery?: Pick<TaskDeliveryView, "unjoined" | "landedMode" | "ci"> | null | undefined;
-}): boolean =>
+/** Whether a finished task's changes stand outside the project: waiting for the person to decide, or left out. */
+export const notJoined = (
+  task: {
+    status: string;
+    delivery?: Pick<TaskDeliveryView, "unjoined" | "landedMode" | "ci"> | null | undefined;
+  },
+  as: "waiting" | "left" = "waiting",
+): boolean =>
   task.status === "done" &&
-  task.delivery?.unjoined === "waiting" &&
+  task.delivery?.unjoined === as &&
   task.delivery.landedMode === undefined &&
   task.delivery.ci !== "merged";
 

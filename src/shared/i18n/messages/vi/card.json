@@ -447,6 +447,7 @@
   "cardMoveBackStayHere": "Ở lại trên nhà cung cấp hiện tại",
   "cardMoveBackTitle": "Chuyển GM của bạn trở lại {provider}?",
   "cardNewChoices": "Lựa chọn khác",
+  "cardNewChoicesConfirm": "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.",
   "cardNoteAnnotate": "Ghi chú",
   "cardNoteCancel": "Hủy",
   "cardNoteCommentLabel": "Nhận xét về phần này",

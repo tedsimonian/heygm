@@ -144,9 +144,10 @@ export function AutomationSetup({
   const [review, setReview] = useState<Review | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const nameRef = useRef<HTMLInputElement>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const enableRef = useRef<HTMLButtonElement>(null);
+  // Further times are part of when it runs, so a job that has some opens with them in sight.
+  const [more, setMore] = useState(initial.alsoTimes.length > 0);
   const deleteRef = useRef<HTMLButtonElement>(null);
   // Back returns the keyboard to Turn on… once the foot is back.
   const [backToEnable, setBackToEnable] = useState(0);
@@ -312,47 +313,6 @@ export function AutomationSetup({
         </>
       )}
       <fieldset disabled={fromFile} style={fromFile ? READ_ONLY_FIELDS_STYLE : FIELDS_STYLE}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-            gap: "var(--space-3)",
-          }}
-        >
-          <div style={FIELD_STYLE}>
-            <label htmlFor="automation-name" style={LABEL_STYLE}>
-              {m.settingsAutomationName()}
-            </label>
-            <Input
-              ref={nameRef}
-              id="automation-name"
-              value={form.name}
-              maxLength={80}
-              placeholder={m.settingsAutomationNamePlaceholder()}
-              onChange={(event) => set("name", event.target.value)}
-            />
-          </div>
-          <div style={FIELD_STYLE}>
-            <label htmlFor="automation-project" style={LABEL_STYLE}>
-              {m.settingsAutomationProject()}
-            </label>
-            <select
-              id="automation-project"
-              value={form.projectId}
-              onChange={(event) => set("projectId", event.target.value)}
-            >
-              <option value="">{m.settingsAutomationNoProject()}</option>
-              {projects.map((project) => (
-                <option key={project.id} value={project.id}>
-                  {project.name}
-                </option>
-              ))}
-              {form.projectId && !projects.some((project) => project.id === form.projectId) && (
-                <option value={form.projectId}>{m.settingsAutomationRemovedProject()}</option>
-              )}
-            </select>
-          </div>
-        </div>
         <When
           form={form}
           setForm={(next) => {
@@ -362,7 +322,6 @@ export function AutomationSetup({
           set={set}
           listenable={listenable}
           listened={listened}
-          where={where}
           calendar={calendar}
           caption={caption}
           cost={cost}
@@ -380,25 +339,92 @@ export function AutomationSetup({
             onChange={(event) => set("prompt", event.target.value)}
             style={TEXTAREA_STYLE}
           />
-          <DetailButtons
-            details={scheduleDetailsFor(form.kind)}
-            onInsert={(token) => insertDetail(token)}
-          />
         </div>
-        <details data-automation-preview style={{ fontSize: "var(--text-sm)" }}>
-          <summary style={{ cursor: "pointer", width: "fit-content", color: "var(--fg-2)" }}>
-            {m.settingsAutomationPreview()}
-          </summary>
-          <div style={{ marginTop: "var(--space-2)" }}>
-            <PreviewBody
-              spec={spec}
-              prompt={form.prompt}
-              shown={shown}
-              projectId={form.projectId || undefined}
-              listened={listened}
-              projects={projects}
-              where={where}
+        <details
+          data-automation-more=""
+          className="fm-job-more"
+          open={more}
+          onToggle={(event) => {
+            if (event.target === event.currentTarget) setMore(event.currentTarget.open);
+          }}
+        >
+          <summary>{m.settingsAutomationMore()}</summary>
+          <div className="fm-job-more-body">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+                gap: "var(--space-3)",
+              }}
+            >
+              <div style={FIELD_STYLE}>
+                <label htmlFor="automation-name" style={LABEL_STYLE}>
+                  {m.settingsAutomationName()}
+                </label>
+                <Input
+                  id="automation-name"
+                  value={form.name}
+                  maxLength={80}
+                  placeholder={m.settingsAutomationNamePlaceholder()}
+                  onChange={(event) => set("name", event.target.value)}
+                />
+              </div>
+              <div style={FIELD_STYLE}>
+                <label htmlFor="automation-project" style={LABEL_STYLE}>
+                  {m.settingsAutomationProject()}
+                </label>
+                <select
+                  id="automation-project"
+                  value={form.projectId}
+                  onChange={(event) => set("projectId", event.target.value)}
+                >
+                  <option value="">{m.settingsAutomationNoProject()}</option>
+                  {projects.map((project) => (
+                    <option key={project.id} value={project.id}>
+                      {project.name}
+                    </option>
+                  ))}
+                  {form.projectId && !projects.some((project) => project.id === form.projectId) && (
+                    <option value={form.projectId}>{m.settingsAutomationRemovedProject()}</option>
+                  )}
+                </select>
+              </div>
+            </div>
+            {calendar && (
+              <div style={FIELD_STYLE}>
+                <span style={LABEL_STYLE}>{m.settingsAutomationTimeZone()}</span>
+                <ZoneSelect
+                  value={form.timeZone}
+                  where={where}
+                  onChange={(zone) => set("timeZone", zone)}
+                />
+              </div>
+            )}
+            {calendar && (
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <AlsoTimes times={form.alsoTimes} onChange={(times) => set("alsoTimes", times)} />
+              </div>
+            )}
+            <DetailButtons
+              details={scheduleDetailsFor(form.kind)}
+              onInsert={(token) => insertDetail(token)}
             />
+            <details data-automation-preview style={{ fontSize: "var(--text-sm)" }}>
+              <summary style={{ cursor: "pointer", width: "fit-content", color: "var(--fg-2)" }}>
+                {m.settingsAutomationPreview()}
+              </summary>
+              <div style={{ marginTop: "var(--space-2)" }}>
+                <PreviewBody
+                  spec={spec}
+                  prompt={form.prompt}
+                  shown={shown}
+                  projectId={form.projectId || undefined}
+                  listened={listened}
+                  projects={projects}
+                  where={where}
+                />
+              </div>
+            </details>
           </div>
         </details>
       </fieldset>
@@ -448,8 +474,8 @@ export function AutomationSetup({
                 disabled={busy}
                 onClick={() => {
                   setForm(initial);
-                  // The button hides once nothing differs, so focus moves to the first field, not the page body.
-                  if (nameRef.current) focusWithRing(nameRef.current);
+                  // The button hides once nothing differs, so focus moves to the words, not the page body.
+                  if (promptRef.current) focusWithRing(promptRef.current);
                 }}
                 data-automation-discard
               >
@@ -535,7 +561,6 @@ function When({
   set,
   listenable,
   listened,
-  where,
   calendar,
   caption,
   cost,
@@ -545,7 +570,6 @@ function When({
   set: <K extends keyof RuleForm>(key: K, value: RuleForm[K]) => void;
   listenable: Listenable[];
   listened: Listenable | undefined;
-  where: string | null;
   calendar: boolean;
   caption: string;
   cost: string | null;
@@ -645,19 +669,7 @@ function When({
             style={{ width: 220 }}
           />
         )}
-        {calendar && (
-          <ZoneSelect
-            value={form.timeZone}
-            where={where}
-            onChange={(zone) => set("timeZone", zone)}
-          />
-        )}
       </div>
-      {calendar && (
-        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <AlsoTimes times={form.alsoTimes} onChange={(times) => set("alsoTimes", times)} />
-        </div>
-      )}
       {form.kind === "weekly" && (
         <Weekdays days={form.days} onChange={(days) => set("days", days)} />
       )}

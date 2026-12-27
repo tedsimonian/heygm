@@ -5,15 +5,15 @@ import { CORNERS, chooseSize, markCorners, readMarkers } from "./captureMarkers"
 import { launchApp } from "./launch";
 import { atRest, resizeWindow, settled } from "./layout";
 import { regionShot } from "./pictures";
-import { seedUsageLedger, usageTab } from "./usage";
-import { focusOn, pressKey, runFromSearch } from "./windowKeys";
+import { openUsageNumbers, seedUsageLedger, usageTab } from "./usage";
+import { focusOn, pressKey } from "./windowKeys";
 
 test("a whole-region picture waits for reveal and keeps every capture edge", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { app, page } = launched;
     await resizeWindow(app, page, { width: 1200, height: 1000 });
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     const region = usageTab(page).section;
     await atRest(region);
     // Synthetic boundary fixture: the reproduced Usage crop was 1040×1023,
@@ -88,7 +88,7 @@ test("a region inside a section just opened waits for its reveal", async () => {
   try {
     const { app, page } = launched;
     await resizeWindow(app, page, { width: 1200, height: 1000 });
-    await runFromSearch(app, page, "settings.usage");
+    await openUsageNumbers(app, page);
     const daily = usageTab(page).section.locator("details[data-usage-daily-values]");
     const summary = daily.locator(":scope > summary");
     const region = daily.locator("thead");

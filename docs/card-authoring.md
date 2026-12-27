@@ -1003,6 +1003,7 @@ Every mark is ordinary SVG that any body - scripted or not - can carry.
 
 A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
 Its first words, its first picture and any question stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+A first section under 30 words brings the next one with it, so a merge card with a short Why still shows What changed.
 Only whole parts at the top of the body move, in the order they were written, so nothing is lost or said twice.
 A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
 On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
@@ -1293,7 +1294,7 @@ Its exemption for a preview's controls ended for named controls with INF-8777's 
   Picking another option hides it and keeps its words, which are sent only with the row.
 - **The answer.**
   The row is never an option value: `values` holds only the author's options, and the trimmed words ride the answer as `written`, which makes it `changed`.
-  An empty field is no answer, so a required question with only an empty Something else keeps the default waiting, and the default's click focuses the field.
+  An empty field is no answer, so a question with only an empty Something else, even one the captain may skip, keeps the default waiting, and the default's click focuses the field.
   The footer counts a written answer as picked and changed, and the close confirmation counts it as a pick.
   `cardAnswerLines` words it after any picks: `- key_app: written in: "Try once after a minute, then tell me", changed`.
   The same line reaches every reader of answers (the card-choice wake, the first mate's choice, the resolutions line, a basis brief and a reply's settings), and `cards.answers_json` and `card_resolved` keep `written`.

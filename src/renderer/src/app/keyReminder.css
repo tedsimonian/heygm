@@ -1,0 +1,6 @@
+/* In a low window a card reaches down to the reminder's corner, so only the key and its action stay. */
+@media (max-height: 700px) {
+  [data-key-reminder-hint] {
+    display: none;
+  }
+}
