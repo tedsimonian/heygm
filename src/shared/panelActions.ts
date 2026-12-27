@@ -162,8 +162,8 @@ export const panelLines = {
               ...(neighbour && v.below !== undefined ? { below: neighbour.id } : {}),
             });
       }
-      if (v.visible === true) delete next.hiddenPanels[surface.id];
-      else if (v.visible === false) next.hiddenPanels[surface.id] = true;
+      // A panel that is hidden until asked for shows only by a saved `false`.
+      if (v.visible !== undefined) next.hiddenPanels[surface.id] = !v.visible;
       if (projects !== undefined) return [withPanelProjects(next, surface.id, projects)];
       return [next];
     },
