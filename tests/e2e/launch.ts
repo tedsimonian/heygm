@@ -564,6 +564,8 @@ export function hermeticEnv(input: {
     // the journeys expect (docs/i18n.md, "The language choice").
     HEYGM_LANGUAGE: "en",
     HEYGM_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    // The update notice shows a made-up version, so no journey reads the real release feed.
+    HEYGM_SIMULATE_UPDATE: "1",
   };
 }
 

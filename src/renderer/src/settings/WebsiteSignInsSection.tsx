@@ -9,7 +9,7 @@ import {
   SIGN_IN_RULE_LABEL,
   USE_WITHOUT_ASKING_LABEL,
 } from "@shared/taskBrowser";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { useFirstMateName, useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
@@ -157,7 +157,8 @@ const EVERY_SITE = "*";
 
 /**
  * A computer's Remove all, under its list: it signs that computer out of
- * every site, listed or not, so it shows with an empty list too.
+ * every site, listed or not, so it shows with an empty list too. It asks on
+ * itself first, as Reset does, with Keep everything focused so Enter never removes.
  */
 function RemoveAll({
   computer,
@@ -168,6 +169,21 @@ function RemoveAll({
   busy: boolean;
   onRemoveAll: () => void;
 }) {
+  const [asking, setAsking] = useState(false);
+  const keep = useRef<HTMLButtonElement>(null);
+  const start = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (asking) keep.current?.focus();
+    else if (returnFocus.current) {
+      returnFocus.current = false;
+      start.current?.focus();
+    }
+  }, [asking]);
+  const close = () => {
+    returnFocus.current = true;
+    setAsking(false);
+  };
   return (
     <div
       data-website-sign-ins-remove-all=""
@@ -181,9 +197,33 @@ function RemoveAll({
       <span style={{ flex: 1, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
         {m.settingsWebsiteSignInsRemoveAllHint({ computer })}
       </span>
-      <Button variant="secondary" size="sm" pending={busy} onClick={onRemoveAll}>
-        {m.settingsWebsiteSignInsRemoveAll()}
-      </Button>
+      {asking ? (
+        <span data-website-sign-ins-question="" style={{ display: "flex", gap: "var(--space-2)" }}>
+          <Button variant="secondary" size="sm" ref={keep} onClick={close}>
+            {m.settingsGeneralResetKeep()}
+          </Button>
+          <Button
+            variant="danger"
+            size="sm"
+            onClick={() => {
+              close();
+              onRemoveAll();
+            }}
+          >
+            {m.settingsWebsiteSignInsRemoveAll()}
+          </Button>
+        </span>
+      ) : (
+        <Button
+          variant="secondary"
+          size="sm"
+          ref={start}
+          pending={busy}
+          onClick={() => setAsking(true)}
+        >
+          {m.settingsWebsiteSignInsRemoveAll()}
+        </Button>
+      )}
     </div>
   );
 }

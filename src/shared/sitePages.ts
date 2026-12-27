@@ -21,6 +21,17 @@ export const APP_STORE_PAGE = "https://apps.apple.com/app/heygm/id0000000000";
  */
 export const GOOGLE_PLAY_PAGE: string | null = null;
 
+/**
+ * Whether a phone can get HeyGM from a store. No store lists it yet, so nothing sends a person to one: Settings,
+ * Devices offers a phone only once one has joined. Set it to true with the listing's real address.
+ */
+export const PHONE_APPS_LISTED = false as boolean;
+
+/** Whether a page exists: an address under `.invalid` stands for one HeyGM has not published. */
+export function isPublished(page: string): boolean {
+  return !new URL(page).hostname.endsWith(".invalid");
+}
+
 /** Where each phone gets HeyGM, in the order the phone panel and the link command show them. */
 export function phoneAppStores(
   googlePlay: string | null = GOOGLE_PLAY_PAGE,

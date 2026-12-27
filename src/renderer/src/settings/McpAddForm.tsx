@@ -1,4 +1,4 @@
-import { type GameTool, isPlainKey, needsFolder } from "@shared/gameTools";
+import { type GameTool, isPlainKey, needsFolder, withFolder } from "@shared/gameTools";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -12,9 +12,11 @@ import {
 } from "@shared/integrations";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
+import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useHereAs } from "../devices/useFirstMatePlace";
+import { isView } from "../devices/viewWords";
 
 /**
  * Settings -> Integrations' MCP server form and its wait for the browser's
@@ -115,6 +117,8 @@ export function McpAddForm({
   const [ownApp, setOwnApp] = useState<{ clientId: string; clientSecret: string } | null>(null);
   const ids = useId();
   const here = useHereAs();
+  // The picker shows this computer's folders, not those of a GM elsewhere.
+  const remote = useShellStore((s) => isView(s.thisMac));
   // The core's own limits, said under their field before Connect can send.
   const nameTooLong = name.trim().length > INTEGRATION_NAME_MAX;
   const runsTooLong = runs.trim().length > MCP_RUNS_MAX;
@@ -159,6 +163,15 @@ export function McpAddForm({
       setProblem(caught instanceof Error ? caught.message : String(caught));
     } finally {
       setConnecting(false);
+    }
+  };
+  const chooseFolder = async () => {
+    try {
+      const folder = await window.heygm.app.chooseFolder();
+      if (folder) setRuns(withFolder(preset?.server.runs ?? "", folder));
+      setProblem("");
+    } catch {
+      setProblem(m.settingsProjectsFolderPickerFailed());
     }
   };
   const submit = (event: FormEvent) => {
@@ -215,6 +228,18 @@ export function McpAddForm({
           <span id={`${ids}-runs-long`} data-integration-mcp-too-long="runs" style={TOO_LONG_STYLE}>
             {m.integrationsMcpRunsTooLong({ max: formatNumber(MCP_RUNS_MAX) })}
           </span>
+        )}
+        {asksFolder && !remote && (
+          <Button
+            variant="secondary"
+            size="sm"
+            data-integration-game-folder=""
+            style={{ alignSelf: "flex-start" }}
+            disabled={connecting}
+            onClick={() => void chooseFolder()}
+          >
+            {m.settingsProjectsFolderChoose()}
+          </Button>
         )}
       </div>
       <div id={`${ids}-hint`} style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>

@@ -443,7 +443,7 @@ describe("joining another computer by its address at first launch", () => {
   it("asks the account and computer and an optional port, with Your account above the computers nearby", () => {
     const html = render({ step: "address" }, { account: "kun", nearby: STUDIO_NEARBY });
     expect(html).toContain("Join by its address");
-    expect(html).toContain('placeholder="kun@studio"');
+    expect(html).toContain('placeholder="you@studio"');
     expect(html).toContain('aria-label="Port"');
     expect(html).toContain('placeholder="Port 22"');
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*disabled=""[^>]*>Continue/);

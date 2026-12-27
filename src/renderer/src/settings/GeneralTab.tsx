@@ -55,7 +55,13 @@ function PrivateDetailsRow() {
       title={m.settingsGeneralPrivateDetails()}
       titleTag={<InfoMark words={m.settingsGeneralPrivateDetailsNote()} />}
       description={m.settingsGeneralPrivateDetailsDescription()}
-      control={<Switch checked={shown} onChange={setShown} />}
+      control={
+        <Switch
+          aria-label={m.settingsGeneralPrivateDetails()}
+          checked={shown}
+          onChange={setShown}
+        />
+      }
     />
   );
 }
@@ -695,6 +701,7 @@ export function GeneralTab() {
             description={byCommand ? m.settingsCommandStartAtLogin() : null}
             control={
               <Switch
+                aria-label={m.settingsGeneralStartAtLogin()}
                 checked={presence?.startAtLogin ?? false}
                 disabled={!presence || presenceSave.saving}
                 onChange={(checked) =>
@@ -713,6 +720,7 @@ export function GeneralTab() {
             description={null}
             control={
               <Switch
+                aria-label={m.settingsGeneralShowInDock()}
                 checked={presence?.showInDock ?? true}
                 disabled={!presence || presenceSave.saving}
                 onChange={(checked) =>
@@ -730,6 +738,7 @@ export function GeneralTab() {
           description={null}
           control={
             <Switch
+              aria-label={m.settingsGeneralNotify()}
               checked={notifications ?? true}
               disabled={notifications === null || notificationSave.saving}
               onChange={saveNotifications}
