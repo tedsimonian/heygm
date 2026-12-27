@@ -6288,6 +6288,9 @@
     <string name="planStepCommand">الأمر الذي يشغّله</string>
     <string name="planStepYou">أنت</string>
     <string name="playtestAllowed">تُختبر دون سؤال</string>
+    <string name="playtestAndroid">محاكي Android</string>
+    <string name="playtestAndroidNoPhone">لا يوجد هاتف افتراضي بعد</string>
+    <string name="playtestAndroidNote">تُختبر ألعاب Android بعيدًا عن الأنظار، على نسخة من هاتف افتراضي أنشأته. تحتاج إلى هذا لألعاب Android فقط.</string>
     <string name="playtestAskAct">اختبار</string>
     <string name="playtestAskAgain">السؤال مجددًا</string>
     <string name="playtestAskAgainLabel">%1$s: السؤال مجددًا قبل الاختبار</string>

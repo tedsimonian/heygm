@@ -19,8 +19,10 @@ const LIST_MS = 20_000;
 function usualFolders(env: NodeJS.ProcessEnv, platform: NodeJS.Platform): string[] {
   const usual =
     platform === "win32"
-      ? env.LOCALAPPDATA && join(env.LOCALAPPDATA, "Android", "Sdk")
-      : join(env.HOME ?? homedir(), "Android", "Sdk");
+      ? // i18n-exempt: folder names
+        env.LOCALAPPDATA && join(env.LOCALAPPDATA, "Android", "Sdk")
+      : // i18n-exempt: folder names
+        join(env.HOME ?? homedir(), "Android", "Sdk");
   return [env.ANDROID_HOME, env.ANDROID_SDK_ROOT, usual].filter((each) => each !== undefined);
 }
 

@@ -83,14 +83,13 @@ describe.skipIf(apks === "")("an Android game on a real emulator", () => {
 
   it.each([
     ["deaf", "left"],
-    ["blank", "first-picture"],
+    ["blank", "not-blank"],
     ["freeze", "no-freeze"],
     ["crash", "stays-open"],
     ["leak", "memory-growth"],
     ["log", "clean-log"],
   ])("catches a game that is broken: %s", async (fault, check) => {
-    const more = fault === "blank" ? { limits: { firstPictureMs: 15_000 } } : {};
-    const { failed, said } = await played(onPhone, plan(fault, more));
+    const { failed, said } = await played(onPhone, plan(fault));
     expect(failed, said).toContain(check);
     if (fault === "crash") expect(said).toContain("The game crashed after");
   });

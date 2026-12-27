@@ -4909,6 +4909,9 @@
 "planStepCommand" = "它运行的命令";
 "planStepYou" = "你";
 "playtestAllowed" = "无需询问即可测试";
+"playtestAndroid" = "Android 模拟器";
+"playtestAndroidNoPhone" = "还没有虚拟手机";
+"playtestAndroidNote" = "Android 游戏会在后台测试，使用你创建的虚拟手机的副本。只有 Android 游戏才需要它。";
 "playtestAskAct" = "测试";
 "playtestAskAgain" = "恢复询问";
 "playtestAskAgainLabel" = "%1$@：测试前恢复询问";

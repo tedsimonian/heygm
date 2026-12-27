@@ -5944,6 +5944,9 @@
     <string name="planStepCommand">Příkaz, který spouští</string>
     <string name="planStepYou">Vy</string>
     <string name="playtestAllowed">Testováno bez ptaní</string>
+    <string name="playtestAndroid">Emulátor Androidu</string>
+    <string name="playtestAndroidNoPhone">Zatím žádný virtuální telefon</string>
+    <string name="playtestAndroidNote">Hry pro Android se testují skrytě na kopii virtuálního telefonu, který jste vytvořili. Potřebujete to jen pro hry pro Android.</string>
     <string name="playtestAskAct">Otestovat</string>
     <string name="playtestAskAgain">Znovu se ptát</string>
     <string name="playtestAskAgainLabel">%1$s: před testem se znovu ptát</string>

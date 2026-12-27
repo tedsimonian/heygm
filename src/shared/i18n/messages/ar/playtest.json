@@ -1,5 +1,8 @@
 {
   "playtestAllowed": "تُختبر دون سؤال",
+  "playtestAndroid": "محاكي Android",
+  "playtestAndroidNoPhone": "لا يوجد هاتف افتراضي بعد",
+  "playtestAndroidNote": "تُختبر ألعاب Android بعيدًا عن الأنظار، على نسخة من هاتف افتراضي أنشأته. تحتاج إلى هذا لألعاب Android فقط.",
   "playtestAskAct": "اختبار",
   "playtestAskAgain": "السؤال مجددًا",
   "playtestAskAgainLabel": "{game}: السؤال مجددًا قبل الاختبار",

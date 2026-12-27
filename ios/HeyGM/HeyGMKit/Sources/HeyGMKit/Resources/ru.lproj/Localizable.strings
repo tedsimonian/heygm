@@ -4909,6 +4909,9 @@
 "planStepCommand" = "Команда, которую он выполняет";
 "planStepYou" = "Вы";
 "playtestAllowed" = "Проверяются без вопроса";
+"playtestAndroid" = "Эмулятор Android";
+"playtestAndroidNoPhone" = "Виртуального телефона пока нет";
+"playtestAndroidNote" = "Игры для Android проверяются незаметно, на копии созданного вами виртуального телефона. Это нужно только для игр для Android.";
 "playtestAskAct" = "Проверить";
 "playtestAskAgain" = "Спрашивать снова";
 "playtestAskAgainLabel" = "%1$@: снова спрашивать перед проверкой";

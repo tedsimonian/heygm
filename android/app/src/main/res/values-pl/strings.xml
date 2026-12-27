@@ -5944,6 +5944,9 @@
     <string name="planStepCommand">Polecenie, które uruchamia</string>
     <string name="planStepYou">Ty</string>
     <string name="playtestAllowed">Testowane bez pytania</string>
+    <string name="playtestAndroid">Emulator Androida</string>
+    <string name="playtestAndroidNoPhone">Nie ma jeszcze wirtualnego telefonu</string>
+    <string name="playtestAndroidNote">Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.</string>
     <string name="playtestAskAct">Testuj</string>
     <string name="playtestAskAgain">Pytaj ponownie</string>
     <string name="playtestAskAgainLabel">%1$s: pytaj ponownie przed testem</string>

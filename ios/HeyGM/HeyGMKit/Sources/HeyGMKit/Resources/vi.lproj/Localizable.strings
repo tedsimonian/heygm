@@ -4909,6 +4909,9 @@
 "planStepCommand" = "Lệnh mà nó chạy";
 "planStepYou" = "Bạn";
 "playtestAllowed" = "Kiểm tra không cần hỏi";
+"playtestAndroid" = "Trình giả lập Android";
+"playtestAndroidNoPhone" = "Chưa có điện thoại ảo";
+"playtestAndroidNote" = "Trò chơi Android được kiểm thử ngoài tầm nhìn, trên bản sao của điện thoại ảo bạn đã tạo. Bạn chỉ cần mục này cho trò chơi Android.";
 "playtestAskAct" = "Kiểm tra";
 "playtestAskAgain" = "Hỏi lại";
 "playtestAskAgainLabel" = "%1$@: hỏi lại trước khi kiểm tra";

@@ -5600,6 +5600,9 @@
     <string name="planStepCommand">Der Befehl, den er ausführt</string>
     <string name="planStepYou">Du</string>
     <string name="playtestAllowed">Ohne Nachfrage getestet</string>
+    <string name="playtestAndroid">Android-Emulator</string>
+    <string name="playtestAndroidNoPhone">Noch kein virtuelles Handy</string>
+    <string name="playtestAndroidNote">Android-Spiele werden unsichtbar auf einer Kopie eines virtuellen Handys getestet, das Sie angelegt haben. Sie brauchen das nur für Android-Spiele.</string>
     <string name="playtestAskAct">Testen</string>
     <string name="playtestAskAgain">Wieder fragen</string>
     <string name="playtestAskAgainLabel">%1$s: vor dem Testen wieder fragen</string>

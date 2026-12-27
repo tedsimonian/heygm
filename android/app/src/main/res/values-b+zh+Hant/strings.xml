@@ -5428,6 +5428,9 @@
     <string name="planStepCommand">它執行的指令</string>
     <string name="planStepYou">你</string>
     <string name="playtestAllowed">不需詢問即可測試</string>
+    <string name="playtestAndroid">Android 模擬器</string>
+    <string name="playtestAndroidNoPhone">還沒有虛擬手機</string>
+    <string name="playtestAndroidNote">Android 遊戲會在背景測試，使用你建立的虛擬手機的副本。只有 Android 遊戲才需要它。</string>
     <string name="playtestAskAct">測試</string>
     <string name="playtestAskAgain">恢復詢問</string>
     <string name="playtestAskAgainLabel">%1$s：測試前恢復詢問</string>

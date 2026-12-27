@@ -17,17 +17,81 @@ const DRAWN_MS = 60_000;
 /** Android remembers a layer's last 127 frames, about 2 seconds of a smooth game. */
 const FRAMES_EVERY_MS = 700;
 
-/** The names Linux gives the keys, which the emulator's console takes. */
-const NAMED_KEYS: Partial<Record<PlaytestKey, string>> = {
-  ArrowLeft: "LEFT",
-  ArrowRight: "RIGHT",
-  ArrowUp: "UP",
-  ArrowDown: "DOWN",
-  Escape: "ESC",
-  Shift: "LEFTSHIFT",
-  Control: "LEFTCTRL",
+/** What a keyboard calls each key (USB HID usage tables, page 7); the first two are bits of their own. */
+const MODIFIERS: Partial<Record<PlaytestKey, number>> = { Control: 1, Shift: 2 };
+const NAMED_KEYS: Partial<Record<PlaytestKey, number>> = {
+  Enter: 0x28,
+  Escape: 0x29,
+  Backspace: 0x2a,
+  Tab: 0x2b,
+  Space: 0x2c,
+  ArrowRight: 0x4f,
+  ArrowLeft: 0x50,
+  ArrowDown: 0x51,
+  ArrowUp: 0x52,
 };
-const keyCode = (key: PlaytestKey): string => `KEY_${NAMED_KEYS[key] ?? key.toUpperCase()}`;
+const usageOf = (key: PlaytestKey): number =>
+  NAMED_KEYS[key] ??
+  (/\d/.test(key) ? 0x1e + ((Number(key) + 9) % 10) : 0x04 + key.charCodeAt(0) - 97);
+
+/** What an ordinary keyboard sends for the keys held now: the modifiers, an empty byte and up to six keys. */
+export function keyReport(held: ReadonlySet<PlaytestKey>): number[] {
+  const keys = [...held].filter((key) => MODIFIERS[key] === undefined).map(usageOf);
+  const modifiers = [...held].reduce((bits, key) => bits | (MODIFIERS[key] ?? 0), 0);
+  return [modifiers, 0, ...keys, 0, 0, 0, 0, 0, 0].slice(0, 8);
+}
+
+/** How a keyboard tells a computer what that report holds. */
+const KEYBOARD = [
+  [0x05, 0x01, 0x09, 0x06, 0xa1, 0x01, 0x05, 0x07],
+  [0x19, 0xe0, 0x29, 0xe7, 0x15, 0x00, 0x25, 0x01, 0x75, 0x01, 0x95, 0x08, 0x81, 0x02],
+  [0x95, 0x01, 0x75, 0x08, 0x81, 0x01],
+  [0x95, 0x06, 0x75, 0x08, 0x15, 0x00, 0x25, 0x65, 0x19, 0x00, 0x29, 0x65, 0x81, 0x00, 0xc0],
+].flat();
+// i18n-exempt: the report, served to the crew (docs/playtest.md)
+const KEYBOARD_NAME = "HeyGM test keyboard";
+const KEYBOARD_MS = 10_000;
+
+/**
+ * Plugs a keyboard into the phone with Android's own `hid` tool. A virtual
+ * phone takes a computer's keys only when its owner chose that, and
+ * Android's `input` tool cannot hold a key down.
+ */
+function plugIn(phone: AndroidPhone) {
+  const child = phone.follow("hid -", () => {});
+  child.stdin?.on("error", () => {});
+  const send = (what: object) => child.stdin?.write(`${JSON.stringify({ id: 1, ...what })}\n`);
+  send({
+    command: "register",
+    name: KEYBOARD_NAME,
+    vid: 0x18d1,
+    pid: 0x5e01,
+    bus: "usb",
+    descriptor: KEYBOARD,
+  });
+  const held = new Set<PlaytestKey>();
+  const there = (async () => {
+    const until = now() + KEYBOARD_MS;
+    while (now() < until) {
+      // i18n-exempt: a command inside the phone
+      if ((await phone.shell("dumpsys input")).includes(KEYBOARD_NAME)) return true;
+      await pause(300);
+    }
+    return false;
+  })();
+  return {
+    child,
+    there,
+    key: async (key: PlaytestKey, down: boolean): Promise<void> => {
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      if (!(await there)) throw new CouldNotTell("This virtual phone takes no keys from a test.");
+      if (down) held.add(key);
+      else held.delete(key);
+      send({ command: "report", report: keyReport(held) });
+    },
+  };
+}
+
 const quoted = (text: string): string => `'${text.replaceAll("'", "'\\''")}'`;
 
 /** `screencap`'s raw picture: width, height and format, on newer phones a color space, then the pixels. */
@@ -86,13 +150,16 @@ async function installed(phone: AndroidPhone, apk: string, game: string): Promis
   } catch (error) {
     const said = `${(error as { stderr?: Buffer }).stderr ?? ""} ${(error as Error).message}`;
     const why = /INSTALL_\w+[^\n\r\]]*/.exec(said)?.[0] ?? said.trim().slice(0, 300);
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     throw new NotTested(`The virtual phone did not take the game: ${why}`);
   }
   const answer = await phone.shell(
+    // i18n-exempt: a command inside the phone
     `cmd package resolve-activity --brief -c android.intent.category.LAUNCHER ${game}`,
   );
   const screen = answer.split(/\r?\n/).at(-1)?.trim() ?? "";
   if (!screen.startsWith(`${game}/`))
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
     throw new NotTested(`The APK holds no game named ${game} that can be opened.`);
   return screen;
 }
@@ -103,14 +170,26 @@ export async function playOnPhone(
   phone: AndroidPhone,
   { plan, gameDir, signal }: Parameters<StartGame>[0],
 ): Promise<RunningGame> {
+  // i18n-exempt: the report, served to the crew (docs/playtest.md)
   if (!("apk" in plan.start)) throw new NotTested("The plan names no APK to install.");
   const { package: game } = plan.start;
-  const screen = await installed(phone, await gameFile(gameDir, plan.start.apk), game);
-  if (signal.aborted) throw new NotTested("The test was stopped before it began.");
+  // Plugged in before the game opens, because a game may start again when a keyboard comes.
+  const keyboard = plugIn(phone);
+  let screen: string;
+  try {
+    screen = await installed(phone, await gameFile(gameDir, plan.start.apk), game);
+    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    if (signal.aborted) throw new NotTested("The test was stopped before it began.");
+  } catch (error) {
+    keyboard.child.kill();
+    throw error;
+  }
+  await keyboard.there;
+  // i18n-exempt: a command inside the phone
   await phone.shell("logcat -b all -c");
 
   const log = new LogLines();
-  const following: ChildProcess[] = [];
+  const following: ChildProcess[] = [keyboard.child];
   const frames = new Set<number>();
   let end: ReturnType<RunningGame["ended"]> = null;
   let memoryMb: number | null = null;
@@ -121,10 +200,12 @@ export async function playOnPhone(
   /** How far this computer's clock is from the phone's, from the quickest answer so far. */
   let clock = { took: Number.POSITIVE_INFINITY, ahead: 0 };
 
+  // i18n-exempt: a command inside the phone
   const seed = plan.seed === null ? "" : ` --es HEYGM_SEED ${plan.seed}`;
   const startedAt = now();
   // `-W` answers once the game has drawn its first picture.
   void phone
+    // i18n-exempt: a command inside the phone
     .adb(["shell", `am start -W -n ${quoted(screen)}${seed}`], DRAWN_MS)
     .catch(() => {})
     .then(() => {
@@ -137,6 +218,7 @@ export async function playOnPhone(
     if (end !== null || stopped || phone.closed() !== null) return;
     const at = now();
     end = { at, code: null, signal: null };
+    // i18n-exempt: a command inside the phone
     whyEnded = phone.shell("logcat -d -b crash -v brief").then((crash) => {
       if (!crash.includes(`Process: ${game}`) && !crash.includes(`>>> ${game}`)) return;
       end = { at, code: null, signal: "crashed" };
@@ -145,6 +227,7 @@ export async function playOnPhone(
   };
   let rest = "";
   const watching = phone.follow(
+    // i18n-exempt: a command inside the phone
     `n=0; while ! p=$(pidof -s ${game}) && [ $n -lt 100 ]; do n=$((n+1)); sleep 0.1; done; echo pid $p; while grep VmRSS /proc/$p/status; do sleep 0.2; done 2>/dev/null; echo gone`,
     (text) => {
       const lines = (rest + text).split(/\r?\n/);
@@ -154,6 +237,7 @@ export async function playOnPhone(
         const kb = /^VmRSS:\s*(\d+) kB/.exec(line)?.[1];
         if (pid)
           following.push(
+            // i18n-exempt: a command inside the phone
             phone.follow(`logcat --pid=${pid} -v brief '*:I'`, (said) => log.add(said)),
           );
         else if (kb) memoryMb = (Number(kb) * 1024) / 1e6;
@@ -165,12 +249,15 @@ export async function playOnPhone(
 
   const countFrames = async (): Promise<void> => {
     const before = now();
+    // i18n-exempt: a command inside the phone
     const up = Number((await phone.shell("cat /proc/uptime")).split(" ")[0]);
     const after = now();
     if (up > 0 && after - before < clock.took)
       clock = { took: after - before, ahead: (before + after) / 2 - up * 1000 };
+    // i18n-exempt: a command inside the phone
     const layers = layersOf(await phone.shell("dumpsys SurfaceFlinger --list"), game);
     if (layers.length === 0) return;
+    // i18n-exempt: a command inside the phone
     const asked = layers.map((name) => `dumpsys SurfaceFlinger --latency ${quoted(name)}`);
     // Two layers shown at once are one frame.
     for (const at of framesShown(await phone.shell(asked.join("; ")))) frames.add(Math.round(at));
@@ -195,11 +282,13 @@ export async function playOnPhone(
       stillThere();
       const [raw, focus] = await Promise.all([
         phone.adb(["exec-out", "screencap"]),
+        // i18n-exempt: a command inside the phone
         phone.shell("dumpsys window | grep mCurrentFocus"),
       ]);
       covered = focus.includes(` ${game}/`)
         ? null
-        : `Something else is in front of the game on the phone: ${/ (\S+)\}/.exec(focus)?.[1] ?? "nothing with a name"}.`;
+        : // i18n-exempt: the report, served to the crew (docs/playtest.md)
+          `Something else is in front of the game on the phone: ${/ (\S+)\}/.exec(focus)?.[1] ?? "nothing with a name"}.`;
       if (covered !== null) {
         // A game that just ended leaves the phone's home screen, and is heard of a moment later.
         await pause(500);
@@ -209,12 +298,11 @@ export async function playOnPhone(
       size = picture;
       return picture;
     },
-    key: async (key, down) => {
-      await phone.adb(["emu", "event", "send", `EV_KEY:${keyCode(key)}:${down ? 1 : 0}`]);
-    },
+    key: keyboard.key,
     press: async (at, down) => {
       const x = Math.round(at.x * (size.width - 1));
       const y = Math.round(at.y * (size.height - 1));
+      // i18n-exempt: a command inside the phone
       await phone.adb(["shell", `input motionevent ${down ? "DOWN" : "UP"} ${x} ${y}`]);
     },
     settle: async () => {
@@ -231,9 +319,11 @@ export async function playOnPhone(
     },
     log: () => log.lines().map(logLine),
     drawnBy: async () => {
+      // i18n-exempt: a command inside the phone
       const said = await phone.shell("dumpsys SurfaceFlinger | grep GLES:");
       const by = said.replace(/^.*?GLES:\s*/s, "").split(/\r?\n/)[0] ?? "";
       return {
+        // i18n-exempt: the report, served to the crew (docs/playtest.md)
         name: `a hidden Android emulator${by ? `: ${by}` : ""}`,
         graphicsCard: by === "" ? null : !/swiftshader|llvmpipe/i.test(by),
       };

@@ -129,6 +129,20 @@ export function setupSteps(id: EngineId, system: SetupSystem | null): readonly S
   return (system && SETUPS[id]?.[system]) || [];
 }
 
+/** Google's own steps for each system, and the program that makes a virtual phone. */
+export const ANDROID_PAGE = "https://developer.android.com/studio/install";
+// i18n-exempt: the makers' own names for their menus
+const MAKE_PHONE = {
+  kind: "press",
+  program: "Android Studio",
+  path: "More Actions > Virtual Device Manager > Create Device",
+} as const;
+
+/** How to get the emulator an Android game is tested on; one without a phone only needs the phone. */
+export function androidSteps(here: "missing" | "no-phone"): readonly SetupStep[] {
+  return here === "missing" ? [FOLLOW, MAKE_PHONE, LOOK] : [MAKE_PHONE, LOOK];
+}
+
 /** The makers' download page for this system. */
 export function setupPage(id: EngineId, system: SetupSystem | null): string {
   if (id === "unreal" && system === "linux") return "https://www.unrealengine.com/en-US/linux";

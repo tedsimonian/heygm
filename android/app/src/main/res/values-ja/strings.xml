@@ -5428,6 +5428,9 @@
     <string name="planStepCommand">実行するコマンド</string>
     <string name="planStepYou">あなた</string>
     <string name="playtestAllowed">確認なしでテスト</string>
+    <string name="playtestAndroid">Android エミュレーター</string>
+    <string name="playtestAndroidNoPhone">仮想スマートフォンがまだありません</string>
+    <string name="playtestAndroidNote">Android ゲームは、作成した仮想スマートフォンのコピーを使って、画面に表示せずにテストします。必要なのは Android ゲームの場合だけです。</string>
     <string name="playtestAskAct">テスト</string>
     <string name="playtestAskAgain">再び確認する</string>
     <string name="playtestAskAgainLabel">%1$s：テスト前に再び確認する</string>
