@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "تسري هذه التعليمة الآن وتبقى حتى دمج %1$@، ثم يوقفها التطبيق.";
 "correctionOfferYourCorrection" = "تصحيحك";
 "crewAPart" = "جزء";
+"crewFamilyBuild" = "البناء";
+"crewFamilyDesign" = "التصميم";
 "crewFirstmateLabel" = "GM - %1$@";
 "crewLabelReview" = "مراجعة: %1$@";
 "crewLabels" = "تسميات الطاقم";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "الطاقم - %2$@ قيد العمل، %1$@ خامل";
 "crewOutOfReach" = "خارج المتناول";
 "crewPartsCount" = "%1$@ منتهٍ، %2$@ قيد التشغيل، %3$@ بالانتظار";
+"crewPlaceAnimation" = "الحركة";
 "crewPlaceArt" = "الرسوم";
 "crewPlaceCode" = "الشيفرة";
+"crewPlaceDesign" = "تصميم اللعبة";
 "crewPlaceLevels" = "المراحل";
+"crewPlaceRelease" = "الإصدار";
 "crewPlaceSound" = "الصوت";
 "crewPlaceStory" = "القصة";
 "crewPlaceTests" = "الاختبارات";
+"crewPlaceUi" = "الواجهة";
 "crewPreviousComputers" = "الحواسيب السابقة";
 "crewPreviousProjects" = "المشاريع السابقة";
 "crewProgramsAndParts" = "البرامج وأجزاؤها";

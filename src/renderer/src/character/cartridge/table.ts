@@ -10,6 +10,8 @@ import type { SceneReach } from "../crew/sceneFrame";
 import type { CrewmateFrame, StageFrame } from "../crew/stageFrame";
 import { clamp01, see } from "./camera";
 import {
+  BOX_OF,
+  type Box,
   boardAt,
   CONSOLE,
   caseStand,
@@ -27,7 +29,7 @@ import {
 // again or leaves, and holds still in between.
 
 /** Where a cartridge belongs. `slot:` a kind of job, `board:` another computer. */
-type Spot = `slot:${JobPlace}` | `board:${string}` | "case" | "console";
+type Spot = `slot:${Box}` | `board:${string}` | "case" | "console";
 
 export type CartridgeLook = "working" | "asking" | "waiting" | "checking" | "resting" | "finished";
 
@@ -376,7 +378,7 @@ export class CartridgeTable {
     const computer = held.last.computerId;
     if (computer !== undefined && boards.has(computer)) return `board:${computer}`;
     const { asks } = held.last;
-    return held.last.status === "idle" && !asks ? "case" : `slot:${held.place}`;
+    return held.last.status === "idle" && !asks ? "case" : `slot:${BOX_OF[held.place]}`;
   }
 
   /** Gives each cartridge a free seat at its place, keeping the seat it has. */
@@ -473,7 +475,7 @@ export class CartridgeTable {
     still: boolean,
   ): LightFrame[] {
     if (drawn.flying || !held.spot.startsWith("slot:") || drawn.look === "finished") return [];
-    const box = SLOT_BOX[held.place];
+    const box = SLOT_BOX[BOX_OF[held.place]];
     const near = box.y > 0.6 ? 1 : -1;
     const down = Math.abs(box.y - near * 0.6 - 0.6);
     const path = down + box.x + 2.2;
@@ -534,7 +536,7 @@ function standAt(spot: Spot, seat: number, count: number, boards: readonly strin
     const at = boardAt(Math.max(0, boards.indexOf(spot.slice("board:".length))));
     return slotStand(at.x, at.y, seat, count);
   }
-  const box = SLOT_BOX[spot.slice("slot:".length) as JobPlace];
+  const box = SLOT_BOX[spot.slice("slot:".length) as Box];
   return slotStand(box.x, box.y, seat, count);
 }
 

@@ -4,7 +4,7 @@ import { picture, ready } from "./art";
 import { clamp01, MIDDLE, see } from "./camera";
 import { drawShell } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
-import { boardAt, JOB_PLACES, type JobPlace, SLOT_BOX } from "./places";
+import { BOXES, boardAt, type JobPlace, SLOT_BOX } from "./places";
 import type {
   ArrowFrame,
   BoardFrame,
@@ -38,6 +38,10 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function jobPlaceName(place: JobPlace): string {
   return {
+    design: m.crewPlaceDesign,
+    ui: m.crewPlaceUi,
+    animation: m.crewPlaceAnimation,
+    release: m.crewPlaceRelease,
     art: m.crewPlaceArt,
     story: m.crewPlaceStory,
     levels: m.crewPlaceLevels,
@@ -316,7 +320,7 @@ export function paintTable(
     front.fillRect(light.x - 5, light.y - 4, 10, 8);
     front.globalAlpha = 1;
   }
-  for (const place of JOB_PLACES) {
+  for (const place of BOXES) {
     const spot = SLOT_BOX[place];
     const at = see(spot.x, spot.y - 0.72);
     words(front, jobPlaceName(place), at.x, at.y + 15, `650 16px ${fontFamily}`);

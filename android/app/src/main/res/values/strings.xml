@@ -2008,6 +2008,8 @@
     <string name="correctionOfferUntilMerges">It applies now and is kept until %1$s merges, when the app retires it.</string>
     <string name="correctionOfferYourCorrection">Your correction</string>
     <string name="crewAPart">A part</string>
+    <string name="crewFamilyBuild">Build</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">Review: %1$s</string>
     <string name="crewLabels">Crew labels</string>
@@ -2016,12 +2018,16 @@
     <string name="crewOrbitLabel">Crew - %2$s working, %1$s idle</string>
     <string name="crewOutOfReach">Out of reach</string>
     <string name="crewPartsCount">%1$s finished, %2$s running, %3$s waiting</string>
+    <string name="crewPlaceAnimation">Animation</string>
     <string name="crewPlaceArt">Art</string>
     <string name="crewPlaceCode">Code</string>
+    <string name="crewPlaceDesign">Game design</string>
     <string name="crewPlaceLevels">Levels</string>
+    <string name="crewPlaceRelease">Release</string>
     <string name="crewPlaceSound">Sound</string>
     <string name="crewPlaceStory">Story</string>
     <string name="crewPlaceTests">Tests</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">Previous computers</string>
     <string name="crewPreviousProjects">Previous projects</string>
     <string name="crewProgramsAndParts">Programs and their parts</string>

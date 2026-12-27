@@ -1924,6 +1924,8 @@
     <string name="correctionOfferUntilMerges">Chỉ dẫn áp dụng ngay và được giữ đến khi %1$s được gộp, lúc đó ứng dụng sẽ ngừng dùng nó.</string>
     <string name="correctionOfferYourCorrection">Chỉnh sửa của bạn</string>
     <string name="crewAPart">Một phần</string>
+    <string name="crewFamilyBuild">Phát triển</string>
+    <string name="crewFamilyDesign">Thiết kế</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">Rà soát: %1$s</string>
     <string name="crewLabels">Nhãn thủy thủ đoàn</string>
@@ -1932,12 +1934,16 @@
     <string name="crewOrbitLabel">Thủy thủ đoàn - %2$s đang làm, %1$s đang nghỉ</string>
     <string name="crewOutOfReach">Ngoài tầm với</string>
     <string name="crewPartsCount">%1$s đã xong, %2$s đang chạy, %3$s đang chờ</string>
+    <string name="crewPlaceAnimation">Hoạt ảnh</string>
     <string name="crewPlaceArt">Hình ảnh</string>
     <string name="crewPlaceCode">Mã</string>
+    <string name="crewPlaceDesign">Thiết kế game</string>
     <string name="crewPlaceLevels">Màn chơi</string>
+    <string name="crewPlaceRelease">Phát hành</string>
     <string name="crewPlaceSound">Âm thanh</string>
     <string name="crewPlaceStory">Cốt truyện</string>
     <string name="crewPlaceTests">Kiểm thử</string>
+    <string name="crewPlaceUi">Giao diện</string>
     <string name="crewPreviousComputers">Các máy tính trước</string>
     <string name="crewPreviousProjects">Các dự án trước</string>
     <string name="crewProgramsAndParts">Các chương trình và các phần của chúng</string>

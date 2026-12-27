@@ -1,14 +1,32 @@
 import type { TaskView } from "@shared/tasks";
+import { type WorkArea, workAreaOf } from "@shared/workAreas";
 
 // Where everything stands on the table (./camera.ts has the units): the
 // console at the left, six slot boxes for the six kinds of job, an open case
 // for resting cartridges, and a mat of its own for each other computer.
 
-/** The six kinds of job, in the order their slot boxes stand: a row of three, then the row nearer. */
-export const JOB_PLACES = ["art", "story", "levels", "sound", "code", "tests"] as const;
-export type JobPlace = (typeof JOB_PLACES)[number];
+/** The kinds of job are the areas of a game's work. */
+export type JobPlace = WorkArea;
 
-export const SLOT_BOX: Readonly<Record<JobPlace, { x: number; y: number }>> = {
+/** The slot boxes, in the order they stand: a row of three, then the row nearer. */
+export const BOXES = ["art", "story", "levels", "sound", "code", "tests"] as const;
+export type Box = (typeof BOXES)[number];
+
+/** The box each area's work stands at: its own, or for an area with none, the nearest kind's. */
+export const BOX_OF: Readonly<Record<JobPlace, Box>> = {
+  design: "code",
+  story: "story",
+  levels: "levels",
+  ui: "art",
+  sound: "sound",
+  art: "art",
+  animation: "art",
+  code: "code",
+  tests: "tests",
+  release: "code",
+};
+
+export const SLOT_BOX: Readonly<Record<Box, { x: number; y: number }>> = {
   art: { x: 0.4, y: 3 },
   story: { x: 3.2, y: 3 },
   levels: { x: 6, y: 3 },
@@ -33,15 +51,19 @@ export function boardAt(index: number): { x: number; y: number } {
 
 /**
  * The kind of job a task is: the first of its tags that names one, by the
- * tag's exact word. A check of another task's work is a test; untagged work is code.
+ * tag's exact word, since a tag is the person's own say. A check of another
+ * task's work is a test. Other work stands at the area the GM filed it under,
+ * and work with none, or with one this build does not know, at Code.
  */
-export function jobPlaceOf(task: Pick<TaskView, "tags" | "reviewOf"> | undefined): JobPlace {
+export function jobPlaceOf(
+  task: Pick<TaskView, "tags" | "reviewOf" | "area"> | undefined,
+): JobPlace {
   for (const tag of task?.tags ?? []) {
-    const name = tag.name.toLowerCase();
-    const place = JOB_PLACES.find((known) => known === name);
+    const place = workAreaOf(tag.name);
     if (place) return place;
   }
-  return task?.reviewOf ? "tests" : "code";
+  if (task?.reviewOf) return "tests";
+  return workAreaOf(task?.area) ?? "code";
 }
 
 /**

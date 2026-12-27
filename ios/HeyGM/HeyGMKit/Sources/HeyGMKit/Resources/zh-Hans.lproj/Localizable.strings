@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "这条指示现在就生效，保留到 %1$@ 合并为止，届时应用会将其停用。";
 "correctionOfferYourCorrection" = "你的纠正";
 "crewAPart" = "一个部分";
+"crewFamilyBuild" = "开发";
+"crewFamilyDesign" = "设计";
 "crewFirstmateLabel" = "GM - %1$@";
 "crewLabelReview" = "审查：%1$@";
 "crewLabels" = "船员标签";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "船员 - %2$@ 个工作中，%1$@ 个空闲";
 "crewOutOfReach" = "无法联系";
 "crewPartsCount" = "%1$@ 个已完成，%2$@ 个运行中，%3$@ 个等待中";
+"crewPlaceAnimation" = "动画";
 "crewPlaceArt" = "美术";
 "crewPlaceCode" = "代码";
+"crewPlaceDesign" = "玩法设计";
 "crewPlaceLevels" = "关卡";
+"crewPlaceRelease" = "发布";
 "crewPlaceSound" = "声音";
 "crewPlaceStory" = "剧情";
 "crewPlaceTests" = "测试";
+"crewPlaceUi" = "界面";
 "crewPreviousComputers" = "上一组电脑";
 "crewPreviousProjects" = "上一组项目";
 "crewProgramsAndParts" = "程序及其组成部分";

@@ -169,6 +169,12 @@ describe("what a task's own record says", () => {
     expect(jobPlaceOf({ tags: [tag("soundtrack")] })).toBe("code");
     expect(jobPlaceOf(undefined)).toBe("code");
   });
+  test("the area the GM filed it under places it; the person's tag and a check win", () => {
+    expect(jobPlaceOf({ area: "animation" })).toBe("animation");
+    expect(jobPlaceOf({ area: "art", tags: [tag("Levels")] })).toBe("levels");
+    expect(jobPlaceOf({ area: "art", reviewOf: "other" })).toBe("tests");
+    expect(jobPlaceOf({ area: "an area of a later build" })).toBe("code");
+  });
   test("a lamp is lit for each step the record holds", () => {
     const delivery = (facts: object) => ({ delivery: facts }) as Parameters<typeof savedSteps>[0];
     expect(savedSteps(undefined)).toBe(0);

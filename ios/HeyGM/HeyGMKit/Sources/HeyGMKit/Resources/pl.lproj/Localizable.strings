@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "Obowiązuje od teraz i pozostaje zachowane do scalenia zadania %1$@ – wtedy aplikacja je wycofa.";
 "correctionOfferYourCorrection" = "Twoja poprawka";
 "crewAPart" = "Część";
+"crewFamilyBuild" = "Produkcja";
+"crewFamilyDesign" = "Projektowanie";
 "crewFirstmateLabel" = "GM – %1$@";
 "crewLabelReview" = "Recenzja: %1$@";
 "crewLabels" = "Podpisy załogi";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "Załoga – pracujący: %2$@, bezczynni: %1$@";
 "crewOutOfReach" = "Poza zasięgiem";
 "crewPartsCount" = "ukończone: %1$@, działające: %2$@, oczekujące: %3$@";
+"crewPlaceAnimation" = "Animacja";
 "crewPlaceArt" = "Grafika";
 "crewPlaceCode" = "Kod";
+"crewPlaceDesign" = "Projekt gry";
 "crewPlaceLevels" = "Poziomy";
+"crewPlaceRelease" = "Wydanie";
 "crewPlaceSound" = "Dźwięk";
 "crewPlaceStory" = "Fabuła";
 "crewPlaceTests" = "Testy";
+"crewPlaceUi" = "Interfejs";
 "crewPreviousComputers" = "Poprzednie komputery";
 "crewPreviousProjects" = "Poprzednie projekty";
 "crewProgramsAndParts" = "Programy i ich części";

@@ -1669,6 +1669,8 @@
 "correctionOfferUntilMerges" = "Platí hned a zůstane uložený, dokud nebude úkol %1$@ sloučen; pak ho aplikace vyřadí.";
 "correctionOfferYourCorrection" = "Vaše oprava";
 "crewAPart" = "Část";
+"crewFamilyBuild" = "Vývoj";
+"crewFamilyDesign" = "Design";
 "crewFirstmateLabel" = "GM – %1$@";
 "crewLabelReview" = "Posouzení: %1$@";
 "crewLabels" = "Popisky posádky";
@@ -1677,12 +1679,16 @@
 "crewOrbitLabel" = "Posádka – pracuje: %2$@, bez práce: %1$@";
 "crewOutOfReach" = "Mimo dosah";
 "crewPartsCount" = "Dokončeno: %1$@, běží: %2$@, čeká: %3$@";
+"crewPlaceAnimation" = "Animace";
 "crewPlaceArt" = "Grafika";
 "crewPlaceCode" = "Kód";
+"crewPlaceDesign" = "Herní design";
 "crewPlaceLevels" = "Úrovně";
+"crewPlaceRelease" = "Vydání";
 "crewPlaceSound" = "Zvuk";
 "crewPlaceStory" = "Příběh";
 "crewPlaceTests" = "Testy";
+"crewPlaceUi" = "UI";
 "crewPreviousComputers" = "Předchozí počítače";
 "crewPreviousProjects" = "Předchozí projekty";
 "crewProgramsAndParts" = "Programy a jejich části";
