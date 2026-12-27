@@ -10585,6 +10585,7 @@
     <string name="settleOverrideLabel">越过暂缓</string>
     <string name="settleProblemConflict">它与项目中较新的工作有冲突——它的船员需要把它更新到最新</string>
     <string name="settleProblemDetachedHead">你的项目不在任何有名称的分支上——请先切换到一个分支</string>
+    <string name="settleProblemGitRefused">这台电脑上的 Git 拒绝了合并——原因在任务的“动态”标签页中</string>
     <string name="settleProblemHostRefused">项目的托管平台不允许这样做——请向项目所有者申请访问权限</string>
     <string name="settleProblemHostUnreached">无法连接项目的托管平台——请重试</string>
     <string name="settleProblemLocalConflict">无法更新到最新——这项工作和你的项目改动了同一处</string>

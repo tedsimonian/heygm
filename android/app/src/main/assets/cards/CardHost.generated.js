@@ -332199,6 +332199,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your project is not on a named branch - switch to one first`;
   }
+  function settleProblemGitRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض Git على هذا الكمبيوتر الدمج - ستجد السبب في علامة تبويب «النشاط» في المهمة`;
+      case "cs":
+        return `Git na tomto počítači sloučení odmítl – důvod najdete u úkolu na kartě Aktivita`;
+      case "de":
+        return `Git auf diesem Computer hat den Merge abgelehnt – der Grund steht in der Aufgabe im Tab „Aktivität“`;
+      case "es":
+        return `Git rechazó la fusión en esta computadora: el motivo está en la pestaña Actividad de la tarea`;
+      case "fr":
+        return `Git a refusé la fusion sur cet ordinateur – la raison figure dans l’onglet Activité de la tâche`;
+      case "ja":
+        return `このコンピューターの Git がマージを拒否しました - 理由はタスクの「アクティビティ」タブにあります`;
+      case "ko":
+        return `이 컴퓨터의 Git이 병합을 거부했어요. 이유는 작업의 활동 탭에 있어요`;
+      case "pl":
+        return `Git na tym komputerze odrzucił scalenie – powód znajdziesz w zadaniu na karcie Aktywność`;
+      case "pt-BR":
+        return `o Git deste computador recusou a mesclagem - o motivo está na aba Atividade da tarefa`;
+      case "ru":
+        return `Git на этом компьютере отклонил слияние — причина указана в задаче на вкладке «Активность»`;
+      case "vi":
+        return `Git trên máy tính này đã từ chối gộp - lý do nằm trong thẻ Hoạt động của tác vụ`;
+      case "zh-Hans":
+        return `这台电脑上的 Git 拒绝了合并——原因在任务的“动态”标签页中`;
+      case "zh-Hant":
+        return `這部電腦上的 Git 拒絕了合併，原因在任務的「動態」分頁中`;
+      case "en-XA":
+        return `[Ĝîţ öñ ţĥîš çöɱþûţéŕ ŕéƒûšéð ţĥé ɱéŕĝé - ţĥé ţášķ'š Åçţîṽîţý ţáƀ ĥáš îţš ŕéášöñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Git on this computer refused the merge - the task's Activity tab has its reason‬`;
+    }
+    return `Git on this computer refused the merge - the task's Activity tab has its reason`;
+  }
   function settleProblemHostRefused() {
     switch (currentLanguage()) {
       case "ar":
@@ -388917,6 +388952,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleOverrideLabel,
     settleProblemConflict,
     settleProblemDetachedHead,
+    settleProblemGitRefused,
     settleProblemHostRefused,
     settleProblemHostUnreached,
     settleProblemLocalConflict,
@@ -398691,6 +398727,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleOverrideLabel": [],
     "settleProblemConflict": [],
     "settleProblemDetachedHead": [],
+    "settleProblemGitRefused": [],
     "settleProblemHostRefused": [],
     "settleProblemHostUnreached": [],
     "settleProblemLocalConflict": [],
@@ -423967,6 +424004,11 @@ ${startersHtml()}`;
   const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
   const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
   const GIT_RULES = [
+    {
+      // First, since Git's quoted words can hold what a rule below looks for (`refusedMerge`, localLand.ts).
+      test: (error2) => /^Git did not merge \S+ into \S+: /.test(error2),
+      line: /* @__PURE__ */ saidPart("settleProblemGitRefused")
+    },
     // The app's own sign-in where projects live (git integration PR 1.2):
     // the forge seam's words for no sign-in, and a host's REST answers as the
     // REST forges phrase them (`GitHub answered <status> to <request>`).
@@ -424021,7 +424063,7 @@ ${startersHtml()}`;
       line: /* @__PURE__ */ saidPart("settleProblemDetachedHead")
     },
     {
-      test: (error2) => /hit a conflict; resolve it manually/.test(error2),
+      test: (error2) => /^Local merge conflict with |hit a conflict; resolve it manually/.test(error2),
       line: /* @__PURE__ */ saidPart("settleProblemLocalConflict")
     },
     {

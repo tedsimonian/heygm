@@ -9947,6 +9947,7 @@ object PhoneMessages {
     fun `settleOverrideLabel`(): String = PhoneWords.format("settleOverrideLabel", listOf())
     fun `settleProblemConflict`(): String = PhoneWords.format("settleProblemConflict", listOf())
     fun `settleProblemDetachedHead`(): String = PhoneWords.format("settleProblemDetachedHead", listOf())
+    fun `settleProblemGitRefused`(): String = PhoneWords.format("settleProblemGitRefused", listOf())
     fun `settleProblemHostRefused`(): String = PhoneWords.format("settleProblemHostRefused", listOf())
     fun `settleProblemHostUnreached`(): String = PhoneWords.format("settleProblemHostUnreached", listOf())
     fun `settleProblemLocalConflict`(): String = PhoneWords.format("settleProblemLocalConflict", listOf())

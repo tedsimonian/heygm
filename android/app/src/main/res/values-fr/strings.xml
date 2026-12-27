@@ -11225,6 +11225,7 @@
     <string name="settleOverrideLabel">Dérogation</string>
     <string name="settleProblemConflict">elle ne s’accorde pas avec un travail plus récent du projet – son équipier doit la mettre à jour</string>
     <string name="settleProblemDetachedHead">votre projet n’est pas sur une branche nommée – passez d’abord sur l’une d’elles</string>
+    <string name="settleProblemGitRefused">Git a refusé la fusion sur cet ordinateur – la raison figure dans l’onglet Activité de la tâche</string>
     <string name="settleProblemHostRefused">l’hébergeur du projet ne l’a pas autorisé – demandez l’accès au propriétaire du projet</string>
     <string name="settleProblemHostUnreached">impossible de joindre l’hébergeur du projet – réessayez</string>
     <string name="settleProblemLocalConflict">impossible de la mettre à jour – le travail et votre projet ont modifié le même endroit</string>

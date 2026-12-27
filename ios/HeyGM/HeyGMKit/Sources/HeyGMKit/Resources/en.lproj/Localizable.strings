@@ -9622,6 +9622,7 @@
 "settleOverrideLabel" = "Override";
 "settleProblemConflict" = "it conflicts with newer work in the project - its crewmate needs to bring it up to date";
 "settleProblemDetachedHead" = "your project is not on a named branch - switch to one first";
+"settleProblemGitRefused" = "Git on this computer refused the merge - the task's Activity tab has its reason";
 "settleProblemHostRefused" = "the project's host did not allow it - ask the project's owner for access";
 "settleProblemHostUnreached" = "could not reach the project's host - try again";
 "settleProblemLocalConflict" = "could not bring it up to date - the work and your project changed the same place";
