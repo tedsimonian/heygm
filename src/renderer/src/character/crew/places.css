@@ -10,6 +10,9 @@
   height: 0;
   contain: layout;
 }
+.fm-crew-places[data-crew-piles] {
+  z-index: 2;
+}
 .fm-crew-place,
 .fm-crew-tag {
   position: absolute;

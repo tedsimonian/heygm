@@ -1,6 +1,10 @@
 import { z } from "zod";
 import {
+  CARD_ANSWER_NAME_MAX,
+  CARD_ANSWER_TEXT_MAX,
+  CARD_MAX_ANSWER_VALUES,
   CARD_MAX_ANSWERS,
+  CARD_QUESTION_LABEL_MAX,
   CARD_WRITTEN_MAX,
   type CardAnswer,
   type CardQuestion,
@@ -319,6 +323,35 @@ export type FrameSound = { src: string; caption: string; durationMs: number };
 /** What a `log` message carries to the host: a kept proof log the log reader opens. */
 export type FrameLog = { src: string; name: string; bytes: number };
 
+/**
+ * One page of a card that asks one question at a time (./framePagesScript.ts):
+ * its question, what is picked and what the author suggests, and the field
+ * that holds the person's own words.
+ */
+export const framePageSchema = z.object({
+  title: z.string().max(CARD_QUESTION_LABEL_MAX),
+  pick: z
+    .object({
+      name: z.string().min(1).max(CARD_ANSWER_NAME_MAX),
+      picked: z.array(z.string().max(CARD_QUESTION_LABEL_MAX)).max(CARD_MAX_ANSWER_VALUES),
+      suggested: z
+        .object({
+          value: z.string().max(CARD_ANSWER_TEXT_MAX),
+          label: z.string().max(CARD_QUESTION_LABEL_MAX),
+        })
+        .optional(),
+    })
+    .optional(),
+  words: z
+    .object({
+      name: z.string().min(1).max(CARD_ANSWER_NAME_MAX),
+      value: z.string().max(CARD_ANSWER_TEXT_MAX),
+      hint: z.string().max(CARD_QUESTION_LABEL_MAX),
+    })
+    .optional(),
+});
+export type FramePage = z.infer<typeof framePageSchema>;
+
 const answerCount = z.number().int().nonnegative().max(CARD_MAX_ANSWERS);
 
 /**
@@ -347,6 +380,8 @@ export const frameAnswersSchema = z.object({
   /** Named questions with a control the frame can step to. */
   steps: answerCount.optional(),
   answers: z.array(frameAnswerSchema).max(CARD_MAX_ANSWERS),
+  /** The pages of a body its host shows one question at a time; absent on every other. */
+  pages: z.array(framePageSchema).max(CARD_MAX_ANSWERS).optional(),
 });
 /**
  * A reading of the form. The one a footer click asked for (`collect`) also
@@ -470,6 +505,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     top: z.number().finite().nonnegative().max(1_000_000).optional(),
     height: z.number().finite().nonnegative().max(1_000_000).optional(),
     end: z.boolean().optional(),
+    /** The page a press on the list of answers asks for. */
+    page: z.number().int().nonnegative().max(CARD_MAX_ANSWERS).optional(),
   }),
   /**
    * The words the page shows, in reading order, answering the host's
@@ -713,7 +750,21 @@ type FrameResponse = {
 export type FrameQuestioned =
   | { top: number; height: number }
   | { end: true }
+  | { page: number }
   | Record<string, never>;
+
+/** A `questioned` message as the place it names. */
+export function questionedPlace(said: {
+  end?: boolean | undefined;
+  page?: number | undefined;
+  top?: number | undefined;
+  height?: number | undefined;
+}): FrameQuestioned {
+  if (said.end === true) return { end: true };
+  if (said.page !== undefined) return { page: said.page };
+  if (said.top === undefined || said.height === undefined) return {};
+  return { top: said.top, height: said.height };
+}
 
 export type HostMessage =
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
@@ -848,6 +899,8 @@ export type HostMessage =
       type: "width";
       width: CardWidth;
       maximized?: "reading" | "preview";
+      /** How tall a picture may stand on the stage, in CSS pixels, so it shows whole in this window. */
+      picture?: number;
     }
   /** The box the card's chrome holds over the document's top right, in CSS pixels. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "inset"; width: number; height: number }
@@ -870,7 +923,11 @@ export type HostMessage =
       type: "form";
       fill: CardAnswer[] | null;
       readOnly?: true;
+      /** The page to open at, from a host that draws the buttons around a body asking one question at a time. */
+      page?: number | "all";
     }
+  /** Shows one page of the questions, or "all" as a list of answers; `focus` moves the keyboard into it. */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "page"; page: number | "all"; focus: boolean }
   /**
    * Another window changed these answers of the card's draft (docs/card-authoring.md,
    * "Unsent picks follow you"): the bridge applies them by name to the body on screen,

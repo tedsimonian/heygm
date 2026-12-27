@@ -12,7 +12,7 @@
   },
   "nowPanelBoardAskQueue": "Uruchamiać automatycznie? Zadanie {key} może zacząć od razu i zużywa limit twojego planu.",
   "nowPanelBoardAskStart": "Uruchomić zadanie {key} teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.",
-  "nowPanelBoardAskStartAgain": "Uruchomić zadanie {key} ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.",
+  "nowPanelBoardAskStartAgain": "Uruchomić zadanie {key} ponownie? Jego pomocnik kontynuuje w tej samej rozmowie i zużywa limit twojego planu.",
   "nowPanelBoardAskedAt": "Poprosiłeś · {when}",
   "nowPanelBoardAsksHint": "Strzałki przesuwają · {enter} otwiera",
   "nowPanelBoardAsksLabel": {
@@ -28,7 +28,7 @@
   "nowPanelBoardCannotPin": "Ta tablica nie może tu przypinać zadań.",
   "nowPanelBoardCardGone": "Jego karta scalenia nie jest już wyświetlana.",
   "nowPanelBoardDoneCardShown": "Karta zadania {key} jest wyświetlona.",
-  "nowPanelBoardDoneContinued": "Członkowi załogi zadania {key} polecono kontynuować.",
+  "nowPanelBoardDoneContinued": "Pomocnikowi zadania {key} polecono kontynuować.",
   "nowPanelBoardDoneDropped": "Zadanie {key} porzucone. Jego dziennik pozostaje.",
   "nowPanelBoardDonePinned": "Zadanie {key} jest przypięte na górze listy Zadania.",
   "nowPanelBoardDoneQueued": "Zadanie {key} jest w kolejce. Może uruchomić się od razu.",

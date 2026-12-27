@@ -1794,13 +1794,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
       <key>few</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>many</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>other</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
     </dict>
   </dict>
   <key>devicesCarryStayed</key>
@@ -4074,13 +4074,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věc k opravě; aplikace ji poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věc k opravě; aplikace ji poslala pomocníkovi.</string>
       <key>few</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala pomocníkovi.</string>
       <key>many</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věci k opravě; aplikace je poslala pomocníkovi.</string>
       <key>other</key>
-      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věcí k opravě; aplikace je poslala členovi posádky.</string>
+      <string>Kolo posouzení %3$@ ve verzi %2$@ našlo %1$ld věcí k opravě; aplikace je poslala pomocníkovi.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -4334,13 +4334,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>zbylé soubory odstraněny: %1$ld věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>zbylé soubory odstraněny: %1$ld věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: %1$ld věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -4354,13 +4354,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld dalších věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>zbylé soubory odstraněny: složka s důkazy a %1$ld dalších věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5634,13 +5634,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
       <key>few</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>many</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>other</key>
-      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a pomocníci na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6294,13 +6294,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Vzhled %2$@ ukazuje %1$ld číslo a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld číslo a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>few</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>many</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísla a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
       <key>other</key>
-      <string>Vzhled %2$@ ukazuje %1$ld čísel a na prvním místě je vždy největší posádka. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
+      <string>Vzhled %2$@ ukazuje %1$ld čísel a na prvním místě je vždy nejvyšší počet pomocníků. Chcete-li některé změnit, stiskněte ho na obrázku.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6974,13 +6974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>složka s důkazy a %1$ld další věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>složka s důkazy a %1$ld další věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld další věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>složka s důkazy a %1$ld dalších věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>složka s důkazy a %1$ld dalších věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6994,13 +6994,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld věc, kterou zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věc, kterou zanechal jeho pomocník, %2$@</string>
       <key>few</key>
-      <string>%1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>many</key>
-      <string>%1$ld věci, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věci, které zanechal jeho pomocník, %2$@</string>
       <key>other</key>
-      <string>%1$ld věcí, které zanechal jeho člen posádky, %2$@</string>
+      <string>%1$ld věcí, které zanechal jeho pomocník, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

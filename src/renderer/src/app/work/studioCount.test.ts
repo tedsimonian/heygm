@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import type { TaskView } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import { card, DECIDE } from "../storeTestKit";
-import { studioCards, workList } from "./studioCount";
+import { helpersOf, studioCards, workList } from "./studioCount";
 
 const task = (id: string, facts: object = {}) =>
   ({ id, kind: "work", status: "open", tags: [], ...facts }) as unknown as TaskView;
@@ -28,6 +28,18 @@ describe("the three facts", () => {
   });
 });
 
+describe("the helpers a fact counts", () => {
+  it("keeps the ones at rest apart from the ones at work, as the board does", () => {
+    const { working, resting } = helpersOf([
+      task("drawing", { status: "active", activity: "running" }),
+      task("resting", { status: "active", activity: "idle" }),
+      task("queued"),
+    ]);
+    expect(working.map((each) => each.id)).toEqual(["drawing"]);
+    expect(resting.map((each) => each.id)).toEqual(["resting"]);
+  });
+});
+
 describe("All work", () => {
   it("puts a task under the one word that says what it needs", () => {
     const list = workList(
@@ -38,6 +50,8 @@ describe("All work", () => {
         task("queued"),
         task("later", { startPolicy: "on-request" }),
         task("done", { status: "done" }),
+        task("outside", { status: "done", delivery: { unjoined: "waiting" } }),
+        task("left", { status: "done", delivery: { unjoined: "left" }, closedAt: -1 }),
         task("dropped", { status: "dropped" }),
       ],
       [{ taskId: "stuck" }],
@@ -46,8 +60,9 @@ describe("All work", () => {
     expect(ids(list.problem)).toEqual(["stuck"]);
     expect(ids(list.waiting)).toContain("queued");
     expect(ids(list.later)).toEqual(["later"]);
-    expect(ids(list.finished)).toEqual(["done"]);
-    expect(Object.values(list).flat()).toHaveLength(6);
+    expect(ids(list.notJoined)).toEqual(["outside"]);
+    expect(ids(list.finished)).toEqual(["done", "left"]);
+    expect(Object.values(list).flat()).toHaveLength(8);
   });
 
   it("shows one area's work", () => {

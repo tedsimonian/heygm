@@ -70,7 +70,9 @@ export function CrewCloser({
 }: CloserProps) {
   const [every, setEvery] = useState(false);
   const rowsRef = useRef<HTMLUListElement>(null);
-  const first = window.innerHeight < LOW_WINDOW ? LOW_ROWS : ROWS;
+  // A computer's list says a line more about it.
+  const first =
+    (window.innerHeight < LOW_WINDOW ? LOW_ROWS : ROWS) - (place.startsWith("@") ? 1 : 0);
   const area = workAreaOf(place);
   const cluster = place.startsWith("@")
     ? clusters.find(({ id }) => id === place.slice(1))

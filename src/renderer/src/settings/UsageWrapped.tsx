@@ -56,15 +56,17 @@ const FACES = [
   '700 40px "JetBrains Mono"',
 ];
 
-function fontStacks(): { ui: string; mono: string } {
+function fontStacks(): { ui: string; mono: string; title: string } {
   const style = getComputedStyle(document.documentElement);
   const script = (name: string) => style.getPropertyValue(name).trim();
   const ui = script("--font-script-ui");
   const mono = script("--font-script-mono");
+  const face = script("--font-title-face");
   // i18n-exempt: font names, not words
   return {
     ui: `"Onest", ${ui ? `${ui}, ` : ""}system-ui, sans-serif`,
     mono: `"JetBrains Mono", ${mono ? `${mono}, ` : ""}ui-monospace, monospace`,
+    title: `${face}, "Onest", ${ui ? `${ui}, ` : ""}system-ui, sans-serif`,
   };
 }
 
@@ -120,7 +122,9 @@ export function UsageWrapped({
 
   useEffect(() => {
     let live = true;
-    Promise.all(FACES.map((face) => document.fonts.load(face)))
+    Promise.all(
+      [...FACES, `600 40px ${fontStacks().title}`].map((face) => document.fonts.load(face)),
+    )
       .catch(() => undefined)
       .then(() => live && setFaces(true));
     return () => {

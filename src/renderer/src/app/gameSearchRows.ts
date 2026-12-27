@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { jobPlaceName } from "../character/cartridge/paint";
 import { jobPlaceOf } from "../character/cartridge/places";
 import { kindWord } from "../story/storyWords";
-import { commandMatches } from "./commandRows";
+import { closestFirst, commandMatches } from "./commandRows";
 import { sinceOf } from "./work/studioCount";
 
 /** A page of a game's story in Find: a person, a place, a scene. */
@@ -19,12 +19,12 @@ export type WorkSearchRow = { taskId: string; label: string; context: string; re
 
 /** How many rows a group shows before any words, and once there are some. */
 const AT_REST = 3;
-const TYPED = 6;
+export const TYPED = 6;
 
 const some = (query: string) => (query.trim() === "" ? AT_REST : TYPED);
 
 export function storySearchRows(books: readonly StoryBook[], query: string): StorySearchRow[] {
-  return books
+  const found = books
     .flatMap((book) =>
       book.pages.map(({ id, draft }): StorySearchRow => {
         const kind = kindWord(draft.kind);
@@ -36,14 +36,14 @@ export function storySearchRows(books: readonly StoryBook[], query: string): Sto
         };
       }),
     )
-    .filter(({ label, context }) => commandMatches(label, query, [context]))
-    .slice(0, some(query));
+    .filter(({ label, context }) => commandMatches(label, query, [context]));
+  return closestFirst(found, query).slice(0, some(query));
 }
 
 /** The newest work first; before any words, only what is still open. */
 export function workSearchRows(tasks: readonly TaskView[], query: string): WorkSearchRow[] {
   const atRest = query.trim() === "";
-  return tasks
+  const found = tasks
     .filter((task) => task.status !== "dropped" && !(atRest && task.status === "done"))
     .sort((a, b) => sinceOf(b) - sinceOf(a))
     .map(
@@ -54,8 +54,8 @@ export function workSearchRows(tasks: readonly TaskView[], query: string): WorkS
         refusal: null,
       }),
     )
-    .filter(({ label, context }) => commandMatches(label, query, [context]))
-    .slice(0, some(query));
+    .filter(({ label, context }) => commandMatches(label, query, [context]));
+  return closestFirst(found, query).slice(0, some(query));
 }
 
 /** Every story the window can read, while Find is open. A home without stories has none. */

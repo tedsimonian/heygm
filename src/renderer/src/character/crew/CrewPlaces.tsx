@@ -62,115 +62,120 @@ export function CrewPlaces({
   });
   const home = homeNamed ? clusters.find(({ id }) => id === HOME_COMPUTER) : undefined;
   return (
-    <div className="fm-crew-places">
-      {WORK_FAMILIES.map((family) => (
-        <span
-          key={family}
-          ref={(node) => hold(`family:${family}`, node)}
-          className="fm-crew-tag"
-          data-crew-family={family}
-          style={{ "--crew-family": FAMILY[family] } as React.CSSProperties}
-        >
-          <span>{familyName(family)}</span>
-        </span>
-      ))}
-      {WORK_AREA_IDS.map((area) => {
-        const mates = matesOf(area);
-        const asks = mates.some((mate) => mate.asks);
-        const place = jobPlaceName(area);
-        return (
-          <button
-            key={area}
-            {...press(area)}
-            className="fm-crew-place"
-            data-empty={mates.length === 0 ? "" : undefined}
-            aria-label={m.crewAreaHelpers({ place, count: mates.length })}
-            aria-description={asks ? m.crewmateWaiting() : undefined}
+    <>
+      <div className="fm-crew-places">
+        {WORK_FAMILIES.map((family) => (
+          <span
+            key={family}
+            ref={(node) => hold(`family:${family}`, node)}
+            className="fm-crew-tag"
+            data-crew-family={family}
+            style={{ "--crew-family": FAMILY[family] } as React.CSSProperties}
           >
-            <span className="fm-crew-place-name">
-              {asks && <StatusDot tone="warn" label="" nativeTitle={false} style={NEEDS} />}
-              <span>{place}</span>
-            </span>
-          </button>
-        );
-      })}
-      {["case", "case:1"].slice(0, said.trays).map((tray) => (
-        <button
-          key={tray}
-          {...press("case", tray)}
-          className="fm-crew-place"
-          aria-label={m.crewAreaHelpers({
-            place: m.crewResting(),
-            count: matesOf("case").length,
-          })}
-          // Both trays open the one list.
-          tabIndex={interactive && tray === "case" ? 0 : -1}
-          aria-hidden={tray === "case" ? undefined : true}
-        >
-          {tray === "case" && (
-            <span className="fm-crew-place-name" data-quiet="">
-              <span>{m.crewResting()}</span>
-            </span>
-          )}
-        </button>
-      ))}
-      {clusters.map((cluster) => {
-        const board = said.boards.find(({ id }) => id === cluster.id);
-        if (cluster.id === HOME_COMPUTER || !board) return null;
-        return (
-          <button
-            key={cluster.id}
-            {...press(`@${cluster.id}`)}
-            className="fm-crew-place"
-            aria-description={cluster.reachable ? doing(board) : awayWords(cluster)}
-            data-computer-closed={board.closed ? "" : undefined}
-            data-computer-beside={sideways(board.side) ? "" : undefined}
-            data-computer-asks={board.asks ? "" : undefined}
-          >
-            <span
-              className="fm-crew-place-name fm-computer-name"
-              data-computer-cluster={cluster.id}
-              data-computer-reachable={cluster.reachable}
-            >
-              <StatusDot
-                tone={!cluster.reachable ? "idle" : board.asks ? "warn" : busyTone(board)}
-                label=""
-                nativeTitle={false}
-              />
-              <span>{cluster.name}</span>
-              {/* A console is gray and unplugged, and its list says why; a board has room to say it. */}
-              {!board.closed && <AwayWord cluster={cluster} />}
-            </span>
-          </button>
-        );
-      })}
-      {home && (
-        <span ref={(node) => hold(HOME_COMPUTER, node)} className="fm-crew-tag">
-          <span className="fm-computer-name" data-computer-cluster={home.id}>
-            <span>{home.name}</span>
+            <span>{familyName(family)}</span>
           </span>
-        </span>
-      )}
-      {said.piles.map(([place, more]) => (
-        <span
-          key={place}
-          ref={(node) => hold(`+${place}`, node)}
-          className="fm-crew-tag"
-          data-crew-pile={place}
-          aria-hidden="true"
-        >
-          {/* The place's own button says the same to the keyboard. */}
+        ))}
+        {WORK_AREA_IDS.map((area) => {
+          const mates = matesOf(area);
+          const asks = mates.some((mate) => mate.asks);
+          const place = jobPlaceName(area);
+          return (
+            <button
+              key={area}
+              {...press(area)}
+              className="fm-crew-place"
+              data-empty={mates.length === 0 ? "" : undefined}
+              aria-label={m.crewAreaHelpers({ place, count: mates.length })}
+              aria-description={asks ? m.crewmateWaiting() : undefined}
+            >
+              <span className="fm-crew-place-name">
+                {asks && <StatusDot tone="warn" label="" nativeTitle={false} style={NEEDS} />}
+                <span>{place}</span>
+              </span>
+            </button>
+          );
+        })}
+        {["case", "case:1"].slice(0, said.trays).map((tray) => (
           <button
-            type="button"
-            tabIndex={-1}
-            style={{ pointerEvents: interactive ? "auto" : "none" }}
-            onClick={() => onPress(place)}
+            key={tray}
+            {...press("case", tray)}
+            className="fm-crew-place"
+            aria-label={m.crewAreaHelpers({
+              place: m.crewResting(),
+              count: matesOf("case").length,
+            })}
+            // Both trays open the one list.
+            tabIndex={interactive && tray === "case" ? 0 : -1}
+            aria-hidden={tray === "case" ? undefined : true}
           >
-            +{formatNumber(more)}
+            {tray === "case" && (
+              <span className="fm-crew-place-name" data-quiet="">
+                <span>{m.crewResting()}</span>
+              </span>
+            )}
           </button>
-        </span>
-      ))}
-    </div>
+        ))}
+        {clusters.map((cluster) => {
+          const board = said.boards.find(({ id }) => id === cluster.id);
+          if (cluster.id === HOME_COMPUTER || !board) return null;
+          return (
+            <button
+              key={cluster.id}
+              {...press(`@${cluster.id}`)}
+              className="fm-crew-place"
+              aria-description={cluster.reachable ? doing(board) : awayWords(cluster)}
+              data-computer-closed={board.closed ? "" : undefined}
+              data-computer-beside={sideways(board.side) ? "" : undefined}
+              data-computer-asks={board.asks ? "" : undefined}
+            >
+              <span
+                className="fm-crew-place-name fm-computer-name"
+                data-computer-cluster={cluster.id}
+                data-computer-reachable={cluster.reachable}
+              >
+                <StatusDot
+                  tone={!cluster.reachable ? "idle" : board.asks ? "warn" : busyTone(board)}
+                  label=""
+                  nativeTitle={false}
+                />
+                <span>{cluster.name}</span>
+                {/* A console is gray and unplugged, and its list says why; a board has room to say it. */}
+                {!board.closed && <AwayWord cluster={cluster} />}
+              </span>
+            </button>
+          );
+        })}
+        {home && (
+          <span ref={(node) => hold(HOME_COMPUTER, node)} className="fm-crew-tag">
+            <span className="fm-computer-name" data-computer-cluster={home.id}>
+              <span>{home.name}</span>
+            </span>
+          </span>
+        )}
+      </div>
+      {/* Over the cartridges, whose own targets would take the press. */}
+      <div className="fm-crew-places" data-crew-piles="">
+        {said.piles.map(([place, more]) => (
+          <span
+            key={place}
+            ref={(node) => hold(`+${place}`, node)}
+            className="fm-crew-tag"
+            data-crew-pile={place}
+            aria-hidden="true"
+          >
+            {/* The place's own button says the same to the keyboard. */}
+            <button
+              type="button"
+              tabIndex={-1}
+              style={{ pointerEvents: interactive ? "auto" : "none" }}
+              onClick={() => onPress(place)}
+            >
+              +{formatNumber(more)}
+            </button>
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
 

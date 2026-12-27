@@ -766,6 +766,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:layout:set": {
+    newsAsCards: [
+      "window",
+      "Whether finished news stands as cards on the stage or waits in Finished; it changes only what the window draws first",
+    ],
     moved: [
       "not-a-setting",
       "The panel a drag in the window moved, which names the captain's own Activity line",

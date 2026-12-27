@@ -15,6 +15,7 @@ import { useMinute } from "../../design/core/useMinute";
 import { appReadExecutor } from "../../plugins/reads/appExecutor";
 import { runWindowCommand } from "../shellCommands";
 import { useShellStore } from "../store";
+import { NotJoined } from "./NotJoined";
 import { OpenRow } from "./StudioTray";
 import { useStudio, useStudioCards, useWholeBoard } from "./studio";
 import { sinceOf, WORK_SECTIONS, type WorkRow, type WorkSection, workList } from "./studioCount";
@@ -26,6 +27,7 @@ const FIRST = 6;
 const SECTION: Readonly<Record<WorkSection, { words: () => string; tone: string }>> = {
   needsYou: { words: m.shellWorkNeedsYou, tone: "need" },
   problem: { words: () => m.shellWorkProblems(), tone: "bad" },
+  notJoined: { words: m.shellWorkNotJoined, tone: "need" },
   working: { words: m.shellWorkWorking, tone: "work" },
   waiting: { words: m.shellWorkWaiting, tone: "rest" },
   later: { words: m.shellWorkLater, tone: "rest" },
@@ -154,6 +156,7 @@ function WorkDetail({ row: { task }, card }: { row: WorkRow; card: string | unde
   return (
     <div className="fm-work-detail">
       {task.goal && <p>{task.goal}</p>}
+      <NotJoined task={task} />
       {done > 0 && (
         <ul aria-label={m.shellWorkSteps()}>
           {steps.slice(0, done).map((step) => (

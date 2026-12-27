@@ -61,4 +61,14 @@ test("an open dropdown keeps its keys, and Escape closes the list alone", async 
   await userEvent.keyboard("{ArrowDown}{Enter}");
   await expect.poll(() => select.value).toBe("pc");
   expect(heard).toEqual([]);
+
+  // Section: closed, a letter opens the list on the choice that starts with it and changes
+  // nothing; Tab takes that choice.
+  await userEvent.keyboard("t");
+  await expect.poll(open).toBe(true);
+  expect(select.value).toBe("pc");
+  expect(document.activeElement?.textContent).toBe("This computer");
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(open).toBe(false);
+  expect(select.value).toBe("here");
 });

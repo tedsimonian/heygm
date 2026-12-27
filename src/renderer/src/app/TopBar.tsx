@@ -197,7 +197,8 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
       }}
     >
       <div ref={startRef} data-topbar-start="">
-        {!home && (
+        {/* Path and Story are words of this bar, so Studio beside them is the way back. */}
+        {!home && view !== "game" && view !== "story" && (
           <button
             ref={backButtonRef}
             type="button"

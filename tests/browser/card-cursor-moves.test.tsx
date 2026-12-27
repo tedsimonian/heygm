@@ -8,7 +8,7 @@ const CURSOR_MOVES_TITLE = "Cursor movement and goal column";
 
 import { cursorChar, cursorDrawn, strip } from "./cardVisual";
 import { seededHome } from "./freshHome";
-import { bodyDrawn, inCardBody, inShown, stageAtRest } from "./stack";
+import { bodyDrawn, inCardBody, inShown, openReadMore, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -33,6 +33,7 @@ test("vim-default waits unseen, scrolls with arrows/Space, moves with goal colum
   await openWindow(bridge);
   const frame = await bodyDrawn(CURSOR_MOVES_TITLE);
   await stageAtRest();
+  await openReadMore(CURSOR_MOVES_TITLE);
 
   const entry = document.querySelector<HTMLElement>('[data-stage-entry="shown"]');
   const scroller = inShown("[data-card-body]") as HTMLElement;

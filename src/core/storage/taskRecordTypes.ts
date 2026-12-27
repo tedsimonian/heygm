@@ -759,6 +759,8 @@ export type TaskDelivery = {
   /** The newest watched run's state and host times, kept after its watch ends (INF-594). */
   runChecks?: RunChecks;
   landedMode?: "fast-forward" | "merge" | "pr";
+  /** Finished work that is not in the project: waiting for the person's word, or left out by them. */
+  unjoined?: "waiting" | "left";
   /**
    * The branch head a local merge landed (INF-2678): the version its
    * receipt names, so after a merge that kept the task open a later story

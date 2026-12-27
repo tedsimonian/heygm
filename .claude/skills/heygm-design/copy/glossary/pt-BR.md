@@ -29,11 +29,11 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | app | app | Short and common in Brazil; "o app". |
 | Appearance | Aparência | |
 | Approves secret uses (switch) | Aprova usos de segredos | The computer's Settings → Devices should show the same words. |
-| Ask first | Perguntar antes | a Crew actions mode |
+| Ask first | Perguntar antes | a Helper actions mode |
 | Asks you (the other choice of that setting) | “Pergunta a você” | |
 | assessment (a repair's) | avaliação |  |
 | audit log, audit event (sent to an organization's collector) | registro de auditoria, evento de auditoria | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
-| Automatic review | Revisão automática | a Crew actions mode |
+| Automatic review | Revisão automática | a Helper actions mode |
 | automation | automação | The Settings section and each scheduled prompt in it; feminine ("criada pelo seu imediato"). |
 | AWS profile (what an Amazon Bedrock sign-in uses) | perfil da AWS | |
 | backlog | backlog | Common in Brazilian software teams. |
@@ -44,7 +44,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | bring up to date | atualizar | Replaces rebase and conflict; "não foi possível atualizá-la". |
 | browser | navegador | |
 | budget (an account's spending budget) | orçamento, orçamento de gastos | An amount in US dollars per day, week or month; kept apart from "franquia" (a plan's allowance) and "limite de custo". |
-| builder (the crewmate whose change a review reads) | quem construiu a mudança | The crewmate whose change a review reads; "o provedor de quem construiu a mudança". |
+| builder (the helper whose change a review reads) | quem construiu a mudança | The helper whose change a review reads; "o provedor de quem construiu a mudança". |
 | built in place | feito no local | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | marca de cache | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Documentos, Planilhas | Google's own Brazilian names; Gmail stays Gmail. |
@@ -74,11 +74,6 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | could not start (the Tasks count) | início falhou | "2 inícios falharam": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | créditos | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | créditos | The same word as a provider's credits; "créditos de pagamento por uso" where the sense matters. |
-| crew | tripulação | |
-| Crew actions | Ações da tripulação | Settings → General's setting |
-| Crew use (a secret's label for Always allowed or Asks you) | Uso pela tripulação | |
-| crew's browser (a task's own browser) | navegador da tripulação | |
-| crewmate | tripulante | Masculine by default ("o tripulante"). |
 | critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
@@ -112,27 +107,31 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | folder picker (the computer's own) | seletor de pastas | What Work in a folder on my computer opens; as the file picker is "seletor de arquivos". |
 | font (Settings → Appearance) | fonte | |
 | forget (a computer, on the phone) | Esquecer | Pairs with "Sair" for Leave. |
-| frame (a frame inside a web page) | quadro | In the administrator guide's section on the crew's browser. |
-| Full access | Acesso total | a Crew actions mode |
+| frame (a frame inside a web page) | quadro | In the administrator guide's section on the helpers' browser. |
+| Full access | Acesso total | a Helper actions mode |
 | gate | crivo | What work passes before it merges: "passar por um crivo"; never "verificações", which are the checks. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Got it / Done | Entendi / Concluído | |
 | Group Policy (Windows) | Política de Grupo | Windows' own Brazilian word. |
 | guest (an anonymous viewer of a shared card) | convidado | "Convidado 3"; masculine default. |
-| guidance (words held for a crewmate) | orientação |  |
+| guidance (words held for a helper) | orientação |  |
 | hand-over folder | pasta de repasse |  |
 | harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | execução pesada | As in "a fila de execuções pesadas", the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | execução pesada | As in "a fila de execuções pesadas", the heavy-run line. |
 | held (a batch that stopped) | retido | "Lote retido", "Retido desde as {since}"; the same verb as "a retém" on a merge a rule holds. |
 | held button (a card button held for the captain's click) | botão que espera seu clique | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | ajudante | "crew" and "crewmate" are no longer shown. |
+| Helper actions | Ações dos ajudantes | Settings → General's setting |
+| Helper use (a secret's label for Always allowed or Asks you) | Uso pelos ajudantes | |
+| helpers' browser (a task's own browser) | navegador dos ajudantes | |
 | HeyGM | HeyGM | Never translated; masculine article: "o HeyGM". |
 | hold (on a task) | retenção | "está retida", "quando a retenção acabar"; as in "a retém" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: a consulta prévia; the open decisions: as decisões em aberto; the waits: as esperas; the open parts: as partes em aberto; the checks: as verificações; the delivery proof: a prova de entrega; the saved story: a história salva; the heavy-run line: a fila de execuções pesadas; the cost limit: o limite de custo; a retired hold: uma retenção que não existe mais | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's Portuguese docs keep it; the setting is “Hooks”. |
 | hours (a computer's, for work the app sends it on its own) | horário | "o horário em que aceita o trabalho que o app envia para ele por conta própria"; one set of hours is "Horário 1". |
-| How to get it (an ask for a secret) | Como obter | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | Como obter | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | hub | |
 | idle (a count under Working) | ociosa (a task), ociosas | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
@@ -225,8 +224,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | repair (the task repairing a held batch) | reparo | "{key} está reparando" for the task at work; the change it makes stays correção. |
 | repo (avoided) | projeto | |
 | report | relatório, relatar | The verb in feed lines: "Relatou: ...". |
-| report (flag a model's words, the phone's Report) | denunciar, denúncia | "Denunciar este cartão", "Enviar denúncia". Not a crewmate's report (relatório). |
-| report (of a shared page, to HeyGM) | denunciar, denúncia | "Denunciar esta página"; kept apart from "relatório", a crewmate's report. |
+| report (flag a model's words, the phone's Report) | denunciar, denúncia | "Denunciar este cartão", "Enviar denúncia". Not a helper's report (relatório). |
+| report (of a shared page, to HeyGM) | denunciar, denúncia | "Denunciar esta página"; kept apart from "relatório", a helper's report. |
 | repository (one of a project's) | repositório | "Adicionar um repositório", "2 repositórios". Names one of a project's repositories; what work belongs to stays projeto. |
 | required action (a step only you can take) | ação necessária |  |
 | reset (HeyGM on this computer) | redefinir | Settings → General's row that deletes everything the app keeps on this computer; apart from "excluir", which clears tasks only. |
@@ -250,7 +249,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | send back (a change out of a batch) | devolver | "Devolver com um motivo"; the change "volta" to its crewmate. |
 | server (a Discord server) | servidor | Discord's own Brazilian word. |
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
-| session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
+| session (avoided in sentences) | conversa | "sessão" survives only as the helper's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
 | sign-in / sign in | login, fazer login | "seu login do GitHub", "faça login de novo". |
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
@@ -274,7 +273,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Take control / Return control (browser) | Assumir o controle / Devolver o controle | Matches the command "Assumir ou devolver o controle do navegador". |
 | task | tarefa | Feminine, so feed lines agree: "Iniciada", "Concluída", "Mesclada". |
 | task board / its lanes | quadro de tarefas / Aguardando você, Backlog, Na fila, Trabalhando, Concluídas · 7 d | |
-| tenant (a Microsoft Entra tenant) | locatário | Microsoft's own Portuguese word ("restrições de locatário"); in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | locatário | Microsoft's own Portuguese word ("restrições de locatário"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's) | ligação de teste | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Tamanho do texto; Tamanho do Texto, Central de Controle | iOS's own Portuguese names for the control. |
 | the checks | as verificações | "As verificações passaram", "As verificações falharam", "As verificações estão em execução"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "aprovadas", "canceladas", "puladas", "com falha". |
@@ -290,7 +289,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | turn (one answer a model serves) | turno | “atender este turno”. |
 | Turn on / Turn off | Ativar / Desativar | Also for "Turn on…": "Ativar…". |
 | unmerged work | trabalho não mesclado | What another computer still holds when it is removed: "O trabalho não mesclado dele vem primeiro para este computador". |
-| unsafe data reader | leitor de dados não seguros | A crewmate that reads words anyone can write. |
+| unsafe data reader | leitor de dados não seguros | A helper that reads words anyone can write. |
 | Usage (Settings section) | Uso | The section's name only; never for the allowance. |
 | Use on (an account's setting) | Usar em | Which projects an account may serve; “Todos os projetos” or “Projetos escolhidos”. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | “Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -299,7 +298,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | vote (on a shared card's options) | voto, votar | Voting is "a votação". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
 | warm working copy | cópia de trabalho já preparada |  |
-| watch (on a crewmate's change while its checks run) | acompanhamento, acompanhar | "A mudança é acompanhada", "o acompanhamento termina". |
+| watch (on a helper's change while its checks run) | acompanhamento, acompanhar | "A mudança é acompanhada", "o acompanhamento termina". |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
 | window wash | véu da janela | The theme color laid over the blurred background. |

@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryProblem } from "@shared/story/checks";
 import {
@@ -84,7 +85,8 @@ export function OutlineEditor({
             <>
               {chapters.map((chapter, at) => {
                 const scenes = chapter.scenes.filter((id) => titles.has(id));
-                const name = chapter.title || m.storyChapterTitle();
+                const name =
+                  chapter.title || m.storyChapterNumber({ number: formatNumber(at + 1) });
                 return (
                   <section key={chapter.id} data-story-choice="" aria-label={name}>
                     <div data-story-row="">

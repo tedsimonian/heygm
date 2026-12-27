@@ -640,7 +640,7 @@ export function cardModelWords(card: Pick<Card, "model" | "modelEffort">): strin
 
 /** How a card's meta line reads: the first mate's own cards say who wrote them in words, never the stored name. */
 export function cardMetaWords(meta: string): string {
-  return meta === FIRSTMATE_CARD_META ? "GM" : meta;
+  return meta === FIRSTMATE_CARD_META ? m.crewmateFirstmate() : meta;
 }
 
 /**

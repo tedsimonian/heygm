@@ -163,6 +163,11 @@ describe("GamePaths", () => {
     writeFileSync(join(from, "My notes.TXT"), "a ferry");
     const { journey: noted } = await paths.addPicture("r1", join(from, "My notes.TXT"), false);
     expect(noted.pictures.at(-1)).toMatchObject({ file: "My-notes.txt", mine: false });
+    // A pasted screenshot is in no folder, so it comes whole, and its name leads nowhere.
+    const data = Buffer.from("shot").toString("base64");
+    const { journey: shot } = await paths.addPicture("r1", { name: "../../shot.png", data }, false);
+    expect(shot.pictures.at(-1)).toMatchObject({ file: "shot.png", mine: false });
+    expect(readFileSync(join(game, "art", "shot.png"), "utf8")).toBe("shot");
   });
 
   it("writes the person's own words where a listed answer would stand, and beside a list", async () => {
@@ -208,5 +213,18 @@ describe("GamePaths", () => {
     expect(journey.answers).toMatchObject({ pitch, genre: "action2d", look: "2d" });
     await paths.change("r1", { step: { id: "idea", to: "skipped" } });
     expect(read("concept.md")).toContain(pitch);
+  });
+
+  it("goes on to Build when the plan is approved, and only from the Plan step", async () => {
+    const { paths } = await start();
+    await paths.planApproved("r1");
+    expect((await paths.open("r1")).journey.step).toBe("idea");
+    for (const id of ["idea", "prototype"] as const)
+      await paths.change("r1", { step: { id, to: "skipped" } });
+    await paths.planApproved("r1");
+    const { journey } = await paths.open("r1");
+    expect(journey).toMatchObject({ step: "build", answers: { gamePlan: "yes" } });
+    expect(journey.steps.plan?.state).toBe("passed");
+    await paths.planApproved("no-game-here");
   });
 });

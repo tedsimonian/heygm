@@ -189,15 +189,15 @@ export const DIAGNOSTIC_EVENTS = {
     fields: {},
   },
   ftue_first_spawn_started: {
-    description: "First-time setup: the first crewmate started work.",
+    description: "First-time setup: the first helper started work.",
     fields: {},
   },
   ftue_first_spawn_succeeded: {
-    description: "First-time setup: the first crewmate reported back.",
+    description: "First-time setup: the first helper reported back.",
     fields: {},
   },
   ftue_first_disposal: {
-    description: "First-time setup: the first crewmate's task was closed.",
+    description: "First-time setup: the first helper's task was closed.",
     fields: {
       outcome: {
         type: "enum",
@@ -237,7 +237,7 @@ export const DIAGNOSTIC_EVENTS = {
   },
   ios_scene_level: {
     // i18n-exempt: Settings shows the catalog's settingsSharingEventIosSceneLevel; this copy documents the allowlist.
-    description: "Phone: the crew scene settled at a quality level (Android).",
+    description: "Phone: the helper scene settled at a quality level (Android).",
     fields: {
       device,
       level: {
@@ -264,13 +264,13 @@ export const DIAGNOSTIC_EVENTS = {
         type: "enum",
         values: OUTPUT_REPORT_PLACES,
         // i18n-exempt: documents the wire field; no view shows a field's description.
-        description: "a card or the first mate's reply",
+        description: "a card or the GM's reply",
       },
       writer: {
         type: "enum",
         values: OUTPUT_REPORT_WRITERS,
         // i18n-exempt: documents the wire field; no view shows a field's description.
-        description: "the first mate or a crewmate",
+        description: "the GM or a helper",
       },
       provider: {
         type: "enum",

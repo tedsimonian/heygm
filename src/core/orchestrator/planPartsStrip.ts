@@ -4,6 +4,7 @@ import { isAnswerPart, type PlanNeed, type PlanPart, type PlanTagWait } from "@s
 import type { RequiredAction } from "@shared/requiredActions";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { parseDocument } from "htmlparser2";
+import { waitsForRound } from "../game/gameRounds";
 import type { TaskRecord } from "../storage/taskRecords";
 import {
   CAREFUL_TICKS_NAME,
@@ -50,7 +51,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
  * leave out files nothing.
  */
 export function planPartsStrip(
-  { tasks, repos }: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  { tasks, repos, gameNotebook }: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook">,
   planId: string,
   input: { body?: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
   now: ReadonlyMap<string, NowStep> = new Map(),
@@ -273,6 +274,9 @@ export function planPartsStrip(
       );
     }
     tagWait(part, needs, waits);
+    const repoId = repoOf(part);
+    if (waitsForRound(part, parts, !!repoId && !!gameNotebook?.isGame(repoId)))
+      needs.push(saidPart("planNeedYourYes"));
     const starts = list(
       said("planPartStartsAtApproval"),
       (need) => said("planPartStartsAfter", { need }),
@@ -539,7 +543,7 @@ function rowItem(row: ChartRow, track: string): string {
  * written.
  */
 export function planCardBody(
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos">,
+  options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook">,
   planId: string,
   input: {
     body: string;

@@ -66,6 +66,10 @@
   pointer-events: auto;
   animation: fm-tray-dim var(--dur-fade) linear;
 }
+/* The row that goes on with a game stands between the facts and the message box. */
+body:has([data-game-go-on]) .fm-tray-room {
+  padding-bottom: calc(var(--prompt-floor) + 172px);
+}
 .fm-tray {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -94,7 +98,9 @@
 .fm-tray-rows {
   min-height: 0;
   overflow-y: auto;
-  margin: 0 -10px;
+  /* The room a focus ring takes round the first and the last row. */
+  margin: 0 -13px;
+  padding: 3px;
 }
 @keyframes fm-tray-rise {
   from {
@@ -219,6 +225,22 @@
   height: 8px;
   border-radius: 2px;
   background: var(--ok);
+}
+/* Finished work the game does not have yet, and the two ways on (NotJoined.tsx). */
+.fm-not-joined {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--accent-dim);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+}
+.fm-not-joined p {
+  margin: 0;
+  color: var(--fg-1);
+}
+.fm-not-joined p:empty {
+  display: none;
 }
 .fm-work-none {
   display: grid;

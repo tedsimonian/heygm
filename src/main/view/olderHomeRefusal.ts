@@ -129,9 +129,7 @@ export function refusedForOlderHome(
       `Update HeyGM on ${HOME.the} before words go with this button. Send them with Chat first.`,
     );
   if (crewmateFilesUnheard(channel, rawArgs, homeChanges))
-    throw new Error(
-      `Update HeyGM on ${HOME.the} before pictures or files go from the Crewmate tab.`,
-    );
+    throw new Error(`Update HeyGM on ${HOME.the} before pictures or files go from the Helper tab.`);
   if (crewmateLineTooLong(channel, rawArgs, homeChanges))
     throw new Error(
       `This message is too large to send to ${HOME.the}. Send fewer or smaller pictures or files.`,

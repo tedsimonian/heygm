@@ -3284,6 +3284,56 @@
         ]
       }
     },
+    "inf:task:leave-out": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          }
+        ]
+      }
+    },
     "inf:task:pin": {
       "effect": "change",
       "reach": "views",
@@ -105433,6 +105483,13 @@
                             "pr"
                           ]
                         },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
+                          ]
+                        },
                         "reviewVerdict": {
                           "type": "string",
                           "enum": [
@@ -108096,6 +108153,13 @@
                       "pr"
                     ]
                   },
+                  "unjoined": {
+                    "type": "string",
+                    "enum": [
+                      "waiting",
+                      "left"
+                    ]
+                  },
                   "reviewVerdict": {
                     "type": "string",
                     "enum": [
@@ -110663,6 +110727,13 @@
                             "pr"
                           ]
                         },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
+                          ]
+                        },
                         "reviewVerdict": {
                           "type": "string",
                           "enum": [
@@ -113204,6 +113275,13 @@
                             "fast-forward",
                             "merge",
                             "pr"
+                          ]
+                        },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
                           ]
                         },
                         "reviewVerdict": {
@@ -121681,6 +121759,13 @@
                         "pr"
                       ]
                     },
+                    "unjoined": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "left"
+                      ]
+                    },
                     "reviewVerdict": {
                       "type": "string",
                       "enum": [
@@ -124244,6 +124329,13 @@
                         "fast-forward",
                         "merge",
                         "pr"
+                      ]
+                    },
+                    "unjoined": {
+                      "type": "string",
+                      "enum": [
+                        "waiting",
+                        "left"
                       ]
                     },
                     "reviewVerdict": {
@@ -126838,6 +126930,13 @@
                             "fast-forward",
                             "merge",
                             "pr"
+                          ]
+                        },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
                           ]
                         },
                         "reviewVerdict": {
@@ -181710,9 +181809,35 @@
             "maxLength": 64
           },
           {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "data": {
+                    "type": "string",
+                    "maxLength": 69905068,
+                    "format": "base64",
+                    "contentEncoding": "base64",
+                    "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "data"
+                ],
+                "additionalProperties": false
+              }
+            ]
           },
           {
             "type": "boolean"
@@ -211998,6 +212123,13 @@
                             "pr"
                           ]
                         },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
+                          ]
+                        },
                         "reviewVerdict": {
                           "type": "string",
                           "enum": [
@@ -214610,6 +214742,13 @@
                             "fast-forward",
                             "merge",
                             "pr"
+                          ]
+                        },
+                        "unjoined": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "left"
                           ]
                         },
                         "reviewVerdict": {
