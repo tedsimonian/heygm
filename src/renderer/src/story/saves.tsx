@@ -5,8 +5,9 @@ import {
   type StoryPage,
   storyPageState,
 } from "@shared/story/types";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Button } from "../design";
+import { focusWithRing } from "../design/focus";
 import { kindWord } from "./storyWords";
 import { useAutosave } from "./useAutosave";
 
@@ -123,19 +124,48 @@ export function ApprovePage({
   disabled?: boolean;
   size?: "sm";
 }) {
-  const [busy, setBusy] = useState(false);
   if (page.draft.kind === "note" || storyPageState(page) === "approved") return null;
+  return <Approve page={page} flush={flush} disabled={disabled} size={size} />;
+}
+
+/** The button goes once it is pressed, and the keyboard goes on beside it. */
+const besideApprove = (gone: HTMLElement | null) => {
+  const near = gone?.closest("[data-story-box], article, section");
+  return (
+    near?.querySelector<HTMLElement>("[data-story-edit], [data-story-roll]") ??
+    near?.querySelector<HTMLElement>("button")
+  );
+};
+
+function Approve({
+  page,
+  flush,
+  disabled,
+  size,
+}: {
+  page: StoryPage;
+  flush: () => Promise<number | null>;
+  disabled: boolean;
+  size: "sm" | undefined;
+}) {
+  const [busy, setBusy] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const approve = async () => {
+    const next = besideApprove(button.current);
     setBusy(true);
     try {
       const revision = await flush();
-      if (revision !== null) await window.heygm.story.approve({ pageId: page.id, revision });
+      if (revision === null) return;
+      await window.heygm.story.approve({ pageId: page.id, revision });
+      const held = document.activeElement;
+      if (next && (held === document.body || held === button.current)) focusWithRing(next);
     } finally {
       setBusy(false);
     }
   };
   return (
     <Button
+      ref={button}
       variant={size ? "secondary" : "primary"}
       {...(size ? { size, "aria-label": m.storyApproveNamed({ name: page.draft.title }) } : {})}
       data-story-approve=""

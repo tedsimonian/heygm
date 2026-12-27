@@ -2828,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Vòng rà soát %3$@ ở %2$@ tìm thấy %1$ld điểm cần sửa; ứng dụng đã gửi chúng cho thủy thủ.</string>
+      <string>Vòng rà soát %3$@ ở %2$@ tìm thấy %1$ld điểm cần sửa; ứng dụng đã gửi chúng cho trợ thủ.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3010,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>đã xóa tệp còn lại: %1$ld mục mà thủy thủ của nó để lại, %2$@</string>
+      <string>đã xóa tệp còn lại: %1$ld mục mà trợ thủ của nó để lại, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3024,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>đã xóa tệp còn lại: thư mục bằng chứng và %1$ld mục khác mà thủy thủ của nó để lại, %2$@</string>
+      <string>đã xóa tệp còn lại: thư mục bằng chứng và %1$ld mục khác mà trợ thủ của nó để lại, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Máy tính của GM. GM và thủy thủ đoàn trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
+      <string>Máy tính của GM. GM và các trợ thủ trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4382,7 +4382,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@ hiển thị %1$ld con số, và thủy thủ đoàn lúc cao điểm luôn đứng đầu. Nhấn vào một số trên ảnh để thay đổi.</string>
+      <string>%2$@ hiển thị %1$ld con số, và các trợ thủ lúc cao điểm luôn đứng đầu. Nhấn vào một số trên ảnh để thay đổi.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4886,7 +4886,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>thư mục bằng chứng và %1$ld mục khác mà thủy thủ để lại, %2$@</string>
+      <string>thư mục bằng chứng và %1$ld mục khác mà trợ thủ để lại, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4900,7 +4900,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld mục mà thủy thủ để lại, %2$@</string>
+      <string>%1$ld mục mà trợ thủ để lại, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

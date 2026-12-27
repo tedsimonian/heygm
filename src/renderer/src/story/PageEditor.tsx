@@ -178,7 +178,7 @@ export function PageEditor({
               {m.storyMore()}
             </Button>
           </div>
-          <p data-story-state-line="">
+          <p role="status" data-story-state-line="">
             {isNote
               ? m.storyNote()
               : state === "approved"

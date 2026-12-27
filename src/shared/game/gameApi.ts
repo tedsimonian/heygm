@@ -1,7 +1,15 @@
 import type { GameDecision, GameNotebookView } from "./notebook";
 import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
-import type { FoundGame, GameListing, GameStart, GameView, PathChange, PathStepId } from "./path";
+import type {
+  FoundGame,
+  GameListing,
+  GameStart,
+  GameView,
+  PastedFile,
+  PathChange,
+  PathStepId,
+} from "./path";
 
 /** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md). */
 export type GameApi = {
@@ -33,6 +41,6 @@ export type GameApi = {
   look: (path: string) => Promise<FoundGame>;
   /** A picture of the game to show; null for another kind of file. */
   picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
-  /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
-  addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
+  /** Copies a file on this computer, or a pasted one, into the game; `mine` when it is the person's own work. */
+  addPicture: (repoId: string, from: string | PastedFile, mine: boolean) => Promise<GameView>;
 };

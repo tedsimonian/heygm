@@ -48,6 +48,10 @@ export function useAsk(saveFirst: Asking["saveFirst"]) {
   return { busy, failed, run };
 }
 
+/** The button pressed is gone with its answer, so focus goes to what can be done with the page. */
+export const focusPageActs = (): void =>
+  document.querySelector<HTMLElement>("[data-story-edit]")?.focus();
+
 /** What AI wrote for this page, waiting for the person's answer. */
 export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer">) {
   return book.suggestions
@@ -60,6 +64,7 @@ export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer"
         onAnswer={async (use) => {
           if ((await saveFirst()) === null) return;
           await window.heygm.story.answerSuggestion({ suggestionId: suggestion.id, use });
+          focusPageActs();
         }}
       />
     ));
@@ -77,7 +82,12 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
         page.draft.title,
       ),
     );
-    if (written) setAsk("");
+    if (!written) return;
+    setAsk("");
+    // What came back is what the person asked for, so it is where they go on.
+    requestAnimationFrame(() =>
+      [...document.querySelectorAll<HTMLElement>("[data-story-suggestion]")].at(-1)?.focus(),
+    );
   };
   return (
     <section data-story-panel="" aria-label={m.storyWriteHelp()}>

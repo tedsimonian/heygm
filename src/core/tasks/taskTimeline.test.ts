@@ -631,10 +631,10 @@ it("words a record's card, conversation and brief lines in the window's language
   const record = inLanguage("fr", () => servedRecord(world, "lines"));
   expect(drawn(record, CARD_LINES)).toEqual([
     ["The conversation started.", "Recorded by the app", "The conversation started."],
-    ['Card "Which fix should I keep?"', "Recorded by the crewmate", "Which fix should I keep?"],
+    ['Card "Which fix should I keep?"', "Recorded by the helper", "Which fix should I keep?"],
     [
       '"Which fix should I keep?" waiting',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       '"Which fix should I keep?" waiting',
     ],
     [
@@ -642,15 +642,15 @@ it("words a record's card, conversation and brief lines in the window's language
       "Recorded by you",
       '"Which fix should I keep?": Await the queue flush',
     ],
-    ['Card "Run the Linux check next?"', "Recorded by the crewmate", "Run the Linux check next?"],
+    ['Card "Run the Linux check next?"', "Recorded by the helper", "Run the Linux check next?"],
     [
       '"Run the Linux check next?" waiting',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       '"Run the Linux check next?" waiting',
     ],
     [
       '"Run the Linux check next?": Withdrawn by its author',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       "Withdrawn by its author",
     ],
   ]);
@@ -678,12 +678,12 @@ it("words a record's card, conversation and brief lines in the window's language
     ["La conversation a commencé.", "Enregistré par l’app", "La conversation a commencé."],
     [
       `Carte «${NBSP}Which fix should I keep?${NBSP}»`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Which fix should I keep?",
     ],
     [
       `«${NBSP}Which fix should I keep?${NBSP}» en attente`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       `«${NBSP}Which fix should I keep?${NBSP}» en attente`,
     ],
     [
@@ -693,17 +693,17 @@ it("words a record's card, conversation and brief lines in the window's language
     ],
     [
       `Carte «${NBSP}Run the Linux check next?${NBSP}»`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Run the Linux check next?",
     ],
     [
       `«${NBSP}Run the Linux check next?${NBSP}» en attente`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       `«${NBSP}Run the Linux check next?${NBSP}» en attente`,
     ],
     [
       `«${NBSP}Run the Linux check next?${NBSP}»${NBSP}: Retirée par son auteur`,
-      "Enregistré par l’équipier",
+      "Enregistré par l’assistant",
       "Retirée par son auteur",
     ],
   ]);
@@ -759,7 +759,7 @@ it("words an app-written card's title and chosen label on its Activity lines", (
   expect(drawn(record, kinds)).toEqual([
     [
       'Card "Move harbour-charts into a project of its own?"',
-      "Recorded by the crewmate",
+      "Recorded by the helper",
       "Move harbour-charts into a project of its own?",
     ],
     [
@@ -778,7 +778,7 @@ it("words an app-written card's title and chosen label on its Activity lines", (
       kinds,
     ),
   ).toEqual([
-    [`Carte «${NBSP}${frTitle}${NBSP}»`, "Enregistré par l’équipier", frTitle],
+    [`Carte «${NBSP}${frTitle}${NBSP}»`, "Enregistré par l’assistant", frTitle],
     [
       `«${NBSP}${frTitle}${NBSP}»${NBSP}: ${frApply}`,
       "Enregistré par vous",

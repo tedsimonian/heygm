@@ -93,7 +93,7 @@ describe("RepoRegistry.setup initial history", () => {
     const { repo } = await registry.setup({ kind: "init", name: "observatory" });
     const reload = () => new RepoRegistry(db, scratchDir("heygm-reloaded-fleet-")).get(repo.id);
     expect(contributorDisclosureLine(reload())).toBe(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
     registry.configure(repo.id, { contributorDisclosure: "Posted by our club's AI crew." });
     expect(contributorDisclosureLine(reload())).toBe("Posted by our club's AI crew.");
@@ -103,7 +103,7 @@ describe("RepoRegistry.setup initial history", () => {
     expect(contributorDisclosureLine(reload())).toBeUndefined();
     registry.configure(repo.id, { contributorDisclosure: null });
     expect(reload()?.contributorDisclosure).toBeUndefined();
-    expect(contributorDisclosureLine(reload())).toContain("HeyGM crewmate");
+    expect(contributorDisclosureLine(reload())).toContain("HeyGM helper");
   });
 
   it("adopts an unborn repo without committing or changing its staged files", async () => {

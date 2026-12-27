@@ -98,7 +98,7 @@ it("omits a visible card that its author ended", () => {
     ended: {
       by: "crewmate",
       at: 2,
-      line: "Its crewmate ended this card. Nothing on it waits on you.",
+      line: "Its helper ended this card. Nothing on it waits on you.",
     },
   });
   expect(cardSearchRows({ ...shell, cards: [ended] }, "installer", () => ({}))).toEqual([]);

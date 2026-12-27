@@ -197,7 +197,7 @@ describe("the yes at a computer", () => {
     expect(posted.map(({ title, body, actions }) => ({ title, body, actions }))).toEqual([
       {
         title: "Work laptop asks to use this computer",
-        body: "Open crew conversations here and give them words",
+        body: "Open helper conversations here and give them words",
         actions: ["Allow", "Not now"],
       },
       {

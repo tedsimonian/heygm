@@ -87,7 +87,8 @@ jobs:
     name: The change's tests fail without it
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # It runs the changed tests four times, and a change of words touches over a hundred files of them.
+    timeout-minutes: 90
     steps:
       - *checkout
       - *pnpm

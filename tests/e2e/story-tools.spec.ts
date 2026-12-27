@@ -112,6 +112,9 @@ test("writing on one page finds names, what must stay true and what belongs in t
       expect(main()?.facts).toEqual([]);
       await press(`${m.storyKeepIt()}: ${kept}`);
       await expect.poll(() => main()?.facts.map(({ text }) => text)).toEqual([kept]);
+      await expect(
+        screen.getByRole("button", { name: `${m.storyKeepIt()}: ${skipped}` }),
+      ).toBeFocused();
       await press(`${m.storyNotThis()}: ${skipped}`);
       await press(`${m.storyAddIt()}: ${SORTED.find}`);
       await expect(screen.locator("[data-story-small]")).toHaveCount(0);
@@ -132,6 +135,7 @@ test("writing on one page finds names, what must stay true and what belongs in t
     await test.step("the page is approved with what was kept", async () => {
       await press(m.storyApprovePage());
       await expect(screen.locator("[data-story-state-line]")).toHaveText(m.storyApproved());
+      await expect(screen.locator("[data-story-edit]")).toBeFocused();
     });
   } finally {
     await close();
@@ -208,6 +212,7 @@ test("a game shows the story tools it needs, and each does what it says", async 
       await press(m.storyShowAll());
       await expect(screen.locator("[data-story-found-on]")).toHaveCount(2);
       await press(m.storyApproveNamed({ name: "Burned ring" }));
+      await expect(screen.getByRole("button", { name: "Burned ring", exact: true })).toBeFocused();
       await expect(
         screen.locator("[data-story-found-on]", { hasText: "Burned ring" }),
       ).toContainText(m.storyStateApproved());
@@ -305,7 +310,7 @@ test("a game shows the story tools it needs, and each does what it says", async 
     await test.step("a tool put away keeps its words", async () => {
       await press(m.storyChangeTools());
       await pressKey(way("lines"), " ");
-      await press(m.storyDone());
+      await pressKey(screen.locator("[data-story-ways-done]"), "Escape");
       await expect(
         screen.getByRole("radio", { name: m.storyToolLines(), exact: true }),
       ).toHaveCount(0);

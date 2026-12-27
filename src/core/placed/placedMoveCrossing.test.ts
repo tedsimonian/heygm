@@ -86,7 +86,7 @@ it("waits for the crewmate's turn under way before a move starts", async () => {
 
   expect(asked).toMatchObject({ ok: true });
   expect(waitsFor("crewTurn", "computer")).toEqual({ m: "crewmateMoveTurnEnds" });
-  expect(asked.text).toContain("moves once its crewmate's current turn ends");
+  expect(asked.text).toContain("moves once its helper's current turn ends");
   expect(home.tasks.get("t-waits")?.deviceId).toBe(at.deviceId);
   turn.open();
   await moved(home, "t-waits", RUNS_ON_THIS_MAC);

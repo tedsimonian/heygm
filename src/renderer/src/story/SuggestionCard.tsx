@@ -55,7 +55,7 @@ export function SuggestionCard({
     void onAnswer(use).finally(() => setBusy(false));
   };
   return (
-    <section data-story-suggestion={suggestion.id} aria-label={m.storySuggestion()}>
+    <section data-story-suggestion={suggestion.id} aria-label={m.storySuggestion()} tabIndex={-1}>
       <div data-story-hint="">
         {suggestion.by === "writer"
           ? m.storyFromWriter({ model: modelWord(suggestion.model ?? "") })

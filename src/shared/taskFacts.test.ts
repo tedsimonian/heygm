@@ -682,7 +682,7 @@ describe("the shared task facts", () => {
         }),
         names,
       ).browser,
-    ).toEqual({ site: "localhost:5173", words: "the crewmate is driving", driver: "crewmate" });
+    ).toEqual({ site: "localhost:5173", words: "the helper is driving", driver: "crewmate" });
     // Background work or a wait on the checks is not a turn: nobody uses the page.
     for (const workPosture of [
       { state: "active", reason: "job" },

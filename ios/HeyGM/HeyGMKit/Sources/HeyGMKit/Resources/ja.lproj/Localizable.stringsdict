@@ -2828,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>レビューの第%3$@ラウンド（%2$@）で直す点が%1$ld件見つかり、アプリが乗組員に送りました。</string>
+      <string>レビューの第%3$@ラウンド（%2$@）で直す点が%1$ld件見つかり、アプリがヘルパーに送りました。</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3010,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>残りのファイルを削除しました：乗組員が残した%1$ld件、%2$@</string>
+      <string>残りのファイルを削除しました：ヘルパーが残した%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3024,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>残りのファイルを削除しました：証拠フォルダと、乗組員が残したほかの%1$ld件、%2$@</string>
+      <string>残りのファイルを削除しました：証拠フォルダと、ヘルパーが残したほかの%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>GMのコンピュータです。どのコンピュータのGMと乗組員も、このサインインで %2$@ に届きます。</string>
+      <string>GMのコンピュータです。どのコンピュータのGMとヘルパーも、このサインインで %2$@ に届きます。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4886,7 +4886,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>証拠フォルダと、乗組員が残したほかの%1$ld件、%2$@</string>
+      <string>証拠フォルダと、ヘルパーが残したほかの%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4900,7 +4900,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>乗組員が残した%1$ld件、%2$@</string>
+      <string>ヘルパーが残した%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

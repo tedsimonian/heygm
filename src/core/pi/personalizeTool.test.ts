@@ -521,9 +521,7 @@ describe("the your-surfaces section", () => {
     expect(off).toContain("the app closed twice just after starting");
     expect(off).toContain("Only the switch in Settings turns them on");
     expect(off).toContain("you have no tool for it");
-    expect(lines).toContain(
-      '- activity "Activity": left rail, bottom, 1 of 1; no word from the window',
-    );
+    expect(lines).toContain('- activity "Activity": left rail, bottom, 1 of 1; hidden');
 
     const byHand = renderSurfacesSection(
       {

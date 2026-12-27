@@ -9,7 +9,7 @@
   },
   "nowPanelBoardAskQueue": "要自动开始吗？{key} 可能会立即开始，并消耗你的套餐额度。",
   "nowPanelBoardAskStart": "现在开始 {key} 吗？这会消耗你的套餐额度；它所等待的内容会先重新确认。",
-  "nowPanelBoardAskStartAgain": "再次开始 {key} 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。",
+  "nowPanelBoardAskStartAgain": "再次开始 {key} 吗？它的助手会在同一段对话中继续，并消耗你的套餐额度。",
   "nowPanelBoardAskedAt": "你的请求 · {when}",
   "nowPanelBoardAsksHint": "方向键移动 · {enter} 打开",
   "nowPanelBoardAsksLabel": {
@@ -22,7 +22,7 @@
   "nowPanelBoardCannotPin": "这个看板不能在这里固定任务。",
   "nowPanelBoardCardGone": "它的合并卡片已不再显示。",
   "nowPanelBoardDoneCardShown": "已显示 {key} 的卡片。",
-  "nowPanelBoardDoneContinued": "已告诉 {key} 的船员继续。",
+  "nowPanelBoardDoneContinued": "已告诉 {key} 的助手继续。",
   "nowPanelBoardDoneDropped": "{key} 已放弃。它的记录会保留。",
   "nowPanelBoardDonePinned": "{key} 已固定在任务顶部。",
   "nowPanelBoardDoneQueued": "{key} 已排队。它可能会立即开始。",

@@ -90,7 +90,7 @@ test("Close as done on a started task's record asks once, closes it on the capta
 
     await runFromSearch(app, page, "task.close-done");
     const confirm = recordBar(page).locator('[data-record-confirm="close-done"]');
-    await expect(confirm).toHaveText(closeDoneConfirm(key));
+    await expect(confirm).toHaveText(closeDoneConfirm());
     const cancel = recordBar(page).getByRole("button", { name: DROP_CANCEL_LABEL });
     await expect(cancel).toBeFocused();
     await pressKey(cancel, "Enter");

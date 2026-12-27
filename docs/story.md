@@ -38,7 +38,11 @@ A page with no words yet opens ready to be written.
 Change order puts Earlier and Later on each scene, and at a chapter's edge a scene crosses into the chapter beside it (`movedScene`, `src/renderer/src/story/sceneMoves.ts`).
 Edit chapters opens the outline: chapter names, their scenes, and what the game remembers.
 A new scene goes last in the last chapter.
+World lists each kind from A to Z, the first six and a button for the rest, and each page names the scenes it appears in as buttons.
 Find, in the top bar, opens any page by its name.
+
+Escape goes back one place: from a page to the storyboard or World it was opened from, then to Home.
+What was just added, approved, taken out or put back takes the keyboard's place.
 
 ## Tools
 

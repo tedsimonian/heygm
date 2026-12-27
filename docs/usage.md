@@ -360,7 +360,13 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
-The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
+The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`),
+the same pixels it shows,
+copies and saves,
+in the studio's own look:
+the title font,
+square tiles and heygm.dev at the foot;
+nothing is uploaded or posted for the person.
 Its options are Look (Tiles,
 Year ring,
 Crew table),

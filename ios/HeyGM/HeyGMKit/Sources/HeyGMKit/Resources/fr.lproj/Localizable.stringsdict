@@ -3632,11 +3632,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld point à corriger ; l’app l’a envoyé à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld point à corriger ; l’app l’a envoyé à l’assistant.</string>
       <key>many</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’assistant.</string>
       <key>other</key>
-      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’équipier.</string>
+      <string>Le tour de revue %3$@ sur %2$@ a trouvé %1$ld points à corriger ; l’app les a envoyés à l’assistant.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3866,11 +3866,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>fichiers restants supprimés : %1$ld chose laissée par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld chose laissée par son assistant, %2$@</string>
       <key>many</key>
-      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son assistant, %2$@</string>
       <key>other</key>
-      <string>fichiers restants supprimés : %1$ld choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : %1$ld choses laissées par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3884,11 +3884,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autre chose laissée par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autre chose laissée par son assistant, %2$@</string>
       <key>many</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son assistant, %2$@</string>
       <key>other</key>
-      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son équipier, %2$@</string>
+      <string>fichiers restants supprimés : le dossier des éléments et %1$ld autres choses laissées par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
       <key>many</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
       <key>other</key>
-      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et vos assistants, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5630,11 +5630,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ montre %1$ld chiffre, et le pic d’équipage vient toujours en tête. Appuyez dessus sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffre, et le pic d’assistants vient toujours en tête. Appuyez dessus sur l’image pour le changer.</string>
       <key>many</key>
-      <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffres, et le pic d’assistants vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
       <key>other</key>
-      <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+      <string>%2$@ montre %1$ld chiffres, et le pic d’assistants vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6278,11 +6278,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>le dossier des preuves et %1$ld autre élément laissé par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autre élément laissé par son assistant, %2$@</string>
       <key>many</key>
-      <string>le dossier des preuves et %1$ld autres éléments laissés par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autres éléments laissés par son assistant, %2$@</string>
       <key>other</key>
-      <string>le dossier des preuves et %1$ld autres éléments laissés par son équipier, %2$@</string>
+      <string>le dossier des preuves et %1$ld autres éléments laissés par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6296,11 +6296,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld élément laissé par son équipier, %2$@</string>
+      <string>%1$ld élément laissé par son assistant, %2$@</string>
       <key>many</key>
-      <string>%1$ld éléments laissés par son équipier, %2$@</string>
+      <string>%1$ld éléments laissés par son assistant, %2$@</string>
       <key>other</key>
-      <string>%1$ld éléments laissés par son équipier, %2$@</string>
+      <string>%1$ld éléments laissés par son assistant, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

@@ -77,7 +77,10 @@ export const ACTIONS = [
 export const shown = (selector: string) =>
   document.querySelector<HTMLElement>(`${SHOWN_ENTRY} ${selector}`);
 export const card = () => shown("[data-response-card]") as HTMLElement;
-export const part = (selector: string) => card().querySelector<HTMLElement>(`:scope > ${selector}`);
+export const part = (selector: string) =>
+  card().querySelector<HTMLElement>(
+    `:scope > ${selector}, :scope > [data-card-foot] > ${selector}`,
+  );
 export const box = (element: Element) => element.getBoundingClientRect();
 export const frames = async (count: number) => {
   for (let i = 0; i < count; i++) await new Promise((done) => requestAnimationFrame(done));

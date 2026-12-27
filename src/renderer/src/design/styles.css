@@ -53,6 +53,8 @@
    with their pages running. HomePrompt marks when the foot would stand on
    them (`data-prompt-on-panels`). */
 html[data-card-stack-open] {
+  /* All the air the stage can spare goes to the card, in a window of any height. */
+  --stage-squeeze: 144px;
   --prompt-floor: var(--prompt-floor-base);
 }
 html[data-card-stack-open][data-prompt-on-panels]

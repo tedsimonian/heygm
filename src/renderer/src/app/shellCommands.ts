@@ -197,8 +197,13 @@ const browserControlButton = (entryId: string) =>
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
 
+/** The shown record's Details, which hold its Model value and may be closed. */
+const recordDetails = (entryId: string) =>
+  shownPart(entryId, "[data-record-strip]") as HTMLDetailsElement | null;
+
 /** The shown record's Model value, a button where its model menu may switch the task. */
-const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
+const modelMenuButton = (entryId: string) =>
+  recordDetails(entryId)?.querySelector<HTMLElement>("[data-record-model-menu]:enabled") ?? null;
 
 /** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
 const reviewModelChevron = (entryId: string) =>
@@ -579,7 +584,12 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The click itself: the picker opens with focus on its first computer.
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
-  "task.switch-model": () => toShownPart(modelMenuButton, (button) => button.click()),
+  "task.switch-model": () =>
+    toShownPart(modelMenuButton, (button) => {
+      const details = button.closest("details");
+      if (details) details.open = true;
+      button.click();
+    }),
   // Opens the menu, never closes it: a second press leaves it open.
   "cards.review-model": () =>
     toShownPart(reviewModelChevron, (button) => {

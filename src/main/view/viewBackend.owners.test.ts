@@ -294,12 +294,12 @@ it.each<{
     says: "Update HeyGM on MacBook Pro before checking for new models here.",
   },
   {
-    what: "a file from the Crewmate tab",
+    what: "a file from the Helper tab",
     channel: "inf:task:steer",
     change: "crewmate-tab-files",
     args: ["t1", "", { files: [{ name: "notes.md", text: "# Notes" }] }],
     plain: ["t1", "Carry on", {}],
-    says: "before pictures or files go from the Crewmate tab.",
+    says: "before pictures or files go from the Helper tab.",
   },
   {
     // docs/composer.md, "Files": only a home that takes a whole set reads a line longer than one frame.

@@ -8,8 +8,9 @@ import {
   type StoryWriterView,
   smallSuggestion,
 } from "@shared/story/types";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { Button, Input } from "../design";
+import { type LeavesFocusTo, useLeavesFocusTo } from "../design/focus";
 import { GlyphButton } from "./fields";
 import { Failed, useAsk } from "./PageHelp";
 import { NamedText, NamedTextArea } from "./StoryNames";
@@ -31,6 +32,18 @@ function useAnswer() {
   return { busy, answer };
 }
 
+/** An answered one goes, and the keyboard goes on to the next, or to what is left beside it. */
+const besideFound: LeavesFocusTo = (gone) => {
+  const left = [...(gone.closest("section")?.querySelectorAll<HTMLElement>("button") ?? [])].filter(
+    (button) => !gone.contains(button),
+  );
+  return (
+    left.find((button) => button.closest("[data-story-small]")) ??
+    left[0] ??
+    document.querySelector<HTMLElement>("[data-story-edit], [data-story-add-piece]")
+  );
+};
+
 function Found({
   suggestion: { id },
   text,
@@ -47,8 +60,10 @@ function Found({
   busy: boolean;
   onAnswer: (use: boolean) => void;
 }) {
+  const box = useRef<HTMLElement>(null);
+  useLeavesFocusTo(box, besideFound);
   return (
-    <article data-story-box="" data-story-small={id}>
+    <article ref={box} data-story-box="" data-story-small={id}>
       {on ? <span data-story-hint="">{m.storyFindOn({ page: on })}</span> : null}
       <p>
         <NamedText text={text} />
@@ -58,8 +73,8 @@ function Found({
           size="sm"
           variant="secondary"
           aria-label={`${yes}: ${text}`}
-          disabled={busy}
-          onClick={() => onAnswer(true)}
+          aria-disabled={busy}
+          onClick={() => !busy && onAnswer(true)}
         >
           {yes}
         </Button>
@@ -67,8 +82,8 @@ function Found({
           size="sm"
           variant="ghost"
           aria-label={`${m.storyNotThis()}: ${text}`}
-          disabled={busy}
-          onClick={() => onAnswer(false)}
+          aria-disabled={busy}
+          onClick={() => !busy && onAnswer(false)}
         >
           {m.storyNotThis()}
         </Button>

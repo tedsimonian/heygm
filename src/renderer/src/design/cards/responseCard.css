@@ -1,3 +1,13 @@
+/* The air around a card's lower rows. A low window gives it to the words. */
+[data-response-card] {
+  --card-foot-air: var(--space-3);
+}
+@media (max-height: 700px) {
+  [data-response-card] {
+    --card-foot-air: var(--space-2);
+  }
+}
+
 /* A card at rest shows its question and one way out. Pointing at it, finding
    in it and its size come forward with the pointer or the keyboard; a touch
    screen, which has neither, always shows them. */
@@ -25,4 +35,35 @@
   flex-shrink: 0;
   color: var(--fg-3);
   font-size: var(--text-sm);
+}
+
+/* The work a card is about, by its name (cards/TaskKey.tsx, `CardTaskKey`). */
+.fm-card-task {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+.fm-card-task:is(:hover, :focus-visible, [data-lit]) {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The work's name asks for a few words' room and takes what the line has left,
+   so a long one ends in an ellipsis before it sends the line to a second row. */
+[data-card-key]:has([data-card-task-key]) {
+  width: 14ch;
+  flex-grow: 1;
+  max-width: max-content;
 }

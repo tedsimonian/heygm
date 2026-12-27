@@ -970,6 +970,8 @@ cardFileRevealed	name
 cardFileSave		
 cardFileSaved	savedAs	
 cardFileSaving		
+cardFileSizeB	size	
+cardFileSizeKb	size	
 cardFileView		
 cardFilesAll	count	count
 cardFilesMore	count	count
@@ -1050,6 +1052,7 @@ cardMoveBackReady	account
 cardMoveBackStay	provider	
 cardMoveBackStayHere		
 cardMoveBackTitle	provider	
+cardNewChoices		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -1085,6 +1088,21 @@ cardOverlayCallNoModel
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardOwnAnswer		
+cardPagesAbout	question	
+cardPagesAdd		
+cardPagesAll		
+cardPagesAllWhy		
+cardPagesHelpAsk	question	
+cardPagesHelpSent		
+cardPagesHideHelp		
+cardPagesNewAsk	question	
+cardPagesNewSent		
+cardPagesRest		
+cardPagesUse	choice	
+cardPagesUseBoth		
+cardPagesUseMine		
+cardPagesUseThis		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1110,6 +1128,7 @@ cardPlanCritiqueStartedWords	words
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadMore		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -2685,7 +2704,6 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
-gameChangeAnswers		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2713,7 +2731,6 @@ gameComfortTitle
 gameComfortWhy		
 gameConsoleNote		
 gameContinue		
-gameCreate		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -2728,7 +2745,6 @@ gameDecisionSave
 gameDecisionSays		
 gameDecisionYours		
 gameDecisionsEmpty		
-gameDecisionsHide		
 gameDecisionsShow		
 gameDecisionsTitle		
 gameDecisionsUnreadable		
@@ -2743,9 +2759,6 @@ gameDemoSaved
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
-gameDoneOk		
-gameDoneTitle		
-gameDoneUntested		
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -2846,7 +2859,6 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
-gameGoOnAnyway	step	
 gameGoOnWith	name,step	
 gameHoursFew		
 gameHoursMany		
@@ -2897,27 +2909,17 @@ gameLookFailed
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
-gameLoopWhy		
-gameMapAgain		
-gameMapHere		
-gameMapHide		
-gameMapLater		
-gameMapShow		
-gameMapTitle		
 gameMemoryEmpty		
 gameMemoryForgetLabel	question	
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
-gameMissingNote		
 gameMultiplayerNote		
 gameMyPick		
 gameNameDefault		
-gameNameHint		
 gameNameLabel		
 gameNameSave		
 gameNewTitle		
-gameNewWhy		
 gameNextPart		
 gameNotFunAsk		
 gameNotFunHint		
@@ -3059,6 +3061,7 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundGo		
 gameRoundStart	number	
 gameRounds		
 gameSafeAsk		
@@ -3108,7 +3111,6 @@ gameStateSkipped
 gameStepBuild		
 gameStepDemo		
 gameStepIdea		
-gameStepOf	step,total	
 gameStepPlan		
 gameStepPolish		
 gameStepPrototype		
@@ -3143,10 +3145,10 @@ gameWherePick
 gameWhereTitle		
 gameWhereWeb		
 gameWhereWhy		
-gameWhole	step	
 gameWorkAgent		
 gameWorkAnswer		
 gameWorkCode		
+gameWorkNext		
 gameWorkNow		
 gameWorkOpen		
 gameWorkOpenLabel	title	
@@ -3179,6 +3181,16 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+helperNameAnimation		
+helperNameArt		
+helperNameCode		
+helperNameDesign		
+helperNameLevels		
+helperNameRelease		
+helperNameSound		
+helperNameStory		
+helperNameTests		
+helperNameUi		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -5235,6 +5247,7 @@ planNeedTaskApproved	key,title
 planNeedTaskDone	key,title	
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
+planNeedYourYes		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	
@@ -5553,6 +5566,7 @@ recordChecksReadOnPullRequest	change,tally
 recordChecksRunning		
 recordChecksRunningOnBranch	change	
 recordChecksRunningOnPullRequest	change	
+recordCloseDoneConfirm		
 recordClosedAllFinished		
 recordClosedAnswered		
 recordClosedBeforeStart		
@@ -5654,6 +5668,7 @@ recordDeliveredResult	evidence
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
+recordDetails		
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
@@ -5715,6 +5730,7 @@ recordLabelLiveValidation
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLeftOut		
 recordLinkedFollowUp	key,title	
 recordLinkedRelated	key,title	
 recordLinkedReplaces	key,title	
@@ -6116,6 +6132,7 @@ recordNoteTaskValidationRun
 recordNoteTaskWorkingCopyRemoved		
 recordNoteTaskYesGiven	covers,words	
 recordNoteTaskYesTakenBack	words	
+recordNumber		
 recordOpenKeptEvidence		
 recordOpenedPullRequest	change	
 recordPartsClosedFold	count	count
@@ -9919,6 +9936,7 @@ settleMergingChangeAfterTurn	change
 settleOverrideLabel		
 settleProblemConflict		
 settleProblemDetachedHead		
+settleProblemGitRefused		
 settleProblemHostRefused		
 settleProblemHostUnreached		
 settleProblemLocalConflict		
@@ -10124,6 +10142,7 @@ shellDiagnosticsTurnOff
 shellFactFinished	count	
 shellFactNeedsYou	count	count
 shellFactProblem	count	count
+shellFactResting	count	
 shellFactWorking	count	
 shellFacts		
 shellFindDo		
@@ -10271,13 +10290,21 @@ shellWorkEmpty
 shellWorkEmptyArea	area	
 shellWorkEmptyHow		
 shellWorkHere		
+shellWorkJoin		
+shellWorkJoinAsk	title	
+shellWorkJoinAsked		
+shellWorkJoinFailed		
 shellWorkLater		
+shellWorkLeaveOut		
 shellWorkLog		
 shellWorkMore	count	
 shellWorkNeedsYou		
+shellWorkNotJoined		
+shellWorkNotJoinedWhy		
 shellWorkOpen		
 shellWorkOpenAll		
 shellWorkProblems		
+shellWorkResting		
 shellWorkShowAllAreas		
 shellWorkStepJoined		
 shellWorkStepReviewed		
@@ -10301,6 +10328,7 @@ storyAddVariable
 storyAliases		
 storyAliasesHint		
 storyAllApproved		
+storyAppearsIn		
 storyApprove		
 storyApproveNamed	name	
 storyApprovePage		
@@ -10350,6 +10378,7 @@ storyCastUntitled
 storyChangeTools		
 storyChanged		
 storyChapterEmpty		
+storyChapterNumber	number	
 storyChapterTitle		
 storyChapters		
 storyChaptersHint		
@@ -10725,6 +10754,7 @@ taskKeptLeftoversForever	what
 taskKeptRemoved	size	
 taskKeptTemp	size,until	
 taskKeptTempForever	size	
+taskLeaveOutNothing		
 taskLeftoversEvidence	size	
 taskLeftoversEvidenceAnd	count,size	count
 taskLeftoversOthers	count,size	count

@@ -950,6 +950,7 @@ describe("ipc contract", () => {
       "inf:task:close-done",
       "inf:task:delete",
       "inf:task:interrupt",
+      "inf:task:leave-out",
       "inf:task:move",
       "inf:task:move-options",
       // INF-3127: a paired phone pins a task to the top of Tasks as the Mac does.

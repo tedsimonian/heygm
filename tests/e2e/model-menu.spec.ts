@@ -31,7 +31,15 @@ import { windowShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { atRest, expandDock, nowRow, recordCard, recordFrame, recordTab } from "./rails";
+import {
+  atRest,
+  expandDock,
+  nowRow,
+  openRecordDetails,
+  recordCard,
+  recordFrame,
+  recordTab,
+} from "./rails";
 import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
 import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
@@ -188,6 +196,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
   await expandDock(page, "now");
   await pressKey(nowRow(page, task.key), "Enter");
   await expect(recordCard(page)).toBeVisible();
+  await openRecordDetails(page);
   const trigger = recordCard(page).locator("[data-record-model-menu]");
   await expect(trigger).toHaveAccessibleName(m.recordModelMenuTrigger({ model: RUNNING }));
 

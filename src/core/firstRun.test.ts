@@ -715,7 +715,7 @@ describe("the first crewmate's note", () => {
                     kind: "text",
                     key: "p0",
                     start: 0,
-                    excerpt: "A crewmate works",
+                    excerpt: "A helper works",
                     comment: "Question about this",
                     line: 1,
                   },

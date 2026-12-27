@@ -325,8 +325,11 @@ export function condenseActivity(
         break;
       }
       case "dispatched": {
-        // The assignee is the name the app gave the crewmate, shown as given.
-        const who = typeof data.assignee === "string" ? data.assignee : undefined;
+        // A name the person gave is shown as given; the app's own numbered one is just a helper.
+        const who =
+          typeof data.assignee === "string" && !/^crewmate( \d+)?$/.test(data.assignee)
+            ? data.assignee
+            : undefined;
         const model =
           typeof data.model === "string" && data.model ? modelLabel(data.model) : undefined;
         showSaid(

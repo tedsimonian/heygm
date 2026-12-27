@@ -171,6 +171,9 @@ export function wordedNoteDone(done: NoteDone): Pick<NoteDone, "label" | "restWo
  */
 export const DECLINE_ACTION_ID = "app-decline";
 export const DECLINE = saidPart("cardDecline");
+/** The same way out where the card offers several choices: the person wants others. */
+export const NEW_CHOICES = saidPart("cardNewChoices");
+export const NEW_CHOICES_LABEL = englishOf(NEW_CHOICES);
 export const DECLINE_LABEL = englishOf(DECLINE);
 
 /**
