@@ -2975,6 +2975,13 @@ gamePicturesWhy
 gamePitchHint		
 gamePitchTitle		
 gamePitchWhy		
+gamePlainAfter		
+gamePlainBefore		
+gamePlainNoPicture		
+gamePlainRisk		
+gamePlainSafe		
+gamePlainSafeWhy		
+gamePlainUnchecked		
 gamePlanDemo		
 gamePlanTitle		
 gamePlanWhole		
@@ -3048,6 +3055,10 @@ gameSkillCode
 gameSkillDesign		
 gameSkillRelease		
 gameSkip		
+gameSmallExample		
+gameSmallHint		
+gameSmallLabel		
+gameSmallMake		
 gameSpeaksFirst	language	
 gameSpeaksMore		
 gameSpeaksPick		
@@ -5199,6 +5210,9 @@ planStepClosed
 planStepCommand		
 planStepYou		
 playtestAllowed		
+playtestAndroid		
+playtestAndroidNoPhone		
+playtestAndroidNote		
 playtestAskAct		
 playtestAskAgain		
 playtestAskAgainLabel	game	

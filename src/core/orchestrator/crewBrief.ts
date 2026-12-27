@@ -21,17 +21,18 @@ import {
   withAppToolWords,
 } from "../axi/appToolWords";
 import { CONTRIBUTION_DELIVERY_WORDS } from "../forge";
-import { renderBriefGameNotebook } from "../game/gameNotebookTool";
+import { GAME_NOTEBOOK_TOOL_NAME, renderBriefGameNotebook } from "../game/gameNotebookTool";
 import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../knowledge/context";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
 import { crewmateSourceCardsDir } from "../paths";
+import { plainJobBrief } from "../pi/smallJobPrompt";
 import { startDirectionCrewWords } from "../prompts/startDirection";
 import { type CrewServing, crewServing } from "../runbooks/runbooks";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
-import { renderBriefStory } from "../story/storyTool";
+import { renderBriefStory, STORY_TOOL_NAME } from "../story/storyTool";
 import { alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";
 import { sha256OfFile } from "../tasks/handoverFiles";
 import { TaskGraph } from "../tasks/taskGraph";
@@ -181,6 +182,8 @@ export type CrewBriefHost = {
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
   /** How the task's conversation names the app's tools, which its brief names them in. */
   wordsOf?(taskId: string): AppToolWordsMode;
+  /** The app's tools a plain job's conversation holds, whose brief says no more than the person did; undefined for other work. */
+  plainJobTools?(taskId: string): readonly string[] | undefined;
 };
 
 /**
@@ -461,13 +464,17 @@ export class CrewBrief {
     // The captain's pictures sit right under the captain's words.
     if (pictures) sections.push([pictures]);
     const rigor = this.deriveRigor(taskId);
-    if (rigor) sections.push([renderRigorSection(rigor)]);
+    // The app does the finishing itself, so a plain job is told none of its rules.
+    const plainTools = this.host.plainJobTools?.(taskId);
+    const plain = plainTools !== undefined;
+    const holds = (tool: string) => !plainTools || plainTools.includes(tool);
+    if (rigor && !plain) sections.push([renderRigorSection(rigor)]);
     this.stampAutonomy(taskId, repoId);
     const record = this.options.tasks.get(taskId);
-    if (record?.intent?.userWords && record.shape?.kind !== "review")
+    if (record?.intent?.userWords && record.shape?.kind !== "review" && !plain)
       sections.push([renderFiledAtLine(record.createdAt)]);
     const policies = this.options.tasks.policiesOf(record);
-    if (policies)
+    if (policies && !plain)
       sections.push([
         `Current task policies: ${JSON.stringify(policies)}. Read current policies before pushing or merging; later policy notices supersede this brief, not the scope.`,
         ...(policies.autonomy.value && policies.autonomy.direction
@@ -500,7 +507,10 @@ export class CrewBrief {
     if (inherited) sections.push([inheritedOverrideWords(inherited.override, inherited.from)]);
     const deliverable = deliverableOf(record);
     // A brief another task's turn filed for this one is read in this one's words.
-    let base = await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
+    let base =
+      plain && record?.intent
+        ? plainJobBrief(record.intent, this.projectFiles.get(record.repoId ?? "") ?? [])
+        : await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
     // Whatever the brief was rendered from: a crewmate's follow-up has no
     // intent, and its tools follow the deliverable all the same (FI3-598).
     if (deliverable === "answer") {
@@ -705,7 +715,7 @@ export class CrewBrief {
     const notes = await this.host.ruleNotesSection?.(taskId);
     if (notes) sections.push([notes]);
     const knowledge = this.host.knowledgeFor(taskId);
-    if (knowledge) {
+    if (knowledge && !plain) {
       // Only how much is saved, never a saved word (docs/knowledge.md,
       // "Knowledge as needed"): the crewmate searches when its work needs it.
       const line = renderBriefKnowledge(savedKnowledge(knowledge));
@@ -714,9 +724,9 @@ export class CrewBrief {
     }
     const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
     // Only that there is a story, never its words: the crewmate reads the pages its work touches.
-    if (storyPages > 0) sections.push([renderBriefStory(storyPages)]);
+    if (storyPages > 0 && holds(STORY_TOOL_NAME)) sections.push([renderBriefStory(storyPages)]);
     const areas = await this.host.gameNotebookAreas?.(taskId);
-    if (areas) sections.push([renderBriefGameNotebook(areas)]);
+    if (areas && holds(GAME_NOTEBOOK_TOOL_NAME)) sections.push([renderBriefGameNotebook(areas)]);
     return joinParts([[base], ...sections], "\n\n");
   }
 

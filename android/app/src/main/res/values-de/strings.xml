@@ -3291,6 +3291,13 @@
     <string name="gamePitchHint">Eine Motte trägt Briefe durch einen dunklen Garten, aber jedes Licht zieht sie vom Weg ab.</string>
     <string name="gamePitchTitle">Was ist deine Idee?</string>
     <string name="gamePitchWhy">Ein Satz reicht: Was tut man im Spiel, und was macht es schwer?</string>
+    <string name="gamePlainAfter">Dein Spiel mit dieser Änderung.</string>
+    <string name="gamePlainBefore">Dein Spiel, wie es war.</string>
+    <string name="gamePlainNoPicture">Eine kleine Änderung kommt ohne Bild.</string>
+    <string name="gamePlainRisk">Nicht bewertet. Kleine Änderungen macht eine einfache KI ohne Zusätze.</string>
+    <string name="gamePlainSafe">Dein Spiel ist unberührt</string>
+    <string name="gamePlainSafeWhy">Diese Änderung wartet in einer eigenen Kopie, bis du Ja sagst.</string>
+    <string name="gamePlainUnchecked">Nur die eigenen Prüfungen deines Spiels liefen, falls es welche hat. Was sich geändert hat, steht in den Worten des Helfers.</string>
     <string name="gamePlanDemo">Die Demo mit dem GM vorbereiten</string>
     <string name="gamePlanTitle">Ist der Plan für dein Spiel fertig?</string>
     <string name="gamePlanWhole">Das ganze Spiel mit dem GM planen</string>
@@ -3364,6 +3371,10 @@
     <string name="gameSkillDesign">Spieldesign</string>
     <string name="gameSkillRelease">Ein Spiel veröffentlichen</string>
     <string name="gameSkip">Vorerst überspringen</string>
+    <string name="gameSmallExample">Der Sprung ist zu niedrig</string>
+    <string name="gameSmallHint">Eine einfache KI macht das sofort. Über Großes sprich mit dem GM.</string>
+    <string name="gameSmallLabel">Welche Kleinigkeit soll sich ändern?</string>
+    <string name="gameSmallMake">Diese Änderung machen</string>
     <string name="gameSpeaksFirst">Du schreibst das Spiel zuerst in dieser Sprache: %1$s</string>
     <string name="gameSpeaksMore">Weitere Sprache</string>
     <string name="gameSpeaksPick">Auswählen</string>
@@ -5719,6 +5730,9 @@
     <string name="planStepCommand">Der Befehl, den er ausführt</string>
     <string name="planStepYou">Du</string>
     <string name="playtestAllowed">Ohne Nachfrage getestet</string>
+    <string name="playtestAndroid">Android-Emulator</string>
+    <string name="playtestAndroidNoPhone">Noch kein virtuelles Handy</string>
+    <string name="playtestAndroidNote">Android-Spiele werden unsichtbar auf einer Kopie eines virtuellen Handys getestet, das Sie angelegt haben. Sie brauchen das nur für Android-Spiele.</string>
     <string name="playtestAskAct">Testen</string>
     <string name="playtestAskAgain">Wieder fragen</string>
     <string name="playtestAskAgainLabel">%1$s: vor dem Testen wieder fragen</string>

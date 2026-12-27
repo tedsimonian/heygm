@@ -3187,6 +3187,13 @@
     <string name="gamePitchHint">一隻飛蛾在黑暗的花園裡送信，但每盞燈都會把牠引偏。</string>
     <string name="gamePitchTitle">你的點子是什麼？</string>
     <string name="gamePitchWhy">一句話就夠：玩家做什麼，難在哪裡？</string>
+    <string name="gamePlainAfter">包含這個改動的遊戲。</string>
+    <string name="gamePlainBefore">你的遊戲原來的樣子。</string>
+    <string name="gamePlainNoPicture">小改動不附圖片。</string>
+    <string name="gamePlainRisk">未評級。小改動由不加任何內容的普通 AI 完成。</string>
+    <string name="gamePlainSafe">你的遊戲沒有動過</string>
+    <string name="gamePlainSafeWhy">在你同意之前，這個改動只在單獨的副本裡。</string>
+    <string name="gamePlainUnchecked">只執行了你的遊戲自帶的檢查（如果有）。改動內容是助手自己的說明。</string>
     <string name="gamePlanDemo">和 GM 一起準備試玩版</string>
     <string name="gamePlanTitle">遊戲的計畫準備好了嗎？</string>
     <string name="gamePlanWhole">和 GM 一起計畫整個遊戲</string>
@@ -3260,6 +3267,10 @@
     <string name="gameSkillDesign">遊戲設計</string>
     <string name="gameSkillRelease">發行遊戲</string>
     <string name="gameSkip">暫時略過</string>
+    <string name="gameSmallExample">跳得太低了</string>
+    <string name="gameSmallHint">普通 AI 會馬上完成。大的改動請和 GM 談。</string>
+    <string name="gameSmallLabel">要改哪個小地方？</string>
+    <string name="gameSmallMake">做這個改動</string>
     <string name="gameSpeaksFirst">你先用這種語言寫遊戲：%1$s</string>
     <string name="gameSpeaksMore">其他語言</string>
     <string name="gameSpeaksPick">選擇一種</string>
@@ -5547,6 +5558,9 @@
     <string name="planStepCommand">它執行的指令</string>
     <string name="planStepYou">你</string>
     <string name="playtestAllowed">不需詢問即可測試</string>
+    <string name="playtestAndroid">Android 模擬器</string>
+    <string name="playtestAndroidNoPhone">還沒有虛擬手機</string>
+    <string name="playtestAndroidNote">Android 遊戲會在背景測試，使用你建立的虛擬手機的副本。只有 Android 遊戲才需要它。</string>
     <string name="playtestAskAct">測試</string>
     <string name="playtestAskAgain">恢復詢問</string>
     <string name="playtestAskAgainLabel">%1$s：測試前恢復詢問</string>

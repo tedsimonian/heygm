@@ -1,5 +1,8 @@
 {
   "playtestAllowed": "묻지 않고 테스트",
+  "playtestAndroid": "Android 에뮬레이터",
+  "playtestAndroidNoPhone": "아직 가상 휴대폰이 없음",
+  "playtestAndroidNote": "Android 게임은 직접 만든 가상 휴대폰의 복사본에서 보이지 않게 테스트합니다. Android 게임에만 필요합니다.",
   "playtestAskAct": "테스트",
   "playtestAskAgain": "다시 묻기",
   "playtestAskAgainLabel": "{game}: 테스트 전에 다시 묻기",

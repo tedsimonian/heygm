@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "plain-small-changes",
+      "kind": "improvement",
+      "title": "Small changes to your game cost much less",
+      "body": "Played your game and want one small thing different? Say so on your game's page and press Make this change. A plain AI does it at once, with nothing extra for it to read, and you say yes on its card before your game changes. In our tests this took about a quarter of the tokens of before, with equal results.",
+      "area": "crewmates",
+      "noPicture": "It is one text box and a button on the game's page.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

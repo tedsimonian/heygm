@@ -3395,6 +3395,13 @@
     <string name="gamePitchHint">Una polilla lleva cartas por un jardín oscuro, pero cada luz la desvía del camino.</string>
     <string name="gamePitchTitle">¿Cuál es tu idea?</string>
     <string name="gamePitchWhy">Basta una frase: ¿qué se hace en el juego y qué lo hace difícil?</string>
+    <string name="gamePlainAfter">Tu juego con este cambio.</string>
+    <string name="gamePlainBefore">Tu juego como estaba.</string>
+    <string name="gamePlainNoPicture">Un cambio pequeño viene sin imagen.</string>
+    <string name="gamePlainRisk">Sin valorar. Los cambios pequeños los hace una IA sin nada añadido.</string>
+    <string name="gamePlainSafe">Tu juego sigue intacto</string>
+    <string name="gamePlainSafeWhy">Este cambio espera en su propia copia hasta que digas que sí.</string>
+    <string name="gamePlainUnchecked">Solo se hicieron las comprobaciones propias de tu juego, si las tiene. Lo que cambió está contado con las palabras del ayudante.</string>
     <string name="gamePlanDemo">Preparar la demo con el GM</string>
     <string name="gamePlanTitle">¿Está listo el plan de tu juego?</string>
     <string name="gamePlanWhole">Planificar el juego completo con el GM</string>
@@ -3468,6 +3475,10 @@
     <string name="gameSkillDesign">Diseño de juegos</string>
     <string name="gameSkillRelease">Publicar un juego</string>
     <string name="gameSkip">Saltar por ahora</string>
+    <string name="gameSmallExample">El salto es muy bajo</string>
+    <string name="gameSmallHint">Una IA sencilla lo hace enseguida. Para algo grande, habla con el GM.</string>
+    <string name="gameSmallLabel">¿Qué cosa pequeña debe cambiar?</string>
+    <string name="gameSmallMake">Hacer este cambio</string>
     <string name="gameSpeaksFirst">Escribes el juego primero en este idioma: %1$s</string>
     <string name="gameSpeaksMore">Otro idioma</string>
     <string name="gameSpeaksPick">Elige uno</string>
@@ -5891,6 +5902,9 @@
     <string name="planStepCommand">El comando que ejecuta</string>
     <string name="planStepYou">Tú</string>
     <string name="playtestAllowed">Se prueban sin preguntar</string>
+    <string name="playtestAndroid">Emulador de Android</string>
+    <string name="playtestAndroidNoPhone">Aún no hay teléfono virtual</string>
+    <string name="playtestAndroidNote">Los juegos de Android se prueban sin que los veas, en una copia de un teléfono virtual que creaste. Solo lo necesitas para juegos de Android.</string>
     <string name="playtestAskAct">Probar</string>
     <string name="playtestAskAgain">Volver a preguntar</string>
     <string name="playtestAskAgainLabel">%1$s: volver a preguntar antes de probar</string>

@@ -95,6 +95,7 @@ export async function play(
   // i18n-exempt: the report, served to the crew (docs/playtest.md)
   if (signal.aborted && game.ended() === null) doubt = "The test was stopped before its end.";
   const endedAt = now();
+  await game.settle?.().catch(() => {});
   const end = game.ended();
   const frames = game.frames();
   const looksPerSecond = game.looksPerSecond?.() ?? null;

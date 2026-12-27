@@ -14,6 +14,8 @@ export type GameApi = {
   remember: (change: GameMemoryChange) => Promise<GameMemory>;
   /** Starts the crewmate that asks its questions and builds the first version. */
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
+  /** Hands a small change to a plain model, in the person's own words. */
+  smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
   /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
   addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
   /** The editors of every game's own systems (docs/game-editors.md). */

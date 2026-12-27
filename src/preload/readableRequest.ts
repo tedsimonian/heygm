@@ -64,6 +64,7 @@ export const REQUEST_COPY = {
   "inf:game:memory": { fallback: m.gameMemoryUnreadable(), prefix: "" },
   "inf:game:remember": { fallback: m.gameSaveFailed(), prefix: "" },
   "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
+  "inf:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },
   "inf:game:editors": { fallback: m.editorLoadFailed(), prefix: "" },
   "inf:game:editor": { fallback: m.editorLoadFailed(), prefix: "" },

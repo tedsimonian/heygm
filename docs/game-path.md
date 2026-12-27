@@ -130,10 +130,22 @@ Every later crewmate reads it first (`crew.md` in the Game craft runbook): what 
 The app does not write or check this page.
 Change the page it is given only with a new race.
 A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
-Once the person has played it, the button goes, and a change goes to the GM in the person's own words.
+Once the person has played it, the button goes.
 
 A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.
 It comes before the work because helpers follow only approved story pages (`docs/story.md`).
+
+## A small change
+
+A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).
+It starts a plain model at once with those words,
+and the name of the game's `vision.md` when it has one (`inf:game:small-change`,
+`src/core/game/smallChange.ts`),
+with no GM turn,
+and opens its task (`docs/orchestrator-contract.md`,
+"A small job goes to a plain model").
+Anything bigger goes to the GM, as the line under the box says.
+A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 
 ## Is the engine here?
 

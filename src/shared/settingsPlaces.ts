@@ -67,6 +67,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "delete-outside-data",
   "device-address",
   "home-update",
+  "playtest-android",
   "playtest-engine",
   "playtest-game",
   "playtest-latest",

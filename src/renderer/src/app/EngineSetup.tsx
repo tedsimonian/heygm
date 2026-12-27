@@ -43,37 +43,38 @@ function words(step: SetupStep, engine: string, buttons: Buttons): string {
 }
 
 /**
- * How to install a missing engine, step by step (docs/playtest.md,
- * "Installing an engine"). A folder on another computer cannot be picked from
- * this one, so there the last step says to do it at that computer.
+ * Steps to install one thing, in order (docs/playtest.md, "Installing an
+ * engine"). A folder on another computer cannot be picked from this one, so
+ * there the last step says to do it at that computer.
  */
-export function EngineSetup({
-  engine,
-  system,
+export function SetupSteps({
+  id,
+  name,
+  steps,
   remote,
   buttons,
 }: {
-  engine: EngineHere;
-  system: SetupSystem | null;
+  id: string;
+  name: string;
+  steps: readonly SetupStep[];
   remote: boolean;
   buttons: Buttons;
 }) {
-  const steps = setupSteps(engine.id, system);
   if (steps.length === 0) return null;
   const said = steps.map((step) =>
     step.kind === "choose" && remote
       ? m.playtestStepChooseThere({ button: m.playtestChooseFolder() })
-      : words(step, engine.name, buttons),
+      : words(step, name, buttons),
   );
   if (steps[0]?.kind === "absent")
     return (
-      <p data-engine-setup={engine.id} style={{ margin: 0 }}>
+      <p data-engine-setup={id} style={{ margin: 0 }}>
         {said[0]}
       </p>
     );
   return (
     <ol
-      data-engine-setup={engine.id}
+      data-engine-setup={id}
       style={{
         margin: 0,
         listStyle: "decimal",
@@ -89,5 +90,23 @@ export function EngineSetup({
         <li key={text}>{text}</li>
       ))}
     </ol>
+  );
+}
+
+/** How to install a missing engine, step by step. */
+export function EngineSetup({
+  engine,
+  system,
+  remote,
+  buttons,
+}: {
+  engine: EngineHere;
+  system: SetupSystem | null;
+  remote: boolean;
+  buttons: Buttons;
+}) {
+  const steps = setupSteps(engine.id, system);
+  return (
+    <SetupSteps id={engine.id} name={engine.name} steps={steps} remote={remote} buttons={buttons} />
   );
 }

@@ -2872,6 +2872,13 @@
 "gamePitchHint" = "A moth carries letters through a dark garden, but every light pulls it off course.";
 "gamePitchTitle" = "What is your idea?";
 "gamePitchWhy" = "One sentence is enough: what does the player do, and what makes it hard?";
+"gamePlainAfter" = "Your game with this change.";
+"gamePlainBefore" = "Your game as it was.";
+"gamePlainNoPicture" = "A small change comes without a picture.";
+"gamePlainRisk" = "Not rated. Small changes go to a plain AI with nothing added.";
+"gamePlainSafe" = "Your game is untouched";
+"gamePlainSafeWhy" = "This change waits in its own copy until you say yes.";
+"gamePlainUnchecked" = "Only your game's own checks were run, if it has any. What changed is told in the helper's own words.";
 "gamePlanDemo" = "Prepare the demo with the GM";
 "gamePlanTitle" = "Is the plan for your game ready?";
 "gamePlanWhole" = "Plan the whole game with the GM";
@@ -2945,6 +2952,10 @@
 "gameSkillDesign" = "Game design";
 "gameSkillRelease" = "Releasing a game";
 "gameSkip" = "Skip for now";
+"gameSmallExample" = "The jump is too low";
+"gameSmallHint" = "A plain AI does this at once. For something big, talk to the GM.";
+"gameSmallLabel" = "What small thing should change?";
+"gameSmallMake" = "Make this change";
 "gameSpeaksFirst" = "You write the game in this language first: %1$@";
 "gameSpeaksMore" = "Another language";
 "gameSpeaksPick" = "Pick one";
@@ -5028,6 +5039,9 @@
 "planStepCommand" = "The command it runs";
 "planStepYou" = "You";
 "playtestAllowed" = "Tested without asking";
+"playtestAndroid" = "Android emulator";
+"playtestAndroidNoPhone" = "No virtual phone yet";
+"playtestAndroidNote" = "Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.";
 "playtestAskAct" = "Test";
 "playtestAskAgain" = "Ask again";
 "playtestAskAgainLabel" = "%1$@: ask again before testing";

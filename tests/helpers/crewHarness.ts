@@ -272,6 +272,10 @@ type RecordUsageInput = {
 };
 
 export type SetupExtras = {
+  /** The projects' stories (docs/story.md); absent, no crewmate holds the story tool. */
+  story?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["story"];
+  /** The games' notebooks (docs/game-notebook.md); absent, no crewmate holds its tool. */
+  gameNotebook?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["gameNotebook"];
   /** The integrations a task reaches (docs/integrations.md); absent, none. */
   integrations?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["integrations"];
   realRouter?: (
@@ -729,6 +733,8 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     jobEnds: crewJobEnds(db, extras.now, () => supervisor),
     ...crewSessions(paths, open, specs, extras.alsoServes),
     ...(extras.bind ? { bind: extras.bind } : {}),
+    ...(extras.story ? { story: extras.story } : {}),
+    ...(extras.gameNotebook ? { gameNotebook: extras.gameNotebook } : {}),
     ...(extras.appToolCommands ? { appToolCommands: extras.appToolCommands } : {}),
     workspace: realWorkspace ?? workspace,
     repos,
