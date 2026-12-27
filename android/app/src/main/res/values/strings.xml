@@ -3013,7 +3013,6 @@
     <string name="gameDraftPlan">Plan the whole of my game %2$s: a short list of levels, characters and features, and what to cut first. Read the pages in %1$s first, then show me the plan before you build.</string>
     <string name="gameDraftPolish">Help me polish my game %2$s: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in %1$s first, then show me the list before you change anything.</string>
     <string name="gameDraftRelease">Take me through releasing my game %2$s, one store at a time: what to prepare, which buttons I press, and how to check that it worked. I publish it myself. Read the pages in %1$s first.</string>
-    <string name="gameDraftRough">Build only the core game loop of my game %2$s: what the player does again and again, and what makes it special. Keep the art simple, so we can find out if it is fun. Read the pages in %1$s first, then show me the plan before you build.</string>
     <string name="gameDraftSafe">Get my game %2$s ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in %1$s first, then show me the plan before you build.</string>
     <string name="gameDraftUpdate">Help me make an update of my game %2$s: check that old saves still open, keep the old version to go back to, and write the patch notes. Read the pages in %1$s first, then show me the plan. I publish it myself.</string>
     <string name="gameEngineAlso">Also a strong match:</string>
@@ -3050,6 +3049,7 @@
     <string name="gameFeelingsTitle">How should the player feel?</string>
     <string name="gameFeelingsWhy">When two choices look equal, this feeling decides.</string>
     <string name="gameFilesAt">Your answers are saved in %1$s</string>
+    <string name="gameFirstVersionTask">First version of %1$s</string>
     <string name="gameFolderRefused">I cannot write to %1$s, because it is a link or a file. Rename it, then try again.</string>
     <string name="gameGenreAction2d">2D action or jumping</string>
     <string name="gameGenreAction3d">Big 3D action or adventure</string>

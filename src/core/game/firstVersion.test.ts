@@ -1,0 +1,28 @@
+import { TASK_TITLE_MAX } from "@shared/taskTitle";
+import { describe, expect, it } from "vitest";
+import { FIRST_VERSION_PAGE, firstVersionTask } from "./firstVersion";
+
+const game = { name: "Signal Box", folder: "/games/signal-box/game" };
+
+describe("firstVersionTask", () => {
+  it("gives the crewmate the answers' folder and the raced page", () => {
+    const { title, intent, shape } = firstVersionTask(game);
+    expect(title).toBe("First version of Signal Box");
+    const [page] = intent.constraints ?? [];
+    expect(page?.text).toContain(FIRST_VERSION_PAGE);
+    expect(page?.text).toContain(game.folder);
+    expect(shape.skipped_plan_because).toBeTruthy();
+  });
+
+  it("asks before it builds", () => {
+    expect(FIRST_VERSION_PAGE.indexOf("8 short questions")).toBeLessThan(
+      FIRST_VERSION_PAGE.indexOf("Build what they say"),
+    );
+  });
+
+  it("shortens a long name so the title fits", () => {
+    const { title } = firstVersionTask({ ...game, name: "x".repeat(80) });
+    expect(title.length).toBeLessThanOrEqual(TASK_TITLE_MAX);
+    expect(title.endsWith("…")).toBe(true);
+  });
+});

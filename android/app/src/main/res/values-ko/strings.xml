@@ -2909,7 +2909,6 @@
     <string name="gameDraftPlan">제 게임 %2$s 전체를 계획해 주세요. 레벨, 캐릭터, 기능의 짧은 목록과 먼저 뺄 것을 정리해 주세요. 먼저 %1$s의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.</string>
     <string name="gameDraftPolish">제 게임 %2$s을 다듬는 걸 도와주세요. 전체를 해 보고, 잘못된 것을 목록으로 만들고, 가장 나쁜 문제부터 고쳐 주세요. 먼저 %1$s의 페이지를 읽고, 바꾸기 전에 목록을 보여 주세요.</string>
     <string name="gameDraftRelease">제 게임 %2$s의 출시를 스토어 하나씩 안내해 주세요. 무엇을 준비하고, 어떤 버튼을 누르고, 잘됐는지 어떻게 확인하는지 알려 주세요. 출시는 제가 직접 해요. 먼저 %1$s의 페이지를 읽어 주세요.</string>
-    <string name="gameDraftRough">제 게임 %2$s의 핵심만 만들어 주세요. 플레이어가 계속 되풀이하는 일과 이 게임을 특별하게 만드는 부분이에요. 재미있는지 알 수 있게 그림은 단순하게 해 주세요. 먼저 %1$s의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.</string>
     <string name="gameDraftSafe">제 게임 %2$s을 플레이어를 맞을 수 있게 준비해 주세요. 무엇이든 보내기 전에 플레이어에게 묻는 오류 보고서, 의견을 남길 분명한 곳 하나, 플레이어가 볼 수 있는 버전 번호를 만들고 버전마다 파일을 보관해 주세요. 먼저 %1$s의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.</string>
     <string name="gameDraftUpdate">제 게임 %2$s의 업데이트를 만드는 걸 도와주세요. 예전 저장 파일이 열리는지 확인하고, 되돌아갈 수 있게 이전 버전을 보관하고, 패치 노트를 써 주세요. 먼저 %1$s의 페이지를 읽고 계획을 보여 주세요. 출시는 제가 직접 해요.</string>
     <string name="gameEngineAlso">이것도 잘 맞아요:</string>
@@ -2946,6 +2945,7 @@
     <string name="gameFeelingsTitle">플레이어가 어떤 기분을 느끼면 좋을까요?</string>
     <string name="gameFeelingsWhy">두 가지가 비슷해 보일 때 이 기분으로 정해요.</string>
     <string name="gameFilesAt">답은 %1$s에 저장돼 있어요</string>
+    <string name="gameFirstVersionTask">%1$s의 첫 버전</string>
     <string name="gameFolderRefused">%1$s은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.</string>
     <string name="gameGenreAction2d">2D 액션 또는 점프</string>
     <string name="gameGenreAction3d">큰 3D 액션 또는 모험</string>

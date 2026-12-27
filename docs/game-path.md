@@ -95,6 +95,14 @@ The engines' names are in the app's one list, `src/shared/engines.ts`, and the f
 An id there is the engine's skill folder in the Game craft runbook without `engine-`.
 The scores are judgments, not measurements.
 
+## The first version
+
+The button on the core game's question starts one crewmate at once (`inf:game:first-version`, `src/core/game/firstVersion.ts`) and opens its task: no draft to send and no GM turn.
+The crewmate first shows one card with eight short questions about this very game, each with a suggestion, and builds only when the person answers.
+It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
+Change the page it is given only with a new race.
+Once the person has played it, the button goes, and a change goes to the GM in the person's own words.
+
 ## Is the engine here?
 
 People bring their own engine, and HeyGM never installs one.

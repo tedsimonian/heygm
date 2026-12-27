@@ -2594,7 +2594,6 @@
 "gameDraftPlan" = "Planifie tout mon jeu %2$@ : une courte liste des niveaux, des personnages et des fonctions, et ce qu’il faut enlever en premier. Lis d’abord les pages dans %1$@, puis montre-moi le plan avant de construire.";
 "gameDraftPolish" = "Aide-moi à peaufiner mon jeu %2$@ : joue au jeu entier, liste ce qui ne va pas et corrige d’abord le pire. Lis d’abord les pages dans %1$@, puis montre-moi la liste avant de changer quoi que ce soit.";
 "gameDraftRelease" = "Guide-moi pour sortir mon jeu %2$@, une boutique à la fois : quoi préparer, sur quels boutons j’appuie et comment vérifier que ça a marché. Je le publie moi-même. Lis d’abord les pages dans %1$@.";
-"gameDraftRough" = "Construis seulement le cœur de mon jeu %2$@ : ce que le joueur fait encore et encore, et ce qui le rend unique. Garde des images simples, pour savoir s’il est amusant. Lis d’abord les pages dans %1$@, puis montre-moi le plan avant de construire.";
 "gameDraftSafe" = "Prépare mon jeu %2$@ pour les joueurs : un rapport de plantage qui demande au joueur avant d’envoyer quoi que ce soit, un endroit clair pour les avis et un numéro de version visible, en gardant les fichiers de chaque version. Lis d’abord les pages dans %1$@, puis montre-moi le plan avant de construire.";
 "gameDraftUpdate" = "Aide-moi à faire une mise à jour de mon jeu %2$@ : vérifie que les anciennes sauvegardes s’ouvrent, garde l’ancienne version pour pouvoir revenir en arrière et écris les notes de mise à jour. Lis d’abord les pages dans %1$@, puis montre-moi le plan. Je la publie moi-même.";
 "gameEngineAlso" = "Convient aussi très bien :";
@@ -2631,6 +2630,7 @@
 "gameFeelingsTitle" = "Que doit ressentir la personne qui joue ?";
 "gameFeelingsWhy" = "Quand deux choix se valent, c’est ce ressenti qui décide.";
 "gameFilesAt" = "Vos réponses sont enregistrées dans %1$@";
+"gameFirstVersionTask" = "Première version de %1$@";
 "gameFolderRefused" = "Je ne peux pas écrire dans %1$@, car c’est un lien ou un fichier. Renommez-le, puis réessayez.";
 "gameGenreAction2d" = "Action ou plateforme 2D";
 "gameGenreAction3d" = "Grande action ou aventure 3D";

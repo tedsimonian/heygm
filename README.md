@@ -11,6 +11,7 @@
   <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/package-json/v/tedsimonian/heygm?style=flat-square&label=version"></a>
   <img alt="Status: in development" src="https://img.shields.io/badge/status-in%20development-f2b134?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="https://buymeacoffee.com/tedsimonian"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=white"></a>
 </p>
 
 <p align="center">

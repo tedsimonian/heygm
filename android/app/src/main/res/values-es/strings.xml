@@ -3117,7 +3117,6 @@
     <string name="gameDraftPlan">Planifica todo mi juego %2$s: una lista corta de niveles, personajes y funciones, y qué quitar primero. Lee primero las páginas de %1$s y enséñame el plan antes de construir.</string>
     <string name="gameDraftPolish">Ayúdame a pulir mi juego %2$s: juega el juego entero, haz una lista de lo que falla y arregla primero lo peor. Lee primero las páginas de %1$s y enséñame la lista antes de cambiar nada.</string>
     <string name="gameDraftRelease">Guíame para lanzar mi juego %2$s, una tienda cada vez: qué preparar, qué botones pulso y cómo comprobar que ha funcionado. Lo publico yo. Lee primero las páginas de %1$s.</string>
-    <string name="gameDraftRough">Construye solo el núcleo de mi juego %2$s: lo que el jugador hace una y otra vez y lo que lo hace especial. Usa un arte sencillo, para saber si es divertido. Lee primero las páginas de %1$s y enséñame el plan antes de construir.</string>
     <string name="gameDraftSafe">Prepara mi juego %2$s para los jugadores: un informe de fallos que pregunte al jugador antes de enviar nada, un sitio claro para opinar y un número de versión visible, guardando los archivos de cada versión. Lee primero las páginas de %1$s y enséñame el plan antes de construir.</string>
     <string name="gameDraftUpdate">Ayúdame a hacer una actualización de mi juego %2$s: comprueba que las partidas antiguas se abren, guarda la versión anterior para poder volver y escribe las notas del parche. Lee primero las páginas de %1$s y enséñame el plan. Lo publico yo.</string>
     <string name="gameEngineAlso">También encaja muy bien:</string>
@@ -3154,6 +3153,7 @@
     <string name="gameFeelingsTitle">¿Qué debe sentir quien juega?</string>
     <string name="gameFeelingsWhy">Cuando dos opciones parecen iguales, decide esta sensación.</string>
     <string name="gameFilesAt">Tus respuestas están guardadas en %1$s</string>
+    <string name="gameFirstVersionTask">Primera versión de %1$s</string>
     <string name="gameFolderRefused">No puedo escribir en %1$s porque es un enlace o un archivo. Cámbiale el nombre e inténtalo de nuevo.</string>
     <string name="gameGenreAction2d">Acción o saltos en 2D</string>
     <string name="gameGenreAction3d">Gran acción o aventura en 3D</string>

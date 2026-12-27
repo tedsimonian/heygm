@@ -721,6 +721,7 @@ describe("ipc contract", () => {
       "inf:forges:sign-in-key",
       "inf:forges:sign-out",
       "inf:game:change",
+      "inf:game:first-version",
       "inf:game:list",
       "inf:game:open",
       "inf:game:start",

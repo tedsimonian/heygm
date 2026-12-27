@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "small-game-jobs",
+      "kind": "improvement",
+      "title": "Small game jobs start right away",
+      "body": "Ask for one fix or one feature in a small game, and one helper does it from start to finish instead of planning first. It uses fewer tokens and tells you what it chose.",
+      "area": "crewmates",
+      "noPicture": "The change is in how the work is handed out, so no screen of the app changes.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "first-version-asks",
+      "kind": "improvement",
+      "title": "Your first version starts with eight questions",
+      "body": "Press the build button under Prototype in Make a game, and one helper asks you eight short questions about your game before it builds. Every question comes with a suggestion, so you can also say yes to all of them.",
+      "area": "crewmates",
+      "noPicture": "The button looks the same as before; only what it starts is new.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
