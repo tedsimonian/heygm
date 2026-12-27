@@ -55,7 +55,7 @@ describe("one newest version", () => {
     expect(page.facts[0]).toMatchObject({ says: "10.", from: "helper", task: "MOTH-writer" });
     expect(readFileSync(join(game, ".heygm/memory/README.md"), "utf8")).toContain("HeyGM");
     expect(git(game, "status", "--porcelain")).toBe("");
-    expect(memory.areas(GAME)).toEqual(["combat"]);
+    expect(await memory.areas(GAME)).toEqual(["combat"]);
   });
 
   it("refuses a change made from an older page and shows the newest", async () => {
@@ -106,6 +106,17 @@ describe("one newest version", () => {
     });
     expect(answer).toContain("cannot be read");
     expect(readFileSync(join(game, ".heygm/memory/combat.json"), "utf8")).toBe("{ half");
+  });
+});
+
+describe("which projects have one", () => {
+  it("is held only where the project is a game", async () => {
+    await memory.look([GAME]);
+    expect(memory.isGame(GAME)).toBe(false);
+    mkdirSync(join(game, "game"));
+    writeFileSync(join(game, "game/vision.md"), "Calm.\n");
+    await memory.look([GAME]);
+    expect(memory.isGame(GAME)).toBe(true);
   });
 });
 

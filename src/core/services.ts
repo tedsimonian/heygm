@@ -791,6 +791,7 @@ async function buildServices(
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     now: ticker.now,
   });
+  void gameMemory.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -1670,7 +1671,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
-    gamePaths: new GamePaths({ repos }),
+    gamePaths: new GamePaths({ repos, written: (id) => gameMemory.look([id]) }),
     gameMemories: new GameMemories(paths.gameMemoryFile),
     projectSetups,
     projectContributions,

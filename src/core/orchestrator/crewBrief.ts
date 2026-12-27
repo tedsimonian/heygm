@@ -175,7 +175,7 @@ export type CrewBriefHost = {
   /** How many approved story pages its crewmate can read (docs/story.md). */
   approvedStoryPages?(taskId: string): number;
   /** The areas its game's memory has pages on; undefined outside a game (docs/game-memory.md). */
-  gameMemoryAreas?(taskId: string): string[] | undefined;
+  gameMemoryAreas?(taskId: string): Promise<string[] | undefined>;
   backendOf(taskId: string): string | undefined;
   /** The notes section of a crewmate an automation's run started (docs/automation.md, "A rule's notes"). */
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
@@ -715,7 +715,7 @@ export class CrewBrief {
     const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
     // Only that there is a story, never its words: the crewmate reads the pages its work touches.
     if (storyPages > 0) sections.push([renderBriefStory(storyPages)]);
-    const areas = this.host.gameMemoryAreas?.(taskId);
+    const areas = await this.host.gameMemoryAreas?.(taskId);
     if (areas) sections.push([renderBriefGameMemory(areas)]);
     return joinParts([[base], ...sections], "\n\n");
   }

@@ -1,4 +1,4 @@
-import { existsSync, promises as fs, readdirSync } from "node:fs";
+import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import {
   coversFile,
@@ -19,6 +19,7 @@ import type { GameMemoryChangedFacts } from "./gameMemoryWakes";
 
 const PAGE_MAX_BYTES = 256 * 1024;
 
+// i18n-exempt: a file in the project, in English like its commits; helpers read it too
 const README = `# This folder belongs to HeyGM
 
 HeyGM keeps what was decided about this game here, one file for each part of the game.
@@ -38,6 +39,7 @@ type LiveTask = { id: string; key: string; worktreeDir?: string | null };
  * was made from, and those at work on that area hear of it.
  */
 export class GameMemory {
+  private readonly games = new Set<string>();
   private readonly tails = new Map<string, Promise<unknown>>();
 
   constructor(
@@ -51,30 +53,35 @@ export class GameMemory {
     },
   ) {}
 
-  /** Whether a project is a game: it has a path, a first version or a memory. */
+  /** Whether a project was a game when it was last looked at (`look`). */
   isGame(repoId: string): boolean {
-    const repo = this.deps.repos.get(repoId);
-    return (
-      repo?.kind === "project" &&
-      ["game/journey.json", "game/vision.md", GAME_MEMORY_FOLDER].some((path) =>
-        existsSync(join(repo.path, path)),
-      )
+    return this.games.has(repoId);
+  }
+
+  /** Looks whether each project is a game: it has a path, a first version or a memory. */
+  async look(repoIds: readonly string[]): Promise<void> {
+    await Promise.all(
+      repoIds.map(async (id) => {
+        const repo = this.deps.repos.get(id);
+        if (repo?.kind !== "project") return;
+        const marks = ["game/journey.json", "game/vision.md", GAME_MEMORY_FOLDER];
+        const there = await Promise.all(marks.map((mark) => isThere(join(repo.path, mark))));
+        if (there.some(Boolean)) this.games.add(id);
+        else this.games.delete(id);
+      }),
     );
   }
 
   /** The areas a game's memory has pages on. */
-  areas(repoId: string): string[] {
+  async areas(repoId: string): Promise<string[]> {
     const repo = this.deps.repos.get(repoId);
     if (!repo) return [];
-    try {
-      return readdirSync(join(repo.path, GAME_MEMORY_FOLDER))
-        .filter((name) => name.endsWith(".json"))
-        .map((name) => name.slice(0, -".json".length))
-        .filter((area) => gameAreaSchema.safeParse(area).success)
-        .sort();
-    } catch {
-      return [];
-    }
+    const names = await fs.readdir(join(repo.path, GAME_MEMORY_FOLDER)).catch(() => []);
+    return names
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => name.slice(0, -".json".length))
+      .filter((area) => gameAreaSchema.safeParse(area).success)
+      .sort();
   }
 
   /** One `game_memory` call, answered in the words the model reads. */
@@ -98,7 +105,7 @@ export class GameMemory {
     const repo = this.project(change.repoId);
     const areas = new Set(change.area ? [change.area] : []);
     if (!change.area)
-      for (const { area, page } of await this.pages(repo, this.areas(repo.id)))
+      for (const { area, page } of await this.pages(repo, await this.areas(repo.id)))
         if (page && change.files.some((file) => coversFile(page.files, file))) areas.add(area);
     const readers = new Set([...areas].flatMap((area) => this.deps.reads.readers(repo.id, area)));
     const told: string[] = [];
@@ -122,7 +129,7 @@ export class GameMemory {
     input: GameMemoryInput,
   ): Promise<string> {
     const repo = this.project(reader.repoId);
-    const there = this.areas(repo.id);
+    const there = await this.areas(repo.id);
     if (!input.areas?.length) {
       const pages = await this.pages(repo, there);
       // i18n-exempt: a tool answer served to a model
@@ -160,9 +167,8 @@ export class GameMemory {
       if (!area.success)
         // i18n-exempt: a tool answer served to a model
         return "Nothing written. Name area in lowercase words joined by hyphens, such as boss-fights.";
-      const [found] = this.areas(repo.id).includes(area.data)
-        ? await this.pages(repo, [area.data])
-        : [];
+      const there = await this.areas(repo.id);
+      const [found] = there.includes(area.data) ? await this.pages(repo, [area.data]) : [];
       if (found && !found.page) return unreadable(area.data);
       const was = found?.page ?? null;
       if ((input.revision ?? -1) !== (was?.revision ?? 0)) {
@@ -171,7 +177,7 @@ export class GameMemory {
         // i18n-exempt: a tool answer served to a model
         return `Nothing written: you did not work from the newest page. ${was ? `Here it is; write again from it.\n\n${pageWords(area.data, was)}` : "There is no page yet; write it with revision 0."}`;
       }
-      if (!was && this.areas(repo.id).length >= GAME_MEMORY_LIMITS.areas)
+      if (!was && there.length >= GAME_MEMORY_LIMITS.areas)
         // i18n-exempt: a tool answer served to a model
         return `Nothing written: a game keeps at most ${GAME_MEMORY_LIMITS.areas} pages. Put it on one that is there.`;
 
@@ -280,7 +286,7 @@ export class GameMemory {
       if (!(await fs.lstat(path)).isDirectory()) throw new Error(`${path} is not a folder`);
     }
     const readme = join(path, "README.md");
-    if (!existsSync(readme)) await replaceFile(readme, README);
+    if (!(await isThere(readme))) await replaceFile(readme, README);
     return path;
   }
 
@@ -318,6 +324,12 @@ export class GameMemory {
   }
 }
 
+const isThere = (path: string) =>
+  fs.lstat(path).then(
+    () => true,
+    () => false,
+  );
+
 function pageWords(area: string, page: GameMemoryPage): string {
   // i18n-exempt: a tool answer served to a model
   const files = page.files.length ? `\nFiles: ${page.files.join(", ")}` : "";
@@ -343,7 +355,7 @@ function personsOwn(fact: GameFact): string {
 
 /** Every file a task's working copy changed since it left the project's own branch, committed or not. */
 async function changedFiles(repoDir: string, copy: string | null | undefined): Promise<string[]> {
-  if (!copy || copy === repoDir || !existsSync(copy)) return [];
+  if (!copy || copy === repoDir || !(await isThere(copy))) return [];
   try {
     const main = await git(repoDir, ["rev-parse", "HEAD"]);
     const base = await git(copy, ["merge-base", "HEAD", main]);

@@ -649,10 +649,14 @@ export class CrewToolHooks {
   }
 
   /** The areas a task's game remembers; undefined where its crewmate holds no such tool. */
-  gameMemoryAreas(taskId: string): string[] | undefined {
+  async gameMemoryAreas(taskId: string): Promise<string[] | undefined> {
     const { gameMemory } = this.core.options;
     const repoId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
-    return repoId && gameMemory?.isGame(repoId) ? gameMemory.areas(repoId) : undefined;
+    if (!repoId || !gameMemory) return undefined;
+    const held = gameMemory.isGame(repoId);
+    // A project that became a game outside the app gives its next crewmate the tool.
+    await gameMemory.look([repoId]);
+    return held ? gameMemory.areas(repoId) : undefined;
   }
 
   /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */

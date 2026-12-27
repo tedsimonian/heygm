@@ -43,6 +43,8 @@ export class GamePaths {
     private readonly deps: {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
       now?: () => Date;
+      /** Told after a game's folder is written, so its memory knows the project is a game. */
+      written?: (repoId: string) => Promise<void>;
     },
   ) {}
 
@@ -198,6 +200,7 @@ export class GamePaths {
     const next = { ...journey, pages };
     await replaceFile(join(folder, JOURNEY), `${JSON.stringify(next, null, 2)}\n`);
     if (keep) await this.keep(repo);
+    await this.deps.written?.(repo.id);
     return this.view(repo, next);
   }
 

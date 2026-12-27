@@ -533,6 +533,9 @@ export const LEDGER: Ledger = {
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/game/gameMemory.ts": [
+          stands("one record", "a crewmate on another computer holds no game memory tool yet, so only a copy on this computer is asked which files it changed", 2),
+        ],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/observe/transcriptSource.ts": [stands("one record", FOLDER_RECORD, 1)],
