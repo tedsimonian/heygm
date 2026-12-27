@@ -1434,8 +1434,8 @@ var PhoneSettingsWords = (function(exports) {
       const lines = content.split("\n").filter((x) => x);
       const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
       const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
-      for (const line of dedented) {
-        this.content.push(line);
+      for (const line2 of dedented) {
+        this.content.push(line2);
       }
     }
     compile() {
@@ -2279,15 +2279,15 @@ ${content.join("\n")}
       const syms = normalized.symbolKeys;
       const doc = new Doc(["payload", "ctx"], { shape, inst, memo: memo2, syms });
       const parseStr = (k) => `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
-      const prefixStr = (id, k) => `
-          let ${id}_ab = false;
-          for (let i = 0; i < ${id}.issues.length; i++) {
-            const iss = ${id}.issues[i];
+      const prefixStr = (id2, k) => `
+          let ${id2}_ab = false;
+          for (let i = 0; i < ${id2}.issues.length; i++) {
+            const iss = ${id2}.issues[i];
             iss.path = iss.path ? [${k}, ...iss.path] : [${k}];
             payload.issues.push(iss);
-            if (iss.continue !== true) ${id}_ab = true;
+            if (iss.continue !== true) ${id2}_ab = true;
           }
-          if (${id}_ab && ctx && ctx.abortEarly) {
+          if (${id2}_ab && ctx && ctx.abortEarly) {
             payload.value = newResult;
             return payload;
           }`;
@@ -2301,34 +2301,34 @@ ${content.join("\n")}
       for (const key of normalized.allKeys) {
         if (key === "__proto__")
           continue;
-        const id = ids[key];
+        const id2 = ids[key];
         const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
         const isPresent = `${k} in input`;
         const schema = shape[key];
         const optin = schema?._zod?.optin;
         const isOptionalIn = optin !== void 0;
         const isOptionalOut = schema?._zod?.optout === "optional";
-        doc.write(`const ${id} = ${parseStr(k)};`);
+        doc.write(`const ${id2} = ${parseStr(k)};`);
         if (isOptionalIn && isOptionalOut) {
-          const assign = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
+          const assign = optin === "optional" ? `${id2}_present` : `${id2}.value !== undefined || ${id2}_present`;
           doc.write(`
-        const ${id}_present = ${isPresent};
-        if (!${id}.issues.length || ${id}_present) {
-          if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (!${id2}.issues.length || ${id2}_present) {
+          if (${id2}.issues.length) {${prefixStr(id2, k)}
           }
 
           if (${assign}) {
-            newResult[${k}] = ${id}.value;
+            newResult[${k}] = ${id2}.value;
           }
         }
 
       `);
         } else if (!isOptionalIn) {
           doc.write(`
-        const ${id}_present = ${isPresent};
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
-        if (!${id}_present && !${id}.issues.length) {
+        if (!${id2}_present && !${id2}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
@@ -2341,22 +2341,22 @@ ${content.join("\n")}
           }
         }
 
-        if (${id}_present) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}_present) {
+          newResult[${k}] = ${id2}.value;
         }
 
       `);
         } else {
           doc.write(`
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
       `);
           if (optin === "defaulted") {
-            doc.write(`newResult[${k}] = ${id}.value;`);
+            doc.write(`newResult[${k}] = ${id2}.value;`);
           } else {
             doc.write(`
-        if (${id}.value !== undefined || ${isPresent}) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}.value !== undefined || ${isPresent}) {
+          newResult[${k}] = ${id2}.value;
         }
       `);
           }
@@ -4326,26 +4326,26 @@ ${content.join("\n")}
       return;
     const idToSchema = /* @__PURE__ */ new Map();
     for (const entry of ctx.seen.entries()) {
-      const id = ctx.metadataRegistry.get(entry[0])?.id;
-      if (id) {
-        const existing = idToSchema.get(id);
+      const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+      if (id2) {
+        const existing = idToSchema.get(id2);
         if (existing && existing !== entry[0]) {
-          throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+          throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
         }
-        idToSchema.set(id, entry[0]);
+        idToSchema.set(id2, entry[0]);
       }
     }
     const makeURI = (entry) => {
       const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
       if (ctx.external) {
         const externalId = ctx.external.registry.get(entry[0])?.id;
-        const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+        const uriGenerator = ctx.external.uri ?? ((id3) => id3);
         if (externalId) {
           return { ref: uriGenerator(externalId) };
         }
-        const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-        entry[1].defId = id;
-        return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id)}` };
+        const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+        entry[1].defId = id2;
+        return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id2)}` };
       }
       const uriPrefix = `#`;
       const defUriPrefix = `${uriPrefix}/${defsSegment}/`;
@@ -4393,8 +4393,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           continue;
         }
       }
-      const id = ctx.metadataRegistry.get(entry[0])?.id;
-      if (id) {
+      const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+      if (id2) {
         extractToDef(entry);
         continue;
       }
@@ -4626,10 +4626,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     } else if (ctx.target === "openapi-3.0") ;
     else ;
     if (ctx.external?.uri) {
-      const id = ctx.external.registry.get(schema)?.id;
-      if (!id)
+      const id2 = ctx.external.registry.get(schema)?.id;
+      if (!id2)
         throw new Error("Schema is missing an `id` property");
-      result.$id = ctx.external.uri(id);
+      result.$id = ctx.external.uri(id2);
     }
     assignProps(result, root2.defId ? root2.schema : root2.def ?? root2.schema);
     const rootMetaId = ctx.metadataRegistry.get(schema)?.id;
@@ -5174,7 +5174,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const values = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
     if (!numericType && !values?.some((v) => typeof v === "number"))
       return json2;
-    const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json2;
+    const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id: id2, ...rest } = json2;
     if (rest.enum)
       rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
     else if (typeof rest.const === "number")
@@ -24015,6 +24015,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM cannot replace this copy. Ask an administrator to install the new disk image, keeping your saved work.`;
   }
+  const GAME_CHECK_KINDS = ["build", "rules", "play", "look"];
+  const GAME_CHECK_SECONDS = { most: 900 };
+  const id = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lower-case words joined by hyphens").max(64);
+  const command = string().trim().min(1).max(2e3);
+  const words = string().trim().min(1).max(200);
+  const planFile = string().max(300).regex(/^[\w-][\w .-]*(?:\/[\w-][\w .-]*)*\.json$/, "name a .json file inside the game's folder");
+  const checkShape = strictObject({
+    id,
+    kind: _enum(GAME_CHECK_KINDS),
+    /** What it proves, in words the player's side of the game would use. */
+    what: words,
+    /** The command, run from the game's folder. Exit code 0 passes. */
+    run: command.optional(),
+    /** Instead of a command: a play plan HeyGM's own playtester plays (docs/playtest.md). */
+    plan: planFile.optional(),
+    /**
+     * The same check on a game broken on purpose. It must fail, or the check
+     * cannot tell a good game from a broken one.
+     */
+    mustFail: command.optional(),
+    seconds: number().int().min(1).max(GAME_CHECK_SECONDS.most).optional(),
+    /** The computers it can run on; absent, all of them. */
+    os: array(_enum(["windows", "linux", "macos"])).min(1).optional()
+  });
+  const gameMapCheckSchema = checkShape.superRefine((check, context) => {
+    const say = (path, message) => context.addIssue({ code: "custom", path: [path], message });
+    if (check.run === void 0 === (check.plan === void 0))
+      say("run", "give a check one of run or plan");
+    if (check.plan === void 0) return;
+    if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
+    for (const key of ["mustFail", "seconds"])
+      if (check[key] !== void 0) say(key, "a plan has no use for it");
+  });
+  strictObject({
+    version: literal(1),
+    /** The command that opens the game for a person. */
+    start: command.optional(),
+    checks: array(gameMapCheckSchema).min(1).max(20),
+    /** One entry for each thing a player can do, and the checks that cover it. */
+    actions: array(strictObject({ id, does: words, checks: array(id).max(20) })).max(100).optional()
+  }).superRefine((map, context) => {
+    const known = /* @__PURE__ */ new Set();
+    map.checks.forEach((check, index) => {
+      if (known.has(check.id))
+        context.addIssue({
+          code: "custom",
+          path: ["checks", index, "id"],
+          // i18n-exempt: served to the crewmate as a tool answer
+          message: `the id ${check.id} is used twice`
+        });
+      known.add(check.id);
+    });
+    map.actions?.forEach((action, index) => {
+      for (const check of action.checks)
+        if (!known.has(check))
+          context.addIssue({
+            code: "custom",
+            path: ["actions", index, "checks"],
+            // i18n-exempt: served to the crewmate as a tool answer
+            message: `no check has the id ${check}`
+          });
+    });
+  });
+  const GAME_NOTEBOOK_LIMITS = { facts: 40, says: 400, files: 40 };
+  const gameAreaSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(40);
+  const line = string().trim().min(1).max(GAME_NOTEBOOK_LIMITS.says);
+  const gameFactSchema = object({
+    id: gameAreaSchema,
+    says: line,
+    why: line.optional(),
+    /** Whether the person decided it, or a helper did while building. */
+    from: _enum(["person", "helper"]),
+    /** The key of the task that wrote it, or empty when the person changed it on the game's page. */
+    task: string().max(100),
+    at: string().max(40)
+  });
+  const gameNotebookPageSchema = object({
+    version: literal(1),
+    revision: number().int().positive(),
+    /** The game's files this area covers, from its root; one ending in / is a whole folder. */
+    files: array(string().min(1).max(300)).max(GAME_NOTEBOOK_LIMITS.files),
+    facts: array(gameFactSchema).max(GAME_NOTEBOOK_LIMITS.facts)
+  });
+  array(
+    object({ area: gameAreaSchema, page: gameNotebookPageSchema.nullable() })
+  );
+  strictObject({
+    area: gameAreaSchema,
+    revision: number().int().positive(),
+    id: gameAreaSchema,
+    says: line.optional(),
+    why: line.optional()
+  });
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
   const saidPartSchema = strictObject({
@@ -24049,8 +24142,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "heading"
   ];
   const CARD_SECTION_RECORDS = ["live-validation", "checked", "verification"];
-  function isCardSectionRecord(id) {
-    return CARD_SECTION_RECORDS.includes(id);
+  function isCardSectionRecord(id2) {
+    return CARD_SECTION_RECORDS.includes(id2);
   }
   const sectionId = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(64);
   const sectionTitle = string().trim().min(1).max(100);
@@ -24156,7 +24249,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     text: pullRequestLines
   });
   union([declaredSectionSchema, stagedFreeSectionSchema]);
-  const languageWords = record(string().max(16), string().max(200)).refine((words) => typeof words.en === "string", { message: "English words are required." });
+  const languageWords = record(string().max(16), string().max(200)).refine((words2) => typeof words2.en === "string", { message: "English words are required." });
   strictObject({
     /** The declared section's id; absent for the crewmate's own. */
     id: sectionId.optional(),
@@ -25383,14 +25476,14 @@ ${events}` : prompt;
     }
   ];
   const API_KEY_LABEL = "API key";
-  function catalogEntry(id) {
-    return PROVIDER_CATALOG.find((entry) => entry.id === id);
+  function catalogEntry(id2) {
+    return PROVIDER_CATALOG.find((entry) => entry.id === id2);
   }
-  function accountModeForProvider(id) {
-    return catalogEntry(id)?.accountMode ?? "spread";
+  function accountModeForProvider(id2) {
+    return catalogEntry(id2)?.accountMode ?? "spread";
   }
-  function isOneActiveProvider(id) {
-    return accountModeForProvider(id) === "one_active";
+  function isOneActiveProvider(id2) {
+    return accountModeForProvider(id2) === "one_active";
   }
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
@@ -25733,7 +25826,7 @@ ${events}` : prompt;
     antigravity: "google-antigravity"
   };
   function allowanceProviderOf(provider) {
-    return Object.keys(QUOTA_TO_PI_PROVIDER).find((id) => QUOTA_TO_PI_PROVIDER[id] === provider);
+    return Object.keys(QUOTA_TO_PI_PROVIDER).find((id2) => QUOTA_TO_PI_PROVIDER[id2] === provider);
   }
   function isSensedProvider(providerId) {
     return allowanceProviderOf(providerId) !== void 0;
@@ -25744,7 +25837,7 @@ ${events}` : prompt;
     "reader_timeout",
     "reader_unreadable"
   ];
-  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command) => !command.includes("\0"));
+  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command2) => !command2.includes("\0"));
   union([
     object({
       ok: literal(true),
@@ -31844,8 +31937,8 @@ ${events}` : prompt;
       type: literal("firstmate_emote"),
       emote: _enum(FIRSTMATE_EMOTES),
       text: string().refine((text) => {
-        const words = emoteWords(text);
-        return words.kind === "words" && words.text === text;
+        const words2 = emoteWords(text);
+        return words2.kind === "words" && words2.text === text;
       }, "emote words must be clean and at most EMOTE_WORDS_MAX characters").optional(),
       automatic: literal(true).optional()
     }),
@@ -32496,27 +32589,27 @@ ${events}` : prompt;
       scoped.set(scope, rows);
     };
     for (const window of windows) {
-      const id = window.id;
-      if (boundsNothing(id)) {
+      const id2 = window.id;
+      if (boundsNothing(id2)) {
         excluded.push(window);
         continue;
       }
-      const modelMatch = id.match(/^model:(.+?)(?::\d+[a-z]+)?$/);
+      const modelMatch = id2.match(/^model:(.+?)(?::\d+[a-z]+)?$/);
       if (modelMatch?.[1]) {
         addScoped(`model:${modelMatch[1]}`, window);
         continue;
       }
-      const claudeModel = id.match(/^seven_day_(.+)$/);
+      const claudeModel = id2.match(/^seven_day_(.+)$/);
       if (claudeModel?.[1]) {
         addScoped(`model:${claudeModel[1]}`, window);
         continue;
       }
-      if (id.startsWith("code_review")) {
+      if (id2.startsWith("code_review")) {
         addScoped("code_review", window);
         continue;
       }
-      if ((quotaId === "grok" || quotaId === "copilot") && id.startsWith("product:")) {
-        addScoped(id, window);
+      if ((quotaId === "grok" || quotaId === "copilot") && id2.startsWith("product:")) {
+        addScoped(id2, window);
         continue;
       }
       bounding.push(window);
@@ -33072,13 +33165,13 @@ ${events}` : prompt;
     const zone = automationZoneOf(spec);
     const next = review.dates.map((at) => automationDateWords(at, zone));
     const zoneFact = () => {
-      const words = zone ? automationZoneWords(zone) : localClockWords(where);
-      if (!withZoneNote) return { term: settingsAutomationTimeZone(), value: words };
+      const words2 = zone ? automationZoneWords(zone) : localClockWords(where);
+      if (!withZoneNote) return { term: settingsAutomationTimeZone(), value: words2 };
       const note = zone ? zoneNote(where) : localTimeNote(where);
       return {
         term: settingsAutomationTimeZone(),
-        value: `${words}. ${note}`,
-        lines: [words, note]
+        value: `${words2}. ${note}`,
+        lines: [words2, note]
       };
     };
     return [
@@ -33320,18 +33413,18 @@ ${events}` : prompt;
   }
   function projectRowWords(repo, folder, runsWhere) {
     if (repo.kind === "personal") return [PROJECT_ROW_WORDS.personal];
-    const words = [];
-    if (folder !== null && !inProjectsFolder(repo.path, folder)) words.push(PROJECT_ROW_WORDS.linked);
-    if (repo.delivery === "local-only") words.push(PROJECT_ROW_WORDS.localMerge);
-    if (repo.autonomy) words.push(PROJECT_ROW_WORDS.mergesOnItsOwn);
-    if (repo.rigor === "quick") words.push(PROJECT_ROW_WORDS.quick);
-    if (repo.rigor === "reviewed") words.push(PROJECT_ROW_WORDS.careful);
-    if (repo.decisionCards === "recommend") words.push(PROJECT_ROW_WORDS.recommends);
-    if (repo.decisionCards === "choose") words.push(PROJECT_ROW_WORDS.chooses);
-    if (repo.noChecks && readsPullRequestChecks(repo)) words.push(PROJECT_ROW_WORDS.noChecks);
+    const words2 = [];
+    if (folder !== null && !inProjectsFolder(repo.path, folder)) words2.push(PROJECT_ROW_WORDS.linked);
+    if (repo.delivery === "local-only") words2.push(PROJECT_ROW_WORDS.localMerge);
+    if (repo.autonomy) words2.push(PROJECT_ROW_WORDS.mergesOnItsOwn);
+    if (repo.rigor === "quick") words2.push(PROJECT_ROW_WORDS.quick);
+    if (repo.rigor === "reviewed") words2.push(PROJECT_ROW_WORDS.careful);
+    if (repo.decisionCards === "recommend") words2.push(PROJECT_ROW_WORDS.recommends);
+    if (repo.decisionCards === "choose") words2.push(PROJECT_ROW_WORDS.chooses);
+    if (repo.noChecks && readsPullRequestChecks(repo)) words2.push(PROJECT_ROW_WORDS.noChecks);
     if (runsWhere && repo.runsOn && repo.runsOn !== AUTOMATIC_COMPUTER)
-      words.push(PROJECT_ROW_WORDS.runs(runsWhere));
-    return words;
+      words2.push(PROJECT_ROW_WORDS.runs(runsWhere));
+    return words2;
   }
   function projectsSummary(repos) {
     const count = repos.filter((repo) => repo.kind !== "personal").length;
@@ -33469,9 +33562,9 @@ ${events}` : prompt;
   }
   function modelLine(model, unit) {
     const provider = model.providerName ?? settingsUsageProviderNotRecorded();
-    const line = model.attribution === "recorded" ? settingsUsageModelLineRecorded({ provider }) : provider;
+    const line2 = model.attribution === "recorded" ? settingsUsageModelLineRecorded({ provider }) : provider;
     const recorded = unit === "usd" ? tokensRecorded(model.amount) : void 0;
-    return recorded ? `${line} · ${recorded}` : line;
+    return recorded ? `${line2} · ${recorded}` : line2;
   }
   const KIND_WORDS = {
     get plan() {
@@ -33642,7 +33735,7 @@ ${events}` : prompt;
   }
   function intelligencePage(input) {
     const { accounts, snapshot, providers, devices, home, now } = input;
-    const nameIn = (list) => (id) => list.find((provider) => provider.id === id)?.name ?? providers.find((provider) => provider.id === id)?.name ?? catalogEntry(id)?.name ?? (isCustomApiProvider(id) ? settingsGeneralCustomApi() : id);
+    const nameIn = (list) => (id2) => list.find((provider) => provider.id === id2)?.name ?? providers.find((provider) => provider.id === id2)?.name ?? catalogEntry(id2)?.name ?? (isCustomApiProvider(id2) ? settingsGeneralCustomApi() : id2);
     const homeListed = orderedAccounts(accounts, providers);
     const homeSeats = oneActiveSeats(homeListed);
     const homeRows = homeListed.map(
@@ -34042,7 +34135,7 @@ ${events}` : prompt;
       const group = groupOf.get(repo.id);
       const personal = repo.kind === "personal";
       const computers = devices?.length || repo.kind === "project" ? devices ?? [] : null;
-      const words = projectRowWords(repo, folder, computers ? runsOnWhere(repo, computers) : null);
+      const words2 = projectRowWords(repo, folder, computers ? runsOnWhere(repo, computers) : null);
       const cost = personal ? void 0 : costOf(repo.costLimit);
       const projectId = projectOf.get(repo.id);
       const accounts = personal || !projectId ? void 0 : projectAccountNames(input.accounts ?? [], devices ?? [], projectId);
@@ -34051,8 +34144,8 @@ ${events}` : prompt;
         id: repo.id,
         name: repo.name,
         ...group ? { group } : {},
-        line: words.join(" · "),
-        ...!personal && folder !== null && words.includes(PROJECT_ROW_WORDS.linked) ? { path: repo.path } : {},
+        line: words2.join(" · "),
+        ...!personal && folder !== null && words2.includes(PROJECT_ROW_WORDS.linked) ? { path: repo.path } : {},
         personal,
         delivery: {
           title: PROJECT_POLICY_WORDS.deliveryTitle(personal),
@@ -34201,8 +34294,8 @@ ${file.after}`);
           ...yours.length === 0 ? { empty: settingsRunbooksYoursEmpty() } : {},
           books: yours.map(row)
         },
-        ...[...projects.entries()].map(([id, group]) => ({
-          id: `project-${id}`,
+        ...[...projects.entries()].map(([id2, group]) => ({
+          id: `project-${id2}`,
           label: group.label,
           books: group.books.map(row)
         }))

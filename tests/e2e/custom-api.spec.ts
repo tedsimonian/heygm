@@ -21,7 +21,12 @@ import {
   saveCustomApi,
 } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
+import {
+  chooseWhereFirstMateLives,
+  committedStageGreeting,
+  firstGameBox,
+  justTalkFromStart,
+} from "./firstLaunch";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
@@ -362,7 +367,6 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await page.screenshot({ path: test.info().outputPath(`custom-${protocol}-selected.png`) });
     await page.keyboard.press("Escape");
     const input = promptInput(page);
-    await expect(input).toBeEnabled();
     // A profile set up here is still new: its once-only stage greeting is on
     // the stage once the Firstmate can answer (docs/first-launch.md).
     await committedStageGreeting(page);
@@ -370,9 +374,11 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       path: test.info().outputPath(`custom-${protocol}-welcome.png`),
       animations: "disabled",
     });
-    await pastePictures(input, [{ name: "capture.png" }]);
-    await input.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`);
-    await input.press("Enter");
+    await pastePictures(firstGameBox(page), [{ name: "capture.png" }]);
+    await justTalkFromStart(
+      page,
+      `please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`,
+    );
     await expect
       .poll(
         async () =>
@@ -1138,8 +1144,7 @@ for (const mode of [
       path: test.info().outputPath(`custom-${mode}-welcome.png`),
       animations: "disabled",
     });
-    await prompt.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
-    await prompt.press("Enter");
+    await justTalkFromStart(page, `please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
     await expect
       .poll(async () =>
         (await page.evaluate(() => window.heygm.cards.list())).some(

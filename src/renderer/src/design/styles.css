@@ -730,11 +730,11 @@ summary::-webkit-details-marker {
   margin-inline-end: var(--space-2);
   background: var(--fg-3);
   mask: var(--control-chevron);
-  rotate: -90deg;
+  rotate: -90deg; /* physical: the :dir(rtl) rule below turns it the other way */
   transition: rotate var(--dur-fast) var(--ease-out);
 }
 :where(summary:dir(rtl))::before {
-  rotate: 90deg;
+  rotate: 90deg; /* physical: the other half of the turn above */
 }
 :where(details[open] > summary)::before {
   rotate: none;

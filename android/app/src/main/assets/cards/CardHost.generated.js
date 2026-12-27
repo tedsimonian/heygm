@@ -54978,40 +54978,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Show thread, author working`;
   }
   function cardThreadFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `من ${command}`;
+        return `من ${command2}`;
       case "cs":
-        return `Z příkazu ${command}`;
+        return `Z příkazu ${command2}`;
       case "de":
-        return `Von ${command}`;
+        return `Von ${command2}`;
       case "es":
-        return `Desde ${command}`;
+        return `Desde ${command2}`;
       case "fr":
-        return `Depuis ${command}`;
+        return `Depuis ${command2}`;
       case "ja":
-        return `${command} から`;
+        return `${command2} から`;
       case "ko":
-        return `${command}에서`;
+        return `${command2}에서`;
       case "pl":
-        return `Z polecenia ${command}`;
+        return `Z polecenia ${command2}`;
       case "pt-BR":
-        return `De ${command}`;
+        return `De ${command2}`;
       case "ru":
-        return `Из команды ${command}`;
+        return `Из команды ${command2}`;
       case "vi":
-        return `Từ ${command}`;
+        return `Từ ${command2}`;
       case "zh-Hans":
-        return `来自 ${command}`;
+        return `来自 ${command2}`;
       case "zh-Hant":
-        return `來自 ${command}`;
+        return `來自 ${command2}`;
       case "en-XA":
-        return `[Ƒŕöɱ ${command} ~~]`;
+        return `[Ƒŕöɱ ${command2} ~~]`;
       case "ar-XB":
-        return `‮From ‬${command}`;
+        return `‮From ‬${command2}`;
     }
-    return `From ${command}`;
+    return `From ${command2}`;
   }
   function cardThreadJumpLatest() {
     switch (currentLanguage()) {
@@ -67403,40 +67403,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `That folder is already one of your projects.`;
   }
   function composerHintFeedback(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: أخبر صانع HeyGM بمشكلة أو فكرة`;
+        return `${command2}: أخبر صانع HeyGM بمشكلة أو فكرة`;
       case "cs":
-        return `${command}: sdělit tvůrci aplikace HeyGM problém nebo nápad`;
+        return `${command2}: sdělit tvůrci aplikace HeyGM problém nebo nápad`;
       case "de":
-        return `${command}: dem Macher von HeyGM ein Problem oder eine Idee mitteilen`;
+        return `${command2}: dem Macher von HeyGM ein Problem oder eine Idee mitteilen`;
       case "es":
-        return `${command}: cuéntale al creador de HeyGM un problema o una idea`;
+        return `${command2}: cuéntale al creador de HeyGM un problema o una idea`;
       case "fr":
-        return `${command} : signalez un problème ou une idée au créateur d’HeyGM`;
+        return `${command2} : signalez un problème ou une idée au créateur d’HeyGM`;
       case "ja":
-        return `${command}：HeyGM の開発者に問題やアイデアを伝えます`;
+        return `${command2}：HeyGM の開発者に問題やアイデアを伝えます`;
       case "ko":
-        return `${command}: HeyGM 제작자에게 문제나 아이디어를 알립니다`;
+        return `${command2}: HeyGM 제작자에게 문제나 아이디어를 알립니다`;
       case "pl":
-        return `${command}: powiedz twórcy HeyGM o problemie lub pomyśle`;
+        return `${command2}: powiedz twórcy HeyGM o problemie lub pomyśle`;
       case "pt-BR":
-        return `${command}: conte ao criador do HeyGM um problema ou uma ideia`;
+        return `${command2}: conte ao criador do HeyGM um problema ou uma ideia`;
       case "ru":
-        return `${command}: рассказать создателю HeyGM о проблеме или идее`;
+        return `${command2}: рассказать создателю HeyGM о проблеме или идее`;
       case "vi":
-        return `${command}: báo cho người tạo HeyGM về một vấn đề hoặc ý tưởng`;
+        return `${command2}: báo cho người tạo HeyGM về một vấn đề hoặc ý tưởng`;
       case "zh-Hans":
-        return `${command}：向 HeyGM 的开发者报告问题或提出想法`;
+        return `${command2}：向 HeyGM 的开发者报告问题或提出想法`;
       case "zh-Hant":
-        return `${command}：向 HeyGM 的開發者回報問題或提出想法`;
+        return `${command2}：向 HeyGM 的開發者回報問題或提出想法`;
       case "en-XA":
-        return `[${command}: ţéļļ ĤéýĜṀ'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~]`;
+        return `[${command2}: ţéļļ ĤéýĜṀ'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${command}‮: tell HeyGM's maker about a problem or an idea‬`;
+        return `${command2}‮: tell HeyGM's maker about a problem or an idea‬`;
     }
-    return `${command}: tell HeyGM's maker about a problem or an idea`;
+    return `${command2}: tell HeyGM's maker about a problem or an idea`;
   }
   function composerHintReplaces() {
     switch (currentLanguage()) {
@@ -96838,40 +96838,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Filed for your GM when ${change} merged, as its merge card listed: ${why}`;
   }
   function feedFirstmateWaitedOnCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `سيعيد GM المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق ${command} في الوقت المحدد`;
+        return `سيعيد GM المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق ${command2} في الوقت المحدد`;
       case "cs":
-        return `váš GM to zkusí znovu sám – příkaz aplikace ${command} neodpověděl včas`;
+        return `váš GM to zkusí znovu sám – příkaz aplikace ${command2} neodpověděl včas`;
       case "de":
-        return `dein GM versucht es von selbst erneut – der App-Befehl ${command} hat nicht rechtzeitig geantwortet`;
+        return `dein GM versucht es von selbst erneut – der App-Befehl ${command2} hat nicht rechtzeitig geantwortet`;
       case "es":
-        return `tu GM lo reintentará por su cuenta: el comando de la app ${command} no respondió a tiempo`;
+        return `tu GM lo reintentará por su cuenta: el comando de la app ${command2} no respondió a tiempo`;
       case "fr":
-        return `votre GM réessaiera de lui-même – la commande de l’app ${command} n’a pas répondu à temps`;
+        return `votre GM réessaiera de lui-même – la commande de l’app ${command2} n’a pas répondu à temps`;
       case "ja":
-        return `GMが自動でもう一度試します - アプリのコマンド ${command} が時間内に応答しませんでした`;
+        return `GMが自動でもう一度試します - アプリのコマンド ${command2} が時間内に応答しませんでした`;
       case "ko":
-        return `GM이 알아서 다시 시도해요. 앱 명령 ${command}이(가) 제때 응답하지 않았어요`;
+        return `GM이 알아서 다시 시도해요. 앱 명령 ${command2}이(가) 제때 응답하지 않았어요`;
       case "pl":
-        return `twój GM sam spróbuje ponownie – polecenie aplikacji ${command} nie odpowiedziało na czas`;
+        return `twój GM sam spróbuje ponownie – polecenie aplikacji ${command2} nie odpowiedziało na czas`;
       case "pt-BR":
-        return `seu GM vai tentar de novo sozinho - o comando do app ${command} não respondeu a tempo`;
+        return `seu GM vai tentar de novo sozinho - o comando do app ${command2} não respondeu a tempo`;
       case "ru":
-        return `ваш GM сам попробует ещё раз — команда приложения ${command} не ответила вовремя`;
+        return `ваш GM сам попробует ещё раз — команда приложения ${command2} не ответила вовремя`;
       case "vi":
-        return `GM của bạn sẽ tự thử lại - lệnh ${command} của ứng dụng không trả lời kịp`;
+        return `GM của bạn sẽ tự thử lại - lệnh ${command2} của ứng dụng không trả lời kịp`;
       case "zh-Hans":
-        return `你的 GM 会自动重试——应用的命令 ${command} 没有及时响应`;
+        return `你的 GM 会自动重试——应用的命令 ${command2} 没有及时响应`;
       case "zh-Hant":
-        return `你的 GM 會自動重試，應用程式的指令 ${command} 沒有及時回應`;
+        return `你的 GM 會自動重試，應用程式的指令 ${command2} 沒有及時回應`;
       case "en-XA":
-        return `[ýöûŕ ĜṀ ŵîļļ ţŕý áĝáîñ - ţĥé áþþ'š çöɱɱáñð ${command} ðîð ñöţ áñšŵéŕ îñ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ĜṀ ŵîļļ ţŕý áĝáîñ - ţĥé áþþ'š çöɱɱáñð ${command2} ðîð ñöţ áñšŵéŕ îñ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your GM will try again - the app's command ‬${command}‮ did not answer in time‬`;
+        return `‮your GM will try again - the app's command ‬${command2}‮ did not answer in time‬`;
     }
-    return `your GM will try again - the app's command ${command} did not answer in time`;
+    return `your GM will try again - the app's command ${command2} did not answer in time`;
   }
   function feedGuidanceKeepsPlace(input2) {
     const task = input2.task;
@@ -103132,6 +103132,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I couldn’t confirm the restart. Check the latest reading before trying again.`;
   }
+  function gameAfterPartSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غالبًا هي أفضل خطوة تالية`;
+      case "cs":
+        return `Obvykle nejlepší další krok`;
+      case "de":
+        return `Meist der beste nächste Schritt`;
+      case "es":
+        return `Suele ser el mejor paso siguiente`;
+      case "fr":
+        return `Souvent la meilleure étape suivante`;
+      case "ja":
+        return `たいていは次にこれが一番です`;
+      case "ko":
+        return `보통 다음 단계로 가장 좋아요`;
+      case "pl":
+        return `Zwykle najlepszy następny krok`;
+      case "pt-BR":
+        return `Costuma ser o melhor próximo passo`;
+      case "ru":
+        return `Обычно это лучший следующий шаг`;
+      case "vi":
+        return `Thường là bước tiếp theo tốt nhất`;
+      case "zh-Hans":
+        return `通常这是最好的下一步`;
+      case "zh-Hant":
+        return `通常這是最好的下一步`;
+      case "en-XA":
+        return `[Ûšûáļļý ţĥé ƀéšţ ñéẋţ šţéþ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Usually the best next step‬`;
+    }
+    return `Usually the best next step`;
+  }
+  function gameAfterTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا الآن؟`;
+      case "cs":
+        return `Co teď?`;
+      case "de":
+        return `Wie geht es weiter?`;
+      case "es":
+        return `¿Y ahora qué?`;
+      case "fr":
+        return `Et maintenant ?`;
+      case "ja":
+        return `次はどうしますか？`;
+      case "ko":
+        return `이제 무엇을 할까요?`;
+      case "pl":
+        return `Co teraz?`;
+      case "pt-BR":
+        return `E agora?`;
+      case "ru":
+        return `Что теперь?`;
+      case "vi":
+        return `Giờ làm gì?`;
+      case "zh-Hans":
+        return `接下来做什么？`;
+      case "zh-Hant":
+        return `接下來做什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ñöŵ? ~~~]`;
+      case "ar-XB":
+        return `‮What now?‬`;
+    }
+    return `What now?`;
+  }
+  function gameAfterWhole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل بناء اللعبة كلها`;
+      case "cs":
+        return `Celá hra je postavená`;
+      case "de":
+        return `Das ganze Spiel ist gebaut`;
+      case "es":
+        return `Todo el juego está construido`;
+      case "fr":
+        return `Tout le jeu est construit`;
+      case "ja":
+        return `ゲーム全体が完成しました`;
+      case "ko":
+        return `게임 전체가 완성됐어요`;
+      case "pl":
+        return `Cała gra jest zbudowana`;
+      case "pt-BR":
+        return `O jogo inteiro está construído`;
+      case "ru":
+        return `Вся игра собрана`;
+      case "vi":
+        return `Cả trò chơi đã xong`;
+      case "zh-Hans":
+        return `整个游戏都做好了`;
+      case "zh-Hant":
+        return `整個遊戲都做好了`;
+      case "en-XA":
+        return `[Ţĥé ŵĥöļé ĝáɱé îš ƀûîļţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The whole game is built‬`;
+    }
+    return `The whole game is built`;
+  }
+  function gameAfterWholeSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تابع إلى الصقل`;
+      case "cs":
+        return `Pokračovat a doladit ji`;
+      case "de":
+        return `Weiter zum Feinschliff`;
+      case "es":
+        return `Seguir y pulirlo`;
+      case "fr":
+        return `Passer aux finitions`;
+      case "ja":
+        return `次に進んで磨き上げる`;
+      case "ko":
+        return `계속해서 다듬기`;
+      case "pl":
+        return `Przejdź do szlifowania`;
+      case "pt-BR":
+        return `Seguir e polir`;
+      case "ru":
+        return `Перейти к доводке`;
+      case "vi":
+        return `Đi tiếp và trau chuốt`;
+      case "zh-Hans":
+        return `继续打磨`;
+      case "zh-Hant":
+        return `繼續打磨`;
+      case "en-XA":
+        return `[Ĝö öñ áñð þöļîšĥ îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go on and polish it‬`;
+    }
+    return `Go on and polish it`;
+  }
   function gameAndroidNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -103166,6 +103306,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮To test an Android game you need an Android emulator, a pretend phone on your computer. I can show you how to set it up later.‬`;
     }
     return `To test an Android game you need an Android emulator, a pretend phone on your computer. I can show you how to set it up later.`;
+  }
+  function gameAnother() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ لعبة أخرى`;
+      case "cs":
+        return `Začít další hru`;
+      case "de":
+        return `Ein weiteres Spiel beginnen`;
+      case "es":
+        return `Empezar otro juego`;
+      case "fr":
+        return `Commencer un autre jeu`;
+      case "ja":
+        return `別のゲームを始める`;
+      case "ko":
+        return `다른 게임 시작하기`;
+      case "pl":
+        return `Zacznij kolejną grę`;
+      case "pt-BR":
+        return `Começar outro jogo`;
+      case "ru":
+        return `Начать ещё одну игру`;
+      case "vi":
+        return `Bắt đầu trò chơi khác`;
+      case "zh-Hans":
+        return `再开始一个游戏`;
+      case "zh-Hant":
+        return `再開始一個遊戲`;
+      case "en-XA":
+        return `[Šţáŕţ áñöţĥéŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Start another game‬`;
+    }
+    return `Start another game`;
+  }
+  function gameAnswersMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجب عن أسئلة أخرى (${count})`;
+      case "cs":
+        return `Odpovědět na další otázky (${count})`;
+      case "de":
+        return `Weitere Fragen beantworten (${count})`;
+      case "es":
+        return `Responder más preguntas (${count})`;
+      case "fr":
+        return `Répondre à d’autres questions (${count})`;
+      case "ja":
+        return `もっと質問に答える（${count}）`;
+      case "ko":
+        return `질문에 더 답하기(${count})`;
+      case "pl":
+        return `Odpowiedz na więcej pytań (${count})`;
+      case "pt-BR":
+        return `Responder mais perguntas (${count})`;
+      case "ru":
+        return `Ответить ещё на вопросы (${count})`;
+      case "vi":
+        return `Trả lời thêm câu hỏi (${count})`;
+      case "zh-Hans":
+        return `回答更多问题（${count}）`;
+      case "zh-Hant":
+        return `回答更多問題（${count}）`;
+      case "en-XA":
+        return `[Åñšŵéŕ ɱöŕé ǫûéšţîöñš (${count}) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer more questions (‬${count}‮)‬`;
+    }
+    return `Answer more questions (${count})`;
+  }
+  function gameAnswersTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما أخبرتني به`;
+      case "cs":
+        return `Co jste mi řekli`;
+      case "de":
+        return `Was du mir erzählt hast`;
+      case "es":
+        return `Lo que me contaste`;
+      case "fr":
+        return `Ce que vous m’avez dit`;
+      case "ja":
+        return `教えてもらったこと`;
+      case "ko":
+        return `알려 주신 내용`;
+      case "pl":
+        return `Co już wiem od ciebie`;
+      case "pt-BR":
+        return `O que você me contou`;
+      case "ru":
+        return `Что вы мне рассказали`;
+      case "vi":
+        return `Những gì bạn đã kể`;
+      case "zh-Hans":
+        return `你告诉我的内容`;
+      case "zh-Hant":
+        return `你告訴我的內容`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ţöļð ɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮What you told me‬`;
+    }
+    return `What you told me`;
   }
   function gameArtistFree() {
     switch (currentLanguage()) {
@@ -105270,6 +105516,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What you and the helpers settled on, so nobody forgets it. Change one here, and whoever is working on that part is told.`;
   }
+  function gameDemoCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة يمكنك إرسالها`;
+      case "cs":
+        return `Kopie k odeslání`;
+      case "de":
+        return `Eine Kopie zum Verschicken`;
+      case "es":
+        return `Una copia para enviar`;
+      case "fr":
+        return `Une copie à envoyer`;
+      case "ja":
+        return `人に送れるコピー`;
+      case "ko":
+        return `보낼 수 있는 사본`;
+      case "pl":
+        return `Kopia do wysłania`;
+      case "pt-BR":
+        return `Uma cópia para enviar`;
+      case "ru":
+        return `Копия, которую можно отправить`;
+      case "vi":
+        return `Một bản để gửi đi`;
+      case "zh-Hans":
+        return `可以发给别人的副本`;
+      case "zh-Hant":
+        return `可以傳給別人的副本`;
+      case "en-XA":
+        return `[Å çöþý ýöû çáñ šéñð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A copy you can send‬`;
+    }
+    return `A copy you can send`;
+  }
+  function gameDemoCopySub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليلعبها الناس على أجهزتهم`;
+      case "cs":
+        return `Aby si ji lidé zahráli na svém počítači`;
+      case "de":
+        return `Damit andere es auf ihrem eigenen Computer spielen können`;
+      case "es":
+        return `Para que otros lo jueguen en su propio ordenador`;
+      case "fr":
+        return `Pour que d’autres y jouent sur leur propre ordinateur`;
+      case "ja":
+        return `ほかの人が自分のパソコンで遊べます`;
+      case "ko":
+        return `다른 사람이 자기 컴퓨터에서 플레이할 수 있어요`;
+      case "pl":
+        return `Żeby inni mogli zagrać na swoim komputerze`;
+      case "pt-BR":
+        return `Para as pessoas jogarem no próprio computador`;
+      case "ru":
+        return `Чтобы люди играли на своём компьютере`;
+      case "vi":
+        return `Để mọi người chơi trên máy của họ`;
+      case "zh-Hans":
+        return `让别人在自己的电脑上玩`;
+      case "zh-Hant":
+        return `讓別人在自己的電腦上玩`;
+      case "en-XA":
+        return `[Šö þéöþļé çáñ þļáý îţ öñ ţĥéîŕ öŵñ çöɱþûţéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮So people can play it on their own computer‬`;
+    }
+    return `So people can play it on their own computer`;
+  }
+  function gameDemoHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `علق اثنان عند الرصيف…`;
+      case "cs":
+        return `Dva uvízli u mola…`;
+      case "de":
+        return `Zwei kamen am Steg nicht weiter …`;
+      case "es":
+        return `Dos se atascaron en el muelle…`;
+      case "fr":
+        return `Deux personnes sont restées bloquées au ponton…`;
+      case "ja":
+        return `2人が桟橋で行き詰まった…`;
+      case "ko":
+        return `두 명이 부두에서 막혔어요…`;
+      case "pl":
+        return `Dwie osoby utknęły na pomoście…`;
+      case "pt-BR":
+        return `Duas pessoas travaram no píer…`;
+      case "ru":
+        return `Двое застряли у причала…`;
+      case "vi":
+        return `Hai người bị kẹt ở bến tàu…`;
+      case "zh-Hans":
+        return `有两个人卡在码头……`;
+      case "zh-Hant":
+        return `有兩個人卡在碼頭……`;
+      case "en-XA":
+        return `[Ţŵö ĝöţ šţûçķ áţ ţĥé þîéŕ… ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Two got stuck at the pier…‬`;
+    }
+    return `Two got stuck at the pier…`;
+  }
+  function gameDemoPeople() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا فعل اللاعبون؟`;
+      case "cs":
+        return `Co lidé dělali?`;
+      case "de":
+        return `Was haben die Leute gemacht?`;
+      case "es":
+        return `¿Qué hizo la gente?`;
+      case "fr":
+        return `Qu’ont fait les joueurs ?`;
+      case "ja":
+        return `遊んだ人はどうしましたか？`;
+      case "ko":
+        return `사람들이 어떻게 했나요?`;
+      case "pl":
+        return `Co zrobili gracze?`;
+      case "pt-BR":
+        return `O que as pessoas fizeram?`;
+      case "ru":
+        return `Что делали игроки?`;
+      case "vi":
+        return `Mọi người đã làm gì?`;
+      case "zh-Hans":
+        return `大家玩的时候做了什么？`;
+      case "zh-Hant":
+        return `大家玩的時候做了什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðîð þéöþļé ðö? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What did people do?‬`;
+    }
+    return `What did people do?`;
+  }
+  function gameDemoPrepare() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهّزها`;
+      case "cs":
+        return `Připravit`;
+      case "de":
+        return `Vorbereiten`;
+      case "es":
+        return `Prepararla`;
+      case "fr":
+        return `La préparer`;
+      case "ja":
+        return `準備する`;
+      case "ko":
+        return `준비하기`;
+      case "pl":
+        return `Przygotuj`;
+      case "pt-BR":
+        return `Preparar`;
+      case "ru":
+        return `Подготовить`;
+      case "vi":
+        return `Chuẩn bị`;
+      case "zh-Hans":
+        return `准备`;
+      case "zh-Hant":
+        return `準備`;
+      case "en-XA":
+        return `[Þŕéþáŕé îţ ~~~~]`;
+      case "ar-XB":
+        return `‮Prepare it‬`;
+    }
+    return `Prepare it`;
+  }
+  function gameDemoSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ ما فعلوه`;
+      case "cs":
+        return `Uložit, co dělali`;
+      case "de":
+        return `Beobachtungen speichern`;
+      case "es":
+        return `Guardar lo que hicieron`;
+      case "fr":
+        return `Enregistrer ce qu’ils ont fait`;
+      case "ja":
+        return `様子を保存`;
+      case "ko":
+        return `내용 저장`;
+      case "pl":
+        return `Zapisz, co zrobili`;
+      case "pt-BR":
+        return `Salvar o que fizeram`;
+      case "ru":
+        return `Сохранить, что они делали`;
+      case "vi":
+        return `Lưu những gì họ làm`;
+      case "zh-Hans":
+        return `保存他们的表现`;
+      case "zh-Hant":
+        return `儲存他們的表現`;
+      case "en-XA":
+        return `[Šáṽé ŵĥáţ ţĥéý ðîð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Save what they did‬`;
+    }
+    return `Save what they did`;
+  }
+  function gameDemoSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الحفظ`;
+      case "cs":
+        return `Uloženo`;
+      case "de":
+        return `Gespeichert`;
+      case "es":
+        return `Guardado`;
+      case "fr":
+        return `Enregistré`;
+      case "ja":
+        return `保存しました`;
+      case "ko":
+        return `저장했어요`;
+      case "pl":
+        return `Zapisane`;
+      case "pt-BR":
+        return `Salvo`;
+      case "ru":
+        return `Сохранено`;
+      case "vi":
+        return `Đã lưu`;
+      case "zh-Hans":
+        return `已保存`;
+      case "zh-Hant":
+        return `已儲存`;
+      case "en-XA":
+        return `[Šáṽéð ~~]`;
+      case "ar-XB":
+        return `‮Saved‬`;
+    }
+    return `Saved`;
+  }
   function gameDemoTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -105703,6 +106194,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Help me sort what players say about my game ${name}: what they like, what bothers them most, and what to do first. Read the pages in ${folder} first, then ask me where their words are.`;
   }
+  function gameDraftNotFun(input2) {
+    const folder = input2.folder;
+    const name = input2.name;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبت لعبتي ${name} ولم تكن ممتعة. ما حدث: ${words2} اقرأ الصفحات في ${folder} وانظر إلى اللعبة أولًا. أخبرني بالسبب الأرجح، ثم أرني طريقتين أو ثلاثًا لإصلاحها وكيف ستبدو كل منها. أختار واحدة، أو لا شيء، قبل أن تغيّر أي شيء.`;
+      case "cs":
+        return `Hraní mé hry ${name} mě nebavilo. Co se stalo: ${words2} Nejdřív si přečti stránky v ${folder} a podívej se na hru. Řekni mi nejpravděpodobnější příčinu a pak ukaž dva nebo tři způsoby nápravy i to, jak by každý vypadal. Než cokoli změníš, jeden si vyberu, nebo žádný.`;
+      case "de":
+        return `Ich habe mein Spiel ${name} gespielt, und es hat keinen Spaß gemacht. Was passiert ist: ${words2} Lies zuerst die Seiten in ${folder} und sieh dir das Spiel an. Nenn mir die wahrscheinlichste Ursache und zeig mir dann zwei oder drei Wege, es zu beheben, und wie jeder aussehen würde. Ich wähle einen oder keinen, bevor du etwas änderst.`;
+      case "es":
+        return `Jugué a mi juego ${name} y no fue divertido. Lo que pasó: ${words2} Lee primero las páginas de ${folder} y mira el juego. Dime la causa más probable y luego muéstrame dos o tres formas de arreglarlo, con cómo quedaría cada una. Yo elijo una, o ninguna, antes de que cambies nada.`;
+      case "fr":
+        return `J’ai joué à mon jeu ${name} et ce n’était pas amusant. Ce qui s’est passé : ${words2} Lis d’abord les pages dans ${folder} et regarde le jeu. Dis-moi la cause la plus probable, puis montre-moi deux ou trois façons de corriger, avec ce que chacune donnerait. J’en choisis une, ou aucune, avant que tu changes quoi que ce soit.`;
+      case "ja":
+        return `自分のゲーム「${name}」を遊びましたが、楽しくありませんでした。起きたこと：${words2} まず ${folder} のページを読み、ゲームを見てください。一番ありそうな原因を教え、直し方を2つか3つ、それぞれどう見えるかと一緒に示してください。何かを変える前に、私が1つ選ぶか、どれも選ばないかを決めます。`;
+      case "ko":
+        return `제 게임 ${name}을(를) 플레이했는데 재미가 없었어요. 있었던 일: ${words2} 먼저 ${folder}의 페이지를 읽고 게임을 살펴봐 주세요. 가장 가능성 높은 원인을 알려 주고, 고치는 방법 두세 가지를 각각 어떤 모습이 될지와 함께 보여 주세요. 무엇이든 바꾸기 전에 제가 하나를 고르거나 고르지 않을게요.`;
+      case "pl":
+        return `Po zagraniu w moją grę ${name} okazało się, że nie jest fajna. Co się stało: ${words2} Najpierw przeczytaj strony w ${folder} i obejrzyj grę. Podaj najbardziej prawdopodobną przyczynę, a potem pokaż dwa lub trzy sposoby naprawy i jak każdy by wyglądał. Wybiorę jeden albo żaden, zanim cokolwiek zmienisz.`;
+      case "pt-BR":
+        return `Joguei meu jogo ${name} e não foi divertido. O que aconteceu: ${words2} Leia primeiro as páginas em ${folder} e veja o jogo. Diga a causa mais provável e depois mostre duas ou três formas de corrigir, com como cada uma ficaria. Eu escolho uma, ou nenhuma, antes de você mudar qualquer coisa.`;
+      case "ru":
+        return `Играть в мою игру ${name} оказалось невесело. Что произошло: ${words2} Сначала прочитай страницы в ${folder} и посмотри игру. Назови самую вероятную причину, а потом покажи два-три способа исправить и как будет выглядеть каждый. Я выберу один или ни одного, прежде чем ты что-то изменишь.`;
+      case "vi":
+        return `Tôi đã chơi trò chơi ${name} của mình và nó không vui. Chuyện đã xảy ra: ${words2} Hãy đọc các trang trong ${folder} và xem trò chơi trước. Cho tôi biết nguyên nhân dễ xảy ra nhất, rồi cho tôi xem hai hoặc ba cách sửa, kèm hình dung của mỗi cách. Tôi sẽ chọn một, hoặc không chọn, trước khi bạn thay đổi bất cứ điều gì.`;
+      case "zh-Hans":
+        return `我玩了我的游戏“${name}”，但不好玩。发生的事：${words2} 请先阅读 ${folder} 里的页面并看看游戏。告诉我最可能的原因，再给我看两三种修改办法，以及每种会是什么样子。在你改动任何东西之前，由我选一种，或者都不选。`;
+      case "zh-Hant":
+        return `我玩了我的遊戲「${name}」，但不好玩。發生的事：${words2} 請先閱讀 ${folder} 裡的頁面並看看遊戲。告訴我最可能的原因，再給我看兩三種修改辦法，以及每種會是什麼樣子。在你改動任何東西之前，由我選一種，或者都不選。`;
+      case "en-XA":
+        return `[Î þļáýéð ɱý ĝáɱé ${name} áñð îţ ŵáš ñöţ ƒûñ. Ŵĥáţ ĥáþþéñéð: ${words2} Ŕéáð ţĥé þáĝéš îñ ${folder} áñð ļööķ áţ ţĥé ĝáɱé ƒîŕšţ. Ţéļļ ɱé ţĥé ɱöšţ ļîķéļý çáûšé, ţĥéñ šĥöŵ ɱé ţŵö öŕ ţĥŕéé ŵáýš ţö ƒîẋ îţ, ŵîţĥ ŵĥáţ éáçĥ ŵöûļð ļööķ ļîķé. Î þîçķ öñé, öŕ ñöñé, ƀéƒöŕé ýöû çĥáñĝé áñýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I played my game ‬${name}‮ and it was not fun. What happened: ‬${words2}‮ Read the pages in ‬${folder}‮ and look at the game first. Tell me the most likely cause, then show me two or three ways to fix it, with what each would look like. I pick one, or none, before you change anything.‬`;
+    }
+    return `I played my game ${name} and it was not fun. What happened: ${words2} Read the pages in ${folder} and look at the game first. Tell me the most likely cause, then show me two or three ways to fix it, with what each would look like. I pick one, or none, before you change anything.`;
+  }
   function gameDraftPlan(input2) {
     const folder = input2.folder;
     const name = input2.name;
@@ -105923,6 +106452,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Also a strong match:`;
   }
+  function gameEngineChoose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر`;
+      case "cs":
+        return `Vybrat`;
+      case "de":
+        return `Auswählen`;
+      case "es":
+        return `Elegir`;
+      case "fr":
+        return `Choisir`;
+      case "ja":
+        return `選ぶ`;
+      case "ko":
+        return `고르기`;
+      case "pl":
+        return `Wybierz`;
+      case "pt-BR":
+        return `Escolher`;
+      case "ru":
+        return `Выбрать`;
+      case "vi":
+        return `Chọn`;
+      case "zh-Hans":
+        return `选择`;
+      case "zh-Hant":
+        return `選擇`;
+      case "en-XA":
+        return `[Þîçķ ~~]`;
+      case "ar-XB":
+        return `‮Pick‬`;
+    }
+    return `Pick`;
+  }
   function gameEngineChosen() {
     switch (currentLanguage()) {
       case "ar":
@@ -106132,6 +106696,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Build it with plain code‬`;
     }
     return `Build it with plain code`;
+  }
+  function gameEngineOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُختر بعد. إلى أن تختار، تُفتح لعبتك في أي متصفح.`;
+      case "cs":
+        return `Zatím nevybráno. Do té doby se hra otevře v každém prohlížeči.`;
+      case "de":
+        return `Noch nicht gewählt. Bis du wählst, läuft dein Spiel in jedem Browser.`;
+      case "es":
+        return `Sin elegir. Hasta que elijas, tu juego se abre en cualquier navegador.`;
+      case "fr":
+        return `Pas encore choisi. En attendant, votre jeu s’ouvre dans n’importe quel navigateur.`;
+      case "ja":
+        return `まだ選んでいません。選ぶまでは、どのブラウザーでも開くゲームになります。`;
+      case "ko":
+        return `아직 고르지 않았어요. 고르기 전까지는 어떤 브라우저에서나 열리게 만들어요.`;
+      case "pl":
+        return `Nie wybrano. Do tego czasu gra otwiera się w każdej przeglądarce.`;
+      case "pt-BR":
+        return `Não escolhido. Até você escolher, seu jogo abre em qualquer navegador.`;
+      case "ru":
+        return `Не выбрано. Пока вы не выбрали, игра открывается в любом браузере.`;
+      case "vi":
+        return `Chưa chọn. Đến khi bạn chọn, trò chơi mở được trong mọi trình duyệt.`;
+      case "zh-Hans":
+        return `还没选。在你选之前，游戏可以在任何浏览器里打开。`;
+      case "zh-Hant":
+        return `還沒選。在你選之前，遊戲可以在任何瀏覽器裡開啟。`;
+      case "en-XA":
+        return `[Ñöţ þîçķéð. Ûñţîļ ýöû þîçķ, ýöûŕ ĝáɱé îš ɱáðé ţö öþéñ îñ áñý ƀŕöŵšéŕ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not picked. Until you pick, your game is made to open in any browser.‬`;
+    }
+    return `Not picked. Until you pick, your game is made to open in any browser.`;
   }
   function gameEngineOther() {
     switch (currentLanguage()) {
@@ -106344,6 +106943,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `See all ${count} that I know`;
   }
+  function gameEngineRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بماذا نبنيها`;
+      case "cs":
+        return `V čem ji postavit`;
+      case "de":
+        return `Womit wir es bauen`;
+      case "es":
+        return `Con qué construirlo`;
+      case "fr":
+        return `Avec quoi le construire`;
+      case "ja":
+        return `何で作るか`;
+      case "ko":
+        return `무엇으로 만들지`;
+      case "pl":
+        return `Czym ją budujemy`;
+      case "pt-BR":
+        return `Com o que construir`;
+      case "ru":
+        return `На чём её делать`;
+      case "vi":
+        return `Dùng gì để làm`;
+      case "zh-Hans":
+        return `用什么来做`;
+      case "zh-Hant":
+        return `用什麼來做`;
+      case "en-XA":
+        return `[Ŵĥáţ ţö ƀûîļð îţ ŵîţĥ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What to build it with‬`;
+    }
+    return `What to build it with`;
+  }
   function gameEngineTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -106449,6 +107083,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮An engine is the program that builds and runs your game. I suggest by what your game needs, never by price.‬`;
     }
     return `An engine is the program that builds and runs your game. I suggest by what your game needs, never by price.`;
+  }
+  function gameFarBegun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في بدايتها`;
+      case "cs":
+        return `Sotva začatá`;
+      case "de":
+        return `Gerade erst begonnen`;
+      case "es":
+        return `Recién empezado`;
+      case "fr":
+        return `À peine commencé`;
+      case "ja":
+        return `始めたばかり`;
+      case "ko":
+        return `이제 막 시작함`;
+      case "pl":
+        return `Dopiero zaczęta`;
+      case "pt-BR":
+        return `Mal começou`;
+      case "ru":
+        return `Только начата`;
+      case "vi":
+        return `Mới bắt đầu`;
+      case "zh-Hans":
+        return `刚开始`;
+      case "zh-Hant":
+        return `剛開始`;
+      case "en-XA":
+        return `[Ĵûšţ ƀéĝûñ ~~~~]`;
+      case "ar-XB":
+        return `‮Just begun‬`;
+    }
+    return `Just begun`;
+  }
+  function gameFarBegunSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتحرك فيها بعض الأشياء`;
+      case "cs":
+        return `Pár věcí se hýbe`;
+      case "de":
+        return `Ein paar Dinge bewegen sich`;
+      case "es":
+        return `Se mueven algunas cosas`;
+      case "fr":
+        return `Quelques éléments bougent`;
+      case "ja":
+        return `いくつか動く`;
+      case "ko":
+        return `몇 가지가 움직임`;
+      case "pl":
+        return `Kilka rzeczy się rusza`;
+      case "pt-BR":
+        return `Algumas coisas se mexem`;
+      case "ru":
+        return `Кое-что движется`;
+      case "vi":
+        return `Vài thứ đã chuyển động`;
+      case "zh-Hans":
+        return `有些东西会动`;
+      case "zh-Hant":
+        return `有些東西會動`;
+      case "en-XA":
+        return `[Å ƒéŵ ţĥîñĝš ɱöṽé ~~~~~~]`;
+      case "ar-XB":
+        return `‮A few things move‬`;
+    }
+    return `A few things move`;
+  }
+  function gameFarNearly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شبه مكتملة`;
+      case "cs":
+        return `Skoro hotová`;
+      case "de":
+        return `Fast fertig`;
+      case "es":
+        return `Casi terminado`;
+      case "fr":
+        return `Presque fini`;
+      case "ja":
+        return `ほぼ完成`;
+      case "ko":
+        return `거의 완성`;
+      case "pl":
+        return `Prawie gotowa`;
+      case "pt-BR":
+        return `Quase pronto`;
+      case "ru":
+        return `Почти готова`;
+      case "vi":
+        return `Gần xong`;
+      case "zh-Hans":
+        return `快完成了`;
+      case "zh-Hant":
+        return `快完成了`;
+      case "en-XA":
+        return `[Ñéáŕļý ðöñé ~~~~]`;
+      case "ar-XB":
+        return `‮Nearly done‬`;
+    }
+    return `Nearly done`;
+  }
+  function gameFarNearlySub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج إلى صقل`;
+      case "cs":
+        return `Potřebuje doladit`;
+      case "de":
+        return `Der Feinschliff fehlt`;
+      case "es":
+        return `Le falta pulirse`;
+      case "fr":
+        return `Il manque les finitions`;
+      case "ja":
+        return `仕上げが必要`;
+      case "ko":
+        return `다듬기가 필요함`;
+      case "pl":
+        return `Trzeba ją doszlifować`;
+      case "pt-BR":
+        return `Falta polir`;
+      case "ru":
+        return `Нужна доводка`;
+      case "vi":
+        return `Cần trau chuốt`;
+      case "zh-Hans":
+        return `还需要打磨`;
+      case "zh-Hant":
+        return `還需要打磨`;
+      case "en-XA":
+        return `[Îţ ñééðš þöļîšĥ ~~~~~]`;
+      case "ar-XB":
+        return `‮It needs polish‬`;
+    }
+    return `It needs polish`;
+  }
+  function gameFarPlays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنني لعبها`;
+      case "cs":
+        return `Dá se hrát`;
+      case "de":
+        return `Ich kann es spielen`;
+      case "es":
+        return `Puedo jugarlo`;
+      case "fr":
+        return `Je peux y jouer`;
+      case "ja":
+        return `遊べる`;
+      case "ko":
+        return `플레이할 수 있음`;
+      case "pl":
+        return `Da się grać`;
+      case "pt-BR":
+        return `Dá para jogar`;
+      case "ru":
+        return `В неё можно играть`;
+      case "vi":
+        return `Tôi chơi được rồi`;
+      case "zh-Hans":
+        return `已经能玩`;
+      case "zh-Hant":
+        return `已經能玩`;
+      case "en-XA":
+        return `[Î çáñ þļáý îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮I can play it‬`;
+    }
+    return `I can play it`;
+  }
+  function gameFarPlaysSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعض الأجزاء تعمل`;
+      case "cs":
+        return `Některé části fungují`;
+      case "de":
+        return `Manches funktioniert`;
+      case "es":
+        return `Funcionan algunas partes`;
+      case "fr":
+        return `Certaines parties marchent`;
+      case "ja":
+        return `一部は動く`;
+      case "ko":
+        return `일부가 작동함`;
+      case "pl":
+        return `Niektóre części działają`;
+      case "pt-BR":
+        return `Algumas partes funcionam`;
+      case "ru":
+        return `Часть работает`;
+      case "vi":
+        return `Một số phần hoạt động`;
+      case "zh-Hans":
+        return `部分功能可用`;
+      case "zh-Hant":
+        return `部分功能可用`;
+      case "en-XA":
+        return `[Šöɱé þáŕţš ŵöŕķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Some parts work‬`;
+    }
+    return `Some parts work`;
+  }
+  function gameFarTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى أين وصلت؟`;
+      case "cs":
+        return `Jak je daleko?`;
+      case "de":
+        return `Wie weit ist es?`;
+      case "es":
+        return `¿Cómo va de avanzado?`;
+      case "fr":
+        return `Où en est-il ?`;
+      case "ja":
+        return `どこまでできていますか？`;
+      case "ko":
+        return `얼마나 만들었나요?`;
+      case "pl":
+        return `Jak daleko jest?`;
+      case "pt-BR":
+        return `Em que ponto ele está?`;
+      case "ru":
+        return `Насколько она готова?`;
+      case "vi":
+        return `Đã làm đến đâu?`;
+      case "zh-Hans":
+        return `做到哪一步了？`;
+      case "zh-Hant":
+        return `做到哪一步了？`;
+      case "en-XA":
+        return `[Ĥöŵ ƒáŕ îš îţ? ~~~~~]`;
+      case "ar-XB":
+        return `‮How far is it?‬`;
+    }
+    return `How far is it?`;
   }
   function gameFeatureBigWorld() {
     switch (currentLanguage()) {
@@ -107045,6 +107924,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When two choices look equal, this feeling decides.`;
   }
+  function gameFileFromWeb() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أستطع أخذ هذه الصورة من صفحة الويب. احفظها على جهازك أولًا ثم أفلتها هنا.`;
+      case "cs":
+        return `Tento obrázek se z webové stránky nepodařilo vzít. Nejdřív ho uložte do počítače a pak ho sem přetáhněte.`;
+      case "de":
+        return `Dieses Bild konnte ich nicht von der Webseite übernehmen. Speichere es zuerst auf deinem Computer und zieh es dann hierher.`;
+      case "es":
+        return `No pude tomar esta imagen de la página web. Guárdala primero en tu ordenador y suéltala aquí.`;
+      case "fr":
+        return `Je n’ai pas pu prendre cette image depuis la page web. Enregistrez-la d’abord sur votre ordinateur, puis déposez-la ici.`;
+      case "ja":
+        return `このウェブページの画像は取り込めませんでした。先にパソコンに保存してから、ここにドロップしてください。`;
+      case "ko":
+        return `웹페이지에서 이 그림을 가져오지 못했어요. 먼저 컴퓨터에 저장한 뒤 여기에 놓아 주세요.`;
+      case "pl":
+        return `Nie mogę pobrać tego obrazu ze strony. Zapisz go najpierw na komputerze, a potem upuść tutaj.`;
+      case "pt-BR":
+        return `Não consegui pegar esta imagem da página da web. Salve no seu computador primeiro e depois solte aqui.`;
+      case "ru":
+        return `Не удалось взять картинку с веб-страницы. Сначала сохраните её на компьютере, потом перетащите сюда.`;
+      case "vi":
+        return `Tôi không lấy được ảnh này từ trang web. Hãy lưu vào máy trước, rồi thả vào đây.`;
+      case "zh-Hans":
+        return `没能从网页取到这张图片。请先保存到电脑，再拖到这里。`;
+      case "zh-Hant":
+        return `沒能從網頁取得這張圖片。請先儲存到電腦，再拖到這裡。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ţáķé ţĥîš þîçţûŕé ƒŕöɱ ţĥé ŵéƀ þáĝé. Šáṽé îţ öñ ýöûŕ çöɱþûţéŕ ƒîŕšţ, ţĥéñ ðŕöþ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not take this picture from the web page. Save it on your computer first, then drop it here.‬`;
+    }
+    return `I could not take this picture from the web page. Save it on your computer first, then drop it here.`;
+  }
+  function gameFileNotTaken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أستقبل الملفات فقط، واحدًا واحدًا. لا يعمل المجلد أو الاختصار هنا.`;
+      case "cs":
+        return `Beru jen soubory, jeden po druhém. Složka ani zástupce tu nefunguje.`;
+      case "de":
+        return `Ich kann nur einzelne Dateien nehmen. Ein Ordner oder eine Verknüpfung geht hier nicht.`;
+      case "es":
+        return `Solo puedo tomar archivos, uno a uno. Una carpeta o un acceso directo no funciona aquí.`;
+      case "fr":
+        return `Je ne peux prendre que des fichiers, un par un. Un dossier ou un raccourci ne marche pas ici.`;
+      case "ja":
+        return `受け取れるのはファイルだけです。フォルダーやショートカットは使えません。`;
+      case "ko":
+        return `파일만 하나씩 받을 수 있어요. 폴더나 바로가기는 여기서 쓸 수 없어요.`;
+      case "pl":
+        return `Przyjmuję tylko pliki, po jednym. Folder ani skrót tu nie zadziała.`;
+      case "pt-BR":
+        return `Só consigo receber arquivos, um por um. Uma pasta ou um atalho não funciona aqui.`;
+      case "ru":
+        return `Я беру только файлы, по одному. Папка или ярлык здесь не подойдут.`;
+      case "vi":
+        return `Tôi chỉ nhận từng tệp một. Thư mục hoặc lối tắt không dùng được ở đây.`;
+      case "zh-Hans":
+        return `我只能接收单个文件。文件夹或快捷方式在这里不行。`;
+      case "zh-Hant":
+        return `我只能接收單一檔案。資料夾或捷徑在這裡不行。`;
+      case "en-XA":
+        return `[Î çáñ öñļý ţáķé ƒîļéš, öñé ƀý öñé. Å ƒöļðéŕ öŕ á šĥöŕţçûţ ðöéš ñöţ ŵöŕķ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I can only take files, one by one. A folder or a shortcut does not work here.‬`;
+    }
+    return `I can only take files, one by one. A folder or a shortcut does not work here.`;
+  }
+  function gameFilesAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملفات المضافة`;
+      case "cs":
+        return `Přidané soubory`;
+      case "de":
+        return `Hinzugefügte Dateien`;
+      case "es":
+        return `Archivos añadidos`;
+      case "fr":
+        return `Fichiers ajoutés`;
+      case "ja":
+        return `追加したファイル`;
+      case "ko":
+        return `추가한 파일`;
+      case "pl":
+        return `Dodane pliki`;
+      case "pt-BR":
+        return `Arquivos adicionados`;
+      case "ru":
+        return `Добавленные файлы`;
+      case "vi":
+        return `Tệp đã thêm`;
+      case "zh-Hans":
+        return `已添加的文件`;
+      case "zh-Hant":
+        return `已加入的檔案`;
+      case "en-XA":
+        return `[Åððéð ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Added files‬`;
+    }
+    return `Added files`;
+  }
   function gameFilesAt(input2) {
     const folder = input2.folder;
     switch (currentLanguage()) {
@@ -107080,6 +108064,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your answers are saved in ‬${folder}`;
     }
     return `Your answers are saved in ${folder}`;
+  }
+  function gameFilesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صور وملفات`;
+      case "cs":
+        return `Obrázky a soubory`;
+      case "de":
+        return `Bilder und Dateien`;
+      case "es":
+        return `Imágenes y archivos`;
+      case "fr":
+        return `Images et fichiers`;
+      case "ja":
+        return `画像とファイル`;
+      case "ko":
+        return `그림과 파일`;
+      case "pl":
+        return `Obrazy i pliki`;
+      case "pt-BR":
+        return `Imagens e arquivos`;
+      case "ru":
+        return `Картинки и файлы`;
+      case "vi":
+        return `Ảnh và tệp`;
+      case "zh-Hans":
+        return `图片和文件`;
+      case "zh-Hant":
+        return `圖片和檔案`;
+      case "en-XA":
+        return `[Þîçţûŕéš áñð ƒîļéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Pictures and files‬`;
+    }
+    return `Pictures and files`;
+  }
+  function gameFilesTooBig(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكبر من 50 ميغابايت، لذلك تركتها: ${names}. ملفاتك الأخرى باقية.`;
+      case "cs":
+        return `Větší než 50 MB, proto vynecháno: ${names}. Ostatní soubory zůstaly.`;
+      case "de":
+        return `Größer als 50 MB, deshalb weggelassen: ${names}. Deine anderen Dateien sind da.`;
+      case "es":
+        return `Más de 50 MB, así que no lo añadí: ${names}. Tus otros archivos siguen aquí.`;
+      case "fr":
+        return `Plus de 50 Mo, donc non ajouté : ${names}. Vos autres fichiers sont gardés.`;
+      case "ja":
+        return `50 MB を超えるため追加しませんでした：${names}。ほかのファイルは残っています。`;
+      case "ko":
+        return `50MB가 넘어서 뺐어요: ${names}. 다른 파일은 그대로 있어요.`;
+      case "pl":
+        return `Ponad 50 MB, więc pominięto: ${names}. Pozostałe pliki zostały.`;
+      case "pt-BR":
+        return `Maior que 50 MB, então deixei de fora: ${names}. Seus outros arquivos continuam aqui.`;
+      case "ru":
+        return `Больше 50 МБ, поэтому не добавлено: ${names}. Остальные файлы на месте.`;
+      case "vi":
+        return `Lớn hơn 50 MB nên tôi bỏ qua: ${names}. Các tệp khác vẫn còn.`;
+      case "zh-Hans":
+        return `超过 50 MB，所以没有添加：${names}。其他文件都还在。`;
+      case "zh-Hant":
+        return `超過 50 MB，所以沒有加入：${names}。其他檔案都還在。`;
+      case "en-XA":
+        return `[Ļáŕĝéŕ ţĥáñ 50 ṀƁ, šö Î ļéƒţ îţ öûţ: ${names}. Ýöûŕ öţĥéŕ ƒîļéš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Larger than 50 MB, so I left it out: ‬${names}‮. Your other files are kept.‬`;
+    }
+    return `Larger than 50 MB, so I left it out: ${names}. Your other files are kept.`;
+  }
+  function gameFilesWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مكان ملاحظات لعبتك`;
+      case "cs":
+        return `Kde jsou poznámky ke hře`;
+      case "de":
+        return `Wo die Notizen zu deinem Spiel liegen`;
+      case "es":
+        return `Dónde están las notas de tu juego`;
+      case "fr":
+        return `Où sont les notes de votre jeu`;
+      case "ja":
+        return `ゲームのメモの場所`;
+      case "ko":
+        return `게임 메모가 있는 곳`;
+      case "pl":
+        return `Gdzie są notatki o grze`;
+      case "pt-BR":
+        return `Onde ficam as notas do seu jogo`;
+      case "ru":
+        return `Где лежат заметки об игре`;
+      case "vi":
+        return `Nơi lưu ghi chú của trò chơi`;
+      case "zh-Hans":
+        return `游戏笔记放在哪里`;
+      case "zh-Hant":
+        return `遊戲筆記放在哪裡`;
+      case "en-XA":
+        return `[Ŵĥéŕé ýöûŕ ĝáɱé'š ñöţéš áŕé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where your game's notes are‬`;
+    }
+    return `Where your game's notes are`;
   }
   function gameFirstVersionTask(input2) {
     const name = input2.name;
@@ -107152,6 +108242,673 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I cannot write to ‬${path}‮, because it is a link or a file. Rename it, then try again.‬`;
     }
     return `I cannot write to ${path}, because it is a link or a file. Rename it, then try again.`;
+  }
+  function gameFoundAdds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.`;
+      case "cs":
+        return `Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.`;
+      case "de":
+        return `Ich lege einen Ordner „game“ für unsere Notizen an und führe einen Verlauf, falls dein Projekt keinen hat. Deine eigenen Dateien bleiben, wie sie sind.`;
+      case "es":
+        return `Añado una carpeta llamada «game» para nuestras notas y guardo un historial si tu proyecto no tiene. Tus archivos se quedan como están.`;
+      case "fr":
+        return `J’ajoute un dossier « game » pour nos notes, et je garde un historique si votre projet n’en a pas. Vos fichiers restent tels quels.`;
+      case "ja":
+        return `メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。`;
+      case "ko":
+        return `메모를 위해 ‘game’ 폴더 하나를 추가하고, 프로젝트에 기록이 없으면 만들어요. 원래 파일은 그대로 둬요.`;
+      case "pl":
+        return `Dodam jeden folder „game” na nasze notatki i zacznę historię, jeśli projekt jej nie ma. Twoje pliki zostają bez zmian.`;
+      case "pt-BR":
+        return `Eu adiciono uma pasta chamada “game” para nossas notas e guardo um histórico se o seu projeto não tiver. Seus arquivos ficam como estão.`;
+      case "ru":
+        return `Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.`;
+      case "vi":
+        return `Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。`;
+      case "zh-Hant":
+        return `我會加一個名為「game」的資料夾來放筆記，如果專案沒有歷史記錄就建一個。你自己的檔案保持不變。`;
+      case "en-XA":
+        return `[Î áðð öñé ƒöļðéŕ ñáɱéð “ĝáɱé” ƒöŕ öûŕ ñöţéš, áñð ķééþ á ĥîšţöŕý îƒ ýöûŕ þŕöĵéçţ ĥáš ñöñé. Ýöûŕ öŵñ ƒîļéš šţáý áš ţĥéý áŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.‬`;
+    }
+    return `I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.`;
+  }
+  function gameFoundEngine(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستخدم ${engine}.`;
+      case "cs":
+        return `Používá ${engine}.`;
+      case "de":
+        return `Es nutzt ${engine}.`;
+      case "es":
+        return `Usa ${engine}.`;
+      case "fr":
+        return `Il utilise ${engine}.`;
+      case "ja":
+        return `${engine} を使っています。`;
+      case "ko":
+        return `${engine}을(를) 사용해요.`;
+      case "pl":
+        return `Używa ${engine}.`;
+      case "pt-BR":
+        return `Ele usa ${engine}.`;
+      case "ru":
+        return `Она сделана на ${engine}.`;
+      case "vi":
+        return `Trò chơi dùng ${engine}.`;
+      case "zh-Hans":
+        return `它使用 ${engine}。`;
+      case "zh-Hant":
+        return `它使用 ${engine}。`;
+      case "en-XA":
+        return `[Îţ ûšéš ${engine}. ~~~]`;
+      case "ar-XB":
+        return `‮It uses ‬${engine}‮.‬`;
+    }
+    return `It uses ${engine}.`;
+  }
+  function gameFoundNoEngine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أعرف بماذا بُنيت. لا بأس.`;
+      case "cs":
+        return `Nevím, v čem je postavená. To nevadí.`;
+      case "de":
+        return `Ich weiß nicht, womit es gebaut ist. Das macht nichts.`;
+      case "es":
+        return `No sé con qué está hecho. No pasa nada.`;
+      case "fr":
+        return `Je ne sais pas avec quoi il est construit. Ce n’est pas grave.`;
+      case "ja":
+        return `何で作られているか分かりません。問題ありません。`;
+      case "ko":
+        return `무엇으로 만들었는지 모르겠어요. 괜찮아요.`;
+      case "pl":
+        return `Nie wiem, czym jest zbudowana. To nic.`;
+      case "pt-BR":
+        return `Não sei com o que foi feito. Tudo bem.`;
+      case "ru":
+        return `Я не знаю, на чём она сделана. Это не страшно.`;
+      case "vi":
+        return `Tôi không biết nó được làm bằng gì. Không sao cả.`;
+      case "zh-Hans":
+        return `我不知道它是用什么做的。没关系。`;
+      case "zh-Hant":
+        return `我不知道它是用什麼做的。沒關係。`;
+      case "en-XA":
+        return `[Î ðö ñöţ ķñöŵ ŵĥáţ îţ îš ƀûîļţ ŵîţĥ. Ţĥáţ îš ƒîñé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I do not know what it is built with. That is fine.‬`;
+    }
+    return `I do not know what it is built with. That is fine.`;
+  }
+  function gameFoundOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الاستوديو`;
+      case "cs":
+        return `Otevřít moje studio`;
+      case "de":
+        return `Mein Studio öffnen`;
+      case "es":
+        return `Abrir mi estudio`;
+      case "fr":
+        return `Ouvrir mon studio`;
+      case "ja":
+        return `スタジオを開く`;
+      case "ko":
+        return `내 스튜디오 열기`;
+      case "pl":
+        return `Otwórz moje studio`;
+      case "pt-BR":
+        return `Abrir meu estúdio`;
+      case "ru":
+        return `Открыть мою студию`;
+      case "vi":
+        return `Mở studio của tôi`;
+      case "zh-Hans":
+        return `打开我的工作室`;
+      case "zh-Hant":
+        return `開啟我的工作室`;
+      case "en-XA":
+        return `[Öþéñ ɱý šţûðîö ~~~~~]`;
+      case "ar-XB":
+        return `‮Open my studio‬`;
+    }
+    return `Open my studio`;
+  }
+  function gameFoundOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليست هذه`;
+      case "cs":
+        return `Tahle ne`;
+      case "de":
+        return `Nicht dieses`;
+      case "es":
+        return `Este no`;
+      case "fr":
+        return `Pas celui-ci`;
+      case "ja":
+        return `これではない`;
+      case "ko":
+        return `이게 아니에요`;
+      case "pl":
+        return `To nie ta`;
+      case "pt-BR":
+        return `Não é este`;
+      case "ru":
+        return `Не эта`;
+      case "vi":
+        return `Không phải cái này`;
+      case "zh-Hans":
+        return `不是这个`;
+      case "zh-Hant":
+        return `不是這個`;
+      case "en-XA":
+        return `[Ñöţ ţĥîš öñé ~~~~]`;
+      case "ar-XB":
+        return `‮Not this one‬`;
+    }
+    return `Not this one`;
+  }
+  function gameFoundTitle(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وجدت ${name}`;
+      case "cs":
+        return `Nalezeno: ${name}`;
+      case "de":
+        return `Ich habe ${name} gefunden`;
+      case "es":
+        return `Encontré ${name}`;
+      case "fr":
+        return `J’ai trouvé ${name}`;
+      case "ja":
+        return `${name} を見つけました`;
+      case "ko":
+        return `${name}을(를) 찾았어요`;
+      case "pl":
+        return `Mam: ${name}`;
+      case "pt-BR":
+        return `Encontrei ${name}`;
+      case "ru":
+        return `Нашлась игра: ${name}`;
+      case "vi":
+        return `Tôi tìm thấy ${name}`;
+      case "zh-Hans":
+        return `我找到了 ${name}`;
+      case "zh-Hant":
+        return `我找到了 ${name}`;
+      case "en-XA":
+        return `[Î ƒöûñð ${name} ~~~]`;
+      case "ar-XB":
+        return `‮I found ‬${name}`;
+    }
+    return `I found ${name}`;
+  }
+  function gameFreshFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أجد أفكارًا جديدة هذه المرة. اضغط الزر مجددًا، أو صف فكرتك.`;
+      case "cs":
+        return `Tentokrát mě nic nového nenapadlo. Stiskněte tlačítko znovu, nebo popište vlastní.`;
+      case "de":
+        return `Diesmal sind mir keine neuen eingefallen. Drück den Knopf noch einmal oder beschreib deine eigene Antwort.`;
+      case "es":
+        return `Esta vez no se me ocurrieron nuevas. Pulsa el botón otra vez o describe la tuya.`;
+      case "fr":
+        return `Je n’ai rien trouvé de nouveau cette fois. Appuyez encore sur le bouton, ou décrivez le vôtre.`;
+      case "ja":
+        return `今回は新しい案が出ませんでした。もう一度ボタンを押すか、自分の言葉で書いてください。`;
+      case "ko":
+        return `이번에는 새로운 것을 떠올리지 못했어요. 버튼을 다시 누르거나 직접 설명해 주세요.`;
+      case "pl":
+        return `Tym razem nic nowego nie przyszło mi do głowy. Naciśnij przycisk jeszcze raz albo opisz własną odpowiedź.`;
+      case "pt-BR":
+        return `Não consegui pensar em novas desta vez. Aperte o botão de novo ou descreva a sua.`;
+      case "ru":
+        return `В этот раз ничего нового не придумалось. Нажмите кнопку ещё раз или опишите свой вариант.`;
+      case "vi":
+        return `Lần này tôi chưa nghĩ ra cái mới. Bấm lại nút, hoặc tự mô tả.`;
+      case "zh-Hans":
+        return `这次没想出新的。请再按一次按钮，或者自己描述。`;
+      case "zh-Hant":
+        return `這次沒想出新的。請再按一次按鈕，或者自己描述。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ţĥîñķ öƒ ñéŵ öñéš ţĥîš ţîɱé. Þŕéšš ţĥé ƀûţţöñ áĝáîñ, öŕ ðéšçŕîƀé ýöûŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not think of new ones this time. Press the button again, or describe your own.‬`;
+    }
+    return `I could not think of new ones this time. Press the button again, or describe your own.`;
+  }
+  function gameFreshIdeas() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطني بعض الأفكار`;
+      case "cs":
+        return `Dejte mi pár nápadů`;
+      case "de":
+        return `Gib mir ein paar Ideen`;
+      case "es":
+        return `Dame algunas ideas`;
+      case "fr":
+        return `Donnez-moi des idées`;
+      case "ja":
+        return `アイデアをいくつか見る`;
+      case "ko":
+        return `아이디어 몇 개 보기`;
+      case "pl":
+        return `Podaj mi kilka pomysłów`;
+      case "pt-BR":
+        return `Me dê algumas ideias`;
+      case "ru":
+        return `Дайте мне несколько идей`;
+      case "vi":
+        return `Cho tôi vài ý tưởng`;
+      case "zh-Hans":
+        return `给我一些点子`;
+      case "zh-Hant":
+        return `給我一些點子`;
+      case "en-XA":
+        return `[Ĝîṽé ɱé šöɱé îðéáš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Give me some ideas‬`;
+    }
+    return `Give me some ideas`;
+  }
+  function gameFreshNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج الخيارات الجديدة إلى ذكاء اصطناعي. اربط واحدًا من الإعدادات، الذكاء، أو صف فكرتك.`;
+      case "cs":
+        return `Na nové návrhy je potřeba AI. Připojte ji v Nastavení, Inteligence, nebo popište vlastní.`;
+      case "de":
+        return `Für neue Vorschläge braucht es eine KI. Verbinde eine unter Einstellungen, Intelligenz, oder beschreib deine eigene Antwort.`;
+      case "es":
+        return `Para proponer nuevas hace falta una IA. Conecta una en Ajustes, Inteligencia, o describe la tuya.`;
+      case "fr":
+        return `Il faut une IA pour en proposer de nouveaux. Connectez-en une dans Réglages, Intelligence, ou décrivez le vôtre.`;
+      case "ja":
+        return `新しい案には AI が必要です。設定の「インテリジェンス」で接続するか、自分の言葉で書いてください。`;
+      case "ko":
+        return `새로운 것을 만들려면 AI가 필요해요. 설정의 인텔리전스에서 연결하거나 직접 설명해 주세요.`;
+      case "pl":
+        return `Nowe propozycje wymagają AI. Połącz ją w Ustawieniach, Inteligencja, albo opisz własną odpowiedź.`;
+      case "pt-BR":
+        return `Para criar novas é preciso uma IA. Conecte uma em Configurações, Inteligência, ou descreva a sua.`;
+      case "ru":
+        return `Для новых вариантов нужен ИИ. Подключите его в разделе «Настройки», «Интеллект» или опишите свой вариант.`;
+      case "vi":
+        return `Cần có AI để nghĩ ra cái mới. Kết nối trong Cài đặt, Trí tuệ, hoặc tự mô tả.`;
+      case "zh-Hans":
+        return `想出新选项需要 AI。请在“设置”的“智能”中连接，或者自己描述。`;
+      case "zh-Hant":
+        return `想出新選項需要 AI。請在「設定」的「智慧」中連接，或者自己描述。`;
+      case "en-XA":
+        return `[Ñéŵ öñéš ñééð áñ ÅÎ. Çöññéçţ öñé îñ Šéţţîñĝš, Îñţéļļîĝéñçé, öŕ ðéšçŕîƀé ýöûŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New ones need an AI. Connect one in Settings, Intelligence, or describe your own.‬`;
+    }
+    return `New ones need an AI. Connect one in Settings, Intelligence, or describe your own.`;
+  }
+  function gameFreshThinking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أفكر في خيارات جديدة. يستغرق ذلك حتى دقيقة ويستخدم قليلًا من خطة الذكاء الاصطناعي لديك.`;
+      case "cs":
+        return `Vymýšlím nové. Trvá to až minutu a spotřebuje to trochu vašeho plánu AI.`;
+      case "de":
+        return `Ich denke mir neue aus. Das dauert bis zu einer Minute und verbraucht ein wenig von deinem KI-Abo.`;
+      case "es":
+        return `Pensando en nuevas. Tarda hasta un minuto y usa un poco de tu plan de IA.`;
+      case "fr":
+        return `Je cherche de nouveaux choix. Cela prend jusqu’à une minute et utilise un peu de votre abonnement IA.`;
+      case "ja":
+        return `新しい案を考えています。最長1分ほどで、AI プランを少し使います。`;
+      case "ko":
+        return `새로운 것을 생각하고 있어요. 최대 1분이 걸리고 AI 요금제를 조금 사용해요.`;
+      case "pl":
+        return `Wymyślam nowe. To potrwa do minuty i zużyje trochę twojego planu AI.`;
+      case "pt-BR":
+        return `Pensando em novas. Leva até um minuto e usa um pouco do seu plano de IA.`;
+      case "ru":
+        return `Придумываю новые. Это займёт до минуты и потратит немного вашего плана ИИ.`;
+      case "vi":
+        return `Đang nghĩ cái mới. Mất tối đa một phút và dùng một chút gói AI của bạn.`;
+      case "zh-Hans":
+        return `正在想新的。最多需要一分钟，会用掉一点你的 AI 套餐。`;
+      case "zh-Hant":
+        return `正在想新的。最多需要一分鐘，會用掉一點你的 AI 方案。`;
+      case "en-XA":
+        return `[Ţĥîñķîñĝ öƒ ñéŵ öñéš. Ţĥîš ţáķéš ûþ ţö á ɱîñûţé áñð ûšéš á ļîţţļé öƒ ýöûŕ ÅÎ þļáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Thinking of new ones. This takes up to a minute and uses a little of your AI plan.‬`;
+    }
+    return `Thinking of new ones. This takes up to a minute and uses a little of your AI plan.`;
+  }
+  function gameFreshTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيارات جديدة للعبتك`;
+      case "cs":
+        return `Nové, pro vaši hru`;
+      case "de":
+        return `Neu, für dein Spiel gemacht`;
+      case "es":
+        return `Nuevas, hechas para tu juego`;
+      case "fr":
+        return `De nouveaux choix, faits pour votre jeu`;
+      case "ja":
+        return `あなたのゲーム向けの新しい案`;
+      case "ko":
+        return `내 게임에 맞춘 새로운 선택지`;
+      case "pl":
+        return `Nowe, dla twojej gry`;
+      case "pt-BR":
+        return `Novas, feitas para o seu jogo`;
+      case "ru":
+        return `Новые, для вашей игры`;
+      case "vi":
+        return `Mới, dành cho trò chơi của bạn`;
+      case "zh-Hans":
+        return `为你的游戏想的新选项`;
+      case "zh-Hant":
+        return `為你的遊戲想的新選項`;
+      case "en-XA":
+        return `[Ñéŵ öñéš, ɱáðé ƒöŕ ýöûŕ ĝáɱé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New ones, made for your game‬`;
+    }
+    return `New ones, made for your game`;
+  }
+  function gameFunAlmost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقريبًا. غيّر شيئًا`;
+      case "cs":
+        return `Skoro. Něco změnit`;
+      case "de":
+        return `Fast. Etwas ändern`;
+      case "es":
+        return `Casi. Cambiar algo`;
+      case "fr":
+        return `Presque. Changer quelque chose`;
+      case "ja":
+        return `もう少し。何かを変える`;
+      case "ko":
+        return `거의 좋아요. 뭔가 바꾸기`;
+      case "pl":
+        return `Prawie. Zmień coś`;
+      case "pt-BR":
+        return `Quase. Mudar algo`;
+      case "ru":
+        return `Почти. Что-то изменить`;
+      case "vi":
+        return `Gần được. Đổi một chút`;
+      case "zh-Hans":
+        return `差一点。改点东西`;
+      case "zh-Hant":
+        return `差一點。改點東西`;
+      case "en-XA":
+        return `[Åļɱöšţ. Çĥáñĝé šöɱéţĥîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Almost. Change something‬`;
+    }
+    return `Almost. Change something`;
+  }
+  function gameFunFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العبها أولًا`;
+      case "cs":
+        return `Nejdřív si ji zahrajete`;
+      case "de":
+        return `Erst spielst du es`;
+      case "es":
+        return `Primero lo juegas`;
+      case "fr":
+        return `D’abord, vous y jouez`;
+      case "ja":
+        return `まず遊んでみてください`;
+      case "ko":
+        return `먼저 플레이해 보세요`;
+      case "pl":
+        return `Najpierw zagraj`;
+      case "pt-BR":
+        return `Primeiro você joga`;
+      case "ru":
+        return `Сначала вы поиграете`;
+      case "vi":
+        return `Trước tiên bạn chơi thử`;
+      case "zh-Hans":
+        return `你先玩一玩`;
+      case "zh-Hant":
+        return `你先玩一玩`;
+      case "en-XA":
+        return `[Ƒîŕšţ ýöû þļáý îţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮First you play it‬`;
+    }
+    return `First you play it`;
+  }
+  function gameFunGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم، خطط للعبة كلها`;
+      case "cs":
+        return `Ano, naplánovat celou hru`;
+      case "de":
+        return `Ja, das ganze Spiel planen`;
+      case "es":
+        return `Sí, planear todo el juego`;
+      case "fr":
+        return `Oui, planifier tout le jeu`;
+      case "ja":
+        return `はい、ゲーム全体を計画する`;
+      case "ko":
+        return `네, 게임 전체 계획하기`;
+      case "pl":
+        return `Tak, zaplanuj całą grę`;
+      case "pt-BR":
+        return `Sim, planejar o jogo inteiro`;
+      case "ru":
+        return `Да, спланировать всю игру`;
+      case "vi":
+        return `Có, lên kế hoạch cả trò chơi`;
+      case "zh-Hans":
+        return `是，规划整个游戏`;
+      case "zh-Hant":
+        return `是，規劃整個遊戲`;
+      case "en-XA":
+        return `[Ýéš, þļáñ ţĥé ŵĥöļé ĝáɱé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Yes, plan the whole game‬`;
+    }
+    return `Yes, plan the whole game`;
+  }
+  function gameFunNo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا، كانت مملة`;
+      case "cs":
+        return `Ne, nudila mě`;
+      case "de":
+        return `Nein, es hat mich gelangweilt`;
+      case "es":
+        return `No, me aburrió`;
+      case "fr":
+        return `Non, je me suis ennuyé`;
+      case "ja":
+        return `いいえ、退屈だった`;
+      case "ko":
+        return `아니요, 지루했어요`;
+      case "pl":
+        return `Nie, nuda`;
+      case "pt-BR":
+        return `Não, me entediou`;
+      case "ru":
+        return `Нет, было скучно`;
+      case "vi":
+        return `Không, tôi thấy chán`;
+      case "zh-Hans":
+        return `不，很无聊`;
+      case "zh-Hant":
+        return `不，很無聊`;
+      case "en-XA":
+        return `[Ñö, îţ ƀöŕéð ɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮No, it bored me‬`;
+    }
+    return `No, it bored me`;
+  }
+  function gameFunPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر واحدًا أولًا`;
+      case "cs":
+        return `Nejdřív vyberte`;
+      case "de":
+        return `Wähl zuerst eins aus`;
+      case "es":
+        return `Elige una primero`;
+      case "fr":
+        return `Choisissez d’abord`;
+      case "ja":
+        return `先に1つ選んでください`;
+      case "ko":
+        return `먼저 하나를 고르세요`;
+      case "pl":
+        return `Najpierw wybierz`;
+      case "pt-BR":
+        return `Escolha uma primeiro`;
+      case "ru":
+        return `Сначала выберите`;
+      case "vi":
+        return `Hãy chọn một mục trước`;
+      case "zh-Hans":
+        return `请先选一个`;
+      case "zh-Hant":
+        return `請先選一個`;
+      case "en-XA":
+        return `[Þîçķ öñé ƒîŕšţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Pick one first‬`;
+    }
+    return `Pick one first`;
+  }
+  function gameFunRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبرني إن كانت ممتعة`;
+      case "cs":
+        return `Řekněte mi, jestli je to zábava`;
+      case "de":
+        return `Sag mir, ob es Spaß macht`;
+      case "es":
+        return `Dime si es divertido`;
+      case "fr":
+        return `Dites-moi si c’est amusant`;
+      case "ja":
+        return `楽しいか教えてください`;
+      case "ko":
+        return `재미있는지 알려 주세요`;
+      case "pl":
+        return `Powiedz, czy jest fajna`;
+      case "pt-BR":
+        return `Me diga se é divertido`;
+      case "ru":
+        return `Скажите, весело ли это`;
+      case "vi":
+        return `Cho tôi biết có vui không`;
+      case "zh-Hans":
+        return `告诉我好不好玩`;
+      case "zh-Hant":
+        return `告訴我好不好玩`;
+      case "en-XA":
+        return `[Ţéļļ ɱé îƒ îţ îš ƒûñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell me if it is fun‬`;
+    }
+    return `Tell me if it is fun`;
+  }
+  function gameFunTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل كانت ممتعة؟`;
+      case "cs":
+        return `Byla to zábava?`;
+      case "de":
+        return `Hat es Spaß gemacht?`;
+      case "es":
+        return `¿Fue divertido?`;
+      case "fr":
+        return `C’était amusant ?`;
+      case "ja":
+        return `楽しかったですか？`;
+      case "ko":
+        return `재미있었나요?`;
+      case "pl":
+        return `Czy było fajnie?`;
+      case "pt-BR":
+        return `Foi divertido?`;
+      case "ru":
+        return `Было весело?`;
+      case "vi":
+        return `Có vui không?`;
+      case "zh-Hans":
+        return `好玩吗？`;
+      case "zh-Hant":
+        return `好玩嗎？`;
+      case "en-XA":
+        return `[Ŵáš îţ ƒûñ? ~~~~]`;
+      case "ar-XB":
+        return `‮Was it fun?‬`;
+    }
+    return `Was it fun?`;
+  }
+  function gameFunYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم، أريد اللعب مجددًا`;
+      case "cs":
+        return `Ano, chci hrát znovu`;
+      case "de":
+        return `Ja, ich will noch einmal spielen`;
+      case "es":
+        return `Sí, quiero volver a jugar`;
+      case "fr":
+        return `Oui, j’ai envie d’y rejouer`;
+      case "ja":
+        return `はい、また遊びたい`;
+      case "ko":
+        return `네, 또 하고 싶어요`;
+      case "pl":
+        return `Tak, chcę zagrać jeszcze raz`;
+      case "pt-BR":
+        return `Sim, quero jogar de novo`;
+      case "ru":
+        return `Да, хочу сыграть ещё`;
+      case "vi":
+        return `Có, tôi muốn chơi lại`;
+      case "zh-Hans":
+        return `是，我还想再玩`;
+      case "zh-Hant":
+        return `是，我還想再玩`;
+      case "en-XA":
+        return `[Ýéš, Î ŵáñţ ţö þļáý áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Yes, I want to play again‬`;
+    }
+    return `Yes, I want to play again`;
   }
   function gameGenreAction2d() {
     switch (currentLanguage()) {
@@ -107785,6 +109542,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go on anyway: ${step}`;
   }
+  function gameGoOnWith(input2) {
+    const name = input2.name;
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تابع ${name}: ${step}`;
+      case "cs":
+        return `Pokračovat, ${name}: ${step}`;
+      case "de":
+        return `Weiter mit ${name}: ${step}`;
+      case "es":
+        return `Seguir con ${name}: ${step}`;
+      case "fr":
+        return `Continuer ${name} : ${step}`;
+      case "ja":
+        return `${name} を続ける：${step}`;
+      case "ko":
+        return `${name} 계속하기: ${step}`;
+      case "pl":
+        return `Wróć do gry ${name}: ${step}`;
+      case "pt-BR":
+        return `Continuar ${name}: ${step}`;
+      case "ru":
+        return `Продолжить ${name}: ${step}`;
+      case "vi":
+        return `Tiếp tục ${name}: ${step}`;
+      case "zh-Hans":
+        return `继续 ${name}：${step}`;
+      case "zh-Hant":
+        return `繼續 ${name}：${step}`;
+      case "en-XA":
+        return `[Ĝö öñ ŵîţĥ ${name}: ${step} ~~~~~]`;
+      case "ar-XB":
+        return `‮Go on with ‬${name}‮: ‬${step}`;
+    }
+    return `Go on with ${name}: ${step}`;
+  }
   function gameHoursFew() {
     switch (currentLanguage()) {
       case "ar":
@@ -108275,6 +110069,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You cross a desert in a giant walking house, and every part you fix slows another.`;
   }
+  function gameIdeaChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك تغيير كل كلمة فيها.`;
+      case "cs":
+        return `Můžete změnit každé slovo.`;
+      case "de":
+        return `Du kannst jedes Wort ändern.`;
+      case "es":
+        return `Puedes cambiar cada palabra.`;
+      case "fr":
+        return `Vous pouvez en changer chaque mot.`;
+      case "ja":
+        return `どの言葉も変えられます。`;
+      case "ko":
+        return `모든 단어를 바꿀 수 있어요.`;
+      case "pl":
+        return `Możesz zmienić każde słowo.`;
+      case "pt-BR":
+        return `Você pode mudar cada palavra.`;
+      case "ru":
+        return `Можно изменить каждое слово.`;
+      case "vi":
+        return `Bạn có thể đổi từng chữ.`;
+      case "zh-Hans":
+        return `每个字都可以改。`;
+      case "zh-Hant":
+        return `每個字都可以改。`;
+      case "en-XA":
+        return `[Ýöû çáñ çĥáñĝé éṽéŕý ŵöŕð öƒ îţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can change every word of it.‬`;
+    }
+    return `You can change every word of it.`;
+  }
   function gameIdeasMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -108309,6 +110138,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Three more ideas‬`;
     }
     return `Three more ideas`;
+  }
+  function gameIdeasTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيها يثير فضولك؟`;
+      case "cs":
+        return `Co vás zajímá?`;
+      case "de":
+        return `Was macht dich neugierig?`;
+      case "es":
+        return `¿Cuál te da curiosidad?`;
+      case "fr":
+        return `Lequel vous rend curieux ?`;
+      case "ja":
+        return `どれが気になりますか？`;
+      case "ko":
+        return `어떤 것이 궁금한가요?`;
+      case "pl":
+        return `Co cię ciekawi?`;
+      case "pt-BR":
+        return `Qual deixa você curioso?`;
+      case "ru":
+        return `Что вызывает у вас интерес?`;
+      case "vi":
+        return `Cái nào làm bạn tò mò?`;
+      case "zh-Hans":
+        return `哪个让你好奇？`;
+      case "zh-Hant":
+        return `哪個讓你好奇？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ öñé ɱáķéš ýöû çûŕîöûš? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which one makes you curious?‬`;
+    }
+    return `Which one makes you curious?`;
   }
   function gameKeepGoing() {
     switch (currentLanguage()) {
@@ -108449,6 +110313,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This only matters when two engines fit equally well.‬`;
     }
     return `This only matters when two engines fit equally well.`;
+  }
+  function gameLaterAfter(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُفتح بعد: ${step}`;
+      case "cs":
+        return `Otevře se po kroku: ${step}`;
+      case "de":
+        return `Das öffnet sich nach: ${step}`;
+      case "es":
+        return `Se abre después de: ${step}`;
+      case "fr":
+        return `S’ouvre après : ${step}`;
+      case "ja":
+        return `次のステップの後に開きます：${step}`;
+      case "ko":
+        return `이 단계 다음에 열려요: ${step}`;
+      case "pl":
+        return `Otworzy się po kroku: ${step}`;
+      case "pt-BR":
+        return `Abre depois de: ${step}`;
+      case "ru":
+        return `Откроется после шага: ${step}`;
+      case "vi":
+        return `Mở sau bước: ${step}`;
+      case "zh-Hans":
+        return `完成这一步后打开：${step}`;
+      case "zh-Hant":
+        return `完成這一步後開啟：${step}`;
+      case "en-XA":
+        return `[Ţĥîš öþéñš áƒţéŕ: ${step} ~~~~~~]`;
+      case "ar-XB":
+        return `‮This opens after: ‬${step}`;
+    }
+    return `This opens after: ${step}`;
   }
   function gameLevelComfortable() {
     switch (currentLanguage()) {
@@ -108694,6 +110594,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This sets how much I explain. The quality of your game stays the same.‬`;
     }
     return `This sets how much I explain. The quality of your game stays the same.`;
+  }
+  function gameLineBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل جولة تبني جزءًا واحدًا. تلعبه قبل أن يدخل لعبتك.`;
+      case "cs":
+        return `Každé kolo postaví jednu část. Zahrajete si ji, než přijde do hry.`;
+      case "de":
+        return `Jede Runde baut einen Teil. Du spielst ihn, bevor er in dein Spiel kommt.`;
+      case "es":
+        return `Cada ronda construye una parte. La juegas antes de que entre en tu juego.`;
+      case "fr":
+        return `Chaque tour construit une partie. Vous y jouez avant qu’elle entre dans votre jeu.`;
+      case "ja":
+        return `1ラウンドで1つの部分を作ります。ゲームに入る前にあなたが遊びます。`;
+      case "ko":
+        return `라운드마다 한 부분을 만들어요. 게임에 들어가기 전에 먼저 플레이해요.`;
+      case "pl":
+        return `Każda runda buduje jedną część. Zagrasz w nią, zanim trafi do gry.`;
+      case "pt-BR":
+        return `Cada rodada constrói uma parte. Você joga antes de ela entrar no seu jogo.`;
+      case "ru":
+        return `Каждый круг добавляет одну часть. Вы играете в неё до того, как она попадёт в игру.`;
+      case "vi":
+        return `Mỗi vòng làm một phần. Bạn chơi thử trước khi đưa vào trò chơi.`;
+      case "zh-Hans":
+        return `每一轮做一个部分。放进游戏之前，你先玩。`;
+      case "zh-Hant":
+        return `每一輪做一個部分。放進遊戲之前，你先玩。`;
+      case "en-XA":
+        return `[Éáçĥ ŕöûñð ƀûîļðš öñé þáŕţ. Ýöû þļáý îţ ƀéƒöŕé îţ ĝöéš îñţö ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each round builds one part. You play it before it goes into your game.‬`;
+    }
+    return `Each round builds one part. You play it before it goes into your game.`;
+  }
+  function gameLineDemo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دع 3 إلى 5 أشخاص يلعبون وأنت تراقب. لا تساعدهم. الموضع الذي يعلقون فيه هو أفضل قائمة لك.`;
+      case "cs":
+        return `Nechte hrát 3 až 5 lidí a dívejte se. Nepomáhejte jim. Kde uvíznou, to je váš nejlepší seznam.`;
+      case "de":
+        return `Lass 3 bis 5 Leute spielen und schau zu. Hilf ihnen nicht. Wo sie hängen bleiben, ist deine beste Liste.`;
+      case "es":
+        return `Deja que jueguen de 3 a 5 personas mientras miras. No las ayudes. Donde se atascan está tu mejor lista.`;
+      case "fr":
+        return `Laissez 3 à 5 personnes jouer pendant que vous regardez. Ne les aidez pas. Là où elles bloquent, c’est votre meilleure liste.`;
+      case "ja":
+        return `3〜5人に遊んでもらい、見守ってください。手伝わないでください。行き詰まった所が一番のリストになります。`;
+      case "ko":
+        return `3~5명이 플레이하는 동안 지켜보세요. 도와주지 마세요. 막히는 곳이 가장 좋은 목록이에요.`;
+      case "pl":
+        return `Niech zagra 3 do 5 osób, a ty patrz. Nie pomagaj. To, na czym utkną, to twoja najlepsza lista.`;
+      case "pt-BR":
+        return `Deixe de 3 a 5 pessoas jogarem enquanto você observa. Não ajude. Onde elas travam é a sua melhor lista.`;
+      case "ru":
+        return `Дайте поиграть 3–5 людям, а сами смотрите. Не помогайте. Где они застрянут, там ваш лучший список.`;
+      case "vi":
+        return `Để 3 đến 5 người chơi trong khi bạn quan sát. Đừng giúp họ. Chỗ họ bị kẹt chính là danh sách tốt nhất.`;
+      case "zh-Hans":
+        return `让 3 到 5 个人玩，你在旁边看。不要帮他们。他们卡住的地方就是最好的清单。`;
+      case "zh-Hant":
+        return `讓 3 到 5 個人玩，你在旁邊看。不要幫他們。他們卡住的地方就是最好的清單。`;
+      case "en-XA":
+        return `[Ļéţ 3 ţö 5 þéöþļé þļáý ŵĥîļé ýöû ŵáţçĥ. Ðö ñöţ ĥéļþ ţĥéɱ. Ŵĥáţ ţĥéý ĝéţ šţûçķ öñ îš ýöûŕ ƀéšţ ļîšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let 3 to 5 people play while you watch. Do not help them. What they get stuck on is your best list.‬`;
+    }
+    return `Let 3 to 5 people play while you watch. Do not help them. What they get stuck on is your best list.`;
+  }
+  function gameLineIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه لعبتك حتى الآن. يمكنك تغييرها كلها.`;
+      case "cs":
+        return `Tohle je zatím vaše hra. Můžete změnit všechno.`;
+      case "de":
+        return `Das ist dein Spiel bis jetzt. Du kannst alles ändern.`;
+      case "es":
+        return `Este es tu juego hasta ahora. Puedes cambiarlo todo.`;
+      case "fr":
+        return `Voici votre jeu jusqu’ici. Vous pouvez tout changer.`;
+      case "ja":
+        return `今のところのあなたのゲームです。すべて変えられます。`;
+      case "ko":
+        return `지금까지의 내 게임이에요. 모두 바꿀 수 있어요.`;
+      case "pl":
+        return `To twoja gra do tej pory. Możesz zmienić wszystko.`;
+      case "pt-BR":
+        return `Este é o seu jogo até agora. Você pode mudar tudo.`;
+      case "ru":
+        return `Это ваша игра на сегодня. Изменить можно всё.`;
+      case "vi":
+        return `Đây là trò chơi của bạn đến lúc này. Bạn có thể đổi mọi thứ.`;
+      case "zh-Hans":
+        return `这是你的游戏目前的样子。全部都可以改。`;
+      case "zh-Hant":
+        return `這是你的遊戲目前的樣子。全部都可以改。`;
+      case "en-XA":
+        return `[Ţĥîš îš ýöûŕ ĝáɱé šö ƒáŕ. Ýöû çáñ çĥáñĝé áļļ öƒ îţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is your game so far. You can change all of it.‬`;
+    }
+    return `This is your game so far. You can change all of it.`;
+  }
+  function gameLinePlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة واحدة بكل ما تحتاجه لعبتك، الأهم أولًا. قد تتغير بعد كل عرض تجريبي.`;
+      case "cs":
+        return `Jeden seznam všeho, co hra potřebuje, nejdůležitější první. Po každém demu se může změnit.`;
+      case "de":
+        return `Eine Liste mit allem, was dein Spiel braucht, das Wichtigste zuerst. Sie kann sich nach jeder Demo ändern.`;
+      case "es":
+        return `Una lista de todo lo que necesita tu juego, lo más importante primero. Puede cambiar después de cada demo.`;
+      case "fr":
+        return `Une liste de tout ce qu’il faut à votre jeu, le plus important d’abord. Elle peut changer après chaque démo.`;
+      case "ja":
+        return `ゲームに必要なものを、大事な順に並べた1つのリストです。デモのたびに変わることがあります。`;
+      case "ko":
+        return `게임에 필요한 모든 것을 중요한 순서로 적은 목록이에요. 데모가 끝날 때마다 바뀔 수 있어요.`;
+      case "pl":
+        return `Jedna lista wszystkiego, czego potrzebuje gra, najważniejsze na początku. Może się zmienić po każdym demo.`;
+      case "pt-BR":
+        return `Uma lista de tudo o que seu jogo precisa, o mais importante primeiro. Pode mudar depois de cada demo.`;
+      case "ru":
+        return `Один список всего, что нужно игре, самое важное сверху. Он может меняться после каждого демо.`;
+      case "vi":
+        return `Một danh sách mọi thứ trò chơi cần, quan trọng nhất đứng đầu. Có thể đổi sau mỗi bản demo.`;
+      case "zh-Hans":
+        return `一份游戏所需内容的清单，最重要的排在前面。每次演示后都可以改。`;
+      case "zh-Hant":
+        return `一份遊戲所需內容的清單，最重要的排在前面。每次試玩後都可以改。`;
+      case "en-XA":
+        return `[Öñé ļîšţ öƒ éṽéŕýţĥîñĝ ýöûŕ ĝáɱé ñééðš, ţĥé ɱöšţ îɱþöŕţáñţ þáŕţ ƒîŕšţ. Îţ çáñ çĥáñĝé áƒţéŕ éṽéŕý ðéɱö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One list of everything your game needs, the most important part first. It can change after every demo.‬`;
+    }
+    return `One list of everything your game needs, the most important part first. It can change after every demo.`;
+  }
+  function gameLinePolish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الآن يستطيع عدد أكبر من الناس لعبها، وتختفي العيوب.`;
+      case "cs":
+        return `Teď si může zahrát víc lidí a drsná místa zmizí.`;
+      case "de":
+        return `Jetzt können mehr Leute spielen, und die rauen Stellen verschwinden.`;
+      case "es":
+        return `Ahora puede jugar más gente y desaparecen las asperezas.`;
+      case "fr":
+        return `Maintenant, plus de gens peuvent y jouer, et les défauts disparaissent.`;
+      case "ja":
+        return `これからもっと多くの人が遊べるようになり、粗い所がなくなります。`;
+      case "ko":
+        return `이제 더 많은 사람이 플레이할 수 있고 거친 부분이 사라져요.`;
+      case "pl":
+        return `Teraz zagra więcej osób, a szorstkie miejsca znikną.`;
+      case "pt-BR":
+        return `Agora mais pessoas conseguem jogar, e as arestas somem.`;
+      case "ru":
+        return `Теперь играть смогут больше людей, а шероховатости уйдут.`;
+      case "vi":
+        return `Giờ nhiều người chơi được hơn, và những chỗ thô sẽ mất.`;
+      case "zh-Hans":
+        return `现在更多人能玩，粗糙的地方也会消失。`;
+      case "zh-Hant":
+        return `現在更多人能玩，粗糙的地方也會消失。`;
+      case "en-XA":
+        return `[Ñöŵ ɱöŕé þéöþļé çáñ þļáý îţ, áñð ţĥé ŕöûĝĥ éðĝéš ĝö áŵáý. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Now more people can play it, and the rough edges go away.‬`;
+    }
+    return `Now more people can play it, and the rough edges go away.`;
+  }
+  function gameLinePrototype() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نبني أولًا غرفة صغيرة يمكنك لعبها. ثم تخبرني إن كانت ممتعة.`;
+      case "cs":
+        return `Nejdřív postavíme malou místnost, kterou si zahrajete. Pak mi řeknete, jestli je to zábava.`;
+      case "de":
+        return `Zuerst bauen wir einen kleinen Raum, den du spielen kannst. Dann sagst du mir, ob er Spaß macht.`;
+      case "es":
+        return `Primero construimos una sala pequeña que puedes jugar. Luego me dices si es divertida.`;
+      case "fr":
+        return `D’abord, nous construisons une petite salle jouable. Ensuite, vous me dites si c’est amusant.`;
+      case "ja":
+        return `まず、遊べる小さな部屋を1つ作ります。それから、楽しいか教えてください。`;
+      case "ko":
+        return `먼저 플레이할 수 있는 작은 방 하나를 만들어요. 그다음 재미있는지 알려 주세요.`;
+      case "pl":
+        return `Najpierw budujemy mały pokój, w który można zagrać. Potem powiesz, czy jest fajny.`;
+      case "pt-BR":
+        return `Primeiro construímos uma sala pequena que você pode jogar. Depois você me diz se é divertida.`;
+      case "ru":
+        return `Сначала мы сделаем одну маленькую комнату, в которую можно играть. Потом вы скажете, весело ли.`;
+      case "vi":
+        return `Đầu tiên ta làm một căn phòng nhỏ chơi được. Rồi bạn cho tôi biết có vui không.`;
+      case "zh-Hans":
+        return `我们先做一个可以玩的小房间。然后你告诉我好不好玩。`;
+      case "zh-Hant":
+        return `我們先做一個可以玩的小房間。然後你告訴我好不好玩。`;
+      case "en-XA":
+        return `[Ƒîŕšţ ŵé ƀûîļð öñé šɱáļļ ŕööɱ ýöû çáñ þļáý. Ţĥéñ ýöû ţéļļ ɱé îƒ îţ îš ƒûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First we build one small room you can play. Then you tell me if it is fun.‬`;
+    }
+    return `First we build one small room you can play. Then you tell me if it is fun.`;
+  }
+  function gameLineRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجهّز كل شيء وأريك كل خطوة.`;
+      case "cs":
+        return `Všechno připravím a ukážu vám každý krok.`;
+      case "de":
+        return `Ich bereite alles vor und zeige dir jeden Schritt.`;
+      case "es":
+        return `Lo preparo todo y te muestro cada paso.`;
+      case "fr":
+        return `Je prépare tout et je vous montre chaque étape.`;
+      case "ja":
+        return `すべて準備し、1つずつ手順を示します。`;
+      case "ko":
+        return `모두 준비하고 단계마다 보여 드려요.`;
+      case "pl":
+        return `Przygotuję wszystko i pokażę ci każdy krok.`;
+      case "pt-BR":
+        return `Eu preparo tudo e mostro cada passo.`;
+      case "ru":
+        return `Я всё подготовлю и покажу каждый шаг.`;
+      case "vi":
+        return `Tôi chuẩn bị mọi thứ và chỉ cho bạn từng bước.`;
+      case "zh-Hans":
+        return `我会准备好一切，并给你看每一步。`;
+      case "zh-Hant":
+        return `我會準備好一切，並給你看每一步。`;
+      case "en-XA":
+        return `[Î ĝéţ éṽéŕýţĥîñĝ ŕéáðý áñð šĥöŵ ýöû éáçĥ šţéþ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I get everything ready and show you each step.‬`;
+    }
+    return `I get everything ready and show you each step.`;
   }
   function gameLiveCrash() {
     switch (currentLanguage()) {
@@ -108974,6 +111119,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮3D with a simple style‬`;
     }
     return `3D with a simple style`;
+  }
+  function gameLookAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرت إجابة بُنيت عليها هذه الخطوة. ألق نظرة.`;
+      case "cs":
+        return `Změnili jste odpověď, na které tento krok stojí. Podívejte se na něj.`;
+      case "de":
+        return `Du hast eine Antwort geändert, auf der dieser Schritt aufbaut. Sieh ihn dir an.`;
+      case "es":
+        return `Cambiaste una respuesta en la que se basa este paso. Échale un vistazo.`;
+      case "fr":
+        return `Vous avez changé une réponse dont cette étape dépend. Jetez-y un œil.`;
+      case "ja":
+        return `このステップの元になった答えが変わりました。確認してください。`;
+      case "ko":
+        return `이 단계의 바탕이 된 답이 바뀌었어요. 확인해 보세요.`;
+      case "pl":
+        return `Zmieniła się odpowiedź, na której opiera się ten krok. Spójrz na niego.`;
+      case "pt-BR":
+        return `Você mudou uma resposta em que esta etapa se baseia. Dê uma olhada.`;
+      case "ru":
+        return `Вы изменили ответ, на котором держится этот шаг. Взгляните на него.`;
+      case "vi":
+        return `Bạn đã đổi một câu trả lời mà bước này dựa vào. Hãy xem lại.`;
+      case "zh-Hans":
+        return `这一步所依据的答案改了。请看一看。`;
+      case "zh-Hant":
+        return `這一步所依據的答案改了。請看一看。`;
+      case "en-XA":
+        return `[Ýöû çĥáñĝéð áñ áñšŵéŕ ţĥîš šţéþ ŵáš ƀûîļţ öñ. Ţáķé á ļööķ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You changed an answer this step was built on. Take a look.‬`;
+    }
+    return `You changed an answer this step was built on. Take a look.`;
+  }
+  function gameLookFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أستطع قراءة هذا المجلد. اختر مجلدًا آخر.`;
+      case "cs":
+        return `Tuto složku se nepodařilo přečíst. Vyberte jinou.`;
+      case "de":
+        return `Diesen Ordner konnte ich nicht lesen. Wähl einen anderen.`;
+      case "es":
+        return `No pude leer esta carpeta. Elige otra.`;
+      case "fr":
+        return `Je n’ai pas pu lire ce dossier. Choisissez-en un autre.`;
+      case "ja":
+        return `このフォルダーを読めませんでした。別のものを選んでください。`;
+      case "ko":
+        return `이 폴더를 읽지 못했어요. 다른 폴더를 고르세요.`;
+      case "pl":
+        return `Nie mogę odczytać tego folderu. Wybierz inny.`;
+      case "pt-BR":
+        return `Não consegui ler esta pasta. Escolha outra.`;
+      case "ru":
+        return `Не удалось прочитать эту папку. Выберите другую.`;
+      case "vi":
+        return `Tôi không đọc được thư mục này. Hãy chọn thư mục khác.`;
+      case "zh-Hans":
+        return `我读不了这个文件夹。请选另一个。`;
+      case "zh-Hant":
+        return `我讀不了這個資料夾。請選另一個。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ŕéáð ţĥîš ƒöļðéŕ. Þîçķ áñöţĥéŕ öñé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not read this folder. Pick another one.‬`;
+    }
+    return `I could not read this folder. Pick another one.`;
   }
   function gameLookRealistic() {
     switch (currentLanguage()) {
@@ -109711,6 +111926,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name of your game`;
   }
+  function gameNameSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ الاسم`;
+      case "cs":
+        return `Uložit název`;
+      case "de":
+        return `Namen speichern`;
+      case "es":
+        return `Guardar el nombre`;
+      case "fr":
+        return `Enregistrer le nom`;
+      case "ja":
+        return `名前を保存`;
+      case "ko":
+        return `이름 저장`;
+      case "pl":
+        return `Zapisz nazwę`;
+      case "pt-BR":
+        return `Salvar o nome`;
+      case "ru":
+        return `Сохранить название`;
+      case "vi":
+        return `Lưu tên`;
+      case "zh-Hans":
+        return `保存名称`;
+      case "zh-Hant":
+        return `儲存名稱`;
+      case "en-XA":
+        return `[Šáṽé ţĥé ñáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Save the name‬`;
+    }
+    return `Save the name`;
+  }
   function gameNewTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -109815,6 +112065,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Build the next part‬`;
     }
     return `Build the next part`;
+  }
+  function gameNotFunAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسأل GM عمّا يجب إصلاحه`;
+      case "cs":
+        return `Zeptat se mého GM, co opravit`;
+      case "de":
+        return `Meinen GM fragen, was zu ändern ist`;
+      case "es":
+        return `Preguntar a mi GM qué arreglar`;
+      case "fr":
+        return `Demander à mon GM quoi corriger`;
+      case "ja":
+        return `直す所を GM に聞く`;
+      case "ko":
+        return `무엇을 고칠지 GM에게 묻기`;
+      case "pl":
+        return `Zapytaj mojego GM, co naprawić`;
+      case "pt-BR":
+        return `Perguntar ao meu GM o que corrigir`;
+      case "ru":
+        return `Спросить моего GM, что исправить`;
+      case "vi":
+        return `Hỏi GM của tôi cần sửa gì`;
+      case "zh-Hans":
+        return `问我的 GM 该改什么`;
+      case "zh-Hant":
+        return `問我的 GM 該改什麼`;
+      case "en-XA":
+        return `[Åšķ ɱý ĜṀ ŵĥáţ ţö ƒîẋ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask my GM what to fix‬`;
+    }
+    return `Ask my GM what to fix`;
+  }
+  function gameNotFunHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظرت طويلًا ولم يحدث شيء…`;
+      case "cs":
+        return `Dlouho čekám a nic se neděje…`;
+      case "de":
+        return `Ich habe lange gewartet, und nichts ist passiert …`;
+      case "es":
+        return `Esperé mucho tiempo y no pasó nada…`;
+      case "fr":
+        return `J’ai attendu longtemps et rien ne s’est passé…`;
+      case "ja":
+        return `長く待ったのに何も起きなかった…`;
+      case "ko":
+        return `오래 기다렸는데 아무 일도 없었어요…`;
+      case "pl":
+        return `Długo czekam i nic się nie dzieje…`;
+      case "pt-BR":
+        return `Esperei muito tempo e nada aconteceu…`;
+      case "ru":
+        return `Жду уже долго, а ничего не происходит…`;
+      case "vi":
+        return `Tôi đợi lâu mà không có gì xảy ra…`;
+      case "zh-Hans":
+        return `我等了很久，什么都没发生……`;
+      case "zh-Hant":
+        return `我等了很久，什麼都沒發生……`;
+      case "en-XA":
+        return `[Î ŵáîţéð á ļöñĝ ţîɱé áñð ñöţĥîñĝ ĥáþþéñéð… ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I waited a long time and nothing happened…‬`;
+    }
+    return `I waited a long time and nothing happened…`;
+  }
+  function gameNotFunLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي أشعرك بالملل؟ يمكنك تركه فارغًا.`;
+      case "cs":
+        return `Co vás nudilo? Můžete to nechat prázdné.`;
+      case "de":
+        return `Was hat dich gelangweilt? Du kannst das leer lassen.`;
+      case "es":
+        return `¿Qué te aburrió? Puedes dejarlo vacío.`;
+      case "fr":
+        return `Qu’est-ce qui vous a ennuyé ? Vous pouvez laisser vide.`;
+      case "ja":
+        return `何が退屈でしたか？空のままでもかまいません。`;
+      case "ko":
+        return `무엇이 지루했나요? 비워 두어도 돼요.`;
+      case "pl":
+        return `Co cię znudziło? Możesz zostawić puste.`;
+      case "pt-BR":
+        return `O que entediou você? Pode deixar vazio.`;
+      case "ru":
+        return `Что показалось скучным? Можно оставить пустым.`;
+      case "vi":
+        return `Điều gì làm bạn chán? Bạn có thể để trống.`;
+      case "zh-Hans":
+        return `什么让你觉得无聊？可以留空。`;
+      case "zh-Hant":
+        return `什麼讓你覺得無聊？可以留空。`;
+      case "en-XA":
+        return `[Ŵĥáţ ƀöŕéð ýöû? Ýöû çáñ ļéáṽé ţĥîš éɱþţý. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What bored you? You can leave this empty.‬`;
+    }
+    return `What bored you? You can leave this empty.`;
+  }
+  function gameNotFunNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أستطيع أن أقول لماذا.`;
+      case "cs":
+        return `Nedokážu říct proč.`;
+      case "de":
+        return `Ich kann nicht sagen, warum.`;
+      case "es":
+        return `No sé decir por qué.`;
+      case "fr":
+        return `Je ne sais pas dire pourquoi.`;
+      case "ja":
+        return `理由はうまく言えない。`;
+      case "ko":
+        return `이유를 말하기 어려워요.`;
+      case "pl":
+        return `Nie umiem powiedzieć dlaczego.`;
+      case "pt-BR":
+        return `Não sei dizer por quê.`;
+      case "ru":
+        return `Не могу сказать почему.`;
+      case "vi":
+        return `Tôi không nói được vì sao.`;
+      case "zh-Hans":
+        return `我说不出原因。`;
+      case "zh-Hant":
+        return `我說不出原因。`;
+      case "en-XA":
+        return `[Î çáññöţ šáý ŵĥý. ~~~~~~]`;
+      case "ar-XB":
+        return `‮I cannot say why.‬`;
+    }
+    return `I cannot say why.`;
   }
   function gameNotKept() {
     switch (currentLanguage()) {
@@ -110204,6 +112594,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This version needs an extra tool: ${place}`;
   }
+  function gameOpenAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعمل على هذه الخطوة مجددًا`;
+      case "cs":
+        return `Znovu pracovat na tomto kroku`;
+      case "de":
+        return `Noch einmal an diesem Schritt arbeiten`;
+      case "es":
+        return `Trabajar otra vez en este paso`;
+      case "fr":
+        return `Retravailler cette étape`;
+      case "ja":
+        return `このステップをもう一度進める`;
+      case "ko":
+        return `이 단계 다시 하기`;
+      case "pl":
+        return `Popracuj nad tym krokiem jeszcze raz`;
+      case "pt-BR":
+        return `Trabalhar de novo nesta etapa`;
+      case "ru":
+        return `Поработать над этим шагом ещё раз`;
+      case "vi":
+        return `Làm lại bước này`;
+      case "zh-Hans":
+        return `再做一次这一步`;
+      case "zh-Hant":
+        return `再做一次這一步`;
+      case "en-XA":
+        return `[Ŵöŕķ öñ ţĥîš šţéþ áĝáîñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work on this step again‬`;
+    }
+    return `Work on this step again`;
+  }
+  function gameOpenNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتحها الآن`;
+      case "cs":
+        return `Otevřít teď`;
+      case "de":
+        return `Jetzt öffnen`;
+      case "es":
+        return `Abrirlo ahora`;
+      case "fr":
+        return `L’ouvrir maintenant`;
+      case "ja":
+        return `今すぐ開く`;
+      case "ko":
+        return `지금 열기`;
+      case "pl":
+        return `Otwórz teraz`;
+      case "pt-BR":
+        return `Abrir agora`;
+      case "ru":
+        return `Открыть сейчас`;
+      case "vi":
+        return `Mở ngay`;
+      case "zh-Hans":
+        return `现在打开`;
+      case "zh-Hant":
+        return `現在開啟`;
+      case "en-XA":
+        return `[Öþéñ îţ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Open it now‬`;
+    }
+    return `Open it now`;
+  }
   function gameOpenPath() {
     switch (currentLanguage()) {
       case "ar":
@@ -110274,6 +112734,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `game, wizard, idea, engine`;
   }
+  function gameOwnDescribe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصف إجابتي`;
+      case "cs":
+        return `Popsat vlastní`;
+      case "de":
+        return `Selbst beschreiben`;
+      case "es":
+        return `Describir la mía`;
+      case "fr":
+        return `Décrire le mien`;
+      case "ja":
+        return `自分で説明する`;
+      case "ko":
+        return `직접 설명하기`;
+      case "pl":
+        return `Opiszę własną`;
+      case "pt-BR":
+        return `Descrever a minha`;
+      case "ru":
+        return `Описать свой вариант`;
+      case "vi":
+        return `Tự mô tả`;
+      case "zh-Hans":
+        return `自己描述`;
+      case "zh-Hant":
+        return `自己描述`;
+      case "en-XA":
+        return `[Ðéšçŕîƀé ɱý öŵñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Describe my own‬`;
+    }
+    return `Describe my own`;
+  }
+  function gameOwnHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبرني بما يدور في ذهنك…`;
+      case "cs":
+        return `Řekněte mi, co máte na mysli…`;
+      case "de":
+        return `Erzähl mir, was du im Kopf hast …`;
+      case "es":
+        return `Cuéntame lo que tienes en mente…`;
+      case "fr":
+        return `Dites-moi ce que vous avez en tête…`;
+      case "ja":
+        return `思い描いていることを教えてください…`;
+      case "ko":
+        return `생각하고 있는 것을 알려 주세요…`;
+      case "pl":
+        return `Powiedz, co masz na myśli…`;
+      case "pt-BR":
+        return `Me conte o que você tem em mente…`;
+      case "ru":
+        return `Расскажите, что у вас на уме…`;
+      case "vi":
+        return `Kể cho tôi điều bạn đang nghĩ…`;
+      case "zh-Hans":
+        return `告诉我你的想法……`;
+      case "zh-Hant":
+        return `告訴我你的想法……`;
+      case "en-XA":
+        return `[Ţéļļ ɱé ŵĥáţ ýöû ĥáṽé îñ ɱîñð… ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell me what you have in mind…‬`;
+    }
+    return `Tell me what you have in mind…`;
+  }
+  function gameOwnLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بكلماتك`;
+      case "cs":
+        return `Vlastními slovy`;
+      case "de":
+        return `In deinen eigenen Worten`;
+      case "es":
+        return `Con tus propias palabras`;
+      case "fr":
+        return `Avec vos propres mots`;
+      case "ja":
+        return `自分の言葉で`;
+      case "ko":
+        return `내 말로`;
+      case "pl":
+        return `Własnymi słowami`;
+      case "pt-BR":
+        return `Com suas próprias palavras`;
+      case "ru":
+        return `Своими словами`;
+      case "vi":
+        return `Bằng lời của bạn`;
+      case "zh-Hans":
+        return `用你自己的话`;
+      case "zh-Hant":
+        return `用你自己的話`;
+      case "en-XA":
+        return `[Îñ ýöûŕ öŵñ ŵöŕðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮In your own words‬`;
+    }
+    return `In your own words`;
+  }
+  function gameOwnNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء من هذه. أرني خيارات جديدة`;
+      case "cs":
+        return `Žádné z těchto. Ukažte mi nové`;
+      case "de":
+        return `Nichts davon. Zeig mir neue`;
+      case "es":
+        return `Ninguna de estas. Muéstrame nuevas`;
+      case "fr":
+        return `Aucun de ceux-là. Montrez-m’en d’autres`;
+      case "ja":
+        return `どれも違う。新しい案を見る`;
+      case "ko":
+        return `맞는 게 없어요. 새로 보여 주세요`;
+      case "pl":
+        return `Żadna z nich. Pokaż nowe`;
+      case "pt-BR":
+        return `Nenhuma dessas. Mostre novas`;
+      case "ru":
+        return `Ничего из этого. Покажите новые`;
+      case "vi":
+        return `Không cái nào. Cho tôi xem cái mới`;
+      case "zh-Hans":
+        return `都不合适。给我看新的`;
+      case "zh-Hant":
+        return `都不合適。給我看新的`;
+      case "en-XA":
+        return `[Ñöñé öƒ ţĥéšé. Šĥöŵ ɱé ñéŵ öñéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None of these. Show me new ones‬`;
+    }
+    return `None of these. Show me new ones`;
+  }
   function gameOwnPages(input2) {
     const pages = input2.pages;
     switch (currentLanguage()) {
@@ -110309,6 +112909,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You changed these pages yourself, so I leave them alone: ‬${pages}`;
     }
     return `You changed these pages yourself, so I leave them alone: ${pages}`;
+  }
+  function gameOwnSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احفظ كلماتي`;
+      case "cs":
+        return `Uložit moje slova`;
+      case "de":
+        return `Meine Worte speichern`;
+      case "es":
+        return `Guardar mis palabras`;
+      case "fr":
+        return `Enregistrer mes mots`;
+      case "ja":
+        return `自分の言葉を保存`;
+      case "ko":
+        return `내 말 저장`;
+      case "pl":
+        return `Zapisz moje słowa`;
+      case "pt-BR":
+        return `Salvar minhas palavras`;
+      case "ru":
+        return `Сохранить мои слова`;
+      case "vi":
+        return `Lưu lời của tôi`;
+      case "zh-Hans":
+        return `保存我的话`;
+      case "zh-Hant":
+        return `儲存我的話`;
+      case "en-XA":
+        return `[Šáṽé ɱý ŵöŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Save my words‬`;
+    }
+    return `Save my words`;
   }
   function gamePaletteCandy() {
     switch (currentLanguage()) {
@@ -110554,6 +113189,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Engine‬`;
     }
     return `Engine`;
+  }
+  function gamePartKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتفظ به وأره للناس`;
+      case "cs":
+        return `Nechat a ukázat lidem`;
+      case "de":
+        return `Behalten und Leuten zeigen`;
+      case "es":
+        return `Conservarla y enseñarla`;
+      case "fr":
+        return `La garder et la montrer`;
+      case "ja":
+        return `残して、人に見せる`;
+      case "ko":
+        return `그대로 두고 사람들에게 보여 주기`;
+      case "pl":
+        return `Zostaw i pokaż ludziom`;
+      case "pt-BR":
+        return `Manter e mostrar às pessoas`;
+      case "ru":
+        return `Оставить и показать людям`;
+      case "vi":
+        return `Giữ lại và cho mọi người xem`;
+      case "zh-Hans":
+        return `保留，并给别人看`;
+      case "zh-Hant":
+        return `保留，並給別人看`;
+      case "en-XA":
+        return `[Ķééþ îţ, áñð šĥöŵ þéöþļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep it, and show people‬`;
+    }
+    return `Keep it, and show people`;
   }
   function gamePartLook() {
     switch (currentLanguage()) {
@@ -111889,6 +114559,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Prepare the demo with the GM`;
   }
+  function gamePlanGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطة جيدة. ابنها`;
+      case "cs":
+        return `Plán je dobrý. Stavět`;
+      case "de":
+        return `Der Plan ist gut. Bau es`;
+      case "es":
+        return `El plan es bueno. Constrúyelo`;
+      case "fr":
+        return `Le plan est bon. Construire`;
+      case "ja":
+        return `計画はこれでよい。作る`;
+      case "ko":
+        return `계획이 좋아요. 만들기`;
+      case "pl":
+        return `Plan jest dobry. Buduj`;
+      case "pt-BR":
+        return `O plano está bom. Construir`;
+      case "ru":
+        return `План хороший. Строить`;
+      case "vi":
+        return `Kế hoạch tốt. Làm đi`;
+      case "zh-Hans":
+        return `计划不错。开始做`;
+      case "zh-Hant":
+        return `計畫不錯。開始做`;
+      case "en-XA":
+        return `[Ţĥé þļáñ îš ĝööð. Ɓûîļð îţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The plan is good. Build it‬`;
+    }
+    return `The plan is good. Build it`;
+  }
   function gamePlanTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -112169,6 +114874,287 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pick none if you are not sure yet. A web link is the easiest to share.`;
   }
+  function gamePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب لعبتك`;
+      case "cs":
+        return `Zahrát si svou hru`;
+      case "de":
+        return `Dein Spiel spielen`;
+      case "es":
+        return `Jugar a tu juego`;
+      case "fr":
+        return `Jouer à votre jeu`;
+      case "ja":
+        return `ゲームを遊ぶ`;
+      case "ko":
+        return `내 게임 플레이`;
+      case "pl":
+        return `Zagraj w swoją grę`;
+      case "pt-BR":
+        return `Jogar seu jogo`;
+      case "ru":
+        return `Играть в свою игру`;
+      case "vi":
+        return `Chơi trò chơi của bạn`;
+      case "zh-Hans":
+        return `玩你的游戏`;
+      case "zh-Hant":
+        return `玩你的遊戲`;
+      case "en-XA":
+        return `[Þļáý ýöûŕ ĝáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Play your game‬`;
+    }
+    return `Play your game`;
+  }
+  function gamePlayAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العبها مجددًا`;
+      case "cs":
+        return `Zahrát si znovu`;
+      case "de":
+        return `Noch einmal spielen`;
+      case "es":
+        return `Jugar otra vez`;
+      case "fr":
+        return `Y rejouer`;
+      case "ja":
+        return `もう一度遊ぶ`;
+      case "ko":
+        return `다시 플레이`;
+      case "pl":
+        return `Zagraj jeszcze raz`;
+      case "pt-BR":
+        return `Jogar de novo`;
+      case "ru":
+        return `Сыграть ещё раз`;
+      case "vi":
+        return `Chơi lại`;
+      case "zh-Hans":
+        return `再玩一次`;
+      case "zh-Hant":
+        return `再玩一次`;
+      case "en-XA":
+        return `[Þļáý îţ áĝáîñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Play it again‬`;
+    }
+    return `Play it again`;
+  }
+  function gamePlayFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُفتح لعبتك. اطلب من GM إصلاح طريقة تشغيلها.`;
+      case "cs":
+        return `Hra se neotevřela. Požádejte svého GM, ať opraví její spouštění.`;
+      case "de":
+        return `Dein Spiel hat sich nicht geöffnet. Bitte deinen GM, den Start zu reparieren.`;
+      case "es":
+        return `Tu juego no se abrió. Pide a tu GM que arregle cómo arranca.`;
+      case "fr":
+        return `Votre jeu ne s’est pas ouvert. Demandez à votre GM de réparer son démarrage.`;
+      case "ja":
+        return `ゲームが開きませんでした。起動の仕方を直すよう GM に頼んでください。`;
+      case "ko":
+        return `게임이 열리지 않았어요. GM에게 시작 방식을 고쳐 달라고 하세요.`;
+      case "pl":
+        return `Gra się nie otworzyła. Poproś GM o naprawę jej uruchamiania.`;
+      case "pt-BR":
+        return `Seu jogo não abriu. Peça ao seu GM para corrigir como ele inicia.`;
+      case "ru":
+        return `Игра не открылась. Попросите GM исправить её запуск.`;
+      case "vi":
+        return `Trò chơi không mở được. Hãy nhờ GM sửa cách khởi động.`;
+      case "zh-Hans":
+        return `你的游戏没能打开。请让 GM 修好启动方式。`;
+      case "zh-Hant":
+        return `你的遊戲沒能開啟。請讓 GM 修好啟動方式。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ðîð ñöţ öþéñ. Åšķ ýöûŕ ĜṀ ţö ƒîẋ ĥöŵ îţ šţáŕţš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game did not open. Ask your GM to fix how it starts.‬`;
+    }
+    return `Your game did not open. Ask your GM to fix how it starts.`;
+  }
+  function gamePlayNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب ${name}`;
+      case "cs":
+        return `Zahrát si ${name}`;
+      case "de":
+        return `${name} spielen`;
+      case "es":
+        return `Jugar a ${name}`;
+      case "fr":
+        return `Jouer à ${name}`;
+      case "ja":
+        return `${name} を遊ぶ`;
+      case "ko":
+        return `${name} 플레이`;
+      case "pl":
+        return `Zagraj: ${name}`;
+      case "pt-BR":
+        return `Jogar ${name}`;
+      case "ru":
+        return `Играть: ${name}`;
+      case "vi":
+        return `Chơi ${name}`;
+      case "zh-Hans":
+        return `玩 ${name}`;
+      case "zh-Hant":
+        return `玩 ${name}`;
+      case "en-XA":
+        return `[Þļáý ${name} ~~]`;
+      case "ar-XB":
+        return `‮Play ‬${name}`;
+    }
+    return `Play ${name}`;
+  }
+  function gamePlayNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد ما تلعبه بعد`;
+      case "cs":
+        return `Zatím není co hrát`;
+      case "de":
+        return `Es gibt noch nichts zu spielen`;
+      case "es":
+        return `Todavía no hay nada que jugar`;
+      case "fr":
+        return `Il n’y a encore rien à jouer`;
+      case "ja":
+        return `まだ遊べるものがありません`;
+      case "ko":
+        return `아직 플레이할 것이 없어요`;
+      case "pl":
+        return `Nie ma jeszcze w co grać`;
+      case "pt-BR":
+        return `Ainda não há nada para jogar`;
+      case "ru":
+        return `Играть пока не во что`;
+      case "vi":
+        return `Chưa có gì để chơi`;
+      case "zh-Hans":
+        return `还没有可以玩的东西`;
+      case "zh-Hant":
+        return `還沒有可以玩的東西`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñöţĥîñĝ ţö þļáý ýéţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is nothing to play yet‬`;
+    }
+    return `There is nothing to play yet`;
+  }
+  function gamePlayOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العبها على الجهاز الذي يعمل عليه HeyGM`;
+      case "cs":
+        return `Zahrajte si ji na počítači, kde běží HeyGM`;
+      case "de":
+        return `Spiel es auf dem Computer, auf dem HeyGM läuft`;
+      case "es":
+        return `Juégalo en el ordenador donde funciona HeyGM`;
+      case "fr":
+        return `Jouez-y sur l’ordinateur où tourne HeyGM`;
+      case "ja":
+        return `HeyGM が動いているパソコンで遊んでください`;
+      case "ko":
+        return `HeyGM이 실행되는 컴퓨터에서 플레이하세요`;
+      case "pl":
+        return `Zagraj na komputerze, na którym działa HeyGM`;
+      case "pt-BR":
+        return `Jogue no computador onde o HeyGM roda`;
+      case "ru":
+        return `Играйте на компьютере, где работает HeyGM`;
+      case "vi":
+        return `Chơi trên máy đang chạy HeyGM`;
+      case "zh-Hans":
+        return `请在运行 HeyGM 的电脑上玩`;
+      case "zh-Hant":
+        return `請在執行 HeyGM 的電腦上玩`;
+      case "en-XA":
+        return `[Þļáý îţ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ĤéýĜṀ ŕûñš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Play it on the computer where HeyGM runs‬`;
+    }
+    return `Play it on the computer where HeyGM runs`;
+  }
+  function gamePlayRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب لعبتك`;
+      case "cs":
+        return `Zahrajte si svou hru`;
+      case "de":
+        return `Dein Spiel spielen`;
+      case "es":
+        return `Jugar a tu juego`;
+      case "fr":
+        return `Jouer à votre jeu`;
+      case "ja":
+        return `ゲームを遊ぶ`;
+      case "ko":
+        return `내 게임 플레이하기`;
+      case "pl":
+        return `Zagraj w swoją grę`;
+      case "pt-BR":
+        return `Jogar seu jogo`;
+      case "ru":
+        return `Поиграйте в свою игру`;
+      case "vi":
+        return `Chơi trò chơi của bạn`;
+      case "zh-Hans":
+        return `玩你的游戏`;
+      case "zh-Hant":
+        return `玩你的遊戲`;
+      case "en-XA":
+        return `[Þļáý ýöûŕ ĝáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Play your game‬`;
+    }
+    return `Play your game`;
+  }
+  function gamePlayShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العب`;
+      case "cs":
+        return `Hrát`;
+      case "de":
+        return `Spielen`;
+      case "es":
+        return `Jugar`;
+      case "fr":
+        return `Jouer`;
+      case "ja":
+        return `遊ぶ`;
+      case "ko":
+        return `플레이`;
+      case "pl":
+        return `Zagraj`;
+      case "pt-BR":
+        return `Jogar`;
+      case "ru":
+        return `Играть`;
+      case "vi":
+        return `Chơi`;
+      case "zh-Hans":
+        return `玩`;
+      case "zh-Hant":
+        return `玩`;
+      case "en-XA":
+        return `[Þļáý ~~]`;
+      case "ar-XB":
+        return `‮Play‬`;
+    }
+    return `Play`;
+  }
   function gamePlayedChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -112204,6 +115190,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not yet, I want to change something`;
   }
+  function gamePlayedElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب قولك`;
+      case "cs":
+        return `Podle vás`;
+      case "de":
+        return `Sagst du`;
+      case "es":
+        return `Lo dices tú`;
+      case "fr":
+        return `Selon vous`;
+      case "ja":
+        return `あなたの申告`;
+      case "ko":
+        return `직접 말한 내용`;
+      case "pl":
+        return `Według ciebie`;
+      case "pt-BR":
+        return `Você disse`;
+      case "ru":
+        return `С ваших слов`;
+      case "vi":
+        return `Theo lời bạn`;
+      case "zh-Hans":
+        return `这是你说的`;
+      case "zh-Hant":
+        return `這是你說的`;
+      case "en-XA":
+        return `[Ýöû šáîð šö ~~~~]`;
+      case "ar-XB":
+        return `‮You said so‬`;
+    }
+    return `You said so`;
+  }
+  function gamePlayedHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم لعبها`;
+      case "cs":
+        return `Zahráno`;
+      case "de":
+        return `Gespielt`;
+      case "es":
+        return `Jugado`;
+      case "fr":
+        return `Joué`;
+      case "ja":
+        return `プレイ済み`;
+      case "ko":
+        return `플레이함`;
+      case "pl":
+        return `Rozegrane`;
+      case "pt-BR":
+        return `Jogado`;
+      case "ru":
+        return `Сыграно`;
+      case "vi":
+        return `Đã chơi`;
+      case "zh-Hans":
+        return `玩过了`;
+      case "zh-Hant":
+        return `玩過了`;
+      case "en-XA":
+        return `[Þļáýéð ~~]`;
+      case "ar-XB":
+        return `‮Played‬`;
+    }
+    return `Played`;
+  }
   function gamePlayedNot() {
     switch (currentLanguage()) {
       case "ar":
@@ -112238,6 +115294,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nobody has played it yet‬`;
     }
     return `Nobody has played it yet`;
+  }
+  function gamePlayedSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتها في مكان آخر`;
+      case "cs":
+        return `Hra už proběhla jinde`;
+      case "de":
+        return `Ich habe es woanders gespielt`;
+      case "es":
+        return `Lo jugué en otro sitio`;
+      case "fr":
+        return `J’y ai joué ailleurs`;
+      case "ja":
+        return `ほかの場所で遊んだ`;
+      case "ko":
+        return `다른 곳에서 플레이했어요`;
+      case "pl":
+        return `Grano w nią gdzie indziej`;
+      case "pt-BR":
+        return `Joguei em outro lugar`;
+      case "ru":
+        return `Игра уже пройдена в другом месте`;
+      case "vi":
+        return `Tôi đã chơi ở nơi khác`;
+      case "zh-Hans":
+        return `我在别处玩过`;
+      case "zh-Hant":
+        return `我在別處玩過`;
+      case "en-XA":
+        return `[Î þļáýéð îţ šöɱéŵĥéŕé éļšé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I played it somewhere else‬`;
+    }
+    return `I played it somewhere else`;
   }
   function gamePlayedYes() {
     switch (currentLanguage()) {
@@ -112308,6 +115399,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Polish the game with the GM‬`;
     }
     return `Polish the game with the GM`;
+  }
+  function gamePolishGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنها جيدة. جهّزها للإصدار`;
+      case "cs":
+        return `Je to dobré. Připravit k vydání`;
+      case "de":
+        return `Es ist gut. Mach es bereit zur Veröffentlichung`;
+      case "es":
+        return `Está bien. Prepararlo para el lanzamiento`;
+      case "fr":
+        return `C’est bon. Préparer la sortie`;
+      case "ja":
+        return `これでよい。リリースの準備をする`;
+      case "ko":
+        return `좋아요. 출시 준비하기`;
+      case "pl":
+        return `Jest dobrze. Przygotuj do wydania`;
+      case "pt-BR":
+        return `Está bom. Preparar para o lançamento`;
+      case "ru":
+        return `Всё хорошо. Готовить к выпуску`;
+      case "vi":
+        return `Tốt rồi. Chuẩn bị phát hành`;
+      case "zh-Hans":
+        return `很好。准备发布`;
+      case "zh-Hant":
+        return `很好。準備發行`;
+      case "en-XA":
+        return `[Îţ îš ĝööð. Ĝéţ îţ ŕéáðý ƒöŕ ŕéļéášé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is good. Get it ready for release‬`;
+    }
+    return `It is good. Get it ready for release`;
   }
   function gamePolishTitle() {
     switch (currentLanguage()) {
@@ -112835,6 +115961,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Nothing to install. It runs in your browser or comes with the project.‬`;
     }
     return `Nothing to install. It runs in your browser or comes with the project.`;
+  }
+  function gameReadyFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز قبل وصول اللاعبين`;
+      case "cs":
+        return `Hotovo, než přijdou hráči`;
+      case "de":
+        return `Bereit, bevor Spieler kommen`;
+      case "es":
+        return `Listo antes de que lleguen los jugadores`;
+      case "fr":
+        return `Prêt avant l’arrivée des joueurs`;
+      case "ja":
+        return `遊ぶ人が来る前に準備`;
+      case "ko":
+        return `플레이어가 오기 전에 준비할 것`;
+      case "pl":
+        return `Gotowe, zanim przyjdą gracze`;
+      case "pt-BR":
+        return `Pronto antes de os jogadores chegarem`;
+      case "ru":
+        return `Готово до прихода игроков`;
+      case "vi":
+        return `Sẵn sàng trước khi người chơi đến`;
+      case "zh-Hans":
+        return `玩家到来之前要准备好`;
+      case "zh-Hant":
+        return `玩家到來之前要準備好`;
+      case "en-XA":
+        return `[Ŕéáðý ƀéƒöŕé þļáýéŕš çöɱé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ready before players come‬`;
+    }
+    return `Ready before players come`;
   }
   function gameReadyFound() {
     switch (currentLanguage()) {
@@ -113471,6 +116632,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go through the store steps with the GM`;
   }
+  function gameReleasedSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتي صدرت`;
+      case "cs":
+        return `Moje hra je venku`;
+      case "de":
+        return `Mein Spiel ist draußen`;
+      case "es":
+        return `Mi juego ya salió`;
+      case "fr":
+        return `Mon jeu est sorti`;
+      case "ja":
+        return `ゲームを公開した`;
+      case "ko":
+        return `내 게임이 나왔어요`;
+      case "pl":
+        return `Moja gra już wyszła`;
+      case "pt-BR":
+        return `Meu jogo saiu`;
+      case "ru":
+        return `Моя игра вышла`;
+      case "vi":
+        return `Trò chơi của tôi đã ra mắt`;
+      case "zh-Hans":
+        return `我的游戏发布了`;
+      case "zh-Hant":
+        return `我的遊戲發行了`;
+      case "en-XA":
+        return `[Ṁý ĝáɱé îš öûţ ~~~~~]`;
+      case "ar-XB":
+        return `‮My game is out‬`;
+    }
+    return `My game is out`;
+  }
   function gameReleasedTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -113787,6 +116983,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Round ${number2}`;
   }
+  function gameRoundStart(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ الجولة ${number2}`;
+      case "cs":
+        return `Začít ${number2}. kolo`;
+      case "de":
+        return `Runde ${number2} beginnen`;
+      case "es":
+        return `Empezar la ronda ${number2}`;
+      case "fr":
+        return `Commencer le tour ${number2}`;
+      case "ja":
+        return `ラウンド ${number2} を始める`;
+      case "ko":
+        return `라운드 ${number2} 시작`;
+      case "pl":
+        return `Zacznij rundę ${number2}`;
+      case "pt-BR":
+        return `Começar a rodada ${number2}`;
+      case "ru":
+        return `Начать круг ${number2}`;
+      case "vi":
+        return `Bắt đầu vòng ${number2}`;
+      case "zh-Hans":
+        return `开始第 ${number2} 轮`;
+      case "zh-Hant":
+        return `開始第 ${number2} 輪`;
+      case "en-XA":
+        return `[Šţáŕţ ŕöûñð ${number2} ~~~~]`;
+      case "ar-XB":
+        return `‮Start round ‬${number2}`;
+    }
+    return `Start round ${number2}`;
+  }
+  function gameRounds() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جولة بعد جولة`;
+      case "cs":
+        return `Kolo za kolem`;
+      case "de":
+        return `Runde für Runde`;
+      case "es":
+        return `Ronda a ronda`;
+      case "fr":
+        return `Tour après tour`;
+      case "ja":
+        return `ラウンドごとに`;
+      case "ko":
+        return `라운드마다`;
+      case "pl":
+        return `Runda po rundzie`;
+      case "pt-BR":
+        return `Rodada a rodada`;
+      case "ru":
+        return `Круг за кругом`;
+      case "vi":
+        return `Từng vòng một`;
+      case "zh-Hans":
+        return `一轮接一轮`;
+      case "zh-Hant":
+        return `一輪接一輪`;
+      case "en-XA":
+        return `[Ŕöûñð ƀý ŕöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Round by round‬`;
+    }
+    return `Round by round`;
+  }
   function gameSafeAsk() {
     switch (currentLanguage()) {
       case "ar":
@@ -113891,6 +117158,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Players have one clear place to say what they think‬`;
     }
     return `Players have one clear place to say what they think`;
+  }
+  function gameSafeLeft(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المتبقي للتجهيز: ${count}`;
+      case "cs":
+        return `Ještě připravit: ${count}`;
+      case "de":
+        return `Noch vorzubereiten: ${count}`;
+      case "es":
+        return `Falta por preparar: ${count}`;
+      case "fr":
+        return `Encore à préparer : ${count}`;
+      case "ja":
+        return `残りの準備：${count}`;
+      case "ko":
+        return `남은 준비: ${count}`;
+      case "pl":
+        return `Do przygotowania zostało: ${count}`;
+      case "pt-BR":
+        return `Falta preparar: ${count}`;
+      case "ru":
+        return `Осталось подготовить: ${count}`;
+      case "vi":
+        return `Còn phải chuẩn bị: ${count}`;
+      case "zh-Hans":
+        return `还要准备：${count}`;
+      case "zh-Hant":
+        return `還要準備：${count}`;
+      case "en-XA":
+        return `[Šţîļļ ţö ĝéţ ŕéáðý: ${count} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Still to get ready: ‬${count}`;
+    }
+    return `Still to get ready: ${count}`;
   }
   function gameSafeTitle() {
     switch (currentLanguage()) {
@@ -113997,6 +117300,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `After release you need to know what breaks and what players think. This is much harder to add later.`;
   }
+  function gameSaidWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان هذا لديك قبل HeyGM، أو جرّبته في مكان آخر. لم أتحقق منه.`;
+      case "cs":
+        return `Tohle jste měli už před HeyGM, nebo zkoušeli jinde. Ověřené to nemám.`;
+      case "de":
+        return `Das hattest du schon vor HeyGM oder hast es woanders ausprobiert. Ich habe es nicht geprüft.`;
+      case "es":
+        return `Ya lo tenías antes de HeyGM o lo probaste en otro sitio. No lo he comprobado.`;
+      case "fr":
+        return `Vous l’aviez avant HeyGM, ou vous l’avez essayé ailleurs. Je ne l’ai pas vérifié.`;
+      case "ja":
+        return `HeyGM に来る前からあったか、ほかの場所で試したものです。こちらでは確認していません。`;
+      case "ko":
+        return `HeyGM에 오기 전에 이미 있었거나 다른 곳에서 해 본 단계예요. 제가 확인하지는 않았어요.`;
+      case "pl":
+        return `Było to przed HeyGM albo sprawdzono to gdzie indziej. Nie mam tego potwierdzonego.`;
+      case "pt-BR":
+        return `Você já tinha isto antes do HeyGM ou testou em outro lugar. Eu não verifiquei.`;
+      case "ru":
+        return `Это было у вас до HeyGM или проверено в другом месте. У меня подтверждения нет.`;
+      case "vi":
+        return `Bạn đã có phần này trước khi đến HeyGM, hoặc đã thử ở nơi khác. Tôi chưa kiểm tra.`;
+      case "zh-Hans":
+        return `你来 HeyGM 之前就有了，或者在别处试过。我没有检查过。`;
+      case "zh-Hant":
+        return `你來 HeyGM 之前就有了，或者在別處試過。我沒有檢查過。`;
+      case "en-XA":
+        return `[Ýöû ĥáð ţĥîš ƀéƒöŕé ýöû çáɱé ţö ĤéýĜṀ, öŕ ţŕîéð îţ áŵáý ƒŕöɱ ĥéŕé. Î ðîð ñöţ çĥéçķ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You had this before you came to HeyGM, or tried it away from here. I did not check it.‬`;
+    }
+    return `You had this before you came to HeyGM, or tried it away from here. I did not check it.`;
+  }
   function gameSaveFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -114031,6 +117369,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I could not save this answer. Please try again.‬`;
     }
     return `I could not save this answer. Please try again.`;
+  }
+  function gameSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل`;
+      case "cs":
+        return `Odeslat`;
+      case "de":
+        return `Senden`;
+      case "es":
+        return `Enviar`;
+      case "fr":
+        return `Envoyer`;
+      case "ja":
+        return `送信`;
+      case "ko":
+        return `보내기`;
+      case "pl":
+        return `Wyślij`;
+      case "pt-BR":
+        return `Enviar`;
+      case "ru":
+        return `Отправить`;
+      case "vi":
+        return `Gửi`;
+      case "zh-Hans":
+        return `发送`;
+      case "zh-Hant":
+        return `傳送`;
+      case "en-XA":
+        return `[Šéñð ~~]`;
+      case "ar-XB":
+        return `‮Send‬`;
+    }
+    return `Send`;
   }
   function gameSizeLarge() {
     switch (currentLanguage()) {
@@ -114417,6 +117790,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Skip for now`;
   }
+  function gameSkipStep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تابع بدون هذه الخطوة`;
+      case "cs":
+        return `Pokračovat bez tohoto kroku`;
+      case "de":
+        return `Ohne diesen Schritt weiter`;
+      case "es":
+        return `Seguir sin este paso`;
+      case "fr":
+        return `Continuer sans cette étape`;
+      case "ja":
+        return `このステップなしで進む`;
+      case "ko":
+        return `이 단계 없이 계속하기`;
+      case "pl":
+        return `Dalej bez tego kroku`;
+      case "pt-BR":
+        return `Seguir sem esta etapa`;
+      case "ru":
+        return `Дальше без этого шага`;
+      case "vi":
+        return `Đi tiếp không cần bước này`;
+      case "zh-Hans":
+        return `跳过这一步继续`;
+      case "zh-Hant":
+        return `跳過這一步繼續`;
+      case "en-XA":
+        return `[Ĝö öñ ŵîţĥöûţ ţĥîš šţéþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go on without this step‬`;
+    }
+    return `Go on without this step`;
+  }
   function gameSmallExample() {
     switch (currentLanguage()) {
       case "ar":
@@ -114768,6 +118176,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You can start with one. I keep all words in one place, so more languages are easy to add later.`;
   }
+  function gameStartEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب فكرتك هنا، أو اضغط على الميكروفون.`;
+      case "cs":
+        return `Napište sem svůj nápad, nebo stiskněte mikrofon.`;
+      case "de":
+        return `Schreib deine Idee hierher oder drück auf das Mikrofon.`;
+      case "es":
+        return `Escribe tu idea aquí o pulsa el micrófono.`;
+      case "fr":
+        return `Écrivez votre idée ici, ou appuyez sur le micro.`;
+      case "ja":
+        return `ここにアイデアを書くか、マイクを押してください。`;
+      case "ko":
+        return `여기에 아이디어를 쓰거나 마이크를 누르세요.`;
+      case "pl":
+        return `Wpisz tu swój pomysł albo naciśnij mikrofon.`;
+      case "pt-BR":
+        return `Digite sua ideia aqui ou aperte o microfone.`;
+      case "ru":
+        return `Напишите идею здесь или нажмите на микрофон.`;
+      case "vi":
+        return `Gõ ý tưởng vào đây, hoặc bấm micrô.`;
+      case "zh-Hans":
+        return `在这里输入点子，或者按麦克风。`;
+      case "zh-Hant":
+        return `在這裡輸入點子，或者按麥克風。`;
+      case "en-XA":
+        return `[Ţýþé ýöûŕ îðéá ĥéŕé, öŕ þŕéšš ţĥé ɱîçŕöþĥöñé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Type your idea here, or press the microphone.‬`;
+    }
+    return `Type your idea here, or press the microphone.`;
+  }
   function gameStartFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -114802,6 +118245,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I could not start this game. Please try again.‬`;
     }
     return `I could not start this game. Please try again.`;
+  }
+  function gameStartHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عثة تحمل الرسائل ليلًا…`;
+      case "cs":
+        return `Můra, která v noci nosí dopisy…`;
+      case "de":
+        return `Eine Motte, die nachts Briefe austrägt …`;
+      case "es":
+        return `Una polilla que lleva cartas de noche…`;
+      case "fr":
+        return `Un papillon de nuit qui porte des lettres…`;
+      case "ja":
+        return `夜に手紙を運ぶ蛾…`;
+      case "ko":
+        return `밤에 편지를 나르는 나방…`;
+      case "pl":
+        return `Ćma, która nocą nosi listy…`;
+      case "pt-BR":
+        return `Uma mariposa que leva cartas à noite…`;
+      case "ru":
+        return `Мотылёк, который ночью носит письма…`;
+      case "vi":
+        return `Một con bướm đêm đưa thư trong bóng tối…`;
+      case "zh-Hans":
+        return `一只在夜里送信的飞蛾……`;
+      case "zh-Hant":
+        return `一隻在夜裡送信的飛蛾……`;
+      case "en-XA":
+        return `[Å ɱöţĥ ŵĥö çáŕŕîéš ļéţţéŕš áţ ñîĝĥţ… ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A moth who carries letters at night…‬`;
+    }
+    return `A moth who carries letters at night…`;
+  }
+  function gameStartOne() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ لعبة`;
+      case "cs":
+        return `Začít hru`;
+      case "de":
+        return `Ein Spiel beginnen`;
+      case "es":
+        return `Empezar un juego`;
+      case "fr":
+        return `Commencer un jeu`;
+      case "ja":
+        return `ゲームを始める`;
+      case "ko":
+        return `게임 시작하기`;
+      case "pl":
+        return `Zacznij grę`;
+      case "pt-BR":
+        return `Começar um jogo`;
+      case "ru":
+        return `Начать игру`;
+      case "vi":
+        return `Bắt đầu một trò chơi`;
+      case "zh-Hans":
+        return `开始一个游戏`;
+      case "zh-Hant":
+        return `開始一個遊戲`;
+      case "en-XA":
+        return `[Šţáŕţ á ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Start a game‬`;
+    }
+    return `Start a game`;
+  }
+  function gameStartWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبرني بفكرتك بكلماتك. يكفي سطر واحد، والنص الطويل مناسب أيضًا.`;
+      case "cs":
+        return `Řekněte mi svůj nápad vlastními slovy. Stačí jeden řádek a dlouhý text je taky v pořádku.`;
+      case "de":
+        return `Erzähl mir deine Idee in deinen eigenen Worten. Eine Zeile genügt, und ein langer Text ist auch gut.`;
+      case "es":
+        return `Cuéntame tu idea con tus palabras. Basta una línea, y un texto largo también vale.`;
+      case "fr":
+        return `Racontez-moi votre idée avec vos mots. Une ligne suffit, et un long texte va très bien aussi.`;
+      case "ja":
+        return `自分の言葉でアイデアを教えてください。1行で十分ですし、長くてもかまいません。`;
+      case "ko":
+        return `아이디어를 편하게 말해 주세요. 한 줄이면 충분하고 길어도 괜찮아요.`;
+      case "pl":
+        return `Opowiedz swój pomysł własnymi słowami. Wystarczy jedna linijka, a długi tekst też jest dobry.`;
+      case "pt-BR":
+        return `Conte sua ideia com suas palavras. Uma linha basta, e um texto longo também serve.`;
+      case "ru":
+        return `Расскажите идею своими словами. Хватит одной строки, и длинный текст тоже подойдёт.`;
+      case "vi":
+        return `Kể ý tưởng bằng lời của bạn. Một dòng là đủ, viết dài cũng được.`;
+      case "zh-Hans":
+        return `用你自己的话告诉我你的点子。一句话就够，写长一点也可以。`;
+      case "zh-Hant":
+        return `用你自己的話告訴我你的點子。一句話就夠，寫長一點也可以。`;
+      case "en-XA":
+        return `[Ţéļļ ɱé ýöûŕ îðéá îñ ýöûŕ öŵñ ŵöŕðš. Öñé ļîñé îš éñöûĝĥ, áñð á ļöñĝ ţéẋţ îš ƒîñé ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell me your idea in your own words. One line is enough, and a long text is fine too.‬`;
+    }
+    return `Tell me your idea in your own words. One line is enough, and a long text is fine too.`;
   }
   function gameStateDone() {
     switch (currentLanguage()) {
@@ -114838,6 +118386,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `done`;
   }
+  function gameStateHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هنا الآن`;
+      case "cs":
+        return `Teď zde`;
+      case "de":
+        return `Gerade hier`;
+      case "es":
+        return `Aquí ahora`;
+      case "fr":
+        return `Vous êtes ici`;
+      case "ja":
+        return `今ここ`;
+      case "ko":
+        return `지금 여기`;
+      case "pl":
+        return `Tutaj teraz`;
+      case "pt-BR":
+        return `Aqui agora`;
+      case "ru":
+        return `Вы здесь`;
+      case "vi":
+        return `Đang ở đây`;
+      case "zh-Hans":
+        return `现在在这里`;
+      case "zh-Hant":
+        return `現在在這裡`;
+      case "en-XA":
+        return `[Ĥéŕé ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Here now‬`;
+    }
+    return `Here now`;
+  }
+  function gameStateLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا`;
+      case "cs":
+        return `Později`;
+      case "de":
+        return `Später`;
+      case "es":
+        return `Más tarde`;
+      case "fr":
+        return `Plus tard`;
+      case "ja":
+        return `後で`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Później`;
+      case "pt-BR":
+        return `Depois`;
+      case "ru":
+        return `Позже`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `以后`;
+      case "zh-Hant":
+        return `以後`;
+      case "en-XA":
+        return `[Ļáţéŕ ~~]`;
+      case "ar-XB":
+        return `‮Later‬`;
+    }
+    return `Later`;
+  }
   function gameStateLook() {
     switch (currentLanguage()) {
       case "ar":
@@ -114872,6 +118490,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮needs a look‬`;
     }
     return `needs a look`;
+  }
+  function gameStateOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتوحة`;
+      case "cs":
+        return `Otevřeno`;
+      case "de":
+        return `Offen`;
+      case "es":
+        return `Abierto`;
+      case "fr":
+        return `Ouvert`;
+      case "ja":
+        return `開いています`;
+      case "ko":
+        return `열려 있음`;
+      case "pl":
+        return `Otwarte`;
+      case "pt-BR":
+        return `Aberto`;
+      case "ru":
+        return `Открыто`;
+      case "vi":
+        return `Đang mở`;
+      case "zh-Hans":
+        return `已打开`;
+      case "zh-Hant":
+        return `已開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function gameStateSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان لديك`;
+      case "cs":
+        return `To už máte`;
+      case "de":
+        return `Hattest du schon`;
+      case "es":
+        return `Ya lo tenías`;
+      case "fr":
+        return `Vous l’aviez déjà`;
+      case "ja":
+        return `すでに済み`;
+      case "ko":
+        return `이미 있었어요`;
+      case "pl":
+        return `Już było`;
+      case "pt-BR":
+        return `Você já tinha`;
+      case "ru":
+        return `Уже было у вас`;
+      case "vi":
+        return `Bạn đã có`;
+      case "zh-Hans":
+        return `你已经有了`;
+      case "zh-Hant":
+        return `你已經有了`;
+      case "en-XA":
+        return `[Ýöû ĥáð ţĥîš ~~~~]`;
+      case "ar-XB":
+        return `‮You had this‬`;
+    }
+    return `You had this`;
   }
   function gameStateSkipped() {
     switch (currentLanguage()) {
@@ -115750,6 +119438,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This is the target for all art in the game. We make finished art only after the game is fun.`;
   }
+  function gameSureTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا، نتحدث فقط`;
+      case "cs":
+        return `Ne, jen si povídat`;
+      case "de":
+        return `Nein, nur reden`;
+      case "es":
+        return `No, solo hablar`;
+      case "fr":
+        return `Non, juste discuter`;
+      case "ja":
+        return `いいえ、話すだけ`;
+      case "ko":
+        return `아니요, 이야기만 할래요`;
+      case "pl":
+        return `Nie, tylko porozmawiajmy`;
+      case "pt-BR":
+        return `Não, só conversar`;
+      case "ru":
+        return `Нет, просто поговорить`;
+      case "vi":
+        return `Không, chỉ trò chuyện`;
+      case "zh-Hans":
+        return `不，只是聊聊`;
+      case "zh-Hant":
+        return `不，只是聊聊`;
+      case "en-XA":
+        return `[Ñö, ĵûšţ ţáļķ ~~~~~]`;
+      case "ar-XB":
+        return `‮No, just talk‬`;
+    }
+    return `No, just talk`;
+  }
+  function gameSureTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل أحوّل هذا إلى لعبة؟`;
+      case "cs":
+        return `Mám z toho udělat hru?`;
+      case "de":
+        return `Soll ich daraus ein Spiel machen?`;
+      case "es":
+        return `¿Lo convierto en un juego?`;
+      case "fr":
+        return `J’en fais un jeu ?`;
+      case "ja":
+        return `これをゲームにしますか？`;
+      case "ko":
+        return `이걸 게임으로 만들까요?`;
+      case "pl":
+        return `Zrobić z tego grę?`;
+      case "pt-BR":
+        return `Faço disto um jogo?`;
+      case "ru":
+        return `Сделать из этого игру?`;
+      case "vi":
+        return `Tôi biến nó thành trò chơi nhé?`;
+      case "zh-Hans":
+        return `要把它做成游戏吗？`;
+      case "zh-Hant":
+        return `要把它做成遊戲嗎？`;
+      case "en-XA":
+        return `[Šĥáļļ Î ɱáķé ţĥîš îñţö á ĝáɱé? ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Shall I make this into a game?‬`;
+    }
+    return `Shall I make this into a game?`;
+  }
+  function gameSureYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم، ابدأ هذه اللعبة`;
+      case "cs":
+        return `Ano, začít tuto hru`;
+      case "de":
+        return `Ja, dieses Spiel beginnen`;
+      case "es":
+        return `Sí, empezar este juego`;
+      case "fr":
+        return `Oui, commencer ce jeu`;
+      case "ja":
+        return `はい、このゲームを始める`;
+      case "ko":
+        return `네, 이 게임 시작하기`;
+      case "pl":
+        return `Tak, zacznij tę grę`;
+      case "pt-BR":
+        return `Sim, começar este jogo`;
+      case "ru":
+        return `Да, начать эту игру`;
+      case "vi":
+        return `Có, bắt đầu trò chơi này`;
+      case "zh-Hans":
+        return `是，开始这个游戏`;
+      case "zh-Hant":
+        return `是，開始這個遊戲`;
+      case "en-XA":
+        return `[Ýéš, šţáŕţ ţĥîš ĝáɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Yes, start this game‬`;
+    }
+    return `Yes, start this game`;
+  }
+  function gameTellIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبرني بفكرتك`;
+      case "cs":
+        return `Řekněte mi svůj nápad`;
+      case "de":
+        return `Erzähl mir deine Idee`;
+      case "es":
+        return `Cuéntame tu idea`;
+      case "fr":
+        return `Me raconter votre idée`;
+      case "ja":
+        return `アイデアを話す`;
+      case "ko":
+        return `아이디어 말하기`;
+      case "pl":
+        return `Opowiedz swój pomysł`;
+      case "pt-BR":
+        return `Conte sua ideia`;
+      case "ru":
+        return `Рассказать идею`;
+      case "vi":
+        return `Kể ý tưởng của bạn`;
+      case "zh-Hans":
+        return `告诉我你的点子`;
+      case "zh-Hant":
+        return `告訴我你的點子`;
+      case "en-XA":
+        return `[Ţéļļ ɱé ýöûŕ îðéá ~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell me your idea‬`;
+    }
+    return `Tell me your idea`;
+  }
   function gameTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -115925,6 +119753,181 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start from an idea`;
   }
+  function gameWhereElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد على الجهاز الذي يعمل عليه HeyGM، فاختره من هناك.`;
+      case "cs":
+        return `Složka je na počítači, kde běží HeyGM, takže ji vyberte tam.`;
+      case "de":
+        return `Der Ordner liegt auf dem Computer, auf dem HeyGM läuft. Wähl ihn dort aus.`;
+      case "es":
+        return `La carpeta está en el ordenador donde funciona HeyGM, así que elígela allí.`;
+      case "fr":
+        return `Le dossier est sur l’ordinateur où tourne HeyGM. Choisissez-le là-bas.`;
+      case "ja":
+        return `フォルダーは HeyGM が動いているパソコンにあるので、そちらで選んでください。`;
+      case "ko":
+        return `폴더는 HeyGM이 실행되는 컴퓨터에 있으니 거기에서 고르세요.`;
+      case "pl":
+        return `Folder jest na komputerze, na którym działa HeyGM, więc wybierz go tam.`;
+      case "pt-BR":
+        return `A pasta está no computador onde o HeyGM roda, então escolha lá.`;
+      case "ru":
+        return `Папка на компьютере, где работает HeyGM, поэтому выберите её там.`;
+      case "vi":
+        return `Thư mục nằm trên máy đang chạy HeyGM, nên hãy chọn ở đó.`;
+      case "zh-Hans":
+        return `文件夹在运行 HeyGM 的电脑上，请在那里选择。`;
+      case "zh-Hant":
+        return `資料夾在執行 HeyGM 的電腦上，請在那裡選擇。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ îš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ĤéýĜṀ ŕûñš, šö þîçķ îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder is on the computer where HeyGM runs, so pick it there.‬`;
+    }
+    return `The folder is on the computer where HeyGM runs, so pick it there.`;
+  }
+  function gameWherePick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر المجلد`;
+      case "cs":
+        return `Vybrat složku`;
+      case "de":
+        return `Ordner auswählen`;
+      case "es":
+        return `Elegir su carpeta`;
+      case "fr":
+        return `Choisir son dossier`;
+      case "ja":
+        return `フォルダーを選ぶ`;
+      case "ko":
+        return `폴더 고르기`;
+      case "pl":
+        return `Wybierz folder`;
+      case "pt-BR":
+        return `Escolher a pasta`;
+      case "ru":
+        return `Выбрать папку`;
+      case "vi":
+        return `Chọn thư mục`;
+      case "zh-Hans":
+        return `选择文件夹`;
+      case "zh-Hant":
+        return `選擇資料夾`;
+      case "en-XA":
+        return `[Þîçķ îţš ƒöļðéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Pick its folder‬`;
+    }
+    return `Pick its folder`;
+  }
+  function gameWhereTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أين لعبتك؟`;
+      case "cs":
+        return `Kde je vaše hra?`;
+      case "de":
+        return `Wo ist dein Spiel?`;
+      case "es":
+        return `¿Dónde está tu juego?`;
+      case "fr":
+        return `Où est votre jeu ?`;
+      case "ja":
+        return `ゲームはどこにありますか？`;
+      case "ko":
+        return `게임이 어디에 있나요?`;
+      case "pl":
+        return `Gdzie jest twoja gra?`;
+      case "pt-BR":
+        return `Onde está seu jogo?`;
+      case "ru":
+        return `Где ваша игра?`;
+      case "vi":
+        return `Trò chơi của bạn ở đâu?`;
+      case "zh-Hans":
+        return `你的游戏在哪里？`;
+      case "zh-Hant":
+        return `你的遊戲在哪裡？`;
+      case "en-XA":
+        return `[Ŵĥéŕé îš ýöûŕ ĝáɱé? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where is your game?‬`;
+    }
+    return `Where is your game?`;
+  }
+  function gameWhereWeb() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنها على الويب`;
+      case "cs":
+        return `Je na webu`;
+      case "de":
+        return `Es liegt im Web`;
+      case "es":
+        return `Está en la web`;
+      case "fr":
+        return `Il est sur le web`;
+      case "ja":
+        return `ウェブ上にある`;
+      case "ko":
+        return `웹에 있어요`;
+      case "pl":
+        return `Jest w sieci`;
+      case "pt-BR":
+        return `Está na web`;
+      case "ru":
+        return `Она в интернете`;
+      case "vi":
+        return `Nó ở trên web`;
+      case "zh-Hans":
+        return `它在网上`;
+      case "zh-Hant":
+        return `它在網路上`;
+      case "en-XA":
+        return `[Îţ îš öñ ţĥé ŵéƀ ~~~~~~]`;
+      case "ar-XB":
+        return `‮It is on the web‬`;
+    }
+    return `It is on the web`;
+  }
+  function gameWhereWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقرأ المجلد فقط. لا أغيّر شيئًا حتى تطلب ذلك.`;
+      case "cs":
+        return `Složku jen čtu. Nic nezměním, dokud neřeknete.`;
+      case "de":
+        return `Ich lese den Ordner nur. Ich ändere nichts, bis du es sagst.`;
+      case "es":
+        return `Solo leo la carpeta. No cambio nada hasta que lo digas.`;
+      case "fr":
+        return `Je lis seulement le dossier. Je ne change rien sans votre accord.`;
+      case "ja":
+        return `フォルダーは読むだけです。あなたが言うまで何も変えません。`;
+      case "ko":
+        return `폴더를 읽기만 해요. 말씀하시기 전에는 아무것도 바꾸지 않아요.`;
+      case "pl":
+        return `Tylko czytam folder. Nic nie zmienię, dopóki nie powiesz.`;
+      case "pt-BR":
+        return `Eu só leio a pasta. Não mudo nada até você dizer.`;
+      case "ru":
+        return `Я только читаю папку. Без вашего слова ничего не меняю.`;
+      case "vi":
+        return `Tôi chỉ đọc thư mục. Tôi không đổi gì đến khi bạn bảo.`;
+      case "zh-Hans":
+        return `我只读取文件夹。你开口之前，我什么都不改。`;
+      case "zh-Hant":
+        return `我只讀取資料夾。你開口之前，我什麼都不改。`;
+      case "en-XA":
+        return `[Î öñļý ŕéáð ţĥé ƒöļðéŕ. Î çĥáñĝé ñöţĥîñĝ ûñţîļ ýöû šáý šö. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I only read the folder. I change nothing until you say so.‬`;
+    }
+    return `I only read the folder. I change nothing until you say so.`;
+  }
   function gameWhole(input2) {
     const step = input2.step;
     switch (currentLanguage()) {
@@ -115996,6 +119999,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The GM builds, I play and decide`;
   }
+  function gameWorkAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاهد ما ينتظرك`;
+      case "cs":
+        return `Podívat se, co na vás čeká`;
+      case "de":
+        return `Ansehen, was auf dich wartet`;
+      case "es":
+        return `Ver lo que te espera`;
+      case "fr":
+        return `Voir ce qui vous attend`;
+      case "ja":
+        return `待っているものを見る`;
+      case "ko":
+        return `기다리는 것 보기`;
+      case "pl":
+        return `Zobacz, co na ciebie czeka`;
+      case "pt-BR":
+        return `Ver o que espera por você`;
+      case "ru":
+        return `Посмотреть, что вас ждёт`;
+      case "vi":
+        return `Xem điều đang chờ bạn`;
+      case "zh-Hans":
+        return `看看什么在等你`;
+      case "zh-Hant":
+        return `看看什麼在等你`;
+      case "en-XA":
+        return `[Šéé ŵĥáţ ŵáîţš ƒöŕ ýöû ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See what waits for you‬`;
+    }
+    return `See what waits for you`;
+  }
   function gameWorkCode() {
     switch (currentLanguage()) {
       case "ar":
@@ -116030,6 +120068,112 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I write code‬`;
     }
     return `I write code`;
+  }
+  function gameWorkNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد العمل`;
+      case "cs":
+        return `Pracuje se`;
+      case "de":
+        return `In Arbeit`;
+      case "es":
+        return `Trabajando`;
+      case "fr":
+        return `En cours`;
+      case "ja":
+        return `作業中`;
+      case "ko":
+        return `작업 중`;
+      case "pl":
+        return `W toku`;
+      case "pt-BR":
+        return `Trabalhando`;
+      case "ru":
+        return `В работе`;
+      case "vi":
+        return `Đang làm`;
+      case "zh-Hans":
+        return `进行中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Working‬`;
+    }
+    return `Working`;
+  }
+  function gameWorkOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function gameWorkOpenLabel(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح: ${title}`;
+      case "cs":
+        return `Otevřít: ${title}`;
+      case "de":
+        return `Öffnen: ${title}`;
+      case "es":
+        return `Abrir: ${title}`;
+      case "fr":
+        return `Ouvrir : ${title}`;
+      case "ja":
+        return `開く：${title}`;
+      case "ko":
+        return `열기: ${title}`;
+      case "pl":
+        return `Otwórz: ${title}`;
+      case "pt-BR":
+        return `Abrir: ${title}`;
+      case "ru":
+        return `Открыть: ${title}`;
+      case "vi":
+        return `Mở: ${title}`;
+      case "zh-Hans":
+        return `打开：${title}`;
+      case "zh-Hant":
+        return `開啟：${title}`;
+      case "en-XA":
+        return `[Öþéñ: ${title} ~~]`;
+      case "ar-XB":
+        return `‮Open: ‬${title}`;
+    }
+    return `Open: ${title}`;
   }
   function gameWorkTitle() {
     switch (currentLanguage()) {
@@ -116135,6 +120279,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You can still switch between these later.‬`;
     }
     return `You can still switch between these later.`;
+  }
+  function gameWorkYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز لك`;
+      case "cs":
+        return `Připraveno pro vás`;
+      case "de":
+        return `Bereit für dich`;
+      case "es":
+        return `Listo para ti`;
+      case "fr":
+        return `Prêt pour vous`;
+      case "ja":
+        return `あなたの番です`;
+      case "ko":
+        return `확인할 차례예요`;
+      case "pl":
+        return `Gotowe dla ciebie`;
+      case "pt-BR":
+        return `Pronto para você`;
+      case "ru":
+        return `Готово для вас`;
+      case "vi":
+        return `Sẵn sàng cho bạn`;
+      case "zh-Hans":
+        return `等你来看`;
+      case "zh-Hant":
+        return `等你來看`;
+      case "en-XA":
+        return `[Ŕéáðý ƒöŕ ýöû ~~~~~]`;
+      case "ar-XB":
+        return `‮Ready for you‬`;
+    }
+    return `Ready for you`;
+  }
+  function gameYouPublish() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت من يضغط زر النشر. أنا لا أفعل ذلك أبدًا.`;
+      case "cs":
+        return `Tlačítko pro zveřejnění stisknete vy. Já nikdy.`;
+      case "de":
+        return `Du drückst auf Veröffentlichen. Ich tue das nie.`;
+      case "es":
+        return `Tú pulsas el botón de publicar. Yo nunca.`;
+      case "fr":
+        return `C’est vous qui appuyez sur Publier. Moi, jamais.`;
+      case "ja":
+        return `公開ボタンを押すのはあなたです。私は決して押しません。`;
+      case "ko":
+        return `출시 버튼은 직접 누르세요. 저는 절대 누르지 않아요.`;
+      case "pl":
+        return `To ty naciskasz przycisk publikacji. Ja nigdy.`;
+      case "pt-BR":
+        return `Você aperta o botão de publicar. Eu nunca aperto.`;
+      case "ru":
+        return `Кнопку публикации нажимаете вы. Я — никогда.`;
+      case "vi":
+        return `Bạn là người bấm nút phát hành. Tôi không bao giờ bấm.`;
+      case "zh-Hans":
+        return `发布按钮由你来按。我绝不会按。`;
+      case "zh-Hant":
+        return `發行按鈕由你來按。我絕不會按。`;
+      case "en-XA":
+        return `[Ýöû þŕéšš ţĥé þûƀļîšĥ ƀûţţöñ. Î ñéṽéŕ ðö. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You press the publish button. I never do.‬`;
+    }
+    return `You press the publish button. I never do.`;
   }
   function gitSetupAside() {
     switch (currentLanguage()) {
@@ -149963,40 +154177,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `At that computer, press “${button}” in HeyGM and pick the folder it is in.`;
   }
   function playtestStepCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `افتح نافذة الأوامر واكتب: ${command}`;
+        return `افتح نافذة الأوامر واكتب: ${command2}`;
       case "cs":
-        return `Otevřete terminál a napište: ${command}`;
+        return `Otevřete terminál a napište: ${command2}`;
       case "de":
-        return `Öffnen Sie ein Terminal und geben Sie ein: ${command}`;
+        return `Öffnen Sie ein Terminal und geben Sie ein: ${command2}`;
       case "es":
-        return `Abre un terminal y escribe: ${command}`;
+        return `Abre un terminal y escribe: ${command2}`;
       case "fr":
-        return `Ouvrez un terminal et tapez : ${command}`;
+        return `Ouvrez un terminal et tapez : ${command2}`;
       case "ja":
-        return `ターミナルを開いて次を入力します：${command}`;
+        return `ターミナルを開いて次を入力します：${command2}`;
       case "ko":
-        return `터미널을 열고 입력하세요: ${command}`;
+        return `터미널을 열고 입력하세요: ${command2}`;
       case "pl":
-        return `Otwórz terminal i wpisz: ${command}`;
+        return `Otwórz terminal i wpisz: ${command2}`;
       case "pt-BR":
-        return `Abra um terminal e digite: ${command}`;
+        return `Abra um terminal e digite: ${command2}`;
       case "ru":
-        return `Откройте терминал и введите: ${command}`;
+        return `Откройте терминал и введите: ${command2}`;
       case "vi":
-        return `Mở cửa sổ dòng lệnh và gõ: ${command}`;
+        return `Mở cửa sổ dòng lệnh và gõ: ${command2}`;
       case "zh-Hans":
-        return `打开终端并输入：${command}`;
+        return `打开终端并输入：${command2}`;
       case "zh-Hant":
-        return `打開終端機並輸入：${command}`;
+        return `打開終端機並輸入：${command2}`;
       case "en-XA":
-        return `[Öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~]`;
+        return `[Öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open a terminal and type: ‬${command}`;
+        return `‮Open a terminal and type: ‬${command2}`;
     }
-    return `Open a terminal and type: ${command}`;
+    return `Open a terminal and type: ${command2}`;
   }
   function playtestStepFile(input2) {
     const button = input2.button;
@@ -150287,40 +154501,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Open ${program2} and sign in.`;
   }
   function playtestStepUbuntu(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `على Ubuntu، افتح نافذة الأوامر واكتب: ${command}`;
+        return `على Ubuntu، افتح نافذة الأوامر واكتب: ${command2}`;
       case "cs":
-        return `V Ubuntu otevřete terminál a napište: ${command}`;
+        return `V Ubuntu otevřete terminál a napište: ${command2}`;
       case "de":
-        return `Öffnen Sie unter Ubuntu ein Terminal und geben Sie ein: ${command}`;
+        return `Öffnen Sie unter Ubuntu ein Terminal und geben Sie ein: ${command2}`;
       case "es":
-        return `En Ubuntu, abre un terminal y escribe: ${command}`;
+        return `En Ubuntu, abre un terminal y escribe: ${command2}`;
       case "fr":
-        return `Sous Ubuntu, ouvrez un terminal et tapez : ${command}`;
+        return `Sous Ubuntu, ouvrez un terminal et tapez : ${command2}`;
       case "ja":
-        return `Ubuntuでは、ターミナルを開いて次を入力します：${command}`;
+        return `Ubuntuでは、ターミナルを開いて次を入力します：${command2}`;
       case "ko":
-        return `Ubuntu에서는 터미널을 열고 입력하세요: ${command}`;
+        return `Ubuntu에서는 터미널을 열고 입력하세요: ${command2}`;
       case "pl":
-        return `W Ubuntu otwórz terminal i wpisz: ${command}`;
+        return `W Ubuntu otwórz terminal i wpisz: ${command2}`;
       case "pt-BR":
-        return `No Ubuntu, abra um terminal e digite: ${command}`;
+        return `No Ubuntu, abra um terminal e digite: ${command2}`;
       case "ru":
-        return `В Ubuntu откройте терминал и введите: ${command}`;
+        return `В Ubuntu откройте терминал и введите: ${command2}`;
       case "vi":
-        return `Trên Ubuntu, mở cửa sổ dòng lệnh và gõ: ${command}`;
+        return `Trên Ubuntu, mở cửa sổ dòng lệnh và gõ: ${command2}`;
       case "zh-Hans":
-        return `在 Ubuntu 上，打开终端并输入：${command}`;
+        return `在 Ubuntu 上，打开终端并输入：${command2}`;
       case "zh-Hant":
-        return `在 Ubuntu 上，打開終端機並輸入：${command}`;
+        return `在 Ubuntu 上，打開終端機並輸入：${command2}`;
       case "en-XA":
-        return `[Öñ Ûƀûñţû, öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~~~~~]`;
+        return `[Öñ Ûƀûñţû, öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command2} ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮On Ubuntu, open a terminal and type: ‬${command}`;
+        return `‮On Ubuntu, open a terminal and type: ‬${command2}`;
     }
-    return `On Ubuntu, open a terminal and type: ${command}`;
+    return `On Ubuntu, open a terminal and type: ${command2}`;
   }
   function playtestStepUnpack() {
     switch (currentLanguage()) {
@@ -166227,78 +170441,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
   function recordFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `${words2} عبر ${command}.`;
+        return `${words2} عبر ${command2}.`;
       case "cs":
-        return `${words2} Z příkazu ${command}.`;
+        return `${words2} Z příkazu ${command2}.`;
       case "de":
-        return `${words2} Über ${command}.`;
+        return `${words2} Über ${command2}.`;
       case "es":
-        return `${words2} Desde ${command}.`;
+        return `${words2} Desde ${command2}.`;
       case "fr":
-        return `${words2} Depuis ${command}.`;
+        return `${words2} Depuis ${command2}.`;
       case "ja":
-        return `${words2}（${command} から）`;
+        return `${words2}（${command2} から）`;
       case "ko":
-        return `${words2} (${command}에서)`;
+        return `${words2} (${command2}에서)`;
       case "pl":
-        return `${words2} Przez polecenie ${command}.`;
+        return `${words2} Przez polecenie ${command2}.`;
       case "pt-BR":
-        return `${words2} Pelo ${command}.`;
+        return `${words2} Pelo ${command2}.`;
       case "ru":
-        return `${words2} Через команду ${command}.`;
+        return `${words2} Через команду ${command2}.`;
       case "vi":
-        return `${words2} Từ ${command}.`;
+        return `${words2} Từ ${command2}.`;
       case "zh-Hans":
-        return `${words2}（来自 ${command}）`;
+        return `${words2}（来自 ${command2}）`;
       case "zh-Hant":
-        return `${words2}（來自 ${command}）`;
+        return `${words2}（來自 ${command2}）`;
       case "en-XA":
-        return `[${words2} Ƒŕöɱ ${command}. ~~~]`;
+        return `[${words2} Ƒŕöɱ ${command2}. ~~~]`;
       case "ar-XB":
-        return `${words2}‮ From ‬${command}‮.‬`;
+        return `${words2}‮ From ‬${command2}‮.‬`;
     }
-    return `${words2} From ${command}.`;
+    return `${words2} From ${command2}.`;
   }
   function recordFromCommandStop(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `${words2}. عبر ${command}.`;
+        return `${words2}. عبر ${command2}.`;
       case "cs":
-        return `${words2}. Z příkazu ${command}.`;
+        return `${words2}. Z příkazu ${command2}.`;
       case "de":
-        return `${words2}. Über ${command}.`;
+        return `${words2}. Über ${command2}.`;
       case "es":
-        return `${words2}. Desde ${command}.`;
+        return `${words2}. Desde ${command2}.`;
       case "fr":
-        return `${words2}. Depuis ${command}.`;
+        return `${words2}. Depuis ${command2}.`;
       case "ja":
-        return `${words2}（${command} から）`;
+        return `${words2}（${command2} から）`;
       case "ko":
-        return `${words2}. (${command}에서)`;
+        return `${words2}. (${command2}에서)`;
       case "pl":
-        return `${words2}. Przez polecenie ${command}.`;
+        return `${words2}. Przez polecenie ${command2}.`;
       case "pt-BR":
-        return `${words2}. Pelo ${command}.`;
+        return `${words2}. Pelo ${command2}.`;
       case "ru":
-        return `${words2}. Через команду ${command}.`;
+        return `${words2}. Через команду ${command2}.`;
       case "vi":
-        return `${words2}. Từ ${command}.`;
+        return `${words2}. Từ ${command2}.`;
       case "zh-Hans":
-        return `${words2}（来自 ${command}）`;
+        return `${words2}（来自 ${command2}）`;
       case "zh-Hant":
-        return `${words2}（來自 ${command}）`;
+        return `${words2}（來自 ${command2}）`;
       case "en-XA":
-        return `[${words2}. Ƒŕöɱ ${command}. ~~~]`;
+        return `[${words2}. Ƒŕöɱ ${command2}. ~~~]`;
       case "ar-XB":
-        return `${words2}‮. From ‬${command}‮.‬`;
+        return `${words2}‮. From ‬${command2}‮.‬`;
     }
-    return `${words2}. From ${command}.`;
+    return `${words2}. From ${command2}.`;
   }
   function recordFromPanel(input2) {
     const panel = input2.panel;
@@ -259747,116 +263961,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Changed`;
   }
   function settingsKeyboardClashCantStart(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» ${place}، لذا لا يمكن أن يبدأ اختصارًا ذا مفتاحين`;
+        return `${keys} يشغّل «${command2}» ${place}، لذا لا يمكن أن يبدأ اختصارًا ذا مفتاحين`;
       case "cs":
-        return `${keys} spouští příkaz „${command}“ ${place}, takže nemůže začínat dvojici kláves`;
+        return `${keys} spouští příkaz „${command2}“ ${place}, takže nemůže začínat dvojici kláves`;
       case "de":
-        return `${keys} führt ${place} „${command}“ aus und kann daher kein Kürzel aus zwei Tasten beginnen`;
+        return `${keys} führt ${place} „${command2}“ aus und kann daher kein Kürzel aus zwei Tasten beginnen`;
       case "es":
-        return `${keys} ejecuta «${command}» ${place}, así que no puede iniciar un atajo de dos teclas`;
+        return `${keys} ejecuta «${command2}» ${place}, así que no puede iniciar un atajo de dos teclas`;
       case "fr":
-        return `${keys} lance « ${command} » ${place}, il ne peut donc pas commencer un raccourci à deux touches`;
+        return `${keys} lance « ${command2} » ${place}, il ne peut donc pas commencer un raccourci à deux touches`;
       case "ja":
-        return `${keys} は${place}「${command}」を実行するため、2つのキーの連続を始められません`;
+        return `${keys} は${place}「${command2}」を実行するため、2つのキーの連続を始められません`;
       case "ko":
-        return `${keys}은(는) ${place} “${command}”을(를) 실행하므로, 두 키를 이어 누르는 키를 시작할 수 없어요`;
+        return `${keys}은(는) ${place} “${command2}”을(를) 실행하므로, 두 키를 이어 누르는 키를 시작할 수 없어요`;
       case "pl":
-        return `Skrót ${keys} uruchamia polecenie „${command}” ${place}, więc nie może zaczynać skrótu z dwóch klawiszy`;
+        return `Skrót ${keys} uruchamia polecenie „${command2}” ${place}, więc nie może zaczynać skrótu z dwóch klawiszy`;
       case "pt-BR":
-        return `${keys} executa “${command}” ${place}, então não pode iniciar um atalho de duas teclas`;
+        return `${keys} executa “${command2}” ${place}, então não pode iniciar um atalho de duas teclas`;
       case "ru":
-        return `Сочетание ${keys} запускает команду «${command}» ${place}, поэтому не может начинать последовательность из двух клавиш`;
+        return `Сочетание ${keys} запускает команду «${command2}» ${place}, поэтому не может начинать последовательность из двух клавиш`;
       case "vi":
-        return `${keys} chạy “${command}” ${place}, nên không thể mở đầu tổ hợp hai phím`;
+        return `${keys} chạy “${command2}” ${place}, nên không thể mở đầu tổ hợp hai phím`;
       case "zh-Hans":
-        return `${keys} 在${place}运行“${command}”，所以不能作为连续两个按键的开头`;
+        return `${keys} 在${place}运行“${command2}”，所以不能作为连续两个按键的开头`;
       case "zh-Hant":
-        return `${keys} 在${place}執行「${command}」，所以不能當作連續兩個按鍵的開頭`;
+        return `${keys} 在${place}執行「${command2}」，所以不能當作連續兩個按鍵的開頭`;
       case "en-XA":
-        return `[${keys} ŕûñš “${command}” ${place}, šö îţ çáñ'ţ šţáŕţ ţŵö ķéýš ~~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${command2}” ${place}, šö îţ çáñ'ţ šţáŕţ ţŵö ķéýš ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${command}‮” ‬${place}‮, so it can't start two keys‬`;
+        return `${keys}‮ runs “‬${command2}‮” ‬${place}‮, so it can't start two keys‬`;
     }
-    return `${keys} runs “${command}” ${place}, so it can't start two keys`;
+    return `${keys} runs “${command2}” ${place}, so it can't start two keys`;
   }
   function settingsKeyboardClashMovesKeeps(input2) {
     const clash = input2.clash;
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${clash}. الحفظ ينقله إلى هنا، ويحتفظ «${command}» بمفاتيحه الأخرى.`;
+        return `${clash}. الحفظ ينقله إلى هنا، ويحتفظ «${command2}» بمفاتيحه الأخرى.`;
       case "cs":
-        return `${clash}. Uložením se přesune sem a příkaz „${command}“ si ponechá své ostatní klávesy.`;
+        return `${clash}. Uložením se přesune sem a příkaz „${command2}“ si ponechá své ostatní klávesy.`;
       case "de":
-        return `${clash}. Beim Speichern wandert sie hierher, und „${command}“ behält seine anderen Tasten.`;
+        return `${clash}. Beim Speichern wandert sie hierher, und „${command2}“ behält seine anderen Tasten.`;
       case "es":
-        return `${clash}. Al guardar, pasa aquí y «${command}» conserva sus otras teclas.`;
+        return `${clash}. Al guardar, pasa aquí y «${command2}» conserva sus otras teclas.`;
       case "fr":
-        return `${clash}. L’enregistrement le déplace ici, et « ${command} » garde ses autres raccourcis.`;
+        return `${clash}. L’enregistrement le déplace ici, et « ${command2} » garde ses autres raccourcis.`;
       case "ja":
-        return `${clash}。保存するとこちらに移り、「${command}」はほかのキーをそのまま使います。`;
+        return `${clash}。保存するとこちらに移り、「${command2}」はほかのキーをそのまま使います。`;
       case "ko":
-        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command}”의 다른 키는 그대로 남아요.`;
+        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command2}”의 다른 키는 그대로 남아요.`;
       case "pl":
-        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command}” zachowa pozostałe skróty.`;
+        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command2}” zachowa pozostałe skróty.`;
       case "pt-BR":
-        return `${clash}. Salvar move a tecla para cá, e “${command}” mantém as outras teclas.`;
+        return `${clash}. Salvar move a tecla para cá, e “${command2}” mantém as outras teclas.`;
       case "ru":
-        return `${clash}. Сохранение перенесёт это сочетание сюда, а у команды «${command}» останутся другие клавиши.`;
+        return `${clash}. Сохранение перенесёт это сочетание сюда, а у команды «${command2}» останутся другие клавиши.`;
       case "vi":
-        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command}” vẫn giữ các phím khác của nó.`;
+        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command2}” vẫn giữ các phím khác của nó.`;
       case "zh-Hans":
-        return `${clash}。保存后它会移到这里，“${command}”会保留它的其他按键。`;
+        return `${clash}。保存后它会移到这里，“${command2}”会保留它的其他按键。`;
       case "zh-Hant":
-        return `${clash}。儲存後它會移到這裡，「${command}」會保留它的其他按鍵。`;
+        return `${clash}。儲存後它會移到這裡，「${command2}」會保留它的其他按鍵。`;
       case "en-XA":
-        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command}” ķééþš îţš öţĥéŕ ķéýš. ~~~~~~~~~~~~~~~~~~]`;
+        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command2}” ķééþš îţš öţĥéŕ ķéýš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${clash}‮. Saving moves it here, and “‬${command}‮” keeps its other keys.‬`;
+        return `${clash}‮. Saving moves it here, and “‬${command2}‮” keeps its other keys.‬`;
     }
-    return `${clash}. Saving moves it here, and “${command}” keeps its other keys.`;
+    return `${clash}. Saving moves it here, and “${command2}” keeps its other keys.`;
   }
   function settingsKeyboardClashMovesNoKey(input2) {
     const clash = input2.clash;
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${clash}. الحفظ ينقله إلى هنا، ولن يبقى لـ «${command}» أي مفتاح.`;
+        return `${clash}. الحفظ ينقله إلى هنا، ولن يبقى لـ «${command2}» أي مفتاح.`;
       case "cs":
-        return `${clash}. Uložením se přesune sem a příkaz „${command}“ nebude mít žádnou klávesu.`;
+        return `${clash}. Uložením se přesune sem a příkaz „${command2}“ nebude mít žádnou klávesu.`;
       case "de":
-        return `${clash}. Beim Speichern wandert sie hierher, und „${command}“ hat dann keine Taste mehr.`;
+        return `${clash}. Beim Speichern wandert sie hierher, und „${command2}“ hat dann keine Taste mehr.`;
       case "es":
-        return `${clash}. Al guardar, pasa aquí y «${command}» se queda sin tecla.`;
+        return `${clash}. Al guardar, pasa aquí y «${command2}» se queda sin tecla.`;
       case "fr":
-        return `${clash}. L’enregistrement le déplace ici, et « ${command} » n’aura plus de raccourci.`;
+        return `${clash}. L’enregistrement le déplace ici, et « ${command2} » n’aura plus de raccourci.`;
       case "ja":
-        return `${clash}。保存するとこちらに移り、「${command}」にはキーがなくなります。`;
+        return `${clash}。保存するとこちらに移り、「${command2}」にはキーがなくなります。`;
       case "ko":
-        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command}”에는 키가 없게 돼요.`;
+        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command2}”에는 키가 없게 돼요.`;
       case "pl":
-        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command}” zostanie bez skrótu.`;
+        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command2}” zostanie bez skrótu.`;
       case "pt-BR":
-        return `${clash}. Salvar move a tecla para cá, e “${command}” fica sem tecla.`;
+        return `${clash}. Salvar move a tecla para cá, e “${command2}” fica sem tecla.`;
       case "ru":
-        return `${clash}. Сохранение перенесёт это сочетание сюда, и у команды «${command}» не останется клавиши.`;
+        return `${clash}. Сохранение перенесёт это сочетание сюда, и у команды «${command2}» не останется клавиши.`;
       case "vi":
-        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command}” sẽ không có phím nào.`;
+        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command2}” sẽ không có phím nào.`;
       case "zh-Hans":
-        return `${clash}。保存后它会移到这里，“${command}”将没有按键。`;
+        return `${clash}。保存后它会移到这里，“${command2}”将没有按键。`;
       case "zh-Hant":
-        return `${clash}。儲存後它會移到這裡，「${command}」將沒有按鍵。`;
+        return `${clash}。儲存後它會移到這裡，「${command2}」將沒有按鍵。`;
       case "en-XA":
-        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command}” ŵîļļ ĥáṽé ñö ķéý. ~~~~~~~~~~~~~~~~]`;
+        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command2}” ŵîļļ ĥáṽé ñö ķéý. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${clash}‮. Saving moves it here, and “‬${command}‮” will have no key.‬`;
+        return `${clash}‮. Saving moves it here, and “‬${command2}‮” will have no key.‬`;
     }
-    return `${clash}. Saving moves it here, and “${command}” will have no key.`;
+    return `${clash}. Saving moves it here, and “${command2}” will have no key.`;
   }
   function settingsKeyboardClashPlaceMainMessage() {
     switch (currentLanguage()) {
@@ -259964,80 +264178,80 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `anywhere in the window`;
   }
   function settingsKeyboardClashSame(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» بالفعل ${place}`;
+        return `${keys} يشغّل «${command2}» بالفعل ${place}`;
       case "cs":
-        return `${keys} už spouští příkaz „${command}“ ${place}`;
+        return `${keys} už spouští příkaz „${command2}“ ${place}`;
       case "de":
-        return `${keys} führt ${place} bereits „${command}“ aus`;
+        return `${keys} führt ${place} bereits „${command2}“ aus`;
       case "es":
-        return `${keys} ya ejecuta «${command}» ${place}`;
+        return `${keys} ya ejecuta «${command2}» ${place}`;
       case "fr":
-        return `${keys} lance déjà « ${command} » ${place}`;
+        return `${keys} lance déjà « ${command2} » ${place}`;
       case "ja":
-        return `${keys} はすでに${place}「${command}」を実行します`;
+        return `${keys} はすでに${place}「${command2}」を実行します`;
       case "ko":
-        return `${keys}은(는) ${place} 이미 “${command}”을(를) 실행해요`;
+        return `${keys}은(는) ${place} 이미 “${command2}”을(를) 실행해요`;
       case "pl":
-        return `Skrót ${keys} już uruchamia polecenie „${command}” ${place}`;
+        return `Skrót ${keys} już uruchamia polecenie „${command2}” ${place}`;
       case "pt-BR":
-        return `${keys} já executa “${command}” ${place}`;
+        return `${keys} já executa “${command2}” ${place}`;
       case "ru":
-        return `Сочетание ${keys} уже запускает команду «${command}» ${place}`;
+        return `Сочетание ${keys} уже запускает команду «${command2}» ${place}`;
       case "vi":
-        return `${keys} đã chạy “${command}” ${place}`;
+        return `${keys} đã chạy “${command2}” ${place}`;
       case "zh-Hans":
-        return `${keys} 已在${place}运行“${command}”`;
+        return `${keys} 已在${place}运行“${command2}”`;
       case "zh-Hant":
-        return `${keys} 已在${place}執行「${command}」`;
+        return `${keys} 已在${place}執行「${command2}」`;
       case "en-XA":
-        return `[${keys} áļŕéáðý ŕûñš “${command}” ${place} ~~~~~~]`;
+        return `[${keys} áļŕéáðý ŕûñš “${command2}” ${place} ~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ already runs “‬${command}‮” ‬${place}`;
+        return `${keys}‮ already runs “‬${command2}‮” ‬${place}`;
     }
-    return `${keys} already runs “${command}” ${place}`;
+    return `${keys} already runs “${command2}” ${place}`;
   }
   function settingsKeyboardClashStarts(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» ${place}، ويبدأ بهذا المفتاح`;
+        return `${keys} يشغّل «${command2}» ${place}، ويبدأ بهذا المفتاح`;
       case "cs":
-        return `${keys} spouští příkaz „${command}“ ${place} a začíná touto klávesou`;
+        return `${keys} spouští příkaz „${command2}“ ${place} a začíná touto klávesou`;
       case "de":
-        return `${keys} führt ${place} „${command}“ aus und beginnt mit dieser Taste`;
+        return `${keys} führt ${place} „${command2}“ aus und beginnt mit dieser Taste`;
       case "es":
-        return `${keys} ejecuta «${command}» ${place}, y empieza con esta tecla`;
+        return `${keys} ejecuta «${command2}» ${place}, y empieza con esta tecla`;
       case "fr":
-        return `${keys} lance « ${command} » ${place}, et commence par cette touche`;
+        return `${keys} lance « ${command2} » ${place}, et commence par cette touche`;
       case "ja":
-        return `${keys} は${place}「${command}」を実行し、このキーで始まります`;
+        return `${keys} は${place}「${command2}」を実行し、このキーで始まります`;
       case "ko":
-        return `${keys}은(는) ${place} “${command}”을(를) 실행하고, 이 키로 시작해요`;
+        return `${keys}은(는) ${place} “${command2}”을(를) 실행하고, 이 키로 시작해요`;
       case "pl":
-        return `Skrót ${keys} uruchamia polecenie „${command}” ${place} i zaczyna się od tego klawisza`;
+        return `Skrót ${keys} uruchamia polecenie „${command2}” ${place} i zaczyna się od tego klawisza`;
       case "pt-BR":
-        return `${keys} executa “${command}” ${place}, e começa com esta tecla`;
+        return `${keys} executa “${command2}” ${place}, e começa com esta tecla`;
       case "ru":
-        return `Сочетание ${keys} запускает команду «${command}» ${place} и начинается с этой клавиши`;
+        return `Сочетание ${keys} запускает команду «${command2}» ${place} и начинается с этой клавиши`;
       case "vi":
-        return `${keys} chạy “${command}” ${place}, và bắt đầu bằng phím này`;
+        return `${keys} chạy “${command2}” ${place}, và bắt đầu bằng phím này`;
       case "zh-Hans":
-        return `${keys} 在${place}运行“${command}”，并以此键开头`;
+        return `${keys} 在${place}运行“${command2}”，并以此键开头`;
       case "zh-Hant":
-        return `${keys} 在${place}執行「${command}」，並以此按鍵開頭`;
+        return `${keys} 在${place}執行「${command2}」，並以此按鍵開頭`;
       case "en-XA":
-        return `[${keys} ŕûñš “${command}” ${place}, áñð šţáŕţš ŵîţĥ ţĥîš ķéý ~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${command2}” ${place}, áñð šţáŕţš ŵîţĥ ţĥîš ķéý ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${command}‮” ‬${place}‮, and starts with this key‬`;
+        return `${keys}‮ runs “‬${command2}‮” ‬${place}‮, and starts with this key‬`;
     }
-    return `${keys} runs “${command}” ${place}, and starts with this key`;
+    return `${keys} runs “${command2}” ${place}, and starts with this key`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -261535,40 +265749,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `⌘ or ⌃`;
   }
   function settingsKeyboardMore(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `المزيد لـ ${command}`;
+        return `المزيد لـ ${command2}`;
       case "cs":
-        return `Další možnosti příkazu ${command}`;
+        return `Další možnosti příkazu ${command2}`;
       case "de":
-        return `Mehr zu ${command}`;
+        return `Mehr zu ${command2}`;
       case "es":
-        return `Más para ${command}`;
+        return `Más para ${command2}`;
       case "fr":
-        return `Plus pour ${command}`;
+        return `Plus pour ${command2}`;
       case "ja":
-        return `${command} のその他の操作`;
+        return `${command2} のその他の操作`;
       case "ko":
-        return `${command} 더 보기`;
+        return `${command2} 더 보기`;
       case "pl":
-        return `Więcej dla polecenia ${command}`;
+        return `Więcej dla polecenia ${command2}`;
       case "pt-BR":
-        return `Mais para ${command}`;
+        return `Mais para ${command2}`;
       case "ru":
-        return `Ещё для команды «${command}»`;
+        return `Ещё для команды «${command2}»`;
       case "vi":
-        return `Thêm cho ${command}`;
+        return `Thêm cho ${command2}`;
       case "zh-Hans":
-        return `${command} 的更多操作`;
+        return `${command2} 的更多操作`;
       case "zh-Hant":
-        return `${command} 的更多操作`;
+        return `${command2} 的更多操作`;
       case "en-XA":
-        return `[Ṁöŕé ƒöŕ ${command} ~~~]`;
+        return `[Ṁöŕé ƒöŕ ${command2} ~~~]`;
       case "ar-XB":
-        return `‮More for ‬${command}`;
+        return `‮More for ‬${command2}`;
     }
-    return `More for ${command}`;
+    return `More for ${command2}`;
   }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
@@ -262835,40 +267049,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Record`;
   }
   function settingsKeyboardRecordLabel(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل مفتاح لـ ${command}`;
+        return `تسجيل مفتاح لـ ${command2}`;
       case "cs":
-        return `Nahrát klávesu pro příkaz ${command}`;
+        return `Nahrát klávesu pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command} aufnehmen`;
+        return `Eine Taste für ${command2} aufnehmen`;
       case "es":
-        return `Grabar una tecla para ${command}`;
+        return `Grabar una tecla para ${command2}`;
       case "fr":
-        return `Capturer une touche pour ${command}`;
+        return `Capturer une touche pour ${command2}`;
       case "ja":
-        return `${command} のキーを記録`;
+        return `${command2} のキーを記録`;
       case "ko":
-        return `${command}에 쓸 키 기록`;
+        return `${command2}에 쓸 키 기록`;
       case "pl":
-        return `Nagraj skrót polecenia ${command}`;
+        return `Nagraj skrót polecenia ${command2}`;
       case "pt-BR":
-        return `Gravar uma tecla para ${command}`;
+        return `Gravar uma tecla para ${command2}`;
       case "ru":
-        return `Записать клавишу для команды «${command}»`;
+        return `Записать клавишу для команды «${command2}»`;
       case "vi":
-        return `Ghi phím cho ${command}`;
+        return `Ghi phím cho ${command2}`;
       case "zh-Hans":
-        return `为 ${command} 录制一个按键`;
+        return `为 ${command2} 录制一个按键`;
       case "zh-Hant":
-        return `為 ${command} 錄製一個按鍵`;
+        return `為 ${command2} 錄製一個按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕð á ķéý ƒöŕ ${command} ~~~~~~]`;
+        return `[Ŕéçöŕð á ķéý ƒöŕ ${command2} ~~~~~~]`;
       case "ar-XB":
-        return `‮Record a key for ‬${command}`;
+        return `‮Record a key for ‬${command2}`;
     }
-    return `Record a key for ${command}`;
+    return `Record a key for ${command2}`;
   }
   function settingsKeyboardRecorderKeys(input2) {
     const addKey = input2.addKey;
@@ -262943,40 +267157,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Enter saves · ${addKey} adds it beside the other keys · Esc cancels · Another key now makes it two keys`;
   }
   function settingsKeyboardRecordingLabel(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `جارٍ تسجيل مفتاح لـ ${command}`;
+        return `جارٍ تسجيل مفتاح لـ ${command2}`;
       case "cs":
-        return `Nahrává se klávesa pro příkaz ${command}`;
+        return `Nahrává se klávesa pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command} wird aufgenommen`;
+        return `Eine Taste für ${command2} wird aufgenommen`;
       case "es":
-        return `Grabando una tecla para ${command}`;
+        return `Grabando una tecla para ${command2}`;
       case "fr":
-        return `Capture d’une touche pour ${command}`;
+        return `Capture d’une touche pour ${command2}`;
       case "ja":
-        return `${command} のキーを記録中`;
+        return `${command2} のキーを記録中`;
       case "ko":
-        return `${command}에 쓸 키를 기록하는 중`;
+        return `${command2}에 쓸 키를 기록하는 중`;
       case "pl":
-        return `Nagrywanie skrótu polecenia ${command}`;
+        return `Nagrywanie skrótu polecenia ${command2}`;
       case "pt-BR":
-        return `Gravando uma tecla para ${command}`;
+        return `Gravando uma tecla para ${command2}`;
       case "ru":
-        return `Запись клавиши для команды «${command}»`;
+        return `Запись клавиши для команды «${command2}»`;
       case "vi":
-        return `Đang ghi phím cho ${command}`;
+        return `Đang ghi phím cho ${command2}`;
       case "zh-Hans":
-        return `正在为 ${command} 录制按键`;
+        return `正在为 ${command2} 录制按键`;
       case "zh-Hant":
-        return `正在為 ${command} 錄製按鍵`;
+        return `正在為 ${command2} 錄製按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕðîñĝ á ķéý ƒöŕ ${command} ~~~~~~~]`;
+        return `[Ŕéçöŕðîñĝ á ķéý ƒöŕ ${command2} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Recording a key for ‬${command}`;
+        return `‮Recording a key for ‬${command2}`;
     }
-    return `Recording a key for ${command}`;
+    return `Recording a key for ${command2}`;
   }
   function settingsKeyboardRecordingWait() {
     switch (currentLanguage()) {
@@ -263085,115 +267299,115 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `A shortcut that works anywhere holds ${keys}; a plain key works only when not typing`;
   }
   function settingsKeyboardRefusalCantKeep(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يمكن لـ «${command}» الاحتفاظ بـ ${keys}`;
+        return `لا يمكن لـ «${command2}» الاحتفاظ بـ ${keys}`;
       case "cs":
-        return `Příkaz „${command}“ si nemůže ponechat ${keys}`;
+        return `Příkaz „${command2}“ si nemůže ponechat ${keys}`;
       case "de":
-        return `„${command}“ kann ${keys} nicht behalten`;
+        return `„${command2}“ kann ${keys} nicht behalten`;
       case "es":
-        return `«${command}» no puede conservar ${keys}`;
+        return `«${command2}» no puede conservar ${keys}`;
       case "fr":
-        return `« ${command} » ne peut pas garder ${keys}`;
+        return `« ${command2} » ne peut pas garder ${keys}`;
       case "ja":
-        return `「${command}」は ${keys} を保持できません`;
+        return `「${command2}」は ${keys} を保持できません`;
       case "ko":
-        return `“${command}”은(는) ${keys}을(를) 유지할 수 없어요`;
+        return `“${command2}”은(는) ${keys}을(를) 유지할 수 없어요`;
       case "pl":
-        return `Polecenie „${command}” nie może zachować skrótu ${keys}`;
+        return `Polecenie „${command2}” nie może zachować skrótu ${keys}`;
       case "pt-BR":
-        return `“${command}” não pode manter ${keys}`;
+        return `“${command2}” não pode manter ${keys}`;
       case "ru":
-        return `Команда «${command}» не может сохранить сочетание ${keys}`;
+        return `Команда «${command2}» не может сохранить сочетание ${keys}`;
       case "vi":
-        return `“${command}” không thể giữ ${keys}`;
+        return `“${command2}” không thể giữ ${keys}`;
       case "zh-Hans":
-        return `“${command}”无法保留 ${keys}`;
+        return `“${command2}”无法保留 ${keys}`;
       case "zh-Hant":
-        return `「${command}」無法保留 ${keys}`;
+        return `「${command2}」無法保留 ${keys}`;
       case "en-XA":
-        return `[“${command}” çáñ'ţ ķééþ ${keys} ~~~~~]`;
+        return `[“${command2}” çáñ'ţ ķééþ ${keys} ~~~~~]`;
       case "ar-XB":
-        return `‮“‬${command}‮” can't keep ‬${keys}`;
+        return `‮“‬${command2}‮” can't keep ‬${keys}`;
     }
-    return `“${command}” can't keep ${keys}`;
+    return `“${command2}” can't keep ${keys}`;
   }
   function settingsKeyboardRefusalClashes(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: ${keys} يتعارض مع مفتاح آخر`;
+        return `${command2}: ${keys} يتعارض مع مفتاح آخر`;
       case "cs":
-        return `${command}: ${keys} koliduje s jinou klávesou`;
+        return `${command2}: ${keys} koliduje s jinou klávesou`;
       case "de":
-        return `${command}: ${keys} kollidiert mit einer anderen Taste`;
+        return `${command2}: ${keys} kollidiert mit einer anderen Taste`;
       case "es":
-        return `${command}: ${keys} choca con otra tecla`;
+        return `${command2}: ${keys} choca con otra tecla`;
       case "fr":
-        return `${command} : ${keys} entre en conflit avec un autre raccourci`;
+        return `${command2} : ${keys} entre en conflit avec un autre raccourci`;
       case "ja":
-        return `${command}：${keys} はほかのキーと重なります`;
+        return `${command2}：${keys} はほかのキーと重なります`;
       case "ko":
-        return `${command}: ${keys}이(가) 다른 키와 겹쳐요`;
+        return `${command2}: ${keys}이(가) 다른 키와 겹쳐요`;
       case "pl":
-        return `${command}: skrót ${keys} koliduje z innym skrótem`;
+        return `${command2}: skrót ${keys} koliduje z innym skrótem`;
       case "pt-BR":
-        return `${command}: ${keys} conflita com outra tecla`;
+        return `${command2}: ${keys} conflita com outra tecla`;
       case "ru":
-        return `${command}: сочетание ${keys} конфликтует с другой клавишей`;
+        return `${command2}: сочетание ${keys} конфликтует с другой клавишей`;
       case "vi":
-        return `${command}: ${keys} trùng với một phím khác`;
+        return `${command2}: ${keys} trùng với một phím khác`;
       case "zh-Hans":
-        return `${command}：${keys} 与另一个按键冲突`;
+        return `${command2}：${keys} 与另一个按键冲突`;
       case "zh-Hant":
-        return `${command}：${keys} 與另一個按鍵衝突`;
+        return `${command2}：${keys} 與另一個按鍵衝突`;
       case "en-XA":
-        return `[${command}: ${keys} çļášĥéš ŵîţĥ áñöţĥéŕ ķéý ~~~~~~~~~]`;
+        return `[${command2}: ${keys} çļášĥéš ŵîţĥ áñöţĥéŕ ķéý ~~~~~~~~~]`;
       case "ar-XB":
-        return `${command}‮: ‬${keys}‮ clashes with another key‬`;
+        return `${command2}‮: ‬${keys}‮ clashes with another key‬`;
     }
-    return `${command}: ${keys} clashes with another key`;
+    return `${command2}: ${keys} clashes with another key`;
   }
   function settingsKeyboardRefusalCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const problem = input2.problem;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "cs":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "de":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "es":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "fr":
-        return `${command} : ${problem}`;
+        return `${command2} : ${problem}`;
       case "ja":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "ko":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "pl":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "pt-BR":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "ru":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "vi":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "zh-Hans":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "zh-Hant":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "en-XA":
-        return `[${command}: ${problem} ~]`;
+        return `[${command2}: ${problem} ~]`;
       case "ar-XB":
-        return `${command}‮: ‬${problem}`;
+        return `${command2}‮: ‬${problem}`;
     }
-    return `${command}: ${problem}`;
+    return `${command2}: ${problem}`;
   }
   function settingsKeyboardRefusalDesktop(input2) {
     const key = input2.key;
@@ -263410,79 +267624,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `A prefix holds ${keys}, so typing never presses it`;
   }
   function settingsKeyboardRefusalTaken(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const holder = input2.holder;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${holder}» الآن، لذا لا يمكن أن يكون لـ «${command}» أيضًا`;
+        return `${keys} يشغّل «${holder}» الآن، لذا لا يمكن أن يكون لـ «${command2}» أيضًا`;
       case "cs":
-        return `${keys} teď spouští příkaz „${holder}“, takže ji nemůže mít i příkaz „${command}“`;
+        return `${keys} teď spouští příkaz „${holder}“, takže ji nemůže mít i příkaz „${command2}“`;
       case "de":
-        return `${keys} führt jetzt „${holder}“ aus, daher kann „${command}“ sie nicht auch haben`;
+        return `${keys} führt jetzt „${holder}“ aus, daher kann „${command2}“ sie nicht auch haben`;
       case "es":
-        return `${keys} ejecuta «${holder}» ahora, así que «${command}» no puede tenerla también`;
+        return `${keys} ejecuta «${holder}» ahora, así que «${command2}» no puede tenerla también`;
       case "fr":
-        return `${keys} lance maintenant « ${holder} », donc « ${command} » ne peut pas l’avoir aussi`;
+        return `${keys} lance maintenant « ${holder} », donc « ${command2} » ne peut pas l’avoir aussi`;
       case "ja":
-        return `${keys} は今「${holder}」を実行するため、「${command}」には割り当てられません`;
+        return `${keys} は今「${holder}」を実行するため、「${command2}」には割り当てられません`;
       case "ko":
-        return `${keys}은(는) 이제 “${holder}”을(를) 실행하므로, “${command}”에는 이 키를 줄 수 없어요`;
+        return `${keys}은(는) 이제 “${holder}”을(를) 실행하므로, “${command2}”에는 이 키를 줄 수 없어요`;
       case "pl":
-        return `Skrót ${keys} uruchamia teraz polecenie „${holder}”, więc polecenie „${command}” nie może go też mieć`;
+        return `Skrót ${keys} uruchamia teraz polecenie „${holder}”, więc polecenie „${command2}” nie może go też mieć`;
       case "pt-BR":
-        return `${keys} executa “${holder}” agora, então “${command}” não pode tê-la também`;
+        return `${keys} executa “${holder}” agora, então “${command2}” não pode tê-la também`;
       case "ru":
-        return `Сочетание ${keys} теперь запускает команду «${holder}», поэтому у команды «${command}» его быть не может`;
+        return `Сочетание ${keys} теперь запускает команду «${holder}», поэтому у команды «${command2}» его быть не может`;
       case "vi":
-        return `${keys} giờ chạy “${holder}”, nên “${command}” không thể dùng chung phím này`;
+        return `${keys} giờ chạy “${holder}”, nên “${command2}” không thể dùng chung phím này`;
       case "zh-Hans":
-        return `${keys} 现在运行“${holder}”，所以“${command}”不能同时使用它`;
+        return `${keys} 现在运行“${holder}”，所以“${command2}”不能同时使用它`;
       case "zh-Hant":
-        return `${keys} 現在執行「${holder}」，所以「${command}」不能同時使用它`;
+        return `${keys} 現在執行「${holder}」，所以「${command2}」不能同時使用它`;
       case "en-XA":
-        return `[${keys} ŕûñš “${holder}” ñöŵ, šö “${command}” çáñ'ţ ĥáṽé îţ ţöö ~~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${holder}” ñöŵ, šö “${command2}” çáñ'ţ ĥáṽé îţ ţöö ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${holder}‮” now, so “‬${command}‮” can't have it too‬`;
+        return `${keys}‮ runs “‬${holder}‮” now, so “‬${command2}‮” can't have it too‬`;
     }
-    return `${keys} runs “${holder}” now, so “${command}” can't have it too`;
+    return `${keys} runs “${holder}” now, so “${command2}” can't have it too`;
   }
   function settingsKeyboardRefusalTwice(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `يذكر «${command}» المفتاح ${keys} مرتين`;
+        return `يذكر «${command2}» المفتاح ${keys} مرتين`;
       case "cs":
-        return `${command} uvádí ${keys} dvakrát`;
+        return `${command2} uvádí ${keys} dvakrát`;
       case "de":
-        return `„${command}“ nennt ${keys} zweimal`;
+        return `„${command2}“ nennt ${keys} zweimal`;
       case "es":
-        return `«${command}» incluye ${keys} dos veces`;
+        return `«${command2}» incluye ${keys} dos veces`;
       case "fr":
-        return `« ${command} » indique ${keys} deux fois`;
+        return `« ${command2} » indique ${keys} deux fois`;
       case "ja":
-        return `「${command}」に ${keys} が2回あります`;
+        return `「${command2}」に ${keys} が2回あります`;
       case "ko":
-        return `“${command}”에 ${keys}이(가) 두 번 들어 있어요`;
+        return `“${command2}”에 ${keys}이(가) 두 번 들어 있어요`;
       case "pl":
-        return `Polecenie „${command}” ma skrót ${keys} dwa razy`;
+        return `Polecenie „${command2}” ma skrót ${keys} dwa razy`;
       case "pt-BR":
-        return `“${command}” lista ${keys} duas vezes`;
+        return `“${command2}” lista ${keys} duas vezes`;
       case "ru":
-        return `У команды «${command}» сочетание ${keys} указано дважды`;
+        return `У команды «${command2}» сочетание ${keys} указано дважды`;
       case "vi":
-        return `“${command}” có ${keys} hai lần`;
+        return `“${command2}” có ${keys} hai lần`;
       case "zh-Hans":
-        return `“${command}”两次列出了 ${keys}`;
+        return `“${command2}”两次列出了 ${keys}`;
       case "zh-Hant":
-        return `「${command}」兩次列出了 ${keys}`;
+        return `「${command2}」兩次列出了 ${keys}`;
       case "en-XA":
-        return `[${command} ļîšţš ${keys} ţŵîçé ~~~~~]`;
+        return `[${command2} ļîšţš ${keys} ţŵîçé ~~~~~]`;
       case "ar-XB":
-        return `${command}‮ lists ‬${keys}‮ twice‬`;
+        return `${command2}‮ lists ‬${keys}‮ twice‬`;
     }
-    return `${command} lists ${keys} twice`;
+    return `${command2} lists ${keys} twice`;
   }
   function settingsKeyboardRefusalTwoKeysStart(input2) {
     const keys = input2.keys;
@@ -334306,107 +338520,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellCommandSearchLabel() {
     switch (currentLanguage()) {
       case "ar":
-        return `البحث عن الأوامر والبطاقات والإعدادات`;
+        return `ابحث عن مشهد أو مهمة أو إعداد`;
       case "cs":
-        return `Hledat příkazy, karty a nastavení`;
+        return `Najděte scénu, úkol, nastavení`;
       case "de":
-        return `Befehle, Karten und Einstellungen suchen`;
+        return `Finde eine Szene, eine Aufgabe, eine Einstellung`;
       case "es":
-        return `Buscar comandos, tarjetas y ajustes`;
+        return `Busca una escena, una tarea, un ajuste`;
       case "fr":
-        return `Rechercher des commandes, des cartes et des réglages`;
+        return `Trouvez une scène, une tâche, un réglage`;
       case "ja":
-        return `コマンド、カード、設定を検索`;
+        return `シーン、タスク、設定を探す`;
       case "ko":
-        return `명령, 카드, 설정 검색`;
+        return `장면, 작업, 설정 찾기`;
       case "pl":
-        return `Szukaj poleceń, kart i ustawień`;
+        return `Znajdź scenę, zadanie, ustawienie`;
       case "pt-BR":
-        return `Buscar comandos, cartões e ajustes`;
+        return `Encontre uma cena, uma tarefa, um ajuste`;
       case "ru":
-        return `Поиск команд, карточек и настроек`;
+        return `Найдите сцену, задачу, настройку`;
       case "vi":
-        return `Tìm lệnh, thẻ và cài đặt`;
+        return `Tìm một cảnh, một việc, một cài đặt`;
       case "zh-Hans":
-        return `搜索命令、卡片和设置`;
+        return `查找场景、任务或设置`;
       case "zh-Hant":
-        return `搜尋指令、卡片和設定`;
+        return `尋找場景、任務或設定`;
       case "en-XA":
-        return `[Šéáŕçĥ çöɱɱáñðš, çáŕðš áñð šéţţîñĝš ~~~~~~~~~~~~]`;
+        return `[Ƒîñð á šçéñé, á ţášķ, á šéţţîñĝ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Search commands, cards and settings‬`;
+        return `‮Find a scene, a task, a setting‬`;
     }
-    return `Search commands, cards and settings`;
+    return `Find a scene, a task, a setting`;
   }
   function shellCommandSearchList() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأوامر والبطاقات والإعدادات`;
+        return `النتائج`;
       case "cs":
-        return `Příkazy, karty a nastavení`;
+        return `Výsledky`;
       case "de":
-        return `Befehle, Karten und Einstellungen`;
+        return `Ergebnisse`;
       case "es":
-        return `Comandos, tarjetas y ajustes`;
+        return `Resultados`;
       case "fr":
-        return `Commandes, cartes et réglages`;
+        return `Résultats`;
       case "ja":
-        return `コマンド、カード、設定`;
+        return `結果`;
       case "ko":
-        return `명령, 카드, 설정`;
+        return `결과`;
       case "pl":
-        return `Polecenia, karty i ustawienia`;
+        return `Wyniki`;
       case "pt-BR":
-        return `Comandos, cartões e ajustes`;
+        return `Resultados`;
       case "ru":
-        return `Команды, карточки и настройки`;
+        return `Результаты`;
       case "vi":
-        return `Lệnh, thẻ và cài đặt`;
+        return `Kết quả`;
       case "zh-Hans":
-        return `命令、卡片和设置`;
+        return `结果`;
       case "zh-Hant":
-        return `指令、卡片和設定`;
+        return `結果`;
       case "en-XA":
-        return `[Çöɱɱáñðš, çáŕðš áñð šéţţîñĝš ~~~~~~~~~~]`;
+        return `[Ŕéšûļţš ~~~]`;
       case "ar-XB":
-        return `‮Commands, cards and settings‬`;
+        return `‮Results‬`;
     }
-    return `Commands, cards and settings`;
+    return `Results`;
   }
   function shellCommandSearchNoMatch() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد نتائج`;
+        return `لا شيء بهذا الاسم. اسأل GM، فهو يعرف اللعبة.`;
       case "cs":
-        return `Žádné shody`;
+        return `Nic se tak nejmenuje. Zeptejte se GM, zná hru.`;
       case "de":
-        return `Keine Treffer`;
+        return `Nichts heißt so. Frag deinen GM, er kennt das Spiel.`;
       case "es":
-        return `No hay coincidencias`;
+        return `Nada se llama así. Pregunta a tu GM, conoce el juego.`;
       case "fr":
-        return `Aucun résultat`;
+        return `Rien ne porte ce nom. Demandez à votre GM, il connaît le jeu.`;
       case "ja":
-        return `一致する項目がありません`;
+        return `その名前のものはありません。ゲームを知っているGMに聞いてください。`;
       case "ko":
-        return `일치하는 항목 없음`;
+        return `그런 이름은 없어요. 게임을 아는 GM에게 물어보세요.`;
       case "pl":
-        return `Brak wyników`;
+        return `Nic się tak nie nazywa. Zapytaj GM, zna grę.`;
       case "pt-BR":
-        return `Nenhum resultado`;
+        return `Nada tem esse nome. Pergunte ao seu GM, ele conhece o jogo.`;
       case "ru":
-        return `Ничего не найдено`;
+        return `Ничего с таким названием нет. Спросите GM, он знает игру.`;
       case "vi":
-        return `Không có kết quả khớp`;
+        return `Không có gì tên như vậy. Hãy hỏi GM, GM hiểu trò chơi.`;
       case "zh-Hans":
-        return `没有匹配项`;
+        return `没有叫这个名字的内容。问问 GM，它了解这个游戏。`;
       case "zh-Hant":
-        return `沒有符合的項目`;
+        return `沒有叫這個名字的內容。問問 GM，它了解這個遊戲。`;
       case "en-XA":
-        return `[Ñö ɱáţçĥéš ~~~~]`;
+        return `[Ñöţĥîñĝ îš çáļļéð ţĥáţ. Åšķ ýöûŕ ĜṀ îñšţéáð, îţ ķñöŵš ţĥé ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No matches‬`;
+        return `‮Nothing is called that. Ask your GM instead, it knows the game.‬`;
     }
-    return `No matches`;
+    return `Nothing is called that. Ask your GM instead, it knows the game.`;
   }
   function shellComposerNoticeDismiss() {
     switch (currentLanguage()) {
@@ -335866,6 +340080,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Right now‬`;
     }
     return `Right now`;
+  }
+  function shellFindDo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افعل شيئًا`;
+      case "cs":
+        return `Něco udělat`;
+      case "de":
+        return `Etwas tun`;
+      case "es":
+        return `Hacer algo`;
+      case "fr":
+        return `Faire quelque chose`;
+      case "ja":
+        return `何かする`;
+      case "ko":
+        return `무언가 하기`;
+      case "pl":
+        return `Zrób coś`;
+      case "pt-BR":
+        return `Fazer algo`;
+      case "ru":
+        return `Сделать что-то`;
+      case "vi":
+        return `Làm gì đó`;
+      case "zh-Hans":
+        return `做点什么`;
+      case "zh-Hant":
+        return `做點什麼`;
+      case "en-XA":
+        return `[Ðö šöɱéţĥîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Do something‬`;
+    }
+    return `Do something`;
+  }
+  function shellFindEverything() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ما يمكنك فعله أيضًا`;
+      case "cs":
+        return `Vše ostatní, co můžete dělat`;
+      case "de":
+        return `Alles andere, was du tun kannst`;
+      case "es":
+        return `Todo lo demás que puedes hacer`;
+      case "fr":
+        return `Tout ce que vous pouvez faire d’autre`;
+      case "ja":
+        return `ほかにできること`;
+      case "ko":
+        return `그 밖에 할 수 있는 모든 것`;
+      case "pl":
+        return `Wszystko inne, co możesz zrobić`;
+      case "pt-BR":
+        return `Tudo o mais que você pode fazer`;
+      case "ru":
+        return `Всё остальное, что можно сделать`;
+      case "vi":
+        return `Mọi việc khác bạn có thể làm`;
+      case "zh-Hans":
+        return `你还能做的一切`;
+      case "zh-Hant":
+        return `你還能做的一切`;
+      case "en-XA":
+        return `[Éṽéŕýţĥîñĝ éļšé ýöû çáñ ðö ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Everything else you can do‬`;
+    }
+    return `Everything else you can do`;
+  }
+  function shellFindGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في لعبتك`;
+      case "cs":
+        return `Ve vaší hře`;
+      case "de":
+        return `In deinem Spiel`;
+      case "es":
+        return `En tu juego`;
+      case "fr":
+        return `Dans votre jeu`;
+      case "ja":
+        return `ゲームの中`;
+      case "ko":
+        return `내 게임에서`;
+      case "pl":
+        return `W twojej grze`;
+      case "pt-BR":
+        return `No seu jogo`;
+      case "ru":
+        return `В вашей игре`;
+      case "vi":
+        return `Trong trò chơi của bạn`;
+      case "zh-Hans":
+        return `在你的游戏里`;
+      case "zh-Hant":
+        return `在你的遊戲裡`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮In your game‬`;
+    }
+    return `In your game`;
+  }
+  function shellFindWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل`;
+      case "cs":
+        return `Práce`;
+      case "de":
+        return `Arbeiten`;
+      case "es":
+        return `Trabajo`;
+      case "fr":
+        return `Travail`;
+      case "ja":
+        return `作業`;
+      case "ko":
+        return `작업`;
+      case "pl":
+        return `Praca`;
+      case "pt-BR":
+        return `Trabalho`;
+      case "ru":
+        return `Работа`;
+      case "vi":
+        return `Công việc`;
+      case "zh-Hans":
+        return `工作`;
+      case "zh-Hant":
+        return `工作`;
+      case "en-XA":
+        return `[Ŵöŕķ ~~]`;
+      case "ar-XB":
+        return `‮Work‬`;
+    }
+    return `Work`;
   }
   function shellFinishedClear() {
     switch (currentLanguage()) {
@@ -337338,40 +341692,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `when not typing`;
   }
   function shellLastTurnFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `من ${command}`;
+        return `من ${command2}`;
       case "cs":
-        return `Z příkazu ${command}`;
+        return `Z příkazu ${command2}`;
       case "de":
-        return `Von ${command}`;
+        return `Von ${command2}`;
       case "es":
-        return `Desde ${command}`;
+        return `Desde ${command2}`;
       case "fr":
-        return `Depuis ${command}`;
+        return `Depuis ${command2}`;
       case "ja":
-        return `${command} から`;
+        return `${command2} から`;
       case "ko":
-        return `${command}에서`;
+        return `${command2}에서`;
       case "pl":
-        return `Z polecenia ${command}`;
+        return `Z polecenia ${command2}`;
       case "pt-BR":
-        return `De ${command}`;
+        return `De ${command2}`;
       case "ru":
-        return `Через ${command}`;
+        return `Через ${command2}`;
       case "vi":
-        return `Từ ${command}`;
+        return `Từ ${command2}`;
       case "zh-Hans":
-        return `来自 ${command}`;
+        return `来自 ${command2}`;
       case "zh-Hant":
-        return `來自 ${command}`;
+        return `來自 ${command2}`;
       case "en-XA":
-        return `[Ƒŕöɱ ${command} ~~]`;
+        return `[Ƒŕöɱ ${command2} ~~]`;
       case "ar-XB":
-        return `‮From ‬${command}`;
+        return `‮From ‬${command2}`;
     }
-    return `From ${command}`;
+    return `From ${command2}`;
   }
   function shellLastTurnPictureOnly() {
     switch (currentLanguage()) {
@@ -342699,6 +347053,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a scene here…`;
   }
+  function storyAddSceneLast() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف مشهدًا`;
+      case "cs":
+        return `Přidat scénu`;
+      case "de":
+        return `Szene hinzufügen`;
+      case "es":
+        return `Añadir una escena`;
+      case "fr":
+        return `Ajouter une scène`;
+      case "ja":
+        return `シーンを追加`;
+      case "ko":
+        return `장면 추가`;
+      case "pl":
+        return `Dodaj scenę`;
+      case "pt-BR":
+        return `Adicionar uma cena`;
+      case "ru":
+        return `Добавить сцену`;
+      case "vi":
+        return `Thêm một cảnh`;
+      case "zh-Hans":
+        return `添加场景`;
+      case "zh-Hant":
+        return `新增場景`;
+      case "en-XA":
+        return `[Åðð á šçéñé ~~~~]`;
+      case "ar-XB":
+        return `‮Add a scene‬`;
+    }
+    return `Add a scene`;
+  }
   function storyAddVariable() {
     switch (currentLanguage()) {
       case "ar":
@@ -342804,6 +347193,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Put a comma between names.`;
   }
+  function storyAllApproved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت الموافقة على كل شيء هنا.`;
+      case "cs":
+        return `Vše je tu schváleno.`;
+      case "de":
+        return `Hier ist alles freigegeben.`;
+      case "es":
+        return `Aquí todo está aprobado.`;
+      case "fr":
+        return `Tout est approuvé ici.`;
+      case "ja":
+        return `ここはすべて承認済みです。`;
+      case "ko":
+        return `여기는 모두 승인됐어요.`;
+      case "pl":
+        return `Wszystko tutaj jest zatwierdzone.`;
+      case "pt-BR":
+        return `Tudo aqui está aprovado.`;
+      case "ru":
+        return `Здесь всё одобрено.`;
+      case "vi":
+        return `Mọi thứ ở đây đã được duyệt.`;
+      case "zh-Hans":
+        return `这里的内容都已批准。`;
+      case "zh-Hant":
+        return `這裡的內容都已核准。`;
+      case "en-XA":
+        return `[Éṽéŕýţĥîñĝ ĥéŕé îš áþþŕöṽéð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Everything here is approved.‬`;
+    }
+    return `Everything here is approved.`;
+  }
   function storyApprove() {
     switch (currentLanguage()) {
       case "ar":
@@ -342838,6 +347262,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Approve‬`;
     }
     return `Approve`;
+  }
+  function storyApprovePage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموافقة على هذه الصفحة`;
+      case "cs":
+        return `Schválit tuto stránku`;
+      case "de":
+        return `Diese Seite freigeben`;
+      case "es":
+        return `Aprobar esta página`;
+      case "fr":
+        return `Approuver cette page`;
+      case "ja":
+        return `このページを承認`;
+      case "ko":
+        return `이 페이지 승인`;
+      case "pl":
+        return `Zatwierdź tę stronę`;
+      case "pt-BR":
+        return `Aprovar esta página`;
+      case "ru":
+        return `Одобрить эту страницу`;
+      case "vi":
+        return `Duyệt trang này`;
+      case "zh-Hans":
+        return `批准这一页`;
+      case "zh-Hant":
+        return `核准這一頁`;
+      case "en-XA":
+        return `[Åþþŕöṽé ţĥîš þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Approve this page‬`;
+    }
+    return `Approve this page`;
+  }
+  function storyApproveScene() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموافقة على هذا المشهد`;
+      case "cs":
+        return `Schválit tuto scénu`;
+      case "de":
+        return `Diese Szene freigeben`;
+      case "es":
+        return `Aprobar esta escena`;
+      case "fr":
+        return `Approuver cette scène`;
+      case "ja":
+        return `このシーンを承認`;
+      case "ko":
+        return `이 장면 승인`;
+      case "pl":
+        return `Zatwierdź tę scenę`;
+      case "pt-BR":
+        return `Aprovar esta cena`;
+      case "ru":
+        return `Одобрить эту сцену`;
+      case "vi":
+        return `Duyệt cảnh này`;
+      case "zh-Hans":
+        return `批准这个场景`;
+      case "zh-Hant":
+        return `核准這個場景`;
+      case "en-XA":
+        return `[Åþþŕöṽé ţĥîš šçéñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Approve this scene‬`;
+    }
+    return `Approve this scene`;
   }
   function storyApproved() {
     switch (currentLanguage()) {
@@ -342908,6 +347402,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What should it write? For example: “Write Mara’s first words to the player. She is scared but hides it.”‬`;
     }
     return `What should it write? For example: “Write Mara’s first words to the player. She is scared but hides it.”`;
+  }
+  function storyBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى لوحة المشاهد`;
+      case "cs":
+        return `Zpět na scénář v obrazech`;
+      case "de":
+        return `Zurück zum Storyboard`;
+      case "es":
+        return `Volver al guion gráfico`;
+      case "fr":
+        return `Retour au storyboard`;
+      case "ja":
+        return `絵コンテに戻る`;
+      case "ko":
+        return `스토리보드로 돌아가기`;
+      case "pl":
+        return `Wróć do storyboardu`;
+      case "pt-BR":
+        return `Voltar ao storyboard`;
+      case "ru":
+        return `Назад к раскадровке`;
+      case "vi":
+        return `Về bảng phân cảnh`;
+      case "zh-Hans":
+        return `返回故事板`;
+      case "zh-Hant":
+        return `返回分鏡板`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ţĥé šţöŕýƀöáŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to the storyboard‬`;
+    }
+    return `Back to the storyboard`;
+  }
+  function storyBackWorld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى العالم`;
+      case "cs":
+        return `Zpět do světa`;
+      case "de":
+        return `Zurück zur Welt`;
+      case "es":
+        return `Volver al mundo`;
+      case "fr":
+        return `Retour au monde`;
+      case "ja":
+        return `世界に戻る`;
+      case "ko":
+        return `세계로 돌아가기`;
+      case "pl":
+        return `Wróć do świata`;
+      case "pt-BR":
+        return `Voltar ao mundo`;
+      case "ru":
+        return `Назад к миру`;
+      case "vi":
+        return `Về thế giới`;
+      case "zh-Hans":
+        return `返回世界`;
+      case "zh-Hant":
+        return `返回世界`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ţĥé ŵöŕļð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to the world‬`;
+    }
+    return `Back to the world`;
   }
   function storyBeats() {
     switch (currentLanguage()) {
@@ -343013,6 +347577,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Believed, not true‬`;
     }
     return `Believed, not true`;
+  }
+  function storyBoard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لوحة المشاهد`;
+      case "cs":
+        return `Scénář v obrazech`;
+      case "de":
+        return `Storyboard`;
+      case "es":
+        return `Guion gráfico`;
+      case "fr":
+        return `Storyboard`;
+      case "ja":
+        return `絵コンテ`;
+      case "ko":
+        return `스토리보드`;
+      case "pl":
+        return `Storyboard`;
+      case "pt-BR":
+        return `Storyboard`;
+      case "ru":
+        return `Раскадровка`;
+      case "vi":
+        return `Bảng phân cảnh`;
+      case "zh-Hans":
+        return `故事板`;
+      case "zh-Hant":
+        return `分鏡板`;
+      case "en-XA":
+        return `[Šţöŕýƀöáŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Storyboard‬`;
+    }
+    return `Storyboard`;
   }
   function storyBody() {
     switch (currentLanguage()) {
@@ -343225,76 +347824,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Fix the spelling`;
   }
-  function storyCardHere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `كلمات القصة هنا`;
-      case "cs":
-        return `Slova příběhu zde`;
-      case "de":
-        return `Wörter der Geschichte hier`;
-      case "es":
-        return `Palabras de la historia aquí`;
-      case "fr":
-        return `Mots de l’histoire ici`;
-      case "ja":
-        return `ここに出てくる物語の言葉`;
-      case "ko":
-        return `여기 나오는 이야기 속 단어`;
-      case "pl":
-        return `Słowa z historii tutaj`;
-      case "pt-BR":
-        return `Palavras da história aqui`;
-      case "ru":
-        return `Слова истории здесь`;
-      case "vi":
-        return `Từ ngữ của câu chuyện ở đây`;
-      case "zh-Hans":
-        return `此处的故事词语`;
-      case "zh-Hant":
-        return `此處的故事詞語`;
-      case "en-XA":
-        return `[Šţöŕý ŵöŕðš ĥéŕé ~~~~~~]`;
-      case "ar-XB":
-        return `‮Story words here‬`;
-    }
-    return `Story words here`;
-  }
-  function storyCardHereHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أشِر إلى كلمة تحتها خط، أو اضغط على اسم، لترى ما هو.`;
-      case "cs":
-        return `Ukažte na podtržené slovo nebo stiskněte jméno a uvidíte, co to je.`;
-      case "de":
-        return `Zeige auf ein unterstrichenes Wort oder drücke auf einen Namen, um zu sehen, was es ist.`;
-      case "es":
-        return `Pasa el cursor por una palabra subrayada, o pulsa un nombre, para ver qué es.`;
-      case "fr":
-        return `Pointez un mot souligné, ou appuyez sur un nom, pour voir de quoi il s’agit.`;
-      case "ja":
-        return `下線の付いた言葉にポインタを合わせるか、名前を押すと、その内容が表示されます。`;
-      case "ko":
-        return `밑줄 친 단어를 가리키거나 이름을 누르면 무엇인지 볼 수 있습니다.`;
-      case "pl":
-        return `Wskaż podkreślone słowo albo naciśnij nazwę, aby zobaczyć, co to jest.`;
-      case "pt-BR":
-        return `Aponte para uma palavra sublinhada, ou pressione um nome, para ver o que é.`;
-      case "ru":
-        return `Наведите указатель на подчёркнутое слово или нажмите на имя, чтобы узнать, что это.`;
-      case "vi":
-        return `Trỏ vào từ được gạch chân, hoặc nhấn một tên, để xem đó là gì.`;
-      case "zh-Hans":
-        return `指向带下划线的词，或按下名称，即可查看它是什么。`;
-      case "zh-Hant":
-        return `指向有底線的詞，或按下名稱，即可查看它是什麼。`;
-      case "en-XA":
-        return `[Þöîñţ áţ áñ ûñðéŕļîñéð ŵöŕð, öŕ þŕéšš á ñáɱé, ţö šéé ŵĥáţ îţ îš. ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Point at an underlined word, or press a name, to see what it is.‬`;
-    }
-    return `Point at an underlined word, or press a name, to see what it is.`;
-  }
   function storyCardLess() {
     switch (currentLanguage()) {
       case "ar":
@@ -343470,6 +347999,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You changed this page. Helpers still follow the version you approved before.‬`;
     }
     return `You changed this page. Helpers still follow the version you approved before.`;
+  }
+  function storyChapterEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا مشاهد في هذا الفصل بعد.`;
+      case "cs":
+        return `V této kapitole zatím nejsou scény.`;
+      case "de":
+        return `In diesem Kapitel gibt es noch keine Szenen.`;
+      case "es":
+        return `Este capítulo aún no tiene escenas.`;
+      case "fr":
+        return `Pas encore de scène dans ce chapitre.`;
+      case "ja":
+        return `この章にはまだシーンがありません。`;
+      case "ko":
+        return `이 장에는 아직 장면이 없어요.`;
+      case "pl":
+        return `W tym rozdziale nie ma jeszcze scen.`;
+      case "pt-BR":
+        return `Este capítulo ainda não tem cenas.`;
+      case "ru":
+        return `В этой главе пока нет сцен.`;
+      case "vi":
+        return `Chương này chưa có cảnh nào.`;
+      case "zh-Hans":
+        return `这一章还没有场景。`;
+      case "zh-Hant":
+        return `這一章還沒有場景。`;
+      case "en-XA":
+        return `[Ñö šçéñéš îñ ţĥîš çĥáþţéŕ ýéţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No scenes in this chapter yet.‬`;
+    }
+    return `No scenes in this chapter yet.`;
   }
   function storyChapterTitle() {
     switch (currentLanguage()) {
@@ -344339,6 +348903,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Draft. Your GM and its helpers cannot see this page until you approve it.`;
   }
+  function storyEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبكر`;
+      case "cs":
+        return `Dřív`;
+      case "de":
+        return `Früher`;
+      case "es":
+        return `Antes`;
+      case "fr":
+        return `Plus tôt`;
+      case "ja":
+        return `前へ`;
+      case "ko":
+        return `앞으로`;
+      case "pl":
+        return `Wcześniej`;
+      case "pt-BR":
+        return `Antes`;
+      case "ru":
+        return `Раньше`;
+      case "vi":
+        return `Sớm hơn`;
+      case "zh-Hans":
+        return `提前`;
+      case "zh-Hant":
+        return `提前`;
+      case "en-XA":
+        return `[Éáŕļîéŕ ~~~]`;
+      case "ar-XB":
+        return `‮Earlier‬`;
+    }
+    return `Earlier`;
+  }
+  function storyEditChapters() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل الفصول`;
+      case "cs":
+        return `Upravit kapitoly`;
+      case "de":
+        return `Kapitel bearbeiten`;
+      case "es":
+        return `Editar capítulos`;
+      case "fr":
+        return `Modifier les chapitres`;
+      case "ja":
+        return `章を編集`;
+      case "ko":
+        return `장 편집`;
+      case "pl":
+        return `Edytuj rozdziały`;
+      case "pt-BR":
+        return `Editar capítulos`;
+      case "ru":
+        return `Изменить главы`;
+      case "vi":
+        return `Sửa các chương`;
+      case "zh-Hans":
+        return `编辑章节`;
+      case "zh-Hant":
+        return `編輯章節`;
+      case "en-XA":
+        return `[Éðîţ çĥáþţéŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Edit chapters‬`;
+    }
+    return `Edit chapters`;
+  }
+  function storyEditDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى التعديل`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Edición lista`;
+      case "fr":
+        return `Modification terminée`;
+      case "ja":
+        return `編集を終える`;
+      case "ko":
+        return `편집 완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Edição pronta`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Sửa xong`;
+      case "zh-Hans":
+        return `完成编辑`;
+      case "zh-Hant":
+        return `完成編輯`;
+      case "en-XA":
+        return `[Ðöñé éðîţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Done editing‬`;
+    }
+    return `Done editing`;
+  }
+  function storyEditWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل الكلمات`;
+      case "cs":
+        return `Upravit text`;
+      case "de":
+        return `Text bearbeiten`;
+      case "es":
+        return `Editar el texto`;
+      case "fr":
+        return `Modifier le texte`;
+      case "ja":
+        return `文章を編集`;
+      case "ko":
+        return `글 고치기`;
+      case "pl":
+        return `Edytuj tekst`;
+      case "pt-BR":
+        return `Editar o texto`;
+      case "ru":
+        return `Изменить текст`;
+      case "vi":
+        return `Sửa lời`;
+      case "zh-Hans":
+        return `编辑文字`;
+      case "zh-Hant":
+        return `編輯文字`;
+      case "en-XA":
+        return `[Éðîţ ţĥé ŵöŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Edit the words‬`;
+    }
+    return `Edit the words`;
+  }
   function storyEffects() {
     switch (currentLanguage()) {
       case "ar":
@@ -344478,6 +349182,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Every game has a story‬`;
     }
     return `Every game has a story`;
+  }
+  function storyEndsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتهي القصة هنا.`;
+      case "cs":
+        return `Tady příběh končí.`;
+      case "de":
+        return `Hier endet die Geschichte.`;
+      case "es":
+        return `La historia termina aquí.`;
+      case "fr":
+        return `L’histoire se termine ici.`;
+      case "ja":
+        return `物語はここで終わります。`;
+      case "ko":
+        return `이야기는 여기서 끝나요.`;
+      case "pl":
+        return `Tu kończy się historia.`;
+      case "pt-BR":
+        return `A história termina aqui.`;
+      case "ru":
+        return `История заканчивается здесь.`;
+      case "vi":
+        return `Câu chuyện kết thúc ở đây.`;
+      case "zh-Hans":
+        return `故事到此结束。`;
+      case "zh-Hant":
+        return `故事到此結束。`;
+      case "en-XA":
+        return `[Ţĥé šţöŕý éñðš ĥéŕé. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The story ends here.‬`;
+    }
+    return `The story ends here.`;
   }
   function storyFactText() {
     switch (currentLanguage()) {
@@ -344759,40 +349498,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The model answered in a way HeyGM could not use. Try again.`;
   }
-  function storyFind() {
+  function storyFromChoice(input2) {
+    const choice = input2.choice;
     switch (currentLanguage()) {
       case "ar":
-        return `البحث عن صفحة`;
+        return `بعد «${choice}»`;
       case "cs":
-        return `Najít stránku`;
+        return `Po volbě „${choice}“`;
       case "de":
-        return `Seite suchen`;
+        return `Nach „${choice}“`;
       case "es":
-        return `Buscar una página`;
+        return `Tras «${choice}»`;
       case "fr":
-        return `Chercher une page`;
+        return `Après « ${choice} »`;
       case "ja":
-        return `ページを探す`;
+        return `「${choice}」のあと`;
       case "ko":
-        return `페이지 찾기`;
+        return `“${choice}” 다음`;
       case "pl":
-        return `Znajdź stronę`;
+        return `Po wyborze „${choice}”`;
       case "pt-BR":
-        return `Buscar uma página`;
+        return `Depois de “${choice}”`;
       case "ru":
-        return `Найти страницу`;
+        return `После «${choice}»`;
       case "vi":
-        return `Tìm trang`;
+        return `Sau “${choice}”`;
       case "zh-Hans":
-        return `查找页面`;
+        return `选择“${choice}”之后`;
       case "zh-Hant":
-        return `尋找頁面`;
+        return `選擇「${choice}」之後`;
       case "en-XA":
-        return `[Ƒîñð á þáĝé ~~~~]`;
+        return `[Åƒţéŕ “${choice}” ~~~]`;
       case "ar-XB":
-        return `‮Find a page‬`;
+        return `‮After “‬${choice}‮”‬`;
     }
-    return `Find a page`;
+    return `After “${choice}”`;
   }
   function storyFromHelper() {
     switch (currentLanguage()) {
@@ -344899,6 +349639,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The story is open‬`;
     }
     return `The story is open`;
+  }
+  function storyInNoScene() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس في أي مشهد بعد`;
+      case "cs":
+        return `Zatím v žádné scéně`;
+      case "de":
+        return `Noch in keiner Szene`;
+      case "es":
+        return `Aún no sale en ninguna escena`;
+      case "fr":
+        return `Dans aucune scène pour l’instant`;
+      case "ja":
+        return `まだどのシーンにも出ていません`;
+      case "ko":
+        return `아직 나오는 장면이 없어요`;
+      case "pl":
+        return `Jeszcze w żadnej scenie`;
+      case "pt-BR":
+        return `Ainda não está em nenhuma cena`;
+      case "ru":
+        return `Пока нет ни в одной сцене`;
+      case "vi":
+        return `Chưa có trong cảnh nào`;
+      case "zh-Hans":
+        return `还没有出现在场景中`;
+      case "zh-Hant":
+        return `還沒有出現在場景中`;
+      case "en-XA":
+        return `[Ñöţ îñ á šçéñé ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Not in a scene yet‬`;
+    }
+    return `Not in a scene yet`;
   }
   function storyKindCharacter() {
     switch (currentLanguage()) {
@@ -345250,41 +350025,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Word`;
   }
-  function storyMissing(input2) {
-    const words2 = input2.words;
+  function storyLater() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا شيء يطابق «${words2}».`;
+        return `لاحقًا`;
       case "cs":
-        return `Hledání „${words2}“ nic nenašlo.`;
+        return `Později`;
       case "de":
-        return `Nichts passt zu „${words2}“.`;
+        return `Später`;
       case "es":
-        return `Nada coincide con «${words2}».`;
+        return `Después`;
       case "fr":
-        return `Rien ne correspond à « ${words2} ».`;
+        return `Plus tard`;
       case "ja":
-        return `「${words2}」に一致するものはありません。`;
+        return `後へ`;
       case "ko":
-        return `“${words2}”에 맞는 것이 없어요.`;
+        return `뒤로`;
       case "pl":
-        return `Nic nie pasuje do „${words2}”.`;
+        return `Później`;
       case "pt-BR":
-        return `Nada corresponde a “${words2}”.`;
+        return `Depois`;
       case "ru":
-        return `По запросу «${words2}» ничего нет.`;
+        return `Позже`;
       case "vi":
-        return `Không có gì khớp với “${words2}”.`;
+        return `Muộn hơn`;
       case "zh-Hans":
-        return `没有与“${words2}”匹配的内容。`;
+        return `推后`;
       case "zh-Hant":
-        return `沒有符合「${words2}」的內容。`;
+        return `延後`;
       case "en-XA":
-        return `[Ñöţĥîñĝ ɱáţçĥéš “${words2}”. ~~~~~~~]`;
+        return `[Ļáţéŕ ~~]`;
       case "ar-XB":
-        return `‮Nothing matches “‬${words2}‮”.‬`;
+        return `‮Later‬`;
     }
-    return `Nothing matches “${words2}”.`;
+    return `Later`;
+  }
+  function storyMadeWith() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنع بهذه الصفحة`;
+      case "cs":
+        return `Vytvořeno podle této stránky`;
+      case "de":
+        return `Mit dieser Seite gemacht`;
+      case "es":
+        return `Hecho con esta página`;
+      case "fr":
+        return `Fait avec cette page`;
+      case "ja":
+        return `このページから作ったもの`;
+      case "ko":
+        return `이 페이지로 만든 것`;
+      case "pl":
+        return `Zrobione z tej strony`;
+      case "pt-BR":
+        return `Feito com esta página`;
+      case "ru":
+        return `Сделано по этой странице`;
+      case "vi":
+        return `Làm từ trang này`;
+      case "zh-Hans":
+        return `用这一页做的内容`;
+      case "zh-Hant":
+        return `用這一頁做的內容`;
+      case "en-XA":
+        return `[Ṁáðé ŵîţĥ ţĥîš þáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Made with this page‬`;
+    }
+    return `Made with this page`;
+  }
+  function storyMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المزيد`;
+      case "cs":
+        return `Více`;
+      case "de":
+        return `Mehr`;
+      case "es":
+        return `Más`;
+      case "fr":
+        return `Plus`;
+      case "ja":
+        return `その他`;
+      case "ko":
+        return `더 보기`;
+      case "pl":
+        return `Więcej`;
+      case "pt-BR":
+        return `Mais`;
+      case "ru":
+        return `Ещё`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `更多`;
+      case "zh-Hant":
+        return `更多`;
+      case "en-XA":
+        return `[Ṁöŕé ~~]`;
+      case "ar-XB":
+        return `‮More‬`;
+    }
+    return `More`;
   }
   function storyMoveDown(input2) {
     const name = input2.name;
@@ -345321,6 +350165,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Move ‬${name}‮ down‬`;
     }
     return `Move ${name} down`;
+  }
+  function storyMoveEarlier(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبكر: ${name}`;
+      case "cs":
+        return `Dřív: ${name}`;
+      case "de":
+        return `Früher: ${name}`;
+      case "es":
+        return `Antes: ${name}`;
+      case "fr":
+        return `Plus tôt : ${name}`;
+      case "ja":
+        return `前へ: ${name}`;
+      case "ko":
+        return `앞으로: ${name}`;
+      case "pl":
+        return `Wcześniej: ${name}`;
+      case "pt-BR":
+        return `Antes: ${name}`;
+      case "ru":
+        return `Раньше: ${name}`;
+      case "vi":
+        return `Sớm hơn: ${name}`;
+      case "zh-Hans":
+        return `提前：${name}`;
+      case "zh-Hant":
+        return `提前：${name}`;
+      case "en-XA":
+        return `[Éáŕļîéŕ: ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Earlier: ‬${name}`;
+    }
+    return `Earlier: ${name}`;
+  }
+  function storyMoveLater(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا: ${name}`;
+      case "cs":
+        return `Později: ${name}`;
+      case "de":
+        return `Später: ${name}`;
+      case "es":
+        return `Después: ${name}`;
+      case "fr":
+        return `Plus tard : ${name}`;
+      case "ja":
+        return `後へ: ${name}`;
+      case "ko":
+        return `뒤로: ${name}`;
+      case "pl":
+        return `Później: ${name}`;
+      case "pt-BR":
+        return `Depois: ${name}`;
+      case "ru":
+        return `Позже: ${name}`;
+      case "vi":
+        return `Muộn hơn: ${name}`;
+      case "zh-Hans":
+        return `推后：${name}`;
+      case "zh-Hant":
+        return `延後：${name}`;
+      case "en-XA":
+        return `[Ļáţéŕ: ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Later: ‬${name}`;
+    }
+    return `Later: ${name}`;
   }
   function storyMoveUp(input2) {
     const name = input2.name;
@@ -345604,6 +350520,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a project first. Each game keeps its own story.`;
   }
+  function storyNoScenes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا مشاهد بعد. أضف الأول.`;
+      case "cs":
+        return `Zatím žádné scény. Přidejte první.`;
+      case "de":
+        return `Noch keine Szenen. Füge die erste hinzu.`;
+      case "es":
+        return `Aún no hay escenas. Añade la primera.`;
+      case "fr":
+        return `Pas encore de scène. Ajoutez la première.`;
+      case "ja":
+        return `シーンはまだありません。最初のシーンを追加しましょう。`;
+      case "ko":
+        return `아직 장면이 없어요. 첫 장면을 추가하세요.`;
+      case "pl":
+        return `Nie ma jeszcze scen. Dodaj pierwszą.`;
+      case "pt-BR":
+        return `Ainda não há cenas. Adicione a primeira.`;
+      case "ru":
+        return `Сцен пока нет. Добавьте первую.`;
+      case "vi":
+        return `Chưa có cảnh nào. Hãy thêm cảnh đầu tiên.`;
+      case "zh-Hans":
+        return `还没有场景。添加第一个吧。`;
+      case "zh-Hant":
+        return `還沒有場景。新增第一個吧。`;
+      case "en-XA":
+        return `[Ñö šçéñéš ýéţ. Åðð ţĥé ƒîŕšţ öñé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No scenes yet. Add the first one.‬`;
+    }
+    return `No scenes yet. Add the first one.`;
+  }
   function storyNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -345638,6 +350589,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only you can see this page. No AI reads it.‬`;
     }
     return `Only you can see this page. No AI reads it.`;
+  }
+  function storyOnlyApproved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستخدم المساعدون إلا ما وافقت عليه.`;
+      case "cs":
+        return `Pomocníci používají jen to, co jste schválili.`;
+      case "de":
+        return `Helfer nutzen nur, was du freigegeben hast.`;
+      case "es":
+        return `Los ayudantes solo usan lo que aprobaste.`;
+      case "fr":
+        return `Les assistants n’utilisent que ce que vous avez approuvé.`;
+      case "ja":
+        return `ヘルパーが使うのは、承認したものだけです。`;
+      case "ko":
+        return `도우미는 승인한 내용만 사용해요.`;
+      case "pl":
+        return `Pomocnicy używają tylko tego, co zatwierdzisz.`;
+      case "pt-BR":
+        return `Os ajudantes só usam o que você aprovou.`;
+      case "ru":
+        return `Помощники используют только то, что вы одобрили.`;
+      case "vi":
+        return `Trợ thủ chỉ dùng những gì bạn đã duyệt.`;
+      case "zh-Hans":
+        return `帮手只使用你批准过的内容。`;
+      case "zh-Hant":
+        return `幫手只使用你核准過的內容。`;
+      case "en-XA":
+        return `[Ĥéļþéŕš öñļý ûšé ŵĥáţ ýöû áþþŕöṽéð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Helpers only use what you approved.‬`;
+    }
+    return `Helpers only use what you approved.`;
+  }
+  function storyOpenPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الصفحة`;
+      case "cs":
+        return `Otevřít stránku`;
+      case "de":
+        return `Seite öffnen`;
+      case "es":
+        return `Abrir la página`;
+      case "fr":
+        return `Ouvrir la page`;
+      case "ja":
+        return `ページを開く`;
+      case "ko":
+        return `페이지 열기`;
+      case "pl":
+        return `Otwórz stronę`;
+      case "pt-BR":
+        return `Abrir a página`;
+      case "ru":
+        return `Открыть страницу`;
+      case "vi":
+        return `Mở trang`;
+      case "zh-Hans":
+        return `打开页面`;
+      case "zh-Hant":
+        return `開啟頁面`;
+      case "en-XA":
+        return `[Öþéñ ţĥé þáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Open the page‬`;
+    }
+    return `Open the page`;
+  }
+  function storyOrder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الترتيب`;
+      case "cs":
+        return `Změnit pořadí`;
+      case "de":
+        return `Reihenfolge ändern`;
+      case "es":
+        return `Cambiar el orden`;
+      case "fr":
+        return `Changer l’ordre`;
+      case "ja":
+        return `順番を変える`;
+      case "ko":
+        return `순서 바꾸기`;
+      case "pl":
+        return `Zmień kolejność`;
+      case "pt-BR":
+        return `Mudar a ordem`;
+      case "ru":
+        return `Изменить порядок`;
+      case "vi":
+        return `Đổi thứ tự`;
+      case "zh-Hans":
+        return `调整顺序`;
+      case "zh-Hant":
+        return `調整順序`;
+      case "en-XA":
+        return `[Çĥáñĝé öŕðéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Change order‬`;
+    }
+    return `Change order`;
+  }
+  function storyOrderDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى الترتيب`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Orden listo`;
+      case "fr":
+        return `Ordre terminé`;
+      case "ja":
+        return `並べ替えを終える`;
+      case "ko":
+        return `순서 완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Ordem pronta`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong thứ tự`;
+      case "zh-Hans":
+        return `完成调整`;
+      case "zh-Hant":
+        return `完成調整`;
+      case "en-XA":
+        return `[Ðöñé ɱöṽîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Done moving‬`;
+    }
+    return `Done moving`;
   }
   function storyOutline() {
     switch (currentLanguage()) {
@@ -345709,40 +350800,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name`;
   }
-  function storyPagesSection() {
+  function storyPlayerChooses() {
     switch (currentLanguage()) {
       case "ar":
-        return `الصفحات`;
+        return `يختار اللاعب`;
       case "cs":
-        return `Stránky`;
+        return `Hráč si vybírá`;
       case "de":
-        return `Seiten`;
+        return `Der Spieler wählt`;
       case "es":
-        return `Páginas`;
+        return `El jugador elige`;
       case "fr":
-        return `Pages`;
+        return `Le joueur choisit`;
       case "ja":
-        return `ページ`;
+        return `プレイヤーが選ぶ`;
       case "ko":
-        return `페이지`;
+        return `플레이어가 고르기`;
       case "pl":
-        return `Strony`;
+        return `Gracz wybiera`;
       case "pt-BR":
-        return `Páginas`;
+        return `O jogador escolhe`;
       case "ru":
-        return `Страницы`;
+        return `Игрок выбирает`;
       case "vi":
-        return `Các trang`;
+        return `Người chơi chọn`;
       case "zh-Hans":
-        return `页面`;
+        return `玩家选择`;
       case "zh-Hant":
-        return `頁面`;
+        return `玩家選擇`;
       case "en-XA":
-        return `[Þáĝéš ~~]`;
+        return `[Ţĥé þļáýéŕ çĥööšéš ~~~~~~]`;
       case "ar-XB":
-        return `‮Pages‬`;
+        return `‮The player chooses‬`;
     }
-    return `Pages`;
+    return `The player chooses`;
   }
   function storyProblemChoiceOpen(input2) {
     const choice = input2.choice;
@@ -346208,6 +351299,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Game`;
   }
+  function storyRemembersAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما تتذكره اللعبة بعد هذا المشهد`;
+      case "cs":
+        return `Co si hra pamatuje po této scéně`;
+      case "de":
+        return `Was sich das Spiel nach dieser Szene merkt`;
+      case "es":
+        return `Lo que el juego recuerda tras esta escena`;
+      case "fr":
+        return `Ce que le jeu retient après cette scène`;
+      case "ja":
+        return `このシーンのあとゲームが覚えること`;
+      case "ko":
+        return `이 장면 뒤에 게임이 기억하는 것`;
+      case "pl":
+        return `Co gra pamięta po tej scenie`;
+      case "pt-BR":
+        return `O que o jogo lembra depois desta cena`;
+      case "ru":
+        return `Что игра запоминает после этой сцены`;
+      case "vi":
+        return `Trò chơi nhớ gì sau cảnh này`;
+      case "zh-Hans":
+        return `这个场景之后游戏会记住什么`;
+      case "zh-Hant":
+        return `這個場景之後遊戲會記住什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ ţĥé ĝáɱé ŕéɱéɱƀéŕš áƒţéŕ ţĥîš šçéñé ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What the game remembers after this scene‬`;
+    }
+    return `What the game remembers after this scene`;
+  }
   function storyRemove() {
     switch (currentLanguage()) {
       case "ar":
@@ -346384,6 +351510,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Not decided‬`;
     }
     return `Not decided`;
+  }
+  function storyRowClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "cs":
+        return `Zavřít`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function storyRowOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح`;
+      case "cs":
+        return `Otevřít`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
   }
   function storySaveFailed() {
     switch (currentLanguage()) {
@@ -347225,6 +352421,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What happens`;
   }
+  function storyThen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثم`;
+      case "cs":
+        return `Potom`;
+      case "de":
+        return `Dann`;
+      case "es":
+        return `Después`;
+      case "fr":
+        return `Ensuite`;
+      case "ja":
+        return `次に`;
+      case "ko":
+        return `그다음`;
+      case "pl":
+        return `Potem`;
+      case "pt-BR":
+        return `Depois`;
+      case "ru":
+        return `Затем`;
+      case "vi":
+        return `Tiếp theo`;
+      case "zh-Hans":
+        return `然后`;
+      case "zh-Hant":
+        return `然後`;
+      case "en-XA":
+        return `[Ţĥéñ ~~]`;
+      case "ar-XB":
+        return `‮Then‬`;
+    }
+    return `Then`;
+  }
   function storyTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -347849,6 +353080,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} things wait for your OK`;
     }
   }
+  function storyWaitsForYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظارك`;
+      case "cs":
+        return `Čeká na vás`;
+      case "de":
+        return `Wartet auf dich`;
+      case "es":
+        return `Te espera`;
+      case "fr":
+        return `Vous attend`;
+      case "ja":
+        return `あなたの確認待ち`;
+      case "ko":
+        return `확인을 기다려요`;
+      case "pl":
+        return `Czeka na ciebie`;
+      case "pt-BR":
+        return `Espera por você`;
+      case "ru":
+        return `Ждёт вас`;
+      case "vi":
+        return `Đang chờ bạn`;
+      case "zh-Hans":
+        return `等你确认`;
+      case "zh-Hant":
+        return `等你確認`;
+      case "en-XA":
+        return `[Ŵáîţš ƒöŕ ýöû ~~~~~]`;
+      case "ar-XB":
+        return `‮Waits for you‬`;
+    }
+    return `Waits for you`;
+  }
+  function storyWhatChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي يجب تغييره؟`;
+      case "cs":
+        return `Co se má změnit?`;
+      case "de":
+        return `Was soll sich ändern?`;
+      case "es":
+        return `¿Qué debería cambiar?`;
+      case "fr":
+        return `Que faut-il changer ?`;
+      case "ja":
+        return `何を変えますか？`;
+      case "ko":
+        return `무엇을 바꿀까요?`;
+      case "pl":
+        return `Co ma się zmienić?`;
+      case "pt-BR":
+        return `O que deve mudar?`;
+      case "ru":
+        return `Что изменить?`;
+      case "vi":
+        return `Cần đổi gì?`;
+      case "zh-Hans":
+        return `要改什么？`;
+      case "zh-Hant":
+        return `要改什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ šĥöûļð çĥáñĝé? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What should change?‬`;
+    }
+    return `What should change?`;
+  }
   function storyWhen() {
     switch (currentLanguage()) {
       case "ar":
@@ -347918,6 +353219,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Leave it empty for always. For example: trust >= 3 and not mara_dead‬`;
     }
     return `Leave it empty for always. For example: trust >= 3 and not mara_dead`;
+  }
+  function storyWorld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العالم`;
+      case "cs":
+        return `Svět`;
+      case "de":
+        return `Welt`;
+      case "es":
+        return `Mundo`;
+      case "fr":
+        return `Monde`;
+      case "ja":
+        return `世界`;
+      case "ko":
+        return `세계`;
+      case "pl":
+        return `Świat`;
+      case "pt-BR":
+        return `Mundo`;
+      case "ru":
+        return `Мир`;
+      case "vi":
+        return `Thế giới`;
+      case "zh-Hans":
+        return `世界`;
+      case "zh-Hant":
+        return `世界`;
+      case "en-XA":
+        return `[Ŵöŕļð ~~]`;
+      case "ar-XB":
+        return `‮World‬`;
+    }
+    return `World`;
+  }
+  function storyWorldEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد ولا شيء هنا بعد. أضف شخصية أو مكانًا أو قاعدة.`;
+      case "cs":
+        return `Zatím tu nikdo a nic není. Přidejte postavu, místo nebo pravidlo.`;
+      case "de":
+        return `Hier ist noch niemand und nichts. Füge eine Figur, einen Ort oder eine Regel hinzu.`;
+      case "es":
+        return `Aún no hay nadie ni nada. Añade un personaje, un lugar o una regla.`;
+      case "fr":
+        return `Il n’y a encore personne ni rien ici. Ajoutez un personnage, un lieu ou une règle.`;
+      case "ja":
+        return `まだだれも、何もいません。キャラクター、場所、ルールを追加しましょう。`;
+      case "ko":
+        return `아직 아무도, 아무것도 없어요. 인물이나 장소, 규칙을 추가하세요.`;
+      case "pl":
+        return `Nikogo ani niczego tu jeszcze nie ma. Dodaj postać, miejsce lub zasadę.`;
+      case "pt-BR":
+        return `Ainda não há ninguém nem nada aqui. Adicione um personagem, um lugar ou uma regra.`;
+      case "ru":
+        return `Здесь пока никого и ничего нет. Добавьте персонажа, место или правило.`;
+      case "vi":
+        return `Chưa có ai hay thứ gì ở đây. Hãy thêm nhân vật, địa điểm hoặc luật.`;
+      case "zh-Hans":
+        return `这里还没有人也没有物。添加角色、地点或规则吧。`;
+      case "zh-Hant":
+        return `這裡還沒有人也沒有物。新增角色、地點或規則吧。`;
+      case "en-XA":
+        return `[Ñöƀöðý áñð ñöţĥîñĝ ĥéŕé ýéţ. Åðð á çĥáŕáçţéŕ, á þļáçé öŕ á ŕûļé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody and nothing here yet. Add a character, a place or a rule.‬`;
+    }
+    return `Nobody and nothing here yet. Add a character, a place or a rule.`;
   }
   function storyWrite() {
     switch (currentLanguage()) {
@@ -366585,40 +371956,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Version ${version2} is available.`;
   }
   function updateCaskFailed(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على Homebrew ترقية HeyGM، لذا لم يتغير شيء. شغّل ${command} في Terminal لمعرفة السبب.`;
+        return `تعذّر على Homebrew ترقية HeyGM، لذا لم يتغير شيء. شغّل ${command2} في Terminal لمعرفة السبب.`;
       case "cs":
-        return `Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu ${command} v Terminálu.`;
+        return `Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu ${command2} v Terminálu.`;
       case "de":
-        return `Homebrew konnte HeyGM nicht aktualisieren, daher hat sich nichts geändert. Führe ${command} im Terminal aus, um den Grund zu sehen.`;
+        return `Homebrew konnte HeyGM nicht aktualisieren, daher hat sich nichts geändert. Führe ${command2} im Terminal aus, um den Grund zu sehen.`;
       case "es":
-        return `Homebrew no pudo actualizar HeyGM, así que no cambió nada. Ejecuta ${command} en Terminal para ver por qué.`;
+        return `Homebrew no pudo actualizar HeyGM, así que no cambió nada. Ejecuta ${command2} en Terminal para ver por qué.`;
       case "fr":
-        return `Homebrew n’a pas pu mettre à jour HeyGM : rien n’a changé. Lancez ${command} dans le Terminal pour voir pourquoi.`;
+        return `Homebrew n’a pas pu mettre à jour HeyGM : rien n’a changé. Lancez ${command2} dans le Terminal pour voir pourquoi.`;
       case "ja":
-        return `Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで ${command} を実行してください。`;
+        return `Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで ${command2} を実行してください。`;
       case "ko":
-        return `Homebrew가 HeyGM를 업그레이드하지 못해 아무것도 바뀌지 않았어요. 이유를 보려면 터미널에서 ${command}을 실행하세요.`;
+        return `Homebrew가 HeyGM를 업그레이드하지 못해 아무것도 바뀌지 않았어요. 이유를 보려면 터미널에서 ${command2}을 실행하세요.`;
       case "pl":
-        return `Homebrew nie zdołał zaktualizować HeyGM, więc nic się nie zmieniło. Uruchom ${command} w Terminalu, żeby zobaczyć dlaczego.`;
+        return `Homebrew nie zdołał zaktualizować HeyGM, więc nic się nie zmieniło. Uruchom ${command2} w Terminalu, żeby zobaczyć dlaczego.`;
       case "pt-BR":
-        return `O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute ${command} no Terminal para ver o motivo.`;
+        return `O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute ${command2} no Terminal para ver o motivo.`;
       case "ru":
-        return `Homebrew не смог обновить HeyGM, поэтому ничего не изменилось. Чтобы узнать причину, выполните ${command} в Терминале.`;
+        return `Homebrew не смог обновить HeyGM, поэтому ничего не изменилось. Чтобы узнать причину, выполните ${command2} в Терминале.`;
       case "vi":
-        return `Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy ${command} trong Terminal để xem lý do.`;
+        return `Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy ${command2} trong Terminal để xem lý do.`;
       case "zh-Hans":
-        return `Homebrew 无法升级 HeyGM，所以没有任何变化。在终端中运行 ${command} 查看原因。`;
+        return `Homebrew 无法升级 HeyGM，所以没有任何变化。在终端中运行 ${command2} 查看原因。`;
       case "zh-Hant":
-        return `Homebrew 無法升級 HeyGM，所以沒有任何變化。在終端機中執行 ${command} 查看原因。`;
+        return `Homebrew 無法升級 HeyGM，所以沒有任何變化。在終端機中執行 ${command2} 查看原因。`;
       case "en-XA":
-        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé ĤéýĜṀ, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé ĤéýĜṀ, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command2} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Homebrew could not upgrade HeyGM, so nothing changed. Run ‬${command}‮ in Terminal to see why.‬`;
+        return `‮Homebrew could not upgrade HeyGM, so nothing changed. Run ‬${command2}‮ in Terminal to see why.‬`;
     }
-    return `Homebrew could not upgrade HeyGM, so nothing changed. Run ${command} in Terminal to see why.`;
+    return `Homebrew could not upgrade HeyGM, so nothing changed. Run ${command2} in Terminal to see why.`;
   }
   function updateChannelAlpha() {
     switch (currentLanguage()) {
@@ -368833,40 +374204,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `The update stopped, so nothing changed.`;
   }
   function updateRootTurnOffFailed(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على HeyGM إيقاف التحديثات دون كلمة مرور. شغّل هذا في الطرفية لإيقافها: ${command}`;
+        return `تعذّر على HeyGM إيقاف التحديثات دون كلمة مرور. شغّل هذا في الطرفية لإيقافها: ${command2}`;
       case "cs":
-        return `Aplikace HeyGM nemohla vypnout aktualizace bez hesla. Vypnete je spuštěním tohoto příkazu v terminálu: ${command}`;
+        return `Aplikace HeyGM nemohla vypnout aktualizace bez hesla. Vypnete je spuštěním tohoto příkazu v terminálu: ${command2}`;
       case "de":
-        return `HeyGM konnte Updates ohne Passwort nicht ausschalten. Führe dies in einem Terminal aus, um sie auszuschalten: ${command}`;
+        return `HeyGM konnte Updates ohne Passwort nicht ausschalten. Führe dies in einem Terminal aus, um sie auszuschalten: ${command2}`;
       case "es":
-        return `HeyGM no pudo desactivar las actualizaciones sin contraseña. Ejecuta esto en una terminal para desactivarlas: ${command}`;
+        return `HeyGM no pudo desactivar las actualizaciones sin contraseña. Ejecuta esto en una terminal para desactivarlas: ${command2}`;
       case "fr":
-        return `HeyGM n’a pas pu désactiver les mises à jour sans mot de passe. Exécutez ceci dans un terminal pour les désactiver : ${command}`;
+        return `HeyGM n’a pas pu désactiver les mises à jour sans mot de passe. Exécutez ceci dans un terminal pour les désactiver : ${command2}`;
       case "ja":
-        return `パスワードなしのアップデートをオフにできませんでした。ターミナルでこれを実行してオフにしてください: ${command}`;
+        return `パスワードなしのアップデートをオフにできませんでした。ターミナルでこれを実行してオフにしてください: ${command2}`;
       case "ko":
-        return `암호 없는 업데이트를 끄지 못했어요. 끄려면 터미널에서 이것을 실행하세요: ${command}`;
+        return `암호 없는 업데이트를 끄지 못했어요. 끄려면 터미널에서 이것을 실행하세요: ${command2}`;
       case "pl":
-        return `HeyGM nie udało się wyłączyć aktualizacji bez hasła. Żeby je wyłączyć, uruchom to w terminalu: ${command}`;
+        return `HeyGM nie udało się wyłączyć aktualizacji bez hasła. Żeby je wyłączyć, uruchom to w terminalu: ${command2}`;
       case "pt-BR":
-        return `O HeyGM não conseguiu desativar as atualizações sem senha. Execute isto em um terminal para desativá-las: ${command}`;
+        return `O HeyGM não conseguiu desativar as atualizações sem senha. Execute isto em um terminal para desativá-las: ${command2}`;
       case "ru":
-        return `HeyGM не удалось выключить обновления без пароля. Чтобы выключить их, выполните в терминале: ${command}`;
+        return `HeyGM не удалось выключить обновления без пароля. Чтобы выключить их, выполните в терминале: ${command2}`;
       case "vi":
-        return `HeyGM không tắt được cập nhật không cần mật khẩu. Hãy chạy lệnh này trong terminal để tắt: ${command}`;
+        return `HeyGM không tắt được cập nhật không cần mật khẩu. Hãy chạy lệnh này trong terminal để tắt: ${command2}`;
       case "zh-Hans":
-        return `HeyGM 未能关闭免密码更新。请在终端中运行以下命令将其关闭：${command}`;
+        return `HeyGM 未能关闭免密码更新。请在终端中运行以下命令将其关闭：${command2}`;
       case "zh-Hant":
-        return `HeyGM 無法關閉免密碼更新。請在終端機中執行以下命令將其關閉：${command}`;
+        return `HeyGM 無法關閉免密碼更新。請在終端機中執行以下命令將其關閉：${command2}`;
       case "en-XA":
-        return `[ĤéýĜṀ çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ‬${command}`;
+        return `‮HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ‬${command2}`;
     }
-    return `HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ${command}`;
+    return `HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ${command2}`;
   }
   function updateRunCommand() {
     switch (currentLanguage()) {
@@ -377511,7 +382882,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fseventsdTurnedOffTitle,
     fseventsdTurningOff,
     fseventsdUnconfirmed,
+    gameAfterPartSub,
+    gameAfterTitle,
+    gameAfterWhole,
+    gameAfterWholeSub,
     gameAndroidNote,
+    gameAnother,
+    gameAnswersMore,
+    gameAnswersTitle,
     gameArtistFree,
     gameArtistHelpers,
     gameArtistMe,
@@ -377572,6 +382950,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDecisionsTitle,
     gameDecisionsUnreadable,
     gameDecisionsWhy,
+    gameDemoCopy,
+    gameDemoCopySub,
+    gameDemoHint,
+    gameDemoPeople,
+    gameDemoPrepare,
+    gameDemoSave,
+    gameDemoSaved,
     gameDemoTitle,
     gameDemoWhy,
     gameDoneMissing,
@@ -377584,27 +382969,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDraftHelp,
     gameDraftInstall,
     gameDraftListen,
+    gameDraftNotFun,
     gameDraftPlan,
     gameDraftPolish,
     gameDraftRelease,
     gameDraftSafe,
     gameDraftUpdate,
     gameEngineAlso,
+    gameEngineChoose,
     gameEngineChosen,
     gameEngineClose,
     gameEngineNoFit,
     gameEngineNone,
     gameEngineNoneFits,
     gameEngineNoneSub,
+    gameEngineOpen,
     gameEngineOther,
     gameEngineOtherLabel,
     gameEngineOtherSub,
     gameEngineOwnWay,
     gameEnginePick,
     gameEnginePickSub,
+    gameEngineRow,
     gameEngineTitle,
     gameEngineUse,
     gameEngineWhy,
+    gameFarBegun,
+    gameFarBegunSub,
+    gameFarNearly,
+    gameFarNearlySub,
+    gameFarPlays,
+    gameFarPlaysSub,
+    gameFarTitle,
     gameFeatureBigWorld,
     gameFeatureManyUnits,
     gameFeatureMultiplayer,
@@ -377622,9 +383018,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFeelingTense,
     gameFeelingsTitle,
     gameFeelingsWhy,
+    gameFileFromWeb,
+    gameFileNotTaken,
+    gameFilesAdded,
     gameFilesAt,
+    gameFilesTitle,
+    gameFilesTooBig,
+    gameFilesWhere,
     gameFirstVersionTask,
     gameFolderRefused,
+    gameFoundAdds,
+    gameFoundEngine,
+    gameFoundNoEngine,
+    gameFoundOpen,
+    gameFoundOther,
+    gameFoundTitle,
+    gameFreshFailed,
+    gameFreshIdeas,
+    gameFreshNoModel,
+    gameFreshThinking,
+    gameFreshTitle,
+    gameFunAlmost,
+    gameFunFirst,
+    gameFunGo,
+    gameFunNo,
+    gameFunPick,
+    gameFunRow,
+    gameFunTitle,
+    gameFunYes,
     gameGenreAction2d,
     gameGenreAction3d,
     gameGenreFarming,
@@ -377643,6 +383064,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreWhy,
     gameGoOn,
     gameGoOnAnyway,
+    gameGoOnWith,
     gameHoursFew,
     gameHoursMany,
     gameHoursSome,
@@ -377657,11 +383079,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea7,
     gameIdea8,
     gameIdea9,
+    gameIdeaChange,
     gameIdeasMore,
+    gameIdeasTitle,
     gameKeepGoing,
     gameLanguageNone,
     gameLanguageTitle,
     gameLanguageWhy,
+    gameLaterAfter,
     gameLevelComfortable,
     gameLevelLittle,
     gameLevelNever,
@@ -377669,6 +383094,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLevelsAllNew,
     gameLevelsTitle,
     gameLevelsWhy,
+    gameLineBuild,
+    gameLineDemo,
+    gameLineIdea,
+    gameLinePlan,
+    gameLinePolish,
+    gameLinePrototype,
+    gameLineRelease,
     gameLiveCrash,
     gameLiveListen,
     gameLiveNewPart,
@@ -377677,6 +383109,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLoadFailed,
     gameLook2d,
     gameLook3d,
+    gameLookAgain,
+    gameLookFailed,
     gameLookRealistic,
     gameLookTitle,
     gameLookWhy,
@@ -377698,9 +383132,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNameDefault,
     gameNameHint,
     gameNameLabel,
+    gameNameSave,
     gameNewTitle,
     gameNewWhy,
     gameNextPart,
+    gameNotFunAsk,
+    gameNotFunHint,
+    gameNotFunLabel,
+    gameNotFunNothing,
     gameNotKept,
     gameNotSure,
     gameNoteConsole,
@@ -377712,9 +383151,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteNoTarget,
     gameNoteUsed,
     gameNoteWrapper,
+    gameOpenAgain,
+    gameOpenNow,
     gameOpenPath,
     gameOpenPathWords,
+    gameOwnDescribe,
+    gameOwnHint,
+    gameOwnLabel,
+    gameOwnNew,
     gameOwnPages,
+    gameOwnSave,
     gamePaletteCandy,
     gamePaletteDusk,
     gamePaletteForest,
@@ -377722,6 +383168,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePaletteTitle,
     gamePaletteWhy,
     gamePartEngine,
+    gamePartKeep,
     gamePartLook,
     gamePartMood,
     gamePartRough,
@@ -377760,6 +383207,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlainSafeWhy,
     gamePlainUnchecked,
     gamePlanDemo,
+    gamePlanGo,
     gamePlanTitle,
     gamePlanWhole,
     gamePlanWhy,
@@ -377768,10 +383216,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlatformWeb,
     gamePlatformsTitle,
     gamePlatformsWhy,
+    gamePlay,
+    gamePlayAgain,
+    gamePlayFailed,
+    gamePlayNamed,
+    gamePlayNothing,
+    gamePlayOther,
+    gamePlayRow,
+    gamePlayShort,
     gamePlayedChange,
+    gamePlayedElsewhere,
+    gamePlayedHere,
     gamePlayedNot,
+    gamePlayedSay,
     gamePlayedYes,
     gamePolishAsk,
+    gamePolishGo,
     gamePolishTitle,
     gamePolishWhy,
     gameProblemNewer,
@@ -377787,6 +383247,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReadyAgain,
     gameReadyAsk,
     gameReadyBrowser,
+    gameReadyFirst,
     gameReadyFound,
     gameReadyGet,
     gameReadyHave,
@@ -377805,6 +383266,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReasonSlow,
     gameReasonTargets,
     gameReleasedAsk,
+    gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
     gameRetryHint,
@@ -377814,13 +383276,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameRoughTitle,
     gameRoughWhy,
     gameRound,
+    gameRoundStart,
+    gameRounds,
     gameSafeAsk,
     gameSafeCrash,
     gameSafeFeedback,
+    gameSafeLeft,
     gameSafeTitle,
     gameSafeVersion,
     gameSafeWhy,
+    gameSaidWhy,
     gameSaveFailed,
+    gameSend,
     gameSizeLarge,
     gameSizeMedium,
     gameSizeSmall,
@@ -377832,6 +383299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSkillDesign,
     gameSkillRelease,
     gameSkip,
+    gameSkipStep,
     gameSmallExample,
     gameSmallHint,
     gameSmallLabel,
@@ -377842,9 +383310,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSpeaksPick,
     gameSpeaksTitle,
     gameSpeaksWhy,
+    gameStartEmpty,
     gameStartFailed,
+    gameStartHint,
+    gameStartOne,
+    gameStartWhy,
     gameStateDone,
+    gameStateHere,
+    gameStateLater,
     gameStateLook,
+    gameStateOpen,
+    gameStateSaid,
     gameStateSkipped,
     gameStepBuild,
     gameStepDemo,
@@ -377870,17 +383346,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStyleTitle,
     gameStyleToon,
     gameStyleWhy,
+    gameSureTalk,
+    gameSureTitle,
+    gameSureYes,
+    gameTellIdea,
     gameTitle,
     gameTooLong,
     gameWayExisting,
     gameWayHelp,
     gameWayIdea,
+    gameWhereElsewhere,
+    gameWherePick,
+    gameWhereTitle,
+    gameWhereWeb,
+    gameWhereWhy,
     gameWhole,
     gameWorkAgent,
+    gameWorkAnswer,
     gameWorkCode,
+    gameWorkNow,
+    gameWorkOpen,
+    gameWorkOpenLabel,
     gameWorkTitle,
     gameWorkVisual,
     gameWorkWhy,
+    gameWorkYou,
+    gameYouPublish,
     gitSetupAside,
     gitSetupClose,
     gitSetupFailed,
@@ -383633,6 +389124,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellFactProblem,
     shellFactWorking,
     shellFacts,
+    shellFindDo,
+    shellFindEverything,
+    shellFindGame,
+    shellFindWork,
     shellFinishedClear,
     shellFinishedEmpty,
     shellFinishedTitle,
@@ -383819,28 +389314,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyAddFact,
     storyAddPage,
     storyAddScene,
+    storyAddSceneLast,
     storyAddVariable,
     storyAliases,
     storyAliasesHint,
+    storyAllApproved,
     storyApprove,
+    storyApprovePage,
+    storyApproveScene,
     storyApproved,
     storyAskPlaceholder,
+    storyBack,
+    storyBackWorld,
     storyBeats,
     storyBeatsHint,
     storyBelieved,
+    storyBoard,
     storyBody,
     storyCardAlso,
     storyCardConnected,
     storyCardEmpty,
     storyCardFirst,
     storyCardFix,
-    storyCardHere,
-    storyCardHereHint,
     storyCardLess,
     storyCardMeant,
     storyCardMore,
     storyCardNowhere,
     storyChanged,
+    storyChapterEmpty,
     storyChapterTitle,
     storyChapters,
     storyChaptersHint,
@@ -383863,10 +389364,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyConnectHow,
     storyConnections,
     storyDraft,
+    storyEarlier,
+    storyEditChapters,
+    storyEditDone,
+    storyEditWords,
     storyEffects,
     storyEffectsHint,
     storyEmptyBody,
     storyEmptyTitle,
+    storyEndsHere,
     storyFactText,
     storyFacts,
     storyFactsHint,
@@ -383875,10 +389381,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyFailedProvider,
     storyFailedTimeout,
     storyFailedUnreadable,
-    storyFind,
+    storyFromChoice,
     storyFromHelper,
     storyFromWriter,
     storyHere,
+    storyInNoScene,
     storyKindCharacter,
     storyKindGroup,
     storyKindItem,
@@ -383889,8 +389396,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyKindScene,
     storyKindSecret,
     storyKindTerm,
-    storyMissing,
+    storyLater,
+    storyMadeWith,
+    storyMore,
     storyMoveDown,
+    storyMoveEarlier,
+    storyMoveLater,
     storyMoveUp,
     storyMoved,
     storyMovedKeep,
@@ -383899,10 +389410,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyNewTitle,
     storyNo,
     storyNoProject,
+    storyNoScenes,
     storyNote,
+    storyOnlyApproved,
+    storyOpenPage,
+    storyOrder,
+    storyOrderDone,
     storyOutline,
     storyPageTitle,
-    storyPagesSection,
+    storyPlayerChooses,
     storyProblemChoiceOpen,
     storyProblemLinkGone,
     storyProblemMismatch,
@@ -383916,11 +389432,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyProblemUnreadable,
     storyProblems,
     storyProject,
+    storyRemembersAfter,
     storyRemove,
     storyRemoveNamed,
     storyRemoved,
     storyRevealedIn,
     storyRevealedNever,
+    storyRowClose,
+    storyRowOpen,
     storySaveFailed,
     storyScenesLoose,
     storyScript,
@@ -383945,6 +389464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storySuggestionUseHint,
     storySuggestions,
     storySynopsis,
+    storyThen,
     storyTitle,
     storyTrue,
     storyUndo,
@@ -383960,8 +389480,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyVariables,
     storyVariablesHint,
     storyWaiting,
+    storyWaitsForYou,
+    storyWhatChange,
     storyWhen,
     storyWhenHint,
+    storyWorld,
+    storyWorldEmpty,
     storyWrite,
     storyWriteHelp,
     storyWriterAuto,
@@ -387132,7 +392656,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "fseventsdTurnedOffTitle": ["computer"],
     "fseventsdTurningOff": [],
     "fseventsdUnconfirmed": [],
+    "gameAfterPartSub": [],
+    "gameAfterTitle": [],
+    "gameAfterWhole": [],
+    "gameAfterWholeSub": [],
     "gameAndroidNote": [],
+    "gameAnother": [],
+    "gameAnswersMore": ["count"],
+    "gameAnswersTitle": [],
     "gameArtistFree": [],
     "gameArtistHelpers": [],
     "gameArtistMe": [],
@@ -387193,6 +392724,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDecisionsTitle": [],
     "gameDecisionsUnreadable": [],
     "gameDecisionsWhy": [],
+    "gameDemoCopy": [],
+    "gameDemoCopySub": [],
+    "gameDemoHint": [],
+    "gameDemoPeople": [],
+    "gameDemoPrepare": [],
+    "gameDemoSave": [],
+    "gameDemoSaved": [],
     "gameDemoTitle": [],
     "gameDemoWhy": [],
     "gameDoneMissing": [],
@@ -387205,27 +392743,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDraftHelp": ["folder", "name", "question"],
     "gameDraftInstall": ["engine", "name"],
     "gameDraftListen": ["folder", "name"],
+    "gameDraftNotFun": ["folder", "name", "words"],
     "gameDraftPlan": ["folder", "name"],
     "gameDraftPolish": ["folder", "name"],
     "gameDraftRelease": ["folder", "name"],
     "gameDraftSafe": ["folder", "name"],
     "gameDraftUpdate": ["folder", "name"],
     "gameEngineAlso": [],
+    "gameEngineChoose": [],
     "gameEngineChosen": [],
     "gameEngineClose": [],
     "gameEngineNoFit": [],
     "gameEngineNone": [],
     "gameEngineNoneFits": [],
     "gameEngineNoneSub": [],
+    "gameEngineOpen": [],
     "gameEngineOther": [],
     "gameEngineOtherLabel": [],
     "gameEngineOtherSub": [],
     "gameEngineOwnWay": [],
     "gameEnginePick": [],
     "gameEnginePickSub": ["count"],
+    "gameEngineRow": [],
     "gameEngineTitle": [],
     "gameEngineUse": ["engine"],
     "gameEngineWhy": [],
+    "gameFarBegun": [],
+    "gameFarBegunSub": [],
+    "gameFarNearly": [],
+    "gameFarNearlySub": [],
+    "gameFarPlays": [],
+    "gameFarPlaysSub": [],
+    "gameFarTitle": [],
     "gameFeatureBigWorld": [],
     "gameFeatureManyUnits": [],
     "gameFeatureMultiplayer": [],
@@ -387243,9 +392792,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFeelingTense": [],
     "gameFeelingsTitle": [],
     "gameFeelingsWhy": [],
+    "gameFileFromWeb": [],
+    "gameFileNotTaken": [],
+    "gameFilesAdded": [],
     "gameFilesAt": ["folder"],
+    "gameFilesTitle": [],
+    "gameFilesTooBig": ["names"],
+    "gameFilesWhere": [],
     "gameFirstVersionTask": ["name"],
     "gameFolderRefused": ["path"],
+    "gameFoundAdds": [],
+    "gameFoundEngine": ["engine"],
+    "gameFoundNoEngine": [],
+    "gameFoundOpen": [],
+    "gameFoundOther": [],
+    "gameFoundTitle": ["name"],
+    "gameFreshFailed": [],
+    "gameFreshIdeas": [],
+    "gameFreshNoModel": [],
+    "gameFreshThinking": [],
+    "gameFreshTitle": [],
+    "gameFunAlmost": [],
+    "gameFunFirst": [],
+    "gameFunGo": [],
+    "gameFunNo": [],
+    "gameFunPick": [],
+    "gameFunRow": [],
+    "gameFunTitle": [],
+    "gameFunYes": [],
     "gameGenreAction2d": [],
     "gameGenreAction3d": [],
     "gameGenreFarming": [],
@@ -387264,6 +392838,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreWhy": [],
     "gameGoOn": ["step"],
     "gameGoOnAnyway": ["step"],
+    "gameGoOnWith": ["name", "step"],
     "gameHoursFew": [],
     "gameHoursMany": [],
     "gameHoursSome": [],
@@ -387278,11 +392853,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea7": [],
     "gameIdea8": [],
     "gameIdea9": [],
+    "gameIdeaChange": [],
     "gameIdeasMore": [],
+    "gameIdeasTitle": [],
     "gameKeepGoing": [],
     "gameLanguageNone": [],
     "gameLanguageTitle": [],
     "gameLanguageWhy": [],
+    "gameLaterAfter": ["step"],
     "gameLevelComfortable": [],
     "gameLevelLittle": [],
     "gameLevelNever": [],
@@ -387290,6 +392868,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLevelsAllNew": [],
     "gameLevelsTitle": [],
     "gameLevelsWhy": [],
+    "gameLineBuild": [],
+    "gameLineDemo": [],
+    "gameLineIdea": [],
+    "gameLinePlan": [],
+    "gameLinePolish": [],
+    "gameLinePrototype": [],
+    "gameLineRelease": [],
     "gameLiveCrash": [],
     "gameLiveListen": [],
     "gameLiveNewPart": [],
@@ -387298,6 +392883,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLoadFailed": [],
     "gameLook2d": [],
     "gameLook3d": [],
+    "gameLookAgain": [],
+    "gameLookFailed": [],
     "gameLookRealistic": [],
     "gameLookTitle": [],
     "gameLookWhy": [],
@@ -387319,9 +392906,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNameDefault": [],
     "gameNameHint": [],
     "gameNameLabel": [],
+    "gameNameSave": [],
     "gameNewTitle": [],
     "gameNewWhy": [],
     "gameNextPart": [],
+    "gameNotFunAsk": [],
+    "gameNotFunHint": [],
+    "gameNotFunLabel": [],
+    "gameNotFunNothing": [],
     "gameNotKept": [],
     "gameNotSure": [],
     "gameNoteConsole": [],
@@ -387333,9 +392925,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteNoTarget": ["place"],
     "gameNoteUsed": [],
     "gameNoteWrapper": ["place"],
+    "gameOpenAgain": [],
+    "gameOpenNow": [],
     "gameOpenPath": [],
     "gameOpenPathWords": [],
+    "gameOwnDescribe": [],
+    "gameOwnHint": [],
+    "gameOwnLabel": [],
+    "gameOwnNew": [],
     "gameOwnPages": ["pages"],
+    "gameOwnSave": [],
     "gamePaletteCandy": [],
     "gamePaletteDusk": [],
     "gamePaletteForest": [],
@@ -387343,6 +392942,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePaletteTitle": [],
     "gamePaletteWhy": [],
     "gamePartEngine": [],
+    "gamePartKeep": [],
     "gamePartLook": [],
     "gamePartMood": [],
     "gamePartRough": [],
@@ -387381,6 +392981,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlainSafeWhy": [],
     "gamePlainUnchecked": [],
     "gamePlanDemo": [],
+    "gamePlanGo": [],
     "gamePlanTitle": [],
     "gamePlanWhole": [],
     "gamePlanWhy": [],
@@ -387389,10 +392990,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlatformWeb": [],
     "gamePlatformsTitle": [],
     "gamePlatformsWhy": [],
+    "gamePlay": [],
+    "gamePlayAgain": [],
+    "gamePlayFailed": [],
+    "gamePlayNamed": ["name"],
+    "gamePlayNothing": [],
+    "gamePlayOther": [],
+    "gamePlayRow": [],
+    "gamePlayShort": [],
     "gamePlayedChange": [],
+    "gamePlayedElsewhere": [],
+    "gamePlayedHere": [],
     "gamePlayedNot": [],
+    "gamePlayedSay": [],
     "gamePlayedYes": [],
     "gamePolishAsk": [],
+    "gamePolishGo": [],
     "gamePolishTitle": [],
     "gamePolishWhy": [],
     "gameProblemNewer": [],
@@ -387408,6 +393021,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReadyAgain": [],
     "gameReadyAsk": [],
     "gameReadyBrowser": [],
+    "gameReadyFirst": [],
     "gameReadyFound": [],
     "gameReadyGet": [],
     "gameReadyHave": [],
@@ -387426,6 +393040,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReasonSlow": [],
     "gameReasonTargets": ["places"],
     "gameReleasedAsk": [],
+    "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
     "gameRetryHint": [],
@@ -387435,13 +393050,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameRoughTitle": [],
     "gameRoughWhy": [],
     "gameRound": ["number"],
+    "gameRoundStart": ["number"],
+    "gameRounds": [],
     "gameSafeAsk": [],
     "gameSafeCrash": [],
     "gameSafeFeedback": [],
+    "gameSafeLeft": ["count"],
     "gameSafeTitle": [],
     "gameSafeVersion": [],
     "gameSafeWhy": [],
+    "gameSaidWhy": [],
     "gameSaveFailed": [],
+    "gameSend": [],
     "gameSizeLarge": [],
     "gameSizeMedium": [],
     "gameSizeSmall": [],
@@ -387453,6 +393073,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSkillDesign": [],
     "gameSkillRelease": [],
     "gameSkip": [],
+    "gameSkipStep": [],
     "gameSmallExample": [],
     "gameSmallHint": [],
     "gameSmallLabel": [],
@@ -387463,9 +393084,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSpeaksPick": [],
     "gameSpeaksTitle": [],
     "gameSpeaksWhy": [],
+    "gameStartEmpty": [],
     "gameStartFailed": [],
+    "gameStartHint": [],
+    "gameStartOne": [],
+    "gameStartWhy": [],
     "gameStateDone": [],
+    "gameStateHere": [],
+    "gameStateLater": [],
     "gameStateLook": [],
+    "gameStateOpen": [],
+    "gameStateSaid": [],
     "gameStateSkipped": [],
     "gameStepBuild": [],
     "gameStepDemo": [],
@@ -387491,17 +393120,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStyleTitle": [],
     "gameStyleToon": [],
     "gameStyleWhy": [],
+    "gameSureTalk": [],
+    "gameSureTitle": [],
+    "gameSureYes": [],
+    "gameTellIdea": [],
     "gameTitle": [],
     "gameTooLong": [],
     "gameWayExisting": [],
     "gameWayHelp": [],
     "gameWayIdea": [],
+    "gameWhereElsewhere": [],
+    "gameWherePick": [],
+    "gameWhereTitle": [],
+    "gameWhereWeb": [],
+    "gameWhereWhy": [],
     "gameWhole": ["step"],
     "gameWorkAgent": [],
+    "gameWorkAnswer": [],
     "gameWorkCode": [],
+    "gameWorkNow": [],
+    "gameWorkOpen": [],
+    "gameWorkOpenLabel": ["title"],
     "gameWorkTitle": [],
     "gameWorkVisual": [],
     "gameWorkWhy": [],
+    "gameWorkYou": [],
+    "gameYouPublish": [],
     "gitSetupAside": [],
     "gitSetupClose": [],
     "gitSetupFailed": [],
@@ -393254,6 +398898,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellFactProblem": ["count"],
     "shellFactWorking": ["count"],
     "shellFacts": [],
+    "shellFindDo": [],
+    "shellFindEverything": [],
+    "shellFindGame": [],
+    "shellFindWork": [],
     "shellFinishedClear": [],
     "shellFinishedEmpty": [],
     "shellFinishedTitle": [],
@@ -393440,28 +399088,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyAddFact": [],
     "storyAddPage": [],
     "storyAddScene": [],
+    "storyAddSceneLast": [],
     "storyAddVariable": [],
     "storyAliases": [],
     "storyAliasesHint": [],
+    "storyAllApproved": [],
     "storyApprove": [],
+    "storyApprovePage": [],
+    "storyApproveScene": [],
     "storyApproved": [],
     "storyAskPlaceholder": [],
+    "storyBack": [],
+    "storyBackWorld": [],
     "storyBeats": [],
     "storyBeatsHint": [],
     "storyBelieved": [],
+    "storyBoard": [],
     "storyBody": [],
     "storyCardAlso": ["names"],
     "storyCardConnected": [],
     "storyCardEmpty": [],
     "storyCardFirst": [],
     "storyCardFix": [],
-    "storyCardHere": [],
-    "storyCardHereHint": [],
     "storyCardLess": [],
     "storyCardMeant": ["name"],
     "storyCardMore": [],
     "storyCardNowhere": [],
     "storyChanged": [],
+    "storyChapterEmpty": [],
     "storyChapterTitle": [],
     "storyChapters": [],
     "storyChaptersHint": [],
@@ -393484,10 +399138,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyConnectHow": [],
     "storyConnections": [],
     "storyDraft": [],
+    "storyEarlier": [],
+    "storyEditChapters": [],
+    "storyEditDone": [],
+    "storyEditWords": [],
     "storyEffects": [],
     "storyEffectsHint": [],
     "storyEmptyBody": [],
     "storyEmptyTitle": [],
+    "storyEndsHere": [],
     "storyFactText": [],
     "storyFacts": [],
     "storyFactsHint": [],
@@ -393496,10 +399155,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyFailedProvider": [],
     "storyFailedTimeout": [],
     "storyFailedUnreadable": [],
-    "storyFind": [],
+    "storyFromChoice": ["choice"],
     "storyFromHelper": [],
     "storyFromWriter": ["model"],
     "storyHere": [],
+    "storyInNoScene": [],
     "storyKindCharacter": [],
     "storyKindGroup": [],
     "storyKindItem": [],
@@ -393510,8 +399170,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyKindScene": [],
     "storyKindSecret": [],
     "storyKindTerm": [],
-    "storyMissing": ["words"],
+    "storyLater": [],
+    "storyMadeWith": [],
+    "storyMore": [],
     "storyMoveDown": ["name"],
+    "storyMoveEarlier": ["name"],
+    "storyMoveLater": ["name"],
     "storyMoveUp": ["name"],
     "storyMoved": [],
     "storyMovedKeep": [],
@@ -393520,10 +399184,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyNewTitle": ["title"],
     "storyNo": [],
     "storyNoProject": [],
+    "storyNoScenes": [],
     "storyNote": [],
+    "storyOnlyApproved": [],
+    "storyOpenPage": [],
+    "storyOrder": [],
+    "storyOrderDone": [],
     "storyOutline": [],
     "storyPageTitle": [],
-    "storyPagesSection": [],
+    "storyPlayerChooses": [],
     "storyProblemChoiceOpen": ["choice"],
     "storyProblemLinkGone": [],
     "storyProblemMismatch": ["expression"],
@@ -393537,11 +399206,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyProblemUnreadable": ["expression"],
     "storyProblems": [],
     "storyProject": [],
+    "storyRemembersAfter": [],
     "storyRemove": [],
     "storyRemoveNamed": ["name"],
     "storyRemoved": ["name"],
     "storyRevealedIn": [],
     "storyRevealedNever": [],
+    "storyRowClose": [],
+    "storyRowOpen": [],
     "storySaveFailed": [],
     "storyScenesLoose": [],
     "storyScript": [],
@@ -393566,6 +399238,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storySuggestionUseHint": [],
     "storySuggestions": [],
     "storySynopsis": [],
+    "storyThen": [],
     "storyTitle": [],
     "storyTrue": [],
     "storyUndo": [],
@@ -393581,8 +399254,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyVariables": [],
     "storyVariablesHint": [],
     "storyWaiting": ["count"],
+    "storyWaitsForYou": [],
+    "storyWhatChange": [],
     "storyWhen": [],
     "storyWhenHint": [],
+    "storyWorld": [],
+    "storyWorldEmpty": [],
     "storyWrite": [],
     "storyWriteHelp": [],
     "storyWriterAuto": [],
@@ -404398,8 +410075,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     return KEYBOARD_COMMANDS[id2].scope === "window";
   }
   function isShellCommand(id2) {
-    const command = KEYBOARD_COMMANDS[id2];
-    return command.runs === "shell";
+    const command2 = KEYBOARD_COMMANDS[id2];
+    return command2.runs === "shell";
   }
   const COMMAND_IDS = Object.keys(KEYBOARD_COMMANDS);
   COMMAND_IDS.filter(isShellCommand);
@@ -404517,7 +410194,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     key: string().min(1).max(12).refine((key) => parseSuggestedKey(key) !== null, "a key as a Mac writes it, such as ⌘B").optional(),
     words: array(string().min(1).max(PANEL_COMMAND_WORD_MAX).regex(/^\S+$/, "one word")).max(PANEL_COMMAND_WORDS_MAX).optional()
   }).refine(
-    (command) => [command.emits, command.presses, command.asks].filter((name) => name !== void 0).length === 1,
+    (command2) => [command2.emits, command2.presses, command2.asks].filter((name) => name !== void 0).length === 1,
     "a command either emits a card, presses a header button or asks the panel"
   );
   strictObject({
@@ -408016,7 +413693,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     return { html: pieces2.join(""), scripts, webAssembly };
   }
   const map = /* @__PURE__ */ JSON.parse('{"style":".mz{border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);overflow:hidden;margin:var(--space-3) 0;position:relative;font-size:var(--text-sm);[hidden]{display:none!important}>svg{display:block;width:100%;height:440px;outline:none;touch-action:none;cursor:grab;font-family:var(--font-mono);user-select:none}>svg:focus-visible{box-shadow:var(--focus-ring-inset)}.n>rect{pointer-events:all}.n rect{fill:var(--bg-2);stroke:var(--line-2);stroke-width:1.2}.n .lbl{fill:var(--fg-1);font-size:12px}.sub,.flabel{fill:var(--fg-3);font-size:10.5px}.n.open rect{stroke:var(--fg-3)}.n.k-ext rect{fill:none;stroke-dasharray:4 3}.n.k-ext .lbl{fill:var(--fg-2)}.n.k-mach rect{stroke:var(--fg-2);stroke-dasharray:1 3;stroke-width:1.6;stroke-linecap:round}.n.first rect{stroke:var(--fg-1)}.n.end rect{fill:none}.n.end rect.in{fill:var(--bg-2)}.chev{fill:none;stroke:var(--fg-3);stroke-width:1.4}.frame{fill:none;stroke:var(--line-2);stroke-dasharray:6 4}.e{fill:none;stroke:var(--fg-3);stroke-opacity:.45}.e.back{stroke-dasharray:4 4}.e.thin{display:none}.e.thin.lit{display:inline}.n rect.stack{fill:var(--bg-1);stroke:var(--line-1)}.el rect{fill:var(--bg-1);stroke:var(--line-1)}.el text{fill:var(--fg-2);font-size:10px}.el{display:none}.el.show{display:inline}.dim{opacity:.22}.e.lit{stroke:var(--accent);stroke-opacity:1}.n.sel rect{stroke:var(--accent);stroke-width:2}.s0{color:var(--ok)}.s1{color:var(--danger)}.s2{color:var(--warn)}.n.s0>rect:not(.stack){stroke:var(--ok);fill:var(--ok-dim)}.n.s1>rect{stroke:var(--danger);stroke-dasharray:4 3;fill:none}.n.s1 .lbl{text-decoration:line-through}.n.s2>rect:not(.stack){stroke:var(--warn)}.same{opacity:.35}.e.add{stroke:var(--ok);stroke-opacity:1}.e.rem{stroke:var(--danger);stroke-opacity:1;stroke-dasharray:4 3}.e.chg{stroke:var(--warn);stroke-opacity:1}.el.s2 text{fill:var(--warn)}.el.s0 text{fill:var(--ok)}.el.s1 text{fill:var(--danger)}.mp.s0 rect{stroke:var(--ok)}.mp.s0 circle{fill:var(--ok)}.mp.s1 rect{stroke:var(--danger);stroke-dasharray:4 3}.mp.s1 circle{fill:var(--danger)}.mp.s1 text{text-decoration:line-through}.mp.s2 rect{stroke:var(--warn)}.mp.s2 circle{fill:var(--warn)}.tag rect{fill:var(--bg-1);stroke:currentColor}.tag text{fill:currentColor;font-size:10px}.mp rect{fill:var(--bg-1);stroke:var(--line-2)}.mp circle{fill:var(--fg-3)}.mp text{fill:var(--fg-2);font-size:10px}.mp.go{cursor:pointer}.mp.go:hover rect{stroke:var(--fg-2)}.bar,.st,.step{display:flex;align-items:center}.bar{gap:6px;padding:6px 10px 0;border-block-start:1px solid var(--line-1)}button{font:inherit;line-height:1.5;color:var(--fg-2);background:none;border:1px solid var(--line-2);border-radius:var(--radius-s);padding:1px 8px;cursor:pointer;min-height:0}button:hover{background:var(--bg-3)}button:focus-visible{box-shadow:var(--focus-ring);outline:none}[aria-pressed=true],[aria-expanded=true]{color:var(--fg-1);background:var(--accent-dim);border-color:var(--accent)}button[aria-label]{inline-size:26px;padding:0;flex:none;font-size:15px;line-height:1.3}.crumbs{flex:1;min-width:0;direction:rtl;text-align:end;font:11px var(--font-mono);color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumbs>span{direction:ltr;unicode-bidi:isolate}.crumbs button{border:0;padding:0 2px}.crumbs [aria-current]{color:var(--fg-1)}.cmp{display:flex;gap:4px;min-width:0}.cmp button,.chg button,.live{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmp button{max-width:16em}.zoom{display:flex;gap:2px;flex:none}.st{gap:8px;padding:4px 10px 6px;min-height:30px}.live{flex:1}.step{gap:4px;flex:none}[data-pos]{font:11px var(--font-mono);b{font-weight:500}}.more,.bad{padding:0 10px 8px}.mcmp,.chg p,.chg>div{margin:0 0 6px}.chg p{color:var(--fg-1)}.chg>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.chg h4{margin:0 0 4px;font-size:1em;font-weight:500}.chg button{display:block;margin:0 0 3px;font:11px var(--font-mono);border-color:currentColor;max-width:100%}.keys{color:var(--fg-3);margin:0}.bad{color:var(--warn)}.bad ul{margin:2px 0 0;padding-inline-start:18px}&.touch:after{content:\\"Tap to open\\";position:absolute;inset-inline-end:8px;inset-block-start:8px;padding:2px 7px;border-radius:var(--radius-s);background:var(--bg-3);color:var(--fg-2);font:var(--text-xs) / 1.4 var(--font-mono);pointer-events:none}}.mz.narrow{.live{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.chg>div{grid-template-columns:1fr}}.mz.touch{>svg{touch-action:auto;cursor:zoom-in}.zoom{display:none}}.mz.full{display:flex;flex-direction:column;>svg{flex:1;min-height:0;height:auto}[data-fs]{display:none}.more{max-height:40vh;overflow:auto}}.mz.full.touch{.zoom{display:flex}&:after{content:none}}","script":"(async()=>{const K=document.getElementById(\\"map\\"),j=t=>K.querySelector(t),O=j(\\"svg\\");O.tabIndex=0;const Gt=j(\\"[data-live]\\"),Jt=j(\\"[data-crumbs]\\"),gt=j(\\"[data-chg]\\"),Bt=j(\\"[data-bad]\\"),It=j(\\"[data-morebox]\\"),xe=j(\\"[data-more]\\"),ve=j(\\"[data-step]\\"),at=j(\\"[data-pos]\\"),Me=j(\\"[data-open]\\"),Oe=j(\\"[data-fs]\\"),tt=matchMedia(\\"(hover: none) and (pointer: coarse)\\").matches;K.classList.toggle(\\"touch\\",tt);const Tt=window.inf?.expanded?.(K)||null,z=!!Tt&&typeof Tt==\\"object\\";K.classList.toggle(\\"full\\",z);const Ee=matchMedia(\\"(prefers-reduced-motion: reduce)\\").matches,Ce=\\"http://www.w3.org/2000/svg\\",C=t=>t.toLocaleString(\\"en-US\\"),lt=[\\"added\\",\\"removed\\",\\"changed\\"],Zt=[],W=t=>Zt.push(t);let it={};try{const t=j(\\"script[data-map]\\"),n=t.getAttribute(\\"src\\");let o=t.textContent;if(n){if(!window.inf?.data)throw new Error(\\"only a card can read its data file\\");o=await window.inf.data(n)}else if(t.hasAttribute(\\"data-packed\\")){const l=Uint8Array.from(atob(o.trim()),i=>i.charCodeAt(0));o=await new Response(new Blob([l]).stream().pipeThrough(new DecompressionStream(\\"deflate-raw\\"))).text()}it=JSON.parse(o)}catch(t){W(`The map data could not be read: ${t.message}`)}const et=it.maps||{},Ae=it.counts||{},X=it.compare||[],ct=[],rt=[],J={},ft={},Se=(t,n)=>!n||t===n||t.startsWith(`${n}/`);function Nt(t,n,o){const l={},i={};for(const r of t.groups)i[r.name]=r;const u=(r,a)=>!r||typeof r.name!=\\"string\\"||!r.name?W(`A ${a} in ${t.where} has no name.`):(l[r.name]&&!o&&W(`${t.where} names ${r.name} twice.`),r.name),e=[];for(const r of n.parts||[]){if(!u(r,\\"part\\"))continue;(typeof r.path!=\\"string\\"||!Se(r.path,t.folder)||r.path===t.folder)&&W(`${r.name} in ${t.where} needs a folder inside ${t.folder||\\"the project\\"}.`);const a={kind:\\"part\\",name:r.name,about:r.about||\\"\\",path:r.path||\\"\\",lvl:t,g:null,sub:null,mach:[],gone:o};r.group&&(a.g=i[r.group]||null,!a.g&&!o&&W(`${r.name} in ${t.where} names a group, ${r.group}, the file does not list.`)),l[a.name]=a,e.push(a)}const m=[];for(const r of n.outside||[]){if(!u(r,\\"outside box\\"))continue;const a={kind:\\"out\\",name:r.name,about:r.about||\\"\\",path:r.path||\\"\\",lvl:t};l[a.name]=a,m.push(a)}const s=[];for(const r of n.links||[]){const a=l[r.from],c=l[r.to];if(!a||!c){o||W(`A link in ${t.where} names ${a?r.to:r.from}, which is not a part or outside box there.`);continue}s.push({a,b:c,why:r.why||\\"\\"})}return{names:l,ps:e,os:m,ls:s}}function zt(t,n,o,l){const i=Array.isArray(t.states)?t.states:[],u={kind:\\"mach\\",name:t.name,about:t.about||\\"\\",states:i,opens:t.opens||{},lvl:n,holder:o[t.in],tr:[]};!l&&(!u.holder||u.holder.kind!==\\"part\\")&&W(`The machine ${t.name} in ${n.where} needs \\"in\\" to name one of its parts.`);for(const e of t.moves||[]){if(!i.includes(e.from)||!i.includes(e.to)){l||W(`A move of ${t.name} goes from ${e.from} to ${e.to}, and both must be its states.`);continue}e.by&&!o[e.by]&&!l&&W(`A move of ${t.name} names ${e.by} as its maker, which is not a part or outside box in ${n.where}.`),u.tr.push([e.from,e.to,e.why||\\"\\",e.by||\\"\\"])}return u}function Pt(t,n,o,l){const i={kind:\\"lvl\\",folder:t,file:n,part:o,name:o?o.name:n.name||\\"Map\\",about:n.about||o?.about||\\"\\",place:n.place||null,where:t?`${t}/.architecture.json`:\\".architecture.json\\"};i.groups=(n.groups||[]).filter(a=>a&&a.name).map(a=>({kind:\\"grp\\",name:a.name,why:a.why||\\"\\",lvl:i}));const{names:u,ps:e,os:m,ls:s}=Nt(i,n,!1),r={};for(const[a,c]of Object.entries(i.place||{}))r[c]&&W(`${i.where} places ${a} and ${r[c]} in one spot.`),r[c]=a;Object.assign(i,{names:u,parts:e,outs:m,links:s,machs:[]});for(const a of n.machines||[]){if(!a||!a.name)continue;const c=zt(a,i,u,!1);ft[c.name]&&W(`Two machines are named ${c.name}.`),ft[c.name]=c,i.machs.push(c),rt.push(c),c.holder&&c.holder.kind===\\"part\\"&&c.holder.mach.push(c)}for(const a of e)ct.push(a),J[a.path]=a,et[a.path]&&!l.has(a.path)&&(a.sub=Pt(a.path,et[a.path],a,new Set([...l,a.path])));return i}const ht=\\"\\"in et?\\"\\":Object.keys(et).sort((t,n)=>t.length-n.length)[0];ht===void 0&&W(\\"No map files were given.\\");const Q=Pt(ht||\\"\\",et[ht]||{name:\\"Map\\",parts:[]},null,new Set([ht]));for(const t of Object.keys(et))t!==ht&&!J[t]&&W(`The map file in ${t} is not a part\'s folder on the map above it.`);for(const t of rt)for(const n of Object.values(t.opens))ft[n]||W(`${t.name} opens ${n}, which is not a machine on the map.`);const Vt=t=>t.sub?t.sub.parts:[];function te(t){const n=Ae[t.path],o=Vt(t).map(te).filter(Boolean);return t.files=n?n.files:o.length?o.reduce((l,i)=>l+i.files,0):void 0,t.lines=n?n.lines:o.length?o.reduce((l,i)=>l+i.lines,0):void 0,t.files===void 0?null:t}for(const t of Q.parts)te(t);const ee=t=>{const n=t.filter(o=>o.files!==void 0);return n.length?{files:n.reduce((o,l)=>o+l.files,0),lines:n.reduce((o,l)=>o+(l.lines||0),0)}:null},bt=t=>y<0||!t.gm?t.mach:[...t.mach,...t.gm],Wt=t=>[...bt(t),...Vt(t).flatMap(Wt)],nt=t=>yt(t.lvl).filter(n=>n.g===t);let y=-1;const je=t=>{let n=null;for(const o of ct)t.startsWith(`${o.path}/`)&&(!n||o.path.length>n.path.length)&&(n=o);return n},Kt=t=>t.lvl.part?[t,...Kt(t.lvl.part)]:[t],ne=(t,n)=>t.names[n]||(t.gp||[]).find(o=>o.name===n)||(t.go||[]).find(o=>o.name===n);function $t(t){y=t;const n=X[t]||{},o=[],l=e=>{o.push(e);for(const m of e.parts)m.sub&&l(m.sub)};l(Q);for(const e of ct)Object.assign(e,{st:\\"\\",ch:[0,0,0],fl:[],gm:[]});for(const e of o){Object.assign(e,{gp:[],go:[],gl:[],gm:[],wk:void 0});for(const m of e.outs)m.st=\\"\\";for(const m of e.links)delete m.st,delete m.old}if(t<0){for(const e of rt)Object.assign(e,{st:\\"\\",known:!1,sst:{},tst:[],goneSt:[],goneTr:[],o:m=>m});return}const i=n.was||{},u=new Set(n.untraced||[]);for(const e of o){const m=e.folder in i?i[e.folder]:e.file;if(e.wk=m,!m)continue;const s=Nt(e,m,!0);for(const a of s.ps)(!e.names[a.name]||e.names[a.name].kind!==\\"part\\")&&(Object.assign(a,{st:\\"-\\",ch:[0,0,0],fl:[],gm:[]}),a.g&&(a.g=e.groups.find(c=>c.name===a.g.name)||null),e.gp.push(a));for(const a of e.parts)s.names[a.name]||(a.st=\\"+\\");for(const a of s.os)(!e.names[a.name]||e.names[a.name].kind!==\\"out\\")&&e.go.push(Object.assign(a,{st:\\"-\\",gone:!0}));for(const a of e.outs)s.names[a.name]||(a.st=\\"+\\");const r=a=>ne(e,a.name);for(const a of e.links){const c=s.ls.find(d=>d.a.name===a.a.name&&d.b.name===a.b.name);a.st=c?c.why!==a.why?\\"~\\":\\"=\\":\\"+\\",a.old=c&&c.why}for(const a of s.ls){if(e.links.some(p=>p.a.name===a.a.name&&p.b.name===a.b.name))continue;const c=r(a.a),d=r(a.b);c&&d&&e.gl.push({a:c,b:d,why:a.why,st:\\"-\\"})}for(const a of m.machines||[]){if(!a||!a.name||u.has(a.name)||e.machs.some(p=>p.name===a.name))continue;const c=zt(a,e,s.names,!0),d=c.holder&&r(c.holder);!d||d.kind!==\\"part\\"||(Object.assign(c,{holder:d,gone:!0,st:\\"-\\",known:!0,opens:{},sst:Object.fromEntries(c.states.map(p=>[p,\\"-\\"])),tst:c.tr.map(()=>[\\"-\\"]),goneSt:[],goneTr:[],o:p=>p,cs:[[0,c.states.length,0],[0,c.tr.length,0]]}),c.ch=[0,c.states.length+c.tr.length,0],d.gm.push(c),e.gm.push(c))}}for(const[e,m,s,r]of n.files||[]){let a=je(e);for(const c of o.flatMap(d=>d.gp))e.startsWith(`${c.path}/`)&&(!a||c.path.length>a.path.length)&&(a=c);if(!(!a||!\\"+-~\\".includes(m))){a.fl.push({kind:\\"file\\",name:e.slice(a.path.length+1),st:m,add:s||0,del:r||0});for(const c of a.gone?[a,...a.lvl.part?Kt(a.lvl.part):[]]:Kt(a))c.ch[\\"+-~\\".indexOf(m)]++}}for(const e of ct)!e.st&&e.ch.some(Boolean)&&(e.st=e.files&&e.ch[0]===e.files?\\"+\\":\\"~\\");for(const e of rt){const m=e.lvl.wk,s=!!m&&!u.has(e.name);if(Object.assign(e,{st:\\"\\",known:s,sst:{},tst:e.tr.map(()=>[\\"\\"]),goneSt:[],goneTr:[],o:f=>f}),!s)continue;const r=(m.machines||[]).find(f=>f&&f.name===e.name),a=r?zt(r,e.lvl,Nt(e.lvl,m,!0).names,!0):{states:[],tr:[]},c=(n.names||{})[e.name]||{};e.o=f=>c[f]||f;const d=e.o;for(const f of e.states)e.sst[f]=a.states.includes(d(f))?d(f)!==f?\\"~\\":\\"\\":\\"+\\";e.goneSt=a.states.filter(f=>!e.states.some(k=>d(k)===f)),e.tst=e.tr.map(([f,k,M])=>{const h=a.tr.find(g=>g[0]===d(f)&&g[1]===d(k));return h?h[2]!==M?[\\"~\\",h[2]]:[\\"\\"]:[\\"+\\"]}),e.goneTr=a.tr.filter(f=>!e.tr.some(([k,M])=>d(k)===f[0]&&d(M)===f[1]));const p=(f,k)=>[0,k,0].map((M,h)=>M+f.filter(g=>g===\\"+-~\\"[h]).length);e.cs=[p(Object.values(e.sst),e.goneSt.length),p(e.tst.map(f=>f[0]),e.goneTr.length)],e.ch=[0,1,2].map(f=>e.cs[0][f]+e.cs[1][f]),r?e.ch.some(Boolean)&&(e.st=\\"~\\"):e.st=\\"+\\"}}$t(-1);const yt=t=>[...t.parts,...y<0?[]:t.gp],se=t=>[...t.links,...y<0?[]:t.gl],oe=t=>{const n=nt(t);return y<0||!n.length?\\"\\":n.every(o=>o.st===\\"+\\")?\\"+\\":n.every(o=>o.st===\\"-\\")?\\"-\\":n.some(o=>o.st)?\\"~\\":\\"\\"},ae=t=>nt(t).reduce((n,o)=>n.map((l,i)=>l+o.ch[i]),[0,0,0]),dt=(t,n)=>y<0||!t.st?n:t.kind===\\"file\\"?t.st===\\"~\\"?`+${C(t.add)} −${C(t.del)} lines`:`${C(t.st===\\"+\\"?t.add:t.del)} lines`:t.kind===\\"mach\\"?t.st===\\"~\\"?le(t.ch):n:le(t.ch)||n,le=t=>(t||[]).map((n,o)=>n&&`${C(n)} ${lt[o]}`).filter(Boolean).join(\\" · \\"),_=(t,n,o,l,i,u)=>Object.assign({ref:t,key:n,label:o,sub:l,kind:i,pull:0},u),Be=t=>t&&t.files!==void 0?`${C(t.files)} files`:\\"\\",ie=(t,n,o,l,i,u)=>{wt(t,n,o,0,u?`moves ${l.name}`:null);const e=t.get(`${n.key}>${o.key}`);u&&(e.label=`moves ${l.name}`),e.mv=e.mv||[],e.mv.push([l,i])},wt=(t,n,o,l,i,u,e)=>{const m=`${n.key}>${o.key}`;let s=t.get(m);s||(s={a:n,b:o,n:0,w:0,why:i,old:e,c:[0,0,0,0],unk:!1},t.set(m,s)),s.n+=l,s.w+=u===\\"-\\"?0:l,u?s.c[\\"+-~=\\".indexOf(u)]++:l&&y>=0&&(s.unk=!0)},Ie=t=>{if(y<0||t.unk||!t.n)return\\"\\";const[n,o,l]=t.c;return n&&!o&&!l&&!t.c[3]?\\"+\\":o&&!n&&!l&&!t.c[3]?\\"-\\":n||o||l?\\"~\\":\\"=\\"},ce=t=>_(t,t.name,t.name,dt(t,Be(t)),\\"part\\",{mach:Wt(t)}),Te=t=>{const n=nt(t);return _(t,`g:${t.name}`,t.name,dt({st:oe(t),ch:ae(t)},n.length===1?\\"1 part\\":`${n.length} parts`),\\"grp\\",{mach:n.flatMap(Wt)})};function Ne(t){const n=new Map,o=new Map,l=e=>n.has(e.key)?n.get(e.key):(n.set(e.key,e),e);let i=null;if(t.kind===\\"lvl\\"||t.kind===\\"grp\\"){const e=t.kind===\\"lvl\\"?t:t.lvl,m=t.kind===\\"lvl\\"&&e.groups.length>0,s=a=>a.kind===\\"part\\"&&(t.kind===\\"lvl\\"||a.g===t);if(t.kind===\\"lvl\\"&&e.part)for(const a of bt(e.part))l(_(a,`#${a.name}`,a.name,dt(a,`${a.states.length} states`),\\"mach\\"));if(m){for(const a of e.groups)nt(a).length&&l(Te(a));for(const a of yt(e))a.g||l(ce(a))}else for(const a of yt(e))s(a)&&l(ce(a));const r=a=>a.kind===\\"out\\"?l(_(a,`o:${a.name}`,a.name,a.about||\\"outside\\",\\"ext\\")):s(a)?n.get(m&&a.g?`g:${a.g.name}`:a.name):a.g?l(_(a.g,`@g:${a.g.name}`,a.g.name,\\"another group\\",\\"ext\\")):l(_(a,`@${a.name}`,a.name,\\"outside this group\\",\\"ext\\"));for(const a of se(e)){if(!s(a.a)&&!s(a.b))continue;const c=r(a.a),d=r(a.b);c&&d&&c!==d&&wt(o,c,d,1,a.why,a.st,a.old)}for(const a of e.machs){if(!a.holder||!s(a.holder))continue;const c={};for(const[d,p]of a.tr.entries())p[3]&&(c[p[3]]=c[p[3]]||[],c[p[3]].push(d));for(const[d,p]of Object.entries(c)){const f=e.names[d];if(!f)continue;const k=r(f),M=r(a.holder);k&&M&&k!==M&&ie(o,k,M,a,p,!0)}}}else if(t.kind===\\"part\\"){i={label:t.path};for(const s of bt(t))l(_(s,`#${s.name}`,s.name,dt(s,`${s.states.length} states`),\\"mach\\"));if(y>=0){const s={\\"+\\":0,\\"~\\":1,\\"-\\":2};for(const a of[...t.fl].sort((c,d)=>s[c.st]-s[d.st]||d.add+d.del-c.add-c.del))l(_(a,`f:${a.name}`,a.name,dt(a,\\"\\"),\\"file\\",{inFrame:!0}));const r=t.files===void 0?0:t.files-t.fl.filter(a=>a.st!==\\"-\\").length;r>0&&l(_(null,\\"=\\",r===1?\\"1 unchanged file\\":`${C(r)} unchanged files`,\\"\\",\\"file\\",{inFrame:!0,same:!0}))}const e=new Map,m=new Map;for(const s of se(t.lvl)){const r=y<0||s.st===void 0||s.st===\\"=\\"?\\"\\":s.st,a=(c,d,p)=>p.has(c.name)||p.set(c.name,[l(_(c,`${d}${c.name}`,c.name,d===\\"<\\"?\\"uses this part\\":\\"used by this part\\",\\"ext\\",{side:d})),r,y>=0&&s.st===\\"=\\"]);s.b===t&&s.a!==t&&a(s.a,\\"<\\",e),s.a===t&&s.b!==t&&a(s.b,\\">\\",m)}Object.assign(i,{ins:[...e.values()],outs:[...m.values()],more:[0,0]})}else if(t.kind===\\"mach\\"){const e=new Set(t.states.filter(r=>!t.tr.some(a=>a[0]===r)));t.states.forEach((r,a)=>{const c=ft[t.opens[r]],d=t.sst[r];l(_(c||null,r,r,d===\\"~\\"?`was ${t.o(r)}`:c?`opens ${c.name}`:a===0?\\"first state\\":e.has(r)?\\"final state\\":\\"\\",\\"state\\",{first:a===0,end:e.has(r),openable:!!c,st:d}))});for(const r of t.goneSt)l(_(null,`-${r}`,r,\\"\\",\\"state\\",{st:\\"-\\"}));t.tr.forEach(([r,a,c],d)=>{const[p,f]=t.tst[d]||[];n.has(r)&&n.has(a)&&wt(o,n.get(r),n.get(a),0,p===\\"~\\"?`${c} · was ${f}`:c,y<0||!t.known?null:p||\\"=\\")});const m=r=>n.get(t.states.find(a=>t.o(a)===r))||n.get(`-${r}`);for(const[r,a,c]of t.goneTr)m(r)&&m(a)&&wt(o,m(r),m(a),0,c,\\"-\\");const s={};for(const[r,a]of t.tr.entries())a[3]&&(s[a[3]]=s[a[3]]||[],s[a[3]].push(r));for(const[r,a]of Object.entries(s)){const c=ne(t.lvl,r);if(!c)continue;const d=l(_(c,`@by:${r}`,r,\\"makes moves\\",\\"ext\\"));for(const p of a)ie(o,d,n.get(t.tr[p][1]),t,[p])}}const u=[...o.values()];for(const e of u)e.st=t.kind===\\"mach\\"?y<0||!t.known||e.mv?\\"\\":e.c[1]?\\"-\\":e.c[0]?\\"+\\":e.c[2]?\\"~\\":\\"\\":e.mv?\\"\\":Ie(e),e.st===\\"=\\"&&(e.st=\\"\\"),e.same=y>=0&&!e.st&&!e.unk&&!e.mv&&(t.kind!==\\"mach\\"||t.known),e.label||(e.label=e.n>1?e.st===\\"~\\"?`${e.c[0]?`+${C(e.c[0])} `:\\"\\"}${e.c[1]?`−${C(e.c[1])} `:\\"\\"}${e.c[2]?`~${C(e.c[2])} `:\\"\\"}links`:`${C(e.n)} links`:e.st===\\"~\\"&&e.old!==void 0&&e.old!==e.why?`${e.why} · was ${e.old}`:e.why||\\"\\");for(const e of u)e.a!==e.b&&(e.b.pull+=e.w||1);return{ref:t,nodes:[...n.values()],edges:u,frame:i}}const ze=7.2,re=t=>t.length*6.2+26;function We(t){const n=Math.max(1,...t.nodes.map(o=>o.pull));for(const o of t.nodes){const l=Math.sqrt(o.pull/n),i=Math.max(o.label.length*1.08,(o.sub||\\"\\").length*.86),u=o.mach||[],e=y<0?0:u.filter(s=>s.st).length;o.mp=u.length>3?[`${u.length} state machines${e?`, ${e} changed`:\\"\\"}`]:u.map(s=>s.name),o.mc=o.mp.length===u.length?u.map(s=>y>=0&&s.st||\\"\\"):[e>0?\\"~\\":\\"\\"],o.mm=o.mp.length===u.length?u:null;const m=Math.max(0,...o.mp.map(re));o.w=Math.round(Math.max(84+56*l,i*ze+26,m+16)),o.hb=Math.round(40+16*l+(o.sub?8:0)),o.h=o.hb+(o.mp.length?o.mp.length*19+4:0)}}function Ke(t,n,o=0){const l=new Map(t.map((h,g)=>[h,g])),i=t.map(()=>[]),u=t.map(()=>[]);for(const h of n)h.a!==h.b&&(i[l.get(h.a)].push(h),u[l.get(h.b)].push(h));const e=new Set(t.keys()),m=[],s=[];t.forEach((h,g)=>{h.first&&(m.push(g),e.delete(g))});const r=(h,g)=>g[h].reduce((x,w)=>x+(e.has(l.get(g===i?w.b:w.a))?1+Math.log1p(w.w):0),0);for(;e.size;){let h=!0;for(;h;){h=!1;for(const w of[...e])r(w,i)?r(w,u)||(m.push(w),e.delete(w),h=!0):(s.unshift(w),e.delete(w),h=!0)}if(!e.size)break;let g=-1,x=-1/0;for(const w of e){const E=r(w,i)-r(w,u)-t[w].pull*1e-6;E>x&&(x=E,g=w)}m.push(g),e.delete(g)}const a=new Map([...m,...s].map((h,g)=>[h,g])),c=t.map(()=>0);for(const h of[...m,...s])for(const g of i[h]){const x=l.get(g.b);g.back=a.get(x)<a.get(h),g.back||(c[x]=Math.max(c[x],c[h]+1))}for(let h=0;h<t.length;h++){const g=i[h].filter(x=>!x.back).map(x=>c[l.get(x.b)]-1);g.length&&!u[h].some(x=>!x.back)&&(c[h]=Math.min(...g))}const d=Math.max(2,Math.min(6,Math.round(Math.sqrt(t.length*1.6)))-o);Math.max(...c)+1>d&&t.map((g,x)=>x).sort((g,x)=>c[g]-c[x]||a.get(g)-a.get(x)).forEach((g,x)=>{c[g]=Math.floor(x*d/t.length)});const p=[];for(const[h,g]of t.entries())p[c[h]]=p[c[h]]||[],p[c[h]].push(g);const f=[];for(const h of p.filter(Boolean))if(h.length>9){const g=Math.ceil(h.length/2);f.push(h.slice(0,g),h.slice(g))}else f.push(h);f.forEach((h,g)=>{for(const x of h)x.c=g});const k=h=>n.filter(g=>(g.a===h||g.b===h)&&g.a!==g.b).map(g=>g.a===h?g.b:g.a);for(let h=0;h<8;h++)for(const g of h%2?[...f].reverse():f){for(const w of g){const E=k(w).filter(T=>T.c!==w.c&&T.y!==void 0);w.bary=E.length?E.reduce((T,R)=>T+R.y,0)/E.length:w.y??0}g.sort((w,E)=>w.bary-E.bary||E.pull-w.pull);let x=0;for(const w of g)w.y=x+w.h/2,x+=w.h+22;for(const w of g)w.y-=x/2}let M=0;f.forEach((h,g)=>{const x=Math.max(...h.map(E=>E.w));for(const E of h)E.x=M+x/2;const w=n.filter(E=>!E.back&&E.a.c===g&&E.b.c===g+1&&E.label).map(E=>E.label.length*6+10);M+=x+Math.max(64,36+Math.max(0,...w))})}function _e(t){const n=t.nodes.filter(h=>h.kind!==\\"ext\\"),o=t.nodes.filter(h=>h.kind===\\"ext\\"),l=new Set(n),i=t.ref,u=i===Q||i.kind===\\"mach\\"?0:new Set(o.map(h=>t.edges.some(g=>g.a===h)?\\"L\\":\\"R\\")).size,e=i.kind===\\"lvl\\"&&i.place;e?Fe(n,t.edges,e):Ke(n,t.edges.filter(h=>l.has(h.a)&&l.has(h.b)),u);let m=1/0,s=1/0,r=-1/0,a=-1/0;for(const h of n)m=Math.min(m,h.x-h.w/2),s=Math.min(s,h.y-h.h/2),r=Math.max(r,h.x+h.w/2),a=Math.max(a,h.y+h.h/2);n.length||([m,s,r,a]=[0,0,160,40]);const c=i.kind===\\"grp\\"?`${Et(i.lvl)} › ${i.name}`:i.kind===\\"mach\\"?`${i.holder?i.holder.path:\\"\\"} › ${i.name}`:Et(i);t.frame={label:c,x:m-22,y:s-44,w:r-m+44,h:a-s+66,ins:[],outs:[],more:[0,0]};const d=t.frame,p=[],f=[];for(const h of o){let g=0,x=0,w=0,E=0;for(const T of t.edges)T.a===h&&l.has(T.b)&&(g+=T.w||1,w+=T.b.y,E++),T.b===h&&l.has(T.a)&&(x+=T.w||1,w+=T.a.y,E++);h.bary=E?w/E:0,(g>=x?p:f).push(h)}const k=(h,g,x)=>{h.sort((R,jt)=>R.bary-jt.bary||jt.pull-R.pull);const w=y<0?16:24,E=h.reduce((R,jt)=>R+jt.h+w,-w);let T=d.y+d.h/2-E/2;for(const R of h)R.x=x?g+R.w/2:g-R.w/2,R.y=T+R.h/2,T+=R.h+w},M=h=>Math.max(48,...t.edges.filter(g=>g.label&&h.includes(g.a)!==h.includes(g.b)&&!(l.has(g.a)&&l.has(g.b))).map(g=>g.label.length*6-8));k(p,d.x-M(p),!1),k(f,d.x+d.w+M(f),!0);for(const h of t.edges)(!l.has(h.a)||!l.has(h.b))&&(h.back=h.a.x>h.b.x)}function Fe(t,n,o){const l=[],i=[];let u=0;const e=f=>Array.isArray(f)&&Number.isInteger(f[0])&&Number.isInteger(f[1])&&f[0]>=0&&f[1]>=0,m=Math.max(0,...Object.values(o).filter(e).map(f=>f[1]+1)),s=new Set;for(const f of t){const k=o[f.label],M=e(k)&&!s.has(`${k}`),[h,g]=M?k:[0,m+u++];s.add(`${[h,g]}`),f.c=h,f.r=g,l[h]=Math.max(l[h]||0,f.w),i[g]=Math.max(i[g]||0,f.h)}const r=[],a=[];let c=0;for(let f=0;f<l.length;f++){r[f]=c+(l[f]||0)/2;const k=n.filter(M=>M.label&&M.a.c===f&&M.b.c===f+1&&M.a.r===M.b.r).map(M=>M.label.length*6+10);c+=(l[f]||0)+Math.max(64,36+Math.max(0,...k))}let d=0;for(let f=0;f<i.length;f++)a[f]=d+(i[f]||0)/2,d+=(i[f]||0)+(i[f]?44:0);for(const f of t)f.x=r[f.c],f.y=a[f.r];const p=new Set(t);for(const f of n){if(!p.has(f.a)||!p.has(f.b))continue;f.back=!1;const k=f.a.c===f.b.c&&t.some(M=>M.c===f.a.c&&(M.r-f.a.r)*(M.r-f.b.r)<0);f.down=!k&&f.a.r!==f.b.r&&(f.a.c===f.b.c||f.b.x<f.a.x)}}function De(t){const n=t.nodes.filter(c=>c.inFrame||c.kind===\\"mach\\"),o=Math.max(120,...n.map(c=>c.w))+14,l=Math.max(40,...n.map(c=>c.h))+20,i=2*(Math.max(0,...[...t.frame.ins,...t.frame.outs].map(([c])=>c.w))+56);let u=1,e=0;for(let c=1;c<=Math.max(1,n.length);c++){const d=Math.min(U()/(c*o+32+i),Z()/(Math.ceil(n.length/c)*l+70));d>e&&(e=d,u=c)}let m=0;for(let c=0;c*u<n.length;c++){const d=n.slice(c*u,c*u+u),p=Math.max(...d.map(f=>f.h));d.forEach((f,k)=>{f.x=k*o+o/2,f.y=m+p/2}),m+=p+20}const s=t.frame;Object.assign(s,{x:-16,y:-44,w:Math.max(1,Math.min(n.length,u))*o+32,h:Math.max(m,40)+46});const r=y<0?10:24,a=(c,d)=>{let p=s.y+s.h/2-c.reduce((f,[k])=>f+k.h+r,-r)/2;for(const[f]of c)f.x=d,f.y=p+f.h/2,p+=f.h+r};a(s.ins,s.x-56-Math.max(0,...s.ins.map(([c])=>c.w/2))),a(s.outs,s.x+s.w+56+Math.max(0,...s.outs.map(([c])=>c.w/2)))}const A=(t,n,o)=>{const l=document.createElementNS(Ce,t);for(const i in n)l.setAttribute(i,n[i]);return o&&o.appendChild(l),l},L=A(\\"g\\",{class:\\"scene\\"},O);let b=null,F=[],$=null;const v={x:0,y:0,k:1},U=()=>O.clientWidth||700,Z=()=>O.clientHeight||440,ut=()=>O.setAttribute(\\"viewBox\\",`${v.x} ${v.y} ${U()/v.k} ${Z()/v.k}`),_t=t=>t.kind===\\"state\\"?t.st:t.ref&&t.ref.kind===\\"grp\\"?oe(t.ref):t.ref&&t.ref.st,He=t=>t.kind===\\"mach\\"?t.ref.known:b.ref.kind===\\"mach\\"?b.ref.known:!(t.ref&&t.ref.kind===\\"out\\"&&!t.ref.lvl.wk),kt=t=>{if(y<0||!He(t))return\\"\\";const n=_t(t);return n?` s${\\"+-~\\".indexOf(n)}`:\\" same\\"},xt=t=>t.kind===\\"part\\"?t.sub||t:t.kind===\\"out\\"?J[t.path]&&xt(J[t.path]):t,Ft=t=>!t.gone&&(t.sub||bt(t).length||y>=0&&t.fl.length);function st(t){if(t.kind===\\"state\\")return!!t.openable;if(t.kind===\\"file\\"||!t.ref)return!1;if(t.kind===\\"grp\\"||t.kind===\\"mach\\")return!0;const n=t.ref;return n.kind===\\"grp\\"?!0:n.kind===\\"out\\"?!!(J[n.path]&&Ft(J[n.path])):n.kind===\\"part\\"&&!!Ft(n)}const mt=t=>Math.abs(t.a.x-t.b.x)<1,vt=(t,n)=>b.nodes.some(o=>o!==t&&Math.abs(o.x-t.x)<(o.w+t.w)/2&&(o.y-t.y)*n>0),Mt=t=>{const{a:n,b:o}=t,l=26+Math.abs(n.x-o.x)/12;return t.up?Math.min(n.y-n.h/2,o.y-o.h/2)-l:Math.max(n.y+n.h/2,o.y+o.h/2)+l};function Re(t){const n=t.a,o=t.b;if(t.down){const e=o.y>n.y?1:-1,m=n.y+e*n.h/2,s=o.y-e*o.h/2;return`M${n.x} ${m}C${n.x} ${(m+s)/2} ${o.x} ${(m+s)/2} ${o.x} ${s}`}if(mt(t)){const e=Math.max(n.x+n.w/2,o.x+o.w/2);return`M${n.x+n.w/2} ${n.y}C${e+46} ${n.y} ${e+46} ${o.y} ${o.x+o.w/2} ${o.y}`}if(t.back){const e=t.up?-1:1,m=Mt(t);return`M${n.x} ${n.y+e*n.h/2}C${n.x} ${m} ${o.x} ${m} ${o.x} ${o.y+e*o.h/2}`}const l=n.x+n.w/2,i=o.x-o.w/2;if(t.lane!==void 0){const e=Math.min(40,(i-l)/4);return`M${l} ${n.y}C${l+e} ${n.y} ${l+e} ${t.lane} ${l+2*e} ${t.lane}L${i-2*e} ${t.lane}C${i-e} ${t.lane} ${i-e} ${o.y} ${i} ${o.y}`}const u=Math.max(30,(i-l)/2);return`M${l} ${n.y}C${l+u} ${n.y} ${i-u} ${o.y} ${i} ${o.y}`}function Le(){for(const t of b.edges){if(delete t.lane,t.back||t.down||t.a===t.b||mt(t))continue;const n=t.a,o=t.b,l=n.x+n.w/2,i=o.x-o.w/2;if(i<=l)continue;const u=Math.max(30,(i-l)/2),e=[];for(let d=1;d<12;d++){const p=d/12,f=1-p;e.push([f*f*f*l+3*f*f*p*(l+u)+3*f*p*p*(i-u)+p*p*p*i,f*f*f*n.y+3*f*f*p*n.y+3*f*p*p*o.y+p*p*p*o.y])}const m=b.nodes.filter(d=>d!==n&&d!==o&&d.x+d.w/2>l&&d.x-d.w/2<i);if(!m.some(d=>e.some(([p,f])=>Math.abs(p-d.x)<d.w/2+4&&Math.abs(f-d.y)<d.h/2+4)))continue;const r=Math.min(...m.map(d=>d.y-d.h/2))-14,a=Math.max(...m.map(d=>d.y+d.h/2))+14,c=(n.y+o.y)/2;t.lane=Math.abs(r-c)<=Math.abs(a-c)?r:a}}const fe=(t,n)=>t?` ${{\\"+\\":\\"add\\",\\"-\\":\\"rem\\",\\"~\\":\\"chg\\"}[t]}`:n?\\" same\\":\\"\\";function Ye(){L.textContent=\\"\\";const t=b.frame;if(t){A(\\"rect\\",{class:\\"frame\\",x:t.x,y:t.y,width:t.w,height:t.h,rx:10},L),A(\\"text\\",{class:\\"flabel\\",x:t.x+12,y:t.y+20},L).textContent=t.label;const s=A(\\"g\\",{class:\\"edges\\"},L),r=(a,c,d,p)=>{const f=p?t.x+t.w:a.x+a.w/2,k=p?a.x-a.w/2:t.x,M=p?t.y+t.h/2:a.y,h=p?a.y:t.y+t.h/2,g=A(\\"path\\",{class:`e${fe(c,d)}`,d:`M${f} ${M}C${(f+k)/2} ${M} ${(f+k)/2} ${h} ${k} ${h}`,\\"stroke-width\\":1.2,\\"marker-end\\":\\"url(#mza)\\"},s);g._n=a};for(const[a,c,d]of t.ins||[])r(a,c,d,!1);for(const[a,c,d]of t.outs||[])r(a,c,d,!0)}const n=b.edges.length>2.5*b.nodes.length,o=new Set;if(n)for(const s of b.nodes){const r=c=>{let d=null;for(const p of b.edges)p[c]===s&&p.a!==p.b&&!p.back&&(!d||p.w>d.w)&&(d=p);return d},a=r(\\"a\\")||r(\\"b\\");a&&o.add(a)}for(const s of b.edges)(s.mv||s.st===\\"+\\"||s.st===\\"-\\")&&o.add(s);for(const s of b.edges)s.thin=n&&!o.has(s);b.busy=n,Le();for(const s of b.edges)s.up=!!s.back&&(vt(s.a,1)||vt(s.b,1))&&!vt(s.a,-1)&&!vt(s.b,-1);const l=A(\\"g\\",{class:\\"edges\\"},L);for(const s of b.edges)s.a!==s.b&&(s.el=A(\\"path\\",{class:`e${s.back?\\" back\\":\\"\\"}${s.thin?\\" thin\\":\\"\\"}${fe(s.st,s.same)}`,d:Re(s),\\"stroke-width\\":1+Math.log10(1+(s.w||1)),\\"marker-end\\":\\"url(#mza)\\",\\"data-from\\":s.a.label,\\"data-to\\":s.b.label},l));const i=A(\\"g\\",{class:\\"elabels\\"},L),u=b.nodes.map(s=>[s.x-s.w/2,s.y-s.h/2-(/ s\\\\d/.test(kt(s))?18:0),s.x+s.w/2,s.y+s.h/2]);t&&u.push([t.x,t.y,t.x+t.label.length*6.4+24,t.y+28]);const e=s=>u.some(r=>s[0]<r[2]+2&&s[2]>r[0]-2&&s[1]<r[3]+2&&s[3]>r[1]-2);for(const s of[...b.edges].sort((r,a)=>!!a.label-!!r.label)){if(s.a===s.b||!s.label)continue;const r=s.label,a=r.length*6+10;let c=s.back?(s.a.x+s.b.x)/2:(s.a.x+s.a.w/2+s.b.x-s.b.w/2)/2,d=s.back?Mt(s)+(s.up?6:-6):(s.a.y+s.b.y)/2;mt(s)&&(c=Math.max(s.a.x+s.a.w/2,s.b.x+s.b.w/2)+36+a/2,d=(s.a.y+s.b.y)/2),s.lane!==void 0&&(d=s.lane),s.down&&(c=(s.a.x+s.b.x)/2,d=(s.a.y+s.b.y)/2);let p=!1;if(!s.thin){for(const k of[0,14,-14,26,-26])if(!e([c-a/2,d+k-8,c+a/2,d+k+8])){d+=k,p=!0;break}p&&u.push([c-a/2,d-8,c+a/2,d+8])}s.lx=[c-a/2,d-8,c+a/2,d+8];const f=A(\\"g\\",{class:`el${p?\\" named\\":\\"\\"}${s.st?` s${\\"+-~\\".indexOf(s.st)}`:\\"\\"}`},i);A(\\"rect\\",{x:c-a/2,y:d-8,width:a,height:16,rx:4},f),A(\\"text\\",{x:c,y:d+4,\\"text-anchor\\":\\"middle\\"},f).textContent=r,s.lab=f}const m=A(\\"g\\",{class:\\"nodes\\"},L);for(const s of b.nodes){const r=A(\\"g\\",{class:`n k-${s.kind}${st(s)?\\" open\\":\\"\\"}${s.end?\\" end\\":\\"\\"}${s.first?\\" first\\":\\"\\"}${kt(s)}`,transform:`translate(${s.x-s.w/2} ${s.y-s.h/2})`,\\"data-box\\":s.label},m);(s.kind===\\"grp\\"||s.kind===\\"part\\"&&s.ref.sub)&&A(\\"rect\\",{class:\\"stack\\",x:4,y:4,width:s.w,height:s.h,rx:7},r),A(\\"rect\\",{width:s.w,height:s.h,rx:s.kind===\\"state\\"?s.h/2:7},r),s.end&&A(\\"rect\\",{class:\\"in\\",x:3,y:3,width:s.w-6,height:s.h-6,rx:(s.h-6)/2},r),A(\\"text\\",{class:\\"lbl\\",x:s.w/2,y:s.sub?s.hb/2-2:s.hb/2+4,\\"text-anchor\\":\\"middle\\"},r).textContent=s.label,s.sub&&(A(\\"text\\",{class:\\"sub\\",x:s.w/2,y:s.hb/2+13,\\"text-anchor\\":\\"middle\\"},r).textContent=s.sub),st(s)&&A(\\"path\\",{class:\\"chev\\",d:`M${s.w-13} ${s.hb/2-4}l4 4l-4 4`},r),s.mp.forEach((c,d)=>{const p=re(c),f=A(\\"g\\",{class:`mp${s.mm?\\" go\\":\\"\\"}${s.mc[d]?` s${\\"+-~\\".indexOf(s.mc[d])}`:\\"\\"}`,transform:`translate(${(s.w-p)/2} ${s.hb-4+d*19})`,\\"data-pill\\":c},r);A(\\"rect\\",{width:p,height:15,rx:7.5},f),A(\\"circle\\",{cx:9,cy:7.5,r:2.5},f),A(\\"text\\",{x:p/2+4,y:11,\\"text-anchor\\":\\"middle\\"},f).textContent=c,s.mm&&(f._m=s.mm[d])});const a=y>=0&&/ s\\\\d/.test(kt(s))&&_t(s);if(a){const c=lt[\\"+-~\\".indexOf(a)],d=A(\\"g\\",{class:\\"tag\\",transform:\\"translate(0 -16)\\"},r);A(\\"rect\\",{width:c.length*6.2+12,height:13,rx:3},d),A(\\"text\\",{x:6,y:10},d).textContent=c}s.el=r,r._n=s}P()}function P(){$&&(S=null);const t=new Set,n=!!$||!!S;if($){t.add($);for(const l of b.edges)(l.a===$||l.b===$)&&t.add(l.a).add(l.b)}S&&t.add(S.a).add(S.b);for(const l of b.nodes)l.el.classList.toggle(\\"dim\\",n&&!t.has(l)&&!($&&b.frame&&l.inFrame&&$.kind===\\"ext\\"));for(const l of b.nodes)l.el.classList.toggle(\\"sel\\",l===$);for(const l of b.edges){if(!l.el)continue;const i=S?l===S:$&&(l.a===$||l.b===$);l.el.classList.toggle(\\"lit\\",!!i),l.el.classList.toggle(\\"dim\\",n&&!i),l.lab&&l.lab.classList.toggle(\\"show\\",!!i||!n&&l.lab.classList.contains(\\"named\\"))}for(const l of L.querySelectorAll(\\".edges path\\"))l._n&&l.classList.toggle(\\"lit\\",l._n===$);const o=S?`${S.a.label} → ${S.b.label}${S.label?`: ${S.label}`:\\"\\"} · ${lt[\\"+-~\\".indexOf(S.st)]}`:Xe($);Gt.textContent=o,Me.hidden=!($&&st($)),$&&(B<0||H[B].n!==$)&&(B=H.findIndex(l=>l.n===$&&!l.e)),n||(B=-1),de(),z&&window.inf?.expand?.(K,we())}const Dt=t=>`${C(t)} file${t===1?\\"\\":\\"s\\"}`,Ot=t=>t&&t.files!==void 0?` · ${Dt(t.files)}${t.lines!==void 0?` · ${C(t.lines)} lines`:\\"\\"}`:\\"\\",he=t=>y>=0&&t&&t[0]+t[1]+t[2]?` · ${Dt(t[0])} added, ${C(t[1])} removed, ${C(t[2])} changed`:\\"\\",Qe=t=>{if(y<0||!t.known||!t.cs)return\\"\\";const n=(l,i,u)=>lt.map((e,m)=>l[m]&&`${C(l[m])} ${l[m]===1?i:u} ${e}`).filter(Boolean),o=[...n(t.cs[0],\\"state\\",\\"states\\"),...n(t.cs[1],\\"move\\",\\"moves\\")];return` · ${o.length?o.join(\\", \\"):\\"unchanged\\"}`};function Xe(t){const n=b.busy?\\" · strongest links shown, click a box for all of them\\":\\"\\";if(!t){const e=b.ref;if(e.kind===\\"mach\\"){const s=[...new Set(e.tr.map(r=>r[3]).filter(Boolean))];return`${e.states.length} states, ${e.tr.length} moves${e.about?` · ${e.about}`:\\"\\"}${s.length?` · moved by ${s.join(\\", \\")}`:\\"\\"}`}if(e.kind===\\"grp\\"){const s=nt(e);return`${e.why?`${e.why} · `:\\"\\"}${s.length===1?\\"1 part\\":`${s.length} parts`}${Ot(ee(s))}${n}`}if(e.kind===\\"part\\")return`${e.path}${e.about?`: ${e.about}`:\\"\\"}${Ot(e)}`;const m=e.parts;return`${m.length===1?\\"1 part\\":`${m.length} parts`}${e.groups.length?` in ${e.groups.length} groups`:\\"\\"}${Ot(e.part||ee(m))}${n}`}const o=b.edges.filter(e=>e.a===t&&e.b!==t),l=b.edges.filter(e=>e.b===t&&e.a!==t),i=t.ref;let u=t.label;t.kind===\\"file\\"&&i?u+=`: ${i.st===\\"~\\"?`${C(i.add)} lines added and ${C(i.del)} removed`:i.st===\\"+\\"?`added, ${C(i.add)} lines`:`removed, ${C(i.del)} lines`}`:t.kind===\\"file\\"?u+=\\": not changed\\":t.kind===\\"state\\"?u+=`: ${o.length===1?\\"1 way out\\":`${o.length} ways out`}, ${l.length===1?\\"1 way in\\":`${l.length} ways in`}`:t.kind===\\"mach\\"?u+=`: ${i.states.join(\\", \\")}${Qe(i)}`:i&&i.kind===\\"grp\\"?u+=`: ${i.why?`${i.why} · `:\\"\\"}${nt(i).map(e=>e.name).join(\\", \\")}${he(ae(i))}`:i&&(i.kind===\\"part\\"||i.kind===\\"out\\")&&(u+=`${i.about?`: ${i.about}`:\\"\\"}${i.kind===\\"part\\"?`${Ot(i)}${i.gone?\\" · removed\\":he(i.ch)}`:i.st===\\"+\\"?\\" · added\\":i.st===\\"-\\"?\\" · removed\\":\\"\\"}`),t.mach&&t.mach.length&&(u+=` · holds ${t.mach.map(e=>e.name).join(\\", \\")}`);for(const e of b.edges)if(e.mv&&(e.a===t||e.b===t))for(const[m,s]of e.mv)u+=` · ${e.a.label} moves ${m.name}: ${s.map(r=>m.tr[r][2]).join(\\", \\")}`;if(t.kind!==\\"state\\"&&t.kind!==\\"file\\"){const e=[...o.map(m=>m.n===1&&m.why&&`uses ${m.b.label} for ${m.why}`),...l.map(m=>m.n===1&&m.why&&`${m.a.label} uses it for ${m.why}`)].filter(Boolean);(o.length||l.length)&&(u+=` · uses ${o.length}, used by ${l.length} here${e.length?` (${e.slice(0,4).join(\\"; \\")})`:\\"\\"}`)}return st(t)&&(u+=\\" · Enter to go in\\"),u}const Et=t=>t.kind===\\"lvl\\"&&t.part?t.part.name:t.name;function Ue(){Jt.textContent=\\"\\";const t=D(\\"span\\",\\"\\",Jt);F.forEach((n,o)=>{o&&t.append(\\" › \\");const l=D(\\"button\\",Et(n),t);o===F.length-1&&l.setAttribute(\\"aria-current\\",\\"true\\"),l.onclick=()=>q(F.slice(0,o+1))})}const D=(t,n,o)=>{const l=document.createElement(t);return n&&(l.textContent=n),o.append(l),l};let H=[],B=-1,S=null;function qe(){if(gt.textContent=\\"\\",gt.hidden=y<0,H=[],B=-1,S=null,y<0)return;const t=[0,0,0];let n=0,o=0;for(const[,s,r,a]of X[y].files||[])\\"+-~\\".includes(s)&&(t[\\"+-~\\".indexOf(s)]++,n+=r||0,o+=a||0);D(\\"p\\",`${X[y].label}: ${Dt(t[0])} added, ${C(t[1])} removed, ${C(t[2])} changed · ${C(n)} lines added, ${C(o)} removed`,gt);const l=D(\\"div\\",\\"\\",gt),i=b.frame,u=i&&b.ref.kind===\\"part\\"?b.ref.name:\\"\\",e=[...b.edges.filter(s=>s.st&&!s.mv),...u?[...i.ins.map(([s,r])=>({a:s,b:{label:u},st:r})),...i.outs.map(([s,r])=>({a:{label:u},b:s,st:r}))]:[]],m=s=>b.ref.kind!==\\"mach\\"||s.kind===\\"state\\";[\\"Added\\",\\"Removed\\",\\"Changed\\"].forEach((s,r)=>{const a=b.nodes.filter(h=>m(h)&&/ s\\\\d/.test(kt(h))&&_t(h)===\\"+-~\\"[r]).map(h=>({label:h.label,n:h,s:r})),c=e.filter(h=>h.st===\\"+-~\\"[r]).map(h=>({label:`${h.a.label} → ${h.b.label}`,n:h.a.x===void 0?h.b:h.a,e:h.el?h:null,s:r})),d=D(\\"div\\",\\"\\",l);d.className=`s${r}`;const[p,f,k,M]=b.ref.kind===\\"mach\\"?[\\"state\\",\\"states\\",\\"move\\",\\"moves\\"]:[\\"box\\",\\"boxes\\",\\"link\\",\\"links\\"];D(\\"h4\\",`${s} here: ${a.length||c.length?[a.length&&`${C(a.length)} ${a.length===1?p:f}`,c.length&&`${C(c.length)} ${c.length===1?k:M}`].filter(Boolean).join(\\", \\"):\\"none\\"}`,d);for(const h of[...a,...c]){const g=H.push(h)-1,x=D(\\"button\\",h.label,d);x.onclick=()=>ot(g)}})}function de(){if(ve.hidden=y<0,y<0)return;if(at.textContent=\\"\\",B>=0||!H.length){at.textContent=H.length?`${B+1} of ${H.length}`:\\"no changes here\\";return}const t=[0,0,0];for(const n of H)t[n.s]++;t.forEach((n,o)=>{n&&(at.childNodes.length&&at.append(\\" · \\"),D(\\"b\\",`${C(n)} ${lt[o]}`,at).className=`s${o}`)})}function ot(t){if(!H.length)return;B=(t+H.length)%H.length;const n=H[B];S=n.e,$=S?null:n.n,P(),Rt(S?S.el:$&&$.el)}function ue(){let t=1/0,n=1/0,o=-1/0,l=-1/0;const i=(e,m,s,r)=>{t=Math.min(t,e),n=Math.min(n,m),o=Math.max(o,s),l=Math.max(l,r)};for(const e of b.nodes)i(e.x-e.w/2,e.y-e.h/2-18,e.x+e.w/2,e.y+e.h/2);b.frame&&i(b.frame.x,b.frame.y,b.frame.x+b.frame.w,b.frame.y+b.frame.h);const u=e=>!(b.busy&&e.el&&e.el.classList.contains(\\"thin\\"));for(const e of b.edges)e.lx&&e.lab&&e.lab.classList.contains(\\"named\\")&&i(...e.lx);for(const e of b.edges)e.lane!==void 0&&u(e)&&i(e.a.x,e.lane-4,e.b.x,e.lane+4);for(const e of b.edges)mt(e)&&!e.down&&u(e)&&i(e.a.x,Math.min(e.a.y,e.b.y),Math.max(e.a.x+e.a.w/2,e.b.x+e.b.w/2)+40,Math.max(e.a.y,e.b.y));for(const e of b.edges)e.back&&!mt(e)&&u(e)&&i(Math.min(e.a.x,e.b.x),Mt(e)-8,Math.max(e.a.x,e.b.x),Mt(e)+8);return[t,n,o,l]}function Ct(){const[t,n,o,l]=ue();if(tt&&!z){const u=Math.min(1.25,(U()-32)/(o-t));O.style.height=`${Math.max(150,Math.min(290,(l-n)*u+64))}px`}const i=Math.min(1.25,(U()-40)/(o-t),(Z()-40)/(l-n));v.k=i,v.x=(t+o)/2-U()/i/2,v.y=(n+l)/2-Z()/i/2,ut()}function pt(t,n,o){const l=Math.max(.15,Math.min(4,v.k*t)),i=v.x+(n??U()/2)/v.k,u=v.y+(o??Z()/2)/v.k;v.k=l,v.x=i-(n??U()/2)/l,v.y=u-(o??Z()/2)/l,ut()}function Ge(t){b=Ne(t),We(b),b.frame?De(b):_e(b),$=null,Ye(),Ct(),Ue(),qe(),de()}function q(t,n){if(F=t,L.style.transition=\\"\\",Ge(t[t.length-1]),n){const o=b.nodes.find(l=>l.ref===n||l.ref&&l.ref.sub===n);o&&($=o,P())}Ee||(L.style.opacity=0,requestAnimationFrame(()=>{L.style.transition=\\"opacity var(--dur-med, 180ms)\\",L.style.opacity=1}))}const me=t=>t.g&&t.lvl.groups.length?[...I(t.lvl),t.g]:I(t.lvl);function I(t){return t.kind===\\"lvl\\"?t.part?[...me(t.part),t]:[t]:t.kind===\\"grp\\"?[...I(t.lvl),t]:t.kind===\\"part\\"?[...me(t),t]:t.kind===\\"mach\\"?t.holder?[...I(t.holder.sub||t.holder),t]:[...I(t.lvl),t]:[Q]}function At(t){if(!t||!st(t))return;const n=t.ref;if(t.kind===\\"ext\\"||t.kind===\\"state\\"){q(I(n.kind===\\"grp\\"?n:xt(n)));return}q([...F,xt(n)])}function pe(){F.length>1&&q(F.slice(0,-1),F[F.length-1])}const ge=t=>{for(let n=t.target;n&&n!==O;n=n.parentNode)if(n._n)return n._n;return null},Je=t=>{for(let n=t.target;n&&n!==O;n=n.parentNode)if(n._m)return n._m;return null};let N=null,Ht=null,St=!1;O.addEventListener(\\"pointerdown\\",t=>{if(t.button)return;if(N?.finger&&t.pointerType===\\"touch\\"){N=null;return}Ht=ge(t);const n=t.pointerType===\\"touch\\";n||O.focus({preventScroll:!0}),N={x:t.clientX,y:t.clientY,cx:v.x,cy:v.y,moved:!1,finger:n,n:Ht,m:Je(t)},n||O.setPointerCapture(t.pointerId)}),O.addEventListener(\\"pointermove\\",t=>{if(!N)return;const n=t.clientX-N.x,o=t.clientY-N.y;Math.abs(n)+Math.abs(o)>(N.finger?8:3)&&(N.moved=!0),!(!N.moved||N.finger&&!z)&&(v.x=N.cx-n/v.k,v.y=N.cy-o/v.k,ut())}),O.addEventListener(\\"pointercancel\\",()=>{N=null}),O.addEventListener(\\"pointerup\\",()=>{const t=N;N=null,!(!t||t.moved)&&(St=t.finger&&!z,!St&&(t.m?q(I(t.m)):t.finger&&t.n&&t.n===$&&st(t.n)?At(t.n):($=t.n,P())))}),O.addEventListener(\\"click\\",t=>{t.preventDefault(),St&&!z&&Lt(),St=!1}),O.addEventListener(\\"dblclick\\",t=>{tt||At(ge(t)||Ht)}),O.addEventListener(\\"wheel\\",t=>{if(!t.ctrlKey&&!t.metaKey&&!z)return;if(t.preventDefault(),!t.ctrlKey&&!t.metaKey)return v.x+=t.deltaX/v.k,v.y+=t.deltaY/v.k,ut();const n=O.getBoundingClientRect();pt(Math.exp(-t.deltaY*(t.ctrlKey?.01:.002)),t.clientX-n.left,t.clientY-n.top)},{passive:!1});function Rt(t){if(!t||tt&&!z)return;const n=t._n,o=n?{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h}:t.getBBox(),l=()=>U()/v.k,i=()=>Z()/v.k,u=o.x+o.width,e=o.y+o.height;v.k>=.6&&o.x>=v.x&&u<=v.x+l()&&o.y>=v.y&&e<=v.y+i()||(v.k<.6&&(v.k=Math.min(1,(U()-40)/o.width,(Z()-40)/o.height)),v.x=o.x+o.width/2-l()/2,v.y=o.y+o.height/2-i()/2,ut())}const Ze=(t,n)=>{const o=b.nodes;if(!$){$=[...o].sort((u,e)=>u.x-e.x||u.y-e.y)[0]||null;return}let l=null,i=1/0;for(const u of o){if(u===$)continue;const e=u.x-$.x,m=u.y-$.y,s=e*t+m*n;if(s<=1)continue;const r=s+2.5*Math.abs(e*n-m*t);r<i&&(i=r,l=u)}l&&($=l)};function Pe(){const[t,n,o,l]=ue(),i=[O.getAttribute(\\"viewBox\\"),O.getAttribute(\\"aria-label\\")];O.setAttribute(\\"viewBox\\",`${t-24} ${n-24} ${o-t+48} ${l-n+48}`),O.setAttribute(\\"aria-label\\",`${F.map(Et).join(\\" › \\")}${y>=0?`, with ${X[y].label}`:\\"\\"}: ${Gt.textContent}`),window.inf?.picture?.(O),O.setAttribute(\\"viewBox\\",i[0]),O.setAttribute(\\"aria-label\\",i[1])}function Lt(){z||(tt||Oe.focus({preventScroll:!0}),window.inf?.expand?.(K,we())||Pe())}O.addEventListener(\\"keydown\\",t=>{const n=t.key;if(t.metaKey||t.ctrlKey||t.altKey||z&&n===\\"Escape\\")return;const o={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(o[n])Ze(...o[n]),P(),$&&Rt($.el);else if(n===\\"Enter\\")At($);else if(n===\\"Escape\\"||n===\\"Backspace\\"){if(!$&&!S&&F.length<2)return;$||S?($=null,S=null,P()):pe()}else if(n===\\"+\\"||n===\\"=\\")pt(1.25);else if(n===\\"-\\")pt(.8);else if(n===\\"0\\")Ct();else if((n===\\"f\\"||n===\\"F\\")&&!z)Lt();else if(n===\\"]\\"&&y>=0)ot(B+1);else if(n===\\"[\\"&&y>=0)ot(B<0?-1:B-1);else return;t.preventDefault()});const G=(t,n)=>{j(t).onclick=n};G(\\"[data-up]\\",pe),G(\\"[data-fit]\\",Ct),G(\\"[data-zo]\\",()=>pt(.8)),G(\\"[data-zi]\\",()=>pt(1.25)),G(\\"[data-fs]\\",Lt),G(\\"[data-open]\\",()=>At($)),G(\\"[data-next]\\",()=>ot(B+1)),G(\\"[data-prev]\\",()=>ot(B<0?-1:B-1)),G(\\"[data-more]\\",()=>{It.hidden=!It.hidden,xe.setAttribute(\\"aria-expanded\\",String(!It.hidden))}),j(\\"[data-keys]\\").textContent=tt?\\"\\":`Click or arrows choose · Enter goes in · ${z?\\"Backspace up · [ ] step through changes · scroll moves · ⌘-scroll zooms · Esc closes\\":\\"Esc back · [ ] step through changes · ⌘-scroll zooms · F full screen\\"}`;const Yt=()=>{let t=null;const n=i=>{if(!t)t=i;else{let u=0;for(;u<t.length&&t[u]===i[u];)u++;t=t.slice(0,u)}},o=[],l=i=>{o.push(i);for(const u of i.parts)u.sub&&l(u.sub)};l(Q);for(const i of ct)i.fl.length&&n(I(i.sub||i));for(const i of o){for(const u of i.gp)n(u.g?I(u.g):I(i));for(const u of[...i.links.filter(e=>e.st&&e.st!==\\"=\\"),...i.gl])n(u.a.g&&u.a.g===u.b.g?I(u.a.g):I(i));for(const u of i.gm)n(I(u))}for(const i of rt)i.st&&n(I(i));return t&&t.length?t:[Q]},Qt=j(\\"[data-cmps]\\"),Ve=[...X.keys()].map(t=>{const n=X[t].label||`Comparison ${t+1}`,o=D(\\"button\\",n,Qt);return o.setAttribute(\\"aria-pressed\\",\\"false\\"),o.onclick=()=>tn(y===t?-1:t),o}),Xt=()=>{for(const[t,n]of Ve.entries())n.setAttribute(\\"aria-pressed\\",String(t===y))};Qt.hidden=!X.length;function tn(t){if($t(t),Xt(),y>=0)return q(Yt());const n=l=>l.gone||l.kind===\\"part\\"&&!Ft(l);let o=F;for(;o.length>1&&n(o[o.length-1]);)o=o.slice(0,-1);q(o)}let Ut=0,be=0;new ResizeObserver(()=>{if(K.clientWidth===Ut&&(!z||K.clientHeight===be))return;Ut=K.clientWidth,be=K.clientHeight;const t=Ut<560;K.classList.toggle(\\"narrow\\",t),j(t?\\"[data-mcmp]\\":\\".bar\\").insertBefore(Qt,t?null:j(\\".zoom\\")),b&&Ct()}).observe(K);const Y=it.open||{},V=[...Zt];Number.isInteger(Y.changes)&&X[Y.changes]&&($t(Y.changes),Xt());function $e(t){const n=t.gm.find(l=>l.name===Y.at);if(n)return n;const o=t.gp.find(l=>l.path===Y.at);if(o)return o.g||t;for(const l of t.parts){const i=l.sub&&$e(l.sub);if(i)return i}return null}const qt=Y.at===void 0?null:Y.at===\\"\\"?Q:J[Y.at]?xt(J[Y.at]):ft[Y.at]||y>=0&&$e(Q)||null;if(Y.at!==void 0&&!qt&&V.push(`\\"open\\" names ${Y.at}, which is not a part\'s folder or a machine on the map.`),V.length){Bt.hidden=!1,D(\\"p\\",V.length===1?\\"This map has a problem to fix in its map files:\\":`This map has ${V.length} problems to fix in its map files:`,Bt);const t=D(\\"ul\\",\\"\\",Bt);for(const n of V.slice(0,8))D(\\"li\\",n,t);V.length>8&&D(\\"li\\",`and ${V.length-8} more`,t)}function ye(t){return t.kind===\\"lvl\\"?`L:${t.folder}`:t.kind===\\"grp\\"?`G:${t.lvl.folder}/${t.name}`:t.kind===\\"part\\"?`P:${t.path}`:`M:${t.name}`}function en(t){const n=o=>[o,...o.groups,...yt(o),...o.machs,...y<0?[]:o.gm].find(l=>ye(l)===t)||o.parts.reduce((l,i)=>l||i.sub&&n(i.sub),null);return typeof t==\\"string\\"?n(Q):null}function we(){return{place:F.map(ye),changes:y,chosen:$?$.key:null,step:B}}function ke(t){if(!t||typeof t!=\\"object\\")return;const n=Number.isInteger(t.changes)&&X[t.changes]?t.changes:-1;n!==y&&($t(n),Xt());const o=Array.isArray(t.place)?t.place.map(en):[],l=o.filter(Boolean).pop();q(o.length&&o.every(Boolean)?o:l?I(l):y>=0?Yt():[Q]),Number.isInteger(t.step)&&t.step>=0&&H[t.step]?ot(t.step):($=b.nodes.find(i=>i.key===t.chosen)||null,P(),$&&Rt($.el))}if(K.addEventListener(\\"inf-expanded\\",t=>ke(t.detail)),z){ke(Tt);const t=()=>document.activeElement===document.body&&O.focus({preventScroll:!0});t(),window.addEventListener(\\"focus\\",t)}else q(qt?I(qt):y>=0?Yt():[Q])})();"}');
-  const stage = /* @__PURE__ */ JSON.parse('{"style":"[data-inf-stage]{position:relative;pointer-events:none}[data-inf-stage] canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}","script":"(function(){\\"use strict\\";const W=\\"data:image/webp;base64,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\\",T=\\"data:image/webp;base64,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\\",P={yellow:\\"#ffc83d\\",red:\\"#ff7a6a\\",blue:\\"#7fb0ff\\",green:\\"#5fd6b0\\",pink:\\"#ff9dab\\",cream:\\"#fff1d6\\",brown:\\"#e08a4a\\",dark:\\"#241019\\",dim:\\"#6d5a78\\"};function j(e,t,n,A,f){return(r,l,c,o,a)=>{e.fillStyle=P[a],e.fillRect(t+r*A,n+l*f,c*A+.4,o*f+.4)}}const S={columns:14,rows:11},g={art(e,t){const n=Math.floor(t*5)%4;e(0,9,14,2,\\"green\\"),e(5,1,4,3,\\"yellow\\"),e(6,2,1,1,\\"dark\\"),e(8,2,1,1,\\"dark\\"),e(5,4,4,3,\\"red\\"),e(n%2?4:5,7,2,2,\\"blue\\"),e(n%2?8:7,7,2,2,\\"blue\\"),e(13-Math.floor(t*5)%14,8,1,1,\\"cream\\")},story(e,t){const n=Math.floor(t*6)%30;for(let A=0;A<4;A++){const f=Math.max(0,Math.min(A%2?7:10,n-A*8));f>0&&e(2,1+A*2.5,f,1,\\"cream\\")}},levels(e,t){const n=Math.floor(t*2)%6;e(0,9,14,2,\\"green\\"),[7,5,3,5].forEach((A,f)=>{f<n&&e(1+f*3,A,3,9-A,\\"brown\\")}),n>4&&(e(11,1,1,4,\\"cream\\"),e(12,1,2,2,\\"red\\"))},sound(e,t){for(let n=0;n<7;n++){const A=2+Math.round((Math.sin(t*6+n*1.3)*.5+.5)*7);e(n*2,10-A,1.4,A,n%2?\\"blue\\":\\"yellow\\")}},code(e,t){const n=Math.floor(t*4);for(let A=0;A<5;A++){const f=(A*7+n)%5;e(1+A%3,1+A*2,3+A*5%4,1,\\"pink\\"),f&&e(6+A%3,1+A*2,2+A*3%4,1,\\"green\\")}},tests(e,t){const n=Math.floor(t*2)%5;for(let A=0;A<4;A++)e(2,1+A*2.5,1.6,1.6,A<n?\\"green\\":\\"dim\\"),e(5,1.3+A*2.5,7-A%2*2,1,A<n?\\"cream\\":\\"dim\\")}},I=[[3,5],[4,6],[5,7],[6,6],[7,5],[8,4],[9,3],[10,2]],L=2.4;function H(e,t,n,A){switch(t){case\\"asking\\":e(5,1,4,1.5,\\"yellow\\"),e(8,2,1.6,3,\\"yellow\\"),e(6.4,4.5,2,1.5,\\"yellow\\"),e(6.4,6,1.6,1.5,\\"yellow\\"),e(6.4,8.4,1.6,1.6,\\"yellow\\");return;case\\"finished\\":for(const[f,r]of I)e(f,r,1.4,2.4,\\"green\\");return;case\\"checking\\":e(4,1,5,1,\\"green\\"),e(4,6,5,1,\\"green\\"),e(3,2,1,4,\\"green\\"),e(9,2,1,4,\\"green\\"),e(9,7,1.5,1.5,\\"green\\"),e(10.4,8.4,1.6,1.6,\\"green\\");return;case\\"waiting\\":for(let f=0;f<3;f++)e(2+f*4,4.5,2,2,Math.floor(A*2)%3===f?\\"blue\\":\\"dim\\");return;case\\"resting\\":g[n](e,L);return;case\\"working\\":g[n](e,A)}}const k={columns:32,rows:22},q=(e,t,n,A=5)=>{for(const f of[7,19])e(f+t,A+(6-n)/2,5,n,\\"cream\\")},N=e=>{e(12,14,1,1,\\"yellow\\"),e(19,14,1,1,\\"yellow\\"),e(13,15,6,1,\\"yellow\\")};function M(e,t,n,A,f){const r=!f&&n%4.6>4.45;switch(t){case\\"ask\\":e(13,3,6,2,\\"yellow\\"),e(18,5,2,4,\\"yellow\\"),e(12,4,2,2,\\"yellow\\"),e(15,9,3,2,\\"yellow\\"),e(15,11,2,3,\\"yellow\\"),e(15,16,2,2,\\"yellow\\");return;case\\"yes\\":for(let l=0;l<14;l++)e(8+l,l<5?10+l:18-l,2,3,\\"green\\");return;case\\"star\\":for(const l of[7,20])e(l+2,4,1,7,\\"yellow\\"),e(l-1,7,7,1,\\"yellow\\"),e(l+1,6,3,3,\\"yellow\\");e(12,14,8,1,\\"cream\\"),e(12,15,8,2,\\"pink\\");return;case\\"work\\":q(e,A,r?1:6),e(6,16,20,2,\\"dim\\"),e(6,16,f?12:Math.floor(n*7)%20+1,2,\\"yellow\\");return;case\\"listen\\":q(e,A,8),e(14,15,4,2,\\"yellow\\");return;case\\"think\\":q(e,2,r?1:5,3);for(let l=0;l<3;l++)e(11+l*4,15,2,2,f||Math.floor(n*3)%3===l?\\"yellow\\":\\"dim\\");return;case\\"oops\\":for(const l of[7,19])for(let c=0;c<5;c++)e(l+c,5+c,1,1,\\"cream\\"),e(l+4-c,5+c,1,1,\\"cream\\");e(12,15,8,1,\\"yellow\\");return;case\\"wink\\":e(7,5,5,6,\\"cream\\"),e(19,8,5,1,\\"cream\\"),N(e);return;case\\"hello\\":for(const l of[7,19])e(l,8,1,2,\\"cream\\"),e(l+1,7,3,1,\\"cream\\"),e(l+4,8,1,2,\\"cream\\");e(12,13,8,1,\\"yellow\\"),e(13,14,6,2,\\"yellow\\");return;case\\"rest\\":q(e,A,r?1:6),N(e)}}const K=4.8/3,v={x:.2733,y:.2397,width:.4534,height:.5039};function U(e,t,n,A){const f=n/K;e.drawImage(t,0,0,n,f);const r=v.x*n,l=v.y*f,c=v.width*n/k.columns,o=v.height*f/k.rows;e.fillStyle=A.face===\\"work\\"?\\"#3a1420\\":\\"#241019\\",e.fillRect(r,l,v.width*n,v.height*f);const a=j(e,r,l,c,o);M(a,A.face,A.t,A.look,A.still);for(let i=0;i<A.stars;i++)a(2.6+i*3.4,19,1,3,\\"yellow\\"),a(1.6+i*3.4,20,3,1,\\"yellow\\")}const X=4,w={x:.2444,y:.412,width:.5056,height:.3056};function x(e,t,n,A){const{x:f,y:r,width:l,height:c}=n;if(t){const u=t.naturalWidth/X;e.drawImage(t,A.shell*u,0,u,t.naturalHeight,f-l/2,r-c/2,l,c)}const o=f+(w.x-.5)*l,a=r+(w.y-.5)*c,i=w.width*l,s=w.height*c;e.fillStyle=\\"#241019\\",e.fillRect(o,a,i,s);const m=i/(S.columns+2),d=s/(S.rows+3);H(j(e,o+m,a+d,m,d),A.look,A.place,A.t)}function F(){return typeof window>\\"u\\"||typeof window.matchMedia!=\\"function\\"?null:window.matchMedia(\\"(prefers-reduced-motion: reduce)\\")}function y(){return F()?.matches??!1}const h={firstmate:.86,crewmate:.95,console:{width:.54,x:-.21,y:-.06},cartridge:{width:.26,x:.31,y:.12},slot:{width:.32,height:.09,y:.15},lift:.16,sendoffDelayMs:500,travelMs:1100},C=1.8/1.5,O=0;function D(e,t){const n=new Image;return n.addEventListener(\\"load\\",t),n.src=e,n}const p=e=>e.complete&&e.naturalWidth>0;function z(e){const t=document.createElement(\\"canvas\\");return t.setAttribute(\\"aria-hidden\\",\\"true\\"),t.style.width=\\"0px\\",t.style.height=\\"0px\\",e.append(t),(n,A)=>{const f=window.devicePixelRatio||1,r=Math.round(n*f),l=Math.round(A*f);(t.width!==r||t.height!==l)&&(t.width=r,t.height=l),t.style.width!==`${n}px`&&(t.style.width=`${n}px`),t.style.height!==`${A}px`&&(t.style.height=`${A}px`);const c=t.getContext(\\"2d\\");return c?.setTransform(f,0,0,f,0,0),c?.clearRect(0,0,n,A),c?.translate(n/2,A/2),c}}function Z(e,t,n,A){p(t.console)&&(e.save(),e.translate(n.x-n.width/2,n.y-n.width/K/2),U(e,t.console,n.width,{face:A.face,t:A.now/1e3,look:A.look,stars:0,still:A.still}),e.restore())}function V(e,t,n,A){p(t.shells)&&x(e,t.shells,{...n,height:n.width*C},{shell:O,look:\\"working\\",place:\\"art\\",t:A/1e3})}function J(e,t){const n=z(e);return{host:e,draw(A,f){const r=e.clientWidth,l=n(r,r);if(!l)return;const c={x:0,y:0,width:r*h.firstmate};Z(l,t,c,{face:\\"rest\\",now:A,look:0,still:f})}}}function Q(e,t){const n=z(e);return{host:e,draw(A,f){const r=e.clientWidth,l=n(r,Math.ceil(r*C));l&&V(l,t,{x:0,y:0,width:r*h.crewmate},f?0:A)}}}function Y(e){const{console:t,cartridge:n,lift:A}=h,f=e*e*(3-2*e);return{x:t.x+(n.x-t.x)*f,y:t.y+(n.y-t.y)*f-A*Math.sin(Math.PI*f)}}function E(e,t){const n=z(e);let A=Number.NaN;return{host:e,draw(f,r){const l=e.clientWidth,c=n(l,e.clientHeight);if(!c)return;Number.isNaN(A)&&(A=f+h.sendoffDelayMs);const o=r?1:Math.max(0,Math.min(1,(f-A)/h.travelMs)),{slot:a,cartridge:i}=h,s=Y(o),m=o<1||r?0:f,d={x:s.x*l,y:s.y*l,width:i.width*l},u=(R,_,$,ee)=>{c.fillStyle=ee,c.fillRect((i.x-a.width/2+R)*l,_*l,(a.width-2*R)*l,$*l)};u(0,a.y-.025,.05,\\"#2b2530\\"),o>0&&o<.35&&V(c,t,d,m);const b=h.console;Z(c,t,{x:b.x*l,y:b.y*l,width:b.width*l},{face:\\"rest\\",now:f,look:o>0?2:0,still:r}),o>=.35&&V(c,t,d,m),u(0,a.y,a.height,\\"#4b4152\\"),u(0,a.y,.012,\\"#6d5f76\\")}}}function B(e){return e.offsetParent!==null&&getComputedStyle(e).visibility!==\\"hidden\\"}function G(e=document){const t=[...e.querySelectorAll(\\"[data-inf-stage]\\")];if(!t.length)return;for(const o of e.querySelectorAll(\\"[data-inf-stage-still]\\"))o.style.display=\\"none\\";const n=[],A={console:D(W,()=>c()),shells:D(T,()=>c())};for(const o of t){o.hidden=!1;const a=o.dataset.infStage;a===\\"firstmate\\"?n.push(J(o,A)):a===\\"crewmate\\"?n.push(Q(o,A)):a===\\"sendoff\\"&&n.push(E(o,A))}const f=new Set(n.map(o=>o.host));let r=0;const l=()=>{if(r=0,y())return;const o=performance.now();for(const a of n)f.has(a.host)&&B(a.host)&&a.draw(o,!1);f.size&&(r=requestAnimationFrame(l))},c=()=>{if(y()){cancelAnimationFrame(r),r=0;const o=performance.now();for(const a of n)a.draw(o,!0)}else!r&&f.size&&(r=requestAnimationFrame(l))};if(typeof IntersectionObserver==\\"function\\"){const o=new IntersectionObserver(a=>{for(const i of a){const s=i.target;i.isIntersecting?f.add(s):f.delete(s)}c()});for(const a of n)o.observe(a.host)}typeof ResizeObserver==\\"function\\"&&new ResizeObserver(()=>{y()&&c()}).observe(e.body),window.matchMedia?.(\\"(prefers-reduced-motion: reduce)\\").addEventListener?.(\\"change\\",c),c()}G()})();"}');
+  const stage = /* @__PURE__ */ JSON.parse('{"style":"[data-inf-stage]{position:relative;pointer-events:none}[data-inf-stage] canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}","script":"(function(){\\"use strict\\";const W={yellow:\\"#ffc83d\\",red:\\"#ff7a6a\\",blue:\\"#7fb0ff\\",green:\\"#5fd6b0\\",pink:\\"#ff9dab\\",cream:\\"#fff1d6\\",brown:\\"#e08a4a\\",dark:\\"#241019\\",dim:\\"#6d5a78\\"},j=4.8/3,v={x:.2733,y:.2397,width:.4534,height:.5039},T=e=>e===\\"work\\"?\\"#3a1420\\":\\"#241019\\",S={columns:32,rows:22},q=(e,t,n,A=5)=>{for(const f of[7,19])e(f+t,A+(6-n)/2,5,n,\\"cream\\")},g=e=>{e(12,14,1,1,\\"yellow\\"),e(19,14,1,1,\\"yellow\\"),e(13,15,6,1,\\"yellow\\")};function P(e,t,n,A,f){const r=!f&&n%4.6>4.45;switch(t){case\\"ask\\":e(13,3,6,2,\\"yellow\\"),e(18,5,2,4,\\"yellow\\"),e(12,4,2,2,\\"yellow\\"),e(15,9,3,2,\\"yellow\\"),e(15,11,2,3,\\"yellow\\"),e(15,16,2,2,\\"yellow\\");return;case\\"yes\\":for(let l=0;l<14;l++)e(8+l,l<5?10+l:18-l,2,3,\\"green\\");return;case\\"star\\":for(const l of[7,20])e(l+2,4,1,7,\\"yellow\\"),e(l-1,7,7,1,\\"yellow\\"),e(l+1,6,3,3,\\"yellow\\");e(12,14,8,1,\\"cream\\"),e(12,15,8,2,\\"pink\\");return;case\\"work\\":q(e,A,r?1:6),e(6,16,20,2,\\"dim\\"),e(6,16,f?12:Math.floor(n*7)%20+1,2,\\"yellow\\");return;case\\"listen\\":q(e,A,8),e(14,15,4,2,\\"yellow\\");return;case\\"think\\":q(e,2,r?1:5,3);for(let l=0;l<3;l++)e(11+l*4,15,2,2,f||Math.floor(n*3)%3===l?\\"yellow\\":\\"dim\\");return;case\\"oops\\":for(const l of[7,19])for(let c=0;c<5;c++)e(l+c,5+c,1,1,\\"cream\\"),e(l+4-c,5+c,1,1,\\"cream\\");e(12,15,8,1,\\"yellow\\");return;case\\"wink\\":e(7,5,5,6,\\"cream\\"),e(19,8,5,1,\\"cream\\"),g(e);return;case\\"hello\\":for(const l of[7,19])e(l,8,1,2,\\"cream\\"),e(l+1,7,3,1,\\"cream\\"),e(l+4,8,1,2,\\"cream\\");e(12,13,8,1,\\"yellow\\"),e(13,14,6,2,\\"yellow\\");return;case\\"rest\\":q(e,A,r?1:6),g(e)}}const I=\\"data:image/webp;base64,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\\",L=\\"data:image/webp;base64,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\\";function k(e,t,n,A,f){return(r,l,c,o,a)=>{e.fillStyle=W[a],e.fillRect(t+r*A,n+l*f,c*A+.4,o*f+.4)}}const N={columns:14,rows:11},C={art(e,t){const n=Math.floor(t*5)%4;e(0,9,14,2,\\"green\\"),e(5,1,4,3,\\"yellow\\"),e(6,2,1,1,\\"dark\\"),e(8,2,1,1,\\"dark\\"),e(5,4,4,3,\\"red\\"),e(n%2?4:5,7,2,2,\\"blue\\"),e(n%2?8:7,7,2,2,\\"blue\\"),e(13-Math.floor(t*5)%14,8,1,1,\\"cream\\")},story(e,t){const n=Math.floor(t*6)%30;for(let A=0;A<4;A++){const f=Math.max(0,Math.min(A%2?7:10,n-A*8));f>0&&e(2,1+A*2.5,f,1,\\"cream\\")}},levels(e,t){const n=Math.floor(t*2)%6;e(0,9,14,2,\\"green\\"),[7,5,3,5].forEach((A,f)=>{f<n&&e(1+f*3,A,3,9-A,\\"brown\\")}),n>4&&(e(11,1,1,4,\\"cream\\"),e(12,1,2,2,\\"red\\"))},sound(e,t){for(let n=0;n<7;n++){const A=2+Math.round((Math.sin(t*6+n*1.3)*.5+.5)*7);e(n*2,10-A,1.4,A,n%2?\\"blue\\":\\"yellow\\")}},code(e,t){const n=Math.floor(t*4);for(let A=0;A<5;A++){const f=(A*7+n)%5;e(1+A%3,1+A*2,3+A*5%4,1,\\"pink\\"),f&&e(6+A%3,1+A*2,2+A*3%4,1,\\"green\\")}},tests(e,t){const n=Math.floor(t*2)%5;for(let A=0;A<4;A++)e(2,1+A*2.5,1.6,1.6,A<n?\\"green\\":\\"dim\\"),e(5,1.3+A*2.5,7-A%2*2,1,A<n?\\"cream\\":\\"dim\\")}},H=[[3,5],[4,6],[5,7],[6,6],[7,5],[8,4],[9,3],[10,2]],M=2.4;function U(e,t,n,A){switch(t){case\\"asking\\":e(5,1,4,1.5,\\"yellow\\"),e(8,2,1.6,3,\\"yellow\\"),e(6.4,4.5,2,1.5,\\"yellow\\"),e(6.4,6,1.6,1.5,\\"yellow\\"),e(6.4,8.4,1.6,1.6,\\"yellow\\");return;case\\"finished\\":for(const[f,r]of H)e(f,r,1.4,2.4,\\"green\\");return;case\\"checking\\":e(4,1,5,1,\\"green\\"),e(4,6,5,1,\\"green\\"),e(3,2,1,4,\\"green\\"),e(9,2,1,4,\\"green\\"),e(9,7,1.5,1.5,\\"green\\"),e(10.4,8.4,1.6,1.6,\\"green\\");return;case\\"waiting\\":for(let f=0;f<3;f++)e(2+f*4,4.5,2,2,Math.floor(A*2)%3===f?\\"blue\\":\\"dim\\");return;case\\"resting\\":C[n](e,M);return;case\\"working\\":C[n](e,A)}}function X(e,t,n,A){const f=n/j;e.drawImage(t,0,0,n,f);const r=v.x*n,l=v.y*f,c=v.width*n/S.columns,o=v.height*f/S.rows;e.fillStyle=T(A.face),e.fillRect(r,l,v.width*n,v.height*f);const a=k(e,r,l,c,o);P(a,A.face,A.t,A.look,A.still);for(let i=0;i<A.stars;i++)a(2.6+i*3.4,19,1,3,\\"yellow\\"),a(1.6+i*3.4,20,3,1,\\"yellow\\")}const x=4,w={x:.2444,y:.412,width:.5056,height:.3056};function F(e,t,n,A){const{x:f,y:r,width:l,height:c}=n;if(t){const u=t.naturalWidth/x;e.drawImage(t,A.shell*u,0,u,t.naturalHeight,f-l/2,r-c/2,l,c)}const o=f+(w.x-.5)*l,a=r+(w.y-.5)*c,i=w.width*l,s=w.height*c;e.fillStyle=\\"#241019\\",e.fillRect(o,a,i,s);const m=i/(N.columns+2),d=s/(N.rows+3);U(k(e,o+m,a+d,m,d),A.look,A.place,A.t)}function O(){return typeof window>\\"u\\"||typeof window.matchMedia!=\\"function\\"?null:window.matchMedia(\\"(prefers-reduced-motion: reduce)\\")}function y(){return O()?.matches??!1}const h={firstmate:.86,crewmate:.95,console:{width:.54,x:-.21,y:-.06},cartridge:{width:.26,x:.31,y:.12},slot:{width:.32,height:.09,y:.15},lift:.16,sendoffDelayMs:500,travelMs:1100},K=1.8/1.5,J=0;function D(e,t){const n=new Image;return n.addEventListener(\\"load\\",t),n.src=e,n}const p=e=>e.complete&&e.naturalWidth>0;function z(e){const t=document.createElement(\\"canvas\\");return t.setAttribute(\\"aria-hidden\\",\\"true\\"),t.style.width=\\"0px\\",t.style.height=\\"0px\\",e.append(t),(n,A)=>{const f=window.devicePixelRatio||1,r=Math.round(n*f),l=Math.round(A*f);(t.width!==r||t.height!==l)&&(t.width=r,t.height=l),t.style.width!==`${n}px`&&(t.style.width=`${n}px`),t.style.height!==`${A}px`&&(t.style.height=`${A}px`);const c=t.getContext(\\"2d\\");return c?.setTransform(f,0,0,f,0,0),c?.clearRect(0,0,n,A),c?.translate(n/2,A/2),c}}function Z(e,t,n,A){p(t.console)&&(e.save(),e.translate(n.x-n.width/2,n.y-n.width/j/2),X(e,t.console,n.width,{face:A.face,t:A.now/1e3,look:A.look,stars:0,still:A.still}),e.restore())}function V(e,t,n,A){p(t.shells)&&F(e,t.shells,{...n,height:n.width*K},{shell:J,look:\\"working\\",place:\\"art\\",t:A/1e3})}function Q(e,t){const n=z(e);return{host:e,draw(A,f){const r=e.clientWidth,l=n(r,r);if(!l)return;const c={x:0,y:0,width:r*h.firstmate};Z(l,t,c,{face:\\"rest\\",now:A,look:0,still:f})}}}function Y(e,t){const n=z(e);return{host:e,draw(A,f){const r=e.clientWidth,l=n(r,Math.ceil(r*K));l&&V(l,t,{x:0,y:0,width:r*h.crewmate},f?0:A)}}}function E(e){const{console:t,cartridge:n,lift:A}=h,f=e*e*(3-2*e);return{x:t.x+(n.x-t.x)*f,y:t.y+(n.y-t.y)*f-A*Math.sin(Math.PI*f)}}function B(e,t){const n=z(e);let A=Number.NaN;return{host:e,draw(f,r){const l=e.clientWidth,c=n(l,e.clientHeight);if(!c)return;Number.isNaN(A)&&(A=f+h.sendoffDelayMs);const o=r?1:Math.max(0,Math.min(1,(f-A)/h.travelMs)),{slot:a,cartridge:i}=h,s=E(o),m=o<1||r?0:f,d={x:s.x*l,y:s.y*l,width:i.width*l},u=(R,$,ee,Ae)=>{c.fillStyle=Ae,c.fillRect((i.x-a.width/2+R)*l,$*l,(a.width-2*R)*l,ee*l)};u(0,a.y-.025,.05,\\"#2b2530\\"),o>0&&o<.35&&V(c,t,d,m);const b=h.console;Z(c,t,{x:b.x*l,y:b.y*l,width:b.width*l},{face:\\"rest\\",now:f,look:o>0?2:0,still:r}),o>=.35&&V(c,t,d,m),u(0,a.y,a.height,\\"#4b4152\\"),u(0,a.y,.012,\\"#6d5f76\\")}}}function G(e){return e.offsetParent!==null&&getComputedStyle(e).visibility!==\\"hidden\\"}function _(e=document){const t=[...e.querySelectorAll(\\"[data-inf-stage]\\")];if(!t.length)return;for(const o of e.querySelectorAll(\\"[data-inf-stage-still]\\"))o.style.display=\\"none\\";const n=[],A={console:D(I,()=>c()),shells:D(L,()=>c())};for(const o of t){o.hidden=!1;const a=o.dataset.infStage;a===\\"firstmate\\"?n.push(Q(o,A)):a===\\"crewmate\\"?n.push(Y(o,A)):a===\\"sendoff\\"&&n.push(B(o,A))}const f=new Set(n.map(o=>o.host));let r=0;const l=()=>{if(r=0,y())return;const o=performance.now();for(const a of n)f.has(a.host)&&G(a.host)&&a.draw(o,!1);f.size&&(r=requestAnimationFrame(l))},c=()=>{if(y()){cancelAnimationFrame(r),r=0;const o=performance.now();for(const a of n)a.draw(o,!0)}else!r&&f.size&&(r=requestAnimationFrame(l))};if(typeof IntersectionObserver==\\"function\\"){const o=new IntersectionObserver(a=>{for(const i of a){const s=i.target;i.isIntersecting?f.add(s):f.delete(s)}c()});for(const a of n)o.observe(a.host)}typeof ResizeObserver==\\"function\\"&&new ResizeObserver(()=>{y()&&c()}).observe(e.body),window.matchMedia?.(\\"(prefers-reduced-motion: reduce)\\").addEventListener?.(\\"change\\",c),c()}_()})();"}');
   const sources = {
     map,
     stage
@@ -408154,7 +413831,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   function tagOf$1(node2) {
     return node2.name?.toLowerCase() ?? "";
   }
-  function words$4(node2) {
+  function words$5(node2) {
     const collect = (each) => {
       if (each.type === Text$1) return each.data ?? "";
       if (!isElement(each) || NON_COPY.has(tagOf$1(each))) return "";
@@ -408212,7 +413889,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   }
   function readTable(table, root2, html) {
     const [header, ...body] = rowsOf(table);
-    const headings = header ? cellsOf(header).slice(1).map(words$4) : [];
+    const headings = header ? cellsOf(header).slice(1).map(words$5) : [];
     if (headings.length < 2) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
@@ -408236,7 +413913,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     for (const row of body) {
       const cells = cellsOf(row);
       const option = hookValue(row.attribs, "option");
-      const shown = words$4(cells[0] ?? row);
+      const shown = words$5(cells[0] ?? row);
       const name = shown || "a row";
       if (!option) {
         return {
@@ -408776,7 +414453,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     border-color: var(--control-edge);
   }
   select:open::picker-icon {
-    rotate: 180deg;
+    rotate: 180deg; /* physical: it flips up, the same both ways */
   }
   :where(select option) {
     box-sizing: border-box;
@@ -410363,9 +416040,9 @@ a:hover {
   /* The one thing to press in a demo: big, with a raised edge that goes down under the hand. */
   button.inf-go {
     min-height: 52px; padding: 0 var(--space-5); font-size: var(--text-md);
-    background: var(--bg-3); border-color: var(--line-2); box-shadow: 0 4px 0 var(--line-2); margin-bottom: 4px;
+    background: var(--bg-3); border-color: var(--control-edge); box-shadow: 0 4px 0 var(--control-edge); margin-bottom: 4px;
   }
-  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-2); }
+  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--control-edge); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;
@@ -410610,7 +416287,7 @@ ${CARD_MAXIMIZED_STYLE}`;
       block(19, -2, 2, 2, "#5fd6b0", 1)
     ].join("");
   }
-  const words$3 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
+  const words$4 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
   const PICTURE = { width: 520, height: 212 };
   const FIRSTMATE = { x: 263, y: 88, size: 176 };
   const CREWMATE = { x: 374, y: 20, size: 30 };
@@ -410624,15 +416301,15 @@ ${CARD_MAXIMIZED_STYLE}`;
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
 <g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 150)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
-${words$3(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
-<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$3(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
+${words$4(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
+<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$4(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
-${words$3(12, 88, 112, 98, said.activity)}
+${words$4(12, 88, 112, 98, said.activity)}
 <path data-look="crew" data-inf-stage-still d="M366 11h16v18h-3v-2h-10v2h-3zM369 15h10v7h-10z" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
-${words$3(402, 88, 112, 98, said.tasks)}</g>
+${words$4(402, 88, 112, 98, said.tasks)}</g>
 </svg>
 <div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
 <div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
@@ -410803,12 +416480,12 @@ ${startersHtml()}`;
     more: number().int().nonnegative()
   });
   const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
-  const line = { id: string(), at: number() };
+  const line$1 = { id: string(), at: number() };
   const crewLineSchema = discriminatedUnion("kind", [
     /** The brief the crewmate ran from, folded to one line. */
-    object({ kind: literal("brief"), ...line, text: string() }),
+    object({ kind: literal("brief"), ...line$1, text: string() }),
     /** The crewmate's own words. */
-    object({ kind: literal("said"), ...line, text: string() }),
+    object({ kind: literal("said"), ...line$1, text: string() }),
     /**
      * A call to a tool, in two lines: the tool, its target and the line the
      * crewmate wrote to say what it does; then its result, folded. Null
@@ -410816,7 +416493,7 @@ ${startersHtml()}`;
      */
     object({
       kind: literal("tool"),
-      ...line,
+      ...line$1,
       name: string(),
       /** The call's main argument in one line: a path in the working copy, a command, a page. */
       target: string(),
@@ -410828,7 +416505,7 @@ ${startersHtml()}`;
     /** A line the crewmate was told, and by whom; queued until its session holds it. */
     object({
       kind: literal("sent"),
-      ...line,
+      ...line$1,
       from: crewSenderSchema,
       text: string(),
       queued: boolean(),
@@ -410848,24 +416525,24 @@ ${startersHtml()}`;
     /** The plan it reported with a progress note. */
     object({
       kind: literal("plan"),
-      ...line,
+      ...line$1,
       text: string(),
       items: array(object({ label: string(), state: planItemStateSchema }))
     }),
-    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
+    object({ kind: literal("report"), ...line$1, summary: string(), text: string() }),
     /** A card it put up; its id when the call named one. */
     object({
       kind: literal("card"),
-      ...line,
+      ...line$1,
       title: string(),
       cardId: string().nullable()
     }),
     /** The pull request it opened. */
-    object({ kind: literal("change"), ...line, title: string() }),
-    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
-    object({ kind: literal("compacted"), ...line }),
+    object({ kind: literal("change"), ...line$1, title: string() }),
+    object({ kind: literal("stopped"), ...line$1, by: crewSenderSchema }),
+    object({ kind: literal("compacted"), ...line$1 }),
     /** A turn the model could not finish, in its error's words. */
-    object({ kind: literal("failed"), ...line, text: string() })
+    object({ kind: literal("failed"), ...line$1, text: string() })
   ]);
   const crewTranscriptSchema = object({
     taskId: string(),
@@ -414659,7 +420336,7 @@ ${startersHtml()}`;
     "reader_timeout",
     "reader_unreadable"
   ];
-  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command) => !command.includes("\0"));
+  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command2) => !command2.includes("\0"));
   union([
     object({
       ok: literal(true),
@@ -416166,6 +421843,99 @@ ${startersHtml()}`;
       removed: number().optional()
     }).optional(),
     told: literal(true).optional()
+  });
+  const GAME_CHECK_KINDS = ["build", "rules", "play", "look"];
+  const GAME_CHECK_SECONDS = { most: 900 };
+  const id$1 = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lower-case words joined by hyphens").max(64);
+  const command = string().trim().min(1).max(2e3);
+  const words$3 = string().trim().min(1).max(200);
+  const planFile = string().max(300).regex(/^[\w-][\w .-]*(?:\/[\w-][\w .-]*)*\.json$/, "name a .json file inside the game's folder");
+  const checkShape = strictObject({
+    id: id$1,
+    kind: _enum(GAME_CHECK_KINDS),
+    /** What it proves, in words the player's side of the game would use. */
+    what: words$3,
+    /** The command, run from the game's folder. Exit code 0 passes. */
+    run: command.optional(),
+    /** Instead of a command: a play plan HeyGM's own playtester plays (docs/playtest.md). */
+    plan: planFile.optional(),
+    /**
+     * The same check on a game broken on purpose. It must fail, or the check
+     * cannot tell a good game from a broken one.
+     */
+    mustFail: command.optional(),
+    seconds: number().int().min(1).max(GAME_CHECK_SECONDS.most).optional(),
+    /** The computers it can run on; absent, all of them. */
+    os: array(_enum(["windows", "linux", "macos"])).min(1).optional()
+  });
+  const gameMapCheckSchema = checkShape.superRefine((check, context) => {
+    const say = (path, message) => context.addIssue({ code: "custom", path: [path], message });
+    if (check.run === void 0 === (check.plan === void 0))
+      say("run", "give a check one of run or plan");
+    if (check.plan === void 0) return;
+    if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
+    for (const key of ["mustFail", "seconds"])
+      if (check[key] !== void 0) say(key, "a plan has no use for it");
+  });
+  strictObject({
+    version: literal(1),
+    /** The command that opens the game for a person. */
+    start: command.optional(),
+    checks: array(gameMapCheckSchema).min(1).max(20),
+    /** One entry for each thing a player can do, and the checks that cover it. */
+    actions: array(strictObject({ id: id$1, does: words$3, checks: array(id$1).max(20) })).max(100).optional()
+  }).superRefine((map2, context) => {
+    const known = /* @__PURE__ */ new Set();
+    map2.checks.forEach((check, index) => {
+      if (known.has(check.id))
+        context.addIssue({
+          code: "custom",
+          path: ["checks", index, "id"],
+          // i18n-exempt: served to the crewmate as a tool answer
+          message: `the id ${check.id} is used twice`
+        });
+      known.add(check.id);
+    });
+    map2.actions?.forEach((action, index) => {
+      for (const check of action.checks)
+        if (!known.has(check))
+          context.addIssue({
+            code: "custom",
+            path: ["actions", index, "checks"],
+            // i18n-exempt: served to the crewmate as a tool answer
+            message: `no check has the id ${check}`
+          });
+    });
+  });
+  const GAME_NOTEBOOK_LIMITS = { facts: 40, says: 400, files: 40 };
+  const gameAreaSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(40);
+  const line = string().trim().min(1).max(GAME_NOTEBOOK_LIMITS.says);
+  const gameFactSchema = object({
+    id: gameAreaSchema,
+    says: line,
+    why: line.optional(),
+    /** Whether the person decided it, or a helper did while building. */
+    from: _enum(["person", "helper"]),
+    /** The key of the task that wrote it, or empty when the person changed it on the game's page. */
+    task: string().max(100),
+    at: string().max(40)
+  });
+  const gameNotebookPageSchema = object({
+    version: literal(1),
+    revision: number().int().positive(),
+    /** The game's files this area covers, from its root; one ending in / is a whole folder. */
+    files: array(string().min(1).max(300)).max(GAME_NOTEBOOK_LIMITS.files),
+    facts: array(gameFactSchema).max(GAME_NOTEBOOK_LIMITS.facts)
+  });
+  array(
+    object({ area: gameAreaSchema, page: gameNotebookPageSchema.nullable() })
+  );
+  strictObject({
+    area: gameAreaSchema,
+    revision: number().int().positive(),
+    id: gameAreaSchema,
+    says: line.optional(),
+    why: line.optional()
   });
   const CARD_SECTION_PLACES = [
     "why",

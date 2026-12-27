@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { limitBand } from "@shared/limitBand";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useDictationField } from "../app/dictationField";
 import { useShellStore } from "../app/store";
 import { VoiceNotice } from "../app/VoiceNotice";
@@ -10,19 +10,19 @@ import { ComposerCount } from "../design/core/ComposerField";
 import { AddFilesButton, type FileIntake, useFileDrop } from "../design/core/FileControls";
 import { DictationMark } from "../design/voice/VoiceInput";
 import { isView } from "../devices/viewWords";
+import { type AddedFile, readFiles, useFilePicker } from "./addedFiles";
 
 /** Whether someone is talking, or their words are still coming: nothing moves on until they land. */
 export const useTalking = () => useShellStore((s) => s.recording || s.transcribing);
 
-/** Asks for a file on this computer, and gives its path to the box. */
-export const pickFile = (onAttach: (paths: string[]) => void) =>
-  void window.heygm.app
-    .chooseFile()
-    .then((path) => path && onAttach([path]))
-    .catch(() => {});
-
 /** Words past a box's limit are kept and said to be too long, never cut. */
 export const fits = (text: string, max: number) => text.trim().length <= max;
+
+const SEND = (
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path d="M9 2h2v2h2v2h2v2h2v2h-4V8h-2v10H9V8H7v2H3V8h2V6h2V4h2z" />
+  </svg>
+);
 
 const MIC = (
   <svg
@@ -54,7 +54,7 @@ export function TextBox({
   rows = 1,
   onEnter,
   onAttach,
-  plus = true,
+  onSend,
   autoFocus = false,
   marker,
   describedBy,
@@ -67,10 +67,10 @@ export function TextBox({
   rows?: number;
   /** What Enter does in a one-line box; the box's form is sent without it. */
   onEnter?: () => void;
-  /** Takes the paths of chosen or dropped files; a box without it takes none. */
-  onAttach?: (paths: string[]) => void;
-  /** The plus button; false where a button with words does the same beside the box. */
-  plus?: boolean;
+  /** Takes the chosen or dropped files; a box without it takes none. */
+  onAttach?: (files: AddedFile[]) => void;
+  /** Sends the box's words, from its own button and from Enter. Shift+Enter starts a new line. */
+  onSend?: () => void;
   autoFocus?: boolean;
   /** The box's own `data-game-text`, for a journey to find it. */
   marker: string;
@@ -83,17 +83,21 @@ export function TextBox({
   // A file's path is on this computer, so a window onto another one offers none.
   const remote = useShellStore((s) => isView(s.thisMac));
   const length = value.trim().length;
-  const oneLine = rows === 1;
+  const oneLine = rows === 1 && !onSend;
+  const [problem, setProblem] = useState<string | null>(null);
+  const take = (files: File[]) => {
+    setProblem(null);
+    void readFiles(files).then(({ added, problem }) => {
+      setProblem(problem);
+      if (added.length) onAttach?.(added);
+    });
+  };
+  const picker = useFilePicker(take);
   const intake: FileIntake | undefined =
     onAttach && !remote
       ? {
-          onFiles: (files) =>
-            void Promise.all(files.map((file) => window.heygm.files.dropped(file)))
-              .then((found) =>
-                onAttach(found.flatMap((one) => (one.kind === "regular" ? [one.path] : []))),
-              )
-              .catch(() => {}),
-          onPick: () => pickFile(onAttach),
+          onFiles: take,
+          onPick: picker.open,
           pending: [],
           onCancel: () => {},
           status: "",
@@ -109,6 +113,8 @@ export function TextBox({
       {...drop.handlers}
     >
       <div className="fm-game-box-row">
+        {intake && picker.input}
+        {intake && <AddFilesButton intake={intake} size={40} label={m.gameAttach()} />}
         <textarea
           ref={field}
           id={id}
@@ -127,17 +133,19 @@ export function TextBox({
           }
           onKeyDown={(event) => {
             if (dictation.keyDown(event)) return;
-            if (!oneLine || event.key !== "Enter" || event.nativeEvent.isComposing) return;
+            if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+            if (!oneLine && (!onSend || event.shiftKey)) return;
             event.preventDefault();
             if (dictation.recording || dictation.transcribing) return;
-            if (onEnter) onEnter();
+            if (onSend) onSend();
+            else if (onEnter) onEnter();
             else event.currentTarget.form?.requestSubmit();
           }}
         />
-        {intake && plus && <AddFilesButton intake={intake} />}
         {canTalk && !onCall && !dictation.recording && (
           <IconButton
             label={m.gameSpeak()}
+            size={40}
             data-game-speak=""
             onClick={() => {
               // The words go to the box that has the focus.
@@ -146,6 +154,11 @@ export function TextBox({
             }}
           >
             {MIC}
+          </IconButton>
+        )}
+        {onSend && (
+          <IconButton label={m.gameSend()} size={40} data-game-send="" onClick={onSend}>
+            {SEND}
           </IconButton>
         )}
       </div>
@@ -162,6 +175,11 @@ export function TextBox({
       <p className="fm-game-error" role="status">
         {length > max && m.gameTooLong()}
       </p>
+      {problem && (
+        <p className="fm-game-error" role="alert" data-game-file-problem="">
+          {problem}
+        </p>
+      )}
       {limitBand(length, max) !== "none" && (
         <p className="fm-game-small" data-game-limit={limitBand(length, max)}>
           <ComposerCount length={length} max={max} />

@@ -16,7 +16,10 @@ export const STUDIO = {
 
 const MINUTE = 60_000;
 
-/** A studio part way through a game: a question, a problem, news, and work in every state. */
+/**
+ * A studio part way through a game: a question, a problem, news, and work in every state.
+ * @journey-area src/renderer/src/app/work/
+ */
 export function seedStudio(
   userDataDir: string,
   { question = true, problem = true }: { question?: boolean; problem?: boolean } = {},

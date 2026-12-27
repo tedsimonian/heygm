@@ -1,14 +1,7 @@
 import { isPreviewBody } from "@shared/cards";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
-import {
-  STAGE_GREETING_ANSWER,
-  STAGE_GREETING_STARTERS,
-  STAGE_GREETING_STARTERS_LEAD,
-  STAGE_GREETING_SUB,
-  STAGE_GREETING_TITLE,
-  stageGreetingStarters,
-} from "@shared/stageGreeting";
+import { STAGE_GREETING_ANSWER, STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import {
   appBodyOf,
   WELCOME_BODY,
@@ -174,37 +167,24 @@ describe("the welcome in another language", () => {
   });
 });
 
-// Source: user feedback that the first answer hid behind the welcome (INF-9573, part stage-greeting).
-describe("the stage greeting", () => {
-  afterEach(() => setCurrentLanguage("en"));
-
-  it("holds the approved English heading, subtitle, outcome starters and first-mate context words", () => {
-    expect(STAGE_GREETING_TITLE).toBe("What should we work on first?");
-    expect(STAGE_GREETING_SUB).toBe("Tell me in the message box.");
-    expect(STAGE_GREETING_STARTERS_LEAD).toBe("Or start with one:");
-    expect(STAGE_GREETING_STARTERS).toEqual([
-      { id: "build", label: "Build something new", words: "Build me " },
-      { id: "folder", label: "Work in a folder on my computer", words: "Work in the folder " },
-      { id: "clone", label: "Clone a project", words: "Clone the project at " },
-      { id: "find", label: "Find something out", words: "Find out " },
-    ]);
-    expect(STAGE_GREETING_ANSWER).toContain(STAGE_GREETING_SUB);
-    expect(STAGE_GREETING_ANSWER).toContain(STAGE_GREETING_STARTERS_LEAD);
-    for (const starter of STAGE_GREETING_STARTERS) {
-      expect(STAGE_GREETING_ANSWER).toContain(starter.label);
-    }
+// Source: the start screen the person approved in place of the four starters (docs/first-launch.md, "The first game").
+describe("the first game's start, as the first mate is told of it", () => {
+  it("holds the heading, each way to start, and what sending words asks", () => {
+    expect(STAGE_GREETING_TITLE).toBe("What game shall we make?");
+    for (const words of [
+      "Start from an idea",
+      "Start from an existing game",
+      "Help me find an idea",
+      "Shall I make this into a game?",
+      "No, just talk",
+    ])
+      expect(STAGE_GREETING_ANSWER).toContain(words);
     expect(STAGE_GREETING_ANSWER).not.toMatch(/<(svg|script|button)/);
   });
 
-  it("words its starters in the window's language", () => {
-    setCurrentLanguage("en-XA");
-    const starters = stageGreetingStarters();
-    expect(starters.map((s) => s.label)).toEqual([
-      m.welcomeStarterBuild(),
-      m.welcomeStarterFolder(),
-      m.welcomeStarterClone(),
-      m.welcomeStarterFind(),
-    ]);
-    expect(starters[0].words).toBe(m.welcomeStarterBuildWords());
+  it("stays English for the first mate in a window that speaks another language", () => {
+    setCurrentLanguage("de");
+    expect(STAGE_GREETING_TITLE).not.toBe(m.gameNewTitle());
+    setCurrentLanguage("en");
   });
 });

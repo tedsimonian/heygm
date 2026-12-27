@@ -1,13 +1,24 @@
 import { GAME_PITCH_MAX, type GameGenre } from "@shared/game/answers";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
-import { useShellStore } from "../app/store";
 import { Button } from "../design";
-import { isView } from "../devices/viewWords";
+import type { AddedFile } from "./addedFiles";
 import { IDEAS } from "./gameWords";
-import { pickFile, TextBox } from "./TextBox";
+import { TextBox } from "./TextBox";
 
 export type Idea = { text: string; genre?: GameGenre };
+
+/**
+ * An idea to start from never takes away the person's own words: it goes
+ * below them, and the next one picked takes the place of the last.
+ */
+export function withIdea(idea: string, one: (typeof IDEAS)[number]): Idea {
+  const last = IDEAS.map(({ words }) => words()).find(
+    (words) => idea === words || idea.endsWith(`\n${words}`),
+  );
+  const own = (last ? idea.slice(0, -last.length) : idea).trimEnd();
+  return own ? { text: `${own}\n${one.words()}` } : { text: one.words(), genre: one.genre };
+}
 
 /** The person's idea in their own words, with small ideas to start from when they have none. */
 export function IdeaBox({
@@ -23,18 +34,9 @@ export function IdeaBox({
   showIdeas?: boolean;
   autoFocus?: boolean;
   onIdea: (idea: Idea) => void;
-  onAttach: (paths: string[]) => void;
+  onAttach: (files: AddedFile[]) => void;
 }) {
-  // A file's path is on this computer, so a window onto another one offers none.
-  const remote = useShellStore((s) => isView(s.thisMac));
-  const ideas = IDEAS.map((one) => one.words());
-  // An idea to start from never takes away the person's own words: it goes below them.
-  // The next one picked takes the place of the last.
-  const start = (one: (typeof IDEAS)[number]) => {
-    const last = ideas.find((words) => idea === words || idea.endsWith(`\n${words}`));
-    const own = (last ? idea.slice(0, -last.length) : idea).trimEnd();
-    onIdea(own ? { text: `${own}\n${one.words()}` } : { text: one.words(), genre: one.genre });
-  };
+  const start = (one: (typeof IDEAS)[number]) => onIdea(withIdea(idea, one));
   const [from, setFrom] = useState(showIdeas ? 0 : null);
   const shown = from === null ? [] : [0, 1, 2].map((n) => IDEAS[(from + n) % IDEAS.length]);
   return (
@@ -49,7 +51,6 @@ export function IdeaBox({
         autoFocus={autoFocus ?? false}
         onChange={(text) => onIdea({ text })}
         onAttach={onAttach}
-        plus={false}
       />
       {from !== null && (
         <div className="fm-game-options" data-columns="3">
@@ -71,16 +72,6 @@ export function IdeaBox({
         </div>
       )}
       <div className="fm-game-actions">
-        {!remote && (
-          <Button
-            type="button"
-            variant="secondary"
-            data-game-attach=""
-            onClick={() => pickFile(onAttach)}
-          >
-            {m.gameAttach()}
-          </Button>
-        )}
         <Button
           type="button"
           variant="ghost"
