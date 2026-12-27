@@ -58,7 +58,11 @@ export function finishAnthropicStream(
   writeAnthropicEvent(res, "message_delta", {
     type: "message_delta",
     delta: { stop_reason: stopReason, stop_sequence: null },
-    usage: { output_tokens: outputTokens },
+    // Every real reply lists its own sampling once; a reader must not take it for another model's.
+    usage: {
+      output_tokens: outputTokens,
+      iterations: [{ type: "message", output_tokens: outputTokens }],
+    },
   });
   writeAnthropicEvent(res, "message_stop", { type: "message_stop" });
   res.end();

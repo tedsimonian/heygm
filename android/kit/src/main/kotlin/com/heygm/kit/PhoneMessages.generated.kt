@@ -938,6 +938,7 @@ object PhoneMessages {
     fun `cardConsentUsesLine`(`integration`: String, `names`: String): String = PhoneWords.format("cardConsentUsesLine", listOf(`integration`, `names`))
     fun `cardConsentUsesWhy`(`why`: String): String = PhoneWords.format("cardConsentUsesWhy", listOf(`why`))
     fun `cardContributionUncredited`(`count`: Int): String = PhoneWords.format("cardContributionUncredited", listOf(`count`), count = `count`)
+    fun `cardCostClosedTask`(`limit`: String, `spent`: String, `task`: String): String = PhoneWords.format("cardCostClosedTask", listOf(`limit`, `spent`, `task`))
     fun `cardCreditsKeepWaiting`(): String = PhoneWords.format("cardCreditsKeepWaiting", listOf())
     fun `cardCrewRefusedHeld`(): String = PhoneWords.format("cardCrewRefusedHeld", listOf())
     fun `cardCrewRefusedKeep`(): String = PhoneWords.format("cardCrewRefusedKeep", listOf())

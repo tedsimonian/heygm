@@ -882,6 +882,7 @@
 "cardConsentUses" = "Używa";
 "cardConsentUsesLine" = "Używa integracji %1$@: %2$@";
 "cardConsentUsesWhy" = "Dlaczego, jej słowami: „%1$@”";
+"cardCostClosedTask" = "Zamknięte zadanie „%3$@” i praca, która z niego wynikła, kosztowały około %2$@, czyli więcej niż ich limit %1$@.";
 "cardCreditsKeepWaiting" = "Czekaj dalej";
 "cardCrewRefusedHeld" = "Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.";
 "cardCrewRefusedKeep" = "Zostaw zablokowane";

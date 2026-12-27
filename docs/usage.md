@@ -132,7 +132,12 @@ A price arriving during text or a running tool is not a turn boundary; queued ch
 Result-boundary charges follow the ordinary failure classification, and cost rounding uses the client's cumulative counter scale rather than only a small turn delta.
 Counters and prices never match calls by equal amounts or arrival-time guesses.
 A resumed attachment gets a fresh receiver route and request set, without replaying earlier session-file rows.
-Calls without a usable ID or streamed completion, model-label mismatches and advisor iterations whose price cannot be split remain on the ordinary terminal path.
+Calls without a usable ID or streamed completion,
+model-label mismatches and replies listing another model's iterations (an advisor's,
+a fallback's),
+whose price cannot be split,
+remain on the ordinary terminal path.
+Claude lists a reply's own sampling as a `message` iteration on every reply, which leaves nothing to split, so such a reply is priced live (`ClaudeCallUsage`).
 The ordinary result normalizer keeps its cumulative-counter and restart rules; live recording does not replace it or fetch a second total.
 A failed or interrupted turn still records the measured calls and its final unrecorded remainder.
 
@@ -475,7 +480,10 @@ An open record refreshes after model responses (including a part's), project con
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
 - What a task spends is its own ledger records and those of every task under it, its parts, pieces and review included (`CostLimitStore.familySpend`); the first mate's own conversation counts against no task.
-- After each model response is recorded, `CostLimits.recorded` walks from the outermost open task down and holds the first whose family spend reached its limit.
+- After each model response is recorded, `CostLimits.recorded` walks from the outermost task down and holds the first whose family spend reached its limit.
+  A closed task counts too, such as a plan closed once it was approved, so its rounds share one limit with it.
+  A closed task takes no answer, so the outermost open task under it is held in its place, and the card names the closed one.
+  Allow more, or an amount in the captain's words, then sets the closed task's limit, so the next round asks only past the new one; No limit covers the held task alone.
   A task whose limit is no limit, or whose captain's words passed the `cost-limit` hold (`docs/delivery-rigor.md`, "The holds"), is skipped.
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").

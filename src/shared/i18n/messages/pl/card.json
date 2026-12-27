@@ -356,6 +356,7 @@
     "many": "{count} commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby",
     "other": "{count} commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby"
   },
+  "cardCostClosedTask": "Zamknięte zadanie „{task}” i praca, która z niego wynikła, kosztowały około {spent}, czyli więcej niż ich limit {limit}.",
   "cardCreditsKeepWaiting": "Czekaj dalej",
   "cardCrewRefusedHeld": "Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.",
   "cardCrewRefusedKeep": "Zostaw zablokowane",

@@ -882,6 +882,7 @@
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "使用 %1$@：%2$@";
 "cardConsentUsesWhy" = "原因，用它自己的話說：「%1$@」";
+"cardCostClosedTask" = "已關閉的任務「%3$@」和由它產生的工作共花費約 %2$@，超過了 %1$@ 的上限。";
 "cardCreditsKeepWaiting" = "繼續等待";
 "cardCrewRefusedHeld" = "在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。暫停或移除帳戶仍在設定中進行。";
 "cardCrewRefusedKeep" = "繼續保留";

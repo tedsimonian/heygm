@@ -302,6 +302,7 @@
     "plural": "count",
     "other": "{count} 個提交未計入任何人名下：其作者或提交者地址不屬於任何人"
   },
+  "cardCostClosedTask": "已關閉的任務「{task}」和由它產生的工作共花費約 {spent}，超過了 {limit} 的上限。",
   "cardCreditsKeepWaiting": "繼續等待",
   "cardCrewRefusedHeld": "在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。暫停或移除帳戶仍在設定中進行。",
   "cardCrewRefusedKeep": "繼續保留",

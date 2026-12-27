@@ -356,6 +356,7 @@
     "many": "{count} commitu není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě",
     "other": "{count} commitů není nikomu připsáno: adresa jejich autora nebo commitera nepatří žádné osobě"
   },
+  "cardCostClosedTask": "Uzavřený úkol „{task}“ a práce, která z něj vzešla, stály asi {spent}, což je víc než jejich limit {limit}.",
   "cardCreditsKeepWaiting": "Čekat dál",
   "cardCrewRefusedHeld": "Na tomto účtu se nespustí žádná nová práce posádky a práce posádky, která už na něm je, počká, dokud ji neobnovíte. Pozastavit nebo odebrat účet můžete i nadále v Nastavení.",
   "cardCrewRefusedKeep": "Nechat zadržené",

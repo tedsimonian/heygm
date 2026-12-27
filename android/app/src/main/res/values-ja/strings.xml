@@ -1038,6 +1038,7 @@
     <plurals name="cardContributionUncredited">
         <item quantity="other">%1$s 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません</item>
     </plurals>
+    <string name="cardCostClosedTask">完了したタスク「%3$s」とそこから生まれた作業が、合わせて約%2$sを使い、上限の%1$sを超えました。</string>
     <string name="cardCreditsKeepWaiting">このまま待つ</string>
     <string name="cardCrewRefusedHeld">再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。</string>
     <string name="cardCrewRefusedKeep">保留のままにする</string>
