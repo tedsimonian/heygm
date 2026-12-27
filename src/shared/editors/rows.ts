@@ -58,12 +58,15 @@ export const withPicks = (fields: readonly Field[], data: Json): Field[] =>
 export const isBare = (field: Field): boolean => field.fields?.[0]?.key === "/";
 export const holdsRow = (field: Field, row: Json): boolean => isBare(field) || isObject(row);
 
-export const kindOf = (field: Field, row: Json): NonNullable<Field["kinds"]>[number] | undefined =>
+export const rowKindOf = (
+  field: Field,
+  row: Json,
+): NonNullable<Field["kinds"]>[number] | undefined =>
   field.kinds?.find(({ value }) => value === valueAt(row, placeOf(field.by ?? KIND_KEY)));
 /** Every field one row has: those of all rows, then those of its kind. */
 export const fieldsOfRow = (field: Field, row: Json): Field[] => [
   ...(field.fields ?? []),
-  ...(kindOf(field, row)?.fields ?? []),
+  ...(rowKindOf(field, row)?.fields ?? []),
 ];
 
 const filled = (row: Json, fields: readonly Field[]): Json =>
@@ -88,7 +91,7 @@ export function ofKind(field: Field, row: Json, kind: string | undefined): Json 
   const next = field.kinds?.find(({ value }) => value === kind);
   const stays = new Set([...(field.fields ?? []), ...(next?.fields ?? [])].map(({ key }) => key));
   let held = row;
-  for (const { key } of kindOf(field, row)?.fields ?? [])
+  for (const { key } of rowKindOf(field, row)?.fields ?? [])
     if (!stays.has(key)) held = withValue(held, placeOf(key), undefined) ?? held;
   if (next) held = withValue(held, placeOf(field.by ?? KIND_KEY), next.value) ?? held;
   return filled(held, [...(field.fields ?? []), ...(next?.fields ?? [])]);
@@ -99,7 +102,7 @@ export function shownAs(field: Field, value: Json | undefined): string {
   if (field.kind === "list" && Array.isArray(value))
     return value
       .map((row) => {
-        const kind = kindOf(field, row);
+        const kind = rowKindOf(field, row);
         const [first] = fieldsOfRow(field, row);
         return kind?.label ?? (first ? shownAs(first, valueAt(row, placeOf(first.key))) : "");
       })

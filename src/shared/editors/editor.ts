@@ -17,7 +17,7 @@ import {
   insideOf,
   readComponent,
 } from "./parts";
-import { holdsRow, kindOf, withPicks } from "./rows";
+import { holdsRow, rowKindOf, withPicks } from "./rows";
 
 /**
  * An editor (docs/game-editors.md): a screen a helper makes for one system of a
@@ -191,7 +191,7 @@ function valueProblem(field: Field, record: Json, id: string): string | undefine
   if (field.kind !== "list" || !Array.isArray(held)) return undefined;
   for (const row of held) {
     if (!holdsRow(field, row)) return WRONG.kind(field, id);
-    const kind = kindOf(field, row);
+    const kind = rowKindOf(field, row);
     if (field.kinds && !kind) return WRONG.noKind(field, id);
     for (const inside of [...(field.fields ?? []), ...(kind?.fields ?? [])]) {
       const wrong = valueProblem(inside, row, `${field.key} of ${id}`);
@@ -213,7 +213,7 @@ function lostLinks(field: Field, record: Json, id: string): string[] {
       : [WRONG.gone(field, id, held)];
   if (field.kind !== "list" || !Array.isArray(held)) return [];
   return held.flatMap((row) =>
-    [...(field.fields ?? []), ...(kindOf(field, row)?.fields ?? [])].flatMap((inside) =>
+    [...(field.fields ?? []), ...(rowKindOf(field, row)?.fields ?? [])].flatMap((inside) =>
       lostLinks(inside, row, id),
     ),
   );

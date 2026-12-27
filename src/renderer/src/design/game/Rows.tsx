@@ -1,7 +1,7 @@
 import type { Json } from "@shared/editors/data";
 import { numberOf, placeOf, valueAt } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
-import { fieldsOfRow, kindOf, newRow, ofKind, shownAs } from "@shared/editors/rows";
+import { fieldsOfRow, newRow, ofKind, rowKindOf, shownAs } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../core/Button";
@@ -39,7 +39,7 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
       {rows.map((row, n) => {
         const called = `${field.label} ${n + 1}`;
         const fields = fieldsOfRow(list, row);
-        const kind = kindOf(list, row);
+        const kind = rowKindOf(list, row);
         // A row with kinds is headed by its kind, any other by its first field.
         const heads = !field.kinds && fields[0]?.kind !== "list" && !fields[0]?.optional;
         const [head, rest] = heads ? [fields.slice(0, 1), fields.slice(1)] : [[], fields];
