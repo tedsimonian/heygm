@@ -5,10 +5,13 @@ The person writes and approves it, AI may suggest, and everyone who builds the g
 
 ## Pages
 
-A page has a kind: rules, character, place, group, item, term, lore, secret, scene or note (`STORY_PAGE_KINDS`, `src/shared/story/types.ts`).
-Every page holds a name, other names, text, facts and connections to other pages, each with the person's own words for how they are connected.
-A fact is true, or only believed by people in the story, so a helper never states a rumor as the truth.
-A place also holds clues a player can find there, and a secret names the scene where the player learns it.
+A page has a kind: rules, character, place, group, item, term, lore, secret, scene, cast or note (`STORY_PAGE_KINDS`, `src/shared/story/types.ts`).
+Every page holds a name, other names, text, what must stay true and connections to other pages, each with the person's own words for how they are connected.
+What must stay true is a short list of statements, each true or only believed by people in the story, so a helper never states a rumor as the truth.
+A character, place, group, item, term or lore page holds things a player can find, and each one hints at a secret, is wrong about it, or stands on its own.
+A secret names the scene where the player learns it, when a scene tells it.
+A character or group holds lines, each with what must be so for it to be said.
+A cast holds the parts and rules the game makes strangers from.
 A scene holds what happens, its steps, its script, when it plays, what playing it changes, and choices.
 A choice names the scene it leads to, when it is offered, what it changes, and how the game shows it noticed.
 A note is the person's alone: no model and no helper ever reads it.
@@ -17,13 +20,16 @@ The outline holds the chapters, their scenes in order, and what the game remembe
 
 ## The screen
 
-The Story screen (`src/renderer/src/story/StoryScreen.tsx`) opens on the storyboard:
+The Story screen (`src/renderer/src/story/StoryScreen.tsx`) has one tab for each tool this game uses, with Write first and World last.
+It opens on the first of its tools; a story with none opens on Write while it is empty or holds the one-page story, and on World otherwise.
+
+Scenes is the storyboard:
 a strip of scenes for each chapter,
 each with its opening words,
 the choice that leads to it,
 and a lamp that says Approved or Waits for you.
 World holds every other page in one short list for each kind, and a row opens in place before its page does.
-One line above both counts what waits for the person's approval.
+One line above Scenes and World counts what waits for the person's approval.
 
 A page opens to be read, with story names as links and, for a scene, the player's choices or the scene that follows as buttons.
 Under the words are Approve, Edit the words, Help me write and More; More holds the clash check, what the game remembers, where the page is named, what was made with it, and taking it out.
@@ -34,6 +40,50 @@ Edit chapters opens the outline: chapter names, their scenes, and what the game 
 A new scene goes last in the last chapter.
 Find, in the top bar, opens any page by its name.
 
+## Tools
+
+"How does your game tell its story?" (`src/renderer/src/story/Ways.tsx`) lists four ways, and each one ticked adds its tab: Scenes, Things to find, Lines and Made-up people.
+Change tools opens the same list later.
+A tool put away keeps its words, and ticking it again shows them.
+Until somebody picks, `storyTools` (`src/shared/story/types.ts`) shows the tools that hold something.
+The first mate can pick them with the `story` tool's `tells`, and only while the person has not.
+
+### Write
+
+Write is one page for the whole story (`main` in the outline).
+Beside its words stand what must stay true, what belongs in the game, and what the page is connected to.
+
+"Find them in my words" sends the page to the writing model once, and the screen names the model beside the button.
+It answers with statements that must stay true and with sentences that belong on another page as something to find.
+Each waits as a suggestion of its own: Keep or Add it puts it in the draft, and Not this puts it away.
+A sentence for another page counts only when it stands on this page word for word.
+A person can also write a statement of their own.
+
+A connection fills itself in when two names stand in one sentence, and shows that sentence as the reason (`togetherIn`, `src/shared/story/card.ts`).
+A person can add one in their own words.
+
+### Things to find
+
+What really happened lists the secrets, and each counts the pieces that hint at it; a piece that is wrong does not count.
+Pressing a secret shows only its pieces.
+A new piece goes on a page the story has, or on a new one of the kind picked.
+The words live here; a game's numbers stay in its own files.
+
+### Lines
+
+Each speaker has lines, and each line has whens: yes-or-no values the game remembers.
+A line is said only when all its whens are so, and among those the line with the most wins (`linesNow`, `src/shared/story/lines.ts`).
+When several fit equally well, the game says any of them, and Try it shows which line is said for the whens ticked, or that nothing is said.
+Add a when can make a new one, which joins what the game remembers.
+
+### Made-up people
+
+A cast has parts, such as Home and Job, and each part has choices with a slider for how often it comes.
+Rules say that two choices come only together, never together, or that only one person has a choice, and a switch turns each one off (`makeStrangers`, `src/shared/story/cast.ts`).
+Making people uses no model and costs nothing.
+Keep this person makes a character page, and that person counts for the rules and is not made again.
+A helper reads the approved parts and rules, so the game makes people the same way.
+
 ## Story words
 
 Text on a page is searched for the names and other names of the other pages (`findMentions`,
@@ -41,13 +91,17 @@ Text on a page is searched for the names and other names of the other pages (`fi
 and each one found is underlined where it stands,
 as a button while the page is read.
 Pointing at one opens its card: what the page is, its opening words, the first scene that names it, and the pages it is connected to, from both ends.
-Show more adds the whole text, the facts and every page that names it.
+Show more adds the whole text, what must stay true and every page that names it.
 Every name on the card goes to its page, and so does Ctrl+click, or ⌘click, on the word.
 The first scene is the first in the order of the chapters, never in the order pages were made; a secret names the scene that tells it instead (`storyCards`, `src/shared/story/card.ts`).
+A name of two words is found in any case and with one or two letters off.
 A word one or two letters off gets a dotted line, and its card offers to fix the spelling.
+Capitals inside a sentence with no page get a dashed line (`unknownNames`), and the card offers to make a page of a kind or to say it is not a name, which keeps that word quiet from then on.
+In German, which writes every noun with a capital, only a script's speakers are found this way.
+Under each field, the dotted and dashed words also stand as buttons, so the keyboard reaches them.
 While the page is read, Tab reaches each name and Enter opens its card; Escape closes the card and gives focus back.
 Cards read the drafts, since only the person sees them.
-`NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, so typing, selecting and undo stay the field's own.
+`NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, in every field that holds story text, so typing, selecting and undo stay the field's own.
 
 ## Approving
 
@@ -88,8 +142,9 @@ Help me write sends the page, the approved pages it touches and the person's wor
 Look for clashes asks the same model for statements that cannot both be true.
 A clash is kept only when both quotes are in the two pages word for word, so the person always sees real text from both sides.
 "It's on purpose" keeps that pair from being shown again.
-Both spend one turn on the person's own subscription and are recorded in the usage ledger.
-`src/core/story/storyWriter.ts` owns both.
+Each spends one turn on the person's own subscription and are recorded in the usage ledger.
+Find them in my words is the third use, and a note is never sent.
+`src/core/story/storyWriter.ts` owns all three.
 
 ## Problems the app finds by itself
 
@@ -99,7 +154,7 @@ two pages with one name,
 connections to pages that were taken out,
 choices that lead nowhere,
 scenes no path reaches,
-secrets with no scene,
+secrets that no scene and no piece tells,
 and conditions or effects that cannot be read or name an unknown value.
 The Story screen lists them under the page's words as things to fix, and none of them stops an approval.
 

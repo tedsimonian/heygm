@@ -4623,6 +4623,34 @@
       <string>矛盾は見つかりませんでした。承認済みの%1$ldページを読みました。</string>
     </dict>
   </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ldつの条件が合うので、これが選ばれました。いちばん多く合うセリフが選ばれます。</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>ゲームの中にかけら%1$ld個</string>
+    </dict>
+  </dict>
   <key>storyWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
