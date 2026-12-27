@@ -2701,6 +2701,25 @@ public enum PhoneMessages {
     public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
     public static func `gameCreate`() -> String { PhoneWords.format("gameCreate", []) }
+    public static func `gameDecisionBecause`(`why`: String) -> String { PhoneWords.format("gameDecisionBecause", [`why`]) }
+    public static func `gameDecisionCancel`() -> String { PhoneWords.format("gameDecisionCancel", []) }
+    public static func `gameDecisionChange`() -> String { PhoneWords.format("gameDecisionChange", []) }
+    public static func `gameDecisionChangeLabel`(`decision`: String) -> String { PhoneWords.format("gameDecisionChangeLabel", [`decision`]) }
+    public static func `gameDecisionFailed`() -> String { PhoneWords.format("gameDecisionFailed", []) }
+    public static func `gameDecisionHelpers`() -> String { PhoneWords.format("gameDecisionHelpers", []) }
+    public static func `gameDecisionMoved`() -> String { PhoneWords.format("gameDecisionMoved", []) }
+    public static func `gameDecisionNow`(`words`: String) -> String { PhoneWords.format("gameDecisionNow", [`words`]) }
+    public static func `gameDecisionReason`() -> String { PhoneWords.format("gameDecisionReason", []) }
+    public static func `gameDecisionRemove`() -> String { PhoneWords.format("gameDecisionRemove", []) }
+    public static func `gameDecisionSave`() -> String { PhoneWords.format("gameDecisionSave", []) }
+    public static func `gameDecisionSays`() -> String { PhoneWords.format("gameDecisionSays", []) }
+    public static func `gameDecisionYours`() -> String { PhoneWords.format("gameDecisionYours", []) }
+    public static func `gameDecisionsEmpty`() -> String { PhoneWords.format("gameDecisionsEmpty", []) }
+    public static func `gameDecisionsHide`() -> String { PhoneWords.format("gameDecisionsHide", []) }
+    public static func `gameDecisionsShow`() -> String { PhoneWords.format("gameDecisionsShow", []) }
+    public static func `gameDecisionsTitle`() -> String { PhoneWords.format("gameDecisionsTitle", []) }
+    public static func `gameDecisionsUnreadable`() -> String { PhoneWords.format("gameDecisionsUnreadable", []) }
+    public static func `gameDecisionsWhy`() -> String { PhoneWords.format("gameDecisionsWhy", []) }
     public static func `gameDemoTitle`() -> String { PhoneWords.format("gameDemoTitle", []) }
     public static func `gameDemoWhy`() -> String { PhoneWords.format("gameDemoWhy", []) }
     public static func `gameDoneMissing`() -> String { PhoneWords.format("gameDoneMissing", []) }
@@ -13623,6 +13642,25 @@ extension PhoneWords {
         "gameConsoleNote": [],
         "gameContinue": [],
         "gameCreate": [],
+        "gameDecisionBecause": ["why"],
+        "gameDecisionCancel": [],
+        "gameDecisionChange": [],
+        "gameDecisionChangeLabel": ["decision"],
+        "gameDecisionFailed": [],
+        "gameDecisionHelpers": [],
+        "gameDecisionMoved": [],
+        "gameDecisionNow": ["words"],
+        "gameDecisionReason": [],
+        "gameDecisionRemove": [],
+        "gameDecisionSave": [],
+        "gameDecisionSays": [],
+        "gameDecisionYours": [],
+        "gameDecisionsEmpty": [],
+        "gameDecisionsHide": [],
+        "gameDecisionsShow": [],
+        "gameDecisionsTitle": [],
+        "gameDecisionsUnreadable": [],
+        "gameDecisionsWhy": [],
         "gameDemoTitle": [],
         "gameDemoWhy": [],
         "gameDoneMissing": [],
