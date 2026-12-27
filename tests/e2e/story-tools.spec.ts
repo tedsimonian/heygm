@@ -11,6 +11,12 @@ import { SORTED, storySorting } from "./scenarios/storyWriting";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 const PROJECT = "repo-ember";
+/** Words this spec puts in the story itself. */
+const SAID = {
+  everyday: "Hot dogs!",
+  rain: "Get under the umbrella!",
+  met: "A baker from the pier.",
+} as const;
 
 function emptyGame(): string {
   const userDataDir = scratchDir("heygm-story-tools-");
@@ -154,7 +160,7 @@ test("a game shows the story tools it needs, and each does what it says", async 
   const pick = async (label: string, choice: string) => {
     await screen.getByLabel(label, { exact: true }).last().selectOption({ label: choice });
   };
-  const secret = "The king burned the city.";
+  const secret = "The mayor sold the bridge.";
   try {
     await runFromSearch(app, page, "story.open");
     await test.step("only the ticked tools show", async () => {
@@ -215,28 +221,28 @@ test("a game shows the story tools it needs, and each does what it says", async 
       await press(m.storyAddIt());
       const said = screen.getByLabel(m.storyLineWords({ name: "Hot Dog Hal" }), { exact: true });
       await focusOn(said);
-      await typeInto(said, "Hot dogs!");
+      await typeInto(said, SAID.everyday);
       await press(m.storyLineAddFor({ name: "Hot Dog Hal" }));
       await focusOn(said.nth(1));
-      await typeInto(said.nth(1), "Get under the umbrella!");
+      await typeInto(said.nth(1), SAID.rain);
       await pick(m.storyWhenAdd(), m.storyWhenNew());
       await type(m.storyWhenNewWords(), "it is raining");
       await page.keyboard.press("Enter");
       const rain = screen.getByRole("checkbox", { name: "it is raining" });
       const answer = screen.locator("[data-story-answer]");
       await press(m.storySay());
-      await expect(answer).toContainText("Hot dogs!");
+      await expect(answer).toContainText(SAID.everyday);
       await expect(answer).toContainText(m.storySaidEveryday());
       await pressKey(rain, " ");
       await expect(answer).toHaveText("");
       await press(m.storySay());
-      await expect(answer).toContainText("Get under the umbrella!");
+      await expect(answer).toContainText(SAID.rain);
       await expect(answer).toContainText(m.storySaidWhy({ count: 1 }));
       expect(bookOf(userDataDir).outline.variables).toEqual([
         { type: "boolean", id: "it_is_raining", description: "it is raining", initial: false },
       ]);
       await pressKey(rain, " ");
-      await press(m.storyRemoveNamed({ name: "Hot dogs!" }));
+      await press(m.storyRemoveNamed({ name: SAID.everyday }));
       await press(m.storySay());
       await expect(answer).toContainText(m.storySilence());
       await press(m.storyRemembersEdit());
@@ -404,7 +410,7 @@ test("an older story opens whole, and people can be made from nothing", async ()
       await names.pressSequentially("Bo");
       await pressKey(make, "Enter");
       const strangers = screen.locator("[data-story-stranger]");
-      await expect(strangers.first()).toContainText("A baker from the pier.");
+      await expect(strangers.first()).toContainText(SAID.met);
       await press(m.storyRuleAdd());
       await screen.getByLabel(m.storyRuleKind()).selectOption({ label: m.storyRuleKindOnce() });
       await screen.getByLabel(m.storyRuleFirst()).selectOption({ label: "baker" });

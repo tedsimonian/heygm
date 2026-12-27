@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
   inHundred,
@@ -382,7 +383,9 @@ function Parts({
                   held.id === choice.id ? { ...held, ...next } : held,
                 ),
               });
-            const comes = m.storyOften({ count: String(inHundred(part.choices, choice.often)) });
+            const comes = m.storyOften({
+              count: formatNumber(inHundred(part.choices, choice.often)),
+            });
             return (
               <div key={choice.id} data-story-odds="">
                 <Input
