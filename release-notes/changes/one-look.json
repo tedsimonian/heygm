@@ -11,6 +11,7 @@
         "light": "one-look-light.webp",
         "alt": "The Style dropdown open in Settings, its choices in boxes under the names Space, Pirate and Nautical, above switches, buttons and a slider in the same look"
       },
+      "noDocsSite": "No page describes how a control looks, and what each one does is unchanged.",
       "provenance": {
         "origin": "change"
       }

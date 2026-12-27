@@ -405586,6 +405586,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   border: 0;
   border-radius: var(--radius-s);
   background: none;
+  vertical-align: middle;
   cursor: pointer;
 }
 :where(input[type="range"]:disabled) {
@@ -406763,7 +406764,7 @@ a:hover {
     display: flow-root; padding-block: 6px; padding-inline-start: calc(20px + var(--space-2)); cursor: pointer;
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
-    float: inline-start; margin-block-start: calc((1lh - 20px) / 2);
+    float: inline-start; font: inherit; line-height: inherit; margin-block-start: calc((1lh - 20px) / 2);
     margin-inline-start: calc(-20px - var(--space-2));
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) + label { margin-top: var(--space-1); }
@@ -406963,7 +406964,9 @@ a:hover {
   /* A disabled button, such as one in a past card's body, dims as the
      card's disabled footer buttons do and takes no hover. :where keeps the
      hover rule's specificity, so an author's own hover still wins. */
-  button:where(:not(:disabled)):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
+  button:where(:not(:disabled, [aria-pressed="true"])):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
+  /* One of a row of choices, or a thing switched on, fills as the app's own choices do (GroupedPills). */
+  button:where([aria-pressed="true"]) { color: var(--bg-0); background: var(--fg-1); border-color: var(--fg-1); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;

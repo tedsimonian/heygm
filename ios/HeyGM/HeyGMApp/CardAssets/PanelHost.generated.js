@@ -415439,6 +415439,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   border: 0;
   border-radius: var(--radius-s);
   background: none;
+  vertical-align: middle;
   cursor: pointer;
 }
 :where(input[type="range"]:disabled) {
