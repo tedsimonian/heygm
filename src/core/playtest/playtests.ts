@@ -53,6 +53,8 @@ export type PlaytestRequest = {
   signal?: AbortSignal;
   /** Plays the plan with its key presses left out, to see its checks fail. */
   withoutInput?: boolean;
+  /** Runs one after another with the same visit are one test to the person, who is asked once. */
+  visit?: string;
 };
 
 export type PlaytestsOptions = {
@@ -86,6 +88,8 @@ export class Playtests {
   private readonly asks: Ask[] = [];
   private playing: Game | null = null;
   private runs: PlaytestView["runs"] = [];
+  /** The newest visit's answer, yes or no, which its later runs go by. */
+  private visit: { id: string; game: string; refused?: string } | undefined;
   private firstLook: Promise<unknown> | undefined;
   private line: Promise<unknown> = Promise.resolve();
 
@@ -194,7 +198,7 @@ export class Playtests {
     const folder = join(request.gameDir, RUNS_FOLDER, id);
     try {
       const start = this.starter(plan.target);
-      await this.permit(game, plan, signal);
+      await this.permitVisit(game, plan, signal, request.visit);
       await keepRunsOutOfGit(request.gameDir);
       report.source = await sourceOf(request.gameDir);
       const built =
@@ -239,7 +243,12 @@ export class Playtests {
       .then(() => writeFile(join(folder, "report.json"), `${JSON.stringify(report, null, 2)}\n`))
       .catch(() => {});
     const { target, result, reason, endedAt } = report;
-    this.runs = [{ id, game, target, result, reason, endedAt }, ...this.runs].slice(0, RUNS_SHOWN);
+    // A run with the keys left out is meant to fail, so the person is not shown it as a result.
+    if (!report.withoutInput)
+      this.runs = [{ id, game, target, result, reason, endedAt }, ...this.runs].slice(
+        0,
+        RUNS_SHOWN,
+      );
     this.tell();
     return report;
   }
@@ -262,6 +271,31 @@ export class Playtests {
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       `A ${target === "linux" ? "Linux" : "Windows"} game is tested on a ${target === "linux" ? "Linux" : "Windows"} computer.`,
     );
+  }
+
+  /**
+   * Asks once for all the runs of one visit. A Windows program holds the
+   * person's own screen for the time its question named, so a yes covers
+   * that one play only; a no covers the rest of the visit.
+   */
+  private async permitVisit(
+    game: Game,
+    plan: PlaytestPlan,
+    signal: AbortSignal,
+    id: string | undefined,
+  ): Promise<void> {
+    if (id !== undefined && this.visit?.id === id && this.visit.game === game.id) {
+      if (this.visit.refused !== undefined) throw new NotTested(this.visit.refused);
+      if (plan.target !== "windows") return;
+    }
+    const visit = id === undefined ? undefined : { id, game: game.id };
+    try {
+      await this.permit(game, plan, signal);
+      if (visit) this.visit = visit;
+    } catch (error) {
+      if (visit && error instanceof NotTested) this.visit = { ...visit, refused: error.message };
+      throw error;
+    }
   }
 
   /** Waits for the person's yes to playing this game here. */

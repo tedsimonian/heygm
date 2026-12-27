@@ -1,7 +1,7 @@
 # Game tests
 
 HeyGM plays a built game on the person's own computer, checks what it saw and saves the proof beside the game.
-Nothing in a conversation starts a run yet: `Playtests.run` is the door the crew's checks use.
+A game map's play plan starts a run before a merge card goes up (`docs/game-map.md`, "A play plan"); `Playtests.run` is the door.
 `src/core/playtest/playtests.ts` owns every run, `src/shared/playtest.ts` the plan and the report, and `src/core/engines/findEngines.ts` the engine check.
 
 ## Permission
@@ -35,10 +35,11 @@ A person who gets stuck asks the GM with **I am stuck, help me**, which only dra
 
 ## The runner
 
-`playtests.run({ gameDir, plan, game?, signal?, withoutInput? })` plays one plan and answers its report.
+`playtests.run({ gameDir, plan, game?, signal?, withoutInput?, visit? })` plays one plan and answers its report.
 It rejects only for a plan that cannot be played; every trouble of the game or the computer is a result.
 One game is played at a time, because two at once make each other slow.
-`withoutInput` plays the same plan with its key presses left out, to see its checks fail.
+`withoutInput` plays the same plan with its key presses left out, to see its checks fail; Settings does not list that run.
+Runs that share a `visit` ask the person once, except that each play of a Windows program asks for itself; a no covers the whole visit.
 
 A result is `passed`, `failed`, `could-not-tell` or `not-tested`.
 Any failure fails the run, then any doubt makes it `could-not-tell`; only all passed is a pass.

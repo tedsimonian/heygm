@@ -52,6 +52,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     projectDir: (record) => context.projectDir(record.repoId, record.repoDir),
     head: (taskId) => publication.presentationHead(taskId),
     steer: options.steer,
+    playtests: options.playtests,
     now: options.now ?? Date.now,
   });
   return {
