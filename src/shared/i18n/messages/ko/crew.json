@@ -1,5 +1,15 @@
 {
   "crewAPart": "부분",
+  "crewAreaAsk": "GM에게 {place} 요청",
+  "crewAreaAskDraft": "{place}부터 시작해 줘:",
+  "crewAreaEmpty": "아직 여기서 일하는 도우미가 없습니다. 게임에 필요할 때 도우미를 보냅니다.",
+  "crewAreaHelpers": {
+    "plural": "count",
+    "other": "{place}, 도우미 {count}명"
+  },
+  "crewComputerAway": "지금은 연결할 수 없습니다. 돌아올 때까지 도우미들이 기다립니다.",
+  "crewComputerAwayEmpty": "지금은 연결할 수 없습니다. 그곳에서 실행 중인 작업은 없었습니다.",
+  "crewComputerReady": "켜져 있고 준비되었습니다. 할 일이 생기면 보냅니다.",
   "crewFamilyBuild": "개발",
   "crewFamilyDesign": "디자인",
   "crewFirstmateLabel": "GM - {state}",
@@ -24,6 +34,11 @@
   "crewPreviousProjects": "이전 프로젝트",
   "crewProgramsAndParts": "프로그램과 그 부분",
   "crewProjectGroups": "프로젝트 그룹",
+  "crewResting": "쉬는 중",
+  "crewShowAll": {
+    "plural": "count",
+    "other": "{count}개 모두 보기"
+  },
   "crewStateIdle": "대기",
   "crewStateWorking": "작업 중",
   "crewSummaryAnotherTask": "다른 작업",

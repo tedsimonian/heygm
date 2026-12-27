@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "Obowiązuje od teraz i pozostaje zachowane do scalenia zadania %1$@ – wtedy aplikacja je wycofa.";
 "correctionOfferYourCorrection" = "Twoja poprawka";
 "crewAPart" = "Część";
+"crewAreaAsk" = "Poproś swojego GM: %1$@";
+"crewAreaAskDraft" = "Zacznij od: %1$@:";
+"crewAreaEmpty" = "Nikt tu jeszcze nie pracuje. Wyślę pomocnika, gdy gra będzie tego potrzebować.";
+"crewComputerAway" = "Nie mogę się teraz z nim połączyć. Jego pomocnicy czekają, aż wróci.";
+"crewComputerAwayEmpty" = "Nie mogę się teraz z nim połączyć. Nic tam nie działało.";
+"crewComputerReady" = "Jest włączony i gotowy. Dostanie zadanie, gdy jakieś się pojawi.";
 "crewFamilyBuild" = "Produkcja";
 "crewFamilyDesign" = "Projektowanie";
 "crewFirstmateLabel" = "GM – %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "Poprzednie projekty";
 "crewProgramsAndParts" = "Programy i ich części";
 "crewProjectGroups" = "Grupy projektów";
+"crewResting" = "Odpoczywają";
 "crewStateIdle" = "Bezczynny";
 "crewStateWorking" = "Pracuje";
 "crewSummaryAnotherTask" = "inne zadanie";

@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "この指示はすぐに適用され、%1$@ がマージされるまで保持されます。マージされると、アプリがこの指示を終了します。";
 "correctionOfferYourCorrection" = "あなたの訂正";
 "crewAPart" = "パート";
+"crewAreaAsk" = "GMに%1$@を頼む";
+"crewAreaAskDraft" = "%1$@から始めて:";
+"crewAreaEmpty" = "まだ誰も作業していません。ゲームに必要になったら助っ人を送ります。";
+"crewComputerAway" = "今は接続できません。戻るまで助っ人は待っています。";
+"crewComputerAwayEmpty" = "今は接続できません。そこでは何も動いていませんでした。";
+"crewComputerReady" = "電源が入っていて準備できています。仕事ができたら送ります。";
 "crewFamilyBuild" = "開発";
 "crewFamilyDesign" = "デザイン";
 "crewFirstmateLabel" = "GM - %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "前のプロジェクト";
 "crewProgramsAndParts" = "プログラムとそのパート";
 "crewProjectGroups" = "プロジェクトのグループ";
+"crewResting" = "休憩中";
 "crewStateIdle" = "待機中";
 "crewStateWorking" = "作業中";
 "crewSummaryAnotherTask" = "別のタスク";

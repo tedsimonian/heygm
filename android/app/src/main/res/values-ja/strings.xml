@@ -1933,6 +1933,15 @@
     <string name="correctionOfferUntilMerges">この指示はすぐに適用され、%1$s がマージされるまで保持されます。マージされると、アプリがこの指示を終了します。</string>
     <string name="correctionOfferYourCorrection">あなたの訂正</string>
     <string name="crewAPart">パート</string>
+    <string name="crewAreaAsk">GMに%1$sを頼む</string>
+    <string name="crewAreaAskDraft">%1$sから始めて:</string>
+    <string name="crewAreaEmpty">まだ誰も作業していません。ゲームに必要になったら助っ人を送ります。</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="other">%2$s、助っ人%1$s人</item>
+    </plurals>
+    <string name="crewComputerAway">今は接続できません。戻るまで助っ人は待っています。</string>
+    <string name="crewComputerAwayEmpty">今は接続できません。そこでは何も動いていませんでした。</string>
+    <string name="crewComputerReady">電源が入っていて準備できています。仕事ができたら送ります。</string>
     <string name="crewFamilyBuild">開発</string>
     <string name="crewFamilyDesign">デザイン</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
@@ -1957,6 +1966,10 @@
     <string name="crewPreviousProjects">前のプロジェクト</string>
     <string name="crewProgramsAndParts">プログラムとそのパート</string>
     <string name="crewProjectGroups">プロジェクトのグループ</string>
+    <string name="crewResting">休憩中</string>
+    <plurals name="crewShowAll">
+        <item quantity="other">%1$s件すべて表示</item>
+    </plurals>
     <string name="crewStateIdle">待機中</string>
     <string name="crewStateWorking">作業中</string>
     <string name="crewSummaryAnotherTask">別のタスク</string>

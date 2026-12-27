@@ -1933,6 +1933,15 @@
     <string name="correctionOfferUntilMerges">这条指示现在就生效，保留到 %1$s 合并为止，届时应用会将其停用。</string>
     <string name="correctionOfferYourCorrection">你的纠正</string>
     <string name="crewAPart">一个部分</string>
+    <string name="crewAreaAsk">请 GM 做%1$s</string>
+    <string name="crewAreaAskDraft">先做%1$s：</string>
+    <string name="crewAreaEmpty">这里还没有人工作。游戏需要时，我会派帮手来。</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="other">%2$s，%1$s 个帮手</item>
+    </plurals>
+    <string name="crewComputerAway">我现在连不上它。它的帮手会等到它恢复。</string>
+    <string name="crewComputerAwayEmpty">我现在连不上它。那里没有正在运行的任务。</string>
+    <string name="crewComputerReady">它已开机并准备就绪。有任务时我会派给它。</string>
     <string name="crewFamilyBuild">开发</string>
     <string name="crewFamilyDesign">设计</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
@@ -1957,6 +1966,10 @@
     <string name="crewPreviousProjects">上一组项目</string>
     <string name="crewProgramsAndParts">程序及其组成部分</string>
     <string name="crewProjectGroups">项目分组</string>
+    <string name="crewResting">休息中</string>
+    <plurals name="crewShowAll">
+        <item quantity="other">显示全部 %1$s 个</item>
+    </plurals>
     <string name="crewStateIdle">空闲</string>
     <string name="crewStateWorking">工作中</string>
     <string name="crewSummaryAnotherTask">另一个任务</string>

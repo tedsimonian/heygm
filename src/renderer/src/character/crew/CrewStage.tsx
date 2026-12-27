@@ -32,15 +32,16 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { stageClock, stageRateTarget } from "../stageClock";
 import "./computers.css";
 import "./scene.css";
-import { OPEN_BOARDS } from "../cartridge/peers";
-import { ComputerName, type ComputerSaid, placeComputerName } from "./ComputerName";
+import type { SpotFrame } from "../cartridge/spots";
 import { ComputerPages } from "./ComputerPages";
+import { CrewCloser } from "./CrewCloser";
+import { CrewPlaces, NOTHING_SAID, placeSpots, type TableSaid } from "./CrewPlaces";
 import { CrewSummary } from "./CrewSummary";
+import { closerPlace, HOLE_AIR } from "./closerPlace";
 import { type CanvasBox, layerOf } from "./crewCanvas";
 import { followCrewPointer, GLYPH_TARGET_CLASS } from "./crewPointer";
 import { type FocusLightInput, type FocusLightState, lightFrame, restedLight } from "./focusLight";
 import { type Box, CREW_HOVER, inCrewZone, placeCrewSummary, type SummaryRoom } from "./hover";
-import { CREW_MODEL_LABEL, crewNameWidth } from "./modelLabels";
 import type { CrewRoster } from "./roster";
 import { type Camera, type CameraFrame, keepCameraPoint, sameRoom } from "./sceneCamera";
 import {
@@ -101,6 +102,10 @@ export type CrewStageProps = {
   facts?: Readonly<Record<string, CrewFacts>>;
   /** A click on the crewmate being read. */
   onOpen?: (taskId: string) => void;
+  /** Starts a message to the GM about an area nobody works in yet. */
+  onAskGm?: (place: string) => void;
+  /** Where a computer that is away can be looked after. */
+  onDevices?: () => void;
   /** Where a summary may sit, in window coordinates; anywhere in the window when absent. */
   summaryRoom?: () => SummaryRoom;
   /** Room changes need placement even when neither the summary nor window resizes. */
@@ -162,6 +167,8 @@ export function CrewStage({
   labelsInMono = false,
   facts,
   onOpen,
+  onAskGm,
+  onDevices,
   summaryRoom,
   observeSummaryRoom,
   interactive = true,
@@ -215,15 +222,17 @@ export function CrewStage({
   const farRef = useRef<HTMLCanvasElement>(null);
   const nearRef = useRef<HTMLCanvasElement>(null);
   const nameRefs = useRef(new Map<string, HTMLButtonElement>());
-  const clusterRefs = useRef(new Map<string, HTMLElement>());
-  // Which computers show their console alone, and what each one's line of words says.
-  const boardsRef = useRef("[]");
-  const [boardsSaid, setBoardsSaid] = useState("[]");
-  const [openComputer, setOpenComputer] = useState<string | null>(null);
-  table.open = openComputer;
-  // The crew who share a place, whose names would run into each other.
-  const sharedRef = useRef("");
-  const [shared, setShared] = useState("");
+  // Where the table's names and buttons are, and what they say.
+  const spotRefs = useRef(new Map<string, HTMLElement>());
+  const spotsRef = useRef<SpotFrame[]>([]);
+  const saidRef = useRef("");
+  const [said, setSaid] = useState<TableSaid>(NOTHING_SAID);
+  // The area or computer whose list is open: it stays lit while the rest goes dim.
+  const [openPlace, setOpenPlace] = useState<string | null>(null);
+  const closerRef = useRef<HTMLDivElement>(null);
+  const holeRef = useRef<HTMLDivElement>(null);
+  const openRef = useRef(openPlace);
+  openRef.current = openPlace;
   // The crewmate the pointer is on, and the one whose name has the keyboard.
   const [hovered, setHoveredState] = useState<string | null>(null);
   const hoveredRef = useRef<string | null>(null);
@@ -436,8 +445,8 @@ export function CrewStage({
       right: anchor.x + reach,
       bottom: anchor.y + reach,
     };
-    const name = nameRefs.current.get(cm.id);
-    if (name && name.getClientRects().length > 0) {
+    const name = nameRefs.current.get(cm.id)?.parentElement?.querySelector(".fm-crew-job");
+    if (name) {
       const label = local(name.getBoundingClientRect(), 0);
       clear.left = Math.min(clear.left, label.left);
       clear.top = Math.min(clear.top, label.top);
@@ -525,6 +534,83 @@ export function CrewStage({
     placeLit();
   }, [litCrewId, placeLit]);
 
+  // The open list and the light on what it belongs to follow the table.
+  const placeCloser = useCallback(() => {
+    const wrap = wrapRef.current;
+    const view = viewRef.current;
+    const panel = closerRef.current;
+    const hole = holeRef.current;
+    const spot = spotsRef.current.find(({ key }) => key === openRef.current);
+    if (!wrap || !view || !panel || !hole || !spot) return;
+    const rect = wrap.getBoundingClientRect();
+    const middle = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    const box = {
+      left: middle.x + spot.x * view.scale,
+      top: middle.y + spot.y * view.scale,
+      right: middle.x + (spot.x + spot.width) * view.scale,
+      bottom: middle.y + (spot.y + spot.height) * view.scale,
+    };
+    const room = roomRef.current?.() ?? {
+      within: { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight },
+      avoid: [],
+    };
+    const px = (value: number) => `${Math.round(value)}px`;
+    writeStyle(hole, "width", px(box.right - box.left + HOLE_AIR * 2));
+    writeStyle(hole, "height", px(box.bottom - box.top + HOLE_AIR * 2));
+    writeStyle(
+      hole,
+      "transform",
+      `translate(${px(box.left - middle.x - HOLE_AIR)}, ${px(box.top - middle.y - HOLE_AIR)})`,
+    );
+    const size = { width: panel.offsetWidth, height: panel.scrollHeight + 4 };
+    const at = closerPlace(box, size, room);
+    writeStyle(panel, "max-height", px(at.most));
+    writeStyle(panel, "transform", `translate(${px(at.x - middle.x)}, ${px(at.y - middle.y)})`);
+    if (!panel.hasAttribute("data-placed")) panel.setAttribute("data-placed", "");
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: what the list shows sets its size
+  useLayoutEffect(() => {
+    if (!openPlace) return;
+    placeCloser();
+    const panel = closerRef.current;
+    if (!panel) return;
+    const observer = new ResizeObserver(placeCloser);
+    for (const part of panel.children) observer.observe(part);
+    const stopObservingRoom = observeSummaryRoom?.(placeCloser);
+    return () => {
+      observer.disconnect();
+      stopObservingRoom?.();
+    };
+  }, [openPlace, said, placeCloser, observeSummaryRoom]);
+  const closePlace = useCallback(() => {
+    const key = openRef.current;
+    const held = closerRef.current?.contains(document.activeElement);
+    setOpenPlace(null);
+    if (key && held) spotRefs.current.get(key)?.focus({ preventScroll: true });
+  }, []);
+  // Escape closes it wherever the focus is, and so does a press anywhere else;
+  // a press on another area opens that one's.
+  useEffect(() => {
+    if (!openPlace) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closePlace();
+    };
+    const onDown = (event: PointerEvent) => {
+      const { target } = event;
+      if (!(target instanceof Element) || closerRef.current?.contains(target)) return;
+      if (!target.closest("[data-crew-place]")) setOpenPlace(null);
+    };
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("pointerdown", onDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("pointerdown", onDown, true);
+    };
+  }, [openPlace, closePlace]);
+
   // Placed before its first paint, and again whenever its text changes its
   // size or the window changes; under reduced motion no frame would do it.
   // A first placement slides it in; a new crewmate moves it from where it stood.
@@ -600,6 +686,7 @@ export function CrewStage({
     dismissedRef.current = null;
     setHovered(null);
     setFocused(null);
+    setOpenPlace(null);
   }, [interactive, setHovered]);
 
   // The project focus's light per crewmate, eased in real time over the
@@ -637,6 +724,11 @@ export function CrewStage({
       steppedRef.current = now;
       const light = lightRef.current;
       light.duration ??= motionToken(document.documentElement, "--dur-med");
+      const railsNow = sceneGlide(wrapRef.current).rails;
+      table.room = {
+        width: Math.max(1, viewportWidth - railsNow.left - railsNow.right),
+        height: Math.max(1, viewportHeight - CREW_FIT.reservePx),
+      };
       const frame = lightFrame(
         table.arrange(crewFrame, model.clusters(), now, reducedMotion),
         focusRef.current,
@@ -680,21 +772,6 @@ export function CrewStage({
       const far = layerOf(farRef.current, box);
       if (!near || !far) return;
       pictureRef.current = true;
-      const sharedIds = table.shown().shared;
-      const sharedKey = [...sharedIds].sort().join(",");
-      if (sharedRef.current !== sharedKey) {
-        sharedRef.current = sharedKey;
-        setShared(sharedKey);
-      }
-      const boardsNow = JSON.stringify(
-        table
-          .shown()
-          .boards.map(({ id, closed, working, asks }) => ({ id, closed, working, asks })),
-      );
-      if (boardsRef.current !== boardsNow) {
-        boardsRef.current = boardsNow;
-        setBoardsSaid(boardsNow);
-      }
       // The scene fits the room the open panels leave and slides into it
       // (./sceneFrame.ts). The stylesheet glides the room and the reach and
       // holds the same rule over them, so the scale here is read from the
@@ -790,6 +867,32 @@ export function CrewStage({
         "crewArrows",
         frame.links.map((link) => `${link.kind}:${link.fromId}>${link.toId}`).join(" "),
       );
+      const spots = table.spots(scale);
+      spotsRef.current = spots;
+      const { boards, piles } = table.shown();
+      const saidNow: TableSaid = {
+        places: table.said(),
+        boards: boards.map(({ id, closed, working, asks, on }) => ({
+          id,
+          closed,
+          working,
+          asks,
+          dark: on < 0.5,
+        })),
+        piles: [...piles],
+        trays: spots.filter(({ kind }) => kind === "tray").length,
+      };
+      const saidKey = JSON.stringify(saidNow);
+      if (saidRef.current !== saidKey) {
+        saidRef.current = saidKey;
+        setSaid(saidNow);
+      }
+      placeSpots(spotRefs.current, spots, extent);
+      if (openRef.current) {
+        // A computer that was unplugged, or trays nobody rests in, take their list with them.
+        if (spots.some(({ key }) => key === openRef.current)) placeCloser();
+        else setOpenPlace(null);
+      }
       if (shownRef.current) placeSummary();
       placeLit();
       const present = new Set<string>();
@@ -799,17 +902,13 @@ export function CrewStage({
         if (element.parentElement && !element.parentElement.hasAttribute("data-painted"))
           element.parentElement.setAttribute("data-painted", "");
         present.add(cm.id);
-        const glyphTarget = sharedIds.has(cm.id) || !names?.[cm.id];
-        const y = glyphTarget ? cm.y : (table.nameTop(cm.id, scale) ?? cm.y);
-        const transform = `translate(${extent / 2 + cm.x}px, ${extent / 2 + y}px)`;
+        const transform = `translate(${extent / 2 + cm.x}px, ${extent / 2 + cm.y}px)`;
         if (element.parentElement?.style.transform !== transform)
           element.parentElement?.style.setProperty("transform", transform);
-        const width = `${glyphTarget ? Math.max(24, cm.size) : crewNameWidth(cm, scale, table.reach().right)}px`;
-        if (element.style.width !== width) element.style.width = width;
-        const height = glyphTarget ? `${Math.max(24, cm.size)}px` : "";
-        if (element.style.height !== height) element.style.height = height;
-        if (element.classList.contains(GLYPH_TARGET_CLASS) !== glyphTarget)
-          element.classList.toggle(GLYPH_TARGET_CLASS, glyphTarget);
+        const size = `${Math.max(24 / scale, cm.size)}px`;
+        if (element.style.width !== size) element.style.width = size;
+        if (element.style.height !== size) element.style.height = size;
+        if (element.parentElement) writeStyle(element.parentElement, "--crew-mate-size", size);
         if (cm.computerId && element.dataset.crewComputer !== cm.computerId)
           element.dataset.crewComputer = cm.computerId;
         else if (!cm.computerId && element.dataset.crewComputer)
@@ -820,15 +919,11 @@ export function CrewStage({
           element.parentElement?.style.setProperty("opacity", opacity);
       }
       for (const [id, element] of nameRefs.current) if (!present.has(id)) element.hidden = true;
-      for (const [id, element] of clusterRefs.current) {
-        const place = table.boardName(id);
-        if (place) placeComputerName(element, place, extent, scale);
-      }
       if (wordRef.current) placeWord();
       publishTable(near.canvas, table);
       paintTable(near, far, box, table, now, reducedMotion);
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${openComputer ?? ""}:${pictures}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -871,8 +966,6 @@ export function CrewStage({
     display: "block",
     pointerEvents: "none",
   };
-  const boards: ComputerSaid[] = JSON.parse(boardsSaid);
-  const sharedNames = new Set(shared.split(",").filter(Boolean));
   // One mounted summary, brackets and hairline move with their container.
   // Only a no-clear-placement summary uses the root beside PeekSummary.
   const summaryLayer =
@@ -933,7 +1026,6 @@ export function CrewStage({
             contain: "layout",
             // The scene's fit is declared on the wrap above, so the slide
             // and every counter-scaled label read the same one.
-            "--crew-name-gap": `${CREW_MODEL_LABEL.gapPx}px`,
             transform: "scale(var(--crew-fit-scale))",
           } as React.CSSProperties
         }
@@ -980,7 +1072,7 @@ export function CrewStage({
                   else nameRefs.current.delete(id);
                 }}
                 type="button"
-                className="fm-crew-model-name"
+                className={`fm-crew-model-name ${GLYPH_TARGET_CLASS}`}
                 data-crew-model-name={id}
                 aria-label={name}
                 aria-expanded={inspecting === id}
@@ -993,37 +1085,32 @@ export function CrewStage({
                   if (event.key === "Escape") event.currentTarget.blur();
                 }}
               >
-                {sharedNames.has(id) || !names?.[id] ? (
-                  <span className="fm-computer-crew-accessible">{name}</span>
-                ) : (
-                  name
-                )}
+                <span className="fm-computer-crew-accessible">{name}</span>
               </button>
+              {inspecting === id && names?.[id] && (
+                <span className="fm-crew-job" aria-hidden="true">
+                  {name}
+                </span>
+              )}
             </div>
           ))}
         </fieldset>
-        <div style={PAINTED}>
-          {clusters.map((cluster) => (
-            <ComputerName
-              key={cluster.id}
-              cluster={cluster}
-              board={boards.find((board) => board.id === cluster.id)}
-              pressable={boards.length > OPEN_BOARDS}
-              open={openComputer === cluster.id}
-              interactive={interactive}
-              onPress={(open) => setOpenComputer(open ? cluster.id : null)}
-              hold={(node) => {
-                if (!node) {
-                  clusterRefs.current.delete(cluster.id);
-                  return;
-                }
-                clusterRefs.current.set(cluster.id, node);
-                const place = table.boardName(cluster.id);
-                if (place) placeComputerName(node, place, extent, viewRef.current?.scale ?? 1);
-              }}
-            />
-          ))}
-        </div>
+        <CrewPlaces
+          said={said}
+          clusters={clusters}
+          homeNamed={byProject}
+          open={openPlace}
+          interactive={interactive}
+          onPress={(key) => setOpenPlace((now) => (now === key ? null : key))}
+          hold={(key, node) => {
+            if (!node) {
+              spotRefs.current.delete(key);
+              return;
+            }
+            spotRefs.current.set(key, node);
+            placeSpots(new Map([[key, node]]), spotsRef.current, extent);
+          }}
+        />
         <div className="fm-crew-state-words" aria-live="off">
           <div className="fm-crew-state-word-anchor">
             {word && (
@@ -1055,6 +1142,33 @@ export function CrewStage({
           extent={extent}
           viewportHeight={viewportHeight}
         />
+      )}
+      {openPlace && (
+        <>
+          <div ref={holeRef} className="fm-crew-lit" aria-hidden="true" />
+          <CrewCloser
+            ref={closerRef}
+            key={openPlace}
+            place={openPlace}
+            said={said}
+            clusters={clusters}
+            facts={facts}
+            onOpen={(id) => {
+              setOpenPlace(null);
+              onOpen?.(id);
+            }}
+            onClose={closePlace}
+            onAskGm={
+              onAskGm &&
+              ((place) => {
+                setOpenPlace(null);
+                onAskGm(place);
+              })
+            }
+            // Only a computer has a row in Devices; a project's group has none.
+            onDevices={byProject ? undefined : onDevices}
+          />
+        </>
       )}
       {/* The lit crewmate's brackets (INF-237): the summary's brackets alone. */}
       {litCrewId && (

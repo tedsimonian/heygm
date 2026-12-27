@@ -1,17 +1,21 @@
 import { describe, expect, test } from "vitest";
 import { see } from "./camera";
 import {
+  AIR,
   type Area,
+  boardsOpenIn,
   type Plan,
   planTable,
+  type Room,
   reachOf,
   rowsOf,
   SLOTS,
+  shownIn,
   slotStand,
   TRAYS,
   trayStand,
 } from "./layout";
-import { type Peer, PORTS } from "./peers";
+import { type Peer, PORTS, portOf } from "./peers";
 
 const SIX: Area[] = ["a", "b", "c", "d", "e", "f"].map((id) => ({ id }));
 const FAMILIES: Area[] = [
@@ -20,8 +24,12 @@ const FAMILIES: Area[] = [
   ...["art", "motion"].map((id) => ({ id, family: "art" })),
   ...["code", "tests", "release"].map((id) => ({ id, family: "build" })),
 ];
-const plan = (areas: Area[], counts: Record<string, number> = {}, peers: Peer[] = []) =>
-  planTable(areas, new Map(Object.entries(counts)), peers);
+const plan = (
+  areas: Area[],
+  counts: Record<string, number> = {},
+  peers: Peer[] = [],
+  room?: Room,
+) => planTable(areas, new Map(Object.entries(counts)), peers, room);
 const mat = (table: Plan) => {
   const [half = 0, back = 0, front = 0] = table.get("mat") ?? [];
   return { half, back, front };
@@ -65,6 +73,7 @@ describe("the table's layout", () => {
       expect(left).toBe(right);
       for (const y of [back, front]) expect(see(-half, y).x).toBeCloseTo(-see(half, y).x);
       const across = parts(table).filter(({ part }) => part.startsWith("tray:"));
+      expect(across.length % 2).toBe(0);
       expect(across.reduce((sum, { x }) => sum + x, 0)).toBeCloseTo(0);
     }
     const names = SIX.slice(0, 3).map(({ id }) => plan(SIX).get(`name:${id}`)?.[0] ?? 0);
@@ -97,18 +106,27 @@ describe("the table's layout", () => {
       expect(grown).toBeGreaterThan(last);
       last = grown;
     }
-    expect(boxes(plan(SIX, { case: TRAYS }), "tray:")).toHaveLength(2);
-    expect(boxes(plan(SIX, { case: TRAYS + 1 }), "tray:")).toHaveLength(4);
+  });
+
+  test("a tray stands on the board only while someone rests, the second once the first is full", () => {
+    for (const [resting, trays] of [
+      [0, 0],
+      [1, 1],
+      [TRAYS / 2, 1],
+      [TRAYS / 2 + 1, 2],
+      [TRAYS, 2],
+    ] as const)
+      expect(boxes(plan(SIX, { case: resting }), "tray:")).toHaveLength(trays);
   });
 
   test("every seat is a place of its own", () => {
-    const table = plan(SIX, { e: 31, case: 45 });
+    const table = plan(SIX, { e: 31, case: TRAYS });
     const seats = [
       ...Array.from({ length: 31 }, (_, seat) => slotStand(table, "e", seat)),
-      ...Array.from({ length: 45 }, (_, seat) => trayStand(table, seat)),
+      ...Array.from({ length: TRAYS }, (_, seat) => trayStand(table, seat)),
     ];
     const spots = new Set(seats.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`));
-    expect(spots.size).toBe(76);
+    expect(spots.size).toBe(31 + TRAYS);
     // All the same size: a crowd makes the table larger, never its cartridges smaller.
     expect(new Set(seats.slice(0, 31).map(({ k }) => k)).size).toBe(1);
   });
@@ -131,11 +149,56 @@ describe("the table's layout", () => {
     }
   });
 
+  test("in every room the whole scene fits, and each name has a line and a width of its own", () => {
+    const full = Object.fromEntries(FAMILIES.map(({ id }) => [id, 9]));
+    for (const [width, height] of [
+      [960, 416],
+      [1440, 676],
+      [1920, 856],
+    ] as const)
+      for (const count of [0, 1, 3, 4, 5, 8, 10]) {
+        const peers = PORTS.slice(0, count).map((port, n) => ({
+          ...port,
+          id: `c${n}`,
+          closed: count > boardsOpenIn({ width, height }),
+        }));
+        const low = shownIn({ width, height });
+        const counts = Object.fromEntries(
+          Object.entries(full).map(([id, many]) => [id, Math.min(many, low)]),
+        );
+        const table = plan(FAMILIES, { ...counts, case: TRAYS }, peers, { width, height });
+        const [scale = 1] = table.get("fit") ?? [];
+        const { left, right, up, down } = reachOf(table, peers);
+        const at = `${count} computers in ${width} by ${height}`;
+        expect((up + down + 2 * AIR) * scale, at).toBeLessThanOrEqual(height * 1.02);
+        expect((Math.max(left, right) + AIR) * 2 * scale, at).toBeLessThanOrEqual(width * 1.02);
+        const row = FAMILIES.slice(0, 5).map(({ id }) => table.get(`name:${id}`) ?? []);
+        for (const [n, [x = 0, y = 0]] of row.entries()) {
+          const [before = Number.NEGATIVE_INFINITY] = row[n - 1] ?? [];
+          expect((x - before) * see(0, y).unit * scale, at).toBeGreaterThan(80);
+        }
+        // An area's name lies a whole line behind its family's.
+        const [, y = 0] = table.get("name:story") ?? [];
+        const [, , , front = 0] = table.get("family:design") ?? [];
+        expect((see(0, front).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
+      }
+    expect(shownIn({ width: 960, height: 416 })).toBeLessThan(
+      shownIn({ width: 1440, height: 676 }),
+    );
+  });
+
+  test("in a room narrower than it is high, every computer lies behind the table or before it", () => {
+    const sides = PORTS.map((_, port) => portOf(port, true));
+    expect(new Set(sides.map(({ side }) => side))).toEqual(new Set(["back", "front"]));
+    expect(new Set(sides.map(({ side, at }) => `${side}${at}`)).size).toBe(PORTS.length);
+    expect(PORTS.map((_, port) => portOf(port, false))).toEqual(PORTS);
+  });
+
   test("the other computers stand round the table, clear of it and of each other", () => {
     for (const count of [1, 2, 3, 4, 5, 7, 10])
       for (const closed of [false, true])
         for (const areas of [SIX, FAMILIES]) {
-          const peers = PORTS.slice(0, count).map((_, port) => ({ id: `c${port}`, port, closed }));
+          const peers = PORTS.slice(0, count).map((port, n) => ({ ...port, id: `c${n}`, closed }));
           const table = plan(areas, { "@c0": 14, "@c3": 9 }, peers);
           const { half, back, front } = mat(table);
           const mats = peers.map(({ id }) => {
@@ -158,7 +221,7 @@ describe("the table's layout", () => {
 
   test("four computers take a side each, and every circuit reaches the edge through a gap", () => {
     expect(PORTS.slice(0, 4).map(({ side }) => side)).toEqual(["right", "left", "back", "front"]);
-    const peers = PORTS.map((_, port) => ({ id: `c${port}`, port, closed: true }));
+    const peers = PORTS.map((port, n) => ({ ...port, id: `c${n}`, closed: true }));
     const table = plan(FAMILIES, {}, peers);
     const { half, back, front } = mat(table);
     const ports = new Set<string>();

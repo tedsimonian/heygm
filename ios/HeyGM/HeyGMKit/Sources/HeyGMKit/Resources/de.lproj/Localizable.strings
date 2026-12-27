@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "Sie gilt ab sofort und bleibt, bis %1$@ zusammengeführt ist; dann beendet die App sie.";
 "correctionOfferYourCorrection" = "Deine Korrektur";
 "crewAPart" = "Ein Teil";
+"crewAreaAsk" = "Deinen GM um %1$@ bitten";
+"crewAreaAskDraft" = "Fang mit %1$@ an:";
+"crewAreaEmpty" = "Hier arbeitet noch niemand. Ich schicke jemanden, wenn dein Spiel es braucht.";
+"crewComputerAway" = "Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.";
+"crewComputerAwayEmpty" = "Ich erreiche ihn gerade nicht. Dort lief nichts.";
+"crewComputerReady" = "Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.";
 "crewFamilyBuild" = "Entwicklung";
 "crewFamilyDesign" = "Design";
 "crewFirstmateLabel" = "GM – %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "Vorherige Projekte";
 "crewProgramsAndParts" = "Programme und ihre Teile";
 "crewProjectGroups" = "Projektgruppen";
+"crewResting" = "In Ruhe";
 "crewStateIdle" = "Frei";
 "crewStateWorking" = "Arbeitet";
 "crewSummaryAnotherTask" = "eine andere Aufgabe";

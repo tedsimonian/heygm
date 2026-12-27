@@ -202,7 +202,8 @@ export function followCrewPointer({
     const id = landed;
     landed = null;
     if (!id || !onBareStage(e.target)) return;
-    if (e.target.closest(`.${GLYPH_TARGET_CLASS}`)) e.stopPropagation();
+    // Its own record opens, not the list of the area it stands in.
+    if (e.target.closest(`.${GLYPH_TARGET_CLASS}, [data-crew-place]`)) e.stopPropagation();
     onOpenRef.current?.(id);
   };
   window.addEventListener("pointermove", onMove, { passive: true });

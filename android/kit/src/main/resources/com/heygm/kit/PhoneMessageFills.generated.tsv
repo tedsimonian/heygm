@@ -1761,6 +1761,13 @@ correctionOfferUntilDone	task,title
 correctionOfferUntilMerges	task	
 correctionOfferYourCorrection		
 crewAPart		
+crewAreaAsk	place	
+crewAreaAskDraft	place	
+crewAreaEmpty		
+crewAreaHelpers	count,place	count
+crewComputerAway		
+crewComputerAwayEmpty		
+crewComputerReady		
 crewFamilyBuild		
 crewFamilyDesign		
 crewFirstmateLabel	state	
@@ -1785,6 +1792,8 @@ crewPreviousComputers
 crewPreviousProjects		
 crewProgramsAndParts		
 crewProjectGroups		
+crewResting		
+crewShowAll	count	count
 crewStateIdle		
 crewStateWorking		
 crewSummaryAnotherTask		

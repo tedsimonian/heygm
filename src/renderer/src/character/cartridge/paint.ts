@@ -1,8 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { WORK_AREA_IDS, WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
+import type { WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
-import { drawArriving, drawTable, FAMILY } from "./board";
+import { darkened, drawArriving, drawTable } from "./board";
 import { clamp01, see } from "./camera";
 import { drawShell } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
@@ -29,7 +29,6 @@ const LIGHT: Readonly<Record<CartridgeLook, string>> = {
   resting: "#c0b8c8",
   finished: "#5fd6b0",
 };
-const WORDS = "#f6f0ea";
 const MAT_SHADE = "#241f29";
 const LAMP = "#ffd766";
 /** A cartridge's picture, in world units. */
@@ -56,7 +55,7 @@ export function jobPlaceName(place: JobPlace): string {
 }
 
 /** The heading over a family's areas; art and sound share their one area's word. */
-function familyName(family: WorkFamily): string {
+export function familyName(family: WorkFamily): string {
   return {
     design: m.crewFamilyDesign,
     sound: m.crewPlaceSound,
@@ -85,43 +84,22 @@ function glow(
   ctx.globalCompositeOperation = "source-over";
 }
 
-function words(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  font: string,
-  { color = WORDS, from = "center" }: { color?: string; from?: "center" | "left" } = {},
-) {
-  ctx.font = font;
-  ctx.textAlign = from;
-  ctx.lineWidth = 5;
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = MAT_SHADE;
-  ctx.strokeText(text, x, y);
-  ctx.fillStyle = color;
-  ctx.fillText(text, x, y);
-}
-
 function drawCartridge(
   ctx: CanvasRenderingContext2D,
   cart: CartridgeFrame,
   now: number,
   still: boolean,
 ) {
-  const resting = cart.look === "resting";
-  const t = still ? 0 : now / 1000;
+  const look = cart.dark ? "resting" : cart.look;
+  const resting = look === "resting";
+  const t = still || cart.dark ? 0 : now / 1000;
   const width = SHELL_PICTURE.width * cart.unit;
   const height = SHELL_PICTURE.height * cart.unit;
-  const color = LIGHT[cart.look];
-  const shake =
-    cart.look === "asking" && !still && !cart.flying && Math.sin(t * 2.2) > 0.4
-      ? Math.sin(t * 22) * 2
-      : 0;
+  const color = LIGHT[look];
   // It gives a little as it clicks into its place.
   const press =
     !cart.flying && cart.settledFor < 0.22 ? Math.sin((cart.settledFor / 0.22) * Math.PI) * 5 : 0;
-  const x = cart.x + shake;
+  const { x } = cart;
   const y = cart.y + press;
   if (cart.flying) {
     const under = see(cart.flying.x, cart.flying.y - 0.05, 0.12);
@@ -134,6 +112,7 @@ function drawCartridge(
   } else if (!resting)
     glow(ctx, x, y + cart.unit * 0.25, cart.unit * 0.95, color, 0.38 * cart.alpha);
   const shells = picture("shells").image;
+  if (cart.dark) ctx.filter = darkened(1);
   ctx.globalAlpha = cart.alpha * (resting ? 0.82 : 1);
   drawShell(
     ctx,
@@ -141,12 +120,13 @@ function drawCartridge(
     { x, y, width, height },
     {
       shell: cart.shell,
-      look: cart.look,
+      look,
       place: cart.place,
-      t: still ? FILM_STILL : t + cart.seed * 7,
+      t: still || cart.dark ? FILM_STILL : t + cart.seed * 7,
     },
   );
   ctx.globalAlpha = 1;
+  ctx.filter = "none";
   if (cart.flying) return;
   if (!resting && !cart.small && cart.look !== "finished") {
     const row = cart.y + cart.unit * 0.78;
@@ -193,11 +173,13 @@ function drawPeerConsole(
   const top = stand.y - height / 2;
   const art = picture("console-far");
   if (ready(art.image)) {
-    ctx.globalAlpha = board.slid * (1 - 0.45 * (1 - board.on));
+    ctx.globalAlpha = board.slid;
+    if (board.on < 1) ctx.filter = darkened(1 - board.on);
     ctx.drawImage(art.image, left, top, width, height);
     ctx.globalAlpha = 1;
+    ctx.filter = "none";
   }
-  if (board.plugged <= 0.9) return;
+  if (board.plugged <= 0.9 || board.on < 0.5) return;
   const { screen } = PEER_CONSOLE;
   const face = dotsOn(
     ctx,
@@ -266,7 +248,6 @@ export function paintTable(
   far.ctx.clearRect(0, 0, box.width, box.height);
   if (stage.alone) return;
   const middle = stage.middle();
-  const fontFamily = getComputedStyle(near.canvas).fontFamily;
   for (const { ctx } of [near, far]) {
     ctx.save();
     ctx.translate(middle.x, middle.y);
@@ -283,26 +264,6 @@ export function paintTable(
     if (board.side !== "front") drawCable(far.ctx, table.plan, board);
   }
   const front = near.ctx;
-  for (const light of table.lights) {
-    glow(front, light.x, light.y, 20, LIGHT[light.look], 0.65 * light.alpha);
-    front.fillStyle = LIGHT[light.look];
-    front.globalAlpha = light.alpha;
-    front.fillRect(light.x - 5, light.y - 4, 10, 8);
-    front.globalAlpha = 1;
-  }
-  for (const family of WORK_FAMILIES) {
-    const [left = 0, , , near = 0] = table.plan.get(`family:${family}`) ?? [];
-    const at = see(left + 0.3, near);
-    words(front, familyName(family), at.x, at.y - table.lift + 5, `700 16px ${fontFamily}`, {
-      color: FAMILY[family],
-      from: "left",
-    });
-  }
-  for (const place of WORK_AREA_IDS) {
-    const [x = 0, y = 0] = table.plan.get(`name:${place}`) ?? [];
-    const at = see(x, y);
-    words(front, jobPlaceName(place), at.x, at.y - table.lift + 6, `650 17px ${fontFamily}`);
-  }
   for (const cart of table.cartridges) drawCartridge(front, cart, now, still);
   for (const arrow of table.arrows) drawArrow(front, arrow);
   front.translate(0, -table.lift);
@@ -330,11 +291,11 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
     .sort()
     .join(" ");
   if (canvas.dataset.cartridgesAt !== at) canvas.dataset.cartridgesAt = at;
-  // Each other computer: its side of the table, and whether its console, its board or its circuit shows.
+  // Each other computer: its side of the table, and whether it is arriving, dark, a console or a board.
   const computers = table
     .shown()
-    .boards.map(({ id, side, closed, slid }) => {
-      const shows = slid < 1 ? "arriving" : closed ? "console" : "board";
+    .boards.map(({ id, side, closed, slid, on }) => {
+      const shows = slid < 1 ? "arriving" : on < 0.5 ? "dark" : closed ? "console" : "board";
       return `${id}:${side}:${shows}`;
     })
     .sort()

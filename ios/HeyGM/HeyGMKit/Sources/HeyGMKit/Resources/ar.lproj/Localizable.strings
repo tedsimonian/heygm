@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "تسري هذه التعليمة الآن وتبقى حتى دمج %1$@، ثم يوقفها التطبيق.";
 "correctionOfferYourCorrection" = "تصحيحك";
 "crewAPart" = "جزء";
+"crewAreaAsk" = "اطلب من GM: %1$@";
+"crewAreaAskDraft" = "ابدأ بـ %1$@:";
+"crewAreaEmpty" = "لا أحد يعمل هنا بعد. سأرسل مساعدًا عندما تحتاج لعبتك إليه.";
+"crewComputerAway" = "لا أستطيع الوصول إليه الآن. ينتظر مساعدوه حتى يعود.";
+"crewComputerAwayEmpty" = "لا أستطيع الوصول إليه الآن. لم يكن هناك شيء قيد التشغيل.";
+"crewComputerReady" = "إنه يعمل وجاهز. سأرسل إليه مهمة عند وجود واحدة.";
 "crewFamilyBuild" = "البناء";
 "crewFamilyDesign" = "التصميم";
 "crewFirstmateLabel" = "GM - %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "المشاريع السابقة";
 "crewProgramsAndParts" = "البرامج وأجزاؤها";
 "crewProjectGroups" = "مجموعات المشاريع";
+"crewResting" = "في استراحة";
 "crewStateIdle" = "خامل";
 "crewStateWorking" = "يعمل";
 "crewSummaryAnotherTask" = "مهمة أخرى";

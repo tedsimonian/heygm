@@ -1,5 +1,15 @@
 {
   "crewAPart": "一個部分",
+  "crewAreaAsk": "請 GM 做{place}",
+  "crewAreaAskDraft": "先做{place}：",
+  "crewAreaEmpty": "這裡還沒有人工作。遊戲需要時，我會派幫手來。",
+  "crewAreaHelpers": {
+    "plural": "count",
+    "other": "{place}，{count} 個幫手"
+  },
+  "crewComputerAway": "我現在連不上它。它的幫手會等到它恢復。",
+  "crewComputerAwayEmpty": "我現在連不上它。那裡沒有正在執行的任務。",
+  "crewComputerReady": "它已開機並準備就緒。有任務時我會派給它。",
   "crewFamilyBuild": "開發",
   "crewFamilyDesign": "設計",
   "crewFirstmateLabel": "GM - {state}",
@@ -24,6 +34,11 @@
   "crewPreviousProjects": "上一組專案",
   "crewProgramsAndParts": "程序及其部分",
   "crewProjectGroups": "專案分組",
+  "crewResting": "休息中",
+  "crewShowAll": {
+    "plural": "count",
+    "other": "顯示全部 {count} 個"
+  },
   "crewStateIdle": "閒置",
   "crewStateWorking": "工作中",
   "crewSummaryAnotherTask": "另一項任務",

@@ -2353,6 +2353,20 @@
     <string name="correctionOfferUntilMerges">تسري هذه التعليمة الآن وتبقى حتى دمج %1$s، ثم يوقفها التطبيق.</string>
     <string name="correctionOfferYourCorrection">تصحيحك</string>
     <string name="crewAPart">جزء</string>
+    <string name="crewAreaAsk">اطلب من GM: %1$s</string>
+    <string name="crewAreaAskDraft">ابدأ بـ %1$s:</string>
+    <string name="crewAreaEmpty">لا أحد يعمل هنا بعد. سأرسل مساعدًا عندما تحتاج لعبتك إليه.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="zero">%2$s، %1$s مساعد</item>
+        <item quantity="one">%2$s، مساعد واحد (%1$s)</item>
+        <item quantity="two">%2$s، مساعدان (%1$s)</item>
+        <item quantity="few">%2$s، %1$s مساعدين</item>
+        <item quantity="many">%2$s، %1$s مساعدًا</item>
+        <item quantity="other">%2$s، %1$s مساعد</item>
+    </plurals>
+    <string name="crewComputerAway">لا أستطيع الوصول إليه الآن. ينتظر مساعدوه حتى يعود.</string>
+    <string name="crewComputerAwayEmpty">لا أستطيع الوصول إليه الآن. لم يكن هناك شيء قيد التشغيل.</string>
+    <string name="crewComputerReady">إنه يعمل وجاهز. سأرسل إليه مهمة عند وجود واحدة.</string>
     <string name="crewFamilyBuild">البناء</string>
     <string name="crewFamilyDesign">التصميم</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
@@ -2377,6 +2391,15 @@
     <string name="crewPreviousProjects">المشاريع السابقة</string>
     <string name="crewProgramsAndParts">البرامج وأجزاؤها</string>
     <string name="crewProjectGroups">مجموعات المشاريع</string>
+    <string name="crewResting">في استراحة</string>
+    <plurals name="crewShowAll">
+        <item quantity="zero">إظهار الكل (%1$s)</item>
+        <item quantity="one">إظهار الكل (%1$s)</item>
+        <item quantity="two">إظهار الكل (%1$s)</item>
+        <item quantity="few">إظهار الكل (%1$s)</item>
+        <item quantity="many">إظهار الكل (%1$s)</item>
+        <item quantity="other">إظهار الكل (%1$s)</item>
+    </plurals>
     <string name="crewStateIdle">خامل</string>
     <string name="crewStateWorking">يعمل</string>
     <string name="crewSummaryAnotherTask">مهمة أخرى</string>

@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "Chỉ dẫn áp dụng ngay và được giữ đến khi %1$@ được gộp, lúc đó ứng dụng sẽ ngừng dùng nó.";
 "correctionOfferYourCorrection" = "Chỉnh sửa của bạn";
 "crewAPart" = "Một phần";
+"crewAreaAsk" = "Nhờ GM làm %1$@";
+"crewAreaAskDraft" = "Bắt đầu với %1$@:";
+"crewAreaEmpty" = "Chưa có ai làm việc ở đây. Tôi sẽ cử người giúp khi trò chơi của bạn cần.";
+"crewComputerAway" = "Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.";
+"crewComputerAwayEmpty" = "Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.";
+"crewComputerReady" = "Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.";
 "crewFamilyBuild" = "Phát triển";
 "crewFamilyDesign" = "Thiết kế";
 "crewFirstmateLabel" = "GM - %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "Các dự án trước";
 "crewProgramsAndParts" = "Các chương trình và các phần của chúng";
 "crewProjectGroups" = "Các nhóm dự án";
+"crewResting" = "Đang nghỉ";
 "crewStateIdle" = "Đang nghỉ";
 "crewStateWorking" = "Đang làm";
 "crewSummaryAnotherTask" = "một tác vụ khác";

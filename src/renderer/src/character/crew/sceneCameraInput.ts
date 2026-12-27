@@ -180,7 +180,7 @@ export function followSceneBrowsing(input: {
       const targets = [
         ...(input
           .wrap()
-          ?.querySelectorAll<HTMLElement>("[data-crew-model-name], [data-crew-mark]") ?? []),
+          ?.querySelectorAll<HTMLElement>("[data-crew-model-name], [data-crew-place]") ?? []),
       ].filter((target) => target.tabIndex >= 0 && target.getClientRects().length > 0);
       const index = targets.indexOf(document.activeElement as HTMLElement);
       const next =

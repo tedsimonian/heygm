@@ -32,7 +32,7 @@ export type SceneFrameInput = {
 export type SceneFrame = { scale: number; offset: number };
 
 /** The scene never shrinks below this share of its size. */
-export const MIN_FIT = 0.3;
+export const MIN_FIT = 0.22;
 
 /**
  * The scene's scale and the first mate's place in the room. The scale is the

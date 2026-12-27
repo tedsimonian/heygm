@@ -1,5 +1,18 @@
 {
   "crewAPart": "Część",
+  "crewAreaAsk": "Poproś swojego GM: {place}",
+  "crewAreaAskDraft": "Zacznij od: {place}:",
+  "crewAreaEmpty": "Nikt tu jeszcze nie pracuje. Wyślę pomocnika, gdy gra będzie tego potrzebować.",
+  "crewAreaHelpers": {
+    "plural": "count",
+    "one": "{place}, {count} pomocnik",
+    "few": "{place}, {count} pomocników",
+    "many": "{place}, {count} pomocników",
+    "other": "{place}, {count} pomocnika"
+  },
+  "crewComputerAway": "Nie mogę się teraz z nim połączyć. Jego pomocnicy czekają, aż wróci.",
+  "crewComputerAwayEmpty": "Nie mogę się teraz z nim połączyć. Nic tam nie działało.",
+  "crewComputerReady": "Jest włączony i gotowy. Dostanie zadanie, gdy jakieś się pojawi.",
   "crewFamilyBuild": "Produkcja",
   "crewFamilyDesign": "Projektowanie",
   "crewFirstmateLabel": "GM – {state}",
@@ -24,6 +37,14 @@
   "crewPreviousProjects": "Poprzednie projekty",
   "crewProgramsAndParts": "Programy i ich części",
   "crewProjectGroups": "Grupy projektów",
+  "crewResting": "Odpoczywają",
+  "crewShowAll": {
+    "plural": "count",
+    "one": "Pokaż {count}",
+    "few": "Pokaż wszystkie ({count})",
+    "many": "Pokaż wszystkie ({count})",
+    "other": "Pokaż wszystkie ({count})"
+  },
   "crewStateIdle": "Bezczynny",
   "crewStateWorking": "Pracuje",
   "crewSummaryAnotherTask": "inne zadanie",

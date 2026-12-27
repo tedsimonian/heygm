@@ -1,5 +1,15 @@
 {
   "crewAPart": "Một phần",
+  "crewAreaAsk": "Nhờ GM làm {place}",
+  "crewAreaAskDraft": "Bắt đầu với {place}:",
+  "crewAreaEmpty": "Chưa có ai làm việc ở đây. Tôi sẽ cử người giúp khi trò chơi của bạn cần.",
+  "crewAreaHelpers": {
+    "plural": "count",
+    "other": "{place}, {count} người giúp"
+  },
+  "crewComputerAway": "Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.",
+  "crewComputerAwayEmpty": "Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.",
+  "crewComputerReady": "Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.",
   "crewFamilyBuild": "Phát triển",
   "crewFamilyDesign": "Thiết kế",
   "crewFirstmateLabel": "GM - {state}",
@@ -24,6 +34,11 @@
   "crewPreviousProjects": "Các dự án trước",
   "crewProgramsAndParts": "Các chương trình và các phần của chúng",
   "crewProjectGroups": "Các nhóm dự án",
+  "crewResting": "Đang nghỉ",
+  "crewShowAll": {
+    "plural": "count",
+    "other": "Hiện tất cả {count}"
+  },
   "crewStateIdle": "Đang nghỉ",
   "crewStateWorking": "Đang làm",
   "crewSummaryAnotherTask": "một tác vụ khác",

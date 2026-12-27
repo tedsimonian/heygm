@@ -2017,6 +2017,16 @@
     <string name="correctionOfferUntilMerges">Sie gilt ab sofort und bleibt, bis %1$s zusammengeführt ist; dann beendet die App sie.</string>
     <string name="correctionOfferYourCorrection">Deine Korrektur</string>
     <string name="crewAPart">Ein Teil</string>
+    <string name="crewAreaAsk">Deinen GM um %1$s bitten</string>
+    <string name="crewAreaAskDraft">Fang mit %1$s an:</string>
+    <string name="crewAreaEmpty">Hier arbeitet noch niemand. Ich schicke jemanden, wenn dein Spiel es braucht.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s Helfer</item>
+        <item quantity="other">%2$s, %1$s Helfer</item>
+    </plurals>
+    <string name="crewComputerAway">Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.</string>
+    <string name="crewComputerAwayEmpty">Ich erreiche ihn gerade nicht. Dort lief nichts.</string>
+    <string name="crewComputerReady">Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.</string>
     <string name="crewFamilyBuild">Entwicklung</string>
     <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
@@ -2041,6 +2051,11 @@
     <string name="crewPreviousProjects">Vorherige Projekte</string>
     <string name="crewProgramsAndParts">Programme und ihre Teile</string>
     <string name="crewProjectGroups">Projektgruppen</string>
+    <string name="crewResting">In Ruhe</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Alle %1$s zeigen</item>
+        <item quantity="other">Alle %1$s zeigen</item>
+    </plurals>
     <string name="crewStateIdle">Frei</string>
     <string name="crewStateWorking">Arbeitet</string>
     <string name="crewSummaryAnotherTask">eine andere Aufgabe</string>

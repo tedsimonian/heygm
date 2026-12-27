@@ -229,6 +229,11 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.globalAlpha = 1;
 }
 
+/** How a computer that is off is drawn, 0 to 1: gray and dim, in its place. */
+export const darkened = (dark: number) => `grayscale(${0.9 * dark}) brightness(${1 - 0.35 * dark})`;
+/** The kept pictures go dark in four steps, so they are not drawn again every frame. */
+const quarter = (on: number) => Math.round(on * 4) / 4;
+
 /** Whether a computer is in its place, its circuit and connector with it. */
 const settled = (board: BoardFrame) => board.socket === 1 && board.slid === 1;
 
@@ -242,7 +247,9 @@ function drawPeer(
   const [footX = 0, footY = 0] = plan.get(`foot:${board.id}`) ?? [];
   const [awayX, awayY] = awayOf(board);
   ctx.save();
-  ctx.globalAlpha = board.slid * (0.55 + 0.45 * board.on);
+  ctx.globalAlpha = board.slid;
+  const dark = 1 - quarter(board.on);
+  if (dark > 0) ctx.filter = darkened(dark);
   drawMat(ctx, [x + awayX - half, x + awayX + half, back + awayY, front + awayY], PEER[lamps]);
   ctx.strokeStyle = COPPER[lamps];
   ctx.lineWidth = 3;
@@ -279,7 +286,9 @@ function keyOf({ plan, fade, boards }: TableFrame): string {
   return JSON.stringify([
     [...plan],
     [...fade],
-    boards.map((board) => settled(board) && [board.id, board.port, board.closed, board.on]),
+    boards.map(
+      (board) => settled(board) && [board.id, board.port, board.closed, quarter(board.on)],
+    ),
     arrived,
   ]);
 }

@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "Указание действует сразу и сохраняется, пока %1$@ не будет слита; тогда приложение его снимет.";
 "correctionOfferYourCorrection" = "Ваша поправка";
 "crewAPart" = "Часть";
+"crewAreaAsk" = "Попросить GM: %1$@";
+"crewAreaAskDraft" = "Начни с раздела «%1$@»:";
+"crewAreaEmpty" = "Здесь пока никто не работает. Я пришлю помощника, когда он понадобится игре.";
+"crewComputerAway" = "Сейчас до него не достучаться. Его помощники ждут, пока он вернётся.";
+"crewComputerAwayEmpty" = "Сейчас до него не достучаться. Там ничего не выполнялось.";
+"crewComputerReady" = "Он включён и готов. Я дам ему задачу, когда она появится.";
 "crewFamilyBuild" = "Разработка";
 "crewFamilyDesign" = "Дизайн";
 "crewFirstmateLabel" = "GM — %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "Предыдущие проекты";
 "crewProgramsAndParts" = "Программы и их части";
 "crewProjectGroups" = "Группы проектов";
+"crewResting" = "Отдыхают";
 "crewStateIdle" = "Свободен";
 "crewStateWorking" = "Работает";
 "crewSummaryAnotherTask" = "другой задачи";

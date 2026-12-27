@@ -2185,6 +2185,18 @@
     <string name="correctionOfferUntilMerges">Platí hned a zůstane uložený, dokud nebude úkol %1$s sloučen; pak ho aplikace vyřadí.</string>
     <string name="correctionOfferYourCorrection">Vaše oprava</string>
     <string name="crewAPart">Část</string>
+    <string name="crewAreaAsk">Požádat GM: %1$s</string>
+    <string name="crewAreaAskDraft">Začni s: %1$s:</string>
+    <string name="crewAreaEmpty">Zatím tu nikdo nepracuje. Pošlu pomocníka, až to tvá hra bude potřebovat.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s pomocník</item>
+        <item quantity="few">%2$s, %1$s pomocníci</item>
+        <item quantity="many">%2$s, %1$s pomocníka</item>
+        <item quantity="other">%2$s, %1$s pomocníků</item>
+    </plurals>
+    <string name="crewComputerAway">Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.</string>
+    <string name="crewComputerAwayEmpty">Teď se k němu nedostanu. Nic na něm neběželo.</string>
+    <string name="crewComputerReady">Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.</string>
     <string name="crewFamilyBuild">Vývoj</string>
     <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
@@ -2209,6 +2221,13 @@
     <string name="crewPreviousProjects">Předchozí projekty</string>
     <string name="crewProgramsAndParts">Programy a jejich části</string>
     <string name="crewProjectGroups">Skupiny projektů</string>
+    <string name="crewResting">Odpočívají</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Zobrazit %1$s</item>
+        <item quantity="few">Zobrazit všechny (%1$s)</item>
+        <item quantity="many">Zobrazit všechny (%1$s)</item>
+        <item quantity="other">Zobrazit všechny (%1$s)</item>
+    </plurals>
     <string name="crewStateIdle">Nečinný</string>
     <string name="crewStateWorking">Pracuje</string>
     <string name="crewSummaryAnotherTask">jiný úkol</string>

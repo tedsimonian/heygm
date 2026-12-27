@@ -1,5 +1,6 @@
 import { HERE } from "@shared/deviceNames";
 import { showsStageGreeting } from "@shared/firstRun";
+import * as m from "@shared/i18n/messages.generated";
 import { nowGroupOf } from "@shared/nowPanel";
 import {
   memo,
@@ -104,6 +105,17 @@ export const useListening = () => {
   const onCall = useAnyCallOn();
   return useShellStore((s) => s.recording || s.inputText.length > 0) || onCall;
 };
+
+/** Starts a message about a work area, after anything already typed, for the person to finish. */
+function askGmFor(place: string): void {
+  const state = useShellStore.getState();
+  const typed = state.inputText.trimEnd();
+  const start = `${m.crewAreaAskDraft({ place })} `;
+  state.setInputText(typed ? `${typed}\n\n${start}` : start);
+  state.focusMainMessage();
+}
+
+const openDevices = () => useShellStore.setState({ view: "settings", settingsSection: "devices" });
 
 /**
  * Character, window-centred, painted behind the rails and cards, with its
@@ -263,6 +275,8 @@ export const HomeMate = memo(function HomeMate() {
           labelsInMono={crewLabels === "key"}
           facts={facts}
           onOpen={openRecord}
+          onAskGm={askGmFor}
+          onDevices={openDevices}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
           interactive={!showCards}

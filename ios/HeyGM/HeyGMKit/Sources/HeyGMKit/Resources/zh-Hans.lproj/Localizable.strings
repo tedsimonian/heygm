@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "这条指示现在就生效，保留到 %1$@ 合并为止，届时应用会将其停用。";
 "correctionOfferYourCorrection" = "你的纠正";
 "crewAPart" = "一个部分";
+"crewAreaAsk" = "请 GM 做%1$@";
+"crewAreaAskDraft" = "先做%1$@：";
+"crewAreaEmpty" = "这里还没有人工作。游戏需要时，我会派帮手来。";
+"crewComputerAway" = "我现在连不上它。它的帮手会等到它恢复。";
+"crewComputerAwayEmpty" = "我现在连不上它。那里没有正在运行的任务。";
+"crewComputerReady" = "它已开机并准备就绪。有任务时我会派给它。";
 "crewFamilyBuild" = "开发";
 "crewFamilyDesign" = "设计";
 "crewFirstmateLabel" = "GM - %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "上一组项目";
 "crewProgramsAndParts" = "程序及其组成部分";
 "crewProjectGroups" = "项目分组";
+"crewResting" = "休息中";
 "crewStateIdle" = "空闲";
 "crewStateWorking" = "工作中";
 "crewSummaryAnotherTask" = "另一个任务";

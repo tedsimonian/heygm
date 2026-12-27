@@ -1,0 +1,214 @@
+import { formatNumber } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
+import { taskStatusLabel, taskStatusOf } from "@shared/taskPresentation";
+import { type WorkArea, workAreaOf } from "@shared/workAreas";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Button } from "../../design/core/Button";
+import { IconButton } from "../../design/core/IconButton";
+import { StatusDot } from "../../design/core/StatusDot";
+import { picture, ready, usePictures } from "../cartridge/art";
+import { drawShell } from "../cartridge/figures";
+import { jobPlaceName } from "../cartridge/paint";
+import { FILM_STILL } from "../cartridge/pixels";
+import { jobPlaceOf } from "../cartridge/places";
+import { type CartridgeLook, type PlaceSaid, shellOf } from "../cartridge/table";
+import { doing, type TableSaid } from "./CrewPlaces";
+import type { CrewGroup } from "./roster";
+import type { CrewFacts } from "./useCrewBoard";
+
+const CLOSE = (
+  <svg
+    width={16}
+    height={16}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+
+/** The list shows this many before it asks. */
+const ROWS = 6;
+
+export type CloserProps = {
+  /** What was pressed: an area, `case` for the trays, or `@` and a computer's id. */
+  place: string;
+  said: TableSaid;
+  clusters: readonly CrewGroup[];
+  facts?: Readonly<Record<string, CrewFacts>> | undefined;
+  onOpen?: ((taskId: string) => void) | undefined;
+  onClose: () => void;
+  /** Starts a message to the GM about an area nobody works in yet. */
+  onAskGm?: ((place: string) => void) | undefined;
+  /** Where a computer that is away can be looked after. */
+  onDevices?: (() => void) | undefined;
+  ref: React.Ref<HTMLDivElement>;
+};
+
+/**
+ * One area or one computer seen closer: who works there, the ones that need
+ * the person first. It names everyone, the ones the table only counts too,
+ * so every crewmate is a press away from the mouse and the keyboard alike.
+ */
+export function CrewCloser({
+  place,
+  said,
+  clusters,
+  facts,
+  onOpen,
+  onClose,
+  onAskGm,
+  onDevices,
+  ref,
+}: CloserProps) {
+  const [every, setEvery] = useState(false);
+  // The list itself takes the focus, so its first Tab is its first control.
+  const headRef = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => headRef.current?.focus({ preventScroll: true }), []);
+  const area = workAreaOf(place);
+  const cluster = place.startsWith("@")
+    ? clusters.find(({ id }) => id === place.slice(1))
+    : undefined;
+  const mates = said.places.find(({ key }) => key === place)?.mates ?? [];
+  const title = cluster?.name ?? (area ? jobPlaceName(area) : m.crewResting());
+  const away = cluster?.reachable === false;
+  const shown = every ? mates : mates.slice(0, ROWS);
+  return (
+    <div
+      ref={ref}
+      role="dialog"
+      aria-label={title}
+      className="fm-crew-closer"
+      data-crew-closer={place}
+    >
+      <header>
+        <h2 ref={headRef} tabIndex={-1}>
+          {title}
+        </h2>
+        <IconButton label={m.cardShareClose()} onClick={onClose}>
+          {CLOSE}
+        </IconButton>
+      </header>
+      {cluster && <ComputerLine cluster={cluster} said={said} empty={mates.length === 0} />}
+      {area && mates.length === 0 && <p>{m.crewAreaEmpty()}</p>}
+      {shown.length > 0 && (
+        <ul>
+          {shown.map((mate) => (
+            <Mate
+              key={mate.id}
+              mate={mate}
+              facts={facts?.[mate.id]}
+              away={away}
+              look={away || place === "case" ? "resting" : mate.asks ? "asking" : "working"}
+              onOpen={() => onOpen?.(mate.id)}
+            />
+          ))}
+        </ul>
+      )}
+      {mates.length > shown.length && (
+        <Button size="sm" variant="ghost" onClick={() => setEvery(true)}>
+          {m.crewShowAll({ count: mates.length })}
+        </Button>
+      )}
+      {area && mates.length === 0 && onAskGm && (
+        <Button variant="secondary" onClick={() => onAskGm(title)}>
+          {m.crewAreaAsk({ place: title })}
+        </Button>
+      )}
+      {away && onDevices && (
+        <Button variant="secondary" onClick={onDevices}>
+          {m.devicesAppCardOpen()}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function ComputerLine({
+  cluster,
+  said,
+  empty,
+}: {
+  cluster: CrewGroup;
+  said: TableSaid;
+  empty: boolean;
+}) {
+  const board = said.boards.find(({ id }) => id === cluster.id);
+  if (!cluster.reachable) return <p>{empty ? m.crewComputerAwayEmpty() : m.crewComputerAway()}</p>;
+  if (empty) return <p>{m.crewComputerReady()}</p>;
+  if (!board) return null;
+  return (
+    <p>
+      <StatusDot tone={board.asks ? "warn" : "busy"} label="" nativeTitle={false} />
+      {doing(board)}
+    </p>
+  );
+}
+
+function Mate({
+  mate,
+  facts,
+  look,
+  away,
+  onOpen,
+}: {
+  mate: PlaceSaid["mates"][number];
+  facts: CrewFacts | undefined;
+  look: CartridgeLook;
+  away: boolean;
+  onOpen: () => void;
+}) {
+  const task = facts?.task;
+  return (
+    <li>
+      <button type="button" data-crew-closer-mate={mate.id} onClick={onOpen}>
+        <SmallCartridge place={jobPlaceOf(task)} look={look} shell={shellOf(task?.tier)} />
+        <span>
+          <b>{task?.title ?? mate.id}</b>
+          {/* What one on a computer that is away does now is not known. */}
+          {task && !away && (
+            <small data-asks={look === "asking" ? "" : undefined}>
+              {taskStatusLabel(taskStatusOf(task))}
+            </small>
+          )}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+/** A crewmate's cartridge as the table shows it, held still. */
+function SmallCartridge({
+  place,
+  look,
+  shell,
+}: {
+  place: WorkArea;
+  look: CartridgeLook;
+  shell: number;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const pictures = usePictures();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a picture that arrives is drawn
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const sharp = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    canvas.width = 30 * sharp;
+    canvas.height = 36 * sharp;
+    ctx.scale(sharp, sharp);
+    const { image } = picture("shells");
+    drawShell(
+      ctx,
+      ready(image) ? image : null,
+      { x: 15, y: 18, width: 48, height: 57.6 },
+      { shell, look, place, t: FILM_STILL },
+    );
+  }, [place, look, shell, pictures]);
+  return <canvas ref={ref} aria-hidden="true" />;
+}

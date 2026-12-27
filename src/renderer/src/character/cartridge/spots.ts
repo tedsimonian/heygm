@@ -1,0 +1,129 @@
+import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
+import { HOME_COMPUTER } from "../crew/roster";
+import { type Seen, see } from "./camera";
+import { slotStand, trayStand } from "./layout";
+import { nameLean } from "./peers";
+import type { BoardFrame, TableFrame } from "./table";
+
+// Where the words on the table go and what of it can be pressed: each area
+// with its slots and name, each computer with its name, and the trays. The
+// stage lays buttons and names there (../crew/CrewPlaces.tsx), so letters stay
+// crisp and keep their size however small the table is drawn.
+
+/** A box in px from the scene's middle, and its name's middle. `wide`: the px its name may take. */
+export type SpotFrame = {
+  /** The part's name: an area, `case` for the trays, `@` and a computer, `family:` and one, `+` and a place. */
+  key: string;
+  kind: "area" | "computer" | "tray" | "family" | "pile";
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  name: { x: number; y: number };
+  wide: number;
+  /** How far it has come in, 0..1. */
+  alpha: number;
+};
+
+/** Half a slot box's width, and half a tray's, in world units. */
+const BOX_HALF = 1.28;
+const TRAY_HALF = 1.55;
+/** A long name may reach past its own area: two long ones seldom stand side by side. */
+const NAME_SHARE = 1.2;
+/** Px of the window from a computer to its name's middle, and round a name. */
+const NAME_OFF = 18;
+const NAME_HALF = 12;
+
+export function spotsOf(
+  { plan, fade, boards, piles, lift }: TableFrame,
+  scale: number,
+): SpotFrame[] {
+  const px = 1 / scale;
+  const at = (x: number, y: number, z = 0): Seen => {
+    const seen = see(x, y, z);
+    return { ...seen, y: seen.y - lift };
+  };
+  const spots: SpotFrame[] = [];
+  const tag = (key: string, kind: "family" | "pile", { x, y }: Seen, alpha = 1) =>
+    spots.push({ key, kind, x, y, width: 0, height: 0, name: { x, y }, wide: 0, alpha });
+
+  // The GM's own table, on the near edge past the areas.
+  const [half = 0, , front = 0] = plan.get("mat") ?? [];
+  tag(HOME_COMPUTER, "family", at(half * 0.7, front + 0.2));
+  for (const family of WORK_FAMILIES) {
+    const [left = 0, , , front = 0] = plan.get(`family:${family}`) ?? [];
+    tag(`family:${family}`, "family", at(left + 0.3, front));
+  }
+  for (const area of WORK_AREA_IDS) {
+    const [x = 0, y = 0, own = 0] = plan.get(`name:${area}`) ?? [];
+    const boxes = [...plan].filter(([part]) => part.startsWith(`slots:${area}:`));
+    const xs = boxes.map(([, box]) => box[0] ?? 0);
+    const name = at(x, y);
+    const top = at(x, Math.max(...boxes.map(([, box]) => box[1] ?? 0)) + 0.45, 0.95).y;
+    const half = ((Math.max(...xs) - Math.min(...xs)) / 2 + BOX_HALF) * name.unit;
+    spots.push({
+      key: area,
+      kind: "area",
+      x: name.x - half,
+      y: top,
+      width: half * 2,
+      height: name.y + NAME_HALF * px - top,
+      name,
+      wide: own * NAME_SHARE * name.unit * scale,
+      alpha: 1,
+    });
+  }
+  const trays = [0, 1].flatMap((tray) => (plan.has(`tray:${tray}`) ? [tray] : []));
+  for (const tray of trays) {
+    const [x = 0, y = 0] = plan.get(`tray:${tray}`) ?? [];
+    const top = at(x, y + 0.7, 0.6);
+    const name = at(x, y - 1.02);
+    const half = TRAY_HALF * name.unit;
+    spots.push({
+      key: tray === 0 ? "case" : "case:1",
+      kind: "tray",
+      x: name.x - half,
+      y: top.y,
+      width: half * 2,
+      height: name.y + NAME_HALF * px - top.y,
+      name,
+      wide: half * 2 * scale,
+      alpha: fade.get(`tray:${tray}`) ?? 1,
+    });
+  }
+  for (const [place, more] of piles) {
+    const board = boards.find(({ id }) => place === `@${id}`);
+    if (more <= 0 || board?.closed) continue;
+    const seats = [...plan].filter(([part]) => part.startsWith(`slots:${place}:`)).length * 3;
+    const stand = place === "case" ? trayStand(plan, 14) : slotStand(plan, place, seats - 2);
+    tag(`+${place}`, "pile", at(stand.x + 0.3, stand.y, stand.z + 0.9), board?.slid);
+  }
+  for (const board of boards) if (board.slid >= 0.5) spots.push(computerSpot(board));
+  return spots;
+
+  function computerSpot({ id, side, closed, slid }: BoardFrame): SpotFrame {
+    const [x = 0, half = 0, back = 0, front = 0] = plan.get(`board:${id}`) ?? [];
+    const [footX = 0, footY = 0] = plan.get(`foot:${id}`) ?? [];
+    const near = at(x, front);
+    const head = Math.min(at(footX, footY, 1.72).y, at(x, back).y);
+    const over = side === "back";
+    const middle = near.x + nameLean(side, half * near.unit, px);
+    const name = { x: middle, y: over ? head - NAME_OFF * px : near.y + NAME_OFF * px };
+    const nameHalf = 56 * px;
+    const left = Math.min(near.x - half * near.unit, middle - nameHalf);
+    const right = Math.max(near.x + half * near.unit, middle + nameHalf);
+    const top = over ? name.y - NAME_HALF * px : head;
+    const bottom = over ? near.y : name.y + NAME_HALF * px;
+    return {
+      key: `@${id}`,
+      kind: "computer",
+      x: left,
+      y: top,
+      width: right - left,
+      height: bottom - top,
+      name,
+      wide: closed ? 118 : 176,
+      alpha: slid,
+    };
+  }
+}

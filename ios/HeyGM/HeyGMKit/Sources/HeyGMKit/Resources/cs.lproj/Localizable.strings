@@ -1678,6 +1678,12 @@
 "correctionOfferUntilMerges" = "Platí hned a zůstane uložený, dokud nebude úkol %1$@ sloučen; pak ho aplikace vyřadí.";
 "correctionOfferYourCorrection" = "Vaše oprava";
 "crewAPart" = "Část";
+"crewAreaAsk" = "Požádat GM: %1$@";
+"crewAreaAskDraft" = "Začni s: %1$@:";
+"crewAreaEmpty" = "Zatím tu nikdo nepracuje. Pošlu pomocníka, až to tvá hra bude potřebovat.";
+"crewComputerAway" = "Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.";
+"crewComputerAwayEmpty" = "Teď se k němu nedostanu. Nic na něm neběželo.";
+"crewComputerReady" = "Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.";
 "crewFamilyBuild" = "Vývoj";
 "crewFamilyDesign" = "Design";
 "crewFirstmateLabel" = "GM – %1$@";
@@ -1702,6 +1708,7 @@
 "crewPreviousProjects" = "Předchozí projekty";
 "crewProgramsAndParts" = "Programy a jejich části";
 "crewProjectGroups" = "Skupiny projektů";
+"crewResting" = "Odpočívají";
 "crewStateIdle" = "Nečinný";
 "crewStateWorking" = "Pracuje";
 "crewSummaryAnotherTask" = "jiný úkol";

@@ -19,9 +19,8 @@ const BEAD: Readonly<Record<BeadFrame["kind"], string>> = {
   saved: "#5fd6b0",
   asks: "#ffc83d",
 };
-/** How far outside its place a computer starts, and how far one out of reach is drawn back. */
+/** How far outside its place a computer starts. */
 const COMES_FROM = 3.2;
-const DRAWN_BACK = 0.5;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => {
@@ -29,10 +28,10 @@ const smooth = (t: number) => {
   return u * u * (3 - 2 * u);
 };
 
-/** World units a computer still is from its place, sliding in or drawn back. */
-export function awayOf({ side, slid, on }: BoardFrame): readonly [number, number] {
+/** World units a computer still is from its place as it slides in. */
+export function awayOf({ side, slid }: BoardFrame): readonly [number, number] {
   const [x, y] = outward(side);
-  const far = (1 - slid) * COMES_FROM + (1 - on) * DRAWN_BACK;
+  const far = (1 - slid) * COMES_FROM;
   return [x * far, y * far];
 }
 
@@ -258,7 +257,7 @@ export function drawCircuitLight(
     }
     ctx.globalAlpha = 1;
   }
-  if (board.plugged > 0.95 && (board.working > 0 || board.asks)) {
+  if (board.on > 0.5 && board.plugged > 0.95 && (board.working > 0 || board.asks)) {
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -271,7 +270,7 @@ export function drawCircuitLight(
   if (board.socket < 1) return;
   const { x, y } = connectorAt(plan, board);
   const lamp = see(x, y, 0.48);
-  const lit = board.plugged > 0.95;
+  const lit = board.on > 0.5 && board.plugged > 0.95;
   ctx.fillStyle = lit ? color : "#6b5552";
   ctx.beginPath();
   ctx.ellipse(lamp.x, lamp.y, 8, 5.5, 0, 0, Math.PI * 2);
@@ -307,10 +306,12 @@ export function drawCable(ctx: CanvasRenderingContext2D, plan: Plan, board: Boar
   ctx.strokeStyle = "#1a1216";
   ctx.lineWidth = 14;
   trace(ctx, way);
-  ctx.strokeStyle = "#2a5e58";
+  // Its light goes out before the plug comes loose.
+  ctx.strokeStyle = board.on > 0.5 ? "#2a5e58" : "#4a4646";
   ctx.lineWidth = 8.5;
   trace(ctx, way);
-  ctx.globalAlpha = board.slid * board.plugged * (board.asks || board.working > 0 ? 0.85 : 0.3);
+  ctx.globalAlpha =
+    board.slid * board.on * board.plugged * (board.asks || board.working > 0 ? 0.85 : 0.3);
   ctx.strokeStyle = moodOf(board);
   trace(ctx, way);
   ctx.globalAlpha = board.slid * 0.35;
@@ -323,8 +324,8 @@ export function drawCable(ctx: CanvasRenderingContext2D, plan: Plan, board: Boar
   if (!plug) return;
   ctx.globalAlpha = board.slid;
   block(ctx, plug, sideways(board.side) ? [0.2, 0.2, 0.36] : [0.3, 0.14, 0.36], {
-    top: "#efe4d3",
-    side: "#b7a994",
+    top: board.on > 0.5 ? "#efe4d3" : "#a39c93",
+    side: board.on > 0.5 ? "#b7a994" : "#6f6a65",
   });
   ctx.globalAlpha = 1;
 }

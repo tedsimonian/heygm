@@ -137,12 +137,12 @@ export function stepStateWord(state: StateWordState, input: StateWordInput): Sta
 }
 
 /**
- * Where the word's anchor sits, in the formation's own pixels: the solid's
- * bottom edge, mirroring the model name above it (./modelLabels.ts).
+ * Where the word's anchor sits, in the formation's own pixels: the top
+ * of the cartridge, clear of the area's name under it.
  */
 export function crewStateWordPlacement(
   frame: { x: number; y: number; size: number },
   extent: number,
 ) {
-  return { x: extent / 2 + frame.x, y: extent / 2 + frame.y + frame.size * 0.4 };
+  return { x: extent / 2 + frame.x, y: extent / 2 + frame.y - frame.size * 0.56 };
 }
