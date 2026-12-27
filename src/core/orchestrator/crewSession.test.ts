@@ -5,7 +5,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { WebSocketServer } from "ws";
 import {
   beginAnthropicStream,
@@ -212,6 +212,35 @@ it.each(["pi", "claude"] as const)(
     }
   },
 );
+
+it("serves a small job the short instructions here, with the whole ones in the file they name, and the whole ones anywhere else", async () => {
+  const root = scratchDir("crew-small-job-");
+  const paths = appPathsFor(root);
+  const evidenceDir = crewmateEvidenceDir(paths, "task-1");
+  const open = (facts: { smallJob?: true; machineId?: string }) =>
+    crewmateSessionSpec(
+      paths,
+      {
+        ...crewmateToolDelegate(),
+        machineId: LOCAL_MACHINE_ID,
+        taskId: "task-1",
+        cwd: root,
+        appCommands: true,
+        evidenceDir,
+        tempDir: crewmateTempDir(paths, "task-1"),
+        cardBodiesDir: join(root, "card-bodies"),
+        ...facts,
+      },
+      { backend: "claude", accountId: "acct_claude" },
+    ).instructions.base;
+  const whole = open({});
+  const short = open({ smallJob: true });
+  const rulesFile = join(evidenceDir, "..", "whole-instructions.md");
+  expect(short).toContain(rulesFile);
+  expect(short.length).toBeLessThan(whole.length / 3);
+  await vi.waitFor(() => expect(readFileSync(rulesFile, "utf8")).toBe(whole));
+  expect(open({ smallJob: true, machineId: "other-computer" })).not.toContain(rulesFile);
+});
 
 // INF-2589, the captain: "any too big answer gets stored in a file and we
 // return the path to the file instead of the full answer".

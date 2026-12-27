@@ -2697,7 +2697,6 @@ gameDraftListen	folder,name
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
-gameDraftRough	folder,name	
 gameDraftSafe	folder,name	
 gameDraftUpdate	folder,name	
 gameEngineAlso		
@@ -2734,6 +2733,7 @@ gameFeelingTense
 gameFeelingsTitle		
 gameFeelingsWhy		
 gameFilesAt	folder	
+gameFirstVersionTask	name	
 gameFolderRefused	path	
 gameGenreAction2d		
 gameGenreAction3d		

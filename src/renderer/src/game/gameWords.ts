@@ -286,7 +286,6 @@ export const IDEAS = [
 
 /** What each of these questions asks the GM for, since work has to happen before the answer. */
 export const ASKS = {
-  roughGame: { button: m.gameRoughBuild, draft: m.gameDraftRough },
   gamePlan: { button: m.gamePlanWhole, draft: m.gameDraftPlan },
   gamePart: { button: m.gameBuildPart, draft: m.gameDraftBuild },
   demoGame: { button: m.gamePlanDemo, draft: m.gameDraftDemo },

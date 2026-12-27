@@ -78,6 +78,7 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { firstVersionTask } from "./game/firstVersion";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -546,6 +547,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:open": (repoId) => services.gamePaths.open(repoId),
     "inf:game:start": (repoId, spec) => services.gamePaths.start(repoId, spec),
     "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
+    "inf:game:first-version": async (repoId) => {
+      // Leaving keeps the answers in the project's history, so the task's working copy has them.
+      const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...firstVersionTask({ name: journey.name, folder }),
+        repoId,
+      });
+      return { taskId };
+    },
     "inf:game:add-picture": (repoId, path, mine) =>
       services.gamePaths.addPicture(repoId, path, mine),
     "inf:batches:list": () => batchesViewOf(services),

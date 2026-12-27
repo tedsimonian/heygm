@@ -1,0 +1,21 @@
+{
+  "name": "Beetle Bash",
+  "answers": {
+    "way": "idea",
+    "levels": { "design": "never", "code": "never", "art": "little", "release": "never" },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": ["web"],
+    "gameLanguages": ["en"],
+    "pitch": "me and my sister are two beetles on a log and you have to push the other one off to win",
+    "genre": "action2d",
+    "feelings": ["silly"],
+    "features": [],
+    "retry": "the beetle falls off and then you go again",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": { "kind": "none" }
+  }
+}

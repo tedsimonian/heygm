@@ -2594,7 +2594,6 @@
 "gameDraftPlan" = "Planifica todo mi juego %2$@: una lista corta de niveles, personajes y funciones, y qué quitar primero. Lee primero las páginas de %1$@ y enséñame el plan antes de construir.";
 "gameDraftPolish" = "Ayúdame a pulir mi juego %2$@: juega el juego entero, haz una lista de lo que falla y arregla primero lo peor. Lee primero las páginas de %1$@ y enséñame la lista antes de cambiar nada.";
 "gameDraftRelease" = "Guíame para lanzar mi juego %2$@, una tienda cada vez: qué preparar, qué botones pulso y cómo comprobar que ha funcionado. Lo publico yo. Lee primero las páginas de %1$@.";
-"gameDraftRough" = "Construye solo el núcleo de mi juego %2$@: lo que el jugador hace una y otra vez y lo que lo hace especial. Usa un arte sencillo, para saber si es divertido. Lee primero las páginas de %1$@ y enséñame el plan antes de construir.";
 "gameDraftSafe" = "Prepara mi juego %2$@ para los jugadores: un informe de fallos que pregunte al jugador antes de enviar nada, un sitio claro para opinar y un número de versión visible, guardando los archivos de cada versión. Lee primero las páginas de %1$@ y enséñame el plan antes de construir.";
 "gameDraftUpdate" = "Ayúdame a hacer una actualización de mi juego %2$@: comprueba que las partidas antiguas se abren, guarda la versión anterior para poder volver y escribe las notas del parche. Lee primero las páginas de %1$@ y enséñame el plan. Lo publico yo.";
 "gameEngineAlso" = "También encaja muy bien:";
@@ -2631,6 +2630,7 @@
 "gameFeelingsTitle" = "¿Qué debe sentir quien juega?";
 "gameFeelingsWhy" = "Cuando dos opciones parecen iguales, decide esta sensación.";
 "gameFilesAt" = "Tus respuestas están guardadas en %1$@";
+"gameFirstVersionTask" = "Primera versión de %1$@";
 "gameFolderRefused" = "No puedo escribir en %1$@ porque es un enlace o un archivo. Cámbiale el nombre e inténtalo de nuevo.";
 "gameGenreAction2d" = "Acción o saltos en 2D";
 "gameGenreAction3d" = "Gran acción o aventura en 3D";

@@ -17,6 +17,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { create } from "zustand";
 import { pickProjectFolder } from "../app/projectFolder";
 import { useShellStore } from "../app/store";
+import { openTask } from "../plugins/point/openTask";
 
 /** Where in a step the window stands: a question, or the step's end. */
 export type PathPlace = { step: PathStepId; question: QuestionId | null };
@@ -215,6 +216,16 @@ export async function addPicture(mine: boolean): Promise<void> {
 
 export async function chooseEngine(engine: EngineChoice): Promise<void> {
   if (await changeGame({ set: { engine } })) step(1);
+}
+
+/** Starts the first version at once, with no message to send, and opens its task. */
+export async function buildFirstVersion(): Promise<void> {
+  const { game, busy } = read();
+  if (!game || busy) return;
+  const started = await run(m.gameStartFailed(), () => window.heygm.game.firstVersion(game.repoId));
+  if (!started) return;
+  useShellStore.getState().setView("home");
+  await openTask(started);
 }
 
 /** Puts a request about the game in the message box, for the person to send. */

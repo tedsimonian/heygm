@@ -1,5 +1,7 @@
 # Common workflows
 
+A game job that Game craft calls a small job is one implement or fix step, without a parent, a plan
+or a separate reproduce step; its helper reproduces, builds and proves it in one go.
 An ask that takes one step is that step alone, without a parent; a programs ask goes to
 one crewmate (Programs).
 Open an ask that takes more than one step as a parent task, left on
