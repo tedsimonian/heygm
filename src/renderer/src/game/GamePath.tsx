@@ -17,14 +17,16 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import { CheckMark } from "./CheckMark";
+import { Decisions } from "./Decisions";
 import {
   askAbout,
   buildNextPart,
   canOpenStep,
-  closeMap,
+  closeOver,
   finishStep,
   goTo,
   leavePath,
+  openDecisions,
   openGame,
   openGameStep,
   openMap,
@@ -47,15 +49,15 @@ import "./gamePath.css";
 export function GamePath() {
   const game = useGamePath((s) => s.game);
   const place = useGamePath((s) => s.place);
-  const map = useGamePath((s) => s.map);
+  const over = useGamePath((s) => s.over);
   const error = useGamePath((s) => s.error);
   useEffect(() => leavePath, []);
   // The keyboard starts at the new question, and a screen reader reads it.
   const heading = useRef<HTMLHeadingElement>(null);
   const where = !game
     ? "games"
-    : map
-      ? `${game.repoId}/map`
+    : over
+      ? `${game.repoId}/${over}`
       : `${game.repoId}/${place.step}/${place.question}`;
   const shown = useRef("");
   useEffect(() => {
@@ -70,8 +72,10 @@ export function GamePath() {
         <section className="fm-game-panel" aria-live="off">
           {!game ? (
             <Games heading={heading} />
-          ) : map ? (
+          ) : over === "map" ? (
             <StepMap game={game} heading={heading} />
+          ) : over === "decisions" ? (
+            <Decisions heading={heading} />
           ) : !isOpenStep(place.step) ? (
             <AfterRelease heading={heading} />
           ) : place.question === null ? (
@@ -130,7 +134,7 @@ function PartLine({
 function StepBar() {
   const game = useGamePath((s) => s.game);
   const at = useGamePath((s) => s.place.step);
-  const map = useGamePath((s) => s.map);
+  const over = useGamePath((s) => s.over);
   if (!game) return null;
   const { journey } = game;
   const said = (id: PathStepId) => {
@@ -180,10 +184,19 @@ function StepBar() {
         variant="secondary"
         size="sm"
         data-game-map=""
-        aria-expanded={map}
-        onClick={map ? closeMap : openMap}
+        aria-expanded={over === "map"}
+        onClick={over === "map" ? closeOver : openMap}
       >
-        {map ? m.gameMapHide() : m.gameMapShow()}
+        {over === "map" ? m.gameMapHide() : m.gameMapShow()}
+      </Button>
+      <Button
+        variant="secondary"
+        size="sm"
+        data-game-decisions=""
+        aria-expanded={over === "decisions"}
+        onClick={over === "decisions" ? closeOver : openDecisions}
+      >
+        {over === "decisions" ? m.gameDecisionsHide() : m.gameDecisionsShow()}
       </Button>
     </nav>
   );

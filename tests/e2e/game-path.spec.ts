@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { PATH_STEPS } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
-import { focusOn, pressKey } from "./windowKeys";
+import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
  * The path from an idea to a released game (docs/game-path.md): someone who
@@ -361,6 +361,85 @@ test("a story game opens its own story before the work, and a puzzle is not aske
       "lost-letters",
     );
     await picture(page, "23-its-story");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("the person sees what was decided about their game, and changes it", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    const toggle = page.locator("[data-game-decisions]");
+    await page.locator("[data-open-game-path]").click();
+    await page.locator('[data-game-way="idea"]').click();
+    await page.getByLabel(m.gameNameLabel()).fill("Moth Post");
+    await page.keyboard.press("Enter");
+    await at(page, "idea/levels");
+    await toggle.click();
+    await at(page, "decisions");
+    await expect(page.getByText(m.gameDecisionsEmpty())).toBeVisible();
+    await picture(page, "40-decisions-empty");
+    await toggle.click();
+    await at(page, "idea/levels");
+
+    // What helpers wrote while they built.
+    const folder = join(launched.userDataDir, "fleet", "moth-post");
+    const file = join(folder, ".heygm/notebook/boss-fights.json");
+    const fact = (id: string, says: string, from: string, why?: string) => ({
+      id,
+      says,
+      ...(why ? { why } : {}),
+      from,
+      task: "MOTH-1",
+      at: "2026-12-27T08:00:00.000Z",
+    });
+    const write = (revision: number, ...facts: object[]) => {
+      mkdirSync(join(folder, ".heygm/notebook"), { recursive: true });
+      // e2e-fixture: mutation -- a helper writes a newer page while the person has the old one open.
+      writeFileSync(file, JSON.stringify({ version: 1, revision, files: [], facts }));
+    };
+    const mine = "The boss has 60 health.";
+    const lamp = fact("lamp", "The boss fears the lamp.", "person", "Light is the hero's friend.");
+    write(1, lamp, fact("health", "The boss has 100 health.", "helper", "Four hits felt right."));
+    await toggle.click();
+    const health = page.locator('[data-game-decision="health"]');
+    await expect(health).toContainText(m.gameDecisionHelpers());
+    await expect(page.locator('[data-game-decision="lamp"]')).toContainText(m.gameDecisionYours());
+    await picture(page, "41-decisions");
+
+    await test.step("a helper's newer version is shown before the person's own is kept", async () => {
+      await pressKey(health.getByRole("button"), "Enter");
+      await expect(page.getByLabel(m.gameDecisionSays())).toBeFocused();
+      await page.keyboard.press("ControlOrMeta+A");
+      await typeInto(page.getByLabel(m.gameDecisionSays()), mine);
+      await picture(page, "42-change-a-decision");
+      write(2, lamp, fact("health", "The boss has 80 health.", "helper"));
+      await pressKey(page.getByRole("button", { name: m.gameDecisionSave() }), "Enter");
+      await expect(page.locator("[data-game-error]")).toHaveText(m.gameDecisionMoved());
+      await expect(
+        page.getByText(m.gameDecisionNow({ words: "The boss has 80 health." })),
+      ).toBeVisible();
+      await expect(page.getByLabel(m.gameDecisionSays())).toHaveValue(mine);
+      await picture(page, "43-changed-meanwhile");
+      await pressKey(page.getByRole("button", { name: m.gameDecisionSave() }), "Enter");
+      await expect(health).toContainText(m.gameDecisionYours());
+      await expect(health).toContainText(mine);
+      await expect(health.getByRole("button")).toBeFocused();
+      expect(JSON.parse(readFileSync(file, "utf8")).revision).toBe(3);
+    });
+    await test.step("Escape leaves a decision as it was, and Remove takes it away", async () => {
+      await pressKey(health.getByRole("button"), "Enter");
+      await typeInto(page.getByLabel(m.gameDecisionSays()), "Never mind. ");
+      await page.keyboard.press("Escape");
+      await expect(health).toContainText(mine);
+      await pressKey(health.getByRole("button"), "Enter");
+      await page.locator("[data-game-decision-remove]").click();
+      await expect(health).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+      expect(readFileSync(file, "utf8")).not.toContain(mine);
+    });
   } finally {
     await launched.close();
   }
