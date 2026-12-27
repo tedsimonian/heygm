@@ -2828,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@에서 검토 %3$@회차가 고칠 점 %1$ld개를 찾았고, 앱이 선원에게 보냈어요.</string>
+      <string>%2$@에서 검토 %3$@회차가 고칠 점 %1$ld개를 찾았고, 앱이 도우미에게 보냈어요.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3010,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>남은 파일을 삭제했어요: 선원이 남긴 항목 %1$ld개, %2$@</string>
+      <string>남은 파일을 삭제했어요: 도우미가 남긴 항목 %1$ld개, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3024,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>남은 파일을 삭제했어요: 증거 폴더와 선원이 남긴 다른 항목 %1$ld개, %2$@</string>
+      <string>남은 파일을 삭제했어요: 증거 폴더와 도우미가 남긴 다른 항목 %1$ld개, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>GM의 컴퓨터예요. 모든 컴퓨터의 GM과 선원들이 이 로그인으로 %2$@에 닿아요.</string>
+      <string>GM의 컴퓨터예요. 모든 컴퓨터의 GM과 도우미들이 이 로그인으로 %2$@에 닿아요.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4354,7 +4354,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@에는 숫자 %1$ld개가 들어가고, 최대 동시 선원이 항상 맨 앞에 와요. 이미지에서 숫자를 누르면 바꿀 수 있어요.</string>
+      <string>%2$@에는 숫자 %1$ld개가 들어가고, 최대 동시 도우미가 항상 맨 앞에 와요. 이미지에서 숫자를 누르면 바꿀 수 있어요.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4802,7 +4802,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>증거 폴더와 선원이 남긴 다른 항목 %1$ld개, %2$@</string>
+      <string>증거 폴더와 도우미가 남긴 다른 항목 %1$ld개, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4816,7 +4816,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>선원이 남긴 항목 %1$ld개, %2$@</string>
+      <string>도우미가 남긴 항목 %1$ld개, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

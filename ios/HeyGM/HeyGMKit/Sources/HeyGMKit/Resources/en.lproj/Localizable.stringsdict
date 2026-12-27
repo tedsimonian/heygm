@@ -3230,9 +3230,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Review round %3$@ at %2$@ found %1$ld thing to fix; the app sent it to the crewmate.</string>
+      <string>Review round %3$@ at %2$@ found %1$ld thing to fix; the app sent it to the helper.</string>
       <key>other</key>
-      <string>Review round %3$@ at %2$@ found %1$ld things to fix; the app sent them to the crewmate.</string>
+      <string>Review round %3$@ at %2$@ found %1$ld things to fix; the app sent them to the helper.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3438,9 +3438,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>leftover files removed: %1$ld thing its crewmate left, %2$@</string>
+      <string>leftover files removed: %1$ld thing its helper left, %2$@</string>
       <key>other</key>
-      <string>leftover files removed: %1$ld things its crewmate left, %2$@</string>
+      <string>leftover files removed: %1$ld things its helper left, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3454,9 +3454,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>leftover files removed: the evidence folder and %1$ld other thing its crewmate left, %2$@</string>
+      <string>leftover files removed: the evidence folder and %1$ld other thing its helper left, %2$@</string>
       <key>other</key>
-      <string>leftover files removed: the evidence folder and %1$ld other things its crewmate left, %2$@</string>
+      <string>leftover files removed: the evidence folder and %1$ld other things its helper left, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -4478,9 +4478,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>The GM’s computer. Your GM and your crew on every computer reach %2$@ through this sign-in.</string>
+      <string>The GM’s computer. Your GM and your helpers on every computer reach %2$@ through this sign-in.</string>
       <key>other</key>
-      <string>The GM’s computer. Your GM and your crew on every computer reach %2$@ through these sign-ins.</string>
+      <string>The GM’s computer. Your GM and your helpers on every computer reach %2$@ through these sign-ins.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5006,9 +5006,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ shows %1$ld number, and peak crew always leads. Press one on the picture to change it.</string>
+      <string>%2$@ shows %1$ld number, and the peak number of helpers always leads. Press one on the picture to change it.</string>
       <key>other</key>
-      <string>%2$@ shows %1$ld numbers, and peak crew always leads. Press one on the picture to change it.</string>
+      <string>%2$@ shows %1$ld numbers, and the peak number of helpers always leads. Press one on the picture to change it.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -5518,9 +5518,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>the evidence folder and %1$ld other thing its crewmate left, %2$@</string>
+      <string>the evidence folder and %1$ld other thing its helper left, %2$@</string>
       <key>other</key>
-      <string>the evidence folder and %1$ld other things its crewmate left, %2$@</string>
+      <string>the evidence folder and %1$ld other things its helper left, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -5534,9 +5534,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld thing its crewmate left, %2$@</string>
+      <string>%1$ld thing its helper left, %2$@</string>
       <key>other</key>
-      <string>%1$ld things its crewmate left, %2$@</string>
+      <string>%1$ld things its helper left, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

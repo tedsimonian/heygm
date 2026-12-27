@@ -68,11 +68,11 @@ describe("a task's short title", () => {
     expect(h.tasks.get(h.taskId)?.shortTitle).toBe("Meter count");
     const planned = h.supervisor.intake.plan({
       title: "Choose what crew labels show",
-      shortTitle: "Crew labels",
+      shortTitle: "Helper labels",
       intent: intentOf("let the captain choose what crew labels show"),
       repoId: "meter",
     });
-    expect(planned.shortTitle).toBe("Crew labels");
+    expect(planned.shortTitle).toBe("Helper labels");
     const followup = h.followup({
       title: "Name the meter's unit in its label",
       shortTitle: "Meter unit",
@@ -98,11 +98,11 @@ describe("a task's short title", () => {
       emit: () => {},
     });
     const row = (id: string) => protocol.board().tasks.find((task) => task.id === id);
-    expect(row(planned.id)?.shortTitle).toBe("Crew labels");
+    expect(row(planned.id)?.shortTitle).toBe("Helper labels");
     expect(row(filed?.id ?? "")?.shortTitle).toBe("Meter unit");
     expect(row(bare.id)).toBeDefined();
     expect(row(bare.id)?.shortTitle).toBeUndefined();
-    expect(protocol.detail(planned.id).shortTitle).toBe("Crew labels");
+    expect(protocol.detail(planned.id).shortTitle).toBe("Helper labels");
     protocol.dispose();
   });
 

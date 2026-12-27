@@ -375,7 +375,7 @@ describe("task record action bar", () => {
             from: "Mac mini",
             to: "this computer",
             state: "waiting",
-            waitingFor: ["its crewmate's current turn ends", "Mac mini is in reach"],
+            waitingFor: ["its helper's current turn ends", "Mac mini is in reach"],
             waitingForSaid: [
               { m: "crewmateMoveTurnEnds" },
               { m: "crewmateMoveComputerInReach", a: { computer: "Mac mini" } },
@@ -401,7 +401,7 @@ describe("task record action bar", () => {
       "Ohne das verschieben",
     ]);
     expect(words(waiting)).toBe(
-      "Sie zieht zu diesem Computer um, sobald der aktuelle Durchgang ihres Crewmitglieds endet und Mac mini in Reichweite ist. " +
+      "Sie zieht zu diesem Computer um, sobald der aktuelle Durchgang ihres Helfers endet und Mac mini in Reichweite ist. " +
         "Sie macht mit dem Commit 9f3c2ab weiter, der vor 3 Stunden von diesem Computer geholt wurde. " +
         "Was nur Mac mini hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.",
     );

@@ -2828,7 +2828,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>第 %3$@ 轮审查（%2$@）发现 %1$ld 处需要修正，应用已把它们发给船员。</string>
+      <string>第 %3$@ 轮审查（%2$@）发现 %1$ld 处需要修正，应用已把它们发给助手。</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3010,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩余文件：船员留下的 %1$ld 项，%2$@</string>
+      <string>已移除剩余文件：助手留下的 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3024,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩余文件：证据文件夹和船员留下的其他 %1$ld 项，%2$@</string>
+      <string>已移除剩余文件：证据文件夹和助手留下的其他 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>GM 所在的电脑。每台电脑上的 GM 和船员都通过这里的登录访问 %2$@。</string>
+      <string>GM 所在的电脑。每台电脑上的 GM 和助手都通过这里的登录访问 %2$@。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4382,7 +4382,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@显示 %1$ld 个数字，峰值船员始终排在首位。在图片上按下一个数字即可更换。</string>
+      <string>%2$@显示 %1$ld 个数字，峰值助手始终排在首位。在图片上按下一个数字即可更换。</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4830,7 +4830,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>证据文件夹和船员留下的其他 %1$ld 项，%2$@</string>
+      <string>证据文件夹和助手留下的其他 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4844,7 +4844,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>船员留下的 %1$ld 项，%2$@</string>
+      <string>助手留下的 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

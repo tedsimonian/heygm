@@ -125,10 +125,10 @@ describe("a secret set to Always allowed", () => {
     const asked = await f.settings.action({ kind: "always-on", ref: REF });
     expect(asked.question?.about).toEqual({ kind: "always", ref: REF });
     expect(asked.question?.title).toBe(
-      "Set Usage report key to Always allowed, so any program the crew runs can use it without asking you.",
+      "Set Usage report key to Always allowed, so any program your helpers run can use it without asking you.",
     );
     expect(asked.question?.lines).toContain(
-      "Any program your crew runs can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.",
+      "Any program your helpers run can use this key, on any of your computers, with no card. What receives it can keep or send it. Choose this only for a key with a spending cap at its provider.",
     );
     expect(asked.alwaysAllowed ?? []).toEqual([]);
 

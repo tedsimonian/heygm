@@ -335,7 +335,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
       },
       {
         channel: "inf:accounts:pin",
-        act: () => choose(/^Prefer for crew work/, "menuitemcheckbox"),
+        act: () => choose(/^Prefer for helper work/, "menuitemcheckbox"),
         unchanged: async () => {
           expect(accountRow()?.querySelectorAll("[data-crew-preferred]")).toHaveLength(0);
         },

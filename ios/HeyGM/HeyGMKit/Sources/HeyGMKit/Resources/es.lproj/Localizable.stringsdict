@@ -3632,11 +3632,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosa que corregir; la app se la envió al tripulante.</string>
+      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosa que corregir; la app se la envió al ayudante.</string>
       <key>many</key>
-      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosas que corregir; la app se las envió al tripulante.</string>
+      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosas que corregir; la app se las envió al ayudante.</string>
       <key>other</key>
-      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosas que corregir; la app se las envió al tripulante.</string>
+      <string>La ronda de revisión %3$@ en %2$@ encontró %1$ld cosas que corregir; la app se las envió al ayudante.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3866,11 +3866,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>archivos sobrantes eliminados: %1$ld cosa que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: %1$ld cosa que dejó su ayudante, %2$@</string>
       <key>many</key>
-      <string>archivos sobrantes eliminados: %1$ld de cosas que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: %1$ld de cosas que dejó su ayudante, %2$@</string>
       <key>other</key>
-      <string>archivos sobrantes eliminados: %1$ld cosas que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: %1$ld cosas que dejó su ayudante, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3884,11 +3884,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>archivos sobrantes eliminados: la carpeta de pruebas y %1$ld cosa más que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: la carpeta de pruebas y %1$ld cosa más que dejó su ayudante, %2$@</string>
       <key>many</key>
-      <string>archivos sobrantes eliminados: la carpeta de pruebas y otras %1$ld de cosas que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: la carpeta de pruebas y otras %1$ld de cosas que dejó su ayudante, %2$@</string>
       <key>other</key>
-      <string>archivos sobrantes eliminados: la carpeta de pruebas y otras %1$ld cosas que dejó su tripulante, %2$@</string>
+      <string>archivos sobrantes eliminados: la carpeta de pruebas y otras %1$ld cosas que dejó su ayudante, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con este inicio de sesión.</string>
+      <string>La computadora del GM. Tu GM y tus ayudantes en cada computadora llegan a %2$@ con este inicio de sesión.</string>
       <key>many</key>
-      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+      <string>La computadora del GM. Tu GM y tus ayudantes en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
       <key>other</key>
-      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+      <string>La computadora del GM. Tu GM y tus ayudantes en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5630,11 +5630,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ muestra %1$ld número, y el pico de tripulación siempre va primero. Presiónalo en la imagen para cambiarlo.</string>
+      <string>%2$@ muestra %1$ld número, y el pico de ayudantes siempre va primero. Presiónalo en la imagen para cambiarlo.</string>
       <key>many</key>
-      <string>%2$@ muestra %1$ld números, y el pico de tripulación siempre va primero. Presiona uno en la imagen para cambiarlo.</string>
+      <string>%2$@ muestra %1$ld números, y el pico de ayudantes siempre va primero. Presiona uno en la imagen para cambiarlo.</string>
       <key>other</key>
-      <string>%2$@ muestra %1$ld números, y el pico de tripulación siempre va primero. Presiona uno en la imagen para cambiarlo.</string>
+      <string>%2$@ muestra %1$ld números, y el pico de ayudantes siempre va primero. Presiona uno en la imagen para cambiarlo.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6206,11 +6206,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>la carpeta de pruebas y %1$ld cosa más que dejó su tripulante, %2$@</string>
+      <string>la carpeta de pruebas y %1$ld cosa más que dejó su ayudante, %2$@</string>
       <key>many</key>
-      <string>la carpeta de pruebas y %1$ld de cosas más que dejó su tripulante, %2$@</string>
+      <string>la carpeta de pruebas y %1$ld de cosas más que dejó su ayudante, %2$@</string>
       <key>other</key>
-      <string>la carpeta de pruebas y %1$ld cosas más que dejó su tripulante, %2$@</string>
+      <string>la carpeta de pruebas y %1$ld cosas más que dejó su ayudante, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6224,11 +6224,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld cosa que dejó su tripulante, %2$@</string>
+      <string>%1$ld cosa que dejó su ayudante, %2$@</string>
       <key>many</key>
-      <string>%1$ld de cosas que dejó su tripulante, %2$@</string>
+      <string>%1$ld de cosas que dejó su ayudante, %2$@</string>
       <key>other</key>
-      <string>%1$ld cosas que dejó su tripulante, %2$@</string>
+      <string>%1$ld cosas que dejó su ayudante, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

@@ -87,7 +87,7 @@ describe("plainProblem", () => {
     const signIn = "the project's host did not accept the sign-in on this computer";
     const missing = "the project could not be found where it lives";
     const conflicts =
-      "it conflicts with newer work in the project - its crewmate needs to bring it up to date";
+      "it conflicts with newer work in the project - its helper needs to bring it up to date";
     const unreachable = "could not reach the project's host - try again";
     const cases: Array<[string, string]> = [
       [
@@ -360,7 +360,7 @@ describe("a crewmate's refused request", () => {
       "400 status code (no body)",
       claudeRefusal("req_011CVabc"),
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the crewmate's request");
+      expect(crewProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     expect(isProviderRefusal("upstream 529 overloaded")).toBe(false);
@@ -404,7 +404,7 @@ describe("a crewmate's refused request", () => {
       '{"error":{"code":404,"message":"models/gemini-9-pro is not found for API version v1beta, or is not supported for generateContent.","status":"NOT_FOUND"}}',
       "You do not have access to the model with the specified model ID.",
     ]) {
-      expect(crewProblem(words)).toBe("the provider refused the crewmate's request");
+      expect(crewProblem(words)).toBe("the provider refused the helper's request");
       expect(isProviderRefusal(words)).toBe(true);
     }
     // Statuses with a way back of their own keep it.

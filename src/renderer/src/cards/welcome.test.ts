@@ -55,7 +55,7 @@ describe("approved welcome document", () => {
       expect(WELCOME_WORDS).toEqual({
         box: "Type what you want done in the message box under this card.",
         card: "I bring back answers and choices as cards like this one.",
-        activity: "Crewmates do the work in the background and report here.",
+        activity: "Helpers do the work in the background and report here.",
         tasks: "Every ask gets a record here.",
         end: "That is all of it. To begin, press a starter below.",
       });

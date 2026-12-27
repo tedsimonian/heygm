@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Esta cópia é atualizada no próprio computador, não a distância.",
   "viewHomeUpdateButton": "Atualizar {name}",
   "viewHomeUpdateConfirmJobs": "Processos em segundo plano que param no reinício: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Nenhum tripulante está rodando trabalho lá agora.",
+  "viewHomeUpdateConfirmNoTasks": "Nenhum ajudante está rodando trabalho lá agora.",
   "viewHomeUpdateConfirmNoUndo": "Se a nova versão não iniciar, alguém precisa estar em {name}. Não dá para desfazer daqui.",
   "viewHomeUpdateConfirmTasks": "O trabalho em andamento termina primeiro e continua depois do reinício: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Atualizar {name} para a {version}?",
