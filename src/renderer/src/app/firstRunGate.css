@@ -277,11 +277,7 @@ html:has(.fm-cartridge-gm[data-alone="true"]) .fm-gate[data-first-run-gate="open
   .fm-gate-check {
     gap: var(--space-2);
   }
-  .fm-gate-sub:not(
-    [data-connecting],
-    [data-fresh-check-line],
-    [data-mac-choice]
-  ) {
+  .fm-gate-sub:not([data-connecting], [data-fresh-check-line], [data-mac-choice]) {
     display: none;
   }
 }
