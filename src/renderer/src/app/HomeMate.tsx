@@ -253,6 +253,7 @@ export const HomeMate = memo(function HomeMate() {
     const timer = window.setTimeout(() => setCharacterBehindCards(true), duration);
     return () => window.clearTimeout(timer);
   }, [showCards]);
+  const [near, setNear] = useState(false);
   const [viewHost, setViewHost] = useState<HTMLDivElement | null>(null);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -263,7 +264,8 @@ export const HomeMate = memo(function HomeMate() {
         style={{
           position: "absolute",
           left: "50%",
-          top: `var(--crew-camera-top, ${STAGE_TOP})`,
+          // A growing message lifts it, but never the board out under the top bar.
+          top: `var(--crew-camera-top, max(${STAGE_TOP}, var(--crew-top-least, 0px)))`,
           transform: "translate(-50%,-50%)",
           opacity: showCards ? 0 : 1,
           visibility: showCards ? "hidden" : "visible",
@@ -279,6 +281,7 @@ export const HomeMate = memo(function HomeMate() {
           onAskGm={askGmFor}
           onDevices={openDevices}
           viewHost={viewHost}
+          onNear={setNear}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
           interactive={!showCards}
@@ -296,6 +299,7 @@ export const HomeMate = memo(function HomeMate() {
             folding={firstmateFolding}
             hidden={showCards}
             submitSignal={submitted}
+            near={near}
           />
         </CrewStage>
       </div>

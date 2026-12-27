@@ -60,7 +60,8 @@ const FRONT_MORE = 0.55;
 export const LANE = 0.34;
 /** Px of the window a computer's name needs on its line, and beside its neighbour's. */
 const NAME_LINE = 34;
-const NAME_WIDE = 118;
+/** What a computer's name may take: more of a wide window, so two names that begin alike can be told apart. */
+export const nameWideIn = (across: number) => Math.max(132, Math.min(160, across / 9));
 
 /** `room`: the half width it keeps to itself; its mat may be narrower. */
 type Size = { half: number; room: number; deep: number; columns: number };
@@ -134,6 +135,7 @@ export function planPeers(
   boxesOf: (id: string) => number,
   table: Table,
   scale: number,
+  nameWide: number,
 ): Map<string, readonly number[]> {
   const plan = new Map<string, readonly number[]>();
   const mats = peers.map((peer) => {
@@ -213,7 +215,7 @@ export function planPeers(
       .filter((mat) => mat.side === side)
       .sort((a, b) => portAt(a, table)[0] - portAt(b, table)[0]);
     // Each stands far enough from the next for their names.
-    const least = NAME_WIDE / (scale * see(0, side === "back" ? table.back : table.front).unit);
+    const least = nameWide / (scale * see(0, side === "back" ? table.back : table.front).unit);
     const roomOf = ({ room, closed }: Mat) =>
       closed ? Math.max(room * 2 + 0.7, least) : room * 2 + 0.7;
     const wide = own.reduce((sum, mat) => sum + roomOf(mat), 0);
@@ -233,9 +235,9 @@ export function planPeers(
   return plan;
 }
 
-/** How far a name wider than its computer moves away from the table, scene px; `px` is one of the window's. */
-export const nameLean = (side: Side, half: number, px: number): number =>
-  sideways(side) ? outward(side)[0] * Math.max(0, (NAME_WIDE / 2) * px - half) : 0;
+/** How far a name wider than its computer moves away from the table, scene px. */
+export const nameLean = (side: Side, half: number, nameHalf: number): number =>
+  sideways(side) ? outward(side)[0] * Math.max(0, nameHalf - half) : 0;
 
 /** How far a computer reaches from the world's middle, scene px, its console and its name included. */
 export function peerReach(
@@ -247,10 +249,11 @@ export function peerReach(
   if (!foot) return null;
   const { unit, y } = see(0, front);
   const head = see(foot[0] ?? 0, foot[1] ?? 0, CONSOLE_HIGH).y;
-  const name = NAME_LINE / (plan.get("fit")?.[0] ?? 1);
+  const [scale = 1] = plan.get("fit") ?? [];
+  const name = NAME_LINE / scale;
   // The name too, where it is wider than the computer.
-  const middle = x * unit + nameLean(side, half * unit, name / NAME_LINE);
-  const wide = (NAME_WIDE / 2) * (name / NAME_LINE);
+  const wide = (plan.get("names")?.[0] ?? 0) / 2 / scale;
+  const middle = x * unit + nameLean(side, half * unit, wide);
   return {
     left: Math.max((half - x) * unit, wide - middle),
     right: Math.max((half + x) * unit, wide + middle),

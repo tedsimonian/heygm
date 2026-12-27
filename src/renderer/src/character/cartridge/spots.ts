@@ -2,7 +2,7 @@ import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
 import { HOME_COMPUTER } from "../crew/roster";
 import { type Seen, see } from "./camera";
 import { slotStand, trayStand } from "./layout";
-import { nameLean } from "./peers";
+import { nameLean, sideways } from "./peers";
 import type { BoardFrame, TableFrame } from "./table";
 
 // Where the words on the table go and what of it can be pressed: each area
@@ -107,9 +107,10 @@ export function spotsOf(
     const near = at(x, front);
     const head = Math.min(at(footX, footY, 1.72).y, at(x, back).y);
     const over = side === "back";
-    const middle = near.x + nameLean(side, half * near.unit, px);
+    const [nameWide = 0] = plan.get("names") ?? [];
+    const nameHalf = (nameWide / 2) * px;
+    const middle = near.x + nameLean(side, half * near.unit, nameHalf);
     const name = { x: middle, y: over ? head - NAME_OFF * px : near.y + NAME_OFF * px };
-    const nameHalf = 56 * px;
     const left = Math.min(near.x - half * near.unit, middle - nameHalf);
     const right = Math.max(near.x + half * near.unit, middle + nameHalf);
     const top = over ? name.y - NAME_HALF * px : head;
@@ -122,7 +123,9 @@ export function spotsOf(
       width: right - left,
       height: bottom - top,
       name,
-      wide: closed ? 118 : 176,
+      // Behind the table and in front of it a board's name may run on past it.
+      wide:
+        closed || sideways(side) ? nameWide : Math.max(nameWide + 66, half * 2 * near.unit * scale),
       alpha: slid,
     };
   }

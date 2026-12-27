@@ -66,7 +66,7 @@ async function prepare(launched: LaunchedApp, expandActivity = true) {
   await expandDock(page, "now");
   if (expandActivity) await expandDock(page, "activity");
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible();
-  await expect(page.locator("[data-computer-cluster]")).toHaveCount(HOVER_COUNTS.length);
+  await expect(page.locator("[data-computer-cluster]")).toHaveCount(HOVER_COUNTS.length - 1);
   await expect(page.locator("[data-card-stack-open]")).toHaveCount(0);
 }
 
@@ -342,13 +342,14 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
     await prepare(launched);
     const { page, app } = launched;
     await placeTasks(page, "right");
-    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 800 });
+    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 880 });
     await nextFrame(page);
     const middle = await page.evaluate(() => innerHeight / 2);
+    // The lowest one the grown message will not cover: under it, a summary has let go.
     const lower = (await stageAnchors(page))
-      .filter((point) => point.x < SMALLEST_WINDOW.width / 2 && point.y > middle)
-      .sort((a, b) => a.x - b.x)[0];
-    if (!lower) throw new Error("No lower crewmate beside the prompt");
+      .filter((point) => point.y < middle)
+      .sort((a, b) => b.y - a.y || a.x - b.x)[0];
+    if (!lower) throw new Error("No crewmate clear of the prompt");
     await page.mouse.move(lower.x, lower.y);
     const summary = page.locator(summarySelector);
     await expect(summary).toHaveAttribute("data-crew-summary", lower.id);

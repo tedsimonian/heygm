@@ -1,6 +1,7 @@
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
 import type { Theme } from "@shared/preferences";
 import type React from "react";
 import {
@@ -122,6 +123,8 @@ export type CrewStageProps = {
   onDevices?: () => void;
   /** Where the view's own buttons are drawn: over the stage, not in the scene that moves. */
   viewHost?: HTMLElement | null | undefined;
+  /** Whether the view comes closer than full size, or leaves it. */
+  onNear?: ((near: boolean) => void) | undefined;
   /** Where a summary may sit, in window coordinates; anywhere in the window when absent. */
   summaryRoom?: () => SummaryRoom;
   /** Room changes need placement even when neither the summary nor window resizes. */
@@ -186,6 +189,7 @@ export function CrewStage({
   onAskGm,
   onDevices,
   viewHost,
+  onNear,
   summaryRoom,
   observeSummaryRoom,
   interactive = true,
@@ -208,6 +212,8 @@ export function CrewStage({
   // The view's own buttons, and what they can still do.
   const sceneRef = useRef<SceneCamera | null>(null);
   const [view, setView] = useState<ViewState>(WHOLE_VIEW);
+  const onNearRef = useRef(onNear);
+  onNearRef.current = onNear;
   const kept = useRef(false);
   // A still frame is drawn again for the view it is seen from.
   const [stillFrom, setStillFrom] = useState("");
@@ -225,6 +231,7 @@ export function CrewStage({
       canZoomOut: center.scale > frame.rest.scale * 1.002,
     };
     setView((was) => (JSON.stringify(was) === JSON.stringify(state) ? was : state));
+    onNearRef.current?.(center.scale > 1);
     if (prefersReducedMotion()) setStillFrom(next ? `${next.scale}:${next.x}:${next.y}` : "");
     const parent = wrap.parentElement;
     if (next) {
@@ -476,7 +483,7 @@ export function CrewStage({
       right: anchor.x + reach,
       bottom: anchor.y + reach,
     };
-    const name = nameRefs.current.get(cm.id)?.parentElement?.querySelector(".fm-crew-job");
+    const name = nameRefs.current.get(cm.id)?.parentElement?.querySelector("[data-crew-job]");
     if (name) {
       const label = local(name.getBoundingClientRect(), 0);
       clear.left = Math.min(clear.left, label.left);
@@ -743,6 +750,7 @@ export function CrewStage({
     duration: null,
   });
 
+  const paged = (computers?.pages ?? 1) > 1;
   const step = useAnimationLoop(
     (real, paint, resumed) => {
       const reducedMotion = prefersReducedMotion();
@@ -759,7 +767,7 @@ export function CrewStage({
       const railsNow = sceneGlide(wrapRef.current).rails;
       table.room = {
         width: Math.max(1, viewportWidth - railsNow.left - railsNow.right),
-        height: Math.max(1, viewportHeight - reservedIn(viewportHeight)),
+        height: Math.max(1, viewportHeight - reservedIn(viewportHeight, paged)),
       };
       const frame = lightFrame(
         table.arrange(crewFrame, model.clusters(), now, reducedMotion),
@@ -818,7 +826,7 @@ export function CrewStage({
         writeStyle(
           wrapNow,
           "--crew-rest-scale",
-          frameSceneScaleCss(sceneHeightFitCss(frame.scene)),
+          frameSceneScaleCss(sceneHeightFitCss(frame.scene, paged)),
         );
       }
       const glide = sceneGlide(wrapNow);
@@ -829,18 +837,24 @@ export function CrewStage({
         width: viewportWidth,
         rails: glide.rails,
         reach: glide.reach,
-        heightFit: sceneHeightFit(frame.scene, viewportHeight),
+        heightFit: sceneHeightFit(frame.scene, viewportHeight, paged),
       });
       if (wrapNow) {
         const parent = wrapNow.parentElement?.getBoundingClientRect();
         const intent = cameraIntent.current;
         const halfHeight = Math.max(extent / 2, frame.scene.halfHeight);
-        const roomHeight = Math.max(0, viewportHeight - reservedIn(viewportHeight));
+        const roomHeight = Math.max(0, viewportHeight - reservedIn(viewportHeight, paged));
         // The moved room keeps its vertical origin; only the viewport changes its height.
         const top = intent
           ? intent.room.top
           : (parent ? parent.top + parent.height / 2 : viewportHeight / 2) - roomHeight / 2;
         const y = top + roomHeight / 2;
+        if (wrapNow.parentElement)
+          writeStyle(
+            wrapNow.parentElement,
+            "--crew-top-least",
+            table.alone ? "0px" : `${TOP_BAR_HEIGHT + frame.scene.halfHeight * fit}px`,
+          );
         const next: CameraFrame = {
           rest: { x: viewportWidth / 2 + offset, y, scale: fit },
           room: {
@@ -919,8 +933,9 @@ export function CrewStage({
       const { boards, piles } = table.shown();
       const saidNow: TableSaid = {
         places: table.said(),
-        boards: boards.map(({ id, closed, working, asks, on }) => ({
+        boards: boards.map(({ id, side, closed, working, asks, on }) => ({
           id,
+          side,
           closed,
           working,
           asks,
@@ -970,7 +985,7 @@ export function CrewStage({
       publishTable(near.canvas, table);
       paintTable(near, far, box, table, now, reducedMotion);
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}:${stillFrom}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${paged}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}:${stillFrom}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -1135,7 +1150,7 @@ export function CrewStage({
                 <span className="fm-computer-crew-accessible">{name}</span>
               </button>
               {inspecting === id && names?.[id] && (
-                <span className="fm-crew-job" aria-hidden="true">
+                <span className="fm-crew-job" data-crew-job="" aria-hidden="true">
                   {name}
                 </span>
               )}
@@ -1181,7 +1196,7 @@ export function CrewStage({
           </div>
         </div>
       </div>
-      {computers && computers.pages > 1 && (
+      {computers && paged && (
         <ComputerPages
           computers={computers}
           byProject={byProject}

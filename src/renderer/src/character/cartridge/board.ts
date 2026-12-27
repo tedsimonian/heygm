@@ -2,6 +2,7 @@ import { WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { Layer } from "../crew/crewCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
+import { dimmed, dimmedColor, quarter } from "./dimmed";
 import type { BoardFrame, TableFrame } from "./table";
 import { awayOf, drawCircuit } from "./wires";
 
@@ -108,7 +109,13 @@ function line(ctx: CanvasRenderingContext2D, points: readonly (readonly [number,
 }
 
 /** Lays a part down where it belongs: as big as things are there, leaning with the lines that run away. */
-function lay(ctx: CanvasRenderingContext2D, name: PictureName, x: number, y: number, flip = false) {
+function lay(
+  ctx: CanvasRenderingContext2D,
+  name: PictureName,
+  x: number,
+  y: number,
+  { flip = false, dark = 0 } = {},
+) {
   const { image } = picture(name);
   if (!ready(image)) return;
   const seen = see(x, y);
@@ -117,7 +124,7 @@ function lay(ctx: CanvasRenderingContext2D, name: PictureName, x: number, y: num
   const height = image.naturalHeight / PART_PX;
   ctx.save();
   ctx.transform(flip ? -size : size, 0, lean(x, y) * size, size, seen.x, seen.y);
-  ctx.drawImage(image, -width / 2, -height / 2, width, height);
+  ctx.drawImage(dimmed(image, dark), -width / 2, -height / 2, width, height);
   ctx.restore();
 }
 
@@ -229,11 +236,6 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.globalAlpha = 1;
 }
 
-/** How a computer that is off is drawn, 0 to 1: gray and dim, in its place. */
-export const darkened = (dark: number) => `grayscale(${0.9 * dark}) brightness(${1 - 0.35 * dark})`;
-/** The kept pictures go dark in four steps, so they are not drawn again every frame. */
-const quarter = (on: number) => Math.round(on * 4) / 4;
-
 /** Whether a computer is in its place, its circuit and connector with it. */
 const settled = (board: BoardFrame) => board.socket === 1 && board.slid === 1;
 
@@ -248,10 +250,15 @@ function drawPeer(
   const [awayX, awayY] = awayOf(board);
   ctx.save();
   ctx.globalAlpha = board.slid;
-  const dark = 1 - quarter(board.on);
-  if (dark > 0) ctx.filter = darkened(dark);
-  drawMat(ctx, [x + awayX - half, x + awayX + half, back + awayY, front + awayY], PEER[lamps]);
-  ctx.strokeStyle = COPPER[lamps];
+  const dark = 1 - board.on;
+  const { near, far, edge, rim } = PEER[lamps];
+  drawMat(ctx, [x + awayX - half, x + awayX + half, back + awayY, front + awayY], {
+    near: dimmedColor(near, dark),
+    far: dimmedColor(far, dark),
+    edge: dimmedColor(edge, dark),
+    rim: dimmedColor(rim, dark),
+  });
+  ctx.strokeStyle = dimmedColor(COPPER[lamps], dark);
   ctx.lineWidth = 3;
   const boxes = partsOf(plan, `slots:@${board.id}:`);
   if (!board.closed)
@@ -262,7 +269,8 @@ function drawPeer(
           [footX + awayX + beside, y + awayY + beside],
           [boxX + awayX, y + awayY + beside],
         ]);
-  for (const [, [boxX = 0, y = 0]] of boxes) lay(ctx, `slots-${lamps}`, boxX + awayX, y + awayY);
+  for (const [, [boxX = 0, y = 0]] of boxes)
+    lay(ctx, `slots-${lamps}`, boxX + awayX, y + awayY, { dark });
   ctx.restore();
 }
 

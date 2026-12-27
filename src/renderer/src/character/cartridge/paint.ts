@@ -2,9 +2,10 @@ import * as m from "@shared/i18n/messages.generated";
 import type { WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
-import { darkened, drawArriving, drawTable } from "./board";
+import { drawArriving, drawTable } from "./board";
 import { clamp01, see } from "./camera";
-import { drawShell } from "./figures";
+import { dimmed } from "./dimmed";
+import { drawShell, SHELLS } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
 import type { JobPlace } from "./places";
 import type {
@@ -84,6 +85,29 @@ function glow(
   ctx.globalCompositeOperation = "source-over";
 }
 
+/** The cartridges of a computer that is off stand still, so each kind is drawn once and kept. */
+const offShells = new Map<string, HTMLCanvasElement>();
+
+function offShell(shells: HTMLImageElement, { shell, place }: CartridgeFrame) {
+  const key = `${shell}:${place}`;
+  const known = offShells.get(key);
+  if (known) return dimmed(known, 1);
+  const made = document.createElement("canvas");
+  made.width = shells.naturalWidth / SHELLS;
+  made.height = shells.naturalHeight;
+  const ctx = made.getContext("2d");
+  const { width, height } = made;
+  if (ctx)
+    drawShell(
+      ctx,
+      shells,
+      { x: width / 2, y: height / 2, width, height },
+      { shell, look: "resting", place, t: FILM_STILL },
+    );
+  offShells.set(key, made);
+  return dimmed(made, 1);
+}
+
 function drawCartridge(
   ctx: CanvasRenderingContext2D,
   cart: CartridgeFrame,
@@ -112,21 +136,22 @@ function drawCartridge(
   } else if (!resting)
     glow(ctx, x, y + cart.unit * 0.25, cart.unit * 0.95, color, 0.38 * cart.alpha);
   const shells = picture("shells").image;
-  if (cart.dark) ctx.filter = darkened(1);
   ctx.globalAlpha = cart.alpha * (resting ? 0.82 : 1);
-  drawShell(
-    ctx,
-    ready(shells) ? shells : null,
-    { x, y, width, height },
-    {
-      shell: cart.shell,
-      look,
-      place: cart.place,
-      t: still || cart.dark ? FILM_STILL : t + cart.seed * 7,
-    },
-  );
+  if (cart.dark && ready(shells))
+    ctx.drawImage(offShell(shells, cart), x - width / 2, y - height / 2, width, height);
+  else
+    drawShell(
+      ctx,
+      ready(shells) ? shells : null,
+      { x, y, width, height },
+      {
+        shell: cart.shell,
+        look,
+        place: cart.place,
+        t: still || cart.dark ? FILM_STILL : t + cart.seed * 7,
+      },
+    );
   ctx.globalAlpha = 1;
-  ctx.filter = "none";
   if (cart.flying) return;
   if (!resting && !cart.small && cart.look !== "finished") {
     const row = cart.y + cart.unit * 0.78;
@@ -174,10 +199,8 @@ function drawPeerConsole(
   const art = picture("console-far");
   if (ready(art.image)) {
     ctx.globalAlpha = board.slid;
-    if (board.on < 1) ctx.filter = darkened(1 - board.on);
-    ctx.drawImage(art.image, left, top, width, height);
+    ctx.drawImage(dimmed(art.image, 1 - board.on), left, top, width, height);
     ctx.globalAlpha = 1;
-    ctx.filter = "none";
   }
   if (board.plugged <= 0.9 || board.on < 0.5) return;
   const { screen } = PEER_CONSOLE;

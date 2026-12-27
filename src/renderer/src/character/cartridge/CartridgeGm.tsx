@@ -43,6 +43,8 @@ export type CartridgeGmProps = {
   hidden: boolean;
   /** Monotonic counter; each increment is a submitted turn. */
   submitSignal: number;
+  /** Whether the view stands closer than full size. */
+  near: boolean;
 };
 
 export function faceOf(snap: Pick<MachineSnapshot, "state" | "folding">, asked: boolean): GmFace {
@@ -81,6 +83,7 @@ export function CartridgeGm({
   folding,
   hidden,
   submitSignal,
+  near,
 }: CartridgeGmProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const inputs = useRef({ listening, busy, folding, hidden, asked });
@@ -139,9 +142,10 @@ export function CartridgeGm({
         press: press < 1 ? Math.sin(press * Math.PI) * 4 : 0,
         stars: Math.min(MAX_STARS, table.stars),
         still,
+        near,
       });
     },
-    `${listening}:${busy}:${folding}:${asked}:${pictures}:${ratio}`,
+    `${near}:${listening}:${busy}:${folding}:${asked}:${pictures}:${ratio}`,
     { followsCards: true },
   );
 
@@ -192,10 +196,11 @@ export function CartridgeGm({
 function draw(
   canvas: HTMLCanvasElement,
   face: GmFace,
-  on: { t: number; look: number; press: number; stars: number; still: boolean },
+  on: { t: number; look: number; press: number; stars: number; still: boolean; near: boolean },
 ): void {
-  // The view can come closer than full size (../crew/crewCanvas.ts).
-  const ratio = Math.max(CLOSEST, window.devicePixelRatio || 1);
+  const own = window.devicePixelRatio || 1;
+  // Seen closer than full size, the console is drawn finer (../crew/crewCanvas.ts).
+  const ratio = on.near ? Math.max(CLOSEST, own) : own;
   const width = Math.round(WIDTH * ratio);
   const height = Math.round(HEIGHT * ratio);
   if (canvas.width !== width || canvas.height !== height) {

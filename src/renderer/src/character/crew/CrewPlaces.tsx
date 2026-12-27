@@ -6,6 +6,7 @@ import type React from "react";
 import { StatusDot } from "../../design/core/StatusDot";
 import { FAMILY } from "../cartridge/board";
 import { familyName, jobPlaceName } from "../cartridge/paint";
+import { sideways } from "../cartridge/peers";
 import type { SpotFrame } from "../cartridge/spots";
 import type { BoardFrame, PlaceSaid } from "../cartridge/table";
 import { type CrewGroup, HOME_COMPUTER } from "./roster";
@@ -19,7 +20,7 @@ import "./places.css";
 /** What the table says of itself, past where its parts lie. */
 export type TableSaid = {
   places: PlaceSaid[];
-  boards: (Pick<BoardFrame, "id" | "closed" | "working" | "asks"> & { dark: boolean })[];
+  boards: (Pick<BoardFrame, "id" | "side" | "closed" | "working" | "asks"> & { dark: boolean })[];
   piles: [string, number][];
   trays: number;
 };
@@ -123,6 +124,7 @@ export function CrewPlaces({
             className="fm-crew-place"
             aria-description={cluster.reachable ? doing(board) : awayWords(cluster)}
             data-computer-closed={board.closed ? "" : undefined}
+            data-computer-beside={sideways(board.side) ? "" : undefined}
             data-computer-asks={board.asks ? "" : undefined}
           >
             <span

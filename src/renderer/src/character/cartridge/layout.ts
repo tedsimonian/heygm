@@ -1,6 +1,6 @@
 import { MIN_FIT } from "../crew/sceneFrame";
 import { see, UNIT } from "./camera";
-import { type Peer, peerReach, planPeers } from "./peers";
+import { nameWideIn, type Peer, peerReach, planPeers } from "./peers";
 
 // Where every part of the table lies, in world units (./camera.ts): worked out
 // from the list of work areas and how many cartridges each place holds, so the
@@ -39,6 +39,11 @@ export const boardsOpenIn = ({ height }: Room) => (height < LOW_ROOM ? 3 : 4);
 /** Px a name needs on its line, and beside its neighbour's. */
 const NAME_LINE = 25;
 const NAME_WIDE = 106;
+/** The names' px in this room: in one too narrow for five side by side they are cut shorter, so the table stays inside it. */
+const namesIn = ({ width }: Room) => ({
+  area: Math.min(NAME_WIDE, width / 5.6),
+  computer: nameWideIn(width),
+});
 /** The table widens this far for its names, and no further. */
 const WIDEST = 1.6;
 
@@ -139,7 +144,7 @@ function shapeOf(
  * its name, `case` for the trays, `@` and its name for another computer.
  * Parts: `mat` (half its width, its back, its front), `line` (the copper
  * lines' distance from the middle), `fit` (the scale it is drawn at in this
- * room), `slots:<place>:<n>` and `tray:<n>` (their middles), `name:<area>`
+ * room), `names` (the px of the window a computer's name may take), `slots:<place>:<n>` and `tray:<n>` (their middles), `name:<area>`
  * (its middle, and the width it may take), `family:<name>` (left, right,
  * back, front), and those of ./peers.ts for each other computer.
  */
@@ -155,12 +160,13 @@ export function planTable(
   // A smaller drawing needs more table for its names, which makes the drawing
   // smaller again; a few rounds settle it.
   let scale = 1;
-  let plan = planAt(sides, boxes, shape, counts, peers, scale);
+  const names = namesIn(room);
+  let plan = planAt(sides, boxes, shape, counts, peers, scale, names);
   for (let round = 0; round < 20; round++) {
     const next = fitOf(plan, peers, room);
     if (Math.abs(next - scale) < 0.002) break;
     scale = (scale + next) / 2;
-    plan = planAt(sides, boxes, shape, counts, peers, scale);
+    plan = planAt(sides, boxes, shape, counts, peers, scale, names);
   }
   return plan;
 }
@@ -179,19 +185,21 @@ function planAt(
   counts: ReadonlyMap<string, number>,
   peers: readonly Peer[],
   scale: number,
+  names: ReturnType<typeof namesIn>,
 ): Plan {
   const family = Math.max(FAMILY_BEFORE, NAME_LINE / (UNIT * 0.68 * scale));
   const { back, front } = depthOf(rows[0].deep, rows[1].deep, family);
   const line = LINE;
   // The names need room side by side too, and width is what a window has to spare.
   const narrowest = (least - EDGE * 2) / Math.max(behind.length, before.length);
-  const wide = NAME_WIDE / (narrowest * see(0, back).unit * scale);
+  const wide = names.area / (narrowest * see(0, back).unit * scale);
   const width = least * Math.max(1, Math.min(WIDEST, wide));
   const half = width / 2;
   const plan = new Map<string, readonly number[]>([
     ["mat", [half, back, front]],
     ["line", [line]],
     ["fit", [scale]],
+    ["names", [names.computer]],
   ]);
 
   const gaps: [number[], number[]] = [[], []];
@@ -241,7 +249,8 @@ function planAt(
 
   const boxesOf = (id: string) => boxesFor(counts.get(`@${id}`) ?? 0);
   const table = { half, back, front, line, gaps: { back: gaps[0], front: gaps[1] } };
-  for (const [part, value] of planPeers(peers, boxesOf, table, scale)) plan.set(part, value);
+  for (const [part, value] of planPeers(peers, boxesOf, table, scale, names.computer))
+    plan.set(part, value);
   return plan;
 }
 

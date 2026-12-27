@@ -96,6 +96,26 @@
   background: var(--bg-2);
   color: var(--fg-1);
 }
+/* Beside the table the window's edge is near, so why a computer is away stands under its name. */
+.fm-crew-place[data-computer-beside] .fm-computer-name {
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 0;
+  transform-origin: 50% 0;
+  transform: translate(-50%, calc(-14px / var(--crew-fit-scale)))
+    scale(calc(1 / var(--crew-fit-scale)));
+}
+.fm-crew-place[data-computer-beside]
+  .fm-computer-name
+  > :is(.fm-computer-away, .fm-computer-unreachable) {
+  flex: 1 0 100%;
+}
+.fm-crew-place[data-computer-beside]
+  .fm-computer-name
+  > span:not([data-tone], .fm-computer-away, .fm-computer-unreachable) {
+  flex: 0 1 auto;
+  max-width: calc(100% - 16px);
+}
 .fm-crew-place[data-computer-asks] .fm-computer-name {
   border-color: var(--warn);
 }
