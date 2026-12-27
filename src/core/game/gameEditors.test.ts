@@ -65,7 +65,7 @@ function setUp({
         return ids;
       },
     },
-    tell: (taskId, facts) => told.push({ taskId, facts }),
+    steer: { programEvent: (taskId, { facts }) => told.push({ taskId, facts }) },
   });
   const damage = (was: number, now: number) =>
     editors.save({

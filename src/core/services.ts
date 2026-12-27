@@ -1716,11 +1716,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
-    gameEditors: new GameEditors({
-      repos,
-      notebook: gameNotebook,
-      tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
-    }),
+    gameEditors: new GameEditors({ repos, notebook: gameNotebook, steer: supervisor.steer }),
     gamePaths,
     gamePlay,
     freshChoices,

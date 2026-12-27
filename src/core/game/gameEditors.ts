@@ -55,7 +55,7 @@ export class GameEditors {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
       /** Says who works on a file (docs/game-notebook.md, "Who hears of a change"). */
       notebook: Pick<GameNotebook, "tellThoseWorkingOn">;
-      tell: (taskId: string, facts: EditorChangedFacts) => void;
+      steer: { programEvent(taskId: string, wake: { facts: EditorChangedFacts }): void };
     },
   ) {}
 
@@ -134,7 +134,7 @@ export class GameEditors {
     await this.deps.notebook.tellThoseWorkingOn({
       repoId: repo.id,
       files,
-      tell: (taskId) => this.deps.tell(taskId, facts),
+      tell: (taskId) => this.deps.steer.programEvent(taskId, { facts }),
     });
   }
 
