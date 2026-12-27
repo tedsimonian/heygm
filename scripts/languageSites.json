@@ -241,7 +241,10 @@
           "en-XA home/card-overlay-pager",
           "ar-XB home/card-asks-no-working-row",
           "pl home/card-asks-no-working-row",
-          "en-XA home/crewmate-tab-clear-of-pager"
+          "en-XA home/crewmate-tab-clear-of-pager",
+          "en-XA home/card-overlay-call-shared",
+          "en-XA home/card-overlay-call-turn-kept",
+          "en-XA home/card-overlay-thread"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -502,7 +505,11 @@
           "en-XA home/settle-foot-state-whole",
           "en-XA home/card-files-fold",
           "en-XA home/language-window",
-          "en-XA home/card-threads"
+          "en-XA home/card-threads",
+          "en-XA home/thread-working-reveal",
+          "en-XA home/thread-steady-height",
+          "en-XA home/thread-first-reply",
+          "en-XA home/call-turns-beside-cards"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -636,7 +643,9 @@
           "en-XA home/card-thread-fold",
           "en-XA home/thread-who-column",
           "pl home/thread-who-column",
-          "ar-XB home/thread-who-column"
+          "ar-XB home/thread-who-column",
+          "en-XA home/card-link-middle-click",
+          "en-XA home/thread-copy"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -654,8 +663,18 @@
         "on": [
           "ar-XB home/sent-rows",
           "ar-XB home/thread-settings-caret",
-          "pl home/sent-rows",
-          "pl home/thread-settings-caret"
+          "pl home/thread-settings-caret",
+          "en-XA home/thread-steady-height-waiting",
+          "pl home/thread-steady-height-waiting",
+          "en-XA home/thread-steady-height-sent",
+          "ar-XB home/thread-steady-height-sent",
+          "pl home/thread-steady-height-sent",
+          "ar-XB home/thread-steady-height-waiting",
+          "ar-XB home/thread-reply-addresses",
+          "pl home/thread-reply-addresses",
+          "en-XA home/thread-reply-addresses",
+          "en-XA home/thread-settings-caret",
+          "pl home/sent-rows"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -719,22 +738,6 @@
       },
       {
         "on": [
-          "ar-XB home/first-launch",
-          "en-XA home/first-launch",
-          "pl home/first-launch"
-        ],
-        "issues": [
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/quiet-messages-dark",
           "ar-XB home/quiet-messages-light",
           "en-XA home/quiet-messages-dark",
@@ -754,29 +757,6 @@
           "data-round vertical overflow",
           "data-round vertical overflow",
           "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/thread-reply-addresses",
-          "ar-XB home/thread-steady-height-sent",
-          "ar-XB home/thread-steady-height-waiting",
-          "pl home/thread-reply-addresses",
-          "pl home/thread-steady-height-sent",
-          "pl home/thread-steady-height-waiting"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "textarea vertical overflow"
         ]
       },
       {
@@ -826,7 +806,6 @@
       },
       {
         "on": [
-          "en-XA home/call-turns-beside-cards",
           "en-XA home/card-action-feedback-pending",
           "en-XA home/card-annotation-inline",
           "en-XA home/card-annotation-question",
@@ -862,9 +841,6 @@
           "en-XA home/figures-pause",
           "en-XA home/note-got-it-language",
           "en-XA home/settings-close-focus",
-          "en-XA home/thread-first-reply",
-          "en-XA home/thread-steady-height",
-          "en-XA home/thread-working-reveal",
           "en-XA home/view-card-no-healthcheck",
           "en-XA home/waiting-pastes",
           "en-XA home/waiting-pictures",
@@ -1064,14 +1040,11 @@
           "en-XA home/card-overlay-call-mic-first",
           "en-XA home/card-overlay-call-moves",
           "en-XA home/card-overlay-call-refusals",
-          "en-XA home/card-overlay-call-shared",
-          "en-XA home/card-overlay-call-turn-kept",
           "en-XA home/card-overlay-message",
           "en-XA home/card-overlay-message-hint",
           "en-XA home/card-overlay-no-view-switch",
           "en-XA home/card-overlay-shape",
           "en-XA home/card-overlay-stays",
-          "en-XA home/card-overlay-thread",
           "en-XA home/card-overlay-width",
           "en-XA home/card-stack-peeks",
           "en-XA home/focus-recovery-stack",
@@ -1090,24 +1063,6 @@
           "data-card-slot horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/thread-settings-caret"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
           "span text: ⇧⌘L",
           "textarea vertical overflow"
         ]
@@ -1140,24 +1095,6 @@
           "div horizontal overflow",
           "span text: new line",
           "span text: send ·",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-link-middle-click",
-          "en-XA home/thread-copy"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
           "span text: ⇧⌘L",
           "textarea vertical overflow"
         ]
@@ -1233,106 +1170,6 @@
         ]
       },
       {
-        "on": [
-          "en-XA home/multiline-composer-smallest"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "div horizontal overflow",
-          "span text: new line",
-          "span text: send ·",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/reply-clear"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "span text: Mock Model",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/sent-rows"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "fm-sent-file-size text: 11 KB",
-          "fm-sent-gone-name vertical overflow",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/thread-reply-addresses"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/thread-steady-height-sent",
-          "en-XA home/thread-steady-height-waiting"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "data-task-key-part text: SCR",
-          "span text: ⇧⌘L",
-          "textarea vertical overflow"
-        ]
-      },
-      {
         "platform": "mac",
         "on": [
           "en-XA home/card-files-fold"
@@ -1383,6 +1220,76 @@
         "issues": [
           "data-character-frame horizontal overflow",
           "span vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/reply-clear"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "div horizontal overflow",
+          "span text: Mock Model",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/multiline-composer-smallest"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-last-turn horizontal overflow",
+          "data-last-turn vertical overflow",
+          "data-last-turn-pair horizontal overflow",
+          "data-last-turn-pair vertical overflow",
+          "data-round horizontal overflow",
+          "data-round vertical overflow",
+          "div horizontal overflow",
+          "span text: new line",
+          "span text: send ·",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/first-launch",
+          "ar-XB home/first-launch",
+          "pl home/first-launch"
+        ],
+        "issues": [
+          "data-last-turn horizontal overflow",
+          "data-last-turn vertical overflow",
+          "data-last-turn-pair horizontal overflow",
+          "data-last-turn-pair vertical overflow",
+          "data-round horizontal overflow",
+          "data-round vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/sent-rows"
+        ],
+        "issues": [
+          "data-card-envelope vertical overflow",
+          "data-card-layer vertical overflow",
+          "data-last-turn horizontal overflow",
+          "data-last-turn vertical overflow",
+          "data-last-turn-pair horizontal overflow",
+          "data-last-turn-pair vertical overflow",
+          "data-last-turn-words horizontal overflow",
+          "data-round horizontal overflow",
+          "data-round vertical overflow",
+          "fm-sent-file-size text: 11 KB",
+          "textarea vertical overflow"
         ]
       }
     ],
