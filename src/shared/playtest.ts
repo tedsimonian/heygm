@@ -9,8 +9,8 @@ import { engineHereSchema } from "./engines";
  * in the plan.
  */
 
-/** Where a build runs. A computer tests only what is made for its own system, and web pages. */
-export const PLAYTEST_TARGETS = ["web", "linux", "windows"] as const;
+/** Where a build runs. A computer tests what is made for its own system, web pages, and Android games in its emulator. */
+export const PLAYTEST_TARGETS = ["web", "linux", "windows", "android"] as const;
 export type PlaytestTarget = (typeof PLAYTEST_TARGETS)[number];
 
 /** "could-not-tell" and "not-tested" never count as a pass. */
@@ -53,6 +53,17 @@ const startSchema = z.union([
     folder: relativePath.optional(),
     args: z.array(z.string().max(2_000)).max(50).default([]),
     env: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,63}$/), z.string().max(2_000)).default({}),
+  }),
+  z.strictObject({
+    /** The built APK inside the game folder. */
+    apk: relativePath,
+    /** The name Android knows the game by. */
+    package: z
+      .string()
+      .max(200)
+      .regex(/^[A-Za-z]\w*(\.[A-Za-z]\w*)+$/),
+    /** What the build is, for its fingerprint: the APK's own folder when absent. */
+    folder: relativePath.optional(),
   }),
 ]);
 
@@ -144,14 +155,19 @@ export const playtestPlanSchema = z
   })
   .superRefine((plan, context) => {
     const say = (message: string) => context.addIssue({ code: "custom", message });
-    if ((plan.target === "web") === "program" in plan.start)
-      say(
-        plan.target === "web"
-          ? // i18n-exempt: served to the crew, who write the plan
-            "A web game starts from a folder and a page."
-          : // i18n-exempt: served to the crew, who write the plan
-            "This target starts a program.",
-      );
+    const started = "page" in plan.start ? "web" : "apk" in plan.start ? "android" : "program";
+    if (plan.target === "web" && started !== "web")
+      // i18n-exempt: served to the crew, who write the plan
+      say("A web game starts from a folder and a page.");
+    else if (plan.target === "android" && started !== "android")
+      // i18n-exempt: served to the crew, who write the plan
+      say("An Android game starts from an apk and its package name.");
+    else if (plan.target !== "web" && plan.target !== "android" && started !== "program")
+      // i18n-exempt: served to the crew, who write the plan
+      say("This target starts a program.");
+    if (plan.target === "android" && plan.quitKey !== undefined)
+      // i18n-exempt: served to the crew, who write the plan
+      say("An Android game has no quitKey: Android closes it.");
     const pictures = plan.steps.flatMap((step) => (step.picture ? [step.picture] : []));
     // i18n-exempt: served to the crew, who write the plan
     if (pictures.length === 0) say("At least one step must take a picture.");
@@ -280,6 +296,8 @@ export const playtestViewSchema = z.strictObject({
   system: z.enum(["windows", "linux"]).nullable(),
   /** What a Linux game's hidden screen needs is missing; null where no Linux game is tested. */
   linuxScreen: z.enum(["found", "missing"]).nullable(),
+  /** The person's own Android emulator, and whether it has a virtual phone; null until it is looked for. */
+  android: z.enum(["found", "no-phone", "missing"]).nullable(),
   /** Games waiting for the person's yes, oldest first. */
   asks: z.array(
     z.strictObject({

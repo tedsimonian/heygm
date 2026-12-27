@@ -103,7 +103,6 @@ public class Game extends Activity {
       double age = (at - began) / 1e9;
       if (fault.equals("crash") && age > 3) throw new IllegalStateException("the level is gone");
       while (fault.equals("freeze") && age > 3) Thread.yield();
-      if (fault.equals("slow")) try { Thread.sleep(120); } catch (InterruptedException stop) {}
       if (fault.equals("leak")) {
         ByteBuffer more = ByteBuffer.allocateDirect((int) (passed * 40e6) + 1);
         while (more.hasRemaining()) more.put((byte) 7);

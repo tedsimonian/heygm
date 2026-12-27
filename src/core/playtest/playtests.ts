@@ -17,6 +17,8 @@ import { z } from "zod";
 import { enginesNotChecked, findEngines, programIn } from "../engines/findEngines";
 import type { HostGameDesktop, HostPlaytestPages } from "../host";
 import { hostPlatform } from "../platform";
+import { startAndroidGame } from "./androidGame";
+import { androidHere } from "./androidSdk";
 import { NotTested, type StartGame } from "./game";
 import { fingerprint, keepRunsOutOfGit, RUNS_FOLDER, sourceOf } from "./gameFiles";
 import { judge } from "./judge";
@@ -65,6 +67,7 @@ export type PlaytestsOptions = {
   /** Stand-ins for tests. */
   start?: Partial<Record<PlaytestTarget, StartGame>>;
   look?: typeof findEngines;
+  android?: typeof androidHere;
   answerWaitMs?: number;
   platform?: NodeJS.Platform;
 };
@@ -84,6 +87,7 @@ export class Playtests {
   private readonly loaded: Promise<void>;
   private saved: Promise<void> = Promise.resolve();
   private linuxScreen: PlaytestView["linuxScreen"] = null;
+  private android: PlaytestView["android"] = null;
   private engines: EngineHere[] = enginesNotChecked();
   private readonly asks: Ask[] = [];
   private playing: Game | null = null;
@@ -100,14 +104,17 @@ export class Playtests {
     this.loaded = this.read();
   }
 
+  private system(): PlaytestView["system"] {
+    return this.platform === "win32" ? "windows" : this.platform === "linux" ? "linux" : null;
+  }
+
   view(): PlaytestView {
-    const system =
-      this.platform === "win32" ? "windows" : this.platform === "linux" ? "linux" : null;
     return {
       mayLook: this.kept.mayLook,
       engines: this.engines,
-      system,
+      system: this.system(),
       linuxScreen: this.linuxScreen,
+      android: this.android,
       asks: this.asks.map(({ id, game, target, holdsMs }) => ({ id, game, target, holdsMs })),
       games: this.kept.games,
       playing: this.playing,
@@ -125,16 +132,18 @@ export class Playtests {
   async look(may: boolean): Promise<PlaytestView> {
     await this.loaded;
     if (may !== this.kept.mayLook) await this.keep({ mayLook: may });
-    const [engines, screen] = may
+    const [engines, screen, android] = may
       ? await Promise.all([
           (this.options.look ?? findEngines)({ pointed: this.kept.places }),
           this.platform === "linux" ? linuxScreenProgram() : undefined,
+          this.system() ? (this.options.android ?? androidHere)() : null,
         ])
-      : [enginesNotChecked(), undefined];
+      : [enginesNotChecked(), undefined, null];
     // The person may have said no while it looked: then nothing found is shown.
     if (may && !this.kept.mayLook) return this.view();
     this.engines = engines;
     this.linuxScreen = screen === undefined ? null : screen ? "found" : "missing";
+    this.android = android;
     return this.tell();
   }
 
@@ -204,7 +213,8 @@ export class Playtests {
       const built =
         "page" in plan.start
           ? plan.start.folder
-          : (plan.start.folder ?? dirname(plan.start.program));
+          : (plan.start.folder ??
+            dirname("apk" in plan.start ? plan.start.apk : plan.start.program));
       report.build = await fingerprint(request.gameDir, built);
       const firstStart = !(await this.playedBefore(request.gameDir, report.build?.sha256));
       await mkdir(folder, { recursive: true });
@@ -266,6 +276,11 @@ export class Playtests {
       if (this.options.desktop) return windowsGames(this.options.desktop);
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       throw new NotTested("This copy of the app cannot play a Windows program.");
+    }
+    if (target === "android") {
+      if (this.system()) return startAndroidGame;
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      throw new NotTested("An Android game is tested on a Windows or Linux computer.");
     }
     throw new NotTested(
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
