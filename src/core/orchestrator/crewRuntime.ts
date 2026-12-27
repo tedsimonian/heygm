@@ -243,6 +243,8 @@ export type TaskRuntime = {
   appToolWords?: AppToolWordsMode;
   workspace?: TaskWorkspace;
   session?: ModelSession;
+  /** Its open conversation was served a plain job's text (`isPlainJob`), so the app finishes its work itself. */
+  plainJob?: boolean;
   /** Why the current conversation opened, including ids minted on its first turn. */
   conversationBegan?: string;
   /**

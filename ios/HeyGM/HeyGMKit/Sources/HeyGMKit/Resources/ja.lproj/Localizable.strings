@@ -2768,6 +2768,13 @@
 "gamePitchHint" = "蛾が暗い庭で手紙を届けます。でも、明かりがあるたびに引き寄せられてしまいます。";
 "gamePitchTitle" = "どんなアイデアですか？";
 "gamePitchWhy" = "一文で十分です。遊ぶ人は何をして、何がそれを難しくしますか？";
+"gamePlainAfter" = "この変更が入ったゲームです。";
+"gamePlainBefore" = "変更前のゲームです。";
+"gamePlainNoPicture" = "小さな変更には画像がありません。";
+"gamePlainRisk" = "未評価です。小さな変更は、何も加えない普通の AI が行います。";
+"gamePlainSafe" = "ゲームはそのままです";
+"gamePlainSafeWhy" = "この変更は、あなたが「はい」と言うまで別のコピーで待っています。";
+"gamePlainUnchecked" = "ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。";
 "gamePlanDemo" = "GM とデモを準備する";
 "gamePlanTitle" = "ゲームの計画はできましたか？";
 "gamePlanWhole" = "GM とゲーム全体を計画する";
@@ -2841,6 +2848,10 @@
 "gameSkillDesign" = "ゲームデザイン";
 "gameSkillRelease" = "ゲームの公開";
 "gameSkip" = "今はスキップ";
+"gameSmallExample" = "ジャンプが低すぎる";
+"gameSmallHint" = "普通の AI がすぐに行います。大きなことは GM に話してください。";
+"gameSmallLabel" = "どんな小さなことを変えますか？";
+"gameSmallMake" = "この変更をする";
 "gameSpeaksFirst" = "ゲームは最初にこの言語で書きます：%1$@";
 "gameSpeaksMore" = "ほかの言語";
 "gameSpeaksPick" = "選択";

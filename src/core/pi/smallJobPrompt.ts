@@ -8,6 +8,7 @@
  */
 
 import type { WorkShape } from "@shared/routingPolicy";
+import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewmateProcedureFacts } from "./piResources";
 
 export type SmallJobFacts = {
@@ -64,4 +65,38 @@ NEVER
 ASK FIRST, on a card, before: a sign-in, password, key or keychain; money or a plan's allowance; real data; anything other people can see; installing with administrator rights; changing or deleting anything outside your working directory.
 
 The app's whole instructions are in ${rulesFile}. They still hold. Do not read them for ordinary work. Search them for the part you need before you ask on a card, answer in a card's thread, use an integration or a secret, use the web browser, leave a program running, start a heavy run, file follow-up work, say that you are stuck, or do anything on the ask-first list. Every app command also explains itself with \`--help\`.`;
+}
+
+/**
+ * A small job asked in the person's own words alone goes to a plain model
+ * (docs/orchestrator-contract.md, "A small job goes to a plain model"): raced
+ * against it, HeyGM's instructions gave the same result for more tokens
+ * (scripts/bench/race/README.md). A task told anything more, such as the page
+ * a first version is built from, keeps the short instructions above.
+ */
+export function isPlainJob(
+  task: Pick<TaskRecord, "shape" | "intent"> | null | undefined,
+  procedure: CrewmateProcedureFacts,
+): boolean {
+  return (
+    isSmallJob(task?.shape, procedure) &&
+    Boolean(task?.intent?.userWords?.trim()) &&
+    !task?.intent?.constraints?.length &&
+    !task?.intent?.deliveryNote?.trim()
+  );
+}
+
+/** The whole served text of a plain job: where to work, and what needs the person's yes. */
+// i18n-exempt: served to a crewmate model, not shown to a person
+export function plainJobPrompt(tempDir: string): string {
+  return `You are helping a person with their project, in your working directory. Do the work there yourself, start to finish, and commit it on the branch you are on.
+Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend money, or change anything outside these two folders: if the work needs that, say so and stop.
+Your last message is what the person reads. Keep it short, in plain words, in their language, with no headings.`;
+}
+
+/** What a plain job is asked: the person's words, and the goal where it says more than they do. */
+export function plainJobBrief(intent: { userWords: string; goal: string }): string {
+  const words = intent.userWords.trim();
+  const goal = intent.goal.trim();
+  return goal && goal !== words ? `${words}\n\n${goal}` : words;
 }

@@ -752,6 +752,7 @@ export class CrewSupervisor {
       approvedStoryPages: (taskId) => this.toolHooks.approvedStoryPages(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
       wordsOf: (taskId) => this.appToolWordsOf(taskId),
+      isPlainJob: (taskId) => this.tasks.get(taskId)?.plainJob === true,
       ruleNotesSection: (taskId) =>
         this.ruleNotes?.briefSection(taskId) ?? Promise.resolve(undefined),
     });

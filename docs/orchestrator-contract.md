@@ -441,6 +441,18 @@ Closed facts alone decide it (`isSmallJob`): the plan was skipped with a reason,
 The whole instructions still hold: the session writes them to `whole-instructions.md` beside the evidence folder, and the short text says which moments send the crewmate there.
 A rule every small job meets goes in both texts.
 
+## A small job goes to a plain model
+
+A small job asked in the person's own words alone, with no constraint and no delivery note (`isPlainJob`), is served none of that: a plain model got the same result for fewer tokens (`scripts/bench/race/README.md`).
+Its instructions are four lines, where to work and what needs the person's yes (`plainJobPrompt`), and its brief is the person's words (`plainJobBrief`).
+A direction the person set still rides its brief, because it is their rule.
+It is told nothing of cards or reports, so when its turn ends the app does the rest with no model (`src/core/orchestrator/plainWork.ts`): it commits what was left, writes the story from the person's words and the helper's closing ones, runs the game's own checks and shows the merge card.
+That card says that only the game's own checks ran, if it has any, and that the rest is the helper's own words; it rates every risk medium, because nobody rated it.
+A reply on the card goes to the same helper, and its next closing words answer that reply and revise the card.
+A turn that ends with a command still running and work not committed offers nothing yet; the command's end wakes the helper.
+A turn that changed nothing, such as a question back, goes to the first mate as any report does, and so does a change that got no card, with the reason.
+A task that carries more, such as the first version's page of questions, keeps the short instructions above.
+
 ## What the served text may name
 
 The app serves one text to every user's first mate and crewmates: the two personas' prompts, each tool's name, description and parameters, the briefs, the wakes, the kind classifier's instruction and the personal workspace's seed.

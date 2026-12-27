@@ -69,6 +69,20 @@ What this does not show: long or hard games, where plain AI has more room to fai
 `smallJobPrompt.ts` serves about 3,000 tokens in place of 18,000. The same jobs then took 78 (12 of 12), 72 (11 of 12) and 79: about a fifth less, still 3 to 5 times plain AI for the same result. **Still a loss.**
 On a bigger game, one new feature and four hidden bugs, both sides got full marks (18 of 18) and plain AI took 21 and 22 against 87 and 79. **Loss.**
 
+### 2026-12-27, small jobs handed to a plain model
+
+The owner's choice: where plain AI is as good, HeyGM adds nothing. A small job asked in the person's words alone is now served four lines and no app tools, with no GM turn, and the app itself commits and shows the merge card (`docs/orchestrator-contract.md`, "A small job goes to a plain model"). Same jobs, same model, one run each:
+
+| Job | Plain AI, same day | HeyGM before | HeyGM now |
+|---|---|---|---|
+| Fix lost jumps and speed | 21, checks 12 of 12 | 78, checks 12 of 12 | 20, checks 11 of 12 |
+| Remember progress | 16, checks 11 of 12 | 72, checks 11 of 12 | 16, checks 12 of 12 |
+| First cat game | 29, checks 5 of 7 | 79, checks 7 of 7 | 25, checks 7 of 7 |
+
+**As cheap as plain AI, for the same work.** It is plain AI, so a point either way is luck.
+
+What this does not show: a small change asked in the chat still pays for the GM's own turn, which is not in this table. The jobs were started without the GM, as the box on the game's page starts them, and the model's seat was an outside AI, not one signed in to the app.
+
 ### 2026-12-26, a first game for a beginner
 
 Six invented people (`people/`) each ask for a game in one or two vague sentences. `person.md` holds ten hopes that only come out when somebody asks. One judge, Claude Opus, plays both games without knowing the sides and gives 0 to 2 points a hope. "Asked first" is `FIRST_VERSION_PAGE` in `src/core/game/firstVersion.ts`, started without a GM turn; a second AI answered the eight questions as the person, by `people/answering.md`.

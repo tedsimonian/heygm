@@ -125,7 +125,14 @@ Seven of the questions show two or three small pictures drawn from the game's ow
 The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
 Change the page it is given only with a new race.
-Once the person has played it, the button goes, and a change goes to the GM in the person's own words.
+Once the person has played it, the button goes.
+
+## A small change
+
+A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).
+It starts a plain model at once with those words and nothing added (`inf:game:small-change`, `src/core/game/smallChange.ts`), with no GM turn, and opens its task (`docs/orchestrator-contract.md`, "A small job goes to a plain model").
+Anything bigger goes to the GM, as the line under the box says.
+A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 
 ## Is the engine here?
 

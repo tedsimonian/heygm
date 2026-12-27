@@ -3291,6 +3291,13 @@
     <string name="gamePitchHint">Uma mariposa leva cartas por um jardim escuro, mas cada luz a tira do caminho.</string>
     <string name="gamePitchTitle">Qual é a sua ideia?</string>
     <string name="gamePitchWhy">Uma frase basta: o que se faz no jogo e o que o torna difícil?</string>
+    <string name="gamePlainAfter">Seu jogo com esta mudança.</string>
+    <string name="gamePlainBefore">Seu jogo como estava.</string>
+    <string name="gamePlainNoPicture">Uma mudança pequena vem sem imagem.</string>
+    <string name="gamePlainRisk">Sem avaliação. Mudanças pequenas são feitas por uma IA sem extras.</string>
+    <string name="gamePlainSafe">Seu jogo está intacto</string>
+    <string name="gamePlainSafeWhy">Esta mudança espera em uma cópia própria até você dizer sim.</string>
+    <string name="gamePlainUnchecked">Só rodaram as verificações do próprio jogo, se ele tiver alguma. O que mudou está nas palavras do ajudante.</string>
     <string name="gamePlanDemo">Preparar a demo com o GM</string>
     <string name="gamePlanTitle">O plano do seu jogo está pronto?</string>
     <string name="gamePlanWhole">Planejar o jogo inteiro com o GM</string>
@@ -3364,6 +3371,10 @@
     <string name="gameSkillDesign">Design de jogos</string>
     <string name="gameSkillRelease">Lançar um jogo</string>
     <string name="gameSkip">Pular por enquanto</string>
+    <string name="gameSmallExample">O pulo é baixo demais</string>
+    <string name="gameSmallHint">Uma IA simples faz isso na hora. Para algo grande, fale com o GM.</string>
+    <string name="gameSmallLabel">Que coisa pequena deve mudar?</string>
+    <string name="gameSmallMake">Fazer esta mudança</string>
     <string name="gameSpeaksFirst">Você escreve o jogo primeiro neste idioma: %1$s</string>
     <string name="gameSpeaksMore">Outro idioma</string>
     <string name="gameSpeaksPick">Escolha um</string>

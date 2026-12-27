@@ -604,6 +604,7 @@
         "!src/core/orchestrator/storyBase.test.ts",
         "!src/core/orchestrator/mergeCard.unpushed.test.ts",
         "!src/core/orchestrator/crewmateCards.localRework.test.ts",
+        "!src/core/orchestrator/plainWork.test.ts",
         "!src/core/orchestrator/mergeDirections.bounded.test.ts",
         "!src/core/orchestrator/mergeDirections.lifetime.test.ts",
         "!src/core/orchestrator/mergeReviews.test.ts",

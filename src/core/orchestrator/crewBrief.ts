@@ -25,6 +25,7 @@ import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
 import { crewmateSourceCardsDir } from "../paths";
+import { plainJobBrief } from "../pi/smallJobPrompt";
 import { startDirectionCrewWords } from "../prompts/startDirection";
 import { type CrewServing, crewServing } from "../runbooks/runbooks";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -178,6 +179,8 @@ export type CrewBriefHost = {
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
   /** How the task's conversation names the app's tools, which its brief names them in. */
   wordsOf?(taskId: string): AppToolWordsMode;
+  /** Whether its conversation was served a plain job's text, whose brief says no more than the person did. */
+  isPlainJob?(taskId: string): boolean;
 };
 
 /**
@@ -458,13 +461,15 @@ export class CrewBrief {
     // The captain's pictures sit right under the captain's words.
     if (pictures) sections.push([pictures]);
     const rigor = this.deriveRigor(taskId);
-    if (rigor) sections.push([renderRigorSection(rigor)]);
+    // The app does the finishing itself, so a plain job is told none of its rules.
+    const plain = this.host.isPlainJob?.(taskId) === true;
+    if (rigor && !plain) sections.push([renderRigorSection(rigor)]);
     this.stampAutonomy(taskId, repoId);
     const record = this.options.tasks.get(taskId);
-    if (record?.intent?.userWords && record.shape?.kind !== "review")
+    if (record?.intent?.userWords && record.shape?.kind !== "review" && !plain)
       sections.push([renderFiledAtLine(record.createdAt)]);
     const policies = this.options.tasks.policiesOf(record);
-    if (policies)
+    if (policies && !plain)
       sections.push([
         `Current task policies: ${JSON.stringify(policies)}. Read current policies before pushing or merging; later policy notices supersede this brief, not the scope.`,
         ...(policies.autonomy.value && policies.autonomy.direction
@@ -497,7 +502,10 @@ export class CrewBrief {
     if (inherited) sections.push([inheritedOverrideWords(inherited.override, inherited.from)]);
     const deliverable = deliverableOf(record);
     // A brief another task's turn filed for this one is read in this one's words.
-    let base = await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
+    let base =
+      plain && record?.intent
+        ? plainJobBrief(record.intent)
+        : await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
     // Whatever the brief was rendered from: a crewmate's follow-up has no
     // intent, and its tools follow the deliverable all the same (FI3-598).
     if (deliverable === "answer") {
@@ -702,7 +710,7 @@ export class CrewBrief {
     const notes = await this.host.ruleNotesSection?.(taskId);
     if (notes) sections.push([notes]);
     const knowledge = this.host.knowledgeFor(taskId);
-    if (knowledge) {
+    if (knowledge && !plain) {
       // Only how much is saved, never a saved word (docs/knowledge.md,
       // "Knowledge as needed"): the crewmate searches when its work needs it.
       const line = renderBriefKnowledge(savedKnowledge(knowledge));

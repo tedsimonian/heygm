@@ -1,0 +1,195 @@
+/**
+ * A plain job's end (docs/orchestrator-contract.md, "A small job goes to a
+ * plain model"): its helper only works and says what it did, and the app
+ * commits, writes the story and puts the merge card up. Real git; the story
+ * steps are a stand-in, as in crewmateCards.localRework.test.ts.
+ */
+
+import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { mergeEffectOf } from "@shared/cards";
+import type { ChangePresentation, StagedChangePresentation } from "@shared/changePresentation";
+import { describe, expect, it, vi } from "vitest";
+import {
+  bundledRunbooks,
+  endTurn,
+  fakeCrewmate,
+  fakeCrewTimersEachTest,
+  setup,
+  tick,
+} from "../../../tests/helpers/crewHarness";
+import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+import { presentationCardBody, presentationContentHash } from "../forge";
+import { smallChangeTask } from "../game/smallChange";
+import { closingLines } from "./plainWork";
+
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+vi.mock("../workspace/gitProcess", async (importOriginal) =>
+  (await import("../../../tests/helpers/trackedGit")).trackedGitProcess(importOriginal),
+);
+
+vi.setConfig({ testTimeout: 10_000 });
+fakeCrewTimersEachTest();
+
+const WORDS = "The jump is too low. Make it higher.";
+
+async function started(stop?: string, commands = true) {
+  const crewmate = fakeCrewmate();
+  const stories: StagedChangePresentation[] = [];
+  let repoId = "";
+  const running = { jobs: false };
+  const h = setup(crewmate, {
+    realWorkspace: true,
+    hasRunningJobs: () => running.jobs,
+    runbooks: bundledRunbooks(),
+    appToolCommands: () => commands,
+    taskCommands: {
+      grant: (taskId: string) => ({ env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` }, path: [] }),
+      grantAppTools: (taskId: string) => ({
+        env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
+        path: ["/app/axi-bin"],
+      }),
+    },
+    completionPresentation: async (_taskId: string, revision: number) => {
+      const story = stories.at(-1);
+      if (!story) throw new Error("No story yet");
+      return {
+        title: story.title,
+        body: presentationCardBody({ ...story, revision } as never),
+        riskDeclaration: story.risk,
+        requiredActions: [],
+        pictures: [],
+        revision,
+      };
+    },
+    prepareChange: async () => "Prepared.",
+    openChange: async () => "Opened.",
+    checkChange: async () => "Checked.",
+    mergeCardSteps: async (taskId, story) => {
+      if (!story) throw new Error("No story given");
+      if (stop) return { did: [], stop: { step: "checks", missing: stop, by: "crewmate" } };
+      stories.push(story);
+      const revision = stories.length;
+      const saved: ChangePresentation = {
+        ...story,
+        taskId,
+        revision,
+        destination: { kind: "local", project: repoId },
+      };
+      h.tasks.delivery.updateChangePresentation(taskId, (current) => ({
+        ...(current ?? {}),
+        revisions: [...(current?.revisions ?? []), saved],
+        receipts: current?.receipts ?? [],
+        completion: {
+          revision,
+          head: story.head,
+          contentHash: presentationContentHash(saved),
+        },
+      }));
+      return { did: [], ready: { revision, title: story.title, head: story.head } };
+    },
+  });
+  const project = gitRepo("jumper");
+  const { repo } = await h.repos.setup({ kind: "adopt", path: project.dir, name: "jumper" });
+  repoId = repo.id;
+  h.repos.configure(repo.id, { delivery: "local-only", rigor: "standard" });
+  const { taskId, started: opened } = await h.supervisor.intake.commission({
+    ...smallChangeTask(WORDS),
+    repoId: repo.id,
+  });
+  await opened;
+  await tick();
+  const worktree = h.tasks.get(taskId)?.worktreeDir;
+  if (!worktree) throw new Error("no working copy");
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-C", worktree, ...args], { encoding: "utf8" }).trim();
+  const merges = () =>
+    h.cards().filter((card) => card.actions?.some((action) => mergeEffectOf(action) !== undefined));
+  return { h, crewmate, taskId, worktree, git, stories, merges, running };
+}
+
+describe("a plain job", () => {
+  it.each([true, false])("hears the person's words alone, with commands %s", async (commands) => {
+    const { crewmate, h } = await started(undefined, commands);
+    expect(crewmate.promptCalls[0]?.trim()).toBe(WORDS);
+    const [spec] = h.sessionSpecs;
+    expect(spec?.instructions?.base).not.toContain("captain");
+    expect([
+      ...(spec?.tools ?? []),
+      ...(spec?.appCommands ?? []),
+      ...(spec?.shellCommands ?? []),
+    ]).toEqual([]);
+  });
+
+  it("commits what its helper left and shows the card with no turn of the first mate's", async () => {
+    const t = await started();
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    await endTurn(t.crewmate, t.taskId, "**The jump is higher.**\n\n- It was 8, now it is 12.");
+    await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
+    await tick();
+    expect(t.git("status", "--porcelain")).toBe("");
+    expect(t.stories[0]).toMatchObject({
+      title: WORDS,
+      head: t.git("rev-parse", "HEAD"),
+      why: [WORDS],
+      whatChanged: ["The jump is higher.", "It was 8, now it is 12."],
+    });
+    expect(t.h.ops).toEqual([]);
+  });
+
+  it("revises the same card after a follow-up", async () => {
+    const t = await started();
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    await endTurn(t.crewmate, t.taskId, "The jump is higher.");
+    await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
+    const id = t.merges()[0]?.id as string;
+    t.h.supervisor.cardActions.replyToCard(id, "A little higher still.");
+    await tick();
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 14;\n");
+    await endTurn(t.crewmate, t.taskId, "It is 14 now.");
+    await vi.waitFor(() => expect(t.stories).toHaveLength(2));
+    await vi.waitFor(() => expect(t.merges().map((card) => card.id)).toEqual([id]));
+    expect(t.stories[1]?.whatChanged).toEqual(["It is 14 now."]);
+    // Its words answer the message on the card, which is the person's to press again.
+    expect(t.merges()[0]?.awaiting).toBeUndefined();
+    expect(t.h.supervisor.cards.answerOwed(id)).toBe(false);
+  });
+
+  it("tells the first mate why a change got no card", async () => {
+    const t = await started("The game check failed: the moth fell.");
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    await endTurn(t.crewmate, t.taskId, "The jump is higher.");
+    await vi.waitFor(() => expect(t.h.ops.join("\n")).toContain("the moth fell"));
+    expect(t.merges()).toEqual([]);
+  });
+
+  it("waits while a command still runs beside uncommitted work", async () => {
+    const t = await started();
+    t.running.jobs = true;
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    await endTurn(t.crewmate, t.taskId, "The tests are still running.");
+    await tick();
+    expect(t.stories).toEqual([]);
+    expect(t.git("status", "--porcelain")).not.toBe("");
+    t.running.jobs = false;
+    await endTurn(t.crewmate, t.taskId, "The jump is higher.");
+    await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
+  });
+
+  it("leaves words with no change to the first mate", async () => {
+    const t = await started();
+    await endTurn(t.crewmate, t.taskId, "Which jump do you mean?");
+    await vi.waitFor(() => expect(t.h.ops.join("\n")).toContain("Which jump do you mean?"));
+    expect(t.stories).toEqual([]);
+    expect(t.merges()).toEqual([]);
+  });
+});
+
+describe("closingLines", () => {
+  it("keeps at most five lines and drops none of the words", () => {
+    expect(closingLines("# A\n1. b\n- c\n`d`\ne\nf")).toEqual(["A", "b", "c", "d", "e f"]);
+  });
+});
