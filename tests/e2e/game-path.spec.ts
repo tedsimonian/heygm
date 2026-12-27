@@ -3,12 +3,15 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type ElectronApplication, expect, type Locator, type Page, test } from "@playwright/test";
+import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import { PATH_STEPS, type PathChange } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
-import { PASTE_PICTURE_PNG_BASE64 } from "./prompt";
+import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
   SMALL_CHANGE_CLOSING,
@@ -481,13 +484,22 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await expect(chips).toHaveCount(1);
       await attach(pitch, "My notes.txt");
       await expect(chips).toHaveCount(2);
+      // A pasted screenshot is in no folder.
+      await pastePictures(pitch, [{ name: "shot.png" }]);
+      await expect(chips).toHaveCount(3);
+      await expect(chips.nth(2).locator("img")).toBeVisible();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
+      await picture(page, "41-pasted");
     });
     await test.step("leaving the screen keeps the idea and its files", async () => {
+      // Escape first closes the hint of the button under the mouse.
+      await page.mouse.move(5, 400);
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-game-start-screen]")).toBeHidden();
       await openStart(page);
       await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
-      await expect(chips).toHaveCount(2);
+      await expect(chips).toHaveCount(3);
       // An idea picked now goes below the person's own words, and a second one takes its place.
       for (const n of [0, 1]) {
         await page.locator("[data-game-ideas]").click();
@@ -507,6 +519,7 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       await page.locator('[data-game-step="idea"]').click();
       await expect(page.locator('[data-game-file="river.png"] img')).toBeVisible();
       await expect(page.locator('[data-game-file="My-notes.txt"]')).toBeVisible();
+      await expect(page.locator('[data-game-file="shot.png"] img')).toBeVisible();
       await picture(page, "42-idea-page");
       const name = page.locator('[data-game-text="name"]');
       await name.fill(FERRY);
@@ -609,6 +622,61 @@ test("the first version starts from its button, with nothing to send", async () 
     await picture(page, "21-first-version-started");
   } finally {
     await launched.close();
+  }
+});
+
+test("an approved plan is built one round at a time, each on the person's own yes", async () => {
+  test.setTimeout(150_000);
+  const launched = await launchApp({ withMockProvider: true });
+  let relaunched: Awaited<ReturnType<typeof launchApp>> | undefined;
+  let closed = false;
+  try {
+    await givenGame(launched.page, "Moth Post", { set: { engine: { kind: "none" } } });
+    const repoId = await launched.page.evaluate(async () => {
+      const [game] = await window.heygm.game.list();
+      if (!game) throw new Error("no game");
+      for (const id of ["prototype", "plan"] as const)
+        await window.heygm.game.change(game.repoId, { step: { id, to: "passed" } });
+      return game.repoId;
+    });
+    await launched.close();
+    closed = true;
+    const db = openDatabase(launched.userDataDir);
+    const tasks = new TaskService({ db, strict: true });
+    seedTask(tasks, { id: "plan", title: "Plan the whole game", status: "completed", repoId });
+    tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
+    const part = { repoId, parentId: "plan" };
+    seedTask(tasks, { ...part, id: "one", title: "The night street", status: "completed" });
+    tasks.close("one", { status: "done", reason: "merged", actor: "host" });
+    const [lamp, storm] = ["The lamp shop", "The storm"];
+    const later = { ...part, status: "queued", startPolicy: "on-request" } as const;
+    seedTask(tasks, { ...later, id: "two", title: lamp });
+    seedTask(tasks, { ...later, id: "three", title: storm, blockedBy: ["two"] });
+    db.close();
+    relaunched = await launchApp({ withMockProvider: true, userDataDir: launched.userDataDir });
+    const { page } = relaunched;
+    await page.locator("[data-open-game-path]").click();
+    await at(page, "build");
+    // The round that is over does not hide the next one, and nothing started by itself.
+    const next = page.locator('[data-game-work="next"]');
+    await expect(next).toContainText([lamp, storm]);
+    await expect(next.first()).toContainText(m.gameWorkNext());
+    await picture(page, "24-next-round");
+    await page.locator("[data-game-played-elsewhere]").click();
+    await page.locator('[data-game-settle="gamePart"]').click();
+    await at(page, "demo");
+    await expect(next).toHaveCount(0);
+    await page.evaluate((id) => window.heygm.game.change(id, { again: true }), repoId);
+    await page.locator("[data-topbar-back]").click();
+    await page.locator("[data-open-game-path]").click();
+    await at(page, "build");
+    await page.locator("[data-game-next-round]").click();
+    await expect(next).toHaveText([/The storm/]);
+    await expect(page.locator("[data-game-error]")).toHaveCount(0);
+    await picture(page, "25-round-started");
+  } finally {
+    if (!closed) await launched.close();
+    await relaunched?.close();
   }
 });
 

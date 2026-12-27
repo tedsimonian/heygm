@@ -34,6 +34,7 @@ import {
   frameMessageSchema,
   frameRequestSchema,
   type HostMessage,
+  questionedPlace,
 } from "@shared/plugins/bridge";
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
@@ -358,6 +359,8 @@ export type FrameMountSpec = {
      * demo's Play button, which only opens the viewer.
      */
     readOnly?: true;
+    /** The page to open at, where the host draws the buttons around one question at a time. */
+    page?: () => number | "all";
   };
 };
 
@@ -766,6 +769,7 @@ export class FrameController {
             type: "form",
             fill: this.spec.form.fill() ?? null,
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
+            ...(this.spec.form.page ? { page: this.spec.form.page() } : {}),
           });
         }
         if (this.spec.width)
@@ -883,12 +887,7 @@ export class FrameController {
       }
       case "questioned": {
         if (message.document !== this.documentId) return;
-        const where: FrameQuestioned =
-          message.end === true
-            ? { end: true }
-            : message.top !== undefined && message.height !== undefined
-              ? { top: message.top, height: message.height }
-              : {};
+        const where = questionedPlace(message);
         if (message.seq === undefined) {
           this.spec.onQuestioned?.(where);
           return;
@@ -1013,7 +1012,7 @@ export class FrameController {
       }
       case "answers": {
         if (!this.spec.form) return;
-        const { answered, of, changed, picked, defaults, steps, answers, seq } = message;
+        const { answered, of, changed, picked, defaults, steps, answers, pages, seq } = message;
         if (answered > of || changed > of || picked > of || answers.length !== of) return;
         if (steps !== undefined && steps > of) return;
         if (defaults !== undefined && defaults > of) return;
@@ -1025,6 +1024,7 @@ export class FrameController {
           ...(defaults ? { defaults } : {}),
           ...(steps !== undefined ? { steps } : {}),
           answers,
+          ...(pages ? { pages } : {}),
         };
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
@@ -1238,6 +1238,10 @@ export class FrameController {
     if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
     this.port.post({ fm: V, type: "fill", answers });
     return true;
+  }
+
+  page(page: number | "all", focus: boolean): void {
+    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
   }
 
   /**

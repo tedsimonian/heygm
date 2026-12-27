@@ -276,6 +276,9 @@ export function useFrameController(
                 onAnswers: (answers) => specRef.current.form?.onAnswers(answers),
                 onDocumentChange: () => specRef.current.form?.onDocumentChange?.(),
                 ...(specRef.current.form.readOnly ? { readOnly: true as const } : {}),
+                ...(specRef.current.form.page
+                  ? { page: () => specRef.current.form?.page?.() ?? 0 }
+                  : {}),
               },
             }
           : {}),

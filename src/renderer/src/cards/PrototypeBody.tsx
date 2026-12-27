@@ -221,6 +221,8 @@ type BodyProps = {
   questionRef?: React.MutableRefObject<StepQuestions | null>;
   /** The body's own Enter stepped past its last question: focus goes to the card's buttons. */
   onQuestionEnd?: () => void;
+  /** A press on the list of answers asks for one question's page (./questionPages.ts). */
+  onPage?: (page: number) => void;
   /**
    * Initialized drawing (or a usable error surface), for replacement
    * presentation: a page whose scripts have started, or that has none.
@@ -797,6 +799,11 @@ function cardFrameSpec(
     // counts only from a frame that holds focus.
     onQuestioned: (where) => {
       if (!admitted()) return;
+      if ("page" in where) {
+        const { page } = where;
+        fromCaptain(() => props.onPage?.(page));
+        return;
+      }
       if (landed(frameRef.current, where) === "end") fromCaptain(() => props.onQuestionEnd?.());
     },
     ...(props.links
@@ -1125,7 +1132,7 @@ function SrcdocCardBody(props: SrcdocProps) {
     shown,
   );
   useCollect(props.collectRef, controllerRef, frameRef);
-  useDraftFill(props.form ? props.cardId : undefined, controllerRef);
+  useDraftFill(props.form ? props.linkCardId : undefined, controllerRef, frameRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(
@@ -1296,7 +1303,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     documentKey,
   );
   useCollect(props.collectRef, controllerRef, frameRef);
-  useDraftFill(props.form ? props.cardId : undefined, controllerRef);
+  useDraftFill(props.form ? props.linkCardId : undefined, controllerRef, frameRef);
   useQuestions(props.questionRef, controllerRef, frameRef);
   useBodyReveal(props, controllerRef, frameRef);
   useAnnotationBridge(

@@ -1243,6 +1243,28 @@ The control stands in the drawing's top corner at the start of the line, so noth
 Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
 A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
 
+### One question at a time
+
+A card with two or more picture questions asks them one at a time on a computer, because eight at once is a form and one is a talk.
+The author writes the body as always;
+the bridge makes the pages (`src/shared/plugins/framePagesScript.ts`):
+each `inf-picture-options` fieldset is one,
+and so is each other question with what stands around it.
+A phone's app asks for no pages and shows the whole body.
+
+- The window draws what stands around a page (`QuestionPages.tsx`): "Question 3 of 8" with a row of blocks above, and under it a box for the person's own words and the buttons.
+  The box fills the page's own `<textarea>`, which is out of sight, so a question needs one for its own words; its label is the box's hint.
+- The yellow button takes the choice and goes on.
+  With nothing picked it takes the option marked `data-inf-recommended`, and with only words typed it takes the words.
+- **Help me choose** asks the card's author about that question, and **None of these.
+  Show me new ones** asks for other options for it.
+  One press sends the ask, with the words typed for that question so far, and the answer comes in the card.
+  An author who gets such an ask answers it or revises the card: the person's other answers and their place stay.
+- **Pick the rest for me** goes to the last page, the list of answers, where a press on one opens its question.
+  The card's own buttons are only there, so nothing is built from a half-read card; its reply field opens with **Add something**.
+- Enter on an option goes to the next page, the numbers pick, and the question commands go page by page (`docs/keyboard.md`, "Moving between a card's questions").
+- A file added to a question goes with the card's button, and its name stands in the words of the question it was added to.
+
 ### Something else
 
 FI3-1002 (the captain: "when we author cards and give a choice for the user, we should always give a way for the user to write something that's none of the provided options").

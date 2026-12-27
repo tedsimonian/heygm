@@ -140,22 +140,26 @@ The first-run steps themselves (the gate shown, the first sign-in, the first tur
 The captain's approved plan on INF-9573 (2026-12-05) replaces the five-page “How we work” welcome card for new profiles with an empty-stage greeting, so a new person's first card is the answer to their own ask rather than arriving behind a welcome card.
 On an eligible new profile, the host commits no How we work card: when a usable model closes the gate, `FirstRunService` records `welcomeState: "consumed"`, `welcomedAt`, and `greetingState: "stage"` (`src/shared/firstRun.ts`).
 
-While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/HeyGM/HeyGMApp/PhoneStageGreeting.swift`), and on Android on the empty Home stage (`StageGreeting`, `android/app/src/main/kotlin/com/heygm/app/StageGreeting.kt`):
+### The first game
 
-- Heading: “What should we work on first?”
-- Line: “Tell me in the message box.”
-  (Under the captain's `lesson: note` answer, how a crewmate works is taught in the first crewmate's note alone.)
-- Starters lead: “Or start with one:” and four outcome starters:
-  - **Build something new** drafts “Build me ” in the message box.
-  - **Work in a folder on my computer** on the first mate's own computer opens the system's folder picker (`inf:app:choose-folder`), adds the chosen folder as a project (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and drafts “In `<project>`, ” in the message box; Cancel changes nothing, and a refusal shows on the greeting's error line.
-    In a view (`docs/view.md`) or on iPhone/iPad it drafts “Work in the folder ” instead.
-  - **Clone a project** drafts “Clone the project at ” in the message box.
-  - **Find something out** drafts “Find out ” in the message box.
+While the gate is closed,
+`greetingState` is `"stage"`,
+no message has been accepted (`firstTurnAt === null`),
+no card is up (`showsStageGreeting`) and the home has no game,
+Home is the start of the first game (`useFirstStart`,
+`src/renderer/src/game/GoOn.tsx`).
+It is the same screen every later game starts from (`StartHome`, `src/renderer/src/game/StartHome.tsx`; `docs/game-path.md`, "The start"), so a new person learns one place.
 
-The saved welcome card draws the folder starter with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
-Every starter press drafts through `beginDraft`, sends nothing, and is refused while the message box is held (`mainMessageRefusal`).
-Focus stays in the message box; Tab reaches each starter and Enter or Space activates it.
-The greeting fits the smallest window without clipping or overlapping the message box, and leaves immediately at the first accepted message (`markFirstTurn` / `noteCaptainTurn`).
+- Its box takes the message box's place, so one box is on screen and it has the focus.
+- Words already typed in the message box, or files on it, keep the message box; the start comes back once it is empty.
+- Enter asks whether to make the words into a game before anything starts.
+  **No, just talk** sends them to the GM as a message, which is the first turn and ends the start.
+- A game started here ends it too: from then on Home shows the game to go on with.
+
+It fits the smallest window, and every part of it is reached by Tab.
+The iPhone, iPad and Android apps keep the greeting with four starters on their empty Home (`PhoneStageGreeting.swift`, `StageGreeting.kt`), which put words in the message box and send nothing.
+A saved welcome card draws its folder starter with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
+
 The first mate's context carries the stage greeting's English words (`STAGE_GREETING_TITLE`, `STAGE_GREETING_ANSWER` in `src/shared/stageGreeting.ts`) in `introduction` (`surface: "stage"`), without a composition wake.
 
 An existing profile whose How we work welcome card (`welcomeCardId`) already exists keeps that card, rendered via `appBodyOf` and `wordedTitle` (`src/shared/welcome.ts`), and never shows the stage greeting.

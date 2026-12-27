@@ -33,6 +33,7 @@ import {
   playGame,
   readGameAgain,
   startAnother,
+  startRound,
   useGamePath,
 } from "./gamePathStore";
 import {
@@ -90,7 +91,13 @@ export function StepPage({
     if (news !== undefined) void readGameAgain();
   }, [news]);
   const work = (all ?? []).filter(
-    (one) => one.state === "you" || (here && one.task.createdAt >= startOf(step, game)),
+    (one) =>
+      one.state === "you" ||
+      (here &&
+        (step === "build"
+          ? // A plan's parts were filed before this step began, so what counts is what is not over yet.
+            one.state !== "finished" || (one.task.closedAt ?? 0) >= startOf(step, game)
+          : one.state !== "next" && one.task.createdAt >= startOf(step, game))),
   );
   return (
     <>
@@ -121,10 +128,10 @@ export function StepPage({
   );
 }
 
-/** When the person came to a step: the last time another one was finished. */
+/** When the person came to a step: the last time another one was finished, or its own new round began. */
 function startOf(step: PathStepId, { journey }: GameView): number {
   const ends = Object.entries(journey.steps).flatMap(([id, record]) =>
-    id !== step && record?.at ? [Date.parse(record.at)] : [],
+    record?.at && (id !== step || record.state === "active") ? [Date.parse(record.at)] : [],
   );
   return Math.max(0, ...ends);
 }
@@ -209,8 +216,13 @@ function Row({
   );
 }
 
-const TONES = { you: "need", working: "work", finished: "done" } as const;
-const STATE_WORDS = { you: m.gameWorkYou, working: m.gameWorkNow, finished: m.gameStateDone };
+const TONES = { you: "need", working: "work", finished: "done", next: "off" } as const;
+const STATE_WORDS = {
+  you: m.gameWorkYou,
+  working: m.gameWorkNow,
+  finished: m.gameStateDone,
+  next: m.gameWorkNext,
+};
 
 /** The real work on the game, each piece opened by its own button. */
 function WorkRows({ work }: { work: readonly GameWork[] }) {
@@ -640,7 +652,19 @@ function BuildPage({ game, work }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const play = usePlay("build", game);
   const waiting = waitingOne(work);
-  const asked = work.length > 0;
+  const asked = work.some(({ state }) => state !== "next");
+  // The approved plan's next part, once the work it is built on is in the game.
+  const next = work.find(({ state, task }) => state === "next" && task.blockedBy.length === 0);
+  const round = next && (
+    <Button
+      size="lg"
+      pending={busy}
+      data-game-next-round=""
+      onClick={() => void startRound(next.task.id)}
+    >
+      {m.gameRoundGo()}
+    </Button>
+  );
   return (
     <>
       <ul className="fm-game-list">
@@ -667,10 +691,12 @@ function BuildPage({ game, work }: PageProps) {
         <div className="fm-game-foot">
           {/* A game that was playable before the round is played after its part is built. */}
           {asked ? (
-            play.play(true) || (waiting && <AnswerWork work={waiting} />)
+            play.play(true) ||
+            (waiting && <AnswerWork work={waiting} />) ||
+            (!work.some(({ state }) => state === "working") && round)
           ) : (
             <>
-              <AskButton question="gamePart" game={game} main />
+              {round || <AskButton question="gamePart" game={game} main />}
               {play.play(false)}
             </>
           )}

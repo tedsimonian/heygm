@@ -621,6 +621,48 @@ export const FRAME_BASE_STYLE = `
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
     display: block; margin-top: var(--space-1);
   }
+  /* One question at a time (docs/card-authoring.md): framePagesScript.ts marks
+     the pages and which one shows. A page is its question in the title's face
+     and its tiles, whose edge says what is picked; the person's own words have
+     their box in the window, so the page's own field is out of sight. */
+  [data-inf-paged="one"] [data-inf-page]:not([data-inf-page-on]), [data-inf-paged] [data-inf-page-field] { display: none; }
+  [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
+  [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
+    font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);
+    line-height: var(--leading-tight); color: var(--fg-1); padding: 0;
+  }
+  [data-inf-paged="one"] [data-inf-page] legend { margin-bottom: var(--space-3); }
+  [data-inf-paged="one"] [data-inf-page]:not(fieldset) label::first-line { color: var(--fg-1); }
+  [data-inf-paged] .inf-picture-options > label:has(> svg) > input:is([type="radio"], [type="checkbox"]) {
+    opacity: 0; box-shadow: none;
+  }
+  [data-inf-paged="one"] .inf-picture-options { gap: var(--space-3); }
+  [data-inf-paged="one"] .inf-picture-options > label:has(> svg):has(> input) { border-width: 2px; }
+  [data-inf-paged="one"] .inf-picture-options:not(:has(input:checked)) > label:has(> svg):has(> input[data-inf-recommended]) { border-color: var(--fg-3); }
+  /* The list of answers: one button a question, with the picked drawing and its words. */
+  [data-inf-paged="all"] [data-inf-pages] {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-2);
+  }
+  [data-inf-paged="all"] [data-inf-pages] > :not([data-inf-page]) { grid-column: 1 / -1; }
+  [data-inf-paged="all"] [data-inf-page] {
+    display: block; padding: var(--space-2) var(--space-3); cursor: pointer; text-align: start;
+    border: 2px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-2);
+    overflow: hidden;
+  }
+  [data-inf-paged="all"] [data-inf-page]:hover { border-color: var(--line-2); }
+  [data-inf-paged="all"] [data-inf-page]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  [data-inf-paged="all"] [data-inf-page] * { pointer-events: none; }
+  [data-inf-paged="all"] [data-inf-page] legend {
+    float: inline-start; width: 100%; padding: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 400; color: var(--fg-2);
+  }
+  [data-inf-paged="all"] .inf-picture-options > label:has(> svg):has(> input) { display: none; }
+  [data-inf-paged="all"] .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])):has(> input:checked),
+  [data-inf-paged="all"] .inf-picture-options:not(:has(input:checked)) > label:has(> svg):has(> input[data-inf-recommended]) {
+    display: flex; align-items: center; gap: var(--space-2); clear: both;
+    border: none; box-shadow: none; border-radius: 0; padding: 0; color: var(--fg-1);
+  }
+  [data-inf-paged="all"] .inf-picture-options > label > svg { flex: none; width: 96px; margin: 0; border-radius: var(--radius-s); }
+  [data-inf-page-words] { display: block; clear: both; margin-top: var(--space-1); color: var(--fg-1); overflow-wrap: anywhere; }
   label[data-inf-recommended-label]::after, label[data-inf-default-label]::after, [data-inf-recommendation] {
     content: "Recommended"; display: inline-block; color: var(--accent);
     background: var(--accent-dim); border-radius: var(--radius-pill);

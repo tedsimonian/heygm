@@ -1087,6 +1087,20 @@ cardOverlayHide
 cardOverlayNothing		
 cardOverlayOpensWindow		
 cardOwnAnswer		
+cardPagesAbout	question	
+cardPagesAdd		
+cardPagesAll		
+cardPagesAllWhy		
+cardPagesHelpAsk	question	
+cardPagesHelpSent		
+cardPagesHideHelp		
+cardPagesNewAsk	question	
+cardPagesNewSent		
+cardPagesRest		
+cardPagesUse	choice	
+cardPagesUseBoth		
+cardPagesUseMine		
+cardPagesUseThis		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -2688,7 +2702,6 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
-gameChangeAnswers		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2716,7 +2729,6 @@ gameComfortTitle
 gameComfortWhy		
 gameConsoleNote		
 gameContinue		
-gameCreate		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -2731,7 +2743,6 @@ gameDecisionSave
 gameDecisionSays		
 gameDecisionYours		
 gameDecisionsEmpty		
-gameDecisionsHide		
 gameDecisionsShow		
 gameDecisionsTitle		
 gameDecisionsUnreadable		
@@ -2746,9 +2757,6 @@ gameDemoSaved
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
-gameDoneOk		
-gameDoneTitle		
-gameDoneUntested		
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -2849,7 +2857,6 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
-gameGoOnAnyway	step	
 gameGoOnWith	name,step	
 gameHoursFew		
 gameHoursMany		
@@ -2900,27 +2907,17 @@ gameLookFailed
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
-gameLoopWhy		
-gameMapAgain		
-gameMapHere		
-gameMapHide		
-gameMapLater		
-gameMapShow		
-gameMapTitle		
 gameMemoryEmpty		
 gameMemoryForgetLabel	question	
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
-gameMissingNote		
 gameMultiplayerNote		
 gameMyPick		
 gameNameDefault		
-gameNameHint		
 gameNameLabel		
 gameNameSave		
 gameNewTitle		
-gameNewWhy		
 gameNextPart		
 gameNotFunAsk		
 gameNotFunHint		
@@ -3062,6 +3059,7 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundGo		
 gameRoundStart	number	
 gameRounds		
 gameSafeAsk		
@@ -3111,7 +3109,6 @@ gameStateSkipped
 gameStepBuild		
 gameStepDemo		
 gameStepIdea		
-gameStepOf	step,total	
 gameStepPlan		
 gameStepPolish		
 gameStepPrototype		
@@ -3146,10 +3143,10 @@ gameWherePick
 gameWhereTitle		
 gameWhereWeb		
 gameWhereWhy		
-gameWhole	step	
 gameWorkAgent		
 gameWorkAnswer		
 gameWorkCode		
+gameWorkNext		
 gameWorkNow		
 gameWorkOpen		
 gameWorkOpenLabel	title	
@@ -5248,6 +5245,7 @@ planNeedTaskApproved	key,title
 planNeedTaskDone	key,title	
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
+planNeedYourYes		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	
@@ -9936,6 +9934,7 @@ settleMergingChangeAfterTurn	change
 settleOverrideLabel		
 settleProblemConflict		
 settleProblemDetachedHead		
+settleProblemGitRefused		
 settleProblemHostRefused		
 settleProblemHostUnreached		
 settleProblemLocalConflict		

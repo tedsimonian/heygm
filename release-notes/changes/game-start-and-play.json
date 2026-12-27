@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "id": "game-start-and-play",
+      "kind": "feature",
+      "title": "Start a game on Home, and play it from HeyGM",
+      "body": "Home now asks what game to make. Type, talk or add pictures, and press Start from an idea; or choose the folder of a game you already have. The Path shows the eight steps in one row, with one button for the next thing. When there is something to play, Play opens it, and only then HeyGM asks if it was fun. Every question lets you describe your own answer, and questions of taste can show you new choices.",
+      "area": "other",
+      "picture": {
+        "dark": "game-start-and-play-dark.webp",
+        "light": "game-start-and-play-light.webp",
+        "alt": "Home asks What game shall we make, with one box to write in and two buttons: Start from an idea and Start from an existing game."
+      },
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
+    },
+    {
+      "id": "questions-one-at-a-time",
+      "kind": "improvement",
+      "title": "Picture questions come one at a time",
+      "body": "A card with several picture questions now shows one question on each page, with a box for your own words. Help me choose asks about that question, None of these asks for new choices, and Pick the rest for me takes the suggestions. The last page lists every answer, and a press on one changes it before anything is built.",
+      "area": "cards",
+      "picture": {
+        "dark": "questions-one-at-a-time-dark.webp",
+        "light": "questions-one-at-a-time-light.webp",
+        "alt": "Question 1 of 8 in a card, with three drawings to pick from, a box for your own words and a yellow button that takes the choice."
+      },
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "No page covers picture questions."
+    },
+    {
+      "id": "one-round-at-a-time",
+      "kind": "improvement",
+      "title": "A game is built one round at a time",
+      "body": "When you approve a plan for a game, the first part is built and the Path goes on to Build. The next part no longer starts by itself: it waits there for your yes, so you can play what was built first.",
+      "area": "other",
+      "noPicture": "The Build page shows one more row and one button.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
+    }
+  ],
+  "exclusions": []
+}
