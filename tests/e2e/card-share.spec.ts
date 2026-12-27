@@ -504,15 +504,16 @@ test("Share is hidden while the service is closed and under the administrator's 
     },
   });
   try {
-    await test.step("the service answers closed: the menu says so in place of Share", async () => {
+    await test.step("the service answers closed: the menu leaves Share out, and the command says why", async () => {
       const { page } = first;
       await showCard(page, DECISION);
       await stageAtRest(page);
       await openCardMenu(page);
-      await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
+      await expect(page.getByRole("menuitem", { name: m.cardShareReading() })).toHaveCount(0);
+      await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toHaveCount(0);
       await expect(page.getByRole("menuitem", { name: m.cardShareOpen() })).toHaveCount(0);
       await page.keyboard.press("Escape");
-      // The Share command asks the same, opens no panel and says why by opening the menu with its closed row.
+      // The Share command asks the same, opens no panel and says why by opening the menu with a closed row.
       await runFromSearch(first.app, page, "cards.share");
       await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
       await expect(panel(page)).toHaveCount(0);

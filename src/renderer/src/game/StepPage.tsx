@@ -48,6 +48,7 @@ import {
   storeWord,
 } from "./gameWords";
 import { OwnAnswer } from "./OwnAnswer";
+import { folderWords } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { FUN_PICTURES, Scene } from "./scenes";
 import { fits, TextBox, useTalking } from "./TextBox";
@@ -372,7 +373,7 @@ function GameName({ name }: { name: string }) {
       }}
     >
       <label htmlFor={id}>{m.gameNameLabel()}</label>
-      <TextBox id={id} marker="name" max={GAME_NAME_MAX} value={text} onChange={setText} />
+      <TextBox id={id} marker="name" single max={GAME_NAME_MAX} value={text} onChange={setText} />
       <Button type="submit" variant="secondary" disabled={!ready} data-game-rename="">
         {m.gameNameSave()}
       </Button>
@@ -574,7 +575,7 @@ function NotFun({ game }: { game: GameView }) {
                 askGm(
                   m.gameDraftNotFun({
                     name: game.journey.name,
-                    folder: game.folder,
+                    folder: folderWords(game),
                     words: words.trim() || m.gameNotFunNothing(),
                   }),
                 );
@@ -589,7 +590,7 @@ function NotFun({ game }: { game: GameView }) {
 }
 
 const askFor = (question: keyof typeof ASKS, game: GameView) =>
-  askGm(ASKS[question].draft({ name: game.journey.name, folder: game.folder }));
+  askGm(ASKS[question].draft({ name: game.journey.name, folder: folderWords(game) }));
 
 function AskButton({
   question,
@@ -972,7 +973,7 @@ function LivePage({ game, work }: PageProps) {
             type="button"
             className="fm-game-option"
             data-game-ask={id}
-            onClick={() => askGm(draft({ name: journey.name, folder }))}
+            onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
           >
             {button()}
           </button>

@@ -577,6 +577,7 @@
   "cardMoveBackStayHere": "البقاء على المزوّد الحالي",
   "cardMoveBackTitle": "هل تعيد GM إلى {provider}؟",
   "cardNewChoices": "خيارات أخرى",
+  "cardNewChoicesConfirm": "تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.",
   "cardNoteAnnotate": "إضافة ملاحظة",
   "cardNoteCancel": "إلغاء",
   "cardNoteCommentLabel": "تعليق على هذا الجزء",

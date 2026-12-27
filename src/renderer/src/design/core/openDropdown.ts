@@ -10,7 +10,9 @@
  *
  * Closed, a letter opens the list on the first choice that starts with it. The
  * browser's own answer is to change the choice at once, unseen, which for a
- * setting is a change nobody asked for. Tab in the open list takes the choice
+ * setting is a change nobody asked for. The letters after it go on with the same
+ * word, so they are matched here too, and one letter pressed again goes to the
+ * next choice that starts with it. Tab in the open list takes the choice
  * the focus is on and goes on, as it does in the menus people know (the ARIA
  * select-only combobox pattern).
  */
@@ -21,11 +23,15 @@ export function keepOpenDropdownKeys(): void {
       if (event.target instanceof HTMLOptionElement) {
         event.stopImmediatePropagation();
         if (event.key === "Tab") take(event.target);
+        const select = event.target.closest("select");
+        if (!select || !isLetter(event)) return;
+        event.preventDefault();
+        matching(select, event, event.target)?.focus();
       } else if (event.target instanceof HTMLSelectElement && isLetter(event)) {
         event.preventDefault();
         if (event.target.matches(":open")) return;
         event.target.showPicker();
-        startsWith(event.target, event.key)?.focus();
+        matching(event.target, event)?.focus();
       }
     },
     { capture: true },
@@ -46,12 +52,29 @@ function take(option: HTMLOptionElement): void {
   select.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
-/** The first choice whose words start with a letter, in the person's language. */
-function startsWith(select: HTMLSelectElement, letter: string): HTMLOptionElement | undefined {
-  const wanted = letter.toLocaleLowerCase();
-  return [...select.options].find(
-    (option) => !option.disabled && option.text.trim().toLocaleLowerCase().startsWith(wanted),
-  );
+/** The letters typed so far, forgotten after a pause as long as the browser's own. */
+let word = "";
+let typedAt = 0;
+const WORD_ENDS_MS = 1_000;
+
+/** The choice the letters typed so far start, in the person's language. */
+function matching(
+  select: HTMLSelectElement,
+  event: KeyboardEvent,
+  from?: HTMLOptionElement,
+): HTMLOptionElement | undefined {
+  const letter = event.key.toLocaleLowerCase();
+  word = from && event.timeStamp - typedAt < WORD_ENDS_MS ? word + letter : letter;
+  typedAt = event.timeStamp;
+  const starting = (words: string) =>
+    [...select.options].filter(
+      (option) => !option.disabled && option.text.trim().toLocaleLowerCase().startsWith(words),
+    );
+  const whole = starting(word);
+  if (whole.length > 0 && word.length > 1) return from && whole.includes(from) ? from : whole[0];
+  if ([...word].some((each) => each !== letter)) return undefined;
+  const same = starting(letter);
+  return same[(from ? same.indexOf(from) + 1 : 0) % same.length];
 }
 
 const isLetter = (event: KeyboardEvent): boolean =>

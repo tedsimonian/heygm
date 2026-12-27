@@ -11420,37 +11420,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationPrompt() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما تقوله لـ GM`;
+        return `ماذا يجب أن يفعل الـ GM؟`;
       case "cs":
-        return `Řekněte svému GM`;
+        return `Co má váš GM dělat?`;
       case "de":
-        return `Sag deinem GM`;
+        return `Was soll dein GM tun?`;
       case "es":
-        return `Dile a tu GM`;
+        return `¿Qué debe hacer tu GM?`;
       case "fr":
-        return `Dites à votre GM`;
+        return `Que doit faire votre GM ?`;
       case "ja":
-        return `GMに伝えること`;
+        return `GM に何をしてもらいますか？`;
       case "ko":
-        return `GM에게 전할 말`;
+        return `GM이 무엇을 할까요?`;
       case "pl":
-        return `Powiedz GM`;
+        return `Co ma zrobić twój GM?`;
       case "pt-BR":
-        return `Diga ao seu GM`;
+        return `O que seu GM deve fazer?`;
       case "ru":
-        return `Сообщение GM`;
+        return `Что должен сделать ваш GM?`;
       case "vi":
-        return `Yêu cầu gửi GM`;
+        return `GM của bạn nên làm gì?`;
       case "zh-Hans":
-        return `告诉你的 GM`;
+        return `你的 GM 要做什么？`;
       case "zh-Hant":
-        return `告訴你的 GM`;
+        return `你的 GM 要做什麼？`;
       case "en-XA":
-        return `[Ţéļļ ýöûŕ ĜṀ ~~~~]`;
+        return `[Ŵĥáţ šĥöûļð ýöûŕ ĜṀ ðö? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tell your GM‬`;
+        return `‮What should your GM do?‬`;
     }
-    return `Tell your GM`;
+    return `What should your GM do?`;
   }
   function settingsAutomationPromptAsSent() {
     switch (currentLanguage()) {
@@ -12454,37 +12454,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationTurnOnQuestion() {
     switch (currentLanguage()) {
       case "ar":
-        return `تشغيل هذه الأتمتة؟`;
+        return `هل تريد تشغيل هذه المهمة؟`;
       case "cs":
-        return `Zapnout tuto automatizaci?`;
+        return `Zapnout tento úkol?`;
       case "de":
-        return `Diese Automatisierung einschalten?`;
+        return `Diese Aufgabe einschalten?`;
       case "es":
-        return `¿Activar esta automatización?`;
+        return `¿Activar esta tarea?`;
       case "fr":
-        return `Activer cette automatisation ?`;
+        return `Activer cette tâche ?`;
       case "ja":
-        return `この自動化をオンにしますか？`;
+        return `このジョブをオンにしますか？`;
       case "ko":
-        return `이 자동화를 켤까요?`;
+        return `이 작업을 켤까요?`;
       case "pl":
-        return `Włączyć tę automatyzację?`;
+        return `Włączyć to zadanie?`;
       case "pt-BR":
-        return `Ativar esta automação?`;
+        return `Ativar esta tarefa?`;
       case "ru":
-        return `Включить эту автоматизацию?`;
+        return `Включить это задание?`;
       case "vi":
-        return `Bật tự động hóa này?`;
+        return `Bật việc này?`;
       case "zh-Hans":
-        return `打开这项自动化？`;
+        return `要开启这个任务吗？`;
       case "zh-Hant":
-        return `要開啟這項自動化嗎？`;
+        return `要開啟這個任務嗎？`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîöñ? ~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥîš ĵöƀ? ~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on this automation?‬`;
+        return `‮Turn on this job?‬`;
     }
-    return `Turn on this automation?`;
+    return `Turn on this job?`;
   }
   function settingsAutomationUnreadable() {
     switch (currentLanguage()) {

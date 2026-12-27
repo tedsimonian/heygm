@@ -206,8 +206,12 @@ function PlainQuestion({
   );
 }
 
+/** Where the game's pages are, as a message says it: the project and its folder, never this computer's own path. */
+export const folderWords = (game: Pick<GameView, "folder">) =>
+  game.folder.split(/[\\/]/).slice(-2).join("/");
+
 export const helpDraft = (game: GameView, question: string) =>
-  m.gameDraftHelp({ name: game.journey.name, question, folder: game.folder });
+  m.gameDraftHelp({ name: game.journey.name, question, folder: folderWords(game) });
 
 export function QuestionHead({
   title,
@@ -240,14 +244,14 @@ function AskFirst({
 }) {
   if (done) return null;
   const { button, draft } = ASKS[question];
-  const { journey, folder } = game;
+  const { journey } = game;
   return (
     <div>
       <Button
         type="button"
         size="lg"
         data-game-ask={question}
-        onClick={() => askGm(draft({ name: journey.name, folder }))}
+        onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
       >
         {button()}
       </Button>

@@ -882,7 +882,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.outcomeSummary).toBe("the popup reads plainly.");
     expect(detail.activityLog.map((row) => [row.kind, row.text])).toEqual([
       ["created", expect.any(String)],
-      ["dispatched", "crewmate 21 started on GPT-6 Sol."],
+      ["dispatched", "A helper started on GPT-6 Sol."],
       ["progress", "Opened the change; waiting on the checks."],
       ["pr_opened", "Opened pull request #422."],
       ["ci", "The checks are running on pull request #422."],

@@ -47,7 +47,7 @@ export const FRAME_PAGES_SCRIPT = `  function pageRoots() {
       if (picks.length) {
         var mine = picks.find(function (control) { return control.hasAttribute("data-inf-recommended"); });
         page.pick = { name: picks[0].name, picked: picks.filter(function (control) { return control.checked; }).map(function (control) { return wording(labelOf(control)).text; }) };
-        if (mine) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
+        if (mine && !picks.concat(Array.prototype.filter.call(root.querySelectorAll("input[data-inf-write-in]"), rowPicked)).some(function (control) { return isWriteIn(control); })) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
       }
       if (field) page.words = { name: field.name, value: field.value, hint: picks.length ? wording(labelOf(field)).text : "" };
       return page;

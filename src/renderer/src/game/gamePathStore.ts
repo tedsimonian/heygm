@@ -22,8 +22,8 @@ import { mainInputHeld } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { mainDestination } from "../attachments/destinations";
 import { giveFiles } from "../attachments/intake";
-import { openTask } from "../plugins/point/openTask";
 import { type AddedFile, toCopy } from "./addedFiles";
+import { IDEAS } from "./gameWords";
 import type { Idea } from "./IdeaBox";
 
 /**
@@ -216,6 +216,8 @@ export async function readGameAgain(): Promise<void> {
 
 /** A first name for a game from the first words of its idea; the person can change it. */
 export function nameFromIdea(idea: string): string {
+  const offered = IDEAS.find(({ words }) => words() === idea.trim());
+  if (offered) return offered.name();
   const phrase = idea.trim().split(/[.,!?;:\n。、，！？]/)[0] ?? "";
   const words = phrase.split(/\s+/).slice(0, 4);
   while (words.length > 1 && words.join(" ").length > 30) words.pop();
@@ -271,14 +273,32 @@ export async function findExisting(): Promise<{ path: string; found: FoundGame }
   });
 }
 
+/** Copies a game on the web to this computer, and says what is in it. */
+export async function fetchExisting(origin: string): Promise<{
+  path: string;
+  found: FoundGame;
+  repoId: string;
+} | null> {
+  return run(m.gameLookFailed(), async () => {
+    // Git's own words name commands and codes, so the person is told what to check instead.
+    const { repo } = await window.heygm.repos
+      .setup({ kind: "clone", origin: origin.trim() })
+      .catch(() => {
+        throw new Error(m.gameWebFailed());
+      });
+    const found = await window.heygm.game.look(repo.path);
+    return { path: repo.path, found, repoId: repo.id };
+  });
+}
+
 /** Adds the folder as a project and opens its path at the step the person is in. */
 export async function openExisting(
-  { path, found }: { path: string; found: FoundGame },
+  { path, found, repoId }: { path: string; found: FoundGame; repoId?: string },
   at: PathStepId,
 ): Promise<void> {
   const game = await run(m.gameStartFailed(), async () => {
-    const { repo } = await window.heygm.repos.setup({ kind: "adopt", path });
-    return window.heygm.game.start(repo.id, {
+    const id = repoId ?? (await window.heygm.repos.setup({ kind: "adopt", path })).repo.id;
+    return window.heygm.game.start(id, {
       name: found.name.slice(0, GAME_NAME_MAX),
       way: "existing",
       at,
@@ -425,7 +445,7 @@ export async function chooseEngine(engine: EngineChoice): Promise<void> {
   if (await changeGame({ set: { engine } })) step(1);
 }
 
-/** Starts the first version at once, with no message to send, and opens its task. */
+/** Starts the first version at once, with no message to send, and shows it on the path. */
 export async function buildFirstVersion(): Promise<void> {
   await startWork((repoId) => window.heygm.game.firstVersion(repoId));
 }
@@ -435,8 +455,8 @@ async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): 
   if (!game || busy) return;
   const started = await run(m.gameStartFailed(), () => ask(game.repoId));
   if (!started) return;
-  useShellStore.getState().setView("home");
-  await openTask(started);
+  // Its row on the step says how it goes, and the step's button opens it once it waits for the person.
+  useShellStore.getState().setView("game");
 }
 
 /** Starts the approved plan's next part, on the person's own press; its row says how it goes. */
@@ -448,7 +468,7 @@ export async function startRound(taskId: string): Promise<void> {
   });
 }
 
-/** Hands a small change to a plain model at once, and opens its task. */
+/** Hands a small change to a plain model at once, and shows it on the path. */
 export async function makeSmallChange(words: string, answers?: PathAnswers): Promise<void> {
   const at = read().place.step;
   // What changes is played again before the person says how it is.
