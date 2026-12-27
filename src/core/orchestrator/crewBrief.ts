@@ -21,6 +21,7 @@ import {
   withAppToolWords,
 } from "../axi/appToolWords";
 import { CONTRIBUTION_DELIVERY_WORDS } from "../forge";
+import { GAME_NOTEBOOK_TOOL_NAME, renderBriefGameNotebook } from "../game/gameNotebookTool";
 import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../knowledge/context";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -31,7 +32,7 @@ import { type CrewServing, crewServing } from "../runbooks/runbooks";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { currentReceipt } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
-import { renderBriefStory } from "../story/storyTool";
+import { renderBriefStory, STORY_TOOL_NAME } from "../story/storyTool";
 import { alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";
 import { sha256OfFile } from "../tasks/handoverFiles";
 import { TaskGraph } from "../tasks/taskGraph";
@@ -174,13 +175,15 @@ export type CrewBriefHost = {
   knowledgeFor(taskId: string): KnowledgeService | undefined;
   /** How many approved story pages its crewmate can read (docs/story.md). */
   approvedStoryPages?(taskId: string): number;
+  /** The areas its game's notebook has pages on; undefined outside a game (docs/game-notebook.md). */
+  gameNotebookAreas?(taskId: string): Promise<string[] | undefined>;
   backendOf(taskId: string): string | undefined;
   /** The notes section of a crewmate an automation's run started (docs/automation.md, "A rule's notes"). */
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
   /** How the task's conversation names the app's tools, which its brief names them in. */
   wordsOf?(taskId: string): AppToolWordsMode;
-  /** Whether its conversation was served a plain job's text, whose brief says no more than the person did. */
-  isPlainJob?(taskId: string): boolean;
+  /** The app's tools a plain job's conversation holds, whose brief says no more than the person did; undefined for other work. */
+  plainJobTools?(taskId: string): readonly string[] | undefined;
 };
 
 /**
@@ -462,7 +465,9 @@ export class CrewBrief {
     if (pictures) sections.push([pictures]);
     const rigor = this.deriveRigor(taskId);
     // The app does the finishing itself, so a plain job is told none of its rules.
-    const plain = this.host.isPlainJob?.(taskId) === true;
+    const plainTools = this.host.plainJobTools?.(taskId);
+    const plain = plainTools !== undefined;
+    const holds = (tool: string) => !plainTools || plainTools.includes(tool);
     if (rigor && !plain) sections.push([renderRigorSection(rigor)]);
     this.stampAutonomy(taskId, repoId);
     const record = this.options.tasks.get(taskId);
@@ -719,7 +724,9 @@ export class CrewBrief {
     }
     const storyPages = this.host.approvedStoryPages?.(taskId) ?? 0;
     // Only that there is a story, never its words: the crewmate reads the pages its work touches.
-    if (storyPages > 0) sections.push([renderBriefStory(storyPages)]);
+    if (storyPages > 0 && holds(STORY_TOOL_NAME)) sections.push([renderBriefStory(storyPages)]);
+    const areas = await this.host.gameNotebookAreas?.(taskId);
+    if (areas && holds(GAME_NOTEBOOK_TOOL_NAME)) sections.push([renderBriefGameNotebook(areas)]);
     return joinParts([[base], ...sections], "\n\n");
   }
 

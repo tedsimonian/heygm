@@ -68,6 +68,14 @@ export async function offerPlainWork(
     if (!into) return undefined;
     const base = await git(cwd, ["merge-base", head, `refs/heads/${into}`]);
     if (base === head) return undefined;
+    // A turn the app started, such as a notebook notice, that moved nothing leaves the card its words.
+    const up = core.crewmateCards.openMergeCard(task.id);
+    if (
+      up &&
+      !core.cards.answerOwed(up.id) &&
+      head === record.delivery?.presentation?.revisions.at(-1)?.head
+    )
+      return undefined;
     // Nobody rated it, so no direction that merges only low risks takes it.
     const rated = { level: "medium" as const, why: m.gamePlainRisk() };
     const story: ChangePresentationDraft = {

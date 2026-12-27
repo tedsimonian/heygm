@@ -22,6 +22,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { presentationCardBody, presentationContentHash } from "../forge";
+import { GAME_NOTEBOOK_TOOL_NAME, renderBriefGameNotebook } from "../game/gameNotebookTool";
 import { smallChangeTask } from "../game/smallChange";
 import { renderBriefStory, STORY_TOOL_NAME } from "../story/storyTool";
 import { closingLines } from "./plainWork";
@@ -38,7 +39,7 @@ fakeCrewTimersEachTest();
 
 const WORDS = "The jump is too low. Make it higher.";
 
-async function started(stop?: string, commands = true, storyPages?: number) {
+async function started(stop?: string, commands = true, storyPages?: number, notebook?: string[]) {
   const crewmate = fakeCrewmate();
   const stories: StagedChangePresentation[] = [];
   let repoId = "";
@@ -46,6 +47,16 @@ async function started(stop?: string, commands = true, storyPages?: number) {
   const h = setup(crewmate, {
     realWorkspace: true,
     hasRunningJobs: () => running.jobs,
+    ...(notebook
+      ? {
+          gameNotebook: {
+            isGame: () => true,
+            look: async () => {},
+            areas: async () => notebook,
+            answer: async () => "Page",
+          } as unknown as NonNullable<SetupExtras["gameNotebook"]>,
+        }
+      : {}),
     ...(storyPages === undefined
       ? {}
       : {
@@ -144,6 +155,32 @@ describe("a plain job", () => {
       expect(h.sessionSpecs[0]?.shellCommands ?? []).toEqual([]);
     },
   );
+
+  it("holds its game's notebook once that has a page, and hears of it only then", async () => {
+    const paged = await started(undefined, true, undefined, ["combat"]);
+    expect(paged.crewmate.promptCalls[0]).toContain(renderBriefGameNotebook(["combat"]));
+    expect(paged.h.sessionSpecs[0]?.tools.map(({ name }) => name)).toEqual([
+      GAME_NOTEBOOK_TOOL_NAME,
+    ]);
+    const empty = await started(undefined, true, undefined, []);
+    expect(empty.crewmate.promptCalls[0]?.trim()).toBe(WORDS);
+    expect(empty.h.sessionSpecs[0]?.tools).toEqual([]);
+  });
+
+  it("keeps its card's words when a turn the app started moved nothing", async () => {
+    const t = await started();
+    writeFileSync(join(t.worktree, "jump.js"), "export const jump = 12;\n");
+    await endTurn(t.crewmate, t.taskId, "The jump is higher.");
+    await vi.waitFor(() => expect(t.merges()).toHaveLength(1));
+    const body = t.merges()[0]?.body;
+    await t.h.supervisor.steer.steerCrewmate(t.taskId, "The notebook changed.", "firstmate");
+    await tick();
+    await endTurn(t.crewmate, t.taskId, "Nothing to change.");
+    // The report is sorted once the offer is decided.
+    await vi.waitFor(() => expect(t.h.sorts).toHaveLength(2));
+    expect(t.stories).toHaveLength(1);
+    expect(t.merges()[0]?.body).toBe(body);
+  });
 
   it("holds no story tool while no page is approved", async () => {
     const { crewmate, h } = await started(undefined, true, 0);

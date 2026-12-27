@@ -141,3 +141,50 @@ Three finished games from the table above (Odile, Tomasz, Bashir) each got one r
 Tokens are thousands above an empty helper's. **Against HeyGM as it was, the page won two of three for about the same tokens, so it stays.** Against plain AI it was placed higher all three times for about 15% more, which is over the 10% mark, and twice by a small margin.
 
 What this does not show: the two HeyGM sides got the small job's rules by hand, not the app's served instructions or its merge card, so HeyGM's real tokens are higher than here. The three pages were written by hand from the recorded answers, so a first version's helper writing one, and the few hundred tokens that takes, are untested. One run and one vote a game, and the finished games already showed most earlier answers in their code.
+
+### 2026-12-27, a first racing game and a first roguelike, with and without a card for the kind
+
+Two invented people each asked for a game in one or two vague sentences. An AI that had not seen the cards wrote both people, ten hopes each, and ten marks an experienced player of that kind would give. Three helpers built each game: plain AI from the words alone, the first version's page as it is, and the page with the card in `src/core/game/genreCards.ts`. One judge a game, Claude Opus, played all three without knowing the sides.
+
+| Game | Plain AI: hopes, marks | Page | Page and card | Judge's order for the person | Judge's order as its kind |
+|---|---|---|---|---|---|
+| Racing | 11, 15 | 19, 14 | 19, 18 | page, card (small), plain (large) | card, page (clear), plain (small) |
+| Roguelike | 4, 13 | 17, 13 | 19, 15 | card, page (small), plain (large) | card, page (small), plain (small) |
+| Together, of 80 | 43 | 63 | 71 | | |
+
+The card's racing game was the only one where slowing for a corner beat holding the accelerator, and its laps were too short for what the person asked.
+
+**The cards stay on quality; their cost is not proven.** The tokens of the four games built with the page were not reported, so the win mark above cannot be checked. A card is about 300 tokens to read, and the games built with one were 3% and 10% longer.
+
+What this does not show: one run and one vote a game, people and answers made by AI, and the questions came as plain text, not on the app's card.
+
+### 2026-12-27, a first horror, story, farming and jumping game, with and without a card for the kind
+
+The same race with four new people and four new cards, without the plain AI side, which the race above had already placed last. The wording was frozen before the people were written. Every stage was a fresh helper, so all tokens were reported.
+
+| Game | Page: hopes, marks | Page and card | Judge's order for the person | Judge's order as its kind | Tokens, page | Tokens, card |
+|---|---|---|---|---|---|---|
+| Horror | 18, 17 | 18, 17 | page (small) | page (small) | 34 | 33 |
+| Story | 13, 16 | 15, 18 | card (clear) | card (clear) | 24 | 41 |
+| Farming | 11, 16 | 17, 15 | card (clear) | page (clear) | 28 | 29 |
+| Jumping | 16, 15 | 15, 19 | page (small) | card (clear) | 31 | 35 |
+| Together, of 160 | 122 | 134 | | | 117 | 138 |
+
+**Only the story card stays.** It was first both ways by a clear margin. It cost about 17 more, over the 10% mark: its story runs about 15 minutes against 1 to 5, as the person had hoped, so the extra went into the game. The owner saw both numbers and kept it on 2026-12-27. The horror card lost by a little. The farming card gave the person more of what they hoped for and a game with less to work towards. The jumping card made the better platformer and left out more of what the person had asked for, and the app's kind for it, "2D action or jumping", also holds games without a jump.
+
+What this does not show: one run and one vote a game, so a small gap can be luck; which cards to keep was decided after the scores were known; people and answers were made by AI; questions came as plain text, and the page was the one before pictures. Tokens are thousands above an empty helper's, for asking and building as two helpers. After this race, step 5 of the page also says how to write down a picked picture; that line is not raced.
+
+### 2026-12-27, three jobs on one game, with and without the game's notebook
+
+An AI that knew nothing of the notebook wrote a week of messages from the owner of a finished farming game, and twelve marks. In the first message he settles how all visitors behave while asking for one visitor. In the second he asks for another visitor and repeats nothing. In the third he asks for a small sign and changes how often visitors come. Each message went to its own helper in its own copy of the game, once with `game/vision.md` alone and once with the notebook too. The notebook side called the app's own `GameNotebook` code from the shell, and its helpers got the app's own words when a page changed. Claude Sonnet built, and one Claude Opus judge played all six copies without knowing the sides.
+
+| | Without | With the notebook |
+|---|---|---|
+| Marks, of 12 | 10 | 12 |
+| Would the three copies agree if joined | no, three different visiting days | yes |
+| Judge's order | | first, large |
+| Tokens, three jobs | 81 | 82 and two short wakes |
+
+The first helper wrote down all three rules, the second read them, and the third wrote the change of mind. The two helpers it touched were told, and each changed the visiting days in its finished copy with nobody asking.
+
+What this does not show: one game and one run, with jobs chosen to depend on each other, which is what the notebook is for. Jobs that share nothing pay for the tool's text, about 400 tokens, and gain nothing. No GM passed anything on between helpers on either side, and a careful one could close part of the gap. The helpers ran outside the app's window. Tokens are thousands above an empty helper's; those of the two wakes were not reported.

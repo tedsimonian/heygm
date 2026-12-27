@@ -25,6 +25,7 @@ import type {
   ReadWorkflowInput,
 } from "../forge";
 import { unstepped } from "../freeze/passSteps";
+import { GAME_NOTEBOOK_TOOL_NAME } from "../game/gameNotebookTool";
 import { hostEnv, withTaskGitKey } from "../hostEnv";
 import { knowledgeBinding } from "../knowledge/knowledgeTools";
 import {
@@ -365,6 +366,7 @@ export class CrewToolHooks {
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.storyHooks(task, machine),
+            ...this.gameNotebookHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -640,6 +642,28 @@ export class CrewToolHooks {
     return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
   }
 
+  /** Its game's notebook (docs/game-notebook.md), for a crewmate on this computer. */
+  private gameNotebookHooks(
+    task: TaskRuntime,
+    machine: string,
+  ): Pick<CrewmateSpec, "gameNotebook"> {
+    const { gameNotebook } = this.core.options;
+    const repoId = this.storyProject(task.id, machine);
+    if (!repoId || !gameNotebook?.isGame(repoId)) return {};
+    return { gameNotebook: (input) => gameNotebook.answer({ repoId, taskId: task.id }, input) };
+  }
+
+  /** The areas a task's game remembers; undefined where its crewmate holds no such tool. */
+  async gameNotebookAreas(taskId: string): Promise<string[] | undefined> {
+    const { gameNotebook } = this.core.options;
+    const repoId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
+    if (!repoId || !gameNotebook) return undefined;
+    const held = gameNotebook.isGame(repoId);
+    // A project that became a game outside the app gives its next crewmate the tool.
+    await gameNotebook.look([repoId]);
+    return held ? gameNotebook.areas(repoId) : undefined;
+  }
+
   /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */
   approvedStoryPages(taskId: string): number {
     const projectId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
@@ -651,8 +675,12 @@ export class CrewToolHooks {
    * brief names because only they read what the person settled about this
    * game. Each is named only where it has something to read.
    */
-  plainJobTools(taskId: string): string[] {
-    return this.approvedStoryPages(taskId) > 0 ? [STORY_TOOL_NAME] : [];
+  async plainJobTools(taskId: string): Promise<string[]> {
+    const areas = await this.gameNotebookAreas(taskId);
+    return [
+      ...(this.approvedStoryPages(taskId) > 0 ? [STORY_TOOL_NAME] : []),
+      ...(areas?.length ? [GAME_NOTEBOOK_TOOL_NAME] : []),
+    ];
   }
 
   /** The project whose story a task's crewmate can read, from this computer alone. */

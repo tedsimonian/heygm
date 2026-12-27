@@ -256,7 +256,7 @@ export class CrewSessions {
       if (smallJob) Object.assign(briefed, { smallJob: true as const });
       if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure))
         Object.assign(briefed, {
-          plainJob: { tools: this.core.toolHooks.plainJobTools(task.id) },
+          plainJob: { tools: await this.core.toolHooks.plainJobTools(task.id) },
         });
       // A small job lists only the skills its brief names; a list of thirty is read on every request.
       const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
@@ -286,7 +286,7 @@ export class CrewSessions {
     const approvalMode = openUnderApproval(this.core, task, crewmate.machineId)?.mode;
     const served = approvalMode ? { ...briefed, approvalMode } : briefed;
     // What its brief, its turns and its closing words are read by (`plainWork.ts`).
-    task.plainJob = servesPlainJob(served);
+    task.plainJob = servesPlainJob(served) ? served.plainJob : undefined;
     // Its computers paragraph rides its turns, which name the files command only where it has it.
     task.copiesFiles = crewmateCopiesFiles(served);
     const spec = this.core.options.sessionSpec
