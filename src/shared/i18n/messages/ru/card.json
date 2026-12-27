@@ -525,6 +525,7 @@
   "cardMoveBackStayHere": "Оставить текущего провайдера",
   "cardMoveBackTitle": "Вернуть вашего GM к провайдеру {provider}?",
   "cardNewChoices": "Другие варианты",
+  "cardNewChoicesConfirm": "Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.",
   "cardNoteAnnotate": "Пометить",
   "cardNoteCancel": "Отменить",
   "cardNoteCommentLabel": "Комментарий к этой части",

@@ -447,6 +447,7 @@
   "cardMoveBackStayHere": "現在のプロバイダのままにする",
   "cardMoveBackTitle": "GMを {provider} に戻しますか？",
   "cardNewChoices": "別の選択肢",
+  "cardNewChoicesConfirm": "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。",
   "cardNoteAnnotate": "注釈を付ける",
   "cardNoteCancel": "キャンセル",
   "cardNoteCommentLabel": "この部分へのコメント",

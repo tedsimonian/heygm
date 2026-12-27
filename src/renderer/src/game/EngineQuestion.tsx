@@ -258,7 +258,7 @@ function OtherEngine({ busy }: { busy: boolean }) {
       }}
     >
       <label htmlFor={id}>{m.gameEngineOtherLabel()}</label>
-      <TextBox id={id} marker="engine" value={name} max={80} autoFocus onChange={setName} />
+      <TextBox id={id} marker="engine" single value={name} max={80} autoFocus onChange={setName} />
       <Button type="submit" size="lg" disabled={!ready} pending={busy}>
         {m.gameContinue()}
       </Button>

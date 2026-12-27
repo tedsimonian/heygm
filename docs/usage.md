@@ -424,6 +424,16 @@ The window learns whether a task ever finished from Usage's own summary (`finish
 The door is hidden while Settings is open, and in a window whose first mate is too old for Wrapped.
 The first mate can answer an ask to see Wrapped with a card whose action opens it (`{ kind: "open", target: "wrapped" }`); a view or phone whose hello does not list `card-open-wrapped` gets the card without that button.
 
+## This week
+
+Usage opens on one question, what the last seven days cost, and answers it before any other number (`UsageGlance.tsx`).
+It shows the week's total beside the seven days before, one bar for each day, where it went by game, by work or by tool, and the one way to spend less that touches the most.
+Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
+By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
+A week nothing priced shows tokens, whatever unit is chosen.
+A week with nothing recorded shows no such view.
+The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
+
 ## The tab
 
 The captain's design (FI3-925,

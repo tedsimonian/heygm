@@ -116,6 +116,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
     );
     const form = tab.getByRole("form", { name: m.settingsAutomationSetup() });
     await expect(form).toBeVisible();
+    await pressKey(form.locator("[data-automation-more] > summary"), "Enter");
     const name = form.getByLabel(m.settingsAutomationName(), { exact: true });
     await pressKey(name, "End");
     await typeInto(name, " for meter");

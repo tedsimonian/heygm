@@ -764,20 +764,28 @@ export function ResponseCard({
  * top edge fades there (design/styles.css). The middle is a reversed column:
  * its scroll position counts up from its end, so what is hidden above is
  * what scrolling up would still show. Its size and its contents' sizes
- * change that as much as a scroll does.
+ * change that as much as a scroll does. It also makes a body whose words do
+ * not all fit reachable by Tab.
  */
 function useScrolledUnder(ref: React.RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const middle = ref.current;
     if (!middle) return;
-    const mark = () =>
+    const body = middle.querySelector<HTMLElement>(":scope > [data-card-body]");
+    const mark = () => {
       middle.toggleAttribute(
         "data-card-scrolled",
         middle.scrollHeight - middle.clientHeight + middle.scrollTop > 1,
       );
+      // Words that do not fit are a Tab stop, so the arrows scroll them.
+      if (!body) return;
+      if (body.scrollHeight - body.clientHeight > 1) body.tabIndex = 0;
+      else body.removeAttribute("tabindex");
+    };
     mark();
     const observer = new ResizeObserver(mark);
     observer.observe(middle);
+    for (const child of body?.children ?? []) observer.observe(child);
     for (const child of middle.children) observer.observe(child);
     middle.addEventListener("scroll", mark, { passive: true });
     return () => {

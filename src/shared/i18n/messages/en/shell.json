@@ -245,6 +245,8 @@
   "shellWorkJoinFailed": "That did not reach your GM. Try again.",
   "shellWorkLater": "For later",
   "shellWorkLeaveOut": "Leave it out",
+  "shellWorkLeftOut": "You left it out.",
+  "shellWorkLeftOutWhy": "It is still saved, so you can add it later.",
   "shellWorkLog": "Everything that happened",
   "shellWorkMore": "Show {count} more",
   "shellWorkNeedsYou": "Needs you",

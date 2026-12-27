@@ -6,7 +6,6 @@ import { memo, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useS
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { useAnyCallOn, useCallTurns } from "../call/callController";
-import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
@@ -21,7 +20,13 @@ import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
 import { usePromptFoot } from "./promptFoot";
-import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
+import {
+  lastTurnLane,
+  lastTurnRise,
+  PROMPT_WIDTH,
+  promptFoldsRails,
+  promptShellMax,
+} from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
 import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
@@ -31,10 +36,6 @@ import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
 import { FACTS_ROW, StudioFacts, StudioTrays, useStudioFacts } from "./work/StudioFacts";
-
-/** Prompt lives on the window overlay, so its cap is the window minus
- *  occupied rails, not the stage's `cqw`. */
-const PROMPT_WIDTH = `min(${CARD_SIZES.regular}px, calc(100vw - var(--occupied-rail-left, 0px) - var(--occupied-rail-right, 0px) - 2 * var(--space-4)))`;
 
 /**
  * A key hint as a sentence writes it: a letter pressed with no modifier, the

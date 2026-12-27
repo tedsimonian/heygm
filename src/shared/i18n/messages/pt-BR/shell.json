@@ -250,6 +250,8 @@
   "shellWorkJoinFailed": "Isso não chegou ao seu GM. Tente de novo.",
   "shellWorkLater": "Para depois",
   "shellWorkLeaveOut": "Deixar de fora",
+  "shellWorkLeftOut": "Você deixou de fora.",
+  "shellWorkLeftOutWhy": "Continua salvo, então você pode adicionar depois.",
   "shellWorkLog": "Tudo o que aconteceu",
   "shellWorkMore": "Mostrar mais {count}",
   "shellWorkNeedsYou": "Precisa de você",

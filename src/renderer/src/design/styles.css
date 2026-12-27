@@ -20,6 +20,11 @@
   --prompt-growth: 0px;
   /* The room the last turn takes above the input while one shows. */
   --last-turn-lane: 0px;
+  /* The room a panel under the input's columns leaves over the input: the last
+     turn's whole 108px lane (LAST_TURN_LANE, app/promptGeometry.ts) and the
+     three facts' 46px (FACTS_ROW and its gap, app/work/StudioFacts.tsx). */
+  --rail-lane-turns: 154px;
+  --rail-lane: var(--rail-lane-turns);
   /* The notices' height under the input, written by HomePrompt. */
   --prompt-notices: 0px;
   --stage-lift-duration: var(--dur-fast);
@@ -346,12 +351,26 @@ html[data-rails-folded-for-settings] [data-rail="right"] {
 /* An expanded panel beside the input (docs/renderer.md, "Expanded panels
    beside the input"): where the input shares the columns of a rail with
    an expanded panel (`data-rail-lifted`, app/promptFoot.ts), that rail
-   ends --space-4 above the input's top less the last turn's whole 108px
-   lane (LAST_TURN_LANE, app/promptGeometry.ts), kept whether a turn shows
-   or not, so a message coming or fading never moves it. It eases there
+   ends --space-4 above the input's top less the whole lane of what stands
+   over it (`--rail-lane`), kept whether a turn shows or not, so a message coming or fading never moves it. It eases there
    with the rail's padding, and follows the composer's growth at once. */
+/* The start button's row over the input (game/GoOn.tsx). */
+:root:has([data-game-go-on]) {
+  --rail-lane: calc(var(--rail-lane-turns) + 52px);
+}
+/* One round stands over the facts there (app/lastTurn.css). */
+@media (max-height: 860px) {
+  :root {
+    --rail-lane-turns: 108px;
+  }
+}
 [data-rail][data-rail-lifted] {
-  padding-bottom: calc(var(--prompt-floor) + var(--prompt-height) + 108px + var(--space-4));
+  padding-bottom: calc(
+    var(--prompt-floor) +
+    var(--prompt-height) +
+    var(--rail-lane) +
+    var(--space-4)
+  );
   margin-bottom: var(--prompt-growth);
 }
 /* A maximized card (design skill ResponseCard, "Maximize") puts the main
@@ -432,20 +451,20 @@ html[data-card-maximized] [data-prompt-notices] {
   position: relative;
   flex: 0 0 auto;
   width: calc(var(--rail-width) - var(--space-3) * 2);
-  height: calc(var(--space-8) + var(--space-5));
+  min-height: calc(var(--space-8) + var(--space-5));
   animation: in-place-fade var(--dur-med) var(--ease-out);
 }
 [data-create-panel-slot-ask] {
   appearance: none;
   box-sizing: border-box;
   width: 100%;
-  height: 100%;
-  padding: 0 var(--space-6);
+  min-height: inherit;
+  padding: var(--space-1) var(--space-6);
   border: 1px dashed var(--line-2);
   border-radius: var(--radius-l);
   background: transparent;
   font: inherit;
-  line-height: var(--leading-tight);
+  line-height: 1.3;
   text-align: center;
   cursor: pointer;
   display: flex;
