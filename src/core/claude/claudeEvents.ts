@@ -1,7 +1,9 @@
 import { type ClaudeSignal, type CutOff, classifyClaudeSignal } from "@shared/authFailure";
 import type { FmEvent, FmModelUsage, FmUsage } from "@shared/events";
 import { boundsNothing } from "@shared/quotaSignals";
+import type { ToolSpend } from "@shared/toolSpend";
 import type { ClientBackgroundTask } from "../session/session";
+import { answeredSpend, callSpend } from "../session/toolSpend";
 
 /**
  * Normalizes Claude's session messages into the FmEvent union, the same job
@@ -38,8 +40,13 @@ export type ClaudeNormalizerState = {
    * into deltas.
    */
   totals: Map<string, ClaudeTurnTotals>;
-  /** Tool calls seen this session, so tool_end can name its tool. */
-  toolNames: Map<string, string>;
+  /** Tool calls seen this session, so tool_end can name its tool and size the call. */
+  toolCalls: Map<string, { name: string; spend: ToolSpend }>;
+  /**
+   * A skill call whose text the client sends in a message of its own right
+   * after the call's answer: its end waits for that message, or the next one.
+   */
+  skillEnd?: Extract<FmEvent, { type: "tool_end" }>;
   /**
    * The typed signals seen since the last result - an assistant message's
    * `error`, the latest pushed rate-limit reading - which that turn's result
@@ -56,7 +63,7 @@ export type ClaudeNormalizerState = {
 };
 
 export function createNormalizerState(): ClaudeNormalizerState {
-  return { totals: new Map(), toolNames: new Map(), turnSignal: {} };
+  return { totals: new Map(), toolCalls: new Map(), turnSignal: {} };
 }
 
 export type ClaudeRateLimit = {
@@ -150,6 +157,27 @@ export type ClaudeNormalizeResult = {
 const EMPTY: ClaudeNormalizeResult = { events: [] };
 
 export function fmEventsFromClaudeMessage(
+  message: unknown,
+  taskId: string,
+  state: ClaudeNormalizerState,
+): ClaudeNormalizeResult {
+  const skillEnd = takeSkillEnd(message, state);
+  const result = readClaudeMessage(message, taskId, state);
+  return skillEnd ? { ...result, events: [skillEnd, ...result.events] } : result;
+}
+
+/** The held skill call's end, with the skill's text when this message brings it. */
+function takeSkillEnd(message: unknown, state: ClaudeNormalizerState): FmEvent | undefined {
+  const held = state.skillEnd;
+  if (!held) return undefined;
+  state.skillEnd = undefined;
+  if (!held.spend || !isRecord(message) || message.type !== "user" || message.isSynthetic !== true)
+    return held;
+  const text = contentBlocks(message.message).filter((block) => block.type === "text");
+  return { ...held, spend: answeredSpend(held.spend, text) };
+}
+
+function readClaudeMessage(
   message: unknown,
   taskId: string,
   state: ClaudeNormalizerState,
@@ -341,7 +369,7 @@ function toolStartEvents(
     const callId = typeof block.id === "string" ? block.id : undefined;
     const toolName = typeof block.name === "string" ? block.name : undefined;
     if (!callId || !toolName) continue;
-    state.toolNames.set(callId, toolName);
+    state.toolCalls.set(callId, { name: toolName, spend: callSpend(toolName, block.input) });
     events.push({ type: "tool_start", taskId, callId, toolName });
   }
   return events;
@@ -354,10 +382,14 @@ function toolEndEvents(message: unknown, taskId: string, state: ClaudeNormalizer
     if (block.type !== "tool_result") continue;
     const callId = typeof block.tool_use_id === "string" ? block.tool_use_id : undefined;
     if (!callId) continue;
-    const toolName = state.toolNames.get(callId);
-    if (!toolName) continue;
-    state.toolNames.delete(callId);
-    events.push({ type: "tool_end", taskId, callId, toolName, isError: block.is_error === true });
+    const call = state.toolCalls.get(callId);
+    if (!call) continue;
+    state.toolCalls.delete(callId);
+    const isError = block.is_error === true;
+    const spend = answeredSpend(call.spend, block.content);
+    const end = { type: "tool_end" as const, taskId, callId, toolName: call.name, isError, spend };
+    if (call.name === "Skill" && !isError && !state.skillEnd) state.skillEnd = end;
+    else events.push(end);
   }
   return events;
 }

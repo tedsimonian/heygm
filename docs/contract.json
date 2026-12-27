@@ -171601,6 +171601,190 @@
         ]
       }
     },
+    "inf:usage:tools": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string",
+                "enum": [
+                  "7d",
+                  "30d",
+                  "all"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "task",
+                  "firstmate",
+                  "other"
+                ]
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "period",
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string",
+                "enum": [
+                  "7d",
+                  "30d",
+                  "all"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "task",
+                  "firstmate",
+                  "other"
+                ]
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "period",
+              "scope"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calls": {
+            "type": "number"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "calls": {
+                  "type": "number"
+                },
+                "failed": {
+                  "type": "number"
+                },
+                "tokens": {
+                  "type": "number"
+                },
+                "cost": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "calls",
+                "failed",
+                "tokens",
+                "cost"
+              ]
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "calls": {
+                  "type": "number"
+                },
+                "failed": {
+                  "type": "number"
+                },
+                "tokens": {
+                  "type": "number"
+                },
+                "cost": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "calls",
+                "failed",
+                "tokens",
+                "cost"
+              ]
+            }
+          },
+          "newTokens": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "query",
+          "since",
+          "calls",
+          "tools",
+          "skills",
+          "newTokens"
+        ]
+      }
+    },
     "inf:usage:wrapped": {
       "effect": "read",
       "reach": "views",
@@ -193875,6 +194059,23 @@
                                     }
                                   }
                                 },
+                                "spend": {
+                                  "type": "object",
+                                  "properties": {
+                                    "tool": {
+                                      "type": "string"
+                                    },
+                                    "skill": {
+                                      "type": "string"
+                                    },
+                                    "tokens": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "tokens"
+                                  ]
+                                },
                                 "observed": {
                                   "type": "object",
                                   "properties": {
@@ -201521,6 +201722,23 @@
                     }
                   }
                 }
+              },
+              "spend": {
+                "type": "object",
+                "properties": {
+                  "tool": {
+                    "type": "string"
+                  },
+                  "skill": {
+                    "type": "string"
+                  },
+                  "tokens": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "tokens"
+                ]
               },
               "observed": {
                 "type": "object",
