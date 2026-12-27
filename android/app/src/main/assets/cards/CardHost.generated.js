@@ -27864,6 +27864,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} more calls wait`;
     }
   }
+  function cardAsksYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسألك GM`;
+      case "cs":
+        return `Váš GM se ptá`;
+      case "de":
+        return `Dein GM fragt`;
+      case "es":
+        return `Tu GM pregunta`;
+      case "fr":
+        return `Votre GM demande`;
+      case "ja":
+        return `GMからの質問`;
+      case "ko":
+        return `GM의 질문`;
+      case "pl":
+        return `Twój GM pyta`;
+      case "pt-BR":
+        return `Seu GM pergunta`;
+      case "ru":
+        return `Ваш GM спрашивает`;
+      case "vi":
+        return `GM của bạn hỏi`;
+      case "zh-Hans":
+        return `你的 GM 问`;
+      case "zh-Hant":
+        return `你的 GM 問`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ášķš ~~~~]`;
+      case "ar-XB":
+        return `‮Your GM asks‬`;
+    }
+    return `Your GM asks`;
+  }
   function cardBodyDrawingsOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -334692,6 +334727,482 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn off`;
   }
+  function shellFactFinished(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل: ${count}`;
+      case "cs":
+        return `Hotovo: ${count}`;
+      case "de":
+        return `${count} fertig`;
+      case "es":
+        return `${count} listos`;
+      case "fr":
+        return `${count} terminés`;
+      case "ja":
+        return `${count}件が完了`;
+      case "ko":
+        return `${count}개 완료`;
+      case "pl":
+        return `Gotowe: ${count}`;
+      case "pt-BR":
+        return `${count} prontos`;
+      case "ru":
+        return `Готово: ${count}`;
+      case "vi":
+        return `${count} đã xong`;
+      case "zh-Hans":
+        return `${count} 项完成`;
+      case "zh-Hant":
+        return `${count} 項完成`;
+      case "en-XA":
+        return `[${count} ƒîñîšĥéð ~~~]`;
+      case "ar-XB":
+        return `${count}‮ finished‬`;
+    }
+    return `${count} finished`;
+  }
+  function shellFactNeedsYou(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `بانتظارك: ${count}`;
+          case "one":
+            return `بانتظارك: ${count}`;
+          case "two":
+            return `بانتظارك: ${count}`;
+          case "few":
+            return `بانتظارك: ${count}`;
+          case "many":
+            return `بانتظارك: ${count}`;
+          default:
+            return `بانتظارك: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Čeká na vás: ${count}`;
+          case "few":
+            return `Čeká na vás: ${count}`;
+          case "many":
+            return `Čeká na vás: ${count}`;
+          default:
+            return `Čeká na vás: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} braucht dich`;
+          default:
+            return `${count} brauchen dich`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} te necesita`;
+          case "many":
+            return `${count} te necesitan`;
+          default:
+            return `${count} te necesitan`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vous attend`;
+          case "many":
+            return `${count} vous attendent`;
+          default:
+            return `${count} vous attendent`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件があなた待ち`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개가 기다려요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Czeka na ciebie: ${count}`;
+          case "few":
+            return `Czeka na ciebie: ${count}`;
+          case "many":
+            return `Czeka na ciebie: ${count}`;
+          default:
+            return `Czeka na ciebie: ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} precisa de você`;
+          case "many":
+            return `${count} precisam de você`;
+          default:
+            return `${count} precisam de você`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ждут вас: ${count}`;
+          case "few":
+            return `Ждут вас: ${count}`;
+          case "many":
+            return `Ждут вас: ${count}`;
+          default:
+            return `Ждут вас: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} việc cần bạn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项需要你`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項需要你`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñééðš ýöû ~~~~]`;
+          default:
+            return `[${count} ñééð ýöû ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ needs you‬`;
+          default:
+            return `${count}‮ need you‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} needs you`;
+      default:
+        return `${count} need you`;
+    }
+  }
+  function shellFactProblem(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `مشكلات: ${count}`;
+          case "one":
+            return `مشكلات: ${count}`;
+          case "two":
+            return `مشكلات: ${count}`;
+          case "few":
+            return `مشكلات: ${count}`;
+          case "many":
+            return `مشكلات: ${count}`;
+          default:
+            return `مشكلات: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Problémy: ${count}`;
+          case "few":
+            return `Problémy: ${count}`;
+          case "many":
+            return `Problémy: ${count}`;
+          default:
+            return `Problémy: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Problem`;
+          default:
+            return `${count} Probleme`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} problema`;
+          case "many":
+            return `${count} problemas`;
+          default:
+            return `${count} problemas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} problème`;
+          case "many":
+            return `${count} problèmes`;
+          default:
+            return `${count} problèmes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `問題 ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `문제 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Problemy: ${count}`;
+          case "few":
+            return `Problemy: ${count}`;
+          case "many":
+            return `Problemy: ${count}`;
+          default:
+            return `Problemy: ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} problema`;
+          case "many":
+            return `${count} problemas`;
+          default:
+            return `${count} problemas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Проблемы: ${count}`;
+          case "few":
+            return `Проблемы: ${count}`;
+          case "many":
+            return `Проблемы: ${count}`;
+          default:
+            return `Проблемы: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} vấn đề`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个问题`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個問題`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} þŕöƀļéɱ ~~~]`;
+          default:
+            return `[${count} þŕöƀļéɱš ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ problem‬`;
+          default:
+            return `${count}‮ problems‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} problem`;
+      default:
+        return `${count} problems`;
+    }
+  }
+  function shellFactWorking(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد العمل: ${count}`;
+      case "cs":
+        return `Pracuje: ${count}`;
+      case "de":
+        return `${count} in Arbeit`;
+      case "es":
+        return `${count} en marcha`;
+      case "fr":
+        return `${count} en cours`;
+      case "ja":
+        return `${count}件が作業中`;
+      case "ko":
+        return `${count}개 작업 중`;
+      case "pl":
+        return `W toku: ${count}`;
+      case "pt-BR":
+        return `${count} em andamento`;
+      case "ru":
+        return `В работе: ${count}`;
+      case "vi":
+        return `${count} đang làm`;
+      case "zh-Hans":
+        return `${count} 项进行中`;
+      case "zh-Hant":
+        return `${count} 項進行中`;
+      case "en-XA":
+        return `[${count} ŵöŕķîñĝ ~~~]`;
+      case "ar-XB":
+        return `${count}‮ working‬`;
+    }
+    return `${count} working`;
+  }
+  function shellFacts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الآن`;
+      case "cs":
+        return `Právě teď`;
+      case "de":
+        return `Gerade jetzt`;
+      case "es":
+        return `Ahora mismo`;
+      case "fr":
+        return `En ce moment`;
+      case "ja":
+        return `いま`;
+      case "ko":
+        return `지금`;
+      case "pl":
+        return `Teraz`;
+      case "pt-BR":
+        return `Agora`;
+      case "ru":
+        return `Сейчас`;
+      case "vi":
+        return `Ngay lúc này`;
+      case "zh-Hans":
+        return `现在`;
+      case "zh-Hant":
+        return `現在`;
+      case "en-XA":
+        return `[Ŕîĝĥţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Right now‬`;
+    }
+    return `Right now`;
+  }
+  function shellFinishedClear() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسح الكل`;
+      case "cs":
+        return `Vymazat vše`;
+      case "de":
+        return `Alle ausblenden`;
+      case "es":
+        return `Quitar todo`;
+      case "fr":
+        return `Tout effacer`;
+      case "ja":
+        return `すべて消す`;
+      case "ko":
+        return `모두 지우기`;
+      case "pl":
+        return `Wyczyść wszystko`;
+      case "pt-BR":
+        return `Limpar tudo`;
+      case "ru":
+        return `Убрать всё`;
+      case "vi":
+        return `Xóa hết`;
+      case "zh-Hans":
+        return `全部清除`;
+      case "zh-Hant":
+        return `全部清除`;
+      case "en-XA":
+        return `[Çļéáŕ áļļ ~~~]`;
+      case "ar-XB":
+        return `‮Clear all‬`;
+    }
+    return `Clear all`;
+  }
+  function shellFinishedEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا جديد مكتمل.`;
+      case "cs":
+        return `Nic nového není hotové.`;
+      case "de":
+        return `Nichts Neues ist fertig.`;
+      case "es":
+        return `No hay nada nuevo listo.`;
+      case "fr":
+        return `Rien de nouveau n’est terminé.`;
+      case "ja":
+        return `新しく完了したものはありません。`;
+      case "ko":
+        return `새로 완료된 것이 없어요.`;
+      case "pl":
+        return `Nic nowego nie jest gotowe.`;
+      case "pt-BR":
+        return `Nada de novo está pronto.`;
+      case "ru":
+        return `Нового готового пока нет.`;
+      case "vi":
+        return `Chưa có gì mới hoàn thành.`;
+      case "zh-Hans":
+        return `没有新完成的内容。`;
+      case "zh-Hant":
+        return `沒有新完成的內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ñéŵ îš ƒîñîšĥéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing new is finished.‬`;
+    }
+    return `Nothing new is finished.`;
+  }
+  function shellFinishedTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مكتمل`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Listo`;
+      case "fr":
+        return `Terminé`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Pronto`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Đã xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[Ƒîñîšĥéð ~~~]`;
+      case "ar-XB":
+        return `‮Finished‬`;
+    }
+    return `Finished`;
+  }
   function shellGateBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -336124,6 +336635,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A recording is running‬`;
     }
     return `A recording is running`;
+  }
+  function shellNav() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستوديو الخاص بك`;
+      case "cs":
+        return `Vaše studio`;
+      case "de":
+        return `Dein Studio`;
+      case "es":
+        return `Tu estudio`;
+      case "fr":
+        return `Votre studio`;
+      case "ja":
+        return `あなたのスタジオ`;
+      case "ko":
+        return `내 스튜디오`;
+      case "pl":
+        return `Twoje studio`;
+      case "pt-BR":
+        return `Seu estúdio`;
+      case "ru":
+        return `Ваша студия`;
+      case "vi":
+        return `Studio của bạn`;
+      case "zh-Hans":
+        return `你的工作室`;
+      case "zh-Hant":
+        return `你的工作室`;
+      case "en-XA":
+        return `[Ýöûŕ šţûðîö ~~~~]`;
+      case "ar-XB":
+        return `‮Your studio‬`;
+    }
+    return `Your studio`;
+  }
+  function shellNavFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بحث`;
+      case "cs":
+        return `Najít`;
+      case "de":
+        return `Finden`;
+      case "es":
+        return `Buscar`;
+      case "fr":
+        return `Chercher`;
+      case "ja":
+        return `探す`;
+      case "ko":
+        return `찾기`;
+      case "pl":
+        return `Znajdź`;
+      case "pt-BR":
+        return `Buscar`;
+      case "ru":
+        return `Найти`;
+      case "vi":
+        return `Tìm`;
+      case "zh-Hans":
+        return `查找`;
+      case "zh-Hant":
+        return `尋找`;
+      case "en-XA":
+        return `[Ƒîñð ~~]`;
+      case "ar-XB":
+        return `‮Find‬`;
+    }
+    return `Find`;
+  }
+  function shellNavPath() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المسار`;
+      case "cs":
+        return `Cesta`;
+      case "de":
+        return `Weg`;
+      case "es":
+        return `Camino`;
+      case "fr":
+        return `Parcours`;
+      case "ja":
+        return `道のり`;
+      case "ko":
+        return `여정`;
+      case "pl":
+        return `Droga`;
+      case "pt-BR":
+        return `Caminho`;
+      case "ru":
+        return `Путь`;
+      case "vi":
+        return `Lộ trình`;
+      case "zh-Hans":
+        return `路线`;
+      case "zh-Hant":
+        return `路線`;
+      case "en-XA":
+        return `[Þáţĥ ~~]`;
+      case "ar-XB":
+        return `‮Path‬`;
+    }
+    return `Path`;
+  }
+  function shellNavStudio() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستوديو`;
+      case "cs":
+        return `Studio`;
+      case "de":
+        return `Studio`;
+      case "es":
+        return `Estudio`;
+      case "fr":
+        return `Studio`;
+      case "ja":
+        return `スタジオ`;
+      case "ko":
+        return `스튜디오`;
+      case "pl":
+        return `Studio`;
+      case "pt-BR":
+        return `Estúdio`;
+      case "ru":
+        return `Студия`;
+      case "vi":
+        return `Studio`;
+      case "zh-Hans":
+        return `工作室`;
+      case "zh-Hant":
+        return `工作室`;
+      case "en-XA":
+        return `[Šţûðîö ~~]`;
+      case "ar-XB":
+        return `‮Studio‬`;
+    }
+    return `Studio`;
   }
   function shellNextKeysHint() {
     switch (currentLanguage()) {
@@ -339382,6 +340033,883 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Open Windows Settings‬`;
     }
     return `Open Windows Settings`;
+  }
+  function shellWorkAllAreas() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل المجالات`;
+      case "cs":
+        return `Všechny oblasti`;
+      case "de":
+        return `Alle Bereiche`;
+      case "es":
+        return `Todas las áreas`;
+      case "fr":
+        return `Tous les domaines`;
+      case "ja":
+        return `すべての分野`;
+      case "ko":
+        return `모든 분야`;
+      case "pl":
+        return `Wszystkie obszary`;
+      case "pt-BR":
+        return `Todas as áreas`;
+      case "ru":
+        return `Все области`;
+      case "vi":
+        return `Mọi mảng`;
+      case "zh-Hans":
+        return `所有领域`;
+      case "zh-Hant":
+        return `所有領域`;
+      case "en-XA":
+        return `[Åļļ áŕéáš ~~~]`;
+      case "ar-XB":
+        return `‮All areas‬`;
+    }
+    return `All areas`;
+  }
+  function shellWorkAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجب عنه`;
+      case "cs":
+        return `Odpovědět`;
+      case "de":
+        return `Beantworten`;
+      case "es":
+        return `Responder`;
+      case "fr":
+        return `Répondre`;
+      case "ja":
+        return `答える`;
+      case "ko":
+        return `답하기`;
+      case "pl":
+        return `Odpowiedz`;
+      case "pt-BR":
+        return `Responder`;
+      case "ru":
+        return `Ответить`;
+      case "vi":
+        return `Trả lời`;
+      case "zh-Hans":
+        return `去回答`;
+      case "zh-Hant":
+        return `去回答`;
+      case "en-XA":
+        return `[Åñšŵéŕ îţ ~~~]`;
+      case "ar-XB":
+        return `‮Answer it‬`;
+    }
+    return `Answer it`;
+  }
+  function shellWorkArea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض مجال واحد`;
+      case "cs":
+        return `Zobrazit jednu oblast`;
+      case "de":
+        return `Einen Bereich zeigen`;
+      case "es":
+        return `Mostrar un área`;
+      case "fr":
+        return `Afficher un domaine`;
+      case "ja":
+        return `分野を選んで表示`;
+      case "ko":
+        return `한 분야만 보기`;
+      case "pl":
+        return `Pokaż jeden obszar`;
+      case "pt-BR":
+        return `Mostrar uma área`;
+      case "ru":
+        return `Показать одну область`;
+      case "vi":
+        return `Hiện một mảng`;
+      case "zh-Hans":
+        return `只看一个领域`;
+      case "zh-Hant":
+        return `只看一個領域`;
+      case "en-XA":
+        return `[Šĥöŵ öñé áŕéá ~~~~~]`;
+      case "ar-XB":
+        return `‮Show one area‬`;
+    }
+    return `Show one area`;
+  }
+  function shellWorkBoard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح لوحة المهام`;
+      case "cs":
+        return `Otevřít nástěnku úkolů`;
+      case "de":
+        return `Aufgabentafel öffnen`;
+      case "es":
+        return `Abrir el tablero de tareas`;
+      case "fr":
+        return `Ouvrir le tableau des tâches`;
+      case "ja":
+        return `タスクボードを開く`;
+      case "ko":
+        return `작업 보드 열기`;
+      case "pl":
+        return `Otwórz tablicę zadań`;
+      case "pt-BR":
+        return `Abrir o quadro de tarefas`;
+      case "ru":
+        return `Открыть доску задач`;
+      case "vi":
+        return `Mở bảng công việc`;
+      case "zh-Hans":
+        return `打开任务板`;
+      case "zh-Hant":
+        return `開啟任務板`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ţášķ ƀöáŕð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the task board‬`;
+    }
+    return `Open the task board`;
+  }
+  function shellWorkCommandWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهام، نشاط، عمل، قائمة، مساعدون`;
+      case "cs":
+        return `úkoly, aktivita, práce, seznam, pomocníci`;
+      case "de":
+        return `aufgaben, aktivität, arbeit, liste, helfer`;
+      case "es":
+        return `tareas, actividad, trabajo, lista, ayudantes`;
+      case "fr":
+        return `tâches, activité, travail, liste, assistants`;
+      case "ja":
+        return `タスク, 活動, 作業, 一覧, ヘルパー`;
+      case "ko":
+        return `작업, 활동, 일, 목록, 도우미`;
+      case "pl":
+        return `zadania, aktywność, praca, lista, pomocnicy`;
+      case "pt-BR":
+        return `tarefas, atividade, trabalho, lista, ajudantes`;
+      case "ru":
+        return `задачи, активность, работа, список, помощники`;
+      case "vi":
+        return `công việc, hoạt động, danh sách, trợ lý`;
+      case "zh-Hans":
+        return `任务, 活动, 工作, 列表, 助手`;
+      case "zh-Hant":
+        return `任務, 活動, 工作, 清單, 助手`;
+      case "en-XA":
+        return `[ţášķš, áçţîṽîţý, ŵöŕķ, ļîšţ, ĥéļþéŕš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮tasks, activity, work, list, helpers‬`;
+    }
+    return `tasks, activity, work, list, helpers`;
+  }
+  function shellWorkEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا عمل بعد.`;
+      case "cs":
+        return `Zatím žádná práce.`;
+      case "de":
+        return `Noch keine Arbeit.`;
+      case "es":
+        return `Aún no hay trabajo.`;
+      case "fr":
+        return `Pas encore de travail.`;
+      case "ja":
+        return `まだ作業はありません。`;
+      case "ko":
+        return `아직 작업이 없어요.`;
+      case "pl":
+        return `Nie ma jeszcze pracy.`;
+      case "pt-BR":
+        return `Ainda não há trabalho.`;
+      case "ru":
+        return `Работы пока нет.`;
+      case "vi":
+        return `Chưa có công việc nào.`;
+      case "zh-Hans":
+        return `还没有工作。`;
+      case "zh-Hant":
+        return `還沒有工作。`;
+      case "en-XA":
+        return `[Ñö ŵöŕķ ýéţ. ~~~~]`;
+      case "ar-XB":
+        return `‮No work yet.‬`;
+    }
+    return `No work yet.`;
+  }
+  function shellWorkEmptyArea(input2) {
+    const area = input2.area;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يعمل على ${area} الآن.`;
+      case "cs":
+        return `Na oblasti ${area} teď nikdo nepracuje.`;
+      case "de":
+        return `Gerade arbeitet niemand an ${area}.`;
+      case "es":
+        return `Nadie trabaja en ${area} ahora mismo.`;
+      case "fr":
+        return `Personne ne travaille sur ${area} en ce moment.`;
+      case "ja":
+        return `いま${area}の作業はありません。`;
+      case "ko":
+        return `지금 ${area} 작업은 없어요.`;
+      case "pl":
+        return `Nikt teraz nie pracuje nad: ${area}.`;
+      case "pt-BR":
+        return `Ninguém está trabalhando em ${area} agora.`;
+      case "ru":
+        return `Сейчас никто не работает над: ${area}.`;
+      case "vi":
+        return `Hiện chưa ai làm ${area}.`;
+      case "zh-Hans":
+        return `现在没有人在做${area}。`;
+      case "zh-Hant":
+        return `現在沒有人在做${area}。`;
+      case "en-XA":
+        return `[Ñöƀöðý ŵöŕķš öñ ${area} ŕîĝĥţ ñöŵ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody works on ‬${area}‮ right now.‬`;
+    }
+    return `Nobody works on ${area} right now.`;
+  }
+  function shellWorkEmptyHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخبر الـ GM بما تريد صنعه، وسيظهر العمل هنا.`;
+      case "cs":
+        return `Řekněte svému GM, co má vytvořit, a práce se ukáže tady.`;
+      case "de":
+        return `Sag deinem GM, was entstehen soll, und die Arbeit erscheint hier.`;
+      case "es":
+        return `Dile a tu GM qué hacer y el trabajo aparecerá aquí.`;
+      case "fr":
+        return `Dites à votre GM quoi créer, et le travail s’affichera ici.`;
+      case "ja":
+        return `GMに作りたいものを伝えると、作業がここに出ます。`;
+      case "ko":
+        return `GM에게 만들 것을 말하면 작업이 여기에 보여요.`;
+      case "pl":
+        return `Powiedz GM, co zrobić, a praca pojawi się tutaj.`;
+      case "pt-BR":
+        return `Diga ao seu GM o que fazer, e o trabalho aparece aqui.`;
+      case "ru":
+        return `Скажите GM, что сделать, и работа появится здесь.`;
+      case "vi":
+        return `Nói với GM điều bạn muốn làm, công việc sẽ hiện ở đây.`;
+      case "zh-Hans":
+        return `告诉 GM 要做什么，工作就会出现在这里。`;
+      case "zh-Hant":
+        return `告訴 GM 要做什麼，工作就會出現在這裡。`;
+      case "en-XA":
+        return `[Ţéļļ ýöûŕ ĜṀ ŵĥáţ ţö ɱáķé, áñð ţĥé ŵöŕķ šĥöŵš ĥéŕé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell your GM what to make, and the work shows here.‬`;
+    }
+    return `Tell your GM what to make, and the work shows here.`;
+  }
+  function shellWorkHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل العمل مفتوح بالفعل.`;
+      case "cs":
+        return `Veškerá práce už je otevřená.`;
+      case "de":
+        return `Alle Arbeiten ist schon offen.`;
+      case "es":
+        return `Todo el trabajo ya está abierto.`;
+      case "fr":
+        return `Tout le travail est déjà ouvert.`;
+      case "ja":
+        return `すべての作業はもう開いています。`;
+      case "ko":
+        return `모든 작업이 이미 열려 있어요.`;
+      case "pl":
+        return `Cała praca jest już otwarta.`;
+      case "pt-BR":
+        return `Todo o trabalho já está aberto.`;
+      case "ru":
+        return `Вся работа уже открыта.`;
+      case "vi":
+        return `Mọi công việc đã mở sẵn.`;
+      case "zh-Hans":
+        return `全部工作已经打开。`;
+      case "zh-Hant":
+        return `全部工作已經開啟。`;
+      case "en-XA":
+        return `[Åļļ ŵöŕķ îš áļŕéáðý öþéñ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮All work is already open.‬`;
+    }
+    return `All work is already open.`;
+  }
+  function shellWorkLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاحقًا`;
+      case "cs":
+        return `Na později`;
+      case "de":
+        return `Für später`;
+      case "es":
+        return `Para después`;
+      case "fr":
+        return `Pour plus tard`;
+      case "ja":
+        return `あとで`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Na później`;
+      case "pt-BR":
+        return `Para depois`;
+      case "ru":
+        return `На потом`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `稍后`;
+      case "zh-Hant":
+        return `稍後`;
+      case "en-XA":
+        return `[Ƒöŕ ļáţéŕ ~~~]`;
+      case "ar-XB":
+        return `‮For later‬`;
+    }
+    return `For later`;
+  }
+  function shellWorkLog() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ما حدث`;
+      case "cs":
+        return `Vše, co se stalo`;
+      case "de":
+        return `Alles, was passiert ist`;
+      case "es":
+        return `Todo lo que pasó`;
+      case "fr":
+        return `Tout ce qui s’est passé`;
+      case "ja":
+        return `これまでの出来事`;
+      case "ko":
+        return `있었던 모든 일`;
+      case "pl":
+        return `Wszystko, co się wydarzyło`;
+      case "pt-BR":
+        return `Tudo o que aconteceu`;
+      case "ru":
+        return `Всё, что произошло`;
+      case "vi":
+        return `Mọi điều đã xảy ra`;
+      case "zh-Hans":
+        return `发生过的一切`;
+      case "zh-Hant":
+        return `發生過的一切`;
+      case "en-XA":
+        return `[Éṽéŕýţĥîñĝ ţĥáţ ĥáþþéñéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Everything that happened‬`;
+    }
+    return `Everything that happened`;
+  }
+  function shellWorkMore(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض ${count} أخرى`;
+      case "cs":
+        return `Zobrazit další: ${count}`;
+      case "de":
+        return `${count} weitere zeigen`;
+      case "es":
+        return `Mostrar ${count} más`;
+      case "fr":
+        return `Afficher ${count} de plus`;
+      case "ja":
+        return `あと${count}件を表示`;
+      case "ko":
+        return `${count}개 더 보기`;
+      case "pl":
+        return `Pokaż jeszcze ${count}`;
+      case "pt-BR":
+        return `Mostrar mais ${count}`;
+      case "ru":
+        return `Показать ещё ${count}`;
+      case "vi":
+        return `Hiện thêm ${count}`;
+      case "zh-Hans":
+        return `再显示 ${count} 项`;
+      case "zh-Hant":
+        return `再顯示 ${count} 項`;
+      case "en-XA":
+        return `[Šĥöŵ ${count} ɱöŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Show ‬${count}‮ more‬`;
+    }
+    return `Show ${count} more`;
+  }
+  function shellWorkNeedsYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظارك`;
+      case "cs":
+        return `Čeká na vás`;
+      case "de":
+        return `Braucht dich`;
+      case "es":
+        return `Te necesita`;
+      case "fr":
+        return `Vous attend`;
+      case "ja":
+        return `あなた待ち`;
+      case "ko":
+        return `나를 기다림`;
+      case "pl":
+        return `Czeka na ciebie`;
+      case "pt-BR":
+        return `Precisa de você`;
+      case "ru":
+        return `Ждёт вас`;
+      case "vi":
+        return `Cần bạn`;
+      case "zh-Hans":
+        return `需要你`;
+      case "zh-Hant":
+        return `需要你`;
+      case "en-XA":
+        return `[Ñééðš ýöû ~~~]`;
+      case "ar-XB":
+        return `‮Needs you‬`;
+    }
+    return `Needs you`;
+  }
+  function shellWorkOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح هذا العمل`;
+      case "cs":
+        return `Otevřít tuto práci`;
+      case "de":
+        return `Diese Arbeit öffnen`;
+      case "es":
+        return `Abrir este trabajo`;
+      case "fr":
+        return `Ouvrir ce travail`;
+      case "ja":
+        return `この作業を開く`;
+      case "ko":
+        return `이 작업 열기`;
+      case "pl":
+        return `Otwórz tę pracę`;
+      case "pt-BR":
+        return `Abrir este trabalho`;
+      case "ru":
+        return `Открыть эту работу`;
+      case "vi":
+        return `Mở công việc này`;
+      case "zh-Hans":
+        return `打开这项工作`;
+      case "zh-Hant":
+        return `開啟這項工作`;
+      case "en-XA":
+        return `[Öþéñ ţĥîš ŵöŕķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Open this work‬`;
+    }
+    return `Open this work`;
+  }
+  function shellWorkOpenAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض كل العمل`;
+      case "cs":
+        return `Zobrazit veškerou práci`;
+      case "de":
+        return `Alle Arbeiten ansehen`;
+      case "es":
+        return `Ver todo el trabajo`;
+      case "fr":
+        return `Voir tout le travail`;
+      case "ja":
+        return `すべての作業を見る`;
+      case "ko":
+        return `모든 작업 보기`;
+      case "pl":
+        return `Zobacz całą pracę`;
+      case "pt-BR":
+        return `Ver todo o trabalho`;
+      case "ru":
+        return `Показать всю работу`;
+      case "vi":
+        return `Xem mọi công việc`;
+      case "zh-Hans":
+        return `查看全部工作`;
+      case "zh-Hant":
+        return `查看全部工作`;
+      case "en-XA":
+        return `[Šéé áļļ ŵöŕķ ~~~~]`;
+      case "ar-XB":
+        return `‮See all work‬`;
+    }
+    return `See all work`;
+  }
+  function shellWorkProblems() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشكلات`;
+      case "cs":
+        return `Problémy`;
+      case "de":
+        return `Probleme`;
+      case "es":
+        return `Problemas`;
+      case "fr":
+        return `Problèmes`;
+      case "ja":
+        return `問題`;
+      case "ko":
+        return `문제`;
+      case "pl":
+        return `Problemy`;
+      case "pt-BR":
+        return `Problemas`;
+      case "ru":
+        return `Проблемы`;
+      case "vi":
+        return `Vấn đề`;
+      case "zh-Hans":
+        return `问题`;
+      case "zh-Hant":
+        return `問題`;
+      case "en-XA":
+        return `[Þŕöƀļéɱš ~~~]`;
+      case "ar-XB":
+        return `‮Problems‬`;
+    }
+    return `Problems`;
+  }
+  function shellWorkShowAllAreas() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض كل المجالات`;
+      case "cs":
+        return `Zobrazit všechny oblasti`;
+      case "de":
+        return `Alle Bereiche zeigen`;
+      case "es":
+        return `Mostrar todas las áreas`;
+      case "fr":
+        return `Afficher tous les domaines`;
+      case "ja":
+        return `すべての分野を表示`;
+      case "ko":
+        return `모든 분야 보기`;
+      case "pl":
+        return `Pokaż wszystkie obszary`;
+      case "pt-BR":
+        return `Mostrar todas as áreas`;
+      case "ru":
+        return `Показать все области`;
+      case "vi":
+        return `Hiện mọi mảng`;
+      case "zh-Hans":
+        return `显示所有领域`;
+      case "zh-Hant":
+        return `顯示所有領域`;
+      case "en-XA":
+        return `[Šĥöŵ áļļ áŕéáš ~~~~~]`;
+      case "ar-XB":
+        return `‮Show all areas‬`;
+    }
+    return `Show all areas`;
+  }
+  function shellWorkStepJoined() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضيف إلى اللعبة`;
+      case "cs":
+        return `Přidáno do hry`;
+      case "de":
+        return `Ins Spiel eingebaut`;
+      case "es":
+        return `Añadido al juego`;
+      case "fr":
+        return `Ajouté au jeu`;
+      case "ja":
+        return `ゲームに追加`;
+      case "ko":
+        return `게임에 추가`;
+      case "pl":
+        return `Dodane do gry`;
+      case "pt-BR":
+        return `Adicionado ao jogo`;
+      case "ru":
+        return `Добавлено в игру`;
+      case "vi":
+        return `Đã thêm vào trò chơi`;
+      case "zh-Hans":
+        return `已加入游戏`;
+      case "zh-Hant":
+        return `已加入遊戲`;
+      case "en-XA":
+        return `[Åððéð ţö ţĥé ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Added to the game‬`;
+    }
+    return `Added to the game`;
+  }
+  function shellWorkStepReviewed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `راجعه مساعد ثانٍ`;
+      case "cs":
+        return `Zkontroloval druhý pomocník`;
+      case "de":
+        return `Von einem zweiten Helfer geprüft`;
+      case "es":
+        return `Revisado por un segundo ayudante`;
+      case "fr":
+        return `Vérifié par un second assistant`;
+      case "ja":
+        return `別のヘルパーが確認`;
+      case "ko":
+        return `다른 도우미가 확인`;
+      case "pl":
+        return `Sprawdzone przez drugiego pomocnika`;
+      case "pt-BR":
+        return `Conferido por um segundo ajudante`;
+      case "ru":
+        return `Проверено вторым помощником`;
+      case "vi":
+        return `Trợ lý thứ hai đã kiểm tra`;
+      case "zh-Hans":
+        return `由第二个助手检查`;
+      case "zh-Hant":
+        return `由第二個助手檢查`;
+      case "en-XA":
+        return `[Çĥéçķéð ƀý á šéçöñð ĥéļþéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checked by a second helper‬`;
+    }
+    return `Checked by a second helper`;
+  }
+  function shellWorkStepSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم حفظ العمل`;
+      case "cs":
+        return `Práce uložena`;
+      case "de":
+        return `Arbeit gespeichert`;
+      case "es":
+        return `Trabajo guardado`;
+      case "fr":
+        return `Travail enregistré`;
+      case "ja":
+        return `作業を保存`;
+      case "ko":
+        return `작업 저장`;
+      case "pl":
+        return `Praca zapisana`;
+      case "pt-BR":
+        return `Trabalho salvo`;
+      case "ru":
+        return `Работа сохранена`;
+      case "vi":
+        return `Đã lưu công việc`;
+      case "zh-Hans":
+        return `工作已保存`;
+      case "zh-Hant":
+        return `工作已儲存`;
+      case "en-XA":
+        return `[Ŵöŕķ šáṽéð ~~~~]`;
+      case "ar-XB":
+        return `‮Work saved‬`;
+    }
+    return `Work saved`;
+  }
+  function shellWorkStepTested() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نجحت الاختبارات`;
+      case "cs":
+        return `Testy prošly`;
+      case "de":
+        return `Tests bestanden`;
+      case "es":
+        return `Pruebas superadas`;
+      case "fr":
+        return `Tests réussis`;
+      case "ja":
+        return `テスト合格`;
+      case "ko":
+        return `테스트 통과`;
+      case "pl":
+        return `Testy zaliczone`;
+      case "pt-BR":
+        return `Testes aprovados`;
+      case "ru":
+        return `Тесты пройдены`;
+      case "vi":
+        return `Đã qua kiểm thử`;
+      case "zh-Hans":
+        return `测试通过`;
+      case "zh-Hant":
+        return `測試通過`;
+      case "en-XA":
+        return `[Ţéšţš þáššéð ~~~~]`;
+      case "ar-XB":
+        return `‮Tests passed‬`;
+    }
+    return `Tests passed`;
+  }
+  function shellWorkSteps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوات المنجزة`;
+      case "cs":
+        return `Hotové kroky`;
+      case "de":
+        return `Erledigte Schritte`;
+      case "es":
+        return `Pasos hechos`;
+      case "fr":
+        return `Étapes faites`;
+      case "ja":
+        return `終わった手順`;
+      case "ko":
+        return `끝낸 단계`;
+      case "pl":
+        return `Zrobione kroki`;
+      case "pt-BR":
+        return `Etapas feitas`;
+      case "ru":
+        return `Сделанные шаги`;
+      case "vi":
+        return `Các bước đã xong`;
+      case "zh-Hans":
+        return `已完成的步骤`;
+      case "zh-Hant":
+        return `已完成的步驟`;
+      case "en-XA":
+        return `[Šţéþš ðöñé ~~~~]`;
+      case "ar-XB":
+        return `‮Steps done‬`;
+    }
+    return `Steps done`;
+  }
+  function shellWorkTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل العمل`;
+      case "cs":
+        return `Veškerá práce`;
+      case "de":
+        return `Alle Arbeiten`;
+      case "es":
+        return `Todo el trabajo`;
+      case "fr":
+        return `Tout le travail`;
+      case "ja":
+        return `すべての作業`;
+      case "ko":
+        return `모든 작업`;
+      case "pl":
+        return `Cała praca`;
+      case "pt-BR":
+        return `Todo o trabalho`;
+      case "ru":
+        return `Вся работа`;
+      case "vi":
+        return `Mọi công việc`;
+      case "zh-Hans":
+        return `全部工作`;
+      case "zh-Hant":
+        return `全部工作`;
+      case "en-XA":
+        return `[Åļļ ŵöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮All work‬`;
+    }
+    return `All work`;
+  }
+  function shellWorkWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار`;
+      case "cs":
+        return `Čeká`;
+      case "de":
+        return `Wartet`;
+      case "es":
+        return `En espera`;
+      case "fr":
+        return `En attente`;
+      case "ja":
+        return `待機中`;
+      case "ko":
+        return `대기 중`;
+      case "pl":
+        return `Czeka`;
+      case "pt-BR":
+        return `Aguardando`;
+      case "ru":
+        return `Ожидает`;
+      case "vi":
+        return `Đang chờ`;
+      case "zh-Hans":
+        return `等待中`;
+      case "zh-Hant":
+        return `等待中`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Waiting‬`;
+    }
+    return `Waiting`;
+  }
+  function shellWorkWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد العمل`;
+      case "cs":
+        return `Pracuje se`;
+      case "de":
+        return `In Arbeit`;
+      case "es":
+        return `En marcha`;
+      case "fr":
+        return `En cours`;
+      case "ja":
+        return `作業中`;
+      case "ko":
+        return `작업 중`;
+      case "pl":
+        return `W toku`;
+      case "pt-BR":
+        return `Em andamento`;
+      case "ru":
+        return `В работе`;
+      case "vi":
+        return `Đang làm`;
+      case "zh-Hans":
+        return `进行中`;
+      case "zh-Hant":
+        return `進行中`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Working‬`;
+    }
+    return `Working`;
   }
   function starAskButton() {
     switch (currentLanguage()) {
@@ -362915,6 +364443,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use unavailable`;
   }
+  function uiView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض`;
+      case "cs":
+        return `Pohled`;
+      case "de":
+        return `Ansicht`;
+      case "es":
+        return `Vista`;
+      case "fr":
+        return `Vue`;
+      case "ja":
+        return `表示`;
+      case "ko":
+        return `보기`;
+      case "pl":
+        return `Widok`;
+      case "pt-BR":
+        return `Visualização`;
+      case "ru":
+        return `Вид`;
+      case "vi":
+        return `Khung nhìn`;
+      case "zh-Hans":
+        return `视图`;
+      case "zh-Hant":
+        return `檢視`;
+      case "en-XA":
+        return `[Ṽîéŵ ~~]`;
+      case "ar-XB":
+        return `‮View‬`;
+    }
+    return `View`;
+  }
+  function uiViewReset() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة ضبط العرض`;
+      case "cs":
+        return `Obnovit pohled`;
+      case "de":
+        return `Ansicht zurücksetzen`;
+      case "es":
+        return `Restablecer vista`;
+      case "fr":
+        return `Réinitialiser la vue`;
+      case "ja":
+        return `表示を元に戻す`;
+      case "ko":
+        return `보기 초기화`;
+      case "pl":
+        return `Resetuj widok`;
+      case "pt-BR":
+        return `Redefinir visualização`;
+      case "ru":
+        return `Сбросить вид`;
+      case "vi":
+        return `Đặt lại khung nhìn`;
+      case "zh-Hans":
+        return `重置视图`;
+      case "zh-Hant":
+        return `重設檢視`;
+      case "en-XA":
+        return `[Ŕéšéţ ṽîéŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Reset view‬`;
+    }
+    return `Reset view`;
+  }
+  function uiViewZoomIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تكبير`;
+      case "cs":
+        return `Přiblížit`;
+      case "de":
+        return `Vergrößern`;
+      case "es":
+        return `Acercar`;
+      case "fr":
+        return `Zoom avant`;
+      case "ja":
+        return `拡大`;
+      case "ko":
+        return `확대`;
+      case "pl":
+        return `Powiększ`;
+      case "pt-BR":
+        return `Aproximar`;
+      case "ru":
+        return `Приблизить`;
+      case "vi":
+        return `Phóng to`;
+      case "zh-Hans":
+        return `放大`;
+      case "zh-Hant":
+        return `放大`;
+      case "en-XA":
+        return `[Žööɱ îñ ~~~]`;
+      case "ar-XB":
+        return `‮Zoom in‬`;
+    }
+    return `Zoom in`;
+  }
+  function uiViewZoomOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصغير`;
+      case "cs":
+        return `Oddálit`;
+      case "de":
+        return `Verkleinern`;
+      case "es":
+        return `Alejar`;
+      case "fr":
+        return `Zoom arrière`;
+      case "ja":
+        return `縮小`;
+      case "ko":
+        return `축소`;
+      case "pl":
+        return `Pomniejsz`;
+      case "pt-BR":
+        return `Afastar`;
+      case "ru":
+        return `Отдалить`;
+      case "vi":
+        return `Thu nhỏ`;
+      case "zh-Hans":
+        return `缩小`;
+      case "zh-Hant":
+        return `縮小`;
+      case "en-XA":
+        return `[Žööɱ öûţ ~~~]`;
+      case "ar-XB":
+        return `‮Zoom out‬`;
+    }
+    return `Zoom out`;
+  }
   function uiVoiceAbandon() {
     switch (currentLanguage()) {
       case "ar":
@@ -372398,6 +374066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAskedYouSaid,
     cardAsksMoreHow,
     cardAsksMoreWaiting,
+    cardAsksYou,
     cardBodyDrawingsOff,
     cardBodyFailed,
     cardBodyFrameTitle,
@@ -380429,6 +382098,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellDiagnosticsRetry,
     shellDiagnosticsSaving,
     shellDiagnosticsTurnOff,
+    shellFactFinished,
+    shellFactNeedsYou,
+    shellFactProblem,
+    shellFactWorking,
+    shellFacts,
+    shellFinishedClear,
+    shellFinishedEmpty,
+    shellFinishedTitle,
     shellGateBack,
     shellGateChoiceAnother,
     shellGateChoiceAnotherSub,
@@ -380467,6 +382144,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellMainMessageConnectFirst,
     shellMainMessagePickingKey,
     shellMainMessageRecording,
+    shellNav,
+    shellNavFind,
+    shellNavPath,
+    shellNavStudio,
     shellNextKeysHint,
     shellNextKeysLabel,
     shellNextKeysThen,
@@ -380554,6 +382235,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellVoiceNotNow,
     shellVoiceOpenSettings,
     shellVoiceOpenWindowsSettings,
+    shellWorkAllAreas,
+    shellWorkAnswer,
+    shellWorkArea,
+    shellWorkBoard,
+    shellWorkCommandWords,
+    shellWorkEmpty,
+    shellWorkEmptyArea,
+    shellWorkEmptyHow,
+    shellWorkHere,
+    shellWorkLater,
+    shellWorkLog,
+    shellWorkMore,
+    shellWorkNeedsYou,
+    shellWorkOpen,
+    shellWorkOpenAll,
+    shellWorkProblems,
+    shellWorkShowAllAreas,
+    shellWorkStepJoined,
+    shellWorkStepReviewed,
+    shellWorkStepSaved,
+    shellWorkStepTested,
+    shellWorkSteps,
+    shellWorkTitle,
+    shellWorkWaiting,
+    shellWorkWorking,
     starAskButton,
     starAskLabel,
     starAskWords,
@@ -381132,6 +382838,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskResourceUseProcessors,
     uiTaskResourceUseProcessorsUnavailable,
     uiTaskResourceUseUnavailable,
+    uiView,
+    uiViewReset,
+    uiViewZoomIn,
+    uiViewZoomOut,
     uiVoiceAbandon,
     uiVoiceAccept,
     uiVoiceHint,
@@ -381934,6 +383644,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAskedYouSaid": [],
     "cardAsksMoreHow": [],
     "cardAsksMoreWaiting": ["count"],
+    "cardAsksYou": [],
     "cardBodyDrawingsOff": [],
     "cardBodyFailed": [],
     "cardBodyFrameTitle": ["title"],
@@ -389965,6 +391676,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellDiagnosticsRetry": [],
     "shellDiagnosticsSaving": [],
     "shellDiagnosticsTurnOff": [],
+    "shellFactFinished": ["count"],
+    "shellFactNeedsYou": ["count"],
+    "shellFactProblem": ["count"],
+    "shellFactWorking": ["count"],
+    "shellFacts": [],
+    "shellFinishedClear": [],
+    "shellFinishedEmpty": [],
+    "shellFinishedTitle": [],
     "shellGateBack": [],
     "shellGateChoiceAnother": [],
     "shellGateChoiceAnotherSub": [],
@@ -390003,6 +391722,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellMainMessageConnectFirst": [],
     "shellMainMessagePickingKey": [],
     "shellMainMessageRecording": [],
+    "shellNav": [],
+    "shellNavFind": [],
+    "shellNavPath": [],
+    "shellNavStudio": [],
     "shellNextKeysHint": [],
     "shellNextKeysLabel": [],
     "shellNextKeysThen": [],
@@ -390090,6 +391813,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellVoiceNotNow": [],
     "shellVoiceOpenSettings": [],
     "shellVoiceOpenWindowsSettings": [],
+    "shellWorkAllAreas": [],
+    "shellWorkAnswer": [],
+    "shellWorkArea": [],
+    "shellWorkBoard": [],
+    "shellWorkCommandWords": [],
+    "shellWorkEmpty": [],
+    "shellWorkEmptyArea": ["area"],
+    "shellWorkEmptyHow": [],
+    "shellWorkHere": [],
+    "shellWorkLater": [],
+    "shellWorkLog": [],
+    "shellWorkMore": ["count"],
+    "shellWorkNeedsYou": [],
+    "shellWorkOpen": [],
+    "shellWorkOpenAll": [],
+    "shellWorkProblems": [],
+    "shellWorkShowAllAreas": [],
+    "shellWorkStepJoined": [],
+    "shellWorkStepReviewed": [],
+    "shellWorkStepSaved": [],
+    "shellWorkStepTested": [],
+    "shellWorkSteps": [],
+    "shellWorkTitle": [],
+    "shellWorkWaiting": [],
+    "shellWorkWorking": [],
     "starAskButton": [],
     "starAskLabel": [],
     "starAskWords": [],
@@ -390668,6 +392416,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskResourceUseProcessors": ["processors", "used"],
     "uiTaskResourceUseProcessorsUnavailable": [],
     "uiTaskResourceUseUnavailable": [],
+    "uiView": [],
+    "uiViewReset": [],
+    "uiViewZoomIn": [],
+    "uiViewZoomOut": [],
     "uiVoiceAbandon": [],
     "uiVoiceAccept": [],
     "uiVoiceHint": [],
@@ -400366,6 +402118,20 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandStoryOpenWords());
       }
     },
+    // Chosen by name or from the facts over the message box (docs/renderer.md, "All work").
+    "work.open": {
+      get label() {
+        return shellWorkTitle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [],
+      get searchWords() {
+        return searchWords(shellWorkCommandWords());
+      }
+    },
     "settings.open": {
       get label() {
         return commandSettingsOpen();
@@ -405371,6 +407137,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   select:not([multiple], [size])::picker(select) {
     appearance: base-select;
     box-sizing: border-box;
+    /* Asked for whole, so a list with no room to the end grows from the start
+       side instead of wrapping its words in what is left. */
+    width: max-content;
     min-width: anchor-size(self-inline);
     max-width: min(480px, calc(100vw - 2 * var(--space-4)));
     max-height: 340px;
@@ -405381,8 +407150,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     background: var(--bg-2);
     color: var(--fg-1);
     box-shadow: var(--shadow-2);
-    scrollbar-width: thin;
-    scrollbar-color: var(--control-edge) transparent;
+    overscroll-behavior: contain;
     opacity: 0;
     translate: 0 -6px;
     transition:
@@ -405492,7 +407260,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     font-weight: 600;
     line-height: 1.4;
   }
+  /* A card's plain group has no legend; the browser writes its name as the
+     group's first line, so the band is painted behind that line. */
+  select optgroup:not(:has(legend)) {
+    background: linear-gradient(var(--bg-3) 34px, var(--control-line) 34px 36px, var(--bg-1) 36px);
+    color: var(--fg-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 36px;
+  }
   select optgroup option {
+    line-height: 1.4;
     border-radius: 0;
     padding-inline-start: 20px;
   }
@@ -405630,6 +407408,10 @@ input[type="number"]::-webkit-outer-spin-button {
   margin: 0;
 }
 
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
 /* ---------- scrollbar ---------- */
 /* A square-cornered bar with no arrows, on nothing: a scroller that hides its bar still does. */
 ::-webkit-scrollbar {
@@ -405647,6 +407429,17 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--fg-3);
+}
+
+/* ---------- a view that zooms and drags ---------- */
+.fm-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
 }
 `;
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
@@ -406967,6 +408760,18 @@ a:hover {
   button:where(:not(:disabled, [aria-pressed="true"])):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
   /* One of a row of choices, or a thing switched on, fills as the app's own choices do (GroupedPills). */
   button:where([aria-pressed="true"]) { color: var(--bg-0); background: var(--fg-1); border-color: var(--fg-1); }
+  /* Choices of one question, which show what is chosen, sit in one box and the action stands apart. */
+  :where([role="group"]:has(> button[aria-pressed])) {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; max-width: 100%; box-sizing: border-box;
+    border: 2px solid var(--control-edge); border-radius: var(--radius-m);
+  }
+  :where([role="group"]) > button[aria-pressed] { border-color: transparent; border-radius: var(--radius-s); }
+  /* The one thing to press in a demo: big, with a raised edge that goes down under the hand. */
+  button.inf-go {
+    min-height: 52px; padding: 0 var(--space-5); font-size: var(--text-md);
+    background: var(--bg-3); border-color: var(--line-2); box-shadow: 0 4px 0 var(--line-2); margin-bottom: 4px;
+  }
+  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-2); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;

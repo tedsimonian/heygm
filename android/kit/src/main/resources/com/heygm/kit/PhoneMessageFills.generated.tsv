@@ -737,6 +737,7 @@ cardAskedYouReplied
 cardAskedYouSaid		
 cardAsksMoreHow		
 cardAsksMoreWaiting	count	count
+cardAsksYou		
 cardBodyDrawingsOff		
 cardBodyFailed		
 cardBodyFrameTitle	title	
@@ -10000,6 +10001,14 @@ shellDiagnosticsOk
 shellDiagnosticsRetry		
 shellDiagnosticsSaving		
 shellDiagnosticsTurnOff		
+shellFactFinished	count	
+shellFactNeedsYou	count	count
+shellFactProblem	count	count
+shellFactWorking	count	
+shellFacts		
+shellFinishedClear		
+shellFinishedEmpty		
+shellFinishedTitle		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		
@@ -10038,6 +10047,10 @@ shellLastTurnWorking
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		
 shellMainMessageRecording		
+shellNav		
+shellNavFind		
+shellNavPath		
+shellNavStudio		
 shellNextKeysHint		
 shellNextKeysLabel		
 shellNextKeysThen		
@@ -10125,6 +10138,31 @@ shellVoiceModelSize
 shellVoiceNotNow		
 shellVoiceOpenSettings		
 shellVoiceOpenWindowsSettings		
+shellWorkAllAreas		
+shellWorkAnswer		
+shellWorkArea		
+shellWorkBoard		
+shellWorkCommandWords		
+shellWorkEmpty		
+shellWorkEmptyArea	area	
+shellWorkEmptyHow		
+shellWorkHere		
+shellWorkLater		
+shellWorkLog		
+shellWorkMore	count	
+shellWorkNeedsYou		
+shellWorkOpen		
+shellWorkOpenAll		
+shellWorkProblems		
+shellWorkShowAllAreas		
+shellWorkStepJoined		
+shellWorkStepReviewed		
+shellWorkStepSaved		
+shellWorkStepTested		
+shellWorkSteps		
+shellWorkTitle		
+shellWorkWaiting		
+shellWorkWorking		
 starAskButton		
 starAskLabel		
 starAskWords		
@@ -10703,6 +10741,10 @@ uiTaskResourceUseProcesses	processes	processes
 uiTaskResourceUseProcessors	processors,used	processors
 uiTaskResourceUseProcessorsUnavailable		
 uiTaskResourceUseUnavailable		
+uiView		
+uiViewReset		
+uiViewZoomIn		
+uiViewZoomOut		
 uiVoiceAbandon		
 uiVoiceAccept		
 uiVoiceHint		

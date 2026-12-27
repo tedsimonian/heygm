@@ -5835,6 +5835,42 @@
       <string>%1$ld votos até agora. Vote para ver como se dividiram.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld precisa de você</string>
+      <key>many</key>
+      <string>%1$ld precisam de você</string>
+      <key>other</key>
+      <string>%1$ld precisam de você</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld problema</string>
+      <key>many</key>
+      <string>%1$ld problemas</string>
+      <key>other</key>
+      <string>%1$ld problemas</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

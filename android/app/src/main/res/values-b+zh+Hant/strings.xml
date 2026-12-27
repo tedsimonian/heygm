@@ -817,6 +817,7 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">還有 %1$s 個呼叫在等待</item>
     </plurals>
+    <string name="cardAsksYou">你的 GM 問</string>
     <string name="cardBodyDrawingsOff">這張卡片太大，無法執行其中的繪圖，所以繪圖已關閉。它的文字和圖片在下方。</string>
     <string name="cardBodyFailed">開啟的含繪圖卡片太多，無法繪製這張卡片。</string>
     <string name="cardBodyFrameTitle">%1$s 內文</string>
@@ -10652,6 +10653,18 @@
     <string name="shellDiagnosticsRetry">請再按一次「關閉」或「好」來儲存你的選擇。</string>
     <string name="shellDiagnosticsSaving">儲存中…</string>
     <string name="shellDiagnosticsTurnOff">關閉</string>
+    <string name="shellFactFinished">%1$s 項完成</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="other">%1$s 項需要你</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="other">%1$s 個問題</item>
+    </plurals>
+    <string name="shellFactWorking">%1$s 項進行中</string>
+    <string name="shellFacts">現在</string>
+    <string name="shellFinishedClear">全部清除</string>
+    <string name="shellFinishedEmpty">沒有新完成的內容。</string>
+    <string name="shellFinishedTitle">已完成</string>
     <string name="shellGateBack">我住在哪裡</string>
     <string name="shellGateChoiceAnother">另一台電腦</string>
     <string name="shellGateChoiceAnotherSub">讓我在另一台電腦上執行。你在這裡控制我。</string>
@@ -10692,6 +10705,10 @@
     <string name="shellMainMessageConnectFirst">請先連結一個訂閱方案</string>
     <string name="shellMainMessagePickingKey">設定正在等待聽寫按鍵</string>
     <string name="shellMainMessageRecording">正在錄音</string>
+    <string name="shellNav">你的工作室</string>
+    <string name="shellNavFind">尋找</string>
+    <string name="shellNavPath">路線</string>
+    <string name="shellNavStudio">工作室</string>
     <string name="shellNextKeysHint">Esc 取消 · 按其他鍵則照常運作</string>
     <string name="shellNextKeysLabel">接續按鍵</string>
     <string name="shellNextKeysThen">接著</string>
@@ -10783,6 +10800,31 @@
     <string name="shellVoiceNotNow">暫時不要</string>
     <string name="shellVoiceOpenSettings">開啟系統設定</string>
     <string name="shellVoiceOpenWindowsSettings">開啟 Windows 設定</string>
+    <string name="shellWorkAllAreas">所有領域</string>
+    <string name="shellWorkAnswer">去回答</string>
+    <string name="shellWorkArea">只看一個領域</string>
+    <string name="shellWorkBoard">開啟任務板</string>
+    <string name="shellWorkCommandWords">任務, 活動, 工作, 清單, 助手</string>
+    <string name="shellWorkEmpty">還沒有工作。</string>
+    <string name="shellWorkEmptyArea">現在沒有人在做%1$s。</string>
+    <string name="shellWorkEmptyHow">告訴 GM 要做什麼，工作就會出現在這裡。</string>
+    <string name="shellWorkHere">全部工作已經開啟。</string>
+    <string name="shellWorkLater">稍後</string>
+    <string name="shellWorkLog">發生過的一切</string>
+    <string name="shellWorkMore">再顯示 %1$s 項</string>
+    <string name="shellWorkNeedsYou">需要你</string>
+    <string name="shellWorkOpen">開啟這項工作</string>
+    <string name="shellWorkOpenAll">查看全部工作</string>
+    <string name="shellWorkProblems">問題</string>
+    <string name="shellWorkShowAllAreas">顯示所有領域</string>
+    <string name="shellWorkStepJoined">已加入遊戲</string>
+    <string name="shellWorkStepReviewed">由第二個助手檢查</string>
+    <string name="shellWorkStepSaved">工作已儲存</string>
+    <string name="shellWorkStepTested">測試通過</string>
+    <string name="shellWorkSteps">已完成的步驟</string>
+    <string name="shellWorkTitle">全部工作</string>
+    <string name="shellWorkWaiting">等待中</string>
+    <string name="shellWorkWorking">進行中</string>
     <string name="starAskButton">在 GitHub 上點星</string>
     <string name="starAskLabel">開源</string>
     <string name="starAskWords">HeyGM 是開源的。如果你覺得它有用，在 GitHub 上點一顆星能幫助更多人發現它。</string>
@@ -11425,6 +11467,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">無法取得處理器使用量</string>
     <string name="uiTaskResourceUseUnavailable">無法取得使用量</string>
+    <string name="uiView">檢視</string>
+    <string name="uiViewReset">重設檢視</string>
+    <string name="uiViewZoomIn">放大</string>
+    <string name="uiViewZoomOut">縮小</string>
     <string name="uiVoiceAbandon">放棄</string>
     <string name="uiVoiceAccept">接受</string>
     <string name="uiVoiceHint">輸入文字，或按住右側 ⌥ 說話</string>

@@ -6,6 +6,7 @@ import type { AxeResults } from "axe-core";
 import { observeElement } from "./frames";
 import { launchApp } from "./launch";
 import { setThemeViaSettings } from "./theme";
+import { runFromSearch } from "./windowKeys";
 
 /**
  * Every main screen, opened in the real window in both themes and read by
@@ -23,8 +24,6 @@ const shots = process.env.HEYGM_EVERY_SCREEN_SHOTS;
 
 /** What is broken today, each with the most places it may show. Only take from this list. */
 const KNOWN: readonly { rule: string; screen: RegExp; most: number }[] = [
-  // The switches on General whose words are not tied to them.
-  { rule: "button-name", screen: /General$/, most: 5 },
   // The light theme's quiet gray, 4.46 to 1 where 4.5 is asked.
   { rule: "color-contrast", screen: /^light Settings/, most: 40 },
   // A button whose spoken name leaves out words it shows.
@@ -52,7 +51,7 @@ async function brokenOn(page: Page, screen: string): Promise<string[]> {
 for (const theme of ["dark", "light"] as const) {
   test(`every screen opens and can be read, ${theme}`, async () => {
     test.setTimeout(180_000);
-    const { page, close } = await launchApp({ withMockProvider: true });
+    const { app, page, close } = await launchApp({ withMockProvider: true, lists: "new-profile" });
     const broken: string[] = [];
     page.on("pageerror", (error) => broken.push(`${theme}: ${error.message}`));
     const read = async (screen: string) => {
@@ -65,9 +64,13 @@ for (const theme of ["dark", "light"] as const) {
       await setThemeViaSettings(page, theme);
       await expect(page.getByLabel("Task prompt")).toBeVisible();
       await read("Home");
-      await topBar("Make a game").click();
+      await runFromSearch(app, page, "work.open");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await read("Make a game");
+      await read("All work");
+      await page.keyboard.press("Escape");
+      await topBar("Path").click();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await read("Path");
       await page.keyboard.press("Escape");
       await topBar("Story").click();
       await expect(page.locator("[data-story-screen]").getByRole("heading")).toBeVisible();

@@ -3,6 +3,34 @@
 Renderer-side rules that keep the character and the card stack cheap and correct.
 The crew orbit is `docs/crew-stage.md`.
 
+## The studio
+
+Home shows one thing at a time: a question or a problem as a card, else the studio with one line over the message box.
+Nothing stands beside it until the person opens it: Tasks and Activity are hidden panels in a new profile (`QUIET_PANELS`), and `hiddenPanels` holds `false` for one that was opened.
+
+### The top bar
+
+`TopBar.tsx` holds words, not pictures: the game in use, or Back away from Home; Studio, Path and Story in the middle; Find and Settings at the end.
+The sound button shows only while music plays or once it has, and Wrapped only in December.
+
+### The three facts
+
+`src/shared/studioCards.ts` sorts every card into a question, a problem or news, from its typed fields and never from its words.
+A question or a problem comes forward as a card.
+News waits in Finished (`waitsInFinished`, held by `holdOf` in `stackActions.ts`), unless it answers what the person just asked or its author keeps it in front.
+News that was read and put aside, or cleared, leaves Finished; its card stays with the cards put aside.
+A host note with no button, and a host card whose button gets stopped work going, is a problem.
+
+The line over the message box (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.
+The first two open the newest such card.
+The others open a tray over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
+`newsAsCards` in the layout brings news forward as cards instead.
+
+### All work
+
+`app/work/WorkScreen.tsx` is a view of its own (`work`), opened from a tray, by `work.open`, or by `openWork(area)` on one area of the studio.
+It lists each task once, under the one word that says what it needs (`workList`), then the log of everything that happened and the door to the task board.
+
 ## Card body sizing
 
 `ResponseCard` owns the outer scroll surface; the body frame follows the full height reported by the shared bridge.

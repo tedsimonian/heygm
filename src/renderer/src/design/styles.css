@@ -5,6 +5,7 @@
 @import "../../../../.claude/skills/heygm-design/tokens/rails.css";
 @import "./tokens/effects.css";
 @import "./controls.css";
+@import "./cards/responseCard.css";
 @import "./reveals.css";
 @import "./voice/callControls.css";
 
@@ -711,4 +712,30 @@ html[data-panel-dragging] iframe {
 
 [data-side-panel-placement-y="bottom"]:not([hidden]) ~ [data-rail-more] {
   margin-top: 0;
+}
+
+/* A fold's mark is the app's own chevron; a record's folds draw theirs. */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+:where(summary:not(.fm-record-fold > *, .fm-record-parts > *))::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: var(--space-2);
+  background: var(--fg-3);
+  mask: var(--control-chevron);
+  rotate: -90deg;
+  transition: rotate var(--dur-fast) var(--ease-out);
+}
+:where(summary:dir(rtl))::before {
+  rotate: 90deg;
+}
+:where(details[open] > summary)::before {
+  rotate: none;
 }

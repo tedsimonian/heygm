@@ -81,7 +81,7 @@ jobs:
       - run: >-
           xvfb-run -a -s "-screen 0 1600x1000x24"
           pnpm exec playwright test --no-deps
-          tests/e2e/every-screen.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
+          tests/e2e/every-screen.spec.ts tests/e2e/studio.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
 
   proof:
     name: The change's tests fail without it

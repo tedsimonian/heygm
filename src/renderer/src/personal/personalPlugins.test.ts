@@ -7,7 +7,7 @@ import quotaGlance from "../../../../tests/fixtures/personal-skills/quota-glance
 import tokenWatch from "../../../../tests/fixtures/personal-skills/token-watch/manifest.json";
 import tokyoClock from "../../../../tests/fixtures/personal-skills/tokyo-clock/manifest.json";
 import { useShellStore } from "../app/store";
-import { resetShell, settle, viewOfOlderHome } from "../app/storeTestKit";
+import { LISTS_OPEN, resetShell, settle, viewOfOlderHome } from "../app/storeTestKit";
 import { registerBuiltinPlugin } from "../plugins/builtin";
 import { PluginHost, placeSidePanels } from "../plugins/host";
 import { panelDrafts } from "./PanelDrafts";
@@ -97,7 +97,9 @@ describe("PersonalPlugins", () => {
       title: "Tokyo time",
       preferredPlacement: { x: "left", y: "bottom" },
     });
-    expect(placeSidePanels(host.sidePanels.list()).left.map((p) => p.id)).toEqual(["clock"]);
+    expect(placeSidePanels(host.sidePanels.list(), LISTS_OPEN).left.map((p) => p.id)).toEqual([
+      "clock",
+    ]);
 
     plugins.apply({ extensions: [] });
     expect(host.sidePanels.list()).toEqual([]);
@@ -160,7 +162,7 @@ describe("PersonalPlugins", () => {
       ),
     });
     expect(warnings).toEqual([]);
-    const placed = placeSidePanels(host.sidePanels.list());
+    const placed = placeSidePanels(host.sidePanels.list(), LISTS_OPEN);
     expect(placed.left.map((panel) => panel.id)).toEqual(["open-prs", "quota-glance", "activity"]);
     expect(placed.right.map((panel) => panel.id)).toEqual([
       "crew-reports",

@@ -68,6 +68,7 @@
     "plural": "count",
     "other": "Còn {count} lệnh gọi nữa đang chờ"
   },
+  "cardAsksYou": "GM của bạn hỏi",
   "cardBodyDrawingsOff": "Thẻ này quá lớn để chạy phần hình vẽ nên phần hình vẽ đã tắt. Chữ và ảnh của thẻ ở bên dưới.",
   "cardBodyFailed": "Đang mở quá nhiều thẻ có hình vẽ nên không thể vẽ thẻ này.",
   "cardBodyFrameTitle": "Nội dung {title}",

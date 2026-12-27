@@ -6483,6 +6483,46 @@
       <string>Dotąd %1$ld głosu. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>few</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>many</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>other</key>
+      <string>Czeka na ciebie: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Problemy: %1$ld</string>
+      <key>few</key>
+      <string>Problemy: %1$ld</string>
+      <key>many</key>
+      <string>Problemy: %1$ld</string>
+      <key>other</key>
+      <string>Problemy: %1$ld</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

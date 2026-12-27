@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { SwitchNameContext } from "../design/core/Switch";
 
 /** The Settings row primitives every section shares: a section's micro label and a labeled row with one control. */
 
@@ -91,6 +92,7 @@ export function SettingRow({
       {title}
     </div>
   );
+  const named = <SwitchNameContext value={title}>{control}</SwitchNameContext>;
   return (
     // Its fill, hairline and corners live in settingsScreen.css, so the
     // see-through window can join neighboring rows into one box.
@@ -122,7 +124,7 @@ export function SettingRow({
             {titleText}
             {/* As tall as the title's line, so a taller control overhangs it evenly
                 and the description below stays where it was. */}
-            <div style={{ display: "flex", alignItems: "center", height: "1lh" }}>{control}</div>
+            <div style={{ display: "flex", alignItems: "center", height: "1lh" }}>{named}</div>
           </div>
         ) : (
           titleText
@@ -131,7 +133,7 @@ export function SettingRow({
         {detail}
         {error && <SettingError error={error} />}
       </div>
-      {!controlOnTitle && control}
+      {!controlOnTitle && named}
       {below}
     </div>
   );

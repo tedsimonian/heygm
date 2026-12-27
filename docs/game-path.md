@@ -1,7 +1,7 @@
 # The path from an idea to a released game
 
 The path leads a person from a first idea to a released game, one question at a time.
-It opens from the flag button in the top bar, the button under the greeting, or the command "Make a game", and it is a view of its own over the stage.
+It opens from Path in the top bar, the button under the greeting, or the command "Make a game", and it is a view of its own over the stage.
 Escape leaves it, and everything answered so far stays.
 
 The path guides and never gates:
