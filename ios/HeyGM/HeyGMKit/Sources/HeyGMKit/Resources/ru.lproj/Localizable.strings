@@ -3734,7 +3734,7 @@
 "mergeButtonAfterFixing" = "Слить после исправления ошибок";
 "mergeButtonAnyway" = "Всё равно слить";
 "mergeButtonBatch" = "Слить в следующем пакете";
-"mergeButtonBranch" = "Слить ветку";
+"mergeButtonBranch" = "Добавить в игру";
 "mergeButtonFailedChecks" = "Слить с непройденными проверками";
 "mergeButtonNotNow" = "Не сейчас";
 "mergeButtonOnceApproved" = "Слить после одобрения";
@@ -4187,7 +4187,7 @@
 "panelRetry" = "Повторить";
 "panelSaidLineOpen" = "Открыть %1$@";
 "panelSettingsAppearance" = "Оформление";
-"panelSettingsAutomation" = "Автоматизация";
+"panelSettingsAutomation" = "Автоматические задания";
 "panelSettingsCommunity" = "Сообщество";
 "panelSettingsDevices" = "Устройства";
 "panelSettingsGeneral" = "Основные";
@@ -4203,7 +4203,7 @@
 "panelStillWorking" = "Работа ещё идёт";
 "panelStoppedLine" = "Эта панель перестала отображаться.";
 "panelTitleActivity" = "Активность";
-"panelTitleAutomation" = "Автоматизация";
+"panelTitleAutomation" = "Автоматические задания";
 "panelTitleBatches" = "Пакеты";
 "panelTitleKnowledge" = "Знания";
 "panelTitleTasks" = "Задачи";
@@ -6615,7 +6615,6 @@
 "settingsAutomationComesWith" = "Из руководства %1$@";
 "settingsAutomationCost" = "Стоимость";
 "settingsAutomationCostOnce" = "Запускается один раз — это один ход GM.";
-"settingsAutomationDateAndTime" = "Дата и время";
 "settingsAutomationDelete" = "Удалить";
 "settingsAutomationDeleteForGood" = "Удалить насовсем";
 "settingsAutomationDeliveryCancelled" = "Отменено";
@@ -6646,6 +6645,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "Выполнение рабочего процесса завершено";
 "settingsAutomationEventWorkflowRunSucceeded" = "Выполнение рабочего процесса завершилось успешно";
 "settingsAutomationEventsPreview" = "- (сводка по каждому пришедшему событию)";
+"settingsAutomationFileNeedsPlace" = "Задание выполняется позже, поэтому его файлы должны быть сохранены на этом компьютере. Сначала сохраните картинку, потом добавьте.";
 "settingsAutomationFilterDiscordChannel" = "Канал или ветка (ID или ссылка)";
 "settingsAutomationFilterDiscordFrom" = "От кого (ID участника или упоминание, пусто — от любого)";
 "settingsAutomationFilterDiscordServer" = "Сервер (ID или ссылка на что-то на нём, пусто — любой)";
@@ -6671,6 +6671,7 @@
 "settingsAutomationFirstMateGets" = "Ваш GM получит";
 "settingsAutomationFri" = "Пт";
 "settingsAutomationFriday" = "Пятница";
+"settingsAutomationGoOn" = "Продолжить новое задание";
 "settingsAutomationHistory" = "История";
 "settingsAutomationInsert" = "Вставить";
 "settingsAutomationInsertDetail" = "Вставить данные расписания";
@@ -6744,6 +6745,7 @@
 "settingsAutomationPause" = "Поставить на паузу";
 "settingsAutomationPauseAll" = "Поставить все на паузу";
 "settingsAutomationPickDateTime" = "Выберите дату и время.";
+"settingsAutomationPickDay" = "Выберите день";
 "settingsAutomationPickDays" = "Выберите хотя бы один день.";
 "settingsAutomationPickEvent" = "Выберите, что должно произойти.";
 "settingsAutomationPickTime" = "Выберите время суток.";
@@ -6781,7 +6783,7 @@
 "settingsAutomationTimeTwice" = "Указывайте каждое время только один раз.";
 "settingsAutomationTimeZone" = "Часовой пояс";
 "settingsAutomationTimesApart" = "Оставляйте между соседними временами не меньше %1$@ мин.";
-"settingsAutomationTitle" = "Автоматизация";
+"settingsAutomationTitle" = "Автоматические задания";
 "settingsAutomationTue" = "Вт";
 "settingsAutomationTuesday" = "Вторник";
 "settingsAutomationTurnOn" = "Включить";
@@ -8178,6 +8180,7 @@
 "settingsLocalSeatModel" = "Модель";
 "settingsLocalSeatModelDescription" = "Идентификатор модели, которую отдаёт этот адрес, например %1$@.";
 "settingsLocalSeatModelLabel" = "Локальная модель";
+"settingsLocalSeatOff" = "Только в этой копии для разработки: на адрес ниже переходит лишь ваш GM; помощники работают как обычно. В готовом приложении этой настройки нет.";
 "settingsLocalSeatRun" = "Запускать GM на локальной модели";
 "settingsLocalSeatSaveFailed" = "Не удалось сохранить настройку локальной модели. Попробуйте снова.";
 "settingsMenuPaused" = "На паузе";
@@ -10518,6 +10521,8 @@
 "uiCardTaskRecord" = "Журнал задачи";
 "uiCardViews" = "Виды";
 "uiConsentNotNow" = "Не сейчас";
+"uiDayMonthAfter" = "Следующий месяц";
+"uiDayMonthBefore" = "Предыдущий месяц";
 "uiFileViewerNextPage" = "Следующая страница";
 "uiFileViewerNotViewable" = "Этот файл не PDF, не запись, не изображение и не звук, которые может показать просмотр. Сохраните его, чтобы открыть.";
 "uiFileViewerPage" = "Страница %1$@ из %2$@";

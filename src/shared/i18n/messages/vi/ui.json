@@ -52,6 +52,8 @@
   "uiCardTaskRecord": "Hồ sơ tác vụ",
   "uiCardViews": "Chế độ xem",
   "uiConsentNotNow": "Để sau",
+  "uiDayMonthAfter": "Tháng sau",
+  "uiDayMonthBefore": "Tháng trước",
   "uiFileViewerNextPage": "Trang tiếp theo",
   "uiFileViewerNotViewable": "Tệp này không phải PDF, bản ghi, ảnh hay âm thanh mà trình xem hiển thị được. Hãy lưu để mở nó.",
   "uiFileViewerPage": "Trang {page} trên {pages}",

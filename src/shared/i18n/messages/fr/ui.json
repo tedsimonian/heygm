@@ -58,6 +58,8 @@
   "uiCardTaskRecord": "Fiche de la tâche",
   "uiCardViews": "Vues",
   "uiConsentNotNow": "Pas maintenant",
+  "uiDayMonthAfter": "Mois suivant",
+  "uiDayMonthBefore": "Mois précédent",
   "uiFileViewerNextPage": "Page suivante",
   "uiFileViewerNotViewable": "Ce fichier n’est ni un PDF, ni un enregistrement, ni une image, ni un son que la visionneuse peut montrer. Enregistre-le pour l’ouvrir.",
   "uiFileViewerPage": "Page {page} sur {pages}",

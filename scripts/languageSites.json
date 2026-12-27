@@ -1660,7 +1660,6 @@
         ],
         "issues": [
           "div vertical overflow",
-          "span text: <local time>",
           "span text: <local time>"
         ]
       },
@@ -1706,11 +1705,9 @@
         "issues": [
           "data-settings-section horizontal overflow",
           "data-sharing-section horizontal overflow",
-          "data-update-command text: brew update && brew upgrade --cask tedsimonian/tap/heygm",
           "div horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "div text: Only this dev checkout: the first mate's seat alone moves to the endpoint below; crewmates route as usual. A packaged build has no such control.",
           "div vertical overflow",
           "div vertical overflow",
           "input placeholder: qwen3:8b"

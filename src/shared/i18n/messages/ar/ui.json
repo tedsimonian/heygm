@@ -67,6 +67,8 @@
   "uiCardTaskRecord": "سجل المهمة",
   "uiCardViews": "طرق العرض",
   "uiConsentNotNow": "ليس الآن",
+  "uiDayMonthAfter": "الشهر التالي",
+  "uiDayMonthBefore": "الشهر السابق",
   "uiFileViewerNextPage": "الصفحة التالية",
   "uiFileViewerNotViewable": "هذا الملف ليس ملف PDF أو تسجيلًا أو صورة أو صوتًا يستطيع العارض عرضه. احفظه لتفتحه.",
   "uiFileViewerPage": "الصفحة {page} من {pages}",

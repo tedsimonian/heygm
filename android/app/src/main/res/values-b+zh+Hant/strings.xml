@@ -4115,7 +4115,7 @@
     <string name="mergeButtonAfterFixing">修正錯誤後合併</string>
     <string name="mergeButtonAnyway">仍然合併</string>
     <string name="mergeButtonBatch">隨下一個批次合併</string>
-    <string name="mergeButtonBranch">合併分支</string>
+    <string name="mergeButtonBranch">加入遊戲</string>
     <string name="mergeButtonFailedChecks">檢查未通過仍合併</string>
     <string name="mergeButtonNotNow">暫時不要</string>
     <string name="mergeButtonOnceApproved">核准後合併</string>
@@ -4616,7 +4616,7 @@
     <string name="panelRetry">重試</string>
     <string name="panelSaidLineOpen">開啟 %1$s</string>
     <string name="panelSettingsAppearance">外觀</string>
-    <string name="panelSettingsAutomation">自動化</string>
+    <string name="panelSettingsAutomation">自動任務</string>
     <string name="panelSettingsCommunity">社群</string>
     <string name="panelSettingsDevices">裝置</string>
     <string name="panelSettingsGeneral">一般</string>
@@ -4632,7 +4632,7 @@
     <string name="panelStillWorking">仍在處理中</string>
     <string name="panelStoppedLine">這個面板停止繪製了。</string>
     <string name="panelTitleActivity">動態</string>
-    <string name="panelTitleAutomation">自動化</string>
+    <string name="panelTitleAutomation">自動任務</string>
     <string name="panelTitleBatches">批次</string>
     <string name="panelTitleKnowledge">知識</string>
     <string name="panelTitleTasks">任務</string>
@@ -7365,7 +7365,6 @@
     <plurals name="settingsAutomationCostWeek">
         <item quantity="other">每週約執行 %1$s 次。即使沒有變化，每次執行也是 GM 的一輪。</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">日期和時間</string>
     <string name="settingsAutomationDelete">刪除</string>
     <string name="settingsAutomationDeleteForGood">永久刪除</string>
     <string name="settingsAutomationDeliveryCancelled">已取消</string>
@@ -7396,6 +7395,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">工作流程執行完成</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">工作流程執行成功</string>
     <string name="settingsAutomationEventsPreview">- （每個到達事件的摘要）</string>
+    <string name="settingsAutomationFileNeedsPlace">任務稍後才執行，所以檔案必須儲存在這台電腦上。請先儲存圖片，再加入。</string>
     <string name="settingsAutomationFilterDiscordChannel">頻道或討論串（其 ID 或指向它的連結）</string>
     <string name="settingsAutomationFilterDiscordFrom">來自（成員 ID 或提及，留空表示任何人）</string>
     <string name="settingsAutomationFilterDiscordServer">伺服器（其 ID 或指向其中內容的連結，留空則為所有伺服器）</string>
@@ -7421,6 +7421,7 @@
     <string name="settingsAutomationFirstMateGets">你的 GM 會收到</string>
     <string name="settingsAutomationFri">週五</string>
     <string name="settingsAutomationFriday">星期五</string>
+    <string name="settingsAutomationGoOn">繼續你的新任務</string>
     <string name="settingsAutomationHistory">歷史紀錄</string>
     <string name="settingsAutomationInsert">插入</string>
     <string name="settingsAutomationInsertDetail">插入排程詳細資料</string>
@@ -7494,6 +7495,7 @@
     <string name="settingsAutomationPause">暫停</string>
     <string name="settingsAutomationPauseAll">全部暫停</string>
     <string name="settingsAutomationPickDateTime">選擇日期和時間。</string>
+    <string name="settingsAutomationPickDay">選擇日期</string>
     <string name="settingsAutomationPickDays">至少選擇一天。</string>
     <string name="settingsAutomationPickEvent">選擇發生什麼事。</string>
     <string name="settingsAutomationPickTime">選擇一天中的時間。</string>
@@ -7540,7 +7542,7 @@
     <string name="settingsAutomationTimeTwice">每個時間只能填寫一次。</string>
     <string name="settingsAutomationTimeZone">時區</string>
     <string name="settingsAutomationTimesApart">每個時間與下一個時間至少相隔 %1$s 分鐘。</string>
-    <string name="settingsAutomationTitle">自動化</string>
+    <string name="settingsAutomationTitle">自動任務</string>
     <string name="settingsAutomationTue">週二</string>
     <string name="settingsAutomationTuesday">星期二</string>
     <string name="settingsAutomationTurnOn">開啟</string>
@@ -9024,6 +9026,7 @@
     <string name="settingsLocalSeatModel">模型</string>
     <string name="settingsLocalSeatModelDescription">端點提供的模型 ID，例如 %1$s。</string>
     <string name="settingsLocalSeatModelLabel">本機模型</string>
+    <string name="settingsLocalSeatOff">僅限此開發副本：只有你的 GM 會改用下面的端點；助手照常運作。打包後的應用程式沒有這個設定。</string>
     <string name="settingsLocalSeatRun">讓你的 GM 在本機模型上運作</string>
     <string name="settingsLocalSeatSaveFailed">無法儲存本機模型設定。請再試一次。</string>
     <string name="settingsMenuPaused">已暫停</string>
@@ -11574,6 +11577,8 @@
     <string name="uiCardTaskRecord">任務紀錄</string>
     <string name="uiCardViews">檢視</string>
     <string name="uiConsentNotNow">暫時不要</string>
+    <string name="uiDayMonthAfter">下個月</string>
+    <string name="uiDayMonthBefore">上個月</string>
     <string name="uiFileViewerNextPage">下一頁</string>
     <string name="uiFileViewerNotViewable">這個檔案不是檢視器能顯示的 PDF、錄製內容、圖片或聲音。請儲存後再開啟。</string>
     <string name="uiFileViewerPage">第 %1$s 頁，共 %2$s 頁</string>

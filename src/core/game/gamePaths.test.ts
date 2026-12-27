@@ -114,6 +114,18 @@ describe("GamePaths", () => {
     expect(() => git(brought.path, "rev-parse", "--verify", "-q", "HEAD")).toThrow();
   });
 
+  it("commits an answer or a play before a merge, and only the game's own files", async () => {
+    const { path, paths } = await start();
+    await paths.change("r1", { step: { id: "idea", to: "passed" } });
+    await paths.change("r1", { played: { step: "prototype", how: "here" } });
+    writeFileSync(join(path, "mine.txt"), "mine");
+    expect(git(path, "status", "--porcelain")).toContain("game/journey.json");
+    await paths.keepBeforeLanding(join(path, "elsewhere"));
+    expect(git(path, "status", "--porcelain")).toContain("game/journey.json");
+    await paths.keepBeforeLanding(path);
+    expect(git(path, "status", "--porcelain")).toBe("?? mine.txt");
+  });
+
   it("leaves a page the person changed alone, and says which", async () => {
     const { paths, read, game } = await start();
     await paths.change("r1", { step: { id: "idea", to: "passed" } });

@@ -1318,6 +1318,20 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     expect(await git(task.repoDir, ["status", "--porcelain"])).toBe("");
   });
 
+  it("saves the app's own files first, so they never refuse the merge", async () => {
+    const { workspace } = await service();
+    const task = await workspace.createTaskWorktree("land4443");
+    await git(task.cwd, ["commit", "--allow-empty", "-m", "feat: branch work"]);
+    writeFileSync(join(task.repoDir, "README.md"), "written by the app\n");
+    workspace.bindBeforeLanding(async (dir) => {
+      await git(dir, ["commit", "-am", "docs: save"]);
+    });
+    await workspace.landTaskWork(task);
+    const subjects = await git(task.repoDir, ["log", "--format=%s"]);
+    expect(subjects).toContain("feat: branch work");
+    expect(subjects).toContain("docs: save");
+  });
+
   it("refuses a tracked edit in the repository before touching anything", async () => {
     const { workspace } = await service();
     const task = await workspace.createTaskWorktree("land4444");

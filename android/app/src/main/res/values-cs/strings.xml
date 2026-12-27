@@ -4493,7 +4493,7 @@
     <string name="mergeButtonAfterFixing">Sloučit po opravě chyb</string>
     <string name="mergeButtonAnyway">Přesto sloučit</string>
     <string name="mergeButtonBatch">Sloučit v další dávce</string>
-    <string name="mergeButtonBranch">Sloučit větev</string>
+    <string name="mergeButtonBranch">Přidat do hry</string>
     <string name="mergeButtonFailedChecks">Sloučit i přes selhané kontroly</string>
     <string name="mergeButtonNotNow">Teď ne</string>
     <string name="mergeButtonOnceApproved">Sloučit po schválení</string>
@@ -5042,7 +5042,7 @@
     <string name="panelRetry">Zkusit znovu</string>
     <string name="panelSaidLineOpen">Otevřít %1$s</string>
     <string name="panelSettingsAppearance">Vzhled</string>
-    <string name="panelSettingsAutomation">Automatizace</string>
+    <string name="panelSettingsAutomation">Automatické úkoly</string>
     <string name="panelSettingsCommunity">Komunita</string>
     <string name="panelSettingsDevices">Zařízení</string>
     <string name="panelSettingsGeneral">Obecné</string>
@@ -5058,7 +5058,7 @@
     <string name="panelStillWorking">Ještě se na tom pracuje</string>
     <string name="panelStoppedLine">Tento panel se přestal vykreslovat.</string>
     <string name="panelTitleActivity">Aktivita</string>
-    <string name="panelTitleAutomation">Automatizace</string>
+    <string name="panelTitleAutomation">Automatické úkoly</string>
     <string name="panelTitleBatches">Dávky</string>
     <string name="panelTitleKnowledge">Znalosti</string>
     <string name="panelTitleTasks">Úkoly</string>
@@ -8112,7 +8112,6 @@
         <item quantity="many">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</item>
         <item quantity="other">Běží asi %1$skrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Datum a čas</string>
     <string name="settingsAutomationDelete">Smazat</string>
     <string name="settingsAutomationDeleteForGood">Trvale smazat</string>
     <string name="settingsAutomationDeliveryCancelled">Odvoláno</string>
@@ -8143,6 +8142,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Běh workflow skončí</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Běh workflow uspěje</string>
     <string name="settingsAutomationEventsPreview">- (shrnutí každé události, která dorazila)</string>
+    <string name="settingsAutomationFileNeedsPlace">Úkol běží později, takže jeho soubory musí být uložené v tomto počítači. Nejdřív obrázek uložte, pak ho přidejte.</string>
     <string name="settingsAutomationFilterDiscordChannel">Kanál nebo vlákno (jeho ID nebo odkaz na něj)</string>
     <string name="settingsAutomationFilterDiscordFrom">Od (ID člena nebo zmínka o něm, prázdné pro kohokoli)</string>
     <string name="settingsAutomationFilterDiscordServer">Server (jeho ID nebo odkaz na místo v něm, prázdné pro každý)</string>
@@ -8168,6 +8168,7 @@
     <string name="settingsAutomationFirstMateGets">Váš GM dostane</string>
     <string name="settingsAutomationFri">Pá</string>
     <string name="settingsAutomationFriday">Pátek</string>
+    <string name="settingsAutomationGoOn">Pokračovat v novém úkolu</string>
     <string name="settingsAutomationHistory">Historie</string>
     <string name="settingsAutomationInsert">Vložit</string>
     <string name="settingsAutomationInsertDetail">Vložit údaj z časového plánu</string>
@@ -8241,6 +8242,7 @@
     <string name="settingsAutomationPause">Pozastavit</string>
     <string name="settingsAutomationPauseAll">Pozastavit vše</string>
     <string name="settingsAutomationPickDateTime">Vyberte datum a čas.</string>
+    <string name="settingsAutomationPickDay">Vyberte den</string>
     <string name="settingsAutomationPickDays">Vyberte aspoň jeden den.</string>
     <string name="settingsAutomationPickEvent">Vyberte, co se má stát.</string>
     <string name="settingsAutomationPickTime">Vyberte čas.</string>
@@ -8296,7 +8298,7 @@
     <string name="settingsAutomationTimeTwice">Každý čas zadejte jen jednou.</string>
     <string name="settingsAutomationTimeZone">Časové pásmo</string>
     <string name="settingsAutomationTimesApart">Mezi jednotlivými časy nechte aspoň %1$s min.</string>
-    <string name="settingsAutomationTitle">Automatizace</string>
+    <string name="settingsAutomationTitle">Automatické úkoly</string>
     <string name="settingsAutomationTue">Út</string>
     <string name="settingsAutomationTuesday">Úterý</string>
     <string name="settingsAutomationTurnOn">Zapnout</string>
@@ -9867,6 +9869,7 @@
     <string name="settingsLocalSeatModel">Model</string>
     <string name="settingsLocalSeatModelDescription">ID modelu, který koncový bod poskytuje, například %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Místní model</string>
+    <string name="settingsLocalSeatOff">Jen v této vývojářské kopii: na koncový bod níže přejde pouze váš GM; pomocníci jedou jako obvykle. Hotová aplikace toto nastavení nemá.</string>
     <string name="settingsLocalSeatRun">Provozovat GM na místním modelu</string>
     <string name="settingsLocalSeatSaveFailed">Nastavení místního modelu se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="settingsMenuPaused">Pozastaveno</string>
@@ -12627,6 +12630,8 @@
     <string name="uiCardTaskRecord">Záznam úkolu</string>
     <string name="uiCardViews">Zobrazení</string>
     <string name="uiConsentNotNow">Teď ne</string>
+    <string name="uiDayMonthAfter">Další měsíc</string>
+    <string name="uiDayMonthBefore">Předchozí měsíc</string>
     <string name="uiFileViewerNextPage">Další stránka</string>
     <string name="uiFileViewerNotViewable">Tento soubor není PDF, záznam, obrázek ani zvuk, který prohlížeč umí zobrazit. Chcete-li ho otevřít, uložte ho.</string>
     <string name="uiFileViewerPage">Stránka %1$s z %2$s</string>

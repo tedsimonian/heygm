@@ -137233,37 +137233,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeButtonBranch() {
     switch (currentLanguage()) {
       case "ar":
-        return `دمج الفرع`;
+        return `أضفه إلى اللعبة`;
       case "cs":
-        return `Sloučit větev`;
+        return `Přidat do hry`;
       case "de":
-        return `Branch zusammenführen`;
+        return `Ins Spiel aufnehmen`;
       case "es":
-        return `Fusionar la rama`;
+        return `Añadirlo al juego`;
       case "fr":
-        return `Fusionner la branche`;
+        return `L’ajouter au jeu`;
       case "ja":
-        return `ブランチをマージ`;
+        return `ゲームに入れる`;
       case "ko":
-        return `분기 병합`;
+        return `게임에 넣기`;
       case "pl":
-        return `Scal gałąź`;
+        return `Dodaj do gry`;
       case "pt-BR":
-        return `Mesclar o branch`;
+        return `Adicionar ao jogo`;
       case "ru":
-        return `Слить ветку`;
+        return `Добавить в игру`;
       case "vi":
-        return `Gộp nhánh`;
+        return `Thêm vào game`;
       case "zh-Hans":
-        return `合并分支`;
+        return `加入游戏`;
       case "zh-Hant":
-        return `合併分支`;
+        return `加入遊戲`;
       case "en-XA":
-        return `[Ṁéŕĝé ţĥé ƀŕáñçĥ ~~~~~~]`;
+        return `[Åðð îţ ţö ţĥé ĝáɱé ~~~~~~]`;
       case "ar-XB":
-        return `‮Merge the branch‬`;
+        return `‮Add it to the game‬`;
     }
-    return `Merge the branch`;
+    return `Add it to the game`;
   }
   function mergeButtonFailedChecks() {
     switch (currentLanguage()) {
@@ -148321,37 +148321,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelSettingsAutomation() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأتمتة`;
+        return `المهام التلقائية`;
       case "cs":
-        return `Automatizace`;
+        return `Automatické úkoly`;
       case "de":
-        return `Automatisierung`;
+        return `Automatische Aufgaben`;
       case "es":
-        return `Automatización`;
+        return `Tareas automáticas`;
       case "fr":
-        return `Automatisation`;
+        return `Tâches automatiques`;
       case "ja":
-        return `自動化`;
+        return `自動ジョブ`;
       case "ko":
-        return `자동화`;
+        return `자동 작업`;
       case "pl":
-        return `Automatyzacja`;
+        return `Automatyczne zadania`;
       case "pt-BR":
-        return `Automação`;
+        return `Tarefas automáticas`;
       case "ru":
-        return `Автоматизация`;
+        return `Автоматические задания`;
       case "vi":
-        return `Tự động hóa`;
+        return `Việc tự động`;
       case "zh-Hans":
-        return `自动化`;
+        return `自动任务`;
       case "zh-Hant":
-        return `自動化`;
+        return `自動任務`;
       case "en-XA":
-        return `[Åûţöɱáţîöñ ~~~~]`;
+        return `[Åûţöɱáţîç ĵöƀš ~~~~~]`;
       case "ar-XB":
-        return `‮Automation‬`;
+        return `‮Automatic jobs‬`;
     }
-    return `Automation`;
+    return `Automatic jobs`;
   }
   function panelSettingsCommunity() {
     switch (currentLanguage()) {
@@ -148881,37 +148881,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelTitleAutomation() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأتمتة`;
+        return `المهام التلقائية`;
       case "cs":
-        return `Automatizace`;
+        return `Automatické úkoly`;
       case "de":
-        return `Automatisierung`;
+        return `Automatische Aufgaben`;
       case "es":
-        return `Automatización`;
+        return `Tareas automáticas`;
       case "fr":
-        return `Automatisation`;
+        return `Tâches automatiques`;
       case "ja":
-        return `自動化`;
+        return `自動ジョブ`;
       case "ko":
-        return `자동화`;
+        return `자동 작업`;
       case "pl":
-        return `Automatyzacja`;
+        return `Automatyczne zadania`;
       case "pt-BR":
-        return `Automação`;
+        return `Tarefas automáticas`;
       case "ru":
-        return `Автоматизация`;
+        return `Автоматические задания`;
       case "vi":
-        return `Tự động hóa`;
+        return `Việc tự động`;
       case "zh-Hans":
-        return `自动化`;
+        return `自动任务`;
       case "zh-Hant":
-        return `自動化`;
+        return `自動任務`;
       case "en-XA":
-        return `[Åûţöɱáţîöñ ~~~~]`;
+        return `[Åûţöɱáţîç ĵöƀš ~~~~~]`;
       case "ar-XB":
-        return `‮Automation‬`;
+        return `‮Automatic jobs‬`;
     }
-    return `Automation`;
+    return `Automatic jobs`;
   }
   function panelTitleBatches() {
     switch (currentLanguage()) {
@@ -216461,41 +216461,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Runs about ${count} times a week. Each run is a GM turn, even when nothing changed.`;
     }
   }
-  function settingsAutomationDateAndTime() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التاريخ والوقت`;
-      case "cs":
-        return `Datum a čas`;
-      case "de":
-        return `Datum und Uhrzeit`;
-      case "es":
-        return `Fecha y hora`;
-      case "fr":
-        return `Date et heure`;
-      case "ja":
-        return `日付と時刻`;
-      case "ko":
-        return `날짜와 시간`;
-      case "pl":
-        return `Data i godzina`;
-      case "pt-BR":
-        return `Data e horário`;
-      case "ru":
-        return `Дата и время`;
-      case "vi":
-        return `Ngày và giờ`;
-      case "zh-Hans":
-        return `日期和时间`;
-      case "zh-Hant":
-        return `日期和時間`;
-      case "en-XA":
-        return `[Ðáţé áñð ţîɱé ~~~~~]`;
-      case "ar-XB":
-        return `‮Date and time‬`;
-    }
-    return `Date and time`;
-  }
   function settingsAutomationDelete() {
     switch (currentLanguage()) {
       case "ar":
@@ -217548,6 +217513,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `- (a summary of each event that arrived)`;
   }
+  function settingsAutomationFileNeedsPlace() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعمل المهمة لاحقًا، لذا يجب أن تكون ملفاتها محفوظة على هذا الحاسوب. احفظ الصورة أولًا ثم أضفها.`;
+      case "cs":
+        return `Úkol běží později, takže jeho soubory musí být uložené v tomto počítači. Nejdřív obrázek uložte, pak ho přidejte.`;
+      case "de":
+        return `Eine Aufgabe läuft später, also müssen ihre Dateien auf diesem Computer gespeichert sein. Speichere das Bild zuerst und füge es dann hinzu.`;
+      case "es":
+        return `Una tarea se ejecuta más tarde, así que sus archivos deben estar guardados en este ordenador. Guarda primero la imagen y luego añádela.`;
+      case "fr":
+        return `Une tâche s’exécute plus tard : ses fichiers doivent être enregistrés sur cet ordinateur. Enregistrez d’abord l’image, puis ajoutez-la.`;
+      case "ja":
+        return `ジョブは後で動くので、ファイルはこのコンピューターに保存されている必要があります。先に画像を保存してから追加してください。`;
+      case "ko":
+        return `작업은 나중에 실행되므로 파일이 이 컴퓨터에 저장되어 있어야 합니다. 그림을 먼저 저장한 뒤 추가하세요.`;
+      case "pl":
+        return `Zadanie działa później, więc jego pliki muszą być zapisane na tym komputerze. Najpierw zapisz obraz, a potem go dodaj.`;
+      case "pt-BR":
+        return `Uma tarefa roda mais tarde, então os arquivos dela precisam estar salvos neste computador. Salve a imagem primeiro e depois adicione.`;
+      case "ru":
+        return `Задание выполняется позже, поэтому его файлы должны быть сохранены на этом компьютере. Сначала сохраните картинку, потом добавьте.`;
+      case "vi":
+        return `Việc này chạy sau, nên tệp của nó phải được lưu trên máy tính này. Hãy lưu ảnh trước rồi thêm vào.`;
+      case "zh-Hans":
+        return `任务稍后才运行，所以文件必须保存在这台电脑上。请先保存图片，再添加。`;
+      case "zh-Hant":
+        return `任務稍後才執行，所以檔案必須儲存在這台電腦上。請先儲存圖片，再加入。`;
+      case "en-XA":
+        return `[Å ĵöƀ ŕûñš ļáţéŕ, šö îţš ƒîļéš ɱûšţ ƀé šáṽéð öñ ţĥîš çöɱþûţéŕ. Šáṽé ţĥé þîçţûŕé ƒîŕšţ, ţĥéñ áðð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A job runs later, so its files must be saved on this computer. Save the picture first, then add it.‬`;
+    }
+    return `A job runs later, so its files must be saved on this computer. Save the picture first, then add it.`;
+  }
   function settingsAutomationFilterDiscordChannel() {
     switch (currentLanguage()) {
       case "ar":
@@ -218422,6 +218422,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Friday‬`;
     }
     return `Friday`;
+  }
+  function settingsAutomationGoOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تابع مهمتك الجديدة`;
+      case "cs":
+        return `Pokračovat v novém úkolu`;
+      case "de":
+        return `Mit der neuen Aufgabe weitermachen`;
+      case "es":
+        return `Seguir con tu tarea nueva`;
+      case "fr":
+        return `Continuer votre nouvelle tâche`;
+      case "ja":
+        return `新しいジョブの続き`;
+      case "ko":
+        return `새 작업 이어서 하기`;
+      case "pl":
+        return `Wróć do nowego zadania`;
+      case "pt-BR":
+        return `Continuar sua nova tarefa`;
+      case "ru":
+        return `Продолжить новое задание`;
+      case "vi":
+        return `Tiếp tục việc mới`;
+      case "zh-Hans":
+        return `继续你的新任务`;
+      case "zh-Hant":
+        return `繼續你的新任務`;
+      case "en-XA":
+        return `[Ĝö öñ ŵîţĥ ýöûŕ ñéŵ ĵöƀ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go on with your new job‬`;
+    }
+    return `Go on with your new job`;
   }
   function settingsAutomationHistory() {
     switch (currentLanguage()) {
@@ -221002,6 +221037,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pick a date and time.`;
   }
+  function settingsAutomationPickDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر يومًا`;
+      case "cs":
+        return `Vyberte den`;
+      case "de":
+        return `Tag wählen`;
+      case "es":
+        return `Elige un día`;
+      case "fr":
+        return `Choisir un jour`;
+      case "ja":
+        return `日を選ぶ`;
+      case "ko":
+        return `날짜 선택`;
+      case "pl":
+        return `Wybierz dzień`;
+      case "pt-BR":
+        return `Escolha um dia`;
+      case "ru":
+        return `Выберите день`;
+      case "vi":
+        return `Chọn ngày`;
+      case "zh-Hans":
+        return `选择日期`;
+      case "zh-Hant":
+        return `選擇日期`;
+      case "en-XA":
+        return `[Þîçķ á ðáý ~~~~]`;
+      case "ar-XB":
+        return `‮Pick a day‬`;
+    }
+    return `Pick a day`;
+  }
   function settingsAutomationPickDays() {
     switch (currentLanguage()) {
       case "ar":
@@ -222708,37 +222778,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `الأتمتة`;
+        return `المهام التلقائية`;
       case "cs":
-        return `Automatizace`;
+        return `Automatické úkoly`;
       case "de":
-        return `Automatisierung`;
+        return `Automatische Aufgaben`;
       case "es":
-        return `Automatización`;
+        return `Tareas automáticas`;
       case "fr":
-        return `Automatisation`;
+        return `Tâches automatiques`;
       case "ja":
-        return `自動化`;
+        return `自動ジョブ`;
       case "ko":
-        return `자동화`;
+        return `자동 작업`;
       case "pl":
-        return `Automatyzacja`;
+        return `Automatyczne zadania`;
       case "pt-BR":
-        return `Automação`;
+        return `Tarefas automáticas`;
       case "ru":
-        return `Автоматизация`;
+        return `Автоматические задания`;
       case "vi":
-        return `Tự động hóa`;
+        return `Việc tự động`;
       case "zh-Hans":
-        return `自动化`;
+        return `自动任务`;
       case "zh-Hant":
-        return `自動化`;
+        return `自動任務`;
       case "en-XA":
-        return `[Åûţöɱáţîöñ ~~~~]`;
+        return `[Åûţöɱáţîç ĵöƀš ~~~~~]`;
       case "ar-XB":
-        return `‮Automation‬`;
+        return `‮Automatic jobs‬`;
     }
-    return `Automation`;
+    return `Automatic jobs`;
   }
   function settingsAutomationTue() {
     switch (currentLanguage()) {
@@ -276034,6 +276104,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Local model‬`;
     }
     return `Local model`;
+  }
+  function settingsLocalSeatOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في نسخة التطوير هذه فقط: ينتقل GM وحده إلى نقطة الاتصال أدناه، ويعمل المساعدون كالمعتاد. لا يوجد هذا الخيار في التطبيق النهائي.`;
+      case "cs":
+        return `Jen v této vývojářské kopii: na koncový bod níže přejde pouze váš GM; pomocníci jedou jako obvykle. Hotová aplikace toto nastavení nemá.`;
+      case "de":
+        return `Nur in dieser Entwicklerversion: Allein dein GM wechselt zum Endpunkt unten; Helfer laufen wie gewohnt. Eine fertige App hat diese Einstellung nicht.`;
+      case "es":
+        return `Solo en esta copia de desarrollo: únicamente tu GM pasa al punto de conexión de abajo; los ayudantes siguen como siempre. La app empaquetada no tiene este control.`;
+      case "fr":
+        return `Uniquement dans cette copie de développement : seul votre GM passe au point d’accès ci-dessous ; les assistants suivent leur route habituelle. L’app empaquetée n’a pas ce réglage.`;
+      case "ja":
+        return `この開発用コピーのみ：下のエンドポイントに移るのは GM だけで、ヘルパーは通常どおり動きます。配布版にこの設定はありません。`;
+      case "ko":
+        return `이 개발용 사본에서만: GM만 아래 엔드포인트로 옮겨 가고 도우미는 평소처럼 작동합니다. 배포된 앱에는 이 설정이 없습니다.`;
+      case "pl":
+        return `Tylko w tej wersji deweloperskiej: jedynie twój GM przechodzi na punkt końcowy poniżej; pomocnicy działają jak zwykle. Gotowa aplikacja nie ma tego ustawienia.`;
+      case "pt-BR":
+        return `Só nesta cópia de desenvolvimento: apenas o seu GM passa para o endpoint abaixo; os ajudantes seguem como sempre. O app empacotado não tem este controle.`;
+      case "ru":
+        return `Только в этой копии для разработки: на адрес ниже переходит лишь ваш GM; помощники работают как обычно. В готовом приложении этой настройки нет.`;
+      case "vi":
+        return `Chỉ trong bản phát triển này: riêng GM của bạn chuyển sang điểm cuối bên dưới; các trợ thủ chạy như thường lệ. Bản đóng gói không có tùy chọn này.`;
+      case "zh-Hans":
+        return `仅限此开发副本：只有你的 GM 会改用下面的端点；助手照常运行。打包后的应用没有这个设置。`;
+      case "zh-Hant":
+        return `僅限此開發副本：只有你的 GM 會改用下面的端點；助手照常運作。打包後的應用程式沒有這個設定。`;
+      case "en-XA":
+        return `[Öñļý ţĥîš ðéṽ çĥéçķöûţ: ýöûŕ ĜṀ áļöñé ɱöṽéš ţö ţĥé éñðþöîñţ ƀéļöŵ; ĥéļþéŕš ŕöûţé áš ûšûáļ. Å þáçķáĝéð ƀûîļð ĥáš ñö šûçĥ çöñţŕöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.‬`;
+    }
+    return `Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.`;
   }
   function settingsLocalSeatRun() {
     switch (currentLanguage()) {
@@ -367900,6 +368005,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not now`;
   }
+  function uiDayMonthAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشهر التالي`;
+      case "cs":
+        return `Další měsíc`;
+      case "de":
+        return `Nächster Monat`;
+      case "es":
+        return `Mes siguiente`;
+      case "fr":
+        return `Mois suivant`;
+      case "ja":
+        return `次の月`;
+      case "ko":
+        return `다음 달`;
+      case "pl":
+        return `Następny miesiąc`;
+      case "pt-BR":
+        return `Próximo mês`;
+      case "ru":
+        return `Следующий месяц`;
+      case "vi":
+        return `Tháng sau`;
+      case "zh-Hans":
+        return `下个月`;
+      case "zh-Hant":
+        return `下個月`;
+      case "en-XA":
+        return `[Ţĥé ɱöñţĥ áƒţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮The month after‬`;
+    }
+    return `The month after`;
+  }
+  function uiDayMonthBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشهر السابق`;
+      case "cs":
+        return `Předchozí měsíc`;
+      case "de":
+        return `Vorheriger Monat`;
+      case "es":
+        return `Mes anterior`;
+      case "fr":
+        return `Mois précédent`;
+      case "ja":
+        return `前の月`;
+      case "ko":
+        return `이전 달`;
+      case "pl":
+        return `Poprzedni miesiąc`;
+      case "pt-BR":
+        return `Mês anterior`;
+      case "ru":
+        return `Предыдущий месяц`;
+      case "vi":
+        return `Tháng trước`;
+      case "zh-Hans":
+        return `上个月`;
+      case "zh-Hant":
+        return `上個月`;
+      case "en-XA":
+        return `[Ţĥé ɱöñţĥ ƀéƒöŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮The month before‬`;
+    }
+    return `The month before`;
+  }
   function uiFileViewerNextPage() {
     switch (currentLanguage()) {
       case "ar":
@@ -387875,7 +388050,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationCostOnce,
     settingsAutomationCostWatch,
     settingsAutomationCostWeek,
-    settingsAutomationDateAndTime,
     settingsAutomationDelete,
     settingsAutomationDeleteForGood,
     settingsAutomationDeliveryCancelled,
@@ -387906,6 +388080,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationEventWorkflowRunFinished,
     settingsAutomationEventWorkflowRunSucceeded,
     settingsAutomationEventsPreview,
+    settingsAutomationFileNeedsPlace,
     settingsAutomationFilterDiscordChannel,
     settingsAutomationFilterDiscordFrom,
     settingsAutomationFilterDiscordServer,
@@ -387931,6 +388106,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationFirstMateGets,
     settingsAutomationFri,
     settingsAutomationFriday,
+    settingsAutomationGoOn,
     settingsAutomationHistory,
     settingsAutomationInsert,
     settingsAutomationInsertDetail,
@@ -388004,6 +388180,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationPause,
     settingsAutomationPauseAll,
     settingsAutomationPickDateTime,
+    settingsAutomationPickDay,
     settingsAutomationPickDays,
     settingsAutomationPickEvent,
     settingsAutomationPickTime,
@@ -389470,6 +389647,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLocalSeatModel,
     settingsLocalSeatModelDescription,
     settingsLocalSeatModelLabel,
+    settingsLocalSeatOff,
     settingsLocalSeatRun,
     settingsLocalSeatSaveFailed,
     settingsMenuPaused,
@@ -391880,6 +392058,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardTaskRecord,
     uiCardViews,
     uiConsentNotNow,
+    uiDayMonthAfter,
+    uiDayMonthBefore,
     uiFileViewerNextPage,
     uiFileViewerNotViewable,
     uiFileViewerPage,
@@ -397707,7 +397887,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationCostOnce": [],
     "settingsAutomationCostWatch": ["count", "perHour"],
     "settingsAutomationCostWeek": ["count"],
-    "settingsAutomationDateAndTime": [],
     "settingsAutomationDelete": [],
     "settingsAutomationDeleteForGood": [],
     "settingsAutomationDeliveryCancelled": [],
@@ -397738,6 +397917,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationEventWorkflowRunFinished": [],
     "settingsAutomationEventWorkflowRunSucceeded": [],
     "settingsAutomationEventsPreview": [],
+    "settingsAutomationFileNeedsPlace": [],
     "settingsAutomationFilterDiscordChannel": [],
     "settingsAutomationFilterDiscordFrom": [],
     "settingsAutomationFilterDiscordServer": [],
@@ -397763,6 +397943,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationFirstMateGets": [],
     "settingsAutomationFri": [],
     "settingsAutomationFriday": [],
+    "settingsAutomationGoOn": [],
     "settingsAutomationHistory": [],
     "settingsAutomationInsert": [],
     "settingsAutomationInsertDetail": [],
@@ -397836,6 +398017,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationPause": [],
     "settingsAutomationPauseAll": [],
     "settingsAutomationPickDateTime": [],
+    "settingsAutomationPickDay": [],
     "settingsAutomationPickDays": [],
     "settingsAutomationPickEvent": [],
     "settingsAutomationPickTime": [],
@@ -399302,6 +399484,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLocalSeatModel": [],
     "settingsLocalSeatModelDescription": ["model"],
     "settingsLocalSeatModelLabel": [],
+    "settingsLocalSeatOff": [],
     "settingsLocalSeatRun": [],
     "settingsLocalSeatSaveFailed": [],
     "settingsMenuPaused": [],
@@ -401712,6 +401895,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardTaskRecord": [],
     "uiCardViews": [],
     "uiConsentNotNow": [],
+    "uiDayMonthAfter": [],
+    "uiDayMonthBefore": [],
     "uiFileViewerNextPage": [],
     "uiFileViewerNotViewable": [],
     "uiFileViewerPage": ["page", "pages"],

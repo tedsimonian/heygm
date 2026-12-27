@@ -120,6 +120,17 @@ export class GamePaths {
     await this.change(repoId, { set: { gamePlan: "yes" }, step: { id: "plan", to: "passed" } });
   }
 
+  /**
+   * Commits what the path wrote since the last step, before a task's work is
+   * merged into the folder at `path`: an answer or a play not committed yet
+   * would otherwise refuse the merge.
+   */
+  async keepBeforeLanding(path: string): Promise<void> {
+    const repo = this.projects().find((one) => one.path === path);
+    if (!repo || (await this.read(repo)).kind !== "journey") return;
+    await this.inTurn(repo.id, (now) => this.keep(now));
+  }
+
   /** Copies a picture or any other file on this computer, or a pasted one, into the game's `art` folder. */
   addPicture(repoId: string, from: string | PastedFile, mine: boolean): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {

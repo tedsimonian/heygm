@@ -18,6 +18,13 @@
   }
 }
 
+/* The lowest window keeps the question and its answers; the strip of names and counts waits for room. */
+@media (max-height: 560px) {
+  [data-card-facts] {
+    display: none !important;
+  }
+}
+
 /* A card at rest shows its question and one way out. Pointing at it, finding
    in it and its size come forward with the pointer or the keyboard; a touch
    screen, which has neither, always shows them. */

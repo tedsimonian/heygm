@@ -262,6 +262,8 @@ export class WorkspaceService {
   /** Each project's tracked file names at the commit last read (`projectFileNames`). */
   private readonly fileNames = new Map<string, { sha: string; names: Promise<string[]> }>();
 
+  private beforeLanding: (repoDir: string) => Promise<void> = async () => {};
+
   constructor(
     private readonly paths: WorkspacePaths,
     private readonly options: WorkspaceServiceOptions = {},
@@ -1190,6 +1192,11 @@ export class WorkspaceService {
     }
   }
 
+  /** Binds what saves the app's own files in a project's folder before a merge reads that folder. */
+  bindBeforeLanding(save: (repoDir: string) => Promise<void>): void {
+    this.beforeLanding = save;
+  }
+
   /**
    * Lands a finished task's branch into the branch work goes into, whichever
    * branch the folder has checked out. Deliberately forge-agnostic: pure
@@ -1205,6 +1212,7 @@ export class WorkspaceService {
     beforeDispatch?: (head?: string) => string | undefined,
   ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
+    await this.beforeLanding(repoDir);
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
       () => "",
