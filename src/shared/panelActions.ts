@@ -8,7 +8,7 @@ import {
   resetLayout,
 } from "./panelArrangement";
 import { withPanelProjects } from "./panelProjects";
-import { type Layout, PANEL_PROJECTS_MAX } from "./preferences";
+import { isPanelHidden, type Layout, PANEL_PROJECTS_MAX } from "./preferences";
 
 /**
  * Settings → Panels' move, hide, show, More pick and reset of one panel: one
@@ -162,8 +162,12 @@ export const panelLines = {
               ...(neighbour && v.below !== undefined ? { below: neighbour.id } : {}),
             });
       }
-      // A panel that is hidden until asked for shows only by a saved `false`.
-      if (v.visible !== undefined) next.hiddenPanels[surface.id] = !v.visible;
+      if (v.visible === false) next.hiddenPanels[surface.id] = true;
+      else if (v.visible === true) {
+        delete next.hiddenPanels[surface.id];
+        // A list that is hidden until asked for shows only by a saved `false`.
+        if (isPanelHidden(next, surface.id)) next.hiddenPanels[surface.id] = false;
+      }
       if (projects !== undefined) return [withPanelProjects(next, surface.id, projects)];
       return [next];
     },
