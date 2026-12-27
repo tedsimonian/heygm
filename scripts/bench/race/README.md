@@ -128,6 +128,20 @@ The first version had no one-way lines, so both its runs changed the game's rule
 
 What this does not show: two runs a side, one small game, one kind of AI, no blind judges, and not the cost of the GM's turn, which is the same on both sides.
 
+### 2026-12-27, editors for a game whose lists hang together (`jobs/linked/`)
+
+A noodle shop of ingredients, dishes, guests and things that happen. No example in the guide is like it, and the marks were written before any run. Claude Sonnet, thousands of tokens above an empty helper's.
+
+| Side | Runs | Lines added |
+|---|---|---|
+| Plain AI, building its own editor | 30, 29 | 434, 454 |
+| With the `game-editors` skill, links and rows | 20, 19 | 450, 289 |
+
+**About a third fewer tokens.** Both runs made one editor for each list, picked from the game's own lists, and named the three things this game can do when it rains; no link or value was wrong when read by the app. Opened in the app, a new dish, a guest who orders it, one press from guest to dish, and a third effect for the rain all reached the game's files, and the changed game played on without an error.
+Plain AI's editors do much the same, by its own report; they were not opened or marked here, and each needs Python and a terminal window or a file to double-click.
+
+What this does not show: two runs a side, one small game, one kind of AI, no blind judges. The editors were pressed by a script, not a person.
+
 ### 2026-12-27, questions that show pictures
 
 Typed is the page above: eight questions in words. Both sides asked first, so plain AI was not run again. Six new people were written by Claude Opus, which had not seen the pages; Claude Sonnet asked, answered and built; two Claude Opus judges a pair saw them in opposite orders. Points are out of 20, one number a judge.

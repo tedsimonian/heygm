@@ -126,6 +126,7 @@ export function Rows({ field, value, onEdit, readPicture }: RowsProps) {
                     flex: 1,
                     minWidth: 0,
                     display: "grid",
+                    alignItems: "end",
                     gridTemplateColumns: "repeat(auto-fit, minmax(min(130px, 100%), 1fr))",
                     gap: "var(--space-2) var(--space-3)",
                   }}

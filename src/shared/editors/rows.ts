@@ -77,7 +77,10 @@ const filled = (row: Json, fields: readonly Field[]): Json =>
 export function newRow(field: Field): Json {
   const [first] = field.fields ?? [];
   if (first && isBare(field)) return firstValue(first);
-  return ofKind(field, {}, field.kinds?.[0]?.value);
+  const row = ofKind(field, {}, field.kinds?.[0]?.value);
+  const at = placeOf(field.weight ?? "");
+  // A row that weighs nothing would never come up, and nobody would see why.
+  return at.length > 0 && !valueAt(row, at) ? (withValue(row, at, 1) ?? row) : row;
 }
 
 /** The row as another kind: what both kinds have stays, and what only the old one had goes. */

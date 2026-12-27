@@ -450,6 +450,10 @@ describe("links and rows", () => {
         fields: [{ key: "/", label: "Card", kind: "text" }],
       }),
     ).toBe("");
+    // One drawn by weight can come up at once.
+    const foes = editor.components[2];
+    const loot = foes && "fields" in foes ? foes.fields[0] : undefined;
+    expect(loot && newRow(loot)).toEqual({ item: "", odds: 1 });
     expect(shownAs(does, [{ do: "burn" }, { do: "give" }])).toBe("Burn, Give an item");
   });
 
