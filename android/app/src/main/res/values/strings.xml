@@ -4241,7 +4241,7 @@
     <string name="mergeButtonAfterFixing">Merge after fixing errors</string>
     <string name="mergeButtonAnyway">Merge anyway</string>
     <string name="mergeButtonBatch">Merge in the next batch</string>
-    <string name="mergeButtonBranch">Merge the branch</string>
+    <string name="mergeButtonBranch">Add it to the game</string>
     <string name="mergeButtonFailedChecks">Merge with failed checks</string>
     <string name="mergeButtonNotNow">Not now</string>
     <string name="mergeButtonOnceApproved">Merge once approved</string>
@@ -4758,7 +4758,7 @@
     <string name="panelRetry">Retry</string>
     <string name="panelSaidLineOpen">Open %1$s</string>
     <string name="panelSettingsAppearance">Appearance</string>
-    <string name="panelSettingsAutomation">Automation</string>
+    <string name="panelSettingsAutomation">Automatic jobs</string>
     <string name="panelSettingsCommunity">Community</string>
     <string name="panelSettingsDevices">Devices</string>
     <string name="panelSettingsGeneral">General</string>
@@ -4774,7 +4774,7 @@
     <string name="panelStillWorking">Still working on this</string>
     <string name="panelStoppedLine">This panel stopped drawing.</string>
     <string name="panelTitleActivity">Activity</string>
-    <string name="panelTitleAutomation">Automation</string>
+    <string name="panelTitleAutomation">Automatic jobs</string>
     <string name="panelTitleBatches">Batches</string>
     <string name="panelTitleKnowledge">Knowledge</string>
     <string name="panelTitleTasks">Tasks</string>
@@ -7614,7 +7614,6 @@
         <item quantity="one">Runs about once a week. Each run is a GM turn, even when nothing changed.</item>
         <item quantity="other">Runs about %1$s times a week. Each run is a GM turn, even when nothing changed.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Date and time</string>
     <string name="settingsAutomationDelete">Delete</string>
     <string name="settingsAutomationDeleteForGood">Delete for good</string>
     <string name="settingsAutomationDeliveryCancelled">Cancelled</string>
@@ -7645,6 +7644,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">A workflow run finishes</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">A workflow run succeeds</string>
     <string name="settingsAutomationEventsPreview">- (a summary of each event that arrived)</string>
+    <string name="settingsAutomationFileNeedsPlace">A job runs later, so its files must be saved on this computer. Save the picture first, then add it.</string>
     <string name="settingsAutomationFilterDiscordChannel">Channel or thread (its ID or a link to it)</string>
     <string name="settingsAutomationFilterDiscordFrom">From (a member\'s ID or mention, empty for anyone)</string>
     <string name="settingsAutomationFilterDiscordServer">Server (its ID or a link into it, empty for every one)</string>
@@ -7670,6 +7670,7 @@
     <string name="settingsAutomationFirstMateGets">Your GM gets</string>
     <string name="settingsAutomationFri">Fri</string>
     <string name="settingsAutomationFriday">Friday</string>
+    <string name="settingsAutomationGoOn">Go on with your new job</string>
     <string name="settingsAutomationHistory">History</string>
     <string name="settingsAutomationInsert">Insert</string>
     <string name="settingsAutomationInsertDetail">Insert schedule detail</string>
@@ -7743,6 +7744,7 @@
     <string name="settingsAutomationPause">Pause</string>
     <string name="settingsAutomationPauseAll">Pause all</string>
     <string name="settingsAutomationPickDateTime">Pick a date and time.</string>
+    <string name="settingsAutomationPickDay">Pick a day</string>
     <string name="settingsAutomationPickDays">Pick at least one day.</string>
     <string name="settingsAutomationPickEvent">Pick what happens.</string>
     <string name="settingsAutomationPickTime">Pick a time of day.</string>
@@ -7792,7 +7794,7 @@
     <string name="settingsAutomationTimeTwice">Give each time only once.</string>
     <string name="settingsAutomationTimeZone">Time zone</string>
     <string name="settingsAutomationTimesApart">Keep each time at least %1$s minutes from the next.</string>
-    <string name="settingsAutomationTitle">Automation</string>
+    <string name="settingsAutomationTitle">Automatic jobs</string>
     <string name="settingsAutomationTue">Tue</string>
     <string name="settingsAutomationTuesday">Tuesday</string>
     <string name="settingsAutomationTurnOn">Turn on</string>
@@ -9305,6 +9307,7 @@
     <string name="settingsLocalSeatModel">Model</string>
     <string name="settingsLocalSeatModelDescription">The model id the endpoint serves, such as %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Local model</string>
+    <string name="settingsLocalSeatOff">Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.</string>
     <string name="settingsLocalSeatRun">Run your GM on a local model</string>
     <string name="settingsLocalSeatSaveFailed">The local model setting could not be saved. Try again.</string>
     <string name="settingsMenuPaused">Paused</string>
@@ -11904,6 +11907,8 @@
     <string name="uiCardTaskRecord">Task record</string>
     <string name="uiCardViews">Views</string>
     <string name="uiConsentNotNow">Not now</string>
+    <string name="uiDayMonthAfter">The month after</string>
+    <string name="uiDayMonthBefore">The month before</string>
     <string name="uiFileViewerNextPage">Next page</string>
     <string name="uiFileViewerNotViewable">This file is not a PDF, recording, picture or sound the viewer can show. Save it to open it.</string>
     <string name="uiFileViewerPage">Page %1$s of %2$s</string>

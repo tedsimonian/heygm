@@ -73,7 +73,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
     actions: [
       {
         id: "land-it",
-        label: "Merge the branch",
+        label: "Add it to the game",
         variant: "primary",
         default: true,
         effect: SETTLE_MERGE,
@@ -99,7 +99,7 @@ test("a card script calling inf.action for a settle at mount does not settle the
       .toMatchObject({ status: "active", closedReason: null });
 
     // The captain's own click, on the host's chrome, still settles it.
-    await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
+    await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     await expect
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId), {
         timeout: 30_000,

@@ -134,7 +134,7 @@ describe("FirstmateAgent", () => {
     // The person keeps both lists open; they start closed.
     settings.setLayout({
       collapsedPanels: {},
-      hiddenPanels: { activity: false, now: false },
+      hiddenPanels: { activity: false, now: false, automation: false },
       placements: {},
     });
     await agent.converse("switch to light");

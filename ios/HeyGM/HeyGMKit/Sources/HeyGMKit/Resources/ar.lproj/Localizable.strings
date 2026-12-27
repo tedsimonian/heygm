@@ -3726,7 +3726,7 @@
 "mergeButtonAfterFixing" = "الدمج بعد إصلاح الأخطاء";
 "mergeButtonAnyway" = "الدمج على أي حال";
 "mergeButtonBatch" = "الدمج في الدفعة التالية";
-"mergeButtonBranch" = "دمج الفرع";
+"mergeButtonBranch" = "أضفه إلى اللعبة";
 "mergeButtonFailedChecks" = "الدمج مع الفحوصات الفاشلة";
 "mergeButtonNotNow" = "ليس الآن";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
@@ -4179,7 +4179,7 @@
 "panelRetry" = "إعادة المحاولة";
 "panelSaidLineOpen" = "فتح %1$@";
 "panelSettingsAppearance" = "المظهر";
-"panelSettingsAutomation" = "الأتمتة";
+"panelSettingsAutomation" = "المهام التلقائية";
 "panelSettingsCommunity" = "المجتمع";
 "panelSettingsDevices" = "الأجهزة";
 "panelSettingsGeneral" = "عام";
@@ -4195,7 +4195,7 @@
 "panelStillWorking" = "لا يزال العمل على هذا جاريًا";
 "panelStoppedLine" = "توقفت هذه اللوحة عن الرسم.";
 "panelTitleActivity" = "النشاط";
-"panelTitleAutomation" = "الأتمتة";
+"panelTitleAutomation" = "المهام التلقائية";
 "panelTitleBatches" = "الدفعات";
 "panelTitleKnowledge" = "المعرفة";
 "panelTitleTasks" = "المهام";
@@ -6607,7 +6607,6 @@
 "settingsAutomationComesWith" = "يأتي مع %1$@";
 "settingsAutomationCost" = "التكلفة";
 "settingsAutomationCostOnce" = "يعمل مرة واحدة، في جولة واحدة لـ GM.";
-"settingsAutomationDateAndTime" = "التاريخ والوقت";
 "settingsAutomationDelete" = "حذف";
 "settingsAutomationDeleteForGood" = "حذف نهائي";
 "settingsAutomationDeliveryCancelled" = "أُلغيت";
@@ -6638,6 +6637,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "ينتهي تشغيل سير عمل";
 "settingsAutomationEventWorkflowRunSucceeded" = "ينجح تشغيل سير عمل";
 "settingsAutomationEventsPreview" = "- (ملخص لكل حدث وصل)";
+"settingsAutomationFileNeedsPlace" = "تعمل المهمة لاحقًا، لذا يجب أن تكون ملفاتها محفوظة على هذا الحاسوب. احفظ الصورة أولًا ثم أضفها.";
 "settingsAutomationFilterDiscordChannel" = "القناة أو السلسلة (معرّفها أو رابط إليها)";
 "settingsAutomationFilterDiscordFrom" = "من (معرّف عضو أو إشارة إليه، فارغ لأي شخص)";
 "settingsAutomationFilterDiscordServer" = "الخادم (معرّفه أو رابط إلى مكان فيه، اتركه فارغًا لكل الخوادم)";
@@ -6663,6 +6663,7 @@
 "settingsAutomationFirstMateGets" = "ما يتلقاه GM";
 "settingsAutomationFri" = "جمعة";
 "settingsAutomationFriday" = "الجمعة";
+"settingsAutomationGoOn" = "تابع مهمتك الجديدة";
 "settingsAutomationHistory" = "السجل";
 "settingsAutomationInsert" = "إدراج";
 "settingsAutomationInsertDetail" = "إدراج تفصيلة من الجدول";
@@ -6736,6 +6737,7 @@
 "settingsAutomationPause" = "إيقاف مؤقت";
 "settingsAutomationPauseAll" = "إيقاف الكل مؤقتًا";
 "settingsAutomationPickDateTime" = "اختر تاريخًا ووقتًا.";
+"settingsAutomationPickDay" = "اختر يومًا";
 "settingsAutomationPickDays" = "اختر يومًا واحدًا على الأقل.";
 "settingsAutomationPickEvent" = "اختر ما يحدث.";
 "settingsAutomationPickTime" = "اختر وقتًا من اليوم.";
@@ -6773,7 +6775,7 @@
 "settingsAutomationTimeTwice" = "اذكر كل وقت مرة واحدة فقط.";
 "settingsAutomationTimeZone" = "المنطقة الزمنية";
 "settingsAutomationTimesApart" = "اترك %1$@ دقيقة على الأقل بين كل وقت والذي يليه.";
-"settingsAutomationTitle" = "الأتمتة";
+"settingsAutomationTitle" = "المهام التلقائية";
 "settingsAutomationTue" = "ثلاثاء";
 "settingsAutomationTuesday" = "الثلاثاء";
 "settingsAutomationTurnOn" = "تشغيل";
@@ -8170,6 +8172,7 @@
 "settingsLocalSeatModel" = "النموذج";
 "settingsLocalSeatModelDescription" = "معرّف النموذج الذي تقدّمه نقطة الاتصال، مثل %1$@.";
 "settingsLocalSeatModelLabel" = "النموذج المحلي";
+"settingsLocalSeatOff" = "في نسخة التطوير هذه فقط: ينتقل GM وحده إلى نقطة الاتصال أدناه، ويعمل المساعدون كالمعتاد. لا يوجد هذا الخيار في التطبيق النهائي.";
 "settingsLocalSeatRun" = "تشغيل GM على نموذج محلي";
 "settingsLocalSeatSaveFailed" = "تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.";
 "settingsMenuPaused" = "متوقف مؤقتًا";
@@ -10489,6 +10492,8 @@
 "uiCardTaskRecord" = "سجل المهمة";
 "uiCardViews" = "طرق العرض";
 "uiConsentNotNow" = "ليس الآن";
+"uiDayMonthAfter" = "الشهر التالي";
+"uiDayMonthBefore" = "الشهر السابق";
 "uiFileViewerNextPage" = "الصفحة التالية";
 "uiFileViewerNotViewable" = "هذا الملف ليس ملف PDF أو تسجيلًا أو صورة أو صوتًا يستطيع العارض عرضه. احفظه لتفتحه.";
 "uiFileViewerPage" = "الصفحة %1$@ من %2$@";

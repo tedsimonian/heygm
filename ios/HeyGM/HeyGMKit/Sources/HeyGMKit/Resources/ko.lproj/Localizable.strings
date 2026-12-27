@@ -3726,7 +3726,7 @@
 "mergeButtonAfterFixing" = "오류를 고친 뒤 병합";
 "mergeButtonAnyway" = "그래도 병합";
 "mergeButtonBatch" = "다음 일괄 끌어오기 요청으로 병합";
-"mergeButtonBranch" = "분기 병합";
+"mergeButtonBranch" = "게임에 넣기";
 "mergeButtonFailedChecks" = "실패한 검사가 있어도 병합";
 "mergeButtonNotNow" = "나중에";
 "mergeButtonOnceApproved" = "승인되면 병합";
@@ -4179,7 +4179,7 @@
 "panelRetry" = "다시 시도";
 "panelSaidLineOpen" = "%1$@ 열기";
 "panelSettingsAppearance" = "모양";
-"panelSettingsAutomation" = "자동화";
+"panelSettingsAutomation" = "자동 작업";
 "panelSettingsCommunity" = "커뮤니티";
 "panelSettingsDevices" = "기기";
 "panelSettingsGeneral" = "일반";
@@ -4195,7 +4195,7 @@
 "panelStillWorking" = "아직 작업 중이에요";
 "panelStoppedLine" = "이 패널이 그리기를 멈췄어요.";
 "panelTitleActivity" = "활동";
-"panelTitleAutomation" = "자동화";
+"panelTitleAutomation" = "자동 작업";
 "panelTitleBatches" = "일괄 끌어오기 요청";
 "panelTitleKnowledge" = "지식";
 "panelTitleTasks" = "작업";
@@ -6607,7 +6607,6 @@
 "settingsAutomationComesWith" = "%1$@ 런북과 함께 제공";
 "settingsAutomationCost" = "비용";
 "settingsAutomationCostOnce" = "한 번 실행돼요. GM의 차례 한 번이에요.";
-"settingsAutomationDateAndTime" = "날짜와 시간";
 "settingsAutomationDelete" = "삭제";
 "settingsAutomationDeleteForGood" = "영구 삭제";
 "settingsAutomationDeliveryCancelled" = "취소됨";
@@ -6638,6 +6637,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "워크플로 실행이 끝남";
 "settingsAutomationEventWorkflowRunSucceeded" = "워크플로 실행이 성공함";
 "settingsAutomationEventsPreview" = "- (도착한 각 이벤트의 요약)";
+"settingsAutomationFileNeedsPlace" = "작업은 나중에 실행되므로 파일이 이 컴퓨터에 저장되어 있어야 합니다. 그림을 먼저 저장한 뒤 추가하세요.";
 "settingsAutomationFilterDiscordChannel" = "채널 또는 스레드(ID 또는 해당 링크)";
 "settingsAutomationFilterDiscordFrom" = "보낸 사람(멤버 ID 또는 멘션, 비우면 누구나)";
 "settingsAutomationFilterDiscordServer" = "서버(ID 또는 서버 안의 링크, 비워 두면 모든 서버)";
@@ -6663,6 +6663,7 @@
 "settingsAutomationFirstMateGets" = "GM이 받는 것";
 "settingsAutomationFri" = "금";
 "settingsAutomationFriday" = "금요일";
+"settingsAutomationGoOn" = "새 작업 이어서 하기";
 "settingsAutomationHistory" = "기록";
 "settingsAutomationInsert" = "넣기";
 "settingsAutomationInsertDetail" = "일정 정보 넣기";
@@ -6736,6 +6737,7 @@
 "settingsAutomationPause" = "일시 정지";
 "settingsAutomationPauseAll" = "모두 일시 정지";
 "settingsAutomationPickDateTime" = "날짜와 시간을 고르세요.";
+"settingsAutomationPickDay" = "날짜 선택";
 "settingsAutomationPickDays" = "요일을 하나 이상 고르세요.";
 "settingsAutomationPickEvent" = "어떤 일이 일어날 때인지 고르세요.";
 "settingsAutomationPickTime" = "하루 중 시간을 고르세요.";
@@ -6773,7 +6775,7 @@
 "settingsAutomationTimeTwice" = "같은 시간은 한 번만 넣어 주세요.";
 "settingsAutomationTimeZone" = "시간대";
 "settingsAutomationTimesApart" = "각 시간은 다음 시간과 %1$@분 이상 떨어뜨려 주세요.";
-"settingsAutomationTitle" = "자동화";
+"settingsAutomationTitle" = "자동 작업";
 "settingsAutomationTue" = "화";
 "settingsAutomationTuesday" = "화요일";
 "settingsAutomationTurnOn" = "켜기";
@@ -8170,6 +8172,7 @@
 "settingsLocalSeatModel" = "모델";
 "settingsLocalSeatModelDescription" = "엔드포인트가 제공하는 모델 ID예요. 예: %1$@";
 "settingsLocalSeatModelLabel" = "로컬 모델";
+"settingsLocalSeatOff" = "이 개발용 사본에서만: GM만 아래 엔드포인트로 옮겨 가고 도우미는 평소처럼 작동합니다. 배포된 앱에는 이 설정이 없습니다.";
 "settingsLocalSeatRun" = "GM을 로컬 모델에서 실행";
 "settingsLocalSeatSaveFailed" = "로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.";
 "settingsMenuPaused" = "일시 정지됨";
@@ -10491,6 +10494,8 @@
 "uiCardTaskRecord" = "작업 기록";
 "uiCardViews" = "보기";
 "uiConsentNotNow" = "나중에";
+"uiDayMonthAfter" = "다음 달";
+"uiDayMonthBefore" = "이전 달";
 "uiFileViewerNextPage" = "다음 페이지";
 "uiFileViewerNotViewable" = "이 파일은 보기에서 보여 줄 수 있는 PDF, 녹화본, 사진, 소리가 아니에요. 저장해서 여세요.";
 "uiFileViewerPage" = "%2$@페이지 중 %1$@페이지";

@@ -3726,7 +3726,7 @@
 "mergeButtonAfterFixing" = "Merge after fixing errors";
 "mergeButtonAnyway" = "Merge anyway";
 "mergeButtonBatch" = "Merge in the next batch";
-"mergeButtonBranch" = "Merge the branch";
+"mergeButtonBranch" = "Add it to the game";
 "mergeButtonFailedChecks" = "Merge with failed checks";
 "mergeButtonNotNow" = "Not now";
 "mergeButtonOnceApproved" = "Merge once approved";
@@ -4179,7 +4179,7 @@
 "panelRetry" = "Retry";
 "panelSaidLineOpen" = "Open %1$@";
 "panelSettingsAppearance" = "Appearance";
-"panelSettingsAutomation" = "Automation";
+"panelSettingsAutomation" = "Automatic jobs";
 "panelSettingsCommunity" = "Community";
 "panelSettingsDevices" = "Devices";
 "panelSettingsGeneral" = "General";
@@ -4195,7 +4195,7 @@
 "panelStillWorking" = "Still working on this";
 "panelStoppedLine" = "This panel stopped drawing.";
 "panelTitleActivity" = "Activity";
-"panelTitleAutomation" = "Automation";
+"panelTitleAutomation" = "Automatic jobs";
 "panelTitleBatches" = "Batches";
 "panelTitleKnowledge" = "Knowledge";
 "panelTitleTasks" = "Tasks";
@@ -6607,7 +6607,6 @@
 "settingsAutomationComesWith" = "Comes with %1$@";
 "settingsAutomationCost" = "Cost";
 "settingsAutomationCostOnce" = "Runs once, as one GM turn.";
-"settingsAutomationDateAndTime" = "Date and time";
 "settingsAutomationDelete" = "Delete";
 "settingsAutomationDeleteForGood" = "Delete for good";
 "settingsAutomationDeliveryCancelled" = "Cancelled";
@@ -6638,6 +6637,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "A workflow run finishes";
 "settingsAutomationEventWorkflowRunSucceeded" = "A workflow run succeeds";
 "settingsAutomationEventsPreview" = "- (a summary of each event that arrived)";
+"settingsAutomationFileNeedsPlace" = "A job runs later, so its files must be saved on this computer. Save the picture first, then add it.";
 "settingsAutomationFilterDiscordChannel" = "Channel or thread (its ID or a link to it)";
 "settingsAutomationFilterDiscordFrom" = "From (a member's ID or mention, empty for anyone)";
 "settingsAutomationFilterDiscordServer" = "Server (its ID or a link into it, empty for every one)";
@@ -6663,6 +6663,7 @@
 "settingsAutomationFirstMateGets" = "Your GM gets";
 "settingsAutomationFri" = "Fri";
 "settingsAutomationFriday" = "Friday";
+"settingsAutomationGoOn" = "Go on with your new job";
 "settingsAutomationHistory" = "History";
 "settingsAutomationInsert" = "Insert";
 "settingsAutomationInsertDetail" = "Insert schedule detail";
@@ -6736,6 +6737,7 @@
 "settingsAutomationPause" = "Pause";
 "settingsAutomationPauseAll" = "Pause all";
 "settingsAutomationPickDateTime" = "Pick a date and time.";
+"settingsAutomationPickDay" = "Pick a day";
 "settingsAutomationPickDays" = "Pick at least one day.";
 "settingsAutomationPickEvent" = "Pick what happens.";
 "settingsAutomationPickTime" = "Pick a time of day.";
@@ -6773,7 +6775,7 @@
 "settingsAutomationTimeTwice" = "Give each time only once.";
 "settingsAutomationTimeZone" = "Time zone";
 "settingsAutomationTimesApart" = "Keep each time at least %1$@ minutes from the next.";
-"settingsAutomationTitle" = "Automation";
+"settingsAutomationTitle" = "Automatic jobs";
 "settingsAutomationTue" = "Tue";
 "settingsAutomationTuesday" = "Tuesday";
 "settingsAutomationTurnOn" = "Turn on";
@@ -8170,6 +8172,7 @@
 "settingsLocalSeatModel" = "Model";
 "settingsLocalSeatModelDescription" = "The model id the endpoint serves, such as %1$@.";
 "settingsLocalSeatModelLabel" = "Local model";
+"settingsLocalSeatOff" = "Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.";
 "settingsLocalSeatRun" = "Run your GM on a local model";
 "settingsLocalSeatSaveFailed" = "The local model setting could not be saved. Try again.";
 "settingsMenuPaused" = "Paused";
@@ -10489,6 +10492,8 @@
 "uiCardTaskRecord" = "Task record";
 "uiCardViews" = "Views";
 "uiConsentNotNow" = "Not now";
+"uiDayMonthAfter" = "The month after";
+"uiDayMonthBefore" = "The month before";
 "uiFileViewerNextPage" = "Next page";
 "uiFileViewerNotViewable" = "This file is not a PDF, recording, picture or sound the viewer can show. Save it to open it.";
 "uiFileViewerPage" = "Page %1$@ of %2$@";

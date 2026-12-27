@@ -7,6 +7,7 @@ import type { Scenario } from "./mockProvider";
 
 export const STUDIO = {
   question: "Which night feels right for Moth Post?",
+  second: "How loud is the rain?",
   problem: "The rain helper has stopped",
   news: ["Wing sound is in", "Letters can get wet in rain"],
   areas: ["art", "story"],
@@ -23,7 +24,11 @@ const MINUTE = 60_000;
  */
 export function seedStudio(
   userDataDir: string,
-  { question = true, problem = true }: { question?: boolean; problem?: boolean } = {},
+  {
+    question = true,
+    second = false,
+    problem = true,
+  }: { question?: boolean; second?: boolean; problem?: boolean } = {},
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -89,6 +94,17 @@ export function seedStudio(
         "crewmate",
         [],
         `studio-working-${index}`,
+      );
+    if (second)
+      card(
+        "studio-second",
+        STUDIO.second,
+        "<p>Rain covers small sounds, such as a letter that falls.</p>",
+        "firstmate",
+        [
+          { id: "soft", label: "Keep it soft", default: true, variant: "primary" },
+          { id: "loud", label: "Make it loud" },
+        ],
       );
     if (question)
       card(

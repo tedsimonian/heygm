@@ -58,7 +58,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
   try {
     const { page } = app;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Automation", exact: true }).click();
+    await page.getByRole("tab", { name: "Automatic jobs", exact: true }).click();
     const tab = settingsSection(page, "automation");
     await pressKey(
       tab.locator(`[data-automation-row="${rule.id}"]`).getByRole("button").first(),

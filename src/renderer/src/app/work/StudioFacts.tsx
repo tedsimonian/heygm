@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useRef } from "react";
 import { useShellStore } from "../store";
 import { StudioTray } from "./StudioTray";
-import { openTray, useStudio, useStudioCards, useStudioTasks } from "./studio";
+import { openTray, type TrayKind, useStudio, useStudioCards, useStudioTasks } from "./studio";
 import { helpersOf } from "./studioCount";
 import "./work.css";
 
@@ -23,7 +23,7 @@ export function useStudioFacts() {
  * The three facts above the message box (docs/renderer.md, "The three
  * facts"): what needs the person, what went wrong, what is finished and what
  * is being worked on. Each is there only while it is true, and opens what it
- * counts.
+ * counts: the card itself when there is one, else the list.
  */
 export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
@@ -34,7 +34,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
     tone: "need" | "bad" | "done" | "work" | "rest",
     words: string,
     press: () => void,
-    opens?: "finished" | "working",
+    opens?: TrayKind,
   ) => (
     <button
       type="button"
@@ -49,16 +49,21 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
       {words}
     </button>
   );
-  const toggle = (which: "finished" | "working") => () =>
+  const toggle = (which: TrayKind) => () =>
     openTray(useStudio.getState().tray === which ? null : which);
-  const [ask] = asks;
-  const [problem] = problems;
+  // One card opens itself; several open the list of them, so each can be found and picked.
+  const cardsChip = (tone: "need" | "bad", words: string, cards: readonly { id: string }[]) => {
+    const [first] = cards;
+    if (!first) return null;
+    return cards.length === 1
+      ? chip(tone, words, () => focusCard(first.id))
+      : chip(tone, words, toggle(tone), tone);
+  };
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for a form's fields, and these are doors
     <div className="studio-facts" role="group" aria-label={m.shellFacts()} data-studio-facts="">
-      {ask && chip("need", m.shellFactNeedsYou({ count: asks.length }), () => focusCard(ask.id))}
-      {problem &&
-        chip("bad", m.shellFactProblem({ count: problems.length }), () => focusCard(problem.id))}
+      {cardsChip("need", m.shellFactNeedsYou({ count: asks.length }), asks)}
+      {cardsChip("bad", m.shellFactProblem({ count: problems.length }), problems)}
       {news.length > 0 &&
         chip(
           "done",
@@ -85,7 +90,5 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
 /** The list a fact opened, over the studio and under the message box. */
 export function StudioTrays({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
-  return tray ? (
-    <StudioTray tray={tray} news={facts.news} working={facts.working} resting={facts.resting} />
-  ) : null;
+  return tray ? <StudioTray tray={tray} {...facts} /> : null;
 }

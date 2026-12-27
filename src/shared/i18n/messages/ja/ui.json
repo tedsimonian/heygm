@@ -52,6 +52,8 @@
   "uiCardTaskRecord": "タスクの記録",
   "uiCardViews": "表示",
   "uiConsentNotNow": "今はしない",
+  "uiDayMonthAfter": "次の月",
+  "uiDayMonthBefore": "前の月",
   "uiFileViewerNextPage": "次のページ",
   "uiFileViewerNotViewable": "このファイルは、ビューアで表示できる PDF、録画、画像、サウンドではありません。保存して開いてください。",
   "uiFileViewerPage": "{page} / {pages} ページ",

@@ -415,7 +415,7 @@ export async function phoneSwipeCommand(core: Core, route: string): Promise<unkn
           },
           {
             id: "merge",
-            label: "Merge the branch",
+            label: "Add it to the game",
             default: true,
             effect: { kind: "merge", after: "close" },
           },

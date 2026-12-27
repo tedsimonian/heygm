@@ -61,6 +61,8 @@
   "uiCardTaskRecord": "Dziennik zadania",
   "uiCardViews": "Widoki",
   "uiConsentNotNow": "Nie teraz",
+  "uiDayMonthAfter": "Następny miesiąc",
+  "uiDayMonthBefore": "Poprzedni miesiąc",
   "uiFileViewerNextPage": "Następna strona",
   "uiFileViewerNotViewable": "Ten plik nie jest plikiem PDF, nagraniem, obrazem ani dźwiękiem, który podgląd potrafi pokazać. Zapisz go, żeby go otworzyć.",
   "uiFileViewerPage": "Strona {page} z {pages}",

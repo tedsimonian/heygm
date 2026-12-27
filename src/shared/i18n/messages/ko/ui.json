@@ -52,6 +52,8 @@
   "uiCardTaskRecord": "작업 기록",
   "uiCardViews": "보기",
   "uiConsentNotNow": "나중에",
+  "uiDayMonthAfter": "다음 달",
+  "uiDayMonthBefore": "이전 달",
   "uiFileViewerNextPage": "다음 페이지",
   "uiFileViewerNotViewable": "이 파일은 보기에서 보여 줄 수 있는 PDF, 녹화본, 사진, 소리가 아니에요. 저장해서 여세요.",
   "uiFileViewerPage": "{pages}페이지 중 {page}페이지",
