@@ -81,6 +81,7 @@
     "many": "{count} problemas",
     "other": "{count} problemas"
   },
+  "shellFactResting": "{count} en pausa",
   "shellFactWorking": "{count} en marcha",
   "shellFacts": "Ahora mismo",
   "shellFindDo": "Hacer algo",
@@ -257,6 +258,7 @@
   "shellWorkOpen": "Abrir este trabajo",
   "shellWorkOpenAll": "Ver todo el trabajo",
   "shellWorkProblems": "Problemas",
+  "shellWorkResting": "En pausa",
   "shellWorkShowAllAreas": "Mostrar todas las áreas",
   "shellWorkStepJoined": "Añadido al juego",
   "shellWorkStepReviewed": "Revisado por un segundo ayudante",

@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "正在保存...";
 "shellDiagnosticsTurnOff" = "关闭";
 "shellFactFinished" = "%1$@ 项完成";
+"shellFactResting" = "%1$@ 项休息中";
 "shellFactWorking" = "%1$@ 项进行中";
 "shellFacts" = "现在";
 "shellFindDo" = "做点什么";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "打开这项工作";
 "shellWorkOpenAll" = "查看全部工作";
 "shellWorkProblems" = "问题";
+"shellWorkResting" = "休息中";
 "shellWorkShowAllAreas" = "显示所有领域";
 "shellWorkStepJoined" = "已加入游戏";
 "shellWorkStepReviewed" = "由第二个助手检查";

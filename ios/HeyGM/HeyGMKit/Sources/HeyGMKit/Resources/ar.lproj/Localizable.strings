@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "جارٍ الحفظ...";
 "shellDiagnosticsTurnOff" = "إيقاف";
 "shellFactFinished" = "اكتمل: %1$@";
+"shellFactResting" = "في استراحة: %1$@";
 "shellFactWorking" = "قيد العمل: %1$@";
 "shellFacts" = "الآن";
 "shellFindDo" = "افعل شيئًا";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "فتح هذا العمل";
 "shellWorkOpenAll" = "عرض كل العمل";
 "shellWorkProblems" = "مشكلات";
+"shellWorkResting" = "في استراحة";
 "shellWorkShowAllAreas" = "عرض كل المجالات";
 "shellWorkStepJoined" = "أضيف إلى اللعبة";
 "shellWorkStepReviewed" = "راجعه مساعد ثانٍ";

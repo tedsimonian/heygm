@@ -11450,6 +11450,7 @@
         <item quantity="many">%1$s problemas</item>
         <item quantity="other">%1$s problemas</item>
     </plurals>
+    <string name="shellFactResting">%1$s em pausa</string>
     <string name="shellFactWorking">%1$s em andamento</string>
     <string name="shellFacts">Agora</string>
     <string name="shellFindDo">Fazer algo</string>
@@ -11623,6 +11624,7 @@
     <string name="shellWorkOpen">Abrir este trabalho</string>
     <string name="shellWorkOpenAll">Ver todo o trabalho</string>
     <string name="shellWorkProblems">Problemas</string>
+    <string name="shellWorkResting">Em pausa</string>
     <string name="shellWorkShowAllAreas">Mostrar todas as áreas</string>
     <string name="shellWorkStepJoined">Adicionado ao jogo</string>
     <string name="shellWorkStepReviewed">Conferido por um segundo ajudante</string>

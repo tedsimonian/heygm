@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "保存中...";
 "shellDiagnosticsTurnOff" = "オフにする";
 "shellFactFinished" = "%1$@件が完了";
+"shellFactResting" = "%1$@件が休憩中";
 "shellFactWorking" = "%1$@件が作業中";
 "shellFacts" = "いま";
 "shellFindDo" = "何かする";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "この作業を開く";
 "shellWorkOpenAll" = "すべての作業を見る";
 "shellWorkProblems" = "問題";
+"shellWorkResting" = "休憩中";
 "shellWorkShowAllAreas" = "すべての分野を表示";
 "shellWorkStepJoined" = "ゲームに追加";
 "shellWorkStepReviewed" = "別のヘルパーが確認";

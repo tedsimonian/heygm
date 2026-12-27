@@ -77,6 +77,7 @@
     "plural": "count",
     "other": "{count} 個問題"
   },
+  "shellFactResting": "{count} 項休息中",
   "shellFactWorking": "{count} 項進行中",
   "shellFacts": "現在",
   "shellFindDo": "做點什麼",
@@ -247,6 +248,7 @@
   "shellWorkOpen": "開啟這項工作",
   "shellWorkOpenAll": "查看全部工作",
   "shellWorkProblems": "問題",
+  "shellWorkResting": "休息中",
   "shellWorkShowAllAreas": "顯示所有領域",
   "shellWorkStepJoined": "已加入遊戲",
   "shellWorkStepReviewed": "由第二個助手檢查",

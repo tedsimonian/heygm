@@ -10148,6 +10148,7 @@ public enum PhoneMessages {
     public static func `shellFactFinished`(`count`: String) -> String { PhoneWords.format("shellFactFinished", [`count`]) }
     public static func `shellFactNeedsYou`(`count`: Int) -> String { PhoneWords.format("shellFactNeedsYou", [`count`]) }
     public static func `shellFactProblem`(`count`: Int) -> String { PhoneWords.format("shellFactProblem", [`count`]) }
+    public static func `shellFactResting`(`count`: String) -> String { PhoneWords.format("shellFactResting", [`count`]) }
     public static func `shellFactWorking`(`count`: String) -> String { PhoneWords.format("shellFactWorking", [`count`]) }
     public static func `shellFacts`() -> String { PhoneWords.format("shellFacts", []) }
     public static func `shellFindDo`() -> String { PhoneWords.format("shellFindDo", []) }
@@ -10309,6 +10310,7 @@ public enum PhoneMessages {
     public static func `shellWorkOpen`() -> String { PhoneWords.format("shellWorkOpen", []) }
     public static func `shellWorkOpenAll`() -> String { PhoneWords.format("shellWorkOpenAll", []) }
     public static func `shellWorkProblems`() -> String { PhoneWords.format("shellWorkProblems", []) }
+    public static func `shellWorkResting`() -> String { PhoneWords.format("shellWorkResting", []) }
     public static func `shellWorkShowAllAreas`() -> String { PhoneWords.format("shellWorkShowAllAreas", []) }
     public static func `shellWorkStepJoined`() -> String { PhoneWords.format("shellWorkStepJoined", []) }
     public static func `shellWorkStepReviewed`() -> String { PhoneWords.format("shellWorkStepReviewed", []) }
@@ -21322,6 +21324,7 @@ extension PhoneWords {
         "shellFactFinished": ["count"],
         "shellFactNeedsYou": ["count"],
         "shellFactProblem": ["count"],
+        "shellFactResting": ["count"],
         "shellFactWorking": ["count"],
         "shellFacts": [],
         "shellFindDo": [],
@@ -21483,6 +21486,7 @@ extension PhoneWords {
         "shellWorkOpen": [],
         "shellWorkOpenAll": [],
         "shellWorkProblems": [],
+        "shellWorkResting": [],
         "shellWorkShowAllAreas": [],
         "shellWorkStepJoined": [],
         "shellWorkStepReviewed": [],

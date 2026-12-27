@@ -23,6 +23,7 @@ import {
   linkedTaskKeys,
   nowRow,
   openGroup,
+  openRecordDetails,
   POINT_SUMMARY,
   projectSummary,
   recordAttention,
@@ -478,15 +479,15 @@ test("a task key and its Tasks row light each other, and every other key of that
     });
 
     await test.step("the card's own task's keys, in its head and its body, light too, and light the row", async () => {
-      // The summary card's own task is its author's.
-      const head = taskKeyLinks(shownCard(page, SUMMARY_CARD)).filter({ hasText: seeded.author });
+      // The summary card's own task is its author's, which the head names by its title.
+      const head = shownCard(page, SUMMARY_CARD).locator(`[data-card-task="${seeded.author}"]`);
       await expect(head).toHaveCount(1);
       await restOnRow(page, seeded.author);
       await expect(nowRow(page, seeded.author)).toHaveAttribute("data-now-lit", "");
-      await expect(head).toHaveAttribute("data-task-lit", "");
+      await expect(head).toHaveAttribute("data-lit", "");
       await expect(keyLinks(seeded.author)).toHaveAttribute("data-inf-lit", "");
       await page.mouse.move(4, 400);
-      await expect(head).not.toHaveAttribute("data-task-lit", "");
+      await expect(head).not.toHaveAttribute("data-lit", "");
       await restOnTaskKey(page, head);
       await expect(nowRow(page, seeded.author)).toHaveAttribute("data-now-lit", "");
     });
@@ -658,7 +659,8 @@ test("a task's record links every other task's key it shows, and its own links o
       await expect(taskKeyLinks(recordFact(page, "parent"))).toHaveText([work.parent.key]);
       await expect(taskKeyLinks(recordFact(page, "blocked-by"))).toHaveText([work.format.key]);
       await expect(taskKeyLinks(recordFact(page, "blocks"))).toHaveText([work.summary.key]);
-      // Its own key is drawn once, in its head, where only its project part links (#311).
+      // Its own key is drawn once, under Details, where only its project part links (#311).
+      await openRecordDetails(page);
       const own = taskKeyLinks(recordCard(page)).filter({ hasText: work.ledger.key });
       await expect(own).toHaveCount(1);
       await expect(own.getByRole("link")).toHaveText([projectPartOf(work.ledger.key)]);
@@ -755,11 +757,15 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
     const title = namedCardTitle(work.format.key, work.audit.key);
     await showCard(page, title);
     const head = shownCard(page, title).locator("[data-card-head]");
-    const headKey = taskKeyLinks(head.locator("[data-card-key]"));
+    const headKey = head.locator("[data-card-key] [data-card-task]");
+    const titleKey = taskKeyLinks(shownEntry(page).locator("[data-card-title]")).filter({
+      hasText: work.audit.key,
+    });
 
-    await test.step("the head leads with the card's own task's key, before the meta line and the model chip", async () => {
-      await expect(headKey).toHaveText([work.audit.key]);
-      await expect(head.locator("[data-card-meta]")).toHaveText(work.audit.title);
+    await test.step("the head leads with the card's own task by its name, never its key", async () => {
+      await expect(headKey).toHaveText([work.audit.title]);
+      await expect(headKey).toHaveAttribute("data-card-task", work.audit.key);
+      await expect(taskKeyLinks(head)).toHaveCount(0);
       await expect(taskKeyLinks(shownEntry(page).locator("[data-card-title]"))).toHaveText([
         work.format.key,
         work.audit.key,
@@ -771,8 +777,25 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
     // part hover previews the project, and the number part hover previews the
     // task", with the answers "Stronger project part" and "Open the task's
     // record, as a click on the whole key does now".
-    const projectPart = taskKeyPart(headKey, "project");
-    const numberPart = taskKeyPart(headKey, "number");
+    // The head names its task, so the two parts are read on the title's key.
+    const projectPart = taskKeyPart(titleKey, "project");
+    const numberPart = taskKeyPart(titleKey, "number");
+
+    await test.step("the name in the head opens the task's summary on a rest, and its record by pointer and by keys", async () => {
+      await restOnTaskKey(page, headKey);
+      await expect(keySummary(page)).toHaveAttribute("data-key-summary", work.audit.id);
+      const off = { x: 4, y: 400 };
+      await slidePointer(page, off, off, 1);
+      await expect(keySummary(page)).toHaveCount(0);
+      await headKey.click();
+      await expect(recordCard(page)).toHaveAttribute("data-task-record", work.audit.id);
+      await hideRecord(page).click();
+      await expect(shownCard(page, title)).toBeVisible();
+      await pressKey(headKey, "Enter");
+      await expect(recordCard(page)).toHaveAttribute("data-task-record", work.audit.id);
+      await hideRecord(page).click();
+      await expect(shownCard(page, title)).toBeVisible();
+    });
 
     await test.step("the key is two links: its project part at full strength, its number dim", async () => {
       await expect(projectPart).toHaveText(projectPartOf(work.audit.key));
@@ -1181,10 +1204,11 @@ test("a first mate card's head names its tasks' projects, each opening its summa
     const head = shownCard(page, FIRSTMATE_CARD).locator("[data-card-head]");
     const part = (key: string) => head.locator(`[data-project-key-part="${key}"]`);
 
-    await test.step("the head names both projects before first mate, and no task", async () => {
+    await test.step("the head names both projects, and no task", async () => {
       await expect(head.locator("[data-project-key-part]")).toHaveText(["APP", "WEB"]);
-      await expect(head.locator("[data-card-meta]")).toHaveText("GM");
-      await expect(head.locator("[data-task-key]")).toHaveCount(0);
+      // "Your GM asks" already says whose card it is.
+      await expect(head.locator("[data-card-meta]")).toHaveCount(0);
+      await expect(head.locator("[data-task-key], [data-card-task]")).toHaveCount(0);
     });
 
     await test.step("resting on a project part opens its project's summary and lights it", async () => {

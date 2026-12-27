@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "Saving...";
 "shellDiagnosticsTurnOff" = "Turn off";
 "shellFactFinished" = "%1$@ finished";
+"shellFactResting" = "%1$@ resting";
 "shellFactWorking" = "%1$@ working";
 "shellFacts" = "Right now";
 "shellFindDo" = "Do something";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "Open this work";
 "shellWorkOpenAll" = "See all work";
 "shellWorkProblems" = "Problems";
+"shellWorkResting" = "Resting";
 "shellWorkShowAllAreas" = "Show all areas";
 "shellWorkStepJoined" = "Added to the game";
 "shellWorkStepReviewed" = "Checked by a second helper";

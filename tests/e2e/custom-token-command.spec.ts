@@ -94,7 +94,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
       models: [{ id: "operator-model" }],
     });
     const f = customApiForm(page);
-    // Native type-ahead works without opening the macOS picker in the hidden test window.
+    // A letter opens the list on the choice it starts, and Tab takes it.
     await pressKey(f.authentication, "t");
     await pressKey(f.authentication, "Tab");
     await expect(f.tokenCommand).toBeVisible();

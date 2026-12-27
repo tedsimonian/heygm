@@ -11124,6 +11124,7 @@
         <item quantity="one">%1$s Problem</item>
         <item quantity="other">%1$s Probleme</item>
     </plurals>
+    <string name="shellFactResting">%1$s in Pause</string>
     <string name="shellFactWorking">%1$s in Arbeit</string>
     <string name="shellFacts">Gerade jetzt</string>
     <string name="shellFindDo">Etwas tun</string>
@@ -11294,6 +11295,7 @@
     <string name="shellWorkOpen">Diese Arbeit öffnen</string>
     <string name="shellWorkOpenAll">Alle Arbeiten ansehen</string>
     <string name="shellWorkProblems">Probleme</string>
+    <string name="shellWorkResting">Macht Pause</string>
     <string name="shellWorkShowAllAreas">Alle Bereiche zeigen</string>
     <string name="shellWorkStepJoined">Ins Spiel eingebaut</string>
     <string name="shellWorkStepReviewed">Von einem zweiten Helfer geprüft</string>

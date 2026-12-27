@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "Сохранение…";
 "shellDiagnosticsTurnOff" = "Выключить";
 "shellFactFinished" = "Готово: %1$@";
+"shellFactResting" = "На паузе: %1$@";
 "shellFactWorking" = "В работе: %1$@";
 "shellFacts" = "Сейчас";
 "shellFindDo" = "Сделать что-то";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "Открыть эту работу";
 "shellWorkOpenAll" = "Показать всю работу";
 "shellWorkProblems" = "Проблемы";
+"shellWorkResting" = "На паузе";
 "shellWorkShowAllAreas" = "Показать все области";
 "shellWorkStepJoined" = "Добавлено в игру";
 "shellWorkStepReviewed" = "Проверено вторым помощником";

@@ -83,6 +83,7 @@
     "many": "Problemy: {count}",
     "other": "Problemy: {count}"
   },
+  "shellFactResting": "Odpoczywa: {count}",
   "shellFactWorking": "W toku: {count}",
   "shellFacts": "Teraz",
   "shellFindDo": "Zrób coś",
@@ -262,6 +263,7 @@
   "shellWorkOpen": "Otwórz tę pracę",
   "shellWorkOpenAll": "Zobacz całą pracę",
   "shellWorkProblems": "Problemy",
+  "shellWorkResting": "Odpoczywa",
   "shellWorkShowAllAreas": "Pokaż wszystkie obszary",
   "shellWorkStepJoined": "Dodane do gry",
   "shellWorkStepReviewed": "Sprawdzone przez drugiego pomocnika",

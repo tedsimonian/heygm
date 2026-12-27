@@ -83,6 +83,7 @@
     "many": "Problémy: {count}",
     "other": "Problémy: {count}"
   },
+  "shellFactResting": "Odpočívá: {count}",
   "shellFactWorking": "Pracuje: {count}",
   "shellFacts": "Právě teď",
   "shellFindDo": "Něco udělat",
@@ -262,6 +263,7 @@
   "shellWorkOpen": "Otevřít tuto práci",
   "shellWorkOpenAll": "Zobrazit veškerou práci",
   "shellWorkProblems": "Problémy",
+  "shellWorkResting": "Odpočívá",
   "shellWorkShowAllAreas": "Zobrazit všechny oblasti",
   "shellWorkStepJoined": "Přidáno do hry",
   "shellWorkStepReviewed": "Zkontroloval druhý pomocník",

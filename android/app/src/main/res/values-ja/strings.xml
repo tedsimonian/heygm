@@ -10798,6 +10798,7 @@
     <plurals name="shellFactProblem">
         <item quantity="other">問題 %1$s件</item>
     </plurals>
+    <string name="shellFactResting">%1$s件が休憩中</string>
     <string name="shellFactWorking">%1$s件が作業中</string>
     <string name="shellFacts">いま</string>
     <string name="shellFindDo">何かする</string>
@@ -10965,6 +10966,7 @@
     <string name="shellWorkOpen">この作業を開く</string>
     <string name="shellWorkOpenAll">すべての作業を見る</string>
     <string name="shellWorkProblems">問題</string>
+    <string name="shellWorkResting">休憩中</string>
     <string name="shellWorkShowAllAreas">すべての分野を表示</string>
     <string name="shellWorkStepJoined">ゲームに追加</string>
     <string name="shellWorkStepReviewed">別のヘルパーが確認</string>

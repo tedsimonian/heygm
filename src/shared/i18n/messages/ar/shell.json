@@ -87,6 +87,7 @@
     "many": "مشكلات: {count}",
     "other": "مشكلات: {count}"
   },
+  "shellFactResting": "في استراحة: {count}",
   "shellFactWorking": "قيد العمل: {count}",
   "shellFacts": "الآن",
   "shellFindDo": "افعل شيئًا",
@@ -272,6 +273,7 @@
   "shellWorkOpen": "فتح هذا العمل",
   "shellWorkOpenAll": "عرض كل العمل",
   "shellWorkProblems": "مشكلات",
+  "shellWorkResting": "في استراحة",
   "shellWorkShowAllAreas": "عرض كل المجالات",
   "shellWorkStepJoined": "أضيف إلى اللعبة",
   "shellWorkStepReviewed": "راجعه مساعد ثانٍ",

@@ -44,6 +44,7 @@ import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
+import { type Maximized, widthMessage } from "./widthMessage";
 
 /**
  * The host side of bridge v2 (docs/ui-plugins.md, phase 1): one controller
@@ -442,19 +443,6 @@ export type FrameControllerDeps = {
 };
 
 const V = FRAME_BRIDGE_VERSION;
-
-/** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
-export type Maximized = "reading" | "preview";
-
-function widthMessage(width: CardWidth, maximized?: Maximized, picture?: number): HostMessage {
-  return {
-    fm: V,
-    type: "width",
-    width,
-    ...(maximized ? { maximized } : {}),
-    ...(picture === undefined ? {} : { picture }),
-  };
-}
 
 const hostUpdates = new Set<(controller: FrameController) => void>();
 

@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "儲存中…";
 "shellDiagnosticsTurnOff" = "關閉";
 "shellFactFinished" = "%1$@ 項完成";
+"shellFactResting" = "%1$@ 項休息中";
 "shellFactWorking" = "%1$@ 項進行中";
 "shellFacts" = "現在";
 "shellFindDo" = "做點什麼";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "開啟這項工作";
 "shellWorkOpenAll" = "查看全部工作";
 "shellWorkProblems" = "問題";
+"shellWorkResting" = "休息中";
 "shellWorkShowAllAreas" = "顯示所有領域";
 "shellWorkStepJoined" = "已加入遊戲";
 "shellWorkStepReviewed" = "由第二個助手檢查";

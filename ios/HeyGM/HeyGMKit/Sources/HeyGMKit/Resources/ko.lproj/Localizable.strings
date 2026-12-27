@@ -9819,6 +9819,7 @@
 "shellDiagnosticsSaving" = "저장 중...";
 "shellDiagnosticsTurnOff" = "끄기";
 "shellFactFinished" = "%1$@개 완료";
+"shellFactResting" = "%1$@개 쉬는 중";
 "shellFactWorking" = "%1$@개 작업 중";
 "shellFacts" = "지금";
 "shellFindDo" = "무언가 하기";
@@ -9977,6 +9978,7 @@
 "shellWorkOpen" = "이 작업 열기";
 "shellWorkOpenAll" = "모든 작업 보기";
 "shellWorkProblems" = "문제";
+"shellWorkResting" = "쉬는 중";
 "shellWorkShowAllAreas" = "모든 분야 보기";
 "shellWorkStepJoined" = "게임에 추가";
 "shellWorkStepReviewed" = "다른 도우미가 확인";

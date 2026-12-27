@@ -37389,6 +37389,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Saving`;
   }
+  function cardFileSizeB(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${size} بايت`;
+      case "cs":
+        return `${size} B`;
+      case "de":
+        return `${size} B`;
+      case "es":
+        return `${size} B`;
+      case "fr":
+        return `${size} o`;
+      case "ja":
+        return `${size} B`;
+      case "ko":
+        return `${size} B`;
+      case "pl":
+        return `${size} B`;
+      case "pt-BR":
+        return `${size} B`;
+      case "ru":
+        return `${size} Б`;
+      case "vi":
+        return `${size} B`;
+      case "zh-Hans":
+        return `${size} B`;
+      case "zh-Hant":
+        return `${size} B`;
+      case "en-XA":
+        return `[${size} Ɓ ~]`;
+      case "ar-XB":
+        return `${size}‮ B‬`;
+    }
+    return `${size} B`;
+  }
+  function cardFileSizeKb(input2) {
+    const size = input2.size;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${size} ك.ب`;
+      case "cs":
+        return `${size} kB`;
+      case "de":
+        return `${size} KB`;
+      case "es":
+        return `${size} KB`;
+      case "fr":
+        return `${size} Ko`;
+      case "ja":
+        return `${size} KB`;
+      case "ko":
+        return `${size} KB`;
+      case "pl":
+        return `${size} KB`;
+      case "pt-BR":
+        return `${size} KB`;
+      case "ru":
+        return `${size} КБ`;
+      case "vi":
+        return `${size} KB`;
+      case "zh-Hans":
+        return `${size} KB`;
+      case "zh-Hant":
+        return `${size} KB`;
+      case "en-XA":
+        return `[${size} ĶƁ ~]`;
+      case "ar-XB":
+        return `${size}‮ KB‬`;
+    }
+    return `${size} KB`;
+  }
   function cardFileView() {
     switch (currentLanguage()) {
       case "ar":
@@ -380582,6 +380654,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardFileSave,
     cardFileSaved,
     cardFileSaving,
+    cardFileSizeB,
+    cardFileSizeKb,
     cardFileView,
     cardFilesAll,
     cardFilesMore,
@@ -390339,6 +390413,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardFileSave": [],
     "cardFileSaved": ["savedAs"],
     "cardFileSaving": [],
+    "cardFileSizeB": ["size"],
+    "cardFileSizeKb": ["size"],
     "cardFileView": [],
     "cardFilesAll": ["count"],
     "cardFilesMore": ["count"],

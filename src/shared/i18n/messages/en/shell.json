@@ -79,6 +79,7 @@
     "one": "{count} problem",
     "other": "{count} problems"
   },
+  "shellFactResting": "{count} resting",
   "shellFactWorking": "{count} working",
   "shellFacts": "Right now",
   "shellFindDo": "Do something",
@@ -252,6 +253,7 @@
   "shellWorkOpen": "Open this work",
   "shellWorkOpenAll": "See all work",
   "shellWorkProblems": "Problems",
+  "shellWorkResting": "Resting",
   "shellWorkShowAllAreas": "Show all areas",
   "shellWorkStepJoined": "Added to the game",
   "shellWorkStepReviewed": "Checked by a second helper",

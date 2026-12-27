@@ -1007,7 +1007,12 @@ Only whole parts at the top of the body move, in the order they were written, so
 A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
 On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
 
-A picture shows whole beside the words and the choices: the window's height sets how tall it may stand (`pictureRoom`, `prototypeSrcdoc.ts`), from 160 to 560 px, and a resize sends the new height over the bridge, so the body is not built again.
+A picture shows whole beside the words and the choices:
+the window's height sets how tall it may stand (`pictureRoom`,
+`prototypeSrcdoc.ts`),
+from 160 to 560 px,
+and a resize sends the new height over the bridge,
+so the body is not built again.
 
 ### Card width
 

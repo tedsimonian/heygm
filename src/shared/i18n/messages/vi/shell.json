@@ -77,6 +77,7 @@
     "plural": "count",
     "other": "{count} vấn đề"
   },
+  "shellFactResting": "{count} đang nghỉ",
   "shellFactWorking": "{count} đang làm",
   "shellFacts": "Ngay lúc này",
   "shellFindDo": "Làm gì đó",
@@ -247,6 +248,7 @@
   "shellWorkOpen": "Mở công việc này",
   "shellWorkOpenAll": "Xem mọi công việc",
   "shellWorkProblems": "Vấn đề",
+  "shellWorkResting": "Đang nghỉ",
   "shellWorkShowAllAreas": "Hiện mọi mảng",
   "shellWorkStepJoined": "Đã thêm vào trò chơi",
   "shellWorkStepReviewed": "Trợ lý thứ hai đã kiểm tra",

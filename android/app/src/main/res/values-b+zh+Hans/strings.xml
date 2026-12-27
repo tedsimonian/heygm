@@ -10798,6 +10798,7 @@
     <plurals name="shellFactProblem">
         <item quantity="other">%1$s 个问题</item>
     </plurals>
+    <string name="shellFactResting">%1$s 项休息中</string>
     <string name="shellFactWorking">%1$s 项进行中</string>
     <string name="shellFacts">现在</string>
     <string name="shellFindDo">做点什么</string>
@@ -10965,6 +10966,7 @@
     <string name="shellWorkOpen">打开这项工作</string>
     <string name="shellWorkOpenAll">查看全部工作</string>
     <string name="shellWorkProblems">问题</string>
+    <string name="shellWorkResting">休息中</string>
     <string name="shellWorkShowAllAreas">显示所有领域</string>
     <string name="shellWorkStepJoined">已加入游戏</string>
     <string name="shellWorkStepReviewed">由第二个助手检查</string>

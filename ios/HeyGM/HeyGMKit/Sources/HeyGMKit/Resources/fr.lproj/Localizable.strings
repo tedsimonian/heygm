@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "Enregistrement...";
 "shellDiagnosticsTurnOff" = "Désactiver";
 "shellFactFinished" = "%1$@ terminés";
+"shellFactResting" = "%1$@ en pause";
 "shellFactWorking" = "%1$@ en cours";
 "shellFacts" = "En ce moment";
 "shellFindDo" = "Faire quelque chose";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "Ouvrir ce travail";
 "shellWorkOpenAll" = "Voir tout le travail";
 "shellWorkProblems" = "Problèmes";
+"shellWorkResting" = "En pause";
 "shellWorkShowAllAreas" = "Afficher tous les domaines";
 "shellWorkStepJoined" = "Ajouté au jeu";
 "shellWorkStepReviewed" = "Vérifié par un second assistant";

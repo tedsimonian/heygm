@@ -10798,6 +10798,7 @@
     <plurals name="shellFactProblem">
         <item quantity="other">%1$s vấn đề</item>
     </plurals>
+    <string name="shellFactResting">%1$s đang nghỉ</string>
     <string name="shellFactWorking">%1$s đang làm</string>
     <string name="shellFacts">Ngay lúc này</string>
     <string name="shellFindDo">Làm gì đó</string>
@@ -10965,6 +10966,7 @@
     <string name="shellWorkOpen">Mở công việc này</string>
     <string name="shellWorkOpenAll">Xem mọi công việc</string>
     <string name="shellWorkProblems">Vấn đề</string>
+    <string name="shellWorkResting">Đang nghỉ</string>
     <string name="shellWorkShowAllAreas">Hiện mọi mảng</string>
     <string name="shellWorkStepJoined">Đã thêm vào trò chơi</string>
     <string name="shellWorkStepReviewed">Trợ lý thứ hai đã kiểm tra</string>

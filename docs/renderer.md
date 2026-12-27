@@ -29,7 +29,10 @@ The others open a tray over the studio, which closes on Escape, its ✕ or a pre
 ### All work
 
 `app/work/WorkScreen.tsx` is a view of its own (`work`), opened from a tray, by `work.open`, or by `openWork(area)` on one area of the studio.
-It lists each task once, under the one word that says what it needs (`workList`), finished work the game does not have under a word of its own, then the log of everything that happened and the door to the task board.
+It lists each task once,
+under the one word that says what it needs (`workList`),
+finished work the game does not have under a word of its own,
+then the log of everything that happened and the door to the task board.
 
 ### Find
 

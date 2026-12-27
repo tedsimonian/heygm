@@ -10142,6 +10142,7 @@ shellDiagnosticsTurnOff
 shellFactFinished	count	
 shellFactNeedsYou	count	count
 shellFactProblem	count	count
+shellFactResting	count	
 shellFactWorking	count	
 shellFacts		
 shellFindDo		
@@ -10303,6 +10304,7 @@ shellWorkNotJoinedWhy
 shellWorkOpen		
 shellWorkOpenAll		
 shellWorkProblems		
+shellWorkResting		
 shellWorkShowAllAreas		
 shellWorkStepJoined		
 shellWorkStepReviewed		

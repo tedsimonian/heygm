@@ -12428,6 +12428,7 @@
         <item quantity="many">مشكلات: %1$s</item>
         <item quantity="other">مشكلات: %1$s</item>
     </plurals>
+    <string name="shellFactResting">في استراحة: %1$s</string>
     <string name="shellFactWorking">قيد العمل: %1$s</string>
     <string name="shellFacts">الآن</string>
     <string name="shellFindDo">افعل شيئًا</string>
@@ -12610,6 +12611,7 @@
     <string name="shellWorkOpen">فتح هذا العمل</string>
     <string name="shellWorkOpenAll">عرض كل العمل</string>
     <string name="shellWorkProblems">مشكلات</string>
+    <string name="shellWorkResting">في استراحة</string>
     <string name="shellWorkShowAllAreas">عرض كل المجالات</string>
     <string name="shellWorkStepJoined">أضيف إلى اللعبة</string>
     <string name="shellWorkStepReviewed">راجعه مساعد ثانٍ</string>

@@ -10798,6 +10798,7 @@
     <plurals name="shellFactProblem">
         <item quantity="other">문제 %1$s개</item>
     </plurals>
+    <string name="shellFactResting">%1$s개 쉬는 중</string>
     <string name="shellFactWorking">%1$s개 작업 중</string>
     <string name="shellFacts">지금</string>
     <string name="shellFindDo">무언가 하기</string>
@@ -10965,6 +10966,7 @@
     <string name="shellWorkOpen">이 작업 열기</string>
     <string name="shellWorkOpenAll">모든 작업 보기</string>
     <string name="shellWorkProblems">문제</string>
+    <string name="shellWorkResting">쉬는 중</string>
     <string name="shellWorkShowAllAreas">모든 분야 보기</string>
     <string name="shellWorkStepJoined">게임에 추가</string>
     <string name="shellWorkStepReviewed">다른 도우미가 확인</string>

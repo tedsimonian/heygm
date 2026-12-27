@@ -1,5 +1,5 @@
 import { type Card, onStage } from "@shared/cards";
-import { countsAsWorking, nowGroupOf } from "@shared/nowPanel";
+import { countsAsWorking, nowGroupOf, workingLightOf } from "@shared/nowPanel";
 import { studioKindOf, waitsInFinished } from "@shared/studioCards";
 import { notJoined, type TaskView } from "@shared/tasks";
 import { JOB_PLACES, type JobPlace, jobPlaceOf } from "../../character/cartridge/places";
@@ -89,4 +89,15 @@ export function areasOf(rows: readonly WorkRow[]): { area: JobPlace; count: numb
     area,
     count: rows.filter((row) => row.area === area).length,
   })).filter(({ count }) => count > 0);
+}
+
+/** The helpers at work and those at rest, whose pieces lie in the board's resting tray. */
+export function helpersOf(tasks: readonly TaskView[]): {
+  working: TaskView[];
+  resting: TaskView[];
+} {
+  return {
+    working: tasks.filter((task) => workingLightOf(task) === "now"),
+    resting: tasks.filter((task) => workingLightOf(task) === "idle"),
+  };
 }

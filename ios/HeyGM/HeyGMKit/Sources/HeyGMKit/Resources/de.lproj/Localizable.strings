@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "Wird gespeichert ...";
 "shellDiagnosticsTurnOff" = "Ausschalten";
 "shellFactFinished" = "%1$@ fertig";
+"shellFactResting" = "%1$@ in Pause";
 "shellFactWorking" = "%1$@ in Arbeit";
 "shellFacts" = "Gerade jetzt";
 "shellFindDo" = "Etwas tun";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "Diese Arbeit öffnen";
 "shellWorkOpenAll" = "Alle Arbeiten ansehen";
 "shellWorkProblems" = "Probleme";
+"shellWorkResting" = "Macht Pause";
 "shellWorkShowAllAreas" = "Alle Bereiche zeigen";
 "shellWorkStepJoined" = "Ins Spiel eingebaut";
 "shellWorkStepReviewed" = "Von einem zweiten Helfer geprüft";

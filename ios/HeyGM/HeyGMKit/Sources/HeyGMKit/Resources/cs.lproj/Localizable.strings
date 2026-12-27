@@ -9817,6 +9817,7 @@
 "shellDiagnosticsSaving" = "Ukládá se...";
 "shellDiagnosticsTurnOff" = "Vypnout";
 "shellFactFinished" = "Hotovo: %1$@";
+"shellFactResting" = "Odpočívá: %1$@";
 "shellFactWorking" = "Pracuje: %1$@";
 "shellFacts" = "Právě teď";
 "shellFindDo" = "Něco udělat";
@@ -9975,6 +9976,7 @@
 "shellWorkOpen" = "Otevřít tuto práci";
 "shellWorkOpenAll" = "Zobrazit veškerou práci";
 "shellWorkProblems" = "Problémy";
+"shellWorkResting" = "Odpočívá";
 "shellWorkShowAllAreas" = "Zobrazit všechny oblasti";
 "shellWorkStepJoined" = "Přidáno do hry";
 "shellWorkStepReviewed" = "Zkontroloval druhý pomocník";

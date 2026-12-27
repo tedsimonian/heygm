@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import type { TaskView } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import { card, DECIDE } from "../storeTestKit";
-import { studioCards, workList } from "./studioCount";
+import { helpersOf, studioCards, workList } from "./studioCount";
 
 const task = (id: string, facts: object = {}) =>
   ({ id, kind: "work", status: "open", tags: [], ...facts }) as unknown as TaskView;
@@ -25,6 +25,18 @@ describe("the three facts", () => {
 
   it("holds no news while news comes forward by itself", () => {
     expect(studioCards(cards, false).news).toEqual([]);
+  });
+});
+
+describe("the helpers a fact counts", () => {
+  it("keeps the ones at rest apart from the ones at work, as the board does", () => {
+    const { working, resting } = helpersOf([
+      task("drawing", { status: "active", activity: "running" }),
+      task("resting", { status: "active", activity: "idle" }),
+      task("queued"),
+    ]);
+    expect(working.map((each) => each.id)).toEqual(["drawing"]);
+    expect(resting.map((each) => each.id)).toEqual(["resting"]);
   });
 });
 

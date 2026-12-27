@@ -11776,6 +11776,7 @@
         <item quantity="many">Problémy: %1$s</item>
         <item quantity="other">Problémy: %1$s</item>
     </plurals>
+    <string name="shellFactResting">Odpočívá: %1$s</string>
     <string name="shellFactWorking">Pracuje: %1$s</string>
     <string name="shellFacts">Právě teď</string>
     <string name="shellFindDo">Něco udělat</string>
@@ -11952,6 +11953,7 @@
     <string name="shellWorkOpen">Otevřít tuto práci</string>
     <string name="shellWorkOpenAll">Zobrazit veškerou práci</string>
     <string name="shellWorkProblems">Problémy</string>
+    <string name="shellWorkResting">Odpočívá</string>
     <string name="shellWorkShowAllAreas">Zobrazit všechny oblasti</string>
     <string name="shellWorkStepJoined">Přidáno do hry</string>
     <string name="shellWorkStepReviewed">Zkontroloval druhý pomocník</string>
