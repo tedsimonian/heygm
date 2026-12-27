@@ -41,7 +41,10 @@ export const REQUEST_COPY = {
   "inf:update:channel": UPDATE_CHANNEL,
   // The first mate's computer's channel, changed from a window that controls it.
   "inf:home-update:channel": UPDATE_CHANNEL,
-  "inf:models:speed:set": { fallback: "Could not save crew speed. Please try again.", prefix: "" },
+  "inf:models:speed:set": {
+    fallback: "Could not save the helpers' speed. Please try again.",
+    prefix: "",
+  },
   "inf:models:reasoning:set": REASONING_SAVE,
   // Persistent is a reasoning choice too, saved on its own channel.
   "inf:models:reasoning:persistent:set": REASONING_SAVE,
@@ -155,8 +158,8 @@ export const REQUEST_COPY = {
     prefix: "Could not save routing: ",
   },
   "inf:settings:firstmate-account:set": {
-    fallback: "Could not change Firstmate's account. Please try again.",
-    prefix: "Could not change Firstmate's account: ",
+    fallback: "Could not change your GM's account. Please try again.",
+    prefix: "Could not change your GM's account: ",
   },
   "inf:devices:invite": { fallback: "Could not make a link. Please try again.", prefix: "" },
   "inf:devices:remove": { fallback: "Could not remove this device. Please try again.", prefix: "" },
@@ -172,7 +175,7 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   "inf:devices:update": {
-    fallback: `Could not update Firstmate on this ${COMPUTER.one}. Please try again.`,
+    fallback: `Could not update HeyGM on this ${COMPUTER.one}. Please try again.`,
     prefix: "",
   },
   "inf:devices:runs-on": {
@@ -193,8 +196,8 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   "inf:settings:firstmate-model:set": {
-    fallback: "Could not change Firstmate's model. Please try again.",
-    prefix: "Could not change Firstmate's model: ",
+    fallback: "Could not change your GM's model. Please try again.",
+    prefix: "Could not change your GM's model: ",
   },
   "inf:settings:appearance:set": APPEARANCE_SAVE,
   // Remove in Settings saves the look the same way.
@@ -224,8 +227,8 @@ export const REQUEST_COPY = {
     prefix: "Could not rename this account: ",
   },
   "inf:accounts:pin": {
-    fallback: "Could not change which account crew work prefers. Please try again.",
-    prefix: "Could not change which account crew work prefers: ",
+    fallback: "Could not change which account your helpers prefer. Please try again.",
+    prefix: "Could not change which account your helpers prefer: ",
   },
   "inf:accounts:keep-going": {
     fallback: "Could not change whether this account keeps going on credits. Please try again.",

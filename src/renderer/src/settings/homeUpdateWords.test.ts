@@ -75,7 +75,7 @@ describe("the first mate's computer's update row", () => {
     expect(one.list).toEqual({ tasks: ["Fix the footer"], jobsBy: [] });
     const idle = homeUpdateConfirm({ ...OFFERED, stops: { tasks: [], jobs: 0 } }, "Mac mini");
     expect(idle.lines).toEqual([
-      "No crewmate is running work there now.",
+      "No helper is running work there now.",
       "If the new version does not start, someone needs to be at Mac mini. It cannot be undone from here.",
     ]);
     expect(idle.list).toBeNull();

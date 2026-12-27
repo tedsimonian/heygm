@@ -1698,9 +1698,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     JOURNEY_MAX_BYTES: physical(
       "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
     ),
-    PICTURE_MAX_BYTES: physical(
-      "a picture over 50 MiB is refused in words; the person adds a smaller copy",
-    ),
     SHOWN_MAX_BYTES: physical(
       "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
     ),
@@ -1719,6 +1716,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   "src/shared/game/path.ts": {
+    GAME_FILE_MAX_BYTES: physical(
+      "a file over 50 MiB is refused in words; the person adds a smaller copy",
+    ),
     GAME_PICTURES_MAX: physical(
       "the 41st picture is refused in words; the person removes one, or keeps the rest in the game's own folder",
     ),

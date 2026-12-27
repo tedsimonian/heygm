@@ -1,10 +1,10 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { countsAsWorking } from "@shared/nowPanel";
 import { useRef } from "react";
 import { useShellStore } from "../store";
 import { StudioTray } from "./StudioTray";
 import { openTray, useStudio, useStudioCards, useStudioTasks } from "./studio";
+import { helpersOf } from "./studioCount";
 import "./work.css";
 
 /** The room the row takes above the message box, px, with its gap (work.css). */
@@ -14,9 +14,9 @@ export const FACTS_ROW = 36;
 export function useStudioFacts() {
   const { asks, problems, news } = useStudioCards();
   const tasks = useStudioTasks();
-  const working = tasks.filter(countsAsWorking);
-  const any = asks.length + problems.length + news.length + working.length > 0;
-  return { asks, problems, news, working, any };
+  const { working, resting } = helpersOf(tasks);
+  const any = asks.length + problems.length + news.length + working.length + resting.length > 0;
+  return { asks, problems, news, working, resting, any };
 }
 
 /**
@@ -29,9 +29,9 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
   const tray = useStudio((s) => s.tray);
   const opener = useRef<HTMLButtonElement>(null);
   const focusCard = useShellStore((s) => s.focusCard);
-  const { asks, problems, news, working } = facts;
+  const { asks, problems, news, working, resting } = facts;
   const chip = (
-    tone: "need" | "bad" | "done" | "work",
+    tone: "need" | "bad" | "done" | "work" | "rest",
     words: string,
     press: () => void,
     opens?: "finished" | "working",
@@ -66,10 +66,15 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
           toggle("finished"),
           "finished",
         )}
-      {working.length > 0 &&
+      {working.length + resting.length > 0 &&
         chip(
-          "work",
-          m.shellFactWorking({ count: formatNumber(working.length) }),
+          working.length > 0 ? "work" : "rest",
+          [
+            working.length > 0 && m.shellFactWorking({ count: formatNumber(working.length) }),
+            resting.length > 0 && m.shellFactResting({ count: formatNumber(resting.length) }),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           toggle("working"),
           "working",
         )}
@@ -80,5 +85,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
 /** The list a fact opened, over the studio and under the message box. */
 export function StudioTrays({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
-  return tray ? <StudioTray tray={tray} news={facts.news} working={facts.working} /> : null;
+  return tray ? (
+    <StudioTray tray={tray} news={facts.news} working={facts.working} resting={facts.resting} />
+  ) : null;
 }

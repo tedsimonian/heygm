@@ -34,7 +34,7 @@ export { keepPlanSteps } from "../tasks/planSteps";
  * call never came.
  */
 export type PlanStartHost = {
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos">;
+  options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gameNotebook" | "gamePlanApproved">;
   cards: Pick<CardService, "newestResolutionForTask" | "holdStepsForTurn">;
   intake: Pick<TaskIntake, "plan" | "announcePlanned" | "closeUnhandled" | "dropTask">;
   /** The captain's pending Starts (`HostOps.pendingStarts`), and ending one without a start. */
@@ -250,6 +250,7 @@ export function startApprovedPlan(
     {
       tasks: host.options.tasks,
       repos: host.options.repos,
+      isGame: (repoId) => host.options.gameNotebook?.isGame(repoId) ?? false,
       // Saved in the filing's write, before the sweep below can start a part
       // and mint its brief, which reads the origin.
       file: (filing) => {
@@ -294,6 +295,8 @@ export function startApprovedPlan(
   const replaced = parts.length
     ? open.filter((task) => host.pendingStarts.has(task.id) && giveWay(host, task, parts))
     : [];
+  for (const repoId of new Set(parts.map((part) => part.repoId)))
+    if (repoId) host.options.gamePlanApproved?.(repoId);
   host.sweepGates();
   return {
     ...started,

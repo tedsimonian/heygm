@@ -11,7 +11,7 @@
   },
   "nowPanelBoardAskQueue": "Iniciar automaticamente? {key} pode começar na hora e gasta a franquia do seu plano.",
   "nowPanelBoardAskStart": "Iniciar {key} agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.",
-  "nowPanelBoardAskStartAgain": "Iniciar {key} de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.",
+  "nowPanelBoardAskStartAgain": "Iniciar {key} de novo? O ajudante dela continua na mesma conversa e gasta a franquia do seu plano.",
   "nowPanelBoardAskedAt": "Você pediu · {when}",
   "nowPanelBoardAsksHint": "Setas movem · {enter} abre",
   "nowPanelBoardAsksLabel": {
@@ -26,7 +26,7 @@
   "nowPanelBoardCannotPin": "Este quadro não pode fixar tarefas aqui.",
   "nowPanelBoardCardGone": "O cartão de mesclagem dela não está mais aberto.",
   "nowPanelBoardDoneCardShown": "O cartão de {key} está à mostra.",
-  "nowPanelBoardDoneContinued": "O tripulante de {key} foi avisado para continuar.",
+  "nowPanelBoardDoneContinued": "O ajudante de {key} foi avisado para continuar.",
   "nowPanelBoardDoneDropped": "{key} abandonada. O registro dela fica.",
   "nowPanelBoardDonePinned": "{key} está fixada no topo de Tarefas.",
   "nowPanelBoardDoneQueued": "{key} está na fila. Pode iniciar na hora.",

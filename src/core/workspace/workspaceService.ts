@@ -1246,8 +1246,7 @@ export class WorkspaceService {
       } catch {
         // Fall through to a real merge commit.
       }
-      check();
-      await mergeInFolder({ repoDir, branch, into, target: from, head, message });
+      await mergeInFolder({ repoDir, branch, into, target: from, head, message, check });
       return {
         mode: "merge",
         into,

@@ -5,7 +5,7 @@ import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { command, cursorChar, cursorDrawn } from "./cardVisual";
 import { seededHome } from "./freshHome";
-import { bodyDrawn, inCardBody, inShown, stageAtRest } from "./stack";
+import { bodyDrawn, inCardBody, inShown, openReadMore, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -29,6 +29,7 @@ async function vimCard() {
   await openWindow(bridge);
   const frame = await bodyDrawn(TITLE);
   await stageAtRest();
+  await openReadMore(TITLE);
   const entry = document.querySelector<HTMLElement>('[data-stage-entry="shown"]');
   if (!entry) throw new Error("missing shown card");
   entry.focus();

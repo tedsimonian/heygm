@@ -204,6 +204,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             ? invoke("inf:task:run", taskId, op, review)
             : invoke("inf:task:run", taskId, op),
       closeDone: (taskId) => invoke("inf:task:close-done", taskId),
+      leaveOut: (taskId) => invoke("inf:task:leave-out", taskId),
       pin: (taskId, pinned, from) =>
         from
           ? invoke("inf:task:pin", taskId, pinned, from)
@@ -281,9 +282,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         ),
       look: (path) => readableRequest("inf:game:look", () => invoke("inf:game:look", path)),
       picture: (repoId, file) => invoke("inf:game:picture", repoId, file),
-      addPicture: (repoId, path, mine) =>
+      addPicture: (repoId, from, mine) =>
         readableRequest("inf:game:add-picture", () =>
-          invoke("inf:game:add-picture", repoId, path, mine),
+          invoke("inf:game:add-picture", repoId, from, mine),
         ),
       editors: () => readableRequest("inf:game:editors", () => invoke("inf:game:editors")),
       editor: (repoId, id) =>

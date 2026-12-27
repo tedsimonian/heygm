@@ -1081,7 +1081,11 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
   it("still says so when no standing direction covers the merge", async () => {
     const { body, decide } = await shown([]);
     expect(decide).not.toHaveBeenCalled();
-    expect(body).toContain("No standing direction covers this merge.");
+    // What was made comes first, and why the card asks after it.
+    expect(body.indexOf("No standing direction covers this merge.")).toBeGreaterThan(
+      body.indexOf("The meter reads the true value."),
+    );
+    expect(body).toContain("The meter reads the true value.");
   });
 });
 

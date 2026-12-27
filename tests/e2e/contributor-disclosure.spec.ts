@@ -73,7 +73,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
       row.getByRole("img", { name: PROJECT_POLICY_WORDS.disclosure(true), exact: true }),
     ).toBeVisible();
     await expect(field).toHaveValue(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
     expect(await saved()).toBeNull();
 
@@ -108,7 +108,7 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
     await pressKey(toggle, " ");
     await expect.poll(saved).toBeNull();
     await expect(field).toHaveValue(
-      "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+      "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     );
   } finally {
     await launched.close();

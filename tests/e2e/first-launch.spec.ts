@@ -131,7 +131,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
       page,
       "activity",
       { x, y: "bottom" },
-      { collapsedPanels: { activity: false }, hiddenPanels: {} },
+      { collapsedPanels: { activity: false }, hiddenPanels: { activity: false } },
     );
     await expect(page.locator(`[data-rail="${x}"] > [data-side-panel="activity"]`)).toBeVisible();
     await reachable(`expanded-${x}`);
@@ -140,6 +140,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   }
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
+      newsAsCards: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true },
       placements: {},
@@ -148,6 +149,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   await reachable("tasks-only-right");
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
+      newsAsCards: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true, now: true },
       placements: {},
@@ -163,7 +165,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
       page,
       "activity",
       { x, y: "bottom" },
-      { collapsedPanels: { activity: false }, hiddenPanels: {} },
+      { collapsedPanels: { activity: false }, hiddenPanels: { activity: false } },
     );
     for (const width of [1200, 1728]) {
       await resizeWindow(app, page, { width, height: width === 1728 ? 1000 : 800 });

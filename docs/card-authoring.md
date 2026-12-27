@@ -999,6 +999,21 @@ The design skill states the whole rule (`.claude/skills/heygm-design/components/
 There is no helper to call.
 Every mark is ordinary SVG that any body - scripted or not - can carry.
 
+### Read more
+
+A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
+Its first words, its first picture and any question stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+Only whole parts at the top of the body move, in the order they were written, so nothing is lost or said twice.
+A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
+On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
+
+A picture shows whole beside the words and the choices:
+the window's height sets how tall it may stand (`pictureRoom`,
+`prototypeSrcdoc.ts`),
+from 160 to 560 px,
+and a resize sends the new height over the bridge,
+so the body is not built again.
+
 ### Card width
 
 Cards default to wide (800 px), per the accepted FI3-479 plan.
@@ -1232,6 +1247,28 @@ The words must say what the drawing shows, because the author and the record rec
 The control stands in the drawing's top corner at the start of the line, so nothing that matters is drawn there.
 Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
 A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
+
+### One question at a time
+
+A card with two or more picture questions asks them one at a time on a computer, because eight at once is a form and one is a talk.
+The author writes the body as always;
+the bridge makes the pages (`src/shared/plugins/framePagesScript.ts`):
+each `inf-picture-options` fieldset is one,
+and so is each other question with what stands around it.
+A phone's app asks for no pages and shows the whole body.
+
+- The window draws what stands around a page (`QuestionPages.tsx`): "Question 3 of 8" with a row of blocks above, and under it a box for the person's own words and the buttons.
+  The box fills the page's own `<textarea>`, which is out of sight, so a question needs one for its own words; its label is the box's hint.
+- The yellow button takes the choice and goes on.
+  With nothing picked it takes the option marked `data-inf-recommended`, and with only words typed it takes the words.
+- **Help me choose** asks the card's author about that question, and **None of these.
+  Show me new ones** asks for other options for it.
+  One press sends the ask, with the words typed for that question so far, and the answer comes in the card.
+  An author who gets such an ask answers it or revises the card: the person's other answers and their place stay.
+- **Pick the rest for me** goes to the last page, the list of answers, where a press on one opens its question.
+  The card's own buttons are only there, so nothing is built from a half-read card; its reply field opens with **Add something**.
+- Enter on an option goes to the next page, the numbers pick, and the question commands go page by page (`docs/keyboard.md`, "Moving between a card's questions").
+- A file added to a question goes with the card's button, and its name stands in the words of the question it was added to.
 
 ### Something else
 

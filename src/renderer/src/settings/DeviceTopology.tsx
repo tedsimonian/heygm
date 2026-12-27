@@ -510,8 +510,6 @@ export function DeviceTopology({
       <div ref={stage} className="fm-topology-stage" data-layout={map ? "map" : "list"}>
         {map && width > 0 && (
           <svg className="fm-topology-edges" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-            <ellipse cx={width / 2} cy={height / 2} rx={width * 0.38} ry={129} />
-            <ellipse cx={width / 2} cy={height / 2} rx={width * 0.29} ry={95} />
             {shown.map((peer, i) => (
               <Edge
                 key={peer.id}

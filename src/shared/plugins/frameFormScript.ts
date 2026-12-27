@@ -33,6 +33,7 @@
  * body script, runs it, so the host's gap checklist (docs/delivery-rigor.md)
  * carries no script of its own.
  */
+import { FRAME_PAGES_SCRIPT } from "./framePagesScript";
 import { FRAME_QUESTION_SCRIPT } from "./frameQuestionScript";
 import { FRAME_TAG_SCRIPT } from "./frameTagScript";
 
@@ -140,6 +141,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 ${FRAME_QUESTION_SCRIPT}
+${FRAME_PAGES_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
@@ -295,7 +297,7 @@ ${FRAME_QUESTION_SCRIPT}
           definition.writeIn = true;
           return;
         }
-        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: boxless(control) });
+        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: form.page === undefined ? boxless(control) : control.hidden });
       });
       if (definition.options.some(function (option) { return option.authoredDefault; })) definition.defaultBasis = "authored";
     } else if (kind === "select") {
@@ -364,6 +366,8 @@ ${FRAME_QUESTION_SCRIPT}
     });
     form.steps = steps === undefined ? askable(groups).length : steps;
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
+    var pages = readPages();
+    if (pages.length) message.pages = pages;
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -659,6 +663,7 @@ ${FRAME_TAG_SCRIPT}
     tagRecommendations();
     offerWriteIns();
     showCheckAll();
+    dressPages();
   }
   function startForm() {
     dressForm();

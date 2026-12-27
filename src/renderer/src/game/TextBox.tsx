@@ -67,7 +67,7 @@ export function TextBox({
   rows?: number;
   /** What Enter does in a one-line box; the box's form is sent without it. */
   onEnter?: () => void;
-  /** Takes the chosen or dropped files; a box without it takes none. */
+  /** Takes the chosen, dropped or pasted files; a box without it takes none. */
   onAttach?: (files: AddedFile[]) => void;
   /** Sends the box's words, from its own button and from Enter. Shift+Enter starts a new line. */
   onSend?: () => void;
@@ -131,6 +131,13 @@ export function TextBox({
           onChange={(event) =>
             onChange(oneLine ? event.target.value.replace(/\s*\n\s*/g, " ") : event.target.value)
           }
+          onPaste={(event) => {
+            const { files } = event.clipboardData;
+            // Copied words can bring a picture of themselves along; the words are what was meant.
+            if (!intake || !files.length || event.clipboardData.getData("text/plain")) return;
+            event.preventDefault();
+            take([...files]);
+          }}
           onKeyDown={(event) => {
             if (dictation.keyDown(event)) return;
             if (event.key !== "Enter" || event.nativeEvent.isComposing) return;

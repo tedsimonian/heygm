@@ -332,7 +332,7 @@
   "devicesPressJobRemove": "Vergessen gibt es nur für einen Job, dessen Entfernen nicht fertig wurde. Entferne diesen stattdessen.",
   "devicesPressNoCopies": "Dein GM kann gerade keine Kopie auf einem anderen Computer halten.",
   "devicesPressNothing": "Es wurde nichts geändert",
-  "devicesPressSchedulerOff": "Die aufwendigen Läufe deiner Crew starten dort dann sofort, statt zu warten, bis sie an der Reihe sind.",
+  "devicesPressSchedulerOff": "Die aufwendigen Läufe deiner Helfer starten dort dann sofort, statt zu warten, bis sie an der Reihe sind.",
   "devicesPressSchedulerOnTitle": "Systemressourcen-Planer auf {device} einschalten?",
   "devicesReachAskAgain": "Frag dann erneut.",
   "devicesReachCheck": "Prüfe seine Adresse und ob er eingeschaltet ist. Beide Computer brauchen dasselbe Netzwerk oder private Netzwerk, etwa Tailscale.",

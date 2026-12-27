@@ -19,6 +19,7 @@ import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
+import { NotJoined } from "../app/work/NotJoined";
 import { useProjectFact } from "../character/crew/useCrewBoard";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { RecordCell, TaskFactRows, TaskFactStrip, useMinute } from "../design/core/TaskFacts";
@@ -95,6 +96,8 @@ function recordWords(detail: TaskDetail | null, parentKey: string | undefined): 
 const WORDS_SECTION = "words";
 /** The name the window keeps a folded parts list by; the list starts unfolded. */
 const PARTS_FOLDED = "parts-folded";
+/** The model, the cost and the other machine facts: closed until the person opens them. */
+const DETAILS_SECTION = "facts";
 /** The remembered rows the window draws itself, which the frame never reports. */
 const WINDOW_SECTIONS: readonly string[] = [WORDS_SECTION, PARTS_FOLDED];
 
@@ -396,6 +399,15 @@ export function RecordCard({
     const rest = (recordOpenSections.get(taskId) ?? []).filter((n) => n !== WORDS_SECTION);
     recordOpenSections.set(taskId, open ? [WORDS_SECTION, ...rest] : rest);
   };
+  const [detailsOpen, setDetailsOpen] = useState(() => openAtBirth.includes(DETAILS_SECTION));
+  useEffect(() => {
+    setDetailsOpen((recordOpenSections.get(taskId) ?? []).includes(DETAILS_SECTION));
+  }, [taskId]);
+  const toggleDetails = (open: boolean) => {
+    setDetailsOpen(open);
+    const rest = (recordOpenSections.get(taskId) ?? []).filter((n) => n !== DETAILS_SECTION);
+    recordOpenSections.set(taskId, open ? [DETAILS_SECTION, ...rest] : rest);
+  };
   const [partsOpen, setPartsOpen] = useState(() => !openAtBirth.includes(PARTS_FOLDED));
   useEffect(() => {
     setPartsOpen(!(recordOpenSections.get(taskId) ?? []).includes(PARTS_FOLDED));
@@ -426,7 +438,6 @@ export function RecordCard({
           pillTone={shown ? recordPillToneOf(shown) : "neutral"}
           failures={failures}
           taskKey={shown?.key ?? null}
-          keyLink={shown?.key ? <RecordTaskKey task={shown} /> : undefined}
           title={facts?.title ?? ""}
           pin={
             shown?.key
@@ -508,6 +519,7 @@ export function RecordCard({
           <div className="fm-record-facts" style={{ marginBottom: "var(--space-3)" }}>
             <MacPrompt key={taskId} task={shown} />
             <RecordAttention detail={shown} onOpenChange={openLink} />
+            <NotJoined task={shown} />
             <TaskFactRows
               facts={quiet ? { ...facts, now: null } : facts}
               lead={
@@ -532,55 +544,71 @@ export function RecordCard({
               onOpenBrowser={() => useShellStore.getState().openBrowserView(taskId)}
               focusable
             />
-            <div className="fm-task-facts fm-record-strip" data-record-strip="">
-              <TaskFactStrip
-                facts={facts}
-                onOpenChange={openLink}
-                focusable
-                why
-                {...(facts.model
-                  ? {
-                      modelValue: (
-                        <RecordModelValue
-                          taskId={taskId}
-                          model={facts.model}
-                          tier={facts.tier}
-                          modelSwitch={shown.modelSwitch}
-                          switchable={shown.modelSwitchable === true}
-                        />
-                      ),
-                    }
-                  : {})}
-                {...(facts.tier
-                  ? {
-                      tierValue: (
-                        <RecordTierValue tier={facts.tier} modelSwitch={shown.modelSwitch} />
-                      ),
-                    }
-                  : {})}
-                more={
-                  <>
-                    {!quiet && deliveryWordsOf(shown) && (
-                      <RecordCell label={m.cardRecordDelivery()} data-record-cell="delivery">
-                        {deliveryWordsOf(shown)}
-                      </RecordCell>
-                    )}
-                    {taskPriorityWords(shown.priority) && (
-                      <RecordCell label={m.uiTaskFactsPriority()} data-record-cell="priority">
-                        {taskPriorityWords(shown.priority)}
-                      </RecordCell>
-                    )}
-                    {!quiet && shown.runsOn && (
-                      <RecordCell label={m.cardRecordRunsOn()} data-record-cell="runs-on">
-                        {shown.runsOn.label}
-                      </RecordCell>
-                    )}
-                    {!quiet && <TaskResourceUse taskId={taskId} />}
-                    {shown.cost && <RecordCost cost={shown.cost} />}
-                  </>
-                }
-              />
-            </div>
+            <details
+              className="fm-record-fold fm-record-details"
+              data-record-strip=""
+              open={detailsOpen}
+              onToggle={(event) => {
+                const next = event.currentTarget.open;
+                if (next !== detailsOpen) toggleDetails(next);
+              }}
+            >
+              <summary data-record-details="">{m.recordDetails()}</summary>
+              <div className="fm-task-facts fm-record-strip">
+                <TaskFactStrip
+                  facts={facts}
+                  onOpenChange={openLink}
+                  focusable
+                  why
+                  {...(facts.model
+                    ? {
+                        modelValue: (
+                          <RecordModelValue
+                            taskId={taskId}
+                            model={facts.model}
+                            tier={facts.tier}
+                            modelSwitch={shown.modelSwitch}
+                            switchable={shown.modelSwitchable === true}
+                          />
+                        ),
+                      }
+                    : {})}
+                  {...(facts.tier
+                    ? {
+                        tierValue: (
+                          <RecordTierValue tier={facts.tier} modelSwitch={shown.modelSwitch} />
+                        ),
+                      }
+                    : {})}
+                  more={
+                    <>
+                      {shown.key && (
+                        <RecordCell label={m.recordNumber()} data-record-key="">
+                          <RecordTaskKey task={shown} />
+                        </RecordCell>
+                      )}
+                      {!quiet && deliveryWordsOf(shown) && (
+                        <RecordCell label={m.cardRecordDelivery()} data-record-cell="delivery">
+                          {deliveryWordsOf(shown)}
+                        </RecordCell>
+                      )}
+                      {taskPriorityWords(shown.priority) && (
+                        <RecordCell label={m.uiTaskFactsPriority()} data-record-cell="priority">
+                          {taskPriorityWords(shown.priority)}
+                        </RecordCell>
+                      )}
+                      {!quiet && shown.runsOn && (
+                        <RecordCell label={m.cardRecordRunsOn()} data-record-cell="runs-on">
+                          {shown.runsOn.label}
+                        </RecordCell>
+                      )}
+                      {!quiet && <TaskResourceUse taskId={taskId} />}
+                      {shown.cost && <RecordCost cost={shown.cost} />}
+                    </>
+                  }
+                />
+              </div>
+            </details>
           </div>
         )}
         {view === "files" && shown && (

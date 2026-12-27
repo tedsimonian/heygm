@@ -150,7 +150,7 @@ export const PANEL_CHANGES = {
   "summary-point": true,
   "crew-actions": [
     "consent",
-    "Crew actions is the captain's choice of how much the crew does without a yes",
+    "Helper actions is the captain's choice of how much the crew does without a yes",
   ],
   notifications: true,
   runbook: true,

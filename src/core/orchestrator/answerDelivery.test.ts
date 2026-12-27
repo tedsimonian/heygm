@@ -171,7 +171,7 @@ describe("the one notice", () => {
     [
       "a typed refusal",
       [refusedCard("crewmate-owns")],
-      "crewmate working on it already owns the card",
+      "helper working on it already owns the card",
     ],
     [
       "no card or reply at all",

@@ -10,6 +10,7 @@ import {
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
 import { Button, Input } from "../design";
 import { Field, GlyphButton, LinesField, PickSelect } from "./fields";
+import { focusPageActs } from "./PageHelp";
 import { PageWords } from "./PageWords";
 import { SceneFields } from "./SceneFields";
 import { NamedTextArea, PageButton } from "./StoryNames";
@@ -75,7 +76,9 @@ export function PageEditor({
     setApproving(true);
     try {
       const revision = await flush();
-      if (revision !== null) await window.heygm.story.approve({ pageId: page.id, revision });
+      if (revision === null) return;
+      await window.heygm.story.approve({ pageId: page.id, revision });
+      focusPageActs();
     } finally {
       setApproving(false);
     }
@@ -220,7 +223,7 @@ export function PageEditor({
             {m.storyMore()}
           </Button>
         </div>
-        <p data-story-state-line="">
+        <p role="status" data-story-state-line="">
           {isNote
             ? m.storyNote()
             : state === "approved"

@@ -142,7 +142,7 @@ describe("the other acts that stay the captain's", () => {
     const two = { standbys: [], twoHomes: { deviceId: "mini", name: "Mac mini" } };
     expect(offer("keep-home", {}, two)).toMatchObject({ label: "Open Devices" });
     expect(offer("keep-home", {}, two).arrival).toEqual({ fromHome: true });
-    expect(() => offer("keep-home", {}, { standbys: [] })).toThrow("Only one first mate");
+    expect(() => offer("keep-home", {}, { standbys: [] })).toThrow("Only one GM");
   });
 
   it("opens each page of Secrets by name", () => {

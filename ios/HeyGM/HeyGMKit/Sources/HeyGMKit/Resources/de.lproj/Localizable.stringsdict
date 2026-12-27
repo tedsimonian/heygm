@@ -3294,9 +3294,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Review-Runde %3$@ bei %2$@ fand %1$ld Punkt zum Beheben; die App hat ihn an das Crewmitglied geschickt.</string>
+      <string>Review-Runde %3$@ bei %2$@ fand %1$ld Punkt zum Beheben; die App hat ihn an den Helfer geschickt.</string>
       <key>other</key>
-      <string>Review-Runde %3$@ bei %2$@ fand %1$ld Punkte zum Beheben; die App hat sie an das Crewmitglied geschickt.</string>
+      <string>Review-Runde %3$@ bei %2$@ fand %1$ld Punkte zum Beheben; die App hat sie an den Helfer geschickt.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3502,9 +3502,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>übrig gebliebene Dateien entfernt: %1$ld Element, das ihr Crewmitglied hinterlassen hat, %2$@</string>
+      <string>übrig gebliebene Dateien entfernt: %1$ld Element, das ihr Helfer hinterlassen hat, %2$@</string>
       <key>other</key>
-      <string>übrig gebliebene Dateien entfernt: %1$ld Elemente, die ihr Crewmitglied hinterlassen hat, %2$@</string>
+      <string>übrig gebliebene Dateien entfernt: %1$ld Elemente, die ihr Helfer hinterlassen hat, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3518,9 +3518,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>übrig gebliebene Dateien entfernt: der Belegordner und %1$ld weiteres Element, das ihr Crewmitglied hinterlassen hat, %2$@</string>
+      <string>übrig gebliebene Dateien entfernt: der Belegordner und %1$ld weiteres Element, das ihr Helfer hinterlassen hat, %2$@</string>
       <key>other</key>
-      <string>übrig gebliebene Dateien entfernt: der Belegordner und %1$ld weitere Elemente, die ihr Crewmitglied hinterlassen hat, %2$@</string>
+      <string>übrig gebliebene Dateien entfernt: der Belegordner und %1$ld weitere Elemente, die ihr Helfer hinterlassen hat, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -4542,9 +4542,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Der Computer des GM. Dein GM und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldung.</string>
+      <string>Der Computer des GM. Dein GM und deine Helfer auf jedem Computer erreichen %2$@ über diese Anmeldung.</string>
       <key>other</key>
-      <string>Der Computer des GM. Dein GM und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldungen.</string>
+      <string>Der Computer des GM. Dein GM und deine Helfer auf jedem Computer erreichen %2$@ über diese Anmeldungen.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5070,9 +5070,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ zeigt %1$ld Zahl, und die höchste Crew-Stärke steht immer vorn. Drück sie auf dem Bild, um sie zu ändern.</string>
+      <string>%2$@ zeigt %1$ld Zahl, und die höchste Helferzahl steht immer vorn. Drück sie auf dem Bild, um sie zu ändern.</string>
       <key>other</key>
-      <string>%2$@ zeigt %1$ld Zahlen, und die höchste Crew-Stärke steht immer vorn. Drück eine auf dem Bild, um sie zu ändern.</string>
+      <string>%2$@ zeigt %1$ld Zahlen, und die höchste Helferzahl steht immer vorn. Drück eine auf dem Bild, um sie zu ändern.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -5614,9 +5614,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>der Belegordner und %1$ld weiteres Element, das sein Crewmitglied hinterlassen hat, %2$@</string>
+      <string>der Belegordner und %1$ld weiteres Element, das sein Helfer hinterlassen hat, %2$@</string>
       <key>other</key>
-      <string>der Belegordner und %1$ld weitere Elemente, die sein Crewmitglied hinterlassen hat, %2$@</string>
+      <string>der Belegordner und %1$ld weitere Elemente, die sein Helfer hinterlassen hat, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -5630,9 +5630,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld Element, das sein Crewmitglied hinterlassen hat, %2$@</string>
+      <string>%1$ld Element, das sein Helfer hinterlassen hat, %2$@</string>
       <key>other</key>
-      <string>%1$ld Elemente, die sein Crewmitglied hinterlassen hat, %2$@</string>
+      <string>%1$ld Elemente, die sein Helfer hinterlassen hat, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

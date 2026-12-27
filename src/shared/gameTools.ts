@@ -193,6 +193,17 @@ export function needsFolder(runs: string): boolean {
   return /<[^<>]+>/.test(runs);
 }
 
+/**
+ * A tool's line with the folder the person chose in place of its `<…>` word,
+ * which the line holds in double quotes. A Windows path's backslashes become
+ * the slashes its programs read too, so none reads as an escape.
+ */
+export function withFolder(runs: string, folder: string): string {
+  const windows = /^([a-z]:)?\\/i.test(folder);
+  const path = windows ? folder.replaceAll("\\", "/") : folder.replace(/["\\$`]/g, "\\$&");
+  return runs.replace(/<[^<>]+>/, () => path);
+}
+
 /** A key as an account page gives it: one word, with nothing a program line reads as more than a value. */
 export function isPlainKey(key: string): boolean {
   return /^[\w.:~+/=-]{1,4096}$/.test(key);

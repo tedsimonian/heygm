@@ -7,7 +7,7 @@
   "draftOnlyMissing": "O servidor não encontrou o rascunho.",
   "draftOnlyMoved": "A versão mudou durante o pedido. Os revisores podem ver a versão mais recente. Nenhuma mesclagem foi aprovada.",
   "draftOnlyNotSent": "O rascunho mudou ou não pôde ser verificado. Nenhum pedido foi enviado.",
-  "draftOnlyOfferEnded": "Esta opção não corresponde mais a um rascunho a enviar. A equipe poderá mostrar outro cartão após verificar a solicitação atual.",
+  "draftOnlyOfferEnded": "Esta opção não corresponde mais a um rascunho a enviar. Os ajudantes poderão mostrar outro cartão após verificar a solicitação atual.",
   "draftOnlyRecipientsUnknown": "O servidor não informou a quem seria pedida a revisão.",
   "draftOnlyRefused": "O servidor recusou a solicitação de enviar o rascunho para revisão.",
   "draftOnlySignIn": "O servidor não aceitou o login. O rascunho não foi enviado para revisão.",

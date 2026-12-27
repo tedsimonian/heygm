@@ -292,7 +292,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
       environment: "",
     });
     expect(refused.message).toBe(
-      "This computer cannot confirm it is you, so no crewmate could use a new secret. Nothing was kept.",
+      "This computer cannot confirm it is you, so no helper could use a new secret. Nothing was kept.",
     );
     expect(refused.entries.map((entry) => entry.label)).toEqual(["Website deployment"]);
     const replaced = await f.settings.put({

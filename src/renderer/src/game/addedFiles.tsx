@@ -1,11 +1,15 @@
+import { GAME_FILE_MAX_BYTES, type PastedFile } from "@shared/game/path";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useRef } from "react";
 import { IconButton } from "../design";
 
-/** A file the person added on this computer; the app keeps where it is, and never moves it. */
+/** A file the person added; one on this computer stays where it is. */
 export type AddedFile = {
-  path: string;
+  /** The file's path, or a name of its own for a pasted one. */
+  id: string;
+  /** Where it is on this computer; a pasted screenshot is in no folder. */
+  path?: string;
   name: string;
   /** A small copy to show, for a file that is a picture. */
   picture?: string;
@@ -13,7 +17,6 @@ export type AddedFile = {
   file: File;
 };
 
-const FILE_MAX_BYTES = 50 * 1024 * 1024;
 const PREVIEW = { width: 104, height: 60 } as const;
 
 /** Reads chosen or dropped files; the ones that cannot be taken are named, and the others stay. */
@@ -24,24 +27,50 @@ export async function readFiles(
   const problems: string[] = [];
   const tooBig: string[] = [];
   for (const file of files) {
-    if (file.size > FILE_MAX_BYTES) {
+    if (file.size > GAME_FILE_MAX_BYTES) {
       tooBig.push(file.name);
       continue;
     }
     const place = await window.heygm.files.dropped(file).catch(() => null);
-    if (place?.kind === "regular") {
-      const picture = await preview(file);
-      added.push({ path: place.path, name: file.name, file, ...(picture ? { picture } : {}) });
-    } else problems.push(place?.kind === "no-path" ? m.gameFileFromWeb() : m.gameFileNotTaken());
+    if (place?.kind !== "regular" && place?.kind !== "no-path") {
+      problems.push(m.gameFileNotTaken());
+      continue;
+    }
+    const path = place.kind === "regular" ? place.path : undefined;
+    // A page can offer a file it never gives.
+    if (!path && !(await file.arrayBuffer().catch(() => null))?.byteLength) {
+      problems.push(m.gameFileFromWeb());
+      continue;
+    }
+    const picture = await preview(file);
+    added.push({
+      id: path ?? `pasted:${crypto.randomUUID()}`,
+      name: file.name,
+      file,
+      ...(path ? { path } : {}),
+      ...(picture ? { picture } : {}),
+    });
   }
   if (tooBig.length) problems.push(m.gameFilesTooBig({ names: formatList(tooBig) }));
   return { added, problem: problems.length ? [...new Set(problems)].join(" ") : null };
 }
 
+/** What the app copies into the game: the file's path, or a pasted file itself. */
+export async function toCopy({ path, name, file }: AddedFile): Promise<string | PastedFile> {
+  if (path) return path;
+  const url = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  return { name, data: url.slice(url.indexOf(",") + 1) };
+}
+
 /** The same list with new files after the old ones, each once. */
 export const withFiles = (files: readonly AddedFile[], more: readonly AddedFile[]): AddedFile[] => [
   ...files,
-  ...more.filter((one) => !files.some(({ path }) => path === one.path)),
+  ...more.filter((one) => !files.some(({ id }) => id === one.id)),
 ];
 
 async function preview(file: Blob): Promise<string | null> {

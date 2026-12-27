@@ -37,7 +37,10 @@ test("a card from a task on another Mac names where it runs whole, however long 
     await expect.element(place).toBeInViewport({ ratio: 1 });
     expect(readsWhole(place), `the place reads whole at ${size.width}x${size.height}`).toBe(true);
     const meta = shownHead("[data-card-meta]");
-    expect(meta.textContent).toBe(TITLE);
+    // The work's name as the board keeps it, which ends a long one at a word.
+    const name = meta.textContent ?? "";
+    expect(name.endsWith("…")).toBe(true);
+    expect(TITLE.startsWith(name.slice(0, -1))).toBe(true);
     expect(readsWhole(meta), "the title gives way").toBe(false);
     const box = place.getBoundingClientRect();
     expect(intersects(box, shownHead("[data-model-chip]").getBoundingClientRect())).toBe(false);

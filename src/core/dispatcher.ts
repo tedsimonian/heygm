@@ -589,8 +589,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
     "inf:game:look": (path) => lookAtGame(path),
     "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
-    "inf:game:add-picture": (repoId, path, mine) =>
-      services.gamePaths.addPicture(repoId, path, mine),
+    "inf:game:add-picture": (repoId, from, mine) =>
+      services.gamePaths.addPicture(repoId, from, mine),
     // The editors of a game's own systems (docs/game-editors.md).
     "inf:game:editors": () => services.gameEditors.list(),
     "inf:game:editor": (repoId, id) => services.gameEditors.open(repoId, id),

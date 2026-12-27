@@ -218,7 +218,7 @@ function footer(onReport: (() => void) | undefined, author?: string): HTMLElemen
       { class: "made" },
       el(
         "a",
-        { href: "https://heygm.invalid/", target: "_blank", rel: "noopener noreferrer" },
+        { href: "https://heygm.dev/", target: "_blank", rel: "noopener noreferrer" },
         m.shareMadeWith(),
       ),
     ),

@@ -7,7 +7,7 @@
   "draftOnlyMissing": "Hostitel projektu koncept nenašel.",
   "draftOnlyMoved": "Během žádosti o označení konceptu jako připraveného se změnila verze. Posuzovatelé možná uvidí novější verzi. Žádné sloučení nebylo schváleno.",
   "draftOnlyNotSent": "Koncept se změnil nebo ho nebylo možné zkontrolovat. Žádost o označení jako připravený nebyla odeslána.",
-  "draftOnlyOfferEnded": "Tato nabídka už neodpovídá neodeslanému konceptu. Posádka může po ověření aktuální žádosti ukázat novou kartu.",
+  "draftOnlyOfferEnded": "Tato nabídka už neodpovídá neodeslanému konceptu. Pomocníci mohou po ověření aktuální žádosti ukázat novou kartu.",
   "draftOnlyRecipientsUnknown": "Hostitel projektu neuvedl, kdo by byl požádán o posouzení.",
   "draftOnlyRefused": "Hostitel projektu odmítl žádost o odeslání konceptu k posouzení.",
   "draftOnlySignIn": "Hostitel projektu nepřijal přihlášení. Koncept nebyl odeslán k posouzení.",
