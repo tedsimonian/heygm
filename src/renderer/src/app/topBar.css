@@ -64,6 +64,16 @@
   transform: scaleX(-1);
 }
 
+/* However long a game's name is, its closed pill ends before the bar's words. */
+[data-topbar] [data-project-focus="closed"],
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  overflow: hidden;
+}
+
 /* The open row of games lies over the bar's words. */
 [data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"]) [data-topbar-nav] {
   visibility: hidden;
@@ -83,6 +93,10 @@
     padding: 0 7px;
   }
   .fm-wrapped-door > span {
+    display: none;
+  }
+  /* The studio's facts say the closed pill's counts, so its name takes the room. */
+  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
     display: none;
   }
 }

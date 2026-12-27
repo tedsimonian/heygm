@@ -6777,6 +6777,7 @@
 "settingsAutomationTurnOnLabel" = "Activer cette automatisation";
 "settingsAutomationTurnOnQuestion" = "Activer cette tâche ?";
 "settingsAutomationUnreadable" = "Impossible de lire vos automatisations pour le moment.";
+"settingsAutomationUnsaved" = "Modifications non enregistrées";
 "settingsAutomationUpdateForTimes" = "Cette automatisation s’exécute plusieurs fois par jour, ce que cette version de l’app ne peut pas afficher. Mettez l’app à jour pour la modifier.";
 "settingsAutomationUpdateHomeForTimes" = "Mettez HeyGM à jour sur l’ordinateur où vit votre GM avant de donner plusieurs heures par jour à une automatisation.";
 "settingsAutomationUseOnNote" = "Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.";

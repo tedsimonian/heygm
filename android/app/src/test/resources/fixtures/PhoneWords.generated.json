@@ -6130,6 +6130,7 @@
   {"said":{"m":"settingsAutomationTurnOnLabel"},"words":"Turn on this automation"},
   {"said":{"m":"settingsAutomationTurnOnQuestion"},"words":"Turn on this job?"},
   {"said":{"m":"settingsAutomationUnreadable"},"words":"Your automations cannot be read right now."},
+  {"said":{"m":"settingsAutomationUnsaved"},"words":"Changes not saved"},
   {"said":{"m":"settingsAutomationUpdateForTimes"},"words":"This automation runs at several times a day, which this version of the app cannot show. Update the app to change it."},
   {"said":{"m":"settingsAutomationUpdateHomeForTimes"},"words":"Update HeyGM on the computer where your GM lives before giving an automation several times a day."},
   {"said":{"m":"settingsAutomationUseOnNote"},"words":"Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one."},
