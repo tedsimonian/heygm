@@ -9,10 +9,12 @@
  * with a new race.
  */
 
+import type { GameGenre } from "@shared/game/answers";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkShapeAsk } from "@shared/routingPolicy";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import { genreCard } from "./genreCards";
 
 // i18n-exempt: served to a crewmate model, not shown to a person
 export const FIRST_VERSION_PAGE = `ASK ONCE, THEN BUILD
@@ -27,7 +29,7 @@ The person cannot be expected to know what you need, and what you guess wrong he
 2. Build what they say. Every answer shows up in the game as they meant it, and a picture they picked is what they expect to see. Their own words win over a picture. Where they had no wish, choose what fits the rest.
 3. Write the game in one go, in as few files as the engine they chose allows. With no engine, that is index.html and at most one more file for its words, and it opens by double-clicking.
 4. Write one script that plays it from the first screen to the end. Go through their answers one by one and see each in the running game. Look at one sheet, at most 900 pixels wide, with four small pictures. Fix with small edits, run once more, and finish. No README, and one picture on the card.
-5. Commit game/vision.md with the game: a line for each question, with their answer in their own words, and "(suggested)" after one they took from you. Nothing else. Later helpers never see this talk and keep to that page.`;
+5. Commit game/vision.md with the game: a line for each question, with the picture they picked and what they typed, in their own words, the typed words winning where the two disagree, and "(suggested)" after one they took from you. Nothing else. Later helpers never see this talk and keep to that page.`;
 
 /** A game's name may be longer than a task's title has room for. */
 function titleOf(name: string): string {
@@ -37,7 +39,7 @@ function titleOf(name: string): string {
 }
 
 /** What the app commissions when the person asks for the first version. */
-export function firstVersionTask(game: { name: string; folder: string }): {
+export function firstVersionTask(game: { name: string; folder: string; genre?: GameGenre }): {
   title: string;
   intent: SpawnIntent;
   shape: WorkShapeAsk;
@@ -51,7 +53,10 @@ export function firstVersionTask(game: { name: string; folder: string }): {
       userWords: "Build the first version of my game.",
       constraints: [
         // i18n-exempt: served to a crewmate model, not shown to a person
-        { kind: "free", text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.` },
+        {
+          kind: "free",
+          text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.${genreCard(game.genre)}`,
+        },
       ],
     },
     shape: {
