@@ -3,10 +3,10 @@
     {
       "id": "game-techniques",
       "kind": "feature",
-      "title": "See your choices before a game system is built",
-      "body": "When your game needs levels, saving or luck, HeyGM can show you two or three pictures of what each way would give your players and say which one fits your idea. Open the details if you want to know how it works. HeyGM picks the hidden parts, such as file types and databases, and tells you why.",
+      "title": "See or play your choices before a game system is built",
+      "body": "When a new part of your game could work in several ways, HeyGM can show you pictures of each way, or a small demo you can play, such as two kinds of loot. You feel the difference, move the numbers and pick. Small changes stay quick: they get neither, unless you ask. Open the details if you want to know how it works.",
       "area": "crewmates",
-      "noPicture": "The pictures are drawn for each person's game, so no screen of the app changes.",
+      "noPicture": "The pictures and demos are made for each person's game, so no screen of the app changes.",
       "noDocsSite": "The docs site's pages belong to the website's own work.",
       "provenance": { "origin": "change" }
     }

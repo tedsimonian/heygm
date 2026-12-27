@@ -34,7 +34,10 @@ A language model or image model is a poor level generator during play: slow, cos
 ## Worlds too big to load at once
 Split into squares and load those near the player. Use the engine's own system first, such as World Partition in Unreal ([Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine)). Generated land must then come from position and seed alone, as in Factorio, because a square cannot see what is beside it ([Factorio](https://factorio.com/blog/post/fff-390)). Do none of this until the world stops fitting.
 
-## Rules for any generator
+The way a world is made is the designer's choice. These tables are suggestions for this game, and the person can turn any of them down.
+
+## What saves trouble with a generator
+Offer these where they fit this game. None is a rule, and a game may want the opposite, such as maps nobody can repeat.
 1. The same seed and settings give the same map. Give each job its own stream of chance; [luck.md](luck.md) says why.
 2. Check each map with the player's real moves, keys included. Draw again if it fails, as Diablo did. Cap the retries and keep one safe handmade map for when they run out.
 3. Show the seed on the pause or crash screen, so a bad map can be opened again.
