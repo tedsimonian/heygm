@@ -1126,6 +1126,10 @@
     <string name="cardConsentKeeps">Conserve</string>
     <string name="cardConsentKeepsLittle">Un peu de données à lui</string>
     <string name="cardConsentKeepsUpTo">Jusqu’à %1$s de données à lui</string>
+    <string name="cardConsentLeavesOut">Laissé de côté</string>
+    <string name="cardConsentLeavesOutFiles">Fichiers d’un type que HeyGM n’accepte pas : %1$s</string>
+    <string name="cardConsentLeavesOutParts">Parties utilisées seulement par d’autres outils : %1$s</string>
+    <string name="cardConsentLeavesOutSkills">Compétences que HeyGM ne peut pas utiliser : %1$s</string>
     <string name="cardConsentListed">Répertorié dans Communauté sous le nom %1$s, version %2$s</string>
     <string name="cardConsentListedGuidance">Votre GM et votre équipage suivront ses consignes.</string>
     <string name="cardConsentMoves">Déplace</string>
@@ -1135,6 +1139,8 @@
     <string name="cardConsentNothingOfYours">Rien de vos données</string>
     <string name="cardConsentPanelNote">Il n’exécute aucun code à lui dans l’app et n’envoie rien hors de %1$s.</string>
     <string name="cardConsentPanelNoteThrough">Il n’exécute aucun code à lui dans l’app et n’envoie rien hors de %1$s, sauf par ces intégrations.</string>
+    <string name="cardConsentPrograms">Programmes</string>
+    <string name="cardConsentProgramsNote">HeyGM ne lance aucun de ses programmes de lui-même, mais votre équipage peut les exécuter quand une compétence le demande. Ne l’ajoutez que si vous faites confiance à son auteur.</string>
     <string name="cardConsentReaches">Portée</string>
     <string name="cardConsentReachesAll">Tous les projets et votre espace de travail personnel</string>
     <string name="cardConsentReachesNamed">Les projets qu’elle nomme</string>
@@ -1157,6 +1163,13 @@
         <item quantity="many">Affiche des panneaux</item>
         <item quantity="other">Affiche des panneaux</item>
     </plurals>
+    <string name="cardConsentSkills">Compétences</string>
+    <string name="cardConsentSkillsAlready">Vous avez déjà des compétences portant ces noms, et les vôtres restent utilisées : %1$s</string>
+    <string name="cardConsentTokens">Tokens</string>
+    <string name="cardConsentTokensHigh">C’est beaucoup. N’ajouter que les compétences utiles coûte moins.</string>
+    <string name="cardConsentTokensValue">Environ %1$s à chaque démarrage d’un équipier, même sans utiliser de compétence</string>
+    <string name="cardConsentTools">Outils externes</string>
+    <string name="cardConsentToolsList">%1$s. HeyGM ne les connecte pas de lui-même. Ajoutez ceux que vous voulez dans Réglages → Intégrations.</string>
     <string name="cardConsentTurnBackOn">Vous pouvez la réactiver.</string>
     <string name="cardConsentTurnsOff">Désactive</string>
     <string name="cardConsentTurnsOffInProject">Seulement pour les tâches de %1$s, tant que cette procédure est activée.</string>
@@ -3376,6 +3389,7 @@
     <string name="gameReadyMissing">Je ne l’ai pas trouvé aux endroits habituels. Il est peut-être ailleurs.</string>
     <string name="gameReadyNeeds">%1$s a besoin de %2$s, donc je cherche %2$s.</string>
     <string name="gameReadyOther">Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.</string>
+    <string name="gameReadyStuck">Je suis bloqué, aide-moi</string>
     <string name="gameReadyTeach">Me montrer comment l’installer</string>
     <string name="gameReadyTitle">%1$s est-il sur votre ordinateur ?</string>
     <string name="gameReadyUnknown">Je ne sais pas où ce moteur se trouve d’habitude.</string>
@@ -5853,6 +5867,8 @@
     <string name="playtestFailed">Échoué</string>
     <string name="playtestGet">L’obtenir</string>
     <string name="playtestGetLabel">%1$s : l’obtenir</string>
+    <string name="playtestHow">Comment l’installer</string>
+    <string name="playtestHowLabel">%1$s : comment l’installer</string>
     <string name="playtestInstalled">Installé</string>
     <string name="playtestLatest">Derniers tests</string>
     <string name="playtestLook">Chercher les moteurs de jeu</string>
@@ -5866,6 +5882,21 @@
     <string name="playtestScreen">Écran caché (Xvfb)</string>
     <string name="playtestScreenNote">Les jeux Linux sont testés sur un écran caché. Installez Xvfb avec l’outil logiciel de votre système, puis cherchez à nouveau.</string>
     <string name="playtestSection">Tests de jeu</string>
+    <string name="playtestStepAbsent">%1$s ne fonctionne pas sous Linux. Utilisez un ordinateur Windows ou choisissez un autre moteur.</string>
+    <string name="playtestStepAllow">Autorisez le fichier téléchargé à se lancer : faites un clic droit dessus, ouvrez Propriétés et activez son exécution comme programme.</string>
+    <string name="playtestStepChoose">Revenez ici, appuyez sur « %1$s » et choisissez le dossier où il se trouve.</string>
+    <string name="playtestStepChooseThere">Sur cet autre ordinateur, appuyez sur « %1$s » dans HeyGM et choisissez le dossier où il se trouve.</string>
+    <string name="playtestStepCommand">Ouvrez un terminal et tapez : %1$s</string>
+    <string name="playtestStepFile">Appuyez sur « %1$s » et prenez « %2$s ».</string>
+    <string name="playtestStepFollow">Appuyez sur « %1$s » et suivez les étapes de la page pour cet ordinateur.</string>
+    <string name="playtestStepLook">Revenez ici et appuyez sur « %1$s ».</string>
+    <string name="playtestStepOpen">Ouvrez le fichier téléchargé et suivez ses étapes.</string>
+    <string name="playtestStepPage">Appuyez sur « %1$s » et prenez la version pour cet ordinateur.</string>
+    <string name="playtestStepPress">Dans %2$s, choisissez %1$s.</string>
+    <string name="playtestStepRestart">Fermez complètement HeyGM et rouvrez-le.</string>
+    <string name="playtestStepSignIn">Ouvrez %1$s et connectez-vous.</string>
+    <string name="playtestStepUbuntu">Sous Ubuntu, ouvrez un terminal et tapez : %1$s</string>
+    <string name="playtestStepUnpack">Décompressez le téléchargement dans un dossier que vous voulez garder.</string>
     <string name="policyAsksFirst">Demande d’abord</string>
     <string name="policyCareBound">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>
     <string name="policyHelper">Demandez à votre GM de les modifier pour cette tâche.</string>
@@ -9526,6 +9557,14 @@
     <string name="settingsPlaceWordsStopCommand">quitter, arrêter, éteindre, arrière-plan</string>
     <string name="settingsPlaceWordsTheme">sombre, clair, mode, couleurs</string>
     <string name="settingsPlaceWordsUpdateChannel">alpha, stable, bêta, mises à jour</string>
+    <string name="settingsPluginsAdd">Ajouter une compétence ou un plugin</string>
+    <string name="settingsPluginsAddButton">Vérifier</string>
+    <string name="settingsPluginsAddField">Adresse web ou dossier</string>
+    <string name="settingsPluginsAddHelp">Collez une adresse web ou le chemin complet d’un dossier sur l’ordinateur où vit votre GM. HeyGM le vérifie, vous montre ce qu’il apporte et n’ajoute rien avant votre accord.</string>
+    <string name="settingsPluginsAsked">Vérifié. Sa carte attend votre réponse sur l’accueil.</string>
+    <string name="settingsPluginsNotAdded">Rien n’a été ajouté. %1$s</string>
+    <string name="settingsPluginsUnread">Saisissez une adresse web, owner/repository sur GitHub ou le chemin complet d’un dossier.</string>
+    <string name="settingsPluginsUpdated">Mis à jour. La nouvelle version ne demande rien de nouveau.</string>
     <string name="settingsPolicyAddress">Adresse de stratégie</string>
     <string name="settingsPolicyAddressAnswered">Dernière réponse %1$s.</string>
     <string name="settingsPolicyAddressApplied">Appliquée</string>

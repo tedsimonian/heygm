@@ -101,9 +101,12 @@ export class Playtests {
   }
 
   view(): PlaytestView {
+    const system =
+      this.platform === "win32" ? "windows" : this.platform === "linux" ? "linux" : null;
     return {
       mayLook: this.kept.mayLook,
       engines: this.engines,
+      system,
       linuxScreen: this.linuxScreen,
       asks: this.asks.map(({ id, game, target, holdsMs }) => ({ id, game, target, holdsMs })),
       games: this.kept.games,

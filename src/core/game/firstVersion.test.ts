@@ -1,5 +1,6 @@
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
+import { lintCardShape } from "../pi/cardLint";
 import { FIRST_VERSION_PAGE, firstVersionTask } from "./firstVersion";
 
 const game = { name: "Signal Box", folder: "/games/signal-box/game" };
@@ -18,6 +19,21 @@ describe("firstVersionTask", () => {
     expect(FIRST_VERSION_PAGE.indexOf("8 short questions")).toBeLessThan(
       FIRST_VERSION_PAGE.indexOf("Build what they say"),
     );
+  });
+
+  it("shows a picture question the card check accepts", () => {
+    const [question] =
+      FIRST_VERSION_PAGE.match(/<fieldset class="inf-picture-options".*<\/fieldset>/) ?? [];
+    const card = {
+      title: "Eight questions about your game",
+      body: question,
+      actions: [
+        { id: "build", label: "Build it", default: true },
+        { id: "suggestions", label: "Use your suggestions" },
+      ],
+    };
+    expect(question).toContain("<textarea");
+    expect(lintCardShape(card as Parameters<typeof lintCardShape>[0])).toBeUndefined();
   });
 
   it("shortens a long name so the title fits", () => {

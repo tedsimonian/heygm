@@ -1,8 +1,10 @@
+import { setupPage } from "@shared/engineSetup";
 import { engineNameOf, engineToolOf, isEngineId } from "@shared/engines";
 import type { GameView } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type { PlaytestView } from "@shared/playtest";
 import { useState } from "react";
+import { EngineSetup } from "../app/EngineSetup";
 import { useShellStore } from "../app/store";
 import { usePlaytest } from "../app/usePlaytest";
 import { Button } from "../design";
@@ -38,6 +40,7 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
   const here = id ? view?.engines.find((one) => one.id === id) : undefined;
   const state = here?.state ?? "unknown";
   const tool = id ? engineToolOf(id) : undefined;
+  const guided = id !== null && state === "missing" && view?.system != null;
   const ready = state === "found" || state === "browser";
   const said = game.journey.answers.engineReady === true;
   const have = async () => {
@@ -61,6 +64,14 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
       {here?.path && <p className="fm-game-small">{here.path}</p>}
       {tool && <p className="fm-game-small">{m.gameReadyNeeds({ engine: name, tool })}</p>}
       {engine.kind === "other" && <p className="fm-game-note">{m.gameReadyOther()}</p>}
+      {here && state === "missing" && view && (
+        <EngineSetup
+          engine={here}
+          system={view.system}
+          remote={remote}
+          buttons={{ get: m.gameReadyGet(), again: m.gameReadyAgain() }}
+        />
+      )}
       {failed && (
         <p role="alert" className="fm-game-error">
           {m.playtestError()}
@@ -98,7 +109,9 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
             <Button
               variant="secondary"
               size="lg"
-              onClick={() => void window.heygm.app.openExternal(here.page)}
+              onClick={() =>
+                void window.heygm.app.openExternal(setupPage(here.id, view?.system ?? null))
+              }
             >
               {m.gameReadyGet()}
             </Button>
@@ -108,7 +121,7 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
             size="lg"
             onClick={() => askAbout(m.gameDraftInstall({ engine: name, name: game.journey.name }))}
           >
-            {m.gameReadyTeach()}
+            {guided ? m.gameReadyStuck() : m.gameReadyTeach()}
           </Button>
         </div>
       )}

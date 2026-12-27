@@ -204,7 +204,7 @@ import type {
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
 import type { ReviewModels } from "./reviewModels";
-import type { RunbookView } from "./runbooks";
+import type { PluginAddAnswer, RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
@@ -1162,6 +1162,8 @@ export type FirstmateApi = {
     setProjectPanel: (id: string, enabled: boolean) => Promise<ProjectPanelView[]>;
     /** Applies a project panel's waiting change at the commit shown, or puts its add card up when it asks for more. */
     applyProjectPanel: (id: string, commit: string) => Promise<ProjectPanelView[]>;
+    /** Checks what the person typed and puts up its add card (docs/runbooks.md, "Adding and removing"). */
+    addPlugin: (typed: string) => Promise<PluginAddAnswer>;
     removeRunbook: (id: string) => Promise<RunbookView[]>;
     getPersonalResources: () => Promise<boolean>;
     setPersonalResources: (enabled: boolean) => Promise<boolean>;

@@ -1,8 +1,10 @@
+import { setupPage } from "@shared/engineSetup";
 import type { EngineHere } from "@shared/engines";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { PlaytestResult, PlaytestView } from "@shared/playtest";
 import { useState } from "react";
+import { EngineSetup } from "../app/EngineSetup";
 import { useShellStore } from "../app/store";
 import { usePlaytest } from "../app/usePlaytest";
 import { Button, Switch } from "../design";
@@ -45,7 +47,7 @@ export function PlaytestSection() {
         variant="ghost"
         size="sm"
         aria-label={m.playtestGetLabel({ engine: engine.name })}
-        onClick={() => void window.heygm.app.openExternal(engine.page)}
+        onClick={() => void window.heygm.app.openExternal(setupPage(engine.id, view.system))}
       >
         {m.playtestGet()}
       </Button>
@@ -135,7 +137,26 @@ export function PlaytestSection() {
                   key={engine.id}
                   id="playtest-engine"
                   title={engine.name}
-                  description={null}
+                  description={
+                    view.system && (
+                      <details>
+                        <summary
+                          style={{ cursor: "pointer" }}
+                          aria-label={m.playtestHowLabel({ engine: engine.name })}
+                        >
+                          {m.playtestHow()}
+                        </summary>
+                        <div style={{ marginTop: "var(--space-2)" }}>
+                          <EngineSetup
+                            engine={engine}
+                            system={view.system}
+                            remote={remote}
+                            buttons={{ get: m.playtestGet(), again: m.playtestLookAgain() }}
+                          />
+                        </div>
+                      </details>
+                    )
+                  }
                   control={engineButtons(engine)}
                 />
               ))}

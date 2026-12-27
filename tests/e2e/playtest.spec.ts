@@ -189,8 +189,19 @@ test("a game is played only after a yes from the keyboard, and each result says 
       await expect(look).not.toBeChecked();
       await pressKey(look, "Space");
       await expect(look).toBeChecked();
-      await expect(section.locator("summary")).toBeVisible();
+      await expect(section.locator("summary").first()).toBeVisible();
       await regionShot(section, evidence("settings.png"));
+      // An engine that is not here says how to install it, from the keyboard too.
+      await pressKey(section.locator("summary").first(), "Enter");
+      const how = section.getByLabel(m.playtestHowLabel({ engine: "RPG Maker MZ" }));
+      await pressKey(how, "Enter");
+      await expect(section.locator('[data-engine-setup="rpgmaker"]')).toBeVisible();
+      await pressKey(section.getByLabel(m.playtestHowLabel({ engine: "Defold" })), "Enter");
+      await expect(section.locator('[data-engine-setup="defold"] li')).toHaveCount(3);
+      await regionShot(
+        settingRow(page, "playtest-engine").filter({ hasText: "Defold" }),
+        evidence("install.png"),
+      );
       const again = section.getByRole("button", {
         name: m.playtestAskAgainLabel({ game: "Catch the drops" }),
       });

@@ -10,6 +10,7 @@ import type { OffPanel, PanelRemoveAnswer } from "@shared/personal/panelRemoval"
 import type { ComputerDirected } from "@shared/placement";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
+import type { PluginAddAnswer } from "@shared/runbooks";
 import type { SavedResetResult } from "@shared/savedResets";
 import type {
   UsageQuery,
@@ -272,6 +273,8 @@ export type CoreServices = {
   personal: PersonalExtensions;
   /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */
   removePanel: (id: string, confirmed?: OffPanel) => Promise<PanelRemoveAnswer>;
+  /** Checks what the person typed in Settings and puts up its add card (`inf:settings:runbooks:add`). */
+  addPlugin: (typed: string) => Promise<PluginAddAnswer>;
   /** Removes an added runbook through the installer's queue, as the first mate's remove does (`inf:settings:runbooks:remove`). */
   removeRunbook: (id: string) => Promise<string>;
   /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */

@@ -1261,6 +1261,10 @@
     <string name="cardConsentKeeps">يحفظ</string>
     <string name="cardConsentKeepsLittle">قليلًا من البيانات الخاصة بها</string>
     <string name="cardConsentKeepsUpTo">حتى %1$s من البيانات الخاصة بها</string>
+    <string name="cardConsentLeavesOut">ما يُترك</string>
+    <string name="cardConsentLeavesOutFiles">ملفات من نوع لا يقبله HeyGM: %1$s</string>
+    <string name="cardConsentLeavesOutParts">أجزاء تستخدمها أدوات أخرى فقط: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">مهارات لا يستطيع HeyGM استخدامها: %1$s</string>
     <string name="cardConsentListed">مُدرج في المجتمع باسم %1$s، النسخة %2$s</string>
     <string name="cardConsentListedGuidance">سيتّبع GM والطاقم إرشاداته.</string>
     <string name="cardConsentMoves">ينقل</string>
@@ -1270,6 +1274,8 @@
     <string name="cardConsentNothingOfYours">لا شيء من بياناتك</string>
     <string name="cardConsentPanelNote">لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$s.</string>
     <string name="cardConsentPanelNoteThrough">لا تشغّل أي شيفرة خاصة بها في التطبيق ولا ترسل شيئًا خارج %1$s إلا عبر تلك التكاملات.</string>
+    <string name="cardConsentPrograms">البرامج</string>
+    <string name="cardConsentProgramsNote">لا يشغّل HeyGM أيًّا من برامجه من تلقاء نفسه، لكن قد يشغّلها طاقمك عندما تطلب مهارة ذلك. لا تضفه إلا إذا كنت تثق بصانعه.</string>
     <string name="cardConsentReaches">النطاق</string>
     <string name="cardConsentReachesAll">كل مشروع ومساحة عملك الشخصية</string>
     <string name="cardConsentReachesNamed">المشاريع التي يسمّيها</string>
@@ -1301,6 +1307,13 @@
         <item quantity="many">يعرض لوحات</item>
         <item quantity="other">يعرض لوحات</item>
     </plurals>
+    <string name="cardConsentSkills">المهارات</string>
+    <string name="cardConsentSkillsAlready">لديك بالفعل مهارات بهذه الأسماء، وستظل مهاراتك هي المستخدمة: %1$s</string>
+    <string name="cardConsentTokens">الرموز</string>
+    <string name="cardConsentTokensHigh">هذا كثير. إضافة المهارات التي تحتاجها فقط تكلّف أقل.</string>
+    <string name="cardConsentTokensValue">نحو %1$s في كل مرة يبدأ فيها أحد أفراد الطاقم، حتى دون استخدام أي مهارة</string>
+    <string name="cardConsentTools">أدوات خارجية</string>
+    <string name="cardConsentToolsList">%1$s. لا يربط HeyGM هذه الأدوات من تلقاء نفسه. أضف ما تريده منها في الإعدادات → التكاملات.</string>
     <string name="cardConsentTurnBackOn">يمكنك تشغيله مجددًا.</string>
     <string name="cardConsentTurnsOff">يوقف</string>
     <string name="cardConsentTurnsOffInProject">لمهام %1$s فقط، ما دام دليل التشغيل هذا قيد التشغيل.</string>
@@ -3688,6 +3701,7 @@
     <string name="gameReadyMissing">لم أجده في الأماكن المعتادة. قد يكون في مكان آخر.</string>
     <string name="gameReadyNeeds">يحتاج %1$s إلى %2$s، لذلك أبحث عن %2$s.</string>
     <string name="gameReadyOther">ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.</string>
+    <string name="gameReadyStuck">لم أستطع، ساعدني</string>
     <string name="gameReadyTeach">عرض طريقة تثبيته</string>
     <string name="gameReadyTitle">هل %1$s على حاسوبك؟</string>
     <string name="gameReadyUnknown">لا أعرف أين يوجد هذا المحرك عادةً.</string>
@@ -6369,6 +6383,8 @@
     <string name="playtestFailed">فشل</string>
     <string name="playtestGet">الحصول عليه</string>
     <string name="playtestGetLabel">%1$s: الحصول عليه</string>
+    <string name="playtestHow">طريقة التثبيت</string>
+    <string name="playtestHowLabel">%1$s: طريقة التثبيت</string>
     <string name="playtestInstalled">مثبّت</string>
     <string name="playtestLatest">أحدث الاختبارات</string>
     <string name="playtestLook">البحث عن محركات الألعاب</string>
@@ -6382,6 +6398,21 @@
     <string name="playtestScreen">شاشة مخفية (Xvfb)</string>
     <string name="playtestScreenNote">تُختبر ألعاب Linux على شاشة مخفية. ثبّت Xvfb بأداة البرامج في نظامك، ثم ابحث مجددًا.</string>
     <string name="playtestSection">اختبارات الألعاب</string>
+    <string name="playtestStepAbsent">لا يعمل %1$s على Linux. استخدم كمبيوتر Windows أو اختر محركًا آخر.</string>
+    <string name="playtestStepAllow">اسمح بتشغيل الملف الذي نزّلته: انقر عليه بالزر الأيمن وافتح الخصائص وشغّل خيار تشغيله كبرنامج.</string>
+    <string name="playtestStepChoose">ارجع إلى هنا واضغط «%1$s» واختر المجلد الموجود فيه.</string>
+    <string name="playtestStepChooseThere">على ذلك الكمبيوتر، اضغط «%1$s» في HeyGM واختر المجلد الموجود فيه.</string>
+    <string name="playtestStepCommand">افتح نافذة الأوامر واكتب: %1$s</string>
+    <string name="playtestStepFile">اضغط «%1$s» واحصل على «%2$s».</string>
+    <string name="playtestStepFollow">اضغط «%1$s» واتبع خطوات الصفحة لهذا الكمبيوتر.</string>
+    <string name="playtestStepLook">ارجع إلى هنا واضغط «%1$s».</string>
+    <string name="playtestStepOpen">افتح الملف الذي نزّلته واتبع خطواته.</string>
+    <string name="playtestStepPage">اضغط «%1$s» واحصل على الإصدار المناسب لهذا الكمبيوتر.</string>
+    <string name="playtestStepPress">في %2$s، اختر %1$s.</string>
+    <string name="playtestStepRestart">أغلق HeyGM تمامًا ثم افتحه من جديد.</string>
+    <string name="playtestStepSignIn">افتح %1$s وسجّل الدخول.</string>
+    <string name="playtestStepUbuntu">على Ubuntu، افتح نافذة الأوامر واكتب: %1$s</string>
+    <string name="playtestStepUnpack">فك ضغط الملف الذي نزّلته في مجلد تريد الاحتفاظ به.</string>
     <string name="policyAsksFirst">يسأل أولًا</string>
     <string name="policyCareBound">الدمج المحلي يستخدم العناية الافتراضية؛ وتبقى العناية المتأنّية مطلوبة لطلبات السحب.</string>
     <string name="policyHelper">اطلب من GM تغيير هذه لهذه المهمة.</string>
@@ -10384,6 +10415,14 @@
     <string name="settingsPlaceWordsStopCommand">خروج, إنهاء, إيقاف, الخلفية</string>
     <string name="settingsPlaceWordsTheme">داكن, فاتح, وضع, ألوان</string>
     <string name="settingsPlaceWordsUpdateChannel">ألفا, مستقر, بيتا, تحديثات</string>
+    <string name="settingsPluginsAdd">إضافة مهارة أو إضافة برمجية</string>
+    <string name="settingsPluginsAddButton">افحصه</string>
+    <string name="settingsPluginsAddField">عنوان ويب أو مجلد</string>
+    <string name="settingsPluginsAddHelp">الصق عنوان ويب، أو المسار الكامل لمجلد على الحاسوب الذي يعيش عليه GM. يفحصه HeyGM ويعرض لك ما يقدّمه، ولا يضيف شيئًا حتى توافق.</string>
+    <string name="settingsPluginsAsked">تم الفحص. بطاقته تنتظر إجابتك في الشاشة الرئيسية.</string>
+    <string name="settingsPluginsNotAdded">لم يُضف شيء. %1$s</string>
+    <string name="settingsPluginsUnread">اكتب عنوان ويب، أو owner/repository على GitHub، أو المسار الكامل لمجلد.</string>
+    <string name="settingsPluginsUpdated">تم التحديث. لا تطلب النسخة الجديدة شيئًا جديدًا.</string>
     <string name="settingsPolicyAddress">عنوان السياسة</string>
     <string name="settingsPolicyAddressAnswered">آخر رد %1$s.</string>
     <string name="settingsPolicyAddressApplied">مطبّقة</string>

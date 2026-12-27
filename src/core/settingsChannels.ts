@@ -41,6 +41,7 @@ export function plainSettingsChannels(
     CoreServices,
     | "runbooks"
     | "removeRunbook"
+    | "addPlugin"
     | "projectFiles"
     | "projectPanels"
     | "costLimit"
@@ -85,6 +86,7 @@ export function plainSettingsChannels(
       await services.projectFiles.applyPanel(named.repoId, id, commit);
       return services.projectPanels.views(services.runbooks.projectsAllowed());
     },
+    "inf:settings:runbooks:add": (typed: string) => services.addPlugin(typed),
     // The same removal as the first mate's, by the installer's queue (docs/runbooks.md, "Adding and removing").
     "inf:settings:runbooks:remove": async (id: string) => {
       await services.removeRunbook(id);

@@ -942,6 +942,16 @@ export class Runbooks {
     answers.set(key, known);
     return known;
   }
+  /** The names of the skills the runbooks that are on bring, but for `except`'s own (docs/runbooks.md, "Adding and removing"). */
+  skillsServed(except: string): Set<string> {
+    const roots = this.entries.flatMap((entry) =>
+      entry.manifest.skills && entry.manifest.id !== except && this.isOn(entry.manifest.id)
+        ? [this.path(entry, entry.manifest.skills)]
+        : [],
+    );
+    return new Set(skillFolders(roots).map(({ name }) => name));
+  }
+
   crew(
     facts: RunbookFacts,
     /**

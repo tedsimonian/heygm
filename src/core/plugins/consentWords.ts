@@ -1,6 +1,6 @@
 import { PLACE_SAID } from "@shared/deviceNames";
 import { inLanguage } from "@shared/i18n/current";
-import { formatList } from "@shared/i18n/format";
+import { formatList, servedNumber } from "@shared/i18n/format";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { said, saidMark } from "@shared/i18n/said";
 import { isPanelChange, type PanelChangeName } from "@shared/panelChanges";
@@ -10,6 +10,8 @@ import {
   type PluginCapabilities,
 } from "@shared/plugins/manifest";
 import { READ_WORDS, viewWords } from "@shared/vocabulary";
+import type { RunbookBrings } from "../runbooks/runbookBrings";
+import type { LeftOut } from "./borrowedPlugin";
 
 /**
  * The consent cards' bodies (`pluginInstaller.ts`, A2a): a runbook's add
@@ -52,6 +54,10 @@ export function runbookConsentBody(input: {
   project?: string;
   replacement?: string;
   panels: readonly ConsentPanel[];
+  /** What it gives the crew, and what that costs each conversation. */
+  brings?: RunbookBrings;
+  /** What a plugin made for another tool holds that the app does not take. */
+  leftOut?: LeftOut;
 }): string {
   const panels = input.panels.map((panel) => ({
     ...panel,
@@ -96,20 +102,28 @@ export function runbookConsentBody(input: {
             .join("")}`,
         ]
       : []),
+    ...bringsRows(input.brings),
+    ...leftOutRows(input.leftOut),
   ];
   const note =
     count === 0
-      ? said("cardConsentGuidanceOnly")
+      ? input.brings?.programs.length
+        ? said("cardConsentProgramsNote")
+        : said("cardConsentGuidanceOnly")
       : through
         ? said("cardConsentRunbookPanelsThrough", { count, here: PLACE_SAID.this })
         : said("cardConsentRunbookPanels", { count, here: PLACE_SAID.this });
   return (
     (input.description.trim() ? `<p>${escapeHtml(input.description)}</p>` : "") +
     `<dl class="inf-grants">${rows.join("")}</dl>` +
-    (input.source.listing
+    // A skill is followed as guidance, and what it says to run is run, so its card says so too.
+    (input.source.listing || input.brings?.skills.length
       ? saidMark(said("cardConsentListedGuidance"), "p", 'class="inf-grants-note"')
       : "") +
     saidMark(note, "p", 'class="inf-grants-note"') +
+    (count > 0 && input.brings?.programs.length
+      ? saidMark(said("cardConsentProgramsNote"), "p", 'class="inf-grants-note"')
+      : "") +
     (count > 0
       ? fullDetails(
           panels
@@ -118,6 +132,79 @@ export function runbookConsentBody(input: {
         )
       : "")
   );
+}
+
+/** The most names one row lists before it counts the rest. */
+const NAMES_SHOWN = 8;
+/** Past this many tokens at each start, the card says it is a lot. */
+const HEAVY_START_TOKENS = 1500;
+
+/** Names a stranger wrote, some of them and a count of the rest. */
+function someNames(names: readonly string[]): string {
+  const rest = names.length - NAMES_SHOWN;
+  return `${names.slice(0, NAMES_SHOWN).join(", ")}${rest > 0 ? ` +${rest}` : ""}`;
+}
+
+function bringsRows(brings: RunbookBrings | undefined): string[] {
+  if (!brings) return [];
+  const { skills, already, programs, tools, tokens } = brings;
+  const inSkills = programs.map((path) => path.replace(/^skills\//, ""));
+  return [
+    ...(skills.length > 0
+      ? [
+          row(
+            said("cardConsentSkills"),
+            `<dd>${escapeHtml(someNames(skills))}</dd>${
+              already.length > 0
+                ? saidMark(said("cardConsentSkillsAlready", { list: someNames(already) }), "dd")
+                : ""
+            }`,
+          ),
+        ]
+      : []),
+    ...(programs.length > 0
+      ? [row(said("cardConsentPrograms"), `<dd>${escapeHtml(someNames(inSkills))}</dd>`)]
+      : []),
+    ...(tools.length > 0
+      ? [
+          row(
+            said("cardConsentTools"),
+            saidMark(
+              said("cardConsentToolsList", { list: someNames(tools.map((tool) => tool.name)) }),
+              "dd",
+            ),
+          ),
+        ]
+      : []),
+    ...(tokens > 0
+      ? [
+          row(
+            said("cardConsentTokens"),
+            saidMark(said("cardConsentTokensValue", { amount: servedNumber(tokens) }), "dd") +
+              (tokens > HEAVY_START_TOKENS ? saidMark(said("cardConsentTokensHigh"), "dd") : ""),
+          ),
+        ]
+      : []),
+  ];
+}
+
+function leftOutRows(leftOut: LeftOut | undefined): string[] {
+  if (!leftOut) return [];
+  const parts = (["commands", "agents", "hooks"] as const)
+    .filter((part) => leftOut[part] > 0)
+    .map((part) => `${part} (${leftOut[part]})`);
+  const lines = [
+    ...(parts.length ? [said("cardConsentLeavesOutParts", { list: parts.join(", ") })] : []),
+    ...(leftOut.skills.length
+      ? [said("cardConsentLeavesOutSkills", { list: someNames(leftOut.skills) })]
+      : []),
+    ...(leftOut.files.length
+      ? [said("cardConsentLeavesOutFiles", { list: someNames(leftOut.files) })]
+      : []),
+  ];
+  return lines.length > 0
+    ? [row(said("cardConsentLeavesOut"), lines.map((line) => saidMark(line, "dd")).join(""))]
+    : [];
 }
 
 /**
