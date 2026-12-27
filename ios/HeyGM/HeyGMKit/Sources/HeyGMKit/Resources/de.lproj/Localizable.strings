@@ -2647,10 +2647,16 @@
 "gameFolderRefused" = "Ich kann nicht in %1$@ schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.";
 "gameGenreAction2d" = "2D-Action oder Springen";
 "gameGenreAction3d" = "Große 3D-Action oder Abenteuer";
+"gameGenreFarming" = "Farm oder gemütliches Leben";
+"gameGenreHorror" = "Horror";
+"gameGenreIdle" = "Idle, wächst auch ohne dich weiter";
 "gameGenrePuzzle2d" = "2D-Rätsel, Karten oder Strategie";
+"gameGenreRacing" = "Rennen";
+"gameGenreRhythm" = "Musik und Rhythmus";
 "gameGenreRoguelike2d" = "2D-Survival oder Roguelike";
 "gameGenreRpg2d" = "2D-Rollenspiel";
 "gameGenreSmall3d" = "Kleines 3D-Spiel";
+"gameGenreSports" = "Sport";
 "gameGenreStory" = "Geschichte";
 "gameGenreStrategy3d" = "3D-Strategie oder Aufbau";
 "gameGenreTitle" = "Was für ein Spiel ist es?";
@@ -2825,7 +2831,7 @@
 "gameReleasedWhy" = "Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.";
 "gameRetryHint" = "Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.";
 "gameRetryTitle" = "Was passiert, wenn man scheitert?";
-"gameRetryWhy" = "Und warum will man es noch einmal versuchen?";
+"gameRetryWhy" = "Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.";
 "gameRoughBuild" = "Den Kern mit dem GM bauen";
 "gameRoughTitle" = "Macht der Kern deines Spiels Spaß?";
 "gameRoughWhy" = "Der Kern ist das, was man im Spiel immer wieder tut und was es besonders macht. Bau zuerst nur das.";
@@ -2873,6 +2879,8 @@
 "gameStoreWebsite" = "Meine eigene Website";
 "gameStoresTitle" = "Wo bekommen die Leute dein Spiel?";
 "gameStoresWhy" = "Ich zeige dir die Schritte für jeden Ort. Auf Veröffentlichen drückst immer du selbst.";
+"gameStoryOpen" = "Deine Geschichte schreiben";
+"gameStoryWhy" = "Alle, die dein Spiel bauen, folgen den Seiten der Geschichte, die du freigibst. Schreib sie also vor dem Bauen.";
 "gameStyleClay" = "Knete oder Spielzeug";
 "gameStyleDrawn" = "Handgezeichnet";
 "gameStyleLowpoly" = "Low-Poly";

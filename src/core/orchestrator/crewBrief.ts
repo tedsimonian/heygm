@@ -504,7 +504,7 @@ export class CrewBrief {
     // A brief another task's turn filed for this one is read in this one's words.
     let base =
       plain && record?.intent
-        ? plainJobBrief(record.intent)
+        ? plainJobBrief(record.intent, this.projectFiles.get(record.repoId ?? "") ?? [])
         : await this.carryPreviousWork(taskId, record, renderKeptAppToolMentions(brief));
     // Whatever the brief was rendered from: a crewmate's follow-up has no
     // intent, and its tools follow the deliverable all the same (FI3-598).

@@ -3066,10 +3066,16 @@
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
     <string name="gameGenreAction2d">2D-Action oder Springen</string>
     <string name="gameGenreAction3d">Große 3D-Action oder Abenteuer</string>
+    <string name="gameGenreFarming">Farm oder gemütliches Leben</string>
+    <string name="gameGenreHorror">Horror</string>
+    <string name="gameGenreIdle">Idle, wächst auch ohne dich weiter</string>
     <string name="gameGenrePuzzle2d">2D-Rätsel, Karten oder Strategie</string>
+    <string name="gameGenreRacing">Rennen</string>
+    <string name="gameGenreRhythm">Musik und Rhythmus</string>
     <string name="gameGenreRoguelike2d">2D-Survival oder Roguelike</string>
     <string name="gameGenreRpg2d">2D-Rollenspiel</string>
     <string name="gameGenreSmall3d">Kleines 3D-Spiel</string>
+    <string name="gameGenreSports">Sport</string>
     <string name="gameGenreStory">Geschichte</string>
     <string name="gameGenreStrategy3d">3D-Strategie oder Aufbau</string>
     <string name="gameGenreTitle">Was für ein Spiel ist es?</string>
@@ -3244,7 +3250,7 @@
     <string name="gameReleasedWhy">Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.</string>
     <string name="gameRetryHint">Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.</string>
     <string name="gameRetryTitle">Was passiert, wenn man scheitert?</string>
-    <string name="gameRetryWhy">Und warum will man es noch einmal versuchen?</string>
+    <string name="gameRetryWhy">Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.</string>
     <string name="gameRoughBuild">Den Kern mit dem GM bauen</string>
     <string name="gameRoughTitle">Macht der Kern deines Spiels Spaß?</string>
     <string name="gameRoughWhy">Der Kern ist das, was man im Spiel immer wieder tut und was es besonders macht. Bau zuerst nur das.</string>
@@ -3292,6 +3298,8 @@
     <string name="gameStoreWebsite">Meine eigene Website</string>
     <string name="gameStoresTitle">Wo bekommen die Leute dein Spiel?</string>
     <string name="gameStoresWhy">Ich zeige dir die Schritte für jeden Ort. Auf Veröffentlichen drückst immer du selbst.</string>
+    <string name="gameStoryOpen">Deine Geschichte schreiben</string>
+    <string name="gameStoryWhy">Alle, die dein Spiel bauen, folgen den Seiten der Geschichte, die du freigibst. Schreib sie also vor dem Bauen.</string>
     <string name="gameStyleClay">Knete oder Spielzeug</string>
     <string name="gameStyleDrawn">Handgezeichnet</string>
     <string name="gameStyleLowpoly">Low-Poly</string>

@@ -3274,10 +3274,16 @@
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
     <string name="gameGenreAction2d">2D akce nebo skákačka</string>
     <string name="gameGenreAction3d">Velká 3D akce nebo dobrodružství</string>
+    <string name="gameGenreFarming">Farmaření nebo pohodový život</string>
+    <string name="gameGenreHorror">Horor</string>
+    <string name="gameGenreIdle">Idle, roste, i když nehraješ</string>
     <string name="gameGenrePuzzle2d">2D hádanky, karty nebo strategie</string>
+    <string name="gameGenreRacing">Závody</string>
+    <string name="gameGenreRhythm">Hudba a rytmus</string>
     <string name="gameGenreRoguelike2d">2D přežití nebo roguelike</string>
     <string name="gameGenreRpg2d">2D hra na hrdiny</string>
     <string name="gameGenreSmall3d">Malá 3D hra</string>
+    <string name="gameGenreSports">Sport</string>
     <string name="gameGenreStory">Příběh</string>
     <string name="gameGenreStrategy3d">3D strategie nebo stavění</string>
     <string name="gameGenreTitle">Jaká hra to je?</string>
@@ -3452,7 +3458,7 @@
     <string name="gameReleasedWhy">Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.</string>
     <string name="gameRetryHint">Dopis odletí, ale v zahradě je teď o jedno světlo méně.</string>
     <string name="gameRetryTitle">Co se stane, když hráč neuspěje?</string>
-    <string name="gameRetryWhy">A proč to bude chtít zkusit znovu?</string>
+    <string name="gameRetryWhy">A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.</string>
     <string name="gameRoughBuild">Postavit jádro s GM</string>
     <string name="gameRoughTitle">Je jádro vaší hry zábavné?</string>
     <string name="gameRoughWhy">Jádro je to, co hráč dělá pořád dokola a čím je vaše hra jiná. Nejdřív postavte jen to.</string>
@@ -3500,6 +3506,8 @@
     <string name="gameStoreWebsite">Můj vlastní web</string>
     <string name="gameStoresTitle">Kde lidé vaši hru získají?</string>
     <string name="gameStoresWhy">Ukážu vám kroky pro každé místo. Tlačítko pro zveřejnění mačkáte vždy vy.</string>
+    <string name="gameStoryOpen">Napsat příběh</string>
+    <string name="gameStoryWhy">Všichni, kdo tvoří tvou hru, se řídí stránkami příběhu, které schválíš, proto je napiš, než začneš stavět.</string>
     <string name="gameStyleClay">Plastelína nebo hračky</string>
     <string name="gameStyleDrawn">Kreslený rukou</string>
     <string name="gameStyleLowpoly">Low-poly</string>

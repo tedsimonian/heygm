@@ -1,7 +1,7 @@
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { CrewmateProcedureFacts } from "./piResources";
-import { isSmallJob, smallJobPrompt } from "./smallJobPrompt";
+import { isPlainJob, isSmallJob, smallJobPrompt } from "./smallJobPrompt";
 
 const procedure = { delivery: "local-only", rigor: "standard" } as CrewmateProcedureFacts;
 const shape = { kind: "build", skipped_plan_because: "One small fix." } as unknown as WorkShape;
@@ -20,6 +20,27 @@ describe("isSmallJob", () => {
     ["no shape", undefined, procedure],
   ])("leaves the whole instructions for %s", (_, given, facts) => {
     expect(isSmallJob(given as WorkShape | undefined, facts as CrewmateProcedureFacts)).toBe(false);
+  });
+});
+
+describe("isPlainJob", () => {
+  const intent = { goal: "Fix it", userWords: "The jump is too low" };
+  const plain = (given: object) =>
+    isPlainJob(
+      { shape, intent: { ...intent, ...given } } as Parameters<typeof isPlainJob>[0],
+      procedure,
+    );
+
+  it("takes a small job in the person's words alone", () => {
+    expect(plain({})).toBe(true);
+  });
+
+  it.each([
+    ["a page of its own", { constraints: [{ kind: "free", text: "Ask first." }] }],
+    ["a delivery note", { deliveryNote: "Show me first." }],
+    ["no words of the person's", { userWords: " " }],
+  ])("keeps the short instructions for %s", (_, given) => {
+    expect(plain(given)).toBe(false);
   });
 });
 

@@ -25,13 +25,14 @@ import {
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
 import { pastChoice } from "@shared/game/pastChoices";
-import { type GameView, looksFor, type QuestionId, stylesFor } from "@shared/game/path";
+import { type GameView, looksFor, type QuestionId, stylesFor, tellsStory } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
+import { openStory } from "../story/openStory";
 import { EngineQuestion } from "./EngineQuestion";
 import { EngineReady } from "./EngineReady";
 import type { HeadingRef } from "./GamePath";
@@ -233,6 +234,27 @@ function BuildFirst({ played }: { played: PathAnswers["roughGame"] }) {
   );
 }
 
+/** Helpers follow the approved story only, so a game that tells one is offered its pages before the work. */
+function StoryFirst({ game, done }: { game: GameView; done: boolean }) {
+  if (done || !tellsStory(game.journey.answers)) return null;
+  return (
+    <>
+      <p className="fm-game-note">{m.gameStoryWhy()}</p>
+      <div>
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          data-game-story=""
+          onClick={() => openStory(game.repoId)}
+        >
+          {m.gameStoryOpen()}
+        </Button>
+      </div>
+    </>
+  );
+}
+
 type BodyProps = {
   question: Exclude<QuestionId, "engine" | "engineReady">;
   game: GameView;
@@ -372,7 +394,13 @@ function Body({ question, game, value, onReady }: BodyProps) {
       return (
         <>
           {question === "roughGame" ? (
-            <BuildFirst played={value.roughGame} />
+            <>
+              <StoryFirst
+                game={game}
+                done={value.roughGame === "yes" || value.roughGame === "change"}
+              />
+              <BuildFirst played={value.roughGame} />
+            </>
           ) : (
             <AskFirst question={question} game={game} done={value[question] === "yes"} />
           )}
@@ -392,6 +420,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
     case "released":
       return (
         <>
+          {question === "gamePlan" && <StoryFirst game={game} done={value.gamePlan === "yes"} />}
           <AskFirst question={question} game={game} done={value[question] === "yes"} />
           <Choices
             name={question}

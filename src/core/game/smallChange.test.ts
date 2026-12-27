@@ -11,6 +11,8 @@ describe("smallChangeTask", () => {
     const procedure = { delivery: "local-only", rigor: "standard" } as const;
     const task = { shape, intent } as Parameters<typeof isPlainJob>[0];
     expect(isPlainJob(task, procedure)).toBe(true);
-    expect(plainJobBrief(intent)).toBe(words);
+    expect(plainJobBrief(intent, ["index.html"])).toBe(words);
+    // The game's vision is one line more, so a small change never loses it.
+    expect(plainJobBrief(intent, ["game/vision.md"])).toContain("game/vision.md");
   });
 });

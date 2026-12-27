@@ -1,6 +1,6 @@
 import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
-import type { EngineChoice, PathAnswers } from "./answers";
-import { ENGINE_FACTS, type EngineFacts, type EngineTarget } from "./engineFacts";
+import type { EngineChoice, GameGenre, PathAnswers } from "./answers";
+import { ENGINE_FACTS, type EngineFacts, type EngineGenre, type EngineTarget } from "./engineFacts";
 
 /**
  * Which engines suit a game (docs/game-path.md, "The engine step"). Only the
@@ -43,6 +43,28 @@ export type EngineSuggestion = {
   close: boolean;
 };
 
+/** The flat kind a theme is built most like; in 3D the look decides. */
+const FLAT_THEMES = {
+  horror: "action2d",
+  farming: "rpg2d",
+  racing: "action2d",
+  sports: "action2d",
+  rhythm: "action2d",
+  idle: "puzzle_strategy2d",
+} as const satisfies Partial<Record<GameGenre, EngineGenre>>;
+
+/**
+ * The scored kind a game is built most like. Horror or racing says little about
+ * an engine until the person says whether it is flat, so without a look it is null.
+ */
+export function engineGenre({ genre, look }: PathAnswers): EngineGenre | null {
+  if (!genre || genre === "not_sure") return null;
+  if (!(genre in FLAT_THEMES)) return genre as EngineGenre;
+  if (!look) return null;
+  if (look === "2d") return FLAT_THEMES[genre as keyof typeof FLAT_THEMES];
+  return look === "3d" ? "small3d" : "action3d";
+}
+
 export function targetsOf(answers: PathAnswers): EngineTarget[] {
   return (answers.platforms ?? []).map((platform) =>
     platform === "android" ? "mobile" : platform,
@@ -62,8 +84,8 @@ function noEngineReason(answers: PathAnswers): EngineSuggestion["noEngine"] {
 function misfits(facts: EngineFacts, answers: PathAnswers): EngineNote[] {
   const out: EngineNote[] = [];
   if (answers.look && facts.look[answers.look] < 2) out.push({ kind: "wrong-look" });
-  if (answers.genre && answers.genre !== "not_sure" && facts.genre[answers.genre] < 2)
-    out.push({ kind: "wrong-genre" });
+  const genre = engineGenre(answers);
+  if (genre && facts.genre[genre] < 2) out.push({ kind: "wrong-genre" });
   for (const target of targetsOf(answers))
     if (facts.targets[target] === 0) out.push({ kind: "no-target", target });
   return out;
@@ -78,12 +100,8 @@ export function engineScore(facts: EngineFacts, answers: PathAnswers): number {
     points += (weight * value) / 5;
     possible += weight;
   };
-  add(
-    WEIGHTS.genre,
-    answers.genre && answers.genre !== "not_sure"
-      ? facts.genre[answers.genre]
-      : mean(Object.values(facts.genre)),
-  );
+  const genre = engineGenre(answers);
+  add(WEIGHTS.genre, genre ? facts.genre[genre] : mean(Object.values(facts.genre)));
   add(WEIGHTS.look, answers.look ? facts.look[answers.look] : mean(Object.values(facts.look)));
   if (answers.features?.length)
     add(WEIGHTS.features, mean(answers.features.map((feature) => facts.features[feature])));
@@ -177,7 +195,9 @@ export function engineNotes(id: EngineId, { answers, past = [] }: EngineQuestion
 /** What an engine does well for this game: its best features among those asked for. */
 export function engineStrengths(id: EngineId, answers: PathAnswers) {
   const facts = ENGINE_FACTS[id];
-  const genre = answers.genre && answers.genre !== "not_sure" ? answers.genre : null;
+  // Only a kind the engine was scored for is given as a reason.
+  const scored = engineGenre(answers);
+  const genre = scored === answers.genre ? scored : null;
   return {
     genre: genre && facts.genre[genre] >= 4 ? genre : null,
     features: (answers.features ?? []).filter((feature) => facts.features[feature] >= 4),
