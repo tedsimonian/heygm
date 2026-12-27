@@ -159,7 +159,7 @@ describe("ResponseCard chrome", () => {
     expect(html).toContain("Discard task");
     expect(html).toContain("Land this work");
     expect(html).toContain(">Done</button>");
-    expect(html).toContain("padding:var(--space-3) 16px 16px");
+    expect(html).toContain("padding:var(--card-foot-air) 16px");
   });
 
   it("draws the size control right before the minus only where the stage lends a size", () => {
