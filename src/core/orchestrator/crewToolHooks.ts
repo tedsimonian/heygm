@@ -364,6 +364,7 @@ export class CrewToolHooks {
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
             ...this.storyHooks(task, machine),
+            ...this.gameMemoryHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -637,6 +638,21 @@ export class CrewToolHooks {
     const projectId = this.storyProject(task.id, machine);
     if (!story || !projectId) return {};
     return { story: (input) => story.answer({ projectId, taskId: task.id }, input) };
+  }
+
+  /** Its game's memory (docs/game-memory.md), for a crewmate on this computer. */
+  private gameMemoryHooks(task: TaskRuntime, machine: string): Pick<CrewmateSpec, "gameMemory"> {
+    const { gameMemory } = this.core.options;
+    const repoId = this.storyProject(task.id, machine);
+    if (!repoId || !gameMemory?.isGame(repoId)) return {};
+    return { gameMemory: (input) => gameMemory.answer({ repoId, taskId: task.id }, input) };
+  }
+
+  /** The areas a task's game remembers; undefined where its crewmate holds no such tool. */
+  gameMemoryAreas(taskId: string): string[] | undefined {
+    const { gameMemory } = this.core.options;
+    const repoId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
+    return repoId && gameMemory?.isGame(repoId) ? gameMemory.areas(repoId) : undefined;
   }
 
   /** How many approved story pages a task's crewmate can read; none where it holds no story tool. */

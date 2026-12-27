@@ -1,0 +1,67 @@
+import { Type } from "typebox";
+import { callWithSignal, crewmateTool, stringEnum } from "../session/tools";
+
+/**
+ * The `game_memory` tool (docs/game-memory.md): the one way a crewmate reads
+ * and changes what its game's memory says. It always answers from the game's
+ * own folder, never from the crewmate's working copy.
+ */
+
+export const GAME_MEMORY_TOOL_NAME = "game_memory";
+
+export type GameMemoryInput = {
+  action: "read" | "write";
+  areas?: string[];
+  area?: string;
+  revision?: number;
+  facts?: { id: string; says: string; why?: string; from: "person" | "helper" }[];
+  drop?: string[];
+  files?: string[];
+};
+
+export type GameMemoryBinding = (input: GameMemoryInput) => Promise<string>;
+
+/** The brief's one line in a game: its pages by name, or that there are none yet. */
+export function renderBriefGameMemory(areas: readonly string[]): string {
+  // i18n-exempt: a crewmate's brief, served to a model
+  const there = areas.length
+    ? `This game's memory has pages on: ${areas.join(", ")}. Before you build, read the ones your work touches with ${GAME_MEMORY_TOOL_NAME}`
+    : `This game's memory is empty so far. ${GAME_MEMORY_TOOL_NAME} writes it`;
+  // i18n-exempt: a crewmate's brief, served to a model
+  return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/memory/\` by hand.`;
+}
+
+// i18n-exempt: a tool served to a model
+export const GAME_MEMORY_TOOL = crewmateTool({
+  name: GAME_MEMORY_TOOL_NAME,
+  label: "Game memory",
+  description:
+    "What was decided about this game, one page an area (combat, saving), always the newest. read: the pages named, or the list with none named. write: add or replace facts on one page, giving the revision you read (0 for a new page); helpers working on that area are told. Keep decisions and reasons, never what the code or a data file already says.",
+  parameters: Type.Object({
+    action: stringEnum(["read", "write"] as const),
+    areas: Type.Optional(Type.Array(Type.String(), { description: "read" })),
+    area: Type.Optional(Type.String({ description: "write: lowercase words joined by hyphens" })),
+    revision: Type.Optional(Type.Integer({ minimum: 0 })),
+    facts: Type.Optional(
+      Type.Array(
+        Type.Object({
+          id: Type.String({ description: "Short name; the same id replaces that fact" }),
+          says: Type.String(),
+          why: Type.Optional(Type.String()),
+          from: stringEnum(["person", "helper"] as const, { description: "Who decided it" }),
+        }),
+      ),
+    ),
+    drop: Type.Optional(Type.Array(Type.String(), { description: "write: fact ids to remove" })),
+    files: Type.Optional(
+      Type.Array(Type.String(), {
+        description: "write: the game files or folders/ this area covers, the whole list",
+      }),
+    ),
+  }),
+  bind: ({ gameMemory }) =>
+    gameMemory &&
+    (async (params, signal) => ({
+      text: await callWithSignal(gameMemory, [params as GameMemoryInput], signal),
+    })),
+});

@@ -706,6 +706,8 @@ export type CrewmateToolDelegate = {
   knowledge?: KnowledgeBinding;
   /** The project's approved story (docs/story.md), for a crewmate on this computer. */
   story?: import("../story/storyTool").StoryBinding;
+  /** Its game's memory (docs/game-memory.md), for a crewmate on this computer working on a game. */
+  gameMemory?: import("../game/gameMemoryTool").GameMemoryBinding;
 };
 
 /**

@@ -9,6 +9,7 @@ import { migration as taskStayStateStep } from "./migration-steps/task-stay-stat
 import { migration as cardAppNoteStep } from "./migration-steps/card-app-note";
 import { migration as pluginListingStep } from "./migration-steps/plugin-listing";
 import { migration as storyStep } from "./migration-steps/story";
+import { migration as gameMemoryStep } from "./migration-steps/game-memory";
 
 export const MIGRATION_STEPS: readonly Migration[] = [
   cardRowEndingsStep,
@@ -20,4 +21,5 @@ export const MIGRATION_STEPS: readonly Migration[] = [
   cardAppNoteStep,
   pluginListingStep,
   storyStep,
+  gameMemoryStep,
 ];

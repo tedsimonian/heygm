@@ -7,10 +7,12 @@
  * (scripts/bench/race/README.md). Change it only with a new race.
  */
 
+import type { GameGenre } from "@shared/game/answers";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkShapeAsk } from "@shared/routingPolicy";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import { genreCard } from "./genreCards";
 
 // i18n-exempt: served to a crewmate model, not shown to a person
 export const FIRST_VERSION_PAGE = `ASK ONCE, THEN BUILD
@@ -30,7 +32,7 @@ function titleOf(name: string): string {
 }
 
 /** What the app commissions when the person asks for the first version. */
-export function firstVersionTask(game: { name: string; folder: string }): {
+export function firstVersionTask(game: { name: string; folder: string; genre?: GameGenre }): {
   title: string;
   intent: SpawnIntent;
   shape: WorkShapeAsk;
@@ -44,7 +46,10 @@ export function firstVersionTask(game: { name: string; folder: string }): {
       userWords: "Build the first version of my game.",
       constraints: [
         // i18n-exempt: served to a crewmate model, not shown to a person
-        { kind: "free", text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.` },
+        {
+          kind: "free",
+          text: `${FIRST_VERSION_PAGE}\nTheir answers are in ${game.folder}.${genreCard(game.genre)}`,
+        },
       ],
     },
     shape: {

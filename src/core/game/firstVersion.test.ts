@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import type { GameGenre } from "@shared/game/answers";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import { FIRST_VERSION_PAGE, firstVersionTask } from "./firstVersion";
@@ -13,6 +14,14 @@ describe("firstVersionTask", () => {
     expect(page?.text).toContain(FIRST_VERSION_PAGE);
     expect(page?.text).toContain(game.folder);
     expect(shape.skipped_plan_because).toBeTruthy();
+  });
+
+  it("adds what makers of that kind learned only where a card won its race", () => {
+    const textOf = (genre?: GameGenre) =>
+      firstVersionTask({ ...game, genre }).intent.constraints?.[0]?.text ?? "";
+    expect(textOf("racing")).toContain("One car, one looping track");
+    expect(textOf("roguelike_survival2d")).toContain("Every run tells a new story");
+    expect(textOf("puzzle_strategy2d")).toBe(textOf());
   });
 
   it("asks before it builds", () => {

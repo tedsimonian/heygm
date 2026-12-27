@@ -40,6 +40,8 @@ import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { GameMemories } from "./game/gameMemories";
+import { GameMemory } from "./game/gameMemory";
+import { GameMemoryReads } from "./game/gameMemoryReads";
 import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
@@ -781,6 +783,14 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
+  const gameMemory = new GameMemory({
+    repos,
+    reads: new GameMemoryReads(db),
+    atWork: (repoId) =>
+      tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    now: ticker.now,
+  });
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -949,6 +959,7 @@ async function buildServices(
     cardStore,
     knowledge,
     story,
+    gameMemory,
     inbox,
     router,
     auth,

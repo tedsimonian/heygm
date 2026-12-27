@@ -102,3 +102,19 @@ Three finished games from the table above (Odile, Tomasz, Bashir) each got one r
 Tokens are thousands above an empty helper's. **Against HeyGM as it was, the page won two of three for about the same tokens, so it stays.** Against plain AI it was placed higher all three times for about 15% more, which is over the 10% mark, and twice by a small margin.
 
 What this does not show: the two HeyGM sides got the small job's rules by hand, not the app's served instructions or its merge card, so HeyGM's real tokens are higher than here. The three pages were written by hand from the recorded answers, so a first version's helper writing one, and the few hundred tokens that takes, are untested. One run and one vote a game, and the finished games already showed most earlier answers in their code.
+
+### 2026-12-27, a first racing game and a first roguelike, with and without a card for the kind
+
+Two invented people each asked for a game in one or two vague sentences. An AI that had not seen the cards wrote both people, ten hopes each, and ten marks an experienced player of that kind would give. Three helpers built each game: plain AI from the words alone, the first version's page as it is, and the page with the card in `src/core/game/genreCards.ts`. One judge a game, Claude Opus, played all three without knowing the sides.
+
+| Game | Plain AI: hopes, marks | Page | Page and card | Judge's order for the person | Judge's order as its kind |
+|---|---|---|---|---|---|
+| Racing | 11, 15 | 19, 14 | 19, 18 | page, card (small), plain (large) | card, page (clear), plain (small) |
+| Roguelike | 4, 13 | 17, 13 | 19, 15 | card, page (small), plain (large) | card, page (small), plain (small) |
+| Together, of 80 | 43 | 63 | 71 | | |
+
+The card's racing game was the only one where slowing for a corner beat holding the accelerator, and its laps were too short for what the person asked.
+
+**The cards stay on quality; their cost is not proven.** The tokens of the four games built with the page were not reported, so the win mark above cannot be checked. A card is about 300 tokens to read, and the games built with one were 3% and 10% longer.
+
+What this does not show: one run and one vote a game, people and answers made by AI, and the questions came as plain text, not on the app's card.

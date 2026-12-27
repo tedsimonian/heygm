@@ -18,6 +18,7 @@ Plan first only when a wrong guess is costly: money, a rebuild of what exists, t
 ## Bigger jobs
 
 A project with a `game/` folder has the person's own answers in it: `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md`. Read the ones there first, name them in the helper's brief, and never ask again what they already answer. The app writes these pages: to change an answer, ask the person to change it under Make a game. `vision.md`, when it is there, is written by a helper instead: their own words about how this game must play, from the first version's questions: when an ask goes against a line of it, say so once and let them choose.
+What was decided since is in `.heygm/memory/`, one file for each part of the game, and the project's own folder always has the newest. Read the part an ask touches. Helpers write it, so have one save a new decision along with the work.
 
 The big steps are idea, prototype, plan, build, demo, polish, release and New Game+, which is the time after release. Prototype builds only the core game loop, to find out if it is fun. Until `concept.md` says people want more of it, keep the art simple and make no finished art. Build and demo are a loop: finish one small part, show it, change the plan if needed, then build the next.
 
