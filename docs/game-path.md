@@ -165,7 +165,8 @@ It comes before the work because helpers follow only approved story pages (`docs
 
 A first version takes many minutes, so the studio shows the game while it is built, without a model and without a token.
 `GameDiaries` (`src/core/game/gameDiary.ts`) looks at the files of each open job's own copy every five seconds.
-Once the files of a web game rest, `pictureOf` opens the game in the playtester's hidden page (`docs/playtest.md`, "Web games"), leaves the title screen the way a player tries first, and takes one picture.
+Once the files of a web game rest, `pictureOf` opens it in the playtester's hidden page (`docs/playtest.md`, "Web games").
+It leaves the title screen the way a player tries first, and takes one picture.
 A version that breaks, opens nothing or shows one color gives no picture, so every picture is of a game that runs.
 No helper is told, and the page that starts the first version says nothing about it.
 

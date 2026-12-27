@@ -58,8 +58,10 @@ export async function pictureOf(pages: HostPlaytestPages, folder: string): Promi
   }
 }
 
+// i18n-exempt: how the hidden page's log begins such a line, never shown
+const BROKE = "Uncaught error";
 const broke = (game: RunningGame): boolean =>
-  game.ended() !== null || game.log().some((line) => line.startsWith("Uncaught error"));
+  game.ended() !== null || game.log().some((line) => line.startsWith(BROKE));
 
 async function after(game: RunningGame): Promise<Picture | null> {
   await pause(LOOK_AFTER_MS);
