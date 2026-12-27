@@ -58,6 +58,13 @@ export const gameChannels = {
     request: z.tuple([repoId]),
     response: z.strictObject({ taskId: z.string() }),
   },
+  "inf:game:small-change": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().trim().min(1).max(4_000)]),
+    response: z.strictObject({ taskId: z.string() }),
+  },
   // The path is on the first mate's own computer, so only its own window asks.
   "inf:game:add-picture": {
     effect: "change",

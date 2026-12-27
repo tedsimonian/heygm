@@ -2774,6 +2774,13 @@
 "gamePitchHint" = "Ćma nosi listy przez ciemny ogród, ale każde światło ściąga ją z drogi.";
 "gamePitchTitle" = "Jaki masz pomysł?";
 "gamePitchWhy" = "Wystarczy jedno zdanie: co robi gracz i co to utrudnia?";
+"gamePlainAfter" = "Twoja gra z tą zmianą.";
+"gamePlainBefore" = "Twoja gra taka, jaka była.";
+"gamePlainNoPicture" = "Mała zmiana nie ma obrazka.";
+"gamePlainRisk" = "Bez oceny. Małe zmiany robi zwykła AI bez dodatków.";
+"gamePlainSafe" = "Twoja gra jest nietknięta";
+"gamePlainSafeWhy" = "Ta zmiana czeka we własnej kopii, dopóki nie powiesz tak.";
+"gamePlainUnchecked" = "Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.";
 "gamePlanDemo" = "Przygotuj demo z GM";
 "gamePlanTitle" = "Czy plan twojej gry jest gotowy?";
 "gamePlanWhole" = "Zaplanuj całą grę z GM";
@@ -2847,6 +2854,10 @@
 "gameSkillDesign" = "Projektowanie gier";
 "gameSkillRelease" = "Wydawanie gry";
 "gameSkip" = "Na razie pomiń";
+"gameSmallExample" = "Skok jest za niski";
+"gameSmallHint" = "Zwykła AI zrobi to od razu. O czymś dużym porozmawiaj z GM.";
+"gameSmallLabel" = "Jaka drobna rzecz ma się zmienić?";
+"gameSmallMake" = "Zrób tę zmianę";
 "gameSpeaksFirst" = "Najpierw piszesz grę w tym języku: %1$@";
 "gameSpeaksMore" = "Inny język";
 "gameSpeaksPick" = "Wybierz";
@@ -4930,6 +4941,9 @@
 "planStepCommand" = "Polecenie, które uruchamia";
 "planStepYou" = "Ty";
 "playtestAllowed" = "Testowane bez pytania";
+"playtestAndroid" = "Emulator Androida";
+"playtestAndroidNoPhone" = "Nie ma jeszcze wirtualnego telefonu";
+"playtestAndroidNote" = "Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.";
 "playtestAskAct" = "Testuj";
 "playtestAskAgain" = "Pytaj ponownie";
 "playtestAskAgainLabel" = "%1$@: pytaj ponownie przed testem";

@@ -110539,6 +110539,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `One sentence is enough: what does the player do, and what makes it hard?`;
   }
+  function gamePlainAfter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك مع هذا التغيير.`;
+      case "cs":
+        return `Tvoje hra s touto změnou.`;
+      case "de":
+        return `Dein Spiel mit dieser Änderung.`;
+      case "es":
+        return `Tu juego con este cambio.`;
+      case "fr":
+        return `Ton jeu avec ce changement.`;
+      case "ja":
+        return `この変更が入ったゲームです。`;
+      case "ko":
+        return `이 변경이 들어간 게임입니다.`;
+      case "pl":
+        return `Twoja gra z tą zmianą.`;
+      case "pt-BR":
+        return `Seu jogo com esta mudança.`;
+      case "ru":
+        return `Ваша игра с этим изменением.`;
+      case "vi":
+        return `Trò chơi của bạn với thay đổi này.`;
+      case "zh-Hans":
+        return `包含这个改动的游戏。`;
+      case "zh-Hant":
+        return `包含這個改動的遊戲。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ŵîţĥ ţĥîš çĥáñĝé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game with this change.‬`;
+    }
+    return `Your game with this change.`;
+  }
+  function gamePlainBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك كما كانت.`;
+      case "cs":
+        return `Tvoje hra, jaká byla.`;
+      case "de":
+        return `Dein Spiel, wie es war.`;
+      case "es":
+        return `Tu juego como estaba.`;
+      case "fr":
+        return `Ton jeu tel qu'il était.`;
+      case "ja":
+        return `変更前のゲームです。`;
+      case "ko":
+        return `변경 전의 게임입니다.`;
+      case "pl":
+        return `Twoja gra taka, jaka była.`;
+      case "pt-BR":
+        return `Seu jogo como estava.`;
+      case "ru":
+        return `Ваша игра, какой она была.`;
+      case "vi":
+        return `Trò chơi của bạn như trước đây.`;
+      case "zh-Hans":
+        return `你的游戏原来的样子。`;
+      case "zh-Hant":
+        return `你的遊戲原來的樣子。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé áš îţ ŵáš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game as it was.‬`;
+    }
+    return `Your game as it was.`;
+  }
+  function gamePlainNoPicture() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغيير الصغير يأتي بلا صورة.`;
+      case "cs":
+        return `Malá změna je bez obrázku.`;
+      case "de":
+        return `Eine kleine Änderung kommt ohne Bild.`;
+      case "es":
+        return `Un cambio pequeño viene sin imagen.`;
+      case "fr":
+        return `Un petit changement arrive sans image.`;
+      case "ja":
+        return `小さな変更には画像がありません。`;
+      case "ko":
+        return `작은 변경에는 그림이 없습니다.`;
+      case "pl":
+        return `Mała zmiana nie ma obrazka.`;
+      case "pt-BR":
+        return `Uma mudança pequena vem sem imagem.`;
+      case "ru":
+        return `Небольшое изменение приходит без картинки.`;
+      case "vi":
+        return `Thay đổi nhỏ không kèm hình.`;
+      case "zh-Hans":
+        return `小改动不附图片。`;
+      case "zh-Hant":
+        return `小改動不附圖片。`;
+      case "en-XA":
+        return `[Å šɱáļļ çĥáñĝé çöɱéš ŵîţĥöûţ á þîçţûŕé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A small change comes without a picture.‬`;
+    }
+    return `A small change comes without a picture.`;
+  }
+  function gamePlainRisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا تقييم. التغييرات الصغيرة ينجزها ذكاء اصطناعي عادي دون إضافات.`;
+      case "cs":
+        return `Bez hodnocení. Malé změny dělá obyčejná AI bez přídavků.`;
+      case "de":
+        return `Nicht bewertet. Kleine Änderungen macht eine einfache KI ohne Zusätze.`;
+      case "es":
+        return `Sin valorar. Los cambios pequeños los hace una IA sin nada añadido.`;
+      case "fr":
+        return `Non évalué. Une IA simple, sans ajout, fait les petits changements.`;
+      case "ja":
+        return `未評価です。小さな変更は、何も加えない普通の AI が行います。`;
+      case "ko":
+        return `평가하지 않았습니다. 작은 변경은 아무것도 더하지 않은 일반 AI가 합니다.`;
+      case "pl":
+        return `Bez oceny. Małe zmiany robi zwykła AI bez dodatków.`;
+      case "pt-BR":
+        return `Sem avaliação. Mudanças pequenas são feitas por uma IA sem extras.`;
+      case "ru":
+        return `Без оценки. Небольшие изменения делает обычный ИИ без добавок.`;
+      case "vi":
+        return `Chưa đánh giá. Thay đổi nhỏ do AI thường làm, không thêm gì.`;
+      case "zh-Hans":
+        return `未评级。小改动由不加任何内容的普通 AI 完成。`;
+      case "zh-Hant":
+        return `未評級。小改動由不加任何內容的普通 AI 完成。`;
+      case "en-XA":
+        return `[Ñöţ ŕáţéð. Šɱáļļ çĥáñĝéš ĝö ţö á þļáîñ ÅÎ ŵîţĥ ñöţĥîñĝ áððéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not rated. Small changes go to a plain AI with nothing added.‬`;
+    }
+    return `Not rated. Small changes go to a plain AI with nothing added.`;
+  }
+  function gamePlainSafe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك لم تُمس`;
+      case "cs":
+        return `Tvoje hra je nedotčená`;
+      case "de":
+        return `Dein Spiel ist unberührt`;
+      case "es":
+        return `Tu juego sigue intacto`;
+      case "fr":
+        return `Ton jeu est intact`;
+      case "ja":
+        return `ゲームはそのままです`;
+      case "ko":
+        return `게임은 그대로입니다`;
+      case "pl":
+        return `Twoja gra jest nietknięta`;
+      case "pt-BR":
+        return `Seu jogo está intacto`;
+      case "ru":
+        return `Ваша игра не тронута`;
+      case "vi":
+        return `Trò chơi của bạn vẫn nguyên vẹn`;
+      case "zh-Hans":
+        return `你的游戏没有动过`;
+      case "zh-Hant":
+        return `你的遊戲沒有動過`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé îš ûñţöûçĥéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game is untouched‬`;
+    }
+    return `Your game is untouched`;
+  }
+  function gamePlainSafeWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر هذا التغيير في نسخة خاصة به حتى توافق.`;
+      case "cs":
+        return `Tato změna čeká ve vlastní kopii, dokud neřekneš ano.`;
+      case "de":
+        return `Diese Änderung wartet in einer eigenen Kopie, bis du Ja sagst.`;
+      case "es":
+        return `Este cambio espera en su propia copia hasta que digas que sí.`;
+      case "fr":
+        return `Ce changement attend dans sa propre copie jusqu'à ton accord.`;
+      case "ja":
+        return `この変更は、あなたが「はい」と言うまで別のコピーで待っています。`;
+      case "ko":
+        return `이 변경은 예라고 할 때까지 별도의 복사본에서 기다립니다.`;
+      case "pl":
+        return `Ta zmiana czeka we własnej kopii, dopóki nie powiesz tak.`;
+      case "pt-BR":
+        return `Esta mudança espera em uma cópia própria até você dizer sim.`;
+      case "ru":
+        return `Это изменение ждёт в отдельной копии, пока вы не скажете «да».`;
+      case "vi":
+        return `Thay đổi này nằm trong bản sao riêng cho đến khi bạn đồng ý.`;
+      case "zh-Hans":
+        return `在你同意之前，这个改动只在单独的副本里。`;
+      case "zh-Hant":
+        return `在你同意之前，這個改動只在單獨的副本裡。`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé ŵáîţš îñ îţš öŵñ çöþý ûñţîļ ýöû šáý ýéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change waits in its own copy until you say yes.‬`;
+    }
+    return `This change waits in its own copy until you say yes.`;
+  }
+  function gamePlainUnchecked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُشغَّل إلا فحوص لعبتك نفسها، إن وُجدت. ما تغيّر مكتوب بكلمات المساعد.`;
+      case "cs":
+        return `Proběhly jen vlastní kontroly tvé hry, pokud nějaké má. Co se změnilo, popisuje pomocník vlastními slovy.`;
+      case "de":
+        return `Nur die eigenen Prüfungen deines Spiels liefen, falls es welche hat. Was sich geändert hat, steht in den Worten des Helfers.`;
+      case "es":
+        return `Solo se hicieron las comprobaciones propias de tu juego, si las tiene. Lo que cambió está contado con las palabras del ayudante.`;
+      case "fr":
+        return `Seules les vérifications propres à ton jeu ont été faites, s'il en a. Ce qui a changé est raconté avec les mots de l'assistant.`;
+      case "ja":
+        return `ゲーム自身のチェックがあれば、それだけを実行しました。変更点はヘルパー自身の言葉です。`;
+      case "ko":
+        return `게임 자체의 검사가 있으면 그것만 실행했습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.`;
+      case "pl":
+        return `Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.`;
+      case "pt-BR":
+        return `Só rodaram as verificações do próprio jogo, se ele tiver alguma. O que mudou está nas palavras do ajudante.`;
+      case "ru":
+        return `Выполнены только собственные проверки вашей игры, если они есть. Что изменилось, рассказано словами помощника.`;
+      case "vi":
+        return `Chỉ các kiểm tra riêng của trò chơi được chạy, nếu có. Phần thay đổi là lời của trợ thủ.`;
+      case "zh-Hans":
+        return `只运行了你的游戏自带的检查（如果有）。改动内容是助手自己的说明。`;
+      case "zh-Hant":
+        return `只執行了你的遊戲自帶的檢查（如果有）。改動內容是助手自己的說明。`;
+      case "en-XA":
+        return `[Öñļý ýöûŕ ĝáɱé'š öŵñ çĥéçķš ŵéŕé ŕûñ, îƒ îţ ĥáš áñý. Ŵĥáţ çĥáñĝéð îš ţöļð îñ ţĥé ĥéļþéŕ'š öŵñ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only your game's own checks were run, if it has any. What changed is told in the helper's own words.‬`;
+    }
+    return `Only your game's own checks were run, if it has any. What changed is told in the helper's own words.`;
+  }
   function gamePlanDemo() {
     switch (currentLanguage()) {
       case "ar":
@@ -113101,6 +113346,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Skip for now‬`;
     }
     return `Skip for now`;
+  }
+  function gameSmallExample() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القفزة منخفضة جدًا`;
+      case "cs":
+        return `Skok je příliš nízký`;
+      case "de":
+        return `Der Sprung ist zu niedrig`;
+      case "es":
+        return `El salto es muy bajo`;
+      case "fr":
+        return `Le saut est trop bas`;
+      case "ja":
+        return `ジャンプが低すぎる`;
+      case "ko":
+        return `점프가 너무 낮아요`;
+      case "pl":
+        return `Skok jest za niski`;
+      case "pt-BR":
+        return `O pulo é baixo demais`;
+      case "ru":
+        return `Прыжок слишком низкий`;
+      case "vi":
+        return `Cú nhảy quá thấp`;
+      case "zh-Hans":
+        return `跳得太低了`;
+      case "zh-Hant":
+        return `跳得太低了`;
+      case "en-XA":
+        return `[Ţĥé ĵûɱþ îš ţöö ļöŵ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The jump is too low‬`;
+    }
+    return `The jump is too low`;
+  }
+  function gameSmallHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينجزه ذكاء اصطناعي عادي فورًا. للأمور الكبيرة، تحدث مع GM.`;
+      case "cs":
+        return `Obyčejná AI to udělá hned. O něčem velkém si promluv s GM.`;
+      case "de":
+        return `Eine einfache KI macht das sofort. Über Großes sprich mit dem GM.`;
+      case "es":
+        return `Una IA sencilla lo hace enseguida. Para algo grande, habla con el GM.`;
+      case "fr":
+        return `Une IA simple s'en charge tout de suite. Pour quelque chose de grand, parle au GM.`;
+      case "ja":
+        return `普通の AI がすぐに行います。大きなことは GM に話してください。`;
+      case "ko":
+        return `일반 AI가 바로 합니다. 큰일은 GM과 이야기하세요.`;
+      case "pl":
+        return `Zwykła AI zrobi to od razu. O czymś dużym porozmawiaj z GM.`;
+      case "pt-BR":
+        return `Uma IA simples faz isso na hora. Para algo grande, fale com o GM.`;
+      case "ru":
+        return `Обычный ИИ сделает это сразу. О чём-то большом поговорите с GM.`;
+      case "vi":
+        return `Một AI thường sẽ làm ngay. Với việc lớn, hãy nói chuyện với GM.`;
+      case "zh-Hans":
+        return `普通 AI 会马上完成。大的改动请和 GM 谈。`;
+      case "zh-Hant":
+        return `普通 AI 會馬上完成。大的改動請和 GM 談。`;
+      case "en-XA":
+        return `[Å þļáîñ ÅÎ ðöéš ţĥîš áţ öñçé. Ƒöŕ šöɱéţĥîñĝ ƀîĝ, ţáļķ ţö ţĥé ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A plain AI does this at once. For something big, talk to the GM.‬`;
+    }
+    return `A plain AI does this at once. For something big, talk to the GM.`;
+  }
+  function gameSmallLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الشيء الصغير الذي يجب تغييره؟`;
+      case "cs":
+        return `Jaká maličkost se má změnit?`;
+      case "de":
+        return `Welche Kleinigkeit soll sich ändern?`;
+      case "es":
+        return `¿Qué cosa pequeña debe cambiar?`;
+      case "fr":
+        return `Quelle petite chose doit changer ?`;
+      case "ja":
+        return `どんな小さなことを変えますか？`;
+      case "ko":
+        return `어떤 작은 것을 바꿀까요?`;
+      case "pl":
+        return `Jaka drobna rzecz ma się zmienić?`;
+      case "pt-BR":
+        return `Que coisa pequena deve mudar?`;
+      case "ru":
+        return `Какую мелочь изменить?`;
+      case "vi":
+        return `Điều nhỏ nào cần thay đổi?`;
+      case "zh-Hans":
+        return `要改哪个小地方？`;
+      case "zh-Hant":
+        return `要改哪個小地方？`;
+      case "en-XA":
+        return `[Ŵĥáţ šɱáļļ ţĥîñĝ šĥöûļð çĥáñĝé? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What small thing should change?‬`;
+    }
+    return `What small thing should change?`;
+  }
+  function gameSmallMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفّذ هذا التغيير`;
+      case "cs":
+        return `Udělat tuto změnu`;
+      case "de":
+        return `Diese Änderung machen`;
+      case "es":
+        return `Hacer este cambio`;
+      case "fr":
+        return `Faire ce changement`;
+      case "ja":
+        return `この変更をする`;
+      case "ko":
+        return `이 변경 하기`;
+      case "pl":
+        return `Zrób tę zmianę`;
+      case "pt-BR":
+        return `Fazer esta mudança`;
+      case "ru":
+        return `Сделать это изменение`;
+      case "vi":
+        return `Thực hiện thay đổi này`;
+      case "zh-Hans":
+        return `做这个改动`;
+      case "zh-Hant":
+        return `做這個改動`;
+      case "en-XA":
+        return `[Ṁáķé ţĥîš çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Make this change‬`;
+    }
+    return `Make this change`;
   }
   function gameSpeaksFirst(input2) {
     const language2 = input2.language;
@@ -146536,6 +146921,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tested without asking‬`;
     }
     return `Tested without asking`;
+  }
+  function playtestAndroid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محاكي Android`;
+      case "cs":
+        return `Emulátor Androidu`;
+      case "de":
+        return `Android-Emulator`;
+      case "es":
+        return `Emulador de Android`;
+      case "fr":
+        return `Émulateur Android`;
+      case "ja":
+        return `Android エミュレーター`;
+      case "ko":
+        return `Android 에뮬레이터`;
+      case "pl":
+        return `Emulator Androida`;
+      case "pt-BR":
+        return `Emulador do Android`;
+      case "ru":
+        return `Эмулятор Android`;
+      case "vi":
+        return `Trình giả lập Android`;
+      case "zh-Hans":
+        return `Android 模拟器`;
+      case "zh-Hant":
+        return `Android 模擬器`;
+      case "en-XA":
+        return `[Åñðŕöîð éɱûļáţöŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Android emulator‬`;
+    }
+    return `Android emulator`;
+  }
+  function playtestAndroidNoPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد هاتف افتراضي بعد`;
+      case "cs":
+        return `Zatím žádný virtuální telefon`;
+      case "de":
+        return `Noch kein virtuelles Handy`;
+      case "es":
+        return `Aún no hay teléfono virtual`;
+      case "fr":
+        return `Pas encore de téléphone virtuel`;
+      case "ja":
+        return `仮想スマートフォンがまだありません`;
+      case "ko":
+        return `아직 가상 휴대폰이 없음`;
+      case "pl":
+        return `Nie ma jeszcze wirtualnego telefonu`;
+      case "pt-BR":
+        return `Ainda não há celular virtual`;
+      case "ru":
+        return `Виртуального телефона пока нет`;
+      case "vi":
+        return `Chưa có điện thoại ảo`;
+      case "zh-Hans":
+        return `还没有虚拟手机`;
+      case "zh-Hant":
+        return `還沒有虛擬手機`;
+      case "en-XA":
+        return `[Ñö ṽîŕţûáļ þĥöñé ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No virtual phone yet‬`;
+    }
+    return `No virtual phone yet`;
+  }
+  function playtestAndroidNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر ألعاب Android بعيدًا عن الأنظار، على نسخة من هاتف افتراضي أنشأته. تحتاج إلى هذا لألعاب Android فقط.`;
+      case "cs":
+        return `Hry pro Android se testují skrytě na kopii virtuálního telefonu, který jste vytvořili. Potřebujete to jen pro hry pro Android.`;
+      case "de":
+        return `Android-Spiele werden unsichtbar auf einer Kopie eines virtuellen Handys getestet, das Sie angelegt haben. Sie brauchen das nur für Android-Spiele.`;
+      case "es":
+        return `Los juegos de Android se prueban sin que los veas, en una copia de un teléfono virtual que creaste. Solo lo necesitas para juegos de Android.`;
+      case "fr":
+        return `Les jeux Android sont testés hors de vue, sur une copie d’un téléphone virtuel que vous avez créé. Vous n’en avez besoin que pour les jeux Android.`;
+      case "ja":
+        return `Android ゲームは、作成した仮想スマートフォンのコピーを使って、画面に表示せずにテストします。必要なのは Android ゲームの場合だけです。`;
+      case "ko":
+        return `Android 게임은 직접 만든 가상 휴대폰의 복사본에서 보이지 않게 테스트합니다. Android 게임에만 필요합니다.`;
+      case "pl":
+        return `Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.`;
+      case "pt-BR":
+        return `Jogos para Android são testados fora da sua vista, em uma cópia de um celular virtual que você criou. Você só precisa disso para jogos para Android.`;
+      case "ru":
+        return `Игры для Android проверяются незаметно, на копии созданного вами виртуального телефона. Это нужно только для игр для Android.`;
+      case "vi":
+        return `Trò chơi Android được kiểm thử ngoài tầm nhìn, trên bản sao của điện thoại ảo bạn đã tạo. Bạn chỉ cần mục này cho trò chơi Android.`;
+      case "zh-Hans":
+        return `Android 游戏会在后台测试，使用你创建的虚拟手机的副本。只有 Android 游戏才需要它。`;
+      case "zh-Hant":
+        return `Android 遊戲會在背景測試，使用你建立的虛擬手機的副本。只有 Android 遊戲才需要它。`;
+      case "en-XA":
+        return `[Åñðŕöîð ĝáɱéš áŕé ţéšţéð öûţ öƒ šîĝĥţ, öñ á çöþý öƒ á ṽîŕţûáļ þĥöñé ýöû ɱáðé. Ýöû ñééð ţĥîš öñļý ƒöŕ Åñðŕöîð ĝáɱéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.‬`;
+    }
+    return `Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.`;
   }
   function playtestAskAct() {
     switch (currentLanguage()) {
@@ -373292,6 +373782,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePitchHint,
     gamePitchTitle,
     gamePitchWhy,
+    gamePlainAfter,
+    gamePlainBefore,
+    gamePlainNoPicture,
+    gamePlainRisk,
+    gamePlainSafe,
+    gamePlainSafeWhy,
+    gamePlainUnchecked,
     gamePlanDemo,
     gamePlanTitle,
     gamePlanWhole,
@@ -373365,6 +373862,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSkillDesign,
     gameSkillRelease,
     gameSkip,
+    gameSmallExample,
+    gameSmallHint,
+    gameSmallLabel,
+    gameSmallMake,
     gameSpeaksFirst,
     gameSpeaksMore,
     gameSpeaksPick,
@@ -374284,6 +374785,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planStepCommand,
     planStepYou,
     playtestAllowed,
+    playtestAndroid,
+    playtestAndroidNoPhone,
+    playtestAndroidNote,
     playtestAskAct,
     playtestAskAgain,
     playtestAskAgainLabel,
@@ -382785,6 +383289,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePitchHint": [],
     "gamePitchTitle": [],
     "gamePitchWhy": [],
+    "gamePlainAfter": [],
+    "gamePlainBefore": [],
+    "gamePlainNoPicture": [],
+    "gamePlainRisk": [],
+    "gamePlainSafe": [],
+    "gamePlainSafeWhy": [],
+    "gamePlainUnchecked": [],
     "gamePlanDemo": [],
     "gamePlanTitle": [],
     "gamePlanWhole": [],
@@ -382858,6 +383369,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSkillDesign": [],
     "gameSkillRelease": [],
     "gameSkip": [],
+    "gameSmallExample": [],
+    "gameSmallHint": [],
+    "gameSmallLabel": [],
+    "gameSmallMake": [],
     "gameSpeaksFirst": ["language"],
     "gameSpeaksMore": [],
     "gameSpeaksPick": [],
@@ -383777,6 +384292,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planStepCommand": [],
     "planStepYou": [],
     "playtestAllowed": [],
+    "playtestAndroid": [],
+    "playtestAndroidNoPhone": [],
+    "playtestAndroidNote": [],
     "playtestAskAct": [],
     "playtestAskAgain": [],
     "playtestAskAgainLabel": ["game"],

@@ -3401,6 +3401,13 @@
     <string name="gamePitchHint">Ćma nosi listy przez ciemny ogród, ale każde światło ściąga ją z drogi.</string>
     <string name="gamePitchTitle">Jaki masz pomysł?</string>
     <string name="gamePitchWhy">Wystarczy jedno zdanie: co robi gracz i co to utrudnia?</string>
+    <string name="gamePlainAfter">Twoja gra z tą zmianą.</string>
+    <string name="gamePlainBefore">Twoja gra taka, jaka była.</string>
+    <string name="gamePlainNoPicture">Mała zmiana nie ma obrazka.</string>
+    <string name="gamePlainRisk">Bez oceny. Małe zmiany robi zwykła AI bez dodatków.</string>
+    <string name="gamePlainSafe">Twoja gra jest nietknięta</string>
+    <string name="gamePlainSafeWhy">Ta zmiana czeka we własnej kopii, dopóki nie powiesz tak.</string>
+    <string name="gamePlainUnchecked">Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.</string>
     <string name="gamePlanDemo">Przygotuj demo z GM</string>
     <string name="gamePlanTitle">Czy plan twojej gry jest gotowy?</string>
     <string name="gamePlanWhole">Zaplanuj całą grę z GM</string>
@@ -3474,6 +3481,10 @@
     <string name="gameSkillDesign">Projektowanie gier</string>
     <string name="gameSkillRelease">Wydawanie gry</string>
     <string name="gameSkip">Na razie pomiń</string>
+    <string name="gameSmallExample">Skok jest za niski</string>
+    <string name="gameSmallHint">Zwykła AI zrobi to od razu. O czymś dużym porozmawiaj z GM.</string>
+    <string name="gameSmallLabel">Jaka drobna rzecz ma się zmienić?</string>
+    <string name="gameSmallMake">Zrób tę zmianę</string>
     <string name="gameSpeaksFirst">Najpierw piszesz grę w tym języku: %1$s</string>
     <string name="gameSpeaksMore">Inny język</string>
     <string name="gameSpeaksPick">Wybierz</string>
@@ -5965,6 +5976,9 @@
     <string name="planStepCommand">Polecenie, które uruchamia</string>
     <string name="planStepYou">Ty</string>
     <string name="playtestAllowed">Testowane bez pytania</string>
+    <string name="playtestAndroid">Emulator Androida</string>
+    <string name="playtestAndroidNoPhone">Nie ma jeszcze wirtualnego telefonu</string>
+    <string name="playtestAndroidNote">Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.</string>
     <string name="playtestAskAct">Testuj</string>
     <string name="playtestAskAgain">Pytaj ponownie</string>
     <string name="playtestAskAgainLabel">%1$s: pytaj ponownie przed testem</string>

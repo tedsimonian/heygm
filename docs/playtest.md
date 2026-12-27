@@ -8,6 +8,7 @@ A game map's play plan starts a run before a merge card goes up (`docs/game-map.
 
 Nothing is looked for and no game is started before the person says yes.
 Looking for engines is one switch, off at first, in Settings → General → Game tests.
+The same yes looks for the person's Android emulator.
 Playing a game asks at the window each time: Not now, Test, or Test with "Don't ask again for this game".
 A yes for good belongs to the project, so it covers every working copy of it, and Settings takes it back.
 A Windows program is asked about every time, whatever was said before, because it takes the person's own screen, keys and mouse; that question says so, and says the longest it can take.
@@ -105,11 +106,31 @@ Pictures start 0.4 seconds after a window opens, because Windows fades it in and
 Frames are counted from pictures of the window's part of the screen, at most as many as the screen refreshes.
 Where the computer manages fewer than two looks for each frame the plan wants, a low frame rate is `could-not-tell`.
 
+## Android games
+
+An Android game plays in the person's own Android emulator, on a hidden throwaway copy of the first virtual phone they made in Android Studio.
+`src/core/playtest/androidSdk.ts` finds the tools, `androidPhone.ts` opens and closes the copy, and `androidGame.ts` plays on it, all through the maker's own `adb` and `emulator`.
+
+- The copy starts with `-read-only`, so nothing a test does reaches the person's phone, and with ports of its own, so an emulator or a real phone in use is never touched.
+- It starts afresh each time, which takes about a minute, and is closed after the test; a copy left by a crash of the app is closed before the next test.
+- A plan names the `apk` and its `package`; it is installed and opened like any app, and the seed is the text extra `HEYGM_SEED` of the intent that opens it.
+- Keys are held on a keyboard that Android's own `hid` tool plugs into the copy, and `press` is a finger on its screen.
+  Pictures have the phone's own size, so a plan's `screen` changes nothing.
+  They start 1 second after the game's first picture, because Android moves its own bars away then; a loading time is never shorter than that.
+- Frames are the times Android itself says a picture of the game reached the screen, so none is missed between looks.
+- The log keeps only what the game's own process wrote, and Android's own record says whether it crashed.
+
+Without the emulator, without a virtual phone, or without virtualization the run is `not-tested` with the reason, and Settings has the steps.
+A virtual phone the person has open cannot be copied, so the run says to close it first.
+`adb` keeps a small server running afterwards, the one Android Studio uses too.
+
 ## Not covered
+
 
 A computer other than Windows or Linux tests only web games.
 On Windows, a key held while the app itself crashes stays down until the person presses it once.
-Android games, controllers, sound, real 3D speed and whether a game is fun are not checked.
+A game that needs a real phone, a tablet or a watch is not checked, nor are two fingers at once or an Android App Bundle (`.aab`).
+Controllers, sound, real 3D speed and whether a game is fun are not checked.
 
 ## Tests
 
@@ -117,5 +138,7 @@ Android games, controllers, sound, real 3D speed and whether a game is fun are n
 `playtest.integration.test.ts` plays a small web game and a small Linux game, each good and broken in every way the checks name, and skips a part whose Chrome or Xvfb is not on the computer.
 `windowsGame.test.ts` checks when a key may be pressed, against a stand-in for Windows' desktop.
 `tests/fixtures/playtest/windows/trial.sh` builds a small Windows game and plays it on a real Windows desktop, or under Wine on Linux: good, broken in each way, taking the mouse, and losing the front.
+`androidGame.integration.test.ts` plays a small Android game, good and broken in each way, on a real emulator.
+`.github/workflows/android-games.yml` runs it when the Android part or the runner changes, because the emulator needs a computer with virtualization, and it is not one of the checks a merge waits for.
 `tests/e2e/playtest.spec.ts` answers the question from the keyboard in the real app and plays both games in it,
 through the playtester a source build keeps for its journeys (`PLAYTESTS` in `src/main/host/playtestSymbol.ts`).

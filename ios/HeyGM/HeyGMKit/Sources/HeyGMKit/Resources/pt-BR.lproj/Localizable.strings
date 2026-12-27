@@ -2774,6 +2774,13 @@
 "gamePitchHint" = "Uma mariposa leva cartas por um jardim escuro, mas cada luz a tira do caminho.";
 "gamePitchTitle" = "Qual é a sua ideia?";
 "gamePitchWhy" = "Uma frase basta: o que se faz no jogo e o que o torna difícil?";
+"gamePlainAfter" = "Seu jogo com esta mudança.";
+"gamePlainBefore" = "Seu jogo como estava.";
+"gamePlainNoPicture" = "Uma mudança pequena vem sem imagem.";
+"gamePlainRisk" = "Sem avaliação. Mudanças pequenas são feitas por uma IA sem extras.";
+"gamePlainSafe" = "Seu jogo está intacto";
+"gamePlainSafeWhy" = "Esta mudança espera em uma cópia própria até você dizer sim.";
+"gamePlainUnchecked" = "Só rodaram as verificações do próprio jogo, se ele tiver alguma. O que mudou está nas palavras do ajudante.";
 "gamePlanDemo" = "Preparar a demo com o GM";
 "gamePlanTitle" = "O plano do seu jogo está pronto?";
 "gamePlanWhole" = "Planejar o jogo inteiro com o GM";
@@ -2847,6 +2854,10 @@
 "gameSkillDesign" = "Design de jogos";
 "gameSkillRelease" = "Lançar um jogo";
 "gameSkip" = "Pular por enquanto";
+"gameSmallExample" = "O pulo é baixo demais";
+"gameSmallHint" = "Uma IA simples faz isso na hora. Para algo grande, fale com o GM.";
+"gameSmallLabel" = "Que coisa pequena deve mudar?";
+"gameSmallMake" = "Fazer esta mudança";
 "gameSpeaksFirst" = "Você escreve o jogo primeiro neste idioma: %1$@";
 "gameSpeaksMore" = "Outro idioma";
 "gameSpeaksPick" = "Escolha um";
@@ -4930,6 +4941,9 @@
 "planStepCommand" = "O comando que ele executa";
 "planStepYou" = "Você";
 "playtestAllowed" = "Testados sem perguntar";
+"playtestAndroid" = "Emulador do Android";
+"playtestAndroidNoPhone" = "Ainda não há celular virtual";
+"playtestAndroidNote" = "Jogos para Android são testados fora da sua vista, em uma cópia de um celular virtual que você criou. Você só precisa disso para jogos para Android.";
 "playtestAskAct" = "Testar";
 "playtestAskAgain" = "Perguntar de novo";
 "playtestAskAgainLabel" = "%1$@: perguntar de novo antes de testar";

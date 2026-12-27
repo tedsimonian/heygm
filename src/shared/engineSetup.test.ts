@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type SetupSystem, setupPage, setupSteps } from "./engineSetup";
+import { androidSteps, type SetupSystem, setupPage, setupSteps } from "./engineSetup";
 import { ENGINES } from "./engines";
 
 const SYSTEMS: SetupSystem[] = ["windows", "linux"];
@@ -33,6 +33,12 @@ describe("installing an engine", () => {
   it("sends a Linux computer to Unreal's own Linux page", () => {
     expect(setupPage("unreal", "linux")).toContain("/linux");
     expect(setupPage("unreal", "windows")).toBe(setupPage("unreal", null));
+  });
+
+  it("asks only for a virtual phone where the Android emulator is already there", () => {
+    const kinds = (here: "missing" | "no-phone") => androidSteps(here).map((step) => step.kind);
+    expect(kinds("missing")).toEqual(["follow", "press", "look"]);
+    expect(kinds("no-phone")).toEqual(["press", "look"]);
   });
 
   it("has no steps where there is no guide", () => {

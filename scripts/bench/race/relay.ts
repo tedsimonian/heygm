@@ -25,7 +25,8 @@ const USAGE = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
 
 function whoAsks(body: string, stream: boolean): Who {
   if (!stream) return "side";
-  if (body.includes("You are a crewmate")) return "crew";
+  // A small job's helper is served the plain text (`plainJobPrompt`).
+  if (/You are a crewmate|You are helping a person with their project/.test(body)) return "crew";
   return body.includes("You are the first mate aboard") ? "gm" : "side";
 }
 
