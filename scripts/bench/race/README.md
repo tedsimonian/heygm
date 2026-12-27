@@ -159,3 +159,18 @@ The same race with four new people and four new cards, without the plain AI side
 **Only the story card stays.** It was first both ways by a clear margin. It cost about 17 more, over the 10% mark: its story runs about 15 minutes against 1 to 5, as the person had hoped, so the extra went into the game. The owner saw both numbers and kept it on 2026-12-27. The horror card lost by a little. The farming card gave the person more of what they hoped for and a game with less to work towards. The jumping card made the better platformer and left out more of what the person had asked for, and the app's kind for it, "2D action or jumping", also holds games without a jump.
 
 What this does not show: one run and one vote a game, so a small gap can be luck; which cards to keep was decided after the scores were known; people and answers were made by AI; questions came as plain text, and the page was the one before pictures. Tokens are thousands above an empty helper's, for asking and building as two helpers. After this race, step 5 of the page also says how to write down a picked picture; that line is not raced.
+
+### 2026-12-27, three jobs on one game, with and without the game's notebook
+
+An AI that knew nothing of the notebook wrote a week of messages from the owner of a finished farming game, and twelve marks. In the first message he settles how all visitors behave while asking for one visitor. In the second he asks for another visitor and repeats nothing. In the third he asks for a small sign and changes how often visitors come. Each message went to its own helper in its own copy of the game, once with `game/vision.md` alone and once with the notebook too. The notebook side called the app's own `GameNotebook` code from the shell, and its helpers got the app's own words when a page changed. Claude Sonnet built, and one Claude Opus judge played all six copies without knowing the sides.
+
+| | Without | With the notebook |
+|---|---|---|
+| Marks, of 12 | 10 | 12 |
+| Would the three copies agree if joined | no, three different visiting days | yes |
+| Judge's order | | first, large |
+| Tokens, three jobs | 81 | 82 and two short wakes |
+
+The first helper wrote down all three rules, the second read them, and the third wrote the change of mind. The two helpers it touched were told, and each changed the visiting days in its finished copy with nobody asking.
+
+What this does not show: one game and one run, with jobs chosen to depend on each other, which is what the notebook is for. Jobs that share nothing pay for the tool's text, about 400 tokens, and gain nothing. No GM passed anything on between helpers on either side, and a careful one could close part of the gap. The helpers ran outside the app's window. Tokens are thousands above an empty helper's; those of the two wakes were not reported.
