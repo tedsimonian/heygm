@@ -2647,10 +2647,16 @@
 "gameFolderRefused" = "%1$@은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.";
 "gameGenreAction2d" = "2D 액션 또는 점프";
 "gameGenreAction3d" = "큰 3D 액션 또는 모험";
+"gameGenreFarming" = "농장 또는 아늑한 생활";
+"gameGenreHorror" = "공포";
+"gameGenreIdle" = "방치형, 자리를 비워도 자라요";
 "gameGenrePuzzle2d" = "2D 퍼즐, 카드 또는 전략";
+"gameGenreRacing" = "레이싱";
+"gameGenreRhythm" = "음악과 리듬";
 "gameGenreRoguelike2d" = "2D 생존 또는 로그라이크";
 "gameGenreRpg2d" = "2D 롤플레잉";
 "gameGenreSmall3d" = "작은 3D 게임";
+"gameGenreSports" = "스포츠";
 "gameGenreStory" = "이야기";
 "gameGenreStrategy3d" = "3D 전략 또는 건설";
 "gameGenreTitle" = "어떤 종류의 게임인가요?";
@@ -2818,7 +2824,7 @@
 "gameReleasedWhy" = "스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.";
 "gameRetryHint" = "편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.";
 "gameRetryTitle" = "실패하면 어떤 일이 생기나요?";
-"gameRetryWhy" = "그리고 왜 다시 해 보고 싶을까요?";
+"gameRetryWhy" = "그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.";
 "gameRoughBuild" = "GM과 핵심 만들기";
 "gameRoughTitle" = "게임의 핵심이 재미있나요?";
 "gameRoughWhy" = "핵심은 플레이어가 계속 되풀이하는 일이자 게임을 특별하게 만드는 부분이에요. 먼저 그것만 만드세요.";
@@ -2862,6 +2868,8 @@
 "gameStoreWebsite" = "내 웹사이트";
 "gameStoresTitle" = "사람들은 어디에서 게임을 받나요?";
 "gameStoresWhy" = "곳마다 필요한 단계를 보여 드려요. 출시 버튼은 언제나 직접 누르세요.";
+"gameStoryOpen" = "이야기 쓰기";
+"gameStoryWhy" = "게임을 만드는 모두가 승인한 이야기 페이지를 따라요. 만들기 전에 먼저 써 두세요.";
 "gameStyleClay" = "찰흙 또는 장난감";
 "gameStyleDrawn" = "손그림";
 "gameStyleLowpoly" = "로우 폴리";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
 import type { PathAnswers } from "./answers";
 import { ENGINE_FACTS } from "./engineFacts";
-import { engineNamed, engineNotes, suggestEngines } from "./engineRules";
+import { engineNamed, engineNotes, engineStrengths, suggestEngines } from "./engineRules";
 
 const PC = ["windows", "linux"] as const;
 const beginner = { design: "never", code: "never", art: "never", release: "never" } as const;
@@ -83,6 +83,21 @@ describe("suggestEngines", () => {
       answers: { genre: "small3d", look: "3d", platforms: ["web"], features: ["physics"] },
     });
     expect([first, second].some((id) => id && ENGINE_FACTS[id].webNative)).toBe(true);
+  });
+
+  it("reads a theme such as racing as the kind it is built most like", () => {
+    const pick = (answers: PathAnswers) => suggestEngines({ answers });
+    const pc: PathAnswers = { platforms: ["windows", "linux"] };
+    expect(pick({ ...pc, genre: "racing", look: "3d" })).toEqual(
+      pick({ ...pc, genre: "small3d", look: "3d" }),
+    );
+    expect(pick({ ...pc, genre: "farming", look: "2d" })).toEqual(
+      pick({ ...pc, genre: "rpg2d", look: "2d" }),
+    );
+    // Without a look it says no more than "not sure".
+    expect(pick({ ...pc, genre: "horror" })).toEqual(pick({ ...pc, genre: "not_sure" }));
+    expect(engineStrengths("godot", { genre: "racing", look: "3d" }).genre).toBeNull();
+    expect(engineStrengths("godot", { genre: "small3d", look: "3d" }).genre).toBe("small3d");
   });
 
   it("says a tiny browser story may need no engine, and still suggests some", () => {

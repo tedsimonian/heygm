@@ -1,5 +1,5 @@
 import type { EngineId } from "../engines";
-import type { EngineFeature, GameGenre, GameLook } from "./answers";
+import type { EngineFeature, GameLook } from "./answers";
 
 /**
  * What the engine step knows about each engine of the app's one list
@@ -14,8 +14,19 @@ export type EngineTarget = "windows" | "linux" | "web" | "mobile" | "console";
 export type TargetSupport = 0 | 1 | 1.5 | 2;
 export type EngineWork = "agent" | "visual" | "code";
 
+/** The kinds an engine is scored for; the person's other kinds are read as one of these (`engineGenre`). */
+export type EngineGenre =
+  | "story"
+  | "action2d"
+  | "roguelike_survival2d"
+  | "puzzle_strategy2d"
+  | "rpg2d"
+  | "small3d"
+  | "action3d"
+  | "strategy3d";
+
 export type EngineFacts = {
-  genre: Record<Exclude<GameGenre, "not_sure">, number>;
+  genre: Record<EngineGenre, number>;
   look: Record<GameLook, number>;
   targets: Record<EngineTarget, TargetSupport>;
   editor: readonly ("windows" | "linux")[];

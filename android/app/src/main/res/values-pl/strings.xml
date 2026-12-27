@@ -3274,10 +3274,16 @@
     <string name="gameFolderRefused">Nie mogę zapisać w %1$s, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.</string>
     <string name="gameGenreAction2d">Akcja lub skakanie 2D</string>
     <string name="gameGenreAction3d">Duża akcja lub przygoda 3D</string>
+    <string name="gameGenreFarming">Farma lub spokojne życie</string>
+    <string name="gameGenreHorror">Horror</string>
+    <string name="gameGenreIdle">Idle, rośnie, gdy cię nie ma</string>
     <string name="gameGenrePuzzle2d">Łamigłówka, karty lub strategia 2D</string>
+    <string name="gameGenreRacing">Wyścigi</string>
+    <string name="gameGenreRhythm">Muzyka i rytm</string>
     <string name="gameGenreRoguelike2d">Przetrwanie lub roguelike 2D</string>
     <string name="gameGenreRpg2d">Gra fabularna 2D</string>
     <string name="gameGenreSmall3d">Mała gra 3D</string>
+    <string name="gameGenreSports">Sport</string>
     <string name="gameGenreStory">Historia</string>
     <string name="gameGenreStrategy3d">Strategia lub budowanie 3D</string>
     <string name="gameGenreTitle">Jaka to gra?</string>
@@ -3445,7 +3451,7 @@
     <string name="gameReleasedWhy">Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.</string>
     <string name="gameRetryHint">List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.</string>
     <string name="gameRetryTitle">Co się dzieje, gdy graczowi się nie uda?</string>
-    <string name="gameRetryWhy">I dlaczego zechce spróbować jeszcze raz?</string>
+    <string name="gameRetryWhy">I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.</string>
     <string name="gameRoughBuild">Zbuduj sedno gry z GM</string>
     <string name="gameRoughTitle">Czy sedno twojej gry bawi?</string>
     <string name="gameRoughWhy">Sedno to coś, co gracz robi raz za razem i co wyróżnia twoją grę. Najpierw zbuduj tylko to.</string>
@@ -3489,6 +3495,8 @@
     <string name="gameStoreWebsite">Moja własna strona</string>
     <string name="gameStoresTitle">Gdzie ludzie znajdą twoją grę?</string>
     <string name="gameStoresWhy">Pokażę ci kroki dla każdego miejsca. Przycisk publikacji zawsze naciskasz ty.</string>
+    <string name="gameStoryOpen">Napisz swoją historię</string>
+    <string name="gameStoryWhy">Wszyscy, którzy tworzą twoją grę, trzymają się zatwierdzonych przez ciebie stron historii, więc napisz je przed budowaniem.</string>
     <string name="gameStyleClay">Plastelina lub zabawki</string>
     <string name="gameStyleDrawn">Rysunek odręczny</string>
     <string name="gameStyleLowpoly">Low-poly</string>

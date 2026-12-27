@@ -12,6 +12,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../design";
 import { OutlineEditor } from "./OutlineEditor";
+import { lastStory, rememberStory } from "./openStory";
 import { PageEditor, type PageEditorHandle } from "./PageEditor";
 import { PageHelp } from "./PageHelp";
 import { PageList, type StoryPlace } from "./PageList";
@@ -21,9 +22,6 @@ import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
 import "./story.css";
 
-/** The project whose story was open last, kept while the window runs. */
-let lastProject: string | null = null;
-
 /**
  * The story of a game (docs/story.md): its pages on the left, the one open in
  * the middle, and help with it on the right. The person writes and approves;
@@ -32,7 +30,7 @@ let lastProject: string | null = null;
 export function StoryScreen() {
   const [shelf, setShelf] = useState<StoryShelf | null>(null);
   const [writer, setWriter] = useState<StoryWriterView | null>(null);
-  const [projectId, setProjectId] = useState<string | null>(lastProject);
+  const [projectId, setProjectId] = useState<string | null>(lastStory);
   const [book, setBook] = useState<StoryBook | null>(null);
   const [place, setPlace] = useState<StoryPlace | null>(null);
   const [find, setFind] = useState("");
@@ -123,7 +121,7 @@ export function StoryScreen() {
             aria-label={m.storyProject()}
             value={chosen}
             onChange={(event) => {
-              lastProject = event.target.value;
+              rememberStory(event.target.value);
               setProjectId(event.target.value);
               setPlace(null);
             }}

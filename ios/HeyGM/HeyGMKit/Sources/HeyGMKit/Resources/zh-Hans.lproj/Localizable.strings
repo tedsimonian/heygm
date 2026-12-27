@@ -2647,10 +2647,16 @@
 "gameFolderRefused" = "我无法写入 %1$@，因为它是链接或文件。请给它改名，然后重试。";
 "gameGenreAction2d" = "2D 动作或跳跃";
 "gameGenreAction3d" = "大型 3D 动作或冒险";
+"gameGenreFarming" = "农场或温馨生活";
+"gameGenreHorror" = "恐怖";
+"gameGenreIdle" = "放置类，离开时也会成长";
 "gameGenrePuzzle2d" = "2D 解谜、卡牌或策略";
+"gameGenreRacing" = "赛车";
+"gameGenreRhythm" = "音乐与节奏";
 "gameGenreRoguelike2d" = "2D 生存或 Roguelike";
 "gameGenreRpg2d" = "2D 角色扮演";
 "gameGenreSmall3d" = "小型 3D 游戏";
+"gameGenreSports" = "体育";
 "gameGenreStory" = "剧情";
 "gameGenreStrategy3d" = "3D 策略或建造";
 "gameGenreTitle" = "这是哪一类游戏？";
@@ -2818,7 +2824,7 @@
 "gameReleasedWhy" = "商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。";
 "gameRetryHint" = "信被吹走了，但花园里的灯也少了一盏。";
 "gameRetryTitle" = "玩家失败时会发生什么？";
-"gameRetryWhy" = "他们为什么会想再试一次？";
+"gameRetryWhy" = "他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。";
 "gameRoughBuild" = "和 GM 一起做核心";
 "gameRoughTitle" = "游戏的核心好玩吗？";
 "gameRoughWhy" = "核心就是玩家反复在做的事，也是你的游戏与众不同的地方。先只做这一部分。";
@@ -2862,6 +2868,8 @@
 "gameStoreWebsite" = "我自己的网站";
 "gameStoresTitle" = "大家会在哪里得到你的游戏？";
 "gameStoresWhy" = "我会告诉你每个地方的步骤。发布按钮始终由你自己按。";
+"gameStoryOpen" = "写下你的故事";
+"gameStoryWhy" = "制作游戏的每个人都会遵循你批准的故事页面，所以请在制作之前先写好。";
 "gameStyleClay" = "黏土或玩具";
 "gameStyleDrawn" = "手绘";
 "gameStyleLowpoly" = "低多边形";
