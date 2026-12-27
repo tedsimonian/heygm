@@ -7,8 +7,8 @@ import { calledTool } from "../providerRequest";
  * writes one file, commits nothing, calls none of the app's commands and says
  * what it did. A GM turn is counted, since the path needs none.
  */
-export const SMALL_CHANGE_WORDS = "The jump is too low";
-export const SMALL_CHANGE_CLOSING = "The jump is twice as high now.";
+export const SMALL_CHANGE_WORDS = "Make the moth fly higher";
+export const SMALL_CHANGE_CLOSING = "The moth flies twice as high now.";
 export const smallChangeTurns = { gm: 0 };
 
 export const smallChange: Scenario = () => {

@@ -231,7 +231,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/mergeDirections.lifetime.test.ts` | committed file metadata from real Git at the run's own priority, with a SQLite decision ledger | 10 s |
 | `src/core/orchestrator/mergeCard.unpushed.test.ts` | real git: a task working copy, a bare origin it pushes to and commits it never pushes, at the run's own priority | 15 s (Linux fastest 2.2 s for its slowest case) |
 | `src/core/orchestrator/crewmateCards.localRework.test.ts` | real git: a local-only task's working copy and the commits its crewmate makes there, at the run's own priority | 10 s (Linux fastest 1.3 s for its slowest case) |
-| `src/core/orchestrator/plainWork.test.ts` | real git: a plain job's working copy, the commit the app makes there and the version its card offers, at the run's own priority | 10 s (Linux slowest case 1.5 s) |
 | `src/core/orchestrator/changePublication.record.test.ts` | real git at the run's own priority | 5 s default (Mac slowest case 1.44 s) |
 | `src/core/orchestrator/changePublication.publicationApproval.test.ts` | real git at the run's own priority | 5 s default (Mac fastest of ten 0.61 s, slowest case) |
 | `src/core/orchestrator/changePublication.deliveryMove.test.ts` | real git at the run's own priority | 5 s default (Mac fastest of five 0.95 s) |

@@ -134,7 +134,12 @@ Once the person has played it, the button goes.
 ## A small change
 
 A person who played the core, the demo or the whole game and wants changes gets a box for one small thing in their own words, and so does the page after release (`SmallChange.tsx`).
-It starts a plain model at once with those words, and the name of the game's `vision.md` when it has one (`inf:game:small-change`, `src/core/game/smallChange.ts`), with no GM turn, and opens its task (`docs/orchestrator-contract.md`, "A small job goes to a plain model").
+It starts a plain model at once with those words,
+and the name of the game's `vision.md` when it has one (`inf:game:small-change`,
+`src/core/game/smallChange.ts`),
+with no GM turn,
+and opens its task (`docs/orchestrator-contract.md`,
+"A small job goes to a plain model").
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 
