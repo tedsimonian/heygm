@@ -846,7 +846,6 @@
           "en-XA home/usage-cost-filters"
         ],
         "issues": [
-          "span vertical overflow",
           "span vertical overflow"
         ]
       },

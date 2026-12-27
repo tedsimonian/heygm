@@ -79,8 +79,11 @@
   visibility: hidden;
 }
 
-/* A narrow window keeps every word and gives up air, then Wrapped's words, which its mark names. */
+/* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
 @media (max-width: 1100px) {
+  .fm-wrapped-door > span {
+    display: none;
+  }
   .fm-bar-word {
     padding: 0 9px;
   }
@@ -91,9 +94,6 @@
   }
   .fm-bar-word {
     padding: 0 7px;
-  }
-  .fm-wrapped-door > span {
-    display: none;
   }
   /* The studio's facts say the closed pill's counts, so its name takes the room. */
   [data-topbar] [data-project-focus="closed"] .fm-pf-n {
