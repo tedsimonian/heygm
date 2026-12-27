@@ -3478,6 +3478,16 @@
     <string name="handoverStoppingTitle">Deteniendo el trabajo en segundo plano de %1$s</string>
     <string name="handoverWontStopText">%1$s le pidió que guardara y se detuviera, y todavía tiene abierto tu trabajo guardado. Detenerlo ahora lo cierra sin esperar. No se ha cambiado nada.</string>
     <string name="handoverWontStopTitle">%1$s no se ha detenido</string>
+    <string name="helperNameAnimation">crack de la animación</string>
+    <string name="helperNameArt">crack del arte</string>
+    <string name="helperNameCode">crack del código</string>
+    <string name="helperNameDesign">crack del diseño</string>
+    <string name="helperNameLevels">crack de los niveles</string>
+    <string name="helperNameRelease">crack del lanzamiento</string>
+    <string name="helperNameSound">crack del sonido</string>
+    <string name="helperNameStory">crack de la historia</string>
+    <string name="helperNameTests">crack de las pruebas</string>
+    <string name="helperNameUi">crack de la UI</string>
     <string name="integrationsAheadAllow">Permitir</string>
     <string name="integrationsAheadExact">El mismo tipo de solicitud a %1$s</string>
     <string name="integrationsAheadExample">La solicitud de ejemplo</string>

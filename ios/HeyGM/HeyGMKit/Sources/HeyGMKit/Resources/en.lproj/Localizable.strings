@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Stopping %1$@'s background work";
 "handoverWontStopText" = "%1$@ asked it to save and stop, and it still holds your saved work. Stop it now ends it without waiting. Nothing has been changed.";
 "handoverWontStopTitle" = "%1$@ has not stopped";
+"helperNameAnimation" = "animation guy";
+"helperNameArt" = "art guy";
+"helperNameCode" = "coding guy";
+"helperNameDesign" = "game design guy";
+"helperNameLevels" = "levels guy";
+"helperNameRelease" = "release guy";
+"helperNameSound" = "sound guy";
+"helperNameStory" = "story guy";
+"helperNameTests" = "test guy";
+"helperNameUi" = "UI guy";
 "integrationsAheadAllow" = "Allow";
 "integrationsAheadExact" = "The same kind of request to %1$@";
 "integrationsAheadExample" = "The example request";

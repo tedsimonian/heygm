@@ -3270,6 +3270,16 @@
     <string name="handoverStoppingTitle">Đang dừng công việc nền của %1$s</string>
     <string name="handoverWontStopText">%1$s đã yêu cầu lưu và dừng, nhưng nó vẫn đang giữ công việc đã lưu của bạn. Dừng ngay sẽ kết thúc mà không chờ đợi. Chưa có gì thay đổi.</string>
     <string name="handoverWontStopTitle">%1$s chưa dừng</string>
+    <string name="helperNameAnimation">anh hoạt hình</string>
+    <string name="helperNameArt">anh mỹ thuật</string>
+    <string name="helperNameCode">anh lập trình</string>
+    <string name="helperNameDesign">anh thiết kế game</string>
+    <string name="helperNameLevels">anh màn chơi</string>
+    <string name="helperNameRelease">anh phát hành</string>
+    <string name="helperNameSound">anh âm thanh</string>
+    <string name="helperNameStory">anh cốt truyện</string>
+    <string name="helperNameTests">anh kiểm thử</string>
+    <string name="helperNameUi">anh UI</string>
     <string name="integrationsAheadAllow">Cho phép</string>
     <string name="integrationsAheadExact">Cùng loại yêu cầu tới %1$s</string>
     <string name="integrationsAheadExample">Yêu cầu mẫu</string>

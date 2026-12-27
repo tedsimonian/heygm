@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Arrêt du travail en arrière-plan de %1$@";
 "handoverWontStopText" = "%1$@ lui a demandé d’enregistrer et de s’arrêter, et il garde encore votre travail enregistré ouvert. L’arrêter maintenant le ferme sans attendre. Rien n’a été modifié.";
 "handoverWontStopTitle" = "%1$@ ne s’est pas arrêté";
+"helperNameAnimation" = "gars de l’animation";
+"helperNameArt" = "gars des graphismes";
+"helperNameCode" = "gars du code";
+"helperNameDesign" = "gars du game design";
+"helperNameLevels" = "gars des niveaux";
+"helperNameRelease" = "gars de la sortie";
+"helperNameSound" = "gars du son";
+"helperNameStory" = "gars de l’histoire";
+"helperNameTests" = "gars des tests";
+"helperNameUi" = "gars de l’UI";
 "integrationsAheadAllow" = "Autoriser";
 "integrationsAheadExact" = "Le même type de requête à %1$@";
 "integrationsAheadExample" = "La requête d’exemple";

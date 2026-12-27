@@ -3058,6 +3058,16 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+helperNameAnimation		
+helperNameArt		
+helperNameCode		
+helperNameDesign		
+helperNameLevels		
+helperNameRelease		
+helperNameSound		
+helperNameStory		
+helperNameTests		
+helperNameUi		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		

@@ -3064,6 +3064,16 @@ public enum PhoneMessages {
     public static func `handoverStoppingTitle`(`from`: String) -> String { PhoneWords.format("handoverStoppingTitle", [`from`]) }
     public static func `handoverWontStopText`(`to`: String) -> String { PhoneWords.format("handoverWontStopText", [`to`]) }
     public static func `handoverWontStopTitle`(`from`: String) -> String { PhoneWords.format("handoverWontStopTitle", [`from`]) }
+    public static func `helperNameAnimation`() -> String { PhoneWords.format("helperNameAnimation", []) }
+    public static func `helperNameArt`() -> String { PhoneWords.format("helperNameArt", []) }
+    public static func `helperNameCode`() -> String { PhoneWords.format("helperNameCode", []) }
+    public static func `helperNameDesign`() -> String { PhoneWords.format("helperNameDesign", []) }
+    public static func `helperNameLevels`() -> String { PhoneWords.format("helperNameLevels", []) }
+    public static func `helperNameRelease`() -> String { PhoneWords.format("helperNameRelease", []) }
+    public static func `helperNameSound`() -> String { PhoneWords.format("helperNameSound", []) }
+    public static func `helperNameStory`() -> String { PhoneWords.format("helperNameStory", []) }
+    public static func `helperNameTests`() -> String { PhoneWords.format("helperNameTests", []) }
+    public static func `helperNameUi`() -> String { PhoneWords.format("helperNameUi", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
     public static func `integrationsAheadExact`(`path`: String) -> String { PhoneWords.format("integrationsAheadExact", [`path`]) }
     public static func `integrationsAheadExample`() -> String { PhoneWords.format("integrationsAheadExample", []) }
@@ -14015,6 +14025,16 @@ extension PhoneWords {
         "handoverStoppingTitle": ["from"],
         "handoverWontStopText": ["to"],
         "handoverWontStopTitle": ["from"],
+        "helperNameAnimation": [],
+        "helperNameArt": [],
+        "helperNameCode": [],
+        "helperNameDesign": [],
+        "helperNameLevels": [],
+        "helperNameRelease": [],
+        "helperNameSound": [],
+        "helperNameStory": [],
+        "helperNameTests": [],
+        "helperNameUi": [],
         "integrationsAheadAllow": [],
         "integrationsAheadExact": ["path"],
         "integrationsAheadExample": [],

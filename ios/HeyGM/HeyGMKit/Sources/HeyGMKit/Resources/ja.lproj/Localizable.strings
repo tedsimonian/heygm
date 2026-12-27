@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "%1$@ のバックグラウンドの作業を停止しています";
 "handoverWontStopText" = "%1$@ は保存して停止するよう求めましたが、保存した作業をまだ開いたままです。「今すぐ停止」を選ぶと、待たずに終了させます。何も変更していません。";
 "handoverWontStopTitle" = "%1$@ が停止していません";
+"helperNameAnimation" = "アニメくん";
+"helperNameArt" = "アートくん";
+"helperNameCode" = "コードくん";
+"helperNameDesign" = "デザインくん";
+"helperNameLevels" = "ステージくん";
+"helperNameRelease" = "リリースくん";
+"helperNameSound" = "サウンドくん";
+"helperNameStory" = "シナリオくん";
+"helperNameTests" = "テストくん";
+"helperNameUi" = "UIくん";
 "integrationsAheadAllow" = "許可";
 "integrationsAheadExact" = "%1$@ への同じ種類のリクエスト";
 "integrationsAheadExample" = "例のリクエスト";

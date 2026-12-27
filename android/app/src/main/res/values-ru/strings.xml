@@ -3582,6 +3582,16 @@
     <string name="handoverStoppingTitle">Остановка фоновой работы приложения %1$s</string>
     <string name="handoverWontStopText">Приложение %1$s попросило его сохраниться и остановиться, но оно всё ещё держит вашу сохранённую работу. «Остановить сейчас» завершает его, не дожидаясь сохранения. Ничего не изменено.</string>
     <string name="handoverWontStopTitle">Приложение %1$s не остановилось</string>
+    <string name="helperNameAnimation">спец по анимации</string>
+    <string name="helperNameArt">спец по графике</string>
+    <string name="helperNameCode">спец по коду</string>
+    <string name="helperNameDesign">спец по геймдизайну</string>
+    <string name="helperNameLevels">спец по уровням</string>
+    <string name="helperNameRelease">спец по релизу</string>
+    <string name="helperNameSound">спец по звуку</string>
+    <string name="helperNameStory">спец по сюжету</string>
+    <string name="helperNameTests">спец по тестам</string>
+    <string name="helperNameUi">спец по UI</string>
     <string name="integrationsAheadAllow">Разрешить</string>
     <string name="integrationsAheadExact">Такой же запрос по адресу %1$s</string>
     <string name="integrationsAheadExample">Пример запроса</string>

@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Parando o trabalho em segundo plano do %1$@";
 "handoverWontStopText" = "O %1$@ pediu que ele salvasse e parasse, e ele ainda mantém seu trabalho salvo aberto. Parar agora o encerra sem esperar. Nada foi alterado.";
 "handoverWontStopTitle" = "O %1$@ não parou";
+"helperNameAnimation" = "cara da animação";
+"helperNameArt" = "cara da arte";
+"helperNameCode" = "cara do código";
+"helperNameDesign" = "cara do game design";
+"helperNameLevels" = "cara das fases";
+"helperNameRelease" = "cara do lançamento";
+"helperNameSound" = "cara do som";
+"helperNameStory" = "cara da história";
+"helperNameTests" = "cara dos testes";
+"helperNameUi" = "cara da UI";
 "integrationsAheadAllow" = "Permitir";
 "integrationsAheadExact" = "O mesmo tipo de solicitação a %1$@";
 "integrationsAheadExample" = "A solicitação de exemplo";

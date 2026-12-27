@@ -3582,6 +3582,16 @@
     <string name="handoverStoppingTitle">Zastavuje se práce aplikace %1$s na pozadí</string>
     <string name="handoverWontStopText">Aplikace %1$s požádala původní aplikaci, aby uložila a zastavila se, ale ta stále drží vaši uloženou práci. „Zastavit hned“ ji ukončí bez čekání. Nic se nezměnilo.</string>
     <string name="handoverWontStopTitle">Aplikace %1$s se nezastavila</string>
+    <string name="helperNameAnimation">borec přes animace</string>
+    <string name="helperNameArt">borec přes grafiku</string>
+    <string name="helperNameCode">borec přes kód</string>
+    <string name="helperNameDesign">borec přes herní design</string>
+    <string name="helperNameLevels">borec přes levely</string>
+    <string name="helperNameRelease">borec přes vydání</string>
+    <string name="helperNameSound">borec přes zvuk</string>
+    <string name="helperNameStory">borec přes příběh</string>
+    <string name="helperNameTests">borec přes testy</string>
+    <string name="helperNameUi">borec přes UI</string>
     <string name="integrationsAheadAllow">Povolit</string>
     <string name="integrationsAheadExact">Stejný druh požadavku na %1$s</string>
     <string name="integrationsAheadExample">Ukázkový požadavek</string>

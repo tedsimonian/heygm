@@ -3582,6 +3582,16 @@
     <string name="handoverStoppingTitle">Zatrzymywanie pracy aplikacji %1$s w tle</string>
     <string name="handoverWontStopText">Aplikacja %1$s poprosiła ją o zapisanie pracy i zatrzymanie się, a ona nadal trzyma twoją zapisaną pracę. „Zatrzymaj ją teraz” kończy ją bez czekania. Nic nie zostało zmienione.</string>
     <string name="handoverWontStopTitle">Aplikacja %1$s się nie zatrzymała</string>
+    <string name="helperNameAnimation">spec od animacji</string>
+    <string name="helperNameArt">spec od grafiki</string>
+    <string name="helperNameCode">spec od kodu</string>
+    <string name="helperNameDesign">spec od game designu</string>
+    <string name="helperNameLevels">spec od poziomów</string>
+    <string name="helperNameRelease">spec od premiery</string>
+    <string name="helperNameSound">spec od dźwięku</string>
+    <string name="helperNameStory">spec od fabuły</string>
+    <string name="helperNameTests">spec od testów</string>
+    <string name="helperNameUi">spec od UI</string>
     <string name="integrationsAheadAllow">Zezwól</string>
     <string name="integrationsAheadExact">Ten sam rodzaj żądania pod adres %1$s</string>
     <string name="integrationsAheadExample">Przykładowe żądanie</string>

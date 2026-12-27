@@ -3270,6 +3270,16 @@
     <string name="handoverStoppingTitle">%1$s のバックグラウンドの作業を停止しています</string>
     <string name="handoverWontStopText">%1$s は保存して停止するよう求めましたが、保存した作業をまだ開いたままです。「今すぐ停止」を選ぶと、待たずに終了させます。何も変更していません。</string>
     <string name="handoverWontStopTitle">%1$s が停止していません</string>
+    <string name="helperNameAnimation">アニメくん</string>
+    <string name="helperNameArt">アートくん</string>
+    <string name="helperNameCode">コードくん</string>
+    <string name="helperNameDesign">デザインくん</string>
+    <string name="helperNameLevels">ステージくん</string>
+    <string name="helperNameRelease">リリースくん</string>
+    <string name="helperNameSound">サウンドくん</string>
+    <string name="helperNameStory">シナリオくん</string>
+    <string name="helperNameTests">テストくん</string>
+    <string name="helperNameUi">UIくん</string>
     <string name="integrationsAheadAllow">許可</string>
     <string name="integrationsAheadExact">%1$s への同じ種類のリクエスト</string>
     <string name="integrationsAheadExample">例のリクエスト</string>

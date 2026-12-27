@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Zatrzymywanie pracy aplikacji %1$@ w tle";
 "handoverWontStopText" = "Aplikacja %1$@ poprosiła ją o zapisanie pracy i zatrzymanie się, a ona nadal trzyma twoją zapisaną pracę. „Zatrzymaj ją teraz” kończy ją bez czekania. Nic nie zostało zmienione.";
 "handoverWontStopTitle" = "Aplikacja %1$@ się nie zatrzymała";
+"helperNameAnimation" = "spec od animacji";
+"helperNameArt" = "spec od grafiki";
+"helperNameCode" = "spec od kodu";
+"helperNameDesign" = "spec od game designu";
+"helperNameLevels" = "spec od poziomów";
+"helperNameRelease" = "spec od premiery";
+"helperNameSound" = "spec od dźwięku";
+"helperNameStory" = "spec od fabuły";
+"helperNameTests" = "spec od testów";
+"helperNameUi" = "spec od UI";
 "integrationsAheadAllow" = "Zezwól";
 "integrationsAheadExact" = "Ten sam rodzaj żądania pod adres %1$@";
 "integrationsAheadExample" = "Przykładowe żądanie";

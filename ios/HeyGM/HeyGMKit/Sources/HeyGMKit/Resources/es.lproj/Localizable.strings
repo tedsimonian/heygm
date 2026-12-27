@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Deteniendo el trabajo en segundo plano de %1$@";
 "handoverWontStopText" = "%1$@ le pidió que guardara y se detuviera, y todavía tiene abierto tu trabajo guardado. Detenerlo ahora lo cierra sin esperar. No se ha cambiado nada.";
 "handoverWontStopTitle" = "%1$@ no se ha detenido";
+"helperNameAnimation" = "crack de la animación";
+"helperNameArt" = "crack del arte";
+"helperNameCode" = "crack del código";
+"helperNameDesign" = "crack del diseño";
+"helperNameLevels" = "crack de los niveles";
+"helperNameRelease" = "crack del lanzamiento";
+"helperNameSound" = "crack del sonido";
+"helperNameStory" = "crack de la historia";
+"helperNameTests" = "crack de las pruebas";
+"helperNameUi" = "crack de la UI";
 "integrationsAheadAllow" = "Permitir";
 "integrationsAheadExact" = "El mismo tipo de solicitud a %1$@";
 "integrationsAheadExample" = "La solicitud de ejemplo";

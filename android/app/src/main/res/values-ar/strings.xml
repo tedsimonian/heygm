@@ -3790,6 +3790,16 @@
     <string name="handoverStoppingTitle">جارٍ إيقاف العمل في الخلفية لـ %1$s</string>
     <string name="handoverWontStopText">طلب %1$s منه أن يحفظ ويتوقف، ولا يزال يُبقي عملك المحفوظ مفتوحًا. يُنهيه «إيقافه الآن» دون انتظار. لم يتغير شيء.</string>
     <string name="handoverWontStopTitle">لم يتوقف %1$s</string>
+    <string name="helperNameAnimation">رجل الحركة</string>
+    <string name="helperNameArt">رجل الرسم</string>
+    <string name="helperNameCode">رجل البرمجة</string>
+    <string name="helperNameDesign">رجل تصميم اللعبة</string>
+    <string name="helperNameLevels">رجل المراحل</string>
+    <string name="helperNameRelease">رجل الإصدار</string>
+    <string name="helperNameSound">رجل الصوت</string>
+    <string name="helperNameStory">رجل القصة</string>
+    <string name="helperNameTests">رجل الاختبار</string>
+    <string name="helperNameUi">رجل الواجهة</string>
     <string name="integrationsAheadAllow">سماح</string>
     <string name="integrationsAheadExact">النوع نفسه من الطلبات إلى %1$s</string>
     <string name="integrationsAheadExample">الطلب المثال</string>

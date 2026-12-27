@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Zastavuje se práce aplikace %1$@ na pozadí";
 "handoverWontStopText" = "Aplikace %1$@ požádala původní aplikaci, aby uložila a zastavila se, ale ta stále drží vaši uloženou práci. „Zastavit hned“ ji ukončí bez čekání. Nic se nezměnilo.";
 "handoverWontStopTitle" = "Aplikace %1$@ se nezastavila";
+"helperNameAnimation" = "borec přes animace";
+"helperNameArt" = "borec přes grafiku";
+"helperNameCode" = "borec přes kód";
+"helperNameDesign" = "borec přes herní design";
+"helperNameLevels" = "borec přes levely";
+"helperNameRelease" = "borec přes vydání";
+"helperNameSound" = "borec přes zvuk";
+"helperNameStory" = "borec přes příběh";
+"helperNameTests" = "borec přes testy";
+"helperNameUi" = "borec přes UI";
 "integrationsAheadAllow" = "Povolit";
 "integrationsAheadExact" = "Stejný druh požadavku na %1$@";
 "integrationsAheadExample" = "Ukázkový požadavek";

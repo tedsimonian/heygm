@@ -3270,6 +3270,16 @@
     <string name="handoverStoppingTitle">正在停止 %1$s 的背景工作</string>
     <string name="handoverWontStopText">%1$s 已請它儲存並停止，但它仍佔用著你儲存的工作。「立即停止」會直接結束它，不再等待。沒有做任何變更。</string>
     <string name="handoverWontStopTitle">%1$s 沒有停止</string>
+    <string name="helperNameAnimation">動畫哥</string>
+    <string name="helperNameArt">美術哥</string>
+    <string name="helperNameCode">程式哥</string>
+    <string name="helperNameDesign">企劃哥</string>
+    <string name="helperNameLevels">關卡哥</string>
+    <string name="helperNameRelease">發行哥</string>
+    <string name="helperNameSound">音效哥</string>
+    <string name="helperNameStory">劇情哥</string>
+    <string name="helperNameTests">測試哥</string>
+    <string name="helperNameUi">UI 哥</string>
     <string name="integrationsAheadAllow">允許</string>
     <string name="integrationsAheadExact">對 %1$s 的同類請求</string>
     <string name="integrationsAheadExample">範例請求</string>

@@ -3478,6 +3478,16 @@
     <string name="handoverStoppingTitle">Arrêt du travail en arrière-plan de %1$s</string>
     <string name="handoverWontStopText">%1$s lui a demandé d’enregistrer et de s’arrêter, et il garde encore votre travail enregistré ouvert. L’arrêter maintenant le ferme sans attendre. Rien n’a été modifié.</string>
     <string name="handoverWontStopTitle">%1$s ne s’est pas arrêté</string>
+    <string name="helperNameAnimation">gars de l’animation</string>
+    <string name="helperNameArt">gars des graphismes</string>
+    <string name="helperNameCode">gars du code</string>
+    <string name="helperNameDesign">gars du game design</string>
+    <string name="helperNameLevels">gars des niveaux</string>
+    <string name="helperNameRelease">gars de la sortie</string>
+    <string name="helperNameSound">gars du son</string>
+    <string name="helperNameStory">gars de l’histoire</string>
+    <string name="helperNameTests">gars des tests</string>
+    <string name="helperNameUi">gars de l’UI</string>
     <string name="integrationsAheadAllow">Autoriser</string>
     <string name="integrationsAheadExact">Le même type de requête à %1$s</string>
     <string name="integrationsAheadExample">La requête d’exemple</string>

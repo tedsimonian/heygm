@@ -3374,6 +3374,16 @@
     <string name="handoverStoppingTitle">Stopping %1$s\'s background work</string>
     <string name="handoverWontStopText">%1$s asked it to save and stop, and it still holds your saved work. Stop it now ends it without waiting. Nothing has been changed.</string>
     <string name="handoverWontStopTitle">%1$s has not stopped</string>
+    <string name="helperNameAnimation">animation guy</string>
+    <string name="helperNameArt">art guy</string>
+    <string name="helperNameCode">coding guy</string>
+    <string name="helperNameDesign">game design guy</string>
+    <string name="helperNameLevels">levels guy</string>
+    <string name="helperNameRelease">release guy</string>
+    <string name="helperNameSound">sound guy</string>
+    <string name="helperNameStory">story guy</string>
+    <string name="helperNameTests">test guy</string>
+    <string name="helperNameUi">UI guy</string>
     <string name="integrationsAheadAllow">Allow</string>
     <string name="integrationsAheadExact">The same kind of request to %1$s</string>
     <string name="integrationsAheadExample">The example request</string>

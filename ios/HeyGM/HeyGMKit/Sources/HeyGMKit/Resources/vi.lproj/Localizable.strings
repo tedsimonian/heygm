@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "Đang dừng công việc nền của %1$@";
 "handoverWontStopText" = "%1$@ đã yêu cầu lưu và dừng, nhưng nó vẫn đang giữ công việc đã lưu của bạn. Dừng ngay sẽ kết thúc mà không chờ đợi. Chưa có gì thay đổi.";
 "handoverWontStopTitle" = "%1$@ chưa dừng";
+"helperNameAnimation" = "anh hoạt hình";
+"helperNameArt" = "anh mỹ thuật";
+"helperNameCode" = "anh lập trình";
+"helperNameDesign" = "anh thiết kế game";
+"helperNameLevels" = "anh màn chơi";
+"helperNameRelease" = "anh phát hành";
+"helperNameSound" = "anh âm thanh";
+"helperNameStory" = "anh cốt truyện";
+"helperNameTests" = "anh kiểm thử";
+"helperNameUi" = "anh UI";
 "integrationsAheadAllow" = "Cho phép";
 "integrationsAheadExact" = "Cùng loại yêu cầu tới %1$@";
 "integrationsAheadExample" = "Yêu cầu mẫu";

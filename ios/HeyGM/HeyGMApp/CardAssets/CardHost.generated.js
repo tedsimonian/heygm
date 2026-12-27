@@ -116656,6 +116656,356 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${from} has not stopped`;
   }
+  function helperNameAnimation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الحركة`;
+      case "cs":
+        return `borec přes animace`;
+      case "de":
+        return `Animations-Typ`;
+      case "es":
+        return `crack de la animación`;
+      case "fr":
+        return `gars de l’animation`;
+      case "ja":
+        return `アニメくん`;
+      case "ko":
+        return `애니 장인`;
+      case "pl":
+        return `spec od animacji`;
+      case "pt-BR":
+        return `cara da animação`;
+      case "ru":
+        return `спец по анимации`;
+      case "vi":
+        return `anh hoạt hình`;
+      case "zh-Hans":
+        return `动画哥`;
+      case "zh-Hant":
+        return `動畫哥`;
+      case "en-XA":
+        return `[áñîɱáţîöñ ĝûý ~~~~~]`;
+      case "ar-XB":
+        return `‮animation guy‬`;
+    }
+    return `animation guy`;
+  }
+  function helperNameArt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الرسم`;
+      case "cs":
+        return `borec přes grafiku`;
+      case "de":
+        return `Grafik-Typ`;
+      case "es":
+        return `crack del arte`;
+      case "fr":
+        return `gars des graphismes`;
+      case "ja":
+        return `アートくん`;
+      case "ko":
+        return `아트 장인`;
+      case "pl":
+        return `spec od grafiki`;
+      case "pt-BR":
+        return `cara da arte`;
+      case "ru":
+        return `спец по графике`;
+      case "vi":
+        return `anh mỹ thuật`;
+      case "zh-Hans":
+        return `美术哥`;
+      case "zh-Hant":
+        return `美術哥`;
+      case "en-XA":
+        return `[áŕţ ĝûý ~~~]`;
+      case "ar-XB":
+        return `‮art guy‬`;
+    }
+    return `art guy`;
+  }
+  function helperNameCode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل البرمجة`;
+      case "cs":
+        return `borec přes kód`;
+      case "de":
+        return `Code-Typ`;
+      case "es":
+        return `crack del código`;
+      case "fr":
+        return `gars du code`;
+      case "ja":
+        return `コードくん`;
+      case "ko":
+        return `코딩 장인`;
+      case "pl":
+        return `spec od kodu`;
+      case "pt-BR":
+        return `cara do código`;
+      case "ru":
+        return `спец по коду`;
+      case "vi":
+        return `anh lập trình`;
+      case "zh-Hans":
+        return `代码哥`;
+      case "zh-Hant":
+        return `程式哥`;
+      case "en-XA":
+        return `[çöðîñĝ ĝûý ~~~~]`;
+      case "ar-XB":
+        return `‮coding guy‬`;
+    }
+    return `coding guy`;
+  }
+  function helperNameDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل تصميم اللعبة`;
+      case "cs":
+        return `borec přes herní design`;
+      case "de":
+        return `Gamedesign-Typ`;
+      case "es":
+        return `crack del diseño`;
+      case "fr":
+        return `gars du game design`;
+      case "ja":
+        return `デザインくん`;
+      case "ko":
+        return `게임 디자인 장인`;
+      case "pl":
+        return `spec od game designu`;
+      case "pt-BR":
+        return `cara do game design`;
+      case "ru":
+        return `спец по геймдизайну`;
+      case "vi":
+        return `anh thiết kế game`;
+      case "zh-Hans":
+        return `策划哥`;
+      case "zh-Hant":
+        return `企劃哥`;
+      case "en-XA":
+        return `[ĝáɱé ðéšîĝñ ĝûý ~~~~~]`;
+      case "ar-XB":
+        return `‮game design guy‬`;
+    }
+    return `game design guy`;
+  }
+  function helperNameLevels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المراحل`;
+      case "cs":
+        return `borec přes levely`;
+      case "de":
+        return `Level-Typ`;
+      case "es":
+        return `crack de los niveles`;
+      case "fr":
+        return `gars des niveaux`;
+      case "ja":
+        return `ステージくん`;
+      case "ko":
+        return `레벨 장인`;
+      case "pl":
+        return `spec od poziomów`;
+      case "pt-BR":
+        return `cara das fases`;
+      case "ru":
+        return `спец по уровням`;
+      case "vi":
+        return `anh màn chơi`;
+      case "zh-Hans":
+        return `关卡哥`;
+      case "zh-Hant":
+        return `關卡哥`;
+      case "en-XA":
+        return `[ļéṽéļš ĝûý ~~~~]`;
+      case "ar-XB":
+        return `‮levels guy‬`;
+    }
+    return `levels guy`;
+  }
+  function helperNameRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الإصدار`;
+      case "cs":
+        return `borec přes vydání`;
+      case "de":
+        return `Release-Typ`;
+      case "es":
+        return `crack del lanzamiento`;
+      case "fr":
+        return `gars de la sortie`;
+      case "ja":
+        return `リリースくん`;
+      case "ko":
+        return `출시 장인`;
+      case "pl":
+        return `spec od premiery`;
+      case "pt-BR":
+        return `cara do lançamento`;
+      case "ru":
+        return `спец по релизу`;
+      case "vi":
+        return `anh phát hành`;
+      case "zh-Hans":
+        return `发布哥`;
+      case "zh-Hant":
+        return `發行哥`;
+      case "en-XA":
+        return `[ŕéļéášé ĝûý ~~~~]`;
+      case "ar-XB":
+        return `‮release guy‬`;
+    }
+    return `release guy`;
+  }
+  function helperNameSound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الصوت`;
+      case "cs":
+        return `borec přes zvuk`;
+      case "de":
+        return `Sound-Typ`;
+      case "es":
+        return `crack del sonido`;
+      case "fr":
+        return `gars du son`;
+      case "ja":
+        return `サウンドくん`;
+      case "ko":
+        return `사운드 장인`;
+      case "pl":
+        return `spec od dźwięku`;
+      case "pt-BR":
+        return `cara do som`;
+      case "ru":
+        return `спец по звуку`;
+      case "vi":
+        return `anh âm thanh`;
+      case "zh-Hans":
+        return `音效哥`;
+      case "zh-Hant":
+        return `音效哥`;
+      case "en-XA":
+        return `[šöûñð ĝûý ~~~]`;
+      case "ar-XB":
+        return `‮sound guy‬`;
+    }
+    return `sound guy`;
+  }
+  function helperNameStory() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل القصة`;
+      case "cs":
+        return `borec přes příběh`;
+      case "de":
+        return `Story-Typ`;
+      case "es":
+        return `crack de la historia`;
+      case "fr":
+        return `gars de l’histoire`;
+      case "ja":
+        return `シナリオくん`;
+      case "ko":
+        return `스토리 장인`;
+      case "pl":
+        return `spec od fabuły`;
+      case "pt-BR":
+        return `cara da história`;
+      case "ru":
+        return `спец по сюжету`;
+      case "vi":
+        return `anh cốt truyện`;
+      case "zh-Hans":
+        return `剧情哥`;
+      case "zh-Hant":
+        return `劇情哥`;
+      case "en-XA":
+        return `[šţöŕý ĝûý ~~~]`;
+      case "ar-XB":
+        return `‮story guy‬`;
+    }
+    return `story guy`;
+  }
+  function helperNameTests() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الاختبار`;
+      case "cs":
+        return `borec přes testy`;
+      case "de":
+        return `Test-Typ`;
+      case "es":
+        return `crack de las pruebas`;
+      case "fr":
+        return `gars des tests`;
+      case "ja":
+        return `テストくん`;
+      case "ko":
+        return `테스트 장인`;
+      case "pl":
+        return `spec od testów`;
+      case "pt-BR":
+        return `cara dos testes`;
+      case "ru":
+        return `спец по тестам`;
+      case "vi":
+        return `anh kiểm thử`;
+      case "zh-Hans":
+        return `测试哥`;
+      case "zh-Hant":
+        return `測試哥`;
+      case "en-XA":
+        return `[ţéšţ ĝûý ~~~]`;
+      case "ar-XB":
+        return `‮test guy‬`;
+    }
+    return `test guy`;
+  }
+  function helperNameUi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الواجهة`;
+      case "cs":
+        return `borec přes UI`;
+      case "de":
+        return `UI-Typ`;
+      case "es":
+        return `crack de la UI`;
+      case "fr":
+        return `gars de l’UI`;
+      case "ja":
+        return `UIくん`;
+      case "ko":
+        return `UI 장인`;
+      case "pl":
+        return `spec od UI`;
+      case "pt-BR":
+        return `cara da UI`;
+      case "ru":
+        return `спец по UI`;
+      case "vi":
+        return `anh UI`;
+      case "zh-Hans":
+        return `UI 哥`;
+      case "zh-Hant":
+        return `UI 哥`;
+      case "en-XA":
+        return `[ÛÎ ĝûý ~~]`;
+      case "ar-XB":
+        return `‮UI guy‬`;
+    }
+    return `UI guy`;
+  }
   function integrationsAheadAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -374719,6 +375069,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     handoverStoppingTitle,
     handoverWontStopText,
     handoverWontStopTitle,
+    helperNameAnimation,
+    helperNameArt,
+    helperNameCode,
+    helperNameDesign,
+    helperNameLevels,
+    helperNameRelease,
+    helperNameSound,
+    helperNameStory,
+    helperNameTests,
+    helperNameUi,
     integrationsAheadAllow,
     integrationsAheadExact,
     integrationsAheadExample,
@@ -384255,6 +384615,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "handoverStoppingTitle": ["from"],
     "handoverWontStopText": ["to"],
     "handoverWontStopTitle": ["from"],
+    "helperNameAnimation": [],
+    "helperNameArt": [],
+    "helperNameCode": [],
+    "helperNameDesign": [],
+    "helperNameLevels": [],
+    "helperNameRelease": [],
+    "helperNameSound": [],
+    "helperNameStory": [],
+    "helperNameTests": [],
+    "helperNameUi": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
     "integrationsAheadExample": [],

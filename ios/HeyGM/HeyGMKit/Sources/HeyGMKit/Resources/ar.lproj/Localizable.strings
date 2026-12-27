@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "جارٍ إيقاف العمل في الخلفية لـ %1$@";
 "handoverWontStopText" = "طلب %1$@ منه أن يحفظ ويتوقف، ولا يزال يُبقي عملك المحفوظ مفتوحًا. يُنهيه «إيقافه الآن» دون انتظار. لم يتغير شيء.";
 "handoverWontStopTitle" = "لم يتوقف %1$@";
+"helperNameAnimation" = "رجل الحركة";
+"helperNameArt" = "رجل الرسم";
+"helperNameCode" = "رجل البرمجة";
+"helperNameDesign" = "رجل تصميم اللعبة";
+"helperNameLevels" = "رجل المراحل";
+"helperNameRelease" = "رجل الإصدار";
+"helperNameSound" = "رجل الصوت";
+"helperNameStory" = "رجل القصة";
+"helperNameTests" = "رجل الاختبار";
+"helperNameUi" = "رجل الواجهة";
 "integrationsAheadAllow" = "سماح";
 "integrationsAheadExact" = "النوع نفسه من الطلبات إلى %1$@";
 "integrationsAheadExample" = "الطلب المثال";

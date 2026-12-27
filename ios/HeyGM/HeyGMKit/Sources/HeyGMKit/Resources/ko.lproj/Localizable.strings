@@ -2955,6 +2955,16 @@
 "handoverStoppingTitle" = "%1$@의 백그라운드 작업을 중지하는 중";
 "handoverWontStopText" = "%1$@이(가) 저장하고 중지하도록 요청했지만 저장된 작업을 아직 열어 두고 있어요. 지금 중지를 누르면 기다리지 않고 종료해요. 아무것도 바뀌지 않았어요.";
 "handoverWontStopTitle" = "%1$@이(가) 중지되지 않았어요";
+"helperNameAnimation" = "애니 장인";
+"helperNameArt" = "아트 장인";
+"helperNameCode" = "코딩 장인";
+"helperNameDesign" = "게임 디자인 장인";
+"helperNameLevels" = "레벨 장인";
+"helperNameRelease" = "출시 장인";
+"helperNameSound" = "사운드 장인";
+"helperNameStory" = "스토리 장인";
+"helperNameTests" = "테스트 장인";
+"helperNameUi" = "UI 장인";
 "integrationsAheadAllow" = "허용";
 "integrationsAheadExact" = "%1$@에 대한 같은 종류의 요청";
 "integrationsAheadExample" = "예시 요청";

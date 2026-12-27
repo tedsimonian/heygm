@@ -3374,6 +3374,16 @@
     <string name="handoverStoppingTitle">Die Hintergrundarbeit von %1$s wird gestoppt</string>
     <string name="handoverWontStopText">%1$s hat es gebeten, zu speichern und zu stoppen, und es hält deine gespeicherte Arbeit noch. Jetzt stoppen beendet es, ohne zu warten. Es wurde nichts geändert.</string>
     <string name="handoverWontStopTitle">%1$s hat nicht gestoppt</string>
+    <string name="helperNameAnimation">Animations-Typ</string>
+    <string name="helperNameArt">Grafik-Typ</string>
+    <string name="helperNameCode">Code-Typ</string>
+    <string name="helperNameDesign">Gamedesign-Typ</string>
+    <string name="helperNameLevels">Level-Typ</string>
+    <string name="helperNameRelease">Release-Typ</string>
+    <string name="helperNameSound">Sound-Typ</string>
+    <string name="helperNameStory">Story-Typ</string>
+    <string name="helperNameTests">Test-Typ</string>
+    <string name="helperNameUi">UI-Typ</string>
     <string name="integrationsAheadAllow">Erlauben</string>
     <string name="integrationsAheadExact">Dieselbe Art von Anfrage an %1$s</string>
     <string name="integrationsAheadExample">Die Beispielanfrage</string>
