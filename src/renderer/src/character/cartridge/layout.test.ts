@@ -11,6 +11,7 @@ import {
   TRAYS,
   trayStand,
 } from "./layout";
+import { type Peer, PORTS } from "./peers";
 
 const SIX: Area[] = ["a", "b", "c", "d", "e", "f"].map((id) => ({ id }));
 const FAMILIES: Area[] = [
@@ -19,7 +20,7 @@ const FAMILIES: Area[] = [
   ...["art", "motion"].map((id) => ({ id, family: "art" })),
   ...["code", "tests", "release"].map((id) => ({ id, family: "build" })),
 ];
-const plan = (areas: Area[], counts: Record<string, number> = {}, peers: string[] = []) =>
+const plan = (areas: Area[], counts: Record<string, number> = {}, peers: Peer[] = []) =>
   planTable(areas, new Map(Object.entries(counts)), peers);
 const mat = (table: Plan) => {
   const [half = 0, back = 0, front = 0] = table.get("mat") ?? [];
@@ -130,24 +131,51 @@ describe("the table's layout", () => {
     }
   });
 
-  test("the other computers stand on both sides, clear of the table and of each other", () => {
-    const peers = ["one", "two", "three", "four", "five"];
-    const table = plan(SIX, { "@one": 14, "@four": 5 }, peers);
-    const { half } = mat(table);
-    const mats = peers.map((id) => {
-      const [x = 0, wide = 0, back = 0, front = 0] = table.get(`board:${id}`) ?? [];
-      return { x, wide, back, front };
-    });
-    expect(mats.map(({ x }) => Math.sign(x))).toEqual([1, -1, 1, -1, 1]);
-    for (const [index, one] of mats.entries()) {
-      expect(Math.abs(one.x) - one.wide).toBeGreaterThan(half);
-      for (const other of mats.slice(index + 1))
-        expect(
-          Math.abs(one.x - other.x) >= one.wide + other.wide ||
-            one.front >= other.back ||
-            other.front >= one.back,
-        ).toBe(true);
+  test("the other computers stand round the table, clear of it and of each other", () => {
+    for (const count of [1, 2, 3, 4, 5, 7, 10])
+      for (const closed of [false, true])
+        for (const areas of [SIX, FAMILIES]) {
+          const peers = PORTS.slice(0, count).map((_, port) => ({ id: `c${port}`, port, closed }));
+          const table = plan(areas, { "@c0": 14, "@c3": 9 }, peers);
+          const { half, back, front } = mat(table);
+          const mats = peers.map(({ id }) => {
+            const [x = 0, wide = 0, far = 0, near = 0] = table.get(`board:${id}`) ?? [];
+            return { id, left: x - wide, right: x + wide, far, near };
+          });
+          const own = { id: "ours", left: -half, right: half, far: back, near: front };
+          for (const [index, one] of [own, ...mats].entries())
+            for (const other of [own, ...mats].slice(index + 1))
+              expect(
+                one.left >= other.right ||
+                  other.left >= one.right ||
+                  one.near >= other.far ||
+                  other.near >= one.far,
+                `${count} computers: ${one.id} and ${other.id}`,
+              ).toBe(true);
+          expect(boxes(table, "slots:@c0:")).toHaveLength(closed ? 0 : 5);
+        }
+  });
+
+  test("four computers take a side each, and every circuit reaches the edge through a gap", () => {
+    expect(PORTS.slice(0, 4).map(({ side }) => side)).toEqual(["right", "left", "back", "front"]);
+    const peers = PORTS.map((_, port) => ({ id: `c${port}`, port, closed: true }));
+    const table = plan(FAMILIES, {}, peers);
+    const { half, back, front } = mat(table);
+    const ports = new Set<string>();
+    for (const { id } of peers) {
+      const way = table.get(`way:${id}`) ?? [];
+      const [x = 0, y = 0] = table.get(`port:${id}`) ?? [];
+      expect(way.slice(-2)).toEqual([x, y]);
+      expect(Math.abs(x) === half || y === back || y === front).toBe(true);
+      ports.add(`${x},${y}`);
+      for (let n = 0; n < way.length; n += 2)
+        for (const box of parts(table))
+          expect(
+            Math.abs((way[n] ?? 0) - box.x) >= box.wide ||
+              Math.abs((way[n + 1] ?? 0) - box.y) >= box.deep,
+            `${id} runs through ${box.part}`,
+          ).toBe(true);
     }
-    expect(boxes(table, "slots:@one:")).toHaveLength(5);
+    expect(ports.size).toBe(PORTS.length);
   });
 });

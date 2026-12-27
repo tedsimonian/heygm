@@ -42,3 +42,18 @@
 [data-crew-formation] .fm-computer-name .fm-computer-unreachable {
   color: #ffc83d;
 }
+[data-crew-formation] .fm-computer-does {
+  color: #a3c2ff;
+}
+[data-crew-formation] .fm-computer-name[data-computer-asks] {
+  border-color: #ffc83d;
+}
+[data-crew-formation] .fm-computer-name[data-computer-asks] .fm-computer-does {
+  color: #ffd766;
+}
+[data-crew-formation] button.fm-computer-name {
+  padding: var(--space-1) var(--space-2);
+}
+[data-crew-formation] button.fm-computer-name:hover {
+  background: #37303c;
+}

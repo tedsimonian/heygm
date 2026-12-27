@@ -1,4 +1,3 @@
-import { awayWord } from "@shared/devices";
 import type { CrewWord } from "@shared/firstRun";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -33,6 +32,8 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { stageClock, stageRateTarget } from "../stageClock";
 import "./computers.css";
 import "./scene.css";
+import { OPEN_BOARDS } from "../cartridge/peers";
+import { ComputerName, type ComputerSaid, placeComputerName } from "./ComputerName";
 import { ComputerPages } from "./ComputerPages";
 import { CrewSummary } from "./CrewSummary";
 import { type CanvasBox, layerOf } from "./crewCanvas";
@@ -153,12 +154,6 @@ const PAINTED: React.CSSProperties = {
   contain: "layout",
 };
 
-/** A group's name on its mat, counter-scaled like every label. */
-function groupNameTransform(place: { x: number; labelY: number }, extent: number): string {
-  const px = (value: number) => `${Math.round(value * 10) / 10}px`;
-  return `translate(${px(extent / 2 + place.x)}, ${px(extent / 2 + place.labelY)}) translateX(-50%) scale(calc(1 / var(--crew-fit-scale)))`;
-}
-
 export function CrewStage({
   model,
   extent = CREW_FIT.extentPx,
@@ -220,7 +215,12 @@ export function CrewStage({
   const farRef = useRef<HTMLCanvasElement>(null);
   const nearRef = useRef<HTMLCanvasElement>(null);
   const nameRefs = useRef(new Map<string, HTMLButtonElement>());
-  const clusterRefs = useRef(new Map<string, HTMLDivElement>());
+  const clusterRefs = useRef(new Map<string, HTMLElement>());
+  // Which computers show their console alone, and what each one's line of words says.
+  const boardsRef = useRef("[]");
+  const [boardsSaid, setBoardsSaid] = useState("[]");
+  const [openComputer, setOpenComputer] = useState<string | null>(null);
+  table.open = openComputer;
   // The crew who share a place, whose names would run into each other.
   const sharedRef = useRef("");
   const [shared, setShared] = useState("");
@@ -496,8 +496,10 @@ export function CrewStage({
     const view = viewRef.current;
     const root = rootRef.current;
     const target = litTargetRef.current;
-    const cm = view && markOf(view.frame.crew, litCrewRef.current);
-    const present = Boolean(cm && cm.phase !== "leaving");
+    const shownCrew = view && markOf(view.frame.crew, litCrewRef.current);
+    // One inside a closed console lights the console.
+    const cm = shownCrew ?? (litCrewRef.current ? table.insideAt(litCrewRef.current) : null);
+    const present = Boolean(cm && shownCrew?.phase !== "leaving");
     if (root) {
       if (present && root.getAttribute("data-crew-lit") !== litCrewRef.current)
         root.setAttribute("data-crew-lit", litCrewRef.current ?? "");
@@ -516,7 +518,7 @@ export function CrewStage({
       "transform",
       `translate(${px(cm.x * view.scale - reach)}, ${px(cm.y * view.scale - reach)})`,
     );
-  }, []);
+  }, [table]);
   // Under reduced motion no frame would place it.
   // biome-ignore lint/correctness/useExhaustiveDependencies: litCrewId is the thing to place for
   useLayoutEffect(() => {
@@ -684,6 +686,15 @@ export function CrewStage({
         sharedRef.current = sharedKey;
         setShared(sharedKey);
       }
+      const boardsNow = JSON.stringify(
+        table
+          .shown()
+          .boards.map(({ id, closed, working, asks }) => ({ id, closed, working, asks })),
+      );
+      if (boardsRef.current !== boardsNow) {
+        boardsRef.current = boardsNow;
+        setBoardsSaid(boardsNow);
+      }
       // The scene fits the room the open panels leave and slides into it
       // (./sceneFrame.ts). The stylesheet glides the room and the reach and
       // holds the same rule over them, so the scale here is read from the
@@ -811,13 +822,13 @@ export function CrewStage({
       for (const [id, element] of nameRefs.current) if (!present.has(id)) element.hidden = true;
       for (const [id, element] of clusterRefs.current) {
         const place = table.boardName(id);
-        if (place) writeStyle(element, "transform", groupNameTransform(place, extent));
+        if (place) placeComputerName(element, place, extent, scale);
       }
       if (wordRef.current) placeWord();
       publishTable(near.canvas, table);
       paintTable(near, far, box, table, now, reducedMotion);
     },
-    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${pictures}`,
+    `${extent}:${version}:${viewportWidth}:${viewportHeight}:${roomKey}:${nameKey}:${shownColors}:${lit.project ?? ""}:${table.key}:${openComputer ?? ""}:${pictures}`,
     { followsCards: true },
   );
   // While the loop is stopped, each change to the crew steps it once, so the
@@ -860,6 +871,7 @@ export function CrewStage({
     display: "block",
     pointerEvents: "none",
   };
+  const boards: ComputerSaid[] = JSON.parse(boardsSaid);
   const sharedNames = new Set(shared.split(",").filter(Boolean));
   // One mounted summary, brackets and hairline move with their container.
   // Only a no-clear-placement summary uses the root beside PeekSummary.
@@ -992,34 +1004,24 @@ export function CrewStage({
         </fieldset>
         <div style={PAINTED}>
           {clusters.map((cluster) => (
-            <div
+            <ComputerName
               key={cluster.id}
-              ref={(node) => {
-                if (node) clusterRefs.current.set(cluster.id, node);
-                else clusterRefs.current.delete(cluster.id);
+              cluster={cluster}
+              board={boards.find((board) => board.id === cluster.id)}
+              pressable={boards.length > OPEN_BOARDS}
+              open={openComputer === cluster.id}
+              interactive={interactive}
+              onPress={(open) => setOpenComputer(open ? cluster.id : null)}
+              hold={(node) => {
+                if (!node) {
+                  clusterRefs.current.delete(cluster.id);
+                  return;
+                }
+                clusterRefs.current.set(cluster.id, node);
+                const place = table.boardName(cluster.id);
+                if (place) placeComputerName(node, place, extent, viewRef.current?.scale ?? 1);
               }}
-              className="fm-computer-name"
-              data-computer-cluster={cluster.id}
-              data-computer-reachable={cluster.reachable}
-              style={{
-                left: 0,
-                top: 0,
-                transform: groupNameTransform(
-                  table.boardName(cluster.id) ?? { x: 0, labelY: 0 },
-                  extent,
-                ),
-              }}
-            >
-              <span>{cluster.name}</span>
-              {!cluster.reachable &&
-                (cluster.away ? (
-                  <span className="fm-computer-away">
-                    {awayWord(cluster.away === "connecting", cluster.away === "updating")}
-                  </span>
-                ) : (
-                  <span className="fm-computer-unreachable">{m.crewOutOfReach()}</span>
-                ))}
-            </div>
+            />
           ))}
         </div>
         <div className="fm-crew-state-words" aria-live="off">

@@ -1,11 +1,12 @@
 import { see } from "./camera";
+import { type Peer, peerReach, planPeers } from "./peers";
 
 // Where every part of the table lies, in world units (./camera.ts): worked out
 // from the list of work areas and how many cartridges each place holds, so the
 // table grows with the crew and takes any number of areas. The GM's console is
 // the middle of it: one row of areas stands behind the console and one in
 // front, the trays for resting cartridges left and right of it, and the other
-// computers' mats beside the table.
+// computers round the table (./peers.ts).
 
 /** A work area as the table needs it: its name, and the family its neighbours share a heading with. */
 export type Area = { id: string; family?: string | undefined };
@@ -93,31 +94,18 @@ function sizeOf(width: number, back: number, front: number): number {
   return Math.min(ROOM_SHAPE / across, 1 / down);
 }
 
-/** The other computers' mats: right, left, then a second one before each, then a column further right. */
-const PEER_SIDES = [
-  { side: 1, column: 0, behind: true },
-  { side: -1, column: 0, behind: true },
-  { side: 1, column: 0, behind: false },
-  { side: -1, column: 0, behind: false },
-  { side: 1, column: 1, behind: true },
-] as const;
-const peerPlace = (index: number) =>
-  PEER_SIDES[index] ?? { side: 1, column: index - 3, behind: true };
-/** A mat's least half width, its first box and its front edge from what is behind them, and its gap to the table. */
-const PEER = { least: 1.75, firstBox: 2.9, front: 1.35, gap: 0.75 } as const;
-
 /**
  * The whole table. `counts` says how many seats each place needs: an area by
  * its name, `case` for the trays, `@` and its name for another computer.
  * Parts: `mat` (half its width, its back, its front), `line` (the copper
  * lines' distance from the middle), `slots:<place>:<n>` and `tray:<n>` (their
- * middles), `name:<area>`, `family:<name>` (left, right, back, front),
- * `board:<id>` (its middle, half its width, its back, its front).
+ * middles), `name:<area>`, `family:<name>` (left, right, back, front), and
+ * those of ./peers.ts for each other computer.
  */
 export function planTable(
   areas: readonly Area[],
   counts: ReadonlyMap<string, number>,
-  peers: readonly string[] = [],
+  peers: readonly Peer[] = [],
 ): Plan {
   const boxes = new Map(areas.map((area) => [area.id, boxesFor(counts.get(area.id) ?? 0)]));
   const trays = Math.max(1, Math.ceil((counts.get("case") ?? 0) / TRAYS));
@@ -139,6 +127,7 @@ export function planTable(
     ["line", [line]],
   ]);
 
+  const gaps: [number[], number[]] = [[], []];
   for (const [index, row] of [behind, before].entries()) {
     const { across, width: used, deep } = rows[index as 0 | 1];
     const away = index === 0 ? 1 : -1;
@@ -147,7 +136,9 @@ export function planTable(
     let x = -half + EDGE;
     const families = new Map<string, [number, number]>();
     row.forEach((area, at) => {
-      if (at > 0) x += AREA_GAP + (area.family === row[at - 1]?.family ? 0 : FAMILY_GAP);
+      const gap = at === 0 ? 0 : AREA_GAP + (area.family === row[at - 1]?.family ? 0 : FAMILY_GAP);
+      if (gap > 0) gaps[index as 0 | 1].push(x + gap / 2);
+      x += gap;
       const columns = across[at] ?? 1;
       const own = columns * BOX.across + spare;
       const middle = x + own / 2;
@@ -187,38 +178,9 @@ export function planTable(
         ((trays - 1) / 2 - n) * TRAY.deep - 0.05,
       ]);
 
-  const mats = peers.map((id, index) => {
-    const count = boxesFor(counts.get(`@${id}`) ?? 0);
-    const columns = Math.ceil(count / 3);
-    return {
-      id,
-      count,
-      columns,
-      ...peerPlace(index),
-      half: Math.max(PEER.least, (columns * BOX.across) / 2 + 0.35),
-      deep: PEER.firstBox + (Math.ceil(count / columns) - 1) * BOX.deep + PEER.front,
-    };
-  });
-  for (const mat of mats) {
-    const widest = (column: number) =>
-      Math.max(
-        0,
-        ...mats
-          .filter((other) => other.side === mat.side && other.column === column)
-          .map((other) => other.half),
-      );
-    let x = half + PEER.gap + widest(0);
-    for (let column = 1; column <= mat.column; column++)
-      x += widest(column - 1) + 0.35 + widest(column);
-    // The consoles of the nearer mats stand up into the gap between the two.
-    const top = mat.behind ? mat.deep : -0.95;
-    plan.set(`board:${mat.id}`, [mat.side * x, mat.half, top, top - mat.deep]);
-    for (let n = 0; n < mat.count; n++)
-      plan.set(`slots:@${mat.id}:${n}`, [
-        mat.side * x + ((n % mat.columns) - (mat.columns - 1) / 2) * BOX.across,
-        top - PEER.firstBox - Math.floor(n / mat.columns) * BOX.deep,
-      ]);
-  }
+  const boxesOf = (id: string) => boxesFor(counts.get(`@${id}`) ?? 0);
+  const table = { half, back, front, line, gaps: { back: gaps[0], front: gaps[1] } };
+  for (const [part, value] of planPeers(peers, boxesOf, table)) plan.set(part, value);
   return plan;
 }
 
@@ -254,7 +216,10 @@ export function trayStand(plan: Plan, seat: number): Stand {
 const NAMES_ABOVE = 64;
 
 /** How far the table reaches from the world's middle, scene px: to each side, up and down. */
-export function reachOf(plan: Plan): { left: number; right: number; up: number; down: number } {
+export function reachOf(
+  plan: Plan,
+  peers: readonly Peer[] = [],
+): { left: number; right: number; up: number; down: number } {
   const [half = 0, back = 0, front = 0] = plan.get("mat") ?? [];
   const reach = {
     left: half * see(0, front).unit,
@@ -262,13 +227,11 @@ export function reachOf(plan: Plan): { left: number; right: number; up: number; 
     up: NAMES_ABOVE - see(0, back).y,
     down: see(0, front).y,
   };
-  for (const [part, value] of plan) {
-    if (!part.startsWith("board:")) continue;
-    const [x = 0, wide = 0, top = 0, bottom = 0] = value;
-    const side = x < 0 ? "left" : "right";
-    reach[side] = Math.max(reach[side], (Math.abs(x) + wide) * see(0, bottom).unit);
-    reach.up = Math.max(reach.up, NAMES_ABOVE - see(0, top).y);
-    reach.down = Math.max(reach.down, see(0, bottom).y);
+  for (const peer of peers) {
+    const own = peerReach(plan, peer);
+    if (!own) continue;
+    for (const way of ["left", "right", "up", "down"] as const)
+      reach[way] = Math.max(reach[way], own[way]);
   }
   return reach;
 }

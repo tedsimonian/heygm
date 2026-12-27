@@ -22,6 +22,29 @@
 .fm-computer-name .fm-computer-away::first-letter {
   text-transform: uppercase;
 }
+/* A console alone: its name, one line of what it does, and the console itself are one button. */
+button.fm-computer-name {
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+button.fm-computer-name::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%; /* physical: centred with translateX(-50%), which mirrors to itself */
+  width: var(--computer-hold-width);
+  height: var(--computer-hold-height);
+  transform: translateX(-50%);
+  border-radius: var(--radius-m);
+}
+button.fm-computer-name[data-over]::before {
+  top: 100%;
+  bottom: auto;
+}
+button.fm-computer-name:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
 .fm-computer-crew-accessible {
   position: absolute;
   width: 1px;

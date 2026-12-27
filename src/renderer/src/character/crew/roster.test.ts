@@ -1,5 +1,6 @@
 import type { DeviceView } from "@shared/devices";
 import { describe, expect, it } from "vitest";
+import { PORTS } from "../cartridge/peers";
 import {
   AWAY_MS,
   COMPUTERS_PER_PAGE,
@@ -102,6 +103,10 @@ describe("who is out", () => {
   });
 });
 
+it("fills a page with as many groups as the GM's table has ports", () => {
+  expect(COMPUTERS_PER_PAGE).toBe(PORTS.length + 1);
+});
+
 describe("whose computer each one is on", () => {
   it("does not invent a computer for an older home that has not said which", () => {
     const roster = new CrewRoster();
@@ -132,7 +137,11 @@ describe("whose computer each one is on", () => {
 
   it("never guesses what the crew of an unreachable computer are doing", () => {
     const roster = new CrewRoster();
-    roster.configure([device("peer", { inReach: false }), device("empty")]);
+    roster.configure([
+      device("peer", { inReach: false }),
+      device("empty"),
+      device("asleep", { inReach: false }),
+    ]);
     seat(roster, "a", "peer");
     roster.setWait("a", "checks");
     expect(roster.update(0).crew[0]).toMatchObject({
@@ -140,9 +149,10 @@ describe("whose computer each one is on", () => {
       wait: null,
       activityUnknown: true,
     });
-    // A computer without crew has no place on the stage.
+    // A computer in reach is plugged in with nobody on it yet; one out of reach has nothing to show.
     expect(roster.clusters().map((group) => [group.id, group.reachable])).toEqual([
       [HOME_COMPUTER, true],
+      ["empty", true],
       ["peer", false],
     ]);
   });
@@ -156,8 +166,8 @@ describe("whose computer each one is on", () => {
 
   it("shows every computer's crew once across its pages, the GM's group on each", () => {
     const roster = new CrewRoster();
-    roster.configure(Array.from({ length: 12 }, (_, i) => device(String(i), { pairedAt: i })));
-    for (let i = 0; i < 12; i++) seat(roster, `crew${i}`, String(i));
+    roster.configure(Array.from({ length: 24 }, (_, i) => device(String(i), { pairedAt: i })));
+    for (let i = 0; i < 24; i++) seat(roster, `crew${i}`, String(i));
     expect(roster.pages).toBe(3);
     const seen: string[] = [];
     for (let page = 0; page < roster.pages; page++) {

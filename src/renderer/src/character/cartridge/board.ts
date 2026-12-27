@@ -2,7 +2,8 @@ import { WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { Layer } from "../crew/crewCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
-import { peerAway, type TableFrame } from "./table";
+import type { BoardFrame, TableFrame } from "./table";
+import { awayOf, drawCircuit } from "./wires";
 
 // The table itself, behind the GM: a circuit board of any size with its
 // copper, and the parts that lie on it (./layout.ts says where). It is drawn
@@ -208,8 +209,7 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   }
   ctx.shadowBlur = 0;
 
-  for (const side of [1, -1])
-    for (const y of [bus, -bus]) lay(ctx, `socket-${lamps}`, side * (half - 0.32), y, side < 0);
+  for (const board of frame.boards) if (settled(board)) drawCircuit(ctx, plan, board);
   // The console's own shadow, under its foot.
   const foot = see(0, -1.2);
   const shade = ctx.createRadialGradient(0, 0, 0.2, 0, 0, 1);
@@ -229,23 +229,42 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.globalAlpha = 1;
 }
 
-function drawPeers(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps): void {
+/** Whether a computer is in its place, its circuit and connector with it. */
+const settled = (board: BoardFrame) => board.socket === 1 && board.slid === 1;
+
+function drawPeer(
+  ctx: CanvasRenderingContext2D,
+  { plan }: TableFrame,
+  board: BoardFrame,
+  lamps: Lamps,
+): void {
+  const [x = 0, half = 0, back = 0, front = 0] = plan.get(`board:${board.id}`) ?? [];
+  const [footX = 0, footY = 0] = plan.get(`foot:${board.id}`) ?? [];
+  const [awayX, awayY] = awayOf(board);
+  ctx.save();
+  ctx.globalAlpha = board.slid * (0.55 + 0.45 * board.on);
+  drawMat(ctx, [x + awayX - half, x + awayX + half, back + awayY, front + awayY], PEER[lamps]);
+  ctx.strokeStyle = COPPER[lamps];
+  ctx.lineWidth = 3;
+  const boxes = partsOf(plan, `slots:@${board.id}:`);
+  if (!board.closed)
+    for (const [, [boxX = 0, y = 0]] of boxes)
+      for (const beside of [-0.13, 0, 0.13])
+        line(ctx, [
+          [footX + awayX + beside, footY + awayY],
+          [footX + awayX + beside, y + awayY + beside],
+          [boxX + awayX, y + awayY + beside],
+        ]);
+  for (const [, [boxX = 0, y = 0]] of boxes) lay(ctx, `slots-${lamps}`, boxX + awayX, y + awayY);
+  ctx.restore();
+}
+
+/** The parts of the computers that are still on their way, over the kept pictures. */
+export function drawArriving(ctx: CanvasRenderingContext2D, frame: TableFrame): void {
   for (const board of frame.boards) {
-    const [x = 0, half = 0, back = 0, front = 0] = frame.plan.get(`board:${board.id}`) ?? [];
-    ctx.save();
-    ctx.translate(board.side * peerAway(board), 0);
-    ctx.globalAlpha = 0.55 + 0.45 * board.on;
-    drawMat(ctx, [x - half, x + half, back, front], PEER[lamps]);
-    ctx.strokeStyle = COPPER[lamps];
-    ctx.lineWidth = 3;
-    for (const beside of [-0.13, 0, 0.13])
-      line(ctx, [
-        [x + beside, back - 0.9],
-        [x + beside, back - 2],
-      ]);
-    for (const [, [boxX = 0, y = 0]] of partsOf(frame.plan, `slots:@${board.id}:`))
-      lay(ctx, `slots-${lamps}`, boxX, y);
-    ctx.restore();
+    if (settled(board)) continue;
+    drawCircuit(ctx, frame.plan, board);
+    if (board.slid > 0) drawPeer(ctx, frame, board, frame.warmth > 0.5 ? "work" : "rest");
   }
 }
 
@@ -254,13 +273,13 @@ const kept = new WeakMap<HTMLCanvasElement, Kept>();
 
 /** What the two pictures depend on, past the window's own size and sharpness. */
 function keyOf({ plan, fade, boards }: TableFrame): string {
-  const arrived = (["slots", "tray", "socket"] as const).flatMap((part) =>
+  const arrived = (["slots", "tray"] as const).flatMap((part) =>
     (["rest", "work"] as const).map((lamps) => ready(picture(`${part}-${lamps}`).image)),
   );
   return JSON.stringify([
     [...plan],
     [...fade],
-    boards.map(({ id, on, slid }) => [id, on, slid]),
+    boards.map((board) => settled(board) && [board.id, board.port, board.closed, board.on]),
     arrived,
   ]);
 }
@@ -284,7 +303,7 @@ export function drawTable(far: Layer, frame: TableFrame): void {
       if (!on) return;
       on.setTransform(place);
       drawHome(on, frame, lamps);
-      drawPeers(on, frame, lamps);
+      for (const board of frame.boards) if (settled(board)) drawPeer(on, frame, board, lamps);
     }
     known = { key, pictures };
     kept.set(canvas, known);

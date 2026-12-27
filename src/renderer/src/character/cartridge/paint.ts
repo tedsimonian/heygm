@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { WORK_AREA_IDS, WORK_FAMILIES, type WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
-import { drawTable, FAMILY } from "./board";
+import { drawArriving, drawTable, FAMILY } from "./board";
 import { clamp01, see } from "./camera";
 import { drawShell } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
@@ -15,7 +15,7 @@ import type {
   CartridgeTable,
   TableFrame,
 } from "./table";
-import { peerAway } from "./table";
+import { awayOf, drawBeads, drawCable, drawCircuitLight } from "./wires";
 
 // One frame of the table (./table.ts) on the crew's two canvases: the mats
 // and the other computers behind the GM's console, the cartridges in front.
@@ -39,8 +39,6 @@ const ARROW_EDGE = 0.5;
 /** How big another computer's console stands on its mat. */
 const PEER_SIZE = 0.95;
 const PEER_CONSOLE = { width: 4.8, height: 3, screen: { x: 0.36, y: 0.3392, w: 0.28, h: 0.3113 } };
-
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function jobPlaceName(place: JobPlace): string {
   return {
@@ -176,78 +174,40 @@ function drawCartridge(
   }
 }
 
-/** Another computer's console at the back of its mat, and its cable to our table's socket. */
-function drawPeer(
+/** Another computer's console on its mat, its face showing what goes on there. */
+function drawPeerConsole(
   ctx: CanvasRenderingContext2D,
   board: BoardFrame,
-  { plan, warmth }: TableFrame,
+  { plan }: TableFrame,
   now: number,
   still: boolean,
 ) {
-  const [x = 0, , back = 0] = plan.get(`board:${board.id}`) ?? [];
-  const [half = 0] = plan.get("mat") ?? [];
-  const [line = 0] = plan.get("line") ?? [];
-  const slide = board.side * peerAway(board);
-  const stand = see(x, back - 0.75, 0.95 * PEER_SIZE);
+  if (board.slid <= 0) return;
+  const [x = 0, y = 0] = plan.get(`foot:${board.id}`) ?? [];
+  const [awayX, awayY] = awayOf(board);
+  const stand = see(x + awayX, y + awayY, 0.95 * PEER_SIZE);
   const k = stand.unit * PEER_SIZE;
   const width = PEER_CONSOLE.width * k;
   const height = PEER_CONSOLE.height * k;
-  const left = stand.x + slide - width / 2;
+  const left = stand.x - width / 2;
   const top = stand.y - height / 2;
   const art = picture("console-far");
   if (ready(art.image)) {
-    ctx.globalAlpha = 1 - 0.45 * (1 - board.on);
+    ctx.globalAlpha = board.slid * (1 - 0.45 * (1 - board.on));
     ctx.drawImage(art.image, left, top, width, height);
     ctx.globalAlpha = 1;
   }
-  if (board.plugged > 0.9) {
-    const { x, y, w, h } = PEER_CONSOLE.screen;
-    const face = dotsOn(
-      ctx,
-      left + x * width,
-      top + y * height,
-      (w * width) / 32,
-      (h * height) / 22,
-    );
-    drawFace(face, warmth > 0.4 ? "work" : "rest", still ? 0 : now / 1000 + 2, 0, still);
-  }
-  // Its cable, from its console to the nearest socket at our table's edge.
-  const socket = { x: board.side * (half - 0.1), y: Math.sign(back - 0.75) * line };
-  const away = board.side * (1 - board.slid) * 6;
-  const from = { x: x - board.side * 1.05 + away, y: back - 0.95, z: 0.4 };
-  const to = {
-    x: mix(from.x - board.side * 0.7, socket.x, board.plugged),
-    y: mix(from.y - 0.6, socket.y, board.plugged),
-    z: 0.2,
-  };
-  ctx.lineCap = "round";
-  for (const [thick, color] of [
-    [9, "#1a1216"],
-    [5.5, "#35b8a5"],
-  ] as const) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = thick;
-    ctx.beginPath();
-    for (let i = 0; i <= 20; i++) {
-      const u = i / 20;
-      const sag = Math.sin(u * Math.PI);
-      const p = see(
-        mix(from.x, to.x, u),
-        mix(from.y, to.y, u) - sag * 0.3,
-        mix(from.z, to.z, u) * (1 - sag * 0.75) + 0.05,
-      );
-      if (i) ctx.lineTo(p.x, p.y);
-      else ctx.moveTo(p.x, p.y);
-    }
-    ctx.stroke();
-  }
-  const plug = see(to.x, to.y, to.z);
-  ctx.fillStyle = "#e8dccb";
-  ctx.beginPath();
-  ctx.roundRect(plug.x - 11, plug.y - 9, 22, 18, 4);
-  ctx.fill();
-  if (board.plugged > 0.9)
-    glow(ctx, plug.x - board.side * 20, plug.y, 42, "#5fd6b0", 0.7 * board.plugged);
+  if (board.plugged <= 0.9) return;
+  const { screen } = PEER_CONSOLE;
+  const face = dotsOn(
+    ctx,
+    left + screen.x * width,
+    top + screen.y * height,
+    (screen.w * width) / 32,
+    (screen.h * height) / 22,
+  );
+  const shows = board.asks ? "ask" : board.working > 0 ? "work" : "rest";
+  drawFace(face, shows, still ? 0 : now / 1000 + 2 + board.port, 0, still);
 }
 
 /** Raised between two cartridges, over what lies on the table, its head at the edge of the one it points to. */
@@ -314,8 +274,14 @@ export function paintTable(
   // The table's parts are placed from the world's middle, the crew from the scene's.
   far.ctx.translate(0, -table.lift);
   drawTable(far, table);
-  for (const board of [...table.boards].sort((a, b) => backOf(table, b) - backOf(table, a)))
-    drawPeer(far.ctx, board, table, now, still);
+  drawArriving(far.ctx, table);
+  for (const board of table.boards) drawCircuitLight(far.ctx, table.plan, board, now, still);
+  // From the back to the front, and a cable behind the console it leaves in front of the table.
+  for (const board of [...table.boards].sort((a, b) => backOf(table, b) - backOf(table, a))) {
+    if (board.side === "front") drawCable(far.ctx, table.plan, board);
+    drawPeerConsole(far.ctx, board, table, now, still);
+    if (board.side !== "front") drawCable(far.ctx, table.plan, board);
+  }
   const front = near.ctx;
   for (const light of table.lights) {
     glow(front, light.x, light.y, 20, LIGHT[light.look], 0.65 * light.alpha);
@@ -339,6 +305,8 @@ export function paintTable(
   }
   for (const cart of table.cartridges) drawCartridge(front, cart, now, still);
   for (const arrow of table.arrows) drawArrow(front, arrow);
+  front.translate(0, -table.lift);
+  drawBeads(front, table.plan, table.boards, table.beads);
   for (const { ctx } of [near, far]) ctx.restore();
 }
 
@@ -362,4 +330,14 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
     .sort()
     .join(" ");
   if (canvas.dataset.cartridgesAt !== at) canvas.dataset.cartridgesAt = at;
+  // Each other computer: its side of the table, and whether its console, its board or its circuit shows.
+  const computers = table
+    .shown()
+    .boards.map(({ id, side, closed, slid }) => {
+      const shows = slid < 1 ? "arriving" : closed ? "console" : "board";
+      return `${id}:${side}:${shows}`;
+    })
+    .sort()
+    .join(" ");
+  if (canvas.dataset.computers !== computers) canvas.dataset.computers = computers;
 }

@@ -65,8 +65,8 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero").y).toBeLessThan(working.y - 15);
     run(stage, crewed(mate("hero", { status: "idle" })), 80, 4000);
     expect(stage.shown().cartridges[0]?.look).toBe("resting");
-    // The trays stand in the middle row, in front of the areas at the back.
-    expect(where(stage, "hero").y).toBeGreaterThan(working.y + 80);
+    // The trays stand in the middle row, behind the areas in front.
+    expect(where(stage, "hero").y).toBeLessThan(working.y - 80);
   });
 
   test("finished work goes home for a star; dropped work is put away without one", () => {
