@@ -279,6 +279,19 @@ describe("rules from a repository's own files", () => {
     expect(wakes.map((wake) => wake.facts.kind)).toEqual(["project-files-faulty"]);
   });
 
+  it("finds no fault in a game's notebook and map, which the app keeps there itself", async () => {
+    const repo = repository("harbour");
+    repo.push({
+      ".heygm/notebook/README.md": "This folder belongs to HeyGM",
+      ".heygm/notebook/core-play.json": "{}",
+      ".heygm/game-map.json": "{}",
+    });
+    const { read, reader, wakes } = world([repo], new Map([["harbour", "har"]]));
+    await read(repo);
+    expect(reader.faults()).toEqual([]);
+    expect(wakes).toEqual([]);
+  });
+
   it("deletes a draft whose files left, and waits for Apply before deleting a rule that is on", async () => {
     const repo = repository("harbour");
     repo.push({
