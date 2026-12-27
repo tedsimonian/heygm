@@ -153,6 +153,7 @@ A fault holds back only what it declares: a rule file holds back its own rule, `
 Whatever is held back keeps its last applied version.
 Settings → Projects names each fault and the commit read, on the project's page.
 The first mate hears once per default-branch commit that holds faults (the `project-files-faulty` wake) and tells the captain on a note.
+A file the app does not read holds nothing back, so it shows in Settings alone and never reaches the first mate or a note (`isWorthTelling`).
 
 ## Runbooks
 
