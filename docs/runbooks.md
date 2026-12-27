@@ -96,7 +96,11 @@ It brings no wake or choice, which a manifest may not declare; the panels it lis
 
 ## Adding and removing
 
-A person adds one in Settings → Runbooks: the box at the top of Yours takes a web address, `owner/repository`, a GitHub page of one folder, `npm:<package>` or a full folder path on the computer where the first mate lives.
+A person adds one in Settings → Runbooks:
+the box at the top of Yours takes a web address,
+`owner/repository`,
+a GitHub page of one folder,
+`npm:<package>` or a full folder path on the computer where the first mate lives.
 `typedSource` (`src/shared/pluginText.ts`) reads those shapes and nothing else; other words answer with the shapes it knows.
 Check it (`inf:settings:runbooks:add`, `HomePlugins.addPlugin`) runs the same fetch, checks and card as the first mate's tool, and only that card's Add it adds anything.
 Every added runbook's row under Yours has Remove, which asks once in the row.
@@ -158,7 +162,11 @@ Its add card says, beside the rows above:
 - Skills, and which of them the crew already has by that name, where the one already there is served;
 - Programs, every program file its skills hold;
 - Outside tools, which are only named: the person connects each one in Settings → Integrations, or asks the first mate to;
-- Tokens, about how many each new crew conversation reads because of it (`runbookBrings`, four characters to a token, counting skill names and descriptions and crew sections), with a plain warning from 1,500 on;
+- Tokens,
+  about how many each new crew conversation reads because of it (`runbookBrings`,
+  four characters to a token,
+  counting skill names and descriptions and crew sections),
+  with a plain warning from 1,500 on;
 - Left out, what was not taken over.
 
 After Add it, the first mate is told which outside tools were named, as outside data, so it can offer to connect them.

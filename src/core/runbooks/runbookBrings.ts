@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { crewSectionsOf, type RunbookManifest, type RunbookTool } from "@shared/runbooks";
-import { skillWords } from "../plugins/borrowedPlugin";
+import { skillWords } from "../pi/skillWords";
 import { skillFolders } from "../session/projectResources";
 import { runbookPath } from "./runbookFiles";
 
@@ -22,18 +22,19 @@ export type RunbookBrings = {
 /** Four characters to a token, the usual estimate for English; the count is rounded up to tens. */
 const CHARACTERS_PER_TOKEN = 4;
 
-export function runbookBrings(
+export async function runbookBrings(
   root: string,
   manifest: RunbookManifest,
   served: ReadonlySet<string>,
-): RunbookBrings {
+): Promise<RunbookBrings> {
   const skills = manifest.skills ? skillFolders([runbookPath(root, manifest.skills)]) : [];
   let characters = 0;
   for (const { name, dir } of skills.filter((skill) => !served.has(skill.name)))
     characters +=
-      name.length + (skillWords(readFileSync(`${dir}/SKILL.md`, "utf8"))?.description.length ?? 0);
+      name.length +
+      (skillWords(await readFile(`${dir}/SKILL.md`, "utf8"))?.description.length ?? 0);
   for (const { file } of crewSectionsOf(manifest))
-    characters += readFileSync(runbookPath(root, file), "utf8").length;
+    characters += (await readFile(runbookPath(root, file), "utf8")).length;
   return {
     skills: skills.map(({ name }) => name),
     already: skills.map(({ name }) => name).filter((name) => served.has(name)),

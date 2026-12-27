@@ -9,7 +9,6 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { basename, extname, join, relative, resolve, sep } from "node:path";
-import { parseFrontmatter } from "@earendil-works/pi-coding-agent";
 import { PERSONAL_ID_MAX_LENGTH } from "@shared/personal/manifest";
 import {
   RUNBOOK_PROGRAMS_MAX,
@@ -18,6 +17,7 @@ import {
   type RunbookTool,
 } from "@shared/runbooks";
 import { skillDeclaresHooks } from "../claude/claudeClientTools";
+import { skillWords, words } from "../pi/skillWords";
 import { GUIDANCE_FILES, PROGRAM_FILES } from "../runbooks/runbookFiles";
 import { skillFolders } from "../session/projectResources";
 import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "./pluginCaps";
@@ -233,17 +233,6 @@ async function skillsIn(
   return skillFolders([dir]);
 }
 
-/** The name and description a skill opens with, or null when it gives no description. */
-export function skillWords(text: string): { name: string; description: string } | null {
-  try {
-    const { frontmatter } = parseFrontmatter(text);
-    const description = words(frontmatter.description);
-    return description ? { name: words(frontmatter.name), description } : null;
-  } catch {
-    return null;
-  }
-}
-
 type Seen = { programs: string[]; leftOut: LeftOut; files: number; bytes: number };
 
 async function copySkill(from: string, at: string, to: string, seen: Seen): Promise<void> {
@@ -353,11 +342,6 @@ function authorOf(manifest: PluginManifest | null): string {
   const author = manifest?.author;
   if (author && typeof author === "object") return words((author as { name?: unknown }).name);
   return words(author);
-}
-
-/** One line of a stranger's words, held short. */
-function words(value: unknown): string {
-  return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
 }
 
 /** A name in the lowercase words and single dashes a runbook's id takes. */

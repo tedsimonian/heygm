@@ -142,6 +142,7 @@ export function consentCardId(pluginId: string): string {
 }
 
 /** How every refusal of an add opens. */
+// i18n-exempt: a mark this file matches on, never shown.
 const NOT_ADDED = "Not added:";
 
 /** An install `commit` moved aside while its update goes in: `.old-<id>-<uuid>`. */
@@ -170,8 +171,10 @@ export class PluginInstaller {
     const request = typedSource(typed);
     if (!request) return { state: "unread" };
     const answer = await this.install(request);
+    // i18n-exempt: marks this file matches on, never shown.
     if (answer.startsWith(NOT_ADDED) || answer.endsWith("nothing changed."))
       return { state: "not-added", reason: answer.replace(NOT_ADDED, "").trim() };
+    // i18n-exempt: a mark this file matches on, never shown.
     return { state: answer.startsWith("Updated ") ? "updated" : "asked" };
   }
 
@@ -461,7 +464,7 @@ export class PluginInstaller {
           projects: Boolean(manifest.projects),
           ...(replacement ? { replacement } : {}),
           panels: panelGrants,
-          brings: runbookBrings(dir, manifest, books.skillsServed(id)),
+          brings: await runbookBrings(dir, manifest, books.skillsServed(id)),
           ...(leftOut ? { leftOut } : {}),
         }),
         actions: [

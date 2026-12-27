@@ -49,6 +49,7 @@ export function PluginAdd() {
               <Input
                 aria-label={m.settingsPluginsAddField()}
                 aria-describedby={`${ids}-said`}
+                // i18n-exempt: a sample address, not words
                 placeholder="https://github.com/ndragun92/gamedev-craft"
                 maxLength={PLUGIN_TEXT_MAX}
                 spellCheck={false}
