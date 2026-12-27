@@ -2793,6 +2793,13 @@
 "gamePitchHint" = "나방이 어두운 정원에서 편지를 나르지만, 불빛마다 길을 벗어나게 끌어당겨요.";
 "gamePitchTitle" = "어떤 아이디어인가요?";
 "gamePitchWhy" = "한 문장이면 돼요. 플레이어는 무엇을 하고, 무엇이 그걸 어렵게 하나요?";
+"gamePlainAfter" = "이 변경이 들어간 게임입니다.";
+"gamePlainBefore" = "변경 전의 게임입니다.";
+"gamePlainNoPicture" = "작은 변경에는 그림이 없습니다.";
+"gamePlainRisk" = "평가하지 않았습니다. 작은 변경은 아무것도 더하지 않은 일반 AI가 합니다.";
+"gamePlainSafe" = "게임은 그대로입니다";
+"gamePlainSafeWhy" = "이 변경은 예라고 할 때까지 별도의 복사본에서 기다립니다.";
+"gamePlainUnchecked" = "게임 자체의 검사가 있으면 그것만 실행했습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.";
 "gamePlanDemo" = "GM과 데모 준비하기";
 "gamePlanTitle" = "게임 계획이 준비됐나요?";
 "gamePlanWhole" = "GM과 게임 전체 계획하기";
@@ -2866,6 +2873,10 @@
 "gameSkillDesign" = "게임 디자인";
 "gameSkillRelease" = "게임 출시";
 "gameSkip" = "지금은 건너뛰기";
+"gameSmallExample" = "점프가 너무 낮아요";
+"gameSmallHint" = "일반 AI가 바로 합니다. 큰일은 GM과 이야기하세요.";
+"gameSmallLabel" = "어떤 작은 것을 바꿀까요?";
+"gameSmallMake" = "이 변경 하기";
 "gameSpeaksFirst" = "게임을 먼저 이 언어로 써요: %1$@";
 "gameSpeaksMore" = "다른 언어";
 "gameSpeaksPick" = "고르기";

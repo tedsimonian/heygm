@@ -3212,6 +3212,13 @@
     <string name="gamePitchHint">A moth carries letters through a dark garden, but every light pulls it off course.</string>
     <string name="gamePitchTitle">What is your idea?</string>
     <string name="gamePitchWhy">One sentence is enough: what does the player do, and what makes it hard?</string>
+    <string name="gamePlainAfter">Your game with this change.</string>
+    <string name="gamePlainBefore">Your game as it was.</string>
+    <string name="gamePlainNoPicture">A small change comes without a picture.</string>
+    <string name="gamePlainRisk">Not rated. Small changes go to a plain AI with nothing added.</string>
+    <string name="gamePlainSafe">Your game is untouched</string>
+    <string name="gamePlainSafeWhy">This change waits in its own copy until you say yes.</string>
+    <string name="gamePlainUnchecked">Only your game\'s own checks were run, if it has any. What changed is told in the helper\'s own words.</string>
     <string name="gamePlanDemo">Prepare the demo with the GM</string>
     <string name="gamePlanTitle">Is the plan for your game ready?</string>
     <string name="gamePlanWhole">Plan the whole game with the GM</string>
@@ -3285,6 +3292,10 @@
     <string name="gameSkillDesign">Game design</string>
     <string name="gameSkillRelease">Releasing a game</string>
     <string name="gameSkip">Skip for now</string>
+    <string name="gameSmallExample">The jump is too low</string>
+    <string name="gameSmallHint">A plain AI does this at once. For something big, talk to the GM.</string>
+    <string name="gameSmallLabel">What small thing should change?</string>
+    <string name="gameSmallMake">Make this change</string>
     <string name="gameSpeaksFirst">You write the game in this language first: %1$s</string>
     <string name="gameSpeaksMore">Another language</string>
     <string name="gameSpeaksPick">Pick one</string>

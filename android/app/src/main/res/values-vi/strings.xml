@@ -3108,6 +3108,13 @@
     <string name="gamePitchHint">Một con bướm đêm đưa thư qua khu vườn tối, nhưng mỗi ánh đèn đều kéo nó lệch đường.</string>
     <string name="gamePitchTitle">Ý tưởng của bạn là gì?</string>
     <string name="gamePitchWhy">Một câu là đủ: người chơi làm gì, và điều gì khiến việc đó khó?</string>
+    <string name="gamePlainAfter">Trò chơi của bạn với thay đổi này.</string>
+    <string name="gamePlainBefore">Trò chơi của bạn như trước đây.</string>
+    <string name="gamePlainNoPicture">Thay đổi nhỏ không kèm hình.</string>
+    <string name="gamePlainRisk">Chưa đánh giá. Thay đổi nhỏ do AI thường làm, không thêm gì.</string>
+    <string name="gamePlainSafe">Trò chơi của bạn vẫn nguyên vẹn</string>
+    <string name="gamePlainSafeWhy">Thay đổi này nằm trong bản sao riêng cho đến khi bạn đồng ý.</string>
+    <string name="gamePlainUnchecked">Chỉ các kiểm tra riêng của trò chơi được chạy, nếu có. Phần thay đổi là lời của trợ thủ.</string>
     <string name="gamePlanDemo">Chuẩn bị bản demo cùng GM</string>
     <string name="gamePlanTitle">Kế hoạch cho trò chơi đã xong chưa?</string>
     <string name="gamePlanWhole">Lên kế hoạch cả trò chơi cùng GM</string>
@@ -3181,6 +3188,10 @@
     <string name="gameSkillDesign">Thiết kế trò chơi</string>
     <string name="gameSkillRelease">Phát hành trò chơi</string>
     <string name="gameSkip">Bỏ qua lúc này</string>
+    <string name="gameSmallExample">Cú nhảy quá thấp</string>
+    <string name="gameSmallHint">Một AI thường sẽ làm ngay. Với việc lớn, hãy nói chuyện với GM.</string>
+    <string name="gameSmallLabel">Điều nhỏ nào cần thay đổi?</string>
+    <string name="gameSmallMake">Thực hiện thay đổi này</string>
     <string name="gameSpeaksFirst">Bạn viết trò chơi bằng ngôn ngữ này trước: %1$s</string>
     <string name="gameSpeaksMore">Ngôn ngữ khác</string>
     <string name="gameSpeaksPick">Chọn một</string>

@@ -728,6 +728,7 @@ describe("ipc contract", () => {
       "inf:game:notebook",
       "inf:game:open",
       "inf:game:remember",
+      "inf:game:small-change",
       "inf:game:start",
       // docs/view.md, Settings on a view: the command owns startup, but Dock stays local.
       "inf:home-login:get",

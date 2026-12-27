@@ -1,4 +1,4 @@
-import type { EngineChoice, GameWay } from "@shared/game/answers";
+import type { EngineChoice, GameWay, PathAnswers } from "@shared/game/answers";
 import type { GameDecision, GameNotebookView } from "@shared/game/notebook";
 import type { GameMemory, GameMemoryChange } from "@shared/game/pastChoices";
 import {
@@ -270,12 +270,22 @@ export async function chooseEngine(engine: EngineChoice): Promise<void> {
 
 /** Starts the first version at once, with no message to send, and opens its task. */
 export async function buildFirstVersion(): Promise<void> {
+  await startWork((repoId) => window.heygm.game.firstVersion(repoId));
+}
+
+async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): Promise<void> {
   const { game, busy } = read();
   if (!game || busy) return;
-  const started = await run(m.gameStartFailed(), () => window.heygm.game.firstVersion(game.repoId));
+  const started = await run(m.gameStartFailed(), () => ask(game.repoId));
   if (!started) return;
   useShellStore.getState().setView("home");
   await openTask(started);
+}
+
+/** Hands a small change to a plain model at once, and opens its task. */
+export async function makeSmallChange(words: string, answers?: PathAnswers): Promise<void> {
+  if (answers && !(await changeGame({ set: answers }))) return;
+  await startWork((repoId) => window.heygm.game.smallChange(repoId, words));
 }
 
 /** Puts a request about the game in the message box, for the person to send. */

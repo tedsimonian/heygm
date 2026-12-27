@@ -753,6 +753,7 @@ export class CrewSupervisor {
       gameNotebookAreas: (taskId) => this.toolHooks.gameNotebookAreas(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
       wordsOf: (taskId) => this.appToolWordsOf(taskId),
+      plainJobTools: (taskId) => this.tasks.get(taskId)?.plainJob?.tools,
       ruleNotesSection: (taskId) =>
         this.ruleNotes?.briefSection(taskId) ?? Promise.resolve(undefined),
     });

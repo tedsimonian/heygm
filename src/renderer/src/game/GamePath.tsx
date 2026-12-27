@@ -38,6 +38,7 @@ import {
 import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
 import { RememberedChoices } from "./PastChoices";
 import { Question } from "./Question";
+import { SmallChange } from "./SmallChange";
 import { StepMap } from "./StepMap";
 import "./gamePath.css";
 
@@ -385,6 +386,7 @@ function AfterRelease({ heading }: { heading: HeadingRef }) {
           </button>
         ))}
       </div>
+      <SmallChange />
       <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
       {ownPages.length > 0 && (
         <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>

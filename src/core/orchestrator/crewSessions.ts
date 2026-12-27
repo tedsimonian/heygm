@@ -20,7 +20,7 @@ import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { crewmateSessionsDir } from "../paths";
-import { isSmallJob } from "../pi/smallJobPrompt";
+import { isPlainJob, isSmallJob } from "../pi/smallJobPrompt";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
@@ -64,6 +64,7 @@ import {
   crewmateResumeToken,
   crewmateSessionSpec,
   isUnsavedConversation,
+  servesPlainJob,
   unsavedConversation,
 } from "./crewSession";
 import { CrewStops } from "./crewStops";
@@ -253,6 +254,10 @@ export class CrewSessions {
         isSmallJob(this.core.options.tasks.get(task.id)?.shape, briefed.procedure) &&
         served.served.every(({ source }) => source === "builtin");
       if (smallJob) Object.assign(briefed, { smallJob: true as const });
+      if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure))
+        Object.assign(briefed, {
+          plainJob: { tools: await this.core.toolHooks.plainJobTools(task.id) },
+        });
       // A small job lists only the skills its brief names; a list of thirty is read on every request.
       const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
       runbookSkills = smallJob
@@ -280,6 +285,8 @@ export class CrewSessions {
     }
     const approvalMode = openUnderApproval(this.core, task, crewmate.machineId)?.mode;
     const served = approvalMode ? { ...briefed, approvalMode } : briefed;
+    // What its brief, its turns and its closing words are read by (`plainWork.ts`).
+    task.plainJob = servesPlainJob(served) ? served.plainJob : undefined;
     // Its computers paragraph rides its turns, which name the files command only where it has it.
     task.copiesFiles = crewmateCopiesFiles(served);
     const spec = this.core.options.sessionSpec

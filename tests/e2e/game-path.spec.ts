@@ -4,7 +4,15 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { PATH_STEPS } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import {
+  SMALL_CHANGE_CLOSING,
+  SMALL_CHANGE_WORDS,
+  smallChange,
+  smallChangeTurns,
+} from "./scenarios/smallChange";
+import { shownCard, stageAtRest } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -315,6 +323,51 @@ test("the first version starts from its button, with nothing to send", async () 
       page.getByText(m.gameFirstVersionTask({ name: "Moth Post" })).first(),
     ).toBeVisible();
     await picture(page, "21-first-version-started");
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a small change goes to a plain model, and its card needs no GM turn", async () => {
+  test.setTimeout(150_000);
+  const launched = await launchApp({ withMockProvider: true, scenarios: [smallChange] });
+  try {
+    const { page } = launched;
+    const dir = await page.evaluate(async () => {
+      const { repo } = await window.heygm.repos.setup({ kind: "init", name: "moth-post" });
+      await window.heygm.game.start(repo.id, { name: "Moth Post", way: "idea" });
+      await window.heygm.game.change(repo.id, { step: { id: "idea", to: "skipped" } });
+      await window.heygm.game.change(repo.id, {
+        set: { work: "agent", language: "none", engine: { kind: "none" } },
+      });
+      return repo.path;
+    });
+    await page.locator("[data-open-game-path]").click();
+    await page.getByRole("button", { name: /Moth Post/ }).click();
+    await at(page, "prototype/roughGame");
+    await expect(page.locator("[data-game-small-change]")).toHaveCount(0);
+    await pressKey(answer(page, "change"), "Space");
+    const words = page.locator("[data-game-small-change]");
+    await expect(words).toBeVisible();
+    await picture(page, "22-small-change");
+    await words.fill(SMALL_CHANGE_WORDS);
+    await pressKey(words, "Enter");
+    // Its task opened at once, and its card comes behind it.
+    await page.getByRole("button", { name: m.recordShowCard() }).click({ timeout: 60_000 });
+    const card = shownCard(page, SMALL_CHANGE_WORDS);
+    await expect(card).toBeVisible();
+    await expect(
+      cardBody(page, SMALL_CHANGE_WORDS).getByText(SMALL_CHANGE_CLOSING).first(),
+    ).toBeVisible();
+    await stageAtRest(page);
+    await picture(page, "23-small-change-card");
+    expect(smallChangeTurns.gm).toBe(0);
+    await card.getByRole("button", { name: "Merge the branch" }).click();
+    await expect
+      .poll(() => execFileSync("git", ["-C", dir, "ls-tree", "--name-only", "main"]).toString(), {
+        timeout: 30_000,
+      })
+      .toContain("jump.txt");
   } finally {
     await launched.close();
   }

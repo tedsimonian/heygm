@@ -37,7 +37,7 @@ import {
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
-import { smallJobPrompt } from "../pi/smallJobPrompt";
+import { plainJobPrompt, smallJobPrompt } from "../pi/smallJobPrompt";
 import { captainCompletionHeadings, captainLanguageFact } from "../prompts/captainLanguage";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
@@ -198,6 +198,12 @@ export type CrewmateSpec = CrewmateToolDelegate & {
   procedure?: CrewmateProcedureFacts;
   /** A small job on this computer (`isSmallJob`): it is served the short instructions. */
   smallJob?: true;
+  /**
+   * A small job in the person's own words alone (`isPlainJob`): it is served
+   * hardly any text, and of the app's tools only the ones named here, which
+   * read what the person settled about this game (`plainJobTools`).
+   */
+  plainJob?: { tools: readonly string[] };
 };
 
 /** The effort a crewmate asks for when routing named none. */
@@ -552,26 +558,41 @@ export function crewmateSessionSpec(
   );
 }
 
+/** Whether a small job runs where its shorter text holds: on this computer, in a shell of its own, asking no yes for each command. */
+function servesSmallJob(
+  spec: CrewmateSpec,
+): spec is CrewmateSpec & { evidenceDir: string; tempDir: string; cardBodiesDir: string } {
+  return (
+    spec.smallJob === true &&
+    spec.appCommands === true &&
+    !spec.appCommandTool &&
+    worksFreelyHere(spec) &&
+    Boolean(spec.evidenceDir && spec.tempDir && spec.cardBodiesDir)
+  );
+}
+
+/** Whether a plain job runs where the app can finish it, however the app's tools are served there. */
+export function servesPlainJob(
+  spec: CrewmateSpec,
+): spec is CrewmateSpec & Required<Pick<CrewmateSpec, "plainJob" | "tempDir">> {
+  return spec.plainJob !== undefined && worksFreelyHere(spec) && Boolean(spec.tempDir);
+}
+
+function worksFreelyHere(spec: CrewmateSpec): boolean {
+  return (
+    spec.machineId === LOCAL_MACHINE_ID && !spec.fenced && (spec.approvalMode ?? "full") === "full"
+  );
+}
+
 /** A small job's short instructions, with the whole ones written where they point; nothing for other work. */
 function smallJobInstructions(
   spec: CrewmateSpec,
   binding: SessionBinding,
-  commands: boolean,
   whole: string,
 ): string | undefined {
+  if (servesPlainJob(spec)) return plainJobPrompt(spec.tempDir);
+  if (!servesSmallJob(spec)) return undefined;
   const { evidenceDir, tempDir, cardBodiesDir } = spec;
-  if (
-    !spec.smallJob ||
-    !commands ||
-    spec.machineId !== LOCAL_MACHINE_ID ||
-    spec.fenced ||
-    spec.appCommandTool ||
-    !evidenceDir ||
-    !tempDir ||
-    !cardBodiesDir
-  )
-    return undefined;
-  if ((spec.approvalMode ?? "full") !== "full") return undefined;
   const rulesFile = join(dirname(evidenceDir), "whole-instructions.md");
   // Written long before the first answer could send the crewmate there.
   void mkdir(dirname(rulesFile), { recursive: true })
@@ -602,10 +623,13 @@ function servedCrewmateSpec(
   const { onWebSearch: _routed, ...unrouted } = spec;
   const { onGenerateImage: _pictures, ...searched } =
     spec.search?.tool === ROUTED_SEARCH.tool ? spec : unrouted;
-  const bound = bindTools(
+  const every = bindTools(
     crewmateToolsFor(),
     spec.images ? { ...searched, onGenerateImage: spec.onGenerateImage } : searched,
   );
+  const bound = servesPlainJob(spec)
+    ? every.filter(({ name }) => spec.plainJob.tools.includes(name))
+    : every;
   const served = spec.openReads ? spec.openReads.serve(bound) : bound;
   // An answer too long to read whole goes to a file beside the crewmate's
   // shell; a computer that runs work saves its own (`SessionHost`).
@@ -699,7 +723,7 @@ function servedCrewmateSpec(
     (spec.machineId === LOCAL_MACHINE_ID
       ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
       : "\nThe executing computer supplies its own HeyGM source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
-  const instructions = smallJobInstructions(spec, binding, split !== undefined, whole) ?? whole;
+  const instructions = smallJobInstructions(spec, binding, whole) ?? whole;
   return {
     ...(spec.source ? { homeSource: sourceIdentity(spec.source) } : {}),
     machine: spec.machineId,

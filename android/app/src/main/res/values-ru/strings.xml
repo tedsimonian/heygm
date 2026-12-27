@@ -3420,6 +3420,13 @@
     <string name="gamePitchHint">Мотылёк носит письма через тёмный сад, но каждый огонёк сбивает его с пути.</string>
     <string name="gamePitchTitle">Какая у вас идея?</string>
     <string name="gamePitchWhy">Хватит одного предложения: что делает игрок и что ему мешает?</string>
+    <string name="gamePlainAfter">Ваша игра с этим изменением.</string>
+    <string name="gamePlainBefore">Ваша игра, какой она была.</string>
+    <string name="gamePlainNoPicture">Небольшое изменение приходит без картинки.</string>
+    <string name="gamePlainRisk">Без оценки. Небольшие изменения делает обычный ИИ без добавок.</string>
+    <string name="gamePlainSafe">Ваша игра не тронута</string>
+    <string name="gamePlainSafeWhy">Это изменение ждёт в отдельной копии, пока вы не скажете «да».</string>
+    <string name="gamePlainUnchecked">Выполнены только собственные проверки вашей игры, если они есть. Что изменилось, рассказано словами помощника.</string>
     <string name="gamePlanDemo">Подготовить демо с GM</string>
     <string name="gamePlanTitle">Готов ли план вашей игры?</string>
     <string name="gamePlanWhole">Спланировать всю игру с GM</string>
@@ -3493,6 +3500,10 @@
     <string name="gameSkillDesign">Дизайн игр</string>
     <string name="gameSkillRelease">Выпуск игры</string>
     <string name="gameSkip">Пока пропустить</string>
+    <string name="gameSmallExample">Прыжок слишком низкий</string>
+    <string name="gameSmallHint">Обычный ИИ сделает это сразу. О чём-то большом поговорите с GM.</string>
+    <string name="gameSmallLabel">Какую мелочь изменить?</string>
+    <string name="gameSmallMake">Сделать это изменение</string>
     <string name="gameSpeaksFirst">Сначала вы пишете игру на этом языке: %1$s</string>
     <string name="gameSpeaksMore">Другой язык</string>
     <string name="gameSpeaksPick">Выбрать</string>

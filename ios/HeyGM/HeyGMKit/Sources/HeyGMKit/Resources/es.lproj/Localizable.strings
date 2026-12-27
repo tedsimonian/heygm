@@ -2793,6 +2793,13 @@
 "gamePitchHint" = "Una polilla lleva cartas por un jardín oscuro, pero cada luz la desvía del camino.";
 "gamePitchTitle" = "¿Cuál es tu idea?";
 "gamePitchWhy" = "Basta una frase: ¿qué se hace en el juego y qué lo hace difícil?";
+"gamePlainAfter" = "Tu juego con este cambio.";
+"gamePlainBefore" = "Tu juego como estaba.";
+"gamePlainNoPicture" = "Un cambio pequeño viene sin imagen.";
+"gamePlainRisk" = "Sin valorar. Los cambios pequeños los hace una IA sin nada añadido.";
+"gamePlainSafe" = "Tu juego sigue intacto";
+"gamePlainSafeWhy" = "Este cambio espera en su propia copia hasta que digas que sí.";
+"gamePlainUnchecked" = "Solo se hicieron las comprobaciones propias de tu juego, si las tiene. Lo que cambió está contado con las palabras del ayudante.";
 "gamePlanDemo" = "Preparar la demo con el GM";
 "gamePlanTitle" = "¿Está listo el plan de tu juego?";
 "gamePlanWhole" = "Planificar el juego completo con el GM";
@@ -2866,6 +2873,10 @@
 "gameSkillDesign" = "Diseño de juegos";
 "gameSkillRelease" = "Publicar un juego";
 "gameSkip" = "Saltar por ahora";
+"gameSmallExample" = "El salto es muy bajo";
+"gameSmallHint" = "Una IA sencilla lo hace enseguida. Para algo grande, habla con el GM.";
+"gameSmallLabel" = "¿Qué cosa pequeña debe cambiar?";
+"gameSmallMake" = "Hacer este cambio";
 "gameSpeaksFirst" = "Escribes el juego primero en este idioma: %1$@";
 "gameSpeaksMore" = "Otro idioma";
 "gameSpeaksPick" = "Elige uno";
