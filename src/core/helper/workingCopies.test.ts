@@ -386,14 +386,14 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(stray.dir, ["config", "user.name", "x"]);
     const next = await copies.prepare("t-next", { origin });
     expect(await nameOn(next.dir)).toBe(
-      "User <captain@example.test> | User <captain@example.test>",
+      "User <user@example.test> | User <user@example.test>",
     );
 
     await git(stray.dir, ["config", "user.name", "x"]);
     await git(stray.dir, ["config", "author.email", "x@x"]);
     await copies.prepare("t-next", { origin });
     expect(await nameOn(next.dir)).toBe(
-      "User <captain@example.test> | User <captain@example.test>",
+      "User <user@example.test> | User <user@example.test>",
     );
   });
 
