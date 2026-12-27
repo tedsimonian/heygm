@@ -72,8 +72,8 @@ The GM's console is always the board's exact middle, and the board is as wide to
 
 A press on an area, the trays or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
 Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and what it does now unless it rests.
-A row opens that task's record.
-An area with nobody offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
+A row opens that task's record, or the question itself of a helper that needs the person, as a press on its cartridge does; from the keyboard, focus comes back to the place once that card goes.
+An area with nobody says whether its helpers rest, and offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
 The rest of the board goes dim while a list is open.
 Every area and computer is a Tab stop with a name that says how many work there;
 Enter opens the list and puts focus on its heading,

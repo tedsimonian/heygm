@@ -69477,6 +69477,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${place}, ${count} helpers`;
     }
   }
+  function crewAreaResting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يعمل هنا الآن. المساعدون في استراحة.`;
+      case "cs":
+        return `Teď tu nikdo nepracuje. Pomocníci odpočívají.`;
+      case "de":
+        return `Hier arbeitet gerade niemand. Die Helfer machen Pause.`;
+      case "es":
+        return `Ahora mismo nadie trabaja aquí. Los ayudantes descansan.`;
+      case "fr":
+        return `Personne ne travaille ici en ce moment. Les assistants sont en pause.`;
+      case "ja":
+        return `今は誰も作業していません。ヘルパーは休憩中です。`;
+      case "ko":
+        return `지금은 여기서 일하는 도우미가 없습니다. 도우미들은 쉬고 있습니다.`;
+      case "pl":
+        return `Teraz nikt tu nie pracuje. Pomocnicy odpoczywają.`;
+      case "pt-BR":
+        return `Ninguém está trabalhando aqui agora. Os ajudantes estão descansando.`;
+      case "ru":
+        return `Сейчас здесь никто не работает. Помощники отдыхают.`;
+      case "vi":
+        return `Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.`;
+      case "zh-Hans":
+        return `现在这里没有人在工作。助手们正在休息。`;
+      case "zh-Hant":
+        return `現在這裡沒有人在工作。助手們正在休息。`;
+      case "en-XA":
+        return `[Ñöƀöðý îš ƀûšý ĥéŕé ŕîĝĥţ ñöŵ. Ţĥé ĥéļþéŕš áŕé ŕéšţîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody is busy here right now. The helpers are resting.‬`;
+    }
+    return `Nobody is busy here right now. The helpers are resting.`;
+  }
   function crewComputerAway() {
     switch (currentLanguage()) {
       case "ar":
@@ -383244,6 +383279,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewAreaAskDraft,
     crewAreaEmpty,
     crewAreaHelpers,
+    crewAreaResting,
     crewComputerAway,
     crewComputerAwayEmpty,
     crewComputerReady,
@@ -393048,6 +393084,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewAreaAskDraft": ["place"],
     "crewAreaEmpty": [],
     "crewAreaHelpers": ["count", "place"],
+    "crewAreaResting": [],
     "crewComputerAway": [],
     "crewComputerAwayEmpty": [],
     "crewComputerReady": [],

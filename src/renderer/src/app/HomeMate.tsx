@@ -206,6 +206,14 @@ export const HomeMate = memo(function HomeMate() {
   );
   useEffect(() => roster.setGrouping(grouping), [roster, grouping]);
   const openRecord = useShellStore((s) => s.openRecord);
+  const focusCard = useShellStore((s) => s.focusCard);
+  // One that needs the person opens what it asks; any other opens its task.
+  const openHelper = (id: string) => {
+    const task = facts[id]?.task;
+    const card = task && (task.waitingCardId ?? task.minimizedCardId);
+    if (task && card && nowGroupOf(task) === "waiting" && focusCard(card)) return;
+    openRecord(id);
+  };
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the
   // core has read the record, and only for the words not yet taught.
@@ -293,7 +301,7 @@ export const HomeMate = memo(function HomeMate() {
           names={names}
           labelsInMono={crewLabels === "key"}
           facts={facts}
-          onOpen={openRecord}
+          onOpen={openHelper}
           onAskGm={askGmFor}
           onDevices={openDevices}
           viewHost={viewHost}

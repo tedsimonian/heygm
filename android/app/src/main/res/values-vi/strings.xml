@@ -1960,6 +1960,7 @@
     <plurals name="crewAreaHelpers">
         <item quantity="other">%2$s, %1$s người giúp</item>
     </plurals>
+    <string name="crewAreaResting">Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.</string>
     <string name="crewComputerAway">Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.</string>
     <string name="crewComputerAwayEmpty">Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.</string>
     <string name="crewComputerReady">Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.</string>

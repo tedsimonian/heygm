@@ -57,6 +57,14 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(facts(page)).toBeVisible();
     });
 
+    await test.step("a helper that needs you opens what it asks", async () => {
+      await page.locator('[data-crew-place="code"]').click();
+      await page.locator('[data-crew-closer-mate="studio-rain"]').click();
+      await expect(page.locator("[data-response-card]").getByText(STUDIO.problem)).toBeVisible();
+      await button(page, "Put aside").click();
+      await expect(facts(page)).toBeVisible();
+    });
+
     await test.step("finished lists the news; Escape closes it and gives the place back", async () => {
       const chip = button(page, "2 finished");
       await pressKey(chip, "Enter");

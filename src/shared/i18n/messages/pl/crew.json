@@ -10,6 +10,7 @@
     "many": "{place}, {count} pomocników",
     "other": "{place}, {count} pomocnika"
   },
+  "crewAreaResting": "Teraz nikt tu nie pracuje. Pomocnicy odpoczywają.",
   "crewComputerAway": "Nie mogę się teraz z nim połączyć. Jego pomocnicy czekają, aż wróci.",
   "crewComputerAwayEmpty": "Nie mogę się teraz z nim połączyć. Nic tam nie działało.",
   "crewComputerReady": "Jest włączony i gotowy. Dostanie zadanie, gdy jakieś się pojawi.",

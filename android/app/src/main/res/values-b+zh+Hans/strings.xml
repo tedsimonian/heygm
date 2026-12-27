@@ -1960,6 +1960,7 @@
     <plurals name="crewAreaHelpers">
         <item quantity="other">%2$s，%1$s 个帮手</item>
     </plurals>
+    <string name="crewAreaResting">现在这里没有人在工作。助手们正在休息。</string>
     <string name="crewComputerAway">我现在连不上它。它的帮手会等到它恢复。</string>
     <string name="crewComputerAwayEmpty">我现在连不上它。那里没有正在运行的任务。</string>
     <string name="crewComputerReady">它已开机并准备就绪。有任务时我会派给它。</string>

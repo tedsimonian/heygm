@@ -9,6 +9,7 @@
     "many": "{place}, {count} assistants",
     "other": "{place}, {count} assistants"
   },
+  "crewAreaResting": "Personne ne travaille ici en ce moment. Les assistants sont en pause.",
   "crewComputerAway": "Je n'arrive pas à le joindre pour l'instant. Ses assistants attendent son retour.",
   "crewComputerAwayEmpty": "Je n'arrive pas à le joindre pour l'instant. Rien n'y tournait.",
   "crewComputerReady": "Il est allumé et prêt. Je lui donnerai une tâche dès qu'il y en aura une.",

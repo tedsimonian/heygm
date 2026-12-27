@@ -2385,6 +2385,7 @@
         <item quantity="many">%2$s، %1$s مساعدًا</item>
         <item quantity="other">%2$s، %1$s مساعد</item>
     </plurals>
+    <string name="crewAreaResting">لا أحد يعمل هنا الآن. المساعدون في استراحة.</string>
     <string name="crewComputerAway">لا أستطيع الوصول إليه الآن. ينتظر مساعدوه حتى يعود.</string>
     <string name="crewComputerAwayEmpty">لا أستطيع الوصول إليه الآن. لم يكن هناك شيء قيد التشغيل.</string>
     <string name="crewComputerReady">إنه يعمل وجاهز. سأرسل إليه مهمة عند وجود واحدة.</string>

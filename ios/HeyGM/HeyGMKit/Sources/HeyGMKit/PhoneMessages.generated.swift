@@ -1792,6 +1792,7 @@ public enum PhoneMessages {
     public static func `crewAreaAskDraft`(`place`: String) -> String { PhoneWords.format("crewAreaAskDraft", [`place`]) }
     public static func `crewAreaEmpty`() -> String { PhoneWords.format("crewAreaEmpty", []) }
     public static func `crewAreaHelpers`(`count`: Int, `place`: String) -> String { PhoneWords.format("crewAreaHelpers", [`count`, `place`]) }
+    public static func `crewAreaResting`() -> String { PhoneWords.format("crewAreaResting", []) }
     public static func `crewComputerAway`() -> String { PhoneWords.format("crewComputerAway", []) }
     public static func `crewComputerAwayEmpty`() -> String { PhoneWords.format("crewComputerAwayEmpty", []) }
     public static func `crewComputerReady`() -> String { PhoneWords.format("crewComputerReady", []) }
@@ -13011,6 +13012,7 @@ extension PhoneWords {
         "crewAreaAskDraft": ["place"],
         "crewAreaEmpty": [],
         "crewAreaHelpers": ["count", "place"],
+        "crewAreaResting": [],
         "crewComputerAway": [],
         "crewComputerAwayEmpty": [],
         "crewComputerReady": [],

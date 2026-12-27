@@ -1960,6 +1960,7 @@
     <plurals name="crewAreaHelpers">
         <item quantity="other">%2$s, 도우미 %1$s명</item>
     </plurals>
+    <string name="crewAreaResting">지금은 여기서 일하는 도우미가 없습니다. 도우미들은 쉬고 있습니다.</string>
     <string name="crewComputerAway">지금은 연결할 수 없습니다. 돌아올 때까지 도우미들이 기다립니다.</string>
     <string name="crewComputerAwayEmpty">지금은 연결할 수 없습니다. 그곳에서 실행 중인 작업은 없었습니다.</string>
     <string name="crewComputerReady">켜져 있고 준비되었습니다. 할 일이 생기면 보냅니다.</string>

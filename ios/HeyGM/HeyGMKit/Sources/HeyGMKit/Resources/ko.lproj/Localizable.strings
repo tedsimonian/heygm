@@ -1702,6 +1702,7 @@
 "crewAreaAsk" = "GM에게 %1$@ 요청";
 "crewAreaAskDraft" = "%1$@부터 시작해 줘:";
 "crewAreaEmpty" = "아직 여기서 일하는 도우미가 없습니다. 게임에 필요할 때 도우미를 보냅니다.";
+"crewAreaResting" = "지금은 여기서 일하는 도우미가 없습니다. 도우미들은 쉬고 있습니다.";
 "crewComputerAway" = "지금은 연결할 수 없습니다. 돌아올 때까지 도우미들이 기다립니다.";
 "crewComputerAwayEmpty" = "지금은 연결할 수 없습니다. 그곳에서 실행 중인 작업은 없었습니다.";
 "crewComputerReady" = "켜져 있고 준비되었습니다. 할 일이 생기면 보냅니다.";

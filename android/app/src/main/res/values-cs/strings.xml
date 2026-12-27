@@ -2215,6 +2215,7 @@
         <item quantity="many">%2$s, %1$s pomocníka</item>
         <item quantity="other">%2$s, %1$s pomocníků</item>
     </plurals>
+    <string name="crewAreaResting">Teď tu nikdo nepracuje. Pomocníci odpočívají.</string>
     <string name="crewComputerAway">Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.</string>
     <string name="crewComputerAwayEmpty">Teď se k němu nedostanu. Nic na něm neběželo.</string>
     <string name="crewComputerReady">Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.</string>

@@ -1702,6 +1702,7 @@
 "crewAreaAsk" = "Požádat GM: %1$@";
 "crewAreaAskDraft" = "Začni s: %1$@:";
 "crewAreaEmpty" = "Zatím tu nikdo nepracuje. Pošlu pomocníka, až to vaše hra bude potřebovat.";
+"crewAreaResting" = "Teď tu nikdo nepracuje. Pomocníci odpočívají.";
 "crewComputerAway" = "Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.";
 "crewComputerAwayEmpty" = "Teď se k němu nedostanu. Nic na něm neběželo.";
 "crewComputerReady" = "Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.";

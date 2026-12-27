@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { WORK_AREA_IDS } from "../../src/shared/workAreas";
 import { clusterFixture } from "./clusterFixture";
 import { launchApp } from "./launch";
@@ -66,6 +67,20 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
         await expect(list(page)).toHaveCount(0);
         await expect(place(page, key)).toBeFocused();
       }
+    });
+
+    await test.step("a task opened from a list leads back to its place", async () => {
+      await pressKey(place(page, "case"), "Enter");
+      await pressKey(list(page).locator("[data-crew-closer-mate]").first(), "Enter");
+      await expect(page.locator("[data-task-record]")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(place(page, "case")).toBeFocused();
+    });
+
+    await test.step("an area whose helpers all rest says so", async () => {
+      await pressKey(place(page, "ui"), "Enter");
+      await expect(list(page)).toContainText(m.crewAreaResting());
+      await page.keyboard.press("Escape");
     });
 
     await test.step("the number on the trays opens everyone in them", async () => {

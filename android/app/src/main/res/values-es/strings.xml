@@ -2130,6 +2130,7 @@
         <item quantity="many">%2$s, %1$s ayudantes</item>
         <item quantity="other">%2$s, %1$s ayudantes</item>
     </plurals>
+    <string name="crewAreaResting">Ahora mismo nadie trabaja aquí. Los ayudantes descansan.</string>
     <string name="crewComputerAway">Ahora no puedo conectar con él. Sus ayudantes esperan hasta que vuelva.</string>
     <string name="crewComputerAwayEmpty">Ahora no puedo conectar con él. No había nada en marcha allí.</string>
     <string name="crewComputerReady">Está encendido y listo. Le daré una tarea cuando haya una.</string>

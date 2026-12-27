@@ -631,6 +631,19 @@ export function CrewStage({
     setOpenPlace(null);
     if (key && held) spotRefs.current.get(key)?.focus({ preventScroll: true });
   }, []);
+  const backTo = useRef<string | null>(null);
+  useEffect(() => {
+    if (!interactive || !backTo.current) return;
+    const key = backTo.current;
+    // After the message box, which takes the keyboard as a card goes.
+    const frame = requestAnimationFrame(() => {
+      backTo.current = null;
+      const { activeElement } = document;
+      if (activeElement === document.body || activeElement?.closest("[data-prompt-dock]"))
+        spotRefs.current.get(key)?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [interactive]);
   // Escape closes it wherever the focus is, and so does a press anywhere else;
   // a press on another area opens that one's.
   useEffect(() => {
@@ -1225,6 +1238,10 @@ export function CrewStage({
             clusters={clusters}
             facts={facts}
             onOpen={(id) => {
+              // Reached from the keyboard, the place takes the focus back once the card has gone.
+              backTo.current = closerRef.current?.querySelector(":focus-visible")
+                ? openPlace
+                : null;
               setOpenPlace(null);
               onOpen?.(id);
             }}

@@ -1702,6 +1702,7 @@
 "crewAreaAsk" = "GMに%1$@を頼む";
 "crewAreaAskDraft" = "%1$@から始めて:";
 "crewAreaEmpty" = "まだ誰も作業していません。ゲームに必要になったら助っ人を送ります。";
+"crewAreaResting" = "今は誰も作業していません。ヘルパーは休憩中です。";
 "crewComputerAway" = "今は接続できません。戻るまで助っ人は待っています。";
 "crewComputerAwayEmpty" = "今は接続できません。そこでは何も動いていませんでした。";
 "crewComputerReady" = "電源が入っていて準備できています。仕事ができたら送ります。";

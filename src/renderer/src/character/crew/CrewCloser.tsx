@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
-import { taskStatusLabel, taskStatusOf } from "@shared/taskPresentation";
+import { workingLightOf } from "@shared/nowPanel";
+import type { TaskView } from "@shared/tasks";
 import { type WorkArea, workAreaOf } from "@shared/workAreas";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -11,7 +12,7 @@ import { drawShell } from "../cartridge/figures";
 import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
 import { FILM_STILL } from "../cartridge/pixels";
-import { jobPlaceOf } from "../cartridge/places";
+import { jobPlaceOf, namedPlaceOf } from "../cartridge/places";
 import { type CartridgeLook, type PlaceSaid, shellOf } from "../cartridge/table";
 import { doing, type TableSaid } from "./CrewPlaces";
 import type { CrewGroup } from "./roster";
@@ -79,6 +80,10 @@ export function CrewCloser({
     ? clusters.find(({ id }) => id === place.slice(1))
     : undefined;
   const mates = said.places.find(({ key }) => key === place)?.mates ?? [];
+  // An area is empty too while everyone who works there rests in the trays.
+  const rests = said.places
+    .find(({ key }) => key === "case")
+    ?.mates.some(({ id }) => namedPlaceOf(facts?.[id]?.task) === area);
   const title = cluster?.name ?? (area ? jobPlaceName(area) : m.crewResting());
   const away = cluster?.reachable === false;
   const shown = every ? mates : mates.slice(0, first);
@@ -102,7 +107,7 @@ export function CrewCloser({
         </IconButton>
       </header>
       {cluster && <ComputerLine cluster={cluster} said={said} empty={mates.length === 0} />}
-      {area && mates.length === 0 && <p>{m.crewAreaEmpty()}</p>}
+      {area && mates.length === 0 && <p>{rests ? m.crewAreaResting() : m.crewAreaEmpty()}</p>}
       {shown.length > 0 && (
         <ul ref={rowsRef}>
           {shown.map((mate) => (
@@ -156,6 +161,12 @@ function ComputerLine({
   );
 }
 
+/** What a helper does now, in the words the facts line uses. */
+function stateOf(task: TaskView, look: CartridgeLook): string {
+  if (look === "asking") return m.shellWorkNeedsYou();
+  return workingLightOf(task) === "idle" ? m.shellWorkResting() : m.shellWorkWorking();
+}
+
 function Mate({
   mate,
   facts,
@@ -178,7 +189,7 @@ function Mate({
           {task && (
             <small data-asks={look === "asking" ? "" : undefined}>
               {helperTitle(task)}
-              {look !== "resting" && ` · ${taskStatusLabel(taskStatusOf(task))}`}
+              {look !== "resting" && ` · ${stateOf(task, look)}`}
             </small>
           )}
         </span>

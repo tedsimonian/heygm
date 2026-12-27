@@ -7,6 +7,7 @@
     "plural": "count",
     "other": "{place}，{count} 個幫手"
   },
+  "crewAreaResting": "現在這裡沒有人在工作。助手們正在休息。",
   "crewComputerAway": "我現在連不上它。它的幫手會等到它恢復。",
   "crewComputerAwayEmpty": "我現在連不上它。那裡沒有正在執行的任務。",
   "crewComputerReady": "它已開機並準備就緒。有任務時我會派給它。",

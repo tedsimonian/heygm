@@ -1702,6 +1702,7 @@
 "crewAreaAsk" = "Pedir %1$@ a tu GM";
 "crewAreaAskDraft" = "Empieza con %1$@:";
 "crewAreaEmpty" = "Aquí aún no trabaja nadie. Enviaré un ayudante cuando tu juego lo necesite.";
+"crewAreaResting" = "Ahora mismo nadie trabaja aquí. Los ayudantes descansan.";
 "crewComputerAway" = "Ahora no puedo conectar con él. Sus ayudantes esperan hasta que vuelva.";
 "crewComputerAwayEmpty" = "Ahora no puedo conectar con él. No había nada en marcha allí.";
 "crewComputerReady" = "Está encendido y listo. Le daré una tarea cuando haya una.";

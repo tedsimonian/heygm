@@ -2045,6 +2045,7 @@
         <item quantity="one">%2$s, %1$s Helfer</item>
         <item quantity="other">%2$s, %1$s Helfer</item>
     </plurals>
+    <string name="crewAreaResting">Hier arbeitet gerade niemand. Die Helfer machen Pause.</string>
     <string name="crewComputerAway">Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.</string>
     <string name="crewComputerAwayEmpty">Ich erreiche ihn gerade nicht. Dort lief nichts.</string>
     <string name="crewComputerReady">Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.</string>

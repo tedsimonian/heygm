@@ -1786,6 +1786,7 @@ crewAreaAsk	place
 crewAreaAskDraft	place	
 crewAreaEmpty		
 crewAreaHelpers	count,place	count
+crewAreaResting		
 crewComputerAway		
 crewComputerAwayEmpty		
 crewComputerReady		

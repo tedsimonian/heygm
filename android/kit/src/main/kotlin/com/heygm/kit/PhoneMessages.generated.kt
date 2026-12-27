@@ -1792,6 +1792,7 @@ object PhoneMessages {
     fun `crewAreaAskDraft`(`place`: String): String = PhoneWords.format("crewAreaAskDraft", listOf(`place`))
     fun `crewAreaEmpty`(): String = PhoneWords.format("crewAreaEmpty", listOf())
     fun `crewAreaHelpers`(`count`: Int, `place`: String): String = PhoneWords.format("crewAreaHelpers", listOf(`count`, `place`), count = `count`)
+    fun `crewAreaResting`(): String = PhoneWords.format("crewAreaResting", listOf())
     fun `crewComputerAway`(): String = PhoneWords.format("crewComputerAway", listOf())
     fun `crewComputerAwayEmpty`(): String = PhoneWords.format("crewComputerAwayEmpty", listOf())
     fun `crewComputerReady`(): String = PhoneWords.format("crewComputerReady", listOf())

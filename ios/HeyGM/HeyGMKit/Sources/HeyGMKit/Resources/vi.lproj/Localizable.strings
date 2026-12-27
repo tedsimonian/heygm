@@ -1702,6 +1702,7 @@
 "crewAreaAsk" = "Nhờ GM làm %1$@";
 "crewAreaAskDraft" = "Bắt đầu với %1$@:";
 "crewAreaEmpty" = "Chưa có ai làm việc ở đây. Tôi sẽ cử người giúp khi trò chơi của bạn cần.";
+"crewAreaResting" = "Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.";
 "crewComputerAway" = "Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.";
 "crewComputerAwayEmpty" = "Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.";
 "crewComputerReady" = "Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.";

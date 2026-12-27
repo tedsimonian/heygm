@@ -2045,6 +2045,7 @@
         <item quantity="one">%2$s, %1$s helper</item>
         <item quantity="other">%2$s, %1$s helpers</item>
     </plurals>
+    <string name="crewAreaResting">Nobody is busy here right now. The helpers are resting.</string>
     <string name="crewComputerAway">I can\'t reach it right now. Its helpers wait until it is back.</string>
     <string name="crewComputerAwayEmpty">I can\'t reach it right now. Nothing was running there.</string>
     <string name="crewComputerReady">It is on and ready. I send it a job when there is one.</string>

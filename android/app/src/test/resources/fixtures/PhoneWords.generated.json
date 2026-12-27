@@ -1796,6 +1796,7 @@
   {"said":{"m":"crewAreaHelpers","a":{"count":1,"place":"‹place›"}},"words":"‹place›, 1 helper"},
   {"said":{"m":"crewAreaHelpers","a":{"count":2,"place":"‹place›"}},"words":"‹place›, 2 helpers"},
   {"said":{"m":"crewAreaHelpers","a":{"count":1234,"place":"‹place›"}},"words":"‹place›, 1,234 helpers"},
+  {"said":{"m":"crewAreaResting"},"words":"Nobody is busy here right now. The helpers are resting."},
   {"said":{"m":"crewComputerAway"},"words":"I can't reach it right now. Its helpers wait until it is back."},
   {"said":{"m":"crewComputerAwayEmpty"},"words":"I can't reach it right now. Nothing was running there."},
   {"said":{"m":"crewComputerReady"},"words":"It is on and ready. I send it a job when there is one."},

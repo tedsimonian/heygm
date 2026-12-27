@@ -7,6 +7,7 @@
     "plural": "count",
     "other": "{place}, {count} người giúp"
   },
+  "crewAreaResting": "Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.",
   "crewComputerAway": "Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.",
   "crewComputerAwayEmpty": "Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.",
   "crewComputerReady": "Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.",

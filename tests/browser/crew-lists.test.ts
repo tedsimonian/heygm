@@ -102,6 +102,9 @@ test("an area lists its crew, whoever needs the person first, and all of them on
   await expect.poll(openedOn).toBe("levels");
   expect(rows()).toHaveLength(6);
   expect(rows()[0]).toBe(ASKING);
+  const lines = [...(list()?.querySelectorAll("li small") ?? [])].map((line) => line.textContent);
+  expect(lines[0]).toBe("Levels guy · Needs you");
+  expect(lines[1]).toMatch(/ · Working$/);
   await userEvent.click(page.getByRole("button", { name: `Show all ${LEVELS}` }));
   await expect.poll(() => rows().length).toBe(LEVELS);
 });

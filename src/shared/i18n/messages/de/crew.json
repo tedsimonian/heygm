@@ -8,6 +8,7 @@
     "one": "{place}, {count} Helfer",
     "other": "{place}, {count} Helfer"
   },
+  "crewAreaResting": "Hier arbeitet gerade niemand. Die Helfer machen Pause.",
   "crewComputerAway": "Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.",
   "crewComputerAwayEmpty": "Ich erreiche ihn gerade nicht. Dort lief nichts.",
   "crewComputerReady": "Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.",
