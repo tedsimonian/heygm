@@ -29,8 +29,11 @@ export type AndroidPhone = {
 const BOOT_MS = 240_000;
 const COMMAND_MS = 10_000;
 const CLOSE_MS = 15_000;
-/** Far from the ports Android Studio starts with; each phone takes two. */
-const PORTS = [5680, 5678, 5676, 5674];
+/**
+ * The last ports adb itself watches, where it finds a phone again after a lost
+ * line; Android Studio starts from the first. Each phone takes two.
+ */
+const PORTS = [5584, 5582, 5580, 5578];
 /** Written inside the throwaway copy only, so a copy that outlived its app is known as ours. */
 const MARK = "heygm_playtest";
 

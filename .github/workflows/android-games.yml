@@ -29,12 +29,12 @@ env:
 jobs:
   play:
     name: Play a small Android game
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        what: [none, hid]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
+        again: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -44,6 +44,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - run: pnpm install --frozen-lockfile
       # The emulator needs the processor's help and a few libraries this computer lacks.
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -58,5 +59,7 @@ jobs:
           mkdir -p "$HOME/.android/avd"
           echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
           echo no | ANDROID_AVD_HOME="$HOME/.android/avd" "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d "Nexus S"
-      - run: PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH" bash tests/fixtures/playtest/android/diag.sh ${{ matrix.what }}
-        timeout-minutes: 5
+      - run: tests/fixtures/playtest/android/build.sh "$RUNNER_TEMP/apks" good deaf blank freeze crash leak log
+      - run: HEYGM_ANDROID_APKS="$RUNNER_TEMP/apks" pnpm test src/core/playtest/androidGame.integration.test.ts
+      - if: always()
+        run: tail -c 6000 /tmp/adb.*.log

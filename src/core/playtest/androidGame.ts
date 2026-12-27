@@ -13,6 +13,7 @@ import type { Picture } from "./picture";
  */
 
 const INSTALL_MS = 180_000;
+const COMES_BACK_MS = 30_000;
 const DRAWN_MS = 60_000;
 /** Android remembers a layer's last 127 frames, about 2 seconds of a smooth game. */
 const FRAMES_EVERY_MS = 700;
@@ -143,6 +144,7 @@ const logLine = (line: string): string => line.replace(/^[A-Z]\/(.*?)\s*\(\s*\d+
 
 // i18n-exempt: the report, served to the crew (docs/playtest.md)
 async function installed(phone: AndroidPhone, apk: string, game: string): Promise<string> {
+  await phone.adb(["wait-for-device"], COMES_BACK_MS).catch(() => {});
   // The person may have an older copy with another signature, which Android would not replace.
   await phone.adb(["uninstall", game]).catch(() => {});
   try {
