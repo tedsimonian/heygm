@@ -4,8 +4,6 @@ import consoleGm from "./console-gm.webp";
 import shells from "./shells.webp";
 import slotsRest from "./slots-rest.webp";
 import slotsWork from "./slots-work.webp";
-import socketRest from "./socket-rest.webp";
-import socketWork from "./socket-work.webp";
 import trayRest from "./tray-rest.webp";
 import trayWork from "./tray-work.webp";
 
@@ -19,8 +17,6 @@ const FILES = {
   "slots-work": slotsWork,
   "tray-rest": trayRest,
   "tray-work": trayWork,
-  "socket-rest": socketRest,
-  "socket-work": socketWork,
 } as const;
 export type PictureName = keyof typeof FILES;
 export type Picture = { image: HTMLImageElement };
