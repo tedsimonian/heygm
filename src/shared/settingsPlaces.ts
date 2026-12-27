@@ -67,6 +67,11 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "delete-outside-data",
   "device-address",
   "home-update",
+  "playtest-android",
+  "playtest-engine",
+  "playtest-game",
+  "playtest-latest",
+  "playtest-screen",
   "policy-address",
   "policy-held",
   "policy-local-yes",
@@ -120,6 +125,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralPrivateDetails,
     words: m.settingsPlaceWordsPrivateDetails,
   },
+  { section: "general", item: "playtest", title: m.playtestLook },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
@@ -300,8 +306,17 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCostLimitTitle,
     words: m.settingsPlaceWordsCostLimit,
   },
+  {
+    section: "subscriptions",
+    item: "paid-job-limit",
+    title: m.settingsPaidJobLimitTitle,
+    words: m.settingsPlaceWordsPaidJobLimit,
+  },
+  { section: "subscriptions", item: "paid-job-models", title: m.settingsPaidJobModelsTitle },
   { section: "subscriptions", item: "usage-connection", title: m.settingsUsageConnectionTitle },
+  { section: "subscriptions", item: "story-writer", title: m.storyWriterTitle },
   { section: "subscriptions", item: "summary-point", title: m.settingsSummaryPointTitle },
+  { section: "runbooks", item: "runbooks-add", title: m.settingsPluginsAdd },
   { section: "runbooks", item: "runbooks-folder", title: m.settingsRunbooksFolder },
   // The HeyGM command's box, which Settings titles so and the served words call the inbox.
   {

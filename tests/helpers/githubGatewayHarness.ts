@@ -213,7 +213,7 @@ export function workflowRun(index: number, message?: string) {
     node_id: "WFR_kwLOVLsFlM8AAAAJOzKUww",
     head_branch: branch,
     head_sha: sha,
-    path: ".github/upstream-workflows/ci.yml",
+    path: ".github/workflows/ci.yml",
     display_title: "test(e2e): turn the microphone check off for the run-evidence fixture runs",
     run_number: 618 - index,
     event: "pull_request",
@@ -589,7 +589,7 @@ export async function fixture(
       [
         "/repos/octo/meter/actions/runs/9/cancel",
         "/repos/octo/meter/actions/workflows/verify.yml/disable",
-        "/repos/octo/meter/contents/.github/upstream-workflows/verify.yml",
+        "/repos/octo/meter/contents/.github/workflows/verify.yml",
         "/repos/octo/meter",
         "/repos/octo/meter/collaborators/someone",
         "/repos/octo/meter/actions/secrets",

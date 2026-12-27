@@ -83,4 +83,93 @@ describe("the crew's watch between turns, as CrewWatch keeps it", () => {
       },
     ]);
   });
+
+  // A start on an empty record took every live task's copy and branch for a leftover one's.
+  it("removes no working copy and no branch when the record knows none of the copies here", async () => {
+    const h = setup(fakeCrewmate());
+    h.workspace.listWorktreeDirs = (() => ["one", "two", "three"]) as never;
+    h.workspace.workspaceAt = (async (name: string) => ({ taskId: name })) as never;
+    const removed: string[] = [];
+    h.workspace.retireTaskWorktree = (async (workspace: TaskWorkspace) => {
+      removed.push(workspace.taskId);
+      return { outcome: "removed" as const, kept: null };
+    }) as never;
+    h.workspace.listTaskBranches = (async () => {
+      removed.push("a branch");
+      return [];
+    }) as never;
+
+    await h.supervisor.watch.reconcileFleetHygiene();
+
+    expect(removed).toEqual([]);
+    expect(h.events.filter((event) => event.type === "firstmate_note")).toMatchObject([
+      { text: expect.stringContaining("no branch was deleted: one, two, three") },
+    ]);
+  });
+
+  // A steer to a computer that sleeps is answered only once it is back, and no task's lane was
+  // swept until then.
+  it("serves the other lanes while a steer waits for its answer, and gives a failed one's words back", async () => {
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate);
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Count presses",
+      intent: intentOf("make the meter count every press"),
+    });
+    await tick();
+    let fail: (error: Error) => void = () => {};
+    crewmate.steer.mockImplementationOnce(
+      () =>
+        new Promise((_, reject) => {
+          fail = reject;
+        }),
+    );
+    h.inbox.enqueueWake(taskId, "the build is ready", "agent", "j1");
+    const later = Date.now() + 60_000;
+    let swept = false;
+    void h.supervisor.watch.sweepInbox(later).then(() => {
+      swept = true;
+    });
+    await tick();
+    expect(crewmate.steer).toHaveBeenCalledTimes(1);
+    expect(swept).toBe(true);
+    // The words are on their way, so a next look never sends them twice.
+    await h.supervisor.watch.sweepInbox(later);
+    expect(crewmate.steer).toHaveBeenCalledTimes(1);
+    fail(new Error("the computer could not answer"));
+    await tick();
+    expect(h.inbox.allFor(taskId)).toMatchObject([{ deliveredAt: null }]);
+  });
+
+  // With the sweep not waiting, the next minute's look sent a newer line past one still unanswered.
+  it("sends a newer line only after an older one whose steer is unanswered, and together once it failed", async () => {
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate);
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Count presses",
+      intent: intentOf("make the meter count every press"),
+    });
+    await tick();
+    let fail: (error: Error) => void = () => {};
+    crewmate.steer.mockImplementationOnce(
+      () =>
+        new Promise((_, reject) => {
+          fail = reject;
+        }),
+    );
+    const sweep = (minutes: number) => h.supervisor.watch.sweepInbox(Date.now() + minutes * 60_000);
+    h.inbox.enqueueWake(taskId, "paint the button red", "agent", "j1");
+    await sweep(1);
+    h.inbox.enqueueWake(taskId, "no, paint it blue", "agent", "j2");
+    await sweep(2);
+    expect(crewmate.steer).toHaveBeenCalledTimes(1);
+
+    fail(new Error("the computer could not answer"));
+    await tick();
+    await sweep(60);
+    expect(crewmate.steer).toHaveBeenCalledTimes(2);
+    const told = String(crewmate.steer.mock.calls[1]?.[0]);
+    expect(told).toContain("paint the button red");
+    expect(told.indexOf("paint the button red")).toBeLessThan(told.indexOf("no, paint it blue"));
+  });
 });

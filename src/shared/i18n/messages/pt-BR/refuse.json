@@ -32,7 +32,7 @@
   "refuseNoUpdateIsAvailable": "Nenhuma atualização disponível",
   "refuseNoUpdateIsSavingWorkNow": "Nenhuma atualização está salvando trabalho agora",
   "refuseNothingIsBeingFound": "Nada está sendo buscado neste cartão",
-  "refuseOnlyOneFirstMate": "Só há um imediato aqui",
+  "refuseOnlyOneFirstMate": "Só há um GM aqui",
   "refuseRunbooksFolderOn": "Sua pasta de manuais está em {computer}",
   "refuseSecretsIsNotInThisBuild": "Segredos não está nesta versão",
   "refuseSecretsTab": "Segredos",

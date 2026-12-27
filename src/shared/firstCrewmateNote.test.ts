@@ -26,6 +26,6 @@ describe("the first crewmate's note", () => {
     expect(DomUtils.textContent(others[0] as Element)).toBe("");
     const stills = DomUtils.findAll(marked("data-inf-stage-still"), document.children);
     expect(stills.map((node) => node.name)).toEqual(["svg"]);
-    expect(DomUtils.findAll((node) => node.name === "path", stills)).toHaveLength(2);
+    expect(DomUtils.findAll((node) => node.name === "path", stills)).toHaveLength(1);
   });
 });

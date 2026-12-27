@@ -376,7 +376,7 @@ it("INF-2373: a delayed captain request uses the replacement after a pending mod
     console.info("CONVERSATION_HANDOFF", JSON.stringify(entries));
     const card = f.supervisor.cards
       .snapshot()
-      .find((card) => card.title === "Your first mate hit a problem");
+      .find((card) => card.title === "Your GM hit a problem");
     expect(card).toBeUndefined();
     expect(entries.filter((entry) => entry.startsWith("prompt "))).toEqual([
       "prompt 0:mock-1",

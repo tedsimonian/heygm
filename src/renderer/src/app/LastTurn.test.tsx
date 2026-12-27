@@ -15,8 +15,8 @@ type Bubble = {
   state: string | null;
   title: string | null;
   words: string;
-  /** The mark beside the line spins in ember (INF-2483). */
-  spinning: boolean;
+  /** The mark beside the line shows the GM at work (INF-2483). */
+  markWorking: boolean;
   /** A reply the Firstmate keeps working after. */
   working: boolean;
 };
@@ -42,7 +42,7 @@ function render(
       state: attr("data-state"),
       title: attr("title"),
       words: inner.match(/data-last-turn-words="">([^<]*)</)?.[1] ?? "",
-      spinning: mark?.includes("data-working") ?? false,
+      markWorking: mark?.includes("data-working") ?? false,
       working: attr("data-working") !== null,
     };
   };
@@ -62,7 +62,7 @@ describe("a round of the last turn above the input", () => {
 
   // INF-2483's plan, the captain's Approve and build: "instead of using dot
   // dot dot, we should simply turn the mark to orange and spin it".
-  it("shows the Firstmate working while it is busy with no reply yet, with the spinning mark and the working words", () => {
+  it("shows the Firstmate working while it is busy with no reply yet, with the working mark and the working words", () => {
     const { you, mate } = render(
       { you: "How is the alpha coming along?", reply: null },
       { busy: true },
@@ -75,7 +75,7 @@ describe("a round of the last turn above the input", () => {
       state: "working",
       title: WORKING_WORDS,
       words: WORKING_WORDS,
-      spinning: true,
+      markWorking: true,
       working: false,
     });
   });
@@ -83,7 +83,7 @@ describe("a round of the last turn above the input", () => {
   // INF-1771, the captain's ask: "'working' should not block the user from
   // seeing the last message if there is one"; INF-2483's chosen answer: "The
   // reply's own mark turns orange and spins".
-  it("keeps the reply's words while the Firstmate works, with the reply's own mark spinning", () => {
+  it("keeps the reply's words while the Firstmate works, with the reply's own mark at work", () => {
     const { mate } = render(
       { you: "Check the Linux lane", reply: { text: "Noted" } },
       { busy: true },
@@ -94,7 +94,7 @@ describe("a round of the last turn above the input", () => {
       state: "reply",
       title: null,
       words: "Noted",
-      spinning: true,
+      markWorking: true,
       working: true,
     });
   });
@@ -105,7 +105,7 @@ describe("a round of the last turn above the input", () => {
       state: "reply",
       title: null,
       words: "Noted",
-      spinning: false,
+      markWorking: false,
       working: false,
     });
     expect(reply.html).toMatch(/role="status"[^>]*>Noted</);
@@ -124,14 +124,14 @@ describe("a round of the last turn above the input", () => {
 
   // INF-1770's plan: the older round is drawn faded, never read out, and the
   // working signal belongs to the newest round alone.
-  it("marks the older round, never reads it out, and never spins its mark", () => {
+  it("marks the older round, never reads it out, and never sets its mark to work", () => {
     const { html, mate } = render(
       { you: "Remember that I squash", reply: { text: "Noted" } },
       { busy: true, older: true },
     );
     expect(html).toMatch(/^<div[^>]*data-older=""/);
     expect(html).not.toContain('role="status"');
-    expect(mate).toMatchObject({ state: "reply", spinning: false, working: false });
+    expect(mate).toMatchObject({ state: "reply", markWorking: false, working: false });
   });
 
   // INF-1103, the captain's Approve and build on INF-1102's plan: the reply
@@ -196,7 +196,7 @@ describe("a round of the last turn above the input", () => {
   });
 
   // INF-6365's review, the captain's choice: while the first mate works
-  // after a card round, the row starts with its spinning mark, with no words.
+  // after a card round, the row starts with its working mark, with no words.
   it("starts a card round's row with the working mark and no words while the first mate works", () => {
     const round = (older: boolean) =>
       renderToStaticMarkup(
@@ -238,16 +238,16 @@ describe("a round of the last turn above the input", () => {
   it("marks a taken-back message, and says so in its line when no turn read it", () => {
     const unread = render({
       you: "Delete the old logs",
-      reply: { text: "Taken back before your first mate read it.", withdrawn: true },
+      reply: { text: "Taken back before your GM read it.", withdrawn: true },
       takenBack: true,
     });
     expect(unread.html).toMatch(/data-taken-back=""/);
     expect(unread.html).toMatch(/data-last-turn-reverted="">Reverted</);
-    expect(unread.mate?.words).toBe("Reverted before your first mate read it");
+    expect(unread.mate?.words).toBe("Reverted before your GM read it");
     // The review of the desktop take back: a message a turn was reading
     // has no line yet, and is never called unread for that.
     const reading = render({ you: "Delete the old logs", reply: null, takenBack: true });
-    expect(reading.html).not.toContain("before your first mate read it");
+    expect(reading.html).not.toContain("before your GM read it");
     const undone = render({
       you: "Delete the old logs",
       reply: { text: "Took it back: dropped its task." },

@@ -20,7 +20,9 @@ import {
   ownListRemovalSchema,
   ownListSchema,
 } from "../ownList";
+import { paidJobLimitSchema } from "../paidJobs";
 import { panelSettingNamesSchema } from "../panelSettingNames";
+import { PLUGIN_TEXT_MAX } from "../pluginText";
 import {
   appearanceSchema,
   crewGroupingSchema,
@@ -30,7 +32,7 @@ import {
   shellPreferencesSchema,
 } from "../preferences";
 import { projectPanelViewSchema } from "../projectPanels";
-import { runbookViewSchema } from "../runbooks";
+import { pluginAddAnswerSchema, runbookViewSchema } from "../runbooks";
 import {
   phoneDiagnosticSchema,
   sharingAskAnswerSchema,
@@ -428,6 +430,17 @@ export const settingsChannels = {
     request: z.tuple([z.string(), z.string()]),
     response: z.array(projectPanelViewSchema),
   },
+  /**
+   * Checks the skill or plugin at an address or folder the person typed and
+   * puts up its add card, whose click alone adds it (docs/runbooks.md).
+   */
+  "inf:settings:runbooks:add": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().max(PLUGIN_TEXT_MAX)]),
+    response: pluginAddAnswerSchema,
+  },
   /** Removes an added runbook, as the first mate's install_plugin remove does (docs/runbooks.md). */
   "inf:settings:runbooks:remove": {
     effect: "change",
@@ -533,6 +546,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([imageGenerationRowSchema, z.boolean()]),
     response: imageGenerationViewSchema,
+  },
+  /** When a paid art, sound or voice job asks first (docs/game-assets.md, "Paid jobs"). */
+  "inf:settings:paid-job-limit:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: paidJobLimitSchema,
+  },
+  "inf:settings:paid-job-limit:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([paidJobLimitSchema]),
+    response: paidJobLimitSchema,
   },
   /**
    * Adds a search service with the person's key, kept in Secrets and never

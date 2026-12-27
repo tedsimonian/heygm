@@ -801,7 +801,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     workPosture: workPostureSchema.optional(),
     /**
      * A work task's served slot as the board reads it (`TaskView.tier`),
-     * so the crew orbit can paint the crewmate's solid; null when it never
+     * so the stage can pick its cartridge's shell; null when it never
      * routed. Absent on a non-work row.
      */
     tier: slotSchema.nullable().optional(),
@@ -858,7 +858,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   /**
    * The Firstmate agent's own busy state (drives the thinking phase), and
-   * whether it is shortening its conversation now (the character's cinch);
+   * whether it is shortening its conversation now (the character's thinking face);
    * absent means not.
    */
   z.object({

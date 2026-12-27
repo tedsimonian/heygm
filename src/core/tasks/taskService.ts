@@ -292,7 +292,7 @@ export type CreateTaskInput = {
   /**
    * The computer that runs the work, when known at creation: it rides the
    * row's first `task_changed`, so the stage places the crewmate at once
-   * (docs/crew-orbits.md, "Multiple work computers"). This Mac when absent.
+   * (docs/crew-stage.md, "Multiple work computers"). This Mac when absent.
    */
   deviceId?: string | null;
   actor?: TaskEventActor;

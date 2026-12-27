@@ -7,10 +7,11 @@
  *   pnpm bench:attempt --task <task-dir> --repo <git-source> --base <sha> \
  *     --care quick|default|careful [--pin <provider>/<model>] [--mirror <url>] \
  *     --bridge "<command prefix>" --verifier <command> --out <dir> [--mock] \
- *     [--tool-arm tools|commands]
+ *     [--tool-arm tools|commands] [--relay <seat-dir>]
  *
  * `--dry-run` is the whole path at no spend: the fixture task under
  * `fixtures/mock-task`, the e2e mock provider, and the stub verifier.
+ * `--relay`, with `--mock`, lets an outside AI answer for the model (`race/README.md`).
  * Without `--mock` the attempt runs on the Claude login of the crewmate's
  * client whose shell started it (`crewLogin.ts`).
  */
@@ -87,6 +88,7 @@ async function main(): Promise<void> {
       "cap-minutes": { type: "string" },
       "quiet-seconds": { type: "string" },
       "tool-arm": { type: "string", default: "tools" },
+      relay: { type: "string" },
     },
   });
   if (!values.out) fail("--out <dir> is required");
@@ -127,10 +129,10 @@ async function main(): Promise<void> {
 
   const bridge = values.bridge ?? (dryRun ? "sh -c" : undefined);
   if (!bridge) fail("--bridge <command prefix> is required");
-  const repoInstructions = readFileSync(join(HERE, "crew-instructions.md"), "utf8").replaceAll(
-    "{{BRIDGE}}",
-    bridge,
-  );
+  // A raced helper gets no rules plain AI was not given.
+  const repoInstructions = values.relay
+    ? "Run and test the project on this machine.\n"
+    : readFileSync(join(HERE, "crew-instructions.md"), "utf8").replaceAll("{{BRIDGE}}", bridge);
 
   let pin: AttemptOptions["pin"];
   if (values.pin) {
@@ -143,7 +145,7 @@ async function main(): Promise<void> {
     encoding: "utf8",
   }).trim();
   const runner = await openModuleRunner();
-  let mockServer: Awaited<ReturnType<MockModule["startMockProvider"]>> | undefined;
+  let mockServer: { port: number; close: () => Promise<void> } | undefined;
   try {
     let provider: AttemptOptions["provider"];
     if (!mock) {
@@ -161,7 +163,14 @@ async function main(): Promise<void> {
       const { writeFile } = await runner.import<WriteFileModule>(
         join(REPO_ROOT, "tests/e2e/scenarios/writeFile.ts"),
       );
-      mockServer = await mockModule.startMockProvider({ scenarios: [writeFile] });
+      if (values.relay) {
+        const { startRelay } = await runner.import<typeof import("./race/relay.ts")>(
+          join(HERE, "race/relay.ts"),
+        );
+        mockServer = await startRelay(resolve(values.relay));
+      } else {
+        mockServer = await mockModule.startMockProvider({ scenarios: [writeFile] });
+      }
       provider = {
         kind: "mock",
         port: mockServer.port,

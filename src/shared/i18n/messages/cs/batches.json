@@ -280,7 +280,7 @@
   "batchesPanelWhoFixRunningFailed": "Kontroly s úpravou z úkolu {key} znovu běží a některé už selhaly.",
   "batchesPanelWhoFixing": "Úkol {key} připravil úpravu. Přidá se do této dávky a kontroly poběží znovu.",
   "batchesPanelWhoNoWay": "Nastavení sloučení vašeho projektu tento způsob sloučení nepovoluje.",
-  "batchesPanelWhoNone": "Tuto dávku nikdo neopravuje. Váš první důstojník dostal zprávu, když byla zadržena.",
+  "batchesPanelWhoNone": "Tuto dávku nikdo neopravuje. Váš GM dostal zprávu, když byla zadržena.",
   "batchesPanelWhoOwn": "Úkol {key} opravuje svou vlastní změnu. Od vás nic není potřeba.",
   "batchesPanelWhoPassed": "Neúspěšná kontrola při opakování prošla. Dávka se sloučí při dalším průchodu aplikace. Od vás nic není potřeba.",
   "batchesPanelWhoPassedRunning": {

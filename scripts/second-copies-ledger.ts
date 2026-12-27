@@ -46,6 +46,9 @@ export const LEDGER: Ledger = {
     "src/core/dispatcher/projectFolder.ts": [
       stands("owns", "a project's folder moves on the home, so a copy on another computer, which has its own link to that computer's clone, has nothing to follow", 1),
     ],
+    "src/core/factory/gameChecks.ts": [
+      stands("owns", "a game's checks run on the computer that holds its files, and HeyGM runs them only on this one so far", 1),
+    ],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 4)],
     "src/core/homeMove/arriving.ts": [stands("link", HAND_OVER, 1)],
     "src/core/homeMove/wiring.ts": [stands("link", "moving the home finds the tasks that run on the home itself", 1)],
@@ -82,6 +85,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewSession.ts": [
       stands("owns", TOOLS_THERE, 10),
       stands("owns", "a conversation's stamp names the build of the computer that serves its tools: this one only for a task that runs here, since a computer that runs work stamps its own", 1),
+      stands("owns", "a small job's whole instructions are a file on the computer that runs the task, and the home writes only its own, so work placed elsewhere is served them whole", 1),
     ],
     "src/core/orchestrator/crewHandover.ts": [
       stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 2),
@@ -114,6 +118,7 @@ export const LEDGER: Ledger = {
       stands("older", "a computer takes knowledge tools, merge-card calls and record queries only where its contract lists the change that adds them", 3),
       stands("one record", "the first mate runs only at the home, so a policy met there names the first mate, and one met on another computer names that computer", 1),
       stands("owns", FILES_THERE, 1),
+      stands("older", "no contract change lets a computer that runs work ask the home for the story yet, so its crewmates hold no story tool", 1),
     ],
     "src/core/orchestrator/crewTurns.ts": [
       stands("owns", "a computer that runs a task installs its dependencies in the working copy it holds", 1),
@@ -433,7 +438,7 @@ export const LEDGER: Ledger = {
     ],
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
     "src/core/workspace/projectSetups.ts": [stands("one record", "the missing-folder refusal names the similar folders it found on other computers apart from the home's, so the first mate can bring one", 5)],
-    "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
+    "src/renderer/src/character/crew/roster.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
     "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],
   },
@@ -456,7 +461,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/settleCardFacts.ts": "`elsewhere` is the name of another project's repository, not a computer",
     "src/core/tasks/taskDeliveries.ts": "`elsewhere` lists delivery fields kept in another record, not another computer",
     "src/panels/now/rows.ts": "`placed` is the set of rows already drawn",
-    "src/renderer/src/character/crew/CrewOrbit.tsx": "`data-placed` marks a drawn layer",
+    "src/renderer/src/character/crew/CrewStage.tsx": "`data-placed` marks a drawn layer",
     "src/renderer/src/settings/DeviceTopology.tsx": "`placed` is where a tile is drawn on the topology canvas",
     "src/shared/dependencyVisual.ts": "`placed` is the set of tasks already laid out",
   },
@@ -527,6 +532,10 @@ export const LEDGER: Ledger = {
       },
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/game/gameNotebook.ts": [
+          stands("one record", "a crewmate on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed", 2),
+        ],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/observe/transcriptSource.ts": [stands("one record", FOLDER_RECORD, 1)],
@@ -543,6 +552,7 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/crewWatch.ts": [merges("copy-shape", 3)],
         "src/core/orchestrator/crewmateCards.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/doneClose.ts": [merges("copy-shape", 1)],
+        "src/core/orchestrator/homeCrew.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/githubGateway.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/orchestrator/homeChangeDelivery.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/dispatcher/projectFolder.ts": [stands("one record", FOLDER_RECORD, 1)],

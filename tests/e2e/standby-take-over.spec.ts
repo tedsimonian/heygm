@@ -34,7 +34,7 @@ import { pressKey } from "./windowKeys";
  * Mac Studio and Mac mini are work modes in this process, each joined to it
  * as another Mac and listening for the other copy on loopback. Mac Studio's
  * data folder's parent is that computer's app's own. The captain turns on
- * Can run your first mate in both rows by keys, and both copies read in sync. Mac
+ * Can run your GM in both rows by keys, and both copies read in sync. Mac
  * Studio's work stops while the home saves more, so only Mac mini's copy
  * holds the newest changes. Mac Studio's app then opens as a window of the
  * home, and the home's process ends, as when that computer dies. Mac
@@ -210,7 +210,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
       .toBe("in-reach");
   const rowOf = (id: string) => selectDevice(pro.page, id);
 
-  await test.step("Can run your first mate turned on in both rows, by keys: each copy reads in sync", async () => {
+  await test.step("Can run your GM turned on in both rows, by keys: each copy reads in sync", async () => {
     await openDevices(pro.page);
     for (const [id, name] of [
       [deviceId, "Mac Studio"],

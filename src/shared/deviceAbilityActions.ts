@@ -21,7 +21,7 @@ export const deviceAbilityLines = {
       on: z.boolean(),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: `Offer to turn one of a computer's switches when the captain asks: ability control is Can control your first mate (HeyGM open there shows you and your cards, and approves secret uses), work is Can take work (new tasks may start there). app_change puts up one card that says what turning it does, and only the captain's press on it changes it. A computer with control off keeps running its tasks; one with take work off finishes the tasks already there, and its projects run on ${HERE.this} after. A switch the computer lacks the part for cannot be turned this way. When it is the computer's last switch on, counting a copy it keeps, the card asks to remove the computer instead. Name it by its id from app_state.`,
+    line: `Offer to turn one of a computer's switches when the captain asks: ability control is Can control your GM (HeyGM open there shows you and your cards, and approves secret uses), work is Can take work (new tasks may start there). app_change puts up one card that says what turning it does, and only the captain's press on it changes it. A computer with control off keeps running its tasks; one with take work off finishes the tasks already there, and its projects run on ${HERE.this} after. A switch the computer lacks the part for cannot be turned this way. When it is the computer's last switch on, counting a copy it keeps, the card asks to remove the computer instead. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId, v.ability, v.on],
     readValue: (c) => ({
       devices: (c as DeviceView[]).map(({ id, kind, name, abilities }) => ({
@@ -44,7 +44,7 @@ export const deviceAbilityLines = {
     settlesAs: (v) => ({ target: `${v.deviceId}/${v.ability}`, from: v.was, to: v.on }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
-      `turned ${v.on ? "on" : "off"} ${v.ability === "control" ? "Can control your first mate" : "Can take work"}`,
+      `turned ${v.on ? "on" : "off"} ${v.ability === "control" ? "Can control your GM" : "Can take work"}`,
   },
   "device-scheduler": {
     area: "general",

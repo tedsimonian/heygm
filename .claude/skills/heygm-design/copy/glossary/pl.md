@@ -65,7 +65,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Can run your first mate, Runs your first mate (a computer's switches) | Może uruchamiać twojego pierwszego oficera; Uruchamia twojego pierwszego oficera | "Uruchamiać" for the capability and the switch; "działa na nim twój pierwszy oficer" in a sentence. |
 | Can take work (a computer's switch in Settings → Devices) | Może przyjmować pracę | Quoted „Może przyjmować pracę” mid-sentence; "przyjmuje pracę" for a computer that takes work. |
 | Cancel move (a task's move that waits) | Anuluj przeniesienie | The record's button while the move waits. |
-| captain | kapitan | The word a ship's crew uses; masculine default, see the register. |
 | card | karta | Feminine; "karty", "kart". |
 | certificate | certyfikat | "Certyfikat urzędu certyfikacji" for an organization certificate. |
 | Chat (card button) | Czat | Pages name it as the button shows. |
@@ -125,8 +124,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | file change service (fseventsd) | usługa zmian plików | |
 | file picker (the computer's own) | okno wyboru plików | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | odcisk klucza | |
-| first mate | pierwszy oficer | The captain's first officer, which every reader understands; "starszy oficer" is the merchant-navy title but reads as a rank. A common noun, lowercase mid-sentence ("twój pierwszy oficer"). |
-| first mate (thread author tag) | Pierwszy oficer | The short author label in a card's thread. |
 | fold (where an iPhone Duo folds) | zgięcie | |
 | folder picker (the computer's own) | okno wyboru folderu | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | czcionka | |
@@ -135,6 +132,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Full access | Pełny dostęp | a Crew actions mode |
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
 | guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
 | guidance (words held for a crewmate) | wskazówka |  |

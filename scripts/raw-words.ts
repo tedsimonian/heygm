@@ -330,6 +330,7 @@ export function isCheckedFile(path: string): boolean {
  */
 export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/attachments.ts": 1,
+  "src/core/axi/assetCommands.ts": 52,
   "src/core/axi/axiProcess.ts": 2,
   "src/core/axi/browserCommands.ts": 97,
   "src/core/axi/captainCommands.ts": 158,
@@ -471,6 +472,15 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/forge/releaseFile.ts": 10,
   "src/core/forge/signInRefusal.ts": 3,
   "src/core/forge/signIns.ts": 22,
+  "src/core/gameAssets/assetFacts.ts": 27,
+  "src/core/gameAssets/checks.ts": 14,
+  "src/core/gameAssets/engines.ts": 27,
+  "src/core/gameAssets/importAssets.ts": 12,
+  "src/core/gameAssets/licenses.ts": 8,
+  "src/core/gameAssets/lineup.ts": 6,
+  "src/core/gameAssets/packs.ts": 45,
+  "src/core/gameAssets/records.ts": 12,
+  "src/core/gameAssets/work.ts": 9,
   "src/core/gifFormat.ts": 19,
   "src/core/helper/accounts.ts": 1,
   "src/core/helper/background.ts": 9,

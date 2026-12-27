@@ -7,7 +7,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import type { TaskBoard, TaskBoardDelta, TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
+import { crewOnTable, waitForFirstmateIdle } from "./crew";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -16,16 +16,15 @@ import { served } from "./providerRequest";
 
 /**
  * After its first push the core pushes what changed instead of the board, at
- * any size (task-system P5, #356), and the stage's wait arrows and tasks with
- * parts still follow every change (INF-892: they listened to snapshots alone,
- * so a board on deltas froze them). A review program is seeded as
- * `program-constellation.spec.ts` seeds one, with a second verifier running
- * beside the first, next to two idle crewmates.
+ * any size (task-system P5, #356), and the stage's wait arrows still
+ * follow every change (INF-892: they listened to snapshots alone,
+ * so a board on deltas froze them). A review program is seeded
+ * with two verifiers running beside each other, next to two idle crewmates.
  * The first mate links the two crewmates by a wait and later unlinks them,
- * and puts the second verifier behind the first, so an arrow joins two
- * parts circling the program's ring; the window records every board push, and
+ * and puts the second verifier behind the first, so an arrow joins
+ * those two; the window records every board push, and
  * each change must arrive as a delta, never a snapshot, before the stage's
- * published arrows and program are read. Completion is the near
+ * published arrows are read. Completion is the near
  * layer's published reading; it runs on this Mac alone and shares nothing
  * with another test.
  */
@@ -86,7 +85,7 @@ async function firstmateLinks(
   await expect.poll(() => turn.outcome().state).toBe("closed");
 }
 
-test("through board deltas, the stage's wait arrows and constellation follow every board change", async () => {
+test("through board deltas, the stage's wait arrows follow every board change", async () => {
   const userDataDir = scratchDir("heygm-crew-board-delta-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
@@ -167,10 +166,8 @@ test("through board deltas, the stage's wait arrows and constellation follow eve
     // One settled frame, so each picture is the layout and not a moment of it.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await resizeWindow(app.app, page, { width: 1280, height: 860 });
-    await expect
-      .poll(() => near(page).getAttribute("data-constellation"), { timeout: 15_000 })
-      .toBe("review=rings:1 gem:0.25");
-    await expect(near(page)).toHaveAttribute("data-crew-arrows", "");
+    await expect.poll(() => crewOnTable(page)).toBe(4);
+    await expect(near(page)).not.toHaveAttribute("data-crew-arrows", /./);
     // The core's first push follows the boot's presentation pass, so every
     // push from here on has a base and is a delta.
     await page.evaluate(() => {
@@ -194,7 +191,6 @@ test("through board deltas, the stage's wait arrows and constellation follow eve
     await expect
       .poll(() => carrierOf(page, "verify", (task) => task.blocks.includes(checkKey)))
       .toBe("delta");
-    // The two parts keep circling the program's ring; the wait between them is an arrow like any other.
     await expect
       .poll(async () =>
         ((await near(page).getAttribute("data-crew-arrows")) ?? "").split(" ").sort(),

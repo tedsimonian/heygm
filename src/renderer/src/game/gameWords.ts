@@ -1,0 +1,335 @@
+import { type PathAnswers, type PickedAgain, SKILLS, type STORES } from "@shared/game/answers";
+import type { EngineTarget } from "@shared/game/engineFacts";
+import type { EngineNote } from "@shared/game/engineRules";
+import type { PathPartId, PathStepId, QuestionId, StepCheckId, StepState } from "@shared/game/path";
+import { formatList } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
+
+type Words<T extends string> = Record<T, () => string>;
+type One<K extends keyof PathAnswers> = Extract<NonNullable<PathAnswers[K]>, string>;
+
+// i18n-exempt: a word players know from games, the same in every language
+const NEW_GAME_PLUS = () => "New Game+";
+export const STEP_WORDS: Words<PathStepId> = {
+  idea: m.gameStepIdea,
+  prototype: m.gameStepPrototype,
+  plan: m.gameStepPlan,
+  build: m.gameStepBuild,
+  demo: m.gameStepDemo,
+  polish: m.gameStepPolish,
+  release: m.gameStepRelease,
+  live: NEW_GAME_PLUS,
+};
+/** What happened to a step, when there is something to say. */
+export function stateWord(state: StepState): string | null {
+  if (state === "passed") return m.gameStateDone();
+  if (state === "skipped") return m.gameStateSkipped();
+  return state === "needs-a-look" ? m.gameStateLook() : null;
+}
+export const PART_WORDS: Words<PathPartId> = {
+  you: m.gamePartYou,
+  idea: m.gameStepIdea,
+  mood: m.gamePartMood,
+  size: m.gamePartSize,
+  engine: m.gamePartEngine,
+  rough: m.gamePartRough,
+  look: m.gamePartLook,
+  plan: m.gameStepPlan,
+  build: m.gameStepBuild,
+  demo: m.gameStepDemo,
+  polish: m.gameStepPolish,
+  release: m.gameStepRelease,
+};
+
+export const SKILL_WORDS = {
+  design: m.gameSkillDesign,
+  code: m.gameSkillCode,
+  art: m.gameSkillArt,
+  release: m.gameSkillRelease,
+};
+export const LEVEL_WORDS = {
+  never: m.gameLevelNever,
+  little: m.gameLevelLittle,
+  comfortable: m.gameLevelComfortable,
+  professional: m.gameLevelProfessional,
+};
+export const PURPOSE_WORDS: Words<One<"purpose">> = {
+  fun: m.gamePurposeFun,
+  learn: m.gamePurposeLearn,
+  show: m.gamePurposeShow,
+  sell: m.gamePurposeSell,
+};
+export const HOURS_WORDS: Words<One<"hours">> = {
+  few: m.gameHoursFew,
+  some: m.gameHoursSome,
+  many: m.gameHoursMany,
+};
+// i18n-exempt: product names, the same in every language
+const WINDOWS = () => "Windows";
+// i18n-exempt: product names, the same in every language
+const LINUX = () => "Linux";
+export const PLATFORM_WORDS = {
+  web: m.gamePlatformWeb,
+  windows: WINDOWS,
+  linux: LINUX,
+  android: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
+};
+export const TARGET_WORDS: Partial<Words<EngineTarget>> = {
+  web: m.gamePlatformWeb,
+  windows: WINDOWS,
+  linux: LINUX,
+  mobile: m.gamePlatformAndroid,
+  console: m.gamePlatformConsole,
+};
+export const targetWord = (target: EngineTarget) => TARGET_WORDS[target]?.() ?? target;
+
+export const GENRE_WORDS: Words<One<"genre">> = {
+  action2d: m.gameGenreAction2d,
+  roguelike_survival2d: m.gameGenreRoguelike2d,
+  puzzle_strategy2d: m.gameGenrePuzzle2d,
+  rpg2d: m.gameGenreRpg2d,
+  story: m.gameGenreStory,
+  small3d: m.gameGenreSmall3d,
+  action3d: m.gameGenreAction3d,
+  strategy3d: m.gameGenreStrategy3d,
+  horror: m.gameGenreHorror,
+  farming: m.gameGenreFarming,
+  racing: m.gameGenreRacing,
+  sports: m.gameGenreSports,
+  rhythm: m.gameGenreRhythm,
+  idle: m.gameGenreIdle,
+  not_sure: m.gameNotSure,
+};
+export const FEELING_WORDS = {
+  calm: m.gameFeelingCalm,
+  tense: m.gameFeelingTense,
+  powerful: m.gameFeelingPowerful,
+  curious: m.gameFeelingCurious,
+  silly: m.gameFeelingSilly,
+  moved: m.gameFeelingMoved,
+};
+export const FEATURE_WORDS = {
+  physics: m.gameFeaturePhysics,
+  big_world: m.gameFeatureBigWorld,
+  multiplayer: m.gameFeatureMultiplayer,
+  many_units: m.gameFeatureManyUnits,
+  story_choices: m.gameFeatureStoryChoices,
+  top_graphics: m.gameFeatureTopGraphics,
+};
+export const SIZE_WORDS: Words<One<"size">> = {
+  tiny: m.gameSizeTiny,
+  small: m.gameSizeSmall,
+  medium: m.gameSizeMedium,
+  large: m.gameSizeLarge,
+};
+export const LOOK_WORDS: Words<One<"look">> = {
+  "2d": m.gameLook2d,
+  "3d": m.gameLook3d,
+  realistic3d: m.gameLookRealistic,
+};
+export const STYLE_WORDS: Words<One<"style">> = {
+  pixel: m.gameStylePixel,
+  drawn: m.gameStyleDrawn,
+  shapes: m.gameStyleShapes,
+  paper: m.gameStylePaper,
+  lowpoly: m.gameStyleLowpoly,
+  toon: m.gameStyleToon,
+  clay: m.gameStyleClay,
+  realistic: m.gameStyleRealistic,
+};
+export const PALETTE_WORDS: Words<One<"palette">> = {
+  dusk: m.gamePaletteDusk,
+  forest: m.gamePaletteForest,
+  candy: m.gamePaletteCandy,
+  ink: m.gamePaletteInk,
+};
+export const ARTIST_WORDS: Words<One<"artist">> = {
+  helpers: m.gameArtistHelpers,
+  me: m.gameArtistMe,
+  free: m.gameArtistFree,
+};
+export const PLAYED_WORDS: Words<One<"roughGame">> = {
+  yes: m.gamePlayedYes,
+  change: m.gamePlayedChange,
+  not_yet: m.gamePlayedNot,
+};
+export const READY_WORDS: Words<One<"gamePlan">> = {
+  yes: m.gamePlayedYes,
+  not_yet: m.gameDoneMissing,
+};
+export const COMFORT_WORDS = {
+  captions: m.gameComfortCaptions,
+  buttons: m.gameComfortButtons,
+  text: m.gameComfortText,
+  colors: m.gameComfortColors,
+};
+// i18n-exempt: names of stores, the same in every language
+const STORE_NAMES = {
+  itch: "itch.io",
+  steam: "Steam",
+  epic: "Epic Games Store",
+  googlePlay: "Google Play",
+};
+export const storeWord = (id: (typeof STORES)[number]) =>
+  id === "website"
+    ? m.gameStoreWebsite()
+    : id === "console"
+      ? m.gameStoreConsole()
+      : STORE_NAMES[id];
+export const SAFE_WORDS = {
+  crash: m.gameSafeCrash,
+  feedback: m.gameSafeFeedback,
+  version: m.gameSafeVersion,
+};
+export const WORK_WORDS: Words<One<"work">> = {
+  agent: m.gameWorkAgent,
+  visual: m.gameWorkVisual,
+  code: m.gameWorkCode,
+};
+// i18n-exempt: names of coding languages, the same in every language
+const CODE_NAMES = {
+  javascript: "JavaScript",
+  csharp: "C#",
+  cpp: "C++",
+  python: "Python",
+  lua: "Lua",
+  rust: "Rust",
+  gdscript: "GDScript",
+};
+export const languageWord = (id: One<"language">) =>
+  id === "none" ? m.gameLanguageNone() : CODE_NAMES[id];
+
+/** A language's name in itself, which its own readers find in any list. */
+export const ownLanguageName = (tag: string) => {
+  const name = new Intl.DisplayNames([tag], { type: "language" }).of(tag) ?? tag;
+  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+};
+
+/** An answer given in an earlier game, in the words of its question's own options. */
+export function pickWords(picks: PickedAgain): string {
+  const { levels, purpose, hours, platforms, gameLanguages, comfort, stores } = picks;
+  const { style, palette, artist, work, language } = picks;
+  return formatList([
+    ...(levels ? SKILLS.map((id) => `${SKILL_WORDS[id]()}: ${LEVEL_WORDS[levels[id]]()}`) : []),
+    ...(purpose ? [PURPOSE_WORDS[purpose]()] : []),
+    ...(hours ? [HOURS_WORDS[hours]()] : []),
+    ...(platforms ?? []).map((id) => PLATFORM_WORDS[id]()),
+    ...(gameLanguages ?? []).map(ownLanguageName),
+    ...(style ? [STYLE_WORDS[style]()] : []),
+    ...(palette ? [PALETTE_WORDS[palette]()] : []),
+    ...(artist ? [ARTIST_WORDS[artist]()] : []),
+    ...(work ? [WORK_WORDS[work]()] : []),
+    ...(language ? [languageWord(language)] : []),
+    ...(comfort ?? []).map((id) => COMFORT_WORDS[id]()),
+    ...(stores ?? []).map(storeWord),
+  ]);
+}
+
+/** Each question's words: what it asks, and why. */
+export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () => string }> = {
+  levels: { title: m.gameLevelsTitle, why: m.gameLevelsWhy },
+  purpose: { title: m.gamePurposeTitle, why: m.gamePurposeWhy },
+  hours: { title: m.gameHoursTitle, why: m.gameHoursWhy },
+  platforms: { title: m.gamePlatformsTitle, why: m.gamePlatformsWhy },
+  gameLanguages: { title: m.gameSpeaksTitle, why: m.gameSpeaksWhy },
+  pitch: { title: m.gamePitchTitle, why: m.gamePitchWhy },
+  genre: { title: m.gameGenreTitle, why: m.gameGenreWhy },
+  feelings: { title: m.gameFeelingsTitle, why: m.gameFeelingsWhy },
+  features: { title: m.gameFeaturesTitle, why: m.gameFeaturesWhy },
+  retry: { title: m.gameRetryTitle, why: m.gameRetryWhy },
+  size: { title: m.gameSizeTitle, why: m.gameSizeWhy },
+  pictures: { title: m.gamePicturesTitle, why: m.gamePicturesWhy },
+  look: { title: m.gameLookTitle, why: m.gameLookWhy },
+  style: { title: m.gameStyleTitle, why: m.gameStyleWhy },
+  palette: { title: m.gamePaletteTitle, why: m.gamePaletteWhy },
+  artist: { title: m.gameArtistTitle, why: m.gameArtistWhy },
+  work: { title: m.gameWorkTitle, why: m.gameWorkWhy },
+  language: { title: m.gameLanguageTitle, why: m.gameLanguageWhy },
+  engine: { title: m.gameEngineTitle, why: m.gameEngineWhy },
+  engineReady: { title: () => m.gameReadyTitle({ engine: "" }), why: () => "" },
+  roughGame: { title: m.gameRoughTitle, why: m.gameRoughWhy },
+  gamePlan: { title: m.gamePlanTitle, why: m.gamePlanWhy },
+  gamePart: { title: m.gameBuildTitle, why: m.gameBuildWhy },
+  demoGame: { title: m.gameDemoTitle, why: m.gameDemoWhy },
+  comfort: { title: m.gameComfortTitle, why: m.gameComfortWhy },
+  wholeGame: { title: m.gamePolishTitle, why: m.gamePolishWhy },
+  stores: { title: m.gameStoresTitle, why: m.gameStoresWhy },
+  safe: { title: m.gameSafeTitle, why: m.gameSafeWhy },
+  released: { title: m.gameReleasedTitle, why: m.gameReleasedWhy },
+};
+
+export const CHECK_WORDS: Words<StepCheckId> = {
+  helpLevel: m.gameCheckHelpLevel,
+  platforms: m.gameCheckPlatforms,
+  pitch: m.gameCheckPitch,
+  kind: m.gameCheckKind,
+  explained: m.gameCheckExplained,
+  style: m.gameCheckStyle,
+  pictureOwners: m.gameCheckPictureOwners,
+  engineChosen: m.gameCheckEngineChosen,
+  engineReady: m.gameCheckEngineReady,
+  engineRuns: m.gameCheckEngineRuns,
+  roughGame: m.gameCheckRough,
+  gamePlan: m.gameCheckPlan,
+  gamePart: m.gameCheckPart,
+  demoGame: m.gameCheckDemo,
+  comfort: m.gameCheckComfort,
+  wholeGame: m.gameCheckWhole,
+  stores: m.gameCheckStores,
+  ...SAFE_WORDS,
+  released: m.gameCheckReleased,
+};
+
+export function noteWords(note: EngineNote): string {
+  switch (note.kind) {
+    case "wrong-look":
+      return m.gameNoteLook();
+    case "wrong-genre":
+      return m.gameNoteGenre();
+    case "no-target":
+      return m.gameNoteNoTarget({ place: targetWord(note.target) });
+    case "experimental":
+      return m.gameNoteExperimental({ place: targetWord(note.target) });
+    case "wrapper":
+      return m.gameNoteWrapper({ place: targetWord(note.target) });
+    case "heavy":
+      return m.gameNoteHeavy();
+    case "gdscript-web":
+      return m.gameNoteGodotWeb();
+    case "console-help":
+      return m.gameNoteConsole();
+    case "used-before":
+      return m.gameNoteUsed();
+  }
+}
+
+/** Small ideas to start from, each with the kind of game it is. */
+export const IDEAS = [
+  { words: m.gameIdea1, genre: "action2d" },
+  { words: m.gameIdea2, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea6, genre: "small3d" },
+  { words: m.gameIdea4, genre: "story" },
+  { words: m.gameIdea3, genre: "roguelike_survival2d" },
+  { words: m.gameIdea7, genre: "strategy3d" },
+  { words: m.gameIdea8, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea5, genre: "rpg2d" },
+  { words: m.gameIdea9, genre: "action3d" },
+] as const satisfies readonly { words: () => string; genre: One<"genre"> }[];
+
+/** What each of these questions asks the GM for, since work has to happen before the answer. */
+export const ASKS = {
+  gamePlan: { button: m.gamePlanWhole, draft: m.gameDraftPlan },
+  gamePart: { button: m.gameBuildPart, draft: m.gameDraftBuild },
+  demoGame: { button: m.gamePlanDemo, draft: m.gameDraftDemo },
+  wholeGame: { button: m.gamePolishAsk, draft: m.gameDraftPolish },
+  safe: { button: m.gameSafeAsk, draft: m.gameDraftSafe },
+  released: { button: m.gameReleasedAsk, draft: m.gameDraftRelease },
+};
+
+/** The work after release, which the last step offers. */
+export const LIVE_ASKS = [
+  { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen },
+  { id: "crash", button: m.gameLiveCrash, draft: m.gameDraftCrash },
+  { id: "update", button: m.gameLiveUpdate, draft: m.gameDraftUpdate },
+] as const;

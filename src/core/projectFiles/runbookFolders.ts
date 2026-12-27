@@ -13,7 +13,7 @@ import {
   runbookIdSchema,
   runbookManifestSchema,
 } from "@shared/runbooks";
-import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "../plugins/pluginSource";
+import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "../plugins/pluginCaps";
 import { checkRunbookFiles, GUIDANCE_FILES, runbookPath } from "../runbooks/runbookFiles";
 import { git, writeGitBlob } from "../workspace/git";
 

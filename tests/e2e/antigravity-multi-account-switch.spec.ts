@@ -41,7 +41,7 @@ const CODE_SECOND = "4/0Abc-work-code";
 const TIER = "Antigravity Starter Quota";
 const TASK_TITLE = "Check Antigravity account switch";
 /**
- * The first mate's account: an OpenRouter key the app's models.json points
+ * The GM's account: an OpenRouter key the app's models.json points
  * at the stand-in provider, since Antigravity runs crewmates only
  * (INF-11256's plan) and cannot answer the first mate itself.
  */

@@ -50,8 +50,8 @@ it("finds a row by the extra words its title lacks, naming its section", () => {
       refusal: null,
     },
   ]);
-  expect(items("spending")).toEqual(["cost-limit"]);
-  expect(items("voice")).toEqual(["dictation"]);
+  expect(items("spending")).toEqual(["cost-limit", "paid-job-limit"]);
+  expect(items("voice")).toEqual(["dictation", "paid-job-limit"]);
   expect(items("quantum")).toEqual([]);
 });
 
@@ -94,7 +94,7 @@ it("lists only the rows this kind of window draws", () => {
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);
   // Intelligence draws it, so it lands there.
-  expect(settingSearchRows("first mate model", facts())[0]?.setting).toEqual({
+  expect(settingSearchRows("gm model", facts())[0]?.setting).toEqual({
     section: "subscriptions",
     item: "firstmate-model",
   });

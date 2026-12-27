@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-memory",
+      "kind": "feature",
+      "area": "other",
+      "title": "Your next game remembers how you like to work",
+      "body": "When you start another game, HeyGM shows what you picked last time, and one press uses it again. If you pick the same answer in two games, it asks whether to remember it. You can still choose something else, forget any answer, or turn the suggestions off.",
+      "noPicture": "It is one short line above a question on the game path.",
+      "noDocsSite": "The docs site's game path page belongs to the website's own work.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

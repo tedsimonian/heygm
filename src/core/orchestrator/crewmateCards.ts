@@ -18,7 +18,7 @@ import { currentCheckStatus, failedBatch } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgePlace } from "@shared/forge";
 import { fixedHoldWords, softHoldWords } from "@shared/holds";
-import { saidMark } from "@shared/i18n/said";
+import { saidMark, saidPart } from "@shared/i18n/said";
 import { runWithCarried } from "@shared/liveValidation";
 import { mergeActionsOf } from "@shared/mergeHeld";
 import { isForkReview, type MergeReview } from "@shared/mergeReview";
@@ -42,6 +42,7 @@ import { appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
+import { gameCheckRefusal } from "../factory/gameCheckWords";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
 import {
@@ -61,7 +62,7 @@ import {
   labeledActions,
 } from "../session/tools";
 import { currentChange } from "../storage/changeProjection";
-import type { MergeReceipt } from "../storage/decisionStore";
+import { answerAsks, type MergeReceipt } from "../storage/decisionStore";
 import type { CardRefusal, CompletionOffer, TaskRecord } from "../storage/taskRecords";
 import { keptYeses } from "../tasks/alreadyAllowed";
 import { recordValidation as checkValidationTransition } from "../tasks/liveValidation";
@@ -591,6 +592,7 @@ export class CrewmateCards {
     input: DeclaredCardInput & { selectedRequest?: number },
     checkedHead?: string,
     presentationChecked?: { revision: number; head: string },
+    gameMapped?: boolean,
   ): string | Promise<string> {
     const stopped = allowsStop(input, () => this.options.tasks.timeline(task.id));
     const asked = mergeOf(input.actions);
@@ -786,6 +788,23 @@ export class CrewmateCards {
         return this.addCrewmateCard(task, input, head, presentationChecked);
       });
     }
+    // A game with a map is offered only at a version HeyGM checked itself
+    // (docs/game-map.md); show_merge_card runs those checks. Reading whether
+    // the project has a map waits on the disk, so the card comes back here with it.
+    const gameUnchecked =
+      mergesOwn(input.actions) && before?.delivery?.ci !== "merged"
+        ? gameCheckRefusal(
+            before,
+            presentationChecked?.head ?? checkedHead ?? before?.delivery?.headSha ?? "",
+            "crewmate",
+          )
+        : undefined;
+    if (gameUnchecked && gameMapped === undefined && this.options.gameChecks)
+      return this.options.gameChecks
+        .applies(task.id)
+        .then((mapped) =>
+          this.addCrewmateCard(task, input, checkedHead, presentationChecked, mapped),
+        );
     // The task's holds speak before the card's shape: a card the task
     // cannot take at all is refused for that, not for its headings.
     if (this.host.isPersonalTask(task.id) && settles(input.actions)) {
@@ -851,6 +870,12 @@ export class CrewmateCards {
         );
       }
     }
+    if (gameUnchecked && gameMapped)
+      throw new CardRefusedError(
+        `Card refused: ${gameUnchecked}`,
+        "shape",
+        "HeyGM has not passed the game at this version",
+      );
     // A card that asks to send a kept write asks for exactly one, and
     // nothing else that sends (FI3-1571 piece 4); the ask must be this
     // task's and never sent.
@@ -997,6 +1022,8 @@ export class CrewmateCards {
     // captain's click instead.
     const declaredMerge = mergeOf(card.actions);
     let decision: MergeReceipt | undefined;
+    // The merge question was due and has no answer at all, so nothing says the person allowed this.
+    let unanswered = false;
     // A request for the captain's help pauses the browser before the card
     // goes up (docs/task-browser.md, "Asking for help").
     // A revision of the request the captain holds the browser for redraws
@@ -1030,22 +1057,29 @@ export class CrewmateCards {
       // words, never inside it.
       const appMerges =
         !!declaredMerge &&
+        !unanswered &&
         this.appMergesFromCard(
           task.id,
           declaredMerge,
           // A start-set task merges on its setting, never on a grant of the answer's.
           decision?.choice.startsWith("merge:") && !decision.start ? decision.row : undefined,
         );
-      // An unsure answer tells the captain nothing they can act on, so the
-      // card says nothing about it; Activity still records it.
+      // On a task that asks first anyway, an unsure answer tells the captain
+      // nothing they can act on, so the card says nothing about it and
+      // Activity still records it. Where it stops a merge the app would have
+      // made, the card says why it asks.
+      const stopped = unanswered || (decision?.choice === "unsure" && !decision.stoppedBy);
       const reason =
-        !appMerges &&
-        decision &&
-        (decision.start
-          ? decision.start.hold !== undefined
-          : !decision.choice.startsWith("merge:") && decision.choice !== "unsure")
-          ? mergeAnswerWords(decision)
-          : undefined;
+        appMerges || !(decision || unanswered)
+          ? undefined
+          : stopped && !decision?.start?.hold
+            ? this.host.taskAutonomy(task.id)
+              ? saidPart("mergeUnsureAsks")
+              : undefined
+            : decision &&
+                (decision.start ? answerAsks(decision) : !decision.choice.startsWith("merge:"))
+              ? mergeAnswerWords(decision)
+              : undefined;
       const withReason = reason
         ? { ...card, body: `<p>${saidMark(reason)}</p>${card.body}` }
         : card;
@@ -1230,6 +1264,11 @@ export class CrewmateCards {
         })
         .then((receipt) => {
           decision = receipt;
+          const policies = this.options.tasks.policiesOf(this.options.tasks.get(task.id));
+          unanswered =
+            !receipt &&
+            (mergeQuestionDecides(policies, owner.enabled()) ||
+              startSetDirection(policies, owner.enabled()) !== undefined);
           return publish(checked, risk);
         });
     };

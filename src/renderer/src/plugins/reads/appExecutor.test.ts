@@ -423,7 +423,7 @@ describe("the feed lines a peek is checked against", () => {
     vi.stubGlobal("window", { heygm: { events: { on: () => () => {} } } });
     const line = (account: string): FeedLine => ({
       kind: "info",
-      text: `Your first mate is answering again on ${account}.`,
+      text: `Your GM is answering again on ${account}.`,
       at: 1_796_950_000_000,
     });
     const { feedOnScreen, firstmateReadApi } = await import("./appExecutor");

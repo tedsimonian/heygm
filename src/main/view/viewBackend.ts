@@ -3,6 +3,7 @@ import { previewArgsFor } from "@core/connection/automationCompatibility";
 import {
   HOME_ADDED_ADDRESSES,
   MCP_OWN_APPS,
+  MCP_WEB_KEYS,
   SIGN_IN_ATTEMPTS,
   X_INTEGRATION,
 } from "@core/connection/cardCompatibility";
@@ -211,6 +212,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:computers:resources",
   // Settings -> Secrets follows the first mate's Secrets (`secrets-from-a-view`); the push carries no secret.
   "inf:secrets:changed",
+  // The Story screen follows the home's stories.
+  "inf:story:changed",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",
@@ -861,6 +864,7 @@ export class ViewBackend {
         ? { signInAttempts: true as const }
         : {}),
       ...(listsChange(state.homeChanges, MCP_OWN_APPS) ? { mcpOwnApps: true as const } : {}),
+      ...(listsChange(state.homeChanges, MCP_WEB_KEYS) ? { mcpWebKeys: true as const } : {}),
       ...(listsChange(state.homeChanges, X_INTEGRATION) ? { xIntegration: true as const } : {}),
       ...(listsChange(state.homeChanges, USAGE_TASK_SORT)
         ? { homeUsageTaskSort: true as const }

@@ -147,7 +147,7 @@
   "nowPanelBoardTileActions": "Ações de {key}",
   "nowPanelBoardTileFoundOn": "encontrada em {key}",
   "nowPanelBoardTilePartOf": "parte de {key}",
-  "nowPanelBoardTileVerdict": "Imediato: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Lista de novo sob o estado dela em Tarefas · na hora",
   "nowPanelBoardUnqueueLabel": "Voltar ao backlog",
   "nowPanelBoardViewAsks": "Seus pedidos",
@@ -182,7 +182,7 @@
     "many": "{count} não iniciaram",
     "other": "{count} não iniciaram"
   },
-  "nowPanelRowFirstmate": "imediato",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "encontrada em {key}",
   "nowPanelRowHeld": "retida",
   "nowPanelRowMaintainers": "mantenedores",

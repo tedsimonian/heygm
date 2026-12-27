@@ -5,6 +5,7 @@ import type {
   Resource,
   Tool,
 } from "@modelcontextprotocol/client";
+import { gameToolOf, isPaidTool, paidJobOf, toolStartsOff } from "@shared/gameTools";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 import { actionWatchEvent } from "../../answerWatch";
@@ -16,6 +17,7 @@ import {
   type IntegrationMedia,
   mediaWords,
 } from "../../binding";
+import { serverFacts } from "./runs";
 import { slackChannelScope, slackEffect, slackScoped } from "./slack";
 import { SLACK_EVENTS } from "./slackEvents";
 import type { McpSavedResource, McpSavedServer, McpSavedTool } from "./store";
@@ -60,6 +62,10 @@ export const MCP_READ_RESOURCE = "read_resource";
 /** What the read of a resource does, the same whatever the server offers. */
 // i18n-exempt: words served to the crew, which stay English
 export const READ_RESOURCE_DESCRIPTION = "Read one of the server's resources by its address.";
+/** What the crew reads beside a paid action. */
+// i18n-exempt: words served to the crew, which stay English
+const PAID_WORDS =
+  "It can cost the captain money or credits, so a call asks them unless its listed price fits their limit for paid jobs: say the likely cost in the reason, or that you do not know it. After an error or no answer, look the first job up before calling again, since a repeat can charge twice.";
 /** Resources the read action's offer names; the event's items name every one. */
 const RESOURCES_NAMED = 20;
 
@@ -182,14 +188,25 @@ export function actionsOf(
   server: McpSavedServer,
   service: McpKnownService | undefined,
 ): IntegrationActionSpec[] {
+  const game = gameToolOf(serverFacts(server.runs));
   const actions: IntegrationActionSpec[] = offeredTools(server, service).map((tool) => {
-    const effect = effectOf(tool, service);
+    const paid = isPaidTool(game, tool.tool);
+    // Spending money changes something, whatever the server's read-only mark says.
+    const effect = paid ? "changes" : effectOf(tool, service);
     return {
       name: tool.action,
       label: clip(tool.title ?? tool.tool, 64),
       effect,
       description: tool.description ?? `The server's ${tool.tool} tool.`,
       ...(tool.destructive && effect !== "reads" ? { destructive: true as const } : {}),
+      ...(paid
+        ? {
+            paid: true as const,
+            paidJob: (input) => paidJobOf(game, tool.tool, input),
+            offers: PAID_WORDS,
+          }
+        : {}),
+      ...(toolStartsOff(game, tool.tool) ? { startsOff: true as const } : {}),
       input: looseInput,
       schema: tool.schema,
       mcpTool: tool.tool,

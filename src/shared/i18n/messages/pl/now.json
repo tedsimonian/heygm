@@ -154,7 +154,7 @@
   "nowPanelBoardTileActions": "Działania dla zadania {key}",
   "nowPanelBoardTileFoundOn": "znalezione w zadaniu {key}",
   "nowPanelBoardTilePartOf": "część zadania {key}",
-  "nowPanelBoardTileVerdict": "Pierwszy oficer: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Znów pokazuje je pod jego stanem na liście „Zadania” · od razu",
   "nowPanelBoardUnqueueLabel": "Cofnij do backlogu",
   "nowPanelBoardViewAsks": "Twoje prośby",
@@ -190,7 +190,7 @@
     "many": "{count} błędów uruchomienia",
     "other": "{count} błędu uruchomienia"
   },
-  "nowPanelRowFirstmate": "pierwszy oficer",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "znalezione w zadaniu {key}",
   "nowPanelRowHeld": "z blokadą",
   "nowPanelRowMaintainers": "opiekunowie projektu",

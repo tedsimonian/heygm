@@ -1,0 +1,180 @@
+/* The step map (StepMap.tsx): cartridges on a board, joined by gold traces.
+   Sizes are the board's own, so the traces meet the tiles at any number of steps. */
+.fm-map {
+  --map-tile: clamp(112px, 20cqi, 156px);
+  --map-gap: clamp(16px, 5cqi, 56px);
+  --map-trace: var(--line-2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--game-line);
+  border-radius: var(--game-box-corner);
+  background: var(--game-box);
+}
+.fm-map-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--map-gap);
+}
+.fm-map-stop {
+  position: relative;
+  inline-size: var(--map-tile);
+}
+/* The trace from the step before. */
+.fm-map-stop + .fm-map-stop::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 38px;
+  inset-inline-end: 100%;
+  inline-size: var(--map-gap);
+  border-block-start: 5px double var(--map-trace);
+}
+/* The trace from a row's last step to the next row's first. */
+.fm-map-turn {
+  --half: calc((var(--map-tile) + var(--map-gap)) / 2);
+
+  position: relative;
+  block-size: 20px;
+  inline-size: calc((var(--from) + var(--to)) * var(--half));
+  /* A box from the next row's first step to this row's last, about the board's middle. */
+  margin-inline-start: calc((var(--from) - var(--to)) * var(--half));
+}
+.fm-map-turn::before,
+.fm-map-turn::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: 50%;
+  block-size: 50%;
+  border: 0 double var(--map-trace);
+}
+.fm-map-turn::before {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-inline-end-width: 5px;
+  border-block-end-width: 5px;
+}
+.fm-map-turn::after {
+  /* The two halves share one trace where they meet. */
+  block-size: calc(50% + 5px);
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-inline-start-width: 5px;
+  border-block-start-width: 5px;
+}
+.fm-map-stop[data-lit],
+.fm-map-turn[data-lit] {
+  --map-trace: var(--game-mark);
+}
+
+.fm-map-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--space-2) var(--space-1);
+  border: 2px solid transparent;
+  border-radius: var(--game-box-corner);
+  background: var(--game-panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fm-map-tile:hover {
+  background: var(--game-box-over);
+}
+.fm-map-tile[aria-current] {
+  border-color: var(--game-mark);
+}
+.fm-map-tile[aria-disabled] {
+  background: transparent;
+  cursor: default;
+}
+.fm-map-cart {
+  inline-size: 64px;
+  block-size: 67px;
+}
+.fm-map-stop:not([data-lit]) .fm-map-cart {
+  filter: grayscale(0.85);
+  opacity: 0.6;
+}
+.fm-map-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+.fm-map-state {
+  min-block-size: 1.5em;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-map-tile[data-state="needs-a-look"] .fm-map-state {
+  color: var(--warn);
+}
+
+/* Build and Demo: one frame, and the way back from the second to the first. */
+.fm-map-loop {
+  padding: var(--space-2) var(--space-3);
+  border: 2px dashed var(--line-2);
+  border-radius: var(--game-panel-corner);
+}
+.fm-map-again {
+  position: relative;
+  max-inline-size: calc(2 * var(--map-tile) + var(--map-gap));
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-map-again > span {
+  display: block;
+  margin-inline: calc(var(--map-tile) / 2);
+  padding: var(--space-2) var(--space-3);
+  border: 5px double var(--game-mark);
+  border-block-start: 0;
+}
+.fm-map-again strong {
+  color: var(--fg-1);
+}
+.fm-map-again svg {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: calc(var(--map-tile) / 2 - 5px);
+  inline-size: 15px;
+  block-size: 15px;
+  fill: var(--game-mark);
+}
+
+/* Two lines are kept, so the board stays still while the words change. */
+.fm-map-told {
+  min-block-size: 3em;
+  color: var(--fg-2);
+}
+.fm-map-told strong {
+  color: var(--fg-1);
+}
+
+/* The label is paper in both themes, like the shells it is printed on. */
+.fm-map-label {
+  fill: #f4ecdc;
+}
+.fm-map-cart [data-ink="ink"] {
+  fill: #241019;
+}
+.fm-map-cart [data-ink="yellow"] {
+  fill: #f0ae1c;
+}
+.fm-map-cart [data-ink="red"] {
+  fill: #e0503f;
+}
+.fm-map-cart [data-ink="blue"] {
+  fill: #3f7fdc;
+}
+.fm-map-cart [data-ink="green"] {
+  fill: #35a981;
+}
+.fm-map-cart [data-ink="pink"] {
+  fill: #ee7f92;
+}

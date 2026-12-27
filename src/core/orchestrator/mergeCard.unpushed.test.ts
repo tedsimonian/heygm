@@ -214,7 +214,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
       `review passed at ${B.slice(0, 7)} only, a newer version than ${A.slice(0, 7)} on offer that is not pushed`,
     );
 
-    // The captain's click on the Merge the card held is refused, and nothing merges.
+    // The user's click on the Merge the card held is refused, and nothing merges.
     expect(() => h.supervisor.cardActions.act(shown.id, "merge")).toThrow(m.mergeRefusedUnpushed());
     await tick();
     await endTurn(crewmate, taskId);

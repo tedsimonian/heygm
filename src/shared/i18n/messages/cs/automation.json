@@ -11,7 +11,7 @@
   "automationDaysWeekends": "O víkendech",
   "automationEventsSkipped": "Přeskočené události",
   "automationKeptOffer": "Automatizace teď na „{offer}“ odpovídá „{choice}“, bez karty – {rule}",
-  "automationLooksFailing": "Od {since} selhává každé hledání nových událostí, takže se k vašemu prvnímu důstojníkovi nedostane nic nového. Jakmile hledání uspěje, automatizace se znovu rozběhne sama.",
+  "automationLooksFailing": "Od {since} selhává každé hledání nových událostí, takže se k vašemu GM nedostane nic nového. Jakmile hledání uspěje, automatizace se znovu rozběhne sama.",
   "automationLooksFailingAnswer": "Poslední odpověď: {reason}",
   "automationNotesCarried": "Poznámky automatizace „{rule}“ se změnily poté, co je tento úkol dostal; řádky, které úkol přidal a které novější poznámky nemají, přejdou na další úkol, který pro ni pracuje",
   "automationPanelActiveCount": {
@@ -51,7 +51,7 @@
     "other": "{count} událostí, {date}"
   },
   "automationRunSkippedState": "Přeskočeno",
-  "automationScreenedNote": "Neodesláno vašemu prvnímu důstojníkovi: model pro rozhodování vyhodnotil, že tyto události zjevně nesplňují podmínku „Jen pokud“ této automatizace.",
+  "automationScreenedNote": "Neodesláno vašemu GM: model pro rozhodování vyhodnotil, že tyto události zjevně nesplňují podmínku „Jen pokud“ této automatizace.",
   "automationStartedTask": "Spuštěno při vyřizování automatizace „{name}“",
   "automationStartedTaskUnnamed": "Spuštěno při vyřizování automatizace",
   "automationStateCompleted": "Hotovo",
@@ -60,7 +60,7 @@
   "automationStateFailing": "Selhává",
   "automationStatePaused": "Pozastaveno",
   "automationWaitsFor": "Jen pokud",
-  "automationWaitsForNote": "Váš první důstojník reaguje jen na události, které tuto podmínku splňují. Dokud je v Nastavení zapnutý filtr událostí, událost, která ji zjevně nesplňuje, se k prvnímu důstojníkovi nedostane, ale v historii této automatizace zůstane uvedená.",
+  "automationWaitsForNote": "Váš GM reaguje jen na události, které tuto podmínku splňují. Dokud je v Nastavení zapnutý filtr událostí, událost, která ji zjevně nesplňuje, se k GM nedostane, ale v historii této automatizace zůstane uvedená.",
   "automationWaitsForPlaceholder": "Každá událost",
   "automationWhenDaily": "Každý den v {times}",
   "automationWhenEventUnknown": "Když se něco stane v integraci, která teď není připojená",

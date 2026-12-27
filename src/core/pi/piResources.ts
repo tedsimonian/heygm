@@ -422,7 +422,7 @@ export function crewApprovalNote(mode: Exclude<ApprovalMode, "full">): string {
  * - who it works for and how it reports - and name no new identity
  * (docs/antigravity-client.md, "Google's terms").
  */
-function crewmateOpening(backend: CrewmateBackend | undefined): string {
+export function crewmateOpening(backend: CrewmateBackend | undefined): string {
   // i18n-exempt: served to a model
   return backend === "antigravity"
     ? "Here is a task to carry out in the background for the first mate, the calm desktop first officer of HeyGM's captain, the person you work for. You report to the first mate through the app's tools."

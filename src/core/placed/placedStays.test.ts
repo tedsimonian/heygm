@@ -223,4 +223,33 @@ describe("a task's stay (INF-15979)", () => {
     expect(home.tasks.placement.stayOf(TASK)).toEqual({ stay: 2, on: at.deviceId });
     expect(new PlacedTasks(at.dataDir).state(TASK).stay).toBeUndefined();
   });
+
+  // The computer forgets each event it is told was kept, so a place a full disk refused, told as
+  // kept, lost the turn it covers at the home's next start.
+  it("never tells a computer a turn was kept before its place is on disk, and tries again", async () => {
+    const { at, home, repo } = await startedHere();
+    model(answering);
+    await at.start(TASK, "Make the footer blue.", repo.id, "here");
+    await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
+    await moveTo(home, at.deviceId);
+    const before = await savedPlaceAtHome(home, at.deviceId, TASK);
+    const full = vi
+      .spyOn(PlacedLedger.prototype, "keepPlace")
+      .mockRejectedValue(Object.assign(new Error("no space left"), { code: "ENOSPC" }));
+    await turn(home, "Make the footer blue there.", "Made the footer blue there.");
+    const ask = () =>
+      home.placed.answer(at.deviceId, "inf:work:events", {
+        task: TASK,
+        events: [{ seq: 1, at: Date.now(), event: { type: "background_work_changed" } }],
+      });
+    const told = (await ask()) as { through: number; kept: number };
+    expect(full).toHaveBeenCalled();
+    expect(told.kept).toBe(before?.kept);
+    expect(told.through).toBeGreaterThan(told.kept);
+
+    full.mockRestore();
+    const after = (await ask()) as { through: number; kept: number };
+    expect(after.kept).toBe(after.through);
+    expect(placeAtHome(home, TASK)).toEqual({ kept: after.kept, ended: after.kept });
+  });
 });

@@ -406,7 +406,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(idleWakes(ops)[1]).not.toContain("nudge");
     await at(minutes(81));
     const card = cards().find((entry) => entry.id.startsWith("card-stall-"));
-    expect(card?.body).toContain("Your first mate was told twice");
+    expect(card?.body).toContain("Your GM was told twice");
     expect(card?.body).not.toContain("nudged");
   });
 

@@ -77,6 +77,19 @@ it("reads the route's hosts once for each start of the app's own git, which stil
   }
 });
 
+// git-lfs on Windows reads `/dev/null` as a folder of the project and writes its hooks into it.
+it("names a hooks folder with nothing in it as Windows knows one", async () => {
+  countedRoute();
+  const platform = vi.spyOn(process, "platform", "get").mockReturnValue("win32");
+  try {
+    await git("/repo", ["status"]);
+  } finally {
+    platform.mockRestore();
+  }
+  const [env] = started.mock.calls.at(-1) as [NodeJS.ProcessEnv];
+  expect(env.GIT_CONFIG_PARAMETERS).toContain("'core.hooksPath=NUL'");
+});
+
 it("reads the route at each other child's start, and not at all for a child that names its own git settings", () => {
   const reads = countedRoute();
   expect(hostEnv().GIT_CONFIG_PARAMETERS).toContain(ROUTE_SETTINGS.join(" "));

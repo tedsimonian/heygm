@@ -1110,7 +1110,11 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(books.crew(code).skills.map((skill) => skill.name)).toEqual([
       "careful-change",
       "programs",
+      "game-balance",
+      "game-code",
       "game-languages",
+      "game-map",
+      "game-multiplayer",
       "gamedev-craft-audio",
       "gamedev-craft-audit",
       "gamedev-craft-character-animation",
@@ -1130,6 +1134,7 @@ describe("runbooks over existing prompt and skill doors", () => {
       "gamedev-craft-shipping",
       "gamedev-craft-vertical-slice",
       "gamedev-craft-visual-readability",
+      "game-assets",
       "bring-secrets",
       "feedback-report",
     ]);

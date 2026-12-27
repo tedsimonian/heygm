@@ -59,7 +59,6 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | call (one request an integration action sends) | استدعاء | Plural "استدعاءات"; "أوقف {place} الاستدعاء". |
 | Can run your first mate, Runs your first mate (a computer's switches) | يمكنه تشغيل نائب القبطان؛ يشغّل نائب القبطان | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | إلغاء النقل | The record's button while the move waits. |
-| captain | القبطان | The word a ship's crew uses; masculine default, addressed as "أيها القبطان". |
 | card | بطاقة | Feminine. |
 | Careful | متأنٍّ | Chosen over "حذر", which reads as wary rather than thorough. |
 | certificate | شهادة | "شهادة CA" for an organization certificate. |
@@ -119,7 +118,6 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | file (to the backlog) | إدراج | Used only for the backlog, never for a task that starts now. |
 | file picker (the computer's own) | منتقي الملفات | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | بصمة |  |
-| first mate | نائب القبطان | The ship's second-in-command, a common noun; used without "your" because the captain is the reader, and "النائب" only as the thread's one-word author tag. |
 | first-mate guide (a runbook's guidance for the first mate) | إرشادات نائب القبطان | Kept apart from "دليل التشغيل", the runbook itself. |
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
@@ -128,6 +126,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | frame (a frame inside a web page) | إطار | Plural "إطارات"; in the administrator guide's section on the crew's browser. |
 | Full access | وصول كامل | a Crew actions mode |
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |

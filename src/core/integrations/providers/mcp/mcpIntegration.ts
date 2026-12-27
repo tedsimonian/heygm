@@ -89,6 +89,7 @@ import {
   notingCallStatus,
   takeLists,
 } from "./toolCall";
+import { mcpWebKeys } from "./webKeys";
 import { X_ABOUT } from "./x";
 import { X_KEPT, xCredits } from "./xRow";
 
@@ -348,8 +349,11 @@ export function mcpIntegration(
         : link.x
           ? xWaits.watch(server.id, reached)
           : reached;
+      const sent = webKeys.has(server.id)
+        ? webKeys.fetchOf(server.id, destination.baseUrl, watched)
+        : watched;
       const guarded: McpFetch = async (url, init) => {
-        const response = await watched(url, init);
+        const response = await sent(url, init);
         if (response.status === 401) challenges.set(server.id, challengeOf(response));
         return response;
       };
@@ -367,7 +371,9 @@ export function mcpIntegration(
       }
       return new StreamableHTTPClientTransport(new URL(destination.baseUrl), {
         fetch: guarded,
-        ...(signInOf(server.id) ? { authProvider: authOf(server.id) } : {}),
+        ...(signInOf(server.id) && !webKeys.has(server.id)
+          ? { authProvider: authOf(server.id) }
+          : {}),
       });
     }
     const env = { ...hostEnv(), ...runs.env };
@@ -443,6 +449,7 @@ export function mcpIntegration(
     if (servers.some((entry) => entry.id === id)) update(id, { health });
   };
 
+  const webKeys = mcpWebKeys(options, nameOf);
   const {
     signIns,
     signInsReadWhole,
@@ -466,6 +473,7 @@ export function mcpIntegration(
     restrict,
     now,
     ownAppPort,
+    keyed: webKeys.has,
   });
 
   let registered = false;
@@ -734,7 +742,7 @@ export function mcpIntegration(
     ...eventsOf(server, serviceOf(server)),
     ...(signIns().some((entry) => entry.id === server.id)
       ? { signIn: true as const }
-      : server.health === "needs_reauth" && isAddress(server.runs)
+      : server.health === "needs_reauth" && isAddress(server.runs) && !webKeys.has(server.id)
         ? { signIn: true as const, firstSignIn: true as const }
         : {}),
     ...(serviceOf(server) === "x"
@@ -808,7 +816,7 @@ export function mcpIntegration(
         if (parsed.kind === "address") {
           address = parsed.url;
           network = (await readMcpDestination(reachOf(address), options.resolve, restrict())).mode;
-        }
+        } else if (signIn?.webKey) throw new McpConnectError(m.integrationsMcpEditUnavailable());
       } catch (error) {
         throw new McpConnectError(wordsOf(error));
       }
@@ -840,13 +848,14 @@ export function mcpIntegration(
             );
           adding.set(id, { name, runs, ...(network ? { network } : {}) });
         }
+        if (signIn?.webKey) await webKeys.keep(id, name, signIn.webKey);
         let link: Link;
         let discovered: Awaited<ReturnType<typeof listed>>;
         let challenge: McpChallenge | undefined;
         try {
           link = await connect(
             { id, name, runs, network },
-            address
+            address && !signIn?.webKey
               ? (heard) => {
                   challenge = heard;
                 }
@@ -862,6 +871,7 @@ export function mcpIntegration(
             throw new McpConnectError(wordsOf(error, link));
           }
         } catch (error) {
+          if (webKeys.refused(id)) throw new McpConnectError(m.integrationsMcpKeyRefused({ name }));
           // A server that asks for a sign-in: the person signs in in their browser.
           if (!challenge || !address) throw error;
           // Only the first mate's add comes here (Settings passes signIn), so
@@ -890,6 +900,7 @@ export function mcpIntegration(
           const made = pendingSignIns.get(id);
           if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made]);
           pendingSignIns.delete(id);
+          webKeys.save(id);
           save([
             ...servers,
             {
@@ -910,6 +921,10 @@ export function mcpIntegration(
         return id;
       } finally {
         await dropPending(id, network ?? "public", mine);
+        await webKeys.settle(
+          id,
+          servers.some((entry) => entry.id === id),
+        );
         adding.delete(id);
         if (!servers.some((entry) => entry.id === id)) challenges.delete(id);
         if (kept.length > 0 && options.keys) await forgetKept(options.keys, kept);
@@ -1011,6 +1026,7 @@ export function mcpIntegration(
         access.delete(id);
         await forgetSignIn(signIn, removed?.network ?? "public", token, removed?.name);
       }
+      await webKeys.forget(id);
       // Its keys go with it, unless another line names them.
       const keys = options.keys;
       if (!removed || !keys) return;
@@ -1026,7 +1042,11 @@ export function mcpIntegration(
 
     prepare: async (id) => {
       const linked = await linkOf(id);
-      await refresh(id, linked());
+      try {
+        await refresh(id, linked());
+      } catch (error) {
+        throw signedOutBy(id, error) ?? error;
+      }
     },
 
     call: async (id, action, input, caller) => {

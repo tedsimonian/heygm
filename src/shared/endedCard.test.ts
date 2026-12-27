@@ -10,7 +10,7 @@ const REASON = "The crewmate on this task answered it under its own card.";
 describe("an ended card's line", () => {
   test("saves its English beside the fact it was worded from, whatever the home's language", () => {
     expect(inLanguage("fr", () => endedLineOf("firstmate", REASON))).toEqual({
-      line: "Your first mate ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you.",
+      line: "Your GM ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you.",
       said: {
         m: "cardEndedLineFirstmateReason",
         a: { reason: "The crewmate on this task answered it under its own card" },

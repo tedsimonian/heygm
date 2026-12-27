@@ -50,7 +50,7 @@ export function serviceIn(
   signIn?: Pick<Parameters<typeof mcpIntegration>[0], "open" | "now" | "probeWaitMs" | "mcpPolicy">,
   reads?: Pick<
     ConstructorParameters<typeof IntegrationsService>[0],
-    "reads" | "panelReads" | "push"
+    "reads" | "panelReads" | "push" | "paidJobLimit"
   >,
 ): {
   service: IntegrationsService;
@@ -80,6 +80,7 @@ export function serviceIn(
       take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
       record: (taskId, askId, outcome) =>
         tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
+      allow: (taskId, allowance) => tasks.delivery.allowIntegration(taskId, allowance),
     },
     ...reads,
   });

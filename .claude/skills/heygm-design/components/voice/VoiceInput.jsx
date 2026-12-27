@@ -60,7 +60,7 @@ const MAX_LINES=8;
 // The mock of the app's composer (the app's src/renderer/src/design/voice/VoiceInput.tsx is the reference):
 // a pill at one line, growing upward to 8 lines with the radius held at --prompt-radius; the foot row
 // (hint + send) appears once the draft is multi-line, and recording keeps the draft on screen.
-export function VoiceInput({mode="idle",keybindHint="type, or press/hold right ⌥ to talk",disabled=false,value="",onChange,level=0.6,onActivate,onAbandon,onAccept,onSubmit,onFocusChange,onKeystroke,call,width=560,style}){
+export function VoiceInput({mode="idle",keybindHint="type, or press/hold right ⌥ to talk",disabled=false,value="",onChange,level=0.6,onActivate,onAbandon,onAccept,onSubmit,onFocusChange,call,width=560,style}){
   const [focus,setFocus]=React.useState(false);
   const [wrapped,setWrapped]=React.useState(false);
   const [fence,setFence]=React.useState(false);
@@ -83,7 +83,7 @@ export function VoiceInput({mode="idle",keybindHint="type, or press/hold right �
   const shell={display:"flex",flexDirection:"column",width,boxSizing:"border-box",minHeight:"var(--prompt-height)",padding:"0 10px",borderRadius:"var(--prompt-radius)",background:"transparent",border:"1px solid "+(recording||onCall||focus?"var(--line-2)":"var(--line-1)"),boxShadow:recording||onCall?"var(--glow-accent)":focus?"var(--focus-ring)":"var(--shadow-1)",transition:"border-color var(--dur-med) var(--ease-out),box-shadow var(--dur-med) var(--ease-out)",...style};
   const send=<IconButton label="Submit" tone="accent" onClick={onSubmit} style={{background:"var(--accent-dim)",flexShrink:0}}>{VIco.up}</IconButton>;
   const keys=(e)=>{
-    if(e.key!=="Enter"){onKeystroke&&onKeystroke();return;}
+    if(e.key!=="Enter")return;
     e.preventDefault();
     if(e.nativeEvent.isComposing||e.keyCode===229||recording)return;
     const el=e.currentTarget;

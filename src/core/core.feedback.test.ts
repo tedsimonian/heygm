@@ -239,7 +239,7 @@ describe("a /feedback message reaches the first mate from every message box", ()
     const task = await startedFor(typed);
     expectStartedByApp(task, typed, "in the main message box");
     expect(task.intent?.constraints?.map((each) => each.text).join("\n")).toContain(
-      "Your first mate may have missed your message",
+      "Your GM may have missed your message",
     );
     expect(core.services.tasks.capture.lastTurn()?.reply?.text).toBe(`Started: ${task.title}`);
 

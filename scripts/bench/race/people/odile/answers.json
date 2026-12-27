@@ -1,0 +1,21 @@
+{
+  "name": "Tea Break Words",
+  "answers": {
+    "way": "idea",
+    "levels": { "design": "never", "code": "never", "art": "never", "release": "never" },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": ["web"],
+    "gameLanguages": ["en"],
+    "pitch": "A word game for my phone where you get some letters and make as many words as you can out of them.",
+    "genre": "puzzle_strategy2d",
+    "feelings": ["curious", "tense"],
+    "features": [],
+    "retry": "The round finishes and you start another one with new letters.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": { "kind": "none" }
+  }
+}

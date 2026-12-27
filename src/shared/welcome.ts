@@ -78,70 +78,25 @@ export const WELCOME_CHAPTERS = 5;
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
-/** A wire's color between the far side and the near one, as the character mixes it. */
-const wire = (near: number) =>
-  `color-mix(in srgb,var(--wire-accent) ${Math.round(near * 100)}%,var(--wire-dim))`;
-
 /**
- * The Firstmate as a still, drawn the way the real character draws itself
- * (src/renderer/src/character/firstmatePainter.ts, `drawFrame`): the tesseract
- * turned in its two planes and projected the same way, each wire and dot
- * shaded from the far cell to the near one, a faint glow behind it, and its
- * two soft-light eyes - a little larger and closer than the real ones, each
- * with a highlight.
+ * The GM as a still, for a reader without the stage part: the console of the
+ * home stage (src/renderer/src/character/cartridge/) in plain blocks, `width`
+ * across, with its two eyes and its mouth.
  */
-function firstmateStill(cx: number, cy: number, r: number): string {
-  const xw = 0.2;
-  const yz = 0.3;
-  const points = Array.from({ length: 16 }, (_, i) => {
-    const [x, y, z, w] = [1, 2, 4, 8].map((bit) => (i & bit ? 1 : -1)) as [
-      number,
-      number,
-      number,
-      number,
-    ];
-    const x1 = x * Math.cos(xw) - w * Math.sin(xw);
-    const w1 = x * Math.sin(xw) + w * Math.cos(xw);
-    const y1 = y * Math.cos(yz) - z * Math.sin(yz);
-    const z1 = y * Math.sin(yz) + z * Math.cos(yz);
-    const k4 = 2.6 / (2.6 - w1 * 0.55);
-    const k3 = 3.4 / (3.4 - z1 * k4 * 0.5);
-    return { x: cx + x1 * k4 * k3 * r * 0.5, y: cy + y1 * k4 * k3 * r * 0.5, w: w1 };
-  });
-  const clamp = (value: number) => Math.max(0, Math.min(1, value));
-  const wires: string[] = [];
-  for (let i = 0; i < 16; i++) {
-    for (const bit of [1, 2, 4, 8]) {
-      const j = i | bit;
-      if (j === i) continue;
-      const p = points[i] as (typeof points)[number];
-      const q = points[j] as (typeof points)[number];
-      const near = clamp(0.5 + (p.w + q.w) * 0.35);
-      wires.push(
-        `<line x1="${round(p.x)}" y1="${round(p.y)}" x2="${round(q.x)}" y2="${round(q.y)}" style="stroke:${wire(near)};stroke-width:1.2;stroke-linecap:round;opacity:${round(0.7 + 0.25 * near)}"/>`,
-      );
-    }
-  }
-  const dots = points.map((p) => {
-    const near = clamp(0.5 + p.w * 0.6);
-    return `<circle cx="${round(p.x)}" cy="${round(p.y)}" r="${round((2.1 + 0.7 * near) * (r / 70))}" style="fill:${wire(Math.max(near, 0.35))}"/>`;
-  });
-  const eye = (side: number) => {
-    const x = round(cx + side * r * 0.3);
-    const y = round(cy - r * 0.06);
-    const size = r * 0.105;
-    return [
-      `<circle cx="${x}" cy="${y}" r="${round(size * 2.3)}" style="fill:var(--accent-glow)"/>`,
-      `<ellipse cx="${x}" cy="${y}" rx="${round(size)}" ry="${round(size * 1.3)}" style="fill:color-mix(in srgb,var(--wire-accent) 15%,#fff8eb);stroke:var(--wire-accent);stroke-width:0.8"/>`,
-      `<circle cx="${round(x - size * 0.35)}" cy="${round(y - size * 0.5)}" r="${round(size * 0.32)}" style="fill:#fff"/>`,
-    ].join("");
-  };
+function firstmateStill(cx: number, cy: number, width: number): string {
+  const dot = width / 48;
+  const block = (x: number, y: number, w: number, h: number, fill: string, corner = 0) =>
+    `<rect x="${round(cx + x * dot)}" y="${round(cy + y * dot)}" width="${round(w * dot)}" height="${round(h * dot)}"${corner ? ` rx="${round(corner * dot)}"` : ""} style="fill:${fill}"/>`;
   return [
-    `<circle cx="${cx}" cy="${cy}" r="${round(r * 1.05)}" style="fill:var(--accent-glow);opacity:.3"/>`,
-    ...wires,
-    ...dots,
-    eye(-1),
-    eye(1),
+    block(-24, -15, 48, 30, "#d9452f", 2),
+    block(-12, -9, 24, 18, "#241019"),
+    block(-7, -5, 4, 5, "#fff1d6"),
+    block(3, -5, 4, 5, "#fff1d6"),
+    block(-3, 4, 6, 1, "#ffc83d"),
+    block(-20, -2, 6, 2, "#241019"),
+    block(-18, -4, 2, 6, "#241019"),
+    block(15, -2, 2, 2, "#ffc83d", 1),
+    block(19, -2, 2, 2, "#5fd6b0", 1),
   ].join("");
 }
 
@@ -169,7 +124,7 @@ const over = (place: { x: number; y: number; size: number }) => {
 
 /**
  * The stage part (`APP_ONLY_PARTS`, ./appParts): the home stage's own first
- * mate and crewmate, drawn by the center's painters, calm, in the marks
+ * mate and crewmate, drawn by the table's painters, calm, in the marks
  * beside the picture. A reader without the part keeps the stills marked
  * `data-inf-stage-still`. Its reference sits inside the figure, so the
  * welcome stays prose (`isPreviewBody`, ./cards).
@@ -192,14 +147,14 @@ const picture = (
 ) => `<div style="position:relative;max-width:${PICTURE.width}px;background:var(--bg-1);border-radius:8px">
 <svg viewBox="0 0 ${PICTURE.width} ${PICTURE.height}" width="${PICTURE.width}" style="display:block;position:relative;z-index:1;width:100%;height:auto;font-size:var(--text-sm)">
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
-<g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 50)}</g>
+<g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 150)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
 ${words(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
 <g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
 ${words(12, 88, 112, 98, said.activity)}
-<path data-look="crew" data-inf-stage-still d="M374 12l9 16h-18zM374 12v16" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
+<path data-look="crew" data-inf-stage-still d="M366 11h16v18h-3v-2h-10v2h-3zM369 15h10v7h-10z" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
 ${words(402, 88, 112, 98, said.tasks)}</g>

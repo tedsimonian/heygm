@@ -1,0 +1,26 @@
+/**
+ * A small change to a game, asked on its own page (docs/game-path.md, "A small
+ * change"). The app hands the person's words to a plain model itself and spends
+ * no first mate turn on them (docs/orchestrator-contract.md, "A small job goes
+ * to a plain model").
+ */
+
+import type { WorkShapeAsk } from "@shared/routingPolicy";
+import { shortTaskTitle } from "@shared/taskTitle";
+import type { SpawnIntent } from "../orchestrator/intentBrief";
+
+export function smallChangeTask(words: string): {
+  title: string;
+  intent: SpawnIntent;
+  shape: WorkShapeAsk;
+} {
+  return {
+    title: shortTaskTitle(words),
+    intent: { goal: words, userWords: words },
+    shape: {
+      kind: "implement",
+      // i18n-exempt: served to a model, not shown to a person
+      skipped_plan_because: "The person asked for one small change in their own words.",
+    },
+  };
+}

@@ -1634,11 +1634,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld étape restante non commencée · votre second continue de tourner sur %1$@</string>
+      <string>%2$ld étape restante non commencée · votre GM continue de tourner sur %1$@</string>
       <key>many</key>
-      <string>%2$ld étapes restantes non commencées · votre second continue de tourner sur %1$@</string>
+      <string>%2$ld étapes restantes non commencées · votre GM continue de tourner sur %1$@</string>
       <key>other</key>
-      <string>%2$ld étapes restantes non commencées · votre second continue de tourner sur %1$@</string>
+      <string>%2$ld étapes restantes non commencées · votre GM continue de tourner sur %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1778,11 +1778,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld réparation n’a pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</string>
+      <string>%1$ld réparation n’a pas suffi à faire réussir les vérifications – votre GM va vous demander quoi faire</string>
       <key>many</key>
-      <string>%1$ld réparations n’ont pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</string>
+      <string>%1$ld réparations n’ont pas suffi à faire réussir les vérifications – votre GM va vous demander quoi faire</string>
       <key>other</key>
-      <string>%1$ld réparations n’ont pas suffi à faire réussir les vérifications – votre second va vous demander quoi faire</string>
+      <string>%1$ld réparations n’ont pas suffi à faire réussir les vérifications – votre GM va vous demander quoi faire</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -3218,11 +3218,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Votre second demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
+      <string>Votre GM demande à déplacer ce dépôt. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
       <key>many</key>
-      <string>Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
+      <string>Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
       <key>other</key>
-      <string>Votre second demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
+      <string>Votre GM demande à déplacer ces dépôts. Rien ne bouge tant que vous n’avez pas cliqué sur « Appliquer le déplacement ».</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4442,11 +4442,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>S’exécute environ une fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ une fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
       <key>many</key>
-      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
       <key>other</key>
-      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ %1$ld fois par jour. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -4460,11 +4460,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+      <string>Vérifie chaque minute sans entamer votre quota. Chaque changement est un tour de votre GM, %2$@ par heure au plus.</string>
       <key>many</key>
-      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre GM, %2$@ par heure au plus.</string>
       <key>other</key>
-      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre second, %2$@ par heure au plus.</string>
+      <string>Vérifie toutes les %1$ld minutes sans entamer votre quota. Chaque changement est un tour de votre GM, %2$@ par heure au plus.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -4478,11 +4478,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>S’exécute environ une fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ une fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
       <key>many</key>
-      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
       <key>other</key>
-      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre second, même si rien n’a changé.</string>
+      <string>S’exécute environ %1$ld fois par semaine. Chaque exécution est un tour de votre GM, même si rien n’a changé.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
+      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par cette connexion.</string>
       <key>many</key>
-      <string>L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
       <key>other</key>
-      <string>L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
+      <string>L’ordinateur du GM. Votre GM et votre équipage, sur chaque ordinateur, atteignent %2$@ par ces connexions.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5846,11 +5846,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Votre second répond depuis %2$@, et son modèle doit être vérifié une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
+      <string>Votre GM répond depuis %2$@, et son modèle doit être vérifié une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
       <key>many</key>
-      <string>Votre second répond depuis %2$@, et ses %1$ld modèles doivent être vérifiés une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
+      <string>Votre GM répond depuis %2$@, et ses %1$ld modèles doivent être vérifiés une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
       <key>other</key>
-      <string>Votre second répond depuis %2$@, et ses %1$ld modèles doivent être vérifiés une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
+      <string>Votre GM répond depuis %2$@, et ses %1$ld modèles doivent être vérifiés une nouvelle fois. La vérification peut consommer des jetons facturables et n’envoie que du texte de test, jamais votre travail.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -5887,6 +5887,42 @@
       <string>%1$ld en attente ailleurs</string>
       <key>other</key>
       <string>%1$ld en attente ailleurs</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Aucune contradiction trouvée. %1$ld page approuvée lue.</string>
+      <key>many</key>
+      <string>Aucune contradiction trouvée. %1$ld pages approuvées lues.</string>
+      <key>other</key>
+      <string>Aucune contradiction trouvée. %1$ld pages approuvées lues.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld élément attend votre accord</string>
+      <key>many</key>
+      <string>%1$ld éléments attendent votre accord</string>
+      <key>other</key>
+      <string>%1$ld éléments attendent votre accord</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

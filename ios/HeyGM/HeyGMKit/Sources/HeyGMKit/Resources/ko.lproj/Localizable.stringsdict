@@ -1274,7 +1274,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>남은 %2$ld단계는 시작하지 않음 · 일등항해사는 %1$@에서 계속 실행됩니다</string>
+      <string>남은 %2$ld단계는 시작하지 않음 · GM은 %1$@에서 계속 실행됩니다</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1386,7 +1386,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld번 고쳤지만 검사를 통과하지 못했어요 - 일등항해사가 어떻게 할지 물어볼 거예요</string>
+      <string>%1$ld번 고쳤지만 검사를 통과하지 못했어요 - GM이 어떻게 할지 물어볼 거예요</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2338,7 +2338,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$@에서 선장님을 기다리는 작업이 %2$ld개 있어요.</string>
+      <string>%1$@에서 사용자님을 기다리는 작업이 %2$ld개 있어요.</string>
     </dict>
   </dict>
   <key>phoneShortcutWorking</key>
@@ -2506,7 +2506,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>일등항해사가 이 저장소를 옮기자고 해요. "이동 적용"을 클릭하기 전에는 아무것도 옮겨지지 않아요.</string>
+      <string>GM이 이 저장소를 옮기자고 해요. "이동 적용"을 클릭하기 전에는 아무것도 옮겨지지 않아요.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3458,7 +3458,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>하루에 약 %1$ld번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.</string>
+      <string>하루에 약 %1$ld번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3472,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld분마다 확인하고 사용 한도는 쓰지 않아요. 바뀔 때마다 일등항해사의 차례 한 번이며, 한 시간에 최대 %2$@번이에요.</string>
+      <string>%1$ld분마다 확인하고 사용 한도는 쓰지 않아요. 바뀔 때마다 GM의 차례 한 번이며, 한 시간에 최대 %2$@번이에요.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3486,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>일주일에 약 %1$ld번 실행돼요. 바뀐 게 없어도 실행할 때마다 일등항해사의 차례 한 번이에요.</string>
+      <string>일주일에 약 %1$ld번 실행돼요. 바뀐 게 없어도 실행할 때마다 GM의 차례 한 번이에요.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>일등항해사의 컴퓨터예요. 모든 컴퓨터의 일등항해사와 선원들이 이 로그인으로 %2$@에 닿아요.</string>
+      <string>GM의 컴퓨터예요. 모든 컴퓨터의 GM과 선원들이 이 로그인으로 %2$@에 닿아요.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4522,7 +4522,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>일등항해사는 %2$@에서 답하며, 모델 %1$ld개를 한 번 새로 확인해야 해요. 확인할 때 요금이 청구되는 토큰을 쓸 수 있으며, 작업 내용은 보내지 않고 테스트 문구만 보내요.</string>
+      <string>GM은 %2$@에서 답하며, 모델 %1$ld개를 한 번 새로 확인해야 해요. 확인할 때 요금이 청구되는 토큰을 쓸 수 있으며, 작업 내용은 보내지 않고 테스트 문구만 보내요.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -4551,6 +4551,34 @@
       <string>ld</string>
       <key>other</key>
       <string>다른 곳에서 내 응답 대기 %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>모순을 찾지 못했어요. 승인된 페이지 %1$ld개를 읽었어요.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>승인을 기다리는 항목 %1$ld개</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

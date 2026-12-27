@@ -1209,8 +1209,8 @@ export function setupCard(
       offer.dropped
         ? `<p>You dropped <b>${escapeCardText(offer.name)}</b> on the message box. Nothing changes until you click ${WORDS.add}.</p>`
         : into
-          ? `<p>Your first mate asks to add the repository <b>${escapeCardText(offer.name)}</b> to your project <b>${escapeCardText(into.name)}</b>. Its tasks take the key ${escapeCardText(into.key)}. Nothing changes until you click ${WORDS.addInto}.</p>`
-          : `<p>Your first mate asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
+          ? `<p>Your GM asks to add the repository <b>${escapeCardText(offer.name)}</b> to your project <b>${escapeCardText(into.name)}</b>. Its tasks take the key ${escapeCardText(into.key)}. Nothing changes until you click ${WORDS.addInto}.</p>`
+          : `<p>Your GM asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
       left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
       elsewhereLine(checked),
       `<div class="inf-facts">${facts.join("")}</div>`,

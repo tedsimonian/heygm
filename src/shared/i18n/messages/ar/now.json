@@ -168,7 +168,7 @@
   "nowPanelBoardTileActions": "إجراءات {key}",
   "nowPanelBoardTileFoundOn": "وُجدت في {key}",
   "nowPanelBoardTilePartOf": "جزء من {key}",
-  "nowPanelBoardTileVerdict": "نائب القبطان: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "يعيد إدراجها تحت حالتها في المهام · فورًا",
   "nowPanelBoardUnqueueLabel": "إعادة إلى المهام المؤجلة",
   "nowPanelBoardViewAsks": "طلباتك",
@@ -206,7 +206,7 @@
     "many": "تعذّر بدء {count}",
     "other": "تعذّر بدء {count}"
   },
-  "nowPanelRowFirstmate": "نائب القبطان",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "وُجدت في {key}",
   "nowPanelRowHeld": "معلّقة",
   "nowPanelRowMaintainers": "المشرفون",

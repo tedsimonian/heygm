@@ -358,10 +358,10 @@ describe("the Tasks panel's rows", () => {
 
   // INF-8452's review: the captain's answer "Show it under Working, marked
   // first mate, Start off" names the row's mark as well as its group.
-  it("marks a task assigned to the first mate, handed or not, with the words first mate", () => {
+  it("marks a task assigned to the first mate, handed or not, with the word GM", () => {
     const open = { status: "open" as const, activity: null };
-    expect(wordOf(task({ ...open, firstmate: "handed" }))).toBe("first mate");
-    expect(wordOf(task({ ...open, firstmate: "assigned" }))).toBe("first mate");
+    expect(wordOf(task({ ...open, firstmate: "handed" }))).toBe("GM");
+    expect(wordOf(task({ ...open, firstmate: "assigned" }))).toBe("GM");
     expect(wordOf(task({ ...open }))).toBe("");
     expect(
       wordOf(task({ ...open, firstmate: "assigned", flags: { ...task().flags, blocked: true } })),

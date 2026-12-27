@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type StageGreetingStarterId, stageGreetingStarters } from "@shared/stageGreeting";
 import { useState } from "react";
 import { isView } from "../devices/viewWords";
+import { openGamePath } from "../game/gamePathStore";
 import { mainMessageRefusal } from "./composer";
 import { useCardUp } from "./LastTurn";
 import { pickProjectFolder } from "./projectFolder";
@@ -65,6 +66,14 @@ export function StageGreeting() {
           {m.welcomeGreetingStartersLead()}
         </p>
         <div className="fm-stage-greeting-starters" data-stage-greeting-starters="">
+          <button
+            type="button"
+            className="fm-stage-greeting-starter"
+            data-stage-starter="game"
+            onClick={openGamePath}
+          >
+            {m.gameOpenPath()}
+          </button>
           {starters.map((starter) => (
             <button
               key={starter.id}

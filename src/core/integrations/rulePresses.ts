@@ -30,6 +30,7 @@ export function grantRule(
   spec: IntegrationActionSpec,
   allowed: boolean,
 ): void {
+  if (allowed && spec.paid) throw new IntegrationRefusal(m.settingsIntegrationsPaidNote());
   writeRules(store, row.ref, [spec], allowed);
   if (allowed) chooseAsksAll(store, row, [spec], false);
   yeses.setApart(row.ref, spec.name);

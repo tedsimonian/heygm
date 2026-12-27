@@ -31,6 +31,7 @@ import {
   isForkReview,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import type { Playtests } from "../playtest/playtests";
 import { currentChange, openedByTask, storyNumberOf } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
@@ -128,6 +129,8 @@ export type ChangeDeliveryOptions = {
    * to act on. A wake with `once` goes out once per task and name.
    */
   steer?: (taskId: string, wake: TypedWake) => void;
+  /** The playtester a game map's play plans run through (docs/game-map.md). */
+  playtests?: Pick<Playtests, "run"> | undefined;
   /**
    * Whether an enabled runbook asks for the comment wake (docs/forge.md,
    * "Comments on a pull request"), read at each use. Absent or false, no

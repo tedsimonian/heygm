@@ -721,10 +721,18 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   A view or phone too old to know parts draws the part's markup with none of its code.
 - **The app's own stage.**
   One part, `stage`, is the app's own and only the app's own cards name it (`APP_ONLY_PARTS`): the card checks refuse it in any other card, and it is never offered to a runbook.
-  It draws the center's real first mate and crewmates, smaller, with the center's own painters (`src/renderer/src/character/firstmatePainter.ts`, `drawCrewmate`, `CrewOrbit`), so the welcome and the first crewmate's note show the same character as the window (`docs/first-launch.md`).
+  It draws the center's real first mate and crewmates,
+  smaller,
+  with the center's own painters (`drawConsole` and `drawShell`,
+  `src/renderer/src/character/cartridge/figures.ts`),
+  so the welcome and the first crewmate's note show the same character as the window (`docs/first-launch.md`).
   `node scripts/generate-runbook-parts.ts` bundles it from `src/renderer/src/character/stage/` into the same generated parts file, so every reader fills it as any part.
-  The part draws into each element marked `data-inf-stage` - `firstmate`, `crewmate` or `sendoff`, the first mate sending a crewmate off into its orbit - and hides each element marked `data-inf-stage-still`, the still drawing a reader without the part shows instead; its canvases are hidden from screen readers and from Tab.
-  Its motion is calm: the first mate drifts and blinks and the crew orbit and spin, with no greeting, fidget or turn toward the pointer.
+  The part draws into each element marked `data-inf-stage` - `firstmate`,
+  `crewmate` or `sendoff`,
+  the first mate sending a cartridge into its slot - and hides each element marked `data-inf-stage-still`,
+  the still drawing a reader without the part shows instead;
+  its canvases are hidden from screen readers and from Tab.
+  Its motion is calm: the console blinks and the cartridge's film plays, with no greeting, wink or look toward the pointer.
   It follows the theme through `inf.onTheme`, draws only what is on screen, and under reduced motion draws one settled frame.
   Its reference sits inside a `<figure>`, so a card that names it stays prose (Scripting, above).
   A drawing opened as a picture shows its stills, since the live drawing beside it does not travel with the copy (`framePictureScript.ts`).
@@ -1054,7 +1062,7 @@ Available hooks:
   The card frame never scrolls sideways: a code line wraps, and a table wider than the card scrolls sideways inside its own box, which a trackpad, its scroll bar, the arrow keys once Tab reaches it, or a drag on a phone moves (`CARD_TABLE_STYLE`, `src/renderer/src/cards/prototypeSrcdoc.ts`).
   A table directly in the body, or up to five boxes deep in it through folded sections, lists, panels, sections, figures and other boxes with no class but `inf-panel`, `inf-muted` or `inf-mono` and no style of their own, scrolls so; one in a table cell or any other box (a flex row or a grid may size it by its content), one with a style of its own, and one in a preview keep a table's own layout and are cut off at the card's edge when wider.
   A `<blockquote>` draws a hairline at its start, as the task record draws the captain's words; the class `inf-lit` lights one quote with the accent, and a `<span class="inf-quote-k">` inside it is its micro label.
-- Classes: `inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, and `inf-panel`.
+- Classes: `inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, `inf-panel`, and `inf-picture-options` ("Picture options" below).
 - Inline `style` attributes and a body's own `<style>` sheet both apply; the body's rules come after the design system's, so they win.
 
 ### Raising actions
@@ -1214,6 +1222,16 @@ The host side (`src/shared/plugins/bridge.ts`, `FrameController`, `StackedCard` 
 
 What this gives up against host-drawn questions, stated so nobody rediscovers it: two authors' questions can look different, nothing lints a missing recommendation, an option without a bound `<label>` reads as its value alone, and a Something else row's words are the author's to get right.
 The frame stylesheet dresses a plain `fieldset`, `legend`, radio and checkbox rows and a `textarea` on-brand; an author restyles them freely.
+
+### Picture options
+
+A question about how something looks or plays is easier to answer by looking than by reading.
+`<fieldset class="inf-picture-options">` shows each option as a tile, its drawing above its words, side by side while they fit.
+An option is a `<label>` holding its radio or checkbox, one inline `<svg>` and its words; a press on the drawing picks it, and the picked tile takes an accent border.
+The words must say what the drawing shows, because the author and the record receive only the words.
+The control stands in the drawing's top corner at the start of the line, so nothing that matters is drawn there.
+Drawings that show the same things share `<symbol>` elements in one empty `<svg>` at the body's start.
+A field in the same fieldset takes a line of its own: a pick says little, so the first version's questions pair each with a box for the person's own words (`src/core/game/firstVersion.ts`).
 
 ### Something else
 

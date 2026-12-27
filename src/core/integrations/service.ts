@@ -84,6 +84,7 @@ import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { answerOtherAccount, keepClientFile, otherAccountOf, signInRow } from "./ownAccounts";
+import { PaidLimit, underLimitWords } from "./paidLimit";
 import { PanelGrants } from "./panelGrants";
 import { panelReach } from "./panelReach";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
@@ -155,12 +156,14 @@ export class IntegrationsService {
   private readonly keeps: IntegrationPlaceKeeps;
   private readonly grants: PanelGrants;
   private readonly consent: CallConsent;
+  private readonly paid: PaidLimit;
   readonly keyHandOver: KeyHandOver;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
-    this.consent = new CallConsent(this.yeses, options);
+    this.paid = new PaidLimit(options.store, options.paidJobLimit);
+    this.consent = new CallConsent(this.yeses, options, this.paid);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
     this.useOn = new ConnectionUseOnGate({
       store: options.store,
@@ -471,7 +474,12 @@ export class IntegrationsService {
         this.options.asks,
       );
     const yes = "goes" in covered ? covered.goes : undefined;
-    const runs = yes !== undefined;
+    // Counted here, in one step with the run, so calls checked at once cannot pass the limit together.
+    const price =
+      yes === "limit" && caller.kind === "task"
+        ? this.paid.spend(caller.taskId, spec, parsed)
+        : undefined;
+    const runs = yes !== undefined && (yes !== "limit" || price !== undefined);
     const placed =
       "screen" in covered && covered.screen && caller.kind === "task"
         ? await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason)
@@ -479,7 +487,7 @@ export class IntegrationsService {
     if (!runs && !placed) return audit(asks(), checked, "none", "asked");
     const at = placed ?? { row, view, spec };
     const { answer, unknown } = await this.run(at.row, at.view.name, at.spec.name, parsed, caller);
-    audit(answer, at, yes ?? "job", callOutcome(answer, unknown));
+    audit(answer, at, yes === "limit" ? "none" : (yes ?? "job"), callOutcome(answer, unknown));
     if (placed && caller.kind === "task")
       this.options.jobs?.note(caller.taskId, placedLine(placed, answer, unknown));
     if (answer.confirm)
@@ -496,6 +504,8 @@ export class IntegrationsService {
         this.options.asks,
       );
     this.panelRead(caller, row, view.name, action, answer.refused ? answer.text : null);
+    if (price !== undefined)
+      return { ...answer, text: `${answer.text}\n\n${underLimitWords(price)}` };
     return caller.kind === "firstmate" && spec.effect !== "reads" && !answer.refused
       ? { ...answer, ran: spec.effect }
       : answer;
@@ -670,6 +680,7 @@ export class IntegrationsService {
         const { row, view, spec, parsed } = checked;
         const instead = await this.consent.insteadOfAsking(caller, row, spec, parsed);
         if (instead) return { refused: instead };
+        if (spec.paid) return { refused: { text: AHEAD_WORDS.paid, refused: "refused" } };
         const covered = this.consent.ahead(caller, row, spec, parsed);
         if ("goes" in covered) return { covered: scopeOf(spec, parsed).words };
         // Under Ask first no yes lets a change or send go, so none is kept ahead.
@@ -854,6 +865,8 @@ export class IntegrationsService {
       ask.confirm && picked !== undefined
         ? { state: ask.confirm.state, choice: picked }
         : undefined;
+    // Their yes to one paid call starts the task's sum again (`PaidLimit`).
+    if (spec.paid && caller.kind === "task") this.paid.answered(taskId);
     // An Always choice is kept as it leaves for the place, whatever the call then answers (INF-9048).
     if (picked !== undefined && this.keeps.keep(row.ref, ask, picked)) this.changed();
     const { answer, unknown } = await this.run(
@@ -1003,6 +1016,8 @@ Do not repeat this call; read ${name} to check what happened first.`
   private offered(caller: IntegrationCaller, spec: IntegrationActionSpec, input: unknown) {
     const scope = scopeOf(spec, input);
     const always = lastingYes(spec, scope);
+    // No scope, so the card offers no Allow for the rest of this task either.
+    if (spec.paid) return { always };
     return {
       ...(caller.kind === "task" || always ? { scope } : {}),
       ...(always ? { always } : {}),
@@ -1157,6 +1172,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     app?: IntegrationAppChoice,
     /** A kept secret handed to the program as it is added (`KeyHandOver`). */
     key?: IntegrationKeyGiven,
+    /** The key the person typed for a server at an address (`IntegrationSignInHandle.webKey`). */
+    webKey?: string,
   ) {
     const binding = this.options.bindings.find((entry) => entry.kind === kind);
     if (!binding?.add)
@@ -1185,7 +1202,11 @@ Do not repeat this call; read ${name} to check what happened first.`
           this.names.claim(candidate, kind, by);
           return true;
         },
-        waiting && app ? { ...waiting.handle, app } : waiting?.handle,
+        waiting && {
+          ...waiting.handle,
+          ...(app ? { app } : {}),
+          ...(webKey ? { webKey } : {}),
+        },
         key,
       );
     } catch (error) {
@@ -1195,6 +1216,14 @@ Do not repeat this call; read ${name} to check what happened first.`
     } finally {
       this.names.release(by);
       waiting?.done();
+    }
+    const off = this.byId(id).connection.actions.filter((spec) => spec.startsOff);
+    if (off.length > 0) {
+      const all = this.options.store.read();
+      this.options.store.write({
+        ...all,
+        [id]: { ...all[id], off: off.map((spec) => spec.name).sort() },
+      });
     }
     return { id, view: this.changed() };
   }
@@ -1266,7 +1295,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (holder && "row" in holder) {
       const held = INTEGRATION_KIND_NAMES[holder.row.binding.kind];
       throw new IntegrationRefusal(
-        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Integrations, or ask your first mate to rename it, then sign in to ${kindName} again.`,
+        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Integrations, or ask your GM to rename it, then sign in to ${kindName} again.`,
       );
     }
     if (holder)
@@ -1587,6 +1616,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           label: spec.label,
           effect: spec.effect,
           ...(spec.destructive ? { destructive: true as const } : {}),
+          ...(spec.paid ? { paid: true as const } : {}),
           enabled,
           rule: integrationRule(this.allowed(row, spec, reads), enabled),
           ...(kept ? { placeKept: { asker: kept.asker, label: kept.label, at: kept.at } } : {}),

@@ -33,7 +33,7 @@
   "keptRepairBuilderBack": "它的船員自己的對話為你的訊息重新開始了。",
   "keptRepairOpenedBuilder": "你核准的變更等待合併時需要修正，所以在它的船員原本工作的級別開始了一段新的船員對話。",
   "keptRepairOpenedNormal": "你核准的變更等待合併時需要修正，所以在「普通」級別開始了一段新的船員對話。",
-  "keptRestingEnded": "你核准的變更正在等待合併，所以船員暫時停下。需要修正時，或你或大副傳訊息給它時，它會重新開始。",
+  "keptRestingEnded": "你核准的變更正在等待合併，所以船員暫時停下。需要修正時，或你或 GM 傳訊息給它時，它會重新開始。",
   "keptRestingNewsBaseEnded": "它所依據的變更的核准已結束",
   "keptRestingNewsChecks": "它的檢查仍在執行",
   "keptRestingNewsDependencyClosed": "它在等待的 {task} 已關閉",

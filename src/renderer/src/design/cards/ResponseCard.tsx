@@ -316,6 +316,7 @@ export function ResponseCard({
   return (
     <section
       data-response-card=""
+      data-card-shell={surface ? "" : undefined}
       data-task-record={recordTaskId}
       aria-label={recordTaskId ? m.uiCardTaskRecord() : title}
       style={{
@@ -326,10 +327,10 @@ export function ResponseCard({
         ...(surface
           ? {
               maxHeight: CARD_MAX_HEIGHT,
-              background: "var(--acrylic-bg)",
+              backgroundColor: "var(--acrylic-bg)",
               backdropFilter: "var(--acrylic-blur)",
               WebkitBackdropFilter: "var(--acrylic-blur)",
-              border: "1px solid var(--acrylic-border)",
+              border: "var(--acrylic-line) solid var(--acrylic-border)",
               borderRadius: "var(--radius-l)",
               boxShadow: "var(--acrylic-shadow)",
             }
@@ -353,7 +354,7 @@ export function ResponseCard({
                 display: "flex",
                 alignItems: "flex-start",
                 gap: HEAD_GAP,
-                padding: "14px 12px 0 20px",
+                padding: "12px 12px 0 20px",
                 flexShrink: 0,
               }}
             >
@@ -530,10 +531,11 @@ export function ResponseCard({
             style={{
               order: 4,
               position: aside ? "relative" : undefined,
-              padding: `10px ${asideRoom} 0 20px`,
+              padding: `var(--space-2) ${asideRoom} 0 20px`,
               flexShrink: 0,
+              fontFamily: "var(--font-title)",
               fontSize: "var(--text-lg)",
-              fontWeight: 500,
+              fontWeight: "var(--weight-title)",
               letterSpacing: "var(--tracking-display)",
               color: "var(--fg-1)",
               lineHeight: "var(--leading-tight)",

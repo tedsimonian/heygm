@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-circuit",
+      "reason": "Docs website only: the 8 steps on the home page plug into a circuit one by one; app behavior is unchanged."
+    }
+  ]
+}

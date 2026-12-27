@@ -134,7 +134,7 @@ export const crewGroupingSchema = z.enum(["computer", "project", "none"]);
 export type CrewGrouping = z.infer<typeof crewGroupingSchema>;
 
 /**
- * What each crewmate's label in the crew animation shows (docs/crew-orbits.md,
+ * What each crewmate's label in the crew animation shows (docs/crew-stage.md,
  * "Crew labels"): its model, its task's key, its task's short title, or nothing.
  */
 export const crewLabelsSchema = z.enum(["model", "key", "short", "off"]);
@@ -216,7 +216,7 @@ export const appearanceSchema = z.strictObject({
    */
   crewLabels: crewLabelsSchema.optional(),
   /**
-   * How the crew animation groups the crew (docs/crew-orbits.md, "Grouping
+   * How the crew animation groups the crew (docs/crew-stage.md, "Grouping
    * the crew"): by the computer each runs on, by project, or not at all.
    * Missing means by computer, on a fresh install and an older one. The core
    * keeps it in a row of its own, so an older build never meets it, and each

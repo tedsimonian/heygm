@@ -336,7 +336,7 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
         .filter((event) => event.kind === "note")
         .map((event) => event.text),
     ).toContain(
-      "The captain allowed write on GitHub for the rest of this task, for adds and changes in octo/queue-proof-4ca5.",
+      "The user allowed write on GitHub for the rest of this task, for adds and changes in octo/queue-proof-4ca5.",
     );
     // One click, one message naming both outcomes.
     const heard = crewmate.promptCalls.slice(prompts);

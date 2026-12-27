@@ -201,7 +201,6 @@ export type VoiceInputProps = {
   onAccept?: () => void;
   onSubmit?: () => void;
   onFocusChange?: (focused: boolean) => void;
-  onKeystroke?: () => void;
   width?: number | string;
   style?: React.CSSProperties;
   /** Optional ref to the underlying field for explicit focus after card dismiss. */
@@ -579,7 +578,6 @@ export function VoiceInput({
   onAccept,
   onSubmit,
   onFocusChange,
-  onKeystroke,
   typingMark,
   width = 560,
   style,
@@ -693,16 +691,14 @@ export function VoiceInput({
     minHeight: "var(--prompt-height)",
     padding: `0 ${ROW_GAP}px`,
     borderRadius: "var(--prompt-radius)",
-    // Clear over the window material (docs/translucent-window.md): the
-    // hairline is the shell, the tint behind it the surface.
-    background: "transparent",
-    border: `1px solid ${drop.over ? "var(--accent)" : recording || onCall || focus ? "var(--line-2)" : "var(--line-1)"}`,
+    background: "var(--surface-input)",
+    border: `1px solid ${drop.over ? "var(--accent)" : "var(--acrylic-border)"}`,
     boxShadow:
       recording || onCall || drop.over
-        ? "var(--glow-accent)"
+        ? "inset 0 0 0 2px var(--accent), var(--shadow-card)"
         : focus
-          ? "var(--focus-ring)"
-          : "var(--shadow-1)",
+          ? "inset 0 0 0 1px var(--accent), var(--shadow-card)"
+          : "inset 0 0 0 1px var(--acrylic-border), var(--shadow-card)",
     transition:
       "border-color var(--dur-med) var(--ease-out),box-shadow var(--dur-med) var(--ease-out)",
     ...style,
@@ -804,7 +800,6 @@ export function VoiceInput({
           recording={recording}
           canSend={sendable && !over && !disabled}
           onSend={onSubmit}
-          onKeystroke={onKeystroke}
           onRecall={hasChips ? undefined : onRecall}
           onScrollCard={onScrollCard}
           onPaste={onPaste}

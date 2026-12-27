@@ -1,0 +1,370 @@
+import { promises as fs } from "node:fs";
+import { join } from "node:path";
+import {
+  coversFile,
+  GAME_NOTEBOOK_FOLDER,
+  GAME_NOTEBOOK_LIMITS,
+  type GameFact,
+  type GameNotebookPage,
+  gameAreaSchema,
+  gameFactSchema,
+  gameNotebookPageSchema,
+} from "@shared/game/notebook";
+import type { RepoView } from "@shared/repos";
+import { APP_GIT_IDENTITY, git } from "../workspace/git";
+import { readPlainFile, replaceFile } from "./gameFiles";
+import type { GameNotebookReads } from "./gameNotebookReads";
+import type { GameNotebookInput } from "./gameNotebookTool";
+import type { GameNotebookChangedFacts } from "./gameNotebookWakes";
+
+const PAGE_MAX_BYTES = 256 * 1024;
+
+// i18n-exempt: a file in the project, in English like its commits; helpers read it too
+const README = `# This folder belongs to HeyGM
+
+HeyGM keeps what was decided about this game here, one file for each part of the game.
+Every AI helper reads it, so nobody forgets what the game is meant to be.
+
+- HeyGM is the only writer. Ask it to change something instead of editing a file, so everyone working on that part is told.
+- The newest version is the one in the project's own folder. A copy on a branch may be old.
+- The game itself never needs this folder to run.
+`;
+
+type Page = { area: string; page: GameNotebookPage | null };
+type LiveTask = { id: string; key: string; worktreeDir?: string | null };
+
+/**
+ * A game's notebook (docs/game-notebook.md): the one reader and writer of
+ * `.heygm/notebook/` in the game's own folder. A change names the revision it
+ * was made from, and those at work on that area hear of it.
+ */
+export class GameNotebook {
+  private readonly games = new Set<string>();
+  private readonly tails = new Map<string, Promise<unknown>>();
+
+  constructor(
+    private readonly deps: {
+      repos: { get(id: string): RepoView | undefined };
+      reads: Pick<GameNotebookReads, "note" | "readers">;
+      /** The started tasks of a project, one waiting on the person included. */
+      atWork: (repoId: string) => LiveTask[];
+      tell: (taskId: string, facts: GameNotebookChangedFacts) => void;
+      now: () => number;
+    },
+  ) {}
+
+  /** Whether a project was a game when it was last looked at (`look`). */
+  isGame(repoId: string): boolean {
+    return this.games.has(repoId);
+  }
+
+  /** Looks whether each project is a game: it has a path, a first version or a notebook. */
+  async look(repoIds: readonly string[]): Promise<void> {
+    await Promise.all(
+      repoIds.map(async (id) => {
+        const repo = this.deps.repos.get(id);
+        if (repo?.kind !== "project") return;
+        const marks = ["game/journey.json", "game/vision.md", GAME_NOTEBOOK_FOLDER];
+        const there = await Promise.all(marks.map((mark) => isThere(join(repo.path, mark))));
+        if (there.some(Boolean)) this.games.add(id);
+        else this.games.delete(id);
+      }),
+    );
+  }
+
+  /** The areas a game's notebook has pages on. */
+  async areas(repoId: string): Promise<string[]> {
+    const repo = this.deps.repos.get(repoId);
+    if (!repo) return [];
+    const names = await fs.readdir(join(repo.path, GAME_NOTEBOOK_FOLDER)).catch(() => []);
+    return names
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => name.slice(0, -".json".length))
+      .filter((area) => gameAreaSchema.safeParse(area).success)
+      .sort();
+  }
+
+  /** One `game_notebook` call, answered in the words the model reads. */
+  answer(reader: { repoId: string; taskId: string }, input: GameNotebookInput): Promise<string> {
+    return input.action === "write" ? this.write(reader, input) : this.read(reader, input);
+  }
+
+  /**
+   * Tells everyone at work on some files of a game, and nobody else: those
+   * who read a page covering one of them, and those whose working copy
+   * changed one of them.
+   */
+  async tellThoseWorkingOn(change: {
+    repoId: string;
+    files: readonly string[];
+    /** The page that changed, when it is a page. */
+    area?: string;
+    exceptTaskId?: string;
+    tell: (taskId: string) => void;
+  }): Promise<string[]> {
+    const repo = this.project(change.repoId);
+    const areas = new Set(change.area ? [change.area] : []);
+    if (!change.area)
+      for (const { area, page } of await this.pages(repo, await this.areas(repo.id)))
+        if (page && change.files.some((file) => coversFile(page.files, file))) areas.add(area);
+    const readers = new Set([...areas].flatMap((area) => this.deps.reads.readers(repo.id, area)));
+    const told: string[] = [];
+    for (const task of this.deps.atWork(repo.id)) {
+      if (task.id === change.exceptTaskId) continue;
+      const works =
+        readers.has(task.id) ||
+        (change.files.length > 0 &&
+          (await changedFiles(repo.path, task.worktreeDir)).some((path) =>
+            coversFile(change.files, path),
+          ));
+      if (!works) continue;
+      change.tell(task.id);
+      told.push(task.id);
+    }
+    return told;
+  }
+
+  private async read(
+    reader: { repoId: string; taskId: string },
+    input: GameNotebookInput,
+  ): Promise<string> {
+    const repo = this.project(reader.repoId);
+    const there = await this.areas(repo.id);
+    if (!input.areas?.length) {
+      const pages = await this.pages(repo, there);
+      // i18n-exempt: a tool answer served to a model
+      if (pages.length === 0) return "No pages yet. Write the first with revision 0.";
+      return pages
+        .map(({ area, page }) =>
+          // i18n-exempt: a tool answer served to a model
+          page ? `${area}: ${page.facts.map((fact) => fact.id).join(", ")}` : `${area}: unreadable`,
+        )
+        .join("\n");
+    }
+    const missing = input.areas.filter((area) => !there.includes(area));
+    const pages = await this.pages(
+      repo,
+      input.areas.filter((area) => there.includes(area)),
+    );
+    for (const { area, page } of pages)
+      if (page) this.deps.reads.note(repo.id, area, reader.taskId, page.revision, this.deps.now());
+    return [
+      ...pages.map(({ area, page }) => (page ? pageWords(area, page) : unreadable(area))),
+      // i18n-exempt: a tool answer served to a model
+      ...(missing.length
+        ? [`No page: ${missing.join(", ")}. Pages: ${there.join(", ") || "none"}.`]
+        : []),
+    ].join("\n\n");
+  }
+
+  private write(
+    writer: { repoId: string; taskId: string },
+    input: GameNotebookInput,
+  ): Promise<string> {
+    return this.inTurn(writer.repoId, async () => {
+      const repo = this.project(writer.repoId);
+      const area = gameAreaSchema.safeParse(input.area);
+      if (!area.success)
+        // i18n-exempt: a tool answer served to a model
+        return "Nothing written. Name area in lowercase words joined by hyphens, such as boss-fights.";
+      const there = await this.areas(repo.id);
+      const [found] = there.includes(area.data) ? await this.pages(repo, [area.data]) : [];
+      if (found && !found.page) return unreadable(area.data);
+      const was = found?.page ?? null;
+      if ((input.revision ?? -1) !== (was?.revision ?? 0)) {
+        if (was)
+          this.deps.reads.note(repo.id, area.data, writer.taskId, was.revision, this.deps.now());
+        // i18n-exempt: a tool answer served to a model
+        return `Nothing written: you did not work from the newest page. ${was ? `Here it is; write again from it.\n\n${pageWords(area.data, was)}` : "There is no page yet; write it with revision 0."}`;
+      }
+      if (!was && there.length >= GAME_NOTEBOOK_LIMITS.areas)
+        // i18n-exempt: a tool answer served to a model
+        return `Nothing written: a game keeps at most ${GAME_NOTEBOOK_LIMITS.areas} pages. Put it on one that is there.`;
+
+      const task = this.deps.atWork(repo.id).find(({ id }) => id === writer.taskId);
+      const facts = new Map((was?.facts ?? []).map((fact) => [fact.id, fact]));
+      const lines: string[] = [];
+      for (const id of input.drop ?? []) {
+        const old = facts.get(id);
+        if (!old) continue;
+        if (old.from === "person") return personsOwn(old);
+        facts.delete(id);
+        // i18n-exempt: a wake's line, served to a model
+        lines.push(`${id}: removed (was: ${old.says})`);
+      }
+      for (const given of input.facts ?? []) {
+        const old = facts.get(given.id);
+        if (old && old.says === given.says && old.why === given.why && old.from === given.from)
+          continue;
+        if (old?.from === "person" && given.from !== "person") return personsOwn(old);
+        const fact = gameFactSchema.safeParse({
+          ...given,
+          task: task?.key ?? writer.taskId,
+          at: new Date(this.deps.now()).toISOString(),
+        });
+        if (!fact.success)
+          // i18n-exempt: a tool answer served to a model
+          return `Nothing written: each fact needs an id in lowercase words joined by hyphens, and says and why of at most ${GAME_NOTEBOOK_LIMITS.says} characters. Refused: ${given.id}.`;
+        facts.set(fact.data.id, fact.data);
+        // i18n-exempt: a wake's line, served to a model
+        lines.push(`${fact.data.id}: ${fact.data.says}${old ? ` (was: ${old.says})` : ""}`);
+      }
+      const files = input.files ?? was?.files ?? [];
+      if (lines.length === 0 && JSON.stringify(files) === JSON.stringify(was?.files ?? []))
+        // i18n-exempt: a tool answer served to a model
+        return "Nothing to write: the page says that already.";
+      const next = gameNotebookPageSchema.safeParse({
+        version: 1,
+        revision: (was?.revision ?? 0) + 1,
+        files,
+        facts: [...facts.values()],
+      });
+      if (!next.success)
+        // i18n-exempt: a tool answer served to a model
+        return `Nothing written: a page holds at most ${GAME_NOTEBOOK_LIMITS.facts} facts and names at most ${GAME_NOTEBOOK_LIMITS.files} files. Merge facts that say one thing, or start another area.`;
+
+      const folder = await this.folder(repo);
+      await replaceFile(
+        join(folder, `${area.data}.json`),
+        `${JSON.stringify(next.data, null, 2)}\n`,
+      );
+      await this.keep(repo);
+      this.deps.reads.note(repo.id, area.data, writer.taskId, next.data.revision, this.deps.now());
+      const told = lines.length
+        ? await this.tellThoseWorkingOn({
+            repoId: repo.id,
+            files: next.data.files,
+            area: area.data,
+            exceptTaskId: writer.taskId,
+            tell: (taskId) => {
+              this.deps.tell(taskId, {
+                kind: "game-notebook-changed",
+                area: area.data,
+                by: task?.key ?? writer.taskId,
+                lines,
+              });
+              this.deps.reads.note(repo.id, area.data, taskId, next.data.revision, this.deps.now());
+            },
+          })
+        : [];
+      // i18n-exempt: a tool answer served to a model
+      return `Written: ${area.data}, revision ${next.data.revision}. ${told.length ? `Told ${told.length} other ${told.length === 1 ? "helper" : "helpers"} at work on it.` : "Nobody else is at work on it."}`;
+    });
+  }
+
+  private project(repoId: string): RepoView {
+    const repo = this.deps.repos.get(repoId);
+    if (repo?.kind !== "project") throw new Error(`No game project ${repoId}`);
+    return repo;
+  }
+
+  private pages(repo: RepoView, areas: readonly string[]): Promise<Page[]> {
+    return Promise.all(
+      areas.map(async (area) => {
+        const text = await readPlainFile(
+          join(repo.path, GAME_NOTEBOOK_FOLDER, `${area}.json`),
+          PAGE_MAX_BYTES,
+        ).catch(() => null);
+        try {
+          const page = gameNotebookPageSchema.safeParse(JSON.parse(text ?? ""));
+          return { area, page: page.success ? page.data : null };
+        } catch {
+          return { area, page: null };
+        }
+      }),
+    );
+  }
+
+  /** The notebook's folder, made with its note when absent; a link on the way could lead anywhere. */
+  private async folder(repo: RepoView): Promise<string> {
+    let path = repo.path;
+    for (const part of GAME_NOTEBOOK_FOLDER.split("/")) {
+      path = join(path, part);
+      await fs.mkdir(path).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "EEXIST") throw error;
+      });
+      if (!(await fs.lstat(path)).isDirectory()) throw new Error(`${path} is not a folder`);
+    }
+    const readme = join(path, "README.md");
+    if (!(await isThere(readme))) await replaceFile(readme, README);
+    return path;
+  }
+
+  /** Keeps the notebook in the history of a project the app made; in a folder the person brought, their history is theirs. */
+  private async keep(repo: RepoView): Promise<void> {
+    if (repo.setupKind !== "init") return;
+    try {
+      await git(repo.path, ["add", "--", GAME_NOTEBOOK_FOLDER]);
+      await git(repo.path, [
+        ...APP_GIT_IDENTITY,
+        "commit",
+        "--only",
+        "-m",
+        // i18n-exempt: a commit's subject, in English like the project's others
+        "docs(game): keep the game's notebook",
+        "--",
+        GAME_NOTEBOOK_FOLDER,
+      ]);
+    } catch (error) {
+      console.warn(`[game] could not commit the notebook in ${repo.path}`, error);
+    }
+  }
+
+  private inTurn<T>(repoId: string, run: () => Promise<T>): Promise<T> {
+    const result = (this.tails.get(repoId) ?? Promise.resolve()).then(run);
+    const settled = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    this.tails.set(repoId, settled);
+    void settled.then(() => {
+      if (this.tails.get(repoId) === settled) this.tails.delete(repoId);
+    });
+    return result;
+  }
+}
+
+const isThere = (path: string) =>
+  fs.lstat(path).then(
+    () => true,
+    () => false,
+  );
+
+function pageWords(area: string, page: GameNotebookPage): string {
+  // i18n-exempt: a tool answer served to a model
+  const files = page.files.length ? `\nFiles: ${page.files.join(", ")}` : "";
+  // i18n-exempt: a tool answer served to a model
+  return `${area}, revision ${page.revision}${files}\n${page.facts
+    .map(
+      (fact) =>
+        `- ${fact.id}: ${fact.says}${fact.why ? ` Why: ${fact.why}` : ""}${fact.from === "person" ? " (the person decided)" : ""}`,
+    )
+    .join("\n")}`;
+}
+
+function unreadable(area: string): string {
+  // i18n-exempt: a tool answer served to a model
+  return `The page ${area} cannot be read, so nothing is changed there. Say so in your report: the person can bring back its last version from the project's history.`;
+}
+
+/** Only the person's own word changes what the person decided. */
+function personsOwn(fact: GameFact): string {
+  // i18n-exempt: a tool answer served to a model
+  return `Nothing written: the person decided "${fact.id}" (${fact.says}). Only they change it: ask in your report, and once they say so write it with from "person".`;
+}
+
+/** Every file a task's working copy changed since it left the project's own branch, committed or not. */
+async function changedFiles(repoDir: string, copy: string | null | undefined): Promise<string[]> {
+  if (!copy || copy === repoDir || !(await isThere(copy))) return [];
+  try {
+    const main = await git(repoDir, ["rev-parse", "HEAD"]);
+    const base = await git(copy, ["merge-base", "HEAD", main]);
+    const listed = await Promise.all([
+      git(copy, ["diff", "--name-only", "-z", base], { trim: false }),
+      git(copy, ["ls-files", "--others", "--exclude-standard", "-z"], { trim: false }),
+    ]);
+    return listed.flatMap((names) => names.split("\0").filter(Boolean));
+  } catch {
+    return [];
+  }
+}

@@ -126,7 +126,7 @@ describe("the first mate's integration approval card (INF-1108)", () => {
     const card = supervisor.cards.snapshot().find((shown) => shown.id === cardId);
     expect(card).toMatchObject({ author: "host", title: "Allow Add a note on Notes?" });
     expect(card?.taskId).toBeUndefined();
-    expect(card?.body).toContain("Your first mate wants to use this action.");
+    expect(card?.body).toContain("Your GM wants to use this action.");
     expect(card?.body).toContain(ask.reason);
     expect(card?.actions.find((action) => action.default)?.label).toBe(
       INTEGRATION_APPROVAL_WORDS.once,
@@ -230,7 +230,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     );
     expect(body).toContain("<dt>Crewmate’s reason</dt><dd>Write the total the task asks for.</dd>");
     expect(body).toContain(
-      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd></dl>',
+      '<dl class="inf-asks-buttons" data-inf-ask-reach><dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd></dl>',
     );
     expect(body).toContain(
       '<p class="inf-grants-note" data-inf-ask-still>Deleting anything in it still asks. ',
@@ -388,7 +388,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
       "task: Allow for this task",
     ]);
     expect(reach(card)).toBe(
-      "<dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow here</dt><dd>The same, from any task, until removed in Settings</dd>",
+      "<dt>Only this time</dt><dd>This one request</dd><dt>Allow for this task</dt><dd>Any add or change in this project</dd><dt>Always allow here</dt><dd>The same, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
     );
   });
 
@@ -420,7 +420,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
         "always: Always allow here",
       ]);
       expect(reach(card)).toBe(
-        "<dt>Always allow here</dt><dd>Any add or change in octo/meterlab, from any task, until removed in Settings</dd>",
+        "<dt>Always allow here</dt><dd>Any add or change in octo/meterlab, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
       );
     }
   });
@@ -429,7 +429,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     const { always: _place, ...older } = ask;
     expect(labels(integrationApprovalCard(older, task))).toContain("always: Always allow");
     expect(reach(integrationApprovalCard(older, task))).toContain(
-      "<dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings</dd>",
+      "<dt>Always allow</dt><dd>Every use of this action, from any task, until removed in Settings. A task that only answers still asks before a change</dd>",
     );
     // The service sends a read's ask without `always`: its Always allow keeps the whole action.
     const read: IntegrationAsk = {

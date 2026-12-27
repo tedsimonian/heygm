@@ -974,6 +974,81 @@ export type HostCapabilities = {
    * Node. Absent, a file is set aside in the core's own process.
    */
   readonly setAsideProcess?: HostChildSpawner;
+  /**
+   * Hidden pages of their own for testing web games (docs/playtest.md, "Web
+   * games"). Absent, a web game cannot be tested here.
+   */
+  readonly playtestPages?: HostPlaytestPages;
+  /** What a test of a Windows program needs of the desktop (docs/playtest.md, "Windows games"); absent elsewhere. */
+  readonly gameDesktop?: HostGameDesktop;
+};
+
+/** A window as the system names it; a long name is a bigint, and no reader shortens it. */
+export type HostWindowId = number | bigint;
+
+/** A window's own content, where it is on the screen. */
+export type HostGameWindow = {
+  id: HostWindowId;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+/** The desktop as a test of a Windows program uses it: it does what it is asked and decides nothing. */
+export type HostGameDesktop = {
+  /** How long the keyboard and mouse have been still. */
+  idleMs: () => number;
+  /** Ties a program and all it starts to this app, so they end with it. */
+  hold: (pid: number) => {
+    pids: () => number[];
+    memoryMb: () => number | null;
+    end: () => void;
+  };
+  biggestWindow: (pids: readonly number[]) => HostGameWindow | null;
+  area: (window: HostWindowId) => HostGameWindow | null;
+  /** The program whose window has the keyboard; 0 when none has. */
+  frontPid: () => number;
+  /** Asks for the front; `insist` also when the system keeps it for the program in use. */
+  bringToFront: (window: HostWindowId, insist: boolean) => void;
+  /** Windows says the window stopped answering. */
+  hung: (window: HostWindowId) => boolean;
+  askToClose: (window: HostWindowId) => void;
+  key: (key: { virtualKey: number; extended: boolean }, down: boolean) => void;
+  pointer: (x: number, y: number) => void;
+  button: (down: boolean) => void;
+  pointerAt: () => { x: number; y: number } | null;
+  /** Ends any hold on the mouse, and puts its pointer back where one is given. */
+  freeMouse: (back: { x: number; y: number } | null) => void;
+  camera: (
+    width: number,
+    height: number,
+  ) => {
+    /** The screen from this corner, four bytes a pixel: blue, green, red and one unused. */
+    take: (x: number, y: number, into: Buffer) => Promise<void>;
+    close: () => Promise<void>;
+  };
+  /** The graphics card that draws the desktop, as Windows names it. */
+  graphics: () => string;
+};
+
+/** One hidden page that plays a web game: in-memory site data, no app bridge, no permission. */
+export type HostPlaytestPage = {
+  /** One command of the browser's own protocol, to this page alone. */
+  send: (method: string, params?: Record<string, unknown>) => Promise<unknown>;
+  onEvent: (listener: (method: string, params: Record<string, unknown>) => void) => void;
+  /** The page crashed or was closed by something else. */
+  onGone: (listener: () => void) => void;
+  close: () => Promise<void>;
+};
+
+export type HostPlaytestPages = {
+  open: (input: {
+    width: number;
+    height: number;
+    /** Asked before every request the page makes; false refuses it. */
+    allow: (url: string) => boolean;
+  }) => Promise<HostPlaytestPage>;
 };
 
 /** A child process the core talks to by messages and may kill at any moment. */

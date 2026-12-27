@@ -93,8 +93,6 @@
         "release-notes/pictures/pinned-stars-more-room-dark.webp",
         "release-notes/pictures/pinned-stars-more-room-light.webp",
         "scripts/generate-phone-scene.ts",
-        "src/renderer/src/character/crew/fixedStars.test.ts",
-        "src/renderer/src/character/crew/fixedStars.ts",
         "tests/fixtures/crew-orbits/fixed-stars-settings.json"
       ]
     },

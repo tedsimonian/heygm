@@ -62,6 +62,7 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { playtestHandlers } from "./dispatcher/playtestHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
@@ -69,6 +70,7 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { storyHandlers } from "./dispatcher/storyHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -76,6 +78,8 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { firstVersionTask } from "./game/firstVersion";
+import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -539,6 +543,32 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:repos:batch-answer": (repoId, answer) => services.batches.answerOrThrow(repoId, answer),
     "inf:repos:batch-control": (repoId, control, wake?: boolean) =>
       services.batches.controlOrThrow(repoId, control, wake),
+    // The path from an idea to a finished game (docs/game-path.md).
+    "inf:game:list": () => services.gamePaths.list(),
+    "inf:game:open": (repoId) => services.gamePaths.open(repoId),
+    "inf:game:start": (repoId, spec) => services.gamePaths.start(repoId, spec),
+    "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
+    "inf:game:memory": () => services.gameMemories.read(),
+    "inf:game:remember": (change) => services.gameMemories.change(change),
+    "inf:game:first-version": async (repoId) => {
+      // Leaving keeps the answers in the project's history, so the task's working copy has them.
+      const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
+        repoId,
+      });
+      return { taskId };
+    },
+    "inf:game:small-change": async (repoId, words) => {
+      await services.gamePaths.change(repoId, { leave: true });
+      const { taskId } = await services.supervisor.intake.commission({
+        ...smallChangeTask(words),
+        repoId,
+      });
+      return { taskId };
+    },
+    "inf:game:add-picture": (repoId, path, mine) =>
+      services.gamePaths.addPicture(repoId, path, mine),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {
@@ -885,6 +915,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     ...starHandlers(services),
+    ...playtestHandlers(services),
 
     "inf:settings:listings:get": (fresh) => services.listings.view(fresh),
 
@@ -1051,6 +1082,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:retention:kept-files:computers": () => services.keptFiles.computers(),
 
     ...knowledgeHandlers(services),
+    ...storyHandlers(services),
 
     // The feed is a view (task-system P3): the record's own feed-worthy
     // timeline events merged with the few task-less activity lines.
@@ -1220,11 +1252,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const name = services.flagship.providerNameOf(model.provider);
         throw new Error(
           account
-            ? (services.flagship.ineligibilityReason(account.id) ??
-                `${name} cannot run your first mate.`)
+            ? (services.flagship.ineligibilityReason(account.id) ?? `${name} cannot run your GM.`)
             : providerServesRole(model.provider, "firstmate")
               ? `${name} is not connected.`
-              : `${name} cannot run your first mate.`,
+              : `${name} cannot run your GM.`,
         );
       }
       // Choosing a checked custom model is the explicit seat placement. Its
@@ -1370,8 +1401,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // the orchestrator to an account its seat cannot stand on.
       if (accountId !== null && !services.flagship.isEligible(accountId)) {
         throw new Error(
-          services.flagship.ineligibilityReason(accountId) ??
-            "That account cannot run your first mate.",
+          services.flagship.ineligibilityReason(accountId) ?? "That account cannot run your GM.",
         );
       }
       // The seat stands on an account of its model's provider; any other
@@ -1387,7 +1417,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ) {
         const name = services.flagship.providerNameOf(provider ?? "");
         throw new Error(
-          `${services.flagship.labelOf(accountId) ?? "That account"} is a ${name} account, and your first mate answers with ${services.flagship.providerNameOf(model.provider)}. Choose a ${name} model for your first mate first.`,
+          `${services.flagship.labelOf(accountId) ?? "That account"} is a ${name} account, and your GM answers with ${services.flagship.providerNameOf(model.provider)}. Choose a ${name} model for your GM first.`,
         );
       }
       services.settings.setFirstmateAccount(accountId);

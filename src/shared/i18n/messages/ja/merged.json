@@ -8,7 +8,7 @@
   "mergedChangeSkippingRules": "{place} でブランチルールをスキップして {change} をマージしました",
   "mergedChangeWhereItLives": "プロジェクトの保管先で {change} をマージしました",
   "mergedChangeWithFailedChecks": "{place} で失敗したチェックのまま {change} をマージしました",
-  "mergedFiledNoShownStep": "クリックしたマージカードにはマージ後の手順が書かれていましたが、マージではどれも登録されませんでした: {steps}。一等航海士に伝えました。",
+  "mergedFiledNoShownStep": "クリックしたマージカードにはマージ後の手順が書かれていましたが、マージではどれも登録されませんでした: {steps}。GMに伝えました。",
   "mergedInCommit": "コミット {commit} でマージしました",
   "mergedInPull": "プルリクエスト {change} でマージしました",
   "mergedOn": "{place} でマージしました",

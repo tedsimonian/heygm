@@ -269,14 +269,16 @@ export function mergeGate(
       ? record.delivery?.mergeReviews?.find((item) => item.id === scope.review)?.headSha
       : (record.delivery?.headSha ?? record.delivery?.presentation?.completion?.head));
   const decision = read?.head === at ? read : undefined;
-  const ask =
-    decision && answerAsks(decision) ? (decision.start?.id ?? decision.direction?.id) : undefined;
+  const id = decision?.start?.id ?? decision?.direction?.id;
+  // i18n-exempt: a merge-tool refusal, served to the caller
+  const unsure = "HeyGM could not tell whether a standing direction covers it";
+  const ask = decision && answerAsks(decision) ? (id ? `d:${id}` : unsure) : undefined;
   const grant =
     actor === "app" &&
     decision?.direction &&
     decision.choice === `merge:d:${decision.direction.id}` &&
     scope?.decision === decision.row;
-  const asks = asksFirst ?? open?.asksFirst ?? (ask ? `d:${ask}` : undefined);
+  const asks = asksFirst ?? open?.asksFirst ?? ask;
   const permitted = typeof scope?.decision === "number" ? grant : host.taskAutonomy(record.id);
   if (!hold && !asks && !open?.held && permitted) return undefined;
   const task = { id: record.id, key: record.key || record.id, title: record.title };

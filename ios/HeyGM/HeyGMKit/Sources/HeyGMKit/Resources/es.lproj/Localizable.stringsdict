@@ -1634,11 +1634,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld paso más sin empezar · tu primer oficial sigue funcionando en %1$@</string>
+      <string>%2$ld paso más sin empezar · tu GM sigue funcionando en %1$@</string>
       <key>many</key>
-      <string>%2$ld pasos más sin empezar · tu primer oficial sigue funcionando en %1$@</string>
+      <string>%2$ld pasos más sin empezar · tu GM sigue funcionando en %1$@</string>
       <key>other</key>
-      <string>%2$ld pasos más sin empezar · tu primer oficial sigue funcionando en %1$@</string>
+      <string>%2$ld pasos más sin empezar · tu GM sigue funcionando en %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1778,11 +1778,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld reparación no logró que se superaran las comprobaciones: tu primer oficial te preguntará qué hacer</string>
+      <string>%1$ld reparación no logró que se superaran las comprobaciones: tu GM te preguntará qué hacer</string>
       <key>many</key>
-      <string>%1$ld de reparaciones no lograron que se superaran las comprobaciones: tu primer oficial te preguntará qué hacer</string>
+      <string>%1$ld de reparaciones no lograron que se superaran las comprobaciones: tu GM te preguntará qué hacer</string>
       <key>other</key>
-      <string>%1$ld reparaciones no lograron que se superaran las comprobaciones: tu primer oficial te preguntará qué hacer</string>
+      <string>%1$ld reparaciones no lograron que se superaran las comprobaciones: tu GM te preguntará qué hacer</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -3218,11 +3218,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Tu primer oficial pide mover este repositorio. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
+      <string>Tu GM pide mover este repositorio. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
       <key>many</key>
-      <string>Tu primer oficial pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
+      <string>Tu GM pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
       <key>other</key>
-      <string>Tu primer oficial pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
+      <string>Tu GM pide mover estos repositorios. Nada se mueve hasta que hagas clic en «Aplicar traslado».</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4442,11 +4442,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta una vez al día, aproximadamente. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
       <key>many</key>
-      <string>Se ejecuta unas %1$ld de veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta unas %1$ld de veces al día. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
       <key>other</key>
-      <string>Se ejecuta unas %1$ld veces al día. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta unas %1$ld veces al día. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -4460,11 +4460,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+      <string>Revisa cada minuto sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo %2$@ por hora.</string>
       <key>many</key>
-      <string>Revisa cada %1$ld de minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+      <string>Revisa cada %1$ld de minutos sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo %2$@ por hora.</string>
       <key>other</key>
-      <string>Revisa cada %1$ld minutos sin gastar tu cuota. Cada cambio es un turno de tu primer oficial, como máximo %2$@ por hora.</string>
+      <string>Revisa cada %1$ld minutos sin gastar tu cuota. Cada cambio es un turno de tu GM, como máximo %2$@ por hora.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -4478,11 +4478,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta una vez por semana, aproximadamente. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
       <key>many</key>
-      <string>Se ejecuta unas %1$ld de veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta unas %1$ld de veces por semana. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
       <key>other</key>
-      <string>Se ejecuta unas %1$ld veces por semana. Cada ejecución es un turno de tu primer oficial, aunque nada haya cambiado.</string>
+      <string>Se ejecuta unas %1$ld veces por semana. Cada ejecución es un turno de tu GM, aunque nada haya cambiado.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con este inicio de sesión.</string>
+      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con este inicio de sesión.</string>
       <key>many</key>
-      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
       <key>other</key>
-      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+      <string>La computadora del GM. Tu GM y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -5846,11 +5846,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Tu primer oficial responde desde %2$@, y su modelo necesita una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
+      <string>Tu GM responde desde %2$@, y su modelo necesita una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
       <key>many</key>
-      <string>Tu primer oficial responde desde %2$@, y sus %1$ld de modelos necesitan una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
+      <string>Tu GM responde desde %2$@, y sus %1$ld de modelos necesitan una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
       <key>other</key>
-      <string>Tu primer oficial responde desde %2$@, y sus %1$ld modelos necesitan una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
+      <string>Tu GM responde desde %2$@, y sus %1$ld modelos necesitan una comprobación nueva. Comprobar puede usar tokens facturables y solo envía texto de prueba, nunca tu trabajo.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -5887,6 +5887,42 @@
       <string>%1$ld esperando en otros proyectos</string>
       <key>other</key>
       <string>%1$ld esperando en otros proyectos</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>No se encontró ninguna contradicción. Leyó %1$ld página aprobada.</string>
+      <key>many</key>
+      <string>No se encontró ninguna contradicción. Leyó %1$ld de páginas aprobadas.</string>
+      <key>other</key>
+      <string>No se encontró ninguna contradicción. Leyó %1$ld páginas aprobadas.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld cosa espera tu visto bueno</string>
+      <key>many</key>
+      <string>%1$ld de cosas esperan tu visto bueno</string>
+      <key>other</key>
+      <string>%1$ld cosas esperan tu visto bueno</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

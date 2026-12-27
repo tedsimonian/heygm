@@ -1,0 +1,1 @@
+I want to make a little game for my daughter, she is 8. A cat catches falling fish, and it slowly gets harder. She should be able to play it on my laptop or on her tablet from a web link. I can't code. Please make the first version.

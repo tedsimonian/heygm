@@ -134,7 +134,7 @@ describe("PanelReadFailures", () => {
     expect(h.heard).toHaveLength(2);
   });
 
-  it("answers the captain's Ask the first mate once per failing read", () => {
+  it("answers the captain's Ask the GM once per failing read", () => {
     const h = harness();
     h.failures.failed(PANEL, JOB, LIMIT, HOUR);
     expect(h.failures.ask(PANEL)).toEqual([]);

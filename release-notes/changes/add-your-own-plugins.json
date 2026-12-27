@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "add-your-own-plugins",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Bring your own skills and plugins",
+      "body": "Paste the address of a skill or plugin in Settings, Runbooks, even one made for another AI tool. HeyGM checks it and shows you a card: the skills it brings, the programs inside, the outside tools it wants, what is left out, and about how many tokens it costs. Nothing is added until you say yes, and you can remove it in the same place.",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "The website's own work adds a page about plugins.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

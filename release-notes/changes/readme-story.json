@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "readme-story",
+      "reason": "Repository README only: it now tells why HeyGM was made and what it is being built to do; app behavior is unchanged."
+    }
+  ]
+}

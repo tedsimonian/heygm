@@ -159,7 +159,8 @@ export class FirstmateLane {
         (row.facts?.kind === "captain-start" && row.facts.move === "start") ||
         (row.facts?.kind === "firstmate-task-handed" && row.facts.by === "captain"),
     );
-    if (waited < this.coalesceMs && !waiting) {
+    // A row saved while this computer's clock was ahead seems to come later than now: it has waited enough.
+    if (waited >= 0 && waited < this.coalesceMs && !waiting) {
       this.scheduleCoalesceDrain(this.coalesceMs - waited);
       return;
     }
@@ -249,7 +250,7 @@ export class FirstmateLane {
       if (!this.directionsBlocked) {
         this.host.options.broadcastEvent({
           type: "firstmate_note",
-          text: "Your first mate has paused new work because standing directions could not be read. Your saved work is unchanged.",
+          text: "Your GM has paused new work because standing directions could not be read. Your saved work is unchanged.",
         });
         this.directionsBlocked = true;
       }

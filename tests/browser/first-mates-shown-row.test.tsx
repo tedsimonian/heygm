@@ -7,8 +7,8 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Settings -> Devices, Your first mates (design skill components/devices/
- * DevicesTab, "Your first mates"). The captain's asks: "make the distinction
+ * Settings -> Devices, Your GMs (design skill components/devices/
+ * DevicesTab, "Your GMs"). The captain's asks: "make the distinction
  * between the active one and inactive one more clear", then "the active one
  * should remain normal, while inactive ones use gray" and "the show button
  * should say switch". The shown row keeps its bright name and the only

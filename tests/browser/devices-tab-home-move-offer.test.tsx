@@ -21,7 +21,7 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Runs your first mate, a switch on a computer's row in Settings -> Devices
+ * Runs your GM, a switch on a computer's row in Settings -> Devices
  * (docs/devices.md, "Moving the first mate"; design skill
  * components/devices/DevicesTab, "What a computer can do"): turning it on
  * for another computer opens that computer's Ready list, which keeps Move
@@ -49,7 +49,7 @@ function runsSwitch(id: string): HTMLButtonElement | null {
   );
 }
 
-test("Runs your first mate opens the move's Ready list, and Move now stays off while a gap blocks it", async () => {
+test("Runs your GM opens the move's Ready list, and Move now stays off while a gap blocks it", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
   // An older computer in reach, one out of reach, and one in reach on this version.
@@ -72,7 +72,7 @@ test("Runs your first mate opens the move's Ready list, and Move now stays off w
   await openWindow(bridge);
   await openDevices();
 
-  // Section: Runs your first mate stands off on the computer's row, beside Can run your first mate.
+  // Section: Runs your GM stands off on the computer's row, beside Can run your GM.
   await selectDevice("box");
   await shown('[data-device-row="box"]');
   const runs = runsSwitch("box");

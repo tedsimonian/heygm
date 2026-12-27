@@ -28,17 +28,20 @@ import type { IntegrationSettingsStore } from "../integrations/store";
 
 /**
  * Bind a yes to what the tool says it does, including MCP's read-only and
- * destructive marks. An unmarked action keeps the shape a yes saved before
- * the destructive mark holds.
+ * destructive marks and the app's own paid mark. An unmarked action keeps
+ * the shape a yes saved before the marks holds.
  */
 export function actionSignature(spec: IntegrationActionSpec): string {
   return signatureOf(spec.description, spec);
 }
 
 function signatureOf(description: string, spec: IntegrationActionSpec): string {
-  return JSON.stringify(
-    spec.destructive ? [description, spec.effect, "destructive"] : [description, spec.effect],
-  );
+  return JSON.stringify([
+    description,
+    spec.effect,
+    ...(spec.destructive ? ["destructive"] : []),
+    ...(spec.paid ? ["paid"] : []),
+  ]);
 }
 
 /**
@@ -63,6 +66,7 @@ export function scopeOf(spec: IntegrationActionSpec, input: unknown): Integratio
  * whole action (undefined) for a read or an action whose kind names no
  * place; no lasting yes for a removal or a change to the container itself,
  * whichever kind declares it (rule R6 of the one consent check's plan);
+ * none for a paid action;
  * otherwise the place alone (the captain's pick "The same place only; the
  * whole action stays a Settings choice"), which outside a container is the
  * exact place, such as a forge's method and path (the captain's pick "Let
@@ -72,6 +76,7 @@ export function lastingYes(
   spec: IntegrationActionSpec,
   scope: IntegrationScope,
 ): IntegrationAsk["always"] {
+  if (spec.paid) return "none";
   if (spec.effect === "reads" || !spec.scope) return undefined;
   if (scope.place && (scope.place.removes || scope.place.size === "container")) return "none";
   return "place";
@@ -129,7 +134,7 @@ export class IntegrationYeses {
     spec: IntegrationActionSpec,
     reads: Pick<IntegrationSettingsStore, "approvals"> = this.store,
   ): boolean {
-    return reads.approvals()[ref]?.[spec.name] === actionSignature(spec);
+    return !spec.paid && reads.approvals()[ref]?.[spec.name] === actionSignature(spec);
   }
 
   /** Whether the action's own Settings rule or its group's standing rule allows it. */

@@ -78,7 +78,7 @@ async function seeded(): Promise<{ userDataDir: string; transcript: string }> {
   for (const ci of ["pending", "pending", "green"] as const) {
     seedDelivery(tasks, ID, { ci, prNumber: 977 }, { kind: "ci", text: `CI ${ci}` });
   }
-  tasks.note(ID, "The captain approved merging #977.", { news: true });
+  tasks.note(ID, "The user approved merging #977.", { news: true });
   // INF-125: a historical fixture's unavailable live boundary remains explicit, not a pass.
   const head = "a".repeat(40);
   tasks.delivery.recordLiveValidation(

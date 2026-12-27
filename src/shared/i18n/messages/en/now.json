@@ -140,7 +140,7 @@
   "nowPanelBoardTileActions": "{key} actions",
   "nowPanelBoardTileFoundOn": "found on {key}",
   "nowPanelBoardTilePartOf": "part of {key}",
-  "nowPanelBoardTileVerdict": "First mate: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Lists it under its state in Tasks again · at once",
   "nowPanelBoardUnqueueLabel": "Back to backlog",
   "nowPanelBoardViewAsks": "Your asks",
@@ -174,7 +174,7 @@
     "one": "{count} could not start",
     "other": "{count} could not start"
   },
-  "nowPanelRowFirstmate": "first mate",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "found on {key}",
   "nowPanelRowHeld": "held",
   "nowPanelRowMaintainers": "maintainers",

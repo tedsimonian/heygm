@@ -109,7 +109,7 @@ function repository(id: string) {
 }
 type Repository = ReturnType<typeof repository>;
 
-/** A runbook folder's files: a manifest with a first-mate guide and one crew section served to every task. */
+/** A runbook folder's files: a manifest with a GM guide and one crew section served to every task. */
 function runbookFiles(
   folder: string,
   words: { crew: string; guide?: string },
@@ -213,7 +213,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
     zone: () => "America/Los_Angeles",
   });
   const read = (repo: Repository) => reader.read(repo.id, { fetch: false });
-  /** The captain's click on the add card raised last for `id`: Add it, as the host op sends it. */
+  /** The user's click on the add card raised last for `id`: Add it, as the host op sends it. */
   const addIt = async (id: string, on = projectRunbooks) => {
     const card = cards.findLast((one) => one.id.endsWith(id.replace("@", "-")));
     const action = card?.actions.find((one) => one.id === "add");
@@ -299,7 +299,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(card?.title).toBe("Add Release?");
     expect(card?.meta).toBe(`harbour ${harbour.head().slice(0, 12)}`);
     expect(card?.body).toContain(".heygm/runbooks/release at");
-    expect(card?.body).toContain("Your first mate's guides and the tasks of Harbour");
+    expect(card?.body).toContain("Your GM's guides and the tasks of Harbour");
     await w.addIt(id);
     expect(w.view(id)).toMatchObject({ enabled: true });
     expect(w.crewText("harbour")).toContain("Tag each release from main.");

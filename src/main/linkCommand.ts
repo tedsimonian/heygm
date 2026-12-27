@@ -53,7 +53,7 @@ export const LINK_WORDS = {
     "Quit it and start it again, then run this again.",
   ],
   controls: [
-    `HeyGM here controls your first mate on another ${COMPUTER.one}.`,
+    `HeyGM here controls your GM on another ${COMPUTER.one}.`,
     `Make the link on that ${COMPUTER.one} instead.`,
   ],
   refused: (reason: string) => [`HeyGM here could not make a link: ${reason}`],

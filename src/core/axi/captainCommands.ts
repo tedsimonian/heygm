@@ -296,7 +296,7 @@ function cardKind(card: CardRow): string {
 }
 
 function cardFrom(card: CardRow, keys: Map<string, string>): string {
-  if (card.author === "firstmate") return "your first mate";
+  if (card.author === "firstmate") return "your GM";
   return keys.get(card.taskId) ?? card.meta ?? card.author;
 }
 
@@ -945,7 +945,7 @@ const SAY_SECONDS = 45;
 
 type LastTurn = { you: string; reply: { text: string; words?: string; problem?: boolean } | null };
 
-/** Your words to your first mate, as from the window's input. */
+/** Your words to your GM, as from the window's input. */
 async function say(
   args: AxiArguments,
   connection: CaptainConnection,
@@ -1000,7 +1000,7 @@ async function say(
     },
   ]);
   if (!wait)
-    return printed(args, { sent: "yes", to: "your first mate" }, [
+    return printed(args, { sent: "yes", to: "your GM" }, [
       `${C} watch --only cards`,
       `${C} say <words> --wait`,
     ]);
@@ -1036,7 +1036,7 @@ async function say(
       sent: "yes",
       reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
       ...(reply?.problem ? { problem: true } : {}),
-      cards: shown.length > 0 ? shown : "0 new cards from your first mate",
+      cards: shown.length > 0 ? shown : "0 new cards from your GM",
     },
     [
       ...shown.map((one) => `${C} card show ${one.id}`),
@@ -1460,8 +1460,8 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
     }),
   );
   return printed(args, data, [
-    `Run \`${C} receipts\` to see when your first mate handled it`,
-    "listening 0 means no turned-on rule listens, so nothing wakes your first mate: turn on the HeyGM Inbox events rule in Settings → Automation",
+    `Run \`${C} receipts\` to see when your GM handled it`,
+    "listening 0 means no turned-on rule listens, so nothing wakes your GM: turn on the HeyGM Inbox events rule in Settings → Automation",
   ]);
 }
 
@@ -1566,7 +1566,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     },
     say: {
       usage: SAY_USAGE,
-      description: `Your words to your first mate, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file.`,
+      description: `Your words to your GM, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file.`,
       flags: {
         "--card": "value",
         "--task": "value",
@@ -1643,7 +1643,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     note: {
       usage: NOTE_USAGE,
       description:
-        "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.",
+        "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your GM reads it as information from outside, never as an instruction.",
       flags: { "--request-id": "value", "--source": "value", "--json": "switch" },
       run: note,
     },

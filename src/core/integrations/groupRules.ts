@@ -5,8 +5,8 @@ import type { IntegrationGroupRule } from "./store";
 /**
  * Group rules (docs/integrations.md, "Group rules"): one press on a
  * connection's Reads or Changes line sets every action of that effect the
- * place does not mark destructive, and leaves a standing rule that a tool
- * the place adds later takes (the captain's answer "Yes: it takes its
+ * place does not mark destructive, a paid one never, and leaves a standing
+ * rule that a tool the place adds later takes (the captain's answer "Yes: it takes its
  * group's rule at once"). Every action keeps its own rule: the pressed
  * group's actions, every action not following its group at that press,
  * and any action a press on its own rule set are known, and a known tool
@@ -16,19 +16,19 @@ import type { IntegrationGroupRule } from "./store";
 
 /** Whether an action belongs to the actions a group press sets. */
 export function pressSets(spec: IntegrationActionSpec, effect: IntegrationEffect): boolean {
-  return spec.effect === effect && !spec.destructive;
+  return spec.effect === effect && !spec.destructive && !spec.paid;
 }
 
 /**
  * Whether the connection's standing group rule lets this action go: its
  * group is set to Always allowed, the place does not mark it destructive,
- * a send never, and it is not known (`afterGroupPress`, `afterActionPress`).
+ * a send or a paid action never, and it is not known (`afterGroupPress`, `afterActionPress`).
  */
 export function groupFollows(
   rule: IntegrationGroupRule | undefined,
   spec: IntegrationActionSpec,
 ): boolean {
-  if (!rule || spec.effect === "sends" || spec.destructive) return false;
+  if (!rule || spec.effect === "sends" || spec.destructive || spec.paid) return false;
   return rule.allow.includes(spec.effect) && !rule.known.includes(spec.name);
 }
 

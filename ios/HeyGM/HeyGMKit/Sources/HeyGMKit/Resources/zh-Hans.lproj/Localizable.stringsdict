@@ -1274,7 +1274,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>还有 %2$ld 个步骤未开始 · 你的大副会在 %1$@ 上继续运行</string>
+      <string>还有 %2$ld 个步骤未开始 · 你的 GM 会在 %1$@ 上继续运行</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1386,7 +1386,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld 次修复仍未让检查通过——你的大副会问你接下来怎么办</string>
+      <string>%1$ld 次修复仍未让检查通过——你的 GM 会问你接下来怎么办</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2506,7 +2506,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。</string>
+      <string>你的 GM 请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3458,7 +3458,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每天约运行 %1$ld 次。即使没有变化，每次运行也是大副的一轮。</string>
+      <string>每天约运行 %1$ld 次。即使没有变化，每次运行也是 GM 的一轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3472,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每 %1$ld 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 %2$@ 轮。</string>
+      <string>每 %1$ld 分钟查看一次，不占用你的额度。每次变化是 GM 的一轮，每小时最多 %2$@ 轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3486,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每周约运行 %1$ld 次。即使没有变化，每次运行也是大副的一轮。</string>
+      <string>每周约运行 %1$ld 次。即使没有变化，每次运行也是 GM 的一轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +3920,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 %2$@。</string>
+      <string>GM 所在的电脑。每台电脑上的 GM 和船员都通过这里的登录访问 %2$@。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4550,7 +4550,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副通过 %2$@ 应答，它的 %1$ld 个模型需要重新检查一次。检查可能产生计费的 token 用量，且只发送测试文本，绝不发送你的工作。</string>
+      <string>你的 GM 通过 %2$@ 应答，它的 %1$ld 个模型需要重新检查一次。检查可能产生计费的 token 用量，且只发送测试文本，绝不发送你的工作。</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -4579,6 +4579,34 @@
       <string>ld</string>
       <key>other</key>
       <string>其他项目有 %1$ld 个等你处理</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>没有发现矛盾。已读 %1$ld 个批准的页面。</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 项等待你批准</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

@@ -1,0 +1,21 @@
+{
+  "name": "Dead Air",
+  "answers": {
+    "way": "idea",
+    "levels": { "design": "little", "code": "never", "art": "never", "release": "never" },
+    "purpose": "show",
+    "hours": "few",
+    "platforms": ["web"],
+    "gameLanguages": ["en"],
+    "pitch": "You host a late night radio phone-in and choose what to say to the callers. One of them is a bit off and how the night ends depends on you.",
+    "genre": "story",
+    "feelings": ["tense", "curious", "moved"],
+    "features": ["story_choices"],
+    "retry": "You don't really fail, the night just goes worse and you get a different ending.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": { "kind": "none" }
+  }
+}

@@ -154,7 +154,7 @@
   "nowPanelBoardTileActions": "Действия с задачей {key}",
   "nowPanelBoardTileFoundOn": "найдена в задаче {key}",
   "nowPanelBoardTilePartOf": "часть задачи {key}",
-  "nowPanelBoardTileVerdict": "Старпом: {verdict}",
+  "nowPanelBoardTileVerdict": "GM: {verdict}",
   "nowPanelBoardUnpinDetail": "Снова показывает её в списке задач по состоянию · сразу",
   "nowPanelBoardUnqueueLabel": "Вернуть в бэклог",
   "nowPanelBoardViewAsks": "Ваши просьбы",
@@ -190,7 +190,7 @@
     "many": "{count} сбоев запуска",
     "other": "{count} сбоя запуска"
   },
-  "nowPanelRowFirstmate": "старпом",
+  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "найдена в задаче {key}",
   "nowPanelRowHeld": "задержана",
   "nowPanelRowMaintainers": "сопровождающие",

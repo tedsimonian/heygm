@@ -39,6 +39,10 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GameMemories } from "./game/gameMemories";
+import { GameNotebook } from "./game/gameNotebook";
+import { GameNotebookReads } from "./game/gameNotebookReads";
+import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -85,6 +89,7 @@ import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
+import { Playtests } from "./playtest/playtests";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -122,6 +127,7 @@ import { DecisionStore } from "./storage/decisionStore";
 import { usageReads } from "./storage/homeUsage";
 import { readLiveTasksAhead } from "./storage/liveTasksAhead";
 import { startReadsAhead } from "./storage/startReads";
+import { startHomeStory } from "./story/homeStory";
 import { startHomeTailscale } from "./tailscale/homeTailscale";
 import { CrewLiveText } from "./tasks/crewTranscript";
 import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
@@ -637,8 +643,15 @@ async function buildServices(
   };
   const source = () => readSelfSource(sourceLocation);
   const selfSourceDir = runbookSource;
+  const playtests = new Playtests({
+    file: paths.playtestFile,
+    pages: host.playtestPages,
+    desktop: host.gameDesktop,
+    changed: (view) => emit("inf:playtest:changed", view),
+  });
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
+    playtests,
     holdUpdates: () => holdUpdates(),
     tasks,
     repos,
@@ -691,6 +704,7 @@ async function buildServices(
     keysReady,
     gateway: githubGateway,
     tasks,
+    paidJobLimit: () => settings.getPaidJobLimit(),
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
@@ -738,21 +752,46 @@ async function buildServices(
   });
   const { personal, panelMounts } = homePersonal;
   startTimings.mark("personal-workspace");
-  const { decisions, moveDecisionKeys, programQuestions, classifier } = startHomeQuestions({
-    mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+  const { decisions, moveDecisionKeys, programQuestions, classifier, questionModels } =
+    startHomeQuestions({
+      mergeUseOff: () => ledger.endMergeDecisions(ticker.now()),
+      paths,
+      standIns,
+      settings,
+      secrets: integrationKeys,
+      vault,
+      auth,
+      routing: homeRouting,
+      quota,
+      sessionFactories,
+      noteCutOff,
+      recordUsage,
+      broadcastEvent,
+    });
+  const story = startHomeStory({
+    db,
     paths,
-    standIns,
     settings,
-    secrets: integrationKeys,
+    repos,
+    tasks,
     vault,
-    auth,
-    routing: homeRouting,
-    quota,
-    sessionFactories,
-    noteCutOff,
+    baseRuntime: auth.modelRuntime,
+    models: questionModels,
+    nameOf: (model) => slots.labelOf(model) ?? model.id,
+    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
-    broadcastEvent,
+    emit,
+    now: ticker.now,
   });
+  const gameNotebook = new GameNotebook({
+    repos,
+    reads: new GameNotebookReads(db),
+    atWork: (repoId) =>
+      tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
+    tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
+    now: ticker.now,
+  });
+  void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,
     paths,
@@ -920,6 +959,8 @@ async function buildServices(
     ...taskReads,
     cardStore,
     knowledge,
+    story,
+    gameNotebook,
     inbox,
     router,
     auth,
@@ -1046,21 +1087,22 @@ async function buildServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  const { pluginInstaller, listings, removePanel, removeRunbook } = await startHomePlugins({
-    pluginRecords,
-    runbooks,
-    projectRunbooks,
-    projectPanels,
-    paths,
-    personalStore,
-    supervisor,
-    broadcastEvent,
-    personal,
-    preferences,
-    tasks,
-    ticker,
-    listingsUrl: standIns.listingsUrl,
-  });
+  const { pluginInstaller, listings, removePanel, removeRunbook, addPlugin } =
+    await startHomePlugins({
+      pluginRecords,
+      runbooks,
+      projectRunbooks,
+      projectPanels,
+      paths,
+      personalStore,
+      supervisor,
+      broadcastEvent,
+      personal,
+      preferences,
+      tasks,
+      ticker,
+      listingsUrl: standIns.listingsUrl,
+    });
   startTimings.mark("crew-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
     repos,
@@ -1223,6 +1265,7 @@ async function buildServices(
     tasks,
     batches,
     knowledge,
+    story,
     scheduler,
     keptJobs: placed.keptJobs,
     selfSourceDir,
@@ -1558,6 +1601,7 @@ async function buildServices(
     ticker,
     step,
     jobs,
+    stopGameChecks: () => changeDelivery.games.dispose(),
     shellGroups,
     providerViews,
     computerPort,
@@ -1617,6 +1661,7 @@ async function buildServices(
     personal,
     removePanel,
     removeRunbook,
+    addPlugin,
     listings,
     panelMounts,
     get browsers() {
@@ -1628,6 +1673,8 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
+    gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
+    gameMemories: new GameMemories(paths.gameMemoryFile),
     projectSetups,
     projectContributions,
     projectChanges,
@@ -1661,6 +1708,7 @@ async function buildServices(
     liveVoice,
     calls,
     images,
+    playtests,
     forgeChanges: forges.changes,
     homeForges: forges,
     forgeAccountToAdd: forges.accountToAdd,
@@ -1686,6 +1734,7 @@ async function buildServices(
     cardLinkInput,
     activity,
     knowledge,
+    story,
     updateChecker,
     adminSteps: new HomeAdminSteps({
       host,

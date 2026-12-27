@@ -40,6 +40,18 @@ const WORK_REQUEST: ActionException = [
 // i18n-exempt: an inventory reason the channel parity test reads, never shown
 const CARD_CLICKS: ActionException = ["consent", "Captain card clicks"];
 
+// i18n-exempt: an inventory reason the channel parity test reads, never shown
+const PLAYTEST_CONSENT: ActionException = [
+  "consent",
+  "The person's own yes to looking for engines and running games on their computer (docs/playtest.md)",
+];
+
+// i18n-exempt: an inventory reason the channel parity test reads, never shown
+const STORY_WORDS: ActionException = [
+  "window",
+  "The person's own words on the Story screen; an agent changes a story only by suggesting through the story tool",
+];
+
 /** Operations which are not app settings, with the reason they stay outside the table. */
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
 export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionException>> = {
@@ -130,6 +142,30 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
+  "inf:game:start": [
+    "not-a-setting",
+    "The person starts their game's own plan, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:change": [
+    "not-a-setting",
+    "The person's own answers about their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:remember": [
+    "not-a-setting",
+    "The person's own choices for their next games, kept and forgotten on the path's own screen (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:first-version": [
+    "not-a-setting",
+    "The person asks for their game's first version, which starts a task (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:small-change": [
+    "not-a-setting",
+    "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:add-picture": [
+    "not-a-setting",
+    "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
+  ],
   "inf:repos:offer-folder": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
@@ -149,6 +185,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:cards:reply": ["not-a-setting", "Conversation, not an app setting"],
   // The captain's unsent picks, words and notes on a card, kept for every window until a press or reply sends them.
   "inf:cards:draft": CARD_CLICKS,
+  "inf:playtest:look": PLAYTEST_CONSENT,
+  "inf:playtest:place": PLAYTEST_CONSENT,
+  "inf:playtest:answer": PLAYTEST_CONSENT,
+  "inf:playtest:forget": PLAYTEST_CONSENT,
   // docs/card-links.md: only the person's own Create link or Update link sends any part of a card.
   "inf:card-links:create": [
     "consent",
@@ -471,6 +511,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
+  "inf:settings:runbooks:add": [
+    "consent",
+    "Settings → Runbooks checks what the captain typed and puts up its add card, whose click alone adds it; the first mate asks the same through install_plugin",
+  ],
   "inf:settings:runbooks:remove": [
     "destructive",
     "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",
@@ -543,9 +587,40 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
   ],
+  "inf:story:outline:save": STORY_WORDS,
+  "inf:story:page:save": STORY_WORDS,
+  "inf:story:page:remove": STORY_WORDS,
+  "inf:story:page:approve": [
+    "consent",
+    "The person's own approval of a story page, which every helper then follows; an agent only suggests through the story tool",
+  ],
+  "inf:story:suggestion:answer": [
+    "consent",
+    "The person's own answer to what AI suggested for their story; no agent accepts a suggestion",
+  ],
+  "inf:story:on-purpose": [
+    "consent",
+    "The person's own word that two lines of their story do not clash; an agent cannot quiet a check",
+  ],
+  "inf:story:write": [
+    "window",
+    "Asks the writing model for a suggestion from the Story screen; the first mate suggests through its own story tool",
+  ],
+  "inf:story:check": [
+    "window",
+    "Asks the writing model to compare one page with the approved ones, for the Story screen to show; nothing is set",
+  ],
+  "inf:story:writer:set": [
+    "window",
+    "The person's pick of whose voice helps write their story, made in Settings while they compare models",
+  ],
   "inf:settings:web-search:set": [
     "consent",
     "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
+  ],
+  "inf:settings:paid-job-limit:set": [
+    "consent",
+    "The captain's own limit on what is spent with outside art and sound services before they are asked; a model cannot raise it",
   ],
   "inf:settings:image-generation:set": [
     "consent",
@@ -650,6 +725,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     app: [
       "credential",
       "The ID and secret of an app the captain registered at the server, typed into the MCP form for a browser sign-in; the first mate's add never passes it, and integration-add hands the captain the form",
+    ],
+    key: [
+      "credential",
+      "The key of the captain's own account at the server, typed into a game tool's form; the first mate's add never passes it, and integration-add hands the captain the form",
     ],
   },
   "inf:settings:appearance:set": {

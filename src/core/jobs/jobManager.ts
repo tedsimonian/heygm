@@ -118,7 +118,22 @@ export const SYNC_CAP_MS = 3000;
 
 /** Keep the tail; a command that prints megabytes keeps its last words. */
 const OUTPUT_CAP = 32_768;
+/**
+ * How much of one command's output its file takes. What a command prints past
+ * it, such as a forgotten loop, is left out up to the end the app still holds,
+ * so no command fills the disk.
+ */
+const OUTPUT_FILE_CAP_BYTES = 64 * 1024 * 1024;
 const COMMAND_EXCERPT = 80;
+
+type JobOutput = {
+  text: string;
+  truncated: boolean;
+  overflowFile?: string;
+  /** Bytes the file took, and those left out once it was full. */
+  written: number;
+  leftOut: number;
+};
 
 type RunningJob = {
   id: string;
@@ -130,7 +145,7 @@ type RunningJob = {
   windows: boolean;
   /** On Windows, the shell's birth `WindowsJobs.lead` answered: the shell leads a job of its own. */
   led?: string;
-  output: { text: string; truncated: boolean; overflowFile?: string };
+  output: JobOutput;
   /**
    * Who ended it. Its task's end (`owner`) or the app's quit: the exit is
    * not news. Its owner's stop by id (`asked`): the exit is told, as stopped.
@@ -357,13 +372,13 @@ export class JobManager {
       child,
       windows,
       ...(led === undefined ? {} : { led }),
-      output: { text: "", truncated: false },
+      output: { text: "", truncated: false, written: 0, leftOut: 0 },
     };
-    const append = (chunk: Buffer) => {
+    const append = (chunk: string) => {
       // Nobody hears an ended owner's command, and a purge has removed the
       // overflow files: its last output would write one again.
       if (job.stoppedBy === "owner") return;
-      job.output.text += chunk.toString("utf8");
+      job.output.text += chunk;
       if (job.output.text.length > OUTPUT_CAP) {
         // The live buffer only ever holds the tail (memory, not information,
         // is the constraint here); what falls off the front is not lost -
@@ -375,13 +390,14 @@ export class JobManager {
           job.id,
           this.rows?.outputDir?.(job.ownerId),
         );
-        appendOverflow(job.output.overflowFile, job.output.text.slice(0, evicted));
+        spill(job.output, job.output.overflowFile, job.output.text.slice(0, evicted));
         job.output.text = kept;
         job.output.truncated = true;
       }
     };
-    child.stdout?.on("data", append);
-    child.stderr?.on("data", append);
+    // Each stream decodes for itself: a letter of several bytes may come cut in two.
+    child.stdout?.setEncoding("utf8").on("data", append);
+    child.stderr?.setEncoding("utf8").on("data", append);
 
     return new Promise<BashOutcome>((resolve) => {
       let becameJob = false;
@@ -400,13 +416,14 @@ export class JobManager {
       };
 
       child.on("error", (error) => {
-        append(Buffer.from(`${error.message}\n`));
+        append(`${error.message}\n`);
       });
       child.on("close", (code, signal) => {
         exited = true;
         this.limited.delete(shellId);
         if (timer) clearTimeout(timer);
         this.jobs.delete(id);
+        if (job.stoppedBy !== "owner") endSpill(job.output);
         // A command that never became a job changed no job membership, and
         // each change asks the home for a presentation pass (#2093).
         if (becameJob) this.options.onChange?.();
@@ -767,7 +784,28 @@ export function killGroup(
   }
 }
 
-function renderOutput(output: { text: string; truncated: boolean; overflowFile?: string }): string {
+/** Writes output past the live buffer to its file until the file is full, then only counts it. */
+function spill(output: JobOutput, file: string, text: string): void {
+  const bytes = Buffer.byteLength(text);
+  if (output.leftOut > 0 || output.written + bytes > OUTPUT_FILE_CAP_BYTES) {
+    output.leftOut += bytes;
+    return;
+  }
+  appendOverflow(file, text);
+  output.written += bytes;
+}
+
+/** A file that filled up says what it lacks and ends with the output's own end. */
+function endSpill(output: JobOutput): void {
+  if (!output.overflowFile || output.leftOut === 0) return;
+  appendOverflow(
+    output.overflowFile,
+    // i18n-exempt: the command's output, served to the crewmate's model, which stays English
+    `\n[${output.leftOut} bytes left out here: the command printed more than this file takes]\n${output.text}`,
+  );
+}
+
+function renderOutput(output: JobOutput): string {
   const text = output.text.trimEnd();
   return output.truncated
     ? `[earlier output truncated; full output: ${output.overflowFile}]\n${text}`

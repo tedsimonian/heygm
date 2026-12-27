@@ -24,10 +24,10 @@ In a language whose frame is wider than the narrowest input, as German's is, the
 Every hint reads in the person's language, and each language's shortest form fits the narrowest input whole.
 The gated line fits the disabled input whole.
 
-Shape: one line is exactly the pill - `--prompt-height` tall, `--prompt-radius` (half of it), the send control inline on the right.
+Shape: one line is `--prompt-height` tall with the `--prompt-radius` corner on a solid `--surface-input` fill and an edge that casts `--shadow-card`, the send control inline on the right.
 The field is a textarea at `--text-md` on `--leading-body`.
 It grows one line at a time, instantly, up to 8 lines, or less when its top would reach the first mate's frame (about 6 lines at the 960 × 640 minimum window), and then scrolls inside.
-The radius stays `--prompt-radius` at every height: a pill at one line, a rounded rectangle taller.
+The radius stays `--prompt-radius` at every height: the same small corner at one line and taller.
 The shell stays clear at every height - its hairline alone, never acrylic, never blur.
 In the card overlay (`docs/card-overlay.md`) the same input hangs 12px under the pager, typed only, no wider than the card or 560px, on the overlay's pill surface (`--bg-1`, `--line-1`, `--shadow-2`) so it reads over any scene; the newest round above it stands on the same surface at `--radius-m`.
 
@@ -49,7 +49,7 @@ Per-line growth itself is instant.
 The last turn (captain's Approve and build on FI3-1089's plan: "Working…", and on INF-2483's plan: the spinning mark; drawn as INF-1770's Chat layout, the captain's Approve and build): the captain's last two messages, each with the first mate's reply, in a slot hung 10 px above the input's top edge, so they never move it; nothing else shows there, and the notices stay under the input.
 A round is the captain's words and the reply under them; the newest round sits nearest the input, and the older round 10 px above it at 50% opacity.
 The captain's words sit on the right in a soft grey bubble: `--fg-1` mixed at 8%, corners 11, 11, 4 and 11 px, padding 2 px by 10 px, `--text-sm` in `--fg-1` on a 22 px row, at most 75% of the width.
-2 px below, the reply sits on the left as plain `--text-sm` in `--fg-1` on a 20 px row, at most 80% of the width, after the first mate's mark: the app's 14 px hexagon in `--accent`, 8 px before the words.
+2 px below, the reply sits on the left as plain `--text-sm` in `--fg-1` on a 20 px row, at most 80% of the width, after the first mate's mark: the GM's console as a 14 px mark in `--accent`, 8 px before the words.
 On desktop, newest ordinary words rest at 75% `--fg-2` mixed with 25% `--fg-3`, with a 4% `--fg-1` bubble over transparent (INF-1968’s C, the captain’s Approve and build).
 Hovering a round or focusing its button lights only that round's words, never its sibling's; resting anywhere on the strip lays one `--bg-3` fill with `--radius-m` corners behind the whole strip, 6 px past it on every side (once the older has dissolved, the newest round alone, which then takes presses across its whole width); composer focus alone brightens neither.
 The newest round immediately restores ordinary words to `--fg-1` and the bubble to 8%, with no animation or timer; leaving and blurring restores rest.
