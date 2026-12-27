@@ -201,6 +201,7 @@ describe("the Claude seat on the real client", () => {
         callId: "toolu_1",
         toolName: "crew_status",
         isError: false,
+        spend: { tokens: 6 },
       },
       { type: "request_started" },
       { type: "assistant_delta", taskId: "firstmate", text: "The crew is idle." },

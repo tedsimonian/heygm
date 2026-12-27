@@ -17,6 +17,7 @@ import {
 import { repoDeliverySchema, repoSetupKindSchema } from "./repos";
 import { rigorSchema } from "./rigor";
 import { throughSchema } from "./through";
+import { toolSpendSchema } from "./toolSpend";
 import { workPostureSchema } from "./workPosture";
 
 /**
@@ -286,6 +287,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     isError: z.boolean(),
     /** Usage reported by model-powered tool work, separate from a conversational turn. */
     usage: usageSchema.optional(),
+    /** What the call put in the conversation (docs/usage.md, "Tools and skills"). */
+    spend: toolSpendSchema.optional(),
     observed: observedSchema,
   }),
   z.object({

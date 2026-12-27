@@ -550,6 +550,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:game:change": (repoId, change) => services.gamePaths.change(repoId, change),
     "inf:game:memory": () => services.gameMemories.read(),
     "inf:game:remember": (change) => services.gameMemories.change(change),
+    "inf:game:notebook": (repoId) => services.gameNotebook.open(repoId),
+    "inf:game:decide": (repoId, decision) => services.gameNotebook.decide(repoId, decision),
     "inf:game:first-version": async (repoId) => {
       // Leaving keeps the answers in the project's history, so the task's working copy has them.
       const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
@@ -1446,6 +1448,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:usage:summary": (query) => services.usage.summary(query),
     "inf:usage:tasks": (query) => services.usage.tasks(query),
     "inf:usage:task-costs": (query) => services.usage.taskCosts(query),
+    "inf:usage:tools": (query) => services.usage.tools(query),
     "inf:usage:wrapped": (query) => services.usage.wrapped(query),
     "inf:usage:reporting": () => services.usage.reporting(),
 

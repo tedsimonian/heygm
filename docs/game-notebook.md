@@ -48,6 +48,14 @@ A page that cannot be read is never written over.
 
 The first mate holds no such tool, which keeps its fixed text short: it reads the files in the project's folder and has a helper write.
 
+## The person's page
+
+**Show the decisions** in a game's step bar shows the whole notebook in place of the question (`Decisions.tsx`), one group for each area, and **Hide the decisions** goes back.
+Each decision says who made it and why.
+**Change** opens it in place: the person rewords it, gives another reason or removes it, and it becomes the person's own, which no helper changes.
+The change goes through `GameNotebook.decide` (`inf:game:decide`), with the same one writer, commit and notices as a helper's.
+It names the revision the person saw: when the page moved on, nothing is written, the newest words show above the person's own, and saving again is their answer.
+
 ## Who hears of a change
 
 `tellThoseWorkingOn` tells a started task when one of these recorded facts holds, and no other task:
@@ -68,4 +76,5 @@ The story keeps its own pages and approvals (`docs/story.md`), the game map its 
 
 - A crewmate on another computer holds no such tool yet.
 - A page changed by hand or by another program is read at once, but nobody is told.
-- There is no screen for it yet: the person reads the files or asks.
+- The person's page rewords and removes decisions; a new one comes from asking the GM.
+- The person's page shows what was there when it was opened, until it is opened again or a change is made.

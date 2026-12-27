@@ -198,6 +198,7 @@ export const APP_READS = {
   "usage.summary": fromCatalog("usage.summary", DEFAULT_USAGE_QUERY),
   "usage.tasks": fromCatalog("usage.tasks", { ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }),
   "usage.taskCosts": fromCatalog("usage.taskCosts", { period: DEFAULT_USAGE_QUERY.period }),
+  "usage.tools": fromCatalog("usage.tools", DEFAULT_USAGE_QUERY),
   "usage.wrapped": fromCatalog("usage.wrapped", DEFAULT_USAGE_WRAPPED_QUERY),
   "automation.history": {
     // i18n-exempt: served to the first mate, a model, never shown

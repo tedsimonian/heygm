@@ -23,7 +23,9 @@ import {
   type WrappedLook,
   type WrappedNumber,
 } from "../../src/shared/wrappedPicture";
+import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountRegistry } from "./accountFixtures";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
@@ -36,6 +38,7 @@ import {
   SEEDED_USAGE_TASKS,
   seedCostPerTaskLedger,
   seedTokenCoverageLedger,
+  seedToolCalls,
   seedUsageLedger,
   usageSummary,
   usageTab,
@@ -295,6 +298,86 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
       await expect(usage.period).toHaveValue("all");
       await expect(usage.tasks).toHaveCount(USAGE_TASK_PAGE);
       await expect(usage.more).toBeVisible();
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("Usage shows what tools and skills cost and what to do about it, all from the keyboard", async () => {
+  const userDataDir = scratchDir("heygm-usage-tools-");
+  seedUsageLedger(userDataDir);
+  seedToolCalls(userDataDir);
+  // The Models board draws only with an account to choose models from.
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    const usage = usageTab(page);
+    const names = (rows: Locator) =>
+      rows.evaluateAll((all) => all.map((row) => row.getAttribute("data-usage-tool")));
+
+    await test.step("Usage names what stands out and lists tools and skills, the dearest first", async () => {
+      await expect(promptInput(page)).toBeVisible();
+      await runFromSearch(app, page, "settings.usage");
+      await expect(usage.unit("usd")).toBeFocused();
+      await expect(usage.tools).toHaveCount(8);
+      expect((await names(usage.tools))[0]).toBe(m.settingsUsageToolRead());
+      await expect(usage.skills).toHaveCount(2);
+      await expect(usage.adviceAction("task", "tools")).toBeVisible();
+    });
+
+    await test.step("the dearest task's tools open from the advice, and All tasks goes back", async () => {
+      await pressKey(usage.adviceAction("task", "tools"), "Enter");
+      await expect(usage.toolsHeading).toBeFocused();
+      await expect(usage.toolsTask).toHaveText(
+        m.settingsUsageToolsTask({ task: "Build command search" }),
+      );
+      await expect(usage.tools).toHaveCount(4);
+      await page.keyboard.press("Tab");
+      await expect(usage.toolsAll).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(usage.toolsTask).toHaveCount(0);
+      await expect(usage.tools).toHaveCount(8);
+    });
+
+    await test.step("the project picker keeps one project's tools", async () => {
+      await page.keyboard.press("Tab");
+      await expect(usage.toolsProject).toBeFocused();
+      await typeInto(usage.toolsProject, "Website");
+      await expect(usage.skills).toHaveCount(1);
+      await expect(usage.skills).toHaveAttribute("data-usage-tool", "visual-readability");
+    });
+
+    await test.step("a recent task shows its own tools", async () => {
+      const [newest] = (await usageTasks(page, { period: "30d", scope: "all", limit: 10 })).tasks;
+      const button = usage.taskTools(newest?.task.key ?? "");
+      await pressKey(button, "Enter");
+      await expect(usage.toolsHeading).toBeFocused();
+      await expect(usage.toolsTask).toHaveAttribute(
+        "data-usage-tools-task",
+        newest?.task.key ?? "",
+      );
+    });
+
+    await test.step("Ask the GM starts a message and sends nothing", async () => {
+      await pressKey(usage.adviceAction("tool", "ask"), "Enter");
+      await expect(promptInput(page)).toBeFocused();
+      await expect(promptInput(page)).toHaveValue(
+        m.settingsUsageAdviceToolDraft({ tool: m.settingsUsageToolRead() }),
+      );
+    });
+
+    await test.step("Choose models goes to the Models board", async () => {
+      await runFromSearch(app, page, "settings.usage");
+      await pressKey(usage.adviceAction("model", "models"), "Enter");
+      await expect(page.locator('[aria-controls="fm-subs-models-panel"]')).toBeFocused();
+    });
+
+    await test.step("Set a cost limit goes to the limit in Settings", async () => {
+      await runFromSearch(app, page, "settings.usage");
+      await pressKey(usage.adviceAction("task", "cost-limit"), "Enter");
+      await expect(page.locator('[data-setting="cost-limit"] :focus')).toHaveCount(1);
     });
   } finally {
     await launched.close();

@@ -2701,6 +2701,25 @@ public enum PhoneMessages {
     public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
     public static func `gameCreate`() -> String { PhoneWords.format("gameCreate", []) }
+    public static func `gameDecisionBecause`(`why`: String) -> String { PhoneWords.format("gameDecisionBecause", [`why`]) }
+    public static func `gameDecisionCancel`() -> String { PhoneWords.format("gameDecisionCancel", []) }
+    public static func `gameDecisionChange`() -> String { PhoneWords.format("gameDecisionChange", []) }
+    public static func `gameDecisionChangeLabel`(`decision`: String) -> String { PhoneWords.format("gameDecisionChangeLabel", [`decision`]) }
+    public static func `gameDecisionFailed`() -> String { PhoneWords.format("gameDecisionFailed", []) }
+    public static func `gameDecisionHelpers`() -> String { PhoneWords.format("gameDecisionHelpers", []) }
+    public static func `gameDecisionMoved`() -> String { PhoneWords.format("gameDecisionMoved", []) }
+    public static func `gameDecisionNow`(`words`: String) -> String { PhoneWords.format("gameDecisionNow", [`words`]) }
+    public static func `gameDecisionReason`() -> String { PhoneWords.format("gameDecisionReason", []) }
+    public static func `gameDecisionRemove`() -> String { PhoneWords.format("gameDecisionRemove", []) }
+    public static func `gameDecisionSave`() -> String { PhoneWords.format("gameDecisionSave", []) }
+    public static func `gameDecisionSays`() -> String { PhoneWords.format("gameDecisionSays", []) }
+    public static func `gameDecisionYours`() -> String { PhoneWords.format("gameDecisionYours", []) }
+    public static func `gameDecisionsEmpty`() -> String { PhoneWords.format("gameDecisionsEmpty", []) }
+    public static func `gameDecisionsHide`() -> String { PhoneWords.format("gameDecisionsHide", []) }
+    public static func `gameDecisionsShow`() -> String { PhoneWords.format("gameDecisionsShow", []) }
+    public static func `gameDecisionsTitle`() -> String { PhoneWords.format("gameDecisionsTitle", []) }
+    public static func `gameDecisionsUnreadable`() -> String { PhoneWords.format("gameDecisionsUnreadable", []) }
+    public static func `gameDecisionsWhy`() -> String { PhoneWords.format("gameDecisionsWhy", []) }
     public static func `gameDemoTitle`() -> String { PhoneWords.format("gameDemoTitle", []) }
     public static func `gameDemoWhy`() -> String { PhoneWords.format("gameDemoWhy", []) }
     public static func `gameDoneMissing`() -> String { PhoneWords.format("gameDoneMissing", []) }
@@ -9279,6 +9298,26 @@ public enum PhoneMessages {
     public static func `settingsUpdateChannelFollowsHere`() -> String { PhoneWords.format("settingsUpdateChannelFollowsHere", []) }
     public static func `settingsUpdateChannelFollowsHome`(`name`: String) -> String { PhoneWords.format("settingsUpdateChannelFollowsHome", [`name`]) }
     public static func `settingsUpdateChannelSetThere`(`name`: String) -> String { PhoneWords.format("settingsUpdateChannelSetThere", [`name`]) }
+    public static func `settingsUsageAdviceAsk`() -> String { PhoneWords.format("settingsUsageAdviceAsk", []) }
+    public static func `settingsUsageAdviceChat`() -> String { PhoneWords.format("settingsUsageAdviceChat", []) }
+    public static func `settingsUsageAdviceChatNote`() -> String { PhoneWords.format("settingsUsageAdviceChatNote", []) }
+    public static func `settingsUsageAdviceFailing`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceFailing", [`tool`]) }
+    public static func `settingsUsageAdviceFailingDraft`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceFailingDraft", [`tool`]) }
+    public static func `settingsUsageAdviceFailingNote`(`calls`: String, `failed`: String) -> String { PhoneWords.format("settingsUsageAdviceFailingNote", [`calls`, `failed`]) }
+    public static func `settingsUsageAdviceHeading`() -> String { PhoneWords.format("settingsUsageAdviceHeading", []) }
+    public static func `settingsUsageAdviceLegend`() -> String { PhoneWords.format("settingsUsageAdviceLegend", []) }
+    public static func `settingsUsageAdviceModel`(`model`: String) -> String { PhoneWords.format("settingsUsageAdviceModel", [`model`]) }
+    public static func `settingsUsageAdviceModelAction`() -> String { PhoneWords.format("settingsUsageAdviceModelAction", []) }
+    public static func `settingsUsageAdviceModelNote`() -> String { PhoneWords.format("settingsUsageAdviceModelNote", []) }
+    public static func `settingsUsageAdviceNone`() -> String { PhoneWords.format("settingsUsageAdviceNone", []) }
+    public static func `settingsUsageAdviceShare`(`percent`: String) -> String { PhoneWords.format("settingsUsageAdviceShare", [`percent`]) }
+    public static func `settingsUsageAdviceTask`(`task`: String) -> String { PhoneWords.format("settingsUsageAdviceTask", [`task`]) }
+    public static func `settingsUsageAdviceTaskLimit`() -> String { PhoneWords.format("settingsUsageAdviceTaskLimit", []) }
+    public static func `settingsUsageAdviceTaskNote`() -> String { PhoneWords.format("settingsUsageAdviceTaskNote", []) }
+    public static func `settingsUsageAdviceTaskTools`() -> String { PhoneWords.format("settingsUsageAdviceTaskTools", []) }
+    public static func `settingsUsageAdviceTool`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceTool", [`tool`]) }
+    public static func `settingsUsageAdviceToolDraft`(`tool`: String) -> String { PhoneWords.format("settingsUsageAdviceToolDraft", [`tool`]) }
+    public static func `settingsUsageAdviceToolNote`() -> String { PhoneWords.format("settingsUsageAdviceToolNote", []) }
     public static func `settingsUsageAttributionRecorded`() -> String { PhoneWords.format("settingsUsageAttributionRecorded", []) }
     public static func `settingsUsageAttributionRequested`() -> String { PhoneWords.format("settingsUsageAttributionRequested", []) }
     public static func `settingsUsageAttributionServed`() -> String { PhoneWords.format("settingsUsageAttributionServed", []) }
@@ -9468,12 +9507,16 @@ public enum PhoneMessages {
     public static func `settingsUsageReportsClaudeTo`(`host`: String) -> String { PhoneWords.format("settingsUsageReportsClaudeTo", [`host`]) }
     public static func `settingsUsageReportsConnectionTo`(`host`: String) -> String { PhoneWords.format("settingsUsageReportsConnectionTo", [`host`]) }
     public static func `settingsUsageReportsTo`(`host`: String) -> String { PhoneWords.format("settingsUsageReportsTo", [`host`]) }
+    public static func `settingsUsageReread`(`percent`: String) -> String { PhoneWords.format("settingsUsageReread", [`percent`]) }
     public static func `settingsUsageScopeAll`() -> String { PhoneWords.format("settingsUsageScopeAll", []) }
     public static func `settingsUsageScopeFirstmate`() -> String { PhoneWords.format("settingsUsageScopeFirstmate", []) }
     public static func `settingsUsageScopeOther`() -> String { PhoneWords.format("settingsUsageScopeOther", []) }
     public static func `settingsUsageScopeTask`() -> String { PhoneWords.format("settingsUsageScopeTask", []) }
+    public static func `settingsUsageSeeLess`() -> String { PhoneWords.format("settingsUsageSeeLess", []) }
     public static func `settingsUsageSeeMore`() -> String { PhoneWords.format("settingsUsageSeeMore", []) }
     public static func `settingsUsageShowAs`() -> String { PhoneWords.format("settingsUsageShowAs", []) }
+    public static func `settingsUsageSkillsList`() -> String { PhoneWords.format("settingsUsageSkillsList", []) }
+    public static func `settingsUsageSkillsNone`() -> String { PhoneWords.format("settingsUsageSkillsNone", []) }
     public static func `settingsUsageSortHighestCost`() -> String { PhoneWords.format("settingsUsageSortHighestCost", []) }
     public static func `settingsUsageSortLabel`() -> String { PhoneWords.format("settingsUsageSortLabel", []) }
     public static func `settingsUsageSortNewest`() -> String { PhoneWords.format("settingsUsageSortNewest", []) }
@@ -9490,11 +9533,32 @@ public enum PhoneMessages {
     public static func `settingsUsageTaskLeavesOutNoSplit`() -> String { PhoneWords.format("settingsUsageTaskLeavesOutNoSplit", []) }
     public static func `settingsUsageTaskNoTokens`() -> String { PhoneWords.format("settingsUsageTaskNoTokens", []) }
     public static func `settingsUsageTaskTokensPartial`() -> String { PhoneWords.format("settingsUsageTaskTokensPartial", []) }
+    public static func `settingsUsageTaskToolsLabel`(`task`: String) -> String { PhoneWords.format("settingsUsageTaskToolsLabel", [`task`]) }
     public static func `settingsUsageTaskUnpriced`() -> String { PhoneWords.format("settingsUsageTaskUnpriced", []) }
     public static func `settingsUsageTitle`() -> String { PhoneWords.format("settingsUsageTitle", []) }
     public static func `settingsUsageToday`() -> String { PhoneWords.format("settingsUsageToday", []) }
     public static func `settingsUsageTodaySoFar`() -> String { PhoneWords.format("settingsUsageTodaySoFar", []) }
     public static func `settingsUsageTokensRecorded`(`tokens`: String) -> String { PhoneWords.format("settingsUsageTokensRecorded", [`tokens`]) }
+    public static func `settingsUsageToolCalls`(`calls`: String) -> String { PhoneWords.format("settingsUsageToolCalls", [`calls`]) }
+    public static func `settingsUsageToolCallsFailed`(`calls`: String, `failed`: String) -> String { PhoneWords.format("settingsUsageToolCallsFailed", [`calls`, `failed`]) }
+    public static func `settingsUsageToolCommand`() -> String { PhoneWords.format("settingsUsageToolCommand", []) }
+    public static func `settingsUsageToolEdit`() -> String { PhoneWords.format("settingsUsageToolEdit", []) }
+    public static func `settingsUsageToolHelper`() -> String { PhoneWords.format("settingsUsageToolHelper", []) }
+    public static func `settingsUsageToolRead`() -> String { PhoneWords.format("settingsUsageToolRead", []) }
+    public static func `settingsUsageToolSearch`() -> String { PhoneWords.format("settingsUsageToolSearch", []) }
+    public static func `settingsUsageToolSkill`() -> String { PhoneWords.format("settingsUsageToolSkill", []) }
+    public static func `settingsUsageToolWeb`() -> String { PhoneWords.format("settingsUsageToolWeb", []) }
+    public static func `settingsUsageToolWrite`() -> String { PhoneWords.format("settingsUsageToolWrite", []) }
+    public static func `settingsUsageToolsAllTasks`() -> String { PhoneWords.format("settingsUsageToolsAllTasks", []) }
+    public static func `settingsUsageToolsFailed`() -> String { PhoneWords.format("settingsUsageToolsFailed", []) }
+    public static func `settingsUsageToolsHeading`() -> String { PhoneWords.format("settingsUsageToolsHeading", []) }
+    public static func `settingsUsageToolsLead`() -> String { PhoneWords.format("settingsUsageToolsLead", []) }
+    public static func `settingsUsageToolsList`() -> String { PhoneWords.format("settingsUsageToolsList", []) }
+    public static func `settingsUsageToolsNone`() -> String { PhoneWords.format("settingsUsageToolsNone", []) }
+    public static func `settingsUsageToolsNoneYet`() -> String { PhoneWords.format("settingsUsageToolsNoneYet", []) }
+    public static func `settingsUsageToolsProject`() -> String { PhoneWords.format("settingsUsageToolsProject", []) }
+    public static func `settingsUsageToolsSince`(`date`: String) -> String { PhoneWords.format("settingsUsageToolsSince", [`date`]) }
+    public static func `settingsUsageToolsTask`(`task`: String) -> String { PhoneWords.format("settingsUsageToolsTask", [`task`]) }
     public static func `settingsUsageTryAgain`() -> String { PhoneWords.format("settingsUsageTryAgain", []) }
     public static func `settingsUsageUnitTokens`() -> String { PhoneWords.format("settingsUsageUnitTokens", []) }
     public static func `settingsUsageUnitUsd`() -> String { PhoneWords.format("settingsUsageUnitUsd", []) }
@@ -13578,6 +13642,25 @@ extension PhoneWords {
         "gameConsoleNote": [],
         "gameContinue": [],
         "gameCreate": [],
+        "gameDecisionBecause": ["why"],
+        "gameDecisionCancel": [],
+        "gameDecisionChange": [],
+        "gameDecisionChangeLabel": ["decision"],
+        "gameDecisionFailed": [],
+        "gameDecisionHelpers": [],
+        "gameDecisionMoved": [],
+        "gameDecisionNow": ["words"],
+        "gameDecisionReason": [],
+        "gameDecisionRemove": [],
+        "gameDecisionSave": [],
+        "gameDecisionSays": [],
+        "gameDecisionYours": [],
+        "gameDecisionsEmpty": [],
+        "gameDecisionsHide": [],
+        "gameDecisionsShow": [],
+        "gameDecisionsTitle": [],
+        "gameDecisionsUnreadable": [],
+        "gameDecisionsWhy": [],
         "gameDemoTitle": [],
         "gameDemoWhy": [],
         "gameDoneMissing": [],
@@ -20156,6 +20239,26 @@ extension PhoneWords {
         "settingsUpdateChannelFollowsHere": [],
         "settingsUpdateChannelFollowsHome": ["name"],
         "settingsUpdateChannelSetThere": ["name"],
+        "settingsUsageAdviceAsk": [],
+        "settingsUsageAdviceChat": [],
+        "settingsUsageAdviceChatNote": [],
+        "settingsUsageAdviceFailing": ["tool"],
+        "settingsUsageAdviceFailingDraft": ["tool"],
+        "settingsUsageAdviceFailingNote": ["calls", "failed"],
+        "settingsUsageAdviceHeading": [],
+        "settingsUsageAdviceLegend": [],
+        "settingsUsageAdviceModel": ["model"],
+        "settingsUsageAdviceModelAction": [],
+        "settingsUsageAdviceModelNote": [],
+        "settingsUsageAdviceNone": [],
+        "settingsUsageAdviceShare": ["percent"],
+        "settingsUsageAdviceTask": ["task"],
+        "settingsUsageAdviceTaskLimit": [],
+        "settingsUsageAdviceTaskNote": [],
+        "settingsUsageAdviceTaskTools": [],
+        "settingsUsageAdviceTool": ["tool"],
+        "settingsUsageAdviceToolDraft": ["tool"],
+        "settingsUsageAdviceToolNote": [],
         "settingsUsageAttributionRecorded": [],
         "settingsUsageAttributionRequested": [],
         "settingsUsageAttributionServed": [],
@@ -20345,12 +20448,16 @@ extension PhoneWords {
         "settingsUsageReportsClaudeTo": ["host"],
         "settingsUsageReportsConnectionTo": ["host"],
         "settingsUsageReportsTo": ["host"],
+        "settingsUsageReread": ["percent"],
         "settingsUsageScopeAll": [],
         "settingsUsageScopeFirstmate": [],
         "settingsUsageScopeOther": [],
         "settingsUsageScopeTask": [],
+        "settingsUsageSeeLess": [],
         "settingsUsageSeeMore": [],
         "settingsUsageShowAs": [],
+        "settingsUsageSkillsList": [],
+        "settingsUsageSkillsNone": [],
         "settingsUsageSortHighestCost": [],
         "settingsUsageSortLabel": [],
         "settingsUsageSortNewest": [],
@@ -20367,11 +20474,32 @@ extension PhoneWords {
         "settingsUsageTaskLeavesOutNoSplit": [],
         "settingsUsageTaskNoTokens": [],
         "settingsUsageTaskTokensPartial": [],
+        "settingsUsageTaskToolsLabel": ["task"],
         "settingsUsageTaskUnpriced": [],
         "settingsUsageTitle": [],
         "settingsUsageToday": [],
         "settingsUsageTodaySoFar": [],
         "settingsUsageTokensRecorded": ["tokens"],
+        "settingsUsageToolCalls": ["calls"],
+        "settingsUsageToolCallsFailed": ["calls", "failed"],
+        "settingsUsageToolCommand": [],
+        "settingsUsageToolEdit": [],
+        "settingsUsageToolHelper": [],
+        "settingsUsageToolRead": [],
+        "settingsUsageToolSearch": [],
+        "settingsUsageToolSkill": [],
+        "settingsUsageToolWeb": [],
+        "settingsUsageToolWrite": [],
+        "settingsUsageToolsAllTasks": [],
+        "settingsUsageToolsFailed": [],
+        "settingsUsageToolsHeading": [],
+        "settingsUsageToolsLead": [],
+        "settingsUsageToolsList": [],
+        "settingsUsageToolsNone": [],
+        "settingsUsageToolsNoneYet": [],
+        "settingsUsageToolsProject": [],
+        "settingsUsageToolsSince": ["date"],
+        "settingsUsageToolsTask": ["task"],
         "settingsUsageTryAgain": [],
         "settingsUsageUnitTokens": [],
         "settingsUsageUnitUsd": [],
