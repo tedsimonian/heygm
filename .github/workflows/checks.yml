@@ -66,6 +66,23 @@ jobs:
         env:
           PART: ${{ matrix.part }}
 
+  window:
+    name: The app in its real window
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/linux-desktop
+      - run: pnpm build
+      # Every screen, then the two journeys a new person takes (docs/testing/before-done.md).
+      - run: >-
+          xvfb-run -a -s "-screen 0 1600x1000x24"
+          pnpm exec playwright test --no-deps
+          tests/e2e/every-screen.spec.ts tests/e2e/game-path.spec.ts tests/e2e/story.spec.ts
+
   proof:
     name: The change's tests fail without it
     if: github.event_name == 'pull_request'
@@ -88,7 +105,7 @@ jobs:
   all:
     name: All checks
     if: always()
-    needs: [code, tests, proof]
+    needs: [code, tests, window, proof]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -11,6 +11,7 @@ Where the rules below differ from these lines, these lines win:
 - People talk to one agent, the GM (game master); code and older text still say first mate, crewmate and captain.
 - Windows and Linux come first; iPhone and iPad work is out of this release, so a change need not edit the phone apps.
 - The original GitHub jobs are in `.github/upstream-workflows/` and do not run, so there are no batches; `.github/workflows/checks.yml` checks each pull request (`docs/contributions.md`), and before pushing you run `pnpm check:quick` and the tests near your change and say what you ran.
+- Before calling anything a person sees done, press every choice on it in the real window and check that it does what its words promise (`docs/testing/before-done.md`).
 - Keep `LICENSE`, the whole `NOTICE` and each game skill's license text.
 
 ## What this project is
