@@ -4471,7 +4471,7 @@
     <string name="mergeButtonAfterFixing">Scal po naprawieniu błędów</string>
     <string name="mergeButtonAnyway">Scal mimo to</string>
     <string name="mergeButtonBatch">Scal w następnym pakiecie</string>
-    <string name="mergeButtonBranch">Scal gałąź</string>
+    <string name="mergeButtonBranch">Dodaj do gry</string>
     <string name="mergeButtonFailedChecks">Scal mimo niezaliczonych kontroli</string>
     <string name="mergeButtonNotNow">Nie teraz</string>
     <string name="mergeButtonOnceApproved">Scal po zatwierdzeniu</string>
@@ -5020,7 +5020,7 @@
     <string name="panelRetry">Ponów</string>
     <string name="panelSaidLineOpen">Otwórz panel %1$s</string>
     <string name="panelSettingsAppearance">Wygląd</string>
-    <string name="panelSettingsAutomation">Automatyzacja</string>
+    <string name="panelSettingsAutomation">Automatyczne zadania</string>
     <string name="panelSettingsCommunity">Społeczność</string>
     <string name="panelSettingsDevices">Urządzenia</string>
     <string name="panelSettingsGeneral">Ogólne</string>
@@ -5036,7 +5036,7 @@
     <string name="panelStillWorking">Praca nad tym nadal trwa</string>
     <string name="panelStoppedLine">Ten panel przestał się rysować.</string>
     <string name="panelTitleActivity">Aktywność</string>
-    <string name="panelTitleAutomation">Automatyzacja</string>
+    <string name="panelTitleAutomation">Automatyczne zadania</string>
     <string name="panelTitleBatches">Pakiety</string>
     <string name="panelTitleKnowledge">Wiedza</string>
     <string name="panelTitleTasks">Zadania</string>
@@ -8090,7 +8090,6 @@
         <item quantity="many">Uruchamia się około %1$s razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</item>
         <item quantity="other">Uruchamia się około %1$s razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Data i godzina</string>
     <string name="settingsAutomationDelete">Usuń</string>
     <string name="settingsAutomationDeleteForGood">Usuń trwale</string>
     <string name="settingsAutomationDeliveryCancelled">Anulowano</string>
@@ -8121,6 +8120,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Przebieg workflow się kończy</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Przebieg workflow kończy się powodzeniem</string>
     <string name="settingsAutomationEventsPreview">- (podsumowanie każdego zdarzenia, które nadeszło)</string>
+    <string name="settingsAutomationFileNeedsPlace">Zadanie działa później, więc jego pliki muszą być zapisane na tym komputerze. Najpierw zapisz obraz, a potem go dodaj.</string>
     <string name="settingsAutomationFilterDiscordChannel">Kanał lub wątek (jego identyfikator albo link do niego)</string>
     <string name="settingsAutomationFilterDiscordFrom">Od (identyfikator członka lub wzmianka o nim, puste – ktokolwiek)</string>
     <string name="settingsAutomationFilterDiscordServer">Serwer (jego identyfikator albo link do miejsca na nim, puste – każdy)</string>
@@ -8146,6 +8146,7 @@
     <string name="settingsAutomationFirstMateGets">Twój GM dostaje</string>
     <string name="settingsAutomationFri">pt.</string>
     <string name="settingsAutomationFriday">Piątek</string>
+    <string name="settingsAutomationGoOn">Wróć do nowego zadania</string>
     <string name="settingsAutomationHistory">Historia</string>
     <string name="settingsAutomationInsert">Wstaw</string>
     <string name="settingsAutomationInsertDetail">Wstaw szczegół harmonogramu</string>
@@ -8219,6 +8220,7 @@
     <string name="settingsAutomationPause">Zapauzuj</string>
     <string name="settingsAutomationPauseAll">Zapauzuj wszystkie</string>
     <string name="settingsAutomationPickDateTime">Wybierz datę i godzinę.</string>
+    <string name="settingsAutomationPickDay">Wybierz dzień</string>
     <string name="settingsAutomationPickDays">Wybierz co najmniej jeden dzień.</string>
     <string name="settingsAutomationPickEvent">Wybierz, co ma się wydarzyć.</string>
     <string name="settingsAutomationPickTime">Wybierz godzinę.</string>
@@ -8274,7 +8276,7 @@
     <string name="settingsAutomationTimeTwice">Podaj każdą godzinę tylko raz.</string>
     <string name="settingsAutomationTimeZone">Strefa czasowa</string>
     <string name="settingsAutomationTimesApart">Zachowaj co najmniej %1$s min odstępu między kolejnymi godzinami.</string>
-    <string name="settingsAutomationTitle">Automatyzacja</string>
+    <string name="settingsAutomationTitle">Automatyczne zadania</string>
     <string name="settingsAutomationTue">wt.</string>
     <string name="settingsAutomationTuesday">Wtorek</string>
     <string name="settingsAutomationTurnOn">Włącz</string>
@@ -9845,6 +9847,7 @@
     <string name="settingsLocalSeatModel">Model</string>
     <string name="settingsLocalSeatModelDescription">Identyfikator modelu udostępnianego przez punkt końcowy, na przykład %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Model lokalny</string>
+    <string name="settingsLocalSeatOff">Tylko w tej wersji deweloperskiej: jedynie twój GM przechodzi na punkt końcowy poniżej; pomocnicy działają jak zwykle. Gotowa aplikacja nie ma tego ustawienia.</string>
     <string name="settingsLocalSeatRun">Uruchamiaj swojego GM na modelu lokalnym</string>
     <string name="settingsLocalSeatSaveFailed">Nie udało się zapisać ustawienia modelu lokalnego. Spróbuj ponownie.</string>
     <string name="settingsMenuPaused">Pauza</string>
@@ -12750,6 +12753,8 @@
     <string name="uiCardTaskRecord">Dziennik zadania</string>
     <string name="uiCardViews">Widoki</string>
     <string name="uiConsentNotNow">Nie teraz</string>
+    <string name="uiDayMonthAfter">Następny miesiąc</string>
+    <string name="uiDayMonthBefore">Poprzedni miesiąc</string>
     <string name="uiFileViewerNextPage">Następna strona</string>
     <string name="uiFileViewerNotViewable">Ten plik nie jest plikiem PDF, nagraniem, obrazem ani dźwiękiem, który podgląd potrafi pokazać. Zapisz go, żeby go otworzyć.</string>
     <string name="uiFileViewerPage">Strona %1$s z %2$s</string>

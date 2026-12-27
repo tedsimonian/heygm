@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "Fusionar tras corregir los errores";
 "mergeButtonAnyway" = "Fusionar de todos modos";
 "mergeButtonBatch" = "Fusionar en el próximo lote";
-"mergeButtonBranch" = "Fusionar la rama";
+"mergeButtonBranch" = "Añadirlo al juego";
 "mergeButtonFailedChecks" = "Fusionar con las comprobaciones fallidas";
 "mergeButtonNotNow" = "Ahora no";
 "mergeButtonOnceApproved" = "Fusionar cuando se apruebe";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "Reintentar";
 "panelSaidLineOpen" = "Abrir %1$@";
 "panelSettingsAppearance" = "Apariencia";
-"panelSettingsAutomation" = "Automatización";
+"panelSettingsAutomation" = "Tareas automáticas";
 "panelSettingsCommunity" = "Comunidad";
 "panelSettingsDevices" = "Dispositivos";
 "panelSettingsGeneral" = "General";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "Todavía trabajando en esto";
 "panelStoppedLine" = "Este panel dejó de dibujarse.";
 "panelTitleActivity" = "Actividad";
-"panelTitleAutomation" = "Automatización";
+"panelTitleAutomation" = "Tareas automáticas";
 "panelTitleBatches" = "Lotes";
 "panelTitleKnowledge" = "Conocimiento";
 "panelTitleTasks" = "Tareas";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "Viene con %1$@";
 "settingsAutomationCost" = "Costo";
 "settingsAutomationCostOnce" = "Se ejecuta una vez, como un turno de tu GM.";
-"settingsAutomationDateAndTime" = "Fecha y hora";
 "settingsAutomationDelete" = "Eliminar";
 "settingsAutomationDeleteForGood" = "Eliminar para siempre";
 "settingsAutomationDeliveryCancelled" = "Cancelada";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "Termina una ejecución de un flujo de trabajo";
 "settingsAutomationEventWorkflowRunSucceeded" = "Una ejecución de un flujo de trabajo tiene éxito";
 "settingsAutomationEventsPreview" = "- (un resumen de cada evento que llegó)";
+"settingsAutomationFileNeedsPlace" = "Una tarea se ejecuta más tarde, así que sus archivos deben estar guardados en este ordenador. Guarda primero la imagen y luego añádela.";
 "settingsAutomationFilterDiscordChannel" = "Canal o hilo (su ID o un enlace a él)";
 "settingsAutomationFilterDiscordFrom" = "De (el ID de un miembro o una mención, vacío para cualquiera)";
 "settingsAutomationFilterDiscordServer" = "Servidor (su ID o un enlace a algo en él, vacío para todos)";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "Tu GM recibe";
 "settingsAutomationFri" = "Vie";
 "settingsAutomationFriday" = "Viernes";
+"settingsAutomationGoOn" = "Seguir con tu tarea nueva";
 "settingsAutomationHistory" = "Historial";
 "settingsAutomationInsert" = "Insertar";
 "settingsAutomationInsertDetail" = "Insertar un dato de la programación";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "Pausar";
 "settingsAutomationPauseAll" = "Pausar todas";
 "settingsAutomationPickDateTime" = "Elige una fecha y una hora.";
+"settingsAutomationPickDay" = "Elige un día";
 "settingsAutomationPickDays" = "Elige al menos un día.";
 "settingsAutomationPickEvent" = "Elige qué pasa.";
 "settingsAutomationPickTime" = "Elige una hora del día.";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "Indica cada hora solo una vez.";
 "settingsAutomationTimeZone" = "Zona horaria";
 "settingsAutomationTimesApart" = "Deja al menos %1$@ minutos entre una hora y la siguiente.";
-"settingsAutomationTitle" = "Automatización";
+"settingsAutomationTitle" = "Tareas automáticas";
 "settingsAutomationTue" = "Mar";
 "settingsAutomationTuesday" = "Martes";
 "settingsAutomationTurnOn" = "Activar";
@@ -8156,6 +8158,7 @@
 "settingsLocalSeatModel" = "Modelo";
 "settingsLocalSeatModelDescription" = "El id del modelo que sirve el punto de conexión, como %1$@.";
 "settingsLocalSeatModelLabel" = "Modelo local";
+"settingsLocalSeatOff" = "Solo en esta copia de desarrollo: únicamente tu GM pasa al punto de conexión de abajo; los ayudantes siguen como siempre. La app empaquetada no tiene este control.";
 "settingsLocalSeatRun" = "Ejecutar tu GM en un modelo local";
 "settingsLocalSeatSaveFailed" = "No se pudo guardar el ajuste del modelo local. Inténtalo de nuevo.";
 "settingsMenuPaused" = "En pausa";
@@ -10629,6 +10632,8 @@
 "uiCardTaskRecord" = "Registro de la tarea";
 "uiCardViews" = "Vistas";
 "uiConsentNotNow" = "Ahora no";
+"uiDayMonthAfter" = "Mes siguiente";
+"uiDayMonthBefore" = "Mes anterior";
 "uiFileViewerNextPage" = "Página siguiente";
 "uiFileViewerNotViewable" = "Este archivo no es un PDF, una grabación, una imagen ni un sonido que el visor pueda mostrar. Guárdalo para abrirlo.";
 "uiFileViewerPage" = "Página %1$@ de %2$@";

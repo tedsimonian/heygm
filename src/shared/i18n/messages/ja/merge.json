@@ -2,7 +2,7 @@
   "mergeButtonAfterFixing": "エラーを修正してからマージ",
   "mergeButtonAnyway": "そのままマージ",
   "mergeButtonBatch": "次の一括プルリクエストでマージ",
-  "mergeButtonBranch": "ブランチをマージ",
+  "mergeButtonBranch": "ゲームに入れる",
   "mergeButtonFailedChecks": "失敗したチェックのままマージ",
   "mergeButtonNotNow": "今はしない",
   "mergeButtonOnceApproved": "承認されたらマージ",

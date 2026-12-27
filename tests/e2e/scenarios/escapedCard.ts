@@ -18,7 +18,7 @@ export const MOCK_ESCAPED_CARD_LEAD = "PR 140 keeps the transcript on its newest
 const MOCK_ESCAPED_CARD_ACTIONS: ScriptedCardAction[] = [
   {
     id: "merge",
-    label: "Merge the branch",
+    label: "Add it to the game",
     default: true,
     effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
   },

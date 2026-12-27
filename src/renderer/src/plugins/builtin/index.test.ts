@@ -79,7 +79,7 @@ describe("the built-in plugin", () => {
       ["subscriptions", "Intelligence", "wide"],
       ["runbooks", "Runbooks", "wide"],
       ["usage", "Usage", "wide"],
-      ["automation", "Automation", "wide"],
+      ["automation", "Automatic jobs", "wide"],
       ["integrations", "Integrations", "wide"],
       ["secrets", "Secrets", "wide"],
       ["devices", "Devices", "wide"],

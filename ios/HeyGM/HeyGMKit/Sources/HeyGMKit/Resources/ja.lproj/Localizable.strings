@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "エラーを修正してからマージ";
 "mergeButtonAnyway" = "そのままマージ";
 "mergeButtonBatch" = "次の一括プルリクエストでマージ";
-"mergeButtonBranch" = "ブランチをマージ";
+"mergeButtonBranch" = "ゲームに入れる";
 "mergeButtonFailedChecks" = "失敗したチェックのままマージ";
 "mergeButtonNotNow" = "今はしない";
 "mergeButtonOnceApproved" = "承認されたらマージ";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "再試行";
 "panelSaidLineOpen" = "%1$@ を開く";
 "panelSettingsAppearance" = "外観";
-"panelSettingsAutomation" = "自動化";
+"panelSettingsAutomation" = "自動ジョブ";
 "panelSettingsCommunity" = "コミュニティ";
 "panelSettingsDevices" = "デバイス";
 "panelSettingsGeneral" = "一般";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "まだ作業中です";
 "panelStoppedLine" = "このパネルは描画を停止しました。";
 "panelTitleActivity" = "アクティビティ";
-"panelTitleAutomation" = "自動化";
+"panelTitleAutomation" = "自動ジョブ";
 "panelTitleBatches" = "一括プルリクエスト";
 "panelTitleKnowledge" = "ナレッジ";
 "panelTitleTasks" = "タスク";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "「%1$@」に付属";
 "settingsAutomationCost" = "コスト";
 "settingsAutomationCostOnce" = "1回だけ実行します。GMの1ターンです。";
-"settingsAutomationDateAndTime" = "日付と時刻";
 "settingsAutomationDelete" = "削除";
 "settingsAutomationDeleteForGood" = "完全に削除";
 "settingsAutomationDeliveryCancelled" = "キャンセル済み";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "ワークフローの実行が完了";
 "settingsAutomationEventWorkflowRunSucceeded" = "ワークフローの実行が成功";
 "settingsAutomationEventsPreview" = "-（届いた各イベントの要約）";
+"settingsAutomationFileNeedsPlace" = "ジョブは後で動くので、ファイルはこのコンピューターに保存されている必要があります。先に画像を保存してから追加してください。";
 "settingsAutomationFilterDiscordChannel" = "チャンネルかスレッド（ID、またはそのリンク）";
 "settingsAutomationFilterDiscordFrom" = "送信者（メンバーの ID かメンション。空なら誰でも）";
 "settingsAutomationFilterDiscordServer" = "サーバー（ID、またはその中へのリンク。空欄ならすべて）";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "GMが受け取る内容";
 "settingsAutomationFri" = "金";
 "settingsAutomationFriday" = "金曜日";
+"settingsAutomationGoOn" = "新しいジョブの続き";
 "settingsAutomationHistory" = "履歴";
 "settingsAutomationInsert" = "挿入";
 "settingsAutomationInsertDetail" = "スケジュールの詳細を挿入";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "一時停止";
 "settingsAutomationPauseAll" = "すべて一時停止";
 "settingsAutomationPickDateTime" = "日付と時刻を選んでください。";
+"settingsAutomationPickDay" = "日を選ぶ";
 "settingsAutomationPickDays" = "曜日を1つ以上選んでください。";
 "settingsAutomationPickEvent" = "何が起きたときかを選んでください。";
 "settingsAutomationPickTime" = "時刻を選んでください。";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "同じ時刻は一度だけ指定してください。";
 "settingsAutomationTimeZone" = "タイムゾーン";
 "settingsAutomationTimesApart" = "各時刻は次の時刻から%1$@分以上あけてください。";
-"settingsAutomationTitle" = "自動化";
+"settingsAutomationTitle" = "自動ジョブ";
 "settingsAutomationTue" = "火";
 "settingsAutomationTuesday" = "火曜日";
 "settingsAutomationTurnOn" = "オンにする";
@@ -8156,6 +8158,7 @@
 "settingsLocalSeatModel" = "モデル";
 "settingsLocalSeatModelDescription" = "エンドポイントが提供するモデル ID です（例：%1$@）。";
 "settingsLocalSeatModelLabel" = "ローカルモデル";
+"settingsLocalSeatOff" = "この開発用コピーのみ：下のエンドポイントに移るのは GM だけで、ヘルパーは通常どおり動きます。配布版にこの設定はありません。";
 "settingsLocalSeatRun" = "GMをローカルモデルで動かす";
 "settingsLocalSeatSaveFailed" = "ローカルモデルの設定を保存できませんでした。もう一度お試しください。";
 "settingsMenuPaused" = "一時停止中";
@@ -10629,6 +10632,8 @@
 "uiCardTaskRecord" = "タスクの記録";
 "uiCardViews" = "表示";
 "uiConsentNotNow" = "今はしない";
+"uiDayMonthAfter" = "次の月";
+"uiDayMonthBefore" = "前の月";
 "uiFileViewerNextPage" = "次のページ";
 "uiFileViewerNotViewable" = "このファイルは、ビューアで表示できる PDF、録画、画像、サウンドではありません。保存して開いてください。";
 "uiFileViewerPage" = "%1$@ / %2$@ ページ";

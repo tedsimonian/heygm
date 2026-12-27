@@ -55,6 +55,8 @@
   "uiCardTaskRecord": "Task record",
   "uiCardViews": "Views",
   "uiConsentNotNow": "Not now",
+  "uiDayMonthAfter": "The month after",
+  "uiDayMonthBefore": "The month before",
   "uiFileViewerNextPage": "Next page",
   "uiFileViewerNotViewable": "This file is not a PDF, recording, picture or sound the viewer can show. Save it to open it.",
   "uiFileViewerPage": "Page {page} of {pages}",

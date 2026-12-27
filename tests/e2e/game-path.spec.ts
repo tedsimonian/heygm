@@ -726,7 +726,7 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
     const [build] = await opened();
     expect(build).toMatch(/\/game\/index\.html$/);
     expect(build).not.toBe(pathToFileURL(join(dir, "game", "index.html")).href);
-    await card.getByRole("button", { name: "Merge the branch" }).click();
+    await card.getByRole("button", { name: "Add it to the game" }).click();
     await expect
       .poll(() => execFileSync("git", ["-C", dir, "ls-tree", "--name-only", "main"]).toString(), {
         timeout: 30_000,

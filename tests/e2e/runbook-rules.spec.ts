@@ -32,7 +32,7 @@ test("a runbook's rule comes with its switch, stays paused across a restart and 
   const { userDataDir, homeDir } = at;
   try {
     await setHeartbeat(at.page, true);
-    await openTab(at.page, "Automation");
+    await openTab(at.page, "Automatic jobs");
     const row = at.page.locator('[data-automation-row="heartbeat"]');
     await expect(row).toHaveCount(1);
     const comesWith = m.settingsAutomationComesWith({ runbook: "Heartbeat" });

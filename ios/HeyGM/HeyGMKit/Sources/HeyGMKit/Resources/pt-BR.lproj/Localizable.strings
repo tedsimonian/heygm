@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "Mesclar depois de corrigir os erros";
 "mergeButtonAnyway" = "Mesclar mesmo assim";
 "mergeButtonBatch" = "Mesclar no próximo lote";
-"mergeButtonBranch" = "Mesclar o branch";
+"mergeButtonBranch" = "Adicionar ao jogo";
 "mergeButtonFailedChecks" = "Mesclar com as verificações que falharam";
 "mergeButtonNotNow" = "Agora não";
 "mergeButtonOnceApproved" = "Mesclar quando for aprovada";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "Tentar de novo";
 "panelSaidLineOpen" = "Abrir %1$@";
 "panelSettingsAppearance" = "Aparência";
-"panelSettingsAutomation" = "Automação";
+"panelSettingsAutomation" = "Tarefas automáticas";
 "panelSettingsCommunity" = "Comunidade";
 "panelSettingsDevices" = "Dispositivos";
 "panelSettingsGeneral" = "Geral";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "Ainda trabalhando nisso";
 "panelStoppedLine" = "Este painel parou de desenhar.";
 "panelTitleActivity" = "Atividade";
-"panelTitleAutomation" = "Automação";
+"panelTitleAutomation" = "Tarefas automáticas";
 "panelTitleBatches" = "Lotes";
 "panelTitleKnowledge" = "Conhecimento";
 "panelTitleTasks" = "Tarefas";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "Vem com %1$@";
 "settingsAutomationCost" = "Custo";
 "settingsAutomationCostOnce" = "Executa uma vez, como um turno do seu GM.";
-"settingsAutomationDateAndTime" = "Data e horário";
 "settingsAutomationDelete" = "Excluir";
 "settingsAutomationDeleteForGood" = "Excluir de vez";
 "settingsAutomationDeliveryCancelled" = "Cancelada";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "Uma execução de workflow termina";
 "settingsAutomationEventWorkflowRunSucceeded" = "Uma execução de workflow é bem-sucedida";
 "settingsAutomationEventsPreview" = "- (um resumo de cada evento que chegou)";
+"settingsAutomationFileNeedsPlace" = "Uma tarefa roda mais tarde, então os arquivos dela precisam estar salvos neste computador. Salve a imagem primeiro e depois adicione.";
 "settingsAutomationFilterDiscordChannel" = "Canal ou tópico (o ID dele ou um link para ele)";
 "settingsAutomationFilterDiscordFrom" = "De (o ID de um membro ou uma menção, vazio para qualquer pessoa)";
 "settingsAutomationFilterDiscordServer" = "Servidor (o ID dele ou um link para algo nele, vazio para todos)";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "Seu GM recebe";
 "settingsAutomationFri" = "Sex";
 "settingsAutomationFriday" = "Sexta-feira";
+"settingsAutomationGoOn" = "Continuar sua nova tarefa";
 "settingsAutomationHistory" = "Histórico";
 "settingsAutomationInsert" = "Inserir";
 "settingsAutomationInsertDetail" = "Inserir detalhe do agendamento";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "Pausar";
 "settingsAutomationPauseAll" = "Pausar todas";
 "settingsAutomationPickDateTime" = "Escolha uma data e um horário.";
+"settingsAutomationPickDay" = "Escolha um dia";
 "settingsAutomationPickDays" = "Escolha pelo menos um dia.";
 "settingsAutomationPickEvent" = "Escolha o que acontece.";
 "settingsAutomationPickTime" = "Escolha um horário do dia.";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "Informe cada horário só uma vez.";
 "settingsAutomationTimeZone" = "Fuso horário";
 "settingsAutomationTimesApart" = "Deixe pelo menos %1$@ minutos entre um horário e o seguinte.";
-"settingsAutomationTitle" = "Automação";
+"settingsAutomationTitle" = "Tarefas automáticas";
 "settingsAutomationTue" = "Ter";
 "settingsAutomationTuesday" = "Terça-feira";
 "settingsAutomationTurnOn" = "Ativar";
@@ -8156,6 +8158,7 @@
 "settingsLocalSeatModel" = "Modelo";
 "settingsLocalSeatModelDescription" = "O id do modelo que o endereço serve, como %1$@.";
 "settingsLocalSeatModelLabel" = "Modelo local";
+"settingsLocalSeatOff" = "Só nesta cópia de desenvolvimento: apenas o seu GM passa para o endpoint abaixo; os ajudantes seguem como sempre. O app empacotado não tem este controle.";
 "settingsLocalSeatRun" = "Rodar seu GM em um modelo local";
 "settingsLocalSeatSaveFailed" = "Não foi possível salvar o ajuste do modelo local. Tente de novo.";
 "settingsMenuPaused" = "Pausada";
@@ -10629,6 +10632,8 @@
 "uiCardTaskRecord" = "Registro da tarefa";
 "uiCardViews" = "Visualizações";
 "uiConsentNotNow" = "Agora não";
+"uiDayMonthAfter" = "Próximo mês";
+"uiDayMonthBefore" = "Mês anterior";
 "uiFileViewerNextPage" = "Próxima página";
 "uiFileViewerNotViewable" = "Este arquivo não é um PDF, gravação, imagem ou som que o visualizador consiga mostrar. Salve-o para abri-lo.";
 "uiFileViewerPage" = "Página %1$@ de %2$@";

@@ -61,6 +61,8 @@
   "uiCardTaskRecord": "Záznam úkolu",
   "uiCardViews": "Zobrazení",
   "uiConsentNotNow": "Teď ne",
+  "uiDayMonthAfter": "Další měsíc",
+  "uiDayMonthBefore": "Předchozí měsíc",
   "uiFileViewerNextPage": "Další stránka",
   "uiFileViewerNotViewable": "Tento soubor není PDF, záznam, obrázek ani zvuk, který prohlížeč umí zobrazit. Chcete-li ho otevřít, uložte ho.",
   "uiFileViewerPage": "Stránka {page} z {pages}",

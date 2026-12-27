@@ -6847,7 +6847,6 @@ public enum PhoneMessages {
     public static func `settingsAutomationCostOnce`() -> String { PhoneWords.format("settingsAutomationCostOnce", []) }
     public static func `settingsAutomationCostWatch`(`count`: Int, `perHour`: String) -> String { PhoneWords.format("settingsAutomationCostWatch", [`count`, `perHour`]) }
     public static func `settingsAutomationCostWeek`(`count`: Int) -> String { PhoneWords.format("settingsAutomationCostWeek", [`count`]) }
-    public static func `settingsAutomationDateAndTime`() -> String { PhoneWords.format("settingsAutomationDateAndTime", []) }
     public static func `settingsAutomationDelete`() -> String { PhoneWords.format("settingsAutomationDelete", []) }
     public static func `settingsAutomationDeleteForGood`() -> String { PhoneWords.format("settingsAutomationDeleteForGood", []) }
     public static func `settingsAutomationDeliveryCancelled`() -> String { PhoneWords.format("settingsAutomationDeliveryCancelled", []) }
@@ -6878,6 +6877,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationEventWorkflowRunFinished`() -> String { PhoneWords.format("settingsAutomationEventWorkflowRunFinished", []) }
     public static func `settingsAutomationEventWorkflowRunSucceeded`() -> String { PhoneWords.format("settingsAutomationEventWorkflowRunSucceeded", []) }
     public static func `settingsAutomationEventsPreview`() -> String { PhoneWords.format("settingsAutomationEventsPreview", []) }
+    public static func `settingsAutomationFileNeedsPlace`() -> String { PhoneWords.format("settingsAutomationFileNeedsPlace", []) }
     public static func `settingsAutomationFilterDiscordChannel`() -> String { PhoneWords.format("settingsAutomationFilterDiscordChannel", []) }
     public static func `settingsAutomationFilterDiscordFrom`() -> String { PhoneWords.format("settingsAutomationFilterDiscordFrom", []) }
     public static func `settingsAutomationFilterDiscordServer`() -> String { PhoneWords.format("settingsAutomationFilterDiscordServer", []) }
@@ -6903,6 +6903,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationFirstMateGets`() -> String { PhoneWords.format("settingsAutomationFirstMateGets", []) }
     public static func `settingsAutomationFri`() -> String { PhoneWords.format("settingsAutomationFri", []) }
     public static func `settingsAutomationFriday`() -> String { PhoneWords.format("settingsAutomationFriday", []) }
+    public static func `settingsAutomationGoOn`() -> String { PhoneWords.format("settingsAutomationGoOn", []) }
     public static func `settingsAutomationHistory`() -> String { PhoneWords.format("settingsAutomationHistory", []) }
     public static func `settingsAutomationInsert`() -> String { PhoneWords.format("settingsAutomationInsert", []) }
     public static func `settingsAutomationInsertDetail`() -> String { PhoneWords.format("settingsAutomationInsertDetail", []) }
@@ -6976,6 +6977,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationPause`() -> String { PhoneWords.format("settingsAutomationPause", []) }
     public static func `settingsAutomationPauseAll`() -> String { PhoneWords.format("settingsAutomationPauseAll", []) }
     public static func `settingsAutomationPickDateTime`() -> String { PhoneWords.format("settingsAutomationPickDateTime", []) }
+    public static func `settingsAutomationPickDay`() -> String { PhoneWords.format("settingsAutomationPickDay", []) }
     public static func `settingsAutomationPickDays`() -> String { PhoneWords.format("settingsAutomationPickDays", []) }
     public static func `settingsAutomationPickEvent`() -> String { PhoneWords.format("settingsAutomationPickEvent", []) }
     public static func `settingsAutomationPickTime`() -> String { PhoneWords.format("settingsAutomationPickTime", []) }
@@ -8442,6 +8444,7 @@ public enum PhoneMessages {
     public static func `settingsLocalSeatModel`() -> String { PhoneWords.format("settingsLocalSeatModel", []) }
     public static func `settingsLocalSeatModelDescription`(`model`: String) -> String { PhoneWords.format("settingsLocalSeatModelDescription", [`model`]) }
     public static func `settingsLocalSeatModelLabel`() -> String { PhoneWords.format("settingsLocalSeatModelLabel", []) }
+    public static func `settingsLocalSeatOff`() -> String { PhoneWords.format("settingsLocalSeatOff", []) }
     public static func `settingsLocalSeatRun`() -> String { PhoneWords.format("settingsLocalSeatRun", []) }
     public static func `settingsLocalSeatSaveFailed`() -> String { PhoneWords.format("settingsLocalSeatSaveFailed", []) }
     public static func `settingsMenuPaused`() -> String { PhoneWords.format("settingsMenuPaused", []) }
@@ -10987,6 +10990,8 @@ public enum PhoneMessages {
     public static func `uiCardTaskRecord`() -> String { PhoneWords.format("uiCardTaskRecord", []) }
     public static func `uiCardViews`() -> String { PhoneWords.format("uiCardViews", []) }
     public static func `uiConsentNotNow`() -> String { PhoneWords.format("uiConsentNotNow", []) }
+    public static func `uiDayMonthAfter`() -> String { PhoneWords.format("uiDayMonthAfter", []) }
+    public static func `uiDayMonthBefore`() -> String { PhoneWords.format("uiDayMonthBefore", []) }
     public static func `uiFileViewerNextPage`() -> String { PhoneWords.format("uiFileViewerNextPage", []) }
     public static func `uiFileViewerNotViewable`() -> String { PhoneWords.format("uiFileViewerNotViewable", []) }
     public static func `uiFileViewerPage`(`page`: String, `pages`: String) -> String { PhoneWords.format("uiFileViewerPage", [`page`, `pages`]) }
@@ -18207,7 +18212,6 @@ extension PhoneWords {
         "settingsAutomationCostOnce": [],
         "settingsAutomationCostWatch": ["count", "perHour"],
         "settingsAutomationCostWeek": ["count"],
-        "settingsAutomationDateAndTime": [],
         "settingsAutomationDelete": [],
         "settingsAutomationDeleteForGood": [],
         "settingsAutomationDeliveryCancelled": [],
@@ -18238,6 +18242,7 @@ extension PhoneWords {
         "settingsAutomationEventWorkflowRunFinished": [],
         "settingsAutomationEventWorkflowRunSucceeded": [],
         "settingsAutomationEventsPreview": [],
+        "settingsAutomationFileNeedsPlace": [],
         "settingsAutomationFilterDiscordChannel": [],
         "settingsAutomationFilterDiscordFrom": [],
         "settingsAutomationFilterDiscordServer": [],
@@ -18263,6 +18268,7 @@ extension PhoneWords {
         "settingsAutomationFirstMateGets": [],
         "settingsAutomationFri": [],
         "settingsAutomationFriday": [],
+        "settingsAutomationGoOn": [],
         "settingsAutomationHistory": [],
         "settingsAutomationInsert": [],
         "settingsAutomationInsertDetail": [],
@@ -18336,6 +18342,7 @@ extension PhoneWords {
         "settingsAutomationPause": [],
         "settingsAutomationPauseAll": [],
         "settingsAutomationPickDateTime": [],
+        "settingsAutomationPickDay": [],
         "settingsAutomationPickDays": [],
         "settingsAutomationPickEvent": [],
         "settingsAutomationPickTime": [],
@@ -19802,6 +19809,7 @@ extension PhoneWords {
         "settingsLocalSeatModel": [],
         "settingsLocalSeatModelDescription": ["model"],
         "settingsLocalSeatModelLabel": [],
+        "settingsLocalSeatOff": [],
         "settingsLocalSeatRun": [],
         "settingsLocalSeatSaveFailed": [],
         "settingsMenuPaused": [],
@@ -22347,6 +22355,8 @@ extension PhoneWords {
         "uiCardTaskRecord": [],
         "uiCardViews": [],
         "uiConsentNotNow": [],
+        "uiDayMonthAfter": [],
+        "uiDayMonthBefore": [],
         "uiFileViewerNextPage": [],
         "uiFileViewerNotViewable": [],
         "uiFileViewerPage": ["page", "pages"],

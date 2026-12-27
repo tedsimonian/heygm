@@ -840,7 +840,8 @@ function headersUnderInput(page: Page): Promise<string[]> {
           box.height > 0 &&
           box.left < input.right &&
           box.right > input.left &&
-          box.top < input.bottom &&
+          // The box stands on the headers, so their edges meet within a pixel's rounding.
+          box.top < input.bottom - 0.5 &&
           box.bottom > input.top
         );
       })
