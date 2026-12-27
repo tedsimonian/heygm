@@ -79,7 +79,7 @@
 "accountsConnectConnected" = "%1$@ 已连接";
 "accountsConnectConnecting" = "正在连接...";
 "accountsConnectCopyAddress" = "复制地址";
-"accountsConnectCrewOnly" = "仅限船员";
+"accountsConnectCrewOnly" = "仅限帮手";
 "accountsConnectCustomApi" = "自定义 API";
 "accountsConnectDeviceCode" = "用设备代码登录";
 "accountsConnectHow" = "你想如何连接 %1$@？";

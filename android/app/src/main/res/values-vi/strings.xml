@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">Đã kết nối %1$s</string>
     <string name="accountsConnectConnecting">Đang kết nối...</string>
     <string name="accountsConnectCopyAddress">Sao chép địa chỉ</string>
-    <string name="accountsConnectCrewOnly">chỉ dành cho thủy thủ đoàn</string>
+    <string name="accountsConnectCrewOnly">chỉ dành cho trợ lý</string>
     <string name="accountsConnectCustomApi">API tùy chỉnh</string>
     <string name="accountsConnectDeviceCode">Đăng nhập bằng mã thiết bị</string>
     <string name="accountsConnectHow">Bạn muốn kết nối %1$s theo cách nào?</string>

@@ -9611,37 +9611,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsConnectCrewOnly() {
     switch (currentLanguage()) {
       case "ar":
-        return `للطاقم فقط`;
+        return `للمساعدين فقط`;
       case "cs":
-        return `jen pro posádku`;
+        return `jen pro pomocníky`;
       case "de":
-        return `nur für die Crew`;
+        return `nur für Helfer`;
       case "es":
-        return `solo tripulación`;
+        return `solo ayudantes`;
       case "fr":
-        return `équipage seulement`;
+        return `assistants seulement`;
       case "ja":
-        return `乗組員のみ`;
+        return `ヘルパーのみ`;
       case "ko":
-        return `선원 전용`;
+        return `도우미 전용`;
       case "pl":
-        return `tylko załoga`;
+        return `tylko pomocnicy`;
       case "pt-BR":
-        return `só tripulação`;
+        return `só ajudantes`;
       case "ru":
-        return `только для экипажа`;
+        return `только для помощников`;
       case "vi":
-        return `chỉ dành cho thủy thủ đoàn`;
+        return `chỉ dành cho trợ lý`;
       case "zh-Hans":
-        return `仅限船员`;
+        return `仅限帮手`;
       case "zh-Hant":
-        return `僅限船員`;
+        return `僅限幫手`;
       case "en-XA":
-        return `[çŕéŵ öñļý ~~~]`;
+        return `[ĥéļþéŕš öñļý ~~~~]`;
       case "ar-XB":
-        return `‮crew only‬`;
+        return `‮helpers only‬`;
     }
-    return `crew only`;
+    return `helpers only`;
   }
   function accountsConnectCustomApi() {
     switch (currentLanguage()) {

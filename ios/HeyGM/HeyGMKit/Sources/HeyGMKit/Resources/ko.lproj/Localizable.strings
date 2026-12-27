@@ -79,7 +79,7 @@
 "accountsConnectConnected" = "%1$@ 연결됨";
 "accountsConnectConnecting" = "연결 중...";
 "accountsConnectCopyAddress" = "주소 복사";
-"accountsConnectCrewOnly" = "선원 전용";
+"accountsConnectCrewOnly" = "도우미 전용";
 "accountsConnectCustomApi" = "사용자 지정 API";
 "accountsConnectDeviceCode" = "기기 코드로 로그인";
 "accountsConnectHow" = "%1$@을(를) 어떻게 연결할까요?";

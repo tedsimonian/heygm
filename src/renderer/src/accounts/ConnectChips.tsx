@@ -336,7 +336,9 @@ export function ProviderChips({
         : (note ??
           providerSignInNote(provider) ??
           (account
-            ? m.accountsListAnother()
+            ? reason
+              ? undefined
+              : m.accountsListAnother()
             : catalogServesRole(provider.id, "firstmate")
               ? undefined
               : m.accountsConnectCrewOnly()));

@@ -97,7 +97,7 @@ export function UpdateChip({
         {...keys}
         onClick={() => setOpen((value) => !value)}
       >
-        <StatusDot tone={tone} label="" nativeTitle={false} />
+        <StatusDot tone={tone} label={said} nativeTitle={false} />
         {said}
       </button>
       {open && <Tray chip={chip}>{children}</Tray>}

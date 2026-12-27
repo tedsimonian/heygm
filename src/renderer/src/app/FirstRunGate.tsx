@@ -17,7 +17,7 @@ import { allowsOf, type RemoteAllows } from "@shared/remoteAccess";
 import { remotePolicyLine } from "@shared/remoteAccessWords";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SetupProgress, SetupRow } from "../accounts/ClientSetup";
+import { InstallRow, SetupProgress } from "../accounts/ClientSetup";
 import {
   AuthMethodChoice,
   asksFirst,
@@ -386,11 +386,12 @@ export function FirstRunGate() {
     pageNow.current = page;
     const now = document.activeElement;
     if (now && now !== document.body) return;
-    gateRef.current
-      ?.querySelector<HTMLElement>(
+    const gate = gateRef.current;
+    const next =
+      gate?.querySelector<HTMLElement>(
         "[data-gate-main], [data-gate-choice], .fm-ai-row:not(:disabled)",
-      )
-      ?.focus({ preventScroll: true });
+      ) ?? gate?.querySelector<HTMLElement>("button:not(:disabled)");
+    next?.focus({ preventScroll: true });
   }, [page]);
   if (!shown) return null;
   const leftNote = left && (
@@ -534,7 +535,7 @@ export function FirstRunGate() {
             setups.states
               .filter((state) => setupRuns(state) || state === installShown(setups, signedIn))
               .map((state) => (
-                <SetupRow
+                <InstallRow
                   key={state.client}
                   state={state}
                   signedIn={signedIn(state.client)}

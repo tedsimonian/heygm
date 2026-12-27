@@ -21,7 +21,7 @@ import type { GitSetupProgress, GitSetupScreen } from "./windowsGitSetup";
  */
 
 const css = (): string => `
-  ${fontFace("pixelifysans-latin.woff2", "Pixelify Sans", "400 700")}
+  ${/* i18n-exempt: a font's own name */ fontFace("pixelifysans-latin.woff2", "Pixelify Sans", "400 700")}
   body { padding: var(--space-4); font-family: var(--font-ui); font-size: var(--text-base); background: var(--bg-0); }
   main { min-height: calc(100vh - 2 * var(--space-4)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); text-align: center; }
   main > * { margin: 0; }
@@ -42,13 +42,11 @@ const css = (): string => `
   .blocks i.on { background: var(--ok); }
 `;
 
-function gitDocument(view: GitView, theme: "dark" | "light"): string {
+async function gitDocument(view: GitView, theme: "dark" | "light"): Promise<string> {
+  const lit = view.kind === "running" ? view.blocks : undefined;
   return standaloneDocument({
     title: "HeyGM",
-    body: gitBody(
-      view,
-      gmPicture(240, GIT_FACES[view.kind], view.kind === "running" ? view.blocks : undefined),
-    ),
+    body: gitBody(view, await gmPicture(240, GIT_FACES[view.kind], lit)),
     css: css(),
     theme,
     pictures: true,
@@ -93,8 +91,8 @@ export function openGitSetupWindow(): GitSetupScreen {
   let shown: GitView | undefined;
   const show = (view: GitView) => {
     shown = view;
-    const html = gitDocument(view, theme);
     draw(async () => {
+      const html = await gitDocument(view, theme);
       await win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
       if (!win.isVisible()) win.show();
     });
@@ -110,6 +108,7 @@ export function openGitSetupWindow(): GitSetupScreen {
     }
     if (shown.blocks === blocks && shown.step === view.step) return;
     shown = view;
+    // i18n-exempt: a script the page runs; its words come from the catalog
     const script = `document.getElementById("live").innerHTML = ${JSON.stringify(gitBar(view))};
       document.getElementById("face").innerHTML = ${JSON.stringify(gmFaceSvg("work", blocks))};`;
     draw(() => win.webContents.executeJavaScript(script));

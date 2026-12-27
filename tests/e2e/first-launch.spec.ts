@@ -9,7 +9,7 @@ import {
   STAGE_GREETING_TITLE,
 } from "@shared/stageGreeting";
 import { WELCOME_TITLE } from "@shared/welcome";
-import { GATE_HOME_TITLE, gateIntro } from "../../src/renderer/src/app/firstRunGateWords";
+import { GATE_HOME_TITLE } from "../../src/renderer/src/app/firstRunGateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { expectClaudeConnected } from "./claudeAccount";
 import { claudeSeatRequests, NO_CLAUDE_LOGIN_USER, otherSeatRequests } from "./claudeSeat";
@@ -94,9 +94,14 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   const { app, page } = launched;
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-  // Captain, INF-417: the first screen's heading and the first mate's introduction.
+  // The first screen's heading, and the one step Claude still needs here: this computer has its client.
   await expect(gate.locator("[data-gate-title]")).toHaveText(GATE_HOME_TITLE);
-  await expect(gate.locator("[data-mac-choice]")).toHaveText(gateIntro());
+  await expect(gate.locator("[data-mac-choice]")).toHaveText(
+    m.shellGateFoundClient({ client: "Claude Code" }),
+  );
+  await expect(gate.locator("[data-gate-main]")).toHaveText(
+    m.accountsSignInTo({ provider: "Claude" }),
+  );
   await connectThroughGate(page);
   await committedStageGreeting(page);
   await promptInput(page).fill(`Where should I begin? ${ANSWER_PROMPT_MARKER}`);

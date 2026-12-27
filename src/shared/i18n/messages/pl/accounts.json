@@ -79,7 +79,7 @@
   "accountsConnectConnected": "Połączono: {provider}",
   "accountsConnectConnecting": "Łączenie...",
   "accountsConnectCopyAddress": "Kopiuj adres",
-  "accountsConnectCrewOnly": "tylko załoga",
+  "accountsConnectCrewOnly": "tylko pomocnicy",
   "accountsConnectCustomApi": "Własne API",
   "accountsConnectDeviceCode": "Zaloguj się kodem urządzenia",
   "accountsConnectHow": "Jak chcesz połączyć {provider}?",

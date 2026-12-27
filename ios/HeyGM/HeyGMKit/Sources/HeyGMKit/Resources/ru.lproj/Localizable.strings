@@ -79,7 +79,7 @@
 "accountsConnectConnected" = "%1$@ подключён";
 "accountsConnectConnecting" = "Подключение…";
 "accountsConnectCopyAddress" = "Скопировать адрес";
-"accountsConnectCrewOnly" = "только для экипажа";
+"accountsConnectCrewOnly" = "только для помощников";
 "accountsConnectCustomApi" = "Свой API";
 "accountsConnectDeviceCode" = "Войти по коду устройства";
 "accountsConnectHow" = "Как вы хотите подключить %1$@?";

@@ -79,7 +79,7 @@
   "accountsConnectConnected": "{provider} متصل",
   "accountsConnectConnecting": "جارٍ الربط...",
   "accountsConnectCopyAddress": "نسخ العنوان",
-  "accountsConnectCrewOnly": "للطاقم فقط",
+  "accountsConnectCrewOnly": "للمساعدين فقط",
   "accountsConnectCustomApi": "API مخصصة",
   "accountsConnectDeviceCode": "تسجيل الدخول برمز جهاز",
   "accountsConnectHow": "كيف تريد ربط {provider}؟",

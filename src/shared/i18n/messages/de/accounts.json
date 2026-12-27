@@ -79,7 +79,7 @@
   "accountsConnectConnected": "{provider} ist verbunden",
   "accountsConnectConnecting": "Wird verbunden ...",
   "accountsConnectCopyAddress": "Adresse kopieren",
-  "accountsConnectCrewOnly": "nur für die Crew",
+  "accountsConnectCrewOnly": "nur für Helfer",
   "accountsConnectCustomApi": "Eigene API",
   "accountsConnectDeviceCode": "Mit einem Gerätecode anmelden",
   "accountsConnectHow": "Wie möchtest du {provider} verbinden?",

@@ -46,7 +46,7 @@ export function useClientSetups({
   providers: readonly ProviderView[];
   /** Nothing can be installed from here. */
   off: boolean;
-  deviceId?: string;
+  deviceId?: string | undefined;
   onInstalled?: () => void;
 }): ClientSetups {
   const [missing, setMissing] = useState<SetupClient[]>([]);

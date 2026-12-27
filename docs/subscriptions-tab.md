@@ -210,19 +210,31 @@ A sign-in that fails shows its reason beside the row or chip it started from (`d
 Once a computer that runs work is on the list (`docs/helper.md`, "Its own sign-ins"), this Mac's accounts sit under the micro label `THIS COMPUTER`, and each computer gets a group of its own below them, as the design skill's `components/devices/SignInOnAMac` draws it (`settings/DeviceSignIns.tsx`).
 A group is labeled by the computer's own name, or `Running as Builder` for another macOS user on this Mac, says "Its own sign-ins.
 A task that runs on Mac mini uses only these.", and holds the same account rows, with the allowance that computer read, or "No sign-ins yet."
-Its "Add account" foot starts the sign-in on that computer, and ends with a Custom API chip while that computer is in reach.
+Its **Add an AI** starts the sign-in on that computer, and ends with a Custom API chip while that computer is in reach.
 The chip opens the same Custom API form, titled for that computer, and every "this computer" in the form names it; a localhost address reads "On Mac mini".
 That computer reads the address, fetches the model list, checks each model and saves.
 The key and headers go there once, and this Mac keeps no copy.
 A saved connection shows in the group with each model's status, Edit and Disconnect, and never offers the first mate's own model.
 Its checked models join the one Models board tagged with the computer, start not in use, and only a task on that computer routes to a placed one.
 While that computer runs an older HeyGM, the chip stays and reads "update HeyGM there first".
-In **Add account**, every desktop window offers **Install Claude Code** or **Install Codex CLI** for a missing client on the computer named by that group.
+Each group ends with **Add an AI**, which opens the list of AIs in its place; a group with no account shows the list at once.
+The list holds four AIs as rows and **Show more** for the rest,
+Custom API and Codex CLI's install (`ConnectChips`,
+`src/renderer/src/accounts/ConnectChips.tsx`);
+a row takes the keyboard's focus when a card or a step elsewhere asks for that AI.
+Claude's row says "Installs Claude Code first" where the computer named by that group lacks it, and a press installs it; **Install Codex CLI** does the same behind Show more.
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
 The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched HeyGM.
-A line under the chips says each step as it runs, with the time so far: the download, then the install (`clientSetupWords`, `src/shared/clientSetup.ts`).
-It ends saying that the client is installed, or that the download failed, the five-minute limit of a step ran out, or the installer left no client behind.
+While it runs,
+a row above the list shows the client,
+the step with its time so far,
+and a bar of blocks (`InstallRow`,
+`src/renderer/src/accounts/ClientSetup.tsx`;
+`setupBlocks`,
+`src/shared/clientSetup.ts`),
+and **Add an AI** stays a quieter button.
+The row ends saying that the client is ready, with Sign in beside it, or, with Try again, that the download failed, the five-minute limit of a step ran out, or the installer left no client behind.
 The home keeps that state until it restarts (`inf:auth:client-setups`),
 so a page closed and opened again still shows it,
 and with no HeyGM window in front,

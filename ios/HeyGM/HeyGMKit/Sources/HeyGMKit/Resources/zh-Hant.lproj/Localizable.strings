@@ -79,7 +79,7 @@
 "accountsConnectConnected" = "%1$@ 已連結";
 "accountsConnectConnecting" = "連結中…";
 "accountsConnectCopyAddress" = "複製網址";
-"accountsConnectCrewOnly" = "僅限船員";
+"accountsConnectCrewOnly" = "僅限幫手";
 "accountsConnectCustomApi" = "自訂 API";
 "accountsConnectDeviceCode" = "用裝置代碼登入";
 "accountsConnectHow" = "你想用什麼方式連結 %1$@？";

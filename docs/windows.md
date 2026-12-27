@@ -44,11 +44,19 @@ It looks in Git for Windows' Program Files folders, then in its install for one 
 The app uses the first one it finds: its children find that `git` on their search path (`src/core/hostEnv.ts`), and Pi runs commands in its Git Bash (`src/core/pi/windowsBash.ts`).
 Nothing changes the PC's own search path or Git settings.
 
-With no suitable Git, the app asks once in a system dialog whether to install Git for Windows (`src/main/windowsGitSetup.ts`), with Install Git for Windows and Quit.
-On the person's yes it downloads the pinned release, `GIT_FOR_WINDOWS` in `src/core/windowsGit.ts`, from Git for Windows' own GitHub releases.
+With no suitable Git, one small window in the app's look asks whether to install it (`src/main/gitSetupWindow.ts`), with **Install Git** and **Close HeyGM**.
+On the person's yes it downloads the pinned release, `GIT_FOR_WINDOWS` in `src/core/windowsGit.ts`, from Git for Windows' own GitHub releases, and the window's bar of blocks fills with the bytes read.
 Before running it, the app checks the download's SHA-256 against the pinned one and reads its Authenticode signature through Windows PowerShell: the signature must be valid and name Git for Windows' publisher.
-It runs the installer for this person alone (`/CURRENTUSER`), silently but with its own progress window, then checks that the installed git answers the pinned version.
-A failed step says what failed, installs nothing further, and offers to try again or quit.
+It runs the installer for this person alone (`/CURRENTUSER`) with no window of its own (`/VERYSILENT`),
+while the bar's second half follows the time an install usually takes,
+then checks that the installed git answers the pinned version.
+At the end the window says Git is ready and gives its place to the app's window.
+A failed step says in one line what to do, installs nothing further, and offers **Try again** or **Close HeyGM**; the reason itself goes to the log.
+Closing the window at any step ends the app.
+The window opens before the app does and runs no script of its own:
+each button is a form's submit that the main process reads (`gitActionOf`,
+`src/main/gitSetupPage.ts`),
+and its words are in the catalog.
 A run of the app with no window (`docs/run.md`) has nobody to ask, so it ends with the reason, and a run from source keeps Pi's own lookup.
 Moving to a newer Git for Windows changes the version, file, address, SHA-256 and size together, each read from the release's own page.
 

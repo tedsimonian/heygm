@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">%1$s متصل</string>
     <string name="accountsConnectConnecting">جارٍ الربط...</string>
     <string name="accountsConnectCopyAddress">نسخ العنوان</string>
-    <string name="accountsConnectCrewOnly">للطاقم فقط</string>
+    <string name="accountsConnectCrewOnly">للمساعدين فقط</string>
     <string name="accountsConnectCustomApi">API مخصصة</string>
     <string name="accountsConnectDeviceCode">تسجيل الدخول برمز جهاز</string>
     <string name="accountsConnectHow">كيف تريد ربط %1$s؟</string>

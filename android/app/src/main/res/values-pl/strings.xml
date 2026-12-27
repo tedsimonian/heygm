@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">Połączono: %1$s</string>
     <string name="accountsConnectConnecting">Łączenie...</string>
     <string name="accountsConnectCopyAddress">Kopiuj adres</string>
-    <string name="accountsConnectCrewOnly">tylko załoga</string>
+    <string name="accountsConnectCrewOnly">tylko pomocnicy</string>
     <string name="accountsConnectCustomApi">Własne API</string>
     <string name="accountsConnectDeviceCode">Zaloguj się kodem urządzenia</string>
     <string name="accountsConnectHow">Jak chcesz połączyć %1$s?</string>

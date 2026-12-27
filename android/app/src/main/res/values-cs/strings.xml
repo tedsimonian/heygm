@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">Služba %1$s je připojena</string>
     <string name="accountsConnectConnecting">Připojování...</string>
     <string name="accountsConnectCopyAddress">Zkopírovat adresu</string>
-    <string name="accountsConnectCrewOnly">jen pro posádku</string>
+    <string name="accountsConnectCrewOnly">jen pro pomocníky</string>
     <string name="accountsConnectCustomApi">Vlastní API</string>
     <string name="accountsConnectDeviceCode">Přihlásit se kódem zařízení</string>
     <string name="accountsConnectHow">Jak chcete připojit službu %1$s?</string>

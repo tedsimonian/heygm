@@ -79,7 +79,7 @@
   "accountsConnectConnected": "Đã kết nối {provider}",
   "accountsConnectConnecting": "Đang kết nối...",
   "accountsConnectCopyAddress": "Sao chép địa chỉ",
-  "accountsConnectCrewOnly": "chỉ dành cho thủy thủ đoàn",
+  "accountsConnectCrewOnly": "chỉ dành cho trợ lý",
   "accountsConnectCustomApi": "API tùy chỉnh",
   "accountsConnectDeviceCode": "Đăng nhập bằng mã thiết bị",
   "accountsConnectHow": "Bạn muốn kết nối {provider} theo cách nào?",

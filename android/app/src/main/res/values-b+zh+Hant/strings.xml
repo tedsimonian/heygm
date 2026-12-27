@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">%1$s 已連結</string>
     <string name="accountsConnectConnecting">連結中…</string>
     <string name="accountsConnectCopyAddress">複製網址</string>
-    <string name="accountsConnectCrewOnly">僅限船員</string>
+    <string name="accountsConnectCrewOnly">僅限幫手</string>
     <string name="accountsConnectCustomApi">自訂 API</string>
     <string name="accountsConnectDeviceCode">用裝置代碼登入</string>
     <string name="accountsConnectHow">你想用什麼方式連結 %1$s？</string>

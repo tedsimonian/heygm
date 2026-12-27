@@ -12,7 +12,7 @@ import type { SignInPlace } from "@shared/signIns";
 import { REMOTE_SIGN_IN_UPDATE_NOTE } from "@shared/signIns";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { SetupRow } from "../accounts/ClientSetup";
+import { InstallRow } from "../accounts/ClientSetup";
 import {
   AuthMethodChoice,
   asksFirst,
@@ -280,7 +280,7 @@ export function AccountGroup({
   const installs = useClientSetups({
     providers,
     off: foot === undefined || foot.signInOff !== undefined,
-    ...(foot?.setup.deviceId ? { deviceId: foot.setup.deviceId } : {}),
+    deviceId: foot?.setup.deviceId,
     ...(foot?.setup.onInstalled ? { onInstalled: foot.setup.onInstalled } : {}),
   });
   const setUp = (client: SetupClient) => {
@@ -500,7 +500,7 @@ export function AccountGroup({
       })}
       {children}
       {installRows.map((state) => (
-        <SetupRow
+        <InstallRow
           key={state.client}
           state={state}
           signedIn={usesClient(state.client)}
@@ -659,11 +659,11 @@ function useLanding({
     // takes only its own provider's step: another step left open would
     // otherwise take the keys meant for this one. A row holds only its own.
     const step = provider ? `[data-sign-in-step="${CSS.escape(provider)}"]` : ".fm-sign-in-step";
-    let placed: Element | null = null;
+    let held: Element | null = null;
     const place = (force = false) => {
       const now = document.activeElement;
       const ours =
-        now === placed ||
+        now === held ||
         (now instanceof HTMLElement &&
           (now.matches(":disabled") || now.getAttribute("aria-busy") === "true"));
       if (now && element.contains(now) && !ours) return;
@@ -679,7 +679,7 @@ function useLanding({
         .map((selector) => element.querySelector<HTMLElement>(selector))
         .find(Boolean);
       if (!action || action === now) return;
-      placed = action;
+      held = action;
       action.focus();
     };
     element.scrollIntoView({ block: "center" });

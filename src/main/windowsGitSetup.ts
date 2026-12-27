@@ -220,6 +220,7 @@ export function windowsGitDeps(
     env,
     find: () => findWindowsGit(env),
     screen,
+    // i18n-exempt: a line for the log, not for a person
     log: (reason) => process.stderr.write(`Git for Windows: ${reason}\n`),
     tempDir,
     download: downloadFile,

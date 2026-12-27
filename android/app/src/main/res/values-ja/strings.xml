@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">%1$s に接続済み</string>
     <string name="accountsConnectConnecting">接続中...</string>
     <string name="accountsConnectCopyAddress">アドレスをコピー</string>
-    <string name="accountsConnectCrewOnly">乗組員のみ</string>
+    <string name="accountsConnectCrewOnly">ヘルパーのみ</string>
     <string name="accountsConnectCustomApi">カスタム API</string>
     <string name="accountsConnectDeviceCode">デバイスコードでサインイン</string>
     <string name="accountsConnectHow">%1$s にどの方法で接続しますか？</string>

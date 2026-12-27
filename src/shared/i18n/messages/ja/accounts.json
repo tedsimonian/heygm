@@ -79,7 +79,7 @@
   "accountsConnectConnected": "{provider} に接続済み",
   "accountsConnectConnecting": "接続中...",
   "accountsConnectCopyAddress": "アドレスをコピー",
-  "accountsConnectCrewOnly": "乗組員のみ",
+  "accountsConnectCrewOnly": "ヘルパーのみ",
   "accountsConnectCustomApi": "カスタム API",
   "accountsConnectDeviceCode": "デバイスコードでサインイン",
   "accountsConnectHow": "{provider} にどの方法で接続しますか？",

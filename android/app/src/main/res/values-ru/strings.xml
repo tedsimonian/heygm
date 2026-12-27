@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">%1$s подключён</string>
     <string name="accountsConnectConnecting">Подключение…</string>
     <string name="accountsConnectCopyAddress">Скопировать адрес</string>
-    <string name="accountsConnectCrewOnly">только для экипажа</string>
+    <string name="accountsConnectCrewOnly">только для помощников</string>
     <string name="accountsConnectCustomApi">Свой API</string>
     <string name="accountsConnectDeviceCode">Войти по коду устройства</string>
     <string name="accountsConnectHow">Как вы хотите подключить %1$s?</string>

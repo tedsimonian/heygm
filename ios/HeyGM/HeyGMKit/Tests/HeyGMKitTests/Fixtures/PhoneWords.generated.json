@@ -79,7 +79,7 @@
   {"said":{"m":"accountsConnectConnected","a":{"provider":"‹provider›"}},"words":"‹provider› is connected"},
   {"said":{"m":"accountsConnectConnecting"},"words":"Connecting..."},
   {"said":{"m":"accountsConnectCopyAddress"},"words":"Copy address"},
-  {"said":{"m":"accountsConnectCrewOnly"},"words":"crew only"},
+  {"said":{"m":"accountsConnectCrewOnly"},"words":"helpers only"},
   {"said":{"m":"accountsConnectCustomApi"},"words":"Custom API"},
   {"said":{"m":"accountsConnectDeviceCode"},"words":"Sign in with a device code"},
   {"said":{"m":"accountsConnectHow","a":{"provider":"‹provider›"}},"words":"How do you want to connect ‹provider›?"},

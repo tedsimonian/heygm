@@ -79,7 +79,7 @@
   "accountsConnectConnected": "Služba {provider} je připojena",
   "accountsConnectConnecting": "Připojování...",
   "accountsConnectCopyAddress": "Zkopírovat adresu",
-  "accountsConnectCrewOnly": "jen pro posádku",
+  "accountsConnectCrewOnly": "jen pro pomocníky",
   "accountsConnectCustomApi": "Vlastní API",
   "accountsConnectDeviceCode": "Přihlásit se kódem zařízení",
   "accountsConnectHow": "Jak chcete připojit službu {provider}?",

@@ -36,7 +36,7 @@ export function SetupProgress({ state }: { state: ClientSetupState }) {
  * An install as a row of the accounts list: its lamp and step, its bar while
  * it runs, and the one next step once it ends (docs/subscriptions-tab.md).
  */
-export function SetupRow({
+export function InstallRow({
   state,
   signedIn,
   onSignIn,

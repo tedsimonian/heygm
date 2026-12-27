@@ -142,7 +142,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
         )}
         {here && hereSaid && (
           <>
-            {homeWaits && <MicroLabel>{here.name}</MicroLabel>}
+            <MicroLabel>{here.name}</MicroLabel>
             <p
               style={
                 hereSaid.tone === "danger"

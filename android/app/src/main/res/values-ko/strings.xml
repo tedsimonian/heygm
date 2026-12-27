@@ -82,7 +82,7 @@
     <string name="accountsConnectConnected">%1$s 연결됨</string>
     <string name="accountsConnectConnecting">연결 중...</string>
     <string name="accountsConnectCopyAddress">주소 복사</string>
-    <string name="accountsConnectCrewOnly">선원 전용</string>
+    <string name="accountsConnectCrewOnly">도우미 전용</string>
     <string name="accountsConnectCustomApi">사용자 지정 API</string>
     <string name="accountsConnectDeviceCode">기기 코드로 로그인</string>
     <string name="accountsConnectHow">%1$s을(를) 어떻게 연결할까요?</string>

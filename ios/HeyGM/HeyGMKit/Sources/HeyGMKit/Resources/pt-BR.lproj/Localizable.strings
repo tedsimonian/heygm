@@ -79,7 +79,7 @@
 "accountsConnectConnected" = "%1$@ está conectado";
 "accountsConnectConnecting" = "Conectando...";
 "accountsConnectCopyAddress" = "Copiar endereço";
-"accountsConnectCrewOnly" = "só tripulação";
+"accountsConnectCrewOnly" = "só ajudantes";
 "accountsConnectCustomApi" = "API personalizada";
 "accountsConnectDeviceCode" = "Fazer login com um código de dispositivo";
 "accountsConnectHow" = "Como você quer conectar %1$@?";
