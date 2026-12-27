@@ -423,7 +423,7 @@ function xNetwork(settings: XNetworkOptions = {}) {
                 name: lead.dark!,
                 alt: lead.alt!,
                 bytes: readFileSync(
-                  join(import.meta.dirname, "..", "release-notes/pictures", lead.dark!),
+                  join(FIXTURES, "release-notes/pictures", lead.dark!),
                 ),
               },
             ],

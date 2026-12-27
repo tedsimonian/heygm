@@ -6,10 +6,11 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## What changed
 
-- **Name.** Every use of the original name became HeyGM, except in the license files, the old changelog, the old release notes and `rebrand/`.
+- **Name.** Every use of the original name became HeyGM, except in the license files and `rebrand/`.
 - **Web addresses.** The original addresses became addresses that end in `.invalid`, which can never open. So this app cannot call the original developer's servers by mistake.
 - **Import from the First Mate terminal tool.** Removed.
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
+- **Old release history.** The original's release notes, their pictures, its changelog and its readme pictures are removed. `release-notes/` holds only HeyGM's own. The first commit still has them.
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. Our own checks for pull requests are new: `docs/contributions.md`.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
@@ -30,7 +31,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 
 ## Not changed yet
 
-- The pictures in `docs-site/` and `resources/readme/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
+- The pictures in `docs-site/`, the picture behind the Mac installer and the phone apps' icons are still the original ones. They must be replaced before any public download.
 - The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "crew" and "you".
 - Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 

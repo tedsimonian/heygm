@@ -22,7 +22,7 @@ Cask publication keeps its style, compatibility, immutability and channel-isolat
 Historical download URLs stay available; the readers retain their exact-version fallback for older paired computers.
 
 - Contribution stays hidden until approved terms are published; [HeyGM’s privacy policy](https://heygm.invalid/privacy) covers Diagnostics and phone notifications.
-  The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`CLA.md`; `docs/public-ci.md`, "Outside contributors").
+  The alpha notice ships with the build, and outside code merges only once its author accepted the Contributor License Agreement (`docs/public-ci.md`, "Outside contributors").
   The amendment is the EONA alpha-before-incorporating decision (captain, 2026-09-22: "on from the first cask: an anonymous daily count, opt-out, disclosed in the notice"), widened by the captain the same day for funnel and retention accounting: the Diagnostics switch is ON by default and carries an allowlisted set of anonymous usage events - the app opening, a first mate turn ending or failing, the first-run funnel - with the app version and an anonymous random install ID that resets when Diagnostics is turned off and back on, never anything typed; it is disclosed in the alpha notice and on the first launch, and turned off by the switch (`docs/sharing.md` is the one home).
 
 ## Update channels
@@ -298,7 +298,7 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   Stable is its alpha's numeric core.
   A fresh history with no stable tag of its own numbers from the record of past releases, `release-notes/archive.json`, which the resolver reads from the workflow's own commit: the next patch or minor above the newest numeric core either channel published in the archived history; and every version must be newer than that history's newest stable and newest alpha (`docs/release-notes.md` "A fresh history").
   Rehearsals use run numbers too, so gaps are normal.
-  Nothing is committed: `package.json` and `CHANGELOG.md` stopped changing at stable 0.1.30.
+  Nothing is committed: `package.json` stopped changing at stable 0.1.30.
   The source record uses `v<version>` tags; Cloudflare downloads use `releases/v<version>/` object keys.
   An alpha is a prerelease, never latest.
   The source repository becomes public at cutover, independently of the installer origins; both Homebrew taps retain their releases and update files.
@@ -1059,7 +1059,7 @@ The tag stays bare (`vX.Y.Z`, never a component prefix) and the release's logica
 
 Versions live in tags alone ("The signed channel workflow"): an alpha is the newest stable tag's next patch or minor, numbered by the workflow run, and a stable is its alpha's numeric core.
 A repository that starts again from one commit has no tags of its own; it numbers from the record of past releases instead, above every version either channel published before it, and never tags an archived version (`docs/release-notes.md` "A fresh history").
-`package.json`'s version and `CHANGELOG.md` stopped changing at stable 0.1.30; do not hand-edit either.
+`package.json`'s version stopped changing at stable 0.1.30; do not hand-edit it.
 Plain merge titles are refused.
 A stable with nothing to release is the captain's call.
 
