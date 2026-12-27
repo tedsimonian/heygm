@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { constants, promises as fs } from "node:fs";
 import { basename, extname, join } from "node:path";
-import type { GameWay } from "@shared/game/answers";
+import { type GameWay, picksOf } from "@shared/game/answers";
 import {
   applyChange,
   GAME_PICTURES_MAX,
@@ -58,9 +58,10 @@ export class GamePaths {
             engine: null,
             problem: found.kind,
           };
-        const { name, step, answers } = found.journey;
+        const { name, step, answers, startedAt } = found.journey;
         const engine = answers.engine?.kind === "listed" ? answers.engine.id : null;
-        return { repoId: repo.id, name, step, engine, problem: null };
+        const past = { startedAt, picks: picksOf(answers) };
+        return { repoId: repo.id, name, step, engine, past, problem: null };
       }),
     );
     return read.filter((game) => game !== null);

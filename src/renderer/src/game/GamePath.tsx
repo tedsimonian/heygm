@@ -34,6 +34,7 @@ import {
   useGamePath,
 } from "./gamePathStore";
 import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
+import { RememberedChoices } from "./PastChoices";
 import { Question } from "./Question";
 import { StepMap } from "./StepMap";
 import "./gamePath.css";
@@ -279,6 +280,7 @@ function Games({ heading }: { heading: HeadingRef }) {
               </button>
             ))}
           </div>
+          <RememberedChoices />
         </>
       )}
     </>

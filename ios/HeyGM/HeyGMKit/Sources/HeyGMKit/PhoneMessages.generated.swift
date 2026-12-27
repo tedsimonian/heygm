@@ -2798,6 +2798,11 @@ public enum PhoneMessages {
     public static func `gameMapLater`() -> String { PhoneWords.format("gameMapLater", []) }
     public static func `gameMapShow`() -> String { PhoneWords.format("gameMapShow", []) }
     public static func `gameMapTitle`() -> String { PhoneWords.format("gameMapTitle", []) }
+    public static func `gameMemoryEmpty`() -> String { PhoneWords.format("gameMemoryEmpty", []) }
+    public static func `gameMemoryForgetLabel`(`question`: String) -> String { PhoneWords.format("gameMemoryForgetLabel", [`question`]) }
+    public static func `gameMemorySuggest`() -> String { PhoneWords.format("gameMemorySuggest", []) }
+    public static func `gameMemoryTitle`() -> String { PhoneWords.format("gameMemoryTitle", []) }
+    public static func `gameMemoryUnreadable`() -> String { PhoneWords.format("gameMemoryUnreadable", []) }
     public static func `gameMissingNote`() -> String { PhoneWords.format("gameMissingNote", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
@@ -2833,6 +2838,13 @@ public enum PhoneMessages {
     public static func `gamePartRough`() -> String { PhoneWords.format("gamePartRough", []) }
     public static func `gamePartSize`() -> String { PhoneWords.format("gamePartSize", []) }
     public static func `gamePartYou`() -> String { PhoneWords.format("gamePartYou", []) }
+    public static func `gamePastForget`() -> String { PhoneWords.format("gamePastForget", []) }
+    public static func `gamePastLast`(`answer`: String, `game`: String) -> String { PhoneWords.format("gamePastLast", [`answer`, `game`]) }
+    public static func `gamePastRemember`() -> String { PhoneWords.format("gamePastRemember", []) }
+    public static func `gamePastRemembered`() -> String { PhoneWords.format("gamePastRemembered", []) }
+    public static func `gamePastTwice`(`game`: String) -> String { PhoneWords.format("gamePastTwice", [`game`]) }
+    public static func `gamePastUse`() -> String { PhoneWords.format("gamePastUse", []) }
+    public static func `gamePastUsual`(`answer`: String) -> String { PhoneWords.format("gamePastUsual", [`answer`]) }
     public static func `gamePathMissing`() -> String { PhoneWords.format("gamePathMissing", []) }
     public static func `gamePathNewer`() -> String { PhoneWords.format("gamePathNewer", []) }
     public static func `gamePathUnreadable`() -> String { PhoneWords.format("gamePathUnreadable", []) }
@@ -13602,6 +13614,11 @@ extension PhoneWords {
         "gameMapLater": [],
         "gameMapShow": [],
         "gameMapTitle": [],
+        "gameMemoryEmpty": [],
+        "gameMemoryForgetLabel": ["question"],
+        "gameMemorySuggest": [],
+        "gameMemoryTitle": [],
+        "gameMemoryUnreadable": [],
         "gameMissingNote": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],
@@ -13637,6 +13654,13 @@ extension PhoneWords {
         "gamePartRough": [],
         "gamePartSize": [],
         "gamePartYou": [],
+        "gamePastForget": [],
+        "gamePastLast": ["answer", "game"],
+        "gamePastRemember": [],
+        "gamePastRemembered": [],
+        "gamePastTwice": ["game"],
+        "gamePastUse": [],
+        "gamePastUsual": ["answer"],
         "gamePathMissing": [],
         "gamePathNewer": [],
         "gamePathUnreadable": [],

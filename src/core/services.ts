@@ -39,6 +39,7 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { GameMemories } from "./game/gameMemories";
 import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
@@ -1659,6 +1660,7 @@ async function buildServices(
     runNote,
     repos,
     gamePaths: new GamePaths({ repos }),
+    gameMemories: new GameMemories(paths.gameMemoryFile),
     projectSetups,
     projectContributions,
     projectChanges,

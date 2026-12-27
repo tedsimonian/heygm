@@ -2792,6 +2792,11 @@ gameMapHide
 gameMapLater		
 gameMapShow		
 gameMapTitle		
+gameMemoryEmpty		
+gameMemoryForgetLabel	question	
+gameMemorySuggest		
+gameMemoryTitle		
+gameMemoryUnreadable		
 gameMissingNote		
 gameMultiplayerNote		
 gameMyPick		
@@ -2827,6 +2832,13 @@ gamePartMood
 gamePartRough		
 gamePartSize		
 gamePartYou		
+gamePastForget		
+gamePastLast	answer,game	
+gamePastRemember		
+gamePastRemembered		
+gamePastTwice	game	
+gamePastUse		
+gamePastUsual	answer	
 gamePathMissing		
 gamePathNewer		
 gamePathUnreadable		

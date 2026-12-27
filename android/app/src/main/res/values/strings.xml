@@ -3108,6 +3108,11 @@
     <string name="gameMapLater">Comes later</string>
     <string name="gameMapShow">Show the map</string>
     <string name="gameMapTitle">The way to your game</string>
+    <string name="gameMemoryEmpty">Nothing yet. When you pick the same answer in two games, I ask if I should remember it.</string>
+    <string name="gameMemoryForgetLabel">Forget my answer to: %1$s</string>
+    <string name="gameMemorySuggest">Suggest what you picked before</string>
+    <string name="gameMemoryTitle">What I remember for your next games</string>
+    <string name="gameMemoryUnreadable">I could not read what I remember about your games, so I changed nothing.</string>
     <string name="gameMissingNote">You can go on. What is missing stays marked, so you can come back to it.</string>
     <string name="gameMultiplayerNote">Playing with others online is much harder to build. For a first game, start alone or on one screen.</string>
     <string name="gameMyPick">My pick</string>
@@ -3143,6 +3148,13 @@
     <string name="gamePartRough">Core game</string>
     <string name="gamePartSize">Size</string>
     <string name="gamePartYou">About you</string>
+    <string name="gamePastForget">Forget it</string>
+    <string name="gamePastLast">In %2$s you picked: %1$s</string>
+    <string name="gamePastRemember">Remember it</string>
+    <string name="gamePastRemembered">I remember this for your next games. You can still change it.</string>
+    <string name="gamePastTwice">You picked this in %1$s too. Should I remember it for your next games?</string>
+    <string name="gamePastUse">Use it again</string>
+    <string name="gamePastUsual">What you usually pick: %1$s</string>
     <string name="gamePathMissing">This project has no game plan yet.</string>
     <string name="gamePathNewer">A newer HeyGM made this game plan. Update HeyGM to open it.</string>
     <string name="gamePathUnreadable">The file game/journey.json is damaged, so I did not change it. Restore an older copy, then try again.</string>

@@ -198,3 +198,40 @@ export const pathAnswersSchema = z
   .partial();
 export type PathAnswers = z.infer<typeof pathAnswersSchema>;
 export type AnswerId = keyof PathAnswers;
+
+/**
+ * What a person picks again from game to game (docs/game-path.md, "Your
+ * choices in the next game"): who they are, how they like to work and the
+ * look they like. What a game is, such as its idea, kind and size, is left
+ * out, so a new game never starts as a copy of the last one.
+ */
+export const pickedAgainSchema = pathAnswersSchema.pick({
+  levels: true,
+  purpose: true,
+  hours: true,
+  platforms: true,
+  gameLanguages: true,
+  style: true,
+  palette: true,
+  artist: true,
+  work: true,
+  language: true,
+  comfort: true,
+  stores: true,
+});
+export type PickedAgain = z.infer<typeof pickedAgainSchema>;
+export type PickedAgainId = keyof PickedAgain;
+export const PICKED_AGAIN = Object.keys(pickedAgainSchema.shape) as [
+  PickedAgainId,
+  ...PickedAgainId[],
+];
+export const isPickedAgain = (id: string): id is PickedAgainId =>
+  (PICKED_AGAIN as readonly string[]).includes(id);
+
+/** A game's own answers to the questions above; one left open or "not sure" is no choice. */
+export function picksOf(answers: PathAnswers): PickedAgain {
+  const picks = { ...answers } as Record<string, unknown>;
+  for (const [id, value] of Object.entries(picks))
+    if (!isPickedAgain(id) || (Array.isArray(value) && value.length === 0)) delete picks[id];
+  return picks as PickedAgain;
+}
