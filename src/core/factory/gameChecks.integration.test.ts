@@ -1,13 +1,17 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import type { GameCheck } from "@shared/factory/gameCheck";
 import { GAME_MAP_FILE, type GameMap } from "@shared/factory/gameMap";
+import type { PlaytestReport, PlaytestResult } from "@shared/playtest";
 import { afterEach, describe, expect, it } from "vitest";
+import { chromePages, chromeProgram } from "../../../tests/helpers/playtestPages";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { TypedWake } from "../orchestrator/wakes";
+import { type PlaytestRequest, Playtests } from "../playtest/playtests";
 import type { TaskRecord } from "../storage/taskRecords";
-import { GameChecks } from "./gameChecks";
+import { GameChecks, type GameChecksHost } from "./gameChecks";
 import { gameCheckRefusal } from "./gameCheckWords";
 
 const TASK = "ab12cd34";
@@ -38,7 +42,7 @@ function game(checks: GameMap["checks"], rule = "exports.jump = () => 1;") {
     delivery: undefined as { gameCheck?: GameCheck } | undefined,
   };
   const wakes: TypedWake[] = [];
-  const checksOf = (waitMs = 30_000) =>
+  const checksOf = (waitMs = 30_000, playtests?: GameChecksHost["playtests"]) =>
     new GameChecks({
       tasks: {
         get: () => record as unknown as TaskRecord,
@@ -56,6 +60,7 @@ function game(checks: GameMap["checks"], rule = "exports.jump = () => 1;") {
       steer: (_id, wake) => wakes.push(wake),
       now: Date.now,
       waitMs,
+      playtests,
     });
   return {
     dir,
@@ -203,4 +208,161 @@ describe("HeyGM's own check of a game", () => {
     expect(await at.checksOf().applies(TASK)).toBe(false);
     expect(await at.checksOf().step(TASK, at.head())).toEqual({});
   });
+});
+
+const PLAN = "play/first-round.json";
+const planned = {
+  id: "first-round",
+  kind: "play",
+  what: "The basket follows the keys",
+  plan: PLAN,
+} as const;
+
+/** A playtester that answers each play in turn, first with the keys and then without. */
+function playsAs(...results: PlaytestResult[]) {
+  const asked: PlaytestRequest[] = [];
+  const run = async (request: PlaytestRequest) => {
+    asked.push(request);
+    const result = results[asked.length - 1] ?? "not-tested";
+    return {
+      id: `run-${asked.length}`,
+      result,
+      reason: `it was ${result}`,
+      checks: [{ id: "moves-left", result, detail: "the basket moved 0 px left" }],
+      pictures: ["start.png"],
+    } as PlaytestReport;
+  };
+  return { asked, run };
+}
+
+describe("a play plan", () => {
+  const withPlan = (text = "{}") => {
+    const at = game([planned]);
+    mkdirSync(join(at.dir, "play"));
+    at.commit({ [PLAN]: text });
+    return at;
+  };
+
+  it("passes when the keys make the difference, for one yes per project", async () => {
+    const at = withPlan('{ "name": "Catch" }');
+    const plays = playsAs("passed", "failed");
+    expect(await at.checksOf(30_000, plays).step(TASK, at.head())).toHaveProperty("did");
+    expect(at.results()).toEqual({ "first-round": "passed" });
+    expect(plays.asked).toMatchObject([
+      { gameDir: at.dir, plan: { name: "Catch" }, game: { id: "game" }, withoutInput: false },
+      { withoutInput: true },
+    ]);
+  });
+
+  it("is no proof when it passes with no keys pressed", async () => {
+    const at = withPlan();
+    await at.checksOf(30_000, playsAs("passed", "passed")).step(TASK, at.head());
+    expect(at.results()).toEqual({ "first-round": "could-not-tell" });
+  });
+
+  it("holds a failed play with its reason and where the pictures are", async () => {
+    const at = withPlan();
+    const plays = playsAs("failed");
+    const step = await at.checksOf(30_000, plays).step(TASK, at.head());
+    expect(step).toMatchObject({
+      missing: expect.stringMatching(
+        /\.heygm\/playtests\/run-1\.\nmoves-left: the basket moved 0 px/,
+      ),
+    });
+    expect(plays.asked).toHaveLength(1);
+  });
+
+  it("holds nothing when the person says no to playing", async () => {
+    const at = withPlan();
+    await at.checksOf(30_000, playsAs("not-tested")).step(TASK, at.head());
+    expect(at.results()).toEqual({ "first-round": "not-tested" });
+    expect(at.refusal()).toBeUndefined();
+  });
+
+  it("fails a plan that is missing or not JSON, naming the file", async () => {
+    const bad = withPlan("not a plan");
+    expect(await bad.checksOf(30_000, playsAs()).step(TASK, bad.head())).toMatchObject({
+      missing: expect.stringContaining(`${PLAN} is not JSON`),
+    });
+    const missing = game([planned]);
+    expect(await missing.checksOf(30_000, playsAs()).step(TASK, missing.head())).toMatchObject({
+      missing: expect.stringContaining(`This version has no ${PLAN}`),
+    });
+  });
+
+  it("refuses a check with both a command and a plan, or a plan outside the game", async () => {
+    for (const check of [
+      { ...planned, run: "true" },
+      { ...planned, plan: "../other/plan.json" },
+      { ...planned, kind: "rules" as const },
+    ]) {
+      const at = game([check]);
+      expect(await at.checksOf().step(TASK, at.head())).toMatchObject({
+        missing: expect.stringContaining(GAME_MAP_FILE),
+      });
+    }
+  });
+
+  const chrome = chromeProgram();
+  it.skipIf(!chrome)(
+    "plays a real web game, and catches it when it stops hearing the keys",
+    async () => {
+      const at = game([planned]);
+      const fixture = resolve(import.meta.dirname, "../../../tests/fixtures/playtest/web");
+      cpSync(fixture, join(at.dir, "web"), { recursive: true });
+      mkdirSync(join(at.dir, "play"));
+      const plan = {
+        name: "Catch",
+        target: "web",
+        start: { folder: "web" },
+        seed: 7,
+        screen: { width: 640, height: 360 },
+        steps: [
+          { forMs: 300, picture: "start" },
+          { key: "ArrowLeft", forMs: 700, picture: "left" },
+          { key: "ArrowRight", forMs: 700 },
+          { forMs: 3_000 },
+        ],
+        checks: [
+          {
+            kind: "moves",
+            id: "moves-left",
+            before: "start",
+            after: "left",
+            color: [0, 255, 0],
+            direction: "left",
+            atLeastPx: 40,
+          },
+        ],
+        limits: { firstPictureMs: 30_000, minFps: 10, frozenMs: 1_500 },
+      };
+      at.commit({ [PLAN]: JSON.stringify(plan) });
+      const playtests = new Playtests({
+        file: join(scratchDir("heygm-game-plan-"), "playtest.json"),
+        pages: chromePages(chrome),
+        changed: (view) => {
+          const ask = view.asks[0];
+          if (ask) queueMicrotask(() => playtests.answer(ask.id, "always"));
+        },
+      });
+      const checks = at.checksOf(80_000, playtests);
+      expect(await checks.step(TASK, at.head())).toHaveProperty("did");
+      expect(at.results()).toEqual({ "first-round": "passed" });
+
+      at.commit({
+        "web/index.html":
+          '<script>globalThis.FAULT = "deaf";</script><canvas id="c" width="640" height="360"></canvas><script src="game.js"></script>',
+      });
+      const { missing } = (await checks.step(TASK, at.head())) as { missing: string };
+      expect(missing).toContain("moves-left");
+      const folder = /\.heygm\/playtests\/[\w-]+/.exec(missing)?.[0] ?? "";
+      expect(existsSync(join(at.dir, folder, "left.png"))).toBe(true);
+      // The person's yes covers the next copy too, and no key-less run reads as a result.
+      expect(playtests.view()).toMatchObject({
+        games: [{ id: "game" }],
+        runs: [{ result: "failed" }, { result: "passed" }],
+      });
+    },
+    90_000,
+  );
 });

@@ -11,7 +11,7 @@ A project with no map is delivered as before.
 and the `game-map` skill (`resources/runbooks/game-craft/skills/game-map/SKILL.md`) teaches a crewmate to write one,
 with an example.
 
-- `checks`: 1 to 20 checks, each with an `id`, a `kind`, `what` it proves in words for the person, and the command it `run`s from the game's folder.
+- `checks`: 1 to 20 checks, each with an `id`, a `kind`, `what` it proves in words for the person, and either the command it `run`s from the game's folder or the `plan` file HeyGM plays.
   `mustFail` is the same check on a game broken on purpose; `seconds` is its time limit, 120 unless it says otherwise and 900 at most; `os` names the systems it runs on.
 - `actions`: what a player can do, each with the checks that cover it.
 - `start`: the command that opens the game for a person.
@@ -33,6 +33,18 @@ when the task closes and when the app quits.
 `show_merge_card` waits 20 seconds for the result (`GAME_CHECK_WAIT_MS`).
 A longer run goes on without it: the crewmate ends its turn, and the result wakes it as a finished job.
 A run the app's quit stopped leaves no result, and the next call starts it again.
+
+## A play plan
+
+A `play` or `look` check may name a plan, a JSON file in the game, in place of a command.
+HeyGM's own playtester plays it in the task's working copy, reading the plan as the offered commit holds it (`docs/playtest.md`).
+The person is asked once for each check of a version, or never again for that project once they said so.
+A Windows program asks before each of its two plays, because each takes the person's own screen.
+A no reads as not tested, with that reason, and holds nothing.
+A play that passes is played once more with no keys pressed, and that second play must fail;
+a plan that passes either way answers could not tell.
+A failed play goes back to the crewmate with each failed check and the folder of its pictures.
+A plan that is missing, is not JSON or cannot be played fails, since only the crewmate can mend it.
 
 ## The four answers
 

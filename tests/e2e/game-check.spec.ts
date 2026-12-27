@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { baseEnv } from "../helpers/standInGh";
 import { cardBody } from "./frames";
@@ -18,6 +19,7 @@ import {
   gameCheckAnswers,
   MOTH_GAME,
   MOTH_LAMP_CHECK,
+  MOTH_SCREEN_CHECK,
 } from "./scenarios/gameCheck";
 import { factsStrip, shownCard, stageAtRest } from "./stack";
 
@@ -65,12 +67,18 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
     const input = promptInput(page);
     await input.fill(`${SPAWN_PROMPT_MARKER} moth ${GAME_CHECK_MARKER}`);
     await input.press("Enter");
+    // The good version is also played on screen, once the person said yes.
+    const question = page.getByRole("dialog", { name: m.playtestAskTitle({ game: "moth" }) });
+    await expect(question).toBeVisible({ timeout: 90_000 });
+    await question.getByRole("button", { name: m.playtestAskAct() }).click();
+    // That one yes covers the second play too, the one with no keys pressed.
     const card = shownCard(page, GAME_CHECK_TITLE);
     await expect(card).toBeVisible({ timeout: 90_000 });
     const facts = factsStrip(cardBody(page, GAME_CHECK_TITLE));
     await expect(facts["game-check"]).toHaveText("passed");
     await facts.cell("game-check").hover();
     await expect(facts.rest("game-check")).toContainText(MOTH_LAMP_CHECK);
+    await expect(facts.rest("game-check")).toContainText(MOTH_SCREEN_CHECK);
     // The first version went back with what the game printed; only the second made the card.
     expect(gameCheckAnswers[1]).toContain("it failed");
     expect(gameCheckAnswers[1]).toContain("fell at 5");

@@ -55,7 +55,10 @@ export function startHomeChangeDelivery({
   step,
   holdUpdates,
   boardRows,
+  playtests,
 }: {
+  /** The playtester a game map's play plans run through (docs/game-map.md). */
+  playtests?: ChangeDeliveryOptions["playtests"];
   tasks: TaskService;
   repos: RepoRegistry;
   forgeFor: ConstructorParameters<typeof WorkflowEvidenceService>[0]["forgeFor"];
@@ -144,6 +147,7 @@ export function startHomeChangeDelivery({
   });
   const changeDelivery: ChangeDelivery = createChangeDelivery({
     step,
+    playtests,
     holdUpdates,
     tasks,
     repos,

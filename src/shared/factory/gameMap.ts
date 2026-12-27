@@ -19,14 +19,21 @@ const id = z
   .max(64);
 const command = z.string().trim().min(1).max(2_000);
 const words = z.string().trim().min(1).max(200);
+const planFile = z
+  .string()
+  .max(300)
+  // i18n-exempt: served to the crewmate as a tool answer
+  .regex(/^[\w-][\w .-]*(?:\/[\w-][\w .-]*)*\.json$/, "name a .json file inside the game's folder");
 
-export const gameMapCheckSchema = z.strictObject({
+const checkShape = z.strictObject({
   id,
   kind: z.enum(GAME_CHECK_KINDS),
   /** What it proves, in words the player's side of the game would use. */
   what: words,
   /** The command, run from the game's folder. Exit code 0 passes. */
-  run: command,
+  run: command.optional(),
+  /** Instead of a command: a play plan HeyGM's own playtester plays (docs/playtest.md). */
+  plan: planFile.optional(),
   /**
    * The same check on a game broken on purpose. It must fail, or the check
    * cannot tell a good game from a broken one.
@@ -38,6 +45,19 @@ export const gameMapCheckSchema = z.strictObject({
     .array(z.enum(["windows", "linux", "macos"]))
     .min(1)
     .optional(),
+});
+export const gameMapCheckSchema = checkShape.superRefine((check, context) => {
+  const say = (path: string, message: string) =>
+    context.addIssue({ code: "custom", path: [path], message });
+  if ((check.run === undefined) === (check.plan === undefined))
+    // i18n-exempt: served to the crewmate as a tool answer
+    say("run", "give a check one of run or plan");
+  if (check.plan === undefined) return;
+  // i18n-exempt: served to the crewmate as a tool answer
+  if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
+  // i18n-exempt: served to the crewmate as a tool answer
+  for (const key of ["mustFail", "seconds"] as const)
+    if (check[key] !== undefined) say(key, "a plan has no use for it");
 });
 export type GameMapCheck = z.infer<typeof gameMapCheckSchema>;
 
