@@ -392,7 +392,7 @@ describe("the kind classifier on the real Claude client", () => {
       .split("\n")
       .filter((line) => line.trim() && !line.startsWith("//"))
       .map((line) => JSON.parse(line))
-      .find((row) => row.title === "Research: crewmate refused to run gh on the user's request");
+      .find((row) => row.title === "Research: helper refused to run gh on the user's request");
     expect(capturedWork).toBeDefined();
     // The session transport owns this fact. The adapter's existing cold
     // classifier case above owns its wall clock; this regression does not

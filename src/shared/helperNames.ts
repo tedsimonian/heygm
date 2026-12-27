@@ -25,3 +25,17 @@ export const HELPER_KINDS = Object.keys(HELPER_NAMES) as HelperKind[];
 export function helperName(kind: HelperKind): string {
   return HELPER_NAMES[kind]();
 }
+
+/** Who wrote a card line, in the words the agents read: the stored names are older than the product's. */
+export function writerWord(who: "captain" | "crewmate" | "firstmate" | "host"): string {
+  switch (who) {
+    case "captain":
+      return "user";
+    case "crewmate":
+      return "helper";
+    case "firstmate":
+      return "GM";
+    case "host":
+      return "host";
+  }
+}

@@ -120,7 +120,7 @@ export const SECRET_BRING_CARD_WORDS = {
   beside: () => m.secretsBringPageBeside(),
   pageFine: () => m.secretsBringPageFine(),
   reason: "Its reason",
-  asked: "Asked by the crewmate on this task, in its own words.",
+  asked: "Asked by the helper on this task, in its own words.",
   unlocks: "Uses to unlock",
   version: (version: number) => `version ${version}`,
   unlockOnce:
@@ -134,10 +134,10 @@ export const SECRET_BRING_CARD_WORDS = {
       ? "HeyGM read it and found no secrets."
       : `HeyGM read it and found ${count === 1 ? "1 name" : `${count} names`}. Tick the ones to keep.`,
   /** What the crewmate never gets; the window's rows say what the press does. */
-  fine: "The crewmate gets names and references, never a value, and the copy in the other tool stays as it is.",
+  fine: "The helper gets names and references, never a value, and the copy in the other tool stays as it is.",
   /** Shown only where the tick boxes cannot draw: a phone or window from before them. */
   elsewhere:
-    "To pick the secrets to bring, answer this card in HeyGM's window on the first mate's computer.",
+    "To pick the secrets to bring, answer this card in HeyGM's window on the GM's computer.",
   bring: "Bring into Secrets",
   read: "Read it",
   dontBring: "Don't bring",

@@ -51,7 +51,7 @@ export const LAUNCH_MARKS = {
   appReady: "app ready",
   windowCreated: "window created",
   firstFrame: "first frame",
-  firstMateConnected: "first mate connected",
+  firstMateConnected: "GM connected",
 } as const;
 export type LaunchMark = keyof typeof LAUNCH_MARKS;
 

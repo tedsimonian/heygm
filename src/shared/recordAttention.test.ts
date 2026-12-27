@@ -434,7 +434,7 @@ describe("the record's attention sentence", () => {
   // starts again by itself, so the attention sentence says neither its wait line nor Waiting for Start.
   it("leaves a failed start's wait line and Waiting for Start to the bar's notice", () => {
     const queueWait = {
-      line: "Could not start. No crewmate could start · since Sep 16, 7:00 AM",
+      line: "Could not start. No helper could start · since Sep 16, 7:00 AM",
       since: now - 60_000,
     };
     const waits: NonNullable<TaskDetail["waits"]> = [
@@ -445,7 +445,7 @@ describe("the record's attention sentence", () => {
         task({
           status: "open",
           startPolicy: "on-request",
-          startNotice: { reason: "No crewmate could start", retries: true },
+          startNotice: { reason: "No helper could start", retries: true },
           queueWait,
           waits,
         }),

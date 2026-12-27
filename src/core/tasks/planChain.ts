@@ -365,7 +365,7 @@ export function resolvePlan(
     if (!part && !steps.has(change.id))
       return {
         // i18n-exempt: served only to the model that declared or files the chain
-        refused: `changes names ${change.id}, which the plan card did not declare; it declared ${[...parts.keys(), ...steps.keys()].join(", ")}. A new part needs the captain's word on a card first.`,
+        refused: `changes names ${change.id}, which the plan card did not declare; it declared ${[...parts.keys(), ...steps.keys()].join(", ")}. A new part needs the user's word on a card first.`,
       };
     if (
       !part &&
@@ -419,7 +419,7 @@ export function resolvePlan(
       dropped.set(
         id,
         // i18n-exempt: served only to the model that declared or files the chain
-        `only when ${when.question} is ${when.values.join(" or ")}; the captain answered ${answer?.values.join(", ") || "nothing"}`,
+        `only when ${when.question} is ${when.values.join(" or ")}; the user answered ${answer?.values.join(", ") || "nothing"}`,
       );
   }
   const needsOf = (id: string): PlanNeed[] =>
@@ -677,7 +677,7 @@ export function startPlan(
             ...part.needs.map((need) =>
               // i18n-exempt: served only to the model that declared or files the chain
               stepIds.has(need.on)
-                ? `the captain's step ${need.on}`
+                ? `the user's step ${need.on}`
                 : `${partIds.has(need.on) ? `part ${need.on}` : need.on} ${clears(need)}${waitsForMerge(need) && need.moment === "merged" && need.why ? ` (${need.why})` : ""}`,
             ),
             // i18n-exempt: served only to the model that declared or files the chain

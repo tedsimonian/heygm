@@ -108,7 +108,7 @@ function seedInboxAsk(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "inbox-ask",
-    title: "Send build results to the first mate",
+    title: "Send build results to the GM",
     status: "running",
   });
   new CardStore(db).upsert({
@@ -117,7 +117,7 @@ function seedInboxAsk(userDataDir: string): void {
     author: "crewmate",
     priority: 30,
     title: INBOX_ASK.title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>I need the Inbox switch on so your scripts can send me notes.</p>",
     status: "ready",
     createdAt: Date.now(),

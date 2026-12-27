@@ -524,9 +524,9 @@ function acceptedFolders(tasks: readonly ResolvedTask[]): string {
   const here = tasks.filter((task) => task.elsewhere === undefined && task.evidenceDir);
   // i18n-exempt: refusal words served only to the model that emits the card
   return here.length > 0
-    ? `A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related: ${here.map((task) => `${task.ref} (${task.evidenceDir})`).join(", ")}.`
+    ? `A GM card names a file only by its absolute path in the evidence folder of a task it names in task_id or related: ${here.map((task) => `${task.ref} (${task.evidenceDir})`).join(", ")}.`
     : // i18n-exempt: refusal words served only to the model that emits the card
-      "A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related, and this card names none on this computer.";
+      "A GM card names a file only by its absolute path in the evidence folder of a task it names in task_id or related, and this card names none on this computer.";
 }
 
 /**
@@ -550,7 +550,7 @@ export async function firstmateEvidenceFile(
   if (elsewhere)
     throw new Error(
       // i18n-exempt: a refusal served only to the model that emits the card
-      `${what}: ${src} is kept on ${elsewhere.elsewhere}, where ${elsewhere.ref}'s crewmate runs; ask that task's crewmate to show it on its own card.`,
+      `${what}: ${src} is kept on ${elsewhere.elsewhere}, where ${elsewhere.ref}'s helper runs; ask that task's helper to show it on its own card.`,
     );
   if (!isAbsolute(src))
     // i18n-exempt: a refusal served only to the model that emits the card
@@ -564,7 +564,7 @@ export async function firstmateEvidenceFile(
   const away = tasks.filter((task) => task.elsewhere !== undefined);
   const wayOut = away.length
     ? // i18n-exempt: refusal words served only to the model that emits the card
-      ` ${away.map((task) => task.ref).join(", ")} runs on another computer, where its files are kept: ask that task's crewmate to show them on its own card.`
+      ` ${away.map((task) => task.ref).join(", ")} runs on another computer, where its files are kept: ask that task's helper to show them on its own card.`
     : "";
   throw new Error(
     // i18n-exempt: a refusal served only to the model that emits the card

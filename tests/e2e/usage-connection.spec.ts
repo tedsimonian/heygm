@@ -362,7 +362,7 @@ test("prompts and replies reach the person's tool once they turn them on, in eit
       );
       expect(call?.arguments).toMatchObject({ title: MOCK_ANSWER_TITLE });
       expect(JSON.stringify(arrived)).not.toContain(KEY);
-      const crewed = spansNamed(arrived, "invoke_agent crewmate").find(
+      const crewed = spansNamed(arrived, "invoke_agent helper").find(
         (span) => span["gen_ai.input.messages"],
       );
       expect(

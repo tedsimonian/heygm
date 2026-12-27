@@ -54,7 +54,7 @@ function setup(clock: { now?: () => number; notify?: (wake: TypedWake) => void }
   );
   const rule = scheduler.create(
     { kind: "daily", hour: 9, minute: 0, timeZone: "America/New_York" },
-    "Audit last night's crewmate sessions and file what went wrong.",
+    "Audit last night's helper sessions and file what went wrong.",
     true,
     "Nightly session audit",
   );
@@ -122,7 +122,7 @@ describe("a rule's notes", () => {
     const firstPage = (await f.handed(first)).path;
     const latePage = (await f.handed(late)).path;
     if (!firstPage || !latePage) throw new Error("no notes file was handed");
-    const winner = `${LEARNED}\n- The captain prefers one task per finding.`;
+    const winner = `${LEARNED}\n- The user prefers one task per finding.`;
     await writeFile(firstPage, winner);
     await f.report(first, [firstPage]);
     await writeFile(latePage, `${LEARNED}\n- Sessions from the phone sit in their own folder.`);
@@ -564,7 +564,7 @@ describe("a rule's notes", () => {
     f.scheduler.saveNotes(f.rule.id, LEARNED, { by: "captain" });
     f.scheduler.update(f.rule.id, { prompt: "Audit last night's sessions and the phone's too." });
     const { section } = await f.handed(f.run("after-edit"));
-    expect(section).toContain("written before the captain last changed the automation");
+    expect(section).toContain("written before the user last changed the automation");
   });
 });
 
@@ -730,7 +730,7 @@ describe("the rule a wake about a task points to", () => {
       prompt: "Fix the reader.",
       actor: "captain",
     }).record.id;
-    seedTask(f.tasks, { id: "own", title: "The captain's own task", status: "running" });
+    seedTask(f.tasks, { id: "own", title: "The user's own task", status: "running" });
     const pointer = { id: f.rule.id, name: "Nightly session audit" };
     expect(f.notes.pointer(audit)).toEqual(pointer);
     expect(f.notes.pointer(followUp)).toEqual(pointer);
@@ -754,7 +754,7 @@ describe("a rule's carried lines across any order of briefs, reports and closes"
   const POOL = [
     "- Sessions from the phone sit in their own folder.",
     "- Archived sessions are skipped.",
-    "- The captain prefers one task per finding.",
+    "- The user prefers one task per finding.",
     "- Memory warnings older than a week are noise.",
     "- Failed sign-ins are filed under the account's own task.",
     "- The audit stops at the first hundred sessions.",
@@ -770,7 +770,7 @@ describe("a rule's carried lines across any order of briefs, reports and closes"
     for (let index = 0; index < CASES; index += 1) {
       const rule = f.scheduler.create(
         { kind: "daily", hour: 9, minute: 0, timeZone: "America/New_York" },
-        "Audit last night's crewmate sessions and file what went wrong.",
+        "Audit last night's helper sessions and file what went wrong.",
         true,
         `Nightly session audit ${index}`,
       );
@@ -824,7 +824,7 @@ describe("a rule's carried lines across any order of briefs, reports and closes"
             ).toBe(true);
         } else if (roll < 0.45) {
           const current = f.scheduler.notes(rule.id)?.text ?? LEARNED;
-          f.scheduler.saveNotes(rule.id, `${current}\n- The captain's line ${step}.`, {
+          f.scheduler.saveNotes(rule.id, `${current}\n- The user's line ${step}.`, {
             by: "captain",
           });
         } else if (roll < 0.85) {

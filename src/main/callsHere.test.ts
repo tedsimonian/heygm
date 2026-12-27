@@ -4,7 +4,7 @@ import { CallsOverLink, callsHere } from "./callsHere";
 
 /** These connections carry no window's start, so nothing ever asks the first mate to end a call. */
 const noEnd = (callId: string): Promise<unknown> =>
-  expect.fail(`asked the first mate to end ${callId} with no window gone`);
+  expect.fail(`asked the GM to end ${callId} with no window gone`);
 
 // A window's side ends every call its connection to the first mate carried when that connection
 // closes, since the first mate's word of that end cannot arrive over it (docs/live-voice.md, "A

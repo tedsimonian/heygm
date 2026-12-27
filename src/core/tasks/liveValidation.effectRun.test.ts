@@ -267,7 +267,7 @@ describe("INF-15072: an approved exact action's one run records under that appro
       ran,
     );
     expect(() => observed(costlier, "costlier", { [upload.id]: "pass" })).toThrow(
-      "changed since the captain approved",
+      "changed since the user approved",
     );
   });
 

@@ -48,7 +48,7 @@ export function cancelWhyRefusal(
   const text = why?.trim() ?? "";
   if (!text)
     // i18n-exempt: a tool answer served to the first mate
-    return `the captain chose it on card ${on}; pass ${param}, which the app writes in that card's thread as your line.`;
+    return `the user chose it on card ${on}; pass ${param}, which the app writes in that card's thread as your line.`;
   if (text.length > CARD_REPLY_MAX_CHARS)
     // i18n-exempt: a tool answer served to the first mate
     return `${param} is at most ${CARD_REPLY_MAX_CHARS} characters; say it shorter.`;

@@ -146,7 +146,7 @@ export function deliveryFor(input: DeliveryInput): DeliveryDecision {
   if (input.ask) {
     return {
       delivery: input.ask,
-      reason: `the captain asked for ${input.ask}`,
+      reason: `the user asked for ${input.ask}`,
     };
   }
   const repo = input.repo ?? "local-only";
@@ -219,8 +219,8 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
     return {
       autonomy: input.ask,
       reason: input.ask
-        ? "the captain asked for this task to merge itself"
-        : "the captain asked to be asked before this task merges",
+        ? "the user asked for this task to merge itself"
+        : "the user asked to be asked before this task merges",
     };
   }
   if (input.repo === undefined) {

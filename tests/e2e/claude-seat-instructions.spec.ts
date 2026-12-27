@@ -116,6 +116,6 @@ test("changed instructions start a new conversation on Claude that serves them",
   ) as string;
   // The new selection reaches the request, and the turn is told what came before.
   expect(servedInstructions(turn)).not.toContain(workflowGuide);
-  expect(turn).toContain('the captain said \\"remember the word cobalt');
+  expect(turn).toContain('the user said \\"remember the word cobalt');
   await page.screenshot({ path: test.info().outputPath("claude-seat-instructions.png") });
 });

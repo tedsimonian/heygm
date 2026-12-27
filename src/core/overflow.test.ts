@@ -41,7 +41,7 @@ describe("capWithOverflow", () => {
   });
 
   it("rides text at or under the limit through unchanged", () => {
-    const text = "a crewmate's short, complete report";
+    const text = "a helper's short, complete report";
     expect(capWithOverflow(text, "report", { limit: 100 })).toBe(text);
   });
 

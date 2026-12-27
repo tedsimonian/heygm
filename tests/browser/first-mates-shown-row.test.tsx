@@ -84,12 +84,12 @@ test("the shown first mate keeps its look, and every other one is gray with Swit
   await shown('[data-first-mate-row="studio"]');
 
   expect(nameColor("own"), "the shown name stays bright").toBe(token("color", "--fg-1"));
-  expect(nameColor("pro"), "an answering first mate's name is gray").toBe(token("color", "--fg-3"));
+  expect(nameColor("pro"), "an answering GM's name is gray").toBe(token("color", "--fg-3"));
   expect(nameColor("studio"), "one not answering is gray too").toBe(token("color", "--fg-3"));
 
   expect(dot("own").backgroundColor, "the shown dot").toBe(token("background-color", "--ok"));
   expect(dot("own").boxShadow, "the shown dot glows").not.toBe("none");
-  expect(dot("pro").backgroundColor, "an answering first mate's dot is gray").toBe(
+  expect(dot("pro").backgroundColor, "an answering GM's dot is gray").toBe(
     token("background-color", "--idle"),
   );
   expect(dot("pro").boxShadow, "and does not glow").toBe("none");
@@ -98,7 +98,7 @@ test("the shown first mate keeps its look, and every other one is gray with Swit
   );
   expect(dot("studio").boxShadow, "and does not glow").toBe("none");
 
-  expect(buttons("own"), "the shown own first mate has no button").toEqual([]);
+  expect(buttons("own"), "the shown own GM has no button").toEqual([]);
   expect(buttons("pro")).toEqual([
     {
       text: m.settingsFirstMatesSwitch(),

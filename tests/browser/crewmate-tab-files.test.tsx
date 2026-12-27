@@ -109,7 +109,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   dropped.items.add(new File([png], "dropped.png", { type: "image/png" }));
   dropped.items.add(new File([NOTES], "dropped.md", { type: "text/markdown" }));
   const target = box();
-  if (!target) throw new Error("No Crewmate tab box to drop on");
+  if (!target) throw new Error("No Helper tab box to drop on");
   for (const type of ["dragenter", "dragover", "drop"])
     target.dispatchEvent(
       new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dropped }),

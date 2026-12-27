@@ -32,7 +32,7 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
     place: "GitHub",
     action: "write",
     label: "Change something on GitHub",
-    description: "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in.",
+    description: "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in.",
     effect: "changes",
     reason: "Open the proof pull request the task asks for.",
     signature: '["POST, PATCH, PUT or DELETE one path","changes"]',
@@ -142,7 +142,7 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   const card = cardSchema.parse({
     id: "card-secrets-ask-task-1-checkout",
     title: "Keep Stripe test key for “Wire up the checkout”?",
-    body: "<p>Asked by the crewmate on this task.</p>",
+    body: "<p>Asked by the helper on this task.</p>",
     author: "host",
     meta: "HeyGM",
     priority: 1,

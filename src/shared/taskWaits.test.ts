@@ -188,7 +188,7 @@ it("leaves a failed start's Waiting for Start to its notice in the record's stat
     blockedBy: [],
     waits: [backlog],
   };
-  const failed = { ...waiting, startNotice: { reason: "No crewmate could start" } };
+  const failed = { ...waiting, startNotice: { reason: "No helper could start" } };
   expect(recordAttentionWaits(failed)).toEqual([]);
   expect(taskWaitStatus(failed, taskStatusOf(failed), now).reason).not.toContain(
     "Waiting for Start",

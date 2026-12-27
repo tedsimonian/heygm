@@ -322,7 +322,7 @@ describe("integration calls on the audit stream", () => {
         text: "Water the ferns",
         api_key: "sk-live-4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c",
       };
-      const why = "The captain asked for a reminder";
+      const why = "The user asked for a reminder";
       // Asks first: the captain's Only this time runs it.
       await task.call("Notes", "add_note", input, undefined, why);
       await service.sendAsk("t1", latest().id, "once");

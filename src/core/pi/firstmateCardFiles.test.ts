@@ -152,7 +152,7 @@ function callFor(field: Field, path: string, named: readonly ("A" | "B" | "R")[]
     ...(ids[0] !== undefined ? { task_id: ids[0] } : {}),
     ...(ids.length > 1 ? { related: ids.slice(1) } : {}),
   };
-  const base = { title: "Proof from the crew", ...naming };
+  const base = { title: "Proof from the helpers", ...naming };
   if (field === "picture")
     return {
       ...base,
@@ -203,7 +203,7 @@ describe("a first mate card's files", () => {
       return "card-fm-1";
     });
     await emit.execute("t1", {
-      title: "Proof from the crew",
+      title: "Proof from the helpers",
       task_id: "A",
       related: ["B"],
       body: `<img src="${join(world.a.evidence, "shot.png")}" alt="The settings screen after the change">`,
@@ -235,7 +235,7 @@ describe("a first mate card's files", () => {
         body: `<img src="${join(world.c.evidence, "shot.png")}" alt="A screen">`,
       }),
     ).rejects.toThrow(
-      `Card picture refused: ${join(world.c.evidence, "shot.png")} is outside every folder this card may name. A first mate card names a file only by its absolute path in the evidence folder of a task it names in task_id or related: A (${world.a.evidence}).`,
+      `Card picture refused: ${join(world.c.evidence, "shot.png")} is outside every folder this card may name. A GM card names a file only by its absolute path in the evidence folder of a task it names in task_id or related: A (${world.a.evidence}).`,
     );
   });
 
@@ -250,7 +250,7 @@ describe("a first mate card's files", () => {
         files: [join(world.remoteEvidence, "run.log")],
       }),
     ).rejects.toThrow(
-      `Card refused: ${join(world.remoteEvidence, "run.log")} is kept on the MacBook, where INF-7's crewmate runs; ask that task's crewmate to show it on its own card.`,
+      `Card refused: ${join(world.remoteEvidence, "run.log")} is kept on the MacBook, where INF-7's helper runs; ask that task's helper to show it on its own card.`,
     );
   });
 

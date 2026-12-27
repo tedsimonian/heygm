@@ -48,7 +48,7 @@ test("a rule's notes are edited, saved, read back and cleared in Settings by key
   });
   const rule = scheduler.create(
     { kind: "daily", hour: 3, minute: 0, timeZone: "America/Los_Angeles" },
-    "Audit last night's crewmate sessions and file what went wrong.",
+    "Audit last night's helper sessions and file what went wrong.",
     true,
     AUDIT,
   );

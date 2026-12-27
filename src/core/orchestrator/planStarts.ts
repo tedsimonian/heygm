@@ -62,7 +62,7 @@ export function refuseStepWhen(actions: readonly RequiredAction[] | undefined): 
   const conditional = actions?.find((step) => step.when);
   if (conditional)
     throw new CardRefusedError(
-      `Card refused: step ${conditional.id} carries when, which only a plan card's step takes, since only start_plan reads the captain's answers. Leave when out of a merge card's required actions.`,
+      `Card refused: step ${conditional.id} carries when, which only a plan card's step takes, since only start_plan reads the user's answers. Leave when out of a merge card's required actions.`,
       "shape",
       "a step's when on a task that is not an answer",
     );

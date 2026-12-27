@@ -57,19 +57,19 @@ describe("the record's condensed activity", () => {
     const events = [
       event("note", "a warm working copy was reused"),
       event("briefed", "Complete pinned scope with long card and report history"),
-      event("note", "left a note for the captain", null, "crewmate"),
+      event("note", "left a note for the user", null, "crewmate"),
       event("status", "starting", { gate: null }),
       event("status", "held until the reset", { gate: { kind: "quota-reset" } }),
       event("ask", "how is it going?", null, "captain"),
       event("status", "dropped - not needed", { status: "dropped", reason: "cancelled" }),
     ];
     expect(read(events)).toEqual([
-      ["note", "left a note for the captain"],
+      ["note", "left a note for the user"],
       ["ask", "how is it going?"],
       ["status", "dropped - not needed"],
     ]);
     expect(folds(events)).toEqual([
-      ["left a note for the captain", ["a warm working copy was reused"]],
+      ["left a note for the user", ["a warm working copy was reused"]],
       ["how is it going?", ["starting", "held until the reset"]],
       ["dropped - not needed", []],
     ]);
@@ -92,7 +92,7 @@ describe("the record's condensed activity", () => {
   it("shows a note its writer declared news and folds one declared bookkeeping, whoever wrote it", () => {
     expect(
       folds([
-        event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+        event("dispatched", "helper 3 started", { assignee: "helper 3" }),
         event("note", "a fresh working copy of main at 1a2b3c4", { news: false }),
         event("note", "The user approved merging #977 at 9f8e7d6.", { news: true }),
         event("note", "Cannot merge #977: it has a conflict.", { news: true, problem: "conflict" }),
@@ -100,7 +100,7 @@ describe("the record's condensed activity", () => {
         event("note", "working copy removed", { news: false }),
       ]),
     ).toEqual([
-      ["crewmate 3 started.", []],
+      ["helper 3 started.", []],
       ["The user approved merging #977 at 9f8e7d6.", ["a fresh working copy of main at 1a2b3c4"]],
       ["Cannot merge #977: it has a conflict.", []],
       // What no row followed yet folds under the newest one.
@@ -263,7 +263,7 @@ describe("the record's condensed activity", () => {
 
   it("folds the progress line just before a report under it, and reads the report as its headline", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3", model: null }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3", model: null }),
       event("note", "dependencies installed", { news: false }),
       event("progress", "Tests pass; writing it up.", null, "crewmate"),
       event("report", "Intent\nFix it.\nWhat changed\nFixed the search. More.", {}, "crewmate"),
@@ -271,13 +271,13 @@ describe("the record's condensed activity", () => {
       event("report", "Rebased and green.", { summary: "Rebased; green again." }, "crewmate"),
     ];
     expect(read(events)).toEqual([
-      ["dispatched", "crewmate 3 started."],
+      ["dispatched", "helper 3 started."],
       ["report", "Fixed the search."],
       ["report", "Rebased; green again."],
     ]);
     // The report no longer hides the update before it.
     expect(folds(events)).toEqual([
-      ["crewmate 3 started.", []],
+      ["helper 3 started.", []],
       ["Fixed the search.", ["dependencies installed", "Tests pass; writing it up."]],
       ["Rebased; green again.", ["Rebased."]],
     ]);
@@ -285,7 +285,7 @@ describe("the record's condensed activity", () => {
 
   it("folds what the crewmate did under the row it led to, and what it did since under the newest row", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3" }),
       event("progress", "The journey opens the panel too early.", null, "crewmate"),
       event("progress", "Passes alone; running it three times.", null, "crewmate"),
       event("report", "It passed three runs.", { summary: "It passed three runs." }, "crewmate"),
@@ -312,7 +312,7 @@ describe("the record's condensed activity", () => {
         (row.actions ?? []).map((line) => line.text),
       ]),
     ).toEqual([
-      ["crewmate 3 started.", [], []],
+      ["helper 3 started.", [], []],
       ["The journey opens the panel too early.", [], ["Read the failing journey's log"]],
       // The update the report restates folds under it, and so does what led to that update.
       [
@@ -418,7 +418,7 @@ describe("the record's condensed activity", () => {
 
   it("folds what the crewmate did only under the task's own rows, never under another task's", () => {
     const events = [
-      event("dispatched", "crewmate 3 started", { assignee: "crewmate 3" }),
+      event("dispatched", "helper 3 started", { assignee: "helper 3" }),
       event("progress", "Reading the log.", null, "crewmate"),
     ];
     const [started, reading] = events.map((each) => each.at) as [number, number];
@@ -641,8 +641,8 @@ describe("the record's own event lines in the window's language", () => {
             kind: "work",
             status: "queued",
           }),
-          event("dispatched", "crewmate 12 started on anthropic/claude-opus-5-5", {
-            assignee: "crewmate 12",
+          event("dispatched", "helper 12 started on anthropic/claude-opus-5-5", {
+            assignee: "helper 12",
             model: "anthropic/claude-opus-5-5",
           }),
           event("dispatched", "started", {}),
@@ -684,7 +684,7 @@ describe("the record's own event lines in the window's language", () => {
       );
       expect(french(rows)).toEqual([
         `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-        "crewmate 12 a démarré avec Claude Opus 5.5.",
+        "helper 12 a démarré avec Claude Opus 5.5.",
         "Un assistant a démarré.",
         `Vous avez dit à l’assistant${NBSP}: Check the Linux build too.`,
         "Passage de Claude Opus 5.5 à Claude Sonnet 5.5.",

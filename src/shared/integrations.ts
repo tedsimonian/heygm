@@ -1361,7 +1361,7 @@ export function notAllowedAsks(
     .filter((answer) => answer.name.startsWith(ALLOW_FIELD) && answer.values.length === 0)
     .map((answer) => answer.name.slice(ALLOW_FIELD.length));
 }
-export const NOT_ALLOWED_WHY = "The captain did not allow this one.";
+export const NOT_ALLOWED_WHY = "The user did not allow this one.";
 
 /** The values a row's question on an approval card offers, or undefined for any other question. */
 function rowValuesOf(

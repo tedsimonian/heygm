@@ -218,7 +218,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     const answer = await h.emitCard.run(REQUEST);
     expect(h.calls).toEqual([`pause ${h.taskId} with no card`]);
     expect(h.browsers.requestHelp).toHaveBeenCalledWith(h.taskId, HANDOFF);
-    expect(answer.text).toContain("Your browser is paused for the captain");
+    expect(answer.text).toContain("Your browser is paused for the user");
     const card = h.saved();
     // The site the strip names is the host's; the crewmate named no door, so it reads Open browser.
     expect(card?.attachment).toEqual({
@@ -352,10 +352,10 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
 
     h.browsers.requestHelp.mockResolvedValueOnce({
       ok: false,
-      text: "the captain already has control of this task's browser.",
+      text: "the user already has control of this task's browser.",
     });
     await expect(h.emitCard.run({ ...REQUEST, id: "another-request" })).rejects.toThrow(
-      "the captain already has control",
+      "the user already has control",
     );
   });
 
@@ -547,7 +547,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     );
     const { browser_handoff: _request, ...noRequest } = REQUEST;
     await expect(h.emitCard.run(noRequest)).rejects.toThrow(
-      /an action that opens this task's browser for the captain needs browser_handoff/,
+      /an action that opens this task's browser for the user needs browser_handoff/,
     );
     await expect(
       h.emitCard.run({ ...REQUEST, browser_handoff: { ...HANDOFF, after: "  " } }),
@@ -894,7 +894,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await tick();
     expect(h.cardStore.listOpen().some((card) => card.taskId === h.taskId)).toBe(false);
     expect(h.crewmate.promptCalls.slice(prompts)).toEqual([
-      "The disableBrowser policy closed the task browser and cancelled its handoff. The captain did not act on its request.",
+      "The disableBrowser policy closed the task browser and cancelled its handoff. The user did not act on its request.",
     ]);
   });
 

@@ -100,7 +100,7 @@ describe("the Claude crewmate's coding session", () => {
     expect(options.systemPrompt).toEqual({
       type: "preset",
       preset: "claude_code",
-      append: "You are a crewmate.",
+      append: "You are a helper.",
     });
     expect("tools" in options).toBe(false);
     expect(options.permissionMode).toBe("bypassPermissions");

@@ -110,7 +110,7 @@ function sizeAt(head: string | undefined, lines: RoundLines | undefined): string
 export function outgrownSteerWords(first: RoundLines | undefined): string {
   // i18n-exempt: crew status served to the first mate, stays English
   return first
-    ? `; grown from ${roundLinesWords(first)} at its first review - before steering another repair or review of it, weigh its lines and what it builds against the plan it was built from, any size estimate and the captain's choices since, and once it has clearly outgrown them steer no more of that growth: an open review's reviewer asks the captain, and with none open steer the builder to ask on one decision card offering a smaller usable step, a simpler design keeping every guarantee, or going on as built; when the captain picks the simpler design, one builder owns it`
+    ? `; grown from ${roundLinesWords(first)} at its first review - before steering another repair or review of it, weigh its lines and what it builds against the plan it was built from, any size estimate and the user's choices since, and once it has clearly outgrown them steer no more of that growth: an open review's reviewer asks the user, and with none open steer the builder to ask on one decision card offering a smaller usable step, a simpler design keeping every guarantee, or going on as built; when the user picks the simpler design, one builder owns it`
     : "";
 }
 
@@ -193,7 +193,7 @@ const LINE_ANCHOR_SLACK_MS = 60_000;
  * where a task runs. Shares the crew's state through `CrewCore`.
  */
 export class CrewFacts {
-  private readonly ciFact = Symbol("crew check summary");
+  private readonly ciFact = Symbol("helper check summary");
   /**
    * The tasks whose computer refused a turn's words for want of its
    * person's yes (docs/managed-policy.md, "A yes on this computer"), by the
@@ -481,7 +481,7 @@ export class CrewFacts {
             : "its picture could not be read";
         this.core.options.broadcastEvent({
           type: "firstmate_note",
-          text: `A message to ${this.core.tasks.get(taskId)?.crewmate ?? "the crewmate"} is waiting: ${why} Send it again with the picture.`,
+          text: `A message to ${this.core.tasks.get(taskId)?.crewmate ?? "the helper"} is waiting: ${why} Send it again with the picture.`,
           taskId,
         });
       }
@@ -984,7 +984,7 @@ export class CrewFacts {
       const backlogWords = (how: string) =>
         stop
           ? // i18n-exempt: crew_status, served only to the first mate's model
-            `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate"}, in the backlog ${how}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
+            `stopped by ${stop.by === "review" ? `its review ${stop.review ?? ""}` : "its helper"}, in the backlog ${how}: ${stop.why}; until ${stop.until}${dependency ? `; ${dependency}` : ""}`
           : // i18n-exempt: crew_status, served only to the first mate's model
             `started, in the backlog ${how}${dependency ? `; ${dependency}` : ""}`;
       const backlogSince =

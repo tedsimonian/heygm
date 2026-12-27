@@ -314,7 +314,7 @@ describe("the home's connection", () => {
       for (const channel of secretsChannels)
         await expect(client.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
       await expect(client.invoke("inf:home-reset:start", [])).rejects.toThrow(
-        "Only a computer that controls this first mate can reset it.",
+        "Only a computer that controls this GM can reset it.",
       );
       await client.close();
     }
@@ -338,7 +338,7 @@ describe("the home's connection", () => {
     for (const channel of secretsChannels)
       await expect(spoofed.invoke(channel, [{}])).rejects.toThrow(`answered only on ${HOME.the}`);
     await expect(spoofed.invoke("inf:home-reset:start", [])).rejects.toThrow(
-      "Only a computer that controls this first mate can reset it.",
+      "Only a computer that controls this GM can reset it.",
     );
     await spoofed.close();
     expect(resets).toBe(0);

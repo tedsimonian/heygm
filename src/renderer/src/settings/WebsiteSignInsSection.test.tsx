@@ -146,7 +146,7 @@ describe("the signed-in sites each computer keeps, in Settings", () => {
       ["home", { role: "home", left: null }],
       ["unread", null],
       ["controlling", view(false)],
-      ["controlling an older first mate", view(true)],
+      ["controlling an older GM", view(true)],
     ];
     // [protected storage, task browsers kept] -> the page, for each window above in order.
     const expected: [boolean, boolean, (SecretsTabPage | null)[]][] = [

@@ -215,7 +215,7 @@ export type IdleFacts =
 
 /** The plain, step and answer nudges' one opening; a stopped kept merge's nudge is it followed by the stop's words, with no ask to finish. */
 // i18n-exempt: served to the crewmate, never shown to a person
-const IDLE_OPENING = "You stopped with nothing running and nothing up for the captain to decide.";
+const IDLE_OPENING = "You stopped with nothing running and nothing up for the user to decide.";
 
 export const IDLE_NUDGE_TEXT = `${IDLE_OPENING} Either finish - report under the five headings and emit your merge card - or say what blocks you.`;
 
@@ -225,7 +225,7 @@ const IDLE_NOTE_OPENING = "You stopped with nothing running, and the note ";
 
 /** How the nudge naming the captain's unanswered words under a card begins (`idleThreadNudgeText`). */
 // i18n-exempt: served to the crewmate, never shown to a person
-const IDLE_THREAD_OPENING = "The captain wrote under your ";
+const IDLE_THREAD_OPENING = "The user wrote under your ";
 
 /**
  * Whether a crewmate's served words are the ladder's nudge, in any of its
@@ -244,10 +244,10 @@ export function isIdleNudge(text: string): boolean {
  * card, so the nudge never asks it for one.
  */
 const STEP_ANSWER_WORDS =
-  "This task is a step whose answer the next step builds on: your report is that answer, and it takes no merge card - a card is only for something the captain must decide or see before the next step can start.";
+  "This task is a step whose answer the next step builds on: your report is that answer, and it takes no merge card - a card is only for something the user must decide or see before the next step can start.";
 
 const STEP_FINISH_WORDS =
-  "report the whole answer, if your report does not carry it yet, or say what blocks you. If it already does, nothing is left for you: say so in one line, and the first mate decides the next step.";
+  "report the whole answer, if your report does not carry it yet, or say what blocks you. If it already does, nothing is left for you: say so in one line, and the GM decides the next step.";
 
 /** The nudge to a task the Firstmate declared an internal step (`shape.internal_step`). */
 export const IDLE_STEP_NUDGE_TEXT = `${IDLE_OPENING} ${STEP_ANSWER_WORDS} Either ${STEP_FINISH_WORDS}`;
@@ -285,8 +285,8 @@ export function idleNoteNudgeText(
   answer = false,
   stop?: KeptMergeStop,
 ): string {
-  const noted = `${IDLE_NOTE_OPENING}"${note.title}" (${note.id}) is up, asking the captain nothing.${stop ? ` ${keptMergeStopWords(stop)}` : ""}`;
-  const waits = `If that note is your outcome and only the captain can act next, ${appTool("report")} with waiting_on_captain naming it; do not post it again.`;
+  const noted = `${IDLE_NOTE_OPENING}"${note.title}" (${note.id}) is up, asking the user nothing.${stop ? ` ${keptMergeStopWords(stop)}` : ""}`;
+  const waits = `If that note is your outcome and only the user can act next, ${appTool("report")} with waiting_on_captain naming it; do not post it again.`;
   if (step) return `${noted} ${STEP_ANSWER_WORDS} ${waits} Otherwise either ${STEP_FINISH_WORDS}`;
   if (answer) return `${noted} ${ANSWER_WORDS} ${waits} Otherwise, ${answerFinishWords()}`;
   return `${noted} ${waits} Otherwise either finish - report under the five headings and emit your merge card - or say what blocks you.`;
@@ -304,7 +304,7 @@ function keptMergeStopWords(stop: KeptMergeStop): string {
         ` The host's own reading of that version has these checks red: ${stop.red.map((name) => JSON.stringify(name)).join(", ")}.`
       : "";
   // i18n-exempt: served to the crewmate, never shown to a person
-  return `The kept approval of your change has not merged: it stopped at ${stop.head} because ${mergeWaitWords(stop.on)}.${red} Read that reading with ${appTool("check_change")} before you answer, never an earlier report's summary. When a red check is not your change's own, such as a cancelled duplicate run, rerun it or fix it; when only the captain can pass it, ${appTool("report")} with needs_firstmate naming it.`;
+  return `The kept approval of your change has not merged: it stopped at ${stop.head} because ${mergeWaitWords(stop.on)}.${red} Read that reading with ${appTool("check_change")} before you answer, never an earlier report's summary. When a red check is not your change's own, such as a cancelled duplicate run, rerun it or fix it; when only the user can pass it, ${appTool("report")} with needs_firstmate naming it.`;
 }
 
 function idleThreadNudgeDefault(mode?: AppToolWordsMode): string {
@@ -360,7 +360,7 @@ export type NextMoveBegun =
  */
 function crewStopWake(facts: NextMoveFacts, stop: CrewStop) {
   // i18n-exempt: served to the first mate's model, never shown to a person
-  const who = stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate";
+  const who = stop.by === "review" ? `its review ${stop.review ?? ""}` : "its helper";
   // i18n-exempt: served to the first mate's model, never shown to a person
   const cleared = facts.cleared
     ? ` The last work it waited on closed done: ${facts.cleared.key} "${facts.cleared.title}". If that is what it waits until, start it with ${seatTool("update_task")} start_now and reason naming that close.`
@@ -389,26 +389,26 @@ function nextMoveTail(facts: NextMoveFacts): string {
           ? "its stop said you end the wait"
           : "it waits for your go";
     // i18n-exempt: served to the first mate's model, never shown to a person
-    return `This wait is yours (${why}): you are told again every ${every} while it stands, and the app never asks the captain about it, so give it its move now.`;
+    return `This wait is yours (${why}): you are told again every ${every} while it stands, and the app never asks the user about it, so give it its move now.`;
   }
   if (facts.outside)
     // i18n-exempt: served to the first mate's model, never shown to a person
-    return "You are told this once a stay, and the app never asks the captain about a wait someone outside ends.";
+    return "You are told this once a stay, and the app never asks the user about a wait someone outside ends.";
   // i18n-exempt: served to the first mate's model, never shown to a person
-  const outcome = `Answer this with one outcome: start it, link it, settle it, or, only when the captain alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with ${seatTool("emit_card")} and its id, or steer the crewmate to ask it there), and record which with ${seatTool("update_task")} captain_part.`;
+  const outcome = `Answer this with one outcome: start it, link it, settle it, or, only when the user alone can give what it needs - a choice, consent, a sign-in, money or a device - put that question to them on your own card naming it in task_id, or on its helper's card when one about it is up (revise that card with ${seatTool("emit_card")} and its id, or steer the helper to ask it there), and record which with ${seatTool("update_task")} captain_part.`;
   const wake = facts.wake ?? 1;
   // i18n-exempt: served to the first mate's model, never shown to a person
   const next =
     wake >= 2
-      ? `This is wake ${wake} with no outcome recorded: if it still stands in ${every}, the app shows the captain one card saying you did not answer.`
-      : `If it still stands with no outcome, you are told again in ${every}, and after that second wake the app shows the captain one card saying you did not answer.`;
+      ? `This is wake ${wake} with no outcome recorded: if it still stands in ${every}, the app shows the user one card saying you did not answer.`
+      : `If it still stands with no outcome, you are told again in ${every}, and after that second wake the app shows the user one card saying you did not answer.`;
   return `${outcome} ${next}`;
 }
 
 /** What a crew stop holds and the only starts it takes, for each wake that meets one. */
 function crewStopRule(stop: CrewStop): string {
   // i18n-exempt: served to the first mate's model, never shown to a person
-  return `It waits until ${stop.until}. While it waits nothing returns to review and no review handoff reaches it. Start it with ${seatTool("update_task")} start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared)`;
+  return `It waits until ${stop.until}. While it waits nothing returns to review and no review handoff reaches it. Start it with ${seatTool("update_task")} start_now only on the user's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared)`;
 }
 
 /**
@@ -425,9 +425,9 @@ function stopOwnerWords(key: string, stop: CrewStop): string {
       : stop.owner === "firstmate"
         ? "Its stop said you end the wait: do what it waits until, then start it with reason naming what you did."
         : stop.owner === "outside"
-          ? "Its stop said someone outside the captain and crew ends the wait: once that has happened, start it with reason naming it."
+          ? "Its stop said someone outside the user and the helpers ends the wait: once that has happened, start it with reason naming it."
           : stop.owner === "captain"
-            ? "Its stop said the captain ends the wait."
+            ? "Its stop said the user ends the wait."
             : "Its stop names no owner, so read its why and until for who ends the wait.";
   // i18n-exempt: served to the first mate's model, never shown to a person
   const kept = `, and when they say to keep it waiting, record that with ${seatTool("update_task")} captain_stop true`;
@@ -444,14 +444,14 @@ function backlogMoves(key: string, captain: "owns" | "may-own" = "may-own", kept
   // i18n-exempt: served to the first mate's model, never shown to a person
   const close = `When it is no longer needed, close it with ${seatTool("settle_task")} done why carried_on and carried_by naming the task that carries its work, or discard when nothing worth keeping is unmerged.`;
   // i18n-exempt: served to the first mate's model, never shown to a person
-  const ask = `${captain === "owns" ? "Put" : "Only when the captain owns the wait, put"} it to them on a card naming it in task_id${kept}.`;
+  const ask = `${captain === "owns" ? "Put" : "Only when the user owns the wait, put"} it to them on a card naming it in task_id${kept}.`;
   return `${link} ${close} ${ask}`;
 }
 
 /** The moves the tools take for open work waiting on request. */
 function openMoves(): string {
   // i18n-exempt: served to the first mate's model, never shown to a person
-  return `When another task's close ends the wait, queue it behind that task with ${seatTool("update_task")} start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. Only when the captain owns the wait, put it to them on a card naming it in task_id.`;
+  return `When another task's close ends the wait, queue it behind that task with ${seatTool("update_task")} start_policy when-ready and blocked_by naming that task: it starts once that task closes, and nothing asks about it meanwhile. When it is no longer needed, drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. Only when the user owns the wait, put it to them on a card naming it in task_id.`;
 }
 
 /**
@@ -515,7 +515,7 @@ export function idleNudge(
 }
 
 const SECOND_WAKE =
-  " This is the second time: if nothing is done about it in 30 minutes, the host puts it to the captain on a card of its own.";
+  " This is the second time: if nothing is done about it in 30 minutes, the host puts it to the user on a card of its own.";
 
 /** Typed legacy count notices remain readable, but no longer ask the agents to enforce a hold. */
 function retiredCountHold(task: WakeTask): string {
@@ -571,15 +571,15 @@ export const IDLE_WORDS: KindWords<IdleFacts> = {
   },
   "idle-stall": (facts, wake) => {
     const state = facts.thread
-      ? `since the captain wrote under ${facts.waiting?.length ? waitingCardWords(facts.waiting) : "its card"}, without answering them, and nothing queued will`
+      ? `since the user wrote under ${facts.waiting?.length ? waitingCardWords(facts.waiting) : "its card"}, without answering them, and nothing queued will`
       : facts.note
-        ? `with nothing running, nothing queued and only the note "${facts.note.title}" (${facts.note.id}) up, which asks the captain nothing`
+        ? `with nothing running, nothing queued and only the note "${facts.note.title}" (${facts.note.id}) up, which asks the user nothing`
         : "with nothing running, nothing queued and no card up";
     const noted =
       facts.note && !facts.thread
-        ? " If that note is its outcome, steer it to report waiting on the captain naming the note, never to post it again."
+        ? " If that note is its outcome, steer it to report waiting on the user naming the note, never to post it again."
         : "";
-    const crewmate = facts.crewmate ?? `the crewmate on ${facts.key}`;
+    const crewmate = facts.crewmate ?? `the helper on ${facts.key}`;
     const last = !facts.last
       ? ""
       : facts.last.kind === "report"
@@ -602,39 +602,39 @@ export const IDLE_WORDS: KindWords<IdleFacts> = {
     );
   },
   "idle-asked": (facts) => {
-    const crewmate = facts.crewmate ?? `the crewmate on ${facts.key}`;
+    const crewmate = facts.crewmate ?? `the helper on ${facts.key}`;
     const last = facts.last?.kind === "report" ? ` Its report: ${facts.last.excerpt}` : "";
     const reminder =
       facts.wakes >= 3
-        ? " This is the last reminder: nothing more is sent about it, and its crew line says it is stalled."
+        ? " This is the last reminder: nothing more is sent about it, and its helper line says it is stalled."
         : " If nothing is done about it in 30 minutes, you are reminded once more.";
     const since =
       "You have not acted on that task since: no steer, card or change to it, and no task built on it or under it was created or started.";
     if (facts.finished)
-      return `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" declared its work finished ${formatDurationShort(facts.askedMs)} ago with no card of its own up, so nothing is left for it and it is not nudged. ${since}${builtOnText(facts.builtOn)}${reminder} Close the task if the record bears that out, or steer the crewmate with what is still missing.${last}`;
-    return `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" asked you ${formatDurationShort(facts.askedMs)} ago to act: ${facts.request ?? ""}. ${since}${builtOnText(facts.builtOn)}${reminder} The ask authorizes nothing by itself; the captain's own words do. Act on it, or steer the crewmate to tell it why not.${last}${heldMergeWords(facts.heldMerge)}`;
+      return `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" declared its work finished ${formatDurationShort(facts.askedMs)} ago with no card of its own up, so nothing is left for it and it is not nudged. ${since}${builtOnText(facts.builtOn)}${reminder} Close the task if the record bears that out, or steer the helper with what is still missing.${last}`;
+    return `[fm-op] ${crewmate} on task ${facts.task.id} "${facts.task.title}" asked you ${formatDurationShort(facts.askedMs)} ago to act: ${facts.request ?? ""}. ${since}${builtOnText(facts.builtOn)}${reminder} The ask authorizes nothing by itself; the user's own words do. Act on it, or steer the helper to tell it why not.${last}${heldMergeWords(facts.heldMerge)}`;
   },
   "finished-open": (facts) => {
     const waiting =
       facts.waiting.length > 0
-        ? ` A message still waits for its crewmate, which holds your close. ${waitingWords(facts.waiting)}`
+        ? ` A message still waits for its helper, which holds your close. ${waitingWords(facts.waiting)}`
         : "";
-    return `[fm-op] task ${facts.key} "${facts.task.title}" declared its work finished ${formatDurationShort(facts.finishedMs)} ago and is still open, with nothing up for the captain to decide and no reminder about it left to come. Close it with ${seatTool("settle_task")} done if the record bears that out, or steer its crewmate with what is still missing. You are told this once.${waiting}`;
+    return `[fm-op] task ${facts.key} "${facts.task.title}" declared its work finished ${formatDurationShort(facts.finishedMs)} ago and is still open, with nothing up for the user to decide and no reminder about it left to come. Close it with ${seatTool("settle_task")} done if the record bears that out, or steer its helper with what is still missing. You are told this once.${waiting}`;
   },
   "backlog-news": (facts) => {
     // i18n-exempt: served to the first mate's model, never shown to a person
     const link = `If it waits on another task's close, link it with ${seatTool("link_tasks")} blocks from that task to ${facts.task.id}, so that close reaches you.`;
     // i18n-exempt: served to the first mate's model, never shown to a person
     const next = facts.stop
-      ? `${facts.stop.by === "review" ? `Its review ${facts.stop.review ?? ""}` : "Its crewmate"} stopped it there: ${facts.stop.why}. ${crewStopRule(facts.stop)}; otherwise leave it parked. ${link}`
+      ? `${facts.stop.by === "review" ? `Its review ${facts.stop.review ?? ""}` : "Its helper"} stopped it there: ${facts.stop.why}. ${crewStopRule(facts.stop)}; otherwise leave it parked. ${link}`
       : `If the news means it can move, start it with ${seatTool("update_task")} start_now; otherwise leave it parked. ${link}`;
-    return `[fm-op] task ${facts.task.id} "${facts.task.title}" has waited in the backlog for ${formatDurationShort(facts.waitedMs)}, and news from the app reached it there; its crewmate hears it only once it starts again. ${next} You are told this once per stay in the backlog. The news: ${facts.news}`;
+    return `[fm-op] task ${facts.task.id} "${facts.task.title}" has waited in the backlog for ${formatDurationShort(facts.waitedMs)}, and news from the app reached it there; its helper hears it only once it starts again. ${next} You are told this once per stay in the backlog. The news: ${facts.news}`;
   },
   "next-move": (facts) => {
     if (facts.stop) return crewStopWake(facts, facts.stop);
     if (facts.begun.why === "filed") {
       const origin = `${facts.begun.task.key} "${facts.begun.task.title}"`;
-      return `[fm-op] task ${facts.key} "${facts.task.title}", a crewmate's filing from ${origin}, has waited on request for ${formatDurationShort(facts.standingMs)} with no verdict, no start, no drop and no stop from the captain, so nobody has judged it. Give it one of four outcomes: start it now with ${seatTool("update_task")} start_now; queue it behind its wait with ${seatTool("update_task")} start_policy when-ready and blocked_by naming the work it waits on; leave it for the captain's Start with ${seatTool("update_task")} verdict and priority, saying why it waits for their Start and what waiting costs; or drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. If the captain asked for it to wait, record that with ${seatTool("update_task")} captain_stop true. ${CAPTAIN_WAIT_WORDS} You are told this once.`;
+      return `[fm-op] task ${facts.key} "${facts.task.title}", a helper's filing from ${origin}, has waited on request for ${formatDurationShort(facts.standingMs)} with no verdict, no start, no drop and no stop from the user, so nobody has judged it. Give it one of four outcomes: start it now with ${seatTool("update_task")} start_now; queue it behind its wait with ${seatTool("update_task")} start_policy when-ready and blocked_by naming the work it waits on; leave it for the user's Start with ${seatTool("update_task")} verdict and priority, saying why it waits for their Start and what waiting costs; or drop it with ${seatTool("update_task")} drop and a reason, with replaced_by naming the task that covers it when one does. If the user asked for it to wait, record that with ${seatTool("update_task")} captain_stop true. ${CAPTAIN_WAIT_WORDS} You are told this once.`;
     }
     const open = facts.stands === "on-request";
     const stands = open
@@ -648,7 +648,7 @@ export const IDLE_WORDS: KindWords<IdleFacts> = {
       ? ` The last work it waited on closed done: ${facts.cleared.key} "${facts.cleared.title}"; start it with ${seatTool("update_task")} start_now and reason naming that close.`
       : "";
     const moves = open ? openMoves() : backlogMoves(facts.key);
-    return `[fm-op] task ${facts.key} "${facts.task.title}" is begun work (${begunWords(facts.begun)}), and nothing will move it: it ${stands}, no card of it asks the captain anything, and no stop from the captain is recorded on it.${cleared}${droppedWaitWords(facts.key, facts.dropped)} Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with ${seatTool("tasks")}: if the captain asked for it to wait, record that with ${seatTool("update_task")} captain_stop true and leave it. ${CAPTAIN_WAIT_WORDS} Otherwise give it a next move: ${start}. ${moves} ${nextMoveTail(facts)}`;
+    return `[fm-op] task ${facts.key} "${facts.task.title}" is begun work (${begunWords(facts.begun)}), and nothing will move it: it ${stands}, no card of it asks the user anything, and no stop from the user is recorded on it.${cleared}${droppedWaitWords(facts.key, facts.dropped)} Begun work is always moving, waiting on the user with a card up, or stopped by the user. First read its history with ${seatTool("tasks")}: if the user asked for it to wait, record that with ${seatTool("update_task")} captain_stop true and leave it. ${CAPTAIN_WAIT_WORDS} Otherwise give it a next move: ${start}. ${moves} ${nextMoveTail(facts)}`;
   },
   "idle-owed": (facts, wake) => {
     if (facts.held !== "captain-gate") return retiredCountHold(facts.task);
@@ -657,7 +657,7 @@ export const IDLE_WORDS: KindWords<IdleFacts> = {
         facts.held,
         facts.task,
         wake.ways,
-        `[fm-op] task ${facts.task.id} "${facts.task.title}" is held for the captain${facts.reason ? ` (its crewmate waits on them to ${facts.reason})` : ""} and has had no card up for ${formatDurationShort(facts.idleMs)}: its crewmate cannot move until the captain answers one.${repeat(facts.wakes)}`,
+        `[fm-op] task ${facts.task.id} "${facts.task.title}" is held for the user${facts.reason ? ` (its helper waits on them to ${facts.reason})` : ""} and has had no card up for ${formatDurationShort(facts.idleMs)}: its helper cannot move until the user answers one.${repeat(facts.wakes)}`,
       ),
     );
   },

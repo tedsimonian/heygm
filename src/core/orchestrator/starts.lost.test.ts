@@ -878,7 +878,7 @@ describe("a start on a computer that waits for its person's yes", () => {
     // nothing reaches the computer. One waiting in line keeps the words for
     // its start, and one an earlier event started takes them where it runs.
     [
-      "first mate's steer",
+      "GM's steer",
       async (h) => {
         const steered = h.supervisor.steer.steerCrewmate(h.taskId, "First mate: check the gauge.");
         const task = h.tasks.get(h.taskId);
@@ -893,7 +893,7 @@ describe("a start on a computer that waits for its person's yes", () => {
     ...events.flatMap((first) => events.map((second) => [first, second])),
   ];
   it.each(cases.map((sequence) => [sequence.map(([name]) => name).join(", then "), sequence]))(
-    "after Not now, asks that computer nothing for a task named for it until the captain's Start: %s",
+    "after Not now, asks that computer nothing for a task named for it until the user's Start: %s",
     async (_name, sequence) => {
       const h = await placedTask();
       h.prepare.mockRejectedValueOnce(refusal("refused"));

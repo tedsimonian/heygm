@@ -208,7 +208,7 @@ async function joinComputer(
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`; the tools' results. */
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -345,7 +345,7 @@ test("a started task moves to another computer and back from its record, by keys
     await expect.poll(() => existsSync(here), { timeout: 30_000 }).toBe(false);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
-      `the captain moved it from ${HERE.this} to ${MINI}; it keeps its key, branch, working copy and files`,
+      `the user moved it from ${HERE.this} to ${MINI}; it keeps its key, branch, working copy and files`,
     );
     expect(await moveFeedLines(page, key)).toEqual([]);
   });
@@ -388,7 +388,7 @@ test("a started task moves to another computer and back from its record, by keys
     await expect.poll(() => existsSync(there), { timeout: 30_000 }).toBe(false);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
-      `the captain moved it from ${MINI} to ${HERE.this}; it keeps its key, branch, working copy and files`,
+      `the user moved it from ${MINI} to ${HERE.this}; it keeps its key, branch, working copy and files`,
     );
     await expect
       .poll(() => carriedOn(app, HERE.this, { on: MINI }), { timeout: 60_000 })
@@ -738,7 +738,7 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
     expect(existsSync(join(here, "notes.md"))).toBe(false);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
-      `the captain moved it from ${MINI}, out of reach, to ${HERE.this}; it continues from commit ${held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${MINI} held stays there`,
+      `the user moved it from ${MINI}, out of reach, to ${HERE.this}; it continues from commit ${held.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${MINI} held stays there`,
     );
   });
 
@@ -861,7 +861,7 @@ test("a move that fails after its work reached the computer removes what it made
             (body) =>
               body.includes(`[fm-op] task ${key} `) &&
               body.includes(`did not move from ${HERE.this} to ${MINI}`) &&
-              body.includes("tell the captain where they asked for it"),
+              body.includes("tell the user where they asked for it"),
           ).length ?? 0,
       { timeout: 30_000 },
     )

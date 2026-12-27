@@ -437,7 +437,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const board = await page.evaluate(() => window.heygm.tasks.board());
     const task = board.tasks.find((entry) => entry.title === "custom API evidence task");
     expect(task?.model).toBe(`${account.providerId}/operator-model`);
-    if (!task) throw new Error("The custom crew task is missing");
+    if (!task) throw new Error("The custom helper task is missing");
     await pressRow(page, task.key);
     await showRecordTab(page, "activity");
     await recordFrame(page)
@@ -456,9 +456,9 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     expect(work.some((request) => JSON.stringify(request.body).includes(FIRSTMATE_PERSONA))).toBe(
       true,
     );
-    expect(
-      work.some((request) => JSON.stringify(request.body).includes("You are a crewmate")),
-    ).toBe(true);
+    expect(work.some((request) => JSON.stringify(request.body).includes("You are a helper"))).toBe(
+      true,
+    );
     expect(
       work.some(
         (request) =>
@@ -1098,7 +1098,7 @@ for (const mode of [
         name: "synthetic-bundle.pem",
         mimeType: "application/x-pem-file",
         buffer: Buffer.from(
-          `Bag Attributes\n    friendlyName: gateway\n${ca.leaf}# Firstmate synthetic CA\n${ca.ca}${ca.ca}`,
+          `Bag Attributes\n    friendlyName: gateway\n${ca.leaf}# GM synthetic CA\n${ca.ca}${ca.ca}`,
         ),
       });
       const field = f.form.locator("[data-custom-certificates]");

@@ -28,7 +28,7 @@ export function gateOwnerWords(
   if (captainWait)
     return {
       owner,
-      text: `its crewmate's last report waits on the captain's decision. If the record or the captain's earlier answers already settle what it asks, give its crewmate that answer with ${seatTool("steer_crewmate")}, which ends the wait; only a question the captain alone can answer goes to them on a card.`,
+      text: `its helper's last report waits on the user's decision. If the record or the user's earlier answers already settle what it asks, give its helper that answer with ${seatTool("steer_crewmate")}, which ends the wait; only a question the user alone can answer goes to them on a card.`,
     };
   if (!gate) return undefined;
   // A parked decision is the captain's only while its card still holds their
@@ -36,15 +36,15 @@ export function gateOwnerWords(
   if (decision)
     return !decision.ref || kept(decision.ref)
       ? // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
-        { owner, text: "it still waits on the captain's decision." }
+        { owner, text: "it still waits on the user's decision." }
       : undefined;
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
   const after =
     record.status === "open"
       ? "it starts by itself then, so leave it waiting."
-      : "its crewmate goes on by itself then, so leave it waiting and close it once that turn reports.";
+      : "its helper goes on by itself then, so leave it waiting and close it once that turn reports.";
   // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
-  const nobody = "The captain owns no part of this wait";
+  const nobody = "The user owns no part of this wait";
   if (allowance) {
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
     const end = gate.ref?.startsWith("bucket:")
@@ -59,14 +59,12 @@ export function gateOwnerWords(
   if (back && back.until === gate.until)
     return {
       owner,
-      text: `its crewmate looks at its running job again${at ? ` at ${at}` : ""}, waiting for ${back.waitingFor}. ${nobody}: the job's end or that time wakes its crewmate, so wait for its report, then close it.`,
+      text: `its helper looks at its running job again${at ? ` at ${at}` : ""}, waiting for ${back.waitingFor}. ${nobody}: the job's end or that time wakes its helper, so wait for its report, then close it.`,
     };
   if (gate.update) {
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
     const where =
-      gate.update.device === null
-        ? "the computer the first mate lives on"
-        : "the computer it runs on";
+      gate.update.device === null ? "the computer the GM lives on" : "the computer it runs on";
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person
     const version = gate.update.version ? ` to ${gate.update.version} or later` : "";
     // i18n-exempt: served to the first mate inside a close's refusal, never shown to a person

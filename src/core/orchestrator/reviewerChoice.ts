@@ -73,7 +73,7 @@ const UNSURE = "unsure";
 const IF_NOT_NOW = { wait: "wait" } as const;
 
 const STARTED: Record<ReviewStart, string> = {
-  "first-mate": "the first mate started it; nobody pressed the Review carefully button",
+  "first-mate": "the GM started it; nobody pressed the Review carefully button",
   click: "the person pressed the Review carefully button on the task's merge card",
   repair:
     "the app started it on its own, to check that bringing an approved change up to date kept it; nobody pressed the Review carefully button",

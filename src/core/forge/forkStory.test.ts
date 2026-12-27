@@ -33,7 +33,7 @@ describe("fork story comment paging", () => {
         at: 1,
       };
       const marker = presentationRegionMarkers("thread-review");
-      const body = `${marker.start}\nThe crew's reviewed contribution.\n${marker.end}`;
+      const body = `${marker.start}\nThe helpers' reviewed contribution.\n${marker.end}`;
       // A documented result and its review discussion, not a huge single
       // comment: every comment fits, while the first full page does not.
       const discussion =

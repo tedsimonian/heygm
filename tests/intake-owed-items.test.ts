@@ -1187,7 +1187,7 @@ describe("rule-text.mjs, the saved prompt's hash", () => {
     writeFileSync(
       edited,
       page.replace(
-        "> Every other follow-up waits in the backlog for the captain.",
+        "> Every other follow-up waits in the backlog for the user.",
         "> Every other follow-up waits.",
       ),
     );

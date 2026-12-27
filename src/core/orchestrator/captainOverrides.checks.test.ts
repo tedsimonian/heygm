@@ -88,7 +88,7 @@ describe("CrewSupervisor", () => {
         h.supervisor.settling.approvals.endAuthorization(
           h.taskId,
           "superseded",
-          "the test reads the first mate's merge",
+          "the test reads the GM's merge",
         );
         expect(h.forge.merges).toEqual([]);
         return h;
@@ -367,7 +367,7 @@ describe("CrewSupervisor", () => {
           },
         },
       ])(
-        "hands Merge anyway's $field to the first mate once and the crewmate's lane once",
+        "hands Merge anyway's $field to the GM once and the helper's lane once",
         async ({ field, carried }) => {
           const h = await approved();
           h.forge.states = ["failure"];

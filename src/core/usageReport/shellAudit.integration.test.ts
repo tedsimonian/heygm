@@ -374,7 +374,7 @@ describe("an Antigravity crewmate's commands on the audit stream", () => {
         binding: { backend: "antigravity", accountId: "antigravity" },
         cwd,
         owner: "t1",
-        instructions: "You are a crewmate on the inventory project.",
+        instructions: "You are a helper on the inventory project.",
         tools: [],
         recordDir: join(home, "record"),
       }),

@@ -91,12 +91,12 @@ const LEFT_OUT_WORDS: Partial<Record<ReviewBriefPartKey, string>> = {
   instruction: "the review instructions",
   coverage: "the checklist rules",
   changeSections: "what to also check for the files the change touches",
-  honor: "how to honor the captain's decisions",
+  honor: "how to honor the user's decisions",
   validationRules: "the live-validation rules",
   pushCondition: "the push condition",
   evidence: "the builder's evidence folder",
-  captainCard: "the merge card the captain read",
-  steps: "the steps handed to the captain",
+  captainCard: "the merge card the user read",
+  steps: "the steps handed to the user",
   delivery: "the delivery",
 };
 

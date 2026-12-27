@@ -15,7 +15,7 @@ const saved = {
   prerequisites: [],
   completion: { kind: "manual", label: "I entered it" },
 };
-const reason = "The service sends the code to your phone, which the crew cannot read.";
+const reason = "The service sends the code to your phone, which the helpers cannot read.";
 
 // The captain started finding 4 of INF-8062: a new step explains what the crew lacks;
 // an old saved step still opens without an explanation.
@@ -28,7 +28,7 @@ describe.each([
       undefined,
       " \t ",
       `${reason}\nEnter it now.`,
-      `${reason} The crew cannot read messages on your phone.`,
+      `${reason} The helpers cannot read messages on your phone.`,
     ]) {
       expect(schema.safeParse([{ ...saved, whyOnlyYou }]).success).toBe(false);
     }

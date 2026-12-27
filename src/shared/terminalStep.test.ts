@@ -100,7 +100,7 @@ describe("a terminal step's declaration", () => {
         ],
       ),
     ).toBe(
-      'Required action rebuild: terminal.on names "old-mini", which is no computer of this first mate\'s. Name one or more of: this-mac (Studio), dev-1 (Build box).',
+      'Required action rebuild: terminal.on names "old-mini", which is no computer of this GM\'s. Name one or more of: this-mac (Studio), dev-1 (Build box).',
     );
     expect(
       unknownComputersRefusal("rebuild", ["dev-1"], [{ id: "dev-1", name: "Build box" }]),

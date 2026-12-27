@@ -47,7 +47,7 @@ function lint(
 describe("the e2e typed-words lint", () => {
   it("reads the product's strings, template parts and JSX text, not its tests", () => {
     expect(product().toSorted()).toEqual([
-      "Firstmate has used up its allowance",
+      "GM has used up its allowance",
       "It takes no new work until it is updated",
       "on this Mac",
       "seen just now",
@@ -162,17 +162,17 @@ describe("the e2e typed-words lint", () => {
     const helper = join(dir, "journeyHelper.ts");
     const body = [
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-      "await input.fill(`commission a crewmate: ${TITLE}`);",
+      "await input.fill(`commission a helper: ${TITLE}`);",
       'const card = shownCard(page, "Merge the release pull request");',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
       "await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);",
       'await card.getByRole("button", { name: "Leave waiting" }).click();',
       'await card.getByRole("button", { name: "Await the job queue" }).click();',
-      'test("commission a crewmate: and Merge the release pull request", async () => {});',
+      'test("commission a helper: and Merge the release pull request", async () => {});',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
-      "await test.step(`commission a crewmate: ${TITLE}`, async () => {});",
-      "// e2e-typed-words: the captain's own words, which only share the stand-in's",
-      'await say(page, "please commission a crewmate: now");',
+      "await test.step(`commission a helper: ${TITLE}`, async () => {});",
+      "// e2e-typed-words: the user's own words, which only share the stand-in's",
+      'await say(page, "please commission a helper: now");',
     ];
     const lines = (file: string, imports: string[]) => {
       writeFileSync(file, [...imports, ...body].join("\n"));

@@ -77,7 +77,7 @@ export class ProjectContributions {
     const route = selected?.contribution;
     if (!route || !selected) return undefined;
     if (route.destination === null || !route.fork)
-      return "The project's contribution card needs the captain's choice before this task can start, push or publish. Nothing was opened.";
+      return "The project's contribution card needs the user's choice before this task can start, push or publish. Nothing was opened.";
     const preferredPush = await git(selected.path, [
       "config",
       "--get",

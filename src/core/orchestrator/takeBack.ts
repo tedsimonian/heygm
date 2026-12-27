@@ -88,12 +88,12 @@ export function takenBackOf(tasks: TaskService, askIds: Iterable<string>): strin
 
 // i18n-exempt: served to the first mate as a refusal, never shown to a person
 export const TAKEN_BACK_NAMED =
-  'ask_id names a message the captain took back: nothing more is done for it. Name another message, or set ask_id to "" for unrelated work.';
+  'ask_id names a message the user took back: nothing more is done for it. Name another message, or set ask_id to "" for unrelated work.';
 
 /** The tool text a call meets when it would be credited to a taken-back message. */
 export function takenBackRefusalText(askId: string): string {
   // i18n-exempt: served to the first mate as a refusal, never shown to a person
-  return `The captain took back message ${askId}, so this call is refused and nothing happened. Work for another message names that message's ask_id; unrelated work sets ask_id to "". What the message already caused is listed for you to undo once this turn ends.`;
+  return `The user took back message ${askId}, so this call is refused and nothing happened. Work for another message names that message's ask_id; unrelated work sets ask_id to "". What the message already caused is listed for you to undo once this turn ends.`;
 }
 
 function facts(tasks: TaskService, askId: string, replacement?: string) {

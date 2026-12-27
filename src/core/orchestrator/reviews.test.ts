@@ -505,7 +505,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await tick();
       const yes = {
         words: 'Use my account, on the card "Run the meter check on your account"',
-        covers: "Signing in with the captain's own account for the meter check",
+        covers: "Signing in with the user's own account for the meter check",
         card: "card-meter",
         at: 1,
       };
@@ -892,7 +892,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         });
 
       const { taskId: reviewId } = await supervisor.intake.commission({
-        title: "whatever the Firstmate called it",
+        title: "whatever the GM called it",
         intent: intentOf("make the meter test stop flaking"),
         repoId: view.id,
         shape: { review_of: builderId },
@@ -1084,16 +1084,16 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await tick();
       expect(ops.slice(beforeChoice)).toEqual([]);
       const decision = builder.promptCalls.at(-1) ?? "";
-      expect(decision).toContain('The captain chose "Keep the copy" on "Review of the meter fix".');
+      expect(decision).toContain('The user chose "Keep the copy" on "Review of the meter fix".');
       expect(decision).toContain("Later reads fine on the empty meter");
       expect(decision).toContain("meter: first reading at launch");
       expect(decision).toContain(
-        `- The captain chose "keep" on card "Review of the meter fix" (${findingCard?.id}).`,
+        `- The user chose "keep" on card "Review of the meter fix" (${findingCard?.id}).`,
       );
       expect(decision).toContain(REVIEW_HANDOFF_NEXT.decision);
       // The answer keeps the code as built: the builder's unchanged report
       // goes to the reviewer, which reads the answer at the same version.
-      await reportTurn(builder, builderId, "The captain kept the copy; nothing to change.");
+      await reportTurn(builder, builderId, "The user kept the copy; nothing to change.");
       expect(ops.slice(beforeChoice)).toEqual([]);
       expect(reviewer.promptCalls).toHaveLength(4);
       expect(reviewer.promptCalls.at(-1)).toContain(REVIEW_HANDOFF_NEXT.reread);
@@ -1248,14 +1248,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       // reviewer gave it: accepted, and the receipt promises no wake.
       const beforeReport = { ops: ops.length, sorts: sorts.length };
       const receipt = await (specs[0] as CrewmateSpec).onReport?.(
-        "Waiting on the captain's answer on the reviewer's card.",
+        "Waiting on the user's answer on the reviewer's card.",
         undefined,
         { wait: { reason: "Answer the reviewer's question", cardId: "review-meter" } },
       );
-      expect(receipt).toContain("Your task now waits on the captain");
-      expect(receipt).not.toContain("first mate is woken");
+      expect(receipt).toContain("Your task now waits on the user");
+      expect(receipt).not.toContain("GM is woken");
       const named = await (specs[0] as CrewmateSpec).onReport?.(
-        "Waiting on the captain's answer on the reviewer's card.",
+        "Waiting on the user's answer on the reviewer's card.",
         undefined,
         {
           wait: { reason: "Answer the reviewer's question", cardId: findingCard?.id },
@@ -1264,11 +1264,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       );
       expect(named).toContain("your task's own review, so no wait was recorded on it");
       expect(tasks.graph.liveBlocks(builderId)).toEqual([]);
-      await reportTurn(
-        builder,
-        builderId,
-        "Waiting on the captain's answer on the reviewer's card.",
-      );
+      await reportTurn(builder, builderId, "Waiting on the user's answer on the reviewer's card.");
       expect(tasks.get(builderId)?.delivery?.captainWait).toMatchObject({
         cardId: findingCard?.id,
       });
@@ -1299,22 +1295,22 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await tick();
       const beforeFinished = { ops: ops.length, sorts: sorts.length };
       const finished = await (specs[0] as CrewmateSpec).onReport?.(
-        "Done once the captain answers the reviewer.",
+        "Done once the user answers the reviewer.",
         undefined,
         { finished: true },
       );
       expect(finished).toContain("A card about your task is still open");
-      expect(finished).not.toContain("wake the first mate");
-      await reportTurn(builder, builderId, "Done once the captain answers the reviewer.");
+      expect(finished).not.toContain("wake the GM");
+      await reportTurn(builder, builderId, "Done once the user answers the reviewer.");
       expect(sorts.slice(beforeFinished.sorts).map((sort) => sort.rule)).toEqual(["review-reread"]);
       expect(ops.slice(beforeFinished.ops)).toEqual([
-        expect.stringContaining("Done once the captain answers the reviewer."),
+        expect.stringContaining("Done once the user answers the reviewer."),
       ]);
 
       supervisor.cardActions.act(findingCard?.id ?? "", "keep");
       await tick();
       expect(received(builder)).toContain(
-        'The captain chose "Keep the copy" on "Review of the meter fix".',
+        'The user chose "Keep the copy" on "Review of the meter fix".',
       );
       expect(tasks.get(builderId)?.gate?.ref).not.toBe(findingCard?.id);
     } finally {

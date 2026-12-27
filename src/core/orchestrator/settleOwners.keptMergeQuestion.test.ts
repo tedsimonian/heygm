@@ -70,7 +70,7 @@ describe("a declared changed-work repair on a project the merge question decides
     await repairTurn(harness, async () => {
       harness.forge.headSha = REPAIRED;
       expect(await harness.declare(repair("changed-work"))).toContain(
-        "Recorded: the captain's kept merge approval no longer covers this change. Drive the checks green and put up a new merge card; the captain's standing directions are read on that card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain.",
+        "Recorded: the user's kept merge approval no longer covers this change. Drive the checks green and put up a new merge card; the user's standing directions are read on that card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the user.",
       );
       expect(harness.authorization()).toMatchObject({ status: "invalidated", holds: false });
       await harness.emit("Ready to merge the changed fix");

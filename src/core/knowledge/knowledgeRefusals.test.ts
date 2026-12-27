@@ -67,7 +67,7 @@ async function fixture() {
       action: "publish",
       kind: "concept",
       title,
-      explanation: `${title}, as the crew uses it.`,
+      explanation: `${title}, as the helpers use it.`,
       ...extra,
     });
   const personal = await concept(CAPTAIN, "Morning reviews");
@@ -78,7 +78,7 @@ async function fixture() {
     action: "retire",
     id: retired,
     expectedRevision: 1,
-    reason: "The captain asked.",
+    reason: "The user asked.",
   });
   const finding = await kept(crew(), {
     action: "publish",
@@ -100,7 +100,7 @@ async function fixture() {
     action: "retire",
     id: withdrawn,
     expectedRevision: 1,
-    reason: "The captain asked.",
+    reason: "The user asked.",
   });
   /** Every table of the collection, as saved, so a refusal is seen to change nothing. */
   const saved = () => {
@@ -153,13 +153,13 @@ describe("a refused write", () => {
         "Refused: explanation matches a credential pattern. Knowledge is not a place for credentials, instruction overrides or exfiltration links.",
       ],
       [
-        "the first mate saving a reference",
+        "the GM saving a reference",
         CAPTAIN,
         { action: "publish", kind: "concept", lane: "reference", title: "Scion", explanation: "x" },
-        "An import or reconciliation is a crewmate's write.",
+        "An import or reconciliation is a helper's write.",
       ],
       [
-        "the first mate importing an article",
+        "the GM importing an article",
         CAPTAIN,
         {
           action: "publish",
@@ -168,7 +168,7 @@ describe("a refused write", () => {
           explanation: "x",
           sources: [article],
         },
-        "An article import is a crewmate's write. Ask a crewmate to save it, and do not extract the article yourself.",
+        "An article import is a helper's write. Ask a helper to save it, and do not extract the article yourself.",
       ],
       [
         "an article kept as personal context",
@@ -301,16 +301,16 @@ describe("a refused write", () => {
         `${retired} is retired; publish a new entry instead.`,
       ],
       [
-        "the first mate reconciling a saved reference",
+        "the GM reconciling a saved reference",
         CAPTAIN,
         { action: "revise", id: inbox, expectedRevision: 1, title: "Inbox" },
-        "A saved reference is the importing crewmate's to reconcile. The first mate records personal statements and corrections, and retires an entry only on the captain's word.",
+        "A saved reference is the importing helper's to reconcile. The GM records personal statements and corrections, and retires an entry only on the user's word.",
       ],
       [
-        "the first mate citing an article on personal context",
+        "the GM citing an article on personal context",
         CAPTAIN,
         { action: "revise", id: personal, expectedRevision: 1, sources: [article] },
-        "An article import is a crewmate's write, on the captain's request.",
+        "An article import is a helper's write, on the user's request.",
       ],
       [
         "an assessment of a revision that does not exist",
@@ -487,12 +487,10 @@ describe("a refused write", () => {
   it("refuses a read of a scope the reader does not read, in words for who asks", async () => {
     const f = await fixture();
     expect(() => f.service.search(crew(), { query: "inbox", scope: ALPHA.id })).toThrow(
-      new KnowledgeRefusal("You read the captain's factual knowledge. Leave scope out."),
+      new KnowledgeRefusal("You read the user's factual knowledge. Leave scope out."),
     );
     expect(() => f.service.search(CAPTAIN, { query: "inbox", scope: "repo-x" })).toThrow(
-      new KnowledgeRefusal(
-        'Unknown scope "repo-x". Use captain or a repo_id from the context block.',
-      ),
+      new KnowledgeRefusal('Unknown scope "repo-x". Use user or a repo_id from the context block.'),
     );
     expect(() => f.service.search(crew(), { query: "  " })).toThrow(
       new KnowledgeRefusal(
@@ -500,7 +498,7 @@ describe("a refused write", () => {
       ),
     );
     expect(
-      f.service.search(crew(), { query: "inbox", scope: " captain " }).hits.map((hit) => hit.id),
+      f.service.search(crew(), { query: "inbox", scope: " user " }).hits.map((hit) => hit.id),
     ).toEqual([f.ids.inbox]);
   });
 });

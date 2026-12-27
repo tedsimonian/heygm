@@ -996,7 +996,7 @@ test("a question the captain may skip tags its Default, rings it until touched, 
 });
 
 const PLUGIN_PLAN_TITLE = "Two calls settle the plugin skills plan";
-const PLUGIN_PLAN_LEAD = `<div class="pf"><p>One change gives crewmates the skills of turned-on plugins.</p>
+const PLUGIN_PLAN_LEAD = `<div class="pf"><p>One change gives helpers the skills of turned-on plugins.</p>
       <figure aria-label="Where skills come from"><svg viewBox="0 0 750 40" width="100%"><rect class="lit" width="200" height="30"/><text x="10" y="20">Plugins</text></svg></figure>`;
 const PLUGIN_FILES = `<fieldset><legend>1. What travels with a plugin's skills?</legend>
       <label><input type="radio" name="plugin_files" value="skill-folders"> Only its skill folders</label>
@@ -1683,7 +1683,7 @@ test("a note's Done and Got it take the words left in the card's field with them
   // A turn the first mate was served whose input carries the words.
   const firstmateHeard = (words: string) =>
     (launched.mockProvider?.requestBodies() ?? []).some(
-      (body) => body.includes(words) && !body.includes("You are a crewmate"),
+      (body) => body.includes(words) && !body.includes("You are a helper"),
     );
   const captainLines = async (cardId: string) =>
     (await page.evaluate((id) => window.heygm.cards.thread(id), cardId)).messages

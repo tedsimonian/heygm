@@ -344,7 +344,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
         draft: [
           templates.crewmateLine,
           "",
-          'Thank you again, @reporter-69. This shipped in alpha 0.8.14-alpha.88: tasks that are only waiting on someone outside your crew, such as a maintainer\'s review of their pull request, now list under "waiting on others" at the end of Working and no longer count toward the Working total. They stay visible, and their pull requests stay watched. Tasks that need your decision still appear under Waiting on you, as before.',
+          'Thank you again, @reporter-69. This shipped in alpha 0.8.14-alpha.88: tasks that are only waiting on someone outside your helpers, such as a maintainer\'s review of their pull request, now list under "waiting on others" at the end of Working and no longer count toward the Working total. They stay visible, and their pull requests stay watched. Tasks that need your decision still appear under Waiting on you, as before.',
           "",
           "I'm closing this issue now. If it doesn't behave the way you expected, please open a new issue with what you see.",
         ].join("\n"),
@@ -549,7 +549,7 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
     const firstReply = [
       templates.crewmateLine,
       "",
-      "Thank you, @reporter-1, for this report. The maintainer's crew read it and will reply when it knows more.",
+      "Thank you, @reporter-1, for this report. The maintainer's helpers read it and will reply when it knows more.",
     ].join("\n");
     expect(
       checkDraft({ draft: firstReply, author: "reporter-1", itemKind: "issue", noMark: true }).ok,
@@ -644,15 +644,15 @@ describe("draft-check.mjs (incidents 7, 20, 21 and INF-8353 recorded drafts)", (
       checkDraft({ draft, author: "reporter-3", itemKind: "issue", bug: true, labels, ...extra });
     const plain = renderBugWelcome({ author: "reporter-3" });
     expect(plain).toContain(
-      "Thank you, @reporter-3, for this report. The maintainer's crew has not reproduced it. The crew",
+      "Thank you, @reporter-3, for this report. The maintainer's helpers have not reproduced it. The helpers",
     );
-    expect(plain).toContain("the crew will not fix it. A pull request that fixes it is welcome");
+    expect(plain).toContain("the helpers will not fix it. A pull request that fixes it is welcome");
     expect(plain).toContain(`(https://github.com/${DEFAULT_REPO}/blob/main/CONTRIBUTING.md)`);
     expect(plain).not.toMatch(/\[The|reproduced it on/);
     expect(check(plain)).toEqual({ ok: true, disposition: "pr-welcome", problems: [] });
 
     const reproduced = renderBugWelcome({ author: "reporter-3", reproducedOn: "v0.8.14" });
-    expect(reproduced).toContain("The maintainer's crew reproduced it on v0.8.14. The crew");
+    expect(reproduced).toContain("The maintainer's helpers reproduced it on v0.8.14. The helpers");
     expect(reproduced).not.toContain("has not reproduced it");
     expect(check(reproduced, { reproducedOn: "v0.8.14" }).ok).toBe(true);
 

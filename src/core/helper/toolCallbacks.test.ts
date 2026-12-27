@@ -100,7 +100,7 @@ describe("toolCallbacks", () => {
     } as unknown as Parameters<NonNullable<ReturnType<typeof toolCallbacks>["onPrepareChange"]>>[0];
     const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["merge-card-files"] });
     expect(await older.onPrepareChange?.(story)).toBe(
-      "Refused: the computer where your GM lives runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the first mate.",
+      "Refused: the computer where your GM lives runs an older HeyGM whose story cannot carry sections. Nothing was sent; say what each section would show in checked facts instead, or report the gap to the GM.",
     );
     expect(asked).toEqual([]);
 

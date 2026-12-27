@@ -139,9 +139,9 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     await vi.waitFor(() => expect(repair.promptCalls).toHaveLength(1));
     const first = repair.promptCalls[0] ?? "";
     expect(first).toContain(
-      "the captain approved your change, and while it waited to merge your earlier conversation ended.",
+      "the user approved your change, and while it waited to merge your earlier conversation ended.",
     );
-    expect(first).toContain(`The captain's merge approval covers version ${APPROVED}`);
+    expect(first).toContain(`The user's merge approval covers version ${APPROVED}`);
     expect(first).toContain(renderWake({ facts: BASE_MOVED }));
     expect(crewmate.promptCalls).toHaveLength(builderPrompts);
     expect(harness.tasks.get(taskId)?.sessionFile).toBe(harness.conversationFile(2));
@@ -188,9 +188,9 @@ describe("a repair of an approved change while its builder rests (INF-10951 part
     expect(harness.lastOpen()).toMatchObject({ model: NORMAL, fresh: true, resume: undefined });
     await vi.waitFor(() => expect(repair.promptCalls).toHaveLength(1));
     const first = repair.promptCalls[0] ?? "";
-    expect(first).toContain("Your conversation has restarted: the captain approved your change");
+    expect(first).toContain("Your conversation has restarted: the user approved your change");
     expect(first).toContain(
-      `The captain's kept merge of your approved change stopped: GitHub removed ${APPROVED} from the merge queue of its branch without merging it.`,
+      `The user's kept merge of your approved change stopped: GitHub removed ${APPROVED} from the merge queue of its branch without merging it.`,
     );
     expect(harness.inbox.woken(taskId, `kept-merge-stopped:host-removed:${APPROVED}`)).toBe(true);
     // Read again on the next tick, the same stop sends the task nothing more.

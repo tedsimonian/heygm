@@ -805,13 +805,13 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   tasks.starts.dispatch("events", {
     workspace: { repoDir: "", worktreeDir: "", branch: "inf/practice-release" },
     accountId: null,
-    assignee: "crewmate 12",
+    assignee: "helper 12",
     model: { provider: "anthropic", id: "claude-opus-5-5" },
   });
   tasks.turns.setActivity("events", "idle");
   const cardId = cards.emitCrewmateCard("events", decision, "Practice", "GPT-6 Sol");
   const asked = "Which one is faster?";
-  const replyText = `The captain replied under your card:\n\n${asked}`;
+  const replyText = `The user replied under your card:\n\n${asked}`;
   tasks.turns.recordSteer("events", {
     text: replyText,
     actor: "captain",
@@ -851,7 +851,7 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const record = inLanguage("fr", () => servedRecord(world, "events"));
   const english = [
     'created "Check the practice release on both computers"',
-    "crewmate 12 started on claude-opus-5-5.",
+    "helper 12 started on claude-opus-5-5.",
     "You replied under a card: Which one is faster?",
     "Opened pull request #612.",
     "Merged pull request #612.",
@@ -870,7 +870,7 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const french = inLanguage("fr", () => wordedActivity(record));
   expect(own(french)).toEqual([
     `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-    "crewmate 12 a démarré avec claude-opus-5-5.",
+    "helper 12 a démarré avec claude-opus-5-5.",
     `Vous avez répondu sous une carte${NBSP}: Which one is faster?`,
     "Demande de tirage #612 ouverte.",
     "Demande de tirage #612 fusionnée.",

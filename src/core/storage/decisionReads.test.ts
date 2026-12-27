@@ -15,7 +15,7 @@ it("seeks the newest supervision outcomes without sorting retained history", () 
           taskId: "refresh-fix",
           wake: "report",
           verdict: "captain",
-          summary: "The completed check needs the captain's answer.",
+          summary: "The completed check needs the user's answer.",
         }),
       );
       decisions.recordRouting({

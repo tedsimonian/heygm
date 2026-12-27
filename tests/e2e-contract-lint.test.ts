@@ -30,7 +30,7 @@ const RULES = {
   // Not an assertion rule: where a spec keeps its evidence ("Per-run e2e evidence").
   evidencePath: "A fixed path in test-results/",
   typedKeys: "Keys typed before focus has landed",
-  pose: "The first mate's pose reads idle",
+  pose: "The GM's pose reads idle",
   frameDoor: "A frame is read through the door",
   bareFocus: "A bare focus() returns before focus has landed",
   textLookup: "A page-wide lookup by typed words or a card's title",
@@ -105,7 +105,7 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
   ["await expect(feedLine(page, `${TITLE} · started`)).toBeVisible();", "feedProse"],
   ['await expect(feedLine(page, "Captain: hello there")).toBeVisible();', "feedProse"],
-  ["await expect(feedLine(page, /^Firstmate moved to Codex/)).toBeVisible();", "feedProse"],
+  ["await expect(feedLine(page, /^GM moved to Codex/)).toBeVisible();", "feedProse"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
   ["await expect(feedLine(page, `${MOCK_PANEL_TITLE} removed`)).toBeVisible();", "feedProse"],
   // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
@@ -139,7 +139,7 @@ const FIXTURE: readonly (readonly [string, Rule | null])[] = [
   ["const pose = `First mate - ${state}`;", "pose"],
   ["await waitForFirstmateIdle(page);", null],
   ['await askFirstmate(page, "hello there");', null],
-  ['const character = page.getByRole("img", { name: /^First mate - / });', null],
+  ['const character = page.getByRole("img", { name: /^GM - / });', null],
   ['const label = "Firstmate - working";', "pose"],
   ['const heading = "First mate - Idle";', null],
   ["const frame = page.frameLocator(selector);", "frameDoor"],

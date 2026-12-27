@@ -67,7 +67,7 @@ describe("the checks' one state as a fact", () => {
     ],
   ];
 
-  it.each(cases)("words a reading the crew reads as %#: %s", (snapshot, english, german) => {
+  it.each(cases)("words a reading the helpers read as %#: %s", (snapshot, english, german) => {
     expect(checkSnapshotState(snapshot)).toBe(english);
     expect(inLanguage("en", () => wordSaid(checkSnapshotStateSaid(snapshot)))).toBe(english);
     expect(inLanguage("de", () => wordSaid(checkSnapshotStateSaid(snapshot)))).toBe(german);

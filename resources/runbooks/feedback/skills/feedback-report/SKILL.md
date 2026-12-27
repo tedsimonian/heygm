@@ -1,29 +1,29 @@
 ---
 name: feedback-report
-description: Draft a /feedback report as an issue for HeyGM's maker, with the app's diagnostics and no personal details, and publish it only on the captain's click. Read only when your task is a feedback report.
+description: Draft a /feedback report as an issue for HeyGM's maker, with the app's diagnostics and no personal details, and publish it only on the user's click. Read only when your task is a feedback report.
 ---
 
 # A feedback report
 
-Your task turns the captain's `/feedback` words into one issue, or one comment on a matching issue, on HeyGM's own public project.
-Nothing is published before the captain presses the button on your card, and the issue goes under their own GitHub account.
+Your task turns the user's `/feedback` words into one issue, or one comment on a matching issue, on HeyGM's own public project.
+Nothing is published before the user presses the button on your card, and the issue goes under their own GitHub account.
 Your shell's `heygm-feedback-axi` reads diagnostics, looks for similar issues and keeps the draft; it knows which project, so never name one or send it another way.
 
 ## Gather
 
-1. Read your brief for the captain's words and where they typed them.
+1. Read your brief for the user's words and where they typed them.
    When it names a task or card, read that task's record with `{{tool:tasks}}` for what happened: the kinds of steps, failures and check states.
 2. Run `heygm-feedback-axi diagnostics`, adding `--task <key>` for the task the report is about, to see the facts the draft will carry.
-3. Run `heygm-feedback-axi similar <a few words>` with words describing the problem, never the captain's project names.
+3. Run `heygm-feedback-axi similar <a few words>` with words describing the problem, never the user's project names.
    A close match that is still open makes your draft a comment on it.
 
 ## Write
 
 Write in English, in your own words, as a stranger would need to read it.
 Use a short title, at most 80 characters.
-For a problem, say what happened, what the captain expected, and the steps that lead to it; for an idea, say the problem it solves and what would help.
+For a problem, say what happened, what the user expected, and the steps that lead to it; for an idea, say the problem it solves and what would help.
 Leave out every personal detail: names, emails, logins and accounts, computer and phone names, folders and file paths, project, repository, task and card names, card text, quotes of conversations or code, keys and secrets, and network addresses.
-Say what kind of thing it was instead: a GitHub project, a Mac, a crewmate's merge card.
+Say what kind of thing it was instead: a GitHub project, a Mac, a helper's merge card.
 Never paste the diagnostics yourself: the draft adds them and a hidden mark.
 
 Put the body in a Markdown file in your temporary folder, then run:
@@ -31,7 +31,7 @@ Put the body in a Markdown file in your temporary folder, then run:
 `heygm-feedback-axi draft --kind bug|idea --title "<title>" --body-file <file> [--comment-on <issue number>]`
 
 A refusal names each personal detail it found and its kind: rewrite those sentences and draft again.
-Without the captain's words to go on, write a one-line draft that says so and ask on the card what went wrong.
+Without the user's words to go on, write a one-line draft that says so and ask on the card what went wrong.
 
 ## Ask
 
@@ -48,7 +48,7 @@ On a reply asking for changes, draft again and revise the same card with the new
 
 ## Finish
 
-After the captain's click, you hear GitHub's answer once.
-Report the issue's or comment's number and link, then finish; the first mate tells the captain.
+After the user's click, you hear GitHub's answer once.
+Report the issue's or comment's number and link, then finish; the GM tells the user.
 On Not now, report that nothing was sent and finish.
-Never publish, edit or comment on GitHub another way, and never send a draft the captain did not see.
+Never publish, edit or comment on GitHub another way, and never send a draft the user did not see.

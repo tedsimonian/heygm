@@ -169,7 +169,7 @@ export const createEnvironment = (head: string, id = "effect-env-create-1") => (
   purpose: "Fence the intake plan's token to one environment",
   lastingEffects: "An environment that stays until deleted",
   cleanup: "Delete the environment if the shadow is withdrawn",
-  access: "The captain's GitHub sign-in through the app",
+  access: "The user's GitHub sign-in through the app",
   preChange: false,
   prerequisitePublication: false,
   forgeWrite: {
@@ -199,7 +199,7 @@ export function codeClearedAt(
       revision: assignment.revision,
       code: "clear",
       coverage: "complete",
-      coverageReason: "Both checks cover the captain's words.",
+      coverageReason: "Both checks cover the user's words.",
       effects,
       omitted: [],
       verdict: "inconclusive",

@@ -32,7 +32,7 @@ export type BrowserConnection = {
   ) => Promise<BrowserReply>;
 };
 
-const DESCRIPTION = `This task's own browser: open public websites over https, private sites the captain allowed and pages ${HERE.this} serves, read them as outlines with refs, use them with real input, and photograph them into your evidence folder.`;
+const DESCRIPTION = `This task's own browser: open public websites over https, private sites the user allowed and pages ${HERE.this} serves, read them as outlines with refs, use them with real input, and photograph them into your evidence folder.`;
 
 /** A ref as a crewmate may write it: `@g1:e5`, `g1:e5` or `[g1:e5]`. */
 const REF_ARG = new RegExp(`^@?\\[?(${REF_PATTERN})\\]?$`, "i");
@@ -48,11 +48,11 @@ const REF_ARG = new RegExp(`^@?\\[?(${REF_PATTERN})\\]?$`, "i");
  */
 export function browserRules(mode?: AppToolWordsMode) {
   return {
-    signIn: `A sign-in you did not expect, or on another site: never sign in yourself; ask the captain on a card with ${appTool("emit_card", mode)} browser_handoff`,
-    payment: `Never press the last step of a purchase or booking yourself, such as Pay or Place order: ask the captain on a card with ${appTool("emit_card", mode)} browser_handoff that reviews it`,
-    review: `That review names what the captain commits to, read from the page now - for a trip the route, dates and times with time zones, passengers, seller, total and currency, baggage and fare rules - with anything uncertain and what changed; label the step, such as ${BROWSER_PAY_STEP}, beside one such as Stop here. If the page does not confirm the captain's last step, the outcome is unknown: never submit, reload or resend it; check where the site lists it; ask the captain. ${UNKNOWN_OUTCOME_WORDS} If the price or terms change after a review, stop and review again: an earlier choice does not cover them`,
+    signIn: `A sign-in you did not expect, or on another site: never sign in yourself; ask the user on a card with ${appTool("emit_card", mode)} browser_handoff`,
+    payment: `Never press the last step of a purchase or booking yourself, such as Pay or Place order: ask the user on a card with ${appTool("emit_card", mode)} browser_handoff that reviews it`,
+    review: `That review names what the user commits to, read from the page now - for a trip the route, dates and times with time zones, passengers, seller, total and currency, baggage and fare rules - with anything uncertain and what changed; label the step, such as ${BROWSER_PAY_STEP}, beside one such as Stop here. If the page does not confirm the user's last step, the outcome is unknown: never submit, reload or resend it; check where the site lists it; ask the user. ${UNKNOWN_OUTCOME_WORDS} If the price or terms change after a review, stop and review again: an earlier choice does not cover them`,
     signedIn:
-      "This browser may show the captain's account: keep only the results the task needs, never passwords, codes or card numbers; a screenshot needs --reason",
+      "This browser may show the user's account: keep only the results the task needs, never passwords, codes or card numbers; a screenshot needs --reason",
     document: `A document the task must keep, such as a confirmation letter or receipt: before submitting, read how the site delivers it and name on the review card any choice that loses a mailed copy or later access; once offered, download it at once (it lands in your evidence folder) and open it before other work, since the site's page can expire while the tab stays open; a screenshot does not replace it; if it is lost, ${appTool("report", mode)} needs_firstmate naming it, even while a card of yours waits`,
   } as const;
 }
@@ -156,7 +156,7 @@ function diagnosticsOutput(list: NonNullable<ChannelAnswer["diagnostics"]>): str
     if (!list.rows) {
       return encode({
         ...head,
-        note: "On a page that may show the captain's account, only counts are passed on.",
+        note: "On a page that may show the user's account, only counts are passed on.",
       });
     }
     return encode({
@@ -258,7 +258,7 @@ export function browserCommands(
   return {
     open: command(
       OPEN_SPEC,
-      `Open a public website over https, a private site the captain allowed (over https or http, by its name), or a page a project serves on ${HERE.this} (localhost, 127.0.0.1, a name ending in .localhost), and show its outline. A fresh browser is signed in only where the captain let this task use a kept sign-in. A private-network address, an unlisted private site, other plain http, a certificate error and a site's sign-in box are refused. For a page a project serves on ${HERE.this}, --start saves the command that starts its server and --within how many seconds it may take to answer: when the captain opens the page and nothing answers there, HeyGM runs it in this folder, with the person's login environment rather than this shell's, and asks you only if it fails, and if nothing answers now it runs it at once. A program it starts stops with this browser, after your turn if you are working, and needs no registered stop.`,
+      `Open a public website over https, a private site the user allowed (over https or http, by its name), or a page a project serves on ${HERE.this} (localhost, 127.0.0.1, a name ending in .localhost), and show its outline. A fresh browser is signed in only where the user let this task use a kept sign-in. A private-network address, an unlisted private site, other plain http, a certificate error and a site's sign-in box are refused. For a page a project serves on ${HERE.this}, --start saves the command that starts its server and --within how many seconds it may take to answer: when the user opens the page and nothing answers there, HeyGM runs it in this folder, with the person's login environment rather than this shell's, and asks you only if it fails, and if nothing answers now it runs it at once. A program it starts stops with this browser, after your turn if you are working, and needs no registered stop.`,
       async (args, browser) => {
         const url = args.positional[0];
         if (!url || args.positional.length > 1)
@@ -308,7 +308,7 @@ export function browserCommands(
     ),
     snapshot: command(
       "snapshot [@ref] [--from <line>] [--find <words>] [--full]",
-      `Read the page again as an outline window: from the top, from a line, or around some words. --full shows every line. With a ref, read a passage marked cut short in full. Text you did not type yourself once the captain handed the page back reads ${HIDDEN_VALUE_WORDS}.`,
+      `Read the page again as an outline window: from the top, from a line, or around some words. --full shows every line. With a ref, read a passage marked cut short in full. Text you did not type yourself once the user handed the page back reads ${HIDDEN_VALUE_WORDS}.`,
       async (args, browser) => {
         const spec = "snapshot [@ref] [--from <line>] [--find <words>] [--full]";
         const [first, ...rest] = args.positional;
@@ -482,7 +482,7 @@ export function browserCommands(
     ),
     screenshot: command(
       "screenshot [name] [--uid @ref] [--full-page] [--reason <why>]",
-      "Photograph the visible page, the whole page, or one element's visible part into your evidence folder as name.png; open the file with your read tool to see it, and a card can show it by its path. Once the captain has handed the browser back, it needs --reason, and a page holding text you did not type is not photographed.",
+      "Photograph the visible page, the whole page, or one element's visible part into your evidence folder as name.png; open the file with your read tool to see it, and a card can show it by its path. Once the user has handed the browser back, it needs --reason, and a page holding text you did not type is not photographed.",
       async (args, browser) => {
         const spec = "screenshot [name] [--uid @ref] [--full-page] [--reason <why>]";
         if (args.positional.length > 1)
@@ -553,7 +553,7 @@ export function browserCommands(
     ),
     withdraw: command(
       "withdraw",
-      "Take back your request for the captain's help: the browser is yours again, with its pages, history and sign-ins kept. Refused once the captain has taken control.",
+      "Take back your request for the user's help: the browser is yours again, with its pages, history and sign-ins kept. Refused once the user has taken control.",
       async (args, browser) => {
         none(args, "withdraw", "withdraw");
         return ask(browser, "withdraw", "close", { withdraw: true }, []);
@@ -561,7 +561,7 @@ export function browserCommands(
     ),
     stop: command(
       "stop",
-      "Stop this task's browser: its pages, history and site data are gone, while the captain's sign-ins this task may use stay for its next browser. A request waiting for the captain is withdrawn.",
+      "Stop this task's browser: its pages, history and site data are gone, while the user's sign-ins this task may use stay for its next browser. A request waiting for the user is withdrawn.",
       async (args, browser) => {
         none(args, "stop", "stop");
         return ask(browser, "stop", "close", {}, []);

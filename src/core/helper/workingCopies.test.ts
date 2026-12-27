@@ -372,7 +372,7 @@ describe("the working copies a computer that runs work keeps", () => {
     const { origin } = await project();
     const { copies } = computer();
     const owner = join(scratchDir("heygm-copies-owner-"), "gitconfig");
-    writeFileSync(owner, "[user]\n\tname = Captain\n\temail = captain@example.test\n");
+    writeFileSync(owner, "[user]\n\tname = User\n\temail = user@example.test\n");
     const as = { env: { GIT_CONFIG_GLOBAL: owner } };
     const nameOn = async (dir: string) => {
       writeFileSync(join(dir, `${Math.random()}.txt`), "work\n");
@@ -386,14 +386,14 @@ describe("the working copies a computer that runs work keeps", () => {
     await git(stray.dir, ["config", "user.name", "x"]);
     const next = await copies.prepare("t-next", { origin });
     expect(await nameOn(next.dir)).toBe(
-      "Captain <captain@example.test> | Captain <captain@example.test>",
+      "User <captain@example.test> | User <captain@example.test>",
     );
 
     await git(stray.dir, ["config", "user.name", "x"]);
     await git(stray.dir, ["config", "author.email", "x@x"]);
     await copies.prepare("t-next", { origin });
     expect(await nameOn(next.dir)).toBe(
-      "Captain <captain@example.test> | Captain <captain@example.test>",
+      "User <captain@example.test> | User <captain@example.test>",
     );
   });
 

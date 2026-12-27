@@ -1269,11 +1269,11 @@ function emptyWords(audience: Audience, branch: boolean): string[] {
   }
   if (branch) {
     return [
-      "No check has started at this version of the pushed branch, and nothing declares that it has none. The host is watching in case checks start, and wakes the crewmate when they finish or when its watch ends with none started. If the project runs no checks on a pushed branch, the crewmate ends the wait by declaring that with check_change absentChecks, or by reporting that it has no evidence to declare; an empty reading alone stays pending. That declaration covers this branch only: its batch pull request runs the project's pull request checks and merges once they pass. Only where the project's pull requests run no checks either do its batches merge with none, once the crewmate declares project true or, on the captain's word, project-settings requireChecks false records it.",
+      "No check has started at this version of the pushed branch, and nothing declares that it has none. The host is watching in case checks start, and wakes the helper when they finish or when its watch ends with none started. If the project runs no checks on a pushed branch, the helper ends the wait by declaring that with check_change absentChecks, or by reporting that it has no evidence to declare; an empty reading alone stays pending. That declaration covers this branch only: its batch pull request runs the project's pull request checks and merges once they pass. Only where the project's pull requests run no checks either do its batches merge with none, once the helper declares project true or, on the user's word, project-settings requireChecks false records it.",
     ];
   }
   return [
-    "No check has started at this version, and nothing declares that it has none. The host is watching in case checks start, and wakes the crewmate when they finish or when its watch ends with none started. If this pull request runs no checks, the crewmate ends the wait by declaring that with check_change absentChecks, for the whole project when its default branch runs none, or by reporting that it has no evidence to declare; an empty reading alone stays pending. On the captain's word, project-settings requireChecks false records the same for the project's later changes.",
+    "No check has started at this version, and nothing declares that it has none. The host is watching in case checks start, and wakes the helper when they finish or when its watch ends with none started. If this pull request runs no checks, the helper ends the wait by declaring that with check_change absentChecks, for the whole project when its default branch runs none, or by reporting that it has no evidence to declare; an empty reading alone stays pending. On the user's word, project-settings requireChecks false records the same for the project's later changes.",
   ];
 }
 
@@ -1406,7 +1406,7 @@ export function conflictWords(
     return `${Host} reads this pull request as conflicting with ${onto}, so it cannot merge.${github} Bring the branch up to date with ${onto}, resolve the conflict and push; what passes is ${passes}. No wake comes for this conflict, since nothing runs for it.`;
   if (audience === "firstmate")
     // i18n-exempt: served to the first mate
-    return `Conflict: ${host} reads this pull request as conflicting with ${onto}, so it cannot merge and its checks do not read passed.${github} Its crewmate brings the branch up to date and pushes; what passes is ${passes}.`;
+    return `Conflict: ${host} reads this pull request as conflicting with ${onto}, so it cannot merge and its checks do not read passed.${github} Its helper brings the branch up to date and pushes; what passes is ${passes}.`;
   // i18n-exempt: served to the crewmate
   return `Conflict: ${host} reads this pull request as conflicting with ${onto}, so it cannot merge and its checks do not read passed.${github} Bring the branch up to date with ${onto}, resolve the conflict and push now, then read the checks again; offer no merge card before then. What passes is ${passes}.`;
 }
@@ -1440,7 +1440,7 @@ function watchWords(
   if (!watched) return [];
   if (audience !== "crewmate") {
     return [
-      "The host is watching these checks and will wake the crewmate when the first check fails and when they finish.",
+      "The host is watching these checks and will wake the helper when the first check fails and when they finish.",
     ];
   }
   return earlyOwed
@@ -1458,7 +1458,7 @@ function pastWatchWords(audience: Audience, branch: boolean): string {
     ? // i18n-exempt: served to the crewmate in check_change's answer
       `These checks still run past the app's two-hour watch of this version, which it told you of. ${stillReadWords(branch, "you")} Report that you wait for them and end your turn. ${neverFinishWords()}`
     : // i18n-exempt: served to the first mate in a check reading
-      `These checks still run past the app's two-hour watch of this version, and the crewmate was told once. ${stillReadWords(branch, "the crewmate")}`;
+      `These checks still run past the app's two-hour watch of this version, and the helper was told once. ${stillReadWords(branch, "the helper")}`;
 }
 
 const MERGED_FOR_FIRSTMATE =
@@ -1508,6 +1508,6 @@ function appMergedWords(forge: Forge, pull: ForgePull, audience: Audience): stri
     `head: ${pull.headSha}`,
     audience !== "crewmate"
       ? MERGED_FOR_FIRSTMATE
-      : `Nothing is left to merge, and the app already merged this version: put up no merge card for it. Continue any remaining work; when all of it is done, ${appTool("report")} finished, and the first mate closes the task.`,
+      : `Nothing is left to merge, and the app already merged this version: put up no merge card for it. Continue any remaining work; when all of it is done, ${appTool("report")} finished, and the GM closes the task.`,
   ].join("\n");
 }

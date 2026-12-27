@@ -172,7 +172,7 @@ export class CostLimits {
     const hasParts = this.options.tasks.graph.children(record.id).length > 0;
     const counted = hasParts ? "This task and the work under it have" : "This task has";
     const stopped = record.assignee
-      ? "Its crewmate stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
+      ? "Its helper stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
       : "Work under this task stops at a safe point, and nothing new starts until you answer.";
     return {
       id: costCardId(record.id),

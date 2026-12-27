@@ -84,7 +84,7 @@ describe("a proposed folder", () => {
     expect(refusal).toContain(`No folder exists at ${missing}.`);
     expect(refusal).toContain(`- ${meter}\n`);
     expect(refusal).toContain(
-      `- ${managedPath} (already one of the captain's projects, repo_id repo-meter-web)`,
+      `- ${managedPath} (already one of the user's projects, repo_id repo-meter-web)`,
     );
     expect(refusal).toContain(
       "Choose folder action (effect kind open, target projects, folder true)",

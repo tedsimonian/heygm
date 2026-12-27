@@ -57,7 +57,7 @@ export function watchSave(
     return {
       // i18n-exempt: served to the first mate in English
       refused:
-        "This read asks the captain before it runs, so a wait cannot watch it. Save an Automation rule instead, which the captain turns on in Settings, Automation, or ask the captain to set the read to Always allowed.",
+        "This read asks the user before it runs, so a wait cannot watch it. Save an Automation rule instead, which the user turns on in Settings, Automation, or ask the user to set the read to Always allowed.",
     };
   return { draft: true };
 }

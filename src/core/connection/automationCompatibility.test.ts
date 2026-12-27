@@ -182,7 +182,7 @@ it("leaves a rule's stoppedBy out for a view without Use on, and keeps it for on
     ...rule("triage", { kind: "event", integration: "Notes", event: "note_added" }),
     nextFire: null,
     stopped:
-      "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+      "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Integrations.",
     stoppedBy: "use-on",
   };
   const grant = await (

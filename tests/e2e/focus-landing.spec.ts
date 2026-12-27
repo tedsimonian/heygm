@@ -62,7 +62,7 @@ const CARDS = [
   { id: "tides", title: LONG_NOTE, body: lines, actions: [] },
   {
     id: "crew",
-    title: "Choose the crew",
+    title: "Choose the helpers",
     body: "<p>Both crews can sail on Friday.</p>",
     actions: [
       { id: "blue", label: "Blue crew", default: true },

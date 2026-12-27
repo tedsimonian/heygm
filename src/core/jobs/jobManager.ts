@@ -206,7 +206,7 @@ export type JobManagerOptions = {
  * it in, without starting anything.
  */
 export const NO_GIT_BASH =
-  "This command did not run: crewmates' commands on Windows run in Git Bash, so install Git for Windows (https://gitforwindows.org) and run it again.";
+  "This command did not run: helpers' commands on Windows run in Git Bash, so install Git for Windows (https://gitforwindows.org) and run it again.";
 
 /**
  * What a command on a Mac or Linux answers when the computer has no bash,
@@ -214,7 +214,7 @@ export const NO_GIT_BASH =
  */
 // i18n-exempt: the command's output, served to the crewmate's model, which stays English
 export const NO_BASH =
-  "This command did not run: crewmates' commands run in bash, and this computer has none at /bin/bash or on its search path, so install bash and run it again.";
+  "This command did not run: helpers' commands run in bash, and this computer has none at /bin/bash or on its search path, so install bash and run it again.";
 
 /**
  * The bash a crewmate's commands run in on a Mac or Linux: `/bin/bash`

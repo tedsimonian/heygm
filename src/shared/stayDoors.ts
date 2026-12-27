@@ -26,7 +26,7 @@ export const STAY_ACTORS = {
     door: "conversation",
     ending: "queue",
     what: "reopening its conversation for what waits on its lane",
-    why: "a wake, a steer or a job's exit reaches the crewmate where the task runs once the stay is open",
+    why: "a wake, a steer or a job's exit reaches the helper where the task runs once the stay is open",
   },
   "move-reopen": {
     door: "conversation",
@@ -88,7 +88,7 @@ export const STAY_ACTORS = {
     door: "line-claim",
     ending: "drop",
     what: "a heavy run's claim in the line",
-    why: "a run claimed mid-move would run where the task no longer may; its place is kept and the crewmate is told when the move ends",
+    why: "a run claimed mid-move would run where the task no longer may; its place is kept and the helper is told when the move ends",
   },
   close: {
     door: "close",

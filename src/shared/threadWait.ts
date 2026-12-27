@@ -85,7 +85,7 @@ export function threadWaitWords(
   crewmate: string | undefined,
   now: number,
 ): string {
-  const who = crewmate ?? "the crewmate";
+  const who = crewmate ?? "the helper";
   const Who = who.charAt(0).toUpperCase() + who.slice(1);
   switch (wait.on) {
     case "checks":

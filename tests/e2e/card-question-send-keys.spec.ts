@@ -35,7 +35,7 @@ const BODY = `
     <label><input type="radio" name="harbour" value="north"> North Basin</label>
     <label><input type="radio" name="harbour" value="south" data-inf-recommended> South Basin</label>
   </fieldset>
-  <label>Notes for the crew <textarea id="notes" name="crew_notes"></textarea></label>
+  <label>Notes for the helpers <textarea id="notes" name="crew_notes"></textarea></label>
   <label>One line for the log <input id="line" type="text" name="log_line"></label>
   <label>Call sign <input id="sign" type="text" name="call_sign"></label>
   <script>

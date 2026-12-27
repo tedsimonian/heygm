@@ -40,7 +40,7 @@ const LONG_PLAN: PlanItem[] = [
   ...PLAN,
   { label: "Watch the release run to green", short: "Watch", state: "next" },
   { label: "Check the published notes", short: "Notes", state: "next" },
-  { label: "Tell the captain the alpha is out", short: "Tell", state: "next" },
+  { label: "Tell the user the alpha is out", short: "Tell", state: "next" },
 ];
 const ROUTING: CrewRouting = {
   shape: { kind: "fix", basis: "tall-crew-basis", basis_verified: true },

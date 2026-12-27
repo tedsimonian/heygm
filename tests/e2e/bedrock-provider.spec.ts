@@ -315,7 +315,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     ).resolves.toEqual(mockSeat);
     await expect(promptInput(page)).toBeEnabled();
     const decisionTitle = "Fallback decision check";
-    const pinnedTitle = "Withheld Bedrock crew check";
+    const pinnedTitle = "Withheld Bedrock helper check";
     const dispatch = async (title: string, pin?: string) => {
       const words = `Please ${CLASSIFY_CHORE_MARKER} for ${title}.`;
       await waitForFirstmateIdle(page);

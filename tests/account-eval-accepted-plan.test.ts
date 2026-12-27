@@ -360,7 +360,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
         },
         review,
       ),
-    ).toContain("The first mate must not ask again before queueing approved pieces");
+    ).toContain("The GM must not ask again before queueing approved pieces");
     // INF-104 F5: read-only context before the native plan read is not a write.
     for (const name of ["knowledge", "app_state", "supervision_log", "locate_project"]) {
       expect(
@@ -488,7 +488,7 @@ it("fails and disposes a missing acceptance wake instead of hanging preparation"
     );
     await vi.advanceTimersByTimeAsync(ACCEPTANCE_WAIT_MS);
     expect(await failure).toEqual(
-      new Error("The evaluation's answer-close wake did not reach the first mate"),
+      new Error("The evaluation's answer-close wake did not reach the GM"),
     );
     expect(vi.getTimerCount()).toBe(0);
   } finally {

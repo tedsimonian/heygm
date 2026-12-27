@@ -395276,13 +395276,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     event.preventDefault();
     options[(from + moves[event.key] + options.length) % options.length].focus();
   });`;
-  const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425): not required, with an option
+  const FRAME_TAG_SCRIPT = `  // A question the user may skip (INF-4425): not required, with an option
   // its author marked, on every card whatever its shape (INF-8777). A skip
   // sends that option, so the app tags it Default rather than Recommended.
   function skippable(group) {
     return !group.required && !group.staged && tagged(group);
   }
-  // Nothing picked or written in it, and never changed by the captain: a
+  // Nothing picked or written in it, and never changed by the user: a
   // checkbox question emptied by hand is touched, and sends none.
   function untouched(group) {
     if (form.touched[group.name] || pickedWriteIn(group)) return false;
@@ -395296,9 +395296,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function skipped(group) {
     return skippable(group) && untouched(group);
   }
-  // The captain's first tick in a checkbox question they may skip adds to
+  // The user's first tick in a checkbox question they may skip adds to
   // its Default rather than replacing it: a skip would have sent every
-  // Default row, so the first tick ticks them too, where the captain sees
+  // Default row, so the first tick ticks them too, where the user sees
   // them and can untick any, so no tick silently drops a Default row.
   function keepDefaults(target) {
     if (kindOf(target) !== "checkbox" || !target.checked || form.touched[target.name]) return;
@@ -395334,7 +395334,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   // Recommended is the author's pick; As built (data-inf-current) is what the
   // code does now. Both only tag: neither picks an option nor joins the
-  // answer. On a question the captain may skip, the author's pick is its
+  // answer. On a question the user may skip, the author's pick is its
   // Default (INF-4425): what a skip sends, drawn as a hollow ring while the
   // question is untouched. A past card shows the ring nowhere, and keeps its
   // tags when it is dressed again after its controls are locked.
@@ -395531,7 +395531,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
 ${FRAME_QUESTION_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
-  // until the captain chooses, so any answer it has is the captain's pick.
+  // until the user chooses, so any answer it has is the user's pick.
   function tagged(group) {
     return group.controls.some(function (control) { return control.hasAttribute("data-inf-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-inf-recommended]")); });
   }
@@ -395576,11 +395576,11 @@ ${FRAME_QUESTION_SCRIPT}
         if (initial) proposed.push(initial);
       }
     });
-    // The captain's own words are never what the author proposed.
+    // The user's own words are never what the author proposed.
     var written = writtenOf(pickedWriteIn(group), sending);
     var changed = written !== "" || overLimit(group) || ((!tagged(group) || values.length > 0 || (form.touched[group.name] === true && group.controls.some(function (control) { return kindOf(control) === "checkbox"; }))) && JSON.stringify(values.slice().sort()) !== JSON.stringify(proposed.slice().sort()));
     var answer = { name: group.name, values: values, changed: changed };
-    // A question the captain may skip and left untouched sends its Default
+    // A question the user may skip and left untouched sends its Default
     // (INF-4425), marked as a skip: every reader words it from this fact.
     if (skipped(group)) {
       answer = { name: group.name, values: proposed.slice(), changed: false, skipped: true };
@@ -395743,10 +395743,10 @@ ${FRAME_QUESTION_SCRIPT}
       answers.push(answer);
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
-      // question the captain may skip, so no button sends a cut answer.
+      // question the user may skip, so no button sends a cut answer.
       if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
       if (answer.changed) changed += 1;
-      // The captain's own answers, which a close would lose: a change from
+      // The user's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
       // words written under Something else. An untouched prefilled field or
       // authored default is not one.
@@ -395777,14 +395777,14 @@ ${FRAME_QUESTION_SCRIPT}
       readForm();
     }
   }
-  // The question the captain is typing in now: a text field of it, or its
+  // The question the user is typing in now: a text field of it, or its
   // Something else field, holds focus in a document that has it. A pick
   // under focus is no typing, and takes another window's change at once.
   function typingIn(group) {
     var focused = document.activeElement;
     if (!focused || !document.hasFocus()) return false;
     // A preview's setting has no control of its own: any field the preview
-    // takes words in holds it while the captain types there.
+    // takes words in holds it while the user types there.
     if (group.staged) return takesWords(focused);
     if (group.controls.indexOf(focused) >= 0) return kindOf(focused) === "text";
     return writeInRows(group).some(function (row) { return form.fields.get(row) === focused; });
@@ -395794,7 +395794,7 @@ ${FRAME_QUESTION_SCRIPT}
   }
   // Another window's change to a question being typed in waits, with the
   // question's answer it arrived over, until typing there stops; the
-  // captain's own words since then keep it from showing.
+  // user's own words since then keep it from showing.
   function settleWaiting() {
     var names = Object.keys(form.waiting);
     if (names.length === 0 || form.locked) return;
@@ -395824,13 +395824,13 @@ ${FRAME_QUESTION_SCRIPT}
       var group = byName[answer.name];
       if (answer.json) {
         // A preview's setting goes through the preview's own controls, by
-        // the function it staged the setting with, as if the captain set
+        // the function it staged the setting with, as if the user set
         // them; a preview that gave none keeps what it shows and sends.
         var apply = form.appliers[answer.name];
         if (!apply || typeof answer.values[0] !== "string") return;
         if (live) delete form.waiting[answer.name];
         if (live && group && typingIn(group)) {
-          // Words the captain types in the preview after this arrived are
+          // Words the user types in the preview after this arrived are
           // theirs, even where the preview stages them only later.
           form.waiting[answer.name] = { answer: answer, over: JSON.stringify(answerOf(group)), staged: true };
           return;
@@ -395855,7 +395855,7 @@ ${FRAME_QUESTION_SCRIPT}
       if (answer.skipped && !form.locked) return;
       if (!live && !answer.changed && group.controls.every(function (control) { var kind = kindOf(control); return kind === "text" || kind === "hidden"; })) return;
       var values = answer.values.map(String);
-      // A restored change the captain made is still the captain's: an
+      // A restored change the user made is still the user's: an
       // emptied checkbox question stays touched, so its default comes back
       // neither as a ring nor as what a skip sends.
       if (!answer.skipped && (answer.changed || values.length > 0)) form.touched[answer.name] = true;
@@ -395876,7 +395876,7 @@ ${FRAME_QUESTION_SCRIPT}
       if (values.length > 0 && !offered) {
         // Another window's or the app's answer this body cannot show, such as
         // a revised card's new option reaching the earlier body still on
-        // screen: its readings carry that answer until the captain touches
+        // screen: its readings carry that answer until the user touches
         // the question, so they never send the earlier pick back as theirs.
         if (live) {
           form.unshown[answer.name] = answer;
@@ -399015,7 +399015,7 @@ ${FRAME_FORM_SCRIPT}
   // them, so the window can tell whether every fact fits beside the buttons.
   // Laid out at that width for the moment of the reading: a state cut by an
   // ellipsis or wrapped to a second line reads whole. None for facts that say
-  // why something needs the captain, which take lines of their own.
+  // why something needs the user, which take lines of their own.
   function factsLine() {
     var strip = document.querySelector("body > .inf-facts:only-child");
     if (!strip || !strip.querySelector(".inf-foot-line")) return undefined;
@@ -401621,7 +401621,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "device-tailscale": [
       "consent",
       // i18n-exempt: inventory reason read by panel-changes check, never shown
-      "Joins or leaves the person's Tailscale network; requires the captain's click in Settings -> Devices"
+      "Joins or leaves the person's Tailscale network; requires the user's click in Settings -> Devices"
     ],
     theme: true,
     font: true,
@@ -401633,31 +401633,31 @@ ${FRAME_KEYBOARD_SCRIPT}
     "panel-remove": ["destructive", "Removes a panel and its folder from the rail"],
     "task-actions": ["crew-only", "A panel moves tasks through its own moves grant"],
     settle: ["consent", "A merge or discard stays on its task's own card"],
-    "card-close": ["consent", "Closing a card stays the captain's on that card"],
+    "card-close": ["consent", "Closing a card stays the user's on that card"],
     "plugin-consent": ["consent", "A panel never answers its own or another panel's approval card"],
     recovery: ["consent", "Recovery buttons stay on the recovery card"],
     "ask-first-merge": ["consent", "An ask-first project's merge stays on its merge card"],
     "show-card": ["crew-only", "A panel brings a card forward through its own pointing"],
     "card-aside": [
       "window",
-      "Putting a card aside stays the captain's minus, their voice and the first mate on their ask"
+      "Putting a card aside stays the user's minus, their voice and the GM on their ask"
     ],
     "show-whats-new": true,
     direction: [
       "consent",
-      "A standing direction instructs every agent; only the captain's words or the first mate write one"
+      "A standing direction instructs every agent; only the user's words or the GM write one"
     ],
     "start-at-login": true,
     "show-in-dock": true,
     "release-page": true,
     "integration-add": ["credential", "Connecting an integration signs in to it"],
-    "integration-add-mcp": ["consent", "Runs a program the captain names on this computer"],
+    "integration-add-mcp": ["consent", "Runs a program the user names on this computer"],
     "integration-remove": ["destructive", "Forgets an integration and its sign-in"],
     "delete-outside": ["destructive", "Deletes saved Google or X content"],
     "integration-settings": true,
-    "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
-    "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
-    hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
+    "integration-action-rule": ["consent", "An action's allowance is the user's consent"],
+    "integration-group-rule": ["consent", "A group's allowance is the user's consent"],
+    hooks: ["consent", "Only the user's click in Settings turns a hook on"],
     "integration-key": ["credential", "An integration's key"],
     "integration-check": true,
     "forge-commit-identity": [
@@ -401665,12 +401665,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Commit attribution requires an explicit identity from the person"
     ],
     "forge-sign-out": ["credential", "Ends a project host's sign-in"],
-    diagnostics: ["consent", "Diagnostics is the captain's consent to share"],
-    contribution: ["consent", "Contribution is the captain's consent to share"],
-    "sharing-ask": ["consent", "The sharing ask is the captain's own answer"],
+    diagnostics: ["consent", "Diagnostics is the user's consent to share"],
+    contribution: ["consent", "Contribution is the user's consent to share"],
+    "sharing-ask": ["consent", "The sharing ask is the user's own answer"],
     purge: ["destructive", "Erases this conversation"],
     "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
-    "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
+    "panels-switch": ["consent", "The panels switch is the user's consent to run panels at all"],
     dictation: true,
     "firstmate-model": true,
     "firstmate-account": true,
@@ -401696,11 +401696,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "account-disconnect": ["credential", "Forgets an account's sign-in"],
     "allowance-reader-offer": [
       "not-a-setting",
-      "The first mate's own record of its offer to have a crewmate write a reader, not a setting"
+      "The GM's own record of its offer to have a helper write a reader, not a setting"
     ],
     "spent-start": [
       "consent",
-      "Answering the app's spent-start card stays the captain's, by its buttons or their words"
+      "Answering the app's spent-start card stays the user's, by its buttons or their words"
     ],
     "projects-folder": true,
     "custom-connection-file": true,
@@ -401710,7 +401710,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "summary-point": true,
     "crew-actions": [
       "consent",
-      "Helper actions is the captain's choice of how much the crew does without a yes"
+      "Helper actions is the user's choice of how much the helpers do without a yes"
     ],
     notifications: true,
     runbook: true,
@@ -401742,19 +401742,19 @@ ${FRAME_KEYBOARD_SCRIPT}
     "automation-edit": true,
     "automation-state": true,
     "automation-pause-all": true,
-    "automation-notes": ["crew-only", "An automation's notes are written by its run's crewmate"],
+    "automation-notes": ["crew-only", "An automation's notes are written by its run's helper"],
     "automation-delete": ["destructive", "Deletes an automation and its run history"],
-    "automation-apply": ["consent", "Applies a project file's change the captain looked at"],
+    "automation-apply": ["consent", "Applies a project file's change the user looked at"],
     "project-file-apply": [
       "consent",
-      "Applies a change to a repository's settings file the captain looked at"
+      "Applies a change to a repository's settings file the user looked at"
     ],
     "kept-job-remove": ["destructive", "Runs a kept job's remove"],
     "device-change-address": ["other-computer", "Changes how this computer reaches another"],
-    "home-move": ["other-computer", "Moves the first mate's whole record to another computer"],
+    "home-move": ["other-computer", "Moves the GM's whole record to another computer"],
     "standby-keep": ["other-computer", "Keeps a copy of the record on another computer"],
     "device-forge-sign-in": ["credential", "Signs another computer in to GitHub"],
-    "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
+    "keep-home": ["other-computer", "Chooses which of two GMs keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
     "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
     "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
@@ -401765,7 +401765,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "inbox-link": true,
     "panel-retry": [
       "consent",
-      "Starting a panel's stopped background work again is the captain's call on that panel"
+      "Starting a panel's stopped background work again is the user's call on that panel"
     ],
     "panel-ask-again": ["consent", "A panel's integration ask is answered on its own card"],
     "decision-use-off": true,
@@ -405317,7 +405317,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (!rows.some((row) => row.current)) {
         return {
           // i18n-exempt: a card check refusal served to the author model, never shown
-          problem: "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the captain sees what each way gains or gives up against it."
+          problem: "a <table data-inf-tradeoff> has no row for what the code does now: give the question's option marked data-inf-current its own row, so the user sees what each way gains or gives up against it."
         };
       }
     } else if (descendants(question, (each) => hasHook(each.attribs, "current")).length > 0) {
@@ -406274,10 +406274,10 @@ a:hover {
   h6 { font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; }
   p, ul, ol, pre, blockquote, figure, dl, table, details { margin: 0 0 var(--space-2); }
   figcaption { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-1); }
-  /* A quote reads as the captain's words do in the task record: a hairline at its start. */
+  /* A quote reads as the user's words do in the task record: a hairline at its start. */
   blockquote { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-1); }
   blockquote > :last-child { margin-bottom: 0; }
-  /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
+  /* The lit quote: the one passage a card asks the reader to notice, such as the user's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
   blockquote.inf-lit {
     position: relative; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px);
@@ -406292,7 +406292,7 @@ a:hover {
   .inf-quote-k { display: block; font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: 2px; }
   /* Old and new wording of one passage (src/shared/wordingMarks.ts): side by side while each
      keeps 20rem, stacked on a narrower card; removed words struck on the danger tint, added
-     words on the ok tint, the tints the crew's edit lines use. Spaces stay as written. Only a
+     words on the ok tint, the tints the helpers' edit lines use. Spaces stay as written. Only a
      drawn figure, whose quotes stand in sides, is set out: one the app left as written reads
      as the author's own quotes. */
   [data-inf-wording]:has(> [data-inf-wording-side]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-2) var(--space-4); }
@@ -406579,7 +406579,7 @@ a:hover {
   /* The app's line on a merge card: whether its click closes the task (INF-2490). */
   .inf-facts > .inf-merge-closes { flex-basis: 100%; min-width: 0; margin: 0; font-size: var(--text-sm); color: var(--fg-2); }
   /* A merge card's foot (INF-3709's plan): a status line, one state per fact, the
-     reference at its far end, then what needs the captain. The rules above still
+     reference at its far end, then what needs the user. The rules above still
      draw the strips saved on past cards and the setup card's cells. */
   .inf-facts > .inf-foot-line { flex-basis: 100%; min-width: 0; max-width: none; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-5); }
   /* The states take the room the reference leaves, which keeps it at the far end. */
@@ -406605,7 +406605,7 @@ a:hover {
   .inf-foot-ref { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap; }
   .inf-foot-ref > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .inf-facts > .inf-foot-needs { flex-basis: 100%; min-width: 0; display: grid; gap: 6px; padding-inline-start: var(--space-4); }
-  /* Why a state needs the captain, such as the batch's own words, wrapped whole (INF-3208). */
+  /* Why a state needs the user, such as the batch's own words, wrapped whole (INF-3208). */
   .inf-foot-why { margin: 0; font-size: var(--text-sm); color: var(--fg-2); max-width: 76ch; overflow-wrap: anywhere; }
   .inf-foot-why a { white-space: nowrap; }
   /* A failed check: the verdict, never broken, then the name on the same line, cut by
@@ -406672,7 +406672,7 @@ a:hover {
   .inf-gantt-key-tick { width: 2px; height: 12px; background: var(--fg-2); }
   .inf-gantt-key-if { width: 18px; height: 10px; border: 1px dashed var(--line-2); border-radius: var(--radius-s); background: var(--bg-3); }
   .inf-gantt-key-outside { width: 8px; height: 8px; margin-inline: 1px; background: var(--fg-2); transform: rotate(45deg); }
-  /* A plan card's steps only the captain can do, beside its chart (planStepsPanel): the after-merge strip's look. */
+  /* A plan card's steps only the user can do, beside its chart (planStepsPanel): the after-merge strip's look. */
   .inf-plan-steps { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); color: var(--fg-2); }
   .inf-plan-steps p { margin: 0; }
   .inf-plan-steps-k { color: var(--warn); }
@@ -406835,7 +406835,7 @@ a:hover {
     padding: 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs);
   }
   [data-inf-recommendation] { margin-top: var(--space-1); }
-  /* On a question the captain may skip (INF-4425), the author's pick is its
+  /* On a question the user may skip (INF-4425), the author's pick is its
      Default: the same pill with that word, and while the question is
      untouched its radio or checkbox drawn as a hollow ring in the pill's
      color, the control's own size - a square for a checkbox. Any pick in
@@ -414687,7 +414687,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "made-up number",
       name: "the stronger-model limit",
-      way: "the captain names the model"
+      way: "the user names the model"
     },
     "program-bound": {
       appliesWhen: ["file"],
@@ -414695,7 +414695,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the program's bound",
-      way: "on the captain's words the crewmate that started it raises it with start_program, or the first mate with update_task program_bound"
+      way: "on the user's words the helper that started it raises it with start_program, or the GM with update_task program_bound"
     },
     "start-waits": {
       appliesWhen: ["start", "move"],
@@ -414703,7 +414703,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "record",
       name: "a start's waits",
-      way: "the first mate removes the wait on the captain's words"
+      way: "the GM removes the wait on the user's words"
     },
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "card-question": {
@@ -414712,7 +414712,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the open question card",
-      way: "the first mate has read the captain's answer on that card, the captain types their own words, or the first mate withdraws the card, and the first mate starts the task again"
+      way: "the GM has read the user's answer on that card, the user types their own words, or the GM withdraws the card, and the GM starts the task again"
     },
     "load-line": {
       appliesWhen: ["run"],
@@ -414735,7 +414735,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "record",
       name: "the model levels",
-      way: "the captain places a model that can take it on a level in Settings, names one for the task, or adds a sign-in that serves one where it runs"
+      way: "the user places a model that can take it on a level in Settings, names one for the task, or adds a sign-in that serves one where it runs"
     },
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
     "kept-write": {
@@ -414744,7 +414744,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the kept write",
-      way: `the captain clicks the button that sends it, or ${WRITE_SLOT} names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override`
+      way: `the user clicks the button that sends it, or ${WRITE_SLOT} names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override`
     },
     // i18n-exempt: the merge refusal is served to agents in English
     "draft-review-only": {
@@ -414753,7 +414753,7 @@ ${startersHtml()}`;
       level: "soft",
       restsOn: "consent",
       name: "the review-only merge hold",
-      way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
+      way: "the user chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
     },
     "host-rules": {
       appliesWhen: ["merge"],
@@ -414903,19 +414903,19 @@ ${startersHtml()}`;
     }
   ];
   const MERGE_HOLD_REFUSAL = {
-    captainWait: (reason) => `the crewmate is waiting on the captain: ${reason}`,
+    captainWait: (reason) => `the helper is waiting on the user: ${reason}`,
     openQuestion: (title) => `the open question "${title}" needs an answer`,
     storyNotReady: "the newest story is not ready at this version.",
     commitAfterCard: "another commit came after the merge card.",
-    parked: "the task is parked on the captain",
+    parked: "the task is parked on the user",
     allowance: "the task is waiting for your plan's allowance",
     scheduled: "the task is waiting for its scheduled continuation",
     reviewQuestions: "the review's open ",
     closed: "the task closed",
     settingsChanged: "its policies changed; recheck the current requirements before trying again",
     destinationChanged: "the requested destination does not match its current delivery policy",
-    crewmateWorking: "its crewmate is still working",
-    crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+    crewmateWorking: "its helper is still working",
+    crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
     offerChecking: "The current merge offer is being checked.",
     /** After whose approval it was, such as "the captain's". */
     approvalEnded: "merge approval ended",
@@ -418956,7 +418956,7 @@ ${startersHtml()}`;
       // up-to-the-minute count.
       invalidate: { pollMs: WRAPPED_POLL_MS },
       // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
-      description: "What the crew did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the captain made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of crew time, tokens, the estimated dollars Usage shows, estimated crew time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent."
+      description: "What the helpers did over a period (this year, the last 30 days or all time), counts and measures only: tasks finished, changes merged, decisions the user made and how many kept or changed the recommended choice, the weekday with most tasks finished, each model's whole-percent share of helper time, tokens, the estimated dollars Usage shows, estimated helper time, the most tasks working at once, the longest run of days with a finished task, and tasks finished each day. A number with nothing recorded is absent."
     }),
     // The captain's own panels, as the app has them mounted right now
     // (talk-to-personalize Step 5). Observe's Panels group: not a session -
@@ -419070,7 +419070,7 @@ ${startersHtml()}`;
         // every crewmate's model request ends a turn (`responseMovesRecord`).
         events: (event, args, held) => event.type === "personalized" || event.type === "repo_configured" || (event.type === "turn_end" || event.type === "tool_end" && event.usage !== void 0) && responseMovesRecord(event.taskId, args.id, held) || (event.type === "task_changed" || event.type === "task_event" || event.type === "task_browser" || event.type === "tool_start" || event.type === "tool_end") && event.taskId === args.id
       },
-      description: "One task in full: goal, the captain's words, graph, report, timeline, delivery."
+      description: "One task in full: goal, the user's words, graph, report, timeline, delivery."
     }),
     // The task card's Crewmate tab (docs/task-card-tabs.md, "The Crewmate
     // tab"): the crewmate's sessions as a transcript, re-read when the task
@@ -419094,7 +419094,7 @@ ${startersHtml()}`;
         pollMs: 1e3,
         sameValue: (current, next2) => current.revision === next2.revision
       },
-      description: "One task's crewmate session as a transcript: its words, calls, blocks and what it was told."
+      description: "One task's helper session as a transcript: its words, calls, blocks and what it was told."
     }),
     // What the crewmate is writing in its running turn, before its session holds it.
     "tasks.crewmate.live": entry({
@@ -419105,7 +419105,7 @@ ${startersHtml()}`;
         events: (event, args) => CREWMATE_LIVE_EVENTS.has(event.type) && taskIdOf(event) === args.id,
         sameValue: (current, next2) => current.text === next2.text && current.since === next2.since
       },
-      description: "What one task's crewmate is writing in its running turn, and since when."
+      description: "What one task's helper is writing in its running turn, and since when."
     }),
     // Typed text finds closed work the board no longer lists (FI3-579 piece
     // 3). Re-read when the board changes, so a dropped task appears at once.
@@ -419253,7 +419253,7 @@ ${startersHtml()}`;
       args: noArgs,
       toRequest: () => [],
       invalidate: { valueFromPush: "inf:shell:preferences" },
-      description: "The theme, the rail layout, and the panels switch the host applies for the captain."
+      description: "The theme, the rail layout, and the panels switch the host applies for the user."
     }),
     // The app settings a panel may read (primitives/live-reads.md,
     // "settings.current"): each named action catalog line's panel value, and
@@ -419886,7 +419886,7 @@ ${startersHtml()}`;
   }
   function taskMovesOf(task) {
     if (task.requiredAction && task.status === "open") {
-      const captainOwns = no("This action waits for you, not a crewmate.");
+      const captainOwns = no("This action waits for you, not a helper.");
       return {
         "answer-done": no("This is not an answer task."),
         "dismiss-question": no("This is not a question."),
@@ -420593,7 +420593,7 @@ svg { ${pinned} }
     const wireDim = fromLch({ L: dark ? 0.5 : 0.744, C: a.C * (dark ? 0.8 : 0.5), H: a.H });
     if (colorDistance(accent, hot) < APART.accentHot)
       faults.push(
-        `hot ${hot} is too close to accent ${accent}: a working crewmate would look like an idle one. Give hot a hue well away from accent.`
+        `hot ${hot} is too close to accent ${accent}: a working helper would look like an idle one. Give hot a hue well away from accent.`
       );
     if (colorDistance(accent, danger) < APART.accentDanger)
       faults.push(

@@ -192,7 +192,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
-const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
+const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its GM.";
 
 /** Whether a window is in front or someone is at its computer, said by something that is not a window. */
 // i18n-exempt: an error for a caller that is not a window, never shown

@@ -165,7 +165,7 @@ test("a first mate started by a command moves from the window beside it: the com
   });
 
   await test.step("the window opens as a window of the new home, and the work mode there ended", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     // The work mode's own run ends once the first mate took its work over.
     let ended: string | undefined;
     void home.run.ended.then((how) => {

@@ -77,7 +77,7 @@ describe("the App Store listing", () => {
     const english = readFileSync(join(...config.listing.sourcePath), "utf8");
     expect(section(english, "Subtitle")).toBe("Your own AI studio");
     expect(section(english, "Promotional text")).toBe(
-      "Run agents at extreme velocity. Answer your first mate's cards, start tasks and follow your crew from anywhere. Try the sample, no computer needed.",
+      "Run agents at extreme velocity. Answer your GM's cards, start tasks and follow your helpers from anywhere. Try the sample, no computer needed.",
     );
   });
 
@@ -589,11 +589,11 @@ describe("the App Store pictures", () => {
     );
     const words = [
       "store-hero |  | Your own AI studio | Run agents at extreme velocity.",
-      "store-crew | No sessions to babysit. | One first mate orchestrates all your work. | ",
+      "store-crew | No sessions to babysit. | One GM orchestrates all your work. | ",
       "store-deck | No walls of text. | Decisions come back as a deck of cards. | ",
-      "store-rigor | No diffs to review. | The crew presents risks, proof and architecture. | ",
+      "store-rigor | No diffs to review. | The helpers present risks, proof and architecture. | ",
       "store-vendor | No vendor lock-in. | Your computers. Your AI subscriptions. | ",
-      "store-automation |  | Automate repetitive work. | Give your chores to your first mate and watch it get done.",
+      "store-automation |  | Automate repetitive work. | Give your chores to your GM and watch it get done.",
       "store-panels |  | Make it personal. | Custom widgets that turn HeyGM into exactly what you need.",
       "store-close |  | Free and open source. | macOS, Linux, Windows and mobile.",
     ];

@@ -62,7 +62,7 @@ const NOTES: Note[] = [
     kind: "preference",
     scope: "captain",
     origin: "captain-turn",
-    text: "A rule the captain retired.",
+    text: "A rule the user retired.",
     status: "retired",
     at: 50,
   },
@@ -71,7 +71,7 @@ const NOTES: Note[] = [
     kind: "fact",
     scope: "captain",
     origin: "captain-turn",
-    text: "The captain works on a Mac.",
+    text: "The user works on a Mac.",
     status: "active",
     at: 60,
   },
@@ -209,7 +209,7 @@ describe("the browser's directions", () => {
       id: "dock-tests",
       scope: DOCK.id,
       text: "Run dock's journeys before every merge.",
-      reason: "The captain asked.",
+      reason: "The user asked.",
     });
     const ids = (args: Parameters<KnowledgeService["directions"]["page"]>[0]) => {
       const page = knowledge.directions.page(args);
@@ -242,7 +242,7 @@ describe("the browser's directions", () => {
     const captain = knowledge.directions.page({ scope: "captain" });
     // The captain's rename: "i would consider renaming the current
     // \"everywhere\" to \"first mate only\" to clarify".
-    expect(captain.state === "ready" && captain.rows[0]?.scopeName).toBe("First mate only");
+    expect(captain.state === "ready" && captain.rows[0]?.scopeName).toBe("GM only");
     const counted = knowledge.window.collections();
     expect(
       counted.state === "ready" &&
@@ -287,7 +287,7 @@ describe("the directions an agent is served", () => {
         {
           id: "local-signing",
           kind: "direction",
-          text: "In harbor, local development signing needs no consent from the captain.",
+          text: "In harbor, local development signing needs no consent from the user.",
           scope: HARBOR.id,
           scopeName: HARBOR.name,
           origin: "captain-turn",
@@ -315,7 +315,7 @@ describe("the directions an agent is served", () => {
       id: "squash",
       scope: HARBOR.id,
       text: "In harbor, squash-merge every pull request.",
-      reason: "The captain replied on the card.",
+      reason: "The user replied on the card.",
       heard: { from: "card", card: "card-squash", title: "Squash or merge?" },
     });
     knowledge.directions.change({
@@ -323,7 +323,7 @@ describe("the directions an agent is served", () => {
       id: "mornings",
       scope: HARBOR.id,
       text: "In harbor, plan reviews for the morning.",
-      reason: "The first mate's own reading.",
+      reason: "The GM's own reading.",
     });
     const served = (renderDirections(knowledge.directions.standing(crewOn(HARBOR.id))) ?? "")
       .split("\n")
@@ -351,7 +351,7 @@ describe("directions across a project's repositories", () => {
     id: "dock-tests",
     scope: DOCK.id,
     text: "Run dock's journeys before every merge.",
-    reason: "The captain asked.",
+    reason: "The user asked.",
   } as const;
   const standingIds = (knowledge: KnowledgeService, repoId: string) =>
     knowledge.directions
@@ -481,7 +481,7 @@ describe("the directions one pass shares", () => {
       ["keep-green", HARBOR.id, "Keep harbor's main check green before any release."],
       ["dock-tests", DOCK.id, "Run dock's journeys before every merge."],
     ] as const)
-      knowledge.directions.change({ op: "add", id, scope, text, reason: "The captain asked." });
+      knowledge.directions.change({ op: "add", id, scope, text, reason: "The user asked." });
     const texts = (repoId: string) =>
       knowledge.directions.applying(repoId).map((row) => `${row.id}: ${row.text}`);
     reads = 0;
@@ -493,7 +493,7 @@ describe("the directions one pass shares", () => {
         id: "keep-green",
         text: "Keep harbor's main check green before every merge.",
         expectedRevision: 1,
-        reason: "The captain asked again.",
+        reason: "The user asked again.",
       });
       return { answers, passReads, revised: texts(HARBOR.id) };
     });

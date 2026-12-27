@@ -201,7 +201,7 @@ export class CorrectionCases {
       const why = request.reply?.trim();
       if (chosen && !why)
         throw new Error(
-          "The keep choice is pending saving; recover it, or give reply telling the captain why it cannot be kept.",
+          "The keep choice is pending saving; recover it, or give reply telling the user why it cannot be kept.",
         );
       if (why && why.length > CARD_REPLY_MAX_CHARS)
         throw new Error(`A reply is at most ${CARD_REPLY_MAX_CHARS} characters.`);
@@ -263,7 +263,7 @@ export class CorrectionCases {
     const reach = scope !== undefined ? this.reachOf(scope) : undefined;
     if (scope === undefined || !reach || !request.text?.trim())
       throw new Error(
-        `Name reach - a registered project's id, "${EVERYWHERE_SCOPE}" or "${PRIVATE_SCOPE}" (First mate only) - and the exact wording before offering.`,
+        `Name reach - a registered project's id, "${EVERYWHERE_SCOPE}" or "${PRIVATE_SCOPE}" (GM only) - and the exact wording before offering.`,
       );
     const secondScope = request.secondReach;
     const secondReach = secondScope !== undefined ? this.reachOf(secondScope) : undefined;
@@ -588,7 +588,7 @@ export class CorrectionCases {
           ? offer.until
             ? `Revision ${actual.revision} was saved without the offer's until, so the direction would never retire. Revise it with ${seatTool("app_change")} direction using expectedRevision ${actual.revision}, until {task: "${offer.until.key}"} and from "${offer.cardId}".`
             : `Revision ${actual.revision} was saved with an until the offer does not keep. Revise it with ${seatTool("app_change")} direction using expectedRevision ${actual.revision}, until null and from "${offer.cardId}".`
-          : `Revision ${actual.revision} was saved without citing the offer card, so it is not heard from the captain and passes no hold. Revise it with ${seatTool("app_change")} direction using expectedRevision ${actual.revision} and from "${offer.cardId}".`,
+          : `Revision ${actual.revision} was saved without citing the offer card, so it is not heard from the user and passes no hold. Revise it with ${seatTool("app_change")} direction using expectedRevision ${actual.revision} and from "${offer.cardId}".`,
       };
     }
     if (

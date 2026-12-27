@@ -44,7 +44,7 @@ function judge(id: string, state: Record<string, unknown>): string {
 }
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!app.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(app.page);
   const answer = app.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

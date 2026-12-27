@@ -127,7 +127,7 @@ function caseOf(random: () => number) {
   const turn: ReportedSpan = {
     traceId: hex(16),
     spanId: hex(8),
-    name: "invoke_agent crewmate",
+    name: "invoke_agent helper",
     kind: "internal",
     start,
     end: start + 60_000,

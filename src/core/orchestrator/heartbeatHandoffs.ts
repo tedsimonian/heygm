@@ -161,7 +161,7 @@ export function heartbeatInventory(host: HandoffHost, now: number) {
         host.waits.witnesses(id, now).captainGateOwed
       ) {
         const c = cause(id, task, task.idleSince ?? task.updatedAt);
-        c.signals.add("captain gate without a reachable decision");
+        c.signals.add("user gate without a reachable decision");
         c.revisit = true;
       }
       if (

@@ -316,7 +316,7 @@ describe("the task board's lanes", () => {
 
   it("finds a title with a curly apostrophe or quote from the plain one typed (FI3-930)", () => {
     const tasks = [
-      task({ id: "a", key: "FI3-1", title: "Keep the captain’s “Later” group" }),
+      task({ id: "a", key: "FI3-1", title: "Keep the user’s “Later” group" }),
       task({ id: "b", key: "FI3-2", title: "Don't rename it" }),
     ];
     const found = (query: string) =>

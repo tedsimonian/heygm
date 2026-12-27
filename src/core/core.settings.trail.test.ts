@@ -87,7 +87,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       change.run({
         action: "spent-start",
         value: { computer: "local", level: "high", choice },
-        evidence: "The captain said to run the stopped work on Haiku.",
+        evidence: "The user said to run the stopped work on Haiku.",
       });
     try {
       await answer("anthropic-claude/claude-haiku-5-5");
@@ -257,8 +257,8 @@ describe("the trail a change leaves, driven through the core with no Electron in
       ).rejects.toThrow("named appearance");
       // The captain's step names where the size started; Firstmate's names where it went.
       expect(changes).toEqual([
-        `captain · ${ACTIONS["window-size"].settled?.(actionValue("window-size", appearance), { size: 110 })}`,
-        `captain · switched to the ${other} theme`,
+        `user · ${ACTIONS["window-size"].settled?.(actionValue("window-size", appearance), { size: 110 })}`,
+        `user · switched to the ${other} theme`,
         "firstmate · window size 150%",
       ]);
       expect(operations()).toBe(before + 3);
@@ -302,10 +302,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
       await change.run({
         action: "crew-model-names",
         value: { visible: true },
-        evidence: "show the crew labels again",
+        evidence: "show the helpers label again",
       });
       expect(changes).toEqual([
-        "captain · crew labels off",
+        "user · crew labels off",
         "firstmate · crew labels show short titles",
       ]);
     } finally {
@@ -331,7 +331,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       core.dispatch("inf:settings:appearance:set", [{ ...appearance, washStrength }], actor);
     const layout = await core.dispatch("inf:settings:layout:get", []);
     // Any other line ends an open run, so this test's first step starts its own.
-    core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a fresh start" });
+    core.services.broadcastEvent({ type: "firstmate_note", text: "GM · a fresh start" });
     const start = (actionValue("window-wash", appearance) as { strength: number }).strength;
     const before = operations();
     try {
@@ -341,11 +341,11 @@ describe("the trail a change leaves, driven through the core with no Electron in
       expect((await feed()).slice(-1)).toEqual([captain(words(start, 30))]);
       expect(operations()).toEqual([...before, words(start, 30)]);
       // Any other line in Activity ends the run: the next step writes a new line.
-      core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a line between" });
+      core.services.broadcastEvent({ type: "firstmate_note", text: "GM · a line between" });
       await setWash(40);
       expect((await feed()).slice(-3)).toEqual([
         captain(words(start, 30)),
-        "Firstmate · a line between",
+        "GM · a line between",
         captain(words(30, 40)),
       ]);
       // Firstmate's change is its own line and change, and ends the captain's run.
@@ -400,19 +400,19 @@ describe("the trail a change leaves, driven through the core with no Electron in
       copy: { state: "sending", sent },
       run: { id: "copy-to-the-mini" },
     });
-    core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a fresh start" });
+    core.services.broadcastEvent({ type: "firstmate_note", text: "GM · a fresh start" });
     core.services.broadcastEvent(count(65_536));
     core.services.broadcastEvent(count(4_000_000));
     expect((await feed()).slice(-2)).toEqual([
-      "Firstmate · a fresh start",
+      "GM · a fresh start",
       remoteLoginWords.sending("Mac mini", 4_000_000),
     ]);
     // Any other line ends the run: the next count writes a line of its own.
-    core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a line between" });
+    core.services.broadcastEvent({ type: "firstmate_note", text: "GM · a line between" });
     core.services.broadcastEvent(count(8_000_000));
     expect((await feed()).slice(-3)).toEqual([
       remoteLoginWords.sending("Mac mini", 4_000_000),
-      "Firstmate · a line between",
+      "GM · a line between",
       remoteLoginWords.sending("Mac mini", 8_000_000),
     ]);
   });
@@ -434,7 +434,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
     const start = actionValue("window-size", appearance) as { size: number };
     const first = start.size === 125 ? 150 : 125;
     // Any other line ends an open run, so this test's first step starts its own.
-    core.services.broadcastEvent({ type: "firstmate_note", text: "Firstmate · a fresh start" });
+    core.services.broadcastEvent({ type: "firstmate_note", text: "GM · a fresh start" });
     try {
       // The first step lands a moment longer ago than the wait.
       vi.useFakeTimers({ toFake: ["Date"] });
@@ -703,7 +703,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       const { text } = await change.run({
         action: "device-hours",
         value,
-        evidence: "The captain said when Mac mini should take work.",
+        evidence: "The user said when Mac mini should take work.",
       });
       return {
         reply: JSON.parse(text) as { current?: unknown },

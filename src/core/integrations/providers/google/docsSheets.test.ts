@@ -478,7 +478,7 @@ describe("Docs and Sheets at Asks you", () => {
       ["append_rows", { id: "1ShEeTbUdGeT", tab: "Costs", rows: [["Van", 140]] }],
     ] as const)
       expect(await call(world, action, input)).toEqual({
-        text: "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.",
+        text: "Not run: Drive, Docs and Sheets were not added to the user's Google sign-in, so nothing reached Google. The user chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.",
         refused: "refused",
       });
     expect(world.tasks.get("task-1")?.delivery?.writeAsks ?? []).toEqual([]);

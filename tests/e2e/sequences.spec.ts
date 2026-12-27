@@ -195,7 +195,7 @@ function detailOf(page: Page, id: string): () => Promise<TaskDetail> {
 async function servedBrief(needle: string): Promise<string> {
   const find = () =>
     (launched.mockProvider?.requestBodies() ?? []).find(
-      (body) => body.includes("You are a crewmate") && body.includes(needle),
+      (body) => body.includes("You are a helper") && body.includes(needle),
     );
   await expect.poll(() => find() ?? null, { timeout: 30_000 }).not.toBeNull();
   return JSON.stringify(JSON.parse(find() as string));
@@ -328,8 +328,8 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
   // included - and that record, with his choice, is what the implementer
   // starts from.
   expect(brief).toContain(SEQ_PLAN_FINAL_SPEC);
-  expect(brief).toContain(`The captain closed it by choosing \\"${SEQ_PLAN_CHOICE}\\".`);
-  expect(brief).toContain(`- captain: ${SEQ_THREAD_REPLY}`);
+  expect(brief).toContain(`The user closed it by choosing \\"${SEQ_PLAN_CHOICE}\\".`);
+  expect(brief).toContain(`- user: ${SEQ_THREAD_REPLY}`);
   expect(brief).toContain(JSON.stringify('sample-count: "4", changed').slice(1, -1));
   // The document's implement line reached the crewmate word for word, as a
   // constraint under the captain's words, which outrank it.
@@ -425,7 +425,7 @@ test("a plan saved for later: Save and defer files its build on request, and Sta
   writeFileSync(testInfo.outputPath("saved-build-brief.json"), brief);
   expect(brief).toContain(`grounded in ${plan.key}`);
   expect(brief).toContain(SEQ_SAVED_SPEC);
-  expect(brief).toContain(`The captain closed it by choosing \\"${SEQ_SAVED_CHOICE}\\".`);
+  expect(brief).toContain(`The user closed it by choosing \\"${SEQ_SAVED_CHOICE}\\".`);
   expect(brief).toContain(
     JSON.stringify(`version_line: "${SEQ_SAVED_BOTTOM_LABEL}" (bottom)`).slice(1, -1),
   );
@@ -489,7 +489,7 @@ test("an ask for a prototype is a plan whose card is a playable preview, and App
   writeFileSync(testInfo.outputPath("prototype-build-brief.json"), brief);
   expect(brief).toContain(`grounded in ${plan.key}`);
   expect(brief).toContain(SEQ_PROTOTYPE_SPEC);
-  expect(brief).toContain(`The captain closed it by choosing \\"${SEQ_PROTOTYPE_CHOICE}\\".`);
+  expect(brief).toContain(`The user closed it by choosing \\"${SEQ_PROTOTYPE_CHOICE}\\".`);
   expect(brief).toContain(JSON.stringify('look: {"tiltDeg":42} (JSON), changed').slice(1, -1));
   expect(handedCard(brief).body).toBe(SEQ_PROTOTYPE_CARD_BODY);
   const words = brief.indexOf(

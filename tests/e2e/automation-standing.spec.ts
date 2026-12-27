@@ -200,7 +200,7 @@ async function launchRound(
 const filedOnStanding = (app: LaunchedApp, readerKey: string) =>
   (app.mockProvider?.requestBodies() ?? []).filter((raw) =>
     raw.includes(
-      `the captain's standing answer for ${readerKey}'s automation filed its offer row, with no card,`,
+      `the user's standing answer for ${readerKey}'s automation filed its offer row, with no card,`,
     ),
   );
 
@@ -260,7 +260,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
     const heard = (app.mockProvider?.requestBodies() ?? []).some(
       (raw) =>
         raw.includes(STANDING_ROUND.goal) &&
-        raw.includes("on the captain's standing answer for this automation"),
+        raw.includes("on the user's standing answer for this automation"),
     );
     expect(heard).toBe(true);
     const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -314,7 +314,7 @@ test("a rule's run files its reader's reproduce step with no card on Start it, i
           (app.mockProvider?.requestBodies() ?? []).some(
             (raw) =>
               raw.includes(`as ${plan?.key}, offer plan with choice later, kept for later`) &&
-              raw.includes("The captain also ticked From now on"),
+              raw.includes("The user also ticked From now on"),
           ),
         { timeout: 45_000 },
       )

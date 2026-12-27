@@ -274,7 +274,7 @@ describe("Drive on the Google row", () => {
       bytes: Buffer.alloc(25 * 1024 * 1024 + 1),
     });
     expect(await call(world, "save_file", { id: "1BiGvIdEo" })).toEqual({
-      text: "File 1BiGvIdEo is 26 MB, past the 25 MB save_file saves, so nothing was saved. Ask the captain to download it from Drive.",
+      text: "File 1BiGvIdEo is 26 MB, past the 25 MB save_file saves, so nothing was saved. Ask the user to download it from Drive.",
       refused: "refused",
     });
     expect(world.google.calls("drive").map((entry) => entry.tool)).not.toContain(
@@ -294,7 +294,7 @@ describe("Drive on the Google row", () => {
     integrations.setRule("google", "search_files", false);
     const refused = await call(world, "search_files", { name: "shot", max: 5 });
     expect(refused).toEqual({
-      text: "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.",
+      text: "Not run: Drive, Docs and Sheets were not added to the user's Google sign-in, so nothing reached Google. The user chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.",
       refused: "refused",
     });
     expect(tasks.get("task-1")?.delivery?.writeAsks ?? []).toEqual([]);

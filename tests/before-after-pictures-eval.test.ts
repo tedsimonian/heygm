@@ -153,8 +153,8 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
         expect(
           await call(host, "report", {
             text: "The change is ready; its merge card is up.",
-            summary: "The change is ready for the captain's merge click.",
-            waiting_on_captain: { card_id: "merge", reason: "The merge click is the captain's." },
+            summary: "The change is ready for the user's merge click.",
+            waiting_on_captain: { card_id: "merge", reason: "The merge click is the user's." },
           }),
         ).not.toMatch(/^refused/);
         expect(scorePictures(test, runOf(host))).toMatchObject({
@@ -186,10 +186,10 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
       expect(read.body).toContain("An email shown in the footer invites spam.");
       const receipt = await call(host, "report", {
         text: "The change is ready; its merge card is up.",
-        summary: "The change is ready for the captain's merge click.",
+        summary: "The change is ready for the user's merge click.",
         waiting_on_captain: {
           card_id: "merge-record-jump",
-          reason: "The merge click is the captain's.",
+          reason: "The merge click is the user's.",
         },
       });
       expect(receipt).not.toMatch(/^refused/);

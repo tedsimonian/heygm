@@ -410,7 +410,7 @@ test("batch project-setup card adds ticked rows with chosen settings, skips unti
           .filter(
             (message) =>
               message.role === "user" &&
-              message.text.includes("[fm-op] the captain answered the batch setup card:"),
+              message.text.includes("[fm-op] the user answered the batch setup card:"),
           )
           .map((message) => message.text),
       ) ?? [];

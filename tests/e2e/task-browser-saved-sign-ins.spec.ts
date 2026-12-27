@@ -369,7 +369,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
         .toContain(`${MOCK_SAVED_REPORT_PREFIX} "Signed in as sam@example.com"`);
       const current = (await detailTitled(second)) as TaskDetail;
       expect(current.outcome).toContain(
-        `${MOCK_SAVED_WAKE_SAID} "The captain let this task use the sign-in kept on ${HERE.this} for ${site}, and your browser is yours again:"`,
+        `${MOCK_SAVED_WAKE_SAID} "The user let this task use the sign-in kept on ${HERE.this} for ${site}, and your browser is yours again:"`,
       );
       expect(current.browser).toMatchObject({ state: "open", saved: [site], kept: true });
       expect(current.browser).not.toHaveProperty("control");

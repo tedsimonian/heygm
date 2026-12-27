@@ -244,7 +244,7 @@ describe("finding A: the actual background record reader", () => {
               author: "crewmate",
               priority: 30,
               title: index % 70 === 0 ? `Allow reach audit ${index}?` : `Review report ${index}`,
-              meta: "crewmate 1",
+              meta: "helper 1",
               body: "<p>One question.</p>",
               actions: [{ id: "yes", label: "Yes", default: true }],
               status: "ready",

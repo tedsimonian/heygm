@@ -25,7 +25,7 @@ export default function seed(userDataDir: string, { crew, waiting }: Input): voi
         title: `Crew ${i}`,
         status: "idle",
         worktreeDir,
-        outcome: "Waiting for the captain.",
+        outcome: "Waiting for the user.",
         createdAt: Date.now() + i,
       });
       if (i < waiting)

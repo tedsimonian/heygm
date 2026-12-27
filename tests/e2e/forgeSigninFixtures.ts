@@ -211,7 +211,7 @@ export async function askFirstmate(
   words: string,
   calls: ScriptedCall[],
 ): Promise<string[]> {
-  if (!launched.mockProvider) throw new Error("Asking the first mate needs the mock provider");
+  if (!launched.mockProvider) throw new Error("Asking the GM needs the mock provider");
   await waitForFirstmateIdle(launched.page);
   const answer = launched.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

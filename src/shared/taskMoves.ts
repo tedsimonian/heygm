@@ -33,7 +33,7 @@ function keyList(keys: readonly string[]): string {
 
 export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
   if (task.requiredAction && task.status === "open") {
-    const captainOwns = no("This action waits for you, not a crewmate.");
+    const captainOwns = no("This action waits for you, not a helper.");
     return {
       "answer-done": no("This is not an answer task."),
       "dismiss-question": no("This is not a question."),

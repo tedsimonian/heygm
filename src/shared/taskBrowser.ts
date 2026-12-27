@@ -695,7 +695,7 @@ export const VIEW_DRIVER_WORDS: Record<TaskBrowserDriver, string> = {
   get waiting() {
     return m.taskBrowserDriverWaiting();
   },
-  taking: "finishing the crewmate's current action…",
+  taking: "finishing the helper's current action…",
   get captain() {
     return m.taskBrowserDriverCaptain();
   },
@@ -706,7 +706,7 @@ export const RETURN_CONTROL_LABEL = "Return control";
 /** The control on a browser the captain's own click opened: there is no crewmate to hand it to. */
 export const CLOSE_PAGE_LABEL = "Close page";
 export const RETURN_CONTROL_NOTICE =
-  "Returning control lets the crewmate read and use this browser, including signed-in pages.";
+  "Returning control lets the helper read and use this browser, including signed-in pages.";
 /**
  * The computer the browser's words name: where the first mate lives (this
  * computer, or that computer by its name on a computer that controls it),
@@ -745,7 +745,7 @@ export const SAVED_SIGN_IN_FAILED_LABEL = "Use my sign-in (did not work last tim
  * its next request card that the saved sign-in did not sign the page in.
  */
 export const SAVED_SIGN_IN_FAILED_WORDS =
-  "If the site still asks for a sign-in, the kept one has ended: ask the captain again on a card with browser_handoff carrying saved_failed true and browser_sign_in true, so the next card leads with the captain signing in.";
+  "If the site still asks for a sign-in, the kept one has ended: ask the user again on a card with browser_handoff carrying saved_failed true and browser_sign_in true, so the next card leads with the user signing in.";
 /** The request card's open-browser action, beside a saved sign-in. */
 export const SIGN_IN_MYSELF_LABEL = "Sign in myself";
 /** The id the host gives the saved sign-in action it adds to a request card. */
@@ -782,7 +782,7 @@ const STOPPED_KEPT_WORDS =
 export const STOP_VIEW_WORDS: Record<TaskBrowserStop, { lead: string; detail: string }> = {
   captain: { lead: "You stopped this browser.", detail: STOPPED_KEPT_WORDS },
   crewmate: {
-    lead: "The crewmate closed this browser.",
+    lead: "The helper closed this browser.",
     detail: STOPPED_KEPT_WORDS,
   },
   idle: {
@@ -978,7 +978,7 @@ export const CAPTAIN_CAPTION = "temporary · returning control shares this page"
 /** The same with the page ticked to be hidden, which returning control then does not share. */
 const CAPTAIN_HIDES_CAPTION = "temporary";
 /** The caption on a browser his own click opened: no crewmate ever reads it. */
-export const OWN_CAPTION = "temporary · the crewmate never sees this page";
+export const OWN_CAPTION = "temporary · the helper never sees this page";
 /** The caption once he handed it back: what it holds of his, and for how long. */
 export const RETURNED_CAPTION = "temporary · keeps what you signed in to until it stops";
 /** The caption while the captain holds it in the kept profile: what they sign in to stays. */

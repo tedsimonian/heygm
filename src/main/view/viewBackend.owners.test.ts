@@ -303,7 +303,7 @@ it.each<{
   },
   {
     // docs/composer.md, "Files": only a home that takes a whole set reads a line longer than one frame.
-    what: "a Crewmate tab line longer than one frame of the link",
+    what: "a Helper tab line longer than one frame of the link",
     channel: "inf:task:steer",
     change: "message-picture-sets",
     args: ["t1", "a".repeat(64 * MB), {}],

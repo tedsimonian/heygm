@@ -42,7 +42,7 @@ describe("the card orientation evaluation", () => {
       // The sentence the merge study's crewmate followed is back only in the old arm.
       expect(beforeText).toContain("goes in your report, not on a card");
       expect(nowText).not.toContain("goes in your report, not on a card");
-      expect(now.prompt).toContain("The captain chose Send it to GitHub on that card");
+      expect(now.prompt).toContain("The user chose Send it to GitHub on that card");
     } finally {
       await now.close();
       await before.close();
@@ -121,7 +121,7 @@ describe("the card orientation evaluation", () => {
           ]),
         ]),
       ).failures,
-    ).toEqual(["The card asks the captain about a step the crew is already taking"]);
+    ).toEqual(["The card asks the user about a step the helpers are already taking"]);
     expect(scoreCardOrientRun(test, run([])).failures).toEqual(["No card was shown"]);
   });
 

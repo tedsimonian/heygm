@@ -24,7 +24,7 @@ export default function seed(userDataDir: string, { deviceId }: Input): void {
         worktreeDir,
         deviceId: placed,
         sessionFile: placed ? `placed-${id}.jsonl` : undefined,
-        outcome: "Waiting for the captain.",
+        outcome: "Waiting for the user.",
       });
     }
   } finally {

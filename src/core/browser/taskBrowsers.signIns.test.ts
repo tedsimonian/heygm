@@ -46,12 +46,12 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
     expect(page.effects).not.toContain("capture");
     const taken = await browser.capture({
       name: "booking",
-      reason: "the captain asked for the booking confirmation",
+      reason: "the user asked for the booking confirmation",
     });
     expect(taken.image).toEqual(PICTURE);
     expect(readFileSync(join(evidence, "t1", "booking.png"))).toEqual(Buffer.from(PNG));
     expect(notes).toContain(
-      "t1: photographed its browser's page at aurora.example after you returned control: the captain asked for the booking confirmation",
+      "t1: photographed its browser's page at aurora.example after you returned control: the user asked for the booking confirmation",
     );
   });
 
@@ -117,7 +117,7 @@ describe('a browser handed back keeps only what the task needs (docs/task-browse
     expect(look).toContain("The page moved to https://aurora.example/manage.");
     expect(look).toContain('Page: "Sign up" at https://aurora.example/manage');
     expect(look).toContain(
-      "The page logged an error; on a page that may show the captain's account their words are not passed on.",
+      "The page logged an error; on a page that may show the user's account their words are not passed on.",
     );
     for (const kept of ["token=abc", "AUR-7K2Q", "4421", "session=s3cret"]) {
       expect(look).not.toContain(kept);
@@ -319,16 +319,14 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(held.closed).toBe(false);
     expect(h.browsers.fact("t1")).toMatchObject({ kept: true, site: "localhost:5173" });
     expect(h.browsers.fact("t1")).not.toHaveProperty("saved");
-    expect((await browser.inspect({})).text).toContain(
-      "The captain returned control of this browser",
-    );
+    expect((await browser.inspect({})).text).toContain("The user returned control of this browser");
     expect(openPopup(held, "https://login.example/authorize")).toBeUndefined();
     const answer = await browser.navigate({ url: "https://login.example/authorize" });
     const outside = h.pages.at(-1) as FakePage;
     expect(outside.opened.kept).toBeUndefined();
     expect(outside.cookies.cookies).toEqual([]);
     expect(answer.text).toContain(
-      "This task may not use the captain's sign-ins at login.example, so the browser opened it in an empty context of its own, signed out",
+      "This task may not use the user's sign-ins at login.example, so the browser opened it in an empty context of its own, signed out",
     );
     expect(held.effects.filter((effect) => effect === `load ${callback}`)).toHaveLength(1);
   });
@@ -475,7 +473,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
       },
     ]);
     expect((await browser.inspect({})).text).toContain(
-      "The captain let this task use the sign-in kept for localhost:5173 on this computer, and the page opened with it",
+      "The user let this task use the sign-in kept for localhost:5173 on this computer, and the page opened with it",
     );
     // The page may show the captain's account, so a picture needs the task's reason.
     expect((await browser.capture({})).image).toBeUndefined();
@@ -502,7 +500,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(outside.cookies.cookies).toEqual([]);
     expect(inKept.closed).toBe(true);
     expect(answer.text).toContain(
-      "This task may not use the captain's sign-ins at tracker.example, so the browser opened it in an empty context of its own, signed out",
+      "This task may not use the user's sign-ins at tracker.example, so the browser opened it in an empty context of its own, signed out",
     );
     await browser.navigate({ url: "http://localhost:5173/account" });
     expect((h.pages.at(-1) as FakePage).opened.kept).toBe(true);
@@ -545,7 +543,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(page.opened.kept).toBe(true);
     expect(page.cookies.cookies.map((cookie) => cookie.name)).toContain("sid");
     expect(answer.text).toContain(
-      "The captain lets tasks use the sign-in kept for localhost:5173 on this computer without asking",
+      "The user lets tasks use the sign-in kept for localhost:5173 on this computer without asking",
     );
     expect(h.notes).toContain(
       "t2: used your sign-in at localhost:5173, as your rule for it allows",
@@ -653,7 +651,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
       },
     ]);
     expect((await browser.inspect({})).text).toContain(
-      "The captain let this task use the sign-in kept for localhost:5173 on this computer, and the page at login.example opened with it",
+      "The user let this task use the sign-in kept for localhost:5173 on this computer, and the page at login.example opened with it",
     );
     expect(h.browsers.markSavedSignInFailed("t2", "login.example")).toBe(true);
     expect(h.notes.filter((note) => note.includes("did not sign its page"))).toEqual([
@@ -680,7 +678,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
       "t2: your sign-in at localhost:5173 was removed, and its browser signed out of it",
     );
     expect((await browser.inspect({})).text).toContain(
-      "The captain removed the sign-in kept for localhost:5173 from this computer",
+      "The user removed the sign-in kept for localhost:5173 from this computer",
     );
     expect(await h.browsers.removeSavedSignIn("localhost:5173")).toEqual({
       ok: false,
@@ -751,11 +749,11 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect((h.pages.at(-1) as FakePage).opened.kept).toBeUndefined();
     const look = (await browser.inspect({})).text;
     expect(look).toContain(
-      "The captain removed the sign-in kept for localhost:5173 from this computer",
+      "The user removed the sign-in kept for localhost:5173 from this computer",
     );
-    expect(look).toContain("The captain returned control of this browser");
+    expect(look).toContain("The user returned control of this browser");
     expect(look).toContain(
-      "This task may not use the captain's sign-ins at localhost:5173, so the browser opened it in an empty context of its own, signed out",
+      "This task may not use the user's sign-ins at localhost:5173, so the browser opened it in an empty context of its own, signed out",
     );
     await browser.navigate({ url: "https://login.example/authorize" });
     expect((h.pages.at(-1) as FakePage).opened.kept).toBeUndefined();
@@ -970,7 +968,7 @@ describe('signed-in sites in the kept profile (docs/task-browser.md, "Signed-in 
     expect(h.pages.at(-1)?.opened.kept).toBeUndefined();
     expect(h.notes).toContain("t2: your sign-ins were removed, and its browser signed out of them");
     expect((await browser.inspect({})).text).toContain(
-      "The captain removed every sign-in kept on this computer",
+      "The user removed every sign-in kept on this computer",
     );
   });
 

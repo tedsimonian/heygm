@@ -223,7 +223,7 @@ test("new Quick crew conversations use the saved level while running conversatio
     const model = view.models.find(
       (row) => row.provider === "anthropic-claude" && row.id === starter.id,
     );
-    if (!model) throw new Error("The crew account did not offer its low starter");
+    if (!model) throw new Error("The helper account did not offer its low starter");
     const control = board.getByRole("combobox", {
       name: reasoningLabel(model, "low"),
       exact: true,

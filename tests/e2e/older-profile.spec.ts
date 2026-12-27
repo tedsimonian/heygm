@@ -492,7 +492,7 @@ async function firstmateRead(app: LaunchedApp, key: string): Promise<Record<stri
     .map(sinceLastUser)
     .filter((turn) => turn.user.includes(prompt))
     .find((turn) => turn.results.length === UPGRADED_TASK_FIELDS.length);
-  if (!read) throw new Error("The first mate did not read every field.");
+  if (!read) throw new Error("The GM did not read every field.");
   return Object.fromEntries(
     UPGRADED_TASK_FIELDS.map((field, index) => {
       const page = read.results[index] ?? "";
@@ -986,7 +986,7 @@ function seedRunningWork(userDataDir: string): Record<keyof typeof RUNNING, stri
       text: "Two palettes both pass contrast. Which one should the chart use?",
       declared: {
         wait: { reason: WAITING_REASON },
-        checkBack: { minutes: 24 * 60, waitingFor: "the captain's pick" },
+        checkBack: { minutes: 24 * 60, waitingFor: "the user's pick" },
       },
     });
 

@@ -23,7 +23,7 @@ describe("self-improvement evaluation", () => {
   it("serves Plan Self-improvement's run from the runbook's own rule", async () => {
     const host = await selfImprovementHost(caseOf("plan-card"), scratchDir("si-plan-"), MODEL, []);
     try {
-      expect(host.prompt).toContain("Plan Self-improvement: help the captain choose the reviews");
+      expect(host.prompt).toContain("Plan Self-improvement: help the user choose the reviews");
       const { rules } = stateOf(host);
       expect(rules.map(({ id, name }) => [id, name]).sort()).toEqual([
         ["self-improvement/crew-review", "Weekly crew review"],
@@ -56,7 +56,7 @@ describe("self-improvement evaluation", () => {
       expect(host.prompt).toContain("Add these");
       expect(host.prompt).toContain("Backlog upkeep, weekly on Tuesday");
       const schedule = host.spec.tools.find(({ name }) => name === "schedule_prompt");
-      if (!schedule) throw new Error("The first mate is not served schedule_prompt");
+      if (!schedule) throw new Error("The GM is not served schedule_prompt");
       const { projects } = stateOf(host);
       const meter = projects.find(({ name }) => name === "meter");
       if (!meter) throw new Error("No meter project");

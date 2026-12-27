@@ -375,7 +375,7 @@ describe("the check job's fetch of the Linux packages", () => {
     const steps = checkJob?.steps ?? [];
     // The workflow's own copy of the action (tests/release-workflows-linux-actions.test.ts).
     const fetch = steps.findIndex((step) => step.uses === `./.release-tooling/${ACTION}`);
-    const install = steps.findIndex((step) => step.name === "Install, open and run a crew turn");
+    const install = steps.findIndex((step) => step.name === "Install, open and run a helper turn");
     expect(fetch).toBeGreaterThan(-1);
     expect(fetch).toBeLessThan(install);
     expect(steps.filter((step) => step.uses?.startsWith("actions/download-artifact"))).toEqual([]);

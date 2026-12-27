@@ -18,7 +18,7 @@ const turn: LastTurn = {
   reply: null,
   previous: {
     you: "salute me, keep my earlier clue visible",
-    reply: { text: "The crew has it under way.", eligibility: "completed" },
+    reply: { text: "The helpers have it under way.", eligibility: "completed" },
   },
 };
 
@@ -45,7 +45,7 @@ describe("the second-to-last round's reading clock", () => {
     vi.advanceTimersByTime(READING_MS / 2);
     const answered: LastTurn = {
       ...turn,
-      reply: { text: "The crew has it under way.", eligibility: "completed" },
+      reply: { text: "The helpers have it under way.", eligibility: "completed" },
     };
     expect(fadeKey(strip(answered, 2))).toBe(key);
     syncFade(fadeKey(strip(answered, 2)), true);
@@ -97,7 +97,7 @@ describe("the second-to-last round's reading clock", () => {
     expect(replyAnnouncementKey(turn, 1)).toBeNull();
     const answered: LastTurn = {
       ...turn,
-      reply: { text: "The crew has it under way.", eligibility: "completed" },
+      reply: { text: "The helpers have it under way.", eligibility: "completed" },
     };
     expect(replyAnnouncementKey(answered, 2)).toBe(
       replyAnnouncementKey({ ...answered, previous: null }, 2),

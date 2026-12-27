@@ -147,7 +147,7 @@ const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
   // i18n-exempt: a batch check's status words are served to models, which read English.
   "open-work": "it waits on other work to close first",
   // i18n-exempt: a batch check's status words are served to models, which read English.
-  guidance: "its crewmate has not yet answered the captain's newer words",
+  guidance: "its helper has not yet answered the user's newer words",
   // i18n-exempt: a batch check's status words are served to models, which read English.
   queue: "its own batch place is being read",
   // i18n-exempt: a batch check's status words are served to models, which read English.
@@ -155,7 +155,7 @@ const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
   // i18n-exempt: a batch check's status words are served to models, which read English.
   "host-removed": "the host removed it from its merge queue",
   // i18n-exempt: a batch check's status words are served to models, which read English.
-  questions: "its review's questions wait on the captain",
+  questions: "its review's questions wait on the user",
 };
 
 /**

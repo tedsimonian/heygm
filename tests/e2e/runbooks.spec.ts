@@ -35,7 +35,7 @@ if (!programs) throw new Error("The built-in programs runbook is missing.");
  * when that guide's moment comes (INF-10098).
  */
 function guideLine(book: (typeof books)[number]): string {
-  if (!book.firstmate) throw new Error(`The ${book.id} runbook has no first mate guide.`);
+  if (!book.firstmate) throw new Error(`The ${book.id} runbook has no GM guide.`);
   return runbookIndexEntry(book);
 }
 

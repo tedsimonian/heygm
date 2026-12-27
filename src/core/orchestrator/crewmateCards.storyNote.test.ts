@@ -157,7 +157,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
     const firstmateNote = {
       taskId,
       title: "The change waits for its completion card",
-      body: "<p>The crewmate owns the merge offer.</p>",
+      body: "<p>The helper owns the merge offer.</p>",
       actions: [],
     };
     const firstmateId = supervisor.addFirstmateCard(firstmateNote);
@@ -539,7 +539,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
     const wait = { reason: "decide how to handle the failed journeys", cardId: held.id };
     const report = "The new journeys failed on this change.";
     const waitReceipt = await specs[0]?.onReport?.(report, undefined, { wait });
-    expect(waitReceipt).toContain("No card of yours is up, so the first mate is woken");
+    expect(waitReceipt).toContain("No card of yours is up, so the GM is woken");
     await endTurn(crewmate, taskId);
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "captain-gate" });
     await supervisor.steer.steerCrewmate(taskId, "Read the failing checks.");
@@ -551,7 +551,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
     await endTurn(crewmate, taskId);
     const wake = ops.findLast((line) => line.includes(report));
     expect(wake).toContain(
-      `It waits on the captain to ${wait.reason}, and no card of its is on their screen.`,
+      `It waits on the user to ${wait.reason}, and no card of its is on their screen.`,
     );
     expect(wake).not.toContain(`(note) "${held.title}"`);
     expect(wake).not.toContain("its card is still coming");
@@ -653,10 +653,10 @@ describe("a crewmate's published story shows on a note and merges from its card"
   // line whichever card answered the message, and the sentence goes on the
   // note's merged line only (the captain's pick on INF-2678's plan).
   it.each([
-    ["the captain picked on the first mate's card", true],
-    ["the first mate's card still up", false],
+    ["the user picked on the GM's card", true],
+    ["the GM's card still up", false],
   ])(
-    "shows a self-merging note merged with the first mate's sentence when the message was answered on another card: %s (INF-2678)",
+    "shows a self-merging note merged with the GM's sentence when the message was answered on another card: %s (INF-2678)",
     async (_label, pick) => {
       const SENTENCE =
         "I merged PR #1, which keeps each confirmed upload, under your rule for main fixes.";
@@ -1137,7 +1137,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
     const mergeOffer = {
       taskId,
       title: "The upload fix is ready to merge",
-      body: "<p>The crewmate's story is published and its checks passed.</p>",
+      body: "<p>The helper's story is published and its checks passed.</p>",
       requiredActions: [],
       actions: [
         { id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE },

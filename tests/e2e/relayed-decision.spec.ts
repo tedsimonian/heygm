@@ -109,14 +109,14 @@ test("an approval given by reply under a crewmate's plan card wakes the Firstmat
   ).toBeVisible({ timeout: 45_000 });
 
   await expect
-    .poll(() => firstmateHeard(`It asks the first mate to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
+    .poll(() => firstmateHeard(`It asks the GM to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
       timeout: 45_000,
     })
     .toBe(true);
   expect(firstmateHeard(CLAUDE_RELAY_APPROVAL)).toBe(true);
   const served = (mockProvider?.requestBodies() ?? [])
     .filter((body) => body.includes(FIRSTMATE_PERSONA))
-    .flatMap((body) => servedTexts(body, "It asks the first mate to act"));
+    .flatMap((body) => servedTexts(body, "It asks the GM to act"));
   writeFileSync(test.info().outputPath("firstmate-wake.txt"), `${served.at(-1) ?? ""}\n`);
 
   expect(actionLabels(await planCard())).toEqual(PLAN_BUTTONS);

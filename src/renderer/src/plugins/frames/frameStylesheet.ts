@@ -61,10 +61,10 @@ export const FRAME_BASE_STYLE = `
   h6 { font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; }
   p, ul, ol, pre, blockquote, figure, dl, table, details { margin: 0 0 var(--space-2); }
   figcaption { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-1); }
-  /* A quote reads as the captain's words do in the task record: a hairline at its start. */
+  /* A quote reads as the user's words do in the task record: a hairline at its start. */
   blockquote { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-1); }
   blockquote > :last-child { margin-bottom: 0; }
-  /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
+  /* The lit quote: the one passage a card asks the reader to notice, such as the user's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
   blockquote.inf-lit {
     position: relative; padding: var(--space-2) var(--space-3); padding-inline-start: calc(var(--space-3) + 2px);
@@ -79,7 +79,7 @@ export const FRAME_BASE_STYLE = `
   .inf-quote-k { display: block; font-size: var(--text-xs); color: var(--fg-3); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: 2px; }
   /* Old and new wording of one passage (src/shared/wordingMarks.ts): side by side while each
      keeps 20rem, stacked on a narrower card; removed words struck on the danger tint, added
-     words on the ok tint, the tints the crew's edit lines use. Spaces stay as written. Only a
+     words on the ok tint, the tints the helpers' edit lines use. Spaces stay as written. Only a
      drawn figure, whose quotes stand in sides, is set out: one the app left as written reads
      as the author's own quotes. */
   [data-inf-wording]:has(> [data-inf-wording-side]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-2) var(--space-4); }
@@ -366,7 +366,7 @@ export const FRAME_BASE_STYLE = `
   /* The app's line on a merge card: whether its click closes the task (INF-2490). */
   .inf-facts > .inf-merge-closes { flex-basis: 100%; min-width: 0; margin: 0; font-size: var(--text-sm); color: var(--fg-2); }
   /* A merge card's foot (INF-3709's plan): a status line, one state per fact, the
-     reference at its far end, then what needs the captain. The rules above still
+     reference at its far end, then what needs the user. The rules above still
      draw the strips saved on past cards and the setup card's cells. */
   .inf-facts > .inf-foot-line { flex-basis: 100%; min-width: 0; max-width: none; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-5); }
   /* The states take the room the reference leaves, which keeps it at the far end. */
@@ -392,7 +392,7 @@ export const FRAME_BASE_STYLE = `
   .inf-foot-ref { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap; }
   .inf-foot-ref > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .inf-facts > .inf-foot-needs { flex-basis: 100%; min-width: 0; display: grid; gap: 6px; padding-inline-start: var(--space-4); }
-  /* Why a state needs the captain, such as the batch's own words, wrapped whole (INF-3208). */
+  /* Why a state needs the user, such as the batch's own words, wrapped whole (INF-3208). */
   .inf-foot-why { margin: 0; font-size: var(--text-sm); color: var(--fg-2); max-width: 76ch; overflow-wrap: anywhere; }
   .inf-foot-why a { white-space: nowrap; }
   /* A failed check: the verdict, never broken, then the name on the same line, cut by
@@ -459,7 +459,7 @@ export const FRAME_BASE_STYLE = `
   .inf-gantt-key-tick { width: 2px; height: 12px; background: var(--fg-2); }
   .inf-gantt-key-if { width: 18px; height: 10px; border: 1px dashed var(--line-2); border-radius: var(--radius-s); background: var(--bg-3); }
   .inf-gantt-key-outside { width: 8px; height: 8px; margin-inline: 1px; background: var(--fg-2); transform: rotate(45deg); }
-  /* A plan card's steps only the captain can do, beside its chart (planStepsPanel): the after-merge strip's look. */
+  /* A plan card's steps only the user can do, beside its chart (planStepsPanel): the after-merge strip's look. */
   .inf-plan-steps { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); color: var(--fg-2); }
   .inf-plan-steps p { margin: 0; }
   .inf-plan-steps-k { color: var(--warn); }
@@ -622,7 +622,7 @@ export const FRAME_BASE_STYLE = `
     padding: 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs);
   }
   [data-inf-recommendation] { margin-top: var(--space-1); }
-  /* On a question the captain may skip (INF-4425), the author's pick is its
+  /* On a question the user may skip (INF-4425), the author's pick is its
      Default: the same pill with that word, and while the question is
      untouched its radio or checkbox drawn as a hollow ring in the pill's
      color, the control's own size - a square for a checkbox. Any pick in

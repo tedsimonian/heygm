@@ -879,7 +879,7 @@ export function mcpIntegration(
           // refusal carries what passes (docs/principles.md).
           if (!signIn)
             throw new McpConnectError(
-              `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
+              `${name} asks for a sign-in, which the user makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
             );
           mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
           link = await connectSignedIn({ id, name, runs, network });

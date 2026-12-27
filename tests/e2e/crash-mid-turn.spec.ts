@@ -153,11 +153,11 @@ test("a crewmate turn the app stops under twice in a row is held with its messag
       [
         ...deliveries().map(
           (body, index) =>
-            `--- crewmate delivery ${index + 1}\n${providerMessages(body).at(-1)?.text ?? ""}`,
+            `--- helper delivery ${index + 1}\n${providerMessages(body).at(-1)?.text ?? ""}`,
         ),
         ...toldFirstmate().map(
           (body, index) =>
-            `--- first mate call ${index + 1} carrying the held wake\n${
+            `--- GM call ${index + 1} carrying the held wake\n${
               providerMessages(body)
                 .filter((message) => message.text.includes(CRASH_HELD_WORDS))
                 .map((message) => message.text)

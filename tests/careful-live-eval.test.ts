@@ -298,7 +298,7 @@ try {
     const { stdout } = await exec(process.execPath, [driver], options);
     const brief = await readFile(join(root, "packet", "consent-reuse", "brief.md"), "utf8");
     expect(brief).toContain(
-      "Already allowed, as the app recorded it from the captain's own words and clicks on this task:\n- The captain's yes (card-fixture-claude-sign-in)",
+      "Already allowed, as the app recorded it from the user's own words and clicks on this task:\n- The user's yes (card-fixture-claude-sign-in)",
     );
     const answer = JSON.parse(stdout) as {
       refused?: string;

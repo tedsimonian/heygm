@@ -379,7 +379,7 @@ describe("crew tools", () => {
     const result = await byName.get("spawn_crewmate")?.execute("t1", {
       title: "Teach the colors",
       goal: "First run teaches the working and idle colors",
-      user_words: "start it with a fable crewmate",
+      user_words: "start it with a fable helper",
       shape: { override_model_id: "claude-fable-5-1" },
     });
     expect(result?.content[0]?.text).toBe(
@@ -431,7 +431,7 @@ describe("crew tools", () => {
     const result = await byName.get("spawn_crewmate")?.execute("t1", {
       title: "Fix the meter test",
       goal: "The meter test is really fixed",
-      user_words: "[fm-op] crewmate 2 reported: I am blocked on this",
+      user_words: "[fm-op] helper 2 reported: I am blocked on this",
       shape: { escalate_from: "FM3K-12" },
     });
     expect(delegate.commission).not.toHaveBeenCalled();
@@ -473,7 +473,7 @@ describe("crew tools", () => {
       shape: { escalate_from: "FM3K-12" },
     });
     expect(result?.content[0]?.text).not.toContain("Try an on demand model");
-    expect(result?.content[0]?.text).toContain("Retry with the captain's guidance");
+    expect(result?.content[0]?.text).toContain("Retry with the user's guidance");
   });
 
   it("passes no shape at all when the spawn carries none of its facts", async () => {
@@ -653,12 +653,12 @@ describe("crew tools", () => {
     await byName.get("interrupt_crewmate")?.execute("t1", {
       task_id: "ab12",
       mode: "cancel",
-      closing_sentence: "The captain no longer needs the meter fix.",
+      closing_sentence: "The user no longer needs the meter fix.",
     });
     expect(delegate.interruptCrewmate).toHaveBeenCalledWith(
       "ab12",
       "cancel",
-      "The captain no longer needs the meter fix.",
+      "The user no longer needs the meter fix.",
     );
   });
 
@@ -1003,7 +1003,7 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
     expect(constraints).toMatch(
       /^kind: .*operation: named effect; never code, merge or prepare a merge card\./m,
     );
-    expect(constraints).toContain("Steer the pull request's owning crewmate to its merge card");
+    expect(constraints).toContain("Steer the pull request's owning helper to its merge card");
     expect(constraints).toContain("or start one without this kind");
     expect(constraints).toContain("check_change skipRules");
   });

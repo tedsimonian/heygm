@@ -140,7 +140,7 @@ describe("a live Claude role spends the account its sheet names", () => {
         if (account.standing !== "ready")
           expect(folders, label).toThrow("no longer matches the approved run sheet");
         else if (account.clientFolder !== account.accountFolder)
-          expect(folders, label).toThrow("the account the Claude crewmate's client runs on");
+          expect(folders, label).toThrow("the account the Claude helper's client runs on");
         else
           expect(folders(), label).toEqual(
             layout === "both-roles"
@@ -171,7 +171,7 @@ describe("a live Claude role spends the account its sheet names", () => {
         { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
         deps,
       ),
-    ).rejects.toThrow("the account the Claude crewmate's client runs on");
+    ).rejects.toThrow("the account the Claude helper's client runs on");
     expect(connects).toBe(0);
     expect(existsSync(join(opts.out, "run-started.json"))).toBe(false);
   });
@@ -181,7 +181,7 @@ describe("a live Claude role spends the account its sheet names", () => {
     closeProvider = api.close;
     const opts = options(root, "claude");
     const test = approvalCases.find((row) => row.role === "firstmate");
-    if (!test) throw new Error("Approval handoff has a first mate case");
+    if (!test) throw new Error("Approval handoff has a GM case");
     const deps = {
       module: { ...approvalEvaluation, cases: [test] },
       scratch: () => scratchDir("eval-case-"),
@@ -324,7 +324,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
           under && account.standing === "ready" && account.clientFolder === account.accountFolder;
         if (!under)
           await expect(run.ended, label).rejects.toThrow(
-            "must run under the Claude crewmate's own client",
+            "must run under the Claude helper's own client",
           );
         else if (account.standing !== "ready")
           await expect(run.ended, label).rejects.toThrow(
@@ -332,7 +332,7 @@ describe("a live refusal replay runs only in the crewmate client's folder", () =
           );
         else if (!runs)
           await expect(run.ended, label).rejects.toThrow(
-            "the account the Claude crewmate's client runs on",
+            "the account the Claude helper's client runs on",
           );
         else await expect(run.ended, label).resolves.toBe("finished");
         expect(run.opened, label).toEqual(

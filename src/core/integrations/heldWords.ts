@@ -16,10 +16,10 @@ export const heldReason = (
 export const HELD_ROSTER_WORDS: Record<HeldReason, string> = {
   // i18n-exempt: words served to the crew, which stay English
   "loopback-policy":
-    "held by the administrator's policy, which allows an MCP server on this computer only at localhost or 127.0.0.1 with a port from 1024 to 65535; the captain removes it in Settings → Integrations",
+    "held by the administrator's policy, which allows an MCP server on this computer only at localhost or 127.0.0.1 with a port from 1024 to 65535; the user removes it in Settings → Integrations",
   // i18n-exempt: words served to the crew, which stay English
   "server-policy":
-    "blocked by the administrator's policy, which does not allow this MCP server; it does not start, and the captain removes it in Settings → Integrations",
+    "blocked by the administrator's policy, which does not allow this MCP server; it does not start, and the user removes it in Settings → Integrations",
 };
 
 /** An action's mark in the crew's list and `show` while the administrator's policy denies its tool. */
@@ -29,7 +29,7 @@ export const DENIED_TOOL_WORDS = "denied by the administrator's policy; a call i
 /** The refusal of a call to a server the administrator's policy does not allow for this caller. */
 export const serverBlockedWords = (name: string): string =>
   // i18n-exempt: words served to the crew, which stay English
-  `${name} is blocked by the administrator's policy, which does not allow this MCP server, so nothing was sent. The captain can remove it in Settings → Integrations.`;
+  `${name} is blocked by the administrator's policy, which does not allow this MCP server, so nothing was sent. The user can remove it in Settings → Integrations.`;
 
 /** The refusal of a call to a tool the administrator's policy denies. */
 export const toolDeniedWords = (name: string, tool: string): string =>

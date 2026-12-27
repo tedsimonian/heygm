@@ -303,7 +303,7 @@ describe("CrewSupervisor", () => {
       const { supervisor, tasks, ops } = setup(crewmate, { routedModel: fable });
       const handle = await supervisor.intake.commission({
         title: "Teach the colors",
-        intent: intentOf("start it with a fable crewmate"),
+        intent: intentOf("start it with a fable helper"),
         ...(named ? { shape: { override_model_id: named } } : {}),
       });
       // The spawn answers before the start runs (INF-3060): a model other
@@ -333,7 +333,7 @@ describe("CrewSupervisor", () => {
     const { supervisor, tasks, ops } = setup(crewmate);
     const handle = await supervisor.intake.commission({
       title: "Teach the colors",
-      intent: intentOf("start it with a fable crewmate"),
+      intent: intentOf("start it with a fable helper"),
       shape: { override_model_id: "claude-fable-5-1" },
     });
     expect(await startWakes(ops, handle)).toEqual([
@@ -541,7 +541,7 @@ describe("CrewSupervisor", () => {
       crewmate.emit({ type: "model_served", model: opus });
       const key = h.tasks.get(taskId)?.key || taskId;
       expect(notices()).toEqual([
-        `[fm-op] ${key} "Orbit prototype" now answers on Opus 5.5, not on Fable 5.1, the model it asked for: its conversation opened on Opus 5.5 although the app asked for Fable 5.1. The captain named Fable 5.1 for this task.`,
+        `[fm-op] ${key} "Orbit prototype" now answers on Opus 5.5, not on Fable 5.1, the model it asked for: its conversation opened on Opus 5.5 although the app asked for Fable 5.1. The user named Fable 5.1 for this task.`,
       ]);
       crewmate.emit({ type: "model_served", model: fable });
       crewmate.emit({ type: "model_served", model: opus });
@@ -565,7 +565,7 @@ describe("CrewSupervisor", () => {
       });
       const key = h.tasks.get(taskId)?.key || taskId;
       expect(h.ops).toContain(
-        `[fm-op] ${key} "Read logs" now answers on claude-opus-4-8, not on claude-opus-5-5, the model it asked for: Claude Code moved it after claude-opus-5-5's safeguards stopped a reply (cyber). The app's routing chose claude-opus-5-5; the captain named no model.`,
+        `[fm-op] ${key} "Read logs" now answers on claude-opus-4-8, not on claude-opus-5-5, the model it asked for: Claude Code moved it after claude-opus-5-5's safeguards stopped a reply (cyber). The app's routing chose claude-opus-5-5; the user named no model.`,
       );
     });
 

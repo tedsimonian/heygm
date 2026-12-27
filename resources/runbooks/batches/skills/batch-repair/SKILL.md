@@ -1,15 +1,15 @@
 ---
 name: batch-repair
-description: Repair a held batch of the captain's approved changes - account for every failed test against every change in the batch, then send back the changes at fault, fix forward, merge a version that passed on a rerun, or run the failed checks again for a flake that still gets an owner. Read before repairing a held batch.
+description: Repair a held batch of the user's approved changes - account for every failed test against every change in the batch, then send back the changes at fault, fix forward, merge a version that passed on a rerun, or run the failed checks again for a flake that still gets an owner. Read before repairing a held batch.
 ---
 
 # Repairing a held batch
 
-A project that merges approved changes together combines the captain's approved changes into one batch pull request, one commit for each change, in the order they were approved.
+A project that merges approved changes together combines the user's approved changes into one batch pull request, one commit for each change, in the order they were approved.
 When the batch's checks fail, the batch holds: nothing in it merges, and changes approved meanwhile wait in line behind it.
 Your brief names the batch's pull request and the version that failed.
 The app runs no check again and files no issue, label or claim: this task is the repair.
-The Batches panel and Settings name this task as the batch's repair and show your latest report's first sentence beside it, so make that sentence say, for the captain, what you found and what happens next, such as "The date parser change breaks two journeys; a fix is on its way."
+The Batches panel and Settings name this task as the batch's repair and show your latest report's first sentence beside it, so make that sentence say, for the user, what you found and what happens next, such as "The date parser change breaks two journeys; a fix is on its way."
 
 ## Account for every failure first
 
@@ -25,7 +25,7 @@ Never run a check again to see whether it passes before this accounting is done.
 
 ## Then answer it once
 
-Once the accounting has found the cause, fix forward by default, and send a change back only when the fix belongs with the change's own crewmate.
+Once the accounting has found the cause, fix forward by default, and send a change back only when the fix belongs with the change's own helper.
 Choose by what the fix has to touch, not by which change caused the failure.
 
 In these rules, the code under test is what makes the project do what a change says: the code it runs, builds or ships.
@@ -53,12 +53,12 @@ The tests, test data, generated files, check lists, pinned versions and comments
   A change already approved at its current version joins as you declare it, with no new merge card.
   If a combine or early run cannot carry your fix (it conflicts, no longer builds on its held base, or its base cannot be read), nothing is pushed, the batch stays held, and you hear why once: rebuild the fix on its base and confirm or approve a new version, or withdraw your declaration with `{{tool:check_change}}` `batch.fix` `false` (with `batch.evidence`).
   The same stop holds if a held member's approval ends while held: nothing is pushed until its held version is re-approved or you send it back (a new version waits in line for the next batch).
-- **Send back.** Only when a change at fault needs its code under test changed, when the fix needs a decision only its crewmate or the captain can make, or when the fix is not small.
-  Send each such change back with `{{tool:check_change}}` `batch.sendBack`: each change's task key, and the reason its crewmate reads, saying what its change broke.
-  Each keeps the captain's approval and its own crewmate repairs it: a repair it declares unchanged goes back in line once its checks pass, and a changed one goes up on a new merge card, which the captain decides unless the task merges on its own or one of the captain's standing directions covers it.
+- **Send back.** Only when a change at fault needs its code under test changed, when the fix needs a decision only its helper or the user can make, or when the fix is not small.
+  Send each such change back with `{{tool:check_change}}` `batch.sendBack`: each change's task key, and the reason its helper reads, saying what its change broke.
+  Each keeps the user's approval and its own helper repairs it: a repair it declares unchanged goes back in line once its checks pass, and a changed one goes up on a new merge card, which the user decides unless the task merges on its own or one of the user's standing directions covers it.
   The rest combine again, with nothing from the line, and the checks run again; a send-back that leaves no change ends the batch.
   Name every change at fault in one declaration, so the batch is combined once.
-  In each reason, also name the batch's checks that were cancelled or never ran, so its crewmate proves those too before showing the change again.
+  In each reason, also name the batch's checks that were cancelled or never ran, so its helper proves those too before showing the change again.
   Before sending a change back, read its task for earlier send-backs: one already sent back for a collision is better fixed forward than sent round again.
 - **Both at once.** When some changes must go back and the rest can be fixed forward, give `batch.sendBack` and `batch.fix` in the same declaration.
   The named changes leave, and the batch stays held at its version, combining nothing, until your fix is approved, even once every change has left it; then it is combined once, with the fix and the remaining changes alone, unless the batch's own run with your fix, without them, passed at the approved version: then that run merges as it is.
@@ -78,5 +78,5 @@ The tests, test data, generated files, check lists, pinned versions and comments
   Do not add retries or sleeps, or weaken, skip or delete a test to make the batch pass.
 
 `batch.evidence` says how the accounting came out, in a sentence or two.
-When you cannot establish the cause, keep the hold, report the failed checks, the accounting so far and what is missing, and ask the first mate to coordinate what you cannot run.
-The captain may answer the hold too, from Settings, with Try again or Send back with a reason, and the first mate may try it again: when the batch is no longer held at the version your brief names, read it again before answering.
+When you cannot establish the cause, keep the hold, report the failed checks, the accounting so far and what is missing, and ask the GM to coordinate what you cannot run.
+The user may answer the hold too, from Settings, with Try again or Send back with a reason, and the GM may try it again: when the batch is no longer held at the version your brief names, read it again before answering.

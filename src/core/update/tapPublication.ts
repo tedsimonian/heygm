@@ -229,7 +229,7 @@ export function renderCask(
     "",
     `  url "${urlTemplate}"`,
     `  name ${rubyString(CASK_NAMES[channel])}`,
-    `  desc "Calm desktop first mate that runs AI crew on your own subscriptions"`,
+    `  desc "Calm desktop GM that runs AI helpers on your own subscriptions"`,
     `  homepage ${rubyString(HOMEPAGE)}`,
     "",
     `  conflicts_with cask: ${rubyString(tap.caskTokens[other])}`,

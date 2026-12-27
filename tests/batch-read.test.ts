@@ -56,7 +56,7 @@ it("reads the batch's tree and the main version it left with git alone, after ma
     return git(project, "rev-parse", "HEAD");
   };
   commit("feat(cards): draw the card", "card.ts");
-  const left = commit("fix(crew): keep the crewmate's turn", "crew.ts");
+  const left = commit("fix(crew): keep the helper's turn", "crew.ts");
   git(project, "checkout", "-q", "-b", "heygm-batch/one");
   commit("feat(browser): open the task browser", "browser.ts");
   const head = commit("fix(keyboard): hold the key reminder", "keyboard.ts");

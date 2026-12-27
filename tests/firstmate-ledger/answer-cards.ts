@@ -23,9 +23,9 @@ export default [
     says: "An action's effect is what the host does on the click; with no effect the click returns to you as a message.",
   },
   {
-    rule: "what cannot be grounded goes to a crewmate, never to imagination",
+    rule: "what cannot be grounded goes to a helper, never to imagination",
     home: "core",
-    says: "is crewmate work. Spawn an investigation with the read-only constraint when no changes are needed",
+    says: "is helper work. Spawn an investigation with the read-only constraint when no changes are needed",
   },
   {
     rule: "basis names the task whose report is the spec",
@@ -48,9 +48,9 @@ export default [
     says: "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement.",
   },
   {
-    rule: "work the captain did not ask for is declared internal, the captain's own ask never is; work an automation leads to is marked for it (INF-7712)",
+    rule: "work the user did not ask for is declared internal, the user's own ask never is; work an automation leads to is marked for it (INF-7712)",
     home: { tool: "spawn_crewmate", parameter: "shape" },
-    says: "internal_step: True when the captain did not ask for this work: a sequence step, a helper another task needs, a crewmate's request, or work you start unasked. Its drop or finish puts no note up; a merge or release still does. A step's answer goes to the next step, and once that step has started you close it with settle_task done, why answered. Omit it when the captain asked for this result - by message or card choice: that stays theirs to close. Work you file answering an automation, or a report or notice of work one led to, with no words of theirs, is marked for you; pass false only for a run's one answer to them, such as a briefing.",
+    says: "internal_step: True when the user did not ask for this work: a sequence step, a helper another task needs, a helper's request, or work you start unasked. Its drop or finish puts no note up; a merge or release still does. A step's answer goes to the next step, and once that step has started you close it with settle_task done, why answered. Omit it when the user asked for this result - by message or card choice: that stays theirs to close. Work you file answering an automation, or a report or notice of work one led to, with no words of theirs, is marked for you; pass false only for a run's one answer to them, such as a briefing.",
   },
   {
     rule: "the same internal-step rule on a planned step",
@@ -87,9 +87,9 @@ export default [
     // mate instruction asking first mate to prefer passing original user words
     // for such requirements?" - answered with one standing rule; INF-3173's
     // follow-up makes the words preferred, refined only when they are unclear.
-    rule: "a captain requirement prefers their own quoted words, reworded only when unclear",
+    rule: "a user requirement prefers their own quoted words, reworded only when unclear",
     home: "core",
-    says: "When a goal, constraint, message to a crewmate or standing direction carries a requirement of the captain's - a number, a limit or what it applies to - prefer their own words for it, in quotes; reword it only where their words would leave the requirement unclear, never as a habit.",
+    says: "When a goal, constraint, message to a helper or standing direction carries a requirement of the user's - a number, a limit or what it applies to - prefer their own words for it, in quotes; reword it only where their words would leave the requirement unclear, never as a habit.",
   },
   {
     rule: "what an escalation spawn carries over",
@@ -99,7 +99,7 @@ export default [
   {
     rule: "who merges a reviewed task once it passes and is green",
     home: "core",
-    says: "Green: the crewmate's merge card decides, never you; the app merges from it with autonomy on.",
+    says: "Green: the helper's merge card decides, never you; the app merges from it with autonomy on.",
   },
   {
     rule: "a note is a durable directive, never an intention or progress",
@@ -127,8 +127,8 @@ export default [
     says: "from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on this computer, or listed (one people shared, by its listing id)",
   },
   {
-    rule: "a filing left for the captain's Start carries one line on its Backlog row (#690's plan, part 2)",
+    rule: "a filing left for the user's Start carries one line on its Backlog row (#690's plan, part 2)",
     home: { tool: "update_task", parameter: "verdict" },
-    says: "One line for a filing left for the captain's Start: why it waits for their Start and what waiting costs. The captain reads it on its Backlog row.",
+    says: "One line for a filing left for the user's Start: why it waits for their Start and what waiting costs. The user reads it on its Backlog row.",
   },
 ] satisfies LedgerEntry[];

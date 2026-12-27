@@ -116,7 +116,7 @@ describe("programs (INF-799 piece 2)", () => {
     const starter = options.captainModel
       ? harness.supervisor.intake.plan({
           title: "Audit the meter",
-          intent: intentOf("Audit the meter; this should be done by a meter-9 crewmate."),
+          intent: intentOf("Audit the meter; this should be done by a meter-9 helper."),
           repoId: repo.id,
           startPolicy: "on-request",
           shape: { override_model_id: options.captainModel },
@@ -184,9 +184,7 @@ describe("programs (INF-799 piece 2)", () => {
       PROGRAM_WAIT,
     );
     expect(denied.tasks.graph.children(denied.program.id)).toEqual([]);
-    expect(denied.ops.join(" ")).toContain(
-      "the captain must request premium for the program first",
-    );
+    expect(denied.ops.join(" ")).toContain("the user must request premium for the program first");
     const allowed = await programHarness(script, 1, { premium: true });
     const part = await allowed.part(0);
     expect(part.shape).toMatchObject({
@@ -258,7 +256,7 @@ describe("programs (INF-799 piece 2)", () => {
       );
       expect(denied.tasks.graph.children(denied.program.id)).toEqual([]);
       expect(denied.ops.join(" ")).toContain(
-        "names meter-9, which is placed at premium; the captain must request premium for the program first",
+        "names meter-9, which is placed at premium; the user must request premium for the program first",
       );
       const allowed = await programHarness(script, 1, {
         premium: true,
@@ -886,7 +884,7 @@ describe("programs (INF-799 piece 2)", () => {
     const bound = h.ops.filter((line) => line.includes("reached its bound of"));
     expect(bound).toHaveLength(1);
     expect(bound[0]).toContain(
-      "on the captain's words raise it with update_task program_bound, or drop the program",
+      "on the user's words raise it with update_task program_bound, or drop the program",
     );
     expect(h.tasks.graph.children(h.program.id)).toHaveLength(1);
     expect(h.tasks.updateFields(h.program.id, { programBound: 2 }, "firstmate")).toEqual([
@@ -921,7 +919,7 @@ describe("programs (INF-799 piece 2)", () => {
     ["a null", null],
     ["an empty", ""],
   ])(
-    "reads %s returned branch as no branch, keeping the result (captain's N2 answer)",
+    "reads %s returned branch as no branch, keeping the result (user's N2 answer)",
     async (_name, empty) => {
       const h = await programHarness(
         `

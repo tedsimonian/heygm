@@ -1389,7 +1389,7 @@ describe("Settings -> Devices", () => {
       ssh: { state: "stopped", reason: "other-home" },
     };
     expect(sshStoppedLine(left)).toBe(
-      "sam@mini.local runs work for another GM now. Remove Mac mini here. Nothing changes there for the other first mate.",
+      "sam@mini.local runs work for another GM now. Remove Mac mini here. Nothing changes there for the other GM.",
     );
     const row = render({ devices: [left] });
     expect(row).not.toContain("reaches a computer that is not");

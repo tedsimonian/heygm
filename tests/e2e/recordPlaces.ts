@@ -53,7 +53,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 export const RECORD_PLACES = [
   "machine ties",
   "board build and push",
-  "first mate context",
+  "GM context",
   "ready sweep",
   "closed-task pass",
   "minute pass",
@@ -70,7 +70,7 @@ export type RecordPlace = (typeof RECORD_PLACES)[number];
 export const PLACE_LIMIT_CPU_MS: Record<RecordPlace, number> = {
   "machine ties": 10,
   "board build and push": 90,
-  "first mate context": 50,
+  "GM context": 50,
   "ready sweep": 110,
   "closed-task pass": 120,
   "minute pass": 250,
@@ -265,7 +265,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
     const places: Record<RecordPlace, () => unknown> = {
       "machine ties": () => tiedMachines(machine, ties),
       "board build and push": pushOne,
-      "first mate context": () => agent.buildContextBlock(),
+      "GM context": () => agent.buildContextBlock(),
       "ready sweep": () => supervisor.watch.sweepGates(now()),
       "closed-task pass": async () => {
         closedFiles.sweep();
@@ -285,7 +285,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
           (result as { taskIds: string[] }[]).map((tie) => tie.taskIds),
         )}`,
       "board build and push": (result) => `a ${result} byte frame`,
-      "first mate context": (result) => `${String(result).length} characters`,
+      "GM context": (result) => `${String(result).length} characters`,
       "ready sweep": () => `${tasks.listLive().length} live tasks`,
       "closed-task pass": (result) => `${result} held tasks`,
       "minute pass": () => `${tasks.listLive().length} live tasks`,

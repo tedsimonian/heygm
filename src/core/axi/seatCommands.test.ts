@@ -91,7 +91,7 @@ describe("the first mate's commands", () => {
   // a command adds is the captain's later ruling, after a round where a first mate on commands
   // closed a finished answer's task with its note still up: that sentence goes back.
   const ADDED: Record<string, string> = {
-    settle_task: " While a task's note is still on the captain's screen, leave the task open.",
+    settle_task: " While a task's note is still on the user's screen, leave the task open.",
   };
 
   it("say of each tool, in the list a first mate is served, that tool's own description whole", async () => {
@@ -360,7 +360,7 @@ describe("the first mate's commands", () => {
       /--short-title".*A new title without one drops the old.*at most 3 words and 24/,
     );
     expect(helps.get("heygm-task-axi create")).toMatch(
-      /--internal-step".*True when the captain did not ask for this work/,
+      /--internal-step".*True when the user did not ask for this work/,
     );
     const pointers = [...helps].flatMap(([words, help]) =>
       help
@@ -534,7 +534,7 @@ describe("the first mate's commands", () => {
   const WRITTEN = {
     title: "Teach how the rook moves in chess",
     "short-title": "Chess rook lesson",
-    goal: "Run a lesson teaching the captain how the rook moves in chess.",
+    goal: "Run a lesson teaching the user how the rook moves in chess.",
     "user-words": "Teach me how the rook moves in chess.",
     "personal-ui": true,
     shape: { ongoing: true, intelligence: "high" },
@@ -549,7 +549,7 @@ describe("the first mate's commands", () => {
         params: {
           title: "Teach how the rook moves in chess",
           short_title: "Chess rook lesson",
-          goal: "Run a lesson teaching the captain how the rook moves in chess.",
+          goal: "Run a lesson teaching the user how the rook moves in chess.",
           user_words: "Teach me how the rook moves in chess.",
           personal_ui: true,
           shape: { ongoing: true, intelligence: "high" },
@@ -646,13 +646,13 @@ describe("a line with a quote that never closes", () => {
   it("runs nothing, names where the quote opened and the apostrophe, and the forms that pass", async () => {
     const { ran, run } = await recording();
     const line =
-      "heygm-crew-axi steer --task-id INF-12 --message 'The captain's alpha is out, so start the fix'";
+      "heygm-crew-axi steer --task-id INF-12 --message 'The user's alpha is out, so start the fix'";
     const refusal = await run(line).catch((error: Error) => error.message);
     expect(refusal).toBe(
       [
         `This line has an unterminated quote, so nothing ran: the ' at character ${line.length} opens text that never closes, in …alpha is out, so start the fix'`,
-        "Single-quoted text ends at the next ', so the apostrophe in captain's ended it early, in … INF-12 --message 'The captain's alpha is out, so start the …",
-        `Put text that holds ' in double quotes, "like captain's", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
+        "Single-quoted text ends at the next ', so the apostrophe in user's ended it early, in …-id INF-12 --message 'The user's alpha is out, so start the …",
+        `Put text that holds ' in double quotes, "like user's", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
       ].join("\n"),
     );
     expect(ran).toEqual([]);
@@ -660,7 +660,7 @@ describe("a line with a quote that never closes", () => {
 
   it("runs the line once its text is in either form the refusal names", async () => {
     const { ran, run } = await recording();
-    const message = "The captain's alpha is out, so start the fix";
+    const message = "The user's alpha is out, so start the fix";
     await run(`heygm-crew-axi steer --task-id INF-12 --message "${message}"`);
     await run(
       `heygm-crew-axi steer --task-id INF-12 --message "$(cat <<'EOF'\n${message}\nEOF\n)"`,
@@ -675,14 +675,14 @@ describe("a line with a quote that never closes", () => {
   // so the quote left open is the double quote after it.
   it("names the apostrophe when the quote left open is a double quote after it", async () => {
     const { ran, run } = await recording();
-    const call = { task_id: "INF-12", message: "The captain's alpha is out, so start the fix" };
+    const call = { task_id: "INF-12", message: "The user's alpha is out, so start the fix" };
     const refusal = await run(`heygm-crew-axi steer --input '${JSON.stringify(call)}'`).catch(
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
-      /^This line has an unterminated quote, so nothing ran: the " at character 106 opens text that never closes, in /,
+      /^This line has an unterminated quote, so nothing ran: the " at character 103 opens text that never closes, in /,
     );
-    expect(refusal).toContain("the apostrophe in captain's ended it early");
+    expect(refusal).toContain("the apostrophe in user's ended it early");
     expect(ran).toEqual([]);
   });
 
@@ -700,7 +700,7 @@ describe("a line with a quote that never closes", () => {
   it("blames no apostrophe that sits inside double-quoted text", async () => {
     const { run } = await recording();
     const refusal = await run(
-      `heygm-crew-axi steer --task-id INF-12 --message "The captain's alpha" --why 'open`,
+      `heygm-crew-axi steer --task-id INF-12 --message "The user's alpha" --why 'open`,
     ).catch((error: Error) => error.message);
     expect(refusal).toMatch(/^This line has an unterminated quote, so nothing ran: the ' at /);
     expect(refusal).not.toContain("apostrophe");

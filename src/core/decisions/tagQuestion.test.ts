@@ -36,7 +36,7 @@ const TAGS = [
 const TASK = tagState({
   project: "heygm",
   title: "Reproduce the Windows unsupported Codex model error",
-  goal: "Reproduce why the first mate on the Windows PC picks a model its Codex account cannot use and fails, and find what differs from the Mac.",
+  goal: "Reproduce why the GM on the Windows PC picks a model its Codex account cannot use and fails, and find what differs from the Mac.",
 });
 
 const RUNTIME = { kind: "runtime" } as unknown as ModelRuntime;

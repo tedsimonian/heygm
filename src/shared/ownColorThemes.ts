@@ -23,7 +23,7 @@ import {
 export const THEME_COLOR_JOBS = {
   background: "the window's own color; every surface steps from it, and Dark or Light follows it",
   text: "words",
-  accent: "calm: done, links, the first mate's light",
+  accent: "calm: done, links, the GM's light",
   hot: "working and attention",
   danger: "errors",
   captain: "the person's own activity",

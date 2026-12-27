@@ -260,7 +260,7 @@ test("a call's voice picks, types and presses on the card in front, and presses 
       ]),
     });
     await expect.poll(() => voice.instructions()).toContain(cardInFront(FOOTER));
-    expect(voice.instructions()).toContain(`monday "Ask me Monday" (needs the captain's yes)`);
+    expect(voice.instructions()).toContain(`monday "Ask me Monday" (needs the user's yes)`);
   });
 
   await test.step("a reply goes into the card's thread marked as said on a call, and the card stays up", async () => {

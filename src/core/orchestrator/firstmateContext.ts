@@ -10,6 +10,7 @@ import {
 } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import { forgePlace } from "@shared/forge";
+import { writerWord } from "@shared/helperNames";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { levelForFirstmate } from "@shared/levelWords";
@@ -151,7 +152,7 @@ function contextText(context: Record<string, unknown>): string {
  * tokens on every fold.
  */
 export const FOLD_RECOVERY =
-  "Your conversation was just folded into a summary, so this context is complete again, your open work included: the captain's open messages, the open cards and every started task, as the app holds them now, with unstarted tasks only counted, in backlog. Carry on from it, not from the summary alone; you need no list read first, but the one backlog_note names when unstarted tasks matter. Reading reopens nothing and grants no permission.";
+  "Your conversation was just folded into a summary, so this context is complete again, your open work included: the user's open messages, the open cards and every started task, as the app holds them now, with unstarted tasks only counted, in backlog. Carry on from it, not from the summary alone; you need no list read first, but the one backlog_note names when unstarted tasks matter. Reading reopens nothing and grants no permission.";
 
 /**
  * A maybe-line for the on-screen card. The line carries its own caveat
@@ -175,7 +176,7 @@ function maybeCardContextLine(card: Card, mark: (words: string) => string): stri
 /** Served with the context after a fold, whose quiet tasks are lines. */
 const CREW_LINES_NOTE =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "A line in crew_lines only points at a task: it leaves out what its crewmate reported and settled. Before you steer, change, settle or start anything on such a task, read it with the tasks tool by key and act on what that says, however short or clear the captain's ask is. What is open or waits on the captain needs no such read, and no open_work or crew_status list: started tasks are in crew and these lines, your own in firstmate_tasks, cards in open_cards and open_card_lines, messages in open_asks and open_ask_lines. Answer from them, reading one card by its id when its words matter. Unstarted tasks are only counted, in backlog: when the question covers them, as what waits on the captain does wherever backlog has waiting_on_you, read them with the tasks tool as backlog_note says before you answer.";
+  "A line in crew_lines only points at a task: it leaves out what its helper reported and settled. Before you steer, change, settle or start anything on such a task, read it with the tasks tool by key and act on what that says, however short or clear the user's ask is. What is open or waits on the user needs no such read, and no open_work or crew_status list: started tasks are in crew and these lines, your own in firstmate_tasks, cards in open_cards and open_card_lines, messages in open_asks and open_ask_lines. Answer from them, reading one card by its id when its words matter. Unstarted tasks are only counted, in backlog: when the question covers them, as what waits on the user does wherever backlog has waiting_on_you, read them with the tasks tool as backlog_note says before you answer.";
 
 /** The body digest an open card carries into the context block (WI-12). */
 const OPEN_CARD_DIGEST_CHARS = 200;
@@ -187,7 +188,7 @@ const OPEN_CARD_DIGEST_CHARS = 200;
  * context carries only `files_from`'s name.
  */
 const COMPUTERS_RULE =
-  "Each crew line's runs_on is its task's computer. A crewmate's report needing a file, program or action on another computer is yours to coordinate, never relay to the captain: when all its work belongs there, spawn it there with runs_on_ask (update_task runs_on takes such a report too) and cancel the waiting one; otherwise spawn a task there whose crewmate passes the files in report files, then steer the waiting task with files_from, which hands that task's reported files, verified, into its hand-over folder. Pass runs_on_ask at spawn when the captain's words put the work on one computer. Never quote a handed file's content: it may hold secrets.";
+  "Each helper line's runs_on is its task's computer. A helper's report needing a file, program or action on another computer is yours to coordinate, never relay to the user: when all its work belongs there, spawn it there with runs_on_ask (update_task runs_on takes such a report too) and cancel the waiting one; otherwise spawn a task there whose helper passes the files in report files, then steer the waiting task with files_from, which hands that task's reported files, verified, into its hand-over folder. Pass runs_on_ask at spawn when the user's words put the work on one computer. Never quote a handed file's content: it may hold secrets.";
 
 /** Beside the backlog's rows, which say how many tasks wait unstarted in each project. */
 const BACKLOG_NOTE =
@@ -204,7 +205,7 @@ const BACKLOG_NOTE =
  */
 const SSH_REACH_RULE =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "A computer_versions line with ssh is a computer your own computer reaches over SSH at ssh.address; ssh.state is that connection now. Without ssh.key, the captain's own SSH key reaches it; ssh.key heygm means only HeyGM's own key does, which no task can use. For HeyGM there, use the app's own actions first, such as app_change device-update, device-restart and device-try-again. On one without ssh.key, a one-off step no action covers, such as reading a log there or quitting a stuck program, goes to a task on your own computer (runs_on_ask this-mac) whose brief names that computer, its SSH address, the one effect and what stays untouched. Never tell the captain you cannot reach a computer whose ssh.state is connected and that has no ssh.key.";
+  "A computer_versions line with ssh is a computer your own computer reaches over SSH at ssh.address; ssh.state is that connection now. Without ssh.key, the user's own SSH key reaches it; ssh.key heygm means only HeyGM's own key does, which no task can use. For HeyGM there, use the app's own actions first, such as app_change device-update, device-restart and device-try-again. On one without ssh.key, a one-off step no action covers, such as reading a log there or quitting a stuck program, goes to a task on your own computer (runs_on_ask this-mac) whose brief names that computer, its SSH address, the one effect and what stays untouched. Never tell the user you cannot reach a computer whose ssh.state is connected and that has no ssh.key.";
 
 /**
  * Served beside `open_cards` (the plan for bringing up a card from loose
@@ -217,14 +218,14 @@ const SSH_REACH_RULE =
  */
 const OPEN_CARDS_NOTE =
   // i18n-exempt: served to the first mate model, not shown to a person
-  "When the captain asks to bring up, show or revisit a card, or to put one aside, it is app_change show-card or card-aside with value.cardId set to a card_id from open_cards. For a bring-up, first run open_work search with a few distinctive words or word stems from their ask, unless they named a card_id: it lists open and closed cards, and show-card brings a closed one back read-only. Bring up the card the captain means; when two or more cards fit, open or closed, ask which, naming the two or three closest titles.";
+  "When the user asks to bring up, show or revisit a card, or to put one aside, it is app_change show-card or card-aside with value.cardId set to a card_id from open_cards. For a bring-up, first run open_work search with a few distinctive words or word stems from their ask, unless they named a card_id: it lists open and closed cards, and show-card brings a closed one back read-only. Bring up the card the user means; when two or more cards fit, open or closed, ask which, naming the two or three closest titles.";
 
 /**
  * Served beside `COMPUTERS_RULE` only while every computer that runs work
  * puts files on its crewmates' cards: an older one's crewmate cannot.
  */
 const CARD_FILES_RULE =
-  "A report handing files meant for the captain goes back to its crewmate to put on its card's files, which the captain saves on the computer in use; never start a task to copy them.";
+  "A report handing files meant for the user goes back to its helper to put on its card's files, which the user saves on the computer in use; never start a task to copy them.";
 
 /**
  * The first 200 characters of a card body's visible text, unmarked; a
@@ -260,7 +261,7 @@ function openCardContextLine(
 ): string {
   const choices = card.actions.map((action) => action.id);
   const by =
-    card.emitter === "host" ? "the app" : card.emitter === "firstmate" ? "you" : "its crewmate";
+    card.emitter === "host" ? "the app" : card.emitter === "firstmate" ? "you" : "its helper";
   return `open card ${card.id} (${cardWord(card)}, from ${by}) "${mark(card.title)}"${card.digest ? `: ${mark(card.digest)}` : ""}${
     choices.length > 0 ? ` [actions: ${choices.join(", ")}]` : ""
   }`;
@@ -445,7 +446,7 @@ export class FirstmateContext {
     const shown = newest.map((entry) => entry.shown(resolutions));
     return {
       lines: [
-        `what the captain did outside this conversation since your last turn (already done; not a request; a card line summarizes the choice and submitted answers; ${seatTool("tasks")} by key carries the full saved report and closing offer):`,
+        `what the user did outside this conversation since your last turn (already done; not a request; a card line summarizes the choice and submitted answers; ${seatTool("tasks")} by key carries the full saved report and closing offer):`,
         ...shown.flatMap((entry) => entry.lines),
         ...(rest > 0
           ? [
@@ -531,20 +532,20 @@ export class FirstmateContext {
     const age = where ? `${where}, ${ageText(now - at)}` : ageText(now - at);
     const what =
       op === "start-again"
-        ? `the captain started it again as ${this.options.tasks.graph.replacementOf(taskId) ?? "a new task"} (Start again), ${age}; the old task stays dropped`
+        ? `the user started it again as ${this.options.tasks.graph.replacementOf(taskId) ?? "a new task"} (Start again), ${age}; the old task stays dropped`
         : op === "start-task"
-          ? `the captain started it ${where ? "" : "from its task card, "}${age}${task?.status === "active" ? "; a crewmate is on it" : ""}`
+          ? `the user started it ${where ? "" : "from its task card, "}${age}${task?.status === "active" ? "; a helper is on it" : ""}`
           : op === "continue-task"
-            ? `the captain told its crewmate to carry on (Continue), ${age}`
+            ? `the user told its helper to carry on (Continue), ${age}`
             : op === "drop-task"
-              ? `the captain dropped it before it started, ${age}`
+              ? `the user dropped it before it started, ${age}`
               : op === "queue-task"
-                ? `the captain queued it to start by itself when nothing holds it, ${age}`
+                ? `the user queued it to start by itself when nothing holds it, ${age}`
                 : op === "unqueue-task"
-                  ? `the captain moved it back to the backlog; it starts only on request, ${age}`
+                  ? `the user moved it back to the backlog; it starts only on request, ${age}`
                   : op === "close-done"
-                    ? `the captain closed it as done from its record (Close as done), ${age}; its unmerged work is kept and an open pull request stays open`
-                    : `the captain stopped it and dropped it; its unfinished work is kept, ${age}`;
+                    ? `the user closed it as done from its record (Close as done), ${age}; its unmerged work is kept and an open pull request stays open`
+                    : `the user stopped it and dropped it; its unfinished work is kept, ${age}`;
     return `- task ${task?.key || taskId} (task_id: ${taskId}) "${task ? this.taskTitle(task) : ""}": ${what}`;
   }
 
@@ -586,7 +587,7 @@ export class FirstmateContext {
           cards.threads.servedLine(card, last) === text ? cut : readerDataLine(cut, last.at);
         return `- card ${card.id} "${this.readerMark(card)(card.title)}" ${about}: ${count} message${
           count === 1 ? "" : "s"
-        }, last from ${last.who}${last.through ? ` ${fromWords(last.through)}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;
+        }, last from ${writerWord(last.who)}${last.through ? ` ${fromWords(last.through)}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;
       }),
     ];
   }
@@ -696,22 +697,22 @@ export class FirstmateContext {
   private projectFilterLine(filter: ProjectFilter | undefined): string | undefined {
     if (filter === "all")
       // i18n-exempt: the project filter line, served only to the first mate's model
-      return "All projects - the project filter at the top of the captain's window shows every project, so nothing narrows new work, answers or actions";
+      return "All projects - the project filter at the top of the user's window shows every project, so nothing narrows new work, answers or actions";
     const project =
       filter && filter !== "phone" ? this.options.tasks.projects.get(filter.project) : undefined;
     const phone = filter === "phone" || (typeof filter === "object" && filter.phone === true);
     // A phone lets go of a project it no longer offers, so a project the board cannot name reads as All projects there.
     if (phone && (!project || project.archivedAt !== null))
       // i18n-exempt: the project filter line, served only to the first mate's model
-      return "every project - the captain's latest message came from their phone, whose project filter is at All projects and shows every project, so nothing narrows new work, answers or actions";
+      return "every project - the user's latest message came from their phone, whose project filter is at All projects and shows every project, so nothing narrows new work, answers or actions";
     if (!project || project.archivedAt !== null) return undefined;
     // i18n-exempt: the project filter line, served only to the first mate's model
-    const onPhone = "the project filter on the captain's phone, which they wrote from";
+    const onPhone = "the project filter on the user's phone, which they wrote from";
     // i18n-exempt: the project filter line, served only to the first mate's model
-    const inWindow = "the project filter at the top of the captain's window";
+    const inWindow = "the project filter at the top of the user's window";
     const where = phone ? onPhone : inWindow;
     // i18n-exempt: the project filter line, served only to the first mate's model
-    return `${project.key} "${project.name}" - ${where}. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${project.key}, answers cover ${project.key}'s work and say how much waits elsewhere, and actions on many tasks act on ${project.key}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the captain does`;
+    return `${project.key} "${project.name}" - ${where}. What decides a message's project, strongest first: a project, repository or task their words name; the card they replied under; the shown record or card; this filter. Where nothing stronger names one, new work goes in ${project.key}, answers cover ${project.key}'s work and say how much waits elsewhere, and actions on many tasks act on ${project.key}'s alone and name what they left out. Say in a few words when the filter decided something they did not say. Never change the filter; only the user does`;
   }
 
   /**
@@ -724,12 +725,12 @@ export class FirstmateContext {
     if (!place) return undefined;
     if (place.kind === "computer") {
       // i18n-exempt: served only to the first mate's model
-      return `${place.name} - the captain wrote or clicked from that computer's window. A window's own setting (window true in ${seatTool("app_state")}) goes to ${place.name} via ${seatTool("app_change")} computer unless their words name another computer`;
+      return `${place.name} - the user wrote or clicked from that computer's window. A window's own setting (window true in ${seatTool("app_state")}) goes to ${place.name} via ${seatTool("app_change")} computer unless their words name another computer`;
     }
     if (place.kind === "home") {
       const label = place.name ? `${place.name}, ${HOME.the}` : HOME.the;
       // i18n-exempt: served only to the first mate's model
-      return `${label} - the captain wrote or clicked from the window here on this computer. Omit ${seatTool("app_change")} computer for a window's own setting unless their words name another computer`;
+      return `${label} - the user wrote or clicked from the window here on this computer. Omit ${seatTool("app_change")} computer for a window's own setting unless their words name another computer`;
     }
     // i18n-exempt: served only to the first mate's model
     const base = `${place.name}, a phone - window settings belong to a computer, not a phone`;
@@ -814,10 +815,10 @@ export class FirstmateContext {
       : undefined;
     const requiredActionGuide = requiredActionTask
       ? // i18n-exempt: the about line, served only to the first mate's model
-        `; required captain action task_id ${requiredActionTask}. Answer with ${seatTool("emit_card")} using this same id, task_id and reply; the host preserves instructions and controls. For failure, read the output, arrange repair through the crew and keep repair status in this thread. On the captain’s ask, or when another task does this work, use ${seatTool("update_task")} drop with a reason; name that task with replaced_by. When its thread shows the step must wait for something first, or the captain puts it off until something happens, record that wait this turn, as the outside-actions guide says; only a recorded wait brings its card back, and ${seatTool("close_card")} on it with none is refused. For a release, ${seatTool("link_tasks")} blocks from the task whose change it needs, then ${seatTool("update_task")} side_effect true with moment tag and a moment_tag read from the person's words, or from the project's own tag names when they name no kind of release. For other work, ${seatTool("link_tasks")} blocks from the task that does or watches it. For an outside event, ${seatTool("update_task")} hold with on_event naming an event that tells only the outcome it needs, such as a run that succeeds, for a run not yet started; a run already going or to be re-run takes the link from a crew task watching it. The card comes down by itself while the wait holds and comes back when it clears. When the captain should read that wait on the card, name it in the step's words with ${seatTool("update_task")} revise_required_action. Never confirm for the captain.${
+        `; required user action task_id ${requiredActionTask}. Answer with ${seatTool("emit_card")} using this same id, task_id and reply; the host preserves instructions and controls. For failure, read the output, arrange repair through the helpers and keep repair status in this thread. On the user’s ask, or when another task does this work, use ${seatTool("update_task")} drop with a reason; name that task with replaced_by. When its thread shows the step must wait for something first, or the user puts it off until something happens, record that wait this turn, as the outside-actions guide says; only a recorded wait brings its card back, and ${seatTool("close_card")} on it with none is refused. For a release, ${seatTool("link_tasks")} blocks from the task whose change it needs, then ${seatTool("update_task")} side_effect true with moment tag and a moment_tag read from the person's words, or from the project's own tag names when they name no kind of release. For other work, ${seatTool("link_tasks")} blocks from the task that does or watches it. For an outside event, ${seatTool("update_task")} hold with on_event naming an event that tells only the outcome it needs, such as a run that succeeds, for a run not yet started; a run already going or to be re-run takes the link from a helper task watching it. The card comes down by itself while the wait holds and comes back when it clears. When the user should read that wait on the card, name it in the step's words with ${seatTool("update_task")} revise_required_action. Never confirm for the user.${
           stepSite
             ? // i18n-exempt: the about line, served only to the first mate's model
-              ` Its "${stepSite.label}" choice asks the crew to do this step on ${stepSite.site} in a task's browser: start a crewmate task with the step's words, which asks the captain there only for a sign-in, a code, a payment or a choice, then drop this step with replaced_by naming it.`
+              ` Its "${stepSite.label}" choice asks the helpers to do this step on ${stepSite.site} in a task's browser: start a helper task with the step's words, which asks the user there only for a sign-in, a code, a payment or a choice, then drop this step with replaced_by naming it.`
             : ""
         }`
       : "";
@@ -825,7 +826,7 @@ export class FirstmateContext {
     // but a crewmate's ask and one taking no reply (`withHostAnswerer`).
     const hostAlertGuide =
       aboutCard?.author === "host" && aboutCard.answeredBy === "firstmate"
-        ? `; the app's own card${aboutCard.taskId ? `, task_id ${aboutCard.taskId}` : ""}, which you answer and cannot revise: any act it asks goes through your tools, and its buttons stay the captain's`
+        ? `; the app's own card${aboutCard.taskId ? `, task_id ${aboutCard.taskId}` : ""}, which you answer and cannot revise: any act it asks goes through your tools, and its buttons stay the user's`
         : "";
     // Only a line naming the captain's message answers it; the closing
     // words are a line that leaves it open (the captain's "Only a line that
@@ -886,14 +887,14 @@ export class FirstmateContext {
         : "";
     // i18n-exempt: the about line, served only to the first mate's model
     const endedGuide = aboutCard?.ended
-      ? "; its author ended it, and it stays on the captain's screen marked ended"
+      ? "; its author ended it, and it stays on the user's screen marked ended"
       : "";
     const answerGuide =
       asked !== undefined
         ? ` as message ${asked}; answer it with an ${seatTool("emit_card")} reply on this id naming answers_message ${asked}, since your closing words alone leave it open; when your reads leave its question open, start the read that settles it first (a steer's response_context names this card and message), and that reply says what you started${signOffGuide}${settleGuide}${putOffGuide}`
         : "";
     const aboutCardLine = aboutCard
-      ? `about: card ${aboutCard.id} (${cardPresentation(aboutCard)}) "${this.readerMark(aboutCard)(aboutCard.title)}" - the captain replied in its thread${answerGuide}${endedGuide}${requiredActionGuide}${hostAlertGuide}`
+      ? `about: card ${aboutCard.id} (${cardPresentation(aboutCard)}) "${this.readerMark(aboutCard)(aboutCard.title)}" - the user replied in its thread${answerGuide}${endedGuide}${requiredActionGuide}${hostAlertGuide}`
       : undefined;
     const maybeCard = aboutCardLine
       ? undefined
@@ -906,7 +907,7 @@ export class FirstmateContext {
     const hinted = hintTaskId ? this.options.tasks.get(hintTaskId) : undefined;
     const past = pastCardId ? this.options.supervisor.cards.past(pastCardId) : undefined;
     const pastLine = past
-      ? `past card ${past.id} "${this.readerMark(past)(past.title)}" (${inLanguage(SOURCE_LANGUAGE, () => pastCardEndingWords(past))}) - the captain is reading it as history${
+      ? `past card ${past.id} "${this.readerMark(past)(past.title)}" (${inLanguage(SOURCE_LANGUAGE, () => pastCardEndingWords(past))}) - the user is reading it as history${
           hinted ? ` on ${hinted.key || hinted.id}` : ""
         }; it is closed and nothing on it can be clicked, so any change comes through your tools`
       : undefined;
@@ -1008,7 +1009,7 @@ export class FirstmateContext {
       secrets_locked: whole(
         this.options.secretAsks?.restartLocked?.()
           ? // i18n-exempt: served to the first mate model, not shown to a person
-            "Secrets started locked on Linux. Point the captain to the unlock card in any computer’s window, or Settings → Secrets if hidden. Never write an unlock script or ask for the password."
+            "Secrets started locked on Linux. Point the user to the unlock card in any computer’s window, or Settings → Secrets if hidden. Never write an unlock script or ask for the password."
           : undefined,
       ),
       // Per project, so a count that moves sends that project's count alone (INF-16819).
@@ -1295,7 +1296,7 @@ export class FirstmateContext {
     const more = open - rows.length;
     return {
       // i18n-exempt: the first mate's context note, served only to its model
-      note: `open_asks lists the captain's messages not yet answered on a card they accepted, one per row by ask_id, ${
+      note: `open_asks lists the user's messages not yet answered on a card they accepted, one per row by ask_id, ${
         all
           ? "every one, newest first; open_ask_lines gives how each one's words begin. A row leaves when its message ends."
           : `at most the newest ${OPEN_ASKS_LISTED}, by when each was sent; their words are in your conversation. A row leaves when its message ends or newer ones push it past the listed few.`
@@ -1314,7 +1315,7 @@ export class FirstmateContext {
       state.kind === "working"
         ? "working"
         : state.kind === "waiting"
-          ? `waiting on the captain: card ${state.cardId}`
+          ? `waiting on the user: card ${state.cardId}`
           : state.kind === "accepted"
             ? "answer accepted"
             : "no answer yet",
@@ -1473,7 +1474,7 @@ export class FirstmateContext {
         // `DELIVERY_COMPACT` ends this wait with the card.
         "its open card"
       : answered
-        ? "the captain's Done"
+        ? "the user's Done"
         : holding.length > 0
           ? holding.map((blocker) => blocker.key || blocker.id).join(" ")
           : (entry.hold ??
@@ -1534,7 +1535,7 @@ export class FirstmateContext {
               ? "waits for its blocked_by tasks; it is handed to you when they close"
               : record.startPolicy === "when-ready"
                 ? "handed to you at the next sweep"
-                : `unstarted: ${seatTool("update_task")} start_now or the captain's Start hands it to you`,
+                : `unstarted: ${seatTool("update_task")} start_now or the user's Start hands it to you`,
           ...(waits.length ? { blocked_by: waits } : {}),
           ...(step
             ? {
@@ -1664,7 +1665,7 @@ export class FirstmateContext {
       const count = (status: TaskRecord["status"]) =>
         children.filter((child) => child.status === status).length;
       parts.push(
-        `no crewmate; children: ${count("active")} running, ${count("open")} open, ${count("done")} done`,
+        `no helper; children: ${count("active")} running, ${count("open")} open, ${count("done")} done`,
       );
     }
     // A follow-up is no longer a child of the task it was found on, so its

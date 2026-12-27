@@ -75,7 +75,7 @@ describe("a computer that cannot reach the provider", () => {
     await failTurn(crew[2] as FakeCrewmate, three, NO_DNS);
 
     expect(failedWakes(ops)).toEqual([
-      `[fm-op] crewmate 1's turn on task ${one} "Merge cards" failed at the provider: ${NO_DNS}. This computer could not reach the provider. The other open crewmates there wait on it too: task ${two} "Test audit", task ${three} "Docs pass". Until a turn there goes through, a crewmate's turn there that fails to reach the provider wakes you no more, and each failure stays on its task's timeline; the first turn there that goes through wakes you once, naming the crewmates that go on. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
+      `[fm-op] helper 1's turn on task ${one} "Merge cards" failed at the provider: ${NO_DNS}. This computer could not reach the provider. The other open helpers there wait on it too: task ${two} "Test audit", task ${three} "Docs pass". Until a turn there goes through, a helper's turn there that fails to reach the provider wakes you no more, and each failure stays on its task's timeline; the first turn there that goes through wakes you once, naming the helpers that go on. Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. You will hear when it answers again, and if it is still failing in 15 minutes. You can still steer or interrupt it.`,
     ]);
     expect(tasks.timeline(two).some((event) => event.text === `hit a problem: ${NO_CONNECT}`)).toBe(
       true,
@@ -111,7 +111,7 @@ describe("a computer that cannot reach the provider", () => {
     await sweepWhenDue(harness, two);
     await endTurn(crew[1] as FakeCrewmate, two, "Carried on with the audit.");
     expect(backWakes(ops)).toEqual([
-      `[fm-op] crewmate 2 on task ${two} "Test audit" reached the provider again from this computer, so its lost connection is over. The kept guidance of the other crewmates that failed there goes out now: task ${one} "Merge cards", task ${three} "Docs pass". Their own recoveries wake you no more. A failure to reach the provider there wakes you again.`,
+      `[fm-op] helper 2 on task ${two} "Test audit" reached the provider again from this computer, so its lost connection is over. The kept guidance of the other helpers that failed there goes out now: task ${one} "Merge cards", task ${three} "Docs pass". Their own recoveries wake you no more. A failure to reach the provider there wakes you again.`,
     ]);
     for (const id of [one, three])
       expect(inbox.allFor(id).every((row) => row.nextAttemptAt === null)).toBe(true);
@@ -150,7 +150,7 @@ describe("a computer that cannot reach the provider", () => {
 
     await endTurn(crew[1] as FakeCrewmate, two, "Carried on with the audit.");
     expect(backWakes(ops)).toEqual([
-      `[fm-op] crewmate 2 on task ${two} "Test audit" reached the provider again from this computer, so its lost connection is over. The kept guidance of the other crewmates that failed there goes out now: task ${one} "Merge cards", task ${three} "Docs pass". Their own recoveries wake you no more. A failure to reach the provider there wakes you again.`,
+      `[fm-op] helper 2 on task ${two} "Test audit" reached the provider again from this computer, so its lost connection is over. The kept guidance of the other helpers that failed there goes out now: task ${one} "Merge cards", task ${three} "Docs pass". Their own recoveries wake you no more. A failure to reach the provider there wakes you again.`,
     ]);
     await settle();
     expect((crew[2] as FakeCrewmate).promptCalls).toHaveLength(prompts + 1);

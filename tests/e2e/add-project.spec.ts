@@ -293,7 +293,7 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`; the tools' results. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
-  if (!launched.mockProvider) throw new Error("Asking Firstmate needs the mock provider");
+  if (!launched.mockProvider) throw new Error("Asking GM needs the mock provider");
   await waitForFirstmateIdle(launched.page);
   const answer = launched.mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),

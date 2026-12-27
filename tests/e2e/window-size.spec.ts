@@ -886,7 +886,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
     // The input's width, and so its lines, follow what the rails ask for.
     await resizeWindow(app, page, { width: 1000, height: 980 });
     await input.fill(
-      "A longer message for the first mate that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
+      "A longer message for the GM that wraps onto a second line and then a third line, as a person types a fuller request into the message box.",
     );
     await expectFoldedAndStill();
     await capture(launched, "full-rail-long-message.png");
@@ -965,7 +965,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
     // A slash command's hint, then a message past one line.
     for (const [name, words] of [
       ["slash", "/feedback "],
-      ["two-lines", "A longer message for the first mate that wraps onto a second line."],
+      ["two-lines", "A longer message for the GM that wraps onto a second line."],
     ] as const) {
       await promptInput(page).fill(words);
       if (name === "slash")

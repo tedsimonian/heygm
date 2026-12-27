@@ -708,7 +708,7 @@ describe("the connection serves the core to paired devices", () => {
     wake = "other";
     expect(
       (await change.run({ action: "device-invite", value: {}, evidence: "a report" })).text,
-    ).toContain("stays with the captain");
+    ).toContain("stays with the user");
     expect(offered).toHaveLength(1);
     wake = "captain";
 
@@ -1016,7 +1016,7 @@ describe("a first mate started by a command, controlled from another computer", 
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-command-note",
-      "A note from a command's first mate",
+      "A note from a command's GM",
       "A note body.",
     );
     await waitFor(() =>

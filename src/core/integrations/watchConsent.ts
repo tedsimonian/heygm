@@ -36,7 +36,7 @@ export function watchConsent(
   if (reach.off?.includes(spec.name))
     return {
       // i18n-exempt: served to the first mate in English
-      off: `${name}'s action ${spec.name} is off. The captain turns it on in Settings → Integrations.`,
+      off: `${name}'s action ${spec.name} is off. The user turns it on in Settings → Integrations.`,
     };
   const denied = reach.denied(spec);
   if (denied) return { off: denied };

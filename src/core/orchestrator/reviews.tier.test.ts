@@ -85,7 +85,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         validation: {
           kind: "plan",
           previousRevision: 0,
-          reason: "The press count is what the captain asked for.",
+          reason: "The press count is what the user asked for.",
           scenarios: [
             {
               id: "count-press",
@@ -136,7 +136,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   });
 
   it.each([false, true])(
-    "exact shared effect requires a captain click or a current project direction heard from the captain (direction: %s)",
+    "exact shared effect requires a user click or a current project direction heard from the user (direction: %s)",
     async (direction) => {
       const repo = gitRepo();
       try {
@@ -166,7 +166,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           id: "shared-proof",
           scope: view.id,
           text: sharedProof,
-          reason: "Captain's standing consent",
+          reason: "User's standing consent",
         });
         repos.configure(view.id, { delivery: "direct-pr" });
         const { taskId } = await supervisor.intake.commission({
@@ -284,24 +284,20 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
             report("The direction covers this write.", undefined, {
               validation: { kind: "request", request },
             }),
-          ).rejects.toThrow("heard from the captain");
+          ).rejects.toThrow("heard from the user");
           expect(tasks.get(taskId)?.delivery?.liveValidation?.permissions).toHaveLength(0);
           knowledge?.directions.change({
             op: "revise",
             id: "d:shared-proof",
             expectedRevision: 1,
             text: sharedProof,
-            reason: "The captain said it in their own words.",
+            reason: "The user said it in their own words.",
             heard: { from: "turn" },
           });
         }
-        await report(
-          "The proposed write needs code review and the captain's approval.",
-          undefined,
-          {
-            validation: { kind: "request", request },
-          },
-        );
+        await report("The proposed write needs code review and the user's approval.", undefined, {
+          validation: { kind: "request", request },
+        });
         const offer = () =>
           specs[0]!.onCard!({
             id: "shared-validation",
@@ -330,7 +326,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           effects: [request.id],
         });
         await specs[1]!.onReport!(
-          "verdict: blocked\nCode is clear; the required action awaits the captain and live proof.\nrisk: medium",
+          "verdict: blocked\nCode is clear; the required action awaits the user and live proof.\nrisk: medium",
           undefined,
           {
             validation: {
@@ -354,18 +350,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         );
         await supervisor.steer.steerCrewmate(
           taskId,
-          "Ask the captain about this exact cleared effect.",
+          "Ask the user about this exact cleared effect.",
         );
         await tick();
         if (direction) {
           await expect(offer()).rejects.toThrow("without a card");
         } else {
           const cardId = String(await offer());
-          await reportTurn(
-            builder,
-            taskId,
-            "The scoped validation question waits for the captain.",
-          );
+          await reportTurn(builder, taskId, "The scoped validation question waits for the user.");
           expect(() => supervisor.cardActions.act(cardId, "approve", "frame")).toThrow();
           expect(tasks.get(taskId)?.delivery?.liveValidation?.permissions[0]?.state).toBe(
             "requested",
@@ -515,7 +507,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           evidence: [],
         },
       });
-      await report("The specific required gap needs the captain's decision.", undefined, {
+      await report("The specific required gap needs the user's decision.", undefined, {
         validation: {
           kind: "request",
           request: {
@@ -553,7 +545,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           ],
         }),
       );
-      await reportTurn(builder, taskId, "The device check stays held until the captain answers.");
+      await reportTurn(builder, taskId, "The device check stays held until the user answers.");
       // INF-878, approved B: consent stays open; the record starts closed with separate items.
       const gapBody = parseDocument(cards().find((card) => card.id === cardId)!.body);
       const panel = DomUtils.findOne(
@@ -609,7 +601,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         effects: [],
         omitted: [],
         verdict: "inconclusive" as const,
-        reason: "The device remains unavailable; the captain decides the specific exception.",
+        reason: "The device remains unavailable; the user decides the specific exception.",
       };
       await specs[1]!.onReport!("verdict: pass\nrisk: low", undefined, { validation: judgment });
       await reportTurn(reviewer, reviewId, "verdict: pass\nrisk: low");
@@ -631,7 +623,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await reportTurn(
         builder,
         taskId,
-        "The captain granted the recorded exception; re-review this validation state.",
+        "The user granted the recorded exception; re-review this validation state.",
       );
       // The host returns the granted exception to the same reader at the
       // same head and proof revision, but the new validation state.
@@ -857,7 +849,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         validation: {
           kind: "plan",
           previousRevision: 0,
-          reason: "The captain asked which workflows each pull request starts.",
+          reason: "The user asked which workflows each pull request starts.",
           scenarios: checks.map(([id, action]) => ({
             id,
             source: "Prove which workflows each pull request starts.",
@@ -1275,7 +1267,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         shape: { review_of: builderId },
       });
       await tick();
-      await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "One finding for the captain.", {
+      await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "One finding for the user.", {
         code: "findings",
         findings: [
           {
@@ -1376,7 +1368,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(ops.slice(beforeChoice)).toEqual([]);
       // The builder is in its delivery turn, so the choice is steered into it.
       const decided = receivedBy(builder).split("Host handoff from").at(-1) ?? "";
-      expect(decided).toContain('The captain chose "Change it" on "Keep the Later copy?".');
+      expect(decided).toContain('The user chose "Change it" on "Keep the Later copy?".');
       expect(decided).toContain(REVIEW_HANDOFF_NEXT.decided);
       expect(receivedBy(builder)).not.toContain(REVIEW_HANDOFF_NEXT.decision);
     } finally {

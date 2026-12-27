@@ -178,7 +178,7 @@ function repairMove(change: string, body: string, results: string[]): ScenarioAn
           newBase: versions.at(-2) ?? "",
           impact: "changed-work",
           changedPaths: [`${change}.txt`],
-          evidence: `The repair rewrites the ${change} file the captain approved.`,
+          evidence: `The repair rewrites the ${change} file the user approved.`,
           validation: `Read the ${change} file at the new version.`,
         },
       },

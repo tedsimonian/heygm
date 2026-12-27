@@ -60,7 +60,7 @@ const pi = (name: string, input: (asks: number) => object): Writer => ({
 });
 const command = (asks: number) => Array.from({ length: asks }, () => ASK).join("; ");
 const WRITERS: Record<string, Writer> = {
-  "a crewmate's Pi session": pi("bash", (asks) => ({ command: command(asks) })),
+  "a helper's Pi session": pi("bash", (asks) => ({ command: command(asks) })),
   "a Claude transcript": {
     call: (asks) =>
       line({
@@ -82,7 +82,7 @@ const WRITERS: Record<string, Writer> = {
         toolUseResult: { stdout: text, stderr: "", interrupted: false },
       }),
   },
-  "the first mate's Pi session": pi("use_integration", () => ({
+  "the GM's Pi session": pi("use_integration", () => ({
     name: "Google",
     action: "read_message",
   })),
@@ -117,8 +117,7 @@ function deleted(saved: string): { saved: string; replaced: number } {
 
 describe.each(Object.entries(WRITERS))("deleting again from %s", (name, writer) => {
   // `use_integration` asks once, and its answer is that call's alone.
-  const holds = (parts: readonly Part[]) =>
-    name !== "the first mate's Pi session" || asksOf(parts) === 1;
+  const holds = (parts: readonly Part[]) => name !== "the GM's Pi session" || asksOf(parts) === 1;
 
   it("finds nothing after a delete, which took every word of Google's and kept the command's own lines beside fenced answers", () => {
     const cases = answers(3).filter(holds);

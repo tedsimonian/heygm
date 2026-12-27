@@ -83,11 +83,11 @@ function decision(overrides: Partial<EmittedCard> = {}): EmittedCard {
 
 /** The Sep 14 crewmate note that answered "what's our definition of delivered". */
 const DELIVERED_NOTE = [
-  "<p>Keep delivered. Neither idle nor waiting is a better stored status for a task whose crewmate stopped with work on its branch.</p>",
+  "<p>Keep delivered. Neither idle nor waiting is a better stored status for a task whose helper stopped with work on its branch.</p>",
   ...Array.from(
     { length: 14 },
     (_, index) =>
-      `<p>Finding ${index + 1}: closeRecord sets delivered when the crewmate stops, finish runs, and the worktree still holds the branch; the board then shows the row until someone lands, merges, or discards it, which is why the row lingers after the crewmate is gone.</p>`,
+      `<p>Finding ${index + 1}: closeRecord sets delivered when the helper stops, finish runs, and the worktree still holds the branch; the board then shows the row until someone lands, merges, or discards it, which is why the row lingers after the helper is gone.</p>`,
   ),
   "<p>Want me to file that as a follow-up, or is FI3-62 the right place?</p>",
 ].join("");
@@ -442,7 +442,7 @@ describe("lintCardShape (both boundaries)", () => {
       ],
       [
         "What watching the run means",
-        "<p>Watching the run is the crewmate's job until CI is green.</p>",
+        "<p>Watching the run is the helper's job until CI is green.</p>",
       ],
       [
         "Why the check is still pending",
@@ -1447,7 +1447,7 @@ describe("lintFirstmateCard", () => {
       typedTurn,
     );
     expect(refusal).toMatch(
-      /^task t58 already has its crewmate's card "PR 58 is ready" \(card-t58-3\) on screen\. When this card answers the message the captain typed to you, send it again with answering true: a line on that card does not answer that message\. Otherwise write on that card instead of a second one beside it: /,
+      /^task t58 already has its helper's card "PR 58 is ready" \(card-t58-3\) on screen\. When this card answers the message the user typed to you, send it again with answering true: a line on that card does not answer that message\. Otherwise write on that card instead of a second one beside it: /,
     );
     expect(refusal).toContain("emit_card with id card-t58-3");
   });

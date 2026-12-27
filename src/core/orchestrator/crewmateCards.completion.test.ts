@@ -394,7 +394,7 @@ describe("a crewmate's own completion card clears the standing CI gate first", (
     );
     await expect(refused).rejects.toThrow(/no open pull request was found/);
     await expect(refused).rejects.toThrow(
-      "The captain's reply in your card's thread is still unanswered: answer it now with reply",
+      "The user's reply in your card's thread is still unanswered: answer it now with reply",
     );
     specs[0]?.onReply?.({
       cardId: card.id,
@@ -808,7 +808,7 @@ describe("a refused completion card is a fact the Firstmate reads (FI3-401)", ()
 
     await reportTurn(crewmate, taskId, "Completion card emitted.");
     expect(ops).toEqual([
-      `[fm-op] crewmate 1 reported on task ${taskId} "Ship the fix": Completion card emitted. The host refused its merge card "Ready to merge" at ${at}: no open pull request was found for its branch. That card did not reach the captain, and no card of its is on the captain's screen.`,
+      `[fm-op] helper 1 reported on task ${taskId} "Ship the fix": Completion card emitted. The host refused its merge card "Ready to merge" at ${at}: no open pull request was found for its branch. That card did not reach the user, and no card of its is on the user's screen.`,
     ]);
     expect(ledgerFacts.at(-1)).toMatchObject({
       kind: "report",
@@ -837,7 +837,7 @@ describe("a refused completion card is a fact the Firstmate reads (FI3-401)", ()
     expect(supervisor.facts.crewStatus(taskId)[0]?.cardRefused).toBeUndefined();
     await reportTurn(crewmate, taskId, "Completion card emitted.");
     expect(ledger.at(-1)).not.toContain("refused");
-    expect(ledger.at(-1)).toContain("Its card on the captain's screen:");
+    expect(ledger.at(-1)).toContain("Its card on the user's screen:");
   });
 
   it("records a picture refusal before the host sees the card", async () => {

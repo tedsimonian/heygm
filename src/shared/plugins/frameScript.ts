@@ -937,7 +937,7 @@ ${FRAME_FORM_SCRIPT}
   // them, so the window can tell whether every fact fits beside the buttons.
   // Laid out at that width for the moment of the reading: a state cut by an
   // ellipsis or wrapped to a second line reads whole. None for facts that say
-  // why something needs the captain, which take lines of their own.
+  // why something needs the user, which take lines of their own.
   function factsLine() {
     var strip = document.querySelector("body > .inf-facts:only-child");
     if (!strip || !strip.querySelector(".inf-foot-line")) return undefined;

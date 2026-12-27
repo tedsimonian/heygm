@@ -221,7 +221,7 @@ describe("plainProblem", () => {
     const story = softHoldWords("story", "firstmate");
     const cases: Array<[string, string]> = [
       [
-        `the crewmate is waiting on the captain: merge the change. ${decisions}`,
+        `the helper is waiting on the user: merge the change. ${decisions}`,
         m.settleHoldCrewmateWaiting(),
       ],
       [
@@ -240,7 +240,7 @@ describe("plainProblem", () => {
   it("names every other refusal of the last look, by its opening or by its hold's kind", () => {
     const decisions = softHoldWords("decisions", "firstmate");
     const cases: Array<[string, string]> = [
-      [`the task is parked on the captain. ${decisions}`, m.settleHoldDecision()],
+      [`the task is parked on the user. ${decisions}`, m.settleHoldDecision()],
       [`the task is waiting for your plan's allowance. ${decisions}`, m.settleHoldAllowance()],
       [`the task is waiting for its scheduled continuation. ${decisions}`, m.settleHoldScheduled()],
       ["the task closed", m.settleHoldClosed()],

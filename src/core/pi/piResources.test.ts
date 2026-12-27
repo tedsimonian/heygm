@@ -149,9 +149,9 @@ describe("selective filing reaches every agent that acts on it", () => {
     expect(core).toContain("Search tasks first; drop a repeat as covered");
     // #690's plan, part 2: a filing stays planned only for the captain's call.
     expect(core).toContain(
-      "start or queue one you would start yourself (update_task start_now, or start_policy when-ready with blocked_by), leave one planned with a verdict and priority only for the captain's call",
+      "start or queue one you would start yourself (update_task start_now, or start_policy when-ready with blocked_by), leave one planned with a verdict and priority only for the user's call",
     );
-    expect(core).toContain("Optional ideas stay unfiled unless the captain picks them");
+    expect(core).toContain("Optional ideas stay unfiled unless the user picks them");
     expect(core).toContain("offer worthwhile choices on one decision card.");
     // A captain's merge wakes the first mate only when it fails or frees work
     // only a start begins (INF-834's friction 7), so a covered task is linked
@@ -165,7 +165,7 @@ describe("selective filing reaches every agent that acts on it", () => {
       "naming each key checked, its fate and those unchecked",
     );
     expect(updateParameters.properties.verdict?.description).toContain(
-      "why it waits for their Start and what waiting costs. The captain reads it on its Backlog row.",
+      "why it waits for their Start and what waiting costs. The user reads it on its Backlog row.",
     );
     expect(updateParameters.properties.reason?.description).toContain("covered by its key");
   });
@@ -210,7 +210,7 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   const builderBasis = renderBasisSection({
     key: "FM3K-7",
     title: "Plan the meter",
-    outcome: "Two directions; the captain chose B.",
+    outcome: "Two directions; the user chose B.",
     choice: "Approve and build",
     answers: ['- look: {"tiltDeg":57}, changed'],
   });
@@ -254,7 +254,7 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   it("tells every agent what authorizes implementation and what does not", () => {
     reaches(
       [
-        "The captain's Approve and build submits the current values, including unchanged defaults, and authorizes implementation, not merging",
+        "The user's Approve and build submits the current values, including unchanged defaults, and authorizes implementation, not merging",
         "No prior capture or second approval is required.",
         "explicit build or ship words authorize implementation",
         "without another approval click",
@@ -288,9 +288,9 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
         "the host starts each as its prerequisites clear",
         // INF-3170: the builder fixes its own work's failures without a second approval.
         "It authorizes no credential command, permission change, merge, or repair outside the approved work; fixing the approved work's own failures is part of building it.",
-        "Backlog (on-request) waits for the captain's word",
+        "Backlog (on-request) waits for the user's word",
         "do not requeue a piece they moved there without fresh authorization",
-        "At a captain-only action, its crewmate asks on a card",
+        "At a captain-only action, its helper asks on a card",
         "design-only limits even a filed build",
         "Start bounded work only when the settled scope authorizes it.",
       ],
@@ -317,7 +317,7 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   it("tells each builder how to acknowledge the chosen result", () => {
     reaches(
       [
-        "A planner never edits product code: on an approval by reply it reports the approval words and current settings with needs_firstmate, for the first mate to start implementation grounded on its answer",
+        "A planner never edits product code: on an approval by reply it reports the approval words and current settings with needs_firstmate, for the GM to start implementation grounded on its answer",
       ],
       ["planner"],
     );
@@ -338,7 +338,7 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
       'titled "Build the saved plan: …", with the plan as basis, the implement constraint',
       "never a second, and with no card or reminder",
       "Abandon files nothing.",
-      "The captain's Start on a saved build, or their words to build it, authorizes it",
+      "The user's Start on a saved build, or their words to build it, authorizes it",
       "its basis's Save and defer choice is not a refusal",
     ];
     for (const [name, served] of roles.firstmate) {
@@ -354,17 +354,17 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   it("serves only the reader-specific rules to the reader that acts on them", () => {
     const firstmateOnly = [
       "reuses the plan's planned successor, or else files one with create_task",
-      "Once implementation is authorized, the first mate starts the builder",
-      "Before filing or starting, the first mate reconciles the built-on work",
+      "Once implementation is authorized, the GM starts the builder",
+      "Before filing or starting, the GM reconciles the built-on work",
       "record link_tasks blocks from it to the successor",
-      "the first mate emits the question on the open parent or successor",
+      "the GM emits the question on the open parent or successor",
       "then call update_task start_now separately in this same turn",
     ];
     reaches(firstmateOnly, ["firstmate"]);
     missing(firstmateOnly, ["planner", "builder"]);
     const plannerOnly = [
       "A planner never edits product code",
-      "After an answer authorizes a build, report without a new captain wait",
+      "After an answer authorizes a build, report without a new user wait",
       "A preview ships nothing: scratch stays private in the working copy",
     ];
     // INF-16652's approved plan: the first mate's composition guide carries the playable preview's controls rule.
@@ -466,7 +466,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
 
   it("gives every persona the authoring text exactly once", () => {
     const decisionFirst =
-      "End with what happens next, who acts and when: anything waiting on the captain - a choice, consent, sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the crew's step and owner.";
+      "End with what happens next, who acts and when: anything waiting on the user - a choice, consent, sign-in, work the helpers propose, or whether work stopped short of their ask goes on - makes it a decision whose choices each say what follows; else a note naming the helpers' step and owner.";
     expect(CARD_AUTHORING.split(decisionFirst).length - 1).toBe(1);
     for (const [name, prompt] of personas) {
       const text = name === "firstmate" ? FIRSTMATE_CARD_AUTHORING : CREWMATE_CARD_AUTHORING;
@@ -486,7 +486,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
   // primitives", and their answer free-always on unasked motion.
   it("tells every persona that the captain's asked form overrides core authoring, within the card's limits", () => {
     const override =
-      "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.";
+      "The user's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.";
     for (const [name, prompt] of personas) {
       expect(prompt.split(override).length - 1, name).toBe(1);
       expect(prompt, name).not.toContain("never on arrival and never in a loop");
@@ -681,7 +681,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(buildCrewmateSystemPrompt("pi")).not.toContain(
       "or Verified says in one sentence why not",
     );
-    expect(FIRSTMATE_PROMPT_CORE).toContain("Your cards carry anything a crewmate's can");
+    expect(FIRSTMATE_PROMPT_CORE).toContain("Your cards carry anything a helper's can");
     expect(FIRSTMATE_PROMPT_CORE).not.toContain("are yours to draw");
   });
 
@@ -697,7 +697,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
       );
       expect(tool).toContain("Without a merge, emit a factual note with no merge action");
       expect(tool).toContain(
-        "A task that builds in place shows its story on a note with no actions, which stays until the captain presses its Got it.",
+        "A task that builds in place shows its story on a note with no actions, which stays until the user presses its Got it.",
       );
       // The prompt already says when to report waiting_on_captain and finished.
       expect(tool).not.toContain("waiting_on_captain");
@@ -707,7 +707,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     }
     const prompt = buildCrewmateSystemPrompt();
     expect(prompt).toContain(
-      "the card is the deliverable and the captain's choice on it closes the task",
+      "the card is the deliverable and the user's choice on it closes the task",
     );
     expect(prompt).toContain("completion is a note showing what you built, then your report");
     // The descriptor assertions above hold each outcome shape; the persona points there.

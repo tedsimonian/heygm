@@ -433,14 +433,14 @@ describe("the crewmate's contract across an upgrade", () => {
   it("starts over when this build's prompt or a tool it had is described differently, or a tool came or went", async () => {
     const c = conversations();
     const tools = [tool("report", "Report v1."), tool("emit_card", "Show a card v1.")];
-    const started = await c.open("Crewmate prompt v1.", tools);
+    const started = await c.open("Helper prompt v1.", tools);
     expect(started.renewal).toBeUndefined();
-    const same = await c.open("Crewmate prompt v1.", tools, { resume: started.id });
+    const same = await c.open("Helper prompt v1.", tools, { resume: started.id });
     expect(same).toMatchObject({ id: started.id, renewal: undefined, resumed: started.id });
     // A tool the task gains or loses: the client would serve the list it
     // recorded at the start, without the new one and with the lost one
     // (INF-750, measured on 2.1.306).
-    const gained = await c.open("Crewmate prompt v1.", [...tools, tool("open_change", "PR.")], {
+    const gained = await c.open("Helper prompt v1.", [...tools, tool("open_change", "PR.")], {
       resume: started.id,
     });
     expect(gained.id).not.toBe(started.id);
@@ -450,7 +450,7 @@ describe("the crewmate's contract across an upgrade", () => {
       parts: { tools: true },
     });
     expect(gained.resumed).toBeUndefined();
-    const lost = await c.open("Crewmate prompt v1.", [tools[0] as BoundTool], {
+    const lost = await c.open("Helper prompt v1.", [tools[0] as BoundTool], {
       resume: started.id,
     });
     expect(lost.id).not.toBe(started.id);
@@ -462,7 +462,7 @@ describe("the crewmate's contract across an upgrade", () => {
     expect(lost.resumed).toBeUndefined();
     // A tool it had, described differently: the client would serve the old words.
     const reworded = await c.open(
-      "Crewmate prompt v1.",
+      "Helper prompt v1.",
       [tool("report", "Report v2."), tools[1] as BoundTool],
       { resume: started.id },
     );
@@ -474,7 +474,7 @@ describe("the crewmate's contract across an upgrade", () => {
     });
     expect(reworded.resumed).toBeUndefined();
     const upgraded = await c.open(
-      "Crewmate prompt v2.",
+      "Helper prompt v2.",
       [tool("report", "Report v2."), tools[1] as BoundTool],
       { resume: reworded.id },
     );
@@ -493,17 +493,17 @@ describe("the crewmate's contract across an upgrade", () => {
     const c = conversations();
     const tools = [tool("report", "Report v1.")];
     const build = "0.8.19-alpha.182@aaaaaaaa";
-    const started = await c.open("Crewmate prompt v1.", tools, { build });
-    const same = await c.open("Crewmate prompt v1.", tools, { resume: started.id, build });
+    const started = await c.open("Helper prompt v1.", tools, { build });
+    const same = await c.open("Helper prompt v1.", tools, { resume: started.id, build });
     expect(same).toMatchObject({ id: started.id, renewal: undefined });
     // Its words moved under the same build: a setting or a fact of the task.
-    const setting = await c.open("Crewmate prompt v2.", tools, { resume: started.id, build });
+    const setting = await c.open("Helper prompt v2.", tools, { resume: started.id, build });
     expect(setting.renewal).toEqual({
       from: started.id,
       changed: ["prompt"],
       parts: { update: false, words: true },
     });
-    const updated = await c.open("Crewmate prompt v3.", tools, {
+    const updated = await c.open("Helper prompt v3.", tools, {
       resume: setting.id,
       build: "0.8.20-alpha.1@bbbbbbbb",
     });
@@ -513,7 +513,7 @@ describe("the crewmate's contract across an upgrade", () => {
       parts: { update: true, words: true },
     });
     // A build not known on either side names no update either way.
-    const unknown = await c.open("Crewmate prompt v4.", tools, { resume: updated.id });
+    const unknown = await c.open("Helper prompt v4.", tools, { resume: updated.id });
     expect(unknown.renewal).toEqual({
       from: updated.id,
       changed: ["prompt"],
@@ -524,12 +524,12 @@ describe("the crewmate's contract across an upgrade", () => {
   it("starts over from a conversation recorded with no contract, from before crewmates were stamped", async () => {
     const c = conversations();
     const tools = [tool("report", "Report v1.")];
-    const legacy = await c.open("Crewmate prompt v1.", tools, { stamped: false });
-    const reopened = await c.open("Crewmate prompt v1.", tools, { resume: legacy.id });
+    const legacy = await c.open("Helper prompt v1.", tools, { stamped: false });
+    const reopened = await c.open("Helper prompt v1.", tools, { resume: legacy.id });
     expect(reopened.id).not.toBe(legacy.id);
     expect(reopened.renewal).toEqual({ from: legacy.id, changed: ["prompt"] });
     // And it is stamped from here on, so the same build resumes it.
-    const again = await c.open("Crewmate prompt v1.", tools, { resume: reopened.id });
+    const again = await c.open("Helper prompt v1.", tools, { resume: reopened.id });
     expect(again).toMatchObject({ id: reopened.id, renewal: undefined });
   });
 });

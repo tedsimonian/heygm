@@ -359,7 +359,7 @@ describe("shared story delivery boundaries", () => {
       presentation: 3,
     });
     expect(refused).toBe(
-      `Nothing was sent: the pull request's title on GitHub reads "fix: ship it today", not the story's "fix: ship it". The app last left "${breaking}" there, so someone renamed it. To keep that title, prepare the story with it and call open_change again. To use the story's title instead, ask the captain on a card first, then set the title alone with github_write and call open_change again.`,
+      `Nothing was sent: the pull request's title on GitHub reads "fix: ship it today", not the story's "fix: ship it". The app last left "${breaking}" there, so someone renamed it. To keep that title, prepare the story with it and call open_change again. To use the story's title instead, ask the user on a card first, then set the title alone with github_write and call open_change again.`,
     );
     expect(at.update).toHaveBeenCalledTimes(1);
   });
@@ -857,7 +857,7 @@ describe("shared story delivery boundaries", () => {
       "is private: everyone with access can read this story, and the project can turn public",
     ],
   ] as const)(
-    "tells the crewmate who reads a story prepared for a %s project (INF-2142's approved plan)",
+    "tells the helper who reads a story prepared for a %s project (INF-2142's approved plan)",
     async (visibility, said) => {
       const at = await saved();
       const story = at.tasks.delivery.changePresentation("ab12cd34")

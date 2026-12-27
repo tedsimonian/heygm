@@ -94,7 +94,7 @@ export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
  * action the core keeps for the captain's own typed words still needs them.
  */
 export function spokenOnACallNote(): string {
-  return `Spoken on a call with the captain, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the captain's message, except an action that needs their own typed words, which you ask for on a card. Answer them before any other work in this turn: once you have the answer, say it with ${seatTool("say_on_call")}, then do the rest; without it, only your closing words are spoken, after the whole turn. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the captain can see.`;
+  return `Spoken on a call with the user, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the user's message, except an action that needs their own typed words, which you ask for on a card. Answer them before any other work in this turn: once you have the answer, say it with ${seatTool("say_on_call")}, then do the rest; without it, only your closing words are spoken, after the whole turn. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the user can see.`;
 }
 
 /**
@@ -103,11 +103,11 @@ export function spokenOnACallNote(): string {
  * from, which the Feedback runbook tells the first mate how to carry out.
  */
 export const FEEDBACK_REQUEST_NOTE =
-  "[feedback request] The captain's message starts with /feedback: a report of a problem or an idea for HeyGM's maker, to become an issue on HeyGM's own public project after the captain reviews it. Follow the Feedback runbook now. Where they typed it is the visible card or open task in your context; with neither, it came from the message box.";
+  "[feedback request] The user's message starts with /feedback: a report of a problem or an idea for HeyGM's maker, to become an issue on HeyGM's own public project after the user reviews it. Follow the Feedback runbook now. Where they typed it is the visible card or open task in your context; with neither, it came from the message box.";
 
 function guidanceMarkNote(mark: number, issuer: MergeIssuer | undefined): string {
   // i18n-exempt: guidance attached to a crewmate’s wake
-  return `[kept merge] ${approvalOwner(issuer, true)} merge approval on this task stands, so ${issuer === "captain" ? "these words of theirs" : "the captain's words"} hold its merge until you declare their impact: ${guidanceMarkWords()} ${mark} - none if they leave the approved work as it was, changed-work if they change it (then put up a new merge card when the work is ready).`;
+  return `[kept merge] ${approvalOwner(issuer, true)} merge approval on this task stands, so ${issuer === "captain" ? "these words of theirs" : "the user's words"} hold its merge until you declare their impact: ${guidanceMarkWords()} ${mark} - none if they leave the approved work as it was, changed-work if they change it (then put up a new merge card when the work is ready).`;
 }
 
 /** The task a hold-shaped wake is about, as its ways block names it. */
@@ -379,9 +379,9 @@ export function renderWake(wake: RenderableWake, options: WakeRenderOptions = {}
 
 const CARRIER_WORDS: KindWords<CarrierFacts> = {
   "responses-cancelled": (facts, wake, options) =>
-    `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nThe first mate cancelled response requests ${facts.requests.join(", ")}. Their history remains; do not submit new answers for those requests.`,
+    `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nThe GM cancelled response requests ${facts.requests.join(", ")}. Their history remains; do not submit new answers for those requests.`,
   "response-request": (facts, wake, options) =>
-    `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nResponse requested: ${facts.requestId}. In ${appTool("report")}.responses name request_id, a stable response_id, and status answered or not-yet-answered. The report text is your exact response. Submission saves it and queues the first mate immediately, even while work continues. Ordinary reports do not answer this request. When the answer belongs in your card's thread, write it there with ${appTool("reply")} and response instead: that line is your response and the captain's answer, which the first mate does not repeat; an interim line is neither.`,
+    `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nResponse requested: ${facts.requestId}. In ${appTool("report")}.responses name request_id, a stable response_id, and status answered or not-yet-answered. The report text is your exact response. Submission saves it and queues the GM immediately, even while work continues. Ordinary reports do not answer this request. When the answer belongs in your card's thread, write it there with ${appTool("reply")} and response instead: that line is your response and the user's answer, which the GM does not repeat; an interim line is neither.`,
   "captain-turn": (facts) =>
     `[user]\n${typedWords(facts.words)}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
       facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
@@ -512,7 +512,7 @@ export const PROVIDER_FAILED_RETRY_LINE =
  * effect and reports again instead of redoing the work.
  */
 export function keptReportNote(summary: string): string {
-  return `Your last turn called report and then stopped before it finished, so that report is kept on your task's record but did not count as your turn's result, and the first mate has not acted on it. It said: "${summary}". Before you repeat any step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed. If that report still stands, report it again so it counts, rather than doing the work twice.`;
+  return `Your last turn called report and then stopped before it finished, so that report is kept on your task's record but did not count as your turn's result, and the GM has not acted on it. It said: "${summary}". Before you repeat any step, check what already took effect - your working copy and branch, a push, a pull request, a job or workflow you started, a card you showed. If that report still stands, report it again so it counts, rather than doing the work twice.`;
 }
 
 /**
@@ -803,17 +803,17 @@ export function mapGuidance(facts: WakeFacts, map: (inner: WakeFacts) => WakeFac
 /** Where a captain's reply carries its files while they cross, as it reads if they never arrive. */
 export const CAPTAIN_FILES_MISSING =
   // i18n-exempt: served to the crewmate, never shown to a person
-  "The captain sent text files with this message, but they did not arrive on this computer. If you need them, say so in your report.";
+  "The user sent text files with this message, but they did not arrive on this computer. If you need them, say so in your report.";
 
 /** What stands in for the captain's text files where a lane row is quoted outside its lane. */
 // i18n-exempt: served to the first mate and kept in an English-only timeline note
 export const FILES_LEFT_OUT =
-  "[The captain attached text files here; only the crewmate's own copy holds them.]";
+  "[The user attached text files here; only the helper's own copy holds them.]";
 
 /** What stands in for a reply's files that never crossed, where its row is quoted outside its lane. */
 // i18n-exempt: served to the first mate and kept in an English-only timeline note
 export const FILES_NOT_ARRIVED =
-  "[The captain attached text files here; they did not reach the crewmate's computer.]";
+  "[The user attached text files here; they did not reach the helper's computer.]";
 
 /**
  * A lane row as it is quoted outside its lane - on the task's record, or to the first mate: the

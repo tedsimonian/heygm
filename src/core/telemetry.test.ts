@@ -174,7 +174,7 @@ describe("createTelemetryClient", () => {
       { ...body, payload: { ...payload, data: { ...(payload.data as object), prompt: "hi" } } },
       {
         ...body,
-        payload: { ...payload, data: { trigger: "the captain typed hi", version: "1.0.0" } },
+        payload: { ...payload, data: { trigger: "the user typed hi", version: "1.0.0" } },
       },
       {
         ...body,

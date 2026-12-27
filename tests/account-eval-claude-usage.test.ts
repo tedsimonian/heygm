@@ -211,7 +211,7 @@ describe("Claude evaluation usage artifacts", () => {
           },
         },
       });
-      writeAnthropicText(res, 0, "Read the crew, then settle.");
+      writeAnthropicText(res, 0, "Read the helpers, then settle.");
       if (!crew) return finishAnthropicStream(res, "end_turn", usage.output);
       if (!followup) {
         writeAnthropicToolUse(res, 1, { id: `tool_crew_${n}`, name: crew.name, args: {} });

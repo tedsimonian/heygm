@@ -680,7 +680,7 @@ const saveAttachment: DiscordAction = {
     if (typeof file.size === "number" && file.size > ATTACHMENT_MAX)
       return refuse(
         // i18n-exempt: words served to the crew, which stay English
-        `${text(file.filename)} is ${Math.ceil(file.size / 1024 / 1024)} MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the captain to download it from Discord.`,
+        `${text(file.filename)} is ${Math.ceil(file.size / 1024 / 1024)} MB, past the 50 MB save_attachment saves, so nothing was saved. Ask the user to download it from Discord.`,
       );
     const url = text(file.url) ?? "";
     const fetched = await context.attachment(url);

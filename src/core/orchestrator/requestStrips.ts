@@ -36,7 +36,7 @@ export function allowsStrip(label: string, covers: string): string {
     '<section class="inf-call" data-inf-call="allows">',
     `<div class="inf-call-k">${escapeCardText(label)} is kept as your yes to</div>`,
     `<div class="inf-call-line" data-inf-call-line>${escapeCardText(covers.trim())}</div>`,
-    '<p class="inf-muted">It holds for the rest of this task, its review, a retry on a stronger model and any task that takes over its work. Tell the first mate to take it back.</p>',
+    '<p class="inf-muted">It holds for the rest of this task, its review, a retry on a stronger model and any task that takes over its work. Tell the GM to take it back.</p>',
     "</section>",
   ].join("");
 }

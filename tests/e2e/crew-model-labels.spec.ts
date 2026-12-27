@@ -29,11 +29,11 @@ async function chooseLabels(page: Page, label: "Model" | "Task key" | "Short tit
 
 // The labels' choice (INF-13224's plan, the captain's words: "a choice between
 // a few options: model name, task key, or a short max-3-word desc of the task").
-const LONG_TITLE = "Plan crewmate labels: model, task key or short description";
+const LONG_TITLE = "Plan helper labels: model, task key or short description";
 // LONG_TITLE's first three words, cut where a task has no short title of its own.
-const LONG_TITLE_CUT = "Plan crewmate labels…";
+const LONG_TITLE_CUT = "Plan helper labels…";
 const SHORT_TITLE = "Crew label choice";
-const SHORT_TITLE_BUILDER_TITLE = "Let a person choose what the crew labels show";
+const SHORT_TITLE_BUILDER_TITLE = "Let a person choose what the helpers label show";
 
 // Short title is the default (the captain's words: "let's make the "short
 // title" the default crew label in the animation area").

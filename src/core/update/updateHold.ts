@@ -4,7 +4,7 @@ import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
 
 /** What `replaced` answers when no work was saved for the window's update. */
 export const HOLD_NOT_SAVED =
-  "The crew's work was not saved for this update, so nothing was replaced. Try the update again.";
+  "The helpers' work was not saved for this update, so nothing was replaced. Try the update again.";
 
 /**
  * The hold this computer's window keeps on the crew's saved work while it

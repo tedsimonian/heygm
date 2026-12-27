@@ -93,7 +93,7 @@ describe("the phone's Automation page for a waiting event rule", () => {
       stoppedBy,
     });
   const limited = waiting(
-    "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+    "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Integrations.",
     "use-on",
   );
   const lost = waiting(

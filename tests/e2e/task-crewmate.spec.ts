@@ -386,7 +386,7 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
   }
 });
 
-const TYPING_TITLE = `count the rivets in the Crewmate tab ${CLAUDE_CREW_PROMPT_MARKER}`;
+const TYPING_TITLE = `count the rivets in the Helper tab ${CLAUDE_CREW_PROMPT_MARKER}`;
 
 test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued until its session takes it", async () => {
   const launched = await launchClaudeCrew();
@@ -484,7 +484,7 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
   }
 });
 
-const STOP_TITLE = `count the hatches in the Crewmate tab ${CLAUDE_CREW_PROMPT_MARKER}`;
+const STOP_TITLE = `count the hatches in the Helper tab ${CLAUDE_CREW_PROMPT_MARKER}`;
 
 test("⌃C in the Crewmate tab stops the crewmate's turn and leaves it steerable, and Esc still hides the card", async () => {
   const launched = await launchClaudeCrew();

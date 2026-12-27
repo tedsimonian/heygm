@@ -137,7 +137,7 @@ export async function checkFramed(
     result.error = {
       stage: "manifest",
       // i18n-exempt: a panel error served to the agent and shown in the developer-only Observe view, which stays English
-      message: `${panel.id}: the captain has not agreed to this panel; ${panel.project ? "Allow on its runbook's row in Settings, Runbooks asks them" : "add its runbook again to ask them"}`,
+      message: `${panel.id}: the user has not agreed to this panel; ${panel.project ? "Allow on its runbook's row in Settings, Runbooks asks them" : "add its runbook again to ask them"}`,
     };
   } else if (isWithin(grants) && !capabilitiesWithin(checked.capabilities, grants.within)) {
     // A project panel's copy is kept only within what was agreed, so one
@@ -146,7 +146,7 @@ export async function checkFramed(
     result.error = {
       stage: "manifest",
       // i18n-exempt: a panel error served to the agent and shown in the developer-only Observe view, which stays English
-      message: `${panel.id}: its files ask for more than the captain agreed to; Allow on its status mark asks them`,
+      message: `${panel.id}: its files ask for more than the user agreed to; Allow on its status mark asks them`,
     };
   } else if (
     grants !== "own" &&
@@ -159,7 +159,7 @@ export async function checkFramed(
     result.error = {
       stage: "manifest",
       // i18n-exempt: a panel error served to the agent and shown in the developer-only Observe view, which stays English
-      message: `${panel.id}: its files now ask for something different from what the captain agreed to; add ${panel.runbook ? "its runbook" : "it"} again to ask them`,
+      message: `${panel.id}: its files now ask for something different from what the user agreed to; add ${panel.runbook ? "its runbook" : "it"} again to ask them`,
     };
   } else {
     result.manifest = checked.manifest;

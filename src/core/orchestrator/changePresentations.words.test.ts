@@ -66,10 +66,10 @@ describe("the words around a published story", () => {
   it("sends nothing when a person changed the passage after it was read", async () => {
     const { at } = await published();
     if (!at.change) throw new Error("Missing opened change");
-    const theirs = at.change.body?.replace(obsolete, "The captain's own sentence.");
+    const theirs = at.change.body?.replace(obsolete, "The user's own sentence.");
     at.change = { ...at.change, body: theirs };
     await expect(at.publish(1, undefined, { from: obsolete, to: corrected })).rejects.toThrow(
-      /no longer hold around\.from exactly[\s\S]*The captain's own sentence\./,
+      /no longer hold around\.from exactly[\s\S]*The user's own sentence\./,
     );
     expect(at.update).not.toHaveBeenCalled();
     expect(at.change?.body).toBe(theirs);
@@ -194,13 +194,13 @@ describe("the title of a republished story", () => {
     );
     at.upload.mockImplementationOnce(async () => {
       if (!at.change) throw new Error("No open change");
-      at.change = { ...at.change, title: "feat: the captain's own title" };
+      at.change = { ...at.change, title: "feat: the user's own title" };
       return {
         url: "https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-0000000000aa",
       };
     });
     await expect(at.service.publish(TASK, next, at.forge, BRANCH, BREAKING)).rejects.toThrow(
-      `Nothing was sent: the pull request's title on GitHub reads "feat: the captain's own title", not the story's "${BREAKING}". The app last left "feat: share the change story" there, so someone renamed it.`,
+      `Nothing was sent: the pull request's title on GitHub reads "feat: the user's own title", not the story's "${BREAKING}". The app last left "feat: share the change story" there, so someone renamed it.`,
     );
     expect(at.update).not.toHaveBeenCalled();
     expect(at.upload).toHaveBeenCalledTimes(3);

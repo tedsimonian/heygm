@@ -26,7 +26,7 @@ const SONNET = { provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5-5" };
 const CODEX = { provider: "openai-codex", id: "gpt-6.1-sol" };
 const GOAL = "Change the meter's export so old readers still open it.";
 const COVERS = "run the meter's live check against the staging database, for the rest of this task";
-const STANDING = "What the captain already allowed and your task's policies, as they stand now";
+const STANDING = "What the user already allowed and your task's policies, as they stand now";
 const YES = {
   words: 'You chose "Allow for this task" on "May I use the staging database?"',
   covers: COVERS,

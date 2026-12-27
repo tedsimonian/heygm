@@ -257,7 +257,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
             const turn = servedTurn(f, before);
             if (ordinary) expect(turn.words, said(each)).toBe(ask.text);
             else expectMarked(turn.words, ask.text, each, said(each));
-            checked("first mate's turn");
+            checked("GM's turn");
             const activity = (decodeContext(turn.context).thread_activity ?? []).find((entry) =>
               entry.startsWith(`- card ${card.id} `),
             );
@@ -414,7 +414,7 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
   // 3 of them settings alone. Only a crewmate's card waits on its author's answer.
   const replies = kinds.length * (3 * 3 * 4 - 1);
   expect(reads).toEqual({
-    "first mate's turn": replies,
+    "GM's turn": replies,
     "thread activity": replies,
     "card read": replies,
     "open-work card read": replies,
@@ -426,6 +426,6 @@ async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
 }
 
 it.each(SETS.flatMap(({ rule }) => HOMES.map((home) => ({ rule, ...home }))))(
-  "marks every reader word and no captain word of each reply shape in every agent read: $kinds, $rule",
+  "marks every reader word and no user word of each reply shape in every agent read: $kinds, $rule",
   everyReadMarked,
 );

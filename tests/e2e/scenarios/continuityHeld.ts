@@ -20,7 +20,7 @@ export const continuityHeld: Scenario =
           args: {
             id: "harbour-master",
             title: CONTINUITY_HELD_TITLE,
-            body: "<p>The harbour master asks which berth the crew wants.</p>",
+            body: "<p>The harbour master asks which berth the helpers want.</p>",
             holds_place: true,
             actions: [
               { id: "north", label: "North berth", default: true },

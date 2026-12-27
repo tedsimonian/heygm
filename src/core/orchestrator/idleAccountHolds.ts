@@ -196,7 +196,7 @@ export class AccountHolds {
       this.recordAccountWake(
         tasks,
         wake,
-        `its account stopped serving (${cutOff.class}), so its lane holds with its guidance kept, or moves by itself between turns to an account with room whose Use on allows its project; the first mate heard it once for the account.`,
+        `its account stopped serving (${cutOff.class}), so its lane holds with its guidance kept, or moves by itself between turns to an account with room whose Use on allows its project; the GM heard it once for the account.`,
         "provider-cut-off",
       );
     }
@@ -226,7 +226,7 @@ export class AccountHolds {
       this.recordAccountWake(
         goingOn,
         wake,
-        "its account serves again, so its kept guidance is due now; the first mate heard it.",
+        "its account serves again, so its kept guidance is due now; the GM heard it.",
         "provider-back",
       );
       for (const task of tasks) {
@@ -273,8 +273,8 @@ export class AccountHolds {
         wake,
         // i18n-exempt: the decision ledger's reason, read by no person
         held.limit !== undefined
-          ? `its model ${model} is in the ${held.limit} group, whose own limit is used up, so its lane holds with its guidance kept; the first mate heard it once for the model.`
-          : `its model ${model} needs usage credits that are used up, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
+          ? `its model ${model} is in the ${held.limit} group, whose own limit is used up, so its lane holds with its guidance kept; the GM heard it once for the model.`
+          : `its model ${model} needs usage credits that are used up, so its lane holds with its guidance kept; the GM heard it once for the model.`,
         "provider-cut-off",
       );
     }

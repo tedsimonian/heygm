@@ -174,7 +174,7 @@ describe("the core, driven with no Electron in the process", () => {
           action: "project-setup",
           evidence: "start not-requested",
         }),
-      ).rejects.toThrow("This action stays with the captain in Settings.");
+      ).rejects.toThrow("This action stays with the user in Settings.");
       expect(core.services.repos.list().some((r) => r.name === "not-requested")).toBe(false);
       expect(setups()).toBe(before + 2);
     } finally {
@@ -219,7 +219,7 @@ describe("the core, driven with no Electron in the process", () => {
       await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
       await waitFor(() => told.mock.calls.length > calls, 10_000);
       const wake = told.mock.calls.at(-1)?.[0];
-      if (!wake) throw new Error("Firstmate was not told");
+      if (!wake) throw new Error("GM was not told");
       return renderWake(wake);
     };
     try {
@@ -680,7 +680,7 @@ describe("the core, driven with no Electron in the process", () => {
       await tool("captain-choice").run({
         action: "project-move",
         value: { repoIds: [api.id, kit.id, pay.id], project: "SHD" },
-        evidence: "the captain picked Combine",
+        evidence: "the user picked Combine",
         on_words: true,
       });
       const [three] = moveCards();
@@ -706,7 +706,7 @@ describe("the core, driven with no Electron in the process", () => {
         await tool("captain-choice").run({
           action: "project-move",
           value: { repoIds: [kit.id], project: "SHW" },
-          evidence: "the captain picked Combine",
+          evidence: "the user picked Combine",
           on_words: true,
         });
       } finally {
@@ -942,7 +942,7 @@ describe("the core, driven with no Electron in the process", () => {
       // in its report (INF-751), meet the same check.
       for (const [tool, evidence] of [
         [own, "remove it"],
-        [reported, 'The captain replied under SCR-1\'s card: "remove it from the app".'],
+        [reported, 'The user replied under SCR-1\'s card: "remove it from the app".'],
       ] as const)
         expect(
           (await tool.run({ action: "project-remove", value: { repoId: repo.id }, evidence })).text,
@@ -1011,7 +1011,7 @@ describe("the core, driven with no Electron in the process", () => {
     const change = tools.find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app_change");
     const apply = (action: string, value: unknown) =>
-      change.run({ action, value, evidence: "captain asks", on_words: true });
+      change.run({ action, value, evidence: "user asks", on_words: true });
     const count = () => core.services.tasks.list().filter((t) => t.kind === "operation").length;
     const initial = count();
     try {
@@ -1627,7 +1627,7 @@ describe("the core, driven with no Electron in the process", () => {
       await change.run({
         action: "project-batch-control",
         value: { repoId, control: "start-now" },
-        evidence: "The captain asked for the next batch to start.",
+        evidence: "The user asked for the next batch to start.",
       });
       expect(
         core.services.tasks

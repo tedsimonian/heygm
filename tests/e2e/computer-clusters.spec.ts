@@ -317,7 +317,7 @@ function twoProjectFixture(peers?: DeviceGrant[]): string {
       worktreeDir,
       deviceId: ids[computer],
       sessionFile: ids[computer] ? `placed-${id}.jsonl` : undefined,
-      outcome: "Waiting for the captain.",
+      outcome: "Waiting for the user.",
     });
   }
   db.close();

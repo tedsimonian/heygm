@@ -14,7 +14,7 @@ export const slowShortening: Scenario = () => {
     if (!anthropicMessages || !/summary of the conversation/i.test(latestUserTail))
       return undefined;
     return {
-      text: "<analysis>The captain asked to recover an overlong conversation.</analysis>\n<summary>The captain asked the first mate to recover an overlong conversation and say hello.</summary>",
+      text: "<analysis>The user asked to recover an overlong conversation.</analysis>\n<summary>The user asked the GM to recover an overlong conversation and say hello.</summary>",
       afterMs: SHORTENING_HOLD_MS,
     };
   };

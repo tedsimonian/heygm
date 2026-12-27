@@ -58,9 +58,9 @@ function seedRepo(userDataDir: string, taskId: string, options: { commit: boolea
   git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
   if (options.commit) {
     // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-    writeFileSync(join(worktreeDir, "fix.txt"), "The crewmate's fix.\n");
+    writeFileSync(join(worktreeDir, "fix.txt"), "The helper's fix.\n");
     git("-C", worktreeDir, "add", "fix.txt");
-    git("-C", worktreeDir, "commit", "-m", "fix: the crewmate's fix");
+    git("-C", worktreeDir, "commit", "-m", "fix: the helper's fix");
   }
   const headSha = git("-C", worktreeDir, "rev-parse", "HEAD").trim();
   return { repoDir, worktreeDir, branch, headSha };
@@ -73,7 +73,7 @@ function seedCompletionCard(db: ReturnType<typeof openDatabase>, taskId: string,
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The fix is ready.</p><p>It changes one file.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -196,7 +196,7 @@ test("a put-in the project's host refuses reads plainly in the feed, and the raw
   const repo = seedRepo(userDataDir, taskId, { commit: true });
   const github = await startGitHubStub();
   // The crewmate's change, at its branch's own commit.
-  github.servePull({ number: 71, title: "fix: the crewmate's fix" });
+  github.servePull({ number: 71, title: "fix: the helper's fix" });
   github.headOf(() => repo.headSha);
   seedGitHubSignIn(userDataDir);
   const db = openDatabase(userDataDir);

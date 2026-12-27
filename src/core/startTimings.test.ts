@@ -63,7 +63,7 @@ describe("LaunchMarks", () => {
       "[launch] app ready: 412 ms",
       "[launch] window created: 531 ms",
       "[launch] first frame: 811 ms",
-      "[launch] first mate connected: 1291 ms",
+      "[launch] GM connected: 1291 ms",
     ]);
   });
 });

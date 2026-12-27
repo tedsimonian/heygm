@@ -9,8 +9,8 @@ export default [
     says: "Tasks it mentions, by id or key; each one's record links to it",
   },
   {
-    rule: "an escalation never follows a crewmate's own report or an operational wake",
+    rule: "an escalation never follows a helper's own report or an operational wake",
     home: "core",
-    says: "Never on an operational wake, and never from a crewmate's own account of itself",
+    says: "Never on an operational wake, and never from a helper's own account of itself",
   },
 ] satisfies LedgerEntry[];

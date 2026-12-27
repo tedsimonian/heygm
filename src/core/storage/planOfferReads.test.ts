@@ -19,7 +19,7 @@ import { TaskService } from "../tasks/taskService";
 const GUARD = {
   id: "guard",
   title: "Add the sign-in guard",
-  goal: "Refuse a sign-in the captain has not allowed.",
+  goal: "Refuse a sign-in the user has not allowed.",
   needs: [],
 };
 

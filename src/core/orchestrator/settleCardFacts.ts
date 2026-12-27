@@ -427,7 +427,7 @@ const FOLLOWUP_WORDS: Record<
   },
   working: {
     word: "working",
-    sentence: "A crewmate is working on it. It does not hold this merge up.",
+    sentence: "A helper is working on it. It does not hold this merge up.",
   },
   queued: {
     word: "queued",

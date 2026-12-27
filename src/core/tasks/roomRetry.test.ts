@@ -29,8 +29,8 @@ describe("the retry rule, every case (bounded check)", () => {
   const failedLine = { actor: "host" as const, data: { startNotice: { reason: "x" } } };
   const stopLines = {
     "the failure's own": failedLine,
-    "the captain's stop": { actor: "firstmate" as const, data: { captainStop: true } },
-    "the captain's queue": { actor: "captain" as const, data: { startPolicy: "when-ready" } },
+    "the user's stop": { actor: "firstmate" as const, data: { captainStop: true } },
+    "the user's queue": { actor: "captain" as const, data: { startPolicy: "when-ready" } },
     "the app's retry": { actor: "host" as const, data: { roomRetry: { device: MINI, key: "k" } } },
     none: undefined,
   };

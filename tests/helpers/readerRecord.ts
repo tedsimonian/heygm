@@ -49,7 +49,7 @@ export function seedReaderRecord(tasks: TaskService, at = Date.now()) {
       {
         goal,
         why: `${why}\n${fencedListReminder(READER_DATA_LABEL)}`,
-        filedBy: "crewmate 1",
+        filedBy: "helper 1",
         originTitle: reader.title,
         originKey: reader.key,
       },

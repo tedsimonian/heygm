@@ -17,7 +17,7 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 // a card already open, and kept across a restart.
 
 const CARD_TITLE = "Fonts on a card";
-const CARD_WORDS = "What the crew writes reads in the reading font.";
+const CARD_WORDS = "What the helper writes reads in the reading font.";
 
 /** A note on the first mate's own card, through the real emitted-card interface. */
 async function emitCard(app: LaunchedApp): Promise<void> {

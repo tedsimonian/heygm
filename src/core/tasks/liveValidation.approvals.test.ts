@@ -15,24 +15,24 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
   const third = "d".repeat(40);
   const claudeCheck: ValidationScenario = {
     id: "claude-real-turn",
-    source: "Prove a real Claude crewmate follows the new instruction.",
+    source: "Prove a real Claude helper follows the new instruction.",
     importance: "required",
-    action: "Run one crewmate turn on a real Claude model through the app.",
-    expected: "The crewmate records one typed request instead of a prose ask.",
+    action: "Run one helper turn on a real Claude model through the app.",
+    expected: "The helper records one typed request instead of a prose ask.",
     adverse: "A scripted model would prove only the host's behavior.",
-    environment: "Hermetic app home with the captain's own Claude sign-in.",
+    environment: "Hermetic app home with the user's own Claude sign-in.",
     signal: "The task record holds the typed request.",
     boundary: "A real Claude model",
     resources: "Your Claude sign-in, through the app, for real model turns",
-    cost: "One crewmate turn of your Claude plan's allowance, about five minutes",
+    cost: "One helper turn of your Claude plan's allowance, about five minutes",
   };
   const codexCheck: ValidationScenario = {
     ...claudeCheck,
     id: "codex-real-turn",
-    action: "Run one crewmate turn on a real Codex model through the app.",
+    action: "Run one helper turn on a real Codex model through the app.",
     boundary: "A real Codex model",
     resources: "Your Codex sign-in, through the app, for real model turns",
-    cost: "One crewmate turn of your Codex plan's allowance, about five minutes",
+    cost: "One helper turn of your Codex plan's allowance, about five minutes",
   };
   const planned = (scenarios: ValidationScenario[], state?: LiveValidation, at = head) =>
     recordValidation(
@@ -40,7 +40,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
       {
         kind: "plan",
         previousRevision: state?.scenarioRevision ?? 0,
-        reason: "The captain asked for proof on real models.",
+        reason: "The user asked for proof on real models.",
         scenarios,
       },
       { ...ctx, head: at },
@@ -206,7 +206,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     expect(answeredCards(state)).toBe(2);
     // Declaring a run that costs more ends the approval until a new answer.
     const costlier = planned(
-      [{ ...claudeCheck, cost: "Ten crewmate turns of your Claude plan's allowance" }, codexCheck],
+      [{ ...claudeCheck, cost: "Ten helper turns of your Claude plan's allowance" }, codexCheck],
       state,
       third,
     );
@@ -244,7 +244,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
         revision: state.runs.at(-1)!.revision,
         code: "clear",
         coverage: "complete",
-        coverageReason: "The check covers the captain's words.",
+        coverageReason: "The check covers the user's words.",
         effects: [],
         omitted: [],
         verdict: "go",
@@ -368,7 +368,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
         { ...ctx, decision: { offer: `${card}-offer` } },
       );
     const replanned = planned(
-      [{ ...claudeCheck, action: "Run two crewmate turns on a real Claude model." }],
+      [{ ...claudeCheck, action: "Run two helper turns on a real Claude model." }],
       state,
     );
     expect(retiredCheckAsks(state, replanned)).toEqual([
@@ -405,7 +405,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
     );
     // A cost change is a shown field too.
     const costlier = planned(
-      [{ ...claudeCheck, cost: "Two crewmate turns of your Claude plan's allowance" }, codexCheck],
+      [{ ...claudeCheck, cost: "Two helper turns of your Claude plan's allowance" }, codexCheck],
       state,
     );
     expect(retiredCheckAsks(state, costlier).map((item) => [item.request, item.changed])).toEqual([
@@ -417,11 +417,11 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
   // while the card waits, three the card shows and two it does not.
   it("INF-9366 finding 2: a waiting check card's yes counts exactly when no field it showed changed", () => {
     const rewordings: [keyof ValidationScenario, string][] = [
-      ["action", "Run two crewmate turns on a real Claude model."],
+      ["action", "Run two helper turns on a real Claude model."],
       ["resources", "Your Claude and Codex sign-ins, through the app"],
-      ["cost", "Two crewmate turns of your Claude plan's allowance"],
+      ["cost", "Two helper turns of your Claude plan's allowance"],
       ["signal", "The saved transcript names the typed request."],
-      ["expected", "The crewmate records the request on its first turn."],
+      ["expected", "The helper records the request on its first turn."],
     ];
     const shown = new Set(["action", "resources", "cost"]);
     const asked = recordValidation(
@@ -588,10 +588,10 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
   const forkCheck: ValidationScenario = {
     id: "reviewed-fork-approval",
     source:
-      "Accepted piece A: a crewmate reads a fork and the captain's merge click queues that exact source/version.",
+      "Accepted piece A: a helper reads a fork and the user's merge click queues that exact source/version.",
     importance: "required",
     action:
-      "In the isolated actual app, review the fixture contribution, verify no queue mark before the captain's key, queue it and observe the approved version's later merge.",
+      "In the isolated actual app, review the fixture contribution, verify no queue mark before the user's key, queue it and observe the approved version's later merge.",
     expected:
       "Only the reviewed source/version is queued and merged, with the approval durably retained.",
     adverse: "A changed source or later push cannot reuse the old approval.",
@@ -607,12 +607,12 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
   const storyCheck: ValidationScenario = {
     id: "contributor-story-preservation",
     source:
-      "Accepted piece A and crew-title choice: keep contributor words and put the crew story in a comment and merged commit.",
+      "Accepted piece A and crew-title choice: keep contributor words and put the helpers story in a comment and merged commit.",
     importance: "required",
     action:
       "Use the actual app on both host stand-ins to prepare and publish the fork story, queue the reviewed version and observe the final squash payload.",
     expected:
-      "Contributor title/description stay unchanged, one story comment is confirmed, and the squash uses the crew story's title and summary.",
+      "Contributor title/description stay unchanged, one story comment is confirmed, and the squash uses the helpers story's title and summary.",
     adverse:
       "Lost publication responses are reconciled without duplicate comments; another source or version is refused.",
     environment:
@@ -741,7 +741,7 @@ describe("INF-1824: one approval per check and one card for a version's gaps", (
       ["runner-approval"],
     ]);
     expect(() => observed(second, later, "revised", [], [{ ...yes, revision: 2 }])).toThrow(
-      "captain still keeps",
+      "user still keeps",
     );
   });
 

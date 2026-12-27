@@ -224,9 +224,7 @@ describe("kept merge check words", () => {
     );
     const note = keptNote("captain", "checks", "feedbeef", "GitHub");
     expect(note).toContain("the host merges by itself once the gates pass");
-    expect(note).toContain(
-      "The crewmate reads missing results; the merge runs when its checks pass",
-    );
+    expect(note).toContain("The helper reads missing results; the merge runs when its checks pass");
     expect(note).not.toContain("The checks on feedbeef have not all passed");
     expect(keptFeedLine("conflict", "GitHub")).toContain(
       "brought it up to date and its checks pass",

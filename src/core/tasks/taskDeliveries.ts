@@ -1288,7 +1288,7 @@ export class TaskDeliveries {
         return refuse(
           action.state === "cancelled" || row.status === "dropped"
             ? "This required action was cancelled, so its words stay as they were."
-            : "This required action is already completed, so its words stay as the captain confirmed them. Clarify the history in its card's thread instead.",
+            : "This required action is already completed, so its words stay as the user confirmed them. Clarify the history in its card's thread instead.",
         );
       }
       if (input.expectedGeneration !== action.generation) {

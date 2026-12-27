@@ -1,6 +1,6 @@
 ---
 name: usage
-description: Put the crew's tokens in a personal panel, live - the query over the app's own record, the honesty rules a number must keep, and how it should look. Also the general guide to the `sql` read and its views. Read with the personal-panel skill.
+description: Put the helpers' tokens in a personal panel, live - the query over the app's own record, the honesty rules a number must keep, and how it should look. Also the general guide to the `sql` read and its views. Read with the personal-panel skill.
 ---
 
 # Tokens, and the app's record, in a panel
@@ -54,9 +54,9 @@ Name the columns you use - never `SELECT *` into a fixed shape.
 | `v_task_links_v1` | link between two tasks (blocks, related, discovered-from, replaced-by) | from_task_id, from_key, to_task_id, to_key, type, actor, created_at |
 | `v_task_tags_v1` | tag on a task, on or off | task_id, key, tag, state, at |
 | `v_cards_v1` | card; no body. `chosen_action` is what closed it: an action's id, `close` a dismissal, `host:<id>` the app's choice, `script:<id>` a script's close; `action_label` the named action's label, `replies` its thread lines | card_id, task_id, key, author, title, status, created_at, resolved_at, chosen_action, action_label, replies, model |
-| `v_card_answers_v1` | value the captain's closing press answered on a card; words written alone have a null value | card_id, key, resolved_at, question, value, label, changed, written |
-| `v_card_threads_v1` | line in a card's thread; `who` is captain, crewmate, firstmate or host | card_id, key, at, who, text |
-| `v_captain_messages_v1` | message of the captain's to the first mate and a task it attached to | message_id, at, task_id, key, text |
+| `v_card_answers_v1` | value the user's closing press answered on a card; words written alone have a null value | card_id, key, resolved_at, question, value, label, changed, written |
+| `v_card_threads_v1` | line in a card's thread; `who` is captain (the user), crewmate (a helper), firstmate (the GM) or host | card_id, key, at, who, text |
+| `v_captain_messages_v1` | message of the user's to the GM and a task it attached to | message_id, at, task_id, key, text |
 | `v_version_v1` | (one row) | version, major, minor |
 
 Times are milliseconds since the epoch. A query sees nothing else: no table,
@@ -70,7 +70,7 @@ reads a view the manifest does not name; `sql_not_readonly` that it is not a
 read; `sql_invalid` that SQLite could not run it (the message says why);
 `sql_timeout` that it ran too long - narrow it with a `WHERE` on `at`;
 `sql_too_large` that the query or one row is over the caps. A refusal is your
-bug, not the captain's news: render nothing rather than the message.
+bug, not the user's news: render nothing rather than the message.
 
 ## The tokens query
 
@@ -85,7 +85,7 @@ const QUERY = `
 ```
 
 `since` is a parameter, fixed when you subscribe: for a sliding window, keep it
-in state and move it on a minute's timer, which re-subscribes. The first mate's
+in state and move it on a minute's timer, which re-subscribes. The GM's
 own conversation is its own row, keyed `FIRSTMATE` and titled `First mate`.
 
 ## The honesty rules
@@ -95,15 +95,15 @@ own conversation is its own row, keyed `FIRSTMATE` and titled `First mate`.
   `COALESCE(input, 0)` a number you will show; a missing count is not a
   request that read nothing.
 - **Tokens, not money.** `cost` is the provider's own figure for the request;
-  on a subscription the captain pays for the plan, not the request, so a
+  on a subscription the user pays for the plan, not the request, so a
   dollar figure is notional. Show tokens. If a panel shows cost at all, say
   "at list price" beside it.
 - **Say what a row counts.** One row is one model request on Pi and one whole
   turn on Claude, so row counts do not compare across providers - tokens do.
-- **The first mate is not a crewmate.** Show its row apart from the crew's,
-  labelled First mate, never folded into "the crew".
+- **The GM is not a helper.** Show its row apart from the helpers',
+  labelled GM, never folded into "the crew".
 - **Never an account's id.** The views carry `account_label` - the name the
-  captain gave the account, or for a Claude account its place among the
+  user gave the account, or for a Claude account its place among the
   Claude accounts ("Account 2"), never a sign-in email - and never its
   internal id. A line in `v_feed_v1` or `v_task_events_v1` names a Claude
   account by such a name too, never its sign-in email. `account_label` is
@@ -119,7 +119,7 @@ own conversation is its own row, keyed `FIRSTMATE` and titled `First mate`.
 ## Shape
 
 A `MicroLabel` naming the window with the fleet's total as its count, then one
-`Row` per task, busiest first: the title, the dot saying what its crewmate is
+`Row` per task, busiest first: the title, the dot saying what its helper is
 doing, and the tokens as the trailing datum in mono with their unit.
 
 | `activity` | tone |

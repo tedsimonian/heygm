@@ -500,7 +500,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
         id,
         "write",
         { method: "PUT", path: `${OWN}/merge_requests/1/merge` },
-        "Merge it for the captain.",
+        "Merge it for the user.",
       );
       expect(
         (await integrations.sendTaken("host-row", { ask: firstmateAsks[1]! }, "once")).outcome,
@@ -708,7 +708,7 @@ describe("the gateway on a GitLab project, through crewmate tools and the key ma
       { method: "POST" as const, path: "/projects/acme%2Fsite/pipeline", body: '{"ref":"main"}' },
     ]) {
       expect((await answerWrite.run(ask)).text).toContain(
-        "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the captain",
+        "Not sent: this task only answers, so every write it makes but a run start or rerun on its own project asks the user",
       );
     }
     expect(seen).toHaveLength(3);

@@ -464,7 +464,7 @@ describe("the pull request's direct-reader round", () => {
     expect(run).not.toContain("src/main/host/darwinFreshAuthentication.test.ts");
     expect(elsewhere).toContainEqual({
       file: "src/main/host/darwinFreshAuthentication.test.ts",
-      where: "needs a Mac: the crewmate's local round",
+      where: "needs a Mac: the helper's local round",
     });
     for (const file of run) expect(MAC_UNIT_FILES).not.toContain(file);
   });

@@ -92,7 +92,7 @@ describe("InboxStore's crash breaker", () => {
     const running = inbox.enqueue("task-1", "Run the release checklist");
     const waiting = inbox.enqueue("task-2", "Update the changelog");
     const there = inbox.enqueue("task-3", "Build on the other computer");
-    const firstmate = inbox.enqueue(FIRSTMATE_RECIPIENT, "The captain asked");
+    const firstmate = inbox.enqueue(FIRSTMATE_RECIPIENT, "The user asked");
     // task-3's turn runs on a computer that runs work, which goes on without this app.
     inbox.markDelivered([there]);
     for (let end = 0; end < 2; end += 1) {

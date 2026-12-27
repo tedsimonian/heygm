@@ -100,7 +100,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
       h.supervisor.steer.steerCrewmate(h.taskId, "check the meter", "captain", {
         response: { mode: "expected" },
       }),
-    ).rejects.toThrow("Only a first mate message creates or cancels its response expectations.");
+    ).rejects.toThrow("Only a GM message creates or cancels its response expectations.");
 
     const answered = h.inbox.requestResponse(h.taskId, "Does the meter count?");
     h.inbox.submitResponse(
@@ -364,7 +364,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     const h = setup(crewmate);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Reply on issue #801",
-      intent: intentOf("reply on issue #801 with the words the captain gives"),
+      intent: intentOf("reply on issue #801 with the words the user gives"),
       startAfter: { at: Date.now() - 1 },
     });
     const title = "What should the reply on issue #801 say?";
@@ -410,7 +410,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
     await started;
     await tick();
     expect(crewmate.promptCalls).toHaveLength(1);
-    await endTurn(crewmate, taskId, "Waiting on the captain's words.");
+    await endTurn(crewmate, taskId, "Waiting on the user's words.");
 
     await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(2));
     expect(crewmate.promptCalls[1]).toContain(`Card "${title}": the user chose "Post it" (post).`);
@@ -526,7 +526,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
       "There is no task t-none to hand files to.",
     );
     await expect(h.supervisor.sessions.handFiles("t-empty", h.taskId)).rejects.toThrow(
-      `${key("t-empty")} has no reported files to hand on: its crewmate passes them in report files.`,
+      `${key("t-empty")} has no reported files to hand on: its helper passes them in report files.`,
     );
     await expect(h.supervisor.sessions.handFiles("t-finder", "t-later")).rejects.toThrow(
       `${key("t-later")} has not started, so there is no folder to hand files into yet.`,
@@ -1450,7 +1450,7 @@ describe("a crewmate's steer, as CrewSteer delivers it", () => {
         false,
       );
       const notice =
-        "The captain sent text files with this message, but they did not arrive on this computer. If you need them, say so in your report.";
+        "The user sent text files with this message, but they did not arrive on this computer. If you need them, say so in your report.";
       h.takes();
       h.supervisor.cardActions.replyToCard(cardId, notice, undefined, undefined, undefined, [
         { name: "notes.md", text: notes },

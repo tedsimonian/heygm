@@ -407,7 +407,7 @@ test("an undeclared choice leaves its card and answer task open, then a declared
     author: "crewmate",
     priority: 30,
     title: ANSWER_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The setting is available in Settings.</p><p>Your answer stays here until you choose.</p>",
     status: "ready",
     createdAt: Date.now(),

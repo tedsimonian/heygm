@@ -15,7 +15,7 @@ counts, "waiting on you", "underway", the rest collapsed) and **Activity**
 already answered, and a second copy of a panel that exists is worse than none.
 
 What a personal panel is genuinely for here is a SLICE: one project, one
-repository, the crewmate reports only, work that failed today.
+repository, the helper reports only, work that failed today.
 
 ## Where the data comes from
 

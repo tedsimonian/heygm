@@ -501,7 +501,7 @@ export async function placed(
     binding: { backend: "pi", provider: PROVIDER },
     model: { provider: PROVIDER, id: MODEL },
     thinking: { level: "off" },
-    instructions: "You are a crewmate on another Mac.",
+    instructions: "You are a helper on another Mac.",
     tools: options.tools?.map((tool) => tool.name) ?? [
       "emit_card",
       "report",

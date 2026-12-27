@@ -178,7 +178,7 @@ describe("SharingSectionView", () => {
       expect(html).toContain(`data-sharing-catalog-event="${name}"`);
     }
     expect(html).toContain("reason: sign_in | time_limit | provider | no_session | error");
-    expect(html).toContain("trigger: captain | operation");
+    expect(html).toContain("trigger: user | operation");
     expect(html).toContain('data-sharing-records="contribution-pending"');
     expect(html).toContain("newest 1 of 3");
     expect(html).toContain('data-sharing-record="d1"');

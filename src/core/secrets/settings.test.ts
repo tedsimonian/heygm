@@ -1661,7 +1661,7 @@ describe("trusted Secrets settings", () => {
       });
     const READERS: [string, { locked: Reading; unlocked: Reading }][] = [
       [
-        "the crew's list",
+        "the helpers' list",
         {
           locked: async (s) => expect(await crew(s).list()).toEqual([]),
           unlocked: async (s) =>
@@ -1669,7 +1669,7 @@ describe("trusted Secrets settings", () => {
         },
       ],
       [
-        "the crew's check",
+        "the helpers' check",
         {
           locked: async (s, w) =>
             expect(await crew(s).check(w.run)).toEqual({ problem: "unavailable" }),
@@ -1678,7 +1678,7 @@ describe("trusted Secrets settings", () => {
         },
       ],
       [
-        "the crew's inject",
+        "the helpers' inject",
         {
           locked: async (s, w) =>
             expect(

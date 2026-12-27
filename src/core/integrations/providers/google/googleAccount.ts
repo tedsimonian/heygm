@@ -98,7 +98,7 @@ export const DRIVE_WIDE_ACTIONS = [...DRIVE_ACTIONS, ...DOCS_ACTIONS, ...SHEETS_
 const PROBE_FILE = "heygm-probe";
 /** A Drive, Docs or Sheets call on a sign-in without Drive's permission: nothing reaches Google. */
 const WITHOUT_DRIVE =
-  "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
+  "Not run: Drive, Docs and Sheets were not added to the user's Google sign-in, so nothing reached Google. The user chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
 
 /** How long a sign-in waits for its first check before it answers, so the row's first reading is the checked one. */
 export const GOOGLE_SIGN_IN_PROBE_WAIT_MS = 5_000;

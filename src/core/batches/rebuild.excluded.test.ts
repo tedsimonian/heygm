@@ -343,7 +343,7 @@ describe("reconciling an already-directed exclusion", () => {
     expect(
       await delivery.service.merges.merge(taskId, {
         ...guard,
-        beforeDispatch: () => "the crewmate is still working",
+        beforeDispatch: () => "the helper is still working",
       }),
     ).toMatchObject({ stop: "withdrawn" });
     expect(home.place()).toBeUndefined();

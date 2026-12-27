@@ -108,7 +108,7 @@ test("a drag of the window wash is one Activity line and one change, also after 
       actor: "firstmate",
       text: wash.done({ strength: 30 }),
     })?.text;
-    if (!firstmate) throw new Error("Firstmate's change writes no line");
+    if (!firstmate) throw new Error("GM's change writes no line");
     await expect(feedLine(page, firstmate)).toBeVisible({ timeout: 30_000 });
     await waitForFirstmateIdle(page);
     await dragWash(page, [70]);

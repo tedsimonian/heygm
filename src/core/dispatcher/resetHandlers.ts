@@ -32,7 +32,7 @@ export function resetHandlers(
     "inf:app:reset-prepare": () => prepareReset(deps, asker ? { keep: asker } : {}),
     "inf:home-reset:start": async () => {
       const from = controllingComputer(services);
-      if (!from) throw new Error("Only a computer that controls this first mate can reset it.");
+      if (!from) throw new Error("Only a computer that controls this GM can reset it.");
       if (!host.resetForController)
         throw new Error("HeyGM cannot reset this computer from another one.");
       await host.resetForController();

@@ -12,7 +12,7 @@ import { openInEngine } from "./engineChoice";
 
 const site = "http://localhost:5173/";
 const disabledWords =
-  "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the captain clicks and their sign-ins still open in the default browser.";
+  "Your organization disabled task browsers with the disableBrowser policy. Integrations, files, stops and Secrets remain available where granted. Links the user clicks and their sign-ins still open in the default browser.";
 
 const engines = ["built-in", "chrome", "edge"] as const;
 

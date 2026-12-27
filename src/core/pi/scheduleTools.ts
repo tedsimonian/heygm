@@ -79,7 +79,7 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
       return {
         text:
           record.state === "draft"
-            ? `Saved ${record.id} as a draft - ${scheduleText(record.spec)}. It runs only once turned on, which needs the captain: in Settings → Automation, or ${seatTool("app_change")} automation-edit enable when asked. Cancel with ${seatTool("cancel_schedule")}.`
+            ? `Saved ${record.id} as a draft - ${scheduleText(record.spec)}. It runs only once turned on, which needs the user: in Settings → Automation, or ${seatTool("app_change")} automation-edit enable when asked. Cancel with ${seatTool("cancel_schedule")}.`
             : `Scheduled ${record.id} - ${scheduleText(record.spec)}. Cancel with ${seatTool("cancel_schedule")}.`,
       };
     },

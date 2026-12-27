@@ -83,9 +83,9 @@ function seedRepo(userDataDir: string, taskId: string) {
   git("-C", repoDir, "commit", "--allow-empty", "-m", "init");
   git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(worktreeDir, "feature.txt"), "The crewmate's work.\n");
+  writeFileSync(join(worktreeDir, "feature.txt"), "The helper's work.\n");
   git("-C", worktreeDir, "add", "feature.txt");
-  git("-C", worktreeDir, "commit", "-m", "feat: the crewmate's work");
+  git("-C", worktreeDir, "commit", "-m", "feat: the helper's work");
   const headSha = git("-C", worktreeDir, "rev-parse", "HEAD").trim();
   const mainLog = () => git("-C", repoDir, "log", "--oneline", "main");
   /** The task branch's commit now: the head of its change on GitHub. */
@@ -109,8 +109,8 @@ function commitNotHere(repoDir: string): string {
 /** The change GitHub holds for the task's branch, as its crewmate opened it. */
 const CHANGE = {
   number: 55,
-  title: "The crewmate's work",
-  body: "The crewmate's work, ready to go in.",
+  title: "The helper's work",
+  body: "The helper's work, ready to go in.",
 };
 
 /** The Sep 4-5 completion card's title. */
@@ -131,7 +131,7 @@ function seedCompletionCard(
     author: "crewmate",
     priority: 30,
     title: READY_CARD_TITLE,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>The work is ready to settle.</p><ul><li>CI is green on the head commit. https://github.com/o/r/pull/55</li></ul>",
     status: "ready",
     createdAt: Date.now(),
@@ -250,7 +250,7 @@ for (const passing of PASSING) {
           message: CHANGE.body,
         },
       ]);
-      expect(repo.mainLog()).not.toContain("the crewmate's work");
+      expect(repo.mainLog()).not.toContain("the helper's work");
       await expect
         .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
         .toMatchObject({ status: "done", closedReason: "merged" });
@@ -355,7 +355,7 @@ test("a merge click on a branch with GitHub's merge queue hands the pull request
       await expect(putInLine(page, key)).toHaveCount(0);
       expect(await detail(page)).toMatchObject({ status: "active", closedReason: null });
       expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
-      expect(repo.mainLog()).not.toContain("the crewmate's work");
+      expect(repo.mainLog()).not.toContain("the helper's work");
     });
 
     await test.step("GitHub merges it from the queue, and the app takes that merge as the merge", async () => {
@@ -543,7 +543,7 @@ for (const refusal of REFUSALS) {
         .toBe(true);
       expect(github.merges()).toEqual([]);
       expect(github.mergeRequests()).toHaveLength(refusal.asksGitHub ? 1 : 0);
-      expect(repo.mainLog()).not.toContain("the crewmate's work");
+      expect(repo.mainLog()).not.toContain("the helper's work");
       await expect(noteLines(page, key)).toHaveCount(1);
       await expect(noteLines(page, key)).toContainText(REFUSAL_LEADS);
       await expect(putInLine(page, key)).toHaveCount(0);
@@ -587,7 +587,7 @@ test("the same settle merge effect on a local-only task lands the branch into th
     });
     // The branch is on main, the worktree is retired, and GitHub was never
     // asked about the project (the boot's one "who is this" read aside).
-    expect(repo.mainLog()).toContain("the crewmate's work");
+    expect(repo.mainLog()).toContain("the helper's work");
     await expect.poll(() => existsSync(repo.worktreeDir), { timeout: 15_000 }).toBe(false);
     expect(github.merges()).toEqual([]);
     expect(github.requests().filter((request) => request.includes("/repos/"))).toEqual([]);
@@ -631,7 +631,7 @@ test("closing a settle card is the keep: nothing lands, nothing goes, the crewma
         (card) => card.title === READY_CARD_TITLE,
       )?.minimized,
     ).toBe(true);
-    expect(repo.mainLog()).not.toContain("the crewmate's work");
+    expect(repo.mainLog()).not.toContain("the helper's work");
     expect(existsSync(join(repo.worktreeDir, "feature.txt"))).toBe(true);
     await expect
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), taskId))
@@ -679,14 +679,14 @@ const CREW_BACKENDS: {
   launch: (userDataDir: string, env: Record<string, string>) => Promise<LaunchedApp>;
 }[] = [
   {
-    crew: "a Pi crewmate",
+    crew: "a Pi helper",
     words: KEPT_MERGE_MARKER,
     claude: false,
     launch: (userDataDir, env) =>
       launchApp({ withMockProvider: true, scenarios: MERGE_SCENARIOS, userDataDir, env }),
   },
   {
-    crew: "a Claude crewmate",
+    crew: "a Claude helper",
     words: `${KEPT_MERGE_MARKER} ${KEPT_MERGE_ON_CLAUDE}`,
     claude: true,
     launch: (userDataDir, env) =>

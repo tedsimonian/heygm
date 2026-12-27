@@ -38,7 +38,7 @@ test("Observe reaches every row of a long history and crew, and never lists the 
   for (let i = 0; i < 280; i++) {
     seedTask(tasks, {
       id: `crew-${i}`,
-      title: `Crew record ${i}`,
+      title: `Helper record ${i}`,
       status: "cancelled",
       createdAt: 1_790_000_000_000 + i,
       prompt: `Kept brief ${i}`,
@@ -92,7 +92,7 @@ test("Observe reaches every row of a long history and crew, and never lists the 
     const oldest = frame.locator('[data-observe-session="crew-0"]');
     await expect(oldest).toBeVisible();
     await oldest.dispatchEvent("click");
-    await expect(frame.locator("[data-observe-detail-header]")).toContainText("Crew record 0");
+    await expect(frame.locator("[data-observe-detail-header]")).toContainText("Helper record 0");
     await expect(scroller).toContainText("Kept brief 0");
   } finally {
     await launched.close();

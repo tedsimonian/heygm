@@ -15,7 +15,7 @@ export const BODY = `<p>Eight outside ideas need your pick on a plan step. Their
 <section>
 <h3><span class="inf-mono">#380</span> Outside events to the task that needs them</h3>
 <p>The reporter wants events, such as notes from their own program, to reach a task as they arrive, filtered by source, without a watch that ends.</p>
-<p>Today each event goes to the first mate. Program notes cannot be filtered, and a task held for an event resumes once, at the first one.</p>
+<p>Today each event goes to the GM. Program notes cannot be filtered, and a task held for an event resumes once, at the first one.</p>
 <p class="inf-muted">I recommend start: the gap is clear, and the plan can build on the existing event rules.</p>
 <fieldset>
 <legend>Plan step for #380</legend>
@@ -60,8 +60,8 @@ export const BODY = `<p>Eight outside ideas need your pick on a plan step. Their
 <details>
 <summary>What each pick files</summary>
 <ol>
-<li>Start files one plan follow-up that the first mate starts now; later files one it leaves until you ask.</li>
-<li>Either way the first mate files the issue's waiting task, so the reporter hears when the work ends.</li>
+<li>Start files one plan follow-up that the GM starts now; later files one it leaves until you ask.</li>
+<li>Either way the GM files the issue's waiting task, so the reporter hears when the work ends.</li>
 </ol>
 </details>`;
 export const FILES = [

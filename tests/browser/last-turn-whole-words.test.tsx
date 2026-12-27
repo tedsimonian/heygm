@@ -16,7 +16,7 @@ import { APP_WINDOW, openSize, openWindow } from "./window";
 const ROUND = {
   ask: `i'm thinking of renaming the label "Care" to "Rigor" or "Quality" because Care reads soft`,
   reply:
-    "I asked a crewmate to recommend a new name for “Care”. It will compare both and come back with one.",
+    "I asked a helper to recommend a new name for “Care”. It will compare both and come back with one.",
 };
 
 const BREAKING_SPACE = /[^\S   ]/;

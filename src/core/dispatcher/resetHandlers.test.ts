@@ -87,7 +87,7 @@ describe("a reset asked by a controlling computer", () => {
     ]);
     for (const view of ["phone", "runner", "stranger"]) {
       await expect(asAView(() => handlers["inf:home-reset:start"](), { view })).rejects.toThrow(
-        "Only a computer that controls this first mate can reset it.",
+        "Only a computer that controls this GM can reset it.",
       );
     }
     await expect(handlers["inf:home-reset:start"]()).rejects.toThrow();

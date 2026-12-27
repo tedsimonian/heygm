@@ -70,7 +70,7 @@ export type CaptainConnection = {
 
 const C = HEYGM_COMMAND;
 
-const DESCRIPTION = "HeyGM from your terminal, as you: your cards, your tasks and your crew.";
+const DESCRIPTION = "HeyGM from your terminal, as you: your cards, your tasks and your helpers.";
 
 /** Rows a list prints unless `--limit` asks for others. */
 const ROWS = 50;
@@ -541,7 +541,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
 }
 
 const TASK_USAGE =
-  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | crewmate <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
+  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | helper <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
 
 /** The task record's own buttons, by the word the command gives each. */
 const TASK_BUTTONS = {
@@ -665,10 +665,10 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
         lines: shown,
         count:
           rows.length === 0
-            ? "0 lines; no crewmate has worked on it yet"
+            ? "0 lines; no helper has worked on it yet"
             : `last ${shown.length} of ${rows.length + record.earlier} lines`,
       },
-      rows.length > shown.length ? [`${C} task crewmate ${detail.key} --limit ${rows.length}`] : [],
+      rows.length > shown.length ? [`${C} task helper ${detail.key} --limit ${rows.length}`] : [],
     );
   }
   const goal = words(detail.goal, full);
@@ -687,7 +687,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
       blocked_by: detail.blockedBy ?? [],
     },
     [
-      `${C} task crewmate ${detail.key}`,
+      `${C} task helper ${detail.key}`,
       ...(goal.chars || outcome.chars ? [`${C} task show ${detail.key} --full`] : []),
     ],
   );
@@ -890,7 +890,7 @@ async function taskChange(
       text,
     ]);
     if (!sent.ok) throw new AxiError(sent.text ?? "Refused.", "REFUSED");
-    return printed(args, { task: key, steered: "yes" }, [`${C} task crewmate ${key}`]);
+    return printed(args, { task: key, steered: "yes" }, [`${C} task helper ${key}`]);
   }
   if (args.positional.length > 2) invalid(`task ${verb} takes one task key`);
   const id = await taskIdOf(connection, key);
@@ -902,7 +902,7 @@ async function taskChange(
       [id],
     );
     if (!sent.ok) throw new AxiError(sent.text ?? "Refused.", "REFUSED");
-    return printed(args, { task: key, interrupted: "yes" }, [`${C} task crewmate ${key}`]);
+    return printed(args, { task: key, interrupted: "yes" }, [`${C} task helper ${key}`]);
   }
   const button = verb as TaskButton;
   const detail = await read<TaskRow & { dropEffects?: DropEffects }>(
@@ -1560,7 +1560,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     task: {
       usage: TASK_USAGE,
       description:
-        "Your tasks as the board lanes them: list, show one, search by key or title, or read its crewmate's record; steer or interrupt its crewmate, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command.",
+        "Your tasks as the board lanes them: list, show one, search by key or title, or read its helper's record; steer or interrupt its helper, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command.",
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--lane": "value", "--project": "value" },
       run: task,
     },
@@ -1688,7 +1688,7 @@ export function captainAxi(
     version,
     commands: commands(cwd),
     // i18n-exempt: served to the crew in English
-    bare: "your open cards, your tasks by lane, your crew and your plan allowance",
+    bare: "your open cards, your tasks by lane, your helpers and your plan allowance",
     home,
     connect,
   };

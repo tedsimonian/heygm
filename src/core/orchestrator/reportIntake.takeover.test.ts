@@ -59,7 +59,7 @@ describe("a takeover recording proof at the reviewed commit", () => {
     h.tasks.graph.link(earned.id, taskId, "replaced-by", "firstmate");
     vi.mocked(h.workspace.branchHead).mockResolvedValue(head);
     const report = h.specs[0]?.onReport;
-    if (!report) throw new Error("the crewmate's report is not bound");
+    if (!report) throw new Error("the helper's report is not bound");
     return { h, taskId, earned, report };
   }
 

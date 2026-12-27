@@ -106,7 +106,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   );
   expect(repo.name).toBe("harbor");
   const directionText = "Review Harbor changes before final delivery.";
-  const privateText = "Keep this private captain direction out of project work.";
+  const privateText = "Keep this private user direction out of project work.";
   const directionWords = "Keep these two standing directions.";
   mockProvider.scriptFirstmateTurn(
     served({
@@ -186,7 +186,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
     window.heygm.plugins.read("knowledge.direction", { id: "harbor-review" }),
   );
   expect(updated.state === "ready" && updated.direction.text).toBe(revisedText);
-  const continueWords = "Ask Harbor's crewmate to continue.";
+  const continueWords = "Ask Harbor's helper to continue.";
   mockProvider.scriptFirstmateTurn(
     served({
       kind: "user",
@@ -197,7 +197,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
       { name: "steer_crewmate", args: { task_id: recorderId, message: steering } },
       {
         name: "emit_card",
-        args: { title: "Crewmate continued", body: "<p>The crewmate is continuing.</p>" },
+        args: { title: "Helper continued", body: "<p>The helper is continuing.</p>" },
       },
     ],
   );

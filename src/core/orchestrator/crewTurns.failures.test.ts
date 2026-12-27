@@ -310,7 +310,7 @@ describe("CrewSupervisor", () => {
     const failedEvent = events.find((e) => e.type === "turn_failed");
     expect(failedEvent).toMatchObject({
       taskId,
-      crewmate: "crewmate 1",
+      crewmate: "helper 1",
       title: "Refactor auth",
       error: "Error Code null: Internal error during token generation",
     });

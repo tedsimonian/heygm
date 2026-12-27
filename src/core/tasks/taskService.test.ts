@@ -459,7 +459,7 @@ describe("close invariants (interaction P0, WI-7)", () => {
         branch: `fm/task-${id}`,
       },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
   }
   it("every close path stamps closed_at", () => {
@@ -552,13 +552,13 @@ describe("TaskService (task-system P0)", () => {
     tasks.starts.dispatch("t", {
       workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/t", branch: "fm/task-t" },
       accountId: "acct_1",
-      assignee: "crewmate 1",
+      assignee: "helper 1",
       model: { provider: "openai-codex", id: "gpt-5.5" },
     });
     expect(tasks.get("t")).toMatchObject({
       activity: "starting",
       workspaceState: "present",
-      assignee: "crewmate 1",
+      assignee: "helper 1",
       model: "openai-codex/gpt-5.5",
       accountId: "acct_1",
       startedAt: 1_001,
@@ -642,7 +642,7 @@ describe("TaskService (task-system P0)", () => {
     tasks.starts.dispatch("q", {
       workspace: { repoDir: "/r", worktreeDir: "/wt/q", branch: "fm/task-q" },
       accountId: null,
-      assignee: "crewmate 2",
+      assignee: "helper 2",
     });
     const gate = {
       kind: "captain" as const,
@@ -1371,7 +1371,7 @@ describe("review F4/F5 recovery report bounds", () => {
     const way = {
       action: "Start the takeover from the committed branch",
       hold: "waits" as const,
-      evidence: "The running first mate serves branch_from",
+      evidence: "The running GM serves branch_from",
       nextFact: "The takeover starts on the branch",
     };
     tasks.turns.recordReport("recovery", {

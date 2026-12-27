@@ -57,7 +57,7 @@ test("Settings → Automation's changes and the first mate's take one path and n
   );
   const digest = scheduler.create(
     { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
-    "Summarize what the crew finished overnight.",
+    "Summarize what the helpers finished overnight.",
     false,
     DIGEST,
   );

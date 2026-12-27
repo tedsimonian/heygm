@@ -53,7 +53,7 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the crew, and a program HeyGM started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${HEYGM_COMMAND} is for you, never for the helpers, and a program HeyGM started asked, so nothing was sent.`;
 
 const CALLER_UNREAD = `HeyGM could not tell which program asked, so nothing was sent.`;
 

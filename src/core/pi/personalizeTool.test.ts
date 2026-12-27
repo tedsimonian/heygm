@@ -103,7 +103,7 @@ function setup(options: { personal?: PersonalSnapshot; captainTurn?: boolean } =
     }),
   ) as unknown as ToolHandle;
   const run = async (params: Record<string, unknown>) =>
-    (await tool.execute("c1", { evidence: "the captain said so", ...params })).content[0]?.text;
+    (await tool.execute("c1", { evidence: "the user said so", ...params })).content[0]?.text;
   return { tool, run, settings, preferences, events, pushes, removed, workspace };
 }
 
@@ -147,7 +147,7 @@ describe("personalize", () => {
     const refusal = await run({ action: "remove", surface: "tokyo-clock" });
     expect(refusal).toContain('No surface "tokyo-clock"');
     expect(refusal).toContain(
-      "The captain's panels - their own and the ones they added - are off right now",
+      "The user's panels - their own and the ones they added - are off right now",
     );
     expect(refusal).toContain("remove one from the list below Your panels in Settings → General");
     // An app panel is still nameable: the switch is about the captain's own.
@@ -216,7 +216,7 @@ describe("personalize", () => {
       personal: { extensions: [extension("open-prs", "Open PRs")] },
     });
     expect(await run({ action: "remove", surface: "open-prs" })).toContain(
-      "Only the captain's own turn removes a surface",
+      "Only the user's own turn removes a surface",
     );
     expect(removed).toEqual([]);
     expect(settings.getAppearance().theme).toBe("dark");
@@ -409,7 +409,7 @@ describe("the your-surfaces section", () => {
       STABLE,
     );
     expect(lines).toContain(
-      '- counter "Counter" (yours): right rail, top, 2 of 2; no word from the window; background work paused: its server.ts is written for panel API 1 and this app serves 2; the captain pressed Update panel',
+      '- counter "Counter" (yours): right rail, top, 2 of 2; no word from the window; background work paused: its server.ts is written for panel API 1 and this app serves 2; the user pressed Update panel',
     );
     expect(lines).toContain(
       '- clock "Clock" (yours): right rail, top, 1 of 2; no word from the window',
@@ -517,7 +517,7 @@ describe("the your-surfaces section", () => {
       { extensions: [] },
       STABLE,
     );
-    const off = lines.find((line) => line.startsWith("the captain's panels are off"));
+    const off = lines.find((line) => line.startsWith("the user's panels are off"));
     expect(off).toContain("the app closed twice just after starting");
     expect(off).toContain("Only the switch in Settings turns them on");
     expect(off).toContain("you have no tool for it");
@@ -533,8 +533,8 @@ describe("the your-surfaces section", () => {
       },
       { extensions: [] },
       STABLE,
-    ).find((line) => line.startsWith("the captain's panels are off"));
-    expect(byHand).toContain("the captain turned them off");
+    ).find((line) => line.startsWith("the user's panels are off"));
+    expect(byHand).toContain("the user turned them off");
 
     expect(
       renderSurfacesSection(

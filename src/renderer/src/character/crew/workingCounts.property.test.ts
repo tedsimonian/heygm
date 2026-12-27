@@ -94,7 +94,7 @@ function task(next: () => number, i: number): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: status === "active" ? `crewmate ${i}` : null,
+    assignee: status === "active" ? `helper ${i}` : null,
     model: null,
     tier: null,
     repo: null,
