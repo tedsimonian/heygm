@@ -293,6 +293,33 @@ describe("a recording into the field that has focus", () => {
     });
   });
 
+  it("records into a field away from home, and never without one", async () => {
+    useShellStore.setState({ view: "game" });
+    state().startRecording();
+    await settle();
+    expect(state().recording).toBe(true);
+    state().acceptRecording(true);
+    transcribed.resolve("a ferry at night");
+    await settle();
+    expect(insert).toHaveBeenCalledWith("a ferry at night");
+
+    vi.stubGlobal("document", { activeElement: null });
+    state().startRecording();
+    await settle();
+    expect(state().recording).toBe(false);
+  });
+
+  it("ends the recording when its field leaves away from home", async () => {
+    const abandon = vi.spyOn(voiceController, "abandon").mockImplementation(() => {});
+    useShellStore.setState({ view: "game" });
+    state().startRecording();
+    await settle();
+    const field = state().voiceField;
+    if (field) state().dropVoiceField(field);
+    expect(abandon).toHaveBeenCalled();
+    expect(state()).toMatchObject({ recording: false, voiceField: null });
+  });
+
   it("hands the words to the main message when the field leaves before they come back", async () => {
     state().startRecording();
     await settle();
