@@ -203,7 +203,7 @@ export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhon
         throw new NotTested(`The Android emulator did not start in ${BOOT_MS / 60_000} minutes.`);
       await pause(500);
     }
-    // Android's own hints and "app stopped" windows would cover the game.
+    // Android's own hints, fades and "app stopped" windows would cover the game.
     await phone.shell(
       [
         // i18n-exempt: a command inside the phone
@@ -212,6 +212,10 @@ export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhon
         "settings put global hide_error_dialogs 1",
         // i18n-exempt: a command inside the phone
         "settings put secure immersive_mode_confirmations confirmed",
+        // i18n-exempt: a command inside the phone
+        "settings put global window_animation_scale 0",
+        // i18n-exempt: a command inside the phone
+        "settings put global transition_animation_scale 0",
         "wm dismiss-keyguard",
       ].join("; "),
     );

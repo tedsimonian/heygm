@@ -1,5 +1,6 @@
 import { type PlaytestPlan, playtestPlanSchema } from "@shared/playtest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { playOnPhone, startAndroidGame } from "./androidGame";
 import { type AndroidPhone, openAndroidPhone } from "./androidPhone";
 import { androidHere } from "./androidSdk";
@@ -25,7 +26,7 @@ const plan = (fault: string, more: object = {}): PlaytestPlan =>
     start: { apk: `${fault}.apk`, package: "dev.heygm.catchdrops" },
     seed: 7,
     steps: [
-      { forMs: 500, picture: "start" },
+      { waitFor: { id: "loaded", color: green.color, withinMs: 15_000 }, picture: "start" },
       { key: "ArrowLeft", forMs: 1_200, picture: "left" },
       { key: "d", forMs: 2_000, picture: "right" },
       { press: { x: 0.1, y: 0.5 }, forMs: 1_500, picture: "touched" },
@@ -44,7 +45,7 @@ const plan = (fault: string, more: object = {}): PlaytestPlan =>
       },
     ],
     // A test computer's emulator has no graphics card, so its games are slow and uneven.
-    limits: { firstPictureMs: 60_000, minFps: 1, frozenMs: 4_000, maxGrowthMbPerSecond: 15 },
+    limits: { firstPictureMs: 30_000, minFps: 1, frozenMs: 4_000, maxGrowthMbPerSecond: 15 },
     ...more,
   });
 
@@ -65,6 +66,8 @@ describe.skipIf(apks === "")("an Android game on a real emulator", () => {
   let phone: AndroidPhone;
   const onPhone: StartGame = (input) => playOnPhone(phone, input);
   beforeAll(async () => {
+    // The emulator leaves small files of its own in the temporary folder.
+    vi.stubEnv("TMPDIR", scratchDir("heygm-android-"));
     phone = await openAndroidPhone(new AbortController().signal);
   });
   afterAll(() => phone?.close());
@@ -82,15 +85,16 @@ describe.skipIf(apks === "")("an Android game on a real emulator", () => {
   });
 
   it.each([
-    ["deaf", "left"],
-    ["blank", "not-blank"],
-    ["freeze", "no-freeze"],
-    ["crash", "stays-open"],
-    ["leak", "memory-growth"],
-    ["log", "clean-log"],
-  ])("catches a game that is broken: %s", async (fault, check) => {
+    ["deaf", ["left"]],
+    // Android's own opening picture may be seen before the empty one.
+    ["blank", ["first-picture", "loaded"]],
+    ["freeze", ["no-freeze"]],
+    ["crash", ["stays-open"]],
+    ["leak", ["memory-growth"]],
+    ["log", ["clean-log"]],
+  ])("catches a game that is broken: %s", async (fault, checks) => {
     const { failed, said } = await played(onPhone, plan(fault));
-    expect(failed, said).toContain(check);
+    expect(checks.filter((check) => failed.includes(check)).length, said).toBeGreaterThan(0);
     if (fault === "crash") expect(said).toContain("The game crashed after");
   });
 
