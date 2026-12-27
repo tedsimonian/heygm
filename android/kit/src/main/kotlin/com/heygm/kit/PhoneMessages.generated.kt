@@ -7047,6 +7047,7 @@ object PhoneMessages {
     fun `settingsAutomationTurnOnLabel`(): String = PhoneWords.format("settingsAutomationTurnOnLabel", listOf())
     fun `settingsAutomationTurnOnQuestion`(): String = PhoneWords.format("settingsAutomationTurnOnQuestion", listOf())
     fun `settingsAutomationUnreadable`(): String = PhoneWords.format("settingsAutomationUnreadable", listOf())
+    fun `settingsAutomationUnsaved`(): String = PhoneWords.format("settingsAutomationUnsaved", listOf())
     fun `settingsAutomationUpdateForTimes`(): String = PhoneWords.format("settingsAutomationUpdateForTimes", listOf())
     fun `settingsAutomationUpdateHomeForTimes`(): String = PhoneWords.format("settingsAutomationUpdateHomeForTimes", listOf())
     fun `settingsAutomationUseOnNote`(): String = PhoneWords.format("settingsAutomationUseOnNote", listOf())

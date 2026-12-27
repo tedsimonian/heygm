@@ -7549,6 +7549,7 @@
     <string name="settingsAutomationTurnOnLabel">打开这项自动化</string>
     <string name="settingsAutomationTurnOnQuestion">要开启这个任务吗？</string>
     <string name="settingsAutomationUnreadable">目前无法读取你的自动化。</string>
+    <string name="settingsAutomationUnsaved">更改尚未保存</string>
     <string name="settingsAutomationUpdateForTimes">此自动化每天运行多次，此版本的应用无法显示。请更新应用后再更改它。</string>
     <string name="settingsAutomationUpdateHomeForTimes">在为自动化设置每天多个时间之前，请先更新你的 GM 所在的电脑上的 HeyGM。</string>
     <string name="settingsAutomationUseOnNote">它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。</string>

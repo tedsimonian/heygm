@@ -64,13 +64,26 @@
   transform: scaleX(-1);
 }
 
+/* However long a game's name is, its closed pill ends before the bar's words. */
+[data-topbar] [data-project-focus="closed"],
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  overflow: hidden;
+}
+
 /* The open row of games lies over the bar's words. */
 [data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"]) [data-topbar-nav] {
   visibility: hidden;
 }
 
-/* A narrow window keeps every word and gives up air, then Wrapped's words, which its mark names. */
+/* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
 @media (max-width: 1100px) {
+  .fm-wrapped-door > span {
+    display: none;
+  }
   .fm-bar-word {
     padding: 0 9px;
   }
@@ -82,7 +95,8 @@
   .fm-bar-word {
     padding: 0 7px;
   }
-  .fm-wrapped-door > span {
+  /* The studio's facts say the closed pill's counts, so its name takes the room. */
+  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
     display: none;
   }
 }

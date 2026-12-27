@@ -8305,6 +8305,7 @@
     <string name="settingsAutomationTurnOnLabel">Включить эту автоматизацию</string>
     <string name="settingsAutomationTurnOnQuestion">Включить это задание?</string>
     <string name="settingsAutomationUnreadable">Сейчас не удаётся прочитать ваши автоматизации.</string>
+    <string name="settingsAutomationUnsaved">Изменения не сохранены</string>
     <string name="settingsAutomationUpdateForTimes">Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Прежде чем задавать автоматизации несколько запусков в день, обновите HeyGM на компьютере, где живёт ваш GM.</string>
     <string name="settingsAutomationUseOnNote">«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.</string>

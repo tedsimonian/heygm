@@ -308,6 +308,7 @@ function Job({
           )}
           {!on && ` · ${automationStateWords(rule)}`}
         </small>
+        {unsavedOf(rule) && <small data-unsaved="">{m.settingsAutomationUnsaved()}</small>}
         {rule.failing && <small data-bad="">{automationStateWords(rule)}</small>}
         {rule.runbook && (
           <small>
