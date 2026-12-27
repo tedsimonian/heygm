@@ -7,7 +7,7 @@ description: "Write a game's concept and design bible before building: pitch, au
 
 A concept is the recommended first step for a new game. It gives every later decision something to serve, and it gives art, sound and code a shared target. Keep it short enough that the team rereads it. Write it, show it to the owner and change it with them. The owner decides; record each decision with its date.
 
-**New game.** Start from the owner's idea, references and constraints: platform, input, session length, team, deadline and budget. Draft the overview first and confirm it before writing anything else. Make art only after the overview and the look page have a direction.
+**New game.** Start from the owner's idea, references and constraints: platform, input, session length, team, deadline and budget. Ask once for the weakest device the game must run on and its busiest moment, unless the project already says; "not sure yet" is a fine answer. Draft the overview first and confirm it before writing anything else. Make art only after the overview and the look page have a direction.
 
 **Existing game.** Reconstruct the bible from the build, the code and any design notes. Mark what the game already does, what was planned and what contradicts the stated direction. Ask the owner about every conflict instead of resolving it yourself.
 
@@ -21,6 +21,17 @@ Use one page per topic, so each can change on its own. Save the pages where the 
 - **Look and sound.** The style described in plain visual terms, never by an artist's, studio's or game's name. Once the owner picks a style target image, add it beside the words, and reuse the words in every image prompt. A color law that reserves colors for meanings, such as danger and objectives. A lighting plan per area that reads as one arc across the game. Silhouettes that tell families apart before faces. A short list of checks every asset passes at play size. How the interface relates to the world. A sound and music concept, including where silence is used.
 - **Systems.** A page for each system the game leans on, such as combat, rewards, co-op or the endgame. Say what it must feel like and what it must never do. Hand the details to the matching gamedev-craft specialist skill if it is installed.
 
+## Make a family differ
+
+A family is any set of alike things, such as houses, enemies or items. One builder with a few settings tends to give the same thing in new colors.
+
+1. Write one reason for each member: who made or uses it, from what and why, or what it asks of the player.
+2. Turn each reason into its own shape: outline, proportions, height, pose or way of moving. For opponents also vary the home and the ability.
+3. Choose color last.
+4. Show the whole family side by side in one flat color, at the size the player sees. If two cannot be told apart, rework them before the owner sees the set.
+
+Offer several small, different ideas before polishing one. When the owner refuses a piece, save the reason in their words beside it and start the next round from it. If the style needs one character from many directions, prove that with one character before the owner agrees to the style.
+
 ## Make concept art
 
 - Use only image tools and services the owner has approved. If none is available, write the briefs and prompts for the owner instead. Never install image software, download models or create accounts without asking. Ask before using a paid service or uploading the owner's material. State the number of takes and any cost before generating, then let the owner pick. On a local GPU, queue takes and run one job at a time after freeing memory held by other GPU programs. A good measurement or a model's preference never stands in for the owner's choice.
@@ -32,7 +43,7 @@ Use one page per topic, so each can change on its own. Save the pages where the 
 
 ## Hand off and keep it alive
 
-Choose the first playable slice from the overview, using gamedev-craft-vertical-slice if installed. Turn the look page into asset and performance budgets. Compare each finished asset with its reference, side by side at play size. Update the bible when the game changes, and date each change.
+Choose the first playable slice from the overview, using gamedev-craft-vertical-slice if installed. Turn the look page into asset budgets. Before the first finished art, turn the weakest device and the busiest moment into four limits in the project: frame time, memory, loading time and download size. Compare each finished asset with its reference, side by side at play size. Update the bible when the game changes, and date each change.
 
 ## Check
 
