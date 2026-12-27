@@ -300,7 +300,7 @@ describe("the task's untracked draft sends only for review", () => {
       ok: false,
       stop: "draft",
       text: expect.stringContaining(
-        "Soft hold draft-review-only: it passes when the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card",
+        "Soft hold draft-review-only: it passes when the user chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card",
       ),
     });
     expect(h.merges()).toEqual([]);

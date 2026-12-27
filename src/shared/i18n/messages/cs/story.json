@@ -194,10 +194,10 @@
   "storyWriteHelp": "Pomoc s psaním",
   "storyWriterAuto": "Vybírá HeyGM",
   "storyWriterAutoNow": "Vybírá HeyGM (teď {model})",
-  "storyWriterDescription": "Model AI, který vám pomáhá psát příběh a hledá v něm rozpory. Každý model má jiný hlas, tak jich pár vyzkoušejte. Co napíše, je jen návrh, dokud to neschválíte.",
+  "storyWriterDescription": "Pomáhá vám psát a hledá rozpory. Jeho slova jsou návrh, dokud je neschválíte.",
   "storyWriterGone": "{model} (nepřipojeno)",
   "storyWriterNow": "Píše model {model}. Změníte ho v Nastavení.",
   "storyWriterSaveFailed": "Model se nepodařilo uložit. Zkuste to znovu.",
-  "storyWriterTitle": "Model pro psaní příběhu",
+  "storyWriterTitle": "Kdo píše text příběhu",
   "storyYes": "Ano"
 }

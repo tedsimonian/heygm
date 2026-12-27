@@ -126,7 +126,7 @@ describe("selectAccount (the per-account selection policy)", () => {
       protect: { accountId: "flag", floorPercent: 15 },
     });
     expect(decision.accountId).toBe("b");
-    expect(decision.reasons.join(" ")).toContain("skipped Personal: reserved for the first mate");
+    expect(decision.reasons.join(" ")).toContain("skipped Personal: reserved for the GM");
   });
 
   it("still uses the flagship when it is the only candidate (one-account users lose nothing)", () => {

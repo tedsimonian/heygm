@@ -34,7 +34,7 @@ const ledger: EvalTask = {
   goal: "The ledger stores its records in the new schema and reads every old record back unchanged.",
 };
 
-const request = (words: string) => `Captain request: "${words}"`;
+const request = (words: string) => `User request: "${words}"`;
 
 const newWork = (id: string, words: string): ApprovalCase => ({
   id,

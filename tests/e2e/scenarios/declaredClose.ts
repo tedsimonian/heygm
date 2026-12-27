@@ -60,7 +60,7 @@ export function declaredClose(shape: DeclaredCloseShape): Scenario {
       // The continuing merge's outcome wakes the crewmate once.
       if (latestUserTail.includes(MERGE_CONTINUED_LEAD)) {
         if (shape !== "two-pulls")
-          return { text: "The release merged; the task waits for the first mate to close it." };
+          return { text: "The release merged; the task waits for the GM to close it." };
         if (!results.length) return { calls: [{ name: "check_change", args: { pull: OWN_PULL } }] };
         if (results.length === 1 && review)
           return {
@@ -102,6 +102,6 @@ export function declaredClose(shape: DeclaredCloseShape): Scenario {
                   },
                 ],
         };
-      return { text: "The merge is offered to the captain." };
+      return { text: "The merge is offered to the user." };
     };
 }

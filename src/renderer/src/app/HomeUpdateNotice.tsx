@@ -105,7 +105,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
   const name = mac.name;
   const toRow = () => {
     setOpen(false);
-    useShellStore.setState({ view: "settings", settingsSection: "general" });
+    useShellStore.setState({ view: "settings", settingsSection: "version" });
     askHomeUpdate();
   };
   const hereSaid = here ? homeFollowerView(here, update, { name, inReach }) : null;

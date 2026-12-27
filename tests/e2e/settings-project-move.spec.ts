@@ -4,6 +4,7 @@ import { feedLineFrom } from "../../src/shared/feed";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { projectSettings } from "./projects";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
@@ -41,8 +42,7 @@ test("a repository moves to another project from its Move line in Settings, by k
       )?.key;
 
     await pressWindowKey(app, ",", ["meta"]);
-    const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-    await pressKey(projectsTab, "Enter");
+    await openSettingsPlace(page, "projects", { keys: true });
     await pressKey(page.locator('[data-project-group="HAR"]').getByRole("button"), "Enter");
     const chartsTab = page.locator(`[data-repository-tab="${charts.id}"]`);
     await pressKey(chartsTab, "Enter");
@@ -66,6 +66,7 @@ test("a repository moves to another project from its Move line in Settings, by k
       await expect(select).toBeFocused();
       expect(await ringed(select)).toBe(true);
       await page.keyboard.press("w");
+      await page.keyboard.press("Enter");
       await expect(select).toHaveValue("WAL");
       await expect(move).toBeEnabled();
     });

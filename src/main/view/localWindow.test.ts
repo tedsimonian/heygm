@@ -23,7 +23,7 @@ describe("the window on its first mate's own computer while the first mate start
           ...options,
           dial: async () => {
             dials.push(Date.now());
-            throw new Error("The first mate on this computer is not open.");
+            throw new Error("The GM on this computer is not open.");
           },
         }),
     });

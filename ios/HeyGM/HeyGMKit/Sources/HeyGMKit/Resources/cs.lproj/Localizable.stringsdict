@@ -974,13 +974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>few</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>many</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
       <key>other</key>
-      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Integrace.</string>
+      <string>%2$@, akce %3$@, podle jejího pravidla v Nastavení → Hry a nástroje.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3794,13 +3794,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho soubory přinášejí %1$ld panel ve vypnutém stavu; zapnete ho v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panel ve vypnutém stavu; zapnete ho v Nastavení v části Vzhled a zvuk.</string>
       <key>few</key>
-      <string>Jeho soubory přinášejí %1$ld panely ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panely ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
       <key>many</key>
-      <string>Jeho soubory přinášejí %1$ld panelu ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panelu ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
       <key>other</key>
-      <string>Jeho soubory přinášejí %1$ld panelů ve vypnutém stavu; každý zapnete v Nastavení v části Panely.</string>
+      <string>Jeho soubory přinášejí %1$ld panelů ve vypnutém stavu; každý zapnete v Nastavení v části Vzhled a zvuk.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3814,13 +3814,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Jeho soubory přinášejí %1$ld postup ve vypnutém stavu; zapnete ho v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postup ve vypnutém stavu; zapnete ho v Nastavení v části GM a pomocníci.</string>
       <key>few</key>
-      <string>Jeho soubory přinášejí %1$ld postupy ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupy ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
       <key>many</key>
-      <string>Jeho soubory přinášejí %1$ld postupu ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupu ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
       <key>other</key>
-      <string>Jeho soubory přinášejí %1$ld postupů ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.</string>
+      <string>Jeho soubory přinášejí %1$ld postupů ve vypnutém stavu; každý zapnete v Nastavení v části GM a pomocníci.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4694,13 +4694,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>few</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>many</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
       <key>other</key>
-      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Tajné údaje.</string>
+      <string>Na vašem počítači se opakuje jen přesně toto čtení, nejvýše pro %1$ld použití. Můžete to zastavit v Nastavení → Soukromí a data.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

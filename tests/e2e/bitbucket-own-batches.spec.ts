@@ -33,6 +33,7 @@ import {
   ownBatchTask,
   ownBatchTitle,
 } from "./scenarios/ownBatch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { completionAction, showCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -232,7 +233,7 @@ test("approved changes of a Bitbucket project merge in batches of the captain's 
     expect(bitbucket.merges()).toHaveLength(1);
 
     await pressKey(page.getByRole("button", { name: "Settings" }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects" }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await pressKey(projectLine(page, "repo-notes").getByRole("button"), "Enter");
     const row = projectSettings(page, "repo-notes");
     await expect(row.getByText(BATCH_OWN_WORDS.note)).toBeVisible();
@@ -292,7 +293,7 @@ test("approved changes of a Bitbucket project merge in batches of the captain's 
     // and a new pull request takes the two changes at a new version, so the first merge
     // can never take them.
     await pressKey(page.getByRole("button", { name: "Settings" }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects" }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await pressKey(projectLine(page, "repo-notes").getByRole("button"), "Enter");
     await pressKey(waiting.getByRole("button", { name: BATCH_HOLD_WORDS.tryAgain }), "Enter");
     await expect(waiting).toHaveCount(0, { timeout: 30_000 });

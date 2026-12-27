@@ -123,6 +123,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `ui-plugins.md`: the UI plugin system and the app's own panels.
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.
+- `settings.md`: the eight Settings pages, where each option stands, and how to add one.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
 - `usage-report.md`: HeyGM's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.

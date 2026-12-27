@@ -132,8 +132,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(received(builder)).toContain("F1 error src/meter.test.ts:12 racy - auto-fix");
       expect(received(builder)).toContain("The review passed. Follow your brief's delivery");
       expect(ops.slice(before)).toEqual([
-        `[fm-op] crewmate 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with no typed review record, so no verdict was recorded: Standing by for the new head, nothing to say yet. ${REVIEWER_IDLE_NEXT}`,
-        `[fm-op] crewmate 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with verdict blocked: no access to the branch\n${renderReviewHistory([{ kind: "round", at: 0, review: reviewKey ?? "", verdict: "findings", head: HEAD, findings: ["F1 error src/meter.test.ts:12 racy - auto-fix"] }])}\n Its card on the captain's screen: card-${reviewId}-1 (note) "A finding to look at". ${reviewFindingsNext()}`,
+        `[fm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with no typed review record, so no verdict was recorded: Standing by for the new head, nothing to say yet. ${REVIEWER_IDLE_NEXT}`,
+        `[fm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with verdict blocked: no access to the branch\n${renderReviewHistory([{ kind: "round", at: 0, review: reviewKey ?? "", verdict: "findings", head: HEAD, findings: ["F1 error src/meter.test.ts:12 racy - auto-fix"] }])}\n Its card on the user's screen: card-${reviewId}-1 (note) "A finding to look at". ${reviewFindingsNext()}`,
       ]);
       // The builder changes its code after the pass, so the pass no longer covers it.
       vi.mocked(workspace.reviewChangeReading).mockImplementation(async (_dir, sha) =>
@@ -220,7 +220,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         const before = ops.length;
         await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "The code is clean.", {
           code: "clear",
-          coverageReason: "The scenario set covers the captain's words.",
+          coverageReason: "The scenario set covers the user's words.",
           verdict: "inconclusive",
           reason: "Proof runs after the code passes.",
         });
@@ -315,7 +315,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           reviewer,
           1,
           reviewId,
-          "The batch wait still wakes the first mate.",
+          "The batch wait still wakes the GM.",
           {
             code: "findings",
             findings: [
@@ -323,14 +323,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
                 id: "F1",
                 severity: "error",
                 action: "auto-fix",
-                text: "A healthy batch-only wait still sends a first mate wake.",
+                text: "A healthy batch-only wait still sends a GM wake.",
               },
             ],
           },
         );
-        expect(received(builder)).toContain(
-          "A healthy batch-only wait still sends a first mate wake.",
-        );
+        expect(received(builder)).toContain("A healthy batch-only wait still sends a GM wake.");
         writeFileSync(
           join(repo.dir, "merge-wait.txt"),
           "The approved version waits for the batch check.\n",
@@ -397,7 +395,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         await reportTurn(builder, taskId, "The repair's tests run in the background.");
         expect(ops.slice(beforeCheckBack)).toEqual([]);
         expect(sorts.at(-1)?.rule).toBe("still-moving");
-        const ask = "Decide whether F1 needs the captain while the tests run";
+        const ask = "Decide whether F1 needs the user while the tests run";
         await builderTurn("Say what F1 asks of this task.");
         specs[0]?.onReport?.("F1 asks for a change outside this task.", undefined, {
           checkBack: { minutes: 20, waitingFor: "the repair's tests" },
@@ -727,14 +725,14 @@ describe("a review of plan-built work", () => {
       const brief = reviewer.promptCalls[0] ?? "";
       const builderKey = h.tasks.get(builderId)?.key;
       expect(brief).toContain(
-        `${builderKey} is built on ${plan?.key} "Plan custom model prices". When it is a plan the captain approved`,
+        `${builderKey} is built on ${plan?.key} "Plan custom model prices". When it is a plan the user approved`,
       );
-      expect(brief).toMatch(/Its card, as the captain read it, is saved whole .*\n- .+\.html/);
-      expect(brief).toContain('The captain closed it by choosing "Approve and build".');
+      expect(brief).toMatch(/Its card, as the user read it, is saved whole .*\n- .+\.html/);
+      expect(brief).toContain('The user closed it by choosing "Approve and build".');
       expect(brief).toContain(
-        `- The captain chose "build" on ${plan?.key}'s card, the task this change is built on, "Plan: type a price for each custom model" (${card.id}), answering:`,
+        `- The user chose "build" on ${plan?.key}'s card, the task this change is built on, "Plan: type a price for each custom model" (${card.id}), answering:`,
       );
-      const note = 'the captain wrote: "Re-run the check only when the price changes."';
+      const note = 'the user wrote: "Re-run the check only when the price changes."';
       const historyStart = brief.indexOf("Decided so far");
       const planStart = brief.indexOf(`${builderKey} is built on ${plan?.key}`);
       expect(historyStart).toBeGreaterThanOrEqual(0);
@@ -743,7 +741,7 @@ describe("a review of plan-built work", () => {
       const history = brief.slice(historyStart, planStart);
       expect(history).toContain(note);
       expect(history).toMatch(
-        /The captain chose "keep" on card "Display decimal precision"[^\n]*\n {2}What the captain sent with that choice:\n {2}Pointed at:\n[^\n]*the captain wrote: "Keep trailing zeroes visible\."/,
+        /The user chose "keep" on card "Display decimal precision"[^\n]*\n {2}What the user sent with that choice:\n {2}Pointed at:\n[^\n]*the user wrote: "Keep trailing zeroes visible\."/,
       );
       expect(brief.slice(planStart)).toContain(note);
     } finally {
@@ -845,7 +843,7 @@ describe("a review of plan-built work", () => {
       );
       expect(handoffs).toHaveLength(2);
       const last = handoffs.at(-1) ?? "";
-      expect(last).toContain("holds a finding for the captain");
+      expect(last).toContain("holds a finding for the user");
       expect(last).toContain(
         "F3 warning src/accounts.ts:40 a renamed model loses its price - ask-user",
       );

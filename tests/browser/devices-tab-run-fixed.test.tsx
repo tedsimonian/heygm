@@ -2,7 +2,15 @@ import type { DeviceView } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, AIR, LISTED_AT, openDevices, selectDevice, shown } from "./devicesTab";
+import {
+  ADDRESSES,
+  AIR,
+  LISTED_AT,
+  openDevices,
+  openDevicesPage,
+  selectDevice,
+  shown,
+} from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -48,9 +56,9 @@ test("a phone or a computer that only controls keeps Can run and Runs fixed with
   await openSize();
   await openWindow(bridge);
   await openDevices();
+  await openDevicesPage("here");
 
   // Section: the home's own Can control, Can run and Runs, with no computer that could run it.
-  // Nothing is selected yet, so the home's own row is the one shown.
   await shown('[data-device-abilities="this"]');
   for (const role of ["control", "run", "runs"]) {
     const one = ability("this", role);

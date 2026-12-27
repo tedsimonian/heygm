@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { REQUEST_COPY } from "../../src/preload/readableRequest";
 import { type FakeBridge, fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -107,7 +108,7 @@ test("account connection and sign-in failures keep readable reasons and retryabl
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   const controls = [
     ["inf:accounts:add", () => page.getByRole("button", { name: "Connect Codex", exact: true })],
     [

@@ -95,7 +95,7 @@ export const BATCH_DECLARATION_WORDS = {
       ? `Recorded: the early run passed on its rerun. Its failed checks are answered at that version while the held version stays held; once every other check passes and the fix is approved at that version and words, that commit merges as it is. If a check fails that you did not answer, the early run fails again.`
       : `Recorded: the held version passed on its rerun. Its failed checks are answered at that version, and the batch merges once every other check passes.${fix ? ` This task's change is declared its fix too: it goes to the next batch with the changes waiting in line, so push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.` : ""} If a check fails that you did not answer, the batch holds again.`,
   reason: (task: string) =>
-    `Batch declaration refused: ${task} has no reason. Its crewmate reads the reason, so say what its change broke.`,
+    `Batch declaration refused: ${task} has no reason. Its helper reads the reason, so say what its change broke.`,
   notMember: (task: string, members: readonly string[]) =>
     `Batch declaration refused: ${task} is not in the held batch. It carries ${members.join(", ")}.`,
   get fix() {
@@ -105,11 +105,11 @@ export const BATCH_DECLARATION_WORDS = {
     "Recorded: this task's change is the held batch's fix, and its approved version already waits in line, so it joins the held batch now behind the changes already there, and changes approved meanwhile wait for the next batch. The batch is combined again and its checks run again; show no new merge card for this version.",
   // i18n-exempt: a tool answer served to the agent, not shown to a person
   fixNext: (approved: boolean) =>
-    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the first mate with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
+    `Recorded: this task's change is the held batch's fix. The held version passed its checks and waits only for a rule of the default branch or for the merges its project allows, so it merges as it is once they let it, and this task's change goes to the next batch. ${approved ? "Its approved version already waits in line: show no new merge card for this version." : `Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual.`} If a check fails at the held version first, the approved fix joins the held batch instead. If the rule itself needs this change, such as a required review that asks for it, ask the GM with ${appTool("report")} needs_firstmate to try the held batch again once this change is approved: that combines the batch again with its approved fix.`,
   fixAndSentBack: (count: number) =>
-    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its crewmate was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
+    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each lost its approval and its helper was told the reason. Recorded: this task's change is the held batch's fix, and the batch stays held at its version, combining nothing, until it is approved. Push it, confirm its story with ${appTool("open_change")} and show its merge card as usual, unless its approved version already waits in line: then it joins at once. Once its story is confirmed, the batch runs its checks at its held version plus the fix, without the changes sent back; approved at that version once they passed, the batch merges as it is. Otherwise the batch is combined again with the fix and the remaining changes alone, and its checks run again; changes waiting in line go up in the next batch.`,
   sentBack: (count: number) =>
-    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each one's crewmate was told the reason, with its earlier send-backs and the batch's checks that never ran on it, and a kept approval waits for its repair. The rest of the batch is being combined again, with nothing from the line, and its checks run again; with no change left, the batch ends and the line forms the next one.`,
+    `Sent back ${count === 1 ? "one change" : `${count} changes`}: each one's helper was told the reason, with its earlier send-backs and the batch's checks that never ran on it, and a kept approval waits for its repair. The rest of the batch is being combined again, with nothing from the line, and its checks run again; with no change left, the batch ends and the line forms the next one.`,
 } as const;
 
 /**
@@ -118,7 +118,7 @@ export const BATCH_DECLARATION_WORDS = {
  */
 export const PROJECT_ABSENCE_WORDS = {
   recorded:
-    "Recorded for the whole project: it runs no checks. Every later change in it reads no checks with nothing watched, and its merge card can go up at once. The captain sees this as Require pull request checks off in the project's settings and can turn it back on. The first check that runs on any of its changes ends the record.",
+    "Recorded for the whole project: it runs no checks. Every later change in it reads no checks with nothing watched, and its merge card can go up at once. The user sees this as Require pull request checks off in the project's settings and can turn it back on. The first check that runs on any of its changes ends the record.",
   already: "The project was already recorded as running no checks; that record stays as it was.",
   withPull:
     "Absence declaration refused: project true goes with your own change's declaration only. Leave pull out, or leave project out to declare this pull request's version alone.",
@@ -918,7 +918,7 @@ export class CheckChangeTool {
     const checks = await this.checks.run(record.id, "crewmate");
     return [
       checks.text,
-      "Absence evidence stored for this version. A merge offer expresses the crew's judgment; this evidence grants no merge permission.",
+      "Absence evidence stored for this version. A merge offer expresses the helpers' judgment; this evidence grants no merge permission.",
     ].join("\n");
   }
 }

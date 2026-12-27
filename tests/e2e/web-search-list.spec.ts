@@ -22,7 +22,8 @@ import {
   WEB_SEARCH_QUERIES,
   webSearchCrew,
 } from "./scenarios/webSearchCrew";
-import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
+import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
+import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * INF-10079's approved plan, part 3: the Web search list in Settings >
@@ -77,10 +78,8 @@ function seedPlans(userDataDir: string): void {
 
 async function openIntelligence(app: LaunchedApp): Promise<Locator> {
   await pressWindowKey(app.app, ",", ["meta"]);
-  const tab = app.page.locator('[role="tab"][id$="-tab-subscriptions"]');
-  await focusOn(tab);
-  await pressKey(tab, "Enter");
-  const list = app.page.locator("[data-intelligence-block='web-search']");
+  await openSettingsPlace(app.page, "search", { keys: true });
+  const list = settingsPanel(app.page, "search");
   await expect(list).toBeVisible();
   return list;
 }
@@ -97,12 +96,6 @@ test("the Web search list shows connected plans and Exa Free, and a switch turne
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { homeDir } = launched;
   let list = await openIntelligence(launched);
-  // It sits right after Models.
-  await expect(
-    launched.page.locator(
-      "[data-intelligence-block='models'] + [data-intelligence-block='web-search']",
-    ),
-  ).toHaveCount(1);
   const rows = list.locator("[data-setting-row]");
   await expect(rows).toHaveCount(3);
   await expect(rows.nth(0)).toContainText("Codex");

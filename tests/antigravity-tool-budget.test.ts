@@ -64,8 +64,8 @@ describe("Antigravity's tool budget", () => {
   });
 
   it.each([
-    ["a crewmate's", async () => bindTools(CREWMATE_TOOLS, crewmateToolDelegate())],
-    ["the first mate's", firstmateTools],
+    ["a helper's", async () => bindTools(CREWMATE_TOOLS, crewmateToolDelegate())],
+    ["the GM's", firstmateTools],
   ])(
     "keeps every field description it takes out of %s schemas, in the instructions' field guide",
     async (_, list) => {

@@ -466,7 +466,7 @@ export class CrewSteer {
   ): CheckedSteerSource {
     const record = this.core.options.tasks.get(taskId);
     if (source.response && actor !== "firstmate")
-      throw new Error("Only a first mate message creates or cancels its response expectations.");
+      throw new Error("Only a GM message creates or cancels its response expectations.");
     if (
       source.response?.mode === "expected" &&
       record?.deviceId &&
@@ -584,7 +584,7 @@ export class CrewSteer {
     if (actor !== "supervisor" && (this.waitsToStart(record) || this.opensNow(record)))
       return undefined;
     if (!TaskService.isResumable(record))
-      return `Task ${taskId} is ${describeStatus(record)} and no longer steerable. ${record.status === "dropped" ? `On the captain’s request, use ${seatTool("update_task")} start_again to create a replacement.` : "Spawn a follow-up crewmate instead."}`;
+      return `Task ${taskId} is ${describeStatus(record)} and no longer steerable. ${record.status === "dropped" ? `On the user’s request, use ${seatTool("update_task")} start_again to create a replacement.` : "Spawn a follow-up helper instead."}`;
     // The host's own notice opens no new conversation: only a person's words, a Start or a move does.
     if (actor === "supervisor" ? !record.sessionFile : !TaskService.canOpen(record))
       return `Task ${taskId} has no session to resume. Spawn a follow-up instead.`;
@@ -1719,7 +1719,7 @@ export class CrewSteer {
     } catch (caught) {
       return { ok: false, text: caught instanceof Error ? caught.message : String(caught) };
     }
-    const crewmate = this.core.tasks.get(taskId)?.crewmate ?? record.assignee ?? "the crewmate";
+    const crewmate = this.core.tasks.get(taskId)?.crewmate ?? record.assignee ?? "the helper";
     this.core.options.broadcastEvent({
       type: "firstmate_note",
       text: toldInCrewmateTabLine(crewmate, record.title),

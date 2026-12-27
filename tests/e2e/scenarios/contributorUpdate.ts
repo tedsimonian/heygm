@@ -23,7 +23,7 @@ export function contributorUpdate(
         const taskId = findCrewTaskId(body, CONTRIBUTOR_STORY_MARKER);
         if (!taskId) return undefined;
         return results.length
-          ? { text: "The crewmate brings the pull request up to date." }
+          ? { text: "The helper brings the pull request up to date." }
           : {
               calls: [
                 {

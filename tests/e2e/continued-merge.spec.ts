@@ -67,7 +67,7 @@ test("a continued pull request shows its checks and merges an unchanged conflict
   const approved = run("rev-parse", "HEAD");
   run("checkout", "main");
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(repoDir, "guide.txt"), "The captain chooses when to merge.\n");
+  writeFileSync(join(repoDir, "guide.txt"), "The user chooses when to merge.\n");
   run("add", ".");
   run("commit", "-m", "docs: describe the merge choice");
   const base = run("rev-parse", "HEAD");
@@ -211,7 +211,7 @@ test("each pull request keeps its own saved story, and a kept approval republish
   const approved = run("rev-parse", "HEAD");
   run("checkout", "main");
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(repoDir, "guide.txt"), "The captain chooses when to merge.\n");
+  writeFileSync(join(repoDir, "guide.txt"), "The user chooses when to merge.\n");
   run("add", ".");
   run("commit", "-m", "docs: describe the merge choice");
   const base = run("rev-parse", "HEAD");
@@ -396,7 +396,7 @@ test("an outside pull request approved on its saved-story card merges at the cre
   run(elsewhere, "config", "user.name", "Test");
   run(elsewhere, "config", "user.email", "test@localhost");
   // e2e-fixture: input -- Main's newer commit, made in another clone while the card waits.
-  writeFileSync(join(elsewhere, "guide.txt"), "The captain chooses when to merge.\n");
+  writeFileSync(join(elsewhere, "guide.txt"), "The user chooses when to merge.\n");
   run(elsewhere, "add", "guide.txt");
   run(elsewhere, "commit", "-m", "docs: describe the merge choice");
   const newBase = run(elsewhere, "rev-parse", "HEAD");

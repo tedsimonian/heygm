@@ -289,7 +289,7 @@ export async function publishForkStory(
     if (revision === undefined) throw new Error("The fork story was not prepared");
     return at.service.publication.open(at.task.id, { title, presentation: revision });
   };
-  expect(await publishAt(review.headSha)).toContain("Published the crew's story in a comment");
+  expect(await publishAt(review.headSha)).toContain("Published the helpers' story in a comment");
   return { writes, comment: () => comment?.body, publishAt };
 }
 

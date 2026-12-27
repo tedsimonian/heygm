@@ -78,7 +78,7 @@ test("Open Automation in the panel's header opens Settings at every automation, 
     await panel.getByRole("button", { name: `Expand ${automationManifest.title}` }).click();
     await expect(panel).not.toHaveAttribute("data-side-panel-collapsed", "");
 
-    await test.step("a click opens Settings → Automation at the full list", async () => {
+    await test.step("a click opens Settings → GM and helpers at the full list", async () => {
       await openAutomation(page).click();
       await expectFullList(page, ids);
     });

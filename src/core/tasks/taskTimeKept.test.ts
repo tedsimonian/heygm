@@ -81,7 +81,7 @@ describe("a finished task's time, kept", () => {
     tasks.starts.dispatch(task.id, {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: null,
-      assignee: "crewmate 7",
+      assignee: "helper 7",
     });
     expect(keptOf(db, task.id).size).toBe(0);
     setClock(95);

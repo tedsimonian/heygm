@@ -212,7 +212,7 @@ describe("a restored Antigravity account on this computer", () => {
     const spec = codingSpec({
       binding,
       cwd: agy.cwd,
-      instructions: "You are a crewmate on the print shop project.",
+      instructions: "You are a helper on the print shop project.",
       tools: [],
       recordDir: agy.recordDir,
     });

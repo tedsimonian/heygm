@@ -126,7 +126,7 @@ describe("the app's own merge of a pull request that a hold refuses", () => {
       "Zusammenführen nicht möglich: eine Frage dazu wartet auf deine Antwort – beantworte sie oder führe sie selbst zusammen",
     ],
     [
-      "its crewmate started working",
+      "its helper started working",
       (world) => {
         world.live.runtime = "streaming";
       },
@@ -238,8 +238,8 @@ describe("a refused merge's remaining reasons", () => {
       "Zusammenführen nicht möglich: sie wurde aus der Merge-Warteschlange entfernt, ohne zusammengeführt zu werden",
     ],
     [
-      "newer words wait for its crewmate",
-      () => guidanceOutcome("the captain's newer words wait for the crewmate's declaration"),
+      "newer words wait for its helper",
+      () => guidanceOutcome("the user's newer words wait for the helper's declaration"),
       "Cannot merge: its helper has not answered your newer message yet",
       "Zusammenführen nicht möglich: ihr Helfer hat noch nicht auf deine neuere Nachricht geantwortet",
     ],

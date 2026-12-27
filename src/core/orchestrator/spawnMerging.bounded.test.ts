@@ -84,7 +84,7 @@ async function run(c: Case): Promise<string[]> {
       id: "d-harbor-fixes",
       scope: "everywhere",
       text: "A pull request that is only a fix for a held batch merges on its own once all its checks pass. Everything else asks first.",
-      reason: "The captain said so.",
+      reason: "The user said so.",
       ...(c.directions === "unheard" ? {} : { heard: { from: "turn" as const } }),
     });
   await h.agent.converse("Repair the held batch.");

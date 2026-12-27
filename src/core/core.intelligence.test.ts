@@ -56,7 +56,7 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change || !state) throw new Error("Missing catalog tools");
     const run = async (action: string, value: unknown) => {
       const before = core.services.tasks.list().filter((t) => t.kind === "operation").length;
-      const result = await change.run({ action, value, evidence: "captain asked" });
+      const result = await change.run({ action, value, evidence: "user asked" });
       const after = core.services.tasks.list().filter((t) => t.kind === "operation").length;
       expect(after - before).toBeLessThanOrEqual(1);
       return JSON.parse(result.text).current;
@@ -92,7 +92,7 @@ describe("the core, driven with no Electron in the process", () => {
           evidence: "",
         })
       ).text,
-    ).toMatch(/^Give the captain's words, choice or schedule that asked for this change\./);
+    ).toMatch(/^Give the user's words, choice or schedule that asked for this change\./);
     expect(core.services.vault.limitedToSync(account.id)).toEqual(["proj-acme"]);
     expect(
       (await run("account-use-on", { accountId: account.id, projects: null })).accounts,
@@ -110,7 +110,7 @@ describe("the core, driven with no Electron in the process", () => {
         await change.run({
           action: "firstmate-account",
           value: { accountId: account.id },
-          evidence: "captain asked",
+          evidence: "user asked",
         })
       ).text,
     ).toBe(

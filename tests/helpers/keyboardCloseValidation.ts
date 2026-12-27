@@ -28,7 +28,7 @@ export const plan = () =>
     {
       kind: "plan",
       previousRevision: 0,
-      reason: "The captain asked for keyboard access.",
+      reason: "The user asked for keyboard access.",
       scenarios: [scenario],
     },
     ctx,
@@ -90,7 +90,7 @@ export const review = (
       revision: state.runs.at(-1)?.revision ?? 0,
       code: "clear",
       coverage: "complete",
-      coverageReason: "The scenarios cover the captain's requested result.",
+      coverageReason: "The scenarios cover the user's requested result.",
       effects: state.permissions
         .filter((p) => p.request.kind === "effect")
         .map((p) => p.request.id),

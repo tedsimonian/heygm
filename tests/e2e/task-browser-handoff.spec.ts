@@ -212,7 +212,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
           .toContain(MOCK_HANDOFF_ASKED_REPORT);
         const current = (await detail()) as TaskDetail;
         expect(current.outcome).toContain(
-          `${MOCK_BROWSER_SAID.before} "You asked the captain to take over this task's browser, so it is paused:`,
+          `${MOCK_BROWSER_SAID.before} "You asked the user to take over this task's browser, so it is paused:`,
         );
         expect(current.browser).toMatchObject({
           state: "open",
@@ -503,13 +503,13 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       // Its ref from before the handoff is refused, never used on the page he handed back.
       expect(outcome).toContain(REF_FROM_BEFORE_HANDBACK);
       expect(outcome).toContain(
-        `${MOCK_BROWSER_SAID.freshLook} "The captain returned control of this browser:`,
+        `${MOCK_BROWSER_SAID.freshLook} "The user returned control of this browser:`,
       );
       expect(outcome).toContain(`${MOCK_BROWSER_SAID.page} "Signed in as sam@example.com"`);
       // What the page logged and asked for while he held it never reached it.
       expect(outcome).toContain(`It kept ${MOCK_BROWSER_SAID.keptNothing}.`);
       expect(outcome).toContain(
-        `${MOCK_BROWSER_SAID.noReason} "The captain handed this browser back, so its pages may show the captain's account: a picture is taken only when the task needs one.`,
+        `${MOCK_BROWSER_SAID.noReason} "The user handed this browser back, so its pages may show the user's account: a picture is taken only when the task needs one.`,
       );
       expect(outcome).toContain(`${MOCK_BROWSER_SAID.withReason} "Saved the visible page as `);
       expect(
@@ -600,7 +600,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
       );
     await expect.poll(async () => (await requestOf())?.id ?? "", { timeout: 60_000 }).not.toBe("");
     const request = await requestOf();
-    if (!request) throw new Error("The crewmate's request card is missing.");
+    if (!request) throw new Error("The helper's request card is missing.");
     await showCard(page, MOCK_HANDOFF_CARD_TITLE);
     await shownCard(page, MOCK_HANDOFF_CARD_TITLE)
       .getByRole("button", { name: MOCK_HANDOFF_ACTION })
@@ -723,7 +723,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
         `${MOCK_BROWSER_SAID.commandBefore} "Waited 10 seconds; "${TASK_BROWSER_HANDOFF_READY_WORDS}" did not appear.`,
       );
       expect(outcome).toContain(
-        `${MOCK_BROWSER_SAID.refusal} "The captain has control of this task's browser:`,
+        `${MOCK_BROWSER_SAID.refusal} "The user has control of this task's browser:`,
       );
       // The wait ran past its Pi shell's 3-second limit: the command said it
       // was still running, the crewmate's next looks read its answer, and no
@@ -786,7 +786,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
 
       // The paste carries the captain's own computer's words, which need not
       // be on the clipboard of the computer the page runs on.
-      const words = "pasted from the captain's own computer";
+      const words = "pasted from the user's own computer";
       await clickOnPage(launched.app, page, task.id, accountUrl, "note");
       await expect
         .poll(() => onPage(launched.app, accountUrl, "document.activeElement?.id ?? null"))
@@ -810,7 +810,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
         .toContain(MOCK_TAKE_RETURNED_REPORT);
       const outcome = (await detail()).outcome ?? "";
       expect(outcome).toContain(
-        `${MOCK_BROWSER_SAID.freshLook} "The captain returned control of this browser:`,
+        `${MOCK_BROWSER_SAID.freshLook} "The user returned control of this browser:`,
       );
       expect(outcome).toContain(`${MOCK_BROWSER_SAID.page} "Signed in as sam@example.com"`);
       const woken = providerMessages(crewmateCalls().at(-1) ?? "{}").filter(

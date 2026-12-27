@@ -111,7 +111,7 @@
   "updateUpToDate": "محدّثة على القناة «{channel}».",
   "updateUpdatingButton": "جارٍ التحديث…",
   "updateViewRelease": "عرض الإصدار",
-  "updateWindowsChannelNotPutBack": "تعذّر على HeyGM إعادة قناة التحديث التي كان يتبعها من قبل، لذا تحقّق من القناة في الإعدادات ← عام.",
+  "updateWindowsChannelNotPutBack": "تعذّر على HeyGM إعادة قناة التحديث التي كان يتبعها من قبل، لذا تحقّق من القناة في الإعدادات ← الإصدار والتحديثات.",
   "updateWindowsInstallFailed": "توقّف المثبّت قبل أن يكتمل، لذا أُبقيت هذه النسخة.",
   "updateWindowsNoCopy": "تعذّر على HeyGM أن يفتح مجددًا بعد تحديثه. نزّل المثبّت من {page} وشغّله؛ مهامك وإعداداتك محفوظة.",
   "updateWindowsShutdownTimeout": "استغرق HeyGM أكثر من خمس دقائق ليُغلق، لذا توقّف التحديث ولم يُثبَّت شيء.",

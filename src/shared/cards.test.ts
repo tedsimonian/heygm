@@ -38,7 +38,7 @@ const card: Card = {
   author: "crewmate",
   priority: 30,
   title: "The auth refactor is ready",
-  meta: "crewmate 1 · fm/task-t1",
+  meta: "helper 1 · fm/task-t1",
   body: "<p>Ready to merge.</p><p>CI is green.</p>",
   actions: [
     {

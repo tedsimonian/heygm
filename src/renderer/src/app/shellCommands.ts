@@ -612,19 +612,19 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "updates.later": () => {
     void updateLater();
   },
-  // Settings → General, with focus on Check for updates, which it presses.
+  // Settings' version page, with focus on Check for updates, which it presses.
   // On a window that controls another, the first mate's computer's release source is the one read.
   "updates.check": () => {
     if (homeLeads(useShellStore.getState().thisMac)) {
-      openSettingsAt("general", HOME_UPDATE_CHECK);
+      openSettingsAt("version", HOME_UPDATE_CHECK);
       void checkHomeUpdate();
       return;
     }
-    openSettingsAt("general", UPDATE_CHECK);
+    openSettingsAt("version", UPDATE_CHECK);
     void checkForUpdates();
   },
-  // Settings → General, with focus on the first mate's computer's update row.
-  "updates.home": () => openSettingsAt("general", HOME_UPDATE_ROW),
+  // Settings' version page, with focus on the first mate's computer's update row.
+  "updates.home": () => openSettingsAt("version", HOME_UPDATE_ROW),
   "whats-new.show": () => showReleaseNote(null),
   // Home, with /feedback started in the message box for the person's words.
   "feedback.start": () => {
@@ -780,31 +780,28 @@ function openSettingsAt(
     () => document.querySelector(place) !== null,
     () => {
       const now = document.activeElement;
-      if (now !== from && now?.closest(`[data-settings-section="${CSS.escape(section)}"]`)) return;
+      if (now !== from && now?.closest('[data-window-region="settings-section"]')) return;
       const found = document.querySelector<HTMLElement>(place);
       if (found) enter(found);
     },
   );
 }
 
-/** Usage's Choose models: the Models board's heading in Settings → Intelligence, or, with no account to list models from, the GM's own model. */
+/** Usage's Choose models: Settings' page of models, at its first control, or, with no account to list models from, the GM's own model. */
 export function openCrewModels(): void {
   void window.heygm.accounts
     .list()
     .catch(() => [])
     .then((accounts) =>
-      openSettingsAt(
-        "subscriptions",
-        accounts.length > 0
-          ? '[aria-controls="fm-subs-models-panel"]'
-          : '[data-setting="firstmate-model"] select:enabled',
-      ),
+      accounts.length > 0
+        ? openSettingsAt("models", "#fm-subs-models-panel button:not([disabled])")
+        : openSettingsAt("ai", '[data-setting="firstmate-model"] select:enabled'),
     );
 }
 
-/** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */
+/** Usage's Set a cost limit: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("subscriptions", '[data-setting="cost-limit"] [role="switch"]:enabled');
+  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled');
 }
 
 /**
@@ -826,23 +823,23 @@ function openAutomation(): void {
   openSettingsAt("automation", "[data-automation-new]");
 }
 
-/** Settings → Integrations, with focus on its first row or add chip; Secrets' app sign-in rows open it too. */
+/** Settings' Other connections, with focus on its first row or add chip; Secrets' app sign-in rows open it too. */
 export function openIntegrations(): void {
   openSettingsAt("integrations", INTEGRATIONS_FIRST);
 }
 
-/** Settings → Intelligence at the reporting connection's row; Secrets' rows for its headers open it. */
+/** Settings' Send usage to another tool, at the reporting connection's row; Secrets' rows for its headers open it. */
 export function openUsageConnection(): void {
   // Remove is the row's one button while the administrator's policy turns the connection off.
   openSettingsAt(
-    "subscriptions",
+    "report",
     "[data-usage-connection-edit], [data-usage-connection-add], [data-usage-connection-remove]",
   );
 }
 
-/** Settings → Intelligence at the Web search list's first added service, from a kept key on Secrets. */
+/** Settings at the Web search list's first added service, from a kept key on Secrets. */
 export function openWebSearchServices(): void {
-  openSettingsAt("subscriptions", "[data-web-search-remove], [data-web-search-add]");
+  openSettingsAt("search", "[data-web-search-remove], [data-web-search-add]");
 }
 
 /**
@@ -851,7 +848,7 @@ export function openWebSearchServices(): void {
  */
 export function openDecisionModels(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: DECISIONS_ITEM } });
-  openSettingsAt("subscriptions", DECISIONS_LANDING);
+  openSettingsAt("models", DECISIONS_LANDING);
 }
 
 /**
@@ -860,13 +857,13 @@ export function openDecisionModels(): void {
  */
 export function openLiveVoiceModels(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
-  openSettingsAt("subscriptions", LIVE_VOICE_LANDING);
+  openSettingsAt("voice", LIVE_VOICE_LANDING);
 }
 
 /** The menu on Live voice's Google row, where a kept Gemini key is replaced or removed; Secrets' row opens it. */
 export function openLiveVoiceKey(): void {
   useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
-  openSettingsAt("subscriptions", LIVE_VOICE_KEY_MENU);
+  openSettingsAt("voice", LIVE_VOICE_KEY_MENU);
 }
 
 /**

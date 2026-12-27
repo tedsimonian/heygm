@@ -811,7 +811,7 @@ describe("a task that runs on a computer that runs work", () => {
   // computer first, and raises the quiet alert only on its answer that the
   // turn still works, or on no answer.
   it.each(["working", "no answer"] as const)(
-    "keeps a quiet turn its crewmate really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends (INF-2332)",
+    "keeps a quiet turn its helper really carries on by itself, alerting only after the computer's answer (%s), and its words arrive when it ends (INF-2332)",
     async (answer) => {
       const heldCall = gate();
       const claude = await scriptedClaudeWorld({ beforeToolRecord: () => heldCall.held });

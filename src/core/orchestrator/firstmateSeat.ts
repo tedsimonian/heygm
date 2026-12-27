@@ -580,7 +580,7 @@ export class FirstmateSeat {
     const name = (ref: { provider: string; id: string }) => this.options.modelName?.(ref) ?? ref.id;
     this.options.flagship?.record("moved", null, [
       // i18n-exempt: a routing record's reason, read in the decision record, never on a card
-      `${this.providerNameOf(left.provider)} runs crewmates only, so the first mate moved from ${left.id} to the Auto pick, ${this.providerNameOf(model.provider)} (${model.id})`,
+      `${this.providerNameOf(left.provider)} runs helpers only, so the GM moved from ${left.id} to the Auto pick, ${this.providerNameOf(model.provider)} (${model.id})`,
     ]);
     this.pendingMove = {
       from: { provider: this.providerNameOf(left.provider), model: left.id },
@@ -630,7 +630,7 @@ export class FirstmateSeat {
   ): void {
     this.host.contextChanged();
     const changed = renewal.changed
-      .map((part) => (part === "prompt" ? "the first mate's prompt" : "the served instructions"))
+      .map((part) => (part === "prompt" ? "the GM's prompt" : "the served instructions"))
       .join(" and ");
     this.options.flagship?.record("renewed", this.boundAccountId ?? null, [
       `${changed} changed since session ${renewal.from} started`,
@@ -802,7 +802,7 @@ export class FirstmateSeat {
         backendForProvider(model.provider) !== backendForProvider(seat.provider))
     ) {
       flagship?.record("pinned", accountId ?? null, [
-        `the captain picked ${this.providerNameOf(model.provider)} (${model.id}) in Settings`,
+        `the user picked ${this.providerNameOf(model.provider)} (${model.id}) in Settings`,
       ]);
       this.pendingMove = {
         from: { provider: this.providerNameOf(seat.provider), model: seat.model },
@@ -1269,7 +1269,7 @@ export class FirstmateSeat {
     const currentProviderId = this.currentProviderId();
     const current = currentProviderId ? this.providerNameOf(currentProviderId) : undefined;
     this.options.flagship?.record("move-back-declined", movedFrom.accountId, [
-      `the captain chose to stay${current ? ` on ${current}` : ""}`,
+      `the user chose to stay${current ? ` on ${current}` : ""}`,
     ]);
     this.options.broadcastEvent({
       type: "firstmate_note",
@@ -1317,7 +1317,7 @@ export class FirstmateSeat {
   keepGoingOnCredits(accountId: string): void {
     this.options.keepGoingOnCredits?.(accountId);
     this.options.flagship?.record("keep-going-on-credits", accountId, [
-      "the captain chose to keep going on credits",
+      "the user chose to keep going on credits",
     ]);
     this.checkSeat();
     void this.host.drain();
@@ -1455,7 +1455,7 @@ export class FirstmateSeat {
     }
     flagship?.record("moved", accountId ?? null, [
       `from ${fromProvider ?? "no provider"}${pause ? `: ${pause.class}` : ""}`,
-      "the captain chose it on the card",
+      "the user chose it on the card",
     ]);
     if (this.boundSeat) {
       this.pendingMove = {
@@ -1561,7 +1561,7 @@ export class FirstmateSeat {
           ? flagship.labelOf(account)
           : undefined;
       const connection = label ? `${label}, your custom connection` : "its custom connection";
-      return `Your GM could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
+      return `Your GM could not reach ${connection}. In Settings → AI and spending, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
     }
     // Claude access set up for Claude Code is renewed where the person
     // renews it for Claude Code, never with a sign-in here.

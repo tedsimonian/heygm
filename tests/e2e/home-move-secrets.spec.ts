@@ -401,7 +401,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   });
 
   await test.step("the new home runs an approved use with the value, with no restore by hand", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     const { app, page } = await mini;
     await app.evaluate(async (_electron, ref) => {
       const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
@@ -490,7 +490,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   });
 
   await test.step("the phone and the old computer approve there, and a key never enrolled does not", async () => {
-    if (!mini) throw new Error("The work mode never started the first mate.");
+    if (!mini) throw new Error("The work mode never started the GM.");
     const { app, page } = await mini;
     expect(
       await app.evaluate(async () =>

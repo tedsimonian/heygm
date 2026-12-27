@@ -20,7 +20,7 @@ export function mergeApprover(issuer: MergeIssuer | undefined): string {
     : issuer === "autonomy"
       ? "the app"
       : issuer === "captain"
-        ? "the captain"
+        ? "the user"
         : "the recorded approver";
 }
 

@@ -529,7 +529,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     ).toBeUndefined();
     expect(at.tasks.get(PARSER.id)?.delivery?.mergeAuthorization?.status).toBe("standing");
     const approvalWords = (head: string) =>
-      `The captain's merge approval is kept and covers ${head}. ${coveredNextStep(approvalOf(PARSER), "batch")}`;
+      `The user's merge approval is kept and covers ${head}. ${coveredNextStep(approvalOf(PARSER), "batch")}`;
     expect(at.heard.steered).toEqual([
       {
         taskId: PARSER.id,
@@ -1084,7 +1084,7 @@ describe("a change told to rebuild while it waits, wired to the task record", ()
           { task: at.tasks.get(PARSER.id)?.key, title: PARSER.title },
           { task: at.tasks.get(EXPORT.id)?.key, title: EXPORT.title },
         ],
-        approval: `The captain's merge approval is kept and covers ${LEGEND.head}: impact none keeps it, with no new card.`,
+        approval: `The user's merge approval is kept and covers ${LEGEND.head}: impact none keeps it, with no new card.`,
       },
       {
         kind: "batch-rebuild",
@@ -1094,7 +1094,7 @@ describe("a change told to rebuild while it waits, wired to the task record", ()
         branch: "main",
         on: commitId("main"),
         members: [],
-        approval: `The captain's merge approval is kept and covers ${LEGEND.head}: impact none keeps it, with no new card.`,
+        approval: `The user's merge approval is kept and covers ${LEGEND.head}: impact none keeps it, with no new card.`,
       },
     ]);
   });
@@ -1136,7 +1136,7 @@ describe("a change whose batch merged before its rebuild, wired to the task reco
         members: [],
         unapproved: true,
         approval:
-          "No merge approval of the captain's covers this version any more: once the new version's own checks pass, show a new merge card.",
+          "No merge approval of the user's covers this version any more: once the new version's own checks pass, show a new merge card.",
       },
     ]);
   });

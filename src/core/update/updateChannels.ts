@@ -28,6 +28,8 @@ export type TapNames = {
   /** Build-owned object-storage destination; absent for the unchanged Homebrew taps. */
   downloadBase?: string;
   releasePage?: string;
+  /** The page a person opens for every version, while the tap itself holds none. */
+  releasesList?: string;
   /** What `brew install --cask` names the tap by, `owner/name`. */
   tap: string;
   stableTagPrefix: string;
@@ -47,6 +49,7 @@ export type TapNames = {
 
 export const HEYGM_TAP: TapNames = {
   repo: "tedsimonian/homebrew-tap",
+  releasesList: "https://github.com/tedsimonian/heygm/releases",
   tap: "tedsimonian/tap",
   stableTagPrefix: "heygm-v",
   alphaTagPrefix: "heygm-alpha-v",
@@ -115,7 +118,8 @@ export function downloadPrefixOf(tag: string, tap: TapNames): string {
 
 /** This app's release list on the shared tap for a channel with no known target. */
 export function releasesPageFor(channel: UpdateChannel, tap: TapNames = TAP): string {
-  if (tap.releasePage) return tap.releasePage;
+  const page = tap.releasePage ?? tap.releasesList;
+  if (page) return page;
   const prefix = channel === "alpha" ? tap.alphaTagPrefix : tap.stableTagPrefix;
   return `https://github.com/${tap.repo}/releases?q=${encodeURIComponent(prefix)}`;
 }

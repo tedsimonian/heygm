@@ -40,9 +40,9 @@ export const unsafeDataReaderWeb: Scenario =
         calls: [
           {
             name: "report",
-            args: { text: results.join("\n---\n"), summary: "One page waits on the captain." },
+            args: { text: results.join("\n---\n"), summary: "One page waits on the user." },
           },
         ],
       };
-    return { text: "The page waits on the captain." };
+    return { text: "The page waits on the user." };
   };

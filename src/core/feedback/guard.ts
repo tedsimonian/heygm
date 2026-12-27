@@ -134,7 +134,7 @@ export function guardRefusal(matches: readonly GuardMatch[]): string {
   const lines = matches.map((match) => `- ${match.kind}: ${JSON.stringify(match.text)}`);
   // i18n-exempt: the guard's refusal is read by a crewmate, in English
   return [
-    `Not kept: the draft holds ${matches.length === 1 ? "a personal detail" : `${matches.length} personal details`} the app knows about the captain.`,
+    `Not kept: the draft holds ${matches.length === 1 ? "a personal detail" : `${matches.length} personal details`} the app knows about the user.`,
     ...lines,
     "Rewrite those sentences in your own words, naming the kind of thing instead (a GitHub project, a Mac), then draft again.",
   ].join("\n");

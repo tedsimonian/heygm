@@ -98,10 +98,10 @@ export class RepositoryMoves {
       // read again before anything removes it.
       const after = await this.workRefusal(record, target.name);
       // i18n-exempt: a tool answer served to the first mate, not shown to a person
-      if (after) return { ok: false, text: `${key}'s crewmate stopped, but ${after}` };
+      if (after) return { ok: false, text: `${key}'s helper stopped, but ${after}` };
       const removed = await this.removeCopy(record);
       // i18n-exempt: a tool answer served to the first mate, not shown to a person
-      if (removed) return { ok: false, text: `${key}'s crewmate stopped, but ${removed}` };
+      if (removed) return { ok: false, text: `${key}'s helper stopped, but ${removed}` };
       const now = this.host.tasks.get(taskId);
       if (!now || TaskService.isClosed(now))
         // i18n-exempt: a tool answer served to the first mate, not shown to a person
@@ -112,7 +112,7 @@ export class RepositoryMoves {
       return {
         ok: true,
         // i18n-exempt: a tool answer served to the first mate, not shown to a person
-        text: `Moved ${key} to the ${target.name} repository: its crewmate stopped, its empty working copy was removed, and it starts again there with its key, brief and the captain's consents.`,
+        text: `Moved ${key} to the ${target.name} repository: its helper stopped, its empty working copy was removed, and it starts again there with its key, brief and the user's consents.`,
       };
     } finally {
       lease.release();

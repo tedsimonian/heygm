@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { afterNextFrame, held } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -71,7 +72,7 @@ test("the allowance snapshot read a push overtook keeps the pushed reading", asy
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("accounts");
   const meter = () =>
     document.querySelector(`[data-account-row="${CODEX}"] [role="img"][aria-label^="weekly"]`);
   await expect.poll(() => reads.length).toBeGreaterThan(0);

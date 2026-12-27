@@ -5,6 +5,7 @@ import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import {
   ADDRESSES,
+  addDevice,
   afterNextFrame,
   button,
   gone,
@@ -35,7 +36,7 @@ test("a Windows PC's first mate offers the link and the command in place of the 
   await openSize();
   await openWindow(bridge);
   const devices = await openDevices();
-  await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
+  await addDevice("mac");
   const aside = await shown("[data-device-address-question]");
   // Before the home answers, the two other ways alone, with the link focused: no address form
   // and no look for computers nearby.

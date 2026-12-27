@@ -502,7 +502,7 @@ describe("the failures job beside the Windows installer check", () => {
     ].join("\n"),
     [installed]: [
       "2026-11-27T18:41:13.2200682Z   1 failed\r",
-      "2026-11-27T18:41:13.2201330Z     tests\\windows\\installed-windows.spec.ts:294:1 › the Windows installer installs for this person, offers Git, starts the command through Task Scheduler, runs a crew turn, runs a home's work and removes cleanly \r",
+      "2026-11-27T18:41:13.2201330Z     tests\\windows\\installed-windows.spec.ts:294:1 › the Windows installer installs for this person, offers Git, starts the command through Task Scheduler, runs a helper turn, runs a home's work and removes cleanly \r",
       "2026-11-27T18:41:13.4202060Z ##[error]Process completed with exit code 1.\r",
     ].join("\n"),
     [notes]: "2026-11-27T18:13:02.0000000Z ##[error]Process completed with exit code 1.\n",

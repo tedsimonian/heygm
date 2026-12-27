@@ -28,6 +28,7 @@ import {
   DESTINATION_STORY_TITLE,
   destinationStory,
 } from "./scenarios/destinationStory";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, shownCard, stageAtRest } from "./stack";
 
 /**
@@ -113,7 +114,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
     let projectDir = "";
     await test.step("project: a new project started in Settings is a git project on main", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Projects", exact: true }).click();
+      await openSettingsPlace(page, "games");
       const add = await openAddProject(page);
       await add.getByRole("button", { name: "New project", exact: true }).click();
       await add.getByLabel("Name", { exact: true }).fill(PROJECT);

@@ -180,7 +180,7 @@ export function pointNeedsBoardMessage(call: string): string {
 
 /** Why `tasks.run` is not there: the manifest did not ask for moves. */
 export function undeclaredMovesMessage(): string {
-  return `tasks.run moves the captain's tasks: say "moves": true in manifest.json.`;
+  return `tasks.run moves the user's tasks: say "moves": true in manifest.json.`;
 }
 
 /** A setting a panel may name in `actions`: the host's allowlist (src/shared/panelChanges.ts). */

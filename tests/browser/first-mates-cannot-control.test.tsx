@@ -2,7 +2,7 @@ import type { FirstMatesView } from "@shared/firstMates";
 import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
-import { ADDRESSES, openDevices, shown, unansweredOf } from "./devicesTab";
+import { ADDRESSES, openDevices, openDevicesPage, shown, unansweredOf } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -62,6 +62,7 @@ test("a first mate that cut this computer's control reads Cannot control it, wit
 
   // Settings -> Devices names it beside the work it runs here, with Leave and no Switch button.
   await openDevices();
+  await openDevicesPage("gm");
   const row = await shown('[data-first-mate-row="pro"]');
   expect(row.querySelector(".fm-devices-detail")?.textContent).toBe(
     `${m.devicesFirstMatesCannotControl()} · ${m.settingsFirstMatesRunsWork()}`,

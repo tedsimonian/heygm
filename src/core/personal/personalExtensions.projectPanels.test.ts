@@ -157,10 +157,10 @@ describe("PersonalExtensions keeps a project's panels' saved data", () => {
       const error = (id: string) =>
         service.snapshot().extensions.find((one) => one.id === id)?.error?.message;
       expect(error(listedId)).toBe(
-        `${listedId}: the captain has not agreed to this panel; Allow on its runbook's row in Settings, Runbooks asks them`,
+        `${listedId}: the user has not agreed to this panel; Allow on its runbook's row in Settings, GM and helpers asks them`,
       );
       expect(error("desk-reading")).toBe(
-        "desk-reading: the captain has not agreed to this panel; add its runbook again to ask them",
+        "desk-reading: the user has not agreed to this panel; add its runbook again to ask them",
       );
     } finally {
       service.dispose();

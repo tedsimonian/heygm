@@ -112,7 +112,7 @@ describe("running a reset", () => {
       dataDir,
       seams: s,
     } = seams({
-      prepare: () => Promise.reject(new Error("first mate gone")),
+      prepare: () => Promise.reject(new Error("GM gone")),
       clear: { "password-store": () => Promise.reject(new Error("store locked")) },
       // The cap answers at once, as one that ran out would.
       within: (work) => Promise.race([work, Promise.resolve("timed-out" as const)]),

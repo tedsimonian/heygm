@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "settings-eight-pages",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Settings you can find your way in",
+      "body": "Settings now has eight pages instead of fourteen. Each one shows the few options most people change; More options opens the rest, and nothing is gone. The search box finds an option by its new name or its old one.",
+      "picture": {
+        "dark": "settings-eight-pages-dark.webp",
+        "light": "settings-eight-pages-light.webp",
+        "alt": "Settings on the AI and spending page: eight pages listed on the left under a search field, and on the right AI accounts, your GM's AI model, a spending limit and what you used, with More options below."
+      },
+      "noDocsSite": "The original docs site is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -190,10 +190,10 @@
   "storyWriteHelp": "Help me write",
   "storyWriterAuto": "HeyGM picks",
   "storyWriterAutoNow": "HeyGM picks (now {model})",
-  "storyWriterDescription": "The AI model that helps you write your story and looks for clashes in it. Different models have different voices, so try a few. What it writes is only a suggestion until you approve it.",
+  "storyWriterDescription": "It helps you write and looks for clashes. Its words are a suggestion until you approve them.",
   "storyWriterGone": "{model} (not connected)",
   "storyWriterNow": "{model} writes. Change it in Settings.",
   "storyWriterSaveFailed": "The model could not be saved. Try again.",
-  "storyWriterTitle": "Story writing model",
+  "storyWriterTitle": "Who writes story text",
   "storyYes": "Yes"
 }

@@ -138,6 +138,9 @@ export function switcherItems(
   ];
 }
 
+/** What Settings → Devices is asked for to open on another GM's place. */
+export const ANOTHER_GM_ITEM = "another-gm";
+
 /**
  * Settings -> Devices, at its first mates, or at Add another first mate's
  * ways; `takeOver` opens that first mate's row with its Take over question asked.
@@ -146,6 +149,7 @@ export function openFirstMatesSettings(at: "list" | "add", takeOver?: string): v
   useShellStore.setState({
     view: "settings",
     settingsSection: "devices",
+    settingsItem: { section: "devices", item: ANOTHER_GM_ITEM },
     firstMatesOpen: false,
     firstMateTakeOver: takeOver ?? null,
   });

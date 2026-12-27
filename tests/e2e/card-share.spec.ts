@@ -121,7 +121,7 @@ function seedCards(userDataDir: string): void {
       meta: "HeyGM",
       priority: 10,
       title: RAISED,
-      body: "<p>The shop's crewmate reached today's spending limit.</p>",
+      body: "<p>The shop's helper reached today's spending limit.</p>",
       status: "ready",
       createdAt: at - 2000,
       actions: [{ id: "ok", label: "Got it", variant: "primary", default: true }],

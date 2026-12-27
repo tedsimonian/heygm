@@ -171,7 +171,7 @@
   "accountsCustomApiContextFor": "{name} 的上下文 token 数",
   "accountsCustomApiCrewUse": "助手们如何使用这些模型，在“智能”下方的模型面板中设置。",
   "accountsCustomApiCrewUseRemote": "助手们如何使用这些模型，在“智能”下方的模型面板中设置。这里的模型只在 {who} 上运行。",
-  "accountsCustomApiCrewUseSettings": "助手们如何使用这些模型，在“设置”的“智能”下的模型面板中设置。",
+  "accountsCustomApiCrewUseSettings": "助手们如何使用这些模型，在“设置”的“AI 和花费”下的模型面板中设置。",
   "accountsCustomApiDestinationMixed": "HeyGM 无法发送到此地址。DNS 返回了 {answered}。这些结果指向不止一种网络。",
   "accountsCustomApiDestinationMixedNever": "HeyGM 无法发送到此地址。DNS 返回了 {answered}。这些结果指向不止一种网络。对于指向 {here}、链路本地地址或云元数据地址的结果，HeyGM 不设例外。",
   "accountsCustomApiDestinationRefused": "HeyGM 无法发送到此地址：它指向一个保留地址，或指向不止一种网络。",

@@ -11,7 +11,7 @@ import type { ScriptedCall } from "../helpers/scriptedCalls";
  * request carries it only in a command's output.
  */
 
-export const WINDOWS_CREW_MARKER = "check the crew on Windows";
+export const WINDOWS_CREW_MARKER = "check the helpers on Windows";
 
 /** The file the background job writes its own and its child's process numbers to. */
 export const JOB_PIDS_FILE = "job-pids.txt";

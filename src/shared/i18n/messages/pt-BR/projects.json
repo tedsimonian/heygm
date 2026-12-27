@@ -7,7 +7,7 @@
     "many": "{count} tarefas em {project} agora são feitas localmente, sem solicitação de pull.",
     "other": "{count} tarefas em {project} agora são feitas localmente, sem solicitação de pull."
   },
-  "projectsFolderCopyStranded": "A cópia de trabalho em {copy} pertence a uma pasta de projeto que não está mais em {folder}, então ficou como está. Se a pasta foi movida, informe o novo local em Configurações → Projetos.",
+  "projectsFolderCopyStranded": "A cópia de trabalho em {copy} pertence a uma pasta de projeto que não está mais em {folder}, então ficou como está. Se a pasta foi movida, informe o novo local em Configurações → Jogos e ferramentas.",
   "projectsFolderFollowed": {
     "plural": "count",
     "one": "{project} agora usa a pasta movida. {count} tarefa aberta foi junto.",
@@ -125,15 +125,15 @@
   "projectsSetupLeftFolder": "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.",
   "projectsSetupPanels": {
     "plural": "count",
-    "one": "Os arquivos dele trazem {count} painel, que chega desativado; ative-o em Ajustes, Painéis.",
-    "many": "Os arquivos dele trazem {count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis.",
-    "other": "Os arquivos dele trazem {count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis."
+    "one": "Os arquivos dele trazem {count} painel, que chega desativado; ative-o em Ajustes, Aparência e som.",
+    "many": "Os arquivos dele trazem {count} painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.",
+    "other": "Os arquivos dele trazem {count} painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som."
   },
   "projectsSetupRunbooks": {
     "plural": "count",
-    "one": "Os arquivos dele trazem {count} manual, que chega desativado; ative-o em Ajustes, Manuais.",
-    "many": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais.",
-    "other": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais."
+    "one": "Os arquivos dele trazem {count} manual, que chega desativado; ative-o em Ajustes, GM e ajudantes.",
+    "many": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.",
+    "other": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes."
   },
   "projectsSetupWorkLead": "“Iniciar” adiciona {name} aos seus projetos e um ajudante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
   "projectsSetupWorkLeadInto": "“Iniciar” adiciona o repositório {name} a {project} (chave {key}) e um ajudante começa o trabalho. Nada muda até você clicar em “Iniciar”.",

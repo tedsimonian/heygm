@@ -298,7 +298,7 @@ describe("the host's own operations, as HostOps runs them", () => {
 
     const key = h.tasks.get(taskId)?.key || taskId;
     expect(await h.supervisor.starts.startQueuedNow(taskId)).toBe(
-      `Started ${key} "Count presses" again from the backlog. Its crewmate carries on in the same conversation.`,
+      `Started ${key} "Count presses" again from the backlog. Its helper carries on in the same conversation.`,
     );
     await tick();
     expect(h.sessions.open.mock.calls.length).toBe(opened + 1);

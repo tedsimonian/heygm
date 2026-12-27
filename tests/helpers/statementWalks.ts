@@ -47,7 +47,7 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
     "reads the one personal workspace row at an open, and rewrites only a home moved from another kind of computer, once",
   "src/core/tasks/taskArchive.ts TaskArchive.purge": "the D-13 purge deletes every task at once",
   "src/core/homeMove/handOver.ts handOverWork":
-    "runs once per move, when a first mate arrives over a computer's work service and takes its tasks over",
+    "runs once per move, when a GM arrives over a computer's work service and takes its tasks over",
   "src/core/knowledge/directions.ts StandingDirections.carry":
     "carries the older record's standing directions into the knowledge collection once, then removes the old tables",
 };
@@ -111,31 +111,31 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     {
       walks: ["SCAN t", "USE TEMP B-TREE FOR GROUP BY", "USE TEMP B-TREE FOR ORDER BY"],
       reason:
-        "Usage's Cost per task, read when the captain opens Settings, Usage: it walks the tasks once to find reviews and what sits under them, a kind only the saved shape holds, and sums the daily totals, never every ledger record (usageDays.ts)",
+        "Usage's Cost per task, read when the user opens Settings, AI and spending: it walks the tasks once to find reviews and what sits under them, a kind only the saved shape holds, and sums the daily totals, never every ledger record (usageDays.ts)",
     },
   "WITH placed AS ( SELECT d.*, CASE WHEN d.task_id = @firstmate THEN 'firstmate' WHEN t.id IS NOT NULL THEN 'task' ELSE 'other' END AS kind, t.id AS known_task FROM usage_days d LEFT JOIN tasks t ON t.id = d.task_id WHERE @since IS NULL OR d.day >= @since ) SELECT day, provider, model, model_source, cost_source, kind, known_task AS task_id, COALESCE(SUM(records), 0) AS records, COALESCE(SUM(counted), 0) AS counted, COALESCE(SUM(reported_input), 0) AS reported_input, COALESCE(SUM(reported_output), 0) AS reported_output, COALESCE(SUM(reported_cache_read), 0) AS reported_cache_read, COALESCE(SUM(reported_cache_write), 0) AS reported_cache_write, COALESCE(SUM(input), 0) AS input, COALESCE(SUM(output), 0) AS output, COALESCE(SUM(cache_read), 0) AS cache_read, COALESCE(SUM(cache_write), 0) AS cache_write, SUM(cost) AS cost, COALESCE(SUM(priced), 0) AS priced, SUM(cost_input) AS cost_input, SUM(cost_output) AS cost_output, SUM(cost_cache_read) AS cost_cache_read, SUM(cost_cache_write) AS cost_cache_write, COALESCE(SUM(split), 0) AS split, COALESCE(SUM(cost_reported_input), 0) AS cost_reported_input, COALESCE(SUM(cost_reported_output), 0) AS cost_reported_output, COALESCE(SUM(cost_reported_cache_read), 0) AS cost_reported_cache_read, COALESCE(SUM(cost_reported_cache_write), 0) AS cost_reported_cache_write FROM placed WHERE @scope = 'all' OR kind = @scope GROUP BY day, provider, model, model_source, cost_source, kind, known_task":
     {
       walks: ["SCAN d USING INDEX usage_days_day", "USE TEMP B-TREE FOR GROUP BY"],
       reason:
-        "the usage totals, read when the captain opens Settings, Usage: one row per day, task and model, never every ledger record (usageDays.ts)",
+        "the usage totals, read when the user opens Settings, AI and spending: one row per day, task and model, never every ledger record (usageDays.ts)",
     },
   "SELECT task_id, provider, model, COALESCE(SUM(records), 0) AS records, COALESCE(SUM(counted), 0) AS counted, COALESCE(SUM(reported_input), 0) AS reported_input, COALESCE(SUM(reported_output), 0) AS reported_output, COALESCE(SUM(reported_cache_read), 0) AS reported_cache_read, COALESCE(SUM(reported_cache_write), 0) AS reported_cache_write, COALESCE(SUM(input), 0) AS input, COALESCE(SUM(output), 0) AS output, COALESCE(SUM(cache_read), 0) AS cache_read, COALESCE(SUM(cache_write), 0) AS cache_write, SUM(cost) AS cost, COALESCE(SUM(priced), 0) AS priced, SUM(cost_input) AS cost_input, SUM(cost_output) AS cost_output, SUM(cost_cache_read) AS cost_cache_read, SUM(cost_cache_write) AS cost_cache_write, COALESCE(SUM(split), 0) AS split, COALESCE(SUM(cost_reported_input), 0) AS cost_reported_input, COALESCE(SUM(cost_reported_output), 0) AS cost_reported_output, COALESCE(SUM(cost_reported_cache_read), 0) AS cost_reported_cache_read, COALESCE(SUM(cost_reported_cache_write), 0) AS cost_reported_cache_write, MAX(last_at) AS last_at, MIN(first_at) AS first_at, CASE WHEN SUM(model_source IS NULL) > 0 THEN 'historical' WHEN SUM(model_source = 'requested') > 0 THEN 'requested' ELSE 'served' END AS attribution FROM usage_days GROUP BY task_id, provider, model ORDER BY task_id, provider, model":
     {
       walks: ["SCAN usage_days USING INDEX usage_days_key"],
       reason:
-        "the usage totals' per-model rows, read by Observe and Settings, Usage: one row per day, task and model (usageDays.ts)",
+        "the usage totals' per-model rows, read by Observe and Settings, AI and spending: one row per day, task and model (usageDays.ts)",
     },
   "WITH recorded AS ( SELECT d.* FROM usage_days d JOIN tasks t ON t.id = d.task_id WHERE d.task_id <> @firstmate AND (@since IS NULL OR d.day >= @since) ) SELECT COUNT(DISTINCT task_id) AS matching FROM recorded":
     {
       walks: ["SCAN d USING COVERING INDEX usage_days_key"],
       reason:
-        "the usage totals' per-task count, read when the captain opens Settings, Usage: one row per day, task and model (usageDays.ts)",
+        "the usage totals' per-task count, read when the user opens Settings, AI and spending: one row per day, task and model (usageDays.ts)",
     },
   "WITH recorded AS ( SELECT d.* FROM usage_days d JOIN tasks t ON t.id = d.task_id WHERE d.task_id <> @firstmate AND (@since IS NULL OR d.day >= @since) ), summed AS ( SELECT task_id, COALESCE(SUM(records), 0) AS records, COALESCE(SUM(counted), 0) AS counted, COALESCE(SUM(reported_input), 0) AS reported_input, COALESCE(SUM(reported_output), 0) AS reported_output, COALESCE(SUM(reported_cache_read), 0) AS reported_cache_read, COALESCE(SUM(reported_cache_write), 0) AS reported_cache_write, COALESCE(SUM(input), 0) AS input, COALESCE(SUM(output), 0) AS output, COALESCE(SUM(cache_read), 0) AS cache_read, COALESCE(SUM(cache_write), 0) AS cache_write, SUM(cost) AS cost, COALESCE(SUM(priced), 0) AS priced, SUM(cost_input) AS cost_input, SUM(cost_output) AS cost_output, SUM(cost_cache_read) AS cost_cache_read, SUM(cost_cache_write) AS cost_cache_write, COALESCE(SUM(split), 0) AS split, COALESCE(SUM(cost_reported_input), 0) AS cost_reported_input, COALESCE(SUM(cost_reported_output), 0) AS cost_reported_output, COALESCE(SUM(cost_reported_cache_read), 0) AS cost_reported_cache_read, COALESCE(SUM(cost_reported_cache_write), 0) AS cost_reported_cache_write FROM recorded GROUP BY task_id ) SELECT summed.*, t.key, t.title, t.created_at, p.name AS project FROM summed JOIN tasks t ON t.id = summed.task_id LEFT JOIN projects p ON p.id = t.project_id ORDER BY t.created_at DESC, t.id DESC LIMIT @limit":
     {
       walks: ["SCAN d USING INDEX usage_days_key", "USE TEMP B-TREE FOR ORDER BY"],
       reason:
-        "the usage totals' per-task rows, read when the captain opens Settings, Usage: one row per day, task and model (usageDays.ts)",
+        "the usage totals' per-task rows, read when the user opens Settings, AI and spending: one row per day, task and model (usageDays.ts)",
     },
   "WITH recorded AS ( SELECT d.* FROM usage_days d JOIN tasks t ON t.id = d.task_id WHERE d.task_id <> @firstmate AND (@since IS NULL OR d.day >= @since) ), summed AS ( SELECT task_id, COALESCE(SUM(records), 0) AS records, COALESCE(SUM(counted), 0) AS counted, COALESCE(SUM(reported_input), 0) AS reported_input, COALESCE(SUM(reported_output), 0) AS reported_output, COALESCE(SUM(reported_cache_read), 0) AS reported_cache_read, COALESCE(SUM(reported_cache_write), 0) AS reported_cache_write, COALESCE(SUM(input), 0) AS input, COALESCE(SUM(output), 0) AS output, COALESCE(SUM(cache_read), 0) AS cache_read, COALESCE(SUM(cache_write), 0) AS cache_write, SUM(cost) AS cost, COALESCE(SUM(priced), 0) AS priced, SUM(cost_input) AS cost_input, SUM(cost_output) AS cost_output, SUM(cost_cache_read) AS cost_cache_read, SUM(cost_cache_write) AS cost_cache_write, COALESCE(SUM(split), 0) AS split, COALESCE(SUM(cost_reported_input), 0) AS cost_reported_input, COALESCE(SUM(cost_reported_output), 0) AS cost_reported_output, COALESCE(SUM(cost_reported_cache_read), 0) AS cost_reported_cache_read, COALESCE(SUM(cost_reported_cache_write), 0) AS cost_reported_cache_write FROM recorded GROUP BY task_id ) SELECT summed.*, t.key, t.title, t.created_at, p.name AS project FROM summed JOIN tasks t ON t.id = summed.task_id LEFT JOIN projects p ON p.id = t.project_id ORDER BY summed.cost DESC, t.created_at DESC, t.id DESC LIMIT @limit":
     {
@@ -149,11 +149,11 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
   },
   "SELECT * FROM plugins WHERE installed_at IS NOT NULL ORDER BY id": {
     walks: ["SCAN plugins USING INDEX sqlite_autoindex_plugins_1"],
-    reason: "one row per personal panel the captain installs",
+    reason: "one row per personal panel the user installs",
   },
   "SELECT * FROM plugins WHERE pending_json IS NOT NULL ORDER BY id": {
     walks: ["SCAN plugins USING INDEX sqlite_autoindex_plugins_1"],
-    reason: "one row per personal panel the captain installs",
+    reason: "one row per personal panel the user installs",
   },
   "SELECT account_id, window_id, status, utilization, resets_at, overage_status, overage_reason, using_overage, at FROM pushed_quota":
     {
@@ -198,24 +198,24 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
   "SELECT d.id, d.scope, d.text, d.origin, d.revision, d.retired, d.created_at AS createdAt, d.updated_at AS updatedAt, h.revision AS marked, h.heard AS heard, u.task_id AS untilTask, u.task_key AS untilKey FROM directions d LEFT JOIN direction_heard h ON h.id = d.id AND h.revision = d.revision LEFT JOIN direction_until u ON u.id = d.id AND u.revision = d.revision ORDER BY d.created_at, d.id":
     {
       walks: ["SCAN d USING INDEX sqlite_autoindex_directions_1", "USE TEMP B-TREE FOR ORDER BY"],
-      reason: "one row per standing direction the captain keeps",
+      reason: "one row per standing direction the user keeps",
     },
   "SELECT * FROM projects ORDER BY created_at, id": {
     walks: ["SCAN projects", "USE TEMP B-TREE FOR ORDER BY"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT key FROM projects": {
     walks: ["SCAN projects USING COVERING INDEX sqlite_autoindex_projects_2"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT p.name, p.archived_at, q.name AS combined FROM projects p LEFT JOIN projects q ON q.id = p.combined_into WHERE UPPER(p.key) = ?":
     {
       walks: ["SCAN p"],
-      reason: "one row per project the captain adds",
+      reason: "one row per project the user adds",
     },
   "SELECT * FROM schedules ORDER BY created_at": {
     walks: ["SCAN schedules", "USE TEMP B-TREE FOR ORDER BY"],
-    reason: "one row per schedule the captain sets",
+    reason: "one row per schedule the user sets",
   },
   "SELECT * FROM task_delivery_evidence": {
     walks: ["SCAN task_delivery_evidence"],
@@ -240,12 +240,12 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
   "SELECT * FROM cards WHERE ended_json IS NOT NULL ORDER BY created_at": {
     walks: ["SCAN cards USING INDEX cards_ended"],
     reason:
-      "walks only the partial cards_ended index, which holds the cards ended while the captain had seen them and not yet closed; read once at start (EndedCards.restore, INF-3071)",
+      "walks only the partial cards_ended index, which holds the cards ended while the user had seen them and not yet closed; read once at start (EndedCards.restore, INF-3071)",
   },
   "SELECT * FROM cards WHERE put_off_json IS NOT NULL ORDER BY created_at": {
     walks: ["SCAN cards USING INDEX cards_put_off"],
     reason:
-      "walks only the partial cards_put_off index, which holds the closed cards the captain put off until a task's close, a time, an event or their word; read when a put-off's rule runs, the captain raises one, a task closes, a task's witnesses are gathered, or once a next-move pass that has a part to read (PutOffs, INF-3846 piece 3)",
+      "walks only the partial cards_put_off index, which holds the closed cards the user put off until a task's close, a time, an event or their word; read when a put-off's rule runs, the user raises one, a task closes, a task's witnesses are gathered, or once a next-move pass that has a part to read (PutOffs, INF-3846 piece 3)",
   },
   "SELECT task_id FROM task_execution WHERE json_extract(placement_json, '$.reservation') = 'pending'":
     {
@@ -257,7 +257,7 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     {
       walks: ["SCAN p USING INDEX task_permissions_captain_action"],
       reason:
-        "walks only the partial task_permissions_captain_action index, which holds the tasks filed for a required action (67 of 7,847 on the captain's record), and returns only those naming this source or shared action; read when a merged close or a card activates its required actions (TaskDeliveries.activateRequiredActions, INF-4224)",
+        "walks only the partial task_permissions_captain_action index, which holds the tasks filed for a required action (67 of 7,847 on the user's record), and returns only those naming this source or shared action; read when a merged close or a card activates its required actions (TaskDeliveries.activateRequiredActions, INF-4224)",
     },
   "SELECT * FROM task_links ORDER BY created_at, from_id, to_id": {
     walks: ["SCAN task_links", "USE TEMP B-TREE FOR ORDER BY"],
@@ -300,26 +300,26 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
   "SELECT id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account FROM repos ORDER BY added_at":
     {
       walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
-      reason: "one row per project the captain adds",
+      reason: "one row per project the user adds",
     },
   "SELECT id, name, path FROM repos ORDER BY added_at": {
     walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT id, origin, forge_kind, forge_host, forge_account FROM repos ORDER BY added_at": {
     walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT 1 FROM repos WHERE kind != 'personal' LIMIT 1": {
     walks: ["SCAN repos"],
     reason:
-      "stops at its first row: the personal workspace is at most one row before it, and repos holds one row per project the captain adds",
+      "stops at its first row: the personal workspace is at most one row before it, and repos holds one row per project the user adds",
   },
   "SELECT t.*, (SELECT COUNT(*) FROM task_tags x WHERE x.tag_id = t.id AND x.state = 'on') AS carried FROM project_tags t":
     {
       walks: ["SCAN t"],
       reason:
-        "every project's tags with how many tasks carry each (ProjectTagStore.views): one row per tag the captain adds, each count read from the task_tags_tag index alone, which holds each row's state",
+        "every project's tags with how many tasks carry each (ProjectTagStore.views): one row per tag the user adds, each count read from the task_tags_tag index alone, which holds each row's state",
     },
   "SELECT 1 FROM task_tags LIMIT 1": {
     walks: ["SCAN task_tags USING COVERING INDEX task_tags_tag"],
@@ -328,26 +328,26 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
   },
   "SELECT id, origin FROM repos WHERE forge_kind = 'git' OR forge_kind IS NULL": {
     walks: ["SCAN repos"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account FROM repos WHERE origin = ? AND kind = 'project'":
     {
       walks: ["SCAN repos"],
-      reason: "one row per project the captain adds",
+      reason: "one row per project the user adds",
     },
   "SELECT id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account FROM repos WHERE name = ?":
     {
       walks: ["SCAN repos"],
-      reason: "one row per project the captain adds",
+      reason: "one row per project the user adds",
     },
   "SELECT id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account FROM repos WHERE origin = ? AND setup_kind = 'clone'":
     {
       walks: ["SCAN repos"],
-      reason: "one row per project the captain adds",
+      reason: "one row per project the user adds",
     },
   "SELECT 1 FROM repos WHERE name = ?": {
     walks: ["SCAN repos"],
-    reason: "one row per project the captain adds",
+    reason: "one row per project the user adds",
   },
   "SELECT task_id, tag_id FROM ( SELECT t.id AS task_id, p.id AS tag_id, t.created_at AS created_at FROM tasks t INDEXED BY tasks_created_at JOIN project_tags p ON p.project_id = t.project_id LEFT JOIN task_tags x ON x.task_id = t.id AND x.tag_id = p.id WHERE t.created_at > @since AND t.created_at >= p.created_at AND x.task_id IS NULL UNION SELECT t.id, p.id, t.created_at FROM task_tags x JOIN tasks t ON t.id = x.task_id JOIN project_tags p ON p.id = x.tag_id AND p.project_id = t.project_id WHERE x.set_by = 'decision' AND x.revision IS NULL ) WHERE task_id NOT IN (SELECT value FROM json_each(@skip)) ORDER BY created_at DESC, task_id LIMIT 1000":
     {

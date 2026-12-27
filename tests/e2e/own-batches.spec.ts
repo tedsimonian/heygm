@@ -33,6 +33,7 @@ import {
   ownBatchTask,
   ownBatchTitle,
 } from "./scenarios/ownBatch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { completionAction, factsStrip, showCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
@@ -302,7 +303,7 @@ test("approved changes of a batched project merge in batches of the captain's ow
 
     // Settings shows the held batch under the project, and every control answers to keys.
     await pressKey(page.getByRole("button", { name: "Settings" }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Projects" }), "Enter");
+    await openSettingsPlace(page, "games", { keys: true });
     await pressKey(projectLine(page, "repo-meterlab").getByRole("button"), "Enter");
     const row = projectSettings(page, "repo-meterlab");
     await expect(row.getByText(BATCH_OWN_WORDS.note)).toBeVisible();

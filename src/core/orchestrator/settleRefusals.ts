@@ -158,7 +158,7 @@ export function notSignedInRefusal(
 ): SettleRefusal {
   const refusal = signInRefusal({
     ...fact,
-    context: `merging "${record.title}" needs the captain's ${fact.name} sign-in, or the project kept on ${HERE.this}.`,
+    context: `merging "${record.title}" needs the user's ${fact.name} sign-in, or the project kept on ${HERE.this}.`,
   });
   return {
     refused: "not-signed-in",
@@ -292,16 +292,16 @@ export function mergeGate(
       ? [{ label: open.label, card: { id: open.cardId, action: open.actionId } }]
       : [];
   const why = hold
-    ? `${approvalOwner(record.delivery?.mergeAuthorization?.issuer)} merge approval ended because ${hold}, so the captain decides the merge`
+    ? `${approvalOwner(record.delivery?.mergeAuthorization?.issuer)} merge approval ended because ${hold}, so the user decides the merge`
     : asks
-      ? `its crewmate asked the captain to decide this merge: ${asks}`
+      ? `its helper asked the user to decide this merge: ${asks}`
       : `autonomy is off for this task (${standing})`;
   // The captain's click already approved this merge (INF-4525): the host
   // runs it, so no card is owed, and the click passes no hold.
   const kept = !hold && !open && actor === "firstmate" ? keptByCaptain(record, scope) : undefined;
   if (kept) {
     const waits = kept.waiting
-      ? ` Its merge waits on ${kept.waiting.on} at ${kept.waiting.head ?? candidateHead(kept)}: the host's note on that wait says who moves next, and that is never the captain's click or a merge of yours.`
+      ? ` Its merge waits on ${kept.waiting.on} at ${kept.waiting.head ?? candidateHead(kept)}: the host's note on that wait says who moves next, and that is never the user's click or a merge of yours.`
       : "";
     return {
       refused: "autonomy-off",
@@ -312,10 +312,10 @@ export function mergeGate(
     };
   }
   const pointer = open?.held
-    ? `The merge card "${open.cardTitle}" is on the stack without its "${open.label}" button, because its change moved on after it went up; it waits for its crewmate to bring it to the current change, and that click will be the captain's to make. Nothing further is needed from you.`
+    ? `The merge card "${open.cardTitle}" is on the stack without its "${open.label}" button, because its change moved on after it went up; it waits for its helper to bring it to the current change, and that click will be the user's to make. Nothing further is needed from you.`
     : open
-      ? `The merge card "${open.cardTitle}" is on the stack with its "${open.label}" button: that click is the merge, and it is the captain's to make. Nothing further is needed from you.`
-      : "The captain merges it from the crewmate's merge card; steer the crewmate to emit one if it has not.";
+      ? `The merge card "${open.cardTitle}" is on the stack with its "${open.label}" button: that click is the merge, and it is the user's to make. Nothing further is needed from you.`
+      : "The user merges it from the helper's merge card; steer the helper to emit one if it has not.";
   return {
     refused: "autonomy-off",
     task,

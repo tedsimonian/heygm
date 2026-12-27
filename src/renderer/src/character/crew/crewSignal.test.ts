@@ -65,7 +65,7 @@ function view(patch: Partial<TaskView>): TaskView {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 1",
+    assignee: "helper 1",
     model: null,
     tier: null,
     repo: null,
@@ -196,7 +196,7 @@ describe("the crew from the task stream", () => {
     const m = new CrewRoster();
     applyCrewEvent(
       m,
-      { type: "task_started", taskId: "t1", title: "x", machineId: "m", crewmate: "crewmate 1" },
+      { type: "task_started", taskId: "t1", title: "x", machineId: "m", crewmate: "helper 1" },
       0,
     );
     expect(m.present()).toEqual(["t1"]);
@@ -406,7 +406,7 @@ describe("the crew from the task stream", () => {
     const m = new CrewRoster();
     applyCrewEvent(
       m,
-      { type: "task_started", taskId: "t1", title: "x", machineId: "m", crewmate: "crewmate 1" },
+      { type: "task_started", taskId: "t1", title: "x", machineId: "m", crewmate: "helper 1" },
       0,
     );
     expect(m.update(16).crew[0]?.tier).toBeUndefined();

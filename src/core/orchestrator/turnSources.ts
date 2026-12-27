@@ -163,7 +163,7 @@ export function leastAuthority(reads: readonly HeldRead[]): ActionAuthority {
 export function heldNames(messages: readonly string[], reads: readonly HeldRead[]): string {
   const names = [
     // i18n-exempt: a refusal part served to the first mate, never shown to a person
-    ...messages.map((id) => `the captain's message ${id} (ask_id)`),
+    ...messages.map((id) => `the user's message ${id} (ask_id)`),
     ...new Set(reads.map((read) => read.name)),
   ];
   // i18n-exempt: a refusal served to the first mate, never shown to a person
@@ -172,7 +172,7 @@ export function heldNames(messages: readonly string[], reads: readonly HeldRead[
 
 function severalSourcesRefusal(reads: readonly HeldRead[]): string {
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `This turn holds several sources that carry different authority: name the one this action answers with origin, the captain's message with ask_id, or ask_id "" for work that takes none of the captain's authority. It holds ${heldNames([], reads)}.`;
+  return `This turn holds several sources that carry different authority: name the one this action answers with origin, the user's message with ask_id, or ask_id "" for work that takes none of the user's authority. It holds ${heldNames([], reads)}.`;
 }
 
 /**
@@ -185,7 +185,7 @@ export function messageBesideSourcesRefusal(
   reads: readonly HeldRead[],
 ): string {
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `This turn holds ${heldNames(messages, reads)}: name the one this action answers, the captain's message with ask_id, another source with origin, or ask_id "" for work that answers none of the captain's messages.`;
+  return `This turn holds ${heldNames(messages, reads)}: name the one this action answers, the user's message with ask_id, another source with origin, or ask_id "" for work that answers none of the user's messages.`;
 }
 
 /**

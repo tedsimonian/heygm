@@ -25,6 +25,7 @@ import {
   TYPING_MARK_NOTE,
   typingMarkNote,
 } from "./scenarios/notTypingKeys";
+import { settingsTab } from "./settingsPlaces";
 import {
   cardReply,
   focusFrameAfterStage,
@@ -79,7 +80,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
   const url = `http://127.0.0.1:${(site.address() as { port: number }).port}/`;
   const title = `${NOT_TYPING_MARKER}${url}`;
   const home = () => runFromSearch(app, page, "focus.main-message");
-  const settings = () => page.getByRole("tab", { name: "General", exact: true });
+  const settings = () => settingsTab(page, "basics");
   // Electron injects a window key into the shell, not an out-of-process frame.
   // Witness it through the native owner, then deliver it to the focused frame through its key driver.
   // Settings takes the cards away, so a key that opens it from a card comes

@@ -2,9 +2,10 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 
 import { levelList } from "../../src/shared/levelWords";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * The Models board in Settings → Intelligence, as a person works it: a lane
+ * The Models board in Settings → AI and spending → Models, as a person works it: a lane
  * per level and one for models not in use, each model a pill in every level
  * it is used at, and a panel that opens for the model whose name was
  * clicked. The one home of how a spec reaches into it, so a redesign of the
@@ -13,18 +14,16 @@ import { levelList } from "../../src/shared/levelWords";
 
 export type Level = "premium" | "high" | "medium" | "low";
 
-/** The Models section of Settings → Intelligence, which holds the board. */
+/** The Models section of Settings → AI and spending → Models, which holds the board. */
 export function modelsSection(page: Page): Locator {
   return page.getByRole("region", { name: "Models" });
 }
 
-/** The board itself, unfolded when it is folded, in Settings → Intelligence already open. */
+/** The board itself, on its own page, with Settings already open. */
 export async function openModelsBoard(page: Page): Promise<Locator> {
   const models = modelsSection(page);
+  await openSettingsPlace(page, "models");
   await expect(models).toBeVisible();
-  const head = models.getByRole("button", { name: /^Models/ });
-  if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
-  await expect(head).toHaveAttribute("aria-expanded", "true");
   return models;
 }
 

@@ -103,7 +103,7 @@
   "updateUpToDate": "Aktuell im Kanal „{channel}“.",
   "updateUpdatingButton": "Wird aktualisiert…",
   "updateViewRelease": "Version ansehen",
-  "updateWindowsChannelNotPutBack": "HeyGM konnte den zuvor verwendeten Update-Kanal nicht wiederherstellen. Prüfe den Kanal unter Einstellungen → Allgemein.",
+  "updateWindowsChannelNotPutBack": "HeyGM konnte den zuvor verwendeten Update-Kanal nicht wiederherstellen. Prüfe den Kanal unter Einstellungen → Version und Updates.",
   "updateWindowsInstallFailed": "Das Installationsprogramm hielt vor dem Ende an, daher blieb diese Kopie erhalten.",
   "updateWindowsNoCopy": "HeyGM konnte nach dem Update nicht wieder öffnen. Lade das Installationsprogramm von {page} herunter und führe es aus; deine Aufgaben und Einstellungen bleiben erhalten.",
   "updateWindowsShutdownTimeout": "HeyGM brauchte mehr als fünf Minuten zum Beenden, daher wurde das Update abgebrochen und nichts installiert.",

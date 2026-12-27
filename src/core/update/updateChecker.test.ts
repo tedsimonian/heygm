@@ -255,9 +255,7 @@ describe("before the targets file exists", () => {
     });
     expect(requests).toEqual([TARGETS_URL]);
     await updates.openReleasePage();
-    expect(opened).toEqual([
-      "https://github.com/tedsimonian/homebrew-tap/releases?q=heygm-alpha-v",
-    ]);
+    expect(opened).toEqual(["https://github.com/tedsimonian/heygm/releases"]);
   });
 
   it("reads only this app's stable tags", () => {
@@ -297,7 +295,7 @@ describe("failures never invent an update", () => {
       // Only a missing file reaches the legacy reader.
       expect(requests.every((url) => url === TARGETS_URL)).toBe(true);
       await updates.openReleasePage();
-      expect(opened).toEqual(["https://github.com/tedsimonian/homebrew-tap/releases?q=heygm-v"]);
+      expect(opened).toEqual(["https://github.com/tedsimonian/heygm/releases"]);
     }
   });
 

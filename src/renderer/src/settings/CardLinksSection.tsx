@@ -5,13 +5,7 @@ import { useState } from "react";
 import { useCardLinks } from "../cards/share/cardLinksView";
 import { Button } from "../design";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
-import {
-  ROW_GAP,
-  SECTION_GAP,
-  SETTINGS_QUIET_TEXT,
-  SectionLabel,
-  SettingError,
-} from "./settingRows";
+import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingError } from "./settingRows";
 
 /**
  * Settings → General → Sharing's Card links (docs/card-links.md, "Open links"): every link still open, with Copy link
@@ -41,12 +35,15 @@ export function CardLinksSection() {
     }
   };
   return (
-    <section data-card-links="" style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
-      <SectionLabel>{m.settingsSharingCardLinks()}</SectionLabel>
-      <p style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}>
-        {view.disabled ? m.settingsPolicyCardSharingOff() : m.settingsSharingCardLinksDescription()}
-      </p>
-      {view.disabled ? <PolicyLockedLine policy={policy} policyKey="disableCardSharing" /> : null}
+    <section data-card-links="" style={{ display: "grid", gap: ROW_GAP }}>
+      {view.disabled && (
+        <>
+          <p style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}>
+            {m.settingsPolicyCardSharingOff()}
+          </p>
+          <PolicyLockedLine policy={policy} policyKey="disableCardSharing" />
+        </>
+      )}
       {view.links.length === 0 ? (
         <p style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}>
           {m.settingsSharingCardLinksNone()}

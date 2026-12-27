@@ -581,7 +581,7 @@ function closedCardWhy(by: "crewmate" | "duplicate"): string {
   // i18n-exempt: the why the crewmate's model hears
   return by === "crewmate"
     ? "You withdrew the approval card this write waited on, so the app never sent it."
-    : "The first mate closed the approval card this write waited on as a duplicate, so the app never sent it.";
+    : "The GM closed the approval card this write waited on as a duplicate, so the app never sent it.";
 }
 
 /**

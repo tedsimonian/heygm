@@ -190,10 +190,10 @@
   "storyWriteHelp": "Hilf mir beim Schreiben",
   "storyWriterAuto": "HeyGM wählt",
   "storyWriterAutoNow": "HeyGM wählt (gerade {model})",
-  "storyWriterDescription": "Das KI-Modell, das dir beim Schreiben deiner Geschichte hilft und darin nach Widersprüchen sucht. Jedes Modell klingt anders, also probier ein paar aus. Was es schreibt, ist nur ein Vorschlag, bis du es freigibst.",
+  "storyWriterDescription": "Es hilft dir beim Schreiben und sucht Widersprüche. Seine Worte sind ein Vorschlag, bis du sie freigibst.",
   "storyWriterGone": "{model} (nicht verbunden)",
   "storyWriterNow": "{model} schreibt. Das änderst du in den Einstellungen.",
   "storyWriterSaveFailed": "Das Modell konnte nicht gespeichert werden. Versuch es noch einmal.",
-  "storyWriterTitle": "Modell für Geschichten",
+  "storyWriterTitle": "Wer den Storytext schreibt",
   "storyYes": "Ja"
 }

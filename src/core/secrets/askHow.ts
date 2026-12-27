@@ -163,7 +163,7 @@ function element(node: DomNode): string {
     if (!sameAddress(linkText(children), href))
       // i18n-exempt: served to the asking agent, which reads English
       throw new Refused(
-        `A link in the how-to must show its own address as its text, so the captain sees where it goes before signing in: <a href="${href}">${href}</a>. Put any words about it outside the link.`,
+        `A link in the how-to must show its own address as its text, so the user sees where it goes before signing in: <a href="${href}">${href}</a>. Put any words about it outside the link.`,
       );
     attributes.push(`href="${escapeAttribute(href)}"`);
   }

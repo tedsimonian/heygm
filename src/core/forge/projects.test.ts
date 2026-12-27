@@ -164,7 +164,7 @@ describe("remoteProjectsText", () => {
       hosts: [signedOut],
     });
     expect(text.split("\n")[0]).toBe(
-      "Not signed in to GitHub (github.com): with the captain's GitHub sign-in, the projects there are listed here too.",
+      "Not signed in to GitHub (github.com): with the user's GitHub sign-in, the projects there are listed here too.",
     );
     // The one way: there is no project yet to keep on this Mac.
     expect(text).toContain('"target": "projects"');

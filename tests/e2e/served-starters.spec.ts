@@ -7,6 +7,7 @@ import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accoun
 import { launchApp } from "./launch";
 import { modelPill, openModelsBoard } from "./modelsBoard";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
 
 /**
@@ -101,7 +102,7 @@ test("a served starter list places a newly signed-in model at its served level, 
   try {
     const { page } = second;
     await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(page, "accounts");
     const models = await openModelsBoard(page);
     await expect(modelPill(models, "high", key)).toBeVisible();
     await expect(modelPill(models, "medium", key)).toHaveCount(0);

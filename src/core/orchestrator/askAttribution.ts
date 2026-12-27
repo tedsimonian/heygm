@@ -83,7 +83,7 @@ const ORIGIN = Type.Optional(
   Type.String({
     title: ORIGIN_IDS,
     description:
-      "When this turn read several automation runs, card choices or crewmate reports, or one beside a captain message: the one answered, by automation id, card id or reporting task key, in place of a message. A card choice captain_resolutions lists counts too, when this work answers it. A reply under a card is the captain's message, not a card choice.",
+      "When this turn read several automation runs, card choices or helper reports, or one beside a user message: the one answered, by automation id, card id or reporting task key, in place of a message. A card choice captain_resolutions lists counts too, when this work answers it. A reply under a card is the user's message, not a card choice.",
   }),
 );
 
@@ -94,13 +94,13 @@ function runList(runs: ReturnType<AskCapture["runNames"]>): string {
 
 function severalRunsRefusal(runs: ReturnType<AskCapture["runNames"]>): string {
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `This turn read several automation runs: name the one this work answers with origin, one of ${runList(runs)}, or name the captain's message with ask_id.`;
+  return `This turn read several automation runs: name the one this work answers with origin, one of ${runList(runs)}, or name the user's message with ask_id.`;
 }
 
 /** Names each source read beside an automation's run by a name `origin` accepts. */
 function unnamedRunRefusal(names: string[]): string {
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `This turn read several sources, an automation's run among them: name the one this work answers with origin, one of ${names.join(", ")}, or name the captain's message with ask_id.`;
+  return `This turn read several sources, an automation's run among them: name the one this work answers with origin, one of ${names.join(", ")}, or name the user's message with ask_id.`;
 }
 
 /**
@@ -111,7 +111,7 @@ function unnamedRunRefusal(names: string[]): string {
  */
 function messageBesideRunRefusal(askId: string, runs: ReturnType<AskCapture["runNames"]>): string {
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `This turn read the captain's message ${askId} and ${runs.length > 1 ? "automation runs" : "an automation's run"}: name the one this work answers, the message with ask_id or the run with origin, one of ${runList(runs)}.`;
+  return `This turn read the user's message ${askId} and ${runs.length > 1 ? "automation runs" : "an automation's run"}: name the one this work answers, the message with ask_id or the run with origin, one of ${runList(runs)}.`;
 }
 
 /**
@@ -124,9 +124,9 @@ function steerBesideSourceRefusal(askIds: readonly string[], sources: readonly s
   const messages =
     askIds.length > 1
       ? // i18n-exempt: a refusal served to the first mate, never shown to a person
-        `the captain's messages ${askIds.join(", ")}`
+        `the user's messages ${askIds.join(", ")}`
       : // i18n-exempt: a refusal served to the first mate, never shown to a person
-        `the captain's message ${askIds[0]}`;
+        `the user's message ${askIds[0]}`;
   // i18n-exempt: a refusal served to the first mate, never shown to a person
   const sourceList = sources.length > 0 ? `, one of ${sources.join(", ")}` : "";
   // i18n-exempt: a refusal served to the first mate, never shown to a person
@@ -175,7 +175,7 @@ function unknownOriginRefusal(
   if (messages.length > 0)
     calls.push(
       // i18n-exempt: a refusal part served to the first mate, never shown to a person
-      `ask_id set to ${messages.length > 1 ? "one of " : ""}${messages.join(", ")} for the captain's message`,
+      `ask_id set to ${messages.length > 1 ? "one of " : ""}${messages.join(", ")} for the user's message`,
     );
   // With no message held, leaving origin out takes what the turn's sources
   // agree on, and ask_id "" takes the least they give where they disagree
@@ -193,7 +193,7 @@ function unknownOriginRefusal(
         ? // i18n-exempt: a refusal part served to the first mate, never shown to a person
           "origin left out"
         : // i18n-exempt: a refusal part served to the first mate, never shown to a person
-          `ask_id "" for work that answers none of the captain's messages`,
+          `ask_id "" for work that answers none of the user's messages`,
     );
   }
   const readNone = messages.length === 0 && held.reads.length === 0 && origins.length === 0;
@@ -205,7 +205,7 @@ function unknownOriginRefusal(
   const last = calls.pop();
   const ways = calls.length > 0 ? `${calls.join("; ")}; or ${last}` : last;
   // i18n-exempt: a refusal served to the first mate, never shown to a person
-  return `origin ${given} names no automation run, card choice or crewmate report this turn has read${readNone ? "; this turn read none" : ""}.${holds} Call again with ${ways}.`;
+  return `origin ${given} names no automation run, card choice or helper report this turn has read${readNone ? "; this turn read none" : ""}.${holds} Call again with ${ways}.`;
 }
 
 // Work keeps one source: a message makes it the captain's, a run its rule's,
@@ -213,7 +213,7 @@ function unknownOriginRefusal(
 // beside a message keeps the message, as the core's ask_id line asks.
 // i18n-exempt: a refusal served to the first mate, never shown to a person
 const BOTH_NAMED =
-  "Name one source this work answers: ask_id for a captain's message, or origin for an automation run, not both.";
+  "Name one source this work answers: ask_id for a user's message, or origin for an automation run, not both.";
 
 // Every other tool's is served bare: the core's ask_id line says when to name
 // origin, create_task's says which ids, and the refusal names each held run.

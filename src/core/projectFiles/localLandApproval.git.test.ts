@@ -206,7 +206,7 @@ describe("a local land's project file changes", () => {
       for (const state of STATES)
         for (const folder of ["on main", "elsewhere"] as const)
           for (const byCaptain of [true, false]) {
-            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byCaptain ? "captain" : "not captain"}`;
+            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byCaptain ? "captain" : "not user"}`;
             const dir = project();
             const { tasks, view, read } = await world(dir);
             startTask(tasks, "tides", "inf/tides");

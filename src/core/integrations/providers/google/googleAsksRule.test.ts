@@ -122,7 +122,7 @@ async function observed(
     "Google",
     ACTION[effect],
     inputs[effect],
-    reason === "given" ? "To file Lena's invoice, as the captain asked." : "  ",
+    reason === "given" ? "To file Lena's invoice, as the user asked." : "  ",
   );
   const asked = kept(world) > asksBefore;
   const reached = world.google.calls("gmail").length > googleBefore;

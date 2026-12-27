@@ -103,7 +103,7 @@ const ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Read from GitHub",
     effect: "reads",
     description:
-      "GET or HEAD one path of GitHub's REST API through the captain's GitHub sign-in, such as /user/repos?sort=updated&per_page=100 or /search/issues?q=...; it reaches whatever that sign-in may read. JSON only, no GraphQL; the answer's nextPath reads the next page.",
+      "GET or HEAD one path of GitHub's REST API through the user's GitHub sign-in, such as /user/repos?sort=updated&per_page=100 or /search/issues?q=...; it reaches whatever that sign-in may read. JSON only, no GraphQL; the answer's nextPath reads the next page.",
     input: z.strictObject({
       path: pathSchema,
       method: z.enum(["GET", "HEAD"]).optional(),
@@ -120,7 +120,7 @@ const ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Change something on GitHub",
     effect: "changes",
     description:
-      "POST, PATCH, PUT or DELETE one path through the captain's GitHub sign-in; body is JSON text. The integration approval rule decides when it runs. Merges and default-branch moves are refused; they use the merge card.",
+      "POST, PATCH, PUT or DELETE one path through the user's GitHub sign-in; body is JSON text. The integration approval rule decides when it runs. Merges and default-branch moves are refused; they use the merge card.",
     input: z.strictObject({
       method: z.enum(["POST", "PATCH", "PUT", "DELETE"]),
       path: pathSchema,

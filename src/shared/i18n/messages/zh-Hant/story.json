@@ -188,10 +188,10 @@
   "storyWriteHelp": "幫我寫",
   "storyWriterAuto": "由 HeyGM 選擇",
   "storyWriterAutoNow": "由 HeyGM 選擇（目前是 {model}）",
-  "storyWriterDescription": "幫你寫故事並找出其中矛盾的 AI 模型。不同模型的文風不同，不妨多試幾個。在你核准之前，它寫的內容都只是建議。",
+  "storyWriterDescription": "它幫你寫作並找出矛盾。在你核准之前，它寫的只是建議。",
   "storyWriterGone": "{model}（未連線）",
   "storyWriterNow": "由 {model} 撰寫。可在設定中變更。",
   "storyWriterSaveFailed": "無法儲存模型。請再試一次。",
-  "storyWriterTitle": "故事寫作模型",
+  "storyWriterTitle": "誰來寫故事文字",
   "storyYes": "是"
 }

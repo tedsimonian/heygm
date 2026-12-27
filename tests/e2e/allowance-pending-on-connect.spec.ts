@@ -8,6 +8,7 @@ import { seedAccountRoot } from "./accountFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { seedQuotaFixture } from "./quotaFixtures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 
 /**
@@ -35,7 +36,7 @@ function emptyQuotaFixture(): string {
 
 async function openIntelligence(app: LaunchedApp) {
   await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-  await app.page.getByRole("tab", { name: "Intelligence" }).click();
+  await openSettingsPlace(app.page, "accounts");
   await expect(app.page.locator("[data-subscriptions]")).toBeVisible({ timeout: 15_000 });
 }
 
@@ -85,7 +86,7 @@ test("a newly connected sensed account shows reading…, never the no-reader sen
     // The theme lives in Settings -> General since the main-view control
     // went (#289); Settings stays open for the light screenshot.
     await setThemeViaSettings(app.page, "light", { close: false });
-    await app.page.getByRole("tab", { name: "Intelligence" }).click();
+    await openSettingsPlace(app.page, "accounts");
     const lightRow = app.page.locator("[data-account-row]").filter({ hasText: "Grok" });
     await expect(lightRow.getByText("reading…")).toBeVisible({ timeout: 10_000 });
     await lightRow.screenshot({

@@ -98,7 +98,7 @@ export class CardChoiceUnavailableError extends Error {
           ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
           : reason === "click-only"
             ? // i18n-exempt: served only to a call's voice, which says it in its own words
-              "This choice stays the captain's own click on the screen, even after a spoken yes."
+              "This choice stays the user's own click on the screen, even after a spoken yes."
             : reason === "nothing-ticked"
               ? "Tick at least one check to accept it, or choose another option."
               : reason === "action-changed"
@@ -1410,8 +1410,8 @@ export class CardActions {
         excerpt:
           source === "host"
             ? // i18n-exempt: served to the reviewer, never shown to a person
-              `The app chose "${choice.label}" on "${card.title}" automatically, under the Decision cards setting; the captain did not pick it.`
-            : `The captain chose "${choice.label}" on "${card.title}".${carriedText(forCrewmate(choice).carried)}`,
+              `The app chose "${choice.label}" on "${card.title}" automatically, under the Decision cards setting; the user did not pick it.`
+            : `The user chose "${choice.label}" on "${card.title}".${carriedText(forCrewmate(choice).carried)}`,
         history: reviewHistory(this.core.options.tasks, builder),
       },
       once: `review-decision:${card.id}:${card.offerId ?? card.lifecycleId ?? ""}`,

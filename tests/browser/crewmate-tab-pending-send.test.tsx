@@ -15,7 +15,7 @@ import { openSize, openWindow } from "./window";
  * reason, so the box the captain returns to never offers a second copy of a line already sent.
  */
 
-const NOTES = "# Settings, Appearance\n\n- The Theme row sits under Layout.\n";
+const NOTES = "# Settings, Look and sound\n\n- The Theme row sits under Layout.\n";
 
 /** A real PNG: a small window drawn on a canvas, as a screenshot the captain would hand over. */
 async function screenshotPng(): Promise<Uint8Array<ArrayBuffer>> {

@@ -9,7 +9,6 @@ import * as m from "@shared/i18n/messages.generated";
 import type { ManagedPolicy } from "@shared/managedPolicy";
 import {
   DIAGNOSTICS_NOTHING_WAITING,
-  DIAGNOSTICS_SUMMARY,
   type SharingAskAnswer,
   type SharingChannel,
   type SharingPreview,
@@ -19,18 +18,11 @@ import { isPublished, PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Disclosure, Empty, Switch } from "../design";
+import { Button, Empty, Switch } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { waitsForUpdate } from "../devices/viewWords";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
-import {
-  ROW_GAP,
-  SECTION_GAP,
-  SETTINGS_QUIET_TEXT,
-  SectionLabel,
-  SettingError,
-  SettingRow,
-} from "./settingRows";
+import { SettingError, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 /**
@@ -68,10 +60,10 @@ export function sharingRowDescription(view: SharingView, channel: SharingChannel
   if (channel === "diagnostics") {
     return view.diagnosticsDestination
       ? m.settingsSharingDiagnosticsSent({
-          summary: DIAGNOSTICS_SUMMARY,
+          summary: m.settingsSharingDiagnosticsShort(),
           destination: view.diagnosticsDestination,
         })
-      : m.settingsSharingDiagnosticsNowhere({ summary: DIAGNOSTICS_SUMMARY });
+      : m.settingsSharingDiagnosticsNowhere({ summary: m.settingsSharingDiagnosticsShort() });
   }
   return m.settingsSharingContributionDescription();
 }
@@ -95,10 +87,7 @@ export type SharingSectionViewProps = {
   saving?: boolean;
   preview: SharingPreview | null;
   viewerOpen: boolean;
-  termsOpen: boolean;
   onSwitch: (channel: SharingChannel, enabled: boolean) => void;
-  onViewer: (open: boolean) => void;
-  onTerms: (open: boolean) => void;
 };
 
 export function SharingSectionView({
@@ -108,20 +97,11 @@ export function SharingSectionView({
   saving = false,
   preview,
   viewerOpen,
-  termsOpen,
   onSwitch,
-  onViewer,
-  onTerms,
 }: SharingSectionViewProps) {
-  const place = useFirstMatePlace();
-  const pendingCount = preview
-    ? preview.diagnostics.pending.length +
-      (view?.termsPublished ? preview.contribution.pendingCount : 0)
-    : undefined;
   return (
-    <div data-sharing-section style={{ marginTop: SECTION_GAP }}>
-      <SectionLabel>{m.settingsSharingHeading()}</SectionLabel>
-      <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
+    <div data-sharing-section="">
+      <div data-settings-rows="">
         {view?.diagnosticsLocked ? (
           <SettingRow
             id="diagnostics"
@@ -135,7 +115,11 @@ export function SharingSectionView({
             id="diagnostics"
             error={refusal?.channel === "diagnostics" ? refusal.message : null}
             title={m.settingsSharingDiagnostics()}
-            description={view ? sharingRowDescription(view, "diagnostics") : DIAGNOSTICS_SUMMARY}
+            description={
+              view
+                ? sharingRowDescription(view, "diagnostics")
+                : m.settingsSharingDiagnosticsShort()
+            }
             control={
               <Switch
                 aria-label={m.settingsSharingDiagnostics()}
@@ -162,47 +146,7 @@ export function SharingSectionView({
             }
           />
         ) : null}
-        {/* The one thing that leaves for us whatever the switches say: the update
-            check's active mark (docs/sharing.md, "The update check's active mark"). */}
-        <p
-          data-sharing-update-check
-          style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
-        >
-          {m.settingsSharingUpdateCheck()}
-        </p>
-        {isPublished(PRIVACY_POLICY_PAGE) && (
-          <div data-sharing-privacy>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() =>
-                void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})
-              }
-            >
-              {m.settingsSharingPrivacyPolicy()}
-            </Button>
-          </div>
-        )}
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
-          <Disclosure
-            label={m.settingsSharingWhatWouldLeave({ place: place.this })}
-            count={pendingCount}
-            open={viewerOpen}
-            onToggle={onViewer}
-          >
-            {viewerOpen ? <PayloadViewer view={view} preview={preview} /> : null}
-          </Disclosure>
-          {view?.termsPublished ? (
-            <Disclosure
-              label={m.settingsSharingTerms()}
-              count={view.termsVersion}
-              open={termsOpen}
-              onToggle={onTerms}
-            >
-              {termsOpen ? <Terms /> : null}
-            </Disclosure>
-          ) : null}
-        </div>
+        {viewerOpen && <PayloadViewer view={view} preview={preview} />}
       </div>
     </div>
   );
@@ -529,29 +473,17 @@ function Terms() {
   );
 }
 
-/** The section wired to the core: reads once, follows every push, writes through. */
-export function SharingSection() {
-  const save = useSharingSave();
-  const policy = useManagedPolicy();
-  const view = save.value;
-  // Which switch the last change was, so a refusal is told beside it.
-  const [changed, setChanged] = useState<SharingChannel | null>(null);
+/**
+ * What would leave this computer, read again on every change of the sharing
+ * view while `shown`. Viewed means painted: a switch whose payload was never
+ * seen is stamped only once the preview is on screen, and the core's first
+ * send follows it.
+ */
+function useShownPreview(view: SharingView | null, shown: boolean): SharingPreview | null {
   const [preview, setPreview] = useState<SharingPreview | null>(null);
-  const [viewerOpen, setViewerOpen] = useState(false);
-  const [termsOpen, setTermsOpen] = useState(false);
-  const awaiting = view ? channelsAwaitingView(view) : [];
-  const awaitingKey = awaiting.join(",");
-
-  // A switch turned on with the payload never seen opens the viewer itself:
-  // the terms say the payload is shown before the first send, so the app
-  // shows it rather than hoping the person looks.
+  const awaitingKey = view ? channelsAwaitingView(view).join(",") : "";
   useEffect(() => {
-    if (awaitingKey) setViewerOpen(true);
-  }, [awaitingKey]);
-
-  // The viewer's value, re-read on every change of the row while it is open.
-  useEffect(() => {
-    if (!viewerOpen || !view) return;
+    if (!shown || !view) return;
     let cancelled = false;
     void window.heygm.settings.sharingPreview().then((next) => {
       if (!cancelled) setPreview(next);
@@ -559,17 +491,32 @@ export function SharingSection() {
     return () => {
       cancelled = true;
     };
-  }, [viewerOpen, view]);
-
-  // Viewed means painted: the stamp goes only once the preview is on screen,
-  // and the core's first send follows it.
+  }, [shown, view]);
   useEffect(() => {
-    if (!viewerOpen || !preview || !awaitingKey) return;
+    if (!shown || !preview || !awaitingKey) return;
     for (const channel of awaitingKey.split(",") as SharingChannel[]) {
       void window.heygm.settings.markSharingViewed(channel);
     }
-  }, [viewerOpen, preview, awaitingKey]);
+  }, [shown, preview, awaitingKey]);
+  return preview;
+}
 
+/** The switches wired to the core: read once, following every push, writing through. */
+export function SharingSection() {
+  const save = useSharingSave();
+  const policy = useManagedPolicy();
+  const view = save.value;
+  // Which switch the last change was, so a refusal is told beside it.
+  const [changed, setChanged] = useState<SharingChannel | null>(null);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const awaiting = view !== null && channelsAwaitingView(view).length > 0;
+  // A switch turned on with the payload never seen shows the payload itself:
+  // the terms say it is shown before the first send, so the app shows it
+  // rather than hoping the person looks.
+  useEffect(() => {
+    if (awaiting) setViewerOpen(true);
+  }, [awaiting]);
+  const preview = useShownPreview(view, viewerOpen);
   return (
     <SharingSectionView
       view={view}
@@ -578,14 +525,48 @@ export function SharingSection() {
       saving={save.saving}
       preview={preview}
       viewerOpen={viewerOpen}
-      termsOpen={termsOpen}
       onSwitch={(channel, enabled) => {
         setChanged(channel);
         void save.save(() => window.heygm.settings.setSharing(channel, enabled));
       }}
-      onViewer={setViewerOpen}
-      onTerms={setTermsOpen}
     />
+  );
+}
+
+/** What would be sent, exactly as it would go: an inner page of Privacy and data. */
+export function SentPage() {
+  const view = useSharingSave().value;
+  return <SentPageView view={view} preview={useShownPreview(view, true)} />;
+}
+
+/** Everything the page paints, from the values alone (tested as markup). */
+export function SentPageView({
+  view,
+  preview,
+}: {
+  view: SharingView | null;
+  preview: SharingPreview | null;
+}) {
+  return (
+    <div data-settings-rows="">
+      {/* The one thing that leaves for us whatever the switches say: the update
+          check's active mark (docs/sharing.md, "The update check's active mark"). */}
+      <p data-sharing-update-check="" style={{ margin: 0 }}>
+        {m.settingsSharingUpdateCheck()}
+      </p>
+      <PayloadViewer view={view} preview={preview} />
+      {view?.termsPublished && <Terms />}
+      {isPublished(PRIVACY_POLICY_PAGE) && (
+        <div data-sharing-privacy>
+          <Button
+            variant="secondary"
+            onClick={() => void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})}
+          >
+            {m.settingsSharingPrivacyPolicy()}
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }
 

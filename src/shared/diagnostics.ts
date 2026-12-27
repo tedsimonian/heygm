@@ -144,7 +144,7 @@ const device = {
 const trigger = {
   type: "enum",
   values: TURN_TRIGGERS,
-  description: "captain = the person asked; operation = the app's own work woke it",
+  description: "user = the person asked; operation = the app's own work woke it",
 } as const;
 
 /**

@@ -140,7 +140,7 @@ export function createCatalogDispatch({
     if (actor.kind === "firstmate" && invokeContract[channel].effect === "change") {
       const line = actor.action && ACTIONS[actor.action];
       if (!line || line.change !== channel)
-        throw new Error("The first mate cannot run an operation outside its action catalog.");
+        throw new Error("The GM cannot run an operation outside its action catalog.");
       if (
         actor.action === "project-settings" &&
         (rawArgs as [string, RepoPolicyPatch])[1]?.origin !== undefined
@@ -149,16 +149,14 @@ export function createCatalogDispatch({
       const refusal = actionRefusal(line, actor) ?? line.refuses?.(rawArgs as unknown[]) ?? null;
       if (refusal) throw new Error(refusal);
       if (actor.window && !isWindowChannel(channel))
-        throw new Error(`${actor.action} changes the first mate's computer, never a window's own.`);
+        throw new Error(`${actor.action} changes the GM's computer, never a window's own.`);
     }
     if (actor.kind === "captain" && actor.window && invokeContract[channel].effect === "change") {
       if (
         !isWindowChannel(channel) ||
         ACTIONS[actor.window.action as ActionName]?.change !== channel
       )
-        throw new Error(
-          `${actor.window.action} changes the first mate's computer, never a window's own.`,
-        );
+        throw new Error(`${actor.window.action} changes the GM's computer, never a window's own.`);
     }
     // A window's own request, the first mate asked of that computer's window
     // (docs/view.md, "What the first mate asks of a window"), or a panel
@@ -275,7 +273,7 @@ export function createCatalogDispatch({
         !there &&
         args[0] === (services.firstmate.boundAccount() ?? services.settings.getFirstmateAccount())
       )
-        throw new Error("The first mate cannot disconnect the account it is running on.");
+        throw new Error("The GM cannot disconnect the account it is running on.");
       // Several lines share one request, or a request holds the captain's
       // outbound consent: each line changes only its own fields. A window
       // applies only those fields over its own value, so its other fields,
@@ -369,7 +367,7 @@ export function createCatalogDispatch({
       for (const key of changed) {
         if (!known.has(key))
           throw new Error(
-            `No surface "${key}". Your surfaces: ${surfaces.map((s) => s.id).join(", ")}. The captain's panels switch is in Settings.`,
+            `No surface "${key}". Your surfaces: ${surfaces.map((s) => s.id).join(", ")}. The user's panels switch is in Settings.`,
           );
       }
     }

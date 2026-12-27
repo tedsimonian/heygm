@@ -33,7 +33,7 @@ const KINDS = {
     program: "Decisions",
     secrets: ["jev-decision-key"],
     reason:
-      "HeyGM asks Jev a decision question with your key, as you turned it on in Settings → Intelligence.",
+      "HeyGM asks Jev a decision question with your key, as you turned it on in Settings → AI and spending.",
     signIn: true,
   },
   crew: {

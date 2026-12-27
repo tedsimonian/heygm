@@ -192,7 +192,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   );
   const bodies = mockProvider?.requestBodies() ?? [];
   const crewmate = bodies.filter(
-    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes("You are a crewmate"),
+    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes("You are a helper"),
   );
   expect(crewmate.length).toBeGreaterThan(0);
   for (const body of crewmate) {
@@ -201,7 +201,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
     const request = JSON.parse(body) as { messages: { content: unknown }[] };
     const served = request.messages.find(
       (message) =>
-        typeof message.content === "string" && message.content.includes("You are a crewmate"),
+        typeof message.content === "string" && message.content.includes("You are a helper"),
     )?.content;
     expect(served).toContain(prompt);
     await test.info().attach("served-crewmate-prompt", {

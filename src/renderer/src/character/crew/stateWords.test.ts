@@ -107,8 +107,8 @@ describe("a state word", () => {
   it.each([
     ["a card covers the stage", { visible: false }],
     ["its color changes", { crew: [mate("a", "idle")] }],
-    ["the crewmate leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
-    ["the crewmate is gone", { crew: [] }],
+    ["the helper leaves", { crew: [mate("a", "working", { phase: "leaving" })] }],
+    ["the helper is gone", { crew: [] }],
     ["its summary opens", { summaryOf: "a" }],
   ] as const)("is cancelled and counts for nothing when %s", (_name, cut) => {
     const showing = run(NO_STATE_WORD, 0, 4000, () => ({}));

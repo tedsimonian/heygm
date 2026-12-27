@@ -186,7 +186,7 @@ describe("a resting builder's lane (INF-10951)", () => {
         branch: "batch/main",
         on: "batch000002",
         members: [{ task: "INF-31", title: "Count presses" }],
-        approval: "The captain's merge approval is kept.",
+        approval: "The user's merge approval is kept.",
       },
     });
     await h.supervisor.watch.sweepTaskLane(h.taskId, Date.now());

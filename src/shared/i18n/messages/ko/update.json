@@ -101,7 +101,7 @@
   "updateUpToDate": "“{channel}” 채널의 최신 버전이에요.",
   "updateUpdatingButton": "업데이트 중…",
   "updateViewRelease": "릴리스 보기",
-  "updateWindowsChannelNotPutBack": "HeyGM가 이전에 따르던 업데이트 채널로 되돌릴 수 없습니다. 설정 → 일반에서 채널을 확인하세요.",
+  "updateWindowsChannelNotPutBack": "HeyGM가 이전에 따르던 업데이트 채널로 되돌릴 수 없습니다. 설정 → 버전과 업데이트에서 채널을 확인하세요.",
   "updateWindowsInstallFailed": "설치 프로그램이 완료되기 전에 멈춰 이 사본을 그대로 유지했습니다.",
   "updateWindowsNoCopy": "HeyGM가 업데이트 후 다시 열리지 않았습니다. {page}에서 설치 프로그램을 다운로드해 실행하세요. 작업과 설정은 그대로 유지됩니다.",
   "updateWindowsShutdownTimeout": "HeyGM가 종료되는 데 5분 넘게 걸려 업데이트를 중단했고, 아무것도 설치하지 않았습니다.",

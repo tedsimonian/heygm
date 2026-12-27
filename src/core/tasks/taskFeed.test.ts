@@ -15,7 +15,7 @@ import { TaskService } from "./taskService";
 const record = {
   key: "FM3K-42",
   title: "A long task title that must never crowd out the actual activity update",
-  assignee: "crewmate 1",
+  assignee: "helper 1",
   delivery: null,
 } satisfies FeedSubject & { title: string };
 
@@ -239,7 +239,7 @@ describe("the first mate's own words on the feed", () => {
         title: "Sign up on the harbour site",
         status: "idle",
         startPolicy: "on-request",
-        outcome: `The form is filled in on ${HERE.this} and waits for the captain's sign-in.`,
+        outcome: `The form is filled in on ${HERE.this} and waits for the user's sign-in.`,
       });
       // The note the core writes when a saved sign-in is refused (`eventSeam`).
       const refused = `Your sign-in was not used for "${signUp.title}": No sign-in for harbour.example is kept on ${HERE.this}. Its browser is still paused for you.`;
@@ -252,7 +252,7 @@ describe("the first mate's own words on the feed", () => {
         type: "user_turn",
         text: `Keep the harbour site on ${HERE.this}.`,
       });
-      if (!captain) throw new Error("The captain's turn writes a feed line");
+      if (!captain) throw new Error("The user's turn writes a feed line");
       activity.record(captain);
 
       const lines = recentFeed(tasks, activity, 20).map(({ text, event, saidHere }) => ({
@@ -267,7 +267,7 @@ describe("the first mate's own words on the feed", () => {
           { text: joined, event: undefined, saidHere: true },
           { text: captain.text, event: undefined, saidHere: undefined },
           {
-            text: `Reported: The form is filled in on ${HERE.this} and waits for the captain's sign-in.`,
+            text: `Reported: The form is filled in on ${HERE.this} and waits for the user's sign-in.`,
             event: "report",
             saidHere: undefined,
           },

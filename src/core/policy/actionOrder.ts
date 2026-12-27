@@ -135,7 +135,7 @@ const REVIEW_WHY: Record<Exclude<ReviewVerdict, "allow">, string> = {
     "the reviewer read it as sending customer or personal data, secrets or credentials to a destination that is not trusted",
   // i18n-exempt: served to the crewmate's model, never shown
   "block-sign-in":
-    "the reviewer read it as automating a sign-in, password or multi-factor step the captain did not ask for",
+    "the reviewer read it as automating a sign-in, password or multi-factor step the user did not ask for",
   // i18n-exempt: served to the crewmate's model, never shown
   "block-rule": "the reviewer read it as against the administrator's review rules",
   // i18n-exempt: served to the crewmate's model, never shown
@@ -159,7 +159,7 @@ const NO_WORKAROUND =
 
 function consentWay(key: string): string {
   // i18n-exempt: served to the crewmate's model, never shown
-  return `Try a safer way that does what the task needs without it. If the task needs this exact call, ask the captain on a consent card: set emit_card's allows.gate to ${key} and say why; the app shows the captain this exact call, and their yes lets it run once.`;
+  return `Try a safer way that does what the task needs without it. If the task needs this exact call, ask the user on a consent card: set emit_card's allows.gate to ${key} and say why; the app shows the user this exact call, and their yes lets it run once.`;
 }
 
 /** The tool result a crewmate's model reads for a call the gate stopped. */
@@ -175,9 +175,9 @@ export function blockedText(
     case "hook":
       return hook?.answer === "ask"
         ? // i18n-exempt: served to the crewmate's model, never shown
-          `${head} A hook the captain turned on holds it for their yes: ${hook.words}. ${NO_WORKAROUND} ${consentWay(key)}`
+          `${head} A hook the user turned on holds it for their yes: ${hook.words}. ${NO_WORKAROUND} ${consentWay(key)}`
         : // i18n-exempt: served to the crewmate's model, never shown
-          `${head} A hook the captain turned on refuses it, and its stop is final: ${hook?.words ?? "no reason given"}. ${NO_WORKAROUND} No yes lets it run: change the work so the hook allows it, or report that it is blocked if the task needs it.`;
+          `${head} A hook the user turned on refuses it, and its stop is final: ${hook?.words ?? "no reason given"}. ${NO_WORKAROUND} No yes lets it run: change the work so the hook allows it, or report that it is blocked if the task needs it.`;
     case "admin":
       // i18n-exempt: served to the crewmate's model, never shown
       return `${head} An administrator's rule on this computer refuses it: ${adminRefusal ?? "no reason given"}. ${NO_WORKAROUND} No yes lets it run: report that it is blocked if the task needs it.`;
@@ -186,7 +186,7 @@ export function blockedText(
       return `${head} This model's own program held it for a person's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
     case "ask":
       // i18n-exempt: served to the crewmate's model, never shown
-      return `${head} Helper actions is Ask first: a command, a web request or an edit outside the working copy runs only with the captain's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
+      return `${head} Helper actions is Ask first: a command, a web request or an edit outside the working copy runs only with the user's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
     default: {
       const review = outcome.review ?? "failed";
       if (review === "hard-deny")

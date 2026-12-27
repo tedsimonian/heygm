@@ -128,7 +128,7 @@ export function sameAction(
 export function actionChanged(name: string, action: string): IntegrationAnswer {
   return {
     // i18n-exempt: served to the crewmate's model, never shown
-    text: `Not run: ${name} or its action ${action} changed while this call was being checked. Nothing ran and nothing was kept for the captain. Read ${name}'s actions again, then make the call anew if it still fits.`,
+    text: `Not run: ${name} or its action ${action} changed while this call was being checked. Nothing ran and nothing was kept for the user. Read ${name}'s actions again, then make the call anew if it still fits.`,
     refused: "refused",
   };
 }

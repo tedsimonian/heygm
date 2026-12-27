@@ -580,7 +580,8 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
 - A task key - a card's body, a thread line, a card's title, the record's Now line and body, a Knowledge inspector line, a Usage row, a refusal - is two Tab stops, its project part then its number part (the design skill's core rule "Task keys", "Two parts"): focus on either part opens its summary as the pointer's rest does - the project's for the project part, the task's for the number part - Esc or leaving it lets it go, and Enter on either opens its task; a key in Settings leaves Settings for it.
 - Over Settings' tabs, a search field is its own Tab stop, just before the tab list (`SettingsFindField.tsx`): reaching it opens nothing, typing in it opens **Search settings** with the words typed so far, a click, Enter or ↓ opens it empty, and Escape there gives focus back to the field ("Command search").
 - Settings' tabs run down a column on the left and follow the vertical tabs pattern (`tabStep`, `aria-orientation="vertical"`): one Tab stop, the chosen tab; ↑ and ↓ move to the previous and next tab and open it, wrapping round, and ← and → do the same; Home and End go to the ends.
-  Each tab names the section it opens (`aria-controls`), and the section is a `tabpanel` named by its tab.
+  Each tab names the page it opens (`aria-controls`), and the page is a `tabpanel` named by its tab.
+  A page's More options and Open buttons are Tab stops in their place; an inner page starts with focus on Back, and Back gives focus to the Open button it came from (`docs/settings.md`).
 - The models board: a model chosen with the keyboard (Enter or Space on its pill) opens its levels with focus on the first level, the keyboard's way to do what a drag does; Escape there closes the levels alone and goes back to the model's pill: the one it came from, or, once a level change took the model out of that lane, its first pill from the top.
   Levels the pointer opened leave focus on the pill, and Escape there closes them alone too; Escape during a drag cancels the drag alone, and Settings stays open in every case.
   The Models section disables its controls while a change saves, and Chromium then blurs the focused one; once the save ends, focus comes back to the control pressed, a level, Try first or any other, ringed when a key pressed it, unless focus moved meanwhile, so the next Escape still closes the levels (`useFocusThroughSave`).
@@ -1077,7 +1078,41 @@ Words selected in a card also show Copy beside Annotate (`docs/card-threads.md`,
 
 A hint shows a command's first key as its system draws it (`keyHint`, `chordLabel`: `⇧⌘L`, `⌘,`, `⇧⌘[` on a Mac, `Ctrl+Shift+L`, `Ctrl+,`, `Ctrl+Shift+[` on Linux).
 Command search shows it on every row, and every control that does what a command does names that command's current key, so a person learns the key from the control.
-An icon button or a tab shows it after its words in the label the app draws on rest, and names every key in `aria-keyshortcuts` (`commandKeys`, `useCommandKeys`): the Settings gear (`settings.open`), the card pager's arrows (`cards.previous`, `cards.next`), the card corner's Maximize or Restore card (`cards.maximize`) and Put aside (`cards.minimize`, or `cards.minimize-all` while ⌥ is held), the reply row's Point at (`cards.point-at`), the thread's Collapse thread and the folded docks' Show panels (`cards.thread`; the thread's latest line names the key in `aria-keyshortcuts` alone), the revert icon beside the newest message (`message.take-back`), the project pill (`project-focus.open`) and its Show all projects (`project-focus.clear`), the top line's first mate switcher (`first-mates.open`, as its title and `aria-keyshortcuts`), the Update button (`updates.show`), the ambient sound button (`ambient.toggle`), a task card's tabs (`cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, and `cards.show-browser` on the first page's tab), Settings' tabs (`settings.keyboard`, `settings.panels`, `settings.runbooks`, `settings.usage`, `settings.automation`, `settings.integrations`, which draw a label only once their command has a key), and a panel's header buttons (`panel:<panel>/<command>`), the Tasks panel's Search tasks (⇧⌘F) and Open task board (⌘B) among them, and the Automation panel's Open Automation (`settings.automation`, which the panel declares no command for).
+An icon button or a tab shows it after its words in the label the app draws on rest,
+and names every key in `aria-keyshortcuts` (`commandKeys`,
+`useCommandKeys`):
+the Settings gear (`settings.open`),
+the card pager's arrows (`cards.previous`,
+`cards.next`),
+the card corner's Maximize or Restore card (`cards.maximize`) and Put aside (`cards.minimize`,
+or `cards.minimize-all` while ⌥ is held),
+the reply row's Point at (`cards.point-at`),
+the thread's Collapse thread and the folded docks' Show panels (`cards.thread`;
+the thread's latest line names the key in `aria-keyshortcuts` alone),
+the revert icon beside the newest message (`message.take-back`),
+the project pill (`project-focus.open`) and its Show all projects (`project-focus.clear`),
+the top line's first mate switcher (`first-mates.open`,
+as its title and `aria-keyshortcuts`),
+the Update button (`updates.show`),
+the ambient sound button (`ambient.toggle`),
+a task card's tabs (`cards.show-info`,
+`cards.show-timeline`,
+`cards.show-cards`,
+`cards.show-files`,
+`cards.show-activity`,
+`cards.show-crewmate`,
+and `cards.show-browser` on the first page's tab),
+the Open buttons of Settings' inner pages (`settings.keyboard`,
+`settings.panels`,
+`settings.runbooks`,
+`settings.usage`,
+`settings.automation`,
+`settings.integrations`,
+which draw a label only once their command has a key),
+and a panel's header buttons (`panel:<panel>/<command>`),
+the Tasks panel's Search tasks (⇧⌘F) and Open task board (⌘B) among them,
+and the Automation panel's Open Automation (`settings.automation`,
+which the panel declares no command for).
 The first mate's reply line above the message box, and a card round's name there, names Open the conversation's key (`firstmate.reply`) after its words when they are cut short, else after the command's own words.
 The empty reply field shows Go to the card's reply at its far end until it has focus or words.
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways: the task board's empty Find shows Find on task board's key at its far end until it has focus or words, its Backlog, Done · 7d and Dropped show Show the backlog's, Show done tasks' and Show dropped tasks' inside them after their counts, and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).

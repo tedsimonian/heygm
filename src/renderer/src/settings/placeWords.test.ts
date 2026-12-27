@@ -13,20 +13,20 @@ describe("a card's Settings button names its place", () => {
         settingsPlaceWords({
           effect: { kind: "open", target: "settings", section: "integrations", item: "inbox" },
         }),
-      ).toBe("Settings › Integrations › HeyGM command");
+      ).toBe("Settings › Games and tools › HeyGM command");
       expect(
         settingsPlaceWords({
           effect: { kind: "open", target: "settings", section: "general", item: "show-in-dock" },
         }),
-      ).toBe("Settings › General › Show in dock");
-      // A section's own item, such as a project's id, names the section.
+      ).toBe("Settings › Look and sound › Show in dock");
+      // A section's own item, such as a project's id, names the page.
       expect(
         settingsPlaceWords({
           effect: { kind: "open", target: "projects", section: "projects", item: "meter" },
         }),
-      ).toBe("Settings › Projects");
+      ).toBe("Settings › Your games");
       expect(settingsPlaceWords({ effect: { kind: "open", target: "subscriptions" } })).toBe(
-        "Settings › Intelligence",
+        "Settings › AI accounts",
       );
       expect(settingsPlaceWords({ effect: { kind: "open", target: "settings" } })).toBeUndefined();
       expect(

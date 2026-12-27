@@ -325,7 +325,7 @@ describe("renderReviewHandoff", () => {
   it("serves the constraints and delivery note a review was started with again when they changed, and names them left out when not (#564)", () => {
     const ask =
       "On any card you raise, show what src/meter.ts looks like today on the default branch before the first question.";
-    const note = "The captain wants today's file on the card.";
+    const note = "The user wants today's file on the card.";
     const started = {
       ...intent,
       constraints: [{ kind: "free" as const, text: ask }],

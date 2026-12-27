@@ -14,6 +14,7 @@ import { MOCK_KEY_PROVIDER_ID, mockProviderOverrideModelsJson } from "./mockMode
 import { SPAWN_PROMPT_MARKER, STEER_PROMPT_MARKER } from "./mockProvider";
 import { reportLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -110,7 +111,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
     await resizeWindow(app, page, { width: 1280, height: 1000 });
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
     const warning = list.locator(`[data-sign-in-warning="${ANTIGRAVITY_PROVIDER_ID}"]`);

@@ -15,6 +15,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
@@ -138,6 +139,7 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
       await expect(tab).toHaveCount(0);
       await pressWindowKey(app, ",", ["meta"]);
       await expect(settingsSection(page, "general")).toBeVisible();
+      await openSettingsPlace(page, "helpers");
       const servers = settingRow(page, "policy-allowedMcpServers");
       await expect(servers).toContainText(m.settingsPolicyMcpServers(), { timeout: 30_000 });
       await expect(servers).toContainText(m.settingsPolicyListAllowedOnly({ items: local }));

@@ -271,7 +271,7 @@ describe("the stage grouped by project", () => {
     },
     { roster: ["web-home"], seat: HOME_COMPUTER, groups: [] },
   ])(
-    "seats a starting crewmate in its project's group from its start's change, before the board names it ($seat)",
+    "seats a starting helper in its project's group from its start's change, before the board names it ($seat)",
     ({ roster, seat, groups }) => {
       const model = stage(roster, null, {
         ...input(),
@@ -360,7 +360,7 @@ describe("the stage grouped by project", () => {
   // The same plan sentence for the first mate's ring: a built-in project's
   // crewmate and the focused middle project's, both on another computer.
   it.each(["scratch-studio", "web-studio"])(
-    "keeps %s on the first mate's ring when the board stops naming it, so it falls home from there",
+    "keeps %s on the GM's ring when the board stops naming it, so it falls home from there",
     (closing) => {
       const model = stage(["scratch-studio", "web-studio", "web-home", "shop-home"], "website");
       model.update(0);

@@ -686,7 +686,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@，操作 %3$@，遵循“设置” → “集成”中的规则。</string>
+      <string>%2$@，操作 %3$@，遵循“设置” → “游戏和工具”中的规则。</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -2660,7 +2660,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它的文件带有 %1$ld 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。</string>
+      <string>它的文件带有 %1$ld 个面板，进入时处于关闭状态；可在“设置”→“外观和声音”中逐一开启。</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -2674,7 +2674,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>它的文件带有 %1$ld 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。</string>
+      <string>它的文件带有 %1$ld 本操作手册，进入时处于关闭状态；可在“设置”→“GM 和助手”中逐一开启。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3290,7 +3290,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>在你的电脑上，只重复这一次完全相同的读取，最多 %1$ld 次。你可以在设置 → 机密中停止。</string>
+      <string>在你的电脑上，只重复这一次完全相同的读取，最多 %1$ld 次。你可以在设置 → 隐私和数据中停止。</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

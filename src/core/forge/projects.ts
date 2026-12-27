@@ -83,7 +83,7 @@ export async function remoteProjectsText(input: {
           signInRefusal({
             host: host.host,
             name: host.name,
-            context: `with the captain's ${host.name} sign-in, the projects there are listed here too.`,
+            context: `with the user's ${host.name} sign-in, the projects there are listed here too.`,
           }),
         ),
       );

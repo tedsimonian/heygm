@@ -93,12 +93,12 @@ const PLACES: Record<string, (pointer: string) => void> = {
     );
     db.close();
   },
-  "first mate's Pi session": (pointer) =>
+  "GM's Pi session": (pointer) =>
     append(
       join(paths.firstmateSessionsDir, "2026-12-13T09-39-10-769Z_01a0cce0.jsonl"),
       answered(pointer),
     ),
-  "copy of the first mate's Claude session": (pointer) =>
+  "copy of the GM's Claude session": (pointer) =>
     append(join(paths.firstmateClaudeDir, `${SESSION}.jsonl`), answered(pointer)),
   "Claude client's own transcript": (pointer) =>
     append(join(claude, "projects", "-firstmate-home", `${SESSION}.jsonl`), answered(pointer)),
@@ -111,7 +111,7 @@ const PLACES: Record<string, (pointer: string) => void> = {
   },
   "earlier supervision session": (pointer) =>
     append(join(paths.supervisionSessionsDir, "watch.jsonl"), answered(pointer)),
-  "crewmate's session": (pointer) =>
+  "helper's session": (pointer) =>
     append(
       join(paths.crewmatesDir, "t-footer", "sessions", "agents", "helper.jsonl"),
       answered(pointer),

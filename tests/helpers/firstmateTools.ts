@@ -127,6 +127,6 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
   });
   await agent.rebind("census");
   const served = seat.specs[0]?.tools;
-  if (!served) throw new Error("the Firstmate never attached a session");
+  if (!served) throw new Error("the GM never attached a session");
   return { tools: [...served], supervisor, tasks, cardStore, knowledge };
 }

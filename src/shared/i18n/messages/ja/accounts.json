@@ -171,7 +171,7 @@
   "accountsCustomApiContextFor": "{name} のコンテキストトークン数",
   "accountsCustomApiCrewUse": "これらのモデルをヘルパーがどう使うかは、「インテリジェンス」の下にあるモデルボードで設定します。",
   "accountsCustomApiCrewUseRemote": "これらのモデルをヘルパーがどう使うかは、「インテリジェンス」の下にあるモデルボードで設定します。ここのモデルは {who} でのみ実行されます。",
-  "accountsCustomApiCrewUseSettings": "これらのモデルをヘルパーがどう使うかは、設定の「インテリジェンス」にあるモデルボードで設定します。",
+  "accountsCustomApiCrewUseSettings": "これらのモデルをヘルパーがどう使うかは、設定の「AI と費用」にあるモデルボードで設定します。",
   "accountsCustomApiDestinationMixed": "HeyGM はこのアドレスに送信できません。DNS の応答は {answered} でした。これらは複数の種類のネットワークを指しています。",
   "accountsCustomApiDestinationMixedNever": "HeyGM はこのアドレスに送信できません。DNS の応答は {answered} でした。これらは複数の種類のネットワークを指しています。{here}、リンクローカルアドレス、クラウドのメタデータアドレスを指す応答に、HeyGM は例外を設けません。",
   "accountsCustomApiDestinationRefused": "HeyGM はこのアドレスに送信できません。予約済みアドレス、または複数の種類のネットワークを指しています。",

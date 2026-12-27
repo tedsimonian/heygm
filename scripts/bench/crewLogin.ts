@@ -46,7 +46,7 @@ export const CREW_ACCOUNT_ID = "acct_crewlogin";
 export function seedCrewLogin(stateDir: string, login: CrewLogin): void {
   if (!login.underClient()) {
     throw new Error(
-      "A live attempt runs under a Claude crewmate's own client, on its login (docs/account-evaluation.md, \"The Claude crewmate's client\"): start it from that crewmate's shell.",
+      "A live attempt runs under a Claude helper's own client, on its login (docs/account-evaluation.md, \"The Claude helper's client\"): start it from that helper's shell.",
     );
   }
   seedAccountRoot(stateDir);
@@ -59,7 +59,7 @@ export function seedCrewLogin(stateDir: string, login: CrewLogin): void {
   );
   if (readOwnFolder(accountDir) !== login.folder) {
     throw new Error(
-      `The Claude crewmate's client runs on ${login.folder}, not on an account's own folder: start the attempt from a crewmate whose account has its own folder.`,
+      `The Claude helper's client runs on ${login.folder}, not on an account's own folder: start the attempt from a helper whose account has its own folder.`,
     );
   }
   seedAccountRegistry(stateDir, [

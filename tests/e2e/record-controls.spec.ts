@@ -82,8 +82,7 @@ import { focusOn, pressKey } from "./windowKeys";
  */
 
 const LONG_MODEL = "a-very-long-model-name-that-must-stay-whole-9000";
-const LONG_META =
-  "A crewmate meta line long enough to crowd the card's head row, and then some more";
+const LONG_META = "A helper meta line long enough to crowd the card's head row, and then some more";
 const DECISION_TITLE = "Which channel do we sound first?";
 const NOTE_TITLE = "Harbour note";
 

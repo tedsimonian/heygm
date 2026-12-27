@@ -172,7 +172,7 @@
   "accountsCustomApiContextFor": "Kontext-Tokens für {name}",
   "accountsCustomApiCrewUse": "Wie die Helfer diese Modelle nutzen, legst du weiter unten unter Intelligenz auf der Modelltafel fest.",
   "accountsCustomApiCrewUseRemote": "Wie die Helfer diese Modelle nutzen, legst du weiter unten unter Intelligenz auf der Modelltafel fest. Ein Modell hier läuft nur auf {who}.",
-  "accountsCustomApiCrewUseSettings": "Wie die Helfer diese Modelle nutzen, legst du in den Einstellungen unter Intelligenz auf der Modelltafel fest.",
+  "accountsCustomApiCrewUseSettings": "Wie die Helfer diese Modelle nutzen, legst du in den Einstellungen unter KI und Kosten auf der Modelltafel fest.",
   "accountsCustomApiDestinationMixed": "HeyGM kann nicht an diese Adresse senden. DNS hat mit {answered} geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk.",
   "accountsCustomApiDestinationMixedNever": "HeyGM kann nicht an diese Adresse senden. DNS hat mit {answered} geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. HeyGM macht keine Ausnahme für eine Antwort, die auf {here}, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.",
   "accountsCustomApiDestinationRefused": "HeyGM kann nicht an diese Adresse senden: Sie verweist auf eine reservierte Adresse oder auf mehr als eine Art von Netzwerk.",

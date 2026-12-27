@@ -81,31 +81,21 @@ export function SettingRow({
         gap: "var(--space-2)",
         fontSize: "var(--text-base)",
         color: "var(--fg-1)",
-        fontWeight: 500,
       }}
     >
       {title}
       {titleTag}
     </div>
   ) : (
-    <div style={{ fontSize: "var(--text-base)", color: "var(--fg-1)", fontWeight: 500 }}>
-      {title}
-    </div>
+    <div style={{ fontSize: "var(--text-base)", color: "var(--fg-1)" }}>{title}</div>
   );
   const named = <SwitchNameContext value={title}>{control}</SwitchNameContext>;
   return (
-    // Its fill, hairline and corners live in settingsScreen.css, so the
-    // see-through window can join neighboring rows into one box.
     <div
       data-setting={id}
       data-setting-row=""
       style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        columnGap: "var(--space-4)",
         flexWrap: below ? "wrap" : undefined,
-        padding: "14px 18px",
       }}
     >
       {/* A run with no break, such as a path or an address, wraps at the column's
@@ -129,7 +119,7 @@ export function SettingRow({
         ) : (
           titleText
         )}
-        <div style={{ fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}>{description}</div>
+        <div data-setting-about="">{description}</div>
         {detail}
         {error && <SettingError error={error} />}
       </div>

@@ -203,7 +203,7 @@ export function joinedStops(target: TaskStopsFile, from: TaskStopsFile): TaskSto
 export type KeepsHere = { refused: string } | undefined;
 
 export const KEEP_AS_ANOTHER_USER =
-  "This task runs as another user on the captain's computer, so a job kept here would run as that user, not as the captain. Say so on your card: the first mate can start the job as a task under the captain's own account.";
+  "This task runs as another user on the user's computer, so a job kept here would run as that user, not as the user. Say so on your card: the GM can start the job as a task under the user's own account.";
 
 /** The refusal on a computer whose home sent no word on keeps, being without the change. */
 export const KEEP_NOT_YET =

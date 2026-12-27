@@ -192,10 +192,10 @@
   "storyWriteHelp": "Me ajude a escrever",
   "storyWriterAuto": "O HeyGM escolhe",
   "storyWriterAutoNow": "O HeyGM escolhe (agora {model})",
-  "storyWriterDescription": "O modelo de IA que ajuda você a escrever sua história e procura contradições nela. Cada modelo tem uma voz diferente, então experimente alguns. O que ele escreve é só uma sugestão até você aprovar.",
+  "storyWriterDescription": "Ajuda você a escrever e procura contradições. As palavras são uma sugestão até você aprovar.",
   "storyWriterGone": "{model} (não conectado)",
   "storyWriterNow": "{model} escreve. Mude em Ajustes.",
   "storyWriterSaveFailed": "Não foi possível salvar o modelo. Tente de novo.",
-  "storyWriterTitle": "Modelo para escrever histórias",
+  "storyWriterTitle": "Quem escreve o texto da história",
   "storyYes": "Sim"
 }

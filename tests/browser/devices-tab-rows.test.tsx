@@ -97,15 +97,14 @@ test("a computer's row updates, moves, tries again and removes, and a reach refu
   const devices = await openDevices();
   const mini = deviceLabel(MINI);
   const studio = deviceLabel(STUDIO);
-  for (const device of [AIR, MINI, STUDIO]) await shown(`[data-device-select="${device.id}"]`);
+  for (const device of [AIR, MINI, STUDIO]) await shown(`[data-devices-open="${device.id}"]`);
+  await selectDevice("this-mac");
   expect(row("this-mac")).not.toBeNull();
   await selectDevice("mini");
 
-  // Section: Match asks the user's password beside an open address question,
-  // and Cancel on it leaves that question open.
+  // Section: Match asks the user's password on the computer's own page, under
+  // its row, and Cancel closes the question and leaves the row.
   {
-    await userEvent.click(devices.querySelector('[data-device-add="mac"]') as HTMLElement);
-    await shown("[data-device-address-question]");
     await userEvent.click(
       button(row("mini") as HTMLElement, m.settingsDevicesMatchNamed({ device: mini })),
     );
@@ -123,14 +122,10 @@ test("a computer's row updates, moves, tries again and removes, and a reach refu
       remoteLoginWords.passwordUpdateQuestion("sam@mini.local")[0],
     );
     expect(button(password, "Update").disabled).toBe(true);
-    expect(document.querySelector("[data-device-address-question]")).not.toBeNull();
+    expect(row("mini")).not.toBeNull();
     await userEvent.click(button(password, "Cancel"));
     await gone("[data-device-password-question]");
-    expect(document.querySelector("[data-device-address-question]")).not.toBeNull();
-    await userEvent.click(
-      button(document.querySelector("[data-device-address-question]") as HTMLElement, "Cancel"),
-    );
-    await gone("[data-device-address-question]");
+    expect(row("mini")).not.toBeNull();
   }
 
   // Section: the password goes on the update's one call, and the row follows
@@ -289,7 +284,7 @@ test("a computer's row updates, moves, tries again and removes, and a reach refu
     await userEvent.click(button(question, "Remove"));
     expect(bridge.requests("inf:devices:remove").at(-1)?.[0]).toBe("air");
     expect(bridge.requests("inf:devices:remove").at(-1)?.[1]).toBeUndefined();
-    await gone('[data-device-select="air"]');
+    await gone('[data-devices-open="air"]');
   }
 
   // Section: a computer out of reach asks whether to wait for it; Remove when

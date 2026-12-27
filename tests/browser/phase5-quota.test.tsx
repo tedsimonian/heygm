@@ -6,7 +6,9 @@ import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { type FakeBridge, fakeBridge } from "./bridge";
+import { shown as drawn } from "./devicesTab";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { APP_WINDOW, openSize, openWindow } from "./window";
 
 /**
@@ -235,7 +237,7 @@ test("a model at the bottom of the shortest window can still be taken out of use
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await openSettingsPlace("models");
 
   const view = await bridge.api.models.slots();
   const model = view.models.find((row) => row.slots.length === 1 && row.slots[0] === "low");
@@ -243,11 +245,7 @@ test("a model at the bottom of the shortest window can still be taken out of use
   const key = offeringKey(model);
   const rowIn = (slot: string) =>
     document.querySelector<HTMLElement>(`[data-slot-group="${slot}"] [data-model-row="${key}"]`);
-  const models = page.getByRole("region", { name: "Models" });
-  const head = models.getByRole("button", { name: /^Models/ });
-  await expect.element(head).toBeVisible();
-  if (head.element().getAttribute("aria-expanded") !== "true") await userEvent.click(head);
-  await expect.element(head).toHaveAttribute("aria-expanded", "true");
+  await drawn("[data-models-board]");
 
   await page.viewport(APP_WINDOW.width, SMALLEST_WINDOW.height);
   try {

@@ -23,7 +23,7 @@ export const savedResetLines = {
       accountId: z.string().min(1),
       deviceId: z.string().min(1).max(64).optional(),
     }),
-    line: "Use one of a Codex account's saved resets by id, only on typed captain words: the Codex CLI on that computer uses the one that expires first, and a reset used cannot be given back. It needs Codex signed in to the account; when it is not, the refusal says to choose Use a saved reset on the account's row in Settings. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
+    line: "Use one of a Codex account's saved resets by id, only on typed user words: the Codex CLI on that computer uses the one that expires first, and a reset used cannot be given back. It needs Codex signed in to the account; when it is not, the refusal says to choose Use a saved reset on the account's row in Settings. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
     toRequest: (v) => [v.accountId, ...resetOptions(v.deviceId)],
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({ id: a.id, provider: a.providerId })),
@@ -40,7 +40,7 @@ export const savedResetLines = {
       on: z.boolean(),
       deviceId: z.string().min(1).max(64).optional(),
     }),
-    line: "Turn a Codex account's Use saved resets on their own on or off by id, only on typed captain words: when work waits on its spent allowance and no account at that level has room, HeyGM may use one of its saved resets without a click; when the account keeps going on credits, credits may serve that work until the reset lands. Turning it on needs Codex signed in to the account; when it is not, the refusal says to turn it on from the account's row in Settings. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
+    line: "Turn a Codex account's Use saved resets on their own on or off by id, only on typed user words: when work waits on its spent allowance and no account at that level has room, HeyGM may use one of its saved resets without a click; when the account keeps going on credits, credits may serve that work until the reset lands. Turning it on needs Codex signed in to the account; when it is not, the refusal says to turn it on from the account's row in Settings. For an account on a computer that runs work, also pass its deviceId; device-sign-in's state lists its accounts by id.",
     toRequest: (v) => [v.accountId, v.on, ...resetOptions(v.deviceId)],
     readValue: (c) => ({
       accounts: (c as AccountView[]).map((a) => ({

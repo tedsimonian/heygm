@@ -194,10 +194,10 @@
   "storyWriteHelp": "Pomóż mi pisać",
   "storyWriterAuto": "Wybiera HeyGM",
   "storyWriterAutoNow": "Wybiera HeyGM (teraz {model})",
-  "storyWriterDescription": "Model AI, który pomaga pisać historię i szuka w niej sprzeczności. Każdy model ma inny głos, więc wypróbuj kilka. To, co napisze, jest tylko propozycją, dopóki tego nie zatwierdzisz.",
+  "storyWriterDescription": "Pomaga ci pisać i szuka sprzeczności. Jego słowa są propozycją, dopóki ich nie zatwierdzisz.",
   "storyWriterGone": "{model} (niepołączony)",
   "storyWriterNow": "Pisze {model}. Zmienisz to w Ustawieniach.",
   "storyWriterSaveFailed": "Nie udało się zapisać modelu. Spróbuj ponownie.",
-  "storyWriterTitle": "Model do pisania historii",
+  "storyWriterTitle": "Kto pisze tekst fabuły",
   "storyYes": "Tak"
 }

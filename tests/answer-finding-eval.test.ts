@@ -35,10 +35,8 @@ const failuresOf = (short: EvalRun, clean: EvalRun) =>
 describe("the finished-answer evaluation's scorer", () => {
   it("serves the production answer-up wake, its card line before the finish", () => {
     for (const test of findingCases) {
-      const cardLine = test.context.indexOf(
-        "Its card on the captain's screen: card-check-1 (note)",
-      );
-      const finish = test.context.indexOf("its note is still on the captain's screen");
+      const cardLine = test.context.indexOf("Its card on the user's screen: card-check-1 (note)");
+      const finish = test.context.indexOf("its note is still on the user's screen");
       expect(cardLine).toBeGreaterThan(-1);
       expect(finish).toBeGreaterThan(cardLine);
     }

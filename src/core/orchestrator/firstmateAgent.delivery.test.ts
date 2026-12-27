@@ -75,7 +75,7 @@ describe("FirstmateAgent answer delivery", () => {
         name: "Notes",
         action: "add_note",
         input: { text: "Return the library books by Friday" },
-        reason: "The captain asked me to remember the library books.",
+        reason: "The user asked me to remember the library books.",
       });
     expect(held?.content[0]?.text).toContain("The app raised its approval card");
     await finish(f, "The app is asking you on its card.");
@@ -98,7 +98,7 @@ describe("FirstmateAgent answer delivery", () => {
       ],
     });
     vi.spyOn(f.supervisor.steer, "steerCrewmate").mockResolvedValue("recorded-held");
-    await f.agent.converse("tell the crew to use cursors");
+    await f.agent.converse("tell the helpers to use cursors");
     // Guidance passed on with no answer asked makes the task the message's
     // work; a question asked there is the request's (askRequestTie.test.ts).
     const steered = await toolsOf(f.specs)
@@ -371,7 +371,7 @@ describe("FirstmateAgent answer delivery", () => {
       related: ["t165"],
     };
     await expect(tools.get("emit_card")?.execute("c1", answer)).rejects.toThrow(
-      /on screen\. When this card answers the message the captain typed to you, send it again with answering true: a line on that card does not answer that message\. Otherwise write on that card/,
+      /on screen\. When this card answers the message the user typed to you, send it again with answering true: a line on that card does not answer that message\. Otherwise write on that card/,
     );
     const line = {
       id: "card-t165-plan",
@@ -380,7 +380,7 @@ describe("FirstmateAgent answer delivery", () => {
     };
     const written = await tools.get("emit_card")?.execute("c2", line);
     expect(written?.content[0]?.text).toContain(
-      `a comment; it ends no question. The card itself is unchanged (title, body, choices). Your answering true did nothing: a line on someone else's card marks no answer. Your line does not answer the captain's message ${askId} ("did the critique start?"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
+      `a comment; it ends no question. The card itself is unchanged (title, body, choices). Your answering true did nothing: a line on someone else's card marks no answer. Your line does not answer the user's message ${askId} ("did the critique start?"), typed to you in the main message box, which is still open: send your own card with answering true to answer it.`,
     );
 
     // Once its own answering card is up, nothing is left open to name.
@@ -415,7 +415,7 @@ describe("FirstmateAgent answer delivery", () => {
     expect(states(f)).toEqual(["retrying"]);
     // Shared cards (INF-2214): the retry names the card that owns the work.
     expect(f.session.prompts[1]).toContain(
-      "the crewmate's card card-t58-1 is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
+      "the helper's card card-t58-1 is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
     );
 
     // The retry shows nothing either: one notice, and no second retry.
@@ -519,7 +519,7 @@ describe("FirstmateAgent answer delivery", () => {
     expect(states(f)).toEqual(["retrying"]);
     const retry = f.session.prompts[1] ?? "";
     expect(retry).toContain(
-      "Your card was refused because the crewmate's card card-t505-merge is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
+      "Your card was refused because the helper's card card-t505-merge is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true.",
     );
     expect(retry).not.toContain("write on it with");
     expect(retry).not.toContain("answer in the card's thread");
@@ -920,7 +920,7 @@ describe("FirstmateAgent answer delivery", () => {
 
     // The retry is running and may only show an answer: the new message is not
     // steered into it, so it neither meets the refusals nor is judged by it.
-    await f.agent.converse("tell the crew to use cursors");
+    await f.agent.converse("tell the helpers to use cursors");
     expect(f.session.steers).toEqual([]);
     expect(new InboxStore(f.db).allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
     f.session.emitDelta(emoteMark("nod"));
@@ -931,7 +931,7 @@ describe("FirstmateAgent answer delivery", () => {
 
     // Its own turn serves it as the captain's words, and the steer lands.
     await drained(f.session, 3);
-    expect(f.session.prompts[2]).toContain("[user]\ntell the crew to use cursors");
+    expect(f.session.prompts[2]).toContain("[user]\ntell the helpers to use cursors");
     const steered = await toolsOf(f.specs)
       .get("steer_crewmate")
       ?.execute("s1", { task_id: "t1", message: "Use cursors.", response_mode: "guidance-only" });

@@ -28,7 +28,7 @@ export const savedSiteVisit: Scenario =
       ];
       const visit = visits.at(-1)?.[1];
       if (!visit) return undefined;
-      if (results.length > 0) return { text: "The crew is reading the club page." };
+      if (results.length > 0) return { text: "The helpers are reading the club page." };
       const title = savedSiteTitle(visit);
       return {
         calls: [

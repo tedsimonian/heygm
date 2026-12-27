@@ -96,7 +96,7 @@ describe("CostLimits", () => {
     const card = h.cards().find((each) => each.id === costCardId(h.taskId));
     expect(card?.title).toBe("Rewrite the importer passed its $50 limit");
     expect(card?.body).toContain("spent about $51.50");
-    expect(card?.body).toContain("Its crewmate stopped at a safe point");
+    expect(card?.body).toContain("Its helper stopped at a safe point");
     expect(card?.actions?.map((action) => [action.label, action.default ?? false])).toEqual([
       ["Allow $50 more", true],
       ["No limit for this task", false],
@@ -288,7 +288,7 @@ describe("CostLimits", () => {
       await tick();
       const card = h.cards().find((each) => each.id === costCardId("plan"));
       expect(card?.body).toContain("Work under this task stops at a safe point");
-      expect(card?.body).not.toContain("Its crewmate stopped");
+      expect(card?.body).not.toContain("Its helper stopped");
       expect(h.store().hold("plan")).toBeDefined();
       h.supervisor.cardActions.act(costCardId("plan"), answer);
       await tick();

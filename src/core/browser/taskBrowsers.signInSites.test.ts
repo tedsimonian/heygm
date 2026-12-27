@@ -197,7 +197,7 @@ describe("a kept sign-in covers the whole site its cookies cover", () => {
     const browser = h.browsers.forTask("t2");
     const answer = await browser.navigate({ url: SIBLING });
     expect((h.pages.at(-1) as FakePage).opened.kept).toBe(true);
-    expect(answer.text).toContain("The captain lets tasks use the sign-in kept for apple.example");
+    expect(answer.text).toContain("The user lets tasks use the sign-in kept for apple.example");
   });
 
   it("signs the kept profile out of a sibling page a task opened, its page storage included, on Remove", async () => {
@@ -229,7 +229,7 @@ describe("a task keeps the sign-ins it may use until the captain stops its brows
     expect(h.browsers.fact("t2")).toMatchObject({ state: "stopped", stopped: "idle" });
     const again = await browser.navigate({ url: DEVELOPER });
     expect(h.browsers.fact("t2")).toMatchObject({ kept: true, saved: ["apple.example"] });
-    expect(again.text).toContain("the captain's sign-ins this task may use stay");
+    expect(again.text).toContain("the user's sign-ins this task may use stay");
   });
 
   it("opens the site signed in again after the app restarts", async () => {

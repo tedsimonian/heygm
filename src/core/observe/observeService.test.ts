@@ -57,7 +57,7 @@ function claudeJsonl(sessionId: string, cwd: string): string {
       sessionId,
       uuid: "u1",
       timestamp: "2026-09-05T10:00:00.000Z",
-      message: { role: "user", content: "You are a crewmate.\n\n# Task\nwrite the status note" },
+      message: { role: "user", content: "You are a helper.\n\n# Task\nwrite the status note" },
     },
     {
       type: "assistant",

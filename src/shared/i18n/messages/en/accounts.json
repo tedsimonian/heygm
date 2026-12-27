@@ -172,7 +172,7 @@
   "accountsCustomApiContextFor": "Context tokens for {name}",
   "accountsCustomApiCrewUse": "Helper use for these models is set on the Models board, further down Intelligence.",
   "accountsCustomApiCrewUseRemote": "Helper use for these models is set on the Models board, further down Intelligence. A model here runs only on {who}.",
-  "accountsCustomApiCrewUseSettings": "Helper use for these models is set on the Models board in Settings, under Intelligence.",
+  "accountsCustomApiCrewUseSettings": "Helper use for these models is set on the Models board in Settings, under AI and spending.",
   "accountsCustomApiDestinationMixed": "HeyGM can't send to this address. DNS answered {answered}. They point to more than one kind of network.",
   "accountsCustomApiDestinationMixedNever": "HeyGM can't send to this address. DNS answered {answered}. They point to more than one kind of network. HeyGM makes no exception for an answer that points to {here}, a link-local or a cloud metadata address.",
   "accountsCustomApiDestinationRefused": "HeyGM can't send to this address: it points to a reserved address, or to more than one kind of network.",

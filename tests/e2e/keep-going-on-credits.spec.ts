@@ -7,6 +7,7 @@ import { leaveSettings } from "./handoverCards";
 import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
 import { HARD_TASK_PROMPT_MARKER, hardTask } from "./scenarios/hardTask";
+import { openSettingsPlace } from "./settingsPlaces";
 import { claudeStarter } from "./starters";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -73,7 +74,7 @@ test("a spent Claude allowance with extra usage keeps a hard task at its level o
     await expect.poll(() => offerShown(page), { timeout: 30_000 }).toBe(true);
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const row = page.locator(`[data-account-row="${CLAUDE_CREW_ACCOUNT}"]`);
     const kebab = row.getByRole("button", { name: /actions$/ });
     await pressKey(kebab, "Enter");

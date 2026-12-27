@@ -19,7 +19,7 @@ Money:
 - Never ask for a budget. Say the likely cost of every paid job.
 - The helper prices the whole batch first and tells you whether to ask. When it says ask, give the count, the price and the free way, such as: "The hero needs 1 model, 1 rig and 5 animations in Tripo, about $1.05. Go ahead, use a free model, or change your limit?"
 - One yes covers that batch alone. Never move from a subscription to a paid-per-use service without asking.
-- The person sets the limit in Settings, Intelligence. You cannot change it for them.
+- The person sets the limit in Settings, AI and spending. You cannot change it for them.
 
 ## When they already have assets
 

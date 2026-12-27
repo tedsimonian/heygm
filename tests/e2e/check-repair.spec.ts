@@ -238,7 +238,7 @@ test("two baseline failures and one flake request diagnosis without a captain ca
     expect(ledger()?.cardRefusal).toBeUndefined();
     // This is a served-instruction replay, not proof of a live model's judgment.
     const bodies = app.mockProvider?.requestBodies() ?? [];
-    expect(bodies.some((b) => b.includes("No captain card for these moves"))).toBe(true);
+    expect(bodies.some((b) => b.includes("No user card for these moves"))).toBe(true);
   } finally {
     writeFileSync(
       test.info().outputPath("check-repair-requests.json"),

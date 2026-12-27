@@ -56,7 +56,7 @@ type Case = {
   mark: Mark;
 };
 
-const REPLY = "Both proofs are on the card above; the crew's run log is there to save.";
+const REPLY = "Both proofs are on the card above; the helpers' run log is there to save.";
 const CARD_ID = "card-fm-crew-proof";
 const ASKED = 5897;
 const SETTLED = "Keep the live proof card";

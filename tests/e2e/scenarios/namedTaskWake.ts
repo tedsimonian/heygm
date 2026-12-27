@@ -14,7 +14,7 @@ export const NAMED_WAKE_PROMPT = "exercise a named task wake";
 export const NAMED_WAKE_TITLE = "Draft the contributor's design guidance";
 export const NAMED_WAKE_CARD_ID = "design-guidance-reply";
 export const NAMED_WAKE_CARD_TITLE = "Send the design guidance to the contributor?";
-export const NAMED_WAKE_REPORT = "Asked the captain whether to send the guidance.";
+export const NAMED_WAKE_REPORT = "Asked the user whether to send the guidance.";
 export const NAMED_WAKE_HEARD = "Heard about a named task:";
 const NAMED_WAKE_LEAD = namedTaskLead(NAMED_WAKE_CARD_TITLE);
 

@@ -101,7 +101,7 @@
   "updateUpToDate": "Đã cập nhật mới nhất trên kênh “{channel}”.",
   "updateUpdatingButton": "Đang cập nhật…",
   "updateViewRelease": "Xem bản phát hành",
-  "updateWindowsChannelNotPutBack": "HeyGM không thể khôi phục kênh cập nhật đã theo dõi trước đó, nên hãy kiểm tra kênh trong Cài đặt → Chung.",
+  "updateWindowsChannelNotPutBack": "HeyGM không thể khôi phục kênh cập nhật đã theo dõi trước đó, nên hãy kiểm tra kênh trong Cài đặt → Phiên bản và cập nhật.",
   "updateWindowsInstallFailed": "Trình cài đặt đã dừng trước khi hoàn tất, nên bản sao này được giữ nguyên.",
   "updateWindowsNoCopy": "HeyGM không thể mở lại sau khi cập nhật. Hãy tải trình cài đặt từ {page} và chạy nó; các tác vụ và cài đặt của bạn vẫn được giữ nguyên.",
   "updateWindowsShutdownTimeout": "HeyGM mất hơn năm phút để đóng, nên bản cập nhật đã dừng và chưa có gì được cài đặt.",

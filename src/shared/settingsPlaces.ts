@@ -58,6 +58,7 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
   [FONT_ROW_PREFIX]: FONT_SLOTS,
   "image-generation-": null,
   "policy-": null,
+  "open-": null,
   "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
@@ -137,6 +138,9 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralDictation,
     words: m.settingsPlaceWordsDictation,
   },
+  { section: "panels", item: "keep-work", title: m.shellWorkTitle },
+  { section: "panels", item: "keep-activity", title: m.settingsKeepOpenActivity },
+  { section: "panels", item: "news-as-cards", title: m.settingsKeepOpenCards },
   {
     section: "general",
     item: "your-panels",
@@ -207,6 +211,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "state",
   },
   { section: "appearance", item: "language", title: m.settingsLanguage },
+  { section: "appearance", item: "look", title: m.settingsLook },
   {
     section: "appearance",
     item: "size",

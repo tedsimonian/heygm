@@ -44,12 +44,12 @@ test("with cards, the box opens with the window's words under the pager, sends w
     .poll(() => document.querySelector("[data-overlay-round]")?.textContent)
     .toContain("backups");
   bridge.push("inf:events", [
-    { type: "firstmate_reply", text: "I started a crewmate on the backups." },
+    { type: "firstmate_reply", text: "I started a helper on the backups." },
     { type: "firstmate_state", busy: false },
   ]);
   await expect
     .poll(() => document.querySelector("[data-overlay-round]")?.textContent)
-    .toContain("I started a crewmate on the backups.");
+    .toContain("I started a helper on the backups.");
   // The round opens nothing: the conversation stays in the window.
   expect(document.querySelector("[data-overlay-round] button")).toBeNull();
   expect(bridge.requests("inf:overlay:hide")).toEqual([]);

@@ -293,7 +293,7 @@ it("keeps a fork's story notes separate from its merge request text", async () =
   if (!api) throw new Error("The fixture needs its API");
   const path = `/projects/${encodeURIComponent(GITLAB_STUB_PROJECT)}/merge_requests/${number}/notes`;
   const created = JSON.parse(
-    (await api.call("POST", path, JSON.stringify({ body: "The crew's story." }))).body,
+    (await api.call("POST", path, JSON.stringify({ body: "The helpers' story." }))).body,
   );
   await api.call(
     "PUT",
@@ -603,7 +603,7 @@ describe("a merge request someone opened on GitLab", () => {
 });
 
 describe.each(["gitlab.com", "gitlab.example.com"])(
-  "a crewmate's evidence and the open-changes read on %s, through the app's GitLab code",
+  "a helper's evidence and the open-changes read on %s, through the app's GitLab code",
   (host) => {
     const ZIP = readFileSync("tests/fixtures/forge/measurement.zip");
 

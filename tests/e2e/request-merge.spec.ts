@@ -88,9 +88,9 @@ function seedRepo(userDataDir: string, taskId: string) {
   git("-C", repoDir, "commit", "--allow-empty", "-m", "init");
   git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
   // e2e-fixture: input -- Author the real project files this journey commits, preserves or merges.
-  writeFileSync(join(worktreeDir, "feature.txt"), "The crewmate's work.\n");
+  writeFileSync(join(worktreeDir, "feature.txt"), "The helper's work.\n");
   git("-C", worktreeDir, "add", "feature.txt");
-  git("-C", worktreeDir, "commit", "-m", "feat: the crewmate's work");
+  git("-C", worktreeDir, "commit", "-m", "feat: the helper's work");
   const headSha = git("-C", worktreeDir, "rev-parse", "HEAD").trim();
   return { repoDir, worktreeDir, branch, headSha };
 }
@@ -129,7 +129,7 @@ function seedReviewCard(
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body,
     status: "ready",
     createdAt: Date.now(),
@@ -155,8 +155,8 @@ test("a merge card that continues the task merges its own pull request and the t
   const github = await startGitHubStub();
   const change = {
     number: 55,
-    title: "feat: the crewmate's work",
-    body: "The crewmate's work, ready to go in.",
+    title: "feat: the helper's work",
+    body: "The helper's work, ready to go in.",
   };
   // GitHub answers the pull request by its number with the task's branch as
   // its head, which the click re-reads before it merges.
@@ -255,8 +255,8 @@ async function seedReviewedOffer(
   const github = await startGitHubStub();
   const change = {
     number: 56,
-    title: "feat: the crewmate's work",
-    body: "The crewmate's work, waiting on a review.",
+    title: "feat: the helper's work",
+    body: "The helper's work, waiting on a review.",
   };
   github.serveNumbered({
     ...change,
@@ -288,7 +288,7 @@ async function seedReviewedOffer(
     worktreeDir: repo.worktreeDir,
     branch: repo.branch,
   });
-  const title = "The crewmate's work is ready";
+  const title = "The helper's work is ready";
   const cardId = `card-${taskId}-ready`;
   const offerId = "offer-review";
   seedDelivery(tasks, taskId, {
@@ -324,7 +324,7 @@ async function seedReviewedOffer(
     author: "crewmate",
     priority: 30,
     title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: `<p>The checks passed. GitHub still asks for a review.</p>${SETTLE_FACTS_OPEN}</div>`,
     status: "ready",
     createdAt: Date.now(),
@@ -798,7 +798,7 @@ test("one task holds a merge card for each of two pull requests, and each click 
   const taskId = "twotask";
   const repo = seedRepo(userDataDir, taskId);
   const github = await startGitHubStub();
-  const own = { number: 55, title: "feat: the crewmate's work", body: "The crewmate's work." };
+  const own = { number: 55, title: "feat: the helper's work", body: "The helper's work." };
   github.serveNumbered({ ...own, branch: repo.branch, headSha: repo.headSha });
   github.serveNumbered({
     number: 151,

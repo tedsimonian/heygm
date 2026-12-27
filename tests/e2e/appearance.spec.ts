@@ -1,7 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { minimumWindowSize, resizeWindow } from "./layout";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
@@ -25,12 +26,9 @@ test("Appearance groups the existing saved choices without changing General or r
     );
     await page.reload();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(settingsTab(page, "basics")).toHaveAttribute("aria-selected", "true");
     await page.screenshot({ path: test.info().outputPath("general.png") });
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "basics");
     const light = page.getByRole("radio", { name: "Light", exact: true });
     const dark = page.getByRole("radio", { name: "Dark", exact: true });
     const wash = page.getByRole("slider", { name: "Window wash" });
@@ -39,12 +37,15 @@ test("Appearance groups the existing saved choices without changing General or r
     const labelsOff = labels.getByRole("radio", { name: "Off", exact: true });
     const labelsModel = labels.getByRole("radio", { name: "Model", exact: true });
     await expect(light).toBeChecked();
+    await openSettingsPlace(page, "appearance", { item: "crew-labels" });
     if (washOffered) await expect(wash).toHaveValue("42");
     await expect(labelsOff).toBeChecked();
+    await openSettingsPlace(page, "basics");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.screenshot({ path: test.info().outputPath("appearance-light.png") });
     await dark.check();
     await expect.poll(() => page.evaluate(() => document.body.dataset.theme)).toBe("dark");
+    await openSettingsPlace(page, "appearance", { item: "crew-labels" });
     if (washOffered) await wash.fill("35");
     await labels.getByText("Model", { exact: true }).click();
     await expect
@@ -61,24 +62,27 @@ test("Appearance groups the existing saved choices without changing General or r
     // Appearance scrolls at the smallest window, so each control is reached
     // there rather than expected on its first screen, where a row added above
     // it would push it out (docs/testing.md, "The e2e assertion contract").
-    for (const control of [dark, light, ...(washOffered ? [wash] : []), labels]) {
-      await control.scrollIntoViewIfNeeded();
-      await expect(control).toBeInViewport();
-    }
+    const reached = async (controls: Locator[]) => {
+      for (const control of controls) {
+        await control.scrollIntoViewIfNeeded();
+        await expect(control).toBeInViewport();
+      }
+    };
+    await reached([...(washOffered ? [wash] : []), labels]);
+    await openSettingsPlace(page, "basics");
+    await reached([dark, light]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
     await page.screenshot({ path: test.info().outputPath("appearance-minimum.png") });
     await page.reload();
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await expect(page.getByRole("tab", { name: "General", exact: true })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await expect(settingsTab(page, "basics")).toHaveAttribute("aria-selected", "true");
     await expect(dark).toBeChecked();
+    await openSettingsPlace(page, "appearance", { item: "crew-labels" });
     if (washOffered) await expect(wash).toHaveValue("35");
     await expect(labelsModel).toBeChecked();
+    await openSettingsPlace(page, "basics");
     await light.check();
     // Native radios also expose the other choice through the keyboard.
     await pressKey(light, "ArrowLeft");

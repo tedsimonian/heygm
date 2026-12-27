@@ -25,7 +25,7 @@ test("a crewmate card's height never goes down from the waiting line to working 
   bridge.answer("inf:cards:seen-update", { ok: true });
   const [card] = home["inf:cards:list"] as Card[];
   const taskId = card?.taskId;
-  if (!card || !taskId) throw new Error("The seeded home lists no crewmate card");
+  if (!card || !taskId) throw new Error("The seeded home lists no helper card");
   // The board the core pushes as the task's turn moves: its posture is what
   // the waiting line reads, its activity what `working` reads.
   let board = home["inf:tasks:board"] as TaskBoard;

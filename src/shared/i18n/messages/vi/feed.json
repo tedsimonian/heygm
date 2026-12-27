@@ -41,8 +41,8 @@
   "feedBatchHeldUnansweredHost": "{project}: {label} đang tạm giữ vì máy chủ dự án không xác nhận việc gộp và pull request vẫn đang mở ở đó. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.",
   "feedBatchHeldUnnamed": "{project}: {label} đang tạm giữ vì các kiểm tra của nó thất bại. Các thay đổi được duyệt trong lúc này sẽ chờ lô này.",
   "feedBatchLeftForWords": "{project}: {task} đã rời {label} vì trợ thủ của nó chưa trả lời lời mới của bạn sau 30 phút kể từ khi các kiểm tra đạt. Các thay đổi khác tiếp tục mà không có nó, và {task} quay lại hàng chờ khi trợ thủ trả lời.",
-  "feedBatchMergeRunning": "{project}: {place} đã nhận lệnh gộp {label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Dự án để đóng pull request đó và gom các thay đổi vào một pull request mới.",
-  "feedBatchMergeRunningHost": "{project}: máy chủ dự án đã nhận lệnh gộp {label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Dự án để đóng pull request đó và gom các thay đổi vào một pull request mới.",
+  "feedBatchMergeRunning": "{project}: {place} đã nhận lệnh gộp {label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Trò chơi và công cụ để đóng pull request đó và gom các thay đổi vào một pull request mới.",
+  "feedBatchMergeRunningHost": "{project}: máy chủ dự án đã nhận lệnh gộp {label} và vẫn báo đang chạy, nên không có gì được gửi lại và các thay đổi được duyệt trong lúc này sẽ chờ. Nhấn Thử lại trong Cài đặt → Trò chơi và công cụ để đóng pull request đó và gom các thay đổi vào một pull request mới.",
   "feedBatchMergedMany": {
     "plural": "count",
     "other": "{project}: {label} đã được gộp với {count} thay đổi, mỗi thay đổi một commit."
@@ -154,7 +154,7 @@
   "feedFailed": "Không thành công: {problem}",
   "feedFileSettingsApplied": "Dự án {name} · hiện đang dùng cài đặt trong tệp .heygm/settings.json tại {commit}.",
   "feedFileSettingsCleared": "Dự án {name} · tệp .heygm/settings.json tại {commit} hiện không đặt mục nào, nên cài đặt đã lưu của dự án được áp dụng lại.",
-  "feedFileSettingsWaiting": "Dự án {name} · tệp .heygm/settings.json đã thay đổi tại {commit} trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Dự án.",
+  "feedFileSettingsWaiting": "Dự án {name} · tệp .heygm/settings.json đã thay đổi tại {commit} trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Trò chơi và công cụ.",
   "feedFinished": "Đã hoàn tất",
   "feedFirstMateMovedKeptConversation": "GM của bạn đã chuyển sang {provider} ({model}); cuộc trò chuyện vẫn được giữ nguyên.",
   "feedFirstMateMovedNewConversation": "GM của bạn đã chuyển sang {provider} ({model}); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.",

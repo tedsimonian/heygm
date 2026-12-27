@@ -95,7 +95,7 @@ export function correctionRetention(seen: CorrectionRetentionSeen): Scenario {
                 scope: CORRECTION_PROJECT.id,
                 text: CORRECTION_RULE,
               },
-              evidence: "The captain explicitly asked to keep this project instruction.",
+              evidence: "The user explicitly asked to keep this project instruction.",
             });
           return { text: keptProjectDirection(CORRECTION_PROJECT.name, CORRECTION_RULE) };
         }
@@ -146,7 +146,7 @@ export function correctionRetention(seen: CorrectionRetentionSeen): Scenario {
             text: packet.offer.text,
             from: packet.offer.cardId,
           },
-          evidence: "The captain kept this offer.",
+          evidence: "The user kept this offer.",
         });
       }
       if ((result?.status === "not-kept" || widening) && packet?.offer) {
@@ -166,7 +166,7 @@ export function correctionRetention(seen: CorrectionRetentionSeen): Scenario {
               ? {}
               : { expectedRevision: offer.expectedRevision }),
           },
-          evidence: "The captain kept this exact project offer.",
+          evidence: "The user kept this exact project offer.",
         });
       }
       if (writing) {

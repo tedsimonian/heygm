@@ -840,7 +840,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 21",
+      assignee: "helper 21",
       model: { provider: "openai", id: "gpt-6-sol" },
     });
     tick();
@@ -1024,7 +1024,7 @@ describe("the task protocol (task-system P3)", () => {
         branch: "fm/a",
       },
       accountId: null,
-      assignee: "crewmate 1",
+      assignee: "helper 1",
     });
     tick();
     tasks.noteProgress("a", "halfway");

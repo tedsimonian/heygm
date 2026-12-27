@@ -77,7 +77,7 @@ export const forgeSigninReads: Scenario =
           ],
         };
       }
-      return { text: "The write is waiting on the captain." };
+      return { text: "The write is waiting on the user." };
     }
     if (latestUserTail.includes(WRITE_ASK_SENT_WAKE)) {
       // The captain's click sent it once; the crewmate reports what it heard.
@@ -89,7 +89,7 @@ export const forgeSigninReads: Scenario =
               name: "report",
               args: {
                 text: `The answer I heard: ${latestUserTail.split("\n").find((line) => line.includes(WRITE_ASK_SENT_WAKE)) ?? ""}`,
-                summary: "The captain sent the write once.",
+                summary: "The user sent the write once.",
               },
             },
           ],

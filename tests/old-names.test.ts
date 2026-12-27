@@ -71,7 +71,7 @@ describe("the old-name ledger", () => {
     expect(
       classOf(
         ".claude/skills/heygm-design/copy/Vocabulary.prompt.md",
-        "| Firstmate 3000, FM3000, Firstmate, for the app | HeyGM, the app's name |",
+        "| Firstmate 3000, FM3000, GM, for the app | HeyGM, the app's name |",
       ),
     ).toEqual([
       ["Firstmate 3000", "words"],

@@ -250,7 +250,7 @@ export async function measureBatches(line: number, gitStarts: () => number): Pro
     await idle();
     const arrivals = since(before);
     saves.mockRestore();
-    if (ahead === undefined) throw new Error("The crewmate's write was never saved");
+    if (ahead === undefined) throw new Error("The helper's write was never saved");
     if (batches.record(REPO).line.length !== line)
       throw new Error(`${batches.record(REPO).line.length} of ${line} changes wait in line`);
 

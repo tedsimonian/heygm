@@ -188,10 +188,10 @@
   "storyWriteHelp": "Giúp tôi viết",
   "storyWriterAuto": "HeyGM chọn",
   "storyWriterAutoNow": "HeyGM chọn (hiện là {model})",
-  "storyWriterDescription": "Mô hình AI giúp bạn viết câu chuyện và tìm mâu thuẫn trong đó. Mỗi mô hình có giọng riêng, nên hãy thử vài mô hình. Điều nó viết chỉ là gợi ý cho đến khi bạn duyệt.",
+  "storyWriterDescription": "Giúp bạn viết và tìm chỗ mâu thuẫn. Lời nó viết chỉ là gợi ý cho đến khi bạn duyệt.",
   "storyWriterGone": "{model} (chưa kết nối)",
   "storyWriterNow": "{model} đang viết. Đổi trong Cài đặt.",
   "storyWriterSaveFailed": "Không lưu được mô hình. Hãy thử lại.",
-  "storyWriterTitle": "Mô hình viết truyện",
+  "storyWriterTitle": "Ai viết phần cốt truyện",
   "storyYes": "Có"
 }

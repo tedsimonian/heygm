@@ -91,7 +91,7 @@ const RUNBOOKS_DIR = join(ROOT, "resources", "runbooks");
 
 const BARE_TOOL_RE = new RegExp(`\\b(${DISTINCTIVE_BRIDGED_APP_TOOLS.join("|")})\\b`, "g");
 const PLAIN_TOOL_MENTION_RE =
-  /`(report|tasks|reply|knowledge)`|\bthe (report|tasks|reply|knowledge) (?:tool|query)\b|(?<!-axi )\b([Rr]eport)(?:'s\s+(?:waits_on|validation|responses|check_back|waiting_on_captain|needs_firstmate|finished)|\.(?:validation|responses|waits_on|check_back|waiting_on_captain|needs_firstmate)|\s+(?:to the first mate\s+)?(?:with\s+)?(?:finished(?!\s+work\b)|waiting_on_captain|needs_firstmate|check_back|waits_on))|(?<!-axi )\bwith (tasks|reply)\b/g;
+  /`(report|tasks|reply|knowledge)`|\bthe (report|tasks|reply|knowledge) (?:tool|query)\b|(?<!-axi )\b([Rr]eport)(?:'s\s+(?:waits_on|validation|responses|check_back|waiting_on_captain|needs_firstmate|finished)|\.(?:validation|responses|waits_on|check_back|waiting_on_captain|needs_firstmate)|\s+(?:to the GM\s+)?(?:with\s+)?(?:finished(?!\s+work\b)|waiting_on_captain|needs_firstmate|check_back|waits_on))|(?<!-axi )\bwith (tasks|reply)\b/g;
 
 const RUNTIMES: (CrewmateBackend | undefined)[] = [undefined, "pi", "claude", "antigravity"];
 const KINDS: (CrewmateProcedureFacts | undefined)[] = [
@@ -151,7 +151,7 @@ const CREWMATE_WAKES: WakeFacts[] = [
   {
     kind: "response-request",
     requestId: "req-1",
-    guidance: "Answer the first mate's question.",
+    guidance: "Answer the GM's question.",
   },
   {
     kind: "idle-nudge",
@@ -340,7 +340,7 @@ function notYoursCloseWords(): string {
   } finally {
     cards.dispose();
   }
-  throw new Error("the first mate's close of a crewmate's card was not refused");
+  throw new Error("the GM's close of a helper's card was not refused");
 }
 
 /** A plan critique's brief as its critic reads it: filed kept, rendered in the critic's words. */
@@ -380,7 +380,7 @@ const ALLOWED: AlreadyAllowed[] = [
     allowances: [
       {
         words: 'Use my account, on the card "Run the sign-in check on your account"',
-        covers: "Signing in with the captain's own account for the sign-in check",
+        covers: "Signing in with the user's own account for the sign-in check",
         card: "card-1",
         at: 1,
       },
@@ -430,7 +430,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   for (const runtime of RUNTIMES) {
     for (const kind of KINDS) {
       surfaces.push({
-        name: `crewmate prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
+        name: `helper prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
         text: buildCrewmateSystemPrompt(
           runtime,
           "/tmp/evidence",
@@ -452,9 +452,9 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
 
   for (const tool of crewmateToolsFor()) {
     if (!isBridgedAppTool(tool.name)) continue;
-    surfaces.push({ name: `crewmate tool ${tool.name} description`, text: tool.description });
+    surfaces.push({ name: `helper tool ${tool.name} description`, text: tool.description });
     surfaces.push({
-      name: `crewmate tool ${tool.name} parameters`,
+      name: `helper tool ${tool.name} parameters`,
       text: JSON.stringify(tool.parameters),
     });
   }
@@ -629,7 +629,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   const followup = {
     goal: "Fix the pin",
     why: "The pin moves.",
-    filedBy: "crewmate 1",
+    filedBy: "helper 1",
     originTitle: "Audit the pins",
     originKey: "INF-5",
   };
@@ -638,7 +638,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     text: renderFollowupBrief(followup, "queue-pr"),
   });
   surfaces.push({
-    name: "renderFollowupBrief (filed kept, read by its crewmate)",
+    name: "renderFollowupBrief (filed kept, read by its helper)",
     text: renderKeptAppToolMentions(
       keepAppToolMentions(() => renderFollowupBrief(followup, "queue-pr")),
     ),
@@ -712,7 +712,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   const captainCards = captainWordsCards("INF-1", LISTED_PAST_CAP);
   expect(captainCards).toContain("for the rest");
   surfaces.push({ name: "captainWordsCards", text: captainCards });
-  surfaces.push({ name: "unknownCloseCardRefusal (crewmate)", text: unknownCloseCardWords() });
+  surfaces.push({ name: "unknownCloseCardRefusal (helper)", text: unknownCloseCardWords() });
   surfaces.push({ name: "emit_card waiting-reply refusal", text: waitingReplyEmitWords() });
   surfaces.push({ name: "waitingReplyNote", text: waitingReplyNote(THREAD_ANSWER_HOST, "t1") });
   surfaces.push({ name: "threadAppCardPreamble", text: threadAppCardPreamble() });
@@ -823,7 +823,7 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     }
     expect(
       leaks,
-      "crewmate served text contains bare bridged tool names in commands mode instead of using appTool()",
+      "helper served text contains bare bridged tool names in commands mode instead of using appTool()",
     ).toEqual([]);
   });
 

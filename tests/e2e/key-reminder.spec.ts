@@ -8,9 +8,10 @@ import { type AnyCommandId, commandEntry, keyHint } from "../../src/shared/keybo
 import { keymapSnapshot, presetKeymap } from "../../src/shared/keymap";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { cardLeave, showCard, shownCard, stageAtRest } from "./stack";
 import { boardPage, boardView, boardViewTab, focusedTileKey } from "./taskBoard";
-import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
+import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * The key reminder (INF-4555's accepted plan, direction A, done items 1, 6
@@ -101,21 +102,15 @@ test("a mouse click names its action's key until that key is pressed, and the sw
     });
 
     await test.step("Keyboard settings' switch, by Tab and Space, turns every reminder off", async () => {
-      const keyboardTab = page.locator('[data-settings-tab="keyboard"]');
-      await keyboardTab.click();
+      await openSettingsPlace(page, "keys");
       await expect(reminder).toHaveAttribute("data-key-reminder", "settings.keyboard");
-      const preset = page.locator('[data-keyboard-settings] input[name="keyboard-preset"]:checked');
-      await pressKey(preset, "Tab");
+      await openSettingsPlace(page, "keyboard", { item: "keyboard-reminders", keys: true });
       const toggle = page.locator('[data-keyboard-reminders] [role="switch"]');
-      await expect(toggle).toBeFocused();
+      await focusOn(toggle);
       await expect(toggle).toHaveAttribute("aria-checked", "true");
       await pressKey(toggle, " ");
       await expect(toggle).toHaveAttribute("aria-checked", "false");
-      await keyboardTab.click();
-      await expect(page.locator('[data-settings-tab="keyboard"]')).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
+      await openSettingsPlace(page, "keys");
       await expect(reminder).toHaveCount(0);
       expect((await page.evaluate(() => window.heygm.keyboard.reminders())).on).toBe(false);
     });

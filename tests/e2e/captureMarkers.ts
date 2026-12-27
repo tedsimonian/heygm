@@ -1,6 +1,7 @@
 import { type ElectronApplication, expect, type Locator, type Page } from "@playwright/test";
 import type { UiSize } from "../../src/shared/preferences";
 import { settled } from "./layout";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Synthetic boundary fixtures for the picture helpers (`./pictures`): a
@@ -55,7 +56,7 @@ export async function markCorners(page: Page, region: Locator) {
  */
 export async function chooseSize(app: ElectronApplication, page: Page, size: UiSize) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "basics");
   await page.getByRole("radio", { name: `${size}%`, exact: true }).check();
   await page.keyboard.press("Escape");
   const window = await app.browserWindow(page);

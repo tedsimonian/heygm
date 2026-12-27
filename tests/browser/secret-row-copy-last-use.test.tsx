@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import type { SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: INF-13473's finding - a secret's row in Settings → Secrets names
@@ -67,7 +68,7 @@ test("a copy from another computer stays the row's last use when a later request
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   const status = () =>
     document.querySelector('[data-secret-row="website-staging"] .fm-secrets-key-status')
       ?.textContent ?? "";

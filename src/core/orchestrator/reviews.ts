@@ -275,7 +275,7 @@ export class Reviews {
     }
     if (!headSha)
       throw new Error(
-        `${builder.key || builder.id} has no commits on its branch to review yet. Steer the crewmate to commit its work and report first.`,
+        `${builder.key || builder.id} has no commits on its branch to review yet. Steer the helper to commit its work and report first.`,
       );
     const captainCard = this.captainCardFacts(builder);
     const story = storyLedgerOf(builder.delivery, builder.branch, builder.branch)?.revisions.at(-1);
@@ -1145,7 +1145,7 @@ export class Reviews {
           stage: "card",
           ...(lines ? { lines } : {}),
           // i18n-exempt: served to the reviewer crewmate in its card handoff, stays English
-          excerpt: `Your review of "${builder.title}" holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the captain.${goal ? ` The builder's goal: ${JSON.stringify(goal)}` : ""}`,
+          excerpt: `Your review of "${builder.title}" holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the user.${goal ? ` The builder's goal: ${JSON.stringify(goal)}` : ""}`,
           findings: asks,
           history,
           round: this.roundsOf(builder),

@@ -316,12 +316,12 @@ describe("the task board's lanes", () => {
 
   it("finds a title with a curly apostrophe or quote from the plain one typed (FI3-930)", () => {
     const tasks = [
-      task({ id: "a", key: "FI3-1", title: "Keep the captain’s “Later” group" }),
+      task({ id: "a", key: "FI3-1", title: "Keep the user’s “Later” group" }),
       task({ id: "b", key: "FI3-2", title: "Don't rename it" }),
     ];
     const found = (query: string) =>
       keys(boardTilesOf(board(tasks), { query, projectId: null }), "backlog");
-    expect(found("captain's")).toEqual(["FI3-1"]);
+    expect(found("user's")).toEqual(["FI3-1"]);
     expect(found('"later"')).toEqual(["FI3-1"]);
     expect(found("don’t")).toEqual(["FI3-2"]);
   });

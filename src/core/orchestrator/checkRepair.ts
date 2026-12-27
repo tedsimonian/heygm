@@ -19,10 +19,10 @@ function dependencyWords(tasks: TaskService, dependency: TaskRecord): string {
   if (dependency.status === "active")
     return ` ${name} is underway: report the wait once and end your turn; ${resumed}`;
   if (tasks.starts.handedToFirstmate(dependency.id))
-    return ` ${name} is with the first mate, which does it with its own tools: report the wait once and end your turn; ${resumed}`;
+    return ` ${name} is with the GM, which does it with its own tools: report the wait once and end your turn; ${resumed}`;
   if (!tasks.graph.awaitsStart(dependency))
     return ` ${name} is queued and starts by itself: report the wait once and end your turn; ${resumed}`;
-  return ` Nobody has started ${name}. Lead your report with its key, that it has not started and what starting it unblocks: that report wakes the first mate, which starts it or steers you.`;
+  return ` Nobody has started ${name}. Lead your report with its key, that it has not started and what starting it unblocks: that report wakes the GM, which starts it or steers you.`;
 }
 
 const empty = (): CheckRepairLedger => ({ failures: [], diagnoses: [], repairs: [] });
@@ -172,7 +172,7 @@ export function declareCheckAction(
     { ciRepair: ledger },
     {
       kind: "ci",
-      text: "Crew check declaration recorded",
+      text: "Helper check declaration recorded",
       actor: "crewmate",
     },
   );
@@ -182,7 +182,7 @@ export function declareCheckAction(
       ? `Diagnosis recorded with evidence.${input.diagnosis.dependencyTask && tasks.resolve(input.diagnosis.dependencyTask) ? dependencyWords(tasks, tasks.resolve(input.diagnosis.dependencyTask)!) : ""}`
       : input.declaration?.verdict === "answered"
         ? `Answer to the merge queue's removal recorded with evidence. ${approvalOwner(task.delivery?.mergeAuthorization?.issuer, true)} kept merge approval sends ${input.declaration.headSha} to that queue once more, when your turn ends. Put up no card for it.`
-        : "Crew check declaration recorded with evidence. No merge was authorized.",
+        : "Helper check declaration recorded with evidence. No merge was authorized.",
   };
 }
 

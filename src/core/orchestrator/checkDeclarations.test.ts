@@ -247,7 +247,7 @@ describe("evidence-backed check declarations", () => {
       state: "held behind a gate",
       seed: { status: "queued", gate: { kind: "captain" } },
       says: "Nobody has started",
-      next: "wakes the first mate",
+      next: "wakes the GM",
     },
     {
       state: "queued to start when ready",
@@ -259,14 +259,14 @@ describe("evidence-backed check declarations", () => {
     // first mate asks the first mate to work on it, so once handed it is
     // nobody's start to make.
     {
-      state: "handed to the first mate",
+      state: "handed to the GM",
       seed: {
         status: "queued",
         startPolicy: "on-request",
         shape: { kind: "unclear", doer: "firstmate" },
       },
       handed: true,
-      says: "is with the first mate",
+      says: "is with the GM",
       next: "report the wait once and end your turn",
     },
     {

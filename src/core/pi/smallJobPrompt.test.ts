@@ -46,7 +46,7 @@ describe("isPlainJob", () => {
 
 describe("smallJobPrompt", () => {
   const text = smallJobPrompt({
-    opening: "You are a crewmate.",
+    opening: "You are a helper.",
     rulesFile: "/crew/one/whole-instructions.md",
     evidenceDir: "/crew/one/evidence",
     tempDir: "/crew/one/temp",

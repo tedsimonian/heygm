@@ -878,11 +878,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, ação %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ação %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
       <key>many</key>
-      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
       <key>other</key>
-      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Integrações.</string>
+      <string>%2$@, ações %3$@, sob a regra dela em Ajustes → Jogos e ferramentas.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3416,11 +3416,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Os arquivos dele trazem %1$ld painel, que chega desativado; ative-o em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painel, que chega desativado; ative-o em Ajustes, Aparência e som.</string>
       <key>many</key>
-      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.</string>
       <key>other</key>
-      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Aparência e som.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3434,11 +3434,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Os arquivos dele trazem %1$ld manual, que chega desativado; ative-o em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manual, que chega desativado; ative-o em Ajustes, GM e ajudantes.</string>
       <key>many</key>
-      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.</string>
       <key>other</key>
-      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, GM e ajudantes.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4226,11 +4226,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vez. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vez. Você pode pará-la em Ajustes → Privacidade e dados.</string>
       <key>many</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Privacidade e dados.</string>
       <key>other</key>
-      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Segredos.</string>
+      <string>No seu computador, repete só esta leitura exata, até %1$ld vezes. Você pode pará-la em Ajustes → Privacidade e dados.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

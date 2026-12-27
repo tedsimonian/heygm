@@ -201,13 +201,12 @@ describe("Firstmate account picker", () => {
     // One row: one setting hook, holding both dropdowns, model first.
     expect(html.match(/data-setting="/g)).toHaveLength(1);
     expect(html).toContain('data-setting="firstmate-model"');
-    expect(html.indexOf('aria-label="GM model"')).toBeLessThan(
+    expect(html.indexOf('aria-label="Your GM’s AI model"')).toBeLessThan(
       html.indexOf('aria-label="GM account"'),
     );
     expect(html).toContain("GM model and account");
-    expect(html).toContain("and the Codex account it answers on");
-    expect(html).toContain("helper work keeps its own preferred account");
-    expect(html).toContain("a change applies at the next idle moment");
+    expect(html).toContain("Your GM answers on this Codex account.");
+    expect(html).toContain("A change starts with the next answer.");
   });
 
   it("keeps the model row as it was when there is no account to choose", () => {
@@ -215,7 +214,7 @@ describe("Firstmate account picker", () => {
     expect(html).not.toContain('aria-label="GM account"');
     expect(html).not.toContain("GM model and account");
     expect(firstmateSeatDescription()).toBe(
-      "The model your GM itself answers with. Auto tries your models for hard tasks, then normal, on demand, then simple, across your subscriptions; a change applies at the next idle moment.",
+      "Auto picks a good one for each question. A change starts with the next answer.",
     );
   });
 

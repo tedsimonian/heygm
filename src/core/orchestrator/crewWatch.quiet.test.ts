@@ -207,7 +207,7 @@ describe("the quiet-crewmate watchdog (P4)", () => {
     expect(cards()).toEqual([]);
     const stuck = ops.filter((line) => line.includes("may be stuck"));
     expect(stuck).toHaveLength(1);
-    expect(stuck[0]).toContain(`[fm-op] crewmate 1 on task ${taskId} "Slow build"`);
+    expect(stuck[0]).toContain(`[fm-op] helper 1 on task ${taskId} "Slow build"`);
     expect(stuck[0]).toContain("You can steer or interrupt it.");
     expect(tasks.timeline(taskId).at(-1)?.text).toContain("may be stuck");
   });
@@ -243,7 +243,7 @@ describe("the quiet-crewmate watchdog (P4)", () => {
     const stuck = () => ops.filter((line) => line.includes("may be stuck"));
     expect(stuck()).toHaveLength(2);
     expect(stuck()[1]).toContain(
-      "Its turn before this one also went quiet and was interrupted. Besides another interrupt, you can cancel it and start the work again, or tell the captain.",
+      "Its turn before this one also went quiet and was interrupted. Besides another interrupt, you can cancel it and start the work again, or tell the user.",
     );
 
     crewmate.emit({ type: "assistant_delta", taskId, text: "Building." });
@@ -309,7 +309,7 @@ describe("the quiet-crewmate watchdog (P4)", () => {
     const hours = ops.filter((line) => line.includes("hours"));
     expect(hours).toHaveLength(1);
     expect(hours[0]).toContain(
-      `[fm-op] crewmate 1 on task ${taskId} "Marathon" has been on one turn for`,
+      `[fm-op] helper 1 on task ${taskId} "Marathon" has been on one turn for`,
     );
   });
 });
@@ -629,7 +629,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     crewmate.emit({ type: "continuation_ended" });
     await tick();
     expect(ops.slice(before)).toEqual([
-      `[fm-op] crewmate 1's turn on task ${taskId} "Checks" failed: its report was set aside because it has fewer than 2 words. The crewmate is still steerable; you can retry, steer, or interrupt it.`,
+      `[fm-op] helper 1's turn on task ${taskId} "Checks" failed: its report was set aside because it has fewer than 2 words. The helper is still steerable; you can retry, steer, or interrupt it.`,
     ]);
 
     const auth = fakeCrewmate();
@@ -648,7 +648,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     auth.finishPrompt();
     await tick();
     expect(signIn.ops).toEqual([
-      `[fm-op] crewmate 1's turn on task ${failed.taskId} "t" failed: 401: Incorrect API key provided. The crewmate is still steerable; you can retry, steer, or interrupt it.`,
+      `[fm-op] helper 1's turn on task ${failed.taskId} "t" failed: 401: Incorrect API key provided. The helper is still steerable; you can retry, steer, or interrupt it.`,
     ]);
   });
 
@@ -668,7 +668,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     await tick();
     await reportTurn(crewmate, taskId, "Meter fixed; two follow-ups filed.");
     expect(ops).toEqual([
-      `[fm-op] crewmate 1 reported on task ${taskId} "Fix the meter": Meter fixed; two follow-ups filed. Filed this turn: SCR-2 "Flaky meter test" (not blocking), SCR-3 "Unblock" (blocks this task). Each waits on request, discovered from this task. It waits on SCR-3 "Unblock" (not started); nothing starts that work by itself. Its cards on the captain's screen: card-${taskId}-1 (note) "PR 58 is merged", card-${taskId}-2 (note) "Also merged".`,
+      `[fm-op] helper 1 reported on task ${taskId} "Fix the meter": Meter fixed; two follow-ups filed. Filed this turn: SCR-2 "Flaky meter test" (not blocking), SCR-3 "Unblock" (blocks this task). Each waits on request, discovered from this task. It waits on SCR-3 "Unblock" (not started); nothing starts that work by itself. Its cards on the user's screen: card-${taskId}-1 (note) "PR 58 is merged", card-${taskId}-2 (note) "Also merged".`,
     ]);
 
     const plain = fakeCrewmate();
@@ -677,7 +677,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     await tick();
     await reportTurn(plain, job.taskId, "All of it is done now.");
     expect(bare.ops).toEqual([
-      `[fm-op] crewmate 1 reported on task ${job.taskId} "Job": All of it is done now.`,
+      `[fm-op] helper 1 reported on task ${job.taskId} "Job": All of it is done now.`,
     ]);
   });
 
@@ -716,7 +716,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
       const id = supervisor.addFirstmateCard({
         taskId,
         title: "Settle",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [{ id: "discard", label: "Discard", default: true, effect: SETTLE_DISCARD }],
       });
       supervisor.cardActions.act(id, "discard");
@@ -725,8 +725,8 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
       );
     }
     expect(settleWakes(ops)).toEqual([
-      `[fm-op] the captain chose discard for task dirty "Unlanded"; the host settled it and the outcome was: ${discardedText()}`,
-      `[fm-op] the captain chose discard for task clean "Clean"; the host settled it and the outcome was: ${discardedText()}`,
+      `[fm-op] the user chose discard for task dirty "Unlanded"; the host settled it and the outcome was: ${discardedText()}`,
+      `[fm-op] the user chose discard for task clean "Clean"; the host settled it and the outcome was: ${discardedText()}`,
     ]);
   });
 
@@ -762,8 +762,8 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     supervisor.watch.checkQuietTasks(start + 125 * MIN);
     await tick();
     expect(ops).toEqual([
-      `[fm-op] crewmate 1 on task ${taskId} "Marathon" has produced no events for 21 minutes; it may be stuck. You can steer or interrupt it.`,
-      `[fm-op] crewmate 1 on task ${taskId} "Marathon" has been on one turn for 2.1 hours.`,
+      `[fm-op] helper 1 on task ${taskId} "Marathon" has produced no events for 21 minutes; it may be stuck. You can steer or interrupt it.`,
+      `[fm-op] helper 1 on task ${taskId} "Marathon" has been on one turn for 2.1 hours.`,
     ]);
   });
 
@@ -782,7 +782,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     await supervisor.starts.dispatchQueuedTask(taskId);
     await tick();
     expect(ops).toEqual([
-      `[fm-op] queued task ${taskId} "Queued" could not start: Could not commission a crewmate: a branch named 'fm/task-x' already exists`,
+      `[fm-op] queued task ${taskId} "Queued" could not start: Could not commission a helper: a branch named 'fm/task-x' already exists`,
     ]);
     expect(tasks.get(taskId)?.status).toBe("active");
   });
@@ -800,7 +800,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     await supervisor.starts.dispatchQueuedTask(taskId);
     await tick();
     expect(ops).toEqual([
-      `[fm-op] queued task ${taskId} "Queued on Fable" started - its wait ended. A crewmate is working on it now, on fm-mock/mock-1: claude-fable-5-1 was not available.`,
+      `[fm-op] queued task ${taskId} "Queued on Fable" started - its wait ended. A helper is working on it now, on fm-mock/mock-1: claude-fable-5-1 was not available.`,
     ]);
   });
 
@@ -828,7 +828,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     await tick();
     expect(tasks.get(planned.id)?.status).toBe("active");
     expect(ops).toEqual([
-      `[fm-op] the captain pressed Start on task ${planned.id} "Planned", and it could not start: Could not commission a crewmate: a branch named 'fm/task-x' already exists`,
+      `[fm-op] the user pressed Start on task ${planned.id} "Planned", and it could not start: Could not commission a helper: a branch named 'fm/task-x' already exists`,
     ]);
   });
 
@@ -948,10 +948,10 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     const second = supervisor.cardActions.replyToCard(card ?? "", "see this", [pngImage]);
     await tick();
     const asked = (thread: { messages: { id: number }[] }) =>
-      ` This is the captain's message ${thread.messages.at(-1)?.id} in lifecycle ${lifecycle}; a line on this card answers it only when it names it in answers_message.`;
+      ` This is the user's message ${thread.messages.at(-1)?.id} in lifecycle ${lifecycle}; a line on this card answers it only when it names it in answers_message.`;
     expect(crewmate.promptCalls.slice(before)).toEqual([
-      `${THREAD_STEER_PREAMBLE}\nCard "Owner note" (card-${taskId}-1).${asked(first)}\nThe captain's words, verbatim:\n${typedWords("the checks failed on windows")}`,
-      `${THREAD_STEER_PREAMBLE}\nCard "Owner note" (card-${taskId}-1).${asked(second)}\nThe captain's words, verbatim:\n${typedWords("see this")}\n\n[attached: 1 picture: png]`,
+      `${THREAD_STEER_PREAMBLE}\nCard "Owner note" (card-${taskId}-1).${asked(first)}\nThe user's words, verbatim:\n${typedWords("the checks failed on windows")}`,
+      `${THREAD_STEER_PREAMBLE}\nCard "Owner note" (card-${taskId}-1).${asked(second)}\nThe user's words, verbatim:\n${typedWords("see this")}\n\n[attached: 1 picture: png]`,
     ]);
     expect(crewmate.promptImageCalls.at(-1)).toEqual([pngImage]);
   });
@@ -1041,7 +1041,7 @@ describe("the served text of every remaining wake (the typed envelope, P3)", () 
     const card = syncCardId(
       specs[0]?.onCard?.({
         title: "Owner note",
-        body: "<p>Pick the course to take.</p><p>Both keep the crew on schedule.</p>",
+        body: "<p>Pick the course to take.</p><p>Both keep the helpers on schedule.</p>",
         actions: [
           { id: "a", label: "A", default: true },
           { id: "b", label: "B" },

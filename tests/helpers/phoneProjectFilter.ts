@@ -74,7 +74,7 @@ export async function projectFilterCommand(
         {
           id,
           title,
-          body: "<p>Both fit; the captain picks.</p>",
+          body: "<p>Both fit; the user picks.</p>",
           actions: [
             { id: "first", label: "The first", default: true },
             { id: "second", label: "The second" },

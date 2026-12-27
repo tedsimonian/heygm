@@ -14,6 +14,17 @@ export function focusWithRing(element: HTMLElement, options: FocusOptions = {}):
   element.focus(ring);
 }
 
+/** Whether focus shows its ring now: a key brought it here, not the mouse. */
+export function focusShowsRing(): boolean {
+  return document.activeElement?.matches(":focus-visible") ?? false;
+}
+
+/** Puts focus on `element`, its ring drawn only when `ring` says a key moved it. */
+export function focusMoved(element: HTMLElement, ring: boolean): void {
+  const options: RingFocusOptions = { focusVisible: ring };
+  element.focus(options);
+}
+
 /**
  * Where focus goes when a control goes away while it holds it, as a call's
  * End does on its own press: without this the keyboard is left nowhere.

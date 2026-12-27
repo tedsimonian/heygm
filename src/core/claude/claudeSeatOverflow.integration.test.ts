@@ -108,7 +108,7 @@ async function startOverflowApi(
         writeAnthropicText(
           res,
           0,
-          "<analysis>ok</analysis>\n<summary>1. The captain and the first mate talked about the crew.</summary>",
+          "<analysis>ok</analysis>\n<summary>1. The user and the GM talked about the helpers.</summary>",
         );
         finishAnthropicStream(res, "end_turn", 30);
         return;

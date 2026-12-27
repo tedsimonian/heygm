@@ -22,7 +22,7 @@ const ASK = "Ask the reporter";
 const REVISED = "I checked again: the reporter runs the current release.";
 /** The words in a run task's prompt that `phoneRunCardCrew` answers. */
 const CREW_MARKER = "as the harbour intake run asked";
-const HEARD = "Heard the captain's pick.";
+const HEARD = "Heard the user's pick.";
 
 /**
  * The run tasks' scripted crewmate: its first turn asks its issue's question on
@@ -31,7 +31,7 @@ const HEARD = "Heard the captain's pick.";
 export const phoneRunCardCrew: Scenario = () => (request) => {
   if (request.isFirstmate || !request.wantsStream || !request.body.includes(CREW_MARKER))
     return undefined;
-  if (request.hasToolResults) return { text: "Waiting on the captain." };
+  if (request.hasToolResults) return { text: "Waiting on the user." };
   if (request.latestUserTail.includes("the user chose"))
     return { calls: [{ name: "report", args: { text: HEARD } }] };
   const issue = Number(/Triage issue #(\d+)/.exec(request.body)?.[1]);
@@ -202,7 +202,7 @@ export function phoneRunCardControls(core: Core, until: Until, bodies: () => rea
       const reported = (task: string) => core.services.tasks.get(task)?.outcome === HEARD;
       await until(() => rows.slice(1).every((row) => reported(row.task))).catch(() => {
         throw new Error(
-          `The rows' crewmates did not all report: ${JSON.stringify(rows.map((row) => ({ status: core.services.tasks.get(row.task)?.status, events: core.services.tasks.timeline(row.task).map((event) => `${event.kind}: ${String(event.text ?? "").slice(0, 160)}`), heard: heard(row.task), input: input(row.issue) })))}`,
+          `The rows' helpers did not all report: ${JSON.stringify(rows.map((row) => ({ status: core.services.tasks.get(row.task)?.status, events: core.services.tasks.timeline(row.task).map((event) => `${event.kind}: ${String(event.text ?? "").slice(0, 160)}`), heard: heard(row.task), input: input(row.issue) })))}`,
         );
       });
       return {

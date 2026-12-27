@@ -28,7 +28,7 @@ import {
   askedWithoutEvidence,
 } from "./scenarios/askedWithoutEvidence";
 import { launchSecrets } from "./secretsHarness";
-import { settingsSection } from "./settings";
+import { settingRow, settingsSection } from "./settings";
 import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -108,7 +108,7 @@ function seedInboxAsk(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   seedTask(new TaskService({ db, strict: true }), {
     id: "inbox-ask",
-    title: "Send build results to the first mate",
+    title: "Send build results to the GM",
     status: "running",
   });
   new CardStore(db).upsert({
@@ -117,7 +117,7 @@ function seedInboxAsk(userDataDir: string): void {
     author: "crewmate",
     priority: 30,
     title: INBOX_ASK.title,
-    meta: "crewmate 1",
+    meta: "helper 1",
     body: "<p>I need the Inbox switch on so your scripts can send me notes.</p>",
     status: "ready",
     createdAt: Date.now(),
@@ -141,7 +141,7 @@ test("the Inbox and Secrets cards and a panel's call open their own place in Set
   const launched = await launchSecrets({ userDataDir });
   try {
     const { page } = launched;
-    const inbox = () => settingsSection(page, "integrations").locator('[data-setting="inbox"]');
+    const inbox = () => settingRow(page, "inbox");
 
     await test.step("#385: a crewmate's card names the HeyGM command's place, then lands on its switch, marked and still off", async () => {
       const card = shownCard(page, INBOX_ASK.title);

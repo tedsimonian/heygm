@@ -23,7 +23,7 @@ import { showCard, shownCard, shownEntry } from "./stack";
 /** A real pull request title's length past the mount's limit, as the window receives it. */
 const LONG_TITLE =
   "fix(cards): keep a merge card's live validation table, its proof transcripts, " +
-  "its map view and its pictures together when a crewmate's story is prepared again";
+  "its map view and its pictures together when a helper's story is prepared again";
 
 const card = (id: string, title: string, body: string): Card => ({
   id,

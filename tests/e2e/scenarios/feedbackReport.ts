@@ -31,7 +31,7 @@ export const FEEDBACK_WORDS = [
   "",
   "The card shows the checks as passed once they finish.",
 ].join("\n");
-const GOAL = "Draft a problem report for HeyGM's maker and ask the captain before it goes.";
+const GOAL = "Draft a problem report for HeyGM's maker and ask the user before it goes.";
 const BODY_FILE = "feedback-report.md";
 
 const call = (scripted: ScriptedCall): ScenarioAnswer => ({ calls: [scripted] });
@@ -54,7 +54,7 @@ export const feedbackReport: Scenario =
             shape: { rigor_ask: "quick" },
           },
         });
-      return { text: "A crewmate is drafting the report for your review." };
+      return { text: "A helper is drafting the report for your review." };
     }
     if (!body.includes(GOAL) && !body.includes(FEEDBACK_TASK_GOAL)) return undefined;
     if (latestUserTail.includes(WRITE_ANSWERED_LEAD)) {
@@ -62,8 +62,8 @@ export const feedbackReport: Scenario =
         return call({
           name: "report",
           args: {
-            text: "The captain published the report.",
-            summary: "The captain published the problem report.",
+            text: "The user published the report.",
+            summary: "The user published the problem report.",
           },
         });
       return { text: "Published." };
@@ -94,8 +94,8 @@ export const feedbackReport: Scenario =
         name: "report",
         args: {
           text: results.join("\n"),
-          summary: "The report waits on the captain's review.",
+          summary: "The report waits on the user's review.",
         },
       });
-    return { text: "The report is waiting on the captain." };
+    return { text: "The report is waiting on the user." };
   };

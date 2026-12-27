@@ -45,7 +45,7 @@ export function unknownName(
     text:
       connected.length > 0
         ? `No integration named "${name}". Connected: ${connected.join(", ")}.`
-        : `No integration named "${name}": nothing is connected. The captain connects one in Settings → Integrations.`,
+        : `No integration named "${name}": nothing is connected. The user connects one in Settings → Games and tools.`,
     refused: "invalid",
   };
 }

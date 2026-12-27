@@ -21,6 +21,7 @@ import {
   githubChange,
   MOCK_GITHUB_CHANGE_CARD_TITLE,
 } from "./scenarios/githubChange";
+import { openSettingsPlace } from "./settingsPlaces";
 import { factsStrip, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -99,7 +100,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
     // after Where changes go, on for a new project, and the captain turns it
     // off by keys.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    await openSettingsPlace(page, "games");
     const header = projectLine(page, "repo-meterlab").getByRole("button");
     await expect(header).toBeVisible();
     await pressKey(header, "Enter");

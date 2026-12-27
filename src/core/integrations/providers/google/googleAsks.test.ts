@@ -27,7 +27,7 @@ const ARRIVING = {
   subject: "Invoice 2214 for the October shoot",
   text: "Hi Ada,\n\nThe invoice for the October shoot is attached. Payment is due by Nov 4.\n\nThanks,\nLena",
 };
-const REASON = "To file Lena's invoice, as the captain asked.";
+const REASON = "To file Lena's invoice, as the user asked.";
 
 async function signedIn(before?: (dir: string) => void): Promise<GoogleWorld> {
   const world = await googleWorld(cleanup, undefined, false, async (dir) => before?.(dir));
@@ -73,7 +73,7 @@ describe("Google asks alone before its reads and changes", () => {
     const [listed] = await task.list();
     expect(listed).toMatchObject({
       name: "Google",
-      asks: expect.stringContaining("Google asks the captain itself"),
+      asks: expect.stringContaining("Google asks the user itself"),
     });
 
     await task.call(

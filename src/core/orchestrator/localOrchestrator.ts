@@ -245,7 +245,7 @@ export function localOrchestratorLine(seat: {
   model: Pick<LocalOrchestratorSeat["model"], "id">;
   host: string;
 }): string {
-  return `Your GM is running on ${seat.model.id} at ${seat.host} for this dev checkout; crewmates route as usual.`;
+  return `Your GM is running on ${seat.model.id} at ${seat.host} for this dev checkout; helpers route as usual.`;
 }
 
 export type LocalOrchestratorServiceOptions = {

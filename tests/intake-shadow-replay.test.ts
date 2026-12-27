@@ -56,7 +56,7 @@ const ANSWERS = {
       items: [
         digestItem(117, {
           sinceCrewReply:
-            "After the crew's acknowledgement, the author added that the shortcut also stops working when switching displays, not only after sleep.",
+            "After the helpers' acknowledgement, the author added that the shortcut also stops working when switching displays, not only after sleep.",
           problem:
             "The global keyboard shortcut stops responding after the computer wakes from sleep.",
           version: "0.8.12",
@@ -75,7 +75,7 @@ const ANSWERS = {
       items: [
         digestItem(210, {
           sinceCrewReply:
-            "The crew has not replied. The item has no comments, and its body is empty.",
+            "The helpers have not replied. The item has no comments, and its body is empty.",
           problem: "",
           version: null,
           steps: [],

@@ -54,7 +54,7 @@ rail's width its reset line truncates. In a panel, reach for the micro meter.
 ## The honesty rules
 
 These are not style. The app's quota sensor is careful about what it
-established, and a panel that flattens that is lying to the captain about his
+established, and a panel that flattens that is lying to the user about his
 own money.
 
 - **Unknown is never zero.** A window with no percentage renders `–`, never
@@ -70,7 +70,7 @@ own money.
   said why, show that sentence. Do not paraphrase it, shorten it, or replace
   it with "unavailable".
 - **Never render an internal account id.** The provider's name and
-  `accountLabel` are what a person recognises: the name the captain gave the
+  `accountLabel` are what a person recognises: the name the user gave the
   account, or for a Claude account its place among the Claude accounts
   ("Account 2"). The app never hands a panel a sign-in email.
 - **"Ahead" is the warning.** Pace follows the app's vocabulary: `ahead` means
@@ -82,8 +82,8 @@ own money.
 One line per window, grouped under a `MicroLabel` naming the provider and,
 when there is more than one account, the account's own label ("Codex ·
 Personal", "Claude · Account 2") - two rows both reading "Codex" tell the
-captain nothing.
+user nothing.
 
 A panel is not the Subscriptions tab: no plan details, no model lists, no
-actions. If the captain wants to act on quota, he says so and the first mate
+actions. If the user wants to act on quota, he says so and the GM
 opens the tab.

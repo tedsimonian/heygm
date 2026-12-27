@@ -5,15 +5,15 @@ import { inLanguage } from "./i18n/current.ts";
 
 // INF-15156: an ended card's Close, its rest words and its ender line were
 // typed English, so a window or phone in another language read them in English.
-const REASON = "The crewmate on this task answered it under its own card.";
+const REASON = "The helper on this task answered it under its own card.";
 
 describe("an ended card's line", () => {
   test("saves its English beside the fact it was worded from, whatever the home's language", () => {
     expect(inLanguage("fr", () => endedLineOf("firstmate", REASON))).toEqual({
-      line: "Your GM ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you.",
+      line: "Your GM ended this card: The helper on this task answered it under its own card. Nothing on it waits on you.",
       said: {
         m: "cardEndedLineFirstmateReason",
-        a: { reason: "The crewmate on this task answered it under its own card" },
+        a: { reason: "The helper on this task answered it under its own card" },
       },
     });
     expect(endedLineOf("crewmate", " ")).toEqual({
@@ -27,7 +27,7 @@ describe("an ended card's line", () => {
 
   test("reads in the window's language from its fact", () => {
     expect(inLanguage("fr", () => endedLineWords(endedLineOf("crewmate", REASON)))).toBe(
-      "Son assistant a terminé cette carte : The crewmate on this task answered it under its own card. Rien n’y attend plus de vous.",
+      "Son assistant a terminé cette carte : The helper on this task answered it under its own card. Rien n’y attend plus de vous.",
     );
     expect(inLanguage("ar", () => endedLineWords(endedLineOf("crewmate")))).toBe(
       "أنهى المساعد هذه البطاقة. لا شيء فيها بانتظارك.",

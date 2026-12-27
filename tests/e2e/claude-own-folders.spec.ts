@@ -14,6 +14,7 @@ import {
   writeMockClaudeClient,
 } from "./mockClaudeClient";
 import { regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -136,7 +137,7 @@ test("two Claude accounts each read who, which plan and how much is left from th
     try {
       const { page } = app;
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "accounts");
       for (const login of LOGINS) {
         const row = page.locator(`[data-account-row="${login.id}"]`);
         await expect(row).toContainText(login.email);
@@ -178,7 +179,7 @@ test("signing the Terminal's Claude Code in to another account changes no accoun
     try {
       const { page } = app;
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "accounts");
       await expectOwnRows(page);
 
       // The person signs the Terminal's Claude Code in to another account.

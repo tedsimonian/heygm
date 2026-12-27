@@ -29,7 +29,7 @@ function detail(patch: Partial<TaskDetail> = {}): TaskDetail {
     blockedBy: [],
     blocks: [],
     children: { total: 0, closed: 0 },
-    assignee: "crewmate 3",
+    assignee: "helper 3",
     model: "openrouter/google/gemini-3-pro-image",
     tier: "medium",
     repo: null,
@@ -52,7 +52,7 @@ function detail(patch: Partial<TaskDetail> = {}): TaskDetail {
     modelReason: { rule: "R4", asked: "medium", served: "medium", basis: "SCR-1" },
     events: [],
     activityLog: [
-      row("dispatched", "crewmate 3 started on Nano Banana Pro.", now - 500_000),
+      row("dispatched", "helper 3 started on Nano Banana Pro.", now - 500_000),
       row("progress", "Measured the paint at 410 ms", now - 300_000),
       row("pr_opened", "Opened pull request #612.", now - 120_000),
     ],
@@ -327,7 +327,7 @@ describe("the shared task facts", () => {
     });
 
     it("keeps the start line until its first action, past a message sent before it", () => {
-      const start = row("dispatched", "crewmate 58 started on claude-opus-5-5.", now - 60_000);
+      const start = row("dispatched", "helper 58 started on claude-opus-5-5.", now - 60_000);
       const steer = row("steered", "Carry on from where you stopped.", now - 30_000);
       expect(taskFactsOf(detail({ activityLog: [start, steer] }), names).now).toEqual({
         text: start.text,

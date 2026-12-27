@@ -94,8 +94,8 @@ export class SessionPolicyRefusal extends Error {
     super(
       // i18n-exempt: served to the first mate, which words it for the captain.
       refusal.kind === "kept-off"
-        ? `This computer's administrator policy keeps the runbooks ${refusal.runbooks.map(({ id }) => id).join(", ")} off, so a crewmate opens here once its home serves it without them.`
-        : "This computer's administrator policy locks runbooks off, and its home does not name the runbooks it serves, so a crewmate opens here once the home is updated.",
+        ? `This computer's administrator policy keeps the runbooks ${refusal.runbooks.map(({ id }) => id).join(", ")} off, so a helper opens here once its home serves it without them.`
+        : "This computer's administrator policy locks runbooks off, and its home does not name the runbooks it serves, so a helper opens here once the home is updated.",
     );
     this.name = "SessionPolicyRefusal";
   }
@@ -127,7 +127,7 @@ export function approvalModelRefusal(
   if (backend === "claude" || gated || allowedApprovalModes(own).includes("full")) return undefined;
   return new Error(
     // i18n-exempt: served to the first mate, which words it for the captain.
-    "This computer's administrator policy keeps its crew outside Full access, and only a Claude model works under that, so this crewmate opens here on a Claude model.",
+    "This computer's administrator policy keeps its helpers outside Full access, and only a Claude model works under that, so this helper opens here on a Claude model.",
   );
 }
 

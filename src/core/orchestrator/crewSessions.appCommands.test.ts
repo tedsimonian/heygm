@@ -111,7 +111,7 @@ const BRIDGED_COUNT = APP_TOOL_COMMANDS.reduce((sum, def) => sum + def.verbs.len
 const mentions = (text: string) =>
   DISTINCTIVE_BRIDGED_APP_TOOLS.filter((name) => new RegExp(`\\b${name}\\b`).test(text));
 
-describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backend) => {
+describe.each<Backend>(["pi", "claude", "antigravity"])("a %s helper", (backend) => {
   it("is served its bridged tools as today while the switch is off", async () => {
     const { spec, granted, brief } = await opened(backend, false);
     expect(spec.appCommands).toBeUndefined();
@@ -162,7 +162,7 @@ const shipped = (version: string) => (b: string) =>
   appToolCommandsOn("crewmate", b, { version, env: {} });
 
 describe.each<Backend>(["pi", "claude", "antigravity"])(
-  "a %s crewmate on the shipped switch",
+  "a %s helper on the shipped switch",
   (backend) => {
     it("is served commands on an alpha build", async () => {
       const { spec, granted, brief } = await opened(backend, shipped("0.1.30-alpha.4"));
@@ -176,7 +176,7 @@ describe.each<Backend>(["pi", "claude", "antigravity"])(
 );
 
 describe.each<Backend>(["pi", "claude", "antigravity"])(
-  "a %s crewmate on a release build",
+  "a %s helper on a release build",
   (backend) => {
     it("is served commands", async () => {
       const { spec, granted, brief } = await opened(backend, shipped("0.1.30"));
@@ -443,7 +443,7 @@ it("names the write as a command in what the captain already allowed", async () 
   });
   await vi.waitFor(() => expect(retry.promptCalls.length).toBeGreaterThan(0));
   expect(retry.promptCalls[0]).toContain(
-    `The captain's yes on ${key} "Load saved readings whole", whose work this is`,
+    `The user's yes on ${key} "Load saved readings whole", whose work this is`,
   );
   expect(retry.promptCalls[0]).toContain(
     "for a write heygm-forge-axi write would keep, name the entry's card as its allowance",
@@ -456,7 +456,7 @@ it("names the write as a command in what the captain already allowed", async () 
 // summarizes sooner by the tool text it is no longer served, less the command lines served in
 // their place, read from that session's own served tools; a number the person chose stays as
 // set, and a session served tools keeps the app's 300,000.
-describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backend) => {
+describe.each<Backend>(["pi", "claude"])("a %s helper's summary point", (backend) => {
   // The provider's view of a tool and the prompt's command block, each counted at four
   // characters a token, worked out here from what the session was served.
   const tokens = (text: string) => Math.ceil(text.length / 4);
@@ -516,7 +516,7 @@ describe("the record query", () => {
   });
 
   it.each<Backend>(["pi", "claude", "antigravity"])(
-    "is a %s crewmate's command and never its typed tool",
+    "is a %s helper's command and never its typed tool",
     async (backend) => {
       const on = await opened(backend, true, false, undefined, [], true, { agentSql });
       expect(served(on.spec.appCommands ?? [])).toContain("sql");

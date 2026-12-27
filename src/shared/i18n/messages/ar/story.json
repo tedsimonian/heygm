@@ -198,10 +198,10 @@
   "storyWriteHelp": "مساعدة في الكتابة",
   "storyWriterAuto": "يختار HeyGM",
   "storyWriterAutoNow": "يختار HeyGM (الآن {model})",
-  "storyWriterDescription": "نموذج الذكاء الاصطناعي الذي يساعدك في كتابة قصتك ويبحث فيها عن تناقضات. لكل نموذج صوت مختلف، فجرّب عدة نماذج. ما يكتبه اقتراح فقط حتى تعتمده.",
+  "storyWriterDescription": "يساعدك على الكتابة ويبحث عن التناقضات. كلماته اقتراح إلى أن توافق عليها.",
   "storyWriterGone": "{model} (غير متصل)",
   "storyWriterNow": "يكتب {model}. يمكنك تغييره في الإعدادات.",
   "storyWriterSaveFailed": "تعذر حفظ النموذج. حاول مرة أخرى.",
-  "storyWriterTitle": "نموذج كتابة القصة",
+  "storyWriterTitle": "من يكتب نص القصة",
   "storyYes": "نعم"
 }

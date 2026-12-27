@@ -878,11 +878,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, action %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, action %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
       <key>many</key>
-      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
       <key>other</key>
-      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Intégrations.</string>
+      <string>%2$@, actions %3$@, selon sa règle dans Réglages → Jeux et outils.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3416,11 +3416,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ses fichiers apportent %1$ld panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneau, qui arrive désactivé ; activez-le dans Réglages, Apparence et son.</string>
       <key>many</key>
-      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.</string>
       <key>other</key>
-      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Apparence et son.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3434,11 +3434,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Ses fichiers apportent %1$ld procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédure, qui arrive désactivée ; activez-la dans Réglages, GM et assistants.</string>
       <key>many</key>
-      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.</string>
       <key>other</key>
-      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, GM et assistants.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4226,11 +4226,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
       <key>many</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
       <key>other</key>
-      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Secrets.</string>
+      <string>Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$ld fois. Vous pouvez l’arrêter dans Réglages → Confidentialité et données.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

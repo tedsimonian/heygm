@@ -3,6 +3,7 @@ import { expect, onTestFinished, test } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Cost per task's Projects and Kinds menus were reported broken: on the
@@ -36,7 +37,7 @@ test("Cost per task's filter menus close on a press or focus outside, one at a t
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Usage", exact: true }));
+  await openSettingsPlace("used");
   const section = document.querySelector<HTMLElement>('[data-settings-section="usage"]');
   if (!section) throw new Error("Settings drew no Usage section");
   // This week comes first; the cost per task waits with the other numbers.

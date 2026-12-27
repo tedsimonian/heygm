@@ -10,7 +10,7 @@ const words = feedLineFrom({
   type: "user_turn",
   text: "Check the release notes before publishing the next alpha.",
 });
-if (!words) throw new Error("The captain's turn must author a feed line");
+if (!words) throw new Error("The user's turn must author a feed line");
 const line: PanelFeedLine = {
   ...words,
   at: new Date("2026-10-21T16:05:00-07:00").getTime(),

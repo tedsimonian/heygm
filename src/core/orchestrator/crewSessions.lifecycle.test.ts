@@ -63,14 +63,9 @@ describe("CrewSupervisor", () => {
       await emit("hidden");
       ids.push(`card-${taskId}-hidden`);
       ids.push(supervisor.addFirstmateCard({ ...decision, taskId }));
-      supervisor.cards.hostCards.addAuthDecisionCard(
-        "task-sign-in",
-        "crewmate 1",
-        "Sign in again.",
-        {
-          taskId,
-        },
-      );
+      supervisor.cards.hostCards.addAuthDecisionCard("task-sign-in", "helper 1", "Sign in again.", {
+        taskId,
+      });
       ids.push("task-sign-in");
       const other = supervisor.addFirstmateCard({ ...decision, title: "Another task's choice" });
       await tick();
@@ -232,7 +227,7 @@ describe("CrewSupervisor", () => {
   // to stop; the cancel itself ends the task, whether or not that turn ends.
   it.each([
     ["turn the host started", false],
-    ["turn the crewmate started on its own", true],
+    ["turn the helper started on its own", true],
   ])("ends a cancelled task when its %s never ends", async (_name, autonomous) => {
     const crewmate = fakeCrewmate();
     const { supervisor, events, tasks } = setup(crewmate);
@@ -803,7 +798,7 @@ describe("the cancel purge (interaction P0, WI-2)", () => {
     await tick();
 
     expect(await supervisor.steer.steerCrewmate(taskId, "one more thing")).toBe("queued-next-turn");
-    inbox.enqueue("supervision", `[fm-op] crewmate 1 reported on task ${taskId}: stale`, taskId);
+    inbox.enqueue("supervision", `[fm-op] helper 1 reported on task ${taskId}: stale`, taskId);
     inbox.enqueue("firstmate", `[fm-op] fleet event escalated to you (task ${taskId})`, taskId);
     inbox.enqueue("supervision", "[fm-op] another task's report", "other-task");
     inbox.enqueue("firstmate", "[fm-op] a notice about no task");

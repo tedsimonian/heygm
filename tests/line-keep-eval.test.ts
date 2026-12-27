@@ -32,7 +32,7 @@ describe("line keep evaluation isolation", () => {
 
   it("serves the captain's keep on the line's card and records a keep citing that card", async () => {
     const test = lineKeepCases.find(({ id }) => id === "captain-keeps-one-task");
-    if (!test) throw new Error("Missing the captain's-choice case");
+    if (!test) throw new Error("Missing the user's-choice case");
     const host = await approvalHost(
       test,
       scratchDir("line-keep-card-"),

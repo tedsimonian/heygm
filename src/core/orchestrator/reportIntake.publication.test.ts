@@ -55,7 +55,7 @@ async function approvedOnNarrowBranch() {
   });
   await tick();
   const spec = h.specs.at(-1);
-  if (!spec?.onReport) throw new Error("the crewmate's tools are not bound");
+  if (!spec?.onReport) throw new Error("the helper's tools are not bound");
   vi.mocked(h.workspace.taskWorkStatus).mockResolvedValue({ dirty: false, unlandedCommits: 1 });
   const task = h.tasks.get(taskId);
   if (!task?.branch || task.branch === NARROW) throw new Error("the task's own branch is missing");

@@ -29,6 +29,7 @@ import {
   ownModelReviews,
   reviewCommands,
 } from "./scenarios/actionGate";
+import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -318,7 +319,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
   await page.evaluate(() => window.heygm.settings.setCrewActions("auto"));
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+  await openSettingsPlace(page, "accounts");
   const list = page.locator("[data-subscriptions-list]");
   const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
   await expect(chip).toBeVisible({ timeout: 20_000 });

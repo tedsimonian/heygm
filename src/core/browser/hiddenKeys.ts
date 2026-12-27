@@ -75,22 +75,22 @@ const LOOK = `Run ${browserCommand("snapshot")} for the page's refs now`;
 // i18n-exempt: served to the asking crewmate, which reads English
 const REFUSED: Record<Refusal, string> = {
   none: `Nothing in that line reads ${KEY_HIDDEN}, so nothing was asked. Point at the line whose own words read ${KEY_HIDDEN}: a key only in a link's address, a tooltip or a field's value cannot be moved this way.`,
-  several: `That line hides more than one key, so nothing was asked: point at a line that shows one key alone, such as after opening that key's own page. One recovery code written with a space inside reads this way too: when no line shows it alone, ask the captain on a card to keep it.`,
+  several: `That line hides more than one key, so nothing was asked: point at a line that shows one key alone, such as after opening that key's own page. One recovery code written with a space inside reads this way too: when no line shows it alone, ask the user on a card to keep it.`,
   joined:
-    "The hidden words there run on into other characters, or into more hidden words on the line before or after, so where the key starts or ends cannot be told, and nothing was asked. If the page can show the key alone, such as in its own dialog, open that and point there; otherwise ask the captain on a card to keep it.",
+    "The hidden words there run on into other characters, or into more hidden words on the line before or after, so where the key starts or ends cannot be told, and nothing was asked. If the page can show the key alone, such as in its own dialog, open that and point there; otherwise ask the user on a card to keep it.",
   address:
-    "The key there is part of an address, not shown alone, so nothing was asked. Point at a place that shows the key by itself, or ask the captain on a card to keep it.",
+    "The key there is part of an address, not shown alone, so nothing was asked. Point at a place that shows the key by itself, or ask the user on a card to keep it.",
   masked:
     "The page shows only part of that key, so nothing was asked. Show the whole key with the page's own control, such as Reveal, then point at it again.",
   broken:
-    "The key there has spaces or line breaks inside, so it cannot be read whole off the page, and nothing was asked. Ask the captain on a card to keep it.",
+    "The key there has spaces or line breaks inside, so it cannot be read whole off the page, and nothing was asked. Ask the user on a card to keep it.",
   typed:
-    "That place is a field or an editable part of the page, or its name repeats words the page does not show there as its own text, which may be what someone typed, so it is never read out or moved and nothing was asked. If the page also shows the key as plain text, point there; otherwise ask the captain on a card to keep it.",
-  open: `Your answers hide keys only once the captain has handed this browser back or it uses a saved sign-in, so nothing here reads ${KEY_HIDDEN} and nothing was asked.`,
+    "That place is a field or an editable part of the page, or its name repeats words the page does not show there as its own text, which may be what someone typed, so it is never read out or moved and nothing was asked. If the page also shows the key as plain text, point there; otherwise ask the user on a card to keep it.",
+  open: `Your answers hide keys only once the user has handed this browser back or it uses a saved sign-in, so nothing here reads ${KEY_HIDDEN} and nothing was asked.`,
   "not-hidden": `Nothing at that ref reads ${KEY_HIDDEN}, so nothing was asked. ${LOOK}.`,
   gone: `The page moved while it was read, so nothing was asked. ${LOOK}, then ask again.`,
   "no-site":
-    "This page has no website address of its own, so the card could not name its site, and nothing was asked. If the site also shows the key on a page with an address, open that and point there; otherwise ask the captain on a card to keep it.",
+    "This page has no website address of its own, so the card could not name its site, and nothing was asked. If the site also shows the key on a page with an address, open that and point there; otherwise ask the user on a card to keep it.",
   slow: "The page did not answer in time, so nothing was asked. Try again once it has settled.",
 };
 
@@ -231,7 +231,7 @@ export class HiddenKeys {
         return {
           // i18n-exempt: served to the asking crewmate, which reads English
           refused:
-            "The captain has this task's browser or was asked to take it, so nothing was asked. Ask once it is handed back and you have taken a fresh look.",
+            "The user has this task's browser or was asked to take it, so nothing was asked. Ask once it is handed back and you have taken a fresh look.",
         };
       this.core.touch(task, browser);
       const entry = browser.current;

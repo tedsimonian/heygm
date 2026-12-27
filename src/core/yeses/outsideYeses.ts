@@ -221,9 +221,9 @@ export const MODE_WORDS = {
   keep: (mode: ModeKeep): string =>
     "once" in mode
       ? // i18n-exempt: served to the crewmate's model, never shown
-        "Helper actions is Ask first, so every change or send asks the captain once, for Only this time, and no lasting yes or yes in words lets it go."
+        "Helper actions is Ask first, so every change or send asks the user once, for Only this time, and no lasting yes or yes in words lets it go."
       : // i18n-exempt: served to the crewmate's model, never shown
-        `Helper actions is Automatic review, and ${reviewWhy(mode.review)}, so it asks the captain instead of going on a yes.`,
+        `Helper actions is Automatic review, and ${reviewWhy(mode.review)}, so it asks the user instead of going on a yes.`,
   passedNothing: (allowance: string, mode: ModeKeep): string =>
     // i18n-exempt: served to the crewmate's model, never shown
     `The allowance ${allowance} passed nothing: ${MODE_WORDS.keep(mode)}`,
@@ -244,7 +244,7 @@ export function modeKeepOf(answer: object): ModeKeep | undefined {
 
 const READER_KEEP: KeepReason = {
   // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-  why: "this task reads words strangers can write, so every write it makes, run starts included, waits for the captain",
+  why: "this task reads words strangers can write, so every write it makes, run starts included, waits for the user",
   soft: false,
 };
 
@@ -430,22 +430,22 @@ function apiKeep(request: ApiWrite, caller: OutsideCaller): KeepReason | undefin
   if (request.signIn.via === "connection")
     return {
       // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-      why: `it goes through the ${request.signIn.name} integration, and every change there asks the captain`,
+      why: `it goes through the ${request.signIn.name} integration, and every change there asks the user`,
       soft: false,
     };
   if (request.signIn.via === "account")
     return {
       why: task?.project
         ? // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-          "this task's project has no API where it lives, so its writes go through the captain's github.com sign-in, and each one asks the captain"
+          "this task's project has no API where it lives, so its writes go through the user's github.com sign-in, and each one asks the user"
         : // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-          "this task has no project, so its writes go through the captain's github.com sign-in, and each one asks the captain",
+          "this task has no project, so its writes go through the user's github.com sign-in, and each one asks the user",
       soft: true,
     };
   if (task?.answers && !request.runStart())
     return {
       // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-      why: "this task only answers, so every write it makes but a run start or rerun on its own project asks the captain",
+      why: "this task only answers, so every write it makes but a run start or rerun on its own project asks the user",
       soft: request.own,
     };
   // An outside action's reply or close is the captain's to send (docs/task-graph.md,
@@ -453,13 +453,13 @@ function apiKeep(request: ApiWrite, caller: OutsideCaller): KeepReason | undefin
   if (task?.sideEffect && !request.runStart())
     return {
       // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-      why: "this task does an outside action, so every write it makes but a run start or rerun on its own project asks the captain",
+      why: "this task does an outside action, so every write it makes but a run start or rerun on its own project asks the user",
       soft: request.own,
     };
   if (!request.own)
     return {
       // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
-      why: "it goes outside this task's own project, so it asks the captain",
+      why: "it goes outside this task's own project, so it asks the user",
       soft: false,
     };
   return undefined;

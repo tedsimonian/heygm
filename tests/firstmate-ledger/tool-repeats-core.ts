@@ -5,7 +5,7 @@ export default [
   {
     rule: "idle crew stays resumable until explicitly settled (WI-11, INF-1279)",
     home: "core",
-    says: "An idle crewmate stays resumable until you settle it.",
+    says: "An idle helper stays resumable until you settle it.",
   },
   {
     rule: "crew_status outranks memory",
@@ -23,14 +23,14 @@ export default [
     says: "locate_project, then app_change project-setup, then proceed",
   },
   {
-    rule: "theme and panel placement are app_change, a new panel is crewmate work",
+    rule: "theme and panel placement are app_change, a new panel is helper work",
     home: "core",
     says: "is one app_change call (theme or panel)",
   },
   {
-    rule: "the Firstmate authors no card about an added panel",
+    rule: "the GM authors no card about an added panel",
     home: "core",
-    says: "the host asks the captain on its card, so author none",
+    says: "the host asks the user on its card, so author none",
   },
   {
     rule: "removing an added panel is personalize",
@@ -40,12 +40,12 @@ export default [
   {
     rule: "where a card's task id comes from",
     home: "core",
-    says: "Find it first: the about line, the crew and open cards in the context block, crew_status, or the tasks query, which reads the backlog.",
+    says: "Find it first: the about line, the helpers and open cards in the context block, crew_status, or the tasks query, which reads the backlog.",
   },
   {
     // Shared cards (INF-2214): the first mate writes on the crewmate's card itself.
     rule: "a carded task is written on, never answered beside",
-    home: { refusal: "a second card beside a crewmate's" },
+    home: { refusal: "a second card beside a helper's" },
     says: "write on that card instead of a second one beside it. Read it with tasks card, then emit_card with id card-t1",
   },
   {

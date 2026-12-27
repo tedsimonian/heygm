@@ -11,6 +11,7 @@ import { cardBody } from "./frames";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { mockProviderOverrideModelsJson } from "./mockModels";
+import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, noteDone, shownCard } from "./stack";
 
 /**
@@ -69,7 +70,7 @@ test("selecting a base Ollama model creates a hidden alias and serves a visible 
     expect(model.requests[0]?.tools?.some((tool) => tool.function.name === "emit_card")).toBe(true);
     await expectNoCard(app.page, FIRSTMATE_FAILURE_TITLE);
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await app.page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(app.page, "accounts");
     await expect(app.page.locator("[data-local-seat]")).toContainText(
       localSeatDescription({
         available: true,

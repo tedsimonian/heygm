@@ -748,7 +748,7 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     h.tasks.delivery.presentCaptainAction(step);
     expect(h.tasks.delivery.completeCaptainAction(step, generation, "confirmed")).toBe(true);
     expect(() => h.tasks.updateFields(step, { moment: "tag" }, "firstmate")).toThrow(
-      "moment can only change on open work that has not started, or on a step for the captain still waiting.",
+      "moment can only change on open work that has not started, or on a step for the user still waiting.",
     );
   });
 });

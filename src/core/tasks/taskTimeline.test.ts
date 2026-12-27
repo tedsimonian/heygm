@@ -805,13 +805,13 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   tasks.starts.dispatch("events", {
     workspace: { repoDir: "", worktreeDir: "", branch: "inf/practice-release" },
     accountId: null,
-    assignee: "crewmate 12",
+    assignee: "helper 12",
     model: { provider: "anthropic", id: "claude-opus-5-5" },
   });
   tasks.turns.setActivity("events", "idle");
   const cardId = cards.emitCrewmateCard("events", decision, "Practice", "GPT-6 Sol");
   const asked = "Which one is faster?";
-  const replyText = `The captain replied under your card:\n\n${asked}`;
+  const replyText = `The user replied under your card:\n\n${asked}`;
   tasks.turns.recordSteer("events", {
     text: replyText,
     actor: "captain",

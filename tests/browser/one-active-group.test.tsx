@@ -51,7 +51,9 @@ test("a hollow stop asks before switching, and only the question's Make active s
   await expect.poll(question).toBeNull();
   await expect.element(stop).toHaveFocus();
   // Escape answered the question alone: Settings is still open.
-  await expect.element(page.getByRole("tab", { name: "Intelligence", exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("tab", { name: "AI and spending", exact: true }))
+    .toBeVisible();
   expect(bridge.requests("inf:accounts:pin")).toEqual([]);
 
   // The row menu's Make active names what it replaces and asks the same question.

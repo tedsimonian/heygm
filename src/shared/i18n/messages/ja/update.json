@@ -101,7 +101,7 @@
   "updateUpToDate": "「{channel}」チャンネルの最新バージョンです。",
   "updateUpdatingButton": "アップデート中…",
   "updateViewRelease": "リリースを見る",
-  "updateWindowsChannelNotPutBack": "HeyGM は以前のアップデートチャンネルに戻せませんでした。設定 → 一般 でチャンネルを確認してください。",
+  "updateWindowsChannelNotPutBack": "HeyGM は以前のアップデートチャンネルに戻せませんでした。設定 → バージョンとアップデート でチャンネルを確認してください。",
   "updateWindowsInstallFailed": "インストーラーが途中で止まったため、このコピーをそのまま残しました。",
   "updateWindowsNoCopy": "HeyGM はアップデート後に再び開けませんでした。{page} からインストーラーをダウンロードして実行してください。タスクと設定はそのまま残ります。",
   "updateWindowsShutdownTimeout": "HeyGM の終了に5分以上かかったため、アップデートを中止し、何もインストールしませんでした。",

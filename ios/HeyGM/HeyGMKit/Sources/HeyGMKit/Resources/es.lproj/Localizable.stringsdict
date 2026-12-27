@@ -878,11 +878,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@, acción %3$@, según su regla en Configuración → Integraciones.</string>
+      <string>%2$@, acción %3$@, según su regla en Configuración → Juegos y herramientas.</string>
       <key>many</key>
-      <string>%2$@, acciones %3$@, según su regla en Configuración → Integraciones.</string>
+      <string>%2$@, acciones %3$@, según su regla en Configuración → Juegos y herramientas.</string>
       <key>other</key>
-      <string>%2$@, acciones %3$@, según su regla en Configuración → Integraciones.</string>
+      <string>%2$@, acciones %3$@, según su regla en Configuración → Juegos y herramientas.</string>
     </dict>
   </dict>
   <key>cardConsentUsesEvents</key>
@@ -3416,11 +3416,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sus archivos traen %1$ld panel, que llega desactivado; actívalo en Configuración, Paneles.</string>
+      <string>Sus archivos traen %1$ld panel, que llega desactivado; actívalo en Configuración, Aspecto y sonido.</string>
       <key>many</key>
-      <string>Sus archivos traen %1$ld de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</string>
+      <string>Sus archivos traen %1$ld de paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido.</string>
       <key>other</key>
-      <string>Sus archivos traen %1$ld paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</string>
+      <string>Sus archivos traen %1$ld paneles, que llegan desactivados; activa cada uno en Configuración, Aspecto y sonido.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>
@@ -3434,11 +3434,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sus archivos traen %1$ld manual, que llega desactivado; actívalo en Configuración, Manuales.</string>
+      <string>Sus archivos traen %1$ld manual, que llega desactivado; actívalo en Configuración, GM y ayudantes.</string>
       <key>many</key>
-      <string>Sus archivos traen %1$ld de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</string>
+      <string>Sus archivos traen %1$ld de manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes.</string>
       <key>other</key>
-      <string>Sus archivos traen %1$ld manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</string>
+      <string>Sus archivos traen %1$ld manuales, que llegan desactivados; activa cada uno en Configuración, GM y ayudantes.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -4226,11 +4226,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld vez. Puedes detenerla en Configuración → Secretos.</string>
+      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld vez. Puedes detenerla en Configuración → Privacidad y datos.</string>
       <key>many</key>
-      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld veces. Puedes detenerla en Configuración → Secretos.</string>
+      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld veces. Puedes detenerla en Configuración → Privacidad y datos.</string>
       <key>other</key>
-      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld veces. Puedes detenerla en Configuración → Secretos.</string>
+      <string>En tu computadora, repite solo esta lectura exacta, hasta %1$ld veces. Puedes detenerla en Configuración → Privacidad y datos.</string>
     </dict>
   </dict>
   <key>secretsAskReplaceMany</key>

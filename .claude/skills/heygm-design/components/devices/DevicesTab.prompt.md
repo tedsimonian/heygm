@@ -39,15 +39,15 @@ Its tasks and conversation stay here.
 From any computer you add you can control it, and any computer you add can run a project's work.
 Running as another user on this computer runs work, and your first mate can move there.
 Like every user here, it can read files in your home folder."
-The default Map is 380 px high and centers the GM's console mark in the accent, which gives like a pressed key when chosen, with quiet wireframe devices at fixed seats around it.
-Use up to eight seats, then six, four or two as the tab narrows, with a fleet-wide count and a shape-coded edge legend: solid for contact, dots for an attempt, and a capped gap for out of reach.
-Map and List select by device ID, use ordinary buttons and show the same inspector below.
+The Map is 480 px high and centers the GM's console mark in the accent, with quiet wireframe devices at fixed seats around it; pressing a device opens its own page.
+Use up to eight seats, then six, four or two as the tab narrows or as their words would touch, with a fleet-wide count and a shape-coded edge legend: solid for contact, dots for an attempt, and a capped gap for out of reach.
+Map and List hold ordinary buttons, and each opens that device's own page.
 Each line carries its words in a small box between the two tiles (INF-9862's approved plan, captain's pick: on the line), `--font-mono` 11px on `--bg-0` with a `--line-1` border: "Connected" in `--accent`, "Connecting" and "Out of reach" in `--fg-2`, "Signing in" in `--accent`, and "No Tailscale" in `--warn` with a `--warn` border.
 A line that cannot use Tailscale, because either end is off, is drawn `--warn` at 1.75px whatever its shape; a capped gap breaks around its words, which stand on two lines when it is out of reach as well; words longer than the run between two tiles stand beside the line, off it by the focus ring's room.
 While this computer is off Tailscale every line turns `--warn` and its tile adds "No Tailscale" under its name; tiles keep their picture and name, and longer statuses stay under the name.
 The words' room counts as the tiles' does: a map too narrow for them, or whose words would cover a tile or each other, falls back to List, where each tile's status line carries "No Tailscale" and "Signing in".
 The bar adds " · 3 of 4 on Tailscale" after the connected count, in `--warn` while any device is off; the legend adds "No Tailscale" as a `--warn` solid line.
-Start with home selected; show Preferred address before Local address when available, and keep other users of this computer there.
+On this computer's page, show Preferred address before Local address when available, and keep other users of this computer there.
 Only home displays a selected standby's saved takeover endpoints, with their provenance, never as a live status.
 The inspector uses the Projects list's box and the existing device row shape:
 - This computer, first and always: the name "This computer", the mono line "MacBook Pro · your first mate lives here", the summary "Runs notes · Signed in to Codex, Claude and GitHub", its task count, and a ⋯ holding Rename alone, never Remove.

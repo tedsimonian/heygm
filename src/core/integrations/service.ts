@@ -139,7 +139,7 @@ type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationA
 
 /** What a crewmate hears of an integration ask the captain answered Not now. */
 // i18n-exempt: words served to the crew, which stay English
-export const NOT_NOW_WHY = "The captain chose Not now. Nothing ran.";
+export const NOT_NOW_WHY = "The user chose Not now. Nothing ran.";
 
 /** One action as a list names it: its rule, and the inputs it requires when it has any. */
 function listedAction(spec: IntegrationActionSpec, rule: string): Record<string, unknown> {
@@ -609,7 +609,7 @@ export class IntegrationsService {
     if (outside) return outside;
     if (row.settings.paused)
       return {
-        text: `${this.viewOf(row).name} is paused. The captain resumes it in Settings → Integrations.`,
+        text: `${this.viewOf(row).name} is paused. The user resumes it in Settings → Games and tools.`,
         refused: "refused",
       };
     // Before the kind prepares it, so a server this caller's policy blocks is never started for it.
@@ -631,7 +631,7 @@ export class IntegrationsService {
     const view = this.viewOf(row);
     if (view.paused)
       return {
-        text: `${view.name} is paused. The captain resumes it in Settings → Integrations.`,
+        text: `${view.name} is paused. The user resumes it in Settings → Games and tools.`,
         refused: "refused",
       };
     const spec = row.connection.actions.find((entry) => entry.name === action);
@@ -642,7 +642,7 @@ export class IntegrationsService {
       };
     if (row.settings.off?.includes(spec.name))
       return {
-        text: `${view.name}'s action ${spec.name} is off. The captain turns it on in Settings → Integrations.`,
+        text: `${view.name}'s action ${spec.name} is off. The user turns it on in Settings → Games and tools.`,
         refused: "refused",
       };
     if (spec.unavailable) return { text: spec.unavailable, refused: "refused" };
@@ -764,7 +764,7 @@ export class IntegrationsService {
       return done({
         kind: "refused",
         // i18n-exempt: words served to the crew, which stay English
-        why: `The captain picked none of ${ask.place}'s choices. Nothing ran.`,
+        why: `The user picked none of ${ask.place}'s choices. Nothing ran.`,
       });
     // A reader's call never earns a grant: its card offers only Only this time.
     if (ask.by === undefined && choice !== "once" && this.options.readers?.is(taskId))
@@ -1000,9 +1000,9 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (spec.delivers !== "file") return undefined;
     if (this.consent.isReader(caller)) return READER_WORDS.file(name, spec.name);
     if (caller.kind === "firstmate")
-      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a crewmate can call it. Start a crewmate whose brief names the call and its reason.`;
+      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it. Start a helper whose brief names the call and its reason.`;
     if (caller.kind === "panel")
-      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a crewmate can call it.`;
+      return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it.`;
     if (!this.options.files) return `Not run: ${name}'s ${spec.name} cannot save files here.`;
     const refusal = this.options.files.refusal(caller.taskId);
     return refusal ? `Not run: ${refusal}` : undefined;
@@ -1295,7 +1295,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (holder && "row" in holder) {
       const held = INTEGRATION_KIND_NAMES[holder.row.binding.kind];
       throw new IntegrationRefusal(
-        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Integrations, or ask your GM to rename it, then sign in to ${kindName} again.`,
+        `The ${held} named ${this.viewOf(holder.row).name} already uses that name, so ${kindName} cannot be added beside it. Remove that ${held} in Settings → Games and tools, or ask your GM to rename it, then sign in to ${kindName} again.`,
       );
     }
     if (holder)

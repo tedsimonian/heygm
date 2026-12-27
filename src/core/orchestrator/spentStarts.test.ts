@@ -153,7 +153,7 @@ describe("a start a spent allowance stops", () => {
     expect(tasks.get(kept.taskId)?.status).toBe("open");
     const told = spentWakes();
     expect(told).toHaveLength(1);
-    expect(told[0]).toContain("The captain chose Run on Claude Haiku 5.5");
+    expect(told[0]).toContain("The user chose Run on Claude Haiku 5.5");
     expect(told[0]).toContain('"Port the settings screen"');
     expect(told[0]).not.toContain('"Rework the sync engine"');
     await vi.advanceTimersByTimeAsync(resetsAt - Date.now() + 60_000);
@@ -201,7 +201,7 @@ describe("a start a spent allowance stops", () => {
     expect(card()).toBeUndefined();
     const told = spentWakes().filter((line) => line.includes('"Port the settings screen"'));
     expect(told).toHaveLength(1);
-    expect(told[0]).toContain("The captain chose Wait for Claude on the app's card");
+    expect(told[0]).toContain("The user chose Wait for Claude on the app's card");
   });
 
   // INF-10769, the captain's decline answer: "Wait for Claude: your first mate starts them at the reset".
@@ -221,7 +221,7 @@ describe("a start a spent allowance stops", () => {
     const reset = spentWakes().filter((line) => line.includes(" reset. "));
     expect(reset).toHaveLength(1);
     expect(reset[0]).toContain(
-      "The captain chose Wait for Claude on the app's card, so start each of them now",
+      "The user chose Wait for Claude on the app's card, so start each of them now",
     );
     expect(reset[0]).toContain('"Rework the sync engine"');
     expect(reset[0]).toContain('"Port the settings screen"');
@@ -320,7 +320,7 @@ describe("a start a spent allowance stops", () => {
     expect(
       spentWakes().filter((line) =>
         line.includes(
-          "The captain chose Wait for Claude on the app's card for the work it stops there",
+          "The user chose Wait for Claude on the app's card for the work it stops there",
         ),
       ),
     ).toHaveLength(1);
@@ -330,7 +330,7 @@ describe("a start a spent allowance stops", () => {
     const back = spentWakes().filter((line) => line.includes("has room again before its reset"));
     expect(back).toHaveLength(1);
     expect(back[0]).toContain(
-      "The captain chose Wait for Claude on the app's card, so start each of them now",
+      "The user chose Wait for Claude on the app's card, so start each of them now",
     );
     expect(back[0]).toContain('"Rework the sync engine"');
     expect(back[0]).toContain('"Port the settings screen"');

@@ -794,7 +794,7 @@ const STORED: Held = {
   [TASK_BRANCH]: "NULLIF(t.branch, '')",
   [EVENT_TEXT]: `fm_panel_names(e.text, ${PANEL_SIGN_IN_NAMES})`,
   // i18n-exempt: SQL, never words a person reads
-  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' ELSE t.title END`,
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'GM' ELSE t.title END`,
   [CARD_TITLE]: `fm_panel_names(c.title, ${PANEL_SIGN_IN_NAMES})`,
   [CARD_ACTION]: "c.chosen_action",
   // i18n-exempt: SQL, never words a person reads
@@ -889,7 +889,7 @@ const FOR_AGENTS: Held = {
     WHEN ${TITLE_HELD("e.task_id")} AND length(t.title) > 0 AND instr(e.text, t.title) > 0 THEN ${readerWords("t.key")}
     ELSE ${STORED[EVENT_TEXT]} END`,
   // i18n-exempt: SQL, never words a person reads
-  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
+  [USAGE_TITLE]: `CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'GM' WHEN ${TITLE_HELD("u.task_id")} THEN ${readerWords("t.key")} ELSE t.title END`,
   // On a held card every value is its author's words or carries them: a
   // closing action's id is the author's, `host:<id>` the app's choice of it,
   // and a captain's thread line carries the card's settings, its question

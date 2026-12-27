@@ -20,7 +20,7 @@ const KINDS = [
   "turn here",
   "turn there",
   "shell run here",
-  "first mate's run here",
+  "GM's run here",
   "client run here",
   "client run there",
 ] as const;
@@ -63,7 +63,7 @@ function home() {
         new Map(
           [
             ...when("shell run here", "task-hull"),
-            ...when("first mate's run here", FIRSTMATE_SESSION_ID),
+            ...when("GM's run here", FIRSTMATE_SESSION_ID),
           ].map((owner) => [owner, 1]),
         ),
     },

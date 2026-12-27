@@ -2,17 +2,13 @@ import { writeFileSync } from "node:fs";
 import { createServer, type IncomingHttpHeaders, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, type Page, test } from "@playwright/test";
-import { HERE } from "../../src/shared/deviceNames";
 import {
   DIAGNOSTIC_EVENT_NAMES,
   DIAGNOSTIC_INSTALL_ID_PATTERN,
   diagnosticDataViolation,
 } from "../../src/shared/diagnostics";
-import {
-  DIAGNOSTICS_NOTHING_WAITING,
-  DIAGNOSTICS_NOTICE_TEXT,
-  DIAGNOSTICS_SUMMARY,
-} from "../../src/shared/sharing";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { DIAGNOSTICS_NOTHING_WAITING, DIAGNOSTICS_NOTICE_TEXT } from "../../src/shared/sharing";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import {
@@ -31,6 +27,7 @@ import {
   SPAWN_PROMPT_MARKER,
 } from "./mockProvider";
 import { assertReadableSettingsFeedback, REFUSAL, refuseNext, releaseSave } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Diagnostics, on by default (docs/sharing.md): the allowlisted events of
@@ -175,6 +172,7 @@ async function openSettings(page: Page): Promise<void> {
     "data-screen-label",
     "Settings",
   );
+  await openSettingsPlace(page, "privacy");
 }
 
 async function closeSettings(page: Page): Promise<void> {
@@ -519,12 +517,10 @@ test.describe("diagnostics: allowlisted events with an anonymous install ID, on 
         await openSettings(page);
         await expect(diagnosticsSwitch(page)).toHaveAttribute("aria-checked", "true");
         const row = page.locator('[data-setting="diagnostics"]');
-        await expect(row).toContainText(DIAGNOSTICS_SUMMARY);
+        await expect(row).toContainText(m.settingsSharingDiagnosticsShort());
         await expect(row).toContainText("Sent to 127.0.0.1");
         await expect(page.locator('[data-setting="contribution"]')).toHaveCount(0);
-        await page
-          .getByRole("button", { name: new RegExp(`What would leave ${HERE.this}`) })
-          .click();
+        await openSettingsPlace(page, "sent");
         const viewer = page.locator("[data-sharing-viewer]");
         await expect(viewer.locator("[data-sharing-install-id]")).toContainText(installId);
         await expect(viewer).toContainText(DIAGNOSTICS_NOTHING_WAITING.on);

@@ -32,9 +32,9 @@ test("the device list read a push overtook keeps the pushed list", async () => {
   // The Mac mini was added while the list read was out: the push says so first.
   const before = reads.length;
   bridge.push("inf:devices", [AIR, MINI]);
-  await shown('[data-device-select="mini"]');
+  await shown('[data-devices-open="mini"]');
   // Only the reads sent before the push answer older; a read sent after it reads it.
   for (const read of reads.slice(0, before)) read.resolve([AIR]);
   await afterNextFrame();
-  expect(document.querySelector('[data-device-select="mini"]')).not.toBeNull();
+  expect(document.querySelector('[data-devices-open="mini"]')).not.toBeNull();
 });

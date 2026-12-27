@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { settingsTab } from "./settingsPlaces";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -142,7 +143,7 @@ test("the studio shows one question, then the facts, and each opens what it says
       await expect(page.getByRole("dialog")).toBeVisible();
       await page.keyboard.press("Escape");
       await button(page, "Settings").click();
-      await expect(page.getByRole("tab", { name: "General" })).toBeVisible();
+      await expect(settingsTab(page, "basics")).toBeVisible();
       await button(page, "Back").click();
       await expect(page.getByLabel("Task prompt")).toBeVisible();
     });

@@ -5,6 +5,7 @@ import type { SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
 import { messageBox } from "./prompt";
+import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 // Intent: outside report #1491 - the notice sends a person to Windows Settings
@@ -21,7 +22,7 @@ test("the notice about a missing Windows password comes down on the way back fro
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  await openSettingsPlace("keys-kept");
   const move = () => document.querySelector<HTMLElement>("[data-secrets-move]");
   await expect.poll(() => move()?.getAttribute("aria-disabled")).toBe("true");
 

@@ -145,7 +145,7 @@ describe("the seat-moved wake", () => {
         facts: { kind: "seat-moved", from, to, by: "captain", carried: true, recent: [] },
       }),
     ).toBe(
-      "[fm-op] Your seat moved on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus). This conversation carried over.",
+      "[fm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus). This conversation carried over.",
     );
   });
 
@@ -167,8 +167,8 @@ describe("the seat-moved wake", () => {
       }),
     ).toBe(
       [
-        "[fm-op] Your seat moved on the captain's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering. Your conversation there does not carry over to this one: the context block is the host's truth about the crew, tasks and cards. Your last 2 turns there, as the host recorded them, oldest first:",
-        '- the captain said "ship it"; you used settle_task; you said "Merging."',
+        "[fm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering. Your conversation there does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last 2 turns there, as the host recorded them, oldest first:",
+        '- the user said "ship it"; you used settle_task; you said "Merging."',
         "- operational updates; you used no tool; the turn failed",
       ].join("\n"),
     );
@@ -214,8 +214,8 @@ describe("the seat-moved wake", () => {
       }),
     ).toBe(
       [
-        "[fm-op] Your instructions changed, so you now answer in a new conversation on Claude (claude-opus). Your conversation before the change does not carry over to this one: the context block is the host's truth about the crew, tasks and cards. Your last turn before the change, as the host recorded it:",
-        '- the captain said "remember cobalt"; you used no tool',
+        "[fm-op] Your instructions changed, so you now answer in a new conversation on Claude (claude-opus). Your conversation before the change does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last turn before the change, as the host recorded it:",
+        '- the user said "remember cobalt"; you used no tool',
       ].join("\n"),
     );
   });

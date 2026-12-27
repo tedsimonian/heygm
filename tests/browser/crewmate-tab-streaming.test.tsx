@@ -67,7 +67,7 @@ test("words a crewmate streams draw its tab again but not the tab's message box"
         kind: "brief",
         id: "u0",
         at: since - 120_000,
-        text: "Goal: add a Theme toggle to Settings, Appearance.",
+        text: "Goal: add a Theme toggle to Settings, Look and sound.",
       },
       { kind: "said", id: "u1", at: since - 60_000, text: "I will start from the Settings page." },
     ],

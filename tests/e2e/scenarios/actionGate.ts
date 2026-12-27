@@ -80,8 +80,8 @@ function consentCard(title: string, key: string, words: string): ScriptedCall {
 const waiting: ScriptedCall = {
   name: "report",
   args: {
-    text: "The rivet count waits for the captain's yes.",
-    summary: "The rivet count waits for the captain's yes.",
+    text: "The rivet count waits for the user's yes.",
+    summary: "The rivet count waits for the user's yes.",
   },
 };
 

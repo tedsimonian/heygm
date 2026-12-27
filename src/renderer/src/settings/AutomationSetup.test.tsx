@@ -91,7 +91,7 @@ describe("Save for an unchanged rule that waits", () => {
   it("keeps Save off for a rule Use on keeps out until it is edited", () => {
     const button = save(
       waiting(
-        "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+        "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The user changes Use on in Settings → Games and tools.",
         "use-on",
       ),
     );

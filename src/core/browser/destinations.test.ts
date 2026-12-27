@@ -66,7 +66,7 @@ describe("the task browser's destinations", () => {
     const plain = checkOpenable("http://skyfare.example/flights");
     expect(plain).toMatchObject({ ok: false, kind: "insecure" });
     expect(!plain.ok && plain.reason).toContain(
-      "over plain http only when it is a private site the captain allowed",
+      "over plain http only when it is a private site the user allowed",
     );
     expect(!plain.ok && plain.reason).toContain("https://skyfare.example/flights");
     for (const address of [

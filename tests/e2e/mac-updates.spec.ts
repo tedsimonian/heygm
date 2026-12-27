@@ -18,6 +18,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { arrangeMacUpdates } from "./macUpdateFixture";
 import { heroShot, regionShot } from "./pictures";
+import { openSettingsPlace } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 import { focusOn, pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
@@ -35,7 +36,7 @@ test("a saved channel survives restart and stable never downgrades an ahead alph
     const { page } = launched;
     await resizeWindow(launched.app, page, { width: 1280, height: 800 });
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
@@ -139,7 +140,7 @@ test("switching channels cancels a pending download without installing it", asyn
     await pressKey(page.getByRole("button", { name: UPDATE_WORDS.restart }), "Enter");
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(1);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const group = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     await pressKey(group.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
     await expect
@@ -181,7 +182,7 @@ test("a direct stable installation offers keyboard update consent", async () => 
         });
       await launched.page.keyboard.press("Escape");
       await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
-      await launched.page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(launched.page, "general", { item: "version" });
       await regionShot(
         launched.page.locator('[data-setting="version"]').locator(".."),
         test.info().outputPath(`version-after-${theme}.png`),
@@ -213,7 +214,7 @@ test("a staged update offers a keyboard restart retry and locks channel changes"
     await expect(panel.getByRole("alert")).toHaveText(UPDATE_PROBLEMS.staged);
     await regionShot(panel, test.info().outputPath("update-ready-dark.png"));
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     for (const name of ["Stable", "Alpha"])
       await expect(choice.getByRole("radio", { name, exact: true })).toBeDisabled();
@@ -323,7 +324,7 @@ test("an update saves running work first, and Update later installs nothing, by 
     await regionShot(panel, test.info().outputPath("update-updating-dark.png"));
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "general", { item: "version" });
     const version = page.locator('[data-setting="version"]').locator("..");
     await expect(version).toContainText(UPDATE_WORK_WORDS.updating);
     await regionShot(version, test.info().outputPath("version-updating-dark.png"));
@@ -373,7 +374,7 @@ test("a Homebrew installation keeps its upgrade command and never offers native 
       await regionShot(panel, test.info().outputPath(`homebrew-update-${theme}.png`));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "General", exact: true }).click();
+      await openSettingsPlace(page, "version");
       await expect(page.getByRole("radiogroup", { name: UPDATE_WORDS.channel })).toHaveCount(0);
       const version = page.locator('[data-setting="version"]');
       await expect(version.getByText(command, { exact: true })).toBeVisible();
@@ -392,7 +393,7 @@ test("unknown installation ownership explains the refusal without offering repla
     await resizeWindow(app, page, { width: 1280, height: 800 });
     await arrangeMacUpdates(launched, "0.1.30", { stable: "0.1.31" }, "");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "General", exact: true }).click();
+    await openSettingsPlace(page, "version");
     await expect(
       page.getByText(UPDATE_PROBLEMS.unknownInstallation, { exact: true }),
     ).toBeVisible();

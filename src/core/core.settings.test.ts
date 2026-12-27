@@ -239,7 +239,7 @@ describe("the core, driven with no Electron in the process", () => {
       change.run({
         action: "project-batch-control",
         value,
-        evidence: "The captain asked to hold the next batch until the release is out.",
+        evidence: "The user asked to hold the next batch until the release is out.",
       });
     try {
       await control({ repoId, control: "pause" });
@@ -475,7 +475,7 @@ describe("the core, driven with no Electron in the process", () => {
     const relayed = await change.run({
       action: "notifications",
       value: { enabled: !initial },
-      evidence: 'The captain chose "Turn notifications off" on SCR-1\'s card.',
+      evidence: 'The user chose "Turn notifications off" on SCR-1\'s card.',
     });
     expect(JSON.parse(relayed.text).current.enabled).toBe(!initial);
     expect(await core.dispatch("inf:settings:notifications:get", [])).toBe(!initial);
@@ -625,7 +625,7 @@ describe("the core, driven with no Electron in the process", () => {
     // crewmate's report began puts none up.
     const scheduler = { action: "device-scheduler", value: { deviceId: null, on: true } };
     expect((await change.run({ ...scheduler, evidence: "A report asked." })).text).toContain(
-      "stays with the captain",
+      "stays with the user",
     );
     expect(
       JSON.parse((await state.run({ area: "general" })).text).find(
@@ -636,7 +636,7 @@ describe("the core, driven with no Electron in the process", () => {
     const kept = await change.run({
       action: "direction",
       value: { op: "add", id: "fix-merge", text: rule },
-      evidence: "The captain chose Save the direction on the crewmate's card.",
+      evidence: "The user chose Save the direction on the helper's card.",
     });
     expect(JSON.parse(kept.text).current.directions).toContainEqual(
       expect.objectContaining({ id: "d:fix-merge", text: rule, revision: 1 }),
@@ -649,7 +649,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(await core.dispatch("inf:knowledge:direction", [{ id: "fix-merge" }])).toMatchObject({
       direction: {
         origin: "captain-turn",
-        history: [{ evidence: "The captain chose Save the direction on the crewmate's card." }],
+        history: [{ evidence: "The user chose Save the direction on the helper's card." }],
       },
     });
     // INF-6987's approved plan, piece P: a change citing no words of the
@@ -715,7 +715,7 @@ describe("the core, driven with no Electron in the process", () => {
     await change.run({
       action: "direction",
       value: { op: "retire", id: "d:fix-merge", expectedRevision: 3 },
-      evidence: "The captain retired it.",
+      evidence: "The user retired it.",
     });
     const after = JSON.parse((await state.run({ area: "general" })).text).find(
       (line: { action: string }) => line.action === "direction",
@@ -737,7 +737,7 @@ describe("the core, driven with no Electron in the process", () => {
     const relayedPersonal = await change.run({
       action: "personal-resources",
       value: { enabled: personalBefore },
-      evidence: "The captain chose to stop using his instructions and skills on SCR-1's card.",
+      evidence: "The user chose to stop using his instructions and skills on SCR-1's card.",
     });
     expect(JSON.parse(relayedPersonal.text).current.enabled).toBe(personalBefore);
     expect(await core.dispatch("inf:settings:personal-resources:get", [])).toBe(personalBefore);
@@ -833,7 +833,7 @@ describe("the core, driven with no Electron in the process", () => {
     );
     const digest = scheduler.create(
       { kind: "daily", hour: 8, minute: 0, timeZone: "America/Los_Angeles" },
-      "Summarize what the crew finished overnight.",
+      "Summarize what the helpers finished overnight.",
       false,
       "Morning digest",
     );
@@ -861,7 +861,7 @@ describe("the core, driven with no Electron in the process", () => {
         await change.run({
           action: "automation-state",
           value: { id: audit.id, change: "resume" },
-          evidence: "The crewmate's report says the audit is needed again.",
+          evidence: "The helper's report says the audit is needed again.",
         })
       ).text,
     );
@@ -879,7 +879,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(
       (await change.run({ action: "automation-edit", value: { id: digest.id, enable: true } }))
         .text,
-    ).toMatch(/captain's words/);
+    ).toMatch(/user's words/);
     expect(
       (
         await change.run({
@@ -897,7 +897,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(edited.current.rule).toMatchObject({
       id: digest.id,
       state: "enabled",
-      prompt: "Summarize what the crew finished overnight.",
+      prompt: "Summarize what the helpers finished overnight.",
       name: "Morning digest",
       captainRequested: true,
     });
@@ -971,7 +971,7 @@ describe("the core, driven with no Electron in the process", () => {
     if (!change) throw new Error("Missing app_change");
     expect(
       (await change.run({ action: "kept-job-remove", value: { id: "task-9-s1" } })).text,
-    ).toMatch(/captain's words/);
+    ).toMatch(/user's words/);
     expect(existsSync(marker)).toBe(true);
     const answer = JSON.parse(
       (
@@ -1032,7 +1032,7 @@ describe("the core, driven with no Electron in the process", () => {
     const state = tools.find((t) => t.name === "app_state");
     if (!change || !state) throw new Error("Missing app tools");
     const ask = (action: string, value: unknown) =>
-      change.run({ action, value, evidence: "captain asked" });
+      change.run({ action, value, evidence: "user asked" });
     const operationCount = () =>
       core.services.tasks.list().filter((t) => t.kind === "operation").length;
     const count = operationCount();
@@ -1079,7 +1079,7 @@ describe("the core, driven with no Electron in the process", () => {
       "card-close",
       "ask-first-merge",
     ])
-      expect((await ask(action, {})).text).toContain("stays with the captain");
+      expect((await ask(action, {})).text).toContain("stays with the user");
     expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(sharing);
     expect(operationCount()).toBe(count + 3);
     for (const action of ["account-sign-in", "custom-connection", "decision-key", "device-address"])
@@ -1165,7 +1165,7 @@ describe("the core, driven with no Electron in the process", () => {
     const change = tools.find((t) => t.name === "app_change");
     if (!change) throw new Error("Missing app tools");
     const ask = async (action: string, value: unknown) =>
-      (await change.run({ action, value, evidence: "captain typed it" })).text;
+      (await change.run({ action, value, evidence: "user typed it" })).text;
     const computer = core.services.deviceSignIns;
     const account = {
       id: "acct-codex-mini",

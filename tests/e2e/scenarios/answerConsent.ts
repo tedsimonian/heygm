@@ -49,7 +49,7 @@ export const answerConsent: Scenario =
             name: "spawn_crewmate",
             args: {
               title: ANSWER_CONSENT_TITLE,
-              goal: "Sign the Secrets test app on the Mac mini once the captain allows it, and say whether it worked.",
+              goal: "Sign the Secrets test app on the Mac mini once the user allows it, and say whether it worked.",
               user_words: `${ANSWER_CONSENT_MARKER} ${ANSWER_CONSENT_TITLE}`,
               constraints: [{ kind: "read-only" }],
             },
@@ -88,7 +88,7 @@ export const answerConsent: Scenario =
         {
           name: "report",
           args: {
-            text: "The unsigned test app is rebuilt; signing waits on the captain's consent.",
+            text: "The unsigned test app is rebuilt; signing waits on the user's consent.",
           },
         },
       ],

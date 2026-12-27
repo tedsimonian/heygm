@@ -43,7 +43,7 @@ const LARGE = "gpt-6.1-sol";
 /** A 272,000-token window, priced higher past 272,000. */
 const SMALL = "gpt-5.6-sol";
 const SUMMARY =
-  "## Goal\nKeep the crew moving.\n## Progress\n- [x] The crew read the status updates.";
+  "## Goal\nKeep the helpers moving.\n## Progress\n- [x] The helpers read the status updates.";
 
 let service: CodexStandIn | undefined;
 let opened: ModelSession | undefined;
@@ -59,7 +59,7 @@ afterEach(async () => {
 /** The service answering what it was sent: a reply allowed 16 tokens or fewer stops there for length. */
 function honest(request: CodexRequest): CodexAnswer {
   if (request.maxOutputTokens !== undefined && request.maxOutputTokens <= 16)
-    return { text: "The crew reports three", stop: "length", output: 16 };
+    return { text: "The helper reports three", stop: "length", output: 16 };
   return { text: request.summary ? SUMMARY : "Aye.", stop: "complete" };
 }
 
@@ -103,7 +103,7 @@ async function open(
 }
 
 const ROW =
-  "The crew verified the saved draft, re-ran the checks on the batch, and kept the task records current.\n";
+  "The helpers verified the saved draft, re-ran the checks on the batch, and kept the task records current.\n";
 /** About `tokens` of status rows, in the stand-in's count. */
 const rows = (tokens: number) => ROW.repeat(Math.ceil((tokens * 4) / ROW.length));
 

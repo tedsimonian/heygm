@@ -3,6 +3,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
+import { openSettingsPlace } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 
 // The window wash tints the Mac's window material; Linux draws an opaque
@@ -21,7 +22,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
   let app = await launchApp({ userDataDir, withMockProvider: true });
   try {
     await app.page.getByRole("button", { name: "Settings" }).click();
-    await app.page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(app.page, "look");
     const slider = app.page.getByRole("slider", { name: "Window wash" });
     await expect(slider).toHaveValue("40");
     expect(
@@ -41,7 +42,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await app.close();
     app = await launchApp({ userDataDir, homeDir, withMockProvider: true });
     await app.page.getByRole("button", { name: "Settings" }).click();
-    await app.page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(app.page, "look");
     const relaunched = app.page.getByRole("slider", { name: "Window wash" });
     await expect(relaunched).toHaveValue("0");
     await app.page.screenshot({ path: test.info().outputPath("later-zero.png") });
@@ -56,7 +57,7 @@ test("saved 0% becomes the 40% default once, and a later 0% or 20% survives rela
     await app.close();
     app = await launchApp({ userDataDir, homeDir, withMockProvider: true });
     await app.page.getByRole("button", { name: "Settings" }).click();
-    await app.page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(app.page, "look");
     await expect(app.page.getByRole("slider", { name: "Window wash" })).toHaveValue("20");
     await app.page.screenshot({ path: test.info().outputPath("later-twenty.png") });
   } finally {

@@ -387,13 +387,13 @@ describe("a call's voice answering the card in front", () => {
     await supervisor.intake.commission({
       title: "Move waiting tasks to the MacBook",
       intent: {
-        goal: "Move the tasks the captain names to the MacBook",
+        goal: "Move the tasks the user names to the MacBook",
         userWords: "what other queued work can we bring over to the MacBook?",
       },
     });
     await vi.waitFor(() => expect(crewSpecs).toHaveLength(1));
     const crewCard = await crewSpecs[0]?.callbacks?.onCard?.(move);
-    if (typeof crewCard !== "string") throw new Error("the crewmate's card is not up");
+    if (typeof crewCard !== "string") throw new Error("the helper's card is not up");
     expect(voice.act(crewCard, "card.reply", { words })).toEqual({ replied: true });
     await vi.waitFor(() =>
       expect(
@@ -439,7 +439,7 @@ describe("a call's voice answering the card in front", () => {
       "The reply opens with the summary",
       "The issue 12 reply lacks the thanks line",
     ].map((title) => supervisor.cards.openCardsFor(taskId).find((card) => card.title === title));
-    if (!note || !answer) throw new Error("the crewmate's notes are not up");
+    if (!note || !answer) throw new Error("the helper's notes are not up");
     const voice = voiceOn(harness);
 
     expect(

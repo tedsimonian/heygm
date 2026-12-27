@@ -11,6 +11,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, mockProviderOverrideModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { feedLine } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 
 function seatLine(url: string): string {
   return localOrchestratorLine({ model: { id: MOCK_MODEL_ID }, host: new URL(url).host });
@@ -120,7 +121,7 @@ test.describe
         const gate = page.locator("[data-first-run-gate]");
         await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
         await page.getByRole("button", { name: "Settings", exact: true }).click();
-        await page.getByRole("tab", { name: "General", exact: true }).click();
+        await openSettingsPlace(page, "accounts");
         const section = page.locator("[data-local-seat]");
         await expect(section).toBeVisible();
         const controlUrl = `http://127.0.0.1:${control.port}/v1`;
@@ -171,7 +172,7 @@ test.describe
 
       await test.step("turning it off puts the gate back, since nothing else can answer", async () => {
         await page.getByRole("button", { name: "Settings", exact: true }).click();
-        await page.getByRole("tab", { name: "General", exact: true }).click();
+        await openSettingsPlace(page, "general", { item: "local-seat" });
         await page.locator('[data-setting="local-seat"] [role="switch"]').click();
         await expect(page.locator('[data-setting="local-seat"] [role="switch"]')).toHaveAttribute(
           "aria-checked",

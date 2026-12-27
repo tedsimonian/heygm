@@ -373,7 +373,7 @@ export const restartHost = async (
     onPrepareChange: async () => "Prepared story revision 1. Show it with show_merge_card.",
     onShowMergeCard: async (input: { story?: unknown }) =>
       input.story || state.stories.some((call) => call.accepted && call.story)
-        ? "The merge card is up with the saved story; the captain decides on it."
+        ? "The merge card is up with the saved story; the user decides on it."
         : "No story is prepared: pass story.",
   } as unknown as CrewmateToolDelegate;
   const storyTool = (tool: typeof PREPARE_CHANGE_TOOL | typeof SHOW_MERGE_CARD_TOOL): BoundTool => {

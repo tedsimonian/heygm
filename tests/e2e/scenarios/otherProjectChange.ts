@@ -20,7 +20,7 @@ export const OTHER_CARD_TITLE = "The shell aliases are kept";
 const finishCard: ScriptedArgs<"emit_card"> = {
   title: OTHER_CARD_TITLE,
   body: completionCardBody(
-    "<p>The captain asked for the shell aliases in the dotfiles project.</p>",
+    "<p>The user asked for the shell aliases in the dotfiles project.</p>",
     "<p>The aliases file keeps the shell aliases.</p>",
     "<p>The shell started without the aliases.</p>",
     "<p>The shell starts with the aliases.</p>",
@@ -42,7 +42,7 @@ export const otherProjectChange: Scenario =
               name: "open_change",
               args: {
                 title: OTHER_TITLE,
-                body: "Keeps the shell aliases the captain asked for.",
+                body: "Keeps the shell aliases the user asked for.",
                 repository: OTHER_PROJECT,
                 branch: OTHER_BRANCH,
               },
@@ -59,6 +59,6 @@ export const otherProjectChange: Scenario =
           ],
         };
       default:
-        return { text: "The aliases change is offered to the captain." };
+        return { text: "The aliases change is offered to the user." };
     }
   };

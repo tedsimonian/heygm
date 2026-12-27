@@ -29,12 +29,12 @@ const FLAGS: Partial<CrewStatusEntry>[] = [
   { checkBack: "in 20m: the unit tests" },
   { hold: "held until 9:05 AM: the release" },
   {
-    gate: "stopped by its crewmate, in the backlog 3d: the phone is out of reach; until it charges",
+    gate: "stopped by its helper, in the backlog 3d: the phone is out of reach; until it charges",
   },
   { away: "Mac mini is out of reach; a move continues it here" },
   { review: "review open (INF-90)" },
   { review: "review passed at 5d1f0e2 only, an earlier version than 9c0a7b1 on offer" },
-  { thread: "thread: 2 messages, last from captain" },
+  { thread: "thread: 2 messages, last from user" },
   {
     cardRefused: {
       title: "Merge the menu fix",
@@ -48,7 +48,7 @@ const QUIET: Partial<CrewStatusEntry>[] = [
   {},
   { review: "review passed at 5d1f0e2" },
   { gate: "started, in the backlog 3d" },
-  { thread: "thread: 2 messages, last from crewmate" },
+  { thread: "thread: 2 messages, last from helper" },
 ];
 
 it("puts every crew row on one line or in one count", () => {
@@ -95,7 +95,7 @@ it("names each flag under its field, so the full read finds it", () => {
   expect(line({ job: "running 1h 26m: pnpm test", checkBack: "in 20m: the unit tests" })).toBe(
     "INF-88 (3f9d11ab) idle: Fix the menu; job: running 1h 26m: pnpm test; checkBack: in 20m: the unit tests",
   );
-  expect(line({ thread: "thread: 2 messages, last from captain" })).toBe(
-    "INF-88 (3f9d11ab) idle: Fix the menu; thread: 2 messages, last from captain",
+  expect(line({ thread: "thread: 2 messages, last from user" })).toBe(
+    "INF-88 (3f9d11ab) idle: Fix the menu; thread: 2 messages, last from user",
   );
 });

@@ -107,7 +107,7 @@
   "updateUpToDate": "Nejnovější verze v kanálu „{channel}“.",
   "updateUpdatingButton": "Aktualizuje se…",
   "updateViewRelease": "Zobrazit vydání",
-  "updateWindowsChannelNotPutBack": "Aplikace HeyGM nemohla obnovit kanál aktualizací, který dříve sledovala, proto kanál zkontrolujte v Nastavení → Obecné.",
+  "updateWindowsChannelNotPutBack": "Aplikace HeyGM nemohla obnovit kanál aktualizací, který dříve sledovala, proto kanál zkontrolujte v Nastavení → Verze a aktualizace.",
   "updateWindowsInstallFailed": "Instalační program se zastavil dřív, než skončil, takže tato kopie zůstala zachována.",
   "updateWindowsNoCopy": "Aplikace HeyGM se po aktualizaci nemohla znovu otevřít. Stáhněte instalační program ze stránky {page} a spusťte ho; vaše úkoly a nastavení zůstanou zachovány.",
   "updateWindowsShutdownTimeout": "Zavírání aplikace HeyGM trvalo déle než pět minut, takže se aktualizace zastavila a nic se nenainstalovalo.",

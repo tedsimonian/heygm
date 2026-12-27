@@ -90,7 +90,7 @@ export function slackManifest(): Record<string, unknown> {
       name: "HeyGM",
       // i18n-exempt: Slack shows the app's description to the workspace, in the project's language
       description:
-        "Lets HeyGM's first mate and crew read and post in Slack as you, each action asking you first.",
+        "Lets HeyGM's GM and helpers read and post in Slack as you, each action asking you first.",
     },
     oauth_config: {
       redirect_urls: [mcpOwnAppReturn()],

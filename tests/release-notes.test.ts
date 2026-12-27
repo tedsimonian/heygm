@@ -612,7 +612,7 @@ describe("the batch's notes step", () => {
   // contributor's commits as they wrote them.
   describe("an outside pull request", () => {
     const OUTSIDE_TITLE = "feat(cards): sort cards by their project";
-    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe crew's verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
+    const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe helpers' verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
 
     /** A batch holding one crew change, ready to carry the contributor's three commits. */
     function withContributor(contributorNote: Record<string, unknown> = {}): Fixture {
@@ -753,7 +753,7 @@ describe("a stable promotion", () => {
     pin(f, "1.0.1-alpha.4");
     f.git("tag", "v1.0.1", alphaSource);
     expect(() => f.cli("manifest", "--version", "1.0.1", "--write")).toThrow(
-      /keeps the highlights the captain picked/,
+      /keeps the highlights the user picked/,
     );
     expect(() =>
       f.cli(

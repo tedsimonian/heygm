@@ -32,22 +32,22 @@ describe("deliveryFor: a task-level ask overrides the repo, otherwise the repo s
       reason: "no repository: local-only",
     },
     {
-      why: "the captain's ask beats a direct-pr repo: this task stays local",
+      why: "the user's ask beats a direct-pr repo: this task stays local",
       input: { repo: "direct-pr", ask: "local-only" },
       delivery: "local-only",
-      reason: "the captain asked for local-only",
+      reason: "the user asked for local-only",
     },
     {
-      why: "the captain's ask beats a local-only repo: this task opens a PR",
+      why: "the user's ask beats a local-only repo: this task opens a PR",
       input: { repo: "local-only", ask: "direct-pr" },
       delivery: "direct-pr",
-      reason: "the captain asked for direct-pr",
+      reason: "the user asked for direct-pr",
     },
     {
       why: "the same posture as the repo is still the ask, so the reason names it",
       input: { repo: "direct-pr", ask: "direct-pr" },
       delivery: "direct-pr",
-      reason: "the captain asked for direct-pr",
+      reason: "the user asked for direct-pr",
     },
   ];
 
@@ -187,22 +187,22 @@ describe("autonomyFor: the ask, then the repository (contract v3.9)", () => {
       reason: "no repository: nothing to hold",
     },
     {
-      why: "the captain's ask beats an ask-first repository: this task merges itself",
+      why: "the user's ask beats an ask-first repository: this task merges itself",
       input: { repo: false, ask: true },
       autonomy: true,
-      reason: "the captain asked for this task to merge itself",
+      reason: "the user asked for this task to merge itself",
     },
     {
-      why: "the captain's ask beats an autonomous repository: this one comes back to him",
+      why: "the user's ask beats an autonomous repository: this one comes back to him",
       input: { repo: true, ask: false },
       autonomy: false,
-      reason: "the captain asked to be asked before this task merges",
+      reason: "the user asked to be asked before this task merges",
     },
     {
       why: "an ask with no repository stands on its own",
       input: { ask: true },
       autonomy: true,
-      reason: "the captain asked for this task to merge itself",
+      reason: "the user asked for this task to merge itself",
     },
   ];
 

@@ -1,5 +1,6 @@
 import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
+import type { ThisMac } from "@shared/devices";
 import { type DictationSettings, dictationKeyCap, dictationKeySchema } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
 import { catalogEntry, catalogServesRole } from "@shared/providers";
@@ -10,21 +11,11 @@ import { useShellStore } from "../app/store";
 import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
-import { CardLinksSection } from "./CardLinksSection";
-import { ClaudePolicySection } from "./ClaudePolicySection";
-import { CrewActionsRow } from "./CrewActionsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
-import { HooksRow } from "./HooksRow";
 import { InfoMark } from "./InfoMark";
-import { KeptFilesRow } from "./KeptFilesRow";
-import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
-import { OrganizationSection } from "./OrganizationSection";
-import { PlaytestSection } from "./PlaytestSection";
-import { ResetRow } from "./ResetRow";
-import { SharingSection } from "./SharingSection";
-import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
+import { SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
@@ -33,16 +24,16 @@ import { VersionRow } from "./VersionRow";
 export { SectionLabel, SettingRow } from "./settingRows";
 
 /**
- * The General section of Settings (phase 7 persisted settings, D-17
- * presence, D-13 purge), registered through the built-in plugin manifest
- * like every other settings section.
+ * The rows of Settings that belong to no larger subject (phase 7 persisted
+ * settings, D-17 presence, D-13 purge). Which page shows each is
+ * `settingsLayout.ts`'s; `pages/bodies.tsx` draws them.
  */
 
 /**
  * Whether emails, network addresses and keys show on screen
  * (docs/private-details.md). Off from the start; kept in this window's look.
  */
-function PrivateDetailsRow() {
+export function PrivateDetailsRow() {
   const shown = useShellStore((s) => s.privateDetailsShown);
   const setShown = useShellStore((s) => s.setPrivateDetailsShown);
   const error = useShellStore((s) =>
@@ -75,7 +66,7 @@ function PrivateDetailsRow() {
  * because a safe-mode boot writes the same row - which is why the row says
  * WHY they are off instead of reading as a setting the captain forgot.
  */
-function YourPanelsRow() {
+export function YourPanelsRow() {
   const save = useSettingSave(async () => (await window.heygm.settings.getPreferences()).panels);
   const panels = save.value;
   const switchRef = useRef<HTMLDivElement>(null);
@@ -407,7 +398,8 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
   );
 }
 
-function DictationRow({ remote }: { remote: boolean }) {
+export function DictationRow() {
+  const remote = useShellStore((s) => isView(s.thisMac));
   const desktop = thisDesktop();
   const key = useShellStore((s) => s.dictation?.key) ?? desktop.dictationKey;
   const dictation = useShellStore((s) => s.dictation);
@@ -583,224 +575,205 @@ function HomeLoginRow({ computer }: { computer: string }) {
   );
 }
 
-/** Rows that belong together, a section's gap above and below them. */
-function SettingGroup({ children }: { children: ReactNode }) {
+/** Beside a command that runs (`ThisMac.byCommand`), quitting closes only the window. */
+function runsByCommand(thisMac: ThisMac | null): boolean {
+  return thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
+}
+
+/** Stop, offered only beside a command that runs. */
+export function StopRow() {
+  const thisMac = useShellStore((s) => s.thisMac);
+  return runsByCommand(thisMac) ? <StopCommandRow /> : null;
+}
+
+/** One of the switches main keeps with the system (D-17): Start at login, or the Dock. */
+function PresenceRow({
+  field,
+  title,
+  description,
+  before,
+}: {
+  field: keyof PresenceSettings;
+  title: string;
+  description: string | null;
+  /** What it reads as until main answers. */
+  before: boolean;
+}) {
+  const save = useSettingSave(() => window.heygm.presence.get());
+  useEffect(() => {
+    void save.refresh();
+  }, [save.refresh]);
   return (
-    <div
-      data-setting-group=""
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: ROW_GAP,
-        marginBlock: `calc(${SECTION_GAP} - ${ROW_GAP})`,
-      }}
-    >
-      {children}
-    </div>
+    <SettingRow
+      id={field === "startAtLogin" ? "start-at-login" : "show-in-dock"}
+      error={save.error}
+      title={title}
+      description={description}
+      control={
+        <Switch
+          aria-label={title}
+          checked={save.value?.[field] ?? before}
+          disabled={!save.value || save.saving}
+          onChange={(checked) =>
+            void save.save(async () => {
+              // The other switch may have changed since this row read both,
+              // so only this one's value is ever this row's to write.
+              const current = await window.heygm.presence.get();
+              return window.heygm.presence.set({ ...current, [field]: checked });
+            })
+          }
+        />
+      }
+    />
   );
 }
 
-export function GeneralTab() {
+/**
+ * Start at login. Beside a command that runs it starts the GM; on a computer
+ * that controls another's GM it is that computer's.
+ */
+export function StartAtLoginRow() {
   const thisMac = useShellStore((s) => s.thisMac);
-  const remote = isView(thisMac);
-  // Beside a command that runs (`ThisMac.byCommand`), quitting closes only
-  // the window: Stop is offered, and Start at login starts the first mate.
-  const byCommand = thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
-  // Presence (D-17): dock on, start-at-login off by default; both live in
-  // main (login item with the OS, dock visibility persisted).
-  const presenceSave = useSettingSave(() => window.heygm.presence.get());
-  const notificationSave = useSettingSave(() => window.heygm.settings.getNotifications());
-  const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
-  const presence = presenceSave.value;
-  const notifications = notificationSave.value;
-  const [purgeArmed, setPurgeArmed] = useState(false);
-  const [purgedNote, setPurgedNote] = useState<string | null>(null);
+  if (isView(thisMac))
+    return thisMac.homeSettings ? <HomeLoginRow computer={thisMac.name} /> : null;
+  return (
+    <PresenceRow
+      field="startAtLogin"
+      title={m.settingsGeneralStartAtLogin()}
+      description={
+        runsByCommand(thisMac) ? m.settingsCommandStartAtLogin() : m.settingsStartAtLoginAbout()
+      }
+      before={false}
+    />
+  );
+}
+
+/** Only a Mac has a Dock (design skill readme, "Linux desktop conventions"). */
+export function ShowInDockRow() {
+  const thisMac = useShellStore((s) => s.thisMac);
+  if (isView(thisMac) || !thisDesktop().dock) return null;
+  return (
+    <PresenceRow
+      field="showInDock"
+      title={m.settingsGeneralShowInDock()}
+      description={null}
+      before={true}
+    />
+  );
+}
+
+export function NotificationsRow() {
+  const save = useSettingSave(() => window.heygm.settings.getNotifications());
+  useEffect(() => {
+    void save.refresh();
+  }, [save.refresh]);
+  return (
+    <SettingRow
+      id="notifications"
+      error={save.error}
+      title={m.settingsGeneralNotify()}
+      titleTag={<InfoMark words={m.settingsGeneralNotifyDescription()} />}
+      description={null}
+      control={
+        <Switch
+          aria-label={m.settingsGeneralNotify()}
+          checked={save.value ?? true}
+          disabled={save.value === null || save.saving}
+          onChange={(enabled) =>
+            void save.save(() => window.heygm.settings.setNotifications(enabled))
+          }
+        />
+      }
+    />
+  );
+}
+
+export function PurgeRow() {
+  const [armed, setArmed] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
   const [purging, setPurging] = useState(false);
-  const [purges, setPurges] = useState(0);
-  const purgeInFlight = useRef(false);
+  const inFlight = useRef(false);
   // Knowledge, where this build keeps it, goes with a purge: the row says so
   // before the first click (docs/knowledge.md).
-  const [purgesKnowledge, setPurgesKnowledge] = useState(false);
-
-  useEffect(() => {
-    if (!remote) void presenceSave.refresh();
-    void notificationSave.refresh();
-  }, [remote, presenceSave.refresh, notificationSave.refresh]);
-
+  const [takesKnowledge, setTakesKnowledge] = useState(false);
   useEffect(() => {
     let live = true;
     void window.heygm.retention
       .scope()
-      .then(({ knowledge }) => {
-        if (!live) return;
-        setPurgesKnowledge(knowledge);
-      })
+      .then(({ knowledge }) => live && setTakesKnowledge(knowledge))
       .catch(() => {});
     return () => {
       live = false;
     };
   }, []);
-
-  const saveNotifications = (enabled: boolean) => {
-    void notificationSave.save(() => window.heygm.settings.setNotifications(enabled));
-  };
-
-  const savePresence = (next: PresenceSettings, field: keyof PresenceSettings) => {
-    setPresenceField(field);
-    void presenceSave.save(async () => {
-      // Another window can change startup while General stays open here. A Dock press
-      // must not put back the login setting this window first read.
-      const current = await window.heygm.presence.get();
-      return window.heygm.presence.set({ ...current, [field]: next[field] });
-    });
-  };
-
   const purge = () => {
-    if (purgeInFlight.current) return;
-    if (!purgeArmed) {
-      setPurgeArmed(true);
+    if (inFlight.current) return;
+    if (!armed) {
+      setArmed(true);
       return;
     }
-    purgeInFlight.current = true;
+    inFlight.current = true;
     setPurging(true);
-    setPurgedNote(null);
+    setNote(null);
     void window.heygm.retention
       .purge()
-      .then(({ purgedTasks }) => {
-        setPurgedNote(purgedTasksText(purgedTasks));
-      })
-      .catch((caught) => {
-        const message = caught instanceof Error ? caught.message : String(caught);
-        setPurgedNote(message);
-      })
+      .then(({ purgedTasks }) => setNote(purgedTasksText(purgedTasks)))
+      .catch((caught) => setNote(caught instanceof Error ? caught.message : String(caught)))
       .finally(() => {
-        purgeInFlight.current = false;
+        inFlight.current = false;
         setPurging(false);
-        setPurgeArmed(false);
-        setPurges((count) => count + 1);
+        setArmed(false);
       });
   };
-
   return (
-    <div>
-      <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
-        {byCommand && <StopCommandRow />}
-        {remote && thisMac.homeSettings && <HomeLoginRow computer={thisMac.name} />}
-        {!remote && (
-          <SettingRow
-            id="start-at-login"
-            error={presenceField === "startAtLogin" ? presenceSave.error : null}
-            title={m.settingsGeneralStartAtLogin()}
-            description={byCommand ? m.settingsCommandStartAtLogin() : null}
-            control={
-              <Switch
-                aria-label={m.settingsGeneralStartAtLogin()}
-                checked={presence?.startAtLogin ?? false}
-                disabled={!presence || presenceSave.saving}
-                onChange={(checked) =>
-                  presence && savePresence({ ...presence, startAtLogin: checked }, "startAtLogin")
-                }
-              />
-            }
-          />
-        )}
-        {/* Only a Mac has a Dock (design skill readme, "Linux desktop conventions"). */}
-        {!remote && thisDesktop().dock && (
-          <SettingRow
-            id="show-in-dock"
-            error={presenceField === "showInDock" ? presenceSave.error : null}
-            title={m.settingsGeneralShowInDock()}
-            description={null}
-            control={
-              <Switch
-                aria-label={m.settingsGeneralShowInDock()}
-                checked={presence?.showInDock ?? true}
-                disabled={!presence || presenceSave.saving}
-                onChange={(checked) =>
-                  presence && savePresence({ ...presence, showInDock: checked }, "showInDock")
-                }
-              />
-            }
-          />
-        )}
-        <SettingRow
-          id="notifications"
-          error={notificationSave.error}
-          title={m.settingsGeneralNotify()}
-          titleTag={<InfoMark words={m.settingsGeneralNotifyDescription()} />}
-          description={null}
-          control={
-            <Switch
-              aria-label={m.settingsGeneralNotify()}
-              checked={notifications ?? true}
-              disabled={notifications === null || notificationSave.saving}
-              onChange={saveNotifications}
-            />
-          }
+    <SettingRow
+      id="purge-task-data"
+      title={m.settingsGeneralPurge()}
+      description={
+        note ??
+        (takesKnowledge
+          ? m.settingsGeneralPurgeDescriptionKnowledge()
+          : m.settingsGeneralPurgeDescription())
+      }
+      control={
+        // Only the armed press starts a purge, so only Confirm purge keeps
+        // room for Purging...: at rest that hidden room would centre
+        // Purge left of every other row's control on the right edge.
+        <Button
+          variant="danger"
+          onClick={purge}
+          pending={armed ? purging : undefined}
+          pendingLabel={m.settingsGeneralPurging()}
+        >
+          {armed ? m.settingsGeneralPurgeConfirm() : m.settingsGeneralPurgeButton()}
+        </Button>
+      }
+    />
+  );
+}
+
+/** The version, its updates and which ones arrive: an inner page of Basics. */
+export function VersionPage() {
+  const thisMac = useShellStore((s) => s.thisMac);
+  // On a computer that controls another, the GM's computer's update leads,
+  // and this computer only follows its version (INF-14651's plan).
+  if (isView(thisMac) && thisMac.homeUpdates)
+    return (
+      <div data-settings-rows="">
+        <HomeUpdateRow mac={thisMac} checks={thisMac.homeUpdateChecks === true} />
+        <HomeChannelRow
+          mac={thisMac}
+          changes={thisMac.homeUpdateChecks === true && thisMac.readOnly === null}
         />
-        <PrivateDetailsRow />
-        <DictationRow remote={remote} />
-        <SettingGroup>
-          <CrewActionsRow />
-          <HooksRow />
-          {(!remote || thisMac.homeSettings) && <YourPanelsRow />}
-          <KeptFilesRow remote={remote} purges={purges} />
-        </SettingGroup>
-        <SettingRow
-          id="purge-task-data"
-          title={m.settingsGeneralPurge()}
-          description={
-            purgedNote ??
-            (purgesKnowledge
-              ? m.settingsGeneralPurgeDescriptionKnowledge()
-              : m.settingsGeneralPurgeDescription())
-          }
-          control={
-            // Only the armed press starts a purge, so only Confirm purge keeps
-            // room for Purging...: at rest that hidden room would centre
-            // Purge left of every other row's control on the right edge.
-            <Button
-              variant={purgeArmed ? "danger" : "ghost"}
-              size="sm"
-              onClick={purge}
-              pending={purgeArmed ? purging : undefined}
-              pendingLabel={m.settingsGeneralPurging()}
-            >
-              {purgeArmed ? m.settingsGeneralPurgeConfirm() : m.settingsGeneralPurgeButton()}
-            </Button>
-          }
-        />
-        {/* On a computer that controls another's first mate, the row resets both (docs/reset.md). */}
-        {!remote ? <ResetRow /> : thisMac.homeResets && <ResetRow home={thisMac.name} />}
+        {/* A GM's computer from before followers were named: this computer's
+            own row says how it follows, never past that computer. */}
+        {thisMac.homeUpdateChecks !== true && <VersionRow />}
       </div>
-      <PlaytestSection />
-      <OrganizationSection />
-      <ClaudePolicySection />
-      <SharingSection />
-      {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
-      <CardLinksSection />
-      <LocalSeatSection />
-      <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
-        {/* On a computer that controls another, the first mate's computer's update
-            leads, and this computer only follows its version (INF-14651's plan). */}
-        {remote && thisMac.homeUpdates ? (
-          <>
-            <HomeUpdateRow mac={thisMac} checks={thisMac.homeUpdateChecks === true} />
-            <HomeChannelRow
-              mac={thisMac}
-              changes={thisMac.homeUpdateChecks === true && thisMac.readOnly === null}
-            />
-            {/* A first mate's computer from before followers were named: this
-                computer's own row says how it follows, never past that computer. */}
-            {thisMac.homeUpdateChecks !== true && <VersionRow />}
-          </>
-        ) : (
-          <>
-            <VersionRow />
-            <UpdateChannelRow />
-          </>
-        )}
-      </div>
+    );
+  return (
+    <div data-settings-rows="">
+      <VersionRow />
+      <UpdateChannelRow />
     </div>
   );
 }

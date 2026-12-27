@@ -9,7 +9,8 @@ import { launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { projectLine } from "./projects";
 import { expandDock, expectRecordBody, openGroup, pressRow, recordCard } from "./rails";
-import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import { pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * The approved tags plan's first piece (docs/task-tags.md): a project's page
@@ -43,9 +44,7 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
     const tagRow = (name: string) => tagsBox.locator("[data-project-tag]", { hasText: name });
     const openTags = async () => {
       await pressWindowKey(app, ",", ["meta"]);
-      const projectsTab = page.locator('[role="tab"][id$="-tab-projects"]');
-      await focusOn(projectsTab);
-      await pressKey(projectsTab, "Enter");
+      await openSettingsPlace(page, "projects", { keys: true });
       await pressKey(projectLine(page, "repo-harbour").getByRole("button"), "Enter");
       await expect(tagsBox).toBeVisible();
     };

@@ -48,6 +48,7 @@ import {
   UPDATE_RESUME_MARKER,
   updateResume,
 } from "../e2e/scenarios/updateResume";
+import { openSettingsPlace } from "../e2e/settingsPlaces";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
 import {
@@ -294,7 +295,7 @@ test("HeyGM on Windows updates itself from its channel, refusing a wrong checksu
       const row = page().locator('[data-setting="version"]').locator("..");
       if (!(await row.isVisible())) {
         await page().getByRole("button", { name: "Settings", exact: true }).click();
-        await page().getByRole("tab", { name: "General", exact: true }).click();
+        await openSettingsPlace(page(), "version");
       }
       await expect(row).toBeVisible();
       return row;

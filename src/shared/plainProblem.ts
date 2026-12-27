@@ -245,19 +245,19 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
  */
 // i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
 export const MERGE_HOLD_REFUSAL = {
-  captainWait: (reason: string) => `the crewmate is waiting on the captain: ${reason}`,
+  captainWait: (reason: string) => `the helper is waiting on the user: ${reason}`,
   openQuestion: (title: string) => `the open question "${title}" needs an answer`,
   storyNotReady: "the newest story is not ready at this version.",
   commitAfterCard: "another commit came after the merge card.",
-  parked: "the task is parked on the captain",
+  parked: "the task is parked on the user",
   allowance: "the task is waiting for your plan's allowance",
   scheduled: "the task is waiting for its scheduled continuation",
   reviewQuestions: "the review's open ",
   closed: "the task closed",
   settingsChanged: "its policies changed; recheck the current requirements before trying again",
   destinationChanged: "the requested destination does not match its current delivery policy",
-  crewmateWorking: "its crewmate is still working",
-  crewmateWorkingWait: "the crewmate is still working; wait for its report or interrupt it first.",
+  crewmateWorking: "its helper is still working",
+  crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
   offerChecking: "The current merge offer is being checked.",
   /** After whose approval it was, such as "the captain's". */
   approvalEnded: "merge approval ended",
@@ -344,7 +344,12 @@ const MERGE_HOLD_RULES: readonly WordedRule[] = [
 
 /** The hold a refused merge's own text names (`SettleOutcome.text`), as a catalog line, or undefined when it names none. */
 export function mergeHoldSaid(text: string): SaidPart | undefined {
-  const refusal = text.replace(/^Cannot merge(?: yet)?: /, "");
+  // A refusal saved before the words changed names the captain and the crewmate.
+  // i18n-exempt: read back from a saved refusal, never shown to a person
+  const refusal = text
+    .replace(/^Cannot merge(?: yet)?: /, "")
+    .replace(/\b(the|its) crewmate\b/g, "$1 helper")
+    .replace(/\bthe captain\b/g, "the user");
   return MERGE_HOLD_RULES.find((rule) => rule.test(refusal))?.line;
 }
 

@@ -226,7 +226,7 @@ describe("crewmate answerer compatibility", () => {
     priority: 10,
     title: "Keep a secret for Tidy the docs",
     meta: "Tidy the docs",
-    body: "<p>The crew asked to keep a secret.</p>",
+    body: "<p>The helpers asked to keep a secret.</p>",
     actions: [
       {
         id: "keep",

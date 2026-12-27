@@ -433,14 +433,18 @@ export function PanelsTab() {
                               >
                                 {title}
                               </span>
-                              {attribution !== null && (
+                              {attribution !== null && !keptLine && (
                                 <span
                                   style={{
                                     fontFamily: "var(--font-mono)",
                                     fontSize: "var(--text-xs)",
                                     color: "var(--fg-3)",
                                     whiteSpace: "nowrap",
-                                    flexShrink: 0,
+                                    // The panel's own name takes its room first; who made it gets what is left.
+                                    flex: "1 1 0",
+                                    minWidth: 0,
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
                                   }}
                                 >
                                   {attribution}
@@ -452,7 +456,8 @@ export function PanelsTab() {
                                 <span
                                   data-panels-state-words=""
                                   style={{
-                                    marginInlineStart: "auto",
+                                    // The list's own name takes its room first; these words get what is left.
+                                    flex: "1 1 0",
                                     fontSize: "var(--text-sm)",
                                     color: "var(--fg-3)",
                                     whiteSpace: "nowrap",

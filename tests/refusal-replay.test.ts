@@ -100,7 +100,7 @@ const transcript: Entry[] = [
           type: "text",
           text: "You are Claude Code, Anthropic's official CLI for Claude.",
         },
-        { type: "text", text: "You are a crewmate." },
+        { type: "text", text: "You are a helper." },
         { type: "text", text: "Project instructions." },
       ],
       tools: [
@@ -240,7 +240,7 @@ describe("the refusal replay's fork", () => {
 
   it("serves the session's own system prompt, the app's tools and effort from its last request", () => {
     const fork = forkAt(transcript, "served", FORK_ID);
-    expect(fork.system).toBe("You are a crewmate.\n\nProject instructions.");
+    expect(fork.system).toBe("You are a helper.\n\nProject instructions.");
     expect(fork.tools).toEqual([
       {
         name: "show_merge_card",

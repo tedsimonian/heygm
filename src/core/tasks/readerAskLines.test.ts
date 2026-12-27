@@ -89,7 +89,7 @@ async function replyTakenToMeter(f: Fixture, cardId: string, answers: CardAnswer
   await toolsOf(f.specs)
     .get("steer_crewmate")
     ?.execute("s1", { task_id: "meter", message: "hold until your fix lands" });
-  f.session.emitTurnEnd("Told the meter crewmate.");
+  f.session.emitTurnEnd("Told the meter helper.");
   f.session.resolveNextPrompt();
   await tick();
   const [ask] = f.tasks.capture.listAsks();
@@ -167,7 +167,7 @@ const KINDS = ["reader", "run", "run, row left", "ordinary"] as const;
  * card's reply reads exactly as saved.
  */
 it.each(BODIES.flatMap((each) => KINDS.map((kind) => ({ ...each, kind }))))(
-  "marks every reader word and no captain word in each reply shape on another task: $kind card, words $words",
+  "marks every reader word and no user word in each reply shape on another task: $kind card, words $words",
   async ({ body, kind }) => {
     const cards = BODIES.map(({ body }, index) => {
       const reader = { ...READER_CARD, id: `card-reader-${index}`, body };

@@ -27,7 +27,15 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { X_SEARCH_MARKER, xSearch } from "./scenarios/xSearch";
 import { launchSecrets } from "./secretsHarness";
 import { settingsSection } from "./settings";
-import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
+import { openSettingsPlace } from "./settingsPlaces";
+import {
+  focusOn,
+  pressKey,
+  pressWindowKey,
+  runFromSearch,
+  typeInto,
+  untilFocused,
+} from "./windowKeys";
 
 let launched: LaunchedApp | undefined;
 
@@ -188,12 +196,12 @@ test("X connects through the person's own app from its setup by keys, and its ro
     });
 
     // The captain's ruling on this change: Google's delete and X's are separate.
-    await test.step("the Data section deletes X content on its own row, and Google's row leaves it", async () => {
+    await test.step("Privacy deletes X content on its own row, and Google's row leaves it", async () => {
       await leaveSettings(page);
       await askFirstmate(page, X_SEARCH_MARKER);
-      await runFromSearch(app, page, "settings.integrations");
-      const data = tab.locator("[data-integrations-data]");
-      const rows = data.locator('[data-setting="delete-outside-data"]');
+      await pressWindowKey(app, ",", ["meta"]);
+      const privacy = await openSettingsPlace(page, "privacy", { keys: true });
+      const rows = privacy.locator('[data-setting="delete-outside-data"]');
       const google = rows.filter({ hasText: SAVED_OUTSIDE_DATA_WORDS.title([GOOGLE_DATA_KEPT]) });
       const xData = rows.filter({
         hasText: SAVED_OUTSIDE_DATA_WORDS.title([{ days: X_DATA_KEPT_DAYS, what: X_CONTENT }]),

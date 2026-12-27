@@ -17,7 +17,7 @@ export function nearCrew(): HTMLCanvasElement {
 export async function crewOnTable(): Promise<number> {
   await expect
     .poll(() => document.querySelector("canvas[data-cartridges]") !== null, {
-      message: "The crew's table is not painted yet",
+      message: "The helpers' table is not painted yet",
     })
     .toBe(true);
   const said = nearCrew().dataset.cartridges ?? "";
@@ -79,7 +79,7 @@ export async function pointAtCrewmate(): Promise<{ id: string; x: number; y: num
         placed = nearCrew().dataset.cartridgesAt?.split(" ")[0] ?? "";
         return placed;
       },
-      { message: "No crewmate's cartridge has landed on the table", timeout: 30_000 },
+      { message: "No helper's cartridge has landed on the table", timeout: 30_000 },
     )
     .toMatch(/./);
   const [id = "", at = ""] = placed.split(/:(?=[^:]*$)/);

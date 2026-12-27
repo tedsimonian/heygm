@@ -11,6 +11,7 @@ import { activityFrame, atRest, expandDock } from "./rails";
 import { unlessReplaced } from "./replacedPage";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * A computer out of reach when the first mate was reset (docs/reset.md,
@@ -66,6 +67,7 @@ test("a computer closed during a reset hears it was removed once it opens again"
       });
       const exited = new Promise<void>((done) => home.app.process().once("exit", () => done()));
       await home.page.getByRole("button", { name: "Settings" }).click();
+      await openSettingsPlace(home.page, "general", { item: "reset-heygm" });
       const row = settingRow(home.page, "reset-heygm");
       await row.getByRole("button", { name: m.settingsGeneralResetButton(), exact: true }).click();
       await row.getByRole("button", { name: m.settingsGeneralReset(), exact: true }).click();

@@ -25,6 +25,7 @@ import {
   settingRow,
   settingsFeedback,
 } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 import { setThemeViaSettings } from "./theme";
 
@@ -216,7 +217,7 @@ for (const theme of ["dark"] as const) {
       const unhandled: string[] = [];
       page.on("pageerror", (error) => unhandled.push(error.message));
       await setThemeViaSettings(page, theme, { close: false });
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "models");
       const routing = settingsFeedback(page, "model-pins");
       const models = modelsSection(page);
       await expect(models).toBeVisible();
@@ -237,7 +238,7 @@ for (const theme of ["dark"] as const) {
       const alwaysUse = alwaysUseSwitch(panel, selected.label);
       await refuseNext(app, "inf:settings:routing:set", false, REFUSAL, true);
       await alwaysUse.click();
-      await expect(models.getByRole("button", { name: /^Models/ })).toBeDisabled();
+      await expect(alwaysUse).toBeDisabled();
       await releaseSave(app);
       await assertRefusal(routing, REFUSAL);
       await expect(alwaysUse).not.toBeChecked();
@@ -273,6 +274,7 @@ for (const theme of ["dark"] as const) {
       for (const providerOnly of [false, true]) {
         await refuseNext(app, "inf:models:slots:reset");
         if (providerOnly) {
+          await openSettingsPlace(page, "accounts");
           await page
             .locator("[data-account-row]")
             .getByRole("button", { name: /actions$/ })
@@ -285,6 +287,7 @@ for (const theme of ["dark"] as const) {
         }
         await page.getByRole("button", { name: "Confirm reset", exact: true }).click();
         await assertRefusal(slotFeedback, REFUSAL);
+        if (providerOnly) await openModelsBoard(page);
         await expect(high.locator(`[data-model-row="${key}"]`)).toBeVisible();
       }
       await models.getByRole("button", { name: "Reset to starting levels", exact: true }).click();
@@ -381,7 +384,7 @@ for (const theme of ["dark"] as const) {
       }));
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Intelligence" }).click();
+      await openSettingsPlace(page, "accounts");
       expect(await page.evaluate(() => window.heygm.settings.getRouting())).toEqual(after.routing);
       await openModelsBoard(page);
       await expect(row).toBeVisible();
@@ -407,7 +410,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     const unhandled: string[] = [];
     page.on("pageerror", (error) => unhandled.push(error.message));
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "appearance", { item: "theme" });
     const theme = settingRow(page, "theme");
     const light = theme.getByRole("radio", { name: "Light", exact: true });
     const dark = theme.getByRole("radio", { name: "Dark", exact: true });
@@ -428,6 +431,7 @@ test("appearance refusals show the saved look again and say why beside the choic
 
     // The window wash is the Mac's: Settings offers it only beside the
     // Mac's window material.
+    if (THIS_DESKTOP.material) await openSettingsPlace(page, "appearance", { item: "window-wash" });
     const wash = settingRow(page, "window-wash");
     const slider = wash.getByRole("slider", { name: "Window wash" });
     const savedWash = (await savedLook(page)).washStrength ?? 0;
@@ -441,6 +445,7 @@ test("appearance refusals show the saved look again and say why beside the choic
       expect(await savedLook(page)).toMatchObject({ theme: "light", washStrength: savedWash });
     }
 
+    await openSettingsPlace(page, "appearance", { item: "size" });
     const size = settingRow(page, "size");
     const savedSize = (await savedLook(page)).size;
     const shown = await app.browserWindow(page);
@@ -462,7 +467,7 @@ test("appearance refusals show the saved look again and say why beside the choic
     expect((await savedLook(page)).size).toBe(savedSize);
 
     // The unit is a look choice too, told where it is chosen.
-    await page.getByRole("tab", { name: "Usage", exact: true }).click();
+    await openSettingsPlace(page, "used");
     const unit = page.getByRole("radiogroup", { name: "Show usage as", exact: true });
     await refuseNext(app, "inf:settings:appearance:set");
     await unit.getByRole("radio", { name: "Tokens", exact: true }).click();
@@ -474,7 +479,7 @@ test("appearance refusals show the saved look again and say why beside the choic
 
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    await openSettingsPlace(page, "appearance", { item: "theme" });
     await expect(light).toBeChecked();
     if (THIS_DESKTOP.material) await expect(slider).toHaveValue(String(savedWash));
     await expect(page.locator('[data-setting] [role="alert"]')).toHaveCount(0);

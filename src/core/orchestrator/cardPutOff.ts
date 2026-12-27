@@ -48,7 +48,7 @@ export function putOffRefusal(facts: PutOffFacts): string | undefined {
     return "puts_off, settles and signs_off are three endings; pass only one.";
   if (facts.answersMessage === undefined)
     // i18n-exempt: a refusal served only to the author's model
-    return "puts_off needs answers_message, naming the captain's message that asks to see the card later.";
+    return "puts_off needs answers_message, naming the user's message that asks to see the card later.";
   // i18n-exempt: a refusal served only to the author's model
   if (facts.interim)
     return "puts_off takes the card away until its moment, so it is never an interim line.";
@@ -64,18 +64,18 @@ export function putOffRefusal(facts: PutOffFacts): string | undefined {
     card.actions.some((action) => action.effect?.kind === "host")
   )
     // i18n-exempt: a refusal served only to the author's model
-    return "this card is the app's own step, whose Not now is the captain's to press; answer in the thread without puts_off.";
+    return "this card is the app's own step, whose Not now is the user's to press; answer in the thread without puts_off.";
   if (
     card.actions.some((action) => mergeEffectOf(action) !== undefined) &&
     standingAuthorization(record?.delivery) !== undefined
   )
     // i18n-exempt: a refusal served only to the author's model
-    return "the app is merging this change on the captain's approval, so the card stays while it runs; answer in the thread without puts_off.";
+    return "the app is merging this change on the user's approval, so the card stays while it runs; answer in the thread without puts_off.";
   if (facts.waitingOn !== facts.answersMessage) {
     // i18n-exempt: a refusal served only to the author's model
     return facts.waitingOn === undefined
-      ? "no message of the captain's waits on this card, so nothing asks to put it off."
-      : `puts_off answers only the captain's message this card waits on (${facts.waitingOn}).`;
+      ? "no message of the user's waits on this card, so nothing asks to put it off."
+      : `puts_off answers only the user's message this card waits on (${facts.waitingOn}).`;
   }
   return undefined;
 }

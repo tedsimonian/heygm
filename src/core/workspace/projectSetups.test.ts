@@ -84,7 +84,7 @@ describe("a proposed folder", () => {
     expect(refusal).toContain(`No folder exists at ${missing}.`);
     expect(refusal).toContain(`- ${meter}\n`);
     expect(refusal).toContain(
-      `- ${managedPath} (already one of the captain's projects, repo_id repo-meter-web)`,
+      `- ${managedPath} (already one of the user's projects, repo_id repo-meter-web)`,
     );
     expect(refusal).toContain(
       "Choose folder action (effect kind open, target projects, folder true)",
@@ -103,7 +103,8 @@ describe("a proposed folder", () => {
 });
 
 describe("the setup card for a folder that brings runbooks", () => {
-  const LINE = "Its files bring 2 runbooks, which arrive off; Settings, Runbooks turns each on.";
+  const LINE =
+    "Its files bring 2 runbooks, which arrive off; Settings, GM and helpers turns each on.";
 
   const bodyWith = async (
     runbooksIn: (path: string) => Promise<number>,
@@ -148,7 +149,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     );
     expect(body).toContain(LINE);
     expect(body).toContain(
-      "Its files bring 1 panel, which arrives off; Settings, Panels turns it on.",
+      "Its files bring 1 panel, which arrives off; Settings, Look and sound turns it on.",
     );
     expect(
       await bodyWith(

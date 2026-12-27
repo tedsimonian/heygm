@@ -13,6 +13,7 @@ import { promptInput } from "./prompt";
 import { startedLine, taskKey } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 
 /**
  * Reset HeyGM (docs/reset.md; the captain's ask that a reset button in
@@ -79,6 +80,7 @@ function heygmSettings(repo: string, userDataDir: string) {
 
 async function openGeneral(page: Page) {
   await page.getByRole("button", { name: "Settings" }).click();
+  await openSettingsPlace(page, "general", { item: "reset-heygm" });
   await expect(settingRow(page, "reset-heygm")).toBeVisible();
 }
 

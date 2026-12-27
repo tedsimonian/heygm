@@ -103,7 +103,7 @@
   "updateUpToDate": "Up to date on {channel}.",
   "updateUpdatingButton": "Updating…",
   "updateViewRelease": "View release",
-  "updateWindowsChannelNotPutBack": "HeyGM could not put back the update channel it followed before, so check the channel in Settings → General.",
+  "updateWindowsChannelNotPutBack": "HeyGM could not put back the update channel it followed before, so check the channel in Settings → Version and updates.",
   "updateWindowsInstallFailed": "The installer stopped before it finished, so this copy was kept.",
   "updateWindowsNoCopy": "HeyGM could not open again after its update. Download the installer from {page} and run it; your tasks and settings are kept.",
   "updateWindowsShutdownTimeout": "HeyGM took more than five minutes to close, so the update stopped and nothing was installed.",

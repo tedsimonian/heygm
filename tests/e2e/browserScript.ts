@@ -220,7 +220,7 @@ export function toolAnswers(messages: ReturnType<typeof providerMessages>, from 
 /** The first sentence of an answer, as a report quotes it. */
 export function firstSentence(text: string | undefined): string {
   const passage =
-    (text ?? "").split("\n").find((line) => line.startsWith("The captain returned control")) ??
+    (text ?? "").split("\n").find((line) => line.startsWith("The user returned control")) ??
     (text ?? "").match(/^did: (.*)$/m)?.[1] ??
     text;
   return (passage ?? "").split("\n")[0]?.split(/(?<=[.:])\s/)[0] ?? "";

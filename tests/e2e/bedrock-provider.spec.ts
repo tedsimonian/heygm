@@ -52,6 +52,7 @@ import {
   startBedrockStandIn,
 } from "./scenarios/bedrock";
 import { settingsSection } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards, showCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -264,7 +265,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     // reply costs $0.0165 at the listed prices, so the amount has cents.
     // Opening Settings can serve one more check, so the amount is read again.
     await runFromSearch(launched.app, page, "settings.open");
-    await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    await openSettingsPlace(page, "accounts");
     const drawn = settingsSection(page, "subscriptions").locator(
       `[data-account-row="${account.id}"] [data-account-spend="${account.id}"]`,
     );
@@ -315,7 +316,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     ).resolves.toEqual(mockSeat);
     await expect(promptInput(page)).toBeEnabled();
     const decisionTitle = "Fallback decision check";
-    const pinnedTitle = "Withheld Bedrock crew check";
+    const pinnedTitle = "Withheld Bedrock helper check";
     const dispatch = async (title: string, pin?: string) => {
       const words = `Please ${CLASSIFY_CHORE_MARKER} for ${title}.`;
       await waitForFirstmateIdle(page);
@@ -411,7 +412,7 @@ test("a Bedrock account sent through the organization's own address names it on 
       gateway.calls.some((call) => call.model === BEDROCK_MODEL && call.check && call.signed),
     ).toBe(true);
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     await expect(
       page.getByText(m.settingsSubscriptionsSentThrough({ host }), { exact: false }),
     ).toBeVisible();
@@ -509,7 +510,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     const accountId = rows.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.id;
     if (!accountId) throw new Error("The connected profile has no account row.");
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     const signIn = page
       .locator(`[data-account-row="${accountId}"]`)
       .getByRole("button", { name: "Sign in", exact: true });
@@ -577,7 +578,7 @@ test("shared AWS recovery restores successful regions and keeps a denied region 
       );
     const { page } = launched;
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-    await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
+    await openSettingsPlace(page, "accounts", { keys: true });
     expect(await outcomes()).toEqual({
       models: [DENIED_BEDROCK_MODEL],
       restored: "signed_out",

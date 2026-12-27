@@ -17,6 +17,7 @@ import { expectClearOf, intersects, type Rect, resizeWindow, within } from "./la
 import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, hideRecord, recordCard } from "./rails";
 import { settingRow } from "./settings";
+import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 function crewTargets(page: import("@playwright/test").Page) {
@@ -317,7 +318,7 @@ function twoProjectFixture(peers?: DeviceGrant[]): string {
       worktreeDir,
       deviceId: ids[computer],
       sessionFile: ids[computer] ? `placed-${id}.jsonl` : undefined,
-      outcome: "Waiting for the captain.",
+      outcome: "Waiting for the user.",
     });
   }
   db.close();
@@ -441,7 +442,7 @@ test("grouping the crew animation by project or not at all, and back by computer
         .toEqual(["shop", "website"]);
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "look");
       const row = settingRow(page, "crew-grouping");
       const choice = (name: string) => row.getByRole("radio", { name, exact: true });
       await expect(choice("By project")).toBeChecked();
@@ -477,7 +478,7 @@ test("grouping the crew animation by project or not at all, and back by computer
       await expect(projectGroups).toHaveCount(0);
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      await openSettingsPlace(page, "look");
       await expect(choice("No grouping")).toBeChecked();
       await pressKey(choice("No grouping"), "ArrowRight");
       await expect(choice("By computer")).toBeChecked();

@@ -8,6 +8,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { dockTitle, feedLine } from "./rails";
+import { openSettingsPlace } from "./settingsPlaces";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
@@ -45,7 +46,7 @@ async function operations(page: Page): Promise<string[]> {
 /** The wash slider moved through `strengths`, one saved step each, as a drag moves it. */
 async function dragWash(page: Page, strengths: number[]): Promise<void> {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await openSettingsPlace(page, "look");
   const slider = page.getByRole("slider", { name: "Window wash" });
   for (const strength of strengths) {
     await slider.fill(String(strength));
@@ -108,7 +109,7 @@ test("a drag of the window wash is one Activity line and one change, also after 
       actor: "firstmate",
       text: wash.done({ strength: 30 }),
     })?.text;
-    if (!firstmate) throw new Error("Firstmate's change writes no line");
+    if (!firstmate) throw new Error("GM's change writes no line");
     await expect(feedLine(page, firstmate)).toBeVisible({ timeout: 30_000 });
     await waitForFirstmateIdle(page);
     await dragWash(page, [70]);

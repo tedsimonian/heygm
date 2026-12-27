@@ -108,7 +108,7 @@ async function stillOpen(page: Page): Promise<void> {
  */
 async function movedLine(page: Page): Promise<string> {
   const model = await page.evaluate(() => window.heygm.settings.getFirstmateModel());
-  if (!model) throw new Error("Firstmate has no model.");
+  if (!model) throw new Error("GM has no model.");
   return seatMovedLine(
     { provider: catalogEntry(model.provider)?.name ?? model.provider, model: model.id },
     { carried: false },

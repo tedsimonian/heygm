@@ -153,7 +153,7 @@ export class OwnWindow {
     if (!this.window) return "no-window";
     if (!this.takesPanelCaptures())
       throw new Error(
-        "HeyGM's window on this computer is older than its first mate and cannot photograph a panel; quit HeyGM and open it again",
+        "HeyGM's window on this computer is older than its GM and cannot photograph a panel; quit HeyGM and open it again",
       );
     const { picture } = await this.ask(
       { kind: "capture-panel", ...input },

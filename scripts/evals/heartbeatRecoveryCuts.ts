@@ -30,7 +30,7 @@ export const failedStarts: Cut = {
     },
   },
   reports: [
-    [-196, "PLAN", "The captain approved building both repair parts after the base approval."],
+    [-196, "PLAN", "The user approved building both repair parts after the base approval."],
     [
       -194,
       "FIRST",

@@ -173,7 +173,7 @@
   "accountsCustomApiContextFor": "Jetons de contexte pour {name}",
   "accountsCustomApiCrewUse": "L’usage de ces modèles par les assistants se règle dans le tableau Modèles, plus bas dans Intelligence.",
   "accountsCustomApiCrewUseRemote": "L’usage de ces modèles par les assistants se règle dans le tableau Modèles, plus bas dans Intelligence. Un modèle d’ici ne fonctionne que sur {who}.",
-  "accountsCustomApiCrewUseSettings": "L’usage de ces modèles par les assistants se règle dans le tableau Modèles des Réglages, sous Intelligence.",
+  "accountsCustomApiCrewUseSettings": "L’usage de ces modèles par les assistants se règle dans le tableau Modèles des Réglages, sous IA et dépenses.",
   "accountsCustomApiDestinationMixed": "HeyGM ne peut pas envoyer à cette adresse. Le DNS a répondu {answered}. Ces réponses pointent vers plusieurs types de réseau.",
   "accountsCustomApiDestinationMixedNever": "HeyGM ne peut pas envoyer à cette adresse. Le DNS a répondu {answered}. Ces réponses pointent vers plusieurs types de réseau. HeyGM ne fait aucune exception pour une réponse qui pointe vers {here}, une adresse lien-local ou une adresse de métadonnées cloud.",
   "accountsCustomApiDestinationRefused": "HeyGM ne peut pas envoyer à cette adresse : elle pointe vers une adresse réservée, ou vers plusieurs types de réseau.",

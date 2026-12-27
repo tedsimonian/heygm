@@ -1616,8 +1616,9 @@
     "settings/appearance": [
       {
         "on": [
-          "ar-XB settings/appearance",
-          "pl settings/appearance"
+          "ar-XB settings/basics",
+          "en-XA settings/basics",
+          "pl settings/basics"
         ],
         "issues": [
           "span vertical overflow",
@@ -1630,20 +1631,14 @@
       },
       {
         "on": [
-          "en-XA settings/appearance"
+          "en-XA settings/themes"
         ],
         "issues": [
           "span text: Catppuccin Frappé",
           "span text: Catppuccin Latte",
           "span text: Rosé Pine",
           "span text: Rosé Pine Dawn",
-          "span text: Rosé Pine Moon",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: Rosé Pine Moon"
         ]
       }
     ],
@@ -1668,51 +1663,30 @@
       },
       {
         "on": [
-          "en-XA settings/automation"
+          "en-XA settings/jobs"
         ],
         "issues": [
           "span text: <local time>"
         ]
       }
     ],
-    "settings/devices": [
-      {
-        "on": [
-          "en-XA settings/devices"
-        ],
-        "issues": [
-          "fm-devices-name text: Sam's Mac mini"
-        ]
-      }
-    ],
     "settings/general": [
       {
         "on": [
-          "ar-XB settings/general",
-          "pl settings/general"
+          "ar-XB settings/version",
+          "en-XA settings/version",
+          "pl settings/version"
         ],
         "issues": [
-          "data-settings-section horizontal overflow",
-          "data-sharing-section horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
           "div vertical overflow",
           "div vertical overflow"
         ]
       },
       {
         "on": [
-          "en-XA settings/general"
+          "en-XA settings/accounts"
         ],
         "issues": [
-          "data-settings-section horizontal overflow",
-          "data-sharing-section horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div vertical overflow",
-          "div vertical overflow",
           "input placeholder: qwen3:8b"
         ]
       }
@@ -1720,7 +1694,7 @@
     "settings/integrations": [
       {
         "on": [
-          "en-XA settings/integrations"
+          "en-XA settings/links"
         ],
         "issues": [
           "span text: Atlassian",
@@ -1739,7 +1713,7 @@
     "settings/keyboard": [
       {
         "on": [
-          "en-XA settings/keyboard"
+          "en-XA settings/keyboard-voice"
         ],
         "issues": [
           "data-grouped-pill text: Emacs",
@@ -1754,13 +1728,22 @@
     "settings/panels": [
       {
         "on": [
-          "ar-XB settings/panels",
-          "pl settings/panels"
+          "ar-XB settings/keep-open"
         ],
         "issues": [
           "data-panels-state-words horizontal overflow",
           "data-panels-state-words horizontal overflow",
+          "data-panels-state-words horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/keep-open"
+        ],
+        "issues": [
           "data-panels-state-words horizontal overflow",
+          "kbd text: P",
+          "kbd text: Space",
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow"
@@ -1768,18 +1751,12 @@
       },
       {
         "on": [
-          "en-XA settings/panels"
+          "pl settings/keep-open"
         ],
         "issues": [
           "data-panels-state-words horizontal overflow",
           "data-panels-state-words horizontal overflow",
           "data-panels-state-words horizontal overflow",
-          "data-panels-state-words horizontal overflow",
-          "kbd text: P",
-          "kbd text: Space",
-          "span horizontal overflow",
-          "span horizontal overflow",
-          "span horizontal overflow",
           "span horizontal overflow"
         ]
       }
@@ -1787,8 +1764,8 @@
     "settings/projects": [
       {
         "on": [
-          "ar-XB settings/projects",
-          "pl settings/projects"
+          "ar-XB settings/games",
+          "pl settings/games"
         ],
         "issues": [
           "data-projects-folder-path horizontal overflow"
@@ -1796,7 +1773,7 @@
       },
       {
         "on": [
-          "en-XA settings/projects"
+          "en-XA settings/games"
         ],
         "issues": [
           "data-projects-folder-path horizontal overflow",
@@ -1807,7 +1784,7 @@
       {
         "platform": "mac",
         "on": [
-          "pl settings/projects"
+          "pl settings/games"
         ],
         "issues": [
           "input horizontal overflow"
@@ -1817,7 +1794,7 @@
     "settings/secrets": [
       {
         "on": [
-          "en-XA settings/secrets"
+          "en-XA settings/keys-kept"
         ],
         "issues": [
           "p text: Protected storage is not enabled in this build."
@@ -1827,8 +1804,8 @@
     "settings/subscriptions": [
       {
         "on": [
-          "ar-XB settings/subscriptions",
-          "pl settings/subscriptions"
+          "ar-XB settings/accounts",
+          "pl settings/accounts"
         ],
         "issues": [
           "fm-tab-strip vertical overflow"
@@ -1836,7 +1813,7 @@
       },
       {
         "on": [
-          "en-XA settings/subscriptions"
+          "en-XA settings/accounts"
         ],
         "issues": [
           "fm-connect-chip-note text: API key",
@@ -1858,7 +1835,7 @@
       {
         "platform": "linux",
         "on": [
-          "en-XA settings/subscriptions"
+          "en-XA settings/accounts"
         ],
         "issues": [
           "data-connect-install text: Install Antigravity CLI",

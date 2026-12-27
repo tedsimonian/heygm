@@ -24,7 +24,7 @@ describe("the directions Settings lists as letting a write go", () => {
         id,
         scope,
         text: `Reply on issues in ${scope} once a fix merged.`,
-        reason: "The captain said so in their own words.",
+        reason: "The user said so in their own words.",
         ...(heard ? { heard: { from: "turn" as const } } : {}),
       });
     add("meter-replies", METER.id, true);

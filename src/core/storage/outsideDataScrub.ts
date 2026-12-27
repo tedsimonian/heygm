@@ -113,7 +113,7 @@ export function withoutOutsideWords(text: string, at: number): string {
     text,
     {
       due: () => true,
-      note: (label) => `[${label} words from outside, kept only in the crewmate's conversation]`,
+      note: (label) => `[${label} words from outside, kept only in the helper's conversation]`,
     },
     at,
   ).value;

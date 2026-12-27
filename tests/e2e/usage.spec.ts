@@ -378,7 +378,7 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
     await test.step("Choose models goes to the Models board", async () => {
       await openUsageNumbers(app, page);
       await pressKey(usage.adviceAction("model", "models"), "Enter");
-      await expect(page.locator('[aria-controls="fm-subs-models-panel"]')).toBeFocused();
+      await expect(page.locator("#fm-subs-models-panel :focus")).toHaveCount(1);
     });
 
     await test.step("Set a cost limit goes to the limit in Settings", async () => {

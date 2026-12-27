@@ -17,6 +17,7 @@ import { addStandInPayload } from "../helpers/standInFirstmate";
 import { startDemo } from "./demo";
 import {
   addByAddress,
+  addDevice,
   BUILDER,
   linkInTab,
   openDevices,
@@ -92,7 +93,7 @@ for (const operation of ["download", "fallback"] as const) {
         const { page } = app;
         const thisVersion = await app.app.evaluate(({ app: electron }) => electron.getVersion());
         await openDevices(page);
-        await pressKey(page.locator('[data-device-add="mac"]'), "Enter");
+        await addDevice(page, "mac", { keys: true });
         await pressKey(
           page.getByRole("button", { name: "Run a command there", exact: true }),
           "Enter",

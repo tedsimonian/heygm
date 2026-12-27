@@ -115,7 +115,7 @@ export function answerChangedEvent(options: {
     // i18n-exempt: the agents' English label; Settings shows the catalog's words for it
     label: "Its answer changes",
     // i18n-exempt: served to the first mate in English
-    description: `The app makes one read on its own tick and tells when its answer changes, listing the lines the answer added and how many went. ${options.reads} tell is any (the default) or new, which tells only an answer that added lines; burst is wait-15 (the default), which waits 15 minutes after a run before looking again, or every. The first look only finds its place. A read that would ask the captain saves as a draft for the captain to turn on; a read that is off is refused.`,
+    description: `The app makes one read on its own tick and tells when its answer changes, listing the lines the answer added and how many went. ${options.reads} tell is any (the default) or new, which tells only an answer that added lines; burst is wait-15 (the default), which waits 15 minutes after a run before looking again, or every. The first look only finds its place. A read that would ask the user saves as a draft for the user to turn on; a read that is off is refused.`,
     every: options.every,
     ...(options.shared ? { shared: true as const } : {}),
     filters: [...options.filters, WATCH_TELL_FILTER, WATCH_BURST_FILTER],

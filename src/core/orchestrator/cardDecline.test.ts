@@ -123,7 +123,7 @@ describe("the app's Decline", () => {
       /Decline or a choice[\s\S]*reply[\s\S]*Decline ends it/,
     );
     expect(() => h.supervisor.cards.close(card.id, { kind: "firstmate" })).not.toThrow(
-      /captain dismisses/i,
+      /user dismisses/i,
     );
     const prompts = h.crewmate.promptCalls.length;
     const words = "INF-9001 already moved the launch to the full checklist";

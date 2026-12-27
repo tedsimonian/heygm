@@ -34,13 +34,13 @@ import { ENDED_STAYS, EndedCards } from "./endedCards";
 
 fakeCrewTimersEachTest();
 
-const TITLE = "Plan: how a program starts its crewmates";
-const REASON = "Your words went to the first mate, who starts planning crewmates.";
+const TITLE = "Plan: how a program starts its helpers";
+const REASON = "Your words went to the GM, who starts planning helpers.";
 
 const PLAN = {
   id: "program-starts-plan",
   title: TITLE,
-  body: "<p>I recommend a program start each crewmate through the first mate, so every start is on the record.</p>",
+  body: "<p>I recommend a program start each helper through the GM, so every start is on the record.</p>",
   asking: true,
   actions: [
     { id: "approve", label: "Approve and build", default: true },
@@ -52,12 +52,12 @@ async function planUp() {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate);
   const { taskId } = await h.supervisor.intake.commission({
-    title: "Plan how a program starts its crewmates",
-    intent: intentOf("plan how a program starts its crewmates"),
+    title: "Plan how a program starts its helpers",
+    intent: intentOf("plan how a program starts its helpers"),
   });
   await tick();
   const spec = h.specs[0];
-  if (!spec?.onCard || !spec.onCloseCard || !spec.onReply) throw new Error("no crewmate doors");
+  if (!spec?.onCard || !spec.onCloseCard || !spec.onReply) throw new Error("no helper doors");
   await spec.onCard(PLAN);
   // The card reaches the stage when its crewmate's turn ends.
   await endTurn(crewmate, taskId, "I put up the plan card.");
@@ -76,7 +76,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
   it("stays on the views' stack, ended with its reason and one Close, while the record closes it", async () => {
     const h = await planUp();
     h.supervisor.cards.seen(h.card.id, h.card.offerId as string);
-    h.supervisor.cardActions.replyToCard(h.card.id, "start a planning crewmate for this");
+    h.supervisor.cardActions.replyToCard(h.card.id, "start a planning helper for this");
     h.spec.onReply?.({
       cardId: h.card.id,
       text: "That is your GM's job; I passed your words on.",
@@ -149,7 +149,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     const h = await planUp();
     h.supervisor.cards.seen(h.card.id, h.card.offerId as string);
     await h.spec.onCloseCard?.({ cardId: h.card.id, reason: REASON });
-    const words = "Start the planning crewmate after the release";
+    const words = "Start the planning helper after the release";
 
     h.supervisor.pressNote(h.card.id, undefined, { answers: withAnythingElse([], words) });
     await tick();
@@ -184,9 +184,9 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
       answersMessage: asked,
     });
 
-    expect(receipt).toContain(`It answers the captain's message ${asked}.`);
+    expect(receipt).toContain(`It answers the user's message ${asked}.`);
     // The ended card is on the captain's stack, so the receipt never says they cannot see the line (INF-15559's review).
-    expect(receipt).not.toContain("The captain cannot see your line");
+    expect(receipt).not.toContain("The user cannot see your line");
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
       who: "crewmate",
       text: "Your GM starts it.",
@@ -244,10 +244,10 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     const { tools, supervisor } = await firstmateSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
-      if (!found) throw new Error(`the first mate has no ${name}`);
+      if (!found) throw new Error(`the GM has no ${name}`);
       return found;
     };
-    const reason = "The crewmate on this task answered it under its own card.";
+    const reason = "The helper on this task answered it under its own card.";
     await tool("emit_card").run({
       id: "meter-plan",
       title: "The meter reads kWh",
@@ -258,7 +258,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
       ],
     } as never);
     const card = supervisor.cards.shown("card-fm-meter-plan");
-    if (!card?.offerId) throw new Error("the first mate's card did not go up");
+    if (!card?.offerId) throw new Error("the GM's card did not go up");
     supervisor.cards.seen(card.id, card.offerId);
 
     const { text } = await tool("close_card").run({ card_id: card.id, reason } as never);

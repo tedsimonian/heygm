@@ -8,12 +8,11 @@ import { useSettingSave } from "./useSettingSave";
 const keyOf = ({ provider, id }: StoryModelRef) => JSON.stringify([provider, id]);
 
 /** Which connected model writes for the story (docs/story.md, "The writing model"). */
-export function StoryWriterRow({ accountsKey }: { accountsKey: string }) {
+export function StoryWriterRow() {
   const save = useSettingSave(() => window.heygm.story.writer());
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a sign-in or sign-out changes the list
   useEffect(() => {
     void save.refresh();
-  }, [save.refresh, accountsKey]);
+  }, [save.refresh]);
   const view = save.value;
   const picked = view?.picked ?? null;
   const listed = view?.models.some((model) => picked && keyOf(model) === keyOf(picked));
