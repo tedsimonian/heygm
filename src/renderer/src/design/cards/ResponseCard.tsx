@@ -382,11 +382,14 @@ export function ResponseCard({
                     style={{ height: ICON_BUTTON_SIZE, marginInlineEnd: -HEAD_GAP }}
                   />
                 )}
-                {kindChip && (
-                  <Badge tone={k.tone} dot style={{ flexShrink: 0 }}>
-                    {k.label}
-                  </Badge>
-                )}
+                {kindChip &&
+                  (kind === "decision" ? (
+                    <span data-card-asks="">{m.cardAsksYou()}</span>
+                  ) : (
+                    <Badge tone={k.tone} dot style={{ flexShrink: 0 }}>
+                      {k.label}
+                    </Badge>
+                  ))}
                 {reviewFinding && (
                   <Badge tone="warn" style={{ flexShrink: 0 }}>
                     {m.cardReviewFinding()}

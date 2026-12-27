@@ -931,6 +931,7 @@
         <item quantity="many">Czeka jeszcze %1$s wywołań</item>
         <item quantity="other">Czeka jeszcze %1$s wywołania</item>
     </plurals>
+    <string name="cardAsksYou">Twój GM pyta</string>
     <string name="cardBodyDrawingsOff">Ta karta jest zbyt duża, aby uruchomić jej rysunki, więc są wyłączone. Jej tekst i obrazy znajdziesz poniżej.</string>
     <string name="cardBodyFailed">Zbyt wiele kart z rysunkami jest otwartych, aby narysować tę.</string>
     <string name="cardBodyFrameTitle">Treść karty „%1$s”</string>
@@ -11651,6 +11652,24 @@
     <string name="shellDiagnosticsRetry">Kliknij ponownie „Wyłącz” lub „OK”, aby zapisać swój wybór.</string>
     <string name="shellDiagnosticsSaving">Zapisywanie...</string>
     <string name="shellDiagnosticsTurnOff">Wyłącz</string>
+    <string name="shellFactFinished">Gotowe: %1$s</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="one">Czeka na ciebie: %1$s</item>
+        <item quantity="few">Czeka na ciebie: %1$s</item>
+        <item quantity="many">Czeka na ciebie: %1$s</item>
+        <item quantity="other">Czeka na ciebie: %1$s</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="one">Problemy: %1$s</item>
+        <item quantity="few">Problemy: %1$s</item>
+        <item quantity="many">Problemy: %1$s</item>
+        <item quantity="other">Problemy: %1$s</item>
+    </plurals>
+    <string name="shellFactWorking">W toku: %1$s</string>
+    <string name="shellFacts">Teraz</string>
+    <string name="shellFinishedClear">Wyczyść wszystko</string>
+    <string name="shellFinishedEmpty">Nic nowego nie jest gotowe.</string>
+    <string name="shellFinishedTitle">Gotowe</string>
     <string name="shellGateBack">Gdzie mieszkam</string>
     <string name="shellGateChoiceAnother">Inny komputer</string>
     <string name="shellGateChoiceAnotherSub">Pozwól mi działać na innym komputerze. Sterujesz mną stąd.</string>
@@ -11694,6 +11713,10 @@
     <string name="shellMainMessageConnectFirst">Najpierw połącz subskrypcję</string>
     <string name="shellMainMessagePickingKey">Ustawienia czekają na klawisz dyktowania</string>
     <string name="shellMainMessageRecording">Trwa nagrywanie</string>
+    <string name="shellNav">Twoje studio</string>
+    <string name="shellNavFind">Znajdź</string>
+    <string name="shellNavPath">Droga</string>
+    <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc anuluje · inny klawisz działa jak zwykle</string>
     <string name="shellNextKeysLabel">Następne klawisze</string>
     <string name="shellNextKeysThen">potem</string>
@@ -11791,6 +11814,31 @@
     <string name="shellVoiceNotNow">Nie teraz</string>
     <string name="shellVoiceOpenSettings">Otwórz Ustawienia systemowe</string>
     <string name="shellVoiceOpenWindowsSettings">Otwórz Ustawienia systemu Windows</string>
+    <string name="shellWorkAllAreas">Wszystkie obszary</string>
+    <string name="shellWorkAnswer">Odpowiedz</string>
+    <string name="shellWorkArea">Pokaż jeden obszar</string>
+    <string name="shellWorkBoard">Otwórz tablicę zadań</string>
+    <string name="shellWorkCommandWords">zadania, aktywność, praca, lista, pomocnicy</string>
+    <string name="shellWorkEmpty">Nie ma jeszcze pracy.</string>
+    <string name="shellWorkEmptyArea">Nikt teraz nie pracuje nad: %1$s.</string>
+    <string name="shellWorkEmptyHow">Powiedz GM, co zrobić, a praca pojawi się tutaj.</string>
+    <string name="shellWorkHere">Cała praca jest już otwarta.</string>
+    <string name="shellWorkLater">Na później</string>
+    <string name="shellWorkLog">Wszystko, co się wydarzyło</string>
+    <string name="shellWorkMore">Pokaż jeszcze %1$s</string>
+    <string name="shellWorkNeedsYou">Czeka na ciebie</string>
+    <string name="shellWorkOpen">Otwórz tę pracę</string>
+    <string name="shellWorkOpenAll">Zobacz całą pracę</string>
+    <string name="shellWorkProblems">Problemy</string>
+    <string name="shellWorkShowAllAreas">Pokaż wszystkie obszary</string>
+    <string name="shellWorkStepJoined">Dodane do gry</string>
+    <string name="shellWorkStepReviewed">Sprawdzone przez drugiego pomocnika</string>
+    <string name="shellWorkStepSaved">Praca zapisana</string>
+    <string name="shellWorkStepTested">Testy zaliczone</string>
+    <string name="shellWorkSteps">Zrobione kroki</string>
+    <string name="shellWorkTitle">Cała praca</string>
+    <string name="shellWorkWaiting">Czeka</string>
+    <string name="shellWorkWorking">W toku</string>
     <string name="starAskButton">Dodaj gwiazdkę na GitHubie</string>
     <string name="starAskLabel">Otwarte oprogramowanie</string>
     <string name="starAskWords">HeyGM to otwarte oprogramowanie. Jeśli ci się przydaje, gwiazdka na GitHubie pomoże trafić na nie kolejnym osobom.</string>
@@ -12529,6 +12577,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">Użycie procesora niedostępne</string>
     <string name="uiTaskResourceUseUnavailable">Użycie niedostępne</string>
+    <string name="uiView">Widok</string>
+    <string name="uiViewReset">Resetuj widok</string>
+    <string name="uiViewZoomIn">Powiększ</string>
+    <string name="uiViewZoomOut">Pomniejsz</string>
     <string name="uiVoiceAbandon">Porzuć</string>
     <string name="uiVoiceAccept">Zaakceptuj</string>
     <string name="uiVoiceHint">pisz albo naciśnij lub przytrzymaj prawy ⌥, żeby mówić</string>

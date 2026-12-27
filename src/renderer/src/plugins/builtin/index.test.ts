@@ -4,7 +4,7 @@ import { READ_NAMES } from "@shared/reads";
 import { APP_PANEL_FOLDERS } from "@shared/surfaces";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../../app/store";
-import { resetShell, settle } from "../../app/storeTestKit";
+import { LISTS_OPEN, resetShell, settle } from "../../app/storeTestKit";
 import { FramedPanelBody, type FramedPanelContent } from "../../personal/FramedPanelBody";
 import { orderSettingsSections, PluginHost, placeSidePanels } from "../host";
 import {
@@ -97,7 +97,7 @@ describe("the built-in plugin", () => {
   it("docks the feed on the left rail and Tasks at the bottom right, each an ordinary folder", () => {
     const host = appLikeHost();
     registerBuiltinPlugin(host);
-    const placed = placeSidePanels(host.sidePanels.list());
+    const placed = placeSidePanels(host.sidePanels.list(), LISTS_OPEN);
     expect(placed.left.map((panel) => [panel.id, panel.title, panel.size])).toEqual([
       ["activity", "Activity", "content"],
     ]);
@@ -195,10 +195,9 @@ describe("the built-in plugin", () => {
     ]);
     expect(open.declaredReads(BUILTIN_PLUGIN_ID)).not.toContain("knowledge.graph");
     // Under Tasks on the right rail.
-    expect(placeSidePanels(open.sidePanels.list()).right.map((panel) => panel.id)).toEqual([
-      "now",
-      "knowledge",
-    ]);
+    expect(
+      placeSidePanels(open.sidePanels.list(), LISTS_OPEN).right.map((panel) => panel.id),
+    ).toEqual(["now", "knowledge"]);
   });
 });
 

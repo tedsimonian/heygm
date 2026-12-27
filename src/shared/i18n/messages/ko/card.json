@@ -68,6 +68,7 @@
     "plural": "count",
     "other": "호출 {count}개가 더 기다립니다"
   },
+  "cardAsksYou": "GM의 질문",
   "cardBodyDrawingsOff": "이 카드는 너무 커서 그림을 실행할 수 없어 그림을 껐어요. 글과 사진은 아래에 있어요.",
   "cardBodyFailed": "그림이 있는 카드가 너무 많이 열려 있어서 이 카드를 그릴 수 없어요.",
   "cardBodyFrameTitle": "{title} 본문",

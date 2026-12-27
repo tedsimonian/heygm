@@ -1,4 +1,8 @@
+import { createContext, useContext, useState } from "react";
 import { useRestLabelWith } from "./restLabel";
+
+/** The name a switch takes when it has none of its own: a settings row lends its title. */
+export const SwitchNameContext = createContext<string | undefined>(undefined);
 
 export type SwitchProps = {
   checked?: boolean;
@@ -33,6 +37,12 @@ export function Switch({
   off = false,
   note,
 }: SwitchProps) {
+  const rowName = useContext(SwitchNameContext);
+  // A switch is often held while its change saves. Turned off for real it
+  // would drop the keyboard's place on the page, so while it has the focus it
+  // is only marked off.
+  const [focused, setFocused] = useState(false);
+  const held = disabled && focused;
   const restLabel = useRestLabelWith<HTMLButtonElement>(note, { fact: true }, {});
   const labelNode = label && (
     <span
@@ -59,10 +69,12 @@ export function Switch({
         type="button"
         role="switch"
         aria-checked={checked ?? false}
-        aria-label={ariaLabel ?? label}
-        aria-disabled={off || undefined}
+        aria-label={ariaLabel ?? label ?? rowName}
+        aria-disabled={off || held || undefined}
         aria-description={note}
-        disabled={disabled}
+        disabled={disabled && !held}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={() => setFocused(false)}
         tabIndex={tabIndex}
         onClick={() => !disabled && !off && onChange?.(!checked)}
         style={{

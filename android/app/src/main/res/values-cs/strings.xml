@@ -931,6 +931,7 @@
         <item quantity="many">Čeká ještě %1$s volání</item>
         <item quantity="other">Čeká ještě %1$s volání</item>
     </plurals>
+    <string name="cardAsksYou">Váš GM se ptá</string>
     <string name="cardBodyDrawingsOff">Tato karta je příliš velká na to, aby spustila své kresby, proto jsou vypnuté. Její text a obrázky najdete níže.</string>
     <string name="cardBodyFailed">Je otevřeno příliš mnoho karet s kresbami, takže tuto nelze vykreslit.</string>
     <string name="cardBodyFrameTitle">Obsah karty %1$s</string>
@@ -11651,6 +11652,24 @@
     <string name="shellDiagnosticsRetry">Volbu uložíte, když znovu zkusíte „Vypnout“ nebo „OK“.</string>
     <string name="shellDiagnosticsSaving">Ukládá se...</string>
     <string name="shellDiagnosticsTurnOff">Vypnout</string>
+    <string name="shellFactFinished">Hotovo: %1$s</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="one">Čeká na vás: %1$s</item>
+        <item quantity="few">Čeká na vás: %1$s</item>
+        <item quantity="many">Čeká na vás: %1$s</item>
+        <item quantity="other">Čeká na vás: %1$s</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="one">Problémy: %1$s</item>
+        <item quantity="few">Problémy: %1$s</item>
+        <item quantity="many">Problémy: %1$s</item>
+        <item quantity="other">Problémy: %1$s</item>
+    </plurals>
+    <string name="shellFactWorking">Pracuje: %1$s</string>
+    <string name="shellFacts">Právě teď</string>
+    <string name="shellFinishedClear">Vymazat vše</string>
+    <string name="shellFinishedEmpty">Nic nového není hotové.</string>
+    <string name="shellFinishedTitle">Hotovo</string>
     <string name="shellGateBack">Kde budu žít</string>
     <string name="shellGateChoiceAnother">Jiný počítač</string>
     <string name="shellGateChoiceAnotherSub">Nechte mě běžet na jiném počítači. Ovládat mě budete odsud.</string>
@@ -11694,6 +11713,10 @@
     <string name="shellMainMessageConnectFirst">Nejdřív připojte předplatné</string>
     <string name="shellMainMessagePickingKey">Nastavení čeká na klávesu pro diktování</string>
     <string name="shellMainMessageRecording">Probíhá nahrávání</string>
+    <string name="shellNav">Vaše studio</string>
+    <string name="shellNavFind">Najít</string>
+    <string name="shellNavPath">Cesta</string>
+    <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc zruší · jiná klávesa funguje jako obvykle</string>
     <string name="shellNextKeysLabel">Další klávesy</string>
     <string name="shellNextKeysThen">potom</string>
@@ -11791,6 +11814,31 @@
     <string name="shellVoiceNotNow">Teď ne</string>
     <string name="shellVoiceOpenSettings">Otevřít Nastavení systému</string>
     <string name="shellVoiceOpenWindowsSettings">Otevřít Nastavení Windows</string>
+    <string name="shellWorkAllAreas">Všechny oblasti</string>
+    <string name="shellWorkAnswer">Odpovědět</string>
+    <string name="shellWorkArea">Zobrazit jednu oblast</string>
+    <string name="shellWorkBoard">Otevřít nástěnku úkolů</string>
+    <string name="shellWorkCommandWords">úkoly, aktivita, práce, seznam, pomocníci</string>
+    <string name="shellWorkEmpty">Zatím žádná práce.</string>
+    <string name="shellWorkEmptyArea">Na oblasti %1$s teď nikdo nepracuje.</string>
+    <string name="shellWorkEmptyHow">Řekněte svému GM, co má vytvořit, a práce se ukáže tady.</string>
+    <string name="shellWorkHere">Veškerá práce už je otevřená.</string>
+    <string name="shellWorkLater">Na později</string>
+    <string name="shellWorkLog">Vše, co se stalo</string>
+    <string name="shellWorkMore">Zobrazit další: %1$s</string>
+    <string name="shellWorkNeedsYou">Čeká na vás</string>
+    <string name="shellWorkOpen">Otevřít tuto práci</string>
+    <string name="shellWorkOpenAll">Zobrazit veškerou práci</string>
+    <string name="shellWorkProblems">Problémy</string>
+    <string name="shellWorkShowAllAreas">Zobrazit všechny oblasti</string>
+    <string name="shellWorkStepJoined">Přidáno do hry</string>
+    <string name="shellWorkStepReviewed">Zkontroloval druhý pomocník</string>
+    <string name="shellWorkStepSaved">Práce uložena</string>
+    <string name="shellWorkStepTested">Testy prošly</string>
+    <string name="shellWorkSteps">Hotové kroky</string>
+    <string name="shellWorkTitle">Veškerá práce</string>
+    <string name="shellWorkWaiting">Čeká</string>
+    <string name="shellWorkWorking">Pracuje se</string>
     <string name="starAskButton">Dát hvězdičku na GitHubu</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">Aplikace HeyGM je open source. Pokud je pro vás užitečná, hvězdička na GitHubu pomůže, aby ji objevilo víc lidí.</string>
@@ -12529,6 +12577,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">Vytížení procesoru není k dispozici</string>
     <string name="uiTaskResourceUseUnavailable">Vytížení není k dispozici</string>
+    <string name="uiView">Pohled</string>
+    <string name="uiViewReset">Obnovit pohled</string>
+    <string name="uiViewZoomIn">Přiblížit</string>
+    <string name="uiViewZoomOut">Oddálit</string>
     <string name="uiVoiceAbandon">Zahodit</string>
     <string name="uiVoiceAccept">Přijmout</string>
     <string name="uiVoiceHint">pište, nebo pro mluvení stiskněte či podržte pravý ⌥</string>

@@ -148194,6 +148194,10 @@
                 "maxLength": 64
               }
             }
+          },
+          "newsAsCards": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -148365,6 +148369,10 @@
                     "maxLength": 64
                   }
                 }
+              },
+              "newsAsCards": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -148543,6 +148551,10 @@
                 "maxLength": 64
               }
             }
+          },
+          "newsAsCards": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -150724,6 +150736,10 @@
                     "maxLength": 64
                   }
                 }
+              },
+              "newsAsCards": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -218493,6 +218509,10 @@
                     "maxLength": 64
                   }
                 }
+              },
+              "newsAsCards": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [

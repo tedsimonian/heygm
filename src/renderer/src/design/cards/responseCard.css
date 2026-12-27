@@ -1,0 +1,28 @@
+/* A card at rest shows its question and one way out. Pointing at it, finding
+   in it and its size come forward with the pointer or the keyboard; a touch
+   screen, which has neither, always shows them. */
+@media (hover: hover) {
+  [data-card-corner] > :not([data-card-leave]),
+  [data-card-corner] > [data-card-menu] > *,
+  .inf-reply-pill [data-reply-key] {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  [data-response-card]:not(:hover, :has(:focus-visible), :has([aria-expanded="true"]))
+    [data-card-corner]
+    > :not([data-card-leave], [data-card-menu]),
+  [data-response-card]:not(:hover, :has(:focus-visible), :has([aria-expanded="true"]))
+    [data-card-corner]
+    > [data-card-menu]
+    > *,
+  .inf-reply-pill:not(:hover) [data-reply-key] {
+    opacity: 0;
+  }
+}
+
+/* Who asks, in words, where other cards wear their kind as a chip. */
+[data-card-asks] {
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}

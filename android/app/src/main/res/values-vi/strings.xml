@@ -817,6 +817,7 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">Còn %1$s lệnh gọi nữa đang chờ</item>
     </plurals>
+    <string name="cardAsksYou">GM của bạn hỏi</string>
     <string name="cardBodyDrawingsOff">Thẻ này quá lớn để chạy phần hình vẽ nên phần hình vẽ đã tắt. Chữ và ảnh của thẻ ở bên dưới.</string>
     <string name="cardBodyFailed">Đang mở quá nhiều thẻ có hình vẽ nên không thể vẽ thẻ này.</string>
     <string name="cardBodyFrameTitle">Nội dung %1$s</string>
@@ -10673,6 +10674,18 @@
     <string name="shellDiagnosticsRetry">Hãy nhấn Tắt hoặc OK lại để lưu lựa chọn của bạn.</string>
     <string name="shellDiagnosticsSaving">Đang lưu…</string>
     <string name="shellDiagnosticsTurnOff">Tắt</string>
+    <string name="shellFactFinished">%1$s đã xong</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="other">%1$s việc cần bạn</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="other">%1$s vấn đề</item>
+    </plurals>
+    <string name="shellFactWorking">%1$s đang làm</string>
+    <string name="shellFacts">Ngay lúc này</string>
+    <string name="shellFinishedClear">Xóa hết</string>
+    <string name="shellFinishedEmpty">Chưa có gì mới hoàn thành.</string>
+    <string name="shellFinishedTitle">Đã xong</string>
     <string name="shellGateBack">Nơi tôi hoạt động</string>
     <string name="shellGateChoiceAnother">Máy tính khác</string>
     <string name="shellGateChoiceAnotherSub">Để tôi chạy trên máy tính khác. Bạn điều khiển tôi từ đây.</string>
@@ -10713,6 +10726,10 @@
     <string name="shellMainMessageConnectFirst">Hãy kết nối gói đăng ký trước</string>
     <string name="shellMainMessagePickingKey">Cài đặt đang chờ phím nhập giọng nói</string>
     <string name="shellMainMessageRecording">Đang có bản ghi đang chạy</string>
+    <string name="shellNav">Studio của bạn</string>
+    <string name="shellNavFind">Tìm</string>
+    <string name="shellNavPath">Lộ trình</string>
+    <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc hủy · phím khác hoạt động như bình thường</string>
     <string name="shellNextKeysLabel">Phím tiếp theo</string>
     <string name="shellNextKeysThen">rồi</string>
@@ -10804,6 +10821,31 @@
     <string name="shellVoiceNotNow">Để sau</string>
     <string name="shellVoiceOpenSettings">Mở Cài đặt hệ thống</string>
     <string name="shellVoiceOpenWindowsSettings">Mở Cài đặt Windows</string>
+    <string name="shellWorkAllAreas">Mọi mảng</string>
+    <string name="shellWorkAnswer">Trả lời</string>
+    <string name="shellWorkArea">Hiện một mảng</string>
+    <string name="shellWorkBoard">Mở bảng công việc</string>
+    <string name="shellWorkCommandWords">công việc, hoạt động, danh sách, trợ lý</string>
+    <string name="shellWorkEmpty">Chưa có công việc nào.</string>
+    <string name="shellWorkEmptyArea">Hiện chưa ai làm %1$s.</string>
+    <string name="shellWorkEmptyHow">Nói với GM điều bạn muốn làm, công việc sẽ hiện ở đây.</string>
+    <string name="shellWorkHere">Mọi công việc đã mở sẵn.</string>
+    <string name="shellWorkLater">Để sau</string>
+    <string name="shellWorkLog">Mọi điều đã xảy ra</string>
+    <string name="shellWorkMore">Hiện thêm %1$s</string>
+    <string name="shellWorkNeedsYou">Cần bạn</string>
+    <string name="shellWorkOpen">Mở công việc này</string>
+    <string name="shellWorkOpenAll">Xem mọi công việc</string>
+    <string name="shellWorkProblems">Vấn đề</string>
+    <string name="shellWorkShowAllAreas">Hiện mọi mảng</string>
+    <string name="shellWorkStepJoined">Đã thêm vào trò chơi</string>
+    <string name="shellWorkStepReviewed">Trợ lý thứ hai đã kiểm tra</string>
+    <string name="shellWorkStepSaved">Đã lưu công việc</string>
+    <string name="shellWorkStepTested">Đã qua kiểm thử</string>
+    <string name="shellWorkSteps">Các bước đã xong</string>
+    <string name="shellWorkTitle">Mọi công việc</string>
+    <string name="shellWorkWaiting">Đang chờ</string>
+    <string name="shellWorkWorking">Đang làm</string>
     <string name="starAskButton">Tặng sao trên GitHub</string>
     <string name="starAskLabel">Mã nguồn mở</string>
     <string name="starAskWords">HeyGM là phần mềm mã nguồn mở. Nếu bạn thấy ứng dụng hữu ích, một ngôi sao trên GitHub sẽ giúp nhiều người biết đến hơn.</string>
@@ -11446,6 +11488,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">Không có số liệu về bộ xử lý</string>
     <string name="uiTaskResourceUseUnavailable">Không có số liệu về mức dùng</string>
+    <string name="uiView">Khung nhìn</string>
+    <string name="uiViewReset">Đặt lại khung nhìn</string>
+    <string name="uiViewZoomIn">Phóng to</string>
+    <string name="uiViewZoomOut">Thu nhỏ</string>
     <string name="uiVoiceAbandon">Hủy bỏ</string>
     <string name="uiVoiceAccept">Chấp nhận</string>
     <string name="uiVoiceHint">nhập chữ, hoặc nhấn giữ phím ⌥ phải để nói</string>

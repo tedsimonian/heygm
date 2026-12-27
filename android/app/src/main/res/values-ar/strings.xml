@@ -1007,6 +1007,7 @@
         <item quantity="many">ينتظر %1$s استدعاءً آخر</item>
         <item quantity="other">ينتظر %1$s استدعاء آخر</item>
     </plurals>
+    <string name="cardAsksYou">يسألك GM</string>
     <string name="cardBodyDrawingsOff">هذه البطاقة أكبر من أن تُشغَّل رسومها، لذا أُوقفت. كلماتها وصورها في الأسفل.</string>
     <string name="cardBodyFailed">توجد بطاقات مفتوحة كثيرة فيها رسوم، فلا يمكن رسم هذه البطاقة.</string>
     <string name="cardBodyFrameTitle">نص %1$s</string>
@@ -12303,6 +12304,28 @@
     <string name="shellDiagnosticsRetry">اضغط «إيقاف» أو «حسنًا» مجددًا لحفظ اختيارك.</string>
     <string name="shellDiagnosticsSaving">جارٍ الحفظ...</string>
     <string name="shellDiagnosticsTurnOff">إيقاف</string>
+    <string name="shellFactFinished">اكتمل: %1$s</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="zero">بانتظارك: %1$s</item>
+        <item quantity="one">بانتظارك: %1$s</item>
+        <item quantity="two">بانتظارك: %1$s</item>
+        <item quantity="few">بانتظارك: %1$s</item>
+        <item quantity="many">بانتظارك: %1$s</item>
+        <item quantity="other">بانتظارك: %1$s</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="zero">مشكلات: %1$s</item>
+        <item quantity="one">مشكلات: %1$s</item>
+        <item quantity="two">مشكلات: %1$s</item>
+        <item quantity="few">مشكلات: %1$s</item>
+        <item quantity="many">مشكلات: %1$s</item>
+        <item quantity="other">مشكلات: %1$s</item>
+    </plurals>
+    <string name="shellFactWorking">قيد العمل: %1$s</string>
+    <string name="shellFacts">الآن</string>
+    <string name="shellFinishedClear">مسح الكل</string>
+    <string name="shellFinishedEmpty">لا جديد مكتمل.</string>
+    <string name="shellFinishedTitle">مكتمل</string>
     <string name="shellGateBack">أين أسكن</string>
     <string name="shellGateChoiceAnother">حاسوب آخر</string>
     <string name="shellGateChoiceAnotherSub">دعني أعمل على حاسوب آخر. وتتحكم بي من هنا.</string>
@@ -12348,6 +12371,10 @@
     <string name="shellMainMessageConnectFirst">اربط اشتراكًا أولًا</string>
     <string name="shellMainMessagePickingKey">الإعدادات بانتظار مفتاح الإملاء</string>
     <string name="shellMainMessageRecording">يجري تسجيل الآن</string>
+    <string name="shellNav">الاستوديو الخاص بك</string>
+    <string name="shellNavFind">بحث</string>
+    <string name="shellNavPath">المسار</string>
+    <string name="shellNavStudio">الاستوديو</string>
     <string name="shellNextKeysHint">Esc للإلغاء · أي مفتاح آخر يعمل كالمعتاد</string>
     <string name="shellNextKeysLabel">المفاتيح التالية</string>
     <string name="shellNextKeysThen">ثم</string>
@@ -12449,6 +12476,31 @@
     <string name="shellVoiceNotNow">ليس الآن</string>
     <string name="shellVoiceOpenSettings">فتح إعدادات النظام</string>
     <string name="shellVoiceOpenWindowsSettings">فتح إعدادات Windows</string>
+    <string name="shellWorkAllAreas">كل المجالات</string>
+    <string name="shellWorkAnswer">أجب عنه</string>
+    <string name="shellWorkArea">عرض مجال واحد</string>
+    <string name="shellWorkBoard">فتح لوحة المهام</string>
+    <string name="shellWorkCommandWords">مهام، نشاط، عمل، قائمة، مساعدون</string>
+    <string name="shellWorkEmpty">لا عمل بعد.</string>
+    <string name="shellWorkEmptyArea">لا أحد يعمل على %1$s الآن.</string>
+    <string name="shellWorkEmptyHow">أخبر الـ GM بما تريد صنعه، وسيظهر العمل هنا.</string>
+    <string name="shellWorkHere">كل العمل مفتوح بالفعل.</string>
+    <string name="shellWorkLater">لاحقًا</string>
+    <string name="shellWorkLog">كل ما حدث</string>
+    <string name="shellWorkMore">عرض %1$s أخرى</string>
+    <string name="shellWorkNeedsYou">بانتظارك</string>
+    <string name="shellWorkOpen">فتح هذا العمل</string>
+    <string name="shellWorkOpenAll">عرض كل العمل</string>
+    <string name="shellWorkProblems">مشكلات</string>
+    <string name="shellWorkShowAllAreas">عرض كل المجالات</string>
+    <string name="shellWorkStepJoined">أضيف إلى اللعبة</string>
+    <string name="shellWorkStepReviewed">راجعه مساعد ثانٍ</string>
+    <string name="shellWorkStepSaved">تم حفظ العمل</string>
+    <string name="shellWorkStepTested">نجحت الاختبارات</string>
+    <string name="shellWorkSteps">الخطوات المنجزة</string>
+    <string name="shellWorkTitle">كل العمل</string>
+    <string name="shellWorkWaiting">في الانتظار</string>
+    <string name="shellWorkWorking">قيد العمل</string>
     <string name="starAskButton">ضع نجمة على GitHub</string>
     <string name="starAskLabel">مفتوح المصدر</string>
     <string name="starAskWords">HeyGM مفتوح المصدر. إذا وجدته مفيدًا، فإن نجمة على GitHub تساعد المزيد من الناس على اكتشافه.</string>
@@ -13251,6 +13303,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">استهلاك المعالج غير متاح</string>
     <string name="uiTaskResourceUseUnavailable">الاستهلاك غير متاح</string>
+    <string name="uiView">العرض</string>
+    <string name="uiViewReset">إعادة ضبط العرض</string>
+    <string name="uiViewZoomIn">تكبير</string>
+    <string name="uiViewZoomOut">تصغير</string>
     <string name="uiVoiceAbandon">التخلي</string>
     <string name="uiVoiceAccept">قبول</string>
     <string name="uiVoiceHint">اكتب، أو اضغط على ⌥ الأيمن أو استمر بالضغط للتحدث</string>

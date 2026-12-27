@@ -367,6 +367,7 @@ ten of them with rules HeyGM added (`resources/runbooks/game-craft/CREDITS.md`).
 Its crew section and its `game-map` skill hold what a crewmate does with a game's own checks (`docs/game-map.md`).
 Its `game-code` skill holds the facts for choosing a game's coding language.
 Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
+Its `game-techniques` skill holds how to choose the way a system works, and `scripts/sketch.mjs` in it draws what each choice gives the player.
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.
 Its guide points to the workspace-owned `personal-panel/parts/lesson/` template; executable panel source is not inside the runbook's guidance skill.
 It declares ongoing work and a requested intelligence rather than a special task kind.

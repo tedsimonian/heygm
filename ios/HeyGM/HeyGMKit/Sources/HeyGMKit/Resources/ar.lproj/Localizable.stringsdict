@@ -7827,6 +7827,54 @@
       <string>%1$ld صوت حتى الآن. صوّت لترى كيف توزعت.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>one</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>two</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>few</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>many</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>other</key>
+      <string>بانتظارك: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>مشكلات: %1$ld</string>
+      <key>one</key>
+      <string>مشكلات: %1$ld</string>
+      <key>two</key>
+      <string>مشكلات: %1$ld</string>
+      <key>few</key>
+      <string>مشكلات: %1$ld</string>
+      <key>many</key>
+      <string>مشكلات: %1$ld</string>
+      <key>other</key>
+      <string>مشكلات: %1$ld</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
