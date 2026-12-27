@@ -67,7 +67,14 @@ export function LinesField({
   );
 }
 
-/** A native select that acts on a pick and goes back to its own words: Tab reaches it, a letter finds a row. */
+/** Keys that change a closed select's choice at once on Windows and Linux. */
+const PICKS_AT_ONCE = /^(Arrow(Up|Down|Left|Right)|Home|End|Page(Up|Down)|\S)$/u;
+
+/**
+ * A native select that acts on a pick and goes back to its own words. A key
+ * that would pick from the closed list opens it instead, so looking through
+ * the choices never acts on one (WCAG 3.2.2, On Input).
+ */
 export function PickSelect({
   label,
   choices,
@@ -83,6 +90,12 @@ export function PickSelect({
       aria-label={label}
       value=""
       disabled={choices.length === 0}
+      onKeyDown={(event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (!PICKS_AT_ONCE.test(event.key)) return;
+        event.preventDefault();
+        event.currentTarget.showPicker();
+      }}
       onChange={(event) => onPick(event.target.value)}
     >
       <option value="">{label}</option>

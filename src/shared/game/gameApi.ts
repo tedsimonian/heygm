@@ -1,8 +1,9 @@
 import type { EditorListing, EditorSave, EditorSaved, EditorView } from "../editors/editor";
 import type { GameWay } from "./answers";
 import type { GameDecision, GameNotebookView } from "./notebook";
+import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
-import type { GameListing, GameStart, GameView, PathChange } from "./path";
+import type { FoundGame, GameListing, GameStart, GameView, PathChange, PathStepId } from "./path";
 
 /** `window.heygm.game`: the path from an idea to a finished game (docs/game-path.md) and its editors. */
 export type GameApi = {
@@ -20,6 +21,20 @@ export type GameApi = {
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Hands a small change to a plain model, in the person's own words. */
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
+  /**
+   * Opens the game on the computer HeyGM runs on: one task's build, or the
+   * newest there is. A game with a path counts it for `step`, or for the step
+   * it is in; a project without one answers null.
+   */
+  play: (repoId: string, of: { step?: PathStepId; taskId?: string }) => Promise<GameView | null>;
+  /** Whether `play` has something to open. */
+  playable: (repoId: string, taskId: string | null) => Promise<boolean>;
+  /** New answers to a question, from the person's own model, when no listed one fits. */
+  freshChoices: (repoId: string, ask: FreshAsk) => Promise<FreshChoice[]>;
+  /** What a folder on this computer says about the game in it; nothing is written. */
+  look: (path: string) => Promise<FoundGame>;
+  /** A picture of the game to show; null for another kind of file. */
+  picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
   /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
   addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
   /** The editors of every game's own systems (docs/game-editors.md). */

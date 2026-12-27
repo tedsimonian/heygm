@@ -24,6 +24,15 @@ const FOLDER = "game";
 const JOURNEY = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
 const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
+/** What a window can show of a file, by its ending. */
+const SHOWN: Partial<Record<string, string>> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+};
+const SHOWN_MAX_BYTES = 8 * 1024 * 1024;
 
 type Read =
   | { kind: "none" }
@@ -43,6 +52,8 @@ export class GamePaths {
     private readonly deps: {
       repos: { list(): RepoView[]; get(id: string): RepoView | undefined };
       now?: () => Date;
+      /** Whether there is something of this game to play now (`gamePlay.ts`). */
+      playable?: (repo: RepoView) => Promise<boolean>;
       /** Told after a game's folder is written, so its notebook knows the project is a game. */
       written?: (repoId: string) => Promise<void>;
     },
@@ -64,7 +75,8 @@ export class GamePaths {
         const { name, step, answers, startedAt } = found.journey;
         const engine = answers.engine?.kind === "listed" ? answers.engine.id : null;
         const past = { startedAt, picks: picksOf(answers) };
-        return { repoId: repo.id, name, step, engine, past, problem: null };
+        const playable = await this.playable(repo);
+        return { repoId: repo.id, name, step, engine, past, ...playable, problem: null };
       }),
     );
     return read.filter((game) => game !== null);
@@ -89,6 +101,10 @@ export class GamePaths {
     return this.inTurn(repoId, async (repo) => {
       const before = this.journeyOf(await this.read(repo));
       const after = applyChange(before, change, this.now());
+      const gone = before.pictures.find((picture) => picture.file === change.removePicture);
+      // Only the copy in the game goes; the person's own file stays where it is.
+      if (gone)
+        await fs.rm(join(await this.folder(repo, "art"), basename(gone.file)), { force: true });
       return this.write(repo, after, change.step !== undefined || change.leave === true);
     });
   }
@@ -113,6 +129,18 @@ export class GamePaths {
       const picture = { file, mine, at: this.now() };
       return this.write(repo, { ...journey, pictures: [...journey.pictures, picture] }, false);
     });
+  }
+
+  /** A picture of the game to show, or null for another kind of file or one too big to show. */
+  async picture(repoId: string, file: string): Promise<{ type: string; data: string } | null> {
+    const repo = this.project(repoId);
+    const { pictures } = this.journeyOf(await this.read(repo));
+    const type = SHOWN[extname(file).toLowerCase()];
+    if (!type || !pictures.some((picture) => picture.file === file)) return null;
+    const path = join(await this.folder(repo, "art"), basename(file));
+    const stat = await fs.lstat(path).catch(() => null);
+    if (!stat?.isFile() || stat.size > SHOWN_MAX_BYTES) return null;
+    return { type, data: (await fs.readFile(path)).toString("base64") };
   }
 
   private now(): string {
@@ -214,7 +242,19 @@ export class GamePaths {
         ownPages.push(name);
     }
     const changed = await git(repo.path, ["status", "--porcelain", "--", FOLDER]).catch(() => "?");
-    return { repoId: repo.id, folder, journey, ownPages, kept: changed === "" };
+    return {
+      repoId: repo.id,
+      folder,
+      journey,
+      ownPages,
+      kept: changed === "",
+      ...(await this.playable(repo)),
+    };
+  }
+
+  private async playable(repo: RepoView): Promise<{ playable?: boolean }> {
+    const playable = await this.deps.playable?.(repo).catch(() => false);
+    return playable === undefined ? {} : { playable };
   }
 
   /**

@@ -58,10 +58,12 @@ import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
+import type { FreshChoices } from "./game/freshChoices";
 import type { GameEditors } from "./game/gameEditors";
 import type { GameMemories } from "./game/gameMemories";
 import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
+import type { GamePlay } from "./game/gamePlay";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
@@ -304,6 +306,9 @@ export type CoreServices = {
   gamePaths: GamePaths;
   /** The editors of each game's own systems (docs/game-editors.md). */
   gameEditors: GameEditors;
+  gamePlay: GamePlay;
+  /** New answers to a question of the path, when none it lists fits (docs/game-path.md, "Your own answer"). */
+  freshChoices: FreshChoices;
   gameMemories: GameMemories;
   /** Each game's notebook of decisions (docs/game-notebook.md). */
   gameNotebook: GameNotebook;

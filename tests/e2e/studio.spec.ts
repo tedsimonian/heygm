@@ -62,6 +62,13 @@ test("the studio shows one question, then the facts, and each opens what it says
       await pressKey(chip, "Enter");
       const tray = page.getByRole("dialog", { name: "Finished" });
       for (const news of STUDIO.news) await expect(tray.getByText(news)).toBeVisible();
+      const row = (at: number) => tray.locator("[data-open-row]").nth(at);
+      await expect(row(0)).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await expect(row(1)).toBeFocused();
+      // Tab stays inside: the two buttons under the rows, Close, then the rows again.
+      for (let i = 0; i < 4; i += 1) await page.keyboard.press("Tab");
+      await expect(row(0)).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(tray).toHaveCount(0);
       await expect(chip).toBeFocused();

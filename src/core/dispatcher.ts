@@ -6,6 +6,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import { computerPresenceOf } from "@shared/devices";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
+import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -73,6 +74,7 @@ import {
   withMovedAccount,
 } from "./forge/projectAccountChoice";
 import { firstVersionTask } from "./game/firstVersion";
+import { lookAtGame } from "./game/gamePlay";
 import { smallChangeTask } from "./game/smallChange";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
@@ -198,6 +200,12 @@ function refuse(words: string): () => never {
   return () => {
     throw new Error(words);
   };
+}
+
+/** A game's project, by its own id or by the project id a task carries. */
+function gameRepo({ repos, tasks }: CoreServices, id: string) {
+  const known = [id, ...tasks.projects.repositoriesOf(id).map((member) => member.id)];
+  return known.map((one) => repos.get(one)).find((repo) => repo?.kind === "project");
 }
 
 export type CoreDispatcherOptions = {
@@ -563,6 +571,24 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       });
       return { taskId };
     },
+    "inf:game:play": async (repoId, { step, taskId }) => {
+      const repo = gameRepo(services, repoId);
+      if (!repo) throw new Error(m.gameProjectGone());
+      await services.gamePlay.play(repo, taskId);
+      const game = (await services.gamePaths.list()).find((one) => one.repoId === repo.id);
+      const played = step ?? game?.step;
+      return played
+        ? services.gamePaths.change(repo.id, { played: { step: played, how: "here" } })
+        : null;
+    },
+    "inf:game:playable": async (repoId, taskId) => {
+      const repo = gameRepo(services, repoId);
+      return repo !== undefined && (await services.gamePlay.find(repo, taskId)) !== null;
+    },
+    "inf:game:fresh-choices": async (repoId, ask) =>
+      services.freshChoices.think((await services.gamePaths.open(repoId)).journey, ask),
+    "inf:game:look": (path) => lookAtGame(path),
+    "inf:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
     "inf:game:add-picture": (repoId, path, mine) =>
       services.gamePaths.addPicture(repoId, path, mine),
     // The editors of a game's own systems (docs/game-editors.md).

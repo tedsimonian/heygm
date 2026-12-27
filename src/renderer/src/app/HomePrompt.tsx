@@ -10,6 +10,7 @@ import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { GoOn } from "../game/GoOn";
 import { CallNotice } from "./CallNotice";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -350,6 +351,7 @@ export const HomePrompt = memo(function HomePrompt({
           <LastTurn />
           {factsShown && <StudioFacts facts={facts} />}
         </div>
+        <GoOn />
         <VoiceInput
           mode={recordingHere ? "recording" : "idle"}
           width="100%"

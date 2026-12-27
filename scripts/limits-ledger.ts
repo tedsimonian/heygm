@@ -1701,6 +1701,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     PICTURE_MAX_BYTES: physical(
       "a picture over 50 MiB is refused in words; the person adds a smaller copy",
     ),
+    SHOWN_MAX_BYTES: physical(
+      "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
+    ),
+  },
+  "src/core/game/gamePlay.ts": {
+    MAP_MAX_BYTES: physical(
+      "a game map over 256 KiB is not read for its start command; the crewmate keeps the map short, or the game's own page opens",
+    ),
   },
   "src/shared/game/answers.ts": {
     GAME_LANGUAGES_MAX: physical(

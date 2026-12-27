@@ -166,6 +166,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
   ],
+  "inf:game:play": [
+    "not-a-setting",
+    "The person opens their own game to play it (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:fresh-choices": [
+    "not-a-setting",
+    "The person asks for new answers to one question about their game (docs/game-path.md), not an app setting",
+  ],
   "inf:game:add-picture": [
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
