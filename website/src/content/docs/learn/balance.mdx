@@ -1,0 +1,30 @@
+---
+title: Balance
+description: Balanced does not mean equal. It means every choice is worth picking.
+---
+import Drawing from '../../../components/LessonDrawing.astro';
+
+If lettuce always earns the most, a farming game stops being about farming. Everybody grows lettuce and stops thinking.
+
+Designer Soren Johnson, who worked on Civilization, wrote: ["Given the opportunity, players will optimize the fun out of a game."](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) His example is Civilization III. Cutting down forests and planting them again was dull, but it paid, so people did it.
+
+## Every strong thing needs an answer
+
+<Drawing name="balance" labels={['Attack', 'Block', 'Throw']} alt="Three circles in a ring. Attack beats throw, throw beats block, and block beats attack." />
+
+Attack beats throw, throw beats block, block beats attack. No choice is always right, so you have to guess what the other player will do. Designer David Sirlin says that [moves need to have counters](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), and that a move which is better than all others is the worst problem to have.
+
+## Check yours
+
+1. **Play the boring way on purpose.** Do only one thing, all game long. Does it win?
+2. **Look at what nobody picks.** The makers of Slay the Spire count how often a card is taken. If that is too low, it is ["basically not a card"](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Give weak things their own job** before you make their numbers bigger.
+4. **Don't trust a few games.** Seven wins out of ten can easily be luck.
+
+## Change it well
+
+Make one change at a time, and make it big enough to notice. Then play again.
+
+:::tip[Try it]
+Finish this sentence for each choice in your game: *"Pick this one when ___."* If you can't finish it, that choice needs a job.
+:::

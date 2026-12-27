@@ -60,6 +60,20 @@ export default defineConfig({
 					items: ['make/gm', 'make/engines', 'make/art-and-sound', 'make/playtesting', 'make/costs'],
 				},
 				{
+					...heading('menu.learn'),
+					items: [
+						'learn',
+						'learn/pillars',
+						'learn/kinds-of-fun',
+						'learn/will-it-work',
+						'learn/what-to-leave-out',
+						'learn/feedback',
+						'learn/balance',
+						'learn/parts-together',
+						'learn/art-direction',
+					],
+				},
+				{
 					...heading('menu.release'),
 					items: ['release/stores', 'release/itch', 'release/steam', 'release/epic', 'release/money'],
 				},
