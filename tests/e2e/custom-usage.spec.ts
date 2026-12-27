@@ -110,7 +110,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
       expect(noCounts.amount.cost).toBeNull();
     }
     // Leave room for Cost per task and keep the whole Usage overview in both captures.
-    await resizeWindow(app, page, { width: 1200, height: 1550 });
+    await resizeWindow(app, page, { width: 1200, height: 1950 });
     await openUsageNumbers(app, page);
     const usage = usageTab(page);
     for (const unit of ["tokens", "usd"] as const) {

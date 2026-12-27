@@ -4,7 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import { feedRelativeAge } from "@shared/relativeAge";
 import type { TaskView } from "@shared/tasks";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { JOB_PLACES, type JobPlace, savedSteps } from "../../character/cartridge/places";
 import { Button } from "../../design";
@@ -43,9 +43,19 @@ export function WorkScreen() {
   const now = useMinute();
   const list = workList(tasks ?? [], problems, area);
   const shown = WORK_SECTIONS.filter((section) => list[section].length > 0);
+  // An answer can move the open work to another part of the list: the keyboard goes with it.
+  const openIn = shown.find((section) => list[section].some(({ task }) => task.id === open));
+  const page = useRef<HTMLDivElement>(null);
+  const was = useRef({ open, openIn });
+  useEffect(() => {
+    const moved = was.current.open === open && was.current.openIn !== openIn;
+    was.current = { open, openIn };
+    if (moved && open !== null && document.activeElement === document.body)
+      page.current?.querySelector<HTMLElement>('.fm-work-row[aria-expanded="true"]')?.focus();
+  }, [open, openIn]);
   const setArea = (next: JobPlace | null) => useStudio.setState({ area: next });
   return (
-    <div className="fm-work" data-work-screen="">
+    <div ref={page} className="fm-work" data-work-screen="">
       <div className="fm-work-page">
         <header>
           <h1>{m.shellWorkTitle()}</h1>

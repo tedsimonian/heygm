@@ -48,7 +48,14 @@ import {
   usageWrapped,
   wrappedView,
 } from "./usage";
-import { focusOn, pressKey, runFromSearch, typeInto, untilWindowCommands } from "./windowKeys";
+import {
+  focusOn,
+  pickByTyping,
+  pressKey,
+  runFromSearch,
+  typeInto,
+  untilWindowCommands,
+} from "./windowKeys";
 
 /**
  * Settings → Usage, end to end and by keys alone (docs/usage.md): a real
@@ -114,12 +121,12 @@ test("Usage shows the recorded model usage and keeps the chosen unit, all from t
         .toBe("tokens");
     });
 
-    await test.step("Shift+Tab reaches the work and the period on the unit's line, and typing picks one", async () => {
-      await page.keyboard.press("Shift+Tab");
-      await typeInto(usage.scope, "GM");
+    await test.step("typing picks the work and the period", async () => {
+      await focusOn(usage.scope);
+      await pickByTyping(usage.scope, "GM");
       await expect(usage.scope).toHaveValue("firstmate");
-      await page.keyboard.press("Shift+Tab");
-      await typeInto(usage.period, "All");
+      await focusOn(usage.period);
+      await pickByTyping(usage.period, "All");
       await expect(usage.period).toHaveValue("all");
       const { models } = await usageSummary(page, { period: "all", scope: "firstmate" });
       await expect(usage.models).toHaveCount(models.length);
@@ -181,7 +188,7 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
     await expect(sort).toHaveValue("newest");
     await expect(usage.tasks.first()).toContainText(newestTitle);
     await focusOn(sort);
-    await typeInto(sort, "h");
+    await pickByTyping(sort, "h");
     await expect(sort).toHaveValue("highest-cost");
     await expect(usage.tasks.first()).toContainText(highestCostTitle);
     await expect(usage.tasks).toHaveCount(10);
@@ -195,18 +202,18 @@ test("Recent tasks sort by cost before paging, using the keyboard", async () => 
     await expect(usage.tasks).toHaveCount(20);
     await expect(sort).toHaveValue("highest-cost");
     await focusOn(usage.period);
-    await typeInto(usage.period, "All");
+    await pickByTyping(usage.period, "All");
     await expect(usage.period).toHaveValue("all");
     await expect(usage.tasks).toHaveCount(10);
     await expect(sort).toHaveValue("highest-cost");
     await expect(usage.tasks.first()).toContainText(highestCostTitle);
     await focusOn(sort);
-    await typeInto(sort, "n");
+    await pickByTyping(sort, "n");
     await expect(sort).toHaveValue("newest");
     await expect(usage.tasks.first()).toContainText(newestTitle);
     await focusOn(usage.period);
     await focusOn(sort);
-    await typeInto(sort, "h");
+    await pickByTyping(sort, "h");
     await expect(sort).toHaveValue("highest-cost");
     await pressKey(sort, "Escape");
     await expect(usage.section).toBeHidden();
@@ -293,9 +300,8 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
     await test.step("a new period starts the list over at ten", async () => {
       await openUsageNumbers(app, page);
       await expect(usage.unit("tokens")).toBeFocused();
-      await page.keyboard.press("Shift+Tab");
-      await page.keyboard.press("Shift+Tab");
-      await typeInto(usage.period, "All");
+      await focusOn(usage.period);
+      await pickByTyping(usage.period, "All");
       await expect(usage.period).toHaveValue("all");
       await expect(usage.tasks).toHaveCount(USAGE_TASK_PAGE);
       await expect(usage.more).toBeVisible();
@@ -345,7 +351,7 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
     await test.step("the project picker keeps one project's tools", async () => {
       await page.keyboard.press("Tab");
       await expect(usage.toolsProject).toBeFocused();
-      await typeInto(usage.toolsProject, "Website");
+      await pickByTyping(usage.toolsProject, "Website");
       await expect(usage.skills).toHaveCount(1);
       await expect(usage.skills).toHaveAttribute("data-usage-tool", "visual-readability");
     });
@@ -765,8 +771,8 @@ test("the top bar's Wrapped door opens Wrapped in December and quiets once used,
     await test.step("in December the top bar offers Wrapped 2027, and Enter opens it", async () => {
       await expect(door).toHaveAttribute("data-wrapped-door", "label");
       await expect(door).toHaveText(m.shellTopBarWrapped({ year: "2027" }));
-      // Tab from the project pill, the top bar's stop before the door.
-      await focusOn(page.locator("[data-topbar] [data-project-focus-pill]"));
+      // Tab from Story, the top bar's stop before the door.
+      await focusOn(page.locator("[data-topbar-nav] button").last());
       await page.keyboard.press("Tab");
       await expect(door).toBeFocused();
       await page.keyboard.press("Enter");

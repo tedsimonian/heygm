@@ -86,7 +86,7 @@ describe("the app's Decline", () => {
     // The default sits last among the author's choices, and Decline after them.
     expect(card.actions.map((action) => action.id)).toEqual(["short", "full", DECLINE_ACTION_ID]);
     expect(card.actions.at(-1)).toMatchObject({
-      label: DECLINE_LABEL,
+      label: NEW_CHOICES_LABEL,
       variant: "ghost",
       declines: true,
     });
@@ -101,7 +101,8 @@ describe("the app's Decline", () => {
     expect(h.crewmate.steer.mock.calls.length).toBe(steers);
     const heard = h.crewmate.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
-    expect(heard[0]).toContain(DECLINE_WORDS);
+    // Several choices: the crewmate is asked for new ones, not told a plain no.
+    expect(heard[0]).toContain(NEW_CHOICES_WORDS);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
   });
 

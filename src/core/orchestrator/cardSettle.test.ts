@@ -122,7 +122,7 @@ describe("a decision the captain's reply settled", () => {
     expect(f.drawn()?.actions.map((action) => action.label)).toEqual([
       "Use JSON",
       "Use CSV",
-      "Decline",
+      "Other choices",
     ]);
     const receipt = f.cards.replyFromCrewmate("plan", {
       cardId: f.card.id,

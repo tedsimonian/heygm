@@ -10,6 +10,7 @@ import { clickedCommand } from "./keyClick";
 import { keyReminders, onPanelKeyClick, useKeyReminders } from "./keyReminderState";
 import { pressNotice } from "./presses";
 import { PROMPT_WIDTH } from "./promptGeometry";
+import "./keyReminder.css";
 
 /** How long a reminder shows when the token cannot be read (`--hold-key-reminder`). */
 const HOLD_FALLBACK_MS = 5000;
@@ -142,7 +143,7 @@ export function KeyReminder() {
           </span>
         )}
       </span>
-      <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+      <span data-key-reminder-hint="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
         {m.shellKeyReminderHint()}
       </span>
     </div>

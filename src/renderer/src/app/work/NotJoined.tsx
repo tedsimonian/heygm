@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { notJoined, type TaskView } from "@shared/tasks";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../../design";
 
 /**
@@ -17,12 +17,14 @@ export function NotJoined({
   const [said, setSaid] = useState<string | null>(null);
   const [asked, setAsked] = useState(false);
   const status = useRef<HTMLParagraphElement>(null);
+  // The pressed button goes away, so the keyboard waits where the answer stands.
+  useEffect(() => {
+    if (asked || said) status.current?.focus();
+  }, [asked, said]);
   const left = notJoined(task, "left");
   if (!left && !notJoined(task)) return null;
   const act = async (press: () => Promise<string | null>) => {
     setSaid(await press().catch(() => m.shellWorkJoinFailed()));
-    // The pressed button goes away, so the keyboard waits where the answer stands.
-    status.current?.focus();
   };
   return (
     <div className="fm-not-joined" data-not-joined="">

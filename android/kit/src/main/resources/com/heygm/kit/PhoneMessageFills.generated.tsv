@@ -6814,6 +6814,7 @@ settingsAppearanceWashDescription
 settingsAppearanceWashValue	percent	
 settingsAutomationAddTime		
 settingsAutomationBack		
+settingsAutomationBackToList		
 settingsAutomationBroughtNote	runbook	
 settingsAutomationCancelCleared		
 settingsAutomationCancelEdited		
@@ -6925,6 +6926,7 @@ settingsAutomationMissedRepeatsThere	where
 settingsAutomationMissedTime		
 settingsAutomationMon		
 settingsAutomationMonday		
+settingsAutomationMore		
 settingsAutomationName		
 settingsAutomationNamePlaceholder		
 settingsAutomationNew		
@@ -6957,7 +6959,6 @@ settingsAutomationPauseAll
 settingsAutomationPickDateTime		
 settingsAutomationPickDays		
 settingsAutomationPickEvent		
-settingsAutomationPickOne		
 settingsAutomationPickTime		
 settingsAutomationPreview		
 settingsAutomationPreviewNext	dates	

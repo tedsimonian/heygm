@@ -47,7 +47,7 @@ describe("CardService evidence", () => {
       expect(only(cardStore, id, "action")).toEqual([]);
       const shown = cards.questionCard(question.id) as Card;
       const decline = shown.actions.find((action) => action.declines);
-      expect(decline).toMatchObject({ id: DECLINE_ACTION_ID, label: DECLINE_LABEL });
+      expect(decline).toMatchObject({ id: DECLINE_ACTION_ID, label: NEW_CHOICES_LABEL });
       cards.resolve(shown, DECLINE_ACTION_ID, DECLINE_ACTION_ID);
       expect(tasks.get(question.id)).toMatchObject({ status: "done", closedReason: "answered" });
       expect(only(cardStore, id, "action")).toEqual([

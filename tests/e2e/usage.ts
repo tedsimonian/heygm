@@ -25,15 +25,18 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "../../src/shared/usageWrapped";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { starterFor } from "./starters";
-import { pressKey, runFromSearch } from "./windowKeys";
+import { focusOn, pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
-/** Opens Settings → Usage with every number open under this week's. */
+/** Opens Settings → Usage, which lands on the unit switch, with every number open under this week's. */
 export async function openUsageNumbers(app: ElectronApplication, page: Page): Promise<void> {
   await runFromSearch(app, page, "settings.usage");
+  const unit = page.locator("[data-usage-unit] input:checked");
+  await untilFocused(unit);
   const all = page.locator("[data-usage-all]");
   await expect(all).toBeVisible();
   if ((await all.getAttribute("open")) === null) await pressKey(all.locator("> summary"), "Enter");
   await expect(all).toHaveAttribute("open", "");
+  await focusOn(unit);
 }
 
 /**

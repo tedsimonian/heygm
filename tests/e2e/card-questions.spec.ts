@@ -1123,7 +1123,8 @@ for (const { shape, decoration, folded } of [
         const sources = frame.getByRole("button", { name: "Show or hide the source question" });
         await pressKey(sources, "Enter");
         await expect(entry.locator("[data-card-question-step]")).toHaveCount(0);
-        await expect(entry.locator("button[data-card-answers]")).toBeVisible();
+        // Every question left has its answer, so the count is only heard.
+        await expect(entry.locator("[data-card-answers]")).toHaveText(/\d/);
         await pressKey(sources, "Enter");
         await expect(entry.locator("[data-card-question-step]")).toHaveCount(2);
         await runFromSearch(app, page, "cards.maximize");
@@ -1529,7 +1530,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
 
     // One field, above the choices; Chat sits after them, and no second box.
     const { field, send } = cardReply(page);
-    await expect(field).toHaveAttribute("placeholder", CARD_REPLY_HINT);
+    await expect(field).toHaveAttribute("placeholder", m.cardOwnAnswer());
     await expect(shownEntry(page).getByRole("textbox")).toHaveCount(1);
     await expect(
       shownEntry(page).locator("[data-card-actions] button").last(),

@@ -687,11 +687,17 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
   test.setTimeout(150_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [smallChange] });
   try {
-    const { page } = launched;
+    const { page, app } = launched;
+    const opened = await keepOpened(app);
     const dir = await givenGame(page, "Moth Post", {
       set: { engine: { kind: "none" } },
       played: { step: "prototype", how: "elsewhere" },
     });
+    mkdirSync(join(dir, "game"), { recursive: true });
+    writeFileSync(join(dir, "game", "index.html"), "<title>Moth Post</title>");
+    const git = (...args: string[]) => execFileSync("git", ["-C", dir, ...args]);
+    git("add", "game/index.html");
+    git("-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "The first room");
     await at(page, "prototype");
     await expect(page.locator('[data-game-text="small-change"]')).toHaveCount(0);
     await pressKey(answer(page, "change"), "Space");
@@ -710,6 +716,12 @@ test("a small change goes to a plain model, and its card needs no GM turn", asyn
     await stageAtRest(page);
     await picture(page, "23-small-change-card");
     expect(smallChangeTurns.gm).toBe(0);
+    // Play beside the question opens the helper's own build, not the game as it was.
+    await card.locator("[data-play-work]").click();
+    await expect.poll(async () => (await opened()).length).toBe(1);
+    const [build] = await opened();
+    expect(build).toMatch(/\/game\/index\.html$/);
+    expect(build).not.toBe(pathToFileURL(join(dir, "game", "index.html")).href);
     await card.getByRole("button", { name: "Merge the branch" }).click();
     await expect
       .poll(() => execFileSync("git", ["-C", dir, "ls-tree", "--name-only", "main"]).toString(), {
