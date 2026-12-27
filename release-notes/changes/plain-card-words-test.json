@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "plain-card-words-test",
+      "reason": "Internal: a test of a small job's card compares the card's words alone, since the count of changed lines beside them may arrive a moment later on a busy computer. No app behavior changes."
+    }
+  ]
+}
