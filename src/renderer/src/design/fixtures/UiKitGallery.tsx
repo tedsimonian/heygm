@@ -168,6 +168,7 @@ const POWERS = [
 ];
 const DAMAGE = [{ key: "damage", label: "Damage", kind: "number" }] as const;
 const LOOT = [
+  ...DAMAGE,
   {
     key: "loot",
     label: "Loot",
@@ -362,13 +363,10 @@ export function UiKitGallery() {
         <GameField field={{ label: "Name" }} value="Spark" onChange={NO_EDIT} />
       </Item>
       <Item name="GameRecord">
-        <GameRecord name="Spark" fields={DAMAGE} value={{ damage: 4 }} onEdit={NO_EDIT} />
-      </Item>
-      <Item name="GameRecord, links and rows">
         <GameRecord
-          name="Knight"
+          name="Spark"
           fields={LOOT as unknown as Field[]}
-          value={{ loot: [{ item: "s" }] }}
+          value={{ damage: 4, loot: [{ item: "s" }] }}
           onEdit={NO_EDIT}
         />
       </Item>
