@@ -439,6 +439,15 @@ async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): 
   await openTask(started);
 }
 
+/** Starts the approved plan's next part, on the person's own press; its row says how it goes. */
+export async function startRound(taskId: string): Promise<void> {
+  if (read().busy) return;
+  await run(m.gameStartFailed(), async () => {
+    const started = await window.heygm.task.run(taskId, "start-task");
+    if (!started.ok) throw new Error(started.text);
+  });
+}
+
 /** Hands a small change to a plain model at once, and opens its task. */
 export async function makeSmallChange(words: string, answers?: PathAnswers): Promise<void> {
   const at = read().place.step;

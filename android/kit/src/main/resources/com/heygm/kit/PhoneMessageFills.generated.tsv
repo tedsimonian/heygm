@@ -3056,6 +3056,7 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundGo		
 gameRoundStart	number	
 gameRounds		
 gameSafeAsk		
@@ -3142,6 +3143,7 @@ gameWhereWhy
 gameWorkAgent		
 gameWorkAnswer		
 gameWorkCode		
+gameWorkNext		
 gameWorkNow		
 gameWorkOpen		
 gameWorkOpenLabel	title	
@@ -5230,6 +5232,7 @@ planNeedTaskApproved	key,title
 planNeedTaskDone	key,title	
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
+planNeedYourYes		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	

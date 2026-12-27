@@ -3580,6 +3580,7 @@
     <string name="gameRoughTitle">Весело ли играть в основу вашей игры?</string>
     <string name="gameRoughWhy">Основа — это то, что игрок делает снова и снова, и то, что отличает вашу игру. Сначала сделайте только её.</string>
     <string name="gameRound">Круг %1$s</string>
+    <string name="gameRoundGo">Да, делать следующую часть</string>
     <string name="gameRoundStart">Начать круг %1$s</string>
     <string name="gameRounds">Круг за кругом</string>
     <string name="gameSafeAsk">Подготовить это с GM</string>
@@ -3666,6 +3667,7 @@
     <string name="gameWorkAgent">GM строит, я играю и решаю</string>
     <string name="gameWorkAnswer">Посмотреть, что вас ждёт</string>
     <string name="gameWorkCode">Я пишу код</string>
+    <string name="gameWorkNext">Ждёт вашего «да»</string>
     <string name="gameWorkNow">В работе</string>
     <string name="gameWorkOpen">Открыть</string>
     <string name="gameWorkOpenLabel">Открыть: %1$s</string>
@@ -6094,6 +6096,7 @@
     <string name="planNeedTaskDone">%1$s «%2$s» готова</string>
     <string name="planNeedTaskMerged">%1$s «%2$s» слита</string>
     <string name="planNeedTaskMergedFor">%1$s «%2$s» слита — для: %3$s</string>
+    <string name="planNeedYourYes">вы сыграете и скажете «да»</string>
     <string name="planPartAnswers">Находит ответ и ничего не меняет</string>
     <string name="planPartCareful">Сделать часть %1$s с тщательным ревью</string>
     <string name="planPartOnlyIf">Только если вы выберете «%1$s»</string>

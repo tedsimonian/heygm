@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "هل جوهر لعبتك ممتع؟";
 "gameRoughWhy" = "الجوهر هو ما يفعله اللاعب مرة بعد مرة، وما يجعل لعبتك مميزة. ابنِ هذا وحده أولًا.";
 "gameRound" = "الجولة %1$@";
+"gameRoundGo" = "نعم، ابنِ الجزء التالي";
 "gameRoundStart" = "ابدأ الجولة %1$@";
 "gameRounds" = "جولة بعد جولة";
 "gameSafeAsk" = "تجهيز هذا مع GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM يبني، وأنا ألعب وأقرر";
 "gameWorkAnswer" = "شاهد ما ينتظرك";
 "gameWorkCode" = "أكتب الكود";
+"gameWorkNext" = "ينتظر موافقتك";
 "gameWorkNow" = "قيد العمل";
 "gameWorkOpen" = "افتح";
 "gameWorkOpenLabel" = "افتح: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "اكتمال %1$@ «%2$@»";
 "planNeedTaskMerged" = "دمج %1$@ «%2$@»";
 "planNeedTaskMergedFor" = "دمج %1$@ «%2$@» (من أجل %3$@)";
+"planNeedYourYes" = "أن تجرّبه وتوافق";
 "planPartAnswers" = "يجد الإجابة ولا يغيّر شيئًا";
 "planPartCareful" = "بناء الجزء %1$@ مع مراجعة متأنية";
 "planPartOnlyIf" = "فقط إذا اخترت «%1$@»";

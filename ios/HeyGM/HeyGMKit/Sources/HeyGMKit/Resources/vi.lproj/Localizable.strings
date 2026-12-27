@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Phần cốt lõi của trò chơi có vui không?";
 "gameRoughWhy" = "Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.";
 "gameRound" = "Vòng %1$@";
+"gameRoundGo" = "Đồng ý, làm phần tiếp theo";
 "gameRoundStart" = "Bắt đầu vòng %1$@";
 "gameRounds" = "Từng vòng một";
 "gameSafeAsk" = "Chuẩn bị những việc này cùng GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM xây dựng, tôi chơi và quyết định";
 "gameWorkAnswer" = "Xem điều đang chờ bạn";
 "gameWorkCode" = "Tôi viết mã";
+"gameWorkNext" = "Chờ bạn đồng ý";
 "gameWorkNow" = "Đang làm";
 "gameWorkOpen" = "Mở";
 "gameWorkOpenLabel" = "Mở: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@ “%2$@” hoàn thành";
 "planNeedTaskMerged" = "%1$@ “%2$@” được gộp";
 "planNeedTaskMergedFor" = "%1$@ “%2$@” được gộp, để %3$@";
+"planNeedYourYes" = "bạn chơi thử và đồng ý";
 "planPartAnswers" = "Tìm câu trả lời và không thay đổi gì";
 "planPartCareful" = "Xây dựng phần %1$@ kèm lượt rà soát cẩn thận";
 "planPartOnlyIf" = "Chỉ khi bạn chọn “%1$@”";

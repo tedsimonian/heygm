@@ -3788,6 +3788,7 @@
     <string name="gameRoughTitle">هل جوهر لعبتك ممتع؟</string>
     <string name="gameRoughWhy">الجوهر هو ما يفعله اللاعب مرة بعد مرة، وما يجعل لعبتك مميزة. ابنِ هذا وحده أولًا.</string>
     <string name="gameRound">الجولة %1$s</string>
+    <string name="gameRoundGo">نعم، ابنِ الجزء التالي</string>
     <string name="gameRoundStart">ابدأ الجولة %1$s</string>
     <string name="gameRounds">جولة بعد جولة</string>
     <string name="gameSafeAsk">تجهيز هذا مع GM</string>
@@ -3874,6 +3875,7 @@
     <string name="gameWorkAgent">GM يبني، وأنا ألعب وأقرر</string>
     <string name="gameWorkAnswer">شاهد ما ينتظرك</string>
     <string name="gameWorkCode">أكتب الكود</string>
+    <string name="gameWorkNext">ينتظر موافقتك</string>
     <string name="gameWorkNow">قيد العمل</string>
     <string name="gameWorkOpen">افتح</string>
     <string name="gameWorkOpenLabel">افتح: %1$s</string>
@@ -6438,6 +6440,7 @@
     <string name="planNeedTaskDone">اكتمال %1$s «%2$s»</string>
     <string name="planNeedTaskMerged">دمج %1$s «%2$s»</string>
     <string name="planNeedTaskMergedFor">دمج %1$s «%2$s» (من أجل %3$s)</string>
+    <string name="planNeedYourYes">أن تجرّبه وتوافق</string>
     <string name="planPartAnswers">يجد الإجابة ولا يغيّر شيئًا</string>
     <string name="planPartCareful">بناء الجزء %1$s مع مراجعة متأنية</string>
     <string name="planPartOnlyIf">فقط إذا اخترت «%1$s»</string>

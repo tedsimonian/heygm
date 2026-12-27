@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Je jádro vaší hry zábavné?";
 "gameRoughWhy" = "Jádro je to, co hráč dělá pořád dokola a čím je vaše hra jiná. Nejdřív postavte jen to.";
 "gameRound" = "Kolo %1$@";
+"gameRoundGo" = "Ano, postavit další část";
 "gameRoundStart" = "Začít %1$@. kolo";
 "gameRounds" = "Kolo za kolem";
 "gameSafeAsk" = "Připravit to s GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM staví, já hraju a rozhoduju";
 "gameWorkAnswer" = "Podívat se, co na vás čeká";
 "gameWorkCode" = "Píšu kód";
+"gameWorkNext" = "Čeká na vaše ano";
 "gameWorkNow" = "Pracuje se";
 "gameWorkOpen" = "Otevřít";
 "gameWorkOpenLabel" = "Otevřít: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "úkol %1$@ „%2$@“ bude hotový";
 "planNeedTaskMerged" = "úkol %1$@ „%2$@“ bude sloučen";
 "planNeedTaskMergedFor" = "úkol %1$@ „%2$@“ bude sloučen (důvod: %3$@)";
+"planNeedYourYes" = "si to zahrajete a řeknete ano";
 "planPartAnswers" = "Najde odpověď a nic nemění";
 "planPartCareful" = "Vytvořit část %1$@ s pečlivým posouzením";
 "planPartOnlyIf" = "Jen pokud zvolíte „%1$@“";

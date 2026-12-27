@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "遊戲的核心好玩嗎？";
 "gameRoughWhy" = "核心就是玩家反覆在做的事，也是你的遊戲與眾不同的地方。先只做這一部分。";
 "gameRound" = "第 %1$@ 輪";
+"gameRoundGo" = "好，做下一部分";
 "gameRoundStart" = "開始第 %1$@ 輪";
 "gameRounds" = "一輪接一輪";
 "gameSafeAsk" = "和 GM 一起準備這些";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM 來做，我來玩和決定";
 "gameWorkAnswer" = "看看什麼在等你";
 "gameWorkCode" = "我寫程式碼";
+"gameWorkNext" = "等你同意";
 "gameWorkNow" = "進行中";
 "gameWorkOpen" = "開啟";
 "gameWorkOpenLabel" = "開啟：%1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@「%2$@」完成";
 "planNeedTaskMerged" = "%1$@「%2$@」合併";
 "planNeedTaskMergedFor" = "%1$@「%2$@」合併（為了%3$@）";
+"planNeedYourYes" = "你玩過並同意";
 "planPartAnswers" = "找出答案，不做任何變更";
 "planPartCareful" = "以謹慎審查建置第 %1$@ 部分";
 "planPartOnlyIf" = "只有在你選擇「%1$@」時";

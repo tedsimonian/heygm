@@ -4,6 +4,7 @@ import { isAnswerPart, type PlanNeed, type PlanPart, type PlanTagWait } from "@s
 import type { RequiredAction } from "@shared/requiredActions";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { parseDocument } from "htmlparser2";
+import { waitsForRound } from "../game/gameRounds";
 import type { TaskRecord } from "../storage/taskRecords";
 import {
   CAREFUL_TICKS_NAME,
@@ -273,6 +274,9 @@ export function planPartsStrip(
       );
     }
     tagWait(part, needs, waits);
+    const repoId = repoOf(part);
+    if (waitsForRound(part, parts, repoId ? repos.get(repoId) : undefined))
+      needs.push(saidPart("planNeedYourYes"));
     const starts = list(
       said("planPartStartsAtApproval"),
       (need) => said("planPartStartsAfter", { need }),

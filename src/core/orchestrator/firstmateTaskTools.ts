@@ -726,7 +726,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ? `its card shows when ${shows.join(" and ")}`
                 : "its card shows when your turn ends"
               : all.length
-                ? `waits for ${all.join(", ")}`
+                ? `waits for ${all.join(", ")}${!closed && kind === "part" && task.startPolicy === "on-request" ? ", then for the captain's yes: they play each round of a game before the next one. Start it only on their word" : ""}`
                 : "starts now");
           return `${task.key} (${id}): ${task.title} - ${when}${careful.has(id) ? ", Careful" : ""}`;
         });

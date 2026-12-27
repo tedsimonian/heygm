@@ -3268,6 +3268,7 @@
     <string name="gameRoughTitle">遊戲的核心好玩嗎？</string>
     <string name="gameRoughWhy">核心就是玩家反覆在做的事，也是你的遊戲與眾不同的地方。先只做這一部分。</string>
     <string name="gameRound">第 %1$s 輪</string>
+    <string name="gameRoundGo">好，做下一部分</string>
     <string name="gameRoundStart">開始第 %1$s 輪</string>
     <string name="gameRounds">一輪接一輪</string>
     <string name="gameSafeAsk">和 GM 一起準備這些</string>
@@ -3354,6 +3355,7 @@
     <string name="gameWorkAgent">GM 來做，我來玩和決定</string>
     <string name="gameWorkAnswer">看看什麼在等你</string>
     <string name="gameWorkCode">我寫程式碼</string>
+    <string name="gameWorkNext">等你同意</string>
     <string name="gameWorkNow">進行中</string>
     <string name="gameWorkOpen">開啟</string>
     <string name="gameWorkOpenLabel">開啟：%1$s</string>
@@ -5578,6 +5580,7 @@
     <string name="planNeedTaskDone">%1$s「%2$s」完成</string>
     <string name="planNeedTaskMerged">%1$s「%2$s」合併</string>
     <string name="planNeedTaskMergedFor">%1$s「%2$s」合併（為了%3$s）</string>
+    <string name="planNeedYourYes">你玩過並同意</string>
     <string name="planPartAnswers">找出答案，不做任何變更</string>
     <string name="planPartCareful">以謹慎審查建置第 %1$s 部分</string>
     <string name="planPartOnlyIf">只有在你選擇「%1$s」時</string>

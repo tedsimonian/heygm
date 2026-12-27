@@ -16,6 +16,7 @@ import type { RequiredAction } from "@shared/requiredActions";
 import { KINDS_BY_DELIVERABLE } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
 import { zodRefusal } from "@shared/zodRefusal";
+import { waitsForRound } from "../game/gameRounds";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import { isWorkWait } from "./sideEffectMoment";
@@ -523,7 +524,8 @@ export type PlanPartFiling = {
   blockedBy: string[];
   /** A part that waits for an outside event is filed gated until the event's rule names it. */
   gate?: TaskGate;
-  startPolicy: "when-ready";
+  /** A game's next round waits for the person's yes (`waitsForRound`). */
+  startPolicy: "when-ready" | "on-request";
   shape: {
     basis: string;
     kind: PlanPartKind;
@@ -706,7 +708,13 @@ export function startPlan(
             ...(part.waits_for
               ? { gate: { kind: "at-time" as const, reason: part.waits_for.why } }
               : {}),
-            startPolicy: "when-ready",
+            startPolicy: waitsForRound(
+              part,
+              resolved.parts,
+              repoId ? deps.repos.get(repoId) : undefined,
+            )
+              ? "on-request"
+              : "when-ready",
             shape: {
               basis: planId,
               // A part saved before kinds were asked for builds.

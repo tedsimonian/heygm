@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Czy sedno twojej gry bawi?";
 "gameRoughWhy" = "Sedno to coś, co gracz robi raz za razem i co wyróżnia twoją grę. Najpierw zbuduj tylko to.";
 "gameRound" = "Runda %1$@";
+"gameRoundGo" = "Tak, zbuduj następną część";
 "gameRoundStart" = "Zacznij rundę %1$@";
 "gameRounds" = "Runda po rundzie";
 "gameSafeAsk" = "Przygotuj to z GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM buduje, ja gram i decyduję";
 "gameWorkAnswer" = "Zobacz, co na ciebie czeka";
 "gameWorkCode" = "Piszę kod";
+"gameWorkNext" = "Czeka na twoje „tak”";
 "gameWorkNow" = "W toku";
 "gameWorkOpen" = "Otwórz";
 "gameWorkOpenLabel" = "Otwórz: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "zadanie %1$@ „%2$@” będzie gotowe";
 "planNeedTaskMerged" = "zadanie %1$@ „%2$@” zostanie scalone";
 "planNeedTaskMergedFor" = "zadanie %1$@ „%2$@” zostanie scalone – potrzebne dla: %3$@";
+"planNeedYourYes" = "zagrasz i powiesz „tak”";
 "planPartAnswers" = "Znajduje odpowiedź i niczego nie zmienia";
 "planPartCareful" = "Zbuduj część %1$@ ze staranną recenzją";
 "planPartOnlyIf" = "Tylko jeśli wybierzesz „%1$@”";

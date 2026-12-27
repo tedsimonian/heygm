@@ -3476,6 +3476,7 @@
     <string name="gameRoughTitle">Le cœur de votre jeu est-il amusant ?</string>
     <string name="gameRoughWhy">Le cœur, c’est ce que le joueur fait encore et encore, et ce qui rend votre jeu unique. Construisez d’abord seulement cela.</string>
     <string name="gameRound">Tour %1$s</string>
+    <string name="gameRoundGo">Oui, construire la partie suivante</string>
     <string name="gameRoundStart">Commencer le tour %1$s</string>
     <string name="gameRounds">Tour après tour</string>
     <string name="gameSafeAsk">Préparer cela avec le GM</string>
@@ -3562,6 +3563,7 @@
     <string name="gameWorkAgent">Le GM construit, je joue et je décide</string>
     <string name="gameWorkAnswer">Voir ce qui vous attend</string>
     <string name="gameWorkCode">J’écris du code</string>
+    <string name="gameWorkNext">Attend votre oui</string>
     <string name="gameWorkNow">En cours</string>
     <string name="gameWorkOpen">Ouvrir</string>
     <string name="gameWorkOpenLabel">Ouvrir : %1$s</string>
@@ -5922,6 +5924,7 @@
     <string name="planNeedTaskDone">%1$s « %2$s » est terminée</string>
     <string name="planNeedTaskMerged">%1$s « %2$s » est fusionnée</string>
     <string name="planNeedTaskMergedFor">%1$s « %2$s » est fusionnée (pour %3$s)</string>
+    <string name="planNeedYourYes">vous y avez joué et dit oui</string>
     <string name="planPartAnswers">Trouve la réponse et ne modifie rien</string>
     <string name="planPartCareful">Construire la partie %1$s avec une revue minutieuse</string>
     <string name="planPartOnlyIf">Seulement si vous choisissez « %1$s »</string>

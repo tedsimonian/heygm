@@ -42697,6 +42697,500 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This choice opens HeyGM’s window, so make it there.`;
   }
+  function cardPagesAbout(input2) {
+    const question = input2.question;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عن «${question}»: `;
+      case "cs":
+        return `K otázce „${question}“: `;
+      case "de":
+        return `Zu „${question}“: `;
+      case "es":
+        return `Sobre «${question}»: `;
+      case "fr":
+        return `À propos de « ${question} » : `;
+      case "ja":
+        return `「${question}」について: `;
+      case "ko":
+        return `“${question}”에 대해: `;
+      case "pl":
+        return `O „${question}”: `;
+      case "pt-BR":
+        return `Sobre “${question}”: `;
+      case "ru":
+        return `О вопросе «${question}»: `;
+      case "vi":
+        return `Về “${question}”: `;
+      case "zh-Hans":
+        return `关于“${question}”：`;
+      case "zh-Hant":
+        return `關於「${question}」：`;
+      case "en-XA":
+        return `[Åƀöûţ “${question}”:  ~~~~]`;
+      case "ar-XB":
+        return `‮About “‬${question}‮”: ‬`;
+    }
+    return `About “${question}”: `;
+  }
+  function cardPagesAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف شيئًا`;
+      case "cs":
+        return `Něco přidat`;
+      case "de":
+        return `Etwas hinzufügen`;
+      case "es":
+        return `Añadir algo`;
+      case "fr":
+        return `Ajouter quelque chose`;
+      case "ja":
+        return `何か書き足す`;
+      case "ko":
+        return `덧붙이기`;
+      case "pl":
+        return `Dodaj coś`;
+      case "pt-BR":
+        return `Acrescentar algo`;
+      case "ru":
+        return `Добавить что-то`;
+      case "vi":
+        return `Thêm điều gì đó`;
+      case "zh-Hans":
+        return `补充一点`;
+      case "zh-Hant":
+        return `補充一點`;
+      case "en-XA":
+        return `[Åðð šöɱéţĥîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Add something‬`;
+    }
+    return `Add something`;
+  }
+  function cardPagesAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجاباتك`;
+      case "cs":
+        return `Vaše odpovědi`;
+      case "de":
+        return `Deine Antworten`;
+      case "es":
+        return `Tus respuestas`;
+      case "fr":
+        return `Vos réponses`;
+      case "ja":
+        return `あなたの答え`;
+      case "ko":
+        return `내 답`;
+      case "pl":
+        return `Twoje odpowiedzi`;
+      case "pt-BR":
+        return `Suas respostas`;
+      case "ru":
+        return `Ваши ответы`;
+      case "vi":
+        return `Câu trả lời của bạn`;
+      case "zh-Hans":
+        return `你的回答`;
+      case "zh-Hant":
+        return `你的回答`;
+      case "en-XA":
+        return `[Ýöûŕ áñšŵéŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Your answers‬`;
+    }
+    return `Your answers`;
+  }
+  function cardPagesAllWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على إجابة لتغييرها.`;
+      case "cs":
+        return `Stisknutím odpověď změníte.`;
+      case "de":
+        return `Drück auf eine, um sie zu ändern.`;
+      case "es":
+        return `Pulsa una para cambiarla.`;
+      case "fr":
+        return `Appuyez sur l’une d’elles pour la changer.`;
+      case "ja":
+        return `押すと変えられます。`;
+      case "ko":
+        return `누르면 바꿀 수 있어요.`;
+      case "pl":
+        return `Naciśnij jedną, aby ją zmienić.`;
+      case "pt-BR":
+        return `Pressione uma para mudar.`;
+      case "ru":
+        return `Нажмите на ответ, чтобы изменить его.`;
+      case "vi":
+        return `Nhấn vào một câu để đổi.`;
+      case "zh-Hans":
+        return `按一个就能修改。`;
+      case "zh-Hant":
+        return `按一個就能修改。`;
+      case "en-XA":
+        return `[Þŕéšš öñé ţö çĥáñĝé îţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one to change it.‬`;
+    }
+    return `Press one to change it.`;
+  }
+  function cardPagesHelpAsk(input2) {
+    const question = input2.question;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ساعدني في الاختيار في «${question}». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت.`;
+      case "cs":
+        return `Pomozte mi vybrat u „${question}“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.`;
+      case "de":
+        return `Hilf mir bei „${question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.`;
+      case "es":
+        return `Ayúdame a elegir en «${question}». Dime qué haría cada opción en mi juego y cuál elegirías tú.`;
+      case "fr":
+        return `Aidez-moi à choisir pour « ${question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.`;
+      case "ja":
+        return `「${question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。`;
+      case "ko":
+        return `“${question}”에서 고르는 걸 도와주세요. 선택지마다 제 게임이 어떻게 달라지는지, 어떤 걸 고를지 알려 주세요.`;
+      case "pl":
+        return `Pomóż mi wybrać w „${question}”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza.`;
+      case "pt-BR":
+        return `Ajude-me a escolher em “${question}”. Diga o que cada opção faria com o meu jogo e qual você escolheria.`;
+      case "ru":
+        return `Помогите мне выбрать для «${question}». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.`;
+      case "vi":
+        return `Giúp tôi chọn cho “${question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.`;
+      case "zh-Hans":
+        return `帮我选“${question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。`;
+      case "zh-Hant":
+        return `幫我選「${question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。`;
+      case "en-XA":
+        return `[Ĥéļþ ɱé çĥööšé ƒöŕ “${question}”. Ţéļļ ɱé ŵĥáţ éáçĥ çĥöîçé ŵöûļð ðö ţö ɱý ĝáɱé, áñð ŵĥîçĥ öñé ýöû ŵöûļð þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Help me choose for “‬${question}‮”. Tell me what each choice would do to my game, and which one you would pick.‬`;
+    }
+    return `Help me choose for “${question}”. Tell me what each choice would do to my game, and which one you would pick.`;
+  }
+  function cardPagesHelpSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سألت. سيصل الجواب إلى هذه البطاقة. يمكنك المتابعة حتى ذلك الحين.`;
+      case "cs":
+        return `Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.`;
+      case "de":
+        return `Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.`;
+      case "es":
+        return `He preguntado. La respuesta llegará a esta tarjeta. Mientras tanto puedes seguir.`;
+      case "fr":
+        return `J’ai posé la question. La réponse arrivera dans cette carte. Vous pouvez continuer en attendant.`;
+      case "ja":
+        return `質問しました。答えはこのカードに届きます。それまで先に進めます。`;
+      case "ko":
+        return `물어봤어요. 답은 이 카드에 와요. 그동안 계속해도 돼요.`;
+      case "pl":
+        return `Pytanie wysłane. Odpowiedź przyjdzie na tej karcie. Do tego czasu możesz iść dalej.`;
+      case "pt-BR":
+        return `Perguntei. A resposta chega neste cartão. Enquanto isso, você pode continuar.`;
+      case "ru":
+        return `Вопрос отправлен. Ответ придёт в эту карточку. А пока можно идти дальше.`;
+      case "vi":
+        return `Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.`;
+      case "zh-Hans":
+        return `我问了。回答会出现在这张卡片里。在那之前你可以继续。`;
+      case "zh-Hant":
+        return `我問了。回答會出現在這張卡片裡。在那之前你可以繼續。`;
+      case "en-XA":
+        return `[Î ášķéð. Ţĥé áñšŵéŕ çöɱéš îñ ţĥîš çáŕð. Ýöû çáñ ĝö öñ ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I asked. The answer comes in this card. You can go on until then.‬`;
+    }
+    return `I asked. The answer comes in this card. You can go on until then.`;
+  }
+  function cardPagesHideHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء المساعدة`;
+      case "cs":
+        return `Skrýt nápovědu`;
+      case "de":
+        return `Hilfe ausblenden`;
+      case "es":
+        return `Ocultar la ayuda`;
+      case "fr":
+        return `Masquer l’aide`;
+      case "ja":
+        return `ヘルプを閉じる`;
+      case "ko":
+        return `도움말 숨기기`;
+      case "pl":
+        return `Ukryj pomoc`;
+      case "pt-BR":
+        return `Ocultar ajuda`;
+      case "ru":
+        return `Скрыть помощь`;
+      case "vi":
+        return `Ẩn trợ giúp`;
+      case "zh-Hans":
+        return `收起帮助`;
+      case "zh-Hant":
+        return `收起說明`;
+      case "en-XA":
+        return `[Ĥîðé ĥéļþ ~~~]`;
+      case "ar-XB":
+        return `‮Hide help‬`;
+    }
+    return `Hide help`;
+  }
+  function cardPagesNewAsk(input2) {
+    const question = input2.question;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يناسبني أي خيار في «${question}». اعرض لي خيارات جديدة لهذا السؤال وأبقِ إجاباتي الأخرى.`;
+      case "cs":
+        return `Žádná z možností u „${question}“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.`;
+      case "de":
+        return `Keine der Möglichkeiten bei „${question}“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.`;
+      case "es":
+        return `Ninguna de las opciones de «${question}» me sirve. Muéstrame otras para esta pregunta y conserva mis demás respuestas.`;
+      case "fr":
+        return `Aucun des choix pour « ${question} » ne convient. Montrez-m’en d’autres pour cette question et gardez mes autres réponses.`;
+      case "ja":
+        return `「${question}」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。`;
+      case "ko":
+        return `“${question}”의 선택지가 모두 맞지 않아요. 이 질문의 새 선택지를 보여 주고, 다른 답은 그대로 두세요.`;
+      case "pl":
+        return `Żadna z opcji dla „${question}” nie pasuje. Pokaż mi nowe do tego pytania i zachowaj moje pozostałe odpowiedzi.`;
+      case "pt-BR":
+        return `Nenhuma das opções de “${question}” serve. Mostre outras para esta pergunta e mantenha minhas outras respostas.`;
+      case "ru":
+        return `Ни один вариант для «${question}» не подходит. Покажите новые для этого вопроса и сохраните остальные мои ответы.`;
+      case "vi":
+        return `Không lựa chọn nào cho “${question}” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.`;
+      case "zh-Hans":
+        return `“${question}”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。`;
+      case "zh-Hant":
+        return `「${question}」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。`;
+      case "en-XA":
+        return `[Ñöñé öƒ ţĥé çĥöîçéš ƒöŕ “${question}” ƒîţ. Šĥöŵ ɱé ñéŵ öñéš ƒöŕ ţĥîš ǫûéšţîöñ, áñð ķééþ ɱý öţĥéŕ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None of the choices for “‬${question}‮” fit. Show me new ones for this question, and keep my other answers.‬`;
+    }
+    return `None of the choices for “${question}” fit. Show me new ones for this question, and keep my other answers.`;
+  }
+  function cardPagesNewSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبتُ خيارات جديدة. ستظهر هنا عندما تجهز. يمكنك المتابعة حتى ذلك الحين.`;
+      case "cs":
+        return `Požádali jsme o nové. Objeví se tady, až budou hotové. Do té doby můžete pokračovat.`;
+      case "de":
+        return `Ich habe nach neuen gefragt. Sie erscheinen hier, sobald sie fertig sind. Du kannst solange weitermachen.`;
+      case "es":
+        return `He pedido otras nuevas. Aparecerán aquí cuando estén listas. Mientras tanto puedes seguir.`;
+      case "fr":
+        return `J’en ai demandé de nouveaux. Ils apparaîtront ici dès qu’ils seront prêts. Vous pouvez continuer en attendant.`;
+      case "ja":
+        return `新しい選択肢を頼みました。できたらここに出ます。それまで先に進めます。`;
+      case "ko":
+        return `새 선택지를 부탁했어요. 준비되면 여기에 나타나요. 그동안 계속해도 돼요.`;
+      case "pl":
+        return `Prośba o nowe opcje została wysłana. Pojawią się tutaj, gdy będą gotowe. Do tego czasu możesz iść dalej.`;
+      case "pt-BR":
+        return `Pedi novas opções. Elas aparecem aqui quando estiverem prontas. Você pode continuar enquanto isso.`;
+      case "ru":
+        return `Новые варианты запрошены. Они появятся здесь, когда будут готовы. Пока можно идти дальше.`;
+      case "vi":
+        return `Tôi đã hỏi thêm lựa chọn mới. Chúng sẽ hiện ở đây khi sẵn sàng. Bạn có thể đi tiếp trong lúc chờ.`;
+      case "zh-Hans":
+        return `我已经要了新的选项。准备好后会出现在这里。在那之前你可以继续。`;
+      case "zh-Hant":
+        return `我已經要了新的選項。準備好後會出現在這裡。在那之前你可以繼續。`;
+      case "en-XA":
+        return `[Î ášķéð ƒöŕ ñéŵ öñéš. Ţĥéý áþþéáŕ ĥéŕé ŵĥéñ ţĥéý áŕé ŕéáðý. Ýöû çáñ ĝö öñ ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I asked for new ones. They appear here when they are ready. You can go on until then.‬`;
+    }
+    return `I asked for new ones. They appear here when they are ready. You can go on until then.`;
+  }
+  function cardPagesRest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر الباقي عني`;
+      case "cs":
+        return `Zbytek vyberte za mě`;
+      case "de":
+        return `Wähl den Rest für mich`;
+      case "es":
+        return `Elige el resto por mí`;
+      case "fr":
+        return `Choisir le reste pour moi`;
+      case "ja":
+        return `残りはおまかせ`;
+      case "ko":
+        return `나머지는 골라 주세요`;
+      case "pl":
+        return `Wybierz resztę za mnie`;
+      case "pt-BR":
+        return `Escolha o resto por mim`;
+      case "ru":
+        return `Выбрать остальное за меня`;
+      case "vi":
+        return `Chọn giúp tôi phần còn lại`;
+      case "zh-Hans":
+        return `其余的帮我选`;
+      case "zh-Hant":
+        return `其餘的幫我選`;
+      case "en-XA":
+        return `[Þîçķ ţĥé ŕéšţ ƒöŕ ɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick the rest for me‬`;
+    }
+    return `Pick the rest for me`;
+  }
+  function cardPagesUse(input2) {
+    const choice = input2.choice;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم «${choice}»`;
+      case "cs":
+        return `Použít „${choice}“`;
+      case "de":
+        return `„${choice}“ nehmen`;
+      case "es":
+        return `Usar «${choice}»`;
+      case "fr":
+        return `Prendre « ${choice} »`;
+      case "ja":
+        return `「${choice}」にする`;
+      case "ko":
+        return `“${choice}” 쓰기`;
+      case "pl":
+        return `Użyj „${choice}”`;
+      case "pt-BR":
+        return `Usar “${choice}”`;
+      case "ru":
+        return `Взять «${choice}»`;
+      case "vi":
+        return `Dùng “${choice}”`;
+      case "zh-Hans":
+        return `用“${choice}”`;
+      case "zh-Hant":
+        return `用「${choice}」`;
+      case "en-XA":
+        return `[Ûšé “${choice}” ~~]`;
+      case "ar-XB":
+        return `‮Use “‬${choice}‮”‬`;
+    }
+    return `Use “${choice}”`;
+  }
+  function cardPagesUseBoth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم هذا مع كلماتي`;
+      case "cs":
+        return `Použít toto a má slova`;
+      case "de":
+        return `Das und meine Worte nehmen`;
+      case "es":
+        return `Usar esta y mis palabras`;
+      case "fr":
+        return `Prendre celle-ci et mes mots`;
+      case "ja":
+        return `これと自分の言葉にする`;
+      case "ko":
+        return `이것과 내 말 쓰기`;
+      case "pl":
+        return `Użyj tego i moich słów`;
+      case "pt-BR":
+        return `Usar esta e minhas palavras`;
+      case "ru":
+        return `Взять это и мои слова`;
+      case "vi":
+        return `Dùng cái này và lời của tôi`;
+      case "zh-Hans":
+        return `用这个，加上我的话`;
+      case "zh-Hant":
+        return `用這個，加上我的話`;
+      case "en-XA":
+        return `[Ûšé ţĥîš áñð ɱý ŵöŕðš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use this and my words‬`;
+    }
+    return `Use this and my words`;
+  }
+  function cardPagesUseMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم كلماتي`;
+      case "cs":
+        return `Použít má slova`;
+      case "de":
+        return `Meine Worte nehmen`;
+      case "es":
+        return `Usar mis palabras`;
+      case "fr":
+        return `Prendre mes mots`;
+      case "ja":
+        return `自分の言葉にする`;
+      case "ko":
+        return `내 말 쓰기`;
+      case "pl":
+        return `Użyj moich słów`;
+      case "pt-BR":
+        return `Usar minhas palavras`;
+      case "ru":
+        return `Взять мои слова`;
+      case "vi":
+        return `Dùng lời của tôi`;
+      case "zh-Hans":
+        return `用我的话`;
+      case "zh-Hant":
+        return `用我的話`;
+      case "en-XA":
+        return `[Ûšé ɱý ŵöŕðš ~~~~]`;
+      case "ar-XB":
+        return `‮Use my words‬`;
+    }
+    return `Use my words`;
+  }
+  function cardPagesUseThis() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدم هذا`;
+      case "cs":
+        return `Použít toto`;
+      case "de":
+        return `Das hier nehmen`;
+      case "es":
+        return `Usar esta`;
+      case "fr":
+        return `Prendre celle-ci`;
+      case "ja":
+        return `これにする`;
+      case "ko":
+        return `이걸로 하기`;
+      case "pl":
+        return `Użyj tego`;
+      case "pt-BR":
+        return `Usar esta`;
+      case "ru":
+        return `Взять это`;
+      case "vi":
+        return `Dùng cái này`;
+      case "zh-Hans":
+        return `用这个`;
+      case "zh-Hant":
+        return `用這個`;
+      case "en-XA":
+        return `[Ûšé ţĥîš öñé ~~~~]`;
+      case "ar-XB":
+        return `‮Use this one‬`;
+    }
+    return `Use this one`;
+  }
   function cardPastMark() {
     switch (currentLanguage()) {
       case "ar":
@@ -103789,41 +104283,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Build one small part at a time, until it looks and feels finished.`;
   }
-  function gameChangeAnswers() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تغيير إجابة`;
-      case "cs":
-        return `Změnit odpověď`;
-      case "de":
-        return `Antwort ändern`;
-      case "es":
-        return `Cambiar una respuesta`;
-      case "fr":
-        return `Modifier une réponse`;
-      case "ja":
-        return `答えを変える`;
-      case "ko":
-        return `답 바꾸기`;
-      case "pl":
-        return `Zmień odpowiedź`;
-      case "pt-BR":
-        return `Mudar uma resposta`;
-      case "ru":
-        return `Изменить ответ`;
-      case "vi":
-        return `Đổi câu trả lời`;
-      case "zh-Hans":
-        return `修改答案`;
-      case "zh-Hant":
-        return `修改答案`;
-      case "en-XA":
-        return `[Çĥáñĝé áñ áñšŵéŕ ~~~~~~]`;
-      case "ar-XB":
-        return `‮Change an answer‬`;
-    }
-    return `Change an answer`;
-  }
   function gameCheckComfort() {
     switch (currentLanguage()) {
       case "ar":
@@ -104769,41 +105228,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continue`;
   }
-  function gameCreate() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بدء`;
-      case "cs":
-        return `Začít`;
-      case "de":
-        return `Starten`;
-      case "es":
-        return `Empezar`;
-      case "fr":
-        return `Commencer`;
-      case "ja":
-        return `始める`;
-      case "ko":
-        return `시작`;
-      case "pl":
-        return `Zacznij`;
-      case "pt-BR":
-        return `Começar`;
-      case "ru":
-        return `Начать`;
-      case "vi":
-        return `Bắt đầu`;
-      case "zh-Hans":
-        return `开始`;
-      case "zh-Hant":
-        return `開始`;
-      case "en-XA":
-        return `[Šţáŕţ ~~]`;
-      case "ar-XB":
-        return `‮Start‬`;
-    }
-    return `Start`;
-  }
   function gameDecisionBecause(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
@@ -105297,41 +105721,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing here yet. Once building starts, each decision is kept here.`;
   }
-  function gameDecisionsHide() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إخفاء القرارات`;
-      case "cs":
-        return `Skrýt rozhodnutí`;
-      case "de":
-        return `Entscheidungen ausblenden`;
-      case "es":
-        return `Ocultar las decisiones`;
-      case "fr":
-        return `Masquer les décisions`;
-      case "ja":
-        return `決めたことを隠す`;
-      case "ko":
-        return `정한 것 숨기기`;
-      case "pl":
-        return `Ukryj decyzje`;
-      case "pt-BR":
-        return `Esconder as decisões`;
-      case "ru":
-        return `Скрыть решения`;
-      case "vi":
-        return `Ẩn các quyết định`;
-      case "zh-Hans":
-        return `隐藏决定`;
-      case "zh-Hant":
-        return `隱藏決定`;
-      case "en-XA":
-        return `[Ĥîðé ţĥé ðéçîšîöñš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Hide the decisions‬`;
-    }
-    return `Hide the decisions`;
-  }
   function gameDecisionsShow() {
     switch (currentLanguage()) {
       case "ar":
@@ -105821,111 +106210,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Not yet‬`;
     }
     return `Not yet`;
-  }
-  function gameDoneOk() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تم`;
-      case "cs":
-        return `Hotovo`;
-      case "de":
-        return `Fertig`;
-      case "es":
-        return `Hecho`;
-      case "fr":
-        return `Fait`;
-      case "ja":
-        return `完了`;
-      case "ko":
-        return `완료`;
-      case "pl":
-        return `Gotowe`;
-      case "pt-BR":
-        return `Pronto`;
-      case "ru":
-        return `Готово`;
-      case "vi":
-        return `Xong`;
-      case "zh-Hans":
-        return `完成`;
-      case "zh-Hant":
-        return `完成`;
-      case "en-XA":
-        return `[Ðöñé ~~]`;
-      case "ar-XB":
-        return `‮Done‬`;
-    }
-    return `Done`;
-  }
-  function gameDoneTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هنا وصلنا`;
-      case "cs":
-        return `Tady teď jsme`;
-      case "de":
-        return `Hier stehen wir`;
-      case "es":
-        return `Aquí estamos`;
-      case "fr":
-        return `Voici où nous en sommes`;
-      case "ja":
-        return `今はここまで来ました`;
-      case "ko":
-        return `지금 여기까지 왔어요`;
-      case "pl":
-        return `Oto gdzie jesteśmy`;
-      case "pt-BR":
-        return `Estamos aqui`;
-      case "ru":
-        return `Вот где мы сейчас`;
-      case "vi":
-        return `Chúng ta đang ở đây`;
-      case "zh-Hans":
-        return `我们目前在这里`;
-      case "zh-Hant":
-        return `我們目前在這裡`;
-      case "en-XA":
-        return `[Ĥéŕé îš ŵĥéŕé ŵé áŕé ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Here is where we are‬`;
-    }
-    return `Here is where we are`;
-  }
-  function gameDoneUntested() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لم يُختبر`;
-      case "cs":
-        return `Nevyzkoušeno`;
-      case "de":
-        return `Nicht getestet`;
-      case "es":
-        return `Sin probar`;
-      case "fr":
-        return `Non testé`;
-      case "ja":
-        return `未確認`;
-      case "ko":
-        return `시험 안 함`;
-      case "pl":
-        return `Niesprawdzone`;
-      case "pt-BR":
-        return `Não testado`;
-      case "ru":
-        return `Не проверено`;
-      case "vi":
-        return `Chưa thử`;
-      case "zh-Hans":
-        return `未测试`;
-      case "zh-Hant":
-        return `未測試`;
-      case "en-XA":
-        return `[Ñöţ ţéšţéð ~~~~]`;
-      case "ar-XB":
-        return `‮Not tested‬`;
-    }
-    return `Not tested`;
   }
   function gameDraftBuild(input2) {
     const folder = input2.folder;
@@ -109462,42 +109746,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go on to: ${step}`;
   }
-  function gameGoOnAnyway(input2) {
-    const step = input2.step;
-    switch (currentLanguage()) {
-      case "ar":
-        return `الانتقال على أي حال إلى: ${step}`;
-      case "cs":
-        return `Přesto přejít na: ${step}`;
-      case "de":
-        return `Trotzdem weiter: ${step}`;
-      case "es":
-        return `Seguir de todos modos: ${step}`;
-      case "fr":
-        return `Continuer quand même : ${step}`;
-      case "ja":
-        return `このまま次へ：${step}`;
-      case "ko":
-        return `그래도 다음으로: ${step}`;
-      case "pl":
-        return `Przejdź mimo to: ${step}`;
-      case "pt-BR":
-        return `Seguir mesmo assim: ${step}`;
-      case "ru":
-        return `Всё равно дальше: ${step}`;
-      case "vi":
-        return `Vẫn sang bước: ${step}`;
-      case "zh-Hans":
-        return `仍然前往：${step}`;
-      case "zh-Hant":
-        return `仍然前往：${step}`;
-      case "en-XA":
-        return `[Ĝö öñ áñýŵáý: ${step} ~~~~~]`;
-      case "ar-XB":
-        return `‮Go on anyway: ‬${step}`;
-    }
-    return `Go on anyway: ${step}`;
-  }
   function gameGoOnWith(input2) {
     const name = input2.name;
     const step = input2.step;
@@ -111251,251 +111499,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Flat games are quicker to draw. Games with depth need models.`;
   }
-  function gameLoopWhy() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بعد كل عرض تجريبي غيّر الخطة إن لزم الأمر، ثم ابنِ الجزء التالي. تابع عندما يكتمل بناء اللعبة كلها.`;
-      case "cs":
-        return `Po každém demu upravte plán, když je potřeba, a postavte další část. Pokračujte, až bude celá hra postavená.`;
-      case "de":
-        return `Ändere nach jeder Demo den Plan, wenn nötig, und bau dann den nächsten Teil. Geh weiter, wenn das ganze Spiel gebaut ist.`;
-      case "es":
-        return `Después de cada demo, cambia el plan si hace falta y construye la siguiente parte. Continúa cuando el juego entero esté construido.`;
-      case "fr":
-        return `Après chaque démo, changez le plan si nécessaire, puis construisez la partie suivante. Continuez quand le jeu entier est construit.`;
-      case "ja":
-        return `デモのたびに、必要なら計画を直して次の部分を作ります。ゲーム全体ができたら先へ進みます。`;
-      case "ko":
-        return `데모가 끝날 때마다 필요하면 계획을 고치고 다음 부분을 만들어요. 게임 전체가 만들어지면 넘어가세요.`;
-      case "pl":
-        return `Po każdym demo zmień plan, jeśli trzeba, i zbuduj następną część. Idź dalej, gdy cała gra jest zbudowana.`;
-      case "pt-BR":
-        return `Depois de cada demo, mude o plano se precisar e construa a próxima parte. Siga em frente quando o jogo inteiro estiver construído.`;
-      case "ru":
-        return `После каждого демо при необходимости меняйте план и делайте следующую часть. Идите дальше, когда вся игра собрана.`;
-      case "vi":
-        return `Sau mỗi bản demo, sửa kế hoạch nếu cần rồi làm phần tiếp theo. Đi tiếp khi cả trò chơi đã làm xong.`;
-      case "zh-Hans":
-        return `每次演示之后，需要的话就修改计划，然后做下一部分。整个游戏做好之后再往前走。`;
-      case "zh-Hant":
-        return `每次試玩之後，需要的話就修改計畫，然後做下一部分。整個遊戲做好之後再往前走。`;
-      case "en-XA":
-        return `[Åƒţéŕ éáçĥ ðéɱö, çĥáñĝé ţĥé þļáñ îƒ ýöû ñééð ţö, ţĥéñ ƀûîļð ţĥé ñéẋţ þáŕţ. Ĝö öñ ŵĥéñ ţĥé ŵĥöļé ĝáɱé îš ƀûîļţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.‬`;
-    }
-    return `After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.`;
-  }
-  function gameMapAgain() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `بعد كل عرض تجريبي، ابنِ الجزء التالي.`;
-      case "cs":
-        return `Po každém demu postavte další část.`;
-      case "de":
-        return `Bau nach jeder Demo den nächsten Teil.`;
-      case "es":
-        return `Después de cada demo, construye la siguiente parte.`;
-      case "fr":
-        return `Après chaque démo, construisez la partie suivante.`;
-      case "ja":
-        return `デモのたびに、次の部分を作ります。`;
-      case "ko":
-        return `데모가 끝날 때마다 다음 부분을 만들어요.`;
-      case "pl":
-        return `Po każdym demo zbuduj następną część.`;
-      case "pt-BR":
-        return `Depois de cada demo, construa a próxima parte.`;
-      case "ru":
-        return `После каждого демо делайте следующую часть.`;
-      case "vi":
-        return `Sau mỗi bản demo, hãy làm phần tiếp theo.`;
-      case "zh-Hans":
-        return `每次演示之后，做下一部分。`;
-      case "zh-Hant":
-        return `每次試玩之後，做下一部分。`;
-      case "en-XA":
-        return `[Åƒţéŕ éáçĥ ðéɱö, ƀûîļð ţĥé ñéẋţ þáŕţ. ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮After each demo, build the next part.‬`;
-    }
-    return `After each demo, build the next part.`;
-  }
-  function gameMapHere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أنت هنا`;
-      case "cs":
-        return `Jste tady`;
-      case "de":
-        return `Du bist hier`;
-      case "es":
-        return `Estás aquí`;
-      case "fr":
-        return `Vous êtes ici`;
-      case "ja":
-        return `現在地`;
-      case "ko":
-        return `현재 위치`;
-      case "pl":
-        return `Jesteś tutaj`;
-      case "pt-BR":
-        return `Você está aqui`;
-      case "ru":
-        return `Вы здесь`;
-      case "vi":
-        return `Bạn đang ở đây`;
-      case "zh-Hans":
-        return `你在这里`;
-      case "zh-Hant":
-        return `你在這裡`;
-      case "en-XA":
-        return `[Ýöû áŕé ĥéŕé ~~~~]`;
-      case "ar-XB":
-        return `‮You are here‬`;
-    }
-    return `You are here`;
-  }
-  function gameMapHide() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إخفاء الخريطة`;
-      case "cs":
-        return `Skrýt mapu`;
-      case "de":
-        return `Karte ausblenden`;
-      case "es":
-        return `Ocultar el mapa`;
-      case "fr":
-        return `Masquer la carte`;
-      case "ja":
-        return `マップを隠す`;
-      case "ko":
-        return `지도 숨기기`;
-      case "pl":
-        return `Ukryj mapę`;
-      case "pt-BR":
-        return `Ocultar o mapa`;
-      case "ru":
-        return `Скрыть карту`;
-      case "vi":
-        return `Ẩn bản đồ`;
-      case "zh-Hans":
-        return `隐藏地图`;
-      case "zh-Hant":
-        return `隱藏地圖`;
-      case "en-XA":
-        return `[Ĥîðé ţĥé ɱáþ ~~~~]`;
-      case "ar-XB":
-        return `‮Hide the map‬`;
-    }
-    return `Hide the map`;
-  }
-  function gameMapLater() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يأتي لاحقًا`;
-      case "cs":
-        return `Přijde později`;
-      case "de":
-        return `Kommt später`;
-      case "es":
-        return `Más adelante`;
-      case "fr":
-        return `Plus tard`;
-      case "ja":
-        return `あとで`;
-      case "ko":
-        return `나중에`;
-      case "pl":
-        return `Będzie później`;
-      case "pt-BR":
-        return `Vem depois`;
-      case "ru":
-        return `Будет позже`;
-      case "vi":
-        return `Đến sau`;
-      case "zh-Hans":
-        return `稍后`;
-      case "zh-Hant":
-        return `稍後`;
-      case "en-XA":
-        return `[Çöɱéš ļáţéŕ ~~~~]`;
-      case "ar-XB":
-        return `‮Comes later‬`;
-    }
-    return `Comes later`;
-  }
-  function gameMapShow() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إظهار الخريطة`;
-      case "cs":
-        return `Zobrazit mapu`;
-      case "de":
-        return `Karte zeigen`;
-      case "es":
-        return `Mostrar el mapa`;
-      case "fr":
-        return `Afficher la carte`;
-      case "ja":
-        return `マップを表示`;
-      case "ko":
-        return `지도 보기`;
-      case "pl":
-        return `Pokaż mapę`;
-      case "pt-BR":
-        return `Mostrar o mapa`;
-      case "ru":
-        return `Показать карту`;
-      case "vi":
-        return `Hiện bản đồ`;
-      case "zh-Hans":
-        return `显示地图`;
-      case "zh-Hant":
-        return `顯示地圖`;
-      case "en-XA":
-        return `[Šĥöŵ ţĥé ɱáþ ~~~~]`;
-      case "ar-XB":
-        return `‮Show the map‬`;
-    }
-    return `Show the map`;
-  }
-  function gameMapTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الطريق إلى لعبتك`;
-      case "cs":
-        return `Cesta k vaší hře`;
-      case "de":
-        return `Der Weg zu deinem Spiel`;
-      case "es":
-        return `El camino hacia tu juego`;
-      case "fr":
-        return `Le chemin vers votre jeu`;
-      case "ja":
-        return `ゲーム完成までの道`;
-      case "ko":
-        return `게임을 완성하는 길`;
-      case "pl":
-        return `Droga do twojej gry`;
-      case "pt-BR":
-        return `O caminho até o seu jogo`;
-      case "ru":
-        return `Путь к вашей игре`;
-      case "vi":
-        return `Con đường đến trò chơi của bạn`;
-      case "zh-Hans":
-        return `通往你的游戏之路`;
-      case "zh-Hant":
-        return `通往你的遊戲之路`;
-      case "en-XA":
-        return `[Ţĥé ŵáý ţö ýöûŕ ĝáɱé ~~~~~~~]`;
-      case "ar-XB":
-        return `‮The way to your game‬`;
-    }
-    return `The way to your game`;
-  }
   function gameMemoryEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -111672,41 +111675,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I could not read what I remember about your games, so I changed nothing.`;
   }
-  function gameMissingNote() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `يمكنك المتابعة. يبقى الناقص معلَّمًا لتعود إليه لاحقًا.`;
-      case "cs":
-        return `Můžete pokračovat. Co chybí, zůstane označené, abyste se k tomu mohli vrátit.`;
-      case "de":
-        return `Du kannst weitermachen. Was fehlt, bleibt markiert, damit du darauf zurückkommen kannst.`;
-      case "es":
-        return `Puedes seguir. Lo que falta queda marcado para que puedas volver.`;
-      case "fr":
-        return `Vous pouvez continuer. Ce qui manque reste signalé pour que vous puissiez y revenir.`;
-      case "ja":
-        return `このまま進めます。足りないものには印が残るので、あとで戻れます。`;
-      case "ko":
-        return `계속 진행해도 돼요. 빠진 것은 표시로 남아 있어서 나중에 돌아올 수 있어요.`;
-      case "pl":
-        return `Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.`;
-      case "pt-BR":
-        return `Você pode seguir. O que falta fica marcado para você voltar depois.`;
-      case "ru":
-        return `Можно идти дальше. То, чего не хватает, останется отмеченным, и к нему можно вернуться.`;
-      case "vi":
-        return `Bạn có thể đi tiếp. Phần còn thiếu vẫn được đánh dấu để bạn quay lại sau.`;
-      case "zh-Hans":
-        return `你可以继续。缺少的部分会保留标记，方便你以后回来。`;
-      case "zh-Hant":
-        return `你可以繼續。缺少的部分會保留標記，方便你以後回來。`;
-      case "en-XA":
-        return `[Ýöû çáñ ĝö öñ. Ŵĥáţ îš ɱîššîñĝ šţáýš ɱáŕķéð, šö ýöû çáñ çöɱé ƀáçķ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮You can go on. What is missing stays marked, so you can come back to it.‬`;
-    }
-    return `You can go on. What is missing stays marked, so you can come back to it.`;
-  }
   function gameMultiplayerNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -111812,41 +111780,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `My game`;
   }
-  function gameNameHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اتركه فارغًا إن لم يكن لديك اسم بعد. يمكنك تغييره لاحقًا.`;
-      case "cs":
-        return `Nechte prázdné, pokud ho ještě nemáte. Později ho můžete změnit.`;
-      case "de":
-        return `Lass das Feld leer, wenn du noch keinen hast. Du kannst ihn später ändern.`;
-      case "es":
-        return `Déjalo vacío si aún no tienes uno. Puedes cambiarlo más tarde.`;
-      case "fr":
-        return `Laissez vide si vous n’en avez pas encore. Vous pourrez le changer plus tard.`;
-      case "ja":
-        return `まだなければ空のままでかまいません。あとで変えられます。`;
-      case "ko":
-        return `아직 없으면 비워 두세요. 나중에 바꿀 수 있어요.`;
-      case "pl":
-        return `Zostaw puste, jeśli jeszcze jej nie masz. Możesz ją później zmienić.`;
-      case "pt-BR":
-        return `Deixe vazio se ainda não tiver um. Você pode mudar depois.`;
-      case "ru":
-        return `Оставьте пустым, если названия ещё нет. Его можно изменить позже.`;
-      case "vi":
-        return `Để trống nếu bạn chưa có tên. Bạn có thể đổi sau.`;
-      case "zh-Hans":
-        return `还没有名字就留空。以后可以改。`;
-      case "zh-Hant":
-        return `還沒有名字就留空。以後可以改。`;
-      case "en-XA":
-        return `[Ļéáṽé îţ éɱþţý îƒ ýöû ĥáṽé ñöñé ýéţ. Ýöû çáñ çĥáñĝé îţ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Leave it empty if you have none yet. You can change it later.‬`;
-    }
-    return `Leave it empty if you have none yet. You can change it later.`;
-  }
   function gameNameLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -111951,41 +111884,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What game shall we make?‬`;
     }
     return `What game shall we make?`;
-  }
-  function gameNewWhy() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `نمضي خطوة صغيرة في كل مرة. يمكنك تغيير أي إجابة لاحقًا.`;
-      case "cs":
-        return `Půjdeme po malých krocích. Každou odpověď můžete později změnit.`;
-      case "de":
-        return `Wir gehen einen kleinen Schritt nach dem anderen. Jede Antwort kannst du später ändern.`;
-      case "es":
-        return `Vamos paso a paso. Puedes cambiar cualquier respuesta más tarde.`;
-      case "fr":
-        return `Nous avançons par petites étapes. Vous pourrez changer chaque réponse plus tard.`;
-      case "ja":
-        return `小さな一歩ずつ進みます。どの答えもあとで変えられます。`;
-      case "ko":
-        return `작은 단계를 하나씩 밟아요. 답은 언제든 나중에 바꿀 수 있어요.`;
-      case "pl":
-        return `Idziemy małymi krokami. Każdą odpowiedź możesz później zmienić.`;
-      case "pt-BR":
-        return `Vamos um pequeno passo de cada vez. Você pode mudar qualquer resposta depois.`;
-      case "ru":
-        return `Мы идём маленькими шагами. Любой ответ можно изменить позже.`;
-      case "vi":
-        return `Chúng ta đi từng bước nhỏ. Bạn có thể đổi mọi câu trả lời sau.`;
-      case "zh-Hans":
-        return `我们一小步一小步来。每个答案以后都能改。`;
-      case "zh-Hant":
-        return `我們一小步一小步來。每個答案以後都能改。`;
-      case "en-XA":
-        return `[Ŵé ĝö öñé šɱáļļ šţéþ áţ á ţîɱé. Ýöû çáñ çĥáñĝé áñý áñšŵéŕ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮We go one small step at a time. You can change any answer later.‬`;
-    }
-    return `We go one small step at a time. You can change any answer later.`;
   }
   function gameNextPart() {
     switch (currentLanguage()) {
@@ -116939,6 +116837,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Round ${number2}`;
   }
+  function gameRoundGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم، ابنِ الجزء التالي`;
+      case "cs":
+        return `Ano, postavit další část`;
+      case "de":
+        return `Ja, bau den nächsten Teil`;
+      case "es":
+        return `Sí, construye la siguiente parte`;
+      case "fr":
+        return `Oui, construire la partie suivante`;
+      case "ja":
+        return `はい、次の部分を作る`;
+      case "ko":
+        return `네, 다음 부분을 만들어 주세요`;
+      case "pl":
+        return `Tak, zbuduj następną część`;
+      case "pt-BR":
+        return `Sim, construa a próxima parte`;
+      case "ru":
+        return `Да, делать следующую часть`;
+      case "vi":
+        return `Đồng ý, làm phần tiếp theo`;
+      case "zh-Hans":
+        return `好，做下一部分`;
+      case "zh-Hant":
+        return `好，做下一部分`;
+      case "en-XA":
+        return `[Ýéš, ƀûîļð ţĥé ñéẋţ þáŕţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Yes, build the next part‬`;
+    }
+    return `Yes, build the next part`;
+  }
   function gameRoundStart(input2) {
     const number2 = input2.number;
     switch (currentLanguage()) {
@@ -118657,43 +118590,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Idea`;
   }
-  function gameStepOf(input2) {
-    const step = input2.step;
-    const total = input2.total;
-    switch (currentLanguage()) {
-      case "ar":
-        return `الخطوة ${step} من ${total}`;
-      case "cs":
-        return `Krok ${step} z ${total}`;
-      case "de":
-        return `Schritt ${step} von ${total}`;
-      case "es":
-        return `Paso ${step} de ${total}`;
-      case "fr":
-        return `Étape ${step} sur ${total}`;
-      case "ja":
-        return `ステップ ${step}/${total}`;
-      case "ko":
-        return `${total}단계 중 ${step}단계`;
-      case "pl":
-        return `Krok ${step} z ${total}`;
-      case "pt-BR":
-        return `Etapa ${step} de ${total}`;
-      case "ru":
-        return `Шаг ${step} из ${total}`;
-      case "vi":
-        return `Bước ${step} trên ${total}`;
-      case "zh-Hans":
-        return `第 ${step} 步，共 ${total} 步`;
-      case "zh-Hant":
-        return `第 ${step} 步，共 ${total} 步`;
-      case "en-XA":
-        return `[Šţéþ ${step} öƒ ${total} ~~~]`;
-      case "ar-XB":
-        return `‮Step ‬${step}‮ of ‬${total}`;
-    }
-    return `Step ${step} of ${total}`;
-  }
   function gameStepPlan() {
     switch (currentLanguage()) {
       case "ar":
@@ -119884,42 +119780,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I only read the folder. I change nothing until you say so.`;
   }
-  function gameWhole(input2) {
-    const step = input2.step;
-    switch (currentLanguage()) {
-      case "ar":
-        return `اكتمل بناء اللعبة كلها. انتقل إلى: ${step}`;
-      case "cs":
-        return `Celá hra je postavená. Pokračovat: ${step}`;
-      case "de":
-        return `Das ganze Spiel ist gebaut. Weiter zu: ${step}`;
-      case "es":
-        return `El juego entero está construido. Continuar con: ${step}`;
-      case "fr":
-        return `Le jeu entier est construit. Passer à : ${step}`;
-      case "ja":
-        return `ゲーム全体ができました。次へ：${step}`;
-      case "ko":
-        return `게임 전체를 다 만들었어요. 다음으로: ${step}`;
-      case "pl":
-        return `Cała gra jest zbudowana. Dalej: ${step}`;
-      case "pt-BR":
-        return `O jogo inteiro está construído. Ir para: ${step}`;
-      case "ru":
-        return `Вся игра собрана. Перейти к шагу: ${step}`;
-      case "vi":
-        return `Cả trò chơi đã làm xong. Đi tiếp đến: ${step}`;
-      case "zh-Hans":
-        return `整个游戏都做好了。前往：${step}`;
-      case "zh-Hant":
-        return `整個遊戲都做好了。前往：${step}`;
-      case "en-XA":
-        return `[Ţĥé ŵĥöļé ĝáɱé îš ƀûîļţ. Ĝö öñ ţö: ${step} ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The whole game is built. Go on to: ‬${step}`;
-    }
-    return `The whole game is built. Go on to: ${step}`;
-  }
   function gameWorkAgent() {
     switch (currentLanguage()) {
       case "ar":
@@ -120024,6 +119884,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮I write code‬`;
     }
     return `I write code`;
+  }
+  function gameWorkNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر موافقتك`;
+      case "cs":
+        return `Čeká na vaše ano`;
+      case "de":
+        return `Wartet auf dein Ja`;
+      case "es":
+        return `Espera tu sí`;
+      case "fr":
+        return `Attend votre oui`;
+      case "ja":
+        return `あなたの「はい」を待っています`;
+      case "ko":
+        return `좋다고 하시면 시작해요`;
+      case "pl":
+        return `Czeka na twoje „tak”`;
+      case "pt-BR":
+        return `Espera o seu sim`;
+      case "ru":
+        return `Ждёт вашего «да»`;
+      case "vi":
+        return `Chờ bạn đồng ý`;
+      case "zh-Hans":
+        return `等你同意`;
+      case "zh-Hant":
+        return `等你同意`;
+      case "en-XA":
+        return `[Ŵáîţš ƒöŕ ýöûŕ ýéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Waits for your yes‬`;
+    }
+    return `Waits for your yes`;
   }
   function gameWorkNow() {
     switch (currentLanguage()) {
@@ -151247,6 +151142,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${key}‮ “‬${title}‮” merges, for ‬${why}`;
     }
     return `${key} “${title}” merges, for ${why}`;
+  }
+  function planNeedYourYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أن تجرّبه وتوافق`;
+      case "cs":
+        return `si to zahrajete a řeknete ano`;
+      case "de":
+        return `du es gespielt und Ja gesagt hast`;
+      case "es":
+        return `lo juegues y digas que sí`;
+      case "fr":
+        return `vous y avez joué et dit oui`;
+      case "ja":
+        return `遊んでみて「はい」と答える`;
+      case "ko":
+        return `직접 플레이하고 좋다고 하면`;
+      case "pl":
+        return `zagrasz i powiesz „tak”`;
+      case "pt-BR":
+        return `você jogar e disser sim`;
+      case "ru":
+        return `вы сыграете и скажете «да»`;
+      case "vi":
+        return `bạn chơi thử và đồng ý`;
+      case "zh-Hans":
+        return `你玩过并同意`;
+      case "zh-Hant":
+        return `你玩過並同意`;
+      case "en-XA":
+        return `[ýöû þļáý îţ áñð šáý ýéš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you play it and say yes‬`;
+    }
+    return `you play it and say yes`;
   }
   function planPartAnswers() {
     switch (currentLanguage()) {
@@ -380055,6 +379985,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardOverlayHide,
     cardOverlayNothing,
     cardOverlayOpensWindow,
+    cardPagesAbout,
+    cardPagesAdd,
+    cardPagesAll,
+    cardPagesAllWhy,
+    cardPagesHelpAsk,
+    cardPagesHelpSent,
+    cardPagesHideHelp,
+    cardPagesNewAsk,
+    cardPagesNewSent,
+    cardPagesRest,
+    cardPagesUse,
+    cardPagesUseBoth,
+    cardPagesUseMine,
+    cardPagesUseThis,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -381655,7 +381599,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameBuildPart,
     gameBuildTitle,
     gameBuildWhy,
-    gameChangeAnswers,
     gameCheckComfort,
     gameCheckDemo,
     gameCheckEngineChosen,
@@ -381683,7 +381626,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameComfortWhy,
     gameConsoleNote,
     gameContinue,
-    gameCreate,
     gameDecisionBecause,
     gameDecisionCancel,
     gameDecisionChange,
@@ -381698,7 +381640,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDecisionSays,
     gameDecisionYours,
     gameDecisionsEmpty,
-    gameDecisionsHide,
     gameDecisionsShow,
     gameDecisionsTitle,
     gameDecisionsUnreadable,
@@ -381713,9 +381654,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDemoTitle,
     gameDemoWhy,
     gameDoneMissing,
-    gameDoneOk,
-    gameDoneTitle,
-    gameDoneUntested,
     gameDraftBuild,
     gameDraftCrash,
     gameDraftDemo,
@@ -381816,7 +381754,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreTitle,
     gameGenreWhy,
     gameGoOn,
-    gameGoOnAnyway,
     gameGoOnWith,
     gameHoursFew,
     gameHoursMany,
@@ -381867,27 +381804,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLookRealistic,
     gameLookTitle,
     gameLookWhy,
-    gameLoopWhy,
-    gameMapAgain,
-    gameMapHere,
-    gameMapHide,
-    gameMapLater,
-    gameMapShow,
-    gameMapTitle,
     gameMemoryEmpty,
     gameMemoryForgetLabel,
     gameMemorySuggest,
     gameMemoryTitle,
     gameMemoryUnreadable,
-    gameMissingNote,
     gameMultiplayerNote,
     gameMyPick,
     gameNameDefault,
-    gameNameHint,
     gameNameLabel,
     gameNameSave,
     gameNewTitle,
-    gameNewWhy,
     gameNextPart,
     gameNotFunAsk,
     gameNotFunHint,
@@ -382029,6 +381956,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameRoughTitle,
     gameRoughWhy,
     gameRound,
+    gameRoundGo,
     gameRoundStart,
     gameRounds,
     gameSafeAsk,
@@ -382078,7 +382006,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStepBuild,
     gameStepDemo,
     gameStepIdea,
-    gameStepOf,
     gameStepPlan,
     gameStepPolish,
     gameStepPrototype,
@@ -382113,10 +382040,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameWhereTitle,
     gameWhereWeb,
     gameWhereWhy,
-    gameWhole,
     gameWorkAgent,
     gameWorkAnswer,
     gameWorkCode,
+    gameWorkNext,
     gameWorkNow,
     gameWorkOpen,
     gameWorkOpenLabel,
@@ -382973,6 +382900,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planNeedTaskDone,
     planNeedTaskMerged,
     planNeedTaskMergedFor,
+    planNeedYourYes,
     planPartAnswers,
     planPartCareful,
     planPartOnlyIf,
@@ -389786,6 +389714,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardOverlayHide": [],
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
+    "cardPagesAbout": ["question"],
+    "cardPagesAdd": [],
+    "cardPagesAll": [],
+    "cardPagesAllWhy": [],
+    "cardPagesHelpAsk": ["question"],
+    "cardPagesHelpSent": [],
+    "cardPagesHideHelp": [],
+    "cardPagesNewAsk": ["question"],
+    "cardPagesNewSent": [],
+    "cardPagesRest": [],
+    "cardPagesUse": ["choice"],
+    "cardPagesUseBoth": [],
+    "cardPagesUseMine": [],
+    "cardPagesUseThis": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],
@@ -391386,7 +391328,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameBuildPart": [],
     "gameBuildTitle": [],
     "gameBuildWhy": [],
-    "gameChangeAnswers": [],
     "gameCheckComfort": [],
     "gameCheckDemo": [],
     "gameCheckEngineChosen": [],
@@ -391414,7 +391355,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameComfortWhy": [],
     "gameConsoleNote": [],
     "gameContinue": [],
-    "gameCreate": [],
     "gameDecisionBecause": ["why"],
     "gameDecisionCancel": [],
     "gameDecisionChange": [],
@@ -391429,7 +391369,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDecisionSays": [],
     "gameDecisionYours": [],
     "gameDecisionsEmpty": [],
-    "gameDecisionsHide": [],
     "gameDecisionsShow": [],
     "gameDecisionsTitle": [],
     "gameDecisionsUnreadable": [],
@@ -391444,9 +391383,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDemoTitle": [],
     "gameDemoWhy": [],
     "gameDoneMissing": [],
-    "gameDoneOk": [],
-    "gameDoneTitle": [],
-    "gameDoneUntested": [],
     "gameDraftBuild": ["folder", "name"],
     "gameDraftCrash": ["folder", "name"],
     "gameDraftDemo": ["folder", "name"],
@@ -391547,7 +391483,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreTitle": [],
     "gameGenreWhy": [],
     "gameGoOn": ["step"],
-    "gameGoOnAnyway": ["step"],
     "gameGoOnWith": ["name", "step"],
     "gameHoursFew": [],
     "gameHoursMany": [],
@@ -391598,27 +391533,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLookRealistic": [],
     "gameLookTitle": [],
     "gameLookWhy": [],
-    "gameLoopWhy": [],
-    "gameMapAgain": [],
-    "gameMapHere": [],
-    "gameMapHide": [],
-    "gameMapLater": [],
-    "gameMapShow": [],
-    "gameMapTitle": [],
     "gameMemoryEmpty": [],
     "gameMemoryForgetLabel": ["question"],
     "gameMemorySuggest": [],
     "gameMemoryTitle": [],
     "gameMemoryUnreadable": [],
-    "gameMissingNote": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],
     "gameNameDefault": [],
-    "gameNameHint": [],
     "gameNameLabel": [],
     "gameNameSave": [],
     "gameNewTitle": [],
-    "gameNewWhy": [],
     "gameNextPart": [],
     "gameNotFunAsk": [],
     "gameNotFunHint": [],
@@ -391760,6 +391685,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameRoughTitle": [],
     "gameRoughWhy": [],
     "gameRound": ["number"],
+    "gameRoundGo": [],
     "gameRoundStart": ["number"],
     "gameRounds": [],
     "gameSafeAsk": [],
@@ -391809,7 +391735,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStepBuild": [],
     "gameStepDemo": [],
     "gameStepIdea": [],
-    "gameStepOf": ["step", "total"],
     "gameStepPlan": [],
     "gameStepPolish": [],
     "gameStepPrototype": [],
@@ -391844,10 +391769,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameWhereTitle": [],
     "gameWhereWeb": [],
     "gameWhereWhy": [],
-    "gameWhole": ["step"],
     "gameWorkAgent": [],
     "gameWorkAnswer": [],
     "gameWorkCode": [],
+    "gameWorkNext": [],
     "gameWorkNow": [],
     "gameWorkOpen": [],
     "gameWorkOpenLabel": ["title"],
@@ -392704,6 +392629,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planNeedTaskDone": ["key", "title"],
     "planNeedTaskMerged": ["key", "title"],
     "planNeedTaskMergedFor": ["key", "title", "why"],
+    "planNeedYourYes": [],
     "planPartAnswers": [],
     "planPartCareful": ["part"],
     "planPartOnlyIf": ["choice"],
@@ -403615,6 +403541,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     where: string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional()
   });
+  const framePageSchema = object({
+    title: string().max(CARD_QUESTION_LABEL_MAX),
+    pick: object({
+      name: string().min(1).max(CARD_ANSWER_NAME_MAX),
+      picked: array(string().max(CARD_QUESTION_LABEL_MAX)).max(CARD_MAX_ANSWER_VALUES),
+      suggested: object({
+        value: string().max(CARD_ANSWER_TEXT_MAX),
+        label: string().max(CARD_QUESTION_LABEL_MAX)
+      }).optional()
+    }).optional(),
+    words: object({
+      name: string().min(1).max(CARD_ANSWER_NAME_MAX),
+      value: string().max(CARD_ANSWER_TEXT_MAX),
+      hint: string().max(CARD_QUESTION_LABEL_MAX)
+    }).optional()
+  });
   const answerCount = number().int().nonnegative().max(CARD_MAX_ANSWERS);
   const frameAnswerSchema = cardAnswerSchema.extend({
     written: string().min(1).max(CARD_WRITTEN_MAX).optional()
@@ -403628,7 +403570,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     defaults: answerCount.optional(),
     /** Named questions with a control the frame can step to. */
     steps: answerCount.optional(),
-    answers: array(frameAnswerSchema).max(CARD_MAX_ANSWERS)
+    answers: array(frameAnswerSchema).max(CARD_MAX_ANSWERS),
+    /** The pages of a body its host shows one question at a time; absent on every other. */
+    pages: array(framePageSchema).max(CARD_MAX_ANSWERS).optional()
   });
   const FRAME_TASK_GESTURES = ["rest", "leave", "open"];
   const FRAME_TASK_KEY_PARTS = ["project", "number"];
@@ -403703,7 +403647,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       seq: correlationId.optional(),
       top: number().finite().nonnegative().max(1e6).optional(),
       height: number().finite().nonnegative().max(1e6).optional(),
-      end: boolean().optional()
+      end: boolean().optional(),
+      /** The page a press on the list of answers asks for. */
+      page: number().int().nonnegative().max(CARD_MAX_ANSWERS).optional()
     }),
     /**
      * The words the page shows, in reading order, answering the host's
@@ -403895,6 +403841,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       questionsGap: cardQuestionsGapSchema.optional()
     })
   ]);
+  function questionedPlace(said) {
+    if (said.end === true) return { end: true };
+    if (said.page !== void 0) return { page: said.page };
+    if (said.top === void 0 || said.height === void 0) return {};
+    return { top: said.top, height: said.height };
+  }
   const FRAME_ANNOTATION_SCRIPT = `
   var annotation = { enabled: false, mode: false, index: -1, current: null, queued: [], offered: false };
   var annotationControl = 'a,button,input,select,textarea,summary,label,[role=button],[contenteditable],[data-inf-action],[data-inf-draft]';
@@ -404632,6 +404584,113 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   findStyle.textContent = "::highlight(inf-find){background:var(--accent-dim)}::highlight(inf-find-current){background:var(--accent);color:var(--bg-0)}";
   document.head.appendChild(findStyle);
 `;
+  const FRAME_PAGES_SCRIPT = `  function pageRoots() {
+    if (form.page === undefined || form.locked) return [];
+    var sets = Array.prototype.filter.call(document.querySelectorAll("fieldset.inf-picture-options"), function (set) {
+      return !!set.querySelector('input[name]:is([type="radio"], [type="checkbox"])');
+    });
+    if (sets.length < 2) return [];
+    var roots = sets.slice();
+    questions().forEach(function (group) {
+      var root = group.controls.find(function (control) { return kindOf(control) !== "hidden"; });
+      if (!root || sets.some(function (set) { return set.contains(root); })) return;
+      while (root.parentElement && root.parentElement !== document.body && !sets.some(function (set) { return root.parentElement.contains(set); })) root = root.parentElement;
+      if (roots.indexOf(root) < 0) roots.push(root);
+    });
+    return roots.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+  }
+  function pageField(root) {
+    return root.querySelector("textarea[name]:not([data-inf-write-in-field])");
+  }
+  // A lone field's question is its label's first line; a suggestion may stand under it.
+  function firstLine(field) {
+    var label = field && field.labels && field.labels[0];
+    var said = "";
+    for (var node = label && label.firstChild; node && node.nodeName !== "BR" && node !== field; node = node.nextSibling) said += node.textContent;
+    return said;
+  }
+  function readPages() {
+    return pageRoots().map(function (root) {
+      var picks = Array.prototype.filter.call(root.querySelectorAll('input[name]:is([type="radio"], [type="checkbox"])'), function (control) { return !isWriteIn(control); });
+      var field = pageField(root);
+      var asked = ownWording(root) || { raw: firstLine(field) };
+      var page = { title: wording(asked.raw).text };
+      if (picks.length) {
+        var mine = picks.find(function (control) { return control.hasAttribute("data-inf-recommended"); });
+        page.pick = { name: picks[0].name, picked: picks.filter(function (control) { return control.checked; }).map(function (control) { return wording(labelOf(control)).text; }) };
+        if (mine) page.pick.suggested = { value: mine.value, label: wording(labelOf(mine)).text };
+      }
+      if (field) page.words = { name: field.name, value: field.value, hint: picks.length ? wording(labelOf(field)).text : "" };
+      return page;
+    });
+  }
+  function setMark(element, name, on) {
+    if (element.hasAttribute(name) !== on) element.toggleAttribute(name, on);
+  }
+  // Marks what each page is and which one shows; the stylesheet does the rest.
+  function dressPages() {
+    var roots = pageRoots();
+    var html = document.documentElement;
+    var mode = roots.length ? (form.page === "all" ? "all" : "one") : "";
+    if ((html.getAttribute("data-inf-paged") || "") !== mode) {
+      if (mode) html.setAttribute("data-inf-paged", mode);
+      else html.removeAttribute("data-inf-paged");
+    }
+    var at = Math.min(form.page, roots.length - 1);
+    roots.forEach(function (root, index) {
+      var field = pageField(root);
+      setMark(root, "data-inf-page", true);
+      setMark(root, "data-inf-page-on", index === at);
+      var label = field && field.closest("label");
+      if (field) setMark(label && root.querySelector("input[name]") ? label : field, "data-inf-page-field", true);
+      setMark(root.parentElement, "data-inf-pages", true);
+      // In the list each page is one button, and its controls are part of it.
+      if (mode === "all") {
+        root.tabIndex = 0;
+        root.setAttribute("role", "button");
+      } else if (root.getAttribute("role") === "button") {
+        root.removeAttribute("tabindex");
+        root.removeAttribute("role");
+      }
+      root.querySelectorAll("input, select").forEach(function (control) { control.tabIndex = mode === "all" ? -1 : 0; });
+      var said = root.querySelector(":scope > [data-inf-page-words]");
+      var typed = mode === "all" && field ? field.value.trim() : "";
+      if (!typed) { if (said) said.remove(); return; }
+      if (!said) {
+        said = document.createElement("span");
+        said.setAttribute("data-inf-page-words", "");
+        root.appendChild(said);
+      }
+      if (said.textContent !== typed) said.textContent = typed;
+    });
+  }
+  function showPage(page, focus) {
+    form.page = page;
+    dressPages();
+    readForm();
+    resize();
+    if (!focus) return;
+    var root = pageRoots()[page === "all" ? 0 : page];
+    if (!root) return;
+    var controls = page === "all" ? [] : questions().filter(function (group) { return group.controls.some(function (control) { return root.contains(control) && reachable(control); }); });
+    var target = controls.length ? landing(controls[0]) : page === "all" ? root : null;
+    if (target) target.focus({ preventScroll: true });
+  }
+  function askPage(event) {
+    if (form.page !== "all" || form.locked) return false;
+    var target = event.target;
+    var root = target && target.closest ? target.closest("[data-inf-page]") : null;
+    var at = root ? pageRoots().indexOf(root) : -1;
+    if (at < 0) return false;
+    event.preventDefault();
+    event.stopPropagation();
+    post({ type: "questioned", page: at });
+    return true;
+  }
+  document.addEventListener("click", askPage, true);
+  document.addEventListener("keydown", function (event) {
+    if (!event.repeat && (event.key === "Enter" || event.key === " ") && !event.metaKey && !event.ctrlKey && !event.altKey) askPage(event);
+  }, true);`;
   const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (docs/keyboard.md, "Moving between a
   // card's questions"): each question with a control a person can reach, in
   // the order the body asks them. A preview's staged settings have none.
@@ -405081,6 +405140,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 ${FRAME_QUESTION_SCRIPT}
+${FRAME_PAGES_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
@@ -405236,7 +405296,7 @@ ${FRAME_QUESTION_SCRIPT}
           definition.writeIn = true;
           return;
         }
-        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: boxless(control) });
+        definition.options.push({ value: control.value, label: label(labelOf(control)), authoredDefault: recommended(control, control.defaultChecked), disabled: control.disabled, hidden: form.page === undefined ? boxless(control) : control.hidden });
       });
       if (definition.options.some(function (option) { return option.authoredDefault; })) definition.defaultBasis = "authored";
     } else if (kind === "select") {
@@ -405305,6 +405365,8 @@ ${FRAME_QUESTION_SCRIPT}
     });
     form.steps = steps === undefined ? askable(groups).length : steps;
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
+    var pages = readPages();
+    if (pages.length) message.pages = pages;
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -405600,6 +405662,7 @@ ${FRAME_TAG_SCRIPT}
     tagRecommendations();
     offerWriteIns();
     showCheckAll();
+    dressPages();
   }
   function startForm() {
     dressForm();
@@ -407858,7 +407921,7 @@ ${FRAME_PRIVATE_FINDER}
   var documentId = Date.now().toString(36) + Math.random().toString(36).slice(2);
   var capped = new WeakSet();
   var theme = document.documentElement.getAttribute("data-theme") || "dark";
-  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null };
+  var form = { on: false, locked: false, fill: null, filling: false, applying: false, staged: {}, appliers: {}, waiting: {}, unshown: {}, touched: {}, first: new WeakMap(), last: "", steps: undefined, fields: new WeakMap(), counts: new WeakMap(), current: null, page: undefined };
   var KEY_IN_TEXT = new RegExp(${JSON.stringify(`${TASK_KEY_IN_TEXT}|${KNOWLEDGE_ID_IN_TEXT}`)}, "g");
   var UNLINKED = "a, button, summary, input, select, option, textarea, script, style, svg, [role=button], [data-inf-action], [data-inf-draft], [contenteditable]";
   var ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(URL_IN_TEXT)}, "gi");
@@ -408127,9 +408190,14 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
     } else if (data.type === "form") {
       form.fill = Array.isArray(data.fill) ? data.fill : null;
       form.locked = data.readOnly === true;
+      if (data.page !== undefined) form.page = data.page;
       if (hold) hold.form = true;
       else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startForm);
       else startForm();
+    } else if (data.type === "page") {
+      if (form.page === undefined) return;
+      if (form.on) showPage(data.page, data.focus === true);
+      else form.page = data.page;
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -408687,7 +408755,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-tAOAXGmkqV/FVBmi+5XROZKtXaqSOehQvYe3c8PDujM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-UxQjtl0V4Uekpm2KYM9dv3IQvy9UNJr8AvTvUZFB41Y=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -421824,7 +421892,8 @@ ${FRAME_KEYBOARD_SCRIPT}
               fm: V,
               type: "form",
               fill: this.spec.form.fill() ?? null,
-              ...this.spec.form.readOnly ? { readOnly: true } : {}
+              ...this.spec.form.readOnly ? { readOnly: true } : {},
+              ...this.spec.form.page ? { page: this.spec.form.page() } : {}
             });
           }
           if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
@@ -421914,7 +421983,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         }
         case "questioned": {
           if (message.document !== this.documentId) return;
-          const where = message.end === true ? { end: true } : message.top !== void 0 && message.height !== void 0 ? { top: message.top, height: message.height } : {};
+          const where = questionedPlace(message);
           if (message.seq === void 0) {
             this.spec.onQuestioned?.(where);
             return;
@@ -422027,7 +422096,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         }
         case "answers": {
           if (!this.spec.form) return;
-          const { answered: answered2, of, changed, picked, defaults, steps, answers, seq } = message;
+          const { answered: answered2, of, changed, picked, defaults, steps, answers, pages, seq } = message;
           if (answered2 > of || changed > of || picked > of || answers.length !== of) return;
           if (steps !== void 0 && steps > of) return;
           if (defaults !== void 0 && defaults > of) return;
@@ -422038,7 +422107,8 @@ ${FRAME_KEYBOARD_SCRIPT}
             picked,
             ...defaults ? { defaults } : {},
             ...steps !== void 0 ? { steps } : {},
-            answers
+            answers,
+            ...pages ? { pages } : {}
           };
           this.spec.form.onAnswers(reading);
           if (seq !== void 0) {
@@ -422214,6 +422284,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
       this.port.post({ fm: V, type: "fill", answers });
       return true;
+    }
+    page(page, focus) {
+      if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
     }
     /**
      * The host just gave the frame focus back (docs/keyboard.md, "Cards and

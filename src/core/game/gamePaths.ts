@@ -20,8 +20,8 @@ import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import { gamePages } from "./gamePages";
 
-const FOLDER = "game";
-const JOURNEY = "journey.json";
+export const GAME_FOLDER = "game";
+export const JOURNEY_FILE = "journey.json";
 const JOURNEY_MAX_BYTES = 1024 * 1024;
 const PICTURE_MAX_BYTES = 50 * 1024 * 1024;
 /** What a window can show of a file, by its ending. */
@@ -109,6 +109,13 @@ export class GamePaths {
     });
   }
 
+  /** An approved plan ends the Plan step, whichever screen the yes was given on. */
+  async planApproved(repoId: string): Promise<void> {
+    const games = await this.list();
+    if (games.find((game) => game.repoId === repoId)?.step !== "plan") return;
+    await this.change(repoId, { set: { gamePlan: "yes" }, step: { id: "plan", to: "passed" } });
+  }
+
   /** Copies a picture or any other file on this computer into the game's `art` folder. */
   addPicture(repoId: string, path: string, mine: boolean): Promise<GameView> {
     return this.inTurn(repoId, async (repo) => {
@@ -175,7 +182,7 @@ export class GamePaths {
   /** The game's folder, made when absent. A link in its place could lead anywhere, so it is refused. */
   private async folder(repo: RepoView, ...inside: string[]): Promise<string> {
     let path = repo.path;
-    for (const part of [FOLDER, ...inside]) {
+    for (const part of [GAME_FOLDER, ...inside]) {
       path = join(path, part);
       await fs.mkdir(path).catch((error: NodeJS.ErrnoException) => {
         if (error.code !== "EEXIST") throw error;
@@ -186,12 +193,12 @@ export class GamePaths {
   }
 
   private async read(repo: RepoView): Promise<Read> {
-    const folder = join(repo.path, FOLDER);
+    const folder = join(repo.path, GAME_FOLDER);
     const text = await (async () => {
       const at = await fs.lstat(folder).catch(() => null);
       if (!at) return null;
       if (!at.isDirectory()) return null;
-      return readPlainFile(join(folder, JOURNEY), JOURNEY_MAX_BYTES);
+      return readPlainFile(join(folder, JOURNEY_FILE), JOURNEY_MAX_BYTES);
     })().catch(() => undefined);
     if (text === null) return { kind: "none" };
     if (text === undefined) return { kind: "unreadable" };
@@ -225,14 +232,14 @@ export class GamePaths {
       pages[name] = digest(text);
     }
     const next = { ...journey, pages };
-    await replaceFile(join(folder, JOURNEY), `${JSON.stringify(next, null, 2)}\n`);
+    await replaceFile(join(folder, JOURNEY_FILE), `${JSON.stringify(next, null, 2)}\n`);
     if (keep) await this.keep(repo);
     await this.deps.written?.(repo.id);
     return this.view(repo, next);
   }
 
   private async view(repo: RepoView, journey: Journey): Promise<GameView> {
-    const folder = join(repo.path, FOLDER);
+    const folder = join(repo.path, GAME_FOLDER);
     const ownPages: string[] = [];
     for (const [name] of Object.entries(gamePages(journey))) {
       const there = await readPlainFile(join(folder, name), JOURNEY_MAX_BYTES).catch(
@@ -241,7 +248,9 @@ export class GamePaths {
       if (there !== null && (there === undefined || digest(there) !== journey.pages[name]))
         ownPages.push(name);
     }
-    const changed = await git(repo.path, ["status", "--porcelain", "--", FOLDER]).catch(() => "?");
+    const changed = await git(repo.path, ["status", "--porcelain", "--", GAME_FOLDER]).catch(
+      () => "?",
+    );
     return {
       repoId: repo.id,
       folder,
@@ -266,8 +275,8 @@ export class GamePaths {
   private async keep(repo: RepoView): Promise<void> {
     if (repo.setupKind !== "init") return;
     try {
-      await git(repo.path, ["add", "--", FOLDER]);
-      if (!(await git(repo.path, ["status", "--porcelain", "--", FOLDER]))) return;
+      await git(repo.path, ["add", "--", GAME_FOLDER]);
+      if (!(await git(repo.path, ["status", "--porcelain", "--", GAME_FOLDER]))) return;
       // i18n-exempt: a commit's subject, in English like the project's others
       await git(repo.path, [
         ...APP_GIT_IDENTITY,
@@ -276,7 +285,7 @@ export class GamePaths {
         "-m",
         "docs(game): save the game's plan",
         "--",
-        FOLDER,
+        GAME_FOLDER,
       ]);
     } catch (error) {
       console.warn(`[game] could not commit the plan in ${repo.path}`, error);

@@ -3580,6 +3580,7 @@
     <string name="gameRoughTitle">Je jádro vaší hry zábavné?</string>
     <string name="gameRoughWhy">Jádro je to, co hráč dělá pořád dokola a čím je vaše hra jiná. Nejdřív postavte jen to.</string>
     <string name="gameRound">Kolo %1$s</string>
+    <string name="gameRoundGo">Ano, postavit další část</string>
     <string name="gameRoundStart">Začít %1$s. kolo</string>
     <string name="gameRounds">Kolo za kolem</string>
     <string name="gameSafeAsk">Připravit to s GM</string>
@@ -3666,6 +3667,7 @@
     <string name="gameWorkAgent">GM staví, já hraju a rozhoduju</string>
     <string name="gameWorkAnswer">Podívat se, co na vás čeká</string>
     <string name="gameWorkCode">Píšu kód</string>
+    <string name="gameWorkNext">Čeká na vaše ano</string>
     <string name="gameWorkNow">Pracuje se</string>
     <string name="gameWorkOpen">Otevřít</string>
     <string name="gameWorkOpenLabel">Otevřít: %1$s</string>
@@ -6094,6 +6096,7 @@
     <string name="planNeedTaskDone">úkol %1$s „%2$s“ bude hotový</string>
     <string name="planNeedTaskMerged">úkol %1$s „%2$s“ bude sloučen</string>
     <string name="planNeedTaskMergedFor">úkol %1$s „%2$s“ bude sloučen (důvod: %3$s)</string>
+    <string name="planNeedYourYes">si to zahrajete a řeknete ano</string>
     <string name="planPartAnswers">Najde odpověď a nic nemění</string>
     <string name="planPartCareful">Vytvořit část %1$s s pečlivým posouzením</string>
     <string name="planPartOnlyIf">Jen pokud zvolíte „%1$s“</string>

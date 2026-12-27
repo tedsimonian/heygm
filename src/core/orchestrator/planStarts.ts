@@ -34,7 +34,7 @@ export { keepPlanSteps } from "../tasks/planSteps";
  * call never came.
  */
 export type PlanStartHost = {
-  options: Pick<CrewSupervisorOptions, "tasks" | "repos">;
+  options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "gamePlanApproved">;
   cards: Pick<CardService, "newestResolutionForTask" | "holdStepsForTurn">;
   intake: Pick<TaskIntake, "plan" | "announcePlanned" | "closeUnhandled" | "dropTask">;
   /** The captain's pending Starts (`HostOps.pendingStarts`), and ending one without a start. */
@@ -294,6 +294,8 @@ export function startApprovedPlan(
   const replaced = parts.length
     ? open.filter((task) => host.pendingStarts.has(task.id) && giveWay(host, task, parts))
     : [];
+  for (const repoId of new Set(parts.map((part) => part.repoId)))
+    if (repoId) host.options.gamePlanApproved?.(repoId);
   host.sweepGates();
   return {
     ...started,

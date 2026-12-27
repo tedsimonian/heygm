@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Macht der Kern deines Spiels Spaß?";
 "gameRoughWhy" = "Der Kern ist das, was man im Spiel immer wieder tut und was es besonders macht. Bau zuerst nur das.";
 "gameRound" = "Runde %1$@";
+"gameRoundGo" = "Ja, bau den nächsten Teil";
 "gameRoundStart" = "Runde %1$@ beginnen";
 "gameRounds" = "Runde für Runde";
 "gameSafeAsk" = "Das mit dem GM vorbereiten";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "Der GM baut, ich spiele und entscheide";
 "gameWorkAnswer" = "Ansehen, was auf dich wartet";
 "gameWorkCode" = "Ich schreibe Code";
+"gameWorkNext" = "Wartet auf dein Ja";
 "gameWorkNow" = "In Arbeit";
 "gameWorkOpen" = "Öffnen";
 "gameWorkOpenLabel" = "Öffnen: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@ „%2$@“ fertig ist";
 "planNeedTaskMerged" = "%1$@ „%2$@“ zusammengeführt ist";
 "planNeedTaskMergedFor" = "%1$@ „%2$@“ zusammengeführt ist (für %3$@)";
+"planNeedYourYes" = "du es gespielt und Ja gesagt hast";
 "planPartAnswers" = "Findet die Antwort und ändert nichts";
 "planPartCareful" = "Teil %1$@ mit sorgfältigem Review bauen";
 "planPartOnlyIf" = "Nur wenn du „%1$@“ wählst";

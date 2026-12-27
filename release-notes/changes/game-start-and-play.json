@@ -11,7 +11,9 @@
         "light": "game-start-and-play-light.webp",
         "alt": "Home asks What game shall we make, with one box to write in and two buttons: Start from an idea and Start from an existing game."
       },
-      "provenance": { "origin": "change" },
+      "provenance": {
+        "origin": "change"
+      },
       "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
     },
     {
@@ -25,8 +27,22 @@
         "light": "questions-one-at-a-time-light.webp",
         "alt": "Question 1 of 8 in a card, with three drawings to pick from, a box for your own words and a yellow button that takes the choice."
       },
-      "provenance": { "origin": "change" },
+      "provenance": {
+        "origin": "change"
+      },
       "noDocsSite": "No page covers picture questions."
+    },
+    {
+      "id": "one-round-at-a-time",
+      "kind": "improvement",
+      "title": "A game is built one round at a time",
+      "body": "When you approve a plan for a game, the first part is built and the Path goes on to Build. The next part no longer starts by itself: it waits there for your yes, so you can play what was built first.",
+      "area": "other",
+      "noPicture": "The Build page shows one more row and one button.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
     }
   ],
   "exclusions": []

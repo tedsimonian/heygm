@@ -3268,6 +3268,7 @@
     <string name="gameRoughTitle">게임의 핵심이 재미있나요?</string>
     <string name="gameRoughWhy">핵심은 플레이어가 계속 되풀이하는 일이자 게임을 특별하게 만드는 부분이에요. 먼저 그것만 만드세요.</string>
     <string name="gameRound">%1$s번째 바퀴</string>
+    <string name="gameRoundGo">네, 다음 부분을 만들어 주세요</string>
     <string name="gameRoundStart">라운드 %1$s 시작</string>
     <string name="gameRounds">라운드마다</string>
     <string name="gameSafeAsk">GM과 준비하기</string>
@@ -3354,6 +3355,7 @@
     <string name="gameWorkAgent">GM이 만들고, 저는 플레이하고 결정해요</string>
     <string name="gameWorkAnswer">기다리는 것 보기</string>
     <string name="gameWorkCode">제가 코드를 써요</string>
+    <string name="gameWorkNext">좋다고 하시면 시작해요</string>
     <string name="gameWorkNow">작업 중</string>
     <string name="gameWorkOpen">열기</string>
     <string name="gameWorkOpenLabel">열기: %1$s</string>
@@ -5578,6 +5580,7 @@
     <string name="planNeedTaskDone">%1$s ‘%2$s’이(가) 끝나면</string>
     <string name="planNeedTaskMerged">%1$s ‘%2$s’이(가) 병합되면</string>
     <string name="planNeedTaskMergedFor">%1$s ‘%2$s’이(가) 병합되면 (%3$s을(를) 위해)</string>
+    <string name="planNeedYourYes">직접 플레이하고 좋다고 하면</string>
     <string name="planPartAnswers">답을 찾고, 아무것도 바꾸지 않아요</string>
     <string name="planPartCareful">%1$s번 부분을 신중한 검토를 거쳐 만들기</string>
     <string name="planPartOnlyIf">‘%1$s’을(를) 고른 경우에만</string>

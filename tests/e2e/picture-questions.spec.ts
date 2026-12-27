@@ -182,6 +182,20 @@ test("eight questions come one at a time, each with room for the person's own wo
       await picture(page, "q1");
     });
 
+    await test.step("the list of answers has the card's buttons, and its reply field one press deeper", async () => {
+      const field = page.locator("[data-card-reply] textarea");
+      await page.locator("[data-card-page-rest]").click();
+      await onPage("all");
+      await expect(build).toBeVisible();
+      await expect(field).toHaveCount(0);
+      await picture(page, "q-rest");
+      await page.locator("[data-card-page-add]").click();
+      await expect(field).toBeFocused();
+      await frame.locator("[data-inf-page]").first().click();
+      await onPage(1);
+      await expect(field).toHaveCount(0);
+    });
+
     await test.step("a pick names the button, which takes it and goes on", async () => {
       await tile(EIGHT[0][2]).click();
       await expect(use).toHaveText(m.cardPagesUse({ choice: EIGHT[0][2] }));
@@ -223,13 +237,10 @@ test("eight questions come one at a time, each with room for the person's own wo
       await page.locator("[data-card-page-help]").click();
       await expect(page.getByText(m.cardPagesHelpSent())).toBeVisible();
       await picture(page, "q4-help");
-      const asks = await page.evaluate(async () =>
-        JSON.stringify(
-          (await window.heygm.cards.list()).find(({ id }) => id === "eight-questions"),
-        ),
-      );
-      expect(asks).toContain(m.cardPagesHelpAsk({ question: EIGHT[3][0] }));
-      expect(asks).toContain("I like quiet games");
+      // The ask stands in the card's thread, and the question stays as it was beside it.
+      const asked = page.getByText(m.cardPagesHelpAsk({ question: EIGHT[3][0] })).first();
+      await expect(asked).toBeVisible();
+      await expect(asked).toContainText("I like quiet games");
       await onPage(4);
       await expect(words).toHaveValue("I like quiet games");
       await words.fill("");
@@ -258,10 +269,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await expect(tile(EIGHT[3][2])).toBeVisible();
       await expect(tile(EIGHT[3][3])).toBeHidden();
       await expect(tile(EIGHT[5][1])).toBeVisible();
-      await expect(page.locator("[data-card-reply] textarea")).toHaveCount(0);
       await picture(page, "q-all");
-      await page.locator("[data-card-page-add]").click();
-      await expect(page.locator("[data-card-reply] textarea")).toBeFocused();
       await list.nth(5).click();
       await onPage(6);
       await tile(EIGHT[5][3]).click();

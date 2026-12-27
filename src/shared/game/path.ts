@@ -375,7 +375,8 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
     delete answers.demoGame;
     delete steps.demo;
     for (const id of ["build", "demo", "polish"] as const) delete played[id];
-    steps.build = { state: "active" };
+    // The moment the round began, so the page lists this round's work alone.
+    steps.build = { state: "active", at: now };
     // A new part of a released game is polished and released again.
     delete answers.wholeGame;
     delete answers.released;

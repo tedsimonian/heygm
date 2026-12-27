@@ -1111,7 +1111,9 @@ export function StackedCard({
                 cardId={card.id}
                 pages={pages}
                 collect={collect}
-                canAsk={cardTakesReplies(card) && !choicesIn}
+                canAsk={cardTakesReplies(card)}
+                // Beside its thread the card has its reply field there already.
+                hasField={Boolean(choicesIn)}
               />
             )}
           </>

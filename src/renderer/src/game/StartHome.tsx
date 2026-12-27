@@ -291,9 +291,14 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
 /** A question over the start: focus goes to its first choice, stays in it, and Escape closes it. */
 function SheetFrame({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
+  const busy = useGamePath((state) => state.busy);
+  // A button that is off while the app works lets go of the keyboard, so it is given back after.
   useEffect(() => {
-    root.current?.querySelector<HTMLElement>(".fm-game-foot button, .fm-game-option")?.focus();
-  }, []);
+    if (busy || root.current?.contains(document.activeElement)) return;
+    root.current
+      ?.querySelector<HTMLElement>(".fm-game-foot button:enabled, .fm-game-option")
+      ?.focus();
+  }, [busy]);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape goes back from any of its controls
     <section

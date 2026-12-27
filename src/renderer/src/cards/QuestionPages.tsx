@@ -53,12 +53,15 @@ export function QuestionPagesFoot({
   pages,
   collect,
   canAsk,
+  hasField,
 }: {
   cardId: string;
   pages: readonly FramePage[];
   collect: CollectAnswers;
   /** Whether the card's author can answer: help and new choices come from there. */
   canAsk: boolean;
+  /** The card's reply field stands elsewhere on screen. */
+  hasField: boolean;
 }) {
   const { at, field, focus } = usePage(cardId);
   const page = at === "all" ? undefined : pages[Math.min(at, pages.length - 1)];
@@ -73,7 +76,7 @@ export function QuestionPagesFoot({
         >
           {m.gameBack()}
         </Button>
-        {!field && (
+        {canAsk && !field && !hasField && (
           <Button variant="ghost" data-card-page-add="" onClick={() => openField(cardId)}>
             {m.cardPagesAdd()}
           </Button>

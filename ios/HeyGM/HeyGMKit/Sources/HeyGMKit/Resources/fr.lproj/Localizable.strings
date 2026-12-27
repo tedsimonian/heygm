@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Le cœur de votre jeu est-il amusant ?";
 "gameRoughWhy" = "Le cœur, c’est ce que le joueur fait encore et encore, et ce qui rend votre jeu unique. Construisez d’abord seulement cela.";
 "gameRound" = "Tour %1$@";
+"gameRoundGo" = "Oui, construire la partie suivante";
 "gameRoundStart" = "Commencer le tour %1$@";
 "gameRounds" = "Tour après tour";
 "gameSafeAsk" = "Préparer cela avec le GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "Le GM construit, je joue et je décide";
 "gameWorkAnswer" = "Voir ce qui vous attend";
 "gameWorkCode" = "J’écris du code";
+"gameWorkNext" = "Attend votre oui";
 "gameWorkNow" = "En cours";
 "gameWorkOpen" = "Ouvrir";
 "gameWorkOpenLabel" = "Ouvrir : %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@ « %2$@ » est terminée";
 "planNeedTaskMerged" = "%1$@ « %2$@ » est fusionnée";
 "planNeedTaskMergedFor" = "%1$@ « %2$@ » est fusionnée (pour %3$@)";
+"planNeedYourYes" = "vous y avez joué et dit oui";
 "planPartAnswers" = "Trouve la réponse et ne modifie rien";
 "planPartCareful" = "Construire la partie %1$@ avec une revue minutieuse";
 "planPartOnlyIf" = "Seulement si vous choisissez « %1$@ »";

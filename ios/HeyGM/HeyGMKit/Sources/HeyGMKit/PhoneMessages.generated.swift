@@ -3062,6 +3062,7 @@ public enum PhoneMessages {
     public static func `gameRoughTitle`() -> String { PhoneWords.format("gameRoughTitle", []) }
     public static func `gameRoughWhy`() -> String { PhoneWords.format("gameRoughWhy", []) }
     public static func `gameRound`(`number`: String) -> String { PhoneWords.format("gameRound", [`number`]) }
+    public static func `gameRoundGo`() -> String { PhoneWords.format("gameRoundGo", []) }
     public static func `gameRoundStart`(`number`: String) -> String { PhoneWords.format("gameRoundStart", [`number`]) }
     public static func `gameRounds`() -> String { PhoneWords.format("gameRounds", []) }
     public static func `gameSafeAsk`() -> String { PhoneWords.format("gameSafeAsk", []) }
@@ -3148,6 +3149,7 @@ public enum PhoneMessages {
     public static func `gameWorkAgent`() -> String { PhoneWords.format("gameWorkAgent", []) }
     public static func `gameWorkAnswer`() -> String { PhoneWords.format("gameWorkAnswer", []) }
     public static func `gameWorkCode`() -> String { PhoneWords.format("gameWorkCode", []) }
+    public static func `gameWorkNext`() -> String { PhoneWords.format("gameWorkNext", []) }
     public static func `gameWorkNow`() -> String { PhoneWords.format("gameWorkNow", []) }
     public static func `gameWorkOpen`() -> String { PhoneWords.format("gameWorkOpen", []) }
     public static func `gameWorkOpenLabel`(`title`: String) -> String { PhoneWords.format("gameWorkOpenLabel", [`title`]) }
@@ -5236,6 +5238,7 @@ public enum PhoneMessages {
     public static func `planNeedTaskDone`(`key`: String, `title`: String) -> String { PhoneWords.format("planNeedTaskDone", [`key`, `title`]) }
     public static func `planNeedTaskMerged`(`key`: String, `title`: String) -> String { PhoneWords.format("planNeedTaskMerged", [`key`, `title`]) }
     public static func `planNeedTaskMergedFor`(`key`: String, `title`: String, `why`: String) -> String { PhoneWords.format("planNeedTaskMergedFor", [`key`, `title`, `why`]) }
+    public static func `planNeedYourYes`() -> String { PhoneWords.format("planNeedYourYes", []) }
     public static func `planPartAnswers`() -> String { PhoneWords.format("planPartAnswers", []) }
     public static func `planPartCareful`(`part`: String) -> String { PhoneWords.format("planPartCareful", [`part`]) }
     public static func `planPartOnlyIf`(`choice`: String) -> String { PhoneWords.format("planPartOnlyIf", [`choice`]) }
@@ -14203,6 +14206,7 @@ extension PhoneWords {
         "gameRoughTitle": [],
         "gameRoughWhy": [],
         "gameRound": ["number"],
+        "gameRoundGo": [],
         "gameRoundStart": ["number"],
         "gameRounds": [],
         "gameSafeAsk": [],
@@ -14289,6 +14293,7 @@ extension PhoneWords {
         "gameWorkAgent": [],
         "gameWorkAnswer": [],
         "gameWorkCode": [],
+        "gameWorkNext": [],
         "gameWorkNow": [],
         "gameWorkOpen": [],
         "gameWorkOpenLabel": ["title"],
@@ -16377,6 +16382,7 @@ extension PhoneWords {
         "planNeedTaskDone": ["key", "title"],
         "planNeedTaskMerged": ["key", "title"],
         "planNeedTaskMergedFor": ["key", "title", "why"],
+        "planNeedYourYes": [],
         "planPartAnswers": [],
         "planPartCareful": ["part"],
         "planPartOnlyIf": ["choice"],

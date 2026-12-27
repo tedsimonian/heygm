@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "Весело ли играть в основу вашей игры?";
 "gameRoughWhy" = "Основа — это то, что игрок делает снова и снова, и то, что отличает вашу игру. Сначала сделайте только её.";
 "gameRound" = "Круг %1$@";
+"gameRoundGo" = "Да, делать следующую часть";
 "gameRoundStart" = "Начать круг %1$@";
 "gameRounds" = "Круг за кругом";
 "gameSafeAsk" = "Подготовить это с GM";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM строит, я играю и решаю";
 "gameWorkAnswer" = "Посмотреть, что вас ждёт";
 "gameWorkCode" = "Я пишу код";
+"gameWorkNext" = "Ждёт вашего «да»";
 "gameWorkNow" = "В работе";
 "gameWorkOpen" = "Открыть";
 "gameWorkOpenLabel" = "Открыть: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@ «%2$@» готова";
 "planNeedTaskMerged" = "%1$@ «%2$@» слита";
 "planNeedTaskMergedFor" = "%1$@ «%2$@» слита — для: %3$@";
+"planNeedYourYes" = "вы сыграете и скажете «да»";
 "planPartAnswers" = "Находит ответ и ничего не меняет";
 "planPartCareful" = "Сделать часть %1$@ с тщательным ревью";
 "planPartOnlyIf" = "Только если вы выберете «%1$@»";

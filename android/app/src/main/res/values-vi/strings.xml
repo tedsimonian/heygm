@@ -3268,6 +3268,7 @@
     <string name="gameRoughTitle">Phần cốt lõi của trò chơi có vui không?</string>
     <string name="gameRoughWhy">Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.</string>
     <string name="gameRound">Vòng %1$s</string>
+    <string name="gameRoundGo">Đồng ý, làm phần tiếp theo</string>
     <string name="gameRoundStart">Bắt đầu vòng %1$s</string>
     <string name="gameRounds">Từng vòng một</string>
     <string name="gameSafeAsk">Chuẩn bị những việc này cùng GM</string>
@@ -3354,6 +3355,7 @@
     <string name="gameWorkAgent">GM xây dựng, tôi chơi và quyết định</string>
     <string name="gameWorkAnswer">Xem điều đang chờ bạn</string>
     <string name="gameWorkCode">Tôi viết mã</string>
+    <string name="gameWorkNext">Chờ bạn đồng ý</string>
     <string name="gameWorkNow">Đang làm</string>
     <string name="gameWorkOpen">Mở</string>
     <string name="gameWorkOpenLabel">Mở: %1$s</string>
@@ -5578,6 +5580,7 @@
     <string name="planNeedTaskDone">%1$s “%2$s” hoàn thành</string>
     <string name="planNeedTaskMerged">%1$s “%2$s” được gộp</string>
     <string name="planNeedTaskMergedFor">%1$s “%2$s” được gộp, để %3$s</string>
+    <string name="planNeedYourYes">bạn chơi thử và đồng ý</string>
     <string name="planPartAnswers">Tìm câu trả lời và không thay đổi gì</string>
     <string name="planPartCareful">Xây dựng phần %1$s kèm lượt rà soát cẩn thận</string>
     <string name="planPartOnlyIf">Chỉ khi bạn chọn “%1$s”</string>

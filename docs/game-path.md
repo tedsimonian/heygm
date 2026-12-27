@@ -42,6 +42,15 @@ Below is the page of the step that is open (`StepPage.tsx`): what the step is fo
 - A step the person is not in says how it stands and offers to work on it now.
 - The step's other questions are listed with their answers, each with a way to change it.
 
+## Rounds
+
+Each round builds one part of the game and ends with the person playing it, and a round is paid work, so no round starts by itself.
+
+- When a plan is approved, the first parts start and the Plan step ends (`GamePaths.planApproved`), whichever screen the yes was given on.
+- A part that is built on another part's change is filed for later (`waitsForRound`, `src/core/game/gameRounds.ts`; `docs/task-graph.md`, "An approved plan's chain").
+  The plan card says so on that part's row, and the GM is told to start it only on the person's word.
+- The Build page lists the parts still to come, and its yellow button starts the next one once the work under it is in the game.
+
 ## Playing
 
 Every page whose question only playing can answer waits until the person has played.

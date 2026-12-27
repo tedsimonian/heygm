@@ -2953,6 +2953,7 @@
 "gameRoughTitle" = "게임의 핵심이 재미있나요?";
 "gameRoughWhy" = "핵심은 플레이어가 계속 되풀이하는 일이자 게임을 특별하게 만드는 부분이에요. 먼저 그것만 만드세요.";
 "gameRound" = "%1$@번째 바퀴";
+"gameRoundGo" = "네, 다음 부분을 만들어 주세요";
 "gameRoundStart" = "라운드 %1$@ 시작";
 "gameRounds" = "라운드마다";
 "gameSafeAsk" = "GM과 준비하기";
@@ -3039,6 +3040,7 @@
 "gameWorkAgent" = "GM이 만들고, 저는 플레이하고 결정해요";
 "gameWorkAnswer" = "기다리는 것 보기";
 "gameWorkCode" = "제가 코드를 써요";
+"gameWorkNext" = "좋다고 하시면 시작해요";
 "gameWorkNow" = "작업 중";
 "gameWorkOpen" = "열기";
 "gameWorkOpenLabel" = "열기: %1$@";
@@ -5059,6 +5061,7 @@
 "planNeedTaskDone" = "%1$@ ‘%2$@’이(가) 끝나면";
 "planNeedTaskMerged" = "%1$@ ‘%2$@’이(가) 병합되면";
 "planNeedTaskMergedFor" = "%1$@ ‘%2$@’이(가) 병합되면 (%3$@을(를) 위해)";
+"planNeedYourYes" = "직접 플레이하고 좋다고 하면";
 "planPartAnswers" = "답을 찾고, 아무것도 바꾸지 않아요";
 "planPartCareful" = "%1$@번 부분을 신중한 검토를 거쳐 만들기";
 "planPartOnlyIf" = "‘%1$@’을(를) 고른 경우에만";

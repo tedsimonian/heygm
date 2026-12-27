@@ -3580,6 +3580,7 @@
     <string name="gameRoughTitle">Czy sedno twojej gry bawi?</string>
     <string name="gameRoughWhy">Sedno to coś, co gracz robi raz za razem i co wyróżnia twoją grę. Najpierw zbuduj tylko to.</string>
     <string name="gameRound">Runda %1$s</string>
+    <string name="gameRoundGo">Tak, zbuduj następną część</string>
     <string name="gameRoundStart">Zacznij rundę %1$s</string>
     <string name="gameRounds">Runda po rundzie</string>
     <string name="gameSafeAsk">Przygotuj to z GM</string>
@@ -3666,6 +3667,7 @@
     <string name="gameWorkAgent">GM buduje, ja gram i decyduję</string>
     <string name="gameWorkAnswer">Zobacz, co na ciebie czeka</string>
     <string name="gameWorkCode">Piszę kod</string>
+    <string name="gameWorkNext">Czeka na twoje „tak”</string>
     <string name="gameWorkNow">W toku</string>
     <string name="gameWorkOpen">Otwórz</string>
     <string name="gameWorkOpenLabel">Otwórz: %1$s</string>
@@ -6094,6 +6096,7 @@
     <string name="planNeedTaskDone">zadanie %1$s „%2$s” będzie gotowe</string>
     <string name="planNeedTaskMerged">zadanie %1$s „%2$s” zostanie scalone</string>
     <string name="planNeedTaskMergedFor">zadanie %1$s „%2$s” zostanie scalone – potrzebne dla: %3$s</string>
+    <string name="planNeedYourYes">zagrasz i powiesz „tak”</string>
     <string name="planPartAnswers">Znajduje odpowiedź i niczego nie zmienia</string>
     <string name="planPartCareful">Zbuduj część %1$s ze staranną recenzją</string>
     <string name="planPartOnlyIf">Tylko jeśli wybierzesz „%1$s”</string>

@@ -209,4 +209,17 @@ describe("GamePaths", () => {
     await paths.change("r1", { step: { id: "idea", to: "skipped" } });
     expect(read("concept.md")).toContain(pitch);
   });
+
+  it("goes on to Build when the plan is approved, and only from the Plan step", async () => {
+    const { paths } = await start();
+    await paths.planApproved("r1");
+    expect((await paths.open("r1")).journey.step).toBe("idea");
+    for (const id of ["idea", "prototype"] as const)
+      await paths.change("r1", { step: { id, to: "skipped" } });
+    await paths.planApproved("r1");
+    const { journey } = await paths.open("r1");
+    expect(journey).toMatchObject({ step: "build", answers: { gamePlan: "yes" } });
+    expect(journey.steps.plan?.state).toBe("passed");
+    await paths.planApproved("no-game-here");
+  });
 });

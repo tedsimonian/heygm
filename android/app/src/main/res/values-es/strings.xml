@@ -3476,6 +3476,7 @@
     <string name="gameRoughTitle">¿Es divertido el núcleo de tu juego?</string>
     <string name="gameRoughWhy">El núcleo es lo que el jugador hace una y otra vez, y lo que hace especial tu juego. Construye primero solo eso.</string>
     <string name="gameRound">Ronda %1$s</string>
+    <string name="gameRoundGo">Sí, construye la siguiente parte</string>
     <string name="gameRoundStart">Empezar la ronda %1$s</string>
     <string name="gameRounds">Ronda a ronda</string>
     <string name="gameSafeAsk">Prepararlo con el GM</string>
@@ -3562,6 +3563,7 @@
     <string name="gameWorkAgent">El GM construye, yo juego y decido</string>
     <string name="gameWorkAnswer">Ver lo que te espera</string>
     <string name="gameWorkCode">Escribo código</string>
+    <string name="gameWorkNext">Espera tu sí</string>
     <string name="gameWorkNow">Trabajando</string>
     <string name="gameWorkOpen">Abrir</string>
     <string name="gameWorkOpenLabel">Abrir: %1$s</string>
@@ -5922,6 +5924,7 @@
     <string name="planNeedTaskDone">%1$s «%2$s» esté terminada</string>
     <string name="planNeedTaskMerged">%1$s «%2$s» se fusione</string>
     <string name="planNeedTaskMergedFor">%1$s «%2$s» se fusione (para %3$s)</string>
+    <string name="planNeedYourYes">lo juegues y digas que sí</string>
     <string name="planPartAnswers">Encuentra la respuesta y no cambia nada</string>
     <string name="planPartCareful">Construir la parte %1$s con una revisión cuidadosa</string>
     <string name="planPartOnlyIf">Solo si eliges «%1$s»</string>

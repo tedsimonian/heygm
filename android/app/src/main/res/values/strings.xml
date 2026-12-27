@@ -3372,6 +3372,7 @@
     <string name="gameRoughTitle">Is the core of your game fun?</string>
     <string name="gameRoughWhy">The core is what the player does again and again, and what makes your game special. Build only that first.</string>
     <string name="gameRound">Round %1$s</string>
+    <string name="gameRoundGo">Yes, build the next part</string>
     <string name="gameRoundStart">Start round %1$s</string>
     <string name="gameRounds">Round by round</string>
     <string name="gameSafeAsk">Get these ready with the GM</string>
@@ -3458,6 +3459,7 @@
     <string name="gameWorkAgent">The GM builds, I play and decide</string>
     <string name="gameWorkAnswer">See what waits for you</string>
     <string name="gameWorkCode">I write code</string>
+    <string name="gameWorkNext">Waits for your yes</string>
     <string name="gameWorkNow">Working</string>
     <string name="gameWorkOpen">Open</string>
     <string name="gameWorkOpenLabel">Open: %1$s</string>
@@ -5750,6 +5752,7 @@
     <string name="planNeedTaskDone">%1$s “%2$s” is done</string>
     <string name="planNeedTaskMerged">%1$s “%2$s” merges</string>
     <string name="planNeedTaskMergedFor">%1$s “%2$s” merges, for %3$s</string>
+    <string name="planNeedYourYes">you play it and say yes</string>
     <string name="planPartAnswers">Finds the answer and changes nothing</string>
     <string name="planPartCareful">Build part %1$s with a careful review</string>
     <string name="planPartOnlyIf">Only if you choose “%1$s”</string>
