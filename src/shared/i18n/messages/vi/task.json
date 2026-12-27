@@ -136,6 +136,7 @@
   "taskKeptRemoved": "đã xóa tệp làm việc được giữ lại, {size}",
   "taskKeptTemp": "tệp tạm được giữ riêng đến {until}, {size}",
   "taskKeptTempForever": "tệp tạm được giữ riêng cho đến khi bạn xóa, {size}",
+  "taskLeaveOutNothing": "Không có gì từ việc này đang chờ vào game của bạn.",
   "taskLeftoversEvidence": "thư mục bằng chứng, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

@@ -80,16 +80,15 @@ function contains(ancestor: Node | undefined, name: string): boolean {
 }
 
 describe("task record chrome", () => {
-  it("puts the key on the top row and the title alone beneath, with no model there", () => {
+  it("leads with where the work stands and its title, with no code and no model there", () => {
     const root = rendered({});
     const chrome = marked(root, "data-record-chrome");
-    const key = marked(root, "data-record-key");
     const title = marked(root, "data-record-title");
 
-    expect(textOf(key)).toBe("FI3-84");
     expect(textOf(title)).toBe("Prototype translucent app window variants");
-    expect(contains(chrome, "data-record-key")).toBe(true);
-    expect(contains(title, "data-record-key")).toBe(false);
+    // Its number waits in Details, with the model and the cost.
+    expect(contains(root, "data-record-key")).toBe(false);
+    expect(textOf(chrome)).not.toContain("FI3-84");
     // The model is a fact in the body's readout (FI3-565 piece 2), named once.
     expect(contains(root, "data-model-chip")).toBe(false);
     const facts: string[] = [];

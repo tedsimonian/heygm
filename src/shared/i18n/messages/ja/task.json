@@ -136,6 +136,7 @@
   "taskKeptRemoved": "残した作業ファイルを削除しました、{size}",
   "taskKeptTemp": "一時ファイルを{until}まで別に残しました、{size}",
   "taskKeptTempForever": "一時ファイルを削除するまで別に残しました、{size}",
+  "taskLeaveOutNothing": "この作業でゲームに入るのを待っているものはありません。",
   "taskLeftoversEvidence": "証拠フォルダ、{size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

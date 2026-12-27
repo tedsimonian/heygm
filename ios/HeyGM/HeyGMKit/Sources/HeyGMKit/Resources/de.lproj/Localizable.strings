@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Die Überprüfungen laufen.";
 "recordChecksRunningOnBranch" = "Die Überprüfungen bei Branch %1$@ laufen.";
 "recordChecksRunningOnPullRequest" = "Die Überprüfungen bei Pull Request %1$@ laufen.";
+"recordCloseDoneConfirm" = "Als fertig schließen? Ein Helfer, der noch daran arbeitet, hört auf. Änderungen, die noch nicht im Spiel sind, werden gespeichert, aber nicht aufgenommen.";
 "recordClosedAllFinished" = "alles darunter ist abgeschlossen";
 "recordClosedAnswered" = "beantwortet";
 "recordClosedBeforeStart" = "Du hast diese Aufgabe geschlossen, bevor sie gestartet ist.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Mehr";
 "recordLandsCare" = "Sorgfalt: %1$@";
 "recordLandsMerged" = "zusammengeführt";
+"recordLeftOut" = "Du hast diese Änderungen aus dem Spiel gelassen.";
 "recordLinkedFollowUp" = "Folgeaufgabe abgelegt: „%2$@“ (%1$@)";
 "recordLinkedRelated" = "hängt mit „%2$@“ (%1$@) zusammen";
 "recordLinkedReplaces" = "ersetzt „%2$@“ (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Gerade arbeitet niemand an %1$@.";
 "shellWorkEmptyHow" = "Sag deinem GM, was entstehen soll, und die Arbeit erscheint hier.";
 "shellWorkHere" = "Alle Arbeiten ist schon offen.";
+"shellWorkJoin" = "Ins Spiel aufnehmen";
+"shellWorkJoinAsk" = "Bitte nimm „%1$@“ ins Spiel auf. Es ist fertig und gespeichert, aber noch nicht im Spiel.";
+"shellWorkJoinAsked" = "Dein GM kümmert sich darum.";
+"shellWorkJoinFailed" = "Das kam nicht bei deinem GM an. Versuch es noch einmal.";
 "shellWorkLater" = "Für später";
+"shellWorkLeaveOut" = "Weglassen";
 "shellWorkLog" = "Alles, was passiert ist";
 "shellWorkMore" = "%1$@ weitere zeigen";
 "shellWorkNeedsYou" = "Braucht dich";
+"shellWorkNotJoined" = "Noch nicht in deinem Spiel";
+"shellWorkNotJoinedWhy" = "Diese Arbeit ist fertig und gespeichert, aber nicht Teil deines Spiels.";
 "shellWorkOpen" = "Diese Arbeit öffnen";
 "shellWorkOpenAll" = "Alle Arbeiten ansehen";
 "shellWorkProblems" = "Probleme";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "behaltene Arbeitsdateien entfernt, %1$@";
 "taskKeptTemp" = "temporäre Dateien bis %2$@ getrennt behalten, %1$@";
 "taskKeptTempForever" = "temporäre Dateien getrennt behalten, bis du sie entfernst, %1$@";
+"taskLeaveOutNothing" = "Von dieser Arbeit wartet nichts auf dein Spiel.";
 "taskLeftoversEvidence" = "der Belegordner, %1$@";
 "taskMarkersAdded" = "Marker an dieser Aufgabe hinzugefügt: %1$@.";
 "taskMarkersRemoved" = "Marker von dieser Aufgabe entfernt: %1$@.";

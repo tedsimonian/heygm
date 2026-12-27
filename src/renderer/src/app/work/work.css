@@ -226,6 +226,22 @@ body:has([data-game-go-on]) .fm-tray-room {
   border-radius: 2px;
   background: var(--ok);
 }
+/* Finished work the game does not have yet, and the two ways on (NotJoined.tsx). */
+.fm-not-joined {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--accent-dim);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+}
+.fm-not-joined p {
+  margin: 0;
+  color: var(--fg-1);
+}
+.fm-not-joined p:empty {
+  display: none;
+}
 .fm-work-none {
   display: grid;
   justify-items: center;

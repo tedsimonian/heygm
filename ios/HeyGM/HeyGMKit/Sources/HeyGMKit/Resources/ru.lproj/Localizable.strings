@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Проверки выполняются.";
 "recordChecksRunningOnBranch" = "Проверки ветки %1$@ выполняются.";
 "recordChecksRunningOnPullRequest" = "Проверки пул-реквеста %1$@ выполняются.";
+"recordCloseDoneConfirm" = "Закрыть как готовое? Помощник, который ещё работает над этим, остановится. Изменения, которых ещё нет в игре, сохранятся, но не добавятся.";
 "recordClosedAllFinished" = "всё, что в неё входит, завершено";
 "recordClosedAnswered" = "ответ дан";
 "recordClosedBeforeStart" = "Вы закрыли эту задачу до её запуска.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Ещё";
 "recordLandsCare" = "тщательность: %1$@";
 "recordLandsMerged" = "слито";
+"recordLeftOut" = "Вы оставили эти изменения вне игры.";
 "recordLinkedFollowUp" = "создана последующая задача: «%2$@» (%1$@)";
 "recordLinkedRelated" = "связана с задачей «%2$@» (%1$@)";
 "recordLinkedReplaces" = "заменяет задачу «%2$@» (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Сейчас никто не работает над: %1$@.";
 "shellWorkEmptyHow" = "Скажите GM, что сделать, и работа появится здесь.";
 "shellWorkHere" = "Вся работа уже открыта.";
+"shellWorkJoin" = "Добавить в игру";
+"shellWorkJoinAsk" = "Добавьте «%1$@» в игру, пожалуйста. Это закончено и сохранено, но ещё не в игре.";
+"shellWorkJoinAsked" = "Ваш GM уже занимается этим.";
+"shellWorkJoinFailed" = "Это не дошло до вашего GM. Попробуйте ещё раз.";
 "shellWorkLater" = "На потом";
+"shellWorkLeaveOut" = "Не добавлять";
 "shellWorkLog" = "Всё, что произошло";
 "shellWorkMore" = "Показать ещё %1$@";
 "shellWorkNeedsYou" = "Ждёт вас";
+"shellWorkNotJoined" = "Ещё не в вашей игре";
+"shellWorkNotJoinedWhy" = "Эта работа закончена и сохранена, но не входит в вашу игру.";
 "shellWorkOpen" = "Открыть эту работу";
 "shellWorkOpenAll" = "Показать всю работу";
 "shellWorkProblems" = "Проблемы";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "сохранённые рабочие файлы удалены, %1$@";
 "taskKeptTemp" = "временные файлы хранятся отдельно до %2$@, %1$@";
 "taskKeptTempForever" = "временные файлы хранятся отдельно, пока вы их не удалите, %1$@";
+"taskLeaveOutNothing" = "Из этой работы ничто не ждёт добавления в игру.";
 "taskLeftoversEvidence" = "папка свидетельств, %1$@";
 "taskMarkersAdded" = "К этой задаче добавлены маркеры: %1$@.";
 "taskMarkersRemoved" = "С этой задачи сняты маркеры: %1$@.";

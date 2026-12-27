@@ -151,6 +151,7 @@
   "taskKeptRemoved": "kept working files removed, {size}",
   "taskKeptTemp": "temporary files kept apart until {until}, {size}",
   "taskKeptTempForever": "temporary files kept apart until you remove them, {size}",
+  "taskLeaveOutNothing": "Nothing from this work is waiting to join your game.",
   "taskLeftoversEvidence": "the evidence folder, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

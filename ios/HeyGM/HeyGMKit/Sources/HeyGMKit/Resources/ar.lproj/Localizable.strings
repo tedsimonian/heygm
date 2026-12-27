@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "الفحوصات قيد التشغيل.";
 "recordChecksRunningOnBranch" = "فحوصات الفرع %1$@ قيد التشغيل.";
 "recordChecksRunningOnPullRequest" = "فحوصات طلب السحب %1$@ قيد التشغيل.";
+"recordCloseDoneConfirm" = "هل تريد إغلاق هذا على أنه منجز؟ يتوقف المساعد الذي ما زال يعمل عليه. تُحفظ التغييرات التي ليست في لعبتك بعد، لكنها لا تُضاف إليها.";
 "recordClosedAllFinished" = "انتهى كل ما تحتها";
 "recordClosedAnswered" = "تمت الإجابة";
 "recordClosedBeforeStart" = "أغلقت هذه المهمة قبل أن تبدأ.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "المزيد";
 "recordLandsCare" = "العناية: %1$@";
 "recordLandsMerged" = "دُمج";
+"recordLeftOut" = "تركت هذه التغييرات خارج اللعبة.";
 "recordLinkedFollowUp" = "أُنشئت مهمة لاحقة: «%2$@» (%1$@)";
 "recordLinkedRelated" = "مرتبطة بـ «%2$@» (%1$@)";
 "recordLinkedReplaces" = "تحل محل «%2$@» (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "لا أحد يعمل على %1$@ الآن.";
 "shellWorkEmptyHow" = "أخبر الـ GM بما تريد صنعه، وسيظهر العمل هنا.";
 "shellWorkHere" = "كل العمل مفتوح بالفعل.";
+"shellWorkJoin" = "أضفه إلى اللعبة";
+"shellWorkJoinAsk" = "أضف «%1$@» إلى اللعبة من فضلك. انتهى العمل وحُفظ، لكنه ليس في اللعبة بعد.";
+"shellWorkJoinAsked" = "GM يتولى الأمر.";
+"shellWorkJoinFailed" = "لم يصل ذلك إلى GM. حاول مرة أخرى.";
 "shellWorkLater" = "لاحقًا";
+"shellWorkLeaveOut" = "اتركه خارجها";
 "shellWorkLog" = "كل ما حدث";
 "shellWorkMore" = "عرض %1$@ أخرى";
 "shellWorkNeedsYou" = "بانتظارك";
+"shellWorkNotJoined" = "ليس في لعبتك بعد";
+"shellWorkNotJoinedWhy" = "انتهى هذا العمل وحُفظ، لكنه ليس جزءًا من لعبتك.";
 "shellWorkOpen" = "فتح هذا العمل";
 "shellWorkOpenAll" = "عرض كل العمل";
 "shellWorkProblems" = "مشكلات";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "أُزيلت ملفات العمل المحتفظ بها، %1$@";
 "taskKeptTemp" = "احتُفظ بالملفات المؤقتة جانبًا حتى %2$@، %1$@";
 "taskKeptTempForever" = "احتُفظ بالملفات المؤقتة جانبًا حتى تزيلها، %1$@";
+"taskLeaveOutNothing" = "لا شيء من هذا العمل ينتظر الانضمام إلى لعبتك.";
 "taskLeftoversEvidence" = "مجلد الأدلة، %1$@";
 "taskMarkersAdded" = "أُضيفت علامات إلى هذه المهمة: %1$@.";
 "taskMarkersRemoved" = "أُزيلت علامات عن هذه المهمة: %1$@.";

@@ -445,7 +445,7 @@ export function RecordPaneFooter({
   const asking = confirming === "drop" && end !== null;
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm(taskKey);
+  if (askingDone) confirmLine = closeDoneConfirm();
   else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
 
   let endButton: React.ReactNode = null;

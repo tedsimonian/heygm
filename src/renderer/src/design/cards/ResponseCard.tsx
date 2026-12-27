@@ -488,7 +488,7 @@ export function ResponseCard({
                                 ...(model ? beforeChip : {}),
                               }}
                             >
-                              {meta ? `· ${place}` : place}
+                              {meta || taskKey ? `· ${place}` : place}
                             </span>
                           )}
                         </span>
@@ -641,7 +641,7 @@ export function ResponseCard({
           style={{
             flexShrink: 0,
             borderTop: "1px solid var(--line-1)",
-            padding: "var(--space-2) var(--space-4)",
+            padding: "calc(var(--card-foot-air) - var(--space-1)) var(--space-4)",
           }}
         >
           {attachment}
@@ -657,7 +657,7 @@ export function ResponseCard({
                 alignItems: "flex-end",
                 flexShrink: 0,
                 borderTop: "1px solid var(--line-1)",
-                padding: "var(--space-3) 16px",
+                padding: "var(--card-foot-air) 16px",
                 gap: "var(--space-3)",
               }
             : { display: "contents" }
@@ -678,7 +678,7 @@ export function ResponseCard({
               // The air between the field and the buttons sits inside this row,
               // which scrolls and so cuts what it does not hold: the field's
               // focus glow needs it on every side.
-              padding: footRow ? 0 : "var(--space-3) 16px",
+              padding: footRow ? 0 : "var(--card-foot-air) 16px",
             }}
           >
             {/* One tree whether or not `commentEnd` stands beside the field, so
@@ -712,7 +712,7 @@ export function ResponseCard({
               // The field's row above already holds the air between them.
               padding: footRow
                 ? 0
-                : `${comment && !bare ? "0" : "var(--space-3)"} 16px ${footer ? "var(--space-3)" : "16px"}`,
+                : `${comment && !bare ? "0" : "var(--card-foot-air)"} 16px ${footer ? "var(--card-foot-air)" : "calc(var(--card-foot-air) + var(--space-1))"}`,
             }}
           >
             {facts && (

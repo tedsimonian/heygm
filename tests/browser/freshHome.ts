@@ -3,6 +3,7 @@ import { DEFAULT_CARD_OVERLAY } from "@shared/cardOverlay";
 import { DEFAULT_SAVED_KEYMAP } from "@shared/keymap";
 import { DEFAULT_KEY_REMINDERS } from "@shared/keyReminders";
 import { frameMountUrl } from "@shared/plugins/frameDocument";
+import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
 import { afterAll, expect, inject } from "vitest";
 import { commands } from "vitest/browser";
 import "../helpers/browserProvided";
@@ -49,7 +50,21 @@ afterAll(async () => {
     ?.replace(/\.test\.tsx?$/, "");
   if (!name) throw new Error("Missing seeded home name");
   const { firstScreen } = await import("./languageFirstScreen");
-  await firstScreen(homeAnswers(firstRead), name);
+  await firstScreen(isNew(firstRead) ? asNewPerson(firstRead) : homeAnswers(firstRead), name);
+});
+
+/** A home nobody has worked in: its first screen is the one a new person sees, with no list open. */
+function isNew({ plain }: FreshHomeAnswers): boolean {
+  const cards = (plain as Answers)["inf:cards:list"];
+  const board = (plain as Answers)["inf:tasks:board"] as { tasks?: unknown[] } | undefined;
+  return Array.isArray(cards) && cards.length === 0 && board?.tasks?.length === 0;
+}
+
+const asNewPerson = (read: FreshHomeAnswers): Answers => ({
+  ...homeAnswers(read),
+  "inf:shell:preferences":
+    ((read.plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined) ??
+    DEFAULT_SHELL_PREFERENCES,
 });
 
 /**
@@ -79,6 +94,23 @@ export function subscribed(home: Answers): Answers {
   return { ...home, "inf:app:first-run": { ...firstRun, gateOpen: false } };
 }
 
+/**
+ * `saved` as a person who keeps Activity and Tasks open and has finished work
+ * come forward as cards leaves it, as `launchApp` opens a journey's window
+ * (tests/e2e/launch.ts, `lists`). A story about the window a new person sees
+ * answers `inf:shell:preferences` with its own layout.
+ */
+function listsOpen(saved: ShellPreferences = DEFAULT_SHELL_PREFERENCES): ShellPreferences {
+  return {
+    ...saved,
+    layout: {
+      ...saved.layout,
+      hiddenPanels: { activity: false, now: false, ...saved.layout.hiddenPanels },
+      newsAsCards: true,
+    },
+  };
+}
+
 function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   // The shell's installed keys, as main holds them for a home that changed none.
   const keymap = new InstalledKeymap({
@@ -106,6 +138,9 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
   return {
     ...(plain as Answers),
     ...(askedAnswers as Answers),
+    "inf:shell:preferences": listsOpen(
+      (plain as Answers)["inf:shell:preferences"] as ShellPreferences | undefined,
+    ),
     "inf:keyboard:keymap": () => keymap.current(),
     "inf:keyboard:panels": (panels) => keymap.setPanels(panels),
     // A new profile's key reminders (src/main/keyReminders.ts reads its missing file as this).

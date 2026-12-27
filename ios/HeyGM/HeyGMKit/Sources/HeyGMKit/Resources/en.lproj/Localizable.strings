@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "The checks are running.";
 "recordChecksRunningOnBranch" = "The checks are running on branch %1$@.";
 "recordChecksRunningOnPullRequest" = "The checks are running on pull request %1$@.";
+"recordCloseDoneConfirm" = "Close this as done? A helper still working on it stops. Changes that are not in your game yet are saved, but not added to it.";
 "recordClosedAllFinished" = "everything under it is finished";
 "recordClosedAnswered" = "answered";
 "recordClosedBeforeStart" = "You closed this task before it started.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "More";
 "recordLandsCare" = "rigor: %1$@";
 "recordLandsMerged" = "merged";
+"recordLeftOut" = "You left these changes out of the game.";
 "recordLinkedFollowUp" = "follow-up filed: \"%2$@\" (%1$@)";
 "recordLinkedRelated" = "related to \"%2$@\" (%1$@)";
 "recordLinkedReplaces" = "replaces \"%2$@\" (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Nobody works on %1$@ right now.";
 "shellWorkEmptyHow" = "Tell your GM what to make, and the work shows here.";
 "shellWorkHere" = "All work is already open.";
+"shellWorkJoin" = "Add it to the game";
+"shellWorkJoinAsk" = "Please add “%1$@” to the game. It is finished and saved, but it is not in the game yet.";
+"shellWorkJoinAsked" = "Your GM is on it.";
+"shellWorkJoinFailed" = "That did not reach your GM. Try again.";
 "shellWorkLater" = "For later";
+"shellWorkLeaveOut" = "Leave it out";
 "shellWorkLog" = "Everything that happened";
 "shellWorkMore" = "Show %1$@ more";
 "shellWorkNeedsYou" = "Needs you";
+"shellWorkNotJoined" = "Not in your game yet";
+"shellWorkNotJoinedWhy" = "This work is finished and saved, but it is not part of your game.";
 "shellWorkOpen" = "Open this work";
 "shellWorkOpenAll" = "See all work";
 "shellWorkProblems" = "Problems";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "kept working files removed, %1$@";
 "taskKeptTemp" = "temporary files kept apart until %2$@, %1$@";
 "taskKeptTempForever" = "temporary files kept apart until you remove them, %1$@";
+"taskLeaveOutNothing" = "Nothing from this work is waiting to join your game.";
 "taskLeftoversEvidence" = "the evidence folder, %1$@";
 "taskMarkersAdded" = "Markers added to this task: %1$@.";
 "taskMarkersRemoved" = "Markers taken off this task: %1$@.";

@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Les vérifications sont en cours.";
 "recordChecksRunningOnBranch" = "Les vérifications de la branche %1$@ sont en cours.";
 "recordChecksRunningOnPullRequest" = "Les vérifications de la demande de tirage %1$@ sont en cours.";
+"recordCloseDoneConfirm" = "Fermer comme terminé ? Un assistant qui y travaille encore s’arrête. Les changements qui ne sont pas encore dans votre jeu sont enregistrés, mais pas ajoutés.";
 "recordClosedAllFinished" = "tout ce qu’elle contient est fini";
 "recordClosedAnswered" = "réponse donnée";
 "recordClosedBeforeStart" = "Vous avez fermé cette tâche avant son démarrage.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Plus";
 "recordLandsCare" = "soin : %1$@";
 "recordLandsMerged" = "fusionnée";
+"recordLeftOut" = "Vous avez laissé ces changements hors du jeu.";
 "recordLinkedFollowUp" = "tâche de suivi classée : « %2$@ » (%1$@)";
 "recordLinkedRelated" = "liée à « %2$@ » (%1$@)";
 "recordLinkedReplaces" = "remplace « %2$@ » (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Personne ne travaille sur %1$@ en ce moment.";
 "shellWorkEmptyHow" = "Dites à votre GM quoi créer, et le travail s’affichera ici.";
 "shellWorkHere" = "Tout le travail est déjà ouvert.";
+"shellWorkJoin" = "L’ajouter au jeu";
+"shellWorkJoinAsk" = "Ajoute « %1$@ » au jeu, s’il te plaît. C’est terminé et enregistré, mais pas encore dans le jeu.";
+"shellWorkJoinAsked" = "Votre GM s’en occupe.";
+"shellWorkJoinFailed" = "Votre GM ne l’a pas reçu. Réessayez.";
 "shellWorkLater" = "Pour plus tard";
+"shellWorkLeaveOut" = "Le laisser de côté";
 "shellWorkLog" = "Tout ce qui s’est passé";
 "shellWorkMore" = "Afficher %1$@ de plus";
 "shellWorkNeedsYou" = "Vous attend";
+"shellWorkNotJoined" = "Pas encore dans votre jeu";
+"shellWorkNotJoinedWhy" = "Ce travail est terminé et enregistré, mais il ne fait pas partie de votre jeu.";
 "shellWorkOpen" = "Ouvrir ce travail";
 "shellWorkOpenAll" = "Voir tout le travail";
 "shellWorkProblems" = "Problèmes";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "fichiers de travail gardés supprimés, %1$@";
 "taskKeptTemp" = "fichiers temporaires gardés à part jusqu’au %2$@, %1$@";
 "taskKeptTempForever" = "fichiers temporaires gardés à part jusqu’à ce que vous les retiriez, %1$@";
+"taskLeaveOutNothing" = "Rien de ce travail n’attend d’entrer dans votre jeu.";
 "taskLeftoversEvidence" = "le dossier des preuves, %1$@";
 "taskMarkersAdded" = "Marqueurs ajoutés à cette tâche : %1$@.";
 "taskMarkersRemoved" = "Marqueurs retirés de cette tâche : %1$@.";

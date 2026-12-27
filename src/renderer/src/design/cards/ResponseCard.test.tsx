@@ -58,12 +58,12 @@ describe("ResponseCard chrome", () => {
         Done.
       </ResponseCard>,
     );
-    // The key first, whole, then the separator, then the meta line as its own
-    // words, so what reads the meta line still reads the title alone.
+    // The key first, which gives way where a task's name stands in for it,
+    // then the separator, then the meta line as its own words, so what reads the meta line still reads the title alone.
     const head = keyed.match(
       /<span data-card-key="" style="([^"]*)"><span data-task-key="SCR-7">SCR-7<\/span><\/span><span aria-hidden="true">·<\/span><span data-card-meta="" style="[^"]*">([^<]*)<\/span>/,
     );
-    expect(head?.[1]).toContain("flex-shrink:0");
+    expect(head?.[1]).toContain("min-width:0");
     expect(head?.[2]).toBe(title);
     expect(keyed.indexOf("data-card-key")).toBeLessThan(keyed.indexOf("data-model-chip"));
     const plain = renderToStaticMarkup(

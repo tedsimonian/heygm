@@ -5960,6 +5960,7 @@
     <string name="recordChecksRunning">검사가 실행 중이에요.</string>
     <string name="recordChecksRunningOnBranch">분기 %1$s의 검사가 실행 중이에요.</string>
     <string name="recordChecksRunningOnPullRequest">끌어오기 요청 %1$s의 검사가 실행 중이에요.</string>
+    <string name="recordCloseDoneConfirm">완료로 닫을까요? 아직 작업 중인 도우미는 멈춥니다. 아직 게임에 없는 변경은 저장되지만 게임에 추가되지는 않습니다.</string>
     <string name="recordClosedAllFinished">하위 작업이 모두 끝남</string>
     <string name="recordClosedAnswered">답변함</string>
     <string name="recordClosedBeforeStart">시작하기 전에 이 작업을 닫았어요.</string>
@@ -6137,6 +6138,7 @@
     <string name="recordLabelMore">더 보기</string>
     <string name="recordLandsCare">주의 수준: %1$s</string>
     <string name="recordLandsMerged">병합됨</string>
+    <string name="recordLeftOut">이 변경을 게임에 넣지 않기로 했습니다.</string>
     <string name="recordLinkedFollowUp">후속 작업 등록함: \"%2$s\" (%1$s)</string>
     <string name="recordLinkedRelated">관련됨: \"%2$s\" (%1$s)</string>
     <string name="recordLinkedReplaces">대체함: \"%2$s\" (%1$s)</string>
@@ -10948,10 +10950,17 @@
     <string name="shellWorkEmptyArea">지금 %1$s 작업은 없어요.</string>
     <string name="shellWorkEmptyHow">GM에게 만들 것을 말하면 작업이 여기에 보여요.</string>
     <string name="shellWorkHere">모든 작업이 이미 열려 있어요.</string>
+    <string name="shellWorkJoin">게임에 넣기</string>
+    <string name="shellWorkJoinAsk">“%1$s”을(를) 게임에 넣어 주세요. 끝나서 저장되었지만 아직 게임에는 없습니다.</string>
+    <string name="shellWorkJoinAsked">GM이 처리하고 있습니다.</string>
+    <string name="shellWorkJoinFailed">GM에게 전달되지 않았습니다. 다시 시도하세요.</string>
     <string name="shellWorkLater">나중에</string>
+    <string name="shellWorkLeaveOut">넣지 않기</string>
     <string name="shellWorkLog">있었던 모든 일</string>
     <string name="shellWorkMore">%1$s개 더 보기</string>
     <string name="shellWorkNeedsYou">나를 기다림</string>
+    <string name="shellWorkNotJoined">아직 게임에 없음</string>
+    <string name="shellWorkNotJoinedWhy">이 작업은 끝나서 저장되었지만 게임에는 들어 있지 않습니다.</string>
     <string name="shellWorkOpen">이 작업 열기</string>
     <string name="shellWorkOpenAll">모든 작업 보기</string>
     <string name="shellWorkProblems">문제</string>
@@ -11282,6 +11291,7 @@
     <string name="taskKeptRemoved">보관한 작업 파일 삭제함, %1$s</string>
     <string name="taskKeptTemp">임시 파일을 %2$s까지 따로 보관함, %1$s</string>
     <string name="taskKeptTempForever">임시 파일을 직접 지울 때까지 따로 보관함, %1$s</string>
+    <string name="taskLeaveOutNothing">이 작업에서 게임에 들어가기를 기다리는 것은 없습니다.</string>
     <string name="taskLeftoversEvidence">증거 폴더, %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="other">증거 폴더와 도우미가 남긴 다른 항목 %1$s개, %2$s</item>

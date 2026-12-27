@@ -171,6 +171,8 @@ export function CardTaskKey({
       <button
         type="button"
         className="fm-card-task"
+        // It stands where other cards say in words what they are about.
+        data-card-meta=""
         data-card-task={task.key}
         data-lit={lit ? "" : undefined}
         onPointerEnter={(event) => rest(event.currentTarget)}

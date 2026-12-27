@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "檢查執行中。";
 "recordChecksRunningOnBranch" = "分支 %1$@ 的檢查執行中。";
 "recordChecksRunningOnPullRequest" = "pull request %1$@ 的檢查執行中。";
+"recordCloseDoneConfirm" = "將它關閉為已完成？仍在處理它的幫手會停下。還不在遊戲裡的變更會儲存，但不會加入。";
 "recordClosedAllFinished" = "底下的項目都已結束";
 "recordClosedAnswered" = "已回答";
 "recordClosedBeforeStart" = "你在這項任務開始前關閉了它。";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "更多";
 "recordLandsCare" = "謹慎度：%1$@";
 "recordLandsMerged" = "已合併";
+"recordLeftOut" = "你沒有把這些變更加入遊戲。";
 "recordLinkedFollowUp" = "已建立後續任務：「%2$@」（%1$@）";
 "recordLinkedRelated" = "與「%2$@」（%1$@）相關";
 "recordLinkedReplaces" = "取代「%2$@」（%1$@）";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "現在沒有人在做%1$@。";
 "shellWorkEmptyHow" = "告訴 GM 要做什麼，工作就會出現在這裡。";
 "shellWorkHere" = "全部工作已經開啟。";
+"shellWorkJoin" = "加入遊戲";
+"shellWorkJoinAsk" = "請把「%1$@」加入遊戲。它已完成並儲存，但還不在遊戲裡。";
+"shellWorkJoinAsked" = "你的 GM 正在處理。";
+"shellWorkJoinFailed" = "沒有送達你的 GM。請再試一次。";
 "shellWorkLater" = "稍後";
+"shellWorkLeaveOut" = "不加入";
 "shellWorkLog" = "發生過的一切";
 "shellWorkMore" = "再顯示 %1$@ 項";
 "shellWorkNeedsYou" = "需要你";
+"shellWorkNotJoined" = "還沒加入你的遊戲";
+"shellWorkNotJoinedWhy" = "這項工作已完成並儲存，但還不在你的遊戲裡。";
 "shellWorkOpen" = "開啟這項工作";
 "shellWorkOpenAll" = "查看全部工作";
 "shellWorkProblems" = "問題";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "已移除保留的工作檔案，%1$@";
 "taskKeptTemp" = "暫存檔案已另外保留至 %2$@，%1$@";
 "taskKeptTempForever" = "暫存檔案已另外保留，直到你移除，%1$@";
+"taskLeaveOutNothing" = "這項工作沒有等待加入遊戲的內容。";
 "taskLeftoversEvidence" = "證據資料夾，%1$@";
 "taskMarkersAdded" = "這項任務加上了標識：%1$@。";
 "taskMarkersRemoved" = "這項任務拿掉了標識：%1$@。";

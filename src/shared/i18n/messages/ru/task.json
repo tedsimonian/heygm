@@ -181,6 +181,7 @@
   "taskKeptRemoved": "сохранённые рабочие файлы удалены, {size}",
   "taskKeptTemp": "временные файлы хранятся отдельно до {until}, {size}",
   "taskKeptTempForever": "временные файлы хранятся отдельно, пока вы их не удалите, {size}",
+  "taskLeaveOutNothing": "Из этой работы ничто не ждёт добавления в игру.",
   "taskLeftoversEvidence": "папка свидетельств, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

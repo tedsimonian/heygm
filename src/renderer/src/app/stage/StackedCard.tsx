@@ -419,9 +419,11 @@ export function StackedCard({
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
   // A question of the GM's opens with "Your GM asks", so its name is not said twice.
-  const meta = firstmate && chrome === "decision" ? "" : cardMetaWords(card.meta);
   const found = useCardTask(card);
   const task = firstmate ? null : found;
+  // The task's name leads the head already and says whose card this is.
+  const repeats = firstmate ? chrome === "decision" : task !== null;
+  const meta = repeats ? "" : cardMetaWords(card.meta);
   const groups = footerGroups(card.actions);
   const [discardOffer, askDiscard] = useState<string | null>(null);
   const offer = JSON.stringify([card.id, card.lifecycleId, card.offerId, card.currentUpdateId]);

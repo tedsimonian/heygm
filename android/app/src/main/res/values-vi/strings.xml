@@ -5960,6 +5960,7 @@
     <string name="recordChecksRunning">Các kiểm tra đang chạy.</string>
     <string name="recordChecksRunningOnBranch">Các kiểm tra trên nhánh %1$s đang chạy.</string>
     <string name="recordChecksRunningOnPullRequest">Các kiểm tra trên pull request %1$s đang chạy.</string>
+    <string name="recordCloseDoneConfirm">Đóng việc này là đã xong? Trợ thủ đang làm sẽ dừng. Các thay đổi chưa có trong game được lưu, nhưng không được thêm vào.</string>
     <string name="recordClosedAllFinished">mọi mục bên dưới đã hoàn tất</string>
     <string name="recordClosedAnswered">đã được trả lời</string>
     <string name="recordClosedBeforeStart">Bạn đã đóng tác vụ này trước khi nó bắt đầu.</string>
@@ -6137,6 +6138,7 @@
     <string name="recordLabelMore">Thêm</string>
     <string name="recordLandsCare">độ kỹ lưỡng: %1$s</string>
     <string name="recordLandsMerged">đã gộp</string>
+    <string name="recordLeftOut">Bạn đã để các thay đổi này ngoài game.</string>
     <string name="recordLinkedFollowUp">đã đưa tác vụ tiếp nối vào kho chờ: “%2$s” (%1$s)</string>
     <string name="recordLinkedRelated">liên quan đến “%2$s” (%1$s)</string>
     <string name="recordLinkedReplaces">thay thế “%2$s” (%1$s)</string>
@@ -10948,10 +10950,17 @@
     <string name="shellWorkEmptyArea">Hiện chưa ai làm %1$s.</string>
     <string name="shellWorkEmptyHow">Nói với GM điều bạn muốn làm, công việc sẽ hiện ở đây.</string>
     <string name="shellWorkHere">Mọi công việc đã mở sẵn.</string>
+    <string name="shellWorkJoin">Thêm vào game</string>
+    <string name="shellWorkJoinAsk">Hãy thêm “%1$s” vào game. Việc này đã xong và đã lưu, nhưng chưa có trong game.</string>
+    <string name="shellWorkJoinAsked">GM của bạn đang làm việc này.</string>
+    <string name="shellWorkJoinFailed">GM của bạn chưa nhận được. Hãy thử lại.</string>
     <string name="shellWorkLater">Để sau</string>
+    <string name="shellWorkLeaveOut">Không thêm</string>
     <string name="shellWorkLog">Mọi điều đã xảy ra</string>
     <string name="shellWorkMore">Hiện thêm %1$s</string>
     <string name="shellWorkNeedsYou">Cần bạn</string>
+    <string name="shellWorkNotJoined">Chưa có trong game của bạn</string>
+    <string name="shellWorkNotJoinedWhy">Việc này đã xong và đã lưu, nhưng chưa nằm trong game của bạn.</string>
     <string name="shellWorkOpen">Mở công việc này</string>
     <string name="shellWorkOpenAll">Xem mọi công việc</string>
     <string name="shellWorkProblems">Vấn đề</string>
@@ -11282,6 +11291,7 @@
     <string name="taskKeptRemoved">đã xóa tệp làm việc được giữ lại, %1$s</string>
     <string name="taskKeptTemp">tệp tạm được giữ riêng đến %2$s, %1$s</string>
     <string name="taskKeptTempForever">tệp tạm được giữ riêng cho đến khi bạn xóa, %1$s</string>
+    <string name="taskLeaveOutNothing">Không có gì từ việc này đang chờ vào game của bạn.</string>
     <string name="taskLeftoversEvidence">thư mục bằng chứng, %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="other">thư mục bằng chứng và %1$s mục khác mà trợ thủ để lại, %2$s</item>

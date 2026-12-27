@@ -251,7 +251,9 @@
           "pl home/stage-reveals-card-after-next",
           "pl home/stage-reveals-plain-next",
           "pl home/story-layout",
-          "pl home/story-slider"
+          "pl home/story-slider",
+          "ar-XB home/card-overlay-pager",
+          "pl home/card-overlay-pager"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -604,22 +606,6 @@
       },
       {
         "on": [
-          "ar-XB home/card-overlay-pager",
-          "pl home/card-overlay-pager"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/card-place",
           "pl home/card-head-narrow",
           "pl home/card-place"
@@ -826,7 +812,8 @@
       {
         "on": [
           "ar-XB home/usage-cost-filters",
-          "pl home/usage-cost-filters"
+          "pl home/usage-cost-filters",
+          "en-XA home/usage-cost-filters"
         ],
         "issues": [
           "span vertical overflow",
@@ -1474,15 +1461,6 @@
           "data-task-key-part text: SCR",
           "span text: ⇧⌘L",
           "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/usage-cost-filters"
-        ],
-        "issues": [
-          "span vertical overflow",
-          "span vertical overflow"
         ]
       },
       {

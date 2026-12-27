@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Las comprobaciones están en curso.";
 "recordChecksRunningOnBranch" = "Las comprobaciones de la rama %1$@ están en curso.";
 "recordChecksRunningOnPullRequest" = "Las comprobaciones de la solicitud de incorporación de cambios %1$@ están en curso.";
+"recordCloseDoneConfirm" = "¿Cerrar como terminado? Si un ayudante sigue trabajando en esto, se detiene. Los cambios que aún no están en tu juego se guardan, pero no se añaden.";
 "recordClosedAllFinished" = "todo lo que contiene está terminado";
 "recordClosedAnswered" = "respondida";
 "recordClosedBeforeStart" = "Cerraste esta tarea antes de que se iniciara.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Más";
 "recordLandsCare" = "cuidado: %1$@";
 "recordLandsMerged" = "fusionada";
+"recordLeftOut" = "Dejaste estos cambios fuera del juego.";
 "recordLinkedFollowUp" = "tarea de seguimiento anotada: «%2$@» (%1$@)";
 "recordLinkedRelated" = "relacionada con «%2$@» (%1$@)";
 "recordLinkedReplaces" = "reemplaza a «%2$@» (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Nadie trabaja en %1$@ ahora mismo.";
 "shellWorkEmptyHow" = "Dile a tu GM qué hacer y el trabajo aparecerá aquí.";
 "shellWorkHere" = "Todo el trabajo ya está abierto.";
+"shellWorkJoin" = "Añadirlo al juego";
+"shellWorkJoinAsk" = "Añade «%1$@» al juego, por favor. Está terminado y guardado, pero aún no está en el juego.";
+"shellWorkJoinAsked" = "Tu GM se está encargando.";
+"shellWorkJoinFailed" = "Eso no llegó a tu GM. Inténtalo de nuevo.";
 "shellWorkLater" = "Para después";
+"shellWorkLeaveOut" = "Dejarlo fuera";
 "shellWorkLog" = "Todo lo que pasó";
 "shellWorkMore" = "Mostrar %1$@ más";
 "shellWorkNeedsYou" = "Te necesita";
+"shellWorkNotJoined" = "Aún no está en tu juego";
+"shellWorkNotJoinedWhy" = "Este trabajo está terminado y guardado, pero no forma parte de tu juego.";
 "shellWorkOpen" = "Abrir este trabajo";
 "shellWorkOpenAll" = "Ver todo el trabajo";
 "shellWorkProblems" = "Problemas";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "archivos de trabajo conservados eliminados, %1$@";
 "taskKeptTemp" = "archivos temporales conservados aparte hasta el %2$@, %1$@";
 "taskKeptTempForever" = "archivos temporales conservados aparte hasta que los elimines, %1$@";
+"taskLeaveOutNothing" = "Nada de este trabajo espera entrar en tu juego.";
 "taskLeftoversEvidence" = "la carpeta de pruebas, %1$@";
 "taskMarkersAdded" = "Marcadores añadidos a esta tarea: %1$@.";
 "taskMarkersRemoved" = "Marcadores quitados de esta tarea: %1$@.";

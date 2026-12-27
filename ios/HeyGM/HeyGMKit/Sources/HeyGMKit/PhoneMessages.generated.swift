@@ -5572,6 +5572,7 @@ public enum PhoneMessages {
     public static func `recordChecksRunning`() -> String { PhoneWords.format("recordChecksRunning", []) }
     public static func `recordChecksRunningOnBranch`(`change`: String) -> String { PhoneWords.format("recordChecksRunningOnBranch", [`change`]) }
     public static func `recordChecksRunningOnPullRequest`(`change`: String) -> String { PhoneWords.format("recordChecksRunningOnPullRequest", [`change`]) }
+    public static func `recordCloseDoneConfirm`() -> String { PhoneWords.format("recordCloseDoneConfirm", []) }
     public static func `recordClosedAllFinished`() -> String { PhoneWords.format("recordClosedAllFinished", []) }
     public static func `recordClosedAnswered`() -> String { PhoneWords.format("recordClosedAnswered", []) }
     public static func `recordClosedBeforeStart`() -> String { PhoneWords.format("recordClosedBeforeStart", []) }
@@ -5735,6 +5736,7 @@ public enum PhoneMessages {
     public static func `recordLabelMore`() -> String { PhoneWords.format("recordLabelMore", []) }
     public static func `recordLandsCare`(`care`: String) -> String { PhoneWords.format("recordLandsCare", [`care`]) }
     public static func `recordLandsMerged`() -> String { PhoneWords.format("recordLandsMerged", []) }
+    public static func `recordLeftOut`() -> String { PhoneWords.format("recordLeftOut", []) }
     public static func `recordLinkedFollowUp`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedFollowUp", [`key`, `title`]) }
     public static func `recordLinkedRelated`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedRelated", [`key`, `title`]) }
     public static func `recordLinkedReplaces`(`key`: String, `title`: String) -> String { PhoneWords.format("recordLinkedReplaces", [`key`, `title`]) }
@@ -10292,10 +10294,17 @@ public enum PhoneMessages {
     public static func `shellWorkEmptyArea`(`area`: String) -> String { PhoneWords.format("shellWorkEmptyArea", [`area`]) }
     public static func `shellWorkEmptyHow`() -> String { PhoneWords.format("shellWorkEmptyHow", []) }
     public static func `shellWorkHere`() -> String { PhoneWords.format("shellWorkHere", []) }
+    public static func `shellWorkJoin`() -> String { PhoneWords.format("shellWorkJoin", []) }
+    public static func `shellWorkJoinAsk`(`title`: String) -> String { PhoneWords.format("shellWorkJoinAsk", [`title`]) }
+    public static func `shellWorkJoinAsked`() -> String { PhoneWords.format("shellWorkJoinAsked", []) }
+    public static func `shellWorkJoinFailed`() -> String { PhoneWords.format("shellWorkJoinFailed", []) }
     public static func `shellWorkLater`() -> String { PhoneWords.format("shellWorkLater", []) }
+    public static func `shellWorkLeaveOut`() -> String { PhoneWords.format("shellWorkLeaveOut", []) }
     public static func `shellWorkLog`() -> String { PhoneWords.format("shellWorkLog", []) }
     public static func `shellWorkMore`(`count`: String) -> String { PhoneWords.format("shellWorkMore", [`count`]) }
     public static func `shellWorkNeedsYou`() -> String { PhoneWords.format("shellWorkNeedsYou", []) }
+    public static func `shellWorkNotJoined`() -> String { PhoneWords.format("shellWorkNotJoined", []) }
+    public static func `shellWorkNotJoinedWhy`() -> String { PhoneWords.format("shellWorkNotJoinedWhy", []) }
     public static func `shellWorkOpen`() -> String { PhoneWords.format("shellWorkOpen", []) }
     public static func `shellWorkOpenAll`() -> String { PhoneWords.format("shellWorkOpenAll", []) }
     public static func `shellWorkProblems`() -> String { PhoneWords.format("shellWorkProblems", []) }
@@ -10592,6 +10601,7 @@ public enum PhoneMessages {
     public static func `taskKeptRemoved`(`size`: String) -> String { PhoneWords.format("taskKeptRemoved", [`size`]) }
     public static func `taskKeptTemp`(`size`: String, `until`: String) -> String { PhoneWords.format("taskKeptTemp", [`size`, `until`]) }
     public static func `taskKeptTempForever`(`size`: String) -> String { PhoneWords.format("taskKeptTempForever", [`size`]) }
+    public static func `taskLeaveOutNothing`() -> String { PhoneWords.format("taskLeaveOutNothing", []) }
     public static func `taskLeftoversEvidence`(`size`: String) -> String { PhoneWords.format("taskLeftoversEvidence", [`size`]) }
     public static func `taskLeftoversEvidenceAnd`(`count`: Int, `size`: String) -> String { PhoneWords.format("taskLeftoversEvidenceAnd", [`count`, `size`]) }
     public static func `taskLeftoversOthers`(`count`: Int, `size`: String) -> String { PhoneWords.format("taskLeftoversOthers", [`count`, `size`]) }
@@ -16735,6 +16745,7 @@ extension PhoneWords {
         "recordChecksRunning": [],
         "recordChecksRunningOnBranch": ["change"],
         "recordChecksRunningOnPullRequest": ["change"],
+        "recordCloseDoneConfirm": [],
         "recordClosedAllFinished": [],
         "recordClosedAnswered": [],
         "recordClosedBeforeStart": [],
@@ -16898,6 +16909,7 @@ extension PhoneWords {
         "recordLabelMore": [],
         "recordLandsCare": ["care"],
         "recordLandsMerged": [],
+        "recordLeftOut": [],
         "recordLinkedFollowUp": ["key", "title"],
         "recordLinkedRelated": ["key", "title"],
         "recordLinkedReplaces": ["key", "title"],
@@ -21455,10 +21467,17 @@ extension PhoneWords {
         "shellWorkEmptyArea": ["area"],
         "shellWorkEmptyHow": [],
         "shellWorkHere": [],
+        "shellWorkJoin": [],
+        "shellWorkJoinAsk": ["title"],
+        "shellWorkJoinAsked": [],
+        "shellWorkJoinFailed": [],
         "shellWorkLater": [],
+        "shellWorkLeaveOut": [],
         "shellWorkLog": [],
         "shellWorkMore": ["count"],
         "shellWorkNeedsYou": [],
+        "shellWorkNotJoined": [],
+        "shellWorkNotJoinedWhy": [],
         "shellWorkOpen": [],
         "shellWorkOpenAll": [],
         "shellWorkProblems": [],
@@ -21755,6 +21774,7 @@ extension PhoneWords {
         "taskKeptRemoved": ["size"],
         "taskKeptTemp": ["size", "until"],
         "taskKeptTempForever": ["size"],
+        "taskLeaveOutNothing": [],
         "taskLeftoversEvidence": ["size"],
         "taskLeftoversEvidenceAnd": ["count", "size"],
         "taskLeftoversOthers": ["count", "size"],

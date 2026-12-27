@@ -38,6 +38,8 @@ describe("All work", () => {
         task("queued"),
         task("later", { startPolicy: "on-request" }),
         task("done", { status: "done" }),
+        task("outside", { status: "done", delivery: { unjoined: "waiting" } }),
+        task("left", { status: "done", delivery: { unjoined: "left" }, closedAt: -1 }),
         task("dropped", { status: "dropped" }),
       ],
       [{ taskId: "stuck" }],
@@ -46,8 +48,9 @@ describe("All work", () => {
     expect(ids(list.problem)).toEqual(["stuck"]);
     expect(ids(list.waiting)).toContain("queued");
     expect(ids(list.later)).toEqual(["later"]);
-    expect(ids(list.finished)).toEqual(["done"]);
-    expect(Object.values(list).flat()).toHaveLength(6);
+    expect(ids(list.notJoined)).toEqual(["outside"]);
+    expect(ids(list.finished)).toEqual(["done", "left"]);
+    expect(Object.values(list).flat()).toHaveLength(8);
   });
 
   it("shows one area's work", () => {

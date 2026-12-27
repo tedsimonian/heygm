@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "검사가 실행 중이에요.";
 "recordChecksRunningOnBranch" = "분기 %1$@의 검사가 실행 중이에요.";
 "recordChecksRunningOnPullRequest" = "끌어오기 요청 %1$@의 검사가 실행 중이에요.";
+"recordCloseDoneConfirm" = "완료로 닫을까요? 아직 작업 중인 도우미는 멈춥니다. 아직 게임에 없는 변경은 저장되지만 게임에 추가되지는 않습니다.";
 "recordClosedAllFinished" = "하위 작업이 모두 끝남";
 "recordClosedAnswered" = "답변함";
 "recordClosedBeforeStart" = "시작하기 전에 이 작업을 닫았어요.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "더 보기";
 "recordLandsCare" = "주의 수준: %1$@";
 "recordLandsMerged" = "병합됨";
+"recordLeftOut" = "이 변경을 게임에 넣지 않기로 했습니다.";
 "recordLinkedFollowUp" = "후속 작업 등록함: \"%2$@\" (%1$@)";
 "recordLinkedRelated" = "관련됨: \"%2$@\" (%1$@)";
 "recordLinkedReplaces" = "대체함: \"%2$@\" (%1$@)";
@@ -9960,10 +9962,17 @@
 "shellWorkEmptyArea" = "지금 %1$@ 작업은 없어요.";
 "shellWorkEmptyHow" = "GM에게 만들 것을 말하면 작업이 여기에 보여요.";
 "shellWorkHere" = "모든 작업이 이미 열려 있어요.";
+"shellWorkJoin" = "게임에 넣기";
+"shellWorkJoinAsk" = "“%1$@”을(를) 게임에 넣어 주세요. 끝나서 저장되었지만 아직 게임에는 없습니다.";
+"shellWorkJoinAsked" = "GM이 처리하고 있습니다.";
+"shellWorkJoinFailed" = "GM에게 전달되지 않았습니다. 다시 시도하세요.";
 "shellWorkLater" = "나중에";
+"shellWorkLeaveOut" = "넣지 않기";
 "shellWorkLog" = "있었던 모든 일";
 "shellWorkMore" = "%1$@개 더 보기";
 "shellWorkNeedsYou" = "나를 기다림";
+"shellWorkNotJoined" = "아직 게임에 없음";
+"shellWorkNotJoinedWhy" = "이 작업은 끝나서 저장되었지만 게임에는 들어 있지 않습니다.";
 "shellWorkOpen" = "이 작업 열기";
 "shellWorkOpenAll" = "모든 작업 보기";
 "shellWorkProblems" = "문제";
@@ -10243,6 +10252,7 @@
 "taskKeptRemoved" = "보관한 작업 파일 삭제함, %1$@";
 "taskKeptTemp" = "임시 파일을 %2$@까지 따로 보관함, %1$@";
 "taskKeptTempForever" = "임시 파일을 직접 지울 때까지 따로 보관함, %1$@";
+"taskLeaveOutNothing" = "이 작업에서 게임에 들어가기를 기다리는 것은 없습니다.";
 "taskLeftoversEvidence" = "증거 폴더, %1$@";
 "taskMarkersAdded" = "이 작업에 마커를 붙였어요: %1$@.";
 "taskMarkersRemoved" = "이 작업에서 마커를 뗐어요: %1$@.";

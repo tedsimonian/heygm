@@ -6935,6 +6935,7 @@
     <string name="recordChecksRunning">الفحوصات قيد التشغيل.</string>
     <string name="recordChecksRunningOnBranch">فحوصات الفرع %1$s قيد التشغيل.</string>
     <string name="recordChecksRunningOnPullRequest">فحوصات طلب السحب %1$s قيد التشغيل.</string>
+    <string name="recordCloseDoneConfirm">هل تريد إغلاق هذا على أنه منجز؟ يتوقف المساعد الذي ما زال يعمل عليه. تُحفظ التغييرات التي ليست في لعبتك بعد، لكنها لا تُضاف إليها.</string>
     <string name="recordClosedAllFinished">انتهى كل ما تحتها</string>
     <string name="recordClosedAnswered">تمت الإجابة</string>
     <string name="recordClosedBeforeStart">أغلقت هذه المهمة قبل أن تبدأ.</string>
@@ -7147,6 +7148,7 @@
     <string name="recordLabelMore">المزيد</string>
     <string name="recordLandsCare">العناية: %1$s</string>
     <string name="recordLandsMerged">دُمج</string>
+    <string name="recordLeftOut">تركت هذه التغييرات خارج اللعبة.</string>
     <string name="recordLinkedFollowUp">أُنشئت مهمة لاحقة: «%2$s» (%1$s)</string>
     <string name="recordLinkedRelated">مرتبطة بـ «%2$s» (%1$s)</string>
     <string name="recordLinkedReplaces">تحل محل «%2$s» (%1$s)</string>
@@ -12593,10 +12595,17 @@
     <string name="shellWorkEmptyArea">لا أحد يعمل على %1$s الآن.</string>
     <string name="shellWorkEmptyHow">أخبر الـ GM بما تريد صنعه، وسيظهر العمل هنا.</string>
     <string name="shellWorkHere">كل العمل مفتوح بالفعل.</string>
+    <string name="shellWorkJoin">أضفه إلى اللعبة</string>
+    <string name="shellWorkJoinAsk">أضف «%1$s» إلى اللعبة من فضلك. انتهى العمل وحُفظ، لكنه ليس في اللعبة بعد.</string>
+    <string name="shellWorkJoinAsked">GM يتولى الأمر.</string>
+    <string name="shellWorkJoinFailed">لم يصل ذلك إلى GM. حاول مرة أخرى.</string>
     <string name="shellWorkLater">لاحقًا</string>
+    <string name="shellWorkLeaveOut">اتركه خارجها</string>
     <string name="shellWorkLog">كل ما حدث</string>
     <string name="shellWorkMore">عرض %1$s أخرى</string>
     <string name="shellWorkNeedsYou">بانتظارك</string>
+    <string name="shellWorkNotJoined">ليس في لعبتك بعد</string>
+    <string name="shellWorkNotJoinedWhy">انتهى هذا العمل وحُفظ، لكنه ليس جزءًا من لعبتك.</string>
     <string name="shellWorkOpen">فتح هذا العمل</string>
     <string name="shellWorkOpenAll">عرض كل العمل</string>
     <string name="shellWorkProblems">مشكلات</string>
@@ -13012,6 +13021,7 @@
     <string name="taskKeptRemoved">أُزيلت ملفات العمل المحتفظ بها، %1$s</string>
     <string name="taskKeptTemp">احتُفظ بالملفات المؤقتة جانبًا حتى %2$s، %1$s</string>
     <string name="taskKeptTempForever">احتُفظ بالملفات المؤقتة جانبًا حتى تزيلها، %1$s</string>
+    <string name="taskLeaveOutNothing">لا شيء من هذا العمل ينتظر الانضمام إلى لعبتك.</string>
     <string name="taskLeftoversEvidence">مجلد الأدلة، %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="zero">مجلد الأدلة و%1$s شيء آخر تركه المساعد، %2$s</item>

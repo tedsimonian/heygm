@@ -181,6 +181,7 @@
   "taskKeptRemoved": "usunięto zachowane pliki robocze, {size}",
   "taskKeptTemp": "pliki tymczasowe przechowywane osobno do {until}, {size}",
   "taskKeptTempForever": "pliki tymczasowe przechowywane osobno, dopóki ich nie usuniesz, {size}",
+  "taskLeaveOutNothing": "Nic z tej pracy nie czeka na dodanie do gry.",
   "taskLeftoversEvidence": "folder dowodów, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

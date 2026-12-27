@@ -166,6 +166,7 @@
   "taskKeptRemoved": "archivos de trabajo conservados eliminados, {size}",
   "taskKeptTemp": "archivos temporales conservados aparte hasta el {until}, {size}",
   "taskKeptTempForever": "archivos temporales conservados aparte hasta que los elimines, {size}",
+  "taskLeaveOutNothing": "Nada de este trabajo espera entrar en tu juego.",
   "taskLeftoversEvidence": "la carpeta de pruebas, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

@@ -6545,6 +6545,7 @@
     <string name="recordChecksRunning">Проверки выполняются.</string>
     <string name="recordChecksRunningOnBranch">Проверки ветки %1$s выполняются.</string>
     <string name="recordChecksRunningOnPullRequest">Проверки пул-реквеста %1$s выполняются.</string>
+    <string name="recordCloseDoneConfirm">Закрыть как готовое? Помощник, который ещё работает над этим, остановится. Изменения, которых ещё нет в игре, сохранятся, но не добавятся.</string>
     <string name="recordClosedAllFinished">всё, что в неё входит, завершено</string>
     <string name="recordClosedAnswered">ответ дан</string>
     <string name="recordClosedBeforeStart">Вы закрыли эту задачу до её запуска.</string>
@@ -6743,6 +6744,7 @@
     <string name="recordLabelMore">Ещё</string>
     <string name="recordLandsCare">тщательность: %1$s</string>
     <string name="recordLandsMerged">слито</string>
+    <string name="recordLeftOut">Вы оставили эти изменения вне игры.</string>
     <string name="recordLinkedFollowUp">создана последующая задача: «%2$s» (%1$s)</string>
     <string name="recordLinkedRelated">связана с задачей «%2$s» (%1$s)</string>
     <string name="recordLinkedReplaces">заменяет задачу «%2$s» (%1$s)</string>
@@ -11935,10 +11937,17 @@
     <string name="shellWorkEmptyArea">Сейчас никто не работает над: %1$s.</string>
     <string name="shellWorkEmptyHow">Скажите GM, что сделать, и работа появится здесь.</string>
     <string name="shellWorkHere">Вся работа уже открыта.</string>
+    <string name="shellWorkJoin">Добавить в игру</string>
+    <string name="shellWorkJoinAsk">Добавьте «%1$s» в игру, пожалуйста. Это закончено и сохранено, но ещё не в игре.</string>
+    <string name="shellWorkJoinAsked">Ваш GM уже занимается этим.</string>
+    <string name="shellWorkJoinFailed">Это не дошло до вашего GM. Попробуйте ещё раз.</string>
     <string name="shellWorkLater">На потом</string>
+    <string name="shellWorkLeaveOut">Не добавлять</string>
     <string name="shellWorkLog">Всё, что произошло</string>
     <string name="shellWorkMore">Показать ещё %1$s</string>
     <string name="shellWorkNeedsYou">Ждёт вас</string>
+    <string name="shellWorkNotJoined">Ещё не в вашей игре</string>
+    <string name="shellWorkNotJoinedWhy">Эта работа закончена и сохранена, но не входит в вашу игру.</string>
     <string name="shellWorkOpen">Открыть эту работу</string>
     <string name="shellWorkOpenAll">Показать всю работу</string>
     <string name="shellWorkProblems">Проблемы</string>
@@ -12320,6 +12329,7 @@
     <string name="taskKeptRemoved">сохранённые рабочие файлы удалены, %1$s</string>
     <string name="taskKeptTemp">временные файлы хранятся отдельно до %2$s, %1$s</string>
     <string name="taskKeptTempForever">временные файлы хранятся отдельно, пока вы их не удалите, %1$s</string>
+    <string name="taskLeaveOutNothing">Из этой работы ничто не ждёт добавления в игру.</string>
     <string name="taskLeftoversEvidence">папка свидетельств, %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="one">папка свидетельств и ещё %1$s объект, оставленный помощником, %2$s</item>

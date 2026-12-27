@@ -19,6 +19,7 @@ import { focusPanelCard } from "../app/shellCommands";
 import type { RecordView } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
+import { NotJoined } from "../app/work/NotJoined";
 import { useProjectFact } from "../character/crew/useCrewBoard";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { RecordCell, TaskFactRows, TaskFactStrip, useMinute } from "../design/core/TaskFacts";
@@ -518,6 +519,7 @@ export function RecordCard({
           <div className="fm-record-facts" style={{ marginBottom: "var(--space-3)" }}>
             <MacPrompt key={taskId} task={shown} />
             <RecordAttention detail={shown} onOpenChange={openLink} />
+            <NotJoined task={shown} />
             <TaskFactRows
               facts={quiet ? { ...facts, now: null } : facts}
               lead={

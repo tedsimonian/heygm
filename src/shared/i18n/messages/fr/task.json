@@ -166,6 +166,7 @@
   "taskKeptRemoved": "fichiers de travail gardés supprimés, {size}",
   "taskKeptTemp": "fichiers temporaires gardés à part jusqu’au {until}, {size}",
   "taskKeptTempForever": "fichiers temporaires gardés à part jusqu’à ce que vous les retiriez, {size}",
+  "taskLeaveOutNothing": "Rien de ce travail n’attend d’entrer dans votre jeu.",
   "taskLeftoversEvidence": "le dossier des preuves, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

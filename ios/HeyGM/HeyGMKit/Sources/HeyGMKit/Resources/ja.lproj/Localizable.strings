@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "チェックを実行中です。";
 "recordChecksRunningOnBranch" = "ブランチ %1$@ のチェックを実行中です。";
 "recordChecksRunningOnPullRequest" = "プルリクエスト %1$@ のチェックを実行中です。";
+"recordCloseDoneConfirm" = "完了として閉じますか？作業中のヘルパーは止まります。まだゲームに入っていない変更は保存されますが、ゲームには入りません。";
 "recordClosedAllFinished" = "配下の作業はすべて終わりました";
 "recordClosedAnswered" = "回答済み";
 "recordClosedBeforeStart" = "開始前にこのタスクを閉じました。";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "その他";
 "recordLandsCare" = "慎重さ：%1$@";
 "recordLandsMerged" = "マージ済み";
+"recordLeftOut" = "この変更をゲームに入れないことにしました。";
 "recordLinkedFollowUp" = "フォローアップを登録：「%2$@」（%1$@）";
 "recordLinkedRelated" = "「%2$@」（%1$@）に関連付け";
 "recordLinkedReplaces" = "「%2$@」（%1$@）を置き換え";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "いま%1$@の作業はありません。";
 "shellWorkEmptyHow" = "GMに作りたいものを伝えると、作業がここに出ます。";
 "shellWorkHere" = "すべての作業はもう開いています。";
+"shellWorkJoin" = "ゲームに入れる";
+"shellWorkJoinAsk" = "「%1$@」をゲームに入れてください。完了して保存されていますが、まだゲームに入っていません。";
+"shellWorkJoinAsked" = "GM が進めています。";
+"shellWorkJoinFailed" = "GM に届きませんでした。もう一度お試しください。";
 "shellWorkLater" = "あとで";
+"shellWorkLeaveOut" = "入れない";
 "shellWorkLog" = "これまでの出来事";
 "shellWorkMore" = "あと%1$@件を表示";
 "shellWorkNeedsYou" = "あなた待ち";
+"shellWorkNotJoined" = "まだゲームに入っていません";
+"shellWorkNotJoinedWhy" = "この作業は完了して保存されていますが、ゲームには入っていません。";
 "shellWorkOpen" = "この作業を開く";
 "shellWorkOpenAll" = "すべての作業を見る";
 "shellWorkProblems" = "問題";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "残した作業ファイルを削除しました、%1$@";
 "taskKeptTemp" = "一時ファイルを%2$@まで別に残しました、%1$@";
 "taskKeptTempForever" = "一時ファイルを削除するまで別に残しました、%1$@";
+"taskLeaveOutNothing" = "この作業でゲームに入るのを待っているものはありません。";
 "taskLeftoversEvidence" = "証拠フォルダ、%1$@";
 "taskMarkersAdded" = "このタスクにマーカーを付けました: %1$@。";
 "taskMarkersRemoved" = "このタスクからマーカーを外しました: %1$@。";

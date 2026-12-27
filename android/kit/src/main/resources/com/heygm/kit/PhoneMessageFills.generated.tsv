@@ -5566,6 +5566,7 @@ recordChecksReadOnPullRequest	change,tally
 recordChecksRunning		
 recordChecksRunningOnBranch	change	
 recordChecksRunningOnPullRequest	change	
+recordCloseDoneConfirm		
 recordClosedAllFinished		
 recordClosedAnswered		
 recordClosedBeforeStart		
@@ -5729,6 +5730,7 @@ recordLabelLiveValidation
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLeftOut		
 recordLinkedFollowUp	key,title	
 recordLinkedRelated	key,title	
 recordLinkedReplaces	key,title	
@@ -10286,10 +10288,17 @@ shellWorkEmpty
 shellWorkEmptyArea	area	
 shellWorkEmptyHow		
 shellWorkHere		
+shellWorkJoin		
+shellWorkJoinAsk	title	
+shellWorkJoinAsked		
+shellWorkJoinFailed		
 shellWorkLater		
+shellWorkLeaveOut		
 shellWorkLog		
 shellWorkMore	count	
 shellWorkNeedsYou		
+shellWorkNotJoined		
+shellWorkNotJoinedWhy		
 shellWorkOpen		
 shellWorkOpenAll		
 shellWorkProblems		
@@ -10586,6 +10595,7 @@ taskKeptLeftoversForever	what
 taskKeptRemoved	size	
 taskKeptTemp	size,until	
 taskKeptTempForever	size	
+taskLeaveOutNothing		
 taskLeftoversEvidence	size	
 taskLeftoversEvidenceAnd	count,size	count
 taskLeftoversOthers	count,size	count

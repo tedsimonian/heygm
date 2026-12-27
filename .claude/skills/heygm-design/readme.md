@@ -380,7 +380,7 @@ KeyCap exists because keybinds are a first-class UI concept here.
 
 ## Offline completeness
 This package is fully self-contained; nothing loads from a CDN at runtime.
-- Fonts: Pixelify Sans, Handjet, Onest, JetBrains Mono and the phones' Space Grotesk as woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.
+- Fonts: Pixelify Sans, Handjet, Onest, JetBrains Mono and the phones' Space Grotesk as woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules. Pixelify Sans is our changed copy: its C, B and 2 are redrawn, since they read as O, 8 and S.
   Regeneration instructions are in the header of that file.
 - Mock runtime: the click-through pages (`ui_kits/`, `components/*.card.html`) load React 18.3.1, ReactDOM, and Babel standalone 7.29.0 from `vendor/` (verified against the upstream SRI hashes).
   This runtime is for the mock only - production code bundles its own dependencies.

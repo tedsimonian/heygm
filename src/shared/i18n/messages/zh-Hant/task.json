@@ -136,6 +136,7 @@
   "taskKeptRemoved": "已移除保留的工作檔案，{size}",
   "taskKeptTemp": "暫存檔案已另外保留至 {until}，{size}",
   "taskKeptTempForever": "暫存檔案已另外保留，直到你移除，{size}",
+  "taskLeaveOutNothing": "這項工作沒有等待加入遊戲的內容。",
   "taskLeftoversEvidence": "證據資料夾，{size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Kontroly běží.";
 "recordChecksRunningOnBranch" = "Kontroly větve %1$@ běží.";
 "recordChecksRunningOnPullRequest" = "Kontroly pull requestu %1$@ běží.";
+"recordCloseDoneConfirm" = "Uzavřít jako hotové? Pomocník, který na tom ještě pracuje, přestane. Změny, které ještě nejsou ve hře, se uloží, ale nepřidají.";
 "recordClosedAllFinished" = "vše pod ním je dokončeno";
 "recordClosedAnswered" = "zodpovězen";
 "recordClosedBeforeStart" = "Tento úkol byl vámi uzavřen ještě před spuštěním.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Více";
 "recordLandsCare" = "důkladnost: %1$@";
 "recordLandsMerged" = "sloučeno";
+"recordLeftOut" = "Tyto změny zůstaly mimo hru.";
 "recordLinkedFollowUp" = "vytvořen navazující úkol: „%2$@“ (%1$@)";
 "recordLinkedRelated" = "souvisí s úkolem „%2$@“ (%1$@)";
 "recordLinkedReplaces" = "nahrazuje úkol „%2$@“ (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Na oblasti %1$@ teď nikdo nepracuje.";
 "shellWorkEmptyHow" = "Řekněte svému GM, co má vytvořit, a práce se ukáže tady.";
 "shellWorkHere" = "Veškerá práce už je otevřená.";
+"shellWorkJoin" = "Přidat do hry";
+"shellWorkJoinAsk" = "Přidej prosím do hry „%1$@“. Je to hotové a uložené, ale ve hře to ještě není.";
+"shellWorkJoinAsked" = "Váš GM se do toho pustil.";
+"shellWorkJoinFailed" = "K vašemu GM to nedorazilo. Zkuste to znovu.";
 "shellWorkLater" = "Na později";
+"shellWorkLeaveOut" = "Nechat být";
 "shellWorkLog" = "Vše, co se stalo";
 "shellWorkMore" = "Zobrazit další: %1$@";
 "shellWorkNeedsYou" = "Čeká na vás";
+"shellWorkNotJoined" = "Ještě není ve vaší hře";
+"shellWorkNotJoinedWhy" = "Tahle práce je hotová a uložená, ale není součástí vaší hry.";
 "shellWorkOpen" = "Otevřít tuto práci";
 "shellWorkOpenAll" = "Zobrazit veškerou práci";
 "shellWorkProblems" = "Problémy";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "uchované pracovní soubory odstraněny, %1$@";
 "taskKeptTemp" = "dočasné soubory uchovávané zvlášť do %2$@, %1$@";
 "taskKeptTempForever" = "dočasné soubory uchovávané zvlášť, dokud je neodstraníte, %1$@";
+"taskLeaveOutNothing" = "Z téhle práce nic nečeká na přidání do hry.";
 "taskLeftoversEvidence" = "složka s důkazy, %1$@";
 "taskMarkersAdded" = "Markery přidané k tomuto úkolu: %1$@.";
 "taskMarkersRemoved" = "Markery odebrané z tohoto úkolu: %1$@.";

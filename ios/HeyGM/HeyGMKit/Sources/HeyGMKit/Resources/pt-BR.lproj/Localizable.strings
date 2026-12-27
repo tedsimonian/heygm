@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "As verificações estão em execução.";
 "recordChecksRunningOnBranch" = "As verificações do branch %1$@ estão em execução.";
 "recordChecksRunningOnPullRequest" = "As verificações da solicitação de pull %1$@ estão em execução.";
+"recordCloseDoneConfirm" = "Fechar como pronto? Um ajudante que ainda trabalha nisso para. As mudanças que ainda não estão no jogo são salvas, mas não adicionadas.";
 "recordClosedAllFinished" = "tudo o que está dentro dela terminou";
 "recordClosedAnswered" = "respondida";
 "recordClosedBeforeStart" = "Você fechou esta tarefa antes de ela começar.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Mais";
 "recordLandsCare" = "cuidado: %1$@";
 "recordLandsMerged" = "mesclada";
+"recordLeftOut" = "Você deixou estas mudanças fora do jogo.";
 "recordLinkedFollowUp" = "tarefa derivada registrada: “%2$@” (%1$@)";
 "recordLinkedRelated" = "relacionada a “%2$@” (%1$@)";
 "recordLinkedReplaces" = "substitui “%2$@” (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Ninguém está trabalhando em %1$@ agora.";
 "shellWorkEmptyHow" = "Diga ao seu GM o que fazer, e o trabalho aparece aqui.";
 "shellWorkHere" = "Todo o trabalho já está aberto.";
+"shellWorkJoin" = "Adicionar ao jogo";
+"shellWorkJoinAsk" = "Adicione “%1$@” ao jogo, por favor. Está pronto e salvo, mas ainda não está no jogo.";
+"shellWorkJoinAsked" = "Seu GM está cuidando disso.";
+"shellWorkJoinFailed" = "Isso não chegou ao seu GM. Tente de novo.";
 "shellWorkLater" = "Para depois";
+"shellWorkLeaveOut" = "Deixar de fora";
 "shellWorkLog" = "Tudo o que aconteceu";
 "shellWorkMore" = "Mostrar mais %1$@";
 "shellWorkNeedsYou" = "Precisa de você";
+"shellWorkNotJoined" = "Ainda não está no seu jogo";
+"shellWorkNotJoinedWhy" = "Este trabalho está pronto e salvo, mas não faz parte do seu jogo.";
 "shellWorkOpen" = "Abrir este trabalho";
 "shellWorkOpenAll" = "Ver todo o trabalho";
 "shellWorkProblems" = "Problemas";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "arquivos de trabalho mantidos removidos, %1$@";
 "taskKeptTemp" = "arquivos temporários mantidos à parte até %2$@, %1$@";
 "taskKeptTempForever" = "arquivos temporários mantidos à parte até você removê-los, %1$@";
+"taskLeaveOutNothing" = "Nada deste trabalho espera entrar no seu jogo.";
 "taskLeftoversEvidence" = "a pasta de evidências, %1$@";
 "taskMarkersAdded" = "Marcadores adicionados a esta tarefa: %1$@.";
 "taskMarkersRemoved" = "Marcadores tirados desta tarefa: %1$@.";

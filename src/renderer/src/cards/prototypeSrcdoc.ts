@@ -205,9 +205,9 @@ export const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
  *
  * A reading body is a column of the prose measure centered in the window. A
  * table, code, a picture group, a lone picture or a drawing breaks out of it
- * only where its parent is the reading flow (FLOW): the body, or a section
- * or article directly in it that carries no class or style of its own, so
- * none draws a box. One inside a folded section, a panel, a grid, a row, a
+ * only where its parent is the reading flow (FLOW): the body, the rest that
+ * Read more opens (cards/bodyFold.ts), or a section or article directly in
+ * either that carries no class or style of its own, so none draws a box. One inside a folded section, a panel, a grid, a row, a
  * list item, a table cell, a control or any other box keeps to that box at
  * the column's width, as on the stage (the captain's answer on INF-10399's
  * review: boxes stay whole). Tables, code and pictures take their own width up
@@ -231,7 +231,8 @@ export const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
  * takes only the part of the chart's box that reaches over the column.
  */
 const READING = 'html[data-inf-maximized="reading"] body';
-const FLOW = `html[data-inf-maximized="reading"] :is(body, body > :is(section, article):not([class], [style]))`;
+const PLAIN = ":is(section, article):not([class], [style])";
+const FLOW = `html[data-inf-maximized="reading"] :is(body, body > ${PLAIN}, body > details.inf-more, body > details.inf-more > ${PLAIN}, body > ${PLAIN} > details.inf-more)`;
 const BREAKOUT =
   "position: relative; inset-inline-start: 50%; translate: var(--inf-breakout-back) 0;";
 export const CARD_MAXIMIZED_STYLE = `

@@ -540,6 +540,7 @@ function usePictureRoom(): number {
       return () => window.removeEventListener("resize", changed);
     },
     () => Math.floor(pictureRoom(window.innerHeight) / 10) * 10,
+    () => pictureRoom(0),
   );
 }
 
@@ -1062,7 +1063,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   const [drawnDocument, setDrawnDocument] = useState("");
   const [reveal] = useState(props.reveal ?? false);
   // Built once: a later size rides the bridge, so what the person opened in the body stays open.
-  const [room] = useState(() => pictureRoom(window.innerHeight));
+  const [room] = useState(usePictureRoom());
   const marksKey = props.marks?.join(",") ?? "";
   // A change of font builds the document again in the new fonts (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();

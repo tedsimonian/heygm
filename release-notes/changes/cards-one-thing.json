@@ -1,0 +1,53 @@
+{
+  "entries": [
+    {
+      "id": "cards-one-thing",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Cards that say one thing at a time",
+      "body": "A card shows who asks, the question, its first words and a whole picture that follows your window's size. The rest waits behind Read more, and codes, models and costs wait behind Details. Write your own answer in the box, or press Other choices to get new ones.",
+      "picture": {
+        "dark": "cards-one-thing-dark.webp",
+        "light": "cards-one-thing-light.webp",
+        "alt": "A card that says Your GM asks, a question, a few words, a whole picture and one row with a box to write in and two choices"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "wrapped-studio-look",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Wrapped looks like your studio",
+      "body": "The Wrapped picture has the studio's letters, square tiles and helpers, and says heygm.dev at the bottom.",
+      "picture": {
+        "dark": "wrapped-studio-look-dark.webp",
+        "light": "wrapped-studio-look-light.webp",
+        "alt": "The Wrapped picture with square tiles for tasks finished, decisions made and the busiest day, and heygm.dev at the bottom"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "work-not-in-your-game",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "See finished work your game does not have yet",
+      "body": "All work now lists finished work whose changes are saved but not in your game. Add it to the game, or leave it out; nothing is deleted.",
+      "picture": {
+        "dark": "work-not-in-your-game-dark.webp",
+        "light": "work-not-in-your-game-light.webp",
+        "alt": "All work with the heading Not in your game yet, and one task with two buttons: Add it to the game, and Leave it out"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

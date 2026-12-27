@@ -6155,6 +6155,7 @@
     <string name="recordChecksRunning">The checks are running.</string>
     <string name="recordChecksRunningOnBranch">The checks are running on branch %1$s.</string>
     <string name="recordChecksRunningOnPullRequest">The checks are running on pull request %1$s.</string>
+    <string name="recordCloseDoneConfirm">Close this as done? A helper still working on it stops. Changes that are not in your game yet are saved, but not added to it.</string>
     <string name="recordClosedAllFinished">everything under it is finished</string>
     <string name="recordClosedAnswered">answered</string>
     <string name="recordClosedBeforeStart">You closed this task before it started.</string>
@@ -6339,6 +6340,7 @@
     <string name="recordLabelMore">More</string>
     <string name="recordLandsCare">rigor: %1$s</string>
     <string name="recordLandsMerged">merged</string>
+    <string name="recordLeftOut">You left these changes out of the game.</string>
     <string name="recordLinkedFollowUp">follow-up filed: \"%2$s\" (%1$s)</string>
     <string name="recordLinkedRelated">related to \"%2$s\" (%1$s)</string>
     <string name="recordLinkedReplaces">replaces \"%2$s\" (%1$s)</string>
@@ -11277,10 +11279,17 @@
     <string name="shellWorkEmptyArea">Nobody works on %1$s right now.</string>
     <string name="shellWorkEmptyHow">Tell your GM what to make, and the work shows here.</string>
     <string name="shellWorkHere">All work is already open.</string>
+    <string name="shellWorkJoin">Add it to the game</string>
+    <string name="shellWorkJoinAsk">Please add “%1$s” to the game. It is finished and saved, but it is not in the game yet.</string>
+    <string name="shellWorkJoinAsked">Your GM is on it.</string>
+    <string name="shellWorkJoinFailed">That did not reach your GM. Try again.</string>
     <string name="shellWorkLater">For later</string>
+    <string name="shellWorkLeaveOut">Leave it out</string>
     <string name="shellWorkLog">Everything that happened</string>
     <string name="shellWorkMore">Show %1$s more</string>
     <string name="shellWorkNeedsYou">Needs you</string>
+    <string name="shellWorkNotJoined">Not in your game yet</string>
+    <string name="shellWorkNotJoinedWhy">This work is finished and saved, but it is not part of your game.</string>
     <string name="shellWorkOpen">Open this work</string>
     <string name="shellWorkOpenAll">See all work</string>
     <string name="shellWorkProblems">Problems</string>
@@ -11628,6 +11637,7 @@
     <string name="taskKeptRemoved">kept working files removed, %1$s</string>
     <string name="taskKeptTemp">temporary files kept apart until %2$s, %1$s</string>
     <string name="taskKeptTempForever">temporary files kept apart until you remove them, %1$s</string>
+    <string name="taskLeaveOutNothing">Nothing from this work is waiting to join your game.</string>
     <string name="taskLeftoversEvidence">the evidence folder, %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="one">the evidence folder and %1$s other thing its helper left, %2$s</item>

@@ -5960,6 +5960,7 @@
     <string name="recordChecksRunning">チェックを実行中です。</string>
     <string name="recordChecksRunningOnBranch">ブランチ %1$s のチェックを実行中です。</string>
     <string name="recordChecksRunningOnPullRequest">プルリクエスト %1$s のチェックを実行中です。</string>
+    <string name="recordCloseDoneConfirm">完了として閉じますか？作業中のヘルパーは止まります。まだゲームに入っていない変更は保存されますが、ゲームには入りません。</string>
     <string name="recordClosedAllFinished">配下の作業はすべて終わりました</string>
     <string name="recordClosedAnswered">回答済み</string>
     <string name="recordClosedBeforeStart">開始前にこのタスクを閉じました。</string>
@@ -6137,6 +6138,7 @@
     <string name="recordLabelMore">その他</string>
     <string name="recordLandsCare">慎重さ：%1$s</string>
     <string name="recordLandsMerged">マージ済み</string>
+    <string name="recordLeftOut">この変更をゲームに入れないことにしました。</string>
     <string name="recordLinkedFollowUp">フォローアップを登録：「%2$s」（%1$s）</string>
     <string name="recordLinkedRelated">「%2$s」（%1$s）に関連付け</string>
     <string name="recordLinkedReplaces">「%2$s」（%1$s）を置き換え</string>
@@ -10948,10 +10950,17 @@
     <string name="shellWorkEmptyArea">いま%1$sの作業はありません。</string>
     <string name="shellWorkEmptyHow">GMに作りたいものを伝えると、作業がここに出ます。</string>
     <string name="shellWorkHere">すべての作業はもう開いています。</string>
+    <string name="shellWorkJoin">ゲームに入れる</string>
+    <string name="shellWorkJoinAsk">「%1$s」をゲームに入れてください。完了して保存されていますが、まだゲームに入っていません。</string>
+    <string name="shellWorkJoinAsked">GM が進めています。</string>
+    <string name="shellWorkJoinFailed">GM に届きませんでした。もう一度お試しください。</string>
     <string name="shellWorkLater">あとで</string>
+    <string name="shellWorkLeaveOut">入れない</string>
     <string name="shellWorkLog">これまでの出来事</string>
     <string name="shellWorkMore">あと%1$s件を表示</string>
     <string name="shellWorkNeedsYou">あなた待ち</string>
+    <string name="shellWorkNotJoined">まだゲームに入っていません</string>
+    <string name="shellWorkNotJoinedWhy">この作業は完了して保存されていますが、ゲームには入っていません。</string>
     <string name="shellWorkOpen">この作業を開く</string>
     <string name="shellWorkOpenAll">すべての作業を見る</string>
     <string name="shellWorkProblems">問題</string>
@@ -11282,6 +11291,7 @@
     <string name="taskKeptRemoved">残した作業ファイルを削除しました、%1$s</string>
     <string name="taskKeptTemp">一時ファイルを%2$sまで別に残しました、%1$s</string>
     <string name="taskKeptTempForever">一時ファイルを削除するまで別に残しました、%1$s</string>
+    <string name="taskLeaveOutNothing">この作業でゲームに入るのを待っているものはありません。</string>
     <string name="taskLeftoversEvidence">証拠フォルダ、%1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="other">証拠フォルダと、ヘルパーが残したほかの%1$s件、%2$s</item>

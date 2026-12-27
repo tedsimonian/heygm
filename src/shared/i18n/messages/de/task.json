@@ -151,6 +151,7 @@
   "taskKeptRemoved": "behaltene Arbeitsdateien entfernt, {size}",
   "taskKeptTemp": "temporäre Dateien bis {until} getrennt behalten, {size}",
   "taskKeptTempForever": "temporäre Dateien getrennt behalten, bis du sie entfernst, {size}",
+  "taskLeaveOutNothing": "Von dieser Arbeit wartet nichts auf dein Spiel.",
   "taskLeftoversEvidence": "der Belegordner, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

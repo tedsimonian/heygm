@@ -5960,6 +5960,7 @@
     <string name="recordChecksRunning">檢查執行中。</string>
     <string name="recordChecksRunningOnBranch">分支 %1$s 的檢查執行中。</string>
     <string name="recordChecksRunningOnPullRequest">pull request %1$s 的檢查執行中。</string>
+    <string name="recordCloseDoneConfirm">將它關閉為已完成？仍在處理它的幫手會停下。還不在遊戲裡的變更會儲存，但不會加入。</string>
     <string name="recordClosedAllFinished">底下的項目都已結束</string>
     <string name="recordClosedAnswered">已回答</string>
     <string name="recordClosedBeforeStart">你在這項任務開始前關閉了它。</string>
@@ -6137,6 +6138,7 @@
     <string name="recordLabelMore">更多</string>
     <string name="recordLandsCare">謹慎度：%1$s</string>
     <string name="recordLandsMerged">已合併</string>
+    <string name="recordLeftOut">你沒有把這些變更加入遊戲。</string>
     <string name="recordLinkedFollowUp">已建立後續任務：「%2$s」（%1$s）</string>
     <string name="recordLinkedRelated">與「%2$s」（%1$s）相關</string>
     <string name="recordLinkedReplaces">取代「%2$s」（%1$s）</string>
@@ -10948,10 +10950,17 @@
     <string name="shellWorkEmptyArea">現在沒有人在做%1$s。</string>
     <string name="shellWorkEmptyHow">告訴 GM 要做什麼，工作就會出現在這裡。</string>
     <string name="shellWorkHere">全部工作已經開啟。</string>
+    <string name="shellWorkJoin">加入遊戲</string>
+    <string name="shellWorkJoinAsk">請把「%1$s」加入遊戲。它已完成並儲存，但還不在遊戲裡。</string>
+    <string name="shellWorkJoinAsked">你的 GM 正在處理。</string>
+    <string name="shellWorkJoinFailed">沒有送達你的 GM。請再試一次。</string>
     <string name="shellWorkLater">稍後</string>
+    <string name="shellWorkLeaveOut">不加入</string>
     <string name="shellWorkLog">發生過的一切</string>
     <string name="shellWorkMore">再顯示 %1$s 項</string>
     <string name="shellWorkNeedsYou">需要你</string>
+    <string name="shellWorkNotJoined">還沒加入你的遊戲</string>
+    <string name="shellWorkNotJoinedWhy">這項工作已完成並儲存，但還不在你的遊戲裡。</string>
     <string name="shellWorkOpen">開啟這項工作</string>
     <string name="shellWorkOpenAll">查看全部工作</string>
     <string name="shellWorkProblems">問題</string>
@@ -11282,6 +11291,7 @@
     <string name="taskKeptRemoved">已移除保留的工作檔案，%1$s</string>
     <string name="taskKeptTemp">暫存檔案已另外保留至 %2$s，%1$s</string>
     <string name="taskKeptTempForever">暫存檔案已另外保留，直到你移除，%1$s</string>
+    <string name="taskLeaveOutNothing">這項工作沒有等待加入遊戲的內容。</string>
     <string name="taskLeftoversEvidence">證據資料夾，%1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="other">證據資料夾和助手留下的其他 %1$s 項，%2$s</item>

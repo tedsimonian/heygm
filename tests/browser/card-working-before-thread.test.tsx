@@ -26,7 +26,12 @@ const ROW = "Helper working, show its conversation";
 
 test("a crewmate's card with no thread shows its running turn at its foot and opens its Crewmate tab", async () => {
   const home = subscribed(
-    await seededHome({ title: TITLE, firstmateTitle: "Ship the login fix", doing: DOING }),
+    await seededHome({
+      title: TITLE,
+      firstmateTitle: "Ship the login fix",
+      doing: DOING,
+      note: true,
+    }),
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

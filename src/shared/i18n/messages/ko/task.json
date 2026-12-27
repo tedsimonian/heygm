@@ -136,6 +136,7 @@
   "taskKeptRemoved": "보관한 작업 파일 삭제함, {size}",
   "taskKeptTemp": "임시 파일을 {until}까지 따로 보관함, {size}",
   "taskKeptTempForever": "임시 파일을 직접 지울 때까지 따로 보관함, {size}",
+  "taskLeaveOutNothing": "이 작업에서 게임에 들어가기를 기다리는 것은 없습니다.",
   "taskLeftoversEvidence": "증거 폴더, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

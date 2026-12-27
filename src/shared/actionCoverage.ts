@@ -408,6 +408,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:devices:custom:recheck": ["credential", "Sign-in check on a computer that runs work"],
   "inf:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
   "inf:tasks:opened": ["not-a-setting", "View stamp"],
+  "inf:task:leave-out": [
+    "window",
+    "The person's own word that finished work stays out of the game; one press on that work, never an app setting",
+  ],
   "inf:task:pin": [
     "window",
     "The captain's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",

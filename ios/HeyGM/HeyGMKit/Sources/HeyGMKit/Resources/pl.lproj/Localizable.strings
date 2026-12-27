@@ -5372,6 +5372,7 @@
 "recordChecksRunning" = "Kontrole trwają.";
 "recordChecksRunningOnBranch" = "Kontrole gałęzi %1$@ trwają.";
 "recordChecksRunningOnPullRequest" = "Kontrole pull requesta %1$@ trwają.";
+"recordCloseDoneConfirm" = "Zamknąć jako gotowe? Pomocnik, który jeszcze nad tym pracuje, przestanie. Zmiany, których nie ma jeszcze w grze, zostaną zapisane, ale nie dodane.";
 "recordClosedAllFinished" = "wszystko pod nim ukończono";
 "recordClosedAnswered" = "odpowiedziano";
 "recordClosedBeforeStart" = "Zadanie zamknięte przez ciebie przed uruchomieniem.";
@@ -5528,6 +5529,7 @@
 "recordLabelMore" = "Więcej";
 "recordLandsCare" = "staranność: %1$@";
 "recordLandsMerged" = "scalone";
+"recordLeftOut" = "Te zmiany zostały poza grą.";
 "recordLinkedFollowUp" = "dodano zadanie pochodne: „%2$@” (%1$@)";
 "recordLinkedRelated" = "powiązane z zadaniem „%2$@” (%1$@)";
 "recordLinkedReplaces" = "zastępuje zadanie „%2$@” (%1$@)";
@@ -9958,10 +9960,17 @@
 "shellWorkEmptyArea" = "Nikt teraz nie pracuje nad: %1$@.";
 "shellWorkEmptyHow" = "Powiedz GM, co zrobić, a praca pojawi się tutaj.";
 "shellWorkHere" = "Cała praca jest już otwarta.";
+"shellWorkJoin" = "Dodaj do gry";
+"shellWorkJoinAsk" = "Dodaj „%1$@” do gry. To skończone i zapisane, ale jeszcze nie w grze.";
+"shellWorkJoinAsked" = "Twój GM już się tym zajmuje.";
+"shellWorkJoinFailed" = "To nie dotarło do twojego GM. Spróbuj ponownie.";
 "shellWorkLater" = "Na później";
+"shellWorkLeaveOut" = "Pomiń";
 "shellWorkLog" = "Wszystko, co się wydarzyło";
 "shellWorkMore" = "Pokaż jeszcze %1$@";
 "shellWorkNeedsYou" = "Czeka na ciebie";
+"shellWorkNotJoined" = "Jeszcze nie w twojej grze";
+"shellWorkNotJoinedWhy" = "Ta praca jest skończona i zapisana, ale nie jest częścią twojej gry.";
 "shellWorkOpen" = "Otwórz tę pracę";
 "shellWorkOpenAll" = "Zobacz całą pracę";
 "shellWorkProblems" = "Problemy";
@@ -10241,6 +10250,7 @@
 "taskKeptRemoved" = "usunięto zachowane pliki robocze, %1$@";
 "taskKeptTemp" = "pliki tymczasowe przechowywane osobno do %2$@, %1$@";
 "taskKeptTempForever" = "pliki tymczasowe przechowywane osobno, dopóki ich nie usuniesz, %1$@";
+"taskLeaveOutNothing" = "Nic z tej pracy nie czeka na dodanie do gry.";
 "taskLeftoversEvidence" = "folder dowodów, %1$@";
 "taskMarkersAdded" = "Znaczniki dodane do tego zadania: %1$@.";
 "taskMarkersRemoved" = "Znaczniki zdjęte z tego zadania: %1$@.";

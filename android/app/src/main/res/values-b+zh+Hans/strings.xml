@@ -5960,6 +5960,7 @@
     <string name="recordChecksRunning">检查正在运行。</string>
     <string name="recordChecksRunningOnBranch">分支 %1$s 的检查正在运行。</string>
     <string name="recordChecksRunningOnPullRequest">拉取请求 %1$s 的检查正在运行。</string>
+    <string name="recordCloseDoneConfirm">将它关闭为已完成？仍在处理它的帮手会停下。还不在游戏里的改动会保存，但不会加入。</string>
     <string name="recordClosedAllFinished">其下的所有任务都已结束</string>
     <string name="recordClosedAnswered">已回答</string>
     <string name="recordClosedBeforeStart">你在这个任务开始前关闭了它。</string>
@@ -6137,6 +6138,7 @@
     <string name="recordLabelMore">更多</string>
     <string name="recordLandsCare">把关：%1$s</string>
     <string name="recordLandsMerged">已合并</string>
+    <string name="recordLeftOut">你没有把这些改动加入游戏。</string>
     <string name="recordLinkedFollowUp">已创建后续任务：“%2$s”（%1$s）</string>
     <string name="recordLinkedRelated">与“%2$s”（%1$s）相关</string>
     <string name="recordLinkedReplaces">取代“%2$s”（%1$s）</string>
@@ -10948,10 +10950,17 @@
     <string name="shellWorkEmptyArea">现在没有人在做%1$s。</string>
     <string name="shellWorkEmptyHow">告诉 GM 要做什么，工作就会出现在这里。</string>
     <string name="shellWorkHere">全部工作已经打开。</string>
+    <string name="shellWorkJoin">加入游戏</string>
+    <string name="shellWorkJoinAsk">请把“%1$s”加入游戏。它已完成并保存，但还不在游戏里。</string>
+    <string name="shellWorkJoinAsked">你的 GM 正在处理。</string>
+    <string name="shellWorkJoinFailed">没有送达你的 GM。请再试一次。</string>
     <string name="shellWorkLater">稍后</string>
+    <string name="shellWorkLeaveOut">不加入</string>
     <string name="shellWorkLog">发生过的一切</string>
     <string name="shellWorkMore">再显示 %1$s 项</string>
     <string name="shellWorkNeedsYou">需要你</string>
+    <string name="shellWorkNotJoined">还没加入你的游戏</string>
+    <string name="shellWorkNotJoinedWhy">这项工作已完成并保存，但还不在你的游戏里。</string>
     <string name="shellWorkOpen">打开这项工作</string>
     <string name="shellWorkOpenAll">查看全部工作</string>
     <string name="shellWorkProblems">问题</string>
@@ -11282,6 +11291,7 @@
     <string name="taskKeptRemoved">已移除保留的工作文件，%1$s</string>
     <string name="taskKeptTemp">临时文件已另外保留至 %2$s，%1$s</string>
     <string name="taskKeptTempForever">临时文件已另外保留，直到你移除，%1$s</string>
+    <string name="taskLeaveOutNothing">这项工作没有等待加入游戏的内容。</string>
     <string name="taskLeftoversEvidence">证据文件夹，%1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="other">证据文件夹和助手留下的其他 %1$s 项，%2$s</item>

@@ -181,6 +181,7 @@
   "taskKeptRemoved": "uchované pracovní soubory odstraněny, {size}",
   "taskKeptTemp": "dočasné soubory uchovávané zvlášť do {until}, {size}",
   "taskKeptTempForever": "dočasné soubory uchovávané zvlášť, dokud je neodstraníte, {size}",
+  "taskLeaveOutNothing": "Z téhle práce nic nečeká na přidání do hry.",
   "taskLeftoversEvidence": "složka s důkazy, {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

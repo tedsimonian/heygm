@@ -211,6 +211,7 @@
   "taskKeptRemoved": "أُزيلت ملفات العمل المحتفظ بها، {size}",
   "taskKeptTemp": "احتُفظ بالملفات المؤقتة جانبًا حتى {until}، {size}",
   "taskKeptTempForever": "احتُفظ بالملفات المؤقتة جانبًا حتى تزيلها، {size}",
+  "taskLeaveOutNothing": "لا شيء من هذا العمل ينتظر الانضمام إلى لعبتك.",
   "taskLeftoversEvidence": "مجلد الأدلة، {size}",
   "taskLeftoversEvidenceAnd": {
     "plural": "count",

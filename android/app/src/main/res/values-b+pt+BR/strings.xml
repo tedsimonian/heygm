@@ -6350,6 +6350,7 @@
     <string name="recordChecksRunning">As verificações estão em execução.</string>
     <string name="recordChecksRunningOnBranch">As verificações do branch %1$s estão em execução.</string>
     <string name="recordChecksRunningOnPullRequest">As verificações da solicitação de pull %1$s estão em execução.</string>
+    <string name="recordCloseDoneConfirm">Fechar como pronto? Um ajudante que ainda trabalha nisso para. As mudanças que ainda não estão no jogo são salvas, mas não adicionadas.</string>
     <string name="recordClosedAllFinished">tudo o que está dentro dela terminou</string>
     <string name="recordClosedAnswered">respondida</string>
     <string name="recordClosedBeforeStart">Você fechou esta tarefa antes de ela começar.</string>
@@ -6541,6 +6542,7 @@
     <string name="recordLabelMore">Mais</string>
     <string name="recordLandsCare">cuidado: %1$s</string>
     <string name="recordLandsMerged">mesclada</string>
+    <string name="recordLeftOut">Você deixou estas mudanças fora do jogo.</string>
     <string name="recordLinkedFollowUp">tarefa derivada registrada: “%2$s” (%1$s)</string>
     <string name="recordLinkedRelated">relacionada a “%2$s” (%1$s)</string>
     <string name="recordLinkedReplaces">substitui “%2$s” (%1$s)</string>
@@ -11606,10 +11608,17 @@
     <string name="shellWorkEmptyArea">Ninguém está trabalhando em %1$s agora.</string>
     <string name="shellWorkEmptyHow">Diga ao seu GM o que fazer, e o trabalho aparece aqui.</string>
     <string name="shellWorkHere">Todo o trabalho já está aberto.</string>
+    <string name="shellWorkJoin">Adicionar ao jogo</string>
+    <string name="shellWorkJoinAsk">Adicione “%1$s” ao jogo, por favor. Está pronto e salvo, mas ainda não está no jogo.</string>
+    <string name="shellWorkJoinAsked">Seu GM está cuidando disso.</string>
+    <string name="shellWorkJoinFailed">Isso não chegou ao seu GM. Tente de novo.</string>
     <string name="shellWorkLater">Para depois</string>
+    <string name="shellWorkLeaveOut">Deixar de fora</string>
     <string name="shellWorkLog">Tudo o que aconteceu</string>
     <string name="shellWorkMore">Mostrar mais %1$s</string>
     <string name="shellWorkNeedsYou">Precisa de você</string>
+    <string name="shellWorkNotJoined">Ainda não está no seu jogo</string>
+    <string name="shellWorkNotJoinedWhy">Este trabalho está pronto e salvo, mas não faz parte do seu jogo.</string>
     <string name="shellWorkOpen">Abrir este trabalho</string>
     <string name="shellWorkOpenAll">Ver todo o trabalho</string>
     <string name="shellWorkProblems">Problemas</string>
@@ -11974,6 +11983,7 @@
     <string name="taskKeptRemoved">arquivos de trabalho mantidos removidos, %1$s</string>
     <string name="taskKeptTemp">arquivos temporários mantidos à parte até %2$s, %1$s</string>
     <string name="taskKeptTempForever">arquivos temporários mantidos à parte até você removê-los, %1$s</string>
+    <string name="taskLeaveOutNothing">Nada deste trabalho espera entrar no seu jogo.</string>
     <string name="taskLeftoversEvidence">a pasta de evidências, %1$s</string>
     <plurals name="taskLeftoversEvidenceAnd">
         <item quantity="one">a pasta de evidências e %1$s outra coisa que o ajudante deixou, %2$s</item>
