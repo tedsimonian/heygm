@@ -48,6 +48,9 @@ const say = (line: string): void => {
 const user32 = koffi.load("user32.dll");
 const readClip = user32.func("int __stdcall GetClipCursor(void *rect)");
 const metrics = user32.func("int __stdcall GetSystemMetrics(int which)");
+// The app's own manifest says this; a bare Node measures screens of mixed scales wrongly.
+const PER_MONITOR_AWARE_V2 = -4;
+user32.func("int __stdcall SetProcessDpiAwarenessContext(intptr_t context)")(PER_MONITOR_AWARE_V2);
 /** Whether the mouse may go anywhere on the desktop. */
 function mouseIsFree(): boolean {
   const rect = Buffer.alloc(16);
@@ -99,7 +102,8 @@ const planFor = (fault: string) =>
     },
   });
 
-async function trial(name: string): Promise<boolean> {
+/** Whether this copy got its answer, or why the rest are not worth the person's time. */
+async function trial(name: string): Promise<boolean | "stop"> {
   const plan = planFor(name);
   const desktop = createGameDesktop();
   let other: ChildProcess | undefined;
@@ -108,6 +112,11 @@ async function trial(name: string): Promise<boolean> {
     if (name === "covered")
       setTimeout(() => {
         other = spawn(join(folder, "game.exe"), [], { stdio: "ignore" });
+        const { pid } = other;
+        setTimeout(() => {
+          const window = pid === undefined ? null : desktop.biggestWindow([pid]);
+          if (window) desktop.bringToFront(window.id);
+        }, 500);
       }, 1_500);
     return desktop.hold(pid);
   };
@@ -132,14 +141,22 @@ async function trial(name: string): Promise<boolean> {
   for (const [picture, pixels] of run.pictures)
     writeFileSync(join(evidence, `${name}-${picture}.png`), encodePng(pixels));
   say(
-    `${right ? "RIGHT" : "WRONG"} ${name}: ${JSON.stringify({ failed, unsure, mouseIsFree: free, looks: Math.round(run.looksPerSecond ?? 0), ...numbers })}`,
+    `${right ? "RIGHT" : "WRONG"} ${name}: ${JSON.stringify({ failed, unsure, mouseIsFree: free, doubt: run.doubt, looks: Math.round(run.looksPerSecond ?? 0), ...numbers })}`,
   );
+  // No copy but the last two leaves the front by itself: Windows refused, or the person wants to stop.
+  if (run.doubt && mustDoubt.length === 0) return "stop";
   return right;
 }
 
 async function main(): Promise<void> {
   let wrong = 0;
-  for (const name of names) if (!(await trial(name))) wrong++;
+  for (const name of names) {
+    const answer = await trial(name);
+    if (answer !== true) wrong++;
+    if (answer !== "stop") continue;
+    say(`Stopped at ${name}.`);
+    process.exit(1);
+  }
   say(wrong === 0 ? `All ${names.length} copies got the right answer.` : `${wrong} went wrong.`);
   process.exit(wrong === 0 ? 0 : 1);
 }

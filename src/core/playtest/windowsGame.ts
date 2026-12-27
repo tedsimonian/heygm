@@ -280,7 +280,7 @@ export const windowsGames =
         if (!inFront()) {
           window = desktop.biggestWindow(held?.pids() ?? []);
           if (!window) return false;
-          // An ordinary request, which Windows may refuse.
+          // Windows may still refuse.
           if (!wasInFront && now() - askedFrontAt > ASK_FRONT_MS) {
             askedFrontAt = now();
             desktop.bringToFront(window.id);

@@ -262,6 +262,10 @@ export function createGameDesktop(): HostGameDesktop {
       return window ? pidOf(window) : 0;
     },
     bringToFront: (window) => {
+      // Windows lets only the program that had the last input choose the front
+      // window. A mouse event that moves and presses nothing makes that this
+      // one, as Microsoft's PowerToys does; the person said yes to it.
+      sendMouse(0);
       api().setFront(window);
     },
     hung: (window) => api().hung(window) !== 0,

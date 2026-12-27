@@ -80,13 +80,14 @@ A Windows game plays in a window of its own in front of the person's others, nev
 `src/core/playtest/windowsGame.ts` decides when a key may be pressed, and `src/main/host/gameDesktop.ts` only does what it says.
 
 - It starts once the keyboard and mouse have been still for 3 seconds, and is `not-tested` when 2 minutes bring no such moment.
+- It asks Windows to bring the game to the front, which the person agreed to; where Windows refuses, nothing is pressed and the test is `could-not-tell`.
 - It presses real keys, and only while the game's window is in front.
 - Switching to another window lets every key go, frees the mouse and ends the test as `could-not-tell`; a game that closes one window before it opens the next has 3 seconds.
 - A fixed end time, from the plan's own steps and limits, closes the game whatever happens.
 - The mouse is freed and its pointer put back after every test, also one that failed.
 - The game and all it starts belong to a Windows job that ends with the app, so a crash of the app closes them too.
 
-Frames are counted from pictures of the window's part of the screen, about 120 a second.
+Frames are counted from pictures of the window's part of the screen, at most as many as the screen refreshes.
 Where the computer manages fewer than two looks for each frame the plan wants, a low frame rate is `could-not-tell`.
 
 ## Not covered
