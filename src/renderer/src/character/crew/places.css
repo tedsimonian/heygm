@@ -96,9 +96,17 @@
   background: var(--bg-2);
   color: var(--fg-1);
 }
-/* Beside the table the window's edge is near, so why a computer is away stands under its name. */
+/* Beside the table the window's edge is near, so a long name takes more lines
+   and why the computer is away stands under it. */
+.fm-crew-place[data-computer-beside] {
+  box-sizing: content-box;
+  /* The name starts 14px above the middle of its line; the place ends 12px under that, and
+     2px more round the last line. */
+  padding-bottom: calc(max(0px, var(--crew-name-high, 0px) - 24px) / var(--crew-fit-scale));
+}
 .fm-crew-place[data-computer-beside] .fm-computer-name {
   display: grid;
+  white-space: normal;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0 6px;
   transform-origin: 50% 0;
@@ -109,6 +117,10 @@
   .fm-computer-name
   > :is(.fm-computer-away, .fm-computer-unreachable) {
   grid-column: 1 / -1;
+  text-align: center;
+}
+.fm-crew-place[data-computer-beside] .fm-computer-name > span:not([data-tone]) {
+  overflow-wrap: anywhere;
 }
 .fm-crew-place[data-computer-asks] .fm-computer-name {
   border-color: var(--warn);

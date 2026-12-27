@@ -128,6 +128,8 @@ export function CrewPlaces({
             data-computer-asks={board.asks ? "" : undefined}
           >
             <span
+              // A new function each time, so new words are measured before they are painted.
+              ref={(name) => (sideways(board.side) ? holdNameHeight(name) : undefined)}
               className="fm-crew-place-name fm-computer-name"
               data-computer-cluster={cluster.id}
               data-computer-reachable={cluster.reachable}
@@ -164,6 +166,17 @@ export function CrewPlaces({
       ))}
     </div>
   );
+}
+
+/** A name beside the table may take more lines, and what can be pressed reaches round them all. */
+function holdNameHeight(name: HTMLElement | null) {
+  const place = name?.parentElement;
+  if (!name || !place) return;
+  const measure = () => write(place, { "--crew-name-high": `${name.offsetHeight}px` });
+  measure();
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(name);
+  return () => sizes.disconnect();
 }
 
 const busyTone = ({ working }: Pick<BoardFrame, "working">) => (working > 0 ? "busy" : "ok");

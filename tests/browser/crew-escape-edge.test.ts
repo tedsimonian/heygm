@@ -51,7 +51,7 @@ test("a summary closed with Escape stays closed while the pointer moves about on
   await userEvent.keyboard("{Escape}");
   await nextFrame();
   expect(inspecting()).toBeNull();
-  expect(await pointAt(reached + 7)).toBeNull();
+  expect(await pointAt(reached + 6)).toBeNull();
   expect(await pointAt(reached - 2)).toBeNull();
 
   // Off the crewmate and back on, it opens again.

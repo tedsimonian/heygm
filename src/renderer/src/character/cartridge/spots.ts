@@ -28,10 +28,12 @@ export type SpotFrame = {
 /** Half a slot box's width, and half a tray's, in world units. */
 const BOX_HALF = 1.28;
 const TRAY_HALF = 1.55;
-/** A long name may reach past its own area: two long ones seldom stand side by side. */
-const NAME_SHARE = 1.2;
+/** Px of the window a long name may take past its own area, and at most how many
+    times the area: two long ones seldom stand side by side. */
+const LONG_NAME = 150;
+const NAME_SHARE = 1.5;
 /** Px of the window a tray's name takes however small the tray is drawn. */
-const LEAST_NAME = 90;
+const LEAST_NAME = 106;
 /** Px of the window from a computer to its name's middle, and round a name. */
 const NAME_OFF = 18;
 const NAME_HALF = 12;
@@ -62,7 +64,13 @@ export function spotsOf(
     const xs = boxes.map(([, box]) => box[0] ?? 0);
     const name = at(x, y);
     const top = at(x, Math.max(...boxes.map(([, box]) => box[1] ?? 0)) + 0.45, 0.95).y;
-    const half = ((Math.max(...xs) - Math.min(...xs)) / 2 + BOX_HALF) * name.unit;
+    const room = own * name.unit * scale;
+    const wide = Math.max(room, Math.min(LONG_NAME, room * NAME_SHARE));
+    // As wide as its name can be, so a small area is as easy to press as a big one.
+    const half = Math.max(
+      ((Math.max(...xs) - Math.min(...xs)) / 2 + BOX_HALF) * name.unit,
+      (wide / 2) * px,
+    );
     spots.push({
       key: area,
       kind: "area",
@@ -71,7 +79,7 @@ export function spotsOf(
       width: half * 2,
       height: name.y + NAME_HALF * px - top,
       name,
-      wide: own * NAME_SHARE * name.unit * scale,
+      wide,
       alpha: 1,
     });
   }
@@ -80,7 +88,7 @@ export function spotsOf(
     const [x = 0, y = 0] = plan.get(`tray:${tray}`) ?? [];
     const top = at(x, y + 0.7, 0.6);
     const name = at(x, y - 1.02);
-    const half = TRAY_HALF * name.unit;
+    const half = Math.max(TRAY_HALF * name.unit, (LEAST_NAME / 2) * px);
     spots.push({
       key: tray === 0 ? "case" : "case:1",
       kind: "tray",
@@ -89,7 +97,7 @@ export function spotsOf(
       width: half * 2,
       height: name.y + NAME_HALF * px - top.y,
       name,
-      wide: Math.max(LEAST_NAME, half * 2 * scale),
+      wide: half * 2 * scale,
       alpha: fade.get(`tray:${tray}`) ?? 1,
     });
   }
@@ -110,7 +118,10 @@ export function spotsOf(
     const head = Math.min(at(footX, footY, 1.72).y, at(x, back).y);
     const over = side === "back";
     const [nameWide = 0] = plan.get("names") ?? [];
-    const nameHalf = (nameWide / 2) * px;
+    // Behind the table and in front of it a board's name may run on past it.
+    const wide =
+      closed || sideways(side) ? nameWide : Math.max(nameWide + 66, half * 2 * near.unit * scale);
+    const nameHalf = (wide / 2) * px;
     const middle = near.x + nameLean(side, half * near.unit, nameHalf);
     const name = { x: middle, y: over ? head - NAME_OFF * px : near.y + NAME_OFF * px };
     const left = Math.min(near.x - half * near.unit, middle - nameHalf);
@@ -125,9 +136,7 @@ export function spotsOf(
       width: right - left,
       height: bottom - top,
       name,
-      // Behind the table and in front of it a board's name may run on past it.
-      wide:
-        closed || sideways(side) ? nameWide : Math.max(nameWide + 66, half * 2 * near.unit * scale),
+      wide,
       alpha: slid,
     };
   }
