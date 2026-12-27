@@ -3295,6 +3295,15 @@
     <string name="gameIdea8">Você é um fantasma que só consegue mover coisas quando ninguém está olhando.</string>
     <string name="gameIdea9">Você atravessa um deserto em uma casa gigante que anda, e cada peça que conserta atrasa outra.</string>
     <string name="gameIdeaChange">Você pode mudar cada palavra.</string>
+    <string name="gameIdeaName1">Correio das mariposas</string>
+    <string name="gameIdeaName2">Acima da enchente</string>
+    <string name="gameIdeaName3">Uma única vela</string>
+    <string name="gameIdeaName4">Achados e perdidos</string>
+    <string name="gameIdeaName5">Velhos heróis</string>
+    <string name="gameIdeaName6">Grande bola de neve</string>
+    <string name="gameIdeaName7">Mercado noturno</string>
+    <string name="gameIdeaName8">Fantasma quieto</string>
+    <string name="gameIdeaName9">Casa andante</string>
     <string name="gameIdeasMore">Mais três ideias</string>
     <string name="gameIdeasTitle">Qual deixa você curioso?</string>
     <string name="gameKeepGoing">Continuar um jogo</string>
@@ -3560,6 +3569,10 @@
     <string name="gameWayExisting">Começar com um jogo que já existe</string>
     <string name="gameWayHelp">Me ajude a achar uma ideia</string>
     <string name="gameWayIdea">Começar com uma ideia</string>
+    <string name="gameWebFailed">Não consegui buscar um jogo aí. Confira o endereço e se você pode abri-lo.</string>
+    <string name="gameWebGet">Buscar meu jogo</string>
+    <string name="gameWebTitle">Qual é o endereço na web?</string>
+    <string name="gameWebWhy">Eu copio o jogo para este computador. O jogo na web fica como está.</string>
     <string name="gameWhereElsewhere">A pasta está no computador onde o HeyGM roda, então escolha lá.</string>
     <string name="gameWherePick">Escolher a pasta</string>
     <string name="gameWhereTitle">Onde está seu jogo?</string>

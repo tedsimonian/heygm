@@ -3399,6 +3399,15 @@
     <string name="gameIdea8">Вы призрак и можете двигать вещи, только пока никто не смотрит.</string>
     <string name="gameIdea9">Вы пересекаете пустыню в огромном шагающем доме, и каждая починенная деталь замедляет другую.</string>
     <string name="gameIdeaChange">Можно изменить каждое слово.</string>
+    <string name="gameIdeaName1">Почта мотылька</string>
+    <string name="gameIdeaName2">Выше потопа</string>
+    <string name="gameIdeaName3">Одна свеча</string>
+    <string name="gameIdeaName4">Бюро находок</string>
+    <string name="gameIdeaName5">Старые герои</string>
+    <string name="gameIdeaName6">Большой снежок</string>
+    <string name="gameIdeaName7">Ночной рынок</string>
+    <string name="gameIdeaName8">Тихий призрак</string>
+    <string name="gameIdeaName9">Шагающий дом</string>
     <string name="gameIdeasMore">Ещё три идеи</string>
     <string name="gameIdeasTitle">Что вызывает у вас интерес?</string>
     <string name="gameKeepGoing">Продолжить игру</string>
@@ -3664,6 +3673,10 @@
     <string name="gameWayExisting">Начать с готовой игры</string>
     <string name="gameWayHelp">Помочь мне найти идею</string>
     <string name="gameWayIdea">Начать с идеи</string>
+    <string name="gameWebFailed">Не удалось получить игру по этому адресу. Проверьте адрес и что у вас есть к ней доступ.</string>
+    <string name="gameWebGet">Получить мою игру</string>
+    <string name="gameWebTitle">Какой у игры веб-адрес?</string>
+    <string name="gameWebWhy">Я скопирую её на этот компьютер. Игра в интернете останется как есть.</string>
     <string name="gameWhereElsewhere">Папка на компьютере, где работает HeyGM, поэтому выберите её там.</string>
     <string name="gameWherePick">Выбрать папку</string>
     <string name="gameWhereTitle">Где ваша игра?</string>

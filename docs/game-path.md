@@ -14,13 +14,13 @@ The GM is the one agent people talk to; code and older text say first mate.
 One box asks what game to make (`StartHome.tsx`).
 It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **Start another game** opens it later, with the games there already under it.
 
-- **Start from an idea** makes the game from the words and files in the box: the app makes a project, names the game from the first words, and starts the first helper (`startFromIdea`).
+- **Start from an idea** makes the game from the words and files in the box: the app makes a project, names the game from the first words, or by its own short name for one of our ideas, and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
 - Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
-  A game on the web is a message to the GM, with its first words written.
+  A game on the web asks for its address on the same sheet, copies it to this computer (`fetchExisting`), and then says what it found in the same way.
   A window onto another computer cannot choose a folder and says so.
 - **Help me find an idea** shows three small ideas with a picture, and more on a press.
   A picked idea goes below the person's own words and never replaces them; the next one picked takes its place.
@@ -37,6 +37,7 @@ The eight steps stand in one row at the top (`PathRow.tsx`), and Build and Demo 
 Below is the page of the step that is open (`StepPage.tsx`): what the step is for, the real work in it, and one yellow button for the next thing.
 
 - The work rows are the game's own tasks from the board (`useGameTasks.ts`), each opened by its button.
+  Starting the first version or a small change stays on the page, where its row says how it goes.
   A task names its project and not the folder, so a task is matched through the board's `projects[].repos[]`.
 - A helper that waits for the person makes the yellow button **Answer**.
 - A step the person is not in says how it stands and offers to work on it now.
@@ -214,7 +215,7 @@ It starts a plain model at once with those words,
 and the name of the game's `vision.md` when it has one (`inf:game:small-change`,
 `src/core/game/smallChange.ts`),
 with no GM turn,
-and opens its task (`docs/orchestrator-contract.md`,
+and shows its row on the page (`docs/orchestrator-contract.md`,
 "A small job goes to a plain model").
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.

@@ -1128,6 +1128,7 @@ export function StackedCard({
             {pages && (
               <QuestionPagesFoot
                 cardId={card.id}
+                offerId={card.offerId ?? ""}
                 pages={pages}
                 collect={collect}
                 canAsk={cardTakesReplies(card)}

@@ -2881,6 +2881,15 @@ public enum PhoneMessages {
     public static func `gameIdea8`() -> String { PhoneWords.format("gameIdea8", []) }
     public static func `gameIdea9`() -> String { PhoneWords.format("gameIdea9", []) }
     public static func `gameIdeaChange`() -> String { PhoneWords.format("gameIdeaChange", []) }
+    public static func `gameIdeaName1`() -> String { PhoneWords.format("gameIdeaName1", []) }
+    public static func `gameIdeaName2`() -> String { PhoneWords.format("gameIdeaName2", []) }
+    public static func `gameIdeaName3`() -> String { PhoneWords.format("gameIdeaName3", []) }
+    public static func `gameIdeaName4`() -> String { PhoneWords.format("gameIdeaName4", []) }
+    public static func `gameIdeaName5`() -> String { PhoneWords.format("gameIdeaName5", []) }
+    public static func `gameIdeaName6`() -> String { PhoneWords.format("gameIdeaName6", []) }
+    public static func `gameIdeaName7`() -> String { PhoneWords.format("gameIdeaName7", []) }
+    public static func `gameIdeaName8`() -> String { PhoneWords.format("gameIdeaName8", []) }
+    public static func `gameIdeaName9`() -> String { PhoneWords.format("gameIdeaName9", []) }
     public static func `gameIdeasMore`() -> String { PhoneWords.format("gameIdeasMore", []) }
     public static func `gameIdeasTitle`() -> String { PhoneWords.format("gameIdeasTitle", []) }
     public static func `gameKeepGoing`() -> String { PhoneWords.format("gameKeepGoing", []) }
@@ -3146,6 +3155,10 @@ public enum PhoneMessages {
     public static func `gameWayExisting`() -> String { PhoneWords.format("gameWayExisting", []) }
     public static func `gameWayHelp`() -> String { PhoneWords.format("gameWayHelp", []) }
     public static func `gameWayIdea`() -> String { PhoneWords.format("gameWayIdea", []) }
+    public static func `gameWebFailed`() -> String { PhoneWords.format("gameWebFailed", []) }
+    public static func `gameWebGet`() -> String { PhoneWords.format("gameWebGet", []) }
+    public static func `gameWebTitle`() -> String { PhoneWords.format("gameWebTitle", []) }
+    public static func `gameWebWhy`() -> String { PhoneWords.format("gameWebWhy", []) }
     public static func `gameWhereElsewhere`() -> String { PhoneWords.format("gameWhereElsewhere", []) }
     public static func `gameWherePick`() -> String { PhoneWords.format("gameWherePick", []) }
     public static func `gameWhereTitle`() -> String { PhoneWords.format("gameWhereTitle", []) }
@@ -14057,6 +14070,15 @@ extension PhoneWords {
         "gameIdea8": [],
         "gameIdea9": [],
         "gameIdeaChange": [],
+        "gameIdeaName1": [],
+        "gameIdeaName2": [],
+        "gameIdeaName3": [],
+        "gameIdeaName4": [],
+        "gameIdeaName5": [],
+        "gameIdeaName6": [],
+        "gameIdeaName7": [],
+        "gameIdeaName8": [],
+        "gameIdeaName9": [],
         "gameIdeasMore": [],
         "gameIdeasTitle": [],
         "gameKeepGoing": [],
@@ -14322,6 +14344,10 @@ extension PhoneWords {
         "gameWayExisting": [],
         "gameWayHelp": [],
         "gameWayIdea": [],
+        "gameWebFailed": [],
+        "gameWebGet": [],
+        "gameWebTitle": [],
+        "gameWebWhy": [],
         "gameWhereElsewhere": [],
         "gameWherePick": [],
         "gameWhereTitle": [],

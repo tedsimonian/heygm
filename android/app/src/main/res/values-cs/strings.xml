@@ -3399,6 +3399,15 @@
     <string name="gameIdea8">Jste duch, který může hýbat věcmi, jen když se nikdo nedívá.</string>
     <string name="gameIdea9">Jdete přes poušť v obřím kráčejícím domě a každá opravená část zpomalí jinou.</string>
     <string name="gameIdeaChange">Můžete změnit každé slovo.</string>
+    <string name="gameIdeaName1">Můří pošta</string>
+    <string name="gameIdeaName2">Nad potopou</string>
+    <string name="gameIdeaName3">Jedna svíčka</string>
+    <string name="gameIdeaName4">Ztráty a nálezy</string>
+    <string name="gameIdeaName5">Staří hrdinové</string>
+    <string name="gameIdeaName6">Velká sněhová koule</string>
+    <string name="gameIdeaName7">Noční trh</string>
+    <string name="gameIdeaName8">Tichý duch</string>
+    <string name="gameIdeaName9">Kráčející dům</string>
     <string name="gameIdeasMore">Další tři nápady</string>
     <string name="gameIdeasTitle">Co vás zajímá?</string>
     <string name="gameKeepGoing">Pokračovat ve hře</string>
@@ -3664,6 +3673,10 @@
     <string name="gameWayExisting">Začít od existující hry</string>
     <string name="gameWayHelp">Pomoct mi najít nápad</string>
     <string name="gameWayIdea">Začít od nápadu</string>
+    <string name="gameWebFailed">Odtud se mi hru nepodařilo získat. Zkontrolujte adresu a že ji smíte otevřít.</string>
+    <string name="gameWebGet">Získat moji hru</string>
+    <string name="gameWebTitle">Jaká je její webová adresa?</string>
+    <string name="gameWebWhy">Zkopíruji ji do tohoto počítače. Hra na webu zůstane, jak je.</string>
     <string name="gameWhereElsewhere">Složka je na počítači, kde běží HeyGM, takže ji vyberte tam.</string>
     <string name="gameWherePick">Vybrat složku</string>
     <string name="gameWhereTitle">Kde je vaše hra?</string>

@@ -1707,6 +1707,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a game map over 256 KiB is not read for its start command; the crewmate keeps the map short, or the game's own page opens",
     ),
   },
+  "src/renderer/src/game/StartHome.tsx": {
+    WEB_ADDRESS_MAX: physical(
+      "the field keeps a longer address and says it is too long; the person pastes the shorter one",
+    ),
+  },
   "src/shared/game/answers.ts": {
     GAME_LANGUAGES_MAX: physical(
       "the 61st language is refused; the person names the rest to the GM, who can write them in the game's own pages",

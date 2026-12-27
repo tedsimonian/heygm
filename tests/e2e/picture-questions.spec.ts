@@ -134,6 +134,7 @@ const eightQuestions = () =>
     "",
   )}<p><label>What would annoy you?<br>Suggestion: nothing that hurries you<br><textarea name="q8"></textarea></label></p>`;
 
+const NO_SPACE = "w".repeat(9_000);
 const LONG = "I want the wind to feel soft, like a warm summer night, ".repeat(30).trim();
 
 /** A card with eight questions, seven of them to answer by looking (docs/card-authoring.md, "One question at a time"). */
@@ -220,6 +221,19 @@ test("eight questions come one at a time, each with room for the person's own wo
       await use.click();
       await onPage(3);
       await expect(words).toHaveValue("");
+      // Shift+Enter starts a line, and the question stays.
+      await words.fill(WIND);
+      await words.press("Shift+Enter");
+      await words.pressSequentially(QUIET);
+      await expect(words).toHaveValue(`${WIND}\n${QUIET}`);
+      await onPage(3);
+      // One word with no space wraps inside the box.
+      await words.fill(NO_SPACE);
+      expect(await words.evaluate((box) => box.scrollWidth - box.clientWidth)).toBeLessThanOrEqual(
+        0,
+      );
+      await expect(use).toBeInViewport();
+      await picture(page, "q3-one-word");
       await words.fill(LONG);
       await expect(use).toBeInViewport();
       await picture(page, "q3-long");
@@ -238,6 +252,16 @@ test("eight questions come one at a time, each with room for the person's own wo
       await words.fill(QUIET);
       await page.locator("[data-card-page-help]").click();
       await expect(page.getByText(m.cardPagesHelpSent())).toBeVisible();
+      // Each ask goes once, also after the other one and after leaving the question.
+      await page.locator("[data-card-page-new]").click();
+      await expect(page.getByText(m.cardPagesNewSent())).toBeVisible();
+      await expect(page.locator("[data-card-page-help]")).toBeDisabled();
+      await back.click();
+      await onPage(3);
+      await use.click();
+      await onPage(4);
+      await expect(page.locator("[data-card-page-help]")).toBeDisabled();
+      await expect(page.locator("[data-card-page-new]")).toBeDisabled();
       await picture(page, "q4-help");
       // The ask stands in the card's thread, and the question stays as it was beside it.
       const asked = page.getByText(m.cardPagesHelpAsk({ question: EIGHT[3][0] })).first();

@@ -3087,6 +3087,15 @@
     <string name="gameIdea8">Bạn là một hồn ma chỉ di chuyển được đồ vật khi không ai nhìn.</string>
     <string name="gameIdea9">Bạn băng qua sa mạc trong ngôi nhà khổng lồ biết đi, và mỗi bộ phận sửa xong lại làm chậm bộ phận khác.</string>
     <string name="gameIdeaChange">Bạn có thể đổi từng chữ.</string>
+    <string name="gameIdeaName1">Bướm đưa thư</string>
+    <string name="gameIdeaName2">Trên dòng lũ</string>
+    <string name="gameIdeaName3">Một ngọn nến</string>
+    <string name="gameIdeaName4">Đồ thất lạc</string>
+    <string name="gameIdeaName5">Anh hùng già</string>
+    <string name="gameIdeaName6">Quả cầu tuyết lớn</string>
+    <string name="gameIdeaName7">Chợ đêm</string>
+    <string name="gameIdeaName8">Bóng ma lặng lẽ</string>
+    <string name="gameIdeaName9">Ngôi nhà biết đi</string>
     <string name="gameIdeasMore">Ba ý tưởng nữa</string>
     <string name="gameIdeasTitle">Cái nào làm bạn tò mò?</string>
     <string name="gameKeepGoing">Làm tiếp một trò chơi</string>
@@ -3352,6 +3361,10 @@
     <string name="gameWayExisting">Bắt đầu từ một trò chơi có sẵn</string>
     <string name="gameWayHelp">Giúp tôi tìm ý tưởng</string>
     <string name="gameWayIdea">Bắt đầu từ một ý tưởng</string>
+    <string name="gameWebFailed">Tôi không lấy được trò chơi từ đó. Hãy kiểm tra địa chỉ và quyền mở của bạn.</string>
+    <string name="gameWebGet">Lấy trò chơi của tôi</string>
+    <string name="gameWebTitle">Địa chỉ web của trò chơi là gì?</string>
+    <string name="gameWebWhy">Tôi sao chép nó về máy tính này. Trò chơi trên web vẫn giữ nguyên.</string>
     <string name="gameWhereElsewhere">Thư mục nằm trên máy đang chạy HeyGM, nên hãy chọn ở đó.</string>
     <string name="gameWherePick">Chọn thư mục</string>
     <string name="gameWhereTitle">Trò chơi của bạn ở đâu?</string>

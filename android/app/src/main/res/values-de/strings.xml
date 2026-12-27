@@ -3191,6 +3191,15 @@
     <string name="gameIdea8">Du bist ein Geist und kannst Dinge nur bewegen, wenn niemand hinsieht.</string>
     <string name="gameIdea9">Du durchquerst eine Wüste in einem riesigen laufenden Haus, und jedes Teil, das du reparierst, bremst ein anderes.</string>
     <string name="gameIdeaChange">Du kannst jedes Wort ändern.</string>
+    <string name="gameIdeaName1">Mottenpost</string>
+    <string name="gameIdeaName2">Über der Flut</string>
+    <string name="gameIdeaName3">Eine Kerze</string>
+    <string name="gameIdeaName4">Fundbüro</string>
+    <string name="gameIdeaName5">Alte Helden</string>
+    <string name="gameIdeaName6">Großer Schneeball</string>
+    <string name="gameIdeaName7">Nachtmarkt</string>
+    <string name="gameIdeaName8">Leiser Geist</string>
+    <string name="gameIdeaName9">Laufendes Haus</string>
     <string name="gameIdeasMore">Drei weitere Ideen</string>
     <string name="gameIdeasTitle">Was macht dich neugierig?</string>
     <string name="gameKeepGoing">An einem Spiel weitermachen</string>
@@ -3456,6 +3465,10 @@
     <string name="gameWayExisting">Mit einem vorhandenen Spiel beginnen</string>
     <string name="gameWayHelp">Hilf mir, eine Idee zu finden</string>
     <string name="gameWayIdea">Mit einer Idee beginnen</string>
+    <string name="gameWebFailed">Von dort konnte ich kein Spiel holen. Prüfe die Adresse und ob du es öffnen darfst.</string>
+    <string name="gameWebGet">Mein Spiel holen</string>
+    <string name="gameWebTitle">Wie lautet die Webadresse?</string>
+    <string name="gameWebWhy">Ich kopiere es auf diesen Computer. Das Spiel im Web bleibt, wie es ist.</string>
     <string name="gameWhereElsewhere">Der Ordner liegt auf dem Computer, auf dem HeyGM läuft. Wähl ihn dort aus.</string>
     <string name="gameWherePick">Ordner auswählen</string>
     <string name="gameWhereTitle">Wo ist dein Spiel?</string>

@@ -3607,6 +3607,15 @@
     <string name="gameIdea8">أنت شبح لا يستطيع تحريك الأشياء إلا عندما لا ينظر أحد.</string>
     <string name="gameIdea9">تعبر الصحراء في بيت عملاق يمشي، وكل جزء تصلحه يبطئ جزءًا آخر.</string>
     <string name="gameIdeaChange">يمكنك تغيير كل كلمة فيها.</string>
+    <string name="gameIdeaName1">بريد العثة</string>
+    <string name="gameIdeaName2">فوق الطوفان</string>
+    <string name="gameIdeaName3">شمعة واحدة</string>
+    <string name="gameIdeaName4">المفقودات</string>
+    <string name="gameIdeaName5">أبطال قدامى</string>
+    <string name="gameIdeaName6">كرة ثلج كبيرة</string>
+    <string name="gameIdeaName7">سوق الليل</string>
+    <string name="gameIdeaName8">شبح هادئ</string>
+    <string name="gameIdeaName9">البيت الماشي</string>
     <string name="gameIdeasMore">ثلاث أفكار أخرى</string>
     <string name="gameIdeasTitle">أيها يثير فضولك؟</string>
     <string name="gameKeepGoing">متابعة لعبة</string>
@@ -3872,6 +3881,10 @@
     <string name="gameWayExisting">ابدأ من لعبة موجودة</string>
     <string name="gameWayHelp">ساعدني على إيجاد فكرة</string>
     <string name="gameWayIdea">ابدأ من فكرة</string>
+    <string name="gameWebFailed">لم أتمكن من إحضار لعبة من هناك. تحقق من العنوان ومن أن لديك إذنًا بفتحها.</string>
+    <string name="gameWebGet">إحضار لعبتي</string>
+    <string name="gameWebTitle">ما عنوانها على الويب؟</string>
+    <string name="gameWebWhy">أنسخها إلى هذا الكمبيوتر. تبقى اللعبة على الويب كما هي.</string>
     <string name="gameWhereElsewhere">المجلد على الجهاز الذي يعمل عليه HeyGM، فاختره من هناك.</string>
     <string name="gameWherePick">اختر المجلد</string>
     <string name="gameWhereTitle">أين لعبتك؟</string>

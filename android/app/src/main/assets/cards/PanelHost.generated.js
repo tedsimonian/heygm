@@ -110485,6 +110485,321 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You can change every word of it.`;
   }
+  function gameIdeaName1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بريد العثة`;
+      case "cs":
+        return `Můří pošta`;
+      case "de":
+        return `Mottenpost`;
+      case "es":
+        return `Correo de polillas`;
+      case "fr":
+        return `Courrier des papillons`;
+      case "ja":
+        return `蛾の郵便屋さん`;
+      case "ko":
+        return `나방 우체부`;
+      case "pl":
+        return `Poczta ciem`;
+      case "pt-BR":
+        return `Correio das mariposas`;
+      case "ru":
+        return `Почта мотылька`;
+      case "vi":
+        return `Bướm đưa thư`;
+      case "zh-Hans":
+        return `飞蛾邮差`;
+      case "zh-Hant":
+        return `飛蛾郵差`;
+      case "en-XA":
+        return `[Ṁöţĥ Ṁáîļ ~~~]`;
+      case "ar-XB":
+        return `‮Moth Mail‬`;
+    }
+    return `Moth Mail`;
+  }
+  function gameIdeaName2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فوق الطوفان`;
+      case "cs":
+        return `Nad potopou`;
+      case "de":
+        return `Über der Flut`;
+      case "es":
+        return `Sobre la inundación`;
+      case "fr":
+        return `Au-dessus des eaux`;
+      case "ja":
+        return `洪水の上へ`;
+      case "ko":
+        return `홍수 위로`;
+      case "pl":
+        return `Ponad powodzią`;
+      case "pt-BR":
+        return `Acima da enchente`;
+      case "ru":
+        return `Выше потопа`;
+      case "vi":
+        return `Trên dòng lũ`;
+      case "zh-Hans":
+        return `洪水之上`;
+      case "zh-Hant":
+        return `洪水之上`;
+      case "en-XA":
+        return `[Åƀöṽé ţĥé Ƒļööð ~~~~~]`;
+      case "ar-XB":
+        return `‮Above the Flood‬`;
+    }
+    return `Above the Flood`;
+  }
+  function gameIdeaName3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شمعة واحدة`;
+      case "cs":
+        return `Jedna svíčka`;
+      case "de":
+        return `Eine Kerze`;
+      case "es":
+        return `Una sola vela`;
+      case "fr":
+        return `Une seule bougie`;
+      case "ja":
+        return `一本のろうそく`;
+      case "ko":
+        return `촛불 하나`;
+      case "pl":
+        return `Jedna świeca`;
+      case "pt-BR":
+        return `Uma única vela`;
+      case "ru":
+        return `Одна свеча`;
+      case "vi":
+        return `Một ngọn nến`;
+      case "zh-Hans":
+        return `一支蜡烛`;
+      case "zh-Hant":
+        return `一支蠟燭`;
+      case "en-XA":
+        return `[Öñé Çáñðļé ~~~~]`;
+      case "ar-XB":
+        return `‮One Candle‬`;
+    }
+    return `One Candle`;
+  }
+  function gameIdeaName4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفقودات`;
+      case "cs":
+        return `Ztráty a nálezy`;
+      case "de":
+        return `Fundbüro`;
+      case "es":
+        return `Objetos perdidos`;
+      case "fr":
+        return `Objets trouvés`;
+      case "ja":
+        return `忘れ物センター`;
+      case "ko":
+        return `분실물 센터`;
+      case "pl":
+        return `Biuro rzeczy znalezionych`;
+      case "pt-BR":
+        return `Achados e perdidos`;
+      case "ru":
+        return `Бюро находок`;
+      case "vi":
+        return `Đồ thất lạc`;
+      case "zh-Hans":
+        return `失物招领处`;
+      case "zh-Hant":
+        return `失物招領處`;
+      case "en-XA":
+        return `[Ļöšţ áñð Ƒöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Lost and Found‬`;
+    }
+    return `Lost and Found`;
+  }
+  function gameIdeaName5() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبطال قدامى`;
+      case "cs":
+        return `Staří hrdinové`;
+      case "de":
+        return `Alte Helden`;
+      case "es":
+        return `Viejos héroes`;
+      case "fr":
+        return `Vieux héros`;
+      case "ja":
+        return `老いた英雄たち`;
+      case "ko":
+        return `늙은 영웅들`;
+      case "pl":
+        return `Starzy bohaterowie`;
+      case "pt-BR":
+        return `Velhos heróis`;
+      case "ru":
+        return `Старые герои`;
+      case "vi":
+        return `Anh hùng già`;
+      case "zh-Hans":
+        return `迟暮英雄`;
+      case "zh-Hant":
+        return `遲暮英雄`;
+      case "en-XA":
+        return `[Öļð Ĥéŕöéš ~~~~]`;
+      case "ar-XB":
+        return `‮Old Heroes‬`;
+    }
+    return `Old Heroes`;
+  }
+  function gameIdeaName6() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كرة ثلج كبيرة`;
+      case "cs":
+        return `Velká sněhová koule`;
+      case "de":
+        return `Großer Schneeball`;
+      case "es":
+        return `Gran bola de nieve`;
+      case "fr":
+        return `Grosse boule de neige`;
+      case "ja":
+        return `大きな雪玉`;
+      case "ko":
+        return `커다란 눈덩이`;
+      case "pl":
+        return `Wielka śnieżka`;
+      case "pt-BR":
+        return `Grande bola de neve`;
+      case "ru":
+        return `Большой снежок`;
+      case "vi":
+        return `Quả cầu tuyết lớn`;
+      case "zh-Hans":
+        return `大雪球`;
+      case "zh-Hant":
+        return `大雪球`;
+      case "en-XA":
+        return `[Ɓîĝ Šñöŵƀáļļ ~~~~]`;
+      case "ar-XB":
+        return `‮Big Snowball‬`;
+    }
+    return `Big Snowball`;
+  }
+  function gameIdeaName7() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سوق الليل`;
+      case "cs":
+        return `Noční trh`;
+      case "de":
+        return `Nachtmarkt`;
+      case "es":
+        return `Mercado nocturno`;
+      case "fr":
+        return `Marché de nuit`;
+      case "ja":
+        return `夜の市場`;
+      case "ko":
+        return `야시장`;
+      case "pl":
+        return `Nocny targ`;
+      case "pt-BR":
+        return `Mercado noturno`;
+      case "ru":
+        return `Ночной рынок`;
+      case "vi":
+        return `Chợ đêm`;
+      case "zh-Hans":
+        return `夜市`;
+      case "zh-Hant":
+        return `夜市`;
+      case "en-XA":
+        return `[Ñîĝĥţ Ṁáŕķéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Night Market‬`;
+    }
+    return `Night Market`;
+  }
+  function gameIdeaName8() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شبح هادئ`;
+      case "cs":
+        return `Tichý duch`;
+      case "de":
+        return `Leiser Geist`;
+      case "es":
+        return `Fantasma discreto`;
+      case "fr":
+        return `Fantôme discret`;
+      case "ja":
+        return `静かな幽霊`;
+      case "ko":
+        return `조용한 유령`;
+      case "pl":
+        return `Cichy duch`;
+      case "pt-BR":
+        return `Fantasma quieto`;
+      case "ru":
+        return `Тихий призрак`;
+      case "vi":
+        return `Bóng ma lặng lẽ`;
+      case "zh-Hans":
+        return `安静的幽灵`;
+      case "zh-Hant":
+        return `安靜的幽靈`;
+      case "en-XA":
+        return `[Ǫûîéţ Ĝĥöšţ ~~~~]`;
+      case "ar-XB":
+        return `‮Quiet Ghost‬`;
+    }
+    return `Quiet Ghost`;
+  }
+  function gameIdeaName9() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البيت الماشي`;
+      case "cs":
+        return `Kráčející dům`;
+      case "de":
+        return `Laufendes Haus`;
+      case "es":
+        return `La casa andante`;
+      case "fr":
+        return `La maison qui marche`;
+      case "ja":
+        return `歩く家`;
+      case "ko":
+        return `걷는 집`;
+      case "pl":
+        return `Kroczący dom`;
+      case "pt-BR":
+        return `Casa andante`;
+      case "ru":
+        return `Шагающий дом`;
+      case "vi":
+        return `Ngôi nhà biết đi`;
+      case "zh-Hans":
+        return `行走的房子`;
+      case "zh-Hant":
+        return `行走的房子`;
+      case "en-XA":
+        return `[Ŵáļķîñĝ Ĥöûšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Walking House‬`;
+    }
+    return `Walking House`;
+  }
   function gameIdeasMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -119781,6 +120096,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Start from an idea‬`;
     }
     return `Start from an idea`;
+  }
+  function gameWebFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أتمكن من إحضار لعبة من هناك. تحقق من العنوان ومن أن لديك إذنًا بفتحها.`;
+      case "cs":
+        return `Odtud se mi hru nepodařilo získat. Zkontrolujte adresu a že ji smíte otevřít.`;
+      case "de":
+        return `Von dort konnte ich kein Spiel holen. Prüfe die Adresse und ob du es öffnen darfst.`;
+      case "es":
+        return `No pude traer un juego de ahí. Revisa la dirección y que tengas permiso para abrirlo.`;
+      case "fr":
+        return `Je n’ai pas pu récupérer de jeu à cette adresse. Vérifiez l’adresse et que vous avez le droit de l’ouvrir.`;
+      case "ja":
+        return `そこからゲームを取り込めませんでした。アドレスと、開く権限があるかを確認してください。`;
+      case "ko":
+        return `거기에서 게임을 가져오지 못했어요. 주소와 열 수 있는 권한이 있는지 확인해 주세요.`;
+      case "pl":
+        return `Nie udało mi się pobrać stamtąd gry. Sprawdź adres i czy masz do niej dostęp.`;
+      case "pt-BR":
+        return `Não consegui buscar um jogo aí. Confira o endereço e se você pode abri-lo.`;
+      case "ru":
+        return `Не удалось получить игру по этому адресу. Проверьте адрес и что у вас есть к ней доступ.`;
+      case "vi":
+        return `Tôi không lấy được trò chơi từ đó. Hãy kiểm tra địa chỉ và quyền mở của bạn.`;
+      case "zh-Hans":
+        return `没能从那里获取游戏。请检查网址，以及你是否有权打开它。`;
+      case "zh-Hant":
+        return `沒能從那裡取得遊戲。請檢查網址，以及你是否有權開啟它。`;
+      case "en-XA":
+        return `[Î çöûļð ñöţ ĝéţ á ĝáɱé ƒŕöɱ ţĥéŕé. Çĥéçķ ţĥé áððŕéšš, áñð ţĥáţ ýöû ɱáý öþéñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I could not get a game from there. Check the address, and that you may open it.‬`;
+    }
+    return `I could not get a game from there. Check the address, and that you may open it.`;
+  }
+  function gameWebGet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إحضار لعبتي`;
+      case "cs":
+        return `Získat moji hru`;
+      case "de":
+        return `Mein Spiel holen`;
+      case "es":
+        return `Traer mi juego`;
+      case "fr":
+        return `Récupérer mon jeu`;
+      case "ja":
+        return `ゲームを取り込む`;
+      case "ko":
+        return `내 게임 가져오기`;
+      case "pl":
+        return `Pobierz moją grę`;
+      case "pt-BR":
+        return `Buscar meu jogo`;
+      case "ru":
+        return `Получить мою игру`;
+      case "vi":
+        return `Lấy trò chơi của tôi`;
+      case "zh-Hans":
+        return `获取我的游戏`;
+      case "zh-Hant":
+        return `取得我的遊戲`;
+      case "en-XA":
+        return `[Ĝéţ ɱý ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Get my game‬`;
+    }
+    return `Get my game`;
+  }
+  function gameWebTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما عنوانها على الويب؟`;
+      case "cs":
+        return `Jaká je její webová adresa?`;
+      case "de":
+        return `Wie lautet die Webadresse?`;
+      case "es":
+        return `¿Cuál es su dirección web?`;
+      case "fr":
+        return `Quelle est son adresse web ?`;
+      case "ja":
+        return `ウェブのアドレスは何ですか？`;
+      case "ko":
+        return `게임의 웹 주소가 무엇인가요?`;
+      case "pl":
+        return `Jaki jest jej adres w sieci?`;
+      case "pt-BR":
+        return `Qual é o endereço na web?`;
+      case "ru":
+        return `Какой у игры веб-адрес?`;
+      case "vi":
+        return `Địa chỉ web của trò chơi là gì?`;
+      case "zh-Hans":
+        return `它的网址是什么？`;
+      case "zh-Hant":
+        return `它的網址是什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš îţš ŵéƀ áððŕéšš? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is its web address?‬`;
+    }
+    return `What is its web address?`;
+  }
+  function gameWebWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنسخها إلى هذا الكمبيوتر. تبقى اللعبة على الويب كما هي.`;
+      case "cs":
+        return `Zkopíruji ji do tohoto počítače. Hra na webu zůstane, jak je.`;
+      case "de":
+        return `Ich kopiere es auf diesen Computer. Das Spiel im Web bleibt, wie es ist.`;
+      case "es":
+        return `Lo copio a este ordenador. El juego de la web se queda como está.`;
+      case "fr":
+        return `Je le copie sur cet ordinateur. Le jeu sur le web reste comme il est.`;
+      case "ja":
+        return `このパソコンにコピーします。ウェブ上のゲームはそのままです。`;
+      case "ko":
+        return `이 컴퓨터로 복사해요. 웹에 있는 게임은 그대로 남아요.`;
+      case "pl":
+        return `Skopiuję ją na ten komputer. Gra w sieci zostanie taka, jaka jest.`;
+      case "pt-BR":
+        return `Eu copio o jogo para este computador. O jogo na web fica como está.`;
+      case "ru":
+        return `Я скопирую её на этот компьютер. Игра в интернете останется как есть.`;
+      case "vi":
+        return `Tôi sao chép nó về máy tính này. Trò chơi trên web vẫn giữ nguyên.`;
+      case "zh-Hans":
+        return `我会把它复制到这台电脑。网上的游戏保持不变。`;
+      case "zh-Hant":
+        return `我會把它複製到這台電腦。網路上的遊戲保持不變。`;
+      case "en-XA":
+        return `[Î çöþý îţ ţö ţĥîš çöɱþûţéŕ. Ţĥé ĝáɱé öñ ţĥé ŵéƀ šţáýš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I copy it to this computer. The game on the web stays as it is.‬`;
+    }
+    return `I copy it to this computer. The game on the web stays as it is.`;
   }
   function gameWhereElsewhere() {
     switch (currentLanguage()) {
@@ -382900,6 +383355,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeaChange,
+    gameIdeaName1,
+    gameIdeaName2,
+    gameIdeaName3,
+    gameIdeaName4,
+    gameIdeaName5,
+    gameIdeaName6,
+    gameIdeaName7,
+    gameIdeaName8,
+    gameIdeaName9,
     gameIdeasMore,
     gameIdeasTitle,
     gameKeepGoing,
@@ -383165,6 +383629,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameWayExisting,
     gameWayHelp,
     gameWayIdea,
+    gameWebFailed,
+    gameWebGet,
+    gameWebTitle,
+    gameWebWhy,
     gameWhereElsewhere,
     gameWherePick,
     gameWhereTitle,
@@ -392661,6 +393129,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeaChange": [],
+    "gameIdeaName1": [],
+    "gameIdeaName2": [],
+    "gameIdeaName3": [],
+    "gameIdeaName4": [],
+    "gameIdeaName5": [],
+    "gameIdeaName6": [],
+    "gameIdeaName7": [],
+    "gameIdeaName8": [],
+    "gameIdeaName9": [],
     "gameIdeasMore": [],
     "gameIdeasTitle": [],
     "gameKeepGoing": [],
@@ -392926,6 +393403,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameWayExisting": [],
     "gameWayHelp": [],
     "gameWayIdea": [],
+    "gameWebFailed": [],
+    "gameWebGet": [],
+    "gameWebTitle": [],
+    "gameWebWhy": [],
     "gameWhereElsewhere": [],
     "gameWherePick": [],
     "gameWhereTitle": [],
@@ -406316,12 +406797,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function overLimit(group) {
     return typedOf(pickedWriteIn(group)).length > WRITTEN_MAX;
   }
+  // A picked Something else with no words says nothing yet, and too many
+  // words cannot be sent, so the question waits on the field either way.
+  function waitsOnField(group) {
+    var row = pickedWriteIn(group);
+    return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
+  }
   // A skip's Default is what the card proposed, never the captain's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
   function focusUnpicked() {
-    var group = questions().find(function (group) { return overLimit(group) || (group.required && !hasAnswer(answerOf(group))); });
+    var group = questions().find(function (group) { return waitsOnField(group) || (group.required && !hasAnswer(answerOf(group))); });
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
@@ -406544,7 +407031,7 @@ ${FRAME_PAGES_SCRIPT}
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
       // question the captain may skip, so no button sends a cut answer.
-      if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
+      if ((!group.required || hasAnswer(answer)) && !waitsOnField(group)) answered += 1;
       if (answer.changed) changed += 1;
       // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
@@ -409945,7 +410432,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-juw/mrGkb7a6dwJ3aRtX7M2NRZYPON3ajrzGmVrAITI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-ivsd1PQ0GHV13QJdcBLF6qF+6uZHZMbT86dXl+AGwng=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
