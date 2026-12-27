@@ -13,7 +13,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../design";
 import { CheckMark } from "./CheckMark";
 import type { HeadingRef } from "./GamePath";
-import { askAbout, chooseEngine, step as stepBy, useGamePath } from "./gamePathStore";
+import { askGm, chooseEngine, step as stepBy, useGamePath } from "./gamePathStore";
 import { FEATURE_WORDS, GENRE_WORDS, noteWords, STYLE_WORDS, targetWord } from "./gameWords";
 import { helpDraft, QuestionHead } from "./Question";
 import { fits, TextBox, useTalking } from "./TextBox";
@@ -39,13 +39,34 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const chosen = answers.engine;
   const use = (id: EngineId) => void chooseEngine({ kind: "listed", id });
   const cards = [top, second].filter((id) => id !== null);
+  const none = (
+    <button
+      type="button"
+      className="fm-game-option"
+      data-game-engine-way="none"
+      aria-pressed={chosen?.kind === "none"}
+      disabled={busy}
+      onClick={() => void chooseEngine({ kind: "none" })}
+    >
+      <span>{m.gameEngineNone()}</span>
+      {noEngine && <span className="fm-game-pick">{m.gameMyPick()}</span>}
+      <span className="fm-game-small">{m.gameEngineNoneSub()}</span>
+    </button>
+  );
   return (
     <>
       <QuestionHead title={m.gameEngineTitle()} why={m.gameEngineWhy()} heading={heading} />
       <Facts answers={answers} />
-      {close && <p className="fm-game-small">{m.gameEngineClose()}</p>}
+      {close && !noEngine && <p className="fm-game-small">{m.gameEngineClose()}</p>}
       {cards.length === 0 && <p className="fm-game-note">{m.gameEngineNoFit()}</p>}
-      {noEngine && <p className="fm-game-note">{m.gameEngineNoneFits()}</p>}
+      {noEngine && (
+        <>
+          <p className="fm-game-note">{m.gameEngineNoneFits()}</p>
+          <div className="fm-game-options" data-columns="2">
+            {none}
+          </div>
+        </>
+      )}
       <div className="fm-game-options" data-columns="2">
         {cards.map((id) => (
           <EngineCard
@@ -53,7 +74,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
             id={id}
             answers={answers}
             past={past}
-            first={id === top}
+            first={id === top && !noEngine}
             chosen={chosen?.kind === "listed" && chosen.id === id}
             busy={busy}
             onUse={() => use(id)}
@@ -97,17 +118,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
             {chosen?.kind === "other" ? m.gameEngineChosen() : m.gameEngineOtherSub()}
           </span>
         </button>
-        <button
-          type="button"
-          className="fm-game-option"
-          data-game-engine-way="none"
-          aria-pressed={chosen?.kind === "none"}
-          disabled={busy}
-          onClick={() => void chooseEngine({ kind: "none" })}
-        >
-          <span>{m.gameEngineNone()}</span>
-          <span className="fm-game-small">{m.gameEngineNoneSub()}</span>
-        </button>
+        {!noEngine && none}
       </div>
       {own === "list" && (
         <div ref={opened} className="fm-game-options" data-columns="4" data-game-engine-list="">
@@ -142,7 +153,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
         <Button
           variant="ghost"
           size="lg"
-          onClick={() => askAbout(helpDraft(game, m.gameEngineTitle()))}
+          onClick={() => askGm(helpDraft(game, m.gameEngineTitle()))}
         >
           {m.gameAskHelp()}
         </Button>

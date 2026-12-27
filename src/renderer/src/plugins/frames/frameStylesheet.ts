@@ -793,9 +793,9 @@ export const FRAME_BASE_STYLE = `
   /* The one thing to press in a demo: big, with a raised edge that goes down under the hand. */
   button.inf-go {
     min-height: 52px; padding: 0 var(--space-5); font-size: var(--text-md);
-    background: var(--bg-3); border-color: var(--line-2); box-shadow: 0 4px 0 var(--line-2); margin-bottom: 4px;
+    background: var(--bg-3); border-color: var(--control-edge); box-shadow: 0 4px 0 var(--control-edge); margin-bottom: 4px;
   }
-  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-2); }
+  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--control-edge); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;

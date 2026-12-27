@@ -25,6 +25,8 @@ const HANDS_IN_ADAPTER = "the home hands each area the adapter that reaches a co
 const NULL_IS_HOME = "a saved or reported computer id of null is this Mac, the one record's way of naming the home";
 const SETTINGS_ROWS = "Settings and the channels it reads draw the home's own rows, which are this computer's own and not a reading of another's";
 const OWN_WIRING = "the home's own wiring hands its own store to the part that serves it, before the shape is built from it";
+const GAME_OPENS_HERE =
+  "a game opens on the screen of the computer the person sits at, so only a copy on this computer has something to play here";
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
@@ -198,6 +200,7 @@ export const LEDGER: Ledger = {
     "src/core/routing/router.ts": [
       stands("owns", "a run-out fact names the computer whose own sign-ins ran out; a pool of no one computer raises none", 4),
     ],
+    "src/core/services.ts": [stands("one record", GAME_OPENS_HERE, 2)],
     "src/core/tasks/closedTaskFiles.ts": [
       stands("link", OUT_OF_REACH, 2),
       stands("owns", "the task's files live on the computer that runs it, so the home keeps them longer there by holding that computer's cleanup order", 1),
@@ -428,7 +431,10 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/routing/placementEngine.ts": [stands("one record", NULL_IS_HOME, 2)],
     "src/core/routing/router.ts": [stands("owns", "a placed task routes among the sign-ins of the computer it runs on, which that computer prepares", 8)],
-    "src/core/services.ts": [stands("link", HANDS_IN_ADAPTER, 17), stands("one record", NULL_IS_HOME, 1)],
+    "src/core/services.ts": [
+      stands("link", HANDS_IN_ADAPTER, 17),
+      stands("one record", NULL_IS_HOME, 1),
+    ],
     "src/core/storage/askStore.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/storage/settingsStore.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 8)],
@@ -573,6 +579,7 @@ export const LEDGER: Ledger = {
         "src/core/storage/taskRecordRows.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecordTypes.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecords.ts": [stands("one record", FOLDER_RECORD, 3)],
+        "src/core/services.ts": [stands("one record", GAME_OPENS_HERE, 2)],
         "src/core/tasks/crewActions.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/tasks/crewTranscript.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/tasks/homeTaskFiles.ts": [stands("one record", FOLDER_RECORD, 2)],

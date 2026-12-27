@@ -7,45 +7,30 @@ import {
   type StoryPage,
   type StoryWriterView,
 } from "@shared/story/types";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button, TextArea } from "../design";
-import { NamesHere, PageButton } from "./StoryNames";
+import { settingsPlaceState } from "../plugins/point/settingsPlace";
+import { PageButton } from "./StoryNames";
 import { SuggestionCard } from "./SuggestionCard";
 import { failureWords, problemWords } from "./storyWords";
 
-/** Beside a page: suggestions, help with writing, clashes, things to fix and where else it is named. */
-export function PageHelp({
-  book,
-  page,
-  problems,
-  namedIn,
-  writer,
-  saveFirst,
-}: {
+type Asking = {
   book: StoryBook;
   page: StoryPage;
-  problems: readonly StoryProblem[];
-  namedIn: readonly string[];
   writer: StoryWriterView | null;
   /** Saves what is typed, so what is asked about is what is on the screen. */
   saveFirst: () => Promise<number | null>;
-}) {
-  const { story } = window.heygm;
-  const [ask, setAsk] = useState("");
-  const [busy, setBusy] = useState<"write" | "check" | null>(null);
-  const [failed, setFailed] = useState<string | null>(null);
-  const [checked, setChecked] = useState<Extract<StoryChecked, { clashes: unknown }> | null>(null);
-  const titles = new Map(book.pages.map((held) => [held.id, held.draft.title]));
-  const suggestions = book.suggestions.filter(({ pageId }) => pageId === page.id);
-  const old = book.uses.filter(
-    (use) => use.pageId === page.id && page.approved && use.version < page.approved.version,
-  );
+};
 
+/** One question to the writing model at a time, with why it failed. */
+function useAsk(saveFirst: Asking["saveFirst"]) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const run = async <T extends object>(
-    what: "write" | "check",
     call: () => Promise<T | { failed: Parameters<typeof failureWords>[0] }>,
   ): Promise<T | null> => {
-    setBusy(what);
+    setBusy(true);
     setFailed(null);
     try {
       if ((await saveFirst()) === null) return null;
@@ -55,145 +40,262 @@ export function PageHelp({
     } catch {
       setFailed(failureWords("provider"));
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
     return null;
   };
+  return { busy, failed, run };
+}
+
+/** What AI wrote for this page, waiting for the person's answer. */
+export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer">) {
+  return book.suggestions
+    .filter(({ pageId }) => pageId === page.id)
+    .map((suggestion) => (
+      <SuggestionCard
+        key={suggestion.id}
+        suggestion={suggestion}
+        draft={page.draft}
+        onAnswer={async (use) => {
+          if ((await saveFirst()) === null) return;
+          await window.heygm.story.answerSuggestion({ suggestionId: suggestion.id, use });
+        }}
+      />
+    ));
+}
+
+/** Asks the writing model for new words. They come back as a suggestion. */
+export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
+  const [ask, setAsk] = useState("");
+  const { busy, failed, run } = useAsk(saveFirst);
   const write = async () => {
     if (ask.trim() === "" || busy) return;
-    const written = await run("write", () =>
-      story.write({ projectId: book.projectId, pageId: page.id, ask }, page.draft.title),
+    const written = await run(() =>
+      window.heygm.story.write(
+        { projectId: book.projectId, pageId: page.id, ask },
+        page.draft.title,
+      ),
     );
     if (written) setAsk("");
   };
-
   return (
-    <aside data-story-help="" aria-label={m.storyWriteHelp()}>
-      {suggestions.map((suggestion) => (
-        <SuggestionCard
-          key={suggestion.id}
-          suggestion={suggestion}
-          draft={page.draft}
-          onAnswer={async (use) => {
-            if ((await saveFirst()) === null) return;
-            await story.answerSuggestion({ suggestionId: suggestion.id, use });
-          }}
-        />
-      ))}
-      {page.draft.kind === "note" ? null : (
-        <>
-          <section>
-            <h3>{m.storyWriteHelp()}</h3>
-            <TextArea
-              aria-label={m.storyWriteHelp()}
-              data-story-ask=""
-              rows={4}
-              placeholder={m.storyAskPlaceholder()}
-              value={ask}
-              onChange={(event) => setAsk(event.target.value)}
-              onSend={() => void write()}
-            />
-            <div data-story-hint="">
-              {writer?.using
-                ? m.storyWriterNow({ model: writer.using.name })
-                : writer
-                  ? failureWords(writer.picked ? "model-gone" : "no-model")
-                  : null}
-            </div>
-            <div>
-              <Button
-                size="sm"
-                variant="secondary"
-                pending={busy === "write"}
-                disabled={ask.trim() === "" || busy !== null || !writer?.using}
-                onClick={() => void write()}
-              >
-                {m.storyWrite()}
-              </Button>
-            </div>
-          </section>
-          <section>
-            <div>
-              <Button
-                size="sm"
-                variant="secondary"
-                pending={busy === "check"}
-                disabled={busy !== null || !writer?.using}
-                onClick={() =>
-                  void run("check", () => story.check(page.id)).then((answer) => {
-                    if (answer && "clashes" in answer) setChecked(answer);
-                  })
-                }
-              >
-                {m.storyCheck()}
-              </Button>
-            </div>
-            <div data-story-hint="">{m.storyCheckAbout()}</div>
-            <div role="status">
-              {failed ? <p data-story-failed="">{failed}</p> : null}
-              {checked && checked.clashes.length === 0 ? (
-                <p>
-                  {checked.compared === 0
-                    ? m.storyCheckNothing()
-                    : m.storyCheckClean({ count: checked.compared })}
-                </p>
-              ) : null}
-            </div>
-            {checked?.clashes.map((clash) => (
-              <div key={clash.key} data-story-clash="">
-                <p>{clash.message}</p>
-                <div data-story-hint="">{m.storyClashThis()}</div>
-                <div data-story-words="next">{clash.here}</div>
-                <div data-story-hint="">
-                  {m.storyClashOther({ page: titles.get(clash.pageId) ?? "" })}
-                </div>
-                <div data-story-words="next">{clash.there}</div>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    void story.sayOnPurpose({
-                      projectId: book.projectId,
-                      said: { pageId: page.id, key: clash.key },
-                    });
-                    setChecked({
-                      ...checked,
-                      clashes: checked.clashes.filter(({ key }) => key !== clash.key),
-                    });
-                  }}
-                >
-                  {m.storyClashPurpose()}
-                </Button>
-              </div>
-            ))}
-          </section>
-        </>
+    <section data-story-panel="" aria-label={m.storyWriteHelp()}>
+      <TextArea
+        aria-label={m.storyWhatChange()}
+        data-story-ask=""
+        rows={3}
+        placeholder={m.storyAskPlaceholder()}
+        value={ask}
+        onChange={(event) => setAsk(event.target.value)}
+        onSend={() => void write()}
+      />
+      <div data-story-row="wrap">
+        <Button
+          variant="secondary"
+          pending={busy}
+          disabled={ask.trim() === "" || busy || !writer?.using}
+          onClick={() => void write()}
+        >
+          {m.storyWrite()}
+        </Button>
+        <Button
+          variant="ghost"
+          data-story-settings=""
+          onClick={() =>
+            void saveFirst().then((saved) => {
+              if (saved === null) return;
+              useShellStore.setState(
+                settingsPlaceState({ section: "subscriptions", item: "story-writer" }),
+              );
+            })
+          }
+        >
+          {m.commandSettingsOpen()}
+        </Button>
+      </div>
+      <div data-story-hint="">
+        {writer?.using
+          ? m.storyWriterNow({ model: writer.using.name })
+          : writer
+            ? failureWords(writer.picked ? "model-gone" : "no-model")
+            : null}
+      </div>
+      <Failed words={failed} />
+    </section>
+  );
+}
+
+const Failed = ({ words }: { words: string | null }) => (
+  <div role="status">{words ? <p data-story-failed="">{words}</p> : null}</div>
+);
+
+/** What fits a page only on request: clashes, what the game remembers, where it is named, and taking it out. */
+export function PageMore({
+  book,
+  page,
+  writer,
+  saveFirst,
+  namedIn,
+  onRemove,
+}: Asking & { namedIn: readonly string[]; onRemove: () => void }) {
+  const titles = new Map(book.pages.map((held) => [held.id, held.draft.title]));
+  const { scene, links, kind } = page.draft;
+  const remembered = scene
+    ? [...(scene.condition ? [`${m.storyWhen()}: ${scene.condition}`] : []), ...scene.effects]
+    : [];
+  const made = [
+    ...new Map(
+      book.uses.filter(({ pageId }) => pageId === page.id).map((use) => [use.taskId, use]),
+    ).values(),
+  ];
+  return (
+    <section data-story-panel="" aria-label={m.storyMore()}>
+      {kind === "note" ? null : (
+        <Clashes book={book} page={page} writer={writer} saveFirst={saveFirst} titles={titles} />
       )}
-      {problems.length || old.length ? (
-        <section data-story-problems="">
-          <h3>{m.storyProblems()}</h3>
-          <ul>
-            {problems.map((problem) => {
-              const words = problemWords(problem);
-              return <li key={words}>{words}</li>;
-            })}
-            {old.map((use) => (
-              <li key={use.taskId}>{m.storyUsedOld({ task: use.taskTitle })}</li>
-            ))}
-          </ul>
-        </section>
+      {remembered.length ? (
+        <Part title={m.storyRemembersAfter()}>
+          {remembered.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </Part>
       ) : null}
-      <NamesHere text={pageText(page.draft)} />
+      {made.length ? (
+        <Part title={m.storyMadeWith()}>
+          <p>{made.map(({ taskTitle }) => taskTitle).join(", ")}</p>
+        </Part>
+      ) : null}
+      {links.length ? (
+        <Part title={m.storyConnections()}>
+          <div data-story-row="wrap">
+            {links.map(({ to }) =>
+              titles.has(to) ? <PageButton key={to} id={to} title={titles.get(to) ?? ""} /> : null,
+            )}
+          </div>
+        </Part>
+      ) : null}
       {namedIn.length ? (
-        <section>
-          <h3>{m.storyNamedIn()}</h3>
+        <Part title={m.storyNamedIn()}>
           <div data-story-row="wrap">
             {namedIn.map((id) => (
               <PageButton key={id} id={id} title={titles.get(id) ?? ""} />
             ))}
           </div>
-        </section>
+        </Part>
       ) : null}
-    </aside>
+      <div>
+        <Button variant="ghost" data-story-remove="" onClick={onRemove}>
+          {m.storyRemoveNamed({ name: page.draft.title })}
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+const Part = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div data-story-field="">
+    <h3>{title}</h3>
+    {children}
+  </div>
+);
+
+function Clashes({
+  book,
+  page,
+  writer,
+  saveFirst,
+  titles,
+}: Asking & { titles: ReadonlyMap<string, string> }) {
+  const { story } = window.heygm;
+  const { busy, failed, run } = useAsk(saveFirst);
+  const [checked, setChecked] = useState<Extract<StoryChecked, { clashes: unknown }> | null>(null);
+  return (
+    <div data-story-field="">
+      <div>
+        <Button
+          variant="secondary"
+          pending={busy}
+          disabled={busy || !writer?.using}
+          onClick={() =>
+            void run(() => story.check(page.id)).then((answer) => {
+              if (answer && "clashes" in answer) setChecked(answer);
+            })
+          }
+        >
+          {m.storyCheck()}
+        </Button>
+      </div>
+      <div data-story-hint="">{m.storyCheckAbout()}</div>
+      <div role="status">
+        {checked && checked.clashes.length === 0 ? (
+          <p>
+            {checked.compared === 0
+              ? m.storyCheckNothing()
+              : m.storyCheckClean({ count: checked.compared })}
+          </p>
+        ) : null}
+      </div>
+      <Failed words={failed} />
+      {checked?.clashes.map((clash) => (
+        <div key={clash.key} data-story-clash="">
+          <p>{clash.message}</p>
+          <div data-story-hint="">{m.storyClashThis()}</div>
+          <div data-story-words="next">{clash.here}</div>
+          <div data-story-hint="">
+            {m.storyClashOther({ page: titles.get(clash.pageId) ?? "" })}
+          </div>
+          <div data-story-words="next">{clash.there}</div>
+          <div>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                void story.sayOnPurpose({
+                  projectId: book.projectId,
+                  said: { pageId: page.id, key: clash.key },
+                });
+                setChecked({
+                  ...checked,
+                  clashes: checked.clashes.filter(({ key }) => key !== clash.key),
+                });
+              }}
+            >
+              {m.storyClashPurpose()}
+            </Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** What does not fit yet, found with no AI, and work made with an older version. */
+export function PageProblems({
+  book,
+  page,
+  problems,
+}: {
+  book: StoryBook;
+  page: StoryPage;
+  problems: readonly StoryProblem[];
+}) {
+  // A page with no words says so by itself; what it lacks is not news yet.
+  const lines = pageText(page.draft) === "" ? [] : problems.map(problemWords);
+  const { approved } = page;
+  const old = book.uses.filter(
+    (use) => use.pageId === page.id && approved && use.version < approved.version,
+  );
+  if (lines.length + old.length === 0) return null;
+  return (
+    <section data-story-panel="" data-story-problems="">
+      <h3>{m.storyProblems()}</h3>
+      <ul>
+        {lines.map((words) => (
+          <li key={words}>{words}</li>
+        ))}
+        {old.map((use) => (
+          <li key={use.taskId}>{m.storyUsedOld({ task: use.taskTitle })}</li>
+        ))}
+      </ul>
+    </section>
   );
 }

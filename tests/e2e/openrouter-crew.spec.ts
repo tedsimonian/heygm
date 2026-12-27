@@ -4,6 +4,8 @@ import { scratchDir } from "../helpers/scratchDirs";
 import {
   chooseWhereFirstMateLives,
   committedStageGreeting,
+  firstGame,
+  justTalkFromStart,
   putAwayFirstCrewmateNote,
 } from "./firstLaunch";
 import { gitIdentityHome } from "./homeFixtures";
@@ -63,7 +65,7 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
     const { app, page, mockProvider } = launched;
     if (!mockProvider) throw new Error("The journey needs its stand-in provider.");
     await resizeWindow(app, page, { width: 1280, height: 1000 });
-    const input = promptInput(page);
+    const _input = promptInput(page);
     const gate = page.locator("[data-first-run-gate]");
 
     await test.step("sign in: an OpenRouter key pasted through the gate's chip is the only sign-in", async () => {
@@ -74,7 +76,6 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
       const aside = gate.locator("[data-connect-aside]");
       await aside.locator("input[type='password']").fill(KEY);
       await aside.getByRole("button", { name: "Submit" }).click();
-      await expect(input).toBeEnabled();
       await committedStageGreeting(page);
       const accounts = await page.evaluate(() => window.heygm.accounts.list());
       expect(accounts.map((account) => account.providerId)).toEqual(["openrouter"]);
@@ -95,13 +96,12 @@ test("a crewmate on an install signed in only to OpenRouter runs on an OpenRoute
         )
         .toBe(true);
       await page.getByRole("button", { name: "Back", exact: true }).click();
-      await expect(input).toBeVisible();
+      await expect(firstGame(page)).toBeVisible();
     });
 
     const title = `${PROJECT} ${DESTINATION_STORY_MARKER}`;
     await test.step("crewmate: the started crewmate runs on an OpenRouter model under the key and comes back with its card", async () => {
-      await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-      await input.press("Enter");
+      await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${title}`);
       const key = await taskKey(page, title);
       await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
       // A new person's first crewmate brings its once-only note.

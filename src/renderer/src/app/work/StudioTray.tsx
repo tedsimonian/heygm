@@ -28,7 +28,7 @@ export function OpenRow({
   end?: string | undefined;
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "title">) {
   return (
-    <button {...rest} type="button" className="fm-work-row">
+    <button {...rest} type="button" className="fm-work-row" data-open-row="">
       <i className="fm-lamp" data-tone={tone} aria-hidden="true" />
       <span>
         <b>{title}</b>
@@ -59,10 +59,30 @@ export function StudioTray({
   // Focus comes in, Escape or a press beside it closes, and focus goes back.
   useEffect(() => {
     const opener = document.activeElement;
-    box.current?.querySelector<HTMLElement>(".fm-work-row, button")?.focus();
     const inside = box.current;
+    const every = (what: string) => [...(inside?.querySelectorAll<HTMLElement>(what) ?? [])];
+    (every(".fm-work-row")[0] ?? every("button")[0])?.focus();
     const key = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.isComposing) return;
+      if (event.isComposing) return;
+      // Tab goes round inside the list, as in every dialog; the arrows walk its rows.
+      const buttons = every("button");
+      const held = document.activeElement as HTMLElement | null;
+      if (event.key === "Tab" && held && inside?.contains(held)) {
+        const edge = event.shiftKey ? buttons[0] : buttons.at(-1);
+        if (held !== edge) return;
+        event.preventDefault();
+        (event.shiftKey ? buttons.at(-1) : buttons[0])?.focus();
+        return;
+      }
+      const rows = every(".fm-work-row");
+      const at = held ? rows.indexOf(held) : -1;
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key];
+      if (at !== -1 && to !== undefined) {
+        event.preventDefault();
+        rows[to]?.focus();
+        return;
+      }
+      if (event.key !== "Escape") return;
       event.preventDefault();
       event.stopPropagation();
       openTray(null);

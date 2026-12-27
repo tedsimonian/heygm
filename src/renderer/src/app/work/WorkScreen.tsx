@@ -3,8 +3,10 @@ import { formatNumber, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import { feedRelativeAge } from "@shared/relativeAge";
+import type { TaskView } from "@shared/tasks";
 import { WORK_AREA_IDS, WORK_AREAS, WORK_FAMILIES, workAreaOf } from "@shared/workAreas";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { familyName, jobPlaceName } from "../../character/cartridge/paint";
 import { type JobPlace, savedSteps } from "../../character/cartridge/places";
 import { Button } from "../../design";
@@ -116,7 +118,12 @@ export function WorkScreen() {
               {more > 0 && (
                 <Button
                   variant="ghost"
-                  onClick={() => setWhole((was) => new Set([...was, section]))}
+                  onClick={(event) => {
+                    // The button goes away, so the keyboard goes on at the first new row.
+                    const list = event.currentTarget.closest("section");
+                    flushSync(() => setWhole((was) => new Set([...was, section])));
+                    list?.querySelectorAll<HTMLElement>(".fm-work-row")[rows.length]?.focus();
+                  }}
                 >
                   {m.shellWorkMore({ count: formatNumber(more) })}
                 </Button>
@@ -124,7 +131,7 @@ export function WorkScreen() {
             </section>
           );
         })}
-        <Everything />
+        <Everything tasks={tasks ?? []} />
       </div>
     </div>
   );
@@ -169,7 +176,8 @@ function WorkDetail({ row: { task }, card }: { row: WorkRow; card: string | unde
 }
 
 /** The deepest layer: every line of what happened, and the task board. */
-function Everything() {
+function Everything({ tasks }: { tasks: readonly TaskView[] }) {
+  const titles = useMemo(() => new Map(tasks.map(({ key, title }) => [key, title])), [tasks]);
   const [lines, setLines] = useState<readonly PanelFeedLine[]>([]);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -194,7 +202,14 @@ function Everything() {
               // biome-ignore lint/suspicious/noArrayIndexKey: lines may say the same thing at the same time
               <p key={`${line.at}-${at}`} data-day={first ? "" : undefined}>
                 <time>{formatTime(line.at, { hour: "2-digit", minute: "2-digit" })}</time>
-                {line.text}
+                <span>
+                  {line.taskKey && titles.has(line.taskKey) ? (
+                    <>
+                      <b>{titles.get(line.taskKey)}</b> ·{" "}
+                    </>
+                  ) : null}
+                  {line.text}
+                </span>
               </p>
             );
           })}

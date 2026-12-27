@@ -3,29 +3,42 @@ import { storyCards } from "@shared/story/card";
 import { storyProblems } from "@shared/story/checks";
 import {
   emptyContent,
+  STORY_PAGE_KINDS,
   type StoryBook,
+  type StoryOutline,
+  type StoryPage,
   type StoryPageKind,
   type StoryShelf,
   type StoryWriterView,
   storyWaiting,
 } from "@shared/story/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "../design";
+import { Button, GroupedPills } from "../design";
+import { focusWithRing } from "../design/focus";
+import { openGamePath } from "../game/gamePathStore";
+import { PickSelect } from "./fields";
 import { OutlineEditor } from "./OutlineEditor";
-import { lastStory, rememberStory } from "./openStory";
+import { lastStory, rememberStory, useStoryAsk } from "./openStory";
 import { PageEditor, type PageEditorHandle } from "./PageEditor";
-import { PageHelp } from "./PageHelp";
-import { PageList, type StoryPlace } from "./PageList";
+import { PageMore, PageProblems, PageSuggestions, WriteHelp } from "./PageHelp";
+import { StoryBoard } from "./StoryBoard";
 import { StoryNames } from "./StoryNames";
+import { StoryWorld } from "./StoryWorld";
 import { SuggestionCard } from "./SuggestionCard";
 import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
+import "../app/work/work.css";
 import "./story.css";
 
+/** What is open over the storyboard and the world: a page, a suggested new page, or the chapters. */
+type StoryPlace = { at: "page"; id: string } | { at: "suggestion"; id: string } | { at: "outline" };
+type View = "board" | "world";
+const viewOf = (kind: StoryPageKind): View => (kind === "scene" ? "board" : "world");
+
 /**
- * The story of a game (docs/story.md): its pages on the left, the one open in
- * the middle, and help with it on the right. The person writes and approves;
- * AI only suggests.
+ * The story of a game (docs/story.md, "The screen"): the storyboard of its
+ * scenes, the world they happen in, and one page at a time. The person
+ * writes and approves; AI only suggests.
  */
 export function StoryScreen() {
   const [shelf, setShelf] = useState<StoryShelf | null>(null);
@@ -33,10 +46,20 @@ export function StoryScreen() {
   const [projectId, setProjectId] = useState<string | null>(lastStory);
   const [book, setBook] = useState<StoryBook | null>(null);
   const [place, setPlace] = useState<StoryPlace | null>(null);
-  const [find, setFind] = useState("");
+  const asked = useStoryAsk((s) => s.asked);
+  useEffect(() => {
+    if (!asked) return;
+    setProjectId(asked.projectId);
+    setPlace({ at: "page", id: asked.pageId });
+    useStoryAsk.setState({ asked: null });
+  }, [asked]);
+  const [view, setView] = useState<View>("board");
+  const [ordering, setOrdering] = useState(false);
   const [removed, setRemoved] = useState<{ id: string; title: string } | null>(null);
   const editor = useRef<PageEditorHandle>(null);
   const main = useRef<HTMLDivElement>(null);
+  /** The page left last, whose card gets focus back. */
+  const left = useRef<string | null>(null);
   const [landing, setLanding] = useState<string | null>(null);
 
   const chosen =
@@ -82,6 +105,20 @@ export function StoryScreen() {
     setLanding(null);
   }, [landing, page?.id]);
 
+  // Opening a page, or going back, takes away the button that was pressed.
+  const at = place ? ("id" in place ? place.id : place.at) : null;
+  const drawn = place?.at !== "page" || page !== undefined;
+  useEffect(() => {
+    if (!drawn) return;
+    const last = left.current;
+    left.current = at;
+    if (at === last || document.activeElement !== document.body) return;
+    const to = main.current?.querySelector<HTMLElement>(
+      at === null ? `[data-story-item="${last}"]` : "[data-story-back]",
+    );
+    if (to) focusWithRing(to);
+  }, [at, drawn]);
+
   if (!shelf) return <div data-story-screen="" />;
   if (!chosen) {
     return (
@@ -89,14 +126,24 @@ export function StoryScreen() {
         <div data-story-empty="">
           <h2>{m.storyEmptyTitle()}</h2>
           <p>{m.storyNoProject()}</p>
+          <Button variant="primary" data-story-make-game="" onClick={openGamePath}>
+            {m.gameOpenPath()}
+          </Button>
         </div>
       </div>
     );
   }
 
-  const open = (next: StoryPlace) => {
+  const open = (next: StoryPlace | null) => {
     setPlace(next);
+    setOrdering(false);
     main.current?.scrollTo({ top: 0 });
+  };
+  const openPage = (id: string) => open({ at: "page", id });
+  const back = page ? viewOf(page.draft.kind) : view;
+  const saveOutline = async (book: StoryBook, outline: StoryOutline) => {
+    await window.heygm.story.saveOutline({ projectId: chosen, outline, revision: book.revision });
+    await read();
   };
   const add = async (kind: StoryPageKind) => {
     const title = m.storyUntitled({ kind: kindWord(kind) });
@@ -105,133 +152,275 @@ export function StoryScreen() {
       draft: emptyContent(kind, title),
     });
     if (!answer.saved) return;
-    await read();
-    setFind("");
-    open({ at: "page", id: answer.id });
+    // A new scene comes last in the story, where the storyboard shows it.
+    const last = shown?.outline.chapters.at(-1);
+    if (kind === "scene" && shown && last)
+      await saveOutline(shown, {
+        ...shown.outline,
+        chapters: shown.outline.chapters.map((chapter) =>
+          chapter === last ? { ...last, scenes: [...last.scenes, answer.id] } : chapter,
+        ),
+      });
+    else await read();
+    openPage(answer.id);
     setLanding(answer.id);
   };
-  const waiting = shown ? storyWaiting(shown) : 0;
+  const remove = (gone: StoryPage) => {
+    const { id, draft } = gone;
+    void window.heygm.story.remove({ pageId: id, removed: true });
+    setRemoved({ id, title: draft.title });
+    setView(viewOf(draft.kind));
+    open(null);
+  };
+  const saveFirst = async () => (await editor.current?.flush()) ?? null;
 
   return (
     <div data-story-screen="">
-      <div data-story-bar="">
-        {shelf.books.length > 1 ? (
-          <select
-            data-story-select=""
-            aria-label={m.storyProject()}
-            value={chosen}
-            onChange={(event) => {
-              rememberStory(event.target.value);
-              setProjectId(event.target.value);
-              setPlace(null);
-            }}
-          >
-            {shelf.books.map((held) => (
-              <option key={held.projectId} value={held.projectId}>
-                {held.projectName}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <strong>{shelf.books[0]?.projectName}</strong>
-        )}
-        <span role="status" data-story-waiting="">
-          {waiting ? m.storyWaiting({ count: waiting }) : ""}
-        </span>
-        {removed ? (
-          <span role="status" data-story-row="">
-            {m.storyRemoved({ name: removed.title })}
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                void window.heygm.story.remove({ pageId: removed.id, removed: false });
-                open({ at: "page", id: removed.id });
-                setRemoved(null);
-              }}
-            >
-              {m.storyUndo()}
-            </Button>
-          </span>
-        ) : null}
-      </div>
-      {shown ? (
-        <div data-story-columns="">
-          <PageList
-            book={shown}
-            place={place}
-            find={find}
-            onFind={setFind}
-            onPlace={open}
-            onAdd={(kind) => void add(kind)}
-          />
-          <div data-story-main="" ref={main}>
-            {page && cards ? (
-              <StoryNames cards={cards} pageId={page.id} onOpen={(id) => open({ at: "page", id })}>
-                <PageEditor
-                  key={page.id}
-                  handle={editor}
-                  book={shown}
-                  page={page}
-                  onRemove={() => {
-                    void window.heygm.story.remove({ pageId: page.id, removed: true });
-                    setRemoved({ id: page.id, title: page.draft.title });
-                    setPlace(null);
+      <div data-story-main="" ref={main}>
+        <div data-story-inner="">
+          {removed ? (
+            <p role="status" data-story-row="">
+              {m.storyRemoved({ name: removed.title })}
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  void window.heygm.story.remove({ pageId: removed.id, removed: false });
+                  openPage(removed.id);
+                  setRemoved(null);
+                }}
+              >
+                {m.storyUndo()}
+              </Button>
+            </p>
+          ) : null}
+          {place && shown ? (
+            <div>
+              <Button
+                variant="ghost"
+                data-story-back=""
+                onClick={() => {
+                  setView(back);
+                  void saveFirst().then(() => open(null));
+                }}
+              >
+                {back === "board" ? m.storyBack() : m.storyBackWorld()}
+              </Button>
+            </div>
+          ) : (
+            <header data-story-bar="">
+              <h1>{m.storyTitle()}</h1>
+              {shelf.books.length > 1 ? (
+                <select
+                  data-story-select=""
+                  aria-label={m.storyProject()}
+                  value={chosen}
+                  onChange={(event) => {
+                    rememberStory(event.target.value);
+                    setProjectId(event.target.value);
+                    open(null);
                   }}
                 >
-                  <PageHelp
-                    key={page.id}
+                  {shelf.books.map((held) => (
+                    <option key={held.projectId} value={held.projectId}>
+                      {held.projectName}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              <GroupedPills
+                name={m.storyTitle()}
+                htmlName="story-view"
+                value={view}
+                options={[
+                  { value: "board", label: m.storyBoard() },
+                  { value: "world", label: m.storyWorld() },
+                ]}
+                onChange={(next: View) => {
+                  setView(next);
+                  setOrdering(false);
+                }}
+              />
+              <span data-story-spacer="" />
+              {view === "board" ? (
+                <>
+                  {shown?.outline.chapters.length ? (
+                    <Button
+                      variant="ghost"
+                      data-story-order=""
+                      aria-pressed={ordering}
+                      onClick={() => setOrdering(!ordering)}
+                    >
+                      {ordering ? m.storyOrderDone() : m.storyOrder()}
+                    </Button>
+                  ) : null}
+                  <Button variant="secondary" data-story-add="" onClick={() => void add("scene")}>
+                    {m.storyAddSceneLast()}
+                  </Button>
+                </>
+              ) : (
+                <PickSelect
+                  label={m.storyAddPage()}
+                  choices={STORY_PAGE_KINDS.filter((kind) => kind !== "scene").map((kind) => ({
+                    value: kind,
+                    label: kindWord(kind),
+                  }))}
+                  onPick={(kind) => void add(kind as StoryPageKind)}
+                />
+              )}
+            </header>
+          )}
+          {!shown || !cards ? null : page ? (
+            <StoryNames cards={cards} pageId={page.id} onOpen={openPage}>
+              <PageEditor
+                key={page.id}
+                handle={editor}
+                book={shown}
+                page={page}
+                asked={shown.suggestions.some(({ pageId }) => pageId === page.id)}
+                onOpen={openPage}
+                suggestions={<PageSuggestions book={shown} page={page} saveFirst={saveFirst} />}
+                problems={
+                  <PageProblems
+                    book={shown}
+                    page={page}
+                    problems={problems.filter(({ pageId }) => pageId === page.id)}
+                  />
+                }
+                help={<WriteHelp book={shown} page={page} writer={writer} saveFirst={saveFirst} />}
+                more={
+                  <PageMore
                     book={shown}
                     page={page}
                     writer={writer}
-                    problems={problems.filter(({ pageId }) => pageId === page.id)}
+                    saveFirst={saveFirst}
                     namedIn={[...(cards.names.get(page.id) ?? [])]}
-                    saveFirst={async () => (await editor.current?.flush()) ?? null}
+                    onRemove={() => void saveFirst().then(() => remove(page))}
                   />
-                </PageEditor>
-              </StoryNames>
-            ) : suggestion ? (
-              <SuggestionCard
-                key={suggestion.id}
-                suggestion={suggestion}
-                onAnswer={async (use) => {
-                  const { pageId } = await window.heygm.story.answerSuggestion({
-                    suggestionId: suggestion.id,
-                    use,
-                  });
-                  await read();
-                  setPlace(use && pageId ? { at: "page", id: pageId } : null);
-                }}
+                }
               />
-            ) : place?.at === "outline" ? (
-              <OutlineEditor
-                key={chosen}
-                book={shown}
-                problems={problems.filter(({ pageId }) => pageId === undefined)}
-              />
-            ) : (
-              <div data-story-empty="">
-                <h2>{m.storyEmptyTitle()}</h2>
-                <p>{m.storyEmptyBody()}</p>
-                {shown.pages.length === 0 ? (
-                  <Button
-                    variant="primary"
-                    data-story-start=""
-                    onClick={() =>
-                      void startStory(chosen, shown).then(async (first) => {
-                        await read();
-                        if (first) open({ at: "page", id: first });
-                      })
-                    }
-                  >
-                    {m.storyStart()}
-                  </Button>
-                ) : null}
-              </div>
-            )}
-          </div>
+            </StoryNames>
+          ) : suggestion ? (
+            <SuggestionCard
+              key={suggestion.id}
+              suggestion={suggestion}
+              onAnswer={async (use) => {
+                const { pageId } = await window.heygm.story.answerSuggestion({
+                  suggestionId: suggestion.id,
+                  use,
+                });
+                await read();
+                open(use && pageId ? { at: "page", id: pageId } : null);
+              }}
+            />
+          ) : place?.at === "outline" ? (
+            <OutlineEditor
+              key={chosen}
+              book={shown}
+              problems={problems.filter(({ pageId }) => pageId === undefined)}
+            />
+          ) : place ? null : (
+            <Overview
+              book={shown}
+              view={view}
+              cards={cards}
+              ordering={ordering}
+              onOpen={open}
+              onOrder={(outline) => saveOutline(shown, outline)}
+              onStart={async () => {
+                await startStory(chosen, shown);
+                await read();
+              }}
+            />
+          )}
         </div>
-      ) : null}
+      </div>
     </div>
+  );
+}
+
+/** The storyboard or the world, with what waits for the person said first. */
+function Overview({
+  book,
+  view,
+  cards,
+  ordering,
+  onOpen,
+  onOrder,
+  onStart,
+}: {
+  book: StoryBook;
+  view: View;
+  cards: ReturnType<typeof storyCards>;
+  ordering: boolean;
+  onOpen: (place: StoryPlace) => void;
+  onOrder: (outline: StoryOutline) => Promise<void>;
+  onStart: () => Promise<void>;
+}) {
+  const pages = book.pages.filter(({ draft }) => viewOf(draft.kind) === view);
+  const held = new Set(pages.map(({ id }) => id));
+  // A page nobody has made yet is news on both.
+  const fresh = book.suggestions.filter(({ pageId }) => pageId === undefined);
+  const waiting = storyWaiting({
+    pages,
+    suggestions: book.suggestions.filter(({ pageId }) => pageId && held.has(pageId)),
+  });
+  const openPage = (id: string) => onOpen({ at: "page", id });
+  if (book.pages.length + fresh.length === 0)
+    return (
+      <div data-story-empty="">
+        <h2>{m.storyEmptyTitle()}</h2>
+        <p>{m.storyEmptyBody()}</p>
+        <Button variant="primary" data-story-start="" onClick={() => void onStart()}>
+          {m.storyStart()}
+        </Button>
+      </div>
+    );
+  return (
+    <>
+      {pages.length ? (
+        <p role="status" data-story-waiting="">
+          {waiting
+            ? `${m.storyWaiting({ count: waiting })} · ${m.storyOnlyApproved()}`
+            : m.storyAllApproved()}
+        </p>
+      ) : null}
+      {fresh.length ? (
+        <section aria-label={m.storySuggestions()}>
+          <h3>{m.storySuggestions()}</h3>
+          {fresh.map(({ id, change }) => (
+            <button
+              key={id}
+              type="button"
+              className="fm-work-row"
+              data-story-item={id}
+              onClick={() => onOpen({ at: "suggestion", id })}
+            >
+              <i className="fm-lamp" data-tone="need" />
+              <b>{m.storyNewTitle({ title: change.title ?? "" })}</b>
+              <time>{m.storyRowOpen()}</time>
+            </button>
+          ))}
+        </section>
+      ) : null}
+      {view === "world" ? (
+        <StoryWorld book={book} cards={cards} onOpen={openPage} />
+      ) : (
+        <>
+          {pages.length === 0 && book.outline.chapters.length === 0 ? (
+            <p data-story-hint="">{m.storyNoScenes()}</p>
+          ) : null}
+          <StoryBoard book={book} ordering={ordering} onOpen={openPage} onOrder={onOrder} />
+          <div>
+            <Button
+              variant="ghost"
+              data-story-item="outline"
+              onClick={() => onOpen({ at: "outline" })}
+            >
+              {m.storyEditChapters()}
+            </Button>
+          </div>
+        </>
+      )}
+    </>
   );
 }
