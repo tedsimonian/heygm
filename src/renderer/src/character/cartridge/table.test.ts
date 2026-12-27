@@ -55,7 +55,7 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero")).toEqual(where(seated, "hero"));
   });
 
-  test("it pops half out of its slot to ask, and rests in the case", () => {
+  test("it pops half out of its slot to ask, and rests in a tray", () => {
     const stage = table();
     run(stage, crewed(mate("hero")), 0, 0);
     const working = where(stage, "hero");
@@ -65,7 +65,8 @@ describe("the cartridge table", () => {
     expect(where(stage, "hero").y).toBeLessThan(working.y - 15);
     run(stage, crewed(mate("hero", { status: "idle" })), 80, 4000);
     expect(stage.shown().cartridges[0]?.look).toBe("resting");
-    expect(where(stage, "hero").x).toBeLessThan(working.x - 200);
+    // The trays stand in the middle row, in front of the areas at the back.
+    expect(where(stage, "hero").y).toBeGreaterThan(working.y + 80);
   });
 
   test("finished work goes home for a star; dropped work is put away without one", () => {
@@ -158,6 +159,44 @@ describe("the cartridge table", () => {
     expect(stage.shown().shared.size).toBe(48);
     const spots = new Set(many.map(({ id }) => JSON.stringify(where(stage, id))));
     expect(spots.size).toBe(48);
+  });
+
+  test("the table grows for a crowd and shrinks again, and nobody who stays loses their seat", () => {
+    const stage = table();
+    const many = Array.from({ length: 14 }, (_, i) => mate(`m${i}`));
+    run(stage, crewed(...many.slice(0, 3)), 0, 0);
+    const small = stage.size();
+    run(stage, crewed(...many), 20, 60);
+    // On its way: the canvases already hold all of it.
+    expect(stage.size().halfHeight).toBeLessThan(stage.box().height / 2);
+    run(stage, crewed(...many), 80, 4000);
+    const grown = stage.size();
+    expect(grown.halfHeight * grown.halfWidth).toBeGreaterThan(small.halfHeight * small.halfWidth);
+    const spots = new Set(many.map(({ id }) => JSON.stringify(where(stage, id))));
+    expect(spots.size).toBe(14);
+    expect(new Set(stage.shown().cartridges.map(({ small }) => small))).toEqual(new Set([false]));
+
+    // The first ones go; the last ones move up into the box that stays.
+    const left = many.slice(-2);
+    run(stage, crewed(...left), 4020, 9000);
+    expect(stage.size()).toEqual(small);
+    for (const { id } of left) {
+      const { x, y } = where(stage, id);
+      expect(Math.abs(x)).toBeLessThan(small.halfWidth);
+      expect(Math.abs(y)).toBeLessThan(small.halfHeight);
+    }
+  });
+
+  test("the scene stays centred on the GM's console, side to side, however many are out", () => {
+    const stage = table();
+    for (const count of [0, 5, 40]) {
+      const crew = Array.from({ length: count }, (_, i) => mate(`m${i}`));
+      stage.arrange(crewed(...crew), [], 0, true);
+      const { left, right } = stage.reach();
+      expect(left).toBe(right);
+      expect(stage.middle().x).toBe(left);
+      expect(stage.box().width).toBe(left + right);
+    }
   });
 });
 

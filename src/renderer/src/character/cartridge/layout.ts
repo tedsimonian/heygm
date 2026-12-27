@@ -85,7 +85,7 @@ function depthOf(behind: number, before: number, trays: number) {
 }
 
 /** How big the table can be drawn in the usual room, to choose between shapes. */
-function fit(width: number, back: number, front: number): number {
+function sizeOf(width: number, back: number, front: number): number {
   const across = width * see(0, front).unit;
   const down = see(0, front).y - see(0, back).y;
   return Math.min(ROOM_SHAPE / across, 1 / down);
@@ -126,7 +126,7 @@ export function planTable(
       const rows: [Row, Row] = [rowAt(behind, boxes, a), rowAt(before, boxes, b)];
       const width = Math.max(LEAST_WIDTH, rows[0].width + EDGE * 2, rows[1].width + EDGE * 2);
       const { back, front } = depthOf(rows[0].deep, rows[1].deep, trays);
-      const score = fit(width, back, front);
+      const score = sizeOf(width, back, front);
       if (!best || score > best.score + 1e-9) best = { rows, width, score };
     }
   const { rows, width } = best as NonNullable<typeof best>;

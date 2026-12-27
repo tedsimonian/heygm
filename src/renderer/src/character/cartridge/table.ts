@@ -40,7 +40,7 @@ export type CartridgeFrame = {
   y: number;
   /** Px one world unit covers where it stands, times its size. */
   unit: number;
-  /** Small ones, in rows, draw no lamps. */
+  /** Packed in the rows of a tray: no lamps, and reached no further than its own middle. */
   small: boolean;
   look: CartridgeLook;
   place: JobPlace;
@@ -133,7 +133,7 @@ const namesFit = (spot: Spot) =>
 /** Names of neighbours take turns on this many lines. */
 const NAME_ROWS = 3;
 const NAME_LINE_PX = 18;
-const POPPED_OUT = 0.42;
+const POPPED_OUT = 0.3;
 const STUMBLE_MS = 600;
 const BOARD_SLIDE_MS = 700;
 const PLUG_AFTER_MS = 950;
@@ -550,18 +550,15 @@ export class CartridgeTable {
             : this.facts.checks(id)
               ? "checking"
               : "working";
-    // Halfway out of its slot while it needs the person.
-    const seen = this.seen(
-      stand.x,
-      stand.y,
-      stand.z + 0.62 * stand.k + (asks && !flight ? POPPED_OUT : 0),
-    );
+    const seen = this.seen(stand.x, stand.y, stand.z + 0.62 * stand.k);
+    // Halfway out of its slot, straight up, while it needs the person.
+    const popped = asks && !flight ? POPPED_OUT * seen.unit : 0;
     return {
       id,
       x: seen.x + (still ? 0 : stumble(now - cm.stumbledAt)),
-      y: seen.y,
+      y: seen.y - popped,
       unit: seen.unit * stand.k,
-      small: stand.k < 0.55,
+      small: stand.k < 0.65,
       look,
       place: held.place,
       shell: cm.tier ? SHELL[cm.tier] : 1,

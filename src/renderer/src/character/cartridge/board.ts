@@ -27,6 +27,14 @@ const PEER: Readonly<Record<Lamps, Colors>> = {
 const COPPER = { rest: "#8d6b45", work: "#f0bd8b" } as const;
 const PRINT = { rest: "#77707a", work: "#c7ada4" } as const;
 
+/** The families' colors, printed soft so the lamps and the cartridges stay the bright things. */
+export const FAMILY: Readonly<Record<string, string>> = {
+  design: "#f0a860",
+  sound: "#86a9ec",
+  art: "#ee9aa8",
+  build: "#6fcfa8",
+};
+
 /** A board with round corners, from its four sides in world units. */
 function outline(left: number, right: number, back: number, front: number, round: number): Path2D {
   const path = new Path2D();
@@ -74,8 +82,8 @@ function drawMat(
   ctx.save();
   ctx.clip(top);
   ctx.fillStyle = colors.far;
-  ctx.fillRect(far.x - wide - 40, far.y - 10, wide * 2 + 80, near.y - far.y + 40);
-  ctx.translate(near.x, far.y + (near.y - far.y) * 0.55);
+  ctx.fill(top);
+  ctx.translate((near.x + far.x) / 2, far.y + (near.y - far.y) * 0.55);
   ctx.scale(wide * 1.12, (near.y - far.y) * 0.85);
   const light = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
   light.addColorStop(0, colors.near);
@@ -135,6 +143,22 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
       ctx.fill();
       ctx.stroke();
     }
+  ctx.globalAlpha = 1;
+
+  // A family's areas share a faint tint and a printed line round them.
+  for (const [part, sides] of plan) {
+    const color = FAMILY[part.slice("family:".length)];
+    if (!part.startsWith("family:") || !color) continue;
+    const [left = 0, right = 0, far = 0, near = 0] = sides;
+    const field = outline(left + 0.06, right - 0.06, far, near, 0.22);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = lamps === "work" ? 0.1 : 0.06;
+    ctx.fill(field);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = lamps === "work" ? 0.75 : 0.5;
+    ctx.stroke(field);
+  }
   ctx.globalAlpha = 1;
 
   const boxes = partsOf(plan, "slots:").filter(([part]) => !part.startsWith("slots:@"));

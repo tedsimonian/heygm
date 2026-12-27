@@ -13,6 +13,7 @@
   inset: 0 auto auto 0; /* physical: the painter writes left-based coordinates */
   width: 0;
   height: 0;
+  contain: layout;
 }
 [data-crew-formation] .fm-crew-model-name {
   padding: 0 var(--space-1);
@@ -32,6 +33,7 @@
   color: #f6f0ea;
 }
 [data-crew-formation] .fm-computer-name {
+  width: max-content;
   padding: 0 var(--space-1);
   border-radius: var(--radius-s);
   color: #f6f0ea;

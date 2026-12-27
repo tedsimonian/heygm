@@ -40,7 +40,7 @@ import { followCrewPointer, GLYPH_TARGET_CLASS } from "./crewPointer";
 import { type FocusLightInput, type FocusLightState, lightFrame, restedLight } from "./focusLight";
 import { type Box, CREW_HOVER, inCrewZone, placeCrewSummary, type SummaryRoom } from "./hover";
 import { CREW_MODEL_LABEL, crewNameWidth } from "./modelLabels";
-import { type CrewRoster, HOME_COMPUTER } from "./roster";
+import type { CrewRoster } from "./roster";
 import { type Camera, type CameraFrame, keepCameraPoint, sameRoom } from "./sceneCamera";
 import {
   CREW_FIT,
@@ -142,6 +142,16 @@ function writeStyle(element: HTMLElement, property: string, value: string): void
   if (element.style.getPropertyValue(property) !== value)
     element.style.setProperty(property, value);
 }
+
+/** Holds what reaches past the stage's square, as ink: no box round it has more to hold. */
+const PAINTED: React.CSSProperties = {
+  position: "absolute",
+  left: 0,
+  top: 0,
+  width: 0,
+  height: 0,
+  contain: "layout",
+};
 
 /** A group's name on its mat, counter-scaled like every label. */
 function groupNameTransform(place: { x: number; labelY: number }, extent: number): string {
@@ -908,6 +918,7 @@ export function CrewStage({
             width: extent,
             height: extent,
             pointerEvents: "none",
+            contain: "layout",
             // The scene's fit is declared on the wrap above, so the slide
             // and every counter-scaled label read the same one.
             "--crew-name-gap": `${CREW_MODEL_LABEL.gapPx}px`,
@@ -915,7 +926,9 @@ export function CrewStage({
           } as React.CSSProperties
         }
       >
-        <canvas ref={farRef} data-crew-layer="far" style={layerStyle} />
+        <div style={PAINTED}>
+          <canvas ref={farRef} data-crew-layer="far" style={layerStyle} />
+        </div>
         <div
           style={{
             position: "absolute",
@@ -927,13 +940,15 @@ export function CrewStage({
         >
           {children}
         </div>
-        <canvas
-          ref={nearRef}
-          data-crew-layer="near"
-          role="img"
-          aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
-          style={layerStyle}
-        />
+        <div style={PAINTED}>
+          <canvas
+            ref={nearRef}
+            data-crew-layer="near"
+            role="img"
+            aria-label={m.crewOrbitLabel({ working: formatNumber(0), idle: formatNumber(0) })}
+            style={layerStyle}
+          />
+        </div>
         <fieldset
           className="fm-crew-model-names"
           aria-label={m.crewLabels()}
@@ -975,36 +990,38 @@ export function CrewStage({
             </div>
           ))}
         </fieldset>
-        {clusters.map((cluster) => (
-          <div
-            key={cluster.id}
-            ref={(node) => {
-              if (node) clusterRefs.current.set(cluster.id, node);
-              else clusterRefs.current.delete(cluster.id);
-            }}
-            className="fm-computer-name"
-            data-computer-cluster={cluster.id}
-            data-computer-reachable={cluster.reachable}
-            style={{
-              left: 0,
-              top: 0,
-              transform: groupNameTransform(
-                table.boardName(cluster.id) ?? { x: 0, labelY: 0 },
-                extent,
-              ),
-            }}
-          >
-            <span>{cluster.name}</span>
-            {!cluster.reachable &&
-              (cluster.away ? (
-                <span className="fm-computer-away">
-                  {awayWord(cluster.away === "connecting", cluster.away === "updating")}
-                </span>
-              ) : (
-                <span className="fm-computer-unreachable">{m.crewOutOfReach()}</span>
-              ))}
-          </div>
-        ))}
+        <div style={PAINTED}>
+          {clusters.map((cluster) => (
+            <div
+              key={cluster.id}
+              ref={(node) => {
+                if (node) clusterRefs.current.set(cluster.id, node);
+                else clusterRefs.current.delete(cluster.id);
+              }}
+              className="fm-computer-name"
+              data-computer-cluster={cluster.id}
+              data-computer-reachable={cluster.reachable}
+              style={{
+                left: 0,
+                top: 0,
+                transform: groupNameTransform(
+                  table.boardName(cluster.id) ?? { x: 0, labelY: 0 },
+                  extent,
+                ),
+              }}
+            >
+              <span>{cluster.name}</span>
+              {!cluster.reachable &&
+                (cluster.away ? (
+                  <span className="fm-computer-away">
+                    {awayWord(cluster.away === "connecting", cluster.away === "updating")}
+                  </span>
+                ) : (
+                  <span className="fm-computer-unreachable">{m.crewOutOfReach()}</span>
+                ))}
+            </div>
+          ))}
+        </div>
         <div className="fm-crew-state-words" aria-live="off">
           <div className="fm-crew-state-word-anchor">
             {word && (
