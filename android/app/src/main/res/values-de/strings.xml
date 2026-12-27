@@ -10762,6 +10762,7 @@
     <string name="settleOverrideLabel">Ausnahme</string>
     <string name="settleProblemConflict">sie kollidiert mit neuerer Arbeit im Projekt – ihr Crewmitglied muss sie auf den neuesten Stand bringen</string>
     <string name="settleProblemDetachedHead">dein Projekt ist auf keinem benannten Branch – wechsle zuerst zu einem</string>
+    <string name="settleProblemGitRefused">Git auf diesem Computer hat den Merge abgelehnt – der Grund steht in der Aufgabe im Tab „Aktivität“</string>
     <string name="settleProblemHostRefused">der Host des Projekts hat es nicht erlaubt – bitte den Eigentümer des Projekts um Zugriff</string>
     <string name="settleProblemHostUnreached">der Host des Projekts war nicht erreichbar – versuche es erneut</string>
     <string name="settleProblemLocalConflict">sie konnte nicht auf den neuesten Stand gebracht werden – die Arbeit und dein Projekt haben dieselbe Stelle geändert</string>

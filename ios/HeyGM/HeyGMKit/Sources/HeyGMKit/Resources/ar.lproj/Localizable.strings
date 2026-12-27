@@ -9479,6 +9479,7 @@
 "settleOverrideLabel" = "استثناء";
 "settleProblemConflict" = "تتعارض مع عمل أحدث في المشروع - على فرد الطاقم الخاص بها أن يحدّثها بآخر التغييرات";
 "settleProblemDetachedHead" = "مشروعك ليس على فرع له اسم - انتقل إلى فرع أولًا";
+"settleProblemGitRefused" = "رفض Git على هذا الكمبيوتر الدمج - ستجد السبب في علامة تبويب «النشاط» في المهمة";
 "settleProblemHostRefused" = "لم يسمح مستضيف المشروع بذلك - اطلب إذن الوصول من مالك المشروع";
 "settleProblemHostUnreached" = "تعذّر الوصول إلى مستضيف المشروع - حاول مرة أخرى";
 "settleProblemLocalConflict" = "تعذّر تحديثها بآخر التغييرات - العمل ومشروعك غيّرا الموضع نفسه";

@@ -10442,6 +10442,7 @@
     <string name="settleOverrideLabel">Ngoại lệ</string>
     <string name="settleProblemConflict">không khớp với công việc mới hơn trong dự án - thủy thủ của nó cần cập nhật</string>
     <string name="settleProblemDetachedHead">dự án của bạn không ở trên nhánh có tên nào - hãy chuyển sang một nhánh trước</string>
+    <string name="settleProblemGitRefused">Git trên máy tính này đã từ chối gộp - lý do nằm trong thẻ Hoạt động của tác vụ</string>
     <string name="settleProblemHostRefused">máy chủ dự án không cho phép - hãy xin quyền truy cập từ chủ dự án</string>
     <string name="settleProblemHostUnreached">không kết nối được với máy chủ dự án - hãy thử lại</string>
     <string name="settleProblemLocalConflict">không cập nhật được - phần việc này và dự án của bạn đã sửa cùng một chỗ</string>
