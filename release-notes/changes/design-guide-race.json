@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "design-guide-race",
+      "reason": "Repo rule: records a test of five game design guides against plain AI; none of them ships, so nothing in the app changes."
+    }
+  ]
+}

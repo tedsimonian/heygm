@@ -18,6 +18,8 @@ We don't want you to trust us just because we say so. Here are the main sources 
 | [itch.io creator docs](https://itch.io/docs/creators/getting-started) | itch.io | Steps, fees and payouts for itch.io |
 | [Epic Games Store docs](https://dev.epicgames.com/docs/epic-games-store) | Epic Games | Steps and rules for Epic |
 
+The lessons in [Learn game design](../../learn/) link their own sources on each page.
+
 ## How we mark what we are not sure about
 
 - **"Our estimate"** or **"our guess"** means we picked a starting number and have not tested it.
