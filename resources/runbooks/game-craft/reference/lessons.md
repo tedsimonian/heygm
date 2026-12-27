@@ -1,6 +1,6 @@
-# 74 game development checks
+# 72 game development checks
 
-Questions 1 to 60 come from issues encountered while making Lullwood or Kringle. Questions 61 to 74 come from HeyGM's own [record of an 18-week game](https://github.com/tedsimonian/heygm/issues/4) made by one person and a team of agents. Use a number as a stable reference in a review or playtest report. The linked skill explains how to investigate the question in another game.
+Questions 1 to 60 come from issues encountered while making Lullwood or Kringle. Questions 61 to 72 come from HeyGM's own [record of an 18-week game](https://github.com/tedsimonian/heygm/issues/4) made by one person and a team of agents. Use a number as a stable reference in a review or playtest report. The linked skill explains how to investigate the question in another game.
 
 | # | What to check | Skill |
 | ---: | --- | --- |
@@ -70,11 +70,9 @@ Questions 1 to 60 come from issues encountered while making Lullwood or Kringle.
 | 64 | Run the old and the new version in turns. Does the difference survive three rounds on the same computer? | [frame pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) |
 | 65 | Fill one scene with the final number of moving things as plain shapes. Does it stay inside the frame time and memory limits? | [frame pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) |
 | 66 | Time the largest world on the weakest device. Is it inside a limit that a player, not today's build, decided? | [loading](../skills/gamedev-craft-loading/SKILL.md) |
-| 67 | Count what a generated world asked for and what it placed. Is every skipped thing written down with its reason? | [level design](../skills/gamedev-craft-level-design/SKILL.md) |
-| 68 | Ask the record of used ground about anything that others must avoid. Is a field a placed thing or only paint? | [level design](../skills/gamedev-craft-level-design/SKILL.md) |
-| 69 | Show a family of things side by side in one flat color. Can each be told apart at play size? | [concept](../skills/gamedev-craft-concept/SKILL.md) |
-| 70 | Start the game while another window is in front. Do the mouse and keyboard still belong to the person? | [controls](../skills/gamedev-craft-controls/SKILL.md) |
-| 71 | Read every tooltip aloud. Does it state one true fact, in the same words as the rest of the game? | [onboarding](../skills/gamedev-craft-onboarding/SKILL.md) |
-| 72 | Follow each listed feature from first launch. Is there a way in that a player would find? | [shipping](../skills/gamedev-craft-shipping/SKILL.md) |
-| 73 | Load a save from every released version. Does each one open or explain clearly what was lost? | [shipping](../skills/gamedev-craft-shipping/SKILL.md) |
-| 74 | Play one seed at two frame rates. Is it the same game? | [vertical slice](../skills/gamedev-craft-vertical-slice/SKILL.md) |
+| 67 | Show a family of things side by side in one flat color. Can each be told apart at play size? | [concept](../skills/gamedev-craft-concept/SKILL.md) |
+| 68 | Start the game while another window is in front. Do the mouse and keyboard still belong to the person? | [controls](../skills/gamedev-craft-controls/SKILL.md) |
+| 69 | Read every tooltip aloud. Does it state one true fact, in the same words as the rest of the game? | [onboarding](../skills/gamedev-craft-onboarding/SKILL.md) |
+| 70 | Follow each listed feature from first launch. Is there a way in that a player would find? | [shipping](../skills/gamedev-craft-shipping/SKILL.md) |
+| 71 | Load a save from every released version. Does each one open or explain clearly what was lost? | [shipping](../skills/gamedev-craft-shipping/SKILL.md) |
+| 72 | Play one seed at two frame rates. Is it the same game? | [vertical slice](../skills/gamedev-craft-vertical-slice/SKILL.md) |

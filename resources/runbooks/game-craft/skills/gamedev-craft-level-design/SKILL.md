@@ -23,18 +23,6 @@ The starting points below come from released games. Treat each number as a defau
 
 When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: a marker can be shown whenever an objective is open, the clearance check passes and every required route connects. Then run the checks in the last section and return the change with its evidence.
 
-## Generate a world that keeps its promises
-
-Use this when code places the world. Write these rules down and have someone attack them on paper before any code.
-
-1. **Fixed order.** Place the largest and least movable things first, such as water, main roads and required places. Fill in the small things last.
-2. **One record of used ground.** Everything placed claims its ground there, and every later step asks it. If anything must keep away from a thing, that thing is placed and recorded, even when it looks like paint, such as a field. If nothing cares, it is paint.
-3. **One rule for placing and checking.** The code that places a kind of thing and the check that judges it call the same rule.
-4. **A fallback for whatever must exist.** Try another spot, then a smaller form, and only then skip it and write down that it was skipped and why. Never draw a straight line where a route search failed.
-5. **Count.** Over about 20 seeds, compare how many of each thing were asked for and how many were placed, and list what overlaps.
-
-A change to the generator gives every seed a new world. Collect such changes and make them once. Let tests search for a map with the feature they need instead of naming a seed, and keep named seeds only for faults being replayed. If large places start to look like a grid, add layouts rather than more scatter.
-
 ## Change the smallest misleading cue
 
 - Give important places distinct silhouettes, materials, sounds or names. When many buildings or areas must differ, give each a reason before a color, as gamedev-craft-concept describes under families if installed. A recurring landmark can orient a player even when the direct path bends. Check whether it stays visible after camera rotation or zoom.
