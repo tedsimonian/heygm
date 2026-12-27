@@ -920,6 +920,8 @@
 "cardFileSave" = "保存";
 "cardFileSaved" = "「ダウンロード」に %1$@ として保存しました";
 "cardFileSaving" = "保存中";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "表示";
 "cardFilesOpenFolder" = "フォルダを開く";
 "cardFilesPartlySaved" = "%4$@個中%3$@個を %1$@ に保存しました。%2$@ は保存されませんでした: %5$@";

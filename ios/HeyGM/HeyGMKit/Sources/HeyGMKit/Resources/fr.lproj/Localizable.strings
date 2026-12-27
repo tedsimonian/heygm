@@ -920,6 +920,8 @@
 "cardFileSave" = "Enregistrer";
 "cardFileSaved" = "enregistré dans Téléchargements sous le nom %1$@";
 "cardFileSaving" = "Enregistrement";
+"cardFileSizeB" = "%1$@ o";
+"cardFileSizeKb" = "%1$@ Ko";
 "cardFileView" = "Voir";
 "cardFilesOpenFolder" = "Ouvrir le dossier";
 "cardFilesPartlySaved" = "%3$@ sur %4$@ enregistrés dans %1$@. %2$@ n’a pas été enregistré : %5$@";

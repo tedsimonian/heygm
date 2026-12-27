@@ -920,6 +920,8 @@
 "cardFileSave" = "Lưu";
 "cardFileSaved" = "đã lưu trong thư mục Downloads với tên %1$@";
 "cardFileSaving" = "Đang lưu";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "Xem";
 "cardFilesOpenFolder" = "Mở thư mục";
 "cardFilesPartlySaved" = "Đã lưu %3$@ trên %4$@ vào %1$@. Không lưu được %2$@: %5$@";

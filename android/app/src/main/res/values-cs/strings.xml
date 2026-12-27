@@ -1229,6 +1229,8 @@
     <string name="cardFileSave">Uložit</string>
     <string name="cardFileSaved">uloženo ve složce Stažené soubory jako %1$s</string>
     <string name="cardFileSaving">Ukládá se</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s kB</string>
     <string name="cardFileView">Zobrazit</string>
     <plurals name="cardFilesAll">
         <item quantity="one">%1$s soubor</item>

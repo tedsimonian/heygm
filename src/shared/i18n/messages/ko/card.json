@@ -340,6 +340,8 @@
   "cardFileSave": "저장",
   "cardFileSaved": "다운로드에 {savedAs}(으)로 저장됨",
   "cardFileSaving": "저장 중",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "보기",
   "cardFilesAll": {
     "plural": "count",

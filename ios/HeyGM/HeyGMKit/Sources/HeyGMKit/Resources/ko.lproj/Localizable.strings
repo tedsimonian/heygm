@@ -920,6 +920,8 @@
 "cardFileSave" = "저장";
 "cardFileSaved" = "다운로드에 %1$@(으)로 저장됨";
 "cardFileSaving" = "저장 중";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "보기";
 "cardFilesOpenFolder" = "폴더 열기";
 "cardFilesPartlySaved" = "%4$@개 중 %3$@개를 %1$@에 저장했습니다. %2$@이(가) 저장되지 않았습니다: %5$@";

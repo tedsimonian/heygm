@@ -358,6 +358,8 @@
   "cardFileSave": "Save",
   "cardFileSaved": "saved in Downloads as {savedAs}",
   "cardFileSaving": "Saving",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "View",
   "cardFilesAll": {
     "plural": "count",

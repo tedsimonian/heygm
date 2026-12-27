@@ -920,6 +920,8 @@
 "cardFileSave" = "Сохранить";
 "cardFileSaved" = "сохранён в «Загрузках» как %1$@";
 "cardFileSaving" = "Сохранение";
+"cardFileSizeB" = "%1$@ Б";
+"cardFileSizeKb" = "%1$@ КБ";
 "cardFileView" = "Просмотреть";
 "cardFilesOpenFolder" = "Открыть папку";
 "cardFilesPartlySaved" = "Сохранено %3$@ из %4$@ в папку %1$@. Файл %2$@ не сохранён: %5$@";

@@ -394,6 +394,8 @@
   "cardFileSave": "Uložit",
   "cardFileSaved": "uloženo ve složce Stažené soubory jako {savedAs}",
   "cardFileSaving": "Ukládá se",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} kB",
   "cardFileView": "Zobrazit",
   "cardFilesAll": {
     "plural": "count",

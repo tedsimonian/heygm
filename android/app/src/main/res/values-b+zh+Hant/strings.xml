@@ -1076,6 +1076,8 @@
     <string name="cardFileSave">儲存</string>
     <string name="cardFileSaved">已儲存到「下載」，名稱為 %1$s</string>
     <string name="cardFileSaving">正在儲存</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s KB</string>
     <string name="cardFileView">檢視</string>
     <plurals name="cardFilesAll">
         <item quantity="other">%1$s 個檔案</item>

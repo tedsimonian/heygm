@@ -1331,6 +1331,8 @@
     <string name="cardFileSave">حفظ</string>
     <string name="cardFileSaved">حُفظ في التنزيلات باسم %1$s</string>
     <string name="cardFileSaving">جارٍ الحفظ</string>
+    <string name="cardFileSizeB">%1$s بايت</string>
+    <string name="cardFileSizeKb">%1$s ك.ب</string>
     <string name="cardFileView">عرض</string>
     <plurals name="cardFilesAll">
         <item quantity="zero">%1$s ملف</item>

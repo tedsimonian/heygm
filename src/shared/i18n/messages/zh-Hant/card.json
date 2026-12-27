@@ -340,6 +340,8 @@
   "cardFileSave": "儲存",
   "cardFileSaved": "已儲存到「下載」，名稱為 {savedAs}",
   "cardFileSaving": "正在儲存",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "檢視",
   "cardFilesAll": {
     "plural": "count",

@@ -340,6 +340,8 @@
   "cardFileSave": "保存",
   "cardFileSaved": "「ダウンロード」に {savedAs} として保存しました",
   "cardFileSaving": "保存中",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "表示",
   "cardFilesAll": {
     "plural": "count",

@@ -1076,6 +1076,8 @@
     <string name="cardFileSave">저장</string>
     <string name="cardFileSaved">다운로드에 %1$s(으)로 저장됨</string>
     <string name="cardFileSaving">저장 중</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s KB</string>
     <string name="cardFileView">보기</string>
     <plurals name="cardFilesAll">
         <item quantity="other">파일 %1$s개</item>

@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryBook, StoryPage } from "@shared/story/types";
 
@@ -15,7 +16,7 @@ export function chapterStrips(book: Pick<StoryBook, "pages" | "outline">): Scene
   );
   const strips: SceneStrip[] = book.outline.chapters.map(({ id, title, scenes }, at) => ({
     id,
-    title: title || m.storyChapterNumber({ number: String(at + 1) }),
+    title: title || m.storyChapterNumber({ number: formatNumber(at + 1) }),
     scenes: scenes.flatMap((scene) => {
       const page = loose.get(scene);
       loose.delete(scene);

@@ -920,6 +920,8 @@
 "cardFileSave" = "Save";
 "cardFileSaved" = "saved in Downloads as %1$@";
 "cardFileSaving" = "Saving";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "View";
 "cardFilesOpenFolder" = "Open folder";
 "cardFilesPartlySaved" = "Saved %3$@ of %4$@ into %1$@. %2$@ was not saved: %5$@";

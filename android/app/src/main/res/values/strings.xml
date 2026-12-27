@@ -1127,6 +1127,8 @@
     <string name="cardFileSave">Save</string>
     <string name="cardFileSaved">saved in Downloads as %1$s</string>
     <string name="cardFileSaving">Saving</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s KB</string>
     <string name="cardFileView">View</string>
     <plurals name="cardFilesAll">
         <item quantity="one">%1$s file</item>

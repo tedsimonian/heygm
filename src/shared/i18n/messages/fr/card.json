@@ -376,6 +376,8 @@
   "cardFileSave": "Enregistrer",
   "cardFileSaved": "enregistré dans Téléchargements sous le nom {savedAs}",
   "cardFileSaving": "Enregistrement",
+  "cardFileSizeB": "{size} o",
+  "cardFileSizeKb": "{size} Ko",
   "cardFileView": "Voir",
   "cardFilesAll": {
     "plural": "count",

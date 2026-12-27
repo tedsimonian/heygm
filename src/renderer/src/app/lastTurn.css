@@ -170,14 +170,14 @@
    never on its own. */
 [data-last-turn] .card-name {
   display: inline-flex;
-  flex: 0 1 auto;
+  flex: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  max-width: 58%;
+  max-width: 45%;
   height: 18px;
   margin: 0;
-  margin-inline-end: 8px;
+  margin-inline-end: 4px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-s);
@@ -222,7 +222,7 @@
   box-sizing: border-box;
   max-width: 75%;
   height: 22px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 11px 11px 4px 11px;
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
 }
@@ -236,7 +236,7 @@
   box-sizing: border-box;
   max-width: 75%;
   height: 22px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 11px 11px 4px 11px;
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
 }

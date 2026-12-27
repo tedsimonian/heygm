@@ -394,6 +394,8 @@
   "cardFileSave": "Zapisz",
   "cardFileSaved": "zapisany w folderze Pobrane jako {savedAs}",
   "cardFileSaving": "Zapisywanie",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "Zobacz",
   "cardFilesAll": {
     "plural": "count",

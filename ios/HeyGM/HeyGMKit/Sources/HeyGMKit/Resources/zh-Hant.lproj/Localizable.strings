@@ -920,6 +920,8 @@
 "cardFileSave" = "儲存";
 "cardFileSaved" = "已儲存到「下載」，名稱為 %1$@";
 "cardFileSaving" = "正在儲存";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "檢視";
 "cardFilesOpenFolder" = "開啟檔案夾";
 "cardFilesPartlySaved" = "已將 %4$@ 個中的 %3$@ 個儲存到 %1$@。%2$@ 未儲存：%5$@";

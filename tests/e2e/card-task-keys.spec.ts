@@ -759,7 +759,7 @@ test("the key in a card's head opens its task's record, and Hide returns to the 
 
     await test.step("the head leads with the card's own task's key, before the meta line and the model chip", async () => {
       await expect(headKey).toHaveText([work.audit.key]);
-      await expect(head.locator("[data-card-meta]")).toHaveText("crewmate 1");
+      await expect(head.locator("[data-card-meta]")).toHaveText(work.audit.title);
       await expect(taskKeyLinks(shownEntry(page).locator("[data-card-title]"))).toHaveText([
         work.format.key,
         work.audit.key,

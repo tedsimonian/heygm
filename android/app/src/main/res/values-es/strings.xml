@@ -1178,6 +1178,8 @@
     <string name="cardFileSave">Guardar</string>
     <string name="cardFileSaved">guardado en Descargas como %1$s</string>
     <string name="cardFileSaving">Guardando</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s KB</string>
     <string name="cardFileView">Ver</string>
     <plurals name="cardFilesAll">
         <item quantity="one">%1$s archivo</item>

@@ -340,6 +340,8 @@
   "cardFileSave": "Lưu",
   "cardFileSaved": "đã lưu trong thư mục Downloads với tên {savedAs}",
   "cardFileSaving": "Đang lưu",
+  "cardFileSizeB": "{size} B",
+  "cardFileSizeKb": "{size} KB",
   "cardFileView": "Xem",
   "cardFilesAll": {
     "plural": "count",

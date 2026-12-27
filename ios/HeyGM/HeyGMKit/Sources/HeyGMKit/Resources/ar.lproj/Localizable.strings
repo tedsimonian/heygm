@@ -920,6 +920,8 @@
 "cardFileSave" = "حفظ";
 "cardFileSaved" = "حُفظ في التنزيلات باسم %1$@";
 "cardFileSaving" = "جارٍ الحفظ";
+"cardFileSizeB" = "%1$@ بايت";
+"cardFileSizeKb" = "%1$@ ك.ب";
 "cardFileView" = "عرض";
 "cardFilesOpenFolder" = "فتح المجلد";
 "cardFilesPartlySaved" = "حُفظ %3$@ من %4$@ في %1$@. لم يُحفظ %2$@: %5$@";

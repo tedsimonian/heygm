@@ -1,4 +1,5 @@
 import { currentLanguage } from "@shared/i18n/current";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { openingWords, type StoryCards } from "@shared/story/card";
 import { STORY_PAGE_KINDS, type StoryBook } from "@shared/story/types";
@@ -108,7 +109,7 @@ export function StoryWorld({
                     );
                   }}
                 >
-                  {m.shellWorkMore({ count: String(pages.length - FIRST) })}
+                  {m.shellWorkMore({ count: formatNumber(pages.length - FIRST) })}
                 </Button>
               </div>
             ) : null}

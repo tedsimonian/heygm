@@ -1178,6 +1178,8 @@
     <string name="cardFileSave">Enregistrer</string>
     <string name="cardFileSaved">enregistré dans Téléchargements sous le nom %1$s</string>
     <string name="cardFileSaving">Enregistrement</string>
+    <string name="cardFileSizeB">%1$s o</string>
+    <string name="cardFileSizeKb">%1$s Ko</string>
     <string name="cardFileView">Voir</string>
     <plurals name="cardFilesAll">
         <item quantity="one">%1$s fichier</item>

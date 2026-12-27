@@ -976,6 +976,8 @@ object PhoneMessages {
     fun `cardFileSave`(): String = PhoneWords.format("cardFileSave", listOf())
     fun `cardFileSaved`(`savedAs`: String): String = PhoneWords.format("cardFileSaved", listOf(`savedAs`))
     fun `cardFileSaving`(): String = PhoneWords.format("cardFileSaving", listOf())
+    fun `cardFileSizeB`(`size`: String): String = PhoneWords.format("cardFileSizeB", listOf(`size`))
+    fun `cardFileSizeKb`(`size`: String): String = PhoneWords.format("cardFileSizeKb", listOf(`size`))
     fun `cardFileView`(): String = PhoneWords.format("cardFileView", listOf())
     fun `cardFilesAll`(`count`: Int): String = PhoneWords.format("cardFilesAll", listOf(`count`), count = `count`)
     fun `cardFilesMore`(`count`: Int): String = PhoneWords.format("cardFilesMore", listOf(`count`), count = `count`)

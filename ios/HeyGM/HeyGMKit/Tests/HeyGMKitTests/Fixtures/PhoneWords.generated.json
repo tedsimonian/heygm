@@ -878,6 +878,8 @@
   {"said":{"m":"cardFileSave"},"words":"Save"},
   {"said":{"m":"cardFileSaved","a":{"savedAs":"‹savedAs›"}},"words":"saved in Downloads as ‹savedAs›"},
   {"said":{"m":"cardFileSaving"},"words":"Saving"},
+  {"said":{"m":"cardFileSizeB","a":{"size":"‹size›"}},"words":"‹size› B"},
+  {"said":{"m":"cardFileSizeKb","a":{"size":"‹size›"}},"words":"‹size› KB"},
   {"said":{"m":"cardFileView"},"words":"View"},
   {"said":{"m":"cardFilesAll","a":{"count":0}},"words":"0 files"},
   {"said":{"m":"cardFilesAll","a":{"count":1}},"words":"1 file"},

@@ -394,6 +394,8 @@
   "cardFileSave": "Сохранить",
   "cardFileSaved": "сохранён в «Загрузках» как {savedAs}",
   "cardFileSaving": "Сохранение",
+  "cardFileSizeB": "{size} Б",
+  "cardFileSizeKb": "{size} КБ",
   "cardFileView": "Просмотреть",
   "cardFilesAll": {
     "plural": "count",

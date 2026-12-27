@@ -920,6 +920,8 @@
 "cardFileSave" = "Zapisz";
 "cardFileSaved" = "zapisany w folderze Pobrane jako %1$@";
 "cardFileSaving" = "Zapisywanie";
+"cardFileSizeB" = "%1$@ B";
+"cardFileSizeKb" = "%1$@ KB";
 "cardFileView" = "Zobacz";
 "cardFilesOpenFolder" = "Otwórz folder";
 "cardFilesPartlySaved" = "Zapisano %3$@ z %4$@ w folderze %1$@. Nie zapisano pliku %2$@: %5$@";

@@ -970,6 +970,8 @@ cardFileRevealed	name
 cardFileSave		
 cardFileSaved	savedAs	
 cardFileSaving		
+cardFileSizeB	size	
+cardFileSizeKb	size	
 cardFileView		
 cardFilesAll	count	count
 cardFilesMore	count	count

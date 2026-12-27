@@ -1076,6 +1076,8 @@
     <string name="cardFileSave">保存</string>
     <string name="cardFileSaved">「ダウンロード」に %1$s として保存しました</string>
     <string name="cardFileSaving">保存中</string>
+    <string name="cardFileSizeB">%1$s B</string>
+    <string name="cardFileSizeKb">%1$s KB</string>
     <string name="cardFileView">表示</string>
     <plurals name="cardFilesAll">
         <item quantity="other">%1$s個のファイル</item>
