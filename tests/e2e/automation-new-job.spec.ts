@@ -17,7 +17,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
-const WORDS = "Play the newest version and tell me what broke in the harbor.";
+const WORDS = "Walk through the harbor at night and list what looks wrong.";
 
 async function openJobs(page: Page) {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
