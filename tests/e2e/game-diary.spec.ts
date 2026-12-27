@@ -96,7 +96,9 @@ test("the studio shows a game while it is built, and it can be played early", as
     const before = await screen.getAttribute("data-game-shot");
     cpSync(second, join(copy, "game"), { recursive: true });
     const html = join(copy, "game", "index.html");
-    writeFileSync(html, `${readFileSync(html, "utf8")}<style>body{background:#123}</style>`);
+    const banner =
+      '<b style="position:fixed;inset:0 0 auto;height:80px;background:#fff">Level 2</b>';
+    if (second === first) writeFileSync(html, `${readFileSync(html, "utf8")}${banner}`);
     await expect(screen).not.toHaveAttribute("data-game-shot", before ?? "", { timeout: 70_000 });
     await expect(tray.getByRole("heading")).toHaveText("Moth Post");
     const pictures = tray.getByRole("listitem").getByRole("button");
