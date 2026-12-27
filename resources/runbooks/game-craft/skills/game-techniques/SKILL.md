@@ -56,19 +56,20 @@ Never both pictures and a demo for one choice.
 
 **Pictures.** `node scripts/sketch.mjs --list` names every picture. `node scripts/sketch.mjs --out <your evidence folder> room-kit caves handmade` draws them. It costs no tokens and works for any engine. Look at every picture yourself first. For a system the script cannot draw, make the cheapest sketch that shows the difference.
 
-**A demo.** One cheap web page, made for this game with its own things as plain shapes. No engine. It answers one question, and the person can switch between the choices at any moment.
-- The rule being chosen is exact; everything around it is as small as it can be.
-- Every choice gets the same luck: one seeded number maker, restarted for each. When the feel comes from many tries, such as loot, add a button that skips ahead 100 and a table that counts each choice side by side.
-- Play every choice yourself with keys and with the pointer. If two feel the same, push them apart or drop one.
-- It goes in the body of the decision card, as `<style>`, markup and one inline `<script>`. In there `onclick="..."` attributes, storage and the internet do nothing, so use `addEventListener`. The card's own options are the pick: add no pick button. Leave the demo's controls without a `name`, or the card counts them as questions. If it has sliders, call `inf.stage("demo", numbers, apply)` when one moves, so the person's numbers come back with their pick.
-- A card is small. Put one line on how to play, the switches and the stage first, at most 380 px high together, and every other word below them. Use the app's colors around the stage (`var(--fg-1)`, `var(--bg-2)`, `var(--line-2)`), so it reads in light and dark.
-- Build the pick in the real game with those numbers. A demo shows how one rule feels, not that the game is fun.
+**A demo.** The smallest thing that lets the person feel the rule. It is a toy with one button, not a small game.
+- Cut everything that is not the rule: no hero, no enemy, no scene, no score, no goal, no sound. Loot needs no monster: a button "Drop loot" and what falls out of it.
+- On screen, from top to bottom: the two or three choices as buttons, at most three sliders, **one** big button named for what happens, and the result. Picking a choice sets the sliders. A slider earns its place only if its name and unit make sense to someone who never made a game, such as "Drop chance 60%". "Line 5" does not: leave it out.
+- The result is the biggest thing there, at least 110 px high: a few plain shapes and one short line, such as "3 common, 1 rare". What matters more looks it: a rare item is larger, brighter and pops in, and a common one just lands. Name only what dropped. When the feel comes from many tries, add one small button, "Drop 100", and show one shape of each kind with its total in that same place. No table, no log, no explanations.
+- For something held or timed, such as a jump or pulling in a fish, the one button is held and one shape or bar answers it.
+- At most 40 words are visible, labels included, and all of it fits 320 px high without scrolling. If it needs instructions, it is too big: cut again.
+- Every choice gets the same luck: one seeded number maker, restarted for each. Tell rarity apart by shape or name too, not only by color.
+- It is the body of the decision card: `<style>`, markup and one inline `<script>`. In there `onclick="..."` attributes, storage and the internet do nothing, so use `addEventListener`. Use the app's colors (`var(--fg-1)`, `var(--bg-2)`, `var(--line-2)`). The card's own options are the pick, so add no pick button. Leave the demo's controls without a `name`, or the card counts them as questions. Call `inf.stage("demo", numbers, apply)` when a slider moves, so the person's numbers come back with their pick.
+- Try every choice yourself, then build the pick in the real game with those numbers.
 
-**The card**, for pictures and for a demo:
-- Two or three options, your pick marked as the default with one plain reason tied to **their** idea.
-- For each, one sentence on what the player gets and one on what it costs them. No method names here.
-- One line: "Sketch, not the game."
-- Everything else goes in a closed `<details>` called "How it works": the method's name, games that use it, sources, risks, and what you picked quietly.
+**The card**:
+- Two or three options, your pick marked as the default.
+- With pictures: under each, one short sentence on what the player gets and what it costs. With a demo: nothing but the demo and one line with your pick and why, tied to **their** idea.
+- Everything else, "Sketch, not the game" excepted, goes in a closed `<details>` called "How it works": the method's name, games that use it, sources, risks, and what you picked quietly.
 - Mixing two options or something else is a fine answer. Never press.
 
 Example, for "a spooky mine that is different every time":

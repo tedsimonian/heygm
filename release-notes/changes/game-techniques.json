@@ -4,7 +4,7 @@
       "id": "game-techniques",
       "kind": "feature",
       "title": "See or play your choices before a game system is built",
-      "body": "When a new part of your game could work in several ways, HeyGM can show you pictures of each way, or a small demo you can play, such as two kinds of loot. You feel the difference, move the numbers and pick. Small changes stay quick: they get neither, unless you ask. Open the details if you want to know how it works.",
+      "body": "When a new part of your game could work in several ways, HeyGM can show you pictures of each way, or a tiny demo: a few choices and one button, such as Drop loot, that shows what falls out. Move the numbers, press again and pick. Small changes stay quick: they get neither, unless you ask. Open the details if you want to know how it works.",
       "area": "crewmates",
       "noPicture": "The pictures and demos are made for each person's game, so no screen of the app changes.",
       "noDocsSite": "The docs site's pages belong to the website's own work.",
