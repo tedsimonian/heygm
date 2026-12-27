@@ -629,7 +629,11 @@ An issue a pull request says it closes gets no reply of its own; the pull reques
 ## What a round answers
 
 Each listed item gets one reply, sent as one write: `POST /repos/{owner}/{repo}/issues/{number}/comments`; the exceptions are an issue whose offer is asked again, which gets the offer and no reply ("When the work ends"), and a pull request offered reruns, which gets the rerun questions and no reply ("Once main passes").
-A reply opens with the crewmate line in italics, `Written by a HeyGM helper, an AI agent working for this project's maintainer.`, so every reader knows who wrote it before reading on; a plain reply may go out with no maintainer's tick ("The send task"), so the line claims no approval.
+A reply opens with the crewmate line in italics,
+`Written by a HeyGM helper, an AI agent working for this project's maintainer.`,
+so every reader knows who wrote it before reading on;
+a plain reply may go out with no maintainer's tick ("The send task"),
+so the line claims no approval.
 It thanks the author, says what was found in plain words, says what happens next and who acts, and ends with the triage mark that sets the labels (`<!-- heygm-triage v1 disposition=NAME -->`).
 The mark does the labeling and closing,
 so a round sends no label or close request of its own,
