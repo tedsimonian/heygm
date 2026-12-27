@@ -14,6 +14,7 @@ import {
   stateOf,
   stepChecks,
   stylesFor,
+  tellsStory,
 } from "./path";
 
 const NOW = "2026-12-26T12:00:00.000Z";
@@ -206,5 +207,12 @@ describe("the path", () => {
     expect(
       applyChange(fresh(), { set: { gameLanguages: ["ja", "en"] } }, NOW).answers.gameLanguages,
     ).toEqual(["ja", "en"]);
+  });
+
+  it("offers the story to games that tell one", () => {
+    expect(tellsStory({ genre: "story" })).toBe(true);
+    expect(tellsStory({ genre: "action3d", features: ["story_choices"] })).toBe(true);
+    expect(tellsStory({ genre: "puzzle_strategy2d", features: ["physics"] })).toBe(false);
+    expect(tellsStory({})).toBe(false);
   });
 });

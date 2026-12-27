@@ -2647,10 +2647,16 @@
 "gameFolderRefused" = "Je ne peux pas écrire dans %1$@, car c’est un lien ou un fichier. Renommez-le, puis réessayez.";
 "gameGenreAction2d" = "Action ou plateforme 2D";
 "gameGenreAction3d" = "Grande action ou aventure 3D";
+"gameGenreFarming" = "Ferme ou vie paisible";
+"gameGenreHorror" = "Horreur";
+"gameGenreIdle" = "Idle, il progresse en votre absence";
 "gameGenrePuzzle2d" = "Réflexion, cartes ou stratégie 2D";
+"gameGenreRacing" = "Course";
+"gameGenreRhythm" = "Musique et rythme";
 "gameGenreRoguelike2d" = "Survie ou roguelike 2D";
 "gameGenreRpg2d" = "Jeu de rôle 2D";
 "gameGenreSmall3d" = "Petit jeu 3D";
+"gameGenreSports" = "Sport";
 "gameGenreStory" = "Histoire";
 "gameGenreStrategy3d" = "Stratégie ou construction 3D";
 "gameGenreTitle" = "Quel genre de jeu est-ce ?";
@@ -2818,7 +2824,7 @@
 "gameReleasedWhy" = "Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.";
 "gameRetryHint" = "La lettre s’envole, mais le jardin a maintenant une lumière de moins.";
 "gameRetryTitle" = "Que se passe-t-il quand on échoue ?";
-"gameRetryWhy" = "Et pourquoi voudrait-on réessayer ?";
+"gameRetryWhy" = "Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.";
 "gameRoughBuild" = "Construire le cœur avec le GM";
 "gameRoughTitle" = "Le cœur de votre jeu est-il amusant ?";
 "gameRoughWhy" = "Le cœur, c’est ce que le joueur fait encore et encore, et ce qui rend votre jeu unique. Construisez d’abord seulement cela.";
@@ -2862,6 +2868,8 @@
 "gameStoreWebsite" = "Mon propre site web";
 "gameStoresTitle" = "Où les gens trouveront-ils votre jeu ?";
 "gameStoresWhy" = "Je vous montre les étapes pour chaque endroit. C’est toujours vous qui appuyez sur le bouton de publication.";
+"gameStoryOpen" = "Écrire votre histoire";
+"gameStoryWhy" = "Tous ceux qui créent votre jeu suivent les pages de l’histoire que vous approuvez : écrivez-les avant de construire.";
 "gameStyleClay" = "Pâte à modeler ou jouets";
 "gameStyleDrawn" = "Dessiné à la main";
 "gameStyleLowpoly" = "Low-poly";

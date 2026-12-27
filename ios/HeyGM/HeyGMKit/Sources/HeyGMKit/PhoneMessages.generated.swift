@@ -2756,10 +2756,16 @@ public enum PhoneMessages {
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
     public static func `gameGenreAction2d`() -> String { PhoneWords.format("gameGenreAction2d", []) }
     public static func `gameGenreAction3d`() -> String { PhoneWords.format("gameGenreAction3d", []) }
+    public static func `gameGenreFarming`() -> String { PhoneWords.format("gameGenreFarming", []) }
+    public static func `gameGenreHorror`() -> String { PhoneWords.format("gameGenreHorror", []) }
+    public static func `gameGenreIdle`() -> String { PhoneWords.format("gameGenreIdle", []) }
     public static func `gameGenrePuzzle2d`() -> String { PhoneWords.format("gameGenrePuzzle2d", []) }
+    public static func `gameGenreRacing`() -> String { PhoneWords.format("gameGenreRacing", []) }
+    public static func `gameGenreRhythm`() -> String { PhoneWords.format("gameGenreRhythm", []) }
     public static func `gameGenreRoguelike2d`() -> String { PhoneWords.format("gameGenreRoguelike2d", []) }
     public static func `gameGenreRpg2d`() -> String { PhoneWords.format("gameGenreRpg2d", []) }
     public static func `gameGenreSmall3d`() -> String { PhoneWords.format("gameGenreSmall3d", []) }
+    public static func `gameGenreSports`() -> String { PhoneWords.format("gameGenreSports", []) }
     public static func `gameGenreStory`() -> String { PhoneWords.format("gameGenreStory", []) }
     public static func `gameGenreStrategy3d`() -> String { PhoneWords.format("gameGenreStrategy3d", []) }
     public static func `gameGenreTitle`() -> String { PhoneWords.format("gameGenreTitle", []) }
@@ -2971,6 +2977,8 @@ public enum PhoneMessages {
     public static func `gameStoreWebsite`() -> String { PhoneWords.format("gameStoreWebsite", []) }
     public static func `gameStoresTitle`() -> String { PhoneWords.format("gameStoresTitle", []) }
     public static func `gameStoresWhy`() -> String { PhoneWords.format("gameStoresWhy", []) }
+    public static func `gameStoryOpen`() -> String { PhoneWords.format("gameStoryOpen", []) }
+    public static func `gameStoryWhy`() -> String { PhoneWords.format("gameStoryWhy", []) }
     public static func `gameStyleClay`() -> String { PhoneWords.format("gameStyleClay", []) }
     public static func `gameStyleDrawn`() -> String { PhoneWords.format("gameStyleDrawn", []) }
     public static func `gameStyleLowpoly`() -> String { PhoneWords.format("gameStyleLowpoly", []) }
@@ -13614,10 +13622,16 @@ extension PhoneWords {
         "gameFolderRefused": ["path"],
         "gameGenreAction2d": [],
         "gameGenreAction3d": [],
+        "gameGenreFarming": [],
+        "gameGenreHorror": [],
+        "gameGenreIdle": [],
         "gameGenrePuzzle2d": [],
+        "gameGenreRacing": [],
+        "gameGenreRhythm": [],
         "gameGenreRoguelike2d": [],
         "gameGenreRpg2d": [],
         "gameGenreSmall3d": [],
+        "gameGenreSports": [],
         "gameGenreStory": [],
         "gameGenreStrategy3d": [],
         "gameGenreTitle": [],
@@ -13829,6 +13843,8 @@ extension PhoneWords {
         "gameStoreWebsite": [],
         "gameStoresTitle": [],
         "gameStoresWhy": [],
+        "gameStoryOpen": [],
+        "gameStoryWhy": [],
         "gameStyleClay": [],
         "gameStyleDrawn": [],
         "gameStyleLowpoly": [],

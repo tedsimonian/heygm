@@ -3170,10 +3170,16 @@
     <string name="gameFolderRefused">Je ne peux pas écrire dans %1$s, car c’est un lien ou un fichier. Renommez-le, puis réessayez.</string>
     <string name="gameGenreAction2d">Action ou plateforme 2D</string>
     <string name="gameGenreAction3d">Grande action ou aventure 3D</string>
+    <string name="gameGenreFarming">Ferme ou vie paisible</string>
+    <string name="gameGenreHorror">Horreur</string>
+    <string name="gameGenreIdle">Idle, il progresse en votre absence</string>
     <string name="gameGenrePuzzle2d">Réflexion, cartes ou stratégie 2D</string>
+    <string name="gameGenreRacing">Course</string>
+    <string name="gameGenreRhythm">Musique et rythme</string>
     <string name="gameGenreRoguelike2d">Survie ou roguelike 2D</string>
     <string name="gameGenreRpg2d">Jeu de rôle 2D</string>
     <string name="gameGenreSmall3d">Petit jeu 3D</string>
+    <string name="gameGenreSports">Sport</string>
     <string name="gameGenreStory">Histoire</string>
     <string name="gameGenreStrategy3d">Stratégie ou construction 3D</string>
     <string name="gameGenreTitle">Quel genre de jeu est-ce ?</string>
@@ -3341,7 +3347,7 @@
     <string name="gameReleasedWhy">Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.</string>
     <string name="gameRetryHint">La lettre s’envole, mais le jardin a maintenant une lumière de moins.</string>
     <string name="gameRetryTitle">Que se passe-t-il quand on échoue ?</string>
-    <string name="gameRetryWhy">Et pourquoi voudrait-on réessayer ?</string>
+    <string name="gameRetryWhy">Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.</string>
     <string name="gameRoughBuild">Construire le cœur avec le GM</string>
     <string name="gameRoughTitle">Le cœur de votre jeu est-il amusant ?</string>
     <string name="gameRoughWhy">Le cœur, c’est ce que le joueur fait encore et encore, et ce qui rend votre jeu unique. Construisez d’abord seulement cela.</string>
@@ -3385,6 +3391,8 @@
     <string name="gameStoreWebsite">Mon propre site web</string>
     <string name="gameStoresTitle">Où les gens trouveront-ils votre jeu ?</string>
     <string name="gameStoresWhy">Je vous montre les étapes pour chaque endroit. C’est toujours vous qui appuyez sur le bouton de publication.</string>
+    <string name="gameStoryOpen">Écrire votre histoire</string>
+    <string name="gameStoryWhy">Tous ceux qui créent votre jeu suivent les pages de l’histoire que vous approuvez : écrivez-les avant de construire.</string>
     <string name="gameStyleClay">Pâte à modeler ou jouets</string>
     <string name="gameStyleDrawn">Dessiné à la main</string>
     <string name="gameStyleLowpoly">Low-poly</string>

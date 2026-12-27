@@ -2750,10 +2750,16 @@ gameFirstVersionTask	name
 gameFolderRefused	path	
 gameGenreAction2d		
 gameGenreAction3d		
+gameGenreFarming		
+gameGenreHorror		
+gameGenreIdle		
 gameGenrePuzzle2d		
+gameGenreRacing		
+gameGenreRhythm		
 gameGenreRoguelike2d		
 gameGenreRpg2d		
 gameGenreSmall3d		
+gameGenreSports		
 gameGenreStory		
 gameGenreStrategy3d		
 gameGenreTitle		
@@ -2965,6 +2971,8 @@ gameStoreConsole
 gameStoreWebsite		
 gameStoresTitle		
 gameStoresWhy		
+gameStoryOpen		
+gameStoryWhy		
 gameStyleClay		
 gameStyleDrawn		
 gameStyleLowpoly		
