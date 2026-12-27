@@ -30,6 +30,7 @@ import { AutomationHistory } from "./AutomationHistory";
 import { AutomationNotes } from "./AutomationNotes";
 import { AutomationSetup } from "./AutomationSetup";
 import { messageOf } from "./automationParts";
+import { unsavedOf } from "./automationUnsaved";
 import {
   AUTOMATION_SHEET_WORDS,
   automationRunbookName,
@@ -141,6 +142,17 @@ export function AutomationTab() {
   const current = rules?.find((rule) => rule.id === selected);
   const running = (rules ?? []).some((rule) => rule.state === "enabled");
 
+  // A save, a turn on or a pause draws the page anew, and the button pressed with it: the keyboard
+  // goes to the job's own switch, else its first question.
+  const drawn = current ? `${current.id}-${current.revision}-${current.state}` : null;
+  useEffect(() => {
+    if (drawn === null || document.activeElement !== document.body) return;
+    const target =
+      sheetRef.current?.querySelector<HTMLElement>("[data-automation-toggle]") ??
+      sheetRef.current?.querySelector<HTMLElement>("input, select, textarea");
+    if (target) focusWithRing(target);
+  }, [drawn]);
+
   const pauseAllKeys = useCommandKeys("automation.pause-all");
   const pauseAll = () => {
     setError(null);
@@ -182,7 +194,7 @@ export function AutomationTab() {
         <SettingError error={error} />
         {current ? (
           <Sheet
-            key={`${current.id}-${current.revision}-${current.state}`}
+            key={drawn}
             rule={current}
             projects={projects}
             part={part}
@@ -209,7 +221,7 @@ export function AutomationTab() {
       <div className="fm-jobs-head">
         <p>{m.settingsAutomationDescription()}</p>
         <Button variant="secondary" onClick={() => select("new")} data-automation-new>
-          {m.settingsAutomationNew()}
+          {unsavedOf() ? m.settingsAutomationGoOn() : m.settingsAutomationNew()}
         </Button>
       </div>
       <SettingError error={error} />

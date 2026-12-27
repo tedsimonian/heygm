@@ -536,7 +536,9 @@ describe("CrewSupervisor", () => {
     // own ids. There is still no keep button (cards/tasks/agents P1): the
     // close control is the keep, and it changes nothing about the task.
     expect(settle.actions.map((action) => action.id)).toEqual(["discard", "merge"]);
-    expect(settle.actions.find((action) => action.id === "merge")?.label).toBe("Merge the branch");
+    expect(settle.actions.find((action) => action.id === "merge")?.label).toBe(
+      "Add it to the game",
+    );
     supervisor.close(settle.id);
     await tick();
 

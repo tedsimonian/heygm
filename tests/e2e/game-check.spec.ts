@@ -88,7 +88,7 @@ test("a game's merge card waits for HeyGM's own check to pass", async () => {
       await stageAtRest(page);
       await page.screenshot({ path: join(evidence, "game-check-card.png") });
     }
-    await card.getByRole("button", { name: "Merge the branch" }).click();
+    await card.getByRole("button", { name: "Add it to the game" }).click();
     await expect
       .poll(() => git("-C", dir, "show", "main:lift.txt").toString().trim(), { timeout: 30_000 })
       .toBe("2");

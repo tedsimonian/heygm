@@ -29,10 +29,12 @@ export function PlayWork({
       )}
       <Button
         variant="secondary"
-        pending={opening}
+        // Never disabled while it opens: the keyboard stays on it.
+        aria-busy={opening || undefined}
         data-play-work=""
         aria-label={m.gamePlayNamed({ name: task.title })}
         onClick={() => {
+          if (opening) return;
           setOpening(true);
           setProblem(null);
           void openGameToPlay(what)

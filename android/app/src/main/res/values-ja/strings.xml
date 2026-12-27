@@ -4093,7 +4093,7 @@
     <string name="mergeButtonAfterFixing">エラーを修正してからマージ</string>
     <string name="mergeButtonAnyway">そのままマージ</string>
     <string name="mergeButtonBatch">次の一括プルリクエストでマージ</string>
-    <string name="mergeButtonBranch">ブランチをマージ</string>
+    <string name="mergeButtonBranch">ゲームに入れる</string>
     <string name="mergeButtonFailedChecks">失敗したチェックのままマージ</string>
     <string name="mergeButtonNotNow">今はしない</string>
     <string name="mergeButtonOnceApproved">承認されたらマージ</string>
@@ -4594,7 +4594,7 @@
     <string name="panelRetry">再試行</string>
     <string name="panelSaidLineOpen">%1$s を開く</string>
     <string name="panelSettingsAppearance">外観</string>
-    <string name="panelSettingsAutomation">自動化</string>
+    <string name="panelSettingsAutomation">自動ジョブ</string>
     <string name="panelSettingsCommunity">コミュニティ</string>
     <string name="panelSettingsDevices">デバイス</string>
     <string name="panelSettingsGeneral">一般</string>
@@ -4610,7 +4610,7 @@
     <string name="panelStillWorking">まだ作業中です</string>
     <string name="panelStoppedLine">このパネルは描画を停止しました。</string>
     <string name="panelTitleActivity">アクティビティ</string>
-    <string name="panelTitleAutomation">自動化</string>
+    <string name="panelTitleAutomation">自動ジョブ</string>
     <string name="panelTitleBatches">一括プルリクエスト</string>
     <string name="panelTitleKnowledge">ナレッジ</string>
     <string name="panelTitleTasks">タスク</string>
@@ -7343,7 +7343,6 @@
     <plurals name="settingsAutomationCostWeek">
         <item quantity="other">週に約%1$s回実行します。何も変わっていなくても、実行のたびにGMの1ターンになります。</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">日付と時刻</string>
     <string name="settingsAutomationDelete">削除</string>
     <string name="settingsAutomationDeleteForGood">完全に削除</string>
     <string name="settingsAutomationDeliveryCancelled">キャンセル済み</string>
@@ -7374,6 +7373,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">ワークフローの実行が完了</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">ワークフローの実行が成功</string>
     <string name="settingsAutomationEventsPreview">-（届いた各イベントの要約）</string>
+    <string name="settingsAutomationFileNeedsPlace">ジョブは後で動くので、ファイルはこのコンピューターに保存されている必要があります。先に画像を保存してから追加してください。</string>
     <string name="settingsAutomationFilterDiscordChannel">チャンネルかスレッド（ID、またはそのリンク）</string>
     <string name="settingsAutomationFilterDiscordFrom">送信者（メンバーの ID かメンション。空なら誰でも）</string>
     <string name="settingsAutomationFilterDiscordServer">サーバー（ID、またはその中へのリンク。空欄ならすべて）</string>
@@ -7399,6 +7399,7 @@
     <string name="settingsAutomationFirstMateGets">GMが受け取る内容</string>
     <string name="settingsAutomationFri">金</string>
     <string name="settingsAutomationFriday">金曜日</string>
+    <string name="settingsAutomationGoOn">新しいジョブの続き</string>
     <string name="settingsAutomationHistory">履歴</string>
     <string name="settingsAutomationInsert">挿入</string>
     <string name="settingsAutomationInsertDetail">スケジュールの詳細を挿入</string>
@@ -7472,6 +7473,7 @@
     <string name="settingsAutomationPause">一時停止</string>
     <string name="settingsAutomationPauseAll">すべて一時停止</string>
     <string name="settingsAutomationPickDateTime">日付と時刻を選んでください。</string>
+    <string name="settingsAutomationPickDay">日を選ぶ</string>
     <string name="settingsAutomationPickDays">曜日を1つ以上選んでください。</string>
     <string name="settingsAutomationPickEvent">何が起きたときかを選んでください。</string>
     <string name="settingsAutomationPickTime">時刻を選んでください。</string>
@@ -7518,7 +7520,7 @@
     <string name="settingsAutomationTimeTwice">同じ時刻は一度だけ指定してください。</string>
     <string name="settingsAutomationTimeZone">タイムゾーン</string>
     <string name="settingsAutomationTimesApart">各時刻は次の時刻から%1$s分以上あけてください。</string>
-    <string name="settingsAutomationTitle">自動化</string>
+    <string name="settingsAutomationTitle">自動ジョブ</string>
     <string name="settingsAutomationTue">火</string>
     <string name="settingsAutomationTuesday">火曜日</string>
     <string name="settingsAutomationTurnOn">オンにする</string>
@@ -11532,6 +11534,8 @@
     <string name="uiCardTaskRecord">タスクの記録</string>
     <string name="uiCardViews">表示</string>
     <string name="uiConsentNotNow">今はしない</string>
+    <string name="uiDayMonthAfter">次の月</string>
+    <string name="uiDayMonthBefore">前の月</string>
     <string name="uiFileViewerNextPage">次のページ</string>
     <string name="uiFileViewerNotViewable">このファイルは、ビューアで表示できる PDF、録画、画像、サウンドではありません。保存して開いてください。</string>
     <string name="uiFileViewerPage">%1$s / %2$s ページ</string>

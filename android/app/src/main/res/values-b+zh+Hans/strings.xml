@@ -4093,7 +4093,7 @@
     <string name="mergeButtonAfterFixing">修复错误后合并</string>
     <string name="mergeButtonAnyway">仍然合并</string>
     <string name="mergeButtonBatch">随下一批改动合并</string>
-    <string name="mergeButtonBranch">合并分支</string>
+    <string name="mergeButtonBranch">加入游戏</string>
     <string name="mergeButtonFailedChecks">检查未通过仍合并</string>
     <string name="mergeButtonNotNow">暂不</string>
     <string name="mergeButtonOnceApproved">批准后合并</string>
@@ -4594,7 +4594,7 @@
     <string name="panelRetry">重试</string>
     <string name="panelSaidLineOpen">打开 %1$s</string>
     <string name="panelSettingsAppearance">外观</string>
-    <string name="panelSettingsAutomation">自动化</string>
+    <string name="panelSettingsAutomation">自动任务</string>
     <string name="panelSettingsCommunity">社区</string>
     <string name="panelSettingsDevices">设备</string>
     <string name="panelSettingsGeneral">通用</string>
@@ -4610,7 +4610,7 @@
     <string name="panelStillWorking">仍在处理</string>
     <string name="panelStoppedLine">这个面板停止绘制了。</string>
     <string name="panelTitleActivity">动态</string>
-    <string name="panelTitleAutomation">自动化</string>
+    <string name="panelTitleAutomation">自动任务</string>
     <string name="panelTitleBatches">批量拉取请求</string>
     <string name="panelTitleKnowledge">知识</string>
     <string name="panelTitleTasks">任务</string>
@@ -7343,7 +7343,6 @@
     <plurals name="settingsAutomationCostWeek">
         <item quantity="other">每周约运行 %1$s 次。即使没有变化，每次运行也是 GM 的一轮。</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">日期和时间</string>
     <string name="settingsAutomationDelete">删除</string>
     <string name="settingsAutomationDeleteForGood">永久删除</string>
     <string name="settingsAutomationDeliveryCancelled">已取消</string>
@@ -7374,6 +7373,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">工作流运行结束</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">工作流运行成功</string>
     <string name="settingsAutomationEventsPreview">- （每个到达事件的摘要）</string>
+    <string name="settingsAutomationFileNeedsPlace">任务稍后才运行，所以文件必须保存在这台电脑上。请先保存图片，再添加。</string>
     <string name="settingsAutomationFilterDiscordChannel">频道或子区（其 ID 或指向它的链接）</string>
     <string name="settingsAutomationFilterDiscordFrom">来自（成员 ID 或提及，留空表示任何人）</string>
     <string name="settingsAutomationFilterDiscordServer">服务器（其 ID 或指向其中内容的链接，留空则为所有服务器）</string>
@@ -7399,6 +7399,7 @@
     <string name="settingsAutomationFirstMateGets">你的 GM 会收到</string>
     <string name="settingsAutomationFri">周五</string>
     <string name="settingsAutomationFriday">星期五</string>
+    <string name="settingsAutomationGoOn">继续你的新任务</string>
     <string name="settingsAutomationHistory">历史</string>
     <string name="settingsAutomationInsert">插入</string>
     <string name="settingsAutomationInsertDetail">插入计划详情</string>
@@ -7472,6 +7473,7 @@
     <string name="settingsAutomationPause">暂停</string>
     <string name="settingsAutomationPauseAll">全部暂停</string>
     <string name="settingsAutomationPickDateTime">选择日期和时间。</string>
+    <string name="settingsAutomationPickDay">选择日期</string>
     <string name="settingsAutomationPickDays">至少选择一天。</string>
     <string name="settingsAutomationPickEvent">选择发生什么。</string>
     <string name="settingsAutomationPickTime">选择一天中的时间。</string>
@@ -7518,7 +7520,7 @@
     <string name="settingsAutomationTimeTwice">每个时间只能填写一次。</string>
     <string name="settingsAutomationTimeZone">时区</string>
     <string name="settingsAutomationTimesApart">每个时间与下一个时间至少相隔 %1$s 分钟。</string>
-    <string name="settingsAutomationTitle">自动化</string>
+    <string name="settingsAutomationTitle">自动任务</string>
     <string name="settingsAutomationTue">周二</string>
     <string name="settingsAutomationTuesday">星期二</string>
     <string name="settingsAutomationTurnOn">打开</string>
@@ -11532,6 +11534,8 @@
     <string name="uiCardTaskRecord">任务记录</string>
     <string name="uiCardViews">视图</string>
     <string name="uiConsentNotNow">暂不</string>
+    <string name="uiDayMonthAfter">下个月</string>
+    <string name="uiDayMonthBefore">上个月</string>
     <string name="uiFileViewerNextPage">下一页</string>
     <string name="uiFileViewerNotViewable">这个文件不是查看器能显示的 PDF、录制内容、图片或声音。请保存后再打开。</string>
     <string name="uiFileViewerPage">第 %1$s 页，共 %2$s 页</string>

@@ -1,3 +1,9 @@
+/* Beside the message box there is no room for it, so a narrow window goes without. */
+@media (max-width: 900px) {
+  [data-key-reminder] {
+    display: none !important;
+  }
+}
 /* In a low window a card reaches down to the reminder's corner, so only the key and its action stay. */
 @media (max-height: 700px) {
   [data-key-reminder-hint] {

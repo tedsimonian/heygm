@@ -247,6 +247,7 @@ export function Facts({ facts, preview = false }: { facts: ReviewFact[]; preview
         gap: "var(--space-2) var(--space-3)",
         margin: 0,
         fontSize: "var(--text-sm)",
+        overflowWrap: "anywhere",
       }}
     >
       {facts.map((fact) => (

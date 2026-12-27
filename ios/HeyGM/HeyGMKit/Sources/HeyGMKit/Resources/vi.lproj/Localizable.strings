@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
 "mergeButtonAnyway" = "Vẫn gộp";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
-"mergeButtonBranch" = "Gộp nhánh";
+"mergeButtonBranch" = "Thêm vào game";
 "mergeButtonFailedChecks" = "Gộp dù có kiểm tra thất bại";
 "mergeButtonNotNow" = "Để sau";
 "mergeButtonOnceApproved" = "Gộp ngay khi được phê duyệt";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "Thử lại";
 "panelSaidLineOpen" = "Mở %1$@";
 "panelSettingsAppearance" = "Giao diện";
-"panelSettingsAutomation" = "Tự động hóa";
+"panelSettingsAutomation" = "Việc tự động";
 "panelSettingsCommunity" = "Cộng đồng";
 "panelSettingsDevices" = "Thiết bị";
 "panelSettingsGeneral" = "Chung";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "Vẫn đang xử lý";
 "panelStoppedLine" = "Bảng này đã ngừng hiển thị.";
 "panelTitleActivity" = "Hoạt động";
-"panelTitleAutomation" = "Tự động hóa";
+"panelTitleAutomation" = "Việc tự động";
 "panelTitleBatches" = "Lô gộp";
 "panelTitleKnowledge" = "Kiến thức";
 "panelTitleTasks" = "Tác vụ";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "Đi kèm %1$@";
 "settingsAutomationCost" = "Chi phí";
 "settingsAutomationCostOnce" = "Chạy một lần, là một lượt của GM.";
-"settingsAutomationDateAndTime" = "Ngày và giờ";
 "settingsAutomationDelete" = "Xóa";
 "settingsAutomationDeleteForGood" = "Xóa vĩnh viễn";
 "settingsAutomationDeliveryCancelled" = "Đã hủy";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "Một lần chạy workflow kết thúc";
 "settingsAutomationEventWorkflowRunSucceeded" = "Một lần chạy workflow thành công";
 "settingsAutomationEventsPreview" = "- (tóm tắt từng sự kiện đã đến)";
+"settingsAutomationFileNeedsPlace" = "Việc này chạy sau, nên tệp của nó phải được lưu trên máy tính này. Hãy lưu ảnh trước rồi thêm vào.";
 "settingsAutomationFilterDiscordChannel" = "Kênh hoặc chủ đề (ID của nó hoặc liên kết đến nó)";
 "settingsAutomationFilterDiscordFrom" = "Từ (ID của một thành viên hoặc lượt nhắc đến họ, để trống cho bất kỳ ai)";
 "settingsAutomationFilterDiscordServer" = "Máy chủ (ID của nó hoặc liên kết đến một nơi trong đó, để trống cho mọi máy chủ)";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "GM của bạn sẽ nhận";
 "settingsAutomationFri" = "Th 6";
 "settingsAutomationFriday" = "Thứ Sáu";
+"settingsAutomationGoOn" = "Tiếp tục việc mới";
 "settingsAutomationHistory" = "Lịch sử";
 "settingsAutomationInsert" = "Chèn";
 "settingsAutomationInsertDetail" = "Chèn chi tiết lịch chạy";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "Tạm dừng";
 "settingsAutomationPauseAll" = "Tạm dừng tất cả";
 "settingsAutomationPickDateTime" = "Chọn ngày và giờ.";
+"settingsAutomationPickDay" = "Chọn ngày";
 "settingsAutomationPickDays" = "Chọn ít nhất một ngày.";
 "settingsAutomationPickEvent" = "Chọn sự kiện xảy ra.";
 "settingsAutomationPickTime" = "Chọn giờ trong ngày.";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "Chỉ nhập mỗi giờ một lần.";
 "settingsAutomationTimeZone" = "Múi giờ";
 "settingsAutomationTimesApart" = "Giữ mỗi mốc giờ cách nhau ít nhất %1$@ phút.";
-"settingsAutomationTitle" = "Tự động hóa";
+"settingsAutomationTitle" = "Việc tự động";
 "settingsAutomationTue" = "Th 3";
 "settingsAutomationTuesday" = "Thứ Ba";
 "settingsAutomationTurnOn" = "Bật";
@@ -10476,6 +10478,8 @@
 "uiCardTaskRecord" = "Hồ sơ tác vụ";
 "uiCardViews" = "Chế độ xem";
 "uiConsentNotNow" = "Để sau";
+"uiDayMonthAfter" = "Tháng sau";
+"uiDayMonthBefore" = "Tháng trước";
 "uiFileViewerNextPage" = "Trang tiếp theo";
 "uiFileViewerNotViewable" = "Tệp này không phải PDF, bản ghi, ảnh hay âm thanh mà trình xem hiển thị được. Hãy lưu để mở nó.";
 "uiFileViewerPage" = "Trang %1$@ trên %2$@";

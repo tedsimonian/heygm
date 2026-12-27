@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "Nach dem Beheben der Fehler zusammenführen";
 "mergeButtonAnyway" = "Trotzdem zusammenführen";
 "mergeButtonBatch" = "Im nächsten Bündel zusammenführen";
-"mergeButtonBranch" = "Branch zusammenführen";
+"mergeButtonBranch" = "Ins Spiel aufnehmen";
 "mergeButtonFailedChecks" = "Mit fehlgeschlagenen Überprüfungen zusammenführen";
 "mergeButtonNotNow" = "Nicht jetzt";
 "mergeButtonOnceApproved" = "Zusammenführen, sobald genehmigt";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "Erneut versuchen";
 "panelSaidLineOpen" = "%1$@ öffnen";
 "panelSettingsAppearance" = "Erscheinungsbild";
-"panelSettingsAutomation" = "Automatisierung";
+"panelSettingsAutomation" = "Automatische Aufgaben";
 "panelSettingsCommunity" = "Community";
 "panelSettingsDevices" = "Geräte";
 "panelSettingsGeneral" = "Allgemein";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "Arbeitet noch daran";
 "panelStoppedLine" = "Dieses Panel zeichnet nicht mehr.";
 "panelTitleActivity" = "Aktivität";
-"panelTitleAutomation" = "Automatisierung";
+"panelTitleAutomation" = "Automatische Aufgaben";
 "panelTitleBatches" = "Bündel";
 "panelTitleKnowledge" = "Wissen";
 "panelTitleTasks" = "Aufgaben";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "Gehört zu %1$@";
 "settingsAutomationCost" = "Kosten";
 "settingsAutomationCostOnce" = "Läuft einmal, als ein Durchgang deines GM.";
-"settingsAutomationDateAndTime" = "Datum und Uhrzeit";
 "settingsAutomationDelete" = "Löschen";
 "settingsAutomationDeleteForGood" = "Endgültig löschen";
 "settingsAutomationDeliveryCancelled" = "Zurückgenommen";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "Ein Workflow-Lauf endet";
 "settingsAutomationEventWorkflowRunSucceeded" = "Ein Workflow-Lauf ist erfolgreich";
 "settingsAutomationEventsPreview" = "- (eine Zusammenfassung jedes eingetroffenen Ereignisses)";
+"settingsAutomationFileNeedsPlace" = "Eine Aufgabe läuft später, also müssen ihre Dateien auf diesem Computer gespeichert sein. Speichere das Bild zuerst und füge es dann hinzu.";
 "settingsAutomationFilterDiscordChannel" = "Kanal oder Thread (die ID oder ein Link dorthin)";
 "settingsAutomationFilterDiscordFrom" = "Von (die ID eines Mitglieds oder eine Erwähnung, leer für alle)";
 "settingsAutomationFilterDiscordServer" = "Server (die ID oder ein Link hinein, leer für alle)";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "Dein GM bekommt";
 "settingsAutomationFri" = "Fr";
 "settingsAutomationFriday" = "Freitag";
+"settingsAutomationGoOn" = "Mit der neuen Aufgabe weitermachen";
 "settingsAutomationHistory" = "Verlauf";
 "settingsAutomationInsert" = "Einfügen";
 "settingsAutomationInsertDetail" = "Zeitplanangabe einfügen";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "Pausieren";
 "settingsAutomationPauseAll" = "Alle pausieren";
 "settingsAutomationPickDateTime" = "Wähl ein Datum und eine Uhrzeit.";
+"settingsAutomationPickDay" = "Tag wählen";
 "settingsAutomationPickDays" = "Wähl mindestens einen Tag.";
 "settingsAutomationPickEvent" = "Wähl, was passiert.";
 "settingsAutomationPickTime" = "Wähl eine Uhrzeit.";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "Jede Uhrzeit nur einmal angeben.";
 "settingsAutomationTimeZone" = "Zeitzone";
 "settingsAutomationTimesApart" = "Zwischen zwei Uhrzeiten liegen mindestens %1$@ Minuten.";
-"settingsAutomationTitle" = "Automatisierung";
+"settingsAutomationTitle" = "Automatische Aufgaben";
 "settingsAutomationTue" = "Di";
 "settingsAutomationTuesday" = "Dienstag";
 "settingsAutomationTurnOn" = "Einschalten";
@@ -10476,6 +10478,8 @@
 "uiCardTaskRecord" = "Aufgabenprotokoll";
 "uiCardViews" = "Ansichten";
 "uiConsentNotNow" = "Nicht jetzt";
+"uiDayMonthAfter" = "Nächster Monat";
+"uiDayMonthBefore" = "Vorheriger Monat";
 "uiFileViewerNextPage" = "Nächste Seite";
 "uiFileViewerNotViewable" = "Diese Datei ist kein PDF, keine Aufnahme, kein Bild und kein Ton, den der Betrachter zeigen kann. Sichere sie, um sie zu öffnen.";
 "uiFileViewerPage" = "Seite %1$@ von %2$@";

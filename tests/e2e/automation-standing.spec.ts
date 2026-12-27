@@ -108,7 +108,7 @@ test("the first mate sets a rule's standing answers to offers to start work, and
 
     // The Setup shows no standing answers; saving it keeps the ones the rule has.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await page.getByRole("tab", { name: "Automation", exact: true }).click();
+    await page.getByRole("tab", { name: "Automatic jobs", exact: true }).click();
     const tab = settingsSection(page, "automation");
     await pressKey(
       tab.locator(`[data-automation-row="${rule.id}"]`).getByRole("button").first(),

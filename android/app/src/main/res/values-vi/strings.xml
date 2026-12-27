@@ -4093,7 +4093,7 @@
     <string name="mergeButtonAfterFixing">Gộp sau khi sửa các sự cố</string>
     <string name="mergeButtonAnyway">Vẫn gộp</string>
     <string name="mergeButtonBatch">Gộp trong lô tiếp theo</string>
-    <string name="mergeButtonBranch">Gộp nhánh</string>
+    <string name="mergeButtonBranch">Thêm vào game</string>
     <string name="mergeButtonFailedChecks">Gộp dù có kiểm tra thất bại</string>
     <string name="mergeButtonNotNow">Để sau</string>
     <string name="mergeButtonOnceApproved">Gộp ngay khi được phê duyệt</string>
@@ -4594,7 +4594,7 @@
     <string name="panelRetry">Thử lại</string>
     <string name="panelSaidLineOpen">Mở %1$s</string>
     <string name="panelSettingsAppearance">Giao diện</string>
-    <string name="panelSettingsAutomation">Tự động hóa</string>
+    <string name="panelSettingsAutomation">Việc tự động</string>
     <string name="panelSettingsCommunity">Cộng đồng</string>
     <string name="panelSettingsDevices">Thiết bị</string>
     <string name="panelSettingsGeneral">Chung</string>
@@ -4610,7 +4610,7 @@
     <string name="panelStillWorking">Vẫn đang xử lý</string>
     <string name="panelStoppedLine">Bảng này đã ngừng hiển thị.</string>
     <string name="panelTitleActivity">Hoạt động</string>
-    <string name="panelTitleAutomation">Tự động hóa</string>
+    <string name="panelTitleAutomation">Việc tự động</string>
     <string name="panelTitleBatches">Lô gộp</string>
     <string name="panelTitleKnowledge">Kiến thức</string>
     <string name="panelTitleTasks">Tác vụ</string>
@@ -7343,7 +7343,6 @@
     <plurals name="settingsAutomationCostWeek">
         <item quantity="other">Chạy khoảng %1$s lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Ngày và giờ</string>
     <string name="settingsAutomationDelete">Xóa</string>
     <string name="settingsAutomationDeleteForGood">Xóa vĩnh viễn</string>
     <string name="settingsAutomationDeliveryCancelled">Đã hủy</string>
@@ -7374,6 +7373,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Một lần chạy workflow kết thúc</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Một lần chạy workflow thành công</string>
     <string name="settingsAutomationEventsPreview">- (tóm tắt từng sự kiện đã đến)</string>
+    <string name="settingsAutomationFileNeedsPlace">Việc này chạy sau, nên tệp của nó phải được lưu trên máy tính này. Hãy lưu ảnh trước rồi thêm vào.</string>
     <string name="settingsAutomationFilterDiscordChannel">Kênh hoặc chủ đề (ID của nó hoặc liên kết đến nó)</string>
     <string name="settingsAutomationFilterDiscordFrom">Từ (ID của một thành viên hoặc lượt nhắc đến họ, để trống cho bất kỳ ai)</string>
     <string name="settingsAutomationFilterDiscordServer">Máy chủ (ID của nó hoặc liên kết đến một nơi trong đó, để trống cho mọi máy chủ)</string>
@@ -7399,6 +7399,7 @@
     <string name="settingsAutomationFirstMateGets">GM của bạn sẽ nhận</string>
     <string name="settingsAutomationFri">Th 6</string>
     <string name="settingsAutomationFriday">Thứ Sáu</string>
+    <string name="settingsAutomationGoOn">Tiếp tục việc mới</string>
     <string name="settingsAutomationHistory">Lịch sử</string>
     <string name="settingsAutomationInsert">Chèn</string>
     <string name="settingsAutomationInsertDetail">Chèn chi tiết lịch chạy</string>
@@ -7472,6 +7473,7 @@
     <string name="settingsAutomationPause">Tạm dừng</string>
     <string name="settingsAutomationPauseAll">Tạm dừng tất cả</string>
     <string name="settingsAutomationPickDateTime">Chọn ngày và giờ.</string>
+    <string name="settingsAutomationPickDay">Chọn ngày</string>
     <string name="settingsAutomationPickDays">Chọn ít nhất một ngày.</string>
     <string name="settingsAutomationPickEvent">Chọn sự kiện xảy ra.</string>
     <string name="settingsAutomationPickTime">Chọn giờ trong ngày.</string>
@@ -7518,7 +7520,7 @@
     <string name="settingsAutomationTimeTwice">Chỉ nhập mỗi giờ một lần.</string>
     <string name="settingsAutomationTimeZone">Múi giờ</string>
     <string name="settingsAutomationTimesApart">Giữ mỗi mốc giờ cách nhau ít nhất %1$s phút.</string>
-    <string name="settingsAutomationTitle">Tự động hóa</string>
+    <string name="settingsAutomationTitle">Việc tự động</string>
     <string name="settingsAutomationTue">Th 3</string>
     <string name="settingsAutomationTuesday">Thứ Ba</string>
     <string name="settingsAutomationTurnOn">Bật</string>
@@ -11532,6 +11534,8 @@
     <string name="uiCardTaskRecord">Hồ sơ tác vụ</string>
     <string name="uiCardViews">Chế độ xem</string>
     <string name="uiConsentNotNow">Để sau</string>
+    <string name="uiDayMonthAfter">Tháng sau</string>
+    <string name="uiDayMonthBefore">Tháng trước</string>
     <string name="uiFileViewerNextPage">Trang tiếp theo</string>
     <string name="uiFileViewerNotViewable">Tệp này không phải PDF, bản ghi, ảnh hay âm thanh mà trình xem hiển thị được. Hãy lưu để mở nó.</string>
     <string name="uiFileViewerPage">Trang %1$s trên %2$s</string>

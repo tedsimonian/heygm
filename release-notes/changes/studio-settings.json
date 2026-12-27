@@ -21,7 +21,7 @@
       "kind": "improvement",
       "area": "settings",
       "title": "Automatic jobs in one simple list",
-      "body": "Each job has a switch to turn it on or off. A job's page asks two things: when, and what your GM should do. The rest waits behind More options.",
+      "body": "Each job has a switch to turn it on or off. A job's page asks two things: when, and what your GM should do. You can type, talk or add files, and words you did not save yet are still there when you come back.",
       "picture": {
         "dark": "automatic-jobs-list-dark.webp",
         "light": "automatic-jobs-list-light.webp",

@@ -38,7 +38,7 @@ export function card(overrides: Partial<Card> & Pick<Card, "id" | "status">): Ca
 /** The lists a new profile keeps closed, opened: Tasks, Activity, and finished news on the stage. */
 export const LISTS_OPEN: Layout = {
   collapsedPanels: {},
-  hiddenPanels: { activity: false, now: false },
+  hiddenPanels: { activity: false, now: false, automation: false },
   placements: {},
   newsAsCards: true,
 };

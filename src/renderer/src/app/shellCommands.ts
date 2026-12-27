@@ -787,9 +787,19 @@ function openSettingsAt(
   );
 }
 
-/** Usage's Choose models: the Models board's heading in Settings → Intelligence. */
+/** Usage's Choose models: the Models board's heading in Settings → Intelligence, or, with no account to list models from, the GM's own model. */
 export function openCrewModels(): void {
-  openSettingsAt("subscriptions", '[aria-controls="fm-subs-models-panel"]');
+  void window.heygm.accounts
+    .list()
+    .catch(() => [])
+    .then((accounts) =>
+      openSettingsAt(
+        "subscriptions",
+        accounts.length > 0
+          ? '[aria-controls="fm-subs-models-panel"]'
+          : '[data-setting="firstmate-model"] select',
+      ),
+    );
 }
 
 /** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */

@@ -3712,7 +3712,7 @@
 "mergeButtonAfterFixing" = "修复错误后合并";
 "mergeButtonAnyway" = "仍然合并";
 "mergeButtonBatch" = "随下一批改动合并";
-"mergeButtonBranch" = "合并分支";
+"mergeButtonBranch" = "加入游戏";
 "mergeButtonFailedChecks" = "检查未通过仍合并";
 "mergeButtonNotNow" = "暂不";
 "mergeButtonOnceApproved" = "批准后合并";
@@ -4165,7 +4165,7 @@
 "panelRetry" = "重试";
 "panelSaidLineOpen" = "打开 %1$@";
 "panelSettingsAppearance" = "外观";
-"panelSettingsAutomation" = "自动化";
+"panelSettingsAutomation" = "自动任务";
 "panelSettingsCommunity" = "社区";
 "panelSettingsDevices" = "设备";
 "panelSettingsGeneral" = "通用";
@@ -4181,7 +4181,7 @@
 "panelStillWorking" = "仍在处理";
 "panelStoppedLine" = "这个面板停止绘制了。";
 "panelTitleActivity" = "动态";
-"panelTitleAutomation" = "自动化";
+"panelTitleAutomation" = "自动任务";
 "panelTitleBatches" = "批量拉取请求";
 "panelTitleKnowledge" = "知识";
 "panelTitleTasks" = "任务";
@@ -6593,7 +6593,6 @@
 "settingsAutomationComesWith" = "随 %1$@ 提供";
 "settingsAutomationCost" = "成本";
 "settingsAutomationCostOnce" = "运行一次，即 GM 的一轮。";
-"settingsAutomationDateAndTime" = "日期和时间";
 "settingsAutomationDelete" = "删除";
 "settingsAutomationDeleteForGood" = "永久删除";
 "settingsAutomationDeliveryCancelled" = "已取消";
@@ -6624,6 +6623,7 @@
 "settingsAutomationEventWorkflowRunFinished" = "工作流运行结束";
 "settingsAutomationEventWorkflowRunSucceeded" = "工作流运行成功";
 "settingsAutomationEventsPreview" = "- （每个到达事件的摘要）";
+"settingsAutomationFileNeedsPlace" = "任务稍后才运行，所以文件必须保存在这台电脑上。请先保存图片，再添加。";
 "settingsAutomationFilterDiscordChannel" = "频道或子区（其 ID 或指向它的链接）";
 "settingsAutomationFilterDiscordFrom" = "来自（成员 ID 或提及，留空表示任何人）";
 "settingsAutomationFilterDiscordServer" = "服务器（其 ID 或指向其中内容的链接，留空则为所有服务器）";
@@ -6649,6 +6649,7 @@
 "settingsAutomationFirstMateGets" = "你的 GM 会收到";
 "settingsAutomationFri" = "周五";
 "settingsAutomationFriday" = "星期五";
+"settingsAutomationGoOn" = "继续你的新任务";
 "settingsAutomationHistory" = "历史";
 "settingsAutomationInsert" = "插入";
 "settingsAutomationInsertDetail" = "插入计划详情";
@@ -6722,6 +6723,7 @@
 "settingsAutomationPause" = "暂停";
 "settingsAutomationPauseAll" = "全部暂停";
 "settingsAutomationPickDateTime" = "选择日期和时间。";
+"settingsAutomationPickDay" = "选择日期";
 "settingsAutomationPickDays" = "至少选择一天。";
 "settingsAutomationPickEvent" = "选择发生什么。";
 "settingsAutomationPickTime" = "选择一天中的时间。";
@@ -6759,7 +6761,7 @@
 "settingsAutomationTimeTwice" = "每个时间只能填写一次。";
 "settingsAutomationTimeZone" = "时区";
 "settingsAutomationTimesApart" = "每个时间与下一个时间至少相隔 %1$@ 分钟。";
-"settingsAutomationTitle" = "自动化";
+"settingsAutomationTitle" = "自动任务";
 "settingsAutomationTue" = "周二";
 "settingsAutomationTuesday" = "星期二";
 "settingsAutomationTurnOn" = "打开";
@@ -10476,6 +10478,8 @@
 "uiCardTaskRecord" = "任务记录";
 "uiCardViews" = "视图";
 "uiConsentNotNow" = "暂不";
+"uiDayMonthAfter" = "下个月";
+"uiDayMonthBefore" = "上个月";
 "uiFileViewerNextPage" = "下一页";
 "uiFileViewerNotViewable" = "这个文件不是查看器能显示的 PDF、录制内容、图片或声音。请保存后再打开。";
 "uiFileViewerPage" = "第 %1$@ 页，共 %2$@ 页";
