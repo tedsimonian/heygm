@@ -185,14 +185,22 @@ test("a game is played only after a yes from the keyboard, and each result says 
       const general = settingsSection(page, "general");
       const section = general.getByRole("region", { name: m.playtestSection() });
       await expect(settingRow(page, "playtest-latest")).toContainText(m.playtestPassed());
+      // Whether this computer has the Android emulator is not what is looked at here.
+      await app.evaluate((_electron, key) => {
+        const playtests = Reflect.get(globalThis, Symbol.for(key)) as object;
+        Reflect.set(Reflect.get(playtests, "options") as object, "android", async () => "missing");
+      }, PLAYTESTS.description ?? "");
       const look = section.getByRole("switch", { name: m.playtestLook() });
       await expect(look).not.toBeChecked();
       await pressKey(look, "Space");
       await expect(look).toBeChecked();
-      await expect(section.locator("summary").first()).toBeVisible();
+      const missing = section
+        .locator("summary")
+        .filter({ hasText: m.playtestMissingCount({ count: "" }).trim() });
+      await expect(missing).toBeVisible();
       await regionShot(section, evidence("settings.png"));
       // An engine that is not here says how to install it, from the keyboard too.
-      await pressKey(section.locator("summary").first(), "Enter");
+      await pressKey(missing, "Enter");
       const how = section.getByLabel(m.playtestHowLabel({ engine: "RPG Maker MZ" }));
       await pressKey(how, "Enter");
       await expect(section.locator('[data-engine-setup="rpgmaker"]')).toBeVisible();
@@ -202,6 +210,13 @@ test("a game is played only after a yes from the keyboard, and each result says 
         settingRow(page, "playtest-engine").filter({ hasText: "Defold" }),
         evidence("install.png"),
       );
+      if (["linux", "win32"].includes(process.platform)) {
+        const android = settingRow(page, "playtest-android");
+        const steps = m.playtestHowLabel({ engine: m.playtestAndroid() });
+        await pressKey(android.getByLabel(steps), "Enter");
+        await expect(android.locator('[data-engine-setup="android"] li')).toHaveCount(3);
+        await regionShot(android, evidence("android.png"));
+      }
       const again = section.getByRole("button", {
         name: m.playtestAskAgainLabel({ game: "Catch the drops" }),
       });
