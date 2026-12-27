@@ -2702,6 +2702,11 @@
 "gameMapLater" = "あとで";
 "gameMapShow" = "マップを表示";
 "gameMapTitle" = "ゲーム完成までの道";
+"gameMemoryEmpty" = "まだありません。2 つのゲームで同じ答えを選ぶと、覚えるかどうかを確認します。";
+"gameMemoryForgetLabel" = "この質問への答えを忘れる: %1$@";
+"gameMemorySuggest" = "前に選んだものを提案する";
+"gameMemoryTitle" = "次のゲームのために覚えていること";
+"gameMemoryUnreadable" = "ゲームについて覚えていることを読み取れなかったため、何も変更していません。";
 "gameMissingNote" = "このまま進めます。足りないものには印が残るので、あとで戻れます。";
 "gameMultiplayerNote" = "オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。";
 "gameMyPick" = "おすすめ";
@@ -2737,6 +2742,13 @@
 "gamePartRough" = "ゲームの核";
 "gamePartSize" = "大きさ";
 "gamePartYou" = "あなたについて";
+"gamePastForget" = "忘れる";
+"gamePastLast" = "%2$@ で選んだもの: %1$@";
+"gamePastRemember" = "覚える";
+"gamePastRemembered" = "これを次のゲームのために覚えています。いつでも変更できます。";
+"gamePastTwice" = "%1$@ でもこれを選びました。次のゲームのために覚えておきますか？";
+"gamePastUse" = "もう一度使う";
+"gamePastUsual" = "いつも選ぶもの: %1$@";
 "gamePathMissing" = "このプロジェクトには、まだゲームの計画がありません。";
 "gamePathNewer" = "このゲームの計画は新しい HeyGM で作られています。開くには HeyGM を更新してください。";
 "gamePathUnreadable" = "ファイル game/journey.json が壊れているため、変更していません。以前のコピーを復元してから、もう一度お試しください。";

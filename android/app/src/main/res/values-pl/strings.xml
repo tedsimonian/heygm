@@ -3329,6 +3329,11 @@
     <string name="gameMapLater">Będzie później</string>
     <string name="gameMapShow">Pokaż mapę</string>
     <string name="gameMapTitle">Droga do twojej gry</string>
+    <string name="gameMemoryEmpty">Jeszcze nic. Gdy w dwóch grach wybierzesz tę samą odpowiedź, zapytam, czy mam ją zapamiętać.</string>
+    <string name="gameMemoryForgetLabel">Zapomnij moją odpowiedź na: %1$s</string>
+    <string name="gameMemorySuggest">Podpowiadaj Twoje wcześniejsze wybory</string>
+    <string name="gameMemoryTitle">Co pamiętam dla Twoich następnych gier</string>
+    <string name="gameMemoryUnreadable">Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.</string>
     <string name="gameMissingNote">Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.</string>
     <string name="gameMultiplayerNote">Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.</string>
     <string name="gameMyPick">Moja propozycja</string>
@@ -3364,6 +3369,13 @@
     <string name="gamePartRough">Sedno gry</string>
     <string name="gamePartSize">Rozmiar</string>
     <string name="gamePartYou">O tobie</string>
+    <string name="gamePastForget">Zapomnij</string>
+    <string name="gamePastLast">W grze %2$s Twój wybór to: %1$s</string>
+    <string name="gamePastRemember">Zapamiętaj</string>
+    <string name="gamePastRemembered">Pamiętam to dla Twoich następnych gier. Nadal możesz to zmienić.</string>
+    <string name="gamePastTwice">Tak samo było w grze %1$s. Czy mam to zapamiętać dla Twoich następnych gier?</string>
+    <string name="gamePastUse">Użyj ponownie</string>
+    <string name="gamePastUsual">Zwykle wybierasz: %1$s</string>
     <string name="gamePathMissing">Ten projekt nie ma jeszcze planu gry.</string>
     <string name="gamePathNewer">Ten plan gry powstał w nowszym HeyGM. Zaktualizuj HeyGM, żeby go otworzyć.</string>
     <string name="gamePathUnreadable">Plik game/journey.json jest uszkodzony, więc nic w nim nie zmieniam. Przywróć starszą kopię i spróbuj ponownie.</string>

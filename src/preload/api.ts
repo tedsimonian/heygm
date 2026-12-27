@@ -259,6 +259,9 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:start", () => invoke("inf:game:start", repoId, spec)),
       change: (repoId, change) =>
         readableRequest("inf:game:change", () => invoke("inf:game:change", repoId, change)),
+      memory: () => readableRequest("inf:game:memory", () => invoke("inf:game:memory")),
+      remember: (change) =>
+        readableRequest("inf:game:remember", () => invoke("inf:game:remember", change)),
       firstVersion: (repoId) =>
         readableRequest("inf:game:first-version", () => invoke("inf:game:first-version", repoId)),
       addPicture: (repoId, path, mine) =>

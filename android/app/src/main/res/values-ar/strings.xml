@@ -3537,6 +3537,11 @@
     <string name="gameMapLater">يأتي لاحقًا</string>
     <string name="gameMapShow">إظهار الخريطة</string>
     <string name="gameMapTitle">الطريق إلى لعبتك</string>
+    <string name="gameMemoryEmpty">لا شيء بعد. عندما تختار الإجابة نفسها في لعبتين، سأسألك إن كان عليّ تذكّرها.</string>
+    <string name="gameMemoryForgetLabel">نسيان إجابتي عن: %1$s</string>
+    <string name="gameMemorySuggest">اقتراح ما اخترته سابقًا</string>
+    <string name="gameMemoryTitle">ما أتذكّره لألعابك القادمة</string>
+    <string name="gameMemoryUnreadable">تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.</string>
     <string name="gameMissingNote">يمكنك المتابعة. يبقى الناقص معلَّمًا لتعود إليه لاحقًا.</string>
     <string name="gameMultiplayerNote">اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.</string>
     <string name="gameMyPick">اقتراحي</string>
@@ -3572,6 +3577,13 @@
     <string name="gamePartRough">جوهر اللعبة</string>
     <string name="gamePartSize">الحجم</string>
     <string name="gamePartYou">عنك</string>
+    <string name="gamePastForget">انسَه</string>
+    <string name="gamePastLast">في %2$s اخترت: %1$s</string>
+    <string name="gamePastRemember">تذكّره</string>
+    <string name="gamePastRemembered">أتذكّر هذا لألعابك القادمة. ما زال بإمكانك تغييره.</string>
+    <string name="gamePastTwice">اخترت هذا في %1$s أيضًا. هل أتذكّره لألعابك القادمة؟</string>
+    <string name="gamePastUse">استخدامه مجددًا</string>
+    <string name="gamePastUsual">ما تختاره عادةً: %1$s</string>
     <string name="gamePathMissing">لا توجد خطة لعبة لهذا المشروع بعد.</string>
     <string name="gamePathNewer">أُنشئت خطة اللعبة هذه بإصدار أحدث من HeyGM. حدّث HeyGM لفتحها.</string>
     <string name="gamePathUnreadable">الملف game/journey.json تالف، لذلك لم أغيّره. استعد نسخة أقدم ثم حاول مرة أخرى.</string>

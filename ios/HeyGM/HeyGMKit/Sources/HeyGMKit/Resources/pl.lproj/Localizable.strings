@@ -2702,6 +2702,11 @@
 "gameMapLater" = "Będzie później";
 "gameMapShow" = "Pokaż mapę";
 "gameMapTitle" = "Droga do twojej gry";
+"gameMemoryEmpty" = "Jeszcze nic. Gdy w dwóch grach wybierzesz tę samą odpowiedź, zapytam, czy mam ją zapamiętać.";
+"gameMemoryForgetLabel" = "Zapomnij moją odpowiedź na: %1$@";
+"gameMemorySuggest" = "Podpowiadaj Twoje wcześniejsze wybory";
+"gameMemoryTitle" = "Co pamiętam dla Twoich następnych gier";
+"gameMemoryUnreadable" = "Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.";
 "gameMissingNote" = "Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.";
 "gameMultiplayerNote" = "Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.";
 "gameMyPick" = "Moja propozycja";
@@ -2737,6 +2742,13 @@
 "gamePartRough" = "Sedno gry";
 "gamePartSize" = "Rozmiar";
 "gamePartYou" = "O tobie";
+"gamePastForget" = "Zapomnij";
+"gamePastLast" = "W grze %2$@ Twój wybór to: %1$@";
+"gamePastRemember" = "Zapamiętaj";
+"gamePastRemembered" = "Pamiętam to dla Twoich następnych gier. Nadal możesz to zmienić.";
+"gamePastTwice" = "Tak samo było w grze %1$@. Czy mam to zapamiętać dla Twoich następnych gier?";
+"gamePastUse" = "Użyj ponownie";
+"gamePastUsual" = "Zwykle wybierasz: %1$@";
 "gamePathMissing" = "Ten projekt nie ma jeszcze planu gry.";
 "gamePathNewer" = "Ten plan gry powstał w nowszym HeyGM. Zaktualizuj HeyGM, żeby go otworzyć.";
 "gamePathUnreadable" = "Plik game/journey.json jest uszkodzony, więc nic w nim nie zmieniam. Przywróć starszą kopię i spróbuj ponownie.";

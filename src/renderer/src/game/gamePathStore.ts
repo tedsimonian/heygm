@@ -1,4 +1,5 @@
 import type { EngineChoice, GameWay } from "@shared/game/answers";
+import type { GameMemory, GameMemoryChange } from "@shared/game/pastChoices";
 import {
   type GameListing,
   type GameView,
@@ -25,6 +26,8 @@ export type PathPlace = { step: PathStepId; question: QuestionId | null };
 export type GamePathState = {
   /** The games with a path, null until read. */
   games: GameListing[] | null;
+  /** What the person asked to remember; null until read, and from a home that keeps none. */
+  memory: GameMemory | null;
   /** The game that is open, null on the first screen. */
   game: GameView | null;
   place: PathPlace;
@@ -37,6 +40,7 @@ export type GamePathState = {
 
 export const useGamePath = create<GamePathState>()(() => ({
   games: null,
+  memory: null,
   game: null,
   place: { step: "idea", question: null },
   map: false,
@@ -85,7 +89,12 @@ export const closeMap = (): void => set({ map: false });
 
 export async function readGames(): Promise<void> {
   try {
-    set({ games: await window.heygm.game.list() });
+    const [games, memory] = await Promise.all([
+      window.heygm.game.list(),
+      // Without it every question is asked as in a first game.
+      window.heygm.game.memory().catch(() => null),
+    ]);
+    set({ games, memory });
   } catch (caught) {
     set({ games: [], error: refusal(caught, m.gameLoadFailed()) });
   }
@@ -166,6 +175,12 @@ export async function changeGame(change: PathChange): Promise<boolean> {
   if (!saved) return false;
   if (read().game?.repoId === saved.repoId) set({ game: saved });
   return true;
+}
+
+/** Remembers or forgets choices for the next games. */
+export async function changeMemory(change: GameMemoryChange): Promise<void> {
+  const memory = await run(m.gameSaveFailed(), () => window.heygm.game.remember(change));
+  if (memory) set({ memory });
 }
 
 /** The question after or before the one shown; the step's end after the last. */

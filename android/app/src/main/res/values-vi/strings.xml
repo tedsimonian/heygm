@@ -3017,6 +3017,11 @@
     <string name="gameMapLater">Đến sau</string>
     <string name="gameMapShow">Hiện bản đồ</string>
     <string name="gameMapTitle">Con đường đến trò chơi của bạn</string>
+    <string name="gameMemoryEmpty">Chưa có gì. Khi bạn chọn cùng một câu trả lời trong hai trò chơi, tôi sẽ hỏi có nên nhớ nó không.</string>
+    <string name="gameMemoryForgetLabel">Quên câu trả lời của tôi cho: %1$s</string>
+    <string name="gameMemorySuggest">Gợi ý những gì bạn từng chọn</string>
+    <string name="gameMemoryTitle">Những gì tôi nhớ cho các trò chơi sau của bạn</string>
+    <string name="gameMemoryUnreadable">Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.</string>
     <string name="gameMissingNote">Bạn có thể đi tiếp. Phần còn thiếu vẫn được đánh dấu để bạn quay lại sau.</string>
     <string name="gameMultiplayerNote">Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.</string>
     <string name="gameMyPick">Gợi ý của tôi</string>
@@ -3052,6 +3057,13 @@
     <string name="gamePartRough">Phần cốt lõi</string>
     <string name="gamePartSize">Quy mô</string>
     <string name="gamePartYou">Về bạn</string>
+    <string name="gamePastForget">Quên đi</string>
+    <string name="gamePastLast">Trong %2$s bạn đã chọn: %1$s</string>
+    <string name="gamePastRemember">Ghi nhớ</string>
+    <string name="gamePastRemembered">Tôi nhớ điều này cho các trò chơi sau của bạn. Bạn vẫn có thể đổi.</string>
+    <string name="gamePastTwice">Bạn cũng đã chọn điều này trong %1$s. Tôi có nên nhớ nó cho các trò chơi sau không?</string>
+    <string name="gamePastUse">Dùng lại</string>
+    <string name="gamePastUsual">Bạn thường chọn: %1$s</string>
     <string name="gamePathMissing">Dự án này chưa có kế hoạch trò chơi.</string>
     <string name="gamePathNewer">Kế hoạch trò chơi này do bản HeyGM mới hơn tạo ra. Hãy cập nhật HeyGM để mở.</string>
     <string name="gamePathUnreadable">Tệp game/journey.json bị hỏng nên tôi không thay đổi nó. Hãy khôi phục bản cũ hơn rồi thử lại.</string>

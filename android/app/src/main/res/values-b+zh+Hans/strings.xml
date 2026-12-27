@@ -3017,6 +3017,11 @@
     <string name="gameMapLater">稍后</string>
     <string name="gameMapShow">显示地图</string>
     <string name="gameMapTitle">通往你的游戏之路</string>
+    <string name="gameMemoryEmpty">还没有。当你在两个游戏中选了相同的答案时，我会问你要不要记住。</string>
+    <string name="gameMemoryForgetLabel">忘记我对此问题的回答：%1$s</string>
+    <string name="gameMemorySuggest">建议你以前选过的答案</string>
+    <string name="gameMemoryTitle">我为你以后的游戏记住的内容</string>
+    <string name="gameMemoryUnreadable">我无法读取为你的游戏记住的内容，所以没有做任何更改。</string>
     <string name="gameMissingNote">你可以继续。缺少的部分会保留标记，方便你以后回来。</string>
     <string name="gameMultiplayerNote">和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。</string>
     <string name="gameMyPick">我的推荐</string>
@@ -3052,6 +3057,13 @@
     <string name="gamePartRough">游戏核心</string>
     <string name="gamePartSize">规模</string>
     <string name="gamePartYou">关于你</string>
+    <string name="gamePastForget">忘记</string>
+    <string name="gamePastLast">你在 %2$s 中选了：%1$s</string>
+    <string name="gamePastRemember">记住</string>
+    <string name="gamePastRemembered">我会为你以后的游戏记住这个选择。你仍然可以更改。</string>
+    <string name="gamePastTwice">你在 %1$s 中也选了这个。要我为你以后的游戏记住它吗？</string>
+    <string name="gamePastUse">再次使用</string>
+    <string name="gamePastUsual">你通常选：%1$s</string>
     <string name="gamePathMissing">这个项目还没有游戏计划。</string>
     <string name="gamePathNewer">这份游戏计划由更新版本的 HeyGM 创建。请更新 HeyGM 后再打开。</string>
     <string name="gamePathUnreadable">文件 game/journey.json 已损坏，所以我没有改动它。请恢复较早的副本，然后重试。</string>
