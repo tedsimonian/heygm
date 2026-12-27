@@ -117,6 +117,7 @@ export { TaskStatusMark } from "./core/TaskStatusMark";
 // The many-line field a panel sends from with ⌘Enter, Input's sibling (#429).
 export { TextArea, type TextAreaProps } from "./core/TextArea";
 export { useMinute } from "./core/useMinute";
+export { ViewControls } from "./core/ViewControls";
 export { focusWithRing } from "./focus";
 // The parts of a game's editors (docs/game-editors.md), for a panel made of code.
 export { Collection, type CollectionProps } from "./game/Collection";

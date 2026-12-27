@@ -158,8 +158,5 @@
   "editorWontOpen": "Não abre",
   "editorWontOpenBody": "Algo que ele mostra não está mais onde estava no seu jogo. Seu jogo está bem, e nada se perdeu.",
   "editorWontOpenTitle": "{editor} não abre",
-  "editorYes": "sim",
-  "editorZoomAll": "Ajustar à tela",
-  "editorZoomIn": "Aproximar",
-  "editorZoomOut": "Afastar"
+  "editorYes": "sim"
 }

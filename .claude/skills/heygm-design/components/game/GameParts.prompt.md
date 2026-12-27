@@ -6,6 +6,7 @@ Buttons carry words; only − and + on a map's row or column, × on a tree's lin
 Color never says a thing alone: a taken point has a thick edge and the points used are counted, a one-way line has an arrow, a map's tile has its name.
 Every part works from the keyboard: a drawing is one Tab stop, the arrow keys walk its points or tiles, and Enter or Space acts; Alt with an arrow moves a tree's point, J starts a line to another, Shift+F10 opens a map's rows and columns, and up and down change a curve's bar.
 What a pointer finds by resting on it follows drawing apps such as Miro: dots on a point's edge to drag a line from, a × on a line, + and − at the row and column under it, with the change shown before the press.
+A tree is moved and zoomed like every view (`components/core/ViewControls.prompt.md`), except that the arrows walk its points; a map always shows whole.
 `properties` lets the person add, rename, switch off and remove the fields themselves, in a `QuestionSheet`; leave it out where the owner cannot keep them.
 Words are the ones players use: cooldown, range, drop chance, never a phrase that explains them.
 Styles are inline and use tokens alone, because a panel's page has no stylesheet of the app's.

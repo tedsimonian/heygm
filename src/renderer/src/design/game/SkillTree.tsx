@@ -22,7 +22,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
-import { IconButton } from "../core/IconButton";
+import { ViewControls } from "../core/ViewControls";
 import { blankRecord } from "./Collection";
 import { GameRecord } from "./GameField";
 import type { PropertyEdits } from "./Properties";
@@ -112,6 +112,9 @@ function around(
   return { w, x: (left + right - w) / 2, y: (top + bottom - w / shape) / 2 };
 }
 
+/** What one press of a key or a button zooms, and a double click. */
+const STEP = 1.4;
+
 /** Points joined by lines, to move, join and edit, or to try a build on. */
 export function SkillTree({
   value,
@@ -169,9 +172,31 @@ export function SkillTree({
   const called = (point: TreePoint) => textOf(valueAt(point.value, placeOf(name))) || point.id;
   // A tree with pictures or sizes is drawn as circles; a plain one as cards with a name and a cost.
   const cards = !picture && !size;
-  // Cards hold their own names, so a tree of them needs less room at its edges.
-  const shown =
-    view ?? around(points, gap, shape, cards ? { x: half + gap * 0.2, y: gap * 0.45 } : undefined);
+  // At rest the whole tree fits. Cards hold their own names, so they need less room at the edges.
+  // It holds still while something is dragged, so the ground never moves under the hand.
+  const fit = useRef<View | null>(null);
+  if (!drag || !fit.current)
+    fit.current = around(
+      points,
+      gap,
+      shape,
+      cards ? { x: half + gap * 0.2, y: gap * 0.45 } : undefined,
+    );
+  const rest = fit.current;
+  /** The view a move leaves: never further out than the whole tree, and never off its edges. */
+  const look = (to: View) => {
+    const w = clamp(to.w, Math.min(gap * 2, rest.w), rest.w);
+    setView(
+      w > rest.w * 0.998
+        ? null
+        : {
+            w,
+            x: clamp(to.x, rest.x, rest.x + rest.w - w),
+            y: clamp(to.y, rest.y, rest.y + (rest.w - w) / shape),
+          },
+    );
+  };
+  const shown = view ?? rest;
   const height = shown.w / shape;
 
   useEffect(() => {
@@ -187,9 +212,9 @@ export function SkillTree({
 
   /** Zooms about a place on the drawing, so what is under the pointer stays there. */
   const zoom = (times: number, about = { x: shown.x + shown.w / 2, y: shown.y + height / 2 }) => {
-    const w = clamp(shown.w * times, gap * 2, around(points, gap, shape).w * 3);
+    const w = clamp(shown.w * times, Math.min(gap * 2, rest.w), rest.w);
     const by = w / shown.w;
-    setView({ w, x: about.x - (about.x - shown.x) * by, y: about.y - (about.y - shown.y) * by });
+    look({ w, x: about.x - (about.x - shown.x) * by, y: about.y - (about.y - shown.y) * by });
   };
   const placeUnder = (event: { clientX: number; clientY: number }) => {
     const box = svg.current?.getBoundingClientRect();
@@ -405,17 +430,6 @@ export function SkillTree({
             setJoiningId(null);
           }}
         />
-        <span style={row("var(--space-1)")}>
-          <IconButton label={m.editorZoomOut()} size={28} onClick={() => zoom(1.25)}>
-            −
-          </IconButton>
-          <IconButton label={m.editorZoomIn()} size={28} onClick={() => zoom(0.8)}>
-            +
-          </IconButton>
-          <Button size="sm" variant="ghost" onClick={() => setView(null)}>
-            {m.editorZoomAll()}
-          </Button>
-        </span>
         {mode === "edit" && (
           <span style={{ marginInlineStart: "auto" }}>
             <Button size="sm" variant="secondary" onClick={() => add()}>
@@ -425,257 +439,292 @@ export function SkillTree({
         )}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)" }}>
-        {/* biome-ignore lint/a11y/useSemanticElements: a drawing whose points are the controls */}
-        <svg
-          ref={svg}
-          role="group"
-          aria-label={mode === "try" ? m.editorTreeTry() : m.editorTreeEdit()}
-          viewBox={`${shown.x} ${shown.y} ${shown.w} ${height}`}
-          style={{
-            ...frame,
-            // Dots like graph paper, so it reads as ground to move things on.
-            background:
-              "radial-gradient(var(--bg-3) 1.5px, transparent 1.6px) 0 0 / 20px 20px, var(--bg-1)",
-            flex: "99 1 340px",
-            minWidth: 0,
-            height: "min(62vh, 640px)",
-            minHeight: 320,
-            touchAction: "none",
-            cursor: drag?.of === "view" ? "grabbing" : "grab",
-          }}
-          onPointerDown={(event) => {
-            moved.current = false;
-            setDrag({ of: "view", from: shown, px: event.clientX, py: event.clientY });
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }}
-          onPointerMove={(event) => {
-            if (!drag) return;
-            if (drag.of === "view") {
-              const by = shown.w / event.currentTarget.getBoundingClientRect().width;
-              const [dx, dy] = [event.clientX - drag.px, event.clientY - drag.py];
-              if (Math.hypot(dx, dy) > 3) moved.current = true;
-              if (moved.current)
-                setView({ ...drag.from, x: drag.from.x - dx * by, y: drag.from.y - dy * by });
-              return;
-            }
-            const at = placeUnder(event);
-            if (drag.of === "line") {
-              setDrag({ ...drag, ...at });
-              return;
-            }
-            const [x, y] = [at.x - drag.dx, at.y - drag.dy];
-            if (Math.hypot(x - drag.x, y - drag.y) > gap * 0.04) moved.current = true;
-            if (moved.current) setDrag({ ...drag, x: tidy(x), y: tidy(y) });
-          }}
-          onPointerUp={() => {
-            const point = drag?.of === "point" ? byId.get(drag.id) : undefined;
-            if (point && moved.current) move(point, point.x, point.y);
-            else if (drag?.of === "line" && pulled) {
-              if (target) join(pulled, target);
-              // Let go on empty ground, the line makes a point there; beside its own, nothing.
-              else if (Math.hypot(drag.x - pulled.x, drag.y - pulled.y) > gap * 0.5)
-                add(pulled, drag);
-            } else if (drag?.of === "view" && !moved.current) {
-              setChosenId(null);
-              setJoiningId(null);
-            }
-            setDrag(null);
-          }}
-          onPointerCancel={() => setDrag(null)}
-        >
-          {linesOf(points, oneWay).map(lineOf)}
-          {pulled && drag?.of === "line" && (
-            <line
-              x1={pulled.x}
-              y1={pulled.y}
-              x2={target?.x ?? drag.x}
-              y2={target?.y ?? drag.y}
-              stroke="var(--hot)"
-              strokeWidth={gap * 0.04}
-              strokeDasharray={target ? undefined : `${gap * 0.1} ${gap * 0.07}`}
-              style={{ pointerEvents: "none" }}
-            />
-          )}
-          {points.map((point) => {
-            const r = radiusOf(point);
-            const reach = reachOf(point);
-            const lit =
-              mode === "try"
-                ? taken.has(point.id)
-                : point.id === (target ?? chosen)?.id || point.id === joiningId;
-            const dots =
-              mode === "edit" && !drag && (over === point.id || (!over && point.id === chosen?.id));
-            return (
-              // biome-ignore lint/a11y/useSemanticElements: a point on a drawing has no element of its own
-              <g
-                key={point.id}
-                role="button"
-                data-point={point.id}
-                tabIndex={point.id === stop ? 0 : -1}
-                aria-label={called(point)}
-                aria-pressed={lit}
-                aria-keyshortcuts={mode === "edit" ? "J Delete" : undefined}
-                style={{ cursor: "pointer", outline: "none" }}
-                onPointerEnter={() => setOver(point.id)}
-                onPointerLeave={() => setOver(null)}
-                onFocus={(event) => {
-                  if (!event.target.matches(":focus-visible")) return;
-                  setChosenId(point.id);
-                  setFocusId(point.id);
-                }}
-                onBlur={() => setFocusId(null)}
-                onPointerDown={(event) => {
-                  event.stopPropagation();
-                  moved.current = false;
-                  if (mode === "try") return;
-                  const from = joiningId === null ? undefined : byId.get(joiningId);
-                  if (from && from.id !== point.id) {
-                    join(from, point);
-                    setJoiningId(null);
-                    return;
-                  }
-                  const at = placeUnder(event);
-                  svg.current?.setPointerCapture(event.pointerId);
-                  setChosenId(point.id);
-                  if ((event.target as Element).closest("[data-dot]")) {
-                    setDrag({ of: "line", id: point.id, ...at });
-                    return;
-                  }
-                  setDrag({
-                    of: "point",
-                    id: point.id,
-                    dx: at.x - point.x,
-                    dy: at.y - point.y,
-                    x: point.x,
-                    y: point.y,
-                  });
-                }}
-                onClick={() => {
-                  if (mode === "try") press(point);
-                }}
-                onKeyDown={(event) => {
-                  if (event.metaKey || event.ctrlKey) return;
-                  const joining = joiningId === null ? undefined : byId.get(joiningId);
-                  if (joining && (event.key === "Enter" || event.key === "Escape")) {
-                    if (event.key === "Enter") join(joining, point);
-                    setJoiningId(null);
-                    event.preventDefault();
+        <div style={{ position: "relative", display: "grid", flex: "99 1 340px", minWidth: 0 }}>
+          {/* biome-ignore lint/a11y/useSemanticElements: a drawing whose points are the controls */}
+          <svg
+            ref={svg}
+            role="group"
+            aria-label={mode === "try" ? m.editorTreeTry() : m.editorTreeEdit()}
+            viewBox={`${shown.x} ${shown.y} ${shown.w} ${height}`}
+            style={{
+              ...frame,
+              // Dots like graph paper, so it reads as ground to move things on.
+              background:
+                "radial-gradient(var(--bg-3) 1.5px, transparent 1.6px) 0 0 / 20px 20px, var(--bg-1)",
+              width: "100%",
+              boxSizing: "border-box",
+              height: "min(62vh, 640px)",
+              minHeight: 320,
+              touchAction: "none",
+              cursor: drag?.of === "view" ? "grabbing" : "grab",
+            }}
+            onPointerDown={(event) => {
+              moved.current = false;
+              setDrag({ of: "view", from: shown, px: event.clientX, py: event.clientY });
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }}
+            onPointerMove={(event) => {
+              if (!drag) return;
+              if (drag.of === "view") {
+                const by = shown.w / event.currentTarget.getBoundingClientRect().width;
+                const [dx, dy] = [event.clientX - drag.px, event.clientY - drag.py];
+                if (Math.hypot(dx, dy) > 3) moved.current = true;
+                if (moved.current)
+                  look({ ...drag.from, x: drag.from.x - dx * by, y: drag.from.y - dy * by });
+                return;
+              }
+              const at = placeUnder(event);
+              if (drag.of === "line") {
+                setDrag({ ...drag, ...at });
+                return;
+              }
+              const [x, y] = [at.x - drag.dx, at.y - drag.dy];
+              if (Math.hypot(x - drag.x, y - drag.y) > gap * 0.04) moved.current = true;
+              if (moved.current) setDrag({ ...drag, x: tidy(x), y: tidy(y) });
+            }}
+            onPointerUp={() => {
+              const point = drag?.of === "point" ? byId.get(drag.id) : undefined;
+              if (point && moved.current) move(point, point.x, point.y);
+              else if (drag?.of === "line" && pulled) {
+                if (target) join(pulled, target);
+                // Let go on empty ground, the line makes a point there; beside its own, nothing.
+                else if (Math.hypot(drag.x - pulled.x, drag.y - pulled.y) > gap * 0.5)
+                  add(pulled, drag);
+              } else if (drag?.of === "view" && !moved.current) {
+                setChosenId(null);
+                setJoiningId(null);
+              }
+              setDrag(null);
+            }}
+            onPointerCancel={() => setDrag(null)}
+            onDoubleClick={(event) => {
+              if (!(event.target as Element).closest("[data-point], [data-line]"))
+                zoom(1 / STEP, placeUnder(event));
+            }}
+            onKeyDown={(event) => {
+              if (event.metaKey || event.ctrlKey || event.altKey) return;
+              if (event.key === "+" || event.key === "=") zoom(1 / STEP);
+              else if (event.key === "-") zoom(STEP);
+              else if (event.key === "0") setView(null);
+              else return;
+              event.preventDefault();
+            }}
+          >
+            {linesOf(points, oneWay).map(lineOf)}
+            {pulled && drag?.of === "line" && (
+              <line
+                x1={pulled.x}
+                y1={pulled.y}
+                x2={target?.x ?? drag.x}
+                y2={target?.y ?? drag.y}
+                stroke="var(--hot)"
+                strokeWidth={gap * 0.04}
+                strokeDasharray={target ? undefined : `${gap * 0.1} ${gap * 0.07}`}
+                style={{ pointerEvents: "none" }}
+              />
+            )}
+            {points.map((point) => {
+              const r = radiusOf(point);
+              const reach = reachOf(point);
+              const lit =
+                mode === "try"
+                  ? taken.has(point.id)
+                  : point.id === (target ?? chosen)?.id || point.id === joiningId;
+              const dots =
+                mode === "edit" &&
+                !drag &&
+                (over === point.id || (!over && point.id === chosen?.id));
+              return (
+                // biome-ignore lint/a11y/useSemanticElements: a point on a drawing has no element of its own
+                <g
+                  key={point.id}
+                  role="button"
+                  data-point={point.id}
+                  tabIndex={point.id === stop ? 0 : -1}
+                  aria-label={called(point)}
+                  aria-pressed={lit}
+                  aria-keyshortcuts={mode === "edit" ? "J Delete" : undefined}
+                  style={{ cursor: "pointer", outline: "none" }}
+                  onPointerEnter={() => setOver(point.id)}
+                  onPointerLeave={() => setOver(null)}
+                  onFocus={(event) => {
+                    if (!event.target.matches(":focus-visible")) return;
+                    setChosenId(point.id);
+                    setFocusId(point.id);
+                  }}
+                  onBlur={() => setFocusId(null)}
+                  onPointerDown={(event) => {
                     event.stopPropagation();
-                    return;
-                  }
-                  const to = (
-                    {
-                      ArrowLeft: [-1, 0],
-                      ArrowRight: [1, 0],
-                      ArrowUp: [0, -1],
-                      ArrowDown: [0, 1],
-                    } as const
-                  )[event.key];
-                  if (to && event.altKey && mode === "edit")
-                    move(point, point.x + to[0] * snap, point.y + to[1] * snap);
-                  else if (to) {
-                    const next = towards(points, point, to);
-                    if (next) focusOn(next);
-                  } else if (event.key === "Enter" || event.key === " ") press(point);
-                  else if (event.key === "Delete" && mode === "edit") remove(point);
-                  else if (event.key.toLowerCase() === "j" && mode === "edit" && !event.altKey)
-                    setJoiningId(point.id);
-                  else return;
-                  event.preventDefault();
-                }}
-              >
-                <title>{called(point)}</title>
-                {focusId === point.id && (
-                  <rect
-                    x={point.x - reach.x - gap * 0.07}
-                    y={point.y - reach.y - gap * 0.07}
-                    width={2 * reach.x + gap * 0.14}
-                    height={2 * reach.y + gap * 0.14}
-                    rx={gap * 0.14}
-                    fill="none"
-                    stroke="var(--hot)"
-                    strokeWidth={gap * 0.03}
-                  />
-                )}
-                {cards ? (
-                  <PointCard
-                    x={point.x}
-                    y={point.y}
-                    half={(half * 100) / gap}
-                    scale={gap / 100}
-                    name={named || lit ? called(point) : ""}
-                    under={named || lit ? priceOf(point) : ""}
-                    lit={lit}
-                  />
-                ) : (
-                  <>
-                    <circle
-                      data-face=""
-                      cx={point.x}
-                      cy={point.y}
-                      r={r}
-                      fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
-                      stroke={
-                        lit ? "var(--accent)" : point.start ? "var(--fg-1)" : "var(--control-edge)"
-                      }
-                      strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
+                    moved.current = false;
+                    if (mode === "try") return;
+                    const from = joiningId === null ? undefined : byId.get(joiningId);
+                    if (from && from.id !== point.id) {
+                      join(from, point);
+                      setJoiningId(null);
+                      return;
+                    }
+                    const at = placeUnder(event);
+                    svg.current?.setPointerCapture(event.pointerId);
+                    setChosenId(point.id);
+                    if ((event.target as Element).closest("[data-dot]")) {
+                      setDrag({ of: "line", id: point.id, ...at });
+                      return;
+                    }
+                    setDrag({
+                      of: "point",
+                      id: point.id,
+                      dx: at.x - point.x,
+                      dy: at.y - point.y,
+                      x: point.x,
+                      y: point.y,
+                    });
+                  }}
+                  onClick={() => {
+                    if (mode === "try") press(point);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.metaKey || event.ctrlKey) return;
+                    const joining = joiningId === null ? undefined : byId.get(joiningId);
+                    if (joining && (event.key === "Enter" || event.key === "Escape")) {
+                      if (event.key === "Enter") join(joining, point);
+                      setJoiningId(null);
+                      event.preventDefault();
+                      event.stopPropagation();
+                      return;
+                    }
+                    const to = (
+                      {
+                        ArrowLeft: [-1, 0],
+                        ArrowRight: [1, 0],
+                        ArrowUp: [0, -1],
+                        ArrowDown: [0, 1],
+                      } as const
+                    )[event.key];
+                    if (to && event.altKey && mode === "edit")
+                      move(point, point.x + to[0] * snap, point.y + to[1] * snap);
+                    else if (to) {
+                      const next = towards(points, point, to);
+                      if (next) focusOn(next);
+                    } else if (event.key === "Enter" || event.key === " ") press(point);
+                    else if (event.key === "Delete" && mode === "edit") remove(point);
+                    else if (event.key.toLowerCase() === "j" && mode === "edit" && !event.altKey)
+                      setJoiningId(point.id);
+                    else return;
+                    event.preventDefault();
+                  }}
+                >
+                  <title>{called(point)}</title>
+                  {focusId === point.id && (
+                    <rect
+                      x={point.x - reach.x - gap * 0.07}
+                      y={point.y - reach.y - gap * 0.07}
+                      width={2 * reach.x + gap * 0.14}
+                      height={2 * reach.y + gap * 0.14}
+                      rx={gap * 0.14}
+                      fill="none"
+                      stroke="var(--hot)"
+                      strokeWidth={gap * 0.03}
                     />
-                    <PointFace
-                      path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
-                      letter={[...called(point)][0]?.toUpperCase() ?? ""}
-                      read={readPicture}
+                  )}
+                  {cards ? (
+                    <PointCard
                       x={point.x}
                       y={point.y}
-                      r={r}
-                      lit={mode === "try" && lit}
+                      half={(half * 100) / gap}
+                      scale={gap / 100}
+                      name={named || lit ? called(point) : ""}
+                      under={named || lit ? priceOf(point) : ""}
+                      lit={lit}
                     />
-                    {(named || lit) && (
-                      <text
+                  ) : (
+                    <>
+                      <circle
+                        data-face=""
+                        cx={point.x}
+                        cy={point.y}
+                        r={r}
+                        fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
+                        stroke={
+                          lit
+                            ? "var(--accent)"
+                            : point.start
+                              ? "var(--fg-1)"
+                              : "var(--control-edge)"
+                        }
+                        strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
+                      />
+                      <PointFace
+                        path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
+                        letter={[...called(point)][0]?.toUpperCase() ?? ""}
+                        read={readPicture}
                         x={point.x}
-                        y={point.y + r + gap * 0.17}
-                        textAnchor="middle"
-                        fontSize={gap * 0.13}
-                        fill="var(--fg-1)"
-                        // An edge of the ground's own color, so a line behind the name never crosses it.
-                        stroke="var(--bg-1)"
-                        strokeWidth={gap * 0.05}
-                        style={{ paintOrder: "stroke", pointerEvents: "none", userSelect: "none" }}
-                      >
-                        {called(point)}
-                      </text>
-                    )}
-                  </>
-                )}
-                {dots &&
-                  [0, 1, 2, 3].map((turn) => {
-                    const [dx, dy] = [
-                      Math.cos((turn * Math.PI) / 2),
-                      Math.sin((turn * Math.PI) / 2),
-                    ];
-                    return (
-                      <g key={turn} data-dot="" style={{ cursor: "crosshair" }}>
-                        <title>{m.editorTreeDot()}</title>
-                        <circle
-                          cx={point.x + dx * reach.x}
-                          cy={point.y + dy * reach.y}
-                          r={gap * 0.12}
-                          fill="transparent"
-                        />
-                        <circle
-                          cx={point.x + dx * reach.x}
-                          cy={point.y + dy * reach.y}
-                          r={gap * 0.06}
-                          fill="var(--hot)"
-                          stroke="var(--bg-0)"
-                          strokeWidth={gap * 0.02}
-                        />
-                      </g>
-                    );
-                  })}
-              </g>
-            );
-          })}
-        </svg>
+                        y={point.y}
+                        r={r}
+                        lit={mode === "try" && lit}
+                      />
+                      {(named || lit) && (
+                        <text
+                          x={point.x}
+                          y={point.y + r + gap * 0.17}
+                          textAnchor="middle"
+                          fontSize={gap * 0.13}
+                          fill="var(--fg-1)"
+                          // An edge of the ground's own color, so a line behind the name never crosses it.
+                          stroke="var(--bg-1)"
+                          strokeWidth={gap * 0.05}
+                          style={{
+                            paintOrder: "stroke",
+                            pointerEvents: "none",
+                            userSelect: "none",
+                          }}
+                        >
+                          {called(point)}
+                        </text>
+                      )}
+                    </>
+                  )}
+                  {dots &&
+                    [0, 1, 2, 3].map((turn) => {
+                      const [dx, dy] = [
+                        Math.cos((turn * Math.PI) / 2),
+                        Math.sin((turn * Math.PI) / 2),
+                      ];
+                      return (
+                        <g key={turn} data-dot="" style={{ cursor: "crosshair" }}>
+                          <title>{m.editorTreeDot()}</title>
+                          <circle
+                            cx={point.x + dx * reach.x}
+                            cy={point.y + dy * reach.y}
+                            r={gap * 0.12}
+                            fill="transparent"
+                          />
+                          <circle
+                            cx={point.x + dx * reach.x}
+                            cy={point.y + dy * reach.y}
+                            r={gap * 0.06}
+                            fill="var(--hot)"
+                            stroke="var(--bg-0)"
+                            strokeWidth={gap * 0.02}
+                          />
+                        </g>
+                      );
+                    })}
+                </g>
+              );
+            })}
+          </svg>
+          <ViewControls
+            moved={view !== null}
+            canZoomIn={shown.w > gap * 2}
+            onZoom={(way) => zoom(way > 0 ? 1 / STEP : STEP)}
+            onReset={() => setView(null)}
+            style={{
+              position: "absolute",
+              bottom: "var(--space-3)",
+              insetInlineEnd: "var(--space-3)",
+            }}
+          />
+        </div>
         <section
           aria-label={mode === "try" ? m.editorTreeTry() : m.editorTreeEdit()}
           style={{ ...details, flex: "1 1 260px" }}

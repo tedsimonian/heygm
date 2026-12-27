@@ -817,6 +817,7 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">还有 %1$s 个调用在等待</item>
     </plurals>
+    <string name="cardAsksYou">你的 GM 问</string>
     <string name="cardBodyDrawingsOff">这张卡片太大，无法运行其中的绘图，所以绘图已关闭。它的文字和图片在下方。</string>
     <string name="cardBodyFailed">打开的带绘图卡片太多，无法绘制这张卡片。</string>
     <string name="cardBodyFrameTitle">%1$s 正文</string>
@@ -2694,9 +2695,6 @@
     <string name="editorWontOpenBody">它要显示的内容已不在游戏里原来的位置。你的游戏没事，也没有丢失任何东西。</string>
     <string name="editorWontOpenTitle">“%1$s”打不开</string>
     <string name="editorYes">是</string>
-    <string name="editorZoomAll">适应屏幕</string>
-    <string name="editorZoomIn">放大</string>
-    <string name="editorZoomOut">缩小</string>
     <string name="editorsAll">全部编辑器</string>
     <string name="editorsAllBody">点一个来修改你的游戏。</string>
     <string name="editorsAskHint">商店和价格</string>
@@ -10817,6 +10815,18 @@
     <string name="shellDiagnosticsRetry">请再次点击“关闭”或“好”来保存你的选择。</string>
     <string name="shellDiagnosticsSaving">正在保存...</string>
     <string name="shellDiagnosticsTurnOff">关闭</string>
+    <string name="shellFactFinished">%1$s 项完成</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="other">%1$s 项需要你</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="other">%1$s 个问题</item>
+    </plurals>
+    <string name="shellFactWorking">%1$s 项进行中</string>
+    <string name="shellFacts">现在</string>
+    <string name="shellFinishedClear">全部清除</string>
+    <string name="shellFinishedEmpty">没有新完成的内容。</string>
+    <string name="shellFinishedTitle">已完成</string>
     <string name="shellGateBack">我住在哪里</string>
     <string name="shellGateChoiceAnother">另一台电脑</string>
     <string name="shellGateChoiceAnotherSub">让我在另一台电脑上运行。你在这里控制我。</string>
@@ -10857,6 +10867,10 @@
     <string name="shellMainMessageConnectFirst">请先连接一个订阅</string>
     <string name="shellMainMessagePickingKey">设置正在等待听写按键</string>
     <string name="shellMainMessageRecording">正在录音</string>
+    <string name="shellNav">你的工作室</string>
+    <string name="shellNavFind">查找</string>
+    <string name="shellNavPath">路线</string>
+    <string name="shellNavStudio">工作室</string>
     <string name="shellNextKeysHint">Esc 取消 · 其他按键照常生效</string>
     <string name="shellNextKeysLabel">后续按键</string>
     <string name="shellNextKeysThen">然后</string>
@@ -10948,6 +10962,31 @@
     <string name="shellVoiceNotNow">暂不</string>
     <string name="shellVoiceOpenSettings">打开系统设置</string>
     <string name="shellVoiceOpenWindowsSettings">打开 Windows 设置</string>
+    <string name="shellWorkAllAreas">所有领域</string>
+    <string name="shellWorkAnswer">去回答</string>
+    <string name="shellWorkArea">只看一个领域</string>
+    <string name="shellWorkBoard">打开任务板</string>
+    <string name="shellWorkCommandWords">任务, 活动, 工作, 列表, 助手</string>
+    <string name="shellWorkEmpty">还没有工作。</string>
+    <string name="shellWorkEmptyArea">现在没有人在做%1$s。</string>
+    <string name="shellWorkEmptyHow">告诉 GM 要做什么，工作就会出现在这里。</string>
+    <string name="shellWorkHere">全部工作已经打开。</string>
+    <string name="shellWorkLater">稍后</string>
+    <string name="shellWorkLog">发生过的一切</string>
+    <string name="shellWorkMore">再显示 %1$s 项</string>
+    <string name="shellWorkNeedsYou">需要你</string>
+    <string name="shellWorkOpen">打开这项工作</string>
+    <string name="shellWorkOpenAll">查看全部工作</string>
+    <string name="shellWorkProblems">问题</string>
+    <string name="shellWorkShowAllAreas">显示所有领域</string>
+    <string name="shellWorkStepJoined">已加入游戏</string>
+    <string name="shellWorkStepReviewed">由第二个助手检查</string>
+    <string name="shellWorkStepSaved">工作已保存</string>
+    <string name="shellWorkStepTested">测试通过</string>
+    <string name="shellWorkSteps">已完成的步骤</string>
+    <string name="shellWorkTitle">全部工作</string>
+    <string name="shellWorkWaiting">等待中</string>
+    <string name="shellWorkWorking">进行中</string>
     <string name="starAskButton">在 GitHub 上点星</string>
     <string name="starAskLabel">开源</string>
     <string name="starAskWords">HeyGM 是开源的。如果你觉得它有用，在 GitHub 上点一颗星能帮助更多人发现它。</string>
@@ -11590,6 +11629,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">无法获取处理器占用</string>
     <string name="uiTaskResourceUseUnavailable">无法获取占用情况</string>
+    <string name="uiView">视图</string>
+    <string name="uiViewReset">重置视图</string>
+    <string name="uiViewZoomIn">放大</string>
+    <string name="uiViewZoomOut">缩小</string>
     <string name="uiVoiceAbandon">放弃</string>
     <string name="uiVoiceAccept">接受</string>
     <string name="uiVoiceHint">输入文字，或按一下/按住右侧 ⌥ 说话</string>

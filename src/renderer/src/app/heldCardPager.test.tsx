@@ -3,11 +3,12 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 import { pagerStageMove } from "../cards/stageMoves";
 import { emptySlots, heldPagerIndex, revealSlot, selectSlots } from "../cards/stageSlots";
 import { CardStack } from "../design/cards/CardStack";
+import { railStore } from "../plugins/railStore";
 import { lendCardStage } from "./cardStage";
 import { commandRefusal } from "./commandRefusals";
 import { shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
-import { card, resetShell } from "./storeTestKit";
+import { card, LISTS_OPEN, resetShell } from "./storeTestKit";
 
 const tide = "friday-tide-table";
 const booking = "crane-booking";
@@ -15,8 +16,15 @@ const fees = "harbour-fees";
 const chart = "check-harbour-chart";
 const state = useShellStore.getState;
 
-beforeEach(resetShell);
-afterEach(resetShell);
+beforeEach(() => {
+  resetShell();
+  // Finished news stands on the stage, so its pager has cards that need no answer.
+  railStore.hydrate(LISTS_OPEN);
+});
+afterEach(() => {
+  resetShell();
+  railStore.reset();
+});
 
 function harbour() {
   state().applyCards(

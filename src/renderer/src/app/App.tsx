@@ -57,6 +57,7 @@ import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
+import { WorkScreen } from "./work/WorkScreen";
 
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
@@ -223,7 +224,7 @@ export function App() {
         } else if (
           store.view === "settings" ||
           // A field on these screens keeps its own Escape, such as closing a list.
-          ((store.view === "game" || store.view === "story" || store.view === "editors") && untaken)
+          (store.view !== "home" && untaken)
         ) {
           store.setView("home");
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
@@ -338,6 +339,7 @@ export function App() {
           {view === "game" && !controlOff && <GamePath />}
           {view === "story" && !controlOff && <StoryScreen />}
           {view === "editors" && !controlOff && <EditorsScreen />}
+          {view === "work" && !controlOff && <WorkScreen />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>
@@ -353,14 +355,7 @@ export function App() {
       {/* Why changes are off on the Mac this one controls (docs/view.md). */}
       {home && <ViewPill />}
       {home && controlOff && <ControlOffTakeOver />}
-      <TopBar
-        view={view}
-        onStory={() => setView("story")}
-        onBoards={() => setView("editors")}
-        onSettings={() => setView("settings")}
-        onBack={() => setView("home")}
-        backButtonRef={backButtonRef}
-      />
+      <TopBar view={view} onView={setView} backButtonRef={backButtonRef} />
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
       <KeyReminder />
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}

@@ -170,8 +170,5 @@
   "editorWontOpen": "لا يفتح",
   "editorWontOpenBody": "شيء يعرضه لم يعد في مكانه في لعبتك. لعبتك بخير، ولم يضع شيء.",
   "editorWontOpenTitle": "{editor} لا يفتح",
-  "editorYes": "نعم",
-  "editorZoomAll": "ملاءمة الشاشة",
-  "editorZoomIn": "تكبير",
-  "editorZoomOut": "تصغير"
+  "editorYes": "نعم"
 }

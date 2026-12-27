@@ -150,8 +150,5 @@
   "editorWontOpen": "開けません",
   "editorWontOpenBody": "表示するものが、ゲームの元の場所にありません。ゲームは無事で、何も失われていません。",
   "editorWontOpenTitle": "{editor} を開けません",
-  "editorYes": "はい",
-  "editorZoomAll": "画面に合わせる",
-  "editorZoomIn": "拡大",
-  "editorZoomOut": "縮小"
+  "editorYes": "はい"
 }

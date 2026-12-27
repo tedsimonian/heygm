@@ -743,6 +743,7 @@ public enum PhoneMessages {
     public static func `cardAskedYouSaid`() -> String { PhoneWords.format("cardAskedYouSaid", []) }
     public static func `cardAsksMoreHow`() -> String { PhoneWords.format("cardAsksMoreHow", []) }
     public static func `cardAsksMoreWaiting`(`count`: Int) -> String { PhoneWords.format("cardAsksMoreWaiting", [`count`]) }
+    public static func `cardAsksYou`() -> String { PhoneWords.format("cardAsksYou", []) }
     public static func `cardBodyDrawingsOff`() -> String { PhoneWords.format("cardBodyDrawingsOff", []) }
     public static func `cardBodyFailed`() -> String { PhoneWords.format("cardBodyFailed", []) }
     public static func `cardBodyFrameTitle`(`title`: String) -> String { PhoneWords.format("cardBodyFrameTitle", [`title`]) }
@@ -2500,9 +2501,6 @@ public enum PhoneMessages {
     public static func `editorWontOpenBody`() -> String { PhoneWords.format("editorWontOpenBody", []) }
     public static func `editorWontOpenTitle`(`editor`: String) -> String { PhoneWords.format("editorWontOpenTitle", [`editor`]) }
     public static func `editorYes`() -> String { PhoneWords.format("editorYes", []) }
-    public static func `editorZoomAll`() -> String { PhoneWords.format("editorZoomAll", []) }
-    public static func `editorZoomIn`() -> String { PhoneWords.format("editorZoomIn", []) }
-    public static func `editorZoomOut`() -> String { PhoneWords.format("editorZoomOut", []) }
     public static func `editorsAll`() -> String { PhoneWords.format("editorsAll", []) }
     public static func `editorsAllBody`() -> String { PhoneWords.format("editorsAllBody", []) }
     public static func `editorsAskHint`() -> String { PhoneWords.format("editorsAskHint", []) }
@@ -10163,6 +10161,14 @@ public enum PhoneMessages {
     public static func `shellDiagnosticsRetry`() -> String { PhoneWords.format("shellDiagnosticsRetry", []) }
     public static func `shellDiagnosticsSaving`() -> String { PhoneWords.format("shellDiagnosticsSaving", []) }
     public static func `shellDiagnosticsTurnOff`() -> String { PhoneWords.format("shellDiagnosticsTurnOff", []) }
+    public static func `shellFactFinished`(`count`: String) -> String { PhoneWords.format("shellFactFinished", [`count`]) }
+    public static func `shellFactNeedsYou`(`count`: Int) -> String { PhoneWords.format("shellFactNeedsYou", [`count`]) }
+    public static func `shellFactProblem`(`count`: Int) -> String { PhoneWords.format("shellFactProblem", [`count`]) }
+    public static func `shellFactWorking`(`count`: String) -> String { PhoneWords.format("shellFactWorking", [`count`]) }
+    public static func `shellFacts`() -> String { PhoneWords.format("shellFacts", []) }
+    public static func `shellFinishedClear`() -> String { PhoneWords.format("shellFinishedClear", []) }
+    public static func `shellFinishedEmpty`() -> String { PhoneWords.format("shellFinishedEmpty", []) }
+    public static func `shellFinishedTitle`() -> String { PhoneWords.format("shellFinishedTitle", []) }
     public static func `shellGateBack`() -> String { PhoneWords.format("shellGateBack", []) }
     public static func `shellGateChoiceAnother`() -> String { PhoneWords.format("shellGateChoiceAnother", []) }
     public static func `shellGateChoiceAnotherSub`() -> String { PhoneWords.format("shellGateChoiceAnotherSub", []) }
@@ -10201,6 +10207,10 @@ public enum PhoneMessages {
     public static func `shellMainMessageConnectFirst`() -> String { PhoneWords.format("shellMainMessageConnectFirst", []) }
     public static func `shellMainMessagePickingKey`() -> String { PhoneWords.format("shellMainMessagePickingKey", []) }
     public static func `shellMainMessageRecording`() -> String { PhoneWords.format("shellMainMessageRecording", []) }
+    public static func `shellNav`() -> String { PhoneWords.format("shellNav", []) }
+    public static func `shellNavFind`() -> String { PhoneWords.format("shellNavFind", []) }
+    public static func `shellNavPath`() -> String { PhoneWords.format("shellNavPath", []) }
+    public static func `shellNavStudio`() -> String { PhoneWords.format("shellNavStudio", []) }
     public static func `shellNextKeysHint`() -> String { PhoneWords.format("shellNextKeysHint", []) }
     public static func `shellNextKeysLabel`() -> String { PhoneWords.format("shellNextKeysLabel", []) }
     public static func `shellNextKeysThen`() -> String { PhoneWords.format("shellNextKeysThen", []) }
@@ -10288,6 +10298,31 @@ public enum PhoneMessages {
     public static func `shellVoiceNotNow`() -> String { PhoneWords.format("shellVoiceNotNow", []) }
     public static func `shellVoiceOpenSettings`() -> String { PhoneWords.format("shellVoiceOpenSettings", []) }
     public static func `shellVoiceOpenWindowsSettings`() -> String { PhoneWords.format("shellVoiceOpenWindowsSettings", []) }
+    public static func `shellWorkAllAreas`() -> String { PhoneWords.format("shellWorkAllAreas", []) }
+    public static func `shellWorkAnswer`() -> String { PhoneWords.format("shellWorkAnswer", []) }
+    public static func `shellWorkArea`() -> String { PhoneWords.format("shellWorkArea", []) }
+    public static func `shellWorkBoard`() -> String { PhoneWords.format("shellWorkBoard", []) }
+    public static func `shellWorkCommandWords`() -> String { PhoneWords.format("shellWorkCommandWords", []) }
+    public static func `shellWorkEmpty`() -> String { PhoneWords.format("shellWorkEmpty", []) }
+    public static func `shellWorkEmptyArea`(`area`: String) -> String { PhoneWords.format("shellWorkEmptyArea", [`area`]) }
+    public static func `shellWorkEmptyHow`() -> String { PhoneWords.format("shellWorkEmptyHow", []) }
+    public static func `shellWorkHere`() -> String { PhoneWords.format("shellWorkHere", []) }
+    public static func `shellWorkLater`() -> String { PhoneWords.format("shellWorkLater", []) }
+    public static func `shellWorkLog`() -> String { PhoneWords.format("shellWorkLog", []) }
+    public static func `shellWorkMore`(`count`: String) -> String { PhoneWords.format("shellWorkMore", [`count`]) }
+    public static func `shellWorkNeedsYou`() -> String { PhoneWords.format("shellWorkNeedsYou", []) }
+    public static func `shellWorkOpen`() -> String { PhoneWords.format("shellWorkOpen", []) }
+    public static func `shellWorkOpenAll`() -> String { PhoneWords.format("shellWorkOpenAll", []) }
+    public static func `shellWorkProblems`() -> String { PhoneWords.format("shellWorkProblems", []) }
+    public static func `shellWorkShowAllAreas`() -> String { PhoneWords.format("shellWorkShowAllAreas", []) }
+    public static func `shellWorkStepJoined`() -> String { PhoneWords.format("shellWorkStepJoined", []) }
+    public static func `shellWorkStepReviewed`() -> String { PhoneWords.format("shellWorkStepReviewed", []) }
+    public static func `shellWorkStepSaved`() -> String { PhoneWords.format("shellWorkStepSaved", []) }
+    public static func `shellWorkStepTested`() -> String { PhoneWords.format("shellWorkStepTested", []) }
+    public static func `shellWorkSteps`() -> String { PhoneWords.format("shellWorkSteps", []) }
+    public static func `shellWorkTitle`() -> String { PhoneWords.format("shellWorkTitle", []) }
+    public static func `shellWorkWaiting`() -> String { PhoneWords.format("shellWorkWaiting", []) }
+    public static func `shellWorkWorking`() -> String { PhoneWords.format("shellWorkWorking", []) }
     public static func `starAskButton`() -> String { PhoneWords.format("starAskButton", []) }
     public static func `starAskLabel`() -> String { PhoneWords.format("starAskLabel", []) }
     public static func `starAskWords`() -> String { PhoneWords.format("starAskWords", []) }
@@ -10866,6 +10901,10 @@ public enum PhoneMessages {
     public static func `uiTaskResourceUseProcessors`(`processors`: Int, `used`: String) -> String { PhoneWords.format("uiTaskResourceUseProcessors", [`processors`, `used`]) }
     public static func `uiTaskResourceUseProcessorsUnavailable`() -> String { PhoneWords.format("uiTaskResourceUseProcessorsUnavailable", []) }
     public static func `uiTaskResourceUseUnavailable`() -> String { PhoneWords.format("uiTaskResourceUseUnavailable", []) }
+    public static func `uiView`() -> String { PhoneWords.format("uiView", []) }
+    public static func `uiViewReset`() -> String { PhoneWords.format("uiViewReset", []) }
+    public static func `uiViewZoomIn`() -> String { PhoneWords.format("uiViewZoomIn", []) }
+    public static func `uiViewZoomOut`() -> String { PhoneWords.format("uiViewZoomOut", []) }
     public static func `uiVoiceAbandon`() -> String { PhoneWords.format("uiVoiceAbandon", []) }
     public static func `uiVoiceAccept`() -> String { PhoneWords.format("uiVoiceAccept", []) }
     public static func `uiVoiceHint`() -> String { PhoneWords.format("uiVoiceHint", []) }
@@ -11851,6 +11890,7 @@ extension PhoneWords {
         "cardAskedYouSaid": [],
         "cardAsksMoreHow": [],
         "cardAsksMoreWaiting": ["count"],
+        "cardAsksYou": [],
         "cardBodyDrawingsOff": [],
         "cardBodyFailed": [],
         "cardBodyFrameTitle": ["title"],
@@ -13608,9 +13648,6 @@ extension PhoneWords {
         "editorWontOpenBody": [],
         "editorWontOpenTitle": ["editor"],
         "editorYes": [],
-        "editorZoomAll": [],
-        "editorZoomIn": [],
-        "editorZoomOut": [],
         "editorsAll": [],
         "editorsAllBody": [],
         "editorsAskHint": [],
@@ -21271,6 +21308,14 @@ extension PhoneWords {
         "shellDiagnosticsRetry": [],
         "shellDiagnosticsSaving": [],
         "shellDiagnosticsTurnOff": [],
+        "shellFactFinished": ["count"],
+        "shellFactNeedsYou": ["count"],
+        "shellFactProblem": ["count"],
+        "shellFactWorking": ["count"],
+        "shellFacts": [],
+        "shellFinishedClear": [],
+        "shellFinishedEmpty": [],
+        "shellFinishedTitle": [],
         "shellGateBack": [],
         "shellGateChoiceAnother": [],
         "shellGateChoiceAnotherSub": [],
@@ -21309,6 +21354,10 @@ extension PhoneWords {
         "shellMainMessageConnectFirst": [],
         "shellMainMessagePickingKey": [],
         "shellMainMessageRecording": [],
+        "shellNav": [],
+        "shellNavFind": [],
+        "shellNavPath": [],
+        "shellNavStudio": [],
         "shellNextKeysHint": [],
         "shellNextKeysLabel": [],
         "shellNextKeysThen": [],
@@ -21396,6 +21445,31 @@ extension PhoneWords {
         "shellVoiceNotNow": [],
         "shellVoiceOpenSettings": [],
         "shellVoiceOpenWindowsSettings": [],
+        "shellWorkAllAreas": [],
+        "shellWorkAnswer": [],
+        "shellWorkArea": [],
+        "shellWorkBoard": [],
+        "shellWorkCommandWords": [],
+        "shellWorkEmpty": [],
+        "shellWorkEmptyArea": ["area"],
+        "shellWorkEmptyHow": [],
+        "shellWorkHere": [],
+        "shellWorkLater": [],
+        "shellWorkLog": [],
+        "shellWorkMore": ["count"],
+        "shellWorkNeedsYou": [],
+        "shellWorkOpen": [],
+        "shellWorkOpenAll": [],
+        "shellWorkProblems": [],
+        "shellWorkShowAllAreas": [],
+        "shellWorkStepJoined": [],
+        "shellWorkStepReviewed": [],
+        "shellWorkStepSaved": [],
+        "shellWorkStepTested": [],
+        "shellWorkSteps": [],
+        "shellWorkTitle": [],
+        "shellWorkWaiting": [],
+        "shellWorkWorking": [],
         "starAskButton": [],
         "starAskLabel": [],
         "starAskWords": [],
@@ -21974,6 +22048,10 @@ extension PhoneWords {
         "uiTaskResourceUseProcessors": ["processors", "used"],
         "uiTaskResourceUseProcessorsUnavailable": [],
         "uiTaskResourceUseUnavailable": [],
+        "uiView": [],
+        "uiViewReset": [],
+        "uiViewZoomIn": [],
+        "uiViewZoomOut": [],
         "uiVoiceAbandon": [],
         "uiVoiceAccept": [],
         "uiVoiceHint": [],
@@ -22547,6 +22625,8 @@ extension PhoneWords {
         "shareNotesTab": "count",
         "shareVotesClosed": "count",
         "shareVotesSoFar": "count",
+        "shellFactNeedsYou": "count",
+        "shellFactProblem": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "shellProjectWaitingElsewhere": "count",

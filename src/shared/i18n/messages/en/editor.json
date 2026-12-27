@@ -154,8 +154,5 @@
   "editorWontOpen": "Will not open",
   "editorWontOpenBody": "Something it shows is not where it was in your game. Your game is fine, and nothing is lost.",
   "editorWontOpenTitle": "{editor} will not open",
-  "editorYes": "yes",
-  "editorZoomAll": "Fit to screen",
-  "editorZoomIn": "Zoom in",
-  "editorZoomOut": "Zoom out"
+  "editorYes": "yes"
 }

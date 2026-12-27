@@ -150,8 +150,5 @@
   "editorWontOpen": "Không mở được",
   "editorWontOpenBody": "Thứ nó hiển thị không còn ở chỗ cũ trong trò chơi. Trò chơi của bạn vẫn ổn, và không mất gì cả.",
   "editorWontOpenTitle": "{editor} không mở được",
-  "editorYes": "có",
-  "editorZoomAll": "Vừa màn hình",
-  "editorZoomIn": "Phóng to",
-  "editorZoomOut": "Thu nhỏ"
+  "editorYes": "có"
 }

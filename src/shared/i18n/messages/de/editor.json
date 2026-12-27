@@ -154,8 +154,5 @@
   "editorWontOpen": "Lässt sich nicht öffnen",
   "editorWontOpenBody": "Etwas, das er zeigt, ist nicht mehr dort, wo es in deinem Spiel war. Deinem Spiel geht es gut, und nichts ist verloren.",
   "editorWontOpenTitle": "{editor} lässt sich nicht öffnen",
-  "editorYes": "ja",
-  "editorZoomAll": "Einpassen",
-  "editorZoomIn": "Vergrößern",
-  "editorZoomOut": "Verkleinern"
+  "editorYes": "ja"
 }

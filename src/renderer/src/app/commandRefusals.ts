@@ -165,7 +165,9 @@ const awayWords = (s: RefusalState): string =>
     ? m.storyHere()
     : s.view === "editors"
       ? m.editorsHere()
-      : m.refuseSettingsIsOpen();
+      : s.view === "work"
+        ? m.shellWorkHere()
+        : m.refuseSettingsIsOpen();
 
 function cardRefusal(s: RefusalState): string | null {
   if (s.view !== "home") return awayWords(s);
@@ -545,6 +547,7 @@ const REFUSALS: Readonly<
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
   "editors.open": (s) => (s.view === "editors" ? m.editorsHere() : null),
+  "work.open": (s) => (s.view === "work" ? m.shellWorkHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

@@ -150,8 +150,5 @@
   "editorWontOpen": "열리지 않음",
   "editorWontOpenBody": "보여 줄 것이 게임의 원래 자리에 없어요. 게임은 괜찮고, 잃은 것도 없어요.",
   "editorWontOpenTitle": "{editor} 에디터가 열리지 않아요",
-  "editorYes": "예",
-  "editorZoomAll": "화면에 맞추기",
-  "editorZoomIn": "확대",
-  "editorZoomOut": "축소"
+  "editorYes": "예"
 }

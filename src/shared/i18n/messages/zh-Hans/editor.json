@@ -150,8 +150,5 @@
   "editorWontOpen": "打不开",
   "editorWontOpenBody": "它要显示的内容已不在游戏里原来的位置。你的游戏没事，也没有丢失任何东西。",
   "editorWontOpenTitle": "“{editor}”打不开",
-  "editorYes": "是",
-  "editorZoomAll": "适应屏幕",
-  "editorZoomIn": "放大",
-  "editorZoomOut": "缩小"
+  "editorYes": "是"
 }

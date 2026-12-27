@@ -162,8 +162,5 @@
   "editorWontOpen": "Не открывается",
   "editorWontOpenBody": "То, что он показывает, больше не на своём месте в игре. С игрой всё хорошо, и ничего не потеряно.",
   "editorWontOpenTitle": "Редактор «{editor}» не открывается",
-  "editorYes": "да",
-  "editorZoomAll": "По размеру экрана",
-  "editorZoomIn": "Приблизить",
-  "editorZoomOut": "Отдалить"
+  "editorYes": "да"
 }

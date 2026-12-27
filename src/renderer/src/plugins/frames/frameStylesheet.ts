@@ -784,6 +784,18 @@ export const FRAME_BASE_STYLE = `
   button:where(:not(:disabled, [aria-pressed="true"])):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
   /* One of a row of choices, or a thing switched on, fills as the app's own choices do (GroupedPills). */
   button:where([aria-pressed="true"]) { color: var(--bg-0); background: var(--fg-1); border-color: var(--fg-1); }
+  /* Choices of one question, which show what is chosen, sit in one box and the action stands apart. */
+  :where([role="group"]:has(> button[aria-pressed])) {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; max-width: 100%; box-sizing: border-box;
+    border: 2px solid var(--control-edge); border-radius: var(--radius-m);
+  }
+  :where([role="group"]) > button[aria-pressed] { border-color: transparent; border-radius: var(--radius-s); }
+  /* The one thing to press in a demo: big, with a raised edge that goes down under the hand. */
+  button.inf-go {
+    min-height: 52px; padding: 0 var(--space-5); font-size: var(--text-md);
+    background: var(--bg-3); border-color: var(--line-2); box-shadow: 0 4px 0 var(--line-2); margin-bottom: 4px;
+  }
+  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line-2); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;

@@ -162,8 +162,5 @@
   "editorWontOpen": "Nejde otevřít",
   "editorWontOpenBody": "Něco, co ukazuje, už není ve hře na svém místě. Hra je v pořádku a nic se neztratilo.",
   "editorWontOpenTitle": "{editor} nejde otevřít",
-  "editorYes": "ano",
-  "editorZoomAll": "Přizpůsobit obrazovce",
-  "editorZoomIn": "Přiblížit",
-  "editorZoomOut": "Oddálit"
+  "editorYes": "ano"
 }

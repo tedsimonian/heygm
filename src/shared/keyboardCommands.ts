@@ -1108,6 +1108,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandEditorsOpenWords());
     },
   },
+  // Chosen by name or from the facts over the message box (docs/renderer.md, "All work").
+  "work.open": {
+    get label() {
+      return m.shellWorkTitle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.shellWorkCommandWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();

@@ -61,6 +61,9 @@
   select:not([multiple], [size])::picker(select) {
     appearance: base-select;
     box-sizing: border-box;
+    /* Asked for whole, so a list with no room to the end grows from the start
+       side instead of wrapping its words in what is left. */
+    width: max-content;
     min-width: anchor-size(self-inline);
     max-width: min(480px, calc(100vw - 2 * var(--space-4)));
     max-height: 340px;
@@ -71,8 +74,7 @@
     background: var(--bg-2);
     color: var(--fg-1);
     box-shadow: var(--shadow-2);
-    scrollbar-width: thin;
-    scrollbar-color: var(--control-edge) transparent;
+    overscroll-behavior: contain;
     opacity: 0;
     translate: 0 -6px;
     transition:
@@ -182,7 +184,17 @@
     font-weight: 600;
     line-height: 1.4;
   }
+  /* A card's plain group has no legend; the browser writes its name as the
+     group's first line, so the band is painted behind that line. */
+  select optgroup:not(:has(legend)) {
+    background: linear-gradient(var(--bg-3) 34px, var(--control-line) 34px 36px, var(--bg-1) 36px);
+    color: var(--fg-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 36px;
+  }
   select optgroup option {
+    line-height: 1.4;
     border-radius: 0;
     padding-inline-start: 20px;
   }
@@ -320,6 +332,10 @@ input[type="number"]::-webkit-outer-spin-button {
   margin: 0;
 }
 
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
 /* ---------- scrollbar ---------- */
 /* A square-cornered bar with no arrows, on nothing: a scroller that hides its bar still does. */
 ::-webkit-scrollbar {
@@ -337,4 +353,15 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--fg-3);
+}
+
+/* ---------- a view that zooms and drags ---------- */
+.fm-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
 }

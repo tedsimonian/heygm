@@ -85,6 +85,7 @@ import {
   useUpdateState,
 } from "./updateState";
 import { markWindowKeys } from "./windowKeysMark";
+import { openWork } from "./work/studio";
 
 /**
  * The window commands the shell page runs (docs/keyboard.md). The main
@@ -593,6 +594,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.previous-tab": () => toTab("cards.previous-tab"),
   "story.open": () => useShellStore.getState().setView("story"),
   "editors.open": () => useShellStore.getState().setView("editors"),
+  "work.open": () => openWork(),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),
