@@ -409,6 +409,7 @@
 
 /* Tools and skills: its heading takes focus when a task's tools are asked for. */
 .fm-usage-tools-heading {
+  scroll-margin-top: var(--space-5);
   border-radius: var(--radius-s);
 }
 
@@ -440,6 +441,8 @@
 .fm-usage-task-tools {
   margin-top: var(--space-1);
   color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Recent tasks: a task's name beside its five figures, the total the

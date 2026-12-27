@@ -64,7 +64,7 @@ After the models: an `h3` with a labeled Project picker at its right, then the `
 Two columns as above, Tools and Skills, each an `h4` in `--text-sm --fg-2` over rows in the models' shape: the tool in plain words ("Read files", "Run commands"), "Calls: 40 · Failed: 10" in `--fg-3`, the mono value and the 3 px bar.
 Eight rows show before a small secondary "See more", which turns to "See less".
 "Counted since Dec 27." closes it.
-A recent task's `--fg-2` "Tools and skills" button, which turns `--accent` on hover, shows that task alone: "Task: Build the level" and a small secondary "All tasks" take the picker's place, and focus moves to the heading.
+A recent task's underlined `--fg-2` "Tools and skills" button, which turns `--accent` on hover, shows that task alone: "Task: Build the level" and a small secondary "All tasks" take the picker's place, and focus moves to the heading.
 
 **Cost per task.**
 After the models and where it went, when the work is all or task work (INF-6217's plan).

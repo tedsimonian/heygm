@@ -780,9 +780,9 @@ export function openCrewModels(): void {
   openSettingsAt("subscriptions", '[aria-controls="fm-subs-models-panel"]');
 }
 
-/** Usage's Set a cost limit: its switch in Settings → Intelligence. */
+/** Usage's Set a cost limit: its switch in Settings → Intelligence, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("subscriptions", '[data-setting="cost-limit"] :is(button, [role="switch"])');
+  openSettingsAt("subscriptions", '[data-setting="cost-limit"] [role="switch"]:enabled');
 }
 
 /**

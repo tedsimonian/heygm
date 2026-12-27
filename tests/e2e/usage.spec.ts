@@ -23,7 +23,9 @@ import {
   type WrappedLook,
   type WrappedNumber,
 } from "../../src/shared/wrappedPicture";
+import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountRegistry } from "./accountFixtures";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
@@ -306,6 +308,8 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
   const userDataDir = scratchDir("heygm-usage-tools-");
   seedUsageLedger(userDataDir);
   seedToolCalls(userDataDir);
+  // The Models board draws only with an account to choose models from.
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
@@ -362,6 +366,12 @@ test("Usage shows what tools and skills cost and what to do about it, all from t
       await expect(promptInput(page)).toHaveValue(
         m.settingsUsageAdviceToolDraft({ tool: m.settingsUsageToolRead() }),
       );
+    });
+
+    await test.step("Choose models goes to the Models board", async () => {
+      await runFromSearch(app, page, "settings.usage");
+      await pressKey(usage.adviceAction("model", "models"), "Enter");
+      await expect(page.locator('[aria-controls="fm-subs-models-panel"]')).toBeFocused();
     });
 
     await test.step("Set a cost limit goes to the limit in Settings", async () => {

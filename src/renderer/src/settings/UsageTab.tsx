@@ -402,7 +402,7 @@ function UsageTotal({ summary, unit }: { summary: UsageSummary; unit: UsageUnit 
         </span>
       </div>
       {reread && (
-        <p className="fm-usage-muted" style={{ margin: 0 }} data-usage-reread="">
+        <p className="fm-usage-muted" style={{ margin: "0 0 var(--space-5)" }} data-usage-reread="">
           {reread}
         </p>
       )}
