@@ -20,7 +20,17 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
 | It waits on or reviews another crewmate | An arrow runs from its cartridge to the other one, across computers too. |
 | Another computer joins | A second console on its own mat slides in and plugs its cable into ours; out of reach, it dims and the plug comes out. |
 
-- **Where a cartridge stands** (`places.ts`): a task tagged with an area's word (`design`, `story`, `levels`, `ui`, `sound`, `art`, `animation`, `code`, `tests` or `release`, in any case) stands there and a review stands at Tests.
+- **Where a cartridge stands** (`places.ts`):
+  a task tagged with an area's word (`design`,
+  `story`,
+  `levels`,
+  `ui`,
+  `sound`,
+  `art`,
+  `animation`,
+  `code`,
+  `tests` or `release`,
+  in any case) stands there and a review stands at Tests.
   Every other task stands at its work area (`src/shared/workAreas.ts`): the one the GM named as it filed the task or its plan's part.
   Work filed under a task, or found by a helper at work on one, takes that task's area when it names none, and work with no area stands at Code.
   An area with no slot box of its own stands at the nearest kind's (`BOX_OF`), and its label film still says which area it is.

@@ -10,6 +10,7 @@ export type WorkFamily = (typeof WORK_FAMILIES)[number];
  * words that tell the GM which work belongs there. This list is their one
  * owner: the tools the GM files work with and the home stage both read it.
  */
+// i18n-exempt: read by the first mate in its tools; the home stage names the areas from the catalog
 export const WORK_AREAS = {
   design: { family: "design", holds: "rules, goals, balance, rewards" },
   story: { family: "design", holds: "plot, characters, dialogue" },

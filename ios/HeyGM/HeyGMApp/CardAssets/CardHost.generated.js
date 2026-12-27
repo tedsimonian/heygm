@@ -68173,6 +68173,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A part`;
   }
+  function crewFamilyBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البناء`;
+      case "cs":
+        return `Vývoj`;
+      case "de":
+        return `Entwicklung`;
+      case "es":
+        return `Desarrollo`;
+      case "fr":
+        return `Développement`;
+      case "ja":
+        return `開発`;
+      case "ko":
+        return `개발`;
+      case "pl":
+        return `Produkcja`;
+      case "pt-BR":
+        return `Desenvolvimento`;
+      case "ru":
+        return `Разработка`;
+      case "vi":
+        return `Phát triển`;
+      case "zh-Hans":
+        return `开发`;
+      case "zh-Hant":
+        return `開發`;
+      case "en-XA":
+        return `[Ɓûîļð ~~]`;
+      case "ar-XB":
+        return `‮Build‬`;
+    }
+    return `Build`;
+  }
+  function crewFamilyDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصميم`;
+      case "cs":
+        return `Design`;
+      case "de":
+        return `Design`;
+      case "es":
+        return `Diseño`;
+      case "fr":
+        return `Design`;
+      case "ja":
+        return `デザイン`;
+      case "ko":
+        return `디자인`;
+      case "pl":
+        return `Projektowanie`;
+      case "pt-BR":
+        return `Design`;
+      case "ru":
+        return `Дизайн`;
+      case "vi":
+        return `Thiết kế`;
+      case "zh-Hans":
+        return `设计`;
+      case "zh-Hant":
+        return `設計`;
+      case "en-XA":
+        return `[Ðéšîĝñ ~~]`;
+      case "ar-XB":
+        return `‮Design‬`;
+    }
+    return `Design`;
+  }
   function crewFirstmateLabel(input2) {
     const state = input2.state;
     switch (currentLanguage()) {
@@ -68460,6 +68530,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${finished} finished, ${running} running, ${waiting} waiting`;
   }
+  function crewPlaceAnimation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحركة`;
+      case "cs":
+        return `Animace`;
+      case "de":
+        return `Animation`;
+      case "es":
+        return `Animación`;
+      case "fr":
+        return `Animation`;
+      case "ja":
+        return `アニメーション`;
+      case "ko":
+        return `애니메이션`;
+      case "pl":
+        return `Animacja`;
+      case "pt-BR":
+        return `Animação`;
+      case "ru":
+        return `Анимация`;
+      case "vi":
+        return `Hoạt ảnh`;
+      case "zh-Hans":
+        return `动画`;
+      case "zh-Hant":
+        return `動畫`;
+      case "en-XA":
+        return `[Åñîɱáţîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Animation‬`;
+    }
+    return `Animation`;
+  }
   function crewPlaceArt() {
     switch (currentLanguage()) {
       case "ar":
@@ -68530,6 +68635,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Code`;
   }
+  function crewPlaceDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصميم اللعبة`;
+      case "cs":
+        return `Herní design`;
+      case "de":
+        return `Game Design`;
+      case "es":
+        return `Diseño de juego`;
+      case "fr":
+        return `Game design`;
+      case "ja":
+        return `ゲームデザイン`;
+      case "ko":
+        return `게임 디자인`;
+      case "pl":
+        return `Projekt gry`;
+      case "pt-BR":
+        return `Design do jogo`;
+      case "ru":
+        return `Геймдизайн`;
+      case "vi":
+        return `Thiết kế game`;
+      case "zh-Hans":
+        return `玩法设计`;
+      case "zh-Hant":
+        return `玩法設計`;
+      case "en-XA":
+        return `[Ĝáɱé ðéšîĝñ ~~~~]`;
+      case "ar-XB":
+        return `‮Game design‬`;
+    }
+    return `Game design`;
+  }
   function crewPlaceLevels() {
     switch (currentLanguage()) {
       case "ar":
@@ -68564,6 +68704,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Levels‬`;
     }
     return `Levels`;
+  }
+  function crewPlaceRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار`;
+      case "cs":
+        return `Vydání`;
+      case "de":
+        return `Release`;
+      case "es":
+        return `Lanzamiento`;
+      case "fr":
+        return `Sortie`;
+      case "ja":
+        return `リリース`;
+      case "ko":
+        return `출시`;
+      case "pl":
+        return `Wydanie`;
+      case "pt-BR":
+        return `Lançamento`;
+      case "ru":
+        return `Релиз`;
+      case "vi":
+        return `Phát hành`;
+      case "zh-Hans":
+        return `发布`;
+      case "zh-Hant":
+        return `發行`;
+      case "en-XA":
+        return `[Ŕéļéášé ~~~]`;
+      case "ar-XB":
+        return `‮Release‬`;
+    }
+    return `Release`;
   }
   function crewPlaceSound() {
     switch (currentLanguage()) {
@@ -68669,6 +68844,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tests‬`;
     }
     return `Tests`;
+  }
+  function crewPlaceUi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الواجهة`;
+      case "cs":
+        return `UI`;
+      case "de":
+        return `UI`;
+      case "es":
+        return `Interfaz`;
+      case "fr":
+        return `Interface`;
+      case "ja":
+        return `UI`;
+      case "ko":
+        return `UI`;
+      case "pl":
+        return `Interfejs`;
+      case "pt-BR":
+        return `Interface`;
+      case "ru":
+        return `Интерфейс`;
+      case "vi":
+        return `Giao diện`;
+      case "zh-Hans":
+        return `界面`;
+      case "zh-Hant":
+        return `介面`;
+      case "en-XA":
+        return `[ÛÎ ~]`;
+      case "ar-XB":
+        return `‮UI‬`;
+    }
+    return `UI`;
   }
   function crewPreviousComputers() {
     switch (currentLanguage()) {
@@ -370796,6 +371006,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferUntilMerges,
     correctionOfferYourCorrection,
     crewAPart,
+    crewFamilyBuild,
+    crewFamilyDesign,
     crewFirstmateLabel,
     crewLabelReview,
     crewLabels,
@@ -370804,12 +371016,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewOrbitLabel,
     crewOutOfReach,
     crewPartsCount,
+    crewPlaceAnimation,
     crewPlaceArt,
     crewPlaceCode,
+    crewPlaceDesign,
     crewPlaceLevels,
+    crewPlaceRelease,
     crewPlaceSound,
     crewPlaceStory,
     crewPlaceTests,
+    crewPlaceUi,
     crewPreviousComputers,
     crewPreviousProjects,
     crewProgramsAndParts,
@@ -380258,6 +380474,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferUntilMerges": ["task"],
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
+    "crewFamilyBuild": [],
+    "crewFamilyDesign": [],
     "crewFirstmateLabel": ["state"],
     "crewLabelReview": ["name"],
     "crewLabels": [],
@@ -380266,12 +380484,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewOrbitLabel": ["idle", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
+    "crewPlaceAnimation": [],
     "crewPlaceArt": [],
     "crewPlaceCode": [],
+    "crewPlaceDesign": [],
     "crewPlaceLevels": [],
+    "crewPlaceRelease": [],
     "crewPlaceSound": [],
     "crewPlaceStory": [],
     "crewPlaceTests": [],
+    "crewPlaceUi": [],
     "crewPreviousComputers": [],
     "crewPreviousProjects": [],
     "crewProgramsAndParts": [],
@@ -412470,6 +412692,22 @@ ${startersHtml()}`;
     reason: string().optional(),
     candidates: array(string()).max(65).optional()
   });
+  const WORK_AREAS = {
+    design: { family: "design", holds: "rules, goals, balance, rewards" },
+    story: { family: "design", holds: "plot, characters, dialogue" },
+    levels: { family: "design", holds: "level layouts, world design, missions" },
+    ui: { family: "design", holds: "menus, health bars, controls help" },
+    sound: { family: "sound", holds: "music, sound effects, voices" },
+    art: { family: "art", holds: "characters, places, lighting, visual effects" },
+    animation: { family: "art", holds: "how things move" },
+    code: { family: "build", holds: "game systems, saving, online play, anything else" },
+    tests: { family: "build", holds: "playtests, bug checks" },
+    release: { family: "build", holds: "builds to ship, store page, translations" }
+  };
+  const WORK_AREA_IDS = Object.keys(WORK_AREAS);
+  _enum(WORK_AREA_IDS);
+  const savedWorkAreaSchema = string();
+  `On every task of a game, the area of most of its work: ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
   const workKindSchema = _enum([
     "plan",
     "research",
@@ -412496,6 +412734,8 @@ ${startersHtml()}`;
     kind: workKindSchema,
     /** Work persists across turns until explicitly finished. */
     ongoing: boolean().optional(),
+    /** The area of a game's work it belongs to, as the first mate named it (`./workAreas.ts`). */
+    area: savedWorkAreaSchema.optional(),
     /** The first mate's requested intelligence; premium still needs the captain's ask. */
     intelligence: intelligenceBucketSchema.optional(),
     /** The task whose report is the spec or the reproduction, when one exists. */
@@ -412874,6 +413114,7 @@ ${startersHtml()}`;
   });
   workShapeSchema.pick({
     ongoing: true,
+    area: true,
     intelligence: true,
     basis: true,
     premium_ask: true,
@@ -414810,6 +415051,11 @@ ${startersHtml()}`;
      * (docs/task-tags.md). Absent while it carries none, and on an older home.
      */
     tags: array(taskTagViewSchema).optional(),
+    /**
+     * The area of a game's work it was filed under (`./workAreas.ts`). Absent
+     * when none was named, and on an older home.
+     */
+    area: savedWorkAreaSchema.optional(),
     createdAt: number(),
     updatedAt: number(),
     startedAt: number().nullable(),
