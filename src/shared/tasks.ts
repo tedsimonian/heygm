@@ -638,7 +638,7 @@ const taskViewShape = {
    * The intelligence slot the task's crewmate is served on: its newest
    * routing decision's served slot - the weaker one when the ladder fell
    * back - or, on a row routed before `served` was recorded, the slot it
-   * asked for. Null when the task never routed. The crew orbit paints it
+   * asked for. Null when the task never routed. The crew stage paints it
    * as the crewmate's solid.
    */
   tier: slotSchema.nullable(),

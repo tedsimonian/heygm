@@ -128,6 +128,8 @@
   "panelMountTooLarge": "このパネルのコードを使えませんでした。大きすぎます。",
   "panelMountTooMany": "開いているパネルが多すぎます。このパネルを開くには、どれか1つを閉じてください。",
   "panelMoveNotAsked": "タスクを動かせるのは、このパネルでのあなた自身のクリックかキー操作だけです。何も書き込まれていません。",
+  "panelOwnHint": "ここに何を表示するか GM に伝えてください",
+  "panelOwnTitle": "自分のパネルを作る",
   "panelRailFolded": "スペースが足りないためパネルを折りたたみました",
   "panelRailMore": "ほか{count}件",
   "panelReadsSettings": "外観、音楽、その他いくつかの設定",

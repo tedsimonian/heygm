@@ -1,4 +1,3 @@
-import { CREATE_PANEL_SLOT_HINT, CREATE_PANEL_SLOT_TITLE } from "@shared/createPanelSlot";
 import * as m from "@shared/i18n/messages.generated";
 import { IconButton } from "../design";
 import { createPanelSlot, useCreatePanelSlotShown } from "./createPanelSlotStore";
@@ -47,11 +46,7 @@ export function CreatePanelSlot() {
   const shown = useCreatePanelSlotShown();
   if (!shown) return null;
   return (
-    <section
-      data-create-panel-slot=""
-      data-window-region="panel"
-      aria-label={CREATE_PANEL_SLOT_TITLE}
-    >
+    <section data-create-panel-slot="" data-window-region="panel" aria-label={m.panelOwnTitle()}>
       <button
         type="button"
         data-create-panel-slot-ask=""
@@ -59,11 +54,9 @@ export function CreatePanelSlot() {
       >
         <span style={{ display: "inline-flex", color: "var(--fg-3)" }}>{plusIcon}</span>
         <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-          {CREATE_PANEL_SLOT_TITLE}
+          {m.panelOwnTitle()}
         </span>
-        <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-          {CREATE_PANEL_SLOT_HINT}
-        </span>
+        <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>{m.panelOwnHint()}</span>
       </button>
       <span data-create-panel-slot-hide="">
         <IconButton

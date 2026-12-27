@@ -1753,6 +1753,12 @@ public enum PhoneMessages {
     public static func `crewOrbitLabel`(`idle`: String, `working`: String) -> String { PhoneWords.format("crewOrbitLabel", [`idle`, `working`]) }
     public static func `crewOutOfReach`() -> String { PhoneWords.format("crewOutOfReach", []) }
     public static func `crewPartsCount`(`finished`: String, `running`: String, `waiting`: String) -> String { PhoneWords.format("crewPartsCount", [`finished`, `running`, `waiting`]) }
+    public static func `crewPlaceArt`() -> String { PhoneWords.format("crewPlaceArt", []) }
+    public static func `crewPlaceCode`() -> String { PhoneWords.format("crewPlaceCode", []) }
+    public static func `crewPlaceLevels`() -> String { PhoneWords.format("crewPlaceLevels", []) }
+    public static func `crewPlaceSound`() -> String { PhoneWords.format("crewPlaceSound", []) }
+    public static func `crewPlaceStory`() -> String { PhoneWords.format("crewPlaceStory", []) }
+    public static func `crewPlaceTests`() -> String { PhoneWords.format("crewPlaceTests", []) }
     public static func `crewPreviousComputers`() -> String { PhoneWords.format("crewPreviousComputers", []) }
     public static func `crewPreviousProjects`() -> String { PhoneWords.format("crewPreviousProjects", []) }
     public static func `crewProgramsAndParts`() -> String { PhoneWords.format("crewProgramsAndParts", []) }
@@ -2786,6 +2792,12 @@ public enum PhoneMessages {
     public static func `gameLookTitle`() -> String { PhoneWords.format("gameLookTitle", []) }
     public static func `gameLookWhy`() -> String { PhoneWords.format("gameLookWhy", []) }
     public static func `gameLoopWhy`() -> String { PhoneWords.format("gameLoopWhy", []) }
+    public static func `gameMapAgain`() -> String { PhoneWords.format("gameMapAgain", []) }
+    public static func `gameMapHere`() -> String { PhoneWords.format("gameMapHere", []) }
+    public static func `gameMapHide`() -> String { PhoneWords.format("gameMapHide", []) }
+    public static func `gameMapLater`() -> String { PhoneWords.format("gameMapLater", []) }
+    public static func `gameMapShow`() -> String { PhoneWords.format("gameMapShow", []) }
+    public static func `gameMapTitle`() -> String { PhoneWords.format("gameMapTitle", []) }
     public static func `gameMissingNote`() -> String { PhoneWords.format("gameMissingNote", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
@@ -4057,6 +4069,8 @@ public enum PhoneMessages {
     public static func `panelMountTooLarge`() -> String { PhoneWords.format("panelMountTooLarge", []) }
     public static func `panelMountTooMany`() -> String { PhoneWords.format("panelMountTooMany", []) }
     public static func `panelMoveNotAsked`() -> String { PhoneWords.format("panelMoveNotAsked", []) }
+    public static func `panelOwnHint`() -> String { PhoneWords.format("panelOwnHint", []) }
+    public static func `panelOwnTitle`() -> String { PhoneWords.format("panelOwnTitle", []) }
     public static func `panelRailFolded`() -> String { PhoneWords.format("panelRailFolded", []) }
     public static func `panelRailMore`(`count`: String) -> String { PhoneWords.format("panelRailMore", [`count`]) }
     public static func `panelReadsSettings`() -> String { PhoneWords.format("panelReadsSettings", []) }
@@ -6538,7 +6552,7 @@ public enum PhoneMessages {
     public static func `settingsAppearanceCrewGroupingNone`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingNone", []) }
     public static func `settingsAppearanceCrewGroupingProject`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingProject", []) }
     public static func `settingsAppearanceCrewLabels`() -> String { PhoneWords.format("settingsAppearanceCrewLabels", []) }
-    public static func `settingsAppearanceCrewLabelsDescription`(`count`: String) -> String { PhoneWords.format("settingsAppearanceCrewLabelsDescription", [`count`]) }
+    public static func `settingsAppearanceCrewLabelsDescription`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsDescription", []) }
     public static func `settingsAppearanceCrewLabelsKey`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsKey", []) }
     public static func `settingsAppearanceCrewLabelsModel`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsModel", []) }
     public static func `settingsAppearanceCrewLabelsOff`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsOff", []) }
@@ -12539,6 +12553,12 @@ extension PhoneWords {
         "crewOrbitLabel": ["idle", "working"],
         "crewOutOfReach": [],
         "crewPartsCount": ["finished", "running", "waiting"],
+        "crewPlaceArt": [],
+        "crewPlaceCode": [],
+        "crewPlaceLevels": [],
+        "crewPlaceSound": [],
+        "crewPlaceStory": [],
+        "crewPlaceTests": [],
         "crewPreviousComputers": [],
         "crewPreviousProjects": [],
         "crewProgramsAndParts": [],
@@ -13572,6 +13592,12 @@ extension PhoneWords {
         "gameLookTitle": [],
         "gameLookWhy": [],
         "gameLoopWhy": [],
+        "gameMapAgain": [],
+        "gameMapHere": [],
+        "gameMapHide": [],
+        "gameMapLater": [],
+        "gameMapShow": [],
+        "gameMapTitle": [],
         "gameMissingNote": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],
@@ -14843,6 +14869,8 @@ extension PhoneWords {
         "panelMountTooLarge": [],
         "panelMountTooMany": [],
         "panelMoveNotAsked": [],
+        "panelOwnHint": [],
+        "panelOwnTitle": [],
         "panelRailFolded": [],
         "panelRailMore": ["count"],
         "panelReadsSettings": [],
@@ -17324,7 +17352,7 @@ extension PhoneWords {
         "settingsAppearanceCrewGroupingNone": [],
         "settingsAppearanceCrewGroupingProject": [],
         "settingsAppearanceCrewLabels": [],
-        "settingsAppearanceCrewLabelsDescription": ["count"],
+        "settingsAppearanceCrewLabelsDescription": [],
         "settingsAppearanceCrewLabelsKey": [],
         "settingsAppearanceCrewLabelsModel": [],
         "settingsAppearanceCrewLabelsOff": [],

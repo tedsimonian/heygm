@@ -451,7 +451,11 @@ The main process's own commands, the size keys, are never refused by the page.
 - `ambient.toggle`, Play or stop ambient music (⌥⌘P, INF-5053), turns Settings → Appearance's Ambient music switch on or off, as the top bar's sound button does (`docs/ambient-music.md`).
 - `ambient.style`, Choose ambient music (INF-5610), turns the music on if it was off and opens the sound button's style list with focus on the chosen style (`docs/ambient-music.md`, "Turning it on").
 - `private.toggle`, Show or hide personal details (⌥⌘S), turns Settings → General's Show personal details switch on or off (`docs/private-details.md`).
-- `crew-grouping.computer`, `crew-grouping.project` and `crew-grouping.none` (INF-6955, INF-14053) pick By computer, By project or No grouping in Settings → Appearance's Group crew animation on this computer (`docs/crew-orbits.md`, "Grouping the crew").
+- `crew-grouping.computer`,
+  `crew-grouping.project` and `crew-grouping.none` (INF-6955,
+  INF-14053) pick By computer,
+  By project or No grouping in Settings → Appearance's Group crew animation on this computer (`docs/crew-stage.md`,
+  "Grouping the crew").
   They replace `crew-grouping.toggle`, whose saved key carries to `crew-grouping.project` (`RETIRED_COMMANDS`).
   While the crew sit by project, command search shows `computers.previous` and `computers.next` as Previous projects and Next projects, found by those words, and their refusals say projects (`commandRows`' `labels`).
 - Browse crew (Shift-Command-C on Mac, Ctrl-Shift-C on Windows and Linux) takes focus to the bare stage and outlines the room.

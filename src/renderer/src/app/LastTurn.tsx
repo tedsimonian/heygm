@@ -18,6 +18,7 @@ import { useCallTurns, useEndedTurns } from "../call/callController";
 import { type TurnPart, turnLine, turnWords } from "../call/callTurns";
 import { prefersReducedMotion } from "../character/reducedMotion";
 import { IconButton, useRestLabel } from "../design";
+import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
 import { SpokenMark } from "../design/voice/CallControls";
@@ -56,9 +57,9 @@ import "./lastTurn.css";
  * line. The older round sits above at half strength; while a
  * card is up only the newest shows.
  *
- * While the Firstmate works, the newest round's mark turns ember and spins
+ * While the Firstmate works, the newest round's mark turns the working color and its dots light up
  * (INF-2483's plan, the captain's Approve and build: "turn the mark to
- * orange and spin it"); a message with no reply yet shows the spinning mark
+ * orange and spin it"); a message with no reply yet shows the working mark
  * and "Working…" in its reply's place. Working never hides a reply. Becoming the older round starts 15
  * seconds of visible reading time (./lastTurnFade), after which only that
  * round dissolves, even during work; the newest stays until the next round. Each
@@ -80,7 +81,7 @@ import "./lastTurn.css";
  */
 
 /**
- * The working words beside the spinning mark: the captain's own word. This
+ * The working words beside the working mark: the captain's own word. This
  * and `PICTURE_ONLY_WORDS` are worded as the module loads (English, before
  * any language is set) for a spec; the rounds word them when shown.
  */
@@ -91,10 +92,6 @@ export { PICTURE_ONLY_WORDS } from "./lastTurnWords";
 const LANE = "[data-last-turn]";
 /** A leaving round or set of words is gone after --dur-fast. */
 const LEAVE_MS = 160;
-/** One whole turn of the working mark: INF-2483's chosen steady turn at 2.0 s. */
-export const MARK_TURN_MS = 2000;
-/** The hexagon looks the same every sixth of a turn, so it comes to rest on one. */
-const MARK_REST_DEG = 60;
 
 /**
  * The Firstmate's line: working, its words so far while the turn that read
@@ -196,57 +193,30 @@ function mateKey(mate: Mate | null): string {
 }
 
 /**
- * The first mate's mark, the app's hexagon, beside each reply line. While
- * the Firstmate works it turns ember (lastTurn.css) and spins one steady
- * turn every MARK_TURN_MS; when work ends it eases on to the next resting
- * sixth of a turn over --dur-med as it fades back to cyan. Under reduced
- * motion it turns ember and stands still.
+ * The first mate's mark beside each reply line: the GM's console, small.
+ * While the first mate works it takes the working color and three dots of its
+ * screen light up one after another (lastTurn.css); at rest the screen shows
+ * its two eyes. Under reduced motion the dots stand still.
  */
 export function MateMark({ working }: { working: boolean }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const spin = useRef<Animation | null>(null);
-  useEffect(() => {
-    const mark = ref.current;
-    if (!mark || typeof mark.animate !== "function") return;
-    if (working) {
-      spin.current?.cancel();
-      if (prefersReducedMotion()) return;
-      spin.current = mark.animate([{ rotate: "0deg" }, { rotate: "360deg" }], {
-        duration: MARK_TURN_MS,
-        iterations: Number.POSITIVE_INFINITY,
-      });
-      return;
-    }
-    const turning = spin.current;
-    spin.current = null;
-    if (!turning) return;
-    const at = (((Number(turning.currentTime) || 0) % MARK_TURN_MS) / MARK_TURN_MS) * 360;
-    turning.cancel();
-    if (prefersReducedMotion()) return;
-    const style = getComputedStyle(mark);
-    mark.animate(
-      [{ rotate: `${at}deg` }, { rotate: `${Math.ceil(at / MARK_REST_DEG) * MARK_REST_DEG}deg` }],
-      {
-        duration: Number.parseFloat(style.getPropertyValue("--dur-med")) || 0,
-        easing: style.getPropertyValue("--ease-out").trim() || "ease-out",
-      },
-    );
-  }, [working]);
-  useEffect(() => () => spin.current?.cancel(), []);
   return (
     <svg
-      ref={ref}
       className="mark"
-      viewBox="0 0 16 16"
-      fill="none"
-      strokeWidth="1.2"
+      viewBox={`0 0 ${CONSOLE_GRID} ${CONSOLE_GRID}`}
       aria-hidden="true"
       data-last-turn-mark=""
       data-working={working ? "" : undefined}
     >
-      <polygon className="o" points="8,1.2 13.9,4.6 13.9,11.4 8,14.8 2.1,11.4 2.1,4.6" />
-      <polygon className="i" points="12,8 10,11.46 6,11.46 4,8 6,4.54 10,4.54" />
-      <circle className="d" cx="8" cy="8" r="1.3" stroke="none" />
+      <path className="shell" d={CONSOLE_SHELL} />
+      {working ? (
+        <g className="dots">
+          <path d="M4 7h2v2H4z" />
+          <path d="M7 7h2v2H7z" />
+          <path d="M10 7h2v2h-2z" />
+        </g>
+      ) : (
+        <path d={CONSOLE_EYES} />
+      )}
     </svg>
   );
 }
@@ -312,7 +282,7 @@ function MateLine({
   turn,
 }: {
   target: Mate | null;
-  /** The Firstmate works: the mark spins beside the working words or the reply. */
+  /** The Firstmate works: the mark shows it beside the working words or the reply. */
   busy: boolean;
   announce: boolean;
   older: boolean;
@@ -529,7 +499,7 @@ export function LastTurnRound({
    * one of the card's buttons, drawn as Chose “…” in the filled bubble
    * (INF-9586's plan), or a line typed under a crewmate's card. Either is
    * one row, with no reply line; while it is the newest and the Firstmate
-   * works, the row starts with the spinning mark and no words (the captain's
+   * works, the row starts with the working mark and no words (the captain's
    * choice in INF-6365's review).
    */
   act?: "choice" | "reply";

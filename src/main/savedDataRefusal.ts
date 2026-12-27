@@ -108,7 +108,7 @@ export function standaloneDocument(input: {
   theme?: "dark" | "light";
 }): string {
   const fonts = [
-    fontFace("spacegrotesk-latin.woff2", "Space Grotesk", "300 700"),
+    fontFace("onest-latin.woff2", "Onest", "300 700"),
     fontFace("jetbrainsmono-normal-latin.woff2", "JetBrains Mono", "100 800"),
   ].join("\n");
   return `<!doctype html><html${input.theme === "light" ? ' data-theme="light"' : ""}><head><meta charset="utf-8">

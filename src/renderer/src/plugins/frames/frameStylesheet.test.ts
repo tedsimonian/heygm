@@ -20,7 +20,7 @@ describe("the frame stylesheet", () => {
       expect(faces).toContain(`url(app-frame://fonts/${name})`);
     }
     expect([...names].sort()).toEqual(readdirSync(fontsDir).sort());
-    expect(faces).toContain('font-family: "Space Grotesk"');
+    expect(faces).toContain('font-family: "Onest"');
     expect(faces).toContain('font-family: "JetBrains Mono"');
   });
 

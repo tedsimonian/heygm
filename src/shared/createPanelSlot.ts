@@ -14,9 +14,8 @@
 /** Its surface id: what `app_change panel` and the slot's own Hide write in `hiddenPanels`. */
 export const CREATE_PANEL_SLOT_ID = "create-panel";
 
-/** What the slot says, and its name in the captain's surfaces. */
+/** Its name in the captain's surfaces, as the GM reads them; the window words the slot itself. */
 export const CREATE_PANEL_SLOT_TITLE = "Create your own panel";
-export const CREATE_PANEL_SLOT_HINT = "Tell your GM what this should show";
 
 /** The words a click puts at the head of the message box, for the captain to finish. */
 export const CREATE_PANEL_DRAFT = "Make me a panel that shows ";

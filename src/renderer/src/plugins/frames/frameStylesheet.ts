@@ -52,7 +52,7 @@ export const FRAME_BASE_STYLE = `
     background: transparent;
     padding: var(--space-1);
   }
-  h1, h2, h3, h4, h5, h6 { color: var(--fg-1); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: 0 0 var(--space-2); }
+  h1, h2, h3, h4, h5, h6 { color: var(--fg-1); font-family: var(--font-title); font-weight: var(--weight-title); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: 0 0 var(--space-2); }
   h1 { font-size: var(--text-lg); }
   h2 { font-size: var(--text-md); }
   h3, h4 { font-size: var(--text-base); }

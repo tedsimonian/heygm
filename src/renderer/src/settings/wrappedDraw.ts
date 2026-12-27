@@ -8,6 +8,7 @@ import {
   type WrappedLook,
   type WrappedNumber,
 } from "@shared/wrappedPicture";
+import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import {
   monthName,
   type WrappedFigure,
@@ -64,42 +65,43 @@ type Palette = {
   ink: string;
 };
 
-/** The three color sets of the approved preview: Deep space, Ember and Daylight. */
+/** The three color sets: Night, Ember and Daylight, in the app's own colors. */
 const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
+  // Its saved name is older than its colors.
   space: {
-    deep: "#05070d",
-    glow: "#101c36",
-    tile: "#0f1630",
-    line: "rgba(150,180,255,0.26)",
-    fg: "#e9eef8",
-    muted: "#98a4bd",
-    accent: "#7fdcff",
-    hot: "#ffa257",
-    cool: "#b99aff",
-    ink: "#05070d",
+    deep: "#1a171d",
+    glow: "#332b38",
+    tile: "#2c2830",
+    line: "rgba(246, 240, 234, 0.24)",
+    fg: "#f6f0ea",
+    muted: "#b3a8b6",
+    accent: "#7fd8b5",
+    hot: "#ffc83d",
+    cool: "#a3c2ff",
+    ink: "#1a171d",
   },
   ember: {
-    deep: "#0d0705",
-    glow: "#2a1609",
-    tile: "#22140c",
-    line: "rgba(255,190,140,0.28)",
-    fg: "#fbefe6",
-    muted: "#c7a892",
-    accent: "#ffa257",
-    hot: "#7fdcff",
-    cool: "#ff8a70",
-    ink: "#0d0705",
+    deep: "#24100f",
+    glow: "#4a1c1a",
+    tile: "#3a1917",
+    line: "rgba(255, 200, 180, 0.28)",
+    fg: "#fff1e8",
+    muted: "#d3a9a0",
+    accent: "#ffc83d",
+    hot: "#ff8f80",
+    cool: "#7fd8b5",
+    ink: "#24100f",
   },
   day: {
-    deep: "#e4e9f3",
-    glow: "#f7f9fc",
-    tile: "#ffffff",
-    line: "rgba(30,50,90,0.2)",
-    fg: "#151b2b",
-    muted: "#4d5a75",
-    accent: "#0e8fd0",
-    hot: "#d97a1f",
-    cool: "#7254c9",
+    deep: "#ebe4e0",
+    glow: "#faf6f2",
+    tile: "#fffdf8",
+    line: "rgba(47, 38, 48, 0.2)",
+    fg: "#2a212c",
+    muted: "#5e525f",
+    accent: "#0f6b4c",
+    hot: "#b4402f",
+    cool: "#3c5fae",
     ink: "#ffffff",
   },
 };
@@ -229,36 +231,16 @@ class Painter {
     this.places.push({ place, number, x, y, w, h });
   }
 
-  /** HeyGM's mark: a hexagon of six points around a smaller turned one. */
+  /** HeyGM's mark: the GM's console, `r` from its middle to its side. */
   mark(cx: number, cy: number, r: number, color = this.p.accent) {
-    const corners = (radius: number, turn: number) =>
-      Array.from({ length: 6 }, (_, i) => {
-        const a = (Math.PI / 3) * i + turn;
-        return [cx + radius * Math.sin(a), cy - radius * Math.cos(a)] as const;
-      });
-    const polygon = (points: readonly (readonly [number, number])[], width: number, alpha = 1) => {
-      this.c.beginPath();
-      for (const [i, [px, py]] of points.entries()) {
-        if (i === 0) this.c.moveTo(px, py);
-        else this.c.lineTo(px, py);
-      }
-      this.c.closePath();
-      this.c.globalAlpha = alpha;
-      this.c.strokeStyle = color;
-      this.c.lineWidth = width;
-      this.c.lineJoin = "round";
-      this.c.stroke();
-      this.c.globalAlpha = 1;
-    };
-    const outer = corners(r, 0);
-    polygon(outer, r * 0.13);
+    const block = (2 * r) / CONSOLE_GRID;
+    this.c.save();
+    this.c.translate(cx - r, cy - r);
+    this.c.scale(block, block);
     this.c.fillStyle = color;
-    for (const [px, py] of [...outer, [cx, cy] as const]) {
-      this.c.beginPath();
-      this.c.arc(px, py, r * 0.11, 0, Math.PI * 2);
-      this.c.fill();
-    }
-    polygon(corners(r * 0.5, Math.PI / 6), r * 0.09, 0.75);
+    this.c.fill(new Path2D(CONSOLE_SHELL));
+    this.c.fill(new Path2D(CONSOLE_EYES));
+    this.c.restore();
   }
 
   ground() {
@@ -267,24 +249,6 @@ class Painter {
     glow.addColorStop(1, this.p.deep);
     this.c.fillStyle = glow;
     this.c.fillRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT);
-    if (this.scene.colors === "day") return;
-    // The same seventy stars on every dark picture.
-    let seed = 11;
-    const next = () => {
-      seed = (seed * 16807) % 2147483647;
-      return seed / 2147483647;
-    };
-    this.c.fillStyle = this.p.fg;
-    for (let i = 0; i < 70; i++) {
-      const x = next() * PICTURE_WIDTH;
-      const y = next() * PICTURE_HEIGHT;
-      const r = 1 + next() * 2;
-      this.c.globalAlpha = 0.1 + next() * 0.22;
-      this.c.beginPath();
-      this.c.arc(x, y, r, 0, Math.PI * 2);
-      this.c.fill();
-    }
-    this.c.globalAlpha = 1;
   }
 
   foot() {
@@ -541,85 +505,54 @@ function ring(paint: Painter) {
   paint.foot();
 }
 
-function orbit(paint: Painter) {
+/** The crew at its busiest moment, as cartridges laid out under the console. */
+function crewTable(paint: Painter) {
   const { p, scene } = paint;
   const [lead, ...rest] = scene.figures;
-  const cx = 540;
-  const cy = 500;
-  const tilt = (-14 * Math.PI) / 180;
-  const rings: [number, number][] = [
-    [470, 190],
-    [370, 150],
-    [270, 112],
-  ];
   paint.top(m.wrappedOrbitTitle({ brand: m.wrappedBrand(), when: wrappedWhen(scene.read) }));
-  paint.c.strokeStyle = p.line;
-  paint.c.lineWidth = 2;
-  for (const [rx, ry] of rings) {
-    paint.c.beginPath();
-    paint.c.ellipse(cx, cy, rx, ry, tilt, 0, Math.PI * 2);
-    paint.c.stroke();
-  }
-  // One mark per crewmate at the busiest moment, at most forty so each stays a shape.
-  const crew = Math.min(40, scene.read.peakCrew ?? 6);
-  const marks: {
-    x: number;
-    y: number;
-    size: number;
-    color: string;
-    sides: number;
-    turn: number;
-    front: boolean;
-  }[] = [];
+  paint.mark(540, 306, 104);
+  // One cartridge per crewmate, at most forty so each keeps its shape.
+  const crew = Math.max(1, Math.min(40, scene.read.peakCrew ?? 6));
+  const columns = Math.min(crew, Math.max(4, Math.ceil(Math.sqrt(crew * 2.6))));
+  const rows = Math.ceil(crew / columns);
+  const cell = Math.min(150, 940 / columns, 330 / rows / 1.12);
+  const width = cell * 0.74;
+  const height = cell * 0.96;
+  const colors = [p.accent, p.hot, p.accent, p.muted, p.accent];
   for (let i = 0; i < crew; i++) {
-    const [rx, ry] = rings[i % 3] ?? [470, 190];
-    const a = i * 2.399 + (i % 3);
-    const x = rx * Math.cos(a);
-    const y = ry * Math.sin(a);
-    marks.push({
-      x: cx + x * Math.cos(tilt) - y * Math.sin(tilt),
-      y: cy + x * Math.sin(tilt) + y * Math.cos(tilt),
-      size: 26 + 8 * Math.sin(a),
-      color: [p.accent, p.accent, p.hot, p.accent, p.muted][i % 5] ?? p.accent,
-      sides: 3 + (i % 4),
-      turn: i,
-      front: Math.sin(a) >= 0,
-    });
-  }
-  const drawMark = (mark: (typeof marks)[number]) => {
+    const row = Math.floor(i / columns);
+    const inRow = Math.min(columns, crew - row * columns);
+    const x = 540 + ((i % columns) - (inRow - 1) / 2) * cell - width / 2;
+    const y = 598 + (row - (rows - 1) / 2) * cell * 1.12 - height / 2;
+    const color = colors[i % colors.length] ?? p.accent;
+    paint.c.fillStyle = color;
     paint.c.beginPath();
-    for (let k = 0; k < mark.sides; k++) {
-      const a = ((Math.PI * 2) / mark.sides) * k + mark.turn;
-      const px = mark.x + mark.size * Math.sin(a);
-      const py = mark.y - mark.size * Math.cos(a);
-      if (k === 0) paint.c.moveTo(px, py);
-      else paint.c.lineTo(px, py);
-    }
-    paint.c.closePath();
+    paint.c.roundRect(x, y, width, height, cell * 0.07);
+    paint.c.fill();
+    // Its label, and the teeth it clicks into a slot with.
     paint.c.fillStyle = p.deep;
-    paint.c.fill();
-    paint.c.strokeStyle = mark.color;
-    paint.c.lineWidth = 4;
-    paint.c.lineJoin = "round";
-    paint.c.stroke();
-    paint.c.fillStyle = mark.color;
-    paint.c.beginPath();
-    paint.c.arc(mark.x, mark.y, 4, 0, Math.PI * 2);
-    paint.c.fill();
-  };
-  marks.filter((mark) => !mark.front).forEach(drawMark);
-  paint.c.globalAlpha = 0.12;
-  paint.c.fillStyle = p.accent;
-  paint.c.beginPath();
-  paint.c.arc(cx, cy, 112, 0, Math.PI * 2);
-  paint.c.fill();
-  paint.c.globalAlpha = 1;
-  paint.c.fillStyle = p.deep;
-  paint.c.beginPath();
-  paint.c.arc(cx, cy, 74, 0, Math.PI * 2);
-  paint.c.fill();
-  paint.mark(cx, cy, 60);
-  marks.filter((mark) => mark.front).forEach(drawMark);
+    paint.c.fillRect(x + width * 0.16, y + height * 0.2, width * 0.68, height * 0.42);
+    for (let tooth = 0; tooth < 4; tooth++)
+      paint.c.fillRect(
+        x + width * (0.2 + tooth * 0.17),
+        y + height * 0.84,
+        width * 0.09,
+        height * 0.16,
+      );
+    paint.c.fillStyle = color;
+    paint.c.fillRect(
+      x + width * 0.28,
+      y + height * 0.3,
+      width * (0.2 + (i % 3) * 0.1),
+      height * 0.06,
+    );
+    paint.c.fillRect(
+      x + width * 0.28,
+      y + height * 0.44,
+      width * (0.4 - (i % 3) * 0.1),
+      height * 0.06,
+    );
+  }
   if (lead) {
     const width = paint.value(lead, 52, 950, 420, 240, p.accent);
     const [one, two] =
@@ -629,7 +562,7 @@ function orbit(paint: Painter) {
     const room = 1020 - (84 + width);
     paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg });
     paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg });
-    // Peak crew always leads Crew orbit, so only a stand-in lead is a place to change.
+    // Peak crew always leads Crew table, so only a stand-in lead is a place to change.
     if (lead.number !== "peak") paint.place(0, lead.number, 36, 760, 1008, 220);
   }
   paint.c.strokeStyle = p.line;
@@ -642,7 +575,12 @@ function orbit(paint: Painter) {
   paint.foot();
 }
 
-const LOOKS: Readonly<Record<WrappedLook, (paint: Painter) => void>> = { tiles, ring, orbit };
+const LOOKS: Readonly<Record<WrappedLook, (paint: Painter) => void>> = {
+  tiles,
+  ring,
+  // Its saved name is older than its picture.
+  orbit: crewTable,
+};
 
 /** Draws `scene` on `canvas` at full size and answers where each number's place is. */
 export function drawWrapped(canvas: HTMLCanvasElement, scene: WrappedScene): WrappedPlace[] {

@@ -311,15 +311,44 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
 The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
-Its options are Look (Tiles, Year ring, Crew orbit), Colors (Deep space, Ember, Daylight), Period, Name on the picture, Reset numbers, Save picture…, which opens the system's save sheet in Downloads with the picture's name (`inf:app:save-picture`), and Copy picture.
-The app remembers the options: the core keeps the last look, colors, period, name and order in a row of their own (`appearance.usageWrapped`, the `usage-wrapped` row), and the view opens on them, or on the approved plan's settings before any are saved (`WRAPPED_DEFAULTS`: Tiles, Deep space, this year and the plan's order of numbers).
+Its options are Look (Tiles,
+Year ring,
+Crew table),
+Colors (Night,
+Ember,
+Daylight),
+Period,
+Name on the picture,
+Reset numbers,
+Save picture…,
+which opens the system's save sheet in Downloads with the picture's name (`inf:app:save-picture`),
+and Copy picture.
+The app remembers the options:
+the core keeps the last look,
+colors,
+period,
+name and order in a row of their own (`appearance.usageWrapped`,
+the `usage-wrapped` row),
+and the view opens on them,
+or on the approved plan's settings before any are saved (`WRAPPED_DEFAULTS`:
+Tiles,
+Night,
+this year and the plan's order of numbers).
 A saved value this build does not know falls back to the plan's, and the order always holds every number once (`wrappedChoices`).
 Beside the picture a list only screen readers read names every number the period has, drawn or not.
 
 The rules for which number goes where are pure and shared (`src/shared/wrappedPicture.ts`):
 
 - The numbers are Tasks finished, Best day, Est. cost, Overruled (the share of decisions where the captain changed the recommendation), Crew hours, Peak crew, Merged, Longest run, Models, Decisions and Tokens; one the read leaves out never shows, and cost and tokens show only above zero (`presentNumbers`).
-- A look shows the first numbers of the order up to its room (`LOOK_ROOM`: Tiles 5, Year ring 4, Crew orbit 4); its largest place goes to the first number that can lead (`LEAD_NUMBERS`), never the best weekday, the longest run, the decisions made or the models used, and Crew orbit's to Peak crew while the read has it (`shownNumbers`).
+- A look shows the first numbers of the order up to its room (`LOOK_ROOM`:
+  Tiles 5,
+  Year ring 4,
+  Crew table 4);
+  its largest place goes to the first number that can lead (`LEAD_NUMBERS`),
+  never the best weekday,
+  the longest run,
+  the decisions made or the models used,
+  and Crew table's to Peak crew while the read has it (`shownNumbers`).
 - Each number on the picture is a button; it opens a menu of the numbers that, swapped with it, land in that very place (`placeChoices`), so every choice changes the picture and a look offers only what it has room to draw.
   Picking one swaps the two in the order (`swapNumbers`), which the other looks keep, and Reset numbers restores the plan's order.
 - Longest run shows on the picture only, never in the tab, and always with its unit in days.
@@ -450,7 +479,20 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `src/core/storage/usageStore.test.ts`: one row per served model; the summary reconciles days, models and where it went to one total, names models and places, groups by project and saved kind, counts finished work, filters, and answers an empty ledger; recent tasks in order, ties, limits, the period and each category's reporting; cost per task with its reviews and what sits under them, the week before the period, unpriced and silent tasks.
 - `src/core/storage/usageWrapped.test.ts`: across seeded generated homes, in every period, kept plus changed is every decision counted, tasks finished and the estimate are the summary's, the days add up to tasks finished, the models' shares add up to 100 and peak crew counts no more tasks than answered; and a known record's weekday, run, crew time, peak crew and merge, and an empty home with no numbers.
 - `src/shared/usage.test.ts`: the sliding median, its window, too few tasks, the change, tasks left out and the Values days.
-- `src/shared/wrappedPicture.test.ts`: a bounded check over every set of numbers a read can answer, each look, every place and every choice its menu offers from the plan's order (and two swaps deep with all numbers present): a swap keeps every number once, the choice lands in its place and changes the picture, the lead can lead, Crew orbit keeps Peak crew, and a look is full; plus the plan's opening order, the lead's menu, absent numbers, a short record's days, and saved options read back with unknown values falling back to the plan's and a saved order kept whole.
+- `src/shared/wrappedPicture.test.ts`:
+  a bounded check over every set of numbers a read can answer,
+  each look,
+  every place and every choice its menu offers from the plan's order (and two swaps deep with all numbers present):
+  a swap keeps every number once,
+  the choice lands in its place and changes the picture,
+  the lead can lead,
+  Crew table keeps Peak crew,
+  and a look is full;
+  plus the plan's opening order,
+  the lead's menu,
+  absent numbers,
+  a short record's days,
+  and saved options read back with unknown values falling back to the plan's and a saved order kept whole.
 - `src/renderer/src/settings/wrappedWords.test.ts`: the longest run carries its unit, singular and plural, a number with nothing recorded has no figure, an estimate below the language's short forms draws whole dollars, and the corner stamp names each year when the two dates fall in different years.
 - `src/core/storage/settingsStore.test.ts`: Wrapped's options keep their own `usage-wrapped` row, and the day it last opened its own `usage-wrapped-opened` row, through a look written without them.
 - `src/shared/wrappedDoor.test.ts`: the December door at a minute either side of December 1 00:00 and January 1 00:00 in Los Angeles and Tokyo, and a bounded check over every hour from the last day of 2026 through the leap year 2028 in both zones, with no task finished or one and no opening, one this December, last December or this November, against the calendar Intl reads.
@@ -464,7 +506,17 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `tests/e2e/cost-limit.spec.ts`: the app default, project choices and persistence by keys, plus family spend and a live limit update in task Info.
 - `tests/e2e/usage.spec.ts`: a real first mate turn lands in the ledger, and the captain opens Usage in dollars, switches units, filters, opens and closes a model's details and finds the unit kept after a reload, all by keys; over a seeded ledger, Where it went lists the first mate, each project and other work, and See more adds ten tasks at a time by keys, kept across a unit switch and started over by a new period.
   Over five seeded weeks of finished work, Cost per task opens in dollars, its median matches the read, a project and a kind are picked and Escape closes a filter, Values lists every day, and the filters start at All again, all by keys.
-  Over the same weeks, Open Wrapped draws the plan's order and only the record's own days, the lead's menu offers only what fits there and a pick swaps the two, each look shows what it has room for with Crew orbit led by Peak crew, Reset numbers restores the order, colors, a name and the period redraw it, Save picture… opens the save sheet in Downloads and writes a 1080 x 1350 PNG where it was pointed while Downloads stays empty, Escape returns to the Wrapped button, and reopening shows the options left there, all by keys.
+  Over the same weeks,
+  Open Wrapped draws the plan's order and only the record's own days,
+  the lead's menu offers only what fits there and a pick swaps the two,
+  each look shows what it has room for with Crew table led by Peak crew,
+  Reset numbers restores the order,
+  colors,
+  a name and the period redraw it,
+  Save picture… opens the save sheet in Downloads and writes a 1080 x 1350 PNG where it was pointed while Downloads stays empty,
+  Escape returns to the Wrapped button,
+  and reopening shows the options left there,
+  all by keys.
   With the window's clock in December, the top bar shows Wrapped 2027, Enter on it opens Wrapped, Escape comes back to it as an icon that stays one after a reload, Usage's header holds the Wrapped button and the milestone strip none, a card's Open Wrapped opens the view, and with the clock in November the door is gone; a home with nothing finished shows no door in December.
   `tests/e2e/usage.ts` holds its hooks and the seeded ledgers.
 - `tests/browser/usage-cost-filters.test.tsx`: over the same five seeded weeks, Cost per task's Projects and Kinds menus close on a press outside, on opening the other and on Tab past the last choice, stay open for a choice ticked inside, and paint solid where the see-through window gives the section's boxes 55% fills.

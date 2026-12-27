@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName } from "../devices/useFirstMatePlace";
 import "./deviceTopology.css";
@@ -257,7 +258,7 @@ export function DeviceTopology({
   const [width, setWidth] = useState(0);
   const [layout, setLayout] = useState<"map" | "list">("map");
   const [pageStart, setPageStart] = useState(0);
-  const [turn, setTurn] = useState(false);
+  const [pressed, setPressed] = useState(false);
   const [placed, setPlaced] = useState<Record<string, Placed>>({});
   useEffect(() => {
     const node = root.current;
@@ -386,7 +387,7 @@ export function DeviceTopology({
     if (next) focusWithRing(next);
   };
   const select = (id: string | null) => {
-    if (id === null) setTurn(true);
+    if (id === null) setPressed(true);
     onSelect(id);
   };
   const node = (device: DeviceView | null, point: Point) => {
@@ -433,7 +434,7 @@ export function DeviceTopology({
         {device ? (
           <DeviceGlyph phone={isPhoneSystem(device.system)} />
         ) : (
-          <HomeGlyph turning={turn} onEnd={() => setTurn(false)} />
+          <HomeGlyph pressed={pressed} onEnd={() => setPressed(false)} />
         )}
         <span className="fm-topology-name" dir="auto">
           {label}
@@ -632,58 +633,21 @@ function DeviceGlyph({ phone }: { phone: boolean }) {
   );
 }
 
-// An oblique projection of the two cubes and eight joins of a tesseract.
-const corners: Point[] = [
-  [-1, -1],
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-];
-const vertices = [13, 7].flatMap((radius) =>
-  [0, 1].flatMap((rear) =>
-    corners.map(
-      ([x, y]) =>
-        [
-          32 + x * radius + (rear ? 7 : -7),
-          29 + y * radius + (rear ? -6 : 6) + x * radius * 0.16,
-        ] as Point,
-    ),
-  ),
-);
-const wires = vertices.flatMap((_, i) =>
-  [(i & ~3) + ((i + 1) % 4), ...(i % 8 < 4 ? [i + 4] : []), ...(i < 8 ? [i + 8] : [])].map(
-    (j) => [i, j] as const,
-  ),
-);
-
 function line(start: Point, end: Point) {
   return `M${start[0]},${start[1]}L${end[0]},${end[1]}`;
 }
-function HomeGlyph({ turning, onEnd }: { turning: boolean; onEnd: () => void }) {
+/** The GM's console, which gives like a pressed key when it is chosen. */
+function HomeGlyph({ pressed, onEnd }: { pressed: boolean; onEnd: () => void }) {
   return (
     <svg
       className="fm-topology-home"
-      data-turn={turning}
+      data-pressed={pressed}
       onAnimationEnd={onEnd}
-      viewBox="0 0 64 58"
+      viewBox={`0 0 ${CONSOLE_GRID} ${CONSOLE_GRID}`}
       aria-hidden="true"
     >
-      {wires.map(([i, j]) => (
-        <path
-          key={`${i}-${j}`}
-          opacity={i % 8 >= 4 ? 0.45 : 0.82}
-          d={line(vertices[i] ?? center, vertices[j] ?? center)}
-        />
-      ))}
-      {vertices.map(([x, y], i) => (
-        <circle
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          r={i < 4 ? 1.45 : 1.1}
-          opacity={i % 8 >= 4 ? 0.55 : 1}
-        />
-      ))}
+      <path d={CONSOLE_SHELL} fillRule="evenodd" />
+      <path d={CONSOLE_EYES} />
     </svg>
   );
 }

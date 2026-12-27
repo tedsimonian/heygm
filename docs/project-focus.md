@@ -11,7 +11,7 @@ How the pill looks and moves is the design skill's `components/core/ProjectFocus
 | Where the choice is saved | the layout's `focusedProjectId` (`src/shared/preferences.ts`), written by `railStore.focusProject` |
 | The pill and its row | `src/renderer/src/app/ProjectFocusControl.tsx`, drawn by `TopBar.tsx` between its two groups |
 | A panel's view and pointing | `PanelProps.view.focusedProjectId` and `point.focusProject` (`src/renderer/src/plugins/panelPoint.ts`, `docs/ui-plugins.md`) |
-| The stage's light | `src/renderer/src/character/crew/focusLight.ts` (`lightFrame`), `docs/crew-orbits.md` "The project focus" |
+| The stage's light | `src/renderer/src/character/crew/focusLight.ts` (`lightFrame`), `docs/crew-stage.md` "The project focus" |
 | Activity's lines | `src/panels/activity/feedRows.ts` (`linesInFocus`), read by the Activity panel from `view.focusedProjectId` |
 | The conversation's rounds | `readConversation` (`src/core/storage/conversationRead.ts`) reads a page for the request's `projectId`; `conversationFocus` (`src/renderer/src/app/projectFocus.ts`) names it for the Conversation card (`ConversationCard.tsx`) and the strip (`loadStripPage` in `store.ts`, `stripRounds` in `src/shared/conversation.ts`) |
 | The cards held back | `src/shared/projectFocus.ts` (`holdsBack`), read through `focusHoldsBack` by the window's stack in `src/renderer/src/app/stack.ts` (`reconcileStack`, `stackOf`, `shownEntry`) and `src/renderer/src/app/stackActions.ts` (`applyHold`) |
@@ -43,10 +43,17 @@ A project with nothing waiting, nothing working and nothing idle reads dimmer.
   Closing the search lets go of its words and keeps the focus.
 - The task board opens on the focused project, and Hide keeps it.
 - On the stage every crewmate of another project keeps a quarter of its light; nothing hides or moves.
-  While a crewmate's summary is open, on the desktop or the phone, the stage lights that crewmate's project in the same way instead, and closing the summary puts the focus's light back (`docs/crew-orbits.md`, "The project focus").
+  While a crewmate's summary is open,
+  on the desktop or the phone,
+  the stage lights that crewmate's project in the same way instead,
+  and closing the summary puts the focus's light back (`docs/crew-stage.md`,
+  "The project focus").
   A task key's project part does the same from the moment the pointer or the keyboard rests on it (the design skill's ProjectSummary): it sets the rest a pill's rest sets, and lets it go when that rest ends or the summary closes.
   A card shown over the stage holds the stage's light for this rest, as it does for a pill's.
-  While the crew animation is grouped by project, the focused project sits with the first mate when more than one of the person's projects has crew, and a summary lights its crewmate's computer's crew instead (`docs/crew-orbits.md`, "Grouping the crew").
+  While the crew animation is grouped by project,
+  the focused project sits with the first mate when more than one of the person's projects has crew,
+  and a summary lights its crewmate's computer's crew instead (`docs/crew-stage.md`,
+  "Grouping the crew").
 - The first mate hears the filter with every message the captain sends (below).
 - Activity lists only the lines about the focused project's tasks and the lines about no task: the captain's own turns, the first mate's and the app's (the captain's answer to INF-1091's question 3, "Hide them while focus is on").
   A line's task key says its project, because a task's key starts with its project's key and a project's key never changes, so a line about a task the board no longer lists follows the same rule (`linesInFocus`).

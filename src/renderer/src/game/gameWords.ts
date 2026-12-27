@@ -1,7 +1,7 @@
 import type { PathAnswers, STORES } from "@shared/game/answers";
 import type { EngineTarget } from "@shared/game/engineFacts";
 import type { EngineNote } from "@shared/game/engineRules";
-import type { PathPartId, PathStepId, QuestionId, StepCheckId } from "@shared/game/path";
+import type { PathPartId, PathStepId, QuestionId, StepCheckId, StepState } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 
 type Words<T extends string> = Record<T, () => string>;
@@ -19,6 +19,12 @@ export const STEP_WORDS: Words<PathStepId> = {
   release: m.gameStepRelease,
   live: NEW_GAME_PLUS,
 };
+/** What happened to a step, when there is something to say. */
+export function stateWord(state: StepState): string | null {
+  if (state === "passed") return m.gameStateDone();
+  if (state === "skipped") return m.gameStateSkipped();
+  return state === "needs-a-look" ? m.gameStateLook() : null;
+}
 export const PART_WORDS: Words<PathPartId> = {
   you: m.gamePartYou,
   idea: m.gameStepIdea,

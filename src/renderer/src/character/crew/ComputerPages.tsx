@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useCommandKeys } from "../../app/keyHints";
-import type { ComputerOrbits } from "./computers";
+import type { CrewRoster } from "./roster";
 import { CREW_FIT } from "./sceneFrame";
 
 /** The pager under the crew when its computers, or its projects, fill more than one page. */
@@ -12,7 +12,7 @@ export function ComputerPages({
   extent,
   viewportHeight,
 }: {
-  computers: ComputerOrbits;
+  computers: CrewRoster;
   byProject: boolean;
   interactive: boolean;
   extent: number;

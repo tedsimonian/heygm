@@ -337,7 +337,10 @@ The task key also stays on hover, search, and the row locator; project chips kee
 **A row's gestures are pointing.**
 The panel points with the calls every panel that reads the board gets ("Pointing and the view" below), which the host checks like any input from across the frame boundary.
 A click on a row is `point.openTask`: put-aside cards return first, then the waiting decision, deferred required action or newest showable card comes forward; only with none does the task's record open.
-Resting on a row is `point.peekTask` with the row's box in the panel's page, or `null`; the host adds the frame's rect and opens the crew summary beside that row (FI3-565 piece 3, `docs/crew-orbits.md` "From a Tasks row").
+Resting on a row is `point.peekTask` with the row's box in the panel's page,
+or `null`;
+the host adds the frame's rect and opens the crew summary beside that row (FI3-565 piece 3,
+`docs/crew-stage.md` "From a Tasks row").
 A panel that reads `feed.recent` may also send `point.peekLine` with the line exactly as read and its box, or `null` to let go.
 The host checks the line against the feed it presented, the app's own or a panel's with its accounts named, and opens its full recorded words and time in the same window-wide summary layer, with the task title and project when known.
 A `PanelSummaryLine` may carry `feed`, that recorded line, so the host's collapsed header opens the same summary on rest or keyboard focus without trusting the shortened header words.
@@ -694,7 +697,19 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
 
 The host checks every id against the board it presented (`boardOnScreen`): a task or a card the board does not list does nothing - except a closed task the panel's own `tasks.search` found, which it may open and point at, so a board's Find reaches done and dropped work.
 Opening, bringing forward, aiming, focusing a project and drafting move the captain's focus or the captain's words, so they count only from the captain's own click or key in that page - the window's own gesture for a panel of the captain's own (`windowGesture`), the frame holding the window's focus for one from elsewhere - and answer false otherwise; resting, and letting go of an aim with `aim(null)`, need no click.
-`PanelProps.view` is what the captain has open, pushed in for a panel that reads the board: `openTaskIds` (the records on the stack), `shownTaskId` (the task of the shown entry - a record, a task's browser, the board's selected tile, or a card's aim), `litTaskId` (the task a rest anywhere in the window lights, or null; `plugins/point/litTask.ts`, `docs/crew-orbits.md` "The lit task") and `focusedProjectId` (the project the window is focused on, or null for every project; `docs/project-focus.md`).
+`PanelProps.view` is what the captain has open,
+pushed in for a panel that reads the board:
+`openTaskIds` (the records on the stack),
+`shownTaskId` (the task of the shown entry - a record,
+a task's browser,
+the board's selected tile,
+or a card's aim),
+`litTaskId` (the task a rest anywhere in the window lights,
+or null;
+`plugins/point/litTask.ts`,
+`docs/crew-stage.md` "The lit task") and `focusedProjectId` (the project the window is focused on,
+or null for every project;
+`docs/project-focus.md`).
 A panel draws `litTaskId` as its own rest, without the summary: the Tasks panel marks the row `data-now-lit` and lights its blocker edges, the board marks the tile `data-board-lit`, and `PanelTaskKeyText` takes `litTaskId` and lights its keys of that task (`litTaskIn` lets a memoized row hand it on only where it writes that key).
 A card body's and a record's frame hears the same through the bridge's host-to-frame `lit` message, the key of the lit task or null, pushed only to a mount whose `taskKeys` name that key and again to every new document: the bridge sets `data-inf-lit` on each `[data-inf-key]` it split for that key, and on a lone `a[data-inf-task]` an author wrote, and the frame stylesheet draws it as the hover surface on the key's number part, or on that lone link.
 A panel that does not read the board gets an empty view, and its `point` throws at the call - every call but `draft`.

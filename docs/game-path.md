@@ -49,6 +49,18 @@ New Game+ has no questions, because it never ends and never shows as done.
 Its screen drafts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
 **Build a new part** goes back to Build as after a demo, and marks Polish and Release as needing a look, because the new part is polished and released too.
 
+### The map
+
+**Show the map** in the step bar shows all the steps on one board, in place of the question (`StepMap.tsx`), and **Hide the map** or a press on a step goes back to the questions.
+Each step is a game cartridge with its own pixel picture (`stepPictures.ts`), its number and what happened to it.
+The line above the board names the smaller steps inside the one the person points at or reaches with Tab.
+
+`stepRows` makes the board's rows from `PATH_STEPS`, so a step added there needs only its picture and its name.
+The first step is at the top and a row reads the way the language does.
+Build and Demo share a framed row of their own, with a line from Demo back to Build and the number of the round.
+A cartridge is grey until the person has been at its step, and a new round of Build and Demo turns neither of them grey again, so going back never looks like losing progress.
+New Game+ says that it comes later, and does not open until the person has reached it.
+
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
 A step with something missing can still be left, is saved as skipped and stays marked in the bar.

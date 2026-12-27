@@ -10,7 +10,7 @@ import { projectFact } from "./projectFact";
 
 /**
  * What a crewmate's summary projects (`taskFactsOf`): its board row, and the
- * one model-name lookup the orbit's names and the task record read too.
+ * one model-name lookup the stage's names and the task record read too.
  */
 export type CrewFacts = { task: TaskView; modelName: (model: string) => string };
 
@@ -143,7 +143,7 @@ export function crewModelNames(
 }
 
 /**
- * One entry per mark the stage paints: each crewmate in orbit, and each
+ * One entry per mark the stage paints: each crewmate out, and each
  * program with every one of its parts, since its root and a part's own node
  * are pointed at and summarised as a crewmate is (./marks.ts, INF-999).
  */

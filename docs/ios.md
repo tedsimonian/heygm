@@ -888,7 +888,11 @@ Joining shows only the first mate until real board facts arrive, and the accessi
 `PhoneCrewScene` renders home's formation and every other computer's at the desktop's share of it in a continuous native scroller, with touch and arrow-key panning rather than paging, and no scroll bars.
 The scroller is the stage between the top bar and the message area, and it keeps the touch; the drawing is Home's bottom layer across the whole window (`PhoneSceneBackdrop`, INF-3462, the captain's "never clipped" and "it can sit underneath other elements").
 The stage hands its frame and the drawing's inputs up as a preference, and Home draws the scene from them under the top bar, the reach line, the last turn, the message box, the sidebar and the keyboard, so a short stage, as with the keyboard up or a phone on its side, cuts nothing flat.
-The first mate still sits in the middle of the stage, so it moves up with the keyboard; the desktop likewise fits and slides its scene into the room its open side panels leave (`docs/crew-orbits.md`, "The room the panels leave"), while the phone opens the scene at its own size.
+The first mate still sits in the middle of the stage,
+so it moves up with the keyboard;
+the desktop likewise fits and slides its scene into the room its open side panels leave (`docs/crew-stage.md`,
+"The room the panels leave"),
+while the phone opens the scene at its own size.
 A pinch zooms at the fingers between stage fit and full size, and a drag pans without scroll bars.
 On Home the reach line has no band of its own, the message box's glass blurs the crew that pass behind it, and the captain's bubble in the last turn is solid in the colour it always showed, so the crew behind it are hidden.
 With a card up the stage leaves Home, and nothing is drawn.
@@ -981,7 +985,14 @@ Tasks and Activity keep their bar.
 
 ### Grouping the crew
 
-The phone's Settings → Appearance holds Group crew animation, this device's own choice of By computer, By project or No grouping (`docs/crew-orbits.md`, "Grouping the crew"; INF-14053's plan), saved beside its Theme (`PhoneCrewGrouping`, owned by `PhoneAppearance`) and never sent to the computer, so the computer and every other device keep their own.
+The phone's Settings → Appearance holds Group crew animation,
+this device's own choice of By computer,
+By project or No grouping (`docs/crew-stage.md`,
+"Grouping the crew";
+INF-14053's plan),
+saved beside its Theme (`PhoneCrewGrouping`,
+owned by `PhoneAppearance`) and never sent to the computer,
+so the computer and every other device keep their own.
 Three pills sit under its name with the line "Set on this iPhone only.
 Your computer and your other devices keep their own choice."
 (iPad on an iPad); they are one Tab stop whose left and right arrows move the choice.

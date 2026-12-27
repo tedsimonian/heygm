@@ -265,8 +265,6 @@ export type ComposerFieldProps = Omit<
   /** Whether a send does anything now: something to send, within the limit. */
   canSend: boolean;
   onSend?: () => void;
-  /** Any key the field did not take for itself, and every line it added. */
-  onKeystroke?: () => void;
   /** Up or Ctrl+P in an empty field: bring back the last message sent. */
   onRecall?: () => void;
   /** Returns false when the key should keep its native editing behavior. */
@@ -306,7 +304,6 @@ export function ComposerField({
   recording = false,
   canSend,
   onSend,
-  onKeystroke,
   onRecall,
   onScrollCard,
   onPaste,
@@ -572,7 +569,6 @@ export function ComposerField({
       });
       if (action === "newline") {
         asOwnEdit(field, "line", () => typeAtCaret(field, "\n"));
-        onKeystroke?.();
       } else if (action === "send" && canSend) {
         onSend?.();
       }
@@ -597,7 +593,7 @@ export function ComposerField({
       // The shell keys (docs/composer.md, "Shell keys") are the field's own:
       // the platform has no Ctrl+U or Ctrl+W, and no Ctrl+Y that works.
       e.preventDefault();
-      if (runShellEdit(field, owned)) onKeystroke?.();
+      runShellEdit(field, owned);
       return;
     }
     if (owned === "recall" && !recording && !held && value === "" && onRecall) {
@@ -605,7 +601,6 @@ export function ComposerField({
       onRecall();
       return;
     }
-    onKeystroke?.();
   };
 
   return (

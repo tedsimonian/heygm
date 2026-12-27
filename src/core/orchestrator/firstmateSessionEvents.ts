@@ -158,7 +158,7 @@ export class FirstmateSessionEvents {
       return;
     }
     if (event.type === "tool_start") this.host.turn.tools.push(event.toolName);
-    // A shortening's start and end, on Pi or Claude, is the character's cinch.
+    // A shortening's start and end, on Pi or Claude, is the character's thinking face.
     if ((event.type === "tool_start" || event.type === "tool_end") && event.toolName === FOLD_TOOL)
       this.host.options.broadcastEvent({
         type: "firstmate_state",

@@ -64,8 +64,8 @@ statically linked Go modules (including wireguard-go and gVisor) ship with the
 app as licenses/Tailscale-helper-LICENSES.txt and are kept in
 tailscale-helper/THIRD_PARTY_LICENSES.txt in source.
 
-JetBrains Mono and Space Grotesk are licensed under the SIL Open Font License,
-version 1.1. Their full notice accompanies the fonts in the app bundles and
+JetBrains Mono, Space Grotesk, Onest, Pixelify Sans and Handjet are licensed
+under the SIL Open Font License, version 1.1. Their full notice accompanies the fonts in the app bundles and
 is in ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt in source.
 The Swift package notices are in ios/Infinitary/InfinitaryApp/Notices/.
 This product includes PDF.js (https://github.com/mozilla/pdf.js) 4.10.38,

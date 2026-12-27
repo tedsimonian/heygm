@@ -2,8 +2,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { PATH_STEPS } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * The path from an idea to a released game (docs/game-path.md): someone who
@@ -38,6 +40,24 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await picture(page, "2-levels");
       await page.locator("[data-game-all-new]").click();
       await goOn(page);
+    });
+    await test.step("see the whole way on the map, and go on from there", async () => {
+      await at(page, "idea/purpose");
+      await pressKey(page.locator("[data-game-map]"), "Enter");
+      await at(page, "map");
+      const tiles = page.locator("[data-step-tile]");
+      expect(await tiles.evaluateAll((all) => all.map((el) => el.dataset.stepTile))).toEqual([
+        ...PATH_STEPS,
+      ]);
+      await expect(page.locator('[data-step-loop="1"] [data-step-tile]')).toHaveCount(2);
+      const live = page.locator('[data-step-tile="live"]');
+      await focusOn(live);
+      await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
+      // A step that comes later says so and does not open.
+      await pressKey(live, "Enter");
+      await at(page, "map");
+      await pressKey(page.locator('[data-step-tile="idea"]'), "Enter");
+      await at(page, "idea/purpose");
     });
     await test.step("answer by keyboard, and skip a question", async () => {
       await at(page, "idea/purpose");
@@ -176,6 +196,16 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await expect(page.locator('[data-game-round="2"]')).toBeVisible();
       await expect(answer(page, "yes")).not.toBeChecked();
       await picture(page, "16-round-2");
+      // Going back to Build is one round more, and the way walked stays lit.
+      await page.locator("[data-game-map]").click();
+      await expect(page.locator('[data-step-loop="2"]')).toBeVisible();
+      await expect(page.locator('[data-lit] > [data-step-tile="demo"]')).toBeVisible();
+      await expect(page.locator('[data-step-tile="build"]')).toHaveAttribute(
+        "aria-current",
+        "step",
+      );
+      await picture(page, "17-map");
+      await page.locator("[data-game-map]").click();
       await answer(page, "yes").check();
       await goOn(page);
       await page.locator("[data-game-go-on]").click();
@@ -217,6 +247,13 @@ test("a first game goes from nothing to a saved plan, and any engine is welcome"
       await page.locator("[data-game-go-on]").click();
       await expect(page.getByText(m.gameLiveWhy())).toBeVisible();
       await picture(page, "23-new-game-plus");
+      // The map shows the whole way walked, and New Game+ as where the person is, never as done.
+      await page.locator("[data-game-map]").click();
+      await expect(page.locator("[data-lit] > [data-step-tile]")).toHaveCount(PATH_STEPS.length);
+      await expect(page.locator('[data-step-tile="live"]')).toHaveAttribute("aria-current", "step");
+      await picture(page, "24-map-new-game-plus");
+      await page.locator('[data-step-tile="live"]').click();
+      await expect(page.locator('[data-game-ask="listen"]')).toBeVisible();
     });
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);
