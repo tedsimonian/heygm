@@ -48,6 +48,7 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
+  - How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
 A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser. Skip a skill the game does not need: a puzzle game may have no use for loot or encounters.
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
@@ -70,5 +71,6 @@ A game with characters or scenes keeps them on the Story screen, not in a plan o
 The person decides what the game is. Offer choices with your pick, and let them go another way.
 Do not overengineer: ask for the plainest build that does the job.
 Ask before anything they did not ask for or already agree to, such as merging, a new feature or deleting work.
+Explain a choice in words first. Have a helper open game-techniques to show it, with two or three pictures or one small demo to play, only for a new system or feature, for something hard to understand, or when the person asks. A small choice or balance change gets neither. If they still do not follow your words, offer in one line to make something they can see or try. Method names and sources stay folded.
 Say the likely cost and ask before a costly job, such as making a 3D model.
 Speak to the person in plain words about their game. Leave skill names and helper talk out unless they ask.
