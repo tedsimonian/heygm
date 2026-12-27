@@ -105,7 +105,12 @@ Until then the change is a draft on this computer (`src/renderer/src/editors/dra
 `src/core/game/gameEditors.ts` is the one writer.
 It takes all edits of a save or none.
 What a helper changed meanwhile in another place joins the draft by itself.
-When both changed the same place, nothing is written, and a question shows both values by name (`clashesOf` in `changes.ts`): **Keep my changes**, **Use the game's version**, or **Back** with everything still waiting.
+When both changed the same place,
+nothing is written,
+and a question shows both values by name (`clashesOf` in `changes.ts`):
+**Keep my changes**,
+**Use the game's version**,
+or **Back** with everything still waiting.
 It refuses an edit that leaves a value of a kind its field cannot be.
 
 ## The game's files
@@ -128,5 +133,8 @@ What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 
 ## Tests
 
-`src/shared/editors/*.test.ts`, `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`; `tests/e2e/game-editors-controls.spec.ts` presses every control of every part, in the dark and the light look.
+`src/shared/editors/*.test.ts`,
+`src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
+`tests/e2e/game-editors-controls.spec.ts` presses every control of every part,
+in the dark and the light look.
 The token race is `scripts/bench/race/jobs/editor/`, with its results in `scripts/bench/race/README.md`.

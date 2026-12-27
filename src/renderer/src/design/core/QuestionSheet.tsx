@@ -48,7 +48,7 @@ export function QuestionSheet({
         inset: 0,
         zIndex: 100,
         display: "grid",
-        placeItems: "safe center",
+        placeItems: "safe center", // i18n-exempt: CSS
         overflowY: "auto",
         padding: "var(--space-5) var(--space-4)",
         background: "color-mix(in srgb, var(--bg-0) 80%, transparent)",
