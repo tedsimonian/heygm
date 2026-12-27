@@ -81,6 +81,7 @@ export const STAGE_ONLY_EXPORTS: readonly string[] = [
  * The keys that walk a menu and a popover's open-and-close motion draw nothing either.
  */
 export const HELPER_EXPORTS: readonly string[] = [
+  "OpenLink",
   "AUTOMATION_STATE_TONES",
   "AUTOMATION_STATE_WORDS",
   "automationCount",
