@@ -144,9 +144,7 @@ describe("an unsafe data reader's one approval card", () => {
       "Changes something outside your project. Adds a note to the end of the list.",
     );
     expect(row("note")).toContain("Issue 12 reproduces");
-    expect(row("note")).toContain(
-      "Why, in the crewmate's words: Remember issue 12 for the captain.",
-    );
+    expect(row("note")).toContain("Why, in the helper's words: Remember issue 12 for the captain.");
     expect(row("read")).toContain("Notes: List notes");
     expect(row("read")).toContain("Reads and changes nothing.");
     expect(row("comment")).not.toContain("Reads and changes nothing.");

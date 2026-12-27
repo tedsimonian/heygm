@@ -103,13 +103,18 @@
   text-align: end;
   white-space: nowrap;
 }
-/* Cut sideways only: the descenders below the trimmed box stay drawn. */
+/* A line runs to a second one before it is cut, so the names and keys it
+   starts with can be read and pressed. The room round the clip keeps the tall
+   letters and descenders outside the trimmed box drawn. */
 .line {
   min-width: 0;
-  overflow-x: clip;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: clip;
+  overflow-clip-margin: 5px;
+  overflow-wrap: anywhere;
   text-box: trim-both ex alphabetic;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-size: var(--text-sm);
   color: var(--fg-2);
   line-height: var(--leading-body);
@@ -124,7 +129,7 @@
    edges dissolve, so the feed draws the ring, glow and all, inside its
    own edge. */
 [data-feed-scroller]:focus-visible .line {
-  white-space: normal;
+  -webkit-line-clamp: none;
 }
 [data-feed-scroller]:focus-visible {
   box-shadow: none;

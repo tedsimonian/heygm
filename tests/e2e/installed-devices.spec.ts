@@ -31,11 +31,10 @@ test("an installed build offers joining at its first launch, Settings -> Devices
     await search.field.fill(m.commandDevicesTryAgain());
     await expect(search.row("devices.try-again")).toHaveCount(1);
     await page.keyboard.press("Escape");
-    // The listed command means the build's answer has arrived, with + A phone
-    // offered now the phone app is on TestFlight (the captain's "Show it now,
-    // as you chose for TestFlight", INF-279).
+    // The listed command means the build's answer has arrived. No store
+    // lists the phone app yet, so + A phone is not offered (`PHONE_APPS_LISTED`).
     await expect(page.locator('[data-device-add="user"]')).toBeVisible();
-    await expect(page.locator('[data-device-add="phone"]')).toBeVisible();
+    await expect(page.locator('[data-device-add="phone"]')).toHaveCount(0);
   } finally {
     await app.close();
   }

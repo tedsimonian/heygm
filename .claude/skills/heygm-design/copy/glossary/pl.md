@@ -14,7 +14,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | English | Polish | Note |
 | --- | --- | --- |
 | a count of checks (a reading's tally) | "1 zaliczona", "3 zaliczone", "5 zaliczonych" | The state agrees with "kontrola" and its count's form: "1 trwa", "3 trwają", "5 trwa", "5 nie uruchomiło się"; a reading of one check names its state alone ("zaliczona"). |
-| a crewmate's notes | notatki członka załogi | |
+| a helper's notes | notatki pomocnika | |
 | a panel by <name> | panel od <nazwa> | |
 | A phone (the item under Devices) | „Telefon” | Quoted mid-sentence. |
 | a stronger model | mocniejszy model | |
@@ -34,13 +34,13 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Always allowed (a secret's or an integration action's setting) | „Zawsze dozwolone” | Quoted mid-sentence; the status line writes it bare. |
 | Always use | Zawsze używaj | Quoted „Zawsze używaj” mid-sentence. |
 | Appearance | Wygląd | As macOS Polish names it. |
-| approval mode (`allowedApprovalModes`) | tryb zatwierdzania | One of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | tryb zatwierdzania | One of the Helper actions modes an organization's policy allows. |
 | Approves secret uses (switch) | Zatwierdza użycia sekretów | The computer's Settings → Devices should show the same words. |
-| Ask first | Najpierw pytaj | a Crew actions mode |
+| Ask first | Najpierw pytaj | a Helper actions mode |
 | Asks first | Najpierw pyta | |
 | Asks you (the other choice of that setting) | „Pyta ciebie” | |
 | audit log, audit event (sent to an organization's collector) | dziennik audytu, zdarzenie audytu | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
-| Automatic review | Automatyczna recenzja | a Crew actions mode |
+| Automatic review | Automatyczna recenzja | a Helper actions mode |
 | Automation | Automatyzacja | The Settings section; one of them is "automatyzacja", feminine. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | profil AWS | |
 | background job (a panel's) | proces w tle | |
@@ -54,7 +54,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | borderless (a game's display mode) | bez ramki | As games name it in their display settings. |
 | bot (a Discord bot) | bot | Masculine, „bota”, „botowi”. |
 | branch | gałąź | Feminine; "main branch" is "gałąź główna". |
-| brief (a crewmate's) | opis zadania | What the crewmate was asked; kept apart from "plan". |
+| brief (a helper's) | opis zadania | What the helper was asked; kept apart from "plan". |
 | bring up to date | zaktualizować | Replaces rebase and conflict; "rozmija się z nowszą pracą" says what happened. |
 | built in place | zbudowane bezpośrednio w folderze | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | oznaczenie pamięci podręcznej | |
@@ -87,11 +87,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | could not start (the Tasks count) | błąd uruchomienia | "1 błąd uruchomienia": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Nie udało się uruchomić". |
 | credits (a provider's, paid past the allowance) | kredyty | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | kredyty | The same word as a provider's credits; „kredyty pay-per-use” where the pay-per-use sense matters, since X's console names the package in English. |
-| crew | załoga | A ship's crew; kept apart from "zespół", a team of people. |
-| Crew actions | Działania załogi | Settings → General's setting |
-| crew labels (the words under each crewmate in the crew animation) | podpisy załogi | Kept apart from "etykieta", a tag; "Co pokazuje podpis każdego członka załogi". |
-| Crew use (a secret's label for Always allowed or Asks you) | Użycie przez załogę | |
-| crewmate | członek załogi | Masculine, plural "członkowie załogi"; "załogant" is sailing slang. |
 | critique (a plan's) | krytyka |  |
 | custom API | własne API | A connection to a model server the person adds; "Dodaj własne API". |
 | decision / note (card kinds) | decyzja / notatka | |
@@ -129,28 +124,32 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | font (Settings → Appearance) | czcionka | |
 | forget (a computer, on the phone) | zapomnieć | "Zapomnij" on the button; pairs with "Opuść" for Leave. |
 | From your projects (Settings → Runbooks group) | Z twoich projektów | The group of runbooks a repository keeps in its .heygm/runbooks folder; "Z twoich projektów: {project}" for one project. |
-| Full access | Pełny dostęp | a Crew actions mode |
+| Full access | Pełny dostęp | a Helper actions mode |
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
 | guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
-| guidance (words held for a crewmate) | wskazówka |  |
+| guidance (words held for a helper) | wskazówka |  |
 | hand-over folder | folder przekazywania |  |
 | harness (the program the crew runs in, which enforces its rules) | środowisko uruchomieniowe | "HeyGM to własne środowisko uruchomieniowe". |
-| header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the crew's browser. |
+| header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the helpers' browser. |
 | heartbeat (a computer's regular report to the collector) | puls | As Azure Monitor's Polish names it. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | ciężkie uruchomienie | As in „kolejka ciężkich uruchomień”, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | ciężkie uruchomienie | As in „kolejka ciężkich uruchomień”, the heavy-run line. |
 | held (a batch that stopped) | wstrzymany | "Pakiet wstrzymany", "Wstrzymany od {since}"; "pauza" stays for what a person pauses. |
 | held button (a card button held for the captain's click) | przycisk czekający na twoje kliknięcie | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | pomocnik | "crew" and "crewmate" are no longer shown. |
+| Helper actions | Działania pomocników | Settings → General's setting |
+| helper labels (the words under each helper in the helper animation) | Podpisy pomocników | |
+| Helper use (a secret's label for Always allowed or Asks you) | Użycie przez pomocników | |
 | HeyGM | HeyGM | Never translated or declined: "w HeyGM", "aplikacja HeyGM". |
 | hold (on a task) | blokować, blokada | "gdy tylko nic nie będzie go blokować". |
 | holds an override passes (named on a task's Activity) | asking first: pytanie na początku; the open decisions: otwarte decyzje; the waits: oczekiwanie na inną pracę; the open parts: otwarte części; the checks: kontrole; the delivery proof: potwierdzenie dostarczenia; the saved story: zapisany opis zmiany; the heavy-run line: kolejka ciężkich uruchomień; the cost limit: limit kosztów; a retired hold: blokada, której już nie ma | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooki", the word Polish developers use; the setting is „Hooki”. |
 | hours (a computer's, for work the app sends it on its own) | godziny | "godziny, w których przyjmuje pracę, którą aplikacja sama mu wysyła"; never named by the routing's own name. |
-| How to get it (an ask for a secret) | Jak go zdobyć | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | Jak go zdobyć | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | hub | |
-| idle (a task or crewmate count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a crewmate. |
+| idle (a task or crewmate count) | bezczynne | Agrees with "zadanie"; "bezczynny" for a helper. |
 | intake round (a docs site guide) | przegląd zgłoszeń | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Integracje | The Settings section; one of them is "integracja". |
 | Intelligence | Inteligencja | |
@@ -250,7 +249,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Remove (a device) | Usuń | |
 | repair (the task repairing a held batch) | naprawa | Feminine; "{key} go naprawia" for the task at work; the change it makes stays "poprawka". |
 | report | raport, zgłosić | |
-| report (flag a model's words, the phone's Report) | zgłosić, zgłoszenie | „Zgłoś tę kartę”, „Wyślij zgłoszenie”. Not a crewmate's report (raport). |
+| report (flag a model's words, the phone's Report) | zgłosić, zgłoszenie | „Zgłoś tę kartę”, „Wyślij zgłoszenie”. Not a helper's report (raport). |
 | repository (one of a project's) | repozytorium | Neuter, plural "repozytoria"; "Dodaj repozytorium", "2 repozytoria". Names one of a project's repositories; what work belongs to stays "projekt". |
 | required action (a step only you can take) | krok | As the `cardRequiredAction*` strings say. |
 | reset (HeyGM on this computer) | zresetować | Settings → General's row that deletes everything the app keeps on this computer; apart from "usunąć trwale", which clears tasks only. |
@@ -319,7 +318,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | token (a Discord bot's) | token | „token bota”; Discord's own word, as on its Reset Token button. |
 | token (a sign-in token a command prints) | token | Only in the custom API form; "tokeny" also for counted model tokens. |
 | turn (a first mate's or crewmate's) | tura | "Krok" stays for a step. |
-| unsafe data reader | czytnik niebezpiecznych danych | A crewmate that reads words anyone can write. |
+| unsafe data reader | czytnik niebezpiecznych danych | A helper that reads words anyone can write. |
 | Usage | Użycie | |
 | Use on (an account's projects) | „Używaj w” | The account menu item; its legend is „Gdzie używać konta {account}”. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | „Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -328,12 +327,12 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | vote (on a shared card's options) | głos, głosowanie | "głosy", "głosów"; to vote is "zagłosować". |
 | waiting on others (sub-line under Working) | czeka na innych | |
 | Waiting on you (board lane) | Czeka na ciebie | |
-| watch (on a crewmate's change while its checks run) | obserwowanie, obserwować | "Obserwowanie kończy się". |
+| watch (on a helper's change while its checks run) | obserwowanie, obserwować | "Obserwowanie kończy się". |
 | web search (Settings > Intelligence list) | wyszukiwanie w sieci | Exa Free keeps its own name. |
 | Website sign-ins | Logowania na stronach | |
 | where the project lives | gdzie znajduje się projekt | "tam, gdzie znajduje się projekt". |
 | workflow run (GitHub Actions) | przebieg workflow | Masculine; "Przebieg workflow kończy się błędem"; the workflow itself stays "workflow". |
-| working (a task's state or lane) | w toku | "Pracuje" for a crewmate at work. |
+| working (a task's state or lane) | w toku | "Pracuje" for a helper at work. |
 | working copy | kopia robocza | Replaces worktree. |
 | workspace (the personal one) | przestrzeń robocza | Kept apart from "kopia robocza". |
 | Wrapped (Usage's shareable picture) | Wrapped | A feature name kept as is: „Otwórz Wrapped”. |

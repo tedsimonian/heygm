@@ -276,6 +276,9 @@ export function useFrameController(
                 onAnswers: (answers) => specRef.current.form?.onAnswers(answers),
                 onDocumentChange: () => specRef.current.form?.onDocumentChange?.(),
                 ...(specRef.current.form.readOnly ? { readOnly: true as const } : {}),
+                ...(specRef.current.form.page
+                  ? { page: () => specRef.current.form?.page?.() ?? 0 }
+                  : {}),
               },
             }
           : {}),
@@ -372,8 +375,8 @@ export function useFrameController(
   }, [spec.state]);
 
   useEffect(() => {
-    controllerRef.current?.setWidth(spec.width, spec.maximized);
-  }, [spec.width, spec.maximized]);
+    controllerRef.current?.setWidth(spec.width, spec.maximized, spec.picture);
+  }, [spec.width, spec.maximized, spec.picture]);
 
   const insetWidth = spec.inset?.width;
   const insetHeight = spec.inset?.height;

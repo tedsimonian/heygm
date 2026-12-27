@@ -1,7 +1,7 @@
 import { type Card, onStage } from "@shared/cards";
-import { countsAsWorking, nowGroupOf } from "@shared/nowPanel";
+import { countsAsWorking, nowGroupOf, workingLightOf } from "@shared/nowPanel";
 import { studioKindOf, waitsInFinished } from "@shared/studioCards";
-import type { TaskView } from "@shared/tasks";
+import { notJoined, type TaskView } from "@shared/tasks";
 import { JOB_PLACES, type JobPlace, jobPlaceOf } from "../../character/cartridge/places";
 
 /** The cards the three facts count, newest first in each (docs/renderer.md, "The three facts"). */
@@ -28,6 +28,7 @@ export function studioCards(cards: readonly Card[], newsWaits = true): StudioCar
 export const WORK_SECTIONS = [
   "needsYou",
   "problem",
+  "notJoined",
   "working",
   "waiting",
   "later",
@@ -51,6 +52,7 @@ export function workList(
   const list: WorkList = {
     needsYou: [],
     problem: [],
+    notJoined: [],
     working: [],
     waiting: [],
     later: [],
@@ -73,7 +75,7 @@ function sectionOf(task: TaskView, stuck: ReadonlySet<string | undefined>): Work
   if (group !== "landed" && stuck.has(task.id)) return "problem";
   if (group === "waiting") return "needsYou";
   if (group === "backlog") return "later";
-  if (group === "landed") return "finished";
+  if (group === "landed") return notJoined(task) ? "notJoined" : "finished";
   return group === "working" && countsAsWorking(task) ? "working" : "waiting";
 }
 
@@ -87,4 +89,15 @@ export function areasOf(rows: readonly WorkRow[]): { area: JobPlace; count: numb
     area,
     count: rows.filter((row) => row.area === area).length,
   })).filter(({ count }) => count > 0);
+}
+
+/** The helpers at work and those at rest, whose pieces lie in the board's resting tray. */
+export function helpersOf(tasks: readonly TaskView[]): {
+  working: TaskView[];
+  resting: TaskView[];
+} {
+  return {
+    working: tasks.filter((task) => workingLightOf(task) === "now"),
+    resting: tasks.filter((task) => workingLightOf(task) === "idle"),
+  };
 }

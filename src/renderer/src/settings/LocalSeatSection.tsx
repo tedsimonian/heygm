@@ -52,7 +52,13 @@ export function LocalSeatSectionView({
           id="local-seat"
           title={m.settingsLocalSeatRun()}
           description={localSeatDescription(view)}
-          control={<Switch checked={draft.enabled} onChange={onToggle} />}
+          control={
+            <Switch
+              aria-label={m.settingsLocalSeatRun()}
+              checked={draft.enabled}
+              onChange={onToggle}
+            />
+          }
         />
         <SettingRow
           id="local-seat-url"

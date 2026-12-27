@@ -268,7 +268,8 @@ Settings' Community tab holds the same ask as a standing row, by the captain's I
 Nothing else asks: it is never a card, toast or reminder, and it offers no reward.
 
 - **The Community tab** (`src/renderer/src/settings/CommunityTab.tsx`).
-  One group of three rows, GitHub, Discord and X, each with a button that opens its address in the browser; the three addresses are fixed in `src/shared/releaseTracking.ts`.
+  A row for GitHub, with a button that opens the project's page in the browser; its address is fixed in `src/shared/releaseTracking.ts`.
+  Discord and X each have a row of their own too, drawn, listed in search and linked from notes only once `DISCORD_INVITE_URL` or `X_PAGE_URL` there is set; both are null until HeyGM has those pages.
   The GitHub row asks for a star until the person's github.com sign-in shows one, then says so quietly.
   Every button reads Open in both states, and the row's description carries the star, join or follow ask.
   It reads the star when it opens (`inf:star:get`), and a window controlling another computer reads that computer's; one that cannot answer leaves the ask.

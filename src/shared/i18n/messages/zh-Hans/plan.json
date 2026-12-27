@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key}“{title}”完成",
   "planNeedTaskMerged": "{key}“{title}”合并",
   "planNeedTaskMergedFor": "{key}“{title}”合并（为了{why}）",
+  "planNeedYourYes": "你玩过并同意",
   "planPartAnswers": "找出答案，不做任何更改",
   "planPartCareful": "以仔细审查构建第 {part} 部分",
   "planPartOnlyIf": "仅当你选择“{choice}”时",

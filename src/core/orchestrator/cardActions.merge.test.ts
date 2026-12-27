@@ -7,7 +7,7 @@
  * Each case drives a real CrewSupervisor through the crew harness
  * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
  */
-import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import { DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import { opensSettings } from "@shared/cardShellClicks";
 import {
   CARD_ANSWERS_BOUND_REFUSAL,
@@ -873,7 +873,7 @@ describe("decision actions", () => {
     return { ...harness, taskId, cardId: cardId ?? "", onCard };
   }
 
-  it("marks the default primary and orders the footer: the choices, then the default, then the app's quiet Decline", async () => {
+  it("marks the default primary and orders the footer: the choices, then the default, then the app's quiet Other choices", async () => {
     const crewmate = fakeCrewmate();
     const { cards, cardId } = await decisionOnScreen(crewmate);
     const card = cards().find((entry) => entry.id === cardId) as Card;
@@ -882,8 +882,8 @@ describe("decision actions", () => {
       { id: "await-queue", label: "Await the queue", variant: "primary", default: true },
       {
         id: DECLINE_ACTION_ID,
-        label: DECLINE_LABEL,
-        labelSaid: { m: "cardDecline" },
+        label: NEW_CHOICES_LABEL,
+        labelSaid: { m: "cardNewChoices" },
         variant: "ghost",
         declines: true,
       },

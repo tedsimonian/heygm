@@ -1099,7 +1099,7 @@ describe("closing an answer task another task builds on", () => {
     await reportAndIdle(lateChecker, late.taskId, "checks: pass - eight of eight.");
     const closedLate = await supervisor.settling.done.close(late.taskId, { why: "answered" });
     expect(closedLate).toMatchObject({ ok: true });
-    expect(closedLate.text).toContain("Its crewmate reported the answer");
+    expect(closedLate.text).toContain("Its helper reported the answer");
     expect(closedLate.text).not.toContain("Fix the dock");
   });
 
@@ -1132,7 +1132,7 @@ describe("closing an answer task another task builds on", () => {
       .timeline(check.taskId)
       .find((event) => (event.data as { reason?: string } | null)?.reason === "answered");
     const line = taskFeedLine(closed, close as TaskEvent);
-    expect(line).toMatchObject({ kind: "ok", text: "Answered: its crewmate reported the answer" });
+    expect(line).toMatchObject({ kind: "ok", text: "Answered: its helper reported the answer" });
     // No first mate note announces it: an answer's close takes no sentence.
     expect(cards().filter((card) => card.taskId === check.taskId)).toEqual([]);
   });

@@ -104,9 +104,9 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
   };
   const chips = (
     <FileChips
-      files={files.map(({ path, name, picture }) => ({ id: path, name, picture }))}
-      onRemove={(path) => {
-        writeNewGame({ files: files.filter((one) => one.path !== path) });
+      files={files}
+      onRemove={(gone) => {
+        writeNewGame({ files: files.filter((one) => one.id !== gone) });
         box()?.focus();
       }}
     />
@@ -118,9 +118,17 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
   );
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: Escape leaves from any of its controls
     <div
       ref={root}
       className="fm-game fm-start"
+      // The box has the focus, and the shell leaves a field its Escape; the words are kept here.
+      onKeyDown={(event) => {
+        if (focusHandled || event.key !== "Escape" || event.defaultPrevented) return;
+        if (event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        useShellStore.getState().setView("home");
+      }}
       data-game-start-screen={sheet?.kind ?? "home"}
       data-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
@@ -283,9 +291,14 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
 /** A question over the start: focus goes to its first choice, stays in it, and Escape closes it. */
 function SheetFrame({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
+  const busy = useGamePath((state) => state.busy);
+  // A button that is off while the app works lets go of the keyboard, so it is given back after.
   useEffect(() => {
-    root.current?.querySelector<HTMLElement>(".fm-game-foot button, .fm-game-option")?.focus();
-  }, []);
+    if (busy || root.current?.contains(document.activeElement)) return;
+    root.current
+      ?.querySelector<HTMLElement>(".fm-game-foot button:enabled, .fm-game-option")
+      ?.focus();
+  }, [busy]);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape goes back from any of its controls
     <section

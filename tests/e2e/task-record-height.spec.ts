@@ -13,6 +13,7 @@ import {
   hideRecord,
   openGroup,
   openRecord,
+  openRecordDetails,
   pressRow,
   recordCard,
   recordFrame,
@@ -98,7 +99,8 @@ test("a task card with a long Progress list opens to show all of it, without a s
         await expect(
           recordCard(page).locator("[data-task-plan-list] [data-plan-label]"),
         ).toHaveText(plan.map((item) => item.label));
-        await expect(recordCard(page).locator("[data-record-strip]")).toBeVisible();
+        await openRecordDetails(page);
+        await expect(recordCard(page).locator("[data-task-fact-strip]")).toBeVisible();
         await expect(
           recordFrame(page).locator('[data-record-section="details"] > summary'),
         ).toBeVisible();

@@ -153,6 +153,7 @@ A step's `prerequisites` may name part ids beside existing tasks, and a step tak
 The planner judges each need; the host only checks and files them.
 The planner also judges how many parts a plan has, and the host counts none; a computer that runs work sends a plan card of more than 12 parts only to a home that lists `plan-parts-uncapped`, since an older home reads at most 12, and otherwise refuses it in words that say to declare the rest on a later plan card.
 It sends a part of a kind other than `implement` and `plan` only to a home that lists `plan-part-answer-kinds`, since an older home reads only those two, and otherwise refuses it in words naming them.
+In a game's project, a part built on another part's change is filed `on-request`, so it waits for the person's yes after they play what came before (`docs/game-path.md`, "Rounds").
 
 When the card goes up the host checks the declaration and refuses the card with the reason when it finds a merged need without a `why`, in words that say what `approved` gives (`mergedNeedRefusal`), a part or step declared twice, a need that resolves to nothing, a need on the plan or one of its ancestors, a project that is not one here, a step prerequisite that names neither a part nor a task, or a cycle through parts and steps; nothing is kept (`planChainRefusal`).
 `parts` on a task that ships a change is refused too.

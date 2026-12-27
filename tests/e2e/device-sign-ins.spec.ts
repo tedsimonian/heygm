@@ -1068,7 +1068,7 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
     await askFor("device-change-address", { deviceId });
     await expectNoCard(page, `Change the address of ${computer?.name}?`);
     await askFor("keep-home", {});
-    await expectNoCard(page, "Keep one of your two first mates");
+    await expectNoCard(page, "Keep one of your two GMs");
     await expect(page.locator("[data-settings-column]")).toHaveCount(0);
   });
 

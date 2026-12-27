@@ -1244,7 +1244,7 @@ describe("a task that runs on a computer that runs work", () => {
         .find((served) => served.said.includes(answered));
       expect(goesOn?.said).toContain("Check the header too.");
       expect(home.tasks.timeline(taskId).map((event) => event.text)).toContainEqual(
-        expect.stringContaining('answered tasks "ask again" for the crewmate'),
+        expect.stringContaining('answered tasks "ask again" for the helper'),
       );
       expect(
         home.tasks.timeline(taskId).some((event) => event.text?.includes("may be stuck")),

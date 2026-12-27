@@ -21,5 +21,5 @@ export const CREW_HOVER = {
   /** Clear air between the crewmate and its summary, where the hairline runs, px. */
   leadPx: 14,
   /** The summary is never wider than this, px; a longer line ends in an ellipsis. */
-  maxWidthPx: 360,
+  maxWidthPx: 392,
 };

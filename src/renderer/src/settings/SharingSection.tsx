@@ -15,7 +15,7 @@ import {
   type SharingPreview,
   type SharingView,
 } from "@shared/sharing";
-import { PRIVACY_POLICY_PAGE } from "@shared/sitePages";
+import { isPublished, PRIVACY_POLICY_PAGE } from "@shared/sitePages";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -138,6 +138,7 @@ export function SharingSectionView({
             description={view ? sharingRowDescription(view, "diagnostics") : DIAGNOSTICS_SUMMARY}
             control={
               <Switch
+                aria-label={m.settingsSharingDiagnostics()}
                 checked={view?.diagnostics.enabled ?? false}
                 disabled={!view || saving}
                 onChange={(checked) => onSwitch("diagnostics", checked)}
@@ -153,6 +154,7 @@ export function SharingSectionView({
             description={sharingRowDescription(view, "contribution")}
             control={
               <Switch
+                aria-label={m.settingsSharingContribution()}
                 checked={view.contribution.enabled}
                 disabled={saving}
                 onChange={(checked) => onSwitch("contribution", checked)}
@@ -168,15 +170,19 @@ export function SharingSectionView({
         >
           {m.settingsSharingUpdateCheck()}
         </p>
-        <div data-sharing-privacy>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})}
-          >
-            {m.settingsSharingPrivacyPolicy()}
-          </Button>
-        </div>
+        {isPublished(PRIVACY_POLICY_PAGE) && (
+          <div data-sharing-privacy>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() =>
+                void window.heygm.app.openExternal(PRIVACY_POLICY_PAGE).catch(() => {})
+              }
+            >
+              {m.settingsSharingPrivacyPolicy()}
+            </Button>
+          </div>
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "0 -6px 0" }}>
           <Disclosure
             label={m.settingsSharingWhatWouldLeave({ place: place.this })}

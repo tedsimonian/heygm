@@ -221,17 +221,17 @@ export const MODE_WORDS = {
   keep: (mode: ModeKeep): string =>
     "once" in mode
       ? // i18n-exempt: served to the crewmate's model, never shown
-        "Crew actions is Ask first, so every change or send asks the captain once, for Only this time, and no lasting yes or yes in words lets it go."
+        "Helper actions is Ask first, so every change or send asks the captain once, for Only this time, and no lasting yes or yes in words lets it go."
       : // i18n-exempt: served to the crewmate's model, never shown
-        `Crew actions is Automatic review, and ${reviewWhy(mode.review)}, so it asks the captain instead of going on a yes.`,
+        `Helper actions is Automatic review, and ${reviewWhy(mode.review)}, so it asks the captain instead of going on a yes.`,
   passedNothing: (allowance: string, mode: ModeKeep): string =>
     // i18n-exempt: served to the crewmate's model, never shown
     `The allowance ${allowance} passed nothing: ${MODE_WORDS.keep(mode)}`,
   // i18n-exempt: served to the crewmate's model, never shown
-  refused: `Not run: Crew actions is Automatic review, and ${reviewWhy("hard-deny")}. No yes lets it run. Do not work around it: never get the same effect another way, through another tool, a script, an encoding or smaller steps. Report that it is blocked if the task needs it.`,
+  refused: `Not run: Helper actions is Automatic review, and ${reviewWhy("hard-deny")}. No yes lets it run. Do not work around it: never get the same effect another way, through another tool, a script, an encoding or smaller steps. Report that it is blocked if the task needs it.`,
   // i18n-exempt: served to the crewmate's model as a kept ask's outcome
   onlyOnce:
-    "Crew actions was Ask first when it was asked, so it runs only once, on Only this time; it did not run",
+    "Helper actions was Ask first when it was asked, so it runs only once, on Only this time; it did not run",
 } as const;
 
 /** The mode's keep an answer carries, if any. */

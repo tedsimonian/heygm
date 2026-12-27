@@ -174,7 +174,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         from: "Kun's Mac mini",
         to: "Kun's MacBook Air",
         state: "waiting",
-        waitingFor: ["its crewmate's current turn ends", "Kun's Mac mini is in reach"],
+        waitingFor: ["its helper's current turn ends", "Kun's Mac mini is in reach"],
         waitingForSaid: [
           { m: "crewmateMoveTurnEnds" },
           { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
@@ -213,7 +213,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     if (!view) throw new Error("The move has no view while the Mac mini catches up.");
     expect(view.messages).toBeUndefined();
     expect(computerMoveLine(view)).toBe(
-      "Moves to Kun's MacBook Air once its crewmate's current turn ends and Kun's Mac mini is in reach.",
+      "Moves to Kun's MacBook Air once its helper's current turn ends and Kun's Mac mini is in reach.",
     );
     await h.supervisor.disposeAll();
   });

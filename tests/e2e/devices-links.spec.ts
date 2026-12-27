@@ -5,8 +5,12 @@ import { ANNOUNCE_SERVICE } from "@core/devices/announce";
 import { claimLink } from "@core/devices/dial";
 import { expect, type Page, test } from "@playwright/test";
 import { CONNECTION_CLOSE } from "@shared/connection";
-import { PAIRING_LINK_PREFIX, parsePairingLink, phoneRouteWords } from "@shared/devices";
-import * as m from "@shared/i18n/messages.generated";
+import {
+  buildPairingLink,
+  PAIRING_LINK_PREFIX,
+  parsePairingLink,
+  phoneRouteWords,
+} from "@shared/devices";
 import { PANEL_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { aDevice, chipWords } from "../../src/shared/deviceNames";
 import { connectClient } from "../helpers/connectionClient";
@@ -291,29 +295,39 @@ test("a phone joins as a view whichever link it used, and this Mac announces whi
   }
 });
 
+/**
+ * No store lists the phone app yet, so + A phone waits for a home a phone
+ * already joined (`PHONE_APPS_LISTED`, src/shared/sitePages.ts): the first one
+ * joins here by a link made as the GM's own card makes it.
+ */
+async function joinFirstPhone(app: Awaited<ReturnType<typeof launchApp>>) {
+  const { page } = app;
+  await expect(page.locator('[data-device-add="mac"]')).toBeVisible();
+  await expect(page.locator('[data-device-add="phone"]')).toHaveCount(0);
+  const link = await page.evaluate(
+    async () => (await window.heygm.devices.invite({ kind: "mac", phone: true })).link,
+  );
+  const here = buildPairingLink({
+    ...parsePairingLink(link),
+    at: `127.0.0.1:${app.connectionPort}`,
+  });
+  await claimLink(here, { kind: "mac", name: "First phone", system: "ios" });
+  await expect(page.locator('[data-device-add="phone"]')).toBeVisible();
+}
+
 /** INF-64's accepted piece-2 scan-code choice: the phone panel works by keyboard and joins a view. */
 test("A phone opens its code by keyboard, joins read-only and can stop an unused link", async () => {
   const app = await launchApp();
   try {
     const { page } = app;
     await openDevices(page);
+    await joinFirstPhone(app);
     await scrollToAdd(page);
     await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
     await expectPanelRevealed(
       page,
-      page.getByRole("tab", { name: m.settingsDevicesPanelPhoneStepApp(), exact: true }),
+      page.getByRole("button", { name: PANEL_WORDS.link.copy, exact: true }),
       true,
-    );
-    // INF-7401's approved plan, piece 6, the captain's pick of two steps: with
-    // no phone yet, the panel first shows the App Store code, and I have the
-    // app moves on to joining, by keyboard too.
-    const getApp = page.locator('[data-panel-state="app"]');
-    await expect(
-      getApp.getByRole("img", { name: m.settingsDevicesPhoneAppCodeLabel(), exact: true }),
-    ).toBeVisible();
-    await pressKey(
-      getApp.getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-      "Enter",
     );
     const panel = page.locator('[data-panel-state="open"]');
     await expect(panel).toContainText(PANEL_WORDS.phone.say.join(" "));
@@ -345,13 +359,8 @@ test("phone links explain private preference and local-only fallback", async () 
     try {
       const { page } = app;
       await openDevices(page);
+      await joinFirstPhone(app);
       await pressKey(page.locator('[data-device-add="phone"]'), "Enter");
-      await pressKey(
-        page
-          .locator('[data-panel-state="app"]')
-          .getByRole("button", { name: m.settingsDevicesPanelPhoneHaveApp(), exact: true }),
-        "Enter",
-      );
       const panel = page.locator('[data-panel-state="open"]');
       const text = await panel.locator("[data-device-link]").innerText();
       await expect(panel).toContainText(phoneRouteWords(text));

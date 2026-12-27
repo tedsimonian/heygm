@@ -16,7 +16,7 @@ export const crewActionsLines = {
     change: "inf:settings:crew-actions:set",
     current: "inf:settings:crew-actions:get",
     value: z.strictObject({ pick: approvalModeSchema }),
-    line: 'Set Crew actions, how much crewmates do without a yes, when asked: "full" (Full access, every action runs), "auto" (Automatic review, a reviewer decides each command, web request and outside edit) or "ask" (Ask first, each of those waits for the captain\'s yes on a consent card). allowed lists what the organization\'s policy allows; mode is what the crew runs in.',
+    line: 'Set Helper actions, how much crewmates do without a yes, when asked: "full" (Full access, every action runs), "auto" (Automatic review, a reviewer decides each command, web request and outside edit) or "ask" (Ask first, each of those waits for the captain\'s yes on a consent card). allowed lists what the organization\'s policy allows; mode is what the crew runs in.',
     toRequest: (v) => [v.pick],
     readValue: (c) => c as CrewActionsView,
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done

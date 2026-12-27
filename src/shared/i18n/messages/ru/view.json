@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Эта копия обновляется на самом компьютере, а не удалённо.",
   "viewHomeUpdateButton": "Обновить {name}",
   "viewHomeUpdateConfirmJobs": "Фоновые задания, которые остановятся при перезапуске: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Сейчас там ни один член экипажа не выполняет работу.",
+  "viewHomeUpdateConfirmNoTasks": "Сейчас там ни один помощник не выполняет работу.",
   "viewHomeUpdateConfirmNoUndo": "Если новая версия не запустится, кому-то придётся подойти к компьютеру {name}. Отменить это отсюда нельзя.",
   "viewHomeUpdateConfirmTasks": "Текущая работа сначала завершится, а после перезапуска продолжится: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Обновить {name} до версии {version}?",

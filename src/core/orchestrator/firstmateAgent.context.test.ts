@@ -1,7 +1,7 @@
 import { mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { replyWithSettings } from "@shared/cardAnswerLines";
-import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import { DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
@@ -1385,7 +1385,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
       actions: [
         { id: "fast", label: "Retry fast", default: true },
         { id: "slow", label: "Retry slow" },
-        { id: DECLINE_ACTION_ID, label: DECLINE_LABEL },
+        { id: DECLINE_ACTION_ID, label: NEW_CHOICES_LABEL },
       ],
       waits_on: "its author's answer",
       unanswered: replied,

@@ -14,7 +14,7 @@
   },
   "nowPanelBoardAskQueue": "البدء تلقائيًا؟ يمكن أن تبدأ {key} فورًا وتستهلك من رصيد باقتك.",
   "nowPanelBoardAskStart": "بدء {key} الآن؟ تستهلك من رصيد باقتك، ويُتحقق أولًا مجددًا مما تنتظره.",
-  "nowPanelBoardAskStartAgain": "بدء {key} من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.",
+  "nowPanelBoardAskStartAgain": "بدء {key} من جديد؟ يواصل المساعد في المحادثة نفسها ويستهلك من رصيد باقتك.",
   "nowPanelBoardAskedAt": "طلبتَ · {when}",
   "nowPanelBoardAsksHint": "الأسهم للتنقل · {enter} للفتح",
   "nowPanelBoardAsksLabel": {
@@ -32,7 +32,7 @@
   "nowPanelBoardCannotPin": "لا يمكن لهذا اللوح تثبيت المهام هنا.",
   "nowPanelBoardCardGone": "لم تعد بطاقة الدمج الخاصة بها معروضة.",
   "nowPanelBoardDoneCardShown": "عُرضت بطاقة {key}.",
-  "nowPanelBoardDoneContinued": "طُلب من فرد الطاقم في {key} أن يواصل.",
+  "nowPanelBoardDoneContinued": "طُلب من المساعد في {key} أن يواصل.",
   "nowPanelBoardDoneDropped": "أُسقطت {key}. يبقى سجلها.",
   "nowPanelBoardDonePinned": "ثُبّتت {key} في أعلى المهام.",
   "nowPanelBoardDoneQueued": "أُضيفت {key} إلى قائمة الانتظار. قد تبدأ فورًا.",

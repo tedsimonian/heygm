@@ -30,7 +30,7 @@
   "localYesNoRunOn": "Aplikace HeyGM na počítači {computer} neběží, takže tam nic nemůže požádat osobu u počítače o souhlas. Spusťte tam aplikaci HeyGM a pak aktualizujte znovu.",
   "localYesNotNow": "Teď ne",
   "localYesRefusedOn": "Osoba u počítače {computer} odpověděla „Teď ne“.",
-  "localYesSession": "Otevírat tu konverzace posádky a psát do nich zprávy",
+  "localYesSession": "Otevírat tu konverzace pomocníků a psát do nich zprávy",
   "localYesTitle": "Zařízení {device} žádá o použití tohoto počítače",
   "localYesUpdate": "Aktualizovat tu HeyGM z verze {from} na verzi {to}",
   "localYesUpdateThere": "Aplikace HeyGM tam zůstane beze změny, dokud tuto aktualizaci nepovolí osoba u toho počítače.",

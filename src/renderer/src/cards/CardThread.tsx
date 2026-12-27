@@ -222,8 +222,9 @@ const fieldIn = (from: Element, cardId: string) =>
  * at the right edge of the card's choices, after the default, wherever they
  * sit (INF-9039), or alone at the right edge of a row under a thread's field
  * with no choices under it. It never closes the card and takes no number
- * key; it shows ⏎, which does the same from the field, and lights once there is something
- * to send. With nothing to send it puts the caret in the field. While notes
+ * key; its hover label names ⏎, which does the same from the field, and it lights once there is
+ * something to send, reading Send. With nothing to send it puts the caret in the field. While
+ * focus rests on a question of the body it shows the key that sends from there. While notes
  * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
  * named; the notes and the field's words still leave as one reply.
  */
@@ -297,7 +298,16 @@ export function ChatButton({
         if (lit) void sendReply(cardId, collect);
       }}
     >
-      {naming ? sendNotesLabel(notes.length) : m.cardChat()}
+      {naming ? sendNotesLabel(notes.length) : lit ? m.gameSend() : m.cardChat()}
+      {asking && !naming && (
+        <span
+          data-card-chat-key=""
+          aria-hidden="true"
+          style={{ marginInlineStart: "var(--space-2)", color: "var(--fg-3)" }}
+        >
+          {questionSendKeyLabel(thisDesktop().keys)}
+        </span>
+      )}
     </Button>
   );
 }

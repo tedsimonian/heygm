@@ -559,7 +559,7 @@ test("the captain points at a task's running page by keys and by pointer, and it
       expect(await pageSays(app, watchedUrl, "out")).toBe("");
     });
 
-    await test.step("on a browser the captain holds, a press with Point at on marks the page's button and never presses it, and the note says its picture shows the page to the crewmate", async () => {
+    await test.step("on a browser the captain holds, a press with Point at on marks the page's button and never presses it, and the note says its picture shows the page to the helper", async () => {
       ready = true;
       await expect(browser).toHaveAttribute("data-browser-state", "nobody", { timeout: 60_000 });
       // The crewmate pressed Send as its turn ended. From here the page counts each press on that button.
