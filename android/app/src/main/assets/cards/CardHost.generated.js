@@ -306682,6 +306682,715 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name}'s update channel is set at that computer.`;
   }
+  function settingsUsageAdviceAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب من GM`;
+      case "cs":
+        return `Požádat GM`;
+      case "de":
+        return `GM fragen`;
+      case "es":
+        return `Preguntar al GM`;
+      case "fr":
+        return `Demander au GM`;
+      case "ja":
+        return `GM に頼む`;
+      case "ko":
+        return `GM에게 부탁하기`;
+      case "pl":
+        return `Poproś GM`;
+      case "pt-BR":
+        return `Perguntar ao GM`;
+      case "ru":
+        return `Попросить GM`;
+      case "vi":
+        return `Nhờ GM`;
+      case "zh-Hans":
+        return `让 GM 处理`;
+      case "zh-Hant":
+        return `請 GM 處理`;
+      case "en-XA":
+        return `[Åšķ ţĥé ĜṀ ~~~~]`;
+      case "ar-XB":
+        return `‮Ask the GM‬`;
+    }
+    return `Ask the GM`;
+  }
+  function settingsUsageAdviceChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محادثتك مع GM تشكّل جزءًا كبيرًا`;
+      case "cs":
+        return `Váš chat s GM tvoří velkou část`;
+      case "de":
+        return `Dein Chat mit dem GM macht viel aus`;
+      case "es":
+        return `Tu chat con el GM es una parte grande`;
+      case "fr":
+        return `Votre discussion avec le GM pèse lourd`;
+      case "ja":
+        return `GM との会話が大きな割合を占めています`;
+      case "ko":
+        return `GM과의 대화가 큰 부분을 차지해요`;
+      case "pl":
+        return `Twój czat z GM to duża część`;
+      case "pt-BR":
+        return `Sua conversa com o GM é uma parte grande`;
+      case "ru":
+        return `Ваш чат с GM занимает большую часть`;
+      case "vi":
+        return `Cuộc trò chuyện của bạn với GM chiếm phần lớn`;
+      case "zh-Hans":
+        return `你与 GM 的对话占了很大一部分`;
+      case "zh-Hant":
+        return `你與 GM 的對話佔了很大一部分`;
+      case "en-XA":
+        return `[Ýöûŕ çĥáţ ŵîţĥ ţĥé ĜṀ îš á ƀîĝ þáŕţ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your chat with the GM is a big part‬`;
+    }
+    return `Your chat with the GM is a big part`;
+  }
+  function settingsUsageAdviceChatNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل رسالة ترسل المحادثة كاملة من جديد. اجمع الطلبات الصغيرة في رسالة واحدة.`;
+      case "cs":
+        return `Každá zpráva odešle celý chat znovu. Spojte drobné prosby do jedné zprávy.`;
+      case "de":
+        return `Jede Nachricht sendet den ganzen Chat noch einmal. Fasse kleine Bitten in einer Nachricht zusammen.`;
+      case "es":
+        return `Cada mensaje vuelve a enviar todo el chat. Junta los pedidos pequeños en un solo mensaje.`;
+      case "fr":
+        return `Chaque message renvoie toute la discussion. Regroupez les petites demandes dans un seul message.`;
+      case "ja":
+        return `メッセージを送るたびに会話全体がもう一度送られます。小さな頼みごとは 1 つのメッセージにまとめましょう。`;
+      case "ko":
+        return `메시지를 보낼 때마다 대화 전체가 다시 전송돼요. 작은 부탁은 한 메시지에 모아 보세요.`;
+      case "pl":
+        return `Każda wiadomość wysyła cały czat od nowa. Połącz drobne prośby w jedną wiadomość.`;
+      case "pt-BR":
+        return `Cada mensagem envia a conversa inteira de novo. Junte pedidos pequenos em uma só mensagem.`;
+      case "ru":
+        return `Каждое сообщение заново отправляет весь чат. Объединяйте мелкие просьбы в одно сообщение.`;
+      case "vi":
+        return `Mỗi tin nhắn gửi lại toàn bộ cuộc trò chuyện. Hãy gộp các yêu cầu nhỏ vào một tin nhắn.`;
+      case "zh-Hans":
+        return `每条消息都会重新发送整个对话。把小请求合并到一条消息里。`;
+      case "zh-Hant":
+        return `每則訊息都會重新傳送整個對話。把小請求合併到一則訊息裡。`;
+      case "en-XA":
+        return `[Éṽéŕý ɱéššáĝé šéñðš ţĥé ŵĥöļé çĥáţ áĝáîñ. Þûţ šɱáļļ ášķš îñţö öñé ɱéššáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every message sends the whole chat again. Put small asks into one message.‬`;
+    }
+    return `Every message sends the whole chat again. Put small asks into one message.`;
+  }
+  function settingsUsageAdviceFailing(input2) {
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${tool}» يفشل كثيرًا`;
+      case "cs":
+        return `„${tool}“ často selhává`;
+      case "de":
+        return `„${tool}“ schlägt oft fehl`;
+      case "es":
+        return `“${tool}” falla a menudo`;
+      case "fr":
+        return `« ${tool} » échoue souvent`;
+      case "ja":
+        return `「${tool}」がよく失敗しています`;
+      case "ko":
+        return `“${tool}”이(가) 자주 실패해요`;
+      case "pl":
+        return `„${tool}” często się nie udaje`;
+      case "pt-BR":
+        return `“${tool}” falha com frequência`;
+      case "ru":
+        return `«${tool}» часто завершается ошибкой`;
+      case "vi":
+        return `“${tool}” thường bị lỗi`;
+      case "zh-Hans":
+        return `“${tool}”经常失败`;
+      case "zh-Hant":
+        return `「${tool}」經常失敗`;
+      case "en-XA":
+        return `[“${tool}” öƒţéñ ƒáîļš ~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${tool}‮” often fails‬`;
+    }
+    return `“${tool}” often fails`;
+  }
+  function settingsUsageAdviceFailingDraft(input2) {
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${tool}» يفشل كثيرًا. اكتشف السبب وأصلحه.`;
+      case "cs":
+        return `„${tool}“ často selhává. Zjisti proč a oprav příčinu.`;
+      case "de":
+        return `„${tool}“ schlägt oft fehl. Finde heraus, warum, und behebe die Ursache.`;
+      case "es":
+        return `“${tool}” falla a menudo. Averigua por qué y corrige la causa.`;
+      case "fr":
+        return `« ${tool} » échoue souvent. Trouvez pourquoi et corrigez la cause.`;
+      case "ja":
+        return `「${tool}」がよく失敗しています。理由を調べて、原因を直してください。`;
+      case "ko":
+        return `“${tool}”이(가) 자주 실패해요. 이유를 찾아 원인을 고쳐 주세요.`;
+      case "pl":
+        return `„${tool}” często się nie udaje. Ustal dlaczego i usuń przyczynę.`;
+      case "pt-BR":
+        return `“${tool}” falha com frequência. Descubra por quê e corrija a causa.`;
+      case "ru":
+        return `«${tool}» часто завершается ошибкой. Выясни почему и устрани причину.`;
+      case "vi":
+        return `“${tool}” thường bị lỗi. Hãy tìm hiểu lý do và sửa nguyên nhân.`;
+      case "zh-Hans":
+        return `“${tool}”经常失败。请找出原因并修复。`;
+      case "zh-Hant":
+        return `「${tool}」經常失敗。請找出原因並修正。`;
+      case "en-XA":
+        return `[“${tool}” öƒţéñ ƒáîļš. Ƒîñð öûţ ŵĥý, áñð ƒîẋ ţĥé çáûšé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${tool}‮” often fails. Find out why, and fix the cause.‬`;
+    }
+    return `“${tool}” often fails. Find out why, and fix the cause.`;
+  }
+  function settingsUsageAdviceFailingNote(input2) {
+    const calls = input2.calls;
+    const failed = input2.failed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفاشلة: ${failed} من ${calls} من الاستدعاءات. كل محاولة فاشلة تكلّف رموزًا أيضًا.`;
+      case "cs":
+        return `Neúspěšné: ${failed} z ${calls} volání. I každý neúspěšný pokus stojí tokeny.`;
+      case "de":
+        return `Fehlgeschlagen: ${failed} von ${calls} Aufrufen. Auch jeder Fehlversuch kostet Tokens.`;
+      case "es":
+        return `Con error: ${failed} de ${calls} llamadas. Cada intento fallido también cuesta tokens.`;
+      case "fr":
+        return `Échecs : ${failed} appels sur ${calls}. Chaque essai raté coûte aussi des jetons.`;
+      case "ja":
+        return `失敗：${calls} 回中 ${failed} 回。失敗した試行にもトークンがかかります。`;
+      case "ko":
+        return `실패: 호출 ${calls}회 중 ${failed}회. 실패한 시도에도 토큰이 들어요.`;
+      case "pl":
+        return `Nieudane: ${failed} z ${calls} wywołań. Każda nieudana próba też kosztuje tokeny.`;
+      case "pt-BR":
+        return `Falhas: ${failed} de ${calls} chamadas. Cada tentativa que falha também custa tokens.`;
+      case "ru":
+        return `С ошибкой: ${failed} из ${calls} вызовов. Каждая неудачная попытка тоже стоит токенов.`;
+      case "vi":
+        return `Bị lỗi: ${failed} trên ${calls} lượt gọi. Mỗi lần thử bị lỗi cũng tốn token.`;
+      case "zh-Hans":
+        return `失败：${calls} 次调用中有 ${failed} 次。每次失败的尝试也会消耗 token。`;
+      case "zh-Hant":
+        return `失敗：${calls} 次呼叫中有 ${failed} 次。每次失敗的嘗試也會消耗 token。`;
+      case "en-XA":
+        return `[Ƒáîļéð: ${failed} öƒ ${calls} çáļļš. Éáçĥ ƒáîļéð ţŕý çöšţš ţöķéñš ţöö. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Failed: ‬${failed}‮ of ‬${calls}‮ calls. Each failed try costs tokens too.‬`;
+    }
+    return `Failed: ${failed} of ${calls} calls. Each failed try costs tokens too.`;
+  }
+  function settingsUsageAdviceHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طرق لإنفاق أقل`;
+      case "cs":
+        return `Jak utrácet méně`;
+      case "de":
+        return `So gibst du weniger aus`;
+      case "es":
+        return `Formas de gastar menos`;
+      case "fr":
+        return `Comment dépenser moins`;
+      case "ja":
+        return `使用量を減らす方法`;
+      case "ko":
+        return `덜 쓰는 방법`;
+      case "pl":
+        return `Jak wydawać mniej`;
+      case "pt-BR":
+        return `Formas de gastar menos`;
+      case "ru":
+        return `Как тратить меньше`;
+      case "vi":
+        return `Cách chi ít hơn`;
+      case "zh-Hans":
+        return `减少花费的方法`;
+      case "zh-Hant":
+        return `減少花費的方法`;
+      case "en-XA":
+        return `[Ŵáýš ţö šþéñð ļéšš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Ways to spend less‬`;
+    }
+    return `Ways to spend less`;
+  }
+  function settingsUsageAdviceLegend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل نسبة تبيّن الجزء المعني من استخدامك، لا المقدار الذي ستوفّره.`;
+      case "cs":
+        return `Každý podíl říká, jaké části využití se týká, ne kolik byste ušetřili.`;
+      case "de":
+        return `Jeder Anteil zeigt, wie viel deiner Nutzung er betrifft, nicht, wie viel du sparen würdest.`;
+      case "es":
+        return `Cada porcentaje indica qué parte de tu uso abarca, no cuánto ahorrarías.`;
+      case "fr":
+        return `Chaque part indique ce qu’elle touche dans votre utilisation, pas ce que vous économiseriez.`;
+      case "ja":
+        return `割合は、使用量のうち関係する部分の大きさです。節約できる量ではありません。`;
+      case "ko":
+        return `각 비율은 사용량 중 해당하는 부분의 크기이며, 아낄 수 있는 양이 아니에요.`;
+      case "pl":
+        return `Każdy udział pokazuje, jakiej części użycia dotyczy, a nie ile można oszczędzić.`;
+      case "pt-BR":
+        return `Cada porcentagem mostra quanto do seu uso está envolvido, não quanto você economizaria.`;
+      case "ru":
+        return `Доля показывает, какую часть использования это затрагивает, а не сколько вы сэкономите.`;
+      case "vi":
+        return `Mỗi tỷ lệ cho biết phần sử dụng có liên quan, không phải số tiền bạn sẽ tiết kiệm.`;
+      case "zh-Hans":
+        return `每个比例表示它涉及你多少用量，而不是你能省下多少。`;
+      case "zh-Hant":
+        return `每個比例表示它涉及你多少用量，而不是你能省下多少。`;
+      case "en-XA":
+        return `[Éáçĥ šĥáŕé îš ĥöŵ ɱûçĥ öƒ ýöûŕ ûšáĝé îţ ţöûçĥéš, ñöţ ĥöŵ ɱûçĥ ýöû ŵöûļð šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each share is how much of your usage it touches, not how much you would save.‬`;
+    }
+    return `Each share is how much of your usage it touches, not how much you would save.`;
+  }
+  function settingsUsageAdviceModel(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} ينجز معظم العمل`;
+      case "cs":
+        return `${model} dělá většinu práce`;
+      case "de":
+        return `${model} erledigt die meiste Arbeit`;
+      case "es":
+        return `${model} hace la mayor parte del trabajo`;
+      case "fr":
+        return `${model} fait l’essentiel du travail`;
+      case "ja":
+        return `${model} が作業の大半をしています`;
+      case "ko":
+        return `${model}이(가) 대부분의 일을 해요`;
+      case "pl":
+        return `${model} wykonuje większość pracy`;
+      case "pt-BR":
+        return `${model} faz a maior parte do trabalho`;
+      case "ru":
+        return `${model} выполняет большую часть работы`;
+      case "vi":
+        return `${model} làm phần lớn công việc`;
+      case "zh-Hans":
+        return `${model} 完成了大部分工作`;
+      case "zh-Hant":
+        return `${model} 完成了大部分工作`;
+      case "en-XA":
+        return `[${model} ðöéš ɱöšţ öƒ ţĥé ŵöŕķ ~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ does most of the work‬`;
+    }
+    return `${model} does most of the work`;
+  }
+  function settingsUsageAdviceModelAction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار النماذج`;
+      case "cs":
+        return `Vybrat modely`;
+      case "de":
+        return `Modelle wählen`;
+      case "es":
+        return `Elegir modelos`;
+      case "fr":
+        return `Choisir les modèles`;
+      case "ja":
+        return `モデルを選ぶ`;
+      case "ko":
+        return `모델 고르기`;
+      case "pl":
+        return `Wybierz modele`;
+      case "pt-BR":
+        return `Escolher modelos`;
+      case "ru":
+        return `Выбрать модели`;
+      case "vi":
+        return `Chọn mô hình`;
+      case "zh-Hans":
+        return `选择模型`;
+      case "zh-Hant":
+        return `選擇模型`;
+      case "en-XA":
+        return `[Çĥööšé ɱöðéļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Choose models‬`;
+    }
+    return `Choose models`;
+  }
+  function settingsUsageAdviceModelNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إن كان نموذجًا قويًا، فدع نموذجًا أرخص يتولى المهام الصغيرة الواضحة.`;
+      case "cs":
+        return `Pokud je to silný model, nechte malé a jasné úkoly levnějšímu.`;
+      case "de":
+        return `Wenn es ein starkes Modell ist, gib kleine, klare Aufgaben einem günstigeren.`;
+      case "es":
+        return `Si es un modelo potente, deja que uno más barato haga las tareas pequeñas y claras.`;
+      case "fr":
+        return `Si c’est un modèle puissant, confiez les petites tâches claires à un modèle moins cher.`;
+      case "ja":
+        return `高性能なモデルなら、小さくてはっきりした作業は安いモデルに任せましょう。`;
+      case "ko":
+        return `성능이 높은 모델이라면 작고 분명한 일은 더 저렴한 모델에 맡겨 보세요.`;
+      case "pl":
+        return `Jeśli to mocny model, oddaj małe, jasne zadania tańszemu.`;
+      case "pt-BR":
+        return `Se for um modelo forte, deixe um mais barato cuidar das tarefas pequenas e claras.`;
+      case "ru":
+        return `Если это мощная модель, отдайте небольшие понятные задачи более дешёвой.`;
+      case "vi":
+        return `Nếu đây là mô hình mạnh, hãy để một mô hình rẻ hơn làm các việc nhỏ và rõ ràng.`;
+      case "zh-Hans":
+        return `如果它是强大的模型，可以把小而明确的工作交给更便宜的模型。`;
+      case "zh-Hant":
+        return `如果它是強大的模型，可以把小而明確的工作交給更便宜的模型。`;
+      case "en-XA":
+        return `[Îƒ îţ îš á šţŕöñĝ ɱöðéļ, ļéţ á çĥéáþéŕ öñé ţáķé ţĥé šɱáļļ, çļéáŕ ĵöƀš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮If it is a strong model, let a cheaper one take the small, clear jobs.‬`;
+    }
+    return `If it is a strong model, let a cheaper one take the small, clear jobs.`;
+  }
+  function settingsUsageAdviceNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لافت في هذا التحديد.`;
+      case "cs":
+        return `V tomto výběru nic nevyčnívá.`;
+      case "de":
+        return `In dieser Auswahl fällt nichts auf.`;
+      case "es":
+        return `Nada destaca en esta selección.`;
+      case "fr":
+        return `Rien ne ressort dans cette sélection.`;
+      case "ja":
+        return `この選択範囲で目立つものはありません。`;
+      case "ko":
+        return `이 선택 범위에서 눈에 띄는 것이 없어요.`;
+      case "pl":
+        return `Nic nie wyróżnia się w tym wyborze.`;
+      case "pt-BR":
+        return `Nada se destaca nesta seleção.`;
+      case "ru":
+        return `В этой выборке ничего не выделяется.`;
+      case "vi":
+        return `Không có gì nổi bật trong lựa chọn này.`;
+      case "zh-Hans":
+        return `此选择范围内没有突出的情况。`;
+      case "zh-Hant":
+        return `此選擇範圍內沒有突出的情況。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ šţáñðš öûţ îñ ţĥîš šéļéçţîöñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing stands out in this selection.‬`;
+    }
+    return `Nothing stands out in this selection.`;
+  }
+  function settingsUsageAdviceShare(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${percent}%`;
+      case "cs":
+        return `${percent} %`;
+      case "de":
+        return `${percent} %`;
+      case "es":
+        return `${percent} %`;
+      case "fr":
+        return `${percent} %`;
+      case "ja":
+        return `${percent}%`;
+      case "ko":
+        return `${percent}%`;
+      case "pl":
+        return `${percent}%`;
+      case "pt-BR":
+        return `${percent}%`;
+      case "ru":
+        return `${percent} %`;
+      case "vi":
+        return `${percent}%`;
+      case "zh-Hans":
+        return `${percent}%`;
+      case "zh-Hant":
+        return `${percent}%`;
+      case "en-XA":
+        return `[${percent}% ~]`;
+      case "ar-XB":
+        return `${percent}‮%‬`;
+    }
+    return `${percent}%`;
+  }
+  function settingsUsageAdviceTask(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهمة واحدة استهلكت الكثير: ${task}`;
+      case "cs":
+        return `Jeden úkol spotřeboval hodně: ${task}`;
+      case "de":
+        return `Eine Aufgabe hat viel verbraucht: ${task}`;
+      case "es":
+        return `Una tarea usó mucho: ${task}`;
+      case "fr":
+        return `Une tâche a beaucoup consommé : ${task}`;
+      case "ja":
+        return `多く使ったタスク：${task}`;
+      case "ko":
+        return `많이 쓴 작업: ${task}`;
+      case "pl":
+        return `Jedno zadanie zużyło dużo: ${task}`;
+      case "pt-BR":
+        return `Uma tarefa usou muito: ${task}`;
+      case "ru":
+        return `Одна задача израсходовала много: ${task}`;
+      case "vi":
+        return `Một tác vụ dùng rất nhiều: ${task}`;
+      case "zh-Hans":
+        return `有一个任务用量很大：${task}`;
+      case "zh-Hant":
+        return `有一項任務用量很大：${task}`;
+      case "en-XA":
+        return `[Öñé ţášķ ûšéð á ļöţ: ${task} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮One task used a lot: ‬${task}`;
+    }
+    return `One task used a lot: ${task}`;
+  }
+  function settingsUsageAdviceTaskLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعيين حد للتكلفة`;
+      case "cs":
+        return `Nastavit limit nákladů`;
+      case "de":
+        return `Kostenlimit festlegen`;
+      case "es":
+        return `Fijar un límite de costo`;
+      case "fr":
+        return `Fixer un plafond de coût`;
+      case "ja":
+        return `コスト上限を設定`;
+      case "ko":
+        return `비용 한도 정하기`;
+      case "pl":
+        return `Ustaw limit kosztów`;
+      case "pt-BR":
+        return `Definir um limite de custo`;
+      case "ru":
+        return `Задать лимит расходов`;
+      case "vi":
+        return `Đặt giới hạn chi phí`;
+      case "zh-Hans":
+        return `设置费用上限`;
+      case "zh-Hant":
+        return `設定費用上限`;
+      case "en-XA":
+        return `[Šéţ á çöšţ ļîɱîţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Set a cost limit‬`;
+    }
+    return `Set a cost limit`;
+  }
+  function settingsUsageAdviceTaskNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطّلع على الأدوات التي استخدمتها، أو عيّن حدًا للتكلفة ليسألك HeyGM أولًا.`;
+      case "cs":
+        return `Podívejte se, které nástroje použil, nebo nastavte limit nákladů, aby se HeyGM nejdřív zeptal.`;
+      case "de":
+        return `Sieh nach, welche Werkzeuge sie genutzt hat, oder lege ein Kostenlimit fest, damit HeyGM dich vorher fragt.`;
+      case "es":
+        return `Mira qué herramientas usó o fija un límite de costo para que HeyGM te pregunte antes.`;
+      case "fr":
+        return `Voyez quels outils elle a utilisés, ou fixez un plafond de coût pour que HeyGM vous demande d’abord.`;
+      case "ja":
+        return `使ったツールを確認するか、コスト上限を設定すると HeyGM が先に確認します。`;
+      case "ko":
+        return `어떤 도구를 썼는지 보거나, 비용 한도를 정해 HeyGM이 먼저 묻게 하세요.`;
+      case "pl":
+        return `Zobacz, jakich narzędzi użyło, albo ustaw limit kosztów, żeby HeyGM najpierw pytał.`;
+      case "pt-BR":
+        return `Veja quais ferramentas ela usou ou defina um limite de custo para o HeyGM perguntar antes.`;
+      case "ru":
+        return `Посмотрите, какие инструменты она использовала, или задайте лимит расходов, чтобы HeyGM сначала спросил вас.`;
+      case "vi":
+        return `Xem tác vụ đã dùng công cụ nào, hoặc đặt giới hạn chi phí để HeyGM hỏi bạn trước.`;
+      case "zh-Hans":
+        return `查看它用了哪些工具，或设置费用上限，让 HeyGM 先询问你。`;
+      case "zh-Hant":
+        return `查看它用了哪些工具，或設定費用上限，讓 HeyGM 先詢問你。`;
+      case "en-XA":
+        return `[Šéé ŵĥîçĥ ţööļš îţ ûšéð, öŕ šéţ á çöšţ ļîɱîţ šö ĤéýĜṀ ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See which tools it used, or set a cost limit so HeyGM asks you first.‬`;
+    }
+    return `See which tools it used, or set a cost limit so HeyGM asks you first.`;
+  }
+  function settingsUsageAdviceTaskTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أدواتها`;
+      case "cs":
+        return `Zobrazit jeho nástroje`;
+      case "de":
+        return `Ihre Werkzeuge ansehen`;
+      case "es":
+        return `Ver sus herramientas`;
+      case "fr":
+        return `Voir ses outils`;
+      case "ja":
+        return `使ったツールを見る`;
+      case "ko":
+        return `사용한 도구 보기`;
+      case "pl":
+        return `Zobacz jego narzędzia`;
+      case "pt-BR":
+        return `Ver as ferramentas dela`;
+      case "ru":
+        return `Посмотреть её инструменты`;
+      case "vi":
+        return `Xem công cụ đã dùng`;
+      case "zh-Hans":
+        return `查看它的工具`;
+      case "zh-Hant":
+        return `查看它的工具`;
+      case "en-XA":
+        return `[Šéé îţš ţööļš ~~~~~]`;
+      case "ar-XB":
+        return `‮See its tools‬`;
+    }
+    return `See its tools`;
+  }
+  function settingsUsageAdviceTool(input2) {
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${tool}» يملأ جزءًا كبيرًا من المحادثة`;
+      case "cs":
+        return `„${tool}“ zabírá velkou část konverzace`;
+      case "de":
+        return `„${tool}“ füllt einen großen Teil der Unterhaltung`;
+      case "es":
+        return `“${tool}” ocupa gran parte de la conversación`;
+      case "fr":
+        return `« ${tool} » occupe une grande partie de la conversation`;
+      case "ja":
+        return `「${tool}」が会話の多くを占めています`;
+      case "ko":
+        return `“${tool}”이(가) 대화의 많은 부분을 채워요`;
+      case "pl":
+        return `„${tool}” zajmuje dużą część rozmowy`;
+      case "pt-BR":
+        return `“${tool}” ocupa boa parte da conversa`;
+      case "ru":
+        return `«${tool}» занимает большую часть разговора`;
+      case "vi":
+        return `“${tool}” chiếm nhiều phần của cuộc trò chuyện`;
+      case "zh-Hans":
+        return `“${tool}”占了对话的很大一部分`;
+      case "zh-Hant":
+        return `「${tool}」佔了對話的很大一部分`;
+      case "en-XA":
+        return `[“${tool}” ƒîļļš ɱûçĥ öƒ ţĥé çöñṽéŕšáţîöñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${tool}‮” fills much of the conversation‬`;
+    }
+    return `“${tool}” fills much of the conversation`;
+  }
+  function settingsUsageAdviceToolDraft(input2) {
+    const tool = input2.tool;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${tool}» يملأ جزءًا كبيرًا من محادثاتنا. اطلب نتائج أقصر حيث يكفي ذلك.`;
+      case "cs":
+        return `„${tool}“ zabírá velkou část našich konverzací. Žádej kratší odpovědi tam, kde to stačí.`;
+      case "de":
+        return `„${tool}“ füllt einen großen Teil unserer Unterhaltungen. Lass dir kürzere Antworten geben, wo das reicht.`;
+      case "es":
+        return `“${tool}” ocupa gran parte de nuestras conversaciones. Pídele respuestas más cortas donde eso baste.`;
+      case "fr":
+        return `« ${tool} » occupe une grande partie de nos conversations. Demandez-lui des réponses plus courtes quand cela suffit.`;
+      case "ja":
+        return `「${tool}」が会話の多くを占めています。足りる場合は短い結果にしてください。`;
+      case "ko":
+        return `“${tool}”이(가) 우리 대화의 많은 부분을 채워요. 충분한 곳에서는 더 짧은 결과를 받아 주세요.`;
+      case "pl":
+        return `„${tool}” zajmuje dużą część naszych rozmów. Proś o krótsze odpowiedzi tam, gdzie to wystarczy.`;
+      case "pt-BR":
+        return `“${tool}” ocupa boa parte das nossas conversas. Peça respostas mais curtas onde isso bastar.`;
+      case "ru":
+        return `«${tool}» занимает большую часть наших разговоров. Запрашивай ответы короче там, где этого достаточно.`;
+      case "vi":
+        return `“${tool}” chiếm nhiều phần trong các cuộc trò chuyện của chúng ta. Hãy lấy kết quả ngắn hơn ở những chỗ như vậy là đủ.`;
+      case "zh-Hans":
+        return `“${tool}”占了我们对话的很大一部分。在够用的地方请让它返回更短的结果。`;
+      case "zh-Hant":
+        return `「${tool}」佔了我們對話的很大一部分。在夠用的地方請讓它傳回更短的結果。`;
+      case "en-XA":
+        return `[“${tool}” ƒîļļš ɱûçĥ öƒ öûŕ çöñṽéŕšáţîöñš. Åšķ îţ ƒöŕ šĥöŕţéŕ áñšŵéŕš ŵĥéŕé ţĥáţ îš éñöûĝĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${tool}‮” fills much of our conversations. Ask it for shorter answers where that is enough.‬`;
+    }
+    return `“${tool}” fills much of our conversations. Ask it for shorter answers where that is enough.`;
+  }
+  function settingsUsageAdviceToolNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُقرأ النتائج الطويلة من جديد مع كل خطوة. اطلب نتائج أقصر.`;
+      case "cs":
+        return `Dlouhé odpovědi se čtou znovu při každém kroku. Požádejte o kratší.`;
+      case "de":
+        return `Lange Antworten werden bei jedem Schritt erneut gelesen. Bitte um kürzere.`;
+      case "es":
+        return `Las respuestas largas se vuelven a leer en cada paso. Pide respuestas más cortas.`;
+      case "fr":
+        return `Les longues réponses sont relues à chaque étape. Demandez-en de plus courtes.`;
+      case "ja":
+        return `長い結果は手順のたびに読み直されます。短くするよう頼みましょう。`;
+      case "ko":
+        return `긴 결과는 단계마다 다시 읽혀요. 더 짧게 해 달라고 부탁해 보세요.`;
+      case "pl":
+        return `Długie odpowiedzi są czytane ponownie przy każdym kroku. Poproś o krótsze.`;
+      case "pt-BR":
+        return `Respostas longas são lidas de novo a cada etapa. Peça respostas mais curtas.`;
+      case "ru":
+        return `Длинные ответы перечитываются на каждом шаге. Попросите делать их короче.`;
+      case "vi":
+        return `Kết quả dài được đọc lại ở mỗi bước. Hãy yêu cầu kết quả ngắn hơn.`;
+      case "zh-Hans":
+        return `较长的结果在每一步都会被重新读取。可以要求更短的结果。`;
+      case "zh-Hant":
+        return `較長的結果在每一步都會被重新讀取。可以要求更短的結果。`;
+      case "en-XA":
+        return `[Ļöñĝ áñšŵéŕš áŕé ŕéáð áĝáîñ ŵîţĥ éṽéŕý šţéþ. Åšķ ƒöŕ šĥöŕţéŕ öñéš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Long answers are read again with every step. Ask for shorter ones.‬`;
+    }
+    return `Long answers are read again with every step. Ask for shorter ones.`;
+  }
   function settingsUsageAttributionRecorded() {
     switch (currentLanguage()) {
       case "ar":
@@ -313942,6 +314651,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your crew’s usage is also reported to ${host}, as the Claude Code settings on your GM’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.`;
   }
+  function settingsUsageReread(input2) {
+    const percent = input2.percent;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${percent}% من هذه الرموز هي قراءة الذكاء الاصطناعي للمحادثة نفسها من جديد. تكلفة الرمز منها أقل، لكن المحادثات الطويلة تتراكم.`;
+      case "cs":
+        return `${percent} % těchto tokenů je AI, která znovu čte stejnou konverzaci. Jeden takový token stojí méně, ale dlouhé konverzace se nasčítají.`;
+      case "de":
+        return `${percent} % dieser Tokens entstehen, weil die KI dieselbe Unterhaltung noch einmal liest. Das kostet pro Token weniger, aber lange Unterhaltungen summieren sich.`;
+      case "es":
+        return `El ${percent} % de estos tokens es la IA leyendo de nuevo la misma conversación. Cuesta menos por token, pero las conversaciones largas se acumulan.`;
+      case "fr":
+        return `${percent} % de ces jetons viennent de l’IA qui relit la même conversation. Cela coûte moins par jeton, mais les longues conversations finissent par compter.`;
+      case "ja":
+        return `このトークンの ${percent}% は、AI が同じ会話を読み直した分です。1 トークンあたりは安くても、会話が長いと積み重なります。`;
+      case "ko":
+        return `이 토큰의 ${percent}%는 AI가 같은 대화를 다시 읽은 것이에요. 토큰당 비용은 더 적지만 대화가 길면 쌓여요.`;
+      case "pl":
+        return `${percent}% tych tokenów to ponowne czytanie tej samej rozmowy przez AI. Taki token kosztuje mniej, ale przy długich rozmowach koszty się sumują.`;
+      case "pt-BR":
+        return `${percent}% desses tokens são a IA lendo a mesma conversa de novo. Isso custa menos por token, mas conversas longas vão se somando.`;
+      case "ru":
+        return `${percent} % этих токенов — ИИ заново читает тот же разговор. Каждый такой токен дешевле, но в длинных разговорах сумма растёт.`;
+      case "vi":
+        return `${percent}% số token này là AI đọc lại cùng một cuộc trò chuyện. Mỗi token như vậy rẻ hơn, nhưng cuộc trò chuyện dài sẽ cộng dồn.`;
+      case "zh-Hans":
+        return `这些 token 中有 ${percent}% 是 AI 在重新读取同一段对话。每个 token 的费用更低，但对话长了会越积越多。`;
+      case "zh-Hant":
+        return `這些 token 中有 ${percent}% 是 AI 在重新讀取同一段對話。每個 token 的費用較低，但對話長了會越積越多。`;
+      case "en-XA":
+        return `[${percent}% öƒ ţĥéšé ţöķéñš áŕé ţĥé ÅÎ ŕéáðîñĝ ţĥé šáɱé çöñṽéŕšáţîöñ áĝáîñ. Ţĥáţ çöšţš ļéšš þéŕ ţöķéñ, ƀûţ ļöñĝ çöñṽéŕšáţîöñš áðð ûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${percent}‮% of these tokens are the AI reading the same conversation again. That costs less per token, but long conversations add up.‬`;
+    }
+    return `${percent}% of these tokens are the AI reading the same conversation again. That costs less per token, but long conversations add up.`;
+  }
   function settingsUsageScopeAll() {
     switch (currentLanguage()) {
       case "ar":
@@ -314082,6 +314827,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Task work`;
   }
+  function settingsUsageSeeLess() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أقل`;
+      case "cs":
+        return `Zobrazit méně`;
+      case "de":
+        return `Weniger anzeigen`;
+      case "es":
+        return `Ver menos`;
+      case "fr":
+        return `Voir moins`;
+      case "ja":
+        return `表示を減らす`;
+      case "ko":
+        return `간단히 보기`;
+      case "pl":
+        return `Zobacz mniej`;
+      case "pt-BR":
+        return `Ver menos`;
+      case "ru":
+        return `Показать меньше`;
+      case "vi":
+        return `Xem ít hơn`;
+      case "zh-Hans":
+        return `收起`;
+      case "zh-Hant":
+        return `收合`;
+      case "en-XA":
+        return `[Šéé ļéšš ~~~]`;
+      case "ar-XB":
+        return `‮See less‬`;
+    }
+    return `See less`;
+  }
   function settingsUsageSeeMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -314151,6 +314931,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show usage as‬`;
     }
     return `Show usage as`;
+  }
+  function settingsUsageSkillsList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهارات`;
+      case "cs":
+        return `Dovednosti`;
+      case "de":
+        return `Skills`;
+      case "es":
+        return `Habilidades`;
+      case "fr":
+        return `Compétences`;
+      case "ja":
+        return `スキル`;
+      case "ko":
+        return `스킬`;
+      case "pl":
+        return `Umiejętności`;
+      case "pt-BR":
+        return `Habilidades`;
+      case "ru":
+        return `Навыки`;
+      case "vi":
+        return `Kỹ năng`;
+      case "zh-Hans":
+        return `技能`;
+      case "zh-Hant":
+        return `技能`;
+      case "en-XA":
+        return `[Šķîļļš ~~]`;
+      case "ar-XB":
+        return `‮Skills‬`;
+    }
+    return `Skills`;
+  }
+  function settingsUsageSkillsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُفتح أي مهارة في هذا التحديد.`;
+      case "cs":
+        return `V tomto výběru nebyla otevřena žádná dovednost.`;
+      case "de":
+        return `In dieser Auswahl wurde kein Skill geöffnet.`;
+      case "es":
+        return `No se abrió ninguna habilidad en esta selección.`;
+      case "fr":
+        return `Aucune compétence ouverte dans cette sélection.`;
+      case "ja":
+        return `この選択範囲で開かれたスキルはありません。`;
+      case "ko":
+        return `이 선택 범위에서 열린 스킬이 없어요.`;
+      case "pl":
+        return `W tym wyborze nie otwarto żadnej umiejętności.`;
+      case "pt-BR":
+        return `Nenhuma habilidade aberta nesta seleção.`;
+      case "ru":
+        return `В этой выборке навыки не открывались.`;
+      case "vi":
+        return `Không có kỹ năng nào được mở trong lựa chọn này.`;
+      case "zh-Hans":
+        return `此选择范围内没有打开过技能。`;
+      case "zh-Hant":
+        return `此選擇範圍內沒有開啟過技能。`;
+      case "en-XA":
+        return `[Ñö šķîļļ öþéñéð îñ ţĥîš šéļéçţîöñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No skill opened in this selection.‬`;
+    }
+    return `No skill opened in this selection.`;
   }
   function settingsUsageSortHighestCost() {
     switch (currentLanguage()) {
@@ -314719,6 +315569,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The total counts recorded tokens only; some categories were not reported.`;
   }
+  function settingsUsageTaskToolsLabel(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأدوات والمهارات: ${task}`;
+      case "cs":
+        return `Nástroje a dovednosti: ${task}`;
+      case "de":
+        return `Werkzeuge und Skills: ${task}`;
+      case "es":
+        return `Herramientas y habilidades: ${task}`;
+      case "fr":
+        return `Outils et compétences : ${task}`;
+      case "ja":
+        return `ツールとスキル：${task}`;
+      case "ko":
+        return `도구와 스킬: ${task}`;
+      case "pl":
+        return `Narzędzia i umiejętności: ${task}`;
+      case "pt-BR":
+        return `Ferramentas e habilidades: ${task}`;
+      case "ru":
+        return `Инструменты и навыки: ${task}`;
+      case "vi":
+        return `Công cụ và kỹ năng: ${task}`;
+      case "zh-Hans":
+        return `工具和技能：${task}`;
+      case "zh-Hant":
+        return `工具和技能：${task}`;
+      case "en-XA":
+        return `[Ţööļš áñð šķîļļš: ${task} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Tools and skills: ‬${task}`;
+    }
+    return `Tools and skills: ${task}`;
+  }
   function settingsUsageTaskUnpriced() {
     switch (currentLanguage()) {
       case "ar":
@@ -314894,6 +315780,711 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${tokens}‮ tokens recorded, no price‬`;
     }
     return `${tokens} tokens recorded, no price`;
+  }
+  function settingsUsageToolCalls(input2) {
+    const calls = input2.calls;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستدعاءات: ${calls}`;
+      case "cs":
+        return `Volání: ${calls}`;
+      case "de":
+        return `Aufrufe: ${calls}`;
+      case "es":
+        return `Llamadas: ${calls}`;
+      case "fr":
+        return `Appels : ${calls}`;
+      case "ja":
+        return `呼び出し：${calls}`;
+      case "ko":
+        return `호출: ${calls}`;
+      case "pl":
+        return `Wywołania: ${calls}`;
+      case "pt-BR":
+        return `Chamadas: ${calls}`;
+      case "ru":
+        return `Вызовы: ${calls}`;
+      case "vi":
+        return `Lượt gọi: ${calls}`;
+      case "zh-Hans":
+        return `调用：${calls}`;
+      case "zh-Hant":
+        return `呼叫：${calls}`;
+      case "en-XA":
+        return `[Çáļļš: ${calls} ~~~]`;
+      case "ar-XB":
+        return `‮Calls: ‬${calls}`;
+    }
+    return `Calls: ${calls}`;
+  }
+  function settingsUsageToolCallsFailed(input2) {
+    const calls = input2.calls;
+    const failed = input2.failed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستدعاءات: ${calls} · الفاشلة: ${failed}`;
+      case "cs":
+        return `Volání: ${calls} · Neúspěšné: ${failed}`;
+      case "de":
+        return `Aufrufe: ${calls} · Fehlgeschlagen: ${failed}`;
+      case "es":
+        return `Llamadas: ${calls} · Con error: ${failed}`;
+      case "fr":
+        return `Appels : ${calls} · Échecs : ${failed}`;
+      case "ja":
+        return `呼び出し：${calls} · 失敗：${failed}`;
+      case "ko":
+        return `호출: ${calls} · 실패: ${failed}`;
+      case "pl":
+        return `Wywołania: ${calls} · Nieudane: ${failed}`;
+      case "pt-BR":
+        return `Chamadas: ${calls} · Falhas: ${failed}`;
+      case "ru":
+        return `Вызовы: ${calls} · С ошибкой: ${failed}`;
+      case "vi":
+        return `Lượt gọi: ${calls} · Bị lỗi: ${failed}`;
+      case "zh-Hans":
+        return `调用：${calls} · 失败：${failed}`;
+      case "zh-Hant":
+        return `呼叫：${calls} · 失敗：${failed}`;
+      case "en-XA":
+        return `[Çáļļš: ${calls} · Ƒáîļéð: ${failed} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Calls: ‬${calls}‮ · Failed: ‬${failed}`;
+    }
+    return `Calls: ${calls} · Failed: ${failed}`;
+  }
+  function settingsUsageToolCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل الأوامر`;
+      case "cs":
+        return `Spouštění příkazů`;
+      case "de":
+        return `Befehle ausführen`;
+      case "es":
+        return `Ejecutar comandos`;
+      case "fr":
+        return `Exécuter des commandes`;
+      case "ja":
+        return `コマンドの実行`;
+      case "ko":
+        return `명령 실행`;
+      case "pl":
+        return `Uruchamianie poleceń`;
+      case "pt-BR":
+        return `Executar comandos`;
+      case "ru":
+        return `Выполнение команд`;
+      case "vi":
+        return `Chạy lệnh`;
+      case "zh-Hans":
+        return `运行命令`;
+      case "zh-Hant":
+        return `執行命令`;
+      case "en-XA":
+        return `[Ŕûñ çöɱɱáñðš ~~~~]`;
+      case "ar-XB":
+        return `‮Run commands‬`;
+    }
+    return `Run commands`;
+  }
+  function settingsUsageToolEdit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الملفات`;
+      case "cs":
+        return `Změny souborů`;
+      case "de":
+        return `Dateien ändern`;
+      case "es":
+        return `Cambiar archivos`;
+      case "fr":
+        return `Modifier des fichiers`;
+      case "ja":
+        return `ファイルの変更`;
+      case "ko":
+        return `파일 변경`;
+      case "pl":
+        return `Zmienianie plików`;
+      case "pt-BR":
+        return `Alterar arquivos`;
+      case "ru":
+        return `Изменение файлов`;
+      case "vi":
+        return `Thay đổi tệp`;
+      case "zh-Hans":
+        return `修改文件`;
+      case "zh-Hant":
+        return `修改檔案`;
+      case "en-XA":
+        return `[Çĥáñĝé ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Change files‬`;
+    }
+    return `Change files`;
+  }
+  function settingsUsageToolHelper() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء المساعدين`;
+      case "cs":
+        return `Spouštění pomocníků`;
+      case "de":
+        return `Helfer starten`;
+      case "es":
+        return `Iniciar ayudantes`;
+      case "fr":
+        return `Lancer des assistants`;
+      case "ja":
+        return `ヘルパーの開始`;
+      case "ko":
+        return `도우미 시작`;
+      case "pl":
+        return `Uruchamianie pomocników`;
+      case "pt-BR":
+        return `Iniciar ajudantes`;
+      case "ru":
+        return `Запуск помощников`;
+      case "vi":
+        return `Khởi chạy trợ thủ`;
+      case "zh-Hans":
+        return `启动助手`;
+      case "zh-Hant":
+        return `啟動助手`;
+      case "en-XA":
+        return `[Šţáŕţ ĥéļþéŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Start helpers‬`;
+    }
+    return `Start helpers`;
+  }
+  function settingsUsageToolRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قراءة الملفات`;
+      case "cs":
+        return `Čtení souborů`;
+      case "de":
+        return `Dateien lesen`;
+      case "es":
+        return `Leer archivos`;
+      case "fr":
+        return `Lire des fichiers`;
+      case "ja":
+        return `ファイルの読み取り`;
+      case "ko":
+        return `파일 읽기`;
+      case "pl":
+        return `Czytanie plików`;
+      case "pt-BR":
+        return `Ler arquivos`;
+      case "ru":
+        return `Чтение файлов`;
+      case "vi":
+        return `Đọc tệp`;
+      case "zh-Hans":
+        return `读取文件`;
+      case "zh-Hant":
+        return `讀取檔案`;
+      case "en-XA":
+        return `[Ŕéáð ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Read files‬`;
+    }
+    return `Read files`;
+  }
+  function settingsUsageToolSearch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في الملفات`;
+      case "cs":
+        return `Hledání v souborech`;
+      case "de":
+        return `Dateien durchsuchen`;
+      case "es":
+        return `Buscar en archivos`;
+      case "fr":
+        return `Chercher dans les fichiers`;
+      case "ja":
+        return `ファイルの検索`;
+      case "ko":
+        return `파일 검색`;
+      case "pl":
+        return `Szukanie w plikach`;
+      case "pt-BR":
+        return `Buscar em arquivos`;
+      case "ru":
+        return `Поиск по файлам`;
+      case "vi":
+        return `Tìm trong tệp`;
+      case "zh-Hans":
+        return `搜索文件`;
+      case "zh-Hant":
+        return `搜尋檔案`;
+      case "en-XA":
+        return `[Šéáŕçĥ ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Search files‬`;
+    }
+    return `Search files`;
+  }
+  function settingsUsageToolSkill() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح المهارات`;
+      case "cs":
+        return `Otevírání dovedností`;
+      case "de":
+        return `Skills öffnen`;
+      case "es":
+        return `Abrir habilidades`;
+      case "fr":
+        return `Ouvrir des compétences`;
+      case "ja":
+        return `スキルを開く`;
+      case "ko":
+        return `스킬 열기`;
+      case "pl":
+        return `Otwieranie umiejętności`;
+      case "pt-BR":
+        return `Abrir habilidades`;
+      case "ru":
+        return `Открытие навыков`;
+      case "vi":
+        return `Mở kỹ năng`;
+      case "zh-Hans":
+        return `打开技能`;
+      case "zh-Hant":
+        return `開啟技能`;
+      case "en-XA":
+        return `[Öþéñ šķîļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Open skills‬`;
+    }
+    return `Open skills`;
+  }
+  function settingsUsageToolWeb() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في الويب`;
+      case "cs":
+        return `Hledání na webu`;
+      case "de":
+        return `Im Web suchen`;
+      case "es":
+        return `Buscar en la web`;
+      case "fr":
+        return `Chercher sur le Web`;
+      case "ja":
+        return `ウェブ検索`;
+      case "ko":
+        return `웹 검색`;
+      case "pl":
+        return `Szukanie w sieci`;
+      case "pt-BR":
+        return `Buscar na web`;
+      case "ru":
+        return `Поиск в интернете`;
+      case "vi":
+        return `Tìm trên web`;
+      case "zh-Hans":
+        return `搜索网页`;
+      case "zh-Hant":
+        return `搜尋網頁`;
+      case "en-XA":
+        return `[Šéáŕçĥ ţĥé ŵéƀ ~~~~~]`;
+      case "ar-XB":
+        return `‮Search the web‬`;
+    }
+    return `Search the web`;
+  }
+  function settingsUsageToolWrite() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتابة الملفات`;
+      case "cs":
+        return `Zápis souborů`;
+      case "de":
+        return `Dateien schreiben`;
+      case "es":
+        return `Escribir archivos`;
+      case "fr":
+        return `Écrire des fichiers`;
+      case "ja":
+        return `ファイルの書き込み`;
+      case "ko":
+        return `파일 쓰기`;
+      case "pl":
+        return `Zapisywanie plików`;
+      case "pt-BR":
+        return `Escrever arquivos`;
+      case "ru":
+        return `Запись файлов`;
+      case "vi":
+        return `Ghi tệp`;
+      case "zh-Hans":
+        return `写入文件`;
+      case "zh-Hant":
+        return `寫入檔案`;
+      case "en-XA":
+        return `[Ŵŕîţé ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Write files‬`;
+    }
+    return `Write files`;
+  }
+  function settingsUsageToolsAllTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل المهام`;
+      case "cs":
+        return `Všechny úkoly`;
+      case "de":
+        return `Alle Aufgaben`;
+      case "es":
+        return `Todas las tareas`;
+      case "fr":
+        return `Toutes les tâches`;
+      case "ja":
+        return `すべてのタスク`;
+      case "ko":
+        return `모든 작업`;
+      case "pl":
+        return `Wszystkie zadania`;
+      case "pt-BR":
+        return `Todas as tarefas`;
+      case "ru":
+        return `Все задачи`;
+      case "vi":
+        return `Tất cả tác vụ`;
+      case "zh-Hans":
+        return `所有任务`;
+      case "zh-Hant":
+        return `所有任務`;
+      case "en-XA":
+        return `[Åļļ ţášķš ~~~]`;
+      case "ar-XB":
+        return `‮All tasks‬`;
+    }
+    return `All tasks`;
+  }
+  function settingsUsageToolsFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة الأدوات والمهارات الآن.`;
+      case "cs":
+        return `Nástroje a dovednosti se teď nepodařilo načíst.`;
+      case "de":
+        return `Werkzeuge und Skills konnten gerade nicht gelesen werden.`;
+      case "es":
+        return `No se pudieron leer las herramientas y habilidades en este momento.`;
+      case "fr":
+        return `Les outils et compétences n’ont pas pu être lus pour l’instant.`;
+      case "ja":
+        return `現在、ツールとスキルを読み取れませんでした。`;
+      case "ko":
+        return `지금은 도구와 스킬을 읽을 수 없었어요.`;
+      case "pl":
+        return `Nie udało się teraz odczytać narzędzi i umiejętności.`;
+      case "pt-BR":
+        return `Não foi possível ler as ferramentas e habilidades agora.`;
+      case "ru":
+        return `Сейчас не удалось прочитать инструменты и навыки.`;
+      case "vi":
+        return `Hiện không đọc được công cụ và kỹ năng.`;
+      case "zh-Hans":
+        return `暂时无法读取工具和技能。`;
+      case "zh-Hant":
+        return `目前無法讀取工具和技能。`;
+      case "en-XA":
+        return `[Ţööļš áñð šķîļļš çöûļð ñöţ ƀé ŕéáð ĵûšţ ñöŵ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tools and skills could not be read just now.‬`;
+    }
+    return `Tools and skills could not be read just now.`;
+  }
+  function settingsUsageToolsHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأدوات والمهارات`;
+      case "cs":
+        return `Nástroje a dovednosti`;
+      case "de":
+        return `Werkzeuge und Skills`;
+      case "es":
+        return `Herramientas y habilidades`;
+      case "fr":
+        return `Outils et compétences`;
+      case "ja":
+        return `ツールとスキル`;
+      case "ko":
+        return `도구와 스킬`;
+      case "pl":
+        return `Narzędzia i umiejętności`;
+      case "pt-BR":
+        return `Ferramentas e habilidades`;
+      case "ru":
+        return `Инструменты и навыки`;
+      case "vi":
+        return `Công cụ và kỹ năng`;
+      case "zh-Hans":
+        return `工具和技能`;
+      case "zh-Hant":
+        return `工具和技能`;
+      case "en-XA":
+        return `[Ţööļš áñð šķîļļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Tools and skills‬`;
+    }
+    return `Tools and skills`;
+  }
+  function settingsUsageToolsLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المقدار التقريبي الذي أضافه كل استدعاء أداة وكل مهارة إلى ما يقرؤه الذكاء الاصطناعي ويكتبه. لا أحد يفوتر أداة بمفردها، لذا فهذه تقديرات.`;
+      case "cs":
+        return `Přibližně kolik každé volání nástroje a každá dovednost přidaly k tomu, co AI čte a píše. Nástroj samotný nikdo neúčtuje, takže jde o odhady.`;
+      case "de":
+        return `Ungefähr so viel hat jeder Werkzeugaufruf und Skill zu dem beigetragen, was die KI liest und schreibt. Niemand berechnet ein Werkzeug einzeln, daher sind das Schätzungen.`;
+      case "es":
+        return `Cuánto agregó, más o menos, cada llamada a una herramienta y cada habilidad a lo que la IA lee y escribe. Nadie cobra una herramienta por separado, así que son estimaciones.`;
+      case "fr":
+        return `Environ ce que chaque appel d’outil et chaque compétence a ajouté à ce que l’IA lit et écrit. Personne ne facture un outil à part : ce sont des estimations.`;
+      case "ja":
+        return `各ツールの呼び出しとスキルが、AI の読み書きする量をおよそどれだけ増やしたかを示します。ツール単体の請求はないため、推定値です。`;
+      case "ko":
+        return `각 도구 호출과 스킬이 AI가 읽고 쓰는 양에 대략 얼마나 더했는지 보여줘요. 도구만 따로 청구하는 곳은 없으므로 추정치예요.`;
+      case "pl":
+        return `Mniej więcej tyle każde wywołanie narzędzia i każda umiejętność dodały do tego, co AI czyta i pisze. Nikt nie rozlicza narzędzia osobno, więc to szacunki.`;
+      case "pt-BR":
+        return `Quanto, mais ou menos, cada chamada de ferramenta e habilidade acrescentou ao que a IA lê e escreve. Ninguém cobra uma ferramenta em separado, então são estimativas.`;
+      case "ru":
+        return `Примерно сколько каждый вызов инструмента и навык добавил к тому, что ИИ читает и пишет. Отдельно за инструменты никто не берёт плату, поэтому это оценки.`;
+      case "vi":
+        return `Ước chừng mỗi lượt gọi công cụ và mỗi kỹ năng đã thêm bao nhiêu vào những gì AI đọc và viết. Không ai tính phí riêng cho một công cụ, nên đây là ước tính.`;
+      case "zh-Hans":
+        return `每次工具调用和每项技能大约让 AI 多读写了多少内容。没有服务会单独对工具收费，所以这些都是估算。`;
+      case "zh-Hant":
+        return `每次工具呼叫和每項技能大約讓 AI 多讀寫了多少內容。沒有服務會單獨對工具收費，所以這些都是估計。`;
+      case "en-XA":
+        return `[Åƀöûţ ĥöŵ ɱûçĥ éáçĥ ţööļ çáļļ áñð šķîļļ áððéð ţö ŵĥáţ ţĥé ÅÎ ŕéáðš áñð ŵŕîţéš. Ñöƀöðý ƀîļļš á ţööļ ƀý îţšéļƒ, šö ţĥéšé áŕé éšţîɱáţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮About how much each tool call and skill added to what the AI reads and writes. Nobody bills a tool by itself, so these are estimates.‬`;
+    }
+    return `About how much each tool call and skill added to what the AI reads and writes. Nobody bills a tool by itself, so these are estimates.`;
+  }
+  function settingsUsageToolsList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأدوات`;
+      case "cs":
+        return `Nástroje`;
+      case "de":
+        return `Werkzeuge`;
+      case "es":
+        return `Herramientas`;
+      case "fr":
+        return `Outils`;
+      case "ja":
+        return `ツール`;
+      case "ko":
+        return `도구`;
+      case "pl":
+        return `Narzędzia`;
+      case "pt-BR":
+        return `Ferramentas`;
+      case "ru":
+        return `Инструменты`;
+      case "vi":
+        return `Công cụ`;
+      case "zh-Hans":
+        return `工具`;
+      case "zh-Hant":
+        return `工具`;
+      case "en-XA":
+        return `[Ţööļš ~~]`;
+      case "ar-XB":
+        return `‮Tools‬`;
+    }
+    return `Tools`;
+  }
+  function settingsUsageToolsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد استدعاءات أدوات في هذا التحديد.`;
+      case "cs":
+        return `V tomto výběru nejsou žádná volání nástrojů.`;
+      case "de":
+        return `Keine Werkzeugaufrufe in dieser Auswahl.`;
+      case "es":
+        return `No hay llamadas a herramientas en esta selección.`;
+      case "fr":
+        return `Aucun appel d’outil dans cette sélection.`;
+      case "ja":
+        return `この選択範囲にツールの呼び出しはありません。`;
+      case "ko":
+        return `이 선택 범위에 도구 호출이 없어요.`;
+      case "pl":
+        return `Brak wywołań narzędzi w tym wyborze.`;
+      case "pt-BR":
+        return `Nenhuma chamada de ferramenta nesta seleção.`;
+      case "ru":
+        return `В этой выборке нет вызовов инструментов.`;
+      case "vi":
+        return `Không có lượt gọi công cụ nào trong lựa chọn này.`;
+      case "zh-Hans":
+        return `此选择范围内没有工具调用。`;
+      case "zh-Hant":
+        return `此選擇範圍內沒有工具呼叫。`;
+      case "en-XA":
+        return `[Ñö ţööļ çáļļš îñ ţĥîš šéļéçţîöñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No tool calls in this selection.‬`;
+    }
+    return `No tool calls in this selection.`;
+  }
+  function settingsUsageToolsNoneYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُحتسب أي استدعاءات أدوات بعد. يبدأ الاحتساب من المهمة التالية.`;
+      case "cs":
+        return `Zatím nejsou započtena žádná volání nástrojů. Počítání začne dalším úkolem.`;
+      case "de":
+        return `Noch keine Werkzeugaufrufe gezählt. Die Zählung beginnt mit der nächsten Aufgabe.`;
+      case "es":
+        return `Todavía no se ha contado ninguna llamada. El conteo empieza con la próxima tarea.`;
+      case "fr":
+        return `Aucun appel d’outil compté pour l’instant. Le compte commence avec la prochaine tâche.`;
+      case "ja":
+        return `まだツールの呼び出しは数えられていません。次のタスクから数え始めます。`;
+      case "ko":
+        return `아직 집계된 도구 호출이 없어요. 다음 작업부터 집계를 시작해요.`;
+      case "pl":
+        return `Nie policzono jeszcze żadnych wywołań narzędzi. Liczenie zacznie się od następnego zadania.`;
+      case "pt-BR":
+        return `Nenhuma chamada de ferramenta contada ainda. A contagem começa na próxima tarefa.`;
+      case "ru":
+        return `Вызовы инструментов ещё не подсчитаны. Подсчёт начнётся со следующей задачи.`;
+      case "vi":
+        return `Chưa đếm lượt gọi công cụ nào. Việc đếm bắt đầu từ tác vụ tiếp theo.`;
+      case "zh-Hans":
+        return `还没有统计到工具调用。从下一个任务开始统计。`;
+      case "zh-Hant":
+        return `還沒有統計到工具呼叫。從下一項任務開始統計。`;
+      case "en-XA":
+        return `[Ñö ţööļ çáļļš çöûñţéð ýéţ. Çöûñţîñĝ šţáŕţš ŵîţĥ ţĥé ñéẋţ ţášķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No tool calls counted yet. Counting starts with the next task.‬`;
+    }
+    return `No tool calls counted yet. Counting starts with the next task.`;
+  }
+  function settingsUsageToolsProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشروع`;
+      case "cs":
+        return `Projekt`;
+      case "de":
+        return `Projekt`;
+      case "es":
+        return `Proyecto`;
+      case "fr":
+        return `Projet`;
+      case "ja":
+        return `プロジェクト`;
+      case "ko":
+        return `프로젝트`;
+      case "pl":
+        return `Projekt`;
+      case "pt-BR":
+        return `Projeto`;
+      case "ru":
+        return `Проект`;
+      case "vi":
+        return `Dự án`;
+      case "zh-Hans":
+        return `项目`;
+      case "zh-Hant":
+        return `專案`;
+      case "en-XA":
+        return `[Þŕöĵéçţ ~~~]`;
+      case "ar-XB":
+        return `‮Project‬`;
+    }
+    return `Project`;
+  }
+  function settingsUsageToolsSince(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `محتسبة منذ ${date2}.`;
+      case "cs":
+        return `Počítáno od ${date2}.`;
+      case "de":
+        return `Gezählt seit ${date2}.`;
+      case "es":
+        return `Contado desde el ${date2}.`;
+      case "fr":
+        return `Compté depuis le ${date2}.`;
+      case "ja":
+        return `${date2} から集計しています。`;
+      case "ko":
+        return `${date2}부터 집계했어요.`;
+      case "pl":
+        return `Liczone od ${date2}.`;
+      case "pt-BR":
+        return `Contado desde ${date2}.`;
+      case "ru":
+        return `Подсчёт с ${date2}.`;
+      case "vi":
+        return `Đếm từ ${date2}.`;
+      case "zh-Hans":
+        return `统计始于 ${date2}。`;
+      case "zh-Hant":
+        return `統計始於 ${date2}。`;
+      case "en-XA":
+        return `[Çöûñţéð šîñçé ${date2}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Counted since ‬${date2}‮.‬`;
+    }
+    return `Counted since ${date2}.`;
+  }
+  function settingsUsageToolsTask(input2) {
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهمة: ${task}`;
+      case "cs":
+        return `Úkol: ${task}`;
+      case "de":
+        return `Aufgabe: ${task}`;
+      case "es":
+        return `Tarea: ${task}`;
+      case "fr":
+        return `Tâche : ${task}`;
+      case "ja":
+        return `タスク：${task}`;
+      case "ko":
+        return `작업: ${task}`;
+      case "pl":
+        return `Zadanie: ${task}`;
+      case "pt-BR":
+        return `Tarefa: ${task}`;
+      case "ru":
+        return `Задача: ${task}`;
+      case "vi":
+        return `Tác vụ: ${task}`;
+      case "zh-Hans":
+        return `任务：${task}`;
+      case "zh-Hant":
+        return `任務：${task}`;
+      case "en-XA":
+        return `[Ţášķ: ${task} ~~]`;
+      case "ar-XB":
+        return `‮Task: ‬${task}`;
+    }
+    return `Task: ${task}`;
   }
   function settingsUsageTryAgain() {
     switch (currentLanguage()) {
@@ -376581,6 +378172,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUpdateChannelFollowsHere,
     settingsUpdateChannelFollowsHome,
     settingsUpdateChannelSetThere,
+    settingsUsageAdviceAsk,
+    settingsUsageAdviceChat,
+    settingsUsageAdviceChatNote,
+    settingsUsageAdviceFailing,
+    settingsUsageAdviceFailingDraft,
+    settingsUsageAdviceFailingNote,
+    settingsUsageAdviceHeading,
+    settingsUsageAdviceLegend,
+    settingsUsageAdviceModel,
+    settingsUsageAdviceModelAction,
+    settingsUsageAdviceModelNote,
+    settingsUsageAdviceNone,
+    settingsUsageAdviceShare,
+    settingsUsageAdviceTask,
+    settingsUsageAdviceTaskLimit,
+    settingsUsageAdviceTaskNote,
+    settingsUsageAdviceTaskTools,
+    settingsUsageAdviceTool,
+    settingsUsageAdviceToolDraft,
+    settingsUsageAdviceToolNote,
     settingsUsageAttributionRecorded,
     settingsUsageAttributionRequested,
     settingsUsageAttributionServed,
@@ -376770,12 +378381,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageReportsClaudeTo,
     settingsUsageReportsConnectionTo,
     settingsUsageReportsTo,
+    settingsUsageReread,
     settingsUsageScopeAll,
     settingsUsageScopeFirstmate,
     settingsUsageScopeOther,
     settingsUsageScopeTask,
+    settingsUsageSeeLess,
     settingsUsageSeeMore,
     settingsUsageShowAs,
+    settingsUsageSkillsList,
+    settingsUsageSkillsNone,
     settingsUsageSortHighestCost,
     settingsUsageSortLabel,
     settingsUsageSortNewest,
@@ -376792,11 +378407,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageTaskLeavesOutNoSplit,
     settingsUsageTaskNoTokens,
     settingsUsageTaskTokensPartial,
+    settingsUsageTaskToolsLabel,
     settingsUsageTaskUnpriced,
     settingsUsageTitle,
     settingsUsageToday,
     settingsUsageTodaySoFar,
     settingsUsageTokensRecorded,
+    settingsUsageToolCalls,
+    settingsUsageToolCallsFailed,
+    settingsUsageToolCommand,
+    settingsUsageToolEdit,
+    settingsUsageToolHelper,
+    settingsUsageToolRead,
+    settingsUsageToolSearch,
+    settingsUsageToolSkill,
+    settingsUsageToolWeb,
+    settingsUsageToolWrite,
+    settingsUsageToolsAllTasks,
+    settingsUsageToolsFailed,
+    settingsUsageToolsHeading,
+    settingsUsageToolsLead,
+    settingsUsageToolsList,
+    settingsUsageToolsNone,
+    settingsUsageToolsNoneYet,
+    settingsUsageToolsProject,
+    settingsUsageToolsSince,
+    settingsUsageToolsTask,
     settingsUsageTryAgain,
     settingsUsageUnitTokens,
     settingsUsageUnitUsd,
@@ -386029,6 +387665,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUpdateChannelFollowsHere": [],
     "settingsUpdateChannelFollowsHome": ["name"],
     "settingsUpdateChannelSetThere": ["name"],
+    "settingsUsageAdviceAsk": [],
+    "settingsUsageAdviceChat": [],
+    "settingsUsageAdviceChatNote": [],
+    "settingsUsageAdviceFailing": ["tool"],
+    "settingsUsageAdviceFailingDraft": ["tool"],
+    "settingsUsageAdviceFailingNote": ["calls", "failed"],
+    "settingsUsageAdviceHeading": [],
+    "settingsUsageAdviceLegend": [],
+    "settingsUsageAdviceModel": ["model"],
+    "settingsUsageAdviceModelAction": [],
+    "settingsUsageAdviceModelNote": [],
+    "settingsUsageAdviceNone": [],
+    "settingsUsageAdviceShare": ["percent"],
+    "settingsUsageAdviceTask": ["task"],
+    "settingsUsageAdviceTaskLimit": [],
+    "settingsUsageAdviceTaskNote": [],
+    "settingsUsageAdviceTaskTools": [],
+    "settingsUsageAdviceTool": ["tool"],
+    "settingsUsageAdviceToolDraft": ["tool"],
+    "settingsUsageAdviceToolNote": [],
     "settingsUsageAttributionRecorded": [],
     "settingsUsageAttributionRequested": [],
     "settingsUsageAttributionServed": [],
@@ -386218,12 +387874,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageReportsClaudeTo": ["host"],
     "settingsUsageReportsConnectionTo": ["host"],
     "settingsUsageReportsTo": ["host"],
+    "settingsUsageReread": ["percent"],
     "settingsUsageScopeAll": [],
     "settingsUsageScopeFirstmate": [],
     "settingsUsageScopeOther": [],
     "settingsUsageScopeTask": [],
+    "settingsUsageSeeLess": [],
     "settingsUsageSeeMore": [],
     "settingsUsageShowAs": [],
+    "settingsUsageSkillsList": [],
+    "settingsUsageSkillsNone": [],
     "settingsUsageSortHighestCost": [],
     "settingsUsageSortLabel": [],
     "settingsUsageSortNewest": [],
@@ -386240,11 +387900,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageTaskLeavesOutNoSplit": [],
     "settingsUsageTaskNoTokens": [],
     "settingsUsageTaskTokensPartial": [],
+    "settingsUsageTaskToolsLabel": ["task"],
     "settingsUsageTaskUnpriced": [],
     "settingsUsageTitle": [],
     "settingsUsageToday": [],
     "settingsUsageTodaySoFar": [],
     "settingsUsageTokensRecorded": ["tokens"],
+    "settingsUsageToolCalls": ["calls"],
+    "settingsUsageToolCallsFailed": ["calls", "failed"],
+    "settingsUsageToolCommand": [],
+    "settingsUsageToolEdit": [],
+    "settingsUsageToolHelper": [],
+    "settingsUsageToolRead": [],
+    "settingsUsageToolSearch": [],
+    "settingsUsageToolSkill": [],
+    "settingsUsageToolWeb": [],
+    "settingsUsageToolWrite": [],
+    "settingsUsageToolsAllTasks": [],
+    "settingsUsageToolsFailed": [],
+    "settingsUsageToolsHeading": [],
+    "settingsUsageToolsLead": [],
+    "settingsUsageToolsList": [],
+    "settingsUsageToolsNone": [],
+    "settingsUsageToolsNoneYet": [],
+    "settingsUsageToolsProject": [],
+    "settingsUsageToolsSince": ["date"],
+    "settingsUsageToolsTask": ["task"],
     "settingsUsageTryAgain": [],
     "settingsUsageUnitTokens": [],
     "settingsUsageUnitUsd": [],
@@ -409897,6 +411578,14 @@ ${startersHtml()}`;
     path: string(),
     custom: boolean()
   });
+  const toolSpendSchema = object({
+    /** The app tool a shell command line ran, when the call was one. */
+    tool: string().optional(),
+    /** The skill the call opened. */
+    skill: string().optional(),
+    /** Estimated tokens of the arguments the model wrote and the answer it read. */
+    tokens: number()
+  });
   const accountHoldSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
@@ -410190,6 +411879,8 @@ ${startersHtml()}`;
       isError: boolean(),
       /** Usage reported by model-powered tool work, separate from a conversational turn. */
       usage: usageSchema.optional(),
+      /** What the call put in the conversation (docs/usage.md, "Tools and skills"). */
+      spend: toolSpendSchema.optional(),
       observed: observedSchema
     }),
     object({
@@ -414967,6 +416658,36 @@ ${startersHtml()}`;
     /** Finished tasks from one window before `since`, oldest closed first. */
     tasks: array(usageTaskCostSchema)
   });
+  const usageToolsQuerySchema = strictObject({
+    period: usagePeriodSchema,
+    scope: usageScopeSchema,
+    /** One project's task work, by its id. */
+    project: string().min(1).optional(),
+    /** One task's own work, by its key. */
+    task: string().min(1).optional()
+  });
+  const usageToolSchema = object({
+    /** The tool's name as recorded, or the skill's. */
+    name: string(),
+    calls: number(),
+    failed: number(),
+    /** Estimated tokens its calls and their answers put in the conversations. */
+    tokens: number(),
+    /** Its estimated part of its tasks' known cost in USD; null when none was priced. */
+    cost: number().nullable()
+  });
+  object({
+    query: usageToolsQuerySchema,
+    /** The local date of the first tool call ever recorded, YYYY-MM-DD; null before one. */
+    since: string().nullable(),
+    calls: number(),
+    /** The most tokens first, at most `USAGE_TOOLS_MAX`. */
+    tools: array(usageToolSchema),
+    /** The skills opened, also counted in the tools that opened them. */
+    skills: array(usageToolSchema),
+    /** The new tokens (input, output, cache write) of the tasks that made these calls. */
+    newTokens: number()
+  });
   const USAGE_WRAPPED_PERIODS = ["year", "30d", "all"];
   const usageWrappedQuerySchema = strictObject({
     period: _enum(USAGE_WRAPPED_PERIODS)
@@ -415228,6 +416949,17 @@ ${startersHtml()}`;
       },
       // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
       description: "Each task finished in a period, and in the week before it, with what it and its reviews spent in tokens and estimated dollars."
+    }),
+    "usage.tools": entry({
+      channel: "inf:usage:tools",
+      args: usageToolsQuerySchema,
+      toRequest: (args) => [args],
+      invalidate: {
+        events: (event) => event.type === "turn_end",
+        pushes: ["inf:tasks", "inf:tasks:delta"]
+      },
+      // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+      description: "Each tool and skill used in a period, for all work, one project (its id) or one task (its key): calls, failed calls, and estimated tokens and dollars. No provider bills a tool call, so both are estimates."
     }),
     // Usage's Wrapped numbers also count answered cards and merged changes,
     // so a card's answer re-reads them too.

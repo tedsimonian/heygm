@@ -285,7 +285,12 @@ It counts every AI client the same way, over all work, one project (by its id) o
 
 - **What is counted.**
   A finished call's `tool_end` carries `spend` (`src/shared/toolSpend.ts`): the tool, the skill it opened and an estimated size, never its arguments or its answer.
-  The Pi, Claude and Antigravity normalizers and the first mate's own commands make it with `callSpend` and `answeredSpend` (`src/core/session/toolSpend.ts`), and the home adds it to `tool_days`, one row per local day, task, tool and skill.
+  The Pi,
+  Claude and Antigravity normalizers and the first mate's own commands make it with `callSpend` and `answeredSpend` (`src/core/session/toolSpend.ts`),
+  and the home adds it to `tool_days`,
+  one row per local day,
+  task,
+  tool and skill.
   A call another call made is not counted, since its answer never reaches the conversation.
 - **Its tokens are an estimate.**
   No provider bills or measures a tool call by itself.
@@ -522,7 +527,11 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
 - `src/core/pi/piEvents.test.ts`: the listed-prices estimate and its split, and no cost for a model with no listed prices.
 - `src/core/storage/usageDays.test.ts`: one daily row per day, task and model; records written after a fold, by this writer or straight into the ledger, answer as a full recount does for every period; a changed time zone counts the days again.
 - `src/core/storage/usageStore.test.ts`: one row per served model; the summary reconciles days, models and where it went to one total, names models and places, groups by project and saved kind, counts finished work, filters, and answers an empty ledger; recent tasks in order, ties, limits, the period and each category's reporting; cost per task with its reviews and what sits under them, the week before the period, unpriced and silent tasks.
-- `src/core/session/toolSpend.test.ts`, `src/core/claude/claudeToolSpend.test.ts` and `src/core/pi/piToolSpend.test.ts`: a call's size, the skill it opened, and a skill's text that comes after its answer.
+- `src/core/session/toolSpend.test.ts`,
+  `src/core/claude/claudeToolSpend.test.ts` and `src/core/pi/piToolSpend.test.ts`:
+  a call's size,
+  the skill it opened,
+  and a skill's text that comes after its answer.
 - `src/core/storage/toolSpends.test.ts`: tools and skills summed, their part of a task's cost, and each filter.
 - `src/shared/usageAdvice.test.ts`: each thing that stands out, the ones too small to name, and three at most.
 - `src/renderer/src/settings/UsageTools.test.tsx`: the names, the rows, the empty and failed states, and the advice with its buttons.
