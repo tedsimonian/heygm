@@ -2792,6 +2792,12 @@ public enum PhoneMessages {
     public static func `gameLookTitle`() -> String { PhoneWords.format("gameLookTitle", []) }
     public static func `gameLookWhy`() -> String { PhoneWords.format("gameLookWhy", []) }
     public static func `gameLoopWhy`() -> String { PhoneWords.format("gameLoopWhy", []) }
+    public static func `gameMapAgain`() -> String { PhoneWords.format("gameMapAgain", []) }
+    public static func `gameMapHere`() -> String { PhoneWords.format("gameMapHere", []) }
+    public static func `gameMapHide`() -> String { PhoneWords.format("gameMapHide", []) }
+    public static func `gameMapLater`() -> String { PhoneWords.format("gameMapLater", []) }
+    public static func `gameMapShow`() -> String { PhoneWords.format("gameMapShow", []) }
+    public static func `gameMapTitle`() -> String { PhoneWords.format("gameMapTitle", []) }
     public static func `gameMissingNote`() -> String { PhoneWords.format("gameMissingNote", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
@@ -13586,6 +13592,12 @@ extension PhoneWords {
         "gameLookTitle": [],
         "gameLookWhy": [],
         "gameLoopWhy": [],
+        "gameMapAgain": [],
+        "gameMapHere": [],
+        "gameMapHide": [],
+        "gameMapLater": [],
+        "gameMapShow": [],
+        "gameMapTitle": [],
         "gameMissingNote": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],

@@ -2683,6 +2683,12 @@
 "gameLookTitle" = "Jest płaska czy ma głębię?";
 "gameLookWhy" = "Płaskie gry rysuje się szybciej. Gry z głębią potrzebują modeli.";
 "gameLoopWhy" = "Po każdym demo zmień plan, jeśli trzeba, i zbuduj następną część. Idź dalej, gdy cała gra jest zbudowana.";
+"gameMapAgain" = "Po każdym demo zbuduj następną część.";
+"gameMapHere" = "Jesteś tutaj";
+"gameMapHide" = "Ukryj mapę";
+"gameMapLater" = "Będzie później";
+"gameMapShow" = "Pokaż mapę";
+"gameMapTitle" = "Droga do twojej gry";
 "gameMissingNote" = "Możesz iść dalej. To, czego brakuje, zostaje oznaczone, żeby dało się do tego wrócić.";
 "gameMultiplayerNote" = "Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.";
 "gameMyPick" = "Moja propozycja";

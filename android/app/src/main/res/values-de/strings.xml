@@ -3102,6 +3102,12 @@
     <string name="gameLookTitle">Ist es flach oder hat es Tiefe?</string>
     <string name="gameLookWhy">Flache Spiele sind schneller gezeichnet. Spiele mit Tiefe brauchen Modelle.</string>
     <string name="gameLoopWhy">Ändere nach jeder Demo den Plan, wenn nötig, und bau dann den nächsten Teil. Geh weiter, wenn das ganze Spiel gebaut ist.</string>
+    <string name="gameMapAgain">Bau nach jeder Demo den nächsten Teil.</string>
+    <string name="gameMapHere">Du bist hier</string>
+    <string name="gameMapHide">Karte ausblenden</string>
+    <string name="gameMapLater">Kommt später</string>
+    <string name="gameMapShow">Karte zeigen</string>
+    <string name="gameMapTitle">Der Weg zu deinem Spiel</string>
     <string name="gameMissingNote">Du kannst weitermachen. Was fehlt, bleibt markiert, damit du darauf zurückkommen kannst.</string>
     <string name="gameMultiplayerNote">Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.</string>
     <string name="gameMyPick">Mein Tipp</string>

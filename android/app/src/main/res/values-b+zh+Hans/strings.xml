@@ -2998,6 +2998,12 @@
     <string name="gameLookTitle">是平面的，还是有纵深？</string>
     <string name="gameLookWhy">平面游戏画起来更快。有纵深的游戏需要模型。</string>
     <string name="gameLoopWhy">每次演示之后，需要的话就修改计划，然后做下一部分。整个游戏做好之后再往前走。</string>
+    <string name="gameMapAgain">每次演示之后，做下一部分。</string>
+    <string name="gameMapHere">你在这里</string>
+    <string name="gameMapHide">隐藏地图</string>
+    <string name="gameMapLater">稍后</string>
+    <string name="gameMapShow">显示地图</string>
+    <string name="gameMapTitle">通往你的游戏之路</string>
     <string name="gameMissingNote">你可以继续。缺少的部分会保留标记，方便你以后回来。</string>
     <string name="gameMultiplayerNote">和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。</string>
     <string name="gameMyPick">我的推荐</string>

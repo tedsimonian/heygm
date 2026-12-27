@@ -3206,6 +3206,12 @@
     <string name="gameLookTitle">¿Es plano o tiene profundidad?</string>
     <string name="gameLookWhy">Los juegos planos se dibujan más rápido. Los que tienen profundidad necesitan modelos.</string>
     <string name="gameLoopWhy">Después de cada demo, cambia el plan si hace falta y construye la siguiente parte. Continúa cuando el juego entero esté construido.</string>
+    <string name="gameMapAgain">Después de cada demo, construye la siguiente parte.</string>
+    <string name="gameMapHere">Estás aquí</string>
+    <string name="gameMapHide">Ocultar el mapa</string>
+    <string name="gameMapLater">Más adelante</string>
+    <string name="gameMapShow">Mostrar el mapa</string>
+    <string name="gameMapTitle">El camino hacia tu juego</string>
     <string name="gameMissingNote">Puedes seguir. Lo que falta queda marcado para que puedas volver.</string>
     <string name="gameMultiplayerNote">Jugar en línea con otras personas es mucho más difícil de construir. Para un primer juego, empieza en solitario o en una sola pantalla.</string>
     <string name="gameMyPick">Mi elección</string>

@@ -3102,6 +3102,12 @@
     <string name="gameLookTitle">Is it flat or does it have depth?</string>
     <string name="gameLookWhy">Flat games are quicker to draw. Games with depth need models.</string>
     <string name="gameLoopWhy">After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.</string>
+    <string name="gameMapAgain">After each demo, build the next part.</string>
+    <string name="gameMapHere">You are here</string>
+    <string name="gameMapHide">Hide the map</string>
+    <string name="gameMapLater">Comes later</string>
+    <string name="gameMapShow">Show the map</string>
+    <string name="gameMapTitle">The way to your game</string>
     <string name="gameMissingNote">You can go on. What is missing stays marked, so you can come back to it.</string>
     <string name="gameMultiplayerNote">Playing with others online is much harder to build. For a first game, start alone or on one screen.</string>
     <string name="gameMyPick">My pick</string>

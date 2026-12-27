@@ -2998,6 +2998,12 @@
     <string name="gameLookTitle">Trò chơi phẳng hay có chiều sâu?</string>
     <string name="gameLookWhy">Trò chơi phẳng vẽ nhanh hơn. Trò chơi có chiều sâu cần mô hình.</string>
     <string name="gameLoopWhy">Sau mỗi bản demo, sửa kế hoạch nếu cần rồi làm phần tiếp theo. Đi tiếp khi cả trò chơi đã làm xong.</string>
+    <string name="gameMapAgain">Sau mỗi bản demo, hãy làm phần tiếp theo.</string>
+    <string name="gameMapHere">Bạn đang ở đây</string>
+    <string name="gameMapHide">Ẩn bản đồ</string>
+    <string name="gameMapLater">Đến sau</string>
+    <string name="gameMapShow">Hiện bản đồ</string>
+    <string name="gameMapTitle">Con đường đến trò chơi của bạn</string>
     <string name="gameMissingNote">Bạn có thể đi tiếp. Phần còn thiếu vẫn được đánh dấu để bạn quay lại sau.</string>
     <string name="gameMultiplayerNote">Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.</string>
     <string name="gameMyPick">Gợi ý của tôi</string>

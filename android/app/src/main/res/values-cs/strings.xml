@@ -3310,6 +3310,12 @@
     <string name="gameLookTitle">Je plochá, nebo má hloubku?</string>
     <string name="gameLookWhy">Ploché hry se kreslí rychleji. Hry s hloubkou potřebují modely.</string>
     <string name="gameLoopWhy">Po každém demu upravte plán, když je potřeba, a postavte další část. Pokračujte, až bude celá hra postavená.</string>
+    <string name="gameMapAgain">Po každém demu postavte další část.</string>
+    <string name="gameMapHere">Jste tady</string>
+    <string name="gameMapHide">Skrýt mapu</string>
+    <string name="gameMapLater">Přijde později</string>
+    <string name="gameMapShow">Zobrazit mapu</string>
+    <string name="gameMapTitle">Cesta k vaší hře</string>
     <string name="gameMissingNote">Můžete pokračovat. Co chybí, zůstane označené, abyste se k tomu mohli vrátit.</string>
     <string name="gameMultiplayerNote">Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.</string>
     <string name="gameMyPick">Můj tip</string>

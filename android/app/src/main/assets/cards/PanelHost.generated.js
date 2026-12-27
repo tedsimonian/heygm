@@ -107340,6 +107340,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `After each demo, change the plan if you need to, then build the next part. Go on when the whole game is built.`;
   }
+  function gameMapAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد كل عرض تجريبي، ابنِ الجزء التالي.`;
+      case "cs":
+        return `Po každém demu postavte další část.`;
+      case "de":
+        return `Bau nach jeder Demo den nächsten Teil.`;
+      case "es":
+        return `Después de cada demo, construye la siguiente parte.`;
+      case "fr":
+        return `Après chaque démo, construisez la partie suivante.`;
+      case "ja":
+        return `デモのたびに、次の部分を作ります。`;
+      case "ko":
+        return `데모가 끝날 때마다 다음 부분을 만들어요.`;
+      case "pl":
+        return `Po każdym demo zbuduj następną część.`;
+      case "pt-BR":
+        return `Depois de cada demo, construa a próxima parte.`;
+      case "ru":
+        return `После каждого демо делайте следующую часть.`;
+      case "vi":
+        return `Sau mỗi bản demo, hãy làm phần tiếp theo.`;
+      case "zh-Hans":
+        return `每次演示之后，做下一部分。`;
+      case "zh-Hant":
+        return `每次試玩之後，做下一部分。`;
+      case "en-XA":
+        return `[Åƒţéŕ éáçĥ ðéɱö, ƀûîļð ţĥé ñéẋţ þáŕţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After each demo, build the next part.‬`;
+    }
+    return `After each demo, build the next part.`;
+  }
+  function gameMapHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت هنا`;
+      case "cs":
+        return `Jste tady`;
+      case "de":
+        return `Du bist hier`;
+      case "es":
+        return `Estás aquí`;
+      case "fr":
+        return `Vous êtes ici`;
+      case "ja":
+        return `現在地`;
+      case "ko":
+        return `현재 위치`;
+      case "pl":
+        return `Jesteś tutaj`;
+      case "pt-BR":
+        return `Você está aqui`;
+      case "ru":
+        return `Вы здесь`;
+      case "vi":
+        return `Bạn đang ở đây`;
+      case "zh-Hans":
+        return `你在这里`;
+      case "zh-Hant":
+        return `你在這裡`;
+      case "en-XA":
+        return `[Ýöû áŕé ĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `‮You are here‬`;
+    }
+    return `You are here`;
+  }
+  function gameMapHide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء الخريطة`;
+      case "cs":
+        return `Skrýt mapu`;
+      case "de":
+        return `Karte ausblenden`;
+      case "es":
+        return `Ocultar el mapa`;
+      case "fr":
+        return `Masquer la carte`;
+      case "ja":
+        return `マップを隠す`;
+      case "ko":
+        return `지도 숨기기`;
+      case "pl":
+        return `Ukryj mapę`;
+      case "pt-BR":
+        return `Ocultar o mapa`;
+      case "ru":
+        return `Скрыть карту`;
+      case "vi":
+        return `Ẩn bản đồ`;
+      case "zh-Hans":
+        return `隐藏地图`;
+      case "zh-Hant":
+        return `隱藏地圖`;
+      case "en-XA":
+        return `[Ĥîðé ţĥé ɱáþ ~~~~]`;
+      case "ar-XB":
+        return `‮Hide the map‬`;
+    }
+    return `Hide the map`;
+  }
+  function gameMapLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يأتي لاحقًا`;
+      case "cs":
+        return `Přijde později`;
+      case "de":
+        return `Kommt später`;
+      case "es":
+        return `Más adelante`;
+      case "fr":
+        return `Plus tard`;
+      case "ja":
+        return `あとで`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Będzie później`;
+      case "pt-BR":
+        return `Vem depois`;
+      case "ru":
+        return `Будет позже`;
+      case "vi":
+        return `Đến sau`;
+      case "zh-Hans":
+        return `稍后`;
+      case "zh-Hant":
+        return `稍後`;
+      case "en-XA":
+        return `[Çöɱéš ļáţéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Comes later‬`;
+    }
+    return `Comes later`;
+  }
+  function gameMapShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار الخريطة`;
+      case "cs":
+        return `Zobrazit mapu`;
+      case "de":
+        return `Karte zeigen`;
+      case "es":
+        return `Mostrar el mapa`;
+      case "fr":
+        return `Afficher la carte`;
+      case "ja":
+        return `マップを表示`;
+      case "ko":
+        return `지도 보기`;
+      case "pl":
+        return `Pokaż mapę`;
+      case "pt-BR":
+        return `Mostrar o mapa`;
+      case "ru":
+        return `Показать карту`;
+      case "vi":
+        return `Hiện bản đồ`;
+      case "zh-Hans":
+        return `显示地图`;
+      case "zh-Hant":
+        return `顯示地圖`;
+      case "en-XA":
+        return `[Šĥöŵ ţĥé ɱáþ ~~~~]`;
+      case "ar-XB":
+        return `‮Show the map‬`;
+    }
+    return `Show the map`;
+  }
+  function gameMapTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الطريق إلى لعبتك`;
+      case "cs":
+        return `Cesta k vaší hře`;
+      case "de":
+        return `Der Weg zu deinem Spiel`;
+      case "es":
+        return `El camino hacia tu juego`;
+      case "fr":
+        return `Le chemin vers votre jeu`;
+      case "ja":
+        return `ゲーム完成までの道`;
+      case "ko":
+        return `게임을 완성하는 길`;
+      case "pl":
+        return `Droga do twojej gry`;
+      case "pt-BR":
+        return `O caminho até o seu jogo`;
+      case "ru":
+        return `Путь к вашей игре`;
+      case "vi":
+        return `Con đường đến trò chơi của bạn`;
+      case "zh-Hans":
+        return `通往你的游戏之路`;
+      case "zh-Hant":
+        return `通往你的遊戲之路`;
+      case "en-XA":
+        return `[Ţĥé ŵáý ţö ýöûŕ ĝáɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮The way to your game‬`;
+    }
+    return `The way to your game`;
+  }
   function gameMissingNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -369169,6 +369379,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLookTitle,
     gameLookWhy,
     gameLoopWhy,
+    gameMapAgain,
+    gameMapHere,
+    gameMapHide,
+    gameMapLater,
+    gameMapShow,
+    gameMapTitle,
     gameMissingNote,
     gameMultiplayerNote,
     gameMyPick,
@@ -378548,6 +378764,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLookTitle": [],
     "gameLookWhy": [],
     "gameLoopWhy": [],
+    "gameMapAgain": [],
+    "gameMapHere": [],
+    "gameMapHide": [],
+    "gameMapLater": [],
+    "gameMapShow": [],
+    "gameMapTitle": [],
     "gameMissingNote": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],

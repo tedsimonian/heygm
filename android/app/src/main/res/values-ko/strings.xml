@@ -2998,6 +2998,12 @@
     <string name="gameLookTitle">평면인가요, 깊이가 있나요?</string>
     <string name="gameLookWhy">평면 게임은 더 빨리 그릴 수 있어요. 깊이가 있는 게임은 모델이 필요해요.</string>
     <string name="gameLoopWhy">데모가 끝날 때마다 필요하면 계획을 고치고 다음 부분을 만들어요. 게임 전체가 만들어지면 넘어가세요.</string>
+    <string name="gameMapAgain">데모가 끝날 때마다 다음 부분을 만들어요.</string>
+    <string name="gameMapHere">현재 위치</string>
+    <string name="gameMapHide">지도 숨기기</string>
+    <string name="gameMapLater">나중에</string>
+    <string name="gameMapShow">지도 보기</string>
+    <string name="gameMapTitle">게임을 완성하는 길</string>
     <string name="gameMissingNote">계속 진행해도 돼요. 빠진 것은 표시로 남아 있어서 나중에 돌아올 수 있어요.</string>
     <string name="gameMultiplayerNote">온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.</string>
     <string name="gameMyPick">추천</string>

@@ -2683,6 +2683,12 @@
 "gameLookTitle" = "Trò chơi phẳng hay có chiều sâu?";
 "gameLookWhy" = "Trò chơi phẳng vẽ nhanh hơn. Trò chơi có chiều sâu cần mô hình.";
 "gameLoopWhy" = "Sau mỗi bản demo, sửa kế hoạch nếu cần rồi làm phần tiếp theo. Đi tiếp khi cả trò chơi đã làm xong.";
+"gameMapAgain" = "Sau mỗi bản demo, hãy làm phần tiếp theo.";
+"gameMapHere" = "Bạn đang ở đây";
+"gameMapHide" = "Ẩn bản đồ";
+"gameMapLater" = "Đến sau";
+"gameMapShow" = "Hiện bản đồ";
+"gameMapTitle" = "Con đường đến trò chơi của bạn";
 "gameMissingNote" = "Bạn có thể đi tiếp. Phần còn thiếu vẫn được đánh dấu để bạn quay lại sau.";
 "gameMultiplayerNote" = "Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.";
 "gameMyPick" = "Gợi ý của tôi";
