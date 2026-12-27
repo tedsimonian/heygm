@@ -6,7 +6,7 @@
       "area": "other",
       "title": "See and change your game's systems on boards",
       "body": "Ask your GM for a board, and one part of your game gets its own screen: powers as cards, a skill tree you can drag and join, a level curve, drop chances or a map to paint. What you change there changes your game's own files, and helpers at work are told.",
-      "noPicture": "The pictures are in the pull request.",
+      "noPicture": "No picture is kept in the repository yet.",
       "noDocsSite": "The docs site here is the original app's and is not published.",
       "provenance": {
         "origin": "change"
