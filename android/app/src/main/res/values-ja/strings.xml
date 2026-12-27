@@ -976,6 +976,10 @@
     <string name="cardConsentKeeps">保存</string>
     <string name="cardConsentKeepsLittle">独自のデータを少し</string>
     <string name="cardConsentKeepsUpTo">最大 %1$s の独自データ</string>
+    <string name="cardConsentLeavesOut">取り込まないもの</string>
+    <string name="cardConsentLeavesOutFiles">HeyGM が受け付けない種類のファイル: %1$s</string>
+    <string name="cardConsentLeavesOutParts">ほかのツール専用の部分: %1$s</string>
+    <string name="cardConsentLeavesOutSkills">HeyGM で使えないスキル: %1$s</string>
     <string name="cardConsentListed">コミュニティでの掲載名：%1$s、バージョン %2$s</string>
     <string name="cardConsentListedGuidance">GMと乗組員がこのガイダンスに従います。</string>
     <string name="cardConsentMoves">操作</string>
@@ -985,6 +989,8 @@
     <string name="cardConsentNothingOfYours">あなたのデータはなし</string>
     <string name="cardConsentPanelNote">アプリ内で独自のコードを実行せず、%1$sの外には何も送りません。</string>
     <string name="cardConsentPanelNoteThrough">アプリ内で独自のコードを実行せず、これらの連携を通す場合を除き、%1$sの外には何も送りません。</string>
+    <string name="cardConsentPrograms">プログラム</string>
+    <string name="cardConsentProgramsNote">HeyGM がプログラムを自動で起動することはありませんが、スキルの指示で乗組員が実行することがあります。作者を信頼できる場合だけ追加してください。</string>
     <string name="cardConsentReaches">適用範囲</string>
     <string name="cardConsentReachesAll">すべてのプロジェクトと個人ワークスペース</string>
     <string name="cardConsentReachesNamed">指定されたプロジェクト</string>
@@ -1001,6 +1007,13 @@
     <plurals name="cardConsentShowsPanels">
         <item quantity="other">表示するパネル</item>
     </plurals>
+    <string name="cardConsentSkills">スキル</string>
+    <string name="cardConsentSkillsAlready">同じ名前のスキルがすでにあり、今あるものが引き続き使われます: %1$s</string>
+    <string name="cardConsentTokens">トークン</string>
+    <string name="cardConsentTokensHigh">これは多めです。必要なスキルだけを追加すると安く済みます。</string>
+    <string name="cardConsentTokensValue">乗組員が作業を始めるたびに約 %1$s（スキルを使わなくても）</string>
+    <string name="cardConsentTools">外部ツール</string>
+    <string name="cardConsentToolsList">%1$s。HeyGM が自動で接続することはありません。使いたいものを「設定 → 連携」で追加してください。</string>
     <string name="cardConsentTurnBackOn">あとでオンに戻せます。</string>
     <string name="cardConsentTurnsOff">オフにする</string>
     <string name="cardConsentTurnsOffInProject">これがオンの間、%1$s のタスクに限ります。</string>
@@ -8880,6 +8893,14 @@
     <string name="settingsPlaceWordsStopCommand">終了, 停止, シャットダウン, バックグラウンド</string>
     <string name="settingsPlaceWordsTheme">ダーク, ライト, モード, 色</string>
     <string name="settingsPlaceWordsUpdateChannel">アルファ, 安定版, ベータ, アップデート</string>
+    <string name="settingsPluginsAdd">スキルやプラグインを追加</string>
+    <string name="settingsPluginsAddButton">確認する</string>
+    <string name="settingsPluginsAddField">Web アドレスまたはフォルダ</string>
+    <string name="settingsPluginsAddHelp">Web アドレス、または GM がいるコンピューターにあるフォルダの完全なパスを貼り付けてください。HeyGM が確認して内容を示し、あなたが承認するまで何も追加しません。</string>
+    <string name="settingsPluginsAsked">確認しました。ホームのカードで回答してください。</string>
+    <string name="settingsPluginsNotAdded">何も追加されませんでした。%1$s</string>
+    <string name="settingsPluginsUnread">Web アドレス、GitHub の owner/repository、またはフォルダの完全なパスを入力してください。</string>
+    <string name="settingsPluginsUpdated">更新しました。新しいバージョンが新たに求めるものはありません。</string>
     <string name="settingsPolicyAddress">ポリシーのアドレス</string>
     <string name="settingsPolicyAddressAnswered">最後の応答 %1$s。</string>
     <string name="settingsPolicyAddressApplied">適用中</string>

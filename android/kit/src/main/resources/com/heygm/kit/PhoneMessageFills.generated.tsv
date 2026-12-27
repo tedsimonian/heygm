@@ -882,6 +882,10 @@ cardConsentGuidanceOnly
 cardConsentKeeps		
 cardConsentKeepsLittle		
 cardConsentKeepsUpTo	size	
+cardConsentLeavesOut		
+cardConsentLeavesOutFiles	list	
+cardConsentLeavesOutParts	list	
+cardConsentLeavesOutSkills	list	
 cardConsentListed	listing,version	
 cardConsentListedGuidance		
 cardConsentMoves		
@@ -891,6 +895,8 @@ cardConsentMovesValue
 cardConsentNothingOfYours		
 cardConsentPanelNote	here	
 cardConsentPanelNoteThrough	here	
+cardConsentPrograms		
+cardConsentProgramsNote		
 cardConsentReaches		
 cardConsentReachesAll		
 cardConsentReachesNamed		
@@ -901,6 +907,13 @@ cardConsentReadsNothing
 cardConsentRunbookPanels	count,here	count
 cardConsentRunbookPanelsThrough	count,here	count
 cardConsentShowsPanels	count	count
+cardConsentSkills		
+cardConsentSkillsAlready	list	
+cardConsentTokens		
+cardConsentTokensHigh		
+cardConsentTokensValue	amount	
+cardConsentTools		
+cardConsentToolsList	list	
 cardConsentTurnBackOn		
 cardConsentTurnsOff		
 cardConsentTurnsOffInProject	project	
@@ -8304,6 +8317,14 @@ settingsPlaceWordsStartAtLogin
 settingsPlaceWordsStopCommand		
 settingsPlaceWordsTheme		
 settingsPlaceWordsUpdateChannel		
+settingsPluginsAdd		
+settingsPluginsAddButton		
+settingsPluginsAddField		
+settingsPluginsAddHelp		
+settingsPluginsAsked		
+settingsPluginsNotAdded	reason	
+settingsPluginsUnread		
+settingsPluginsUpdated		
 settingsPolicyAddress		
 settingsPolicyAddressAnswered	when	
 settingsPolicyAddressApplied		

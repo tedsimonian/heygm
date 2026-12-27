@@ -691,6 +691,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:project-panels:apply", () =>
           invoke("inf:settings:project-panels:apply", id, commit),
         ),
+      addPlugin: (typed) =>
+        readableRequest("inf:settings:runbooks:add", () =>
+          invoke("inf:settings:runbooks:add", typed),
+        ),
       removeRunbook: (id) =>
         readableRequest("inf:settings:runbooks:remove", () =>
           invoke("inf:settings:runbooks:remove", id),
