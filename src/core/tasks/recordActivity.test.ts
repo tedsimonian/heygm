@@ -156,7 +156,7 @@ describe("the record's condensed activity", () => {
         [event("steered", text, { via: CREWMATE_TAB_VIA, cardId: null, words }, "captain")],
         label,
       ).map((row) => row.text),
-    ).toEqual(["You told the crewmate: keep the toggle reachable with Tab"]);
+    ).toEqual(["You told the helper: keep the toggle reachable with Tab"]);
   });
 
   it("names the panel a move came from, when a panel made it on the captain's click (FI3-1014 piece 4)", () => {
@@ -462,11 +462,8 @@ describe("the record's condensed activity", () => {
         }),
       ]),
     ).toEqual([
-      ["steered", "The app held a review handoff at 428104b until the crewmate could take it."],
-      [
-        "steered",
-        "Review round 1 at 428104b found 1 thing to fix; the app sent it to the crewmate.",
-      ],
+      ["steered", "The app held a review handoff at 428104b until the helper could take it."],
+      ["steered", "Review round 1 at 428104b found 1 thing to fix; the app sent it to the helper."],
     ]);
   });
 
@@ -688,11 +685,11 @@ describe("the record's own event lines in the window's language", () => {
       expect(french(rows)).toEqual([
         `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
         "crewmate 12 a démarré avec Claude Opus 5.5.",
-        "Un équipier a démarré.",
-        `Vous avez dit à l’équipier${NBSP}: Check the Linux build too.`,
+        "Un assistant a démarré.",
+        `Vous avez dit à l’assistant${NBSP}: Check the Linux build too.`,
         "Passage de Claude Opus 5.5 à Claude Sonnet 5.5.",
         `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster?`,
-        `L’équipier a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
+        `L’assistant a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
         `Le GM a répondu sous une carte${NBSP}: Merge the flush first.`,
         "Demande de tirage #612 ouverte.",
         "Demande de tirage #612 fusionnée.",

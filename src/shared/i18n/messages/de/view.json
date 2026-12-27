@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Diese Kopie wird am Computer selbst aktualisiert, nicht aus der Ferne.",
   "viewHomeUpdateButton": "{name} aktualisieren",
   "viewHomeUpdateConfirmJobs": "Hintergrundjobs, die beim Neustart enden: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Dort führt gerade kein Crewmitglied Arbeit aus.",
+  "viewHomeUpdateConfirmNoTasks": "Dort führt gerade kein Helfer Arbeit aus.",
   "viewHomeUpdateConfirmNoUndo": "Startet die neue Version nicht, muss jemand an {name} sein. Von hier lässt es sich nicht rückgängig machen.",
   "viewHomeUpdateConfirmTasks": "Laufende Arbeit wird zuerst beendet und nach dem Neustart fortgesetzt: {tasks}.",
   "viewHomeUpdateConfirmTitle": "{name} auf {version} aktualisieren?",

@@ -338,7 +338,7 @@
   "devicesPressJobRemove": "Olvidar es solo para un trabajo cuya eliminación no terminó. Quita este en su lugar.",
   "devicesPressNoCopies": "Tu GM no puede guardar una copia en otra computadora ahora.",
   "devicesPressNothing": "No se cambió nada",
-  "devicesPressSchedulerOff": "Las ejecuciones pesadas de tu tripulación empiezan allí de inmediato en lugar de esperar su turno.",
+  "devicesPressSchedulerOff": "Las ejecuciones pesadas de tus ayudantes empiezan allí de inmediato en lugar de esperar su turno.",
   "devicesPressSchedulerOnTitle": "¿Activar el Programador de recursos del sistema en {device}?",
   "devicesReachAskAgain": "Luego vuelve a pedirlo.",
   "devicesReachCheck": "Revisa su dirección y que esté encendida. Ambas computadoras necesitan la misma red o red privada, como Tailscale.",

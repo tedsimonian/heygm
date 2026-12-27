@@ -246,7 +246,7 @@ export function AutomationTab() {
             />
           )}
           {/* Nothing picked, or the picked rule is gone: a one-time rule leaves once it ran. */}
-          {selected !== "new" && !current && (
+          {selected !== "new" && !current && !!rules?.length && (
             <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
               {m.settingsAutomationPickOne()}
             </div>

@@ -129,7 +129,7 @@ export function joinAtRefusalWords(
 ): string {
   switch (refused) {
     case "not-an-address":
-      return `That is not an address to reach a ${COMPUTER.one} at, such as kun@studio, with a port from 1 to 65535 or none.`;
+      return `That is not an address to reach a ${COMPUTER.one} at, such as you@studio, with a port from 1 to 65535 or none.`;
     case "not-open":
       return `HeyGM is not open on ${address}. Open it there, then try again.`;
     case "too-old":

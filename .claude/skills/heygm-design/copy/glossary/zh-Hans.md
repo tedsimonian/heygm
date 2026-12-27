@@ -11,7 +11,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 
 | English | Simplified Chinese | Note |
 | --- | --- | --- |
-| a crewmate's notes | 船员的笔记 | Used instead of session log. |
+| a helper's notes | 助手的笔记 | Used instead of session log. |
 | a panel by <name> | 由 <name> 制作的面板 | Used instead of plugin or extension. |
 | A phone (the item under Devices) | “一部手机” |  |
 | a stronger model | 更强的模型 | Used instead of escalation. |
@@ -30,13 +30,13 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Always allowed (a secret's or an integration action's setting) | “始终允许” | Quoted mid-sentence; the status line writes it bare. |
 | Always use | 始终使用 | The setting that sends all crew work to one model; quoted as “始终使用” in sentences. |
 | Appearance | 外观 | |
-| approval mode (`allowedApprovalModes`, what Crew actions picks) | 审批模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
+| approval mode (`allowedApprovalModes`, what Helper actions picks) | 审批模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 批准机密使用 | The computer's Settings → Devices should show the same words. |
-| Ask first | 先询问 | a Crew actions mode |
+| Ask first | 先询问 | a Helper actions mode |
 | Asks you (the other choice of that setting) | “询问你” | |
 | assessment (a repair's) | 评估 |  |
 | audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the crew did outside a person's projects, as the administrator guide names it. |
-| Automatic review | 自动审查 | a Crew actions mode |
+| Automatic review | 自动审查 | a Helper actions mode |
 | Automation / an automation | 自动化 | The Settings section and one scheduled prompt alike, counted with 项. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS 配置文件 | As AWS's Simplified Chinese docs name it. |
 | backlog | 待办列表 | |
@@ -47,7 +47,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | branch | 分支 | |
 | bring up to date | 更新到最新 | Used instead of rebase and conflict where the app speaks. |
 | budget (an account's spending budget) | 预算 / 支出预算 | An amount in US dollars per day, week or month; kept apart from 额度 (a plan's allowance). |
-| builder (the crewmate whose change a review reads) | 构建者 | The crewmate whose change a review reads; 服务商 as in 构建者的服务商. |
+| builder (the helper whose change a review reads) | 构建者 | The helper whose change a review reads; 服务商 as in 构建者的服务商. |
 | built in place | 就地构建 | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 缓存标记 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日历、云端硬盘、文档、表格 | Google's own Simplified Chinese names; Gmail stays Gmail. |
@@ -76,11 +76,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | conversation | 对话 | Used instead of session or transcript. |
 | credits (a provider's, paid past the allowance) | 点数 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | 点数 | The same word as a provider's credits; 按量付费点数 where the pay-per-use sense matters. |
-| crew | 船员 / 船员们 | 船员们 where the sentence needs the group. |
-| Crew actions | 船员操作 | Settings → General's setting |
-| crew sections (a runbook's) | 船员章节 | What a runbook tells its crewmates. |
-| Crew use (a secret's label for Always allowed or Asks you) | 船员使用 | |
-| crewmate | 船员 | One helper of the first mate. |
 | critique (a plan's) | 评审 |  |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
 | decision (a card kind) | 决定 | |
@@ -118,27 +113,31 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
 | forget (a computer, on the phone) | 忘记 | Leave stays 离开. |
-| frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
+| frame (a frame inside a web page) | 框架 | In the administrator guide's section on the helpers' browser. |
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
-| Full access | 完全访问 | a Crew actions mode |
+| Full access | 完全访问 | a Helper actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
-| guidance (words held for a crewmate) | 引导 |  |
+| guidance (words held for a helper) | 引导 |  |
 | hand-over folder | 交接文件夹 |  |
 | harness (what the first mate and crew run in) | 运行环境 | HeyGM itself, as against the programs it runs models through. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重运行 | As in 繁重运行的排队, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | 繁重运行 | As in 繁重运行的排队, the heavy-run line. |
 | held (a batch that stopped) | 暂缓 | The same word as a merge a rule holds (暂缓了它); 暂停 stays for what a person pauses. |
 | held button (a card button held for the captain's click) | 等待你点击的按钮 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 助手 | "crew" and "crewmate" are no longer shown. |
+| Helper actions | 助手操作 | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | 助手章节 | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | 助手使用 | |
 | HeyGM | HeyGM | Never translated. |
 | hold (on a task) | 暂缓 | 暂缓结束 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先询问; the open decisions: 未决的决定; the waits: 对其他工作的等待; the open parts: 未完成的部分; the checks: 检查; the delivery proof: 交付证明; the saved story: 已保存的改动说明; the heavy-run line: 繁重运行的排队; the cost limit: 费用上限; a retired hold: 已停用的项目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | 钩子 | As Claude Code's Simplified Chinese docs name it; the setting is “钩子”. |
 | hours (a computer's, for work the app sends it on its own) | 时段 | 「接应用自行发给它的工作的时段」; never named by the routing's own name. |
-| How to get it (an ask for a secret) | 获取方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | 获取方法 | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中转服务 | |
 | idle (a count under Working) | 空闲 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | inspector | 检查器 | The Knowledge pane that reads one entry, as Apple's apps say. |
@@ -234,7 +233,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Remove (a device) | 移除 | |
 | repair (the task repairing a held batch) | 修复 | “{key} 正在修复” for the task at work; the change it makes stays 修正. |
 | report | 汇报 | |
-| report (flag a model's words, the phone's Report) | 举报 | “举报这张卡片”“发送举报”. Not a crewmate's report (汇报). |
+| report (flag a model's words, the phone's Report) | 举报 | “举报这张卡片”“发送举报”. Not a helper's report (汇报). |
 | report (of a shared page, to HeyGM) | 举报 | A report about a shared page, kept apart from 汇报. |
 | repository (one of a project's) | 仓库 | GitHub's own Simplified Chinese word; 「添加仓库」「2 个仓库」. Names one of a project's repositories; what work belongs to stays 项目. |
 | required action (a step only you can take) | 所需操作 |  |
@@ -261,7 +260,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
-| Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
+| Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the helpers' browser stays signed in to. |
 | skills (an agent's) | 技能 | |
 | squash (the host's merge method) | 压缩合并 | GitHub's Chinese docs. |
 | Stable, Alpha (the update channels) | 稳定版、Alpha 版 | Quoted in a sentence: “稳定版”渠道. |
@@ -284,7 +283,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | task | 任务 | |
 | task board | 任务看板 | 看板 alone for the Board view. |
 | task key | 任务编号前缀 | The letters tasks are numbered with, such as {key}-1; 键 alone would read as a keyboard key. |
-| tenant (a Microsoft Entra tenant) | 租户 | Microsoft's own Chinese word; in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | 租户 | Microsoft's own Chinese word; in the administrator guide's section on the helpers' browser. |
 | test call (when a live voice model is picked) | 测试通话 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |
 | the checks passed / failed / running | 检查已通过 / 检查未通过 / 检查正在运行 | 检查 always appears, matching GitHub's own checks wording. |
@@ -303,7 +302,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | token (on the Usage page) | token | Billable tokens stay as token, as in the first-run check line. |
 | top bar | 顶部栏 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一轮 | “处理这一轮”. |
-| unsafe data reader | 不安全数据读取者 | A crewmate that reads words anyone can write. |
+| unsafe data reader | 不安全数据读取者 | A helper that reads words anyone can write. |
 | Usage (the Settings section) | 用量 | |
 | Use on (an account's setting) | 用于 | Which projects an account may serve; 所有项目 or 选定的项目. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | “Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -312,7 +311,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | vote (on a shared card's options) | 投票、票 | A count takes 票: “{count} 票”. |
 | waiting on others (sub-line under Working) | 等待他人 | |
 | warm working copy | 预先准备好的工作副本 |  |
-| watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
+| watch (on a helper's change while its checks run) | 关注 | “结束关注”. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |

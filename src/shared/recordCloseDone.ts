@@ -20,7 +20,7 @@ export function recordOffersCloseDone(task: RecordBarInput): boolean {
 }
 
 export function closeDoneConfirm(key: string): string {
-  return `Close ${key} as done? A working crewmate stops, unmerged work is saved, and an open pull request stays open.`;
+  return `Close ${key} as done? A working helper stops, unmerged work is saved, and an open pull request stays open.`;
 }
 
 /** The host's refusal for a task the record no longer reads as started. */

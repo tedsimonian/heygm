@@ -311,7 +311,7 @@ describe("an intake send task's reply on its own project", () => {
         reason: REASON,
       })
     ).text;
-    expect(asked).toContain("Crew actions is Ask first");
+    expect(asked).toContain("Helper actions is Ask first");
     expect(presented.map((ask) => ask.once)).toEqual([true]);
     expect(reviews).toEqual([]);
 
@@ -324,7 +324,7 @@ describe("an intake send task's reply on its own project", () => {
         reason: REASON,
       })
     ).text;
-    expect(blocked).toContain("Crew actions is Automatic review");
+    expect(blocked).toContain("Helper actions is Automatic review");
     expect(presented.map((ask) => ask.once)).toEqual([true, undefined]);
     // The reviewer read the write once, as github_write; its connection's call reused that answer.
     expect(reviews.map((review) => review.tool)).toEqual(["github_write"]);

@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "Tę kopię aktualizuje się przy samym komputerze, nie zdalnie.",
   "viewHomeUpdateButton": "Zaktualizuj komputer {name}",
   "viewHomeUpdateConfirmJobs": "Procesy w tle, które zatrzymają się przy ponownym uruchomieniu: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "Żaden członek załogi nie wykonuje tam teraz pracy.",
+  "viewHomeUpdateConfirmNoTasks": "Żaden pomocnik nie wykonuje tam teraz pracy.",
   "viewHomeUpdateConfirmNoUndo": "Jeśli nowa wersja się nie uruchomi, ktoś musi być przy komputerze {name}. Stąd nie da się tego cofnąć.",
   "viewHomeUpdateConfirmTasks": "Trwająca praca najpierw się skończy, a po ponownym uruchomieniu będzie kontynuowana: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Zaktualizować komputer {name} do wersji {version}?",

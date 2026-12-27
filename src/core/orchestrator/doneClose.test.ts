@@ -471,10 +471,10 @@ describe("the captain's words pass every soft hold", () => {
     const close = world.tasks
       .timeline(TASK)
       .find((event) => event.data?.deliveryFacts && event.text?.startsWith("answered"));
-    expect(close?.text).toBe("answered - its crewmate reported no answer");
+    expect(close?.text).toBe("answered - its helper reported no answer");
     expect(close?.data).toMatchObject({ reported: false });
     expect(recorded(world).facts).toContainEqual(
-      expect.objectContaining({ kind: "answer", text: "Its crewmate reported no answer" }),
+      expect.objectContaining({ kind: "answer", text: "Its helper reported no answer" }),
     );
   });
 
@@ -825,7 +825,7 @@ describe("guidance its crewmate never took", () => {
           (event) =>
             event.actor === "firstmate" &&
             event.text?.includes(
-              'dropped guidance waiting for its crewmate: "Re-run the meter bench',
+              'dropped guidance waiting for its helper: "Re-run the meter bench',
             ),
         ),
     ).toBe(true);

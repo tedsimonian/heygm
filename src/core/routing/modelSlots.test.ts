@@ -1167,7 +1167,7 @@ describe("ModelSlots - crew speed by provider", () => {
     const row = [...slots.view().models, ...slots.view().byName].find((model) => model.id === "k3");
     expect(row?.speed).toBeUndefined();
     expect(() => slots.setSpeed("kimi-coding/k3", "fast")).toThrow(
-      "This model's provider offers no faster crew speed.",
+      "This model's provider offers no faster speed.",
     );
   });
 

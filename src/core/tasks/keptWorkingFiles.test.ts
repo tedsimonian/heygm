@@ -141,7 +141,7 @@ describe("a closed task's working files kept longer", () => {
     const [keptNote, ...moreKept] = notesWith(tasks, "kept-a", "keptFiles");
     expect(moreKept).toEqual([]);
     expect(keptNote?.text).toBe(
-      `leftover files kept apart until 1970-05-11: the evidence folder and 1 other thing its crewmate left, 4 KB`,
+      `leftover files kept apart until 1970-05-11: the evidence folder and 1 other thing its helper left, 4 KB`,
     );
     expect(keptNote?.data).toEqual({
       keptFiles: ["build.log", "evidence"],

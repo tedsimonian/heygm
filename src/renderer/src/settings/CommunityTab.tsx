@@ -9,7 +9,8 @@ let lastStarred = false;
 
 /**
  * Settings → Community (docs/release-notes.md "The star ask"): the project
- * on GitHub, with its star ask, its Discord and its account on X. Each
+ * on GitHub, with its star ask, and its Discord and its account on X once
+ * their addresses are set (`src/shared/releaseTracking.ts`). Each
  * button opens a page in the browser; the person stars the project there
  * themselves, since GitHub forbids automated starring.
  */
@@ -32,7 +33,9 @@ export function CommunityTab() {
 
   return (
     <div data-community>
-      <SectionLabel>{m.settingsCommunityGroup()}</SectionLabel>
+      {(DISCORD_INVITE_URL || X_PAGE_URL) && (
+        <SectionLabel>{m.settingsCommunityGroup()}</SectionLabel>
+      )}
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         <SettingRow
           id="community-github"
@@ -42,18 +45,22 @@ export function CommunityTab() {
           }
           control={<OpenPage url={STAR_PAGE_URL} name={m.settingsCommunityGitHubOpen()} />}
         />
-        <SettingRow
-          id="community-discord"
-          title={m.settingsCommunityDiscord()}
-          description={m.settingsCommunityDiscordLine()}
-          control={<OpenPage url={DISCORD_INVITE_URL} name={m.settingsCommunityDiscordOpen()} />}
-        />
-        <SettingRow
-          id="community-x"
-          title={m.settingsCommunityX()}
-          description={m.settingsCommunityXLine()}
-          control={<OpenPage url={X_PAGE_URL} name={m.settingsCommunityXOpen()} />}
-        />
+        {DISCORD_INVITE_URL && (
+          <SettingRow
+            id="community-discord"
+            title={m.settingsCommunityDiscord()}
+            description={m.settingsCommunityDiscordLine()}
+            control={<OpenPage url={DISCORD_INVITE_URL} name={m.settingsCommunityDiscordOpen()} />}
+          />
+        )}
+        {X_PAGE_URL && (
+          <SettingRow
+            id="community-x"
+            title={m.settingsCommunityX()}
+            description={m.settingsCommunityXLine()}
+            control={<OpenPage url={X_PAGE_URL} name={m.settingsCommunityXOpen()} />}
+          />
+        )}
       </div>
     </div>
   );

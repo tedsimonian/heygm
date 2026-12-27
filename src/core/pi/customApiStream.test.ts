@@ -52,7 +52,7 @@ describe("the words a custom connection's failed turn records", () => {
     );
     expect(words).toBe("The server refused the request (400).");
     expect(isProviderRefusal(words)).toBe(true);
-    expect(crewProblem(words)).toBe("the provider refused the crewmate's request");
+    expect(crewProblem(words)).toBe("the provider refused the helper's request");
   });
 
   it("carries a refused request's reason to the crew beside its words, never in them", async () => {

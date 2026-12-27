@@ -1561,7 +1561,7 @@ Only the captain’s separate merge click on an offer for the current version ca
 ### Disclosing AI assistance
 
 What the crew posts to an outside contributor opens with a line saying a crewmate wrote it: today, a fork review's story comment.
-The default line is "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._"
+The default line is "_Written by a HeyGM helper, an AI agent working for this project's maintainer._"
 (`DEFAULT_CONTRIBUTOR_DISCLOSURE`, `src/shared/contributorDisclosure.ts`).
 Each project keeps its own choice (`RepoView.contributorDisclosure`), set in Settings → Projects' Disclose AI assistance, on any project whose changes go through pull or merge requests, or by the first mate's `project-settings`.
 Its switch turns the line off, saved as an empty string, or back on with the default line; its field replaces the line with the project's own, at most 300 characters.
