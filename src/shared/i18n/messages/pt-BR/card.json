@@ -496,6 +496,7 @@
   "cardMoveBackStay": "Ficar em {provider}",
   "cardMoveBackStayHere": "Ficar no provedor atual",
   "cardMoveBackTitle": "Trazer seu GM de volta para {provider}?",
+  "cardNewChoices": "Mostre outras",
   "cardNoteAnnotate": "Anotar",
   "cardNoteCancel": "Cancelar",
   "cardNoteCommentLabel": "Comentar esta parte",
@@ -541,6 +542,7 @@
   "cardOverlayHide": "Ocultar os cartões",
   "cardOverlayNothing": "Nenhum cartão esperando",
   "cardOverlayOpensWindow": "Esta escolha abre a janela do HeyGM, então faça-a lá.",
+  "cardOwnAnswer": "Descrever a minha…",
   "cardPastMark": "Anterior",
   "cardPastMeta": "cartão anterior",
   "cardPastPictures": {
@@ -571,6 +573,7 @@
   "cardPlanCritiqueStarting": "Crítica: começando.",
   "cardPlanCritiqueStopped": "Crítica: não feita, porque parou antes de relatar.",
   "cardQuickAnswer": "Resposta rápida",
+  "cardReadMore": "Ler mais",
   "cardReaderAsksTitle": "Permitir escritas em {place} e páginas da web?",
   "cardReaderCallChanges": "Muda algo fora do seu projeto.",
   "cardReaderCallReads": "Só lê e não muda nada.",

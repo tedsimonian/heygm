@@ -444,6 +444,7 @@
   "cardMoveBackStay": "留在 {provider}",
   "cardMoveBackStayHere": "留在当前提供方",
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
+  "cardNewChoices": "给我看新的",
   "cardNoteAnnotate": "批注",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "对这个部分的评论",
@@ -485,6 +486,7 @@
   "cardOverlayHide": "隐藏卡片",
   "cardOverlayNothing": "没有等待中的卡片",
   "cardOverlayOpensWindow": "这个选项会打开 HeyGM 的窗口，请在那里选择。",
+  "cardOwnAnswer": "写下我自己的…",
   "cardPastMark": "过往",
   "cardPastMeta": "过往卡片",
   "cardPastPictures": {
@@ -513,6 +515,7 @@
   "cardPlanCritiqueStarting": "评审：正在开始。",
   "cardPlanCritiqueStopped": "评审：未进行，因为它在报告前停止了。",
   "cardQuickAnswer": "快速回答",
+  "cardReadMore": "阅读更多",
   "cardReaderAsksTitle": "允许在 {place} 上写入并打开网页吗？",
   "cardReaderCallChanges": "更改你项目之外的内容。",
   "cardReaderCallReads": "只读取，不更改任何内容。",

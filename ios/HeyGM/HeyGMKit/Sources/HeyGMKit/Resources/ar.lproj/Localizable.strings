@@ -992,6 +992,7 @@
 "cardMoveBackStay" = "البقاء على %1$@";
 "cardMoveBackStayHere" = "البقاء على المزوّد الحالي";
 "cardMoveBackTitle" = "هل تعيد GM إلى %1$@؟";
+"cardNewChoices" = "أرني خيارات جديدة";
 "cardNoteAnnotate" = "إضافة ملاحظة";
 "cardNoteCancel" = "إلغاء";
 "cardNoteCommentLabel" = "تعليق على هذا الجزء";
@@ -1025,6 +1026,7 @@
 "cardOverlayHide" = "إخفاء البطاقات";
 "cardOverlayNothing" = "لا بطاقات تنتظر";
 "cardOverlayOpensWindow" = "هذا الخيار يفتح نافذة HeyGM، فاختره هناك.";
+"cardOwnAnswer" = "اكتب إجابتي…";
 "cardPastMark" = "سابقة";
 "cardPastMeta" = "بطاقة سابقة";
 "cardPastSentLead" = "أُرسل مع اختيارك:";
@@ -1049,6 +1051,7 @@
 "cardPlanCritiqueStarting" = "الانتقاد: يبدأ.";
 "cardPlanCritiqueStopped" = "الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.";
 "cardQuickAnswer" = "إجابة سريعة";
+"cardReadMore" = "اقرأ المزيد";
 "cardReaderAsksTitle" = "هل تسمح بالكتابة على %1$@ وبصفحات الويب؟";
 "cardReaderCallChanges" = "يغيّر شيئًا خارج مشروعك.";
 "cardReaderCallReads" = "يقرأ فقط ولا يغيّر شيئًا.";

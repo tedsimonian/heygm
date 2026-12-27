@@ -1172,6 +1172,7 @@
     <string name="cardMoveBackStay">%1$s のままにする</string>
     <string name="cardMoveBackStayHere">現在のプロバイダのままにする</string>
     <string name="cardMoveBackTitle">GMを %1$s に戻しますか？</string>
+    <string name="cardNewChoices">別の案を見せて</string>
     <string name="cardNoteAnnotate">注釈を付ける</string>
     <string name="cardNoteCancel">キャンセル</string>
     <string name="cardNoteCommentLabel">この部分へのコメント</string>
@@ -1211,6 +1212,7 @@
     <string name="cardOverlayHide">カードを隠す</string>
     <string name="cardOverlayNothing">待っているカードはありません</string>
     <string name="cardOverlayOpensWindow">この選択は HeyGM のウインドウを開くので、そちらで選んでください。</string>
+    <string name="cardOwnAnswer">自分の案を書く…</string>
     <string name="cardPastMark">過去</string>
     <string name="cardPastMeta">過去のカード</string>
     <plurals name="cardPastPictures">
@@ -1238,6 +1240,7 @@
     <string name="cardPlanCritiqueStarting">批評：開始中。</string>
     <string name="cardPlanCritiqueStopped">批評：未実行。報告の前に止まりました。</string>
     <string name="cardQuickAnswer">クイック回答</string>
+    <string name="cardReadMore">続きを読む</string>
     <string name="cardReaderAsksTitle">%1$s への書き込みと Web ページを許可しますか？</string>
     <string name="cardReaderCallChanges">プロジェクトの外にあるものを変更します。</string>
     <string name="cardReaderCallReads">読み取るだけで、何も変更しません。</string>

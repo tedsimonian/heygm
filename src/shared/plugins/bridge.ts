@@ -848,6 +848,8 @@ export type HostMessage =
       type: "width";
       width: CardWidth;
       maximized?: "reading" | "preview";
+      /** How tall a picture may stand on the stage, in CSS pixels, so it shows whole in this window. */
+      picture?: number;
     }
   /** The box the card's chrome holds over the document's top right, in CSS pixels. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "inset"; width: number; height: number }

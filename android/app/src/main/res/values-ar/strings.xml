@@ -1467,6 +1467,7 @@
     <string name="cardMoveBackStay">البقاء على %1$s</string>
     <string name="cardMoveBackStayHere">البقاء على المزوّد الحالي</string>
     <string name="cardMoveBackTitle">هل تعيد GM إلى %1$s؟</string>
+    <string name="cardNewChoices">أرني خيارات جديدة</string>
     <string name="cardNoteAnnotate">إضافة ملاحظة</string>
     <string name="cardNoteCancel">إلغاء</string>
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
@@ -1516,6 +1517,7 @@
     <string name="cardOverlayHide">إخفاء البطاقات</string>
     <string name="cardOverlayNothing">لا بطاقات تنتظر</string>
     <string name="cardOverlayOpensWindow">هذا الخيار يفتح نافذة HeyGM، فاختره هناك.</string>
+    <string name="cardOwnAnswer">اكتب إجابتي…</string>
     <string name="cardPastMark">سابقة</string>
     <string name="cardPastMeta">بطاقة سابقة</string>
     <plurals name="cardPastPictures">
@@ -1548,6 +1550,7 @@
     <string name="cardPlanCritiqueStarting">الانتقاد: يبدأ.</string>
     <string name="cardPlanCritiqueStopped">الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.</string>
     <string name="cardQuickAnswer">إجابة سريعة</string>
+    <string name="cardReadMore">اقرأ المزيد</string>
     <string name="cardReaderAsksTitle">هل تسمح بالكتابة على %1$s وبصفحات الويب؟</string>
     <string name="cardReaderCallChanges">يغيّر شيئًا خارج مشروعك.</string>
     <string name="cardReaderCallReads">يقرأ فقط ولا يغيّر شيئًا.</string>

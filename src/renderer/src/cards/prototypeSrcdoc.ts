@@ -11,6 +11,7 @@ import {
   FRAME_VOTE_AUTHOR_SHA256,
 } from "@shared/plugins/frameVoteScript";
 import { frameStylesheet } from "../plugins/frames/frameStylesheet";
+import { foldLongBody } from "./bodyFold";
 import { CARD_SIZES } from "./cardGeometry";
 
 /**
@@ -76,21 +77,41 @@ export function cardBodyVehicle(
  */
 export const CHANGE_GUTTER_PX = 8;
 
+/** What a card's head, first words, Read more and foot take of the window's height, with the bar and the message box. */
+const AROUND_PICTURE = 470;
+
+/**
+ * How tall a picture may stand on a card in a window this tall, so it shows
+ * whole with the first words over it and the choices under it.
+ */
+export function pictureRoom(windowHeight: number): number {
+  return Math.min(560, Math.max(160, windowHeight - AROUND_PICTURE));
+}
+
 export function buildPrototypeSrcdoc(
   body: string,
   theme: FrameTheme,
   marks: readonly number[] = [],
   fontStyle = "",
   votes = false,
+  /** On the stage: the words that open a long rest, and how tall a picture may stand (`pictureRoom`). */
+  stage?: { readMore: string; pictureRoom: number },
 ): string {
+  const { html } = cardBodyMarkup(body, marks);
   return buildFrameDocument({
     // A shared card also runs the author's vote drawing, the app's own pinned script (docs/card-links.md).
     csp: votes ? SHARED_CARD_FRAME_CSP : PROTOTYPE_FRAME_CSP,
     ...(votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}),
     theme,
     // The window's chosen fonts and color theme, after the tokens they set (docs/fonts.md, docs/themes.md).
-    style: fontStyle ? `${cardStylesheet()}\n${fontStyle}` : cardStylesheet(),
-    html: cardBodyMarkup(body, marks).html,
+    style: [
+      cardStylesheet(),
+      fontStyle,
+      stage ? `:root { --inf-picture-room: ${stage.pictureRoom}px; }` : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    html: stage ? foldLongBody(html, stage.readMore) : html,
     // Its animations wait until the card is shown, as a scripted page's do.
     held: true,
     // Hidden until the window's look says otherwise (docs/private-details.md).

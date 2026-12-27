@@ -992,6 +992,7 @@
 "cardMoveBackStay" = "Stay on %1$@";
 "cardMoveBackStayHere" = "Stay on current provider";
 "cardMoveBackTitle" = "Move your GM back to %1$@?";
+"cardNewChoices" = "Show me new ones";
 "cardNoteAnnotate" = "Annotate";
 "cardNoteCancel" = "Cancel";
 "cardNoteCommentLabel" = "Comment on this part";
@@ -1025,6 +1026,7 @@
 "cardOverlayHide" = "Hide the cards";
 "cardOverlayNothing" = "No cards waiting";
 "cardOverlayOpensWindow" = "This choice opens HeyGM’s window, so make it there.";
+"cardOwnAnswer" = "Describe my own…";
 "cardPastMark" = "Past";
 "cardPastMeta" = "past card";
 "cardPastSentLead" = "Sent with your choice:";
@@ -1049,6 +1051,7 @@
 "cardPlanCritiqueStarting" = "Critique: starting.";
 "cardPlanCritiqueStopped" = "Critique: not run, because it stopped before it reported.";
 "cardQuickAnswer" = "Quick answer";
+"cardReadMore" = "Read more";
 "cardReaderAsksTitle" = "Allow writes on %1$@ and web pages?";
 "cardReaderCallChanges" = "Changes something outside your project.";
 "cardReaderCallReads" = "Reads and changes nothing.";

@@ -112,6 +112,11 @@ export const FRAME_BASE_STYLE = `
   details[open] > summary::before { transform: rotate(90deg); }
   details[open] > summary:dir(rtl)::before { transform: rotate(-90deg); }
   details > :last-child { margin-bottom: 0; }
+  /* The rest of a long card body (cards/bodyFold.ts): a line of its own, never a box around the words. */
+  details.inf-more { border: 0; padding: 0; margin-top: var(--space-1); }
+  details.inf-more > summary { width: fit-content; color: var(--accent); }
+  details.inf-more > summary::before { border-inline-start-color: currentColor; }
+  details.inf-more[open] > summary { color: var(--fg-3); }
   svg { max-width: 100%; height: auto; color: var(--fg-2); fill: currentColor; font-family: var(--font-ui); font-size: var(--text-sm); }
   /* Inherited fill closes an open bend into a triangle. Leave intentional
      fills on paths (including arrowheads) and labels/shapes untouched. */
@@ -121,12 +126,13 @@ export const FRAME_BASE_STYLE = `
   /* A diagram the bridge tagged opens in the picture viewer on a click, as a picture does (INF-3107). */
   svg[data-inf-picture] { cursor: zoom-in; }
   /* A picture never reaches past the body; one that would stand taller than
-     360 px shrinks to fit 360 px, whole, letterboxed on --bg-1. A click opens
+     the room it has shrinks to fit it, whole, letterboxed on --bg-1: 360 px,
+     or what the window leaves a card (--inf-picture-room, cards/prototypeSrcdoc.ts). A click opens
      it in the picture viewer (the bridge's image message), unless it sits in
      a control, which owns the click. */
   img {
     display: block; max-width: 100%; height: auto;
-    max-height: 360px; object-fit: contain; background: var(--bg-1);
+    max-height: var(--inf-picture-room, 360px); object-fit: contain; background: var(--bg-1);
     cursor: zoom-in;
   }
   :is(a, button, summary, label, [data-inf-action]) img { cursor: inherit; }

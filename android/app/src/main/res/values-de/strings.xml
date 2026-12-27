@@ -1231,6 +1231,7 @@
     <string name="cardMoveBackStay">Bei %1$s bleiben</string>
     <string name="cardMoveBackStayHere">Beim aktuellen Anbieter bleiben</string>
     <string name="cardMoveBackTitle">Deinen GM zurück zu %1$s verschieben?</string>
+    <string name="cardNewChoices">Zeig mir neue</string>
     <string name="cardNoteAnnotate">Anmerken</string>
     <string name="cardNoteCancel">Abbrechen</string>
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
@@ -1272,6 +1273,7 @@
     <string name="cardOverlayHide">Karten ausblenden</string>
     <string name="cardOverlayNothing">Keine Karten warten</string>
     <string name="cardOverlayOpensWindow">Diese Auswahl öffnet das Fenster von HeyGM, triff sie also dort.</string>
+    <string name="cardOwnAnswer">Eigene Idee beschreiben…</string>
     <string name="cardPastMark">Früher</string>
     <string name="cardPastMeta">frühere Karte</string>
     <plurals name="cardPastPictures">
@@ -1300,6 +1302,7 @@
     <string name="cardPlanCritiqueStarting">Kritik: startet.</string>
     <string name="cardPlanCritiqueStopped">Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.</string>
     <string name="cardQuickAnswer">Schnelle Antwort</string>
+    <string name="cardReadMore">Mehr lesen</string>
     <string name="cardReaderAsksTitle">Schreibzugriffe auf %1$s und Webseiten erlauben?</string>
     <string name="cardReaderCallChanges">Ändert etwas außerhalb deines Projekts.</string>
     <string name="cardReaderCallReads">Liest nur und ändert nichts.</string>

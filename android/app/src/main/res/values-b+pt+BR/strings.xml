@@ -1290,6 +1290,7 @@
     <string name="cardMoveBackStay">Ficar em %1$s</string>
     <string name="cardMoveBackStayHere">Ficar no provedor atual</string>
     <string name="cardMoveBackTitle">Trazer seu GM de volta para %1$s?</string>
+    <string name="cardNewChoices">Mostre outras</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -1333,6 +1334,7 @@
     <string name="cardOverlayHide">Ocultar os cartões</string>
     <string name="cardOverlayNothing">Nenhum cartão esperando</string>
     <string name="cardOverlayOpensWindow">Esta escolha abre a janela do HeyGM, então faça-a lá.</string>
+    <string name="cardOwnAnswer">Descrever a minha…</string>
     <string name="cardPastMark">Anterior</string>
     <string name="cardPastMeta">cartão anterior</string>
     <plurals name="cardPastPictures">
@@ -1362,6 +1364,7 @@
     <string name="cardPlanCritiqueStarting">Crítica: começando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: não feita, porque parou antes de relatar.</string>
     <string name="cardQuickAnswer">Resposta rápida</string>
+    <string name="cardReadMore">Ler mais</string>
     <string name="cardReaderAsksTitle">Permitir escritas em %1$s e páginas da web?</string>
     <string name="cardReaderCallChanges">Muda algo fora do seu projeto.</string>
     <string name="cardReaderCallReads">Só lê e não muda nada.</string>

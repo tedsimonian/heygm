@@ -992,6 +992,7 @@
 "cardMoveBackStay" = "Bei %1$@ bleiben";
 "cardMoveBackStayHere" = "Beim aktuellen Anbieter bleiben";
 "cardMoveBackTitle" = "Deinen GM zurück zu %1$@ verschieben?";
+"cardNewChoices" = "Zeig mir neue";
 "cardNoteAnnotate" = "Anmerken";
 "cardNoteCancel" = "Abbrechen";
 "cardNoteCommentLabel" = "Diesen Teil kommentieren";
@@ -1025,6 +1026,7 @@
 "cardOverlayHide" = "Karten ausblenden";
 "cardOverlayNothing" = "Keine Karten warten";
 "cardOverlayOpensWindow" = "Diese Auswahl öffnet das Fenster von HeyGM, triff sie also dort.";
+"cardOwnAnswer" = "Eigene Idee beschreiben…";
 "cardPastMark" = "Früher";
 "cardPastMeta" = "frühere Karte";
 "cardPastSentLead" = "Mit deiner Wahl gesendet:";
@@ -1049,6 +1051,7 @@
 "cardPlanCritiqueStarting" = "Kritik: startet.";
 "cardPlanCritiqueStopped" = "Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.";
 "cardQuickAnswer" = "Schnelle Antwort";
+"cardReadMore" = "Mehr lesen";
 "cardReaderAsksTitle" = "Schreibzugriffe auf %1$@ und Webseiten erlauben?";
 "cardReaderCallChanges" = "Ändert etwas außerhalb deines Projekts.";
 "cardReaderCallReads" = "Liest nur und ändert nichts.";

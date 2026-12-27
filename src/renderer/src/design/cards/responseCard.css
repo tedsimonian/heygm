@@ -26,3 +26,26 @@
   color: var(--fg-3);
   font-size: var(--text-sm);
 }
+
+/* The work a card is about, by its name (cards/TaskKey.tsx, `CardTaskKey`). */
+.fm-card-task {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+.fm-card-task:is(:hover, :focus-visible, [data-lit]) {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

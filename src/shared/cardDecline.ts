@@ -1,4 +1,4 @@
-import { buttonLabel, DECLINE, DECLINE_ACTION_ID } from "./cardLeave.ts";
+import { buttonLabel, DECLINE, DECLINE_ACTION_ID, NEW_CHOICES } from "./cardLeave.ts";
 import { type Card, type CardAction, cardPresentation, mergeEffectOf } from "./cards.ts";
 
 /**
@@ -15,9 +15,11 @@ export function appDeclineOf(card: Pick<Card, "author" | "actions">): CardAction
     (action) => action.declines || action.id === DECLINE_ACTION_ID || mergeEffectOf(action),
   );
   if (ownWayOut) return undefined;
+  // With one choice there is only a no; with several, a no to all asks for others.
+  const several = card.actions.filter((action) => action.variant !== "ghost").length > 1;
   return {
     id: DECLINE_ACTION_ID,
-    ...buttonLabel(DECLINE),
+    ...buttonLabel(several ? NEW_CHOICES : DECLINE),
     variant: "ghost",
     declines: true,
   };

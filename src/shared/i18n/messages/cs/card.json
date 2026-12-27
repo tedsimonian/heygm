@@ -522,6 +522,7 @@
   "cardMoveBackStay": "Zůstat u poskytovatele {provider}",
   "cardMoveBackStayHere": "Zůstat u současného poskytovatele",
   "cardMoveBackTitle": "Přesunout vašeho GM zpět k poskytovateli {provider}?",
+  "cardNewChoices": "Ukaž mi nové",
   "cardNoteAnnotate": "Připomínkovat",
   "cardNoteCancel": "Zrušit",
   "cardNoteCommentLabel": "Komentovat tuto část",
@@ -569,6 +570,7 @@
   "cardOverlayHide": "Skrýt karty",
   "cardOverlayNothing": "Žádné karty nečekají",
   "cardOverlayOpensWindow": "Tato volba otevře okno aplikace HeyGM, proto ji proveďte tam.",
+  "cardOwnAnswer": "Popsat vlastní…",
   "cardPastMark": "Dřívější",
   "cardPastMeta": "dřívější karta",
   "cardPastPictures": {
@@ -600,6 +602,7 @@
   "cardPlanCritiqueStarting": "Kritika: spouští se.",
   "cardPlanCritiqueStopped": "Kritika: neproběhla, protože se zastavila dřív, než podala hlášení.",
   "cardQuickAnswer": "Rychlá odpověď",
+  "cardReadMore": "Číst dál",
   "cardReaderAsksTitle": "Povolit zápisy ve službě {place} a webové stránky?",
   "cardReaderCallChanges": "Mění něco mimo váš projekt.",
   "cardReaderCallReads": "Jen čte a nic nemění.",

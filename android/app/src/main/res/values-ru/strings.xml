@@ -1349,6 +1349,7 @@
     <string name="cardMoveBackStay">Оставить провайдера %1$s</string>
     <string name="cardMoveBackStayHere">Оставить текущего провайдера</string>
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
+    <string name="cardNewChoices">Покажи другие</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -1394,6 +1395,7 @@
     <string name="cardOverlayHide">Скрыть карточки</string>
     <string name="cardOverlayNothing">Нет ожидающих карточек</string>
     <string name="cardOverlayOpensWindow">Этот выбор открывает окно HeyGM, поэтому сделайте его там.</string>
+    <string name="cardOwnAnswer">Описать своё…</string>
     <string name="cardPastMark">Прошлая</string>
     <string name="cardPastMeta">прошлая карточка</string>
     <plurals name="cardPastPictures">
@@ -1424,6 +1426,7 @@
     <string name="cardPlanCritiqueStarting">Критика: запускается.</string>
     <string name="cardPlanCritiqueStopped">Критика: не выполнена, потому что остановилась до отчёта.</string>
     <string name="cardQuickAnswer">Быстрый ответ</string>
+    <string name="cardReadMore">Читать дальше</string>
     <string name="cardReaderAsksTitle">Разрешить запись на %1$s и открытие веб-страниц?</string>
     <string name="cardReaderCallChanges">Меняет что-то за пределами вашего проекта.</string>
     <string name="cardReaderCallReads">Читает и ничего не меняет.</string>

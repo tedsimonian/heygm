@@ -1172,6 +1172,7 @@
     <string name="cardMoveBackStay">留在 %1$s</string>
     <string name="cardMoveBackStayHere">留在目前提供方</string>
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
+    <string name="cardNewChoices">給我看新的</string>
     <string name="cardNoteAnnotate">加註</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">對這個部分留言</string>
@@ -1211,6 +1212,7 @@
     <string name="cardOverlayHide">隱藏卡片</string>
     <string name="cardOverlayNothing">沒有等待中的卡片</string>
     <string name="cardOverlayOpensWindow">這個選項會打開 HeyGM 的視窗，請在那裡選擇。</string>
+    <string name="cardOwnAnswer">寫下我自己的…</string>
     <string name="cardPastMark">過去</string>
     <string name="cardPastMeta">過去的卡片</string>
     <plurals name="cardPastPictures">
@@ -1238,6 +1240,7 @@
     <string name="cardPlanCritiqueStarting">評審：正在開始。</string>
     <string name="cardPlanCritiqueStopped">評審：未進行，因為它在報告前停止了。</string>
     <string name="cardQuickAnswer">快速回答</string>
+    <string name="cardReadMore">閱讀更多</string>
     <string name="cardReaderAsksTitle">允許在 %1$s 上寫入並開啟網頁嗎？</string>
     <string name="cardReaderCallChanges">變更你專案之外的內容。</string>
     <string name="cardReaderCallReads">只讀取，不變更任何內容。</string>

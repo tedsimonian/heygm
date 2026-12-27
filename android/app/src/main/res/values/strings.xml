@@ -1231,6 +1231,7 @@
     <string name="cardMoveBackStay">Stay on %1$s</string>
     <string name="cardMoveBackStayHere">Stay on current provider</string>
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
+    <string name="cardNewChoices">Show me new ones</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -1272,6 +1273,7 @@
     <string name="cardOverlayHide">Hide the cards</string>
     <string name="cardOverlayNothing">No cards waiting</string>
     <string name="cardOverlayOpensWindow">This choice opens HeyGM’s window, so make it there.</string>
+    <string name="cardOwnAnswer">Describe my own…</string>
     <string name="cardPastMark">Past</string>
     <string name="cardPastMeta">past card</string>
     <plurals name="cardPastPictures">
@@ -1300,6 +1302,7 @@
     <string name="cardPlanCritiqueStarting">Critique: starting.</string>
     <string name="cardPlanCritiqueStopped">Critique: not run, because it stopped before it reported.</string>
     <string name="cardQuickAnswer">Quick answer</string>
+    <string name="cardReadMore">Read more</string>
     <string name="cardReaderAsksTitle">Allow writes on %1$s and web pages?</string>
     <string name="cardReaderCallChanges">Changes something outside your project.</string>
     <string name="cardReaderCallReads">Reads and changes nothing.</string>

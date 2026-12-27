@@ -992,6 +992,7 @@
 "cardMoveBackStay" = "Оставить провайдера %1$@";
 "cardMoveBackStayHere" = "Оставить текущего провайдера";
 "cardMoveBackTitle" = "Вернуть вашего GM к провайдеру %1$@?";
+"cardNewChoices" = "Покажи другие";
 "cardNoteAnnotate" = "Пометить";
 "cardNoteCancel" = "Отменить";
 "cardNoteCommentLabel" = "Комментарий к этой части";
@@ -1025,6 +1026,7 @@
 "cardOverlayHide" = "Скрыть карточки";
 "cardOverlayNothing" = "Нет ожидающих карточек";
 "cardOverlayOpensWindow" = "Этот выбор открывает окно HeyGM, поэтому сделайте его там.";
+"cardOwnAnswer" = "Описать своё…";
 "cardPastMark" = "Прошлая";
 "cardPastMeta" = "прошлая карточка";
 "cardPastSentLead" = "Отправлено вместе с вашим выбором:";
@@ -1049,6 +1051,7 @@
 "cardPlanCritiqueStarting" = "Критика: запускается.";
 "cardPlanCritiqueStopped" = "Критика: не выполнена, потому что остановилась до отчёта.";
 "cardQuickAnswer" = "Быстрый ответ";
+"cardReadMore" = "Читать дальше";
 "cardReaderAsksTitle" = "Разрешить запись на %1$@ и открытие веб-страниц?";
 "cardReaderCallChanges" = "Меняет что-то за пределами вашего проекта.";
 "cardReaderCallReads" = "Читает и ничего не меняет.";

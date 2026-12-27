@@ -444,6 +444,7 @@
   "cardMoveBackStay": "Ở lại trên {provider}",
   "cardMoveBackStayHere": "Ở lại trên nhà cung cấp hiện tại",
   "cardMoveBackTitle": "Chuyển GM của bạn trở lại {provider}?",
+  "cardNewChoices": "Cho tôi xem cái mới",
   "cardNoteAnnotate": "Ghi chú",
   "cardNoteCancel": "Hủy",
   "cardNoteCommentLabel": "Nhận xét về phần này",
@@ -485,6 +486,7 @@
   "cardOverlayHide": "Ẩn các thẻ",
   "cardOverlayNothing": "Không có thẻ nào đang chờ",
   "cardOverlayOpensWindow": "Lựa chọn này sẽ mở cửa sổ HeyGM, nên hãy chọn tại đó.",
+  "cardOwnAnswer": "Tự mô tả ý của tôi…",
   "cardPastMark": "Đã qua",
   "cardPastMeta": "thẻ đã qua",
   "cardPastPictures": {
@@ -513,6 +515,7 @@
   "cardPlanCritiqueStarting": "Phản biện: đang bắt đầu.",
   "cardPlanCritiqueStopped": "Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.",
   "cardQuickAnswer": "Trả lời nhanh",
+  "cardReadMore": "Đọc thêm",
   "cardReaderAsksTitle": "Cho phép ghi lên {place} và mở trang web?",
   "cardReaderCallChanges": "Thay đổi nội dung bên ngoài dự án của bạn.",
   "cardReaderCallReads": "Chỉ đọc và không thay đổi gì.",

@@ -522,6 +522,7 @@
   "cardMoveBackStay": "Zostań przy dostawcy {provider}",
   "cardMoveBackStayHere": "Zostań przy obecnym dostawcy",
   "cardMoveBackTitle": "Przenieść twojego GM z powrotem do dostawcy {provider}?",
+  "cardNewChoices": "Pokaż mi nowe",
   "cardNoteAnnotate": "Dodaj uwagi",
   "cardNoteCancel": "Anuluj",
   "cardNoteCommentLabel": "Skomentuj tę część",
@@ -569,6 +570,7 @@
   "cardOverlayHide": "Ukryj karty",
   "cardOverlayNothing": "Żadna karta nie czeka",
   "cardOverlayOpensWindow": "Ten wybór otwiera okno HeyGM, więc dokonaj go tam.",
+  "cardOwnAnswer": "Opisz własny pomysł…",
   "cardPastMark": "Wcześniejsza",
   "cardPastMeta": "wcześniejsza karta",
   "cardPastPictures": {
@@ -600,6 +602,7 @@
   "cardPlanCritiqueStarting": "Krytyka: uruchamianie.",
   "cardPlanCritiqueStopped": "Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.",
   "cardQuickAnswer": "Szybka odpowiedź",
+  "cardReadMore": "Czytaj dalej",
   "cardReaderAsksTitle": "Zezwolić na zapisy w serwisie {place} i na strony internetowe?",
   "cardReaderCallChanges": "Zmienia coś poza twoim projektem.",
   "cardReaderCallReads": "Odczytuje i niczego nie zmienia.",

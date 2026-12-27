@@ -637,6 +637,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      if (Number.isFinite(data.picture)) document.documentElement.style.setProperty("--inf-picture-room", data.picture + "px");
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the

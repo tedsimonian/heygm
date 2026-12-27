@@ -444,6 +444,7 @@
   "cardMoveBackStay": "{provider} のままにする",
   "cardMoveBackStayHere": "現在のプロバイダのままにする",
   "cardMoveBackTitle": "GMを {provider} に戻しますか？",
+  "cardNewChoices": "別の案を見せて",
   "cardNoteAnnotate": "注釈を付ける",
   "cardNoteCancel": "キャンセル",
   "cardNoteCommentLabel": "この部分へのコメント",
@@ -485,6 +486,7 @@
   "cardOverlayHide": "カードを隠す",
   "cardOverlayNothing": "待っているカードはありません",
   "cardOverlayOpensWindow": "この選択は HeyGM のウインドウを開くので、そちらで選んでください。",
+  "cardOwnAnswer": "自分の案を書く…",
   "cardPastMark": "過去",
   "cardPastMeta": "過去のカード",
   "cardPastPictures": {
@@ -513,6 +515,7 @@
   "cardPlanCritiqueStarting": "批評：開始中。",
   "cardPlanCritiqueStopped": "批評：未実行。報告の前に止まりました。",
   "cardQuickAnswer": "クイック回答",
+  "cardReadMore": "続きを読む",
   "cardReaderAsksTitle": "{place} への書き込みと Web ページを許可しますか？",
   "cardReaderCallChanges": "プロジェクトの外にあるものを変更します。",
   "cardReaderCallReads": "読み取るだけで、何も変更しません。",

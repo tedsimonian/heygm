@@ -470,6 +470,7 @@
   "cardMoveBackStay": "Bei {provider} bleiben",
   "cardMoveBackStayHere": "Beim aktuellen Anbieter bleiben",
   "cardMoveBackTitle": "Deinen GM zurück zu {provider} verschieben?",
+  "cardNewChoices": "Zeig mir neue",
   "cardNoteAnnotate": "Anmerken",
   "cardNoteCancel": "Abbrechen",
   "cardNoteCommentLabel": "Diesen Teil kommentieren",
@@ -513,6 +514,7 @@
   "cardOverlayHide": "Karten ausblenden",
   "cardOverlayNothing": "Keine Karten warten",
   "cardOverlayOpensWindow": "Diese Auswahl öffnet das Fenster von HeyGM, triff sie also dort.",
+  "cardOwnAnswer": "Eigene Idee beschreiben…",
   "cardPastMark": "Früher",
   "cardPastMeta": "frühere Karte",
   "cardPastPictures": {
@@ -542,6 +544,7 @@
   "cardPlanCritiqueStarting": "Kritik: startet.",
   "cardPlanCritiqueStopped": "Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.",
   "cardQuickAnswer": "Schnelle Antwort",
+  "cardReadMore": "Mehr lesen",
   "cardReaderAsksTitle": "Schreibzugriffe auf {place} und Webseiten erlauben?",
   "cardReaderCallChanges": "Ändert etwas außerhalb deines Projekts.",
   "cardReaderCallReads": "Liest nur und ändert nichts.",

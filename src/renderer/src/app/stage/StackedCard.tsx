@@ -270,6 +270,8 @@ export function StackedCard({
   const noteCount = useShellStore((s) => s.replyNotes[card.id]?.length ?? 0);
   const notesFirst = noteCount > 0;
   // Counted wherever the field is drawn, the thread beside the card included: a press takes them all.
+  // Words need the whole width to be read back, so the field gets a row of its own once it holds any.
+  const writing = useShellStore((s) => (s.replyDrafts[card.id] ?? "") !== "");
   const pictureCount = useShellStore((s) => s.replyImages[card.id]?.length ?? 0);
   const fileCount = useShellStore(
     (s) => (s.replyPastes[card.id]?.length ?? 0) + (s.replyFiles[card.id]?.length ?? 0),
@@ -442,10 +444,12 @@ export function StackedCard({
   }, [careful, carefulOffer]);
   const confirming = discard ?? careful;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
-  const lift = useFooterLift(
+  const footPlace = useFooterLift(
     bodyElement,
     reply !== undefined && !choicesIn && !bare && !confirming,
+    writing || pictureCount > 0 || fileCount > 0,
   );
+  const lift = footPlace === "lifted";
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
@@ -936,6 +940,7 @@ export function StackedCard({
         actions={choicesIn ? undefined : footer}
         comment={reply}
         commentEnd={lifted}
+        footRow={footPlace === "row"}
         aside={
           risk && !showThread
             ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: asideRef }
@@ -1025,6 +1030,7 @@ export function StackedCard({
             linkCardId={card.id}
             {...afterMergeParts(card)}
             body={body}
+            folds
             reveal={bodyEntrance.reveal}
             onDrawn={() => {
               bodyEntrance.onDrawn();

@@ -1172,6 +1172,7 @@
     <string name="cardMoveBackStay">Ở lại trên %1$s</string>
     <string name="cardMoveBackStayHere">Ở lại trên nhà cung cấp hiện tại</string>
     <string name="cardMoveBackTitle">Chuyển GM của bạn trở lại %1$s?</string>
+    <string name="cardNewChoices">Cho tôi xem cái mới</string>
     <string name="cardNoteAnnotate">Ghi chú</string>
     <string name="cardNoteCancel">Hủy</string>
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
@@ -1211,6 +1212,7 @@
     <string name="cardOverlayHide">Ẩn các thẻ</string>
     <string name="cardOverlayNothing">Không có thẻ nào đang chờ</string>
     <string name="cardOverlayOpensWindow">Lựa chọn này sẽ mở cửa sổ HeyGM, nên hãy chọn tại đó.</string>
+    <string name="cardOwnAnswer">Tự mô tả ý của tôi…</string>
     <string name="cardPastMark">Đã qua</string>
     <string name="cardPastMeta">thẻ đã qua</string>
     <plurals name="cardPastPictures">
@@ -1238,6 +1240,7 @@
     <string name="cardPlanCritiqueStarting">Phản biện: đang bắt đầu.</string>
     <string name="cardPlanCritiqueStopped">Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.</string>
     <string name="cardQuickAnswer">Trả lời nhanh</string>
+    <string name="cardReadMore">Đọc thêm</string>
     <string name="cardReaderAsksTitle">Cho phép ghi lên %1$s và mở trang web?</string>
     <string name="cardReaderCallChanges">Thay đổi nội dung bên ngoài dự án của bạn.</string>
     <string name="cardReaderCallReads">Chỉ đọc và không thay đổi gì.</string>
