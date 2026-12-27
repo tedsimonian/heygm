@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { dirname } from "node:path";
 import type { PlaytestKey, PlaytestPlan } from "@shared/playtest";
-import type { HostGameDesktop, HostGameWindow } from "../host";
+import type { HostGameDesktop, HostGameWindow, HostWindowId } from "../host";
 import { hostEnv } from "../hostEnv";
 import { CouldNotTell, NotTested, now, pause, type RunningGame, type StartGame } from "./game";
 import { gameFile } from "./gameFiles";
@@ -25,6 +25,8 @@ const LEAVES_MS = 500;
 /** A game may close its first window before it opens the next. */
 const BETWEEN_WINDOWS_MS = 3_000;
 const ASK_FRONT_MS = 500;
+/** Windows fades a new window in, and what is behind it shows through until then. */
+const OPENS_MS = 400;
 const CLOSE_MS = 2_000;
 /** For what a plan does not count: pictures, waits for the front, the quit key and closing. */
 const SPARE_MS = 60_000;
@@ -236,6 +238,8 @@ export const windowsGames =
     const look = async (): Promise<void> => {
       let camera: ReturnType<HostGameDesktop["camera"]> | null = null;
       let size = "";
+      let openId: HostWindowId = 0;
+      let openedAt = 0;
       let spare: Buffer = Buffer.alloc(0);
       try {
         while (!stopped && end === null && doubt === null) {
@@ -243,6 +247,14 @@ export const windowsGames =
           const area = shown();
           if (!area) {
             await pause(WATCH_MS);
+            continue;
+          }
+          if (openId !== area.id) {
+            openId = area.id;
+            openedAt = began;
+          }
+          if (began - openedAt < OPENS_MS) {
+            await pause(OPENS_MS - (began - openedAt));
             continue;
           }
           if (size !== `${area.width}x${area.height}`) {

@@ -33,7 +33,8 @@ function setUp(script = "exec sleep 20") {
   writeFileSync(join(gameDir, "game.exe"), `#!/bin/sh\n${script}\n`);
   chmodSync(join(gameDir, "game.exe"), 0o755);
   const area = { id: 7, x: 10, y: 20, width: 200, height: 100 };
-  const state = { front: true, shown: true, idle: 10_000, mouseHeld: true };
+  const state = { front: true, shown: true, idle: 10_000, mouseHeld: true, opening: false };
+  let openedAt = 0;
   const pressed: string[] = [];
   let game = 0;
   let frame = 0;
@@ -51,7 +52,10 @@ function setUp(script = "exec sleep 20") {
         },
       };
     },
-    biggestWindow: () => (state.shown ? area : null),
+    biggestWindow: () => {
+      if (state.shown) openedAt ||= Date.now();
+      return state.shown ? area : null;
+    },
     area: () => (state.shown ? area : null),
     frontPid: () => (state.front ? game : 1),
     bringToFront: vi.fn(),
@@ -70,6 +74,9 @@ function setUp(script = "exec sleep 20") {
       take: async (_x, _y, into) => {
         frame++;
         into.fill(0);
+        openedAt ||= Date.now();
+        // What is behind a new window shows through it, then only its own black.
+        if (state.opening && Date.now() - openedAt > 200) return;
         into.fill(255, 0, 400 + (frame % 200) * 4);
       },
       close: async () => {},
@@ -156,7 +163,7 @@ describe.skipIf(process.platform === "win32")("a Windows game on the person's sc
   it("ends the game at the fixed time, and does not blame the game for it", async () => {
     const { state, run, pressedLeft } = setUp();
     // Everything the plan needs, less enough to end while the first key is held.
-    const running = run({ spareMs: 400 - longestPlay(plan, 0) });
+    const running = run({ spareMs: 700 - longestPlay(plan, 0) });
     await pressedLeft().catch(() => {});
     const { seen } = await running;
     expect(seen.end).toBeNull();
@@ -179,6 +186,12 @@ describe.skipIf(process.platform === "win32")("a Windows game on the person's sc
     setTimeout(() => stop.abort(), 300);
     await expect(running).rejects.toThrow("The test was stopped before it began.");
     expect(pressed).toEqual([]);
+  });
+
+  it("does not take what shows through a window that is still opening for the game's picture", async () => {
+    const { state, run } = setUp();
+    state.opening = true;
+    expect((await run()).failed).toContain("first-picture");
   });
 
   it("does not count that wait as the game's loading", async () => {

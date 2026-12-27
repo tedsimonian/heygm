@@ -88,6 +88,7 @@ A Windows game plays in a window of its own in front of the person's others, nev
 - The mouse is freed and its pointer put back after every test, also one that failed.
 - The game and all it starts belong to a Windows job that ends with the app, so a crash of the app closes them too.
 
+Pictures start 0.4 seconds after a window opens, because Windows fades it in and what is behind it shows through; a loading time is never shorter than that.
 Frames are counted from pictures of the window's part of the screen, at most as many as the screen refreshes.
 Where the computer manages fewer than two looks for each frame the plan wants, a low frame rate is `could-not-tell`.
 
