@@ -19,7 +19,7 @@ import {
 
 const NOW = "2026-12-26T12:00:00.000Z";
 const LATER = "2026-12-27T12:00:00.000Z";
-const fresh = () => newJourney("Moth Post", "idea", NOW);
+const fresh = () => newJourney({ name: "Moth Post", way: "idea" }, NOW);
 const finish = (journey: Journey, ...steps: OpenStepId[]) =>
   steps.reduce((j, id) => applyChange(j, { step: { id, to: "passed" } }, NOW), journey);
 

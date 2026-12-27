@@ -63,6 +63,8 @@ export const REQUEST_COPY = {
   "inf:game:change": { fallback: m.gameSaveFailed(), prefix: "" },
   "inf:game:memory": { fallback: m.gameMemoryUnreadable(), prefix: "" },
   "inf:game:remember": { fallback: m.gameSaveFailed(), prefix: "" },
+  "inf:game:notebook": { fallback: m.gameDecisionsUnreadable(), prefix: "" },
+  "inf:game:decide": { fallback: m.gameDecisionFailed(), prefix: "" },
   "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },

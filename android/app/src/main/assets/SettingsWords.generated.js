@@ -29280,6 +29280,17 @@ ${events}` : prompt;
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
   const setupClient = _enum(["claude", "codex"]);
   array(setupClient).max(2);
+  const clientSetupStep = _enum(["working", "downloading", "installing", "ready", "failed"]);
+  const clientSetupFailure = _enum(["download", "time", "install"]);
+  const clientSetupStateSchema = object({
+    client: setupClient,
+    step: clientSetupStep,
+    /** Set with `failed`. */
+    why: clientSetupFailure.optional(),
+    /** Milliseconds since the click. */
+    running: number().nonnegative()
+  });
+  array(clientSetupStateSchema).max(2);
   const customFileWarningSchema = _enum([
     /** `apiKey`: the key is typed on each computer instead. */
     "key",
@@ -31219,6 +31230,14 @@ ${events}` : prompt;
     continues: string().min(1).max(64).optional()
   });
   const remoteLoginDoingSchema = _enum(["add", "update", "remove", "address"]);
+  const toolSpendSchema = object({
+    /** The app tool a shell command line ran, when the call was one. */
+    tool: string().optional(),
+    /** The skill the call opened. */
+    skill: string().optional(),
+    /** Estimated tokens of the arguments the model wrote and the answer it read. */
+    tokens: number()
+  });
   const accountHoldSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
@@ -31473,6 +31492,8 @@ ${events}` : prompt;
       isError: boolean(),
       /** Usage reported by model-powered tool work, separate from a conversational turn. */
       usage: usageSchema.optional(),
+      /** What the call put in the conversation (docs/usage.md, "Tools and skills"). */
+      spend: toolSpendSchema.optional(),
       observed: observedSchema
     }),
     object({
@@ -32219,6 +32240,36 @@ ${events}` : prompt;
     at: number(),
     /** Finished tasks from one window before `since`, oldest closed first. */
     tasks: array(usageTaskCostSchema)
+  });
+  const usageToolsQuerySchema = strictObject({
+    period: usagePeriodSchema,
+    scope: usageScopeSchema,
+    /** One project's task work, by its id. */
+    project: string().min(1).optional(),
+    /** One task's own work, by its key. */
+    task: string().min(1).optional()
+  });
+  const usageToolSchema = object({
+    /** The tool's name as recorded, or the skill's. */
+    name: string(),
+    calls: number(),
+    failed: number(),
+    /** Estimated tokens its calls and their answers put in the conversations. */
+    tokens: number(),
+    /** Its estimated part of its tasks' known cost in USD; null when none was priced. */
+    cost: number().nullable()
+  });
+  object({
+    query: usageToolsQuerySchema,
+    /** The local date of the first tool call ever recorded, YYYY-MM-DD; null before one. */
+    since: string().nullable(),
+    calls: number(),
+    /** The most tokens first, at most `USAGE_TOOLS_MAX`. */
+    tools: array(usageToolSchema),
+    /** The skills opened, also counted in the tools that opened them. */
+    skills: array(usageToolSchema),
+    /** The new tokens (input, output, cache write) of the tasks that made these calls. */
+    newTokens: number()
   });
   function usageTokens(amount) {
     const { input, output, cacheRead, cacheWrite } = amount.tokens;

@@ -4,6 +4,7 @@
 @import "./tokens/spacing.css";
 @import "../../../../.claude/skills/heygm-design/tokens/rails.css";
 @import "./tokens/effects.css";
+@import "./controls.css";
 @import "./reveals.css";
 @import "./voice/callControls.css";
 

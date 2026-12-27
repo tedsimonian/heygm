@@ -24,7 +24,7 @@ export const COLOR_TOKENS: readonly ColorToken[] = [
   { name: "--line-2", dark: "rgba(246, 240, 234, 0.28)", light: "rgba(47, 38, 48, 0.34)" },
   { name: "--fg-1", dark: "#f6f0ea", light: "#2a212c" },
   { name: "--fg-2", dark: "#c8bfc9", light: "#5e525f" },
-  { name: "--fg-3", dark: "#a297a6", light: "#776a78" },
+  { name: "--fg-3", dark: "#a297a6", light: "#6e6270" },
   { name: "--accent", dark: "#7fd8b5", light: "#0f6b4c" },
   { name: "--accent-strong", dark: "#5cc49c", light: "#0a5139" },
   { name: "--accent-hover", dark: "#9be3c7", light: "#0a5139" },
@@ -56,13 +56,13 @@ export const COLOR_TOKENS: readonly ColorToken[] = [
 ];
 
 export const TEXT_SIZE_TOKENS: readonly ScaleToken[] = [
-  { name: "--text-xs", px: 12 },
-  { name: "--text-sm", px: 13 },
-  { name: "--text-base", px: 14.5 },
-  { name: "--text-md", px: 17 },
-  { name: "--text-lg", px: 21 },
-  { name: "--text-xl", px: 30 },
-  { name: "--text-display", px: 46 },
+  { name: "--text-xs", px: 14 },
+  { name: "--text-sm", px: 14 },
+  { name: "--text-base", px: 15 },
+  { name: "--text-md", px: 16 },
+  { name: "--text-lg", px: 19 },
+  { name: "--text-xl", px: 26 },
+  { name: "--text-display", px: 40 },
 ];
 
 export const SPACE_TOKENS: readonly ScaleToken[] = [

@@ -8,6 +8,8 @@ import { accountKeyOn } from "../placed/placedAccounts";
 type AccountHandlers = {
   [C in Extract<
     CoreInvokeChannel,
+    | "inf:auth:client-setups"
+    | "inf:auth:has-wsl"
     | "inf:auth:missing-clients"
     | "inf:auth:install-client"
     | "inf:accounts:remove"
@@ -55,6 +57,8 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
   const at = (deviceId: string | undefined) => services.computerPort.at(deviceId ?? null).signIns;
   const setupClients = clientSetup(services);
   return {
+    "inf:auth:client-setups": setupClients.states,
+    "inf:auth:has-wsl": setupClients.wsl,
     "inf:auth:missing-clients": setupClients.missing,
     "inf:auth:install-client": setupClients.install,
     "inf:accounts:remove": async (accountId, deviceId) => {

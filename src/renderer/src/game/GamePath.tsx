@@ -1,5 +1,6 @@
-import type { GameWay } from "@shared/game/answers";
+import { GAME_PITCH_MAX } from "@shared/game/answers";
 import {
+  GAME_NAME_MAX,
   type GameView,
   isOpenStep,
   type OpenStepId,
@@ -17,14 +18,17 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import { CheckMark } from "./CheckMark";
+import { Decisions } from "./Decisions";
 import {
   askAbout,
   buildNextPart,
   canOpenStep,
-  closeMap,
+  closeOver,
   finishStep,
   goTo,
   leavePath,
+  NO_NEW_GAME,
+  openDecisions,
   openGame,
   openGameStep,
   openMap,
@@ -32,12 +36,15 @@ import {
   startGame,
   step as stepBy,
   useGamePath,
+  writeNewGame,
 } from "./gamePathStore";
 import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
+import { IdeaBox } from "./IdeaBox";
 import { RememberedChoices } from "./PastChoices";
 import { Question } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StepMap } from "./StepMap";
+import { fits, TextBox, useTalking } from "./TextBox";
 import "./gamePath.css";
 
 /**
@@ -48,15 +55,15 @@ import "./gamePath.css";
 export function GamePath() {
   const game = useGamePath((s) => s.game);
   const place = useGamePath((s) => s.place);
-  const map = useGamePath((s) => s.map);
+  const over = useGamePath((s) => s.over);
   const error = useGamePath((s) => s.error);
   useEffect(() => leavePath, []);
   // The keyboard starts at the new question, and a screen reader reads it.
   const heading = useRef<HTMLHeadingElement>(null);
   const where = !game
     ? "games"
-    : map
-      ? `${game.repoId}/map`
+    : over
+      ? `${game.repoId}/${over}`
       : `${game.repoId}/${place.step}/${place.question}`;
   const shown = useRef("");
   useEffect(() => {
@@ -71,8 +78,10 @@ export function GamePath() {
         <section className="fm-game-panel" aria-live="off">
           {!game ? (
             <Games heading={heading} />
-          ) : map ? (
+          ) : over === "map" ? (
             <StepMap game={game} heading={heading} />
+          ) : over === "decisions" ? (
+            <Decisions heading={heading} />
           ) : !isOpenStep(place.step) ? (
             <AfterRelease heading={heading} />
           ) : place.question === null ? (
@@ -131,7 +140,7 @@ function PartLine({
 function StepBar() {
   const game = useGamePath((s) => s.game);
   const at = useGamePath((s) => s.place.step);
-  const map = useGamePath((s) => s.map);
+  const over = useGamePath((s) => s.over);
   if (!game) return null;
   const { journey } = game;
   const said = (id: PathStepId) => {
@@ -181,33 +190,30 @@ function StepBar() {
         variant="secondary"
         size="sm"
         data-game-map=""
-        aria-expanded={map}
-        onClick={map ? closeMap : openMap}
+        aria-expanded={over === "map"}
+        onClick={over === "map" ? closeOver : openMap}
       >
-        {map ? m.gameMapHide() : m.gameMapShow()}
+        {over === "map" ? m.gameMapHide() : m.gameMapShow()}
+      </Button>
+      <Button
+        variant="secondary"
+        size="sm"
+        data-game-decisions=""
+        aria-expanded={over === "decisions"}
+        onClick={over === "decisions" ? closeOver : openDecisions}
+      >
+        {over === "decisions" ? m.gameDecisionsHide() : m.gameDecisionsShow()}
       </Button>
     </nav>
   );
 }
-
-const WAYS: readonly { id: GameWay; words: () => string }[] = [
-  { id: "idea", words: m.gameWayIdea },
-  { id: "help", words: m.gameWayHelp },
-  { id: "picture", words: m.gameWayPicture },
-  { id: "existing", words: m.gameWayExisting },
-];
 
 function Games({ heading }: { heading: HeadingRef }) {
   const games = useGamePath((s) => s.games);
   const busy = useGamePath((s) => s.busy);
   // The folder picker shows this computer's folders, so only its own window offers one.
   const view = useShellStore((s) => isView(s.thisMac));
-  const [way, setWay] = useState<GameWay | null>(null);
-  const [name, setName] = useState("");
-  const field = useId();
-  const start = () => {
-    if (way) void startGame(name.trim() || m.gameNameDefault(), way);
-  };
+  const [fromIdea, setFromIdea] = useState(() => useGamePath.getState().newGame !== NO_NEW_GAME);
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
@@ -215,48 +221,30 @@ function Games({ heading }: { heading: HeadingRef }) {
       </h1>
       <p className="fm-game-why">{m.gameNewWhy()}</p>
       <div className="fm-game-options" data-columns="2">
-        {WAYS.filter((option) => !(view && option.id === "existing")).map((option) => (
+        <button
+          type="button"
+          className="fm-game-option"
+          data-game-way="idea"
+          aria-expanded={fromIdea}
+          aria-pressed={fromIdea}
+          disabled={busy}
+          onClick={() => setFromIdea(true)}
+        >
+          {m.gameWayIdea()}
+        </button>
+        {!view && (
           <button
-            key={option.id}
             type="button"
             className="fm-game-option"
-            data-game-way={option.id}
-            aria-pressed={way === option.id}
+            data-game-way="existing"
             disabled={busy}
-            onClick={() => {
-              setWay(option.id);
-              if (option.id === "existing") void startGame("", "existing");
-            }}
+            onClick={() => void startGame({ name: m.gameNameDefault(), way: "existing" })}
           >
-            {option.words()}
+            {m.gameWayExisting()}
           </button>
-        ))}
+        )}
       </div>
-      {way && way !== "existing" && (
-        <form
-          className="fm-game-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            start();
-          }}
-        >
-          <label htmlFor={field}>{m.gameNameLabel()}</label>
-          <input
-            id={field}
-            className="fm-game-text"
-            value={name}
-            maxLength={80}
-            placeholder={m.gameNameDefault()}
-            // biome-ignore lint/a11y/noAutofocus: the field opens on the person's own press.
-            autoFocus
-            onChange={(event) => setName(event.target.value)}
-          />
-          <span className="fm-game-small">{m.gameNameHint()}</span>
-          <Button type="submit" size="lg" pending={busy}>
-            {m.gameCreate()}
-          </Button>
-        </form>
-      )}
+      {fromIdea && <FromIdea />}
       {games && games.length > 0 && (
         <>
           <h2 className="fm-game-subtitle">{m.gameKeepGoing()}</h2>
@@ -285,6 +273,94 @@ function Games({ heading }: { heading: HeadingRef }) {
         </>
       )}
     </>
+  );
+}
+
+/** The first screen's one form: the idea, files to look at, and a name when there is one. */
+function FromIdea() {
+  const busy = useGamePath((s) => s.busy);
+  const talking = useTalking();
+  // Kept while the app is open, so leaving the screen never loses an idea.
+  const { idea, files, name } = useGamePath((s) => s.newGame);
+  const ideaId = useId();
+  const nameId = useId();
+  const ready = fits(idea.text, GAME_PITCH_MAX) && fits(name, GAME_NAME_MAX) && !talking;
+  const start = () => {
+    if (!ready) return;
+    const pitch = idea.text.trim();
+    void startGame(
+      {
+        name: name.trim() || m.gameNameDefault(),
+        way: "idea",
+        ...(pitch ? { pitch } : {}),
+        ...(pitch && idea.genre ? { genre: idea.genre } : {}),
+      },
+      files,
+    );
+  };
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        start();
+      }}
+    >
+      <div className="fm-game-field">
+        <label htmlFor={ideaId}>{m.gamePitchTitle()}</label>
+        <span className="fm-game-small">{m.gamePitchWhy()}</span>
+        <IdeaBox
+          id={ideaId}
+          idea={idea.text}
+          autoFocus
+          onIdea={(next) => writeNewGame({ idea: next })}
+          onAttach={(paths) =>
+            // The files chosen by now, since the chooser may have been open for a while.
+            writeNewGame({
+              files: [...new Set([...useGamePath.getState().newGame.files, ...paths])],
+            })
+          }
+        />
+        {files.length > 0 && (
+          <>
+            <ul className="fm-game-files">
+              {files.map((path) => {
+                const file = path.split(/[\\/]/).at(-1) ?? path;
+                return (
+                  <li key={path} data-game-file={file}>
+                    <span>{file}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      aria-label={m.uiVoiceRemove({ name: file })}
+                      onClick={() => writeNewGame({ files: files.filter((one) => one !== path) })}
+                    >
+                      ×
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            <span className="fm-game-small">{m.gameAttachWhy()}</span>
+          </>
+        )}
+      </div>
+      <div className="fm-game-field">
+        <label htmlFor={nameId}>{m.gameNameLabel()}</label>
+        <span className="fm-game-small">{m.gameNameHint()}</span>
+        <TextBox
+          id={nameId}
+          marker="name"
+          max={GAME_NAME_MAX}
+          hint={m.gameNameDefault()}
+          value={name}
+          onChange={(next) => writeNewGame({ name: next })}
+        />
+      </div>
+      <Button type="submit" size="lg" pending={busy} disabled={!ready} data-game-start="">
+        {m.gameCreate()}
+      </Button>
+    </form>
   );
 }
 

@@ -25,6 +25,7 @@ import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { ModelCheck } from "@shared/modelCheck";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved, ComputerSignIns, LimitRefusal, SignInPlace } from "@shared/signIns";
+import type { SetupReport } from "../accounts/clientSetup";
 import type { ContractChangeName } from "../connection/contractChanges";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import type { CustomTokenConnection } from "../quota/readerless";
@@ -178,7 +179,10 @@ export type ComputerForgesSide = {
 export type ComputerSignInsSide = {
   readonly clients: {
     missing: () => Promise<SetupClient[]>;
-    install: (client: SetupClient) => Promise<boolean>;
+    /** Whether WSL is there (`hasWsl`); absent where the computer does not report it. */
+    wsl?: () => Promise<boolean>;
+    /** `report` hears each step here; a computer that runs work reports none. */
+    install: (client: SetupClient, report?: SetupReport) => Promise<boolean>;
   };
   /**
    * What it holds now, read in place and never asked for, as the home's

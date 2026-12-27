@@ -161,15 +161,8 @@ export function nextFirstmateModel(
   return pool.find((model) => firstmateModelKey(model) === value) ?? null;
 }
 
-/** The native select Firstmate's own model and account pickers share. */
+/** How wide a settings row's dropdown may grow; its look is design/controls.css. */
 export const FIRSTMATE_SELECT_STYLE = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-sm)",
-  color: "var(--fg-1)",
-  background: "var(--bg-2)",
-  border: "1px solid var(--line-1)",
-  borderRadius: "var(--radius-m)",
-  padding: "var(--space-2) var(--space-3)",
   maxWidth: "calc(var(--space-9) * 3)",
 } as const;
 

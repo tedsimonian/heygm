@@ -442,6 +442,7 @@ export function FirstRunGate() {
             accounts={accounts}
             busyProviderId={busyProviderId}
             onConnect={connect}
+            setup={{ onInstalled: refresh }}
             variant="stage"
           />
         )}

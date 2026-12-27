@@ -78,13 +78,13 @@ export function Row({
       : "transparent";
   const rowStyle: React.CSSProperties = {
     display: "grid",
-    gridTemplateColumns: "6px minmax(0, 1fr) auto",
+    gridTemplateColumns: "8px minmax(0, 1fr) auto",
     alignItems: "center",
     columnGap: 8,
     width: "100%",
     boxSizing: "border-box",
     margin: 0,
-    padding: "5px 6px",
+    padding: "7px 6px",
     paddingInlineStart: 6 + depth * INDENT_PX,
     border: "none",
     borderRadius: "var(--radius-s)",
@@ -102,7 +102,7 @@ export function Row({
       {mark === undefined ? (
         <StatusDot tone={tone} label={toneLabel ?? tone} />
       ) : (
-        <span style={{ display: "flex", justifyContent: "center", width: 6 }}>
+        <span style={{ display: "flex", justifyContent: "center", width: 8 }}>
           <span style={{ display: "flex", marginInline: -3 }}>{mark}</span>
         </span>
       )}

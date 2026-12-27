@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "every-screen-check",
+      "reason": "Tests and rules for people who build HeyGM; nothing in the app changes."
+    }
+  ]
+}

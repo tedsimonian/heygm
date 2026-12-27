@@ -12,6 +12,7 @@ import { startPrivateOnScreen } from "./app/privateOnScreen";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
 import { CallChipPage, isCallChipPage } from "./call/CallChipPage";
+import { keepOpenDropdownKeys } from "./design/core/openDropdown";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
 import { isCardOverlayPage } from "./overlay/overlayPage";
@@ -30,6 +31,8 @@ if (!container) throw new Error("Renderer root element missing");
 countPresses();
 // The text cursor blinks only for a while after the last key or press (app/caretBlink.ts).
 followCaretBlink();
+// An open dropdown keeps its keys from every command registered after this (design/core/openDropdown.ts).
+keepOpenDropdownKeys();
 // Personal details are hidden from the first frame, the window and the card
 // overlay alike, until the saved look says to show them (docs/private-details.md).
 startPrivateOnScreen(
