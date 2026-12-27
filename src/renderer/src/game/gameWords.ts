@@ -1,7 +1,8 @@
-import type { PathAnswers, STORES } from "@shared/game/answers";
+import { type PathAnswers, type PickedAgain, SKILLS, type STORES } from "@shared/game/answers";
 import type { EngineTarget } from "@shared/game/engineFacts";
 import type { EngineNote } from "@shared/game/engineRules";
 import type { PathPartId, PathStepId, QuestionId, StepCheckId, StepState } from "@shared/game/path";
+import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 
 type Words<T extends string> = Record<T, () => string>;
@@ -192,6 +193,32 @@ const CODE_NAMES = {
 };
 export const languageWord = (id: One<"language">) =>
   id === "none" ? m.gameLanguageNone() : CODE_NAMES[id];
+
+/** A language's name in itself, which its own readers find in any list. */
+export const ownLanguageName = (tag: string) => {
+  const name = new Intl.DisplayNames([tag], { type: "language" }).of(tag) ?? tag;
+  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+};
+
+/** An answer given in an earlier game, in the words of its question's own options. */
+export function pickWords(picks: PickedAgain): string {
+  const { levels, purpose, hours, platforms, gameLanguages, comfort, stores } = picks;
+  const { style, palette, artist, work, language } = picks;
+  return formatList([
+    ...(levels ? SKILLS.map((id) => `${SKILL_WORDS[id]()}: ${LEVEL_WORDS[levels[id]]()}`) : []),
+    ...(purpose ? [PURPOSE_WORDS[purpose]()] : []),
+    ...(hours ? [HOURS_WORDS[hours]()] : []),
+    ...(platforms ?? []).map((id) => PLATFORM_WORDS[id]()),
+    ...(gameLanguages ?? []).map(ownLanguageName),
+    ...(style ? [STYLE_WORDS[style]()] : []),
+    ...(palette ? [PALETTE_WORDS[palette]()] : []),
+    ...(artist ? [ARTIST_WORDS[artist]()] : []),
+    ...(work ? [WORK_WORDS[work]()] : []),
+    ...(language ? [languageWord(language)] : []),
+    ...(comfort ?? []).map((id) => COMFORT_WORDS[id]()),
+    ...(stores ?? []).map(storeWord),
+  ]);
+}
 
 /** Each question's words: what it asks, and why. */
 export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () => string }> = {

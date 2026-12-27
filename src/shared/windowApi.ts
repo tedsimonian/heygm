@@ -106,7 +106,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
-import type { GameApi } from "./gameApi";
+import type { GameApi } from "./game/gameApi";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -508,7 +508,6 @@ export type FirstmateApi = {
     /** Takes a kept job off the list without running its remove; it may still run there. */
     forgetKept: (id: string) => Promise<{ id: string }>;
   };
-  /** The path from an idea to a finished game (docs/game-path.md). */
   game: GameApi;
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;

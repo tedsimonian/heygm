@@ -7,6 +7,7 @@ import {
   boardViewSchema,
 } from "../boards/board";
 import { GAME_WAYS } from "../game/answers";
+import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
 import { gameListingSchema, gameNameSchema, gameViewSchema, pathChangeSchema } from "../game/path";
 import type { ChannelDeclaration } from "./common";
 
@@ -41,6 +42,20 @@ export const gameChannels = {
     reach: "views",
     request: z.tuple([repoId, pathChangeSchema]),
     response: gameViewSchema,
+  },
+  "inf:game:memory": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: gameMemorySchema,
+  },
+  "inf:game:remember": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([gameMemoryChangeSchema]),
+    response: gameMemorySchema,
   },
   // Starts work on the first mate's computer, so every window of the home may ask.
   "inf:game:first-version": {

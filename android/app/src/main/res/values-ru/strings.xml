@@ -3378,6 +3378,11 @@
     <string name="gameMapLater">Будет позже</string>
     <string name="gameMapShow">Показать карту</string>
     <string name="gameMapTitle">Путь к вашей игре</string>
+    <string name="gameMemoryEmpty">Пока ничего. Когда вы дадите один и тот же ответ в двух играх, я спрошу, нужно ли его запомнить.</string>
+    <string name="gameMemoryForgetLabel">Забыть мой ответ на вопрос: %1$s</string>
+    <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
+    <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
+    <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
     <string name="gameMissingNote">Можно идти дальше. То, чего не хватает, останется отмеченным, и к нему можно вернуться.</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
@@ -3413,6 +3418,13 @@
     <string name="gamePartRough">Основа игры</string>
     <string name="gamePartSize">Размер</string>
     <string name="gamePartYou">О вас</string>
+    <string name="gamePastForget">Забыть</string>
+    <string name="gamePastLast">В игре %2$s вы выбрали: %1$s</string>
+    <string name="gamePastRemember">Запомнить</string>
+    <string name="gamePastRemembered">Я помню это для ваших следующих игр. Это всё ещё можно изменить.</string>
+    <string name="gamePastTwice">Вы выбрали это и в игре %1$s. Запомнить это для следующих игр?</string>
+    <string name="gamePastUse">Использовать снова</string>
+    <string name="gamePastUsual">Обычно вы выбираете: %1$s</string>
     <string name="gamePathMissing">У этого проекта ещё нет плана игры.</string>
     <string name="gamePathNewer">Этот план игры создан в более новой версии HeyGM. Обновите HeyGM, чтобы открыть его.</string>
     <string name="gamePathUnreadable">Файл game/journey.json повреждён, поэтому изменений в нём нет. Восстановите старую копию и попробуйте ещё раз.</string>

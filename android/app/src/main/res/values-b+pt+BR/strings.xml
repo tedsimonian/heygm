@@ -3274,6 +3274,11 @@
     <string name="gameMapLater">Vem depois</string>
     <string name="gameMapShow">Mostrar o mapa</string>
     <string name="gameMapTitle">O caminho até o seu jogo</string>
+    <string name="gameMemoryEmpty">Nada ainda. Quando você escolher a mesma resposta em dois jogos, eu pergunto se devo lembrar dela.</string>
+    <string name="gameMemoryForgetLabel">Esquecer minha resposta a: %1$s</string>
+    <string name="gameMemorySuggest">Sugerir o que você já escolheu antes</string>
+    <string name="gameMemoryTitle">O que eu lembro para os seus próximos jogos</string>
+    <string name="gameMemoryUnreadable">Não consegui ler o que lembro sobre os seus jogos, então não mudei nada.</string>
     <string name="gameMissingNote">Você pode seguir. O que falta fica marcado para você voltar depois.</string>
     <string name="gameMultiplayerNote">Jogar online com outras pessoas é muito mais difícil de construir. No primeiro jogo, comece com uma pessoa só ou em uma única tela.</string>
     <string name="gameMyPick">Minha escolha</string>
@@ -3309,6 +3314,13 @@
     <string name="gamePartRough">Núcleo do jogo</string>
     <string name="gamePartSize">Tamanho</string>
     <string name="gamePartYou">Sobre você</string>
+    <string name="gamePastForget">Esquecer</string>
+    <string name="gamePastLast">Em %2$s você escolheu: %1$s</string>
+    <string name="gamePastRemember">Lembrar</string>
+    <string name="gamePastRemembered">Vou lembrar disso nos seus próximos jogos. Você ainda pode mudar.</string>
+    <string name="gamePastTwice">Você também escolheu isso em %1$s. Devo lembrar disso nos seus próximos jogos?</string>
+    <string name="gamePastUse">Usar de novo</string>
+    <string name="gamePastUsual">O que você costuma escolher: %1$s</string>
     <string name="gamePathMissing">Este projeto ainda não tem um plano de jogo.</string>
     <string name="gamePathNewer">Um HeyGM mais novo fez este plano de jogo. Atualize o HeyGM para abrir.</string>
     <string name="gamePathUnreadable">O arquivo game/journey.json está danificado, então não mudei nada nele. Restaure uma cópia antiga e tente de novo.</string>

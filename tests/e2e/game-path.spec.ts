@@ -316,3 +316,78 @@ test("the first version starts from its button, with nothing to send", async () 
     await launched.close();
   }
 });
+
+test("the next game knows what the person picked before, and asks before it remembers", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    const past = (state: string) => page.locator(`[data-game-past="${state}"]`);
+    const newGame = async (name: string) => {
+      await page.locator('[data-game-way="idea"]').click();
+      await page.getByLabel(m.gameNameLabel()).fill(name);
+      await page.keyboard.press("Enter");
+      await at(page, "idea/levels");
+    };
+    const toGames = (name: string) => page.getByRole("button", { name, exact: true }).click();
+    await test.step("a first game says nothing about the past", async () => {
+      await page.locator("[data-open-game-path]").click();
+      await expect(page.locator("[data-game-memory]")).toHaveCount(0);
+      await newGame("Moth Post");
+      await expect(page.locator("[data-game-past]")).toHaveCount(0);
+      await page.locator("[data-game-all-new]").click();
+      await goOn(page);
+      await at(page, "idea/purpose");
+      await answer(page, "fun").check();
+      await goOn(page);
+      await at(page, "idea/hours");
+      await toGames("Moth Post");
+    });
+    await test.step("the second game offers the same answer, then to remember it", async () => {
+      await newGame("Frog Road");
+      await picture(page, "30-past-levels");
+      await expect(page.locator("[data-game-continue]")).toBeDisabled();
+      await pressKey(past("offer").getByRole("button"), "Enter");
+      await expect(page.locator('[data-game-level="art:never"]')).toBeChecked();
+      await picture(page, "31-past-twice");
+      await past("twice").getByRole("button").click();
+      await expect(past("remembered")).toBeVisible();
+      await goOn(page);
+      await at(page, "idea/purpose");
+      await expect(answer(page, "fun")).not.toBeChecked();
+      // Another answer is as welcome, and nothing is asked about it.
+      await answer(page, "sell").check();
+      await expect(past("offer")).toBeVisible();
+      await goOn(page);
+      await at(page, "idea/hours");
+      await toGames("Frog Road");
+    });
+    await test.step("the third game opens with what is remembered, not saved yet", async () => {
+      await expect(page.locator('[data-game-remembered="levels"]')).toBeVisible();
+      await picture(page, "32-memory");
+      await newGame("Owl Bakery");
+      await expect(page.locator('[data-game-level="code:never"]')).toBeChecked();
+      await picture(page, "33-past-remembered");
+      const folder = join(launched.userDataDir, "fleet", "owl-bakery");
+      const saved = () => readFileSync(join(folder, "game", "journey.json"), "utf8");
+      expect(JSON.parse(saved()).answers.levels).toBeUndefined();
+      await goOn(page);
+      await at(page, "idea/purpose");
+      expect(JSON.parse(saved()).answers.levels.code).toBe("never");
+      // The newest game's answer is the one offered.
+      await expect(past("offer")).toContainText("Frog Road");
+      await toGames("Owl Bakery");
+    });
+    await test.step("the person forgets one, and turns it all off", async () => {
+      await page.locator('[data-game-remembered="levels"]').getByRole("button").click();
+      await expect(page.locator("[data-game-remembered]")).toHaveCount(0);
+      await pressKey(page.getByRole("switch", { name: m.gameMemorySuggest() }), "Space");
+      await expect(page.getByRole("switch", { name: m.gameMemorySuggest() })).not.toBeChecked();
+      await newGame("Crab Bank");
+      await expect(page.locator("[data-game-past]")).toHaveCount(0);
+      await expect(page.locator('[data-game-level="code:never"]')).not.toBeChecked();
+    });
+  } finally {
+    await launched.close();
+  }
+});

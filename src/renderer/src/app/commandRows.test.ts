@@ -378,7 +378,7 @@ describe("a panel's commands in command search (docs/keyboard.md, \"A panel's co
       commandRows(query, () => null, bindings, { devices: false }, [open, board]).map(
         (row) => row.id,
       );
-    expect(found("board").slice(0, 2)).toEqual([board.id, "settings.keyboard"]);
+    expect(found("board").slice(0, 3)).toEqual(["boards.open", board.id, "settings.keyboard"]);
     expect(found("tasks")).not.toContain(board.id);
   });
 

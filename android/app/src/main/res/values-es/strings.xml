@@ -3274,6 +3274,11 @@
     <string name="gameMapLater">Más adelante</string>
     <string name="gameMapShow">Mostrar el mapa</string>
     <string name="gameMapTitle">El camino hacia tu juego</string>
+    <string name="gameMemoryEmpty">Nada todavía. Cuando elijas la misma respuesta en dos juegos, te preguntaré si debo recordarla.</string>
+    <string name="gameMemoryForgetLabel">Olvidar mi respuesta a: %1$s</string>
+    <string name="gameMemorySuggest">Sugerir lo que elegiste antes</string>
+    <string name="gameMemoryTitle">Lo que recuerdo para tus próximos juegos</string>
+    <string name="gameMemoryUnreadable">No pude leer lo que recuerdo de tus juegos, así que no cambié nada.</string>
     <string name="gameMissingNote">Puedes seguir. Lo que falta queda marcado para que puedas volver.</string>
     <string name="gameMultiplayerNote">Jugar en línea con otras personas es mucho más difícil de construir. Para un primer juego, empieza en solitario o en una sola pantalla.</string>
     <string name="gameMyPick">Mi elección</string>
@@ -3309,6 +3314,13 @@
     <string name="gamePartRough">Núcleo del juego</string>
     <string name="gamePartSize">Tamaño</string>
     <string name="gamePartYou">Sobre ti</string>
+    <string name="gamePastForget">Olvidarlo</string>
+    <string name="gamePastLast">En %2$s elegiste: %1$s</string>
+    <string name="gamePastRemember">Recordarlo</string>
+    <string name="gamePastRemembered">Recuerdo esto para tus próximos juegos. Aún puedes cambiarlo.</string>
+    <string name="gamePastTwice">También elegiste esto en %1$s. ¿Lo recuerdo para tus próximos juegos?</string>
+    <string name="gamePastUse">Usarlo otra vez</string>
+    <string name="gamePastUsual">Lo que sueles elegir: %1$s</string>
     <string name="gamePathMissing">Este proyecto aún no tiene un plan de juego.</string>
     <string name="gamePathNewer">Este plan de juego lo hizo una versión más nueva de HeyGM. Actualiza HeyGM para abrirlo.</string>
     <string name="gamePathUnreadable">El archivo game/journey.json está dañado, así que no lo he cambiado. Restaura una copia anterior e inténtalo de nuevo.</string>

@@ -56,6 +56,7 @@ import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { GameBoards } from "./game/gameBoards";
+import type { GameMemories } from "./game/gameMemories";
 import type { GamePaths } from "./game/gamePaths";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
@@ -296,6 +297,7 @@ export type CoreServices = {
   gamePaths: GamePaths;
   /** The boards of each game's own systems (docs/game-boards.md). */
   gameBoards: GameBoards;
+  gameMemories: GameMemories;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;

@@ -40,6 +40,7 @@ import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { GameBoards } from "./game/gameBoards";
+import { GameMemories } from "./game/gameMemories";
 import { GamePaths } from "./game/gamePaths";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
@@ -1673,6 +1674,7 @@ async function buildServices(
           .map(({ id }) => id),
       tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     }),
+    gameMemories: new GameMemories(paths.gameMemoryFile),
     projectSetups,
     projectContributions,
     projectChanges,

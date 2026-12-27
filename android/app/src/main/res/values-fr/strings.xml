@@ -3274,6 +3274,11 @@
     <string name="gameMapLater">Plus tard</string>
     <string name="gameMapShow">Afficher la carte</string>
     <string name="gameMapTitle">Le chemin vers votre jeu</string>
+    <string name="gameMemoryEmpty">Rien pour l’instant. Quand vous choisissez la même réponse dans deux jeux, je vous demande si je dois m’en souvenir.</string>
+    <string name="gameMemoryForgetLabel">Oublier ma réponse à : %1$s</string>
+    <string name="gameMemorySuggest">Suggérer ce que vous avez déjà choisi</string>
+    <string name="gameMemoryTitle">Ce dont je me souviens pour vos prochains jeux</string>
+    <string name="gameMemoryUnreadable">Je n’ai pas pu lire ce dont je me souviens de vos jeux, je n’ai donc rien changé.</string>
     <string name="gameMissingNote">Vous pouvez continuer. Ce qui manque reste signalé pour que vous puissiez y revenir.</string>
     <string name="gameMultiplayerNote">Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.</string>
     <string name="gameMyPick">Mon choix</string>
@@ -3309,6 +3314,13 @@
     <string name="gamePartRough">Cœur du jeu</string>
     <string name="gamePartSize">Taille</string>
     <string name="gamePartYou">À propos de vous</string>
+    <string name="gamePastForget">Oublier</string>
+    <string name="gamePastLast">Dans %2$s, vous avez choisi : %1$s</string>
+    <string name="gamePastRemember">S’en souvenir</string>
+    <string name="gamePastRemembered">Je m’en souviens pour vos prochains jeux. Vous pouvez toujours le changer.</string>
+    <string name="gamePastTwice">Vous avez aussi choisi cela dans %1$s. Dois-je m’en souvenir pour vos prochains jeux ?</string>
+    <string name="gamePastUse">Reprendre</string>
+    <string name="gamePastUsual">Ce que vous choisissez d’habitude : %1$s</string>
     <string name="gamePathMissing">Ce projet n’a pas encore de plan de jeu.</string>
     <string name="gamePathNewer">Un HeyGM plus récent a créé ce plan de jeu. Mettez HeyGM à jour pour l’ouvrir.</string>
     <string name="gamePathUnreadable">Le fichier game/journey.json est endommagé, je ne l’ai donc pas modifié. Restaurez une copie plus ancienne, puis réessayez.</string>
