@@ -3463,6 +3463,8 @@
     <string name="gameStoreWebsite">Můj vlastní web</string>
     <string name="gameStoresTitle">Kde lidé vaši hru získají?</string>
     <string name="gameStoresWhy">Ukážu vám kroky pro každé místo. Tlačítko pro zveřejnění mačkáte vždy vy.</string>
+    <string name="gameStoryOpen">Napsat příběh</string>
+    <string name="gameStoryWhy">Všichni, kdo tvoří tvou hru, se řídí stránkami příběhu, které schválíš, proto je napiš, než začneš stavět.</string>
     <string name="gameStyleClay">Plastelína nebo hračky</string>
     <string name="gameStyleDrawn">Kreslený rukou</string>
     <string name="gameStyleLowpoly">Low-poly</string>

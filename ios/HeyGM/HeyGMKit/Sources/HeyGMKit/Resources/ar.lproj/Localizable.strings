@@ -2836,6 +2836,8 @@
 "gameStoreWebsite" = "موقعي الخاص";
 "gameStoresTitle" = "من أين سيحصل الناس على لعبتك؟";
 "gameStoresWhy" = "أعرض عليك خطوات كل مكان. وأنت دائمًا من يضغط زر النشر.";
+"gameStoryOpen" = "اكتب قصتك";
+"gameStoryWhy" = "كل من يبني لعبتك يتبع صفحات القصة التي توافق عليها، لذا اكتبها قبل البناء.";
 "gameStyleClay" = "صلصال أو ألعاب";
 "gameStyleDrawn" = "رسم يدوي";
 "gameStyleLowpoly" = "مضلعات قليلة";

@@ -2836,6 +2836,8 @@
 "gameStoreWebsite" = "我自己的网站";
 "gameStoresTitle" = "大家会在哪里得到你的游戏？";
 "gameStoresWhy" = "我会告诉你每个地方的步骤。发布按钮始终由你自己按。";
+"gameStoryOpen" = "写下你的故事";
+"gameStoryWhy" = "制作游戏的每个人都会遵循你批准的故事页面，所以请在制作之前先写好。";
 "gameStyleClay" = "黏土或玩具";
 "gameStyleDrawn" = "手绘";
 "gameStyleLowpoly" = "低多边形";

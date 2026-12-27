@@ -3151,6 +3151,8 @@
     <string name="gameStoreWebsite">Trang web của tôi</string>
     <string name="gameStoresTitle">Mọi người sẽ lấy trò chơi của bạn ở đâu?</string>
     <string name="gameStoresWhy">Tôi chỉ cho bạn các bước của từng nơi. Bạn luôn là người bấm nút phát hành.</string>
+    <string name="gameStoryOpen">Viết câu chuyện của bạn</string>
+    <string name="gameStoryWhy">Mọi người làm trò chơi đều theo các trang câu chuyện bạn đã duyệt, nên hãy viết trước khi xây dựng.</string>
     <string name="gameStyleClay">Đất nặn hoặc đồ chơi</string>
     <string name="gameStyleDrawn">Vẽ tay</string>
     <string name="gameStyleLowpoly">Low-poly</string>

@@ -141,6 +141,12 @@ const flat = (answers: PathAnswers) =>
   answers.genre === "puzzle_strategy2d" ||
   answers.genre === "rpg2d";
 
+/** A game that lives on its characters and scenes, which belong on the Story screen. */
+export const tellsStory = (answers: PathAnswers): boolean =>
+  answers.genre === "story" ||
+  answers.genre === "rpg2d" ||
+  answers.features?.includes("story_choices") === true;
+
 /** The smaller steps inside a big one, each a few questions about one thing. */
 export type PathPartId =
   | "you"

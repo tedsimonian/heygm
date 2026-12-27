@@ -2945,6 +2945,8 @@ object PhoneMessages {
     fun `gameStoreWebsite`(): String = PhoneWords.format("gameStoreWebsite", listOf())
     fun `gameStoresTitle`(): String = PhoneWords.format("gameStoresTitle", listOf())
     fun `gameStoresWhy`(): String = PhoneWords.format("gameStoresWhy", listOf())
+    fun `gameStoryOpen`(): String = PhoneWords.format("gameStoryOpen", listOf())
+    fun `gameStoryWhy`(): String = PhoneWords.format("gameStoryWhy", listOf())
     fun `gameStyleClay`(): String = PhoneWords.format("gameStyleClay", listOf())
     fun `gameStyleDrawn`(): String = PhoneWords.format("gameStyleDrawn", listOf())
     fun `gameStyleLowpoly`(): String = PhoneWords.format("gameStyleLowpoly", listOf())

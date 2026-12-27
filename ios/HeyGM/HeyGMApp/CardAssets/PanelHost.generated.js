@@ -112709,6 +112709,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I show you the steps of each place. You always press the publish button yourself.`;
   }
+  function gameStoryOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب قصتك`;
+      case "cs":
+        return `Napsat příběh`;
+      case "de":
+        return `Deine Geschichte schreiben`;
+      case "es":
+        return `Escribir tu historia`;
+      case "fr":
+        return `Écrire votre histoire`;
+      case "ja":
+        return `物語を書く`;
+      case "ko":
+        return `이야기 쓰기`;
+      case "pl":
+        return `Napisz swoją historię`;
+      case "pt-BR":
+        return `Escrever sua história`;
+      case "ru":
+        return `Написать историю`;
+      case "vi":
+        return `Viết câu chuyện của bạn`;
+      case "zh-Hans":
+        return `写下你的故事`;
+      case "zh-Hant":
+        return `寫下你的故事`;
+      case "en-XA":
+        return `[Ŵŕîţé ýöûŕ šţöŕý ~~~~~~]`;
+      case "ar-XB":
+        return `‮Write your story‬`;
+    }
+    return `Write your story`;
+  }
+  function gameStoryWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل من يبني لعبتك يتبع صفحات القصة التي توافق عليها، لذا اكتبها قبل البناء.`;
+      case "cs":
+        return `Všichni, kdo tvoří tvou hru, se řídí stránkami příběhu, které schválíš, proto je napiš, než začneš stavět.`;
+      case "de":
+        return `Alle, die dein Spiel bauen, folgen den Seiten der Geschichte, die du freigibst. Schreib sie also vor dem Bauen.`;
+      case "es":
+        return `Quienes crean tu juego siguen las páginas de la historia que apruebas, así que escríbelas antes de construir.`;
+      case "fr":
+        return `Tous ceux qui créent votre jeu suivent les pages de l’histoire que vous approuvez : écrivez-les avant de construire.`;
+      case "ja":
+        return `ゲームを作る全員が、あなたが承認した物語のページに従います。作り始める前に書きましょう。`;
+      case "ko":
+        return `게임을 만드는 모두가 승인한 이야기 페이지를 따라요. 만들기 전에 먼저 써 두세요.`;
+      case "pl":
+        return `Wszyscy, którzy tworzą twoją grę, trzymają się zatwierdzonych przez ciebie stron historii, więc napisz je przed budowaniem.`;
+      case "pt-BR":
+        return `Todos que criam o seu jogo seguem as páginas da história que você aprova, então escreva-as antes de construir.`;
+      case "ru":
+        return `Все, кто делает вашу игру, следуют страницам истории, которые вы одобрили, поэтому напишите их до начала работы.`;
+      case "vi":
+        return `Mọi người làm trò chơi đều theo các trang câu chuyện bạn đã duyệt, nên hãy viết trước khi xây dựng.`;
+      case "zh-Hans":
+        return `制作游戏的每个人都会遵循你批准的故事页面，所以请在制作之前先写好。`;
+      case "zh-Hant":
+        return `製作遊戲的每個人都會遵循你核准的故事頁面，所以請在製作之前先寫好。`;
+      case "en-XA":
+        return `[Éṽéŕýöñé ŵĥö ƀûîļðš ýöûŕ ĝáɱé ƒöļļöŵš ţĥé šţöŕý þáĝéš ýöû áþþŕöṽé, šö ŵŕîţé ţĥéɱ ƀéƒöŕé ýöû ƀûîļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Everyone who builds your game follows the story pages you approve, so write them before you build.‬`;
+    }
+    return `Everyone who builds your game follows the story pages you approve, so write them before you build.`;
+  }
   function gameStyleClay() {
     switch (currentLanguage()) {
       case "ar":
@@ -369672,6 +369742,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStoreWebsite,
     gameStoresTitle,
     gameStoresWhy,
+    gameStoryOpen,
+    gameStoryWhy,
     gameStyleClay,
     gameStyleDrawn,
     gameStyleLowpoly,
@@ -379061,6 +379133,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStoreWebsite": [],
     "gameStoresTitle": [],
     "gameStoresWhy": [],
+    "gameStoryOpen": [],
+    "gameStoryWhy": [],
     "gameStyleClay": [],
     "gameStyleDrawn": [],
     "gameStyleLowpoly": [],

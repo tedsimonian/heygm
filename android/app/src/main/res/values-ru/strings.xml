@@ -3463,6 +3463,8 @@
     <string name="gameStoreWebsite">Мой собственный сайт</string>
     <string name="gameStoresTitle">Где люди возьмут вашу игру?</string>
     <string name="gameStoresWhy">Я покажу шаги для каждого места. Кнопку публикации всегда нажимаете вы сами.</string>
+    <string name="gameStoryOpen">Написать историю</string>
+    <string name="gameStoryWhy">Все, кто делает вашу игру, следуют страницам истории, которые вы одобрили, поэтому напишите их до начала работы.</string>
     <string name="gameStyleClay">Пластилин или игрушки</string>
     <string name="gameStyleDrawn">Рисунок от руки</string>
     <string name="gameStyleLowpoly">Лоу-поли</string>

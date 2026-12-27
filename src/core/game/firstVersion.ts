@@ -19,7 +19,8 @@ The person cannot be expected to know what you need, and what you guess wrong he
    The card: write its body to a file in your card body folder, then run \`heygm-card-axi emit --id first-questions --title "Eight questions about your game" --body-file <file> --asking --actions '[{"id":"build","label":"Build it","default":true},{"id":"suggestions","label":"Use your suggestions"}]'\`, the title and labels in the person's language. The body is one form, each question as \`<p><label>The question<br>Suggestion: yours<br><textarea name="q1"></textarea></label></p>\`. An empty answer takes your suggestion.
 2. Build what they say. Every answer shows up in the game as they meant it. Where they had no wish, choose what fits the rest.
 3. Write the game in one go, in as few files as the engine they chose allows. With no engine, that is index.html and at most one more file for its words, and it opens by double-clicking.
-4. Write one script that plays it from the first screen to the end. Go through their answers one by one and see each in the running game. Look at one sheet, at most 900 pixels wide, with four small pictures. Fix with small edits, run once more, and finish. No README, and one picture on the card.`;
+4. Write one script that plays it from the first screen to the end. Go through their answers one by one and see each in the running game. Look at one sheet, at most 900 pixels wide, with four small pictures. Fix with small edits, run once more, and finish. No README, and one picture on the card.
+5. Commit game/vision.md with the game: a line for each question, with their answer in their own words, and "(suggested)" after one they took from you. Nothing else. Later helpers never see this talk and keep to that page.`;
 
 /** A game's name may be longer than a task's title has room for. */
 function titleOf(name: string): string {

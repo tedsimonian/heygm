@@ -2945,6 +2945,8 @@ public enum PhoneMessages {
     public static func `gameStoreWebsite`() -> String { PhoneWords.format("gameStoreWebsite", []) }
     public static func `gameStoresTitle`() -> String { PhoneWords.format("gameStoresTitle", []) }
     public static func `gameStoresWhy`() -> String { PhoneWords.format("gameStoresWhy", []) }
+    public static func `gameStoryOpen`() -> String { PhoneWords.format("gameStoryOpen", []) }
+    public static func `gameStoryWhy`() -> String { PhoneWords.format("gameStoryWhy", []) }
     public static func `gameStyleClay`() -> String { PhoneWords.format("gameStyleClay", []) }
     public static func `gameStyleDrawn`() -> String { PhoneWords.format("gameStyleDrawn", []) }
     public static func `gameStyleLowpoly`() -> String { PhoneWords.format("gameStyleLowpoly", []) }
@@ -13749,6 +13751,8 @@ extension PhoneWords {
         "gameStoreWebsite": [],
         "gameStoresTitle": [],
         "gameStoresWhy": [],
+        "gameStoryOpen": [],
+        "gameStoryWhy": [],
         "gameStyleClay": [],
         "gameStyleDrawn": [],
         "gameStyleLowpoly": [],

@@ -2836,6 +2836,8 @@
 "gameStoreWebsite" = "Meu próprio site";
 "gameStoresTitle" = "Onde as pessoas vão conseguir seu jogo?";
 "gameStoresWhy" = "Eu mostro os passos de cada lugar. Quem aperta o botão de publicar é sempre você.";
+"gameStoryOpen" = "Escrever sua história";
+"gameStoryWhy" = "Todos que criam o seu jogo seguem as páginas da história que você aprova, então escreva-as antes de construir.";
 "gameStyleClay" = "Massinha ou brinquedos";
 "gameStyleDrawn" = "Desenhado à mão";
 "gameStyleLowpoly" = "Low-poly";

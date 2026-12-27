@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import { FIRST_VERSION_PAGE, firstVersionTask } from "./firstVersion";
@@ -18,6 +19,12 @@ describe("firstVersionTask", () => {
     expect(FIRST_VERSION_PAGE.indexOf("8 short questions")).toBeLessThan(
       FIRST_VERSION_PAGE.indexOf("Build what they say"),
     );
+  });
+
+  it("keeps the answers where later helpers read them", () => {
+    const crew = readFileSync("resources/runbooks/game-craft/crew.md", "utf8");
+    expect(FIRST_VERSION_PAGE).toContain("Commit game/vision.md");
+    expect(crew).toContain("`game/vision.md`");
   });
 
   it("shortens a long name so the title fits", () => {

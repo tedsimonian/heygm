@@ -316,3 +316,49 @@ test("the first version starts from its button, with nothing to send", async () 
     await launched.close();
   }
 });
+
+test("a story game opens its own story before the work, and a puzzle is not asked", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page } = launched;
+    await page.evaluate(async () => {
+      for (const [folder, name, genre] of [
+        ["signal-box", "Signal Box", "puzzle_strategy2d"],
+        ["lost-letters", "Lost Letters", "story"],
+      ] as const) {
+        const { repo } = await window.heygm.repos.setup({ kind: "init", name: folder });
+        await window.heygm.game.start(repo.id, { name, way: "idea" });
+        await window.heygm.game.change(repo.id, { set: { genre } });
+        for (const id of ["idea", "prototype"] as const)
+          await window.heygm.game.change(repo.id, { step: { id, to: "skipped" } });
+        await window.heygm.game.change(repo.id, { set: { style: "shapes", size: "tiny" } });
+      }
+    });
+    const openPlan = async (name: RegExp) => {
+      await page.getByRole("button", { name }).click();
+      for (let n = 0; n < 6; n++) {
+        if (await page.locator('[data-game-path$="/plan/gamePlan"]').isVisible()) return;
+        const goOnButton = page.locator("[data-game-continue]:enabled");
+        if (await goOnButton.count()) await goOnButton.click();
+        else await page.locator("[data-game-skip]").click();
+      }
+      await at(page, "plan/gamePlan");
+    };
+    await page.locator("[data-open-game-path]").click();
+    await openPlan(/Signal Box/);
+    await expect(page.locator("[data-game-story]")).toHaveCount(0);
+    // The game's name in the step bar goes back to the list of games.
+    await page.getByRole("button", { name: "Signal Box", exact: true }).click();
+    await openPlan(/Lost Letters/);
+    await picture(page, "22-story-first");
+    await pressKey(page.locator("[data-game-story]"), "Enter");
+    // Two projects have a story here, and this game's own is the one that opens.
+    await expect(page.getByLabel(m.storyProject()).locator("option:checked")).toHaveText(
+      "lost-letters",
+    );
+    await picture(page, "23-its-story");
+  } finally {
+    await launched.close();
+  }
+});

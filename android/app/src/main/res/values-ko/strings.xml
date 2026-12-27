@@ -3151,6 +3151,8 @@
     <string name="gameStoreWebsite">내 웹사이트</string>
     <string name="gameStoresTitle">사람들은 어디에서 게임을 받나요?</string>
     <string name="gameStoresWhy">곳마다 필요한 단계를 보여 드려요. 출시 버튼은 언제나 직접 누르세요.</string>
+    <string name="gameStoryOpen">이야기 쓰기</string>
+    <string name="gameStoryWhy">게임을 만드는 모두가 승인한 이야기 페이지를 따라요. 만들기 전에 먼저 써 두세요.</string>
     <string name="gameStyleClay">찰흙 또는 장난감</string>
     <string name="gameStyleDrawn">손그림</string>
     <string name="gameStyleLowpoly">로우 폴리</string>

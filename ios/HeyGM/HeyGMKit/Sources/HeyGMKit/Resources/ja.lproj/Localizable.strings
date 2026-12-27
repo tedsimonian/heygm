@@ -2836,6 +2836,8 @@
 "gameStoreWebsite" = "自分のウェブサイト";
 "gameStoresTitle" = "みんなはどこであなたのゲームを手に入れますか？";
 "gameStoresWhy" = "場所ごとの手順を見せます。公開ボタンを押すのは、いつもあなたです。";
+"gameStoryOpen" = "物語を書く";
+"gameStoryWhy" = "ゲームを作る全員が、あなたが承認した物語のページに従います。作り始める前に書きましょう。";
 "gameStyleClay" = "粘土・おもちゃ";
 "gameStyleDrawn" = "手描き";
 "gameStyleLowpoly" = "ローポリ";

@@ -3151,6 +3151,8 @@
     <string name="gameStoreWebsite">我自己的網站</string>
     <string name="gameStoresTitle">大家會在哪裡取得你的遊戲？</string>
     <string name="gameStoresWhy">我會告訴你每個地方的步驟。發行按鈕始終由你自己按。</string>
+    <string name="gameStoryOpen">寫下你的故事</string>
+    <string name="gameStoryWhy">製作遊戲的每個人都會遵循你核准的故事頁面，所以請在製作之前先寫好。</string>
     <string name="gameStyleClay">黏土或玩具</string>
     <string name="gameStyleDrawn">手繪</string>
     <string name="gameStyleLowpoly">低多邊形</string>

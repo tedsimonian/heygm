@@ -3006,6 +3006,8 @@
   {"said":{"m":"gameStoreWebsite"},"words":"My own website"},
   {"said":{"m":"gameStoresTitle"},"words":"Where will people get your game?"},
   {"said":{"m":"gameStoresWhy"},"words":"I show you the steps of each place. You always press the publish button yourself."},
+  {"said":{"m":"gameStoryOpen"},"words":"Write your story"},
+  {"said":{"m":"gameStoryWhy"},"words":"Everyone who builds your game follows the story pages you approve, so write them before you build."},
   {"said":{"m":"gameStyleClay"},"words":"Clay or toys"},
   {"said":{"m":"gameStyleDrawn"},"words":"Hand-drawn"},
   {"said":{"m":"gameStyleLowpoly"},"words":"Low-poly"},

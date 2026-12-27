@@ -3671,6 +3671,8 @@
     <string name="gameStoreWebsite">موقعي الخاص</string>
     <string name="gameStoresTitle">من أين سيحصل الناس على لعبتك؟</string>
     <string name="gameStoresWhy">أعرض عليك خطوات كل مكان. وأنت دائمًا من يضغط زر النشر.</string>
+    <string name="gameStoryOpen">اكتب قصتك</string>
+    <string name="gameStoryWhy">كل من يبني لعبتك يتبع صفحات القصة التي توافق عليها، لذا اكتبها قبل البناء.</string>
     <string name="gameStyleClay">صلصال أو ألعاب</string>
     <string name="gameStyleDrawn">رسم يدوي</string>
     <string name="gameStyleLowpoly">مضلعات قليلة</string>

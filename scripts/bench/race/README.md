@@ -87,3 +87,18 @@ The page was frozen before Odile, Tomasz and Bashir were written, by an AI that 
 The older way, where the GM hands out a rough game in plain shapes, lost both its votes by a large margin and is gone.
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
+
+### 2026-12-27, adding to a finished game, with and without the person's saved answers
+
+Three finished games from the table above (Odile, Tomasz, Bashir) each got one request for something new, such as a boss mode. An AI that had not seen the change wrote the requests and eight marks a game: three on the new part working, five on it keeping to what the person had said when the game was first made. Three helpers built each request: plain AI with the game alone, HeyGM as it was (`concept.md` and the other pages), and HeyGM with `game/vision.md` and the line about it in `crew.md`. One judge a game, Claude Opus, played all three without knowing the sides.
+
+| Game | Plain AI | HeyGM before | With `vision.md` | Judge's order |
+|---|---|---|---|---|
+| Word game, two players | 38, 16 of 16 | 31, 13 of 16 | 32, 16 of 16 | vision, plain (small), before (clear) |
+| Beetles, boss mode | 38, 13 of 16 | 41, 14 of 16 | 58, 16 of 16 | vision, plain (clear), before (small) |
+| Lorry, contracts | 25, 16 of 16 | 42, 16 of 16 | 26, 15 of 16 | before, vision (small), plain (small) |
+| Together | 101, 45 of 48 | 114, 43 of 48 | 116, 47 of 48 | |
+
+Tokens are thousands above an empty helper's. **Against HeyGM as it was, the page won two of three for about the same tokens, so it stays.** Against plain AI it was placed higher all three times for about 15% more, which is over the 10% mark, and twice by a small margin.
+
+What this does not show: the two HeyGM sides got the small job's rules by hand, not the app's served instructions or its merge card, so HeyGM's real tokens are higher than here. The three pages were written by hand from the recorded answers, so a first version's helper writing one, and the few hundred tokens that takes, are untested. One run and one vote a game, and the finished games already showed most earlier answers in their code.

@@ -3359,6 +3359,8 @@
     <string name="gameStoreWebsite">Mi propia web</string>
     <string name="gameStoresTitle">¿Dónde conseguirá la gente tu juego?</string>
     <string name="gameStoresWhy">Te enseño los pasos de cada sitio. El botón de publicar siempre lo pulsas tú.</string>
+    <string name="gameStoryOpen">Escribir tu historia</string>
+    <string name="gameStoryWhy">Quienes crean tu juego siguen las páginas de la historia que apruebas, así que escríbelas antes de construir.</string>
     <string name="gameStyleClay">Plastilina o juguetes</string>
     <string name="gameStyleDrawn">Dibujado a mano</string>
     <string name="gameStyleLowpoly">Low-poly</string>
