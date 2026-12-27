@@ -29,6 +29,7 @@ function setUp(more: Partial<PlaytestsOptions> = {}) {
     changed: (view) => views.push(view),
     start: { web: start },
     look: async () => enginesNotChecked(),
+    android: async () => "no-phone",
     platform: "linux",
     ...more,
   };
@@ -97,6 +98,29 @@ describe("permission to play a game", () => {
       expect(windows).toHaveBeenCalledTimes(times);
     }
     expect(playtests.view().games).toEqual([]);
+  });
+
+  it("plays an Android game out of sight, so a yes for good holds", async () => {
+    const android = vi.fn<StartGame>(async () => {
+      throw new NotTested("stand-in: started");
+    });
+    const { playtests, run, asked } = setUp({ start: { android } });
+    const start = { apk: "index.html", package: "com.studio.fox" };
+    const running = run({ plan: { ...plan, target: "android", start } });
+    const ask = await asked();
+    expect(ask).toMatchObject({ target: "android", holdsMs: null });
+    playtests.answer(ask.id, "always");
+    await running;
+    await run({ plan: { ...plan, target: "android", start } });
+    expect(android).toHaveBeenCalledTimes(2);
+  });
+
+  it("looks for the Android emulator only with the person's yes, and never on a Mac", async () => {
+    const { playtests } = setUp();
+    expect(playtests.view().android).toBeNull();
+    expect((await playtests.look(true)).android).toBe("no-phone");
+    expect((await playtests.look(false)).android).toBeNull();
+    expect((await setUp({ platform: "darwin" }).playtests.look(true)).android).toBeNull();
   });
 
   it("does not test when nobody answers or the test is stopped", async () => {

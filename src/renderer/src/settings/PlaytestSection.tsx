@@ -1,10 +1,10 @@
-import { setupPage } from "@shared/engineSetup";
+import { ANDROID_PAGE, androidSteps, setupPage } from "@shared/engineSetup";
 import type { EngineHere } from "@shared/engines";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { PlaytestResult, PlaytestView } from "@shared/playtest";
 import { useState } from "react";
-import { EngineSetup } from "../app/EngineSetup";
+import { EngineSetup, SetupSteps } from "../app/EngineSetup";
 import { useShellStore } from "../app/store";
 import { usePlaytest } from "../app/usePlaytest";
 import { Button, Switch } from "../design";
@@ -123,6 +123,52 @@ export function PlaytestSection() {
               <span style={{ color: "var(--fg-3)", fontSize: "var(--text-sm)" }}>
                 {m.playtestMissing()}
               </span>
+            }
+          />
+        )}
+        {view.android && (
+          <SettingRow
+            id="playtest-android"
+            title={m.playtestAndroid()}
+            description={
+              <>
+                {m.playtestAndroidNote()}
+                {view.android !== "found" && (
+                  <details style={{ marginTop: "var(--space-1)" }}>
+                    <summary
+                      style={{ cursor: "pointer" }}
+                      aria-label={m.playtestHowLabel({ engine: m.playtestAndroid() })}
+                    >
+                      {m.playtestHow()}
+                    </summary>
+                    <div style={{ marginTop: "var(--space-2)" }}>
+                      <SetupSteps
+                        id="android"
+                        name={m.playtestAndroid()}
+                        steps={androidSteps(view.android)}
+                        remote={remote}
+                        buttons={{ get: m.playtestGet(), again: m.playtestLookAgain() }}
+                      />
+                    </div>
+                  </details>
+                )}
+              </>
+            }
+            control={
+              view.android === "missing" ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={m.playtestGetLabel({ engine: m.playtestAndroid() })}
+                  onClick={() => void window.heygm.app.openExternal(ANDROID_PAGE)}
+                >
+                  {m.playtestGet()}
+                </Button>
+              ) : (
+                <span style={{ color: "var(--fg-2)", fontSize: "var(--text-sm)" }}>
+                  {view.android === "found" ? m.playtestInstalled() : m.playtestAndroidNoPhone()}
+                </span>
+              )
             }
           />
         )}

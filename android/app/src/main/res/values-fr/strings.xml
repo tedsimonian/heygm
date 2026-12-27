@@ -5804,6 +5804,9 @@
     <string name="planStepCommand">La commande qu’il exécute</string>
     <string name="planStepYou">Vous</string>
     <string name="playtestAllowed">Testés sans demander</string>
+    <string name="playtestAndroid">Émulateur Android</string>
+    <string name="playtestAndroidNoPhone">Pas encore de téléphone virtuel</string>
+    <string name="playtestAndroidNote">Les jeux Android sont testés hors de vue, sur une copie d’un téléphone virtuel que vous avez créé. Vous n’en avez besoin que pour les jeux Android.</string>
     <string name="playtestAskAct">Tester</string>
     <string name="playtestAskAgain">Redemander</string>
     <string name="playtestAskAgainLabel">%1$s : redemander avant de tester</string>

@@ -5976,6 +5976,9 @@
     <string name="planStepCommand">Команда, которую он выполняет</string>
     <string name="planStepYou">Вы</string>
     <string name="playtestAllowed">Проверяются без вопроса</string>
+    <string name="playtestAndroid">Эмулятор Android</string>
+    <string name="playtestAndroidNoPhone">Виртуального телефона пока нет</string>
+    <string name="playtestAndroidNote">Игры для Android проверяются незаметно, на копии созданного вами виртуального телефона. Это нужно только для игр для Android.</string>
     <string name="playtestAskAct">Проверить</string>
     <string name="playtestAskAgain">Спрашивать снова</string>
     <string name="playtestAskAgainLabel">%1$s: снова спрашивать перед проверкой</string>

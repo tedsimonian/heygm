@@ -4941,6 +4941,9 @@
 "planStepCommand" = "Příkaz, který spouští";
 "planStepYou" = "Vy";
 "playtestAllowed" = "Testováno bez ptaní";
+"playtestAndroid" = "Emulátor Androidu";
+"playtestAndroidNoPhone" = "Zatím žádný virtuální telefon";
+"playtestAndroidNote" = "Hry pro Android se testují skrytě na kopii virtuálního telefonu, který jste vytvořili. Potřebujete to jen pro hry pro Android.";
 "playtestAskAct" = "Otestovat";
 "playtestAskAgain" = "Znovu se ptát";
 "playtestAskAgainLabel" = "%1$@: před testem se znovu ptát";

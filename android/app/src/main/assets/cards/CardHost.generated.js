@@ -146652,6 +146652,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tested without asking`;
   }
+  function playtestAndroid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محاكي Android`;
+      case "cs":
+        return `Emulátor Androidu`;
+      case "de":
+        return `Android-Emulator`;
+      case "es":
+        return `Emulador de Android`;
+      case "fr":
+        return `Émulateur Android`;
+      case "ja":
+        return `Android エミュレーター`;
+      case "ko":
+        return `Android 에뮬레이터`;
+      case "pl":
+        return `Emulator Androida`;
+      case "pt-BR":
+        return `Emulador do Android`;
+      case "ru":
+        return `Эмулятор Android`;
+      case "vi":
+        return `Trình giả lập Android`;
+      case "zh-Hans":
+        return `Android 模拟器`;
+      case "zh-Hant":
+        return `Android 模擬器`;
+      case "en-XA":
+        return `[Åñðŕöîð éɱûļáţöŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Android emulator‬`;
+    }
+    return `Android emulator`;
+  }
+  function playtestAndroidNoPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد هاتف افتراضي بعد`;
+      case "cs":
+        return `Zatím žádný virtuální telefon`;
+      case "de":
+        return `Noch kein virtuelles Handy`;
+      case "es":
+        return `Aún no hay teléfono virtual`;
+      case "fr":
+        return `Pas encore de téléphone virtuel`;
+      case "ja":
+        return `仮想スマートフォンがまだありません`;
+      case "ko":
+        return `아직 가상 휴대폰이 없음`;
+      case "pl":
+        return `Nie ma jeszcze wirtualnego telefonu`;
+      case "pt-BR":
+        return `Ainda não há celular virtual`;
+      case "ru":
+        return `Виртуального телефона пока нет`;
+      case "vi":
+        return `Chưa có điện thoại ảo`;
+      case "zh-Hans":
+        return `还没有虚拟手机`;
+      case "zh-Hant":
+        return `還沒有虛擬手機`;
+      case "en-XA":
+        return `[Ñö ṽîŕţûáļ þĥöñé ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No virtual phone yet‬`;
+    }
+    return `No virtual phone yet`;
+  }
+  function playtestAndroidNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُختبر ألعاب Android بعيدًا عن الأنظار، على نسخة من هاتف افتراضي أنشأته. تحتاج إلى هذا لألعاب Android فقط.`;
+      case "cs":
+        return `Hry pro Android se testují skrytě na kopii virtuálního telefonu, který jste vytvořili. Potřebujete to jen pro hry pro Android.`;
+      case "de":
+        return `Android-Spiele werden unsichtbar auf einer Kopie eines virtuellen Handys getestet, das Sie angelegt haben. Sie brauchen das nur für Android-Spiele.`;
+      case "es":
+        return `Los juegos de Android se prueban sin que los veas, en una copia de un teléfono virtual que creaste. Solo lo necesitas para juegos de Android.`;
+      case "fr":
+        return `Les jeux Android sont testés hors de vue, sur une copie d’un téléphone virtuel que vous avez créé. Vous n’en avez besoin que pour les jeux Android.`;
+      case "ja":
+        return `Android ゲームは、作成した仮想スマートフォンのコピーを使って、画面に表示せずにテストします。必要なのは Android ゲームの場合だけです。`;
+      case "ko":
+        return `Android 게임은 직접 만든 가상 휴대폰의 복사본에서 보이지 않게 테스트합니다. Android 게임에만 필요합니다.`;
+      case "pl":
+        return `Gry na Androida są testowane poza widokiem, na kopii utworzonego przez Ciebie wirtualnego telefonu. Potrzebujesz tego tylko do gier na Androida.`;
+      case "pt-BR":
+        return `Jogos para Android são testados fora da sua vista, em uma cópia de um celular virtual que você criou. Você só precisa disso para jogos para Android.`;
+      case "ru":
+        return `Игры для Android проверяются незаметно, на копии созданного вами виртуального телефона. Это нужно только для игр для Android.`;
+      case "vi":
+        return `Trò chơi Android được kiểm thử ngoài tầm nhìn, trên bản sao của điện thoại ảo bạn đã tạo. Bạn chỉ cần mục này cho trò chơi Android.`;
+      case "zh-Hans":
+        return `Android 游戏会在后台测试，使用你创建的虚拟手机的副本。只有 Android 游戏才需要它。`;
+      case "zh-Hant":
+        return `Android 遊戲會在背景測試，使用你建立的虛擬手機的副本。只有 Android 遊戲才需要它。`;
+      case "en-XA":
+        return `[Åñðŕöîð ĝáɱéš áŕé ţéšţéð öûţ öƒ šîĝĥţ, öñ á çöþý öƒ á ṽîŕţûáļ þĥöñé ýöû ɱáðé. Ýöû ñééð ţĥîš öñļý ƒöŕ Åñðŕöîð ĝáɱéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.‬`;
+    }
+    return `Android games are tested out of sight, on a copy of a virtual phone you made. You need this only for Android games.`;
+  }
   function playtestAskAct() {
     switch (currentLanguage()) {
       case "ar":
@@ -372819,6 +372924,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planStepCommand,
     planStepYou,
     playtestAllowed,
+    playtestAndroid,
+    playtestAndroidNoPhone,
+    playtestAndroidNote,
     playtestAskAct,
     playtestAskAgain,
     playtestAskAgainLabel,
@@ -382278,6 +382386,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planStepCommand": [],
     "planStepYou": [],
     "playtestAllowed": [],
+    "playtestAndroid": [],
+    "playtestAndroidNoPhone": [],
+    "playtestAndroidNote": [],
     "playtestAskAct": [],
     "playtestAskAgain": [],
     "playtestAskAgainLabel": ["game"],

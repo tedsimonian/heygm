@@ -15,6 +15,8 @@ export type RunningGame = {
   key: (key: PlaytestKey, down: boolean) => Promise<void>;
   /** Presses or lets go at a point, in parts of the picture's width and height. */
   press: (at: { x: number; y: number }, down: boolean) => Promise<void>;
+  /** Waits for what the game's place has yet to tell of the time played, such as its last frames. */
+  settle?: () => Promise<void>;
   /** When each new frame was shown, in `now()` milliseconds; null when this game's frames cannot be counted. */
   frames: () => number[] | null;
   /** How often this computer managed to look for a new frame; absent where every frame is told. */

@@ -5460,6 +5460,9 @@
     <string name="planStepCommand">它运行的命令</string>
     <string name="planStepYou">你</string>
     <string name="playtestAllowed">无需询问即可测试</string>
+    <string name="playtestAndroid">Android 模拟器</string>
+    <string name="playtestAndroidNoPhone">还没有虚拟手机</string>
+    <string name="playtestAndroidNote">Android 游戏会在后台测试，使用你创建的虚拟手机的副本。只有 Android 游戏才需要它。</string>
     <string name="playtestAskAct">测试</string>
     <string name="playtestAskAgain">恢复询问</string>
     <string name="playtestAskAgainLabel">%1$s：测试前恢复询问</string>

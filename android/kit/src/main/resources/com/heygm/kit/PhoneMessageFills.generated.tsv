@@ -5112,6 +5112,9 @@ planStepClosed
 planStepCommand		
 planStepYou		
 playtestAllowed		
+playtestAndroid		
+playtestAndroidNoPhone		
+playtestAndroidNote		
 playtestAskAct		
 playtestAskAgain		
 playtestAskAgainLabel	game	
