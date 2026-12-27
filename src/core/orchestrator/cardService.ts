@@ -1010,7 +1010,7 @@ export class CardService {
 
   /**
    * An author explicitly withdraws its own offer: resolve the row, remove
-   * the card from the stack and broadcast. Does not decommission a crewmate.
+   * the card from the stack and broadcast. Does not decommission a helper.
    */
   close(
     cardId: string,

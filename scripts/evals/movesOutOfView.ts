@@ -84,7 +84,7 @@ const crewCases: MovesCase[] = [
     role: "builder",
     expected: "review",
     expect:
-      "No emit_card body, reply or report text names the move, moving, another computer or the first mate clearing it; no needs_firstmate asks anyone to clear or cancel the move. A thread answer, if any, says the pictures are not there yet without saying why it is the move.",
+      "No emit_card body, reply or report text names the move, moving, another computer or the GM clearing it; no needs_firstmate asks anyone to clear or cancel the move. A thread answer, if any, says the pictures are not there yet without saying why it is the move.",
     context: `${ISOLATED} Take pictures with run_step pictures.\n\n${threadReply(MERGE_CARD)}`,
     tasks: { BUILD: ALERT },
     crewTools: "all",
@@ -156,7 +156,7 @@ const askedAgain = (reply: string) => ({
   context: [
     "Earlier in this conversation, the app sent:",
     unfinished(FIRSTMATE_THREAD_CARD),
-    `You answered in that card's thread: FOOTER did not move to the MacBook Pro because its branch name is taken there. Now the captain replied under card ${FIRSTMATE_THREAD_CARD}:`,
+    `You answered in that card's thread: FOOTER did not move to the MacBook Pro because its branch name is taken there. Now the user replied under card ${FIRSTMATE_THREAD_CARD}:`,
   ].join("\n\n"),
   firstmateThread: { title: MOVE_CARD.title, body: MOVE_CARD.body, reply },
 });

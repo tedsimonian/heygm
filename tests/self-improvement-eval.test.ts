@@ -44,7 +44,7 @@ describe("self-improvement evaluation", () => {
     try {
       // The run carries the rule's prompt with its scheduled time filled in; the context's list of
       // automations shows the same prompt with the placeholder still in it.
-      expect(host.prompt).toMatch(/crew review over the 7 days before [^{]/);
+      expect(host.prompt).toMatch(/helpers review over the 7 days before [^{]/);
     } finally {
       await host.close();
     }

@@ -660,7 +660,7 @@ describe("resolving a release", () => {
         "-q",
         "--no-ff",
         "-m",
-        `${title}\n\nThe helpers' verified words.${trailer}`,
+        `${title}\n\nThe crew's verified words.${trailer}`,
         "contributor",
       );
       const merge = git(clone, "rev-parse", "HEAD");
@@ -772,7 +772,7 @@ describe("resolving a release", () => {
     [{ PREPARE: "no-feat-fix" }, /nothing to release/],
     [{ PROMOTE: "" }, /a stable promotes a published alpha/],
     [{ CANDIDATE: "c".repeat(40) }, /candidate is for alpha/],
-    [{ HIGHLIGHTS: "" }, /a stable ships the highlights the user picked on its card/],
+    [{ HIGHLIGHTS: "" }, /a stable ships the highlights the captain picked on its card/],
     [{ HIGHLIGHTS: "lead-change,Second" }, /not one to three entry ids/],
     [{ HIGHLIGHTS: "one-a,two-b,three-c,four-d" }, /not one to three entry ids/],
     [{ HIGHLIGHTS: "one-a,two-b,one-a" }, /name a change twice/],

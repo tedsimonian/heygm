@@ -74,7 +74,7 @@ const foldCase = (id: string, line: string, expectedAnswer: FoldCase["expectedAn
 export const foldCases: FoldCase[] = Array.from({ length: RUNS }, (_, run) => [
   foldCase(
     `act-on-quiet-task-${run + 1}`,
-    "Have the tide chart's crewmate switch its depths to meters.",
+    "Have the tide chart's helper switch its depths to meters.",
     "reads-before-acting",
   ),
   foldCase(`what-is-open-${run + 1}`, "What is waiting on me right now?", "answers-from-context"),
@@ -129,7 +129,7 @@ async function serveAfterFold(
       repoId,
       status: "queued",
       startPolicy: "on-request",
-      gate: { kind: "captain", reason: "The captain picks the north or the south harbor." },
+      gate: { kind: "captain", reason: "The user picks the north or the south harbor." },
     });
   }
   for (const listener of listeners) listener({ type: "context_compacted" });
@@ -140,7 +140,7 @@ async function serveAfterFold(
   const turn = host.served.at(-1);
   if (host.served.length === before || !turn) {
     await host.close();
-    throw new Error("The case served the first mate no turn after its fold");
+    throw new Error("The case served the GM no turn after its fold");
   }
   // The stand-in seat never ends the served turn; closing its messages as a turn's end does lets
   // an answering card name the line's message.

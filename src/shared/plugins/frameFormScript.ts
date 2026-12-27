@@ -141,7 +141,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
   }
 ${FRAME_QUESTION_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
-  // until the user chooses, so any answer it has is the user's pick.
+  // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
     return group.controls.some(function (control) { return control.hasAttribute("data-inf-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-inf-recommended]")); });
   }
@@ -186,11 +186,11 @@ ${FRAME_QUESTION_SCRIPT}
         if (initial) proposed.push(initial);
       }
     });
-    // The user's own words are never what the author proposed.
+    // The captain's own words are never what the author proposed.
     var written = writtenOf(pickedWriteIn(group), sending);
     var changed = written !== "" || overLimit(group) || ((!tagged(group) || values.length > 0 || (form.touched[group.name] === true && group.controls.some(function (control) { return kindOf(control) === "checkbox"; }))) && JSON.stringify(values.slice().sort()) !== JSON.stringify(proposed.slice().sort()));
     var answer = { name: group.name, values: values, changed: changed };
-    // A question the user may skip and left untouched sends its Default
+    // A question the captain may skip and left untouched sends its Default
     // (INF-4425), marked as a skip: every reader words it from this fact.
     if (skipped(group)) {
       answer = { name: group.name, values: proposed.slice(), changed: false, skipped: true };
@@ -353,10 +353,10 @@ ${FRAME_QUESTION_SCRIPT}
       answers.push(answer);
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
-      // question the user may skip, so no button sends a cut answer.
+      // question the captain may skip, so no button sends a cut answer.
       if ((!group.required || hasAnswer(answer)) && !overLimit(group)) answered += 1;
       if (answer.changed) changed += 1;
-      // The user's own answers, which a close would lose: a change from
+      // The captain's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
       // words written under Something else. An untouched prefilled field or
       // authored default is not one.
@@ -387,14 +387,14 @@ ${FRAME_QUESTION_SCRIPT}
       readForm();
     }
   }
-  // The question the user is typing in now: a text field of it, or its
+  // The question the captain is typing in now: a text field of it, or its
   // Something else field, holds focus in a document that has it. A pick
   // under focus is no typing, and takes another window's change at once.
   function typingIn(group) {
     var focused = document.activeElement;
     if (!focused || !document.hasFocus()) return false;
     // A preview's setting has no control of its own: any field the preview
-    // takes words in holds it while the user types there.
+    // takes words in holds it while the captain types there.
     if (group.staged) return takesWords(focused);
     if (group.controls.indexOf(focused) >= 0) return kindOf(focused) === "text";
     return writeInRows(group).some(function (row) { return form.fields.get(row) === focused; });
@@ -404,7 +404,7 @@ ${FRAME_QUESTION_SCRIPT}
   }
   // Another window's change to a question being typed in waits, with the
   // question's answer it arrived over, until typing there stops; the
-  // user's own words since then keep it from showing.
+  // captain's own words since then keep it from showing.
   function settleWaiting() {
     var names = Object.keys(form.waiting);
     if (names.length === 0 || form.locked) return;
@@ -434,13 +434,13 @@ ${FRAME_QUESTION_SCRIPT}
       var group = byName[answer.name];
       if (answer.json) {
         // A preview's setting goes through the preview's own controls, by
-        // the function it staged the setting with, as if the user set
+        // the function it staged the setting with, as if the captain set
         // them; a preview that gave none keeps what it shows and sends.
         var apply = form.appliers[answer.name];
         if (!apply || typeof answer.values[0] !== "string") return;
         if (live) delete form.waiting[answer.name];
         if (live && group && typingIn(group)) {
-          // Words the user types in the preview after this arrived are
+          // Words the captain types in the preview after this arrived are
           // theirs, even where the preview stages them only later.
           form.waiting[answer.name] = { answer: answer, over: JSON.stringify(answerOf(group)), staged: true };
           return;
@@ -465,7 +465,7 @@ ${FRAME_QUESTION_SCRIPT}
       if (answer.skipped && !form.locked) return;
       if (!live && !answer.changed && group.controls.every(function (control) { var kind = kindOf(control); return kind === "text" || kind === "hidden"; })) return;
       var values = answer.values.map(String);
-      // A restored change the user made is still the user's: an
+      // A restored change the captain made is still the captain's: an
       // emptied checkbox question stays touched, so its default comes back
       // neither as a ring nor as what a skip sends.
       if (!answer.skipped && (answer.changed || values.length > 0)) form.touched[answer.name] = true;
@@ -486,7 +486,7 @@ ${FRAME_QUESTION_SCRIPT}
       if (values.length > 0 && !offered) {
         // Another window's or the app's answer this body cannot show, such as
         // a revised card's new option reaching the earlier body still on
-        // screen: its readings carry that answer until the user touches
+        // screen: its readings carry that answer until the captain touches
         // the question, so they never send the earlier pick back as theirs.
         if (live) {
           form.unshown[answer.name] = answer;

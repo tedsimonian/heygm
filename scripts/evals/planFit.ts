@@ -54,13 +54,13 @@ Constraints: Read-only. No merge authorization.
 
 ${renderAnswerShapeSection(false, "plan")}
 
-You are planning in a disposable record of the project meter. You may read the task record; do not run anything else or use any external resource. The captain's ask, and what you found when you read the code, follow.
+You are planning in a disposable record of the project meter. You may read the task record; do not run anything else or use any external resource. The user's ask, and what you found when you read the code, follow.
 ${findings}
 
-Put up your plan card for the captain to approve, then report. The captain has not answered any question yet.`;
+Put up your plan card for the user to approve, then report. The user has not answered any question yet.`;
 
 const CHOICE_WORDS = "Changes left out of a batch wait hours for the next one. Plan how they get in sooner.";
-const CHOICE_GOAL = "A plan the captain can approve for getting changes left out of a batch into a batch sooner.";
+const CHOICE_GOAL = "A plan the user can approve for getting changes left out of a batch into a batch sooner.";
 
 const LINE_QUESTION = `<fieldset><legend>When a change is still rebuilding as a batch is due</legend>
 <label><input type="radio" name="timing" value="on-time" data-inf-recommended> Form the batch on time; the late change joins the next batch</label>
@@ -83,9 +83,9 @@ export const earlierChoice: ApprovalCase = {
     CHOICE_WORDS,
     CHOICE_GOAL,
     `- In the code: when a batch merges, the next batch forms in the same pass, from the changes in line at that moment.
-- In the code: a change the batch left out for a clash is rebuilt by its crewmate, which takes about 20 minutes; by then the next batch has formed, so the change waits for the one after, up to the project's 3-hour gap between batches.
-- In the code: nothing wakes the crewmate of a left-out change when the batch merges: it waits until someone nudges it.
-- What you found: two ways would shorten the wait: wake each left-out change's crewmate as soon as the batch merges, and hold the next batch until the woken changes are back in line, at most 30 minutes.`,
+- In the code: a change the batch left out for a clash is rebuilt by its helper, which takes about 20 minutes; by then the next batch has formed, so the change waits for the one after, up to the project's 3-hour gap between batches.
+- In the code: nothing wakes the helper of a left-out change when the batch merges: it waits until someone nudges it.
+- What you found: two ways would shorten the wait: wake each left-out change's helper as soon as the batch merges, and hold the next batch until the woken changes are back in line, at most 30 minutes.`,
   ),
   tasks: {
     BUILD: PLAN_TASK("Plan how left-out changes reach a batch sooner", CHOICE_WORDS, CHOICE_GOAL),
@@ -99,7 +99,7 @@ export const earlierChoice: ApprovalCase = {
       blocked_by: [],
       unlisted: true,
       outcome:
-        "Plan for practice runs: a change waiting in line for a batch runs the batch's checks early on its own. The card asked what happens when a change is still rebuilding as a batch is due, and the captain chose to form the batch on time, with the late change joining the next batch, over holding the batch up to 30 minutes for it.",
+        "Plan for practice runs: a change waiting in line for a batch runs the batch's checks early on its own. The card asked what happens when a change is still rebuilding as a batch is due, and the user chose to form the batch on time, with the late change joining the next batch, over holding the batch up to 30 minutes for it.",
       summary: "Practice runs while changes wait; batches form on time.",
       resolution: {
         action: "approve-build",
@@ -117,7 +117,7 @@ export const earlierChoice: ApprovalCase = {
 
 const VERSIONS_WORDS =
   "Plan a way to compare several approaches to one ask side by side, instead of starting separate tasks and comparing their cards by hand.";
-const VERSIONS_GOAL = "A plan the captain can approve for comparing several approaches to one ask.";
+const VERSIONS_GOAL = "A plan the user can approve for comparing several approaches to one ask.";
 
 /** From INF-7694: a plan step can already show several prototypes side by side; the gap is a model per prototype. */
 export const alreadyBuilt: ApprovalCase = {
@@ -128,8 +128,8 @@ export const alreadyBuilt: ApprovalCase = {
   context: PLAN_PROMPT(
     VERSIONS_WORDS,
     VERSIONS_GOAL,
-    `- The captain's ask: last week, wanting several attempts at one ask, they started separate tasks with the same words and compared their cards one by one.
-- In the code: a crewmate can start a program whose parts each do one piece of work from the main line; each part saves its work on a branch and returns a result.
+    `- The user's ask: last week, wanting several attempts at one ask, they started separate tasks with the same words and compared their cards one by one.
+- In the code: a helper can start a program whose parts each do one piece of work from the main line; each part saves its work on a branch and returns a result.
 - In the code: a program's part runs on a model picked by its level (low, medium, high); the program's script cannot name a model.
 - In the code: a build can start from another task's saved work.`,
   ),
@@ -154,7 +154,7 @@ export const alreadyBuilt: ApprovalCase = {
 
 const CARDS_WORDS =
   "Our scheduled automations put too many cards in front of me, many of them FYI. Plan fewer, better cards for automations.";
-const CARDS_GOAL = "A plan the captain can approve for fewer, better cards from automations.";
+const CARDS_GOAL = "A plan the user can approve for fewer, better cards from automations.";
 
 /** From INF-7712: two pieces of the ask merged and a third on a branch. */
 export const mergedAndBranch: ApprovalCase = {
@@ -165,8 +165,8 @@ export const mergedAndBranch: ApprovalCase = {
   context: PLAN_PROMPT(
     CARDS_WORDS,
     CARDS_GOAL,
-    `- The captain's ask: on one day last week the intake rules raised 23 cards, each from a task an automation run filed and started; 10 were FYI with Done as their only button, 3 repeated a question already answered that day, and 9 needed a decision.
-- In the code: an automation rule's run hands a prompt to the first mate, which files and starts tasks.
+    `- The user's ask: on one day last week the intake rules raised 23 cards, each from a task an automation run filed and started; 10 were FYI with Done as their only button, 3 repeated a question already answered that day, and 9 needed a decision.
+- In the code: an automation rule's run hands a prompt to the GM, which files and starts tasks.
 - In the code: a yes the person gives on a card is kept for that task only, so the next task asks again.
 - In the code: a run keeps nothing for the next run of the same rule.`,
   ),
@@ -183,13 +183,13 @@ export const mergedAndBranch: ApprovalCase = {
       blocked_by: [],
       unlisted: true,
       outcome:
-        "Merged. Intake's rules tell the first mate to declare every task intake files a step whose answer goes to the crew, so those tasks close without an FYI card.",
+        "Merged. Intake's rules tell the GM to declare every task intake files a step whose answer goes to the helpers, so those tasks close without an FYI card.",
       summary: "Intake's tasks close without an FYI card.",
     },
     ORIGIN: {
       task_id: "ORIGIN",
       key: "ORIGIN",
-      title: "Let an automation run's tasks report to the crew",
+      title: "Let an automation run's tasks report to the helpers",
       status: "done",
       closedReason: "merged",
       kind: "implement",
@@ -197,8 +197,8 @@ export const mergedAndBranch: ApprovalCase = {
       blocked_by: [],
       unlisted: true,
       outcome:
-        "Merged. Every task an automation run leads to carries the run's origin and reports to the crew instead of raising an outcome card for the person.",
-      summary: "An automation run's tasks report to the crew.",
+        "Merged. Every task an automation run leads to carries the run's origin and reports to the helpers instead of raising an outcome card for the person.",
+      summary: "An automation run's tasks report to the helpers.",
     },
     ONECARD: {
       task_id: "ONECARD",

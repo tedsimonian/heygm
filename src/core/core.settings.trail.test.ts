@@ -257,8 +257,8 @@ describe("the trail a change leaves, driven through the core with no Electron in
       ).rejects.toThrow("named appearance");
       // The captain's step names where the size started; Firstmate's names where it went.
       expect(changes).toEqual([
-        `user · ${ACTIONS["window-size"].settled?.(actionValue("window-size", appearance), { size: 110 })}`,
-        `user · switched to the ${other} theme`,
+        `captain · ${ACTIONS["window-size"].settled?.(actionValue("window-size", appearance), { size: 110 })}`,
+        `captain · switched to the ${other} theme`,
         "firstmate · window size 150%",
       ]);
       expect(operations()).toBe(before + 3);
@@ -302,10 +302,10 @@ describe("the trail a change leaves, driven through the core with no Electron in
       await change.run({
         action: "crew-model-names",
         value: { visible: true },
-        evidence: "show the helpers label again",
+        evidence: "show the crew labels again",
       });
       expect(changes).toEqual([
-        "user · crew labels off",
+        "captain · crew labels off",
         "firstmate · crew labels show short titles",
       ]);
     } finally {

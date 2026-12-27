@@ -5,6 +5,6 @@ export default [
   {
     rule: "a direction about where work runs keeps runs_on automatic",
     home: { tool: "update_task", parameter: "runs_on" },
-    says: "Name a computer only when the user names one for this task or helper reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on.",
+    says: "Name a computer only when the user names one for this task or a helper reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on.",
   },
 ] satisfies LedgerEntry[];

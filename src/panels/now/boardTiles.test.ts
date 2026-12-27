@@ -321,7 +321,7 @@ describe("the task board's lanes", () => {
     ];
     const found = (query: string) =>
       keys(boardTilesOf(board(tasks), { query, projectId: null }), "backlog");
-    expect(found("captain's")).toEqual(["FI3-1"]);
+    expect(found("user's")).toEqual(["FI3-1"]);
     expect(found('"later"')).toEqual(["FI3-1"]);
     expect(found("don’t")).toEqual(["FI3-2"]);
   });

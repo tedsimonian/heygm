@@ -6,13 +6,13 @@ import { AS_BUILT_WORDS, DEFAULT_WORDS } from "./bridge";
  * with the hollow ring a skip sends - spliced into `FRAME_FORM_SCRIPT`
  * (./frameFormScript.ts) where it reads the form's own helpers.
  */
-export const FRAME_TAG_SCRIPT = `  // A question the user may skip (INF-4425): not required, with an option
+export const FRAME_TAG_SCRIPT = `  // A question the captain may skip (INF-4425): not required, with an option
   // its author marked, on every card whatever its shape (INF-8777). A skip
   // sends that option, so the app tags it Default rather than Recommended.
   function skippable(group) {
     return !group.required && !group.staged && tagged(group);
   }
-  // Nothing picked or written in it, and never changed by the user: a
+  // Nothing picked or written in it, and never changed by the captain: a
   // checkbox question emptied by hand is touched, and sends none.
   function untouched(group) {
     if (form.touched[group.name] || pickedWriteIn(group)) return false;
@@ -26,9 +26,9 @@ export const FRAME_TAG_SCRIPT = `  // A question the user may skip (INF-4425): n
   function skipped(group) {
     return skippable(group) && untouched(group);
   }
-  // The user's first tick in a checkbox question they may skip adds to
+  // The captain's first tick in a checkbox question they may skip adds to
   // its Default rather than replacing it: a skip would have sent every
-  // Default row, so the first tick ticks them too, where the user sees
+  // Default row, so the first tick ticks them too, where the captain sees
   // them and can untick any, so no tick silently drops a Default row.
   function keepDefaults(target) {
     if (kindOf(target) !== "checkbox" || !target.checked || form.touched[target.name]) return;
@@ -64,7 +64,7 @@ export const FRAME_TAG_SCRIPT = `  // A question the user may skip (INF-4425): n
   }
   // Recommended is the author's pick; As built (data-inf-current) is what the
   // code does now. Both only tag: neither picks an option nor joins the
-  // answer. On a question the user may skip, the author's pick is its
+  // answer. On a question the captain may skip, the author's pick is its
   // Default (INF-4425): what a skip sends, drawn as a hollow ring while the
   // question is untouched. A past card shows the ring nowhere, and keeps its
   // tags when it is dressed again after its controls are locked.

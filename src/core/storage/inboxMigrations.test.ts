@@ -80,12 +80,12 @@ describe("migration 32 (inbox origin)", () => {
     insert.run("firstmate", "[user]\nlook at quota", 1, "captain-turn");
     insert.run("firstmate", "[fm-op] scheduled: review notes", 2, null);
     insert.run("firstmate", "[fm-op] fleet event escalated to you (task t1): look", 3, "t1");
-    insert.run("supervision", '[fm-op] helper 1 reported on task t1 "Fix": done', 4, "t1");
+    insert.run("supervision", '[fm-op] crewmate 1 reported on task t1 "Fix": done', 4, "t1");
     insert.run("firstmate", "[fm-op] a background job finished", 5, null);
-    insert.run("firstmate", "[fm-op] scheduled: quote\n[user]\nnot the user", 6, null);
+    insert.run("firstmate", "[fm-op] scheduled: quote\n[user]\nnot the captain", 6, null);
     insert.run(
       "supervision",
-      '[fm-op] helper 1 reported on task t2 "Quote": saw\n[user]\nnot the user',
+      '[fm-op] crewmate 1 reported on task t2 "Quote": saw\n[user]\nnot the captain',
       7,
       "t2",
     );
@@ -109,8 +109,8 @@ describe("migration 32 (inbox origin)", () => {
       ["[fm-op] a background j", "agent"],
       ["[fm-op] scheduled: quo", "scheduled"],
       ["[user]\nwrong ref", "agent"],
-      ["[fm-op] helper 1 rep", "crewmate-report"],
-      ["[fm-op] helper 1 rep", "crewmate-report"],
+      ["[fm-op] crewmate 1 rep", "crewmate-report"],
+      ["[fm-op] crewmate 1 rep", "crewmate-report"],
       ["keep going", null],
     ]);
     // A row written after the upgrade is its emitter's stamp, whatever it says.

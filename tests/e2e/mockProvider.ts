@@ -237,7 +237,7 @@ type ClaudeSeatCut =
   | { class: "refused" };
 
 /**
- * Orchestrator markers. "commission a crewmate: <title>" makes the mock
+ * Orchestrator markers. "commission a helper: <title>" makes the mock
  * Firstmate call spawn_crewmate with that title (bound to a registered repo
  * when the title names one from the context block); "answer with a card"
  * makes it emit one note answer card. Anything else is chit-chat: plain
@@ -245,10 +245,10 @@ type ClaudeSeatCut =
  * some journeys need is a scenario under `tests/e2e/scenarios/`.
  */
 // e2e-typed-words: the captain's own words that start a scripted spawn; they only share a phrase with the product's
-export const SPAWN_PROMPT_MARKER = "commission a crewmate:";
+export const SPAWN_PROMPT_MARKER = "commission a helper:";
 /** The error the mock answers a non-auth failure turn with (`FAIL_PROVIDER_PROMPT_MARKER`). */
 export const MOCK_PROVIDER_FAILURE = "mock deterministic provider failure";
-/** The goal the mock Firstmate gives the crewmate it spawns for "commission a crewmate: <title>". */
+/** The goal the mock Firstmate gives the crewmate it spawns for "commission a helper: <title>". */
 export const mockSpawnGoal = (title: string) =>
   `Complete the task "${title}" and report the outcome.`;
 // e2e-typed-words: the captain's own words that ask the mock for an answer card; they only share a phrase with the product's

@@ -557,7 +557,7 @@ describe("an alpha with nothing new to build", () => {
       "true",
     );
     expect(paused.skip).toBe("true");
-    expect(paused.summary).toContain("Paused by the user");
+    expect(paused.summary).toContain("Paused by the captain");
     expect(paused.summary).toContain("29ff10079a");
     expect(paused.reads).toEqual([]);
     expect(paused.commands).toEqual([]);
@@ -1018,7 +1018,7 @@ describe("the next main check waits for the alpha cut", () => {
         vars: { ROLLING_ALPHA_PAUSED: paused },
       }),
     });
-    expect(pauseStep?.name).toBe("Stop while the user has paused the rolling pipeline");
+    expect(pauseStep?.name).toBe("Stop while the captain has paused the rolling pipeline");
     expect(decide("push", "true")).toEqual({ pause: true, find: false });
     for (const [event_name, paused] of [
       ["push", ""],
@@ -1073,7 +1073,7 @@ describe("the next main check waits for the alpha cut", () => {
     expect(order[0]).toBe(`cancel ${context.runId}`);
     expect(order[1]).toMatch(/^pause \d+ minutes$/);
     expect(order[2]).toMatch(/^failed: /);
-    expect(summaries[0]).toBe("Paused by the user");
+    expect(summaries[0]).toBe("Paused by the captain");
     expect(summaries.join("\n")).toContain(context.sha);
   });
 

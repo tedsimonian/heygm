@@ -28,7 +28,7 @@ import { askTitle } from "./askCapture";
 fakeCrewTimersEachTest();
 
 // The words INF-3676 was filed with; the record saved their first 64, "...on a vi".
-const FILED = "Name the GM's computer in its timeline and cards on a view";
+const FILED = "Name the first mate's computer in its timeline and cards on a view";
 
 /** A crewmate on its first turn in "meter", with its follow-up tool bound. */
 async function working() {
@@ -47,7 +47,7 @@ async function working() {
   });
   await tick();
   const followup = h.specs.at(-1)?.onFollowup;
-  if (!followup) throw new Error("the helper's follow-up tool is not bound");
+  if (!followup) throw new Error("the crewmate's follow-up tool is not bound");
   return { ...h, taskId, followup };
 }
 
@@ -62,14 +62,14 @@ describe("a task title past its room", () => {
     await expect(
       h.supervisor.intake.commission({
         title: FILED,
-        intent: intentOf("name the GM's computer on a view"),
+        intent: intentOf("name the first mate's computer on a view"),
         repoId: "meter",
       }),
     ).rejects.toThrow(`Nothing was spawned. ${refusal}`);
     expect(() =>
       h.supervisor.intake.plan({
         title: FILED,
-        intent: intentOf("name the GM's computer on a view"),
+        intent: intentOf("name the first mate's computer on a view"),
         repoId: "meter",
       }),
     ).toThrow(`Nothing was filed. ${refusal}`);
@@ -80,7 +80,7 @@ describe("a task title past its room", () => {
     expect(() =>
       h.followup({
         title: FILED,
-        goal: "A view names the GM's computer in a task's timeline.",
+        goal: "A view names the first mate's computer in a task's timeline.",
         why: "The timeline still says this computer on a view.",
       }),
     ).toThrow(`Nothing was filed. ${refusal}`);
@@ -95,7 +95,7 @@ describe("a task title past its room", () => {
           afterMerge: [
             {
               title: step,
-              goal: "A view names the GM's computer in a task's timeline.",
+              goal: "A view names the first mate's computer in a task's timeline.",
               why: "The timeline still says this computer on a view.",
             },
           ],
@@ -109,7 +109,7 @@ describe("a task title past its room", () => {
     const fits = FILED.slice(0, TASK_TITLE_MAX).replace(/ \S*$/, "");
     const filed = h.supervisor.intake.plan({
       title: fits,
-      intent: intentOf("name the GM's computer on a view"),
+      intent: intentOf("name the first mate's computer on a view"),
       repoId: "meter",
     });
     expect(filed.title).toBe(fits);

@@ -65,7 +65,7 @@ export type FirstmateTaskToolsHost = {
 // i18n-exempt: served to the first mate's start tool, never shown to a person
 const STOP_OWNER_WORDS: Record<Exclude<CrewStopOwner, "captain" | "firstmate">, string> = {
   task: "other work",
-  outside: "someone outside the user and crew",
+  outside: "someone outside the user and the helpers",
 };
 
 /**

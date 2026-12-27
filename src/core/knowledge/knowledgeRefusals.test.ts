@@ -490,7 +490,9 @@ describe("a refused write", () => {
       new KnowledgeRefusal("You read the user's factual knowledge. Leave scope out."),
     );
     expect(() => f.service.search(CAPTAIN, { query: "inbox", scope: "repo-x" })).toThrow(
-      new KnowledgeRefusal('Unknown scope "repo-x". Use user or a repo_id from the context block.'),
+      new KnowledgeRefusal(
+        'Unknown scope "repo-x". Use captain or a repo_id from the context block.',
+      ),
     );
     expect(() => f.service.search(crew(), { query: "  " })).toThrow(
       new KnowledgeRefusal(
@@ -498,7 +500,7 @@ describe("a refused write", () => {
       ),
     );
     expect(
-      f.service.search(crew(), { query: "inbox", scope: " user " }).hits.map((hit) => hit.id),
+      f.service.search(crew(), { query: "inbox", scope: " captain " }).hits.map((hit) => hit.id),
     ).toEqual([f.ids.inbox]);
   });
 });

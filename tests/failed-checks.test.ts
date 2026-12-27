@@ -600,9 +600,9 @@ describe("the failed-check note", () => {
     const contributor = { login: "contributor", type: "User" };
     const crewLine = (from: string, to: string) =>
       [
-        "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
+        "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
         "",
-        "The maintainer's helpers brought this branch up to date with the main branch.",
+        "The maintainer's crew brought this branch up to date with the main branch.",
         "",
         `<!-- heygm-crew-update v1 from=${from} to=${to} -->`,
       ].join("\n");
@@ -669,7 +669,7 @@ describe("the failed-check note", () => {
 
     it("takes off the label the note put on the version it replaced once every check passes, and puts it back in triage", async () => {
       const api = crewUpdated();
-      expect(await passed(api)).toBe("cleared after the helpers' update");
+      expect(await passed(api)).toBe("cleared after the crew's update");
       expect([...(api.labels.get(519) ?? [])].toSorted()).toEqual(
         [ACCEPTED, NEEDS_TRIAGE].toSorted(),
       );
@@ -695,7 +695,7 @@ describe("the failed-check note", () => {
         user: bot,
         body: failedComment({ server, ...project, sha: reviewed, jobs: [forkCiJobs[2] as Job] }),
       });
-      expect(await passed(api)).toBe("cleared after the helpers' update");
+      expect(await passed(api)).toBe("cleared after the crew's update");
       expect(api.labels.get(519)?.has(WAITING)).toBe(false);
     });
 
@@ -712,7 +712,7 @@ describe("the failed-check note", () => {
       expect(api.labels.get(519)?.has(WAITING)).toBe(true);
       expect(api.writes()).toBe(0);
       Object.assign(docsSite, { status: "completed", conclusion: "success" });
-      expect(await passed(api)).toBe("cleared after the helpers' update");
+      expect(await passed(api)).toBe("cleared after the crew's update");
       expect(api.labels.get(519)?.has(WAITING)).toBe(false);
     });
 
@@ -759,7 +759,7 @@ describe("the failed-check note", () => {
           labeled: false,
         }),
       });
-      expect(await passed(api)).toBe("cleared after the helpers' update");
+      expect(await passed(api)).toBe("cleared after the crew's update");
       expect(api.comments.at(-1)?.body).toContain(
         "Nothing this note named on version c410058 is left",
       );

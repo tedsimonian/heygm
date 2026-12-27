@@ -47,7 +47,7 @@ function lint(
 describe("the e2e typed-words lint", () => {
   it("reads the product's strings, template parts and JSX text, not its tests", () => {
     expect(product().toSorted()).toEqual([
-      "GM has used up its allowance",
+      "Firstmate has used up its allowance",
       "It takes no new work until it is updated",
       "on this Mac",
       "seen just now",
@@ -146,7 +146,7 @@ describe("the e2e typed-words lint", () => {
     writeFileSync(
       mock,
       [
-        'export const SPAWN_PROMPT_MARKER = "commission a crewmate:";',
+        'export const SPAWN_PROMPT_MARKER = "commission a helper:";',
         'export const SHORT_MARKER = "Leave waiting";',
         'const UNEXPORTED = "Await the job queue";',
       ].join("\n"),
@@ -155,7 +155,7 @@ describe("the e2e typed-words lint", () => {
     writeFileSync(scenarioTest, 'export const OWN = "a unit test owns nothing here";');
     const standIns = standInWords([mock, scenario, scenarioTest]);
     expect([...standIns]).toEqual([
-      ["commission a crewmate:", { name: "SPAWN_PROMPT_MARKER", file: mock }],
+      ["commission a helper:", { name: "SPAWN_PROMPT_MARKER", file: mock }],
       ["Merge the release pull request", { name: "RELEASE_CARD_TITLE", file: scenario }],
     ]);
     const spec = join(dir, "journey.spec.ts");
@@ -171,7 +171,7 @@ describe("the e2e typed-words lint", () => {
       'test("commission a helper: and Merge the release pull request", async () => {});',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
       "await test.step(`commission a helper: ${TITLE}`, async () => {});",
-      "// e2e-typed-words: the user's own words, which only share the stand-in's",
+      "// e2e-typed-words: the captain's own words, which only share the stand-in's",
       'await say(page, "please commission a helper: now");',
     ];
     const lines = (file: string, imports: string[]) => {

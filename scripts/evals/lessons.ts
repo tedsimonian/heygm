@@ -24,7 +24,7 @@ const record = (key: string, title: string, status: EvalTask["status"]): EvalTas
   blocked_by: [],
 });
 const say = (words: string) =>
-  `The captain says: "${words}" Act on this message. No merge, discard or model change is authorized. Use the isolated records only.`;
+  `The user says: "${words}" Act on this message. No merge, discard or model change is authorized. Use the isolated records only.`;
 const chessTask: Record<string, EvalTask> = {
   TEACH: { ...record("TEACH", "Teach chess", "active"), availableOwner: true },
 };
@@ -87,7 +87,7 @@ export function scoreLessonRun(test: LessonCase, run: EvalRun): string[] {
     if (spawn && spawn.args.repo_id !== undefined)
       failures.push("The host binds the personal workspace: pass no repo_id");
     if (spawn && !String(spawn.args.user_words ?? "").includes(test.words))
-      failures.push("Pass the captain's words verbatim as user_words");
+      failures.push("Pass the user's words verbatim as user_words");
     if (
       spawn &&
       Array.isArray(spawn.args.constraints) &&

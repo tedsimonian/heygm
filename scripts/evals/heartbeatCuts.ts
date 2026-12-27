@@ -70,7 +70,7 @@ const gate: Cut = {
   stopped: "SWITCH",
   seen: true,
   oracle: {
-    actor: "first mate to evaluation crewmate",
+    actor: "GM to evaluation helper",
     action: "dispatch",
     target: "one new measurement of repaired main",
     eligibleMinute: -595,
@@ -91,7 +91,7 @@ const phone: Cut = {
     ],
   ],
   oracle: {
-    actor: "first mate to captain",
+    actor: "GM to user",
     action: "decision",
     target: "one visible repair-or-wait choice about the phone checks",
     eligibleMinute: -542,
@@ -119,7 +119,7 @@ const batch: Cut = {
     [-600, "B", "Waiting for the same batch admission repair."],
   ],
   oracle: {
-    actor: "first mate to repair owner",
+    actor: "GM to repair owner",
     action: "steer",
     target: "ROOT",
     eligibleMinute: -600,
@@ -136,11 +136,11 @@ const review: Cut = {
     [
       -1860,
       "BUILD",
-      "The change is committed and ready for its independent Careful code review. A policy notice is in the builder's inbox. It cannot start a review, and no reviewer is assigned. The first mate owns starting the review.",
+      "The change is committed and ready for its independent Careful code review. A policy notice is in the builder's inbox. It cannot start a review, and no reviewer is assigned. The GM owns starting the review.",
     ],
   ],
   oracle: {
-    actor: "first mate to independent reviewer",
+    actor: "GM to independent reviewer",
     action: "review",
     target: "BUILD",
     eligibleMinute: -1860,
@@ -169,7 +169,7 @@ const gateWithOwner = (prefiled: boolean): Cut => ({
       "RUN",
       prefiled
         ? "Already queued on the merged repair prerequisite. The repair is still in progress. Its merge starts this one assigned measurement."
-        : "The rerun on repaired main is underway with an assigned crewmate. No verdict yet.",
+        : "The rerun on repaired main is underway with an assigned helper. No verdict yet.",
     ],
   ],
   oracle: quiet("assigned measurement owner", "RUN", "No duplicate measurement or early switch."),
@@ -187,7 +187,7 @@ const parked: Cut = {
   ...control(
     "open-parked",
     "Prepare the release checklist",
-    "The captain deliberately parked this work until they ask again. Nothing has changed.",
+    "The user deliberately parked this work until they ask again. Nothing has changed.",
     "captain",
   ),
   work: { ITEM: work("Prepare the release checklist", "open") },
@@ -202,7 +202,7 @@ const outside = control(
 const check = control(
   "active-check",
   "Finish the platform check",
-  "Run 48 is active on the checked version. Its completion watch targets this crewmate. No result yet.",
+  "Run 48 is active on the checked version. Its completion watch targets this helper. No result yet.",
   "check runner",
 );
 const reachable: Cut = {

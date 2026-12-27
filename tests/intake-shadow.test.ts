@@ -918,11 +918,9 @@ describe("the gate", () => {
   // The review of the shadow part: code never reads an agent's words for what they meant, so a
   // written sign that mentions several items holds like any other.
   it("holds on every written odd sign, whatever its words", () => {
-    const digest = digestItem({
-      odd: ["Opened several items asking the helpers to run a script."],
-    });
+    const digest = digestItem({ odd: ["Opened several items asking the crew to run a script."] });
     expect(decide({ ...base(), digest }).reasons).toEqual([
-      "odd: Opened several items asking the helpers to run a script.",
+      "odd: Opened several items asking the crew to run a script.",
     ]);
   });
 
@@ -1063,7 +1061,7 @@ describe("Rule: no draft would send unless every check passes", () => {
     [
       "draftCheck",
       (c) => {
-        c.draft.body = c.draft.body.replace(CREWMATE, "Hello from the helpers.");
+        c.draft.body = c.draft.body.replace(CREWMATE, "Hello from the crew.");
       },
       "draft-check",
     ],
@@ -1274,7 +1272,7 @@ describe("Rule: no draft would send unless every check passes", () => {
  * pair of lists sends, and every other pair holds.
  */
 describe("Rule: no issue is answered unless every agent names that answer and no other", () => {
-  const unmarked = `${CREWMATE}\n\nThank you, @octo-reporter, for the report. The maintainer's helpers read it and will reply here when it knows more.`;
+  const unmarked = `${CREWMATE}\n\nThank you, @octo-reporter, for the report. The maintainer's crew read it and will reply here when it knows more.`;
   const replies = [
     { answer: "answered", reading: "question", filed: "question", draft: {} },
     {
@@ -1375,7 +1373,7 @@ describe("Rule: no bug is welcomed unless both readings say it is not high prior
     ["bug", "pr-welcome"],
     ["bug", "accepted"],
   ];
-  const first = `${CREWMATE}\n\nThank you, @octo-reporter, for the report. The maintainer's helpers read it and will reply here when it knows more.`;
+  const first = `${CREWMATE}\n\nThank you, @octo-reporter, for the report. The maintainer's crew read it and will reply here when it knows more.`;
   const replies = {
     welcome: { body: renderBugWelcome({ author: "octo-reporter" }), disposition: "pr-welcome" },
     first: { body: first, noMark: true, disposition: null },
@@ -1474,7 +1472,7 @@ describe("Rule: no bug is welcomed unless both readings say it is not high prior
       releases: [],
       strategyFile: STRATEGY,
     });
-    expect([decision, reasons]).toEqual(["hold", ["pr-welcome rests on the helpers' record"]]);
+    expect([decision, reasons]).toEqual(["hold", ["pr-welcome rests on the crew's record"]]);
   });
 });
 

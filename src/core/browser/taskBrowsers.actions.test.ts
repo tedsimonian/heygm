@@ -122,7 +122,7 @@ describe("piece 4 browser actions", () => {
       { action: "fill" as const, fields: [{ ref: "g1:e1", text: "Ada" }] },
       { action: "scroll" as const, direction: "bottom" as const },
     ])
-      expect((await browser.act(input)).text).toContain("captain");
+      expect((await browser.act(input)).text).toContain("user");
     expect((await browser.capture({ ref: "g1:e3" })).image).toBeUndefined();
     expect(page.effects).toEqual(before);
     await browsers.returnControl("t1", handle);

@@ -1172,7 +1172,7 @@ describe("FirstmateAgent", () => {
     expect(line(1, own)).toMatch(/"why A\?" \(awaiting your answer\)$/);
     // Its closing words name no message: the note's question is still its own to answer.
     expect(line(1, "card-t58-1")).toMatch(
-      /last from firstmate .* - "It shipped as 0\.2\." \(awaiting your answer\)$/,
+      /last from GM .* - "It shipped as 0\.2\." \(awaiting your answer\)$/,
     );
   });
 

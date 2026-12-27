@@ -41,7 +41,7 @@ describe("intake proposer task-record search evaluation preparation", () => {
       expect(host.prompt).toContain("## The proposals");
       // The digest flags each issue's new author comment, so the section that comment leads to is
       // served too; INF-11344's runs each said it was missing.
-      expect(host.prompt).toContain("### A comment after the helpers' last reply");
+      expect(host.prompt).toContain("### A comment after the crew's last reply");
 
       const read = host.spec.tools.find(({ name }) => name === "tasks");
       if (!read) throw new Error("the intake proposer has no tasks tool");

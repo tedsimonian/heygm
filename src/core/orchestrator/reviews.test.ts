@@ -1002,7 +1002,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(ops.filter((line) => line.includes("with verdict findings"))).toEqual([]);
       const cardAsk = reviewer.promptCalls.at(-1) ?? "";
       expect(cardAsk).toContain(
-        `${JSON.stringify(tasks.get(builderId)?.goal)}\nFindings for the captain:\n- F2 warning src/meter.ts:40 the copy says Later - ask-user\n${REVIEW_CARD_RULES}`,
+        `${JSON.stringify(tasks.get(builderId)?.goal)}\nFindings for the user:\n- F2 warning src/meter.ts:40 the copy says Later - ask-user\n${REVIEW_CARD_RULES}`,
       );
       expect(received(builder)).toContain("F1 error src/meter.test.ts:12");
       expect(builder.promptCalls[0]).toContain(renderRigorSection("reviewed"));

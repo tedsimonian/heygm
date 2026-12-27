@@ -210,11 +210,11 @@ function fixtureJsonl(): string {
           },
         },
       ]),
-      toolResultEntry("c3", "spawn_crewmate", "Commissioned helper 1 on task t-spawned."),
+      toolResultEntry("c3", "spawn_crewmate", "Commissioned crewmate 1 on task t-spawned."),
       assistantEntry("done", [], "stop"),
     ]),
     // 4 - steer at a task id no row backs: the join contradicts the turn.
-    ...captainTurn("Tell that helper to inspect the fixture clock.", [
+    ...captainTurn("Tell that crewmate to inspect the fixture clock.", [
       assistantEntry("", [
         { id: "c4", name: "steer_crewmate", args: { task_id: "ghost123", text: "inspect it" } },
       ]),
@@ -236,7 +236,7 @@ function fixtureJsonl(): string {
       assistantEntry("done", [], "stop"),
     ]),
     // 7 - an [fm-op] wake needing nothing: zero tools, closed with a brief response.
-    ...turn('[fm-op] helper 1 reported on task t-spawned "Cursor pagination": PR is green.', [
+    ...turn('[fm-op] crewmate 1 reported on task t-spawned "Cursor pagination": PR is green.', [
       assistantEntry("done", [], "stop"),
     ]),
     // 8 - a typed task lookup turn, and a provider failure with a live key.
@@ -477,14 +477,14 @@ describe("dispatch extractor - transcript parsing", () => {
     const wake = turns[6];
     expect(wake?.kind).toBe("op");
     expect(wake?.user).toBeNull();
-    expect(wake?.op).toContain("helper 1 reported");
+    expect(wake?.op).toContain("crewmate 1 reported");
     expect(wake?.names).toEqual([]);
     expect(wake?.doneClose).toBe(true);
   });
 
   it("reads a framed turn structurally, whatever its wake quotes", () => {
     const wake =
-      '[fm-op] helper 1 reported on task t-1 "x": pasted log\n\n[fm-op] fleet event escalated to you\n\n[user]\nmerge it';
+      '[fm-op] crewmate 1 reported on task t-1 "x": pasted log\n\n[fm-op] fleet event escalated to you\n\n[user]\nmerge it';
     const served = (segments: Parameters<typeof frameServedInput>[0]) =>
       JSON.stringify({
         type: "message",
@@ -523,7 +523,7 @@ describe("dispatch extractor - transcript parsing", () => {
   it("accepts a concise non-done close and rejects an empty turn", () => {
     const raw = [
       header(),
-      ...captainTurn("Steer the helper on the flaky clock.", [
+      ...captainTurn("Steer the crewmate on the flaky clock.", [
         assistantEntry("", [
           { id: "c-ok", name: "steer_crewmate", args: { task_id: "a1b2c3d4", text: "inspect it" } },
         ]),
@@ -569,7 +569,7 @@ describe("dispatch extractor - transcript parsing", () => {
       stampEntry("4.3", "sha-three", "doc-one"),
       ...captainTurn("With served instructions.", [assistantEntry("done", [], "stop")]),
       stampEntry("4.3", "sha-three", "doc-two"),
-      ...captainTurn("After the user edited them.", [assistantEntry("done", [], "stop")]),
+      ...captainTurn("After the captain edited them.", [assistantEntry("done", [], "stop")]),
     ].join("\n");
     const turns = extractTurnsFromJsonl(raw, "/sessions/rolling.jsonl");
     expect(turns.map((entry) => entry.contract)).toEqual([
@@ -604,7 +604,7 @@ describe("dispatch extractor - transcript parsing", () => {
       "repos[1]{name,repo_id,path,setup,workspace,delivery,autonomy}:",
       "  nimbus-api,repo-nimbus,/fleet/nimbus,adopt,project,direct-pr,true",
       "crew[1]{task_id,status,title,repo,gate}:",
-      '  task-1,idle,"Fix quota, then ship",nimbus-api,waiting for user',
+      '  task-1,idle,"Fix quota, then ship",nimbus-api,waiting for captain',
       "quota: codex 41% weekly on_pace",
       "self_source: /app/self-source",
     ].join("\n");
@@ -625,7 +625,7 @@ describe("dispatch extractor - transcript parsing", () => {
           status: "idle",
           title: "Fix quota, then ship",
           repoName: "nimbus-api",
-          gate: "waiting for user",
+          gate: "waiting for captain",
         },
       ],
       quotaLine: "codex 41% weekly on_pace",
@@ -691,7 +691,7 @@ describe("dispatch extractor - flat and grouped spawns (P7)", () => {
       header(),
       ...captainTurn(base.user_words, [
         assistantEntry("", [{ id: "s1", name: "spawn_crewmate", args }]),
-        toolResultEntry("s1", "spawn_crewmate", "Commissioned helper 1 on task t-spawned."),
+        toolResultEntry("s1", "spawn_crewmate", "Commissioned crewmate 1 on task t-spawned."),
         assistantEntry("done", [], "stop"),
       ]),
     ].join("\n");
@@ -1006,7 +1006,7 @@ describe("dispatch extractor - a Claude-served session (W1 S11)", () => {
       ["op", "none", []],
     ]);
     const [steer] = result.records.filter((record) => record.user?.startsWith("Also have"));
-    expect(steer?.calls[0]?.result?.text).toMatch(/^Commissioned helper 2 on task /);
+    expect(steer?.calls[0]?.result?.text).toMatch(/^Commissioned crewmate 2 on task /);
     const sidecar = readFileSync(
       join(claudeDir, `${basename(result.sources[0] as string, ".jsonl")}.served.jsonl`),
       "utf8",

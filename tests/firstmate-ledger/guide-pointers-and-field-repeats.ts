@@ -27,7 +27,7 @@ export default [
   {
     rule: "an offer's reach is a project's id, everywhere or user (GM only)",
     home: { wake: "flagged correction" },
-    says: "is for that project (inspect's sourceProject); a rule about how any work is done is everywhere; a rule about how you run the work, such as routing, merges and starts, is user (GM only).",
+    says: "is for that project (inspect's sourceProject); a rule about how any work is done is everywhere; a rule about how you run the work, such as routing, merges and starts, is captain (GM only).",
   },
   {
     rule: "when-ready work starts once its blocks and holds clear",

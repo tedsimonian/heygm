@@ -461,7 +461,7 @@ describe("UsageReporter", () => {
     const spans = received
       .filter((entry) => entry.path === "/tool/v1/traces")
       .flatMap((entry) => entry.body.resourceSpans[0].scopeSpans[0].spans);
-    const turn = spans.find((span: any) => span.name === "invoke_agent helper");
+    const turn = spans.find((span: any) => span.name === "invoke_agent crewmate");
     expect(attrs(turn)).toEqual({
       "gen_ai.operation.name": "invoke_agent",
       "gen_ai.agent.name": "crewmate",
@@ -477,7 +477,7 @@ describe("UsageReporter", () => {
       "chat gpt-5.5",
       "execute_tool edit",
       "execute_tool read",
-      "invoke_agent helper",
+      "invoke_agent crewmate",
     ]);
     expect(JSON.stringify(received)).not.toContain("Reading the file.");
     expect(JSON.stringify(received)).not.toContain("Fix the login timeout");
@@ -712,7 +712,7 @@ describe("a turn's prompts and replies", () => {
     await usage.usageReporter.flush();
 
     const turnOf = (prefix: string) =>
-      spansAt(received, prefix).filter((span) => span.name === "invoke_agent helper");
+      spansAt(received, prefix).filter((span) => span.name === "invoke_agent crewmate");
     expect(turnOf("/tool/").map(attrs)).toEqual([
       {
         "gen_ai.operation.name": "invoke_agent",

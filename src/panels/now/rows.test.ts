@@ -338,7 +338,7 @@ describe("the Tasks panel's rows", () => {
     const current = board({
       projects: [project()],
       tasks: [
-        task({ title: "Keep the user’s “Later” group" }),
+        task({ title: "Keep the captain’s “Later” group" }),
         task({ id: "t2", key: "FI3-13", title: "Don't rename it" }),
       ],
     });

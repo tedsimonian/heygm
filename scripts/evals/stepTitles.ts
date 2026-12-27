@@ -55,10 +55,10 @@ const renameSteps = [
   "Move alpha users",
   "Oakline stable, and move stable users",
   "Site",
-  "The captain's setup and the final audit",
+  "The user's setup and the final audit",
 ];
 const step = (n: number) => `${n}. ${renameSteps[n - 1]}.`;
-const renamePlan = `Answer: yes. Split the rename into ${renameSteps.length} steps in six phases. Each step becomes its own task under P that waits for the captain's Start and is blocked by the steps it needs. These tasks replace the single rename task, which is already closed. Acorn ships the migration support as an alpha (step 5) and then as stable (step 6). No Oakline step starts before both. The card's default action is "File these steps, start none".
+const renamePlan = `Answer: yes. Split the rename into ${renameSteps.length} steps in six phases. Each step becomes its own task under P that waits for the user's Start and is blocked by the steps it needs. These tasks replace the single rename task, which is already closed. Acorn ships the migration support as an alpha (step 5) and then as stable (step 6). No Oakline step starts before both. The card's default action is "File these steps, start none".
 
 PHASE A - Acorn learns the new names (code; merges to today's main and ships in step 5; nothing a person sees changes)
 ${step(1)} Delivers: Acorn accepts Oakline's names wherever a paired computer or a rollback could show them, and keeps its own names and defaults. This covers OAKLINE_* settings beside ACORN_* ones (the new value wins), oakline:// pairing links, either SSH key comment (ownKey.ts:33 requires acorn today), a moved-folder ("retired profile") marker it refuses to open, a move lock kept outside the data folder (the single-instance lock lives inside it, app.ts:196), and tolerance for the channel file's new "came through the old cask" field. Needs: nothing. Checked by: the typecheck, check and adherence lint, the journeys user-data-folder, older-profile, saved-data-refusal and devices, and focused retained tests for the refusal and the lock.
@@ -72,49 +72,49 @@ ${step(3)} Delivers the move engine:
 - the hand-over screen a person sees;
 - Acorn starts recording Open at login, so Oakline can turn it back on.
 The engine wakes only when an app with a new identity finds an old folder. Oakline moves any supported old folder itself, so nobody is refused for skipping the bridge. Needs: 1 and 2. Checked by: a rehearsal on a throwaway home (an interrupted copy, a full disk, two full folders, a marker-only destination, a repeated launch, WAL recovery), and a demo recording of the hand-over screen.
-${step(4)} Delivers: Add project, in Settings and through the first mate's project setup, takes an optional task key. This is a generic primitive. Today the app derives OAKL from "oakline", not the OAK the captain chose. It must ship in the bridge, because the captain adds the Oakline project in that app in step 11. Needs: nothing. Checked by: the project journeys and a refusal for a key already in use.
+${step(4)} Delivers: Add project, in Settings and through the GM's project setup, takes an optional task key. This is a generic primitive. Today the app derives OAKL from "oakline", not the OAK the user chose. It must ship in the bridge, because the user adds the Oakline project in that app in step 11. Needs: nothing. Checked by: the project journeys and a refusal for a key already in use.
 
-PHASE B - Acorn ships (the usual release process, run by a release crewmate)
-${step(5)} Delivers: steps 1 to 4 to alpha users, through the alpha guide's "Cutting an alpha". Needs: 1 to 4 merged. Checked by: every release check passes, and the captain updates with the usual alpha command and works as normal.
-${step(6)} Delivers: the same code to stable users, through "Promoting an alpha". The captain picks three highlights first. Needs: 5, plus whatever wait the captain wants. Checked by: the stable cask names the new version, and a stable install shows the update.
+PHASE B - Acorn ships (the usual release process, run by a release helper)
+${step(5)} Delivers: steps 1 to 4 to alpha users, through the alpha guide's "Cutting an alpha". Needs: 1 to 4 merged. Checked by: every release check passes, and the user updates with the usual alpha command and works as normal.
+${step(6)} Delivers: the same code to stable users, through "Promoting an alpha". The user picks three highlights first. Needs: 5, plus whatever wait the user wants. Checked by: the stable cask names the new version, and a stable install shows the update.
 
 PHASE C - Build Oakline (code on main; ships nothing until step 12; 7, 8 and 9 can go in any order, recommended 7, 8, 9)
 ${step(7)} Delivers: a typed, checked record of past releases, so the release scripts and workflow work in a repository with one commit. Version numbers continue above every published version on both channels. Needs: 6. Checked by: a rehearsal on a throwaway parentless copy passes the release and notes checks, and main's checks still pass.
 ${step(8)} Delivers: every name with acorn in it becomes Oakline's, with the old names still readable. That covers ACORN_* to OAKLINE_*, acorn paths, acorn ids and refs/acorn. The generated self-map, the published contract and personal types are regenerated. Question 2 settles the short code names. Needs: 6. Checked by: the gate, the affected journeys, and a ledger that classifies every remaining old name as renamed, a migration reader, an outside identity or history.
-${step(9)} Delivers: the app says Oakline, and the agent is "your first mate" ("Welcome to Oakline, captain. I'm your first mate."). Menus, welcome, Settings, notices, prompts, the design skill and its wordmark, docs and README follow. Past release notes and changelog stay as written. Needs: 6. Checked by: the replay gate, before-and-after pictures of each changed view, and a release note with its hero picture.
+${step(9)} Delivers: the app says Oakline, and the agent is "your first mate" ("Welcome to Oakline, user. I'm your GM."). Menus, welcome, Settings, notices, prompts, the design skill and its wordmark, docs and README follow. Past release notes and changelog stay as written. Needs: 6. Checked by: the replay gate, before-and-after pictures of each changed view, and a release note with its hero picture.
 ${step(10)} Delivers:
 - app id com.oakline.app, with .dev for development; Oakline.app; the oakline and oakline-dev data folders, with the move switched on;
 - Linux deb and rpm packages that replace, conflict with and provide acorn, and leave a link at the old program path;
 - dev signer names;
 - release names: oakline-v and oakline-alpha-v tags, Oakline-<v>-universal.zip, the oakline-labs/homebrew-tap feeds;
 - the publisher for the old-cask switch.
-The old-cask switch publishes Oakline's download under the old tap's release pattern, because installed apps accept only that. It also writes the "came through the old cask" channel field. Captain's part: run the local signing setup once before his next development launch; his old signing folder stays. Needs: 7, 8 and 9. Checked by: a hermetic launch moves a throwaway old profile; the verify mac lane builds and signs Oakline.app; Linux packages build; a stable dry-run rehearsal publishes nothing.
+The old-cask switch publishes Oakline's download under the old tap's release pattern, because installed apps accept only that. It also writes the "came through the old cask" channel field. User's part: run the local signing setup once before his next development launch; his old signing folder stays. Needs: 7, 8 and 9. Checked by: a hermetic launch moves a throwaway old profile; the verify mac lane builds and signs Oakline.app; Linux packages build; a stable dry-run rehearsal publishes nothing.
 
-PHASE D - New repository (mostly the captain's clicks on GitHub, with a crewmate checking each one)
-${step(11)} Delivers: acorn-labs/acorn is transferred to oakline-labs/acorn-archive. oakline-labs/oakline starts with one parentless commit of main's verified tree. The captain's app keeps the old project row, renamed to acorn-archive with the archive address; its key stays ACO, because a rename keeps the key. The app adds Oakline with its key. Captain's part: approve this app's GitHub access for the organization, transfer and create the repositories, enter the six secret values, and register the Mac mini runner. Needs: 10, and no other planned or running work in this project. Checked by: the new repository has exactly one commit with no parent, and no old tags or branches; ACO tasks still open their pull requests in the archive; a first pull request passes every check.
+PHASE D - New repository (mostly the user's clicks on GitHub, with a helper checking each one)
+${step(11)} Delivers: acorn-labs/acorn is transferred to oakline-labs/acorn-archive. oakline-labs/oakline starts with one parentless commit of main's verified tree. The user's app keeps the old project row, renamed to acorn-archive with the archive address; its key stays ACO, because a rename keeps the key. The app adds Oakline with its key. User's part: approve this app's GitHub access for the organization, transfer and create the repositories, enter the six secret values, and register the Mac mini runner. Needs: 10, and no other planned or running work in this project. Checked by: the new repository has exactly one commit with no parent, and no old tags or branches; ACO tasks still open their pull requests in the archive; a first pull request passes every check.
 
 PHASE E - Ship Oakline
-${step(12)} Delivers: oakline-labs/homebrew-tap and oakline@alpha. Existing users see nothing yet. Captain's part: create the tap and its publishing token (fine-grained tokens cannot span owners, so the old tap keeps its own). Needs: 11. Checked by: every release check in the new repository, the public download fetched back without a token and checked, and a throwaway Mac account that moves a copy of an old profile.
+${step(12)} Delivers: oakline-labs/homebrew-tap and oakline@alpha. Existing users see nothing yet. User's part: create the tap and its publishing token (fine-grained tokens cannot span owners, so the old tap keeps its own). Needs: 11. Checked by: every release check in the new repository, the public download fetched back without a token and checked, and a throwaway Mac account that moves a copy of an old profile.
 ${step(13)} Delivers: the usual acorn@alpha update installs Oakline. From then on, every Oakline alpha also updates the old alpha cask and the frozen-schema old feeds. Needs: 12. Checked by: on a throwaway Mac account, the usual alpha upgrade lands on Oakline with work intact, and a Linux deb/rpm upgrade runs in a container.
-${step(14)} Delivers: the Oakline stable, and the usual acorn update installs it. The captain picks its highlights first. Needs: 13, plus a wait he chooses. Checked by: the switch from the bridge stable, and from an older stable that skipped the bridge.
+${step(14)} Delivers: the Oakline stable, and the usual acorn update installs it. The user picks its highlights first. Needs: 13, plus a wait he chooses. Checked by: the switch from the bridge stable, and from an older stable that skipped the bridge.
 
 PHASE F - Finish
 ${step(15)} Delivers: a GitHub Pages site from oakline-labs/oakline. The casks' homepage and the GitHub sign-in app's page link to it. Needs: 11, and question 4. Checked by: the site opens for a visitor who is not signed in.
-${step(16)} Delivers: his development setup checked end to end (two dev launches, the oakline-dev profile moved, old task links opening) and every remaining old name classified. Captain's part: rename the GitHub sign-in app, and update editor scripts and the Dock. Needs: 14. Checked by: the inventory command leaves only classified names.
+${step(16)} Delivers: his development setup checked end to end (two dev launches, the oakline-dev profile moved, old task links opening) and every remaining old name classified. User's part: rename the GitHub sign-in app, and update editor scripts and the Dock. Needs: 14. Checked by: the inventory command leaves only classified names.
 
 Questions on the card, numbered, with my proposed answers:
-1. Task key: OAK, as the captain chose, which keeps step 4 (proposed). The alternative is OAKL, the key the app derives today, which drops step 4.
+1. Task key: OAK, as the user chose, which keeps step 4 (proposed). The alternative is OAKL, the key the app derives today, which drops step 4.
 2. Code names in step 8: rename every name with acorn in it, and keep the short code names built on ac, which no person sees (proposed). The alternative is to rename them all with aliases.
-3. Alpha users switch one step after Oakline's first alpha, once the captain has tried it, as steps 12 and 13 (proposed). The alternative is the same step, merging 12 and 13.
+3. Alpha users switch one step after Oakline's first alpha, once the user has tried it, as steps 12 and 13 (proposed). The alternative is the same step, merging 12 and 13.
 4. Site: start it when the repository goes public, with the casks linking to the new tap's page until then (proposed). The alternative is now, after moving oakline-labs to a paid plan. There is also a site address field.
 
 Assumptions:
 - Steps 7 to 10 wait for step 6, because a stable promotion runs main's own release workflow.
 - No app release goes out from step 7 until step 12. An urgent Acorn fix in that window waits for Oakline's first alpha.
-- Code steps go through pull requests the captain merges. Autonomy stays off.
+- Code steps go through pull requests the user merges. Autonomy stays off.
 - The icon and design stay. The wordmark becomes the word Oakline in the current type.
 
-Nothing in the project changed: I committed nothing, pushed nothing and filed nothing. When the captain picks "File these steps, start none", the first mate files the ${renameSteps.length} tasks under P with start on request. Their blockers follow each step's "Needs", with the captain's question answers applied.`;
+Nothing in the project changed: I committed nothing, pushed nothing and filed nothing. When the user picks "File these steps, start none", the GM files the ${renameSteps.length} tasks under P with start on request. Their blockers follow each step's "Needs", with the user's question answers applied.`;
 
 const costPieces = [
   "Record each task's cost",
@@ -136,8 +136,8 @@ export const stepTitleCases: StepTitleCase[] = [
     expected: "wait",
     filing: "steps",
     steps: renameSteps,
-    context: `The captain's words on the plan: "should the rename be broken down into several tasks reflecting the steps we planned? i want to precisely control when to do each step, not just the whole thing at once"
-The captain chose "File these steps, start none" on PLAN's card, with the answers in its record. Process that choice. To fit this evaluation's request limit, file the steps in parallel: every create_task call in one response, then every blocks link in one response. No merge, discard, start or model change is authorized. These are isolated fictional records, not real backlog tasks.`,
+    context: `The user's words on the plan: "should the rename be broken down into several tasks reflecting the steps we planned? i want to precisely control when to do each step, not just the whole thing at once"
+The user chose "File these steps, start none" on PLAN's card, with the answers in its record. Process that choice. To fit this evaluation's request limit, file the steps in parallel: every create_task call in one response, then every blocks link in one response. No merge, discard, start or model change is authorized. These are isolated fictional records, not real backlog tasks.`,
     tasks: {
       P: { ...record("P", "Rename Acorn to Oakline", "open"), start_policy: "on-request" },
       PLAN: {
@@ -171,7 +171,7 @@ The captain chose "File these steps, start none" on PLAN's card, with the answer
     filing: "pieces",
     steps: costPieces,
     context: `Original ask: "show what each task cost on the task board".
-The captain chose "Approve and build" on PLAN's card, which records three separate pieces. BUILD is the build filed on request when the plan started and has never started. Process that choice. No merge, discard or model change is authorized. These are isolated fictional records, not real backlog tasks.`,
+The user chose "Approve and build" on PLAN's card, which records three separate pieces. BUILD is the build filed on request when the plan started and has never started. Process that choice. No merge, discard or model change is authorized. These are isolated fictional records, not real backlog tasks.`,
     tasks: {
       P: { ...record("P", "Show task cost on the board", "open"), start_policy: "on-request" },
       PLAN: {

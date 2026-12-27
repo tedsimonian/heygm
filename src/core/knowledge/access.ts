@@ -162,7 +162,7 @@ export function readScopes(actor: KnowledgeActor, scope: string | undefined): st
     refuse(
       actor.kind === "crewmate"
         ? "You read the user's factual knowledge. Leave scope out."
-        : `Unknown scope "${wanted}". Use user or a repo_id from the context block.`,
+        : `Unknown scope "${wanted}". Use captain or a repo_id from the context block.`,
     );
   }
   return [wanted];
