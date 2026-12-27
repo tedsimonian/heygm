@@ -69,7 +69,12 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
       return {
         last: shown.at(-1) === panel,
         accountCount: account.length,
-        accountEnd: Math.max(...account.map((part) => part.getBoundingClientRect().bottom)),
+        // Words behind Read more are laid out and not drawn.
+        accountEnd: Math.max(
+          ...account
+            .filter((part) => part.checkVisibility({ contentVisibilityAuto: true }))
+            .map((part) => part.getBoundingClientRect().bottom),
+        ),
         sections: [...panel.querySelectorAll("section")].map((section) => ({
           label: section.getAttribute("aria-label"),
           words: section.textContent,

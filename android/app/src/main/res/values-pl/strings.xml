@@ -11319,6 +11319,7 @@
     <string name="settingsUsageWeek">Ostatnie 7 dni</string>
     <string name="settingsUsageWeekAbout">w ostatnich 7 dniach, w przybliżeniu.</string>
     <string name="settingsUsageWeekBefore">w ostatnich 7 dniach, w przybliżeniu. 7 dni wcześniej: %1$s.</string>
+    <string name="settingsUsageWeekNone">Nic w ostatnich 7 dniach. Tu pojawi się to, co zużyją GM i pomocnicy.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Twoja rozmowa</string>
     <string name="settingsUsageWhereHeading">Na co poszło</string>

@@ -10380,6 +10380,7 @@
     <string name="settingsUsageWeek">7 ngày qua</string>
     <string name="settingsUsageWeekAbout">trong 7 ngày qua, ước chừng.</string>
     <string name="settingsUsageWeekBefore">trong 7 ngày qua, ước chừng. 7 ngày trước đó: %1$s.</string>
+    <string name="settingsUsageWeekNone">Không có gì trong 7 ngày qua. Những gì GM và trợ thủ dùng sẽ hiện ở đây.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Cuộc trò chuyện của bạn</string>
     <string name="settingsUsageWhereHeading">Phân bổ công việc</string>
