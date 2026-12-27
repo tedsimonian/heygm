@@ -346,6 +346,9 @@
 .fm-game-form .fm-game-box {
   flex: 1 1 240px;
 }
+.fm-game-box > [role="status"]:empty {
+  position: absolute;
+}
 .fm-game-box-row {
   display: flex;
   align-items: flex-end;

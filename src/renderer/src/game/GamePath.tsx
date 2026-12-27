@@ -27,6 +27,7 @@ import {
   finishStep,
   goTo,
   leavePath,
+  NO_NEW_GAME,
   openDecisions,
   openGame,
   openGameStep,
@@ -35,9 +36,10 @@ import {
   startGame,
   step as stepBy,
   useGamePath,
+  writeNewGame,
 } from "./gamePathStore";
 import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
-import { type Idea, IdeaBox } from "./IdeaBox";
+import { IdeaBox } from "./IdeaBox";
 import { RememberedChoices } from "./PastChoices";
 import { Question } from "./Question";
 import { SmallChange } from "./SmallChange";
@@ -211,7 +213,7 @@ function Games({ heading }: { heading: HeadingRef }) {
   const busy = useGamePath((s) => s.busy);
   // The folder picker shows this computer's folders, so only its own window offers one.
   const view = useShellStore((s) => isView(s.thisMac));
-  const [fromIdea, setFromIdea] = useState(false);
+  const [fromIdea, setFromIdea] = useState(() => useGamePath.getState().newGame !== NO_NEW_GAME);
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
@@ -278,9 +280,8 @@ function Games({ heading }: { heading: HeadingRef }) {
 function FromIdea() {
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
-  const [idea, setIdea] = useState<Idea>({ text: "" });
-  const [files, setFiles] = useState<string[]>([]);
-  const [name, setName] = useState("");
+  // Kept while the app is open, so leaving the screen never loses an idea.
+  const { idea, files, name } = useGamePath((s) => s.newGame);
   const ideaId = useId();
   const nameId = useId();
   const ready = fits(idea.text, GAME_PITCH_MAX) && fits(name, GAME_NAME_MAX) && !talking;
@@ -311,8 +312,13 @@ function FromIdea() {
           id={ideaId}
           idea={idea.text}
           autoFocus
-          onIdea={setIdea}
-          onAttach={(paths) => setFiles((now) => [...new Set([...now, ...paths])])}
+          onIdea={(next) => writeNewGame({ idea: next })}
+          onAttach={(paths) =>
+            // The files chosen by now, since the chooser may have been open for a while.
+            writeNewGame({
+              files: [...new Set([...useGamePath.getState().newGame.files, ...paths])],
+            })
+          }
         />
         {files.length > 0 && (
           <>
@@ -327,7 +333,7 @@ function FromIdea() {
                       variant="ghost"
                       size="sm"
                       aria-label={m.uiVoiceRemove({ name: file })}
-                      onClick={() => setFiles((now) => now.filter((one) => one !== path))}
+                      onClick={() => writeNewGame({ files: files.filter((one) => one !== path) })}
                     >
                       ×
                     </Button>
@@ -348,7 +354,7 @@ function FromIdea() {
           max={GAME_NAME_MAX}
           hint={m.gameNameDefault()}
           value={name}
-          onChange={setName}
+          onChange={(next) => writeNewGame({ name: next })}
         />
       </div>
       <Button type="submit" size="lg" pending={busy} disabled={!ready} data-game-start="">

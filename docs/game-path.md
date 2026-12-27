@@ -15,12 +15,13 @@ The first screen has two choices, and each does what its words say.
 
 - **Start from an idea** opens one form: the idea in the person's own words, pictures and files to look at, and a name that can stay empty.
   **Help me find an idea** shows three small ideas, and a press on one fills the idea in, so a person with no idea types nothing.
-  An idea picked after the person has written something goes below their words and never replaces them.
+  An idea picked after the person has written something goes below their words and never replaces them; the next one picked takes its place.
 - **Start from an existing game** asks for the game's folder and takes its name from it.
   A window onto another computer does not offer it, because the folder is on that computer.
 
 `inf:game:start` saves the idea together with the game, so a failed save never leaves a game without it.
 The files are copied in after that, one at a time.
+Leaving the screen keeps the idea, its files and the name until the game starts or the app closes.
 The idea told here is not asked again on the way forward, and **Back** still shows it.
 
 ## Writing and talking

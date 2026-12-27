@@ -6,7 +6,7 @@ import { useShellStore } from "../app/store";
 import { VoiceNotice } from "../app/VoiceNotice";
 import { useAnyCallOn } from "../call/callController";
 import { IconButton } from "../design";
-import { ComposerCount, ComposerCountAnnouncer } from "../design/core/ComposerField";
+import { ComposerCount } from "../design/core/ComposerField";
 import { AddFilesButton, type FileIntake, useFileDrop } from "../design/core/FileControls";
 import { DictationMark } from "../design/voice/VoiceInput";
 import { isView } from "../devices/viewWords";
@@ -159,13 +159,14 @@ export function TextBox({
         onAccept={() => useShellStore.getState().acceptRecording()}
       />
       <VoiceNotice width="100%" field={dictation.field} />
+      <p className="fm-game-error" role="status">
+        {length > max && m.gameTooLong()}
+      </p>
       {limitBand(length, max) !== "none" && (
         <p className="fm-game-small" data-game-limit={limitBand(length, max)}>
-          {length > max && <span className="fm-game-error">{m.gameTooLong()} </span>}
           <ComposerCount length={length} max={max} />
         </p>
       )}
-      <ComposerCountAnnouncer length={length} max={max} />
     </div>
   );
 }

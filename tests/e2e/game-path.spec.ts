@@ -373,6 +373,19 @@ test("a long idea, spoken words and files all arrive whole", async () => {
       }
       await picture(page, "31-idea-with-files");
     });
+    await test.step("leaving the screen keeps the idea and its files", async () => {
+      await pressKey(page.locator("[data-game-attach]"), "Escape");
+      await expect(page.locator("[data-game-path]")).toBeHidden();
+      await page.locator("[data-open-game-path]").click();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN} `);
+      await expect(page.locator("[data-game-file]")).toHaveCount(2);
+      // Two ideas pressed in a row: the second takes the first one's place, below the person's own words.
+      await page.locator("[data-game-ideas]").click();
+      for (const n of [0, 1]) await page.locator("[data-game-idea]").nth(n).click();
+      const second = await page.locator("[data-game-idea]").nth(1).innerText();
+      await expect(pitch).toHaveValue(`${LONG} ${SPOKEN}\n${second}`);
+      await pitch.fill(`${LONG} ${SPOKEN}`);
+    });
     await test.step("a name that is too long is said to be, and never cut", async () => {
       await name.fill(FERRY);
       await expect(name).toHaveValue(FERRY);

@@ -29,12 +29,12 @@ export function IdeaBox({
   const remote = useShellStore((s) => isView(s.thisMac));
   const ideas = IDEAS.map((one) => one.words());
   // An idea to start from never takes away the person's own words: it goes below them.
-  const start = (one: (typeof IDEAS)[number]) =>
-    onIdea(
-      !idea.trim() || ideas.includes(idea)
-        ? { text: one.words(), genre: one.genre }
-        : { text: `${idea.trimEnd()}\n${one.words()}` },
-    );
+  // The next one picked takes the place of the last.
+  const start = (one: (typeof IDEAS)[number]) => {
+    const last = ideas.find((words) => idea === words || idea.endsWith(`\n${words}`));
+    const own = (last ? idea.slice(0, -last.length) : idea).trimEnd();
+    onIdea(own ? { text: `${own}\n${one.words()}` } : { text: one.words(), genre: one.genre });
+  };
   const [from, setFrom] = useState(showIdeas ? 0 : null);
   const shown = from === null ? [] : [0, 1, 2].map((n) => IDEAS[(from + n) % IDEAS.length]);
   return (
@@ -61,7 +61,7 @@ export function IdeaBox({
                   type="button"
                   className="fm-game-option"
                   data-game-idea={one.genre}
-                  aria-pressed={idea === one.words()}
+                  aria-pressed={idea === one.words() || idea.endsWith(`\n${one.words()}`)}
                   onClick={() => start(one)}
                 >
                   {one.words()}

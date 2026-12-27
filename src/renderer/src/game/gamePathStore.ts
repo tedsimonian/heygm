@@ -21,11 +21,14 @@ import { create } from "zustand";
 import { pickProjectFolder } from "../app/projectFolder";
 import { useShellStore } from "../app/store";
 import { openTask } from "../plugins/point/openTask";
+import type { Idea } from "./IdeaBox";
 
 /** Where in a step the window stands: a question, or the step's end. */
 export type PathPlace = { step: PathStepId; question: QuestionId | null };
 
 export type GamePathState = {
+  /** Kept until its game starts, so leaving the screen never loses an idea. */
+  newGame: NewGame;
   /** The games with a path, null until read. */
   games: GameListing[] | null;
   /** What the person asked to remember; null until read, and from a home that keeps none. */
@@ -42,7 +45,12 @@ export type GamePathState = {
   error: string | null;
 };
 
+/** What the person has written on the first screen for a game not started yet. */
+type NewGame = { idea: Idea; files: string[]; name: string };
+export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [], name: "" };
+
 export const useGamePath = create<GamePathState>()(() => ({
+  newGame: NO_NEW_GAME,
   games: null,
   memory: null,
   game: null,
@@ -71,6 +79,9 @@ async function run<T>(fallback: string, ask: () => Promise<T>): Promise<T | null
     set({ busy: false });
   }
 }
+
+export const writeNewGame = (change: Partial<NewGame>): void =>
+  set({ newGame: { ...read().newGame, ...change } });
 
 /** Opens the path: at the game last open here, or the first screen. */
 export function openGamePath(): void {
@@ -208,6 +219,7 @@ export async function startGame(spec: GameStart, files: readonly string[] = []):
   if (!game) return;
   show(game);
   ideaTold = spec.pitch ? game.repoId : null;
+  if (way === "idea") set({ newGame: NO_NEW_GAME });
   if (files.length) await attachFiles(files);
 }
 
