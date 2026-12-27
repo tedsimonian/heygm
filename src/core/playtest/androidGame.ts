@@ -1,4 +1,6 @@
 import type { ChildProcess } from "node:child_process";
+import { promisify } from "node:util";
+import { gunzip } from "node:zlib";
 import type { PlaytestKey } from "@shared/playtest";
 import { type AndroidPhone, openAndroidPhone } from "./androidPhone";
 import { CouldNotTell, NotTested, now, pause, type RunningGame, type StartGame } from "./game";
@@ -13,6 +15,7 @@ import type { Picture } from "./picture";
  */
 
 const INSTALL_MS = 180_000;
+const CRASH_MS = 2_500;
 const COMES_BACK_MS = 30_000;
 const DRAWN_MS = 60_000;
 /** Android remembers a layer's last 127 frames, about 2 seconds of a smooth game. */
@@ -118,6 +121,9 @@ export function screenPicture(raw: Buffer): Picture {
   return { width, height, rgb };
 }
 
+const unpacked = (packed: Buffer): Promise<Buffer> =>
+  promisify(gunzip)(packed).catch(() => Buffer.alloc(0));
+
 /** The game's own layers in `dumpsys SurfaceFlinger --list`, which newer phones print with more around each name. */
 export function layersOf(list: string, game: string): string[] {
   return list.split(/\r?\n/).flatMap((line) => {
@@ -195,6 +201,7 @@ export async function playOnPhone(
   const frames = new Set<number>();
   let end: ReturnType<RunningGame["ended"]> = null;
   let memoryMb: number | null = null;
+  let lost: string | null = null;
   let drawn = false;
   let covered: string | null = null;
   let stopped = false;
@@ -247,6 +254,12 @@ export async function playOnPhone(
       }
     },
   );
+  watching.once("close", () => {
+    if (end === null && !stopped)
+      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      lost =
+        "The line to the virtual phone dropped, so nothing can be said of the game. Test again.";
+  });
   following.push(watching);
 
   const countFrames = async (): Promise<void> => {
@@ -274,7 +287,7 @@ export async function playOnPhone(
   })();
 
   const stillThere = (): void => {
-    const why = phone.closed();
+    const why = phone.closed() ?? lost;
     if (why !== null) throw new CouldNotTell(why);
   };
   return {
@@ -282,8 +295,10 @@ export async function playOnPhone(
     ready: async () => drawn,
     picture: async () => {
       stillThere();
-      const [raw, focus] = await Promise.all([
-        phone.adb(["exec-out", "screencap"]),
+      const [packed, focus] = await Promise.all([
+        // Packed inside the phone: a bare picture is megabytes, which the line to it does not always survive.
+        // i18n-exempt: a command inside the phone
+        phone.adb(["exec-out", "screencap | gzip -1"]),
         // i18n-exempt: a command inside the phone
         phone.shell("dumpsys window | grep mCurrentFocus"),
       ]);
@@ -292,11 +307,12 @@ export async function playOnPhone(
         : // i18n-exempt: the report, served to the crew (docs/playtest.md)
           `Something else is in front of the game on the phone: ${/ (\S+)\}/.exec(focus)?.[1] ?? "nothing with a name"}.`;
       if (covered !== null) {
-        // A game that just ended leaves the phone's home screen, and is heard of a moment later.
-        await pause(500);
+        // A game that crashed leaves the phone's home screen, and is heard of a moment later.
+        for (const until = now() + CRASH_MS; end === null && now() < until; ) await pause(100);
+        stillThere();
         throw new CouldNotTell(covered);
       }
-      const picture = screenPicture(raw);
+      const picture = screenPicture(await unpacked(packed));
       size = picture;
       return picture;
     },
@@ -313,7 +329,7 @@ export async function playOnPhone(
       await whyEnded;
     },
     frames: () => (frames.size === 0 ? null : [...frames].map((at) => at + clock.ahead)),
-    doubt: () => phone.closed() ?? covered,
+    doubt: () => phone.closed() ?? lost ?? covered,
     ended: () => end,
     memoryMb: async () => {
       stillThere();
