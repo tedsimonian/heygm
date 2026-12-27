@@ -180,7 +180,7 @@ describe("the cartridge table", () => {
 
   test("a low window shows fewer, and the number grows by what is hidden", () => {
     const stage = table();
-    stage.room = { width: 960, height: 416 };
+    stage.room = { width: 960, height: 392 };
     const many = Array.from({ length: 14 }, (_, i) => mate(`m${i}`));
     stage.arrange(crewed(...many), [], 0, true);
     expect(stage.shown().cartridges).toHaveLength(6);
@@ -256,8 +256,8 @@ describe("the other computers on the table", () => {
     expect(closed(4)).toEqual([false, false, false, false]);
     expect(closed(5)).toEqual([true, true, true, true, true]);
     // The smallest window has no height for a board behind the table and one before it.
-    expect(closed(3, 416)).toEqual([false, false, false]);
-    expect(closed(4, 416)).toEqual([true, true, true, true]);
+    expect(closed(3, 392)).toEqual([false, false, false]);
+    expect(closed(4, 392)).toEqual([true, true, true, true]);
   });
 
   test("one that goes off goes dark first and then lets go of its cable, and the same in reverse", () => {
@@ -291,7 +291,7 @@ describe("the other computers on the table", () => {
   test("every area and every computer is a place to press, and no two computers' names touch", () => {
     for (const count of [0, 4, 10]) {
       const stage = table();
-      stage.room = { width: 960, height: 416 };
+      stage.room = { width: 960, height: 392 };
       stage.arrange(crewed(mate("one", { status: "idle" })), peers(count), 0, true);
       const scale = stage.shown().plan.get("fit")?.[0] ?? 1;
       const spots = stage.spots(scale);

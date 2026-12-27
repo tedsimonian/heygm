@@ -30,6 +30,8 @@ const BOX_HALF = 1.28;
 const TRAY_HALF = 1.55;
 /** A long name may reach past its own area: two long ones seldom stand side by side. */
 const NAME_SHARE = 1.2;
+/** Px of the window a tray's name takes however small the tray is drawn. */
+const LEAST_NAME = 90;
 /** Px of the window from a computer to its name's middle, and round a name. */
 const NAME_OFF = 18;
 const NAME_HALF = 12;
@@ -87,7 +89,7 @@ export function spotsOf(
       width: half * 2,
       height: name.y + NAME_HALF * px - top.y,
       name,
-      wide: half * 2 * scale,
+      wide: Math.max(LEAST_NAME, half * 2 * scale),
       alpha: fade.get(`tray:${tray}`) ?? 1,
     });
   }

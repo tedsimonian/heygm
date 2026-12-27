@@ -342,7 +342,7 @@ test("a held summary clears a growing prompt under reduced motion", async () => 
     await prepare(launched);
     const { page, app } = launched;
     await placeTasks(page, "right");
-    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 880 });
+    await resizeWindow(app, page, { width: SMALLEST_WINDOW.width, height: 960 });
     await nextFrame(page);
     const middle = await page.evaluate(() => innerHeight / 2);
     // The lowest one the grown message will not cover: under it, a summary has let go.

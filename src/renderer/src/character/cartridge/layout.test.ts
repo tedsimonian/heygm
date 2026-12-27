@@ -152,9 +152,9 @@ describe("the table's layout", () => {
   test("in every room the whole scene fits, and each name has a line and a width of its own", () => {
     const full = Object.fromEntries(FAMILIES.map(({ id }) => [id, 9]));
     for (const [width, height] of [
-      [960, 416],
-      [1440, 676],
-      [1920, 856],
+      [960, 392],
+      [1440, 592],
+      [1920, 772],
     ] as const)
       for (const count of [0, 1, 3, 4, 5, 8, 10]) {
         const peers = PORTS.slice(0, count).map((port, n) => ({
@@ -182,7 +182,7 @@ describe("the table's layout", () => {
         const [, , , front = 0] = table.get("family:design") ?? [];
         expect((see(0, front).y - see(0, y).y) * scale, at).toBeGreaterThan(18);
       }
-    expect(shownIn({ width: 960, height: 416 })).toBeLessThan(
+    expect(shownIn({ width: 960, height: 392 })).toBeLessThan(
       shownIn({ width: 1440, height: 676 }),
     );
   });

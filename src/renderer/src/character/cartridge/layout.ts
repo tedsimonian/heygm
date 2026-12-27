@@ -45,7 +45,7 @@ const namesIn = ({ width }: Room) => ({
   computer: nameWideIn(width),
 });
 /** The table widens this far for its names, and no further. */
-const WIDEST = 1.6;
+const WIDEST = 1.85;
 
 /** From one slot box to the next: beside it, and behind it. */
 const BOX = { across: 2.62, deep: 1.55 } as const;

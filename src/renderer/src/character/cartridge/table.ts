@@ -262,6 +262,7 @@ export class CartridgeTable {
   /** What the table is growing to, and since when, from what. */
   private plan: Plan = planTable(AREAS, new Map());
   private planned = "";
+  private needs = "";
   private from: Plan | null = null;
   private grownAt = 0;
   private frame: TableFrame = {
@@ -601,15 +602,20 @@ export class CartridgeTable {
     now: number,
     still: boolean,
   ): { plan: Plan; fade: ReadonlyMap<string, number> } {
-    const planned = JSON.stringify([[...counts].sort(), peers, this.room]);
+    const needs = JSON.stringify([[...counts].sort(), peers]);
+    const planned = `${needs}${this.room.width}x${this.room.height}`;
     if (planned !== this.planned) {
       const plan = planTable(AREAS, counts, peers, this.room);
       if (JSON.stringify([...plan]) !== JSON.stringify([...this.plan])) {
-        this.from = this.started ? this.frame.plan : null;
-        this.grownAt = now;
+        // The table grows before your eyes; into another room it goes at once, as the window does.
+        if (needs !== this.needs) {
+          this.from = this.started ? this.frame.plan : null;
+          this.grownAt = now;
+        }
         this.plan = plan;
       }
       this.planned = planned;
+      this.needs = needs;
     }
     const t = still || !this.from ? 1 : clamp01((now - this.grownAt) / GROW_MS);
     if (t >= 1 || !this.from) {

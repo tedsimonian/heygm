@@ -106,6 +106,9 @@ export const useListening = () => {
   return useShellStore((s) => s.recording || s.inputText.length > 0) || onCall;
 };
 
+/** The row over the message box that goes on with the game (../game/GoOn.tsx), px: the stage stands half of it higher. */
+const GO_ON_ROW = 52;
+
 /** Starts a message about a work area, after anything already typed, for the person to finish. */
 function askGmFor(place: string): void {
   const state = useShellStore.getState();
@@ -265,7 +268,7 @@ export const HomeMate = memo(function HomeMate() {
           position: "absolute",
           left: "50%",
           // A growing message lifts it, but never the board out under the top bar.
-          top: `var(--crew-camera-top, max(${STAGE_TOP}, var(--crew-top-least, 0px)))`,
+          top: `var(--crew-camera-top, max(${STAGE_TOP} - ${GO_ON_ROW / 2}px, var(--crew-top-least, 0px)))`,
           transform: "translate(-50%,-50%)",
           opacity: showCards ? 0 : 1,
           visibility: showCards ? "hidden" : "visible",

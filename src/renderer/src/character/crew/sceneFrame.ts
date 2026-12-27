@@ -32,7 +32,7 @@ export type SceneFrameInput = {
 export type SceneFrame = { scale: number; offset: number };
 
 /** The scene never shrinks below this share of its size. */
-export const MIN_FIT = 0.22;
+export const MIN_FIT = 0.18;
 
 /**
  * The scene's scale and the first mate's place in the room. The scale is the
@@ -94,12 +94,12 @@ export const FRAME_SCENE_OFFSET_CSS = (() => {
 export const CREW_FIT = { extentPx: 560 } as const;
 
 /**
- * The window height the scene leaves to the top bar, the facts and the message
- * box, px. The smallest window sets the message box lower (design/styles.css),
+ * The window height the scene leaves to the top bar, the facts, the row that goes
+ * on with the game and the message box, px. The smallest window sets the message box lower (design/styles.css),
  * so it needs less; from there the need grows until the box stands where it
  * stands in every taller window.
  */
-const RESERVE = { least: 224, most: 256, from: 640, grows: 0.15 } as const;
+const RESERVE = { least: 248, most: 308, from: 640, grows: 0.28 } as const;
 /** What the pager of a crew with more computers than one page takes from the scene, px: as much over it as under it, so the GM stays in the middle. */
 const PAGER = 60;
 export const reservedIn = (height: number, paged = false): number =>
@@ -110,7 +110,7 @@ export const reservedIn = (height: number, paged = false): number =>
   );
 /** The pager's top edge, px under the scene's middle: between the front computers' names and the facts, which stand higher in a taller window. */
 export const pagerUnder = (height: number): number =>
-  (height - reservedIn(height, true) + PAGER) / 2 - (reservedIn(height) - RESERVE.least);
+  (height - reservedIn(height, true) + PAGER) / 2 - 14 - 0.3 * (reservedIn(height) - RESERVE.least);
 const RESERVED_CSS = `clamp(${RESERVE.least}px, ${RESERVE.least}px + (100vh - ${RESERVE.from}px) * ${RESERVE.grows}, ${RESERVE.most}px)`;
 
 /** How far the scene shrinks for the window's height, never under the floor. */

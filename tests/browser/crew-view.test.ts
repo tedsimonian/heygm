@@ -19,7 +19,7 @@ const formation = () => {
     scale: box.width / element.offsetWidth,
   };
 };
-const bar = () => document.querySelector<HTMLElement>("[data-crew-view]");
+const bar = () => document.querySelector<HTMLElement>("[data-crew-view] button");
 const kept = () => localStorage.getItem("heygm.boardView");
 /** The stage under a point, as the wheel's own target. */
 const stage = (x: number, y: number) => document.elementFromPoint(x, y) ?? document.body;
@@ -50,12 +50,13 @@ test("the board comes closer where the pointer is, moves, and is reset by one pr
     .toBeLessThan(0.001);
   expect(bar(), "the whole board needs no bar").toBeNull();
 
+  // Level with the board's middle: while the board is lower than its room it stays centered there.
   // Three steps of a wheel, added up while the first still glides.
-  const at = { x: Math.round(rest.x + 60), y: Math.round(rest.y - 30) };
+  const at = { x: Math.round(rest.x + 60), y: Math.round(rest.y) };
   const point = ({ x, y, scale }: typeof rest) => [(at.x - x) / scale, (at.y - y) / scale];
   for (let step = 0; step < 3; step++) wheel(at.x, at.y, { deltaY: -100 });
   await expect.poll(() => formation().scale / rest.scale).toBeGreaterThan(2);
-  await expect.poll(() => document.querySelector("[data-crew-view]") !== null).toBe(true);
+  await expect.poll(() => bar() !== null).toBe(true);
   const close = formation();
   const [x = 0, y = 0] = point(close);
   expect(x).toBeCloseTo(point(rest)[0] ?? 0, 0);
