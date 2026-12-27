@@ -73,6 +73,7 @@
     "one": "{count} weiterer Aufruf wartet",
     "other": "{count} weitere Aufrufe warten"
   },
+  "cardAsksYou": "Dein GM fragt",
   "cardBodyDrawingsOff": "Diese Karte ist zu groß, um ihre Zeichnungen auszuführen, deshalb sind sie aus. Ihre Wörter und Bilder stehen unten.",
   "cardBodyFailed": "Es sind zu viele Karten mit Zeichnungen offen, um diese zu zeichnen.",
   "cardBodyFrameTitle": "Inhalt von {title}",

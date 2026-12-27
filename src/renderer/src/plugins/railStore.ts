@@ -96,6 +96,7 @@ function copyLayout(next: Layout): Layout {
     ...(next.arrangement ? { arrangement: copyArrangement(next.arrangement) } : {}),
     ...(next.morePick ? { morePick: next.morePick } : {}),
     ...(next.focusedProjectId ? { focusedProjectId: next.focusedProjectId } : {}),
+    ...(next.newsAsCards ? { newsAsCards: true } : {}),
     ...(next.panelProjects
       ? {
           panelProjects: Object.fromEntries(
@@ -206,8 +207,7 @@ export const railStore = {
    * the renderer-side exceptions, and each is still the captain's own click.
    */
   reveal(panelId: string): void {
-    const hidden = { ...current().hiddenPanels };
-    delete hidden[panelId];
+    const hidden = { ...current().hiddenPanels, [panelId]: false };
     layout = {
       ...current(),
       hiddenPanels: hidden,
@@ -231,8 +231,7 @@ export const railStore = {
    * arrangement keeps it, open or collapsed as it was.
    */
   show(panelId: string): void {
-    const hidden = { ...current().hiddenPanels };
-    delete hidden[panelId];
+    const hidden = { ...current().hiddenPanels, [panelId]: false };
     layout = { ...current(), hiddenPanels: hidden };
     persist(layout);
     notify();
@@ -250,6 +249,16 @@ export const railStore = {
   /** The asks so far for one panel's body to take focus; a mount answers each new one once. */
   bodyFocusAsk(panelId: string): number {
     return bodyFocusAsks.get(panelId) ?? 0;
+  },
+  /** Whether finished work comes forward as cards rather than waiting in Finished. */
+  newsAsCards(): boolean {
+    return current().newsAsCards === true;
+  },
+  setNewsAsCards(on: boolean): void {
+    const { newsAsCards: _was, ...rest } = current();
+    layout = on ? { ...rest, newsAsCards: true } : rest;
+    persist(layout);
+    notify();
   },
   /** Kept off its rail by the captain's word, whatever its data says. */
   isHidden(panelId: string): boolean {

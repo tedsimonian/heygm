@@ -616,6 +616,7 @@
         "!src/core/orchestrator/mergeRefreshRace.test.ts",
         "!tests/game-languages-check.test.ts",
         "!tests/game-multiplayer-tools.test.ts",
+        "!tests/game-techniques-sketch.test.ts",
         "!tests/gitlabMergeReview.test.ts",
         "!tests/gitlabFastForwardApproval.git.test.ts",
         "!tests/mergeCardWay.test.ts",

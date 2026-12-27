@@ -78,6 +78,7 @@
     "many": "{count} llamadas más esperan",
     "other": "{count} llamadas más esperan"
   },
+  "cardAsksYou": "Tu GM pregunta",
   "cardBodyDrawingsOff": "Esta tarjeta es demasiado grande para ejecutar sus dibujos, así que están desactivados. Sus palabras e imágenes están abajo.",
   "cardBodyFailed": "Hay demasiadas tarjetas con dibujos abiertas para dibujar esta.",
   "cardBodyFrameTitle": "Cuerpo de {title}",
