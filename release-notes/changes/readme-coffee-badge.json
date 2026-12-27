@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "readme-coffee-badge",
+      "reason": "Repository README only: adds a Buy Me a Coffee badge; app behavior is unchanged."
+    }
+  ]
+}
