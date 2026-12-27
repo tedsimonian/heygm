@@ -1,3 +1,4 @@
+import type { Field } from "@shared/editors/parts";
 import {
   Badge,
   BucketBadge,
@@ -165,6 +166,16 @@ const POWERS = [
   { id: "flame", name: "Flame", damage: 9, weight: 40, x: 100, y: 0, links: [] },
 ];
 const DAMAGE = [{ key: "damage", label: "Damage", kind: "number" }] as const;
+const LOOT = [
+  {
+    key: "loot",
+    label: "Loot",
+    kind: "list",
+    fields: [
+      { key: "item", label: "Item", kind: "pick", options: [{ value: "s", label: "Spark" }] },
+    ],
+  },
+] as const;
 const NO_EDIT = () => {};
 
 export function UiKitGallery() {
@@ -348,6 +359,14 @@ export function UiKitGallery() {
       </Item>
       <Item name="GameRecord">
         <GameRecord name="Spark" fields={DAMAGE} value={{ damage: 4 }} onEdit={NO_EDIT} />
+      </Item>
+      <Item name="GameRecord, links and rows">
+        <GameRecord
+          name="Knight"
+          fields={LOOT as unknown as Field[]}
+          value={{ loot: [{ item: "s" }] }}
+          onEdit={NO_EDIT}
+        />
       </Item>
       <Item name="GameSlider">
         <GameSlider label="Speed" value={4} min={0} max={10} onChange={NO_EDIT} />

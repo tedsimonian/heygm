@@ -61,6 +61,7 @@ The schema checks a file, and `partsPage()` turns it into the page in the `game-
 | `TextField`, `CheckBox`, `ChoicePicker` | Google's | One text, yes or no, or choice |
 | `Stat` | Ours | One number |
 | `Collection` | Ours | Many of one kind as cards |
+| `Record` | Ours | One thing that is in no list: the player, the rules |
 | `Table` | Ours | Many of one kind as a sheet |
 | `SkillTree` | Ours | Points joined by lines, and trying a build |
 | `Curve` | Ours | A number for each step |
@@ -69,6 +70,25 @@ The schema checks a file, and `partsPage()` turns it into the page in the `game-
 
 A new part of ours needs its schema, its component, a case in `EditorSurface.tsx`, its words in every language, the keyboard, a place in `UiKitGallery` and the skill's page.
 Add one when a game's system cannot be shown with those here, not before.
+
+## Links and rows
+
+HeyGM knows no item, set, effect or rule: which lists a game has and what its rows can be are written in that game's editor.
+Two kinds of field make editors work together for any game (`src/shared/editors/rows.ts`).
+
+A `pick` holds the id of a record in another list, or a word of a plain list.
+Its choices are read from the game's data each time it is drawn, so a new record is offered as soon as it is saved, and in the same editor at once.
+**Open** beside it goes to that record: here when this editor shows its list, else in the first editor of the game that does.
+Two editors mean the same list when they name the same place in the same file (`sourceOf` in `editor.ts`), so nobody declares which editors belong together.
+**Back to** returns to the record the person came from, and what they changed waits as a draft in each editor.
+A record may be removed while others still point at it: the save goes through, the field says the record is no longer in the game, and the editor names each such link (`linkProblems`).
+
+A `list` holds rows inside a record: effects, loot, waves, a deck, a recipe.
+With `kinds` each row is one of the game's own kinds, with fields of its own; a rule of when, if and then is three such lists.
+Changing a row's kind keeps what both kinds have.
+`weight` shows each row's real chance, and the key `/` is the row itself, for a list of plain ids.
+A row moves up and down, because the order counts in a deck, a wave or a rule.
+A list may hold one more list and no deeper.
 
 ## Edits
 
@@ -136,5 +156,6 @@ What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 `src/shared/editors/*.test.ts`,
 `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`;
 `tests/e2e/game-editors-controls.spec.ts` presses every control of every part,
+`tests/e2e/game-editors-links.spec.ts` follows links and edits rows in games of different kinds,
 in the dark and the light look.
 The token race is `scripts/bench/race/jobs/editor/`, with its results in `scripts/bench/race/README.md`.

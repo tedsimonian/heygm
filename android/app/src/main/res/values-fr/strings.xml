@@ -2749,6 +2749,7 @@
     <string name="editorAskWords">À propos de l’éditeur « %1$s » de %2$s : %3$s</string>
     <string name="editorAsked">Votre GM l’a reçu. La réponse arrive dans votre chat.</string>
     <string name="editorBack">Retour</string>
+    <string name="editorBackTo">Retour à %1$s</string>
     <string name="editorChance">Taux de drop</string>
     <string name="editorChanceAlways">toujours</string>
     <string name="editorChanceMostly">la plupart du temps</string>
@@ -2810,6 +2811,9 @@
     <string name="editorNothingFound">Rien trouvé.</string>
     <string name="editorNothingYet">Rien ici pour l’instant.</string>
     <string name="editorOneIn">environ 1 sur %1$s</string>
+    <string name="editorOpenLink">Ouvrir</string>
+    <string name="editorPickGone">%1$s : n’est plus dans ton jeu</string>
+    <string name="editorPickNone">Pas encore choisi</string>
     <string name="editorPickOne">Cliquez sur un élément pour le modifier.</string>
     <string name="editorProblem">Une partie de cet éditeur ne correspond plus à votre jeu.</string>
     <string name="editorProblemWhy">Ce qui n’a pas marché</string>
@@ -2844,6 +2848,10 @@
     <string name="editorRedo">Rétablir</string>
     <string name="editorRemove">Retirer</string>
     <string name="editorRemoveOne">Retirer %1$s</string>
+    <string name="editorRowAdd">Ajouter à %1$s</string>
+    <string name="editorRowDown">Descendre : %1$s</string>
+    <string name="editorRowUp">Monter : %1$s</string>
+    <string name="editorRowsNone">Rien pour l’instant</string>
     <string name="editorSame">Identique à votre jeu</string>
     <string name="editorSave">Enregistrer</string>
     <plurals name="editorSaveCount">

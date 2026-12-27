@@ -2276,6 +2276,7 @@
 "editorAskWords" = "بخصوص المحرّر «%1$@» في %2$@: %3$@";
 "editorAsked" = "وصل ذلك إلى GM. سيأتي الرد في المحادثة.";
 "editorBack" = "رجوع";
+"editorBackTo" = "العودة إلى %1$@";
 "editorChance" = "فرصة السقوط";
 "editorChanceAlways" = "دائمًا";
 "editorChanceMostly" = "في معظم الأوقات";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "لم يُعثر على شيء.";
 "editorNothingYet" = "لا شيء هنا بعد.";
 "editorOneIn" = "حوالي 1 من كل %1$@";
+"editorOpenLink" = "فتح";
+"editorPickGone" = "%1$@: لم يعد في لعبتك";
+"editorPickNone" = "لم يُختر بعد";
 "editorPickOne" = "اضغط على عنصر لتعديله.";
 "editorProblem" = "لم يعد جزء من هذا المحرّر يطابق لعبتك.";
 "editorProblemWhy" = "ما الذي حدث";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "إعادة";
 "editorRemove" = "إزالة";
 "editorRemoveOne" = "إزالة %1$@";
+"editorRowAdd" = "إضافة إلى %1$@";
+"editorRowDown" = "نقل لأسفل: %1$@";
+"editorRowUp" = "نقل لأعلى: %1$@";
+"editorRowsNone" = "لا شيء بعد";
 "editorSame" = "مطابق للعبتك";
 "editorSave" = "حفظ";
 "editorSaveFailed" = "تعذّر حفظ تغييراتك. حاول مرة أخرى.";

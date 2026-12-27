@@ -2276,6 +2276,7 @@
 "editorAskWords" = "About the editor “%1$@” in %2$@: %3$@";
 "editorAsked" = "Your GM has it. The answer comes in your chat.";
 "editorBack" = "Back";
+"editorBackTo" = "Back to %1$@";
 "editorChance" = "Drop chance";
 "editorChanceAlways" = "always";
 "editorChanceMostly" = "most of the time";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "Nothing found.";
 "editorNothingYet" = "Nothing here yet.";
 "editorOneIn" = "about 1 in %1$@";
+"editorOpenLink" = "Open";
+"editorPickGone" = "%1$@: no longer in your game";
+"editorPickNone" = "Not picked yet";
 "editorPickOne" = "Press one to change it.";
 "editorProblem" = "A part of this editor does not match your game any more.";
 "editorProblemWhy" = "What went wrong";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "Redo";
 "editorRemove" = "Remove";
 "editorRemoveOne" = "Remove %1$@";
+"editorRowAdd" = "Add to %1$@";
+"editorRowDown" = "Move down: %1$@";
+"editorRowUp" = "Move up: %1$@";
+"editorRowsNone" = "None yet";
 "editorSame" = "Same as your game";
 "editorSave" = "Save";
 "editorSaveFailed" = "Your changes could not be saved. Try again.";

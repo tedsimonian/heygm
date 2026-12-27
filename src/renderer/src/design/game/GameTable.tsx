@@ -9,14 +9,15 @@ import {
   withoutEntry,
 } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
+import { shownAs } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { IconButton } from "../core/IconButton";
 import { blankRecord } from "./Collection";
 import { GameField, mayLack } from "./GameField";
 import { PropertyButtons, type PropertyEdits } from "./Properties";
-import { column, frame, type GameEdit, row, small, useRing } from "./parts";
+import { column, frame, type GameEdit, type GoTo, row, small, useRing } from "./parts";
 
 export type GameTableProps = {
   value: Json | undefined;
@@ -27,12 +28,19 @@ export type GameTableProps = {
   properties?: PropertyEdits | undefined;
   /** The ids to show, for an owner that searches and adds by itself. */
   only?: ReadonlySet<string>;
+  goTo?: GoTo | undefined;
 };
 
 type Order = { key: string; down: boolean };
 
 /** Many of one kind as a sheet, to compare and edit numbers side by side. */
-export function GameTable({ value, name, fields, onEdit, properties, only }: GameTableProps) {
+export function GameTable({ value, name, fields, onEdit, properties, only, goTo }: GameTableProps) {
+  const body = useRef<HTMLTableSectionElement>(null);
+  useEffect(() => {
+    const at = [...(body.current?.rows ?? [])].find((one) => one.dataset.record === goTo?.id);
+    at?.scrollIntoView({ block: "center" });
+    at?.querySelector<HTMLElement>("input, select, textarea")?.focus();
+  }, [goTo]);
   const [order, setOrder] = useState<{ by: Order; ids: string[] } | null>(null);
   const entries = entriesOf(value);
   // The order is taken once, on the press: a row never jumps away from under the typing.
@@ -42,7 +50,15 @@ export function GameTable({ value, name, fields, onEdit, properties, only }: Gam
     .sort((a, b) => (order ? (place.get(a.id) ?? 1e9) - (place.get(b.id) ?? 1e9) : 0));
   const sortBy = (key: string) => {
     const down = order?.by.key === key && !order.by.down;
-    const held = (entry: (typeof entries)[number]) => valueAt(entry.value, placeOf(key));
+    const field = columns.find((one) => one.key === key);
+    const held = (entry: (typeof entries)[number]) => {
+      const value = valueAt(entry.value, placeOf(key));
+      return typeof value === "number" && field?.kind !== "pick"
+        ? value
+        : field
+          ? shownAs(field, value)
+          : value;
+    };
     const sorted = [...entries].sort((a, b) => {
       const [x, y] = [held(a), held(b)];
       const sign =
@@ -86,11 +102,11 @@ export function GameTable({ value, name, fields, onEdit, properties, only }: Gam
               {!only && <td style={{ background: "var(--bg-3)" }} />}
             </tr>
           </thead>
-          <tbody>
+          <tbody ref={body}>
             {rows.map((entry) => {
               const called = textOf(valueAt(entry.value, placeOf(name))) || entry.id;
               return (
-                <tr key={entry.id}>
+                <tr key={entry.id} data-record={entry.id}>
                   {columns.map((field) => {
                     const at = placeOf(field.key);
                     const held = valueAt(entry.value, at);
@@ -120,7 +136,9 @@ export function GameTable({ value, name, fields, onEdit, properties, only }: Gam
                               bare
                               field={{ ...field, label }}
                               value={held}
-                              onChange={(now) => onEdit([entry.key, ...at], now)}
+                              onChange={(now, inside = []) =>
+                                onEdit([entry.key, ...at, ...inside], now)
+                              }
                             />
                             {mayLack(field) && (
                               <IconButton

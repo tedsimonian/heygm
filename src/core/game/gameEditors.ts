@@ -16,8 +16,11 @@ import {
   type EditorView,
   editedOf,
   editorIdSchema,
+  linkProblems,
+  listOf,
   mayEdit,
   readEditor,
+  sourceOf,
 } from "@shared/editors/editor";
 import { rewriteJson } from "@shared/editors/jsonText";
 import * as m from "@shared/i18n/messages.generated";
@@ -202,6 +205,10 @@ export class GameEditors {
       title: editor?.title ?? (typeof title === "string" && title ? title.slice(0, 60) : id),
       ...(editor?.about ? { about: editor.about } : {}),
       ...(problems[0] ? { problem: problems[0] } : {}),
+      shows: (editor?.components ?? []).flatMap((part) => {
+        const list = listOf(part);
+        return editor && list ? [sourceOf(editor, list["@path"])] : [];
+      }),
     };
   }
 
@@ -228,7 +235,8 @@ export class GameEditors {
       if (value === undefined) problems.push(m.editorDataUnreadable({ path }));
       else data[name] = value;
     }
-    if (problems.length === 0) problems.push(...dataProblems(read.editor, data));
+    if (problems.length === 0)
+      problems.push(...dataProblems(read.editor, data), ...linkProblems(read.editor, data));
     return { file, editor: read.editor, data, problems };
   }
 

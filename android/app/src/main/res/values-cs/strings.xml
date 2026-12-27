@@ -2843,6 +2843,7 @@
     <string name="editorAskWords">K editoru „%1$s“ ve hře %2$s: %3$s</string>
     <string name="editorAsked">Váš GM to má. Odpověď přijde do chatu.</string>
     <string name="editorBack">Zpátky</string>
+    <string name="editorBackTo">Zpět na %1$s</string>
     <string name="editorChance">Šance na drop</string>
     <string name="editorChanceAlways">vždy</string>
     <string name="editorChanceMostly">většinou</string>
@@ -2905,6 +2906,9 @@
     <string name="editorNothingFound">Nic se nenašlo.</string>
     <string name="editorNothingYet">Zatím tu nic není.</string>
     <string name="editorOneIn">asi 1 z %1$s</string>
+    <string name="editorOpenLink">Otevřít</string>
+    <string name="editorPickGone">%1$s: už není ve tvé hře</string>
+    <string name="editorPickNone">Zatím nevybráno</string>
     <string name="editorPickOne">Klikněte na něco a změňte to.</string>
     <string name="editorProblem">Část tohoto editoru už neodpovídá vaší hře.</string>
     <string name="editorProblemWhy">Co se pokazilo</string>
@@ -2939,6 +2943,10 @@
     <string name="editorRedo">Znovu</string>
     <string name="editorRemove">Odebrat</string>
     <string name="editorRemoveOne">Odebrat %1$s</string>
+    <string name="editorRowAdd">Přidat: %1$s</string>
+    <string name="editorRowDown">Posunout dolů: %1$s</string>
+    <string name="editorRowUp">Posunout nahoru: %1$s</string>
+    <string name="editorRowsNone">Zatím nic</string>
     <string name="editorSame">Stejné jako ve hře</string>
     <string name="editorSave">Uložit</string>
     <plurals name="editorSaveCount">

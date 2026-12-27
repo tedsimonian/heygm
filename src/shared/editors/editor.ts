@@ -1,6 +1,23 @@
 import { z } from "zod";
-import { type EditorEdit, editorEditSchema, entriesOf, type Json, placeOf, valueAt } from "./data";
-import { boundOf, childrenOf, type EditorComponent, type Field, readComponent } from "./parts";
+import {
+  type EditorEdit,
+  editorEditSchema,
+  entriesOf,
+  isObject,
+  type Json,
+  placeOf,
+  valueAt,
+} from "./data";
+import {
+  type Bound,
+  boundOf,
+  childrenOf,
+  type EditorComponent,
+  type Field,
+  insideOf,
+  readComponent,
+} from "./parts";
+import { holdsRow, kindOf, withPicks } from "./rows";
 
 /**
  * An editor (docs/game-editors.md): a screen a helper makes for one system of a
@@ -67,6 +84,12 @@ const WRONG = {
   sameRecord: "two records have the same id",
   noKey: (key: string) => `no record has ${key}`,
   noOptions: (key: string) => `the choice ${key} needs options`,
+  noFrom: (key: string) => `the pick ${key} needs from`,
+  noRows: (key: string) => `the list ${key} needs fields or kinds`,
+  noKind: (field: Field, id: string) =>
+    `${field.key} of ${id} has a row of a kind it does not name`,
+  gone: (field: Field, id: string, to: Json) =>
+    `${field.label} of ${id} is ${String(to)}, which is not in ${field.from?.["@path"]}`,
   kind: (field: Field, id: string) => `${field.key} of ${id} is not of the kind ${field.kind}`,
   noJoin: (id: string, to: unknown) => `${id} is joined to ${String(to)}, which is not here`,
   noAxis: (id: string, axis: string) => `${id} has no ${axis}`,
@@ -147,12 +170,95 @@ const FITS: Record<Field["kind"], (value: Json) => boolean> = {
   choice: () => true,
   tags: (value) => Array.isArray(value) && value.every((one) => typeof one === "string"),
   picture: (value) => typeof value === "string",
+  pick: (value) => typeof value === "string" || typeof value === "number",
+  list: (value) => Array.isArray(value),
 };
+
+/** What a field needs to be drawn, whatever the game holds. */
+function setupProblem(field: Field): string[] {
+  if (field.kind === "choice" && !field.options?.length) return [WRONG.noOptions(field.key)];
+  if (field.kind === "pick" && !field.from) return [WRONG.noFrom(field.key)];
+  if (field.kind === "list" && insideOf(field).length + (field.kinds?.length ?? 0) === 0)
+    return [WRONG.noRows(field.key)];
+  return insideOf(field).flatMap(setupProblem);
+}
+
+/** What one record's value has against its field, down through the rows of a list. */
+function valueProblem(field: Field, record: Json, id: string): string | undefined {
+  const held = valueAt(record, placeOf(field.key));
+  if (held === undefined || held === null) return undefined;
+  if (!FITS[field.kind](held)) return WRONG.kind(field, id);
+  if (field.kind !== "list" || !Array.isArray(held)) return undefined;
+  for (const row of held) {
+    if (!holdsRow(field, row)) return WRONG.kind(field, id);
+    const kind = kindOf(field, row);
+    if (field.kinds && !kind) return WRONG.noKind(field, id);
+    for (const inside of [...(field.fields ?? []), ...(kind?.fields ?? [])]) {
+      const wrong = valueProblem(inside, row, `${field.key} of ${id}`);
+      if (wrong) return wrong;
+    }
+  }
+  return undefined;
+}
+
+/** The links of one record that lead to a record that is gone. */
+function lostLinks(field: Field, record: Json, id: string): string[] {
+  const held = valueAt(record, placeOf(field.key));
+  if (field.kind === "pick")
+    return held === undefined ||
+      held === null ||
+      held === "" ||
+      field.options?.some(({ value }) => String(value) === String(held))
+      ? []
+      : [WRONG.gone(field, id, held)];
+  if (field.kind !== "list" || !Array.isArray(held)) return [];
+  return held.flatMap((row) =>
+    [...(field.fields ?? []), ...(kindOf(field, row)?.fields ?? [])].flatMap((inside) =>
+      lostLinks(inside, row, id),
+    ),
+  );
+}
+
+/** The records a part shows with fields: a list's, or the one thing of a Record. */
+const recordsOf = (part: EditorComponent, data: EditorData): { id: string; value: Json }[] => {
+  if (part.component === "Record") {
+    const value = valueAt(data, placeOf(part.value["@path"]));
+    return value === undefined ? [] : [{ id: part.id, value }];
+  }
+  const items = listOf(part);
+  return items ? entriesOf(valueAt(data, placeOf(items["@path"]))) : [];
+};
+
+/** The list of the game a part shows, when it shows one record by record. */
+export const listOf = (part: EditorComponent): Bound | undefined =>
+  part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : undefined;
+
+/** A list by the game's own file, so two editors that name the file differently mean the same. */
+export function sourceOf(editor: Editor, path: string): string {
+  const [name = "", ...rest] = placeOf(path);
+  return [editor.data[name] ?? "", ...rest].join("#");
+}
+
+/**
+ * Links that lead nowhere, such as an item whose set was removed. The person may
+ * leave one so, and mend it later: it is said, and never stops a save.
+ */
+export function linkProblems(editor: Editor, data: EditorData): string[] {
+  const lost = editor.components.flatMap((part) => {
+    if (!("fields" in part)) return [];
+    const fields = withPicks(part.fields, data);
+    return recordsOf(part, data).flatMap(({ id, value }) =>
+      fields.flatMap((field) => lostLinks(field, value, id)),
+    );
+  });
+  return [...new Set(lost)].slice(0, 40);
+}
 
 /** Whether a part that edits one value can edit this one and leave it the kind it is. */
 function fitsPart(part: EditorComponent, value: Json): boolean {
   if (part.component === "Stat") return typeof value === "number";
   if (part.component === "CheckBox") return typeof value === "boolean";
+  if (part.component === "Record") return isObject(value);
   if (part.component === "ChoicePicker" && part.variant === "multipleSelection")
     return FITS.tags(value);
   return typeof value === "string";
@@ -168,8 +274,18 @@ export function dataProblems(editor: Editor, data: EditorData): string[] {
         say(part, WRONG.nothing(path, editor.data[placeOf(path)[0] ?? ""]));
     const one = "value" in part ? valueAt(data, placeOf(part.value["@path"])) : undefined;
     if (one !== undefined && !fitsPart(part, one)) say(part, WRONG.value(part.component));
-    const items =
-      part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : undefined;
+    if ("fields" in part) {
+      for (const field of part.fields) for (const words of setupProblem(field)) say(part, words);
+      const records = recordsOf(part, data);
+      for (const field of part.fields)
+        for (const { id, value } of records) {
+          const wrong = valueProblem(field, value, id);
+          if (!wrong) continue;
+          say(part, wrong);
+          break;
+        }
+    }
+    const items = listOf(part);
     if (items) {
       const entries = entriesOf(valueAt(data, placeOf(items["@path"])));
       const ids = new Set(entries.map(({ id }) => id));
@@ -184,15 +300,6 @@ export function dataProblems(editor: Editor, data: EditorData): string[] {
           entries.every(({ value }) => valueAt(value, placeOf(key)) === undefined)
         )
           say(part, WRONG.noKey(key));
-      for (const field of "fields" in part ? part.fields : []) {
-        if (field.kind === "choice" && !field.options?.length)
-          say(part, WRONG.noOptions(field.key));
-        const odd = entries.find(({ value }) => {
-          const held = valueAt(value, placeOf(field.key));
-          return held !== undefined && held !== null && !FITS[field.kind](held);
-        });
-        if (odd) say(part, WRONG.kind(field, odd.id));
-      }
       if (part.component === "SkillTree")
         for (const { id, value } of entries) {
           const links = valueAt(value, placeOf(part.links));
@@ -241,6 +348,8 @@ export const editorListingSchema = z.strictObject({
   about: z.string().optional(),
   /** What is wrong with its file; an editor with a problem still lists, so it can be mended. */
   problem: z.string().optional(),
+  /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
+  shows: z.array(z.string()),
 });
 export type EditorListing = z.infer<typeof editorListingSchema>;
 

@@ -2276,6 +2276,7 @@
 "editorAskWords" = "À propos de l’éditeur « %1$@ » de %2$@ : %3$@";
 "editorAsked" = "Votre GM l’a reçu. La réponse arrive dans votre chat.";
 "editorBack" = "Retour";
+"editorBackTo" = "Retour à %1$@";
 "editorChance" = "Taux de drop";
 "editorChanceAlways" = "toujours";
 "editorChanceMostly" = "la plupart du temps";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "Rien trouvé.";
 "editorNothingYet" = "Rien ici pour l’instant.";
 "editorOneIn" = "environ 1 sur %1$@";
+"editorOpenLink" = "Ouvrir";
+"editorPickGone" = "%1$@ : n’est plus dans ton jeu";
+"editorPickNone" = "Pas encore choisi";
 "editorPickOne" = "Cliquez sur un élément pour le modifier.";
 "editorProblem" = "Une partie de cet éditeur ne correspond plus à votre jeu.";
 "editorProblemWhy" = "Ce qui n’a pas marché";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "Rétablir";
 "editorRemove" = "Retirer";
 "editorRemoveOne" = "Retirer %1$@";
+"editorRowAdd" = "Ajouter à %1$@";
+"editorRowDown" = "Descendre : %1$@";
+"editorRowUp" = "Monter : %1$@";
+"editorRowsNone" = "Rien pour l’instant";
 "editorSame" = "Identique à votre jeu";
 "editorSave" = "Enregistrer";
 "editorSaveFailed" = "Vos modifications n’ont pas pu être enregistrées. Réessayez.";

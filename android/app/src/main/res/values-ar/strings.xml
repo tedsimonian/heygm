@@ -3031,6 +3031,7 @@
     <string name="editorAskWords">بخصوص المحرّر «%1$s» في %2$s: %3$s</string>
     <string name="editorAsked">وصل ذلك إلى GM. سيأتي الرد في المحادثة.</string>
     <string name="editorBack">رجوع</string>
+    <string name="editorBackTo">العودة إلى %1$s</string>
     <string name="editorChance">فرصة السقوط</string>
     <string name="editorChanceAlways">دائمًا</string>
     <string name="editorChanceMostly">في معظم الأوقات</string>
@@ -3095,6 +3096,9 @@
     <string name="editorNothingFound">لم يُعثر على شيء.</string>
     <string name="editorNothingYet">لا شيء هنا بعد.</string>
     <string name="editorOneIn">حوالي 1 من كل %1$s</string>
+    <string name="editorOpenLink">فتح</string>
+    <string name="editorPickGone">%1$s: لم يعد في لعبتك</string>
+    <string name="editorPickNone">لم يُختر بعد</string>
     <string name="editorPickOne">اضغط على عنصر لتعديله.</string>
     <string name="editorProblem">لم يعد جزء من هذا المحرّر يطابق لعبتك.</string>
     <string name="editorProblemWhy">ما الذي حدث</string>
@@ -3129,6 +3133,10 @@
     <string name="editorRedo">إعادة</string>
     <string name="editorRemove">إزالة</string>
     <string name="editorRemoveOne">إزالة %1$s</string>
+    <string name="editorRowAdd">إضافة إلى %1$s</string>
+    <string name="editorRowDown">نقل لأسفل: %1$s</string>
+    <string name="editorRowUp">نقل لأعلى: %1$s</string>
+    <string name="editorRowsNone">لا شيء بعد</string>
     <string name="editorSame">مطابق للعبتك</string>
     <string name="editorSave">حفظ</string>
     <plurals name="editorSaveCount">

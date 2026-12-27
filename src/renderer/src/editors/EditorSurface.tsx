@@ -12,24 +12,34 @@ import {
   sameValue,
   valueAt,
 } from "@shared/editors/data";
-import { EDITOR_FILE, type Editor, type EditorData } from "@shared/editors/editor";
+import {
+  EDITOR_FILE,
+  type Editor,
+  type EditorData,
+  listOf,
+  sourceOf,
+} from "@shared/editors/editor";
 import {
   type Bound,
+  childrenOf,
   type EditorComponent,
   GAME_PARTS,
   GOOGLE_PARTS,
   type PartName,
 } from "@shared/editors/parts";
-import { type ComponentProps, createContext, useContext, useEffect, useMemo } from "react";
+import { withPicks } from "@shared/editors/rows";
+import { type ComponentProps, createContext, useContext, useEffect, useMemo, useRef } from "react";
 import { z } from "zod/v3";
 import {
   Collection,
   DropChances,
   type GameEdit,
+  GameRecord,
   GameSlider,
   GameTable,
   LevelCurve,
   MapGrid,
+  OpenLink,
   type PictureReader,
   type PropertyEdits,
   SkillTree,
@@ -43,10 +53,19 @@ export type EditorSurfaceProps = {
   /** An edit at a place counted from the data's own names. */
   onEdit: GameEdit;
   readPicture: PictureReader;
+  /** The record to open, asked for from another editor or by a link in this one. */
+  goTo?: LinkTo | undefined;
+  /** Opens a record of a list, in whichever editor shows it; null where none does. */
+  openLink?: ((path: string, id: string) => (() => void) | null) | undefined;
+  /** Hears which record of which list is open. */
+  onOpen?: ((at: LinkTo | null) => void) | undefined;
 };
+/** A record of the game: its list, by the game's own file (`sourceOf`), and its id. */
+export type LinkTo = { source: string; id: string };
 
 const Shown = createContext<EditorSurfaceProps | null>(null);
 const SURFACE = "editor";
+const noLink = () => null;
 
 type GamePart = Extract<EditorComponent, { component: (typeof GAME_PARTS)[number] }>;
 const isGamePart = (part: EditorComponent | undefined): part is GamePart =>
@@ -65,10 +84,10 @@ function GamePartOf({ id }: { id: string }) {
 
 /** Changes to the properties of a list: in every record, and in every part of the editor that shows it. */
 function propertiesOf(
-  part: Extract<GamePart, { fields: unknown }>,
+  part: Extract<GamePart, { name: string; fields: unknown }>,
   { data, file, onEdit }: EditorSurfaceProps,
 ): PropertyEdits {
-  const listOf = (one: Json | undefined) => {
+  const pathOf = (one: Json | undefined) => {
     const bound = isObject(one) ? (one.nodes ?? one.items) : undefined;
     return isObject(bound) ? bound["@path"] : undefined;
   };
@@ -78,7 +97,7 @@ function propertiesOf(
   const setFields = (to: (fields: Json[]) => Json[]) => {
     for (const [n, one] of (Array.isArray(components) ? components : []).entries()) {
       const fields = valueAt(one, ["fields"]);
-      if (listOf(one) === path && Array.isArray(fields))
+      if (pathOf(one) === path && Array.isArray(fields))
         onEdit([EDITOR_FILE, "components", String(n), "fields"], to(fields));
     }
   };
@@ -119,7 +138,15 @@ function propertiesOf(
 }
 
 function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
-  const { data, onEdit, readPicture } = shown;
+  const { editor, data, onEdit, readPicture, goTo, onOpen } = shown;
+  const list = listOf(part);
+  const source = list && sourceOf(editor, list["@path"]);
+  const opening = {
+    goTo: goTo && goTo.source === source ? goTo : undefined,
+    onOpen: (id: string | null) =>
+      source !== undefined && onOpen?.(id === null ? null : { source, id }),
+  };
+  const fields = "fields" in part ? withPicks(part.fields, data) : [];
   const of = (bound: Bound) => valueAt(data, placeOf(bound["@path"]));
   const editing =
     (bound: Bound): GameEdit =>
@@ -143,7 +170,8 @@ function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
         <Collection
           value={of(part.items)}
           name={part.name}
-          fields={part.fields}
+          fields={fields}
+          {...opening}
           picture={part.picture}
           group={part.group}
           onEdit={editing(part.items)}
@@ -151,12 +179,25 @@ function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
           properties={propertiesOf(part, shown)}
         />
       );
+    case "Record":
+      return (
+        <div style={{ display: "grid", gap: "var(--space-4)", maxWidth: 480 }}>
+          <GameRecord
+            fields={fields}
+            value={of(part.value) ?? {}}
+            name={part.id}
+            onEdit={editing(part.value)}
+            readPicture={readPicture}
+          />
+        </div>
+      );
     case "Table":
       return (
         <GameTable
           value={of(part.items)}
           name={part.name}
-          fields={part.fields}
+          fields={fields}
+          goTo={opening.goTo}
           onEdit={editing(part.items)}
           properties={propertiesOf(part, shown)}
         />
@@ -166,6 +207,8 @@ function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
       return (
         <SkillTree
           {...rest}
+          {...opening}
+          fields={fields}
           value={of(nodes)}
           onEdit={editing(nodes)}
           readPicture={readPicture}
@@ -248,13 +291,36 @@ export function kept(was: Json | undefined, now: Json | undefined): Json | undef
   return typeof was === "string" && Array.isArray(now) ? now[0] : now;
 }
 
+/** The tabs to press, outermost first, before a part is on the screen. */
+function tabsTo(editor: Editor, id: string): { titles: string[]; n: number }[] {
+  const from = editor.components.find((part) => childrenOf(part).includes(id));
+  if (!from) return [];
+  const above = tabsTo(editor, from.id);
+  if (from.component !== "Tabs") return above;
+  const titles = from.tabs.map(({ title }) => title);
+  return [...above, { titles, n: from.tabs.findIndex(({ child }) => child === id) }];
+}
+
+/** Google's tabs keep which one is open to themselves, so a link presses it as a person would. */
+function pressTabs(within: HTMLElement, tabs: ReturnType<typeof tabsTo>, looks = 60): void {
+  const [next, ...rest] = tabs;
+  if (!next || looks === 0 || !within.isConnected) return;
+  const bar = [...within.querySelectorAll("[role=tablist]")].find((one) => {
+    const titles = [...one.querySelectorAll("[role=tab]")].map((tab) => tab.textContent?.trim());
+    return titles.join("\n") === next.titles.map((title) => title.trim()).join("\n");
+  });
+  bar?.querySelectorAll<HTMLElement>("[role=tab]")[next.n]?.click();
+  requestAnimationFrame(() => pressTabs(within, bar ? rest : tabs, looks - 1));
+}
+
 /**
  * An editor drawn by Google's A2UI library (docs/game-editors.md, "Google's
  * library"). The game's data stays with the editor's owner: the library's own
  * copy follows it, and what one of Google's parts writes there becomes an edit.
  */
 export function EditorSurface(props: EditorSurfaceProps) {
-  const { editor, data, onEdit } = props;
+  const { editor, data, onEdit, goTo, openLink } = props;
+  const whole = useRef<HTMLDivElement>(null);
   // A changed property leaves the editor's shape as it was, so an open tab and an open card stay open.
   const shape = JSON.stringify(editor.components.map((part) => ({ ...part, fields: undefined })));
   // biome-ignore lint/correctness/useExhaustiveDependencies: the editor as far as the library draws it
@@ -275,11 +341,23 @@ export function EditorSurface(props: EditorSurfaceProps) {
       for (const one of heard) one.unsubscribe();
     };
   }, [surface, editor, data, onEdit]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a link is followed once, when it is pressed
+  useEffect(() => {
+    const part = editor.components.find((one) => {
+      const list = listOf(one);
+      return goTo && list && sourceOf(editor, list["@path"]) === goTo.source;
+    });
+    if (part && whole.current) pressTabs(whole.current, tabsTo(editor, part.id));
+  }, [goTo]);
   return (
     <Shown.Provider value={props}>
-      <MarkdownContext.Provider value={renderMarkdown}>
-        <A2uiSurface surface={surface as unknown as LibrarySurface} />
-      </MarkdownContext.Provider>
+      <OpenLink.Provider value={openLink ?? noLink}>
+        <MarkdownContext.Provider value={renderMarkdown}>
+          <div ref={whole} style={{ display: "contents" }}>
+            <A2uiSurface surface={surface as unknown as LibrarySurface} />
+          </div>
+        </MarkdownContext.Provider>
+      </OpenLink.Provider>
     </Shown.Provider>
   );
 }

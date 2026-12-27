@@ -9,7 +9,7 @@ import {
   textOf,
   valueAt,
 } from "./data";
-import type { Editor } from "./editor";
+import { type Editor, listOf } from "./editor";
 import type { EditorComponent, Field } from "./parts";
 
 /**
@@ -46,6 +46,9 @@ function differences(was: Json | undefined, now: Json | undefined, at: string[])
     return [...new Set([...Object.keys(was), ...Object.keys(now)])].flatMap((key) =>
       differences(was[key], now[key], [...at, key]),
     );
+  // The rows inside a record are told one by one, when none left the middle.
+  if (Array.isArray(was) && Array.isArray(now) && [...was, ...now].every(isObject))
+    return editsBetween(was, now, at);
   return [{ at, was, now }];
 }
 
@@ -55,7 +58,12 @@ function moreFields(editor: Editor, than: Editor): Map<string, Field[]> {
     new Map(
       of.components.flatMap((part) =>
         "fields" in part
-          ? [[(part.component === "SkillTree" ? part.nodes : part.items)["@path"], part.fields]]
+          ? [
+              [
+                (listOf(part) ?? ("value" in part ? part.value : { "@path": "" }))["@path"],
+                part.fields,
+              ],
+            ]
           : [],
       ),
     );
@@ -157,7 +165,7 @@ export function clashesOf(
   theirs: Record<string, Json>,
 ): Clash[] {
   const lists = editor.components.flatMap((part) => {
-    const bound = part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : null;
+    const bound = listOf(part);
     return bound && "name" in part
       ? [
           {
@@ -174,10 +182,15 @@ export function clashesOf(
       list && entriesOf(valueAt(was, list.at)).find(({ key }) => key === at[list.at.length]);
     if (!list || !record) {
       const held = valueAt(theirs, at);
-      const part = editor.components.find(
-        (one) => "value" in one && placeOf(one.value["@path"]).join("/") === at.join("/"),
-      );
-      const label = part && "label" in part ? part.label : (at.at(-1) ?? "");
+      const place = at.join("/");
+      const labels = editor.components.flatMap((one): [string, string][] => {
+        if (!("value" in one)) return [];
+        const start = placeOf(one.value["@path"]).join("/");
+        return "fields" in one
+          ? one.fields.map(({ key, label }) => [`${start}/${key}`, label])
+          : [[start, one.label]];
+      });
+      const label = labelAt(labels, place) ?? at.at(-1) ?? "";
       return sameValue(held, seen) ? [] : [{ name: "", label, mine: now, theirs: held }];
     }
     // The helper may have moved it to another place in its list.
@@ -189,13 +202,21 @@ export function clashesOf(
     return [
       {
         name: textOf(valueAt(record.value, placeOf(list.name))) || record.id,
-        label: list.fields.find((field) => field.key === key)?.label ?? key,
+        label:
+          labelAt(
+            list.fields.map((field) => [field.key, field.label]),
+            key,
+          ) ?? key,
         mine: now,
         theirs: held,
       },
     ];
   });
 }
+
+/** The label of the field that holds a place, a row of its list included. */
+const labelAt = (labels: readonly (readonly [string, string])[], place: string) =>
+  labels.find(([key]) => place === key || place.startsWith(`${key}/`))?.[1];
 
 const recordsOf = (list: Json | undefined): Map<string, Json> =>
   new Map(

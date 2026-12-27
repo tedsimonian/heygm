@@ -3,6 +3,7 @@ import {
   type EditorData,
   type EditorListing,
   readEditor,
+  sourceOf,
 } from "@shared/editors/editor";
 import * as m from "@shared/i18n/messages.generated";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -11,6 +12,7 @@ import { Disclosure } from "../design/panel/Disclosure";
 import { PanelBoundary } from "../personal/panelBoundary";
 import { useDrafts } from "./drafts";
 import { EditorPicture } from "./EditorPicture";
+import type { LinkTo } from "./EditorSurface";
 import { AskGm, tellGm, WhoseChange } from "./questions";
 import { useEditor } from "./useEditor";
 import "./editors.css";
@@ -24,6 +26,8 @@ const keyOf = ({ repoId, id }: { repoId: string; id: string }) => `${repoId}/${i
 let lastOpen: string | null = null;
 /** How long a short message stays at the foot of the page. */
 const SAID_MS = 5_000;
+
+type Back = { key: string; title: string; opened: LinkTo | null };
 
 /** A light and its words: a light alone would say nothing. */
 const Waiting = ({ count }: { count: number }) => (
@@ -42,6 +46,9 @@ export function EditorsScreen() {
   const [editors, setEditors] = useState<EditorListing[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [openKey, setOpenKey] = useState(lastOpen);
+  const [goTo, setGoTo] = useState<LinkTo | undefined>(undefined);
+  /** The editor a link was pressed in, and the record that was open there. */
+  const [back, setBack] = useState<Back | null>(null);
   const [asking, setAsking] = useState(false);
   const [said, setSaid] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -81,6 +88,23 @@ export function EditorsScreen() {
   const show = (key: string | null) => {
     lastOpen = key;
     setOpenKey(key);
+    setGoTo(undefined);
+    setBack(null);
+  };
+  /** Opens a record where it is shown: here when this editor shows its list, else in the first that does. */
+  const openLink = (from: EditorListing, at: LinkTo, opened: LinkTo | null) => {
+    const shows = (editor: EditorListing) => editor.shows.includes(at.source);
+    const to = shows(from)
+      ? from
+      : editors.find((editor) => editor.repoId === from.repoId && shows(editor));
+    if (!to) return null;
+    return () => {
+      if (to !== from) {
+        show(keyOf(to));
+        setBack({ key: keyOf(from), title: from.title, opened });
+      }
+      setGoTo({ ...at });
+    };
   };
   return (
     <div data-editors-screen="">
@@ -130,7 +154,22 @@ export function EditorsScreen() {
             ))}
           </nav>
           {open ? (
-            <OpenEditor key={keyOf(open)} listing={open} say={say} />
+            <OpenEditor
+              key={keyOf(open)}
+              listing={open}
+              say={say}
+              goTo={goTo}
+              openLink={openLink}
+              back={
+                back && {
+                  title: back.title,
+                  go: () => {
+                    show(back.key);
+                    if (back.opened) setGoTo({ ...back.opened });
+                  },
+                }
+              }
+            />
           ) : (
             <main data-editors-main="">
               <header data-editors-head="">
@@ -233,7 +272,20 @@ const typesInto = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   target.matches("input:not([type=range]):not([type=radio]):not([type=checkbox]), textarea");
 
-function OpenEditor({ listing, say }: { listing: EditorListing; say: (words: string) => void }) {
+function OpenEditor({
+  listing,
+  say,
+  goTo,
+  openLink,
+  back,
+}: {
+  listing: EditorListing;
+  say: (words: string) => void;
+  goTo: LinkTo | undefined;
+  openLink: (from: EditorListing, at: LinkTo, opened: LinkTo | null) => (() => void) | null;
+  back: { title: string; go: () => void } | null;
+}) {
+  const [opened, setOpened] = useState<LinkTo | null>(null);
   const { repoId, id } = listing;
   const held = useEditor(repoId, id);
   const { view, data, trouble, clash, unsaved, saving, edit, undo, redo } = held;
@@ -336,6 +388,11 @@ function OpenEditor({ listing, say }: { listing: EditorListing; say: (words: str
     <main data-editors-main="">
       <header data-editors-head="">
         <div>
+          {back && (
+            <Button size="sm" variant="secondary" onClick={back.go}>
+              {m.editorBackTo({ editor: back.title })}
+            </Button>
+          )}
           <h2>{editor.title}</h2>
           <p role="status">
             {saving
@@ -395,6 +452,11 @@ function OpenEditor({ listing, say }: { listing: EditorListing; say: (words: str
             data={data}
             onEdit={edit}
             readPicture={readPicture}
+            goTo={goTo}
+            openLink={(path, record) =>
+              openLink(listing, { source: sourceOf(editor, path), id: record }, opened)
+            }
+            onOpen={setOpened}
           />
         </Suspense>
       </PanelBoundary>

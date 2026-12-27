@@ -2843,6 +2843,7 @@
     <string name="editorAskWords">О редакторе «%1$s» в игре %2$s: %3$s</string>
     <string name="editorAsked">Сообщение у GM. Ответ придёт в чат.</string>
     <string name="editorBack">Назад</string>
+    <string name="editorBackTo">Назад: %1$s</string>
     <string name="editorChance">Шанс дропа</string>
     <string name="editorChanceAlways">всегда</string>
     <string name="editorChanceMostly">чаще всего</string>
@@ -2905,6 +2906,9 @@
     <string name="editorNothingFound">Ничего не найдено.</string>
     <string name="editorNothingYet">Здесь пока ничего нет.</string>
     <string name="editorOneIn">примерно 1 из %1$s</string>
+    <string name="editorOpenLink">Открыть</string>
+    <string name="editorPickGone">%1$s: больше нет в игре</string>
+    <string name="editorPickNone">Пока не выбрано</string>
     <string name="editorPickOne">Нажмите на что-нибудь, чтобы изменить.</string>
     <string name="editorProblem">Часть этого редактора больше не совпадает с вашей игрой.</string>
     <string name="editorProblemWhy">Что пошло не так</string>
@@ -2939,6 +2943,10 @@
     <string name="editorRedo">Повторить</string>
     <string name="editorRemove">Удалить</string>
     <string name="editorRemoveOne">Удалить %1$s</string>
+    <string name="editorRowAdd">Добавить: %1$s</string>
+    <string name="editorRowDown">Переместить вниз: %1$s</string>
+    <string name="editorRowUp">Переместить вверх: %1$s</string>
+    <string name="editorRowsNone">Пока ничего</string>
     <string name="editorSame">Как в вашей игре</string>
     <string name="editorSave">Сохранить</string>
     <plurals name="editorSaveCount">

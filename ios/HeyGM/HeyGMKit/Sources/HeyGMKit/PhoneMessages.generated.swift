@@ -2375,6 +2375,7 @@ public enum PhoneMessages {
     public static func `editorAskWords`(`editor`: String, `game`: String, `words`: String) -> String { PhoneWords.format("editorAskWords", [`editor`, `game`, `words`]) }
     public static func `editorAsked`() -> String { PhoneWords.format("editorAsked", []) }
     public static func `editorBack`() -> String { PhoneWords.format("editorBack", []) }
+    public static func `editorBackTo`(`editor`: String) -> String { PhoneWords.format("editorBackTo", [`editor`]) }
     public static func `editorChance`() -> String { PhoneWords.format("editorChance", []) }
     public static func `editorChanceAlways`() -> String { PhoneWords.format("editorChanceAlways", []) }
     public static func `editorChanceMostly`() -> String { PhoneWords.format("editorChanceMostly", []) }
@@ -2432,6 +2433,9 @@ public enum PhoneMessages {
     public static func `editorNothingFound`() -> String { PhoneWords.format("editorNothingFound", []) }
     public static func `editorNothingYet`() -> String { PhoneWords.format("editorNothingYet", []) }
     public static func `editorOneIn`(`count`: String) -> String { PhoneWords.format("editorOneIn", [`count`]) }
+    public static func `editorOpenLink`() -> String { PhoneWords.format("editorOpenLink", []) }
+    public static func `editorPickGone`(`name`: String) -> String { PhoneWords.format("editorPickGone", [`name`]) }
+    public static func `editorPickNone`() -> String { PhoneWords.format("editorPickNone", []) }
     public static func `editorPickOne`() -> String { PhoneWords.format("editorPickOne", []) }
     public static func `editorProblem`() -> String { PhoneWords.format("editorProblem", []) }
     public static func `editorProblemWhy`() -> String { PhoneWords.format("editorProblemWhy", []) }
@@ -2466,6 +2470,10 @@ public enum PhoneMessages {
     public static func `editorRedo`() -> String { PhoneWords.format("editorRedo", []) }
     public static func `editorRemove`() -> String { PhoneWords.format("editorRemove", []) }
     public static func `editorRemoveOne`(`name`: String) -> String { PhoneWords.format("editorRemoveOne", [`name`]) }
+    public static func `editorRowAdd`(`name`: String) -> String { PhoneWords.format("editorRowAdd", [`name`]) }
+    public static func `editorRowDown`(`name`: String) -> String { PhoneWords.format("editorRowDown", [`name`]) }
+    public static func `editorRowUp`(`name`: String) -> String { PhoneWords.format("editorRowUp", [`name`]) }
+    public static func `editorRowsNone`() -> String { PhoneWords.format("editorRowsNone", []) }
     public static func `editorSame`() -> String { PhoneWords.format("editorSame", []) }
     public static func `editorSave`() -> String { PhoneWords.format("editorSave", []) }
     public static func `editorSaveCount`(`count`: Int) -> String { PhoneWords.format("editorSaveCount", [`count`]) }
@@ -13522,6 +13530,7 @@ extension PhoneWords {
         "editorAskWords": ["editor", "game", "words"],
         "editorAsked": [],
         "editorBack": [],
+        "editorBackTo": ["editor"],
         "editorChance": [],
         "editorChanceAlways": [],
         "editorChanceMostly": [],
@@ -13579,6 +13588,9 @@ extension PhoneWords {
         "editorNothingFound": [],
         "editorNothingYet": [],
         "editorOneIn": ["count"],
+        "editorOpenLink": [],
+        "editorPickGone": ["name"],
+        "editorPickNone": [],
         "editorPickOne": [],
         "editorProblem": [],
         "editorProblemWhy": [],
@@ -13613,6 +13625,10 @@ extension PhoneWords {
         "editorRedo": [],
         "editorRemove": [],
         "editorRemoveOne": ["name"],
+        "editorRowAdd": ["name"],
+        "editorRowDown": ["name"],
+        "editorRowUp": ["name"],
+        "editorRowsNone": [],
         "editorSame": [],
         "editorSave": [],
         "editorSaveCount": ["count"],

@@ -12,9 +12,10 @@ import {
   withoutEntry,
   withValue,
 } from "./data";
-import { dataProblems, type Editor, readEditor } from "./editor";
+import { dataProblems, type Editor, linkProblems, readEditor, sourceOf } from "./editor";
 import { rewriteJson } from "./jsonText";
-import { PART_NAMES, partsPage } from "./parts";
+import { type Field, fieldSchema, PART_NAMES, partsPage } from "./parts";
+import { newRow, ofKind, shownAs, withPicks } from "./rows";
 
 const tree = {
   version: 1,
@@ -134,7 +135,7 @@ describe("the parts page", () => {
     expect(page).toContain(
       "SkillTree {nodes: @path, name: string, fields: [Field], x?: string = x",
     );
-    expect(page.length).toBeLessThan(5000);
+    expect(page.length).toBeLessThan(6500);
   });
 });
 
@@ -300,5 +301,167 @@ describe("whose change stays", () => {
     expect(clashesOf(editorOf(tree), data, mine, theirs)).toEqual([
       { name: "Iron skin", label: "Damage", mine: 5, theirs: undefined },
     ]);
+  });
+});
+
+describe("links and rows", () => {
+  const path = (at: string) => ({ "@path": at });
+  const game: Record<string, Json> = {
+    items: [
+      { id: "fang", name: "Cinder Fang", set: "ash", rules: [] },
+      { id: "helm", name: "Ash Helm", set: "ash", rules: [{ when: "hit", act: [] }] },
+    ],
+    sets: { ash: { name: "Ashwalker" } },
+    foes: [{ id: 7, name: "Ash Knight", loot: [{ item: "fang", odds: 3 }], says: ["grr"] }],
+  };
+  const does: Field = fieldSchema.parse({
+    key: "act",
+    label: "Do",
+    kind: "list",
+    by: "do",
+    kinds: [
+      {
+        value: "burn",
+        label: "Burn",
+        fields: [{ key: "power", label: "Power", kind: "number", min: 1 }],
+      },
+      {
+        value: "give",
+        label: "Give an item",
+        fields: [{ key: "item", label: "Item", kind: "pick", from: path("/items") }],
+      },
+    ],
+  });
+  const editor = editorOf({
+    version: 1,
+    title: "Loot",
+    data: { items: "data/items.json", sets: "data/sets.json", foes: "data/foes.json" },
+    components: [
+      { id: "root", component: "Column", children: ["items", "foes"] },
+      {
+        id: "items",
+        component: "Collection",
+        items: path("/items"),
+        name: "name",
+        fields: [
+          { key: "set", label: "Set", kind: "pick", from: path("/sets") },
+          {
+            key: "rules",
+            label: "Rules",
+            kind: "list",
+            fields: [{ key: "when", label: "When" }, does],
+          },
+        ],
+      },
+      {
+        id: "foes",
+        component: "Table",
+        items: path("/foes"),
+        name: "name",
+        fields: [
+          {
+            key: "loot",
+            label: "Loot",
+            kind: "list",
+            weight: "odds",
+            fields: [
+              { key: "item", label: "Item", kind: "pick", from: path("/items") },
+              { key: "odds", label: "Weight", kind: "number" },
+            ],
+          },
+          { key: "says", label: "Says", kind: "list", fields: [{ key: "/", label: "Line" }] },
+        ],
+      },
+    ],
+  });
+  const withRule = (act: Json): Record<string, Json> => ({
+    ...game,
+    items: [{ id: "fang", name: "Cinder Fang", set: "ash", rules: [{ when: "hit", act }] }],
+  });
+
+  it("offers the records of any list, and the words of a plain one", () => {
+    const pick = (from: string): Field => ({
+      key: "x",
+      label: "X",
+      kind: "pick",
+      from: path(from),
+    });
+    const options = (from: string, data: Json) => withPicks([pick(from)], data)[0]?.options;
+    expect(options("/sets", game)).toEqual([{ value: "ash", label: "Ashwalker" }]);
+    expect(options("/foes", game)).toEqual([{ value: 7, label: "Ash Knight" }]);
+    expect(options("/kinds", { kinds: ["fire", "ice"] })).toEqual([
+      { value: "fire", label: "fire" },
+      { value: "ice", label: "ice" },
+    ]);
+    expect(options("/cars", { cars: [{ name: "Comet" }] })).toEqual([
+      { value: "Comet", label: "Comet" },
+    ]);
+  });
+
+  it("fits a game that links its lists, and names a link that leads nowhere without stopping a save", () => {
+    expect([...dataProblems(editor, game), ...linkProblems(editor, game)]).toEqual([]);
+    const lost = { ...withRule([{ do: "give", item: "gone" }]), sets: {} };
+    expect(dataProblems(editor, lost)).toEqual([]);
+    expect(linkProblems(editor, lost).join("\n")).toMatch(
+      /Set of fang is ash[\s\S]*Item of fang is gone/,
+    );
+  });
+
+  it("names a row of a kind the editor does not know, or a wrong value inside one", () => {
+    expect(dataProblems(editor, withRule([{ do: "sing" }])).join()).toMatch(/a row of a kind/);
+    expect(dataProblems(editor, withRule([{ do: "burn", power: "lots" }])).join()).toMatch(
+      /power of .*not of the kind number/,
+    );
+    const bare = structuredClone(editor);
+    const part = bare.components[2];
+    if (part && "fields" in part)
+      part.fields = [
+        { key: "a", label: "A", kind: "pick" },
+        { key: "b", label: "B", kind: "list" },
+      ];
+    expect(dataProblems(bare, game).join()).toMatch(/pick a needs from.*list b needs fields/);
+  });
+
+  it("refuses a link to a file the editor does not name", () => {
+    const [root, items] = editor.components;
+    expect(
+      problemsOf({
+        version: 1,
+        title: "T",
+        data: { items: "data/items.json" },
+        components: [{ ...root, children: ["items"] }, items],
+      }),
+    ).toMatch(/sets, which is not a name under data/);
+  });
+
+  it("starts a row with what it needs, and keeps what two kinds share", () => {
+    const first = newRow(does);
+    expect(first).toEqual({ do: "burn", power: 1 });
+    expect(ofKind(does, { ...(first as JsonObject), note: "mine" }, "give")).toEqual({
+      do: "give",
+      item: "",
+      note: "mine",
+    });
+    expect(
+      newRow({
+        key: "deck",
+        label: "Deck",
+        kind: "list",
+        fields: [{ key: "/", label: "Card", kind: "text" }],
+      }),
+    ).toBe("");
+    expect(shownAs(does, [{ do: "burn" }, { do: "give" }])).toBe("Burn, Give an item");
+  });
+
+  it("tells a helper the one number in a row, and knows the same list in two editors", () => {
+    const now = structuredClone(game) as { foes: { loot: JsonObject[] }[] };
+    now.foes[0]?.loot.splice(0, 1, { item: "fang", odds: 9 });
+    now.foes[0]?.loot.push({ item: "helm", odds: 1 });
+    expect(changeLines(editor, game, now as unknown as Record<string, Json>)).toEqual([
+      "Ash Knight (7): loot/0/odds 3 → 9",
+      'Ash Knight (7): loot/1 nothing → {"item":"helm","odds":1}',
+    ]);
+    const other = { ...editor, data: { all: "data/items.json" } };
+    expect(sourceOf(other, "/all")).toBe(sourceOf(editor, "/items"));
   });
 });

@@ -1,5 +1,6 @@
 import {
   editsBetween,
+  isObject,
   type Json,
   sameValue,
   withEdits,
@@ -204,7 +205,9 @@ export function useEditor(repoId: string, id: string) {
       const next = withValue(data, at, value);
       if (next === null || sameValue(next, data)) return;
       const place = at.join("/");
-      const typing = last?.at === place && Date.now() - last.when < ONE_STEP_MS;
+      // Rows added or moved in a hurry are still a step each; nobody types those.
+      const rows = Array.isArray(value) && value.some(isObject);
+      const typing = !rows && last?.at === place && Date.now() - last.when < ONE_STEP_MS;
       // Edits a part makes in one go, such as a point's x and y, are one step.
       const same = undo.length > 0 && (together.current || typing);
       now({

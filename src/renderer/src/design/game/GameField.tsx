@@ -1,14 +1,9 @@
-import {
-  firstValue,
-  type Json,
-  type JsonObject,
-  placeOf,
-  textOf,
-  valueAt,
-} from "@shared/editors/data";
+import { firstValue, type Json, placeOf, textOf, valueAt, withValue } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
+import { shownAs } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
-import { useEffect, useId, useState } from "react";
+import { useContext, useEffect, useId, useState } from "react";
+import { Button } from "../core/Button";
 import { Input } from "../core/Input";
 import { NumberInput, NumberStepper } from "../core/NumberStepper";
 import { Switch } from "../core/Switch";
@@ -19,20 +14,25 @@ import {
   type GameEdit,
   group,
   heading,
+  OpenLink,
   type PictureReader,
   row,
   small,
   usePicture,
 } from "./parts";
+import { Rows, RowsCell } from "./Rows";
 
 export type GameFieldProps = {
   /** What it edits: its label, its kind and its bounds. */
   field: Omit<Field, "key" | "kind"> & { kind?: Field["kind"] };
   value: Json | undefined;
-  onChange: (now: Json) => void;
+  /** The value now, or with `inside` what now stands at that place within it. */
+  onChange: (now: Json, inside?: string[]) => void;
   readPicture?: PictureReader | undefined;
   /** The name is read out but not drawn, and the box shows only under the hand, as in a table's cell. */
   bare?: boolean;
+  /** Its box shows all the same. */
+  boxed?: boolean;
   /** What stands at the end of its name: a switch, a menu. */
   aside?: React.ReactNode;
   /** Words an empty text shows as an example. */
@@ -47,6 +47,7 @@ export function GameField({
   onChange,
   readPicture,
   bare,
+  boxed,
   aside,
   placeholder,
   autoFocus,
@@ -54,7 +55,34 @@ export function GameField({
   const id = useId();
   const { kind = "text", label, options = [] } = field;
   const name = bare ? { "aria-label": label } : { id };
-  const look = bare ? cellLook : undefined;
+  const look = bare && !boxed ? cellLook : undefined;
+  const linked = useContext(OpenLink);
+  const open =
+    kind === "pick" && !bare && field.from && textOf(value) !== ""
+      ? linked(field.from["@path"], textOf(value))
+      : null;
+  if (kind === "list") {
+    const rows = {
+      field: { ...field, kind },
+      value,
+      readPicture,
+      onEdit: (at: string[], now: Json | undefined) => {
+        // A key taken out of a row is a change to the row, so a list never gets a hole.
+        if (now !== undefined) onChange(now, at);
+        else onChange(withValue(value, at, undefined) ?? value ?? []);
+      },
+    };
+    if (bare) return <RowsCell {...rows} />;
+    return (
+      <div style={column("var(--space-2)")}>
+        <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
+          <span style={{ ...small, flex: 1 }}>{label}</span>
+          {aside}
+        </span>
+        <Rows {...rows} />
+      </div>
+    );
+  }
   const number = {
     ...name,
     value: typeof value === "number" ? value : textOf(value),
@@ -72,8 +100,15 @@ export function GameField({
       ) : (
         <NumberStepper {...number} {...stepWords(label)} />
       )
-    ) : kind === "choice" ? (
-      <Choice {...name} look={look} options={options} value={value} onChange={onChange} />
+    ) : kind === "choice" || kind === "pick" ? (
+      <Choice
+        {...name}
+        look={look}
+        options={options}
+        link={kind === "pick"}
+        value={value}
+        onChange={onChange}
+      />
     ) : kind === "long" ? (
       <TextArea
         {...name}
@@ -110,6 +145,16 @@ export function GameField({
             {label}
             {field.unit ? ` (${field.unit})` : ""}
           </label>
+        )}
+        {open && (
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label={`${m.editorOpenLink()}: ${shownAs({ ...field, kind, key: "" }, value)}`}
+            onClick={open}
+          >
+            {m.editorOpenLink()}
+          </Button>
         )}
         {aside}
       </span>
@@ -175,14 +220,21 @@ function Tags({
 function Choice({
   look,
   options,
+  link,
   value,
   onChange,
   ...name
 }: Named &
   Pick<GameFieldProps, "value" | "onChange"> & {
     options: NonNullable<Field["options"]>;
+    /** Its choices are records of the game, so one can be gone. */
+    link?: boolean;
   }) {
-  const at = options.findIndex((option) => option.value === value);
+  const held = textOf(value);
+  const at = options.findIndex((option) =>
+    link ? String(option.value) === held : option.value === value,
+  );
+  const gone = link && at < 0 && held !== "";
   return (
     <select
       {...name}
@@ -191,10 +243,15 @@ function Choice({
         const picked = options[Number(target.value)];
         if (picked) onChange(picked.value);
       }}
-      style={{ width: "100%", ...look }}
+      aria-invalid={gone || undefined}
+      style={{ width: "100%", ...look, ...(gone ? { borderColor: "var(--danger)" } : {}) }}
     >
       {/* The game holds a value the editor's list does not name: it is shown, never changed by itself. */}
-      {at < 0 && <option value="-1">{textOf(value)}</option>}
+      {at < 0 && (
+        <option value="-1">
+          {gone ? m.editorPickGone({ name: held }) : held || (link ? m.editorPickNone() : "")}
+        </option>
+      )}
       {options.map((option, n) => (
         <option key={String(option.value)} value={n}>
           {option.label}
@@ -243,7 +300,7 @@ export function GamePicture({
 
 export type GameRecordProps = {
   fields: readonly Field[];
-  value: JsonObject;
+  value: Json;
   /** What the record is called. */
   name: string;
   /** The place inside the record, and what is there now. */
@@ -281,7 +338,7 @@ export function GameRecord({
         key={field.key}
         field={field}
         value={held}
-        onChange={(now) => onEdit(at, now)}
+        onChange={(now, inside = []) => onEdit([...at, ...inside], now)}
         readPicture={readPicture}
         aside={use}
       />

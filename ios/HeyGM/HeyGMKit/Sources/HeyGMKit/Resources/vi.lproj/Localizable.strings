@@ -2276,6 +2276,7 @@
 "editorAskWords" = "Về trình chỉnh sửa “%1$@” trong %2$@: %3$@";
 "editorAsked" = "GM đã nhận được. Câu trả lời sẽ đến trong cuộc trò chuyện.";
 "editorBack" = "Quay lại";
+"editorBackTo" = "Quay lại %1$@";
 "editorChance" = "Tỉ lệ rơi";
 "editorChanceAlways" = "luôn luôn";
 "editorChanceMostly" = "hầu hết các lần";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "Không tìm thấy gì.";
 "editorNothingYet" = "Chưa có gì ở đây.";
 "editorOneIn" = "khoảng 1 trên %1$@";
+"editorOpenLink" = "Mở";
+"editorPickGone" = "%1$@: không còn trong trò chơi";
+"editorPickNone" = "Chưa chọn";
 "editorPickOne" = "Bấm vào một mục để sửa.";
 "editorProblem" = "Một phần của trình chỉnh sửa này không còn khớp với trò chơi của bạn.";
 "editorProblemWhy" = "Điều gì đã sai";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "Làm lại";
 "editorRemove" = "Xóa";
 "editorRemoveOne" = "Xóa %1$@";
+"editorRowAdd" = "Thêm vào %1$@";
+"editorRowDown" = "Chuyển xuống: %1$@";
+"editorRowUp" = "Chuyển lên: %1$@";
+"editorRowsNone" = "Chưa có gì";
 "editorSame" = "Giống trò chơi của bạn";
 "editorSave" = "Lưu";
 "editorSaveFailed" = "Không lưu được thay đổi của bạn. Hãy thử lại.";

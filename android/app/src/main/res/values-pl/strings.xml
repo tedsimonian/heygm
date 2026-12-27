@@ -2843,6 +2843,7 @@
     <string name="editorAskWords">O edytorze „%1$s” w grze %2$s: %3$s</string>
     <string name="editorAsked">Twój GM już to ma. Odpowiedź przyjdzie na czacie.</string>
     <string name="editorBack">Wróć</string>
+    <string name="editorBackTo">Wróć do: %1$s</string>
     <string name="editorChance">Szansa na drop</string>
     <string name="editorChanceAlways">zawsze</string>
     <string name="editorChanceMostly">przez większość czasu</string>
@@ -2905,6 +2906,9 @@
     <string name="editorNothingFound">Nic nie znaleziono.</string>
     <string name="editorNothingYet">Nic tu jeszcze nie ma.</string>
     <string name="editorOneIn">około 1 na %1$s</string>
+    <string name="editorOpenLink">Otwórz</string>
+    <string name="editorPickGone">%1$s: nie ma już w twojej grze</string>
+    <string name="editorPickNone">Jeszcze nie wybrano</string>
     <string name="editorPickOne">Kliknij coś, żeby to zmienić.</string>
     <string name="editorProblem">Część tego edytora nie zgadza się już z twoją grą.</string>
     <string name="editorProblemWhy">Co poszło nie tak</string>
@@ -2939,6 +2943,10 @@
     <string name="editorRedo">Ponów</string>
     <string name="editorRemove">Usuń</string>
     <string name="editorRemoveOne">Usuń %1$s</string>
+    <string name="editorRowAdd">Dodaj do: %1$s</string>
+    <string name="editorRowDown">Przesuń w dół: %1$s</string>
+    <string name="editorRowUp">Przesuń w górę: %1$s</string>
+    <string name="editorRowsNone">Jeszcze nic</string>
     <string name="editorSame">Tak samo jak w grze</string>
     <string name="editorSave">Zapisz</string>
     <plurals name="editorSaveCount">

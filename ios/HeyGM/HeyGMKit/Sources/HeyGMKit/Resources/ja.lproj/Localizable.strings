@@ -2276,6 +2276,7 @@
 "editorAskWords" = "%2$@ のエディター「%1$@」について：%3$@";
 "editorAsked" = "GM に届きました。返事はチャットに来ます。";
 "editorBack" = "戻る";
+"editorBackTo" = "%1$@ に戻る";
 "editorChance" = "ドロップ率";
 "editorChanceAlways" = "必ず";
 "editorChanceMostly" = "ほとんどの場合";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "見つかりませんでした。";
 "editorNothingYet" = "まだ何もありません。";
 "editorOneIn" = "約 %1$@ 回に 1 回";
+"editorOpenLink" = "開く";
+"editorPickGone" = "%1$@:もうゲームにありません";
+"editorPickNone" = "まだ選ばれていません";
 "editorPickOne" = "変更したいものを押してください。";
 "editorProblem" = "このエディターの一部がゲームと合わなくなっています。";
 "editorProblemWhy" = "何が起きたか";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "やり直す";
 "editorRemove" = "削除";
 "editorRemoveOne" = "%1$@ を削除";
+"editorRowAdd" = "%1$@ に追加";
+"editorRowDown" = "下へ移動:%1$@";
+"editorRowUp" = "上へ移動:%1$@";
+"editorRowsNone" = "まだありません";
 "editorSame" = "ゲームと同じです";
 "editorSave" = "保存";
 "editorSaveFailed" = "変更を保存できませんでした。もう一度お試しください。";

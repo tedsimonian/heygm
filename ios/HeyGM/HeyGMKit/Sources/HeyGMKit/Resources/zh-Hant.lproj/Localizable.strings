@@ -2276,6 +2276,7 @@
 "editorAskWords" = "關於 %2$@ 的編輯器「%1$@」：%3$@";
 "editorAsked" = "GM 收到了。回覆會出現在聊天裡。";
 "editorBack" = "返回";
+"editorBackTo" = "返回%1$@";
 "editorChance" = "掉落率";
 "editorChanceAlways" = "必掉";
 "editorChanceMostly" = "大多數時候";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "沒有找到。";
 "editorNothingYet" = "這裡還沒有內容。";
 "editorOneIn" = "約 %1$@ 次掉 1 次";
+"editorOpenLink" = "開啟";
+"editorPickGone" = "%1$@:已不在你的遊戲中";
+"editorPickNone" = "尚未選擇";
 "editorPickOne" = "點一個來修改。";
 "editorProblem" = "這個編輯器有一部分與你的遊戲對不上了。";
 "editorProblemWhy" = "出了什麼問題";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "重做";
 "editorRemove" = "移除";
 "editorRemoveOne" = "移除 %1$@";
+"editorRowAdd" = "新增到%1$@";
+"editorRowDown" = "下移:%1$@";
+"editorRowUp" = "上移:%1$@";
+"editorRowsNone" = "還沒有";
 "editorSame" = "與你的遊戲一致";
 "editorSave" = "儲存";
 "editorSaveFailed" = "無法儲存你的變更。請再試一次。";

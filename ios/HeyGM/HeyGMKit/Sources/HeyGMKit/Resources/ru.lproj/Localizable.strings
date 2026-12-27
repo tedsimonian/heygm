@@ -2276,6 +2276,7 @@
 "editorAskWords" = "О редакторе «%1$@» в игре %2$@: %3$@";
 "editorAsked" = "Сообщение у GM. Ответ придёт в чат.";
 "editorBack" = "Назад";
+"editorBackTo" = "Назад: %1$@";
 "editorChance" = "Шанс дропа";
 "editorChanceAlways" = "всегда";
 "editorChanceMostly" = "чаще всего";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "Ничего не найдено.";
 "editorNothingYet" = "Здесь пока ничего нет.";
 "editorOneIn" = "примерно 1 из %1$@";
+"editorOpenLink" = "Открыть";
+"editorPickGone" = "%1$@: больше нет в игре";
+"editorPickNone" = "Пока не выбрано";
 "editorPickOne" = "Нажмите на что-нибудь, чтобы изменить.";
 "editorProblem" = "Часть этого редактора больше не совпадает с вашей игрой.";
 "editorProblemWhy" = "Что пошло не так";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "Повторить";
 "editorRemove" = "Удалить";
 "editorRemoveOne" = "Удалить %1$@";
+"editorRowAdd" = "Добавить: %1$@";
+"editorRowDown" = "Переместить вниз: %1$@";
+"editorRowUp" = "Переместить вверх: %1$@";
+"editorRowsNone" = "Пока ничего";
 "editorSame" = "Как в вашей игре";
 "editorSave" = "Сохранить";
 "editorSaveFailed" = "Не удалось сохранить изменения. Попробуйте ещё раз.";

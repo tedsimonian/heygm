@@ -267,7 +267,7 @@ export function firstValue(field: {
       Math.max(field.min ?? Number.NEGATIVE_INFINITY, 0),
     );
   if (field.kind === "yesno") return false;
-  if (field.kind === "tags") return [];
-  if (field.kind === "choice") return field.options?.[0]?.value ?? "";
+  if (field.kind === "tags" || field.kind === "list") return [];
+  if (field.kind === "choice" || field.kind === "pick") return field.options?.[0]?.value ?? "";
   return "";
 }

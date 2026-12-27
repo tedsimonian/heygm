@@ -7,6 +7,8 @@ Color never says a thing alone: a taken point has a thick edge and the points us
 Every part works from the keyboard: a drawing is one Tab stop, the arrow keys walk its points or tiles, and Enter or Space acts; Alt with an arrow moves a tree's point, J starts a line to another, Shift+F10 opens a map's rows and columns, and up and down change a curve's bar.
 What a pointer finds by resting on it follows drawing apps such as Miro: dots on a point's edge to drag a line from, a × on a line, + and − at the row and column under it, with the change shown before the press.
 A tree is moved and zoomed like every view (`components/core/ViewControls.prompt.md`), except that the arrows walk its points; a map always shows whole.
+A field of the kind `pick` is a dropdown of the game's own records with **Open** beside its name; give `OpenLink` to say where that goes, and one whose record is gone has a `--danger` edge and says so in words.
+A field of the kind `list` is a stack of framed rows, each headed by its number or its real chance, with ↑, ↓ and × at the end; in a table's cell it is its rows in a few words, and a press opens them in a `QuestionSheet`.
 `properties` lets the person add, rename, switch off and remove the fields themselves, in a `QuestionSheet`; leave it out where the owner cannot keep them.
 Words are the ones players use: cooldown, range, drop chance, never a phrase that explains them.
 Styles are inline and use tokens alone, because a panel's page has no stylesheet of the app's.

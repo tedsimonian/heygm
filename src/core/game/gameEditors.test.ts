@@ -81,7 +81,13 @@ describe("GameEditors", () => {
     const { editors, put } = setUp();
     put(".heygm/editors/shop.json", '{"version":1,"title":"Shop"}');
     const [powers, shop] = await editors.list();
-    expect(powers).toEqual({ repoId: "r1", game: "Moth Post", id: "powers", title: "Powers" });
+    expect(powers).toEqual({
+      repoId: "r1",
+      game: "Moth Post",
+      id: "powers",
+      title: "Powers",
+      shows: ["data/powers.json"],
+    });
     expect(shop).toMatchObject({ id: "shop", title: "Shop", problem: expect.any(String) });
   });
 

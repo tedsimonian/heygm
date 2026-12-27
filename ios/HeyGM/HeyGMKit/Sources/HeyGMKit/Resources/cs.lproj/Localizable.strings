@@ -2276,6 +2276,7 @@
 "editorAskWords" = "K editoru „%1$@“ ve hře %2$@: %3$@";
 "editorAsked" = "Váš GM to má. Odpověď přijde do chatu.";
 "editorBack" = "Zpátky";
+"editorBackTo" = "Zpět na %1$@";
 "editorChance" = "Šance na drop";
 "editorChanceAlways" = "vždy";
 "editorChanceMostly" = "většinou";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "Nic se nenašlo.";
 "editorNothingYet" = "Zatím tu nic není.";
 "editorOneIn" = "asi 1 z %1$@";
+"editorOpenLink" = "Otevřít";
+"editorPickGone" = "%1$@: už není ve tvé hře";
+"editorPickNone" = "Zatím nevybráno";
 "editorPickOne" = "Klikněte na něco a změňte to.";
 "editorProblem" = "Část tohoto editoru už neodpovídá vaší hře.";
 "editorProblemWhy" = "Co se pokazilo";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "Znovu";
 "editorRemove" = "Odebrat";
 "editorRemoveOne" = "Odebrat %1$@";
+"editorRowAdd" = "Přidat: %1$@";
+"editorRowDown" = "Posunout dolů: %1$@";
+"editorRowUp" = "Posunout nahoru: %1$@";
+"editorRowsNone" = "Zatím nic";
 "editorSame" = "Stejné jako ve hře";
 "editorSave" = "Uložit";
 "editorSaveFailed" = "Změny se nepodařilo uložit. Zkuste to znovu.";

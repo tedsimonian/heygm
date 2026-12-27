@@ -2369,6 +2369,7 @@ editorAskTitle	editor
 editorAskWords	editor,game,words	
 editorAsked		
 editorBack		
+editorBackTo	editor	
 editorChance		
 editorChanceAlways		
 editorChanceMostly		
@@ -2426,6 +2427,9 @@ editorNotInGame	count	count
 editorNothingFound		
 editorNothingYet		
 editorOneIn	count	
+editorOpenLink		
+editorPickGone	name	
+editorPickNone		
 editorPickOne		
 editorProblem		
 editorProblemWhy		
@@ -2460,6 +2464,10 @@ editorPropertyUses	name
 editorRedo		
 editorRemove		
 editorRemoveOne	name	
+editorRowAdd	name	
+editorRowDown	name	
+editorRowUp	name	
+editorRowsNone		
 editorSame		
 editorSave		
 editorSaveCount	count	count

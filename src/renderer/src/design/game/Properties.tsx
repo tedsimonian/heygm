@@ -1,4 +1,4 @@
-import { type JsonObject, keyFor, placeOf, valueAt } from "@shared/editors/data";
+import { type Json, type JsonObject, keyFor, placeOf, valueAt } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -15,7 +15,7 @@ export type PropertyEdits = {
   /** All the records, whatever is searched for. */
   records: readonly JsonObject[];
   /** A new one, switched on for every record, for one of them, or for none yet. */
-  add: (field: Field, on: "all" | "none" | JsonObject) => void;
+  add: (field: Field, on: "all" | "none" | Json) => void;
   change: (key: string, to: { label?: string; optional?: boolean }) => void;
   remove: (key: string) => void;
   /** The keys the part itself draws with: they can be renamed, and never go. */
@@ -26,7 +26,7 @@ type Shown = {
   fields: readonly Field[];
   properties: PropertyEdits;
   /** The record that is open, and its name; without one a new property starts with all or none. */
-  of?: JsonObject;
+  of?: Json;
   name?: string;
 };
 

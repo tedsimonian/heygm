@@ -10,9 +10,10 @@ An editor is one file, `.heygm/editors/<name>.json`, and holds no code. It is wr
 1. **The game must read the data from JSON files.** If the values sit in code, move them into one first, such as `data/powers.json`, and make the game load it. Never keep a second copy for the editor. Keep the game's own names and rules: point the parts at its keys, and add only what a part needs, such as `x` and `y`. Records are a list with an `id`, or an object by id. A Godot `.tres`, a CSV or a database does not work yet.
 2. **Write the editor.** `data` names the files. A value of the game is `{"@path": "/<name>/<key>/<key>"}`. Components are a flat list; the one with the id `root` is the whole editor, and others are named by id.
 3. **Use the narrowest part that shows the system as a player thinks of it,** and only the fields the game reads. One editor for each system. Label a field with the word players use, whatever the key: `wait` is Cooldown, `reach` is Range or Distance, `area` is Area of effect. Put a unit in `unit`, not in the label.
-4. **Check it:** each `@path` and key is in the data, each component is used once, the game still runs. HeyGM names what is wrong when the person opens it.
-5. **When the person adds a property on an editor,** you are told, and the game does not use it yet. Build it into the game when they ask, and treat a record without the key as one that does not use it.
-6. **Tell the person** its title and that it is under Editors.
+4. **Follow the game's own systems.** Read its data first: which lists there are, and what points at what. A key that holds the id of another list is a `pick`, never a text to type. A list inside a record is a `list`, and what its rows can be are the `kinds` this game's code knows, in its own words. Invent no system, kind or property the game does not have. Name every file a pick needs under `data`.
+5. **Check it:** each `@path` and key is in the data, each component is used once, the game still runs. HeyGM names what is wrong when the person opens it.
+6. **When the person adds a property on an editor,** you are told, and the game does not use it yet. Build it into the game when they ask, and treat a record without the key as one that does not use it.
+7. **Tell the person** its title and that it is under Editors.
 
 ```json
 {
@@ -32,6 +33,19 @@ An editor is one file, `.heygm/editors/<name>.json`, and holds no code. It is wr
     { "id": "odds", "component": "Chances", "items": { "@path": "/powers" }, "name": "name" }
   ]
 }
+```
+
+Links and rows, from a game where relics act when something happens and a chest draws one relic:
+
+```json
+{ "key": "acts", "label": "What it does", "kind": "list",
+  "fields": [{ "key": "on", "label": "When", "kind": "choice", "options": [{ "label": "You are hit", "value": "hit" }] }],
+  "kinds": [
+    { "value": "heal", "label": "Heal", "fields": [{ "key": "amount", "label": "Health", "kind": "number" }] },
+    { "value": "summon", "label": "Summon", "fields": [{ "key": "who", "label": "Ally", "kind": "pick", "from": { "@path": "/allies" } }] }
+  ] }
+{ "key": "chest", "label": "Chest", "kind": "list", "weight": "odds",
+  "fields": [{ "key": "relic", "label": "Relic", "kind": "pick", "from": { "@path": "/relics" } }, { "key": "odds", "label": "Weight", "kind": "number" }] }
 ```
 
 ## The parts
@@ -61,6 +75,8 @@ Stat {label: string, value: @path, min: number, max: number, step?: number, unit
   Edits one number, by sliding or typing.
 Collection {items: @path, name: string, fields: [Field], picture?: string, group?: string}
   Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity.
+Record {value: @path, fields: [Field]}
+  The fields of one thing that is in no list of its kind: the player, the rules of a game.
 Table {items: @path, name: string, fields: [Field]}
   Many of one kind as a sheet, to compare and edit numbers side by side.
 SkillTree {nodes: @path, name: string, fields: [Field], x?: string = x, y?: string = y, links?: string = links, oneWay?: boolean = false, cost?: string, start?: string, size?: string, picture?: string, totals?: [{key: string, label: string}]}
@@ -71,8 +87,10 @@ Chances {items: @path, name: string, weight?: string = weight}
   A drop table: each item's weight, its real chance, and a test of many drops. It has its own frame and heading, so it needs no Card.
 MapGrid {rows: @path, tiles: [{value: string|number, label: string, color?: string, picture?: string}]}
   A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.
-Field {key: string, label: string, kind?: text|long|number|yesno|choice|tags|picture = text, min?: number, max?: number, step?: number, unit?: string, options?: [{label: string, value: string|number|boolean}], optional?: boolean}
+Field {key: string, label: string, kind?: text|long|number|yesno|choice|tags|picture|pick|list = text, min?: number, max?: number, step?: number, unit?: string, options?: [{label: string, value: string|number|boolean}], optional?: boolean, from?: @path, name?: string, fields?: [Field], kinds?: [{value: string, label: string, fields?: [Field]}], by?: string, weight?: string}
   With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.
+  pick links to a record of another list: from is that list, name the key its records are called by (= name). It holds the record's id, or the word itself in a list of words. The person can press it to open that record in the editor that shows it.
+  list holds rows: effects, loot, waves, a deck, a recipe, what happens when. Each row has fields, and with kinds also those of its own kind, whose value is under the key by (= type). The key "/" is the row itself, for a list of words, numbers or ids. weight names a number each row has, and shows its real chance. A list inside a row works once.
 ```
 
 A screen none of these can draw is a personal panel made of code; it can use the same parts from `@heygm/ui`, but cannot write a game's files yet. Say so before you start one.

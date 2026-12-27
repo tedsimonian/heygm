@@ -1,6 +1,6 @@
 import type { Json } from "@shared/editors/data";
 import { formatNumber } from "@shared/i18n/format";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, createContext, useEffect, useState } from "react";
 
 /**
  * What every game part shares (design skill, `components/game`): it draws the
@@ -9,6 +9,16 @@ import { type CSSProperties, useEffect, useState } from "react";
 
 /** An edit: the keys to a value inside the part's own, and what it is now; undefined takes it out. */
 export type GameEdit = (at: string[], now: Json | undefined) => void;
+
+/**
+ * What opens a record of another list, by the list's place and the record's id;
+ * null where no editor shows that list. An owner without editors gives none.
+ */
+export const OpenLink = createContext<(from: string, id: string) => (() => void) | null>(
+  () => null,
+);
+/** A record to open from outside; a new object asks again. */
+export type GoTo = { id: string };
 
 /** Reads a picture inside the game as a data URL. */
 export type PictureReader = (path: string) => Promise<string | null>;

@@ -2749,6 +2749,7 @@
     <string name="editorAskWords">Sobre el editor «%1$s» de %2$s: %3$s</string>
     <string name="editorAsked">Tu GM ya lo tiene. La respuesta llega a tu chat.</string>
     <string name="editorBack">Volver</string>
+    <string name="editorBackTo">Volver a %1$s</string>
     <string name="editorChance">Probabilidad de drop</string>
     <string name="editorChanceAlways">siempre</string>
     <string name="editorChanceMostly">la mayoría de las veces</string>
@@ -2810,6 +2811,9 @@
     <string name="editorNothingFound">No se encontró nada.</string>
     <string name="editorNothingYet">Aquí no hay nada todavía.</string>
     <string name="editorOneIn">aproximadamente 1 de cada %1$s</string>
+    <string name="editorOpenLink">Abrir</string>
+    <string name="editorPickGone">%1$s: ya no está en tu juego</string>
+    <string name="editorPickNone">Sin elegir todavía</string>
     <string name="editorPickOne">Pulsa uno para cambiarlo.</string>
     <string name="editorProblem">Una parte de este editor ya no coincide con tu juego.</string>
     <string name="editorProblemWhy">Qué salió mal</string>
@@ -2844,6 +2848,10 @@
     <string name="editorRedo">Rehacer</string>
     <string name="editorRemove">Quitar</string>
     <string name="editorRemoveOne">Quitar %1$s</string>
+    <string name="editorRowAdd">Añadir a %1$s</string>
+    <string name="editorRowDown">Bajar: %1$s</string>
+    <string name="editorRowUp">Subir: %1$s</string>
+    <string name="editorRowsNone">Nada todavía</string>
     <string name="editorSame">Igual que tu juego</string>
     <string name="editorSave">Guardar</string>
     <plurals name="editorSaveCount">

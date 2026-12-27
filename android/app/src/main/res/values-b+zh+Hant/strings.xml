@@ -2561,6 +2561,7 @@
     <string name="editorAskWords">關於 %2$s 的編輯器「%1$s」：%3$s</string>
     <string name="editorAsked">GM 收到了。回覆會出現在聊天裡。</string>
     <string name="editorBack">返回</string>
+    <string name="editorBackTo">返回%1$s</string>
     <string name="editorChance">掉落率</string>
     <string name="editorChanceAlways">必掉</string>
     <string name="editorChanceMostly">大多數時候</string>
@@ -2620,6 +2621,9 @@
     <string name="editorNothingFound">沒有找到。</string>
     <string name="editorNothingYet">這裡還沒有內容。</string>
     <string name="editorOneIn">約 %1$s 次掉 1 次</string>
+    <string name="editorOpenLink">開啟</string>
+    <string name="editorPickGone">%1$s:已不在你的遊戲中</string>
+    <string name="editorPickNone">尚未選擇</string>
     <string name="editorPickOne">點一個來修改。</string>
     <string name="editorProblem">這個編輯器有一部分與你的遊戲對不上了。</string>
     <string name="editorProblemWhy">出了什麼問題</string>
@@ -2654,6 +2658,10 @@
     <string name="editorRedo">重做</string>
     <string name="editorRemove">移除</string>
     <string name="editorRemoveOne">移除 %1$s</string>
+    <string name="editorRowAdd">新增到%1$s</string>
+    <string name="editorRowDown">下移:%1$s</string>
+    <string name="editorRowUp">上移:%1$s</string>
+    <string name="editorRowsNone">還沒有</string>
     <string name="editorSame">與你的遊戲一致</string>
     <string name="editorSave">儲存</string>
     <plurals name="editorSaveCount">

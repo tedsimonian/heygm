@@ -39,8 +39,10 @@ export const FIELD_KINDS = [
   "choice",
   "tags",
   "picture",
+  "pick",
+  "list",
 ] as const;
-export const fieldSchema = z.strictObject({
+const plainField = {
   key,
   label: words,
   kind: z.enum(FIELD_KINDS).default("text"),
@@ -51,8 +53,38 @@ export const fieldSchema = z.strictObject({
   options: z.array(option).max(100).optional(),
   /** A record may go without it, and the person switches it on or off for each one. */
   optional: z.boolean().optional(),
-});
-export type Field = z.output<typeof fieldSchema>;
+  /** Where a pick's choices are: any list of the game this editor names. */
+  from: bound.optional(),
+  /** The key those records are called by. */
+  name: key.optional(),
+};
+type PlainField = z.output<z.ZodObject<typeof plainField, z.core.$strict>>;
+export type Field = PlainField & {
+  /** What every row of a list has. */
+  fields?: Field[] | undefined;
+  /** The kinds a row can be, in the game's own words, and what only that kind has. */
+  kinds?: { value: string; label: string; fields: Field[] }[] | undefined;
+  /** The key that holds a row's kind. */
+  by?: string | undefined;
+  /** The key of a row's weight, for lists one row is drawn from. */
+  weight?: string | undefined;
+};
+const withRows = (inside: z.ZodType<Field>) =>
+  z.strictObject({
+    ...plainField,
+    fields: z.array(inside).max(40).optional(),
+    kinds: z
+      .array(
+        z.strictObject({ value: words, label: words, fields: z.array(inside).max(40).default([]) }),
+      )
+      .min(1)
+      .max(100)
+      .optional(),
+    by: key.optional(),
+    weight: key.optional(),
+  });
+/** A list may hold a list, as a rule holds what it does; more than that no person can follow. */
+export const fieldSchema = withRows(withRows(z.strictObject(plainField)));
 const fields = z.array(fieldSchema).min(1).max(40);
 
 const children = z.array(id).min(1).max(60);
@@ -130,6 +162,13 @@ const GAME_SCHEMAS = {
     .meta(
       about(
         "Many of one kind as cards: powers, items, enemies. Open one to edit, copy or remove it, or add a property to all. group is a key to filter by, such as rarity.",
+      ),
+    ),
+  Record: z
+    .strictObject({ value: bound, fields })
+    .meta(
+      about(
+        "The fields of one thing that is in no list of its kind: the player, the rules of a game.",
       ),
     ),
   Table: z
@@ -216,12 +255,24 @@ export type EditorComponent = {
 }[PartName];
 
 /** What an editor shows of the game besides words: the lists its parts edit. */
-export const boundOf = (part: EditorComponent): string[] =>
-  Object.values(part).flatMap((value) =>
+export const boundOf = (part: EditorComponent): string[] => [
+  ...Object.values(part).flatMap((value) =>
     typeof value === "object" && value !== null && "@path" in value
       ? [String((value as Bound)["@path"])]
       : [],
-  );
+  ),
+  ...("fields" in part ? part.fields.flatMap(pickedFrom) : []),
+];
+
+/** The fields inside a list's rows, whatever kind a row is. */
+export const insideOf = (field: Field): Field[] => [
+  ...(field.fields ?? []),
+  ...(field.kinds ?? []).flatMap((kind) => kind.fields),
+];
+const pickedFrom = (field: Field): string[] => [
+  ...(field.from ? [field.from["@path"]] : []),
+  ...insideOf(field).flatMap(pickedFrom),
+];
 
 export const childrenOf = (part: EditorComponent): string[] =>
   part.component === "Tabs"
@@ -277,9 +328,9 @@ function shapeWords(shape: Shape): string {
 function propWords(shape: Shape): string {
   return Object.entries(shape.properties ?? {})
     .map(([name, of]) => {
-      if (name === "fields") return "fields: [Field]";
       const spare = of.default;
       const optional = spare !== undefined || !shape.required?.includes(name);
+      if (name === "fields") return `fields${optional ? "?" : ""}: [Field]`;
       const usual = spare === undefined || Array.isArray(spare) ? "" : ` = ${String(spare)}`;
       return `${name}${optional ? "?" : ""}: ${shapeWords(of)}${usual}`;
     })
@@ -297,6 +348,8 @@ export function partsPage(names: readonly PartName[] = PART_NAMES): string {
   // i18n-exempt: served to a crewmate in English
   return [
     ...rows,
-    `Field {${propWords(shapeOf(fieldSchema))}}\n  With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.`,
+    `Field {${propWords(shapeOf(fieldSchema))}}\n  With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.
+  pick links to a record of another list: from is that list, name the key its records are called by (= name). It holds the record's id, or the word itself in a list of words. The person can press it to open that record in the editor that shows it.
+  list holds rows: effects, loot, waves, a deck, a recipe, what happens when. Each row has fields, and with kinds also those of its own kind, whose value is under the key by (= type). The key "/" is the row itself, for a list of words, numbers or ids. weight names a number each row has, and shows its real chance. A list inside a row works once.`,
   ].join("\n");
 }

@@ -10,6 +10,7 @@ import {
   withValue,
 } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
+import { shownAs } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../core/Button";
@@ -23,6 +24,7 @@ import {
   details,
   frame,
   type GameEdit,
+  type GoTo,
   type PictureReader,
   picked,
   row,
@@ -43,6 +45,9 @@ export type CollectionProps = {
   onEdit: GameEdit;
   readPicture?: PictureReader | undefined;
   properties?: PropertyEdits | undefined;
+  goTo?: GoTo | undefined;
+  /** Hears which one is open, so its owner can come back to it. */
+  onOpen?: ((id: string | null) => void) | undefined;
 };
 
 /** A blank record in the shape of the others, so the game can read it. */
@@ -92,11 +97,22 @@ export function Collection({
   onEdit,
   readPicture,
   properties,
+  goTo,
+  onOpen,
 }: CollectionProps) {
   const [find, setFind] = useState("");
   const [kind, setKind] = useState("");
   const [look, setLook] = useState<"cards" | "table">("cards");
   const [openId, setOpenId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!goTo) return;
+    setFind("");
+    setKind("");
+    setLook("cards");
+    setOpenId(goTo.id);
+  }, [goTo]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: told once for each one opened
+  useEffect(() => onOpen?.(openId), [openId]);
   const beside = useRef<HTMLElement>(null);
   // In a narrow window the fields stand under the cards, so the press brings them up.
   // A new one has its name to type first.
@@ -122,7 +138,11 @@ export function Collection({
     ({ value: record }) =>
       (!kind || !group || wordsOf(record, group) === kind) &&
       (!sought ||
-        fields.some(({ key }) => wordsOf(record, key).toLowerCase().includes(sought)) ||
+        fields.some((field) =>
+          shownAs(field, valueAt(record, placeOf(field.key)))
+            .toLowerCase()
+            .includes(sought),
+        ) ||
         wordsOf(record, name).toLowerCase().includes(sought)),
   );
   const open = entries.find(({ id }) => id === openId);
@@ -137,7 +157,8 @@ export function Collection({
   // Two short facts on a card; the table compares the rest.
   const facts = fields
     .filter(
-      ({ key, kind: of }) => key !== name && key !== group && (of === "number" || of === "choice"),
+      ({ key, kind: of }) =>
+        key !== name && key !== group && (of === "number" || of === "choice" || of === "pick"),
     )
     .slice(0, 2);
 
@@ -240,11 +261,8 @@ export function Collection({
                   </span>
                 </span>
                 {facts.map((field) => {
-                  const held = wordsOf(record, field.key);
+                  const held = shownAs(field, valueAt(record, placeOf(field.key)));
                   if (!held) return null;
-                  const label = field.options?.find(
-                    (option) => String(option.value) === held,
-                  )?.label;
                   return (
                     <span
                       key={field.key}
@@ -252,7 +270,7 @@ export function Collection({
                     >
                       <span style={{ flex: 1 }}>{field.label}</span>
                       <span style={{ color: "var(--fg-1)", fontWeight: 600, whiteSpace: "nowrap" }}>
-                        {label ?? held}
+                        {held}
                         {field.unit ? ` ${field.unit}` : ""}
                       </span>
                     </span>
@@ -272,6 +290,10 @@ export function Collection({
           aria-label={open ? wordsOf(open.value, name) || open.id : m.editorPickOne()}
           style={{
             ...details,
+            // Rows stand in rows, so they ask for more of the width.
+            ...(fields.some((field) => field.kind === "list")
+              ? { flex: "1 1 400px", maxWidth: 520 }
+              : {}),
             // It stays beside the cards while the person looks through them.
             position: "sticky",
             top: 88,

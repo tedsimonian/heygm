@@ -32,6 +32,7 @@ import {
   details,
   frame,
   type GameEdit,
+  type GoTo,
   group,
   heading,
   type PictureReader,
@@ -66,6 +67,9 @@ export type SkillTreeProps = {
   onEdit: GameEdit;
   readPicture?: PictureReader | undefined;
   properties?: PropertyEdits | undefined;
+  goTo?: GoTo | undefined;
+  /** Hears which point is chosen, so its owner can come back to it. */
+  onOpen?: ((id: string | null) => void) | undefined;
 };
 
 type View = { x: number; y: number; w: number };
@@ -132,10 +136,20 @@ export function SkillTree({
   onEdit,
   readPicture,
   properties,
+  goTo,
+  onOpen,
 }: SkillTreeProps) {
   const svg = useRef<SVGSVGElement>(null);
   const [mode, setMode] = useState<"edit" | "try">("edit");
   const [chosenId, setChosenId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!goTo) return;
+    setMode("edit");
+    setView(null);
+    setChosenId(goTo.id);
+  }, [goTo]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: told once for each point chosen
+  useEffect(() => onOpen?.(chosenId), [chosenId]);
   // The point a line is being drawn from by keyboard, until another is picked.
   const [joiningId, setJoiningId] = useState<string | null>(null);
   // The point, or the line, under the pointer: it shows its dots, or its ×.

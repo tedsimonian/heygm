@@ -2276,6 +2276,7 @@
 "editorAskWords" = "%2$@의 “%1$@” 에디터에 대해: %3$@";
 "editorAsked" = "GM이 받았어요. 답은 채팅으로 와요.";
 "editorBack" = "뒤로";
+"editorBackTo" = "%1$@(으)로 돌아가기";
 "editorChance" = "드롭 확률";
 "editorChanceAlways" = "항상";
 "editorChanceMostly" = "거의 매번";
@@ -2332,6 +2333,9 @@
 "editorNothingFound" = "찾은 것이 없어요.";
 "editorNothingYet" = "아직 아무것도 없어요.";
 "editorOneIn" = "약 %1$@번에 1번";
+"editorOpenLink" = "열기";
+"editorPickGone" = "%1$@: 이제 게임에 없음";
+"editorPickNone" = "아직 선택 안 함";
 "editorPickOne" = "바꿀 것을 누르세요.";
 "editorProblem" = "이 에디터의 일부가 더는 게임과 맞지 않아요.";
 "editorProblemWhy" = "무엇이 잘못됐나요";
@@ -2366,6 +2370,10 @@
 "editorRedo" = "다시 실행";
 "editorRemove" = "삭제";
 "editorRemoveOne" = "%1$@ 삭제";
+"editorRowAdd" = "%1$@에 추가";
+"editorRowDown" = "아래로 이동: %1$@";
+"editorRowUp" = "위로 이동: %1$@";
+"editorRowsNone" = "아직 없음";
 "editorSame" = "게임과 같아요";
 "editorSave" = "저장";
 "editorSaveFailed" = "변경을 저장하지 못했어요. 다시 해 보세요.";

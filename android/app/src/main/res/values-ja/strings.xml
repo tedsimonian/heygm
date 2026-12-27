@@ -2561,6 +2561,7 @@
     <string name="editorAskWords">%2$s のエディター「%1$s」について：%3$s</string>
     <string name="editorAsked">GM に届きました。返事はチャットに来ます。</string>
     <string name="editorBack">戻る</string>
+    <string name="editorBackTo">%1$s に戻る</string>
     <string name="editorChance">ドロップ率</string>
     <string name="editorChanceAlways">必ず</string>
     <string name="editorChanceMostly">ほとんどの場合</string>
@@ -2620,6 +2621,9 @@
     <string name="editorNothingFound">見つかりませんでした。</string>
     <string name="editorNothingYet">まだ何もありません。</string>
     <string name="editorOneIn">約 %1$s 回に 1 回</string>
+    <string name="editorOpenLink">開く</string>
+    <string name="editorPickGone">%1$s:もうゲームにありません</string>
+    <string name="editorPickNone">まだ選ばれていません</string>
     <string name="editorPickOne">変更したいものを押してください。</string>
     <string name="editorProblem">このエディターの一部がゲームと合わなくなっています。</string>
     <string name="editorProblemWhy">何が起きたか</string>
@@ -2654,6 +2658,10 @@
     <string name="editorRedo">やり直す</string>
     <string name="editorRemove">削除</string>
     <string name="editorRemoveOne">%1$s を削除</string>
+    <string name="editorRowAdd">%1$s に追加</string>
+    <string name="editorRowDown">下へ移動:%1$s</string>
+    <string name="editorRowUp">上へ移動:%1$s</string>
+    <string name="editorRowsNone">まだありません</string>
     <string name="editorSame">ゲームと同じです</string>
     <string name="editorSave">保存</string>
     <plurals name="editorSaveCount">
