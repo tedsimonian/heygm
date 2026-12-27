@@ -83,7 +83,7 @@ import type { LaunchedApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { closeModelPanel, modelPill, openModelPanel, setLevelInPanel } from "./modelsBoard";
 import { refuseNext } from "./settings";
-import { focusOn, pressKey } from "./windowKeys";
+import { focusOn, pickByTyping, pressKey } from "./windowKeys";
 
 async function open(app: LaunchedApp) {
   await resizeWindow(app.app, app.page, { width: 1280, height: 1000 });
@@ -172,9 +172,7 @@ test("independent model reasoning persists, restores inherited defaults and reco
       );
     await expect(high).toBeEnabled();
     await expect(high).toHaveAttribute("aria-busy", "false");
-    await focusOn(high);
-    await pressKey(high, "l");
-    await pressKey(high, "Enter");
+    await pickByTyping(high, "l");
     await expect(high).toHaveValue("low");
     await expect(high).toBeFocused();
     await expect(modelPill(board, "high", key).locator("..").getByRole("alert")).toHaveCount(0);

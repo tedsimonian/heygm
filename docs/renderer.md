@@ -616,7 +616,13 @@ An expanded panel stands on its rail's floor, so there it would run under the in
 `usePromptFoot` marks each rail with an expanded panel whose columns the input shares, with `--space-4` of air to either side, as `data-rail-lifted`; a folded rail is drawn nowhere and shares nothing.
 A held panel ("The header-only fallback") counts as expanded: unmarking the rail for its fold would bring the panel back and mark it again.
 With a 300px rail that is a page narrower than 1,192px (twice the rail, the 560px input and the air): a window under 1,192px wide at 100%, about 1,311px at 110%, 1,490px at 125% and 1,788px at 150%.
-A marked rail ends `--space-4` above the input's top, less the last turn's whole 108px lane (`LAST_TURN_LANE`): its bottom padding is `--prompt-floor` plus `--prompt-height`, the lane and the air (`design/styles.css`).
+A marked rail ends `--space-4` above the input's top,
+less the whole lane of what stands over the input (`--rail-lane`:
+the last turn's 108px `LAST_TURN_LANE`,
+the three facts' row,
+and the start button's row while it shows):
+its bottom padding is `--prompt-floor` plus `--prompt-height`,
+the lane and the air (`design/styles.css`).
 The lane is kept whether a turn shows or not, so a message coming or fading never moves the panel.
 The padding eases with the rail's own transition, a cut under reduced motion, so a resize that brings the mark moves the panel smoothly; the composer's growth, published alone as `--prompt-growth`, is the rail's bottom margin, which no transition eases, so the panel moves with each new line at once.
 The input keeps its place; a panel that no longer fits above it folds to its header.

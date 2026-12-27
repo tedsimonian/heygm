@@ -397,16 +397,16 @@ export function noteWords(note: EngineNote): string {
 
 /** Small ideas to start from, each with the kind of game it is. */
 export const IDEAS = [
-  { words: m.gameIdea1, genre: "action2d" },
-  { words: m.gameIdea2, genre: "puzzle_strategy2d" },
-  { words: m.gameIdea6, genre: "small3d" },
-  { words: m.gameIdea4, genre: "story" },
-  { words: m.gameIdea3, genre: "roguelike_survival2d" },
-  { words: m.gameIdea7, genre: "strategy3d" },
-  { words: m.gameIdea8, genre: "puzzle_strategy2d" },
-  { words: m.gameIdea5, genre: "rpg2d" },
-  { words: m.gameIdea9, genre: "action3d" },
-] as const satisfies readonly { words: () => string; genre: One<"genre"> }[];
+  { words: m.gameIdea1, name: m.gameIdeaName1, genre: "action2d" },
+  { words: m.gameIdea2, name: m.gameIdeaName2, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea6, name: m.gameIdeaName6, genre: "small3d" },
+  { words: m.gameIdea4, name: m.gameIdeaName4, genre: "story" },
+  { words: m.gameIdea3, name: m.gameIdeaName3, genre: "roguelike_survival2d" },
+  { words: m.gameIdea7, name: m.gameIdeaName7, genre: "strategy3d" },
+  { words: m.gameIdea8, name: m.gameIdeaName8, genre: "puzzle_strategy2d" },
+  { words: m.gameIdea5, name: m.gameIdeaName5, genre: "rpg2d" },
+  { words: m.gameIdea9, name: m.gameIdeaName9, genre: "action3d" },
+] as const satisfies readonly { words: () => string; name: () => string; genre: One<"genre"> }[];
 
 /** What each of these questions asks the GM for, since work has to happen before the answer. */
 export const ASKS = {

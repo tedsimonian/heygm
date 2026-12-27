@@ -1294,7 +1294,7 @@ Its exemption for a preview's controls ended for named controls with INF-8777's 
   Picking another option hides it and keeps its words, which are sent only with the row.
 - **The answer.**
   The row is never an option value: `values` holds only the author's options, and the trimmed words ride the answer as `written`, which makes it `changed`.
-  An empty field is no answer, so a required question with only an empty Something else keeps the default waiting, and the default's click focuses the field.
+  An empty field is no answer, so a question with only an empty Something else, even one the captain may skip, keeps the default waiting, and the default's click focuses the field.
   The footer counts a written answer as picked and changed, and the close confirmation counts it as a pick.
   `cardAnswerLines` words it after any picks: `- key_app: written in: "Try once after a minute, then tell me", changed`.
   The same line reaches every reader of answers (the card-choice wake, the first mate's choice, the resolutions line, a basis brief and a reply's settings), and `cards.answers_json` and `card_resolved` keep `written`.

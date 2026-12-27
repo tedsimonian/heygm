@@ -43,7 +43,8 @@ const MIC = (
 /**
  * Every text box of the game path (docs/game-path.md, "Writing and talking"):
  * type, talk, or attach a file, with nothing ever cut off. One line high
- * unless `rows` says more; there Enter goes on, as it does in any one-line field.
+ * unless `rows` says more; there Enter goes on, as it does in any one-line field,
+ * and Shift+Enter starts a new line unless the box is `single`.
  */
 export function TextBox({
   id,
@@ -52,6 +53,7 @@ export function TextBox({
   onChange,
   hint,
   rows = 1,
+  single = false,
   onEnter,
   onAttach,
   onSend,
@@ -65,6 +67,8 @@ export function TextBox({
   onChange: (text: string) => void;
   hint?: string;
   rows?: number;
+  /** A name or an address, which has no second line. */
+  single?: boolean;
   /** What Enter does in a one-line box; the box's form is sent without it. */
   onEnter?: () => void;
   /** Takes the chosen, dropped or pasted files; a box without it takes none. */
@@ -83,7 +87,7 @@ export function TextBox({
   // A file's path is on this computer, so a window onto another one offers none.
   const remote = useShellStore((s) => isView(s.thisMac));
   const length = value.trim().length;
-  const oneLine = rows === 1 && !onSend;
+  const goesOn = rows === 1 && !onSend;
   const [problem, setProblem] = useState<string | null>(null);
   const take = (files: File[]) => {
     setProblem(null);
@@ -129,7 +133,7 @@ export function TextBox({
           // biome-ignore lint/a11y/noAutofocus: a box opens on the person's own press.
           autoFocus={autoFocus}
           onChange={(event) =>
-            onChange(oneLine ? event.target.value.replace(/\s*\n\s*/g, " ") : event.target.value)
+            onChange(single ? event.target.value.replace(/\s*\n\s*/g, " ") : event.target.value)
           }
           onPaste={(event) => {
             const { files } = event.clipboardData;
@@ -141,7 +145,7 @@ export function TextBox({
           onKeyDown={(event) => {
             if (dictation.keyDown(event)) return;
             if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-            if (!oneLine && (!onSend || event.shiftKey)) return;
+            if ((event.shiftKey && !single) || (!goesOn && !onSend)) return;
             event.preventDefault();
             if (dictation.recording || dictation.transcribing) return;
             if (onSend) onSend();

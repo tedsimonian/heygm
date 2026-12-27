@@ -851,14 +851,14 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const record = inLanguage("fr", () => servedRecord(world, "events"));
   const english = [
     'created "Check the practice release on both computers"',
-    "crewmate 12 started on claude-opus-5-5.",
+    "A helper started on claude-opus-5-5.",
     "You replied under a card: Which one is faster?",
     "Opened pull request #612.",
     "Merged pull request #612.",
   ];
   expect(own(record)).toEqual(english);
-  // The offer keeps its buttons in the order the card drew them, the default beside Decline.
-  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nDecline");
+  // The offer keeps its buttons in the order the card drew them, the default beside Other choices.
+  expect(offer(record)).toBe("Keep the retry\nAwait the queue flush (recommended)\nOther choices");
   // Agents read the same entries, in English, whatever the home speaks.
   const read = inLanguage("fr", () => world.timeline.sources("events"));
   expect(
@@ -870,13 +870,13 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const french = inLanguage("fr", () => wordedActivity(record));
   expect(own(french)).toEqual([
     `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-    "crewmate 12 a démarré avec claude-opus-5-5.",
+    "Un assistant a démarré avec claude-opus-5-5.",
     `Vous avez répondu sous une carte${NBSP}: Which one is faster?`,
     "Demande de tirage #612 ouverte.",
     "Demande de tirage #612 fusionnée.",
   ]);
-  // The author's labels stay as written; the mark and the app's Decline are worded.
-  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nRefuser");
+  // The author's labels stay as written; the mark and the app's Other choices are worded.
+  expect(offer(french)).toBe("Keep the retry\nAwait the queue flush (recommandé)\nD’autres choix");
   // The Activity row's link names the pull request in the worded line.
   const opened = french.activityLog.find((row) => row.kind === "pr_opened");
   expect(

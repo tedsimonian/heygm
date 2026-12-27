@@ -44,7 +44,8 @@ test("Settings asks before removing every sign-in, names its switches and picks 
 
     await runFromSearch(app, page, "settings.automation");
     await expect(page.locator("[data-automation-new]")).toBeVisible();
-    await expect(page.getByText(m.settingsAutomationPickOne())).toHaveCount(0);
+    // An empty list says so once and asks for no pick.
+    await expect(page.getByText(m.settingsAutomationEmpty())).toHaveCount(1);
 
     await app.evaluate(({ dialog }) => {
       dialog.showOpenDialog = (async () => ({

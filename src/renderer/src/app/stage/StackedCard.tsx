@@ -1,5 +1,10 @@
 import { isMergeDecision } from "@shared/cardEffects";
-import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
+import {
+  DECLINE_ACTION_ID,
+  NEW_CHOICES_LABEL,
+  NOTE_DONE_ACTION_ID,
+  wordedNoteDone,
+} from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import { openCardGrant } from "@shared/cardReads";
 import {
@@ -122,6 +127,13 @@ function pickedCount(answers: FrameAnswers | undefined): number {
     ).length ?? 0
   );
 }
+
+/** The app's own "Other choices": it takes the card away until the GM has new ones. */
+const asksForOthers = (action: CardAction) =>
+  action.id === DECLINE_ACTION_ID && action.label === NEW_CHOICES_LABEL;
+
+/** No question waits for an answer or stands at its default: the buttons say what is next. */
+const allPicked = (answers: FrameAnswers) => answers.of === answers.answered && !answers.defaults;
 
 function footerAnswers(answers: FrameAnswers): string {
   return answersLine({
@@ -458,7 +470,13 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (!careful && carefulOffer !== null) askCareful(null);
   }, [careful, carefulOffer]);
-  const confirming = discard ?? careful;
+  // Other choices ends the card, so its press first says what comes next.
+  const [othersOffer, askOthers] = useState<string | null>(null);
+  const others = active && othersOffer === offer ? card.actions.find(asksForOthers) : undefined;
+  useLayoutEffect(() => {
+    if (!others && othersOffer !== null) askOthers(null);
+  }, [others, othersOffer]);
+  const confirming = discard ?? careful ?? others;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
   const footPlace = useFooterLift(
     bodyElement,
@@ -505,7 +523,7 @@ export function StackedCard({
       >
         <QuestionStepper
           words={footerAnswers(answers)}
-          answered={answers.of === answers.answered}
+          answered={allPicked(answers)}
           questions={steps}
           onStep={(step, unpicked) =>
             void stepQuestions({ step, unpicked, wrap: true, restart: false, keyboard: false })
@@ -519,7 +537,7 @@ export function StackedCard({
         aria-live="polite"
         style={
           // Once every question has its answer the count is only heard: the buttons say what is next.
-          answers.of === answers.answered
+          allPicked(answers)
             ? VISUALLY_HIDDEN
             : {
                 alignSelf: "center",
@@ -632,6 +650,10 @@ export function StackedCard({
                   askCareful(offer);
                   return;
                 }
+                if (asksForOthers(action)) {
+                  askOthers(offer);
+                  return;
+                }
                 // What pressed it rides the click, read now (./pressInput).
                 const input = pressInputOf(event.nativeEvent, event.currentTarget);
                 void onAction(action.id, "chrome", undefined, collect, card, input);
@@ -738,10 +760,15 @@ export function StackedCard({
     </span>
   ) : undefined;
   // Neither confirmation button is a numbered choice: repeating a shortcut cannot send it.
-  const question = discard ? (
+  const ask = (
+    action: CardAction,
+    done: () => void,
+    { words, yes, variant }: { words: string; yes: string; variant: "primary" | "danger" },
+  ) => (
     <>
       <span
         role="status"
+        data-card-confirm={action.id}
         style={{
           fontSize: "var(--text-sm)",
           color: "var(--fg-2)",
@@ -749,25 +776,25 @@ export function StackedCard({
           alignSelf: "center",
         }}
       >
-        {m.cardMergeDiscardConfirm()}
+        {words}
       </span>
       <div style={FOOTER_GROUP_ROW}>
-        <Button key="cancel-discard" variant="secondary" autoFocus onClick={() => askDiscard(null)}>
+        <Button key={`cancel-${action.id}`} variant="secondary" autoFocus onClick={done}>
           {m.recordDropCancel()}
         </Button>
         <Button
-          variant="danger"
+          variant={variant}
           disabled={Boolean(pending)}
           off={offWords !== null || filesFirst}
           note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") event.preventDefault();
+            if (event.key === "Enter" && event.repeat) event.preventDefault();
           }}
           onClick={(event) => {
-            askDiscard(null);
+            done();
             if (pressQueuedNote()) return;
             void onAction(
-              discard.id,
+              action.id,
               "chrome",
               undefined,
               collect,
@@ -776,54 +803,30 @@ export function StackedCard({
             );
           }}
         >
-          {m.cardMergeDiscard()}
+          {yes}
         </Button>
       </div>
     </>
-  ) : careful && card.theirs ? (
-    <>
-      <span
-        role="status"
-        data-card-careful-confirm=""
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--fg-2)",
-          marginInlineEnd: "auto",
-          alignSelf: "center",
-        }}
-      >
-        {m.cardCarefulConfirm({ handle: card.theirs.handle })}
-      </span>
-      <div style={FOOTER_GROUP_ROW}>
-        <Button key="cancel-careful" variant="secondary" autoFocus onClick={() => askCareful(null)}>
-          {m.recordDropCancel()}
-        </Button>
-        <Button
-          variant="primary"
-          disabled={Boolean(pending)}
-          off={offWords !== null || filesFirst}
-          note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") event.preventDefault();
-          }}
-          onClick={(event) => {
-            askCareful(null);
-            if (pressQueuedNote()) return;
-            void onAction(
-              careful.id,
-              "chrome",
-              undefined,
-              collect,
-              card,
-              pressInputOf(event.nativeEvent, event.currentTarget),
-            );
-          }}
-        >
-          {m.cardCarefulConfirmYes()}
-        </Button>
-      </div>
-    </>
-  ) : undefined;
+  );
+  const question = discard
+    ? ask(discard, () => askDiscard(null), {
+        words: m.cardMergeDiscardConfirm(),
+        yes: m.cardMergeDiscard(),
+        variant: "danger",
+      })
+    : careful && card.theirs
+      ? ask(careful, () => askCareful(null), {
+          words: m.cardCarefulConfirm({ handle: card.theirs.handle }),
+          yes: m.cardCarefulConfirmYes(),
+          variant: "primary",
+        })
+      : others
+        ? ask(others, () => askOthers(null), {
+            words: m.cardNewChoicesConfirm(),
+            yes: m.cardNewChoices(),
+            variant: "primary",
+          })
+        : undefined;
   const footer =
     onPages && !page.field ? undefined : card.actions.length > 0 ||
       chat ||
@@ -1128,6 +1131,7 @@ export function StackedCard({
             {pages && (
               <QuestionPagesFoot
                 cardId={card.id}
+                offerId={card.offerId ?? ""}
                 pages={pages}
                 collect={collect}
                 canAsk={cardTakesReplies(card)}

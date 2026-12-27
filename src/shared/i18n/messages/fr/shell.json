@@ -250,6 +250,8 @@
   "shellWorkJoinFailed": "Votre GM ne l’a pas reçu. Réessayez.",
   "shellWorkLater": "Pour plus tard",
   "shellWorkLeaveOut": "Le laisser de côté",
+  "shellWorkLeftOut": "Vous l’avez laissé de côté.",
+  "shellWorkLeftOutWhy": "Il reste enregistré, vous pourrez l’ajouter plus tard.",
   "shellWorkLog": "Tout ce qui s’est passé",
   "shellWorkMore": "Afficher {count} de plus",
   "shellWorkNeedsYou": "Vous attend",

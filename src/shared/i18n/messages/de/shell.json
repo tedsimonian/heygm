@@ -245,6 +245,8 @@
   "shellWorkJoinFailed": "Das kam nicht bei deinem GM an. Versuch es noch einmal.",
   "shellWorkLater": "Für später",
   "shellWorkLeaveOut": "Weglassen",
+  "shellWorkLeftOut": "Du hast es weggelassen.",
+  "shellWorkLeftOutWhy": "Es ist weiter gespeichert, du kannst es später hinzufügen.",
   "shellWorkLog": "Alles, was passiert ist",
   "shellWorkMore": "{count} weitere zeigen",
   "shellWorkNeedsYou": "Braucht dich",
