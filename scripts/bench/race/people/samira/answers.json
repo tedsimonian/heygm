@@ -1,0 +1,35 @@
+{
+  "name": "Lost in the Speeches",
+  "answers": {
+    "way": "idea",
+    "levels": {
+      "design": "never",
+      "code": "never",
+      "art": "never",
+      "release": "never"
+    },
+    "purpose": "fun",
+    "hours": "few",
+    "platforms": [
+      "web"
+    ],
+    "gameLanguages": [
+      "en"
+    ],
+    "pitch": "A story game where you are the one translating at a wedding between two families who don't speak each other's language. You can't lose, you just see what happens.",
+    "genre": "story",
+    "feelings": [
+      "silly",
+      "moved"
+    ],
+    "features": [],
+    "retry": "You can't lose. The story carries on, and you can start it again if you want to.",
+    "size": "tiny",
+    "look": "2d",
+    "work": "agent",
+    "language": "none",
+    "engine": {
+      "kind": "none"
+    }
+  }
+}

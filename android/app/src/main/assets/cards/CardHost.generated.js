@@ -402853,6 +402853,30 @@ a:hover {
   /* A Build row's choices sit on one line, where the stacked rows' gap would lower all but the first. */
   .inf-build-choice label:has(> input) + label { margin-top: 0; }
   label:has(> input:is([type="radio"], [type="checkbox"]):checked) { color: var(--fg-1); }
+  /* Options a person picks by looking (docs/card-authoring.md, "Picture
+     options"): each is a tile, its drawing above its words, side by side
+     while they fit; a field for the person's own words, or a Something else
+     row, keeps a line of its own. */
+  fieldset.inf-picture-options {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(max(140px, 30%), 1fr)); gap: var(--space-2);
+  }
+  .inf-picture-options > :not(label:has(> svg)) { grid-column: 1 / -1; }
+  .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])) {
+    display: block; position: relative; margin: 0; padding: 0 var(--space-2) var(--space-2);
+    border: 1px solid var(--line-1); border-radius: var(--radius-m); overflow: hidden;
+  }
+  .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])):hover { border-color: var(--line-2); }
+  .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])):has(> input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])):has(> input:focus-visible) { box-shadow: var(--focus-ring); }
+  .inf-picture-options > label > svg {
+    display: block; width: calc(100% + 2 * var(--space-2)); max-width: none; height: auto;
+    margin: 0 calc(-1 * var(--space-2)) var(--space-2);
+  }
+  .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
+    float: none; position: absolute; margin: 0;
+    inset-block-start: var(--space-2); inset-inline-start: var(--space-2);
+    border-radius: 50%; background: var(--bg-1); box-shadow: 0 0 0 3px var(--bg-1);
+  }
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
     display: block; margin-top: var(--space-1);
   }
@@ -402990,6 +403014,7 @@ a:hover {
   [data-inf-tradeoff-y="3"] { grid-row: 1; } [data-inf-tradeoff-y="2"] { grid-row: 2; } [data-inf-tradeoff-y="1"] { grid-row: 3; }
   details[data-inf-tradeoff-table] { margin: var(--space-1) 0 var(--space-2); }
   textarea { width: 100%; min-height: 64px; resize: vertical; }
+  .inf-picture-options textarea { min-height: 0; field-sizing: content; padding: var(--space-1) var(--space-3); }
   /* A question's Something else row (FI3-1002): the field the bridge opens
      under it while it is picked - one line, growing to three - indented to
      the row's words, or full width under a select. */

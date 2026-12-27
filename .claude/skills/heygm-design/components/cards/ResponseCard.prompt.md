@@ -127,6 +127,7 @@ Picking another option hides the field and keeps its words, which are sent only 
 What the captain writes there counts as picked and changed, and reaches the author as the captain's own answer.
 A question whose options are the only possible answers carries `data-inf-options-only` instead, a mark for the card check that the app does not draw.
 Putting a decision away preserves its picks and unsent words without a popover; its picks also come back after a restart.
+A question picked by looking takes `fieldset.inf-picture-options`: each option a tile with a hairline `--line-1` border at `--radius-m`, its drawing edge to edge above its words, `--line-2` on hover and an `--accent` border once picked, three across and fewer when narrow, with any text field on a line of its own beneath (`docs/card-authoring.md`, "Picture options").
 The frame stylesheet dresses a plain `fieldset` as a hairline `--line-1` box at `--radius-m` with its `legend` in `--fg-1` weight 500, each radio or checkbox label a row with `--space-2` between control and text (`accent-color: --accent`, a checked row's text `--fg-1`), and a `textarea` full width under its label.
 Every ready card body is semantic HTML in a sandboxed iframe.
 The host owns the chip, title, size control, minimize corner, pager, and footer actions.

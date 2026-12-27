@@ -88,3 +88,27 @@ The page was frozen before Odile, Tomasz and Bashir were written, by an AI that 
 The older way, where the GM hands out a rough game in plain shapes, lost both its votes by a large margin and is gone.
 
 What this does not show: one run and one vote a person, people and answers made by AI, and no run of plain AI with the same questions, which would likely do well too. For the last three, asking and building were two helpers that each read the instructions, so one helper doing both should cost a little less. For the first three the tokens of asking first were not counted. The shipped page differs from the raced one in how the questions reach the person, on a card, and that card has not been raced.
+
+### 2026-12-27, questions that show pictures
+
+Typed is the page above: eight questions in words. Both sides asked first, so plain AI was not run again. Six new people were written by Claude Opus, which had not seen the pages; Claude Sonnet asked, answered and built; two Claude Opus judges a pair saw them in opposite orders. Points are out of 20, one number a judge.
+
+**Pictures alone lost all six votes.** Each question had two or three pictures and a Something else row, and the page was frozen first.
+
+| Person | Typed | Pictures alone | Votes |
+|---|---|---|---|
+| Tam, mower racing | 17, 17 | 15, 16 | typed twice, clear |
+| Samira, wedding story | 17, 17 | 17, 17 | typed twice, small |
+| Marguerite, tidal sands roguelike | 16, 16 | 16, 15 | typed twice, small |
+
+One press says less than one typed sentence, so the build knew less. The page then gave every question a box for the person's own words, was frozen again, and met three more new people.
+
+| Person | Typed | Pictures and words | Votes | Tokens, typed | Tokens, pictures and words |
+|---|---|---|---|---|---|
+| Tadeusz, racing pigeons | 18, 18 | 18, 18 | pictures twice, small | 52 | 66 |
+| Kezia, runaway trolley | 14, 15 | 16, 16 | pictures twice, small | 39 | 61 |
+| Ilse, orchard in the frost | 19, 19 | 16, 16 | typed twice, clear | 55 | 73 |
+
+**Equal games for about a third more tokens.** Pictures and words won four votes of six and 100 points to 103. By the token rules alone that is no win. Pictures stay only by the owner's choice, who asked that beginners see what they choose.
+
+What this does not show: AI people type fluent answers and lose nothing without pictures, so the gain for a beginner who cannot picture a game is untested. Tokens are thousands above an empty helper's, for asking and building as two helpers; one helper does not read its own card again, which saves about 6 on the picture side.
