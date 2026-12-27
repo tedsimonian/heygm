@@ -1,12 +1,29 @@
 import { type Json, textOf } from "@shared/editors/data";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { useRef, useState } from "react";
-import { IconButton } from "../core/IconButton";
+import { useId, useRef, useState } from "react";
+import { Button } from "../core/Button";
 import { PointMenu } from "../core/PointMenu";
-import { clamp, column, frame, type GameEdit, row, small, useRing } from "./parts";
+import {
+  clamp,
+  column,
+  frame,
+  type GameEdit,
+  type PictureReader,
+  picked,
+  row,
+  small,
+  usePicture,
+  useRing,
+} from "./parts";
 
-export type MapTile = { value: string | number; label: string; color?: string | undefined };
+export type MapTile = {
+  value: string | number;
+  label: string;
+  color?: string | undefined;
+  /** Where the game keeps the tile's own picture. */
+  picture?: string | undefined;
+};
 export type MapGridProps = {
   /** The rows: texts with one character for each tile, or lists of values. */
   value: Json | undefined;
@@ -14,10 +31,18 @@ export type MapGridProps = {
   /** The map's name, read out. */
   label?: string;
   onEdit: GameEdit;
+  readPicture?: PictureReader | undefined;
 };
 
 // Tiles with no color of their own still look apart; the tokens follow the theme.
-const SPARE = ["--bg-3", "--accent", "--ok", "--warn", "--danger", "--hot", "--captain", "--fg-3"];
+const SPARE = ["--bg-3", "--fg-3", "--hot", "--warn", "--accent", "--danger", "--captain", "--ok"];
+export const tileColor = (tiles: readonly MapTile[], n: number): string =>
+  tiles[n]?.color ?? `var(${SPARE[n % SPARE.length]})`;
+/** The lists of a map's tiles, whether a row is a text or a list. */
+export const tilesOf = (value: Json | undefined): Json[][] =>
+  (Array.isArray(value) ? value : []).map((line) =>
+    Array.isArray(line) ? line : ([...textOf(line)] as Json[]),
+  );
 
 /** One change to the map's size: a new line before the nth, or the nth line gone. */
 type Change = { line: "row" | "column"; n: number; does: "add" | "remove" };
@@ -29,10 +54,12 @@ const WORDS = {
 } as const;
 
 /** The space beside the map where the buttons of a row and a column stand, in px. */
-const EDGE = 30;
+const EDGE = 44;
+/** Half the length of the three buttons in a line, in px. */
+const HALF = 44;
 
 /** A grid to paint: a level, a room, a bag. */
-export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
+export function MapGrid({ value, tiles, label, onEdit, readPicture }: MapGridProps) {
   const [brush, setBrush] = useState(0);
   const [at, setAt] = useState({ x: 0, y: 0 });
   const [focused, setFocused] = useState(false);
@@ -40,19 +67,16 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
   const stroke = useRef<Json[][] | null>(null);
   const [drawn, setDrawn] = useState<Json[][] | null>(null);
   const svg = useRef<SVGSVGElement>(null);
-  // The tile under the pointer, whose row and column show their buttons.
-  const [over, setOver] = useState<{ x: number; y: number } | null>(null);
+  const rowsButton = useRef<HTMLButtonElement>(null);
+  const art = useId();
   // What the button under the pointer would do, shown on the map first.
   const [aim, setAim] = useState<Change | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const kept = (Array.isArray(value) ? value : []).map((line) =>
-    Array.isArray(line) ? line : ([...textOf(line)] as Json[]),
-  );
+  const kept = tilesOf(value);
   const rows = drawn ?? kept;
   const wide = Math.max(0, ...rows.map((line) => line.length));
   const words = Array.isArray(value) && value.some((line) => typeof line === "string");
   const pack = (next: Json[][]): Json => (words ? next.map((line) => line.join("")) : next);
-  const colorOf = (n: number) => tiles[n]?.color ?? `var(${SPARE[n % SPARE.length]})`;
   const indexOf = (tile: Json | undefined) => tiles.findIndex((one) => one.value === tile);
   const painted = (from: Json[][], x: number, y: number): Json[][] => {
     const tile = tiles[brush]?.value;
@@ -109,7 +133,6 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
       ),
     );
     setAim(null);
-    setOver(null);
     // The place stays on the tile it was on, wherever that tile went.
     const follow = (place: number, count: number) =>
       does === "add"
@@ -124,28 +147,40 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
   const size = clamp(Math.floor(720 / wide), 8, 36);
   return (
     <div style={{ ...column("var(--space-3)"), alignItems: "flex-start" }}>
-      <div role="radiogroup" aria-label={m.editorMapTiles()} style={row("var(--space-2)")}>
-        {tiles.map((tile, n) => (
-          <TileButton
-            key={String(tile.value)}
-            color={colorOf(n)}
-            chosen={n === brush}
-            onPress={() => setBrush(n)}
+      <div style={{ ...row("var(--space-2)"), alignSelf: "stretch" }}>
+        <div role="radiogroup" aria-label={m.editorMapTiles()} style={row("var(--space-2)")}>
+          {tiles.map((tile, n) => (
+            <TileButton
+              key={String(tile.value)}
+              color={tileColor(tiles, n)}
+              picture={tile.picture ?? ""}
+              read={readPicture}
+              chosen={n === brush}
+              onPress={() => setBrush(n)}
+            >
+              {tile.label}
+            </TileButton>
+          ))}
+        </div>
+        <span style={{ marginInlineStart: "auto" }}>
+          <Button
+            ref={rowsButton}
+            size="sm"
+            variant="secondary"
+            aria-haspopup="menu"
+            onClick={() => {
+              const box = rowsButton.current?.getBoundingClientRect();
+              if (box) setMenu({ x: box.left, y: box.bottom + 6 });
+            }}
           >
-            {tile.label}
-          </TileButton>
-        ))}
+            {m.editorMapMenu()}
+          </Button>
+        </span>
       </div>
       <div
         // The drawing's own directions, whichever way the words run.
         dir="ltr"
         style={{ position: "relative", maxWidth: "100%", padding: `${EDGE}px 0 0 ${EDGE}px` }}
-        onPointerMove={(event) => {
-          if (stroke.current || (event.target as Element).closest("[data-map-line]")) return;
-          const here = near(event);
-          if (here.x !== over?.x || here.y !== over.y) setOver(here);
-        }}
-        onPointerLeave={() => setOver(null)}
       >
         <svg
           ref={svg}
@@ -156,11 +191,12 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
           viewBox={`0 0 ${wide * 10} ${rows.length * 10}`}
           style={{
             ...frame,
-            width: wide * size,
+            borderColor: "var(--control-edge)",
+            width: wide * size + 4,
             maxWidth: "100%",
             display: "block",
             boxSizing: "border-box",
-            borderRadius: "var(--radius-xs)",
+            borderRadius: 0,
             touchAction: "none",
             cursor: "crosshair",
             outline: "none",
@@ -174,7 +210,9 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
             paint(event);
           }}
           onPointerMove={(event) => {
-            if (stroke.current) paint(event);
+            if (stroke.current) return paint(event);
+            const here = near(event);
+            if (here.x !== at.x || here.y !== at.y) setAt(here);
           }}
           onContextMenu={(event) => {
             event.preventDefault();
@@ -211,6 +249,20 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
             event.preventDefault();
           }}
         >
+          <defs>
+            {tiles.map(
+              (tile, n) =>
+                tile.picture && (
+                  <TileArt
+                    key={String(tile.value)}
+                    id={`${art}-${n}`}
+                    path={tile.picture}
+                    color={tileColor(tiles, n)}
+                    read={readPicture}
+                  />
+                ),
+            )}
+          </defs>
           {rows.map((line, y) =>
             line.map((tile, x) => {
               const n = indexOf(tile);
@@ -220,34 +272,42 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
                   key={`${x},${y}`}
                   x={x * 10}
                   y={y * 10}
-                  width="9.6"
-                  height="9.6"
-                  fill={n < 0 ? "transparent" : colorOf(n)}
+                  // A hair over its place, so no line of the ground shows between two tiles.
+                  width="10.1"
+                  height="10.1"
+                  fill={
+                    n < 0
+                      ? "transparent"
+                      : tiles[n]?.picture
+                        ? `url(#${art}-${n})`
+                        : tileColor(tiles, n)
+                  }
                   stroke={n < 0 ? "var(--danger)" : "none"}
                 />
               );
             }),
           )}
-          <rect
-            x={at.x * 10}
-            y={at.y * 10}
-            width="9.6"
-            height="9.6"
-            fill="none"
-            stroke="var(--fg-1)"
-            strokeWidth="1"
-            opacity={focused ? 1 : 0}
-          />
+          {/* Two edges, a dark and a light one, so the place shows on a tile of any color. */}
+          {[["var(--bg-0)", 2] as const, [focused ? "var(--hot)" : "var(--fg-1)", 1] as const].map(
+            ([edge, thick]) => (
+              <rect
+                key={thick}
+                x={at.x * 10}
+                y={at.y * 10}
+                width="10"
+                height="10"
+                fill="none"
+                stroke={edge}
+                strokeWidth={thick}
+              />
+            ),
+          )}
           {aim && <Aim {...aim} wide={wide} tall={rows.length} />}
         </svg>
-        {over && !drawn && (
-          <>
-            <LineButtons line="column" n={over.x} of={wide} onAim={setAim} onChange={change} />
-            <LineButtons line="row" n={over.y} of={rows.length} onAim={setAim} onChange={change} />
-          </>
-        )}
+        <LineButtons line="column" n={at.x} of={wide} onAim={setAim} onChange={change} />
+        <LineButtons line="row" n={at.y} of={rows.length} onAim={setAim} onChange={change} />
       </div>
-      <span style={{ ...small, color: "var(--fg-3)" }}>{m.editorMapHint()}</span>
+      <span style={small}>{aim ? wordsOf(aim, at) : m.editorMapHint()}</span>
       <PointMenu
         label={m.editorMapMenu()}
         at={menu}
@@ -282,6 +342,39 @@ export function MapGrid({ value, tiles, label, onEdit }: MapGridProps) {
   );
 }
 
+/** What the button under the pointer would do. */
+const wordsOf = ({ line, n, does }: Change, at: { x: number; y: number }): string =>
+  WORDS[line][does === "remove" ? 2 : n > (line === "row" ? at.y : at.x) ? 1 : 0]();
+
+/** A tile's own picture, over its color until the game's file is read. */
+function TileArt({
+  id,
+  path,
+  color,
+  read,
+}: {
+  id: string;
+  path: string;
+  color: string;
+  read: PictureReader | undefined;
+}) {
+  const url = usePicture(path, read);
+  return (
+    <pattern id={id} width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill={color} />
+      {url && (
+        <image
+          href={url}
+          width="10"
+          height="10"
+          preserveAspectRatio="none"
+          style={{ imageRendering: "pixelated" }}
+        />
+      )}
+    </pattern>
+  );
+}
+
 /** Where a new line would come, or the line that would go. */
 function Aim({ line, n, does, wide, tall }: Change & { wide: number; tall: number }) {
   const thick = does === "add" ? 2 : 10;
@@ -293,14 +386,14 @@ function Aim({ line, n, does, wide, tall }: Change & { wide: number; tall: numbe
       y={across ? 0 : from}
       width={across ? thick : wide * 10}
       height={across ? tall * 10 : thick}
-      fill={does === "add" ? "var(--accent)" : "var(--danger)"}
+      fill={does === "add" ? "var(--hot)" : "var(--danger)"}
       opacity={does === "add" ? 1 : 0.45}
       style={{ pointerEvents: "none" }}
     />
   );
 }
 
-/** The + − + beside the row or column under the pointer. The keyboard has the same in the menu. */
+/** The + − + beside the row or column the hand was on last. The keyboard has the same in the menu. */
 function LineButtons({
   line,
   n,
@@ -321,55 +414,107 @@ function LineButtons({
     [remove(), { line, n, does: "remove" }],
     [after(), { line, n: n + 1, does: "add" }],
   ];
-  // The middle of the line, on the part of the box the map fills.
-  // Held off the corner, where a row's buttons and a column's would lie on each other.
-  const middle = `max(${EDGE + 40}px, calc(${EDGE}px + (100% - ${EDGE}px) * ${(n + 0.5) / of}))`;
+  // The middle of the line, on the part of the box the map fills, held off
+  // the corner, where a row's buttons and a column's would lie on each other.
+  const middle = `max(${EDGE + HALF}px, calc(${EDGE}px + (100% - ${EDGE}px) * ${(n + 0.5) / of}))`;
   return (
     <span
       data-map-line={line}
       style={{
         ...frame,
         position: "absolute",
+        zIndex: 1,
         display: "flex",
+        overflow: "hidden",
         flexDirection: across ? "row" : "column",
-        borderRadius: "var(--radius-pill)",
+        borderRadius: "var(--radius-s)",
+        borderColor: "var(--control-edge)",
         background: "var(--bg-2)",
         ...(across
-          ? { top: 0, left: middle, transform: "translateX(-50%)" }
-          : { left: 0, top: middle, transform: "translateY(-50%)" }),
+          ? { top: 4, left: middle, transform: "translateX(-50%)" }
+          : { left: 4, top: middle, transform: "translateY(-50%)" }),
       }}
     >
       {changes.map(([label, change]) => (
-        <IconButton
+        <LineButton
           key={label}
           label={label}
-          size={24}
-          tabIndex={-1}
-          tone={change.does === "remove" ? "danger" : "accent"}
-          disabled={change.does === "remove" && of < 2}
-          onPointerEnter={() => onAim(change)}
-          onPointerLeave={() => onAim(null)}
-          onClick={() => onChange(change)}
-        >
-          {change.does === "add" ? "+" : "−"}
-        </IconButton>
+          removes={change.does === "remove"}
+          off={change.does === "remove" && of < 2}
+          onAim={(on) => onAim(on ? change : null)}
+          onPress={() => onChange(change)}
+        />
       ))}
     </span>
   );
 }
 
+/** Its words show under the map while the hand is on it. */
+function LineButton({
+  label,
+  removes,
+  off,
+  onAim,
+  onPress,
+}: {
+  label: string;
+  removes: boolean;
+  off: boolean;
+  onAim: (on: boolean) => void;
+  onPress: () => void;
+}) {
+  const [over, setOver] = useState(false);
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-label={label}
+      disabled={off}
+      onPointerEnter={() => {
+        setOver(true);
+        onAim(true);
+      }}
+      onPointerLeave={() => {
+        setOver(false);
+        onAim(false);
+      }}
+      onClick={onPress}
+      style={{
+        width: 28,
+        height: 28,
+        padding: 0,
+        border: "none",
+        background: over && !off ? "var(--bg-3)" : "none",
+        color: removes ? "var(--danger)" : "var(--fg-1)",
+        fontFamily: "inherit",
+        fontSize: "var(--text-lg)",
+        lineHeight: 1,
+        opacity: off ? 0.45 : 1,
+        cursor: off ? "default" : "pointer",
+      }}
+    >
+      {removes ? "−" : "+"}
+    </button>
+  );
+}
+
 function TileButton({
   color,
+  picture,
+  read,
   chosen,
   onPress,
   children,
 }: {
   color: string;
+  picture: string;
+  read: PictureReader | undefined;
   chosen: boolean;
   onPress: () => void;
   children: React.ReactNode;
 }) {
-  const { ring, ...focus } = useRing();
+  const { ring, lit, ...focus } = useRing();
+  const url = usePicture(picture, read);
   return (
     // biome-ignore lint/a11y/useSemanticElements: a swatch and its name, pressed as one
     <button
@@ -381,18 +526,24 @@ function TileButton({
       style={{
         ...frame,
         ...row("var(--space-2)"),
-        borderColor: chosen ? "var(--accent)" : "var(--line-1)",
-        background: chosen ? "var(--accent-dim)" : "var(--bg-1)",
-        padding: "var(--space-1) var(--space-3)",
+        ...(chosen ? picked : {}),
+        minHeight: 36,
+        padding: "0 var(--space-3)",
         color: "var(--fg-1)",
         font: "inherit",
         cursor: "pointer",
-        ...ring,
+        ...(lit ? ring : {}),
       }}
     >
       <span
         aria-hidden="true"
-        style={{ width: 14, height: 14, borderRadius: 2, background: color }}
+        style={{
+          width: 20,
+          height: 20,
+          borderRadius: "var(--radius-xs)",
+          background: url ? `${color} url("${url}") 0 0 / 100% 100%` : color,
+          imageRendering: "pixelated",
+        }}
       />
       {children}
     </button>

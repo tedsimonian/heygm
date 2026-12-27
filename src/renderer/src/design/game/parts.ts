@@ -45,17 +45,59 @@ export const row = (gap: string): CSSProperties => ({
 export const small: CSSProperties = { fontSize: "var(--text-sm)", color: "var(--fg-2)" };
 export const frame: CSSProperties = {
   background: "var(--bg-1)",
-  border: "1px solid var(--line-1)",
+  border: "2px solid var(--control-line)",
   borderRadius: "var(--radius-m)",
+};
+/** The fields of the one that is picked, beside all of them. */
+export const details: CSSProperties = {
+  ...column("var(--space-4)"),
+  boxSizing: "border-box",
+  flex: "1 1 290px",
+  maxWidth: 360,
+  padding: "var(--space-4)",
+  alignSelf: "start",
+  background: "var(--bg-2)",
+  border: "2px solid var(--control-line)",
+  borderRadius: "var(--radius-l)",
+};
+/** A part that stands on its own among others: a curve, a drop table. */
+export const section: CSSProperties = {
+  ...column("var(--space-3)"),
+  boxSizing: "border-box",
+  padding: "var(--space-4)",
+  background: "var(--bg-1)",
+  border: "2px solid var(--control-line)",
+  borderRadius: "var(--radius-l)",
+};
+/** A set of fields under its own name, inside the details. */
+export const group: CSSProperties = {
+  ...column("var(--space-3)"),
+  borderTop: "2px solid var(--control-line)",
+  paddingTop: "var(--space-3)",
+};
+export const heading: CSSProperties = {
+  margin: 0,
+  fontFamily: "var(--font-title)",
+  fontVariantLigatures: "none",
+  fontSize: "var(--text-lg)",
+  lineHeight: "var(--leading-tight)",
+  fontWeight: "var(--weight-title)",
+};
+/** The edge of the one that is picked or taken; words or a pressed state say it too. */
+export const picked: CSSProperties = {
+  borderColor: "var(--accent)",
+  boxShadow: "0 0 0 2px var(--accent)",
 };
 /** Sets its ring from its own focus, since a panel's page has no stylesheet of ours. */
 export function useRing(): {
   ring: CSSProperties;
+  lit: boolean;
   onFocus: (event: React.FocusEvent) => void;
   onBlur: () => void;
 } {
   const [lit, setLit] = useState(false);
   return {
+    lit,
     ring: { outline: "none", boxShadow: lit ? "var(--focus-ring)" : "none" },
     onFocus: (event) => setLit(event.target.matches(":focus-visible")),
     onBlur: () => setLit(false),

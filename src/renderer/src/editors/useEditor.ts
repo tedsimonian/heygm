@@ -22,13 +22,17 @@ export type EditorTrouble =
   /** A helper changed the same thing in the game meanwhile; the person picks whose stands. */
   { kind: "moved" } | { kind: "failed"; why: string };
 
+/** The data at one moment, and how many changes it is away from the game. */
+type Step = { data: EditorData; count: number };
 type Live = {
   /** What the game's files held when last read. */
   saved: EditorData;
   /** What the person sees: `saved` with their changes. */
   data: EditorData;
-  undo: EditorData[];
-  redo: EditorData[];
+  /** How many changes the person made since the last save. */
+  count: number;
+  undo: Step[];
+  redo: Step[];
   /** The place edited last, and when: more typing there is the same step. */
   last: { at: string; when: number } | null;
   /** The game's newer files, while the person has not picked. */
@@ -46,10 +50,10 @@ export function useEditor(repoId: string, id: string) {
   const [view, setView] = useState<EditorView | null>(null);
   const [trouble, setTrouble] = useState<EditorTrouble | null>(null);
   const [, draw] = useState(0);
-  const [savedOnce, setSavedOnce] = useState(false);
   const live = useRef<Live>({
     saved: {},
     data: {},
+    count: 0,
     undo: [],
     redo: [],
     last: null,
@@ -64,7 +68,8 @@ export function useEditor(repoId: string, id: string) {
     clearTimeout(timer.current);
     // Left before its files were read, it says nothing about what was unsaved.
     if (!read.current) return;
-    keepDraft(key, editsBetween(live.current.saved, live.current.data));
+    const { saved, data, count } = live.current;
+    keepDraft(key, { edits: editsBetween(saved, data), count });
   }, [key]);
   /** Takes the next state in, draws it, and keeps the draft once the hand rests. */
   const now = useCallback(
@@ -108,9 +113,14 @@ export function useEditor(repoId: string, id: string) {
     try {
       const next = await window.heygm.game.editor(repoId, id);
       const from = editedOf(next);
-      const edits = draftOf(key);
+      const { edits, count } = draftOf(key);
+      live.current.count = count;
       const fits = withEdits(from, edits);
-      if (fits) return adopt(next, fits as EditorData);
+      if (fits) {
+        setTrouble(null);
+        adopt(next, fits as EditorData);
+        return;
+      }
       // What they saw is each edit's own `was`, so the draft stands as if on those files.
       const was = edits.reduce<Json>(
         (held, { at, was: seen }) => withValue(held, at, seen) ?? held,
@@ -128,10 +138,11 @@ export function useEditor(repoId: string, id: string) {
     }
   }, [repoId, id, key, adopt, now]);
 
-  const save = useCallback(async () => {
+  /** Whether it is in the game now. */
+  const save = useCallback(async (): Promise<boolean> => {
     const { saved, data: sent, saving } = live.current;
     const edits = editsBetween(saved, sent);
-    if (saving || edits.length === 0) return;
+    if (saving || edits.length === 0) return false;
     now({ saving: true, last: null });
     try {
       const answer = await window.heygm.game.saveEditor({ repoId, id, edits });
@@ -140,11 +151,16 @@ export function useEditor(repoId: string, id: string) {
         const since = editsBetween(sent, live.current.data);
         const after = editedOf(answer.view);
         const steps = live.current;
-        const kept = sameValue(after, sent) ? { undo: steps.undo, redo: steps.redo } : {};
+        // A step back from here is one change away from the game again, two steps are two.
+        const away = (list: Step[]) =>
+          list.map(({ data }, n) => ({ data, count: list.length - n }));
+        const kept = sameValue(after, sent)
+          ? { undo: away(steps.undo), redo: away(steps.redo) }
+          : {};
         adopt(answer.view, withEditsOver(sent, after, since) as EditorData);
-        now(kept);
+        now({ ...kept, count: since.length > 0 ? 1 : 0 });
         setTrouble(null);
-        setSavedOnce(true);
+        return true;
       } else {
         now({ newer: answer.view });
         setTrouble({ kind: "moved" });
@@ -155,30 +171,36 @@ export function useEditor(repoId: string, id: string) {
       now({ saving: false });
       keep();
     }
+    return false;
   }, [repoId, id, adopt, now, keep]);
 
   /** After a helper changed the same thing: the person's changes go over the game's files as they are now. */
-  const keepMine = useCallback(() => {
+  const keepMine = useCallback(async () => {
     const { newer, saved, data } = live.current;
-    if (!newer) return;
+    if (!newer) return false;
     adopt(newer, withEditsOver(saved, editedOf(newer), editsBetween(saved, data)) as EditorData);
     setTrouble(null);
-    void save();
+    return save();
   }, [adopt, save]);
+
+  /** Leaves the question open for later: the next Save asks it again. */
+  const later = useCallback(() => setTrouble(null), []);
 
   /** Drops what is unsaved, and shows what the game holds. */
   const discard = useCallback(() => {
-    const { newer, saved, data, undo } = live.current;
+    const { newer, saved, data, count, undo } = live.current;
     setTrouble(null);
-    if (newer) adopt(newer);
     // One step, so a discard by mistake can be undone.
-    else now({ data: saved, undo: [...undo, data].slice(-STEPS_MAX), redo: [], last: null });
+    const back = [...undo, { data, count }].slice(-STEPS_MAX);
+    if (newer) adopt(newer);
+    else now({ data: saved, undo: back, redo: [], last: null });
+    now({ count: 0 });
   }, [adopt, now]);
 
   const together = useRef(false);
   const edit = useCallback(
     (at: string[], value: Json | undefined) => {
-      const { data, undo, last } = live.current;
+      const { data, count, undo, last } = live.current;
       const next = withValue(data, at, value);
       if (next === null || sameValue(next, data)) return;
       const place = at.join("/");
@@ -187,7 +209,8 @@ export function useEditor(repoId: string, id: string) {
       const same = undo.length > 0 && (together.current || typing);
       now({
         data: next as EditorData,
-        undo: same ? undo : [...undo, data].slice(-STEPS_MAX),
+        count: same ? Math.max(1, count) : count + 1,
+        undo: same ? undo : [...undo, { data, count }].slice(-STEPS_MAX),
         redo: [],
         last: { at: place, when: Date.now() },
       });
@@ -200,13 +223,14 @@ export function useEditor(repoId: string, id: string) {
   );
   const step = useCallback(
     (from: "undo" | "redo", to: "undo" | "redo") => {
-      const data = live.current[from].at(-1);
-      if (!data) return;
+      const step = live.current[from].at(-1);
+      const { data, count } = live.current;
+      if (!step) return;
       now({
-        data,
+        ...step,
         last: null,
         [from]: live.current[from].slice(0, -1),
-        [to]: [...live.current[to], live.current.data],
+        [to]: [...live.current[to], { data, count }],
       });
     },
     [now],
@@ -226,7 +250,7 @@ export function useEditor(repoId: string, id: string) {
     };
   }, [start, look, keep]);
 
-  const { saved, data, undo, redo, saving } = live.current;
+  const { saved, data, count, newer, undo, redo, saving } = live.current;
   const files = useMemo(() => {
     const { [EDITOR_FILE]: _own, ...rest } = data;
     return rest as EditorData;
@@ -238,8 +262,12 @@ export function useEditor(repoId: string, id: string) {
     data: files,
     trouble,
     saving,
-    unsaved: !sameValue(saved, data),
-    savedOnce,
+    /** How many changes are not in the game yet. */
+    unsaved: sameValue(saved, data) ? 0 : Math.max(1, count),
+    /** What the question is about, while a helper changed the same thing. */
+    clash: trouble?.kind === "moved" && newer ? { saved, data, newer: editedOf(newer) } : null,
+    again: start,
+    later,
     edit,
     save,
     keepMine,

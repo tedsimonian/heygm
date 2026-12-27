@@ -66,11 +66,11 @@ Table {items: @path, name: string, fields: [Field]}
 SkillTree {nodes: @path, name: string, fields: [Field], x?: string = x, y?: string = y, links?: string = links, oneWay?: boolean = false, cost?: string, start?: string, size?: string, picture?: string, totals?: [{key: string, label: string}]}
   Points joined by lines: a passive tree, a level-up tree, a tech tree. Move, join, add and edit points, or try a build. links holds the ids a point is joined to, on either side; with oneWay a line leads only from the point that names it. start marks where a build begins (true). size is 1 to 3. totals adds up number fields of the points taken.
 Curve {points: @path, label: string, y?: string, step?: string, min?: number = 0, max?: number, round?: boolean = true}
-  One number for each step, drawn as a line to drag: experience per level, enemy health per wave. points is a list of numbers, or of records with y as the number's key. step names one step, such as Level.
+  One number for each step, drawn as bars to drag: experience per level, enemy health per wave. points is a list of numbers, or of records with y as the number's key. step names one step, such as Level. It has its own frame and heading, so it needs no Card.
 Chances {items: @path, name: string, weight?: string = weight}
-  A drop table: each item's weight, its real chance, and a test of many drops.
-MapGrid {rows: @path, tiles: [{value: string|number, label: string, color?: string}]}
-  A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists.
+  A drop table: each item's weight, its real chance, and a test of many drops. It has its own frame and heading, so it needs no Card.
+MapGrid {rows: @path, tiles: [{value: string|number, label: string, color?: string, picture?: string}]}
+  A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.
 Field {key: string, label: string, kind?: text|long|number|yesno|choice|tags|picture = text, min?: number, max?: number, step?: number, unit?: string, options?: [{label: string, value: string|number|boolean}], optional?: boolean}
   With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.
 ```

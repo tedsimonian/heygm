@@ -1,7 +1,13 @@
 {
+  "editorsAll": "全部编辑器",
+  "editorsAllBody": "点一个来修改你的游戏。",
+  "editorsAskHint": "商店和价格",
   "editorsAskOne": "请 GM 做一个编辑器",
-  "editorsAskWords": "做一个编辑器，让我可以查看和修改：",
-  "editorsEmptyBody": "编辑器是 GM 为游戏某一部分制作的界面，例如能力、商店或升级。你在上面点击、拖动和输入，按下“保存”后，游戏会随之改变。",
+  "editorsAskTitle": "你想亲手修改什么？",
+  "editorsAskWords": "为这个做一个编辑器：{words}",
+  "editorsAsked": "GM 收到了。新编辑器做好后会出现在这里。",
+  "editorsEmptyBody": "编辑器是为游戏某一部分制作的界面，例如法术、天赋树或地图。你点击和拖动，保存后游戏就会改变。",
+  "editorsEmptyHow": "当游戏里有值得亲手修改的东西时，GM 会做一个。你也可以主动要一个。",
   "editorsEmptyTitle": "还没有编辑器",
   "editorsHere": "编辑器已打开",
   "editorsTitle": "编辑器"

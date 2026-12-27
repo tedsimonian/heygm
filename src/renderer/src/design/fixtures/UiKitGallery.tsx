@@ -347,7 +347,7 @@ export function UiKitGallery() {
         <GameField field={{ label: "Name" }} value="Spark" onChange={NO_EDIT} />
       </Item>
       <Item name="GameRecord">
-        <GameRecord fields={DAMAGE} value={{ damage: 4 }} onEdit={NO_EDIT} />
+        <GameRecord name="Spark" fields={DAMAGE} value={{ damage: 4 }} onEdit={NO_EDIT} />
       </Item>
       <Item name="GameSlider">
         <GameSlider label="Speed" value={4} min={0} max={10} onChange={NO_EDIT} />

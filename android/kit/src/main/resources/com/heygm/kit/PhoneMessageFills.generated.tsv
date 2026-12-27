@@ -2355,13 +2355,29 @@ draftOnlyUnavailable
 draftOnlyUnknown		
 draftOnlyUnsupported		
 editorAdd		
+editorAgain		
 editorAll		
+editorAllOf	name	
 editorAllTogether	count,total	
+editorAskFailed		
 editorAskGm		
-editorAskWords	editor,game	
+editorAskHint		
+editorAskLabel		
+editorAskSend		
+editorAskTitle	editor	
+editorAskWords	editor,game,words	
+editorAsked		
+editorBack		
 editorChance		
+editorChanceAlways		
+editorChanceMostly		
+editorChanceNever		
+editorChances		
 editorChancesHint		
-editorClose		
+editorClashMine		
+editorClashMore		
+editorClashNothing		
+editorClashTheirs		
 editorCopy		
 editorCurveAdd	step	
 editorCurveFirst	step,value	
@@ -2370,9 +2386,12 @@ editorCurveLess	before,change,step,value
 editorCurveMore	before,change,step,value	
 editorDataUnreadable	path	
 editorDiscard		
+editorDiscarded		
+editorDone		
 editorDropTest	count	
-editorDropped		
+editorDroppedCount	count	
 editorEditRefused		
+editorFilter		
 editorFind		
 editorFix		
 editorFixWords	editor,game,problems	
@@ -2381,6 +2400,7 @@ editorKindChoice
 editorKindNumber		
 editorKindText		
 editorKindYesNo		
+editorLess	name	
 editorLoadFailed		
 editorMap		
 editorMapCell	column,row,tile	
@@ -2393,60 +2413,99 @@ editorMapRowAbove
 editorMapRowBelow		
 editorMapRowRemove		
 editorMapTiles		
+editorMore	name	
 editorMoved		
 editorMovedMine		
 editorMovedTheirs		
+editorMovedTitle		
 editorName		
 editorNew		
+editorNo		
+editorNotInGame	count	count
 editorNothingFound		
 editorNothingYet		
 editorOneIn	count	
+editorPickOne		
 editorProblem		
+editorProblemWhy		
+editorProperties		
+editorPropertiesEdit		
+editorPropertiesNone		
 editorPropertyAdd		
 editorPropertyAddHint		
+editorPropertyFor		
+editorPropertyForAll		
+editorPropertyForNone		
+editorPropertyForOne	name	
 editorPropertyKind		
-editorPropertyMenu	name	
 editorPropertyName		
 editorPropertyNameHint		
+editorPropertyNameNeeded		
+editorPropertyNameOf	name	
 editorPropertyNeeded		
 editorPropertyOff		
 editorPropertyOptional		
 editorPropertyOptions		
+editorPropertyOptionsNeeded		
 editorPropertyRemove		
-editorPropertyRename		
+editorPropertyRemoveOne	name	
+editorPropertyTurnOffFor	name	
+editorPropertyTurnOn		
+editorPropertyTurnOnFor	name	
+editorPropertyTwice		
 editorPropertyUnit		
+editorPropertyUsedBy	all,count	
 editorPropertyUses	name	
 editorRedo		
 editorRemove		
 editorRemoveOne	name	
+editorSame		
 editorSave		
+editorSaveCount	count	count
 editorSaveFailed		
-editorSaved		
+editorSaved	count	count
 editorSaving		
+editorTableHint		
 editorTagsHint		
+editorTheirs		
 editorTreeClear		
 editorTreeDot		
 editorTreeEdit		
 editorTreeHint		
-editorTreeJoinHint		
+editorTreeJoin		
 editorTreeJoinPick		
+editorTreeJoinStop		
 editorTreeJoined		
 editorTreeMode		
 editorTreePart		
 editorTreePartFrom	name	
 editorTreePoints	count	
+editorTreeStart		
 editorTreeTry		
 editorTreeTryHint		
 editorUndo		
 editorUnreadable		
-editorUnsaved		
+editorUnsaved	count	count
+editorView		
+editorViewCards		
+editorViewTable		
 editorWeight		
+editorWontOpen		
+editorWontOpenBody		
+editorWontOpenTitle	editor	
+editorYes		
 editorZoomAll		
 editorZoomIn		
 editorZoomOut		
+editorsAll		
+editorsAllBody		
+editorsAskHint		
 editorsAskOne		
-editorsAskWords		
+editorsAskTitle		
+editorsAskWords	words	
+editorsAsked		
 editorsEmptyBody		
+editorsEmptyHow		
 editorsEmptyTitle		
 editorsHere		
 editorsTitle		

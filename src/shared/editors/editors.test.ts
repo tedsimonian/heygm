@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changeLines } from "./changes";
+import { changeLines, clashesOf } from "./changes";
 import {
   editsBetween,
   entriesOf,
@@ -270,6 +270,35 @@ describe("what a helper hears", () => {
       'added Frost (c): {"id":"c","name":"Frost","x":1,"y":1,"links":["b"],"cost":1}',
       "moved on the editor: Iron skin",
       "perLevel: 1 → 2",
+    ]);
+  });
+});
+
+const copied = () =>
+  structuredClone(data) as {
+    tree: { perLevel: number; nodes: [JsonObject, JsonObject] };
+  };
+describe("whose change stays", () => {
+  it("names only what both changed, by the words on the editor, wherever the record is now", () => {
+    const [mine, theirs] = [copied(), copied()];
+    mine.tree.perLevel = 2;
+    mine.tree.nodes[1].damage = 5;
+    mine.tree.nodes[1].cost = 3;
+    theirs.tree.perLevel = 4;
+    theirs.tree.nodes[1].damage = 9;
+    theirs.tree.nodes.reverse();
+    expect(clashesOf(editorOf(tree), data, mine, theirs)).toEqual([
+      { name: "", label: "Points per level", mine: 2, theirs: 4 },
+      { name: "Iron skin", label: "Damage", mine: 5, theirs: 9 },
+    ]);
+  });
+
+  it("says so when a helper took the record out", () => {
+    const [mine, theirs] = [copied(), copied()];
+    mine.tree.nodes[1].damage = 5;
+    theirs.tree.nodes.pop();
+    expect(clashesOf(editorOf(tree), data, mine, theirs)).toEqual([
+      { name: "Iron skin", label: "Damage", mine: 5, theirs: undefined },
     ]);
   });
 });

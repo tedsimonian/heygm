@@ -1,5 +1,6 @@
 import {
   entriesOf,
+  firstValue,
   type Json,
   placeOf,
   textOf,
@@ -13,9 +14,9 @@ import { useState } from "react";
 import { Button } from "../core/Button";
 import { IconButton } from "../core/IconButton";
 import { blankRecord } from "./Collection";
-import { GameField, mayLack, UsesProperty } from "./GameField";
-import { AddProperty, type PropertyEdits, PropertyMenu, RenameProperty } from "./Properties";
-import { column, type GameEdit, row, small, useRing } from "./parts";
+import { GameField, mayLack } from "./GameField";
+import { PropertyButtons, type PropertyEdits } from "./Properties";
+import { column, frame, type GameEdit, row, small, useRing } from "./parts";
 
 export type GameTableProps = {
   value: Json | undefined;
@@ -24,20 +25,21 @@ export type GameTableProps = {
   fields: readonly Field[];
   onEdit: GameEdit;
   properties?: PropertyEdits | undefined;
+  /** The ids to show, for an owner that searches and adds by itself. */
+  only?: ReadonlySet<string>;
 };
 
 type Order = { key: string; down: boolean };
 
 /** Many of one kind as a sheet, to compare and edit numbers side by side. */
-export function GameTable({ value, name, fields, onEdit, properties }: GameTableProps) {
-  const [renaming, setRenaming] = useState<string | null>(null);
+export function GameTable({ value, name, fields, onEdit, properties, only }: GameTableProps) {
   const [order, setOrder] = useState<{ by: Order; ids: string[] } | null>(null);
   const entries = entriesOf(value);
   // The order is taken once, on the press: a row never jumps away from under the typing.
   const place = new Map(order?.ids.map((id, n) => [id, n]));
-  const rows = order
-    ? [...entries].sort((a, b) => (place.get(a.id) ?? 1e9) - (place.get(b.id) ?? 1e9))
-    : entries;
+  const rows = entries
+    .filter(({ id }) => only?.has(id) ?? true)
+    .sort((a, b) => (order ? (place.get(a.id) ?? 1e9) - (place.get(b.id) ?? 1e9) : 0));
   const sortBy = (key: string) => {
     const down = order?.by.key === key && !order.by.down;
     const held = (entry: (typeof entries)[number]) => valueAt(entry.value, placeOf(key));
@@ -52,10 +54,11 @@ export function GameTable({ value, name, fields, onEdit, properties }: GameTable
   const columns: Field[] = fields.some(({ key }) => key === name)
     ? [...fields]
     : [{ key: name, label: m.editorName(), kind: "text" }, ...fields];
+  const line = "2px solid var(--control-line)";
   return (
     <div style={{ ...column("var(--space-3)"), alignItems: "flex-start" }}>
-      <div style={{ maxWidth: "100%", overflowX: "auto" }}>
-        <table style={{ borderCollapse: "separate", borderSpacing: "var(--space-1)" }}>
+      <div style={{ ...frame, boxSizing: "border-box", maxWidth: "100%", overflowX: "auto" }}>
+        <table style={{ borderCollapse: "collapse" }}>
           <thead>
             <tr>
               {columns.map((field) => (
@@ -69,106 +72,108 @@ export function GameTable({ value, name, fields, onEdit, properties }: GameTable
                         : "ascending"
                       : undefined
                   }
-                  style={{ textAlign: "start", fontWeight: 500 }}
+                  style={{ padding: 0, background: "var(--bg-3)", textAlign: "start" }}
                 >
-                  {properties && renaming === field.key ? (
-                    <RenameProperty
-                      field={field}
-                      properties={properties}
-                      onDone={() => setRenaming(null)}
-                    />
-                  ) : (
-                    <span style={{ ...row("0px"), flexWrap: "nowrap" }}>
-                      <SortButton
-                        mark={order?.by.key === field.key ? (order.by.down ? "↓" : "↑") : ""}
-                        onPress={() => sortBy(field.key)}
-                      >
-                        {field.label}
-                        {field.unit ? ` (${field.unit})` : ""}
-                      </SortButton>
-                      {properties && fields.includes(field) && (
-                        <PropertyMenu
-                          field={field}
-                          properties={properties}
-                          last={fields.length === 1}
-                          onRename={() => setRenaming(field.key)}
-                        />
-                      )}
-                    </span>
-                  )}
+                  <SortButton
+                    mark={order?.by.key === field.key ? (order.by.down ? "▼" : "▲") : ""}
+                    onPress={() => sortBy(field.key)}
+                  >
+                    {field.label}
+                    {field.unit ? ` (${field.unit})` : ""}
+                  </SortButton>
                 </th>
               ))}
-              <td />
+              {!only && <td style={{ background: "var(--bg-3)" }} />}
             </tr>
           </thead>
           <tbody>
-            {rows.map((entry) => (
-              <tr key={entry.id}>
-                {columns.map((field) => {
-                  const at = placeOf(field.key);
-                  const called = textOf(valueAt(entry.value, placeOf(name))) || entry.id;
-                  const held = valueAt(entry.value, at);
-                  const edit: GameEdit = (to, now) => onEdit([entry.key, ...to], now);
-                  return (
-                    <td
-                      key={field.key}
-                      style={{
-                        minWidth: field.kind === "number" ? 92 : field.kind === "yesno" ? 40 : 150,
-                      }}
-                    >
-                      <span style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
-                        {mayLack(field) && (
-                          <UsesProperty
-                            field={field}
-                            of={called}
-                            value={held}
-                            at={at}
-                            onEdit={edit}
-                          />
+            {rows.map((entry) => {
+              const called = textOf(valueAt(entry.value, placeOf(name))) || entry.id;
+              return (
+                <tr key={entry.id}>
+                  {columns.map((field) => {
+                    const at = placeOf(field.key);
+                    const held = valueAt(entry.value, at);
+                    const label = `${called}, ${field.label}`;
+                    return (
+                      <td
+                        key={field.key}
+                        style={{
+                          borderTop: line,
+                          padding: field.kind === "yesno" ? "2px var(--space-3)" : 2,
+                          minWidth:
+                            field.kind === "number" ? 84 : field.kind === "yesno" ? 40 : 150,
+                        }}
+                      >
+                        {mayLack(field) && held === undefined ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            aria-label={m.editorPropertyTurnOnFor({ name: label })}
+                            onClick={() => onEdit([entry.key, ...at], firstValue(field))}
+                          >
+                            {m.editorPropertyTurnOn()}
+                          </Button>
+                        ) : (
+                          <span style={{ ...row("0px"), flexWrap: "nowrap" }}>
+                            <GameField
+                              bare
+                              field={{ ...field, label }}
+                              value={held}
+                              onChange={(now) => onEdit([entry.key, ...at], now)}
+                            />
+                            {mayLack(field) && (
+                              <IconButton
+                                label={m.editorPropertyTurnOffFor({ name: label })}
+                                size={28}
+                                tone="quiet"
+                                onClick={() => onEdit([entry.key, ...at], undefined)}
+                              >
+                                ×
+                              </IconButton>
+                            )}
+                          </span>
                         )}
-                        {!(mayLack(field) && held === undefined) && (
-                          <GameField
-                            bare
-                            field={{ ...field, label: `${called}, ${field.label}` }}
-                            value={held}
-                            onChange={(now) => edit(at, now)}
-                          />
-                        )}
-                      </span>
+                      </td>
+                    );
+                  })}
+                  {!only && (
+                    <td style={{ borderTop: line, padding: 2 }}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label={m.editorRemoveOne({ name: called })}
+                        onClick={() => onEdit([], withoutEntry(value, entry.key))}
+                      >
+                        {m.editorRemove()}
+                      </Button>
                     </td>
-                  );
-                })}
-                <td>
-                  <IconButton
-                    label={m.editorRemoveOne({
-                      name: textOf(valueAt(entry.value, placeOf(name))) || entry.id,
-                    })}
-                    size={28}
-                    tone="quiet"
-                    onClick={() => onEdit([], withoutEntry(value, entry.key))}
-                  >
-                    ×
-                  </IconButton>
-                </td>
-              </tr>
-            ))}
+                  )}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
-        {entries.length === 0 && <p style={small}>{m.editorNothingYet()}</p>}
       </div>
-      <Button
-        size="sm"
-        variant="secondary"
-        onClick={() => onEdit([], withEntry(value, blankRecord(value, name)).data)}
-      >
-        {m.editorAdd()}
-      </Button>
-      {properties && (
-        <AddProperty
-          properties={properties}
-          taken={[...new Set(entries.flatMap((entry) => Object.keys(entry.value)))]}
-        />
-      )}
+      <span style={small}>
+        {rows.length > 0
+          ? m.editorTableHint()
+          : entries.length > 0
+            ? m.editorNothingFound()
+            : m.editorNothingYet()}
+      </span>
+      <div style={row("var(--space-2)")}>
+        {!only && (
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => onEdit([], withEntry(value, blankRecord(value, name, fields)).data)}
+          >
+            {m.editorAdd()}
+          </Button>
+        )}
+        {properties && <PropertyButtons fields={fields} properties={properties} />}
+      </div>
     </div>
   );
 }
@@ -190,12 +195,16 @@ function SortButton({
       {...focus}
       style={{
         ...small,
+        color: "var(--fg-1)",
         fontFamily: "inherit",
-        fontWeight: 500,
+        fontWeight: 600,
         background: "transparent",
         border: "none",
-        borderRadius: "var(--radius-xs)",
-        padding: "var(--space-1) var(--space-2)",
+        borderRadius: "var(--radius-s)",
+        width: "100%",
+        minHeight: 40,
+        padding: "0 var(--space-3)",
+        textAlign: "start",
         cursor: "pointer",
         whiteSpace: "nowrap",
         ...ring,

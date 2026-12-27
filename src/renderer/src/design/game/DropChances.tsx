@@ -13,11 +13,10 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../core/Button";
-import { IconButton } from "../core/IconButton";
 import { Input } from "../core/Input";
+import { NumberInput } from "../core/NumberStepper";
 import { blankRecord } from "./Collection";
-import { NumberBox } from "./GameField";
-import { clamp, column, type GameEdit, row, small, written } from "./parts";
+import { type GameEdit, heading, roundStep, row, section, small, written } from "./parts";
 
 export type DropChancesProps = {
   value: Json | undefined;
@@ -30,7 +29,7 @@ export type DropChancesProps = {
 
 const DROPS = 1000;
 
-/** A drop table: each thing's weight, its real chance, and a test of many drops. */
+/** A drop table: how often each thing drops, by sliding or typing, its real chance, and a test of many drops. */
 export function DropChances({ value, name, weight = "weight", onEdit }: DropChancesProps) {
   const at = placeOf(weight);
   const things = entriesOf(value).map((entry) => ({
@@ -39,6 +38,10 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
     weight: Math.max(0, numberOf(valueAt(entry.value, at))),
   }));
   const all = things.reduce((sum, thing) => sum + thing.weight, 0);
+  // The slider's end holds still under a drag, or the biggest one would run from the hand.
+  const [held, setHeld] = useState<number | null>(null);
+  const most = held ?? roundStep(Math.max(1, ...things.map((thing) => thing.weight)));
+  const fine = roundStep(most / 200);
   const [tried, setTried] = useState<Record<string, number> | null>(null);
   const tryDrops = () => {
     const counts: Record<string, number> = {};
@@ -61,121 +64,94 @@ export function DropChances({ value, name, weight = "weight", onEdit }: DropChan
     onEdit([], withEntry(value, record as JsonObject).data);
   };
   return (
-    <div style={{ ...column("var(--space-3)"), alignItems: "flex-start" }}>
-      <p style={{ ...small, margin: 0, maxWidth: "62ch" }}>{m.editorChancesHint()}</p>
-      {things.length === 0 && <p style={small}>{m.editorNothingYet()}</p>}
-      <div style={{ width: "100%", overflowX: "auto" }}>
-        <table
-          style={{
-            width: "100%",
-            maxWidth: 680,
-            // The table's edge is the text's edge, whatever stands between its cells.
-            marginInline: "calc(-1 * var(--space-2))",
-            borderCollapse: "separate",
-            borderSpacing: "var(--space-2) var(--space-2)",
-          }}
-        >
-          <thead>
-            <tr style={{ ...small, textAlign: "start" }}>
-              <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.editorName()}
-              </th>
-              <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.editorWeight()}
-              </th>
-              <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                {m.editorChance()}
-              </th>
-              {tried && (
-                <th scope="col" style={{ textAlign: "start", fontWeight: 500 }}>
-                  {m.editorDropped()}
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            {things.map((thing) => {
-              const share = all > 0 ? (thing.weight / all) * 100 : 0;
-              return (
-                <tr key={thing.id}>
-                  <th scope="row" style={{ textAlign: "start", fontWeight: 400, minWidth: 100 }}>
-                    <Input
-                      aria-label={`${thing.called}, ${m.editorName()}`}
-                      value={textOf(valueAt(thing.value, placeOf(name)))}
-                      onChange={({ target }) => onEdit([thing.key, ...placeOf(name)], target.value)}
-                    />
-                  </th>
-                  <td style={{ width: 88, minWidth: 80 }}>
-                    <NumberBox
-                      aria-label={`${thing.called}, ${m.editorWeight()}`}
-                      field={{ min: 0 }}
-                      value={thing.weight}
-                      onChange={(now) => {
-                        setTried(null);
-                        onEdit([thing.key, ...at], now);
-                      }}
-                    />
-                  </td>
-                  <td style={{ width: "45%", minWidth: 96, ...small }}>
-                    <span
-                      style={{ display: "flex", flexWrap: "wrap", columnGap: "var(--space-2)" }}
-                    >
-                      <span style={{ fontFamily: "var(--font-mono)", color: "var(--fg-1)" }}>
-                        {written(share, share < 1 ? 3 : 1)}%
-                      </span>
-                      {share > 0 &&
-                        share < 100 &&
-                        m.editorOneIn({ count: written(100 / share, share > 20 ? 1 : 0) })}
-                    </span>
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        height: 6,
-                        borderRadius: "var(--radius-pill)",
-                        background: "var(--bg-3)",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: `${clamp(share, 0, 100)}%`,
-                          height: "100%",
-                          borderRadius: "inherit",
-                          background: "var(--accent)",
-                        }}
-                      />
-                    </div>
-                  </td>
-                  {tried && (
-                    <td style={{ fontFamily: "var(--font-mono)" }}>
-                      {written(tried[thing.id] ?? 0)}
-                    </td>
-                  )}
-                  <td>
-                    <IconButton
-                      label={m.editorRemoveOne({ name: thing.called })}
-                      size={24}
-                      onClick={() => {
-                        setTried(null);
-                        onEdit([], withoutEntry(value, thing.key));
-                      }}
-                    >
-                      ×
-                    </IconButton>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <div style={row("var(--space-3)")}>
+    <section style={section}>
+      <h3 style={heading}>{m.editorChances()}</h3>
+      <p style={{ ...small, margin: 0, maxWidth: "62ch" }}>
+        {things.length === 0 ? m.editorNothingYet() : m.editorChancesHint()}
+      </p>
+      {things.map((thing) => {
+        const share = all > 0 ? (thing.weight / all) * 100 : 0;
+        const often =
+          share >= 100
+            ? m.editorChanceAlways()
+            : share > 50
+              ? m.editorChanceMostly()
+              : share > 0
+                ? m.editorOneIn({ count: written(100 / share, share > 20 ? 1 : 0) })
+                : m.editorChanceNever();
+        const weigh = (now: number) => {
+          setTried(null);
+          onEdit([thing.key, ...at], now);
+        };
+        const label = `${thing.called}, ${m.editorChance()}`;
+        return (
+          <div key={thing.id} data-drop={thing.id} style={row("var(--space-2) var(--space-3)")}>
+            <span style={{ flex: "2 1 150px" }}>
+              <Input
+                aria-label={`${thing.called}, ${m.editorName()}`}
+                value={textOf(valueAt(thing.value, placeOf(name)))}
+                onChange={({ target }) => onEdit([thing.key, ...placeOf(name)], target.value)}
+              />
+            </span>
+            <input
+              type="range"
+              aria-label={label}
+              aria-valuetext={often}
+              value={thing.weight}
+              min={0}
+              max={Math.max(most, thing.weight)}
+              step="any"
+              onPointerDown={() => setHeld(most)}
+              onPointerUp={() => setHeld(null)}
+              onPointerCancel={() => setHeld(null)}
+              onChange={({ target }) =>
+                weigh(Number((Math.round(target.valueAsNumber / fine) * fine).toPrecision(10)))
+              }
+              style={{ flex: "3 1 110px" }}
+            />
+            <span style={{ width: 84 }}>
+              <NumberInput
+                aria-label={`${thing.called}, ${m.editorWeight()}`}
+                min={0}
+                value={thing.weight}
+                onChange={weigh}
+              />
+            </span>
+            <span style={{ ...small, width: 120 }}>
+              <span
+                style={{
+                  display: "block",
+                  color: "var(--fg-1)",
+                  fontSize: "var(--text-base)",
+                  fontWeight: 600,
+                }}
+              >
+                {written(share, share < 1 ? 3 : 1)}%
+              </span>
+              {tried ? m.editorDroppedCount({ count: written(tried[thing.id] ?? 0) }) : often}
+            </span>
+            <Button
+              size="sm"
+              variant="ghost"
+              aria-label={m.editorRemoveOne({ name: thing.called })}
+              onClick={() => {
+                setTried(null);
+                onEdit([], withoutEntry(value, thing.key));
+              }}
+            >
+              {m.editorRemove()}
+            </Button>
+          </div>
+        );
+      })}
+      <div style={row("var(--space-2)")}>
         <Button size="sm" variant="secondary" onClick={add}>
           {m.editorAdd()}
         </Button>
-        <Button size="sm" variant="secondary" disabled={all <= 0} onClick={tryDrops}>
+        <Button size="sm" variant="ghost" disabled={all <= 0} onClick={tryDrops}>
           {m.editorDropTest({ count: written(DROPS) })}
         </Button>
       </div>
-    </div>
+    </section>
   );
 }

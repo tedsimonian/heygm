@@ -1,7 +1,13 @@
 {
-  "editorsAskOne": "Ask the GM for an editor",
-  "editorsAskWords": "Make an editor where I can see and change ",
-  "editorsEmptyBody": "An editor is a screen the GM builds for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and when you press Save your game changes with it.",
+  "editorsAll": "All editors",
+  "editorsAllBody": "Press one to change your game.",
+  "editorsAskHint": "The shops and their prices",
+  "editorsAskOne": "Ask your GM for an editor",
+  "editorsAskTitle": "What do you want to change by hand?",
+  "editorsAskWords": "Make an editor for this: {words}",
+  "editorsAsked": "Your GM has it. The new editor shows up here when it is ready.",
+  "editorsEmptyBody": "An editor is a screen made for one part of your game, like spells, a talent tree or a map. You press and drag, and your game changes when you save.",
+  "editorsEmptyHow": "Your GM builds one when your game has something worth changing by hand. You can also ask for one.",
   "editorsEmptyTitle": "No editors yet",
   "editorsHere": "The editors are open",
   "editorsTitle": "Editors"

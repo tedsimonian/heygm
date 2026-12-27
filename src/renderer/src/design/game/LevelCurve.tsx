@@ -3,8 +3,20 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useRef, useState } from "react";
 import { Button } from "../core/Button";
-import { NumberBox } from "./GameField";
-import { clamp, column, frame, type GameEdit, roundStep, row, small, written } from "./parts";
+import { NumberStepper } from "../core/NumberStepper";
+import { stepWords } from "./GameField";
+import {
+  clamp,
+  column,
+  type GameEdit,
+  heading,
+  roundStep,
+  row,
+  section,
+  small,
+  useRing,
+  written,
+} from "./parts";
 
 export type LevelCurveProps = {
   /** A list of numbers, or of records that hold the number under `y`. */
@@ -22,11 +34,10 @@ export type LevelCurveProps = {
 
 const chosenOf = (at: number, count: number) => Math.min(at, count - 1);
 
-const W = 640;
-const H = 260;
-const PAD = { left: 56, right: 16, top: 16, bottom: 28 };
+/** How high the tallest bar can be, in px, with its number over it. */
+const TALL = 184;
 
-/** One number for each step, drawn as a line to drag. */
+/** One number for each step, drawn as bars to drag. */
 export function LevelCurve({
   value,
   label,
@@ -38,33 +49,22 @@ export function LevelCurve({
   onEdit,
 }: LevelCurveProps) {
   const nameOf = (n: number) => [step, formatNumber(n + 1)].filter(Boolean).join(" ");
-  const svg = useRef<SVGSVGElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
   const place = y ? placeOf(y) : [];
   const points = Array.isArray(value) ? value.map((one) => numberOf(valueAt(one, place))) : [];
   const [at, setAt] = useState(0);
   // The scale holds still under a drag, or the point would run from the pointer.
-  const [held, setHeld] = useState<number | null>(null);
-  const highest = Math.max(...points, min + 1);
-  const unit = roundStep((highest - min) / 4);
-  const top = held ?? max ?? min + Math.ceil((highest - min) / unit + 0.25) * unit;
-  const grid = roundStep((top - min) / 5);
-  const xOf = (n: number) =>
-    PAD.left + ((W - PAD.left - PAD.right) * n) / Math.max(1, points.length - 1);
-  const yOf = (now: number) =>
-    H - PAD.bottom - ((H - PAD.top - PAD.bottom) * (clamp(now, min, top) - min)) / (top - min || 1);
+  const [held, setHeld] = useState<{ top: number; y: number; from: number } | null>(null);
+  const top = held?.top ?? Math.max(...points, min + 1);
+  const heightOf = (now: number) => ((clamp(now, min, top) - min) / (top - min)) * TALL;
   const put = (n: number, now: number) => {
     const kept = clamp(round ? Math.round(now) : Math.round(now * 100) / 100, min, max);
     if (kept !== points[n]) onEdit([String(n), ...place], kept);
   };
-  const fromPointer = (event: React.PointerEvent): number => {
-    const box = svg.current?.getBoundingClientRect();
-    if (!box) return min;
-    const here = ((event.clientY - box.top) / box.height) * H;
-    return min + ((H - PAD.bottom - here) / (H - PAD.top - PAD.bottom)) * (top - min);
-  };
   const amount = points[chosenOf(at, points.length)] ?? 0;
   const by = Math.max(round ? 1 : 0.01, roundStep((top - min) / 100));
-  const every = Math.ceil(points.length / 12);
+  // Numbers under the bars, as many as there is room for.
+  const every = Math.ceil(points.length / 20);
   const chosen = chosenOf(at, points.length);
   // A step in a list of records with their own ids is a thing of its own, added elsewhere.
   const free =
@@ -85,117 +85,57 @@ export function LevelCurve({
   };
   if (points.length === 0) return <p style={small}>{m.editorNothingYet()}</p>;
   return (
-    <div style={column("var(--space-2)")}>
-      <span style={{ fontWeight: 500 }}>{label}</span>
-      {/* biome-ignore lint/a11y/useSemanticElements: a drawing whose points are the controls */}
-      <svg
-        ref={svg}
-        viewBox={`0 0 ${W} ${H}`}
+    <section style={section}>
+      <h3 style={heading}>{label}</h3>
+      {/* biome-ignore lint/a11y/useSemanticElements: a drawing whose bars are the controls */}
+      <div
+        ref={bars}
         role="group"
         aria-label={label}
-        style={{ ...frame, width: "100%", maxWidth: 860, touchAction: "none" }}
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          gap: points.length > 40 ? 1 : points.length > 24 ? 3 : 6,
+          paddingTop: 26,
+          touchAction: "none",
+        }}
       >
-        {Array.from(
-          { length: Math.floor((top - min) / grid + 1e-6) + 1 },
-          (_, n) => min + n * grid,
-        ).map((line) => (
-          <g key={line}>
-            <line
-              x1={PAD.left}
-              x2={W - PAD.right}
-              y1={yOf(line)}
-              y2={yOf(line)}
-              stroke="var(--line-1)"
-            />
-            <text
-              x={PAD.left - 8}
-              y={yOf(line) + 4}
-              textAnchor="end"
-              fontSize="11"
-              fill="var(--fg-3)"
-            >
-              {written(line)}
-            </text>
-          </g>
-        ))}
-        <polyline
-          points={points.map((now, n) => `${xOf(n)},${yOf(now)}`).join(" ")}
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
         {points.map((now, n) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: a step is its place in the list
-          <g key={n}>
-            {n % every === 0 && (
-              <text x={xOf(n)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--fg-3)">
-                {n + 1}
-              </text>
-            )}
-            <circle
-              role="slider"
-              tabIndex={n === chosen ? 0 : -1}
-              aria-label={nameOf(n)}
-              aria-orientation="vertical"
-              aria-valuenow={now}
-              aria-valuemin={min}
-              aria-valuemax={max ?? top}
-              cx={xOf(n)}
-              cy={yOf(now)}
-              r={n === chosen ? 7 : clamp(W / points.length / 6, 3, 5)}
-              fill={n === chosen ? "var(--accent)" : "var(--bg-1)"}
-              stroke="var(--accent)"
-              strokeWidth="2"
-              style={{ cursor: "ns-resize", outlineOffset: 3 }}
-              onFocus={() => setAt(n)}
-              onPointerDown={(event) => {
-                event.currentTarget.setPointerCapture(event.pointerId);
-                event.currentTarget.focus();
-                setHeld(top);
-              }}
-              onPointerMove={(event) => {
-                if (held !== null) put(n, fromPointer(event));
-              }}
-              onPointerUp={() => setHeld(null)}
-              onPointerCancel={() => setHeld(null)}
-              onKeyDown={(event) => {
-                if (event.metaKey || event.ctrlKey || event.altKey) return;
-                const up = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.key];
-                const next = { ArrowLeft: n - 1, ArrowRight: n + 1 }[event.key];
-                if (up) put(n, now + up * by * (event.shiftKey ? 10 : 1));
-                else if (next !== undefined)
-                  svg.current?.querySelectorAll<SVGElement>("[role=slider]")[next]?.focus();
-                else return;
-                event.preventDefault();
-              }}
-            />
-          </g>
+          <Bar
+            // biome-ignore lint/suspicious/noArrayIndexKey: a step is its place in the list
+            key={n}
+            name={nameOf(n)}
+            under={n % every === 0 ? formatNumber(n + 1) : ""}
+            now={now}
+            min={min}
+            max={max ?? Math.max(top, now)}
+            height={heightOf(now)}
+            chosen={n === chosen}
+            onFocus={() => setAt(n)}
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              event.currentTarget.focus();
+              setHeld({ top, y: event.clientY, from: now });
+            }}
+            onPointerMove={(event) => {
+              const far = held ? held.y - event.clientY : 0;
+              // The hand may shake on a press; a drag goes by steps that are easy to read.
+              if (!held || (Math.abs(far) < 4 && now === held.from)) return;
+              put(n, Math.round((held.from + (far / TALL) * (top - min)) / by) * by);
+            }}
+            onPointerUp={() => setHeld(null)}
+            onKeyDown={(event) => {
+              if (event.metaKey || event.ctrlKey || event.altKey) return;
+              const up = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.key];
+              const next = { ArrowLeft: n - 1, ArrowRight: n + 1 }[event.key];
+              if (up) put(n, now + up * by * (event.shiftKey ? 10 : 1));
+              else if (next !== undefined)
+                bars.current?.querySelectorAll<HTMLElement>("[role=slider]")[next]?.focus();
+              else return;
+              event.preventDefault();
+            }}
+          />
         ))}
-      </svg>
-      <div style={row("var(--space-4)")}>
-        <span style={row("var(--space-2)")}>
-          <span style={small}>{nameOf(chosen)}</span>
-          <span style={{ width: 120 }}>
-            <NumberBox
-              key={chosen}
-              aria-label={nameOf(chosen)}
-              field={{ min, max, step: round ? 1 : undefined }}
-              value={points[chosen]}
-              onChange={(now) => put(chosen, now as number)}
-            />
-          </span>
-        </span>
-        {free && (
-          <span style={row("var(--space-1)")}>
-            <Button size="sm" variant="ghost" onClick={addAfter}>
-              + {m.editorCurveAdd({ step: nameOf(chosen) })}
-            </Button>
-            <Button size="sm" variant="ghost" disabled={points.length < 2} onClick={remove}>
-              {m.editorRemoveOne({ name: nameOf(chosen) })}
-            </Button>
-          </span>
-        )}
       </div>
       <p role="status" style={{ ...small, margin: 0 }}>
         {chosen === 0
@@ -211,7 +151,124 @@ export function LevelCurve({
           total: written(points.reduce((sum, one) => sum + one, 0)),
         })}
       </p>
+      <div style={row("var(--space-2)")}>
+        <span style={{ width: 170 }}>
+          <NumberStepper
+            key={chosen}
+            aria-label={nameOf(chosen)}
+            {...stepWords(nameOf(chosen))}
+            min={min}
+            max={max}
+            step={by}
+            value={amount}
+            onChange={(now) => put(chosen, now)}
+          />
+        </span>
+        {free && (
+          <>
+            <Button size="sm" variant="secondary" onClick={addAfter}>
+              {m.editorCurveAdd({ step: nameOf(chosen) })}
+            </Button>
+            <Button size="sm" variant="ghost" disabled={points.length < 2} onClick={remove}>
+              {m.editorRemoveOne({ name: nameOf(chosen) })}
+            </Button>
+          </>
+        )}
+      </div>
       <span style={{ ...small, color: "var(--fg-3)" }}>{m.editorCurveHint()}</span>
+    </section>
+  );
+}
+
+function Bar({
+  name,
+  under,
+  now,
+  min,
+  max,
+  height,
+  chosen,
+  onFocus,
+  ...heard
+}: {
+  name: string;
+  under: string;
+  now: number;
+  min: number;
+  max: number;
+  height: number;
+  chosen: boolean;
+  onFocus: () => void;
+} & Pick<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onPointerDown" | "onPointerMove" | "onPointerUp" | "onKeyDown"
+>) {
+  const { ring, ...focus } = useRing();
+  const color = chosen ? "var(--accent)" : "var(--control-line)";
+  return (
+    <div style={{ ...column("var(--space-1)"), flex: 1, maxWidth: 72, position: "relative" }}>
+      <div
+        {...heard}
+        role="slider"
+        tabIndex={chosen ? 0 : -1}
+        aria-label={name}
+        aria-orientation="vertical"
+        aria-valuenow={now}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        onPointerCancel={heard.onPointerUp}
+        onFocus={(event) => {
+          focus.onFocus(event);
+          onFocus();
+        }}
+        onBlur={focus.onBlur}
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          // The whole column takes the hand, so a low bar is as easy to catch as a high one.
+          height: TALL,
+          borderRadius: "var(--radius-s)",
+          cursor: "ns-resize",
+          touchAction: "none",
+          ...ring,
+        }}
+      >
+        <div
+          style={{
+            boxSizing: "border-box",
+            width: "100%",
+            height: Math.max(6, height),
+            border: `2px solid ${color}`,
+            borderTop: `4px solid ${chosen ? "var(--accent)" : "var(--control-edge)"}`,
+            borderRadius: "var(--radius-s) var(--radius-s) 0 0",
+            background: chosen ? "var(--accent)" : "var(--bg-3)",
+          }}
+        />
+        {chosen && (
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: TALL - Math.max(6, height) - 22,
+              left: "50%",
+              transform: "translateX(-50%)",
+              fontSize: "var(--text-sm)",
+              fontWeight: 600,
+              lineHeight: "20px",
+              whiteSpace: "nowrap",
+              pointerEvents: "none",
+            }}
+          >
+            {written(now)}
+          </span>
+        )}
+      </div>
+      <span
+        aria-hidden="true"
+        style={{ ...small, height: 20, textAlign: "center", whiteSpace: "nowrap" }}
+      >
+        {under}
+      </span>
     </div>
   );
 }

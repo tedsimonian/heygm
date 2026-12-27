@@ -1883,6 +1883,86 @@
       <string>%1$ld projektů</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld změna zatím není ve hře</string>
+      <key>few</key>
+      <string>%1$ld změny zatím nejsou ve hře</string>
+      <key>many</key>
+      <string>%1$ld změny zatím není ve hře</string>
+      <key>other</key>
+      <string>%1$ld změn zatím není ve hře</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Uložit %1$ld změnu</string>
+      <key>few</key>
+      <string>Uložit %1$ld změny</string>
+      <key>many</key>
+      <string>Uložit %1$ld změny</string>
+      <key>other</key>
+      <string>Uložit %1$ld změn</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Do hry uložena %1$ld změna. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>few</key>
+      <string>Do hry uloženy %1$ld změny. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>many</key>
+      <string>Do hry uloženo %1$ld změny. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+      <key>other</key>
+      <string>Do hry uloženo %1$ld změn. Dozví se to jen pomocníci, kteří na tom pracují.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld neuložená změna</string>
+      <key>few</key>
+      <string>%1$ld neuložené změny</string>
+      <key>many</key>
+      <string>%1$ld neuložené změny</string>
+      <key>other</key>
+      <string>%1$ld neuložených změn</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

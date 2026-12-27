@@ -170,12 +170,16 @@ const GAME_SCHEMAS = {
     })
     .meta(
       about(
-        "One number for each step, drawn as a line to drag: experience per level, enemy health per wave. points is a list of numbers, or of records with y as the number's key. step names one step, such as Level.",
+        "One number for each step, drawn as bars to drag: experience per level, enemy health per wave. points is a list of numbers, or of records with y as the number's key. step names one step, such as Level. It has its own frame and heading, so it needs no Card.",
       ),
     ),
   Chances: z
     .strictObject({ items: bound, name: key, weight: key.default("weight") })
-    .meta(about("A drop table: each item's weight, its real chance, and a test of many drops.")),
+    .meta(
+      about(
+        "A drop table: each item's weight, its real chance, and a test of many drops. It has its own frame and heading, so it needs no Card.",
+      ),
+    ),
   MapGrid: z
     .strictObject({
       rows: bound,
@@ -188,6 +192,7 @@ const GAME_SCHEMAS = {
               .string()
               .regex(/^#[0-9a-f]{6}$/i, "a color such as #3a7bd5")
               .optional(),
+            picture: words.optional(),
           }),
         )
         .min(1)
@@ -195,7 +200,7 @@ const GAME_SCHEMAS = {
     })
     .meta(
       about(
-        "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists.",
+        "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture.",
       ),
     ),
 } as const;

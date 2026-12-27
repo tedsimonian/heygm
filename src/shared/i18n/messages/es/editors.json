@@ -1,7 +1,13 @@
 {
-  "editorsAskOne": "Pedir un editor al GM",
-  "editorsAskWords": "Haz un editor donde pueda ver y cambiar ",
-  "editorsEmptyBody": "Un editor es una pantalla que el GM crea para una parte de tu juego, como sus poderes, su tienda o sus subidas de nivel. Allí haces clic, arrastras y escribes, y cuando pulsas Guardar tu juego cambia también.",
+  "editorsAll": "Todos los editores",
+  "editorsAllBody": "Pulsa uno para cambiar tu juego.",
+  "editorsAskHint": "Las tiendas y sus precios",
+  "editorsAskOne": "Pedir un editor a tu GM",
+  "editorsAskTitle": "¿Qué quieres cambiar a mano?",
+  "editorsAskWords": "Haz un editor para esto: {words}",
+  "editorsAsked": "Tu GM ya lo tiene. El editor nuevo aparece aquí cuando esté listo.",
+  "editorsEmptyBody": "Un editor es una pantalla hecha para una parte de tu juego, como los hechizos, un árbol de talentos o un mapa. Pulsas y arrastras, y tu juego cambia cuando guardas.",
+  "editorsEmptyHow": "Tu GM crea uno cuando tu juego tiene algo que vale la pena cambiar a mano. También puedes pedirlo tú.",
   "editorsEmptyTitle": "Todavía no hay editores",
   "editorsHere": "Los editores están abiertos",
   "editorsTitle": "Editores"

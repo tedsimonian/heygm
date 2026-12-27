@@ -7,16 +7,29 @@ import {
   valueAt,
   withEntry,
   withoutEntry,
+  withValue,
 } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
 import { Input } from "../core/Input";
 import { GamePicture, GameRecord } from "./GameField";
+import { GameTable } from "./GameTable";
 import type { PropertyEdits } from "./Properties";
-import { column, frame, type GameEdit, type PictureReader, row, small, useRing } from "./parts";
+import {
+  column,
+  details,
+  frame,
+  type GameEdit,
+  type PictureReader,
+  picked,
+  row,
+  group as set,
+  small,
+  useRing,
+} from "./parts";
 
 export type CollectionProps = {
   /** The records: a list, or an object that names each by its key. */
@@ -33,7 +46,11 @@ export type CollectionProps = {
 };
 
 /** A blank record in the shape of the others, so the game can read it. */
-export function blankRecord(value: Json | undefined, name: string): JsonObject {
+export function blankRecord(
+  value: Json | undefined,
+  name: string,
+  fields: readonly Field[] = [],
+): JsonObject {
   const like = entriesOf(value)[0]?.value;
   if (!like) return { id: "new", [name]: m.editorNew() };
   const empty = (one: Json): Json =>
@@ -50,14 +67,22 @@ export function blankRecord(value: Json | undefined, name: string): JsonObject {
               : Object.fromEntries(
                   Object.entries(one).map(([key, inside]) => [key, empty(inside)]),
                 );
-  return {
+  const blank = {
     ...(empty(like) as JsonObject),
     ...("id" in like ? { id: "new" } : {}),
     [name]: m.editorNew(),
   };
+  // One picked from a list starts on the first choice: the game may not know an empty one.
+  return fields.reduce<JsonObject>((record, { key, options }) => {
+    const at = placeOf(key);
+    const held = valueAt(record, at);
+    if (!options?.[0] || held === undefined || options.some((one) => one.value === held))
+      return record;
+    return (withValue(record, at, options[0].value) ?? record) as JsonObject;
+  }, blank);
 }
 
-/** Many of one kind as cards: powers, items, enemies. One opens beside them, to edit. */
+/** Many of one kind as cards or as a table: powers, items, enemies. A card opens beside them, to edit. */
 export function Collection({
   value,
   name,
@@ -70,7 +95,18 @@ export function Collection({
 }: CollectionProps) {
   const [find, setFind] = useState("");
   const [kind, setKind] = useState("");
+  const [look, setLook] = useState<"cards" | "table">("cards");
   const [openId, setOpenId] = useState<string | null>(null);
+  const beside = useRef<HTMLElement>(null);
+  // In a narrow window the fields stand under the cards, so the press brings them up.
+  // A new one has its name to type first.
+  const fresh = useRef(false);
+  useEffect(() => {
+    if (openId === null) return;
+    beside.current?.scrollIntoView({ block: "nearest" });
+    if (fresh.current) beside.current?.querySelector("input")?.select();
+    fresh.current = false;
+  }, [openId]);
   const entries = entriesOf(value);
   const wordsOf = (record: JsonObject, key: string) => textOf(valueAt(record, placeOf(key)));
   const kinds = group ? [...new Set(entries.map((entry) => wordsOf(entry.value, group)))] : [];
@@ -79,6 +115,8 @@ export function Collection({
       .find(({ key }) => key === group)
       ?.options?.map((option) => [String(option.value), option.label]),
   );
+  const kindName = fields.find(({ key }) => key === group)?.label ?? "";
+  const view = useId();
   const sought = find.trim().toLowerCase();
   const shown = entries.filter(
     ({ value: record }) =>
@@ -93,14 +131,15 @@ export function Collection({
     onEdit([], next.data);
     setFind("");
     setKind("");
+    fresh.current = true;
     setOpenId(next.id);
   };
-  // Four short facts on a card: the numbers and choices a person compares.
+  // Two short facts on a card; the table compares the rest.
   const facts = fields
     .filter(
       ({ key, kind: of }) => key !== name && key !== group && (of === "number" || of === "choice"),
     )
-    .slice(0, 4);
+    .slice(0, 2);
 
   return (
     <div style={column("var(--space-4)")}>
@@ -113,28 +152,63 @@ export function Collection({
           onChange={(event) => setFind(event.target.value)}
           style={{ width: 200 }}
         />
-        {kinds.length > 1 && kinds.length <= 12 && (
-          <GroupedPills
-            name={fields.find(({ key }) => key === group)?.label ?? ""}
-            htmlName={`collection-${group}`}
+        {kinds.length > 1 && (
+          <select
+            aria-label={kindName || m.editorFilter()}
             value={kind}
-            options={[
-              { value: "", label: m.editorAll() },
-              ...kinds
-                .filter(Boolean)
-                .map((one) => ({ value: one, label: groupLabels.get(one) ?? one })),
-            ]}
-            onChange={setKind}
-          />
+            onChange={({ target }) => setKind(target.value)}
+            style={{ width: 190 }}
+          >
+            <option value="">{kindName ? m.editorAllOf({ name: kindName }) : m.editorAll()}</option>
+            {kinds.filter(Boolean).map((one) => (
+              <option key={one} value={one}>
+                {groupLabels.get(one) ?? one}
+              </option>
+            ))}
+          </select>
         )}
-        <Button size="sm" variant="secondary" onClick={() => add(blankRecord(value, name))}>
-          {m.editorAdd()}
-        </Button>
+        <GroupedPills
+          name={m.editorView()}
+          htmlName={view}
+          value={look}
+          options={[
+            { value: "cards", label: m.editorViewCards() },
+            { value: "table", label: m.editorViewTable() },
+          ]}
+          onChange={setLook}
+        />
+        <span style={{ marginInlineStart: "auto" }}>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => add(blankRecord(value, name, fields))}
+          >
+            {m.editorAdd()}
+          </Button>
+        </span>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      {look === "table" && (
+        <GameTable
+          value={value}
+          name={name}
+          fields={fields}
+          onEdit={onEdit}
+          properties={properties}
+          only={new Set(shown.map(({ id }) => id))}
+        />
+      )}
+      <div
+        style={{
+          display: look === "cards" ? "flex" : "none",
+          flexWrap: "wrap",
+          alignItems: "flex-start",
+          gap: "var(--space-5)",
+        }}
+      >
         <ul
           style={{
-            flex: "3 1 280px",
+            // The fields beside them keep their width, and the cards take the rest.
+            flex: "99 1 340px",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))",
             gap: "var(--space-3)",
@@ -152,17 +226,19 @@ export function Collection({
                     path={picture ? wordsOf(record, picture) : ""}
                     label={wordsOf(record, name) || id}
                     read={readPicture}
-                    size={40}
+                    size={36}
                   />
-                  <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}>
-                    {wordsOf(record, name) || id}
+                  <span style={column("0px")}>
+                    <span style={{ fontWeight: 600, overflowWrap: "anywhere" }}>
+                      {wordsOf(record, name) || id}
+                    </span>
+                    {group && wordsOf(record, group) && (
+                      <span style={small}>
+                        {groupLabels.get(wordsOf(record, group)) ?? wordsOf(record, group)}
+                      </span>
+                    )}
                   </span>
                 </span>
-                {group && wordsOf(record, group) && (
-                  <span style={small}>
-                    {groupLabels.get(wordsOf(record, group)) ?? wordsOf(record, group)}
-                  </span>
-                )}
                 {facts.map((field) => {
                   const held = wordsOf(record, field.key);
                   if (!held) return null;
@@ -175,7 +251,7 @@ export function Collection({
                       style={{ ...small, display: "flex", gap: "var(--space-2)" }}
                     >
                       <span style={{ flex: 1 }}>{field.label}</span>
-                      <span style={{ color: "var(--fg-1)" }}>
+                      <span style={{ color: "var(--fg-1)", fontWeight: 600, whiteSpace: "nowrap" }}>
                         {label ?? held}
                         {field.unit ? ` ${field.unit}` : ""}
                       </span>
@@ -191,51 +267,49 @@ export function Collection({
             </li>
           )}
         </ul>
-        {open && (
-          <section
-            aria-label={wordsOf(open.value, name) || open.id}
-            style={{
-              ...frame,
-              ...column("var(--space-4)"),
-              flex: "1 1 260px",
-              maxWidth: 380,
-              padding: "var(--space-5)",
-              alignSelf: "start",
-              // It stays beside the cards while the person looks through them.
-              position: "sticky",
-              top: 64,
-              maxHeight: "calc(100vh - 140px)",
-              overflowY: "auto",
-            }}
-          >
-            <GameRecord
-              key={open.id}
-              fields={fields}
-              value={open.value}
-              onEdit={(at, now) => onEdit([open.key, ...at], now)}
-              readPicture={readPicture}
-              properties={properties}
-            />
-            <div style={row("var(--space-2)")}>
-              <Button size="sm" variant="secondary" onClick={() => add(open.value)}>
-                {m.editorCopy()}
-              </Button>
-              <Button
-                size="sm"
-                variant="danger"
-                onClick={() => {
-                  setOpenId(null);
-                  onEdit([], withoutEntry(value, open.key));
-                }}
-              >
-                {m.editorRemove()}
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => setOpenId(null)}>
-                {m.editorClose()}
-              </Button>
-            </div>
-          </section>
-        )}
+        <section
+          ref={beside}
+          aria-label={open ? wordsOf(open.value, name) || open.id : m.editorPickOne()}
+          style={{
+            ...details,
+            // It stays beside the cards while the person looks through them.
+            position: "sticky",
+            top: 88,
+            maxHeight: "calc(100vh - 170px)",
+            overflowY: "auto",
+          }}
+        >
+          {open ? (
+            <>
+              <GameRecord
+                key={open.id}
+                fields={fields}
+                value={open.value}
+                name={wordsOf(open.value, name) || open.id}
+                onEdit={(at, now) => onEdit([open.key, ...at], now)}
+                readPicture={readPicture}
+                properties={properties}
+              />
+              <div style={{ ...set, ...row("var(--space-2)"), flexDirection: "row" }}>
+                <Button size="sm" variant="secondary" onClick={() => add(open.value)}>
+                  {m.editorCopy()}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  onClick={() => {
+                    setOpenId(null);
+                    onEdit([], withoutEntry(value, open.key));
+                  }}
+                >
+                  {m.editorRemove()}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <span style={small}>{m.editorPickOne()}</span>
+          )}
+        </section>
       </div>
     </div>
   );
@@ -250,24 +324,23 @@ function CardButton({
   onPress: () => void;
   children: React.ReactNode;
 }) {
-  const { ring, ...focus } = useRing();
+  const { ring, lit, ...focus } = useRing();
   return (
     <button
       type="button"
-      aria-expanded={open}
+      aria-pressed={open}
       onClick={onPress}
       {...focus}
       style={{
         ...frame,
         ...column("var(--space-2)"),
-        borderColor: open ? "var(--accent)" : "var(--line-1)",
-        background: open ? "var(--accent-dim)" : "var(--bg-1)",
         padding: "var(--space-3)",
         color: "var(--fg-1)",
         font: "inherit",
         textAlign: "start",
         cursor: "pointer",
-        ...ring,
+        ...(open ? picked : {}),
+        ...(lit ? ring : {}),
       }}
     >
       {children}

@@ -1,4 +1,14 @@
-import { type EditorEdit, isObject, type Json, placeOf, sameValue, textOf, valueAt } from "./data";
+import {
+  type EditorEdit,
+  editsBetween,
+  entriesOf,
+  isObject,
+  type Json,
+  placeOf,
+  sameValue,
+  textOf,
+  valueAt,
+} from "./data";
 import type { Editor } from "./editor";
 import type { EditorComponent, Field } from "./parts";
 
@@ -134,6 +144,57 @@ export function changeLines(
     ? // i18n-exempt: a line a helper reads, in English
       [...all.slice(0, LINES_MAX), `and ${all.length - LINES_MAX} more; read the file`]
     : all;
+}
+
+/** One value that the person and a helper both changed: whose it is, what it is called, and both values. */
+export type Clash = { name: string; label: string; mine?: Json; theirs?: Json };
+
+/** What the person is asked about when a helper changed the same thing meanwhile, by the names on the editor. */
+export function clashesOf(
+  editor: Editor,
+  was: Record<string, Json>,
+  mine: Record<string, Json>,
+  theirs: Record<string, Json>,
+): Clash[] {
+  const lists = editor.components.flatMap((part) => {
+    const bound = part.component === "SkillTree" ? part.nodes : "items" in part ? part.items : null;
+    return bound && "name" in part
+      ? [
+          {
+            at: placeOf(bound["@path"]),
+            name: part.name,
+            fields: "fields" in part ? part.fields : [],
+          },
+        ]
+      : [];
+  });
+  return editsBetween(was, mine).flatMap(({ at, was: seen, now }): Clash[] => {
+    const list = lists.find((one) => one.at.every((key, n) => key === at[n]));
+    const record =
+      list && entriesOf(valueAt(was, list.at)).find(({ key }) => key === at[list.at.length]);
+    if (!list || !record) {
+      const held = valueAt(theirs, at);
+      const part = editor.components.find(
+        (one) => "value" in one && placeOf(one.value["@path"]).join("/") === at.join("/"),
+      );
+      const label = part && "label" in part ? part.label : (at.at(-1) ?? "");
+      return sameValue(held, seen) ? [] : [{ name: "", label, mine: now, theirs: held }];
+    }
+    // The helper may have moved it to another place in its list.
+    const place = at.slice(list.at.length + 1);
+    const moved = entriesOf(valueAt(theirs, list.at)).find(({ id }) => id === record.id);
+    const held = valueAt(moved?.value, place);
+    if (moved && sameValue(held, seen)) return [];
+    const key = place.join("/");
+    return [
+      {
+        name: textOf(valueAt(record.value, placeOf(list.name))) || record.id,
+        label: list.fields.find((field) => field.key === key)?.label ?? key,
+        mine: now,
+        theirs: held,
+      },
+    ];
+  });
 }
 
 const recordsOf = (list: Json | undefined): Map<string, Json> =>

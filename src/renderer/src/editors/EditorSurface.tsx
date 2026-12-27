@@ -94,8 +94,14 @@ function propertiesOf(
           )
         : []),
     ],
-    add: (field) => {
-      for (const { key } of records) onEdit([...place, key, field.key], firstValue(field));
+    records: records.map(({ value }) => value),
+    add: (field, on) => {
+      for (const { key, value } of records) {
+        const uses = on === "all" || on === value;
+        // A yes or no says no where it is off; anything else is left out.
+        if (field.kind === "yesno") onEdit([...place, key, field.key], uses);
+        else if (uses) onEdit([...place, key, field.key], firstValue(field));
+      }
       setFields((fields) => [...fields, field as Json]);
     },
     change: (key, to) =>
@@ -190,7 +196,14 @@ function Drawn({ part, shown }: { part: GamePart; shown: EditorSurfaceProps }) {
         />
       );
     case "MapGrid":
-      return <MapGrid value={of(part.rows)} tiles={part.tiles} onEdit={editing(part.rows)} />;
+      return (
+        <MapGrid
+          value={of(part.rows)}
+          tiles={part.tiles}
+          onEdit={editing(part.rows)}
+          readPicture={readPicture}
+        />
+      );
   }
 }
 

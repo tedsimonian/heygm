@@ -90889,6 +90889,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add`;
   }
+  function editorAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاول مرة أخرى`;
+      case "cs":
+        return `Zkusit znovu`;
+      case "de":
+        return `Noch einmal versuchen`;
+      case "es":
+        return `Intentar de nuevo`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `もう一度試す`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Попробовать снова`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
+  }
   function editorAll() {
     switch (currentLanguage()) {
       case "ar":
@@ -90923,6 +90958,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮All‬`;
     }
     return `All`;
+  }
+  function editorAllOf(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: الكل`;
+      case "cs":
+        return `${name}: vše`;
+      case "de":
+        return `${name}: alle`;
+      case "es":
+        return `${name}: todo`;
+      case "fr":
+        return `${name} : tout`;
+      case "ja":
+        return `${name}：すべて`;
+      case "ko":
+        return `${name}: 모두`;
+      case "pl":
+        return `${name}: wszystko`;
+      case "pt-BR":
+        return `${name}: tudo`;
+      case "ru":
+        return `${name}: все`;
+      case "vi":
+        return `${name}: tất cả`;
+      case "zh-Hans":
+        return `${name}：全部`;
+      case "zh-Hant":
+        return `${name}：全部`;
+      case "en-XA":
+        return `[${name}: áļļ ~~]`;
+      case "ar-XB":
+        return `${name}‮: all‬`;
+    }
+    return `${name}: all`;
   }
   function editorAllTogether(input2) {
     const count = input2.count;
@@ -90961,77 +91032,324 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `All ${count} together: ${total}.`;
   }
+  function editorAskFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يصل ذلك إلى GM. تحقّق من الاتصال، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Váš GM to nedostal. Zkontrolujte připojení a zkuste to znovu.`;
+      case "de":
+        return `Dein GM hat es nicht bekommen. Prüf die Verbindung und versuch es noch einmal.`;
+      case "es":
+        return `Tu GM no lo recibió. Revisa la conexión y vuelve a intentarlo.`;
+      case "fr":
+        return `Votre GM ne l’a pas reçu. Vérifiez la connexion, puis réessayez.`;
+      case "ja":
+        return `GM に届きませんでした。接続を確認して、もう一度お試しください。`;
+      case "ko":
+        return `GM에게 전달되지 않았어요. 연결을 확인하고 다시 시도해 주세요.`;
+      case "pl":
+        return `Twój GM tego nie dostał. Sprawdź połączenie i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Seu GM não recebeu. Verifique a conexão e tente de novo.`;
+      case "ru":
+        return `GM не получил ваше сообщение. Проверьте соединение и попробуйте ещё раз.`;
+      case "vi":
+        return `GM của bạn chưa nhận được. Hãy kiểm tra kết nối rồi thử lại.`;
+      case "zh-Hans":
+        return `GM 没有收到。请检查网络连接，然后重试。`;
+      case "zh-Hant":
+        return `GM 沒有收到。請檢查網路連線，然後再試一次。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ðîð ñöţ ĝéţ îţ. Çĥéçķ ţĥé çöññéçţîöñ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM did not get it. Check the connection, then try again.‬`;
+    }
+    return `Your GM did not get it. Check the connection, then try again.`;
+  }
   function editorAskGm() {
     switch (currentLanguage()) {
       case "ar":
         return `اسأل GM`;
       case "cs":
-        return `Zeptat se GM`;
+        return `Požádat GM`;
       case "de":
-        return `GM fragen`;
+        return `Deinen GM fragen`;
       case "es":
-        return `Preguntar al GM`;
+        return `Preguntar a tu GM`;
       case "fr":
-        return `Demander au GM`;
+        return `Demander à votre GM`;
       case "ja":
-        return `GM に聞く`;
+        return `GM に頼む`;
       case "ko":
-        return `GM에게 물어보기`;
+        return `GM에게 부탁하기`;
       case "pl":
-        return `Zapytaj GM`;
+        return `Poproś GM`;
       case "pt-BR":
-        return `Perguntar ao GM`;
+        return `Perguntar ao seu GM`;
       case "ru":
-        return `Спросить GM`;
+        return `Попросить GM`;
       case "vi":
-        return `Hỏi GM`;
+        return `Nhờ GM của bạn`;
       case "zh-Hans":
-        return `向 GM 询问`;
+        return `找 GM 帮忙`;
       case "zh-Hant":
-        return `詢問 GM`;
+        return `找 GM 幫忙`;
       case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ~~~~]`;
+        return `[Åšķ ýöûŕ ĜṀ ~~~~]`;
       case "ar-XB":
-        return `‮Ask the GM‬`;
+        return `‮Ask your GM‬`;
     }
-    return `Ask the GM`;
+    return `Ask your GM`;
+  }
+  function editorAskHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اجعل كل شيء هنا أصعب قليلًا`;
+      case "cs":
+        return `Udělej tu všechno o něco těžší`;
+      case "de":
+        return `Mach hier alles etwas schwerer`;
+      case "es":
+        return `Haz todo esto un poco más difícil`;
+      case "fr":
+        return `Rends tout ça un peu plus difficile`;
+      case "ja":
+        return `ここを全体的に少し難しくして`;
+      case "ko":
+        return `여기 있는 걸 모두 조금 더 어렵게 해 줘`;
+      case "pl":
+        return `Zrób tu wszystko trochę trudniejsze`;
+      case "pt-BR":
+        return `Deixe tudo aqui um pouco mais difícil`;
+      case "ru":
+        return `Сделай здесь всё чуть сложнее`;
+      case "vi":
+        return `Làm mọi thứ ở đây khó hơn một chút`;
+      case "zh-Hans":
+        return `把这里的一切调难一点`;
+      case "zh-Hant":
+        return `把這裡的一切調難一點`;
+      case "en-XA":
+        return `[Ṁáķé éṽéŕýţĥîñĝ ĥéŕé á ļîţţļé ĥáŕðéŕ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make everything here a little harder‬`;
+    }
+    return `Make everything here a little harder`;
+  }
+  function editorAskLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بكلماتك أنت`;
+      case "cs":
+        return `Vlastními slovy`;
+      case "de":
+        return `In deinen eigenen Worten`;
+      case "es":
+        return `Con tus propias palabras`;
+      case "fr":
+        return `Avec vos propres mots`;
+      case "ja":
+        return `自分の言葉で`;
+      case "ko":
+        return `내 말로 쓰기`;
+      case "pl":
+        return `Własnymi słowami`;
+      case "pt-BR":
+        return `Com suas próprias palavras`;
+      case "ru":
+        return `Своими словами`;
+      case "vi":
+        return `Bằng lời của bạn`;
+      case "zh-Hans":
+        return `用你自己的话说`;
+      case "zh-Hant":
+        return `用你自己的話說`;
+      case "en-XA":
+        return `[Îñ ýöûŕ öŵñ ŵöŕðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮In your own words‬`;
+    }
+    return `In your own words`;
+  }
+  function editorAskSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال إلى GM`;
+      case "cs":
+        return `Poslat GM`;
+      case "de":
+        return `An deinen GM senden`;
+      case "es":
+        return `Enviar a tu GM`;
+      case "fr":
+        return `Envoyer à votre GM`;
+      case "ja":
+        return `GM に送る`;
+      case "ko":
+        return `GM에게 보내기`;
+      case "pl":
+        return `Wyślij do GM`;
+      case "pt-BR":
+        return `Enviar ao seu GM`;
+      case "ru":
+        return `Отправить GM`;
+      case "vi":
+        return `Gửi cho GM của bạn`;
+      case "zh-Hans":
+        return `发给 GM`;
+      case "zh-Hant":
+        return `傳給 GM`;
+      case "en-XA":
+        return `[Šéñð ţö ýöûŕ ĜṀ ~~~~~]`;
+      case "ar-XB":
+        return `‮Send to your GM‬`;
+    }
+    return `Send to your GM`;
+  }
+  function editorAskTitle(input2) {
+    const editor = input2.editor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا تريد أن يغيّر GM في ${editor}؟`;
+      case "cs":
+        return `Co má GM změnit v editoru „${editor}“?`;
+      case "de":
+        return `Was soll dein GM an ${editor} ändern?`;
+      case "es":
+        return `¿Qué debe cambiar tu GM en ${editor}?`;
+      case "fr":
+        return `Que doit changer votre GM dans ${editor} ?`;
+      case "ja":
+        return `GM に「${editor}」の何を変えてもらいますか？`;
+      case "ko":
+        return `GM이 ${editor}에서 무엇을 바꿀까요?`;
+      case "pl":
+        return `Co GM ma zmienić w edytorze „${editor}”?`;
+      case "pt-BR":
+        return `O que seu GM deve mudar em ${editor}?`;
+      case "ru":
+        return `Что GM изменить в редакторе «${editor}»?`;
+      case "vi":
+        return `GM nên đổi gì trong ${editor}?`;
+      case "zh-Hans":
+        return `想让 GM 改“${editor}”的什么？`;
+      case "zh-Hant":
+        return `想讓 GM 改「${editor}」的什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ šĥöûļð ýöûŕ ĜṀ çĥáñĝé îñ ${editor}? ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What should your GM change in ‬${editor}‮?‬`;
+    }
+    return `What should your GM change in ${editor}?`;
   }
   function editorAskWords(input2) {
     const editor = input2.editor;
     const game = input2.game;
+    const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `بخصوص المحرّر «${editor}» في ${game}: `;
+        return `بخصوص المحرّر «${editor}» في ${game}: ${words2}`;
       case "cs":
-        return `K editoru „${editor}“ ve hře ${game}: `;
+        return `K editoru „${editor}“ ve hře ${game}: ${words2}`;
       case "de":
-        return `Zum Editor „${editor}“ in ${game}: `;
+        return `Zum Editor „${editor}“ in ${game}: ${words2}`;
       case "es":
-        return `Sobre el editor «${editor}» de ${game}: `;
+        return `Sobre el editor «${editor}» de ${game}: ${words2}`;
       case "fr":
-        return `À propos de l’éditeur « ${editor} » de ${game} : `;
+        return `À propos de l’éditeur « ${editor} » de ${game} : ${words2}`;
       case "ja":
-        return `${game} のエディター「${editor}」について：`;
+        return `${game} のエディター「${editor}」について：${words2}`;
       case "ko":
-        return `${game}의 “${editor}” 에디터에 대해: `;
+        return `${game}의 “${editor}” 에디터에 대해: ${words2}`;
       case "pl":
-        return `O edytorze „${editor}” w grze ${game}: `;
+        return `O edytorze „${editor}” w grze ${game}: ${words2}`;
       case "pt-BR":
-        return `Sobre o editor “${editor}” de ${game}: `;
+        return `Sobre o editor “${editor}” de ${game}: ${words2}`;
       case "ru":
-        return `О редакторе «${editor}» в игре ${game}: `;
+        return `О редакторе «${editor}» в игре ${game}: ${words2}`;
       case "vi":
-        return `Về trình chỉnh sửa “${editor}” trong ${game}: `;
+        return `Về trình chỉnh sửa “${editor}” trong ${game}: ${words2}`;
       case "zh-Hans":
-        return `关于 ${game} 的编辑器“${editor}”：`;
+        return `关于 ${game} 的编辑器“${editor}”：${words2}`;
       case "zh-Hant":
-        return `關於 ${game} 的編輯器「${editor}」：`;
+        return `關於 ${game} 的編輯器「${editor}」：${words2}`;
       case "en-XA":
-        return `[Åƀöûţ ţĥé éðîţöŕ “${editor}” îñ ${game}:  ~~~~~~~~~]`;
+        return `[Åƀöûţ ţĥé éðîţöŕ “${editor}” îñ ${game}: ${words2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮About the editor “‬${editor}‮” in ‬${game}‮: ‬`;
+        return `‮About the editor “‬${editor}‮” in ‬${game}‮: ‬${words2}`;
     }
-    return `About the editor “${editor}” in ${game}: `;
+    return `About the editor “${editor}” in ${game}: ${words2}`;
+  }
+  function editorAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصل ذلك إلى GM. سيأتي الرد في المحادثة.`;
+      case "cs":
+        return `Váš GM to má. Odpověď přijde do chatu.`;
+      case "de":
+        return `Dein GM hat es. Die Antwort kommt im Chat.`;
+      case "es":
+        return `Tu GM ya lo tiene. La respuesta llega a tu chat.`;
+      case "fr":
+        return `Votre GM l’a reçu. La réponse arrive dans votre chat.`;
+      case "ja":
+        return `GM に届きました。返事はチャットに来ます。`;
+      case "ko":
+        return `GM이 받았어요. 답은 채팅으로 와요.`;
+      case "pl":
+        return `Twój GM już to ma. Odpowiedź przyjdzie na czacie.`;
+      case "pt-BR":
+        return `Seu GM recebeu. A resposta chega no seu chat.`;
+      case "ru":
+        return `Сообщение у GM. Ответ придёт в чат.`;
+      case "vi":
+        return `GM đã nhận được. Câu trả lời sẽ đến trong cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `GM 收到了。回复会出现在聊天里。`;
+      case "zh-Hant":
+        return `GM 收到了。回覆會出現在聊天裡。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ĥáš îţ. Ţĥé áñšŵéŕ çöɱéš îñ ýöûŕ çĥáţ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM has it. The answer comes in your chat.‬`;
+    }
+    return `Your GM has it. The answer comes in your chat.`;
+  }
+  function editorBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجوع`;
+      case "cs":
+        return `Zpátky`;
+      case "de":
+        return `Zurück`;
+      case "es":
+        return `Volver`;
+      case "fr":
+        return `Retour`;
+      case "ja":
+        return `戻る`;
+      case "ko":
+        return `뒤로`;
+      case "pl":
+        return `Wróć`;
+      case "pt-BR":
+        return `Voltar`;
+      case "ru":
+        return `Назад`;
+      case "vi":
+        return `Quay lại`;
+      case "zh-Hans":
+        return `返回`;
+      case "zh-Hant":
+        return `返回`;
+      case "en-XA":
+        return `[Ɓáçķ ~~]`;
+      case "ar-XB":
+        return `‮Back‬`;
+    }
+    return `Back`;
   }
   function editorChance() {
     switch (currentLanguage()) {
@@ -91068,75 +91386,320 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Drop chance`;
   }
+  function editorChanceAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دائمًا`;
+      case "cs":
+        return `vždy`;
+      case "de":
+        return `immer`;
+      case "es":
+        return `siempre`;
+      case "fr":
+        return `toujours`;
+      case "ja":
+        return `必ず`;
+      case "ko":
+        return `항상`;
+      case "pl":
+        return `zawsze`;
+      case "pt-BR":
+        return `sempre`;
+      case "ru":
+        return `всегда`;
+      case "vi":
+        return `luôn luôn`;
+      case "zh-Hans":
+        return `必掉`;
+      case "zh-Hant":
+        return `必掉`;
+      case "en-XA":
+        return `[áļŵáýš ~~]`;
+      case "ar-XB":
+        return `‮always‬`;
+    }
+    return `always`;
+  }
+  function editorChanceMostly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في معظم الأوقات`;
+      case "cs":
+        return `většinou`;
+      case "de":
+        return `meistens`;
+      case "es":
+        return `la mayoría de las veces`;
+      case "fr":
+        return `la plupart du temps`;
+      case "ja":
+        return `ほとんどの場合`;
+      case "ko":
+        return `거의 매번`;
+      case "pl":
+        return `przez większość czasu`;
+      case "pt-BR":
+        return `na maioria das vezes`;
+      case "ru":
+        return `чаще всего`;
+      case "vi":
+        return `hầu hết các lần`;
+      case "zh-Hans":
+        return `大多数时候`;
+      case "zh-Hant":
+        return `大多數時候`;
+      case "en-XA":
+        return `[ɱöšţ öƒ ţĥé ţîɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮most of the time‬`;
+    }
+    return `most of the time`;
+  }
+  function editorChanceNever() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبدًا`;
+      case "cs":
+        return `nikdy`;
+      case "de":
+        return `nie`;
+      case "es":
+        return `nunca`;
+      case "fr":
+        return `jamais`;
+      case "ja":
+        return `落ちない`;
+      case "ko":
+        return `안 나옴`;
+      case "pl":
+        return `nigdy`;
+      case "pt-BR":
+        return `nunca`;
+      case "ru":
+        return `никогда`;
+      case "vi":
+        return `không bao giờ`;
+      case "zh-Hans":
+        return `不掉`;
+      case "zh-Hant":
+        return `不掉`;
+      case "en-XA":
+        return `[ñéṽéŕ ~~]`;
+      case "ar-XB":
+        return `‮never‬`;
+    }
+    return `never`;
+  }
+  function editorChances() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سقوط الغنائم`;
+      case "cs":
+        return `Dropy kořisti`;
+      case "de":
+        return `Loot-Drops`;
+      case "es":
+        return `Drops de botín`;
+      case "fr":
+        return `Drops de butin`;
+      case "ja":
+        return `ドロップ率`;
+      case "ko":
+        return `전리품 드롭`;
+      case "pl":
+        return `Dropy łupów`;
+      case "pt-BR":
+        return `Drops de loot`;
+      case "ru":
+        return `Дроп`;
+      case "vi":
+        return `Rơi đồ`;
+      case "zh-Hans":
+        return `战利品掉落`;
+      case "zh-Hant":
+        return `戰利品掉落`;
+      case "en-XA":
+        return `[Ļööţ ðŕöþš ~~~~]`;
+      case "ar-XB":
+        return `‮Loot drops‬`;
+    }
+    return `Loot drops`;
+  }
   function editorChancesHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `كلما زاد الوزن زاد السقوط. وزن 20 يسقط ضعف وزن 10.`;
+        return `حرّك المؤشر نحو النهاية ليسقط أكثر. عندها يسقط الباقي أقل قليلًا.`;
       case "cs":
-        return `Větší váha padá častěji. Váha 20 padá dvakrát častěji než váha 10.`;
+        return `Posuňte doprava a bude padat častěji. Ostatní pak padají o něco méně.`;
       case "de":
-        return `Ein größeres Gewicht droppt öfter. Gewicht 20 droppt doppelt so oft wie Gewicht 10.`;
+        return `Schieb nach rechts, und es droppt öfter. Das andere droppt dann etwas seltener.`;
       case "es":
-        return `Un peso mayor cae más a menudo. Un peso de 20 cae el doble de veces que un peso de 10.`;
+        return `Desliza a la derecha y cae más a menudo. Lo demás cae entonces un poco menos.`;
       case "fr":
-        return `Un poids plus grand tombe plus souvent. Un poids de 20 tombe deux fois plus souvent qu’un poids de 10.`;
+        return `Glissez vers la droite et l’objet tombe plus souvent. Les autres tombent alors un peu moins.`;
       case "ja":
-        return `重みが大きいほどよく落ちます。重み 20 は重み 10 の 2 倍落ちます。`;
+        return `右に動かすとよく落ちます。そのぶん、ほかは少し落ちにくくなります。`;
       case "ko":
-        return `가중치가 클수록 더 자주 떨어져요. 가중치 20은 가중치 10보다 두 배 자주 떨어져요.`;
+        return `오른쪽으로 밀면 더 자주 떨어져요. 그러면 나머지는 조금 덜 떨어져요.`;
       case "pl":
-        return `Większa waga wypada częściej. Waga 20 wypada dwa razy częściej niż waga 10.`;
+        return `Przesuń w prawo, a będzie wypadać częściej. Pozostałe wypadają wtedy trochę rzadziej.`;
       case "pt-BR":
-        return `Um peso maior cai mais vezes. Um peso 20 cai o dobro de vezes de um peso 10.`;
+        return `Deslize para a direita e cai mais vezes. Os outros caem então um pouco menos.`;
       case "ru":
-        return `Чем больше вес, тем чаще падает предмет. Вес 20 падает вдвое чаще, чем вес 10.`;
+        return `Сдвиньте вправо, и предмет будет падать чаще. Остальные тогда падают чуть реже.`;
       case "vi":
-        return `Trọng số lớn hơn thì rơi thường xuyên hơn. Trọng số 20 rơi nhiều gấp đôi trọng số 10.`;
+        return `Kéo sang phải thì nó rơi thường xuyên hơn. Những món khác khi đó rơi ít hơn một chút.`;
       case "zh-Hans":
-        return `权重越大，掉落越频繁。权重 20 的掉落次数是权重 10 的两倍。`;
+        return `向右滑，掉落更频繁，其他的就会少掉一点。`;
       case "zh-Hant":
-        return `權重越大，掉落越頻繁。權重 20 的掉落次數是權重 10 的兩倍。`;
+        return `向右滑，掉落更頻繁，其他的就會少掉一點。`;
       case "en-XA":
-        return `[Å ƀîĝĝéŕ ŵéîĝĥţ ðŕöþš ɱöŕé öƒţéñ. Å ŵéîĝĥţ öƒ 20 ðŕöþš ţŵîçé áš öƒţéñ áš á ŵéîĝĥţ öƒ 10. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šļîðé ŕîĝĥţ áñð îţ ðŕöþš ɱöŕé öƒţéñ. Ţĥé öţĥéŕš ţĥéñ ðŕöþ á ļîţţļé ļéšš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A bigger weight drops more often. A weight of 20 drops twice as often as a weight of 10.‬`;
+        return `‮Slide right and it drops more often. The others then drop a little less.‬`;
     }
-    return `A bigger weight drops more often. A weight of 20 drops twice as often as a weight of 10.`;
+    return `Slide right and it drops more often. The others then drop a little less.`;
   }
-  function editorClose() {
+  function editorClashMine() {
     switch (currentLanguage()) {
       case "ar":
-        return `إغلاق`;
+        return `تغييرك`;
       case "cs":
-        return `Zavřít`;
+        return `Vaše`;
       case "de":
-        return `Schließen`;
+        return `Deins`;
       case "es":
-        return `Cerrar`;
+        return `Lo tuyo`;
       case "fr":
-        return `Fermer`;
+        return `Le vôtre`;
       case "ja":
-        return `閉じる`;
+        return `あなたの変更`;
       case "ko":
-        return `닫기`;
+        return `내 변경`;
       case "pl":
-        return `Zamknij`;
+        return `Twoje`;
       case "pt-BR":
-        return `Fechar`;
+        return `O seu`;
       case "ru":
-        return `Закрыть`;
+        return `Ваше`;
       case "vi":
-        return `Đóng`;
+        return `Của bạn`;
       case "zh-Hans":
-        return `关闭`;
+        return `你的`;
       case "zh-Hant":
-        return `關閉`;
+        return `你的`;
       case "en-XA":
-        return `[Çļöšé ~~]`;
+        return `[Ýöûŕš ~~]`;
       case "ar-XB":
-        return `‮Close‬`;
+        return `‮Yours‬`;
     }
-    return `Close`;
+    return `Yours`;
+  }
+  function editorClashMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك أشياء أخرى غيّرها الطرفان. يسري اختيارك عليها كلها.`;
+      case "cs":
+        return `Obě strany změnily i něco dalšího. Vaše volba platí pro všechno.`;
+      case "de":
+        return `Ihr habt noch mehr beide geändert. Deine Wahl gilt für alles davon.`;
+      case "es":
+        return `Hay más cosas que cambiaron los dos. Tu elección vale para todas.`;
+      case "fr":
+        return `Vous avez tous deux changé d’autres choses. Votre choix vaut pour toutes.`;
+      case "ja":
+        return `ほかにも両方が変更したものがあります。選んだほうがすべてに使われます。`;
+      case "ko":
+        return `둘 다 바꾼 것이 더 있어요. 고른 쪽이 모두에 적용돼요.`;
+      case "pl":
+        return `Jest więcej rzeczy zmienionych po obu stronach. Twój wybór dotyczy ich wszystkich.`;
+      case "pt-BR":
+        return `Há mais coisas que os dois mudaram. Sua escolha vale para todas.`;
+      case "ru":
+        return `Есть и другое, что изменили обе стороны. Ваш выбор действует на всё сразу.`;
+      case "vi":
+        return `Còn những chỗ khác mà cả hai cùng đổi. Lựa chọn của bạn áp dụng cho tất cả.`;
+      case "zh-Hans":
+        return `还有其他双方都改过的地方。你的选择对它们全部有效。`;
+      case "zh-Hant":
+        return `還有其他雙方都改過的地方。你的選擇對它們全部有效。`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ɱöŕé ţĥáţ ýöû ƀöţĥ çĥáñĝéð. Ýöûŕ çĥöîçé çöûñţš ƒöŕ áļļ öƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is more that you both changed. Your choice counts for all of it.‬`;
+    }
+    return `There is more that you both changed. Your choice counts for all of it.`;
+  }
+  function editorClashNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء`;
+      case "cs":
+        return `nic`;
+      case "de":
+        return `nichts`;
+      case "es":
+        return `nada`;
+      case "fr":
+        return `rien`;
+      case "ja":
+        return `なし`;
+      case "ko":
+        return `없음`;
+      case "pl":
+        return `nic`;
+      case "pt-BR":
+        return `nada`;
+      case "ru":
+        return `ничего`;
+      case "vi":
+        return `không có gì`;
+      case "zh-Hans":
+        return `无`;
+      case "zh-Hant":
+        return `無`;
+      case "en-XA":
+        return `[ñöţĥîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮nothing‬`;
+    }
+    return `nothing`;
+  }
+  function editorClashTheirs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في لعبتك الآن`;
+      case "cs":
+        return `Teď ve vaší hře`;
+      case "de":
+        return `Jetzt in deinem Spiel`;
+      case "es":
+        return `Ahora en tu juego`;
+      case "fr":
+        return `Dans votre jeu maintenant`;
+      case "ja":
+        return `今のゲーム`;
+      case "ko":
+        return `지금 게임`;
+      case "pl":
+        return `Teraz w twojej grze`;
+      case "pt-BR":
+        return `No seu jogo agora`;
+      case "ru":
+        return `Сейчас в игре`;
+      case "vi":
+        return `Trong trò chơi lúc này`;
+      case "zh-Hans":
+        return `游戏里现在的`;
+      case "zh-Hant":
+        return `遊戲裡現在的`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ĝáɱé ñöŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮In your game now‬`;
+    }
+    return `In your game now`;
   }
   function editorCopy() {
     switch (currentLanguage()) {
@@ -91249,37 +91812,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorCurveHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `اسحب نقطة، أو استخدم مفتاحي الأعلى والأسفل.`;
+        return `اسحب عمودًا إلى الأعلى أو الأسفل، أو استخدم مفاتيح الأسهم.`;
       case "cs":
-        return `Přetáhněte bod nebo použijte šipky nahoru a dolů.`;
+        return `Táhněte sloupec nahoru nebo dolů, nebo použijte šipky.`;
       case "de":
-        return `Zieh einen Punkt oder nimm die Pfeiltasten nach oben und unten.`;
+        return `Zieh einen Balken nach oben oder unten oder nimm die Pfeiltasten.`;
       case "es":
-        return `Arrastra un punto o usa las teclas arriba y abajo.`;
+        return `Arrastra una barra arriba o abajo, o usa las flechas del teclado.`;
       case "fr":
-        return `Faites glisser un point, ou utilisez les flèches haut et bas.`;
+        return `Faites glisser une barre vers le haut ou le bas, ou utilisez les flèches du clavier.`;
       case "ja":
-        return `点をドラッグするか、上下のキーを使います。`;
+        return `棒を上下にドラッグするか、矢印キーを使います。`;
       case "ko":
-        return `점을 끌거나 위아래 키를 쓰세요.`;
+        return `막대를 위아래로 끌거나 화살표 키를 쓰세요.`;
       case "pl":
-        return `Przeciągnij punkt albo użyj strzałek w górę i w dół.`;
+        return `Przeciągnij słupek w górę lub w dół albo użyj strzałek.`;
       case "pt-BR":
-        return `Arraste um ponto ou use as teclas para cima e para baixo.`;
+        return `Arraste uma barra para cima ou para baixo, ou use as setas do teclado.`;
       case "ru":
-        return `Перетащите точку или нажимайте стрелки вверх и вниз.`;
+        return `Тяните столбик вверх или вниз либо нажимайте стрелки.`;
       case "vi":
-        return `Kéo một điểm, hoặc dùng phím lên và xuống.`;
+        return `Kéo một cột lên hoặc xuống, hoặc dùng các phím mũi tên.`;
       case "zh-Hans":
-        return `拖动一个点，或使用上下方向键。`;
+        return `上下拖动柱子，或使用方向键。`;
       case "zh-Hant":
-        return `拖曳一個點，或使用上下方向鍵。`;
+        return `上下拖曳長條，或使用方向鍵。`;
       case "en-XA":
-        return `[Ðŕáĝ á þöîñţ, öŕ ûšé ţĥé ûþ áñð ðöŵñ ķéýš. ~~~~~~~~~~~~~~]`;
+        return `[Ðŕáĝ á ƀáŕ ûþ öŕ ðöŵñ, öŕ ûšé ţĥé áŕŕöŵ ķéýš. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Drag a point, or use the up and down keys.‬`;
+        return `‮Drag a bar up or down, or use the arrow keys.‬`;
     }
-    return `Drag a point, or use the up and down keys.`;
+    return `Drag a bar up or down, or use the arrow keys.`;
   }
   function editorCurveLess(input2) {
     const before = input2.before;
@@ -91398,37 +91961,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorDiscard() {
     switch (currentLanguage()) {
       case "ar":
-        return `تجاهل التغييرات`;
+        return `تجاهل`;
       case "cs":
-        return `Zahodit změny`;
+        return `Zahodit`;
       case "de":
-        return `Änderungen verwerfen`;
+        return `Verwerfen`;
       case "es":
-        return `Descartar cambios`;
+        return `Descartar`;
       case "fr":
-        return `Annuler les modifications`;
+        return `Abandonner`;
       case "ja":
-        return `変更を破棄`;
+        return `破棄`;
       case "ko":
-        return `변경 취소`;
+        return `버리기`;
       case "pl":
-        return `Odrzuć zmiany`;
+        return `Odrzuć`;
       case "pt-BR":
-        return `Descartar mudanças`;
+        return `Descartar`;
       case "ru":
-        return `Отменить изменения`;
+        return `Сбросить`;
       case "vi":
-        return `Bỏ thay đổi`;
+        return `Bỏ`;
       case "zh-Hans":
-        return `放弃更改`;
+        return `放弃`;
       case "zh-Hant":
-        return `捨棄變更`;
+        return `捨棄`;
       case "en-XA":
-        return `[Ðîšçáŕð çĥáñĝéš ~~~~~]`;
+        return `[Ðîšçáŕð ~~~]`;
       case "ar-XB":
-        return `‮Discard changes‬`;
+        return `‮Discard‬`;
     }
-    return `Discard changes`;
+    return `Discard`;
+  }
+  function editorDiscarded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `زالت تغييراتك. يعيدها زر التراجع.`;
+      case "cs":
+        return `Vaše změny jsou pryč. Tlačítko Zpět je vrátí.`;
+      case "de":
+        return `Deine Änderungen sind weg. Rückgängig holt sie zurück.`;
+      case "es":
+        return `Tus cambios ya no están. Deshacer los recupera.`;
+      case "fr":
+        return `Vos modifications ont disparu. Annuler les ramène.`;
+      case "ja":
+        return `変更を破棄しました。「取り消す」で元に戻せます。`;
+      case "ko":
+        return `변경 사항을 버렸어요. 실행 취소하면 돌아와요.`;
+      case "pl":
+        return `Twoje zmiany zniknęły. Cofnij je przywróci.`;
+      case "pt-BR":
+        return `Suas mudanças sumiram. Desfazer traz tudo de volta.`;
+      case "ru":
+        return `Ваши изменения сброшены. «Отменить» вернёт их.`;
+      case "vi":
+        return `Các thay đổi của bạn đã bị bỏ. Hoàn tác sẽ lấy lại chúng.`;
+      case "zh-Hans":
+        return `你的更改已放弃。按“撤销”可以找回。`;
+      case "zh-Hant":
+        return `你的變更已捨棄。按「復原」可以找回。`;
+      case "en-XA":
+        return `[Ýöûŕ çĥáñĝéš áŕé ĝöñé. Ûñðö ƀŕîñĝš ţĥéɱ ƀáçķ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your changes are gone. Undo brings them back.‬`;
+    }
+    return `Your changes are gone. Undo brings them back.`;
+  }
+  function editorDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم`;
+      case "cs":
+        return `Hotovo`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Listo`;
+      case "fr":
+        return `Terminé`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pl":
+        return `Gotowe`;
+      case "pt-BR":
+        return `Pronto`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `完成`;
+      case "zh-Hant":
+        return `完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
   }
   function editorDropTest(input2) {
     const count = input2.count;
@@ -91466,40 +92099,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Test ${count} drops`;
   }
-  function editorDropped() {
+  function editorDroppedCount(input2) {
+    const count = input2.count;
     switch (currentLanguage()) {
       case "ar":
-        return `ظهر`;
+        return `سقط ${count}`;
       case "cs":
-        return `Padlo`;
+        return `padlo: ${count}`;
       case "de":
-        return `Gefallen`;
+        return `${count} gedroppt`;
       case "es":
-        return `Salió`;
+        return `cayó ${count} veces`;
       case "fr":
-        return `Obtenu`;
+        return `tombé ${count} fois`;
       case "ja":
-        return `出た回数`;
+        return `${count} 回ドロップ`;
       case "ko":
-        return `나온 횟수`;
+        return `${count}번 드롭`;
       case "pl":
-        return `Wypadło`;
+        return `wypadło: ${count}`;
       case "pt-BR":
-        return `Saiu`;
+        return `caiu ${count} vezes`;
       case "ru":
-        return `Выпало`;
+        return `выпало: ${count}`;
       case "vi":
-        return `Đã rơi`;
+        return `rơi ${count} lần`;
       case "zh-Hans":
-        return `掉落次数`;
+        return `掉落 ${count} 次`;
       case "zh-Hant":
-        return `掉落次數`;
+        return `掉落 ${count} 次`;
       case "en-XA":
-        return `[Ðŕöþþéð ~~~]`;
+        return `[${count} ðŕöþþéð ~~~]`;
       case "ar-XB":
-        return `‮Dropped‬`;
+        return `${count}‮ dropped‬`;
     }
-    return `Dropped`;
+    return `${count} dropped`;
   }
   function editorEditRefused() {
     switch (currentLanguage()) {
@@ -91535,6 +92169,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮That change does not fit this game’s data, so it was not saved.‬`;
     }
     return `That change does not fit this game’s data, so it was not saved.`;
+  }
+  function editorFilter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية`;
+      case "cs":
+        return `Filtr`;
+      case "de":
+        return `Filter`;
+      case "es":
+        return `Filtro`;
+      case "fr":
+        return `Filtre`;
+      case "ja":
+        return `絞り込み`;
+      case "ko":
+        return `필터`;
+      case "pl":
+        return `Filtr`;
+      case "pt-BR":
+        return `Filtro`;
+      case "ru":
+        return `Фильтр`;
+      case "vi":
+        return `Bộ lọc`;
+      case "zh-Hans":
+        return `筛选`;
+      case "zh-Hant":
+        return `篩選`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ~~]`;
+      case "ar-XB":
+        return `‮Filter‬`;
+    }
+    return `Filter`;
   }
   function editorFind() {
     switch (currentLanguage()) {
@@ -91574,15 +92243,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorFix() {
     switch (currentLanguage()) {
       case "ar":
-        return `اطلب من GM إصلاحها`;
+        return `اطلب من GM إصلاحه`;
       case "cs":
         return `Požádat GM o opravu`;
       case "de":
-        return `Den GM bitten, es zu beheben`;
+        return `Deinen GM bitten, es zu beheben`;
       case "es":
-        return `Pedir al GM que lo arregle`;
+        return `Pedir a tu GM que lo arregle`;
       case "fr":
-        return `Demander au GM de corriger`;
+        return `Demander à votre GM de corriger`;
       case "ja":
         return `GM に直してもらう`;
       case "ko":
@@ -91590,21 +92259,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `Poproś GM o naprawę`;
       case "pt-BR":
-        return `Pedir ao GM para corrigir`;
+        return `Pedir ao seu GM para corrigir`;
       case "ru":
         return `Попросить GM исправить`;
       case "vi":
-        return `Nhờ GM sửa`;
+        return `Nhờ GM của bạn sửa`;
       case "zh-Hans":
         return `请 GM 修复`;
       case "zh-Hant":
         return `請 GM 修正`;
       case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ţö ƒîẋ îţ ~~~~~~~]`;
+        return `[Åšķ ýöûŕ ĜṀ ţö ƒîẋ îţ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask the GM to fix it‬`;
+        return `‮Ask your GM to fix it‬`;
     }
-    return `Ask the GM to fix it`;
+    return `Ask your GM to fix it`;
   }
   function editorFixWords(input2) {
     const editor = input2.editor;
@@ -91818,6 +92487,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Yes or no‬`;
     }
     return `Yes or no`;
+  }
+  function editorLess(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقل: ${name}`;
+      case "cs":
+        return `Méně: ${name}`;
+      case "de":
+        return `Weniger: ${name}`;
+      case "es":
+        return `Menos: ${name}`;
+      case "fr":
+        return `Moins : ${name}`;
+      case "ja":
+        return `減らす：${name}`;
+      case "ko":
+        return `줄이기: ${name}`;
+      case "pl":
+        return `Mniej: ${name}`;
+      case "pt-BR":
+        return `Menos: ${name}`;
+      case "ru":
+        return `Меньше: ${name}`;
+      case "vi":
+        return `Bớt: ${name}`;
+      case "zh-Hans":
+        return `减少：${name}`;
+      case "zh-Hant":
+        return `減少：${name}`;
+      case "en-XA":
+        return `[Ļéšš: ${name} ~~]`;
+      case "ar-XB":
+        return `‮Less: ‬${name}`;
+    }
+    return `Less: ${name}`;
   }
   function editorLoadFailed() {
     switch (currentLanguage()) {
@@ -92035,37 +92740,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorMapHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `اختر مربعًا، ثم اسحب فوق الخريطة للرسم. أشر إلى صف أو عمود لإضافة واحد أو إزالته، أو انقر الخريطة بالزر الأيمن.`;
+        return `اختر مربعًا واسحب فوق الخريطة للرسم. يتبع الزران + و− الصف والعمود اللذين تشير إليهما. ويمكنك أيضًا النقر بالزر الأيمن.`;
       case "cs":
-        return `Vyberte dlaždici a tažením po mapě malujte. Ukažte na řádek nebo sloupec a přidejte či odeberte ho, nebo na mapu klikněte pravým tlačítkem.`;
+        return `Vyberte dlaždici a tažením po mapě malujte. Tlačítka + a − sledují řádek a sloupec, na který ukazujete. Funguje i pravé tlačítko myši.`;
       case "de":
-        return `Wähl ein Feld und zieh dann über die Karte, um zu malen. Zeig auf eine Zeile oder Spalte, um eine hinzuzufügen oder zu entfernen, oder klick mit rechts auf die Karte.`;
+        return `Wähl ein Feld und zieh über die Karte, um zu malen. + und − folgen der Zeile und Spalte, auf die du zeigst. Ein Rechtsklick geht auch.`;
       case "es":
-        return `Elige una casilla y arrastra sobre el mapa para pintar. Señala una fila o columna para añadir o quitar una, o haz clic derecho en el mapa.`;
+        return `Elige una casilla y arrastra sobre el mapa para pintar. Los botones + y − siguen la fila y la columna que señalas. También puedes hacer clic derecho.`;
       case "fr":
-        return `Choisissez une case, puis glissez sur la carte pour peindre. Pointez une ligne ou une colonne pour en ajouter ou en retirer une, ou faites un clic droit sur la carte.`;
+        return `Choisissez une case et glissez sur la carte pour peindre. Les boutons + et − suivent la ligne et la colonne que vous pointez. Un clic droit marche aussi.`;
       case "ja":
-        return `タイルを選び、マップの上をドラッグして塗ります。行や列にカーソルを合わせるか、マップを右クリックすると、追加や削除ができます。`;
+        return `タイルを選び、マップの上をドラッグして塗ります。+ と − は、指している行と列についてきます。右クリックも使えます。`;
       case "ko":
-        return `타일을 고른 다음 지도 위를 끌어서 칠하세요. 행이나 열을 가리키거나 지도를 오른쪽 클릭하면 추가하거나 삭제할 수 있어요.`;
+        return `타일을 고르고 지도 위를 끌어서 칠하세요. +와 −는 가리키는 행과 열을 따라가요. 오른쪽 클릭도 돼요.`;
       case "pl":
-        return `Wybierz pole i przeciągaj po mapie, żeby malować. Wskaż wiersz lub kolumnę, żeby dodać albo usunąć, lub kliknij mapę prawym przyciskiem.`;
+        return `Wybierz pole i przeciągaj po mapie, żeby malować. Przyciski + i − podążają za wierszem i kolumną, które wskazujesz. Działa też prawy przycisk myszy.`;
       case "pt-BR":
-        return `Escolha uma peça e arraste sobre o mapa para pintar. Aponte para uma linha ou coluna para adicionar ou remover uma, ou clique com o botão direito no mapa.`;
+        return `Escolha uma peça e arraste sobre o mapa para pintar. Os botões + e − seguem a linha e a coluna para onde você aponta. O botão direito também funciona.`;
       case "ru":
-        return `Выберите плитку и рисуйте, водя по карте. Наведите на строку или столбец, чтобы добавить или удалить, или нажмите на карту правой кнопкой.`;
+        return `Выберите плитку и рисуйте, водя по карте. Кнопки + и − следуют за строкой и столбцом под указателем. Правая кнопка мыши тоже работает.`;
       case "vi":
-        return `Chọn một ô, rồi kéo trên bản đồ để vẽ. Trỏ vào một hàng hoặc cột để thêm hay xóa, hoặc bấm chuột phải vào bản đồ.`;
+        return `Chọn một ô rồi kéo trên bản đồ để vẽ. Các nút + và − đi theo hàng và cột bạn trỏ vào. Bấm chuột phải cũng được.`;
       case "zh-Hans":
-        return `选一种格子，再在地图上拖动来绘制。指向某一行或某一列即可添加或移除，也可以右键点击地图。`;
+        return `选一种格子，在地图上拖动来绘制。+ 和 − 会跟着你指向的行和列。也可以点右键。`;
       case "zh-Hant":
-        return `選一種格子，再在地圖上拖曳來繪製。指向某一列或某一欄即可新增或移除，也可以在地圖上按右鍵。`;
+        return `選一種格子，在地圖上拖曳來繪製。+ 和 − 會跟著你指向的列和欄。也可以按右鍵。`;
       case "en-XA":
-        return `[Þîçķ á ţîļé, ţĥéñ ðŕáĝ öṽéŕ ţĥé ɱáþ ţö þáîñţ. Þöîñţ áţ á ŕöŵ öŕ çöļûɱñ ţö áðð öŕ ŕéɱöṽé öñé, öŕ ŕîĝĥţ-çļîçķ ţĥé ɱáþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þîçķ á ţîļé áñð ðŕáĝ öṽéŕ ţĥé ɱáþ ţö þáîñţ. Ţĥé + áñð − ƒöļļöŵ ţĥé ŕöŵ áñð çöļûɱñ ýöû þöîñţ áţ. Å ŕîĝĥţ-çļîçķ ŵöŕķš ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Pick a tile, then drag over the map to paint. Point at a row or column to add or remove one, or right-click the map.‬`;
+        return `‮Pick a tile and drag over the map to paint. The + and − follow the row and column you point at. A right-click works too.‬`;
     }
-    return `Pick a tile, then drag over the map to paint. Point at a row or column to add or remove one, or right-click the map.`;
+    return `Pick a tile and drag over the map to paint. The + and − follow the row and column you point at. A right-click works too.`;
   }
   function editorMapMenu() {
     switch (currentLanguage()) {
@@ -92242,40 +92947,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tiles`;
   }
+  function editorMore(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر: ${name}`;
+      case "cs":
+        return `Více: ${name}`;
+      case "de":
+        return `Mehr: ${name}`;
+      case "es":
+        return `Más: ${name}`;
+      case "fr":
+        return `Plus : ${name}`;
+      case "ja":
+        return `増やす：${name}`;
+      case "ko":
+        return `늘리기: ${name}`;
+      case "pl":
+        return `Więcej: ${name}`;
+      case "pt-BR":
+        return `Mais: ${name}`;
+      case "ru":
+        return `Больше: ${name}`;
+      case "vi":
+        return `Thêm: ${name}`;
+      case "zh-Hans":
+        return `增加：${name}`;
+      case "zh-Hant":
+        return `增加：${name}`;
+      case "en-XA":
+        return `[Ṁöŕé: ${name} ~~]`;
+      case "ar-XB":
+        return `‮More: ‬${name}`;
+    }
+    return `More: ${name}`;
+  }
   function editorMoved() {
     switch (currentLanguage()) {
       case "ar":
-        return `غيّر GM أو أحد المساعدين الشيء نفسه في اللعبة أثناء عملك. أيهما يبقى؟`;
+        return `غيّر GM أو أحد المساعدين الشيء نفسه في اللعبة أثناء عملك. تغييراتك الأخرى محفوظة.`;
       case "cs":
-        return `Váš GM nebo pomocník mezitím ve hře změnil totéž. Co má zůstat?`;
+        return `Váš GM nebo pomocník mezitím ve hře změnil totéž. Vaše ostatní změny jsou v bezpečí.`;
       case "de":
-        return `Dein GM oder ein Helfer hat dasselbe im Spiel geändert, während du gearbeitet hast. Was soll bleiben?`;
+        return `Dein GM oder ein Helfer hat dasselbe im Spiel geändert, während du gearbeitet hast. Deine anderen Änderungen sind sicher.`;
       case "es":
-        return `Tu GM o un ayudante cambió lo mismo en el juego mientras trabajabas. ¿Cuál se queda?`;
+        return `Tu GM o un ayudante cambió lo mismo en el juego mientras trabajabas. Tus otros cambios están a salvo.`;
       case "fr":
-        return `Votre GM ou un assistant a modifié la même chose dans le jeu pendant votre travail. Que faut-il garder ?`;
+        return `Votre GM ou un assistant a modifié la même chose dans le jeu pendant votre travail. Vos autres modifications sont en sécurité.`;
       case "ja":
-        return `作業中に GM かヘルパーがゲームの同じ場所を変更しました。どちらを残しますか？`;
+        return `作業中に GM かヘルパーがゲームの同じ場所を変更しました。ほかの変更はそのまま残っています。`;
       case "ko":
-        return `작업하는 동안 GM이나 도우미가 게임에서 같은 것을 바꿨어요. 어느 쪽을 남길까요?`;
+        return `작업하는 동안 GM이나 도우미가 게임에서 같은 것을 바꿨어요. 다른 변경은 안전해요.`;
       case "pl":
-        return `Twój GM lub pomocnik zmienił w grze to samo w trakcie twojej pracy. Co ma zostać?`;
+        return `Twój GM lub pomocnik zmienił w grze to samo w trakcie twojej pracy. Twoje pozostałe zmiany są bezpieczne.`;
       case "pt-BR":
-        return `Seu GM ou um ajudante mudou a mesma coisa no jogo enquanto você trabalhava. Qual deve ficar?`;
+        return `Seu GM ou um ajudante mudou a mesma coisa no jogo enquanto você trabalhava. Suas outras mudanças estão seguras.`;
       case "ru":
-        return `Ваш GM или помощник изменил в игре то же самое, пока вы работали. Что оставить?`;
+        return `GM или помощник изменил в игре то же самое, пока вы работали. Остальные ваши изменения в безопасности.`;
       case "vi":
-        return `GM hoặc một trợ lý đã đổi cùng chỗ đó trong trò chơi khi bạn đang làm. Giữ bản nào?`;
+        return `GM hoặc một trợ lý đã đổi cùng chỗ đó trong trò chơi khi bạn đang làm. Các thay đổi khác của bạn vẫn an toàn.`;
       case "zh-Hans":
-        return `你操作时，GM 或助手在游戏里改了同一处。保留哪一个？`;
+        return `你操作时，GM 或助手在游戏里改了同一处。你的其他更改都还在。`;
       case "zh-Hant":
-        return `你操作時，GM 或助手在遊戲裡改了同一處。要保留哪一個？`;
+        return `你操作時，GM 或助手在遊戲裡改了同一處。你的其他變更都還在。`;
       case "en-XA":
-        return `[Ýöûŕ ĜṀ öŕ á ĥéļþéŕ çĥáñĝéð ţĥé šáɱé ţĥîñĝ îñ ţĥé ĝáɱé ŵĥîļé ýöû ŵöŕķéð. Ŵĥîçĥ öñé šĥöûļð šţáý? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĜṀ öŕ á ĥéļþéŕ çĥáñĝéð ţĥé šáɱé ţĥîñĝ îñ ţĥé ĝáɱé ŵĥîļé ýöû ŵöŕķéð. Ýöûŕ öţĥéŕ çĥáñĝéš áŕé šáƒé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your GM or a helper changed the same thing in the game while you worked. Which one should stay?‬`;
+        return `‮Your GM or a helper changed the same thing in the game while you worked. Your other changes are safe.‬`;
     }
-    return `Your GM or a helper changed the same thing in the game while you worked. Which one should stay?`;
+    return `Your GM or a helper changed the same thing in the game while you worked. Your other changes are safe.`;
   }
   function editorMovedMine() {
     switch (currentLanguage()) {
@@ -92347,6 +93088,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use the game’s version`;
   }
+  function editorMovedTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيهما تريد؟`;
+      case "cs":
+        return `Kterou verzi chcete?`;
+      case "de":
+        return `Welche Version möchtest du?`;
+      case "es":
+        return `¿Cuál quieres?`;
+      case "fr":
+        return `Laquelle voulez-vous ?`;
+      case "ja":
+        return `どちらにしますか？`;
+      case "ko":
+        return `어느 쪽으로 할까요?`;
+      case "pl":
+        return `Którą wersję chcesz?`;
+      case "pt-BR":
+        return `Qual você quer?`;
+      case "ru":
+        return `Что оставить?`;
+      case "vi":
+        return `Bạn muốn bản nào?`;
+      case "zh-Hans":
+        return `你想要哪一个？`;
+      case "zh-Hant":
+        return `你想要哪一個？`;
+      case "en-XA":
+        return `[Ŵĥîçĥ öñé ðö ýöû ŵáñţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which one do you want?‬`;
+    }
+    return `Which one do you want?`;
+  }
   function editorName() {
     switch (currentLanguage()) {
       case "ar":
@@ -92416,6 +93192,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮New‬`;
     }
     return `New`;
+  }
+  function editorNo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا`;
+      case "cs":
+        return `ne`;
+      case "de":
+        return `nein`;
+      case "es":
+        return `no`;
+      case "fr":
+        return `non`;
+      case "ja":
+        return `いいえ`;
+      case "ko":
+        return `아니요`;
+      case "pl":
+        return `nie`;
+      case "pt-BR":
+        return `não`;
+      case "ru":
+        return `нет`;
+      case "vi":
+        return `không`;
+      case "zh-Hans":
+        return `否`;
+      case "zh-Hant":
+        return `否`;
+      case "en-XA":
+        return `[ñö ~]`;
+      case "ar-XB":
+        return `‮no‬`;
+    }
+    return `no`;
+  }
+  function editorNotInGame(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا تغييرات خارج لعبتك (${count})`;
+          case "one":
+            return `تغيير واحد (${count}) ليس في لعبتك بعد`;
+          case "two":
+            return `تغييران (${count}) ليسا في لعبتك بعد`;
+          case "few":
+            return `${count} تغييرات ليست في لعبتك بعد`;
+          case "many":
+            return `${count} تغييرًا ليس في لعبتك بعد`;
+          default:
+            return `${count} تغيير ليس في لعبتك بعد`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} změna zatím není ve hře`;
+          case "few":
+            return `${count} změny zatím nejsou ve hře`;
+          case "many":
+            return `${count} změny zatím není ve hře`;
+          default:
+            return `${count} změn zatím není ve hře`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Änderung noch nicht in deinem Spiel`;
+          default:
+            return `${count} Änderungen noch nicht in deinem Spiel`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cambio aún no está en tu juego`;
+          case "many":
+            return `${count} de cambios aún no están en tu juego`;
+          default:
+            return `${count} cambios aún no están en tu juego`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modification pas encore dans votre jeu`;
+          case "many":
+            return `${count} de modifications pas encore dans votre jeu`;
+          default:
+            return `${count} modifications pas encore dans votre jeu`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件の変更はまだゲームに入っていません`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `변경 ${count}개가 아직 게임에 없어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} zmiana jeszcze nie w grze`;
+          case "few":
+            return `${count} zmiany jeszcze nie w grze`;
+          case "many":
+            return `${count} zmian jeszcze nie w grze`;
+          default:
+            return `${count} zmiany jeszcze nie w grze`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} mudança ainda não está no seu jogo`;
+          case "many":
+            return `${count} de mudanças ainda não estão no seu jogo`;
+          default:
+            return `${count} mudanças ainda não estão no seu jogo`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} изменение ещё не в игре`;
+          case "few":
+            return `${count} изменения ещё не в игре`;
+          case "many":
+            return `${count} изменений ещё не в игре`;
+          default:
+            return `${count} изменения ещё не в игре`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thay đổi chưa có trong trò chơi`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项更改还没进入游戏`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項變更還沒進入遊戲`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çĥáñĝé ñöţ îñ ýöûŕ ĝáɱé ýéţ ~~~~~~~~~~]`;
+          default:
+            return `[${count} çĥáñĝéš ñöţ îñ ýöûŕ ĝáɱé ýéţ ~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ change not in your game yet‬`;
+          default:
+            return `${count}‮ changes not in your game yet‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} change not in your game yet`;
+      default:
+        return `${count} changes not in your game yet`;
+    }
   }
   function editorNothingFound() {
     switch (currentLanguage()) {
@@ -92523,40 +93466,215 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `about 1 in ${count}`;
   }
+  function editorPickOne() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على عنصر لتعديله.`;
+      case "cs":
+        return `Klikněte na něco a změňte to.`;
+      case "de":
+        return `Klick etwas an, um es zu ändern.`;
+      case "es":
+        return `Pulsa uno para cambiarlo.`;
+      case "fr":
+        return `Cliquez sur un élément pour le modifier.`;
+      case "ja":
+        return `変更したいものを押してください。`;
+      case "ko":
+        return `바꿀 것을 누르세요.`;
+      case "pl":
+        return `Kliknij coś, żeby to zmienić.`;
+      case "pt-BR":
+        return `Clique em um para mudá-lo.`;
+      case "ru":
+        return `Нажмите на что-нибудь, чтобы изменить.`;
+      case "vi":
+        return `Bấm vào một mục để sửa.`;
+      case "zh-Hans":
+        return `点一个来修改。`;
+      case "zh-Hant":
+        return `點一個來修改。`;
+      case "en-XA":
+        return `[Þŕéšš öñé ţö çĥáñĝé îţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one to change it.‬`;
+    }
+    return `Press one to change it.`;
+  }
   function editorProblem() {
     switch (currentLanguage()) {
       case "ar":
-        return `هذا المحرّر لا يطابق ملفات اللعبة.`;
+        return `لم يعد جزء من هذا المحرّر يطابق لعبتك.`;
       case "cs":
-        return `Tento editor neodpovídá souborům hry.`;
+        return `Část tohoto editoru už neodpovídá vaší hře.`;
       case "de":
-        return `Dieser Editor passt nicht zu den Dateien des Spiels.`;
+        return `Ein Teil dieses Editors passt nicht mehr zu deinem Spiel.`;
       case "es":
-        return `Este editor no coincide con los archivos del juego.`;
+        return `Una parte de este editor ya no coincide con tu juego.`;
       case "fr":
-        return `Cet éditeur ne correspond pas aux fichiers du jeu.`;
+        return `Une partie de cet éditeur ne correspond plus à votre jeu.`;
       case "ja":
-        return `このエディターはゲームのファイルと合っていません。`;
+        return `このエディターの一部がゲームと合わなくなっています。`;
       case "ko":
-        return `이 에디터가 게임 파일과 맞지 않아요.`;
+        return `이 에디터의 일부가 더는 게임과 맞지 않아요.`;
       case "pl":
-        return `Ten edytor nie zgadza się z plikami gry.`;
+        return `Część tego edytora nie zgadza się już z twoją grą.`;
       case "pt-BR":
-        return `Este editor não combina com os arquivos do jogo.`;
+        return `Uma parte deste editor não combina mais com o seu jogo.`;
       case "ru":
-        return `Этот редактор не совпадает с файлами игры.`;
+        return `Часть этого редактора больше не совпадает с вашей игрой.`;
       case "vi":
-        return `Trình chỉnh sửa này không khớp với các tệp của trò chơi.`;
+        return `Một phần của trình chỉnh sửa này không còn khớp với trò chơi của bạn.`;
       case "zh-Hans":
-        return `这个编辑器与游戏文件不一致。`;
+        return `这个编辑器有一部分与你的游戏对不上了。`;
       case "zh-Hant":
-        return `這個編輯器與遊戲檔案不一致。`;
+        return `這個編輯器有一部分與你的遊戲對不上了。`;
       case "en-XA":
-        return `[Ţĥîš éðîţöŕ ðöéš ñöţ ɱáţçĥ ţĥé ĝáɱé’š ƒîļéš. ~~~~~~~~~~~~~~~]`;
+        return `[Å þáŕţ öƒ ţĥîš éðîţöŕ ðöéš ñöţ ɱáţçĥ ýöûŕ ĝáɱé áñý ɱöŕé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This editor does not match the game’s files.‬`;
+        return `‮A part of this editor does not match your game any more.‬`;
     }
-    return `This editor does not match the game’s files.`;
+    return `A part of this editor does not match your game any more.`;
+  }
+  function editorProblemWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما الذي حدث`;
+      case "cs":
+        return `Co se pokazilo`;
+      case "de":
+        return `Was schiefging`;
+      case "es":
+        return `Qué salió mal`;
+      case "fr":
+        return `Ce qui n’a pas marché`;
+      case "ja":
+        return `何が起きたか`;
+      case "ko":
+        return `무엇이 잘못됐나요`;
+      case "pl":
+        return `Co poszło nie tak`;
+      case "pt-BR":
+        return `O que deu errado`;
+      case "ru":
+        return `Что пошло не так`;
+      case "vi":
+        return `Điều gì đã sai`;
+      case "zh-Hans":
+        return `出了什么问题`;
+      case "zh-Hant":
+        return `出了什麼問題`;
+      case "en-XA":
+        return `[Ŵĥáţ ŵéñţ ŵŕöñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮What went wrong‬`;
+    }
+    return `What went wrong`;
+  }
+  function editorProperties() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خصائصك`;
+      case "cs":
+        return `Vaše vlastnosti`;
+      case "de":
+        return `Deine Eigenschaften`;
+      case "es":
+        return `Tus propiedades`;
+      case "fr":
+        return `Vos propriétés`;
+      case "ja":
+        return `あなたのプロパティ`;
+      case "ko":
+        return `내 속성`;
+      case "pl":
+        return `Twoje właściwości`;
+      case "pt-BR":
+        return `Suas propriedades`;
+      case "ru":
+        return `Ваши свойства`;
+      case "vi":
+        return `Thuộc tính của bạn`;
+      case "zh-Hans":
+        return `你的属性`;
+      case "zh-Hant":
+        return `你的屬性`;
+      case "en-XA":
+        return `[Ýöûŕ þŕöþéŕţîéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Your properties‬`;
+    }
+    return `Your properties`;
+  }
+  function editorPropertiesEdit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديل الخصائص`;
+      case "cs":
+        return `Upravit vlastnosti`;
+      case "de":
+        return `Eigenschaften bearbeiten`;
+      case "es":
+        return `Editar propiedades`;
+      case "fr":
+        return `Modifier les propriétés`;
+      case "ja":
+        return `プロパティを編集`;
+      case "ko":
+        return `속성 편집`;
+      case "pl":
+        return `Edytuj właściwości`;
+      case "pt-BR":
+        return `Editar propriedades`;
+      case "ru":
+        return `Изменить свойства`;
+      case "vi":
+        return `Sửa thuộc tính`;
+      case "zh-Hans":
+        return `编辑属性`;
+      case "zh-Hant":
+        return `編輯屬性`;
+      case "en-XA":
+        return `[Éðîţ þŕöþéŕţîéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Edit properties‬`;
+    }
+    return `Edit properties`;
+  }
+  function editorPropertiesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد بعد. أضف واحدة ليتمكن الكل من استخدامها.`;
+      case "cs":
+        return `Zatím žádné. Přidejte vlastnost a budou ji moct používat všechny.`;
+      case "de":
+        return `Noch keine. Füg eine hinzu, dann können alle sie nutzen.`;
+      case "es":
+        return `Todavía no hay ninguna. Añade una y todos podrán usarla.`;
+      case "fr":
+        return `Aucune pour le moment. Ajoutez-en une, et tous pourront l’utiliser.`;
+      case "ja":
+        return `まだありません。追加すると、どれにでも使えます。`;
+      case "ko":
+        return `아직 없어요. 하나 추가하면 모두가 쓸 수 있어요.`;
+      case "pl":
+        return `Jeszcze żadnych. Dodaj jedną, a wszystkie będą mogły jej używać.`;
+      case "pt-BR":
+        return `Nenhuma ainda. Adicione uma, e todos poderão usá-la.`;
+      case "ru":
+        return `Пока нет. Добавьте свойство, и его смогут использовать все.`;
+      case "vi":
+        return `Chưa có. Thêm một thuộc tính, và mọi mục đều dùng được.`;
+      case "zh-Hans":
+        return `还没有。添加一个，每一项都能用。`;
+      case "zh-Hant":
+        return `還沒有。新增一個，每一項都能用。`;
+      case "en-XA":
+        return `[Ñöñé ýéţ. Åðð öñé, áñð éṽéŕý öñé öƒ ţĥéɱ çáñ ûšé îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None yet. Add one, and every one of them can use it.‬`;
+    }
+    return `None yet. Add one, and every one of them can use it.`;
   }
   function editorPropertyAdd() {
     switch (currentLanguage()) {
@@ -92596,37 +93714,178 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorPropertyAddHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحصل عليها كل العناصر، ويمكنك إيقافها حيث لا تنطبق. لا تستخدمها اللعبة حتى تُبنى فيها: احفظ، ثم اطلب ذلك من GM.`;
+        return `يمكن للكل استخدامها. لا تعرفها اللعبة بعد: احفظ، ثم اطلب من GM أن يبنيها فيها.`;
       case "cs":
-        return `Dostanou ji všechny a tam, kde se nehodí, ji můžete vypnout. Hra ji použije, až bude zabudovaná: uložte a pak požádejte GM.`;
+        return `Můžou ji používat všechny. Hra ji ještě nezná: uložte a pak požádejte GM, ať ji zabuduje.`;
       case "de":
-        return `Alle bekommen sie, und du kannst sie ausschalten, wo sie nicht passt. Das Spiel nutzt sie erst, wenn sie eingebaut ist: speichere und frag dann den GM.`;
+        return `Alle können sie nutzen. Das Spiel kennt sie noch nicht: Speichere und bitte dann deinen GM, sie einzubauen.`;
       case "es":
-        return `Todos la reciben, y puedes apagarla donde no se aplique. El juego no la usa hasta que se incorpore: guarda y luego pídeselo al GM.`;
+        return `Todos pueden usarla. El juego todavía no la conoce: guarda y luego pide a tu GM que la incorpore.`;
       case "fr":
-        return `Tous la reçoivent, et vous pouvez la désactiver là où elle ne s’applique pas. Le jeu ne l’utilise pas avant qu’elle y soit intégrée : enregistrez, puis demandez au GM.`;
+        return `Tous peuvent l’utiliser. Le jeu ne la connaît pas encore : enregistrez, puis demandez à votre GM de l’intégrer.`;
       case "ja":
-        return `すべてに追加され、当てはまらないものではオフにできます。ゲームに組み込むまでは使われません。保存してから GM に頼んでください。`;
+        return `どれにでも使えます。ゲームはまだ知らないので、保存してから GM に組み込みを頼んでください。`;
       case "ko":
-        return `모두에 추가되고, 맞지 않는 곳에서는 끌 수 있어요. 게임에 만들어 넣어야 쓰여요. 저장한 다음 GM에게 부탁하세요.`;
+        return `모두가 쓸 수 있어요. 게임은 아직 몰라요. 저장한 다음 GM에게 만들어 넣어 달라고 하세요.`;
       case "pl":
-        return `Dostaną ją wszystkie, a tam, gdzie nie pasuje, możesz ją wyłączyć. Gra użyje jej dopiero po wbudowaniu: zapisz, a potem poproś GM.`;
+        return `Wszystkie mogą jej używać. Gra jeszcze jej nie zna: zapisz, a potem poproś GM o wbudowanie jej.`;
       case "pt-BR":
-        return `Todos recebem, e você pode desligar onde não se aplica. O jogo só usa depois que ela for incluída: salve e depois peça ao GM.`;
+        return `Todos podem usá-la. O jogo ainda não a conhece: salve e depois peça ao seu GM para incluí-la.`;
       case "ru":
-        return `Его получат все, а там, где оно не нужно, его можно выключить. Игра начнёт его использовать, когда его встроят: сохраните и попросите GM.`;
+        return `Его смогут использовать все. Игра о нём ещё не знает: сохраните и попросите GM встроить его.`;
       case "vi":
-        return `Mọi mục đều có nó, và bạn có thể tắt ở chỗ không cần. Trò chơi chỉ dùng nó khi đã được đưa vào: hãy lưu rồi nhờ GM.`;
+        return `Mọi mục đều dùng được. Trò chơi chưa biết đến nó: hãy lưu, rồi nhờ GM đưa nó vào.`;
       case "zh-Hans":
-        return `每一项都会有它，不适用的可以关掉。做进游戏之后才会生效：先保存，再请 GM 来做。`;
+        return `每一项都能用。游戏还不认识它：先保存，再请 GM 做进游戏。`;
       case "zh-Hant":
-        return `每一項都會有它，不適用的可以關掉。做進遊戲之後才會生效：先儲存，再請 GM 來做。`;
+        return `每一項都能用。遊戲還不認識它：先儲存，再請 GM 做進遊戲。`;
       case "en-XA":
-        return `[Éṽéŕý öñé ĝéţš îţ, áñð ýöû çáñ šŵîţçĥ îţ öƒƒ ŵĥéŕé îţ ðöéš ñöţ áþþļý. Ţĥé ĝáɱé ðöéš ñöţ ûšé îţ ûñţîļ îţ îš ƀûîļţ îñ: šáṽé, ţĥéñ ášķ ţĥé ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý öñé öƒ ţĥéɱ çáñ ûšé îţ. Ţĥé ĝáɱé ðöéš ñöţ ķñöŵ îţ ýéţ: šáṽé îţ, ţĥéñ ášķ ýöûŕ ĜṀ ţö ƀûîļð îţ îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every one gets it, and you can switch it off where it does not apply. The game does not use it until it is built in: save, then ask the GM.‬`;
+        return `‮Every one of them can use it. The game does not know it yet: save it, then ask your GM to build it in.‬`;
     }
-    return `Every one gets it, and you can switch it off where it does not apply. The game does not use it until it is built in: save, then ask the GM.`;
+    return `Every one of them can use it. The game does not know it yet: save it, then ask your GM to build it in.`;
+  }
+  function editorPropertyFor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيلها لـ`;
+      case "cs":
+        return `Zapnout pro`;
+      case "de":
+        return `Einschalten für`;
+      case "es":
+        return `Activarla para`;
+      case "fr":
+        return `L’activer pour`;
+      case "ja":
+        return `オンにする対象`;
+      case "ko":
+        return `켤 대상`;
+      case "pl":
+        return `Włącz dla`;
+      case "pt-BR":
+        return `Ligar para`;
+      case "ru":
+        return `Включить для`;
+      case "vi":
+        return `Bật cho`;
+      case "zh-Hans":
+        return `为谁开启`;
+      case "zh-Hant":
+        return `為誰開啟`;
+      case "en-XA":
+        return `[Ţûŕñ îţ öñ ƒöŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮Turn it on for‬`;
+    }
+    return `Turn it on for`;
+  }
+  function editorPropertyForAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الكل`;
+      case "cs":
+        return `Všechny`;
+      case "de":
+        return `Alle`;
+      case "es":
+        return `Todos`;
+      case "fr":
+        return `Tous`;
+      case "ja":
+        return `すべて`;
+      case "ko":
+        return `모두`;
+      case "pl":
+        return `Wszystkie`;
+      case "pt-BR":
+        return `Todos`;
+      case "ru":
+        return `Все`;
+      case "vi":
+        return `Tất cả`;
+      case "zh-Hans":
+        return `全部`;
+      case "zh-Hant":
+        return `全部`;
+      case "en-XA":
+        return `[Åļļ öƒ ţĥéɱ ~~~~]`;
+      case "ar-XB":
+        return `‮All of them‬`;
+    }
+    return `All of them`;
+  }
+  function editorPropertyForNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد بعد`;
+      case "cs":
+        return `Zatím žádné`;
+      case "de":
+        return `Noch keine`;
+      case "es":
+        return `Ninguno todavía`;
+      case "fr":
+        return `Aucun pour le moment`;
+      case "ja":
+        return `まだなし`;
+      case "ko":
+        return `아직 없음`;
+      case "pl":
+        return `Jeszcze żadne`;
+      case "pt-BR":
+        return `Nenhum ainda`;
+      case "ru":
+        return `Пока никто`;
+      case "vi":
+        return `Chưa mục nào`;
+      case "zh-Hans":
+        return `暂时都不开`;
+      case "zh-Hant":
+        return `暫時都不開`;
+      case "en-XA":
+        return `[Ñöñé ýéţ ~~~]`;
+      case "ar-XB":
+        return `‮None yet‬`;
+    }
+    return `None yet`;
+  }
+  function editorPropertyForOne(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} فقط`;
+      case "cs":
+        return `Jen ${name}`;
+      case "de":
+        return `Nur ${name}`;
+      case "es":
+        return `Solo ${name}`;
+      case "fr":
+        return `Seulement ${name}`;
+      case "ja":
+        return `${name} だけ`;
+      case "ko":
+        return `${name}만`;
+      case "pl":
+        return `Tylko ${name}`;
+      case "pt-BR":
+        return `Só ${name}`;
+      case "ru":
+        return `Только ${name}`;
+      case "vi":
+        return `Chỉ ${name}`;
+      case "zh-Hans":
+        return `只有 ${name}`;
+      case "zh-Hant":
+        return `只有 ${name}`;
+      case "en-XA":
+        return `[Öñļý ${name} ~~]`;
+      case "ar-XB":
+        return `‮Only ‬${name}`;
+    }
+    return `Only ${name}`;
   }
   function editorPropertyKind() {
     switch (currentLanguage()) {
@@ -92662,42 +93921,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Kind‬`;
     }
     return `Kind`;
-  }
-  function editorPropertyMenu(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `خيارات ${name}`;
-      case "cs":
-        return `Možnosti: ${name}`;
-      case "de":
-        return `Optionen für ${name}`;
-      case "es":
-        return `Opciones de ${name}`;
-      case "fr":
-        return `Options de ${name}`;
-      case "ja":
-        return `${name} のオプション`;
-      case "ko":
-        return `${name} 옵션`;
-      case "pl":
-        return `Opcje: ${name}`;
-      case "pt-BR":
-        return `Opções de ${name}`;
-      case "ru":
-        return `Действия со свойством: ${name}`;
-      case "vi":
-        return `Tùy chọn cho ${name}`;
-      case "zh-Hans":
-        return `${name} 的选项`;
-      case "zh-Hant":
-        return `${name} 的選項`;
-      case "en-XA":
-        return `[Öþţîöñš ƒöŕ ${name} ~~~~]`;
-      case "ar-XB":
-        return `‮Options for ‬${name}`;
-    }
-    return `Options for ${name}`;
   }
   function editorPropertyName() {
     switch (currentLanguage()) {
@@ -92769,6 +93992,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Area of effect`;
   }
+  function editorPropertyNameNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطها اسمًا أولًا.`;
+      case "cs":
+        return `Nejdřív ji pojmenujte.`;
+      case "de":
+        return `Gib ihr zuerst einen Namen.`;
+      case "es":
+        return `Primero ponle un nombre.`;
+      case "fr":
+        return `Donnez-lui d’abord un nom.`;
+      case "ja":
+        return `先に名前を付けてください。`;
+      case "ko":
+        return `먼저 이름을 지어 주세요.`;
+      case "pl":
+        return `Najpierw podaj nazwę.`;
+      case "pt-BR":
+        return `Primeiro dê um nome a ela.`;
+      case "ru":
+        return `Сначала дайте ему название.`;
+      case "vi":
+        return `Hãy đặt tên cho nó trước.`;
+      case "zh-Hans":
+        return `先给它起个名字。`;
+      case "zh-Hant":
+        return `先幫它取個名字。`;
+      case "en-XA":
+        return `[Ĝîṽé îţ á ñáɱé ƒîŕšţ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give it a name first.‬`;
+    }
+    return `Give it a name first.`;
+  }
+  function editorPropertyNameOf(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم ${name}`;
+      case "cs":
+        return `Název: ${name}`;
+      case "de":
+        return `Name von ${name}`;
+      case "es":
+        return `Nombre de ${name}`;
+      case "fr":
+        return `Nom de ${name}`;
+      case "ja":
+        return `${name} の名前`;
+      case "ko":
+        return `${name}의 이름`;
+      case "pl":
+        return `Nazwa: ${name}`;
+      case "pt-BR":
+        return `Nome de ${name}`;
+      case "ru":
+        return `Название: ${name}`;
+      case "vi":
+        return `Tên của ${name}`;
+      case "zh-Hans":
+        return `${name} 的名称`;
+      case "zh-Hant":
+        return `${name} 的名稱`;
+      case "en-XA":
+        return `[Ñáɱé öƒ ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Name of ‬${name}`;
+    }
+    return `Name of ${name}`;
+  }
   function editorPropertyNeeded() {
     switch (currentLanguage()) {
       case "ar":
@@ -92809,70 +94103,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `غير مستخدمة`;
       case "cs":
-        return `nepoužívá se`;
+        return `Nepoužívá se`;
       case "de":
-        return `nicht genutzt`;
+        return `Nicht genutzt`;
       case "es":
-        return `no se usa`;
+        return `No se usa`;
       case "fr":
-        return `non utilisée`;
+        return `Non utilisée`;
       case "ja":
         return `使わない`;
       case "ko":
         return `사용 안 함`;
       case "pl":
-        return `nieużywane`;
+        return `Nieużywane`;
       case "pt-BR":
-        return `não usa`;
+        return `Não usa`;
       case "ru":
-        return `не используется`;
+        return `Не используется`;
       case "vi":
-        return `không dùng`;
+        return `Không dùng`;
       case "zh-Hans":
         return `不使用`;
       case "zh-Hant":
         return `不使用`;
       case "en-XA":
-        return `[ñöţ ûšéð ~~~]`;
+        return `[Ñöţ ûšéð ~~~]`;
       case "ar-XB":
-        return `‮not used‬`;
+        return `‮Not used‬`;
     }
-    return `not used`;
+    return `Not used`;
   }
   function editorPropertyOptional() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستخدمها الكل`;
+        return `ليست لدى الكل`;
       case "cs":
-        return `Ne všechny ji používají`;
+        return `Některé ji nemají`;
       case "de":
-        return `Nicht alle nutzen sie`;
+        return `Nicht bei allen`;
       case "es":
-        return `No todos la usan`;
+        return `Algunos no la usan`;
       case "fr":
-        return `Tous ne l’utilisent pas`;
+        return `Certains s’en passent`;
       case "ja":
         return `使わないものもある`;
       case "ko":
-        return `모두 쓰는 건 아님`;
+        return `없는 것도 있음`;
       case "pl":
-        return `Nie wszystkie jej używają`;
+        return `Nie wszystkie ją mają`;
       case "pt-BR":
-        return `Nem todos usam`;
+        return `Alguns ficam sem`;
       case "ru":
-        return `Используют не все`;
+        return `Есть не у всех`;
       case "vi":
-        return `Không phải mục nào cũng dùng`;
+        return `Một số không có`;
       case "zh-Hans":
-        return `不是每一项都用`;
+        return `有些可以没有`;
       case "zh-Hant":
-        return `不是每一項都用`;
+        return `有些可以沒有`;
       case "en-XA":
-        return `[Ñöţ éṽéŕý öñé ûšéš îţ ~~~~~~~]`;
+        return `[Šöɱé ĝö ŵîţĥöûţ îţ ~~~~~~]`;
       case "ar-XB":
-        return `‮Not every one uses it‬`;
+        return `‮Some go without it‬`;
     }
-    return `Not every one uses it`;
+    return `Some go without it`;
   }
   function editorPropertyOptions() {
     switch (currentLanguage()) {
@@ -92909,6 +94203,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Choices`;
   }
+  function editorPropertyOptionsNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعطها اختيارين أو أكثر.`;
+      case "cs":
+        return `Zadejte aspoň dvě možnosti.`;
+      case "de":
+        return `Gib mindestens zwei Auswahlmöglichkeiten an.`;
+      case "es":
+        return `Dale dos opciones o más.`;
+      case "fr":
+        return `Donnez-lui au moins deux choix.`;
+      case "ja":
+        return `選択肢を 2 つ以上入れてください。`;
+      case "ko":
+        return `선택지를 두 개 이상 넣어 주세요.`;
+      case "pl":
+        return `Podaj co najmniej dwie opcje.`;
+      case "pt-BR":
+        return `Dê duas opções ou mais.`;
+      case "ru":
+        return `Задайте хотя бы два варианта.`;
+      case "vi":
+        return `Hãy cho nó ít nhất hai lựa chọn.`;
+      case "zh-Hans":
+        return `请给出至少两个选项。`;
+      case "zh-Hant":
+        return `請給出至少兩個選項。`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ţŵö çĥöîçéš öŕ ɱöŕé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Give it two choices or more.‬`;
+    }
+    return `Give it two choices or more.`;
+  }
   function editorPropertyRemove() {
     switch (currentLanguage()) {
       case "ar":
@@ -92944,40 +94273,183 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove from all`;
   }
-  function editorPropertyRename() {
+  function editorPropertyRemoveOne(input2) {
+    const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `إعادة التسمية`;
+        return `إزالة ${name} من الكل`;
       case "cs":
-        return `Přejmenovat`;
+        return `Odebrat ze všech: ${name}`;
       case "de":
-        return `Umbenennen`;
+        return `${name} bei allen entfernen`;
       case "es":
-        return `Cambiar nombre`;
+        return `Quitar ${name} de todos`;
       case "fr":
-        return `Renommer`;
+        return `Retirer ${name} de tous`;
       case "ja":
-        return `名前を変更`;
+        return `${name} をすべてから削除`;
       case "ko":
-        return `이름 바꾸기`;
+        return `모두에서 ${name} 삭제`;
       case "pl":
-        return `Zmień nazwę`;
+        return `Usuń ze wszystkich: ${name}`;
       case "pt-BR":
-        return `Renomear`;
+        return `Remover ${name} de todos`;
       case "ru":
-        return `Переименовать`;
+        return `Удалить у всех: ${name}`;
       case "vi":
-        return `Đổi tên`;
+        return `Xóa ${name} khỏi tất cả`;
       case "zh-Hans":
-        return `重命名`;
+        return `从全部移除 ${name}`;
       case "zh-Hant":
-        return `重新命名`;
+        return `從全部移除 ${name}`;
       case "en-XA":
-        return `[Ŕéñáɱé ~~]`;
+        return `[Ŕéɱöṽé ${name} ƒŕöɱ áļļ ~~~~~~]`;
       case "ar-XB":
-        return `‮Rename‬`;
+        return `‮Remove ‬${name}‮ from all‬`;
     }
-    return `Rename`;
+    return `Remove ${name} from all`;
+  }
+  function editorPropertyTurnOffFor(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف: ${name}`;
+      case "cs":
+        return `Vypnout: ${name}`;
+      case "de":
+        return `Ausschalten: ${name}`;
+      case "es":
+        return `Desactivar: ${name}`;
+      case "fr":
+        return `Désactiver : ${name}`;
+      case "ja":
+        return `オフにする：${name}`;
+      case "ko":
+        return `끄기: ${name}`;
+      case "pl":
+        return `Wyłącz: ${name}`;
+      case "pt-BR":
+        return `Desligar: ${name}`;
+      case "ru":
+        return `Выключить: ${name}`;
+      case "vi":
+        return `Tắt: ${name}`;
+      case "zh-Hans":
+        return `关闭：${name}`;
+      case "zh-Hant":
+        return `關閉：${name}`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ: ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Turn off: ‬${name}`;
+    }
+    return `Turn off: ${name}`;
+  }
+  function editorPropertyTurnOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل`;
+      case "cs":
+        return `Zapnout`;
+      case "de":
+        return `Einschalten`;
+      case "es":
+        return `Activar`;
+      case "fr":
+        return `Activer`;
+      case "ja":
+        return `オンにする`;
+      case "ko":
+        return `켜기`;
+      case "pl":
+        return `Włącz`;
+      case "pt-BR":
+        return `Ligar`;
+      case "ru":
+        return `Включить`;
+      case "vi":
+        return `Bật`;
+      case "zh-Hans":
+        return `开启`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ~~~]`;
+      case "ar-XB":
+        return `‮Turn on‬`;
+    }
+    return `Turn on`;
+  }
+  function editorPropertyTurnOnFor(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل: ${name}`;
+      case "cs":
+        return `Zapnout: ${name}`;
+      case "de":
+        return `Einschalten: ${name}`;
+      case "es":
+        return `Activar: ${name}`;
+      case "fr":
+        return `Activer : ${name}`;
+      case "ja":
+        return `オンにする：${name}`;
+      case "ko":
+        return `켜기: ${name}`;
+      case "pl":
+        return `Włącz: ${name}`;
+      case "pt-BR":
+        return `Ligar: ${name}`;
+      case "ru":
+        return `Включить: ${name}`;
+      case "vi":
+        return `Bật: ${name}`;
+      case "zh-Hans":
+        return `开启：${name}`;
+      case "zh-Hant":
+        return `開啟：${name}`;
+      case "en-XA":
+        return `[Ţûŕñ öñ: ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Turn on: ‬${name}`;
+    }
+    return `Turn on: ${name}`;
+  }
+  function editorPropertyTwice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديك خاصية بهذا الاسم.`;
+      case "cs":
+        return `Vlastnost s tímto názvem už máte.`;
+      case "de":
+        return `Du hast schon eine Eigenschaft mit diesem Namen.`;
+      case "es":
+        return `Ya tienes una propiedad con ese nombre.`;
+      case "fr":
+        return `Vous avez déjà une propriété de ce nom.`;
+      case "ja":
+        return `同じ名前のプロパティがあります。`;
+      case "ko":
+        return `같은 이름의 속성이 있어요.`;
+      case "pl":
+        return `Masz już właściwość o tej nazwie.`;
+      case "pt-BR":
+        return `Você já tem uma propriedade com esse nome.`;
+      case "ru":
+        return `Свойство с таким названием уже есть.`;
+      case "vi":
+        return `Bạn đã có một thuộc tính tên này.`;
+      case "zh-Hans":
+        return `你已经有同名的属性了。`;
+      case "zh-Hant":
+        return `你已經有同名的屬性了。`;
+      case "en-XA":
+        return `[Ýöû ĥáṽé á þŕöþéŕţý ŵîţĥ ţĥáţ ñáɱé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You have a property with that name.‬`;
+    }
+    return `You have a property with that name.`;
   }
   function editorPropertyUnit() {
     switch (currentLanguage()) {
@@ -93013,6 +94485,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Unit‬`;
     }
     return `Unit`;
+  }
+  function editorPropertyUsedBy(input2) {
+    const all = input2.all;
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدمها ${count} من ${all}`;
+      case "cs":
+        return `Používá ji ${count} z ${all}`;
+      case "de":
+        return `${count} von ${all} nutzen sie`;
+      case "es":
+        return `La usan ${count} de ${all}`;
+      case "fr":
+        return `Utilisée par ${count} sur ${all}`;
+      case "ja":
+        return `${all} 個中 ${count} 個が使用`;
+      case "ko":
+        return `${all}개 중 ${count}개가 사용`;
+      case "pl":
+        return `Używa jej ${count} z ${all}`;
+      case "pt-BR":
+        return `${count} de ${all} usam`;
+      case "ru":
+        return `Используют: ${count} из ${all}`;
+      case "vi":
+        return `${count} trên ${all} đang dùng`;
+      case "zh-Hans":
+        return `${all} 个中有 ${count} 个使用`;
+      case "zh-Hant":
+        return `${all} 個中有 ${count} 個使用`;
+      case "en-XA":
+        return `[${count} öƒ ${all} ûšé îţ ~~~~]`;
+      case "ar-XB":
+        return `${count}‮ of ‬${all}‮ use it‬`;
+    }
+    return `${count} of ${all} use it`;
   }
   function editorPropertyUses(input2) {
     const name = input2.name;
@@ -93156,6 +94665,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove ${name}`;
   }
+  function editorSame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مطابق للعبتك`;
+      case "cs":
+        return `Stejné jako ve hře`;
+      case "de":
+        return `Genau wie in deinem Spiel`;
+      case "es":
+        return `Igual que tu juego`;
+      case "fr":
+        return `Identique à votre jeu`;
+      case "ja":
+        return `ゲームと同じです`;
+      case "ko":
+        return `게임과 같아요`;
+      case "pl":
+        return `Tak samo jak w grze`;
+      case "pt-BR":
+        return `Igual ao seu jogo`;
+      case "ru":
+        return `Как в вашей игре`;
+      case "vi":
+        return `Giống trò chơi của bạn`;
+      case "zh-Hans":
+        return `与你的游戏一致`;
+      case "zh-Hant":
+        return `與你的遊戲一致`;
+      case "en-XA":
+        return `[Šáɱé áš ýöûŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Same as your game‬`;
+    }
+    return `Same as your game`;
+  }
   function editorSave() {
     switch (currentLanguage()) {
       case "ar":
@@ -93190,6 +94734,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Save‬`;
     }
     return `Save`;
+  }
+  function editorSaveCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `حفظ (${count})`;
+          case "one":
+            return `حفظ تغيير واحد (${count})`;
+          case "two":
+            return `حفظ تغييرين (${count})`;
+          case "few":
+            return `حفظ ${count} تغييرات`;
+          case "many":
+            return `حفظ ${count} تغييرًا`;
+          default:
+            return `حفظ ${count} تغيير`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Uložit ${count} změnu`;
+          case "few":
+            return `Uložit ${count} změny`;
+          case "many":
+            return `Uložit ${count} změny`;
+          default:
+            return `Uložit ${count} změn`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Änderung speichern`;
+          default:
+            return `${count} Änderungen speichern`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Guardar ${count} cambio`;
+          case "many":
+            return `Guardar ${count} de cambios`;
+          default:
+            return `Guardar ${count} cambios`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Enregistrer ${count} modification`;
+          case "many":
+            return `Enregistrer ${count} de modifications`;
+          default:
+            return `Enregistrer ${count} modifications`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件の変更を保存`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `변경 ${count}개 저장`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Zapisz ${count} zmianę`;
+          case "few":
+            return `Zapisz ${count} zmiany`;
+          case "many":
+            return `Zapisz ${count} zmian`;
+          default:
+            return `Zapisz ${count} zmiany`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Salvar ${count} mudança`;
+          case "many":
+            return `Salvar ${count} de mudanças`;
+          default:
+            return `Salvar ${count} mudanças`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Сохранить ${count} изменение`;
+          case "few":
+            return `Сохранить ${count} изменения`;
+          case "many":
+            return `Сохранить ${count} изменений`;
+          default:
+            return `Сохранить ${count} изменения`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Lưu ${count} thay đổi`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `保存 ${count} 项更改`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `儲存 ${count} 項變更`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šáṽé ${count} çĥáñĝé ~~~~]`;
+          default:
+            return `[Šáṽé ${count} çĥáñĝéš ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Save ‬${count}‮ change‬`;
+          default:
+            return `‮Save ‬${count}‮ changes‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Save ${count} change`;
+      default:
+        return `Save ${count} changes`;
+    }
   }
   function editorSaveFailed() {
     switch (currentLanguage()) {
@@ -93226,40 +94902,137 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your changes could not be saved. Try again.`;
   }
-  function editorSaved() {
+  function editorSaved(input2) {
+    const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
-        return `حُفظ في اللعبة`;
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لم يُحفظ أي تغيير (${count}).`;
+          case "one":
+            return `حُفظ تغيير واحد (${count}) في لعبتك. لا يعلم به إلا المساعدون الذين يعملون عليه.`;
+          case "two":
+            return `حُفظ تغييران (${count}) في لعبتك. لا يعلم بهما إلا المساعدون الذين يعملون عليهما.`;
+          case "few":
+            return `حُفظت ${count} تغييرات في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.`;
+          case "many":
+            return `حُفظ ${count} تغييرًا في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.`;
+          default:
+            return `حُفظ ${count} تغيير في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.`;
+        }
       case "cs":
-        return `Uloženo do hry`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Do hry uložena ${count} změna. Dozví se to jen pomocníci, kteří na tom pracují.`;
+          case "few":
+            return `Do hry uloženy ${count} změny. Dozví se to jen pomocníci, kteří na tom pracují.`;
+          case "many":
+            return `Do hry uloženo ${count} změny. Dozví se to jen pomocníci, kteří na tom pracují.`;
+          default:
+            return `Do hry uloženo ${count} změn. Dozví se to jen pomocníci, kteří na tom pracují.`;
+        }
       case "de":
-        return `Im Spiel gespeichert`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Änderung im Spiel gespeichert. Nur Helfer, die daran arbeiten, erfahren davon.`;
+          default:
+            return `${count} Änderungen im Spiel gespeichert. Nur Helfer, die daran arbeiten, erfahren davon.`;
+        }
       case "es":
-        return `Guardado en el juego`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cambio guardado en tu juego. Solo se enteran los ayudantes que trabajan en esto.`;
+          case "many":
+            return `${count} de cambios guardados en tu juego. Solo se enteran los ayudantes que trabajan en esto.`;
+          default:
+            return `${count} cambios guardados en tu juego. Solo se enteran los ayudantes que trabajan en esto.`;
+        }
       case "fr":
-        return `Enregistré dans le jeu`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modification enregistrée dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.`;
+          case "many":
+            return `${count} de modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.`;
+          default:
+            return `${count} modifications enregistrées dans votre jeu. Seuls les assistants qui y travaillent sont prévenus.`;
+        }
       case "ja":
-        return `ゲームに保存しました`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件の変更をゲームに保存しました。関係する作業中のヘルパーにだけ伝わります。`;
+        }
       case "ko":
-        return `게임에 저장했어요`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `변경 ${count}개를 게임에 저장했어요. 이 부분을 작업하는 도우미에게만 알려요.`;
+        }
       case "pl":
-        return `Zapisano w grze`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Zapisano w grze ${count} zmianę. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.`;
+          case "few":
+            return `Zapisano w grze ${count} zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.`;
+          case "many":
+            return `Zapisano w grze ${count} zmian. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.`;
+          default:
+            return `Zapisano w grze ${count} zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.`;
+        }
       case "pt-BR":
-        return `Salvo no jogo`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} mudança salva no seu jogo. Só os ajudantes que trabalham nisso ficam sabendo.`;
+          case "many":
+            return `${count} de mudanças salvas no seu jogo. Só os ajudantes que trabalham nisso ficam sabendo.`;
+          default:
+            return `${count} mudanças salvas no seu jogo. Só os ajudantes que trabalham nisso ficam sabendo.`;
+        }
       case "ru":
-        return `Сохранено в игре`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} изменение сохранено в игре. Об этом узнают только помощники, которые работают над этим.`;
+          case "few":
+            return `${count} изменения сохранены в игре. Об этом узнают только помощники, которые работают над этим.`;
+          case "many":
+            return `${count} изменений сохранено в игре. Об этом узнают только помощники, которые работают над этим.`;
+          default:
+            return `${count} изменения сохранено в игре. Об этом узнают только помощники, которые работают над этим.`;
+        }
       case "vi":
-        return `Đã lưu vào trò chơi`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đã lưu ${count} thay đổi vào trò chơi. Chỉ những trợ lý đang làm phần này được báo.`;
+        }
       case "zh-Hans":
-        return `已保存到游戏`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已把 ${count} 项更改保存到游戏。只有正在做这部分的助手会收到通知。`;
+        }
       case "zh-Hant":
-        return `已儲存到遊戲`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `已把 ${count} 項變更儲存到遊戲。只有正在做這部分的助手會收到通知。`;
+        }
       case "en-XA":
-        return `[Šáṽéð îñ ţĥé ĝáɱé ~~~~~~]`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çĥáñĝé šáṽéð ţö ýöûŕ ĝáɱé. Öñļý ĥéļþéŕš ŵöŕķîñĝ öñ ţĥîš ĥéáŕ áƀöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çĥáñĝéš šáṽéð ţö ýöûŕ ĝáɱé. Öñļý ĥéļþéŕš ŵöŕķîñĝ öñ ţĥîš ĥéáŕ áƀöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
       case "ar-XB":
-        return `‮Saved in the game‬`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ change saved to your game. Only helpers working on this hear about it.‬`;
+          default:
+            return `${count}‮ changes saved to your game. Only helpers working on this hear about it.‬`;
+        }
     }
-    return `Saved in the game`;
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} change saved to your game. Only helpers working on this hear about it.`;
+      default:
+        return `${count} changes saved to your game. Only helpers working on this hear about it.`;
+    }
   }
   function editorSaving() {
     switch (currentLanguage()) {
@@ -93296,6 +95069,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Saving`;
   }
+  function editorTableHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على اسم في الأعلى للترتيب. يمكنك الكتابة في أي خانة.`;
+      case "cs":
+        return `Kliknutím na název nahoře seřadíte. Psát můžete do každého pole.`;
+      case "de":
+        return `Klick oben auf einen Namen, um zu sortieren. Du kannst in jedes Feld tippen.`;
+      case "es":
+        return `Pulsa un nombre de arriba para ordenar. Puedes escribir en cualquier casilla.`;
+      case "fr":
+        return `Cliquez sur un nom en haut pour trier. Vous pouvez écrire dans chaque case.`;
+      case "ja":
+        return `上の名前を押すと並べ替えます。どの欄にも入力できます。`;
+      case "ko":
+        return `위쪽 이름을 누르면 정렬돼요. 어느 칸에나 입력할 수 있어요.`;
+      case "pl":
+        return `Kliknij nazwę u góry, żeby posortować. Pisać możesz w każdym polu.`;
+      case "pt-BR":
+        return `Clique em um nome no topo para ordenar. Você pode digitar em qualquer campo.`;
+      case "ru":
+        return `Нажмите на название сверху, чтобы отсортировать. Писать можно в любой ячейке.`;
+      case "vi":
+        return `Bấm vào một tên ở trên để sắp xếp. Bạn có thể gõ vào mọi ô.`;
+      case "zh-Hans":
+        return `点上方的名称来排序。每个格子都可以输入。`;
+      case "zh-Hant":
+        return `點上方的名稱來排序。每個格子都可以輸入。`;
+      case "en-XA":
+        return `[Þŕéšš á ñáɱé öñ ţöþ ţö šöŕţ. Ţýþé îñ áñý ƀöẋ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press a name on top to sort. Type in any box.‬`;
+    }
+    return `Press a name on top to sort. Type in any box.`;
+  }
   function editorTagsHint() {
     switch (currentLanguage()) {
       case "ar":
@@ -93330,6 +95138,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Put a comma between them‬`;
     }
     return `Put a comma between them`;
+  }
+  function editorTheirs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصبح هذا المحرّر مطابقًا للعبتك الآن.`;
+      case "cs":
+        return `Tento editor je teď stejný jako vaše hra.`;
+      case "de":
+        return `Dieser Editor ist jetzt wieder wie dein Spiel.`;
+      case "es":
+        return `Este editor ya es igual que tu juego.`;
+      case "fr":
+        return `Cet éditeur est maintenant identique à votre jeu.`;
+      case "ja":
+        return `エディターは今のゲームと同じになりました。`;
+      case "ko":
+        return `이제 이 에디터가 게임과 같아요.`;
+      case "pl":
+        return `Ten edytor jest teraz taki sam jak twoja gra.`;
+      case "pt-BR":
+        return `Este editor agora está igual ao seu jogo.`;
+      case "ru":
+        return `Теперь в редакторе то же, что и в игре.`;
+      case "vi":
+        return `Trình chỉnh sửa này giờ giống trò chơi của bạn.`;
+      case "zh-Hans":
+        return `这个编辑器现在与你的游戏一致。`;
+      case "zh-Hant":
+        return `這個編輯器現在與你的遊戲一致。`;
+      case "en-XA":
+        return `[Ţĥîš éðîţöŕ îš ţĥé šáɱé áš ýöûŕ ĝáɱé ñöŵ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This editor is the same as your game now.‬`;
+    }
+    return `This editor is the same as your game now.`;
   }
   function editorTreeClear() {
     switch (currentLanguage()) {
@@ -93439,107 +95282,142 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorTreeHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `انقر نقطة لتعديلها، أو اسحبها لنقلها. اسحب إحدى دوائرها الصغيرة إلى نقطة أخرى لوصلهما.`;
+        return `اضغط على عنصر لتعديله، أو اسحبه لنقله. اسحب نقطة زرقاء إلى عنصر آخر لوصلهما، أو أفلتها في مكان فارغ لإضافة عنصر جديد.`;
       case "cs":
-        return `Kliknutím bod upravíte, tažením ho přesunete. Přetáhněte jednu z jeho teček k jinému bodu a spojte je.`;
+        return `Kliknutím prvek upravíte, tažením ho přesunete. Přetáhněte modrou tečku k jinému a spojte je, nebo ji pusťte na prázdné místo a přidejte nový.`;
       case "de":
-        return `Klick auf einen Punkt, um ihn zu ändern, oder zieh ihn an eine andere Stelle. Zieh einen seiner kleinen Punkte zu einem anderen Punkt, um beide zu verbinden.`;
+        return `Klick etwas an, um es zu ändern, oder zieh es an eine andere Stelle. Zieh einen blauen Punkt zu einem anderen Talent, um beide zu verbinden, oder auf eine freie Stelle, um ein neues hinzuzufügen.`;
       case "es":
-        return `Haz clic en un punto para cambiarlo o arrástralo para moverlo. Arrastra uno de sus puntitos hasta otro punto para unirlos.`;
+        return `Pulsa uno para cambiarlo o arrástralo para moverlo. Arrastra un punto azul hasta otro para unirlos, o suéltalo en un espacio vacío para añadir uno nuevo.`;
       case "fr":
-        return `Cliquez sur un point pour le modifier, ou faites-le glisser pour le déplacer. Tirez l’une de ses pastilles vers un autre point pour les relier.`;
+        return `Cliquez sur un élément pour le modifier, ou faites-le glisser pour le déplacer. Tirez une pastille bleue vers un autre élément pour les relier, ou lâchez-la sur un espace vide pour en ajouter un nouveau.`;
       case "ja":
-        return `点をクリックすると変更、ドラッグすると移動できます。点のふちにある小さな丸を別の点までドラッグすると、つながります。`;
+        return `押すと変更、ドラッグすると移動できます。青い点を別のものまでドラッグするとつながり、何もない場所で離すと新しく追加されます。`;
       case "ko":
-        return `점을 클릭하면 바꿀 수 있고, 끌면 옮길 수 있어요. 점 가장자리의 작은 동그라미를 다른 점으로 끌면 연결돼요.`;
+        return `누르면 바꿀 수 있고, 끌면 옮길 수 있어요. 파란 점을 다른 것으로 끌면 연결되고, 빈 곳에 놓으면 새로 추가돼요.`;
       case "pl":
-        return `Kliknij punkt, żeby go zmienić, albo przeciągnij, żeby go przesunąć. Przeciągnij jedną z jego kropek do innego punktu, żeby je połączyć.`;
+        return `Kliknij element, żeby go zmienić, albo przeciągnij, żeby go przesunąć. Przeciągnij niebieską kropkę do innego, żeby je połączyć, albo upuść ją w pustym miejscu, żeby dodać nowy.`;
       case "pt-BR":
-        return `Clique em um ponto para mudá-lo ou arraste para movê-lo. Arraste uma de suas bolinhas até outro ponto para ligá-los.`;
+        return `Clique em um para mudá-lo ou arraste para movê-lo. Arraste uma bolinha azul até outro para ligá-los, ou solte em um espaço vazio para adicionar um novo.`;
       case "ru":
-        return `Нажмите на точку, чтобы изменить её, или перетащите, чтобы сдвинуть. Потяните маленькую точку на её краю к другой точке, чтобы соединить их.`;
+        return `Нажмите, чтобы изменить, или перетащите, чтобы сдвинуть. Потяните синюю точку к другому таланту, чтобы соединить их, или отпустите на пустом месте, чтобы добавить новый.`;
       case "vi":
-        return `Bấm vào một điểm để sửa, hoặc kéo để di chuyển. Kéo một chấm nhỏ của nó tới điểm khác để nối.`;
+        return `Bấm vào một mục để sửa, hoặc kéo để di chuyển. Kéo một chấm xanh tới mục khác để nối, hoặc thả vào chỗ trống để thêm mục mới.`;
       case "zh-Hans":
-        return `点击一个点来修改，拖动来移动。把它边缘的小圆点拖到另一个点，即可连接两点。`;
+        return `点一个来修改，拖动来移动。把蓝点拖到另一个上即可连接，放在空白处则添加一个新的。`;
       case "zh-Hant":
-        return `點一下某個點來修改，拖曳來移動。把它邊緣的小圓點拖到另一個點，即可連接兩點。`;
+        return `點一個來修改，拖曳來移動。把藍點拖到另一個上即可連接，放在空白處則新增一個。`;
       case "en-XA":
-        return `[Çļîçķ á þöîñţ ţö çĥáñĝé îţ, öŕ ðŕáĝ îţ ţö ɱöṽé îţ. Ðŕáĝ öñé öƒ îţš ðöţš ţö áñöţĥéŕ þöîñţ ţö ĵöîñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš öñé ţö çĥáñĝé îţ, öŕ ðŕáĝ îţ ţö ɱöṽé îţ. Ðŕáĝ á ƀļûé ðöţ ţö áñöţĥéŕ öñé ţö ĵöîñ ţĥéɱ, öŕ ðŕöþ îţ öñ éɱþţý ĝŕöûñð ţö áðð á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Click a point to change it, or drag it to move it. Drag one of its dots to another point to join them.‬`;
+        return `‮Press one to change it, or drag it to move it. Drag a blue dot to another one to join them, or drop it on empty ground to add a new one.‬`;
     }
-    return `Click a point to change it, or drag it to move it. Drag one of its dots to another point to join them.`;
+    return `Press one to change it, or drag it to move it. Drag a blue dot to another one to join them, or drop it on empty ground to add a new one.`;
   }
-  function editorTreeJoinHint() {
+  function editorTreeJoin() {
     switch (currentLanguage()) {
       case "ar":
-        return `اسحب دائرة صغيرة من حافتها إلى نقطة أخرى لوصلهما. بلوحة المفاتيح، اضغط J ثم انتقل إلى النقطة الأخرى واضغط Enter.`;
+        return `وصل بآخر`;
       case "cs":
-        return `Přetáhněte tečku z okraje k jinému bodu a spojte je. Na klávesnici stiskněte J, přejděte na druhý bod a stiskněte Enter.`;
+        return `Spojit s jiným`;
       case "de":
-        return `Zieh einen kleinen Punkt vom Rand zu einem anderen Punkt, um beide zu verbinden. Mit der Tastatur: J drücken, zum anderen Punkt gehen und Enter drücken.`;
+        return `Mit anderem verbinden`;
       case "es":
-        return `Arrastra un puntito de su borde hasta otro punto para unirlos. Con el teclado, pulsa J, ve al otro punto y pulsa Intro.`;
+        return `Unir a otro`;
       case "fr":
-        return `Tirez une pastille de son bord vers un autre point pour les relier. Au clavier, appuyez sur J, allez sur l’autre point et appuyez sur Entrée.`;
+        return `Relier à un autre`;
       case "ja":
-        return `ふちの小さな丸を別の点までドラッグしてつなぎます。キーボードでは J を押し、別の点へ移動して Enter を押します。`;
+        return `別のものとつなぐ`;
       case "ko":
-        return `가장자리의 작은 동그라미를 다른 점으로 끌어서 연결하세요. 키보드로는 J를 누르고 다른 점으로 가서 Enter를 누르세요.`;
+        return `다른 것과 연결`;
       case "pl":
-        return `Przeciągnij kropkę z krawędzi do innego punktu, żeby je połączyć. Na klawiaturze naciśnij J, przejdź do drugiego punktu i naciśnij Enter.`;
+        return `Połącz z innym`;
       case "pt-BR":
-        return `Arraste uma bolinha da borda até outro ponto para ligá-los. No teclado, pressione J, vá até o outro ponto e pressione Enter.`;
+        return `Ligar a outro`;
       case "ru":
-        return `Потяните маленькую точку с края к другой точке, чтобы соединить их. С клавиатуры: нажмите J, перейдите к другой точке и нажмите Enter.`;
+        return `Соединить с другим`;
       case "vi":
-        return `Kéo một chấm nhỏ ở mép tới điểm khác để nối. Bằng bàn phím: nhấn J, tới điểm kia rồi nhấn Enter.`;
+        return `Nối với mục khác`;
       case "zh-Hans":
-        return `把边缘的小圆点拖到另一个点来连接。用键盘时，按 J，移到另一个点，再按 Enter。`;
+        return `连接到另一个`;
       case "zh-Hant":
-        return `把邊緣的小圓點拖到另一個點來連接。用鍵盤時，按 J，移到另一個點，再按 Enter。`;
+        return `連接到另一個`;
       case "en-XA":
-        return `[Ðŕáĝ á ðöţ ƒŕöɱ îţš éðĝé ţö áñöţĥéŕ þöîñţ ţö ĵöîñ ţĥéɱ. Ŵîţĥ ţĥé ķéýƀöáŕð, þŕéšš Ĵ, ĝö ţö ţĥé öţĥéŕ þöîñţ áñð þŕéšš Éñţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĵöîñ ţö áñöţĥéŕ ~~~~~]`;
       case "ar-XB":
-        return `‮Drag a dot from its edge to another point to join them. With the keyboard, press J, go to the other point and press Enter.‬`;
+        return `‮Join to another‬`;
     }
-    return `Drag a dot from its edge to another point to join them. With the keyboard, press J, go to the other point and press Enter.`;
+    return `Join to another`;
   }
   function editorTreeJoinPick() {
     switch (currentLanguage()) {
       case "ar":
-        return `انتقل الآن إلى النقطة الأخرى واضغط Enter. يلغي Esc ذلك.`;
+        return `اضغط على العنصر الآخر، أو انتقل إليه بمفاتيح الأسهم واضغط Enter.`;
       case "cs":
-        return `Teď přejděte na druhý bod a stiskněte Enter. Esc zruší.`;
+        return `Klikněte na druhý, nebo k němu přejděte šipkami a stiskněte Enter.`;
       case "de":
-        return `Geh jetzt zum anderen Punkt und drück Enter. Esc bricht ab.`;
+        return `Klick das andere an oder geh mit den Pfeiltasten hin und drück Enter.`;
       case "es":
-        return `Ahora ve al otro punto y pulsa Intro. Esc cancela.`;
+        return `Pulsa el otro, o ve hasta él con las flechas y pulsa Intro.`;
       case "fr":
-        return `Allez maintenant sur l’autre point et appuyez sur Entrée. Échap annule.`;
+        return `Cliquez sur l’autre, ou allez-y avec les flèches et appuyez sur Entrée.`;
       case "ja":
-        return `別の点へ移動して Enter を押してください。Esc でやめます。`;
+        return `つなぐ相手を押すか、矢印キーで移動して Enter を押してください。`;
       case "ko":
-        return `이제 다른 점으로 가서 Enter를 누르세요. Esc를 누르면 그만둬요.`;
+        return `다른 것을 누르거나, 화살표 키로 가서 Enter를 누르세요.`;
       case "pl":
-        return `Teraz przejdź do drugiego punktu i naciśnij Enter. Esc przerywa.`;
+        return `Kliknij drugi element albo przejdź do niego strzałkami i naciśnij Enter.`;
       case "pt-BR":
-        return `Agora vá até o outro ponto e pressione Enter. Esc cancela.`;
+        return `Clique no outro, ou vá até ele com as setas e pressione Enter.`;
       case "ru":
-        return `Теперь перейдите к другой точке и нажмите Enter. Esc отменяет.`;
+        return `Нажмите на другой или перейдите к нему стрелками и нажмите Enter.`;
       case "vi":
-        return `Bây giờ hãy tới điểm kia rồi nhấn Enter. Esc để dừng.`;
+        return `Bấm vào mục kia, hoặc đi tới đó bằng phím mũi tên rồi nhấn Enter.`;
       case "zh-Hans":
-        return `现在移到另一个点并按 Enter。按 Esc 取消。`;
+        return `点另一个，或用方向键移过去再按 Enter。`;
       case "zh-Hant":
-        return `現在移到另一個點並按 Enter。按 Esc 取消。`;
+        return `點另一個，或用方向鍵移過去再按 Enter。`;
       case "en-XA":
-        return `[Ñöŵ ĝö ţö ţĥé öţĥéŕ þöîñţ áñð þŕéšš Éñţéŕ. Éšç šţöþš. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš ţĥé öţĥéŕ öñé, öŕ ĝö ţö îţ ŵîţĥ ţĥé áŕŕöŵ ķéýš áñð þŕéšš Éñţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Now go to the other point and press Enter. Esc stops.‬`;
+        return `‮Press the other one, or go to it with the arrow keys and press Enter.‬`;
     }
-    return `Now go to the other point and press Enter. Esc stops.`;
+    return `Press the other one, or go to it with the arrow keys and press Enter.`;
+  }
+  function editorTreeJoinStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف الوصل`;
+      case "cs":
+        return `Přestat spojovat`;
+      case "de":
+        return `Verbinden abbrechen`;
+      case "es":
+        return `Dejar de unir`;
+      case "fr":
+        return `Arrêter de relier`;
+      case "ja":
+        return `つなぐのをやめる`;
+      case "ko":
+        return `연결 그만두기`;
+      case "pl":
+        return `Przerwij łączenie`;
+      case "pt-BR":
+        return `Parar de ligar`;
+      case "ru":
+        return `Не соединять`;
+      case "vi":
+        return `Dừng nối`;
+      case "zh-Hans":
+        return `停止连接`;
+      case "zh-Hant":
+        return `停止連接`;
+      case "en-XA":
+        return `[Šţöþ ĵöîñîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Stop joining‬`;
+    }
+    return `Stop joining`;
   }
   function editorTreeJoined() {
     switch (currentLanguage()) {
@@ -93718,6 +95596,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Points used: ${count}`;
   }
+  function editorTreeStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية`;
+      case "cs":
+        return `Start`;
+      case "de":
+        return `Start`;
+      case "es":
+        return `Inicio`;
+      case "fr":
+        return `Départ`;
+      case "ja":
+        return `スタート`;
+      case "ko":
+        return `시작`;
+      case "pl":
+        return `Start`;
+      case "pt-BR":
+        return `Início`;
+      case "ru":
+        return `Старт`;
+      case "vi":
+        return `Bắt đầu`;
+      case "zh-Hans":
+        return `起点`;
+      case "zh-Hant":
+        return `起點`;
+      case "en-XA":
+        return `[Šţáŕţ ~~]`;
+      case "ar-XB":
+        return `‮Start‬`;
+    }
+    return `Start`;
+  }
   function editorTreeTry() {
     switch (currentLanguage()) {
       case "ar":
@@ -93756,37 +95669,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function editorTreeTryHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `انقر نقطة لفتحها مع الطريق إليها. لا يغيّر هذا شيئًا في اللعبة.`;
+        return `اضغط على عنصر لأخذه مع الطريق إليه. لا يغيّر هذا شيئًا في لعبتك.`;
       case "cs":
-        return `Kliknutím bod odemknete i s cestou k němu. Ve hře se tím nic nezmění.`;
+        return `Kliknutím prvek vezmete i s cestou k němu. Ve hře se tím nic nezmění.`;
       case "de":
-        return `Klick auf einen Punkt, um ihn samt Weg dorthin freizuschalten. Im Spiel ändert das nichts.`;
+        return `Klick etwas an, um es samt Weg dorthin zu nehmen. In deinem Spiel ändert das nichts.`;
       case "es":
-        return `Haz clic en un punto para desbloquearlo junto con el camino. Esto no cambia nada en el juego.`;
+        return `Pulsa uno para elegirlo junto con el camino. Esto no cambia nada en tu juego.`;
       case "fr":
-        return `Cliquez sur un point pour le débloquer, avec le chemin qui y mène. Rien ne change dans le jeu.`;
+        return `Cliquez sur un élément pour le prendre, avec le chemin qui y mène. Rien ne change dans votre jeu.`;
       case "ja":
-        return `点をクリックすると、そこまでの道ごと解放します。ゲームは変わりません。`;
+        return `押すと、そこまでの道ごと取得します。ゲームは変わりません。`;
       case "ko":
-        return `점을 클릭하면 거기까지 가는 길과 함께 잠금 해제돼요. 게임은 바뀌지 않아요.`;
+        return `누르면 거기까지 가는 길과 함께 찍혀요. 게임은 바뀌지 않아요.`;
       case "pl":
-        return `Kliknij punkt, żeby go odblokować razem z drogą do niego. W grze nic się nie zmieni.`;
+        return `Kliknij element, żeby go wziąć razem z drogą do niego. W grze nic się nie zmieni.`;
       case "pt-BR":
-        return `Clique em um ponto para desbloqueá-lo junto com o caminho. Isso não muda nada no jogo.`;
+        return `Clique em um para pegá-lo junto com o caminho. Isso não muda nada no seu jogo.`;
       case "ru":
-        return `Нажмите на точку, чтобы открыть её вместе с путём к ней. В игре ничего не изменится.`;
+        return `Нажмите, чтобы взять вместе с путём. В игре ничего не изменится.`;
       case "vi":
-        return `Bấm vào một điểm để mở khóa nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.`;
+        return `Bấm vào một mục để lấy nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.`;
       case "zh-Hans":
-        return `点击一个点来解锁它和通往它的路径。这不会改变游戏。`;
+        return `点一个，就会连同通往它的路径一起点亮。这不会改变你的游戏。`;
       case "zh-Hant":
-        return `點一下某個點來解鎖它和通往它的路徑。這不會改變遊戲。`;
+        return `點一個，就會連同通往它的路徑一起點亮。這不會改變你的遊戲。`;
       case "en-XA":
-        return `[Çļîçķ á þöîñţ ţö ûñļöçķ îţ, ŵîţĥ ţĥé þáţĥ ţö îţ. Ţĥîš çĥáñĝéš ñöţĥîñĝ îñ ţĥé ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš öñé ţö ţáķé îţ, ŵîţĥ ţĥé þáţĥ ţö îţ. Ţĥîš çĥáñĝéš ñöţĥîñĝ îñ ýöûŕ ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Click a point to unlock it, with the path to it. This changes nothing in the game.‬`;
+        return `‮Press one to take it, with the path to it. This changes nothing in your game.‬`;
     }
-    return `Click a point to unlock it, with the path to it. This changes nothing in the game.`;
+    return `Press one to take it, with the path to it. This changes nothing in your game.`;
   }
   function editorUndo() {
     switch (currentLanguage()) {
@@ -93858,40 +95771,242 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This editor’s file could not be read.`;
   }
-  function editorUnsaved() {
+  function editorUnsaved(input2) {
+    const count = formatNumber(input2.count);
     switch (currentLanguage()) {
       case "ar":
-        return `لم يُحفظ بعد`;
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا تغييرات غير محفوظة (${count})`;
+          case "one":
+            return `تغيير واحد (${count}) غير محفوظ`;
+          case "two":
+            return `تغييران (${count}) غير محفوظين`;
+          case "few":
+            return `${count} تغييرات غير محفوظة`;
+          case "many":
+            return `${count} تغييرًا غير محفوظ`;
+          default:
+            return `${count} تغيير غير محفوظ`;
+        }
       case "cs":
-        return `Zatím neuloženo`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} neuložená změna`;
+          case "few":
+            return `${count} neuložené změny`;
+          case "many":
+            return `${count} neuložené změny`;
+          default:
+            return `${count} neuložených změn`;
+        }
       case "de":
-        return `Noch nicht gespeichert`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Änderung nicht gespeichert`;
+          default:
+            return `${count} Änderungen nicht gespeichert`;
+        }
       case "es":
-        return `Sin guardar`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} cambio sin guardar`;
+          case "many":
+            return `${count} de cambios sin guardar`;
+          default:
+            return `${count} cambios sin guardar`;
+        }
       case "fr":
-        return `Pas encore enregistré`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} modification non enregistrée`;
+          case "many":
+            return `${count} de modifications non enregistrées`;
+          default:
+            return `${count} modifications non enregistrées`;
+        }
       case "ja":
-        return `未保存`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 件の変更が未保存`;
+        }
       case "ko":
-        return `아직 저장 안 함`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `변경 ${count}개 저장 안 됨`;
+        }
       case "pl":
-        return `Jeszcze nie zapisano`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} niezapisana zmiana`;
+          case "few":
+            return `${count} niezapisane zmiany`;
+          case "many":
+            return `${count} niezapisanych zmian`;
+          default:
+            return `${count} niezapisanej zmiany`;
+        }
       case "pt-BR":
-        return `Ainda não salvo`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} mudança não salva`;
+          case "many":
+            return `${count} de mudanças não salvas`;
+          default:
+            return `${count} mudanças não salvas`;
+        }
       case "ru":
-        return `Ещё не сохранено`;
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} изменение не сохранено`;
+          case "few":
+            return `${count} изменения не сохранены`;
+          case "many":
+            return `${count} изменений не сохранено`;
+          default:
+            return `${count} изменения не сохранено`;
+        }
       case "vi":
-        return `Chưa lưu`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thay đổi chưa lưu`;
+        }
       case "zh-Hans":
-        return `尚未保存`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 项更改未保存`;
+        }
       case "zh-Hant":
-        return `尚未儲存`;
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項變更未儲存`;
+        }
       case "en-XA":
-        return `[Ñöţ šáṽéð ýéţ ~~~~~]`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çĥáñĝé ñöţ šáṽéð ~~~~~~]`;
+          default:
+            return `[${count} çĥáñĝéš ñöţ šáṽéð ~~~~~~]`;
+        }
       case "ar-XB":
-        return `‮Not saved yet‬`;
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ change not saved‬`;
+          default:
+            return `${count}‮ changes not saved‬`;
+        }
     }
-    return `Not saved yet`;
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} change not saved`;
+      default:
+        return `${count} changes not saved`;
+    }
+  }
+  function editorView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض`;
+      case "cs":
+        return `Zobrazení`;
+      case "de":
+        return `Ansicht`;
+      case "es":
+        return `Vista`;
+      case "fr":
+        return `Affichage`;
+      case "ja":
+        return `表示`;
+      case "ko":
+        return `보기`;
+      case "pl":
+        return `Widok`;
+      case "pt-BR":
+        return `Visualização`;
+      case "ru":
+        return `Вид`;
+      case "vi":
+        return `Kiểu xem`;
+      case "zh-Hans":
+        return `视图`;
+      case "zh-Hant":
+        return `檢視`;
+      case "en-XA":
+        return `[Ṽîéŵ ~~]`;
+      case "ar-XB":
+        return `‮View‬`;
+    }
+    return `View`;
+  }
+  function editorViewCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقات`;
+      case "cs":
+        return `Karty`;
+      case "de":
+        return `Karten`;
+      case "es":
+        return `Tarjetas`;
+      case "fr":
+        return `Cartes`;
+      case "ja":
+        return `カード`;
+      case "ko":
+        return `카드`;
+      case "pl":
+        return `Karty`;
+      case "pt-BR":
+        return `Cartões`;
+      case "ru":
+        return `Карточки`;
+      case "vi":
+        return `Thẻ`;
+      case "zh-Hans":
+        return `卡片`;
+      case "zh-Hant":
+        return `卡片`;
+      case "en-XA":
+        return `[Çáŕðš ~~]`;
+      case "ar-XB":
+        return `‮Cards‬`;
+    }
+    return `Cards`;
+  }
+  function editorViewTable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جدول`;
+      case "cs":
+        return `Tabulka`;
+      case "de":
+        return `Tabelle`;
+      case "es":
+        return `Tabla`;
+      case "fr":
+        return `Tableau`;
+      case "ja":
+        return `表`;
+      case "ko":
+        return `표`;
+      case "pl":
+        return `Tabela`;
+      case "pt-BR":
+        return `Tabela`;
+      case "ru":
+        return `Таблица`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `表格`;
+      case "zh-Hant":
+        return `表格`;
+      case "en-XA":
+        return `[Ţáƀļé ~~]`;
+      case "ar-XB":
+        return `‮Table‬`;
+    }
+    return `Table`;
   }
   function editorWeight() {
     switch (currentLanguage()) {
@@ -93927,6 +96042,147 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Weight‬`;
     }
     return `Weight`;
+  }
+  function editorWontOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يفتح`;
+      case "cs":
+        return `Nejde otevřít`;
+      case "de":
+        return `Lässt sich nicht öffnen`;
+      case "es":
+        return `No se abre`;
+      case "fr":
+        return `Ne s’ouvre pas`;
+      case "ja":
+        return `開けません`;
+      case "ko":
+        return `열리지 않음`;
+      case "pl":
+        return `Nie otwiera się`;
+      case "pt-BR":
+        return `Não abre`;
+      case "ru":
+        return `Не открывается`;
+      case "vi":
+        return `Không mở được`;
+      case "zh-Hans":
+        return `打不开`;
+      case "zh-Hant":
+        return `打不開`;
+      case "en-XA":
+        return `[Ŵîļļ ñöţ öþéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Will not open‬`;
+    }
+    return `Will not open`;
+  }
+  function editorWontOpenBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شيء يعرضه لم يعد في مكانه في لعبتك. لعبتك بخير، ولم يضع شيء.`;
+      case "cs":
+        return `Něco, co ukazuje, už není ve hře na svém místě. Hra je v pořádku a nic se neztratilo.`;
+      case "de":
+        return `Etwas, das er zeigt, ist nicht mehr dort, wo es in deinem Spiel war. Deinem Spiel geht es gut, und nichts ist verloren.`;
+      case "es":
+        return `Algo que muestra ya no está donde estaba en tu juego. Tu juego está bien y no se ha perdido nada.`;
+      case "fr":
+        return `Quelque chose qu’il affiche n’est plus à sa place dans votre jeu. Votre jeu va bien, et rien n’est perdu.`;
+      case "ja":
+        return `表示するものが、ゲームの元の場所にありません。ゲームは無事で、何も失われていません。`;
+      case "ko":
+        return `보여 줄 것이 게임의 원래 자리에 없어요. 게임은 괜찮고, 잃은 것도 없어요.`;
+      case "pl":
+        return `Czegoś, co pokazuje, nie ma już tam, gdzie było w twojej grze. Z grą wszystko w porządku i nic nie przepadło.`;
+      case "pt-BR":
+        return `Algo que ele mostra não está mais onde estava no seu jogo. Seu jogo está bem, e nada se perdeu.`;
+      case "ru":
+        return `То, что он показывает, больше не на своём месте в игре. С игрой всё хорошо, и ничего не потеряно.`;
+      case "vi":
+        return `Thứ nó hiển thị không còn ở chỗ cũ trong trò chơi. Trò chơi của bạn vẫn ổn, và không mất gì cả.`;
+      case "zh-Hans":
+        return `它要显示的内容已不在游戏里原来的位置。你的游戏没事，也没有丢失任何东西。`;
+      case "zh-Hant":
+        return `它要顯示的內容已不在遊戲裡原來的位置。你的遊戲沒事，也沒有遺失任何東西。`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ îţ šĥöŵš îš ñöţ ŵĥéŕé îţ ŵáš îñ ýöûŕ ĝáɱé. Ýöûŕ ĝáɱé îš ƒîñé, áñð ñöţĥîñĝ îš ļöšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Something it shows is not where it was in your game. Your game is fine, and nothing is lost.‬`;
+    }
+    return `Something it shows is not where it was in your game. Your game is fine, and nothing is lost.`;
+  }
+  function editorWontOpenTitle(input2) {
+    const editor = input2.editor;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${editor} لا يفتح`;
+      case "cs":
+        return `${editor} nejde otevřít`;
+      case "de":
+        return `${editor} lässt sich nicht öffnen`;
+      case "es":
+        return `${editor} no se abre`;
+      case "fr":
+        return `${editor} ne s’ouvre pas`;
+      case "ja":
+        return `${editor} を開けません`;
+      case "ko":
+        return `${editor} 에디터가 열리지 않아요`;
+      case "pl":
+        return `${editor} się nie otwiera`;
+      case "pt-BR":
+        return `${editor} não abre`;
+      case "ru":
+        return `Редактор «${editor}» не открывается`;
+      case "vi":
+        return `${editor} không mở được`;
+      case "zh-Hans":
+        return `“${editor}”打不开`;
+      case "zh-Hant":
+        return `「${editor}」打不開`;
+      case "en-XA":
+        return `[${editor} ŵîļļ ñöţ öþéñ ~~~~~]`;
+      case "ar-XB":
+        return `${editor}‮ will not open‬`;
+    }
+    return `${editor} will not open`;
+  }
+  function editorYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم`;
+      case "cs":
+        return `ano`;
+      case "de":
+        return `ja`;
+      case "es":
+        return `sí`;
+      case "fr":
+        return `oui`;
+      case "ja":
+        return `はい`;
+      case "ko":
+        return `예`;
+      case "pl":
+        return `tak`;
+      case "pt-BR":
+        return `sim`;
+      case "ru":
+        return `да`;
+      case "vi":
+        return `có`;
+      case "zh-Hans":
+        return `是`;
+      case "zh-Hant":
+        return `是`;
+      case "en-XA":
+        return `[ýéš ~]`;
+      case "ar-XB":
+        return `‮yes‬`;
+    }
+    return `yes`;
   }
   function editorZoomAll() {
     switch (currentLanguage()) {
@@ -94033,6 +96289,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Zoom out`;
   }
+  function editorsAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل المحرّرات`;
+      case "cs":
+        return `Všechny editory`;
+      case "de":
+        return `Alle Editoren`;
+      case "es":
+        return `Todos los editores`;
+      case "fr":
+        return `Tous les éditeurs`;
+      case "ja":
+        return `すべてのエディター`;
+      case "ko":
+        return `모든 에디터`;
+      case "pl":
+        return `Wszystkie edytory`;
+      case "pt-BR":
+        return `Todos os editores`;
+      case "ru":
+        return `Все редакторы`;
+      case "vi":
+        return `Tất cả trình chỉnh sửa`;
+      case "zh-Hans":
+        return `全部编辑器`;
+      case "zh-Hant":
+        return `全部編輯器`;
+      case "en-XA":
+        return `[Åļļ éðîţöŕš ~~~~]`;
+      case "ar-XB":
+        return `‮All editors‬`;
+    }
+    return `All editors`;
+  }
+  function editorsAllBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على واحد لتغيير لعبتك.`;
+      case "cs":
+        return `Klikněte na některý a změňte svou hru.`;
+      case "de":
+        return `Klick einen an, um dein Spiel zu ändern.`;
+      case "es":
+        return `Pulsa uno para cambiar tu juego.`;
+      case "fr":
+        return `Cliquez sur l’un d’eux pour modifier votre jeu.`;
+      case "ja":
+        return `選んで、ゲームを変えましょう。`;
+      case "ko":
+        return `하나를 눌러 게임을 바꿔 보세요.`;
+      case "pl":
+        return `Kliknij jeden, żeby zmienić swoją grę.`;
+      case "pt-BR":
+        return `Clique em um para mudar o seu jogo.`;
+      case "ru":
+        return `Выберите любой, чтобы изменить игру.`;
+      case "vi":
+        return `Bấm vào một mục để thay đổi trò chơi.`;
+      case "zh-Hans":
+        return `点一个来修改你的游戏。`;
+      case "zh-Hant":
+        return `點一個來修改你的遊戲。`;
+      case "en-XA":
+        return `[Þŕéšš öñé ţö çĥáñĝé ýöûŕ ĝáɱé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press one to change your game.‬`;
+    }
+    return `Press one to change your game.`;
+  }
+  function editorsAskHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المتاجر وأسعارها`;
+      case "cs":
+        return `Obchody a jejich ceny`;
+      case "de":
+        return `Die Shops und ihre Preise`;
+      case "es":
+        return `Las tiendas y sus precios`;
+      case "fr":
+        return `Les boutiques et leurs prix`;
+      case "ja":
+        return `ショップと値段`;
+      case "ko":
+        return `상점과 가격`;
+      case "pl":
+        return `Sklepy i ich ceny`;
+      case "pt-BR":
+        return `As lojas e seus preços`;
+      case "ru":
+        return `Магазины и цены в них`;
+      case "vi":
+        return `Các cửa hàng và giá của chúng`;
+      case "zh-Hans":
+        return `商店和价格`;
+      case "zh-Hant":
+        return `商店和價格`;
+      case "en-XA":
+        return `[Ţĥé šĥöþš áñð ţĥéîŕ þŕîçéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The shops and their prices‬`;
+    }
+    return `The shops and their prices`;
+  }
   function editorsAskOne() {
     switch (currentLanguage()) {
       case "ar":
@@ -94040,11 +96401,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         return `Požádat GM o editor`;
       case "de":
-        return `Den GM um einen Editor bitten`;
+        return `Deinen GM um einen Editor bitten`;
       case "es":
-        return `Pedir un editor al GM`;
+        return `Pedir un editor a tu GM`;
       case "fr":
-        return `Demander un éditeur au GM`;
+        return `Demander un éditeur à votre GM`;
       case "ja":
         return `GM にエディターを頼む`;
       case "ko":
@@ -94052,7 +96413,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `Poproś GM o edytor`;
       case "pt-BR":
-        return `Pedir um editor ao GM`;
+        return `Pedir um editor ao seu GM`;
       case "ru":
         return `Попросить редактор у GM`;
       case "vi":
@@ -94062,81 +96423,187 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請 GM 做一個編輯器`;
       case "en-XA":
-        return `[Åšķ ţĥé ĜṀ ƒöŕ áñ éðîţöŕ ~~~~~~~~]`;
+        return `[Åšķ ýöûŕ ĜṀ ƒöŕ áñ éðîţöŕ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask the GM for an editor‬`;
+        return `‮Ask your GM for an editor‬`;
     }
-    return `Ask the GM for an editor`;
+    return `Ask your GM for an editor`;
   }
-  function editorsAskWords() {
+  function editorsAskTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `اصنع محرّرًا أرى فيه وأغيّر `;
+        return `ما الذي تريد تغييره بيدك؟`;
       case "cs":
-        return `Udělej editor, kde uvidím a změním `;
+        return `Co chcete měnit ručně?`;
       case "de":
-        return `Mach mir einen Editor, in dem ich Folgendes sehen und ändern kann: `;
+        return `Was möchtest du von Hand ändern?`;
       case "es":
-        return `Haz un editor donde pueda ver y cambiar `;
+        return `¿Qué quieres cambiar a mano?`;
       case "fr":
-        return `Fais-moi un éditeur où je peux voir et modifier `;
+        return `Que voulez-vous modifier à la main ?`;
       case "ja":
-        return `次のものを見て変えられるエディターを作ってください：`;
+        return `何を自分の手で変えたいですか？`;
       case "ko":
-        return `다음을 보고 바꿀 수 있는 에디터를 만들어 주세요: `;
+        return `무엇을 직접 바꾸고 싶나요?`;
       case "pl":
-        return `Zrób edytor, w którym zobaczę i zmienię `;
+        return `Co chcesz zmieniać ręcznie?`;
       case "pt-BR":
-        return `Faça um editor onde eu possa ver e mudar `;
+        return `O que você quer mudar à mão?`;
       case "ru":
-        return `Сделай редактор, где я смогу видеть и менять `;
+        return `Что вы хотите менять вручную?`;
       case "vi":
-        return `Hãy làm một trình chỉnh sửa để tôi xem và thay đổi `;
+        return `Bạn muốn tự tay thay đổi điều gì?`;
       case "zh-Hans":
-        return `做一个编辑器，让我可以查看和修改：`;
+        return `你想亲手修改什么？`;
       case "zh-Hant":
-        return `做一個編輯器，讓我可以查看和修改：`;
+        return `你想親手修改什麼？`;
       case "en-XA":
-        return `[Ṁáķé áñ éðîţöŕ ŵĥéŕé Î çáñ šéé áñð çĥáñĝé  ~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ðö ýöû ŵáñţ ţö çĥáñĝé ƀý ĥáñð? ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Make an editor where I can see and change ‬`;
+        return `‮What do you want to change by hand?‬`;
     }
-    return `Make an editor where I can see and change `;
+    return `What do you want to change by hand?`;
+  }
+  function editorsAskWords(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اصنع محرّرًا لهذا: ${words2}`;
+      case "cs":
+        return `Udělej na tohle editor: ${words2}`;
+      case "de":
+        return `Mach dafür einen Editor: ${words2}`;
+      case "es":
+        return `Haz un editor para esto: ${words2}`;
+      case "fr":
+        return `Fais un éditeur pour ça : ${words2}`;
+      case "ja":
+        return `次のためのエディターを作ってください：${words2}`;
+      case "ko":
+        return `이것을 위한 에디터를 만들어 주세요: ${words2}`;
+      case "pl":
+        return `Zrób do tego edytor: ${words2}`;
+      case "pt-BR":
+        return `Faça um editor para isto: ${words2}`;
+      case "ru":
+        return `Сделай для этого редактор: ${words2}`;
+      case "vi":
+        return `Hãy làm một trình chỉnh sửa cho việc này: ${words2}`;
+      case "zh-Hans":
+        return `为这个做一个编辑器：${words2}`;
+      case "zh-Hant":
+        return `為這個做一個編輯器：${words2}`;
+      case "en-XA":
+        return `[Ṁáķé áñ éðîţöŕ ƒöŕ ţĥîš: ${words2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make an editor for this: ‬${words2}`;
+    }
+    return `Make an editor for this: ${words2}`;
+  }
+  function editorsAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وصل ذلك إلى GM. سيظهر المحرّر الجديد هنا عندما يجهز.`;
+      case "cs":
+        return `Váš GM to má. Nový editor se tu objeví, až bude hotový.`;
+      case "de":
+        return `Dein GM hat es. Der neue Editor erscheint hier, wenn er fertig ist.`;
+      case "es":
+        return `Tu GM ya lo tiene. El editor nuevo aparece aquí cuando esté listo.`;
+      case "fr":
+        return `Votre GM l’a reçu. Le nouvel éditeur apparaîtra ici quand il sera prêt.`;
+      case "ja":
+        return `GM に届きました。新しいエディターは、できあがるとここに表示されます。`;
+      case "ko":
+        return `GM이 받았어요. 새 에디터가 준비되면 여기에 나타나요.`;
+      case "pl":
+        return `Twój GM już to ma. Nowy edytor pojawi się tutaj, gdy będzie gotowy.`;
+      case "pt-BR":
+        return `Seu GM recebeu. O novo editor aparece aqui quando estiver pronto.`;
+      case "ru":
+        return `Сообщение у GM. Новый редактор появится здесь, когда будет готов.`;
+      case "vi":
+        return `GM đã nhận được. Trình chỉnh sửa mới sẽ hiện ở đây khi xong.`;
+      case "zh-Hans":
+        return `GM 收到了。新编辑器做好后会出现在这里。`;
+      case "zh-Hant":
+        return `GM 收到了。新編輯器做好後會出現在這裡。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ĥáš îţ. Ţĥé ñéŵ éðîţöŕ šĥöŵš ûþ ĥéŕé ŵĥéñ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM has it. The new editor shows up here when it is ready.‬`;
+    }
+    return `Your GM has it. The new editor shows up here when it is ready.`;
   }
   function editorsEmptyBody() {
     switch (currentLanguage()) {
       case "ar":
-        return `المحرّر شاشة يبنيها GM لجزء واحد من لعبتك، مثل القدرات أو المتجر أو رفع المستوى. تنقر وتسحب وتكتب هناك، وعندما تضغط حفظ تتغيّر لعبتك معه.`;
+        return `المحرّر شاشة مصنوعة لجزء واحد من لعبتك، مثل التعاويذ أو شجرة المواهب أو الخريطة. تضغط وتسحب، وتتغيّر لعبتك عندما تحفظ.`;
       case "cs":
-        return `Editor je obrazovka, kterou GM vytvoří pro jednu část hry, třeba schopnosti, obchod nebo postupy na vyšší úroveň. Klikáte tam, táhnete a píšete, a když stisknete Uložit, hra se změní s ním.`;
+        return `Editor je obrazovka pro jednu část vaší hry, třeba kouzla, strom talentů nebo mapu. Klikáte a táhnete a hra se změní, když uložíte.`;
       case "de":
-        return `Ein Editor ist ein Bildschirm, den der GM für einen Teil deines Spiels baut, zum Beispiel für Kräfte, Shop oder Level-ups. Du klickst, ziehst und tippst dort, und wenn du auf Speichern drückst, ändert sich dein Spiel mit.`;
+        return `Ein Editor ist ein Bildschirm für einen Teil deines Spiels, zum Beispiel Zauber, einen Talentbaum oder eine Karte. Du klickst und ziehst, und dein Spiel ändert sich, wenn du speicherst.`;
       case "es":
-        return `Un editor es una pantalla que el GM crea para una parte de tu juego, como sus poderes, su tienda o sus subidas de nivel. Allí haces clic, arrastras y escribes, y cuando pulsas Guardar tu juego cambia también.`;
+        return `Un editor es una pantalla hecha para una parte de tu juego, como los hechizos, un árbol de talentos o un mapa. Pulsas y arrastras, y tu juego cambia cuando guardas.`;
       case "fr":
-        return `Un éditeur est un écran que le GM crée pour une partie de votre jeu, comme ses pouvoirs, sa boutique ou ses montées de niveau. Vous y cliquez, glissez et écrivez, et quand vous appuyez sur Enregistrer, votre jeu change avec lui.`;
+        return `Un éditeur est un écran fait pour une partie de votre jeu, comme les sorts, un arbre de talents ou une carte. Vous cliquez et glissez, et votre jeu change quand vous enregistrez.`;
       case "ja":
-        return `エディターは、能力、ショップ、レベルアップなど、ゲームの一部分のために GM が作る画面です。クリック、ドラッグ、入力をして、「保存」を押すとゲームも変わります。`;
+        return `エディターは、呪文、スキルツリー、マップなど、ゲームの一部分のために作られた画面です。押してドラッグし、保存するとゲームが変わります。`;
       case "ko":
-        return `에디터는 능력, 상점, 레벨 업처럼 게임의 한 부분을 위해 GM이 만드는 화면이에요. 거기서 클릭하고 끌고 입력한 다음 저장을 누르면 게임도 함께 바뀌어요.`;
+        return `에디터는 주문, 특성 트리, 지도처럼 게임의 한 부분을 위해 만든 화면이에요. 누르고 끌다가 저장하면 게임이 바뀌어요.`;
       case "pl":
-        return `Edytor to ekran, który GM tworzy dla jednej części gry, na przykład mocy, sklepu albo awansów. Klikasz tam, przeciągasz i piszesz, a gdy naciśniesz Zapisz, gra zmienia się razem z nim.`;
+        return `Edytor to ekran zrobiony dla jednej części gry, na przykład czarów, drzewka talentów albo mapy. Klikasz i przeciągasz, a gra zmienia się, gdy zapiszesz.`;
       case "pt-BR":
-        return `Um editor é uma tela que o GM cria para uma parte do seu jogo, como os poderes, a loja ou as subidas de nível. Você clica, arrasta e digita ali, e quando pressiona Salvar o seu jogo muda junto.`;
+        return `Um editor é uma tela feita para uma parte do seu jogo, como feitiços, uma árvore de talentos ou um mapa. Você clica e arrasta, e o seu jogo muda quando você salva.`;
       case "ru":
-        return `Редактор — это экран, который GM создаёт для одной части игры, например для способностей, магазина или повышений уровня. Вы нажимаете, перетаскиваете и пишете, а когда нажмёте «Сохранить», игра меняется вместе с ним.`;
+        return `Редактор — это экран для одной части вашей игры, например для заклинаний, дерева талантов или карты. Вы нажимаете и перетаскиваете, а игра меняется, когда вы сохраняете.`;
       case "vi":
-        return `Trình chỉnh sửa là màn hình GM làm cho một phần của trò chơi, như sức mạnh, cửa hàng hay lên cấp. Bạn bấm, kéo và gõ ở đó, và khi bạn nhấn Lưu, trò chơi thay đổi theo.`;
+        return `Trình chỉnh sửa là màn hình làm cho một phần của trò chơi, như phép thuật, cây tài năng hay bản đồ. Bạn bấm và kéo, và trò chơi thay đổi khi bạn lưu.`;
       case "zh-Hans":
-        return `编辑器是 GM 为游戏某一部分制作的界面，例如能力、商店或升级。你在上面点击、拖动和输入，按下“保存”后，游戏会随之改变。`;
+        return `编辑器是为游戏某一部分制作的界面，例如法术、天赋树或地图。你点击和拖动，保存后游戏就会改变。`;
       case "zh-Hant":
-        return `編輯器是 GM 為遊戲某一部分製作的畫面，例如能力、商店或升級。你在上面點擊、拖曳和輸入，按下「儲存」後，遊戲會隨之改變。`;
+        return `編輯器是為遊戲某一部分製作的畫面，例如法術、天賦樹或地圖。你點擊和拖曳，儲存後遊戲就會改變。`;
       case "en-XA":
-        return `[Åñ éðîţöŕ îš á šçŕééñ ţĥé ĜṀ ƀûîļðš ƒöŕ öñé þáŕţ öƒ ýöûŕ ĝáɱé, šûçĥ áš îţš þöŵéŕš, îţš šĥöþ öŕ îţš ļéṽéļ-ûþš. Ýöû çļîçķ, ðŕáĝ áñð ţýþé ţĥéŕé, áñð ŵĥéñ ýöû þŕéšš Šáṽé ýöûŕ ĝáɱé çĥáñĝéš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñ éðîţöŕ îš á šçŕééñ ɱáðé ƒöŕ öñé þáŕţ öƒ ýöûŕ ĝáɱé, ļîķé šþéļļš, á ţáļéñţ ţŕéé öŕ á ɱáþ. Ýöû þŕéšš áñð ðŕáĝ, áñð ýöûŕ ĝáɱé çĥáñĝéš ŵĥéñ ýöû šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮An editor is a screen the GM builds for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and when you press Save your game changes with it.‬`;
+        return `‮An editor is a screen made for one part of your game, like spells, a talent tree or a map. You press and drag, and your game changes when you save.‬`;
     }
-    return `An editor is a screen the GM builds for one part of your game, such as its powers, its shop or its level-ups. You click, drag and type there, and when you press Save your game changes with it.`;
+    return `An editor is a screen made for one part of your game, like spells, a talent tree or a map. You press and drag, and your game changes when you save.`;
+  }
+  function editorsEmptyHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبني GM محرّرًا عندما يكون في لعبتك شيء يستحق التغيير باليد. ويمكنك أيضًا أن تطلب واحدًا.`;
+      case "cs":
+        return `GM editor vytvoří, když je ve hře něco, co se vyplatí měnit ručně. Můžete o něj také požádat.`;
+      case "de":
+        return `Dein GM baut einen, wenn es in deinem Spiel etwas gibt, das sich von Hand zu ändern lohnt. Du kannst auch um einen bitten.`;
+      case "es":
+        return `Tu GM crea uno cuando tu juego tiene algo que vale la pena cambiar a mano. También puedes pedirlo tú.`;
+      case "fr":
+        return `Votre GM en crée un quand votre jeu a quelque chose qui vaut la peine d’être modifié à la main. Vous pouvez aussi en demander un.`;
+      case "ja":
+        return `自分の手で変えたくなるものがゲームにできると、GM が作ります。自分から頼むこともできます。`;
+      case "ko":
+        return `게임에 직접 바꿀 만한 것이 생기면 GM이 만들어요. 직접 부탁할 수도 있어요.`;
+      case "pl":
+        return `GM tworzy edytor, gdy w grze jest coś, co warto zmieniać ręcznie. Możesz też o niego poprosić.`;
+      case "pt-BR":
+        return `Seu GM cria um quando o seu jogo tem algo que vale a pena mudar à mão. Você também pode pedir um.`;
+      case "ru":
+        return `GM создаёт редактор, когда в игре есть что менять вручную. Вы можете и сами попросить.`;
+      case "vi":
+        return `GM làm một cái khi trò chơi có thứ đáng để tự tay thay đổi. Bạn cũng có thể yêu cầu.`;
+      case "zh-Hans":
+        return `当游戏里有值得亲手修改的东西时，GM 会做一个。你也可以主动要一个。`;
+      case "zh-Hant":
+        return `當遊戲裡有值得親手修改的東西時，GM 會做一個。你也可以主動要一個。`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ƀûîļðš öñé ŵĥéñ ýöûŕ ĝáɱé ĥáš šöɱéţĥîñĝ ŵöŕţĥ çĥáñĝîñĝ ƀý ĥáñð. Ýöû çáñ áļšö ášķ ƒöŕ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your GM builds one when your game has something worth changing by hand. You can also ask for one.‬`;
+    }
+    return `Your GM builds one when your game has something worth changing by hand. You can also ask for one.`;
   }
   function editorsEmptyTitle() {
     switch (currentLanguage()) {
@@ -377745,13 +380212,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     draftOnlyUnknown,
     draftOnlyUnsupported,
     editorAdd,
+    editorAgain,
     editorAll,
+    editorAllOf,
     editorAllTogether,
+    editorAskFailed,
     editorAskGm,
+    editorAskHint,
+    editorAskLabel,
+    editorAskSend,
+    editorAskTitle,
     editorAskWords,
+    editorAsked,
+    editorBack,
     editorChance,
+    editorChanceAlways,
+    editorChanceMostly,
+    editorChanceNever,
+    editorChances,
     editorChancesHint,
-    editorClose,
+    editorClashMine,
+    editorClashMore,
+    editorClashNothing,
+    editorClashTheirs,
     editorCopy,
     editorCurveAdd,
     editorCurveFirst,
@@ -377760,9 +380243,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorCurveMore,
     editorDataUnreadable,
     editorDiscard,
+    editorDiscarded,
+    editorDone,
     editorDropTest,
-    editorDropped,
+    editorDroppedCount,
     editorEditRefused,
+    editorFilter,
     editorFind,
     editorFix,
     editorFixWords,
@@ -377771,6 +380257,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorKindNumber,
     editorKindText,
     editorKindYesNo,
+    editorLess,
     editorLoadFailed,
     editorMap,
     editorMapCell,
@@ -377783,60 +380270,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorMapRowBelow,
     editorMapRowRemove,
     editorMapTiles,
+    editorMore,
     editorMoved,
     editorMovedMine,
     editorMovedTheirs,
+    editorMovedTitle,
     editorName,
     editorNew,
+    editorNo,
+    editorNotInGame,
     editorNothingFound,
     editorNothingYet,
     editorOneIn,
+    editorPickOne,
     editorProblem,
+    editorProblemWhy,
+    editorProperties,
+    editorPropertiesEdit,
+    editorPropertiesNone,
     editorPropertyAdd,
     editorPropertyAddHint,
+    editorPropertyFor,
+    editorPropertyForAll,
+    editorPropertyForNone,
+    editorPropertyForOne,
     editorPropertyKind,
-    editorPropertyMenu,
     editorPropertyName,
     editorPropertyNameHint,
+    editorPropertyNameNeeded,
+    editorPropertyNameOf,
     editorPropertyNeeded,
     editorPropertyOff,
     editorPropertyOptional,
     editorPropertyOptions,
+    editorPropertyOptionsNeeded,
     editorPropertyRemove,
-    editorPropertyRename,
+    editorPropertyRemoveOne,
+    editorPropertyTurnOffFor,
+    editorPropertyTurnOn,
+    editorPropertyTurnOnFor,
+    editorPropertyTwice,
     editorPropertyUnit,
+    editorPropertyUsedBy,
     editorPropertyUses,
     editorRedo,
     editorRemove,
     editorRemoveOne,
+    editorSame,
     editorSave,
+    editorSaveCount,
     editorSaveFailed,
     editorSaved,
     editorSaving,
+    editorTableHint,
     editorTagsHint,
+    editorTheirs,
     editorTreeClear,
     editorTreeDot,
     editorTreeEdit,
     editorTreeHint,
-    editorTreeJoinHint,
+    editorTreeJoin,
     editorTreeJoinPick,
+    editorTreeJoinStop,
     editorTreeJoined,
     editorTreeMode,
     editorTreePart,
     editorTreePartFrom,
     editorTreePoints,
+    editorTreeStart,
     editorTreeTry,
     editorTreeTryHint,
     editorUndo,
     editorUnreadable,
     editorUnsaved,
+    editorView,
+    editorViewCards,
+    editorViewTable,
     editorWeight,
+    editorWontOpen,
+    editorWontOpenBody,
+    editorWontOpenTitle,
+    editorYes,
     editorZoomAll,
     editorZoomIn,
     editorZoomOut,
+    editorsAll,
+    editorsAllBody,
+    editorsAskHint,
     editorsAskOne,
+    editorsAskTitle,
     editorsAskWords,
+    editorsAsked,
     editorsEmptyBody,
+    editorsEmptyHow,
     editorsEmptyTitle,
     editorsHere,
     editorsTitle,
@@ -387379,13 +389905,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "draftOnlyUnknown": [],
     "draftOnlyUnsupported": [],
     "editorAdd": [],
+    "editorAgain": [],
     "editorAll": [],
+    "editorAllOf": ["name"],
     "editorAllTogether": ["count", "total"],
+    "editorAskFailed": [],
     "editorAskGm": [],
-    "editorAskWords": ["editor", "game"],
+    "editorAskHint": [],
+    "editorAskLabel": [],
+    "editorAskSend": [],
+    "editorAskTitle": ["editor"],
+    "editorAskWords": ["editor", "game", "words"],
+    "editorAsked": [],
+    "editorBack": [],
     "editorChance": [],
+    "editorChanceAlways": [],
+    "editorChanceMostly": [],
+    "editorChanceNever": [],
+    "editorChances": [],
     "editorChancesHint": [],
-    "editorClose": [],
+    "editorClashMine": [],
+    "editorClashMore": [],
+    "editorClashNothing": [],
+    "editorClashTheirs": [],
     "editorCopy": [],
     "editorCurveAdd": ["step"],
     "editorCurveFirst": ["step", "value"],
@@ -387394,9 +389936,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorCurveMore": ["before", "change", "step", "value"],
     "editorDataUnreadable": ["path"],
     "editorDiscard": [],
+    "editorDiscarded": [],
+    "editorDone": [],
     "editorDropTest": ["count"],
-    "editorDropped": [],
+    "editorDroppedCount": ["count"],
     "editorEditRefused": [],
+    "editorFilter": [],
     "editorFind": [],
     "editorFix": [],
     "editorFixWords": ["editor", "game", "problems"],
@@ -387405,6 +389950,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorKindNumber": [],
     "editorKindText": [],
     "editorKindYesNo": [],
+    "editorLess": ["name"],
     "editorLoadFailed": [],
     "editorMap": [],
     "editorMapCell": ["column", "row", "tile"],
@@ -387417,60 +389963,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorMapRowBelow": [],
     "editorMapRowRemove": [],
     "editorMapTiles": [],
+    "editorMore": ["name"],
     "editorMoved": [],
     "editorMovedMine": [],
     "editorMovedTheirs": [],
+    "editorMovedTitle": [],
     "editorName": [],
     "editorNew": [],
+    "editorNo": [],
+    "editorNotInGame": ["count"],
     "editorNothingFound": [],
     "editorNothingYet": [],
     "editorOneIn": ["count"],
+    "editorPickOne": [],
     "editorProblem": [],
+    "editorProblemWhy": [],
+    "editorProperties": [],
+    "editorPropertiesEdit": [],
+    "editorPropertiesNone": [],
     "editorPropertyAdd": [],
     "editorPropertyAddHint": [],
+    "editorPropertyFor": [],
+    "editorPropertyForAll": [],
+    "editorPropertyForNone": [],
+    "editorPropertyForOne": ["name"],
     "editorPropertyKind": [],
-    "editorPropertyMenu": ["name"],
     "editorPropertyName": [],
     "editorPropertyNameHint": [],
+    "editorPropertyNameNeeded": [],
+    "editorPropertyNameOf": ["name"],
     "editorPropertyNeeded": [],
     "editorPropertyOff": [],
     "editorPropertyOptional": [],
     "editorPropertyOptions": [],
+    "editorPropertyOptionsNeeded": [],
     "editorPropertyRemove": [],
-    "editorPropertyRename": [],
+    "editorPropertyRemoveOne": ["name"],
+    "editorPropertyTurnOffFor": ["name"],
+    "editorPropertyTurnOn": [],
+    "editorPropertyTurnOnFor": ["name"],
+    "editorPropertyTwice": [],
     "editorPropertyUnit": [],
+    "editorPropertyUsedBy": ["all", "count"],
     "editorPropertyUses": ["name"],
     "editorRedo": [],
     "editorRemove": [],
     "editorRemoveOne": ["name"],
+    "editorSame": [],
     "editorSave": [],
+    "editorSaveCount": ["count"],
     "editorSaveFailed": [],
-    "editorSaved": [],
+    "editorSaved": ["count"],
     "editorSaving": [],
+    "editorTableHint": [],
     "editorTagsHint": [],
+    "editorTheirs": [],
     "editorTreeClear": [],
     "editorTreeDot": [],
     "editorTreeEdit": [],
     "editorTreeHint": [],
-    "editorTreeJoinHint": [],
+    "editorTreeJoin": [],
     "editorTreeJoinPick": [],
+    "editorTreeJoinStop": [],
     "editorTreeJoined": [],
     "editorTreeMode": [],
     "editorTreePart": [],
     "editorTreePartFrom": ["name"],
     "editorTreePoints": ["count"],
+    "editorTreeStart": [],
     "editorTreeTry": [],
     "editorTreeTryHint": [],
     "editorUndo": [],
     "editorUnreadable": [],
-    "editorUnsaved": [],
+    "editorUnsaved": ["count"],
+    "editorView": [],
+    "editorViewCards": [],
+    "editorViewTable": [],
     "editorWeight": [],
+    "editorWontOpen": [],
+    "editorWontOpenBody": [],
+    "editorWontOpenTitle": ["editor"],
+    "editorYes": [],
     "editorZoomAll": [],
     "editorZoomIn": [],
     "editorZoomOut": [],
+    "editorsAll": [],
+    "editorsAllBody": [],
+    "editorsAskHint": [],
     "editorsAskOne": [],
-    "editorsAskWords": [],
+    "editorsAskTitle": [],
+    "editorsAskWords": ["words"],
+    "editorsAsked": [],
     "editorsEmptyBody": [],
+    "editorsEmptyHow": [],
     "editorsEmptyTitle": [],
     "editorsHere": [],
     "editorsTitle": [],

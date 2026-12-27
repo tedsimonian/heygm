@@ -1,10 +1,17 @@
-import { type EditorListing, readEditor } from "@shared/editors/editor";
+import {
+  type Editor,
+  type EditorData,
+  type EditorListing,
+  readEditor,
+} from "@shared/editors/editor";
 import * as m from "@shared/i18n/messages.generated";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { useShellStore } from "../app/store";
-import { Button, IconButton } from "../design";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "../design";
+import { Disclosure } from "../design/panel/Disclosure";
 import { PanelBoundary } from "../personal/panelBoundary";
 import { useDrafts } from "./drafts";
+import { EditorPicture } from "./EditorPicture";
+import { AskGm, tellGm, WhoseChange } from "./questions";
 import { useEditor } from "./useEditor";
 import "./editors.css";
 
@@ -13,15 +20,18 @@ const EditorSurface = lazy(() =>
   import("./EditorSurface").then((loaded) => ({ default: loaded.EditorSurface })),
 );
 const keyOf = ({ repoId, id }: { repoId: string; id: string }) => `${repoId}/${id}`;
-/** The editor open last, kept while the window runs. */
+/** The editor open last, kept while the window runs; null is the page of all of them. */
 let lastOpen: string | null = null;
+/** How long a short message stays at the foot of the page. */
+const SAID_MS = 5_000;
 
-/** Puts words about an editor in the message box, for the person to finish and send. */
-function askGm(words: string): void {
-  const shell = useShellStore.getState();
-  shell.setView("home");
-  shell.beginDraft(words);
-}
+/** A light and its words: a light alone would say nothing. */
+const Waiting = ({ count }: { count: number }) => (
+  <small data-editors-unsaved="">
+    <i data-light="wait" />
+    {m.editorUnsaved({ count })}
+  </small>
+);
 
 /**
  * The editors of the person's games (docs/game-editors.md): each shows one
@@ -32,6 +42,14 @@ export function EditorsScreen() {
   const [editors, setEditors] = useState<EditorListing[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [openKey, setOpenKey] = useState(lastOpen);
+  const [asking, setAsking] = useState(false);
+  const [said, setSaid] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const say = useCallback((words: string) => {
+    clearTimeout(timer.current);
+    setSaid(words);
+    timer.current = setTimeout(() => setSaid(""), SAID_MS);
+  }, []);
   const drafts = useDrafts();
   const read = useCallback(
     () =>
@@ -51,20 +69,47 @@ export function EditorsScreen() {
     void read();
     const again = () => void read();
     window.addEventListener("focus", again);
-    return () => window.removeEventListener("focus", again);
+    return () => {
+      window.removeEventListener("focus", again);
+      clearTimeout(timer.current);
+    };
   }, [read]);
 
   if (!editors) return <div data-editors-screen="" />;
-  const open = editors.find((editor) => keyOf(editor) === openKey) ?? editors[0];
+  const open = editors.find((editor) => keyOf(editor) === openKey);
   const games = [...new Map(editors.map(({ repoId, game }) => [repoId, game]))];
+  const show = (key: string | null) => {
+    lastOpen = key;
+    setOpenKey(key);
+  };
   return (
     <div data-editors-screen="">
-      {open ? (
+      {editors.length === 0 ? (
+        <main data-editors-main="">
+          <div data-editors-empty="">
+            <h2>{m.editorsEmptyTitle()}</h2>
+            <p>{m.editorsEmptyBody()}</p>
+            <p>{m.editorsEmptyHow()}</p>
+            {failed && <p role="alert">{failed}</p>}
+            <Button size="lg" onClick={() => setAsking(true)}>
+              {m.editorsAskOne()}
+            </Button>
+          </div>
+        </main>
+      ) : (
         <>
           <nav data-editors-list="" aria-label={m.editorsTitle()}>
+            <button
+              type="button"
+              data-editors-item=""
+              aria-current={open ? undefined : "page"}
+              onClick={() => show(null)}
+            >
+              {m.editorsAll()}
+            </button>
             {games.map(([repoId, game]) => (
               <section key={repoId}>
-                <h3>{game}</h3>
+                {games.length > 1 && <h3>{game}</h3>}
                 {editors
                   .filter((editor) => editor.repoId === repoId)
                   .map((editor) => (
@@ -72,35 +117,115 @@ export function EditorsScreen() {
                       key={editor.id}
                       type="button"
                       data-editors-item={editor.id}
-                      aria-current={editor === open || undefined}
-                      onClick={() => {
-                        lastOpen = keyOf(editor);
-                        setOpenKey(lastOpen);
-                      }}
+                      aria-current={editor === open ? "page" : undefined}
+                      onClick={() => show(keyOf(editor))}
                     >
                       {editor.title}
                       {drafts.has(keyOf(editor)) && (
-                        <span data-editors-unsaved="" role="img" aria-label={m.editorUnsaved()} />
+                        <Waiting count={drafts.get(keyOf(editor))?.count ?? 1} />
                       )}
                     </button>
                   ))}
               </section>
             ))}
-            <Button size="sm" variant="ghost" onClick={() => askGm(m.editorsAskWords())}>
-              {m.editorsAskOne()}
-            </Button>
           </nav>
-          <OpenEditor key={keyOf(open)} listing={open} />
+          {open ? (
+            <OpenEditor key={keyOf(open)} listing={open} say={say} />
+          ) : (
+            <main data-editors-main="">
+              <header data-editors-head="">
+                <div>
+                  <h2>{m.editorsTitle()}</h2>
+                  <p>{m.editorsAllBody()}</p>
+                </div>
+                <Button variant="secondary" onClick={() => setAsking(true)}>
+                  {m.editorsAskOne()}
+                </Button>
+              </header>
+              {failed && <p role="alert">{failed}</p>}
+              {games.map(([repoId, game]) => (
+                <section key={repoId} data-editors-game="">
+                  {games.length > 1 && <h3>{game}</h3>}
+                  <div data-editors-cards="">
+                    {editors
+                      .filter((editor) => editor.repoId === repoId)
+                      .map((editor) => (
+                        <EditorCard
+                          key={editor.id}
+                          listing={editor}
+                          unsaved={drafts.get(keyOf(editor))?.count ?? 0}
+                          onOpen={() => show(keyOf(editor))}
+                        />
+                      ))}
+                  </div>
+                </section>
+              ))}
+            </main>
+          )}
         </>
-      ) : (
-        <div data-editors-empty="">
-          <h2>{m.editorsEmptyTitle()}</h2>
-          <p>{m.editorsEmptyBody()}</p>
-          {failed && <p role="alert">{failed}</p>}
-          <Button onClick={() => askGm(m.editorsAskWords())}>{m.editorsAskOne()}</Button>
-        </div>
       )}
+      {asking && (
+        <AskGm
+          title={m.editorsAskTitle()}
+          hint={m.editorsAskHint()}
+          worded={(words) => m.editorsAskWords({ words })}
+          onBack={() => setAsking(false)}
+          onSent={() => {
+            setAsking(false);
+            say(m.editorsAsked());
+          }}
+        />
+      )}
+      <p role="status" data-editors-said={said ? "shown" : ""}>
+        {said}
+      </p>
     </div>
+  );
+}
+
+/** One editor in the list of all: what it looks like, its name, and what is waiting on it. */
+function EditorCard({
+  listing,
+  unsaved,
+  onOpen,
+}: {
+  listing: EditorListing;
+  unsaved: number;
+  onOpen: () => void;
+}) {
+  const { repoId, id, title } = listing;
+  const [found, setFound] = useState<{ editor: Editor | null; data: EditorData } | null>(null);
+  useEffect(() => {
+    let here = true;
+    window.heygm.game.editor(repoId, id).then(
+      ({ file, data }) => {
+        const read = readEditor(file);
+        if (here) setFound({ editor: "editor" in read ? read.editor : null, data });
+      },
+      () => here && setFound({ editor: null, data: {} }),
+    );
+    return () => {
+      here = false;
+    };
+  }, [repoId, id]);
+  const opens = !found || (found.editor && Object.keys(found.data).length > 0);
+  return (
+    <button type="button" data-editors-card={id} onClick={onOpen}>
+      <EditorPicture editor={found?.editor ?? null} data={found?.data ?? {}} />
+      <span>
+        <b>{title}</b>
+        {!opens ? (
+          <small>
+            <i data-light="bad" />
+            {m.editorWontOpen()}
+          </small>
+        ) : unsaved > 0 ? (
+          <Waiting count={unsaved} />
+        ) : (
+          found?.editor?.about && <small data-editors-about="">{found.editor.about}</small>
+        )}
+      </span>
+    </button>
   );
 }
 
@@ -108,10 +233,13 @@ const typesInto = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   target.matches("input:not([type=range]):not([type=radio]):not([type=checkbox]), textarea");
 
-function OpenEditor({ listing }: { listing: EditorListing }) {
+function OpenEditor({ listing, say }: { listing: EditorListing; say: (words: string) => void }) {
   const { repoId, id } = listing;
   const held = useEditor(repoId, id);
-  const { view, data, trouble, unsaved, saving, edit, undo, redo, save } = held;
+  const { view, data, trouble, clash, unsaved, saving, edit, undo, redo } = held;
+  const [asking, setAsking] = useState(false);
+  /** Whether the GM was told of these problems already. */
+  const [told, setTold] = useState(false);
   // The same file read again is the same editor, so an open tab stays open.
   const file = held.file === undefined ? null : JSON.stringify(held.file);
   const editor = useMemo(() => {
@@ -124,11 +252,26 @@ function OpenEditor({ listing }: { listing: EditorListing }) {
     (path: string) => window.heygm.game.editorPicture(repoId, path),
     [repoId],
   );
+  /** Puts a save in words once it is in the game. */
+  const done = useCallback(
+    async (saved: Promise<boolean>) => {
+      const count = unsaved;
+      if (await saved) say(m.editorSaved({ count }));
+    },
+    [unsaved, say],
+  );
+  const save = useCallback(() => void done(held.save()), [done, held.save]);
+  const discard = () => {
+    held.discard();
+    say(clash ? m.editorTheirs() : m.editorDiscarded());
+  };
   useEffect(() => {
+    // A question over the page has the keys.
+    if (clash || asking) return;
     const down = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const key = event.key.toLowerCase();
-      if (key === "s") void save();
+      if (key === "s") save();
       // A field keeps its own undo.
       else if (typesInto(event.target)) return;
       else if (key === "z") (event.shiftKey ? redo : undo)();
@@ -138,116 +281,143 @@ function OpenEditor({ listing }: { listing: EditorListing }) {
     };
     window.addEventListener("keydown", down);
     return () => window.removeEventListener("keydown", down);
-  }, [undo, redo, save]);
+  }, [undo, redo, save, clash, asking]);
 
-  if (!view)
+  const problems = [
+    ...(view?.problems ?? []),
+    ...(refused?.file === file ? [refused.why] : []),
+    ...(trouble?.kind === "failed" && !view ? [trouble.why] : []),
+  ];
+  const fix = async () => {
+    setTold(true);
+    const words = m.editorFixWords({
+      editor: listing.title,
+      game: listing.game,
+      problems: problems.slice(0, 5).join("; "),
+    });
+    if (await tellGm(words)) say(m.editorAsked());
+    else {
+      setTold(false);
+      say(m.editorAskFailed());
+    }
+  };
+  const askToFix = (main: boolean) => (
+    <Button variant={main ? "primary" : "secondary"} disabled={told} onClick={() => void fix()}>
+      {m.editorFix()}
+    </Button>
+  );
+  const why = problems.length > 0 && (
+    <Disclosure label={m.editorProblemWhy()}>
+      <ul>
+        {problems.slice(0, 5).map((problem) => (
+          <li key={problem}>{problem}</li>
+        ))}
+      </ul>
+    </Disclosure>
+  );
+  if (!view && !trouble) return <main data-editors-main="" />;
+  if (!view || !editor || Object.keys(data).length === 0)
     return (
       <main data-editors-main="">
-        {trouble?.kind === "failed" && <p role="alert">{trouble.why}</p>}
+        <div data-editors-empty="">
+          <h2>{m.editorWontOpenTitle({ editor: listing.title })}</h2>
+          <p>{m.editorWontOpenBody()}</p>
+          <div data-editors-choice="">
+            {askToFix(true)}
+            <Button variant="ghost" onClick={() => void held.again()}>
+              {m.editorAgain()}
+            </Button>
+          </div>
+          {why}
+        </div>
       </main>
     );
-  const problems = refused?.file === file ? [...view.problems, refused.why] : view.problems;
   return (
     <main data-editors-main="">
       <header data-editors-head="">
-        <h2>{editor?.title ?? listing.title}</h2>
-        <span data-editors-actions="">
-          <span role="status" data-editors-status="">
+        <div>
+          <h2>{editor.title}</h2>
+          <p role="status">
             {saving
               ? m.editorSaving()
               : unsaved
-                ? m.editorUnsaved()
-                : held.savedOnce
-                  ? m.editorSaved()
-                  : ""}
-          </span>
-          <IconButton label={m.editorUndo()} disabled={!held.canUndo} onClick={undo}>
-            ↶
-          </IconButton>
-          <IconButton label={m.editorRedo()} disabled={!held.canRedo} onClick={redo}>
-            ↷
-          </IconButton>
-          {unsaved && (
-            <Button size="sm" variant="ghost" onClick={held.discard}>
-              {m.editorDiscard()}
-            </Button>
-          )}
-          <Button
-            size="sm"
-            disabled={!unsaved || saving}
-            aria-keyshortcuts="Control+S Meta+S"
-            onClick={() => void save()}
-          >
-            {m.editorSave()}
+                ? m.editorNotInGame({ count: unsaved })
+                : m.editorSame()}
+          </p>
+        </div>
+        <Button variant="ghost" onClick={() => setAsking(true)}>
+          {m.editorAskGm()}
+        </Button>
+        <Button variant="ghost" disabled={!held.canUndo} onClick={undo}>
+          {m.editorUndo()}
+        </Button>
+        <Button variant="ghost" disabled={!held.canRedo} onClick={redo}>
+          {m.editorRedo()}
+        </Button>
+        {unsaved > 0 && (
+          <Button variant="ghost" onClick={discard}>
+            {m.editorDiscard()}
           </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => askGm(m.editorAskWords({ editor: listing.title, game: listing.game }))}
-          >
-            {m.editorAskGm()}
-          </Button>
-        </span>
+        )}
+        <Button
+          data-editors-save=""
+          disabled={!unsaved || saving}
+          aria-keyshortcuts="Control+S Meta+S"
+          onClick={save}
+        >
+          {unsaved ? m.editorSaveCount({ count: unsaved }) : m.editorSave()}
+        </Button>
       </header>
-      {editor?.about && <p data-editors-about="">{editor.about}</p>}
-      {trouble && (
+      {editor.about && <p data-editors-about="">{editor.about}</p>}
+      {trouble?.kind === "failed" && (
         <div role="alert" data-editors-trouble="">
-          <p>{trouble.kind === "moved" ? m.editorMoved() : trouble.why}</p>
-          {trouble.kind === "moved" && (
-            <div data-editors-choice="">
-              <Button size="sm" onClick={held.keepMine}>
-                {m.editorMovedMine()}
-              </Button>
-              <Button size="sm" variant="secondary" onClick={held.discard}>
-                {m.editorMovedTheirs()}
-              </Button>
-            </div>
-          )}
+          <p>{trouble.why}</p>
         </div>
       )}
       {problems.length > 0 && (
         <div role="alert" data-editors-trouble="">
           <p>{m.editorProblem()}</p>
-          <ul>
-            {problems.slice(0, 5).map((problem) => (
-              <li key={problem}>{problem}</li>
-            ))}
-          </ul>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() =>
-              askGm(
-                m.editorFixWords({
-                  editor: listing.title,
-                  game: listing.game,
-                  problems: problems.slice(0, 5).join("; "),
-                }),
-              )
-            }
-          >
-            {m.editorFix()}
-          </Button>
+          {why}
+          {askToFix(false)}
         </div>
       )}
-      {editor && Object.keys(data).length > 0 && (
-        <PanelBoundary
-          key={`${file === refused?.file}`}
-          card
-          onStop={(error) =>
-            setRefused({ file, why: error instanceof Error ? error.message : String(error) })
-          }
-        >
-          <Suspense fallback={null}>
-            <EditorSurface
-              editor={editor}
-              file={held.file}
-              data={data}
-              onEdit={edit}
-              readPicture={readPicture}
-            />
-          </Suspense>
-        </PanelBoundary>
+      <PanelBoundary
+        key={`${file === refused?.file}`}
+        card
+        onStop={(error) =>
+          setRefused({ file, why: error instanceof Error ? error.message : String(error) })
+        }
+      >
+        <Suspense fallback={null}>
+          <EditorSurface
+            editor={editor}
+            file={held.file}
+            data={data}
+            onEdit={edit}
+            readPicture={readPicture}
+          />
+        </Suspense>
+      </PanelBoundary>
+      {clash && (
+        <WhoseChange
+          editor={editor}
+          clash={clash}
+          onMine={() => void done(held.keepMine())}
+          onTheirs={discard}
+          onBack={held.later}
+        />
+      )}
+      {asking && (
+        <AskGm
+          title={m.editorAskTitle({ editor: editor.title })}
+          hint={m.editorAskHint()}
+          worded={(words) => m.editorAskWords({ editor: listing.title, game: listing.game, words })}
+          onBack={() => setAsking(false)}
+          onSent={() => {
+            setAsking(false);
+            say(m.editorAsked());
+          }}
+        />
       )}
     </main>
   );

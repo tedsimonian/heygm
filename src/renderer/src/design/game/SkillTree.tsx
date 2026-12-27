@@ -19,7 +19,7 @@ import {
   towards,
 } from "@shared/editors/tree";
 import * as m from "@shared/i18n/messages.generated";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Button } from "../core/Button";
 import { GroupedPills } from "../core/GroupedPills";
 import { IconButton } from "../core/IconButton";
@@ -29,8 +29,11 @@ import type { PropertyEdits } from "./Properties";
 import {
   clamp,
   column,
+  details,
   frame,
   type GameEdit,
+  group,
+  heading,
   type PictureReader,
   roundStep,
   row,
@@ -72,29 +75,39 @@ type Drag =
   /** A line being pulled from a point's dot, to where the pointer is. */
   | { of: "line"; id: string; x: number; y: number };
 
-/** The usual distance from a point to its nearest: what every size on the drawing follows. */
-function spacingOf(points: readonly TreePoint[]): number {
-  if (points.length < 2) return 100;
+/**
+ * The usual distance from a point to its nearest, which every size on the
+ * drawing follows, and half a card's width: as much as points side by side leave.
+ */
+function spacingOf(points: readonly TreePoint[]): { gap: number; half: number } {
   // A big tree is measured by a sample of its points.
   const every = Math.ceil(points.length / 60);
-  const near = points
-    .filter((_, n) => n % every === 0)
-    .map((from) =>
-      points.reduce((least, to) => {
-        const far = Math.hypot(to.x - from.x, to.y - from.y);
-        return to.id !== from.id && far > 0 && far < least ? far : least;
-      }, Number.POSITIVE_INFINITY),
-    )
-    .filter(Number.isFinite)
-    .sort((a, b) => a - b);
-  return near[Math.floor(near.length / 2)] ?? 100;
+  const some = points.filter((_, n) => n % every === 0);
+  const least = (far: (from: TreePoint, to: TreePoint) => number) =>
+    some
+      .map((from) =>
+        Math.min(...points.filter(({ id }) => id !== from.id).map((to) => far(from, to) || 1e99)),
+      )
+      .filter((one) => one < 1e99)
+      .sort((a, b) => a - b);
+  const near = least((from, to) => Math.hypot(to.x - from.x, to.y - from.y));
+  const gap = near[Math.floor(near.length / 2)] ?? 100;
+  const beside = least((from, to) =>
+    Math.abs(to.y - from.y) < gap * 0.5 ? Math.abs(to.x - from.x) : 1e99,
+  );
+  return { gap, half: clamp((beside[0] ?? gap * 2) * 0.42, gap * 0.3, gap * 0.66) };
 }
 
-function around(points: readonly TreePoint[], spacing: number, shape: number): View {
+function around(
+  points: readonly TreePoint[],
+  spacing: number,
+  shape: number,
+  reach = { x: spacing, y: spacing },
+): View {
   const xs = points.map(({ x }) => x);
   const ys = points.map(({ y }) => y);
-  const [left, right] = [Math.min(...xs) - spacing, Math.max(...xs) + spacing];
-  const [top, bottom] = [Math.min(...ys) - spacing, Math.max(...ys) + spacing];
+  const [left, right] = [Math.min(...xs) - reach.x, Math.max(...xs) + reach.x];
+  const [top, bottom] = [Math.min(...ys) - reach.y, Math.max(...ys) + reach.y];
   const w = Math.max(right - left, (bottom - top) * shape, spacing * 4);
   return { w, x: (left + right - w) / 2, y: (top + bottom - w / shape) / 2 };
 }
@@ -124,6 +137,8 @@ export function SkillTree({
   const [joiningId, setJoiningId] = useState<string | null>(null);
   // The point, or the line, under the pointer: it shows its dots, or its ×.
   const [over, setOver] = useState<string | null>(null);
+  // The point the keyboard is on.
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [taken, setTaken] = useState<ReadonlySet<string>>(new Set());
   const [drag, setDrag] = useState<Drag | null>(null);
   const [view, setView] = useState<View | null>(null);
@@ -146,13 +161,17 @@ export function SkillTree({
     };
   });
   const byId = new Map(points.map((point) => [point.id, point]));
-  const spacing = useRef(0);
+  const spacing = useRef<{ gap: number; half: number } | null>(null);
   if (!spacing.current && points.length > 0) spacing.current = spacingOf(points);
-  const gap = spacing.current || 100;
+  const { gap, half } = spacing.current ?? { gap: 100, half: 50 };
   const snap = roundStep(gap / 20);
   const chosen = chosenId === null ? undefined : byId.get(chosenId);
   const called = (point: TreePoint) => textOf(valueAt(point.value, placeOf(name))) || point.id;
-  const shown = view ?? around(points, gap, shape);
+  // A tree with pictures or sizes is drawn as circles; a plain one as cards with a name and a cost.
+  const cards = !picture && !size;
+  // Cards hold their own names, so a tree of them needs less room at its edges.
+  const shown =
+    view ?? around(points, gap, shape, cards ? { x: half + gap * 0.2, y: gap * 0.45 } : undefined);
   const height = shown.w / shape;
 
   useEffect(() => {
@@ -217,7 +236,7 @@ export function SkillTree({
   };
   /** A new point joined to `from`, at a place or beside it. */
   const add = (from = chosen ?? points.at(-1), place?: { x: number; y: number }) => {
-    let record: Json = blankRecord(value, name);
+    let record: Json = blankRecord(value, name, fields);
     const set = (at: string[], now: Json) => {
       record = withValue(record, at, now) ?? record;
     };
@@ -254,13 +273,19 @@ export function SkillTree({
   };
   const radiusOf = (point: TreePoint) =>
     gap * (0.16 + 0.07 * clamp(numberOf(valueAt(point.value, placeOf(size ?? ""))) || 1, 1, 3));
+  /** How far a point reaches from its middle, sideways and up. */
+  const reachOf = (point: TreePoint) =>
+    cards ? { x: half, y: gap * 0.25 } : { x: radiusOf(point), y: radiusOf(point) };
   /** The point a line let go at this place would join. */
   const under = (at: { x: number; y: number }, but: string) =>
-    points.find(
-      (point) =>
+    points.find((point) => {
+      const reach = reachOf(point);
+      return (
         point.id !== but &&
-        Math.hypot(point.x - at.x, point.y - at.y) < radiusOf(point) + gap * 0.12,
-    );
+        Math.abs(point.x - at.x) < reach.x + gap * 0.08 &&
+        Math.abs(point.y - at.y) < reach.y + gap * 0.08
+      );
+    });
   const pulled = drag?.of === "line" ? byId.get(drag.id) : undefined;
   const target = drag?.of === "line" ? under(drag, drag.id) : undefined;
   const focusOn = (point: TreePoint) => {
@@ -268,6 +293,14 @@ export function SkillTree({
     svg.current?.querySelector<SVGElement>(`[data-point="${CSS.escape(point.id)}"]`)?.focus();
   };
 
+  const costLabel = fields.find(({ key }) => key === cost)?.label ?? "";
+  /** What stands under a card's name: where a build begins, or what it costs. */
+  const priceOf = (point: TreePoint) =>
+    point.start
+      ? m.editorTreeStart()
+      : cost
+        ? `${costLabel} ${written(totalOf([point], new Set([point.id]), cost))}`.trim()
+        : "";
   const joined = [...((chosen && neighborsOf(points, oneWay).get(chosen.id)) ?? [])].flatMap(
     (id) => byId.get(id) ?? [],
   );
@@ -280,10 +313,14 @@ export function SkillTree({
     if (!from || !to) return null;
     const id = `${a} ${b}`;
     const bare = mode === "edit" && !drag && over === id;
-    const stroke = lit || bare ? "var(--accent)" : "var(--line-2)";
+    const stroke = lit ? "var(--accent)" : bare ? "var(--hot)" : "var(--control-edge)";
     const [midX, midY] = [(from.x + to.x) / 2, (from.y + to.y) / 2];
-    const turn = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
     const tip = gap * 0.07;
+    // Straight up and down it leaves and arrives; at its middle it runs with twice the sideways way.
+    const way = cards
+      ? `M${from.x} ${from.y}C${from.x} ${midY} ${to.x} ${midY} ${to.x} ${to.y}`
+      : `M${from.x} ${from.y}L${to.x} ${to.y}`;
+    const turn = (Math.atan2(to.y - from.y, (to.x - from.x) * (cards ? 2 : 1)) * 180) / Math.PI;
     return (
       <g
         key={id}
@@ -291,14 +328,7 @@ export function SkillTree({
         onPointerEnter={() => setOver(id)}
         onPointerLeave={() => setOver(null)}
       >
-        <line
-          x1={from.x}
-          y1={from.y}
-          x2={to.x}
-          y2={to.y}
-          stroke={stroke}
-          strokeWidth={gap * (lit ? 0.05 : 0.025)}
-        />
+        <path d={way} fill="none" stroke={stroke} strokeWidth={gap * (lit ? 0.05 : 0.025)} />
         {oneWay && (
           <path
             d={`M${-tip} ${-tip}L${tip} 0L${-tip} ${tip}Z`}
@@ -308,20 +338,20 @@ export function SkillTree({
         )}
         {mode === "edit" && (
           // A line is thin, so a wider clear one is what the pointer finds.
-          <line
-            x1={from.x}
-            y1={from.y}
-            x2={to.x}
-            y2={to.y}
+          <path
+            data-line-reach=""
+            d={way}
+            fill="none"
             stroke="transparent"
             strokeWidth={gap * 0.2}
           />
         )}
-        {bare && (
-          // biome-ignore lint/a11y/noStaticElementInteractions: the keyboard has the same × beside the point's own fields
+        {(bare || (mode === "edit" && !drag && (a === chosen?.id || b === chosen?.id))) && (
+          // biome-ignore lint/a11y/noStaticElementInteractions: the keyboard has the same beside the point's own fields
           <g
             data-line-remove=""
             style={{ cursor: "pointer" }}
+            transform={`translate(${midX} ${midY}) scale(${gap / 100})`}
             onPointerDown={(event) => event.stopPropagation()}
             onClick={() => {
               setOver(null);
@@ -329,13 +359,21 @@ export function SkillTree({
             }}
           >
             <title>{m.editorTreePart()}</title>
-            <circle cx={midX} cy={midY} r={gap * 0.13} fill="var(--danger)" />
+            <rect
+              x="-11"
+              y="-11"
+              width="22"
+              height="22"
+              rx="5"
+              fill="var(--bg-2)"
+              stroke={bare ? "var(--danger)" : "var(--control-edge)"}
+              strokeWidth="2"
+            />
             <path
-              d="M-1 -1L1 1M1 -1L-1 1"
-              stroke="var(--bg-0)"
-              strokeWidth="0.45"
+              d="M-4 -4L4 4M4 -4L-4 4"
+              stroke={bare ? "var(--danger)" : "var(--fg-1)"}
+              strokeWidth="2"
               strokeLinecap="round"
-              transform={`translate(${midX} ${midY}) scale(${gap * 0.045})`}
             />
           </g>
         )}
@@ -344,7 +382,15 @@ export function SkillTree({
   };
 
   return (
-    <div style={column("var(--space-3)")}>
+    // biome-ignore lint/a11y/noStaticElementInteractions: Escape stops joining wherever the focus is in here
+    <div
+      style={column("var(--space-3)")}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || joiningId === null) return;
+        event.stopPropagation();
+        setJoiningId(null);
+      }}
+    >
       <div style={row("var(--space-3)")}>
         <GroupedPills
           name={m.editorTreeMode()}
@@ -359,12 +405,7 @@ export function SkillTree({
             setJoiningId(null);
           }}
         />
-        {mode === "edit" && (
-          <Button size="sm" variant="secondary" onClick={() => add()}>
-            {m.editorAdd()}
-          </Button>
-        )}
-        <span style={{ marginInlineStart: "auto", ...row("var(--space-1)") }}>
+        <span style={row("var(--space-1)")}>
           <IconButton label={m.editorZoomOut()} size={28} onClick={() => zoom(1.25)}>
             −
           </IconButton>
@@ -375,6 +416,13 @@ export function SkillTree({
             {m.editorZoomAll()}
           </Button>
         </span>
+        {mode === "edit" && (
+          <span style={{ marginInlineStart: "auto" }}>
+            <Button size="sm" variant="secondary" onClick={() => add()}>
+              {m.editorAdd()}
+            </Button>
+          </span>
+        )}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)" }}>
         {/* biome-ignore lint/a11y/useSemanticElements: a drawing whose points are the controls */}
@@ -385,8 +433,10 @@ export function SkillTree({
           viewBox={`${shown.x} ${shown.y} ${shown.w} ${height}`}
           style={{
             ...frame,
-            background: "var(--bg-0)",
-            flex: "3 1 340px",
+            // Dots like graph paper, so it reads as ground to move things on.
+            background:
+              "radial-gradient(var(--bg-3) 1.5px, transparent 1.6px) 0 0 / 20px 20px, var(--bg-1)",
+            flex: "99 1 340px",
             minWidth: 0,
             height: "min(62vh, 640px)",
             minHeight: 320,
@@ -440,7 +490,7 @@ export function SkillTree({
               y1={pulled.y}
               x2={target?.x ?? drag.x}
               y2={target?.y ?? drag.y}
-              stroke="var(--accent)"
+              stroke="var(--hot)"
               strokeWidth={gap * 0.04}
               strokeDasharray={target ? undefined : `${gap * 0.1} ${gap * 0.07}`}
               style={{ pointerEvents: "none" }}
@@ -448,6 +498,7 @@ export function SkillTree({
           )}
           {points.map((point) => {
             const r = radiusOf(point);
+            const reach = reachOf(point);
             const lit =
               mode === "try"
                 ? taken.has(point.id)
@@ -468,12 +519,21 @@ export function SkillTree({
                 onPointerEnter={() => setOver(point.id)}
                 onPointerLeave={() => setOver(null)}
                 onFocus={(event) => {
-                  if (event.target.matches(":focus-visible")) setChosenId(point.id);
+                  if (!event.target.matches(":focus-visible")) return;
+                  setChosenId(point.id);
+                  setFocusId(point.id);
                 }}
+                onBlur={() => setFocusId(null)}
                 onPointerDown={(event) => {
                   event.stopPropagation();
                   moved.current = false;
                   if (mode === "try") return;
+                  const from = joiningId === null ? undefined : byId.get(joiningId);
+                  if (from && from.id !== point.id) {
+                    join(from, point);
+                    setJoiningId(null);
+                    return;
+                  }
                   const at = placeUnder(event);
                   svg.current?.setPointerCapture(event.pointerId);
                   setChosenId(point.id);
@@ -525,37 +585,66 @@ export function SkillTree({
                 }}
               >
                 <title>{called(point)}</title>
-                <circle
-                  cx={point.x}
-                  cy={point.y}
-                  r={r}
-                  fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
-                  stroke={lit ? "var(--accent)" : point.start ? "var(--fg-1)" : "var(--fg-3)"}
-                  strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
-                />
-                <PointFace
-                  path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
-                  letter={[...called(point)][0]?.toUpperCase() ?? ""}
-                  read={readPicture}
-                  x={point.x}
-                  y={point.y}
-                  r={r}
-                  lit={mode === "try" && lit}
-                />
-                {(named || lit) && (
-                  <text
+                {focusId === point.id && (
+                  <rect
+                    x={point.x - reach.x - gap * 0.07}
+                    y={point.y - reach.y - gap * 0.07}
+                    width={2 * reach.x + gap * 0.14}
+                    height={2 * reach.y + gap * 0.14}
+                    rx={gap * 0.14}
+                    fill="none"
+                    stroke="var(--hot)"
+                    strokeWidth={gap * 0.03}
+                  />
+                )}
+                {cards ? (
+                  <PointCard
                     x={point.x}
-                    y={point.y + r + gap * 0.17}
-                    textAnchor="middle"
-                    fontSize={gap * 0.13}
-                    fill="var(--fg-1)"
-                    // An edge of the ground's own color, so a line behind the name never crosses it.
-                    stroke="var(--bg-0)"
-                    strokeWidth={gap * 0.05}
-                    style={{ paintOrder: "stroke", pointerEvents: "none", userSelect: "none" }}
-                  >
-                    {called(point)}
-                  </text>
+                    y={point.y}
+                    half={(half * 100) / gap}
+                    scale={gap / 100}
+                    name={named || lit ? called(point) : ""}
+                    under={named || lit ? priceOf(point) : ""}
+                    lit={lit}
+                  />
+                ) : (
+                  <>
+                    <circle
+                      data-face=""
+                      cx={point.x}
+                      cy={point.y}
+                      r={r}
+                      fill={mode === "try" && lit ? "var(--accent)" : "var(--bg-2)"}
+                      stroke={
+                        lit ? "var(--accent)" : point.start ? "var(--fg-1)" : "var(--control-edge)"
+                      }
+                      strokeWidth={gap * (lit || point.start ? 0.05 : 0.025)}
+                    />
+                    <PointFace
+                      path={picture ? textOf(valueAt(point.value, placeOf(picture))) : ""}
+                      letter={[...called(point)][0]?.toUpperCase() ?? ""}
+                      read={readPicture}
+                      x={point.x}
+                      y={point.y}
+                      r={r}
+                      lit={mode === "try" && lit}
+                    />
+                    {(named || lit) && (
+                      <text
+                        x={point.x}
+                        y={point.y + r + gap * 0.17}
+                        textAnchor="middle"
+                        fontSize={gap * 0.13}
+                        fill="var(--fg-1)"
+                        // An edge of the ground's own color, so a line behind the name never crosses it.
+                        stroke="var(--bg-1)"
+                        strokeWidth={gap * 0.05}
+                        style={{ paintOrder: "stroke", pointerEvents: "none", userSelect: "none" }}
+                      >
+                        {called(point)}
+                      </text>
+                    )}
+                  </>
                 )}
                 {dots &&
                   [0, 1, 2, 3].map((turn) => {
@@ -567,16 +656,16 @@ export function SkillTree({
                       <g key={turn} data-dot="" style={{ cursor: "crosshair" }}>
                         <title>{m.editorTreeDot()}</title>
                         <circle
-                          cx={point.x + dx * r}
-                          cy={point.y + dy * r}
+                          cx={point.x + dx * reach.x}
+                          cy={point.y + dy * reach.y}
                           r={gap * 0.12}
                           fill="transparent"
                         />
                         <circle
-                          cx={point.x + dx * r}
-                          cy={point.y + dy * r}
+                          cx={point.x + dx * reach.x}
+                          cy={point.y + dy * reach.y}
                           r={gap * 0.06}
-                          fill="var(--accent)"
+                          fill="var(--hot)"
                           stroke="var(--bg-0)"
                           strokeWidth={gap * 0.02}
                         />
@@ -589,27 +678,20 @@ export function SkillTree({
         </svg>
         <section
           aria-label={mode === "try" ? m.editorTreeTry() : m.editorTreeEdit()}
-          style={{
-            ...frame,
-            ...column("var(--space-4)"),
-            flex: "1 1 220px",
-            maxWidth: 380,
-            padding: "var(--space-5)",
-            alignSelf: "start",
-          }}
+          style={{ ...details, flex: "1 1 260px" }}
         >
           {mode === "try" ? (
             <>
-              <p role="status" style={{ margin: 0, fontSize: "var(--text-md)", fontWeight: 500 }}>
+              <h3 style={heading}>{m.editorTreeTry()}</h3>
+              <p role="status" style={{ margin: 0, fontWeight: 600 }}>
                 {m.editorTreePoints({ count: written(totalOf(points, taken, cost)) })}
               </p>
               {totals.map(({ key, label }) => (
                 <span key={key} style={{ display: "flex", gap: "var(--space-3)" }}>
                   <span style={{ flex: 1, color: "var(--fg-2)" }}>{label}</span>
-                  <span>{written(totalOf(points, taken, key))}</span>
+                  <span style={{ fontWeight: 600 }}>{written(totalOf(points, taken, key))}</span>
                 </span>
               ))}
-              <span style={small}>{m.editorTreeTryHint()}</span>
               <span>
                 <Button
                   size="sm"
@@ -627,44 +709,156 @@ export function SkillTree({
                 key={chosen.id}
                 fields={fields}
                 value={chosen.value as { [key: string]: Json }}
+                name={called(chosen)}
                 onEdit={(at, now) => onEdit([chosen.key, ...at], now)}
                 readPicture={readPicture}
                 properties={properties}
               />
-              {joined.length > 0 && (
-                <div style={column("var(--space-1)")}>
-                  <span style={small}>{m.editorTreeJoined()}</span>
-                  {joined.map((other) => (
-                    <span key={other.id} style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
-                      <span style={{ flex: 1 }}>{called(other)}</span>
-                      <IconButton
-                        label={m.editorTreePartFrom({ name: called(other) })}
-                        size={24}
-                        onClick={() => part(chosen, other)}
-                      >
-                        ×
-                      </IconButton>
+              <div style={group}>
+                <h3 style={heading}>{m.editorTreeJoined()}</h3>
+                {joined.length === 0 && <span style={small}>{m.editorNothingYet()}</span>}
+                {joined.map((other) => (
+                  <span
+                    key={other.id}
+                    style={{
+                      ...frame,
+                      ...row("var(--space-2)"),
+                      flexWrap: "nowrap",
+                      paddingInlineStart: "var(--space-3)",
+                    }}
+                  >
+                    <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+                      {called(other)}
                     </span>
-                  ))}
-                </div>
-              )}
-              <span role="status" style={small}>
-                {joiningId === null ? m.editorTreeJoinHint() : m.editorTreeJoinPick()}
-              </span>
-              <div style={row("var(--space-2)")}>
-                <Button size="sm" variant="danger" onClick={() => remove(chosen)}>
-                  {m.editorRemove()}
-                </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      aria-label={m.editorTreePartFrom({ name: called(other) })}
+                      onClick={() => part(chosen, other)}
+                    >
+                      {m.editorRemove()}
+                    </Button>
+                  </span>
+                ))}
+                <span role="status" style={small}>
+                  {joiningId !== null && m.editorTreeJoinPick()}
+                </span>
+                <span>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    aria-pressed={joiningId !== null}
+                    onClick={() => setJoiningId(joiningId === null ? chosen.id : null)}
+                  >
+                    {joiningId === null ? m.editorTreeJoin() : m.editorTreeJoinStop()}
+                  </Button>
+                </span>
+              </div>
+              <div style={group}>
+                <span>
+                  <Button size="sm" variant="danger" onClick={() => remove(chosen)}>
+                    {m.editorRemove()}
+                  </Button>
+                </span>
               </div>
             </>
           ) : (
             <span style={small}>
-              {points.length === 0 ? m.editorNothingYet() : m.editorTreeHint()}
+              {points.length === 0 ? m.editorNothingYet() : m.editorPickOne()}
             </span>
           )}
         </section>
       </div>
+      <span style={small}>{mode === "try" ? m.editorTreeTryHint() : m.editorTreeHint()}</span>
     </div>
+  );
+}
+
+/** A point as a card. It is drawn at a hundred to the usual distance, so its letters keep a size a browser lays out. */
+function PointCard({
+  x,
+  y,
+  half,
+  scale,
+  name,
+  under,
+  lit,
+}: {
+  x: number;
+  y: number;
+  half: number;
+  scale: number;
+  name: string;
+  under: string;
+  lit: boolean;
+}) {
+  const line: CSSProperties = {
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    maxWidth: "100%",
+  };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <rect
+        x={-half}
+        y="-22"
+        width={half * 2}
+        height="50"
+        rx="8"
+        fill="var(--control-edge)"
+        opacity="0.5"
+      />
+      <rect
+        data-face=""
+        x={-half}
+        y="-25"
+        width={half * 2}
+        height="50"
+        rx="8"
+        fill="var(--bg-2)"
+        stroke={lit ? "var(--accent)" : "var(--control-edge)"}
+        strokeWidth={lit ? 4 : 2}
+      />
+      <foreignObject
+        x={-half + 3}
+        y="-23"
+        width={half * 2 - 6}
+        height="46"
+        style={{ pointerEvents: "none" }}
+      >
+        <div
+          style={{
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily: "var(--font-ui)",
+            fontSize: 13,
+            lineHeight: 1.15,
+            textAlign: "center",
+            color: "var(--fg-1)",
+            userSelect: "none",
+          }}
+        >
+          <span
+            style={{
+              // A long name takes a second line before it is cut; its whole name is read out and in its fields.
+              fontWeight: 600,
+              display: "-webkit-box",
+              overflow: "hidden",
+              WebkitBoxOrient: "vertical",
+              WebkitLineClamp: 2,
+              overflowWrap: "anywhere",
+            }}
+          >
+            {name}
+          </span>
+          {under && <span style={{ ...line, color: "var(--fg-2)", fontSize: 12 }}>{under}</span>}
+        </div>
+      </foreignObject>
+    </g>
   );
 }
 

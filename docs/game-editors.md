@@ -4,7 +4,8 @@ An editor is a screen for one system of a person's game, such as its powers, its
 The person clicks, drags and types on it, and the game's own files change when they press **Save**.
 HeyGM ships no editor: each is made for one person's game, from the parts below.
 A crewmate makes an editor by putting ready parts together in one file; it writes no code for the screen.
-The person opens editors from the joined points button in the top bar or by the command `editors.open`.
+The person opens editors from the top bar or by the command `editors.open`.
+The page starts on **All editors**: a card for each, with a small drawing of its own data (`EditorPicture.tsx`), its changes that wait, or that it will not open.
 
 ## Two ways to use the parts
 
@@ -76,16 +77,21 @@ An edit is a place, what the person saw there and what they left.
 The window keeps up to 200 steps to undo.
 Trying a build changes nothing.
 
+A `Collection` shows its records as cards or as a table, by a switch; the search and the group hold for both.
 A map's rows and columns are added and removed where the pointer is: the row and the column under it show + − +, and a right-click or Shift+F10 opens the same as a menu.
 A tree's points are joined by dragging a dot from one point's edge to another; let go on empty ground, the line makes a new point there.
-The × on a line, or beside the point's own fields, removes it.
+**Join to another** beside a point's fields does the same by a press or by the keyboard.
+The × on a line, or **Remove** beside the point's own fields, removes it.
+A tree whose file names no `picture` and no `size` is drawn as cards with a name and a cost, any other as circles.
 
 ## Properties
 
 The person adds, renames and removes the properties of a `Collection`, `Table` or `SkillTree` themselves, for every record at once.
 The `fields` in the editor's own file change with the records, in one step to undo; nothing else of that file can be changed from the window (`mayEdit` in `editor.ts`).
-A field with `optional` may be missing from a record: a switch beside it says whether this one uses it, and off takes the key out.
-A new property starts as optional, except a yes or no, which is its own switch.
+**Add property** asks its name, its kind and whether it is on for the one that is open or for all; **Edit properties** renames them, says how many use each and removes one from all.
+A field with `optional` may be missing from a record: a switch beside it, or **Turn on** in a table's cell, says whether this one uses it, and off takes the key out.
+A new property is always optional, so it stands under **Your properties**, apart from what the game came with.
+A yes or no is its own switch: turned on for one, the others hold `false`.
 The game does not read a new property until somebody builds it in, so the form says so and the helpers' line does too.
 A key the part itself draws with, such as a tree's `x`, cannot be removed.
 
@@ -93,13 +99,13 @@ A key the part itself draws with, such as a tree's `x`, cannot be removed.
 
 Nothing reaches the game until the person presses **Save** or Ctrl+S, on any editor.
 So one evening of tuning is one write, one entry in the history and one message to a helper, not one for each number.
-Until then the change is a draft on this computer (`src/renderer/src/editors/drafts.ts`): it outlives closing the window, and the list marks its editor with a dot.
-**Discard changes** goes back to what the game holds.
+Until then the change is a draft on this computer (`src/renderer/src/editors/drafts.ts`): it outlives closing the window, and the list says beside its editor how many changes wait.
+**Discard** goes back to what the game holds, as a step that Undo brings back.
 
 `src/core/game/gameEditors.ts` is the one writer.
 It takes all edits of a save or none.
 What a helper changed meanwhile in another place joins the draft by itself.
-When both changed the same place, nothing is written, and the person picks **Keep my changes** or **Use the game's version**.
+When both changed the same place, nothing is written, and a question shows both values by name (`clashesOf` in `changes.ts`): **Keep my changes**, **Use the game's version**, or **Back** with everything still waiting.
 It refuses an edit that leaves a value of a kind its field cannot be.
 
 ## The game's files
@@ -115,11 +121,12 @@ At a save, the crewmates at work on its changed files are told, and no others, w
 The game's notebook says who they are: one who read a notebook page on that file, or whose working copy changed it (`docs/game-notebook.md`, "Who hears of a change").
 A new property is one line for the whole list, not one for each record.
 The GM is not woken, because a person who tunes numbers for an hour would pay for a turn each time; it reads the game's files when it next needs them.
-**Ask the GM about this** puts the editor's name in the message box, for the person to finish and send.
+**Ask your GM** opens a box over the page, typed or spoken, and sends the words with the editor's and the game's name; the person stays where they are, and the answer comes in the chat.
 
-An editor that does not match the game's files still opens as far as it can, says what is wrong and offers **Ask the GM to fix it**.
+An editor that does not match the game's files still opens as far as it can, or says that it will not open and that the game is fine.
+What went wrong is a press away, and **Ask your GM to fix it** sends it once.
 
 ## Tests
 
-`src/shared/editors/*.test.ts`, `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`.
+`src/shared/editors/*.test.ts`, `src/core/game/gameEditors.test.ts` and the journey `tests/e2e/game-editors.spec.ts`; `tests/e2e/game-editors-controls.spec.ts` presses every control of every part, in the dark and the light look.
 The token race is `scripts/bench/race/jobs/editor/`, with its results in `scripts/bench/race/README.md`.

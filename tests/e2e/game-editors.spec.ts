@@ -167,22 +167,32 @@ test("a change on an editor is a change in the game, and the crewmate at work he
         .toBe(true);
     });
 
-    const save = async () => {
-      await page.getByRole("button", { name: m.editorSave(), exact: true }).click();
-      await expect(page.getByText(m.editorSaved())).toBeVisible();
+    const saveButton = page.locator("[data-editors-save]");
+    const save = async (count?: number) => {
+      if (count) await expect(saveButton).toHaveText(m.editorSaveCount({ count }));
+      const saved = Number(/\d+/.exec(await saveButton.innerText())?.[0]);
+      await saveButton.click();
+      await expect(page.getByText(m.editorSaved({ count: saved }))).toBeVisible();
+      await expect(saveButton).toBeDisabled();
     };
 
     await test.step("change a power's damage, which waits for Save", async () => {
       await editorsButton.click();
-      await page.locator('[data-editors-item="powers"]').click();
+      // Every editor of the game, each with a small picture of itself.
+      await expect(page.locator("[data-editors-card]")).toHaveCount(4);
+      await picture(page, "1b-all");
+      await page.locator('[data-editors-card="powers"]').click();
       await page.getByRole("button", { name: /Fire Ball/ }).click();
       await picture(page, "2-powers");
       await page.getByRole("spinbutton", { name: "Damage" }).fill("14");
-      await expect(page.getByText(m.editorUnsaved())).toBeVisible();
-      await expect(page.locator("[data-editors-unsaved]")).toBeVisible();
+      await expect(page.getByText(m.editorNotInGame({ count: 1 }))).toBeVisible();
+      await expect(page.locator("[data-editors-unsaved]")).toHaveText(
+        m.editorUnsaved({ count: 1 }),
+      );
       expect(read("data/powers.json")[0].damage).toBe(10);
-      await save();
+      await save(1);
       await expect(page.locator("[data-editors-unsaved]")).toBeHidden();
+      await expect(page.getByText(m.editorSame())).toBeVisible();
       expect(read("data/powers.json")[0]).toEqual({
         id: "fire",
         name: "Fire Ball",
@@ -197,15 +207,18 @@ test("a change on an editor is a change in the game, and the crewmate at work he
       await expect(page.getByRole("spinbutton", { name: "Damage" })).toHaveValue("10");
       await page.getByRole("button", { name: m.editorRedo(), exact: true }).click();
       await expect(page.getByRole("spinbutton", { name: "Damage" })).toHaveValue("14");
-      await expect(page.getByText(m.editorUnsaved())).toBeHidden();
+      await expect(page.getByText(m.editorSame())).toBeVisible();
     });
 
     await test.step("add a property to every power, and switch it off for one", async () => {
-      await page.getByRole("button", { name: `+ ${m.editorPropertyAdd()}` }).click();
-      await page.getByLabel(m.editorPropertyName()).fill("Area of effect");
-      await page.getByLabel(m.editorPropertyUnit()).fill("m");
-      await picture(page, "2b-property");
       await page.getByRole("button", { name: m.editorPropertyAdd(), exact: true }).click();
+      const sheet = page.getByRole("dialog", { name: m.editorPropertyAdd() });
+      await sheet.getByLabel(m.editorPropertyName()).fill("Area of effect");
+      await sheet.getByLabel(m.editorPropertyUnit()).fill("m");
+      await sheet.getByLabel(m.editorPropertyForAll()).check();
+      await picture(page, "2b-property");
+      await sheet.getByRole("button", { name: m.editorPropertyAdd(), exact: true }).click();
+      await expect(sheet).toBeHidden();
       await page.getByRole("spinbutton", { name: "Area of effect (m)" }).fill("5");
       await page.getByRole("button", { name: /Ice Wall/ }).click();
       await page
@@ -213,7 +226,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
         .click();
       await picture(page, "2c-property-off");
       await pressKey(page.locator("body"), "Control+s");
-      await expect(page.getByText(m.editorUnsaved())).toBeHidden();
+      await expect(page.getByText(m.editorSame())).toBeVisible();
       await expect.poll(() => read("data/powers.json")[0].areaOfEffect).toBe(5);
       expect(read("data/powers.json")[1]).not.toHaveProperty("areaOfEffect");
       expect(read(".heygm/editors/powers.json").components[0].fields.at(-1)).toEqual({
@@ -269,7 +282,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
       const point = (id: string) => page.locator(`[data-point="${id}"]`);
       await expect(point("oak")).toBeVisible();
       await picture(page, "3-tree");
-      const box = await point("oak").locator("circle").first().boundingBox();
+      const box = await point("oak").locator("[data-face]").boundingBox();
       if (!box) throw new Error("the point is not drawn");
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
@@ -278,13 +291,13 @@ test("a change on an editor is a change in the game, and the crewmate at work he
       // The game's own numbers follow the hand: to the left, and down.
       await expect
         .poll(async () => {
-          const now = await point("oak").locator("circle").first().boundingBox();
+          const now = await point("oak").locator("[data-face]").boundingBox();
           return now !== null && now.x < box.x;
         })
         .toBe(true);
       // A dot on its edge, dragged to another point, joins the two.
       const dot = await point("oak").locator("[data-dot]").nth(1).boundingBox();
-      const begin = await point("begin").locator("circle").first().boundingBox();
+      const begin = await point("begin").locator("[data-face]").boundingBox();
       if (!dot || !begin) throw new Error("the dots are not drawn");
       await page.mouse.move(dot.x + dot.width / 2, dot.y + dot.height / 2);
       await page.mouse.down();
@@ -306,7 +319,7 @@ test("a change on an editor is a change in the game, and the crewmate at work he
       await focusOn(point("heart"));
       await page.mouse.move(5, 5);
       const line = page.locator('[data-line="heart oak"]');
-      await line.locator("line").last().hover({ force: true });
+      await line.locator("[data-line-reach]").hover({ force: true });
       await picture(page, "3c-line");
       await line.locator("[data-line-remove]").click();
       await expect(line).toHaveCount(0);

@@ -9,11 +9,21 @@ import {
 import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useState } from "react";
-import { fieldStyle, Input } from "../core/Input";
+import { Input } from "../core/Input";
+import { NumberInput, NumberStepper } from "../core/NumberStepper";
 import { Switch } from "../core/Switch";
 import { TextArea } from "../core/TextArea";
-import { AddProperty, type PropertyEdits, PropertyMenu, RenameProperty } from "./Properties";
-import { clamp, column, type GameEdit, type PictureReader, row, small, usePicture } from "./parts";
+import { PropertyButtons, type PropertyEdits } from "./Properties";
+import {
+  column,
+  type GameEdit,
+  group,
+  heading,
+  type PictureReader,
+  row,
+  small,
+  usePicture,
+} from "./parts";
 
 export type GameFieldProps = {
   /** What it edits: its label, its kind and its bounds. */
@@ -21,7 +31,7 @@ export type GameFieldProps = {
   value: Json | undefined;
   onChange: (now: Json) => void;
   readPicture?: PictureReader | undefined;
-  /** The name is read out but not drawn, as in a table's cell. */
+  /** The name is read out but not drawn, and the box shows only under the hand, as in a table's cell. */
   bare?: boolean;
   /** What stands at the end of its name: a switch, a menu. */
   aside?: React.ReactNode;
@@ -44,28 +54,45 @@ export function GameField({
   const id = useId();
   const { kind = "text", label, options = [] } = field;
   const name = bare ? { "aria-label": label } : { id };
+  const look = bare ? cellLook : undefined;
+  const number = {
+    ...name,
+    value: typeof value === "number" ? value : textOf(value),
+    onChange,
+    min: field.min,
+    max: field.max,
+    step: field.step,
+  };
   const control =
     kind === "yesno" ? (
       <Switch aria-label={label} checked={value === true} onChange={onChange} />
     ) : kind === "number" ? (
-      <NumberBox {...name} field={field} value={value} onChange={onChange} />
+      bare ? (
+        <NumberInput {...number} {...(look ? { style: look } : {})} />
+      ) : (
+        <NumberStepper {...number} {...stepWords(label)} />
+      )
     ) : kind === "choice" ? (
-      <Choice {...name} options={options} value={value} onChange={onChange} />
+      <Choice {...name} look={look} options={options} value={value} onChange={onChange} />
     ) : kind === "long" ? (
       <TextArea
         {...name}
         value={textOf(value)}
         rows={bare ? 1 : 3}
+        {...(look
+          ? { style: { ...look, padding: "7px 10px", lineHeight: "22px", resize: "none" } }
+          : {})}
         onChange={(event) => onChange(event.target.value)}
       />
     ) : kind === "tags" ? (
-      <Tags {...name} value={value} onChange={onChange} />
+      <Tags {...name} look={look} value={value} onChange={onChange} />
     ) : (
       <Input
         {...name}
         value={textOf(value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
+        {...(look ? { style: look } : {})}
         // A code that was a number stays one while it still reads as one.
         onChange={({ target }) =>
           onChange(typeof value === "number" ? asNumber(target.value) : target.value)
@@ -97,48 +124,21 @@ export function GameField({
 const asNumber = (typed: string): Json =>
   typed.trim() !== "" && Number.isFinite(Number(typed)) ? Number(typed) : typed;
 
-type Named = { id?: string; "aria-label"?: string };
+/** What a screen reader calls the − and the + beside a number. */
+export const stepWords = (name: string) => ({
+  less: m.editorLess({ name }),
+  more: m.editorMore({ name }),
+});
 
-/** Keeps what is typed until it reads as a number, so "-" and "1." can be written. */
-export function NumberBox({
-  field,
-  value,
-  onChange,
-  ...name
-}: Named &
-  Pick<GameFieldProps, "value" | "onChange"> & {
-    field: Pick<Field, "min" | "max" | "step">;
-  }) {
-  const [typed, setTyped] = useState(textOf(value));
-  useEffect(() => {
-    setTyped((held) => (held !== "" && Number(held) === value ? held : textOf(value)));
-  }, [value]);
-  return (
-    <Input
-      {...name}
-      type="number"
-      mono
-      value={typed}
-      min={field.min}
-      max={field.max}
-      step={field.step ?? "any"}
-      onChange={({ target }) => {
-        setTyped(target.value);
-        const now = target.valueAsNumber;
-        if (Number.isFinite(now) && now === clamp(now, field.min, field.max)) onChange(now);
-      }}
-      onBlur={() => {
-        const now = Number(typed);
-        if (typed === "" || !Number.isFinite(now)) setTyped(textOf(value));
-        else if (now !== value) {
-          const kept = clamp(now, field.min, field.max);
-          setTyped(String(kept));
-          onChange(kept);
-        }
-      }}
-    />
-  );
-}
+type Named = { id?: string; "aria-label"?: string; look?: React.CSSProperties | undefined };
+
+/** A cell looks like plain words until the hand or the keyboard is on it. */
+const cellLook: React.CSSProperties = {
+  minHeight: 36,
+  padding: "0 10px",
+  borderColor: "transparent",
+  background: "transparent",
+};
 
 const tagsOf = (words: string) =>
   words
@@ -147,7 +147,12 @@ const tagsOf = (words: string) =>
     .filter(Boolean);
 
 /** Typed with commas; a comma being typed is not yet a tag. */
-function Tags({ value, onChange, ...name }: Named & Pick<GameFieldProps, "value" | "onChange">) {
+function Tags({
+  look,
+  value,
+  onChange,
+  ...name
+}: Named & Pick<GameFieldProps, "value" | "onChange">) {
   const held = Array.isArray(value) ? value.map(textOf).join(", ") : textOf(value);
   const [typed, setTyped] = useState(held);
   useEffect(() => {
@@ -158,6 +163,7 @@ function Tags({ value, onChange, ...name }: Named & Pick<GameFieldProps, "value"
       {...name}
       value={typed}
       placeholder={m.editorTagsHint()}
+      {...(look ? { style: look } : {})}
       onChange={({ target }) => {
         setTyped(target.value);
         onChange(tagsOf(target.value));
@@ -167,6 +173,7 @@ function Tags({ value, onChange, ...name }: Named & Pick<GameFieldProps, "value"
 }
 
 function Choice({
+  look,
   options,
   value,
   onChange,
@@ -175,19 +182,16 @@ function Choice({
   Pick<GameFieldProps, "value" | "onChange"> & {
     options: NonNullable<Field["options"]>;
   }) {
-  const [focus, setFocus] = useState(false);
   const at = options.findIndex((option) => option.value === value);
   return (
     <select
       {...name}
       value={String(at)}
-      onFocus={() => setFocus(true)}
-      onBlur={() => setFocus(false)}
       onChange={({ target }) => {
         const picked = options[Number(target.value)];
         if (picked) onChange(picked.value);
       }}
-      style={fieldStyle(focus, "md", false, undefined)}
+      style={{ width: "100%", ...look }}
     >
       {/* The game holds a value the editor's list does not name: it is shown, never changed by itself. */}
       {at < 0 && <option value="-1">{textOf(value)}</option>}
@@ -240,6 +244,8 @@ export function GamePicture({
 export type GameRecordProps = {
   fields: readonly Field[];
   value: JsonObject;
+  /** What the record is called. */
+  name: string;
   /** The place inside the record, and what is there now. */
   onEdit: GameEdit;
   readPicture?: PictureReader | undefined;
@@ -247,63 +253,52 @@ export type GameRecordProps = {
   properties?: PropertyEdits | undefined;
 };
 
-/** Every field of one record: one power, one point, one enemy. */
-export function GameRecord({ fields, value, onEdit, readPicture, properties }: GameRecordProps) {
-  const [renaming, setRenaming] = useState<string | null>(null);
+/** Every field of one record: one power, one point, one enemy. What the person added stands apart. */
+export function GameRecord({
+  fields,
+  value,
+  name,
+  onEdit,
+  readPicture,
+  properties,
+}: GameRecordProps) {
+  const drawn = (field: Field) => {
+    const at = placeOf(field.key);
+    const held = valueAt(value, at);
+    const use = mayLack(field) && (
+      <UsesProperty field={field} value={held} at={at} onEdit={onEdit} />
+    );
+    return use && held === undefined ? (
+      <div key={field.key} style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
+        <span style={{ ...column("0px"), flex: 1 }}>
+          <span style={small}>{field.label}</span>
+          <span style={{ ...small, color: "var(--fg-3)" }}>{m.editorPropertyOff()}</span>
+        </span>
+        {use}
+      </div>
+    ) : (
+      <GameField
+        key={field.key}
+        field={field}
+        value={held}
+        onChange={(now) => onEdit(at, now)}
+        readPicture={readPicture}
+        aside={use}
+      />
+    );
+  };
+  const own = properties ? fields.filter((field) => field.optional) : [];
   return (
-    <div style={column("var(--space-4)")}>
-      {fields.map((field) => {
-        const at = placeOf(field.key);
-        const held = valueAt(value, at);
-        const optional = mayLack(field);
-        const off = optional && held === undefined;
-        const aside = (
-          <>
-            {optional && <UsesProperty field={field} value={held} at={at} onEdit={onEdit} />}
-            {properties && (
-              <PropertyMenu
-                field={field}
-                properties={properties}
-                last={fields.length === 1}
-                onRename={() => setRenaming(field.key)}
-              />
-            )}
-          </>
-        );
-        if (properties && renaming === field.key)
-          return (
-            <RenameProperty
-              key={field.key}
-              field={field}
-              properties={properties}
-              onDone={() => setRenaming(null)}
-            />
-          );
-        return off ? (
-          <div key={field.key} style={{ ...row("var(--space-2)"), flexWrap: "nowrap" }}>
-            <span style={{ ...small, flex: 1 }}>
-              {field.label} · {m.editorPropertyOff()}
-            </span>
-            {aside}
-          </div>
-        ) : (
-          <GameField
-            key={field.key}
-            field={field}
-            value={held}
-            onChange={(now) => onEdit(at, now)}
-            readPicture={readPicture}
-            aside={aside}
-          />
-        );
-      })}
+    <>
+      {fields.filter((field) => !own.includes(field)).map(drawn)}
       {properties && (
-        <AddProperty
-          properties={properties}
-          taken={[...Object.keys(value), ...fields.map(({ key }) => key)]}
-        />
+        <div style={group}>
+          <h3 style={heading}>{m.editorProperties()}</h3>
+          {own.length > 0 ? own.map(drawn) : <span style={small}>{m.editorPropertiesNone()}</span>}
+          <PropertyButtons fields={fields} properties={properties} of={value} name={name} />
+        </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -311,24 +306,20 @@ export function GameRecord({ fields, value, onEdit, readPicture, properties }: G
 export const mayLack = (field: Field): boolean => field.optional === true && field.kind !== "yesno";
 
 /** Whether this record uses a property that some go without: off, the game finds nothing there. */
-export function UsesProperty({
+function UsesProperty({
   field,
-  of,
   value,
   at,
   onEdit,
 }: {
   field: Field;
-  /** The record's name, where its own is not beside it. */
-  of?: string;
   value: Json | undefined;
   at: string[];
   onEdit: GameEdit;
 }) {
-  const name = m.editorPropertyUses({ name: field.label });
   return (
     <Switch
-      aria-label={of ? `${of}, ${name}` : name}
+      aria-label={m.editorPropertyUses({ name: field.label })}
       checked={value !== undefined}
       onChange={(on) => onEdit(at, on ? firstValue(field) : undefined)}
     />
@@ -364,14 +355,17 @@ export function GameSlider({ label, value, min, max, step, unit, onChange }: Gam
           max={max}
           step={by}
           onChange={({ target }) => onChange(target.valueAsNumber)}
-          style={{ flex: 1, minWidth: 80, accentColor: "var(--accent)" }}
+          style={{ flex: 1, minWidth: 80 }}
         />
-        <div style={{ width: 96 }}>
-          <NumberBox
+        <div style={{ width: 150 }}>
+          <NumberStepper
             aria-label={label}
-            field={{ min, max, step: by }}
+            {...stepWords(label)}
+            min={min}
+            max={max}
+            step={by}
             value={value}
-            onChange={(now) => onChange(now as number)}
+            onChange={onChange}
           />
         </div>
       </div>

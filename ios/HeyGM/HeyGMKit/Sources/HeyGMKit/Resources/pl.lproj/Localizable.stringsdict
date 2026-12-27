@@ -1883,6 +1883,86 @@
       <string>%1$ld projektu</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld zmiana jeszcze nie w grze</string>
+      <key>few</key>
+      <string>%1$ld zmiany jeszcze nie w grze</string>
+      <key>many</key>
+      <string>%1$ld zmian jeszcze nie w grze</string>
+      <key>other</key>
+      <string>%1$ld zmiany jeszcze nie w grze</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zapisz %1$ld zmianę</string>
+      <key>few</key>
+      <string>Zapisz %1$ld zmiany</string>
+      <key>many</key>
+      <string>Zapisz %1$ld zmian</string>
+      <key>other</key>
+      <string>Zapisz %1$ld zmiany</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zapisano w grze %1$ld zmianę. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>few</key>
+      <string>Zapisano w grze %1$ld zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>many</key>
+      <string>Zapisano w grze %1$ld zmian. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+      <key>other</key>
+      <string>Zapisano w grze %1$ld zmiany. Dowiedzą się o tym tylko pomocnicy, którzy nad tym pracują.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld niezapisana zmiana</string>
+      <key>few</key>
+      <string>%1$ld niezapisane zmiany</string>
+      <key>many</key>
+      <string>%1$ld niezapisanych zmian</string>
+      <key>other</key>
+      <string>%1$ld niezapisanej zmiany</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

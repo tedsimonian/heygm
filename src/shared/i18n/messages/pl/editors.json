@@ -1,7 +1,13 @@
 {
+  "editorsAll": "Wszystkie edytory",
+  "editorsAllBody": "Kliknij jeden, żeby zmienić swoją grę.",
+  "editorsAskHint": "Sklepy i ich ceny",
   "editorsAskOne": "Poproś GM o edytor",
-  "editorsAskWords": "Zrób edytor, w którym zobaczę i zmienię ",
-  "editorsEmptyBody": "Edytor to ekran, który GM tworzy dla jednej części gry, na przykład mocy, sklepu albo awansów. Klikasz tam, przeciągasz i piszesz, a gdy naciśniesz Zapisz, gra zmienia się razem z nim.",
+  "editorsAskTitle": "Co chcesz zmieniać ręcznie?",
+  "editorsAskWords": "Zrób do tego edytor: {words}",
+  "editorsAsked": "Twój GM już to ma. Nowy edytor pojawi się tutaj, gdy będzie gotowy.",
+  "editorsEmptyBody": "Edytor to ekran zrobiony dla jednej części gry, na przykład czarów, drzewka talentów albo mapy. Klikasz i przeciągasz, a gra zmienia się, gdy zapiszesz.",
+  "editorsEmptyHow": "GM tworzy edytor, gdy w grze jest coś, co warto zmieniać ręcznie. Możesz też o niego poprosić.",
   "editorsEmptyTitle": "Nie ma jeszcze edytorów",
   "editorsHere": "Edytory są otwarte",
   "editorsTitle": "Edytory"

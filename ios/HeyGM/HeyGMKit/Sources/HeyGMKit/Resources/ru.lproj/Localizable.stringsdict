@@ -1883,6 +1883,86 @@
       <string>%1$ld проекта</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld изменение ещё не в игре</string>
+      <key>few</key>
+      <string>%1$ld изменения ещё не в игре</string>
+      <key>many</key>
+      <string>%1$ld изменений ещё не в игре</string>
+      <key>other</key>
+      <string>%1$ld изменения ещё не в игре</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Сохранить %1$ld изменение</string>
+      <key>few</key>
+      <string>Сохранить %1$ld изменения</string>
+      <key>many</key>
+      <string>Сохранить %1$ld изменений</string>
+      <key>other</key>
+      <string>Сохранить %1$ld изменения</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld изменение сохранено в игре. Об этом узнают только помощники, которые работают над этим.</string>
+      <key>few</key>
+      <string>%1$ld изменения сохранены в игре. Об этом узнают только помощники, которые работают над этим.</string>
+      <key>many</key>
+      <string>%1$ld изменений сохранено в игре. Об этом узнают только помощники, которые работают над этим.</string>
+      <key>other</key>
+      <string>%1$ld изменения сохранено в игре. Об этом узнают только помощники, которые работают над этим.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld изменение не сохранено</string>
+      <key>few</key>
+      <string>%1$ld изменения не сохранены</string>
+      <key>many</key>
+      <string>%1$ld изменений не сохранено</string>
+      <key>other</key>
+      <string>%1$ld изменения не сохранено</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

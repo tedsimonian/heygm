@@ -1,7 +1,13 @@
 {
+  "editorsAll": "すべてのエディター",
+  "editorsAllBody": "選んで、ゲームを変えましょう。",
+  "editorsAskHint": "ショップと値段",
   "editorsAskOne": "GM にエディターを頼む",
-  "editorsAskWords": "次のものを見て変えられるエディターを作ってください：",
-  "editorsEmptyBody": "エディターは、能力、ショップ、レベルアップなど、ゲームの一部分のために GM が作る画面です。クリック、ドラッグ、入力をして、「保存」を押すとゲームも変わります。",
+  "editorsAskTitle": "何を自分の手で変えたいですか？",
+  "editorsAskWords": "次のためのエディターを作ってください：{words}",
+  "editorsAsked": "GM に届きました。新しいエディターは、できあがるとここに表示されます。",
+  "editorsEmptyBody": "エディターは、呪文、スキルツリー、マップなど、ゲームの一部分のために作られた画面です。押してドラッグし、保存するとゲームが変わります。",
+  "editorsEmptyHow": "自分の手で変えたくなるものがゲームにできると、GM が作ります。自分から頼むこともできます。",
   "editorsEmptyTitle": "まだエディターはありません",
   "editorsHere": "エディターを開いています",
   "editorsTitle": "エディター"
