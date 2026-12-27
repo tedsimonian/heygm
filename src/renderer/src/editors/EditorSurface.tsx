@@ -4,6 +4,7 @@ import { Catalog, type ComponentApi, MessageProcessor, type SurfaceModel } from 
 import { basicCatalog } from "@a2ui/web_core/catalogs/basic/v1";
 import {
   entriesOf,
+  firstValue,
   isObject,
   type Json,
   numberOf,
@@ -24,7 +25,6 @@ import { z } from "zod/v3";
 import {
   Collection,
   DropChances,
-  firstValue,
   type GameEdit,
   GameSlider,
   GameTable,

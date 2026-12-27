@@ -1,17 +1,18 @@
-import { type Json, type JsonObject, placeOf, textOf, valueAt } from "@shared/editors/data";
+import {
+  firstValue,
+  type Json,
+  type JsonObject,
+  placeOf,
+  textOf,
+  valueAt,
+} from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useState } from "react";
 import { fieldStyle, Input } from "../core/Input";
 import { Switch } from "../core/Switch";
 import { TextArea } from "../core/TextArea";
-import {
-  AddProperty,
-  firstValue,
-  type PropertyEdits,
-  PropertyMenu,
-  RenameProperty,
-} from "./Properties";
+import { AddProperty, type PropertyEdits, PropertyMenu, RenameProperty } from "./Properties";
 import { clamp, column, type GameEdit, type PictureReader, row, small, usePicture } from "./parts";
 
 export type GameFieldProps = {

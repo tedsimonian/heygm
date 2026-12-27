@@ -253,3 +253,21 @@ export function keyFor(label: string, taken: readonly string[]): string {
   while (taken.includes(key)) key = `${base.slice(0, 60)}${line}${n++}`;
   return key;
 }
+
+/** What a record holds under a property it just got. */
+export function firstValue(field: {
+  kind: string;
+  min?: number | undefined;
+  max?: number | undefined;
+  options?: readonly { value: Json }[] | undefined;
+}): Json {
+  if (field.kind === "number")
+    return Math.min(
+      field.max ?? Number.POSITIVE_INFINITY,
+      Math.max(field.min ?? Number.NEGATIVE_INFINITY, 0),
+    );
+  if (field.kind === "yesno") return false;
+  if (field.kind === "tags") return [];
+  if (field.kind === "choice") return field.options?.[0]?.value ?? "";
+  return "";
+}

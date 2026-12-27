@@ -1,4 +1,3 @@
-import type { Json } from "@shared/editors/data";
 import { keyFor } from "@shared/editors/data";
 import type { Field } from "@shared/editors/parts";
 import * as m from "@shared/i18n/messages.generated";
@@ -7,7 +6,7 @@ import { Button } from "../core/Button";
 import { Input } from "../core/Input";
 import { RowMenu } from "../core/RowMenu";
 import { GameField } from "./GameField";
-import { clamp, column, frame, row, small } from "./parts";
+import { column, frame, row, small } from "./parts";
 
 /** What the person changes about the properties themselves, for every record at once. */
 export type PropertyEdits = {
@@ -17,15 +16,6 @@ export type PropertyEdits = {
   /** The keys the part itself draws with: they can be renamed, and never go. */
   needed: readonly string[];
 };
-
-/** What a record holds under a property it just got. */
-export function firstValue(field: Pick<Field, "kind" | "min" | "max" | "options">): Json {
-  if (field.kind === "number") return clamp(0, field.min, field.max);
-  if (field.kind === "yesno") return false;
-  if (field.kind === "tags") return [];
-  if (field.kind === "choice") return field.options?.[0]?.value ?? "";
-  return "";
-}
 
 /** A button that opens a small form, for a property every record gets. */
 export function AddProperty({

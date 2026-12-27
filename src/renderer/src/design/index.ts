@@ -132,7 +132,7 @@ export {
 export { GameTable, type GameTableProps } from "./game/GameTable";
 export { LevelCurve, type LevelCurveProps } from "./game/LevelCurve";
 export { MapGrid, type MapGridProps, type MapTile } from "./game/MapGrid";
-export { firstValue, type PropertyEdits } from "./game/Properties";
+export type { PropertyEdits } from "./game/Properties";
 export type { GameEdit, PictureReader } from "./game/parts";
 export { SkillTree, type SkillTreeProps } from "./game/SkillTree";
 export { usePopoverPresence } from "./motion";
