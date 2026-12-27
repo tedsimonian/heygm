@@ -421520,7 +421520,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     border-color: var(--control-edge);
   }
   select:open::picker-icon {
-    rotate: 180deg;
+    rotate: 180deg; /* physical: half a turn, which mirrors to itself */
   }
   :where(select option) {
     box-sizing: border-box;
