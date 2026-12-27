@@ -116,6 +116,7 @@ An Android game plays in the person's own Android emulator, on a hidden throwawa
 - A plan names the `apk` and its `package`; it is installed and opened like any app, and the seed is the text extra `HEYGM_SEED` of the intent that opens it.
 - Keys are held on a keyboard that Android's own `hid` tool plugs into the copy, and `press` is a finger on its screen.
   Pictures have the phone's own size, so a plan's `screen` changes nothing.
+  They start 1 second after the game's first picture, because Android moves its own bars away then; a loading time is never shorter than that.
 - Frames are the times Android itself says a picture of the game reached the screen, so none is missed between looks.
 - The log keeps only what the game's own process wrote, and Android's own record says whether it crashed.
 

@@ -58,6 +58,8 @@ jobs:
           "$tools/sdkmanager" emulator platform-tools "$IMAGE" > /dev/null
           mkdir -p "$HOME/.android/avd"
           echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
+          # adb's server outlives the program that starts it, so it is not left to a test.
+          "$ANDROID_HOME/platform-tools/adb" start-server
           echo no | ANDROID_AVD_HOME="$HOME/.android/avd" "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d "Nexus S"
       - run: tests/fixtures/playtest/android/build.sh "$RUNNER_TEMP/apks" good deaf blank freeze crash leak log
       - run: HEYGM_ANDROID_APKS="$RUNNER_TEMP/apks" pnpm test src/core/playtest/androidGame.integration.test.ts

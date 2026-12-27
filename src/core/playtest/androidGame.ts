@@ -17,6 +17,8 @@ import type { Picture } from "./picture";
 const INSTALL_MS = 180_000;
 const CRASH_MS = 2_500;
 const COMES_BACK_MS = 30_000;
+/** Android hides its own bars just after a game's first picture, which can empty the screen for a moment. */
+const OPENS_MS = 1_000;
 const DRAWN_MS = 60_000;
 /** Android remembers a layer's last 127 frames, about 2 seconds of a smooth game. */
 const FRAMES_EVERY_MS = 700;
@@ -217,7 +219,8 @@ export async function playOnPhone(
     // i18n-exempt: a command inside the phone
     .adb(["shell", `am start -W -n ${quoted(screen)}${seed}`], DRAWN_MS)
     .catch(() => {})
-    .then(() => {
+    .then(async () => {
+      await pause(OPENS_MS);
       drawn = true;
     });
 

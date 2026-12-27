@@ -1,11 +1,14 @@
+import { copyFileSync } from "node:fs";
+import { join } from "node:path";
 import { type PlaytestPlan, playtestPlanSchema } from "@shared/playtest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { playOnPhone, startAndroidGame } from "./androidGame";
+import { enginesNotChecked } from "../engines/findEngines";
+import { playOnPhone } from "./androidGame";
 import { type AndroidPhone, openAndroidPhone } from "./androidPhone";
-import { androidHere } from "./androidSdk";
 import type { StartGame } from "./game";
 import { judge } from "./judge";
+import { Playtests } from "./playtests";
 import { play } from "./runner";
 
 /**
@@ -62,13 +65,21 @@ async function played(start: StartGame, wanted: PlaytestPlan, withoutInput = fal
   return { run, failed, unsure, said };
 }
 
+/** The emulator leaves small files of its own in the temporary folder it is given. */
+async function withOwnTemp<T>(work: () => Promise<T>): Promise<T> {
+  vi.stubEnv("TMPDIR", scratchDir("heygm-android-"));
+  try {
+    return await work();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+}
+
 describe.skipIf(apks === "")("an Android game on a real emulator", () => {
   let phone: AndroidPhone;
   const onPhone: StartGame = (input) => playOnPhone(phone, input);
   beforeAll(async () => {
-    // The emulator leaves small files of its own in the temporary folder.
-    vi.stubEnv("TMPDIR", scratchDir("heygm-android-"));
-    phone = await openAndroidPhone(new AbortController().signal);
+    phone = await withOwnTemp(() => openAndroidPhone(new AbortController().signal));
   });
   afterAll(() => phone?.close());
 
@@ -103,11 +114,32 @@ describe.skipIf(apks === "")("an Android game on a real emulator", () => {
     await expect(played(onPhone, wrong)).rejects.toThrow("holds no game named dev.heygm.other");
   });
 
-  it("opens and closes a phone of its own for one game", async () => {
-    expect(await androidHere()).toBe("found");
-    const quick = plan("good", { steps: [{ forMs: 500, picture: "start" }], checks: [] });
-    const { failed, said } = await played(startAndroidGame, quick);
-    expect(failed, said).toEqual([]);
+  it("opens a phone of its own after the person's yes, and leaves its report and pictures", async () => {
+    const gameDir = scratchDir("heygm-android-game-");
+    copyFileSync(join(apks, "good.apk"), join(gameDir, "good.apk"));
+    const playtests = new Playtests({
+      file: join(gameDir, "kept.json"),
+      changed: () => {},
+      look: async () => enginesNotChecked(),
+    });
+    expect((await playtests.look(true)).android).toBe("found");
+    const running = withOwnTemp(() => playtests.run({ gameDir, plan: plan("good") }));
+    const ask = await vi.waitFor(() => {
+      const [first] = playtests.view().asks;
+      if (!first) throw new Error("Nothing was asked yet.");
+      return first;
+    });
+    playtests.answer(ask.id, "once");
+    const report = await running;
+    expect(report.result, report.reason).toBe("passed");
+    expect(report.pictures).toEqual([
+      "start.png",
+      "left.png",
+      "right.png",
+      "touched.png",
+      "end.png",
+    ]);
+    // The other phone, open all along, was left alone.
     expect(phone.closed()).toBeNull();
   });
 });
