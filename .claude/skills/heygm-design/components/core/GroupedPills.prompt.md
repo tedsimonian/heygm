@@ -1,5 +1,5 @@
-Equal pills in a grouped track.
-Selected and unselected share height, padding, radius, and a 1px border; only fill and color change.
+Equal choices in one outlined box, 32px high.
+The chosen one fills with `--fg-1` and reads in `--bg-0`; chosen and unchosen share height, padding and corners, so nothing moves.
 ```jsx
 <GroupedPills name="Delivery" htmlName="delivery-nimbus" value="direct-pr" options={[{value:"direct-pr",label:"direct PR"},{value:"local-only",label:"local only"}]} onChange={setDelivery}/>
 ```

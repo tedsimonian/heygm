@@ -565,24 +565,6 @@
   white-space: nowrap;
 }
 
-select.fm-devices-address {
-  background: var(--bg-0);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  padding: 6px 8px;
-}
-
-/* A project's Runs on, the same kind of select as the address (components/devices/RunsOn). */
-select.fm-runs-on {
-  font-size: var(--text-sm);
-  color: var(--fg-1);
-  background: var(--bg-0);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  padding: 6px 8px;
-  max-width: 100%;
-}
-
 /* A scanner needs a quiet white margin in either theme. The code is never cached. */
 .inf-phone-code {
   display: block;
@@ -643,8 +625,7 @@ select.fm-runs-on {
 }
 
 .fm-devices-move-login input {
-  margin: 2px 0 0;
-  accent-color: var(--accent);
+  margin-top: 1px;
 }
 
 /* Under the line saying the computer answered at none of its addresses: each

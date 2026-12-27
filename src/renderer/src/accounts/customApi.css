@@ -88,16 +88,7 @@
   cursor: default;
 }
 .fm-custom-api select {
-  color: var(--fg-1);
-  background: var(--surface-input);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
-  padding: 9px 14px;
-  font: inherit;
-  font-size: var(--text-base);
-  max-width: 100%;
   width: 100%;
-  box-sizing: border-box;
 }
 /*
  * What the connection file sets reads as fixed: shown, not typed into. The
@@ -112,7 +103,6 @@
   background: var(--surface-input);
   color: var(--fg-1);
 }
-.fm-custom-api select:focus-visible,
 .fm-custom-api input:focus-visible,
 .fm-custom-conn input:focus-visible,
 .fm-custom-api summary:focus-visible,
@@ -127,9 +117,7 @@
   gap: var(--space-2);
 }
 .fm-custom-choice input {
-  accent-color: var(--accent);
-  flex-shrink: 0;
-  margin: 2px 0 0;
+  margin-top: 1px;
 }
 .fm-custom-http {
   border: 1px solid var(--warn);

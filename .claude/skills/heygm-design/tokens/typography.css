@@ -9,13 +9,13 @@
   --font-title:var(--font-title-face),var(--font-ui-face),var(--font-script-ui,system-ui),system-ui,sans-serif;
   --font-text:var(--font-text-face),var(--font-script-ui,system-ui),system-ui,sans-serif;
   --font-mono:var(--font-mono-face),var(--font-script-mono,ui-monospace),ui-monospace,monospace;
-  --text-xs:12px;   /* micro labels, uppercase tracked */
-  --text-sm:13px; /* secondary, metadata */
-  --text-base:14.5px; /* body */
-  --text-md:17px;   /* card titles, input text */
-  --text-lg:21px;   /* section titles */
-  --text-xl:30px;   /* card headlines */
-  --text-display:46px; /* null-state greeting */
+  --text-xs:14px;   /* micro labels, uppercase tracked */
+  --text-sm:14px; /* secondary, metadata */
+  --text-base:15px; /* body */
+  --text-md:16px;   /* card titles, input text */
+  --text-lg:19px;   /* section titles */
+  --text-xl:26px;   /* card headlines */
+  --text-display:40px; /* null-state greeting */
   --leading-tight:1.15;
   --leading-body:1.55;
   --tracking-label:0.09em; /* uppercase micro labels */

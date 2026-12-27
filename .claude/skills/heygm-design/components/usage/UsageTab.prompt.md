@@ -33,6 +33,13 @@ Under it, mono `--text-xs --fg-3` "Sep 6" at the left and "Today so far" at the 
 Unpriced activity is left out.", and while the pointer rests on a bar that day's value, "Oct 3: 1.24M".
 A `details` "Daily values" holds the same days as a table, Local date and the unit, a day with nothing recorded reading "No activity", its rows apart by space with no rule between them.
 
+**Ways to spend less.**
+Under the days: an `h3` and at most three rows apart by space, each a mono `--fg-1` share at the left ("72%"), what stands out in `--fg-1` over one `--fg-3` line on what to do, and its small secondary Buttons at the right; in a narrow window the buttons go under the words.
+It names the model that does most of the work, one task that used a lot, the GM's chat, a tool that fills the conversation and a tool that often fails, the largest share first.
+Under them one `--fg-3` line: "Each share is how much of your usage it touches, not how much you would save."
+With nothing to name it is its heading and "Nothing stands out in this selection."
+Once half of the tokens or more are re-reads, a `--fg-3` line under the total says so in plain words.
+
 **Tokens per model and Where it went.**
 Two columns, the models wider; in a narrow window they stack.
 Each is an `h3` ("Tokens per model", or "Estimated dollars per model") and rows apart by space, never by rules (FI3-993: "too many lines"): a name in `--fg-1`, a `--fg-3` line under it, the mono value at the right, and for a model a 3 px `--fg-3` bar on a `--bg-3` track across the whole row, scaled to the largest.
@@ -51,6 +58,13 @@ In tokens each cell adds its reporting count in `--fg-3`, such as "1 of 2 record
 An older home without category counts shows "Coverage not available", never an inferred count.
 Then `--fg-3` lines on how it is named ("Named by the provider that answered.", "Named by the model the app asked for; the provider did not say which model answered.") and, in dollars, where its estimates came from ("Estimates use the model's listed prices when each response was recorded.", "Estimates are Claude's own, made for each response.", "Estimates use the cost the provider reported for each response.") and "30 of 30 records priced.", then "Its work" in Where it went's shape.
 Close details or Escape closes it and puts focus back on the model's name.
+
+**Tools and skills.**
+After the models: an `h3` with a labeled Project picker at its right, then the `--fg-3` line that says these are estimates.
+Two columns as above, Tools and Skills, each an `h4` in `--text-sm --fg-2` over rows in the models' shape: the tool in plain words ("Read files", "Run commands"), "Calls: 40 · Failed: 10" in `--fg-3`, the mono value and the 3 px bar.
+Eight rows show before a small secondary "See more", which turns to "See less".
+"Counted since Dec 27." closes it.
+A recent task's underlined `--fg-2` "Tools and skills" button, which turns `--accent` on hover, shows that task alone: "Task: Build the level" and a small secondary "All tasks" take the picker's place, and focus moves to the heading.
 
 **Cost per task.**
 After the models and where it went, when the work is all or task work (INF-6217's plan).

@@ -9,6 +9,7 @@ import { SessionTurnsReader } from "../storage/sessionTurns";
 import { TaskEventStore } from "../storage/taskEventStore";
 import { TaskStore } from "../storage/taskRecords";
 import { registerTaskSearch, selectClosedTasks, selectTasks } from "../storage/taskSelection";
+import { toolSpends } from "../storage/toolSpends";
 import { RECORDED_USAGE_NAMES, UsageStore } from "../storage/usageStore";
 import { usageWrapped } from "../storage/usageWrapped";
 import type {
@@ -123,6 +124,8 @@ export class RecordReadEngine {
         return this.usage.tasks(request.input.query, { now: request.input.now });
       case "usageTaskCosts":
         return this.usage.taskCosts(request.input.query, { now: request.input.now });
+      case "usageTools":
+        return toolSpends(this.usage, request.input.query, request.input.now);
       case "usageWrapped":
         return usageWrapped(this.usage, request.input.query, {
           now: request.input.now,

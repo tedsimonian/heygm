@@ -25,7 +25,7 @@ When asked to implement, make the smallest change that works and add these deter
 
 ## Change the smallest misleading cue
 
-- Give important places distinct silhouettes, materials, sounds or names. A recurring landmark can orient a player even when the direct path bends. Check whether it stays visible after camera rotation or zoom.
+- Give important places distinct silhouettes, materials, sounds or names. When many buildings or areas must differ, give each a reason before a color, as gamedev-craft-concept describes under families if installed. A recurring landmark can orient a player even when the direct path bends. Check whether it stays visible after camera rotation or zoom.
 - At a fork, distinguish progression, optional exploration and locked routes using consistent information. Preserve secrets and legitimate route choices. For a non-spatial map, use stable labels, connection styles and state changes.
 - Ground solid-looking props in the supporting surface. Check gaps, contact shadows, depth sorting and silhouettes that make a decoration look traversable. Recheck under different lighting and detail levels.
 - For generated maps, validate connectivity under the actual ability and key rules. Explore reachable states of location plus inventory when a route can consume keys. Save failing seeds and test a different seed after the fix.

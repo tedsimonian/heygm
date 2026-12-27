@@ -5,7 +5,7 @@ description: "Build adaptive quality, dynamic resolution or shader warm-up, or i
 
 # Find the frame that missed its deadline
 
-**New renderer.** Define the supported devices, display modes and target cadence. Budget a representative traversal, first use of an expensive action and a busy encounter. Keep simulation timing independent of graphics quality.
+**New renderer.** Define the supported devices, display modes and target cadence. Budget a representative traversal, first use of an expensive action and a busy encounter. Keep simulation timing independent of graphics quality. Before finished art, build one scene with the largest number of moving things the game plans to show, as plain shapes, and hold it to the project's frame time and memory limits. If no limits exist, propose them for the weakest device the game must run on.
 
 **Existing game.** Reproduce one symptom in a representative build. Record hardware, power state, refresh mode, quality, resolution, build, route and cache conditions. Separate startup, active play and background time. Keep real in-play stalls in the sample.
 
@@ -20,6 +20,15 @@ The starting points below come from released games. Treat each number as a defau
 - **Warm-up and caps.** Compile every pass behind the title, then draw the scene to a scratch target a few meshes per frame, and price that time. Write draw-call and triangle budgets per asset class and log them before and after each asset change. Drop ambient effects before gameplay effects. A slow-machine toggle that burns a fixed time per frame exercises the controller. Measure with no other GPU work running, such as renders, generation or another game, since it skews frame times.
 
 When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: the quality controller fed recorded frame sequences, including one isolated hitch, and a repeated first use of an expensive effect. Then run the checks in the last section and return the change with its evidence.
+
+## Check that the measurement counts
+
+- Find out what draws the game before trusting any speed number, and write it beside the number. Without a real graphics card, as on many servers and virtual machines, software draws each frame. Such a run is **not valid for speed**, and neither is a stutter seen only there.
+- See the reported problem on the newest version first. It may be fixed, or belong to an old build.
+- To compare two versions, run them in turns on the same computer, old, new, old, new, at least three times each. The computer itself can be slower on another day.
+- Write the prediction first: if this is the cause, this number moves. If it does not move, drop the cause.
+- When a job passes its time limit, find out what it was doing in its last minute before raising the limit.
+- Compare memory at launch, in play and after five runs. If it climbs each time content is added, look for things loaded before they are needed.
 
 ## Measure before changing quality
 

@@ -53,6 +53,7 @@ describe("the read catalog", () => {
       "usage.summary",
       "usage.taskCosts",
       "usage.tasks",
+      "usage.tools",
       "usage.wrapped",
     ]);
     expect(isReadName("observe.sessions")).toBe(true);
@@ -69,7 +70,7 @@ describe("the read catalog", () => {
       const sample =
         name === "sql"
           ? { sql: "SELECT 1 AS one" }
-          : name === "usage.summary"
+          : name === "usage.summary" || name === "usage.tools"
             ? DEFAULT_USAGE_QUERY
             : name === "usage.tasks"
               ? { ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }

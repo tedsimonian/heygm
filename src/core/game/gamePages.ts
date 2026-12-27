@@ -176,7 +176,7 @@ export function gamePages(journey: Journey): Record<string, string> {
     ]);
     // i18n-exempt: a page the crew reads, written in English
     pages["concept.md"] = page(`${line(journey.name)}: concept`, [
-      ["In one sentence", line(a.pitch)],
+      ["The idea, in their words", line(a.pitch)],
       ["Kind of game", a.genre && GENRE[a.genre]],
       ["Space", a.look && LOOK[a.look]],
       ["The player should feel", list(a.feelings, "no special feeling picked")],
@@ -190,7 +190,7 @@ export function gamePages(journey: Journey): Record<string, string> {
       ["When the player fails", line(a.retry)],
       ["Size", a.size && SIZE[a.size]],
       [
-        "Mood pictures",
+        "Pictures and files to look at",
         list(
           journey.pictures.map(
             (p) =>

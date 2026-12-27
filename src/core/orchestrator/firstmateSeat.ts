@@ -706,7 +706,12 @@ export class FirstmateSeat {
     this.host.onSessionEvent(
       event.type === "start"
         ? { type: "tool_start", ...call }
-        : { type: "tool_end", ...call, isError: event.isError === true },
+        : {
+            type: "tool_end",
+            ...call,
+            isError: event.isError === true,
+            ...(event.spend ? { spend: event.spend } : {}),
+          },
     );
   }
 

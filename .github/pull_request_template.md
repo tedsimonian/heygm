@@ -40,6 +40,6 @@ Write each result as before -> after, added up over all runs of that job. -->
 ## Promises
 
 - [ ] I read and understand every line, and I can explain it without an AI.
-- [ ] I ran the changed part of the app myself, and it works.
+- [ ] I ran the changed part of the app myself, pressed every button and choice on it, and each does what its words say.
 - [ ] I may share all of this under the MIT License. Other people's work, art and sound names its source and license.
 - [ ] There are no keys, passwords or private details in it.

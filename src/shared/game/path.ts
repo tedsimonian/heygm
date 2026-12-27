@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   type AnswerId,
+  GAME_WAYS,
   type PathAnswers,
   pathAnswersSchema,
   pickedAgainSchema,
@@ -55,7 +56,7 @@ const stepRecordSchema = z.strictObject({
 });
 
 export const gamePictureSchema = z.strictObject({
-  /** Its name in `game/art/`. */
+  /** Its name in `game/art/`. Any kind of file: a picture, a sound, a page of notes. */
   file: z.string().min(1).max(200),
   /** Whether the person said it is their own work; a picture that is not is a reference only. */
   mine: z.boolean(),
@@ -406,7 +407,16 @@ export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | 
   }
 }
 
-export function newJourney(name: string, way: PathAnswers["way"], now: string): Journey {
+/** What the person already said on the first screen. */
+export const gameStartSchema = z.strictObject({
+  name: gameNameSchema,
+  way: z.enum(GAME_WAYS),
+  pitch: pathAnswersSchema.shape.pitch,
+  genre: pathAnswersSchema.shape.genre,
+});
+export type GameStart = z.infer<typeof gameStartSchema>;
+
+export function newJourney({ name, ...said }: GameStart, now: string): Journey {
   return {
     version: JOURNEY_VERSION,
     name,
@@ -414,7 +424,7 @@ export function newJourney(name: string, way: PathAnswers["way"], now: string): 
     step: "idea",
     steps: { idea: { state: "active" } },
     round: 1,
-    answers: way ? { way } : {},
+    answers: settleAnswers(said),
     pictures: [],
     pages: {},
   };

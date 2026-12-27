@@ -49,6 +49,7 @@ accountsArrivalAway	computer
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
 accountsClaudeChecking		
+accountsClaudeInWsl		
 accountsClaudeInstallFirst		
 accountsClaudeLoginCrashed	error	
 accountsClaudeLoginCrashedThere	error	
@@ -412,6 +413,14 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
+accountsSetupDownloading	client	
+accountsSetupFailed	client	
+accountsSetupFailedDownload	client	
+accountsSetupFailedTime	client	
+accountsSetupInstalling	client	
+accountsSetupReady	client	
+accountsSetupReadyClaude	client	
+accountsSetupWorking	client	
 accountsSignInNoAnswer	name	
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	
@@ -2668,6 +2677,8 @@ gameArtistMe
 gameArtistTitle		
 gameArtistWhy		
 gameAskHelp		
+gameAttach		
+gameAttachWhy		
 gameBack		
 gameBuildPart		
 gameBuildTitle		
@@ -2701,6 +2712,25 @@ gameComfortWhy
 gameConsoleNote		
 gameContinue		
 gameCreate		
+gameDecisionBecause	why	
+gameDecisionCancel		
+gameDecisionChange		
+gameDecisionChangeLabel	decision	
+gameDecisionFailed		
+gameDecisionHelpers		
+gameDecisionMoved		
+gameDecisionNow	words	
+gameDecisionReason		
+gameDecisionRemove		
+gameDecisionSave		
+gameDecisionSays		
+gameDecisionYours		
+gameDecisionsEmpty		
+gameDecisionsHide		
+gameDecisionsShow		
+gameDecisionsTitle		
+gameDecisionsUnreadable		
+gameDecisionsWhy		
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
@@ -2787,7 +2817,6 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeasMore		
-gameIdeasShow		
 gameKeepGoing		
 gameLanguageNone		
 gameLanguageTitle		
@@ -2870,7 +2899,6 @@ gamePathUnreadable
 gamePickMany		
 gamePictureFailed		
 gamePictureGone		
-gamePictureKindRefused		
 gamePictureMine		
 gamePictureOther		
 gamePictureTooLarge		
@@ -2967,6 +2995,7 @@ gameSmallExample
 gameSmallHint		
 gameSmallLabel		
 gameSmallMake		
+gameSpeak		
 gameSpeaksFirst	language	
 gameSpeaksMore		
 gameSpeaksPick		
@@ -3001,10 +3030,10 @@ gameStyleTitle
 gameStyleToon		
 gameStyleWhy		
 gameTitle		
+gameTooLong		
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
-gameWayPicture		
 gameWhole	step	
 gameWorkAgent		
 gameWorkCode		
@@ -9279,6 +9308,26 @@ settingsUpdateChannelCommand
 settingsUpdateChannelFollowsHere		
 settingsUpdateChannelFollowsHome	name	
 settingsUpdateChannelSetThere	name	
+settingsUsageAdviceAsk		
+settingsUsageAdviceChat		
+settingsUsageAdviceChatNote		
+settingsUsageAdviceFailing	tool	
+settingsUsageAdviceFailingDraft	tool	
+settingsUsageAdviceFailingNote	calls,failed	
+settingsUsageAdviceHeading		
+settingsUsageAdviceLegend		
+settingsUsageAdviceModel	model	
+settingsUsageAdviceModelAction		
+settingsUsageAdviceModelNote		
+settingsUsageAdviceNone		
+settingsUsageAdviceShare	percent	
+settingsUsageAdviceTask	task	
+settingsUsageAdviceTaskLimit		
+settingsUsageAdviceTaskNote		
+settingsUsageAdviceTaskTools		
+settingsUsageAdviceTool	tool	
+settingsUsageAdviceToolDraft	tool	
+settingsUsageAdviceToolNote		
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
@@ -9468,12 +9517,16 @@ settingsUsageReportingUnreachable	host
 settingsUsageReportsClaudeTo	host	
 settingsUsageReportsConnectionTo	host	
 settingsUsageReportsTo	host	
+settingsUsageReread	percent	
 settingsUsageScopeAll		
 settingsUsageScopeFirstmate		
 settingsUsageScopeOther		
 settingsUsageScopeTask		
+settingsUsageSeeLess		
 settingsUsageSeeMore		
 settingsUsageShowAs		
+settingsUsageSkillsList		
+settingsUsageSkillsNone		
 settingsUsageSortHighestCost		
 settingsUsageSortLabel		
 settingsUsageSortNewest		
@@ -9490,11 +9543,32 @@ settingsUsageTaskLeavesOutFewerRecords
 settingsUsageTaskLeavesOutNoSplit		
 settingsUsageTaskNoTokens		
 settingsUsageTaskTokensPartial		
+settingsUsageTaskToolsLabel	task	
 settingsUsageTaskUnpriced		
 settingsUsageTitle		
 settingsUsageToday		
 settingsUsageTodaySoFar		
 settingsUsageTokensRecorded	tokens	
+settingsUsageToolCalls	calls	
+settingsUsageToolCallsFailed	calls,failed	
+settingsUsageToolCommand		
+settingsUsageToolEdit		
+settingsUsageToolHelper		
+settingsUsageToolRead		
+settingsUsageToolSearch		
+settingsUsageToolSkill		
+settingsUsageToolWeb		
+settingsUsageToolWrite		
+settingsUsageToolsAllTasks		
+settingsUsageToolsFailed		
+settingsUsageToolsHeading		
+settingsUsageToolsLead		
+settingsUsageToolsList		
+settingsUsageToolsNone		
+settingsUsageToolsNoneYet		
+settingsUsageToolsProject		
+settingsUsageToolsSince	date	
+settingsUsageToolsTask	task	
 settingsUsageTryAgain		
 settingsUsageUnitTokens		
 settingsUsageUnitUsd		

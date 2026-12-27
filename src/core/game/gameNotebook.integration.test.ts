@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -106,6 +107,46 @@ describe("one newest version", () => {
     });
     expect(answer).toContain("cannot be read");
     expect(readFileSync(join(game, ".heygm/notebook/combat.json"), "utf8")).toBe("{ half");
+  });
+});
+
+describe("the person's own page", () => {
+  const change = { area: "combat", id: "sword-damage" };
+
+  it("rewords a helper's fact, makes it the person's and tells those at work on it", async () => {
+    await as("writer", { action: "write", area: "combat", revision: 0, facts: sword("10.") });
+    const [page] = await memory.decide(GAME, { ...change, revision: 1, says: "14.", why: "Slow." });
+    expect(page?.page).toMatchObject({
+      revision: 2,
+      facts: [{ says: "14.", why: "Slow.", from: "person" }],
+    });
+    expect(told).toEqual([{ taskId: "writer", lines: ["sword-damage: 14. (was: 10.)"] }]);
+    expect(git(game, "status", "--porcelain")).toBe("");
+    const helper = await as("writer", {
+      action: "write",
+      area: "combat",
+      revision: 2,
+      facts: sword("20."),
+    });
+    expect(helper).toContain("the person decided");
+  });
+
+  it("removes a fact, the person's own too", async () => {
+    const facts = sword("10.", "person");
+    await as("writer", { action: "write", area: "combat", revision: 0, facts });
+    const [page] = await memory.decide(GAME, { ...change, revision: 1 });
+    expect(page?.page?.facts).toEqual([]);
+    expect(told).toEqual([{ taskId: "writer", lines: ["sword-damage: removed (was: 10.)"] }]);
+  });
+
+  it("writes nothing over a page that moved on", async () => {
+    await as("writer", { action: "write", area: "combat", revision: 0, facts: sword("10.") });
+    await as("writer", { action: "write", area: "combat", revision: 1, facts: sword("12.") });
+    await expect(memory.decide(GAME, { ...change, revision: 1, says: "14." })).rejects.toThrow(
+      m.gameDecisionMoved(),
+    );
+    expect((await memory.open(GAME))[0]?.page?.facts[0]?.says).toBe("12.");
+    expect(told).toEqual([]);
   });
 });
 

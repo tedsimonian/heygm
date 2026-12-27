@@ -152,7 +152,8 @@ export const engineChoiceSchema = z.discriminatedUnion("kind", [
 ]);
 export type EngineChoice = z.infer<typeof engineChoiceSchema>;
 
-export const GAME_PITCH_MAX = 400;
+/** Room for a person's whole idea; a longer text is a file to attach. */
+export const GAME_PITCH_MAX = 10_000;
 
 /** Every answer is optional: a question can be skipped, and answered later. */
 export const pathAnswersSchema = z

@@ -377,23 +377,6 @@
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
-.fm-models-reasoning select {
-  font: inherit;
-  color: var(--fg-1);
-  background: var(--bg-1);
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-s);
-  padding: var(--space-1) var(--space-2);
-  cursor: pointer;
-  max-width: 100%;
-}
-.fm-models-reasoning select:hover {
-  background: var(--bg-3);
-}
-.fm-models-reasoning select:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
 
 .fm-models-speed {
   display: flex;
@@ -408,15 +391,6 @@
   gap: var(--space-2);
   font-size: var(--text-sm);
   color: var(--fg-2);
-}
-.fm-models-speed select {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  background: var(--bg-2);
-  color: var(--fg-1);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  padding: var(--space-2);
 }
 .fm-models-speed p {
   margin: 0;

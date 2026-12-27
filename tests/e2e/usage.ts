@@ -8,6 +8,7 @@ import { join } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { type AppDatabase, openDatabase } from "../../src/core/storage/db";
+import { recordToolSpend } from "../../src/core/storage/toolSpends";
 import { UsageStore } from "../../src/core/storage/usageStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -53,6 +54,17 @@ export function usageTab(page: Page): {
   costLines: Locator;
   costEmpty: Locator;
   costValues: Locator;
+  /** Ways to spend less's rows, and a row's button. */
+  advice: Locator;
+  adviceAction: (kind: string, action: string) => Locator;
+  /** Tools and skills: its rows, its project picker, the one task shown and All tasks. */
+  tools: Locator;
+  skills: Locator;
+  toolsHeading: Locator;
+  toolsProject: Locator;
+  toolsTask: Locator;
+  toolsAll: Locator;
+  taskTools: (key: string) => Locator;
 } {
   const section = page.locator('[data-settings-section="usage"]');
   return {
@@ -80,6 +92,16 @@ export function usageTab(page: Page): {
     costLines: section.locator("[data-usage-cost-line]"),
     costEmpty: section.locator("[data-usage-cost-empty]"),
     costValues: section.locator("[data-usage-cost-values]"),
+    advice: section.locator("[data-usage-advice-kind]"),
+    adviceAction: (kind, action) =>
+      section.locator(`[data-usage-advice-kind="${kind}"] [data-usage-advice-action="${action}"]`),
+    tools: section.locator('[data-usage-tools-list="tools"] [data-usage-tool]'),
+    skills: section.locator('[data-usage-tools-list="skills"] [data-usage-tool]'),
+    toolsHeading: section.locator("[data-usage-tools] h3"),
+    toolsProject: section.locator("[data-usage-tools-project]"),
+    toolsTask: section.locator("[data-usage-tools-task]"),
+    toolsAll: section.locator("[data-usage-tools-all]"),
+    taskTools: (key) => section.locator(`[data-usage-task="${key}"] [data-usage-task-tools]`),
   };
 }
 
@@ -306,6 +328,43 @@ export function seedUsageLedger(
     usage: { input: 150_000, output: 10_000 },
     at: now - 3 * HOUR,
   });
+  db.close();
+}
+
+/** Tool calls of the seeded ledger's dearest task, its homepage task and the GM: name, calls, failed, tokens each, skill. */
+const SEEDED_CALLS: readonly [string, string, number, number, number, string?][] = [
+  ["Build command search", "Read", 64, 1, 6_200],
+  ["Build command search", "Bash", 48, 14, 2_400],
+  ["Build command search", "Edit", 31, 0, 900],
+  ["Build command search", "Skill", 2, 0, 3_100, "game-map"],
+  ["Refresh the homepage", "read", 20, 0, 1_800],
+  ["Refresh the homepage", "generate_image", 3, 0, 1_700],
+  ["Refresh the homepage", "mcp__blender__render_scene", 4, 0, 1_650],
+  ["Refresh the homepage", "read", 1, 0, 2_600, "visual-readability"],
+  ["Refresh the homepage", "web_search", 5, 1, 1_200],
+  ["", "show_card", 9, 0, 700],
+  ["", "tasks", 12, 0, 1_100],
+];
+
+/** Adds tool calls to the seeded usage ledger, through the one writer. */
+export function seedToolCalls(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  const idOf = db.prepare("SELECT id FROM tasks WHERE title = ?").pluck();
+  const at = Date.now();
+  for (const [title, toolName, calls, failed, tokens, skill] of SEEDED_CALLS)
+    for (let call = 0; call < calls; call++)
+      recordToolSpend(
+        db,
+        {
+          type: "tool_end",
+          taskId: title ? (idOf.get(title) as string) : "firstmate",
+          callId: `${call}`,
+          toolName,
+          isError: call < failed,
+          spend: { tokens, ...(skill ? { skill } : {}) },
+        },
+        at,
+      );
   db.close();
 }
 

@@ -25,7 +25,6 @@ import {
   type Listenable,
   messageOf,
   NOTE_STYLE,
-  SELECT_STYLE,
   TEXTAREA_STYLE,
   useListenable,
   useWhere,
@@ -341,7 +340,6 @@ export function AutomationSetup({
               id="automation-project"
               value={form.projectId}
               onChange={(event) => set("projectId", event.target.value)}
-              style={SELECT_STYLE}
             >
               <option value="">{m.settingsAutomationNoProject()}</option>
               {projects.map((project) => (
@@ -584,7 +582,6 @@ function When({
               ...(kind === "event" && !form.event ? { event: listenable[0]?.value ?? "" } : {}),
             });
           }}
-          style={SELECT_STYLE}
         >
           <option value="every">{m.settingsAutomationKindEvery()}</option>
           <option value="daily">{m.settingsAutomationKindDaily()}</option>
@@ -600,7 +597,6 @@ function When({
             data-automation-event
             value={form.event}
             onChange={(event) => setForm({ ...form, event: event.target.value, filter: {} })}
-            style={SELECT_STYLE}
           >
             {listenable.map((one) => (
               <option key={one.value} value={one.value}>
@@ -688,7 +684,6 @@ function When({
                   onChange={(event) =>
                     set("filter", { ...form.filter, [field.name]: event.target.value })
                   }
-                  style={SELECT_STYLE}
                 >
                   {field.choices.map((choice) => (
                     <option key={choice.value} value={choice.value}>
@@ -986,7 +981,6 @@ function ZoneSelect({
       aria-label={m.settingsAutomationTimeZone()}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      style={SELECT_STYLE}
     >
       {value === "" && <option value="">{localClockWords(where)}</option>}
       <option value={here}>

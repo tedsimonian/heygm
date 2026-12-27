@@ -620,7 +620,11 @@ async function buildServices(
     });
   taskFacts.cost = usage.taskCostOf;
   const homeName = (): string => devices.names.own() ?? sourceComputer;
-  const { notifier, someoneHere } = startHomeNotifier({
+  const {
+    notifier,
+    someoneHere,
+    notice: setupNotice,
+  } = startHomeNotifier({
     host,
     settings,
     devices,
@@ -1675,6 +1679,7 @@ async function buildServices(
     repos,
     gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
     gameMemories: new GameMemories(paths.gameMemoryFile),
+    gameNotebook,
     projectSetups,
     projectContributions,
     projectChanges,
@@ -1723,6 +1728,7 @@ async function buildServices(
     },
     checkModels: checkAccount,
     ...settingsAndRunbooks,
+    setupNotice,
     preferences,
     sharing,
     reports: new OutputReports(sharing, {

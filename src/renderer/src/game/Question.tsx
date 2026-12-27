@@ -39,6 +39,7 @@ import type { HeadingRef } from "./GamePath";
 import {
   addPicture,
   askAbout,
+  attachFiles,
   buildFirstVersion,
   changeGame,
   step as stepBy,
@@ -52,7 +53,6 @@ import {
   FEELING_WORDS,
   GENRE_WORDS,
   HOURS_WORDS,
-  IDEAS,
   LEVEL_WORDS,
   LOOK_WORDS,
   languageWord,
@@ -70,9 +70,11 @@ import {
   storeWord,
   WORK_WORDS,
 } from "./gameWords";
+import { IdeaBox } from "./IdeaBox";
 import { PastChoiceLine } from "./PastChoices";
 import { SmallChange } from "./SmallChange";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
+import { fits, TextBox, useTalking } from "./TextBox";
 
 export type QuestionProps = {
   question: QuestionId;
@@ -111,6 +113,7 @@ function PlainQuestion({
       : (past?.remembered ?? null),
   );
   const busy = useGamePath((s) => s.busy);
+  const talking = useTalking();
   const words = QUESTION_WORDS[question];
   const save = async () => {
     if (ready && !(await changeGame({ set: ready }))) return;
@@ -126,7 +129,7 @@ function PlainQuestion({
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (answered) void save();
+        if (answered && !talking) void save();
       }}
     >
       <QuestionHead title={words.title()} why={words.why()} heading={heading} />
@@ -158,7 +161,13 @@ function PlainQuestion({
             {m.gameSkip()}
           </Button>
         )}
-        <Button type="submit" size="lg" disabled={!answered} pending={busy} data-game-continue="">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={!answered || talking}
+          pending={busy}
+          data-game-continue=""
+        >
           {m.gameContinue()}
         </Button>
       </div>
@@ -313,7 +322,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
         <GameLanguages value={value.gameLanguages} onPick={(tags) => one("gameLanguages", tags)} />
       );
     case "pitch":
-      return <Pitch value={value} way={value.way} onReady={onReady} />;
+      return <Pitch game={game} value={value} onReady={onReady} />;
     case "genre":
       return (
         <Choices
@@ -354,14 +363,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
         </>
       );
     case "retry":
-      return (
-        <Words
-          label={m.gameRetryTitle()}
-          hint={m.gameRetryHint()}
-          value={value.retry ?? ""}
-          onChange={(text) => onReady(text.trim() ? { retry: text } : null)}
-        />
-      );
+      return <Retry game={game} value={value.retry ?? ""} onReady={onReady} />;
     case "size":
       return (
         <Choices
@@ -782,92 +784,92 @@ function Levels({
   );
 }
 
-function Words({
-  label,
-  hint,
+/** The files added to the game so far, beside the box they were added at. */
+function AddedFiles({ game }: { game: GameView }) {
+  const { pictures } = game.journey;
+  if (!pictures.length) return null;
+  return (
+    <ul className="fm-game-files">
+      {pictures.map((picture) => (
+        <li key={picture.file} data-game-file={picture.file}>
+          <span>{picture.file}</span>
+          <span className="fm-game-small">
+            {picture.mine ? m.gamePictureMine() : m.gamePictureOther()}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const attach = (paths: string[]) => void attachFiles(paths);
+const written = (text: string) => text.trim() !== "" && fits(text, GAME_PITCH_MAX);
+
+function Retry({
+  game,
   value,
-  onChange,
+  onReady,
 }: {
-  label: string;
-  hint: string;
+  game: GameView;
   value: string;
-  onChange: (text: string) => void;
+  onReady: (ready: Ready) => void;
 }) {
   const id = useId();
   const [text, setText] = useState(value);
-  // An idea picked beside the field fills it.
-  const [from, setFrom] = useState(value);
-  if (from !== value) {
-    setFrom(value);
-    if (value !== text.trim() && value !== text) setText(value);
-  }
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">
-        {label}
+        {m.gameRetryTitle()}
       </label>
-      <textarea
+      <TextBox
         id={id}
-        className="fm-game-text"
+        marker="retry"
         rows={3}
-        maxLength={GAME_PITCH_MAX}
-        placeholder={hint}
+        max={GAME_PITCH_MAX}
+        hint={m.gameRetryHint()}
         value={text}
-        onChange={(event) => {
-          setText(event.target.value);
-          onChange(event.target.value);
+        onChange={(next) => {
+          setText(next);
+          onReady(written(next) ? { retry: next } : null);
         }}
+        onAttach={attach}
       />
+      <AddedFiles game={game} />
     </>
   );
 }
 
 function Pitch({
+  game,
   value,
-  way,
   onReady,
 }: {
+  game: GameView;
   value: PathAnswers;
-  way: PathAnswers["way"];
   onReady: (ready: Ready) => void;
 }) {
-  const [from, setFrom] = useState(way === "help" ? 0 : null);
-  const shown = from === null ? [] : [0, 1, 2].map((n) => IDEAS[(from + n) % IDEAS.length]);
+  const id = useId();
+  const [text, setText] = useState(value.pitch ?? "");
   return (
     <>
-      {from !== null && (
-        <div className="fm-game-options" data-columns="3">
-          {shown.map(
-            (idea) =>
-              idea && (
-                <button
-                  key={idea.genre + idea.words()}
-                  type="button"
-                  className="fm-game-option"
-                  data-game-idea={idea.genre}
-                  aria-pressed={value.pitch === idea.words()}
-                  onClick={() => onReady({ pitch: idea.words(), genre: idea.genre })}
-                >
-                  {idea.words()}
-                </button>
-              ),
-          )}
-        </div>
-      )}
-      <Button
-        type="button"
-        variant="secondary"
-        data-game-ideas=""
-        onClick={() => setFrom(from === null ? 0 : (from + 3) % IDEAS.length)}
-      >
-        {from === null ? m.gameIdeasShow() : m.gameIdeasMore()}
-      </Button>
-      <Words
-        label={m.gamePitchTitle()}
-        hint={m.gamePitchHint()}
-        value={value.pitch ?? ""}
-        onChange={(text) => onReady(text.trim() ? { pitch: text } : null)}
+      <label htmlFor={id} className="fm-game-hidden">
+        {m.gamePitchTitle()}
+      </label>
+      <IdeaBox
+        id={id}
+        idea={text}
+        showIdeas={value.way === "help"}
+        onIdea={(idea) => {
+          setText(idea.text);
+          onReady(
+            written(idea.text)
+              ? { pitch: idea.text, ...(idea.genre ? { genre: idea.genre } : {}) }
+              : null,
+          );
+        }}
+        onAttach={attach}
       />
+      <AddedFiles game={game} />
     </>
   );
 }
@@ -875,21 +877,9 @@ function Pitch({
 function Pictures({ game }: { game: GameView }) {
   const busy = useGamePath((s) => s.busy);
   const view = useShellStore((s) => isView(s.thisMac));
-  const { pictures } = game.journey;
   return (
     <>
-      {pictures.length > 0 && (
-        <ul className="fm-game-files">
-          {pictures.map((picture) => (
-            <li key={picture.file}>
-              <span>{picture.file}</span>
-              <span className="fm-game-small">
-                {picture.mine ? m.gamePictureMine() : m.gamePictureOther()}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <AddedFiles game={game} />
       {view ? (
         <p className="fm-game-note">{m.gamePicturesElsewhere()}</p>
       ) : (

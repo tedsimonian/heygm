@@ -83,6 +83,39 @@
   gap: 8px;
 }
 
+/* Where an install stands, on a line of its own under the chips. */
+.fm-connect-setup {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+}
+
+.fm-connect-setup [aria-hidden] {
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-connect-chips[data-connect-chips="stage"] .fm-connect-setup {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Why Claude Code inside WSL does not serve here, on a line of its own under the chips. */
+.fm-connect-wsl {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.fm-connect-chips[data-connect-chips="stage"] .fm-connect-wsl {
+  text-align: center;
+}
+
 .fm-connect-sep {
   width: 1px;
   height: 16px;

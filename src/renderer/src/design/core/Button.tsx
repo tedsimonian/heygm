@@ -54,6 +54,7 @@ const base: React.CSSProperties = {
   cursor: "pointer",
   display: "inline-flex",
   alignItems: "center",
+  justifyContent: "center",
   gap: 8,
   border: "var(--button-line) solid transparent",
   transition:
@@ -81,14 +82,14 @@ const variants: Record<ButtonVariant, React.CSSProperties> = {
 };
 
 const sizes: Record<ButtonSize, { padY: number; padX: number; fontSize?: string }> = {
-  sm: { padY: 6, padX: 12, fontSize: "var(--text-sm)" },
-  md: { padY: 9, padX: 16 },
-  lg: { padY: 12, padX: 22, fontSize: "var(--text-md)" },
+  sm: { padY: 7, padX: 12, fontSize: "var(--text-sm)" },
+  md: { padY: 10.5, padX: 18 },
+  lg: { padY: 16, padX: 24, fontSize: "var(--text-md)" },
 };
 
 /**
  * Where a key sits inside the button: one mono glyph at `--text-sm` is 0.6em
- * of 12.5px wide in JetBrains Mono, or `--key-glyph` wide in the code font
+ * of 14px wide in JetBrains Mono, or `--key-glyph` wide in the code font
  * the captain chose, which the window measures (docs/fonts.md); the key ends
  * `KEY_INSET` inside the border,
  * and at least `KEY_GAP` separates it from the label. It sits on the label's
@@ -97,7 +98,7 @@ const sizes: Record<ButtonSize, { padY: number; padX: number; fontSize?: string 
  * air the captain chose over a tighter fit inside the padding alone. A longer
  * key (Ctrl+1 on Linux) widens the button by what it needs.
  */
-const KEY_GLYPH = 7.5;
+const KEY_GLYPH = 8.4;
 const KEY_GAP = 6;
 const KEY_INSET = 7;
 const KEY_MIN_LEAD = 10;
