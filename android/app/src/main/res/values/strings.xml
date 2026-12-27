@@ -7779,6 +7779,7 @@
     <string name="settingsAutomationTurnOnLabel">Turn on this automation</string>
     <string name="settingsAutomationTurnOnQuestion">Turn on this job?</string>
     <string name="settingsAutomationUnreadable">Your automations cannot be read right now.</string>
+    <string name="settingsAutomationUnsaved">Changes not saved</string>
     <string name="settingsAutomationUpdateForTimes">This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Update HeyGM on the computer where your GM lives before giving an automation several times a day.</string>
     <string name="settingsAutomationUseOnNote">Its integration\'s Use on in Settings → Integrations keeps this rule\'s project out, so it reads no events until Use on lists the project or the rule moves to a listed one.</string>

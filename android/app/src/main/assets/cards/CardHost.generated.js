@@ -222251,6 +222251,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your automations cannot be read right now.`;
   }
+  function settingsAutomationUnsaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغييرات غير محفوظة`;
+      case "cs":
+        return `Změny nejsou uložené`;
+      case "de":
+        return `Änderungen nicht gespeichert`;
+      case "es":
+        return `Cambios sin guardar`;
+      case "fr":
+        return `Modifications non enregistrées`;
+      case "ja":
+        return `保存していない変更があります`;
+      case "ko":
+        return `저장하지 않은 변경 사항`;
+      case "pl":
+        return `Niezapisane zmiany`;
+      case "pt-BR":
+        return `Alterações não salvas`;
+      case "ru":
+        return `Изменения не сохранены`;
+      case "vi":
+        return `Thay đổi chưa lưu`;
+      case "zh-Hans":
+        return `更改尚未保存`;
+      case "zh-Hant":
+        return `變更尚未儲存`;
+      case "en-XA":
+        return `[Çĥáñĝéš ñöţ šáṽéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Changes not saved‬`;
+    }
+    return `Changes not saved`;
+  }
   function settingsAutomationUpdateForTimes() {
     switch (currentLanguage()) {
       case "ar":
@@ -392378,6 +392413,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationTurnOnLabel,
     settingsAutomationTurnOnQuestion,
     settingsAutomationUnreadable,
+    settingsAutomationUnsaved,
     settingsAutomationUpdateForTimes,
     settingsAutomationUpdateHomeForTimes,
     settingsAutomationUseOnNote,
@@ -402328,6 +402364,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationTurnOnLabel": [],
     "settingsAutomationTurnOnQuestion": [],
     "settingsAutomationUnreadable": [],
+    "settingsAutomationUnsaved": [],
     "settingsAutomationUpdateForTimes": [],
     "settingsAutomationUpdateHomeForTimes": [],
     "settingsAutomationUseOnNote": [],

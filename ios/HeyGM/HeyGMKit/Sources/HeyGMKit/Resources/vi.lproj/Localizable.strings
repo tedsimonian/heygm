@@ -6768,6 +6768,7 @@
 "settingsAutomationTurnOnLabel" = "Bật tự động hóa này";
 "settingsAutomationTurnOnQuestion" = "Bật việc này?";
 "settingsAutomationUnreadable" = "Hiện không thể đọc các tự động hóa của bạn.";
+"settingsAutomationUnsaved" = "Thay đổi chưa lưu";
 "settingsAutomationUpdateForTimes" = "Tự động hóa này chạy nhiều lần trong ngày, điều mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.";
 "settingsAutomationUpdateHomeForTimes" = "Hãy cập nhật HeyGM trên máy tính nơi GM của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.";
 "settingsAutomationUseOnNote" = "Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.";
