@@ -32,6 +32,11 @@ describe("where a place's list opens", () => {
         }
   });
 
+  test("above the line of facts, where one stands at the room's foot", () => {
+    const { y, most } = closerPlace(box(440, 380), size, { ...room, foot: 440 });
+    expect(y + Math.min(size.height, most)).toBeLessThan(440);
+  });
+
   test("a list taller than the room says how much of it can show", () => {
     const { y, most } = closerPlace(box(440, 200), { width: 380, height: 900 }, room);
     expect(most).toBeLessThan(460);

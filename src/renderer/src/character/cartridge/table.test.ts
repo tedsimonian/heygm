@@ -15,12 +15,15 @@ const mate = (id: string, over: Partial<CrewMember> = {}): CrewMember => ({
   ...over,
 });
 const crewed = (...crew: CrewMember[]): RosterFrame => ({ crew, links: [], working: 0, idle: 0 });
-const table = () =>
-  new CartridgeTable({
-    placeOf: (id) => (id === "hero" ? "art" : "code"),
-    stepsOf: () => 0,
-    checks: () => false,
-  });
+const table = (ports?: Map<string, number>) =>
+  new CartridgeTable(
+    {
+      placeOf: (id) => (id === "hero" ? "art" : "code"),
+      stepsOf: () => 0,
+      checks: () => false,
+    },
+    ports,
+  );
 /** Runs the table from `from` to `to` ms at 50 frames a second. */
 function run(stage: CartridgeTable, frame: RosterFrame, from: number, to: number): void {
   for (let now = from; now <= to; now += 20) stage.arrange(frame, [], now, false);
@@ -308,6 +311,23 @@ describe("the other computers on the table", () => {
             `${one.key} and ${other.key} of ${count}`,
           ).toBe(true);
     }
+  });
+});
+
+describe("the side a computer plugs in at", () => {
+  const peer = (id: string): CrewGroup => ({ id, name: id, reachable: true });
+  test("stays its own when it comes back, and on the table that comes after", () => {
+    const ports = new Map<string, number>();
+    const sideOf = (stage: CartridgeTable, id: string) =>
+      stage.spots(1).find(({ key }) => key === `@${id}`)?.name;
+    const before = table(ports);
+    before.arrange(crewed(), [peer("one"), peer("two")], 0, true);
+    const two = sideOf(before, "two");
+    const after = table(ports);
+    after.arrange(crewed(), [peer("two")], 0, true);
+    after.arrange(crewed(), [peer("two"), peer("one")], 20, true);
+    expect(sideOf(after, "two")).toEqual(two);
+    expect(ports.get("one")).not.toBe(ports.get("two"));
   });
 });
 

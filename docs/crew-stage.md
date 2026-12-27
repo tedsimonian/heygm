@@ -65,15 +65,21 @@ The GM's console is always the board's exact middle, and the board is as wide to
   An area shows nine cartridges, six in a low window, and `+5` stands on it for the other five (`shownIn`).
   The trays hold sixteen, another computer's board six.
   Whoever needs the person is always among the ones shown.
+  A press on a number opens the list of its place.
 - **Quick to draw**: the board and its copper are drawn once and kept until a part moves (`board.ts`), and what is gray for a computer that is away is dimmed once and kept too (`dimmed.ts`).
 
 ### The list of an area or a computer
 
-A press on an area, the trays or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all.
+A press on an area, the trays or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
+Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and how it stands.
 A row opens that task's record.
 An area with nobody offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
 The rest of the board goes dim while a list is open.
-Every area and computer is a Tab stop with a name that says how many work there; Enter opens the list, Esc or a press elsewhere closes it, and focus goes back to where it was.
+Every area and computer is a Tab stop with a name that says how many work there;
+Enter opens the list and puts focus on its heading,
+Esc or a press elsewhere closes it,
+and focus goes back to where it was.
+The list ends above the line of facts.
 
 ## Coming, going and catching up
 
@@ -182,7 +188,12 @@ The panels, cards, message box and top bar keep their own input.
 The untouched view follows the room; after an input, resizing or changing panels preserves the chosen point at the room's middle where the bounds allow.
 Once moved, the camera no longer follows the message box's vertical lift, so opening or closing a card does not move it.
 An untouched board rises with a growing message only until its top meets the top bar.
-`tests/browser/crew-view.test.ts` holds the view and its bar.
+While the chat's last lines stand over the message box,
+the board draws smaller above them (`--crew-lane`,
+`crew/sceneFrame.ts`);
+over a moved view they get a solid ground instead (`app/lastTurn.css`).
+Tab to a place or a crewmate outside a moved view brings it in.
+`tests/browser/crew-view.test.ts` holds the view and its bar, `tests/e2e/crew-board-lists.spec.ts` the lists, the numbers, the chat and Tab together.
 
 **Placement arrives with the row.**
 The core creates a placed task's row with its computer in the same write (`CreateTaskInput.deviceId`), so the crewmate starts on its own computer's board.
@@ -192,6 +203,7 @@ The task board and `task_changed` carry `executionDeviceId`, the task's actual e
 Names and the project's current Runs on never determine identity.
 A paired view of an older home that has not published placement keeps the existing stage rather than inventing groups; the computers come once the home supplies those facts.
 An unreachable peer remains configured, so it never collapses a multi-computer scene into the single-computer path.
+A computer keeps its side of the board while the window is open, also when it goes and comes back.
 Its console dims and its plug comes out; what its crew do now is not guessed.
 A board says why beside its name, and a console in its description and its list.
 That word says why it is away with the word Devices uses (`awayWord`,

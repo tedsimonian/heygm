@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "other",
       "title": "Your whole studio on one board, with your GM in the middle",
-      "body": "Ten work areas stand around your GM: Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests and Release. The board grows as more helpers join. Your other computers plug in on every side. Press an area or a computer to see who works there. Scroll to zoom, drag to move, and press Reset view to go back. HeyGM remembers the view you like.",
+      "body": "Ten work areas stand around your GM: Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests and Release. The board grows as more helpers join. Your other computers plug in on every side. Press an area or a computer to see who works there, each helper called by its work, such as Art guy. Scroll to zoom, drag to move, and press Reset view to go back. HeyGM remembers the view you like.",
       "picture": {
         "dark": "home-board-dark.webp",
         "light": "home-board-light.webp",

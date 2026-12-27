@@ -7,6 +7,7 @@ import type { TaskView } from "@shared/tasks";
 import { WORK_AREA_IDS, WORK_AREAS, WORK_FAMILIES, workAreaOf } from "@shared/workAreas";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
+import { helperTitle } from "../../character/cartridge/helperOf";
 import { familyName, jobPlaceName } from "../../character/cartridge/paint";
 import { type JobPlace, savedSteps } from "../../character/cartridge/places";
 import { Button } from "../../design";
@@ -99,7 +100,7 @@ export function WorkScreen() {
                     <OpenRow
                       tone={SECTION[section].tone}
                       title={task.title}
-                      small={jobPlaceName(row.area)}
+                      small={helperTitle(task)}
                       end={feedRelativeAge(sinceOf(task), now)}
                       aria-expanded={on}
                       onClick={() => setOpen(on ? null : task.id)}

@@ -8,6 +8,7 @@ import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
 import { picture, ready, usePictures } from "../cartridge/art";
 import { drawShell } from "../cartridge/figures";
+import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
 import { FILM_STILL } from "../cartridge/pixels";
 import { jobPlaceOf } from "../cartridge/places";
@@ -177,9 +178,10 @@ function Mate({
         <span>
           <b>{task?.title ?? mate.id}</b>
           {/* What one on a computer that is away does now is not known. */}
-          {task && !away && (
+          {task && (
             <small data-asks={look === "asking" ? "" : undefined}>
-              {taskStatusLabel(taskStatusOf(task))}
+              {helperTitle(task)}
+              {!away && ` · ${taskStatusLabel(taskStatusOf(task))}`}
             </small>
           )}
         </span>

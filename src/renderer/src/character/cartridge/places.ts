@@ -8,22 +8,25 @@ import type { Stand } from "./layout";
 /** The kinds of job are the areas of a game's work. */
 export type JobPlace = WorkArea;
 
+/** What of a task says which kind of job it is. */
+export type PlacedTask = Pick<TaskView, "tags" | "reviewOf" | "area">;
+
 /**
- * The kind of job a task is: the first of its tags that names one, by the
+ * The kind of job a task names: the first of its tags that names one, by the
  * tag's exact word, since a tag is the person's own say. A check of another
  * task's work is a test. Other work stands at the area the GM filed it under,
- * and work with none, or with one this build does not know, at Code.
+ * and a task with none, or with one this build does not know, names no kind.
  */
-export function jobPlaceOf(
-  task: Pick<TaskView, "tags" | "reviewOf" | "area"> | undefined,
-): JobPlace {
+export function namedPlaceOf(task: PlacedTask | undefined): JobPlace | undefined {
   for (const tag of task?.tags ?? []) {
     const place = workAreaOf(tag.name);
     if (place) return place;
   }
-  if (task?.reviewOf) return "tests";
-  return workAreaOf(task?.area) ?? "code";
+  return task?.reviewOf ? "tests" : workAreaOf(task?.area);
 }
+
+/** Where a task's cartridge stands: its kind of job, and Code for one that names none. */
+export const jobPlaceOf = (task: PlacedTask | undefined): JobPlace => namedPlaceOf(task) ?? "code";
 
 /**
  * The lamps a cartridge has lit, one for each step its task's record shows is
