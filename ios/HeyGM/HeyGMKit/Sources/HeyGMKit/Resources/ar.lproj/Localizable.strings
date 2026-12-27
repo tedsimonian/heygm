@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "السؤال مجددًا";
 "playtestAskAgainLabel" = "%1$@: السؤال مجددًا قبل الاختبار";
 "playtestAskAlways" = "عدم السؤال مجددًا عن هذه اللعبة";
+"playtestAskFrontText" = "يفتح HeyGM اللعبة أمام نوافذك الأخرى، ويضغط مفاتيح حقيقية ويحرّك الفأرة. ويلتقط صورًا ويفحص السرعة.";
+"playtestAskFrontWorkText" = "لا تلمس لوحة المفاتيح أو الفأرة حتى تُغلق اللعبة. لإيقاف الاختبار، انتقل إلى نافذة أخرى. تعود الفأرة إليك دائمًا.";
+"playtestAskLongest" = "أطول مدة";
+"playtestAskLongestText" = "%1$@ دقيقة";
 "playtestAskTitle" = "هل تريد اختبار %1$@ على هذا الكمبيوتر؟";
 "playtestAskWhat" = "ما الذي يحدث";
 "playtestAskWhatText" = "يفتح HeyGM اللعبة بعيدًا عن الأنظار، ويضغط مفاتيحها، ويلتقط صورًا، ويفحص سرعتها.";

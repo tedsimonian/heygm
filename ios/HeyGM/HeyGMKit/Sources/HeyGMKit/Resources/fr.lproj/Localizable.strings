@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "Redemander";
 "playtestAskAgainLabel" = "%1$@ : redemander avant de tester";
 "playtestAskAlways" = "Ne plus demander pour ce jeu";
+"playtestAskFrontText" = "HeyGM ouvre le jeu devant vos autres fenêtres, appuie vraiment sur les touches et déplace la souris. Il prend des images et vérifie la vitesse.";
+"playtestAskFrontWorkText" = "Ne touchez ni au clavier ni à la souris jusqu’à la fermeture du jeu. Pour arrêter le test, passez à une autre fenêtre. Vous récupérez toujours la souris.";
+"playtestAskLongest" = "Durée maximale";
+"playtestAskLongestText" = "%1$@ min";
 "playtestAskTitle" = "Tester %1$@ sur cet ordinateur ?";
 "playtestAskWhat" = "Ce qui se passe";
 "playtestAskWhatText" = "HeyGM ouvre le jeu hors de vue, appuie sur ses touches, prend des images et vérifie sa vitesse.";

@@ -643,6 +643,7 @@ async function buildServices(
   const playtests = new Playtests({
     file: paths.playtestFile,
     pages: host.playtestPages,
+    desktop: host.gameDesktop,
     changed: (view) => emit("inf:playtest:changed", view),
   });
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({

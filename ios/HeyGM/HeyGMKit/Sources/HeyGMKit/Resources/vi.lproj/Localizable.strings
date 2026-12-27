@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "Hỏi lại";
 "playtestAskAgainLabel" = "%1$@: hỏi lại trước khi kiểm tra";
 "playtestAskAlways" = "Không hỏi lại cho trò chơi này";
+"playtestAskFrontText" = "HeyGM mở trò chơi phía trước các cửa sổ khác, nhấn phím thật và di chuyển chuột. HeyGM chụp hình và kiểm tra tốc độ.";
+"playtestAskFrontWorkText" = "Đừng chạm vào bàn phím và chuột cho đến khi trò chơi đóng. Để dừng kiểm tra, hãy chuyển sang cửa sổ khác. Bạn luôn lấy lại được chuột.";
+"playtestAskLongest" = "Thời gian tối đa";
+"playtestAskLongestText" = "%1$@ phút";
 "playtestAskTitle" = "Kiểm tra %1$@ trên máy tính này?";
 "playtestAskWhat" = "Điều sẽ diễn ra";
 "playtestAskWhatText" = "HeyGM mở trò chơi ở chế độ ẩn, nhấn phím, chụp hình và kiểm tra tốc độ.";

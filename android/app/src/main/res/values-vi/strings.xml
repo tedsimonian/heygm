@@ -5419,6 +5419,10 @@
     <string name="playtestAskAgain">Hỏi lại</string>
     <string name="playtestAskAgainLabel">%1$s: hỏi lại trước khi kiểm tra</string>
     <string name="playtestAskAlways">Không hỏi lại cho trò chơi này</string>
+    <string name="playtestAskFrontText">HeyGM mở trò chơi phía trước các cửa sổ khác, nhấn phím thật và di chuyển chuột. HeyGM chụp hình và kiểm tra tốc độ.</string>
+    <string name="playtestAskFrontWorkText">Đừng chạm vào bàn phím và chuột cho đến khi trò chơi đóng. Để dừng kiểm tra, hãy chuyển sang cửa sổ khác. Bạn luôn lấy lại được chuột.</string>
+    <string name="playtestAskLongest">Thời gian tối đa</string>
+    <string name="playtestAskLongestText">%1$s phút</string>
     <string name="playtestAskTitle">Kiểm tra %1$s trên máy tính này?</string>
     <string name="playtestAskWhat">Điều sẽ diễn ra</string>
     <string name="playtestAskWhatText">HeyGM mở trò chơi ở chế độ ẩn, nhấn phím, chụp hình và kiểm tra tốc độ.</string>

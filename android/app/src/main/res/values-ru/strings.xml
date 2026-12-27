@@ -5935,6 +5935,10 @@
     <string name="playtestAskAgain">Спрашивать снова</string>
     <string name="playtestAskAgainLabel">%1$s: снова спрашивать перед проверкой</string>
     <string name="playtestAskAlways">Больше не спрашивать для этой игры</string>
+    <string name="playtestAskFrontText">HeyGM откроет игру поверх других окон, будет по-настоящему нажимать клавиши и двигать мышь. Он сделает снимки и проверит скорость.</string>
+    <string name="playtestAskFrontWorkText">Не трогайте клавиатуру и мышь, пока игра не закроется. Чтобы остановить проверку, переключитесь на другое окно. Мышь всегда вернётся к вам.</string>
+    <string name="playtestAskLongest">Самое долгое время</string>
+    <string name="playtestAskLongestText">%1$s мин</string>
     <string name="playtestAskTitle">Проверить %1$s на этом компьютере?</string>
     <string name="playtestAskWhat">Что произойдёт</string>
     <string name="playtestAskWhatText">HeyGM откроет игру незаметно, понажимает её клавиши, сделает снимки и проверит скорость.</string>

@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "Znovu se ptát";
 "playtestAskAgainLabel" = "%1$@: před testem se znovu ptát";
 "playtestAskAlways" = "U této hry se už neptat";
+"playtestAskFrontText" = "HeyGM hru otevře před ostatními okny, bude opravdu tisknout klávesy a pohybovat myší. Pořídí snímky a ověří rychlost.";
+"playtestAskFrontWorkText" = "Nedotýkejte se klávesnice ani myši, dokud se hra nezavře. Test zastavíte přepnutím do jiného okna. Myš vždy dostanete zpět.";
+"playtestAskLongest" = "Nejdelší doba";
+"playtestAskLongestText" = "%1$@ min";
 "playtestAskTitle" = "Otestovat %1$@ na tomto počítači?";
 "playtestAskWhat" = "Co se stane";
 "playtestAskWhatText" = "HeyGM hru otevře skrytě, stiskne její klávesy, pořídí snímky a ověří rychlost.";

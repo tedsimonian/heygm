@@ -1,7 +1,7 @@
 ---
 // The home page. All its words are in src/content/i18n/, one file per language.
 import { Image } from 'astro:assets';
-import { downloads, name, repoUrl } from '../../site.config.mjs';
+import { coffeeUrl, downloads, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
 import Logo from './Logo.astro';
 import { pictures, steps } from '../look';
@@ -192,6 +192,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		</nav>
 		<p class="by">
 			<span>{t('foot.by')}<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg></span>
+			{coffeeUrl && <a class="coffee" href={coffeeUrl}>{t('foot.coffee')}</a>}
 			<a href={to('about/credits/')}>{t('foot.base')}</a>
 		</p>
 	</footer>
@@ -741,6 +742,11 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	footer nav a {
 		color: var(--muted);
 		text-decoration: none;
+	}
+	.by .coffee {
+		color: var(--link);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
 	}
 	.by a:hover,
 	footer nav a:hover {

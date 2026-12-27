@@ -81,6 +81,24 @@ describe("permission to play a game", () => {
     expect(last.view().games).toEqual([]);
   });
 
+  it("asks before every test on the person's own screen, whatever they said before", async () => {
+    const windows = vi.fn<StartGame>(async () => {
+      throw new NotTested("stand-in: started");
+    });
+    const { playtests, run, asked } = setUp({ start: { windows }, platform: "win32" });
+    const onWindows = { ...plan, target: "windows", start: { program: "index.html" } };
+    for (const times of [1, 2]) {
+      const running = run({ plan: onWindows });
+      const ask = await asked();
+      // The longest it may take is said before the yes.
+      expect(ask.holdsMs).toBeGreaterThan(60_000);
+      playtests.answer(ask.id, "always");
+      await running;
+      expect(windows).toHaveBeenCalledTimes(times);
+    }
+    expect(playtests.view().games).toEqual([]);
+  });
+
   it("does not test when nobody answers or the test is stopped", async () => {
     const { start, run } = setUp({ answerWaitMs: 5 });
     expect((await run()).reason).toMatch(/Nobody answered/);
@@ -135,6 +153,28 @@ describe("a run", () => {
     playtests.answer((await asked()).id, "no");
     await next;
     expect(start).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks again for each play of a Windows program in a visit, until the person says no", async () => {
+    const start = vi.fn<StartGame>(async () => {
+      throw new NotTested("stand-in: started");
+    });
+    const { playtests, run, asked } = setUp({ start: { windows: start }, platform: "win32" });
+    const play = () =>
+      run({
+        visit: "one",
+        plan: { ...plan, target: "windows", start: { program: "index.html" } },
+      });
+    const first = play();
+    playtests.answer((await asked()).id, "once");
+    await first;
+    const second = play();
+    playtests.answer((await asked()).id, "no");
+    await second;
+    expect(await play()).toMatchObject({
+      reason: "The person said no to playing the game here.",
+    });
+    expect(start).toHaveBeenCalledTimes(1);
   });
 
   it("plays one game at a time", async () => {

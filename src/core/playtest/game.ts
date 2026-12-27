@@ -7,6 +7,8 @@ import type { Picture } from "./picture";
  * way to run a game answers this, and nothing here knows an engine.
  */
 export type RunningGame = {
+  /** When the program itself was started, where something else was waited for first. */
+  startedAt?: number;
   /** Whether there is something to photograph yet: a window, or a page. */
   ready: () => Promise<boolean>;
   picture: () => Promise<Picture>;
@@ -15,6 +17,10 @@ export type RunningGame = {
   press: (at: { x: number; y: number }, down: boolean) => Promise<void>;
   /** When each new frame was shown, in `now()` milliseconds; null when this game's frames cannot be counted. */
   frames: () => number[] | null;
+  /** How often this computer managed to look for a new frame; absent where every frame is told. */
+  looksPerSecond?: () => number | null;
+  /** Why nothing can be said of the game, when that is not the game's doing. */
+  doubt?: () => string | null;
   /** How the game ended by itself, or null while it runs. */
   ended: () => { at: number; code: number | null; signal: string | null } | null;
   memoryMb: () => Promise<number | null>;

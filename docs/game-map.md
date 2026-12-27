@@ -39,6 +39,7 @@ A run the app's quit stopped leaves no result, and the next call starts it again
 A `play` or `look` check may name a plan, a JSON file in the game, in place of a command.
 HeyGM's own playtester plays it in the task's working copy, reading the plan as the offered commit holds it (`docs/playtest.md`).
 The person is asked once for each check of a version, or never again for that project once they said so.
+A Windows program asks before each of its two plays, because each takes the person's own screen.
 A no reads as not tested, with that reason, and holds nothing.
 A play that passes is played once more with no keys pressed, and that second play must fail;
 a plan that passes either way answers could not tell.

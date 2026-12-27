@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "HeyGM plays your game before it asks you",
-      "body": "A game's own checks can now include a play plan. HeyGM asks you first, then presses the keys and looks at the screen like a player. It also plays once with no keys, to be sure the check notices the player. This works for web games, and for Linux games on Linux.",
+      "body": "A game's own checks can now include a play plan. HeyGM asks you first, then presses the keys and looks at the screen like a player. It also plays once with no keys, to be sure the check notices the player. This works for web games, for Linux games on Linux and for Windows games on Windows.",
       "noPicture": "The result is one short line on the merge card.",
       "noDocsSite": "The docs site's playtesting page belongs to the website's own work.",
       "provenance": {

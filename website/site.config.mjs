@@ -8,6 +8,8 @@ export const tagline = 'From first idea to a released game, one step at a time.'
 // a new domain or a renamed repository needs no edit here, only a new run.
 // The values after ?? are for building on your own computer.
 export const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY ?? 'tedsimonian/heygm'}`;
+// Where people can support the maker. Leave it empty and the link goes away.
+export const coffeeUrl = 'https://buymeacoffee.com/tedsimonian';
 export const site = `https://${process.env.PAGES_HOST ?? 'heygm.dev'}`;
 export const base = process.env.PAGES_BASE_PATH ?? '';
 

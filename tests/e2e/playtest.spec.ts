@@ -96,6 +96,40 @@ test("a game is played only after a yes from the keyboard, and each result says 
       await expect(dialog).toHaveCount(0);
     });
 
+    await test.step("a Windows game is asked about in its own words, with no yes for good", async () => {
+      // This computer may not be Windows: the playtester is told it is, and the test is refused.
+      await app.evaluate((_electron, key) => {
+        const playtests = Reflect.get(globalThis, Symbol.for(key)) as object;
+        Reflect.set(playtests, "platform", "win32");
+        Reflect.set(Reflect.get(playtests, "options") as object, "start", {
+          windows: () => Promise.reject(new Error("never started")),
+        });
+      }, PLAYTESTS.description ?? "");
+      const running = runInApp(app, good, {
+        ...WEB,
+        target: "windows",
+        start: { program: "web/index.html" },
+      });
+      const dialog = dialogOf(page, "Catch the drops");
+      await expect(dialog.getByText(m.playtestAskFrontWorkText())).toBeVisible();
+      await expect(dialog.getByText(m.playtestAskLongestText({ minutes: "2" }))).toBeVisible();
+      await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+      await regionShot(dialog, evidence("windows-question.png"));
+      await page.keyboard.press("Escape");
+      expect(await running).toMatchObject({
+        result: "not-tested",
+        reason: "The person said no to playing the game here.",
+      });
+      await app.evaluate(
+        (_electron, asked) => {
+          const playtests = Reflect.get(globalThis, Symbol.for(asked.key)) as object;
+          Reflect.set(playtests, "platform", asked.platform);
+          Reflect.set(Reflect.get(playtests, "options") as object, "start", undefined);
+        },
+        { key: PLAYTESTS.description ?? "", platform: process.platform },
+      );
+    });
+
     await test.step("a yes for good plays it, and it passes", async () => {
       const running = runInApp(app, good, WEB);
       const dialog = dialogOf(page, "Catch the drops");

@@ -21,13 +21,15 @@ export type Measured = {
   /** Each wait for something to show, such as a world that loads. */
   waits: { id: string; from: number; to: number; found: boolean }[];
   frames: number[] | null;
+  /** How often new frames were looked for; null where every frame is told. */
+  looksPerSecond: number | null;
   memory: { at: number; mb: number }[];
   pictures: ReadonlyMap<string, Picture>;
   log: string[];
   outside: string[];
   graphicsCard: boolean | null;
   /** After the quit key: how the game ended, or null when it did not. */
-  quit: { code: number | null } | null | undefined;
+  quit: { code: number | null } | { doubt: string } | null | undefined;
 };
 
 const LOG_TROUBLE =
@@ -161,7 +163,10 @@ export function judge(
       numbers.longestStillMs = Math.round(seen.longestStill);
       const still = { measured: Math.round(seen.longestStill), limit: limits.frozenMs };
       if (!run.unanswered) {
-        if (seen.longestStill > limits.frozenMs)
+        if (seen.longestStill > limits.frozenMs && run.doubt)
+          // The time it could not be watched looks like a freeze.
+          add("no-freeze", "could-not-tell", run.doubt, still);
+        else if (seen.longestStill > limits.frozenMs)
           add(
             "no-freeze",
             "failed",
@@ -182,6 +187,15 @@ export function judge(
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       const said = `${round(seen.fps)} frames per second`;
       if (seen.fps >= limits.minFps) add("frame-rate", "passed", `${said}.`, rate);
+      else if (run.doubt) add("frame-rate", "could-not-tell", run.doubt, rate);
+      else if (run.looksPerSecond !== null && run.looksPerSecond < 2 * limits.minFps)
+        // Looking less often than twice a frame misses frames that were drawn.
+        add(
+          "frame-rate",
+          "could-not-tell",
+          `${said} seen, but this computer could only look ${round(run.looksPerSecond)} times a second.`,
+          rate,
+        );
       else if (run.graphicsCard === false && seen.count > 2)
         // Slow without a graphics card proves nothing about a computer that has one.
         add(
@@ -240,6 +254,7 @@ export function judge(
 
   if (run.quit !== undefined) {
     if (run.quit === null) add("closes", "failed", `The game did not close with ${plan.quitKey}.`);
+    else if ("doubt" in run.quit) add("closes", "could-not-tell", run.quit.doubt);
     else if (run.quit.code === 0) add("closes", "passed", `The game closed with ${plan.quitKey}.`);
     else add("closes", "failed", `The game closed with error code ${run.quit.code ?? "unknown"}.`);
   }

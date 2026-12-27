@@ -22,8 +22,9 @@ export async function play(
   input: { plan: PlaytestPlan; gameDir: string; signal: AbortSignal; withoutInput: boolean },
 ): Promise<Played> {
   const { plan, signal, withoutInput } = input;
-  const startedAt = now();
+  const asked = now();
   const game = await start({ plan, gameDir: input.gameDir, signal });
+  const startedAt = game.startedAt ?? asked;
   const pictures = new Map<string, Picture>();
   const memory: Measured["memory"] = [];
   const waits: Measured["waits"] = [];
@@ -49,6 +50,7 @@ export async function play(
       if (picture && !isBlank(picture)) firstPictureAt = now();
       else await pause(LOOK_EVERY_MS);
     }
+    if (firstPictureAt === null && open()) doubt = game.doubt?.() ?? null;
     if (firstPictureAt !== null) {
       // i18n-exempt: the report, served to the crew (docs/playtest.md)
       drawn = await within(game.drawnBy(), ANSWER_MS, "The game").catch(() => drawn);
@@ -62,7 +64,9 @@ export async function play(
           let found = false;
           while (!found && open() && now() < from + waitFor.withinMs) {
             // A game may answer nothing while it loads; its limit decides, not one silence.
-            await sample().catch(() => {});
+            await sample().catch((error: unknown) => {
+              if (error instanceof CouldNotTell) throw error;
+            });
             const picture = await look(game).catch(() => null);
             found = picture !== null && findColor(picture, waitFor) !== null;
             if (!found) await pause(LOOK_EVERY_MS);
@@ -93,6 +97,7 @@ export async function play(
   const endedAt = now();
   const end = game.ended();
   const frames = game.frames();
+  const looksPerSecond = game.looksPerSecond?.() ?? null;
   try {
     if (plan.quitKey && !withoutInput && !end && !doubt && !unanswered && firstPictureAt !== null) {
       await game.key(plan.quitKey, true).catch(() => {});
@@ -101,7 +106,8 @@ export async function play(
       const until = now() + QUIT_MS;
       while (game.ended() === null && now() < until) await pause(LOOK_EVERY_MS);
       const closed = game.ended();
-      quit = closed ? { code: closed.code } : null;
+      const unsure = game.doubt?.() ?? null;
+      quit = closed ? { code: closed.code } : unsure === null ? null : { doubt: unsure };
     }
   } finally {
     await game.stop();
@@ -116,6 +122,7 @@ export async function play(
     stepsDone,
     waits,
     frames: frames === null ? null : [...frames],
+    looksPerSecond,
     memory,
     pictures,
     log: game.log(),

@@ -49,7 +49,7 @@ The map is one committed file. HeyGM runs its commands from the game's folder, o
 ## Playing the game
 A `play` check does what a player does: press keys, wait for the game to answer, and read what happened. Reading the score from the code is a `rules` check.
 
-For a web page, or a Linux program on a Linux computer, write a `plan` and let HeyGM play it in the app's own browser. A script of your own needs a tool such as Playwright, which the person's computer often lacks, even when yours has it. Write one only for what a plan cannot see, with tools the project already names. HeyGM asks the person, presses the keys, looks at the pictures and also catches a freeze, a blank picture, errors in the log and slow drawing. It then plays once more with no keys, and that play must fail, so a plan that would pass with nobody playing proves nothing.
+For a web page, or a Linux or Windows program on a computer of that kind, write a `plan` and let HeyGM play it, a web page in the app's own browser. A script of your own needs a tool such as Playwright, which the person's computer often lacks, even when yours has it. Write one only for what a plan cannot see, with tools the project already names. HeyGM asks the person, presses the keys, looks at the pictures and also catches a freeze, a blank picture, errors in the log and slow drawing. It then plays once more with no keys, and that play must fail, so a plan that would pass with nobody playing proves nothing.
 
 ```json
 {
@@ -68,7 +68,7 @@ For a web page, or a Linux program on a Linux computer, write a `plan` and let H
 }
 ```
 
-- `start` is a built page's folder, or `{ "program": "build/game" }` with `"target": "linux"`. Commit the build, or have a `build` check make it.
+- `start` is a built page's folder, or `{ "program": "build/game" }` with `"target": "linux"` or `"windows"`. Commit the build, or have a `build` check make it.
 - `color` is one the hero alone has. `moves` follows it between two pictures; `{ "kind": "changes", "id", "before", "after", "atLeast": 0.05 }` asks that part of the picture to differ.
 - Keys are names such as `Space`, `Enter`, `ArrowUp`, or one letter or digit. `"press": { "x": 0.5, "y": 0.5 }` clicks. Play at least 5 seconds in all.
 - A web game that takes a seed reads `?seed=`; `Math.random` is seeded for it. A program reads `HEYGM_SEED`.
