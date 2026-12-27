@@ -255,7 +255,9 @@ export class CrewSessions {
         served.served.every(({ source }) => source === "builtin");
       if (smallJob) Object.assign(briefed, { smallJob: true as const });
       if (smallJob && isPlainJob(this.core.options.tasks.get(task.id), briefed.procedure))
-        Object.assign(briefed, { plainJob: true as const });
+        Object.assign(briefed, {
+          plainJob: { tools: this.core.toolHooks.plainJobTools(task.id) },
+        });
       // A small job lists only the skills its brief names; a list of thirty is read on every request.
       const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
       runbookSkills = smallJob

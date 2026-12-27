@@ -56,6 +56,7 @@ import type { PersistentSelection } from "../session/session";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { wrapToolSlots } from "../session/toolCrossing";
 import type { SecretUsesElsewhere } from "../session/tools";
+import { STORY_TOOL_NAME } from "../story/storyTool";
 import {
   queryTasksAsync,
   type TaskQueryInput,
@@ -643,6 +644,15 @@ export class CrewToolHooks {
   approvedStoryPages(taskId: string): number {
     const projectId = this.storyProject(taskId, this.core.facts.machineOf(taskId));
     return projectId ? (this.core.options.story?.approvedCount(projectId) ?? 0) : 0;
+  }
+
+  /**
+   * The tools a plain job still holds (`CrewmateSpec.plainJob`): the ones its
+   * brief names because only they read what the person settled about this
+   * game. Each is named only where it has something to read.
+   */
+  plainJobTools(taskId: string): string[] {
+    return this.approvedStoryPages(taskId) > 0 ? [STORY_TOOL_NAME] : [];
   }
 
   /** The project whose story a task's crewmate can read, from this computer alone. */

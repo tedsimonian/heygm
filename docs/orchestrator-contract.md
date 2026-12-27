@@ -452,6 +452,10 @@ where to work and what needs the person's yes (`plainJobPrompt`),
 and its brief is the person's words,
 with one line naming `game/vision.md` where the game has it (`plainJobBrief`).
 A direction the person set still rides its brief, because it is their rule.
+In a game with approved story pages it also holds the `story` tool and its brief names it,
+so it stays true to the story as any helper does;
+`plainJobTools` is the one list of such tools,
+and it holds no other.
 It is told nothing of cards or reports,
 so when its turn ends the app does the rest with no model (`src/core/orchestrator/plainWork.ts`):
 it commits what was left,

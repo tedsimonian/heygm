@@ -198,8 +198,12 @@ export type CrewmateSpec = CrewmateToolDelegate & {
   procedure?: CrewmateProcedureFacts;
   /** A small job on this computer (`isSmallJob`): it is served the short instructions. */
   smallJob?: true;
-  /** A small job in the person's own words alone (`isPlainJob`): it is served hardly any text. */
-  plainJob?: true;
+  /**
+   * A small job in the person's own words alone (`isPlainJob`): it is served
+   * hardly any text, and of the app's tools only the ones named here, which
+   * read what the person settled about this game (`plainJobTools`).
+   */
+  plainJob?: { tools: readonly string[] };
 };
 
 /** The effort a crewmate asks for when routing named none. */
@@ -567,9 +571,11 @@ function servesSmallJob(
   );
 }
 
-/** Whether a plain job runs where the app can finish it: it holds none of the app's tools, however they are served. */
-export function servesPlainJob(spec: CrewmateSpec): spec is CrewmateSpec & { tempDir: string } {
-  return spec.plainJob === true && worksFreelyHere(spec) && Boolean(spec.tempDir);
+/** Whether a plain job runs where the app can finish it, however the app's tools are served there. */
+export function servesPlainJob(
+  spec: CrewmateSpec,
+): spec is CrewmateSpec & Required<Pick<CrewmateSpec, "plainJob" | "tempDir">> {
+  return spec.plainJob !== undefined && worksFreelyHere(spec) && Boolean(spec.tempDir);
 }
 
 function worksFreelyHere(spec: CrewmateSpec): boolean {
@@ -617,12 +623,13 @@ function servedCrewmateSpec(
   const { onWebSearch: _routed, ...unrouted } = spec;
   const { onGenerateImage: _pictures, ...searched } =
     spec.search?.tool === ROUTED_SEARCH.tool ? spec : unrouted;
+  const every = bindTools(
+    crewmateToolsFor(),
+    spec.images ? { ...searched, onGenerateImage: spec.onGenerateImage } : searched,
+  );
   const bound = servesPlainJob(spec)
-    ? []
-    : bindTools(
-        crewmateToolsFor(),
-        spec.images ? { ...searched, onGenerateImage: spec.onGenerateImage } : searched,
-      );
+    ? every.filter(({ name }) => spec.plainJob.tools.includes(name))
+    : every;
   const served = spec.openReads ? spec.openReads.serve(bound) : bound;
   // An answer too long to read whole goes to a file beside the crewmate's
   // shell; a computer that runs work saves its own (`SessionHost`).

@@ -16,12 +16,14 @@ import {
   endTurn,
   fakeCrewmate,
   fakeCrewTimersEachTest,
+  type SetupExtras,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { presentationCardBody, presentationContentHash } from "../forge";
 import { smallChangeTask } from "../game/smallChange";
+import { renderBriefStory, STORY_TOOL_NAME } from "../story/storyTool";
 import { closingLines } from "./plainWork";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -36,7 +38,7 @@ fakeCrewTimersEachTest();
 
 const WORDS = "The jump is too low. Make it higher.";
 
-async function started(stop?: string, commands = true) {
+async function started(stop?: string, commands = true, storyPages?: number) {
   const crewmate = fakeCrewmate();
   const stories: StagedChangePresentation[] = [];
   let repoId = "";
@@ -44,6 +46,14 @@ async function started(stop?: string, commands = true) {
   const h = setup(crewmate, {
     realWorkspace: true,
     hasRunningJobs: () => running.jobs,
+    ...(storyPages === undefined
+      ? {}
+      : {
+          story: {
+            approvedCount: () => storyPages,
+            answer: async () => "Page",
+          } as unknown as NonNullable<SetupExtras["story"]>,
+        }),
     runbooks: bundledRunbooks(),
     appToolCommands: () => commands,
     taskCommands: {
@@ -122,6 +132,23 @@ describe("a plain job", () => {
       ...(spec?.appCommands ?? []),
       ...(spec?.shellCommands ?? []),
     ]).toEqual([]);
+  });
+
+  it.each([true, false])(
+    "reads an approved story with its tool, with commands %s",
+    async (commands) => {
+      const { crewmate, h } = await started(undefined, commands, 2);
+      expect(crewmate.promptCalls[0]).toContain(renderBriefStory(2));
+      expect(h.sessionSpecs[0]?.tools.map(({ name }) => name)).toEqual([STORY_TOOL_NAME]);
+      expect(h.sessionSpecs[0]?.appCommands ?? []).toEqual([]);
+      expect(h.sessionSpecs[0]?.shellCommands ?? []).toEqual([]);
+    },
+  );
+
+  it("holds no story tool while no page is approved", async () => {
+    const { crewmate, h } = await started(undefined, true, 0);
+    expect(crewmate.promptCalls[0]?.trim()).toBe(WORDS);
+    expect(h.sessionSpecs[0]?.tools).toEqual([]);
   });
 
   it("commits what its helper left and shows the card with no turn of the first mate's", async () => {
