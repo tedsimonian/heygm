@@ -105,6 +105,11 @@ describe("suggestEngines", () => {
     const suggestion = suggestEngines({ answers });
     expect(suggestion.noEngine).toBe("story");
     expect(suggestion.top).not.toBeNull();
+    // So is a tiny flat game of any kind, until it needs what an engine brings.
+    const flat: PathAnswers = { ...answers, genre: "action2d", look: "2d" };
+    expect(suggestEngines({ answers: flat }).noEngine).toBe("flat");
+    const falls: PathAnswers = { ...flat, features: ["physics"] };
+    expect(suggestEngines({ answers: falls }).noEngine).toBeNull();
     expect(suggestEngines({ answers: { ...answers, size: "large" } }).noEngine).toBeNull();
   });
 

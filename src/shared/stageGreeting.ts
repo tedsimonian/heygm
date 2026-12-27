@@ -5,51 +5,20 @@ import * as m from "./i18n/messages.generated";
 const english = <T>(word: () => T): T => inLanguage(SOURCE_LANGUAGE, word);
 
 /**
- * The stage greeting (INF-9573, the captain's Approve and build;
- * docs/first-launch.md "The stage greeting"): after sign-in on a new profile,
- * the empty stage asks what to work on first with four outcome starters. App copy, never a model's.
+ * What a new person sees on the empty stage after sign-in: the start of their
+ * first game (docs/first-launch.md, "The first game"), in English words, as
+ * the Firstmate's context carries it. App copy, never a model's.
  */
-export type StageGreetingStarterId = "build" | "folder" | "clone" | "find";
+export const STAGE_GREETING_TITLE = english(() => m.gameNewTitle());
 
-export function stageGreetingStarters() {
-  return [
-    {
-      id: "build" as const,
-      label: m.welcomeStarterBuild(),
-      words: m.welcomeStarterBuildWords(),
-    },
-    {
-      id: "folder" as const,
-      label: m.welcomeStarterFolder(),
-      words: m.welcomeStarterFolderWords(),
-    },
-    {
-      id: "clone" as const,
-      label: m.welcomeStarterClone(),
-      words: m.welcomeStarterCloneWords(),
-    },
-    {
-      id: "find" as const,
-      label: m.welcomeStarterFind(),
-      words: m.welcomeStarterFindWords(),
-    },
-  ] as const;
-}
-
-export const STAGE_GREETING_TITLE = english(() => m.welcomeGreetingTitle());
-export const STAGE_GREETING_SUB = english(() => m.welcomeGreetingSub());
-export const STAGE_GREETING_STARTERS_LEAD = english(() => m.welcomeGreetingStartersLead());
-export const STAGE_GREETING_STARTERS = english(stageGreetingStarters);
-
-/**
- * The stage greeting in English words, as the Firstmate's context carries it
- * so it knows what the new person saw on the empty stage.
- */
-export const STAGE_GREETING_ANSWER = `<p>${STAGE_GREETING_SUB}</p>
-<p>${STAGE_GREETING_STARTERS_LEAD} ${STAGE_GREETING_STARTERS.map((starter) =>
-  starter.id === "folder"
-    ? // i18n-exempt: served to the first mate in English
-      `${starter.label} (opens the system's folder picker, adds the chosen folder as a project, and puts “In <project>, ” in the message box; a window on another computer or phone puts “${starter.words.trim()}” in the message box)`
-    : // i18n-exempt: served to the first mate in English
-      `${starter.label} (puts “${starter.words.trim()}” in the message box)`,
-).join(", ")}.</p>`;
+export const STAGE_GREETING_ANSWER = english(() => {
+  // i18n-exempt: served to the first mate in English
+  const buttons = [
+    `${m.gameWayIdea()} (starts a game from the words and files in the box: the app makes its project and a helper builds the first small version)`,
+    `${m.gameWayExisting()} (opens the system's folder picker, reads the chosen game and opens it at the step it is in)`,
+    `${m.gameWayHelp()} (shows three ideas; one goes into the box)`,
+  ];
+  return `<p>${m.gameStartWhy()}</p>
+<p>${buttons.join(", ")}.</p>
+<p>Sent words are asked about first: “${m.gameSureTitle()}” With “${m.gameSureTalk()}” they come to you as a message.</p>`;
+});

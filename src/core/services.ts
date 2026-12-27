@@ -39,10 +39,12 @@ import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
+import { startFreshChoices } from "./game/freshChoices";
 import { GameMemories } from "./game/gameMemories";
 import { GameNotebook } from "./game/gameNotebook";
 import { GameNotebookReads } from "./game/gameNotebookReads";
 import { GamePaths } from "./game/gamePaths";
+import { GamePlay } from "./game/gamePlay";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
 import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
@@ -787,6 +789,15 @@ async function buildServices(
     emit,
     now: ticker.now,
   });
+  const freshChoices = startFreshChoices({
+    paths,
+    settings,
+    vault,
+    baseRuntime: auth.modelRuntime,
+    models: questionModels,
+    selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
+    recordUsage,
+  });
   const gameNotebook = new GameNotebook({
     repos,
     reads: new GameNotebookReads(db),
@@ -794,6 +805,26 @@ async function buildServices(
       tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     now: ticker.now,
+  });
+  const gamePlay = new GamePlay({
+    // A copy someone is still writing in is not ready to play.
+    copies: (repoId) =>
+      tasks
+        .listActive()
+        .filter(
+          (task) =>
+            task.repoId === repoId &&
+            !task.deviceId &&
+            task.activity !== "running" &&
+            task.activity !== "starting",
+        )
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .flatMap((task) => task.worktreeDir ?? []),
+    copyOf: (taskId) => {
+      const task = tasks.listActive().find(({ id }) => id === taskId);
+      return task && !task.deviceId ? (task.worktreeDir ?? null) : null;
+    },
+    openExternal: (url) => host.openExternal(url),
   });
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
@@ -1677,7 +1708,13 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
-    gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
+    gamePaths: new GamePaths({
+      repos,
+      playable: async (repo) => (await gamePlay.find(repo)) !== null,
+      written: (id) => gameNotebook.look([id]),
+    }),
+    gamePlay,
+    freshChoices,
     gameMemories: new GameMemories(paths.gameMemoryFile),
     gameNotebook,
     projectSetups,
