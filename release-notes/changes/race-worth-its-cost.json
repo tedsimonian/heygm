@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "race-worth-its-cost",
+      "reason": "It adds a pass mark to the page about racing HeyGM against plain AI, which only people who work on HeyGM read."
+    }
+  ]
+}
