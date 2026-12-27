@@ -1172,7 +1172,7 @@ export class IncomingHomeMove {
         throw new Error(
           "This computer is still putting back the work it took over, and tries again when asked.",
         );
-      throw new Error("The move was cut short here and is undone. Move your first mate again.");
+      throw new Error("The move was cut short here and is undone. Move your GM again.");
     }
     const files = join(dir, ARRIVING_FILES);
     const linesFile = join(files, HOME_MOVE_MANIFEST_LINES);

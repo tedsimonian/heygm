@@ -9,7 +9,7 @@
    takes the pointer. */
 .fm-crew-summary-layer {
   position: absolute;
-  left: 50%; /* physical: the stage centre the orbit is measured from */
+  left: 50%; /* physical: the stage centre the crew are measured from */
   top: 50%;
   width: 0;
   height: 0;

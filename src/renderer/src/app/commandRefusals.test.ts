@@ -340,7 +340,7 @@ describe("why a window command cannot run now", () => {
   it("refuses Try again where Devices is not offered", () => {
     expect(commandRefusal("devices.try-again", HOME, CLEAR)).toBeNull();
     expect(commandRefusal("devices.try-again", { ...HOME, devicesShown: false }, CLEAR)).toBe(
-      "Devices is on the computer where your first mate lives",
+      "Devices is on the computer where your GM lives",
     );
   });
 
@@ -401,6 +401,7 @@ describe("why a window command cannot run now", () => {
       "settings.open",
       "settings.keyboard",
       "whats-new.show",
+      "story.open",
       "size.larger",
     ] as const)
       expect(commandRefusal(id, HOME, CLEAR)).toBeNull();

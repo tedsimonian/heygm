@@ -1081,6 +1081,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsPreviousTabWords());
     },
   },
+  // Chosen by name or from the top bar; the person may give it a key.
+  "story.open": {
+    get label() {
+      return m.commandStoryOpen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandStoryOpenWords());
+    },
+  },
   "settings.open": {
     get label() {
       return m.commandSettingsOpen();
@@ -1459,7 +1473,7 @@ export const KEYBOARD_COMMANDS = {
     },
   },
   // Settings → Appearance's Group crew animation, one command for each of its
-  // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+  // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
   "crew-grouping.computer": {
     get label() {
       return m.commandCrewGroupingComputer();

@@ -587,7 +587,7 @@ describe("FirstmateAgent answer delivery", () => {
     await finish(f);
     await vi.waitFor(() => expect(noticeOf(f)).toBeDefined());
     expect(noticeOf(f)?.body).toContain(
-      "Your first mate showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
+      "Your GM showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
     );
     expect(retries(f)).toHaveLength(1);
   });

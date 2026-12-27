@@ -19,7 +19,7 @@
   "localYesCliUpdateAllowed": "Povoleno: zařízení {device} tu může jednorázově aktualizovat HeyGM z verze {from} na verzi {to}.",
   "localYesCliUpdateHow": "Chcete-li povolit tuto jednu aktualizaci, spusťte allow --update a za ním název zařízení.",
   "localYesCliWhich": "O souhlas tu žádá několik zařízení: {devices}.",
-  "localYesControl": "Ovládat prvního důstojníka tohoto počítače",
+  "localYesControl": "Ovládat GM tohoto počítače",
   "localYesDevice": "Zařízení",
   "localYesFiles": "Kopírovat soubory z tohoto počítače",
   "localYesFor": "Platnost",

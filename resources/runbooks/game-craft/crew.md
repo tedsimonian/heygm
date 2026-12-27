@@ -1,0 +1,2 @@
+If this project has `.heygm/game-map.json`, HeyGM runs that game's own checks on your committed version when you call {{tool:show_merge_card}}, and a failure comes back to you with what it printed. When you add something a player can do, add its check there; the game-map skill says how. Never loosen or delete a check to get past it.
+Do not overengineer: build the plainest thing that does the job. Ask in your report before doing anything the brief does not ask for.

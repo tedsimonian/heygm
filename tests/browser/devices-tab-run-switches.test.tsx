@@ -8,7 +8,7 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Can run and Runs your first mate on a computer's row in Settings ->
+ * Can run and Runs your GM on a computer's row in Settings ->
  * Devices, from the #341 plan: "A listed computer keeps at least one of
  * control, take work or can run. Turning off the last one asks to remove
  * it.", "A List row's summary leads with “Takes work only”, “Controls only”

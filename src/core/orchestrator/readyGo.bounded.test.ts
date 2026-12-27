@@ -76,7 +76,7 @@ async function run(c: Case): Promise<string[]> {
       if (ref === "build" && typeof wake !== "string" && wake.facts?.kind === "ready-start") asks++;
       return inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref);
     },
-    firstmateCannotAnswer: () => (c.seat === "cannot" ? "your first mate is paused" : undefined),
+    firstmateCannotAnswer: () => (c.seat === "cannot" ? "your GM is paused" : undefined),
     retryConverse: vi.fn(),
   });
   const exempt = c.flavor === "program-part" || c.flavor === "review";

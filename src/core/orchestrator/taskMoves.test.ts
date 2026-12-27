@@ -575,7 +575,7 @@ describe("a started task's move", () => {
       declared: { needsFirstmate: "The pass is in; please also look at the header." },
     });
     expect(h.supervisor.moves.eligibility.moveWouldWaitFor("t1")).toEqual([
-      "your first mate answers its independent review",
+      "your GM answers its independent review",
     ]);
   });
 
@@ -747,7 +747,7 @@ describe("a started task's move", () => {
   });
 
   /**
-   * INF-3714's piece 2, approved by the captain ("Ask the first mate, and
+   * INF-3714's piece 2, approved by the captain ("Ask the GM, and
    * stop the retry after three identical refusals"): a started task on a
    * computer that runs work moves in place to another model among that
    * computer's own sign-ins, so the sign-in card's Move and the first
@@ -867,7 +867,7 @@ describe("a started task's move", () => {
       expect(after?.deviceId).toBe(MINI);
       expect(h.tasks.timeline(record.id).map((event) => [event.actor, event.text])).toContainEqual([
         "firstmate",
-        "your first mate switched it from gpt-5.1 to claude-fable-5 on Claude",
+        "your GM switched it from gpt-5.1 to claude-fable-5 on Claude",
       ]);
     });
 
@@ -1002,7 +1002,7 @@ describe("CrewSupervisor", () => {
     expect(tasks.get(taskId)?.model).toBe("openai-codex/gpt-6.1-sol");
     expect(tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
       "firstmate",
-      "your first mate switched it from claude-fable-5 to gpt-6.1-sol on Codex",
+      "your GM switched it from claude-fable-5 to gpt-6.1-sol on Codex",
     ]);
   });
 });

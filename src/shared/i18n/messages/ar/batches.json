@@ -316,7 +316,7 @@
   "batchesPanelWhoFixRunningFailed": "تعمل الفحوصات مجددًا مع إصلاح {key}، وفشل بعضها بالفعل.",
   "batchesPanelWhoFixing": "أعدّ {key} تصحيحًا. سينضم إلى هذه الدفعة وتعمل الفحوصات مجددًا.",
   "batchesPanelWhoNoWay": "إعدادات الدمج في مشروعك ترفض طريقة الدمج هذه.",
-  "batchesPanelWhoNone": "لا أحد يصلح هذه الدفعة. أُبلغ نائب القبطان حين عُلّقت.",
+  "batchesPanelWhoNone": "لا أحد يصلح هذه الدفعة. أُبلغ GM حين عُلّقت.",
   "batchesPanelWhoOwn": "يصلح {key} تغييره الخاص. لا يلزمك فعل شيء.",
   "batchesPanelWhoPassed": "نجح الفحص الفاشل عند إعادة تشغيله. ستُدمج الدفعة في المراجعة التالية للتطبيق. لا يلزمك فعل شيء.",
   "batchesPanelWhoPassedRunning": {

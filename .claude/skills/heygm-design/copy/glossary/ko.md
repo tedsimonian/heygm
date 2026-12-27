@@ -53,7 +53,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | call (one request an integration action sends) | 호출 | "호출을 중지". |
 | Can run your first mate, Runs your first mate (a computer's switches) | 일등항해사를 실행할 수 있음; 일등항해사를 실행 중 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 옮기기 취소 | The record's button while the move waits. |
-| captain | 선장, 선장님 | 선장님 when addressed in a sentence, 선장 in a label or the feed |
 | card | 카드 | |
 | certificate | 인증서 | An organization CA certificate in the custom API form |
 | Chat (card button) | 채팅 | Pages name it as the button shows. |
@@ -110,7 +109,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | file (to the backlog) | 백로그에 등록 | "Why it was filed" is 등록한 이유 |
 | file picker (the computer's own) | 파일 선택 창 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | 지문 |  |
-| first mate | 일등항해사 | The ship's second-in-command, a common noun; the thread's short author tag is 항해사 |
 | fold (where an iPhone Duo folds) | 접히는 부분 | |
 | folder picker | 폴더 선택 창 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | 글꼴 | |
@@ -118,6 +116,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the crew's browser. |
 | Full access | 전체 권한 | a Crew actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 그룹 정책 | Windows's own Korean name. |
 | guest (an anonymous viewer of a shared card) | 게스트 | "게스트 3". |
 | guidance (words held for a crewmate) | 안내 |  |

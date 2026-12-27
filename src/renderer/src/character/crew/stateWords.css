@@ -12,7 +12,7 @@
 }
 .fm-crew-state-word-anchor {
   position: absolute;
-  left: 0; /* physical: the painter writes left-based orbit coordinates */
+  left: 0; /* physical: the painter writes left-based stage coordinates */
   top: 0;
 }
 .fm-crew-state-word {

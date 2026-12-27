@@ -144,7 +144,7 @@ export const COMMAND_NOTICE_WORDS = {
       case "start-failed":
         return "HeyGM started by a command could not start. Start it here to carry on in this window.";
       default:
-        return "HeyGM started by a command was stopped, so your first mate is not running. Start it here to carry on in this window.";
+        return "HeyGM started by a command was stopped, so your GM is not running. Start it here to carry on in this window.";
     }
   },
   get startHere() {

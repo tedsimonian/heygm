@@ -102,6 +102,15 @@ const isolatedUnit = [
   // a shared worker may already hold through identity's other importers.
   "src/core/helper/workRecordHeld.test.ts",
   "src/main/view/viewRecordHeld.test.ts",
+  // Stand in for a held, failing or Windows disk by mocking node:fs or node:fs/promises,
+  // which a shared worker may already hold through the tested code's other importers.
+  "src/core/browser/taskBrowsers.downloadWait.test.ts",
+  "src/core/helper/personalCopy.test.ts",
+  "src/core/helper/windowsTask.test.ts",
+  "src/core/personal/compiler.test.ts",
+  "src/core/personal/personalExtensions.lostEvent.test.ts",
+  "src/core/standby/standbyUnread.test.ts",
+  "src/main/ownDisplay.test.ts",
   // The administrator handshake mocks runSsh, which other device tests use for real.
   "src/main/view/adminSteps.test.ts",
   // Writes half a step-log line and fails, as on a full disk, by mocking node:fs.

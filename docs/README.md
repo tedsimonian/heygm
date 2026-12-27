@@ -44,6 +44,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
+- `game-map.md`: a game's own checks, which HeyGM runs before a merge card, and the four answers they give.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
@@ -69,6 +70,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.
 - `programs.md`: programs, tasks whose steps a script decides.
 - `runbooks.md`: runbooks, the bundled guidance root, typed crew reach, skill precedence and switches.
+- `story.md`: a game's story: its pages, the person's approvals, what helpers read and the model that writes.
 - `lessons.md`: the teach kind, the lessons guide, learner and progress files and the lesson card.
 - `knowledge.md`: what the captain keeps for later work: personal context and saved references.
 - `personal-resources.md`: the personal instructions and skills switch.
@@ -105,7 +107,8 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## The window
 
 - `renderer.md`: renderer hot paths and the character.
-- `crew-orbits.md`: the crew's orbital formation around the first mate.
+- `crew-stage.md`: the home stage's table, where the crew's cartridges stand, and the crewmate summary.
+- `crew-orbits.md`: the phone apps' scene of circling crew.
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
@@ -160,6 +163,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 
 - `fleet.md`: how projects are set up, configured and removed, and how delivery and autonomy are enforced.
 - `forge.md`: where a project lives, pull requests, saved change stories, batches and verification requests.
+- `contributions.md`: what enforces `CONTRIBUTING.md`, the GitHub settings only the owner can turn on, and where the rules come from.
 - `public-ci.md`: public CI admission and release credential boundaries.
 - `outside-intake.md`:
   the daily intake rounds that answer outside issues and pull requests,

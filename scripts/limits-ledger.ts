@@ -752,6 +752,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/jobs/jobManager.ts": {
     SYNC_CAP_MS: record("the command goes on as a background job; its exit wakes the owner"),
     OUTPUT_CAP: physical("tail kept; the rest spills to a file the output names"),
+    OUTPUT_FILE_CAP_BYTES: physical(
+      "the file keeps the first 64 MB and the end, and says how much is left out between; a command that needs all of it writes its own file",
+    ),
   },
   "src/core/knowledge/access.ts": {
     KNOWLEDGE_LIMITS: physical("pages carry a cursor; a write past 16 KB is refused: split it"),
@@ -1301,6 +1304,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the command reads each file whole in one process; past 256 MB it refuses, saying so, and the crewmate shrinks or splits the file",
     ),
   },
+  "src/core/gameAssets/lineup.ts": {
+    LINEUP_MAX: physical(
+      "past 40 sprites one sheet no longer fits a card at play size; it refuses, saying so, and the crewmate draws one family at a time",
+    ),
+  },
   "src/core/gameAssets/packs.ts": {
     PACK_FILES_MAX: physical(
       "past 20,000 files one scan would run out of the command's time; it refuses, saying so, and the crewmate scans one folder inside at a time",
@@ -1683,6 +1691,27 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/playtest.ts": {
     PLAY_MAX_MS: physical(
       "a plan whose steps and waits last longer is refused, saying so; the crew splits it into several plans",
+    ),
+  },
+  "src/shared/story/pack.ts": {
+    PACK_LIMIT: physical(
+      "the answer ends by naming each approved page it left out, and the reader asks for those by name",
+    ),
+    PAGE_LIMIT: physical(
+      "the page is cut and says how much is missing; asked for alone, it reads more",
+    ),
+    ALONE_LIMIT: physical(
+      "the page is cut and says how much is missing, so the person can split a scene that long",
+    ),
+  },
+  "src/shared/story/path.ts": {
+    WALK_LIMIT: physical(
+      "the reader is told that other values may be possible, and no scene is called unreachable",
+    ),
+  },
+  "src/shared/story/types.ts": {
+    STORY_LIMITS: physical(
+      "a page past a size is refused as it saves, and the words stay on the screen to split in two pages",
     ),
   },
 };

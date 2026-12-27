@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "working-copies-kept-on-unknown-record",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "An empty task record no longer removes your working copies",
+      "body": "When the app starts and its record knows none of three or more working copies on this computer, it now keeps them all, deletes no branch, and says so in the feed. Before, it took every one of them for a leftover and removed it.",
+      "noPicture": "The only visible change is one line in the feed.",
+      "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

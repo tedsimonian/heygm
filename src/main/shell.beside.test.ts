@@ -1085,7 +1085,7 @@ describe("the window beside a command's first mate", () => {
     expect(at.startCore).not.toHaveBeenCalled();
   });
 
-  // Outside report #1012: beside the command its own agent started, Settings' Your first mates
+  // Outside report #1012: beside the command its own agent started, Settings' Your GMs
   // greyed out Join by its address while the shell joined by an address there. The list offers
   // it wherever the shell does (docs/view.md, "Joining by its address").
   it("lists Join by its address beside the command it started, where the shell joins by one", async () => {
@@ -1103,7 +1103,7 @@ describe("the window beside a command's first mate", () => {
     const pro = await otherMac();
     const command = commandRun();
     await command.open().settled();
-    // The Your first mates list reads the run too, so the run ends only once the join has read it.
+    // The Your GMs list reads the run too, so the run ends only once the join has read it.
     let reads: OwnedRun[] | null = null;
     const at = besideShell(command.doorDir, {
       starts: true,

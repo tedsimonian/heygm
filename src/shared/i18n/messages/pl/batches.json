@@ -280,7 +280,7 @@
   "batchesPanelWhoFixRunningFailed": "Kontrole trwają ponownie z poprawką zadania {key}, a część jest już niezaliczona.",
   "batchesPanelWhoFixing": "Zadanie {key} przygotowało poprawkę. Dołączy ona do tego pakietu, a kontrole ruszą ponownie.",
   "batchesPanelWhoNoWay": "Ustawienia scalania twojego projektu nie pozwalają na ten sposób scalania.",
-  "batchesPanelWhoNone": "Nikt nie naprawia tego pakietu. Twój pierwszy oficer dostał wiadomość, gdy pakiet się wstrzymał.",
+  "batchesPanelWhoNone": "Nikt nie naprawia tego pakietu. Twój GM dostał wiadomość, gdy pakiet się wstrzymał.",
   "batchesPanelWhoOwn": "Zadanie {key} naprawia własną zmianę. Nie musisz nic robić.",
   "batchesPanelWhoPassed": "Niezaliczona kontrola została zaliczona przy ponownym uruchomieniu. Pakiet zostanie scalony, gdy aplikacja sprawdzi go następnym razem. Nie musisz nic robić.",
   "batchesPanelWhoPassedRunning": {

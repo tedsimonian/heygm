@@ -71,13 +71,13 @@ describe("catalog action actor trail", () => {
   it("names whoever made the change, without claiming a captain click was Firstmate's", () => {
     expect(
       english(feedLineFrom({ type: "personalized", actor: "captain", text: "notifications off" })),
-    ).toEqual({ kind: "info", text: "Captain · notifications off" });
+    ).toEqual({ kind: "info", text: "You · notifications off" });
     expect(
       english(feedLineFrom({ type: "personalized", actor: "firstmate", text: "notifications on" })),
-    ).toEqual({ kind: "info", text: "First mate · notifications on" });
+    ).toEqual({ kind: "info", text: "GM · notifications on" });
     expect(
       english(feedLineFrom({ type: "personalized", text: "switched to the light theme" }))?.text,
-    ).toBe("First mate · personalized: switched to the light theme");
+    ).toBe("GM · personalized: switched to the light theme");
   });
 
   it("writes a settled run's step as a line and its withdrawal as none, and both change the feed", () => {
@@ -89,7 +89,7 @@ describe("catalog action actor trail", () => {
     };
     expect(english(feedLineFrom(step))).toEqual({
       kind: "info",
-      text: "Captain · window wash 48% → 76%",
+      text: "You · window wash 48% → 76%",
     });
     expect(changesFeed(step)).toBe(true);
     const withdrawn = { ...step, run: { id: "run-1", withdrawn: true } };
@@ -153,10 +153,10 @@ describe("project setup actor trail", () => {
       kind: "adopt" as const,
     };
     expect(english(feedLineFrom({ ...event, actor: "captain" }))?.text).toBe(
-      "Captain · Project site · linked",
+      "You · Project site · linked",
     );
     expect(english(feedLineFrom({ ...event, actor: "firstmate", kind: "clone" }))?.text).toBe(
-      "First mate · Project site · cloned",
+      "GM · Project site · cloned",
     );
     expect(english(feedLineFrom(event))?.text).toBe("Project site · linked");
   });

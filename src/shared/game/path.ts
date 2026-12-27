@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { type AnswerId, type PathAnswers, pathAnswersSchema } from "./answers";
+import { type AnswerId, type PathAnswers, pathAnswersSchema, SAFE } from "./answers";
 
 /**
  * The path from a first idea to a released game and after (docs/game-path.md):
  * eight big steps, kept in the game's own folder. Build and Demo are a loop:
- * each round builds one finished part and shows it. The first five have
- * questions here; the later ones are named so the map can show the whole way.
+ * each round builds one finished part and shows it. The last one, the time
+ * after release, has no questions: it never ends, so it offers work instead.
  */
 export const PATH_STEPS = [
   "idea",
@@ -18,7 +18,16 @@ export const PATH_STEPS = [
   "live",
 ] as const;
 export type PathStepId = (typeof PATH_STEPS)[number];
-export const OPEN_STEPS = ["idea", "prototype", "plan", "build", "demo"] as const;
+/** The steps with questions. */
+export const OPEN_STEPS = [
+  "idea",
+  "prototype",
+  "plan",
+  "build",
+  "demo",
+  "polish",
+  "release",
+] as const;
 export type OpenStepId = (typeof OPEN_STEPS)[number];
 export const isOpenStep = (step: PathStepId): step is OpenStepId =>
   (OPEN_STEPS as readonly string[]).includes(step);
@@ -113,24 +122,12 @@ export const pathChangeSchema = z.strictObject({
   step: z
     .strictObject({ id: stepIdSchema, to: z.enum(["active", "passed", "skipped"]) })
     .optional(),
-  /** After a demo: back to Build for the next part. */
+  /** After a demo or a release: back to Build for the next part. */
   again: z.literal(true).optional(),
   /** The window left the path: what is written so far goes into the game's history. */
   leave: z.literal(true).optional(),
 });
 export type PathChange = z.infer<typeof pathChangeSchema>;
-
-export const engineHereSchema = z.object({
-  /**
-   * `found`: its program is on this computer. `browser`: it runs in a web
-   * browser or comes with the project. `missing`: not in the places it is
-   * usually put, which does not prove it is absent. `unknown`: the app does
-   * not know where to look.
-   */
-  state: z.enum(["found", "browser", "missing", "unknown"]),
-  where: z.string().optional(),
-});
-export type EngineHere = z.infer<typeof engineHereSchema>;
 
 // Questions
 
@@ -155,7 +152,9 @@ export type PathPartId =
   | "look"
   | "plan"
   | "build"
-  | "demo";
+  | "demo"
+  | "polish"
+  | "release";
 type PathPart = { id: PathPartId; questions: readonly QuestionId[] };
 
 /** A step's parts in order, without the questions the answers already settle. */
@@ -206,6 +205,11 @@ export function partsOf(step: OpenStepId, answers: PathAnswers): PathPart[] {
       return [{ id: "build", questions: ["gamePart"] }];
     case "demo":
       return [{ id: "demo", questions: ["demoGame"] }];
+    case "polish":
+      // What helps more people comes first, so the polishing builds it.
+      return [{ id: "polish", questions: ["comfort", "wholeGame"] }];
+    case "release":
+      return [{ id: "release", questions: ["stores", "safe", "released"] }];
   }
 }
 
@@ -290,7 +294,11 @@ export function applyChange(journey: Journey, change: PathChange, now: string): 
     delete answers.demoGame;
     delete steps.demo;
     steps.build = { state: "active" };
-    if (steps.plan?.state === "passed") steps.plan = { ...steps.plan, state: "needs-a-look" };
+    // A new part of a released game is polished and released again.
+    delete answers.wholeGame;
+    delete answers.released;
+    for (const id of ["plan", "polish", "release"] as const)
+      if (steps[id]?.state === "passed") steps[id] = { ...steps[id], state: "needs-a-look" };
     step = "build";
     round += 1;
   }
@@ -325,7 +333,12 @@ export type StepCheckId =
   | "roughGame"
   | "gamePlan"
   | "gamePart"
-  | "demoGame";
+  | "demoGame"
+  | "comfort"
+  | "wholeGame"
+  | "stores"
+  | (typeof SAFE)[number]
+  | "released";
 
 export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | "pictures">) {
   const { answers } = journey;
@@ -365,6 +378,17 @@ export function stepChecks(step: OpenStepId, journey: Pick<Journey, "answers" | 
       return [has("gamePart", answers.gamePart === "yes")];
     case "demo":
       return [has("demoGame", answers.demoGame === "yes")];
+    case "polish":
+      return [
+        has("comfort", answers.comfort !== undefined),
+        has("wholeGame", answers.wholeGame === "yes"),
+      ];
+    case "release":
+      return [
+        has("stores", (answers.stores?.length ?? 0) > 0),
+        ...SAFE.map((id) => has(id, answers.safe?.includes(id) === true)),
+        has("released", answers.released === "yes"),
+      ];
   }
 }
 

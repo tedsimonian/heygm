@@ -78,7 +78,7 @@ vi.mock("./devices/dnsSd", async (importOriginal) => ({
 
 describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   const LINE =
-    "Your first mate is running on local-test at 127.0.0.1:9 for this dev checkout; crewmates route as usual.";
+    "Your GM is running on local-test at 127.0.0.1:9 for this dev checkout; crewmates route as usual.";
   let core: Core | undefined;
   let userDataDir: string;
   let quotaDir: string;
@@ -202,7 +202,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     const booted = await boot(false);
     const feed = await booted.dispatch("inf:feed:recent", []);
     expect(feed.map((line) => line.text)).toContain(LINE);
-    expect(feed.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
+    expect(feed.map((line) => line.text)).not.toContain(`GM · note: ${LINE}`);
     // No account, no custom provider in the app's own models.json - only
     // the seat can answer, and that closes the first-run gate.
     expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
@@ -346,7 +346,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(Object.hasOwn(emitCard.parameters.properties, "browser_button")).toBe(hasBrowser);
       // So does its request that the captain take the browser over.
       expect(Object.hasOwn(emitCard.parameters.properties, "browser_handoff")).toBe(hasBrowser);
-      booted.dispose();
+      await booted.dispose();
       core = undefined;
       await catalogRefreshesSettled();
     }
@@ -406,7 +406,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         "Only the command for another user on this computer adds one that only runs work",
       );
       await expect(booted.dispatch("inf:devices:invite", [{ kind: "view" }])).rejects.toThrow(
-        "A new link adds a computer that can control your first mate and run work",
+        "A new link adds a computer that can control your GM and run work",
       );
       expect(await booted.dispatch("inf:devices:list", [])).toEqual([]);
       expect(booted.services.appBundle()).toBeNull();
@@ -639,7 +639,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(await booted.dispatch("inf:devices:list", [])).toEqual([
         expect.objectContaining({ id: held.grant.deviceId, heldOnLocalNetwork: true }),
       ]);
-      booted.dispose();
+      await booted.dispose();
       core = undefined;
       await catalogRefreshesSettled();
     }
@@ -736,7 +736,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
     const feedOn = await booted.dispatch("inf:feed:recent", []);
     expect(feedOn.map((line) => line.text)).toContain(LINE);
-    expect(feedOn.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
+    expect(feedOn.map((line) => line.text)).not.toContain(`GM · note: ${LINE}`);
     const off = await booted.dispatch("inf:settings:local-orchestrator:set", [
       { enabled: false, baseUrl: "http://127.0.0.1:9/v1/", model: "local-test" },
     ]);
@@ -744,7 +744,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
     const feedOff = await booted.dispatch("inf:feed:recent", []);
     expect(feedOff.map((line) => line.text)).toContain(
-      "Your first mate is back on its usual model; the local seat is off.",
+      "Your GM is back on its usual model; the local seat is off.",
     );
   }, 60_000);
 });
@@ -762,7 +762,7 @@ describe("safe mode takes back the panels the captain added", () => {
   let quotaDir: string;
 
   afterEach(async () => {
-    core?.dispose();
+    await core?.dispose();
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });
@@ -883,7 +883,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   }
 
   afterEach(async () => {
-    core?.dispose();
+    await core?.dispose();
     core = undefined;
     await catalogRefreshesSettled();
     rmSync(userDataDir, { recursive: true, force: true });

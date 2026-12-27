@@ -35,7 +35,7 @@
   "refuseNoUpdateIsAvailable": "لا يوجد تحديث متاح",
   "refuseNoUpdateIsSavingWorkNow": "لا يوجد تحديث يحفظ العمل الآن",
   "refuseNothingIsBeingFound": "لا يجري البحث عن شيء في هذه البطاقة",
-  "refuseOnlyOneFirstMate": "لا يوجد هنا سوى نائب قبطان واحد",
+  "refuseOnlyOneFirstMate": "لا يوجد هنا سوى GM واحد",
   "refuseRunbooksFolderOn": "مجلد أدلة التشغيل على {computer}",
   "refuseSecretsIsNotInThisBuild": "الأسرار غير موجودة في هذا الإصدار",
   "refuseSecretsTab": "الأسرار",

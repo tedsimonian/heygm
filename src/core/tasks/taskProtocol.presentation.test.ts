@@ -430,7 +430,7 @@ describe("the task protocol (task-system P3)", () => {
     // A host card with no task files its own row, gated on the card.
     tasks.capture.fileHostCardTask({
       id: "host-row",
-      title: "Your first mate hit a problem",
+      title: "Your GM hit a problem",
       cardId: "card-fm-9",
     });
     const board = protocol.board();

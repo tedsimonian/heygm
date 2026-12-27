@@ -49,9 +49,9 @@ const SAVE_AFTER_MS = 400;
 /** The faces the picture draws in, loaded before the first drawing so it never falls back mid-way. */
 // i18n-exempt: font names, not words
 const FACES = [
-  '500 40px "Space Grotesk"',
-  '600 40px "Space Grotesk"',
-  '700 40px "Space Grotesk"',
+  '500 40px "Onest"',
+  '600 40px "Onest"',
+  '700 40px "Onest"',
   '500 40px "JetBrains Mono"',
   '700 40px "JetBrains Mono"',
 ];
@@ -63,7 +63,7 @@ function fontStacks(): { ui: string; mono: string } {
   const mono = script("--font-script-mono");
   // i18n-exempt: font names, not words
   return {
-    ui: `"Space Grotesk", ${ui ? `${ui}, ` : ""}system-ui, sans-serif`,
+    ui: `"Onest", ${ui ? `${ui}, ` : ""}system-ui, sans-serif`,
     mono: `"JetBrains Mono", ${mono ? `${mono}, ` : ""}ui-monospace, monospace`,
   };
 }

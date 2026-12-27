@@ -47,7 +47,7 @@ describe("the first mate's words", () => {
 // with it off", and "served words name commands". Its first rule, checked over every runtime, build
 // and setting below: it is served commands exactly when its runtime's switch is on. INF-15553's
 // answer `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", turns it on in
-// release builds for a Claude first mate, and for a Pi one since INF-16711's rerun passed, so only
+// release builds for a Claude GM, and for a Pi one since INF-16711's rerun passed, so only
 // the setting `none` still serves a first mate its tools.
 describe("a first mate whose runtime's switch is on", () => {
   /** What the first mate on `backend` is served by an app whose switch reads `build`. */

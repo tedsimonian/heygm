@@ -1,6 +1,6 @@
 .fm-computer-name {
   position: absolute;
-  /* Placed under its cluster's seat by CrewOrbit, counter-scaled like every label. */
+  /* Placed under its cluster's seat by CrewStage, counter-scaled like every label. */
   transform-origin: 50% 0;
   color: var(--fg-3);
   font: var(--text-xs) / var(--leading-body) var(--font-ui);

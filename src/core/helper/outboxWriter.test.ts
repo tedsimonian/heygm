@@ -68,6 +68,42 @@ describe("the outbox's writer", () => {
     expect(core.next()).toBe(false);
   });
 
+  // Windows refuses to cut a file short through a handle opened to append, and half a line stayed
+  // in front of the next one, which lost that event.
+  it("takes back half a line where the system cuts no file open to append", () => {
+    const file = join(scratchDir("heygm-outbox-append-only-"), "outbox.jsonl");
+    const appending = new Set<number>();
+    let cutShort = false;
+    const io = {
+      ...fs,
+      openSync: (...args: Parameters<typeof fs.openSync>) => {
+        const fd = fs.openSync(...args);
+        if (String(args[1]).startsWith("a")) appending.add(fd);
+        else appending.delete(fd);
+        return fd;
+      },
+      ftruncateSync: (fd: number, size: number) => {
+        if (appending.has(fd)) throw Object.assign(new Error("EPERM"), { code: "EPERM" });
+        fs.ftruncateSync(fd, size);
+      },
+      writeFileSync: (...args: Parameters<typeof fs.writeFileSync>) => {
+        if (!cutShort) return fs.writeFileSync(...args);
+        cutShort = false;
+        fs.writeFileSync(args[0], String(args[1]).slice(0, 5));
+        throw Object.assign(new Error("ENOSPC"), { code: "ENOSPC" });
+      },
+    } as typeof fs;
+    const core = outboxWriterCore(io, () => {}, Date.now, 0);
+    core.receive({ kind: "append", id: 1, file, lines: line(1), through: 1 });
+    core.next();
+    cutShort = true;
+    core.receive({ kind: "append", id: 2, file, lines: line(2), through: 2 });
+    core.next();
+    expect(fs.readFileSync(file, "utf8")).toBe(line(1));
+    core.drain();
+    expect(seqs(file)).toEqual([1, 2]);
+  });
+
   it("takes back a write that failed and writes it once when tried again", () => {
     const dir = scratchDir("heygm-outbox-failed-");
     const file = join(dir, "outbox.jsonl");

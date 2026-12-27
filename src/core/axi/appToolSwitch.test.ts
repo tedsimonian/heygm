@@ -51,7 +51,7 @@ describe("appToolCommandsOn", () => {
   // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
   // turned Claude crewmates on in release builds, INF-15568's answer "Start the release change"
   // Antigravity crewmates and INF-15109's answer `release` Pi crewmates; INF-15553's answer
-  // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude first mate,
+  // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude GM,
   // and a Pi one once INF-16711's rerun passed. Antigravity seats no first mate.
   it("serves commands on every runtime in an alpha build, and in a release build to every crewmate and a Claude or Pi first mate", () => {
     for (const seat of ["crewmate", "firstmate"] as const)

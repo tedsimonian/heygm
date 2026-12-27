@@ -74,12 +74,13 @@
   "mergeRuleWorkflows": "wymagane workflow",
   "mergeSentForReview": "Wysłano {change} do recenzji; {place} poprosił o nią: {who}.",
   "mergeSentForReviewUnnamed": "Wysłano {change} do recenzji – {place}.",
-  "mergeSetByFirstMate": "Ustawione przez twojego pierwszego oficera dla tego zadania.",
+  "mergeSetByFirstMate": "Ustawione przez twojego GM dla tego zadania.",
   "mergeSetInProject": "Ustawione w ustawieniach tego projektu.",
   "mergeStartHoldChanged": "Twoja wytyczna {id} zmieniła się lub została wycofana po starcie tego zadania, więc to scalenie pyta ciebie.",
   "mergeStartHoldRisk": "Oceny ryzyka tej zmiany nie spełniają reguły ryzyka z twojej wytycznej {id}, więc to scalenie pyta ciebie.",
   "mergeStartHoldUnread": "Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej {id}, więc to scalenie pyta ciebie.",
-  "mergeStartSet": "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z twoją wytyczną {id}.",
-  "mergeStartSetItem": "Ustawione przez twojego pierwszego oficera przy starcie tego zadania, zgodnie z punktem {item} twojej wytycznej {id}.",
+  "mergeStartSet": "Ustawione przez twojego GM przy starcie tego zadania, zgodnie z twoją wytyczną {id}.",
+  "mergeStartSetItem": "Ustawione przez twojego GM przy starcie tego zadania, zgodnie z punktem {item} twojej wytycznej {id}.",
+  "mergeUnsureAsks": "HeyGM nie potrafi ustalić, czy to scalenie zostało przez ciebie dozwolone, więc pyta ciebie.",
   "mergeWaitsForReview": "To scalenie czeka, aż odpowiesz na recenzję:"
 }

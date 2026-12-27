@@ -116,7 +116,7 @@ describe("PanelReadCounting", () => {
     expect(h.counting.lines(growth)).toEqual({});
   });
 
-  it("tells the first mate of the captain's Ask the first mate once per failing read", () => {
+  it("tells the first mate of the captain's Ask the GM once per failing read", () => {
     const growth = panel();
     const h = harness([growth]);
     expect(h.counting.ask(growth)).toBe(false);

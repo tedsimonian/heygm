@@ -16,7 +16,7 @@
   "localYesCliUpdateAllowed": "已允許 {device} 在此將 HeyGM 從 {from} 更新到 {to}，僅限這一次。",
   "localYesCliUpdateHow": "執行 allow --update 並加上裝置名稱，只允許這一次更新。",
   "localYesCliWhich": "有多台裝置在這裡請求許可：{devices}。",
-  "localYesControl": "操作這台電腦的大副",
+  "localYesControl": "操作這台電腦的 GM",
   "localYesDevice": "裝置",
   "localYesFiles": "從這台電腦複製檔案",
   "localYesFor": "期限",

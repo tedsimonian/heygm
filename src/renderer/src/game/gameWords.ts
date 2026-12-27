@@ -1,7 +1,7 @@
-import type { PathAnswers } from "@shared/game/answers";
+import type { PathAnswers, STORES } from "@shared/game/answers";
 import type { EngineTarget } from "@shared/game/engineFacts";
 import type { EngineNote } from "@shared/game/engineRules";
-import type { PathPartId, PathStepId, QuestionId, StepCheckId } from "@shared/game/path";
+import type { PathPartId, PathStepId, QuestionId, StepCheckId, StepState } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 
 type Words<T extends string> = Record<T, () => string>;
@@ -19,6 +19,12 @@ export const STEP_WORDS: Words<PathStepId> = {
   release: m.gameStepRelease,
   live: NEW_GAME_PLUS,
 };
+/** What happened to a step, when there is something to say. */
+export function stateWord(state: StepState): string | null {
+  if (state === "passed") return m.gameStateDone();
+  if (state === "skipped") return m.gameStateSkipped();
+  return state === "needs-a-look" ? m.gameStateLook() : null;
+}
 export const PART_WORDS: Words<PathPartId> = {
   you: m.gamePartYou,
   idea: m.gameStepIdea,
@@ -30,6 +36,8 @@ export const PART_WORDS: Words<PathPartId> = {
   plan: m.gameStepPlan,
   build: m.gameStepBuild,
   demo: m.gameStepDemo,
+  polish: m.gameStepPolish,
+  release: m.gameStepRelease,
 };
 
 export const SKILL_WORDS = {
@@ -143,6 +151,30 @@ export const READY_WORDS: Words<One<"gamePlan">> = {
   yes: m.gamePlayedYes,
   not_yet: m.gameDoneMissing,
 };
+export const COMFORT_WORDS = {
+  captions: m.gameComfortCaptions,
+  buttons: m.gameComfortButtons,
+  text: m.gameComfortText,
+  colors: m.gameComfortColors,
+};
+// i18n-exempt: names of stores, the same in every language
+const STORE_NAMES = {
+  itch: "itch.io",
+  steam: "Steam",
+  epic: "Epic Games Store",
+  googlePlay: "Google Play",
+};
+export const storeWord = (id: (typeof STORES)[number]) =>
+  id === "website"
+    ? m.gameStoreWebsite()
+    : id === "console"
+      ? m.gameStoreConsole()
+      : STORE_NAMES[id];
+export const SAFE_WORDS = {
+  crash: m.gameSafeCrash,
+  feedback: m.gameSafeFeedback,
+  version: m.gameSafeVersion,
+};
 export const WORK_WORDS: Words<One<"work">> = {
   agent: m.gameWorkAgent,
   visual: m.gameWorkVisual,
@@ -187,6 +219,11 @@ export const QUESTION_WORDS: Record<QuestionId, { title: () => string; why: () =
   gamePlan: { title: m.gamePlanTitle, why: m.gamePlanWhy },
   gamePart: { title: m.gameBuildTitle, why: m.gameBuildWhy },
   demoGame: { title: m.gameDemoTitle, why: m.gameDemoWhy },
+  comfort: { title: m.gameComfortTitle, why: m.gameComfortWhy },
+  wholeGame: { title: m.gamePolishTitle, why: m.gamePolishWhy },
+  stores: { title: m.gameStoresTitle, why: m.gameStoresWhy },
+  safe: { title: m.gameSafeTitle, why: m.gameSafeWhy },
+  released: { title: m.gameReleasedTitle, why: m.gameReleasedWhy },
 };
 
 export const CHECK_WORDS: Words<StepCheckId> = {
@@ -204,6 +241,11 @@ export const CHECK_WORDS: Words<StepCheckId> = {
   gamePlan: m.gameCheckPlan,
   gamePart: m.gameCheckPart,
   demoGame: m.gameCheckDemo,
+  comfort: m.gameCheckComfort,
+  wholeGame: m.gameCheckWhole,
+  stores: m.gameCheckStores,
+  ...SAFE_WORDS,
+  released: m.gameCheckReleased,
 };
 
 export function noteWords(note: EngineNote): string {
@@ -248,4 +290,14 @@ export const ASKS = {
   gamePlan: { button: m.gamePlanWhole, draft: m.gameDraftPlan },
   gamePart: { button: m.gameBuildPart, draft: m.gameDraftBuild },
   demoGame: { button: m.gamePlanDemo, draft: m.gameDraftDemo },
+  wholeGame: { button: m.gamePolishAsk, draft: m.gameDraftPolish },
+  safe: { button: m.gameSafeAsk, draft: m.gameDraftSafe },
+  released: { button: m.gameReleasedAsk, draft: m.gameDraftRelease },
 };
+
+/** The work after release, which the last step offers. */
+export const LIVE_ASKS = [
+  { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen },
+  { id: "crash", button: m.gameLiveCrash, draft: m.gameDraftCrash },
+  { id: "update", button: m.gameLiveUpdate, draft: m.gameDraftUpdate },
+] as const;

@@ -1,3 +1,4 @@
+import { GameChecks } from "../factory/gameChecks";
 import { ChangeChecks } from "./changeChecks";
 import { ChangeContext, type ChangeDeliveryOptions } from "./changeContext";
 import { ChangeMerge } from "./changeMerge";
@@ -26,6 +27,8 @@ export type ChangeDelivery = {
   publication: ChangePublication;
   /** show_merge_card's steps up to the card: the story, the push, the proof and the publication. */
   mergeCard: MergeCardSteps;
+  /** HeyGM's own checks of a game with a map (docs/game-map.md). */
+  games: GameChecks;
   /** New comments on a task's or a batch's pull request (docs/forge.md, "Comments on a pull request"). */
   comments: PullComments;
 };
@@ -44,7 +47,15 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
   options.presentations?.startingCommitsFrom((taskId, base, head) =>
     publication.startingCommit(taskId, base, head),
   );
+  const games = new GameChecks({
+    tasks: options.tasks,
+    projectDir: (record) => context.projectDir(record.repoId, record.repoDir),
+    head: (taskId) => publication.presentationHead(taskId),
+    steer: options.steer,
+    now: options.now ?? Date.now,
+  });
   return {
+    games,
     checks,
     merges,
     reviews,
@@ -56,7 +67,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     },
     checkTool: new CheckChangeTool(context, checks, reviews),
     publication,
-    mergeCard: new MergeCardSteps(context, publication),
+    mergeCard: new MergeCardSteps(context, publication, games),
     comments: new PullComments(context, () => options.commentsWatched?.() === true),
   };
 }

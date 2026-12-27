@@ -792,7 +792,15 @@ The levels a phone is meant to hold are in "The emulator tiers"; the thresholds 
 
 ### Grouping the crew
 
-Settings → Appearance holds Group crew animation, this phone's own choice of By computer, By project or No grouping (`docs/crew-orbits.md`, "Grouping the crew"; INF-14053's plan), kept in the app's preferences beside its Theme (`PhoneCrewGrouping`, owned by `PhoneAppearance`) and never sent to the computer, as on the iPhone (`docs/ios.md`, "Grouping the crew").
+Settings → Appearance holds Group crew animation,
+this phone's own choice of By computer,
+By project or No grouping (`docs/crew-stage.md`,
+"Grouping the crew";
+INF-14053's plan),
+kept in the app's preferences beside its Theme (`PhoneCrewGrouping`,
+owned by `PhoneAppearance`) and never sent to the computer,
+as on the iPhone (`docs/ios.md`,
+"Grouping the crew").
 Three pills sit under its name with the line "Set on this {device} only.
 Your computer and your other devices keep their own choice.", one Tab stop whose left and right arrows move the choice.
 The row shows while the computer lists `crew-grouping` and has two projects of the person's own, a second computer runs work, or the choice is other than By computer.

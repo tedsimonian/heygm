@@ -4,12 +4,14 @@ import {
   type GameView,
   gameFolderName,
   isOpenStep,
+  type Journey,
   OPEN_STEPS,
   type OpenStepId,
   type PathChange,
   type PathStepId,
   type QuestionId,
   questionsOf,
+  stateOf,
 } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { create } from "zustand";
@@ -25,6 +27,8 @@ export type GamePathState = {
   /** The game that is open, null on the first screen. */
   game: GameView | null;
   place: PathPlace;
+  /** The map of all the steps is shown in place of the question. */
+  map: boolean;
   /** A change is on its way; the screen's buttons wait for it. */
   busy: boolean;
   error: string | null;
@@ -34,6 +38,7 @@ export const useGamePath = create<GamePathState>()(() => ({
   games: null,
   game: null,
   place: { step: "idea", question: null },
+  map: false,
   busy: false,
   error: null,
 }));
@@ -63,12 +68,19 @@ export function openGamePath(): void {
   void readGames();
 }
 
-/** Opens one step of the open game, as the map's islands do. */
+/** Opens one step of the open game, as the map's cartridges do. */
 export function openGameStep(step: PathStepId): void {
   useShellStore.getState().setView("game");
   const { game } = read();
   if (game) goTo(step, firstQuestion(step, game));
 }
+
+/** A step with questions, or a later one the person has reached. */
+export const canOpenStep = (step: PathStepId, journey: Pick<Journey, "steps">): boolean =>
+  isOpenStep(step) || stateOf(journey, step) !== "not-started";
+
+export const openMap = (): void => set({ map: true, error: null });
+export const closeMap = (): void => set({ map: false });
 
 export async function readGames(): Promise<void> {
   try {
@@ -79,12 +91,12 @@ export async function readGames(): Promise<void> {
 }
 
 export function goTo(step: PathStepId, question: QuestionId | null): void {
-  set({ place: { step, question }, error: null });
+  set({ place: { step, question }, map: false, error: null });
 }
 
 export function showGames(): void {
   leavePath();
-  set({ game: null, error: null });
+  set({ game: null, map: false, error: null });
   void readGames();
 }
 
@@ -110,7 +122,7 @@ function firstQuestion(step: PathStepId, { journey }: GameView): QuestionId | nu
 
 function show(game: GameView): void {
   const { step } = game.journey;
-  set({ game, place: { step, question: firstQuestion(step, game) } });
+  set({ game, map: false, place: { step, question: firstQuestion(step, game) } });
 }
 
 export async function openGame(repoId: string): Promise<void> {
@@ -184,7 +196,7 @@ export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Prom
   goTo(step, fresh ? (questionsOf(step, answers)[0] ?? null) : firstQuestion(step, game));
 }
 
-/** After a demo: the next round, back in Build. */
+/** After a demo or a release: the next round, back in Build. */
 export async function buildNextPart(): Promise<void> {
   if (!(await changeGame({ again: true }))) return;
   const { game } = read();

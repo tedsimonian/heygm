@@ -520,7 +520,7 @@ export function CardPeeks({ count, style }: { count: number; style?: React.CSSPr
     background: "var(--acrylic-bg)",
     backdropFilter: "var(--acrylic-blur)",
     WebkitBackdropFilter: "var(--acrylic-blur)",
-    border: "1px solid var(--acrylic-border)",
+    border: "var(--acrylic-line) solid var(--acrylic-border)",
     borderBottom: "none",
     borderRadius: "var(--radius-l) var(--radius-l) 0 0",
     height: 14,

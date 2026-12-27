@@ -150,7 +150,6 @@ export const HomePrompt = memo(function HomePrompt({
   const inputText = useShellStore((s) => s.inputText);
   const setInputText = useShellStore((s) => s.setInputText);
   const setInputCaret = useShellStore((s) => s.setInputCaret);
-  const keystroke = useShellStore((s) => s.keystroke);
   const abandonRecording = useShellStore((s) => s.abandonRecording);
   const acceptRecording = useShellStore((s) => s.acceptRecording);
   const submit = useShellStore((s) => s.submit);
@@ -373,7 +372,6 @@ export const HomePrompt = memo(function HomePrompt({
           onScrollCard={scrollShownCard}
           replacing={replacing}
           onChange={(e) => setInputText(e.target.value)}
-          onKeystroke={keystroke}
           onAbandon={abandonRecording}
           onAccept={() => acceptRecording()}
           onSubmit={submit}

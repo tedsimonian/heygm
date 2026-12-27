@@ -36,7 +36,7 @@ describe("the account on an integration approval card", () => {
       account: "sam@studio.example",
     }).body;
     expect(body).toContain(
-      `<p>Your first mate wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
+      `<p>Your GM wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
     );
   });
 

@@ -1814,13 +1814,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Nie rozpoczęto jeszcze %2$ld kroku · twój pierwszy oficer nadal działa na komputerze %1$@</string>
+      <string>Nie rozpoczęto jeszcze %2$ld kroku · twój GM nadal działa na komputerze %1$@</string>
       <key>few</key>
-      <string>Nie rozpoczęto jeszcze %2$ld kroków · twój pierwszy oficer nadal działa na komputerze %1$@</string>
+      <string>Nie rozpoczęto jeszcze %2$ld kroków · twój GM nadal działa na komputerze %1$@</string>
       <key>many</key>
-      <string>Nie rozpoczęto jeszcze %2$ld kroków · twój pierwszy oficer nadal działa na komputerze %1$@</string>
+      <string>Nie rozpoczęto jeszcze %2$ld kroków · twój GM nadal działa na komputerze %1$@</string>
       <key>other</key>
-      <string>Nie rozpoczęto jeszcze %2$ld kroku · twój pierwszy oficer nadal działa na komputerze %1$@</string>
+      <string>Nie rozpoczęto jeszcze %2$ld kroku · twój GM nadal działa na komputerze %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1974,13 +1974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld naprawa nie doprowadziła do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</string>
+      <string>%1$ld naprawa nie doprowadziła do zaliczenia kontroli – twój GM zapyta cię, co robić</string>
       <key>few</key>
-      <string>%1$ld naprawy nie doprowadziły do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</string>
+      <string>%1$ld naprawy nie doprowadziły do zaliczenia kontroli – twój GM zapyta cię, co robić</string>
       <key>many</key>
-      <string>%1$ld napraw nie doprowadziło do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</string>
+      <string>%1$ld napraw nie doprowadziło do zaliczenia kontroli – twój GM zapyta cię, co robić</string>
       <key>other</key>
-      <string>%1$ld naprawy nie doprowadziło do zaliczenia kontroli – twój pierwszy oficer zapyta cię, co robić</string>
+      <string>%1$ld naprawy nie doprowadziło do zaliczenia kontroli – twój GM zapyta cię, co robić</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -3574,13 +3574,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Twój pierwszy oficer prosi o przeniesienie tego repozytorium. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
+      <string>Twój GM prosi o przeniesienie tego repozytorium. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
       <key>few</key>
-      <string>Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
+      <string>Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
       <key>many</key>
-      <string>Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
+      <string>Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
       <key>other</key>
-      <string>Twój pierwszy oficer prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
+      <string>Twój GM prosi o przeniesienie tych repozytoriów. Nic nie zostanie przeniesione, dopóki nie klikniesz „Zastosuj przeniesienie”.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4934,13 +4934,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się mniej więcej raz dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>few</key>
-      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>many</key>
-      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>other</key>
-      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy dziennie. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -4954,13 +4954,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$@ na godzinę.</string>
+      <string>Sprawdza co minutę i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej %2$@ na godzinę.</string>
       <key>few</key>
-      <string>Sprawdza co %1$ld minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$@ na godzinę.</string>
+      <string>Sprawdza co %1$ld minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej %2$@ na godzinę.</string>
       <key>many</key>
-      <string>Sprawdza co %1$ld minut i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$@ na godzinę.</string>
+      <string>Sprawdza co %1$ld minut i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej %2$@ na godzinę.</string>
       <key>other</key>
-      <string>Sprawdza co %1$ld minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura pierwszego oficera, najwyżej %2$@ na godzinę.</string>
+      <string>Sprawdza co %1$ld minuty i nie zużywa twojego limitu. Każda zmiana to jedna tura GM, najwyżej %2$@ na godzinę.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -4974,13 +4974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się mniej więcej raz w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>few</key>
-      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>many</key>
-      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
       <key>other</key>
-      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura pierwszego oficera, nawet gdy nic się nie zmieniło.</string>
+      <string>Uruchamia się około %1$ld razy w tygodniu. Każde uruchomienie to tura GM, nawet gdy nic się nie zmieniło.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -5594,13 +5594,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$@ przez to logowanie.</string>
+      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez to logowanie.</string>
       <key>few</key>
-      <string>Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
       <key>many</key>
-      <string>Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
       <key>other</key>
-      <string>Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6494,13 +6494,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Twój pierwszy oficer odpowiada przez %2$@, a jego model wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
+      <string>Twój GM odpowiada przez %2$@, a jego model wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
       <key>few</key>
-      <string>Twój pierwszy oficer odpowiada przez %2$@, a jego %1$ld modele wymagają jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
+      <string>Twój GM odpowiada przez %2$@, a jego %1$ld modele wymagają jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
       <key>many</key>
-      <string>Twój pierwszy oficer odpowiada przez %2$@, a jego %1$ld modeli wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
+      <string>Twój GM odpowiada przez %2$@, a jego %1$ld modeli wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
       <key>other</key>
-      <string>Twój pierwszy oficer odpowiada przez %2$@, a jego %1$ld modelu wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
+      <string>Twój GM odpowiada przez %2$@, a jego %1$ld modelu wymaga jednego nowego sprawdzenia. Sprawdzenie może zużyć płatne tokeny i wysyła tylko tekst testowy, nigdy twoją pracę.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -6541,6 +6541,46 @@
       <string>%1$ld czeka gdzie indziej</string>
       <key>other</key>
       <string>%1$ld czeka gdzie indziej</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzoną stronę.</string>
+      <key>few</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzone strony.</string>
+      <key>many</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonych stron.</string>
+      <key>other</key>
+      <string>Brak sprzeczności. Przeczytano %1$ld zatwierdzonej strony.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld rzecz czeka na twoją zgodę</string>
+      <key>few</key>
+      <string>%1$ld rzeczy czekają na twoją zgodę</string>
+      <key>many</key>
+      <string>%1$ld rzeczy czeka na twoją zgodę</string>
+      <key>other</key>
+      <string>%1$ld rzeczy czeka na twoją zgodę</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

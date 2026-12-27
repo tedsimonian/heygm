@@ -3,7 +3,7 @@
    The name stays plain text: no plate behind it, including while pointed at
    or focused, so the graph lines stay visible through the gap.
    A name fades in by opacity alone over --dur-med each time it shows: hidden
-   names are display: none, which replays the animation, and CrewOrbit
+   names are display: none, which replays the animation, and CrewStage
    replays it when a reroute renames the button. Under reduced motion it
    keeps an even --dur-fade, like the state word. Hiding is immediate. */
 .fm-crew-model-names {
@@ -17,7 +17,7 @@
 }
 .fm-crew-model-anchor {
   position: absolute;
-  left: 0; /* physical: the painter writes left-based orbit coordinates */
+  left: 0; /* physical: the painter writes left-based stage coordinates */
   top: 0;
 }
 .fm-crew-model-anchor:not([data-painted]) {

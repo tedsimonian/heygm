@@ -31,7 +31,7 @@ import {
   tabTargetOf,
   tabTaskOf,
 } from "../cards/taskTabs";
-import { crewOrbit } from "../character/crew/crewSignal";
+import { crewRoster } from "../character/crew/crewSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
 import { openGamePath } from "../game/gamePathStore";
@@ -482,9 +482,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "regions.right": (via) => {
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
   },
-  "computers.previous": () => crewOrbit().setPage(crewOrbit().page - 1),
+  "computers.previous": () => crewRoster().setPage(crewRoster().page - 1),
   "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
-  "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
+  "computers.next": () => crewRoster().setPage(crewRoster().page + 1),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
@@ -591,6 +591,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "story.open": () => useShellStore.getState().setView("story"),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),
@@ -950,9 +951,9 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
     computers: {
-      page: crewOrbit().page,
-      pages: crewOrbit().pages,
-      byProject: crewOrbit().byProject,
+      page: crewRoster().page,
+      pages: crewRoster().pages,
+      byProject: crewRoster().byProject,
     },
     projectFocus: { shown: projectFocus.state().shown, focus: projectFocus.state().focus },
     panelCommand: (id, recording) => panelCommandRefusal(pluginHost, id, recording),

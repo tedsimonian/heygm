@@ -263,7 +263,6 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:game:add-picture", () =>
           invoke("inf:game:add-picture", repoId, path, mine),
         ),
-      engineHere: (choice) => invoke("inf:game:engine-here", choice),
     },
     repos: {
       setup: (spec, accounts) =>
@@ -918,6 +917,21 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     },
     knowledge: {
       enabled: () => invoke("inf:knowledge:enabled"),
+    },
+    story: {
+      shelf: () => invoke("inf:story:shelf"),
+      book: (projectId) => invoke("inf:story:book", projectId),
+      saveOutline: (save) => invoke("inf:story:outline:save", save),
+      savePage: (save) => invoke("inf:story:page:save", save),
+      approve: (page) => invoke("inf:story:page:approve", page),
+      remove: (page) => invoke("inf:story:page:remove", page),
+      answerSuggestion: (answer) => invoke("inf:story:suggestion:answer", answer),
+      write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
+      check: (pageId) => invoke("inf:story:check", pageId),
+      sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
+      writer: () => invoke("inf:story:writer:get"),
+      setWriter: (model) => invoke("inf:story:writer:set", model),
+      onChange: (listener) => subscribe("inf:story:changed", () => listener()),
     },
     voice: {
       status: () => invoke("inf:voice:status"),

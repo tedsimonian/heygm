@@ -5,7 +5,6 @@ import type { TaskFactsInput } from "../src/shared/taskFacts.ts";
 import { taskPriorityMarkOf } from "../src/shared/taskPriority.ts";
 import type { TaskPlanItem } from "../src/shared/taskPlan.ts";
 import type { TaskDetail, TaskView } from "../src/shared/tasks.ts";
-import { BATCH_GATE } from "../src/shared/batchGate.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import type { PanelTaskBoard, PanelTaskRow } from "../src/shared/personal/contracts.ts";
 import { staleGeneratedFile } from "./github-errors.ts";
@@ -48,38 +47,13 @@ type BoardMoves = {
 };
 type BoardTiles = { boardLaneOf(task: PanelTaskRow): string | null };
 
-/** INF-1066: native drawing shares desktop geometry and tuning, not a web runtime.
- * The comparison traces are readings of the desktop's executable choreography. */
+/** The phone apps replay the desktop's own readings. Their scene of circling crew is the first version's: its data
+ * (PhoneSceneData, and the traces, seats, stars and fleets beside it) is kept as saved, and no longer made here. */
 const runner = await openModuleRunner();
 try {
   const character = join(REPO_ROOT, "src/renderer/src/character");
-  const { FM_STATES } = await runner.import<typeof import("../src/renderer/src/character/targets.ts")>(join(character, "targets.ts"));
-  const { EMOTE_DURATION_MS, FIDGET_DURATION_MS } = await runner.import<typeof import("../src/renderer/src/character/machine.ts")>(join(character, "machine.ts"));
-  const { CAPTAIN_LIGHT, GEM_WIRES, TIER_SOLIDS, WAIT_LIGHT } = await runner.import<typeof import("../src/renderer/src/character/crew/crewmate.ts")>(join(character, "crew/crewmate.ts"));
-  const { CROWDED_PLANES, GALAXY_ARM, GALAXY_DUST, GROWING_RING, LARGE_FLEET, MASSIVE_FLEET, formationRadius, planeRadius } = await runner.import<typeof import("../src/renderer/src/character/crew/orbitalPlanes.ts")>(join(character, "crew/orbitalPlanes.ts"));
-  const { FleetLook } = await runner.import<typeof import("../src/renderer/src/character/crew/largeFleet.ts")>(join(character, "crew/largeFleet.ts"));
-  const web = await runner.import<typeof import("../src/renderer/src/character/crew/crewWeb.ts")>(join(character, "crew/crewWeb.ts"));
-  const { CLUSTER_LAYOUT, ComputerOrbits } = await runner.import<typeof import("../src/renderer/src/character/crew/computers.ts")>(join(character, "crew/computers.ts"));
-  const { OUT_OF_FOCUS_LIGHT, lightFrame, restedLight } = await runner.import<typeof import("../src/renderer/src/character/crew/focusLight.ts")>(join(character, "crew/focusLight.ts"));
+  const { lightFrame, restedLight } = await runner.import<typeof import("../src/renderer/src/character/crew/focusLight.ts")>(join(character, "crew/focusLight.ts"));
   const { groupOf, groupPlanOf } = await runner.import<typeof import("../src/renderer/src/character/crew/crewGroups.ts")>(join(character, "crew/crewGroups.ts"));
-  const { ORION, BIG_DIPPER } = await runner.import<typeof import("../src/renderer/src/character/constellations.ts")>(join(character, "constellations.ts"));
-  const { SATURN } = await runner.import<typeof import("../src/renderer/src/character/saturn.ts")>(join(character, "saturn.ts"));
-  const { GALAXY } = await runner.import<typeof import("../src/renderer/src/character/galaxy.ts")>(join(character, "galaxy.ts"));
-  const { ALGOL } = await runner.import<typeof import("../src/renderer/src/character/algol.ts")>(join(character, "algol.ts"));
-  const { TRAVEL_PER_SECOND, WARP, WARP_LEAD, WARP_SCHEDULE, WARP_STARS, WARP_TRAVEL } = await runner.import<typeof import("../src/renderer/src/character/warp.ts")>(join(character, "warp.ts"));
-  const { WARP_RELEASE_MS } = await runner.import<typeof import("../src/renderer/src/character/crew/warp.ts")>(join(character, "crew/warp.ts"));
-  const supernova = await runner.import<typeof import("../src/renderer/src/character/supernova.ts")>(join(character, "supernova.ts"));
-  const { supernovaKick } = await runner.import<typeof import("../src/renderer/src/character/crew/supernova.ts")>(join(character, "crew/supernova.ts"));
-  const meteors = await runner.import<typeof import("../src/renderer/src/character/meteors.ts")>(join(character, "meteors.ts"));
-  const { CINCH, cinchFrame, cinchMotes } = await runner.import<typeof import("../src/renderer/src/character/cinch.ts")>(join(character, "cinch.ts"));
-  const { FLICKER_TUNING } = await runner.import<typeof import("../src/renderer/src/character/flicker.ts")>(join(character, "flicker.ts"));
-  const { CALM, CALM_REST } = await runner.import<typeof import("../src/renderer/src/character/calm.ts")>(join(character, "calm.ts"));
-  const { REPLY_EMOTES, replyFrame } = await runner.import<typeof import("../src/renderer/src/character/replies.ts")>(join(character, "replies.ts"));
-  const { CAPTAIN_BREATH_MS, CrewOrbit, DEFAULT_ORBIT, PLANES_GLYPH_PX, REMOTE_TRIP, WAIT_ARC_RATE } = await runner.import<typeof import("../src/renderer/src/character/crew/orbit.ts")>(join(character, "crew/orbit.ts"));
-  const { CORNERS, FIXED_STARS, JITTER, NARROW_STEP_DEG, REACH_DEG, RHO, ROOM_PX, STEP_DEG, skyPlaces } = await runner.import<typeof import("../src/renderer/src/character/crew/fixedStars.ts")>(join(character, "crew/fixedStars.ts"));
-  const { CONSTELLATION } = await runner.import<typeof import("../src/renderer/src/character/crew/constellation.ts")>(join(character, "crew/constellation.ts"));
-  const { FIRSTMATE_SESSION_ID } = await runner.import<typeof import("../src/shared/observe.ts")>(join(REPO_ROOT, "src/shared/observe.ts"));
-  const { DEPENDENCY_VISUAL } = await runner.import<typeof import("../src/shared/dependencyVisual.ts")>(join(REPO_ROOT, "src/shared/dependencyVisual.ts"));
   const { taskFactsOf } = await runner.import<typeof import("../src/shared/taskFacts.ts")>(join(REPO_ROOT, "src/shared/taskFacts.ts"));
   const { taskStatusLabel, taskStatusOf } = await runner.import<typeof import("../src/shared/taskPresentation.ts")>(join(REPO_ROOT, "src/shared/taskPresentation.ts"));
   const { checksFinishedAgo, checksSpanWords } = await runner.import<typeof import("../src/shared/checksSpan.ts")>(join(REPO_ROOT, "src/shared/checksSpan.ts"));
@@ -121,7 +95,6 @@ try {
     departureIndex: (shown: Array<{ id: string }>, unread: readonly string[], action: "depart", neighbours: readonly string[]) => number;
     neighboursOf: (ids: readonly string[], left: string) => string[];
   }>(join(REPO_ROOT, "src/renderer/src/app/stack.ts"));
-  const { satellitePhase } = await runner.import<typeof import("../src/renderer/src/character/crew/satellites.ts")>(join(character, "crew/satellites.ts"));
   const { heldFocus, holdsBack, pillShown, projectPillsOf, waitingElsewhere } = await runner.import<typeof import("../src/shared/projectFocus.ts")>(join(REPO_ROOT, "src/shared/projectFocus.ts"));
   const { workingLightOf } = await runner.import<typeof import("../src/shared/nowPanel.ts")>(join(REPO_ROOT, "src/shared/nowPanel.ts"));
   const { focusedKeyOf, linesInFocus } = await runner.import<typeof import("../src/panels/activity/feedRows.ts")>(join(REPO_ROOT, "src/panels/activity/feedRows.ts"));
@@ -130,34 +103,8 @@ try {
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
   const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const outputs = {
-    "ios/HeyGM/HeyGMApp/PhoneSceneData.generated.json": {
-      orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
-      firstmateID: FIRSTMATE_SESSION_ID, dependency: { ...DEPENDENCY_VISUAL, phase: satellitePhase(0, 1, 0, true) },
-      targets: FM_STATES, durations: EMOTE_DURATION_MS, fidgets: FIDGET_DURATION_MS,
-      solids: TIER_SOLIDS, gemWires: GEM_WIRES, planes: CROWDED_PLANES,
-      ring: { startRadiusPx: GROWING_RING.startRadiusPx, remoteShare: CLUSTER_LAYOUT.sizeShare, glyphPx: PLANES_GLYPH_PX,
-        remoteGlyphPx: CLUSTER_LAYOUT.crewGlyphPx, crowdedGlyphPx: CLUSTER_LAYOUT.crowdedGlyphPx, crowdedCrew: CLUSTER_LAYOUT.crowdedCrew }, constellations: { orion: ORION, dipper: BIG_DIPPER },
-      saturn: SATURN, galaxy: GALAXY, algol: ALGOL, flicker: FLICKER_TUNING, calm: { ...CALM, restOuter: CALM_REST[0], restInner: CALM_REST[1] }, cinch: CINCH, warp: warpData(), supernova: supernovaData(),
-      meteors: meteorsData(),
-      captain: { ...CAPTAIN_LIGHT, breathMs: CAPTAIN_BREATH_MS },
-      wait: { ...WAIT_LIGHT, arcRate: WAIT_ARC_RATE },
-      batch: BATCH_GATE,
-      focus: { outOfFocusLight: OUT_OF_FOCUS_LIGHT },
-      largeFleet: LARGE_FLEET,
-      massiveFleet: MASSIVE_FLEET,
-      fixedStars: { ...FIXED_STARS, corners: CORNERS, rho: RHO, jitter: JITTER, stepDeg: STEP_DEG, narrowStepDeg: NARROW_STEP_DEG, roomPx: ROOM_PX, reachDeg: REACH_DEG },
-    },
-    "ios/HeyGM/HeyGMTests/PhoneSceneTraces.generated.json": REPLY_EMOTES.flatMap((emote) =>
-      [0, 0.05, 0.15, 0.25, 0.4, 0.55, 0.7, 0.85, 1].map((progress) => ({ emote, progress, frame: replyFrame(emote, progress) }))),
-    "ios/HeyGM/HeyGMTests/PhoneCinchTraces.generated.json": cinchTraces(),
     "ios/HeyGM/HeyGMTests/PhoneFocusLight.generated.json": focusLightTraces(),
     "ios/HeyGM/HeyGMTests/PhoneCrewGroups.generated.json": crewGroupReadings(),
-    "ios/HeyGM/HeyGMTests/PhoneSupernovaTraces.generated.json": supernovaTraces(),
-    "ios/HeyGM/HeyGMTests/PhoneMeteorsTraces.generated.json": meteorsTraces(),
-    "ios/HeyGM/HeyGMTests/PhoneOrbitSeats.generated.json": orbitSeats(),
-    "ios/HeyGM/HeyGMTests/PhoneFixedStars.generated.json": fixedStarReadings(),
-    "ios/HeyGM/HeyGMTests/PhoneLargeFleet.generated.json": largeFleetReadings(),
-    "ios/HeyGM/HeyGMTests/PhoneCrewWeb.generated.json": crewWebReadings(),
     "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskFacts.generated.json": taskFactReadings(),
     "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskList.generated.json": taskListReadings(),
     "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/Fixtures/PhoneTaskRecord.generated.json": taskRecordReadings(),
@@ -313,7 +260,7 @@ try {
     }) };
   }
   /**
-   * Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"): the desktop's own groups for rosters across
+   * Grouping the crew animation (docs/crew-stage.md, "Grouping the crew"): the desktop's own groups for rosters across
    * the captain's answers - one project of the person's own with crew sits with the first mate, the built-in projects
    * always do, no grouping seats every crewmate in reach with the first mate, an away computer's crew stay in its frozen
    * group - for the phone's port to replay.
@@ -353,112 +300,6 @@ try {
         plan, groups: plan ? Object.fromEntries(crew.map((cm) => [cm.id, groupOf(plan, input, cm)])) : null,
       };
     }) };
-  }
-  /** INF-3011: the desktop cinch's frames and motes through a shortening that runs and one only heard ending, for the phone's to replay. */
-  function cinchTraces() {
-    const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
-    const spans: Array<number | null> = [null, 4300, 0];
-    return spans.flatMap((endedAt) => [0, 120, 450, 899, 900, 1500, 2100, 3300, 4300, 4700, 5100, 5390, 1000, 1700].map((t) => {
-      const frame = cinchFrame(t, endedAt);
-      const flight = frame ? cinchMotes(frame) : null;
-      return {
-        endedAt, t,
-        frame: frame && { phase: frame.phase, k: fixed(frame.k), vis: fixed(frame.vis), lift: fixed(frame.lift), holdS: fixed(frame.holdS), u: fixed(frame.u) },
-        motes: flight?.motes.map((mote) => ({ slot: mote.slot, u: fixed(mote.u) })) ?? [], arrival: fixed(flight?.arrival ?? 0),
-      };
-    }));
-  }
-  /** INF-1755: the warps' settings, schedule, travel and the very stars the desktop draws, only the ones it reads. */
-  function warpData() {
-    const fixed = (n: number) => Math.round(n * 1e6) / 1e6;
-    const stars = (list: Array<[number, number, number]>, count: number) => list.slice(0, count).map((s) => s.map(fixed));
-    return { ...WARP, travelPerSecond: TRAVEL_PER_SECOND, releaseMs: WARP_RELEASE_MS, schedule: WARP_SCHEDULE, lead: WARP_LEAD,
-      travel: Array.from(WARP_TRAVEL, fixed), head: stars(WARP_STARS.head, WARP.stars), side: stars(WARP_STARS.side, Math.ceil(WARP.stars * 0.6)),
-      inner: stars(WARP_STARS.inner, WARP_STARS.inner.length) };
-  }
-  /** The supernova fidget's settings, schedule and tables: every spark, ray, shard and flight the desktop draws. */
-  function supernovaData() {
-    const fixed = (n: number) => Math.round(n * 1e6) / 1e6;
-    const { SUPERNOVA, SN_SCHEDULE, SN_SPARKS, SN_RAYS, SN_SHARDS, SN_FLING } = supernova;
-    return { ...SUPERNOVA, releaseMs: WARP_RELEASE_MS, schedule: SN_SCHEDULE,
-      sparks: SN_SPARKS.map((k) => [k.a, k.f, k.near, k.size, k.alpha, k.big ? 1 : 0, k.glint ? 1 : 0].map(fixed)),
-      rays: SN_RAYS.map((r) => [r.a, r.len, r.alpha, r.width].map(fixed)),
-      shards: SN_SHARDS.map((h) => [h.a, h.r, h.spin, h.turn, h.half, h.alpha].map(fixed)),
-      // The flights stay whole: the phone replays the vertices to the desktop's own digits.
-      fling: SN_FLING.map((v) => [v.far, v.delay]) };
-  }
-  /** The desktop supernova's curves, eyes, vertices and crew kick through one fidget, for the phone's to replay. */
-  function supernovaTraces() {
-    const fixed = (n: number) => Math.round(n * 1e9) / 1e9;
-    const { snCollapse, snFront, snFade, snFlash, snPulsar, supernovaBody, supernovaEyes, placeSupernovaVertices } = supernova;
-    const rank = [3, 4, 0, 1, 7, 5, 15, 2, 9, 11, 13, 12, 8, 10, 14, 6];
-    const c = 100, R = 27;
-    return [0, 0.04, 0.1, 0.18, 0.2, 0.21, 0.22, 0.24, 0.3, 0.4, 0.55, 0.7, 0.76, 0.85, 0.93, 0.97, 1].map((et) => {
-      const pts = Array.from({ length: 16 }, (_, i) => [c + Math.cos(i * 0.4) * R, c + Math.sin(i * 0.7) * R, 1, 0] as [number, number, number, number]);
-      const progress = new Float64Array(16);
-      const dots = { scale: new Float64Array(16).fill(1), white: new Float64Array(16) };
-      const trails = placeSupernovaVertices(et, rank, pts, c, R, 3.5, progress, dots);
-      const frame = { et, t: 3.5, release: 1, coreR: 81, heat: 0 };
-      const body = supernovaBody(et), eyes = supernovaEyes(et);
-      return {
-        et, collapse: fixed(snCollapse(et)), front: fixed(snFront(et)), fade: fixed(snFade(et)), flash: fixed(snFlash(et)), pulsar: fixed(snPulsar(et)),
-        body: [body.squeeze, body.spin, body.glow].map(fixed), eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide, eyes.gather].map(fixed),
-        rank, points: pts.map((p) => [p[0], p[1]].map(fixed)), progress: Array.from(progress, fixed),
-        scale: Array.from(dots.scale, fixed), white: Array.from(dots.white, fixed), trails: trails.length,
-        kick: [0, 60, 120, 180, 240].map((d) => fixed(supernovaKick(d, frame))),
-      };
-    });
-  }
-  /** The meteor fidgets' settings, schedule and tables: every meteor, piece, star and grain of dust the desktop draws. */
-  function meteorsData() {
-    const { METEORS, METEOR_SCHEDULE, STORM_DIR, FIREBALL_PATH, SHOWER_METEORS, STORM_METEORS, FIREBALL_HERALDS, FIREBALL_FRAGMENTS,
-      FIREBALL_BURST, METEOR_STARS, FIREBALL_DUST } = meteors;
-    // The desktop builds its tables on a grid every machine agrees on (meteors.ts), so they go over as they are and
-    // the phone replays their lights to the desktop's own digits.
-    const meteor = (m: (typeof SHOWER_METEORS)[number]) =>
-      [m.x0, m.y0, m.ux, m.uy, m.L, m.t0, m.life, m.lifeF, m.mag, m.w, m.flare, m.linger, m.near ? 1 : 0];
-    const piece = (f: (typeof FIREBALL_FRAGMENTS)[number]) => [f.u, f.v, f.drag, f.side, f.life, f.w, f.a, f.turn];
-    return { shower: METEORS.shower, storm: METEORS.storm, fireball: METEORS.fireball, stars: METEORS.stars, crewLight: METEORS.crewLight,
-      reachPx: METEORS.reachPx, releaseMs: WARP_RELEASE_MS,
-      schedule: Object.fromEntries(Object.entries(METEOR_SCHEDULE).filter(([, value]) => typeof value === "number")),
-      flares: METEOR_SCHEDULE.flares, stormDir: STORM_DIR, path: FIREBALL_PATH,
-      showerMeteors: SHOWER_METEORS.map(meteor), stormMeteors: STORM_METEORS.map(meteor), heralds: FIREBALL_HERALDS.map(meteor),
-      fragments: FIREBALL_FRAGMENTS.map(piece), burst: FIREBALL_BURST.map(piece), skyStars: METEOR_STARS.map((s) => [s.x, s.y, s.m]),
-      dust: FIREBALL_DUST };
-  }
-  /** The desktop meteor fidgets' carriage, eyes, lights, storm points and crew light through each fidget, for the phone's to replay. */
-  function meteorsTraces() {
-    // Seven places: Math.exp and its kin differ in their last bits between machines, and a finer grid would let
-    // that cross a step on some of these readings; the replay compares to six.
-    const fixed = (n: number) => Math.round(n * 1e7) / 1e7;
-    const { meteorBody, meteorEyes, meteorLights, meteorLitAt, placeStormVertices, stormFlights, stormLanded } = meteors;
-    const rank = [3, 4, 0, 1, 7, 5, 15, 2, 9, 11, 13, 12, 8, 10, 14, 6];
-    const c = 140, R = 75.6;
-    const home = new Float64Array(32);
-    // On the grid the tables use, so every machine reads the same points.
-    for (let i = 0; i < 16; i++) { home[2 * i] = fixed(Math.cos(i * 0.4) * R * 0.8); home[2 * i + 1] = fixed(Math.sin(i * 0.7) * R * 0.8); }
-    const crew: Array<[number, number]> = [[0, 0], [110, -40], [-150, 60], [40, 180], [-90, -200], [220, 90]];
-    return (["shower", "storm", "fireball"] as const).flatMap((variant) =>
-      [0, 0.03, 0.08, 0.12, 0.2, 0.3, 0.4, 0.5, 0.53, 0.56, 0.6, 0.65, 0.7, 0.72, 0.75, 0.8, 0.84, 0.88, 0.9, 0.93, 0.97, 1].map((et) => {
-        const flights = variant === "storm" ? stormFlights(et, rank, home) : [];
-        const sky = meteorLights(variant, et, flights);
-        const landed = variant === "storm" ? stormLanded(et, rank, home) : null;
-        const body = meteorBody(variant, et), eyes = meteorEyes(variant, et, sky.watch, landed, R);
-        const pts = Array.from({ length: 16 }, (_, i) => [c + (home[2 * i] ?? 0), c + (home[2 * i + 1] ?? 0)]);
-        const progress = new Float64Array(16), placed = new Float64Array(32);
-        const dots = { scale: new Float64Array(16).fill(1), fade: new Float64Array(16).fill(1), white: new Float64Array(16) };
-        const glints = variant === "storm" ? placeStormVertices(et, rank, pts, c, progress, dots, placed).length : 0;
-        return {
-          variant, et, rank, home: Array.from(home),
-          body: [body.hush, body.spin, body.follow, body.wish].map(fixed),
-          eyes: [eyes.look[0], eyes.look[1], eyes.lid, eyes.wide, eyes.happy].map(fixed),
-          watch: [sky.watch.x, sky.watch.y, sky.watch.v].map(fixed), lights: sky.lights.length,
-          lit: crew.map(([x, y]) => fixed(meteorLitAt(sky.lights, x, y))),
-          flights: flights.map((f) => [f.i, f.x, f.y, f.dn].map(fixed)),
-          progress: Array.from(progress, fixed), scale: Array.from(dots.scale, fixed), fade: Array.from(dots.fade, fixed),
-          white: Array.from(dots.white, fixed), glints,
-        };
-      }));
   }
   /** INF-1926: the desktop crew summary's own facts and words for rows in each state it reads, for the phone's sheet to replay. */
   function taskFactReadings() {
@@ -1195,170 +1036,6 @@ try {
     ];
     const drops = effects.map(([name, read]) => ({ name, key: "INF-3201", effects: read, ask: dropAskOf("INF-3201", read) }));
     return { readings, drops };
-  }
-  /** INF-3634: the desktop's fixed stars - the constellation's places over the orbits a crew fills, and where a settled
-   * stage hangs the pinned crew - for the phone to replay. */
-  function fixedStarReadings() {
-    const round = (n: number) => Math.round(n * 1e6) / 1e6;
-    /** The occupied orbits for `n` crew, at the radius their idle crew sit at, as the orbit hands them to the stars. */
-    const orbitsFor = (n: number) => {
-      const counts = CROWDED_PLANES.map(() => 0);
-      for (let i = 0; i < n; i++) {
-        const open = counts.findIndex((c, plane) => c < (CROWDED_PLANES[plane]?.capacity ?? 0));
-        const plane = open >= 0 ? open : counts.indexOf(Math.min(...counts));
-        counts[plane] = (counts[plane] ?? 0) + 1;
-      }
-      return { counts, orbits: counts.flatMap((c, plane) => (c > 0 ? [{ plane, radius: planeRadius(plane, counts) * (1 + DEFAULT_ORBIT.idleOffset) }] : [])) };
-    };
-    const places = [1, 5, 8, 11, 24, 30, 48, 60].flatMap((crew) => [1, 2, 3, 7, 12, 24].map((count) => {
-      const { orbits } = orbitsFor(crew);
-      const sky = skyPlaces(count, orbits);
-      return { crew, count, orbits: orbits.map((o) => ({ plane: o.plane, radius: round(o.radius) })),
-        points: sky.points.map((p) => [round(p.x), round(p.y)]), joins: sky.joins };
-    }));
-    const stages = ([[6, ["crew-3", "crew-1"]], [8, ["crew-5"]], [12, ["crew-2", "crew-9", "crew-4", "crew-11"]], [30, ["crew-27", "crew-1", "crew-14"]]] as const).map(([crew, pinned]) => {
-      const orbit = new CrewOrbit(0, { ...DEFAULT_ORBIT }, () => 0.5, "adaptive");
-      for (let i = 1; i <= crew; i++) orbit.spawn(`crew-${i}`, "idle", 0, true);
-      orbit.settleBootRoster(0);
-      orbit.setPinned(pinned);
-      const frame = orbit.update(16, true);
-      const stars = Object.fromEntries(frame.crew.filter((c) => (c.star ?? 0) > 0).map((c) => [c.id, [round(c.x), round(c.y)]]));
-      return { crew, pinned, stars, joins: (frame.starJoins ?? []).map((j) => [j.fromId, j.toId]) };
-    });
-    return { places, stages };
-  }
-  /**
-   * INF-10492's pick C, the large fleet's galaxy: the desktop's arm table, star dust, glyph sizes and switch,
-   * for the phone's twin (PhoneLargeFleet.swift) to read back.
-   */
-  function largeFleetReadings() {
-    const round = (n: number) => Math.round(n * 1e6) / 1e6;
-    const drawn = (c: { size: number; depth: number }) => round(c.size / (0.84 + 0.32 * c.depth));
-    const counts = [48, 49, 72, 96, 144];
-    const home = Object.fromEntries(counts.map((n) => {
-      const orbit = new CrewOrbit(0, undefined, () => 0.5, "adaptive");
-      for (let i = 0; i < n; i++) orbit.spawn(`crew-${i}`, "working", 0, true);
-      orbit.settleBootRoster(0);
-      const crew = orbit.update(0, true).crew;
-      return [n, CROWDED_PLANES.map((_, plane) => drawn(crew.find((c) => c.plane === plane) ?? { size: 0, depth: 0 }))];
-    }));
-    const cluster = Object.fromEntries(counts.map((n) => {
-      const model = new ComputerOrbits(0, () => 0.5);
-      model.configure([{ id: "studio", kind: "work", name: "Studio", pairedAt: 1, inReach: true }]);
-      for (let i = 0; i < n; i++) { model.setPlacement(`crew-${i}`, "studio"); model.spawn(`crew-${i}`, "working", 0, true); }
-      model.settleBootRoster(0);
-      const crew = model.update(0, true).crew.filter((c) => c.computerId === "studio");
-      return [n, CROWDED_PLANES.map((_, plane) => drawn(crew.find((c) => c.plane === plane) ?? { size: 0, depth: 0 }))];
-    }));
-    // The switch over a crossing: the glide in from the moment it may start, then back.
-    const look = new FleetLook({ px: PLANES_GLYPH_PX, share: 1 });
-    look.step(48, false, 0, true);
-    const switching: number[][] = [];
-    for (const [count, landing, at] of [[49, true, 0], [49, false, 100], [49, false, 475], [49, false, 850], [49, false, 1225], [49, false, 1600],
-      [48, false, 2000], [48, false, 2150], [48, false, 2300], [48, false, 2600], [48, false, 2700]] as const) {
-      look.step(count, landing, at, false);
-      switching.push([count, landing ? 1 : 0, at, round(look.blend), round(look.shimmer)]);
-    }
-    return {
-      arm: { length: round(GALAXY_ARM.length), turnAt: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1].map((along) => [along, round(GALAXY_ARM.turnAt(along))]) },
-      dust: GALAXY_DUST.slice(0, 8).map((m) => [m.arm, round(m.u), round(m.turn), round(m.offsetPx), round(m.sizePx), round(m.alpha), round(m.twinkle), round(m.tint)]),
-      home,
-      cluster,
-      switching,
-    };
-  }
-  /**
-   * INF-16390's approved plan, the massive fleet's crew web: the desktop's seeds, places, links, projection and
-   * switch, and the home stage at 96 and 97 crew, for the phone's twin (PhoneCrewWeb) to read back.
-   */
-  function crewWebReadings() {
-    const round = (n: number) => Math.round(n * 1e6) / 1e6;
-    const keys = ["crew-1", "crew-42", "task-7f3a", "mark:program"];
-    const seeds = keys.map((key) => {
-      const seed = web.seedOf(key);
-      return [key, seed, round(web.unit(seed, 11)), round(web.unit(seed, 15)), round(web.gauss(seed, 13)), round(web.gauss(seed, 17))];
-    });
-    // Realistic boards: a few projects of uneven size, a handful the board does not name, and some crew circling
-    // another or riding a program, who take no links.
-    const fleet = (n: number) => Array.from({ length: n }, (_, i) => {
-      const r = web.unit(i, 3);
-      const project = r < 0.34 ? "atlas" : r < 0.58 ? "beacon" : r < 0.78 ? "comet" : r < 0.94 ? "drift" : "";
-      return { key: `crew-${i}`, project, linked: web.unit(i, 4) >= 0.06, working: web.unit(i, 5) < 0.3 };
-    });
-    const layouts = [97, 180, 320].map((n) => {
-      const members = fleet(n);
-      const places = web.webPlaces(members);
-      return {
-        members: members.map((m) => [m.key, m.project, m.linked ? 1 : 0]),
-        places: Object.fromEntries([...places].map(([key, p]) => [key, [round(p.x), round(p.y), round(p.h)]])),
-        links: web.webLinks(members, places).map((e) => [e.a, e.b, e.kind]),
-      };
-    });
-    const samples: [number, number, number, number, number][] = [[120, -40, 10, 0, 0], [-80, 150, -20, 1.3, 0], [190, 0, 24, -2.1, 0.5], [0, -200, 0, 0.4, 1]];
-    const projection = samples.map(([x, y, h, turn, flatten]) => {
-      const p = web.projectWeb({ x, y, h }, turn, flatten);
-      return [x, y, h, turn, flatten, round(p.x), round(p.y), round(p.z)];
-    });
-    // The switch over a crossing upward that waits for the newcomer to land, then back.
-    const look = new web.CrewWeb();
-    look.step(96, 96, null, 0, true);
-    const switching: number[][] = [];
-    for (const [count, landed, at] of [[97, 96, 0], [97, 96, 400], [97, 97, 950], [97, 97, 1400], [97, 97, 1940], [97, 97, 2400], [97, 97, 2750],
-      [96, 96, 3000], [96, 96, 3300], [96, 96, 3600], [97, 97, 4000], [97, 97, 4990], [97, 97, 5800]] as const) {
-      look.step(count, landed, null, at, false);
-      switching.push([count, landed, at, round(look.blend)]);
-    }
-    const home = Object.fromEntries([96, 97].map((n) => {
-      const orbit = new CrewOrbit(0, undefined, () => 0.5, "adaptive");
-      for (let i = 0; i < n; i++) orbit.spawn(`crew-${i}`, "working", 0, true);
-      orbit.settleBootRoster(0);
-      const frame = orbit.update(0, true);
-      return [n, { web: round(frame.web?.blend ?? 0), links: frame.web?.links.length ?? 0 }];
-    }));
-    return { seeds, layouts, projection, switching, home };
-  }
-  /** INF-1325: the desktop's own seat choices through arrivals and departures, for the phone to replay. */
-  function orbitSeats() {
-    type Step = { arrive?: string[]; leave?: string[]; program?: { id: string; parts: string[] }; read?: boolean };
-    const range = (prefix: string, from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${from + i}`);
-    // Every step is replayed; these arrivals, and every other step, are read back.
-    const read = new Set([1, 2, 3, 9, 23, 24, 25, 26, 47, 48, 49, 50, 59, 60]);
-    const grow = range("crew-", 1, 60).map((id, i) => ({ arrive: [id], read: read.has(i + 1) }));
-    const sequences: Record<string, Step[]> = {
-      // Growth to two full orbits and past them, a first-orbit departure above its seats, refills
-      // from the second orbit below them, the second orbit closing, and a new start from empty.
-      ring: [...grow, { leave: ["crew-3"] }, ...range("crew-", 4, 12).map((id) => ({ leave: [id] })),
-        { leave: range("crew-", 25, 50) }, { leave: ["crew-51"] }, { leave: ["crew-60"] },
-        { leave: [...range("crew-", 1, 2), ...range("crew-", 13, 24), ...range("crew-", 52, 59)] },
-        ...range("crew-", 61, 63).map((id) => ({ arrive: [id] }))],
-      // A program's ring takes a seat on the first orbit among the crew, and each part keeps one.
-      program: [...range("crew-", 1, 5).map((id) => ({ arrive: [id] })),
-        { arrive: ["part-1"], program: { id: "program", parts: ["part-1"] } }, { arrive: ["crew-6"], program: { id: "program", parts: ["part-1"] } },
-        { arrive: ["part-2"], program: { id: "program", parts: ["part-1", "part-2"] } }, { leave: ["crew-2"], program: { id: "program", parts: ["part-1", "part-2"] } },
-        { leave: ["part-1", "part-2"] }],
-    };
-    const round = (n: number) => Math.round(n * 1e6) / 1e6;
-    return Object.fromEntries(Object.entries(sequences).map(([name, steps]) => {
-      const orbit = new CrewOrbit(0, undefined, () => 0.5, "adaptive");
-      let now = 0, present = new Set<string>(), program: Step["program"];
-      return [name, steps.map((step) => {
-        now += 1000;
-        for (const id of step.leave ?? []) { orbit.leave(id, "home", now); present.delete(id); }
-        for (const id of step.arrive ?? []) { orbit.spawn(id, "working", now); present.add(id); }
-        const parts = (step.program ?? program)?.parts ?? [];
-        if (step.program || program) orbit.setPrograms([{ id: (step.program ?? program)!.id, state: step.program ? "live" : "done",
-          parts: parts.map((id) => ({ id, parents: [], state: present.has(id) ? "live" : "done" as const })) }], now);
-        program = step.program;
-        const frame = orbit.update(now, true);
-        const { read, ...change } = step;
-        if (read === false) return change;
-        const crew = Object.fromEntries(frame.crew.filter((c) => !parts.includes(c.id)).map((c) => [c.id, [c.plane, round(c.x), round(c.y)]]));
-        const marks = Object.fromEntries(frame.programs.filter((p) => p.alpha > 0).map((p) => [p.id, [round(p.x), round(p.y)]]));
-        // Past 48 crew the formation's edge is the galaxy's outer rim.
-        const outer = formationRadius(present.size);
-        return { ...change, crew, marks, outer: round(outer) };
-      })];
-    }));
   }
   for (const [file, data] of Object.entries(outputs)) {
     const path = join(REPO_ROOT, file);

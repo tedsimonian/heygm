@@ -218,7 +218,7 @@ export class ObserveService {
       summary: {
         id: FIRSTMATE_SESSION_ID,
         kind: "orchestrator",
-        title: "First mate",
+        title: "GM",
         taskId: FIRSTMATE_SESSION_ID,
         repo: null,
         model,

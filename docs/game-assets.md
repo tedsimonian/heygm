@@ -55,6 +55,13 @@ An animated move's record can hold `timing`: when it starts, when it hits and wh
 A record keeps `refusals`, each reason the person said no to a try at that piece, and a new file under the same name keeps them.
 A music track's record can hold `mood`, one of the moods in `sound.md`.
 
+## The lineup
+
+`lineup <name> <name> ...` draws sprites as plain shapes in one flat color, side by side at play size, so two things that differ only in color look the same.
+It writes a picture to the task's evidence folder, where a card can show it, and names pairs whose shapes nearly match, mirrored ones included.
+The match ignores size and small detail, so it is advice for the eye and refuses nothing.
+It reads the first frame of a sprite sheet, and it does not read 3D models.
+
 ## Bringing in a pack
 
 A person can hand over files they already have, such as a folder of packs they bought.

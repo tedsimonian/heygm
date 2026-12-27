@@ -316,11 +316,11 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
   function offerCard(h: Harness) {
     const id = h.supervisor.addFirstmateCard({
       title: "Keep this for future work?",
-      body: "<p>Keep this instruction for your first mate only?</p>",
+      body: "<p>Keep this instruction for your GM only?</p>",
       actions: [
         { id: "just-this-time", label: "Just this time", declines: true },
         { id: "keep-other", label: "Keep everywhere" },
-        { id: "keep", label: "Keep for your first mate only", default: true },
+        { id: "keep", label: "Keep for your GM only", default: true },
       ],
     });
     const reaches: Record<string, string> = { keep: "captain", "keep-other": "everywhere" };

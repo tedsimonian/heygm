@@ -20,18 +20,22 @@ import { CheckMark } from "./CheckMark";
 import {
   askAbout,
   buildNextPart,
+  canOpenStep,
+  closeMap,
   finishStep,
   goTo,
   leavePath,
   openGame,
   openGameStep,
+  openMap,
   showGames,
   startGame,
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
-import { CHECK_WORDS, PART_WORDS, STEP_WORDS } from "./gameWords";
+import { CHECK_WORDS, LIVE_ASKS, PART_WORDS, STEP_WORDS, stateWord } from "./gameWords";
 import { Question } from "./Question";
+import { StepMap } from "./StepMap";
 import "./gamePath.css";
 
 /**
@@ -42,11 +46,16 @@ import "./gamePath.css";
 export function GamePath() {
   const game = useGamePath((s) => s.game);
   const place = useGamePath((s) => s.place);
+  const map = useGamePath((s) => s.map);
   const error = useGamePath((s) => s.error);
   useEffect(() => leavePath, []);
   // The keyboard starts at the new question, and a screen reader reads it.
   const heading = useRef<HTMLHeadingElement>(null);
-  const where = game ? `${game.repoId}/${place.step}/${place.question}` : "games";
+  const where = !game
+    ? "games"
+    : map
+      ? `${game.repoId}/map`
+      : `${game.repoId}/${place.step}/${place.question}`;
   const shown = useRef("");
   useEffect(() => {
     if (shown.current === where) return;
@@ -60,8 +69,10 @@ export function GamePath() {
         <section className="fm-game-panel" aria-live="off">
           {!game ? (
             <Games heading={heading} />
+          ) : map ? (
+            <StepMap game={game} heading={heading} />
           ) : !isOpenStep(place.step) ? (
-            <WholeGame heading={heading} />
+            <AfterRelease heading={heading} />
           ) : place.question === null ? (
             <StepEnd step={place.step} heading={heading} />
           ) : (
@@ -118,18 +129,11 @@ function PartLine({
 function StepBar() {
   const game = useGamePath((s) => s.game);
   const at = useGamePath((s) => s.place.step);
+  const map = useGamePath((s) => s.map);
   if (!game) return null;
   const { journey } = game;
   const said = (id: PathStepId) => {
-    const state = stateOf(journey, id);
-    const word =
-      state === "passed"
-        ? m.gameStateDone()
-        : state === "skipped"
-          ? m.gameStateSkipped()
-          : state === "needs-a-look"
-            ? m.gameStateLook()
-            : null;
+    const word = stateWord(stateOf(journey, id));
     return word ? `${STEP_WORDS[id]()}, ${word}` : STEP_WORDS[id]();
   };
   return (
@@ -139,7 +143,7 @@ function StepBar() {
       </button>
       <ol className="fm-game-steps">
         {PATH_STEPS.map((id, index) => {
-          const open = isOpenStep(id) || stateOf(journey, id) !== "not-started";
+          const open = canOpenStep(id, journey);
           return (
             <li key={id}>
               <button
@@ -171,6 +175,15 @@ function StepBar() {
           total: formatNumber(PATH_STEPS.length),
         })}
       </span>
+      <Button
+        variant="secondary"
+        size="sm"
+        data-game-map=""
+        aria-expanded={map}
+        onClick={map ? closeMap : openMap}
+      >
+        {map ? m.gameMapHide() : m.gameMapShow()}
+      </Button>
     </nav>
   );
 }
@@ -331,38 +344,49 @@ function StepEnd({ step, heading }: { step: OpenStepId; heading: HeadingRef }) {
   );
 }
 
-/** After the last demo: the game so far, and the way on with HeyGM. */
-function WholeGame({ heading }: { heading: HeadingRef }) {
+/** New Game+: the released game, and the work that comes back again and again. */
+function AfterRelease({ heading }: { heading: HeadingRef }) {
   const game = useGamePath((s) => s.game);
+  const busy = useGamePath((s) => s.busy);
   if (!game) return null;
   const { folder, journey, ownPages, kept } = game;
   return (
     <>
       <h1 ref={heading} tabIndex={-1} className="fm-game-title">
-        {m.gamePolishTitle()}
+        {STEP_WORDS.live()}
       </h1>
       {journey.answers.pitch && <p className="fm-game-pitch">{journey.answers.pitch}</p>}
-      <p className="fm-game-why">{m.gamePolishWhy()}</p>
-      <p className="fm-game-part" data-game-last-step="">
-        <span>{STEP_WORDS.live()}</span>
-        <span>{m.gameLiveWhy()}</span>
-      </p>
+      <p className="fm-game-why">{m.gameLiveWhy()}</p>
+      <div className="fm-game-options" data-columns="3">
+        {LIVE_ASKS.map(({ id, button, draft }) => (
+          <button
+            key={id}
+            type="button"
+            className="fm-game-option"
+            data-game-ask={id}
+            onClick={() => askAbout(draft({ name: journey.name, folder }))}
+          >
+            {button()}
+          </button>
+        ))}
+      </div>
       <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
       {ownPages.length > 0 && (
         <p className="fm-game-small">{m.gameOwnPages({ pages: ownPages.join(", ") })}</p>
       )}
       {!kept && <p className="fm-game-small">{m.gameNotKept()}</p>}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => goTo("demo", null)}>
+        <Button variant="ghost" size="lg" onClick={() => goTo("release", null)}>
           {m.gameBack()}
         </Button>
         <span className="fm-game-grow" />
         <Button
           size="lg"
-          data-game-ask="polish"
-          onClick={() => askAbout(m.gameDraftPolish({ name: journey.name, folder }))}
+          pending={busy}
+          data-game-next-part=""
+          onClick={() => void buildNextPart()}
         >
-          {m.gamePolishAsk()}
+          {m.gameLiveNewPart()}
         </Button>
       </div>
     </>

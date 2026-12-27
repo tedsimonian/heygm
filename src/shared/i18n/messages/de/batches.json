@@ -244,7 +244,7 @@
   "batchesPanelWhoFixRunningFailed": "Die Überprüfungen laufen erneut mit der Korrektur von {key}, und einige sind schon fehlgeschlagen.",
   "batchesPanelWhoFixing": "{key} hat eine Korrektur erstellt. Sie kommt in dieses Bündel und die Überprüfungen laufen erneut.",
   "batchesPanelWhoNoWay": "Die Einstellungen deines Projekts erlauben diese Art des Zusammenführens nicht.",
-  "batchesPanelWhoNone": "Niemand korrigiert dieses Bündel. Dein Erster Offizier wurde beim Anhalten informiert.",
+  "batchesPanelWhoNone": "Niemand korrigiert dieses Bündel. Dein GM wurde beim Anhalten informiert.",
   "batchesPanelWhoOwn": "{key} korrigiert die eigene Änderung. Du musst nichts tun.",
   "batchesPanelWhoPassed": "Die fehlgeschlagene Überprüfung hat beim erneuten Lauf bestanden. Das Bündel wird beim nächsten Prüfen der App zusammengeführt. Du musst nichts tun.",
   "batchesPanelWhoPassedRunning": {

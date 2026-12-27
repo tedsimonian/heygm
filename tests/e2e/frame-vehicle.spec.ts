@@ -108,7 +108,7 @@ test("serves the template over app-frame: with its own hash-pinned CSP, containe
       fetchBlocked,
       imgBlocked,
       injectedScriptRan,
-      uiFontLoaded: loaded("Space Grotesk"),
+      uiFontLoaded: loaded("Onest"),
       monoFontLoaded: loaded("JetBrains Mono"),
       href: location.href,
       sessions,

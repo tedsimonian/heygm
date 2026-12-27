@@ -5,6 +5,7 @@ import { acceptedValidation } from "@shared/liveValidation";
 import { localPresentation } from "@shared/presentationDestination";
 import { deliveryForRecord } from "@shared/repos";
 import { appTool } from "../axi/appToolWords";
+import type { GameChecks } from "../factory/gameChecks";
 import {
   type Forge,
   type ForgeChange,
@@ -24,7 +25,7 @@ import { carryTakenOverReview } from "./takeoverCarry";
 /**
  * The steps show_merge_card walks, in their fixed order (INF-3717 piece 2):
  * the crewmate's commit, story words and push, the review and live proof at
- * this version, the pull request open and its story published and read
+ * this version, HeyGM's own checks of a game (docs/game-map.md), the pull request open and its story published and read
  * back, the checks passed, no open work the task waits on, then the card.
  * `sign-in` stands wherever a read of where the project lives needs the
  * captain's sign-in.
@@ -34,6 +35,7 @@ export type MergeCardStep =
   | "story"
   | "push"
   | "proof"
+  | "game"
   | "pull"
   | "publish"
   | "checks"
@@ -110,6 +112,7 @@ export class MergeCardSteps {
   constructor(
     private readonly context: ChangeContext,
     private readonly publication: ChangePublication,
+    private readonly games?: Pick<GameChecks, "step">,
   ) {}
 
   async walk(taskId: string, given?: StagedChangePresentation): Promise<MergeCardWalk> {
@@ -445,6 +448,10 @@ export class MergeCardSteps {
         );
       }
     }
+    // The game's own checks, run by the app at this version (docs/game-map.md).
+    const game = await this.games?.step(taskId, head);
+    if (game && "missing" in game) return stop("game", game.missing, game.by);
+    if (game?.did) did.push(game.did);
     const title = newest.title;
     if (local || !forge || !branch) return { did, ready: { revision: shown, title, head } };
 

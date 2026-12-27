@@ -21,7 +21,7 @@
   "localYesCliUpdateAllowed": "سُمح لـ {device} بتحديث HeyGM هنا من {from} إلى {to}، لهذه المرة فقط.",
   "localYesCliUpdateHow": "شغّل allow --update متبوعًا باسم الجهاز للسماح بهذا التحديث وحده.",
   "localYesCliWhich": "تطلب عدة أجهزة موافقة هنا: {devices}.",
-  "localYesControl": "التحكم في نائب القبطان على هذا الحاسوب",
+  "localYesControl": "التحكم في GM على هذا الحاسوب",
   "localYesDevice": "الجهاز",
   "localYesFiles": "نسخ ملفات من هذا الحاسوب",
   "localYesFor": "المدة",

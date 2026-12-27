@@ -12,8 +12,7 @@ import {
 const mate = (id: string, status: "working" | "idle", over: Partial<StateWordCrew> = {}) => ({
   id,
   status,
-  phase: "orbiting" as const,
-  work: status === "working" ? 1 : 0,
+  phase: "landed" as const,
   ...over,
 });
 
@@ -22,7 +21,6 @@ const base: Omit<StateWordInput, "now"> = {
   taught: { working: false, idle: false },
   visible: true,
   summaryOf: null,
-  reducedMotion: false,
 };
 
 function run(
@@ -95,11 +93,7 @@ describe("a state word", () => {
     expect(gone.taught).toEqual([]);
   });
 
-  it("waits for the blend to settle and never shows on a spawning crewmate", () => {
-    const warming = run(NO_STATE_WORD, 0, 3000, () => ({
-      crew: [mate("a", "working", { work: 0.5 })],
-    }));
-    expect(warming.view).toBeNull();
+  it("never shows on a spawning crewmate", () => {
     const spawning = run(NO_STATE_WORD, 0, 3000, () => ({
       crew: [mate("a", "working", { phase: "spawning" })],
     }));
@@ -143,13 +137,5 @@ describe("a state word", () => {
       taught: { working: true, idle: false },
     }));
     expect(second.taught).toEqual(["idle"]);
-  });
-
-  it("settles by state alone under reduced motion", () => {
-    const still = run(NO_STATE_WORD, 0, 8000, () => ({
-      crew: [mate("a", "working", { work: 0.2 })],
-      reducedMotion: true,
-    }));
-    expect(still.taught).toEqual(["working"]);
   });
 });

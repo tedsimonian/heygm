@@ -342,7 +342,11 @@ export class Scheduler {
         this.listen(record, false, reading, listeners);
         continue;
       }
-      if (record.state !== "enabled" || record.nextFire > now) continue;
+      if (record.state !== "enabled") continue;
+      if (record.nextFire > now) {
+        this.pullBack(record, now);
+        continue;
+      }
       if (record.source && this.options.fileRuleReady?.(record) === false) continue;
       if (record.id === HEARTBEAT_RULE_ID && record.runbook?.key) {
         this.beat(record, now, options.catchUp === true);
@@ -381,6 +385,16 @@ export class Scheduler {
           ),
       );
     }
+  }
+
+  /**
+   * A recurring rule never waits past its next time counted from now: one that does was planned
+   * while this computer's clock was ahead, and would stay silent for as long as it was.
+   */
+  private pullBack(record: ScheduleRecord, now: number): void {
+    if (record.spec.kind === "once" || record.card || record.task) return;
+    const next = computeNextFire(record.spec, now);
+    if (record.nextFire > next) this.options.store.setNextFire(record.id, next);
   }
 
   /**

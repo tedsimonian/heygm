@@ -252,7 +252,7 @@ describe("CrewSupervisor", () => {
       await tick();
       h.specs[0]?.onCard?.({
         title: "The notice is renamed",
-        body: "<p>The notice now reads Your first mate has not answered your message.</p>",
+        body: "<p>The notice now reads Your GM has not answered your message.</p>",
         actions: [
           { id: "read", label: "I read the outcome", default: true },
           { id: "question", label: "Explain further" },
@@ -292,7 +292,7 @@ describe("CrewSupervisor", () => {
       const h = await idleTask();
       await h.supervisor.steer.steerCrewmate(h.taskId, "Show the final outcome for me to read.");
       await tick();
-      const words = "The notice now reads Your first mate has not answered your message.";
+      const words = "The notice now reads Your GM has not answered your message.";
       h.specs[0]?.onCard?.({
         title: "The notice is renamed",
         body: `<p>${words}</p>`,

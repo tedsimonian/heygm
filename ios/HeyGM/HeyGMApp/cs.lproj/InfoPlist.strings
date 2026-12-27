@@ -2,5 +2,5 @@
 "NSCameraUsageDescription" = "HeyGM naskenuje kód, který otevřete v sekci „Zařízení“ na svém počítači, aby se k němu tento telefon mohl připojit, a pořizuje fotky, které přidáte k odpovědi.";
 "NSFaceIDUsageDescription" = "HeyGM požádá o Face ID před každým použitím vašich tajných údajů, které z tohoto zařízení povolíte.";
 "NSLocalNetworkUsageDescription" = "HeyGM ve vaší síti najde váš počítač a čte jeho karty a Aktivitu. Při připojení přes adresu zde také vypíše počítače, které přijímají přihlášení přes SSH.";
-"NSMicrophoneUsageDescription" = "Během hovoru s vaším prvním důstojníkem posílá HeyGM to, co říkáte, do vašeho počítače a odtud zvolenému modelu živého hlasu.";
+"NSMicrophoneUsageDescription" = "Během hovoru s vaším GM posílá HeyGM to, co říkáte, do vašeho počítače a odtud zvolenému modelu živého hlasu.";
 "NSPhotoLibraryAddUsageDescription" = "HeyGM uloží obrázek nebo video ze souboru karty do vašich Fotek, když to zvolíte.";

@@ -106,8 +106,8 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
-import type { EngineChoice, GameWay } from "./game/answers";
-import type { EngineHere, GameListing, GameView, PathChange } from "./game/path";
+import type { GameWay } from "./game/answers";
+import type { GameListing, GameView, PathChange } from "./game/path";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -221,6 +221,7 @@ import type {
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
 import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
+import type { StoryApi } from "./story/storyApi";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
 import type { TagSuggestionRequest, TagSuggestionResult } from "./tagSuggestion";
@@ -516,8 +517,6 @@ export type FirstmateApi = {
     change: (repoId: string, change: PathChange) => Promise<GameView>;
     /** Copies a picture on this computer into the game; `mine` when it is the person's own work. */
     addPicture: (repoId: string, path: string, mine: boolean) => Promise<GameView>;
-    /** Whether an engine is on the first mate's computer; it starts nothing. */
-    engineHere: (choice: EngineChoice) => Promise<EngineHere>;
   };
   repos: {
     setup: (spec: RepoSetupSpec, accounts?: ProjectAccountRef[]) => Promise<RepoSetupResult>;
@@ -1412,6 +1411,7 @@ export type FirstmateApi = {
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
   };
+  story: StoryApi;
   voice: {
     status: () => Promise<VoiceStatus>;
     ensureModel: () => Promise<{ ok: true }>;

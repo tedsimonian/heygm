@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "../../src/shared/feed";
 import { scratchDir } from "../helpers/scratchDirs";
-import { firstmateClipDrawn, waitForFirstmateIdle } from "./crew";
+import { nextFrame, waitForFirstmateIdle } from "./crew";
 import { DICTATION_KEY } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
@@ -53,10 +53,9 @@ for (const theme of themes) {
         "data-screen-label",
         "Listening",
       );
-      await expect(page.getByRole("img", { name: "First mate - listening" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "GM - listening" })).toBeVisible();
       await expect(page.getByRole("img", { name: "Live voice level" })).toBeVisible();
-      // The tesseract has morphed into the listening rings before the shot.
-      await firstmateClipDrawn(page, "attend");
+      await nextFrame(page);
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-listening.png`) });
       await page.keyboard.up(DICTATION_KEY);
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
@@ -98,10 +97,10 @@ for (const theme of themes) {
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} refactor the auth middleware`);
       await input.press("Enter");
-      await expect(page.getByRole("img", { name: "First mate - working" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "GM - working" })).toBeVisible();
       const key = await taskKey(page, "refactor the auth middleware");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
-      // Crew work is not a task card and does not animate the tesseract.
+      // Crew work is not a task card and does not animate the GM.
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
         "data-screen-label",
         "Null state",
@@ -109,10 +108,10 @@ for (const theme of themes) {
       await expect(
         reportLine(page, key).filter({ hasText: reportSummary(MOCK_COMPLETION_TEXT) }),
       ).toBeVisible({ timeout: 20_000 });
-      await expect(page.getByRole("img", { name: "First mate - idle" })).toBeVisible({
+      await expect(page.getByRole("img", { name: "GM - idle" })).toBeVisible({
         timeout: 20_000,
       });
-      await firstmateClipDrawn(page, "settle");
+      await nextFrame(page);
       await page.screenshot({ path: test.info().outputPath(`${theme.name}-idle.png`) });
     });
 

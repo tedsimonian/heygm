@@ -1177,7 +1177,7 @@ describe("a builder's report while its work still runs returns nothing to its re
           at: ctx.at,
         });
       });
-      await env.builderReports("call", "The captain allowed the temporary branch.");
+      await env.builderReports("call", "The user allowed the temporary branch.");
       expect(env.rereads()).toHaveLength(3);
       await read();
 

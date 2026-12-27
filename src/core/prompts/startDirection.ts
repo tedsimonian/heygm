@@ -36,5 +36,5 @@ export const START_DIRECTION_UNSET =
 export function startDirectionCrewWords(direction: { id: string; item?: string }): string {
   const named = `d:${direction.id}${direction.item ? ` item ${direction.item}` : ""}`;
   // i18n-exempt: served to the crewmate, never shown to a person
-  return `Your task merges by itself under the captain's standing direction ${named}, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it. The app also holds the card when that direction's risk rule or the merge offer says to ask.`;
+  return `Your task merges by itself under the captain's standing direction ${named}, set as it started. When your finished change falls under an exception that direction names, or outside what it covers, such as a weakened test or a change in behavior, declare asks_first on the merge effect citing it. The app also holds the card when that direction's risk rule or the merge offer says to ask or cannot tell.`;
 }

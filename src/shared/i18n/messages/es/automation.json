@@ -11,7 +11,7 @@
   "automationDaysWeekends": "Los fines de semana",
   "automationEventsSkipped": "Eventos omitidos",
   "automationKeptOffer": "La automatización ahora responde a «{offer}» con «{choice}», sin tarjeta - {rule}",
-  "automationLooksFailing": "Cada consulta de eventos nuevos falla desde {since}, así que no llega nada nuevo a tu primer oficial. Vuelve a funcionar sola en cuanto una consulta salga bien.",
+  "automationLooksFailing": "Cada consulta de eventos nuevos falla desde {since}, así que no llega nada nuevo a tu GM. Vuelve a funcionar sola en cuanto una consulta salga bien.",
   "automationLooksFailingAnswer": "La respuesta más reciente: {reason}",
   "automationNotesCarried": "Las notas de la automatización \"{rule}\" cambiaron después de entregarse a esta tarea; las líneas que añadió y que faltan en las notas más nuevas pasan a la siguiente tarea de esa automatización",
   "automationPanelActiveCount": {
@@ -47,7 +47,7 @@
     "other": "{count} eventos, {date}"
   },
   "automationRunSkippedState": "Omitido",
-  "automationScreenedNote": "No se envió a tu primer oficial: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.",
+  "automationScreenedNote": "No se envió a tu GM: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.",
   "automationStartedTask": "Iniciada al responder a la automatización «{name}»",
   "automationStartedTaskUnnamed": "Iniciada al responder a una automatización",
   "automationStateCompleted": "Hecha",
@@ -56,7 +56,7 @@
   "automationStateFailing": "Con fallos",
   "automationStatePaused": "En pausa",
   "automationWaitsFor": "Solo si",
-  "automationWaitsForNote": "Tu primer oficial solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu primer oficial y sigue en el historial de esta automatización.",
+  "automationWaitsForNote": "Tu GM solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu GM y sigue en el historial de esta automatización.",
   "automationWaitsForPlaceholder": "Cada evento",
   "automationWhenDaily": "Todos los días a las {times}",
   "automationWhenEventUnknown": "Cuando pasa algo en una integración que ahora no está conectada",

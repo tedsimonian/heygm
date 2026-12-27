@@ -177,7 +177,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(checks(installer.jobs.installed)).toHaveLength(1);
   for (const reuse of ["", "reviewed declaration"]) {
     const inputs = { reuse };
-    const github = { repository: "tedsimonian/heygm", ref: "refs/heads/inf/rehearsal" };
+    const github = { repository: "tedsimonian/heygm-archive", ref: "refs/heads/inf/rehearsal" };
     expect(selected(installer.jobs.build, { inputs, github })).toBe(!reuse);
     expect(
       selected(installer.jobs.installed, {
@@ -228,7 +228,7 @@ it("selects only the complete installed checks for reuse, without a signing job"
   expect(selected(gate, { needs })).toBe(true);
   const ref = workflowValue(gate?.with?.ref ?? "", { needs });
   expect(ref).toBe(source);
-  const workflow_ref = `${github.repository}/.github/upstream-workflows/release.yml@refs/heads/main`;
+  const workflow_ref = `${github.repository}/.github/workflows/release.yml@refs/heads/main`;
   expect(
     selected(installer.jobs.build, {
       github: { ...github, sha: "newer main", workflow_ref },

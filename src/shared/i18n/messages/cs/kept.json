@@ -36,7 +36,7 @@
   "keptRepairBuilderBack": "Vlastní konverzace jeho člena posádky se kvůli vašim zprávám znovu spustila.",
   "keptRepairOpenedBuilder": "Zatímco vaše schválená změna čekala na sloučení, byla potřeba oprava, takže se na ní spustila nová konverzace člena posádky na úrovni, na které pracoval její člen posádky.",
   "keptRepairOpenedNormal": "Zatímco vaše schválená změna čekala na sloučení, byla potřeba oprava, takže se na ní spustila nová konverzace člena posádky na úrovni „Běžná“.",
-  "keptRestingEnded": "Vaše schválená změna čeká na sloučení, takže se její člen posádky zatím zastavil. Znovu se spustí kvůli opravě, nebo až mu napíšete vy nebo první důstojník.",
+  "keptRestingEnded": "Vaše schválená změna čeká na sloučení, takže se její člen posádky zatím zastavil. Znovu se spustí kvůli opravě, nebo až mu napíšete vy nebo GM.",
   "keptRestingNewsBaseEnded": "schválení změny, na které staví, skončilo",
   "keptRestingNewsChecks": "její kontroly stále běží",
   "keptRestingNewsDependencyClosed": "úkol {task}, na který čekala, se uzavřel",

@@ -24,8 +24,8 @@
   "projectsMoveApply": "Verschiebung anwenden",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Dein erster Offizier möchte dieses Repository verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.",
-    "other": "Dein erster Offizier möchte diese Repositorys verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst."
+    "one": "Dein GM möchte dieses Repository verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst.",
+    "other": "Dein GM möchte diese Repositorys verschieben. Nichts wird verschoben, bis du auf „Verschiebung anwenden“ klickst."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -94,7 +94,7 @@
   "projectsPickerSelectShown": "Alle angezeigten auswählen",
   "projectsPickerSelected": "Ausgewählte Projekte",
   "projectsSetupBatchAdd": "Projekte hinzufügen",
-  "projectsSetupBatchLead": "Dein erster Offizier möchte diese Projekte hinzufügen. Entferne das Häkchen bei allen, die du überspringen möchtest, oder öffne eine Zeile, um ihre Einstellungen zu ändern. Nichts ändert sich, bis du auf „Projekte hinzufügen“ klickst.",
+  "projectsSetupBatchLead": "Dein GM möchte diese Projekte hinzufügen. Entferne das Häkchen bei allen, die du überspringen möchtest, oder öffne eine Zeile, um ihre Einstellungen zu ändern. Nichts ändert sich, bis du auf „Projekte hinzufügen“ klickst.",
   "projectsSetupBatchListLegend": "Hinzuzufügende Projekte",
   "projectsSetupBatchSuggested": "Vorgeschlagen",
   "projectsSetupBatchTitle": {
@@ -102,7 +102,7 @@
     "one": "{count} Projekt hinzufügen?",
     "other": "{count} Projekte hinzufügen?"
   },
-  "projectsSetupBatchWork": "Sobald sie hinzugefügt sind, beginnt dein erster Offizier mit dieser Arbeit: {work}",
+  "projectsSetupBatchWork": "Sobald sie hinzugefügt sind, beginnt dein GM mit dieser Arbeit: {work}",
   "projectsSetupDeliveryDirectPr": "Pull Requests",
   "projectsSetupDeliveryLocalOnly": "Lokal zusammengeführt",
   "projectsSetupDeliveryQueuePr": "Gebündelte Pull Requests",

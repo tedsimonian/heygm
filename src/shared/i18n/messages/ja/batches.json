@@ -226,7 +226,7 @@
   "batchesPanelWhoFixRunningFailed": "{key} の修正を含めてチェックを再実行中で、すでに一部が失敗しています。",
   "batchesPanelWhoFixing": "{key} が修正しました。このバッチに加わり、チェックが再実行されます。",
   "batchesPanelWhoNoWay": "プロジェクトのマージ設定で、このマージ方法が許可されていません。",
-  "batchesPanelWhoNone": "このバッチを修正している人はいません。保留時に一等航海士へ伝えました。",
+  "batchesPanelWhoNone": "このバッチを修正している人はいません。保留時にGMへ伝えました。",
   "batchesPanelWhoOwn": "{key} が自身の変更を修正しています。あなたの操作は不要です。",
   "batchesPanelWhoPassed": "失敗したチェックは再実行で通過しました。アプリの次回確認でマージされます。あなたの操作は不要です。",
   "batchesPanelWhoPassedRunning": {

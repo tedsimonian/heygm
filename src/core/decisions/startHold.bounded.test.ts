@@ -1,23 +1,26 @@
 /**
- * INF-15301's approved plan, part start-merge-setting, the captain's pick
- * "Set at start; only a named exception or risk rule holds it": the merge
- * offer's hold decision for a task the first mate set at its start to merge
- * by itself under one direction. The offer holds when that direction no
- * longer stands as cited, its kept risk reading is missing or unsure, the
- * change's declared ratings fall outside its merge rule or inside its ask
- * rule, or the merge question answered ask naming it; an unsure, none,
- * abstained or failed answer, or an ask naming another direction, holds
- * nothing. The gate, the batch and the dispatch read the decision through
+ * The merge offer's hold decision for a task the first mate set at its start
+ * to merge by itself under one direction. It merges only when that direction
+ * still stands as cited, its kept risk reading is clear, the change's declared
+ * ratings pass its rule, and the merge question chose that this direction
+ * covers the change. Everything else asks the person, an unsure or none choice
+ * and an ask naming another direction included: the maintainer's rule is to
+ * always ask when nothing the person said before permits it.
+ * The gate, the batch and the dispatch read the decision through
  * `answerAsks`, which settleOwners.startSetMerge.test.ts drives end to end.
  *
  * A bounded check: every declared rating on every dimension (3^7, and none
  * declared), every reading the reading question can keep or not keep, every
- * kind of answer and every way the cited direction can stand or not.
+ * choice and every way the cited direction can stand or not.
  */
 import { RISK_DIMENSIONS, type RiskDeclaration, type RiskLevel } from "@shared/cards";
-import type { DecisionAnswer } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { type MergeDirection, type RadarReading, startHold } from "./mergeQuestion";
+import {
+  type MergeChoice,
+  type MergeDirection,
+  type RadarReading,
+  startHold,
+} from "./mergeQuestion";
 
 const CITED = { id: "d-meter-fixes", revision: 3 };
 const WORDS =
@@ -51,15 +54,13 @@ const READINGS: (RadarReading | undefined)[] = [
   ...RISK_DIMENSIONS.map((dimension) => `ask-high-${dimension}` as const),
 ];
 
-const ANSWERS: (Pick<DecisionAnswer, "outcome" | "value"> | undefined)[] = [
-  undefined,
-  { outcome: "answered", value: `merge:d:${CITED.id}` },
-  { outcome: "answered", value: `ask:d:${CITED.id}` },
-  { outcome: "answered", value: "ask:d:d-other" },
-  { outcome: "answered", value: "none" },
-  { outcome: "answered", value: "unsure" },
-  { outcome: "abstained", value: "unsure" },
-  { outcome: "failed", value: "unsure" },
+const CHOICES: MergeChoice[] = [
+  `merge:d:${CITED.id}`,
+  "merge:d:d-other",
+  `ask:d:${CITED.id}`,
+  "ask:d:d-other",
+  "none",
+  "unsure",
 ];
 
 const STANDS: MergeDirection = {
@@ -97,34 +98,36 @@ function ruleHolds(reading: RadarReading, risk: RiskDeclaration | undefined): bo
   }
 }
 
-it("holds a start-set merge only for the cited direction's own exception or risk rule, for every rating, reading, answer and direction", () => {
+it("merges a start-set task only when its cited direction is chosen to cover the change and no rule of it asks, for every rating, reading, choice and direction", () => {
   let cases = 0;
   for (const risk of declarations())
     for (const reading of READINGS)
-      for (const answer of ANSWERS)
+      for (const choice of CHOICES)
         for (const [state, current] of DIRECTIONS) {
           const expected =
             state !== "stands" ||
             reading === undefined ||
             reading === "unsure" ||
             ruleHolds(reading, risk) ||
-            (answer?.outcome === "answered" && answer.value === `ask:d:${CITED.id}`);
-          const held = startHold(CITED, current, reading, answer, risk) !== undefined;
+            choice !== `merge:d:${CITED.id}`;
+          const held = startHold(CITED, current, reading, choice, risk) !== undefined;
           if (held !== expected)
-            expect(held, JSON.stringify({ risk, reading, answer, state })).toBe(expected);
+            expect(held, JSON.stringify({ risk, reading, choice, state })).toBe(expected);
           cases++;
         }
-  expect(cases).toBe((LEVELS.length ** RISK_DIMENSIONS.length + 1) * 14 * 8 * 5);
+  expect(cases).toBe((LEVELS.length ** RISK_DIMENSIONS.length + 1) * 14 * 6 * 5);
 });
 
-it("names why it holds: the direction moved, an unclear reading, its risk rule, or the question's ask", () => {
+it("names why it holds: the direction moved, an unclear reading, its risk rule, the question's ask, or no clear yes", () => {
   const allLow = Object.fromEntries(
     RISK_DIMENSIONS.map((dimension) => [dimension, { level: "low", why: "declared" }]),
   ) as RiskDeclaration;
-  const askCited = { outcome: "answered" as const, value: `ask:d:${CITED.id}` };
-  expect(startHold(CITED, undefined, "none", undefined, allLow)).toBe("changed");
-  expect(startHold(CITED, STANDS, "unsure", undefined, allLow)).toBe("unread");
-  expect(startHold(CITED, STANDS, "merge-all-low", undefined, undefined)).toBe("risk");
-  expect(startHold(CITED, STANDS, "none", askCited, allLow)).toBe("ask");
-  expect(startHold(CITED, STANDS, "merge-all-low", undefined, allLow)).toBeUndefined();
+  const covers = `merge:d:${CITED.id}` as const;
+  expect(startHold(CITED, undefined, "none", covers, allLow)).toBe("changed");
+  expect(startHold(CITED, STANDS, "unsure", covers, allLow)).toBe("unread");
+  expect(startHold(CITED, STANDS, "merge-all-low", covers, undefined)).toBe("risk");
+  expect(startHold(CITED, STANDS, "none", `ask:d:${CITED.id}`, allLow)).toBe("ask");
+  expect(startHold(CITED, STANDS, "none", "unsure", allLow)).toBe("unsure");
+  expect(startHold(CITED, STANDS, "none", "none", allLow)).toBe("unsure");
+  expect(startHold(CITED, STANDS, "merge-all-low", covers, allLow)).toBeUndefined();
 });

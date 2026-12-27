@@ -1,6 +1,5 @@
 import { HERE } from "@shared/deviceNames";
 import { currentLanguage } from "@shared/i18n/current";
-import { formatNumber } from "@shared/i18n/format";
 import { ownLanguageName, SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { loadLanguage } from "@shared/i18n/load";
 import * as m from "@shared/i18n/messages.generated";
@@ -14,7 +13,6 @@ import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
 import { useShellStore } from "../app/store";
-import { CREW_NAMES_UP_TO } from "../character/crew/orbitalPlanes";
 import { Button, GroupedPills, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
@@ -269,9 +267,7 @@ export function AppearanceTab() {
           id="crew-labels"
           error={errorFor("crewLabels")}
           title={m.settingsAppearanceCrewLabels()}
-          description={m.settingsAppearanceCrewLabelsDescription({
-            count: formatNumber(CREW_NAMES_UP_TO),
-          })}
+          description={m.settingsAppearanceCrewLabelsDescription()}
           control={
             <GroupedPills
               name={m.settingsAppearanceCrewLabels()}

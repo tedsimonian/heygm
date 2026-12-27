@@ -1,7 +1,7 @@
 export interface CrewmateProps {
-  /** working = accent color, energetic spin; idle = dim, near-still. Rendered as a 3D tetrahedron — deliberately simpler than the Firstmate. */
+  /** working = a play mark in the working color; idle = two rest bars in the quiet accent. Drawn as a still game cartridge. */
   status?: "working" | "idle";
-  /** Canvas size in px. Default 28. Crewmates stay small — never a focal point. */
+  /** Size in px. Default 28. Crewmates stay small — never a focal point. */
   size?: number;
   style?: React.CSSProperties;
 }

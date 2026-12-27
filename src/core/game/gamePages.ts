@@ -1,6 +1,5 @@
+import { engineNameOf, isEngineId } from "@shared/engines";
 import type { EngineChoice } from "@shared/game/answers";
-import { ENGINES } from "@shared/game/engineFacts";
-import { isEngineId } from "@shared/game/engineRules";
 import type { Journey, OpenStepId } from "@shared/game/path";
 
 /**
@@ -92,6 +91,34 @@ const PLAYED = {
   not_yet: "nobody has played it yet",
 };
 // i18n-exempt: pages the crew reads, written in English
+const WHOLE = {
+  yes: "yes, somebody played all of it",
+  change: "played, and something must change first",
+  not_yet: "nobody has played all of it yet",
+};
+// i18n-exempt: pages the crew reads, written in English
+const COMFORT = {
+  captions: "text on screen for every sound that matters",
+  buttons: "buttons the player can change",
+  text: "bigger text",
+  colors: "nothing shown by color alone",
+};
+// i18n-exempt: pages the crew reads, written in English
+const STORE = {
+  itch: "itch.io",
+  steam: "Steam",
+  epic: "Epic Games Store",
+  googlePlay: "Google Play",
+  console: "a console store",
+  website: "their own website",
+};
+// i18n-exempt: pages the crew reads, written in English
+const SAFETY = {
+  crash: "crash reports that ask the player first",
+  feedback: "one clear place for feedback",
+  version: "a version number players see, with each version's files kept",
+};
+// i18n-exempt: pages the crew reads, written in English
 const OPEN = "_Not answered yet._";
 
 function page(title: string, rows: readonly (readonly [string, string | undefined])[]): string {
@@ -107,7 +134,7 @@ export function engineName(choice: EngineChoice): string {
   // i18n-exempt: a page the crew reads, written in English
   if (choice.kind === "none") return "no engine, plain code";
   if (choice.kind === "other") return choice.name;
-  return isEngineId(choice.id) ? ENGINES[choice.id].name : choice.id;
+  return isEngineId(choice.id) ? engineNameOf(choice.id) : choice.id;
 }
 
 /** One line, so a person's words never open a heading or a list of their own. */
@@ -195,6 +222,34 @@ export function gamePages(journey: Journey): Record<string, string> {
       ["Way of working", a.work && WORK[a.work]],
       ["Language they know", a.language === "none" ? "none" : a.language],
       ["Create, run, test, take pictures, measure speed, export", "untested"],
+    ]);
+  if (due("release.md", "polish", a.comfort))
+    // i18n-exempt: a page the crew reads, written in English
+    pages["release.md"] = page(`${line(journey.name)}: release`, [
+      [
+        "Build in, to help more people play",
+        list(
+          a.comfort?.map((id) => COMFORT[id]),
+          "nothing extra",
+        ),
+      ],
+      ["The whole game plays well", WHOLE[a.wholeGame ?? "not_yet"]],
+      [
+        "Where people get it",
+        list(
+          a.stores?.map((id) => STORE[id]),
+          "not decided yet",
+        ),
+      ],
+      [
+        "The person says these are ready",
+        list(
+          a.safe?.map((id) => SAFETY[id]),
+          "none yet",
+        ),
+      ],
+      ["Released", a.released === "yes" ? "yes" : "not yet"],
+      ["Who publishes", "the person, always; never publish, post or send anything for them"],
     ]);
   return pages;
 }

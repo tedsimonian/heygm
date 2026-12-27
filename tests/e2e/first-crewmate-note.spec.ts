@@ -143,11 +143,10 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       const body = cardBody(page, FIRST_CREWMATE_TITLE);
       await expect(body.locator('[data-part="now"]')).toBeVisible();
       await expect(body.locator('[data-part="later"]')).toBeVisible();
-      // The send-off stage draws the first mate between a crew layer behind
-      // it and one in front, the crewmate on one of them at a time, and the
-      // Now panel's crewmate is live in place of its still.
-      await expect(body.locator('[data-inf-stage="sendoff"] canvas')).toHaveCount(3);
-      await expectLiveStage(body.locator('[data-inf-stage="sendoff"]'), 2);
+      // The send-off stage draws the console and the cartridge that leaves it,
+      // and the Now panel's cartridge is live in place of its still.
+      await expect(body.locator('[data-inf-stage="sendoff"] canvas')).toHaveCount(1);
+      await expectLiveStage(body.locator('[data-inf-stage="sendoff"]'), 1);
       await expectLiveStage(body.locator('[data-inf-stage="crewmate"]'), 1);
       await expect(body.locator("[data-inf-stage-still]")).toBeHidden();
       await stageAtRest(page);

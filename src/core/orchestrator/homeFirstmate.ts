@@ -38,6 +38,7 @@ import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
+import type { StoryService } from "../story/storyService";
 import type { KeptJobs } from "../tasks/keptJobs";
 import type { TaskService } from "../tasks/taskService";
 import type { ProjectChanges } from "../workspace/projectChanges";
@@ -102,6 +103,7 @@ export function startHomeFirstmate({
   tasks,
   batches,
   knowledge,
+  story,
   agentSql,
   scheduler,
   keptJobs,
@@ -168,6 +170,7 @@ export function startHomeFirstmate({
   /** The batch record's one writer, which records a held batch's repair. */
   batches: Pick<Batches, "markRepair">;
   knowledge: KnowledgeService;
+  story: StoryService;
   agentSql: AgentSql;
   scheduler: Scheduler;
   /** The jobs kept running past their task's close, which keep the Automation panel shown. */
@@ -279,6 +282,7 @@ export function startHomeFirstmate({
     supervisor,
     tasks,
     knowledge,
+    story,
     agentSql,
     scheduler,
     broadcastEvent,

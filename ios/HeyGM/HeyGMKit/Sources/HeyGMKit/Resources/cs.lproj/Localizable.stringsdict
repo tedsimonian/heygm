@@ -1814,13 +1814,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld další krok nezahájen · váš první důstojník dál běží na počítači %1$@</string>
+      <string>%2$ld další krok nezahájen · váš GM dál běží na počítači %1$@</string>
       <key>few</key>
-      <string>%2$ld další kroky nezahájeny · váš první důstojník dál běží na počítači %1$@</string>
+      <string>%2$ld další kroky nezahájeny · váš GM dál běží na počítači %1$@</string>
       <key>many</key>
-      <string>%2$ld dalšího kroku nezahájeno · váš první důstojník dál běží na počítači %1$@</string>
+      <string>%2$ld dalšího kroku nezahájeno · váš GM dál běží na počítači %1$@</string>
       <key>other</key>
-      <string>%2$ld dalších kroků nezahájeno · váš první důstojník dál běží na počítači %1$@</string>
+      <string>%2$ld dalších kroků nezahájeno · váš GM dál běží na počítači %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1974,13 +1974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Po %1$ld pokusu o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</string>
+      <string>Po %1$ld pokusu o opravu kontroly stále neprošly – váš GM se vás zeptá, co dál</string>
       <key>few</key>
-      <string>Po %1$ld pokusech o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</string>
+      <string>Po %1$ld pokusech o opravu kontroly stále neprošly – váš GM se vás zeptá, co dál</string>
       <key>many</key>
-      <string>Po %1$ld pokusu o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</string>
+      <string>Po %1$ld pokusu o opravu kontroly stále neprošly – váš GM se vás zeptá, co dál</string>
       <key>other</key>
-      <string>Po %1$ld pokusech o opravu kontroly stále neprošly – váš první důstojník se vás zeptá, co dál</string>
+      <string>Po %1$ld pokusech o opravu kontroly stále neprošly – váš GM se vás zeptá, co dál</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -3574,13 +3574,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Váš první důstojník žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
+      <string>Váš GM žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
       <key>few</key>
-      <string>Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
+      <string>Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
       <key>many</key>
-      <string>Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
+      <string>Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
       <key>other</key>
-      <string>Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
+      <string>Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4934,13 +4934,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Běží asi jednou denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi jednou denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>few</key>
-      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>many</key>
-      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>other</key>
-      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát denně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -4954,13 +4954,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <string>Kontroluje každou minutu a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš %2$@ za hodinu.</string>
       <key>few</key>
-      <string>Kontroluje každé %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <string>Kontroluje každé %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš %2$@ za hodinu.</string>
       <key>many</key>
-      <string>Kontroluje každých %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <string>Kontroluje každých %1$ld minuty a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš %2$@ za hodinu.</string>
       <key>other</key>
-      <string>Kontroluje každých %1$ld minut a nečerpá váš limit. Každá změna je jedno kolo vašeho prvního důstojníka, nejvýš %2$@ za hodinu.</string>
+      <string>Kontroluje každých %1$ld minut a nečerpá váš limit. Každá změna je jedno kolo vašeho GM, nejvýš %2$@ za hodinu.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -4974,13 +4974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Běží asi jednou týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi jednou týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>few</key>
-      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>many</key>
-      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
       <key>other</key>
-      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho prvního důstojníka, i když se nic nezměnilo.</string>
+      <string>Běží asi %1$ldkrát týdně. Každý běh je jedno kolo vašeho GM, i když se nic nezměnilo.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -5594,13 +5594,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Počítač prvního důstojníka. Váš první důstojník a posádka na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
+      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službě %2$@ přes toto přihlášení.</string>
       <key>few</key>
-      <string>Počítač prvního důstojníka. Váš první důstojník a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>many</key>
-      <string>Počítač prvního důstojníka. Váš první důstojník a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
       <key>other</key>
-      <string>Počítač prvního důstojníka. Váš první důstojník a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
+      <string>Počítač GM. Váš GM a posádka na všech počítačích přistupují ke službám %2$@ přes tato přihlášení.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6494,13 +6494,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Váš první důstojník odpovídá přes připojení %2$@ a jeho model je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
+      <string>Váš GM odpovídá přes připojení %2$@ a jeho model je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
       <key>few</key>
-      <string>Váš první důstojník odpovídá přes připojení %2$@ a jeho %1$ld modely je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
+      <string>Váš GM odpovídá přes připojení %2$@ a jeho %1$ld modely je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
       <key>many</key>
-      <string>Váš první důstojník odpovídá přes připojení %2$@ a jeho %1$ld modelu je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
+      <string>Váš GM odpovídá přes připojení %2$@ a jeho %1$ld modelu je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
       <key>other</key>
-      <string>Váš první důstojník odpovídá přes připojení %2$@ a jeho %1$ld modelů je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
+      <string>Váš GM odpovídá přes připojení %2$@ a jeho %1$ld modelů je potřeba jednou znovu zkontrolovat. Kontrola může spotřebovat placené tokeny a posílá jen zkušební text, nikdy vaši práci.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -6541,6 +6541,46 @@
       <string>%1$ld čeká jinde</string>
       <key>other</key>
       <string>%1$ld čeká jinde</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Žádný rozpor nenalezen. Přečtena %1$ld schválená stránka.</string>
+      <key>few</key>
+      <string>Žádný rozpor nenalezen. Přečteny %1$ld schválené stránky.</string>
+      <key>many</key>
+      <string>Žádný rozpor nenalezen. Přečteno %1$ld schválené stránky.</string>
+      <key>other</key>
+      <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld věc čeká na vaše schválení</string>
+      <key>few</key>
+      <string>%1$ld věci čekají na vaše schválení</string>
+      <key>many</key>
+      <string>%1$ld věci čeká na vaše schválení</string>
+      <key>other</key>
+      <string>%1$ld věcí čeká na vaše schválení</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

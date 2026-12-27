@@ -39,6 +39,13 @@ import {
   runningForSaid,
 } from "@shared/checksSpan";
 import { type FactDotState, factDotSvg } from "@shared/factDot";
+import {
+  type GameCheck,
+  type GameCheckResult,
+  gameCheckVerdict,
+  gameNotPlayed,
+  NOT_PLAYED_ROW,
+} from "@shared/factory/gameCheck";
 import { sameRequestLink } from "@shared/forge";
 import { changePageUrl } from "@shared/forgeKinds";
 import { overrideCellSaid, overrideRestSaid, standingOverride } from "@shared/holds";
@@ -808,6 +815,21 @@ export class SettleFacts {
         state("review", "running", label, saidMark(REVIEW_SAID.open));
       }
     }
+    // HeyGM's own checks of a game with a map (docs/game-map.md): the weakest
+    // answer in the open and each check on rest, so a part nobody tested is
+    // never read as a pass.
+    const game = scoped ? undefined : factsDelivery?.gameCheck;
+    if (game) {
+      const older = offered !== undefined && game.head !== offered;
+      const verdict = gameCheckVerdict(game);
+      state(
+        "game-check",
+        older ? "warn" : GAME_CHECK_DOT[verdict],
+        said("settleGameCheckLabel"),
+        saidMark(older ? said("settleGameCheckEarlier") : GAME_CHECK_SAID[verdict]),
+        gameCheckRest(game),
+      );
+    }
     // A review the host requires of the pull request on offer (docs/forge.md,
     // "A review the host requires"): who it waits on or who asked for
     // changes. Its own fact, beside the crew's Review above.
@@ -1569,6 +1591,35 @@ const LEVEL_OF_DOT: Record<FactDotState, SettleLevel> = {
 };
 
 const CHECKS_LABEL_SAID = said("settleChecksLabel");
+const GAME_CHECK_DOT = {
+  passed: "ok",
+  failed: "failed",
+  "could-not-tell": "warn",
+  "not-tested": "warn",
+} as const satisfies Record<GameCheckResult, FactDotState>;
+const GAME_CHECK_SAID = {
+  passed: said("settleGameCheckPassed"),
+  failed: said("settleGameCheckFailed"),
+  "could-not-tell": said("settleGameCheckCouldNotTell"),
+  "not-tested": said("settleGameCheckPartlyTested"),
+} as const satisfies Record<GameCheckResult, Said>;
+/** One check on rest, with the game's own words for what it proves. */
+const GAME_CHECK_ROW_SAID = {
+  passed: (what: string) => said("settleGameCheckRowPassed", { what }),
+  failed: (what: string) => said("settleGameCheckRowFailed", { what }),
+  "could-not-tell": (what: string) => said("settleGameCheckRowCouldNotTell", { what }),
+  "not-tested": (what: string) => said("settleGameCheckRowNotTested", { what }),
+} as const satisfies Record<GameCheckResult, (what: string) => Said>;
+/** Each check on rest, led by the plain fact that nobody played it when nothing did. */
+function gameCheckRest(game: GameCheck): SaidSentence | undefined {
+  const [first, ...more] = [
+    ...(gameNotPlayed(game) ? [said("settleGameCheckNotPlayed")] : []),
+    ...game.rows
+      .filter((row) => row.id !== NOT_PLAYED_ROW)
+      .map((row) => GAME_CHECK_ROW_SAID[row.result](row.what)),
+  ];
+  return first ? [first, ...more] : undefined;
+}
 const OVERRIDE_LABEL_SAID = said("settleOverrideLabel");
 
 const RISK_SAID = {

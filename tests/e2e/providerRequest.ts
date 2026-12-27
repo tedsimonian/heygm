@@ -381,7 +381,7 @@ export function holdsSegment(turn: ServedTurn, segment: ServedSegment): boolean 
 }
 
 /**
- * The captain's click on one of the Firstmate's cards, as the Firstmate is
+ * The user's click on one of the Firstmate's cards, as the Firstmate is
  * served it: the facts the spec read off the card (`window.heygm.cards`)
  * rendered by the product's own wake renderer and framed as the captain's
  * turn. The served body is prose and carries no typed facts, so the only

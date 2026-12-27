@@ -7,7 +7,7 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Which of Can run and Runs your first mate are fixed in Settings -> Devices,
+ * Which of Can run and Runs your GM are fixed in Settings -> Devices,
  * from the #341 plan: "A switch is fixed only where the part is missing: a
  * phone, ..., a join from before computers did both, and the first mate's
  * computer when no other computer could run the first mate."

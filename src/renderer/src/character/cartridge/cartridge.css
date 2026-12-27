@@ -1,0 +1,42 @@
+/* The GM's console and the cartridges' names on the dark mat (./table.ts,
+   ./CartridgeGm.tsx). The mat is dark in every theme, so its words are light
+   in every theme. */
+.fm-cartridge-gm {
+  display: block;
+  /* Centred on the scene's middle, where its holder stands with no size of its own. */
+  position: absolute;
+  /* From the middle of the greeting to its seat on the table, once. */
+  transition: translate var(--dur-slow) var(--ease-out);
+}
+/* Names are placed from the scene's corner, and the farthest lie beyond its square. */
+[data-crew-formation] .fm-crew-model-names {
+  inset: 0 auto auto 0; /* physical: the painter writes left-based coordinates */
+  width: 0;
+  height: 0;
+}
+[data-crew-formation] .fm-crew-model-name {
+  padding: 0 var(--space-1);
+  color: #f6f0ea;
+  background: #241f29;
+}
+[data-crew-formation] .fm-crew-model-name:hover,
+[data-crew-formation] .fm-crew-model-name:focus-visible {
+  color: #fff;
+  outline: 2px solid #ffc83d;
+}
+[data-crew-formation] .fm-computer-crew-target {
+  padding: 0;
+  background: transparent;
+}
+[data-crew-formation] .fm-crew-state-word {
+  color: #f6f0ea;
+}
+[data-crew-formation] .fm-computer-name {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-s);
+  color: #f6f0ea;
+  background: #241f29;
+}
+[data-crew-formation] .fm-computer-name .fm-computer-unreachable {
+  color: #ffc83d;
+}
