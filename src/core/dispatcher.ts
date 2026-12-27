@@ -553,7 +553,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // Leaving keeps the answers in the project's history, so the task's working copy has them.
       const { journey, folder } = await services.gamePaths.change(repoId, { leave: true });
       const { taskId } = await services.supervisor.intake.commission({
-        ...firstVersionTask({ name: journey.name, folder }),
+        ...firstVersionTask({ name: journey.name, folder, genre: journey.answers.genre }),
         repoId,
       });
       return { taskId };

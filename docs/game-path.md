@@ -129,6 +129,7 @@ The crewmate commits the answers beside the game as `game/vision.md`, a line for
 Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
 The app does not write or check this page.
 Change the page it is given only with a new race.
+A racing game, roguelike or story also gets a card with what makers of that kind learned (`src/core/game/genreCards.ts`), and another kind gets one only once its card wins a race.
 Once the person has played it, the button goes, and a change goes to the GM in the person's own words.
 
 A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.

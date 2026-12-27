@@ -214,6 +214,7 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onShowMergeCard",
   },
   story: { params: { action: "read", pages: ["Mira"] }, callback: "story" },
+  game_notebook: { params: { action: "read", areas: ["combat"] }, callback: "gameNotebook" },
   check_change: {
     params: {
       diagnosis: {
