@@ -11226,6 +11226,7 @@
     <string name="settleOverrideLabel">Excepción</string>
     <string name="settleProblemConflict">choca con trabajo más reciente del proyecto: su tripulante tiene que actualizarla</string>
     <string name="settleProblemDetachedHead">tu proyecto no está en una rama con nombre: cambia a una primero</string>
+    <string name="settleProblemGitRefused">Git rechazó la fusión en esta computadora: el motivo está en la pestaña Actividad de la tarea</string>
     <string name="settleProblemHostRefused">el sitio que aloja el proyecto no lo permitió: pide acceso a quien es dueño del proyecto</string>
     <string name="settleProblemHostUnreached">no se pudo conectar con el sitio que aloja el proyecto: inténtalo de nuevo</string>
     <string name="settleProblemLocalConflict">no se pudo actualizar: el trabajo y tu proyecto cambiaron el mismo lugar</string>

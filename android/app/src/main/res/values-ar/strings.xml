@@ -12192,6 +12192,7 @@
     <string name="settleOverrideLabel">استثناء</string>
     <string name="settleProblemConflict">تتعارض مع عمل أحدث في المشروع - على فرد الطاقم الخاص بها أن يحدّثها بآخر التغييرات</string>
     <string name="settleProblemDetachedHead">مشروعك ليس على فرع له اسم - انتقل إلى فرع أولًا</string>
+    <string name="settleProblemGitRefused">رفض Git على هذا الكمبيوتر الدمج - ستجد السبب في علامة تبويب «النشاط» في المهمة</string>
     <string name="settleProblemHostRefused">لم يسمح مستضيف المشروع بذلك - اطلب إذن الوصول من مالك المشروع</string>
     <string name="settleProblemHostUnreached">تعذّر الوصول إلى مستضيف المشروع - حاول مرة أخرى</string>
     <string name="settleProblemLocalConflict">تعذّر تحديثها بآخر التغييرات - العمل ومشروعك غيّرا الموضع نفسه</string>

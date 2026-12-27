@@ -11548,6 +11548,7 @@
     <string name="settleOverrideLabel">Исключение</string>
     <string name="settleProblemConflict">она расходится с более новой работой в проекте — её член экипажа должен её обновить</string>
     <string name="settleProblemDetachedHead">ваш проект не на именованной ветке — сначала переключитесь на какую-нибудь</string>
+    <string name="settleProblemGitRefused">Git на этом компьютере отклонил слияние — причина указана в задаче на вкладке «Активность»</string>
     <string name="settleProblemHostRefused">хостинг проекта этого не разрешил — попросите доступ у владельца проекта</string>
     <string name="settleProblemHostUnreached">не удалось связаться с хостингом проекта — попробуйте снова</string>
     <string name="settleProblemLocalConflict">не удалось обновить её — работа и ваш проект изменили одно и то же место</string>
