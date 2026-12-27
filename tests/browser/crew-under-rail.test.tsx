@@ -3,16 +3,16 @@ import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { crewPlaneCounts, crewSummary } from "./crew";
+import { crewOnTable, crewSummary } from "./crew";
 import { seededHome, subscribed } from "./freshHome";
 import { openWindow } from "./window";
 
 /**
  * A crewmate drawn on the stage under a rail's empty space, above a collapsed
  * panel header, opens its summary on hover and its task on a press, like any
- * other crewmate: only the rail's panels take the pointer (docs/crew-orbits.md,
+ * other crewmate: only the rail's panels take the pointer (docs/crew-stage.md,
  * "Multiple work computers"). Seen with two paired work computers in a 1280
- * by 800 window, where the outer crew of both wings ring under the rails.
+ * by 800 window, where the resting crew's case and the farther computers reach under the rails.
  *
  * Data: six idle crew on this computer and twelve on each of two paired
  * work computers in reach, seeded through the core's own task store. The
@@ -20,7 +20,7 @@ import { openWindow } from "./window";
  * the left rail, and the core's push of the layout a person's drag writes
  * moves it to the right rail. (Tasks says it is present from its own frame's
  * code, which a page leaves empty, so it never shows here.)
- * Reduced motion holds every ring still from measurement through the press.
+ * Reduced motion holds the table still from measurement through the press.
  * Completion: the formation's inspection, the open summary and the open record.
  * Platform prerequisites: none.
  * Shared resources: none beyond the page this file draws its one window in.
@@ -63,7 +63,7 @@ const footHeader = (side: Side) =>
  * above its collapsed header, where nothing of the rail is drawn. The target
  * is the crewmate's label, which the crew labels' default shows, or its glyph
  * target where its cluster shows no label; pointing at either points at the
- * crewmate (docs/crew-orbits.md, "Crew labels").
+ * crewmate (docs/crew-stage.md, "Crew labels").
  */
 function crewmateUnderRail(side: Side): { id: string; x: number; y: number } | null {
   const rail = document.querySelector(`[data-rail="${side}"]`)?.getBoundingClientRect();
@@ -92,8 +92,10 @@ async function hoverThenPress(side: Side): Promise<void> {
   await expect
     .poll(
       () => {
+        // The scene may still be gliding to its fit: two equal reads are a still one.
+        const before = JSON.stringify(under);
         under = crewmateUnderRail(side);
-        return under !== null;
+        return under !== null && JSON.stringify(under) === before;
       },
       { message: `no crewmate is drawn under the ${side} rail's empty space`, timeout: 30_000 },
     )
@@ -123,7 +125,7 @@ test("a crewmate under either rail's empty space opens its summary on hover and 
   const bridge = fakeBridge(home);
   bridge.answer("inf:devices:list", () => PEERS);
   await openWindow(bridge);
-  await crewPlaneCounts();
+  await crewOnTable();
   for (const { id, name } of PEERS)
     await expect
       .poll(() => document.querySelector(`[data-computer-cluster="${id}"]`) !== null, {

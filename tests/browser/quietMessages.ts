@@ -94,9 +94,9 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   const mark = part(`${NEWEST} [data-last-turn-mark]`);
   expect(mark.hasAttribute("data-working")).toBe(false);
   await Promise.all([atRest(you()), atRest(reply), atRest(older), atRest(mark)]);
-  const outline = mark.querySelector("polygon");
+  const outline = mark.querySelector("path");
   if (!outline) throw new Error("The mark drew no outline");
-  const markColor = () => getComputedStyle(outline).stroke;
+  const markColor = () => getComputedStyle(outline).fill;
 
   // At rest: both newest bubbles share one quiet colour, quieter than the
   // lane's own, and the older round is half seen. The page's pointer stays

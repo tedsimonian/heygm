@@ -207,11 +207,18 @@ The captain's call of 2026-10-01 (task FI3-436, on a reviewed plan): ember and c
 So for someone new, the first crewmate on the home stage carries its state in a word directly under it - "Working" while it is ember, "Idle" once it is cyan - and each word is taught once per profile.
 No tour, legend, setting or dismiss control; colors, motion, the hover summary, the Tasks dots and the welcome note do not change.
 
-`src/renderer/src/character/crew/stateWords.ts` is the pure, time-injected rule (like the character machine); `CrewOrbit` reads the painted frames on a 200 ms clock of its own (so it works while reduced motion holds one still frame, and its seconds are real seconds whatever the stage rate) and draws the one word on the anchors the model names use, 4 px under the solid: `--text-xs`, `--fg-2`, never the state's color.
+`src/renderer/src/character/crew/stateWords.ts` is the pure,
+time-injected rule (like the character machine);
+`CrewStage` reads the painted frames on a 200 ms clock of its own (so it works while reduced motion holds one still frame,
+and its seconds are real seconds whatever the stage rate) and draws the one word on the anchors the model names use,
+4 px under the solid:
+`--text-xs`,
+`--fg-2`,
+never the state's color.
 The clock runs only while the crew can be seen (`figuresSeen` in `character/motion.ts`, `docs/renderer.md` "When the figures can be seen"); a stretch unseen longer than 1.5 s is a stalled clock, so each crewmate holds its state for 1 s again once shown.
 
 - **When a word appears.**
-  Only on a crewmate settled on its orbit (frame phase `orbiting`, never spawning or leaving) whose working blend has settled, after it has held that state for 1 s.
+  Only on a crewmate settled in its place (frame phase `landed`, never spawning or leaving), after it has held that state for 1 s.
   The earliest crewmate in the state carries it.
   It hides while that crewmate's summary is open.
 - **When it counts.**
@@ -236,7 +243,12 @@ Everything in it is app copy in `src/shared/firstCrewmateNote.ts`, never a model
 The body says the ask went to a crewmate that works in the background and can take a while, then draws two panels side by side: Now, “A crewmate works” and “No need to watch it”, beside the crewmate's tetrahedron in ember; Later, “A card comes back here” and “An answer or a choice”, beside a card in `--accent`.
 Under them it says that an answer or a choice comes back as a card like this one and that cards are the only part that needs the person, and that the card can be put away while the work goes on.
 The panels are boxes of text that wrap, not a drawing, so every language fits; on a narrow card the second panel moves under the first.
-Between the first sentence and the panels, a send-off stage 180 px wide shows the real first mate sending a crewmate off into its orbit, as the center does when a crewmate starts, and Now's crewmate is the real one, 40 px, working (INF-5609).
+Between the first sentence and the panels,
+a send-off stage 180 px wide shows the real first mate sending a cartridge into its slot,
+as the center does when a crewmate starts,
+and Now's crewmate is the real one,
+40 px,
+working (INF-5609).
 Both are the app's own stage part (`docs/card-authoring.md`, "The app's own stage"), in the calm motion the welcome uses; a reader without the part shows no stage and Now's still tetrahedron.
 Every run of words is a saved fact (`saidMark`) and the title's fact rides `cardWordsMark` (docs/i18n.md, "Saved facts"), so the window and the phone word the note in their own language when they draw it.
 Its record keeps the note's sentences in English as its answer, without the panels.

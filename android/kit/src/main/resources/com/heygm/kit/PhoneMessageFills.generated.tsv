@@ -1747,6 +1747,12 @@ crewNextProjects
 crewOrbitLabel	idle,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
+crewPlaceArt		
+crewPlaceCode		
+crewPlaceLevels		
+crewPlaceSound		
+crewPlaceStory		
+crewPlaceTests		
 crewPreviousComputers		
 crewPreviousProjects		
 crewProgramsAndParts		
@@ -2648,6 +2654,7 @@ gameBuildPart
 gameBuildTitle		
 gameBuildWhy		
 gameChangeAnswers		
+gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
 gameCheckEngineReady		
@@ -2660,8 +2667,18 @@ gameCheckPictureOwners
 gameCheckPitch		
 gameCheckPlan		
 gameCheckPlatforms		
+gameCheckReleased		
 gameCheckRough		
+gameCheckStores		
 gameCheckStyle		
+gameCheckWhole		
+gameComfortButtons		
+gameComfortCaptions		
+gameComfortColors		
+gameComfortNone		
+gameComfortText		
+gameComfortTitle		
+gameComfortWhy		
 gameConsoleNote		
 gameContinue		
 gameCreate		
@@ -2672,11 +2689,16 @@ gameDoneOk
 gameDoneTitle		
 gameDoneUntested		
 gameDraftBuild	folder,name	
+gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
 gameDraftHelp	folder,name,question	
 gameDraftInstall	engine,name	
+gameDraftListen	folder,name	
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
+gameDraftRelease	folder,name	
+gameDraftSafe	folder,name	
+gameDraftUpdate	folder,name	
 gameEngineAlso		
 gameEngineChosen		
 gameEngineClose		
@@ -2752,6 +2774,10 @@ gameLevelProfessional
 gameLevelsAllNew		
 gameLevelsTitle		
 gameLevelsWhy		
+gameLiveCrash		
+gameLiveListen		
+gameLiveNewPart		
+gameLiveUpdate		
 gameLiveWhy		
 gameLoadFailed		
 gameLook2d		
@@ -2760,6 +2786,12 @@ gameLookRealistic
 gameLookTitle		
 gameLookWhy		
 gameLoopWhy		
+gameMapAgain		
+gameMapHere		
+gameMapHide		
+gameMapLater		
+gameMapShow		
+gameMapTitle		
 gameMissingNote		
 gameMultiplayerNote		
 gameMyPick		
@@ -2858,6 +2890,9 @@ gameReasonGenre	thing
 gameReasonLevels		
 gameReasonSlow		
 gameReasonTargets	places	
+gameReleasedAsk		
+gameReleasedTitle		
+gameReleasedWhy		
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		
@@ -2865,6 +2900,12 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameSafeAsk		
+gameSafeCrash		
+gameSafeFeedback		
+gameSafeTitle		
+gameSafeVersion		
+gameSafeWhy		
 gameSaveFailed		
 gameSizeLarge		
 gameSizeMedium		
@@ -2894,6 +2935,10 @@ gameStepPlan
 gameStepPolish		
 gameStepPrototype		
 gameStepRelease		
+gameStoreConsole		
+gameStoreWebsite		
+gameStoresTitle		
+gameStoresWhy		
 gameStyleClay		
 gameStyleDrawn		
 gameStyleLowpoly		
@@ -4018,6 +4063,8 @@ panelMountOutOfReach
 panelMountTooLarge		
 panelMountTooMany		
 panelMoveNotAsked		
+panelOwnHint		
+panelOwnTitle		
 panelRailFolded		
 panelRailMore	count	
 panelReadsSettings		
@@ -6499,7 +6546,7 @@ settingsAppearanceCrewGroupingDescription
 settingsAppearanceCrewGroupingNone		
 settingsAppearanceCrewGroupingProject		
 settingsAppearanceCrewLabels		
-settingsAppearanceCrewLabelsDescription	count	
+settingsAppearanceCrewLabelsDescription		
 settingsAppearanceCrewLabelsKey		
 settingsAppearanceCrewLabelsModel		
 settingsAppearanceCrewLabelsOff		

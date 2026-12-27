@@ -6,7 +6,7 @@ import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { seedProject } from "../../src/core/workspace/seedProject";
-import { COMPUTERS_PER_PAGE } from "../../src/renderer/src/character/crew/computers";
+import { COMPUTERS_PER_PAGE } from "../../src/renderer/src/character/crew/roster";
 import type { DeviceGrant } from "../../src/shared/devices";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -50,7 +50,7 @@ test("actual task placement groups work computers, and keyboard inspection opens
   const userDataDir = clusterFixture([4, 6, 2], peers);
   // With crew labels off each crewmate's target is a box on its glyph, which
   // this test reads as where the crewmate sits; a label stands above its
-  // glyph and is as wide as its words (docs/crew-orbits.md, "Crew labels").
+  // glyph and is as wide as its words (docs/crew-stage.md, "Crew labels").
   const db = openDatabase(userDataDir);
   const settings = new SettingsStore(db);
   settings.setAppearance({ ...settings.getAppearance(), crewLabels: "off" });
@@ -223,9 +223,7 @@ test("a crowded last-known fleet retains all 64 inspectable crew at minimum widt
 
 /**
  * The arrows the near crew layer drew, as the stage names each one it paints
- * (`data-crew-arrows`, `kind:from>to`, stageReadings.ts), sorted. Which color
- * each kind is drawn in is `drawDependencyLink`'s, held by its unit test in
- * `crewmate.test.ts`; this journey holds which arrows the stage draws
+ * (`data-crew-arrows`, `kind:from>to`), sorted: which arrows the stage draws
  * between computers (INF-2456, in place of counting canvas pixel hues).
  */
 async function drawnArrows(page: import("@playwright/test").Page): Promise<string[]> {
@@ -393,23 +391,33 @@ test("grouping the crew animation by project or not at all, and back by computer
         .poll(async () => (await projectGroups.allTextContents()).sort())
         .toEqual(["shop", "website"]);
       await expect(studio).toHaveCount(0);
-      const middle = await page.evaluate(() => window.innerWidth / 2);
-      const side = async (selector: string) => {
+      const heightOf = async (selector: string) => {
         const box = await page.locator(selector).boundingBox();
         if (!box) throw new Error(`${selector} is not on the stage`);
-        return box.x + box.width / 2 < middle ? "left" : "right";
+        return box.y + box.height / 2;
       };
-      const website = await side('[data-computer-cluster^="project:"]:has-text("website")');
-      const shop = await side('[data-computer-cluster^="project:"]:has-text("shop")');
-      expect(website).not.toBe(shop);
+      // The projects' boards lie one behind the other beside the GM's table, each
+      // one's name on its front edge and its crew behind that.
+      const names = {
+        website: await heightOf('[data-computer-cluster^="project:"]:has-text("website")'),
+        shop: await heightOf('[data-computer-cluster^="project:"]:has-text("shop")'),
+      };
+      expect(Math.abs(names.website - names.shop)).toBeGreaterThan(50);
+      const boardOf = async (selector: string) => {
+        const y = await heightOf(selector);
+        const [front] = Object.entries(names)
+          .filter(([, name]) => name > y)
+          .sort((a, b) => a[1] - b[1]);
+        return front?.[0];
+      };
       for (const [id, group] of [
-        ["web-home", website],
-        ["web-studio", website],
-        ["shop-home", shop],
-        ["shop-studio", shop],
+        ["web-home", "website"],
+        ["web-studio", "website"],
+        ["shop-home", "shop"],
+        ["shop-studio", "shop"],
       ] as const)
         await expect
-          .poll(() => side(`[data-crew-model-anchor="${id}"]`), { message: id })
+          .poll(() => boardOf(`[data-crew-model-anchor="${id}"]`), { message: id })
           .toBe(group);
 
       const grouped = page.locator('[data-crew-model-name="web-studio"]');
@@ -442,7 +450,7 @@ test("grouping the crew animation by project or not at all, and back by computer
       await page.keyboard.press("Escape");
       await expect(row).toHaveCount(0);
       // One ring draws no clusters and every crewmate on it, none naming a computer. With
-      // crew labels off, one ring draws no name buttons, so the orbit's own count says who is on it.
+      // crew labels off, the stage draws no name buttons, so the table's own list says who is on it.
       await expect(page.locator("[data-computer-cluster]")).toHaveCount(0);
       await expect(page.locator("[data-crew-computer]")).toHaveCount(0);
       await expect

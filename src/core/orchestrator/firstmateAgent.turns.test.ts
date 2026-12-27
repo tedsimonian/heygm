@@ -576,7 +576,7 @@ describe("FirstmateAgent", () => {
     ]);
   });
 
-  /** INF-3011, captain's pick: the character's cinch lasts as long as the shortening does. */
+  /** INF-3011: the character's thinking face lasts as long as the shortening does. */
   it("INF-3011: tells the window the conversation is shortening from its start to its end", async () => {
     const { agent, session, events } = setup();
     await agent.converse("check usage");

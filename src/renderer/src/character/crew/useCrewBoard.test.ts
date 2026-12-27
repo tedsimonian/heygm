@@ -106,7 +106,7 @@ describe("crew label choice", () => {
         "Review: Plan crewmate labels…",
       );
     });
-    it("names a builder that is on the board but not in orbit", () => {
+    it("names a builder that is on the board but not out", () => {
       expect(
         crewLabelNames(
           [{ ...builder, status: "open" as const }, reviewer],
@@ -129,7 +129,7 @@ describe("crew label choice", () => {
   it("keeps Model's empty label before assignment", () => {
     expect(crewLabelNames([arrived], "model", modelNames([model]))).toEqual({});
   });
-  it("labels only crew in orbit", () => {
+  it("labels only crew that are out", () => {
     expect(crewLabelNames([{ ...arrived, status: "done" }], "key", modelNames([model]))).toEqual(
       {},
     );
@@ -189,7 +189,7 @@ describe("crew summary facts", () => {
       priority: null,
     });
   });
-  it("has an entry only for crew in orbit", () => {
+  it("has an entry only for crew that are out", () => {
     expect(
       crewFacts(
         [

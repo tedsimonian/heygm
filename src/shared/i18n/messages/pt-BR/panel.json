@@ -132,6 +132,8 @@
   "panelMountTooLarge": "Não foi possível usar o código deste painel: ele é grande demais.",
   "panelMountTooMany": "Há painéis demais abertos. Feche um para abrir este.",
   "panelMoveNotAsked": "Só o seu próprio clique ou tecla neste painel move uma tarefa. Nada foi gravado.",
+  "panelOwnHint": "Diga ao seu GM o que ele deve mostrar",
+  "panelOwnTitle": "Crie seu próprio painel",
   "panelRailFolded": "Painéis recolhidos por falta de espaço",
   "panelRailMore": "mais {count}",
   "panelReadsSettings": "sua aparência, sua música e algumas outras configurações",

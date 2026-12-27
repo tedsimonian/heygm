@@ -43,10 +43,10 @@ const TaskBrowserView = lazy(() =>
 /** The one surface a live card and its thread share (`CardSurface`). */
 const PAIR_SURFACE: CSSProperties = {
   boxSizing: "border-box",
-  background: "var(--acrylic-bg)",
+  backgroundColor: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
   overflow: "hidden",
@@ -74,6 +74,7 @@ function CardSurface({
   return (
     <div
       data-card-surface=""
+      data-card-shell=""
       data-card-pair={beside ? "" : undefined}
       style={{
         ...PAIR_SURFACE,
@@ -196,6 +197,7 @@ export function EntrySurface({
       // hairline between the columns.
       <div
         data-card-pair=""
+        data-card-shell=""
         style={{
           ...PAIR_SURFACE,
           display: "flex",

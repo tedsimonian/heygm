@@ -21,7 +21,7 @@ import { openSize, openWindow } from "./window";
  * it does whenever the box grows; the test holds that easing where it stood
  * when the key reported itself, lets it land, then lets the scroll reach the
  * window, so that order is the order of every run. A real scroll of the body
- * afterwards still lets the key go (docs/crew-orbits.md).
+ * afterwards still lets the key go (docs/crew-stage.md).
  */
 
 const TITLE = "Pick the launch window";

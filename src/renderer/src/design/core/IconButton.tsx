@@ -112,7 +112,7 @@ export function IconButton({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: "var(--radius-pill)",
+        borderRadius: "var(--radius-m)",
         border: "1px solid transparent",
         background: hover && !disabled && !off ? "var(--bg-3)" : "transparent",
         cursor: disabled || off ? "default" : "pointer",

@@ -1,5 +1,6 @@
 import {
   ARTISTS,
+  COMFORTS,
   FEATURES,
   FEELINGS,
   GAME_LANGUAGES,
@@ -14,9 +15,11 @@ import {
   PLAYED,
   PURPOSES,
   READY,
+  SAFE,
   SIZES,
   SKILL_LEVELS,
   SKILLS,
+  STORES,
   WORK_WAYS,
 } from "@shared/game/answers";
 import { isBeginner } from "@shared/game/engineRules";
@@ -41,6 +44,7 @@ import {
 import {
   ARTIST_WORDS,
   ASKS,
+  COMFORT_WORDS,
   FEATURE_WORDS,
   FEELING_WORDS,
   GENRE_WORDS,
@@ -55,9 +59,11 @@ import {
   PURPOSE_WORDS,
   QUESTION_WORDS,
   READY_WORDS,
+  SAFE_WORDS,
   SIZE_WORDS,
   SKILL_WORDS,
   STYLE_WORDS,
+  storeWord,
   WORK_WORDS,
 } from "./gameWords";
 import { PaletteSwatch, StyleSwatch } from "./StyleSwatch";
@@ -348,12 +354,13 @@ function Body({ question, game, value, onReady }: BodyProps) {
       );
     case "roughGame":
     case "demoGame":
+    case "wholeGame":
       return (
         <>
-          {question === "demoGame" ? (
-            <AskFirst question={question} game={game} done={value[question] === "yes"} />
-          ) : (
+          {question === "roughGame" ? (
             <BuildFirst played={value.roughGame} />
+          ) : (
+            <AskFirst question={question} game={game} done={value[question] === "yes"} />
           )}
           <Choices
             name={question}
@@ -367,6 +374,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
       );
     case "gamePlan":
     case "gamePart":
+    case "released":
       return (
         <>
           <AskFirst question={question} game={game} done={value[question] === "yes"} />
@@ -376,6 +384,43 @@ function Body({ question, game, value, onReady }: BodyProps) {
             value={value[question]}
             words={(id) => READY_WORDS[id]()}
             onPick={(id) => one(question, id)}
+          />
+        </>
+      );
+    case "comfort":
+      return (
+        <Many
+          name={question}
+          options={COMFORTS}
+          value={value.comfort}
+          words={(id) => COMFORT_WORDS[id]()}
+          none={m.gameComfortNone()}
+          onPick={(ids) => one("comfort", ids)}
+        />
+      );
+    case "stores":
+      return (
+        <Many
+          name={question}
+          columns={3}
+          options={STORES}
+          value={value.stores}
+          words={storeWord}
+          none={m.gameNotSure()}
+          onPick={(ids) => one("stores", ids)}
+        />
+      );
+    case "safe":
+      return (
+        <>
+          <AskFirst question={question} game={game} done={value.safe?.length === SAFE.length} />
+          <Many
+            name={question}
+            options={SAFE}
+            value={value.safe}
+            words={(id) => SAFE_WORDS[id]()}
+            none={m.gameDoneMissing()}
+            onPick={(ids) => one("safe", ids)}
           />
         </>
       );

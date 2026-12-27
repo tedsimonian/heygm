@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "look-files",
+      "reason": "The tools and tokens that let one file dress the app; the app looks the same until a look is chosen."
+    }
+  ]
+}

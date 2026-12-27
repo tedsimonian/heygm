@@ -43,7 +43,7 @@
 }
 
 .fm-knowledge-panel-tag {
-  max-width: 88px;
+  max-width: 96px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-mono);
@@ -55,7 +55,7 @@
 /* First mate only is the app's own name for a scope, never a project's: it
    shows whole in every language, where a long project name is cut. */
 .fm-knowledge-panel-tag[data-knowledge-direction-scope="captain"] {
-  max-width: 160px;
+  max-width: 176px;
 }
 
 .fm-knowledge-panel-links {

@@ -22,7 +22,8 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
         const box = element.getBoundingClientRect();
         return {
           x: (box.left + box.right) / 2,
-          scale: box.width / (element as HTMLElement).offsetWidth,
+          // Layout keeps a box in 64ths of a pixel, so the scale is read to a ten-thousandth.
+          scale: Math.round((box.width / (element as HTMLElement).offsetWidth) * 1e4) / 1e4,
         };
       });
     await expect.poll(async () => (await center()).scale < 1).toBe(true);
@@ -93,6 +94,11 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     await page.keyboard.up("Control");
     await expect.poll(async () => (await center()).scale).toBe(1);
 
+    // A drag brings the case, where resting crew stand, into the room between the panels.
+    await page.mouse.move(480, 470);
+    await page.mouse.down();
+    await page.mouse.move(780, 470, { steps: 10 });
+    await page.mouse.up();
     // The approved still press must also work on painted glyphs with no DOM hit target.
     const room = await page.evaluate(() => ({
       left: document.querySelector('[data-rail="left"]')?.getBoundingClientRect().right ?? 0,
@@ -123,9 +129,9 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
       node.parentNode?.removeChild(node);
     });
     await hideRecord(page).click();
-    const crewmate = page.locator('[data-crew-model-name="sample-0-0"]');
+    const crewmate = page.locator(`[data-crew-model-name="${glyph.id}"]`);
     await crewmate.click();
-    await expect(recordCard(page)).toHaveAttribute("data-task-record", "sample-0-0");
+    await expect(recordCard(page)).toHaveAttribute("data-task-record", glyph.id);
   } finally {
     await app.close();
   }

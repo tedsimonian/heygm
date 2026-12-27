@@ -562,7 +562,10 @@ An older build refuses the profile on its migration history ("Before services st
 
 ## Grouping the crew animation
 
-Grouping the crew animation (`docs/crew-orbits.md`, "Grouping the crew") is the `crew-grouping` settings row on the computer where the first mate lives, written only while it is By project or No grouping (`project` or `none`), so a profile with nothing chosen needs no migration.
+Grouping the crew animation (`docs/crew-stage.md`,
+"Grouping the crew") is the `crew-grouping` settings row on the computer where the first mate lives,
+written only while it is By project or No grouping (`project` or `none`),
+so a profile with nothing chosen needs no migration.
 An older build reads the row with the stricter choice of two and groups by computer for `none`; one with only By project reads `project` as before.
 The appearance it hands a view carries `crewGrouping` only for a view whose hello lists the `crew-grouping` change (`unreadLook`), since an older view's strict look refuses a field it does not know, and carries `none` only for one that lists `crew-grouping-none`; one without it reads no field, By computer, and the crew grouping pair answers it `computer` (`lookFor`).
 A computer that controls the first mate from elsewhere keeps By project in `appearance.json`, which an older version reads, and No grouping in `crew-grouping.json` beside it, read only while the look says By computer, so an older version's later pick of By project wins (`docs/view.md`).
@@ -570,7 +573,12 @@ Each phone keeps its own choice in its own preferences under `phone-crew-groupin
 
 ## What crew labels show
 
-What crew labels show (`docs/crew-orbits.md`, "Crew labels") is the `crew-labels` settings row, written only while it is Task key or Short title; Model and Off stay the look's `showCrewModelNames`, true or false, which every older build reads.
+What crew labels show (`docs/crew-stage.md`,
+"Crew labels") is the `crew-labels` settings row,
+written only while it is Task key or Short title;
+Model and Off stay the look's `showCrewModelNames`,
+true or false,
+which every older build reads.
 A look with no row means Model, as it always has, so an older build or view reads every saved look as before; one whose switch was off reads Off, and a build from before the choice ignores the row and shows model names for a key or short title.
 Short title is the default: a look on Model, with nothing chosen or Model chosen, which an older build saves alike, moves to Short title once, under the `crew-labels-short-v1` settings flag (`SettingsStore.getAppearance`).
 The move writes the row, so an older build with the choice shows Short title too and keeps the row when it saves; the flag is written whether or not anything moved, so a Model chosen afterwards, by this build or an older one, stays.

@@ -1,7 +1,8 @@
 import type { DeviceView } from "@shared/devices";
 import { describe, expect, it } from "vitest";
-import { CLUSTER_LAYOUT, ComputerOrbits } from "./computers";
-import { frameScene, sceneHeightFit, sceneReach } from "./sceneFrame";
+import { CartridgeTable } from "../cartridge/table";
+import { CrewRoster } from "./roster";
+import { frameScene, MIN_FIT, sceneHeightFit } from "./sceneFrame";
 
 /**
  * INF-8767's approved plan, part 1 (the captain chose "Fit to the open
@@ -72,8 +73,7 @@ const device = (id: string, pairedAt: number): DeviceView => ({
  * Each case varies the window (960 to 2560 px wide, 640 to 1440 tall), each
  * rail open (max(300 px, 20% of the window), as the stylesheet's
  * --rail-width) or folded, 1 to 6 computers on the page, and 0 to 48 crew on
- * each, working or idle; it reads the still frame and frames while the crew
- * circle.
+ * each, working or idle, on a still table and a moving one.
  */
 describe("the framed scene's rule", () => {
   const CASES = Number(process.env.SCENE_FRAME_CASES ?? 60);
@@ -91,7 +91,7 @@ describe("the framed scene's rule", () => {
       const rails = { left: random() < 0.5 ? rail : 0, right: random() < 0.5 ? rail : 0 };
       const computers = int(1, 6);
       const counts = Array.from({ length: computers }, () => int(0, 48));
-      const model = new ComputerOrbits(0, seeded(SEED + n));
+      const model = new CrewRoster(seeded(SEED + n));
       model.configure(Array.from({ length: computers - 1 }, (_, i) => device(`c${i}`, i + 1)));
       counts.forEach((count, computer) => {
         for (let i = 0; i < count; i++) {
@@ -100,23 +100,23 @@ describe("the framed scene's rule", () => {
           model.spawn(id, random() < 0.5 ? "working" : "idle", 0, true, "high");
         }
       });
-      model.settleBootRoster(0);
-      const frames = [model.update(0, true)];
-      for (let now = 16; now <= 2400; now += 16) {
-        const frame = model.update(now);
-        if (now % 800 === 0) frames.push(frame);
-      }
-      for (const frame of frames) {
+      const table = new CartridgeTable({
+        placeOf: () => "code",
+        stepsOf: () => 0,
+        checks: () => false,
+      });
+      for (const still of [true, false]) {
+        const frame = table.arrange(model.update(0, still), model.clusters(), 0, still);
         const { scale, offset } = frameScene({
           width,
           rails,
-          reach: sceneReach(frame),
-          heightFit: sceneHeightFit(frame, windowHeight),
+          reach: table.reach(),
+          heightFit: sceneHeightFit(frame.scene, windowHeight),
         });
-        if (scale <= CLUSTER_LAYOUT.minFit + 1e-9) continue;
+        if (scale <= MIN_FIT + 1e-9) continue;
         const center = width / 2 + offset;
         for (const c of frame.crew) {
-          if (c.phase === "leaving" || c.unfold < 1) continue;
+          if (c.phase === "leaving") continue;
           checked++;
           const half = (c.size / 2) * scale;
           const left = center + c.x * scale - half;

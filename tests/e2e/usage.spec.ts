@@ -540,7 +540,7 @@ test("Wrapped draws the crew's numbers, swaps them on the picture and saves the 
       await expect(wrapped.place(0)).toBeFocused();
     });
 
-    await test.step("each look shows only what it has room for, and Crew orbit leads with peak crew", async () => {
+    await test.step("each look shows only what it has room for, and Crew table leads with peak crew", async () => {
       const order = swapNumbers(
         WRAPPED_DEFAULTS.order,
         shownNumbers("tiles", WRAPPED_DEFAULTS.order, present)[0] as WrappedNumber,

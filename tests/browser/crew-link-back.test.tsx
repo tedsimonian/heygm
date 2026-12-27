@@ -2,7 +2,7 @@ import type { ThisMac } from "@shared/thisMac";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { crewPlaneCounts } from "./crew";
+import { crewOnTable } from "./crew";
 import { seededHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -30,8 +30,6 @@ const controlling = (contact: "in-reach" | "lost", linkBack?: number): ThisMac =
   ...(linkBack ? { linkBack } : {}),
 });
 
-const seated = async () => (await crewPlaneCounts()).reduce((sum, n) => sum + n, 0);
-
 test("a window whose board read was refused seats the whole crew once its link comes back", async () => {
   await commands.emulateReducedMotion("reduce");
   const home = subscribed(await seededHome({ crew: CREW, waiting: 47 }));
@@ -49,9 +47,9 @@ test("a window whose board read was refused seats the whole crew once its link c
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => refused).toBeGreaterThan(0);
-  expect(await seated()).toBe(0);
+  expect(await crewOnTable()).toBe(0);
 
   carries = true;
   bridge.push("inf:devices:this-mac", controlling("in-reach", 1));
-  await expect.poll(seated).toBe(CREW);
+  await expect.poll(crewOnTable).toBe(CREW);
 });

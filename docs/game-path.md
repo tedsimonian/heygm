@@ -15,7 +15,7 @@ The GM is the one agent people talk to; code and older text say first mate.
 idea, prototype, plan, build, demo, polish, release and New Game+ (`live`).
 New Game+ is the time after release: listen to players, fix and add more.
 The name stays the same in every language, and the screen explains it.
-The first five have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
+The first seven have questions (`OPEN_STEPS`), in smaller steps that `partsOf` lists and the screen names above each question.
 
 | Step | Smaller steps |
 | --- | --- |
@@ -24,6 +24,8 @@ The first five have questions (`OPEN_STEPS`), in smaller steps that `partsOf` li
 | Plan | The size again, the look, the plan |
 | Build | This round's part |
 | Demo | This round's demo |
+| Polish | What helps more people play, the whole game |
+| Release | Where people get it, what is ready before players come, whether it is out |
 
 Prototype builds only the core game loop: what the player does again and again, and what makes the game special.
 The engine comes when building starts, and the look only after the core, so nobody spends work on art before the game is fun.
@@ -35,12 +37,29 @@ Each round builds one small finished part and shows it to people, and after the 
 That adds one to `round`, clears the answers about the part and the demo, and marks Plan as needing a look, because what people said may change it.
 When the whole game is built, the person goes on to Polish.
 
-Prototype, Plan, Build and Demo end with a question that only work can answer, such as whether the core is fun.
+Every step from Prototype to Release ends with a question that only work can answer, such as whether the core is fun.
 That screen drafts the ask to the GM in the message box (`ASKS`), and the path waits at the same question until the person comes back.
 A step without a yes is saved as skipped, never as done.
 
-The step bar shows the other three so the whole way is in sight, and they cannot be opened yet: after the last demo, **Polish the game with the GM** drafts that ask.
-New Game+ is a loop too, so it never shows as done.
+Polish asks first what helps more people play, such as text for sounds, so the polishing builds it.
+Release asks for three things that are hard to add once players have the game: crash reports that ask the player first, one place for feedback, and a version number with each version's files kept.
+The person always presses the publish button: neither the path nor the GM publishes, posts or sends anything for them.
+
+New Game+ has no questions, because it never ends and never shows as done.
+Its screen drafts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
+**Build a new part** goes back to Build as after a demo, and marks Polish and Release as needing a look, because the new part is polished and released too.
+
+### The map
+
+**Show the map** in the step bar shows all the steps on one board, in place of the question (`StepMap.tsx`), and **Hide the map** or a press on a step goes back to the questions.
+Each step is a game cartridge with its own pixel picture (`stepPictures.ts`), its number and what happened to it.
+The line above the board names the smaller steps inside the one the person points at or reaches with Tab.
+
+`stepRows` makes the board's rows from `PATH_STEPS`, so a step added there needs only its picture and its name.
+The first step is at the top and a row reads the way the language does.
+Build and Demo share a framed row of their own, with a line from Demo back to Build and the number of the round.
+A cartridge is grey until the person has been at its step, and a new round of Build and Demo turns neither of them grey again, so going back never looks like losing progress.
+New Game+ says that it comes later, and does not open until the person has reached it.
 
 A step ends with its checks (`stepChecks`).
 A check is done, missing, or not tested: what nobody tried is never called done.
@@ -100,8 +119,8 @@ The page links to the download page, and the GM can teach the setup.
 
 - `journey.json` holds the answers, each step's state, the round and the pictures, with a version.
   Version 1 had Demo before Plan and no rounds; it opens as it is and is saved as version 2.
-- `setup.md`, `concept.md`, `look.md` and `engine.md` say the same for helpers, in English, and are written once their step ends.
-  `engine.md` and `look.md` are also written as soon as the engine or the style is chosen, because the GM builds from them before the step ends.
+- `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md` say the same for helpers, in English, and are written once their step ends.
+  `engine.md`, `look.md` and `release.md` are also written as soon as the engine, the style or what helps more people play is chosen, because the GM builds from them before the step ends.
 - `art/` holds copies of the pictures the person added.
 
 Each change reads the file again and changes for one game run one after another, so two windows never lose an answer.
