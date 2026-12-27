@@ -31,6 +31,7 @@ import {
   hideRecord,
   noteLines,
   nowRow,
+  openRecordDetails,
   recordCard,
   recordFrame,
   restOnRow,
@@ -256,6 +257,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await taskKeyLinks(cardSurface(app.page)).first().click();
       await expect(recordCard(app.page)).toBeVisible();
       await expectRecordBody(app.page);
+      await openRecordDetails(app.page);
       await expectRecordSized(app.page);
       await expect(taskCheckWords(recordCard(app.page))).toHaveText(expectedWords);
       if (unreadable) await expect(taskCheckWords(recordCard(app.page))).toContainText(refusal);

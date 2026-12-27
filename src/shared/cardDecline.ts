@@ -16,7 +16,10 @@ export function appDeclineOf(card: Pick<Card, "author" | "actions">): CardAction
   );
   if (ownWayOut) return undefined;
   // With one choice there is only a no; with several, a no to all asks for others.
-  const several = card.actions.filter((action) => action.variant !== "ghost").length > 1;
+  // Where a choice runs a step of the app's own, no choice of words replaces it.
+  const several =
+    card.actions.filter((action) => action.variant !== "ghost").length > 1 &&
+    !card.actions.some((action) => action.effect?.kind === "host");
   return {
     id: DECLINE_ACTION_ID,
     ...buttonLabel(several ? NEW_CHOICES : DECLINE),

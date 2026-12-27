@@ -39,6 +39,7 @@ import {
   nowFrame,
   nowRow,
   nowRowGroup,
+  openRecordDetails,
   pressRow,
   recordBar,
   recordBarButton,
@@ -766,6 +767,7 @@ test("at the narrowest window the model a task ran on reads whole, on its record
   await openRecordFromPanel(page, "rc-decision");
   const before = await resizeWindow(app, page, await minimumWindowSize(app));
   await expect(pane(page)).toHaveAttribute("data-task-record", "rc-decision");
+  await openRecordDetails(page);
   const recordModel = taskFact(pane(page), "model");
   await expect(recordModel).toHaveText(LONG_MODEL);
   await scrollRecordBodyTo(recordModel);

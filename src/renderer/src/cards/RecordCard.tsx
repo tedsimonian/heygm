@@ -96,7 +96,7 @@ const WORDS_SECTION = "words";
 /** The name the window keeps a folded parts list by; the list starts unfolded. */
 const PARTS_FOLDED = "parts-folded";
 /** The model, the cost and the other machine facts: closed until the person opens them. */
-const DETAILS_SECTION = "details";
+const DETAILS_SECTION = "facts";
 /** The remembered rows the window draws itself, which the frame never reports. */
 const WINDOW_SECTIONS: readonly string[] = [WORDS_SECTION, PARTS_FOLDED];
 
