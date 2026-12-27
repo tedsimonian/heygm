@@ -9479,6 +9479,7 @@
 "settleOverrideLabel" = "Ngoại lệ";
 "settleProblemConflict" = "không khớp với công việc mới hơn trong dự án - thủy thủ của nó cần cập nhật";
 "settleProblemDetachedHead" = "dự án của bạn không ở trên nhánh có tên nào - hãy chuyển sang một nhánh trước";
+"settleProblemGitRefused" = "Git trên máy tính này đã từ chối gộp - lý do nằm trong thẻ Hoạt động của tác vụ";
 "settleProblemHostRefused" = "máy chủ dự án không cho phép - hãy xin quyền truy cập từ chủ dự án";
 "settleProblemHostUnreached" = "không kết nối được với máy chủ dự án - hãy thử lại";
 "settleProblemLocalConflict" = "không cập nhật được - phần việc này và dự án của bạn đã sửa cùng một chỗ";

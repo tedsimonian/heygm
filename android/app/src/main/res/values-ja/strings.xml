@@ -10442,6 +10442,7 @@
     <string name="settleOverrideLabel">保留の解除</string>
     <string name="settleProblemConflict">プロジェクトの新しい作業と食い違いがあります - 担当の乗組員が最新の状態にする必要があります</string>
     <string name="settleProblemDetachedHead">プロジェクトが名前のあるブランチにありません - 先にいずれかのブランチに切り替えてください</string>
+    <string name="settleProblemGitRefused">このコンピューターの Git がマージを拒否しました - 理由はタスクの「アクティビティ」タブにあります</string>
     <string name="settleProblemHostRefused">プロジェクトのホストが許可しませんでした - プロジェクトの所有者にアクセス権を依頼してください</string>
     <string name="settleProblemHostUnreached">プロジェクトのホストに接続できませんでした - もう一度お試しください</string>
     <string name="settleProblemLocalConflict">最新の状態にできませんでした - 作業とプロジェクトが同じ箇所を変更しています</string>

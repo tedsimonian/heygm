@@ -9798,6 +9798,7 @@ settleMergingChangeAfterTurn	change
 settleOverrideLabel		
 settleProblemConflict		
 settleProblemDetachedHead		
+settleProblemGitRefused		
 settleProblemHostRefused		
 settleProblemHostUnreached		
 settleProblemLocalConflict		

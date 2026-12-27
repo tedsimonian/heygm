@@ -1,7 +1,14 @@
 import { forgeOf } from "@shared/forge";
 import { isForgeHostName } from "@shared/forges";
 import type { TaskShell } from "../session/session";
-import { APP_GIT_EMAIL, APP_GIT_NAME, configValues, effectiveConfigValues, git } from "./git";
+import {
+  APP_GIT_EMAIL,
+  APP_GIT_IDENTITY,
+  APP_GIT_NAME,
+  configValues,
+  effectiveConfigValues,
+  git,
+} from "./git";
 import { branchOfTask } from "./taskBranches";
 
 export type CommitName = { name: string; email: string };
@@ -52,6 +59,23 @@ async function savedCommitName(cwd: string, signal?: AbortSignal): Promise<Commi
  */
 export async function resolveCommitName(cwd: string, signal?: AbortSignal): Promise<CommitName> {
   return (await savedCommitName(cwd, signal)) ?? CREW_FALLBACK_COMMIT_NAME;
+}
+
+/**
+ * The `-c` arguments a merge commit needs in `cwd`: none where Git already
+ * knows who is committing, so the person's own name signs it, else HeyGM's
+ * name for that one command. No saved setting is ever written. Both names are
+ * read, since a computer can name an author and no committer.
+ */
+export async function missingNameArgs(cwd: string): Promise<readonly string[]> {
+  const known = (who: "AUTHOR" | "COMMITTER") =>
+    git(cwd, ["-c", "user.useConfigOnly=true", "var", `GIT_${who}_IDENT`], {
+      timeoutMs: RESOLVE_TIMEOUT_MS,
+    }).then(
+      () => true,
+      () => false,
+    );
+  return (await known("AUTHOR")) && (await known("COMMITTER")) ? [] : APP_GIT_IDENTITY;
 }
 
 /**

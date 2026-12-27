@@ -10762,6 +10762,7 @@
     <string name="settleOverrideLabel">Override</string>
     <string name="settleProblemConflict">it conflicts with newer work in the project - its crewmate needs to bring it up to date</string>
     <string name="settleProblemDetachedHead">your project is not on a named branch - switch to one first</string>
+    <string name="settleProblemGitRefused">Git on this computer refused the merge - the task\'s Activity tab has its reason</string>
     <string name="settleProblemHostRefused">the project\'s host did not allow it - ask the project\'s owner for access</string>
     <string name="settleProblemHostUnreached">could not reach the project\'s host - try again</string>
     <string name="settleProblemLocalConflict">could not bring it up to date - the work and your project changed the same place</string>
