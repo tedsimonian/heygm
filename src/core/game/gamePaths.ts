@@ -132,10 +132,7 @@ export class GamePaths {
   }
 
   /** A picture of the game to show, or null for another kind of file or one too big to show. */
-  async picture(
-    repoId: string,
-    file: string,
-  ): Promise<{ type: string; data: string } | null> {
+  async picture(repoId: string, file: string): Promise<{ type: string; data: string } | null> {
     const repo = this.project(repoId);
     const { pictures } = this.journeyOf(await this.read(repo));
     const type = SHOWN[extname(file).toLowerCase()];
