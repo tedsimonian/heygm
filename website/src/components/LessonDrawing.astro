@@ -1,0 +1,175 @@
+---
+// The small line drawings in "Learn game design". Words come from the page, so a translated page translates them too.
+interface Props {
+	name: 'pillars' | 'fun' | 'steps' | 'cut' | 'iceberg' | 'balance' | 'systems' | 'art';
+	labels?: string[];
+	alt: string;
+}
+const { name, labels = [], alt } = Astro.props;
+const picked = [2, 11, 19];
+---
+
+<div class="drawing not-content">
+	<svg viewBox="0 0 640 280" role="img" aria-label={alt}>
+		{name === 'pillars' && (
+			<>
+				<path class="line" d="M60 92 320 24l260 68z" />
+				{labels.map((label, i) => (
+					<>
+						<rect class="fill" x={90 + i * 170} y="104" width="120" height="116" rx="10" />
+						<text x={150 + i * 170} y="258">{label}</text>
+					</>
+				))}
+			</>
+		)}
+		{name === 'fun' && (
+			<>
+				{labels.slice(0, 3).map((label, i) => (
+					<>
+						<rect class={i === 2 ? 'accent' : 'fill'} x={30 + i * 210} y="96" width="160" height="88" rx="16" />
+						<text class={i === 2 ? 'on-accent' : ''} x={110 + i * 210} y="149">{label}</text>
+					</>
+				))}
+				<path class="arrow" d="M198 140h32m-11-10 11 10-11 10M408 140h32m-11-10 11 10-11 10" />
+				<g transform="translate(110 40)"><text y="4">{labels[3]}</text><path class="arrow" d="M0 22v20m-9-9 9 9 9-9" /></g>
+				<g transform="translate(530 240)"><text y="17">{labels[4]}</text><path class="arrow" d="M0-22v-20m-9 9 9-9 9 9" /></g>
+			</>
+		)}
+		{name === 'steps' && labels.map((label, i) => (
+			<>
+				<rect class={i === 2 ? 'accent' : 'fill'} x={20 + i * 40} y={190 - i * 80} width={600 - i * 40} height="70" rx="12" />
+				<text class:list={['start', i === 2 && 'on-accent']} x={50 + i * 40} y={234 - i * 80}>{`${i + 1}. ${label}`}</text>
+			</>
+		))}
+		{name === 'cut' && (
+			<>
+				{Array.from({ length: 28 }, (_, i) => (
+					<rect class={picked.includes(i) ? 'accent' : 'fill'} x={30 + (i % 7) * 46} y={36 + Math.floor(i / 7) * 46} width="38" height="38" rx="8" />
+				))}
+				<path class="arrow" d="M376 124h64m-14-13 14 13-14 13" />
+				{[0, 1, 2].map((i) => <rect class="accent" x={466 + i * 46} y="105" width="38" height="38" rx="8" />)}
+				<text x="187" y="262">{labels[0]}</text>
+				<text x="531" y="262">{labels[1]}</text>
+			</>
+		)}
+		{name === 'iceberg' && (
+			<>
+				<path class="accent" d="m262 92 32-58 44 20 40 38z" />
+				<path class="fill" d="M150 100h350l40 62-90 84-122 26-140-32-78-80z" />
+				<path class="line" d="M14 96q15-14 30 0t30 0 30 0M536 96q15-14 30 0t30 0 30 0" />
+				<text class="start" x="396" y="58">{labels[0]}</text>
+				<text x="336" y="190">{labels[1]}</text>
+			</>
+		)}
+		{name === 'balance' && (
+			<>
+				<path class="arrow" d="M385 92 440 156m-17-3 17 3-1-17M396 214H244m13-11-13 11 13 11M200 156l55-64m-1 17 1-17-17 3" />
+				<circle class="accent" cx="320" cy="62" r="56" />
+				<circle class="fill" cx="172" cy="214" r="60" />
+				<circle class="fill" cx="468" cy="214" r="60" />
+				<text class="on-accent" x="320" y="71">{labels[0]}</text>
+				<text x="172" y="223">{labels[1]}</text>
+				<text x="468" y="223">{labels[2]}</text>
+			</>
+		)}
+		{name === 'systems' && (
+			<>
+				<rect class="accent" x="170" y="50" width="110" height="180" rx="10" />
+				<rect class="fill" x="370" y="203" width="110" height="27" rx="8" />
+				<path class="line" d="M120 232h410" />
+				<text class="on-accent" x="225" y="96">{labels[2]}</text>
+				<text x="425" y="190">{labels[3]}</text>
+				<text x="225" y="266">{labels[0]}</text>
+				<text x="425" y="266">{labels[1]}</text>
+			</>
+		)}
+		{name === 'art' && [0, 1].map((side) => (
+			<g transform={`translate(${20 + side * 310} 20)`} class={side ? 'clear' : 'messy'}>
+				<rect class="sky" width="290" height="240" rx="14" />
+				<path class="far" d="M0 180 50 90l45 60 50-90 60 100 35-50 50 70v60H0z" />
+				<path class="far" d="M40 40h50v14H40zM170 30h70v14h-70zM110 70h40v12h-40z" />
+				<path class="ground" d="M0 190h290v36a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" />
+				<path class="hero" d="M62 190v-34a18 18 0 0 1 36 0v34z" />
+				<path class="danger" d="m190 190 14-36 14 36 14-36 14 36z" />
+			</g>
+		))}
+	</svg>
+</div>
+
+<style>
+	.drawing {
+		margin-block: 1.75rem;
+		padding: 1rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 36rem;
+		height: auto;
+		margin-inline: auto;
+	}
+	text {
+		fill: var(--ink);
+		font: 600 25px var(--sl-font), system-ui, sans-serif;
+		text-anchor: middle;
+	}
+	text.start {
+		text-anchor: start;
+	}
+	.fill {
+		fill: var(--box);
+		stroke: var(--line);
+		stroke-width: 2;
+	}
+	.accent {
+		fill: var(--accent);
+	}
+	text.on-accent {
+		fill: var(--on-accent);
+	}
+	.line,
+	.arrow {
+		fill: none;
+		stroke: var(--muted);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	/* The scene is a picture of a game, so it keeps its colors on light and dark pages. */
+	.messy :is(.sky, .far, .ground, .hero, .danger) {
+		stroke: #2a212c;
+		stroke-width: 4;
+	}
+	.messy .sky {
+		fill: #8fb4d8;
+	}
+	.messy .far {
+		fill: #d99a5b;
+	}
+	.messy .ground {
+		fill: #7fb069;
+	}
+	.messy .hero {
+		fill: #d9a35b;
+	}
+	.messy .danger {
+		fill: #8fae62;
+	}
+	.clear .sky {
+		fill: #33405a;
+	}
+	.clear .far {
+		fill: #3d4c69;
+	}
+	.clear .ground {
+		fill: #1d2536;
+	}
+	.clear .hero {
+		fill: #ffc83d;
+	}
+	.clear .danger {
+		fill: #ff6b57;
+	}
+</style>
