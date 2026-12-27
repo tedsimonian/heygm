@@ -630,7 +630,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/workspace/projectContributions.test.ts` | disposable upstream and fork repositories, real fetch and branch pushes at the run's own priority | 15 s (Linux batch fastest of six runs 2.4 s, a prepared task kept on a detached checkout) |
 | `src/core/forge/signIns.test.ts` | the app's git sign-in helper script | 5 s default |
 | `src/core/pi/personalizeTool.test.ts` | real git | 5 s default |
-| `src/core/plugins/borrowedPlugin.test.ts` | real git at the run's own priority, through `tests/helpers/pluginInstallerHarness.ts` | 5 s default |
 | `src/core/plugins/pluginInstaller.test.ts` | real git at the run's own priority, npm pack (a local registry that answers nothing), tar | 10 s on the npm test, 5 s default for the rest |
 | `src/core/plugins/installSources.installer.test.ts` | real git and npm pack at the run's own priority, through `tests/helpers/pluginInstallerHarness.ts` | 10 s on the npm test, 5 s default for the rest |
 | `src/core/plugins/listingCheck.integration.test.ts` | real git at the run's own priority, the panel compiler over every mix of its faults, and three times the listing check's own command | 60 s on each mix and on the command, 5 s default for the rest |

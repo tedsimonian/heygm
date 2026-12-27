@@ -4,14 +4,14 @@ import { parseFrontmatter } from "@earendil-works/pi-coding-agent";
 export function skillWords(text: string): { name: string; description: string } | null {
   try {
     const { frontmatter } = parseFrontmatter(text);
-    const description = words(frontmatter.description);
-    return description ? { name: words(frontmatter.name), description } : null;
+    const description = oneLine(frontmatter.description);
+    return description ? { name: oneLine(frontmatter.name), description } : null;
   } catch {
     return null;
   }
 }
 
 /** A manifest's text on one line, empty for anything else. */
-export function words(value: unknown): string {
+export function oneLine(value: unknown): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
 }

@@ -17,7 +17,7 @@ import {
   type RunbookTool,
 } from "@shared/runbooks";
 import { skillDeclaresHooks } from "../claude/claudeClientTools";
-import { skillWords, words } from "../pi/skillWords";
+import { oneLine, skillWords } from "../pi/skillWords";
 import { GUIDANCE_FILES, PROGRAM_FILES } from "../runbooks/runbookFiles";
 import { skillFolders } from "../session/projectResources";
 import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "./pluginCaps";
@@ -152,13 +152,14 @@ export async function borrowPlugin(
       `Its skills hold ${programs.length} programs, more than the ${RUNBOOK_PROGRAMS_MAX} one add takes. ${ONE_FOLDER}`,
     );
   const only = kept.length === 1 ? kept[0] : undefined;
-  const id = slug(words(manifest?.name) || only?.name || "", from.suggestedId);
+  const id = slug(oneLine(manifest?.name) || only?.name || "", from.suggestedId);
   const runbook: RunbookManifest = {
     id,
-    name: words(manifest?.displayName) || words(manifest?.name) || only?.name || from.suggestedId,
-    description: (words(manifest?.description) || only?.description || "").slice(0, 1024),
+    name:
+      oneLine(manifest?.displayName) || oneLine(manifest?.name) || only?.name || from.suggestedId,
+    description: (oneLine(manifest?.description) || only?.description || "").slice(0, 1024),
     author: authorOf(manifest) || from.author || from.suggestedId,
-    version: words(manifest?.version) || from.version || "1",
+    version: oneLine(manifest?.version) || from.version || "1",
     ...(kept.length > 0 ? { skills: "skills" } : {}),
     ...(programs.length > 0 ? { programs } : {}),
     ...(tools.length > 0 ? { tools } : {}),
@@ -340,8 +341,8 @@ async function countFiles(dir: string, places: readonly string[]): Promise<numbe
 
 function authorOf(manifest: PluginManifest | null): string {
   const author = manifest?.author;
-  if (author && typeof author === "object") return words((author as { name?: unknown }).name);
-  return words(author);
+  if (author && typeof author === "object") return oneLine((author as { name?: unknown }).name);
+  return oneLine(author);
 }
 
 /** A name in the lowercase words and single dashes a runbook's id takes. */
