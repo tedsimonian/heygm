@@ -30,6 +30,7 @@ import { useTypingMark } from "./typingMarkState";
 import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
+import { FACTS_ROW, StudioFacts, StudioTrays, useStudioFacts } from "./work/StudioFacts";
 
 /** Prompt lives on the window overlay, so its cap is the window minus
  *  occupied rails, not the stage's `cqw`. */
@@ -187,7 +188,13 @@ export const HomePrompt = memo(function HomePrompt({
   const lastTurnHeights = useShellStore((s) =>
     shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
   );
-  const heights = lastTurnHeights ? lastTurnHeights.split(",").map(Number) : [];
+  // The three facts stand between the last turn and the input, never over a card.
+  const facts = useStudioFacts();
+  const factsShown = facts.any && !cardUp;
+  const heights = [
+    ...(lastTurnHeights ? lastTurnHeights.split(",").map(Number) : []),
+    ...(factsShown ? [FACTS_ROW] : []),
+  ];
   const laneRise = lastTurnRise(heights);
   const lane = lastTurnLane(heights);
   // The whole lane, for what sits above the input and must clear it (the gate).
@@ -297,6 +304,7 @@ export const HomePrompt = memo(function HomePrompt({
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <PromptRoom />
+      {!cardUp && <StudioTrays facts={facts} />}
       <div
         ref={dockRef}
         data-prompt-dock=""
@@ -341,6 +349,7 @@ export const HomePrompt = memo(function HomePrompt({
           }}
         >
           <LastTurn />
+          {factsShown && <StudioFacts facts={facts} />}
         </div>
         <GoOn />
         <VoiceInput

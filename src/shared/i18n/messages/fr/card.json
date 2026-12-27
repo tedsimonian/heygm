@@ -78,6 +78,7 @@
     "many": "{count} autres appels attendent",
     "other": "{count} autres appels attendent"
   },
+  "cardAsksYou": "Votre GM demande",
   "cardBodyDrawingsOff": "Cette carte est trop grande pour exécuter ses dessins, ils sont donc désactivés. Ses mots et ses images figurent ci-dessous.",
   "cardBodyFailed": "Trop de cartes avec des dessins sont ouvertes pour dessiner celle-ci.",
   "cardBodyFrameTitle": "Corps de {title}",

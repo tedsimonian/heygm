@@ -855,6 +855,7 @@
         <item quantity="one">%1$s more call waits</item>
         <item quantity="other">%1$s more calls wait</item>
     </plurals>
+    <string name="cardAsksYou">Your GM asks</string>
     <string name="cardBodyDrawingsOff">This card is too large to run its drawings, so they are off. Its words and pictures are below.</string>
     <string name="cardBodyFailed">Too many cards with drawings are open to draw this one.</string>
     <string name="cardBodyFrameTitle">%1$s body</string>
@@ -11096,6 +11097,20 @@
     <string name="shellDiagnosticsRetry">Try Turn off or OK again to save your choice.</string>
     <string name="shellDiagnosticsSaving">Saving...</string>
     <string name="shellDiagnosticsTurnOff">Turn off</string>
+    <string name="shellFactFinished">%1$s finished</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="one">%1$s needs you</item>
+        <item quantity="other">%1$s need you</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="one">%1$s problem</item>
+        <item quantity="other">%1$s problems</item>
+    </plurals>
+    <string name="shellFactWorking">%1$s working</string>
+    <string name="shellFacts">Right now</string>
+    <string name="shellFinishedClear">Clear all</string>
+    <string name="shellFinishedEmpty">Nothing new is finished.</string>
+    <string name="shellFinishedTitle">Finished</string>
     <string name="shellGateBack">Where I live</string>
     <string name="shellGateChoiceAnother">Another computer</string>
     <string name="shellGateChoiceAnotherSub">Let me run on another computer. You control me from here.</string>
@@ -11137,6 +11152,10 @@
     <string name="shellMainMessageConnectFirst">Connect a subscription first</string>
     <string name="shellMainMessagePickingKey">Settings is waiting for a dictation key</string>
     <string name="shellMainMessageRecording">A recording is running</string>
+    <string name="shellNav">Your studio</string>
+    <string name="shellNavFind">Find</string>
+    <string name="shellNavPath">Path</string>
+    <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc cancels · another key acts as usual</string>
     <string name="shellNextKeysLabel">Next keys</string>
     <string name="shellNextKeysThen">then</string>
@@ -11230,6 +11249,31 @@
     <string name="shellVoiceNotNow">Not now</string>
     <string name="shellVoiceOpenSettings">Open System Settings</string>
     <string name="shellVoiceOpenWindowsSettings">Open Windows Settings</string>
+    <string name="shellWorkAllAreas">All areas</string>
+    <string name="shellWorkAnswer">Answer it</string>
+    <string name="shellWorkArea">Show one area</string>
+    <string name="shellWorkBoard">Open the task board</string>
+    <string name="shellWorkCommandWords">tasks, activity, work, list, helpers</string>
+    <string name="shellWorkEmpty">No work yet.</string>
+    <string name="shellWorkEmptyArea">Nobody works on %1$s right now.</string>
+    <string name="shellWorkEmptyHow">Tell your GM what to make, and the work shows here.</string>
+    <string name="shellWorkHere">All work is already open.</string>
+    <string name="shellWorkLater">For later</string>
+    <string name="shellWorkLog">Everything that happened</string>
+    <string name="shellWorkMore">Show %1$s more</string>
+    <string name="shellWorkNeedsYou">Needs you</string>
+    <string name="shellWorkOpen">Open this work</string>
+    <string name="shellWorkOpenAll">See all work</string>
+    <string name="shellWorkProblems">Problems</string>
+    <string name="shellWorkShowAllAreas">Show all areas</string>
+    <string name="shellWorkStepJoined">Added to the game</string>
+    <string name="shellWorkStepReviewed">Checked by a second helper</string>
+    <string name="shellWorkStepSaved">Work saved</string>
+    <string name="shellWorkStepTested">Tests passed</string>
+    <string name="shellWorkSteps">Steps done</string>
+    <string name="shellWorkTitle">All work</string>
+    <string name="shellWorkWaiting">Waiting</string>
+    <string name="shellWorkWorking">Working</string>
     <string name="starAskButton">Star on GitHub</string>
     <string name="starAskLabel">Open source</string>
     <string name="starAskWords">HeyGM is open source. If you find it useful, a star on GitHub helps more people discover it.</string>
@@ -11904,6 +11948,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">Processor use unavailable</string>
     <string name="uiTaskResourceUseUnavailable">Use unavailable</string>
+    <string name="uiView">View</string>
+    <string name="uiViewReset">Reset view</string>
+    <string name="uiViewZoomIn">Zoom in</string>
+    <string name="uiViewZoomOut">Zoom out</string>
     <string name="uiVoiceAbandon">Abandon</string>
     <string name="uiVoiceAccept">Accept</string>
     <string name="uiVoiceHint">type, or press/hold right ⌥ to talk</string>

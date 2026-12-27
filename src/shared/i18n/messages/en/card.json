@@ -73,6 +73,7 @@
     "one": "{count} more call waits",
     "other": "{count} more calls wait"
   },
+  "cardAsksYou": "Your GM asks",
   "cardBodyDrawingsOff": "This card is too large to run its drawings, so they are off. Its words and pictures are below.",
   "cardBodyFailed": "Too many cards with drawings are open to draw this one.",
   "cardBodyFrameTitle": "{title} body",

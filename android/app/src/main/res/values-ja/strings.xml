@@ -817,6 +817,7 @@
     <plurals name="cardAsksMoreWaiting">
         <item quantity="other">ほかに %1$s 件の呼び出しが待っています</item>
     </plurals>
+    <string name="cardAsksYou">GMからの質問</string>
     <string name="cardBodyDrawingsOff">このカードは大きすぎて描画を実行できないため、描画はオフになっています。言葉と画像は下にあります。</string>
     <string name="cardBodyFailed">描画のあるカードが多く開いているため、このカードを描画できません。</string>
     <string name="cardBodyFrameTitle">%1$s の本文</string>
@@ -10772,6 +10773,18 @@
     <string name="shellDiagnosticsRetry">選択を保存するには、もう一度「オフにする」か「OK」を押してください。</string>
     <string name="shellDiagnosticsSaving">保存中...</string>
     <string name="shellDiagnosticsTurnOff">オフにする</string>
+    <string name="shellFactFinished">%1$s件が完了</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="other">%1$s件があなた待ち</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="other">問題 %1$s件</item>
+    </plurals>
+    <string name="shellFactWorking">%1$s件が作業中</string>
+    <string name="shellFacts">いま</string>
+    <string name="shellFinishedClear">すべて消す</string>
+    <string name="shellFinishedEmpty">新しく完了したものはありません。</string>
+    <string name="shellFinishedTitle">完了</string>
     <string name="shellGateBack">私の住む場所</string>
     <string name="shellGateChoiceAnother">別のコンピューター</string>
     <string name="shellGateChoiceAnotherSub">別のコンピューターで私を動かしてください。操作はここから行います。</string>
@@ -10812,6 +10825,10 @@
     <string name="shellMainMessageConnectFirst">先にサブスクリプションを接続してください</string>
     <string name="shellMainMessagePickingKey">設定が音声入力のキーを待っています</string>
     <string name="shellMainMessageRecording">録音中です</string>
+    <string name="shellNav">あなたのスタジオ</string>
+    <string name="shellNavFind">探す</string>
+    <string name="shellNavPath">道のり</string>
+    <string name="shellNavStudio">スタジオ</string>
     <string name="shellNextKeysHint">Esc で取り消し · 他のキーは通常どおり動作</string>
     <string name="shellNextKeysLabel">次のキー</string>
     <string name="shellNextKeysThen">続けて</string>
@@ -10903,6 +10920,31 @@
     <string name="shellVoiceNotNow">今はしない</string>
     <string name="shellVoiceOpenSettings">システム設定を開く</string>
     <string name="shellVoiceOpenWindowsSettings">Windows の設定を開く</string>
+    <string name="shellWorkAllAreas">すべての分野</string>
+    <string name="shellWorkAnswer">答える</string>
+    <string name="shellWorkArea">分野を選んで表示</string>
+    <string name="shellWorkBoard">タスクボードを開く</string>
+    <string name="shellWorkCommandWords">タスク, 活動, 作業, 一覧, ヘルパー</string>
+    <string name="shellWorkEmpty">まだ作業はありません。</string>
+    <string name="shellWorkEmptyArea">いま%1$sの作業はありません。</string>
+    <string name="shellWorkEmptyHow">GMに作りたいものを伝えると、作業がここに出ます。</string>
+    <string name="shellWorkHere">すべての作業はもう開いています。</string>
+    <string name="shellWorkLater">あとで</string>
+    <string name="shellWorkLog">これまでの出来事</string>
+    <string name="shellWorkMore">あと%1$s件を表示</string>
+    <string name="shellWorkNeedsYou">あなた待ち</string>
+    <string name="shellWorkOpen">この作業を開く</string>
+    <string name="shellWorkOpenAll">すべての作業を見る</string>
+    <string name="shellWorkProblems">問題</string>
+    <string name="shellWorkShowAllAreas">すべての分野を表示</string>
+    <string name="shellWorkStepJoined">ゲームに追加</string>
+    <string name="shellWorkStepReviewed">別のヘルパーが確認</string>
+    <string name="shellWorkStepSaved">作業を保存</string>
+    <string name="shellWorkStepTested">テスト合格</string>
+    <string name="shellWorkSteps">終わった手順</string>
+    <string name="shellWorkTitle">すべての作業</string>
+    <string name="shellWorkWaiting">待機中</string>
+    <string name="shellWorkWorking">作業中</string>
     <string name="starAskButton">GitHub でスターを付ける</string>
     <string name="starAskLabel">オープンソース</string>
     <string name="starAskWords">HeyGM はオープンソースです。役に立つと感じたら、GitHub でスターを付けていただくと、より多くの人に見つけてもらえます。</string>
@@ -11545,6 +11587,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">プロセッサの使用状況を取得できません</string>
     <string name="uiTaskResourceUseUnavailable">使用状況を取得できません</string>
+    <string name="uiView">表示</string>
+    <string name="uiViewReset">表示を元に戻す</string>
+    <string name="uiViewZoomIn">拡大</string>
+    <string name="uiViewZoomOut">縮小</string>
     <string name="uiVoiceAbandon">破棄</string>
     <string name="uiVoiceAccept">確定</string>
     <string name="uiVoiceHint">入力するか、右 ⌥ を押す/長押しして話す</string>

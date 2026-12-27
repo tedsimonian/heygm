@@ -78,6 +78,7 @@
     "many": "Mais {count} chamadas esperam",
     "other": "Mais {count} chamadas esperam"
   },
+  "cardAsksYou": "Seu GM pergunta",
   "cardBodyDrawingsOff": "Este cartão é grande demais para executar seus desenhos, então eles estão desligados. As palavras e imagens dele estão abaixo.",
   "cardBodyFailed": "Há cartões com desenhos demais abertos para desenhar este.",
   "cardBodyFrameTitle": "Corpo de {title}",

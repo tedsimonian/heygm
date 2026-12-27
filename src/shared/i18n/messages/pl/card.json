@@ -83,6 +83,7 @@
     "many": "Czeka jeszcze {count} wywołań",
     "other": "Czeka jeszcze {count} wywołania"
   },
+  "cardAsksYou": "Twój GM pyta",
   "cardBodyDrawingsOff": "Ta karta jest zbyt duża, aby uruchomić jej rysunki, więc są wyłączone. Jej tekst i obrazy znajdziesz poniżej.",
   "cardBodyFailed": "Zbyt wiele kart z rysunkami jest otwartych, aby narysować tę.",
   "cardBodyFrameTitle": "Treść karty „{title}”",

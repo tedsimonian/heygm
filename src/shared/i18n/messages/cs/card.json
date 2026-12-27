@@ -83,6 +83,7 @@
     "many": "Čeká ještě {count} volání",
     "other": "Čeká ještě {count} volání"
   },
+  "cardAsksYou": "Váš GM se ptá",
   "cardBodyDrawingsOff": "Tato karta je příliš velká na to, aby spustila své kresby, proto jsou vypnuté. Její text a obrázky najdete níže.",
   "cardBodyFailed": "Je otevřeno příliš mnoho karet s kresbami, takže tuto nelze vykreslit.",
   "cardBodyFrameTitle": "Obsah karty {title}",

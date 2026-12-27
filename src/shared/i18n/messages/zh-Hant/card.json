@@ -68,6 +68,7 @@
     "plural": "count",
     "other": "還有 {count} 個呼叫在等待"
   },
+  "cardAsksYou": "你的 GM 問",
   "cardBodyDrawingsOff": "這張卡片太大，無法執行其中的繪圖，所以繪圖已關閉。它的文字和圖片在下方。",
   "cardBodyFailed": "開啟的含繪圖卡片太多，無法繪製這張卡片。",
   "cardBodyFrameTitle": "{title} 內文",

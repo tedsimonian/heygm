@@ -188,7 +188,11 @@ function nearestOnScale(scale: readonly ScaleToken[], px: number): string {
 }
 
 export function nearestTextSizeToken(px: number): string {
-  return nearestOnScale(TEXT_SIZE_TOKENS, px);
+  // Micro labels are drawn at the size of metadata, and the name that says
+  // metadata is the one to suggest for that size.
+  const nearest = nearestOnScale(TEXT_SIZE_TOKENS, px);
+  const size = TEXT_SIZE_TOKENS.find(({ name }) => name === nearest)?.px;
+  return TEXT_SIZE_TOKENS.findLast((token) => token.px === size)?.name ?? nearest;
 }
 
 export function nearestRadiusToken(px: number): string {

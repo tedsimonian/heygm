@@ -118,7 +118,9 @@ function pickedCount(answers: FrameAnswers | undefined): number {
   );
 }
 
-function footerAnswers(answers: FrameAnswers): string {
+/** Null once every question has its answer: then the buttons say what is next. */
+function footerAnswers(answers: FrameAnswers): string | null {
+  if (answers.of === answers.answered) return null;
   return answersLine({
     answered: pickedCount(answers),
     of: answers.of,
@@ -488,7 +490,7 @@ export function StackedCard({
           }
         />
       </span>
-    ) : (
+    ) : footerAnswers(answers) === null ? undefined : (
       <span
         data-card-answers=""
         data-card-footer-queue=""

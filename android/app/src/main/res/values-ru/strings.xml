@@ -931,6 +931,7 @@
         <item quantity="many">Ещё %1$s вызовов ждут</item>
         <item quantity="other">Ещё %1$s вызова ждут</item>
     </plurals>
+    <string name="cardAsksYou">Ваш GM спрашивает</string>
     <string name="cardBodyDrawingsOff">Эта карточка слишком большая, чтобы запускать её рисунки, поэтому они выключены. Её текст и изображения ниже.</string>
     <string name="cardBodyFailed">Открыто слишком много карточек с рисунками, чтобы отрисовать эту.</string>
     <string name="cardBodyFrameTitle">Содержимое карточки «%1$s»</string>
@@ -11744,6 +11745,24 @@
     <string name="shellDiagnosticsRetry">Нажмите «Выключить» или «ОК» ещё раз, чтобы сохранить выбор.</string>
     <string name="shellDiagnosticsSaving">Сохранение…</string>
     <string name="shellDiagnosticsTurnOff">Выключить</string>
+    <string name="shellFactFinished">Готово: %1$s</string>
+    <plurals name="shellFactNeedsYou">
+        <item quantity="one">Ждут вас: %1$s</item>
+        <item quantity="few">Ждут вас: %1$s</item>
+        <item quantity="many">Ждут вас: %1$s</item>
+        <item quantity="other">Ждут вас: %1$s</item>
+    </plurals>
+    <plurals name="shellFactProblem">
+        <item quantity="one">Проблемы: %1$s</item>
+        <item quantity="few">Проблемы: %1$s</item>
+        <item quantity="many">Проблемы: %1$s</item>
+        <item quantity="other">Проблемы: %1$s</item>
+    </plurals>
+    <string name="shellFactWorking">В работе: %1$s</string>
+    <string name="shellFacts">Сейчас</string>
+    <string name="shellFinishedClear">Убрать всё</string>
+    <string name="shellFinishedEmpty">Нового готового пока нет.</string>
+    <string name="shellFinishedTitle">Готово</string>
     <string name="shellGateBack">Где я живу</string>
     <string name="shellGateChoiceAnother">Другой компьютер</string>
     <string name="shellGateChoiceAnotherSub">Я буду работать на другом компьютере, а вы будете управлять мной отсюда.</string>
@@ -11787,6 +11806,10 @@
     <string name="shellMainMessageConnectFirst">Сначала подключите подписку</string>
     <string name="shellMainMessagePickingKey">Настройки ждут выбора клавиши диктовки</string>
     <string name="shellMainMessageRecording">Идёт запись</string>
+    <string name="shellNav">Ваша студия</string>
+    <string name="shellNavFind">Найти</string>
+    <string name="shellNavPath">Путь</string>
+    <string name="shellNavStudio">Студия</string>
     <string name="shellNextKeysHint">Esc — отмена · другие клавиши работают как обычно</string>
     <string name="shellNextKeysLabel">Следующие клавиши</string>
     <string name="shellNextKeysThen">затем</string>
@@ -11884,6 +11907,31 @@
     <string name="shellVoiceNotNow">Не сейчас</string>
     <string name="shellVoiceOpenSettings">Открыть Системные настройки</string>
     <string name="shellVoiceOpenWindowsSettings">Открыть Параметры Windows</string>
+    <string name="shellWorkAllAreas">Все области</string>
+    <string name="shellWorkAnswer">Ответить</string>
+    <string name="shellWorkArea">Показать одну область</string>
+    <string name="shellWorkBoard">Открыть доску задач</string>
+    <string name="shellWorkCommandWords">задачи, активность, работа, список, помощники</string>
+    <string name="shellWorkEmpty">Работы пока нет.</string>
+    <string name="shellWorkEmptyArea">Сейчас никто не работает над: %1$s.</string>
+    <string name="shellWorkEmptyHow">Скажите GM, что сделать, и работа появится здесь.</string>
+    <string name="shellWorkHere">Вся работа уже открыта.</string>
+    <string name="shellWorkLater">На потом</string>
+    <string name="shellWorkLog">Всё, что произошло</string>
+    <string name="shellWorkMore">Показать ещё %1$s</string>
+    <string name="shellWorkNeedsYou">Ждёт вас</string>
+    <string name="shellWorkOpen">Открыть эту работу</string>
+    <string name="shellWorkOpenAll">Показать всю работу</string>
+    <string name="shellWorkProblems">Проблемы</string>
+    <string name="shellWorkShowAllAreas">Показать все области</string>
+    <string name="shellWorkStepJoined">Добавлено в игру</string>
+    <string name="shellWorkStepReviewed">Проверено вторым помощником</string>
+    <string name="shellWorkStepSaved">Работа сохранена</string>
+    <string name="shellWorkStepTested">Тесты пройдены</string>
+    <string name="shellWorkSteps">Сделанные шаги</string>
+    <string name="shellWorkTitle">Вся работа</string>
+    <string name="shellWorkWaiting">Ожидает</string>
+    <string name="shellWorkWorking">В работе</string>
     <string name="starAskButton">Поставить звезду на GitHub</string>
     <string name="starAskLabel">Открытый код</string>
     <string name="starAskWords">HeyGM — проект с открытым кодом. Если он вам полезен, звезда на GitHub поможет большему числу людей узнать о нём.</string>
@@ -12622,6 +12670,10 @@
     </plurals>
     <string name="uiTaskResourceUseProcessorsUnavailable">Нагрузка на процессор недоступна</string>
     <string name="uiTaskResourceUseUnavailable">Данные о потреблении недоступны</string>
+    <string name="uiView">Вид</string>
+    <string name="uiViewReset">Сбросить вид</string>
+    <string name="uiViewZoomIn">Приблизить</string>
+    <string name="uiViewZoomOut">Отдалить</string>
     <string name="uiVoiceAbandon">Отменить</string>
     <string name="uiVoiceAccept">Принять</string>
     <string name="uiVoiceHint">введите текст или нажмите либо удерживайте правый ⌥, чтобы говорить</string>
