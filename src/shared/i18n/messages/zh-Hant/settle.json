@@ -155,6 +155,7 @@
   "settleOverrideLabel": "越過暫緩",
   "settleProblemConflict": "它和專案裡較新的工作有衝突，負責的助手需要把它更新到最新",
   "settleProblemDetachedHead": "你的專案不在任何有名稱的分支上，請先切換到一個分支",
+  "settleProblemGitRefused": "這部電腦上的 Git 拒絕了合併，原因在任務的「動態」分頁中",
   "settleProblemHostRefused": "專案的主機不允許這麼做，請向專案擁有者要求存取權限",
   "settleProblemHostUnreached": "無法連線到專案的主機，請再試一次",
   "settleProblemLocalConflict": "無法更新到最新，這項工作和你的專案改動了同一處",

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "merge-without-git-name",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Merging works when Git has no name set",
+      "body": "Accepting a finished build now works on a computer where Git has no name or email set. HeyGM signs that one merge itself, uses your own name when you have one, and never changes your Git settings. When Git refuses a merge for another reason, HeyGM no longer says two pieces of work changed the same place; the task's Activity tab shows Git's own reason.",
+      "noPicture": "The merge button and the Activity line look the same; only the result and the words change.",
+      "noDocsSite": "Restores how merging already reads in the guide.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

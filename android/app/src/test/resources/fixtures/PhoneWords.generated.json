@@ -9114,6 +9114,7 @@
   {"said":{"m":"settleOverrideLabel"},"words":"Override"},
   {"said":{"m":"settleProblemConflict"},"words":"it conflicts with newer work in the project - its helper needs to bring it up to date"},
   {"said":{"m":"settleProblemDetachedHead"},"words":"your project is not on a named branch - switch to one first"},
+  {"said":{"m":"settleProblemGitRefused"},"words":"Git on this computer refused the merge - the task's Activity tab has its reason"},
   {"said":{"m":"settleProblemHostRefused"},"words":"the project's host did not allow it - ask the project's owner for access"},
   {"said":{"m":"settleProblemHostUnreached"},"words":"could not reach the project's host - try again"},
   {"said":{"m":"settleProblemLocalConflict"},"words":"could not bring it up to date - the work and your project changed the same place"},

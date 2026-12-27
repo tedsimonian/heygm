@@ -11412,6 +11412,7 @@
     <string name="settleOverrideLabel">Výjimka</string>
     <string name="settleProblemConflict">koliduje s novější prací v projektu – její pomocník ji musí aktualizovat</string>
     <string name="settleProblemDetachedHead">váš projekt není na pojmenované větvi – nejdřív na nějakou přepněte</string>
+    <string name="settleProblemGitRefused">Git na tomto počítači sloučení odmítl – důvod najdete u úkolu na kartě Aktivita</string>
     <string name="settleProblemHostRefused">hostitel projektu to nepovolil – požádejte vlastníka projektu o přístup</string>
     <string name="settleProblemHostUnreached">hostitel projektu není dostupný – zkuste to znovu</string>
     <string name="settleProblemLocalConflict">nepodařilo se ji aktualizovat – práce i váš projekt změnily stejné místo</string>

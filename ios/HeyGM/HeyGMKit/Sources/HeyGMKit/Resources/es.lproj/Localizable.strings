@@ -9489,6 +9489,7 @@
 "settleOverrideLabel" = "Excepción";
 "settleProblemConflict" = "choca con trabajo más reciente del proyecto: su ayudante tiene que actualizarla";
 "settleProblemDetachedHead" = "tu proyecto no está en una rama con nombre: cambia a una primero";
+"settleProblemGitRefused" = "Git rechazó la fusión en esta computadora: el motivo está en la pestaña Actividad de la tarea";
 "settleProblemHostRefused" = "el sitio que aloja el proyecto no lo permitió: pide acceso a quien es dueño del proyecto";
 "settleProblemHostUnreached" = "no se pudo conectar con el sitio que aloja el proyecto: inténtalo de nuevo";
 "settleProblemLocalConflict" = "no se pudo actualizar: el trabajo y tu proyecto cambiaron el mismo lugar";

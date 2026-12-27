@@ -41,6 +41,14 @@ export function projectFaultWords(fault: ProjectFileFault): string {
   return `${fault.path} ${what}${held ? `; ${held}` : ""}.`;
 }
 
+/**
+ * Whether the first mate hears of a fault, and so the person does: a file the
+ * app only does not read holds nothing back, so Settings names it and nobody
+ * is interrupted.
+ */
+export const isWorthTelling = (fault: ProjectFileFault): boolean =>
+  fault.kind !== "unknown-file" || heldBack(fault.path) !== undefined;
+
 function heldBack(path: string): string | undefined {
   const key = ruleKeyOf(path);
   // i18n-exempt: a wake served to the first mate, never shown to a person

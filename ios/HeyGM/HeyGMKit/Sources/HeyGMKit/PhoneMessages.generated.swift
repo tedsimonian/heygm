@@ -9814,6 +9814,7 @@ public enum PhoneMessages {
     public static func `settleOverrideLabel`() -> String { PhoneWords.format("settleOverrideLabel", []) }
     public static func `settleProblemConflict`() -> String { PhoneWords.format("settleProblemConflict", []) }
     public static func `settleProblemDetachedHead`() -> String { PhoneWords.format("settleProblemDetachedHead", []) }
+    public static func `settleProblemGitRefused`() -> String { PhoneWords.format("settleProblemGitRefused", []) }
     public static func `settleProblemHostRefused`() -> String { PhoneWords.format("settleProblemHostRefused", []) }
     public static func `settleProblemHostUnreached`() -> String { PhoneWords.format("settleProblemHostUnreached", []) }
     public static func `settleProblemLocalConflict`() -> String { PhoneWords.format("settleProblemLocalConflict", []) }
@@ -20775,6 +20776,7 @@ extension PhoneWords {
         "settleOverrideLabel": [],
         "settleProblemConflict": [],
         "settleProblemDetachedHead": [],
+        "settleProblemGitRefused": [],
         "settleProblemHostRefused": [],
         "settleProblemHostUnreached": [],
         "settleProblemLocalConflict": [],

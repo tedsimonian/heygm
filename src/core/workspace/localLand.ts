@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { defaultBranchName, resolveCommit } from "./changeReading";
+import { missingNameArgs } from "./commitName";
 import { git } from "./git";
 
 /**
@@ -75,12 +76,16 @@ type MergeInput = {
   target: string;
   head: string;
   message: string;
+  /** Looks once more, just before a write, whether the merge may still go in. */
+  check: () => void;
 };
 
 export async function mergeInFolder(input: MergeInput): Promise<void> {
-  const { repoDir, branch, into, target, head, message } = input;
+  const { repoDir, into, target, head, message, check } = input;
+  const named = await missingNameArgs(repoDir);
+  check();
   try {
-    await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
+    await git(repoDir, [...named, "merge", "--no-ff", "-m", message, head]);
   } catch (caught) {
     // Older Git cannot preflight, and the branch can move after a read.
     // Aborting removes the unmerged entries that distinguish a conflict from a hook refusal.
@@ -89,20 +94,16 @@ export async function mergeInFolder(input: MergeInput): Promise<void> {
     );
     await git(repoDir, ["merge", "--abort"]).catch(() => {});
     if (files.length) throw new LocalMergeConflict({ into, target, head, files });
-    const said = caught instanceof Error ? caught.message : String(caught);
-    throw new Error(
-      `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
-    );
+    throw refusedMerge(input, caught);
   }
 }
 
-// Keep the refusal short even when Git lists every conflicting hunk.
-function firstGitError(message: string): string {
-  const line = message
-    .split("\n")
-    .map((entry) => entry.trim())
-    .find((entry) => entry.startsWith("CONFLICT") || entry.startsWith("error:"));
-  return line ?? "";
+/** A merge Git did not write for a reason other than a conflict, in Git's own words. */
+function refusedMerge({ branch, into }: MergeInput, caught: unknown): Error {
+  const { stderr, message } = caught as { stderr?: unknown; message?: unknown };
+  const words = String(stderr ?? "").trim() || String(message ?? caught).trim();
+  // i18n-exempt: Git's words, for the record and the first mate; Activity reads its catalog line.
+  return new Error(`Git did not merge ${branch} into ${into}: ${words}`, { cause: caught });
 }
 
 /**
@@ -115,9 +116,7 @@ function firstGitError(message: string): string {
  * the same words the in-folder merge does and moves nothing.
  */
 export async function landBesideFolder(
-  input: MergeInput & {
-    check: () => void;
-  },
+  input: MergeInput,
 ): Promise<{ mode: "fast-forward" | "merge"; landed: LocalLanding }> {
   const { repoDir, branch, into, target, head } = input;
   // Moving a branch a working copy has checked out would leave that copy's
@@ -138,6 +137,7 @@ export async function landBesideFolder(
   input.check();
   const tree = await localMergeTree(repoDir, into, target, head);
   const commit = await git(repoDir, [
+    ...(await missingNameArgs(repoDir)),
     "commit-tree",
     tree,
     "-p",
@@ -146,7 +146,9 @@ export async function landBesideFolder(
     head,
     "-m",
     input.message,
-  ]);
+  ]).catch((caught: unknown) => {
+    throw refusedMerge(input, caught);
+  });
   await git(repoDir, ["update-ref", "-m", reason, ref, commit, target]);
   return { mode: "merge", landed: { sha: commit, from: target } };
 }
