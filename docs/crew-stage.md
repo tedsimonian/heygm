@@ -71,7 +71,7 @@ The GM's console is always the board's exact middle, and the board is as wide to
 ### The list of an area or a computer
 
 A press on an area, the trays or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
-Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and how it stands.
+Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and what it does now unless it rests.
 A row opens that task's record.
 An area with nobody offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
 The rest of the board goes dim while a list is open.

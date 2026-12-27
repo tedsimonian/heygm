@@ -85,8 +85,9 @@
   line-height: 18px;
 }
 .fm-crew-tag[data-crew-pile] > button {
-  transform-origin: 50% 50%;
-  transform: translate(-50%, -50%) scale(calc(1 / var(--crew-fit-scale)));
+  /* Past the last cartridge's edge, so each one shown can still be pointed at. */
+  transform-origin: 0 100%;
+  transform: translateY(-100%) scale(calc(1 / var(--crew-fit-scale))) translateY(6px);
   padding: 1px 7px;
   border: 0;
   border-radius: var(--radius-s);

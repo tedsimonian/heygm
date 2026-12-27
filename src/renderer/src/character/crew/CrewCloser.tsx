@@ -110,7 +110,6 @@ export function CrewCloser({
               key={mate.id}
               mate={mate}
               facts={facts?.[mate.id]}
-              away={away}
               look={away || place === "case" ? "resting" : mate.asks ? "asking" : "working"}
               onOpen={() => onOpen?.(mate.id)}
             />
@@ -161,13 +160,11 @@ function Mate({
   mate,
   facts,
   look,
-  away,
   onOpen,
 }: {
   mate: PlaceSaid["mates"][number];
   facts: CrewFacts | undefined;
   look: CartridgeLook;
-  away: boolean;
   onOpen: () => void;
 }) {
   const task = facts?.task;
@@ -177,11 +174,11 @@ function Mate({
         <SmallCartridge place={jobPlaceOf(task)} look={look} shell={shellOf(task?.tier)} />
         <span>
           <b>{task?.title ?? mate.id}</b>
-          {/* What one on a computer that is away does now is not known. */}
+          {/* A resting one only waits, and what one on a computer that is away does is not known. */}
           {task && (
             <small data-asks={look === "asking" ? "" : undefined}>
               {helperTitle(task)}
-              {!away && ` · ${taskStatusLabel(taskStatusOf(task))}`}
+              {look !== "resting" && ` · ${taskStatusLabel(taskStatusOf(task))}`}
             </small>
           )}
         </span>

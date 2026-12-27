@@ -166,6 +166,7 @@ export function CrewPlaces({
             {/* The place's own button says the same to the keyboard. */}
             <button
               type="button"
+              dir="ltr"
               tabIndex={-1}
               style={{ pointerEvents: interactive ? "auto" : "none" }}
               onClick={() => onPress(place)}

@@ -1,7 +1,7 @@
 import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
 import { HOME_COMPUTER } from "../crew/roster";
 import { type Seen, see } from "./camera";
-import { slotStand, trayStand } from "./layout";
+import { type Plan, type Stand, slotStand, trayStand } from "./layout";
 import { nameLean, sideways } from "./peers";
 import type { BoardFrame, TableFrame } from "./table";
 
@@ -37,6 +37,15 @@ const LEAST_NAME = 106;
 /** Px of the window from a computer to its name's middle, and round a name. */
 const NAME_OFF = 18;
 const NAME_HALF = 12;
+
+/** The right cartridge of a place's farthest slot box, which has nobody standing behind it. */
+function farCorner(plan: Plan, place: string): Stand {
+  const boxes = [...plan].filter(([part]) => part.startsWith(`slots:${place}:`));
+  const rights = boxes.map((_, box) => slotStand(plan, place, box * 3 + 1));
+  return rights.reduce((far, one) =>
+    one.y - far.y > 0.01 || (Math.abs(one.y - far.y) <= 0.01 && one.x > far.x) ? one : far,
+  );
+}
 
 export function spotsOf(
   { plan, fade, boards, piles, lift }: TableFrame,
@@ -104,9 +113,9 @@ export function spotsOf(
   for (const [place, more] of piles) {
     const board = boards.find(({ id }) => place === `@${id}`);
     if (more <= 0 || board?.closed) continue;
-    const seats = [...plan].filter(([part]) => part.startsWith(`slots:${place}:`)).length * 3;
-    const stand = place === "case" ? trayStand(plan, 14) : slotStand(plan, place, seats - 2);
-    tag(`+${place}`, "pile", at(stand.x + 0.3, stand.y, stand.z + 0.9), board?.slid);
+    // Beside the last cartridge, never on one: each one shown can still be pointed at.
+    const { x, y, z } = place === "case" ? trayStand(plan, 15) : farCorner(plan, place);
+    tag(`+${place}`, "pile", at(x + 0.4, y, z + 0.1), board?.slid);
   }
   for (const board of boards) if (board.slid >= 0.5) spots.push(computerSpot(board));
   return spots;
