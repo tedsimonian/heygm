@@ -223,9 +223,9 @@ test("editors follow each game's own lists, links and kinds", async () => {
     const title = (name: string) => main.getByRole("heading", { name, exact: true, level: 2 });
     const go = (id: string) => page.locator(`[data-editors-item="${id}"]`).click();
     const save = async () => {
-      const button = page.locator("[data-editors-save]");
-      await button.click();
-      await expect(button).toBeDisabled();
+      await page.locator("[data-editors-save]").click();
+      // Save is also off while it writes, so the words say when the files are done.
+      await expect(main.getByRole("status").first()).toHaveText(m.editorSame());
     };
     await shot(page, "start");
     await page
