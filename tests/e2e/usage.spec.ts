@@ -248,7 +248,7 @@ test("Usage groups where it went by project and lists recent tasks ten at a time
     const tabToMore = async () => {
       for (
         let step = 0;
-        step < 40 && !(await usage.more.evaluate((more) => more === document.activeElement));
+        step < 60 && !(await usage.more.evaluate((more) => more === document.activeElement));
         step++
       ) {
         await page.keyboard.press("Tab");

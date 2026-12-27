@@ -6,8 +6,10 @@
   [data-response-card] {
     --card-foot-air: var(--space-2);
   }
+}
+@media (max-height: 700px) and (min-width: 900px) {
   /* Up to three long choices and Chat share one row there and wrap their
-     words, so they leave the room to the text above them. */
+     words, so they leave the room to the text above them. A narrow window keeps rows. */
   [data-card-footer-group]:not(:has(> :nth-child(5))) {
     flex-wrap: nowrap !important;
   }
