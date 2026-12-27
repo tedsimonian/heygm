@@ -115,12 +115,17 @@ async function trial(name: string): Promise<boolean | "stop"> {
         const { pid } = other;
         setTimeout(() => {
           const window = pid === undefined ? null : desktop.biggestWindow([pid]);
-          if (window) desktop.bringToFront(window.id);
+          if (window) desktop.bringToFront(window.id, true);
         }, 500);
       }, 1_500);
     return desktop.hold(pid);
   };
-  const run = await play(windowsGames({ ...desktop, hold }), {
+  let insisted = false;
+  const bringToFront: typeof desktop.bringToFront = (window, insist) => {
+    insisted ||= insist;
+    desktop.bringToFront(window, insist);
+  };
+  const run = await play(windowsGames({ ...desktop, hold, bringToFront }), {
     plan,
     gameDir: folder,
     withoutInput: false,
@@ -141,7 +146,7 @@ async function trial(name: string): Promise<boolean | "stop"> {
   for (const [picture, pixels] of run.pictures)
     writeFileSync(join(evidence, `${name}-${picture}.png`), encodePng(pixels));
   say(
-    `${right ? "RIGHT" : "WRONG"} ${name}: ${JSON.stringify({ failed, unsure, mouseIsFree: free, doubt: run.doubt, looks: Math.round(run.looksPerSecond ?? 0), ...numbers })}`,
+    `${right ? "RIGHT" : "WRONG"} ${name}: ${JSON.stringify({ failed, unsure, mouseIsFree: free, doubt: run.doubt, insisted, looks: Math.round(run.looksPerSecond ?? 0), ...numbers })}`,
   );
   // No copy but the last two leaves the front by itself: Windows refused, or the person wants to stop.
   if (run.doubt && mustDoubt.length === 0) return "stop";

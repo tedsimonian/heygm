@@ -983,8 +983,17 @@ export type HostCapabilities = {
   readonly gameDesktop?: HostGameDesktop;
 };
 
+/** A window as the system names it; a long name is a bigint, and no reader shortens it. */
+export type HostWindowId = number | bigint;
+
 /** A window's own content, where it is on the screen. */
-export type HostGameWindow = { id: number; x: number; y: number; width: number; height: number };
+export type HostGameWindow = {
+  id: HostWindowId;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
 
 /** The desktop as a test of a Windows program uses it: it does what it is asked and decides nothing. */
 export type HostGameDesktop = {
@@ -997,13 +1006,14 @@ export type HostGameDesktop = {
     end: () => void;
   };
   biggestWindow: (pids: readonly number[]) => HostGameWindow | null;
-  area: (window: number) => HostGameWindow | null;
+  area: (window: HostWindowId) => HostGameWindow | null;
   /** The program whose window has the keyboard; 0 when none has. */
   frontPid: () => number;
-  bringToFront: (window: number) => void;
+  /** Asks for the front; `insist` also when the system keeps it for the program in use. */
+  bringToFront: (window: HostWindowId, insist: boolean) => void;
   /** Windows says the window stopped answering. */
-  hung: (window: number) => boolean;
-  askToClose: (window: number) => void;
+  hung: (window: HostWindowId) => boolean;
+  askToClose: (window: HostWindowId) => void;
   key: (key: { virtualKey: number; extended: boolean }, down: boolean) => void;
   pointer: (x: number, y: number) => void;
   button: (down: boolean) => void;

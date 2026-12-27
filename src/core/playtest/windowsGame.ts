@@ -282,8 +282,9 @@ export const windowsGames =
           if (!window) return false;
           // Windows may still refuse.
           if (!wasInFront && now() - askedFrontAt > ASK_FRONT_MS) {
+            // Politely first: that is enough where this app was in front.
+            desktop.bringToFront(window.id, askedFrontAt > 0);
             askedFrontAt = now();
-            desktop.bringToFront(window.id);
           }
           return false;
         }

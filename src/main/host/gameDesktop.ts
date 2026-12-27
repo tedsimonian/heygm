@@ -1,4 +1,4 @@
-import type { HostGameDesktop, HostGameWindow } from "@core/host";
+import type { HostGameDesktop, HostGameWindow, HostWindowId } from "@core/host";
 import koffi from "koffi";
 
 /**
@@ -7,6 +7,9 @@ import koffi from "koffi";
  * key presses, pictures of that window's part of the screen, and a job that
  * ends the game with this app, even when the app crashes. It decides nothing:
  * `src/core/playtest/windowsGame.ts` says when a key may be pressed.
+ *
+ * A handle stays exactly as koffi gave it, a number or a bigint: many of
+ * Windows' are too long for a number, which would name another object.
  */
 
 type Calls = ReturnType<typeof load>;
@@ -118,13 +121,13 @@ function sendMouse(flags: number, x = 0, y = 0): void {
   send(input);
 }
 
-function pidOf(window: number): number {
+function pidOf(window: HostWindowId): number {
   const pid = [0];
   return api().ownerOf(window, pid) === 0 ? 0 : (pid[0] ?? 0);
 }
 
 /** The part of the screen a window draws its content in; null when it has none. */
-function areaOf(window: number): HostGameWindow | null {
+function areaOf(window: HostWindowId): HostGameWindow | null {
   const rect = Buffer.alloc(16);
   const point = Buffer.alloc(8);
   if (api().minimized(window) || !api().clientRect(window, rect) || !api().toScreen(window, point))
@@ -146,12 +149,12 @@ function called(fn: Calls["copy"], ...args: unknown[]): Promise<number> {
 const KILL_ON_JOB_CLOSE = 0x2000;
 
 function hold(pid: number): ReturnType<HostGameDesktop["hold"]> {
-  const job = Number(api().createJob(null, null));
+  const job = api().createJob(null, null);
   if (!job) throw new Error("Windows made no job for the game.");
   const limits = Buffer.alloc(144);
   limits.writeUInt32LE(KILL_ON_JOB_CLOSE, 16);
   // Set quota, end, and read about.
-  const program = Number(api().openProcess(0x0100 | 0x0001 | 0x1000, 0, pid));
+  const program = api().openProcess(0x0100 | 0x0001 | 0x1000, 0, pid);
   const held =
     program !== 0 && api().setJob(job, 9, limits, limits.length) && api().joinJob(job, program);
   if (program) api().closeHandle(program);
@@ -173,7 +176,7 @@ function hold(pid: number): ReturnType<HostGameDesktop["hold"]> {
       let bytes = 0;
       let found = false;
       for (const each of pids()) {
-        const handle = Number(api().openProcess(0x1000, 0, each));
+        const handle = api().openProcess(0x1000, 0, each);
         if (!handle) continue;
         const info = Buffer.alloc(80);
         info.writeUInt32LE(info.length, 0);
@@ -197,10 +200,10 @@ function hold(pid: number): ReturnType<HostGameDesktop["hold"]> {
 
 /** Pictures of one part of the screen, one at a time, off the main thread. */
 function camera(width: number, height: number): ReturnType<HostGameDesktop["camera"]> {
-  const screen = Number(api().createDC(wide("DISPLAY"), null, null, null));
-  const memory = Number(api().compatibleDC(screen));
-  const bitmap = Number(api().compatibleBitmap(screen, width, height));
-  const before = Number(api().select(memory, bitmap));
+  const screen = api().createDC(wide("DISPLAY"), null, null, null);
+  const memory = api().compatibleDC(screen);
+  const bitmap = api().compatibleBitmap(screen, width, height);
+  const before = api().select(memory, bitmap);
   api().select(memory, before);
   const info = Buffer.alloc(44);
   info.writeUInt32LE(40, 0);
@@ -242,7 +245,7 @@ export function createGameDesktop(): HostGameDesktop {
     hold,
     biggestWindow: (pids) => {
       let biggest: HostGameWindow | null = null;
-      let window = Number(api().top(0));
+      let window: HostWindowId = api().top(0);
       // A list that changes while it is read could go round; no desktop holds this many.
       for (let count = 0; window && count < 10_000; count++) {
         if (api().visible(window) && pids.includes(pidOf(window))) {
@@ -252,20 +255,20 @@ export function createGameDesktop(): HostGameDesktop {
           if (area && (!biggest || area.width * area.height > biggest.width * biggest.height))
             biggest = area;
         }
-        window = Number(api().next(window, GW_HWNDNEXT));
+        window = api().next(window, GW_HWNDNEXT);
       }
       return biggest;
     },
     area: areaOf,
     frontPid: () => {
-      const window = Number(api().front());
+      const window = api().front();
       return window ? pidOf(window) : 0;
     },
-    bringToFront: (window) => {
+    bringToFront: (window, insist) => {
       // Windows lets only the program that had the last input choose the front
       // window. A mouse event that moves and presses nothing makes that this
       // one, as Microsoft's PowerToys does; the person said yes to it.
-      sendMouse(0);
+      if (insist) sendMouse(0);
       api().setFront(window);
     },
     hung: (window) => api().hung(window) !== 0,
