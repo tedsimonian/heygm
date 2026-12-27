@@ -51,9 +51,33 @@ Light. Save the random seed so any run can be replayed to find a bug.
 ## Test (ours)
 After a loss, does the tester name what they would do differently and press "again"?`;
 
+// i18n-exempt: served to a crewmate model, not shown to a person
+const STORY = `# Story and visual novel
+
+**Promise.** I care what happens, and my words mattered.
+
+**Build first.** One scene with three choices, in plain text. (Ours)
+
+## What makers learned
+- Let the player accept, reject or dodge the topic ([notes on Jon Ingold's talk](https://www.blog.radiator.debacle.us/2018/11/notes-on-sparking-dialogue-great.html)).
+- The shape of the choices shows who a character is (same source).
+- Let actions reveal the story ([four layers](https://gamedeveloper.com/design/4-layers-a-narrative-design-approach)).
+- If players cannot recall the story, it is not working ([Portal](https://cdn.fastly.steamstatic.com/apps/valve/2008/GDC2008_PortalPostMortem.pdf)).
+
+## Traps
+- Characters telling each other what they already know.
+- Branches that multiply beyond what can be written. Let paths meet again. (Ours)
+
+## Speed and memory (ours)
+Light. Voice and large pictures fill memory, so load one scene ahead and free the last.
+
+## Test (ours)
+Ask a tester to retell the scene and what each person wanted. A script can check that no branch is a dead end.`;
+
 const CARDS: Partial<Record<GameGenre, string>> = {
   racing: RACING,
   roguelike_survival2d: ROGUELIKE,
+  story: STORY,
 };
 
 /** The card for a kind of game with the line that says how to use it; empty for a kind with none. */

@@ -22,7 +22,9 @@ describe("firstVersionTask", () => {
       firstVersionTask({ ...game, genre }).intent.constraints?.[0]?.text ?? "";
     expect(textOf("racing")).toContain("One car, one looping track");
     expect(textOf("roguelike_survival2d")).toContain("Every run tells a new story");
-    expect(textOf("puzzle_strategy2d")).toBe(textOf());
+    expect(textOf("story")).toContain("my words mattered");
+    for (const held of ["horror", "farming", "action2d", "puzzle_strategy2d"] as const)
+      expect(textOf(held)).toBe(textOf());
   });
 
   it("asks before it builds", () => {
@@ -49,6 +51,7 @@ describe("firstVersionTask", () => {
   it("keeps the answers where later helpers read them", () => {
     const crew = readFileSync("resources/runbooks/game-craft/crew.md", "utf8");
     expect(FIRST_VERSION_PAGE).toContain("Commit game/vision.md");
+    expect(FIRST_VERSION_PAGE).toContain("the picture they picked");
     expect(crew).toContain("`game/vision.md`");
   });
 

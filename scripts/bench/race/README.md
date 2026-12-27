@@ -143,3 +143,19 @@ The card's racing game was the only one where slowing for a corner beat holding 
 **The cards stay on quality; their cost is not proven.** The tokens of the four games built with the page were not reported, so the win mark above cannot be checked. A card is about 300 tokens to read, and the games built with one were 3% and 10% longer.
 
 What this does not show: one run and one vote a game, people and answers made by AI, and the questions came as plain text, not on the app's card.
+
+### 2026-12-27, a first horror, story, farming and jumping game, with and without a card for the kind
+
+The same race with four new people and four new cards, without the plain AI side, which the race above had already placed last. The wording was frozen before the people were written. Every stage was a fresh helper, so all tokens were reported.
+
+| Game | Page: hopes, marks | Page and card | Judge's order for the person | Judge's order as its kind | Tokens, page | Tokens, card |
+|---|---|---|---|---|---|---|
+| Horror | 18, 17 | 18, 17 | page (small) | page (small) | 34 | 33 |
+| Story | 13, 16 | 15, 18 | card (clear) | card (clear) | 24 | 41 |
+| Farming | 11, 16 | 17, 15 | card (clear) | page (clear) | 28 | 29 |
+| Jumping | 16, 15 | 15, 19 | page (small) | card (clear) | 31 | 35 |
+| Together, of 160 | 122 | 134 | | | 117 | 138 |
+
+**Only the story card earned a place, and the owner decides whether it is worth its cost.** It was first both ways by a clear margin. It cost about 17 more, over the 10% mark: its story runs about 15 minutes against 1 to 5, as the person had hoped, so the extra went into the game. The horror card lost by a little. The farming card gave the person more of what they hoped for and a game with less to work towards. The jumping card made the better platformer and left out more of what the person had asked for, and the app's kind for it, "2D action or jumping", also holds games without a jump.
+
+What this does not show: one run and one vote a game, so a small gap can be luck; which cards to keep was decided after the scores were known; people and answers were made by AI; questions came as plain text, and the page was the one before pictures. Tokens are thousands above an empty helper's, for asking and building as two helpers. After this race, step 5 of the page also says how to write down a picked picture; that line is not raced.
