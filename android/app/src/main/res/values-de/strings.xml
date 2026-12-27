@@ -4393,7 +4393,7 @@
     <string name="mergeButtonAfterFixing">Nach dem Beheben der Fehler zusammenführen</string>
     <string name="mergeButtonAnyway">Trotzdem zusammenführen</string>
     <string name="mergeButtonBatch">Im nächsten Bündel zusammenführen</string>
-    <string name="mergeButtonBranch">Branch zusammenführen</string>
+    <string name="mergeButtonBranch">Ins Spiel aufnehmen</string>
     <string name="mergeButtonFailedChecks">Mit fehlgeschlagenen Überprüfungen zusammenführen</string>
     <string name="mergeButtonNotNow">Nicht jetzt</string>
     <string name="mergeButtonOnceApproved">Zusammenführen, sobald genehmigt</string>
@@ -4910,7 +4910,7 @@
     <string name="panelRetry">Erneut versuchen</string>
     <string name="panelSaidLineOpen">%1$s öffnen</string>
     <string name="panelSettingsAppearance">Erscheinungsbild</string>
-    <string name="panelSettingsAutomation">Automatisierung</string>
+    <string name="panelSettingsAutomation">Automatische Aufgaben</string>
     <string name="panelSettingsCommunity">Community</string>
     <string name="panelSettingsDevices">Geräte</string>
     <string name="panelSettingsGeneral">Allgemein</string>
@@ -4926,7 +4926,7 @@
     <string name="panelStillWorking">Arbeitet noch daran</string>
     <string name="panelStoppedLine">Dieses Panel zeichnet nicht mehr.</string>
     <string name="panelTitleActivity">Aktivität</string>
-    <string name="panelTitleAutomation">Automatisierung</string>
+    <string name="panelTitleAutomation">Automatische Aufgaben</string>
     <string name="panelTitleBatches">Bündel</string>
     <string name="panelTitleKnowledge">Wissen</string>
     <string name="panelTitleTasks">Aufgaben</string>
@@ -7766,7 +7766,6 @@
         <item quantity="one">Läuft etwa einmal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</item>
         <item quantity="other">Läuft etwa %1$s-mal pro Woche. Jeder Lauf ist ein Durchgang deines GM, auch wenn sich nichts geändert hat.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Datum und Uhrzeit</string>
     <string name="settingsAutomationDelete">Löschen</string>
     <string name="settingsAutomationDeleteForGood">Endgültig löschen</string>
     <string name="settingsAutomationDeliveryCancelled">Zurückgenommen</string>
@@ -7797,6 +7796,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Ein Workflow-Lauf endet</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Ein Workflow-Lauf ist erfolgreich</string>
     <string name="settingsAutomationEventsPreview">- (eine Zusammenfassung jedes eingetroffenen Ereignisses)</string>
+    <string name="settingsAutomationFileNeedsPlace">Eine Aufgabe läuft später, also müssen ihre Dateien auf diesem Computer gespeichert sein. Speichere das Bild zuerst und füge es dann hinzu.</string>
     <string name="settingsAutomationFilterDiscordChannel">Kanal oder Thread (die ID oder ein Link dorthin)</string>
     <string name="settingsAutomationFilterDiscordFrom">Von (die ID eines Mitglieds oder eine Erwähnung, leer für alle)</string>
     <string name="settingsAutomationFilterDiscordServer">Server (die ID oder ein Link hinein, leer für alle)</string>
@@ -7822,6 +7822,7 @@
     <string name="settingsAutomationFirstMateGets">Dein GM bekommt</string>
     <string name="settingsAutomationFri">Fr</string>
     <string name="settingsAutomationFriday">Freitag</string>
+    <string name="settingsAutomationGoOn">Mit der neuen Aufgabe weitermachen</string>
     <string name="settingsAutomationHistory">Verlauf</string>
     <string name="settingsAutomationInsert">Einfügen</string>
     <string name="settingsAutomationInsertDetail">Zeitplanangabe einfügen</string>
@@ -7895,6 +7896,7 @@
     <string name="settingsAutomationPause">Pausieren</string>
     <string name="settingsAutomationPauseAll">Alle pausieren</string>
     <string name="settingsAutomationPickDateTime">Wähl ein Datum und eine Uhrzeit.</string>
+    <string name="settingsAutomationPickDay">Tag wählen</string>
     <string name="settingsAutomationPickDays">Wähl mindestens einen Tag.</string>
     <string name="settingsAutomationPickEvent">Wähl, was passiert.</string>
     <string name="settingsAutomationPickTime">Wähl eine Uhrzeit.</string>
@@ -7944,13 +7946,14 @@
     <string name="settingsAutomationTimeTwice">Jede Uhrzeit nur einmal angeben.</string>
     <string name="settingsAutomationTimeZone">Zeitzone</string>
     <string name="settingsAutomationTimesApart">Zwischen zwei Uhrzeiten liegen mindestens %1$s Minuten.</string>
-    <string name="settingsAutomationTitle">Automatisierung</string>
+    <string name="settingsAutomationTitle">Automatische Aufgaben</string>
     <string name="settingsAutomationTue">Di</string>
     <string name="settingsAutomationTuesday">Dienstag</string>
     <string name="settingsAutomationTurnOn">Einschalten</string>
     <string name="settingsAutomationTurnOnLabel">Diese Automatisierung einschalten</string>
     <string name="settingsAutomationTurnOnQuestion">Diese Aufgabe einschalten?</string>
     <string name="settingsAutomationUnreadable">Deine Automatisierungen können gerade nicht gelesen werden.</string>
+    <string name="settingsAutomationUnsaved">Änderungen nicht gespeichert</string>
     <string name="settingsAutomationUpdateForTimes">Diese Automatisierung läuft mehrmals am Tag, was diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Aktualisiere HeyGM auf dem Computer, auf dem dein GM lebt, bevor du einer Automatisierung mehrere Uhrzeiten am Tag gibst.</string>
     <string name="settingsAutomationUseOnNote">„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.</string>
@@ -9457,6 +9460,7 @@
     <string name="settingsLocalSeatModel">Modell</string>
     <string name="settingsLocalSeatModelDescription">Die Modell-ID, die der Endpunkt bereitstellt, etwa %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Lokales Modell</string>
+    <string name="settingsLocalSeatOff">Nur in dieser Entwicklerversion: Allein dein GM wechselt zum Endpunkt unten; Helfer laufen wie gewohnt. Eine fertige App hat diese Einstellung nicht.</string>
     <string name="settingsLocalSeatRun">Deinen GM mit einem lokalen Modell laufen lassen</string>
     <string name="settingsLocalSeatSaveFailed">Die Einstellung für das lokale Modell konnte nicht gespeichert werden. Versuch es noch einmal.</string>
     <string name="settingsMenuPaused">Pausiert</string>
@@ -12056,6 +12060,8 @@
     <string name="uiCardTaskRecord">Aufgabenprotokoll</string>
     <string name="uiCardViews">Ansichten</string>
     <string name="uiConsentNotNow">Nicht jetzt</string>
+    <string name="uiDayMonthAfter">Nächster Monat</string>
+    <string name="uiDayMonthBefore">Vorheriger Monat</string>
     <string name="uiFileViewerNextPage">Nächste Seite</string>
     <string name="uiFileViewerNotViewable">Diese Datei ist kein PDF, keine Aufnahme, kein Bild und kein Ton, den der Betrachter zeigen kann. Sichere sie, um sie zu öffnen.</string>
     <string name="uiFileViewerPage">Seite %1$s von %2$s</string>

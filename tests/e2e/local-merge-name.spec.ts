@@ -86,7 +86,7 @@ function seedFinishedBuild() {
     actions: [
       {
         id: "merge",
-        label: "Merge the branch",
+        label: "Add it to the game",
         variant: "primary",
         default: true,
         effect: { kind: "merge", after: "close" },
@@ -112,7 +112,7 @@ test("a finished build merges where Git has no name, signed by HeyGM", async () 
   try {
     const { page } = launched;
     await expandDock(page, "activity");
-    await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
+    await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     await expectNoCard(page, CARD);
     await expect(putInLine(page, await taskKey(page, TITLE))).toBeVisible({ timeout: 20_000 });
     expect(build.main()).toBe(
@@ -135,7 +135,7 @@ test("a merge Git refuses says so, and shows Git's own reason in the task's Acti
   try {
     const { page } = launched;
     await expandDock(page, "activity");
-    await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
+    await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     const key = await taskKey(page, TITLE);
     await expect(noteLines(page, key)).toContainText(REFUSED, { timeout: 20_000 });
     // The line sends the person to the task's Activity tab, so Git's words are there.

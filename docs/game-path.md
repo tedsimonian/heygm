@@ -250,4 +250,5 @@ A page changed by hand since the app wrote it is the person's: the app leaves it
 The folder may not be a link.
 
 In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a crewmate's working copy has it.
+Before a task's work is merged, the app commits what the path wrote since then (`keepBeforeLanding`), so an answer or a play never stands in the way of a merge.
 In a folder the person brought, their history is theirs: the files are written and the last page says that they are not committed.

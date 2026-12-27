@@ -58,6 +58,8 @@
   "uiCardTaskRecord": "Registro da tarefa",
   "uiCardViews": "Visualizações",
   "uiConsentNotNow": "Agora não",
+  "uiDayMonthAfter": "Próximo mês",
+  "uiDayMonthBefore": "Mês anterior",
   "uiFileViewerNextPage": "Próxima página",
   "uiFileViewerNotViewable": "Este arquivo não é um PDF, gravação, imagem ou som que o visualizador consiga mostrar. Salve-o para abri-lo.",
   "uiFileViewerPage": "Página {page} de {pages}",

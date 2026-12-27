@@ -48,7 +48,7 @@ test("the first mate's decision shows its model and applied effort on the home a
     await resizeWindow(guest.app, guest.page, await minimumWindowSize(guest.app));
     const pairedCard = shownCard(guest.page, FM_SIGN_OFF_CARD_TITLE);
     await expect(pairedCard.locator("[data-model-chip]")).toHaveText(label);
-    const author = pairedCard.locator("[data-card-meta]");
+    const author = pairedCard.locator("[data-card-asks]");
     expect(await author.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     await regionShot(pairedCard, test.info().outputPath("evidence", "paired-card.png"));
     const id = await guest.page.evaluate(

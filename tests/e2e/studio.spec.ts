@@ -19,9 +19,9 @@ const button = (page: Page, name: string | RegExp) =>
   page.getByRole("button", { name, exact: typeof name === "string" });
 const facts = (page: Page) => page.locator("[data-studio-facts]");
 
-async function openStudio() {
+async function openStudio(seed: Parameters<typeof seedStudio>[1] = {}) {
   const userDataDir = scratchDir("heygm-studio-");
-  seedStudio(userDataDir);
+  seedStudio(userDataDir, seed);
   return launchApp({
     withMockProvider: true,
     scenarios: [studioAtWork],
@@ -159,6 +159,31 @@ test("a new person's studio has no facts, no panels and no empty lists", async (
     await expect(page.locator("[data-side-panel]:visible")).toHaveCount(0);
     await runFromSearch(app, page, "work.open");
     await expect(page.locator("[data-work-none]")).toContainText(/\S/);
+  } finally {
+    await close();
+  }
+});
+
+test("two questions are both in sight and each opens, also after one was put aside", async () => {
+  const { page, close } = await openStudio({ second: true, problem: false });
+  try {
+    const aside = button(page, "Put aside");
+    await expect(aside).toBeVisible();
+    await expect(async () => {
+      if (await aside.count()) await aside.click();
+      await expect(facts(page)).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+    const chip = button(page, "2 need you");
+    const tray = page.getByRole("dialog", { name: "Needs you" });
+    for (const title of [STUDIO.question, STUDIO.second]) {
+      await pressKey(chip, "Enter");
+      for (const each of [STUDIO.question, STUDIO.second])
+        await expect(tray.getByText(each)).toBeVisible();
+      await tray.getByText(title).click();
+      await expect(page.locator("[data-response-card]").getByText(title)).toBeVisible();
+      await aside.click();
+      await expect(facts(page)).toBeVisible();
+    }
   } finally {
     await close();
   }

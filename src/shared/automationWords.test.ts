@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type AutomationSpec, SCHEDULE_DETAILS } from "./automation";
-import { automationWhenWords } from "./automationWords";
+import { automationRuleTitle, automationWhenWords } from "./automationWords";
 import { inLanguage } from "./i18n/current";
 import { isPseudoLanguage, SOURCE_LANGUAGE } from "./i18n/languages";
 import { CATALOG_LANGUAGES } from "./i18n/messages.generated";
@@ -102,5 +102,15 @@ describe("the prompt's insert chips", () => {
         "{{events}}",
       ]);
     }
+  });
+});
+
+describe("a job without a name of its own", () => {
+  const title = (prompt: string) => automationRuleTitle({ name: "", prompt });
+
+  it("is called by its words, and names an added file without its folders", () => {
+    expect(title('Compare with "/home/me/my notes/level 2.md"')).toBe("Compare with level 2.md");
+    expect(title('Read "C:\\Games\\moth\\notes.txt" first')).toBe("Read notes.txt first");
+    expect(title('Say "hello" to the team')).toBe('Say "hello" to the team');
   });
 });

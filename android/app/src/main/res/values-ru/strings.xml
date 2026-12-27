@@ -4653,7 +4653,7 @@
     <string name="mergeButtonAfterFixing">Слить после исправления ошибок</string>
     <string name="mergeButtonAnyway">Всё равно слить</string>
     <string name="mergeButtonBatch">Слить в следующем пакете</string>
-    <string name="mergeButtonBranch">Слить ветку</string>
+    <string name="mergeButtonBranch">Добавить в игру</string>
     <string name="mergeButtonFailedChecks">Слить с непройденными проверками</string>
     <string name="mergeButtonNotNow">Не сейчас</string>
     <string name="mergeButtonOnceApproved">Слить после одобрения</string>
@@ -5202,7 +5202,7 @@
     <string name="panelRetry">Повторить</string>
     <string name="panelSaidLineOpen">Открыть %1$s</string>
     <string name="panelSettingsAppearance">Оформление</string>
-    <string name="panelSettingsAutomation">Автоматизация</string>
+    <string name="panelSettingsAutomation">Автоматические задания</string>
     <string name="panelSettingsCommunity">Сообщество</string>
     <string name="panelSettingsDevices">Устройства</string>
     <string name="panelSettingsGeneral">Основные</string>
@@ -5218,7 +5218,7 @@
     <string name="panelStillWorking">Работа ещё идёт</string>
     <string name="panelStoppedLine">Эта панель перестала отображаться.</string>
     <string name="panelTitleActivity">Активность</string>
-    <string name="panelTitleAutomation">Автоматизация</string>
+    <string name="panelTitleAutomation">Автоматические задания</string>
     <string name="panelTitleBatches">Пакеты</string>
     <string name="panelTitleKnowledge">Знания</string>
     <string name="panelTitleTasks">Задачи</string>
@@ -8272,7 +8272,6 @@
         <item quantity="many">Запускается примерно %1$s раз в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.</item>
         <item quantity="other">Запускается примерно %1$s раза в неделю. Каждый запуск — это ход GM, даже если ничего не изменилось.</item>
     </plurals>
-    <string name="settingsAutomationDateAndTime">Дата и время</string>
     <string name="settingsAutomationDelete">Удалить</string>
     <string name="settingsAutomationDeleteForGood">Удалить насовсем</string>
     <string name="settingsAutomationDeliveryCancelled">Отменено</string>
@@ -8303,6 +8302,7 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Выполнение рабочего процесса завершено</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Выполнение рабочего процесса завершилось успешно</string>
     <string name="settingsAutomationEventsPreview">- (сводка по каждому пришедшему событию)</string>
+    <string name="settingsAutomationFileNeedsPlace">Задание выполняется позже, поэтому его файлы должны быть сохранены на этом компьютере. Сначала сохраните картинку, потом добавьте.</string>
     <string name="settingsAutomationFilterDiscordChannel">Канал или ветка (ID или ссылка)</string>
     <string name="settingsAutomationFilterDiscordFrom">От кого (ID участника или упоминание, пусто — от любого)</string>
     <string name="settingsAutomationFilterDiscordServer">Сервер (ID или ссылка на что-то на нём, пусто — любой)</string>
@@ -8328,6 +8328,7 @@
     <string name="settingsAutomationFirstMateGets">Ваш GM получит</string>
     <string name="settingsAutomationFri">Пт</string>
     <string name="settingsAutomationFriday">Пятница</string>
+    <string name="settingsAutomationGoOn">Продолжить новое задание</string>
     <string name="settingsAutomationHistory">История</string>
     <string name="settingsAutomationInsert">Вставить</string>
     <string name="settingsAutomationInsertDetail">Вставить данные расписания</string>
@@ -8401,6 +8402,7 @@
     <string name="settingsAutomationPause">Поставить на паузу</string>
     <string name="settingsAutomationPauseAll">Поставить все на паузу</string>
     <string name="settingsAutomationPickDateTime">Выберите дату и время.</string>
+    <string name="settingsAutomationPickDay">Выберите день</string>
     <string name="settingsAutomationPickDays">Выберите хотя бы один день.</string>
     <string name="settingsAutomationPickEvent">Выберите, что должно произойти.</string>
     <string name="settingsAutomationPickTime">Выберите время суток.</string>
@@ -8456,13 +8458,14 @@
     <string name="settingsAutomationTimeTwice">Указывайте каждое время только один раз.</string>
     <string name="settingsAutomationTimeZone">Часовой пояс</string>
     <string name="settingsAutomationTimesApart">Оставляйте между соседними временами не меньше %1$s мин.</string>
-    <string name="settingsAutomationTitle">Автоматизация</string>
+    <string name="settingsAutomationTitle">Автоматические задания</string>
     <string name="settingsAutomationTue">Вт</string>
     <string name="settingsAutomationTuesday">Вторник</string>
     <string name="settingsAutomationTurnOn">Включить</string>
     <string name="settingsAutomationTurnOnLabel">Включить эту автоматизацию</string>
     <string name="settingsAutomationTurnOnQuestion">Включить это задание?</string>
     <string name="settingsAutomationUnreadable">Сейчас не удаётся прочитать ваши автоматизации.</string>
+    <string name="settingsAutomationUnsaved">Изменения не сохранены</string>
     <string name="settingsAutomationUpdateForTimes">Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Прежде чем задавать автоматизации несколько запусков в день, обновите HeyGM на компьютере, где живёт ваш GM.</string>
     <string name="settingsAutomationUseOnNote">«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.</string>
@@ -10027,6 +10030,7 @@
     <string name="settingsLocalSeatModel">Модель</string>
     <string name="settingsLocalSeatModelDescription">Идентификатор модели, которую отдаёт этот адрес, например %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Локальная модель</string>
+    <string name="settingsLocalSeatOff">Только в этой копии для разработки: на адрес ниже переходит лишь ваш GM; помощники работают как обычно. В готовом приложении этой настройки нет.</string>
     <string name="settingsLocalSeatRun">Запускать GM на локальной модели</string>
     <string name="settingsLocalSeatSaveFailed">Не удалось сохранить настройку локальной модели. Попробуйте снова.</string>
     <string name="settingsMenuPaused">На паузе</string>
@@ -12766,6 +12770,8 @@
     <string name="uiCardTaskRecord">Журнал задачи</string>
     <string name="uiCardViews">Виды</string>
     <string name="uiConsentNotNow">Не сейчас</string>
+    <string name="uiDayMonthAfter">Следующий месяц</string>
+    <string name="uiDayMonthBefore">Предыдущий месяц</string>
     <string name="uiFileViewerNextPage">Следующая страница</string>
     <string name="uiFileViewerNotViewable">Этот файл не PDF, не запись, не изображение и не звук, которые может показать просмотр. Сохраните его, чтобы открыть.</string>
     <string name="uiFileViewerPage">Страница %1$s из %2$s</string>

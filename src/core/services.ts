@@ -832,6 +832,7 @@ async function buildServices(
     playable: async (repo) => (await gamePlay.find(repo)) !== null,
     written: (id) => gameNotebook.look([id]),
   });
+  workspace.bindBeforeLanding((repoDir) => gamePaths.keepBeforeLanding(repoDir));
   void gameNotebook.look(repos.list().map(({ id }) => id));
   const { browserData, readBrowsers, browserDisabled } = startHomeBrowsers({
     host,

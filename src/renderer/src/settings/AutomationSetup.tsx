@@ -15,7 +15,10 @@ import type { ProjectView } from "@shared/tasks";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, GroupedChecks, IconButton, Input } from "../design";
+import { DayPicker } from "../design/core/DayPicker";
 import { focusWithRing } from "../design/focus";
+import type { AddedFile } from "../game/addedFiles";
+import { TextBox } from "../game/TextBox";
 import { FileRulePending, FileRuleSource } from "./AutomationFileRule";
 import { WatchPreview } from "./AutomationWatchPreview";
 import {
@@ -25,10 +28,10 @@ import {
   type Listenable,
   messageOf,
   NOTE_STYLE,
-  TEXTAREA_STYLE,
   useListenable,
   useWhere,
 } from "./automationParts";
+import { dropUnsaved, keepUnsaved, unsavedOf } from "./automationUnsaved";
 import {
   ANSWER_CHANGED,
   AUTOMATION_MIN_MINUTES,
@@ -139,7 +142,8 @@ export function AutomationSetup({
   onSaved: (rule: AutomationRule) => void;
   onDeleted: () => void;
 }) {
-  const [form, setForm] = useState(initial);
+  const [form, setForm] = useState(() => unsavedOf(rule) ?? initial);
+  const page = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [review, setReview] = useState<Review | null>(null);
   const [busy, setBusy] = useState(false);
@@ -163,11 +167,17 @@ export function AutomationSetup({
   // Use on keeps out has nothing an unchanged save would change, so it needs an edit first.
   const changed = JSON.stringify(form) !== JSON.stringify(initial);
   const saveable = drafting || changed || initial.reconnect;
+  // Leaving in any way keeps the words until they are saved or discarded.
+  useEffect(() => {
+    if (changed) keepUnsaved(rule, form);
+    else dropUnsaved(rule);
+  }, [changed, form, rule]);
   // A rule from a repository's files changes only in that file (docs/project-files.md).
   const fromFile = rule?.source !== undefined;
   const set = <K extends keyof RuleForm>(key: K, value: RuleForm[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setReview(null);
+    setError(null);
   };
 
   const spec = useMemo(() => specOf(form), [form]);
@@ -195,6 +205,28 @@ export function AutomationSetup({
   const shown = dates !== null && dates.key === schedule ? dates : null;
   const shownDates = shown ? shown.dates : null;
 
+  // A refused press puts the keyboard on what is missing, once the form takes keys again.
+  const [trouble, setTrouble] = useState(0);
+  const passed = shown !== null && !shown.refused && shown.dates.length === 0;
+  const lacking =
+    typeof spec === "string" ? "when" : !form.prompt.trim() ? "prompt" : passed ? "time" : null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only a refusal moves the keyboard
+  useEffect(() => {
+    if (trouble === 0) return;
+    const when = page.current?.querySelectorAll<HTMLElement>(
+      "[data-automation-asks] :is(input, select, [data-day-open])",
+    );
+    const target =
+      lacking === "prompt"
+        ? promptRef.current
+        : lacking === "when"
+          ? (when?.[1] ?? when?.[0])
+          : lacking === "time"
+            ? when?.[when.length - 1]
+            : enableRef.current;
+    if (target) focusWithRing(target);
+  }, [trouble]);
+
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
     setError(null);
@@ -202,21 +234,33 @@ export function AutomationSetup({
       await work();
     } catch (caught) {
       setError(messageOf(caught));
+      setTrouble((count) => count + 1);
     } finally {
       setBusy(false);
     }
+  };
+  /** Hands the saved rule on; nothing typed is left behind. */
+  const landed = (next: AutomationRule) => {
+    dropUnsaved(rule);
+    onSaved(next);
+  };
+  const discard = () => {
+    setForm(initial);
+    // The button hides once nothing differs, so focus moves to the words, not the page body.
+    if (promptRef.current) focusWithRing(promptRef.current);
   };
   const save = () =>
     run(async () => {
       if (!saveable) return;
       const request = saveOf(form);
       if (typeof request === "string") throw new Error(request);
-      onSaved(await window.heygm.automation.save(request));
+      landed(await window.heygm.automation.save(request));
     });
   const remove = () =>
     run(async () => {
       if (!rule) return;
       await window.heygm.automation.delete(rule.id);
+      dropUnsaved(rule);
       onDeleted();
     });
   const openReview = () =>
@@ -227,6 +271,9 @@ export function AutomationSetup({
         request.spec,
         rule ? { rule: rule.id } : undefined,
       );
+      // A time that has passed is changed here; the next page could only refuse it.
+      if (request.spec.kind !== "event" && next.length === 0)
+        throw new Error(m.settingsAutomationPassed());
       setReview({
         save: request,
         spec: request.spec,
@@ -241,8 +288,19 @@ export function AutomationSetup({
   const turnOn = () =>
     run(async () => {
       if (!review) return;
-      onSaved(await window.heygm.automation.save(review.save));
+      landed(await window.heygm.automation.save(review.save));
     });
+
+  // A job runs later and again, so it names the file where it is; a pasted picture is in no place.
+  const attach = (files: readonly AddedFile[]) => {
+    const paths = files.flatMap(({ path }) => (path ? [`"${path}"`] : []));
+    setError(paths.length < files.length ? m.settingsAutomationFileNeedsPlace() : null);
+    if (paths.length)
+      set(
+        "prompt",
+        [form.prompt.trimEnd(), ...paths].filter(Boolean).join(form.prompt ? "\n" : " "),
+      );
+  };
 
   // A detail goes in at the caret, and the caret lands after it in the prompt.
   const insertDetail = (token: string) => {
@@ -296,6 +354,7 @@ export function AutomationSetup({
   const calendar = form.kind === "daily" || form.kind === "weekly";
   return (
     <form
+      ref={page}
       aria-label={m.settingsAutomationSetup()}
       onSubmit={(event) => {
         event.preventDefault();
@@ -318,6 +377,7 @@ export function AutomationSetup({
           setForm={(next) => {
             setForm(next);
             setReview(null);
+            setError(null);
           }}
           set={set}
           listenable={listenable}
@@ -330,14 +390,16 @@ export function AutomationSetup({
           <label htmlFor="automation-prompt" style={LABEL_STYLE}>
             {m.settingsAutomationPrompt()}
           </label>
-          <textarea
+          <TextBox
             id="automation-prompt"
-            ref={promptRef}
+            marker="job"
+            fieldRef={promptRef}
             value={form.prompt}
             rows={4}
-            placeholder={m.settingsAutomationPromptPlaceholder()}
-            onChange={(event) => set("prompt", event.target.value)}
-            style={TEXTAREA_STYLE}
+            max={Number.POSITIVE_INFINITY}
+            hint={m.settingsAutomationPromptPlaceholder()}
+            onChange={(text) => set("prompt", text)}
+            onAttach={attach}
           />
         </div>
         <details
@@ -456,6 +518,17 @@ export function AutomationSetup({
                 {m.settingsAutomationSaveDraft()}
               </Button>
             )}
+            {changed && (
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={busy}
+                onClick={discard}
+                data-automation-discard
+              >
+                {m.settingsAutomationDiscard()}
+              </Button>
+            )}
           </>
         ) : fromFile ? null : (
           <>
@@ -472,11 +545,7 @@ export function AutomationSetup({
                 type="button"
                 variant="ghost"
                 disabled={busy}
-                onClick={() => {
-                  setForm(initial);
-                  // The button hides once nothing differs, so focus moves to the words, not the page body.
-                  if (promptRef.current) focusWithRing(promptRef.current);
-                }}
+                onClick={discard}
                 data-automation-discard
               >
                 {m.settingsAutomationDiscard()}
@@ -510,6 +579,31 @@ export function AutomationSetup({
           ))}
       </div>
     </form>
+  );
+}
+
+/** When a job runs once: its day and its time, kept as one local date-time; empty until a day is picked. */
+function OnceAt({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const [day = "", saved] = value.split("T");
+  const [time, setTime] = useState(saved ?? "09:00");
+  return (
+    <>
+      <DayPicker
+        label={m.settingsAutomationPickDay()}
+        value={day}
+        onChange={(next) => onChange(`${next}T${time}`)}
+      />
+      <Input
+        aria-label={m.settingsAutomationTimeOfDay()}
+        type="time"
+        value={time}
+        onChange={(event) => {
+          setTime(event.target.value);
+          if (day) onChange(`${day}T${event.target.value}`);
+        }}
+        style={{ width: 140 }}
+      />
+    </>
   );
 }
 
@@ -590,7 +684,10 @@ function When({
       <label id="automation-when-label" htmlFor="automation-when" style={LABEL_STYLE}>
         {m.settingsAutomationWhen()}
       </label>
-      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+      <div
+        data-automation-asks=""
+        style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}
+      >
         <select
           id="automation-when"
           value={form.kind}
@@ -660,15 +757,7 @@ function When({
             style={{ width: 140 }}
           />
         )}
-        {form.kind === "once" && (
-          <Input
-            aria-label={m.settingsAutomationDateAndTime()}
-            type="datetime-local"
-            value={form.at}
-            onChange={(event) => set("at", event.target.value)}
-            style={{ width: 220 }}
-          />
-        )}
+        {form.kind === "once" && <OnceAt value={form.at} onChange={(at) => set("at", at)} />}
       </div>
       {form.kind === "weekly" && (
         <Weekdays days={form.days} onChange={(days) => set("days", days)} />

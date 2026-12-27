@@ -61,6 +61,8 @@
   "uiCardTaskRecord": "Журнал задачи",
   "uiCardViews": "Виды",
   "uiConsentNotNow": "Не сейчас",
+  "uiDayMonthAfter": "Следующий месяц",
+  "uiDayMonthBefore": "Предыдущий месяц",
   "uiFileViewerNextPage": "Следующая страница",
   "uiFileViewerNotViewable": "Этот файл не PDF, не запись, не изображение и не звук, которые может показать просмотр. Сохраните его, чтобы открыть.",
   "uiFileViewerPage": "Страница {page} из {pages}",

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { limitBand } from "@shared/limitBand";
-import { useRef, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
+import "./gamePath.css";
 import { useDictationField } from "../app/dictationField";
 import { useShellStore } from "../app/store";
 import { VoiceNotice } from "../app/VoiceNotice";
@@ -60,6 +61,7 @@ export function TextBox({
   autoFocus = false,
   marker,
   describedBy,
+  fieldRef,
 }: {
   id: string;
   value: string;
@@ -79,8 +81,11 @@ export function TextBox({
   /** The box's own `data-game-text`, for a journey to find it. */
   marker: string;
   describedBy?: string;
+  /** The box's field, for a page that puts words or the keyboard in it. */
+  fieldRef?: RefObject<HTMLTextAreaElement | null>;
 }) {
-  const field = useRef<HTMLTextAreaElement>(null);
+  const own = useRef<HTMLTextAreaElement>(null);
+  const field = fieldRef ?? own;
   const dictation = useDictationField(field, () => value, onChange);
   const canTalk = useShellStore((s) => s.dictation?.enabled === true && s.voiceSupported === true);
   const onCall = useAnyCallOn();

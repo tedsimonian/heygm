@@ -9,8 +9,11 @@ import { focusHoldsBack, useProjectFocus } from "../projectFocus";
 import { useShellStore } from "../store";
 import { type StudioCards, studioCards } from "./studioCount";
 
+/** The lists a fact opens over the studio. */
+export type TrayKind = "need" | "bad" | "finished" | "working";
+
 /** What is open over the studio, and which area All work shows. */
-type Studio = { tray: "finished" | "working" | null; area: JobPlace | null };
+type Studio = { tray: TrayKind | null; area: JobPlace | null };
 export const useStudio = create<Studio>()(() => ({ tray: null, area: null }));
 
 export const openTray = (tray: Studio["tray"]): void => useStudio.setState({ tray });

@@ -25265,8 +25265,9 @@ ${events}` : prompt;
         return automationWhenOnce({ date: automationDateWords(spec.at) });
     }
   }
+  const FILE_PLACE = /"(?:[A-Za-z]:[\\/]|[\\/])[^"\n]*?([^"\\/\n]+)"/g;
   function automationRuleTitle(rule) {
-    return rule.name || cutText(rule.prompt, 48);
+    return rule.name || cutText(rule.prompt.replace(FILE_PLACE, "$1"), 48);
   }
   function automationNextWords(rule) {
     if (rule.state === "enabled" && rule.nextFire !== null) {

@@ -34,7 +34,8 @@ test("a card from a task on another Mac names where it runs whole, however long 
     await expect.element(page.getByRole("region", { name: CARD, exact: true })).toBeVisible();
     const place = shownHead("[data-card-place]");
     await expect.element(place).toHaveTextContent(PLACE);
-    await expect.element(place).toBeInViewport({ ratio: 1 });
+    // Whole, but for the browser's rounding of a part of a pixel.
+    await expect.element(place).toBeInViewport({ ratio: 0.99 });
     expect(readsWhole(place), `the place reads whole at ${size.width}x${size.height}`).toBe(true);
     const meta = shownHead("[data-card-meta]");
     // The work's name as the board keeps it, which ends a long one at a word.
