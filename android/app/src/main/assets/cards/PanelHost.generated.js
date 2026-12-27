@@ -54934,40 +54934,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Show thread, author working`;
   }
   function cardThreadFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `من ${command}`;
+        return `من ${command2}`;
       case "cs":
-        return `Z příkazu ${command}`;
+        return `Z příkazu ${command2}`;
       case "de":
-        return `Von ${command}`;
+        return `Von ${command2}`;
       case "es":
-        return `Desde ${command}`;
+        return `Desde ${command2}`;
       case "fr":
-        return `Depuis ${command}`;
+        return `Depuis ${command2}`;
       case "ja":
-        return `${command} から`;
+        return `${command2} から`;
       case "ko":
-        return `${command}에서`;
+        return `${command2}에서`;
       case "pl":
-        return `Z polecenia ${command}`;
+        return `Z polecenia ${command2}`;
       case "pt-BR":
-        return `De ${command}`;
+        return `De ${command2}`;
       case "ru":
-        return `Из команды ${command}`;
+        return `Из команды ${command2}`;
       case "vi":
-        return `Từ ${command}`;
+        return `Từ ${command2}`;
       case "zh-Hans":
-        return `来自 ${command}`;
+        return `来自 ${command2}`;
       case "zh-Hant":
-        return `來自 ${command}`;
+        return `來自 ${command2}`;
       case "en-XA":
-        return `[Ƒŕöɱ ${command} ~~]`;
+        return `[Ƒŕöɱ ${command2} ~~]`;
       case "ar-XB":
-        return `‮From ‬${command}`;
+        return `‮From ‬${command2}`;
     }
-    return `From ${command}`;
+    return `From ${command2}`;
   }
   function cardThreadJumpLatest() {
     switch (currentLanguage()) {
@@ -67429,40 +67429,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `That folder is already one of your projects.`;
   }
   function composerHintFeedback(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: أخبر صانع HeyGM بمشكلة أو فكرة`;
+        return `${command2}: أخبر صانع HeyGM بمشكلة أو فكرة`;
       case "cs":
-        return `${command}: sdělit tvůrci aplikace HeyGM problém nebo nápad`;
+        return `${command2}: sdělit tvůrci aplikace HeyGM problém nebo nápad`;
       case "de":
-        return `${command}: dem Macher von HeyGM ein Problem oder eine Idee mitteilen`;
+        return `${command2}: dem Macher von HeyGM ein Problem oder eine Idee mitteilen`;
       case "es":
-        return `${command}: cuéntale al creador de HeyGM un problema o una idea`;
+        return `${command2}: cuéntale al creador de HeyGM un problema o una idea`;
       case "fr":
-        return `${command} : signalez un problème ou une idée au créateur d’HeyGM`;
+        return `${command2} : signalez un problème ou une idée au créateur d’HeyGM`;
       case "ja":
-        return `${command}：HeyGM の開発者に問題やアイデアを伝えます`;
+        return `${command2}：HeyGM の開発者に問題やアイデアを伝えます`;
       case "ko":
-        return `${command}: HeyGM 제작자에게 문제나 아이디어를 알립니다`;
+        return `${command2}: HeyGM 제작자에게 문제나 아이디어를 알립니다`;
       case "pl":
-        return `${command}: powiedz twórcy HeyGM o problemie lub pomyśle`;
+        return `${command2}: powiedz twórcy HeyGM o problemie lub pomyśle`;
       case "pt-BR":
-        return `${command}: conte ao criador do HeyGM um problema ou uma ideia`;
+        return `${command2}: conte ao criador do HeyGM um problema ou uma ideia`;
       case "ru":
-        return `${command}: рассказать создателю HeyGM о проблеме или идее`;
+        return `${command2}: рассказать создателю HeyGM о проблеме или идее`;
       case "vi":
-        return `${command}: báo cho người tạo HeyGM về một vấn đề hoặc ý tưởng`;
+        return `${command2}: báo cho người tạo HeyGM về một vấn đề hoặc ý tưởng`;
       case "zh-Hans":
-        return `${command}：向 HeyGM 的开发者报告问题或提出想法`;
+        return `${command2}：向 HeyGM 的开发者报告问题或提出想法`;
       case "zh-Hant":
-        return `${command}：向 HeyGM 的開發者回報問題或提出想法`;
+        return `${command2}：向 HeyGM 的開發者回報問題或提出想法`;
       case "en-XA":
-        return `[${command}: ţéļļ ĤéýĜṀ'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~]`;
+        return `[${command2}: ţéļļ ĤéýĜṀ'š ɱáķéŕ áƀöûţ á þŕöƀļéɱ öŕ áñ îðéá ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${command}‮: tell HeyGM's maker about a problem or an idea‬`;
+        return `${command2}‮: tell HeyGM's maker about a problem or an idea‬`;
     }
-    return `${command}: tell HeyGM's maker about a problem or an idea`;
+    return `${command2}: tell HeyGM's maker about a problem or an idea`;
   }
   function composerHintReplaces() {
     switch (currentLanguage()) {
@@ -102615,40 +102615,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Filed for your GM when ${change} merged, as its merge card listed: ${why}`;
   }
   function feedFirstmateWaitedOnCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `سيعيد GM المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق ${command} في الوقت المحدد`;
+        return `سيعيد GM المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق ${command2} في الوقت المحدد`;
       case "cs":
-        return `váš GM to zkusí znovu sám – příkaz aplikace ${command} neodpověděl včas`;
+        return `váš GM to zkusí znovu sám – příkaz aplikace ${command2} neodpověděl včas`;
       case "de":
-        return `dein GM versucht es von selbst erneut – der App-Befehl ${command} hat nicht rechtzeitig geantwortet`;
+        return `dein GM versucht es von selbst erneut – der App-Befehl ${command2} hat nicht rechtzeitig geantwortet`;
       case "es":
-        return `tu GM lo reintentará por su cuenta: el comando de la app ${command} no respondió a tiempo`;
+        return `tu GM lo reintentará por su cuenta: el comando de la app ${command2} no respondió a tiempo`;
       case "fr":
-        return `votre GM réessaiera de lui-même – la commande de l’app ${command} n’a pas répondu à temps`;
+        return `votre GM réessaiera de lui-même – la commande de l’app ${command2} n’a pas répondu à temps`;
       case "ja":
-        return `GMが自動でもう一度試します - アプリのコマンド ${command} が時間内に応答しませんでした`;
+        return `GMが自動でもう一度試します - アプリのコマンド ${command2} が時間内に応答しませんでした`;
       case "ko":
-        return `GM이 알아서 다시 시도해요. 앱 명령 ${command}이(가) 제때 응답하지 않았어요`;
+        return `GM이 알아서 다시 시도해요. 앱 명령 ${command2}이(가) 제때 응답하지 않았어요`;
       case "pl":
-        return `twój GM sam spróbuje ponownie – polecenie aplikacji ${command} nie odpowiedziało na czas`;
+        return `twój GM sam spróbuje ponownie – polecenie aplikacji ${command2} nie odpowiedziało na czas`;
       case "pt-BR":
-        return `seu GM vai tentar de novo sozinho - o comando do app ${command} não respondeu a tempo`;
+        return `seu GM vai tentar de novo sozinho - o comando do app ${command2} não respondeu a tempo`;
       case "ru":
-        return `ваш GM сам попробует ещё раз — команда приложения ${command} не ответила вовремя`;
+        return `ваш GM сам попробует ещё раз — команда приложения ${command2} не ответила вовремя`;
       case "vi":
-        return `GM của bạn sẽ tự thử lại - lệnh ${command} của ứng dụng không trả lời kịp`;
+        return `GM của bạn sẽ tự thử lại - lệnh ${command2} của ứng dụng không trả lời kịp`;
       case "zh-Hans":
-        return `你的 GM 会自动重试——应用的命令 ${command} 没有及时响应`;
+        return `你的 GM 会自动重试——应用的命令 ${command2} 没有及时响应`;
       case "zh-Hant":
-        return `你的 GM 會自動重試，應用程式的指令 ${command} 沒有及時回應`;
+        return `你的 GM 會自動重試，應用程式的指令 ${command2} 沒有及時回應`;
       case "en-XA":
-        return `[ýöûŕ ĜṀ ŵîļļ ţŕý áĝáîñ - ţĥé áþþ'š çöɱɱáñð ${command} ðîð ñöţ áñšŵéŕ îñ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ĜṀ ŵîļļ ţŕý áĝáîñ - ţĥé áþþ'š çöɱɱáñð ${command2} ðîð ñöţ áñšŵéŕ îñ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your GM will try again - the app's command ‬${command}‮ did not answer in time‬`;
+        return `‮your GM will try again - the app's command ‬${command2}‮ did not answer in time‬`;
     }
-    return `your GM will try again - the app's command ${command} did not answer in time`;
+    return `your GM will try again - the app's command ${command2} did not answer in time`;
   }
   function feedGuidanceKeepsPlace(input2) {
     const task = input2.task;
@@ -155285,40 +155285,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `At that computer, press “${button}” in HeyGM and pick the folder it is in.`;
   }
   function playtestStepCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `افتح نافذة الأوامر واكتب: ${command}`;
+        return `افتح نافذة الأوامر واكتب: ${command2}`;
       case "cs":
-        return `Otevřete terminál a napište: ${command}`;
+        return `Otevřete terminál a napište: ${command2}`;
       case "de":
-        return `Öffnen Sie ein Terminal und geben Sie ein: ${command}`;
+        return `Öffnen Sie ein Terminal und geben Sie ein: ${command2}`;
       case "es":
-        return `Abre un terminal y escribe: ${command}`;
+        return `Abre un terminal y escribe: ${command2}`;
       case "fr":
-        return `Ouvrez un terminal et tapez : ${command}`;
+        return `Ouvrez un terminal et tapez : ${command2}`;
       case "ja":
-        return `ターミナルを開いて次を入力します：${command}`;
+        return `ターミナルを開いて次を入力します：${command2}`;
       case "ko":
-        return `터미널을 열고 입력하세요: ${command}`;
+        return `터미널을 열고 입력하세요: ${command2}`;
       case "pl":
-        return `Otwórz terminal i wpisz: ${command}`;
+        return `Otwórz terminal i wpisz: ${command2}`;
       case "pt-BR":
-        return `Abra um terminal e digite: ${command}`;
+        return `Abra um terminal e digite: ${command2}`;
       case "ru":
-        return `Откройте терминал и введите: ${command}`;
+        return `Откройте терминал и введите: ${command2}`;
       case "vi":
-        return `Mở cửa sổ dòng lệnh và gõ: ${command}`;
+        return `Mở cửa sổ dòng lệnh và gõ: ${command2}`;
       case "zh-Hans":
-        return `打开终端并输入：${command}`;
+        return `打开终端并输入：${command2}`;
       case "zh-Hant":
-        return `打開終端機並輸入：${command}`;
+        return `打開終端機並輸入：${command2}`;
       case "en-XA":
-        return `[Öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~]`;
+        return `[Öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open a terminal and type: ‬${command}`;
+        return `‮Open a terminal and type: ‬${command2}`;
     }
-    return `Open a terminal and type: ${command}`;
+    return `Open a terminal and type: ${command2}`;
   }
   function playtestStepFile(input2) {
     const button = input2.button;
@@ -155609,40 +155609,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Open ${program2} and sign in.`;
   }
   function playtestStepUbuntu(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `على Ubuntu، افتح نافذة الأوامر واكتب: ${command}`;
+        return `على Ubuntu، افتح نافذة الأوامر واكتب: ${command2}`;
       case "cs":
-        return `V Ubuntu otevřete terminál a napište: ${command}`;
+        return `V Ubuntu otevřete terminál a napište: ${command2}`;
       case "de":
-        return `Öffnen Sie unter Ubuntu ein Terminal und geben Sie ein: ${command}`;
+        return `Öffnen Sie unter Ubuntu ein Terminal und geben Sie ein: ${command2}`;
       case "es":
-        return `En Ubuntu, abre un terminal y escribe: ${command}`;
+        return `En Ubuntu, abre un terminal y escribe: ${command2}`;
       case "fr":
-        return `Sous Ubuntu, ouvrez un terminal et tapez : ${command}`;
+        return `Sous Ubuntu, ouvrez un terminal et tapez : ${command2}`;
       case "ja":
-        return `Ubuntuでは、ターミナルを開いて次を入力します：${command}`;
+        return `Ubuntuでは、ターミナルを開いて次を入力します：${command2}`;
       case "ko":
-        return `Ubuntu에서는 터미널을 열고 입력하세요: ${command}`;
+        return `Ubuntu에서는 터미널을 열고 입력하세요: ${command2}`;
       case "pl":
-        return `W Ubuntu otwórz terminal i wpisz: ${command}`;
+        return `W Ubuntu otwórz terminal i wpisz: ${command2}`;
       case "pt-BR":
-        return `No Ubuntu, abra um terminal e digite: ${command}`;
+        return `No Ubuntu, abra um terminal e digite: ${command2}`;
       case "ru":
-        return `В Ubuntu откройте терминал и введите: ${command}`;
+        return `В Ubuntu откройте терминал и введите: ${command2}`;
       case "vi":
-        return `Trên Ubuntu, mở cửa sổ dòng lệnh và gõ: ${command}`;
+        return `Trên Ubuntu, mở cửa sổ dòng lệnh và gõ: ${command2}`;
       case "zh-Hans":
-        return `在 Ubuntu 上，打开终端并输入：${command}`;
+        return `在 Ubuntu 上，打开终端并输入：${command2}`;
       case "zh-Hant":
-        return `在 Ubuntu 上，打開終端機並輸入：${command}`;
+        return `在 Ubuntu 上，打開終端機並輸入：${command2}`;
       case "en-XA":
-        return `[Öñ Ûƀûñţû, öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~~~~~]`;
+        return `[Öñ Ûƀûñţû, öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command2} ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮On Ubuntu, open a terminal and type: ‬${command}`;
+        return `‮On Ubuntu, open a terminal and type: ‬${command2}`;
     }
-    return `On Ubuntu, open a terminal and type: ${command}`;
+    return `On Ubuntu, open a terminal and type: ${command2}`;
   }
   function playtestStepUnpack() {
     switch (currentLanguage()) {
@@ -171549,78 +171549,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }
   function recordFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `${words2} عبر ${command}.`;
+        return `${words2} عبر ${command2}.`;
       case "cs":
-        return `${words2} Z příkazu ${command}.`;
+        return `${words2} Z příkazu ${command2}.`;
       case "de":
-        return `${words2} Über ${command}.`;
+        return `${words2} Über ${command2}.`;
       case "es":
-        return `${words2} Desde ${command}.`;
+        return `${words2} Desde ${command2}.`;
       case "fr":
-        return `${words2} Depuis ${command}.`;
+        return `${words2} Depuis ${command2}.`;
       case "ja":
-        return `${words2}（${command} から）`;
+        return `${words2}（${command2} から）`;
       case "ko":
-        return `${words2} (${command}에서)`;
+        return `${words2} (${command2}에서)`;
       case "pl":
-        return `${words2} Przez polecenie ${command}.`;
+        return `${words2} Przez polecenie ${command2}.`;
       case "pt-BR":
-        return `${words2} Pelo ${command}.`;
+        return `${words2} Pelo ${command2}.`;
       case "ru":
-        return `${words2} Через команду ${command}.`;
+        return `${words2} Через команду ${command2}.`;
       case "vi":
-        return `${words2} Từ ${command}.`;
+        return `${words2} Từ ${command2}.`;
       case "zh-Hans":
-        return `${words2}（来自 ${command}）`;
+        return `${words2}（来自 ${command2}）`;
       case "zh-Hant":
-        return `${words2}（來自 ${command}）`;
+        return `${words2}（來自 ${command2}）`;
       case "en-XA":
-        return `[${words2} Ƒŕöɱ ${command}. ~~~]`;
+        return `[${words2} Ƒŕöɱ ${command2}. ~~~]`;
       case "ar-XB":
-        return `${words2}‮ From ‬${command}‮.‬`;
+        return `${words2}‮ From ‬${command2}‮.‬`;
     }
-    return `${words2} From ${command}.`;
+    return `${words2} From ${command2}.`;
   }
   function recordFromCommandStop(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `${words2}. عبر ${command}.`;
+        return `${words2}. عبر ${command2}.`;
       case "cs":
-        return `${words2}. Z příkazu ${command}.`;
+        return `${words2}. Z příkazu ${command2}.`;
       case "de":
-        return `${words2}. Über ${command}.`;
+        return `${words2}. Über ${command2}.`;
       case "es":
-        return `${words2}. Desde ${command}.`;
+        return `${words2}. Desde ${command2}.`;
       case "fr":
-        return `${words2}. Depuis ${command}.`;
+        return `${words2}. Depuis ${command2}.`;
       case "ja":
-        return `${words2}（${command} から）`;
+        return `${words2}（${command2} から）`;
       case "ko":
-        return `${words2}. (${command}에서)`;
+        return `${words2}. (${command2}에서)`;
       case "pl":
-        return `${words2}. Przez polecenie ${command}.`;
+        return `${words2}. Przez polecenie ${command2}.`;
       case "pt-BR":
-        return `${words2}. Pelo ${command}.`;
+        return `${words2}. Pelo ${command2}.`;
       case "ru":
-        return `${words2}. Через команду ${command}.`;
+        return `${words2}. Через команду ${command2}.`;
       case "vi":
-        return `${words2}. Từ ${command}.`;
+        return `${words2}. Từ ${command2}.`;
       case "zh-Hans":
-        return `${words2}（来自 ${command}）`;
+        return `${words2}（来自 ${command2}）`;
       case "zh-Hant":
-        return `${words2}（來自 ${command}）`;
+        return `${words2}（來自 ${command2}）`;
       case "en-XA":
-        return `[${words2}. Ƒŕöɱ ${command}. ~~~]`;
+        return `[${words2}. Ƒŕöɱ ${command2}. ~~~]`;
       case "ar-XB":
-        return `${words2}‮. From ‬${command}‮.‬`;
+        return `${words2}‮. From ‬${command2}‮.‬`;
     }
-    return `${words2}. From ${command}.`;
+    return `${words2}. From ${command2}.`;
   }
   function recordFromPanel(input2) {
     const panel = input2.panel;
@@ -265069,116 +265069,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Changed`;
   }
   function settingsKeyboardClashCantStart(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» ${place}، لذا لا يمكن أن يبدأ اختصارًا ذا مفتاحين`;
+        return `${keys} يشغّل «${command2}» ${place}، لذا لا يمكن أن يبدأ اختصارًا ذا مفتاحين`;
       case "cs":
-        return `${keys} spouští příkaz „${command}“ ${place}, takže nemůže začínat dvojici kláves`;
+        return `${keys} spouští příkaz „${command2}“ ${place}, takže nemůže začínat dvojici kláves`;
       case "de":
-        return `${keys} führt ${place} „${command}“ aus und kann daher kein Kürzel aus zwei Tasten beginnen`;
+        return `${keys} führt ${place} „${command2}“ aus und kann daher kein Kürzel aus zwei Tasten beginnen`;
       case "es":
-        return `${keys} ejecuta «${command}» ${place}, así que no puede iniciar un atajo de dos teclas`;
+        return `${keys} ejecuta «${command2}» ${place}, así que no puede iniciar un atajo de dos teclas`;
       case "fr":
-        return `${keys} lance « ${command} » ${place}, il ne peut donc pas commencer un raccourci à deux touches`;
+        return `${keys} lance « ${command2} » ${place}, il ne peut donc pas commencer un raccourci à deux touches`;
       case "ja":
-        return `${keys} は${place}「${command}」を実行するため、2つのキーの連続を始められません`;
+        return `${keys} は${place}「${command2}」を実行するため、2つのキーの連続を始められません`;
       case "ko":
-        return `${keys}은(는) ${place} “${command}”을(를) 실행하므로, 두 키를 이어 누르는 키를 시작할 수 없어요`;
+        return `${keys}은(는) ${place} “${command2}”을(를) 실행하므로, 두 키를 이어 누르는 키를 시작할 수 없어요`;
       case "pl":
-        return `Skrót ${keys} uruchamia polecenie „${command}” ${place}, więc nie może zaczynać skrótu z dwóch klawiszy`;
+        return `Skrót ${keys} uruchamia polecenie „${command2}” ${place}, więc nie może zaczynać skrótu z dwóch klawiszy`;
       case "pt-BR":
-        return `${keys} executa “${command}” ${place}, então não pode iniciar um atalho de duas teclas`;
+        return `${keys} executa “${command2}” ${place}, então não pode iniciar um atalho de duas teclas`;
       case "ru":
-        return `Сочетание ${keys} запускает команду «${command}» ${place}, поэтому не может начинать последовательность из двух клавиш`;
+        return `Сочетание ${keys} запускает команду «${command2}» ${place}, поэтому не может начинать последовательность из двух клавиш`;
       case "vi":
-        return `${keys} chạy “${command}” ${place}, nên không thể mở đầu tổ hợp hai phím`;
+        return `${keys} chạy “${command2}” ${place}, nên không thể mở đầu tổ hợp hai phím`;
       case "zh-Hans":
-        return `${keys} 在${place}运行“${command}”，所以不能作为连续两个按键的开头`;
+        return `${keys} 在${place}运行“${command2}”，所以不能作为连续两个按键的开头`;
       case "zh-Hant":
-        return `${keys} 在${place}執行「${command}」，所以不能當作連續兩個按鍵的開頭`;
+        return `${keys} 在${place}執行「${command2}」，所以不能當作連續兩個按鍵的開頭`;
       case "en-XA":
-        return `[${keys} ŕûñš “${command}” ${place}, šö îţ çáñ'ţ šţáŕţ ţŵö ķéýš ~~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${command2}” ${place}, šö îţ çáñ'ţ šţáŕţ ţŵö ķéýš ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${command}‮” ‬${place}‮, so it can't start two keys‬`;
+        return `${keys}‮ runs “‬${command2}‮” ‬${place}‮, so it can't start two keys‬`;
     }
-    return `${keys} runs “${command}” ${place}, so it can't start two keys`;
+    return `${keys} runs “${command2}” ${place}, so it can't start two keys`;
   }
   function settingsKeyboardClashMovesKeeps(input2) {
     const clash = input2.clash;
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${clash}. الحفظ ينقله إلى هنا، ويحتفظ «${command}» بمفاتيحه الأخرى.`;
+        return `${clash}. الحفظ ينقله إلى هنا، ويحتفظ «${command2}» بمفاتيحه الأخرى.`;
       case "cs":
-        return `${clash}. Uložením se přesune sem a příkaz „${command}“ si ponechá své ostatní klávesy.`;
+        return `${clash}. Uložením se přesune sem a příkaz „${command2}“ si ponechá své ostatní klávesy.`;
       case "de":
-        return `${clash}. Beim Speichern wandert sie hierher, und „${command}“ behält seine anderen Tasten.`;
+        return `${clash}. Beim Speichern wandert sie hierher, und „${command2}“ behält seine anderen Tasten.`;
       case "es":
-        return `${clash}. Al guardar, pasa aquí y «${command}» conserva sus otras teclas.`;
+        return `${clash}. Al guardar, pasa aquí y «${command2}» conserva sus otras teclas.`;
       case "fr":
-        return `${clash}. L’enregistrement le déplace ici, et « ${command} » garde ses autres raccourcis.`;
+        return `${clash}. L’enregistrement le déplace ici, et « ${command2} » garde ses autres raccourcis.`;
       case "ja":
-        return `${clash}。保存するとこちらに移り、「${command}」はほかのキーをそのまま使います。`;
+        return `${clash}。保存するとこちらに移り、「${command2}」はほかのキーをそのまま使います。`;
       case "ko":
-        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command}”의 다른 키는 그대로 남아요.`;
+        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command2}”의 다른 키는 그대로 남아요.`;
       case "pl":
-        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command}” zachowa pozostałe skróty.`;
+        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command2}” zachowa pozostałe skróty.`;
       case "pt-BR":
-        return `${clash}. Salvar move a tecla para cá, e “${command}” mantém as outras teclas.`;
+        return `${clash}. Salvar move a tecla para cá, e “${command2}” mantém as outras teclas.`;
       case "ru":
-        return `${clash}. Сохранение перенесёт это сочетание сюда, а у команды «${command}» останутся другие клавиши.`;
+        return `${clash}. Сохранение перенесёт это сочетание сюда, а у команды «${command2}» останутся другие клавиши.`;
       case "vi":
-        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command}” vẫn giữ các phím khác của nó.`;
+        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command2}” vẫn giữ các phím khác của nó.`;
       case "zh-Hans":
-        return `${clash}。保存后它会移到这里，“${command}”会保留它的其他按键。`;
+        return `${clash}。保存后它会移到这里，“${command2}”会保留它的其他按键。`;
       case "zh-Hant":
-        return `${clash}。儲存後它會移到這裡，「${command}」會保留它的其他按鍵。`;
+        return `${clash}。儲存後它會移到這裡，「${command2}」會保留它的其他按鍵。`;
       case "en-XA":
-        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command}” ķééþš îţš öţĥéŕ ķéýš. ~~~~~~~~~~~~~~~~~~]`;
+        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command2}” ķééþš îţš öţĥéŕ ķéýš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${clash}‮. Saving moves it here, and “‬${command}‮” keeps its other keys.‬`;
+        return `${clash}‮. Saving moves it here, and “‬${command2}‮” keeps its other keys.‬`;
     }
-    return `${clash}. Saving moves it here, and “${command}” keeps its other keys.`;
+    return `${clash}. Saving moves it here, and “${command2}” keeps its other keys.`;
   }
   function settingsKeyboardClashMovesNoKey(input2) {
     const clash = input2.clash;
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `${clash}. الحفظ ينقله إلى هنا، ولن يبقى لـ «${command}» أي مفتاح.`;
+        return `${clash}. الحفظ ينقله إلى هنا، ولن يبقى لـ «${command2}» أي مفتاح.`;
       case "cs":
-        return `${clash}. Uložením se přesune sem a příkaz „${command}“ nebude mít žádnou klávesu.`;
+        return `${clash}. Uložením se přesune sem a příkaz „${command2}“ nebude mít žádnou klávesu.`;
       case "de":
-        return `${clash}. Beim Speichern wandert sie hierher, und „${command}“ hat dann keine Taste mehr.`;
+        return `${clash}. Beim Speichern wandert sie hierher, und „${command2}“ hat dann keine Taste mehr.`;
       case "es":
-        return `${clash}. Al guardar, pasa aquí y «${command}» se queda sin tecla.`;
+        return `${clash}. Al guardar, pasa aquí y «${command2}» se queda sin tecla.`;
       case "fr":
-        return `${clash}. L’enregistrement le déplace ici, et « ${command} » n’aura plus de raccourci.`;
+        return `${clash}. L’enregistrement le déplace ici, et « ${command2} » n’aura plus de raccourci.`;
       case "ja":
-        return `${clash}。保存するとこちらに移り、「${command}」にはキーがなくなります。`;
+        return `${clash}。保存するとこちらに移り、「${command2}」にはキーがなくなります。`;
       case "ko":
-        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command}”에는 키가 없게 돼요.`;
+        return `${clash}. 저장하면 이 키가 여기로 옮겨지고, “${command2}”에는 키가 없게 돼요.`;
       case "pl":
-        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command}” zostanie bez skrótu.`;
+        return `${clash}. Zapisanie przeniesie go tutaj, a polecenie „${command2}” zostanie bez skrótu.`;
       case "pt-BR":
-        return `${clash}. Salvar move a tecla para cá, e “${command}” fica sem tecla.`;
+        return `${clash}. Salvar move a tecla para cá, e “${command2}” fica sem tecla.`;
       case "ru":
-        return `${clash}. Сохранение перенесёт это сочетание сюда, и у команды «${command}» не останется клавиши.`;
+        return `${clash}. Сохранение перенесёт это сочетание сюда, и у команды «${command2}» не останется клавиши.`;
       case "vi":
-        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command}” sẽ không có phím nào.`;
+        return `${clash}. Khi lưu, phím sẽ chuyển sang đây, còn “${command2}” sẽ không có phím nào.`;
       case "zh-Hans":
-        return `${clash}。保存后它会移到这里，“${command}”将没有按键。`;
+        return `${clash}。保存后它会移到这里，“${command2}”将没有按键。`;
       case "zh-Hant":
-        return `${clash}。儲存後它會移到這裡，「${command}」將沒有按鍵。`;
+        return `${clash}。儲存後它會移到這裡，「${command2}」將沒有按鍵。`;
       case "en-XA":
-        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command}” ŵîļļ ĥáṽé ñö ķéý. ~~~~~~~~~~~~~~~~]`;
+        return `[${clash}. Šáṽîñĝ ɱöṽéš îţ ĥéŕé, áñð “${command2}” ŵîļļ ĥáṽé ñö ķéý. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${clash}‮. Saving moves it here, and “‬${command}‮” will have no key.‬`;
+        return `${clash}‮. Saving moves it here, and “‬${command2}‮” will have no key.‬`;
     }
-    return `${clash}. Saving moves it here, and “${command}” will have no key.`;
+    return `${clash}. Saving moves it here, and “${command2}” will have no key.`;
   }
   function settingsKeyboardClashPlaceMainMessage() {
     switch (currentLanguage()) {
@@ -265286,80 +265286,80 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `anywhere in the window`;
   }
   function settingsKeyboardClashSame(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» بالفعل ${place}`;
+        return `${keys} يشغّل «${command2}» بالفعل ${place}`;
       case "cs":
-        return `${keys} už spouští příkaz „${command}“ ${place}`;
+        return `${keys} už spouští příkaz „${command2}“ ${place}`;
       case "de":
-        return `${keys} führt ${place} bereits „${command}“ aus`;
+        return `${keys} führt ${place} bereits „${command2}“ aus`;
       case "es":
-        return `${keys} ya ejecuta «${command}» ${place}`;
+        return `${keys} ya ejecuta «${command2}» ${place}`;
       case "fr":
-        return `${keys} lance déjà « ${command} » ${place}`;
+        return `${keys} lance déjà « ${command2} » ${place}`;
       case "ja":
-        return `${keys} はすでに${place}「${command}」を実行します`;
+        return `${keys} はすでに${place}「${command2}」を実行します`;
       case "ko":
-        return `${keys}은(는) ${place} 이미 “${command}”을(를) 실행해요`;
+        return `${keys}은(는) ${place} 이미 “${command2}”을(를) 실행해요`;
       case "pl":
-        return `Skrót ${keys} już uruchamia polecenie „${command}” ${place}`;
+        return `Skrót ${keys} już uruchamia polecenie „${command2}” ${place}`;
       case "pt-BR":
-        return `${keys} já executa “${command}” ${place}`;
+        return `${keys} já executa “${command2}” ${place}`;
       case "ru":
-        return `Сочетание ${keys} уже запускает команду «${command}» ${place}`;
+        return `Сочетание ${keys} уже запускает команду «${command2}» ${place}`;
       case "vi":
-        return `${keys} đã chạy “${command}” ${place}`;
+        return `${keys} đã chạy “${command2}” ${place}`;
       case "zh-Hans":
-        return `${keys} 已在${place}运行“${command}”`;
+        return `${keys} 已在${place}运行“${command2}”`;
       case "zh-Hant":
-        return `${keys} 已在${place}執行「${command}」`;
+        return `${keys} 已在${place}執行「${command2}」`;
       case "en-XA":
-        return `[${keys} áļŕéáðý ŕûñš “${command}” ${place} ~~~~~~]`;
+        return `[${keys} áļŕéáðý ŕûñš “${command2}” ${place} ~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ already runs “‬${command}‮” ‬${place}`;
+        return `${keys}‮ already runs “‬${command2}‮” ‬${place}`;
     }
-    return `${keys} already runs “${command}” ${place}`;
+    return `${keys} already runs “${command2}” ${place}`;
   }
   function settingsKeyboardClashStarts(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     const place = input2.place;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${command}» ${place}، ويبدأ بهذا المفتاح`;
+        return `${keys} يشغّل «${command2}» ${place}، ويبدأ بهذا المفتاح`;
       case "cs":
-        return `${keys} spouští příkaz „${command}“ ${place} a začíná touto klávesou`;
+        return `${keys} spouští příkaz „${command2}“ ${place} a začíná touto klávesou`;
       case "de":
-        return `${keys} führt ${place} „${command}“ aus und beginnt mit dieser Taste`;
+        return `${keys} führt ${place} „${command2}“ aus und beginnt mit dieser Taste`;
       case "es":
-        return `${keys} ejecuta «${command}» ${place}, y empieza con esta tecla`;
+        return `${keys} ejecuta «${command2}» ${place}, y empieza con esta tecla`;
       case "fr":
-        return `${keys} lance « ${command} » ${place}, et commence par cette touche`;
+        return `${keys} lance « ${command2} » ${place}, et commence par cette touche`;
       case "ja":
-        return `${keys} は${place}「${command}」を実行し、このキーで始まります`;
+        return `${keys} は${place}「${command2}」を実行し、このキーで始まります`;
       case "ko":
-        return `${keys}은(는) ${place} “${command}”을(를) 실행하고, 이 키로 시작해요`;
+        return `${keys}은(는) ${place} “${command2}”을(를) 실행하고, 이 키로 시작해요`;
       case "pl":
-        return `Skrót ${keys} uruchamia polecenie „${command}” ${place} i zaczyna się od tego klawisza`;
+        return `Skrót ${keys} uruchamia polecenie „${command2}” ${place} i zaczyna się od tego klawisza`;
       case "pt-BR":
-        return `${keys} executa “${command}” ${place}, e começa com esta tecla`;
+        return `${keys} executa “${command2}” ${place}, e começa com esta tecla`;
       case "ru":
-        return `Сочетание ${keys} запускает команду «${command}» ${place} и начинается с этой клавиши`;
+        return `Сочетание ${keys} запускает команду «${command2}» ${place} и начинается с этой клавиши`;
       case "vi":
-        return `${keys} chạy “${command}” ${place}, và bắt đầu bằng phím này`;
+        return `${keys} chạy “${command2}” ${place}, và bắt đầu bằng phím này`;
       case "zh-Hans":
-        return `${keys} 在${place}运行“${command}”，并以此键开头`;
+        return `${keys} 在${place}运行“${command2}”，并以此键开头`;
       case "zh-Hant":
-        return `${keys} 在${place}執行「${command}」，並以此按鍵開頭`;
+        return `${keys} 在${place}執行「${command2}」，並以此按鍵開頭`;
       case "en-XA":
-        return `[${keys} ŕûñš “${command}” ${place}, áñð šţáŕţš ŵîţĥ ţĥîš ķéý ~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${command2}” ${place}, áñð šţáŕţš ŵîţĥ ţĥîš ķéý ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${command}‮” ‬${place}‮, and starts with this key‬`;
+        return `${keys}‮ runs “‬${command2}‮” ‬${place}‮, and starts with this key‬`;
     }
-    return `${keys} runs “${command}” ${place}, and starts with this key`;
+    return `${keys} runs “${command2}” ${place}, and starts with this key`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -266857,40 +266857,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `⌘ or ⌃`;
   }
   function settingsKeyboardMore(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `المزيد لـ ${command}`;
+        return `المزيد لـ ${command2}`;
       case "cs":
-        return `Další možnosti příkazu ${command}`;
+        return `Další možnosti příkazu ${command2}`;
       case "de":
-        return `Mehr zu ${command}`;
+        return `Mehr zu ${command2}`;
       case "es":
-        return `Más para ${command}`;
+        return `Más para ${command2}`;
       case "fr":
-        return `Plus pour ${command}`;
+        return `Plus pour ${command2}`;
       case "ja":
-        return `${command} のその他の操作`;
+        return `${command2} のその他の操作`;
       case "ko":
-        return `${command} 더 보기`;
+        return `${command2} 더 보기`;
       case "pl":
-        return `Więcej dla polecenia ${command}`;
+        return `Więcej dla polecenia ${command2}`;
       case "pt-BR":
-        return `Mais para ${command}`;
+        return `Mais para ${command2}`;
       case "ru":
-        return `Ещё для команды «${command}»`;
+        return `Ещё для команды «${command2}»`;
       case "vi":
-        return `Thêm cho ${command}`;
+        return `Thêm cho ${command2}`;
       case "zh-Hans":
-        return `${command} 的更多操作`;
+        return `${command2} 的更多操作`;
       case "zh-Hant":
-        return `${command} 的更多操作`;
+        return `${command2} 的更多操作`;
       case "en-XA":
-        return `[Ṁöŕé ƒöŕ ${command} ~~~]`;
+        return `[Ṁöŕé ƒöŕ ${command2} ~~~]`;
       case "ar-XB":
-        return `‮More for ‬${command}`;
+        return `‮More for ‬${command2}`;
     }
-    return `More for ${command}`;
+    return `More for ${command2}`;
   }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
@@ -268157,40 +268157,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Record`;
   }
   function settingsKeyboardRecordLabel(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تسجيل مفتاح لـ ${command}`;
+        return `تسجيل مفتاح لـ ${command2}`;
       case "cs":
-        return `Nahrát klávesu pro příkaz ${command}`;
+        return `Nahrát klávesu pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command} aufnehmen`;
+        return `Eine Taste für ${command2} aufnehmen`;
       case "es":
-        return `Grabar una tecla para ${command}`;
+        return `Grabar una tecla para ${command2}`;
       case "fr":
-        return `Capturer une touche pour ${command}`;
+        return `Capturer une touche pour ${command2}`;
       case "ja":
-        return `${command} のキーを記録`;
+        return `${command2} のキーを記録`;
       case "ko":
-        return `${command}에 쓸 키 기록`;
+        return `${command2}에 쓸 키 기록`;
       case "pl":
-        return `Nagraj skrót polecenia ${command}`;
+        return `Nagraj skrót polecenia ${command2}`;
       case "pt-BR":
-        return `Gravar uma tecla para ${command}`;
+        return `Gravar uma tecla para ${command2}`;
       case "ru":
-        return `Записать клавишу для команды «${command}»`;
+        return `Записать клавишу для команды «${command2}»`;
       case "vi":
-        return `Ghi phím cho ${command}`;
+        return `Ghi phím cho ${command2}`;
       case "zh-Hans":
-        return `为 ${command} 录制一个按键`;
+        return `为 ${command2} 录制一个按键`;
       case "zh-Hant":
-        return `為 ${command} 錄製一個按鍵`;
+        return `為 ${command2} 錄製一個按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕð á ķéý ƒöŕ ${command} ~~~~~~]`;
+        return `[Ŕéçöŕð á ķéý ƒöŕ ${command2} ~~~~~~]`;
       case "ar-XB":
-        return `‮Record a key for ‬${command}`;
+        return `‮Record a key for ‬${command2}`;
     }
-    return `Record a key for ${command}`;
+    return `Record a key for ${command2}`;
   }
   function settingsKeyboardRecorderKeys(input2) {
     const addKey = input2.addKey;
@@ -268265,40 +268265,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Enter saves · ${addKey} adds it beside the other keys · Esc cancels · Another key now makes it two keys`;
   }
   function settingsKeyboardRecordingLabel(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `جارٍ تسجيل مفتاح لـ ${command}`;
+        return `جارٍ تسجيل مفتاح لـ ${command2}`;
       case "cs":
-        return `Nahrává se klávesa pro příkaz ${command}`;
+        return `Nahrává se klávesa pro příkaz ${command2}`;
       case "de":
-        return `Eine Taste für ${command} wird aufgenommen`;
+        return `Eine Taste für ${command2} wird aufgenommen`;
       case "es":
-        return `Grabando una tecla para ${command}`;
+        return `Grabando una tecla para ${command2}`;
       case "fr":
-        return `Capture d’une touche pour ${command}`;
+        return `Capture d’une touche pour ${command2}`;
       case "ja":
-        return `${command} のキーを記録中`;
+        return `${command2} のキーを記録中`;
       case "ko":
-        return `${command}에 쓸 키를 기록하는 중`;
+        return `${command2}에 쓸 키를 기록하는 중`;
       case "pl":
-        return `Nagrywanie skrótu polecenia ${command}`;
+        return `Nagrywanie skrótu polecenia ${command2}`;
       case "pt-BR":
-        return `Gravando uma tecla para ${command}`;
+        return `Gravando uma tecla para ${command2}`;
       case "ru":
-        return `Запись клавиши для команды «${command}»`;
+        return `Запись клавиши для команды «${command2}»`;
       case "vi":
-        return `Đang ghi phím cho ${command}`;
+        return `Đang ghi phím cho ${command2}`;
       case "zh-Hans":
-        return `正在为 ${command} 录制按键`;
+        return `正在为 ${command2} 录制按键`;
       case "zh-Hant":
-        return `正在為 ${command} 錄製按鍵`;
+        return `正在為 ${command2} 錄製按鍵`;
       case "en-XA":
-        return `[Ŕéçöŕðîñĝ á ķéý ƒöŕ ${command} ~~~~~~~]`;
+        return `[Ŕéçöŕðîñĝ á ķéý ƒöŕ ${command2} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Recording a key for ‬${command}`;
+        return `‮Recording a key for ‬${command2}`;
     }
-    return `Recording a key for ${command}`;
+    return `Recording a key for ${command2}`;
   }
   function settingsKeyboardRecordingWait() {
     switch (currentLanguage()) {
@@ -268407,115 +268407,115 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `A shortcut that works anywhere holds ${keys}; a plain key works only when not typing`;
   }
   function settingsKeyboardRefusalCantKeep(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `لا يمكن لـ «${command}» الاحتفاظ بـ ${keys}`;
+        return `لا يمكن لـ «${command2}» الاحتفاظ بـ ${keys}`;
       case "cs":
-        return `Příkaz „${command}“ si nemůže ponechat ${keys}`;
+        return `Příkaz „${command2}“ si nemůže ponechat ${keys}`;
       case "de":
-        return `„${command}“ kann ${keys} nicht behalten`;
+        return `„${command2}“ kann ${keys} nicht behalten`;
       case "es":
-        return `«${command}» no puede conservar ${keys}`;
+        return `«${command2}» no puede conservar ${keys}`;
       case "fr":
-        return `« ${command} » ne peut pas garder ${keys}`;
+        return `« ${command2} » ne peut pas garder ${keys}`;
       case "ja":
-        return `「${command}」は ${keys} を保持できません`;
+        return `「${command2}」は ${keys} を保持できません`;
       case "ko":
-        return `“${command}”은(는) ${keys}을(를) 유지할 수 없어요`;
+        return `“${command2}”은(는) ${keys}을(를) 유지할 수 없어요`;
       case "pl":
-        return `Polecenie „${command}” nie może zachować skrótu ${keys}`;
+        return `Polecenie „${command2}” nie może zachować skrótu ${keys}`;
       case "pt-BR":
-        return `“${command}” não pode manter ${keys}`;
+        return `“${command2}” não pode manter ${keys}`;
       case "ru":
-        return `Команда «${command}» не может сохранить сочетание ${keys}`;
+        return `Команда «${command2}» не может сохранить сочетание ${keys}`;
       case "vi":
-        return `“${command}” không thể giữ ${keys}`;
+        return `“${command2}” không thể giữ ${keys}`;
       case "zh-Hans":
-        return `“${command}”无法保留 ${keys}`;
+        return `“${command2}”无法保留 ${keys}`;
       case "zh-Hant":
-        return `「${command}」無法保留 ${keys}`;
+        return `「${command2}」無法保留 ${keys}`;
       case "en-XA":
-        return `[“${command}” çáñ'ţ ķééþ ${keys} ~~~~~]`;
+        return `[“${command2}” çáñ'ţ ķééþ ${keys} ~~~~~]`;
       case "ar-XB":
-        return `‮“‬${command}‮” can't keep ‬${keys}`;
+        return `‮“‬${command2}‮” can't keep ‬${keys}`;
     }
-    return `“${command}” can't keep ${keys}`;
+    return `“${command2}” can't keep ${keys}`;
   }
   function settingsKeyboardRefusalClashes(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: ${keys} يتعارض مع مفتاح آخر`;
+        return `${command2}: ${keys} يتعارض مع مفتاح آخر`;
       case "cs":
-        return `${command}: ${keys} koliduje s jinou klávesou`;
+        return `${command2}: ${keys} koliduje s jinou klávesou`;
       case "de":
-        return `${command}: ${keys} kollidiert mit einer anderen Taste`;
+        return `${command2}: ${keys} kollidiert mit einer anderen Taste`;
       case "es":
-        return `${command}: ${keys} choca con otra tecla`;
+        return `${command2}: ${keys} choca con otra tecla`;
       case "fr":
-        return `${command} : ${keys} entre en conflit avec un autre raccourci`;
+        return `${command2} : ${keys} entre en conflit avec un autre raccourci`;
       case "ja":
-        return `${command}：${keys} はほかのキーと重なります`;
+        return `${command2}：${keys} はほかのキーと重なります`;
       case "ko":
-        return `${command}: ${keys}이(가) 다른 키와 겹쳐요`;
+        return `${command2}: ${keys}이(가) 다른 키와 겹쳐요`;
       case "pl":
-        return `${command}: skrót ${keys} koliduje z innym skrótem`;
+        return `${command2}: skrót ${keys} koliduje z innym skrótem`;
       case "pt-BR":
-        return `${command}: ${keys} conflita com outra tecla`;
+        return `${command2}: ${keys} conflita com outra tecla`;
       case "ru":
-        return `${command}: сочетание ${keys} конфликтует с другой клавишей`;
+        return `${command2}: сочетание ${keys} конфликтует с другой клавишей`;
       case "vi":
-        return `${command}: ${keys} trùng với một phím khác`;
+        return `${command2}: ${keys} trùng với một phím khác`;
       case "zh-Hans":
-        return `${command}：${keys} 与另一个按键冲突`;
+        return `${command2}：${keys} 与另一个按键冲突`;
       case "zh-Hant":
-        return `${command}：${keys} 與另一個按鍵衝突`;
+        return `${command2}：${keys} 與另一個按鍵衝突`;
       case "en-XA":
-        return `[${command}: ${keys} çļášĥéš ŵîţĥ áñöţĥéŕ ķéý ~~~~~~~~~]`;
+        return `[${command2}: ${keys} çļášĥéš ŵîţĥ áñöţĥéŕ ķéý ~~~~~~~~~]`;
       case "ar-XB":
-        return `${command}‮: ‬${keys}‮ clashes with another key‬`;
+        return `${command2}‮: ‬${keys}‮ clashes with another key‬`;
     }
-    return `${command}: ${keys} clashes with another key`;
+    return `${command2}: ${keys} clashes with another key`;
   }
   function settingsKeyboardRefusalCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const problem = input2.problem;
     switch (currentLanguage()) {
       case "ar":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "cs":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "de":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "es":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "fr":
-        return `${command} : ${problem}`;
+        return `${command2} : ${problem}`;
       case "ja":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "ko":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "pl":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "pt-BR":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "ru":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "vi":
-        return `${command}: ${problem}`;
+        return `${command2}: ${problem}`;
       case "zh-Hans":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "zh-Hant":
-        return `${command}：${problem}`;
+        return `${command2}：${problem}`;
       case "en-XA":
-        return `[${command}: ${problem} ~]`;
+        return `[${command2}: ${problem} ~]`;
       case "ar-XB":
-        return `${command}‮: ‬${problem}`;
+        return `${command2}‮: ‬${problem}`;
     }
-    return `${command}: ${problem}`;
+    return `${command2}: ${problem}`;
   }
   function settingsKeyboardRefusalDesktop(input2) {
     const key = input2.key;
@@ -268732,79 +268732,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `A prefix holds ${keys}, so typing never presses it`;
   }
   function settingsKeyboardRefusalTaken(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const holder = input2.holder;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `${keys} يشغّل «${holder}» الآن، لذا لا يمكن أن يكون لـ «${command}» أيضًا`;
+        return `${keys} يشغّل «${holder}» الآن، لذا لا يمكن أن يكون لـ «${command2}» أيضًا`;
       case "cs":
-        return `${keys} teď spouští příkaz „${holder}“, takže ji nemůže mít i příkaz „${command}“`;
+        return `${keys} teď spouští příkaz „${holder}“, takže ji nemůže mít i příkaz „${command2}“`;
       case "de":
-        return `${keys} führt jetzt „${holder}“ aus, daher kann „${command}“ sie nicht auch haben`;
+        return `${keys} führt jetzt „${holder}“ aus, daher kann „${command2}“ sie nicht auch haben`;
       case "es":
-        return `${keys} ejecuta «${holder}» ahora, así que «${command}» no puede tenerla también`;
+        return `${keys} ejecuta «${holder}» ahora, así que «${command2}» no puede tenerla también`;
       case "fr":
-        return `${keys} lance maintenant « ${holder} », donc « ${command} » ne peut pas l’avoir aussi`;
+        return `${keys} lance maintenant « ${holder} », donc « ${command2} » ne peut pas l’avoir aussi`;
       case "ja":
-        return `${keys} は今「${holder}」を実行するため、「${command}」には割り当てられません`;
+        return `${keys} は今「${holder}」を実行するため、「${command2}」には割り当てられません`;
       case "ko":
-        return `${keys}은(는) 이제 “${holder}”을(를) 실행하므로, “${command}”에는 이 키를 줄 수 없어요`;
+        return `${keys}은(는) 이제 “${holder}”을(를) 실행하므로, “${command2}”에는 이 키를 줄 수 없어요`;
       case "pl":
-        return `Skrót ${keys} uruchamia teraz polecenie „${holder}”, więc polecenie „${command}” nie może go też mieć`;
+        return `Skrót ${keys} uruchamia teraz polecenie „${holder}”, więc polecenie „${command2}” nie może go też mieć`;
       case "pt-BR":
-        return `${keys} executa “${holder}” agora, então “${command}” não pode tê-la também`;
+        return `${keys} executa “${holder}” agora, então “${command2}” não pode tê-la também`;
       case "ru":
-        return `Сочетание ${keys} теперь запускает команду «${holder}», поэтому у команды «${command}» его быть не может`;
+        return `Сочетание ${keys} теперь запускает команду «${holder}», поэтому у команды «${command2}» его быть не может`;
       case "vi":
-        return `${keys} giờ chạy “${holder}”, nên “${command}” không thể dùng chung phím này`;
+        return `${keys} giờ chạy “${holder}”, nên “${command2}” không thể dùng chung phím này`;
       case "zh-Hans":
-        return `${keys} 现在运行“${holder}”，所以“${command}”不能同时使用它`;
+        return `${keys} 现在运行“${holder}”，所以“${command2}”不能同时使用它`;
       case "zh-Hant":
-        return `${keys} 現在執行「${holder}」，所以「${command}」不能同時使用它`;
+        return `${keys} 現在執行「${holder}」，所以「${command2}」不能同時使用它`;
       case "en-XA":
-        return `[${keys} ŕûñš “${holder}” ñöŵ, šö “${command}” çáñ'ţ ĥáṽé îţ ţöö ~~~~~~~~~~~~~]`;
+        return `[${keys} ŕûñš “${holder}” ñöŵ, šö “${command2}” çáñ'ţ ĥáṽé îţ ţöö ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${keys}‮ runs “‬${holder}‮” now, so “‬${command}‮” can't have it too‬`;
+        return `${keys}‮ runs “‬${holder}‮” now, so “‬${command2}‮” can't have it too‬`;
     }
-    return `${keys} runs “${holder}” now, so “${command}” can't have it too`;
+    return `${keys} runs “${holder}” now, so “${command2}” can't have it too`;
   }
   function settingsKeyboardRefusalTwice(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     const keys = input2.keys;
     switch (currentLanguage()) {
       case "ar":
-        return `يذكر «${command}» المفتاح ${keys} مرتين`;
+        return `يذكر «${command2}» المفتاح ${keys} مرتين`;
       case "cs":
-        return `${command} uvádí ${keys} dvakrát`;
+        return `${command2} uvádí ${keys} dvakrát`;
       case "de":
-        return `„${command}“ nennt ${keys} zweimal`;
+        return `„${command2}“ nennt ${keys} zweimal`;
       case "es":
-        return `«${command}» incluye ${keys} dos veces`;
+        return `«${command2}» incluye ${keys} dos veces`;
       case "fr":
-        return `« ${command} » indique ${keys} deux fois`;
+        return `« ${command2} » indique ${keys} deux fois`;
       case "ja":
-        return `「${command}」に ${keys} が2回あります`;
+        return `「${command2}」に ${keys} が2回あります`;
       case "ko":
-        return `“${command}”에 ${keys}이(가) 두 번 들어 있어요`;
+        return `“${command2}”에 ${keys}이(가) 두 번 들어 있어요`;
       case "pl":
-        return `Polecenie „${command}” ma skrót ${keys} dwa razy`;
+        return `Polecenie „${command2}” ma skrót ${keys} dwa razy`;
       case "pt-BR":
-        return `“${command}” lista ${keys} duas vezes`;
+        return `“${command2}” lista ${keys} duas vezes`;
       case "ru":
-        return `У команды «${command}» сочетание ${keys} указано дважды`;
+        return `У команды «${command2}» сочетание ${keys} указано дважды`;
       case "vi":
-        return `“${command}” có ${keys} hai lần`;
+        return `“${command2}” có ${keys} hai lần`;
       case "zh-Hans":
-        return `“${command}”两次列出了 ${keys}`;
+        return `“${command2}”两次列出了 ${keys}`;
       case "zh-Hant":
-        return `「${command}」兩次列出了 ${keys}`;
+        return `「${command2}」兩次列出了 ${keys}`;
       case "en-XA":
-        return `[${command} ļîšţš ${keys} ţŵîçé ~~~~~]`;
+        return `[${command2} ļîšţš ${keys} ţŵîçé ~~~~~]`;
       case "ar-XB":
-        return `${command}‮ lists ‬${keys}‮ twice‬`;
+        return `${command2}‮ lists ‬${keys}‮ twice‬`;
     }
-    return `${command} lists ${keys} twice`;
+    return `${command2} lists ${keys} twice`;
   }
   function settingsKeyboardRefusalTwoKeysStart(input2) {
     const keys = input2.keys;
@@ -342412,40 +342412,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `when not typing`;
   }
   function shellLastTurnFromCommand(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `من ${command}`;
+        return `من ${command2}`;
       case "cs":
-        return `Z příkazu ${command}`;
+        return `Z příkazu ${command2}`;
       case "de":
-        return `Von ${command}`;
+        return `Von ${command2}`;
       case "es":
-        return `Desde ${command}`;
+        return `Desde ${command2}`;
       case "fr":
-        return `Depuis ${command}`;
+        return `Depuis ${command2}`;
       case "ja":
-        return `${command} から`;
+        return `${command2} から`;
       case "ko":
-        return `${command}에서`;
+        return `${command2}에서`;
       case "pl":
-        return `Z polecenia ${command}`;
+        return `Z polecenia ${command2}`;
       case "pt-BR":
-        return `De ${command}`;
+        return `De ${command2}`;
       case "ru":
-        return `Через ${command}`;
+        return `Через ${command2}`;
       case "vi":
-        return `Từ ${command}`;
+        return `Từ ${command2}`;
       case "zh-Hans":
-        return `来自 ${command}`;
+        return `来自 ${command2}`;
       case "zh-Hant":
-        return `來自 ${command}`;
+        return `來自 ${command2}`;
       case "en-XA":
-        return `[Ƒŕöɱ ${command} ~~]`;
+        return `[Ƒŕöɱ ${command2} ~~]`;
       case "ar-XB":
-        return `‮From ‬${command}`;
+        return `‮From ‬${command2}`;
     }
-    return `From ${command}`;
+    return `From ${command2}`;
   }
   function shellLastTurnPictureOnly() {
     switch (currentLanguage()) {
@@ -371168,40 +371168,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Version ${version2} is available.`;
   }
   function updateCaskFailed(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على Homebrew ترقية HeyGM، لذا لم يتغير شيء. شغّل ${command} في Terminal لمعرفة السبب.`;
+        return `تعذّر على Homebrew ترقية HeyGM، لذا لم يتغير شيء. شغّل ${command2} في Terminal لمعرفة السبب.`;
       case "cs":
-        return `Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu ${command} v Terminálu.`;
+        return `Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu ${command2} v Terminálu.`;
       case "de":
-        return `Homebrew konnte HeyGM nicht aktualisieren, daher hat sich nichts geändert. Führe ${command} im Terminal aus, um den Grund zu sehen.`;
+        return `Homebrew konnte HeyGM nicht aktualisieren, daher hat sich nichts geändert. Führe ${command2} im Terminal aus, um den Grund zu sehen.`;
       case "es":
-        return `Homebrew no pudo actualizar HeyGM, así que no cambió nada. Ejecuta ${command} en Terminal para ver por qué.`;
+        return `Homebrew no pudo actualizar HeyGM, así que no cambió nada. Ejecuta ${command2} en Terminal para ver por qué.`;
       case "fr":
-        return `Homebrew n’a pas pu mettre à jour HeyGM : rien n’a changé. Lancez ${command} dans le Terminal pour voir pourquoi.`;
+        return `Homebrew n’a pas pu mettre à jour HeyGM : rien n’a changé. Lancez ${command2} dans le Terminal pour voir pourquoi.`;
       case "ja":
-        return `Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで ${command} を実行してください。`;
+        return `Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで ${command2} を実行してください。`;
       case "ko":
-        return `Homebrew가 HeyGM를 업그레이드하지 못해 아무것도 바뀌지 않았어요. 이유를 보려면 터미널에서 ${command}을 실행하세요.`;
+        return `Homebrew가 HeyGM를 업그레이드하지 못해 아무것도 바뀌지 않았어요. 이유를 보려면 터미널에서 ${command2}을 실행하세요.`;
       case "pl":
-        return `Homebrew nie zdołał zaktualizować HeyGM, więc nic się nie zmieniło. Uruchom ${command} w Terminalu, żeby zobaczyć dlaczego.`;
+        return `Homebrew nie zdołał zaktualizować HeyGM, więc nic się nie zmieniło. Uruchom ${command2} w Terminalu, żeby zobaczyć dlaczego.`;
       case "pt-BR":
-        return `O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute ${command} no Terminal para ver o motivo.`;
+        return `O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute ${command2} no Terminal para ver o motivo.`;
       case "ru":
-        return `Homebrew не смог обновить HeyGM, поэтому ничего не изменилось. Чтобы узнать причину, выполните ${command} в Терминале.`;
+        return `Homebrew не смог обновить HeyGM, поэтому ничего не изменилось. Чтобы узнать причину, выполните ${command2} в Терминале.`;
       case "vi":
-        return `Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy ${command} trong Terminal để xem lý do.`;
+        return `Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy ${command2} trong Terminal để xem lý do.`;
       case "zh-Hans":
-        return `Homebrew 无法升级 HeyGM，所以没有任何变化。在终端中运行 ${command} 查看原因。`;
+        return `Homebrew 无法升级 HeyGM，所以没有任何变化。在终端中运行 ${command2} 查看原因。`;
       case "zh-Hant":
-        return `Homebrew 無法升級 HeyGM，所以沒有任何變化。在終端機中執行 ${command} 查看原因。`;
+        return `Homebrew 無法升級 HeyGM，所以沒有任何變化。在終端機中執行 ${command2} 查看原因。`;
       case "en-XA":
-        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé ĤéýĜṀ, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöɱéƀŕéŵ çöûļð ñöţ ûþĝŕáðé ĤéýĜṀ, šö ñöţĥîñĝ çĥáñĝéð. Ŕûñ ${command2} îñ Ţéŕɱîñáļ ţö šéé ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Homebrew could not upgrade HeyGM, so nothing changed. Run ‬${command}‮ in Terminal to see why.‬`;
+        return `‮Homebrew could not upgrade HeyGM, so nothing changed. Run ‬${command2}‮ in Terminal to see why.‬`;
     }
-    return `Homebrew could not upgrade HeyGM, so nothing changed. Run ${command} in Terminal to see why.`;
+    return `Homebrew could not upgrade HeyGM, so nothing changed. Run ${command2} in Terminal to see why.`;
   }
   function updateChannelAlpha() {
     switch (currentLanguage()) {
@@ -373416,40 +373416,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `The update stopped, so nothing changed.`;
   }
   function updateRootTurnOffFailed(input2) {
-    const command = input2.command;
+    const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على HeyGM إيقاف التحديثات دون كلمة مرور. شغّل هذا في الطرفية لإيقافها: ${command}`;
+        return `تعذّر على HeyGM إيقاف التحديثات دون كلمة مرور. شغّل هذا في الطرفية لإيقافها: ${command2}`;
       case "cs":
-        return `Aplikace HeyGM nemohla vypnout aktualizace bez hesla. Vypnete je spuštěním tohoto příkazu v terminálu: ${command}`;
+        return `Aplikace HeyGM nemohla vypnout aktualizace bez hesla. Vypnete je spuštěním tohoto příkazu v terminálu: ${command2}`;
       case "de":
-        return `HeyGM konnte Updates ohne Passwort nicht ausschalten. Führe dies in einem Terminal aus, um sie auszuschalten: ${command}`;
+        return `HeyGM konnte Updates ohne Passwort nicht ausschalten. Führe dies in einem Terminal aus, um sie auszuschalten: ${command2}`;
       case "es":
-        return `HeyGM no pudo desactivar las actualizaciones sin contraseña. Ejecuta esto en una terminal para desactivarlas: ${command}`;
+        return `HeyGM no pudo desactivar las actualizaciones sin contraseña. Ejecuta esto en una terminal para desactivarlas: ${command2}`;
       case "fr":
-        return `HeyGM n’a pas pu désactiver les mises à jour sans mot de passe. Exécutez ceci dans un terminal pour les désactiver : ${command}`;
+        return `HeyGM n’a pas pu désactiver les mises à jour sans mot de passe. Exécutez ceci dans un terminal pour les désactiver : ${command2}`;
       case "ja":
-        return `パスワードなしのアップデートをオフにできませんでした。ターミナルでこれを実行してオフにしてください: ${command}`;
+        return `パスワードなしのアップデートをオフにできませんでした。ターミナルでこれを実行してオフにしてください: ${command2}`;
       case "ko":
-        return `암호 없는 업데이트를 끄지 못했어요. 끄려면 터미널에서 이것을 실행하세요: ${command}`;
+        return `암호 없는 업데이트를 끄지 못했어요. 끄려면 터미널에서 이것을 실행하세요: ${command2}`;
       case "pl":
-        return `HeyGM nie udało się wyłączyć aktualizacji bez hasła. Żeby je wyłączyć, uruchom to w terminalu: ${command}`;
+        return `HeyGM nie udało się wyłączyć aktualizacji bez hasła. Żeby je wyłączyć, uruchom to w terminalu: ${command2}`;
       case "pt-BR":
-        return `O HeyGM não conseguiu desativar as atualizações sem senha. Execute isto em um terminal para desativá-las: ${command}`;
+        return `O HeyGM não conseguiu desativar as atualizações sem senha. Execute isto em um terminal para desativá-las: ${command2}`;
       case "ru":
-        return `HeyGM не удалось выключить обновления без пароля. Чтобы выключить их, выполните в терминале: ${command}`;
+        return `HeyGM не удалось выключить обновления без пароля. Чтобы выключить их, выполните в терминале: ${command2}`;
       case "vi":
-        return `HeyGM không tắt được cập nhật không cần mật khẩu. Hãy chạy lệnh này trong terminal để tắt: ${command}`;
+        return `HeyGM không tắt được cập nhật không cần mật khẩu. Hãy chạy lệnh này trong terminal để tắt: ${command2}`;
       case "zh-Hans":
-        return `HeyGM 未能关闭免密码更新。请在终端中运行以下命令将其关闭：${command}`;
+        return `HeyGM 未能关闭免密码更新。请在终端中运行以下命令将其关闭：${command2}`;
       case "zh-Hant":
-        return `HeyGM 無法關閉免密碼更新。請在終端機中執行以下命令將其關閉：${command}`;
+        return `HeyGM 無法關閉免密碼更新。請在終端機中執行以下命令將其關閉：${command2}`;
       case "en-XA":
-        return `[ĤéýĜṀ çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çöûļð ñöţ ţûŕñ öƒƒ ûþðáţéš ŵîţĥ ñö þáššŵöŕð. Ŕûñ ţĥîš îñ á ţéŕɱîñáļ ţö ţûŕñ îţ öƒƒ: ${command2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ‬${command}`;
+        return `‮HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ‬${command2}`;
     }
-    return `HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ${command}`;
+    return `HeyGM could not turn off updates with no password. Run this in a terminal to turn it off: ${command2}`;
   }
   function updateRunCommand() {
     switch (currentLanguage()) {
@@ -400907,8 +400907,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return KEYBOARD_COMMANDS[id2].scope === "window";
   }
   function isShellCommand(id2) {
-    const command = KEYBOARD_COMMANDS[id2];
-    return command.runs === "shell";
+    const command2 = KEYBOARD_COMMANDS[id2];
+    return command2.runs === "shell";
   }
   const COMMAND_IDS = Object.keys(KEYBOARD_COMMANDS);
   COMMAND_IDS.filter(isShellCommand);
@@ -401026,7 +401026,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     key: string().min(1).max(12).refine((key) => parseSuggestedKey(key) !== null, "a key as a Mac writes it, such as ⌘B").optional(),
     words: array(string().min(1).max(PANEL_COMMAND_WORD_MAX).regex(/^\S+$/, "one word")).max(PANEL_COMMAND_WORDS_MAX).optional()
   }).refine(
-    (command) => [command.emits, command.presses, command.asks].filter((name) => name !== void 0).length === 1,
+    (command2) => [command2.emits, command2.presses, command2.asks].filter((name) => name !== void 0).length === 1,
     "a command either emits a card, presses a header button or asks the panel"
   );
   const panelCardEmitSchema = strictObject({
@@ -409577,12 +409577,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     more: number().int().nonnegative()
   });
   const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
-  const line = { id: string(), at: number() };
+  const line$1 = { id: string(), at: number() };
   const crewLineSchema = discriminatedUnion("kind", [
     /** The brief the crewmate ran from, folded to one line. */
-    object({ kind: literal("brief"), ...line, text: string() }),
+    object({ kind: literal("brief"), ...line$1, text: string() }),
     /** The crewmate's own words. */
-    object({ kind: literal("said"), ...line, text: string() }),
+    object({ kind: literal("said"), ...line$1, text: string() }),
     /**
      * A call to a tool, in two lines: the tool, its target and the line the
      * crewmate wrote to say what it does; then its result, folded. Null
@@ -409590,7 +409590,7 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     object({
       kind: literal("tool"),
-      ...line,
+      ...line$1,
       name: string(),
       /** The call's main argument in one line: a path in the working copy, a command, a page. */
       target: string(),
@@ -409602,7 +409602,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** A line the crewmate was told, and by whom; queued until its session holds it. */
     object({
       kind: literal("sent"),
-      ...line,
+      ...line$1,
       from: crewSenderSchema,
       text: string(),
       queued: boolean(),
@@ -409622,24 +409622,24 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The plan it reported with a progress note. */
     object({
       kind: literal("plan"),
-      ...line,
+      ...line$1,
       text: string(),
       items: array(object({ label: string(), state: planItemStateSchema }))
     }),
-    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
+    object({ kind: literal("report"), ...line$1, summary: string(), text: string() }),
     /** A card it put up; its id when the call named one. */
     object({
       kind: literal("card"),
-      ...line,
+      ...line$1,
       title: string(),
       cardId: string().nullable()
     }),
     /** The pull request it opened. */
-    object({ kind: literal("change"), ...line, title: string() }),
-    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
-    object({ kind: literal("compacted"), ...line }),
+    object({ kind: literal("change"), ...line$1, title: string() }),
+    object({ kind: literal("stopped"), ...line$1, by: crewSenderSchema }),
+    object({ kind: literal("compacted"), ...line$1 }),
     /** A turn the model could not finish, in its error's words. */
-    object({ kind: literal("failed"), ...line, text: string() })
+    object({ kind: literal("failed"), ...line$1, text: string() })
   ]);
   const crewTranscriptSchema = object({
     taskId: string(),
@@ -413433,7 +413433,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "reader_timeout",
     "reader_unreadable"
   ];
-  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command) => !command.includes("\0"));
+  const allowanceReaderCommandSchema = string().trim().min(1).max(ALLOWANCE_READER_COMMAND_MAX).refine((command2) => !command2.includes("\0"));
   union([
     object({
       ok: literal(true),
@@ -414940,6 +414940,99 @@ ${FRAME_KEYBOARD_SCRIPT}
       removed: number().optional()
     }).optional(),
     told: literal(true).optional()
+  });
+  const GAME_CHECK_KINDS = ["build", "rules", "play", "look"];
+  const GAME_CHECK_SECONDS = { most: 900 };
+  const id$1 = string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "use lower-case words joined by hyphens").max(64);
+  const command = string().trim().min(1).max(2e3);
+  const words$2 = string().trim().min(1).max(200);
+  const planFile = string().max(300).regex(/^[\w-][\w .-]*(?:\/[\w-][\w .-]*)*\.json$/, "name a .json file inside the game's folder");
+  const checkShape = strictObject({
+    id: id$1,
+    kind: _enum(GAME_CHECK_KINDS),
+    /** What it proves, in words the player's side of the game would use. */
+    what: words$2,
+    /** The command, run from the game's folder. Exit code 0 passes. */
+    run: command.optional(),
+    /** Instead of a command: a play plan HeyGM's own playtester plays (docs/playtest.md). */
+    plan: planFile.optional(),
+    /**
+     * The same check on a game broken on purpose. It must fail, or the check
+     * cannot tell a good game from a broken one.
+     */
+    mustFail: command.optional(),
+    seconds: number().int().min(1).max(GAME_CHECK_SECONDS.most).optional(),
+    /** The computers it can run on; absent, all of them. */
+    os: array(_enum(["windows", "linux", "macos"])).min(1).optional()
+  });
+  const gameMapCheckSchema = checkShape.superRefine((check, context) => {
+    const say = (path, message) => context.addIssue({ code: "custom", path: [path], message });
+    if (check.run === void 0 === (check.plan === void 0))
+      say("run", "give a check one of run or plan");
+    if (check.plan === void 0) return;
+    if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
+    for (const key of ["mustFail", "seconds"])
+      if (check[key] !== void 0) say(key, "a plan has no use for it");
+  });
+  strictObject({
+    version: literal(1),
+    /** The command that opens the game for a person. */
+    start: command.optional(),
+    checks: array(gameMapCheckSchema).min(1).max(20),
+    /** One entry for each thing a player can do, and the checks that cover it. */
+    actions: array(strictObject({ id: id$1, does: words$2, checks: array(id$1).max(20) })).max(100).optional()
+  }).superRefine((map, context) => {
+    const known = /* @__PURE__ */ new Set();
+    map.checks.forEach((check, index) => {
+      if (known.has(check.id))
+        context.addIssue({
+          code: "custom",
+          path: ["checks", index, "id"],
+          // i18n-exempt: served to the crewmate as a tool answer
+          message: `the id ${check.id} is used twice`
+        });
+      known.add(check.id);
+    });
+    map.actions?.forEach((action, index) => {
+      for (const check of action.checks)
+        if (!known.has(check))
+          context.addIssue({
+            code: "custom",
+            path: ["actions", index, "checks"],
+            // i18n-exempt: served to the crewmate as a tool answer
+            message: `no check has the id ${check}`
+          });
+    });
+  });
+  const GAME_NOTEBOOK_LIMITS = { facts: 40, says: 400, files: 40 };
+  const gameAreaSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(40);
+  const line = string().trim().min(1).max(GAME_NOTEBOOK_LIMITS.says);
+  const gameFactSchema = object({
+    id: gameAreaSchema,
+    says: line,
+    why: line.optional(),
+    /** Whether the person decided it, or a helper did while building. */
+    from: _enum(["person", "helper"]),
+    /** The key of the task that wrote it, or empty when the person changed it on the game's page. */
+    task: string().max(100),
+    at: string().max(40)
+  });
+  const gameNotebookPageSchema = object({
+    version: literal(1),
+    revision: number().int().positive(),
+    /** The game's files this area covers, from its root; one ending in / is a whole folder. */
+    files: array(string().min(1).max(300)).max(GAME_NOTEBOOK_LIMITS.files),
+    facts: array(gameFactSchema).max(GAME_NOTEBOOK_LIMITS.facts)
+  });
+  array(
+    object({ area: gameAreaSchema, page: gameNotebookPageSchema.nullable() })
+  );
+  strictObject({
+    area: gameAreaSchema,
+    revision: number().int().positive(),
+    id: gameAreaSchema,
+    says: line.optional(),
+    why: line.optional()
   });
   const CARD_SECTION_PLACES = [
     "why",
