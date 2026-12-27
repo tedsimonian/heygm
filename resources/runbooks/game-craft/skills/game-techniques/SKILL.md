@@ -60,15 +60,17 @@ Never both pictures and a demo for one choice.
 - Cut everything that is not the rule: no hero, no enemy, no scene, no score, no goal, no sound. Loot needs no monster: a button "Drop loot" and what falls out of it.
 - On screen, from top to bottom: the two or three choices as buttons, at most three sliders, **one** big button named for what happens, and the result. Picking a choice sets the sliders. A slider earns its place only if its name and unit make sense to someone who never made a game, such as "Drop chance 60%". "Line 5" does not: leave it out.
 - The result is the biggest thing there, at least 110 px high: a few plain shapes and one short line, such as "3 common, 1 rare". What matters more looks it: a rare item is larger, brighter and pops in, and a common one just lands. Name only what dropped. When the feel comes from many tries, add one small button, "Drop 100", and show one shape of each kind with its total in that same place. No table, no log, no explanations.
-- For something held or timed, such as a jump or pulling in a fish, the one button is held and one shape or bar answers it.
+- For something held or timed, such as a jump or pulling in a fish, the one button is held and one shape or bar answers it. Nothing moves before the person presses.
 - At most 40 words are visible, labels included, and all of it fits 320 px high without scrolling. If it needs instructions, it is too big: cut again.
 - Every choice gets the same luck: one seeded number maker, restarted for each. Tell rarity apart by shape or name too, not only by color.
-- It is the body of the decision card: `<style>`, markup and one inline `<script>`. In there `onclick="..."` attributes, storage and the internet do nothing, so use `addEventListener`. Use the app's colors (`var(--fg-1)`, `var(--bg-2)`, `var(--line-2)`). The card's own options are the pick, so add no pick button. Leave the demo's controls without a `name`, or the card counts them as questions. Call `inf.stage("demo", numbers, apply)` when a slider moves, so the person's numbers come back with their pick.
+- It is the body of the decision card: `<style>`, markup and one inline `<script>`. In there `onclick="..."` attributes, storage and the internet do nothing, so use `addEventListener`. Leave the controls without a `name`, or the card counts them as questions.
+- It looks like the app by itself: use plain `<button>`, `<input type="range">` and `<details>`, and give them no color, border, corner or font. Style only where things stand: the choices, the sliders and the big button each fill the row. Put the choices in one `<div role="group">`, mark the one that is playing with `aria-pressed="true"`, and give only that one a border of `2px solid var(--fg-1)`. Write the fill on the drawing itself, `<path fill="var(--warn)">`, because the app shows a path without its own `fill` as empty. Colors for your shapes: `var(--fg-1)`, `var(--fg-3)`, `var(--warn)` for the special one, `var(--danger)` for a loss.
+- The choices show once, in the demo. So the card has two options: "Use this one", the default, and "Something else". Call `inf.stage("demo", {choice, numbers}, apply)` once at the start and on every change, with the choice's name, so the pick and the person's numbers come back together. The demo starts on your pick.
 - Try every choice yourself, then build the pick in the real game with those numbers.
 
 **The card**:
-- Two or three options, your pick marked as the default.
-- With pictures: under each, one short sentence on what the player gets and what it costs. With a demo: nothing but the demo and one line with your pick and why, tied to **their** idea.
+- With pictures: two or three options, your pick marked as the default, and under each, one short sentence on what the player gets and what it costs.
+- With a demo: nothing but the demo and one line with your pick and why, tied to **their** idea.
 - Everything else, "Sketch, not the game" excepted, goes in a closed `<details>` called "How it works": the method's name, games that use it, sources, risks, and what you picked quietly.
 - Mixing two options or something else is a fine answer. Never press.
 
