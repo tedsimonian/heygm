@@ -14,7 +14,11 @@ The GM is the one agent people talk to; code and older text say first mate.
 One box asks what game to make (`StartHome.tsx`).
 It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **Start another game** opens it later, with the games there already under it.
 
-- **Start from an idea** makes the game from the words and files in the box: the app makes a project, names the game from the first words, or by its own short name for one of our ideas, and starts the first helper (`startFromIdea`).
+- **Start from an idea** makes the game from the words and files in the box:
+  the app makes a project,
+  names the game from the first words,
+  or by its own short name for one of our ideas,
+  and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
 - Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM.
