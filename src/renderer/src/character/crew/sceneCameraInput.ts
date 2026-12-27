@@ -59,8 +59,10 @@ export function followSceneCamera(input: CameraInput): SceneCamera & { stop: () 
     if (!glide) return;
     const { scale, at, home, last } = glide;
     glide.last = now;
-    // The same way in the same time at any frame rate.
-    const part = 1 - Math.exp((-4 * Math.min(64, now - last)) / GLIDE_MS);
+    // The same way in the same time at any frame rate. A frame's own time can be
+    // older than the press that started the glide, which must not send it backwards.
+    const passed = Math.max(0, Math.min(64, now - last));
+    const part = 1 - Math.exp((-4 * passed) / GLIDE_MS);
     let there = false;
     update((frame, camera) => {
       const next = camera.scale * (scale / camera.scale) ** part;
