@@ -9598,6 +9598,7 @@
 "settleOverrideLabel" = "Wyjątek";
 "settleProblemConflict" = "rozmija się z nowszą pracą w projekcie – jej członek załogi musi ją zaktualizować";
 "settleProblemDetachedHead" = "twój projekt nie jest na nazwanej gałęzi – najpierw przełącz się na jakąś";
+"settleProblemGitRefused" = "Git na tym komputerze odrzucił scalenie – powód znajdziesz w zadaniu na karcie Aktywność";
 "settleProblemHostRefused" = "hosting projektu na to nie pozwolił – poproś właściciela projektu o dostęp";
 "settleProblemHostUnreached" = "nie udało się połączyć z hostingiem projektu – spróbuj ponownie";
 "settleProblemLocalConflict" = "nie udało się jej zaktualizować – praca i twój projekt zmieniły to samo miejsce";

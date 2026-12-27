@@ -11201,6 +11201,7 @@
     <string name="settleOverrideLabel">Exceção</string>
     <string name="settleProblemConflict">há trabalho mais recente no projeto que não combina com ela - o tripulante dela precisa atualizá-la</string>
     <string name="settleProblemDetachedHead">seu projeto não está em um branch com nome - mude para um primeiro</string>
+    <string name="settleProblemGitRefused">o Git deste computador recusou a mesclagem - o motivo está na aba Atividade da tarefa</string>
     <string name="settleProblemHostRefused">o host do projeto não permitiu - peça acesso ao dono do projeto</string>
     <string name="settleProblemHostUnreached">não foi possível conectar ao host do projeto - tente de novo</string>
     <string name="settleProblemLocalConflict">não foi possível atualizá-la - o trabalho e o seu projeto mudaram o mesmo lugar</string>
