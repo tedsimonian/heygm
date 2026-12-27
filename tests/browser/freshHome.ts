@@ -115,6 +115,9 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     "inf:overlay:settings": { ...DEFAULT_CARD_OVERLAY, problem: null },
     // No card overlay went with words no window took (src/main/overlayDraft.ts): none kept.
     "inf:composer:take-kept": null,
+    // No model client is being installed on any computer, and none is a WSL one.
+    "inf:auth:client-setups": [],
+    "inf:auth:has-wsl": false,
     "inf:composer:keep": { ok: true },
     // No call is on in another page of this program (src/main/callShare.ts): none to draw.
     "inf:call:shared": null,
