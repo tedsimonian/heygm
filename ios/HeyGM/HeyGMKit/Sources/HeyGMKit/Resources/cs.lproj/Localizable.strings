@@ -1720,8 +1720,6 @@
 "crewSummaryReviewing" = "Posuzuje";
 "crewSummaryRunning" = "Běží";
 "crewUnavailableComputer" = "Nedostupný počítač";
-"crewViewControls" = "Zobrazení desky";
-"crewViewReset" = "Obnovit zobrazení";
 "crewWorkComputers" = "Pracovní počítače";
 "crewmateAccountSwitchFailed" = "Úkol %2$@ nemohl přepnout účet: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Tento úkol je na váš pokyn přesunut na účet %1$@; začne tam novou konverzaci.";

@@ -1981,8 +1981,6 @@
     <string name="crewSummaryReviewing">검토 중</string>
     <string name="crewSummaryRunning">실행 중</string>
     <string name="crewUnavailableComputer">쓸 수 없는 컴퓨터</string>
-    <string name="crewViewControls">보드 보기</string>
-    <string name="crewViewReset">보기 초기화</string>
     <string name="crewWorkComputers">작업 컴퓨터</string>
     <string name="crewmateAccountSwitchFailed">%2$s의 계정을 전환하지 못했습니다: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">이 작업을 %1$s(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.</string>

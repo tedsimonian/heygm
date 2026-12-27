@@ -1981,8 +1981,6 @@
     <string name="crewSummaryReviewing">レビュー中</string>
     <string name="crewSummaryRunning">実行中</string>
     <string name="crewUnavailableComputer">利用できないコンピューター</string>
-    <string name="crewViewControls">ボードの表示</string>
-    <string name="crewViewReset">表示をリセット</string>
     <string name="crewWorkComputers">作業コンピューター</string>
     <string name="crewmateAccountSwitchFailed">%2$s のアカウントを切り替えられませんでした: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">このタスクを %1$s に移動しました。そこで新しい会話を始めます。</string>

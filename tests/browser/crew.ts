@@ -22,9 +22,7 @@ export async function crewOnTable(): Promise<number> {
     .toBe(true);
   const { cartridges = "", piled = "" } = nearCrew().dataset;
   const shown = cartridges.split(" ").filter((one) => one && !one.endsWith(":finished")).length;
-  return piled
-    .split(" ")
-    .reduce((sum, place) => sum + Number(place.split(":").at(-1) ?? 0), shown);
+  return piled.split(" ").reduce((sum, place) => sum + Number(place.split(":").at(-1) ?? 0), shown);
 }
 
 /** The first mate's character canvases, hidden ones included. */

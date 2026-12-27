@@ -1805,8 +1805,6 @@ crewSummaryParts
 crewSummaryReviewing		
 crewSummaryRunning		
 crewUnavailableComputer		
-crewViewControls		
-crewViewReset		
 crewWorkComputers		
 crewmateAccountSwitchFailed	detail,task	
 crewmateAccountSwitchedNewConversation	account	

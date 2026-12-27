@@ -1720,8 +1720,6 @@
 "crewSummaryReviewing" = "正在审查";
 "crewSummaryRunning" = "运行中";
 "crewUnavailableComputer" = "不可用的电脑";
-"crewViewControls" = "面板视图";
-"crewViewReset" = "重置视图";
 "crewWorkComputers" = "工作电脑";
 "crewmateAccountSwitchFailed" = "无法切换 %2$@ 的账户：%1$@";
 "crewmateAccountSwitchedNewConversation" = "你已将此任务移到 %1$@；它会在那里开始新对话。";

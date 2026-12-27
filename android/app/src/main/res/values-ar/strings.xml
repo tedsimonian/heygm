@@ -2411,8 +2411,6 @@
     <string name="crewSummaryReviewing">يراجع</string>
     <string name="crewSummaryRunning">قيد التشغيل</string>
     <string name="crewUnavailableComputer">حاسوب غير متاح</string>
-    <string name="crewViewControls">عرض اللوحة</string>
-    <string name="crewViewReset">إعادة ضبط العرض</string>
     <string name="crewWorkComputers">حواسيب العمل</string>
     <string name="crewmateAccountSwitchFailed">تعذّر تبديل الحساب للمهمة %2$s: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">نقلت هذه المهمة إلى %1$s؛ وتبدأ محادثة جديدة هناك.</string>

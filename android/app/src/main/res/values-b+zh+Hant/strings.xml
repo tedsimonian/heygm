@@ -1981,8 +1981,6 @@
     <string name="crewSummaryReviewing">審查中</string>
     <string name="crewSummaryRunning">執行中</string>
     <string name="crewUnavailableComputer">無法使用的電腦</string>
-    <string name="crewViewControls">面板檢視</string>
-    <string name="crewViewReset">重設檢視</string>
     <string name="crewWorkComputers">工作電腦</string>
     <string name="crewmateAccountSwitchFailed">無法切換 %2$s 的帳戶：%1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">你已將此任務移到 %1$s；它會在那裡開始新對話。</string>

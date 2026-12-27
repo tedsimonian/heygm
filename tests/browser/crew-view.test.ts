@@ -92,7 +92,5 @@ test("the board comes closer where the pointer is, moves, and is reset by one pr
   // Closest is where the bar stops, and says so.
   for (let step = 0; step < 20; step++) wheel(at.x, at.y, { deltaY: -100 });
   await expect.poll(() => formation().scale).toBeCloseTo(2, 2);
-  await expect
-    .element(page.getByRole("button", { name: "Zoom in" }))
-    .toHaveAttribute("aria-disabled", "true");
+  await expect.element(page.getByRole("button", { name: "Zoom in" })).toBeDisabled();
 });

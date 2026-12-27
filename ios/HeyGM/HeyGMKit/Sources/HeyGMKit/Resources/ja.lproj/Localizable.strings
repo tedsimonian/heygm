@@ -1720,8 +1720,6 @@
 "crewSummaryReviewing" = "レビュー中";
 "crewSummaryRunning" = "実行中";
 "crewUnavailableComputer" = "利用できないコンピューター";
-"crewViewControls" = "ボードの表示";
-"crewViewReset" = "表示をリセット";
 "crewWorkComputers" = "作業コンピューター";
 "crewmateAccountSwitchFailed" = "%2$@ のアカウントを切り替えられませんでした: %1$@";
 "crewmateAccountSwitchedNewConversation" = "このタスクを %1$@ に移動しました。そこで新しい会話を始めます。";

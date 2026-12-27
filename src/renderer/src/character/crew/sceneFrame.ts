@@ -90,19 +90,33 @@ export const FRAME_SCENE_OFFSET_CSS = (() => {
   return `clamp(min(${lo}, ${middle}), 0px, max(${hi}, ${middle}))`;
 })();
 
-/** The stage's square round the GM, and the window height it keeps for the activity line and input. */
-export const CREW_FIT = { extentPx: 560, reservePx: 224 } as const;
+/** The stage's square round the GM. */
+export const CREW_FIT = { extentPx: 560 } as const;
+
+/**
+ * The window height the scene leaves to the top bar, the facts and the message
+ * box, px. The smallest window sets the message box lower (design/styles.css),
+ * so it needs less; from there the need grows until the box stands where it
+ * stands in every taller window.
+ */
+const RESERVE = { least: 224, most: 256, from: 640, grows: 0.15 } as const;
+export const reservedIn = (height: number): number =>
+  Math.min(
+    RESERVE.most,
+    Math.max(RESERVE.least, RESERVE.least + (height - RESERVE.from) * RESERVE.grows),
+  );
+const RESERVED_CSS = `clamp(${RESERVE.least}px, ${RESERVE.least}px + (100vh - ${RESERVE.from}px) * ${RESERVE.grows}, ${RESERVE.most}px)`;
 
 /** How far the scene shrinks for the window's height, never under the floor. */
 export function sceneHeightFit(scene: StageFrame["scene"], height: number): number {
-  const room = height - CREW_FIT.reservePx;
+  const room = height - reservedIn(height);
   return Math.max(MIN_FIT, Math.min(1, room / (2 * scene.halfHeight)));
 }
 
 /** `sceneHeightFit` for the stylesheet, so a still frame keeps fitting as the window changes. */
 export function sceneHeightFitCss(scene: StageFrame["scene"]): string {
   const height = Math.round(2 * scene.halfHeight);
-  return `max(${MIN_FIT}, min(1, (100vh - ${CREW_FIT.reservePx}px) / ${height}px))`;
+  return `max(${MIN_FIT}, min(1, (100vh - ${RESERVED_CSS}) / ${height}px))`;
 }
 
 /**

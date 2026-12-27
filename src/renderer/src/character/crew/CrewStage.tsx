@@ -32,12 +32,12 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { stageClock, stageRateTarget } from "../stageClock";
 import "./computers.css";
 import "./scene.css";
+import { ViewControls } from "../../design/core/ViewControls";
 import type { SpotFrame } from "../cartridge/spots";
 import { ComputerPages } from "./ComputerPages";
 import { CrewCloser } from "./CrewCloser";
 import { CrewPlaces, NOTHING_SAID, placeSpots, type TableSaid } from "./CrewPlaces";
 import { CrewSummary } from "./CrewSummary";
-import { CrewView, type ViewState, WHOLE_VIEW } from "./CrewView";
 import { closerPlace, HOLE_AIR } from "./closerPlace";
 import { type CanvasBox, CLOSEST, layerOf } from "./crewCanvas";
 import { followCrewPointer, GLYPH_TARGET_CLASS } from "./crewPointer";
@@ -58,6 +58,7 @@ import {
   FRAME_SCENE_OFFSET_CSS,
   frameScene,
   frameSceneScaleCss,
+  reservedIn,
   roomKeyOf,
   sceneGlide,
   sceneHeightFit,
@@ -96,6 +97,10 @@ import "./stateWords.css";
 // Both loops read the one stage clock (../stageClock.ts), and this component
 // watches the pointer for it: near a crewmate the stage slows, and on one it
 // pauses and that crewmate's summary opens beside it (./crewPointer.ts).
+
+/** Whether the view left the whole board, and what it can still do. */
+type ViewState = { moved: boolean; canZoomIn: boolean; canZoomOut: boolean };
+const WHOLE_VIEW: ViewState = { moved: false, canZoomIn: true, canZoomOut: false };
 
 export type CrewStageProps = {
   model: CrewRoster;
@@ -754,7 +759,7 @@ export function CrewStage({
       const railsNow = sceneGlide(wrapRef.current).rails;
       table.room = {
         width: Math.max(1, viewportWidth - railsNow.left - railsNow.right),
-        height: Math.max(1, viewportHeight - CREW_FIT.reservePx),
+        height: Math.max(1, viewportHeight - reservedIn(viewportHeight)),
       };
       const frame = lightFrame(
         table.arrange(crewFrame, model.clusters(), now, reducedMotion),
@@ -830,7 +835,7 @@ export function CrewStage({
         const parent = wrapNow.parentElement?.getBoundingClientRect();
         const intent = cameraIntent.current;
         const halfHeight = Math.max(extent / 2, frame.scene.halfHeight);
-        const roomHeight = Math.max(0, viewportHeight - CREW_FIT.reservePx);
+        const roomHeight = Math.max(0, viewportHeight - reservedIn(viewportHeight));
         // The moved room keeps its vertical origin; only the viewport changes its height.
         const top = intent
           ? intent.room.top
@@ -1234,15 +1239,21 @@ export function CrewStage({
       {viewHost &&
         interactive &&
         createPortal(
-          <CrewView
-            {...view}
-            onZoom={(way) => sceneRef.current?.zoom(way)}
-            onReset={() => {
-              // The buttons go once the view is back, so the keyboard stays on the stage.
-              wrapRef.current?.focus({ preventScroll: true });
-              sceneRef.current?.reset();
-            }}
-          />,
+          <>
+            {/* The board, closer up, goes under the top bar; the bar's words stay readable. */}
+            <div className="fm-crew-view-top" data-shown={view.moved} aria-hidden="true" />
+            <div className="fm-crew-view" data-crew-view="">
+              <ViewControls
+                {...view}
+                onZoom={(way) => sceneRef.current?.zoom(way)}
+                onReset={() => {
+                  // The buttons go once the view is back, so the keyboard stays on the stage.
+                  wrapRef.current?.focus({ preventScroll: true });
+                  sceneRef.current?.reset();
+                }}
+              />
+            </div>
+          </>,
           viewHost,
         )}
       {summaryLayer && summaryHost ? createPortal(summaryLayer, summaryHost) : null}

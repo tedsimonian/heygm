@@ -2153,8 +2153,6 @@
     <string name="crewSummaryReviewing">Revisando</string>
     <string name="crewSummaryRunning">En ejecución</string>
     <string name="crewUnavailableComputer">Computadora no disponible</string>
-    <string name="crewViewControls">Vista del tablero</string>
-    <string name="crewViewReset">Restablecer vista</string>
     <string name="crewWorkComputers">Computadoras de trabajo</string>
     <string name="crewmateAccountSwitchFailed">No se pudo cambiar la cuenta de %2$s: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Moviste esta tarea a %1$s; comienza una nueva conversación allí.</string>

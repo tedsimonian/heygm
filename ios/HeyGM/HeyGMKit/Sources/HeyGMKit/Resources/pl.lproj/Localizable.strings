@@ -1720,8 +1720,6 @@
 "crewSummaryReviewing" = "Recenzuje";
 "crewSummaryRunning" = "Działają";
 "crewUnavailableComputer" = "Niedostępny komputer";
-"crewViewControls" = "Widok planszy";
-"crewViewReset" = "Zresetuj widok";
 "crewWorkComputers" = "Komputery do pracy";
 "crewmateAccountSwitchFailed" = "Zadanie %2$@ nie mogło zmienić konta: %1$@";
 "crewmateAccountSwitchedNewConversation" = "To zadanie zostało przez ciebie przeniesione na konto %1$@; zaczyna tam nową rozmowę.";

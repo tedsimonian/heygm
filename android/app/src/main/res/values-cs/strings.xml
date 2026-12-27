@@ -2239,8 +2239,6 @@
     <string name="crewSummaryReviewing">Posuzuje</string>
     <string name="crewSummaryRunning">Běží</string>
     <string name="crewUnavailableComputer">Nedostupný počítač</string>
-    <string name="crewViewControls">Zobrazení desky</string>
-    <string name="crewViewReset">Obnovit zobrazení</string>
     <string name="crewWorkComputers">Pracovní počítače</string>
     <string name="crewmateAccountSwitchFailed">Úkol %2$s nemohl přepnout účet: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Tento úkol je na váš pokyn přesunut na účet %1$s; začne tam novou konverzaci.</string>

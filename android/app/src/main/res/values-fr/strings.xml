@@ -2153,8 +2153,6 @@
     <string name="crewSummaryReviewing">En revue</string>
     <string name="crewSummaryRunning">En cours</string>
     <string name="crewUnavailableComputer">Ordinateur indisponible</string>
-    <string name="crewViewControls">Vue du plateau</string>
-    <string name="crewViewReset">Réinitialiser la vue</string>
     <string name="crewWorkComputers">Ordinateurs de travail</string>
     <string name="crewmateAccountSwitchFailed">Impossible de changer le compte de %2$s : %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Vous avez déplacé cette tâche vers %1$s ; elle y commence une nouvelle conversation.</string>

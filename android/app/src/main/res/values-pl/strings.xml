@@ -2239,8 +2239,6 @@
     <string name="crewSummaryReviewing">Recenzuje</string>
     <string name="crewSummaryRunning">Działają</string>
     <string name="crewUnavailableComputer">Niedostępny komputer</string>
-    <string name="crewViewControls">Widok planszy</string>
-    <string name="crewViewReset">Zresetuj widok</string>
     <string name="crewWorkComputers">Komputery do pracy</string>
     <string name="crewmateAccountSwitchFailed">Zadanie %2$s nie mogło zmienić konta: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">To zadanie zostało przez ciebie przeniesione na konto %1$s; zaczyna tam nową rozmowę.</string>

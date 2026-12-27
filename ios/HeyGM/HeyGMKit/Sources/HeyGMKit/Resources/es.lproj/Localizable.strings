@@ -1720,8 +1720,6 @@
 "crewSummaryReviewing" = "Revisando";
 "crewSummaryRunning" = "En ejecución";
 "crewUnavailableComputer" = "Computadora no disponible";
-"crewViewControls" = "Vista del tablero";
-"crewViewReset" = "Restablecer vista";
 "crewWorkComputers" = "Computadoras de trabajo";
 "crewmateAccountSwitchFailed" = "No se pudo cambiar la cuenta de %2$@: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Moviste esta tarea a %1$@; comienza una nueva conversación allí.";

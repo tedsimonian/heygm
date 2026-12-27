@@ -3,11 +3,11 @@ import * as m from "@shared/i18n/messages.generated";
 import { feedRelativeAge } from "@shared/relativeAge";
 import type { TaskView } from "@shared/tasks";
 import { type ReactNode, useEffect, useRef } from "react";
+import { jobPlaceName } from "../../character/cartridge/paint";
 import { jobPlaceOf } from "../../character/cartridge/places";
 import { Button, IconButton } from "../../design";
 import { useMinute } from "../../design/core/useMinute";
 import { useShellStore } from "../store";
-import { areaWord } from "./areaWords";
 import { openTray, openWork } from "./studio";
 import { areasOf, sinceOf } from "./studioCount";
 
@@ -113,7 +113,7 @@ export function StudioTray({
               <OpenRow
                 key={area}
                 tone="work"
-                title={areaWord(area)}
+                title={jobPlaceName(area)}
                 end={String(count)}
                 onClick={() => openWork(area)}
               />
@@ -124,7 +124,7 @@ export function StudioTray({
                 key={task.id}
                 tone="work"
                 title={task.title}
-                small={areaWord(area)}
+                small={jobPlaceName(area)}
                 end={feedRelativeAge(sinceOf(task), now)}
                 onClick={leave(() => openRecord(task.id))}
               />

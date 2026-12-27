@@ -1811,8 +1811,6 @@ object PhoneMessages {
     fun `crewSummaryReviewing`(): String = PhoneWords.format("crewSummaryReviewing", listOf())
     fun `crewSummaryRunning`(): String = PhoneWords.format("crewSummaryRunning", listOf())
     fun `crewUnavailableComputer`(): String = PhoneWords.format("crewUnavailableComputer", listOf())
-    fun `crewViewControls`(): String = PhoneWords.format("crewViewControls", listOf())
-    fun `crewViewReset`(): String = PhoneWords.format("crewViewReset", listOf())
     fun `crewWorkComputers`(): String = PhoneWords.format("crewWorkComputers", listOf())
     fun `crewmateAccountSwitchFailed`(`detail`: String, `task`: String): String = PhoneWords.format("crewmateAccountSwitchFailed", listOf(`detail`, `task`))
     fun `crewmateAccountSwitchedNewConversation`(`account`: String): String = PhoneWords.format("crewmateAccountSwitchedNewConversation", listOf(`account`))

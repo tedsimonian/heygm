@@ -237,17 +237,27 @@
   justify-self: start;
 }
 
-/* The board's view controls (./CrewView.tsx), in the corner of the room the
-   open panels leave. */
+/* Under the top bar once the board stands closer than the whole of it. */
+.fm-crew-view-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 84px;
+  background: linear-gradient(var(--bg-0) 52px, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.fm-crew-view-top[data-shown="true"] {
+  opacity: 1;
+}
+/* The bar of a view that has moved (design/core/ViewControls.tsx), in the
+   bottom end corner of the room the open panels leave. */
 .fm-crew-view {
   position: absolute;
-  right: calc(var(--crew-outline-right, 0px) + var(--space-4)); /* physical: the room's own edge */
+  right: calc(var(--crew-outline-right, 0px) + var(--space-4));
   bottom: var(--crew-outline-bottom, 24%);
-  display: flex;
-  margin: 0;
-  padding: 2px;
-  border: 1px solid var(--line-1);
-  border-radius: var(--radius-m);
-  background: var(--bg-1);
   pointer-events: auto;
+}
+[dir="rtl"] .fm-crew-view {
+  right: auto;
+  left: calc(var(--crew-outline-left, 0px) + var(--space-4));
 }
