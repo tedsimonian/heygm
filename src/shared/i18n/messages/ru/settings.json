@@ -1932,6 +1932,7 @@
   "settingsLocalSeatModel": "Модель",
   "settingsLocalSeatModelDescription": "Идентификатор модели, которую отдаёт этот адрес, например {model}.",
   "settingsLocalSeatModelLabel": "Локальная модель",
+  "settingsLocalSeatOff": "Только в этой копии для разработки: на адрес ниже переходит лишь ваш GM; помощники работают как обычно. В готовом приложении этой настройки нет.",
   "settingsLocalSeatRun": "Запускать GM на локальной модели",
   "settingsLocalSeatSaveFailed": "Не удалось сохранить настройку локальной модели. Попробуйте снова.",
   "settingsMenuPaused": "На паузе",

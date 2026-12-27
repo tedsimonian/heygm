@@ -1856,6 +1856,7 @@
   "settingsLocalSeatModel": "Modell",
   "settingsLocalSeatModelDescription": "Die Modell-ID, die der Endpunkt bereitstellt, etwa {model}.",
   "settingsLocalSeatModelLabel": "Lokales Modell",
+  "settingsLocalSeatOff": "Nur in dieser Entwicklerversion: Allein dein GM wechselt zum Endpunkt unten; Helfer laufen wie gewohnt. Eine fertige App hat diese Einstellung nicht.",
   "settingsLocalSeatRun": "Deinen GM mit einem lokalen Modell laufen lassen",
   "settingsLocalSeatSaveFailed": "Die Einstellung für das lokale Modell konnte nicht gespeichert werden. Versuch es noch einmal.",
   "settingsMenuPaused": "Pausiert",

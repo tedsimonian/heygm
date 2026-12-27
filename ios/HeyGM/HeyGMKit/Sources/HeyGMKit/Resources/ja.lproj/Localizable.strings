@@ -8156,6 +8156,7 @@
 "settingsLocalSeatModel" = "モデル";
 "settingsLocalSeatModelDescription" = "エンドポイントが提供するモデル ID です（例：%1$@）。";
 "settingsLocalSeatModelLabel" = "ローカルモデル";
+"settingsLocalSeatOff" = "この開発用コピーのみ：下のエンドポイントに移るのは GM だけで、ヘルパーは通常どおり動きます。配布版にこの設定はありません。";
 "settingsLocalSeatRun" = "GMをローカルモデルで動かす";
 "settingsLocalSeatSaveFailed" = "ローカルモデルの設定を保存できませんでした。もう一度お試しください。";
 "settingsMenuPaused" = "一時停止中";

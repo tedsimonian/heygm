@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 
 /**
@@ -57,5 +58,5 @@ export function localSeatDescription(view: LocalOrchestratorView): string {
   if (active?.source === "environment") {
     return `Set by the environment for this run: ${active.model} at ${active.host}. Turn this on to use the fields below instead.`;
   }
-  return "Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.";
+  return m.settingsLocalSeatOff();
 }

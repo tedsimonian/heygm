@@ -8442,6 +8442,7 @@ object PhoneMessages {
     fun `settingsLocalSeatModel`(): String = PhoneWords.format("settingsLocalSeatModel", listOf())
     fun `settingsLocalSeatModelDescription`(`model`: String): String = PhoneWords.format("settingsLocalSeatModelDescription", listOf(`model`))
     fun `settingsLocalSeatModelLabel`(): String = PhoneWords.format("settingsLocalSeatModelLabel", listOf())
+    fun `settingsLocalSeatOff`(): String = PhoneWords.format("settingsLocalSeatOff", listOf())
     fun `settingsLocalSeatRun`(): String = PhoneWords.format("settingsLocalSeatRun", listOf())
     fun `settingsLocalSeatSaveFailed`(): String = PhoneWords.format("settingsLocalSeatSaveFailed", listOf())
     fun `settingsMenuPaused`(): String = PhoneWords.format("settingsMenuPaused", listOf())

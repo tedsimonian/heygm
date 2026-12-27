@@ -9002,6 +9002,7 @@
     <string name="settingsLocalSeatModel">模型</string>
     <string name="settingsLocalSeatModelDescription">端点提供的模型 ID，例如 %1$s。</string>
     <string name="settingsLocalSeatModelLabel">本地模型</string>
+    <string name="settingsLocalSeatOff">仅限此开发副本：只有你的 GM 会改用下面的端点；助手照常运行。打包后的应用没有这个设置。</string>
     <string name="settingsLocalSeatRun">让你的 GM 在本地模型上运行</string>
     <string name="settingsLocalSeatSaveFailed">无法保存本地模型设置。请重试。</string>
     <string name="settingsMenuPaused">已暂停</string>

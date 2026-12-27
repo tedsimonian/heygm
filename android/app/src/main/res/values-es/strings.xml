@@ -9564,6 +9564,7 @@
     <string name="settingsLocalSeatModel">Modelo</string>
     <string name="settingsLocalSeatModelDescription">El id del modelo que sirve el punto de conexión, como %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Modelo local</string>
+    <string name="settingsLocalSeatOff">Solo en esta copia de desarrollo: únicamente tu GM pasa al punto de conexión de abajo; los ayudantes siguen como siempre. La app empaquetada no tiene este control.</string>
     <string name="settingsLocalSeatRun">Ejecutar tu GM en un modelo local</string>
     <string name="settingsLocalSeatSaveFailed">No se pudo guardar el ajuste del modelo local. Inténtalo de nuevo.</string>
     <string name="settingsMenuPaused">En pausa</string>

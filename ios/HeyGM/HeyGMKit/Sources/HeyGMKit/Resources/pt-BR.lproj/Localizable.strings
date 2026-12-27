@@ -8156,6 +8156,7 @@
 "settingsLocalSeatModel" = "Modelo";
 "settingsLocalSeatModelDescription" = "O id do modelo que o endereço serve, como %1$@.";
 "settingsLocalSeatModelLabel" = "Modelo local";
+"settingsLocalSeatOff" = "Só nesta cópia de desenvolvimento: apenas o seu GM passa para o endpoint abaixo; os ajudantes seguem como sempre. O app empacotado não tem este controle.";
 "settingsLocalSeatRun" = "Rodar seu GM em um modelo local";
 "settingsLocalSeatSaveFailed" = "Não foi possível salvar o ajuste do modelo local. Tente de novo.";
 "settingsMenuPaused" = "Pausada";

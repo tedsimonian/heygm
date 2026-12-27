@@ -10407,6 +10407,7 @@
     <string name="settingsLocalSeatModel">النموذج</string>
     <string name="settingsLocalSeatModelDescription">معرّف النموذج الذي تقدّمه نقطة الاتصال، مثل %1$s.</string>
     <string name="settingsLocalSeatModelLabel">النموذج المحلي</string>
+    <string name="settingsLocalSeatOff">في نسخة التطوير هذه فقط: ينتقل GM وحده إلى نقطة الاتصال أدناه، ويعمل المساعدون كالمعتاد. لا يوجد هذا الخيار في التطبيق النهائي.</string>
     <string name="settingsLocalSeatRun">تشغيل GM على نموذج محلي</string>
     <string name="settingsLocalSeatSaveFailed">تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.</string>
     <string name="settingsMenuPaused">متوقف مؤقتًا</string>

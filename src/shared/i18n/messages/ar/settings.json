@@ -2008,6 +2008,7 @@
   "settingsLocalSeatModel": "النموذج",
   "settingsLocalSeatModelDescription": "معرّف النموذج الذي تقدّمه نقطة الاتصال، مثل {model}.",
   "settingsLocalSeatModelLabel": "النموذج المحلي",
+  "settingsLocalSeatOff": "في نسخة التطوير هذه فقط: ينتقل GM وحده إلى نقطة الاتصال أدناه، ويعمل المساعدون كالمعتاد. لا يوجد هذا الخيار في التطبيق النهائي.",
   "settingsLocalSeatRun": "تشغيل GM على نموذج محلي",
   "settingsLocalSeatSaveFailed": "تعذّر حفظ إعداد النموذج المحلي. أعِد المحاولة.",
   "settingsMenuPaused": "متوقف مؤقتًا",

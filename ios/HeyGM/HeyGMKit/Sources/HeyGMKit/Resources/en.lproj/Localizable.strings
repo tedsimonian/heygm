@@ -8156,6 +8156,7 @@
 "settingsLocalSeatModel" = "Model";
 "settingsLocalSeatModelDescription" = "The model id the endpoint serves, such as %1$@.";
 "settingsLocalSeatModelLabel" = "Local model";
+"settingsLocalSeatOff" = "Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control.";
 "settingsLocalSeatRun" = "Run your GM on a local model";
 "settingsLocalSeatSaveFailed" = "The local model setting could not be saved. Try again.";
 "settingsMenuPaused" = "Paused";

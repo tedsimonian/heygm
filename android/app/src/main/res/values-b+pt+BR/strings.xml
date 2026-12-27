@@ -9564,6 +9564,7 @@
     <string name="settingsLocalSeatModel">Modelo</string>
     <string name="settingsLocalSeatModelDescription">O id do modelo que o endereço serve, como %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Modelo local</string>
+    <string name="settingsLocalSeatOff">Só nesta cópia de desenvolvimento: apenas o seu GM passa para o endpoint abaixo; os ajudantes seguem como sempre. O app empacotado não tem este controle.</string>
     <string name="settingsLocalSeatRun">Rodar seu GM em um modelo local</string>
     <string name="settingsLocalSeatSaveFailed">Não foi possível salvar o ajuste do modelo local. Tente de novo.</string>
     <string name="settingsMenuPaused">Pausada</string>

@@ -7625,6 +7625,7 @@
   {"said":{"m":"settingsLocalSeatModel"},"words":"Model"},
   {"said":{"m":"settingsLocalSeatModelDescription","a":{"model":"‹model›"}},"words":"The model id the endpoint serves, such as ‹model›."},
   {"said":{"m":"settingsLocalSeatModelLabel"},"words":"Local model"},
+  {"said":{"m":"settingsLocalSeatOff"},"words":"Only this dev checkout: your GM alone moves to the endpoint below; helpers route as usual. A packaged build has no such control."},
   {"said":{"m":"settingsLocalSeatRun"},"words":"Run your GM on a local model"},
   {"said":{"m":"settingsLocalSeatSaveFailed"},"words":"The local model setting could not be saved. Try again."},
   {"said":{"m":"settingsMenuPaused"},"words":"Paused"},

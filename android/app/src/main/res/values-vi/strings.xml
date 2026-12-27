@@ -9002,6 +9002,7 @@
     <string name="settingsLocalSeatModel">Mô hình</string>
     <string name="settingsLocalSeatModelDescription">Mã mô hình mà điểm cuối phục vụ, chẳng hạn %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Mô hình cục bộ</string>
+    <string name="settingsLocalSeatOff">Chỉ trong bản phát triển này: riêng GM của bạn chuyển sang điểm cuối bên dưới; các trợ thủ chạy như thường lệ. Bản đóng gói không có tùy chọn này.</string>
     <string name="settingsLocalSeatRun">Chạy GM trên mô hình cục bộ</string>
     <string name="settingsLocalSeatSaveFailed">Không thể lưu cài đặt mô hình cục bộ. Hãy thử lại.</string>
     <string name="settingsMenuPaused">Đang tạm dừng</string>

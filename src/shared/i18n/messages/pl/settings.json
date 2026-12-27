@@ -1932,6 +1932,7 @@
   "settingsLocalSeatModel": "Model",
   "settingsLocalSeatModelDescription": "Identyfikator modelu udostępnianego przez punkt końcowy, na przykład {model}.",
   "settingsLocalSeatModelLabel": "Model lokalny",
+  "settingsLocalSeatOff": "Tylko w tej wersji deweloperskiej: jedynie twój GM przechodzi na punkt końcowy poniżej; pomocnicy działają jak zwykle. Gotowa aplikacja nie ma tego ustawienia.",
   "settingsLocalSeatRun": "Uruchamiaj swojego GM na modelu lokalnym",
   "settingsLocalSeatSaveFailed": "Nie udało się zapisać ustawienia modelu lokalnego. Spróbuj ponownie.",
   "settingsMenuPaused": "Pauza",

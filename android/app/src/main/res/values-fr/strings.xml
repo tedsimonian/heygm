@@ -9564,6 +9564,7 @@
     <string name="settingsLocalSeatModel">Modèle</string>
     <string name="settingsLocalSeatModelDescription">L’identifiant du modèle servi par le point d’accès, comme %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Modèle local</string>
+    <string name="settingsLocalSeatOff">Uniquement dans cette copie de développement : seul votre GM passe au point d’accès ci-dessous ; les assistants suivent leur route habituelle. L’app empaquetée n’a pas ce réglage.</string>
     <string name="settingsLocalSeatRun">Faire tourner votre GM sur un modèle local</string>
     <string name="settingsLocalSeatSaveFailed">Le réglage du modèle local n’a pas pu être enregistré. Réessayez.</string>
     <string name="settingsMenuPaused">En pause</string>

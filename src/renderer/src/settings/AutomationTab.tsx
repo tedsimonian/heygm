@@ -291,7 +291,7 @@ function Job({
           {on && !rule.failing && next && (
             <>
               {" · "}
-              {m.settingsAutomationNextRun()} {next}
+              {m.settingsAutomationNextRun()} <span>{next}</span>
             </>
           )}
           {!on && ` · ${automationStateWords(rule)}`}

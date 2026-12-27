@@ -1894,6 +1894,7 @@
   "settingsLocalSeatModel": "Modèle",
   "settingsLocalSeatModelDescription": "L’identifiant du modèle servi par le point d’accès, comme {model}.",
   "settingsLocalSeatModelLabel": "Modèle local",
+  "settingsLocalSeatOff": "Uniquement dans cette copie de développement : seul votre GM passe au point d’accès ci-dessous ; les assistants suivent leur route habituelle. L’app empaquetée n’a pas ce réglage.",
   "settingsLocalSeatRun": "Faire tourner votre GM sur un modèle local",
   "settingsLocalSeatSaveFailed": "Le réglage du modèle local n’a pas pu être enregistré. Réessayez.",
   "settingsMenuPaused": "En pause",

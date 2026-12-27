@@ -8156,6 +8156,7 @@
 "settingsLocalSeatModel" = "Mô hình";
 "settingsLocalSeatModelDescription" = "Mã mô hình mà điểm cuối phục vụ, chẳng hạn %1$@.";
 "settingsLocalSeatModelLabel" = "Mô hình cục bộ";
+"settingsLocalSeatOff" = "Chỉ trong bản phát triển này: riêng GM của bạn chuyển sang điểm cuối bên dưới; các trợ thủ chạy như thường lệ. Bản đóng gói không có tùy chọn này.";
 "settingsLocalSeatRun" = "Chạy GM trên mô hình cục bộ";
 "settingsLocalSeatSaveFailed" = "Không thể lưu cài đặt mô hình cục bộ. Hãy thử lại.";
 "settingsMenuPaused" = "Đang tạm dừng";

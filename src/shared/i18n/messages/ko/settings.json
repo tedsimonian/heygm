@@ -1818,6 +1818,7 @@
   "settingsLocalSeatModel": "모델",
   "settingsLocalSeatModelDescription": "엔드포인트가 제공하는 모델 ID예요. 예: {model}",
   "settingsLocalSeatModelLabel": "로컬 모델",
+  "settingsLocalSeatOff": "이 개발용 사본에서만: GM만 아래 엔드포인트로 옮겨 가고 도우미는 평소처럼 작동합니다. 배포된 앱에는 이 설정이 없습니다.",
   "settingsLocalSeatRun": "GM을 로컬 모델에서 실행",
   "settingsLocalSeatSaveFailed": "로컬 모델 설정을 저장할 수 없었어요. 다시 시도하세요.",
   "settingsMenuPaused": "일시 정지됨",

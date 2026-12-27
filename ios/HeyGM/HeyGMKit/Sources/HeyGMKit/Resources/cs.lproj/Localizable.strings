@@ -8156,6 +8156,7 @@
 "settingsLocalSeatModel" = "Model";
 "settingsLocalSeatModelDescription" = "ID modelu, který koncový bod poskytuje, například %1$@.";
 "settingsLocalSeatModelLabel" = "Místní model";
+"settingsLocalSeatOff" = "Jen v této vývojářské kopii: na koncový bod níže přejde pouze váš GM; pomocníci jedou jako obvykle. Hotová aplikace toto nastavení nemá.";
 "settingsLocalSeatRun" = "Provozovat GM na místním modelu";
 "settingsLocalSeatSaveFailed" = "Nastavení místního modelu se nepodařilo uložit. Zkuste to znovu.";
 "settingsMenuPaused" = "Pozastaveno";

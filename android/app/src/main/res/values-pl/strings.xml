@@ -9845,6 +9845,7 @@
     <string name="settingsLocalSeatModel">Model</string>
     <string name="settingsLocalSeatModelDescription">Identyfikator modelu udostępnianego przez punkt końcowy, na przykład %1$s.</string>
     <string name="settingsLocalSeatModelLabel">Model lokalny</string>
+    <string name="settingsLocalSeatOff">Tylko w tej wersji deweloperskiej: jedynie twój GM przechodzi na punkt końcowy poniżej; pomocnicy działają jak zwykle. Gotowa aplikacja nie ma tego ustawienia.</string>
     <string name="settingsLocalSeatRun">Uruchamiaj swojego GM na modelu lokalnym</string>
     <string name="settingsLocalSeatSaveFailed">Nie udało się zapisać ustawienia modelu lokalnego. Spróbuj ponownie.</string>
     <string name="settingsMenuPaused">Pauza</string>
