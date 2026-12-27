@@ -87,8 +87,8 @@ export function isPlainJob(
 }
 
 /** The whole served text of a plain job: where to work, and what needs the person's yes. */
-// i18n-exempt: served to a crewmate model, not shown to a person
 export function plainJobPrompt(tempDir: string): string {
+  // i18n-exempt: served to a crewmate model, not shown to a person
   return `You are helping a person with their project, in your working directory. Do the work there yourself, start to finish, and commit it on the branch you are on.
 Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend money, or change anything outside these two folders: if the work needs that, say so and stop.
 Your last message is what the person reads. Keep it short, in plain words, in their language, with no headings.`;
