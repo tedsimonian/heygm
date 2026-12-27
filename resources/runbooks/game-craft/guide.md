@@ -48,12 +48,12 @@ Work out where the game is, then name the skill to open in the helper's brief. N
   - Choosing languages, translating, text shown as boxes or cut off: game-languages.
   - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
   - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
+  - How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
 A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser. Skip a skill the game does not need: a puzzle game may have no use for loot or encounters.
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
 
 If players will meet online, settle how with game-multiplayer before anyone builds movement, fighting or saves. Adding it late can mean rebuilding the game. Never call a game tested online when two copies ran on one computer.
-- How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
 
