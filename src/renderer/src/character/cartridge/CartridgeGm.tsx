@@ -13,7 +13,6 @@ import { prefersReducedMotion } from "../reducedMotion";
 import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
 import { picture, ready, usePictures } from "./art";
-import { see } from "./camera";
 import "./cartridge.css";
 import { drawConsole, MAX_STARS } from "./figures";
 import type { GmFace } from "./pixels";
@@ -23,9 +22,8 @@ import { type CartridgeTable, CONSOLE_SEEN } from "./table";
 // The GM on the home stage: a handheld console whose screen is its face. The
 // machine (../machine.ts) decides what it shows. The console itself moves only when a cartridge leaves it or comes back.
 
-const unit = see(CONSOLE.x, CONSOLE.y, 0.12 + 1.25 * 0.74).unit;
-const WIDTH = Math.round(4.8 * 0.74 * unit);
-const HEIGHT = Math.round(3 * 0.74 * unit);
+const WIDTH = Math.round(4.8 * CONSOLE.size * CONSOLE_SEEN.unit);
+const HEIGHT = Math.round(3 * CONSOLE.size * CONSOLE_SEEN.unit);
 const PRESS_MS = 260;
 
 export type CartridgeGmProps = {
@@ -185,7 +183,6 @@ export function CartridgeGm({
         top: -HEIGHT / 2,
         width: WIDTH,
         height: HEIGHT,
-        translate: alone ? "0px 0px" : `${CONSOLE_SEEN.x}px ${CONSOLE_SEEN.y}px`,
       }}
     />
   );

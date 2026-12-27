@@ -2,10 +2,9 @@
 
 Every picture here is HeyGM's own work: modeled, lit and rendered in Blender by our own scripts, kept with the project's design files, with no downloaded model, texture or photo.
 
-- `table-rest`, `table-work`: the table with its lamps low and up.
-- `mat-far`, `mat-near`: the mat another computer's console stands on, by which side of the table's edge it lies.
+- `slots`, `tray`, `socket`: the parts the table is laid from, each with its own shadow: a box of three slots, a tray for resting cartridges and a cable socket. `-rest` is with the lamps low, `-work` with them up.
 - `console-gm`, `console-far`: the GM's console and another computer's.
 - `shells`: the four cartridge shells side by side, weakest model first.
 
-`places.json` holds where each picture lies in the 1440 by 860 scene it was cut from, and `../camera.ts` repeats that scene's camera, so what the app draws lands on what Blender rendered.
-The faces and the label films are not pictures: `../pixels.ts` draws them dot by dot.
+A part is rendered by the camera in `../camera.ts`, lying in the middle of the table, and `../paint.ts` leans and sizes it for the place it lies in, so the table can be any size.
+The board under the parts, its copper, the faces and the label films are not pictures: the app draws them.

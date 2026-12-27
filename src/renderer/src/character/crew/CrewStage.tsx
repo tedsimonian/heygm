@@ -681,6 +681,7 @@ export function CrewStage({
       const wrapNow = wrapRef.current;
       if (wrapNow) {
         const reach = table.reach();
+        writeStyle(wrapNow, "--crew-console-y", `${table.consoleY()}px`);
         writeStyle(wrapNow, "--crew-reach-left", `${reach.left}px`);
         writeStyle(wrapNow, "--crew-reach-right", `${reach.right}px`);
         writeStyle(

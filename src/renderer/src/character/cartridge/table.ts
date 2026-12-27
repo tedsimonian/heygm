@@ -8,17 +8,19 @@ import {
 } from "../crew/roster";
 import type { SceneReach } from "../crew/sceneFrame";
 import type { CrewmateFrame, StageFrame } from "../crew/stageFrame";
-import { clamp01, see } from "./camera";
+import { clamp01, type Seen, see } from "./camera";
 import {
-  boardAt,
-  CONSOLE,
-  caseStand,
-  IN_CONSOLE,
-  type JobPlace,
-  SLOT_BOX,
+  type Area,
+  type Plan,
+  planTable,
+  reachOf,
+  SLOTS,
   type Stand,
   slotStand,
-} from "./places";
+  TRAYS,
+  trayStand,
+} from "./layout";
+import { CONSOLE, IN_CONSOLE, JOB_PLACES, type JobPlace } from "./places";
 
 // The crew as cartridges on a table. The crew's own model (../crew/roster.ts)
 // says who is out, what each is doing and what reached it; this says where
@@ -57,21 +59,28 @@ export type CartridgeFrame = {
   seed: number;
 };
 
-/** A light on the copper line between a slot box and the console. */
+/** A light on the copper between a slot box and the console. */
 export type LightFrame = { x: number; y: number; unit: number; look: CartridgeLook; alpha: number };
 
 /** Another computer's console on its own mat, its cable to ours. */
 export type BoardFrame = {
   id: string;
-  index: number;
   /** 0..1: its power, on while it is in reach. */
   on: number;
+  /** Its side of the table: 1 right, -1 left. */
+  side: number;
   /** 0..1: how far its mat has slid in, and its plug has gone in. */
   slid: number;
   plugged: number;
 };
 
 export type TableFrame = {
+  /** Where every part of the table lies in this frame (./layout.ts). */
+  plan: Plan;
+  /** 0..1 for each part that is still coming or going. */
+  fade: ReadonlyMap<string, number>;
+  /** Px from the world's middle down to the scene's: rows of unequal depth keep the scene centred. */
+  lift: number;
   cartridges: CartridgeFrame[];
   lights: LightFrame[];
   boards: BoardFrame[];
@@ -93,10 +102,14 @@ export type TableFacts = {
   checks: (taskId: string) => boolean;
 };
 
+const AREAS: readonly Area[] = JOB_PLACES.map((id) => ({ id }));
+
 type Flight = { at: number; ms: number; from: Stand; born: boolean };
 type Cartridge = {
   spot: Spot;
   seat: number;
+  /** In its seat: it goes where its seat goes, with no way of its own. */
+  settled: boolean;
   stand: Stand;
   flight: Flight | null;
   settledAt: number;
@@ -115,7 +128,8 @@ const AWAY_MS = 450;
 /** A cartridge's top over its middle, in world units. */
 const NAME_ABOVE = 0.72;
 /** How many names a place has room for. Another computer's console stands right behind its slots. */
-const namesFit = (spot: Spot) => (spot === "case" ? 6 : spot.startsWith("board:") ? 1 : 3);
+const namesFit = (spot: Spot) =>
+  spot === "case" ? TRAYS / 2 : spot.startsWith("board:") ? 1 : SLOTS;
 /** Names of neighbours take turns on this many lines. */
 const NAME_ROWS = 3;
 const NAME_LINE_PX = 18;
@@ -124,14 +138,12 @@ const STUMBLE_MS = 600;
 const BOARD_SLIDE_MS = 700;
 const PLUG_AFTER_MS = 950;
 const PLUG_MS = 450;
-/** Px round the scene's middle that hold the mat and what lies on it. */
-const MAT = { halfWidth: 640, halfHeight: 282 } as const;
-/** Px over the scene's middle: air for a cartridge in flight and for the farther computers' consoles. */
-const CANVAS_ABOVE = 400;
-/** Px under it: down to the mat's front edge, and no further than the scene's own box. */
-const CANVAS_BELOW = 280;
-/** Px from a mat's middle to its picture's right edge, its shadow included: the farther mat's, then the nearer one's. */
-const BOARD_REACH = [190, 250] as const;
+/** How long the table takes to grow or shrink: the design's slow move (--dur-slow). */
+const GROW_MS = 700;
+/** Px round the table: its shadow, and the rim under its front edge. */
+const ROUND = 46;
+/** Px over the scene: air for a cartridge in flight and for names. */
+const AIR_ABOVE = 150;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => {
@@ -176,7 +188,15 @@ export class CartridgeTable {
   private started = false;
   private last = 0;
   private warmth = 0;
+  /** What the table is growing to, and since when, from what. */
+  private plan: Plan = planTable(AREAS, new Map());
+  private planned = "";
+  private from: Plan | null = null;
+  private grownAt = 0;
   private frame: TableFrame = {
+    plan: this.plan,
+    fade: new Map(),
+    lift: 0,
     cartridges: [],
     lights: [],
     boards: [],
@@ -207,7 +227,18 @@ export class CartridgeTable {
     const peers = clusters.filter((cluster) => cluster.id !== HOME_COMPUTER);
     const boards = this.boards(peers, now, seconds, still);
     this.follow(crew.crew, peers, now, still);
-    this.seat(now, still);
+    if (still) this.sendHome();
+    const counts = this.takeSeats();
+    const { plan, fade } = this.grow(
+      counts,
+      peers.map((peer) => peer.id),
+      now,
+      still,
+    );
+    const reached = reachOf(plan);
+    const lift = (reached.down - reached.up) / 2;
+    this.frame = { ...this.frame, plan, fade, lift };
+    this.stand(plan, now, still);
     const cartridges: CartridgeFrame[] = [];
     const seated: CrewmateFrame[] = [];
     const lights: LightFrame[] = [];
@@ -243,7 +274,7 @@ export class CartridgeTable {
       const to = byId.get(toId);
       return from && to ? [{ kind, from, to }] : [];
     });
-    this.frame = { cartridges, lights, boards, arrows, warmth: this.warmth, shared };
+    this.frame = { ...this.frame, cartridges, lights, boards, arrows, warmth: this.warmth, shared };
     return {
       ...crew,
       crew: seated,
@@ -279,38 +310,58 @@ export class CartridgeTable {
 
   /** How far the scene reaches from its middle, clear air included. */
   size(): { halfWidth: number; halfHeight: number } {
-    return { halfWidth: this.reach().right, halfHeight: MAT.halfHeight };
+    const { up, down } = reachOf(this.frame.plan);
+    return { halfWidth: this.reach().right, halfHeight: Math.ceil((up + down) / 2) + ROUND };
   }
 
+  /** The table it is growing to, so the scene makes room at once and the parts glide into it. */
   reach(): SceneReach {
     if (this.alone) return { left: 0, right: 0 };
-    let right: number = MAT.halfWidth;
-    this.frame.boards.forEach((_, index) => {
-      const at = boardAt(index);
-      right = Math.max(right, see(at.x, at.y).x + BOARD_REACH[(index % 2) as 0 | 1]);
-    });
-    return { left: MAT.halfWidth, right: Math.ceil(right) };
+    const { left, right } = reachOf(this.plan);
+    return { left: Math.ceil(left) + ROUND, right: Math.ceil(right) + ROUND };
+  }
+
+  /** What the canvases hold: the table, and while it grows or shrinks the larger of the two. */
+  private cover(): { left: number; right: number; half: number } {
+    const plans = this.from ? [this.plan, this.from] : [this.plan];
+    const reaches = plans.map(reachOf);
+    const most = (of: (reach: ReturnType<typeof reachOf>) => number) =>
+      Math.ceil(Math.max(...reaches.map(of))) + ROUND;
+    return {
+      left: this.alone ? 0 : most(({ left }) => left),
+      right: this.alone ? 0 : most(({ right }) => right),
+      half: most(({ up, down }) => (up + down) / 2),
+    };
   }
 
   /** The canvases' size: just the scene, whose middle lies at `middle()`. */
   box(): CanvasBox {
-    const { left, right } = this.reach();
-    return { width: left + right, height: CANVAS_ABOVE + CANVAS_BELOW };
+    const { left, right, half } = this.cover();
+    return { width: left + right, height: AIR_ABOVE + 2 * half };
   }
 
   /** The scene's middle on the canvases, px from their top left corner. */
   middle(): { x: number; y: number } {
-    return { x: this.reach().left, y: CANVAS_ABOVE };
+    const { left, half } = this.cover();
+    return { x: left, y: AIR_ABOVE + half };
+  }
+
+  /** Where the GM's console stands, px down from the scene's middle. */
+  consoleY(): number {
+    return this.alone ? 0 : CONSOLE_SEEN.y - this.frame.lift;
   }
 
   /** Where a computer's name goes: on the front of its mat. */
   boardName(id: string): { x: number; labelY: number } | null {
-    const index = this.frame.boards.findIndex((board) => board.id === id);
-    if (id === HOME_COMPUTER) return { x: 0, labelY: MAT.halfHeight - 58 };
-    if (index < 0) return null;
-    const at = boardAt(index);
-    const seen = see(at.x, at.y - 0.8);
-    return { x: seen.x, labelY: seen.y };
+    const { plan, lift } = this.frame;
+    if (id === HOME_COMPUTER) {
+      const seen = see(0, (plan.get("mat")?.[2] ?? 0) + 0.3);
+      return { x: 0, labelY: seen.y - lift };
+    }
+    const board = plan.get(`board:${id}`);
+    if (!board) return null;
+    const seen = see(board[0] ?? 0, (board[3] ?? 0) + 0.45);
+    return { x: seen.x, labelY: seen.y - lift };
   }
 
   private follow(
@@ -330,6 +381,7 @@ export class CartridgeTable {
         held = {
           spot: "console",
           seat: 0,
+          settled: false,
           stand: IN_CONSOLE,
           flight: null,
           settledAt: Number.NEGATIVE_INFINITY,
@@ -379,41 +431,99 @@ export class CartridgeTable {
     return held.last.status === "idle" && !asks ? "case" : `slot:${held.place}`;
   }
 
-  /** Gives each cartridge a free seat at its place, keeping the seat it has. */
-  private seat(now: number, still: boolean): void {
+  /** On a still table one that leaves is gone at once, and leaves its seat to no picture. */
+  private sendHome(): void {
+    for (const [id, { leaving }] of this.held) {
+      if (!leaving) continue;
+      if (leaving.home) this.stars += 1;
+      this.held.delete(id);
+    }
+  }
+
+  /**
+   * Gives each cartridge a free seat at its place, keeping the seat it has.
+   * Once a place needs a box less, those in the last one move up. Answers how
+   * many seats each place needs, for the table to make room for.
+   */
+  private takeSeats(): Map<string, number> {
     const at = new Map<Spot, Cartridge[]>();
     for (const held of this.held.values()) {
       const there = at.get(held.spot);
       if (there) there.push(held);
       else at.set(held.spot, [held]);
     }
-    const boardIds = [...this.boardsSeen.keys()];
+    const counts = new Map<string, number>();
     for (const [spot, there] of at) {
-      const taken = new Set(there.filter((held) => held.seat >= 0).map((held) => held.seat));
+      if (spot === "console") continue;
+      const size = spot === "case" ? TRAYS : SLOTS;
+      const seats = Math.ceil(there.length / size) * size;
+      const keeps = (held: Cartridge) => held.seat >= 0 && held.seat < seats;
+      const taken = new Set(there.filter(keeps).map((held) => held.seat));
       for (const held of there) {
-        const arrives = held.seat < 0;
-        if (arrives) {
-          let seat = 0;
-          while (taken.has(seat)) seat += 1;
-          taken.add(seat);
-          held.seat = seat;
-        }
-        const to = standAt(spot, held.seat, Math.max(there.length, held.seat + 1), boardIds);
-        if (held.flight && held.flight.ms === 0) {
-          const { from } = held.flight;
-          held.flight.ms = 750 + Math.hypot(to.x - from.x, to.y - from.y) * 70;
-        }
-        if (held.flight) {
-          const t = still ? 1 : clamp01((now - held.flight.at) / held.flight.ms);
-          held.stand = flightStand(held.flight.from, to, t);
-          if (t >= 1) {
-            held.flight = null;
-            held.stand = to;
-            held.settledAt = still ? Number.NEGATIVE_INFINITY : now;
-          }
-        } else if (arrives || still) held.stand = to;
-        else held.stand = glide(held.stand, to);
+        if (keeps(held)) continue;
+        let seat = 0;
+        while (taken.has(seat)) seat += 1;
+        taken.add(seat);
+        // A new one is put down where it belongs; one that moves up glides there.
+        held.settled = held.seat < 0;
+        held.seat = seat;
       }
+      counts.set(partOf(spot), there.length);
+    }
+    return counts;
+  }
+
+  /** Where every part lies now: at rest, or on its way to the table this crew needs. */
+  private grow(
+    counts: ReadonlyMap<string, number>,
+    peers: readonly string[],
+    now: number,
+    still: boolean,
+  ): { plan: Plan; fade: ReadonlyMap<string, number> } {
+    const planned = JSON.stringify([[...counts].sort(), peers]);
+    if (planned !== this.planned) {
+      const plan = planTable(AREAS, counts, peers);
+      if (JSON.stringify([...plan]) !== JSON.stringify([...this.plan])) {
+        this.from = this.started ? this.frame.plan : null;
+        this.grownAt = now;
+        this.plan = plan;
+      }
+      this.planned = planned;
+    }
+    const t = still || !this.from ? 1 : clamp01((now - this.grownAt) / GROW_MS);
+    if (t >= 1 || !this.from) {
+      this.from = null;
+      return { plan: this.plan, fade: ALL_THERE };
+    }
+    const across = easeOut(t);
+    const plan = new Map<string, readonly number[]>();
+    const fade = new Map<string, number>();
+    for (const [part, to] of this.plan) {
+      const from = this.from.get(part);
+      plan.set(part, from ? to.map((value, n) => mix(from[n] ?? value, value, across)) : to);
+      if (!from) fade.set(part, across);
+    }
+    return { plan, fade };
+  }
+
+  /** Puts each cartridge in its seat, or on its way there. */
+  private stand(plan: Plan, now: number, still: boolean): void {
+    for (const held of this.held.values()) {
+      const to = standAt(plan, held.spot, held.seat);
+      if (held.flight && held.flight.ms === 0) {
+        const { from } = held.flight;
+        held.flight.ms = 750 + Math.hypot(to.x - from.x, to.y - from.y) * 70;
+      }
+      if (held.flight) {
+        const t = still ? 1 : clamp01((now - held.flight.at) / held.flight.ms);
+        held.stand = flightStand(held.flight.from, to, t);
+        if (t < 1) continue;
+        held.flight = null;
+        held.settled = true;
+        held.settledAt = still ? Number.NEGATIVE_INFINITY : now;
+      }
+      held.stand = held.settled || still ? to : glide(held.stand, to);
+      if (held.stand === to) held.settled = true;
     }
   }
 
@@ -422,9 +532,9 @@ export class CartridgeTable {
     const { leaving, flight, stand } = held;
     let alpha = 1;
     if (leaving) {
-      const home = leaving.home && (still || (held.spot === "console" && !flight));
+      const home = leaving.home && held.spot === "console" && !flight;
       if (home) this.stars += 1;
-      if (still || home) return null;
+      if (home) return null;
       if (!leaving.home) alpha = 1 - clamp01((now - leaving.at) / AWAY_MS);
       if (alpha <= 0) return null;
     }
@@ -441,7 +551,7 @@ export class CartridgeTable {
               ? "checking"
               : "working";
     // Halfway out of its slot while it needs the person.
-    const seen = see(
+    const seen = this.seen(
       stand.x,
       stand.y,
       stand.z + 0.62 * stand.k + (asks && !flight ? POPPED_OUT : 0),
@@ -473,16 +583,25 @@ export class CartridgeTable {
     still: boolean,
   ): LightFrame[] {
     if (drawn.flying || !held.spot.startsWith("slot:") || drawn.look === "finished") return [];
-    const box = SLOT_BOX[held.place];
-    const near = box.y > 0.6 ? 1 : -1;
-    const down = Math.abs(box.y - near * 0.6 - 0.6);
-    const path = down + box.x + 2.2;
+    const { plan } = this.frame;
+    const [x = 0, y = 0] = plan.get(`slots:${held.place}:${Math.floor(held.seat / SLOTS)}`) ?? [];
+    const line = Math.sign(y) * (plan.get("line")?.[0] ?? 0);
+    // From its box to the copper line, along it to the middle, and into the console.
+    const down = Math.abs(y - line) - 0.6;
+    const along = Math.abs(x);
+    const path = down + along;
     const gone = still ? path / 2 : ((now / 1000) * 1.7 + held.last.seed * path) % path;
     const at =
       gone < down
-        ? see(box.x, mix(box.y - near * 0.6, 0.6, gone / down), 0.15)
-        : see(box.x - (gone - down), 0.6, 0.15);
+        ? this.seen(x, mix(line + Math.sign(y) * down, line, gone / down), 0.03)
+        : this.seen(x - Math.sign(x) * (gone - down), line, 0.03);
     return [{ x: at.x, y: at.y, unit: at.unit, look: drawn.look, alpha: drawn.alpha }];
+  }
+
+  /** Where a point of the table is seen, px from the scene's middle. */
+  private seen(x: number, y: number, z = 0): Seen {
+    const seen = see(x, y, z);
+    return { ...seen, y: seen.y - this.frame.lift };
   }
 
   private boards(
@@ -506,7 +625,7 @@ export class CartridgeTable {
       const age = now - seen.since;
       return {
         id: peer.id,
-        index,
+        side: index % 2 === 0 ? 1 : -1,
         on: seen.on,
         slid: easeOut(age / BOARD_SLIDE_MS),
         plugged: smooth((age - PLUG_AFTER_MS) / PLUG_MS) * seen.on,
@@ -527,16 +646,20 @@ function glide(from: Stand, to: Stand): Stand {
   };
 }
 
-function standAt(spot: Spot, seat: number, count: number, boards: readonly string[]): Stand {
+/** The name ./layout.ts gives a place. */
+const partOf = (spot: Spot): string =>
+  spot === "case" ? "case" : spot.replace(/^slot:/, "").replace(/^board:/, "@");
+
+function standAt(plan: Plan, spot: Spot, seat: number): Stand {
   if (spot === "console") return IN_CONSOLE;
-  if (spot === "case") return caseStand(seat, count);
-  if (spot.startsWith("board:")) {
-    const at = boardAt(Math.max(0, boards.indexOf(spot.slice("board:".length))));
-    return slotStand(at.x, at.y, seat, count);
-  }
-  const box = SLOT_BOX[spot.slice("slot:".length) as JobPlace];
-  return slotStand(box.x, box.y, seat, count);
+  return spot === "case" ? trayStand(plan, seat) : slotStand(plan, partOf(spot), seat);
 }
 
+const ALL_THERE: ReadonlyMap<string, number> = new Map();
+
 /** The console's own middle, scene px: where the GM stands. */
-export const CONSOLE_SEEN = see(CONSOLE.x, CONSOLE.y, 0.12 + 1.25 * 0.74);
+export const CONSOLE_SEEN = see(CONSOLE.x, CONSOLE.y, 0.05 + 1.25 * CONSOLE.size);
+
+/** Px another computer's mat still is from its place: sliding in, or drawn back while out of reach. */
+export const peerAway = ({ slid, on }: Pick<BoardFrame, "slid" | "on">) =>
+  (1 - slid) * 520 + (1 - on) * 46;
