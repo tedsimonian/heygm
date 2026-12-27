@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "再び確認する";
 "playtestAskAgainLabel" = "%1$@：テスト前に再び確認する";
 "playtestAskAlways" = "このゲームでは今後確認しない";
+"playtestAskFrontText" = "HeyGMがほかのウインドウの手前にゲームを開き、実際にキーを押してマウスを動かします。画像を撮り、速さを確かめます。";
+"playtestAskFrontWorkText" = "ゲームが閉じるまで、キーボードとマウスに触れないでください。テストを止めるには、別のウインドウに切り替えます。マウスは必ず元どおり使えます。";
+"playtestAskLongest" = "最長時間";
+"playtestAskLongestText" = "%1$@分";
 "playtestAskTitle" = "このコンピュータで%1$@をテストしますか？";
 "playtestAskWhat" = "行うこと";
 "playtestAskWhatText" = "HeyGMが見えないところでゲームを開き、キーを押し、画像を撮り、速さを確かめます。";

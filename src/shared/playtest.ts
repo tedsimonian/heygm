@@ -280,7 +280,13 @@ export const playtestViewSchema = z.strictObject({
   linuxScreen: z.enum(["found", "missing"]).nullable(),
   /** Games waiting for the person's yes, oldest first. */
   asks: z.array(
-    z.strictObject({ id: z.string().max(64), game: gameSchema, target: z.enum(PLAYTEST_TARGETS) }),
+    z.strictObject({
+      id: z.string().max(64),
+      game: gameSchema,
+      target: z.enum(PLAYTEST_TARGETS),
+      /** The longest the test holds the person's own screen and keyboard; null when it never does. */
+      holdsMs: z.number().nullable(),
+    }),
   ),
   /** Games the person said yes to for good. */
   games: z.array(gameSchema),

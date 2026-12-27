@@ -5763,6 +5763,10 @@
     <string name="playtestAskAgain">Redemander</string>
     <string name="playtestAskAgainLabel">%1$s : redemander avant de tester</string>
     <string name="playtestAskAlways">Ne plus demander pour ce jeu</string>
+    <string name="playtestAskFrontText">HeyGM ouvre le jeu devant vos autres fenêtres, appuie vraiment sur les touches et déplace la souris. Il prend des images et vérifie la vitesse.</string>
+    <string name="playtestAskFrontWorkText">Ne touchez ni au clavier ni à la souris jusqu’à la fermeture du jeu. Pour arrêter le test, passez à une autre fenêtre. Vous récupérez toujours la souris.</string>
+    <string name="playtestAskLongest">Durée maximale</string>
+    <string name="playtestAskLongestText">%1$s min</string>
     <string name="playtestAskTitle">Tester %1$s sur cet ordinateur ?</string>
     <string name="playtestAskWhat">Ce qui se passe</string>
     <string name="playtestAskWhatText">HeyGM ouvre le jeu hors de vue, appuie sur ses touches, prend des images et vérifie sa vitesse.</string>

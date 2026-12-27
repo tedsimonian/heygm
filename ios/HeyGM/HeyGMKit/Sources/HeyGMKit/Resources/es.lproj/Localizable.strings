@@ -4900,6 +4900,10 @@
 "playtestAskAgain" = "Volver a preguntar";
 "playtestAskAgainLabel" = "%1$@: volver a preguntar antes de probar";
 "playtestAskAlways" = "No volver a preguntar para este juego";
+"playtestAskFrontText" = "HeyGM abre el juego delante de tus otras ventanas, pulsa teclas de verdad y mueve el ratón. Toma imágenes y comprueba la velocidad.";
+"playtestAskFrontWorkText" = "No toques el teclado ni el ratón hasta que el juego se cierre. Para detener la prueba, cambia a otra ventana. Siempre recuperas el ratón.";
+"playtestAskLongest" = "Tiempo máximo";
+"playtestAskLongestText" = "%1$@ min";
 "playtestAskTitle" = "¿Probar %1$@ en este ordenador?";
 "playtestAskWhat" = "Qué ocurre";
 "playtestAskWhatText" = "HeyGM abre el juego sin mostrarlo, pulsa sus teclas, toma imágenes y comprueba su velocidad.";

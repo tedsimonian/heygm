@@ -5591,6 +5591,10 @@
     <string name="playtestAskAgain">Ask again</string>
     <string name="playtestAskAgainLabel">%1$s: ask again before testing</string>
     <string name="playtestAskAlways">Don\'t ask again for this game</string>
+    <string name="playtestAskFrontText">HeyGM opens the game in front of your other windows, presses real keys and moves the mouse. It takes pictures and checks the speed.</string>
+    <string name="playtestAskFrontWorkText">Leave the keyboard and mouse alone until the game closes. To stop the test, switch to another window. You always get the mouse back.</string>
+    <string name="playtestAskLongest">Longest time</string>
+    <string name="playtestAskLongestText">%1$s min</string>
     <string name="playtestAskTitle">Test %1$s on this computer?</string>
     <string name="playtestAskWhat">What happens</string>
     <string name="playtestAskWhatText">HeyGM opens the game out of sight, presses its keys, takes pictures and checks its speed.</string>

@@ -5071,6 +5071,10 @@ playtestAskAct
 playtestAskAgain		
 playtestAskAgainLabel	game	
 playtestAskAlways		
+playtestAskFrontText		
+playtestAskFrontWorkText		
+playtestAskLongest		
+playtestAskLongestText	minutes	
 playtestAskTitle	game	
 playtestAskWhat		
 playtestAskWhatText		

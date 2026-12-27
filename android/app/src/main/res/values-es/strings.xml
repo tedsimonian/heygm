@@ -5763,6 +5763,10 @@
     <string name="playtestAskAgain">Volver a preguntar</string>
     <string name="playtestAskAgainLabel">%1$s: volver a preguntar antes de probar</string>
     <string name="playtestAskAlways">No volver a preguntar para este juego</string>
+    <string name="playtestAskFrontText">HeyGM abre el juego delante de tus otras ventanas, pulsa teclas de verdad y mueve el ratón. Toma imágenes y comprueba la velocidad.</string>
+    <string name="playtestAskFrontWorkText">No toques el teclado ni el ratón hasta que el juego se cierre. Para detener la prueba, cambia a otra ventana. Siempre recuperas el ratón.</string>
+    <string name="playtestAskLongest">Tiempo máximo</string>
+    <string name="playtestAskLongestText">%1$s min</string>
     <string name="playtestAskTitle">¿Probar %1$s en este ordenador?</string>
     <string name="playtestAskWhat">Qué ocurre</string>
     <string name="playtestAskWhatText">HeyGM abre el juego sin mostrarlo, pulsa sus teclas, toma imágenes y comprueba su velocidad.</string>

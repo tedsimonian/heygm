@@ -81,6 +81,24 @@ describe("permission to play a game", () => {
     expect(last.view().games).toEqual([]);
   });
 
+  it("asks before every test on the person's own screen, whatever they said before", async () => {
+    const windows = vi.fn<StartGame>(async () => {
+      throw new NotTested("stand-in: started");
+    });
+    const { playtests, run, asked } = setUp({ start: { windows }, platform: "win32" });
+    const onWindows = { ...plan, target: "windows", start: { program: "index.html" } };
+    for (const times of [1, 2]) {
+      const running = run({ plan: onWindows });
+      const ask = await asked();
+      // The longest it may take is said before the yes.
+      expect(ask.holdsMs).toBeGreaterThan(60_000);
+      playtests.answer(ask.id, "always");
+      await running;
+      expect(windows).toHaveBeenCalledTimes(times);
+    }
+    expect(playtests.view().games).toEqual([]);
+  });
+
   it("does not test when nobody answers or the test is stopped", async () => {
     const { start, run } = setUp({ answerWaitMs: 5 });
     expect((await run()).reason).toMatch(/Nobody answered/);

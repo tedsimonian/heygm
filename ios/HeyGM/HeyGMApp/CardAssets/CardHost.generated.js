@@ -145208,6 +145208,147 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Don't ask again for this game`;
   }
+  function playtestAskFrontText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح HeyGM اللعبة أمام نوافذك الأخرى، ويضغط مفاتيح حقيقية ويحرّك الفأرة. ويلتقط صورًا ويفحص السرعة.`;
+      case "cs":
+        return `HeyGM hru otevře před ostatními okny, bude opravdu tisknout klávesy a pohybovat myší. Pořídí snímky a ověří rychlost.`;
+      case "de":
+        return `HeyGM öffnet das Spiel vor Ihren anderen Fenstern, drückt echte Tasten und bewegt die Maus. Es macht Bilder und prüft das Tempo.`;
+      case "es":
+        return `HeyGM abre el juego delante de tus otras ventanas, pulsa teclas de verdad y mueve el ratón. Toma imágenes y comprueba la velocidad.`;
+      case "fr":
+        return `HeyGM ouvre le jeu devant vos autres fenêtres, appuie vraiment sur les touches et déplace la souris. Il prend des images et vérifie la vitesse.`;
+      case "ja":
+        return `HeyGMがほかのウインドウの手前にゲームを開き、実際にキーを押してマウスを動かします。画像を撮り、速さを確かめます。`;
+      case "ko":
+        return `HeyGM이 다른 창 앞에 게임을 열고, 실제로 키를 누르고 마우스를 움직입니다. 사진을 찍고 속도를 확인합니다.`;
+      case "pl":
+        return `HeyGM otworzy grę przed innymi oknami, będzie naprawdę naciskać klawisze i poruszać myszą. Zrobi zdjęcia i sprawdzi szybkość.`;
+      case "pt-BR":
+        return `O HeyGM abre o jogo na frente das suas outras janelas, pressiona teclas de verdade e move o mouse. Ele tira fotos e verifica a velocidade.`;
+      case "ru":
+        return `HeyGM откроет игру поверх других окон, будет по-настоящему нажимать клавиши и двигать мышь. Он сделает снимки и проверит скорость.`;
+      case "vi":
+        return `HeyGM mở trò chơi phía trước các cửa sổ khác, nhấn phím thật và di chuyển chuột. HeyGM chụp hình và kiểm tra tốc độ.`;
+      case "zh-Hans":
+        return `HeyGM 会在其他窗口前面打开游戏，真实按下按键并移动鼠标，拍下画面，并检查速度。`;
+      case "zh-Hant":
+        return `HeyGM 會在其他視窗前面開啟遊戲，真實按下按鍵並移動滑鼠，拍下畫面，並檢查速度。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ţĥé ĝáɱé îñ ƒŕöñţ öƒ ýöûŕ öţĥéŕ ŵîñðöŵš, þŕéššéš ŕéáļ ķéýš áñð ɱöṽéš ţĥé ɱöûšé. Îţ ţáķéš þîçţûŕéš áñð çĥéçķš ţĥé šþééð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens the game in front of your other windows, presses real keys and moves the mouse. It takes pictures and checks the speed.‬`;
+    }
+    return `HeyGM opens the game in front of your other windows, presses real keys and moves the mouse. It takes pictures and checks the speed.`;
+  }
+  function playtestAskFrontWorkText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تلمس لوحة المفاتيح أو الفأرة حتى تُغلق اللعبة. لإيقاف الاختبار، انتقل إلى نافذة أخرى. تعود الفأرة إليك دائمًا.`;
+      case "cs":
+        return `Nedotýkejte se klávesnice ani myši, dokud se hra nezavře. Test zastavíte přepnutím do jiného okna. Myš vždy dostanete zpět.`;
+      case "de":
+        return `Lassen Sie Tastatur und Maus in Ruhe, bis sich das Spiel schließt. Zum Beenden des Tests wechseln Sie zu einem anderen Fenster. Die Maus bekommen Sie immer zurück.`;
+      case "es":
+        return `No toques el teclado ni el ratón hasta que el juego se cierre. Para detener la prueba, cambia a otra ventana. Siempre recuperas el ratón.`;
+      case "fr":
+        return `Ne touchez ni au clavier ni à la souris jusqu’à la fermeture du jeu. Pour arrêter le test, passez à une autre fenêtre. Vous récupérez toujours la souris.`;
+      case "ja":
+        return `ゲームが閉じるまで、キーボードとマウスに触れないでください。テストを止めるには、別のウインドウに切り替えます。マウスは必ず元どおり使えます。`;
+      case "ko":
+        return `게임이 닫힐 때까지 키보드와 마우스를 만지지 마세요. 테스트를 멈추려면 다른 창으로 전환하세요. 마우스는 항상 돌려받습니다.`;
+      case "pl":
+        return `Nie dotykaj klawiatury ani myszy, dopóki gra się nie zamknie. Aby zatrzymać test, przejdź do innego okna. Zawsze odzyskasz mysz.`;
+      case "pt-BR":
+        return `Não mexa no teclado nem no mouse até o jogo fechar. Para parar o teste, mude para outra janela. Você sempre recebe o mouse de volta.`;
+      case "ru":
+        return `Не трогайте клавиатуру и мышь, пока игра не закроется. Чтобы остановить проверку, переключитесь на другое окно. Мышь всегда вернётся к вам.`;
+      case "vi":
+        return `Đừng chạm vào bàn phím và chuột cho đến khi trò chơi đóng. Để dừng kiểm tra, hãy chuyển sang cửa sổ khác. Bạn luôn lấy lại được chuột.`;
+      case "zh-Hans":
+        return `游戏关闭之前，请不要碰键盘和鼠标。想停止测试，切换到另一个窗口即可。鼠标总会还给你。`;
+      case "zh-Hant":
+        return `遊戲關閉之前，請不要碰鍵盤和滑鼠。想停止測試，切換到另一個視窗即可。滑鼠一定會還給你。`;
+      case "en-XA":
+        return `[Ļéáṽé ţĥé ķéýƀöáŕð áñð ɱöûšé áļöñé ûñţîļ ţĥé ĝáɱé çļöšéš. Ţö šţöþ ţĥé ţéšţ, šŵîţçĥ ţö áñöţĥéŕ ŵîñðöŵ. Ýöû áļŵáýš ĝéţ ţĥé ɱöûšé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Leave the keyboard and mouse alone until the game closes. To stop the test, switch to another window. You always get the mouse back.‬`;
+    }
+    return `Leave the keyboard and mouse alone until the game closes. To stop the test, switch to another window. You always get the mouse back.`;
+  }
+  function playtestAskLongest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أطول مدة`;
+      case "cs":
+        return `Nejdelší doba`;
+      case "de":
+        return `Längste Dauer`;
+      case "es":
+        return `Tiempo máximo`;
+      case "fr":
+        return `Durée maximale`;
+      case "ja":
+        return `最長時間`;
+      case "ko":
+        return `최대 시간`;
+      case "pl":
+        return `Najdłuższy czas`;
+      case "pt-BR":
+        return `Tempo máximo`;
+      case "ru":
+        return `Самое долгое время`;
+      case "vi":
+        return `Thời gian tối đa`;
+      case "zh-Hans":
+        return `最长时间`;
+      case "zh-Hant":
+        return `最長時間`;
+      case "en-XA":
+        return `[Ļöñĝéšţ ţîɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Longest time‬`;
+    }
+    return `Longest time`;
+  }
+  function playtestAskLongestText(input2) {
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${minutes} دقيقة`;
+      case "cs":
+        return `${minutes} min`;
+      case "de":
+        return `${minutes} Min.`;
+      case "es":
+        return `${minutes} min`;
+      case "fr":
+        return `${minutes} min`;
+      case "ja":
+        return `${minutes}分`;
+      case "ko":
+        return `${minutes}분`;
+      case "pl":
+        return `${minutes} min`;
+      case "pt-BR":
+        return `${minutes} min`;
+      case "ru":
+        return `${minutes} мин`;
+      case "vi":
+        return `${minutes} phút`;
+      case "zh-Hans":
+        return `${minutes} 分钟`;
+      case "zh-Hant":
+        return `${minutes} 分鐘`;
+      case "en-XA":
+        return `[${minutes} ɱîñ ~~]`;
+      case "ar-XB":
+        return `${minutes}‮ min‬`;
+    }
+    return `${minutes} min`;
+  }
   function playtestAskTitle(input2) {
     const game = input2.game;
     switch (currentLanguage()) {
@@ -370162,6 +370303,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     playtestAskAgain,
     playtestAskAgainLabel,
     playtestAskAlways,
+    playtestAskFrontText,
+    playtestAskFrontWorkText,
+    playtestAskLongest,
+    playtestAskLongestText,
     playtestAskTitle,
     playtestAskWhat,
     playtestAskWhatText,
@@ -379547,6 +379692,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "playtestAskAgain": [],
     "playtestAskAgainLabel": ["game"],
     "playtestAskAlways": [],
+    "playtestAskFrontText": [],
+    "playtestAskFrontWorkText": [],
+    "playtestAskLongest": [],
+    "playtestAskLongestText": ["minutes"],
     "playtestAskTitle": ["game"],
     "playtestAskWhat": [],
     "playtestAskWhatText": [],
