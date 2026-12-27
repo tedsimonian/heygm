@@ -2900,6 +2900,7 @@ public enum PhoneMessages {
     public static func `gameReadyMissing`() -> String { PhoneWords.format("gameReadyMissing", []) }
     public static func `gameReadyNeeds`(`engine`: String, `tool`: String) -> String { PhoneWords.format("gameReadyNeeds", [`engine`, `tool`]) }
     public static func `gameReadyOther`() -> String { PhoneWords.format("gameReadyOther", []) }
+    public static func `gameReadyStuck`() -> String { PhoneWords.format("gameReadyStuck", []) }
     public static func `gameReadyTeach`() -> String { PhoneWords.format("gameReadyTeach", []) }
     public static func `gameReadyTitle`(`engine`: String) -> String { PhoneWords.format("gameReadyTitle", [`engine`]) }
     public static func `gameReadyUnknown`() -> String { PhoneWords.format("gameReadyUnknown", []) }
@@ -5105,6 +5106,8 @@ public enum PhoneMessages {
     public static func `playtestFailed`() -> String { PhoneWords.format("playtestFailed", []) }
     public static func `playtestGet`() -> String { PhoneWords.format("playtestGet", []) }
     public static func `playtestGetLabel`(`engine`: String) -> String { PhoneWords.format("playtestGetLabel", [`engine`]) }
+    public static func `playtestHow`() -> String { PhoneWords.format("playtestHow", []) }
+    public static func `playtestHowLabel`(`engine`: String) -> String { PhoneWords.format("playtestHowLabel", [`engine`]) }
     public static func `playtestInstalled`() -> String { PhoneWords.format("playtestInstalled", []) }
     public static func `playtestLatest`() -> String { PhoneWords.format("playtestLatest", []) }
     public static func `playtestLook`() -> String { PhoneWords.format("playtestLook", []) }
@@ -5118,6 +5121,21 @@ public enum PhoneMessages {
     public static func `playtestScreen`() -> String { PhoneWords.format("playtestScreen", []) }
     public static func `playtestScreenNote`() -> String { PhoneWords.format("playtestScreenNote", []) }
     public static func `playtestSection`() -> String { PhoneWords.format("playtestSection", []) }
+    public static func `playtestStepAbsent`(`engine`: String) -> String { PhoneWords.format("playtestStepAbsent", [`engine`]) }
+    public static func `playtestStepAllow`() -> String { PhoneWords.format("playtestStepAllow", []) }
+    public static func `playtestStepChoose`(`button`: String) -> String { PhoneWords.format("playtestStepChoose", [`button`]) }
+    public static func `playtestStepChooseThere`(`button`: String) -> String { PhoneWords.format("playtestStepChooseThere", [`button`]) }
+    public static func `playtestStepCommand`(`command`: String) -> String { PhoneWords.format("playtestStepCommand", [`command`]) }
+    public static func `playtestStepFile`(`button`: String, `file`: String) -> String { PhoneWords.format("playtestStepFile", [`button`, `file`]) }
+    public static func `playtestStepFollow`(`button`: String) -> String { PhoneWords.format("playtestStepFollow", [`button`]) }
+    public static func `playtestStepLook`(`button`: String) -> String { PhoneWords.format("playtestStepLook", [`button`]) }
+    public static func `playtestStepOpen`() -> String { PhoneWords.format("playtestStepOpen", []) }
+    public static func `playtestStepPage`(`button`: String) -> String { PhoneWords.format("playtestStepPage", [`button`]) }
+    public static func `playtestStepPress`(`path`: String, `program`: String) -> String { PhoneWords.format("playtestStepPress", [`path`, `program`]) }
+    public static func `playtestStepRestart`() -> String { PhoneWords.format("playtestStepRestart", []) }
+    public static func `playtestStepSignIn`(`program`: String) -> String { PhoneWords.format("playtestStepSignIn", [`program`]) }
+    public static func `playtestStepUbuntu`(`command`: String) -> String { PhoneWords.format("playtestStepUbuntu", [`command`]) }
+    public static func `playtestStepUnpack`() -> String { PhoneWords.format("playtestStepUnpack", []) }
     public static func `policyAsksFirst`() -> String { PhoneWords.format("policyAsksFirst", []) }
     public static func `policyCareBound`() -> String { PhoneWords.format("policyCareBound", []) }
     public static func `policyHelper`() -> String { PhoneWords.format("policyHelper", []) }
@@ -13716,6 +13734,7 @@ extension PhoneWords {
         "gameReadyMissing": [],
         "gameReadyNeeds": ["engine", "tool"],
         "gameReadyOther": [],
+        "gameReadyStuck": [],
         "gameReadyTeach": [],
         "gameReadyTitle": ["engine"],
         "gameReadyUnknown": [],
@@ -15921,6 +15940,8 @@ extension PhoneWords {
         "playtestFailed": [],
         "playtestGet": [],
         "playtestGetLabel": ["engine"],
+        "playtestHow": [],
+        "playtestHowLabel": ["engine"],
         "playtestInstalled": [],
         "playtestLatest": [],
         "playtestLook": [],
@@ -15934,6 +15955,21 @@ extension PhoneWords {
         "playtestScreen": [],
         "playtestScreenNote": [],
         "playtestSection": [],
+        "playtestStepAbsent": ["engine"],
+        "playtestStepAllow": [],
+        "playtestStepChoose": ["button"],
+        "playtestStepChooseThere": ["button"],
+        "playtestStepCommand": ["command"],
+        "playtestStepFile": ["button", "file"],
+        "playtestStepFollow": ["button"],
+        "playtestStepLook": ["button"],
+        "playtestStepOpen": [],
+        "playtestStepPage": ["button"],
+        "playtestStepPress": ["path", "program"],
+        "playtestStepRestart": [],
+        "playtestStepSignIn": ["program"],
+        "playtestStepUbuntu": ["command"],
+        "playtestStepUnpack": [],
         "policyAsksFirst": [],
         "policyCareBound": [],
         "policyHelper": [],

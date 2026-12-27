@@ -19,8 +19,20 @@ What was allowed is kept in `playtest.json` in the app's own data on that comput
 The app knows 16 engines by name (`src/shared/engines.ts`) and works with any other, because a plan names only the finished game.
 The check looks for program names on the search path and in each engine's usual folders, and takes the newest.
 It asks only command-line programs for their version, so no engine's window opens, and it installs nothing.
-A missing engine shows the maker's own download page, and the person can point to the folder it is in.
+A program that is only half of what an engine needs counts as missing: MonoGame needs the .NET SDK, and the .NET that only runs programs lists none.
+A missing engine shows the maker's own download page and the steps to install it, and the person can point to the folder it is in.
 Construct 3 and Twine run in a browser and need nothing.
+
+## Installing an engine
+
+HeyGM never installs an engine: it says how, and the person does it.
+`src/shared/engineSetup.ts` holds the steps for each engine on Windows and on Linux, and `EngineSetup.tsx` says them in the person's language, so no agent and no tokens are needed.
+A step is one of a few kinds, with only the makers' own names for a file, a menu or a command filled in; a new engine adds its row there and needs no new words.
+The steps show under a missing engine in Settings, and on the engine question of the path from an idea to a game.
+Every list ends with **Look again** or **Choose folder**, because the check says whether it worked, never the person's word.
+An engine that is unpacked, not installed, has no usual folder, so its list ends with **Choose folder**.
+RPG Maker MZ has no Linux version, and its step says so.
+A person who gets stuck asks the GM with **I am stuck, help me**, which only drafts the message.
 
 ## The runner
 

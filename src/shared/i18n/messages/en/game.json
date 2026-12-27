@@ -251,6 +251,7 @@
   "gameReadyMissing": "I did not find it in the usual places. It may be somewhere else.",
   "gameReadyNeeds": "{engine} needs {tool}, so I look for {tool}.",
   "gameReadyOther": "I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.",
+  "gameReadyStuck": "I am stuck, help me",
   "gameReadyTeach": "Show me how to install it",
   "gameReadyTitle": "Is {engine} on your computer?",
   "gameReadyUnknown": "I do not know where this engine is usually kept.",

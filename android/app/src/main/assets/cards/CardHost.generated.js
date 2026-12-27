@@ -110862,6 +110862,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.`;
   }
+  function gameReadyStuck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم أستطع، ساعدني`;
+      case "cs":
+        return `Nejde mi to, pomoz mi`;
+      case "de":
+        return `Ich komme nicht weiter, hilf mir`;
+      case "es":
+        return `Estoy atascado, ayúdame`;
+      case "fr":
+        return `Je suis bloqué, aide-moi`;
+      case "ja":
+        return `うまくいかないので助けて`;
+      case "ko":
+        return `막혔어요, 도와주세요`;
+      case "pl":
+        return `Nie idzie mi, pomóż`;
+      case "pt-BR":
+        return `Travei, me ajude`;
+      case "ru":
+        return `Не получается, помоги`;
+      case "vi":
+        return `Tôi bị kẹt, giúp tôi với`;
+      case "zh-Hans":
+        return `我卡住了，帮帮我`;
+      case "zh-Hant":
+        return `我卡住了，幫幫我`;
+      case "en-XA":
+        return `[Î áɱ šţûçķ, ĥéļþ ɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮I am stuck, help me‬`;
+    }
+    return `I am stuck, help me`;
+  }
   function gameReadyTeach() {
     switch (currentLanguage()) {
       case "ar":
@@ -146196,6 +146231,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${engine}: get it`;
   }
+  function playtestHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طريقة التثبيت`;
+      case "cs":
+        return `Jak ho nainstalovat`;
+      case "de":
+        return `So installieren Sie es`;
+      case "es":
+        return `Cómo instalarlo`;
+      case "fr":
+        return `Comment l’installer`;
+      case "ja":
+        return `インストール方法`;
+      case "ko":
+        return `설치 방법`;
+      case "pl":
+        return `Jak zainstalować`;
+      case "pt-BR":
+        return `Como instalar`;
+      case "ru":
+        return `Как установить`;
+      case "vi":
+        return `Cách cài đặt`;
+      case "zh-Hans":
+        return `如何安装`;
+      case "zh-Hant":
+        return `如何安裝`;
+      case "en-XA":
+        return `[Ĥöŵ ţö îñšţáļļ îţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮How to install it‬`;
+    }
+    return `How to install it`;
+  }
+  function playtestHowLabel(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${engine}: طريقة التثبيت`;
+      case "cs":
+        return `${engine}: jak ho nainstalovat`;
+      case "de":
+        return `${engine}: so installieren Sie es`;
+      case "es":
+        return `${engine}: cómo instalarlo`;
+      case "fr":
+        return `${engine} : comment l’installer`;
+      case "ja":
+        return `${engine}：インストール方法`;
+      case "ko":
+        return `${engine}: 설치 방법`;
+      case "pl":
+        return `${engine}: jak zainstalować`;
+      case "pt-BR":
+        return `${engine}: como instalar`;
+      case "ru":
+        return `${engine}: как установить`;
+      case "vi":
+        return `${engine}: cách cài đặt`;
+      case "zh-Hans":
+        return `${engine}：如何安装`;
+      case "zh-Hant":
+        return `${engine}：如何安裝`;
+      case "en-XA":
+        return `[${engine}: ĥöŵ ţö îñšţáļļ îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `${engine}‮: how to install it‬`;
+    }
+    return `${engine}: how to install it`;
+  }
   function playtestInstalled() {
     switch (currentLanguage()) {
       case "ar":
@@ -146651,6 +146757,544 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Game tests‬`;
     }
     return `Game tests`;
+  }
+  function playtestStepAbsent(input2) {
+    const engine = input2.engine;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل ${engine} على Linux. استخدم كمبيوتر Windows أو اختر محركًا آخر.`;
+      case "cs":
+        return `${engine} na Linuxu neběží. Použijte počítač s Windows nebo vyberte jiný engine.`;
+      case "de":
+        return `${engine} läuft nicht unter Linux. Nutzen Sie einen Windows-Computer oder wählen Sie eine andere Engine.`;
+      case "es":
+        return `${engine} no funciona en Linux. Usa un ordenador con Windows o elige otro motor.`;
+      case "fr":
+        return `${engine} ne fonctionne pas sous Linux. Utilisez un ordinateur Windows ou choisissez un autre moteur.`;
+      case "ja":
+        return `${engine}はLinuxでは動きません。Windowsコンピュータを使うか、別のエンジンを選んでください。`;
+      case "ko":
+        return `${engine}은(는) Linux에서 실행되지 않습니다. Windows 컴퓨터를 쓰거나 다른 엔진을 고르세요.`;
+      case "pl":
+        return `${engine} nie działa na Linuksie. Użyj komputera z Windows albo wybierz inny silnik.`;
+      case "pt-BR":
+        return `${engine} não funciona no Linux. Use um computador com Windows ou escolha outro motor.`;
+      case "ru":
+        return `${engine} не работает в Linux. Возьмите компьютер с Windows или выберите другой движок.`;
+      case "vi":
+        return `${engine} không chạy trên Linux. Hãy dùng máy tính Windows hoặc chọn công cụ khác.`;
+      case "zh-Hans":
+        return `${engine} 不能在 Linux 上运行。请使用 Windows 电脑，或选择其他引擎。`;
+      case "zh-Hant":
+        return `${engine} 不能在 Linux 上執行。請使用 Windows 電腦，或選擇其他引擎。`;
+      case "en-XA":
+        return `[${engine} ðöéš ñöţ ŕûñ öñ Ļîñûẋ. Ûšé á Ŵîñðöŵš çöɱþûţéŕ öŕ þîçķ áñöţĥéŕ éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${engine}‮ does not run on Linux. Use a Windows computer or pick another engine.‬`;
+    }
+    return `${engine} does not run on Linux. Use a Windows computer or pick another engine.`;
+  }
+  function playtestStepAllow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمح بتشغيل الملف الذي نزّلته: انقر عليه بالزر الأيمن وافتح الخصائص وشغّل خيار تشغيله كبرنامج.`;
+      case "cs":
+        return `Povolte spuštění staženého souboru: klikněte na něj pravým tlačítkem, otevřete Vlastnosti a zapněte spouštění jako program.`;
+      case "de":
+        return `Erlauben Sie der heruntergeladenen Datei zu starten: Klicken Sie mit der rechten Maustaste darauf, öffnen Sie die Eigenschaften und schalten Sie das Ausführen als Programm ein.`;
+      case "es":
+        return `Permite que el archivo descargado se ejecute: haz clic derecho en él, abre Propiedades y activa ejecutarlo como programa.`;
+      case "fr":
+        return `Autorisez le fichier téléchargé à se lancer : faites un clic droit dessus, ouvrez Propriétés et activez son exécution comme programme.`;
+      case "ja":
+        return `ダウンロードしたファイルを実行できるようにします。右クリックして「プロパティ」を開き、プログラムとしての実行をオンにします。`;
+      case "ko":
+        return `받은 파일을 실행할 수 있게 하세요. 마우스 오른쪽 버튼으로 클릭하고 속성을 연 뒤 프로그램으로 실행을 켜세요.`;
+      case "pl":
+        return `Pozwól uruchomić pobrany plik: kliknij go prawym przyciskiem, otwórz Właściwości i włącz uruchamianie jako program.`;
+      case "pt-BR":
+        return `Permita que o arquivo baixado seja executado: clique nele com o botão direito, abra Propriedades e ative a execução como programa.`;
+      case "ru":
+        return `Разрешите запуск скачанного файла: щёлкните по нему правой кнопкой, откройте «Свойства» и включите запуск как программы.`;
+      case "vi":
+        return `Cho phép tệp đã tải chạy: nhấp chuột phải vào tệp, mở Thuộc tính và bật chạy như một chương trình.`;
+      case "zh-Hans":
+        return `允许运行下载的文件：右键点击它，打开“属性”，开启作为程序运行。`;
+      case "zh-Hant":
+        return `允許執行下載的檔案：右鍵點按它，打開「內容」，開啟以程式執行。`;
+      case "en-XA":
+        return `[Ļéţ ţĥé ðöŵñļöáðéð ƒîļé ŕûñ: ŕîĝĥţ-çļîçķ îţ, öþéñ Þŕöþéŕţîéš áñð ţûŕñ öñ ŕûññîñĝ îţ áš á þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the downloaded file run: right-click it, open Properties and turn on running it as a program.‬`;
+    }
+    return `Let the downloaded file run: right-click it, open Properties and turn on running it as a program.`;
+  }
+  function playtestStepChoose(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارجع إلى هنا واضغط «${button}» واختر المجلد الموجود فيه.`;
+      case "cs":
+        return `Vraťte se sem, stiskněte „${button}“ a vyberte složku, ve které je.`;
+      case "de":
+        return `Kommen Sie hierher zurück, drücken Sie „${button}“ und wählen Sie den Ordner, in dem es liegt.`;
+      case "es":
+        return `Vuelve aquí, pulsa «${button}» y elige la carpeta donde está.`;
+      case "fr":
+        return `Revenez ici, appuyez sur « ${button} » et choisissez le dossier où il se trouve.`;
+      case "ja":
+        return `ここに戻って「${button}」を押し、入っているフォルダを選びます。`;
+      case "ko":
+        return `여기로 돌아와 “${button}”을(를) 누르고 엔진이 있는 폴더를 고르세요.`;
+      case "pl":
+        return `Wróć tutaj, naciśnij „${button}” i wybierz folder, w którym jest silnik.`;
+      case "pt-BR":
+        return `Volte aqui, aperte “${button}” e escolha a pasta onde ele está.`;
+      case "ru":
+        return `Вернитесь сюда, нажмите «${button}» и выберите папку, где он лежит.`;
+      case "vi":
+        return `Quay lại đây, nhấn “${button}” và chọn thư mục chứa nó.`;
+      case "zh-Hans":
+        return `回到这里，按“${button}”，选择它所在的文件夹。`;
+      case "zh-Hant":
+        return `回到這裡，按「${button}」，選擇它所在的檔案夾。`;
+      case "en-XA":
+        return `[Çöɱé ƀáçķ ĥéŕé, þŕéšš “${button}” áñð þîçķ ţĥé ƒöļðéŕ îţ îš îñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Come back here, press “‬${button}‮” and pick the folder it is in.‬`;
+    }
+    return `Come back here, press “${button}” and pick the folder it is in.`;
+  }
+  function playtestStepChooseThere(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `على ذلك الكمبيوتر، اضغط «${button}» في HeyGM واختر المجلد الموجود فيه.`;
+      case "cs":
+        return `Na onom počítači stiskněte v HeyGM „${button}“ a vyberte složku, ve které je.`;
+      case "de":
+        return `Drücken Sie an jenem Computer in HeyGM „${button}“ und wählen Sie den Ordner, in dem es liegt.`;
+      case "es":
+        return `En ese ordenador, pulsa «${button}» en HeyGM y elige la carpeta donde está.`;
+      case "fr":
+        return `Sur cet autre ordinateur, appuyez sur « ${button} » dans HeyGM et choisissez le dossier où il se trouve.`;
+      case "ja":
+        return `そのコンピュータのHeyGMで「${button}」を押し、入っているフォルダを選びます。`;
+      case "ko":
+        return `그 컴퓨터의 HeyGM에서 “${button}”을(를) 누르고 엔진이 있는 폴더를 고르세요.`;
+      case "pl":
+        return `Na tamtym komputerze naciśnij „${button}” w HeyGM i wybierz folder, w którym jest silnik.`;
+      case "pt-BR":
+        return `Naquele computador, aperte “${button}” no HeyGM e escolha a pasta onde ele está.`;
+      case "ru":
+        return `На том компьютере нажмите «${button}» в HeyGM и выберите папку, где он лежит.`;
+      case "vi":
+        return `Trên máy tính đó, nhấn “${button}” trong HeyGM và chọn thư mục chứa nó.`;
+      case "zh-Hans":
+        return `在那台电脑的 HeyGM 中按“${button}”，选择它所在的文件夹。`;
+      case "zh-Hant":
+        return `在那部電腦的 HeyGM 中按「${button}」，選擇它所在的檔案夾。`;
+      case "en-XA":
+        return `[Åţ ţĥáţ çöɱþûţéŕ, þŕéšš “${button}” îñ ĤéýĜṀ áñð þîçķ ţĥé ƒöļðéŕ îţ îš îñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮At that computer, press “‬${button}‮” in HeyGM and pick the folder it is in.‬`;
+    }
+    return `At that computer, press “${button}” in HeyGM and pick the folder it is in.`;
+  }
+  function playtestStepCommand(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح نافذة الأوامر واكتب: ${command}`;
+      case "cs":
+        return `Otevřete terminál a napište: ${command}`;
+      case "de":
+        return `Öffnen Sie ein Terminal und geben Sie ein: ${command}`;
+      case "es":
+        return `Abre un terminal y escribe: ${command}`;
+      case "fr":
+        return `Ouvrez un terminal et tapez : ${command}`;
+      case "ja":
+        return `ターミナルを開いて次を入力します：${command}`;
+      case "ko":
+        return `터미널을 열고 입력하세요: ${command}`;
+      case "pl":
+        return `Otwórz terminal i wpisz: ${command}`;
+      case "pt-BR":
+        return `Abra um terminal e digite: ${command}`;
+      case "ru":
+        return `Откройте терминал и введите: ${command}`;
+      case "vi":
+        return `Mở cửa sổ dòng lệnh và gõ: ${command}`;
+      case "zh-Hans":
+        return `打开终端并输入：${command}`;
+      case "zh-Hant":
+        return `打開終端機並輸入：${command}`;
+      case "en-XA":
+        return `[Öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open a terminal and type: ‬${command}`;
+    }
+    return `Open a terminal and type: ${command}`;
+  }
+  function playtestStepFile(input2) {
+    const button = input2.button;
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط «${button}» واحصل على «${file}».`;
+      case "cs":
+        return `Stiskněte „${button}“ a stáhněte „${file}“.`;
+      case "de":
+        return `Drücken Sie „${button}“ und laden Sie „${file}“.`;
+      case "es":
+        return `Pulsa «${button}» y consigue «${file}».`;
+      case "fr":
+        return `Appuyez sur « ${button} » et prenez « ${file} ».`;
+      case "ja":
+        return `「${button}」を押し、「${file}」を入手します。`;
+      case "ko":
+        return `“${button}”을(를) 누르고 “${file}”을(를) 받으세요.`;
+      case "pl":
+        return `Naciśnij „${button}” i pobierz „${file}”.`;
+      case "pt-BR":
+        return `Aperte “${button}” e baixe “${file}”.`;
+      case "ru":
+        return `Нажмите «${button}» и скачайте «${file}».`;
+      case "vi":
+        return `Nhấn “${button}” và lấy “${file}”.`;
+      case "zh-Hans":
+        return `按“${button}”，获取“${file}”。`;
+      case "zh-Hant":
+        return `按「${button}」，取得「${file}」。`;
+      case "en-XA":
+        return `[Þŕéšš “${button}” áñð ĝéţ “${file}”. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press “‬${button}‮” and get “‬${file}‮”.‬`;
+    }
+    return `Press “${button}” and get “${file}”.`;
+  }
+  function playtestStepFollow(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط «${button}» واتبع خطوات الصفحة لهذا الكمبيوتر.`;
+      case "cs":
+        return `Stiskněte „${button}“ a postupujte podle kroků pro tento počítač.`;
+      case "de":
+        return `Drücken Sie „${button}“ und folgen Sie den Schritten der Seite für diesen Computer.`;
+      case "es":
+        return `Pulsa «${button}» y sigue los pasos de la página para este ordenador.`;
+      case "fr":
+        return `Appuyez sur « ${button} » et suivez les étapes de la page pour cet ordinateur.`;
+      case "ja":
+        return `「${button}」を押し、このコンピュータ用のページの手順に従います。`;
+      case "ko":
+        return `“${button}”을(를) 누르고 페이지의 이 컴퓨터용 단계를 따르세요.`;
+      case "pl":
+        return `Naciśnij „${button}” i wykonaj podane tam kroki dla tego komputera.`;
+      case "pt-BR":
+        return `Aperte “${button}” e siga os passos da página para este computador.`;
+      case "ru":
+        return `Нажмите «${button}» и выполните шаги на странице для этого компьютера.`;
+      case "vi":
+        return `Nhấn “${button}” và làm theo các bước trên trang cho máy tính này.`;
+      case "zh-Hans":
+        return `按“${button}”，按照页面上适合这台电脑的步骤操作。`;
+      case "zh-Hant":
+        return `按「${button}」，按照頁面上適合這部電腦的步驟操作。`;
+      case "en-XA":
+        return `[Þŕéšš “${button}” áñð ƒöļļöŵ ţĥé þáĝé'š šţéþš ƒöŕ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press “‬${button}‮” and follow the page's steps for this computer.‬`;
+    }
+    return `Press “${button}” and follow the page's steps for this computer.`;
+  }
+  function playtestStepLook(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارجع إلى هنا واضغط «${button}».`;
+      case "cs":
+        return `Vraťte se sem a stiskněte „${button}“.`;
+      case "de":
+        return `Kommen Sie hierher zurück und drücken Sie „${button}“.`;
+      case "es":
+        return `Vuelve aquí y pulsa «${button}».`;
+      case "fr":
+        return `Revenez ici et appuyez sur « ${button} ».`;
+      case "ja":
+        return `ここに戻って「${button}」を押します。`;
+      case "ko":
+        return `여기로 돌아와 “${button}”을(를) 누르세요.`;
+      case "pl":
+        return `Wróć tutaj i naciśnij „${button}”.`;
+      case "pt-BR":
+        return `Volte aqui e aperte “${button}”.`;
+      case "ru":
+        return `Вернитесь сюда и нажмите «${button}».`;
+      case "vi":
+        return `Quay lại đây và nhấn “${button}”.`;
+      case "zh-Hans":
+        return `回到这里，按“${button}”。`;
+      case "zh-Hant":
+        return `回到這裡，按「${button}」。`;
+      case "en-XA":
+        return `[Çöɱé ƀáçķ ĥéŕé áñð þŕéšš “${button}”. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Come back here and press “‬${button}‮”.‬`;
+    }
+    return `Come back here and press “${button}”.`;
+  }
+  function playtestStepOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الملف الذي نزّلته واتبع خطواته.`;
+      case "cs":
+        return `Otevřete stažený soubor a postupujte podle jeho kroků.`;
+      case "de":
+        return `Öffnen Sie die heruntergeladene Datei und folgen Sie den Schritten.`;
+      case "es":
+        return `Abre el archivo que descargaste y sigue sus pasos.`;
+      case "fr":
+        return `Ouvrez le fichier téléchargé et suivez ses étapes.`;
+      case "ja":
+        return `ダウンロードしたファイルを開き、手順に従います。`;
+      case "ko":
+        return `받은 파일을 열고 단계를 따르세요.`;
+      case "pl":
+        return `Otwórz pobrany plik i wykonaj jego kroki.`;
+      case "pt-BR":
+        return `Abra o arquivo que você baixou e siga os passos.`;
+      case "ru":
+        return `Откройте скачанный файл и следуйте его шагам.`;
+      case "vi":
+        return `Mở tệp bạn đã tải và làm theo các bước.`;
+      case "zh-Hans":
+        return `打开下载的文件，按照步骤操作。`;
+      case "zh-Hant":
+        return `打開下載的檔案，按照步驟操作。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ƒîļé ýöû ðöŵñļöáðéð áñð ƒöļļöŵ îţš šţéþš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the file you downloaded and follow its steps.‬`;
+    }
+    return `Open the file you downloaded and follow its steps.`;
+  }
+  function playtestStepPage(input2) {
+    const button = input2.button;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط «${button}» واحصل على الإصدار المناسب لهذا الكمبيوتر.`;
+      case "cs":
+        return `Stiskněte „${button}“ a stáhněte verzi pro tento počítač.`;
+      case "de":
+        return `Drücken Sie „${button}“ und laden Sie die Version für diesen Computer.`;
+      case "es":
+        return `Pulsa «${button}» y consigue la versión para este ordenador.`;
+      case "fr":
+        return `Appuyez sur « ${button} » et prenez la version pour cet ordinateur.`;
+      case "ja":
+        return `「${button}」を押し、このコンピュータ用のバージョンを入手します。`;
+      case "ko":
+        return `“${button}”을(를) 누르고 이 컴퓨터용 버전을 받으세요.`;
+      case "pl":
+        return `Naciśnij „${button}” i pobierz wersję dla tego komputera.`;
+      case "pt-BR":
+        return `Aperte “${button}” e baixe a versão para este computador.`;
+      case "ru":
+        return `Нажмите «${button}» и скачайте версию для этого компьютера.`;
+      case "vi":
+        return `Nhấn “${button}” và lấy phiên bản cho máy tính này.`;
+      case "zh-Hans":
+        return `按“${button}”，获取适合这台电脑的版本。`;
+      case "zh-Hant":
+        return `按「${button}」，取得適合這部電腦的版本。`;
+      case "en-XA":
+        return `[Þŕéšš “${button}” áñð ĝéţ ţĥé ṽéŕšîöñ ƒöŕ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press “‬${button}‮” and get the version for this computer.‬`;
+    }
+    return `Press “${button}” and get the version for this computer.`;
+  }
+  function playtestStepPress(input2) {
+    const path = input2.path;
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في ${program2}، اختر ${path}.`;
+      case "cs":
+        return `V ${program2} zvolte ${path}.`;
+      case "de":
+        return `Wählen Sie in ${program2}: ${path}.`;
+      case "es":
+        return `En ${program2}, elige ${path}.`;
+      case "fr":
+        return `Dans ${program2}, choisissez ${path}.`;
+      case "ja":
+        return `${program2}で${path}を選びます。`;
+      case "ko":
+        return `${program2}에서 ${path}을(를) 선택하세요.`;
+      case "pl":
+        return `W ${program2} wybierz ${path}.`;
+      case "pt-BR":
+        return `No ${program2}, escolha ${path}.`;
+      case "ru":
+        return `В ${program2} выберите ${path}.`;
+      case "vi":
+        return `Trong ${program2}, chọn ${path}.`;
+      case "zh-Hans":
+        return `在 ${program2} 中选择 ${path}。`;
+      case "zh-Hant":
+        return `在 ${program2} 中選擇 ${path}。`;
+      case "en-XA":
+        return `[Îñ ${program2}, çĥööšé ${path}. ~~~~~]`;
+      case "ar-XB":
+        return `‮In ‬${program2}‮, choose ‬${path}‮.‬`;
+    }
+    return `In ${program2}, choose ${path}.`;
+  }
+  function playtestStepRestart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلق HeyGM تمامًا ثم افتحه من جديد.`;
+      case "cs":
+        return `HeyGM úplně zavřete a znovu otevřete.`;
+      case "de":
+        return `Beenden Sie HeyGM ganz und öffnen Sie es wieder.`;
+      case "es":
+        return `Cierra HeyGM por completo y ábrelo de nuevo.`;
+      case "fr":
+        return `Fermez complètement HeyGM et rouvrez-le.`;
+      case "ja":
+        return `HeyGMを完全に終了し、もう一度開きます。`;
+      case "ko":
+        return `HeyGM을 완전히 닫고 다시 여세요.`;
+      case "pl":
+        return `Zamknij HeyGM całkowicie i otwórz ponownie.`;
+      case "pt-BR":
+        return `Feche o HeyGM por completo e abra-o de novo.`;
+      case "ru":
+        return `Полностью закройте HeyGM и откройте его снова.`;
+      case "vi":
+        return `Đóng hẳn HeyGM rồi mở lại.`;
+      case "zh-Hans":
+        return `完全关闭 HeyGM，然后重新打开。`;
+      case "zh-Hant":
+        return `完全關閉 HeyGM，然後重新打開。`;
+      case "en-XA":
+        return `[Çļöšé ĤéýĜṀ çöɱþļéţéļý áñð öþéñ îţ áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Close HeyGM completely and open it again.‬`;
+    }
+    return `Close HeyGM completely and open it again.`;
+  }
+  function playtestStepSignIn(input2) {
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح ${program2} وسجّل الدخول.`;
+      case "cs":
+        return `Otevřete ${program2} a přihlaste se.`;
+      case "de":
+        return `Öffnen Sie ${program2} und melden Sie sich an.`;
+      case "es":
+        return `Abre ${program2} e inicia sesión.`;
+      case "fr":
+        return `Ouvrez ${program2} et connectez-vous.`;
+      case "ja":
+        return `${program2}を開いてサインインします。`;
+      case "ko":
+        return `${program2}을(를) 열고 로그인하세요.`;
+      case "pl":
+        return `Otwórz ${program2} i zaloguj się.`;
+      case "pt-BR":
+        return `Abra o ${program2} e entre na sua conta.`;
+      case "ru":
+        return `Откройте ${program2} и войдите в аккаунт.`;
+      case "vi":
+        return `Mở ${program2} và đăng nhập.`;
+      case "zh-Hans":
+        return `打开 ${program2} 并登录。`;
+      case "zh-Hant":
+        return `打開 ${program2} 並登入。`;
+      case "en-XA":
+        return `[Öþéñ ${program2} áñð šîĝñ îñ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open ‬${program2}‮ and sign in.‬`;
+    }
+    return `Open ${program2} and sign in.`;
+  }
+  function playtestStepUbuntu(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `على Ubuntu، افتح نافذة الأوامر واكتب: ${command}`;
+      case "cs":
+        return `V Ubuntu otevřete terminál a napište: ${command}`;
+      case "de":
+        return `Öffnen Sie unter Ubuntu ein Terminal und geben Sie ein: ${command}`;
+      case "es":
+        return `En Ubuntu, abre un terminal y escribe: ${command}`;
+      case "fr":
+        return `Sous Ubuntu, ouvrez un terminal et tapez : ${command}`;
+      case "ja":
+        return `Ubuntuでは、ターミナルを開いて次を入力します：${command}`;
+      case "ko":
+        return `Ubuntu에서는 터미널을 열고 입력하세요: ${command}`;
+      case "pl":
+        return `W Ubuntu otwórz terminal i wpisz: ${command}`;
+      case "pt-BR":
+        return `No Ubuntu, abra um terminal e digite: ${command}`;
+      case "ru":
+        return `В Ubuntu откройте терминал и введите: ${command}`;
+      case "vi":
+        return `Trên Ubuntu, mở cửa sổ dòng lệnh và gõ: ${command}`;
+      case "zh-Hans":
+        return `在 Ubuntu 上，打开终端并输入：${command}`;
+      case "zh-Hant":
+        return `在 Ubuntu 上，打開終端機並輸入：${command}`;
+      case "en-XA":
+        return `[Öñ Ûƀûñţû, öþéñ á ţéŕɱîñáļ áñð ţýþé: ${command} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On Ubuntu, open a terminal and type: ‬${command}`;
+    }
+    return `On Ubuntu, open a terminal and type: ${command}`;
+  }
+  function playtestStepUnpack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فك ضغط الملف الذي نزّلته في مجلد تريد الاحتفاظ به.`;
+      case "cs":
+        return `Rozbalte stažený soubor do složky, kterou si chcete nechat.`;
+      case "de":
+        return `Entpacken Sie den Download in einen Ordner, den Sie behalten möchten.`;
+      case "es":
+        return `Descomprime la descarga en una carpeta que quieras conservar.`;
+      case "fr":
+        return `Décompressez le téléchargement dans un dossier que vous voulez garder.`;
+      case "ja":
+        return `ダウンロードしたファイルを、残しておくフォルダに展開します。`;
+      case "ko":
+        return `받은 파일을 계속 둘 폴더에 압축 해제하세요.`;
+      case "pl":
+        return `Rozpakuj pobrany plik do folderu, który chcesz zachować.`;
+      case "pt-BR":
+        return `Descompacte o download em uma pasta que você queira manter.`;
+      case "ru":
+        return `Распакуйте загрузку в папку, которую хотите сохранить.`;
+      case "vi":
+        return `Giải nén tệp đã tải vào một thư mục bạn muốn giữ lại.`;
+      case "zh-Hans":
+        return `把下载的文件解压到一个你想保留的文件夹。`;
+      case "zh-Hant":
+        return `把下載的檔案解壓縮到一個你想保留的檔案夾。`;
+      case "en-XA":
+        return `[Ûñþáçķ ţĥé ðöŵñļöáð îñţö á ƒöļðéŕ ýöû ŵáñţ ţö ķééþ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Unpack the download into a folder you want to keep.‬`;
+    }
+    return `Unpack the download into a folder you want to keep.`;
   }
   function policyAsksFirst() {
     switch (currentLanguage()) {
@@ -369782,6 +370426,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReadyMissing,
     gameReadyNeeds,
     gameReadyOther,
+    gameReadyStuck,
     gameReadyTeach,
     gameReadyTitle,
     gameReadyUnknown,
@@ -370755,6 +371400,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     playtestFailed,
     playtestGet,
     playtestGetLabel,
+    playtestHow,
+    playtestHowLabel,
     playtestInstalled,
     playtestLatest,
     playtestLook,
@@ -370768,6 +371415,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     playtestScreen,
     playtestScreenNote,
     playtestSection,
+    playtestStepAbsent,
+    playtestStepAllow,
+    playtestStepChoose,
+    playtestStepChooseThere,
+    playtestStepCommand,
+    playtestStepFile,
+    playtestStepFollow,
+    playtestStepLook,
+    playtestStepOpen,
+    playtestStepPage,
+    playtestStepPress,
+    playtestStepRestart,
+    playtestStepSignIn,
+    playtestStepUbuntu,
+    playtestStepUnpack,
     policyAsksFirst,
     policyCareBound,
     policyHelper,
@@ -379183,6 +379845,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReadyMissing": [],
     "gameReadyNeeds": ["engine", "tool"],
     "gameReadyOther": [],
+    "gameReadyStuck": [],
     "gameReadyTeach": [],
     "gameReadyTitle": ["engine"],
     "gameReadyUnknown": [],
@@ -380156,6 +380819,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "playtestFailed": [],
     "playtestGet": [],
     "playtestGetLabel": ["engine"],
+    "playtestHow": [],
+    "playtestHowLabel": ["engine"],
     "playtestInstalled": [],
     "playtestLatest": [],
     "playtestLook": [],
@@ -380169,6 +380834,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "playtestScreen": [],
     "playtestScreenNote": [],
     "playtestSection": [],
+    "playtestStepAbsent": ["engine"],
+    "playtestStepAllow": [],
+    "playtestStepChoose": ["button"],
+    "playtestStepChooseThere": ["button"],
+    "playtestStepCommand": ["command"],
+    "playtestStepFile": ["button", "file"],
+    "playtestStepFollow": ["button"],
+    "playtestStepLook": ["button"],
+    "playtestStepOpen": [],
+    "playtestStepPage": ["button"],
+    "playtestStepPress": ["path", "program"],
+    "playtestStepRestart": [],
+    "playtestStepSignIn": ["program"],
+    "playtestStepUbuntu": ["command"],
+    "playtestStepUnpack": [],
     "policyAsksFirst": [],
     "policyCareBound": [],
     "policyHelper": [],

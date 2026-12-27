@@ -87374,6 +87374,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -87551,6 +87565,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -87659,6 +87674,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -87836,6 +87865,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -87974,6 +88004,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88151,6 +88195,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -88269,6 +88314,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88446,6 +88505,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -88556,6 +88616,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -88733,6 +88807,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",
@@ -207363,6 +207438,20 @@
               ]
             }
           },
+          "system": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "linux"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "linuxScreen": {
             "anyOf": [
               {
@@ -207540,6 +207629,7 @@
         "required": [
           "mayLook",
           "engines",
+          "system",
           "linuxScreen",
           "asks",
           "games",

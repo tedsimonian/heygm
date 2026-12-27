@@ -251,6 +251,7 @@
   "gameReadyMissing": "Na obvyklých místech není. Může být jinde.",
   "gameReadyNeeds": "{engine} potřebuje {tool}, proto hledám {tool}.",
   "gameReadyOther": "Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.",
+  "gameReadyStuck": "Nejde mi to, pomoz mi",
   "gameReadyTeach": "Ukázat, jak ho nainstalovat",
   "gameReadyTitle": "Je {engine} ve vašem počítači?",
   "gameReadyUnknown": "Nevím, kde tento engine obvykle bývá.",

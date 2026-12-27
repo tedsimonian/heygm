@@ -251,6 +251,7 @@
   "gameReadyMissing": "Nie ma go w zwykłych miejscach. Może być gdzie indziej.",
   "gameReadyNeeds": "{engine} potrzebuje {tool}, więc szukam {tool}.",
   "gameReadyOther": "Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.",
+  "gameReadyStuck": "Nie idzie mi, pomóż",
   "gameReadyTeach": "Pokaż, jak go zainstalować",
   "gameReadyTitle": "Czy {engine} jest na twoim komputerze?",
   "gameReadyUnknown": "Nie wiem, gdzie ten silnik zwykle się znajduje.",
