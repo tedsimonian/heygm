@@ -2709,10 +2709,16 @@
 "gameFolderRefused" = "Não posso gravar em %1$@, porque é um link ou um arquivo. Renomeie e tente de novo.";
 "gameGenreAction2d" = "Ação ou pulos em 2D";
 "gameGenreAction3d" = "Grande ação ou aventura em 3D";
+"gameGenreFarming" = "Fazenda ou vida tranquila";
+"gameGenreHorror" = "Terror";
+"gameGenreIdle" = "Idle, cresce enquanto você está fora";
 "gameGenrePuzzle2d" = "Quebra-cabeça, cartas ou estratégia em 2D";
+"gameGenreRacing" = "Corrida";
+"gameGenreRhythm" = "Música e ritmo";
 "gameGenreRoguelike2d" = "Sobrevivência ou roguelike em 2D";
 "gameGenreRpg2d" = "RPG em 2D";
 "gameGenreSmall3d" = "Jogo 3D pequeno";
+"gameGenreSports" = "Esportes";
 "gameGenreStory" = "História";
 "gameGenreStrategy3d" = "Estratégia ou construção em 3D";
 "gameGenreTitle" = "Que tipo de jogo é?";
@@ -2880,7 +2886,7 @@
 "gameReleasedWhy" = "Faça você os últimos passos na loja. O GM orienta e nunca publica por você.";
 "gameRetryHint" = "A carta sai voando, mas agora o jardim tem uma luz a menos.";
 "gameRetryTitle" = "O que acontece quando alguém falha?";
-"gameRetryWhy" = "E por que vai querer tentar de novo?";
+"gameRetryWhy" = "E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.";
 "gameRoughBuild" = "Construir o núcleo com o GM";
 "gameRoughTitle" = "O núcleo do seu jogo é divertido?";
 "gameRoughWhy" = "O núcleo é o que o jogador faz várias e várias vezes, e o que torna seu jogo especial. Construa só isso primeiro.";
@@ -2924,6 +2930,8 @@
 "gameStoreWebsite" = "Meu próprio site";
 "gameStoresTitle" = "Onde as pessoas vão conseguir seu jogo?";
 "gameStoresWhy" = "Eu mostro os passos de cada lugar. Quem aperta o botão de publicar é sempre você.";
+"gameStoryOpen" = "Escrever sua história";
+"gameStoryWhy" = "Todos que criam o seu jogo seguem as páginas da história que você aprova, então escreva-as antes de construir.";
 "gameStyleClay" = "Massinha ou brinquedos";
 "gameStyleDrawn" = "Desenhado à mão";
 "gameStyleLowpoly" = "Low-poly";

@@ -69,6 +69,7 @@ Changing an answer that a later finished step rests on marks that step as needin
 ## The questions
 
 `questionsOf` lists a step's questions and leaves out the ones the answers already settle: a flat kind of game is not asked whether it is flat.
+Horror, farming, racing, sports, rhythm and idle can be flat or 3D, so they are asked; `engineGenre` then reads each as the scored kind it is built most like, and as no kind while the look is open.
 Every answer is optional and comes from a closed list, except the idea, what happens when the player fails, and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 
 - A mark such as "My pick" shows the choice the app would make, and never makes it.
@@ -124,8 +125,14 @@ It works out the kind of game from the idea and asks what decides that kind, so 
 Seven of the questions show two or three small pictures drawn from the game's own characters and places, with a box under them for the person's own words (`docs/card-authoring.md`, "Picture options").
 The last is words only: what would annoy them, and what the pictures got wrong.
 It asks because building from the saved answers alone did not reliably beat a plain model, and asking first did (`scripts/bench/race/README.md`).
+The crewmate commits the answers beside the game as `game/vision.md`, a line for each question in the person's own words, because the card and the task are closed to later helpers.
+Every later crewmate reads it first (`crew.md` in the Game craft runbook): what it adds keeps to those lines, and an ask that goes against one changes the line and says so.
+The app does not write or check this page.
 Change the page it is given only with a new race.
 Once the person has played it, the button goes, and a change goes to the GM in the person's own words.
+
+A game that tells a story (`tellsStory`: a story or role-playing game, or one with story choices) is offered the Story screen here and again before the plan, opened at this game's story.
+It comes before the work because helpers follow only approved story pages (`docs/story.md`).
 
 ## Is the engine here?
 

@@ -3544,10 +3544,16 @@
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
     <string name="gameGenreAction2d">حركة أو قفز ثنائي الأبعاد</string>
     <string name="gameGenreAction3d">حركة أو مغامرة كبيرة ثلاثية الأبعاد</string>
+    <string name="gameGenreFarming">زراعة أو حياة هادئة</string>
+    <string name="gameGenreHorror">رعب</string>
+    <string name="gameGenreIdle">لعبة خمول تنمو أثناء غيابك</string>
     <string name="gameGenrePuzzle2d">ألغاز أو بطاقات أو استراتيجية ثنائية الأبعاد</string>
+    <string name="gameGenreRacing">سباقات</string>
+    <string name="gameGenreRhythm">موسيقى وإيقاع</string>
     <string name="gameGenreRoguelike2d">بقاء أو روغلايك ثنائي الأبعاد</string>
     <string name="gameGenreRpg2d">تقمّص أدوار ثنائي الأبعاد</string>
     <string name="gameGenreSmall3d">لعبة صغيرة ثلاثية الأبعاد</string>
+    <string name="gameGenreSports">رياضة</string>
     <string name="gameGenreStory">قصة</string>
     <string name="gameGenreStrategy3d">استراتيجية أو بناء ثلاثي الأبعاد</string>
     <string name="gameGenreTitle">ما نوع اللعبة؟</string>
@@ -3715,7 +3721,7 @@
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
-    <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟</string>
+    <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>
     <string name="gameRoughBuild">بناء الجوهر مع GM</string>
     <string name="gameRoughTitle">هل جوهر لعبتك ممتع؟</string>
     <string name="gameRoughWhy">الجوهر هو ما يفعله اللاعب مرة بعد مرة، وما يجعل لعبتك مميزة. ابنِ هذا وحده أولًا.</string>
@@ -3759,6 +3765,8 @@
     <string name="gameStoreWebsite">موقعي الخاص</string>
     <string name="gameStoresTitle">من أين سيحصل الناس على لعبتك؟</string>
     <string name="gameStoresWhy">أعرض عليك خطوات كل مكان. وأنت دائمًا من يضغط زر النشر.</string>
+    <string name="gameStoryOpen">اكتب قصتك</string>
+    <string name="gameStoryWhy">كل من يبني لعبتك يتبع صفحات القصة التي توافق عليها، لذا اكتبها قبل البناء.</string>
     <string name="gameStyleClay">صلصال أو ألعاب</string>
     <string name="gameStyleDrawn">رسم يدوي</string>
     <string name="gameStyleLowpoly">مضلعات قليلة</string>

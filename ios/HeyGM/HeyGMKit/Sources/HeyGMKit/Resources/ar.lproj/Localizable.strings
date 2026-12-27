@@ -2709,10 +2709,16 @@
 "gameFolderRefused" = "لا يمكنني الكتابة في %1$@ لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.";
 "gameGenreAction2d" = "حركة أو قفز ثنائي الأبعاد";
 "gameGenreAction3d" = "حركة أو مغامرة كبيرة ثلاثية الأبعاد";
+"gameGenreFarming" = "زراعة أو حياة هادئة";
+"gameGenreHorror" = "رعب";
+"gameGenreIdle" = "لعبة خمول تنمو أثناء غيابك";
 "gameGenrePuzzle2d" = "ألغاز أو بطاقات أو استراتيجية ثنائية الأبعاد";
+"gameGenreRacing" = "سباقات";
+"gameGenreRhythm" = "موسيقى وإيقاع";
 "gameGenreRoguelike2d" = "بقاء أو روغلايك ثنائي الأبعاد";
 "gameGenreRpg2d" = "تقمّص أدوار ثنائي الأبعاد";
 "gameGenreSmall3d" = "لعبة صغيرة ثلاثية الأبعاد";
+"gameGenreSports" = "رياضة";
 "gameGenreStory" = "قصة";
 "gameGenreStrategy3d" = "استراتيجية أو بناء ثلاثي الأبعاد";
 "gameGenreTitle" = "ما نوع اللعبة؟";
@@ -2880,7 +2886,7 @@
 "gameReleasedWhy" = "أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.";
 "gameRetryHint" = "تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.";
 "gameRetryTitle" = "ماذا يحدث عندما يفشل اللاعب؟";
-"gameRetryWhy" = "ولماذا سيرغب في المحاولة مرة أخرى؟";
+"gameRetryWhy" = "ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.";
 "gameRoughBuild" = "بناء الجوهر مع GM";
 "gameRoughTitle" = "هل جوهر لعبتك ممتع؟";
 "gameRoughWhy" = "الجوهر هو ما يفعله اللاعب مرة بعد مرة، وما يجعل لعبتك مميزة. ابنِ هذا وحده أولًا.";
@@ -2924,6 +2930,8 @@
 "gameStoreWebsite" = "موقعي الخاص";
 "gameStoresTitle" = "من أين سيحصل الناس على لعبتك؟";
 "gameStoresWhy" = "أعرض عليك خطوات كل مكان. وأنت دائمًا من يضغط زر النشر.";
+"gameStoryOpen" = "اكتب قصتك";
+"gameStoryWhy" = "كل من يبني لعبتك يتبع صفحات القصة التي توافق عليها، لذا اكتبها قبل البناء.";
 "gameStyleClay" = "صلصال أو ألعاب";
 "gameStyleDrawn" = "رسم يدوي";
 "gameStyleLowpoly" = "مضلعات قليلة";

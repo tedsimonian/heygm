@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import { lintCardShape } from "../pi/cardLint";
@@ -34,6 +35,12 @@ describe("firstVersionTask", () => {
     };
     expect(question).toContain("<textarea");
     expect(lintCardShape(card as Parameters<typeof lintCardShape>[0])).toBeUndefined();
+  });
+
+  it("keeps the answers where later helpers read them", () => {
+    const crew = readFileSync("resources/runbooks/game-craft/crew.md", "utf8");
+    expect(FIRST_VERSION_PAGE).toContain("Commit game/vision.md");
+    expect(crew).toContain("`game/vision.md`");
   });
 
   it("shortens a long name so the title fits", () => {

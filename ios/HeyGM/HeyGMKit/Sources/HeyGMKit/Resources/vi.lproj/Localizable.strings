@@ -2709,10 +2709,16 @@
 "gameFolderRefused" = "Tôi không thể ghi vào %1$@ vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.";
 "gameGenreAction2d" = "Hành động hoặc nhảy 2D";
 "gameGenreAction3d" = "Hành động hoặc phiêu lưu 3D lớn";
+"gameGenreFarming" = "Nông trại hoặc cuộc sống ấm cúng";
+"gameGenreHorror" = "Kinh dị";
+"gameGenreIdle" = "Trò chơi nhàn rỗi, lớn lên khi bạn vắng mặt";
 "gameGenrePuzzle2d" = "Giải đố, thẻ bài hoặc chiến thuật 2D";
+"gameGenreRacing" = "Đua xe";
+"gameGenreRhythm" = "Âm nhạc và nhịp điệu";
 "gameGenreRoguelike2d" = "Sinh tồn hoặc roguelike 2D";
 "gameGenreRpg2d" = "Nhập vai 2D";
 "gameGenreSmall3d" = "Trò chơi 3D nhỏ";
+"gameGenreSports" = "Thể thao";
 "gameGenreStory" = "Kể chuyện";
 "gameGenreStrategy3d" = "Chiến thuật hoặc xây dựng 3D";
 "gameGenreTitle" = "Đây là loại trò chơi nào?";
@@ -2880,7 +2886,7 @@
 "gameReleasedWhy" = "Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.";
 "gameRetryHint" = "Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.";
 "gameRetryTitle" = "Chuyện gì xảy ra khi người chơi thất bại?";
-"gameRetryWhy" = "Và vì sao họ muốn thử lại?";
+"gameRetryWhy" = "Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.";
 "gameRoughBuild" = "Làm phần cốt lõi cùng GM";
 "gameRoughTitle" = "Phần cốt lõi của trò chơi có vui không?";
 "gameRoughWhy" = "Cốt lõi là điều người chơi làm đi làm lại, và là điều khiến trò chơi của bạn đặc biệt. Hãy chỉ làm phần đó trước.";
@@ -2924,6 +2930,8 @@
 "gameStoreWebsite" = "Trang web của tôi";
 "gameStoresTitle" = "Mọi người sẽ lấy trò chơi của bạn ở đâu?";
 "gameStoresWhy" = "Tôi chỉ cho bạn các bước của từng nơi. Bạn luôn là người bấm nút phát hành.";
+"gameStoryOpen" = "Viết câu chuyện của bạn";
+"gameStoryWhy" = "Mọi người làm trò chơi đều theo các trang câu chuyện bạn đã duyệt, nên hãy viết trước khi xây dựng.";
 "gameStyleClay" = "Đất nặn hoặc đồ chơi";
 "gameStyleDrawn" = "Vẽ tay";
 "gameStyleLowpoly" = "Low-poly";
