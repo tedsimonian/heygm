@@ -278,12 +278,12 @@
 /* The bar of a view that has moved (design/core/ViewControls.tsx), in the
    bottom end corner of the room the open panels leave. */
 .fm-crew-view {
+  --crew-view-edge: var(--crew-outline-right, 0px);
   position: absolute;
-  right: calc(var(--crew-outline-right, 0px) + var(--space-4));
+  inset-inline-end: calc(var(--crew-view-edge) + var(--space-4));
   bottom: var(--crew-outline-bottom, 24%);
   pointer-events: auto;
 }
 [dir="rtl"] .fm-crew-view {
-  right: auto;
-  left: calc(var(--crew-outline-left, 0px) + var(--space-4));
+  --crew-view-edge: var(--crew-outline-left, 0px);
 }

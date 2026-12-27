@@ -45,7 +45,11 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   and knows no positions;
   `CartridgeTable.arrange` (`cartridge/table.ts`) turns its frame into places.
   Pointing, summaries, labels, the camera and browsing by keyboard read the table's places.
-- **For a journey**: the near canvas says each cartridge with its place and look in `data-cartridges`, where each stands in `data-cartridges-at`, the arrows in `data-crew-arrows`, and what only a number counts in `data-piled`.
+- **For a journey**:
+  the near canvas says each cartridge with its place and look in `data-cartridges`,
+  where each stands in `data-cartridges-at`,
+  the arrows in `data-crew-arrows`,
+  and what only a number counts in `data-piled`.
 - **Pictures**: `cartridge/art/README.md` says how they are made.
 
 ### The board and its areas
@@ -106,12 +110,23 @@ Nobody moves for a relationship: each cartridge keeps its own place.
 
 ## Multiple work computers
 
-Each other computer stands round the GM's table on a cable of its own: right, left, behind, in front, and round again, in pairing order, so the table stays in the middle (`PORTS`, `cartridge/peers.ts`).
+Each other computer stands round the GM's table on a cable of its own:
+right,
+left,
+behind,
+in front,
+and round again,
+in pairing order,
+so the table stays in the middle (`PORTS`,
+`cartridge/peers.ts`).
 A circuit on the board runs from the console to its connector, clear of the areas.
 In a room narrower than the table is wide, all stand behind it and in front.
 A computer with no crew stands there too while it is within reach.
 
-Up to four each show a small board with their cartridges, three in a low window; past that every one shows its console alone, whose face says whether work goes on or someone needs the person (`boardsOpenIn`).
+Up to four each show a small board with their cartridges,
+three in a low window;
+past that every one shows its console alone,
+whose face says whether work goes on or someone needs the person (`boardsOpenIn`).
 A press on either opens its list.
 Its name stands beside it and takes more room in a wide window; what does not fit is cut with an ellipsis, and the list's heading says it in full.
 `CrewRoster.clusters` says which groups are on the page and `CartridgeTable.boards` lays them out.
@@ -157,7 +172,11 @@ Once it has moved, a small bar in the bottom corner shows zoom out, zoom in and 
 The bar is the one every zoomable view shares, and the camera's files hold no word of the board (`crew/sceneCamera.ts`, `crew/sceneCameraInput.ts`).
 The view stays as the person left it, through a restart too (`crew/savedView.ts`, kept on this computer alone).
 A still press opens what is under it; a drag opens nothing.
-The pointer stays the arrow at rest, since the bare stage is every empty spot of the window; only while a press drags the scene does the whole window show the closed hand, which goes on release, when the pointer leaves the window or when the window loses focus.
+The pointer stays the arrow at rest,
+since the bare stage is every empty spot of the window;
+only while a press drags the scene does the whole window show the closed hand,
+which goes on release,
+when the pointer leaves the window or when the window loses focus.
 `tests/e2e/crew-camera-cursor.spec.ts` reads the cursor at rest, during a drag, after release and after the pointer leaves mid-drag.
 The panels, cards, message box and top bar keep their own input.
 The untouched view follows the room; after an input, resizing or changing panels preserves the chosen point at the room's middle where the bounds allow.
