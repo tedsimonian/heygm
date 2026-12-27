@@ -4,12 +4,15 @@ import {
   coversFile,
   GAME_NOTEBOOK_FOLDER,
   GAME_NOTEBOOK_LIMITS,
+  type GameDecision,
   type GameFact,
   type GameNotebookPage,
+  type GameNotebookView,
   gameAreaSchema,
   gameFactSchema,
   gameNotebookPageSchema,
 } from "@shared/game/notebook";
+import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
@@ -30,7 +33,6 @@ Every AI helper reads it, so nobody forgets what the game is meant to be.
 - The game itself never needs this folder to run.
 `;
 
-type Page = { area: string; page: GameNotebookPage | null };
 type LiveTask = { id: string; key: string; worktreeDir?: string | null };
 
 /**
@@ -82,6 +84,41 @@ export class GameNotebook {
       .map((name) => name.slice(0, -".json".length))
       .filter((area) => gameAreaSchema.safeParse(area).success)
       .sort();
+  }
+
+  /** Every page, for the person to look through. */
+  async open(repoId: string): Promise<GameNotebookView> {
+    const repo = this.project(repoId);
+    return this.pages(repo, await this.areas(repo.id));
+  }
+
+  /** The person's own change on the game's page; it makes the fact theirs. */
+  decide(
+    repoId: string,
+    { area, revision, id, says, why }: GameDecision,
+  ): Promise<GameNotebookView> {
+    return this.inTurn(repoId, async () => {
+      const repo = this.project(repoId);
+      const [found] = await this.pages(repo, [area]);
+      const was = found?.page;
+      const old = was?.facts.find((fact) => fact.id === id);
+      if (was?.revision !== revision || !old) throw new Error(m.gameDecisionMoved());
+      if (says === old.says && why === old.why && old.from === "person") return this.open(repoId);
+      const at = new Date(this.deps.now()).toISOString();
+      const facts = says
+        ? was.facts.map((fact) =>
+            fact === old
+              ? { id, says, ...(why ? { why } : {}), from: "person" as const, task: "", at }
+              : fact,
+          )
+        : was.facts.filter((fact) => fact !== old);
+      const lines = [says ? changedLine(id, says, old) : removedLine(old)];
+      await this.save(repo, area, { ...was, revision: revision + 1, facts }, lines, {
+        // i18n-exempt: a wake's line, served to a model
+        name: "the person, on the game's page",
+      });
+      return this.open(repoId);
+    });
   }
 
   /** One `game_notebook` call, answered in the words the model reads. */
@@ -189,8 +226,7 @@ export class GameNotebook {
         if (!old) continue;
         if (old.from === "person") return personsOwn(old);
         facts.delete(id);
-        // i18n-exempt: a wake's line, served to a model
-        lines.push(`${id}: removed (was: ${old.says})`);
+        lines.push(removedLine(old));
       }
       for (const given of input.facts ?? []) {
         const old = facts.get(given.id);
@@ -206,8 +242,7 @@ export class GameNotebook {
           // i18n-exempt: a tool answer served to a model
           return `Nothing written: each fact needs an id in lowercase words joined by hyphens, and says and why of at most ${GAME_NOTEBOOK_LIMITS.says} characters. Refused: ${given.id}.`;
         facts.set(fact.data.id, fact.data);
-        // i18n-exempt: a wake's line, served to a model
-        lines.push(`${fact.data.id}: ${fact.data.says}${old ? ` (was: ${old.says})` : ""}`);
+        lines.push(changedLine(fact.data.id, fact.data.says, old));
       }
       const files = input.files ?? was?.files ?? [];
       if (lines.length === 0 && JSON.stringify(files) === JSON.stringify(was?.files ?? []))
@@ -223,33 +258,41 @@ export class GameNotebook {
         // i18n-exempt: a tool answer served to a model
         return `Nothing written: a page holds at most ${GAME_NOTEBOOK_LIMITS.facts} facts and names at most ${GAME_NOTEBOOK_LIMITS.files} files. Merge facts that say one thing, or start another area.`;
 
-      const folder = await this.folder(repo);
-      await replaceFile(
-        join(folder, `${area.data}.json`),
-        `${JSON.stringify(next.data, null, 2)}\n`,
-      );
-      await this.keep(repo);
-      this.deps.reads.note(repo.id, area.data, writer.taskId, next.data.revision, this.deps.now());
-      const told = lines.length
-        ? await this.tellThoseWorkingOn({
-            repoId: repo.id,
-            files: next.data.files,
-            area: area.data,
-            exceptTaskId: writer.taskId,
-            tell: (taskId) => {
-              this.deps.tell(taskId, {
-                kind: "game-notebook-changed",
-                area: area.data,
-                by: task?.key ?? writer.taskId,
-                lines,
-              });
-              this.deps.reads.note(repo.id, area.data, taskId, next.data.revision, this.deps.now());
-            },
-          })
-        : [];
+      const told = await this.save(repo, area.data, next.data, lines, {
+        taskId: writer.taskId,
+        name: task?.key ?? writer.taskId,
+      });
       // i18n-exempt: a tool answer served to a model
-      return `Written: ${area.data}, revision ${next.data.revision}. ${told.length ? `Told ${told.length} other ${told.length === 1 ? "helper" : "helpers"} at work on it.` : "Nobody else is at work on it."}`;
+      return `Written: ${area.data}, revision ${next.data.revision}. ${told ? `Told ${told} other ${told === 1 ? "helper" : "helpers"} at work on it.` : "Nobody else is at work on it."}`;
     });
+  }
+
+  /** Writes a checked page and tells those at work on it; answers how many were told. */
+  private async save(
+    repo: RepoView,
+    area: string,
+    page: GameNotebookPage,
+    lines: string[],
+    by: { taskId?: string; name: string },
+  ): Promise<number> {
+    const folder = await this.folder(repo);
+    await replaceFile(join(folder, `${area}.json`), `${JSON.stringify(page, null, 2)}\n`);
+    await this.keep(repo);
+    const note = (taskId: string) =>
+      this.deps.reads.note(repo.id, area, taskId, page.revision, this.deps.now());
+    if (by.taskId) note(by.taskId);
+    if (lines.length === 0) return 0;
+    const told = await this.tellThoseWorkingOn({
+      repoId: repo.id,
+      files: page.files,
+      area,
+      ...(by.taskId ? { exceptTaskId: by.taskId } : {}),
+      tell: (taskId) => {
+        this.deps.tell(taskId, { kind: "game-notebook-changed", area, by: by.name, lines });
+        note(taskId);
+      },
+    });
+    return told.length;
   }
 
   private project(repoId: string): RepoView {
@@ -258,7 +301,7 @@ export class GameNotebook {
     return repo;
   }
 
-  private pages(repo: RepoView, areas: readonly string[]): Promise<Page[]> {
+  private pages(repo: RepoView, areas: readonly string[]): Promise<GameNotebookView> {
     return Promise.all(
       areas.map(async (area) => {
         const text = await readPlainFile(
@@ -329,6 +372,12 @@ const isThere = (path: string) =>
     () => true,
     () => false,
   );
+
+// i18n-exempt: a wake's line, served to a model
+const removedLine = (old: GameFact) => `${old.id}: removed (was: ${old.says})`;
+const changedLine = (id: string, says: string, old: GameFact | undefined) =>
+  // i18n-exempt: a wake's line, served to a model
+  `${id}: ${says}${old ? ` (was: ${old.says})` : ""}`;
 
 function pageWords(area: string, page: GameNotebookPage): string {
   // i18n-exempt: a tool answer served to a model

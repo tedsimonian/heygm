@@ -20,6 +20,8 @@ import type {
   UsageTaskCostsQuery,
   UsageTasks,
   UsageTasksQuery,
+  UsageTools,
+  UsageToolsQuery,
 } from "@shared/usage";
 import type {
   UsageConnectionSave,
@@ -57,6 +59,7 @@ import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { GameMemories } from "./game/gameMemories";
+import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
@@ -245,6 +248,7 @@ export type CoreServices = {
     summary: (query: UsageQuery) => Promise<UsageSummary>;
     tasks: (query: UsageTasksQuery) => Promise<UsageTasks>;
     taskCosts: (query: UsageTaskCostsQuery) => Promise<UsageTaskCosts>;
+    tools: (query: UsageToolsQuery) => Promise<UsageTools>;
     /** Usage's Wrapped numbers for a period (docs/usage.md, "Wrapped"). */
     wrapped: (query: UsageWrappedQuery) => Promise<UsageWrapped>;
     /** Settings → Usage's line naming where usage is reported (docs/usage-report.md). */
@@ -298,6 +302,8 @@ export type CoreServices = {
   /** Each game's path from an idea to a release (docs/game-path.md). */
   gamePaths: GamePaths;
   gameMemories: GameMemories;
+  /** Each game's notebook of decisions (docs/game-notebook.md). */
+  gameNotebook: GameNotebook;
   /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;

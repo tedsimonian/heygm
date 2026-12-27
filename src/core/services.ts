@@ -1675,6 +1675,7 @@ async function buildServices(
     repos,
     gamePaths: new GamePaths({ repos, written: (id) => gameNotebook.look([id]) }),
     gameMemories: new GameMemories(paths.gameMemoryFile),
+    gameNotebook,
     projectSetups,
     projectContributions,
     projectChanges,

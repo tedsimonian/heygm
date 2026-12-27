@@ -1754,13 +1754,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.</string>
       <key>few</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>many</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
       <key>other</key>
-      <string>Zpráva pro člena posádky %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
+      <string>Zpráva pro pomocníka %2$@ je uložená, ale %1$ld obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</string>
     </dict>
   </dict>
   <key>devicesCarryStayed</key>

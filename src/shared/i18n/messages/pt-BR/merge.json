@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "O branch desta tarefa tem commits mais recentes que não receberam push, então não mesclei. O ajudante precisa fazer push deles e mostrar o cartão de novo.",
   "mergeRepairValidationEarlier": "Prova anterior: {result}",
   "mergeRepairValidationLabel": "Validação do reparo",
-  "mergeRepairValidationLine": "O tripulante verificou {repair}; a revisão independente analisou {review} e o registro de validação anterior corresponde a {proof}.",
+  "mergeRepairValidationLine": "O ajudante verificou {repair}; a revisão independente analisou {review} e o registro de validação anterior corresponde a {proof}.",
   "mergeReviewChangesRunbook": "{who} pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.",
   "mergeReviewChangesRunbookUnnamed": "Um revisor pediu mudanças na solicitação de pull. Seus ajudantes esperam sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.",
   "mergeRuleCodeQuality": "resultados da qualidade do código",

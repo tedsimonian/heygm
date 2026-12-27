@@ -1452,6 +1452,7 @@ describe("the Claude seat's runaway bounds on the host's clock", () => {
         callId: "toolu_1",
         toolName: "crew_status",
         isError: false,
+        spend: { tokens: 3 },
       },
     ]);
     session.dispose();

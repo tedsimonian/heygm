@@ -105,10 +105,10 @@
   "crewmatePictureSmaller": "Zobrazit menší",
   "crewmatePicturesMissing": {
     "plural": "count",
-    "one": "Zpráva pro člena posádky {crewmate} je uložená, ale {count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.",
-    "few": "Zpráva pro člena posádky {crewmate} je uložená, ale {count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.",
-    "many": "Zpráva pro člena posádky {crewmate} je uložená, ale {count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.",
-    "other": "Zpráva pro člena posádky {crewmate} je uložená, ale {count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu."
+    "one": "Zpráva pro pomocníka {crewmate} je uložená, ale {count} obrázek nad rámec prvních čtyř se nedostal do jeho složky. Pokud je potřeba, pošlete ho znovu.",
+    "few": "Zpráva pro pomocníka {crewmate} je uložená, ale {count} obrázky nad rámec prvních čtyř se nedostaly do jeho složky. Pokud jsou potřeba, pošlete je znovu.",
+    "many": "Zpráva pro pomocníka {crewmate} je uložená, ale {count} obrázku nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.",
+    "other": "Zpráva pro pomocníka {crewmate} je uložená, ale {count} obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu."
   },
   "crewmatePlaceholderIdle": "Napište pomocníkovi, co má udělat dál",
   "crewmatePlaceholderWorking": "Napište pomocníkovi cokoli; uslyší to při svém dalším kroku",

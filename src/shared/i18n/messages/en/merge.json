@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "This task's branch has newer commits that were not pushed, so I did not merge. The helper must push them and show the card again.",
   "mergeRepairValidationEarlier": "Earlier proof: {result}",
   "mergeRepairValidationLabel": "Repair validation",
-  "mergeRepairValidationLine": "The builder checked {repair}; independent review read {review}, and the earlier validation record is for {proof}.",
+  "mergeRepairValidationLine": "The helper checked {repair}; independent review read {review}, and the earlier validation record is for {proof}.",
   "mergeReviewChangesRunbook": "{who} asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.",
   "mergeReviewChangesRunbookUnnamed": "A reviewer asked for changes on the pull request. Your helpers wait for your word. To let them answer review comments on their own, turn on Pull request comments in Settings, Runbooks.",
   "mergeRuleCodeQuality": "code quality results",

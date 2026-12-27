@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "このタスクのブランチに、プッシュされていない新しいコミットがあるため、マージしませんでした。ヘルパーがそれをプッシュして、カードをもう一度表示する必要があります。",
   "mergeRepairValidationEarlier": "以前の検証結果：{result}",
   "mergeRepairValidationLabel": "修復の検証",
-  "mergeRepairValidationLine": "クルーは {repair} を確認しました。独立レビューの対象は {review}、以前の検証記録の対象は {proof} です。",
+  "mergeRepairValidationLine": "ヘルパーは {repair} を確認しました。独立レビューの対象は {review}、以前の検証記録の対象は {proof} です。",
   "mergeReviewChangesRunbook": "{who} がプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。",
   "mergeReviewChangesRunbookUnnamed": "レビュアーがプルリクエストに変更を求めました。ヘルパーはあなたの指示を待ちます。レビューのコメントにヘルパーが自分で対応するようにするには、設定のランブックで「プルリクエストのコメント」をオンにしてください。",
   "mergeRuleCodeQuality": "コード品質の結果",

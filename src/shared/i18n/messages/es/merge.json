@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "La rama de esta tarea tiene commits más recientes que no se insertaron, así que no fusioné. El ayudante debe insertarlos y mostrar la tarjeta de nuevo.",
   "mergeRepairValidationEarlier": "Prueba anterior: {result}",
   "mergeRepairValidationLabel": "Validación de la reparación",
-  "mergeRepairValidationLine": "El miembro de la tripulación comprobó {repair}; la revisión independiente examinó {review} y el registro anterior de validación corresponde a {proof}.",
+  "mergeRepairValidationLine": "El ayudante comprobó {repair}; la revisión independiente examinó {review} y el registro anterior de validación corresponde a {proof}.",
   "mergeReviewChangesRunbook": "{who} pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.",
   "mergeReviewChangesRunbookUnnamed": "Un revisor pidió cambios en la solicitud de incorporación de cambios. Tus ayudantes esperan tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.",
   "mergeRuleCodeQuality": "resultados de la calidad del código",

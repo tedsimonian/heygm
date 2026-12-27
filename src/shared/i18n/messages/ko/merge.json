@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어서 병합하지 않았어요. 도우미가 그 커밋을 푸시하고 카드를 다시 보여 줘야 해요.",
   "mergeRepairValidationEarlier": "이전 검증: {result}",
   "mergeRepairValidationLabel": "수정 검증",
-  "mergeRepairValidationLine": "크루가 {repair}을(를) 확인했습니다. 독립 검토는 {review}에, 이전 검증 기록은 {proof}에 해당합니다.",
+  "mergeRepairValidationLine": "도우미가 {repair}을(를) 확인했습니다. 독립 검토는 {review}에, 이전 검증 기록은 {proof}에 해당합니다.",
   "mergeReviewChangesRunbook": "{who}님이 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.",
   "mergeReviewChangesRunbookUnnamed": "검토자가 끌어오기 요청에 변경을 요청했어요. 도우미는 지시를 기다려요. 검토 댓글에 도우미가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.",
   "mergeRuleCodeQuality": "코드 품질 결과",

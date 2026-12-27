@@ -149,7 +149,7 @@ describe("a computer's own account that used up its allowance", () => {
     const [card] = world.raised;
     expect(card?.id).toBe("card-credits-offer-mini-acct-codex");
     expect(card?.title).toMatch(/^Codex · Work on Mac mini has used up its allowance until /);
-    expect(card?.body).toContain("Crew work on Mac mini drops to a weaker model");
+    expect(card?.body).toContain("Helper work on Mac mini drops to a weaker model");
     expect(card?.actions?.[0]?.effect).toEqual({
       kind: "host",
       op: "keep-going-on-credits",
@@ -197,9 +197,9 @@ describe("a computer's own account that used up its allowance", () => {
     const world = home({ now: said(100, false, { credits: false, savedResets: true }) });
     world.cards.spentAt(["openai-codex"], "mini");
     const body = world.raised[0]?.body ?? "";
-    expect(wordSaidMarks(body)).toContain("Crew work on Mac mini drops to a weaker model");
+    expect(wordSaidMarks(body)).toContain("Helper work on Mac mini drops to a weaker model");
     const german = inLanguage("de", () => wordSaidMarks(body));
-    expect(german).toContain("Crew-Arbeit auf Mac mini wechselt zu einem schwächeren Modell");
+    expect(german).toContain("Helfer-Arbeit auf Mac mini wechselt zu einem schwächeren Modell");
     expect(german).not.toContain("on Mac mini");
   });
 

@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "Gałąź tego zadania ma nowsze commity, których nie wypchnięto, więc nie doszło do scalenia. Pomocnik musi je wypchnąć i pokazać kartę ponownie.",
   "mergeRepairValidationEarlier": "Wcześniejsze potwierdzenie: {result}",
   "mergeRepairValidationLabel": "Sprawdzenie naprawy",
-  "mergeRepairValidationLine": "Członek załogi sprawdził {repair}; niezależna recenzja dotyczy {review}, a wcześniejszy zapis sprawdzenia – {proof}.",
+  "mergeRepairValidationLine": "Pomocnik sprawdził {repair}; niezależna recenzja dotyczy {review}, a wcześniejszy zapis sprawdzenia – {proof}.",
   "mergeReviewChangesRunbook": "{who} prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.",
   "mergeReviewChangesRunbookUnnamed": "Recenzent prosi o zmiany w pull requeście. Twoi pomocnicy czekają na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.",
   "mergeRuleCodeQuality": "wyniki jakości kodu",

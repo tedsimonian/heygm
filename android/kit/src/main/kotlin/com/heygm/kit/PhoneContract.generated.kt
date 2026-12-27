@@ -877,6 +877,7 @@ enum class PhonePanelRequest(val raw: String) {
     `usageSummary`("inf:usage:summary"),
     `usageTaskCosts`("inf:usage:task-costs"),
     `usageTasks`("inf:usage:tasks"),
+    `usageTools`("inf:usage:tools"),
     `usageWrapped`("inf:usage:wrapped"),
     ;
 

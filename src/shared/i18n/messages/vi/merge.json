@@ -55,7 +55,7 @@
   "mergeRefusedUnpushed": "Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên, nên tôi chưa gộp. Trợ thủ phải đẩy chúng lên và hiển thị lại thẻ.",
   "mergeRepairValidationEarlier": "Kiểm chứng trước đó: {result}",
   "mergeRepairValidationLabel": "Xác thực bản sửa",
-  "mergeRepairValidationLine": "Thành viên phi hành đoàn đã kiểm tra {repair}; đánh giá độc lập xem xét {review} và hồ sơ kiểm chứng trước đó thuộc về {proof}.",
+  "mergeRepairValidationLine": "Trợ thủ đã kiểm tra {repair}; đánh giá độc lập xem xét {review} và hồ sơ kiểm chứng trước đó thuộc về {proof}.",
   "mergeReviewChangesRunbook": "{who} đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.",
   "mergeReviewChangesRunbookUnnamed": "Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Các trợ thủ của bạn đang chờ lệnh của bạn. Để các trợ thủ tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.",
   "mergeRuleCodeQuality": "kết quả chất lượng mã",

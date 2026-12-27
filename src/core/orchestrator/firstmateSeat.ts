@@ -706,7 +706,12 @@ export class FirstmateSeat {
     this.host.onSessionEvent(
       event.type === "start"
         ? { type: "tool_start", ...call }
-        : { type: "tool_end", ...call, isError: event.isError === true },
+        : {
+            type: "tool_end",
+            ...call,
+            isError: event.isError === true,
+            ...(event.spend ? { spend: event.spend } : {}),
+          },
     );
   }
 
@@ -1081,7 +1086,7 @@ export class FirstmateSeat {
       const resets = this.savedResetsWords(accountId, providerName);
       const offer = flagship.creditsOffer(accountId);
       if (offer)
-        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your GM and crew wait until then unless you keep going on credits.${checked}${resets}`;
+        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your GM and helpers wait until then unless you keep going on credits.${checked}${resets}`;
       if (pause.model)
         return moveTo
           ? `${spent} ${m.cardModelCreditsOthers()}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`
