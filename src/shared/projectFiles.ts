@@ -1,5 +1,7 @@
 import { z } from "zod";
 import type { AutomationSpec } from "./automation";
+import { GAME_MAP_FILE } from "./factory/gameMap";
+import { coversFile, GAME_NOTEBOOK_FOLDER } from "./game/notebook";
 import { dateTimeFormat } from "./i18n/format";
 import { type Said, said } from "./i18n/said";
 import { rigorSchema } from "./rigor";
@@ -312,6 +314,12 @@ export const projectFileFaultSchema = z.discriminatedUnion("kind", [
 ]);
 export type ProjectFileFault = z.infer<typeof projectFileFaultSchema>;
 
+/** What other parts of the app keep and read in the folder themselves, so it is never a stray here; a name ending in / is a whole folder. */
+const READ_BY_THEIR_OWNERS: readonly string[] = [GAME_MAP_FILE, `${GAME_NOTEBOOK_FOLDER}/`];
+
+/** Whether another part of the app owns a file in the folder (docs/project-files.md, "Faults"). */
+export const hasItsOwnReader = (path: string): boolean => coversFile(READ_BY_THEIR_OWNERS, path);
+
 /** One file's committed bytes as the reader found them, or why it could not take them. */
 export type ProjectFileBlob = { text: string } | { tooLarge: true } | { notText: true };
 
@@ -474,7 +482,8 @@ export function parseProjectFolder(
     if (
       path === PROJECT_SETTINGS_PATH ||
       runbookFolderOf(path) !== undefined ||
-      panelFolderOf(path) !== undefined
+      panelFolderOf(path) !== undefined ||
+      hasItsOwnReader(path)
     )
       continue;
     const key = ruleKeyOf(path);
@@ -595,7 +604,7 @@ export function projectFileReach(changes: readonly ProjectFileChange[]): Project
   const runbookFiles = new Map<string, string[]>();
   const panels = new Map<string, ProjectFileChange["change"] | "edit">();
   for (const { path, change } of changes) {
-    if (!path.startsWith(`${PROJECT_FOLDER}/`)) continue;
+    if (!path.startsWith(`${PROJECT_FOLDER}/`) || hasItsOwnReader(path)) continue;
     const key = ruleKeyOf(path);
     const folder = runbookFolderOf(path);
     const panel = panelFolderOf(path);

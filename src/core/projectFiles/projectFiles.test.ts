@@ -223,6 +223,8 @@ describe("project files", () => {
         { path: ".heygm/rules/old.md", change: "remove" },
         { path: ".heygm/settings.json", change: "edit" },
         { path: ".heygm/README.md", change: "add" },
+        { path: ".heygm/game-map.json", change: "add" },
+        { path: ".heygm/notebook/core-play.json", change: "add" },
         { path: "src/index.ts", change: "edit" },
       ]),
     ).toEqual([

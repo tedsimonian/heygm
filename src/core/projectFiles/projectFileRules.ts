@@ -13,7 +13,7 @@ import type { Scheduler } from "../orchestrator/scheduler";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { ScheduleRecord } from "../storage/scheduleStore";
 import type { CaptainMerge } from "./captainMerges";
-import { projectFaultWords } from "./faultWords";
+import { isWorthTelling, projectFaultWords } from "./faultWords";
 import type { ProjectPanels } from "./projectPanels";
 import type { ProjectRunbooks } from "./projectRunbooks";
 import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder";
@@ -361,7 +361,8 @@ export class ProjectFileRules {
     reading.pending = pending;
     reading.faults = { repoId, commit: head, faults };
     this.followProject(repoId, repo.name);
-    if (faults.length > 0 && reading.told !== head) {
+    const told = faults.filter(isWorthTelling);
+    if (told.length > 0 && reading.told !== head) {
       reading.told = head;
       this.options.notify({
         facts: {
@@ -369,7 +370,7 @@ export class ProjectFileRules {
           repository: { name: repo.name },
           ...(project ? { project: { key: project.key, name: project.name } } : {}),
           commit: head,
-          faults: faults.map(projectFaultWords),
+          faults: told.map(projectFaultWords),
         },
         once: `project-files-faulty:${repoId}:${head}`,
       });
