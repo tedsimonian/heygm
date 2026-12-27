@@ -53,7 +53,7 @@ const raised = card({ id: "changed", status: "ready", author: "crewmate", taskId
 const ENDED: NonNullable<Card["ended"]> = {
   by: "crewmate",
   at: 3,
-  line: "Its crewmate ended this card.",
+  line: "Its helper ended this card.",
 };
 const fromDoor = { cardId: "try", session: "run-1", generation: 2 };
 

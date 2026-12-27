@@ -642,6 +642,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      if (Number.isFinite(data.picture)) document.documentElement.style.setProperty("--inf-picture-room", data.picture + "px");
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
@@ -1084,4 +1085,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-UxQjtl0V4Uekpm2KYM9dv3IQvy9UNJr8AvTvUZFB41Y=";
+export const FRAME_BRIDGE_SHA256 = "sha256-juw/mrGkb7a6dwJ3aRtX7M2NRZYPON3ajrzGmVrAITI=";

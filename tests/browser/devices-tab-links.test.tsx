@@ -2,7 +2,7 @@ import { deviceJoinedLine } from "@shared/deviceJoined";
 import { COMPUTER } from "@shared/deviceNames";
 import type { DeviceInvite, DeviceInviteRequest } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { PANEL_WORDS, WAYS_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { fakeBridge } from "./bridge";
@@ -20,6 +20,12 @@ import {
 } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
+
+// The phone's two steps wait for a store to list the app; this draws them as they will show then.
+vi.mock("@shared/sitePages", async (original) => ({
+  ...(await original<typeof import("@shared/sitePages")>()),
+  PHONE_APPS_LISTED: true,
+}));
 
 /**
  * The link panel in Settings -> Devices (docs/devices.md, "The link"; design

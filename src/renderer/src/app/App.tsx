@@ -237,11 +237,13 @@ export function App() {
     return () => window.removeEventListener("keydown", down);
   }, []);
 
-  // Landing in settings moves focus to the back control so keyboard users
-  // are not stranded in the previous screen's tree.
+  // Landing on another screen moves focus to the back control, or to the
+  // screen's own word in the bar, so keyboard users are not stranded in the
+  // previous screen's tree.
   useEffect(() => {
     if (view !== "home") {
-      backButtonRef.current?.focus();
+      const word = document.querySelector<HTMLElement>("[data-topbar] [aria-current=page]");
+      (backButtonRef.current ?? word)?.focus();
     }
   }, [view]);
 

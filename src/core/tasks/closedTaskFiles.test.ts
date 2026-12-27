@@ -310,7 +310,7 @@ describe("a closed task's leftover files", () => {
     const [note, ...more] = removalNotes(tasks, "done-a");
     expect(more).toEqual([]);
     expect(note?.text).toBe(
-      "leftover files removed: the evidence folder and 2 other things its crewmate left, 5 KB",
+      "leftover files removed: the evidence folder and 2 other things its helper left, 5 KB",
     );
     expect(note?.data).toEqual({
       removedFiles: ["build.log", "evidence", "lab"],

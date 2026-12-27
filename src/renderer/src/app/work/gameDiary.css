@@ -19,7 +19,7 @@
 }
 /* The picture, with the others in a column beside it that is never taller. */
 .fm-diary-view {
-  --shot-height: clamp(150px, 100vh - var(--prompt-floor) - 446px, 340px);
+  --shot-height: clamp(150px, 100vh - var(--prompt-floor) - 454px, 340px);
   display: flex;
   justify-content: center;
   gap: var(--space-3);

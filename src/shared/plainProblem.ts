@@ -128,7 +128,7 @@ export type TypedFailure = {
   contextOverflow?: true;
 };
 
-const PROVIDER_REFUSED_LINE = "the provider refused the crewmate's request";
+const PROVIDER_REFUSED_LINE = "the provider refused the helper's request";
 const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
 const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
 

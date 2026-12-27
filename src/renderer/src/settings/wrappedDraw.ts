@@ -47,7 +47,7 @@ export type WrappedScene = {
   /** The name the person typed, or empty for none. */
   name: string;
   /** Font stacks: the brand faces first, then this computer's faces for other scripts. */
-  fonts: { ui: string; mono: string };
+  fonts: { ui: string; mono: string; title: string };
   /** The document's language, for upper-casing labels. */
   lang: string;
 };
@@ -63,7 +63,11 @@ type Palette = {
   hot: string;
   cool: string;
   ink: string;
+  /** The hard edge under a tile. */
+  edge: string;
 };
+
+const TILE_RADIUS = 20;
 
 /** The three color sets: Night, Ember and Daylight, in the app's own colors. */
 const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
@@ -79,6 +83,7 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
     hot: "#ffc83d",
     cool: "#a3c2ff",
     ink: "#1a171d",
+    edge: "#0d0b0f",
   },
   ember: {
     deep: "#24100f",
@@ -91,6 +96,7 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
     hot: "#ff8f80",
     cool: "#7fd8b5",
     ink: "#24100f",
+    edge: "#120706",
   },
   day: {
     deep: "#ebe4e0",
@@ -103,11 +109,12 @@ const PALETTES: Readonly<Record<WrappedColors, Palette>> = {
     hot: "#b4402f",
     cool: "#3c5fae",
     ink: "#ffffff",
+    edge: "#2a212c",
   },
 };
 
 /** The domain every picture names in its corner; a web address, never translated. */
-const SITE = "heygm.invalid";
+const SITE = "heygm.dev";
 
 type TextStyle = {
   size: number;
@@ -116,6 +123,8 @@ type TextStyle = {
   weight?: number;
   color: string;
   mono?: boolean;
+  /** The studio's pixel letters, for titles and the big numbers. */
+  title?: boolean;
   align?: CanvasTextAlign;
 };
 
@@ -130,10 +139,12 @@ class Painter {
   }
 
   private font(size: number, style: TextStyle): void {
-    const family = style.mono ? this.scene.fonts.mono : this.scene.fonts.ui;
+    const { mono, title, ui } = this.scene.fonts;
+    const family = style.mono ? mono : style.title ? title : ui;
     this.c.font = `${style.weight ?? 500} ${size}px ${family}`;
-    // Mono labels are tracked open, display words a little tight, as in the preview.
-    this.c.letterSpacing = `${(style.mono ? 0.06 : -0.02) * size}px`;
+    // Mono labels are tracked open and display words a little tight. The pixel
+    // letters never sit at zero: any tracking keeps their "fi" two letters.
+    this.c.letterSpacing = `${(style.mono ? 0.06 : style.title ? 0.01 : -0.02) * size}px`;
   }
 
   /** The size `words` take to fit `style.fit` at most, never above `style.size`. */
@@ -181,13 +192,13 @@ class Painter {
     color: string,
     center = false,
   ): number {
-    const style = { size: max, weight: 700, color };
+    const style = { size: max, weight: 600, color, title: true };
     const unit = figure.unit ?? "";
     const measure = (size: number) => {
       this.font(size, style);
       const value = this.c.measureText(figure.value).width;
       const unitSize = Math.max(26, Math.round(size * 0.38));
-      this.font(unitSize, { ...style, weight: 500 });
+      this.font(unitSize, { ...style, weight: 500, title: false });
       const gap = unit ? size * 0.12 : 0;
       return {
         value,
@@ -215,14 +226,19 @@ class Painter {
     return sized.total;
   }
 
+  /** A tile with the hard edge below it that the app's own buttons stand on. */
   box(x: number, y: number, w: number, h: number, fill: string, stroke?: string) {
     this.c.beginPath();
-    this.c.roundRect(x, y, w, h, 36);
+    this.c.roundRect(x, y + 12, w, h, TILE_RADIUS);
+    this.c.fillStyle = this.p.edge;
+    this.c.fill();
+    this.c.beginPath();
+    this.c.roundRect(x, y, w, h, TILE_RADIUS);
     this.c.fillStyle = fill;
     this.c.fill();
     if (stroke) {
       this.c.strokeStyle = stroke;
-      this.c.lineWidth = 2;
+      this.c.lineWidth = 4;
       this.c.stroke();
     }
   }
@@ -244,11 +260,12 @@ class Painter {
   }
 
   ground() {
-    const glow = this.c.createRadialGradient(540, 459, 0, 540, 459, 1150);
-    glow.addColorStop(0, this.p.glow);
-    glow.addColorStop(1, this.p.deep);
-    this.c.fillStyle = glow;
+    this.c.fillStyle = this.p.deep;
     this.c.fillRect(0, 0, PICTURE_WIDTH, PICTURE_HEIGHT);
+    // The studio's floor: a quiet grid of pixels, never a glow.
+    this.c.fillStyle = this.p.glow;
+    for (let y = 30; y < PICTURE_HEIGHT; y += 60)
+      for (let x = 30; x < PICTURE_WIDTH; x += 60) this.c.fillRect(x - 3, y - 3, 6, 6);
   }
 
   foot() {
@@ -270,7 +287,12 @@ class Painter {
           align: "right",
         })
       : 0;
-    this.text(title, 156, 120, { size: 46, fit: 864 - nameWidth - 40, color: this.p.fg });
+    this.text(title, 156, 120, {
+      size: 50,
+      fit: 864 - nameWidth - 40,
+      color: this.p.fg,
+      title: true,
+    });
   }
 
   /** Three numbers side by side, each a place of its own. */
@@ -307,7 +329,13 @@ function tiles(paint: Painter) {
   const [lead, side, ...rest] = scene.figures;
   const days = drawnDays(scene.read).map((day) => day.finished);
   paint.mark(122, 150, 62);
-  paint.text(wrappedTitle(scene.read), 214, 158, { size: 92, fit: 806, weight: 600, color: p.fg });
+  paint.text(wrappedTitle(scene.read), 214, 158, {
+    size: 96,
+    fit: 806,
+    weight: 500,
+    color: p.fg,
+    title: true,
+  });
   const brand = m.wrappedBrand();
   paint.text(
     scene.name ? m.wrappedNameAndBrand({ name: ownDirection(scene.name), brand }) : brand,
@@ -332,7 +360,7 @@ function tiles(paint: Painter) {
       paint.c.globalAlpha = sum === most ? 1 : 0.28;
       paint.c.fillStyle = p.ink;
       paint.c.beginPath();
-      paint.c.roundRect(100 + i * step, 562 - height, step * 0.77, height, 7);
+      paint.c.rect(100 + i * step, 562 - height, step * 0.77, height);
       paint.c.fill();
     });
     paint.c.globalAlpha = 1;
@@ -371,7 +399,13 @@ function models(paint: Painter) {
   const top = list[0];
   if (!top) return;
   paint.label(m.wrappedLabelModels(), 60, 918, p.muted, 300);
-  paint.text(top.name, 1020, 920, { size: 52, fit: 620, weight: 600, color: p.fg, align: "right" });
+  paint.text(top.name, 1020, 920, {
+    size: 48,
+    fit: 620,
+    weight: 600,
+    color: p.fg,
+    align: "right",
+  });
   // Four models by name, the rest as one share.
   const named = list.slice(0, 4).map((model) => ({ name: model.name, share: model.share }));
   const others = list.slice(4).reduce((sum, model) => sum + model.share, 0);
@@ -379,7 +413,7 @@ function models(paint: Painter) {
   const colors = [p.accent, p.fg, p.cool, p.hot, p.muted];
   paint.c.save();
   paint.c.beginPath();
-  paint.c.roundRect(60, 944, 960, 36, 18);
+  paint.c.roundRect(60, 944, 960, 36, 6);
   paint.c.clip();
   let x = 60;
   named.forEach((model, i) => {
@@ -404,7 +438,7 @@ function models(paint: Painter) {
     }
     paint.c.fillStyle = colors[i] ?? p.muted;
     paint.c.beginPath();
-    paint.c.roundRect(lx, ly - 24, 24, 24, 6);
+    paint.c.rect(lx, ly - 24, 24, 24);
     paint.c.fill();
     paint.text(words, lx + 36, ly, { size, color: p.fg, mono: true });
     lx += width;
@@ -441,7 +475,7 @@ function dayGrid(paint: Painter, days: readonly number[], tallest = 110) {
         1244 - height,
         Math.max(1, step - Math.min(6, step * 0.3)),
         height,
-        Math.min(5, step / 3),
+        0,
       );
     } else {
       const size = step * 0.7;
@@ -450,7 +484,7 @@ function dayGrid(paint: Painter, days: readonly number[], tallest = 110) {
         1124 + (i % 7) * 18,
         size,
         Math.min(13, size),
-        3,
+        0,
       );
     }
     paint.c.fill();
@@ -468,7 +502,7 @@ function ring(paint: Painter) {
   const cy = 596;
   const r0 = 236;
   paint.top(wrappedTitle(scene.read));
-  paint.c.lineCap = "round";
+  paint.c.lineCap = "butt";
   paint.c.lineWidth = Math.min(16, 1240 / Math.max(days.length, 1));
   days.forEach((count, i) => {
     const a = (i / days.length) * 2 * Math.PI;
@@ -560,8 +594,8 @@ function crewTable(paint: Painter) {
         ? [m.wrappedOrbitLineOne(), m.wrappedOrbitLineTwo()]
         : [lead.label, lead.note];
     const room = 1020 - (84 + width);
-    paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg });
-    paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg });
+    paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg, title: true });
+    paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg, title: true });
     // Peak crew always leads Crew table, so only a stand-in lead is a place to change.
     if (lead.number !== "peak") paint.place(0, lead.number, 36, 760, 1008, 220);
   }

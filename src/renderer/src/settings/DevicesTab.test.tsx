@@ -172,12 +172,14 @@ describe("Settings -> Devices", () => {
     expect(html).not.toContain("data-device-chooser");
   });
 
-  // INF-416 L: every build offers a phone; no capability flag remains.
-  it("offers a computer, another user, and a phone", () => {
+  // No store lists the phone app yet (`PHONE_APPS_LISTED`), so only a home a phone already joined offers one.
+  it("offers a computer and another user, and a phone only once one has joined", () => {
     const offered = render();
-    for (const kind of ["mac", "user", "phone"])
-      expect(offered).toContain(`data-device-add="${kind}"`);
-    expect(offered).toContain("A phone");
+    for (const kind of ["mac", "user"]) expect(offered).toContain(`data-device-add="${kind}"`);
+    expect(offered).not.toContain('data-device-add="phone"');
+    const withPhone = render({ devices: [{ ...AIR, system: "ios" }] });
+    expect(withPhone).toContain('data-device-add="phone"');
+    expect(withPhone).toContain("A phone");
   });
 
   // INF-1456, the captain's answer: each computer's row names its chip, "one

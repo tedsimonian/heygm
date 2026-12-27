@@ -1,12 +1,12 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { countsAsWorking } from "@shared/nowPanel";
 import { type ReactNode, useRef } from "react";
 import { useShellStore } from "../store";
 import { DiaryFact, GameDiaryTray } from "./GameDiary";
 import { useShownDiary } from "./gameDiaries";
 import { StudioTray } from "./StudioTray";
 import { openTray, useStudio, useStudioCards, useStudioTasks } from "./studio";
+import { helpersOf } from "./studioCount";
 import "./work.css";
 
 /** The room the row takes above the message box, px, with its gap (work.css). */
@@ -16,10 +16,12 @@ export const FACTS_ROW = 36;
 export function useStudioFacts() {
   const { asks, problems, news } = useStudioCards();
   const tasks = useStudioTasks();
-  const working = tasks.filter(countsAsWorking);
+  const { working, resting } = helpersOf(tasks);
   const diary = useShownDiary(tasks);
-  const any = diary !== null || asks.length + problems.length + news.length + working.length > 0;
-  return { asks, problems, news, working, diary, any };
+  const any =
+    diary !== null ||
+    asks.length + problems.length + news.length + working.length + resting.length > 0;
+  return { asks, problems, news, working, resting, diary, any };
 }
 
 /**
@@ -32,9 +34,9 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
   const tray = useStudio((s) => s.tray);
   const opener = useRef<HTMLButtonElement>(null);
   const focusCard = useShellStore((s) => s.focusCard);
-  const { asks, problems, news, working, diary } = facts;
+  const { asks, problems, news, working, resting, diary } = facts;
   const chip = (
-    tone: "need" | "bad" | "done" | "work" | "game",
+    tone: "need" | "bad" | "done" | "work" | "rest" | "game",
     words: ReactNode,
     press: () => void,
     opens?: "finished" | "working" | "game",
@@ -69,10 +71,15 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
           toggle("finished"),
           "finished",
         )}
-      {working.length > 0 &&
+      {working.length + resting.length > 0 &&
         chip(
-          "work",
-          m.shellFactWorking({ count: formatNumber(working.length) }),
+          working.length > 0 ? "work" : "rest",
+          [
+            working.length > 0 && m.shellFactWorking({ count: formatNumber(working.length) }),
+            resting.length > 0 && m.shellFactResting({ count: formatNumber(resting.length) }),
+          ]
+            .filter(Boolean)
+            .join(" · "),
           toggle("working"),
           "working",
         )}
@@ -85,5 +92,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
 export function StudioTrays({ facts }: { facts: ReturnType<typeof useStudioFacts> }) {
   const tray = useStudio((s) => s.tray);
   if (tray === "game") return facts.diary && <GameDiaryTray diary={facts.diary} />;
-  return tray ? <StudioTray tray={tray} news={facts.news} working={facts.working} /> : null;
+  return tray ? (
+    <StudioTray tray={tray} news={facts.news} working={facts.working} resting={facts.resting} />
+  ) : null;
 }

@@ -1,6 +1,7 @@
 import type { ChangeHandle, ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
+import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import type { ReasoningPick } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
@@ -19,7 +20,7 @@ import {
   type PolicyRepo,
   type TaskPolicyEdits,
 } from "@shared/taskPolicies";
-import type { DropEffects } from "@shared/tasks";
+import { type DropEffects, notJoined } from "@shared/tasks";
 import type { TaskTime } from "@shared/taskTime";
 import { savedShortTitle, savedTaskTitle, shortTitleRefusal } from "@shared/taskTitle";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
@@ -1482,6 +1483,29 @@ export class TaskService {
       },
     );
     return run();
+  }
+
+  /**
+   * The person leaves a finished task's saved changes out of the project.
+   * Nothing is deleted, so their GM can still join them when asked.
+   */
+  leaveOut(id: string): { ok: true } | { ok: false; text: string } {
+    return this.writer.write((): { ok: true } | { ok: false; text: string } => {
+      const record = this.writer.store.get(id);
+      if (!record || !notJoined(record)) return { ok: false, text: m.taskLeaveOutNothing() };
+      this.writer.writeDeliveryRecords(id, { unjoined: "left" });
+      const line = saidLine(said("recordLeftOut"));
+      this.writer.addEvent({
+        taskId: id,
+        at: this.writer.now(),
+        actor: "captain",
+        kind: "note",
+        text: line.text,
+        data: { said: line.said },
+        feed: true,
+      });
+      return { ok: true };
+    })();
   }
 
   /** The tags a task carries, alphabetical, each with who set it (docs/task-tags.md). */

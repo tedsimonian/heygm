@@ -29,6 +29,17 @@ describe("Find's rows about the game", () => {
     expect(storySearchRows([book], "dragon")).toEqual([]);
   });
 
+  it("puts the name typed whole before a longer one", () => {
+    const pages = [
+      page("scene", "Mirra waits"),
+      page("scene", "Old Mirra"),
+      page("character", "Mirra"),
+    ];
+    expect(
+      storySearchRows([{ ...book, pages } as unknown as StoryBook], "mirra").map((r) => r.label),
+    ).toEqual(["Mirra", "Mirra waits", "Old Mirra"]);
+  });
+
   it("offers open work first, and finished work only by its name", () => {
     const tasks = [task("lamp", "done", 3), task("ferry", "open", 2), task("rain", "dropped", 1)];
     expect(workSearchRows(tasks, "").map(({ taskId }) => taskId)).toEqual(["ferry"]);

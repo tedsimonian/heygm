@@ -376,7 +376,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     expect(markup).toMatch(/^<button type="button" data-thread-cue="c"/);
     expect(markup).toContain('aria-label="Show thread, 3 messages"');
     expect(markup).toContain('aria-keyshortcuts="Meta+\\"');
-    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">crew</);
+    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">helper</);
     expect(markup).toContain(">Done in the preview. The headings read Fixes, Features, Other.<");
     expect(markup).toContain('data-thread-cue-state="">3 messages<');
     // Its chevron points right, toward where the thread opens.

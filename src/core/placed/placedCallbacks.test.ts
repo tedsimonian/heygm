@@ -821,7 +821,7 @@ describe("a task that runs on a computer that runs work", () => {
       "had no progress for 5 minutes while keeping these check files (its last step: starting), so the files may already be kept. Check your task's files before downloading them again.",
     );
     expect(home.tasks.timeline("t-limit").map((event) => event.text)).toContain(
-      "answered download_artifact for the crewmate after 5m with no progress; its last step: starting",
+      "answered download_artifact for the helper after 5m with no progress; its last step: starting",
     );
 
     // Its computer asks the same call again: the kept answer, no second download.

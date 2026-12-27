@@ -58,7 +58,7 @@ export function signInCardText(facts: {
   access: ClaudeAccessSource | undefined;
 }): string {
   const { where, provider, label, access } = facts;
-  const crewmate = where ? `The crewmate ${where}` : "The crewmate";
+  const crewmate = where ? `The helper ${where}` : "The helper";
   if (provider && isCustomApiProvider(provider)) {
     const connection = label ? `${label}, your custom connection` : "its custom connection";
     return `${crewmate} could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}${where ? ` ${where}` : ""}, then Save to check it again.`;

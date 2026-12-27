@@ -363,8 +363,8 @@ describe("a stop the crew declared holds the review relay (#357)", () => {
         .filter((row) => row.kind === "steered" && row.said?.m?.startsWith("recordHandoff"))
         .map((row) => row.text);
       expect(handoffLines).toEqual([
-        `Review round 1 at ${env.head.slice(0, 7)} found 1 thing to fix; the app sent it to the crewmate.`,
-        `The app held a review handoff at ${env.head.slice(0, 7)} until the crewmate could take it.`,
+        `Review round 1 at ${env.head.slice(0, 7)} found 1 thing to fix; the app sent it to the helper.`,
+        `The app held a review handoff at ${env.head.slice(0, 7)} until the helper could take it.`,
       ]);
     } finally {
       env.repo.dispose();

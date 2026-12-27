@@ -118,17 +118,20 @@ export function StudioTray({
   tray,
   news,
   working,
+  resting,
 }: {
   tray: "finished" | "working";
   news: readonly Card[];
   working: readonly TaskView[];
+  resting: readonly TaskView[];
 }) {
   const now = useMinute();
   const focusCard = useShellStore((s) => s.focusCard);
   const minimizeCard = useShellStore((s) => s.minimizeCard);
   const openRecord = useShellStore((s) => s.openRecord);
   const title = tray === "finished" ? m.shellFinishedTitle() : m.shellWorkWorking();
-  const rows = working.map((task) => ({ task, area: jobPlaceOf(task) }));
+  const rows = [...working, ...resting].map((task) => ({ task, area: jobPlaceOf(task) }));
+  const rests = new Set(resting.map((task) => task.id));
 
   const leave = (then: () => void) => () => {
     openTray(null);
@@ -165,9 +168,11 @@ export function StudioTray({
           rows.map(({ task, area }) => (
             <OpenRow
               key={task.id}
-              tone="work"
+              tone={rests.has(task.id) ? "rest" : "work"}
               title={task.title}
-              small={areaWord(area)}
+              small={
+                rests.has(task.id) ? `${areaWord(area)} · ${m.shellWorkResting()}` : areaWord(area)
+              }
               end={feedRelativeAge(sinceOf(task), now)}
               onClick={leave(() => openRecord(task.id))}
             />

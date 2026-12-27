@@ -61,13 +61,17 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  padding: 64px var(--space-4) calc(var(--prompt-floor) + 164px);
+  padding: 64px var(--space-4) calc(var(--prompt-floor) + 120px);
   background: color-mix(in srgb, var(--bg-0) 72%, transparent);
   pointer-events: auto;
   animation: fm-tray-dim var(--dur-fade) linear;
 }
-/* The sheet has the one main button of the screen while it is open. */
-:has(> .fm-tray-room) .fm-go-on {
+/* The row that goes on with a game stands between the facts and the message box. */
+body:has([data-game-go-on]) .fm-tray-room {
+  padding-bottom: calc(var(--prompt-floor) + 172px);
+}
+/* The game's sheet has the one main button of the screen while it is open. */
+:has(> .fm-tray-room [data-studio-tray="game"]) .fm-go-on {
   visibility: hidden;
 }
 .fm-tray {
@@ -98,7 +102,9 @@
 .fm-tray-rows {
   min-height: 0;
   overflow-y: auto;
-  margin: 0 -10px;
+  /* The room a focus ring takes round the first and the last row. */
+  margin: 0 -13px;
+  padding: 3px;
 }
 @keyframes fm-tray-rise {
   from {
@@ -223,6 +229,22 @@
   height: 8px;
   border-radius: 2px;
   background: var(--ok);
+}
+/* Finished work the game does not have yet, and the two ways on (NotJoined.tsx). */
+.fm-not-joined {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--accent-dim);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+}
+.fm-not-joined p {
+  margin: 0;
+  color: var(--fg-1);
+}
+.fm-not-joined p:empty {
+  display: none;
 }
 .fm-work-none {
   display: grid;

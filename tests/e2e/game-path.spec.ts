@@ -667,7 +667,10 @@ test("an approved plan is built one round at a time, each on the person's own ye
     await at(page, "demo");
     await expect(next).toHaveCount(0);
     await page.evaluate((id) => window.heygm.game.change(id, { again: true }), repoId);
-    await page.locator("[data-topbar-back]").click();
+    await page
+      .locator("[data-topbar-nav]")
+      .getByRole("button", { name: m.shellNavStudio() })
+      .click();
     await page.locator("[data-open-game-path]").click();
     await at(page, "build");
     await page.locator("[data-game-next-round]").click();

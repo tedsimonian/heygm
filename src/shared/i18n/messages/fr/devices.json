@@ -338,7 +338,7 @@
   "devicesPressJobRemove": "Oublier ne sert que pour un programme dont le retrait n’a pas abouti. Retirez plutôt celui-ci.",
   "devicesPressNoCopies": "Votre GM ne peut pas garder de copie sur un autre ordinateur pour l’instant.",
   "devicesPressNothing": "Rien n’a été modifié",
-  "devicesPressSchedulerOff": "Les exécutions lourdes de votre équipage y démarrent alors aussitôt au lieu d’attendre leur tour.",
+  "devicesPressSchedulerOff": "Les exécutions lourdes de vos assistants y démarrent alors aussitôt au lieu d’attendre leur tour.",
   "devicesPressSchedulerOnTitle": "Activer le Planificateur de ressources système sur {device} ?",
   "devicesReachAskAgain": "Puis redemandez.",
   "devicesReachCheck": "Vérifiez son adresse et qu’il est allumé. Les deux ordinateurs doivent partager un réseau ou un réseau privé, comme Tailscale.",

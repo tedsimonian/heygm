@@ -970,6 +970,8 @@ cardFileRevealed	name
 cardFileSave		
 cardFileSaved	savedAs	
 cardFileSaving		
+cardFileSizeB	size	
+cardFileSizeKb	size	
 cardFileView		
 cardFilesAll	count	count
 cardFilesMore	count	count
@@ -1050,6 +1052,7 @@ cardMoveBackReady	account
 cardMoveBackStay	provider	
 cardMoveBackStayHere		
 cardMoveBackTitle	provider	
+cardNewChoices		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -1085,6 +1088,7 @@ cardOverlayCallNoModel
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardOwnAnswer		
 cardPagesAbout	question	
 cardPagesAdd		
 cardPagesAll		
@@ -1124,6 +1128,7 @@ cardPlanCritiqueStartedWords	words
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadMore		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -3185,6 +3190,16 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+helperNameAnimation		
+helperNameArt		
+helperNameCode		
+helperNameDesign		
+helperNameLevels		
+helperNameRelease		
+helperNameSound		
+helperNameStory		
+helperNameTests		
+helperNameUi		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -5560,6 +5575,7 @@ recordChecksReadOnPullRequest	change,tally
 recordChecksRunning		
 recordChecksRunningOnBranch	change	
 recordChecksRunningOnPullRequest	change	
+recordCloseDoneConfirm		
 recordClosedAllFinished		
 recordClosedAnswered		
 recordClosedBeforeStart		
@@ -5661,6 +5677,7 @@ recordDeliveredResult	evidence
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
+recordDetails		
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
@@ -5722,6 +5739,7 @@ recordLabelLiveValidation
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLeftOut		
 recordLinkedFollowUp	key,title	
 recordLinkedRelated	key,title	
 recordLinkedReplaces	key,title	
@@ -6123,6 +6141,7 @@ recordNoteTaskValidationRun
 recordNoteTaskWorkingCopyRemoved		
 recordNoteTaskYesGiven	covers,words	
 recordNoteTaskYesTakenBack	words	
+recordNumber		
 recordOpenKeptEvidence		
 recordOpenedPullRequest	change	
 recordPartsClosedFold	count	count
@@ -10132,6 +10151,7 @@ shellDiagnosticsTurnOff
 shellFactFinished	count	
 shellFactNeedsYou	count	count
 shellFactProblem	count	count
+shellFactResting	count	
 shellFactWorking	count	
 shellFacts		
 shellFindDo		
@@ -10279,13 +10299,21 @@ shellWorkEmpty
 shellWorkEmptyArea	area	
 shellWorkEmptyHow		
 shellWorkHere		
+shellWorkJoin		
+shellWorkJoinAsk	title	
+shellWorkJoinAsked		
+shellWorkJoinFailed		
 shellWorkLater		
+shellWorkLeaveOut		
 shellWorkLog		
 shellWorkMore	count	
 shellWorkNeedsYou		
+shellWorkNotJoined		
+shellWorkNotJoinedWhy		
 shellWorkOpen		
 shellWorkOpenAll		
 shellWorkProblems		
+shellWorkResting		
 shellWorkShowAllAreas		
 shellWorkStepJoined		
 shellWorkStepReviewed		
@@ -10308,6 +10336,7 @@ storyAddVariable
 storyAliases		
 storyAliasesHint		
 storyAllApproved		
+storyAppearsIn		
 storyApprove		
 storyApprovePage		
 storyApproveScene		
@@ -10331,6 +10360,7 @@ storyCardMore
 storyCardNowhere		
 storyChanged		
 storyChapterEmpty		
+storyChapterNumber	number	
 storyChapterTitle		
 storyChapters		
 storyChaptersHint		
@@ -10577,6 +10607,7 @@ taskKeptLeftoversForever	what
 taskKeptRemoved	size	
 taskKeptTemp	size,until	
 taskKeptTempForever	size	
+taskLeaveOutNothing		
 taskLeftoversEvidence	size	
 taskLeftoversEvidenceAnd	count,size	count
 taskLeftoversOthers	count,size	count

@@ -1672,10 +1672,10 @@ export class CrewSteer {
     const record = this.core.options.tasks.get(taskId);
     if (!record) return { ok: false, text: "This task is not on the record." };
     if (TaskService.isClosed(record)) {
-      return { ok: false, text: "This task is closed, so its crewmate cannot be told anything." };
+      return { ok: false, text: "This task is closed, so its helper cannot be told anything." };
     }
     if (!this.core.tasks.has(taskId) && !record.sessionFile && !TaskService.opensUnsaved(record)) {
-      return { ok: false, text: "This task's crewmate has not started yet." };
+      return { ok: false, text: "This task's helper has not started yet." };
     }
     try {
       const kept: MessageFile[] = [];

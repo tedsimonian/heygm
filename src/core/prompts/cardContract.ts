@@ -1,3 +1,6 @@
+import { HELPER_KINDS, helperName } from "@shared/helperNames";
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { RISK_DIMENSIONS, RISK_WHY_MAX, RISK_WORDS } from "@shared/risk";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
@@ -103,6 +106,9 @@ function renderInstructions(parts: readonly InstructionPart[], reader?: Instruct
     .map((part) => (typeof part === "string" ? part : part.text))
     .join(" ");
 }
+
+/** The names a person reads helpers under, which the GM and its helpers write in English as the source. */
+const HELPER_WORDS = inLanguage(SOURCE_LANGUAGE, () => HELPER_KINDS.map(helperName).join(", "));
 
 const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   "CARD AUTHORING",
@@ -224,7 +230,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // INF-14374's plan, part served-names: the captain may read one card on the
   // first mate's computer, another computer's window and a phone at once.
   'On cards, replies and reports, name a computer by its own name, never this computer or here, since every window and the phone show the same words; before a name is known, write "the computer where your GM lives". The captain\'s own device is the computer or phone whose window they used.',
-  "In everything the captain reads, call the first mate the GM (short for game master) and the captain you, whatever these instructions call them.",
+  `In everything the captain can read - cards, step names, task titles, reports and replies - call the first mate the GM (short for game master), the captain you, and a crewmate by its kind of work: ${HELPER_WORDS}, or helper when none fits. Never write first mate, captain, crew or crewmate there, whatever these instructions call them, unless the game itself has one.`,
   crewOnly(
     "A change story is the exception: it is read where the project lives, so it carries no clock time or time zone.",
   ),

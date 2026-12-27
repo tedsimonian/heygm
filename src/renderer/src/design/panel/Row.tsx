@@ -19,7 +19,7 @@ export type RowProps = {
   mark?: React.ReactNode;
   /** Exactly one dim word after the title ("blocked", "held"). */
   word?: string;
-  /** The trailing datum - a key, a count, a time - rendered in dim mono. */
+  /** The trailing datum - a key, a count, a time - rendered dim, its digits in line. */
   trailing?: React.ReactNode;
   depth?: number;
   /** The row whose detail is open beside the panel: accent-tinted, no border. */
@@ -46,8 +46,8 @@ const INDENT_PX = 12;
 
 /**
  * The panel list row (design skill `components/now/NowPanel`, the row the
- * now panel paints): a StatusDot, the title, and one trailing datum in dim
- * mono. Everything richer hides behind a click. This is the row every
+ * now panel paints): a StatusDot, the title, and one dim trailing
+ * datum. Everything richer hides behind a click. This is the row every
  * panel's list is built from, so a personal panel's list reads exactly like
  * the app's own.
  */
@@ -80,7 +80,7 @@ export function Row({
     display: "grid",
     gridTemplateColumns: "8px minmax(0, 1fr) auto",
     alignItems: "center",
-    columnGap: 8,
+    columnGap: 6,
     width: "100%",
     boxSizing: "border-box",
     margin: 0,
@@ -121,8 +121,9 @@ export function Row({
       </span>
       <span
         style={{
-          fontFamily: "var(--font-mono)",
+          fontFamily: "var(--font-ui)",
           fontSize: "var(--text-xs)",
+          fontVariantNumeric: "tabular-nums",
           color: selected ? "var(--fg-2)" : "var(--fg-3)",
           whiteSpace: "nowrap",
         }}

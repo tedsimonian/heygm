@@ -999,6 +999,21 @@ The design skill states the whole rule (`.claude/skills/heygm-design/components/
 There is no helper to call.
 Every mark is ordinary SVG that any body - scripted or not - can carry.
 
+### Read more
+
+A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
+Its first words, its first picture and any question stay in sight, and a rest of 60 words or more waits behind one line, Read more.
+Only whole parts at the top of the body move, in the order they were written, so nothing is lost or said twice.
+A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
+On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
+
+A picture shows whole beside the words and the choices:
+the window's height sets how tall it may stand (`pictureRoom`,
+`prototypeSrcdoc.ts`),
+from 160 to 560 px,
+and a resize sends the new height over the bridge,
+so the body is not built again.
+
 ### Card width
 
 Cards default to wide (800 px), per the accepted FI3-479 plan.
