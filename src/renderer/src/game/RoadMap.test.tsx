@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { applyChange, type GameView, newJourney, type PathChange } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -45,4 +46,27 @@ describe("the words on the map", () => {
     );
     expect(prototype).toContain(m.gameStateDone());
   });
+});
+
+it("shows one whole cartridge on each step, whatever the picture of the shells holds", () => {
+  const picture = readFileSync(new URL("../character/cartridge/art/shells.webp", import.meta.url));
+  expect(picture.toString("latin1", 12, 16)).toBe("VP8X");
+  const shape = (picture.readUIntLE(24, 3) + 1) / (picture.readUIntLE(27, 3) + 1);
+  const drawn = renderToStaticMarkup(
+    <RoadMap game={{ journey: newJourney({ name: "Moth Post", way: "idea" }, NOW) } as GameView} />,
+  );
+  const shells = [
+    ...drawn.matchAll(
+      /aspect-ratio:([\d.]+);background-size:([\d.]+)% 100%;background-position:([\d.]+)% 0"/g,
+    ),
+  ].map((found) => found.slice(1).map(Number) as [number, number, number]);
+  expect(shells).toHaveLength(8);
+  for (const [aspect, size, position] of shells) {
+    const count = size / 100;
+    expect(aspect * count).toBeCloseTo(shape, 2);
+    expect((position / 100) * (count - 1)).toBeCloseTo(
+      Math.round((position / 100) * (count - 1)),
+      6,
+    );
+  }
 });
