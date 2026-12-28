@@ -50,7 +50,6 @@ An exclusion's `reason` and a `noPicture` reason never reach a screen, so the ru
 ## The ledger
 
 Everything lives under `release-notes/`.
-Never hand-edit `CHANGELOG.md`; it stopped changing at stable 0.1.30.
 
 | Path | Holds |
 | --- | --- |
@@ -75,6 +74,9 @@ The release crewmate pins each published manifest after publication, with `node 
 `validate` recomputes each from its source commit and refuses a change.
 
 ### A fresh history
+
+HeyGM keeps no notes, releases or archive of the original app, so its first release numbers from `package.json`'s version and lists only its own notes.
+The rest of this section says how a project that does carry an archive reads it.
 
 The HeyGM rename (step 7 of FI3-1780's plan) starts a new repository from one parentless commit of the old one's tree, so the commits every published manifest names, and the tags the versions number from, stay with the archived history, `tedsimonian/firstmate-3000-archive`.
 `archive.json` is the record that carries them across.

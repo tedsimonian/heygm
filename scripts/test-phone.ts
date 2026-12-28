@@ -592,7 +592,7 @@ const readyForPart = async (lane: Lane, name: string) => {
   await faceIdStarted(device, owned);
 };
 // The library photo a part that chooses a photo picks.
-const LIBRARY_PHOTO = "release-notes/pictures/activity-settles-setting-runs-light.png";
+const LIBRARY_PHOTO = "tests/fixtures/pictures/activity-settles-setting-runs-light.png";
 // A device's Photos is made ready once: from the device's start beside its first part, the wait for Photos to open
 // its library since boot; then, before the device's first part that chooses a photo, the library photo (INF-2052,
 // `devicePhotos`). INF-1170: the photo goes in once Photos is ready, so a restart of Photos never cuts its import
