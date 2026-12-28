@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { AppFollowResult } from "@shared/appFollow";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
-import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver";
+import { isEarlyVersion, isNewerVersion, isStableVersion } from "@shared/semver";
 import {
   nothingNewerNotice,
   type UpdateChannel,
@@ -35,6 +35,8 @@ export class MacUpdateProblem extends Error {}
 export class MacUpdateReadyProblem extends MacUpdateProblem {}
 export type MacUpdateDriver = {
   installation: MacInstallation;
+  /** This build carries no Apple Developer ID signature, so macOS refuses to let it replace itself. */
+  unsigned?: true;
   /**
    * Reads the channel's feed. A `mark` rides that read alone, never a
    * download, and the driver calls its `answered` once the feed was read
@@ -208,7 +210,7 @@ export function createMacUpdateChecker(options: {
         if (
           next &&
           !isStableVersion(next.version) &&
-          !(wanted === "alpha" && isAlphaVersion(next.version))
+          !(wanted === "alpha" && isEarlyVersion(next.version))
         ) {
           throw new Error("The release does not belong to this channel.");
         }

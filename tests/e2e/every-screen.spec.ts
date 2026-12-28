@@ -1,8 +1,6 @@
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
-import type { AxeResults } from "axe-core";
+import { expect, test } from "@playwright/test";
+import { brokenOn } from "./axe";
 import { observeElement } from "./frames";
 import { launchApp } from "./launch";
 import { setThemeViaSettings } from "./theme";
@@ -19,7 +17,6 @@ import { runFromSearch } from "./windowKeys";
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
-const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const shots = process.env.HEYGM_EVERY_SCREEN_SHOTS;
 
 /** What is broken today, each with the most places it may show. Only take from this list. */
@@ -30,24 +27,6 @@ const KNOWN: readonly { rule: string; screen: RegExp; most: number }[] = [
   { rule: "label-content-name-mismatch", screen: /./, most: 2 },
 ];
 
-async function brokenOn(page: Page, screen: string): Promise<string[]> {
-  await page.evaluate(AXE);
-  const { violations } = await page.evaluate(() =>
-    (window as unknown as { axe: { run: (...args: unknown[]) => Promise<AxeResults> } }).axe.run(
-      document,
-      {
-        iframes: false,
-        runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
-      },
-    ),
-  );
-  return violations.flatMap(({ id, nodes }) => {
-    const known = KNOWN.find(({ rule, screen: on }) => rule === id && on.test(screen));
-    if (known && nodes.length <= known.most) return [];
-    return [`${screen}: ${id} at ${nodes.map((node) => node.html.slice(0, 160)).join(" ; ")}`];
-  });
-}
-
 for (const theme of ["dark", "light"] as const) {
   test(`every screen opens and can be read, ${theme}`, async () => {
     test.setTimeout(180_000);
@@ -57,7 +36,7 @@ for (const theme of ["dark", "light"] as const) {
     const read = async (screen: string) => {
       const name = `${theme} ${screen}`;
       if (shots) await page.screenshot({ path: join(shots, `${name.replace(/\W+/g, "-")}.png`) });
-      broken.push(...(await brokenOn(page, name)));
+      broken.push(...(await brokenOn(page, name, KNOWN)));
     };
     const topBar = (name: string) => page.getByRole("button", { name, exact: true });
     try {

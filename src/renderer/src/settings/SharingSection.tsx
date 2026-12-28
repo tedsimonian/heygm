@@ -1,3 +1,4 @@
+import { COUNTS_COPIES } from "@shared/countsCopies";
 import {
   DIAGNOSTIC_EVENT_NAMES,
   DIAGNOSTIC_EVENTS,
@@ -94,6 +95,8 @@ export type SharingSectionViewProps = {
   /** A change is still being saved: the switches wait for its answer. */
   saving?: boolean;
   preview: SharingPreview | null;
+  /** Whether the update check counts this copy; this build's own answer by default. */
+  countsCopies?: boolean;
   viewerOpen: boolean;
   termsOpen: boolean;
   onSwitch: (channel: SharingChannel, enabled: boolean) => void;
@@ -107,6 +110,7 @@ export function SharingSectionView({
   refusal = null,
   saving = false,
   preview,
+  countsCopies = COUNTS_COPIES,
   viewerOpen,
   termsOpen,
   onSwitch,
@@ -163,13 +167,15 @@ export function SharingSectionView({
           />
         ) : null}
         {/* The one thing that leaves for us whatever the switches say: the update
-            check's active mark (docs/sharing.md, "The update check's active mark"). */}
-        <p
-          data-sharing-update-check
-          style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
-        >
-          {m.settingsSharingUpdateCheck()}
-        </p>
+            check's active mark (docs/sharing.md, "The update check's active mark"), when the server counts. */}
+        {countsCopies && (
+          <p
+            data-sharing-update-check
+            style={{ margin: 0, fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
+          >
+            {m.settingsSharingUpdateCheck()}
+          </p>
+        )}
         {isPublished(PRIVACY_POLICY_PAGE) && (
           <div data-sharing-privacy>
             <Button

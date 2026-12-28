@@ -283,6 +283,8 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
           invoke("inf:game:fresh-choices", repoId, ask),
         ),
       look: (path) => readableRequest("inf:game:look", () => invoke("inf:game:look", path)),
+      lookArt: (path) =>
+        readableRequest("inf:game:look-art", () => invoke("inf:game:look-art", path)),
       picture: (repoId, file) => invoke("inf:game:picture", repoId, file),
       diaries: () => invoke("inf:game:diaries"),
       diaryPicture: (taskId, id) => invoke("inf:game:diary-picture", taskId, id),
@@ -967,6 +969,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
       check: (pageId) => invoke("inf:story:check", pageId),
       sort: (pageId) => invoke("inf:story:sort", pageId),
+      taste: (ask) => invoke("inf:story:taste", ask),
       sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
       writer: () => invoke("inf:story:writer:get"),
       setWriter: (model) => invoke("inf:story:writer:set", model),

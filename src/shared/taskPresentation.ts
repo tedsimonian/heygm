@@ -196,7 +196,7 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
     // Only the typed fact that the card settles with a merge names the merge.
     return reading(
       "waiting",
-      task.waitingCardMerges ? "Waiting for your merge" : "A decision card is ready",
+      task.waitingCardMerges ? "Ready to add to the game" : "A decision card is ready",
     );
   }
   // A step whose card is held on its waits comes up by itself: Queued, with what brings it up.

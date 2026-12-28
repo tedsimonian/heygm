@@ -99,8 +99,11 @@ export function WordCard({
       if (!root.current?.contains(event.target as Node)) onClose();
     };
     // The word moves away from under its card when the page scrolls; the card's own scroll does not count.
+    // Nor does one that ended as the card opened: the browser tells of it a frame later, the word still in place.
     const onScroll = (event: Event) => {
-      if (!root.current?.contains(event.target as Node)) onClose();
+      if (root.current?.contains(event.target as Node)) return;
+      const word = opener?.getBoundingClientRect();
+      if (word?.left !== box.left || word.top !== box.top) onClose();
     };
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("pointerdown", onDown, true);
@@ -112,7 +115,7 @@ export function WordCard({
       window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", onClose);
     };
-  }, [onClose, opener]);
+  }, [onClose, opener, box]);
 
   return createPortal(
     <div

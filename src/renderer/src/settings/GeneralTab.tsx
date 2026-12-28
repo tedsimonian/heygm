@@ -704,25 +704,6 @@ export function GeneralTab() {
             }
           />
         )}
-        {/* Only a Mac has a Dock (design skill readme, "Linux desktop conventions"). */}
-        {!remote && thisDesktop().dock && (
-          <SettingRow
-            id="show-in-dock"
-            error={presenceField === "showInDock" ? presenceSave.error : null}
-            title={m.settingsGeneralShowInDock()}
-            description={null}
-            control={
-              <Switch
-                aria-label={m.settingsGeneralShowInDock()}
-                checked={presence?.showInDock ?? true}
-                disabled={!presence || presenceSave.saving}
-                onChange={(checked) =>
-                  presence && savePresence({ ...presence, showInDock: checked }, "showInDock")
-                }
-              />
-            }
-          />
-        )}
         <SettingRow
           id="notifications"
           error={notificationSave.error}

@@ -63,9 +63,8 @@ test("loads every typeface the window names under its own font policy", async ()
   expect(faces.filter((face) => face.status !== "loaded")).toEqual([]);
 });
 
-// Intent: the 40% default wash tints only a shown Mac window's material; a
-// hidden window and every other platform keep painting the opaque void.
-test("paints the opaque void under the 40% default wash in a window not marked translucent", async () => {
+// Intent: the window is opaque on every desktop, so it looks the same on all of them.
+test("paints the opaque void", async () => {
   await expectOpaqueVoid(launched.page);
 });
 
@@ -213,6 +212,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "feed",
     "files",
     "forges",
+    "game",
     "integrations",
     "keyboard",
     "knowledge",
@@ -220,6 +220,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "localYes",
     "models",
     "observe",
+    "playtest",
     "plugins",
     "policy",
     "presence",
@@ -231,6 +232,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "secrets",
     "settings",
     "star",
+    "story",
     "task",
     "tasks",
     "update",

@@ -884,7 +884,7 @@ export async function startApp(
       // A desktop with no menu bar has no app menu either: the window takes
       // the menu's keys itself (./keyboard.ts) and Settings is the top bar's
       // gear, so no window carries Electron's default menu or its keys.
-      if (desktop.windowControls === "app") Menu.setApplicationMenu(null);
+      if (!desktop.menuBar) Menu.setApplicationMenu(null);
       installCsp(session.defaultSession, rendererSource);
       // The frame realm's lib this build made (out/frame-lib, beside
       // out/main), which the shell serves its own frames and the first mate

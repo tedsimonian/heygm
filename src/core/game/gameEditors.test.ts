@@ -100,6 +100,24 @@ describe("GameEditors", () => {
     expect(read("data/powers.json")).toBe(POWERS.replace('"damage": 10', '"damage": 14'));
   });
 
+  it("writes into a data script, for a game that opens by a double-click", async () => {
+    const { editors, read, put } = setUp();
+    const script = `globalThis.POWERS = ${POWERS.trim()};\n`;
+    put("data/powers.data.js", script);
+    put(
+      ".heygm/editors/powers.json",
+      JSON.stringify({ ...EDITOR, data: { powers: "data/powers.data.js" } }),
+    );
+    const { saved, view } = await editors.save({
+      repoId: "r1",
+      id: "powers",
+      edits: [{ at: ["powers", "0", "damage"], was: 10, now: 14 }],
+    });
+    expect(saved).toBe(true);
+    expect(view.problems).toEqual([]);
+    expect(read("data/powers.data.js")).toBe(script.replace('"damage": 10', '"damage": 14'));
+  });
+
   it("changes nothing when the game's file moved under the person", async () => {
     const { read, put, damage } = setUp();
     put("data/powers.json", POWERS.replace("10", "99"));

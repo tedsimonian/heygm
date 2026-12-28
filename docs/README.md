@@ -51,6 +51,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
 - `vocabulary.md`: the code side of the plain-language words; the rule and table are the design skill's `copy/Vocabulary.prompt.md`.
 - `i18n.md`: the language fact, the message catalog, the shipped languages and translating every new word in the same change.
+- `releases.md`: how a merge becomes a version, notes and installers for Windows, Mac and Linux, the switch that holds the installers, and feature branches.
 - `contract.md`: the published contract `contract.json`, its version rule and the scripted client.
 - `heygm-rename.md`: the names the rename from Firstmate 3000 writes and still reads, and the old-name ledger.
 - `saved-data-compatibility.md`: where state lives for each build, and how saved data stays readable across versions.
@@ -117,7 +118,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `first-launch.md`: the first launch.
 - `game-editors.md`: the screens for a game's own systems, such as its powers or its skill tree: the parts, the edits and who hears of them.
 - `game-path.md`: the path from an idea to a released game, its questions, the engine step and the files it keeps.
-- `translucent-window.md`: the translucent window and what stays opaque.
 - `fonts.md`: the font choice and how it reaches every view and frame.
 - `themes.md`: color themes, how six colors become every token with readability floors, and how a theme reaches the window and its frames.
 - `ambient-music.md`: the ambient music, its composer and player.
@@ -187,6 +187,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
+- `mac-app.md`: the Mac app without an Apple account, and the switch that turns its installer on.
 - `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.

@@ -60,7 +60,7 @@ describe("the Update channel row under a policy that locks it", () => {
       channelLock: { sources: [PROFILE], cask: "heygm@alpha" },
     });
     expect(text(html)).toBe(
-      `Update channel ${m.settingsPolicyUpdateChannelAlpha()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCask({ cask: "heygm@alpha" })} Alpha`,
+      `Update channel ${m.settingsPolicyUpdateChannelAlpha()} ${m.settingsPolicyLockedFrom({ sources: m.settingsPolicySourceProfile() })} ${m.settingsUpdateChannelCask({ cask: "heygm@alpha" })} Beta`,
     );
   });
 
