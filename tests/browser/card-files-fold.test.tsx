@@ -167,7 +167,7 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   expect(count().getAttribute("data-card-files-save-state")).toBe("idle");
 
   // Section: a revision whose body would scroll beside those rows folds its files to the counting row alone, naming them all.
-  bridge.push("inf:cards", [{ ...revised, body: `<p>${PARAGRAPH}</p>`.repeat(8) }]);
+  bridge.push("inf:cards", [{ ...revised, body: `<p>${PARAGRAPH.repeat(8)}</p>` }]);
   await expect
     .poll(() => shown("[data-card-files]")?.getAttribute("data-card-files"))
     .toBe("named");

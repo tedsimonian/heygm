@@ -1192,7 +1192,7 @@ function BatchGapPicker({
       onChange={(event) =>
         onChange(event.target.value === NO_GAP ? null : Number(event.target.value))
       }
-      style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+      style={FIRSTMATE_SELECT_STYLE}
     >
       <option value={NO_GAP}>{BATCH_GAP_WORDS.label(null)}</option>
       {choices.map((choice) => (
@@ -1316,7 +1316,7 @@ function ForgeAccountField({
           data-forge-account=""
           value={current}
           onChange={(event) => onPatch({ forgeAccount: event.target.value })}
-          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+          style={FIRSTMATE_SELECT_STYLE}
         >
           {repo.forgeAccount && !accounts.some((entry) => entry.user === repo.forgeAccount) && (
             <option value={repo.forgeAccount}>{m.settingsProjectsForgeAccountSignedOut()}</option>

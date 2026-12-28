@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>настройки · %1$ld значение</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>few</key>
-      <string>настройки · %1$ld значения</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>many</key>
-      <string>настройки · %1$ld значений</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>other</key>
-      <string>настройки · %1$ld значения</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1681,6 +1681,46 @@
       <string>%1$ld строк</string>
       <key>other</key>
       <string>%1$ld строки</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld помощник</string>
+      <key>few</key>
+      <string>%2$@, %1$ld помощника</string>
+      <key>many</key>
+      <string>%2$@, %1$ld помощников</string>
+      <key>other</key>
+      <string>%2$@, %1$ld помощника</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Показать %1$ld</string>
+      <key>few</key>
+      <string>Показать все %1$ld</string>
+      <key>many</key>
+      <string>Показать все %1$ld</string>
+      <key>other</key>
+      <string>Показать все %1$ld</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -1754,13 +1794,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.</string>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.</string>
       <key>few</key>
-      <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
       <key>many</key>
-      <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
       <key>other</key>
-      <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
     </dict>
   </dict>
   <key>devicesCarryStayed</key>
@@ -4034,13 +4074,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункт для исправления; приложение отправило его члену экипажа.</string>
+      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункт для исправления; приложение отправило его помощнику.</string>
       <key>few</key>
-      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункта для исправления; приложение отправило их члену экипажа.</string>
+      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункта для исправления; приложение отправило их помощнику.</string>
       <key>many</key>
-      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пунктов для исправления; приложение отправило их члену экипажа.</string>
+      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пунктов для исправления; приложение отправило их помощнику.</string>
       <key>other</key>
-      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункта для исправления; приложение отправило их члену экипажа.</string>
+      <string>Раунд ревью %3$@ на версии %2$@ нашёл %1$ld пункта для исправления; приложение отправило их помощнику.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -4294,13 +4334,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>оставшиеся файлы удалены: %1$ld объект, оставленный членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: %1$ld объект, оставленный помощником, %2$@</string>
       <key>few</key>
-      <string>оставшиеся файлы удалены: %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: %1$ld объекта, оставленных помощником, %2$@</string>
       <key>many</key>
-      <string>оставшиеся файлы удалены: %1$ld объектов, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: %1$ld объектов, оставленных помощником, %2$@</string>
       <key>other</key>
-      <string>оставшиеся файлы удалены: %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: %1$ld объекта, оставленных помощником, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -4314,13 +4354,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объект, оставленный членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объект, оставленный помощником, %2$@</string>
       <key>few</key>
-      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объекта, оставленных помощником, %2$@</string>
       <key>many</key>
-      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объектов, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объектов, оставленных помощником, %2$@</string>
       <key>other</key>
-      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>оставшиеся файлы удалены: папка свидетельств и ещё %1$ld объекта, оставленных помощником, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5594,13 +5634,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Компьютер GM. GM и экипаж на каждом компьютере попадают в %2$@ через этот вход.</string>
+      <string>Компьютер GM. GM и помощники на каждом компьютере попадают в %2$@ через этот вход.</string>
       <key>few</key>
-      <string>Компьютер GM. GM и экипаж на каждом компьютере попадают в %2$@ через эти входы.</string>
+      <string>Компьютер GM. GM и помощники на каждом компьютере попадают в %2$@ через эти входы.</string>
       <key>many</key>
-      <string>Компьютер GM. GM и экипаж на каждом компьютере попадают в %2$@ через эти входы.</string>
+      <string>Компьютер GM. GM и помощники на каждом компьютере попадают в %2$@ через эти входы.</string>
       <key>other</key>
-      <string>Компьютер GM. GM и экипаж на каждом компьютере попадают в %2$@ через эти входы.</string>
+      <string>Компьютер GM. GM и помощники на каждом компьютере попадают в %2$@ через эти входы.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6254,13 +6294,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Вид %2$@ показывает %1$ld число, и пиковый размер экипажа всегда идёт первым. Нажмите на число на изображении, чтобы изменить его.</string>
+      <string>Вид %2$@ показывает %1$ld число, и пиковый число помощников всегда идёт первым. Нажмите на число на изображении, чтобы изменить его.</string>
       <key>few</key>
-      <string>Вид %2$@ показывает %1$ld числа, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
+      <string>Вид %2$@ показывает %1$ld числа, и пиковый число помощников всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
       <key>many</key>
-      <string>Вид %2$@ показывает %1$ld чисел, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
+      <string>Вид %2$@ показывает %1$ld чисел, и пиковый число помощников всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
       <key>other</key>
-      <string>Вид %2$@ показывает %1$ld числа, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
+      <string>Вид %2$@ показывает %1$ld числа, и пиковый число помощников всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6481,6 +6521,46 @@
       <string>Пока %1$ld голосов. Проголосуйте, чтобы увидеть, как они разделились.</string>
       <key>other</key>
       <string>Пока %1$ld голоса. Проголосуйте, чтобы увидеть, как они разделились.</string>
+    </dict>
+  </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ждут вас: %1$ld</string>
+      <key>few</key>
+      <string>Ждут вас: %1$ld</string>
+      <key>many</key>
+      <string>Ждут вас: %1$ld</string>
+      <key>other</key>
+      <string>Ждут вас: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Проблемы: %1$ld</string>
+      <key>few</key>
+      <string>Проблемы: %1$ld</string>
+      <key>many</key>
+      <string>Проблемы: %1$ld</string>
+      <key>other</key>
+      <string>Проблемы: %1$ld</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>
@@ -6894,13 +6974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>папка свидетельств и ещё %1$ld объект, оставленный членом экипажа, %2$@</string>
+      <string>папка свидетельств и ещё %1$ld объект, оставленный помощником, %2$@</string>
       <key>few</key>
-      <string>папка свидетельств и ещё %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>папка свидетельств и ещё %1$ld объекта, оставленных помощником, %2$@</string>
       <key>many</key>
-      <string>папка свидетельств и ещё %1$ld объектов, оставленных членом экипажа, %2$@</string>
+      <string>папка свидетельств и ещё %1$ld объектов, оставленных помощником, %2$@</string>
       <key>other</key>
-      <string>папка свидетельств и ещё %1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>папка свидетельств и ещё %1$ld объекта, оставленных помощником, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6914,13 +6994,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld объект, оставленный членом экипажа, %2$@</string>
+      <string>%1$ld объект, оставленный помощником, %2$@</string>
       <key>few</key>
-      <string>%1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>%1$ld объекта, оставленных помощником, %2$@</string>
       <key>many</key>
-      <string>%1$ld объектов, оставленных членом экипажа, %2$@</string>
+      <string>%1$ld объектов, оставленных помощником, %2$@</string>
       <key>other</key>
-      <string>%1$ld объекта, оставленных членом экипажа, %2$@</string>
+      <string>%1$ld объекта, оставленных помощником, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

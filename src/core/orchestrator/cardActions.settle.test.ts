@@ -82,7 +82,7 @@ describe("CrewSupervisor", () => {
       actor: "captain",
     });
     expect(settleLines(tasks, taskId)).toEqual([
-      "Merging once its crewmate finishes what it is doing",
+      "Merging once its helper finishes what it is doing",
     ]);
 
     crewmate.finishPrompt();
@@ -146,7 +146,7 @@ describe("CrewSupervisor", () => {
     expect(h.tasks.get(h.taskId)?.pendingSettle).toBeNull();
     // The captain's Activity line says why in plain words, never the task or a mode token.
     expect(settleLines(h.tasks, h.taskId).at(-1)).toBe(
-      cannotMergeText("how it merges changed while its crewmate was working"),
+      cannotMergeText("how it merges changed while its helper was working"),
     );
     h.crewmate.finishPrompt();
     await tick();

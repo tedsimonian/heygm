@@ -15,7 +15,9 @@ import type { RepoView } from "@shared/repos";
 import type { RequiredAction } from "@shared/requiredActions";
 import { KINDS_BY_DELIVERABLE } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
+import { WORK_AREA_RULE, workAreaOf } from "@shared/workAreas";
 import { zodRefusal } from "@shared/zodRefusal";
+import { waitsForRound } from "../game/gameRounds";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import { isWorkWait } from "./sideEffectMoment";
@@ -122,6 +124,22 @@ export function missingKindRefusal(
   return unnamed
     ? // i18n-exempt: served only to the model that declares the chain
       `part ${unnamed.id} names no kind. Give each part the kind of what it delivers: ${KIND_WORDS}.`
+    : undefined;
+}
+
+/**
+ * Why a new card's part of a game names no area, or undefined: with none it
+ * would stand with the plan, so every part of a game would stand in one place
+ * (`../orchestrator/namedArea.ts`). Checked on a new card only, as its kind is.
+ */
+export function missingPartAreaRefusal(
+  parts: readonly Pick<PlanPart, "id" | "area" | "repo">[],
+  inGame: (part: Pick<PlanPart, "repo">) => boolean,
+): string | undefined {
+  const unnamed = parts.find((part) => !workAreaOf(part.area) && inGame(part));
+  return unnamed
+    ? // i18n-exempt: served only to the model that declares the chain
+      `part ${unnamed.id} names no area. ${WORK_AREA_RULE}`
     : undefined;
 }
 
@@ -523,7 +541,8 @@ export type PlanPartFiling = {
   blockedBy: string[];
   /** A part that waits for an outside event is filed gated until the event's rule names it. */
   gate?: TaskGate;
-  startPolicy: "when-ready";
+  /** A game's next round waits for the person's yes (`waitsForRound`). */
+  startPolicy: "when-ready" | "on-request";
   shape: {
     basis: string;
     kind: PlanPartKind;
@@ -563,6 +582,8 @@ export type StartPlanDeps = {
   tasks: TaskService;
   repos: Repos;
   events?: Deps["events"];
+  /** Whether a project is a game, whose rounds start one at a time. */
+  isGame?: (repoId: string) => boolean;
   /** Files one part inside start_plan's write, with no feed line or sweep of its own. */
   file(input: PlanPartFiling): TaskRecord;
 };
@@ -706,11 +727,14 @@ export function startPlan(
             ...(part.waits_for
               ? { gate: { kind: "at-time" as const, reason: part.waits_for.why } }
               : {}),
-            startPolicy: "when-ready",
+            startPolicy: waitsForRound(part, resolved.parts, !!repoId && !!deps.isGame?.(repoId))
+              ? "on-request"
+              : "when-ready",
             shape: {
               basis: planId,
               // A part saved before kinds were asked for builds.
               kind: part.kind ?? "implement",
+              ...(part.area ? { area: part.area } : {}),
               ...(merged.length ? { needs_merge: merged } : {}),
               ...(part.moment === "tag" ? sideEffectTagShape(part) : {}),
             },

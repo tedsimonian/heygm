@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import type { Locator, Page } from "@playwright/test";
+import { type ElectronApplication, expect, type Locator, type Page } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { type AppDatabase, openDatabase } from "../../src/core/storage/db";
 import { recordToolSpend } from "../../src/core/storage/toolSpends";
@@ -25,6 +25,19 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "../../src/shared/usageWrapped";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { starterFor } from "./starters";
+import { focusOn, pressKey, runFromSearch, untilFocused } from "./windowKeys";
+
+/** Opens Settings → Usage, which lands on the unit switch, with every number open under this week's. */
+export async function openUsageNumbers(app: ElectronApplication, page: Page): Promise<void> {
+  await runFromSearch(app, page, "settings.usage");
+  const unit = page.locator("[data-usage-unit] input:checked");
+  await untilFocused(unit);
+  const all = page.locator("[data-usage-all]");
+  await expect(all).toBeVisible();
+  if ((await all.getAttribute("open")) === null) await pressKey(all.locator("> summary"), "Enter");
+  await expect(all).toHaveAttribute("open", "");
+  await focusOn(unit);
+}
 
 /**
  * Settings → Usage (docs/usage.md) by its hooks, never its words: the unit

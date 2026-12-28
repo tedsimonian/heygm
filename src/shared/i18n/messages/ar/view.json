@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "تُحدَّث هذه النسخة على الحاسوب نفسه، لا عن بُعد.",
   "viewHomeUpdateButton": "تحديث {name}",
   "viewHomeUpdateConfirmJobs": "المهام في الخلفية التي تتوقف عند إعادة التشغيل: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "لا يشغّل أي فرد من الطاقم عملًا هناك الآن.",
+  "viewHomeUpdateConfirmNoTasks": "لا يشغّل أي مساعد عملًا هناك الآن.",
   "viewHomeUpdateConfirmNoUndo": "إذا لم تبدأ النسخة الجديدة، يجب أن يكون أحد عند {name}. لا يمكن التراجع من هنا.",
   "viewHomeUpdateConfirmTasks": "ينتهي العمل الجاري أولًا، ثم يستمر بعد إعادة التشغيل: {tasks}.",
   "viewHomeUpdateConfirmTitle": "تحديث {name} إلى {version}؟",

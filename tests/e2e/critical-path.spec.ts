@@ -6,6 +6,8 @@ import { scratchDir } from "../helpers/scratchDirs";
 import {
   chooseWhereFirstMateLives,
   committedStageGreeting,
+  firstGame,
+  justTalkFromStart,
   putAwayFirstCrewmateNote,
 } from "./firstLaunch";
 import { cardBody } from "./frames";
@@ -101,7 +103,6 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       const aside = gate.locator("[data-connect-aside]");
       await aside.locator("input[type='password']").fill("xai-critical-path");
       await aside.getByRole("button", { name: "Submit" }).click();
-      await expect(input).toBeEnabled();
       await committedStageGreeting(page);
       // Signing in asks no model anything; the first turn is the person's.
       expect(mockProvider.requests()).toBe(0);
@@ -134,7 +135,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       expect(git(projectDir, "branch", "--show-current")).toBe("main");
       await windowShot(page, picture("3-project"));
       await page.getByRole("button", { name: "Back", exact: true }).click();
-      await expect(input).toBeVisible();
+      await expect(firstGame(page)).toBeVisible();
       // Adding a project wakes no model.
       expect(mockProvider.requests()).toBe(0);
     });
@@ -145,8 +146,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       const finishWitness = await watchFirstCrewmateDismissal(app, page);
       let key: string;
       try {
-        await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-        await input.press("Enter");
+        await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${title}`);
         key = await taskKey(page, title);
         await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
         // A new person's first crewmate brings its once-only note.

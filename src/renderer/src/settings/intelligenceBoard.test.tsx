@@ -206,7 +206,7 @@ describe("Firstmate account picker", () => {
     );
     expect(html).toContain("GM model and account");
     expect(html).toContain("and the Codex account it answers on");
-    expect(html).toContain("crew work keeps its own preferred account");
+    expect(html).toContain("helper work keeps its own preferred account");
     expect(html).toContain("a change applies at the next idle moment");
   });
 

@@ -6,6 +6,7 @@ import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { AUTOMATIC_WORD } from "@shared/placement";
 import { signInPlace } from "@shared/signIns";
+import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { describe, expect, it, vi } from "vitest";
 import {
   crewCard,
@@ -871,7 +872,7 @@ describe("FirstmateAgent", () => {
     });
     expect(decodeContext(f.agent.buildContextBlock()).introduction).toMatchObject({
       surface: "stage",
-      title: "What should we work on first?",
+      title: STAGE_GREETING_TITLE,
       already_created: true,
     });
     // Restore the welcome card record for the reply check below.

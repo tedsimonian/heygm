@@ -1,36 +1,26 @@
 import { useSyncExternalStore } from "react";
 import consoleFar from "./console-far.webp";
 import consoleGm from "./console-gm.webp";
-import matFar from "./mat-far.webp";
-import matNear from "./mat-near.webp";
-import places from "./places.json";
 import shells from "./shells.webp";
-import tableRest from "./table-rest.webp";
-import tableWork from "./table-work.webp";
+import slotsRest from "./slots-rest.webp";
+import slotsWork from "./slots-work.webp";
+import trayRest from "./tray-rest.webp";
+import trayWork from "./tray-work.webp";
 
-// The table's pictures, all drawn for HeyGM in Blender (./README.md). A
-// picture laid over the whole table carries where it was cut from, in the
-// camera's 1440 px width (../camera.ts).
+// The table's pictures, all drawn for HeyGM in Blender (./README.md).
 
 const FILES = {
   shells,
   "console-gm": consoleGm,
   "console-far": consoleFar,
-  "table-rest": tableRest,
-  "table-work": tableWork,
-  "mat-far": matFar,
-  "mat-near": matNear,
+  "slots-rest": slotsRest,
+  "slots-work": slotsWork,
+  "tray-rest": trayRest,
+  "tray-work": trayWork,
 } as const;
 export type PictureName = keyof typeof FILES;
-export type Picture = {
-  image: HTMLImageElement;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-};
+export type Picture = { image: HTMLImageElement };
 
-const PLACES: Partial<Record<PictureName, readonly number[]>> = places;
 const loaded = new Map<PictureName, Picture>();
 let arrived = 0;
 const listeners = new Set<() => void>();
@@ -44,8 +34,7 @@ export function picture(name: PictureName): Picture {
     for (const listener of listeners) listener();
   });
   image.src = FILES[name];
-  const [x = 0, y = 0, width = 0, height = 0] = PLACES[name] ?? [];
-  const made = { image, x, y, width, height };
+  const made = { image };
   loaded.set(name, made);
   return made;
 }

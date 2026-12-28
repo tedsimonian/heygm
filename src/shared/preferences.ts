@@ -412,6 +412,8 @@ export const layoutSchema = z.strictObject({
   focusedProjectId: z.string().min(1).max(64).optional(),
   /** The projects each panel shows in; a panel with no entry is on All projects. */
   panelProjects: panelProjectsSchema.optional(),
+  /** Finished work comes forward as cards; absent, it waits in Finished until pressed. */
+  newsAsCards: z.literal(true).optional(),
 });
 export type Layout = z.infer<typeof layoutSchema>;
 
@@ -472,8 +474,15 @@ export const DEFAULT_SHELL_PREFERENCES: ShellPreferences = {
   panels: DEFAULT_PERSONAL_PANELS,
 };
 
+/**
+ * The app's own lists that stay off the rails until the person keeps them
+ * open (Settings, "Keep a list open"): All work holds what the first two say,
+ * and Settings, Automatic jobs, what the third does.
+ */
+export const QUIET_PANELS: readonly string[] = ["activity", "now", "automation"];
+
 export function isPanelHidden(layout: Layout, panelId: string): boolean {
-  return layout.hiddenPanels[panelId] === true;
+  return layout.hiddenPanels[panelId] ?? QUIET_PANELS.includes(panelId);
 }
 
 /**

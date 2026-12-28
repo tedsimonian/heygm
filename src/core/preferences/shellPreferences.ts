@@ -152,12 +152,10 @@ export class ShellPreferencesService {
 
   /** Keeps a panel off its rail (`true`) or lets its own data decide again. */
   setPanelHidden(panelId: string, hidden: boolean): Layout {
-    return this.updateLayout((layout) => {
-      const hiddenPanels = { ...layout.hiddenPanels };
-      if (hidden) hiddenPanels[panelId] = true;
-      else delete hiddenPanels[panelId];
-      return { ...layout, hiddenPanels };
-    });
+    return this.updateLayout((layout) => ({
+      ...layout,
+      hiddenPanels: { ...layout.hiddenPanels, [panelId]: hidden },
+    }));
   }
 
   /**

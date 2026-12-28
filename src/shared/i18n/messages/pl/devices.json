@@ -344,7 +344,7 @@
   "devicesPressJobRemove": "Zapomnieć można tylko proces, którego usuwanie nie zostało ukończone. Ten po prostu usuń.",
   "devicesPressNoCopies": "Twój GM nie może teraz przechowywać kopii na innym komputerze.",
   "devicesPressNothing": "Nic nie zostało zmienione",
-  "devicesPressSchedulerOff": "Ciężkie uruchomienia twojej załogi będą tam ruszać od razu, zamiast czekać na swoją kolej.",
+  "devicesPressSchedulerOff": "Ciężkie uruchomienia twoich pomocników będą tam ruszać od razu, zamiast czekać na swoją kolej.",
   "devicesPressSchedulerOnTitle": "Włączyć Planistę zasobów systemowych na urządzeniu {device}?",
   "devicesReachAskAgain": "Potem poproś ponownie.",
   "devicesReachCheck": "Sprawdź jego adres i to, czy jest włączony. Oba komputery muszą być w tej samej sieci lub sieci prywatnej, takiej jak Tailscale.",

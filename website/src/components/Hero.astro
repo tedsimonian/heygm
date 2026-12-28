@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { coffeeUrl, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
+import Heart from './Heart.astro';
 import Logo from './Logo.astro';
 import { pictures, steps } from '../look';
 import { downloads } from '../releases';
@@ -229,7 +230,7 @@ const questions = ['code', 'free', 'kind', 'where', ...(ready ? [] : ['when']), 
 			<a href={`${repoUrl}/blob/main/LICENSE`}>{t('foot.license')}</a>
 		</nav>
 		<p class="by">
-			<span>{t('foot.by')}<svg viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" /></svg></span>
+			<span>{t('foot.by')}<Heart /></span>
 			{coffeeUrl && <a class="coffee" href={coffeeUrl}>{t('foot.coffee')}</a>}
 			<a href={to('about/credits/')}>{t('foot.base')}</a>
 		</p>
@@ -795,12 +796,8 @@ const questions = ['code', 'free', 'kind', 'where', ...(ready ? [] : ['when']), 
 		margin: 0;
 		font-size: calc(1rem * var(--type-scale));
 	}
-	.by svg {
-		display: inline-block;
-		width: 1.1em;
+	.by :global(svg) {
 		margin-inline-start: 0.5em;
-		vertical-align: -0.1em;
-		fill: #e8432f;
 	}
 	.by a,
 	footer nav a {

@@ -23,6 +23,7 @@ import { hostLineShown } from "@shared/threadLines";
 import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import {
   type CSSProperties,
+  createContext,
   type MouseEvent,
   type ReactNode,
   useCallback,
@@ -43,6 +44,8 @@ import { useTypingMark } from "../app/typingMarkState";
 import { VoiceNotice } from "../app/VoiceNotice";
 import { replyDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
+import { helperOf } from "../character/cartridge/helperOf";
+import { useBoardTasks } from "../character/crew/useCrewBoard";
 import { prefersReducedMotion } from "../character/reducedMotion";
 import { Button, focusWithRing, IconButton, type ImageAttachment, MicroLabel } from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
@@ -137,21 +140,29 @@ const WHO: Record<CardMessageWho, { label: string; color: string }> = {
  */
 const ROW_COLUMNS = "minmax(34px, max-content) minmax(0,1fr)";
 
+/** What the helper on the thread's task is called, so its lines say "art guy" (`helperOf`). */
+export const HelperContext = createContext<string | undefined>(undefined);
+
+function useHelper(card: Pick<Card, "taskId">): string | undefined {
+  const tasks = useBoardTasks();
+  return helperOf(card.taskId ? tasks.find((row) => row.id === card.taskId) : undefined);
+}
+
 /**
  * A row's who, carrying every who of the language in a hidden `::after`
  * (`cardThread.css`) that sizes its column. Generated content stays out of
  * the row's text, so a find, a copy or a read of the row sees one who.
  */
 function WhoCell({ who, color }: { who: CardMessageWho; color: string }) {
+  const helper = useContext(HelperContext);
+  const names = { ...THREAD_WHO_LABELS, ...(helper ? { crewmate: helper } : {}) };
   return (
     <span
       data-thread-who=""
-      data-thread-who-sizes={Object.values(WHO)
-        .map((each) => each.label)
-        .join("\n")}
+      data-thread-who-sizes={Object.values(names).join("\n")}
       style={{ fontFamily: "var(--font-mono)", fontSize: "var(--text-xs)", color, paddingTop: 1 }}
     >
-      {WHO[who].label}
+      {names[who]}
     </span>
   );
 }
@@ -222,8 +233,9 @@ const fieldIn = (from: Element, cardId: string) =>
  * at the right edge of the card's choices, after the default, wherever they
  * sit (INF-9039), or alone at the right edge of a row under a thread's field
  * with no choices under it. It never closes the card and takes no number
- * key; it shows ⏎, which does the same from the field, and lights once there is something
- * to send. With nothing to send it puts the caret in the field. While notes
+ * key; its hover label names ⏎, which does the same from the field, and it lights once there is
+ * something to send, reading Send. With nothing to send it puts the caret in the field. While
+ * focus rests on a question of the body it shows the key that sends from there. While notes
  * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
  * named; the notes and the field's words still leave as one reply.
  */
@@ -297,7 +309,16 @@ export function ChatButton({
         if (lit) void sendReply(cardId, collect);
       }}
     >
-      {naming ? sendNotesLabel(notes.length) : m.cardChat()}
+      {naming ? sendNotesLabel(notes.length) : lit ? m.gameSend() : m.cardChat()}
+      {asking && !naming && (
+        <span
+          data-card-chat-key=""
+          aria-hidden="true"
+          style={{ marginInlineStart: "var(--space-2)", color: "var(--fg-3)" }}
+        >
+          {questionSendKeyLabel(thisDesktop().keys)}
+        </span>
+      )}
     </Button>
   );
 }
@@ -763,6 +784,7 @@ export function ThreadCue({
   const notes = useShellStore((s) => s.replyNotes[cardId] ?? NO_NOTES);
   const waiting = useThreadWait(card);
   const doing = useReplyDoing(card, messages, working === true);
+  const helper = useHelper(card);
   const keys = useCommandKeys("cards.thread");
   if (!messages.length && notes.length)
     return (
@@ -781,6 +803,7 @@ export function ThreadCue({
       messages={messages}
       working={working}
       doing={doing}
+      helper={helper}
       waiting={waiting}
       keyShortcuts={keys["aria-keyshortcuts"]}
       onOpen={onOpen}
@@ -802,6 +825,7 @@ export function LatestLine({
   messages,
   working = false,
   doing,
+  helper,
   waiting,
   keyShortcuts,
   onOpen,
@@ -811,6 +835,8 @@ export function LatestLine({
   working?: boolean;
   /** What the crewmate is doing on the reply while it works (`useReplyDoing`). */
   doing?: string | undefined;
+  /** What the helper on the task is called, when its work has a kind (`helperOf`). */
+  helper?: string | undefined;
   /** The waiting line; `working` wins while a turn runs. */
   waiting?: ThreadWaitLine;
   /** Every key of the command that does the same, for assistive technology. */
@@ -831,7 +857,7 @@ export function LatestLine({
       onClick={(event) => onOpen(byKey(event))}
     >
       <span data-thread-cue-who="" style={{ color: who.color }}>
-        {waitingText === undefined ? who.label : ""}
+        {waitingText !== undefined ? "" : last.who === "crewmate" && helper ? helper : who.label}
       </span>
       <span
         data-thread-cue-said=""
@@ -861,18 +887,21 @@ export function LiveMessageList({
   const waiting = useThreadWait(card);
   const notes = useShellStore((s) => (card.id ? (s.replyNotes[card.id] ?? NO_NOTES) : NO_NOTES));
   const doing = useReplyDoing(card, messages, working === true);
+  const helper = useHelper(card);
   return (
-    <MessageList
-      messages={messages}
-      pending={card.id ? <QueuedNotes cardId={card.id} /> : undefined}
-      pendingCount={notes.length}
-      working={working}
-      doing={doing}
-      waiting={waiting}
-      ended={card.ended && card.id ? <EndedLine card={{ ...card, id: card.id }} /> : undefined}
-      endedAt={card.ended?.at}
-      status={card.offerId ?? card.id ?? ""}
-    />
+    <HelperContext value={helper}>
+      <MessageList
+        messages={messages}
+        pending={card.id ? <QueuedNotes cardId={card.id} /> : undefined}
+        pendingCount={notes.length}
+        working={working}
+        doing={doing}
+        waiting={waiting}
+        ended={card.ended && card.id ? <EndedLine card={{ ...card, id: card.id }} /> : undefined}
+        endedAt={card.ended?.at}
+        status={card.offerId ?? card.id ?? ""}
+      />
+    </HelperContext>
   );
 }
 

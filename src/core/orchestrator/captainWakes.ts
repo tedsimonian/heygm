@@ -14,7 +14,7 @@ import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 
 import { attachmentWords } from "@shared/attachments";
 import { cardAnswerLines, REPLY_SETTINGS_HEAD } from "@shared/cardAnswerLines";
-import { DECLINE_ACTION_ID, NOTE_GOT_IT_LABEL } from "@shared/cardLeave";
+import { DECLINE_ACTION_ID, NEW_CHOICES_LABEL, NOTE_GOT_IT_LABEL } from "@shared/cardLeave";
 import {
   type CardAnswer,
   type CardEffect,
@@ -428,6 +428,11 @@ export type CaptainFacts =
 /** What the app's Decline means to the card's author (INF-3108, revised INF-9684). */
 export const DECLINE_WORDS =
   "The captain chose none of the choices on the card; their words, if any, say why. If the subject was settled elsewhere, treat it as settled there, read that work and go on from it without redoing or undoing it; if the question no longer applies, drop it; otherwise go on without these choices, and ask again only with something new.";
+
+/** The same press on a card with several choices, whose button asks for others. */
+// i18n-exempt: a wake served to the first mate or a crewmate, never shown to a person
+export const NEW_CHOICES_WORDS =
+  "The captain wants none of the choices on the card and asks for new ones; their words, if any, say what is missing. Ask the same question again with different choices, unless it was settled elsewhere or no longer applies.";
 
 /** What the first mate hears beside `DECLINE_WORDS` when that Decline dropped a step (INF-7234). */
 // i18n-exempt: a wake served to the first mate, never shown to a person
@@ -1053,7 +1058,10 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
   },
   "card-choice": (facts) => {
     // The app's Decline (INF-3108) is the captain's no to every choice.
-    const declined = facts.choice.id === DECLINE_ACTION_ID ? ` ${DECLINE_WORDS}` : "";
+    const declined =
+      facts.choice.id !== DECLINE_ACTION_ID
+        ? ""
+        : ` ${facts.choice.label === NEW_CHOICES_LABEL ? NEW_CHOICES_WORDS : DECLINE_WORDS}`;
     if (facts.to === "firstmate") {
       const about = `card "${facts.card.title}"${facts.card.id ? ` (${facts.card.id})` : ""}${facts.card.taskId ? ` on task ${facts.card.taskId}` : ""}`;
       return facts.source === "frame"

@@ -1,9 +1,9 @@
-import { showsStageGreeting } from "@shared/firstRun";
-import { memo, useCallback, useRef, useState } from "react";
+import { memo, type RefObject, useCallback, useRef, useState } from "react";
+import { useFirstStart } from "../game/GoOn";
+import { StartHome } from "../game/StartHome";
 import { FirstRunGate } from "./FirstRunGate";
 import { useListening } from "./HomeMate";
 import { useCardUp } from "./LastTurn";
-import { StageGreeting } from "./StageGreeting";
 import { CardLayer } from "./stage/CardLayer";
 import { useShellStore } from "./store";
 
@@ -13,11 +13,15 @@ import { useShellStore } from "./store";
  * it never takes the stage from a card (a card is the host's or the
  * Firstmate's word, and outranks the caption).
  */
-export const HomeScreen = memo(function HomeScreen() {
+export const HomeScreen = memo(function HomeScreen({
+  focusHandled,
+}: {
+  focusHandled: RefObject<number>;
+}) {
   const firstRun = useShellStore((s) => s.firstRun);
   const gateOpen = firstRun?.gateOpen === true;
   const showCards = useCardUp();
-  const greetingShown = showsStageGreeting(firstRun, showCards);
+  const start = useFirstStart();
   // The card layer outlives the stack by the last card's drop (CardLayer's `onEmptied`).
   const [layerUp, setLayerUp] = useState(showCards);
   if (showCards && !layerUp) setLayerUp(true);
@@ -29,8 +33,8 @@ export const HomeScreen = memo(function HomeScreen() {
       data-screen-label={screenLabel}
       style={{ position: "absolute", inset: 0, pointerEvents: showCards ? "auto" : "none" }}
     >
-      {!showCards && !greetingShown && <GateLayer open={gateOpen} />}
-      {greetingShown && <StageGreeting />}
+      {!showCards && start === "no" && <GateLayer open={gateOpen} />}
+      {start === "start" && <StartHome focusHandled={focusHandled} />}
       {(showCards || layerUp) && <CardLayer onEmptied={emptied} />}
     </div>
   );

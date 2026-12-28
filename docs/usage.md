@@ -365,7 +365,13 @@ A number nothing in the record feeds is absent, never 0, a count of none include
 
 Usage's Wrapped button, at the end of the tab's header from the first finished task, the top bar's December door, a first mate card's Open Wrapped and Open Wrapped (`usage.wrapped`) in command search open the Wrapped view in place of the tab (`UsageWrapped.tsx`; the design skill's `components/usage/Wrapped.prompt.md`).
 Each door asks for the view before the tab draws (`wrappedAsk.ts`), so it never waits on the usage summary.
-The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`), the same pixels it shows, copies and saves; nothing is uploaded or posted for the person.
+The computer draws a 1080 x 1350 PNG on a canvas from the read (`wrappedDraw.ts`),
+the same pixels it shows,
+copies and saves,
+in the studio's own look:
+the title font,
+square tiles and heygm.dev at the foot;
+nothing is uploaded or posted for the person.
 Its options are Look (Tiles,
 Year ring,
 Crew table),
@@ -422,6 +428,16 @@ Opening the view keeps that day (`appearance.usageWrappedOpened`, the `usage-wra
 The window learns whether a task ever finished from Usage's own summary (`finishedEver`), read only in December and only until the first one shows.
 The door is hidden while Settings is open, and in a window whose first mate is too old for Wrapped.
 The first mate can answer an ask to see Wrapped with a card whose action opens it (`{ kind: "open", target: "wrapped" }`); a view or phone whose hello does not list `card-open-wrapped` gets the card without that button.
+
+## This week
+
+Usage opens on one question, what the last seven days cost, and answers it before any other number (`UsageGlance.tsx`).
+It shows the week's total beside the seven days before, one bar for each day, where it went by game, by work or by tool, and the one way to spend less that touches the most.
+Each breakdown names its three largest rows and gathers the rest as Everything else, so its rows add up to the week.
+By work needs a home that sorts tasks by cost, and by tool needs one counted tool call; each is offered only then.
+A week nothing priced shows tokens, whatever unit is chosen.
+A week with nothing recorded says so in one line there.
+The unit switch and Wrapped stay above it, and everything under "The tab" waits behind All the numbers.
 
 ## The tab
 
@@ -488,7 +504,14 @@ An open record refreshes after model responses (including a part's), project con
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").
   A turn already past its limit when the response arrives can spend up to one more turn's cost before it stops, and the card says so.
-- The host raises one card, `card-cost-<task>`, which the first mate answers: Allow more raises the task's own limit by one step, the nearest answer above it or its project's or the app's limit, past what it has spent; No limit for this task lifts it; Stop here sends the family's started work to the backlog with its work kept.
+- The host raises one card,
+  `card-cost-<task>`,
+  which the first mate answers:
+  Allow more raises the task's own limit by one step,
+  the nearest answer above it or its project's or the app's limit,
+  past what it has spent;
+  No limit for this task lifts it once the person says yes to the question that press opens (`liftsLimit` in `StackedCard.tsx`);
+  Stop here sends the family's started work to the backlog with its work kept.
   The first two resume each stopped turn with a `turn-resumed` row.
 - The captain's words move it too: `update_task`'s `cost_limit` sets the task's own limit, `none` lifts it and `follow` returns it to the nearest answer above it, then its project's or the app's, and the `override` passes the hold for the task's current version.
 - Responses the ledger could not price add nothing to the spend, and the card counts them.

@@ -28,7 +28,7 @@
   "localYesNoRunOn": "HeyGM läuft nicht auf {computer}, also kann dort nichts die Person um Zustimmung bitten. Starte HeyGM dort und aktualisiere dann erneut.",
   "localYesNotNow": "Nicht jetzt",
   "localYesRefusedOn": "„Nicht jetzt“, sagte die Person an {computer}.",
-  "localYesSession": "Hier Unterhaltungen der Crew öffnen und ihnen Nachrichten schicken",
+  "localYesSession": "Hier Unterhaltungen der Helfer öffnen und ihnen Nachrichten schicken",
   "localYesTitle": "{device} möchte diesen Computer nutzen",
   "localYesUpdate": "HeyGM hier von {from} auf {to} aktualisieren",
   "localYesUpdateThere": "HeyGM bleibt dort, wie es ist, bis die Person an diesem Computer dieses Update zulässt.",

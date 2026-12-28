@@ -341,7 +341,8 @@ export function CardList({
 }
 
 type RowFacts = {
-  chip: { label: string; tone: BadgeTone };
+  /** What the card is; a plain card (a note) says nothing. */
+  chip: { label: string; tone: BadgeTone } | null;
   key: string;
   /** A first mate card's projects' keys, read before its key (#311). */
   projects?: readonly string[];
@@ -357,8 +358,9 @@ type RowFacts = {
 function useCardRow(card: Card): RowFacts {
   const task = useCardTask(card);
   const firstmate = firstmateOwnCard(card);
+  const kind = card.ended ? "ended" : cardPresentation(card);
   return {
-    chip: cardKindChip(card.ended ? "ended" : cardPresentation(card)),
+    chip: kind === "note" ? null : cardKindChip(kind),
     key: firstmate ? m.crewmateFirstmate() : (task?.key ?? ""),
     ...(firstmate && card.projects
       ? { projects: card.projects.map((project) => project.key) }
@@ -600,7 +602,7 @@ function ListRow({
         />
       )}
       <span style={{ display: "inline-flex" }}>
-        {!held && (
+        {!held && card.chip && (
           <Badge tone={card.chip.tone} dot>
             {card.chip.label}
           </Badge>
@@ -649,6 +651,7 @@ function ListRow({
               fontSize: "var(--text-xs)",
               color: "var(--fg-3)",
               fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
             }}
           >
             {arrived(entry.createdAt)}
@@ -723,9 +726,11 @@ function AsideRow({
     >
       {working ? <WorkingDot id={workingId} /> : <span style={DOT_CELL} />}
       <span style={{ display: "inline-flex" }}>
-        <Badge tone={row.chip.tone} dot>
-          {row.chip.label}
-        </Badge>
+        {row.chip && (
+          <Badge tone={row.chip.tone} dot>
+            {row.chip.label}
+          </Badge>
+        )}
       </span>
       <span
         data-list-row-key=""

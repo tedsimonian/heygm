@@ -557,14 +557,17 @@ describe("the installed app's checker", () => {
     expect(requests).not.toContain(TARGETS_URL);
   });
 
-  it("simulates the next version in a development run unless told not to", async () => {
-    const { updates, requests } = installed(false, {});
+  it("simulates the next version in a development run only when asked to", async () => {
+    const { updates, requests } = installed(false, { HEYGM_SIMULATE_UPDATE: "1" });
     expect(await updates.getStatus()).toMatchObject({
       currentVersion: "0.1.24",
       latestVersion: "0.1.25-alpha.1",
       updateAvailable: true,
     });
     expect(requests).toEqual([]);
+    // Unasked, it never offers a version nobody published.
+    const plain = installed(false, {});
+    expect((await plain.updates.getStatus()).latestVersion).not.toBe("0.1.25-alpha.1");
   });
 });
 

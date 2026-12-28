@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "id": "story-storyboard",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Your story as a storyboard",
+      "body": "Story opens on your scenes in order, chapter by chapter, and each one says whether it is approved or waits for you. World holds your characters, places and rules. A page opens to read first: approve it, edit the words, or ask for help. With no game yet, one press starts making one.",
+      "picture": {
+        "dark": "story-storyboard-dark.webp",
+        "light": "story-storyboard-light.webp",
+        "alt": "The storyboard with two chapters of scene cards, each with its first words, its name and a lamp that says Approved or Waits for you"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "story-empty-page-approval",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "An empty story page can no longer be approved",
+      "body": "Approve waits until a page says something, and the page tells you so. The arrow keys in Add a page now open the list; before, each press added an empty page.",
+      "noPicture": "The change is what a button refuses; the storyboard entry shows the screen.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "find-your-game",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Find looks inside your game",
+      "body": "Find in the top bar now finds scenes, characters and places from your story and your helpers' work, next to cards, settings and things to do.",
+      "picture": {
+        "dark": "find-your-game-dark.webp",
+        "light": "find-your-game-light.webp",
+        "alt": "Find with the word ferry typed: a scene under In your game, a task under Work and a card under Cards"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

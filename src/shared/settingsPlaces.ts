@@ -1,6 +1,7 @@
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
+import { DISCORD_INVITE_URL, X_PAGE_URL } from "./releaseTracking";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
 import { UPDATE_WORDS } from "./updateWords";
 
@@ -64,6 +65,8 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
 
 // These hooks do not accept a generic arrival: the section owns it or the row only reports state.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
+  ...(DISCORD_INVITE_URL ? [] : (["community-discord"] as const)),
+  ...(X_PAGE_URL ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",
@@ -338,18 +341,27 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCommunityGitHub,
     words: m.settingsPlaceWordsCommunityGitHub,
   },
-  {
-    section: "community",
-    item: "community-discord",
-    title: m.settingsCommunityDiscord,
-    words: m.settingsPlaceWordsCommunityDiscord,
-  },
-  {
-    section: "community",
-    item: "community-x",
-    title: m.settingsCommunityX,
-    words: m.settingsPlaceWordsCommunityX,
-  },
+  // Each only once its address is set (releaseTracking.ts).
+  ...(DISCORD_INVITE_URL
+    ? [
+        {
+          section: "community" as const,
+          item: "community-discord",
+          title: m.settingsCommunityDiscord,
+          words: m.settingsPlaceWordsCommunityDiscord,
+        },
+      ]
+    : []),
+  ...(X_PAGE_URL
+    ? [
+        {
+          section: "community" as const,
+          item: "community-x",
+          title: m.settingsCommunityX,
+          words: m.settingsPlaceWordsCommunityX,
+        },
+      ]
+    : []),
 ];
 
 /** The place a section and row name, if the list holds it. */

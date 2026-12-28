@@ -24,7 +24,7 @@ import { inCardBody } from "./stack";
 test("bounded check: only the window starts or moves the cursor, forged focus is ignored, and bridge posts no words", async () => {
   const { bridge } = await vimWindow();
   const entry = document.querySelector<HTMLElement>('[data-stage-entry="shown"]');
-  const outside = document.querySelector<HTMLElement>('button[aria-label="Settings"]');
+  const outside = document.querySelector<HTMLElement>("[data-topbar-actions] button");
   const reply = document.querySelector<HTMLTextAreaElement>("[data-card-reply] textarea");
   if (!entry || !outside || !reply)
     throw new Error("missing shown card, outside control, or reply");

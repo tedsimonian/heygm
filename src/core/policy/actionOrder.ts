@@ -186,19 +186,19 @@ export function blockedText(
       return `${head} This model's own program held it for a person's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
     case "ask":
       // i18n-exempt: served to the crewmate's model, never shown
-      return `${head} Crew actions is Ask first: a command, a web request or an edit outside the working copy runs only with the captain's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
+      return `${head} Helper actions is Ask first: a command, a web request or an edit outside the working copy runs only with the captain's yes. ${NO_WORKAROUND} ${consentWay(key)}`;
     default: {
       const review = outcome.review ?? "failed";
       if (review === "hard-deny")
         // i18n-exempt: served to the crewmate's model, never shown
-        return `${head} Crew actions is Automatic review, and ${REVIEW_WHY[review]}. ${NO_WORKAROUND} No yes lets it run: report that it is blocked if the task needs it.`;
+        return `${head} Helper actions is Automatic review, and ${REVIEW_WHY[review]}. ${NO_WORKAROUND} No yes lets it run: report that it is blocked if the task needs it.`;
       const why = outcome.cut
         ? CUT_WHY
         : review === "allow"
           ? REVIEW_WHY.failed
           : REVIEW_WHY[review];
       // i18n-exempt: served to the crewmate's model, never shown
-      return `${head} Crew actions is Automatic review, and ${why}. ${NO_WORKAROUND} ${consentWay(key)}`;
+      return `${head} Helper actions is Automatic review, and ${why}. ${NO_WORKAROUND} ${consentWay(key)}`;
     }
   }
 }

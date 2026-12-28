@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "work-areas",
+      "kind": "fix",
+      "title": "Helpers work in the right place on the home screen",
+      "body": "Helpers now go to the place that fits their job, such as Art for a new character or Sound for music. The picture on their label also shows new kinds of work: game design, UI, animation and release. Before, almost every helper went to Code unless you had made your own tags. A tag you set yourself still wins.",
+      "area": "other",
+      "noPicture": "The home screen looks the same; only the slot a helper stands in changes.",
+      "noDocsSite": "The website does not describe the slots on the home screen.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

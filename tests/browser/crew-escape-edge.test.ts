@@ -44,14 +44,15 @@ test("a summary closed with Escape stays closed while the pointer moves about on
   let reached = 160;
   while ((await pointAt(reached)) === null) reached -= 4;
   expect(reached).toBeGreaterThan(0);
-  // Held from inside, it is kept a little past that.
+  // Held from inside, it is kept a little past that, by a share of its own reach.
+  const past = reached * 1.25;
   expect(await pointAt(0)).not.toBeNull();
-  expect(await pointAt(reached + 6)).not.toBeNull();
+  expect(await pointAt(past)).not.toBeNull();
 
   await userEvent.keyboard("{Escape}");
   await nextFrame();
   expect(inspecting()).toBeNull();
-  expect(await pointAt(reached + 7)).toBeNull();
+  expect(await pointAt(past)).toBeNull();
   expect(await pointAt(reached - 2)).toBeNull();
 
   // Off the crewmate and back on, it opens again.

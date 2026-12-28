@@ -1,0 +1,105 @@
+/* The air around a card's lower rows. A low window gives it to the words. */
+[data-response-card] {
+  --card-foot-air: var(--space-3);
+}
+@media (max-height: 700px) {
+  [data-response-card] {
+    --card-foot-air: var(--space-2);
+  }
+}
+@media (max-height: 700px) and (min-width: 900px) {
+  /* Up to three long choices and Chat share one row there and wrap their
+     words, so they leave the room to the text above them. A narrow window keeps rows. */
+  [data-card-footer-group]:not(:has(> :nth-child(5))) {
+    flex-wrap: nowrap !important;
+  }
+  [data-card-footer-group] > button {
+    line-height: var(--leading-tight) !important;
+  }
+}
+
+/* The lowest window keeps the question and its answers; the strip of names and counts waits for room. */
+@media (max-height: 560px) {
+  [data-card-facts] {
+    display: none !important;
+  }
+}
+
+/* Lower still, the text keeps a few lines and the card scrolls to its answers,
+   so nobody presses one without having seen what it is about. */
+@media (max-height: 480px) {
+  [data-response-card] > [data-card-middle] {
+    flex-shrink: 0 !important;
+    min-height: 150px !important;
+  }
+  [data-response-card] [data-card-comment-row] {
+    flex-shrink: 0 !important;
+  }
+  /* Who asks and the way out stay in sight while the rest scrolls under them. */
+  [data-response-card] > [data-card-head] {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--acrylic-bg);
+  }
+}
+
+/* A card at rest shows its question and one way out. Pointing at it, finding
+   in it and its size come forward with the pointer or the keyboard; a touch
+   screen, which has neither, always shows them. */
+@media (hover: hover) {
+  [data-card-corner] > :not([data-card-leave]),
+  [data-card-corner] > [data-card-menu] > *,
+  .inf-reply-pill [data-reply-key] {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  [data-response-card]:not(:hover, :has(:focus-visible), :has([aria-expanded="true"]))
+    [data-card-corner]
+    > :not([data-card-leave], [data-card-menu]),
+  [data-response-card]:not(:hover, :has(:focus-visible), :has([aria-expanded="true"]))
+    [data-card-corner]
+    > [data-card-menu]
+    > *,
+  .inf-reply-pill:not(:hover) [data-reply-key] {
+    opacity: 0;
+  }
+}
+
+/* Who asks, in words, where other cards wear their kind as a chip. */
+[data-card-asks] {
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-size: var(--text-sm);
+}
+
+/* The work a card is about, by its name (cards/TaskKey.tsx, `CardTaskKey`). */
+.fm-card-task {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--fg-3);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+.fm-card-task:is(:hover, :focus-visible, [data-lit]) {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The work's name asks for a few words' room and takes what the line has left,
+   so a long one ends in an ellipsis before it sends the line to a second row. */
+[data-card-key]:has([data-card-task-key]) {
+  width: 14ch;
+  flex-grow: 1;
+  max-width: max-content;
+}

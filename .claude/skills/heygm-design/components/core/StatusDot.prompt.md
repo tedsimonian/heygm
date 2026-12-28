@@ -1,4 +1,4 @@
-A 6px status dot for a dense list row, replacing a per-row Badge.
+An 8px square status lamp for a dense list row, replacing a per-row Badge.
 ```jsx
 <StatusDot tone="ok" label="signed in"/>
 <StatusDot tone="ring" label="signed in · no reading yet"/>

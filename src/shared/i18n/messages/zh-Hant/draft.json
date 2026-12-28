@@ -7,7 +7,7 @@
   "draftOnlyMissing": "託管平台找不到此草稿。",
   "draftOnlyMoved": "送出就緒要求期間版本已變更。審查者可能會看到較新的版本。未核准合併。",
   "draftOnlyNotSent": "草稿已變更或無法確認。未送出就緒要求。",
-  "draftOnlyOfferEnded": "此選項已不再對應待送審的草稿。成員核實目前的請求後即可顯示新卡片。",
+  "draftOnlyOfferEnded": "此選項已不再對應待送審的草稿。助手核實目前的請求後即可顯示新卡片。",
   "draftOnlyRecipientsUnknown": "託管平台未說明會向誰要求審查。",
   "draftOnlyRefused": "託管平台拒絕了草稿送審請求。",
   "draftOnlySignIn": "託管平台未接受此次登入。草稿未送審。",

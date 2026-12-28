@@ -109,6 +109,7 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "work.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",
       "settings.panels", // INF-2344: Arrange panels is chosen by name.
@@ -256,6 +257,7 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "work.open",
       "settings.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",

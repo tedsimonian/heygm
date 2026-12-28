@@ -482,7 +482,7 @@ export class ModelSlots {
       (row) => offeringKey(row) === key,
     );
     if (!model || !speedOfferFor(model.provider))
-      throw new Error("This model's provider offers no faster crew speed.");
+      throw new Error("This model's provider offers no faster speed.");
     if (speed !== "standard" && !model.speeds?.includes(speed))
       throw new Error("No account currently offers that speed. Your saved choice has not changed.");
     const state = this.read();

@@ -7,11 +7,14 @@
 <h3 align="center">A game studio on your desk.</h3>
 
 <p align="center">
+  <a href="https://buymeacoffee.com/tedsimonian"><img alt="Buy me a coffee" height="40" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/tedsimonian/heygm/actions/workflows/checks.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/tedsimonian/heygm/checks.yml?branch=main&style=flat-square&label=build"></a>
   <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/package-json/v/tedsimonian/heygm?style=flat-square&label=version"></a>
   <img alt="Status: in development" src="https://img.shields.io/badge/status-in%20development-f2b134?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
-  <a href="https://buymeacoffee.com/tedsimonian"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=white"></a>
 </p>
 
 <p align="center">

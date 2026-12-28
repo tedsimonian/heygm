@@ -394,7 +394,10 @@ export function cardReply(page: Page): {
   return {
     row,
     field: row.getByRole("textbox"),
-    send: page.locator(SHOWN_ENTRY).getByRole("button", { name: CARD_CHAT_LABEL, exact: true }),
+    // It reads Send once there is something to send.
+    send: page
+      .locator(SHOWN_ENTRY)
+      .getByRole("button", { name: new RegExp(`^(${CARD_CHAT_LABEL}|${m.gameSend()})$`) }),
     pictures: row.locator("[data-card-reply-picture]"),
     notice: (kind) => row.locator(`[data-composer-notice="${kind}"]`),
   };

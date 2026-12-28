@@ -441,7 +441,7 @@ test("a move waits for the crewmate's turn, the record says what it waits for, a
       from: HERE.this,
       to: MINI,
       state: "waiting",
-      waitingFor: ["its crewmate's current turn ends"],
+      waitingFor: ["its helper's current turn ends"],
       messages: "reach",
     }),
   );

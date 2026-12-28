@@ -4,6 +4,7 @@ import { PANEL_OPEN_CARDS_MAX } from "@shared/plugins/panelCards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIntakeStore } from "../attachments/intake";
 import { takeCharacterNotice } from "../character/emoteSignal";
+import { railStore } from "../plugins/railStore";
 import {
   dismissalSuccessor,
   isHeldEntry,
@@ -18,7 +19,15 @@ import {
   visibleStack,
 } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, gesture, picture, resetShell, viewOfOlderHome } from "./storeTestKit";
+import {
+  card,
+  DECIDE,
+  gesture,
+  LISTS_OPEN,
+  picture,
+  resetShell,
+  viewOfOlderHome,
+} from "./storeTestKit";
 
 /**
  * The window's project focus, as the stack reads it: the focused project and
@@ -37,6 +46,9 @@ vi.mock("./projectFocus", async (importOriginal) => {
     focusHoldsBack: (card: { taskId?: string }) => holdsBack(card, focus.on, focus.taskProjects),
   };
 });
+
+// These are about cards, so news comes as cards here.
+beforeEach(() => railStore.hydrate(LISTS_OPEN));
 
 describe("applyCards", () => {
   it("does not let an inserted card replace the active card", () => {
