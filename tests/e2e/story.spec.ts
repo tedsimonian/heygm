@@ -67,7 +67,8 @@ test("a person has a page written, uses it, approves it and settles a clash by k
 
     await press(m.storyWriteHelp());
     const ask = screen.locator("[data-story-ask]");
-    await focusOn(ask);
+    await expect(ask).toBeFocused();
+    await expect(ask).toBeInViewport({ ratio: 1 });
     await typeInto(ask, "Say who she is.");
     await press(m.storyWrite());
     await expect(screen.getByText(WRITTEN_NOTE)).toBeVisible();
@@ -222,7 +223,7 @@ test("an empty story leads somewhere, and only a page with words can be approved
     await page.evaluate(() => window.heygm.repos.setup({ kind: "init", name: "moth-post" }));
     await runFromSearch(app, page, "story.open");
     const pages = screen.locator('[data-story-item]:not([data-story-item="outline"])');
-    await focusOn(screen.getByRole("radio", { name: m.storyBoard() }));
+    await focusOn(screen.getByRole("radio", { name: m.storyToolWrite() }));
     await page.keyboard.press("ArrowRight");
     await test.step("the arrows look through the page kinds and make nothing", async () => {
       const add = screen.getByLabel(m.storyAddPage());

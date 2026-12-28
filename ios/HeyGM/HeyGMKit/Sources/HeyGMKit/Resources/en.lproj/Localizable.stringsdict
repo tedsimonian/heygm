@@ -1539,6 +1539,70 @@
       <string>%1$ld projects</string>
     </dict>
   </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change not in your game yet</string>
+      <key>other</key>
+      <string>%1$ld changes not in your game yet</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Save %1$ld change</string>
+      <key>other</key>
+      <string>Save %1$ld changes</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change saved to your game. Only helpers working on this hear about it.</string>
+      <key>other</key>
+      <string>%1$ld changes saved to your game. Only helpers working on this hear about it.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change not saved</string>
+      <key>other</key>
+      <string>%1$ld changes not saved</string>
+    </dict>
+  </dict>
   <key>feedBatchAnswerSendBack</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5313,6 +5377,38 @@
       <string>No clash found. It read %1$ld approved page.</string>
       <key>other</key>
       <string>No clash found. It read %1$ld approved pages.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>This one won because %1$ld thing fits. The line with the most wins.</string>
+      <key>other</key>
+      <string>This one won because %1$ld things fit. The line with the most wins.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Only %1$ld piece. Easy to miss.</string>
+      <key>other</key>
+      <string>%1$ld pieces in the game</string>
     </dict>
   </dict>
   <key>storyWaiting</key>

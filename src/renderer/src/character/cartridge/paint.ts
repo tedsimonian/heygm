@@ -1,3 +1,4 @@
+import { drawFace } from "@shared/gmFace";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
@@ -6,7 +7,7 @@ import { drawArriving, drawTable } from "./board";
 import { clamp01, see } from "./camera";
 import { dimmed } from "./dimmed";
 import { drawShell, SHELLS } from "./figures";
-import { dotsOn, drawFace, FILM_STILL } from "./pixels";
+import { dotsOn, FILM_STILL } from "./pixels";
 import type { JobPlace } from "./places";
 import type {
   ArrowFrame,

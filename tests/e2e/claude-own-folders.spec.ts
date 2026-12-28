@@ -6,6 +6,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { launchApp } from "./launch";
 import {
   claudeHomeWithCredential,
@@ -145,6 +146,7 @@ test("two Claude accounts each read who, which plan and how much is left from th
         await expect(row).toContainText(`${100 - login.used}%`);
       }
       expect(new Set(usage.asked)).toEqual(new Set(LOGINS.map((login) => login.token)));
+      await showEveryAi(page.locator("[data-subscriptions-list]"));
       await expect(
         page.locator(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`).first(),
       ).toBeEnabled();

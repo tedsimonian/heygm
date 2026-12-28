@@ -9,6 +9,7 @@ import { z } from "zod";
 
 /**
  * What a page is about. `rules` holds the few facts no page may break;
+ * `cast` holds the parts and rules the game makes strangers from;
  * `note` is the person's own scratch paper, which no helper reads.
  */
 export const STORY_PAGE_KINDS = [
@@ -21,12 +22,19 @@ export const STORY_PAGE_KINDS = [
   "lore",
   "secret",
   "scene",
+  "cast",
   "note",
 ] as const;
 export type StoryPageKind = (typeof STORY_PAGE_KINDS)[number];
 
-/** The kinds a helper or the writing model may suggest: a note is the person's alone. */
-export const SUGGESTED_PAGE_KINDS = STORY_PAGE_KINDS.filter((kind) => kind !== "note");
+/** The kinds a helper or the writing model may suggest: a note is the person's alone, and a cast is made of parts. */
+export const SUGGESTED_PAGE_KINDS = STORY_PAGE_KINDS.filter(
+  (kind) => kind !== "note" && kind !== "cast",
+);
+
+/** The ways a game can tell its story, each a tool of the Story screen (docs/story.md, "Tools"). */
+export const STORY_TOOLS = ["scenes", "finds", "lines", "people"] as const;
+export type StoryToolId = (typeof STORY_TOOLS)[number];
 
 export const STORY_LIMITS = {
   title: 200,
@@ -42,6 +50,13 @@ export const STORY_LIMITS = {
   chapters: 200,
   scenes: 1_000,
   variables: 200,
+  lines: 500,
+  /** The things one line waits for. */
+  whens: 10,
+  parts: 20,
+  partChoices: 100,
+  castRules: 100,
+  names: 500,
   /** The words a person gives the writing model, and a suggestion's reason. */
   ask: 4_000,
 } as const;
@@ -81,6 +96,75 @@ const sceneSchema = z.object({
 });
 export type StoryScene = z.infer<typeof sceneSchema>;
 
+/** Something the player finds that tells a piece of the story. A page saved before 2026-12-27 held its words alone. */
+export const storyFindSchema = z.preprocess(
+  (held) => (typeof held === "string" ? { text: held, tells: "", wrong: false } : held),
+  z.object({
+    text: z.string().max(STORY_LIMITS.fact),
+    /** The secret it is a piece of; empty for a small story of its own. */
+    tells: z.string().max(80),
+    /** Whoever says it is wrong, or lies. */
+    wrong: z.boolean(),
+  }),
+);
+export type StoryFind = z.infer<typeof storyFindSchema>;
+
+const lineSchema = z.object({
+  text: z.string().max(STORY_LIMITS.fact),
+  /** What must all be true for it to be said; empty for any time. */
+  when: z.array(expression).max(STORY_LIMITS.whens),
+});
+export type StoryLine = z.infer<typeof lineSchema>;
+
+const castSchema = z.object({
+  /** How a stranger is told, with a part's name in braces: "A {job} from {home}." */
+  say: z.string().max(STORY_LIMITS.fact),
+  names: z.array(z.string().max(STORY_LIMITS.title)).max(STORY_LIMITS.names),
+  parts: z
+    .array(
+      z.object({
+        id,
+        name: z.string().max(STORY_LIMITS.title),
+        choices: z
+          .array(
+            z.object({
+              id,
+              text: z.string().max(STORY_LIMITS.fact),
+              /** Its weight against the part's other choices; 0 is never. */
+              often: z.number().min(0).max(100),
+            }),
+          )
+          .max(STORY_LIMITS.partChoices),
+      }),
+    )
+    .max(STORY_LIMITS.parts),
+  rules: z
+    .array(
+      z.object({
+        id,
+        /** `with`: `a` comes only together with `b`. `never`: not both. `once`: one stranger of a group has `a`. */
+        kind: z.enum(["with", "never", "once"]),
+        a: z.string().max(80),
+        b: z.string().max(80),
+        on: z.boolean(),
+      }),
+    )
+    .max(STORY_LIMITS.castRules),
+  /** Strangers the person kept: each has a page of its own, is never made again, and counts for "only one". */
+  kept: z
+    .array(
+      z.object({
+        name: z.string().max(STORY_LIMITS.title),
+        picks: z.record(z.string(), z.string()),
+        pageId: z.string().max(80),
+      }),
+    )
+    .max(STORY_LIMITS.names)
+    .default([]),
+});
+export type StoryCast = z.infer<typeof castSchema>;
+export type StoryCastRule = StoryCast["rules"][number];
+
 /** Everything a page says. A scene's `body` is its script. */
 export const storyContentSchema = z.object({
   kind: z.enum(STORY_PAGE_KINDS),
@@ -89,11 +173,14 @@ export const storyContentSchema = z.object({
   body: z.string().max(STORY_LIMITS.body),
   facts: z.array(factSchema).max(STORY_LIMITS.facts),
   links: z.array(linkSchema).max(STORY_LIMITS.links),
-  /** A place's: what a player can find there that shows what happened. */
-  clues: z.array(z.string().max(STORY_LIMITS.fact)).max(STORY_LIMITS.facts),
+  /** What a player can find on it that tells a piece of the story. */
+  clues: z.array(storyFindSchema).max(STORY_LIMITS.facts),
+  /** What this person or group says in the game, outside the scenes. */
+  lines: z.array(lineSchema).max(STORY_LIMITS.lines).default([]),
   /** A secret's: the scene the player learns it in. Empty: not decided. */
   revealedIn: z.string().max(80),
   scene: sceneSchema.nullable(),
+  cast: castSchema.nullable().default(null),
 });
 export type StoryContent = z.infer<typeof storyContentSchema>;
 
@@ -113,6 +200,7 @@ export const storyChangeSchema = z
     addFacts: storyContentSchema.shape.facts,
     addLinks: storyContentSchema.shape.links,
     addClues: storyContentSchema.shape.clues,
+    addLines: z.array(lineSchema).max(STORY_LIMITS.lines),
   })
   .partial();
 export type StoryChange = z.infer<typeof storyChangeSchema>;
@@ -156,6 +244,12 @@ export const storyOutlineSchema = z.object({
   title: z.string().max(STORY_LIMITS.title),
   chapters: z.array(storyChapterSchema).max(STORY_LIMITS.chapters),
   variables: z.array(storyVariableSchema).max(STORY_LIMITS.variables),
+  /** The tools the person picked for this game; absent until they pick, when what the story holds decides. */
+  tools: z.array(z.enum(STORY_TOOLS)).optional(),
+  /** The page the person writes the whole story on. */
+  main: id.optional(),
+  /** Words the person said are no name, in lower case. */
+  notNames: z.array(z.string().max(STORY_LIMITS.title)).max(STORY_LIMITS.names).optional(),
 });
 export type StoryOutline = z.infer<typeof storyOutlineSchema>;
 
@@ -261,6 +355,9 @@ export const STORY_WRITER_FAILURES = [
 ] as const;
 export type StoryWriterFailure = (typeof STORY_WRITER_FAILURES)[number];
 const failed = z.object({ failed: z.enum(STORY_WRITER_FAILURES) });
+/** How many suggestions sorting a page's words made. */
+export const storySortedSchema = z.union([z.object({ found: z.number().int() }), failed]);
+export type StorySorted = z.infer<typeof storySortedSchema>;
 export const storyWrittenSchema = z.union([z.object({ suggestionId: id }), failed]);
 export type StoryWritten = z.infer<typeof storyWrittenSchema>;
 export const storyCheckedSchema = z.union([
@@ -321,6 +418,8 @@ export const EMPTY_SCENE: StoryScene = {
   choices: [],
 };
 
+export const EMPTY_CAST: StoryCast = { say: "", names: [], parts: [], rules: [], kept: [] };
+
 export function emptyContent(kind: StoryPageKind, title: string): StoryContent {
   return {
     kind,
@@ -330,8 +429,10 @@ export function emptyContent(kind: StoryPageKind, title: string): StoryContent {
     facts: [],
     links: [],
     clues: [],
+    lines: [],
     revealedIn: "",
     scene: kind === "scene" ? { ...EMPTY_SCENE } : null,
+    cast: kind === "cast" ? { ...EMPTY_CAST } : null,
   };
 }
 
@@ -358,8 +459,16 @@ export function withChange(draft: StoryContent, change: StoryChange): StoryConte
     ].slice(0, STORY_LIMITS.facts),
     clues: [
       ...draft.clues,
-      ...(change.addClues ?? []).filter((clue) => !draft.clues.some((held) => same(held, clue))),
+      ...(change.addClues ?? []).filter(
+        (clue) => !draft.clues.some((held) => same(held.text, clue.text)),
+      ),
     ].slice(0, STORY_LIMITS.facts),
+    lines: [
+      ...draft.lines,
+      ...(change.addLines ?? []).filter(
+        (line) => !draft.lines.some((held) => same(held.text, line.text)),
+      ),
+    ].slice(0, STORY_LIMITS.lines),
     links: [
       ...draft.links,
       ...links.filter((link) => !draft.links.some((held) => held.to === link.to)),
@@ -375,6 +484,33 @@ export function withChange(draft: StoryContent, change: StoryChange): StoryConte
   };
 }
 
+/**
+ * A suggestion that is one small thing: a statement to keep true, or one
+ * thing to find. The person keeps or skips it where it belongs, and the rest
+ * wait as cards of their own.
+ */
+export function smallSuggestion({
+  change,
+}: Pick<StorySuggestion, "change">): "keep" | "find" | null {
+  const parts = Object.keys(change);
+  if (parts.length !== 1) return null;
+  if (change.addFacts?.length === 1) return "keep";
+  return change.addClues?.length === 1 ? "find" : null;
+}
+
+/** The tools a game's story shows: the ones picked, or else the ones it already uses. */
+export function storyTools(book: Pick<StoryBook, "pages" | "outline">): StoryToolId[] {
+  const { tools, chapters } = book.outline;
+  if (tools) return STORY_TOOLS.filter((tool) => tools.includes(tool));
+  const uses: Record<StoryToolId, boolean> = {
+    scenes: chapters.length > 0 || book.pages.some(({ draft }) => draft.kind === "scene"),
+    finds: book.pages.some(({ draft }) => draft.kind === "secret" || draft.clues.length > 0),
+    lines: book.pages.some(({ draft }) => draft.lines.length > 0),
+    people: book.pages.some(({ draft }) => draft.kind === "cast"),
+  };
+  return STORY_TOOLS.filter((tool) => uses[tool]);
+}
+
 /** Every scene id in the order the chapters give. */
 export function sceneOrder(outline: Pick<StoryOutline, "chapters">): string[] {
   return outline.chapters.flatMap((chapter) => chapter.scenes);
@@ -387,7 +523,9 @@ export function pageText(content: StoryContent): string {
     ...(scene ? [scene.synopsis, ...scene.beats] : []),
     content.body,
     ...content.facts.map((fact) => fact.text),
-    ...content.clues,
+    ...content.clues.map((clue) => clue.text),
+    ...content.lines.map((line) => line.text),
+    ...(content.cast?.parts.flatMap((part) => part.choices.map((choice) => choice.text)) ?? []),
     ...(scene ? scene.choices.flatMap((choice) => [choice.label, choice.noticed]) : []),
   ]
     .filter((part) => part.trim() !== "")

@@ -8,7 +8,7 @@ import {
   type ClientSetupFailure,
   type ClientSetupState,
   type ClientSetupStep,
-  clientSetupWords,
+  clientSetupNotice,
   type SetupClient,
 } from "@shared/clientSetup";
 import * as m from "@shared/i18n/messages.generated";
@@ -19,6 +19,7 @@ import type { Computer, ComputerSignInsSide } from "../computers/computers";
 import { contractChange } from "../connection/contractChanges";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
+import { windowsPowerShellEnv } from "../storage/ownerOnly";
 import type { TaskService } from "../tasks/taskService";
 
 const CLIENT_SETUP = contractChange("prompts-reach-you");
@@ -86,7 +87,8 @@ export async function runClientInstaller(
         "powershell.exe",
         // i18n-exempt: PowerShell switches for this process only, not interface text.
         ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file],
-        options,
+        // An app opened from PowerShell 7 hands on modules this PowerShell cannot load.
+        { ...options, env: windowsPowerShellEnv(env) },
       );
     else await run(client === "claude" ? "bash" : "sh", [file], options);
   } finally {
@@ -113,11 +115,15 @@ export function installClient(
         step = next;
         report(next);
       });
-    const ready = (await check(client)).state === "ready";
-    if (!ready) report("failed", "install");
-    return ready;
+    const { state } = await check(client);
+    if (state === "ready") return true;
+    console.warn(`[heygm] ${client} is ${state} after its installer ended`);
+    report("failed", "install");
+    return false;
   })()
     .catch((error: unknown) => {
+      // The screen says what to do next; the log keeps what the installer said.
+      console.warn(`[heygm] ${client} was not installed: ${String(error)}`);
       // The time limit ends a step by killing its program.
       const killed = (error as { killed?: unknown } | null)?.killed === true;
       report("failed", killed ? "time" : step === "downloading" ? "download" : "install");
@@ -216,7 +222,7 @@ export function clientSetup(services: {
           ? { client, step: "ready" }
           : { client, step: "failed", why: why ?? "install" };
         stands.set(key, { ...ended, startedAt, endedAt: Date.now() });
-        setupNotice(clientSetupWords({ ...ended, running: 0 }));
+        setupNotice(clientSetupNotice({ ...ended, running: 0 }));
         if (tasks.get(id)?.status === "active") finishSetup(tasks, id, ok);
         return ok;
       })().finally(() => running.delete(key));

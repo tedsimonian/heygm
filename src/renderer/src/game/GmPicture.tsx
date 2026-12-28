@@ -1,7 +1,7 @@
+import { CONSOLE_SHAPE, type GmFace } from "@shared/gmFace";
 import { useEffect, useRef } from "react";
 import { picture, ready, usePictures } from "../character/cartridge/art";
-import { CONSOLE_SHAPE, drawConsole } from "../character/cartridge/figures";
-import type { GmFace } from "../character/cartridge/pixels";
+import { drawConsole } from "../character/cartridge/figures";
 
 /** The GM's console with one face, standing still. */
 export function GmPicture({ face, small = false }: { face: GmFace; small?: boolean }) {
