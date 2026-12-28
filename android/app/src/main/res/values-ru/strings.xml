@@ -3375,6 +3375,7 @@
     <string name="gameFilesTitle">Картинки и файлы</string>
     <string name="gameFilesTooBig">Больше 50 МБ, поэтому не добавлено: %1$s. Остальные файлы на месте.</string>
     <string name="gameFilesWhere">Где лежат заметки об игре</string>
+    <string name="gameFirstTitle">Ваша первая версия</string>
     <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
     <string name="gameFirstWait">Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
@@ -3415,6 +3416,8 @@
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
     <string name="gameGoOn">Дальше: %1$s</string>
     <string name="gameGoOnWith">Продолжить %1$s: %2$s</string>
+    <string name="gameHelpersBusy">Ваши помощники работают</string>
+    <string name="gameHelpersBusyWhy">Можно отойти. Я позову, когда придёт ваш ход.</string>
     <string name="gameHoursFew">От 1 до 3 часов</string>
     <string name="gameHoursMany">Больше 10 часов</string>
     <string name="gameHoursSome">От 4 до 10 часов</string>
@@ -3439,6 +3442,7 @@
     <string name="gameIdeaName7">Ночной рынок</string>
     <string name="gameIdeaName8">Тихий призрак</string>
     <string name="gameIdeaName9">Шагающий дом</string>
+    <string name="gameIdeaTold">Ваша идея</string>
     <string name="gameIdeasMore">Ещё три идеи</string>
     <string name="gameIdeasTitle">Что вызывает у вас интерес?</string>
     <string name="gameKeepGoing">Продолжить игру</string>
@@ -3463,6 +3467,7 @@
     <string name="gameLiveCrash">Исправить сбой</string>
     <string name="gameLiveListen">Разобрать, что говорят игроки</string>
     <string name="gameLiveNewPart">Сделать новую часть</string>
+    <string name="gameLiveTitle">Что вы хотите сделать сейчас?</string>
     <string name="gameLiveUpdate">Сделать обновление</string>
     <string name="gameLiveWhy">После выхода вы слушаете игроков, исправляете и добавляете новое. Во многих играх New Game+ значит, что игра уже пройдена один раз и можно продолжать со всем, что заработано.</string>
     <string name="gameLoadFailed">Не удалось открыть эту игру. Попробуйте ещё раз.</string>
@@ -3560,6 +3565,7 @@
     <string name="gamePlainUnchecked">Выполнены только собственные проверки вашей игры, если они есть. Что изменилось, рассказано словами помощника.</string>
     <string name="gamePlanDemo">Подготовить демо с GM</string>
     <string name="gamePlanGo">План хороший. Строить</string>
+    <string name="gamePlanMake">Составьте план игры</string>
     <string name="gamePlanTitle">Готов ли план вашей игры?</string>
     <string name="gamePlanWhole">Спланировать всю игру с GM</string>
     <string name="gamePlanWhy">Хватит короткого списка: уровни, персонажи и что убрать, если не хватит времени.</string>
@@ -3639,7 +3645,7 @@
     <string name="gameSafeTitle">Что готово до прихода игроков?</string>
     <string name="gameSafeVersion">Игроки видят номер версии, а я храню файлы каждой версии</string>
     <string name="gameSafeWhy">После выхода нужно знать, что ломается и что думают игроки. Добавить это позже гораздо труднее.</string>
-    <string name="gameSaidWhy">Это было у вас до HeyGM или проверено в другом месте. У меня подтверждения нет.</string>
+    <string name="gameSaidWhy">Это было готово до прихода в HeyGM или проверено в другом месте. Я это не проверял.</string>
     <string name="gameSaveFailed">Не удалось сохранить этот ответ. Попробуйте ещё раз.</string>
     <string name="gameSend">Отправить</string>
     <string name="gameSizeLarge">Много часов</string>
@@ -3669,13 +3675,15 @@
     <string name="gameStartHint">Мотылёк, который ночью носит письма…</string>
     <string name="gameStartOne">Начать игру</string>
     <string name="gameStartWhy">Расскажите идею своими словами. Хватит одной строки, и длинный текст тоже подойдёт.</string>
-    <string name="gameStateDone">готово</string>
+    <string name="gameStateDone">Готово</string>
     <string name="gameStateHere">Вы здесь</string>
-    <string name="gameStateLater">Позже</string>
-    <string name="gameStateLook">нужно взглянуть</string>
+    <string name="gameStateLater">Ожидает</string>
+    <string name="gameStateLook">Нужно посмотреть</string>
+    <string name="gameStateNext">Дальше</string>
+    <string name="gameStateNotYet">Не начато</string>
     <string name="gameStateOpen">Открыто</string>
-    <string name="gameStateSaid">Уже было у вас</string>
-    <string name="gameStateSkipped">пропущено</string>
+    <string name="gameStateSaid">Готово</string>
+    <string name="gameStateSkipped">Пропущено</string>
     <string name="gameStepBuild">Сборка</string>
     <string name="gameStepDemo">Демо</string>
     <string name="gameStepIdea">Идея</string>
@@ -3727,7 +3735,7 @@
     <string name="gameWorkTitle">Как вы хотите её делать?</string>
     <string name="gameWorkVisual">Я работаю в визуальном редакторе</string>
     <string name="gameWorkWhy">Позже можно перейти на другой способ.</string>
-    <string name="gameWorkYou">Готово для вас</string>
+    <string name="gameWorkYou">Ваш ход</string>
     <string name="gameYouPublish">Кнопку публикации нажимаете вы. Я — никогда.</string>
     <string name="handoverQuit">Завершить</string>
     <string name="handoverRunBothFolders">Приложение %2$s нашло сохранённую работу в двух местах: в своей папке и в папке приложения %1$s. Один раз откройте окно приложения %2$s, чтобы выбрать, какую работу открыть, затем запустите эту команду снова.</string>
@@ -11897,7 +11905,7 @@
     <string name="shellMainMessageRecording">Идёт запись</string>
     <string name="shellNav">Ваша студия</string>
     <string name="shellNavFind">Найти</string>
-    <string name="shellNavPath">Путь</string>
+    <string name="shellNavPath">Дорожная карта</string>
     <string name="shellNavStudio">Студия</string>
     <string name="shellNextKeysHint">Esc — отмена · другие клавиши работают как обычно</string>
     <string name="shellNextKeysLabel">Следующие клавиши</string>

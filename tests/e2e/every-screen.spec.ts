@@ -68,9 +68,9 @@ for (const theme of ["dark", "light"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await read("All work");
       await page.keyboard.press("Escape");
-      await topBar("Path").click();
+      await topBar("Roadmap").click();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await read("Path");
+      await read("Roadmap");
       await page.keyboard.press("Escape");
       await topBar("Story").click();
       await expect(page.locator("[data-story-screen]").getByRole("heading")).toBeVisible();

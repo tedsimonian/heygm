@@ -2841,6 +2841,7 @@ gameFilesAt	folder
 gameFilesTitle		
 gameFilesTooBig	names	
 gameFilesWhere		
+gameFirstTitle		
 gameFirstVersionTask	name	
 gameFirstWait		
 gameFolderRefused	path	
@@ -2881,6 +2882,8 @@ gameGenreTitle
 gameGenreWhy		
 gameGoOn	step	
 gameGoOnWith	name,step	
+gameHelpersBusy		
+gameHelpersBusyWhy		
 gameHoursFew		
 gameHoursMany		
 gameHoursSome		
@@ -2905,6 +2908,7 @@ gameIdeaName6
 gameIdeaName7		
 gameIdeaName8		
 gameIdeaName9		
+gameIdeaTold		
 gameIdeasMore		
 gameIdeasTitle		
 gameKeepGoing		
@@ -2929,6 +2933,7 @@ gameLineRelease
 gameLiveCrash		
 gameLiveListen		
 gameLiveNewPart		
+gameLiveTitle		
 gameLiveUpdate		
 gameLiveWhy		
 gameLoadFailed		
@@ -3026,6 +3031,7 @@ gamePlainSafeWhy
 gamePlainUnchecked		
 gamePlanDemo		
 gamePlanGo		
+gamePlanMake		
 gamePlanTitle		
 gamePlanWhole		
 gamePlanWhy		
@@ -3139,6 +3145,8 @@ gameStateDone
 gameStateHere		
 gameStateLater		
 gameStateLook		
+gameStateNext		
+gameStateNotYet		
 gameStateOpen		
 gameStateSaid		
 gameStateSkipped		

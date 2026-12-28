@@ -3375,6 +3375,7 @@
     <string name="gameFilesTitle">Obrazy i pliki</string>
     <string name="gameFilesTooBig">Ponad 50 MB, więc pominięto: %1$s. Pozostałe pliki zostały.</string>
     <string name="gameFilesWhere">Gdzie są notatki o grze</string>
+    <string name="gameFirstTitle">Twoja pierwsza wersja</string>
     <string name="gameFirstVersionTask">Pierwsza wersja gry %1$s</string>
     <string name="gameFirstWait">Najpierw rysuję dla ciebie kilka pytań, co może potrwać 10 minut. Po twoich odpowiedziach buduję grę.</string>
     <string name="gameFolderRefused">Nie mogę zapisać w %1$s, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.</string>
@@ -3415,6 +3416,8 @@
     <string name="gameGenreWhy">Wystarczy najbliższa odpowiedź.</string>
     <string name="gameGoOn">Przejdź do: %1$s</string>
     <string name="gameGoOnWith">Wróć do gry %1$s: %2$s</string>
+    <string name="gameHelpersBusy">Twoi pomocnicy pracują</string>
+    <string name="gameHelpersBusyWhy">Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.</string>
     <string name="gameHoursFew">1 do 3 godzin</string>
     <string name="gameHoursMany">Ponad 10 godzin</string>
     <string name="gameHoursSome">4 do 10 godzin</string>
@@ -3439,6 +3442,7 @@
     <string name="gameIdeaName7">Nocny targ</string>
     <string name="gameIdeaName8">Cichy duch</string>
     <string name="gameIdeaName9">Kroczący dom</string>
+    <string name="gameIdeaTold">Twój pomysł</string>
     <string name="gameIdeasMore">Trzy kolejne pomysły</string>
     <string name="gameIdeasTitle">Co cię ciekawi?</string>
     <string name="gameKeepGoing">Wróć do gry</string>
@@ -3463,6 +3467,7 @@
     <string name="gameLiveCrash">Napraw awarię</string>
     <string name="gameLiveListen">Uporządkuj, co mówią gracze</string>
     <string name="gameLiveNewPart">Zbuduj nową część</string>
+    <string name="gameLiveTitle">Co chcesz teraz zrobić?</string>
     <string name="gameLiveUpdate">Zrób aktualizację</string>
     <string name="gameLiveWhy">Po wydaniu słuchasz graczy, naprawiasz i dodajesz nowe rzeczy. W wielu grach New Game+ oznacza, że gra jest już raz ukończona i grasz dalej ze wszystkim, co udało ci się zdobyć.</string>
     <string name="gameLoadFailed">Nie udało się otworzyć tej gry. Spróbuj ponownie.</string>
@@ -3560,6 +3565,7 @@
     <string name="gamePlainUnchecked">Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.</string>
     <string name="gamePlanDemo">Przygotuj demo z GM</string>
     <string name="gamePlanGo">Plan jest dobry. Buduj</string>
+    <string name="gamePlanMake">Zrób plan swojej gry</string>
     <string name="gamePlanTitle">Czy plan twojej gry jest gotowy?</string>
     <string name="gamePlanWhole">Zaplanuj całą grę z GM</string>
     <string name="gamePlanWhy">Wystarczy krótka lista: poziomy, postacie i to, co odpadnie, gdy zabraknie czasu.</string>
@@ -3639,7 +3645,7 @@
     <string name="gameSafeTitle">Co jest gotowe, zanim przyjdą gracze?</string>
     <string name="gameSafeVersion">Gracze widzą numer wersji, a ja zachowuję pliki każdej wersji</string>
     <string name="gameSafeWhy">Po wydaniu trzeba wiedzieć, co się psuje i co myślą gracze. Później dużo trudniej to dodać.</string>
-    <string name="gameSaidWhy">Było to przed HeyGM albo sprawdzono to gdzie indziej. Nie mam tego potwierdzonego.</string>
+    <string name="gameSaidWhy">To było gotowe, zanim zaczęto pracę w HeyGM, albo wypróbowane gdzie indziej. Nie sprawdzałem tego.</string>
     <string name="gameSaveFailed">Nie udało się zapisać tej odpowiedzi. Spróbuj ponownie.</string>
     <string name="gameSend">Wyślij</string>
     <string name="gameSizeLarge">Wiele godzin</string>
@@ -3669,13 +3675,15 @@
     <string name="gameStartHint">Ćma, która nocą nosi listy…</string>
     <string name="gameStartOne">Zacznij grę</string>
     <string name="gameStartWhy">Opowiedz swój pomysł własnymi słowami. Wystarczy jedna linijka, a długi tekst też jest dobry.</string>
-    <string name="gameStateDone">gotowe</string>
-    <string name="gameStateHere">Tutaj teraz</string>
-    <string name="gameStateLater">Później</string>
-    <string name="gameStateLook">do przejrzenia</string>
+    <string name="gameStateDone">Gotowe</string>
+    <string name="gameStateHere">Jesteś tutaj</string>
+    <string name="gameStateLater">Czeka</string>
+    <string name="gameStateLook">Wymaga uwagi</string>
+    <string name="gameStateNext">Następne</string>
+    <string name="gameStateNotYet">Nierozpoczęte</string>
     <string name="gameStateOpen">Otwarte</string>
-    <string name="gameStateSaid">Już było</string>
-    <string name="gameStateSkipped">pominięte</string>
+    <string name="gameStateSaid">Gotowe</string>
+    <string name="gameStateSkipped">Pominięte</string>
     <string name="gameStepBuild">Budowa</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Pomysł</string>
@@ -3727,7 +3735,7 @@
     <string name="gameWorkTitle">Jak chcesz ją budować?</string>
     <string name="gameWorkVisual">Używam edytora wizualnego</string>
     <string name="gameWorkWhy">Później możesz to jeszcze zmienić.</string>
-    <string name="gameWorkYou">Gotowe dla ciebie</string>
+    <string name="gameWorkYou">Twoja kolej</string>
     <string name="gameYouPublish">To ty naciskasz przycisk publikacji. Ja nigdy.</string>
     <string name="handoverQuit">Zakończ</string>
     <string name="handoverRunBothFolders">Aplikacja %2$s znalazła zapisaną pracę w dwóch miejscach: we własnym folderze i w folderze aplikacji %1$s. Otwórz raz aplikację %2$s z oknem, aby wybrać pracę, którą ma otwierać, a potem uruchom to ponownie.</string>
@@ -11897,7 +11905,7 @@
     <string name="shellMainMessageRecording">Trwa nagrywanie</string>
     <string name="shellNav">Twoje studio</string>
     <string name="shellNavFind">Znajdź</string>
-    <string name="shellNavPath">Droga</string>
+    <string name="shellNavPath">Mapa drogi</string>
     <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc anuluje · inny klawisz działa jak zwykle</string>
     <string name="shellNextKeysLabel">Następne klawisze</string>

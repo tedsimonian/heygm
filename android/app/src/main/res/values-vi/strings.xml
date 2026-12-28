@@ -3057,6 +3057,7 @@
     <string name="gameFilesTitle">Ảnh và tệp</string>
     <string name="gameFilesTooBig">Lớn hơn 50 MB nên tôi bỏ qua: %1$s. Các tệp khác vẫn còn.</string>
     <string name="gameFilesWhere">Nơi lưu ghi chú của trò chơi</string>
+    <string name="gameFirstTitle">Phiên bản đầu tiên của bạn</string>
     <string name="gameFirstVersionTask">Phiên bản đầu tiên của %1$s</string>
     <string name="gameFirstWait">Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.</string>
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
@@ -3097,6 +3098,8 @@
     <string name="gameGenreWhy">Chọn loại gần nhất là được.</string>
     <string name="gameGoOn">Sang bước: %1$s</string>
     <string name="gameGoOnWith">Tiếp tục %1$s: %2$s</string>
+    <string name="gameHelpersBusy">Các trợ thủ của bạn đang làm việc</string>
+    <string name="gameHelpersBusyWhy">Bạn có thể rời đi. Tôi sẽ gọi khi đến lượt bạn.</string>
     <string name="gameHoursFew">1 đến 3 giờ</string>
     <string name="gameHoursMany">Hơn 10 giờ</string>
     <string name="gameHoursSome">4 đến 10 giờ</string>
@@ -3121,6 +3124,7 @@
     <string name="gameIdeaName7">Chợ đêm</string>
     <string name="gameIdeaName8">Bóng ma lặng lẽ</string>
     <string name="gameIdeaName9">Ngôi nhà biết đi</string>
+    <string name="gameIdeaTold">Ý tưởng của bạn</string>
     <string name="gameIdeasMore">Ba ý tưởng nữa</string>
     <string name="gameIdeasTitle">Cái nào làm bạn tò mò?</string>
     <string name="gameKeepGoing">Làm tiếp một trò chơi</string>
@@ -3145,6 +3149,7 @@
     <string name="gameLiveCrash">Sửa một lỗi làm hỏng trò chơi</string>
     <string name="gameLiveListen">Sắp xếp những gì người chơi nói</string>
     <string name="gameLiveNewPart">Làm một phần mới</string>
+    <string name="gameLiveTitle">Bây giờ bạn muốn làm gì?</string>
     <string name="gameLiveUpdate">Làm một bản cập nhật</string>
     <string name="gameLiveWhy">Sau khi phát hành, bạn lắng nghe người chơi, sửa lỗi và thêm cái mới. Trong nhiều trò chơi, New Game+ nghĩa là bạn đã chơi xong một lần và chơi tiếp với mọi thứ đã có được.</string>
     <string name="gameLoadFailed">Tôi không mở được trò chơi này. Vui lòng thử lại.</string>
@@ -3242,6 +3247,7 @@
     <string name="gamePlainUnchecked">Chỉ các kiểm tra riêng của trò chơi được chạy, nếu có. Phần thay đổi là lời của trợ thủ.</string>
     <string name="gamePlanDemo">Chuẩn bị bản demo cùng GM</string>
     <string name="gamePlanGo">Kế hoạch tốt. Làm đi</string>
+    <string name="gamePlanMake">Lập kế hoạch cho trò chơi của bạn</string>
     <string name="gamePlanTitle">Kế hoạch cho trò chơi đã xong chưa?</string>
     <string name="gamePlanWhole">Lên kế hoạch cả trò chơi cùng GM</string>
     <string name="gamePlanWhy">Một danh sách ngắn là đủ: các màn, nhân vật và thứ nên bỏ nếu hết thời gian.</string>
@@ -3321,7 +3327,7 @@
     <string name="gameSafeTitle">Những gì đã sẵn sàng trước khi người chơi đến?</string>
     <string name="gameSafeVersion">Người chơi thấy số phiên bản, và tôi giữ các tệp của mỗi phiên bản</string>
     <string name="gameSafeWhy">Sau khi phát hành, bạn cần biết chỗ nào hỏng và người chơi nghĩ gì. Thêm việc này về sau khó hơn nhiều.</string>
-    <string name="gameSaidWhy">Bạn đã có phần này trước khi đến HeyGM, hoặc đã thử ở nơi khác. Tôi chưa kiểm tra.</string>
+    <string name="gameSaidWhy">Bạn đã làm xong việc này trước khi đến với HeyGM, hoặc đã thử ở nơi khác. Tôi chưa kiểm tra.</string>
     <string name="gameSaveFailed">Tôi không lưu được câu trả lời này. Vui lòng thử lại.</string>
     <string name="gameSend">Gửi</string>
     <string name="gameSizeLarge">Nhiều giờ</string>
@@ -3351,13 +3357,15 @@
     <string name="gameStartHint">Một con bướm đêm đưa thư trong bóng tối…</string>
     <string name="gameStartOne">Bắt đầu một trò chơi</string>
     <string name="gameStartWhy">Kể ý tưởng bằng lời của bạn. Một dòng là đủ, viết dài cũng được.</string>
-    <string name="gameStateDone">xong</string>
-    <string name="gameStateHere">Đang ở đây</string>
-    <string name="gameStateLater">Để sau</string>
-    <string name="gameStateLook">cần xem lại</string>
+    <string name="gameStateDone">Xong</string>
+    <string name="gameStateHere">Bạn đang ở đây</string>
+    <string name="gameStateLater">Đang chờ</string>
+    <string name="gameStateLook">Cần xem lại</string>
+    <string name="gameStateNext">Tiếp theo</string>
+    <string name="gameStateNotYet">Chưa bắt đầu</string>
     <string name="gameStateOpen">Đang mở</string>
-    <string name="gameStateSaid">Bạn đã có</string>
-    <string name="gameStateSkipped">đã bỏ qua</string>
+    <string name="gameStateSaid">Xong</string>
+    <string name="gameStateSkipped">Đã bỏ qua</string>
     <string name="gameStepBuild">Xây dựng</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Ý tưởng</string>
@@ -3409,7 +3417,7 @@
     <string name="gameWorkTitle">Bạn muốn xây dựng nó thế nào?</string>
     <string name="gameWorkVisual">Tôi dùng trình chỉnh sửa trực quan</string>
     <string name="gameWorkWhy">Sau này bạn vẫn có thể đổi cách.</string>
-    <string name="gameWorkYou">Sẵn sàng cho bạn</string>
+    <string name="gameWorkYou">Đến lượt bạn</string>
     <string name="gameYouPublish">Bạn là người bấm nút phát hành. Tôi không bao giờ bấm.</string>
     <string name="handoverQuit">Thoát</string>
     <string name="handoverRunBothFolders">%2$s tìm thấy công việc đã lưu ở hai nơi: trong thư mục riêng của nó và trong thư mục của %1$s. Hãy mở cửa sổ %2$s một lần để chọn công việc cần mở, rồi chạy lại lệnh này.</string>

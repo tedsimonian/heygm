@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "Bilder und Dateien";
 "gameFilesTooBig" = "Größer als 50 MB, deshalb weggelassen: %1$@. Deine anderen Dateien sind da.";
 "gameFilesWhere" = "Wo die Notizen zu deinem Spiel liegen";
+"gameFirstTitle" = "Deine erste Version";
 "gameFirstVersionTask" = "Erste Version von %1$@";
 "gameFirstWait" = "Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.";
 "gameFolderRefused" = "Ich kann nicht in %1$@ schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "Was am ehesten passt, reicht.";
 "gameGoOn" = "Weiter zu: %1$@";
 "gameGoOnWith" = "Weiter mit %1$@: %2$@";
+"gameHelpersBusy" = "Deine Helfer arbeiten";
+"gameHelpersBusyWhy" = "Du kannst weggehen. Ich rufe dich, wenn du dran bist.";
 "gameHoursFew" = "1 bis 3 Stunden";
 "gameHoursMany" = "Mehr als 10 Stunden";
 "gameHoursSome" = "4 bis 10 Stunden";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "Nachtmarkt";
 "gameIdeaName8" = "Leiser Geist";
 "gameIdeaName9" = "Laufendes Haus";
+"gameIdeaTold" = "Deine Idee";
 "gameIdeasMore" = "Drei weitere Ideen";
 "gameIdeasTitle" = "Was macht dich neugierig?";
 "gameKeepGoing" = "An einem Spiel weitermachen";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "Einen Absturz beheben";
 "gameLiveListen" = "Ordnen, was Spieler sagen";
 "gameLiveNewPart" = "Einen neuen Teil bauen";
+"gameLiveTitle" = "Was möchtest du jetzt tun?";
 "gameLiveUpdate" = "Ein Update machen";
 "gameLiveWhy" = "Nach der Veröffentlichung hörst du den Spielern zu, behebst Fehler und fügst Neues hinzu. In vielen Spielen heißt New Game+: Du bist einmal durch und spielst mit allem weiter, was du dir verdient hast.";
 "gameLoadFailed" = "Ich konnte dieses Spiel nicht öffnen. Bitte versuch es noch einmal.";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "Nur die eigenen Prüfungen deines Spiels liefen, falls es welche hat. Was sich geändert hat, steht in den Worten des Helfers.";
 "gamePlanDemo" = "Die Demo mit dem GM vorbereiten";
 "gamePlanGo" = "Der Plan ist gut. Bau es";
+"gamePlanMake" = "Mach einen Plan für dein Spiel";
 "gamePlanTitle" = "Ist der Plan für dein Spiel fertig?";
 "gamePlanWhole" = "Das ganze Spiel mit dem GM planen";
 "gamePlanWhy" = "Eine kurze Liste reicht: die Levels, die Figuren und was wegfällt, wenn die Zeit knapp wird.";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "Was ist fertig, bevor Spieler kommen?";
 "gameSafeVersion" = "Spieler sehen die Versionsnummer, und ich bewahre die Dateien jeder Version auf";
 "gameSafeWhy" = "Nach der Veröffentlichung musst du wissen, was kaputtgeht und was Spieler denken. Später ist das viel schwerer einzubauen.";
-"gameSaidWhy" = "Das hattest du schon vor HeyGM oder hast es woanders ausprobiert. Ich habe es nicht geprüft.";
+"gameSaidWhy" = "Das war schon fertig, bevor du zu HeyGM kamst, oder du hast es woanders ausprobiert. Ich habe es nicht geprüft.";
 "gameSaveFailed" = "Ich konnte diese Antwort nicht speichern. Bitte versuch es noch einmal.";
 "gameSend" = "Senden";
 "gameSizeLarge" = "Viele Stunden";
@@ -3030,13 +3036,15 @@
 "gameStartHint" = "Eine Motte, die nachts Briefe austrägt …";
 "gameStartOne" = "Ein Spiel beginnen";
 "gameStartWhy" = "Erzähl mir deine Idee in deinen eigenen Worten. Eine Zeile genügt, und ein langer Text ist auch gut.";
-"gameStateDone" = "fertig";
-"gameStateHere" = "Gerade hier";
-"gameStateLater" = "Später";
-"gameStateLook" = "braucht einen Blick";
+"gameStateDone" = "Fertig";
+"gameStateHere" = "Du bist hier";
+"gameStateLater" = "Wartet";
+"gameStateLook" = "Bitte ansehen";
+"gameStateNext" = "Als Nächstes";
+"gameStateNotYet" = "Noch nicht begonnen";
 "gameStateOpen" = "Offen";
-"gameStateSaid" = "Hattest du schon";
-"gameStateSkipped" = "übersprungen";
+"gameStateSaid" = "Fertig";
+"gameStateSkipped" = "Übersprungen";
 "gameStepBuild" = "Bauen";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Idee";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "Wie möchtest du es bauen?";
 "gameWorkVisual" = "Ich nutze einen visuellen Editor";
 "gameWorkWhy" = "Du kannst später noch wechseln.";
-"gameWorkYou" = "Bereit für dich";
+"gameWorkYou" = "Du bist dran";
 "gameYouPublish" = "Du drückst auf Veröffentlichen. Ich tue das nie.";
 "handoverQuit" = "Beenden";
 "handoverRunBothFolders" = "%2$@ hat an zwei Orten gespeicherte Arbeit gefunden: in seinem eigenen Ordner und in dem von %1$@. Öffne %2$@ einmal mit seinem Fenster, um die Arbeit zu wählen, die es öffnet, und führ diesen Befehl dann erneut aus.";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "Eine Aufnahme läuft";
 "shellNav" = "Dein Studio";
 "shellNavFind" = "Finden";
-"shellNavPath" = "Weg";
+"shellNavPath" = "Roadmap";
 "shellNavStudio" = "Studio";
 "shellNextKeysHint" = "Esc bricht ab · jede andere Taste wirkt wie gewohnt";
 "shellNextKeysLabel" = "Nächste Tasten";

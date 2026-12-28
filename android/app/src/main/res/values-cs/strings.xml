@@ -3375,6 +3375,7 @@
     <string name="gameFilesTitle">Obrázky a soubory</string>
     <string name="gameFilesTooBig">Větší než 50 MB, proto vynecháno: %1$s. Ostatní soubory zůstaly.</string>
     <string name="gameFilesWhere">Kde jsou poznámky ke hře</string>
+    <string name="gameFirstTitle">Vaše první verze</string>
     <string name="gameFirstVersionTask">První verze hry %1$s</string>
     <string name="gameFirstWait">Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.</string>
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
@@ -3415,6 +3416,8 @@
     <string name="gameGenreWhy">Stačí ta nejbližší možnost.</string>
     <string name="gameGoOn">Přejít na: %1$s</string>
     <string name="gameGoOnWith">Pokračovat, %1$s: %2$s</string>
+    <string name="gameHelpersBusy">Vaši pomocníci pracují</string>
+    <string name="gameHelpersBusyWhy">Můžete odejít. Zavolám vás, až budete na řadě.</string>
     <string name="gameHoursFew">1 až 3 hodiny</string>
     <string name="gameHoursMany">Více než 10 hodin</string>
     <string name="gameHoursSome">4 až 10 hodin</string>
@@ -3439,6 +3442,7 @@
     <string name="gameIdeaName7">Noční trh</string>
     <string name="gameIdeaName8">Tichý duch</string>
     <string name="gameIdeaName9">Kráčející dům</string>
+    <string name="gameIdeaTold">Váš nápad</string>
     <string name="gameIdeasMore">Další tři nápady</string>
     <string name="gameIdeasTitle">Co vás zajímá?</string>
     <string name="gameKeepGoing">Pokračovat ve hře</string>
@@ -3463,6 +3467,7 @@
     <string name="gameLiveCrash">Opravit pád hry</string>
     <string name="gameLiveListen">Roztřídit, co hráči říkají</string>
     <string name="gameLiveNewPart">Postavit novou část</string>
+    <string name="gameLiveTitle">Co chcete udělat teď?</string>
     <string name="gameLiveUpdate">Udělat aktualizaci</string>
     <string name="gameLiveWhy">Po vydání nasloucháte hráčům, opravujete a přidáváte další věci. V mnoha hrách New Game+ znamená, že jste hru jednou dohráli a pokračujete se vším, co jste získali.</string>
     <string name="gameLoadFailed">Tuto hru se nepodařilo otevřít. Zkuste to znovu.</string>
@@ -3560,6 +3565,7 @@
     <string name="gamePlainUnchecked">Proběhly jen vlastní kontroly tvé hry, pokud nějaké má. Co se změnilo, popisuje pomocník vlastními slovy.</string>
     <string name="gamePlanDemo">Připravit demo s GM</string>
     <string name="gamePlanGo">Plán je dobrý. Stavět</string>
+    <string name="gamePlanMake">Udělejte plán své hry</string>
     <string name="gamePlanTitle">Je plán vaší hry hotový?</string>
     <string name="gamePlanWhole">Naplánovat celou hru s GM</string>
     <string name="gamePlanWhy">Stačí krátký seznam: úrovně, postavy a co vynechat, když dojde čas.</string>
@@ -3639,7 +3645,7 @@
     <string name="gameSafeTitle">Co je připravené, než přijdou hráči?</string>
     <string name="gameSafeVersion">Hráči vidí číslo verze a já si nechávám soubory každé verze</string>
     <string name="gameSafeWhy">Po vydání potřebujete vědět, co se rozbíjí a co si hráči myslí. Později se to přidává mnohem hůř.</string>
-    <string name="gameSaidWhy">Tohle jste měli už před HeyGM, nebo zkoušeli jinde. Ověřené to nemám.</string>
+    <string name="gameSaidWhy">Toto bylo hotové před příchodem do HeyGM, nebo vyzkoušené jinde. Nekontroloval jsem to.</string>
     <string name="gameSaveFailed">Tuto odpověď se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="gameSend">Odeslat</string>
     <string name="gameSizeLarge">Mnoho hodin</string>
@@ -3669,13 +3675,15 @@
     <string name="gameStartHint">Můra, která v noci nosí dopisy…</string>
     <string name="gameStartOne">Začít hru</string>
     <string name="gameStartWhy">Řekněte mi svůj nápad vlastními slovy. Stačí jeden řádek a dlouhý text je taky v pořádku.</string>
-    <string name="gameStateDone">hotovo</string>
-    <string name="gameStateHere">Teď zde</string>
-    <string name="gameStateLater">Později</string>
-    <string name="gameStateLook">potřebuje pohled</string>
+    <string name="gameStateDone">Hotovo</string>
+    <string name="gameStateHere">Jste tady</string>
+    <string name="gameStateLater">Čeká</string>
+    <string name="gameStateLook">Potřebuje kontrolu</string>
+    <string name="gameStateNext">Další na řadě</string>
+    <string name="gameStateNotYet">Nezačato</string>
     <string name="gameStateOpen">Otevřeno</string>
-    <string name="gameStateSaid">To už máte</string>
-    <string name="gameStateSkipped">přeskočeno</string>
+    <string name="gameStateSaid">Hotovo</string>
+    <string name="gameStateSkipped">Přeskočeno</string>
     <string name="gameStepBuild">Stavba</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Nápad</string>
@@ -3727,7 +3735,7 @@
     <string name="gameWorkTitle">Jak ji chcete stavět?</string>
     <string name="gameWorkVisual">Používám vizuální editor</string>
     <string name="gameWorkWhy">Později to ještě můžete změnit.</string>
-    <string name="gameWorkYou">Připraveno pro vás</string>
+    <string name="gameWorkYou">Jste na řadě</string>
     <string name="gameYouPublish">Tlačítko pro zveřejnění stisknete vy. Já nikdy.</string>
     <string name="handoverQuit">Ukončit</string>
     <string name="handoverRunBothFolders">Aplikace %2$s našla uloženou práci na dvou místech: ve své vlastní složce a ve složce aplikace %1$s. Jednou otevřete aplikaci %2$s s oknem, vyberte práci, kterou má otevřít, a pak tento příkaz spusťte znovu.</string>
@@ -11897,7 +11905,7 @@
     <string name="shellMainMessageRecording">Probíhá nahrávání</string>
     <string name="shellNav">Vaše studio</string>
     <string name="shellNavFind">Najít</string>
-    <string name="shellNavPath">Cesta</string>
+    <string name="shellNavPath">Plán cesty</string>
     <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc zruší · jiná klávesa funguje jako obvykle</string>
     <string name="shellNextKeysLabel">Další klávesy</string>
