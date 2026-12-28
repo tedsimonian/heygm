@@ -826,14 +826,10 @@ export function openCrewModels(): void {
 
 /** Usage's Set a cost limit and a game's Change this amount: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt(
-    "ai",
-    '[data-setting="cost-limit"] [role="switch"]:enabled',
-    (found) => {
-      focusWithRing(found);
-      keepInMiddle(found);
-    },
-  );
+  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled', (found) => {
+    focusWithRing(found);
+    keepInMiddle(found);
+  });
 }
 
 /** How long a settings section may still load the rows above a place it was opened at. */
