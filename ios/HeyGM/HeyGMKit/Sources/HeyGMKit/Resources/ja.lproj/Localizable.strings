@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "ルールをスキップしてマージ";
 "mergeButtonWhenChecksPass" = "チェックに合格したらマージ";
 "mergeContinues" = "このマージの後もタスクは続きます。";
-"mergeDirectionAsk" = "指示 %1$@ により、このマージはあなたが判断します。";
+"mergeDirectionAsk" = "このような変更は自分で決めるとのことなので、あなたの承認を待っています。";
 "mergeDirectionAtVersion" = "バージョン %2$@：%1$@";
 "mergeDirectionInvalidated" = "このバージョンのマージは指示で許可されなくなりました";
 "mergeDirectionNone" = "このマージに該当する常設の指示はありません。";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "%1$@ 上のフォルダのパス";
 "settingsAddProjectGoesInto" = "プロジェクトのフォルダ %1$@ に入ります。";
 "settingsAddProjectHostRepo" = "%1$@ のリポジトリ";
-"settingsAddProjectLabel" = "プロジェクトを追加";
+"settingsAddProjectLabel" = "ゲームを追加";
 "settingsAddProjectLimitedAccounts" = "このプロジェクトで使用できる制限付きアカウント";
 "settingsAddProjectName" = "名前";
 "settingsAddProjectNew" = "新しいプロジェクト";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "慎重さのレベル";
 "settingsRunbookCasualProjectsDescription" = "GMが趣味や個人用の小さなプロジェクトをどう用意するか。";
 "settingsRunbookCasualProjectsName" = "気軽なプロジェクト";
-"settingsRunbookCleanUiDescription" = "画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。";
+"settingsRunbookCleanUiDescription" = "画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。";
 "settingsRunbookCleanUiName" = "すっきりした UI";
 "settingsRunbookComputerCleanupDescription" = "許可を得てから読み取りだけで確認し、止めるか削除する残りものをカードで選び、各 Mac のファイル変更サービスを見守ります。";
 "settingsRunbookComputerCleanupName" = "コンピューターの片付け";

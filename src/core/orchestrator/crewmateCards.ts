@@ -51,6 +51,7 @@ import {
   STABLE_CARD_ID_MAX,
   savedStoryRefusal,
 } from "../pi/cardTool";
+import { oldNameRefusal } from "../pi/personWords";
 import { verifyKeptValidationRunsSync } from "../pi/validationEvidence";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import {
@@ -951,13 +952,15 @@ export class CrewmateCards {
     });
     // The shape lint runs at the crewmate boundary too (WI-11), whichever
     // backend's tool emitted the card; a refusal is the tool's error text.
-    const refusal = lintCrewmateCard(finished, {
-      rigor: this.options.tasks.policiesOf(this.options.tasks.get(task.id))?.rigor.value,
-      tieredStory:
-        presentationChecked !== undefined &&
-        ownPresentation?.revisions.find((story) => story.revision === presentationChecked.revision)
-          ?.version === 2,
-    });
+    const refusal =
+      lintCrewmateCard(finished, {
+        rigor: this.options.tasks.policiesOf(this.options.tasks.get(task.id))?.rigor.value,
+        tieredStory:
+          presentationChecked !== undefined &&
+          ownPresentation?.revisions.find(
+            (story) => story.revision === presentationChecked.revision,
+          )?.version === 2,
+      }) ?? oldNameRefusal(`${finished.title} ${finished.body}`);
     if (refusal) throw new CardRefusedError(`Card refused: ${refusal}`, "shape", refusal);
     // The crewmate says the saved sign-in its browser was given did not
     // sign the page in: that save keeps the mark before anything is offered

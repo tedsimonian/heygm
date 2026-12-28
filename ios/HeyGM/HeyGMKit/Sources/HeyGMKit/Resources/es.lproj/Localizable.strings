@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "Fusionar omitiendo las reglas";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
 "mergeContinues" = "La tarea continúa después de esta fusión.";
-"mergeDirectionAsk" = "Tu directriz %1$@ te reserva esta fusión.";
+"mergeDirectionAsk" = "Pediste decidir tú sobre cambios como este, así que espera tu sí.";
 "mergeDirectionAtVersion" = "Versión %2$@: %1$@";
 "mergeDirectionInvalidated" = "la directriz ya no permite fusionar esta versión";
 "mergeDirectionNone" = "Ninguna directriz permanente cubre esta fusión.";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "La ruta de la carpeta en %1$@";
 "settingsAddProjectGoesInto" = "Va a tu carpeta de proyectos, %1$@.";
 "settingsAddProjectHostRepo" = "Repositorio de %1$@";
-"settingsAddProjectLabel" = "Agregar proyecto";
+"settingsAddProjectLabel" = "Agregar un juego";
 "settingsAddProjectLimitedAccounts" = "Cuentas limitadas que este proyecto puede usar";
 "settingsAddProjectName" = "Nombre";
 "settingsAddProjectNew" = "Proyecto nuevo";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "Niveles de cuidado";
 "settingsRunbookCasualProjectsDescription" = "Cómo prepara el GM proyectos pequeños por diversión o para uso personal.";
 "settingsRunbookCasualProjectsName" = "Proyectos informales";
-"settingsRunbookCleanUiDescription" = "Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.";
+"settingsRunbookCleanUiDescription" = "Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.";
 "settingsRunbookCleanUiName" = "Interfaz limpia";
 "settingsRunbookComputerCleanupDescription" = "Una revisión de solo lectura tras tu permiso, una tarjeta para elegir qué restos detener o eliminar, y la vigilancia del servicio de cambios de archivos en cada Mac.";
 "settingsRunbookComputerCleanupName" = "Limpieza de la computadora";

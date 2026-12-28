@@ -3864,7 +3864,7 @@ mergeButtonSendForReview
 mergeButtonSkippingRules		
 mergeButtonWhenChecksPass		
 mergeContinues		
-mergeDirectionAsk	id	
+mergeDirectionAsk		
 mergeDirectionAtVersion	answer,head	
 mergeDirectionInvalidated		
 mergeDirectionNone		

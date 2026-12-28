@@ -157,7 +157,7 @@ heygm-task-axi create title: description 116 characters
 heygm-task-axi create user_words: description 115 characters
 heygm-task-axi followup goal: description 90 characters
 heygm-task-axi followup why: description 126 characters
-heygm-task-axi report needs_firstmate: description 297 characters
+heygm-task-axi report needs_firstmate: description 294 characters
 heygm-task-axi report summary: description 129 characters
 heygm-task-axi settle closing_sentence: description 241 characters
 heygm-task-axi sql query: description 2044 characters

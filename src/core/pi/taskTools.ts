@@ -242,7 +242,7 @@ const PRIORITY = Type.Optional(
 const START_POLICY_VALUES = ["when-ready", "on-request"] as const;
 
 const START_POLICY = stringEnum(START_POLICY_VALUES, {
-  description: `when-ready starts when blocks/holds clear. on-request (the default): no helper starts on it until update_task start_now. Leave a parent on request: its children do its work. For captain-requested waits (e.g. file for later), captain_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${CAPTAIN_WAIT_WORDS}`,
+  description: `when-ready starts when blocks/holds clear. on-request (the default): no helper starts on it until update_task start_now. Leave a parent on request: its children do its work. For user-requested waits (e.g. file for later), captain_stop true silences alarms until start; on a task with blocked_by, until those all close, when you hear it. ${CAPTAIN_WAIT_WORDS}`,
 });
 
 function undeclaredPrerequisites(verb: "filed" | "changed") {
@@ -497,7 +497,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       start_policy: Type.Optional(
         stringEnum(START_POLICY_VALUES, {
           description:
-            "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a captain-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
+            "As create_task's start_policy. on-request parks started work: stops the turn, keeps work; only start_now wakes it. Give a reason for a user-requested pause or a stall blocker no steer can change; never steer it to stay idle.",
         }),
       ),
       captain_part: Type.Optional(
@@ -572,7 +572,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       program_bound: Type.Optional(Type.Integer()),
       crew_speed: Type.Optional(
         Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
-          description: "Captain-only crew/summary speed next request; null inherits Models.",
+          description: "User-only helper/summary speed next request; null inherits Models.",
         }),
       ),
       override_model_id: Type.Optional(
@@ -596,7 +596,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       reasoning: Type.Optional(
         Type.Union([stringEnum(reasoningPickSchema.options), Type.Null()], {
           description:
-            "Captain-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
+            "User-named effort for open or started work; null inherits Models. On started work: the task-settings guide.",
         }),
       ),
       delivery: Type.Optional(

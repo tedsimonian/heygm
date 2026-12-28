@@ -3870,7 +3870,7 @@ public enum PhoneMessages {
     public static func `mergeButtonSkippingRules`() -> String { PhoneWords.format("mergeButtonSkippingRules", []) }
     public static func `mergeButtonWhenChecksPass`() -> String { PhoneWords.format("mergeButtonWhenChecksPass", []) }
     public static func `mergeContinues`() -> String { PhoneWords.format("mergeContinues", []) }
-    public static func `mergeDirectionAsk`(`id`: String) -> String { PhoneWords.format("mergeDirectionAsk", [`id`]) }
+    public static func `mergeDirectionAsk`() -> String { PhoneWords.format("mergeDirectionAsk", []) }
     public static func `mergeDirectionAtVersion`(`answer`: String, `head`: String) -> String { PhoneWords.format("mergeDirectionAtVersion", [`answer`, `head`]) }
     public static func `mergeDirectionInvalidated`() -> String { PhoneWords.format("mergeDirectionInvalidated", []) }
     public static func `mergeDirectionNone`() -> String { PhoneWords.format("mergeDirectionNone", []) }
@@ -15180,7 +15180,7 @@ extension PhoneWords {
         "mergeButtonSkippingRules": [],
         "mergeButtonWhenChecksPass": [],
         "mergeContinues": [],
-        "mergeDirectionAsk": ["id"],
+        "mergeDirectionAsk": [],
         "mergeDirectionAtVersion": ["answer", "head"],
         "mergeDirectionInvalidated": [],
         "mergeDirectionNone": [],

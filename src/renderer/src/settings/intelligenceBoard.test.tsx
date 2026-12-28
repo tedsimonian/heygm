@@ -6,6 +6,7 @@ import {
   FirstmateModelSelect,
   firstmateModelByName,
   firstmateModelChoices,
+  firstmateModelKey,
   firstmateModelOptionLabel,
   firstmatePinIsOffered,
   firstmateSeatDescription,
@@ -21,6 +22,17 @@ describe("Firstmate model options", () => {
     expect(firstmateModelOptionLabel({ provider: "openai-codex", id: "gpt-5.5" })).toBe(
       "Codex · gpt-5.5",
     );
+  });
+
+  it("uses the name the model's own row gives it, saying its provider once", () => {
+    const claude = { provider: "anthropic-claude", id: "claude-opus-5-5" };
+    const codex = { provider: "openai-codex", id: "gpt-5.5" };
+    const names = new Map([
+      [firstmateModelKey(claude), "Claude Opus 5.5"],
+      [firstmateModelKey(codex), "GPT-5.5"],
+    ]);
+    expect(firstmateModelOptionLabel(claude, names)).toBe("Claude Opus 5.5");
+    expect(firstmateModelOptionLabel(codex, names)).toBe("Codex · GPT-5.5");
   });
 
   it("offers Claude beside the Pi providers, omits retired ones, keeps custom ones from models.json", () => {

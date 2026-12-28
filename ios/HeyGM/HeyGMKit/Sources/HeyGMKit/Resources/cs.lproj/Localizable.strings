@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
 "mergeContinues" = "Úkol po tomto sloučení pokračuje.";
-"mergeDirectionAsk" = "Vaše zásada %1$@ nechává toto sloučení na vás.";
+"mergeDirectionAsk" = "O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.";
 "mergeDirectionAtVersion" = "Verze %2$@: %1$@";
 "mergeDirectionInvalidated" = "zásada už tuto verzi neschvaluje";
 "mergeDirectionNone" = "Na toto sloučení se nevztahuje žádná trvalá zásada.";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "Cesta ke složce na počítači %1$@";
 "settingsAddProjectGoesInto" = "Uloží se do vaší složky projektů, %1$@.";
 "settingsAddProjectHostRepo" = "Repozitář %1$@";
-"settingsAddProjectLabel" = "Přidat projekt";
+"settingsAddProjectLabel" = "Přidat hru";
 "settingsAddProjectLimitedAccounts" = "Omezené účty, které smí tento projekt používat";
 "settingsAddProjectName" = "Název";
 "settingsAddProjectNew" = "Nový projekt";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "Úrovně důkladnosti";
 "settingsRunbookCasualProjectsDescription" = "Jak GM zakládá malé projekty pro zábavu nebo osobní potřebu.";
 "settingsRunbookCasualProjectsName" = "Nenáročné projekty";
-"settingsRunbookCleanUiDescription" = "Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.";
+"settingsRunbookCleanUiDescription" = "Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.";
 "settingsRunbookCleanUiName" = "Čisté rozhraní";
 "settingsRunbookComputerCleanupDescription" = "Prohlídka jen pro čtení po vašem svolení, karta k výběru zbytků, které se mají zastavit nebo smazat, a dohled nad službou sledování změn souborů na každém Macu.";
 "settingsRunbookComputerCleanupName" = "Úklid počítače";

@@ -3870,7 +3870,7 @@ object PhoneMessages {
     fun `mergeButtonSkippingRules`(): String = PhoneWords.format("mergeButtonSkippingRules", listOf())
     fun `mergeButtonWhenChecksPass`(): String = PhoneWords.format("mergeButtonWhenChecksPass", listOf())
     fun `mergeContinues`(): String = PhoneWords.format("mergeContinues", listOf())
-    fun `mergeDirectionAsk`(`id`: String): String = PhoneWords.format("mergeDirectionAsk", listOf(`id`))
+    fun `mergeDirectionAsk`(): String = PhoneWords.format("mergeDirectionAsk", listOf())
     fun `mergeDirectionAtVersion`(`answer`: String, `head`: String): String = PhoneWords.format("mergeDirectionAtVersion", listOf(`answer`, `head`))
     fun `mergeDirectionInvalidated`(): String = PhoneWords.format("mergeDirectionInvalidated", listOf())
     fun `mergeDirectionNone`(): String = PhoneWords.format("mergeDirectionNone", listOf())

@@ -12,7 +12,11 @@ import { APP_WINDOW, openWindow } from "./window";
 // A scroll bar that takes room comes in on a tall section and goes on a short
 // one; it used to narrow the scroll region, recentre the column and move the
 // tab list sideways.
-test("the Settings tab list and section keep one place whether or not the section scrolls", async () => {
+// Opens every page and inner page twice: 12 s at its fastest on the machine that
+// runs the checks, and five times that is the budget (docs/test-cohorts.md).
+test("the Settings tab list and section keep one place whether or not the section scrolls", {
+  timeout: 65_000,
+}, async () => {
   await page.viewport(APP_WINDOW.width, APP_WINDOW.height);
   // Draw a scroll bar that takes room, as a Mac with a mouse attached or
   // "Show scroll bars: Always" does, even where this browser floats its own.

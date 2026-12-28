@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "Fusionner en ignorant les règles";
 "mergeButtonWhenChecksPass" = "Fusionner une fois les vérifications réussies";
 "mergeContinues" = "La tâche se poursuit après cette fusion.";
-"mergeDirectionAsk" = "Votre directive %1$@ vous réserve cette fusion.";
+"mergeDirectionAsk" = "Vous avez demandé à décider vous-même de ce genre de changement, il attend donc votre accord.";
 "mergeDirectionAtVersion" = "Version %2$@ : %1$@";
 "mergeDirectionInvalidated" = "la directive n’autorise plus la fusion de cette version";
 "mergeDirectionNone" = "Aucune directive permanente ne couvre cette fusion.";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "Le chemin du dossier sur %1$@";
 "settingsAddProjectGoesInto" = "Va dans votre dossier de projets, %1$@.";
 "settingsAddProjectHostRepo" = "Dépôt %1$@";
-"settingsAddProjectLabel" = "Ajouter un projet";
+"settingsAddProjectLabel" = "Ajouter un jeu";
 "settingsAddProjectLimitedAccounts" = "Comptes limités que ce projet peut utiliser";
 "settingsAddProjectName" = "Nom";
 "settingsAddProjectNew" = "Nouveau projet";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "Niveaux de soin";
 "settingsRunbookCasualProjectsDescription" = "Comment le GM met en place de petits projets pour le plaisir ou un usage personnel.";
 "settingsRunbookCasualProjectsName" = "Projets de loisir";
-"settingsRunbookCleanUiDescription" = "Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.";
+"settingsRunbookCleanUiDescription" = "Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.";
 "settingsRunbookCleanUiName" = "Interface épurée";
 "settingsRunbookComputerCleanupDescription" = "Un examen en lecture seule après autorisation, une carte pour choisir les restes à arrêter ou supprimer, et la surveillance du service de suivi des fichiers sur chaque Mac.";
 "settingsRunbookComputerCleanupName" = "Nettoyage de l’ordinateur";

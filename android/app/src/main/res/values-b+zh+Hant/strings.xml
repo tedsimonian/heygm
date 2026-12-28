@@ -4124,7 +4124,7 @@
     <string name="mergeButtonSkippingRules">略過規則合併</string>
     <string name="mergeButtonWhenChecksPass">檢查通過後合併</string>
     <string name="mergeContinues">這次合併後，任務會繼續進行。</string>
-    <string name="mergeDirectionAsk">根據你的指示 %1$s，這次合併由你決定。</string>
+    <string name="mergeDirectionAsk">你說過這類變更由你自己決定，所以正在等你同意。</string>
     <string name="mergeDirectionAtVersion">版本 %2$s：%1$s</string>
     <string name="mergeDirectionInvalidated">這項指示不再允許合併此版本</string>
     <string name="mergeDirectionNone">沒有適用於這次合併的長期指示。</string>
@@ -7269,7 +7269,7 @@
     <string name="settingsAddProjectFolderPathOn">這個資料夾在 %1$s 上的路徑</string>
     <string name="settingsAddProjectGoesInto">放進你的專案資料夾 %1$s。</string>
     <string name="settingsAddProjectHostRepo">%1$s 存放庫</string>
-    <string name="settingsAddProjectLabel">加入專案</string>
+    <string name="settingsAddProjectLabel">加入遊戲</string>
     <string name="settingsAddProjectLimitedAccounts">此專案可使用的受限帳號</string>
     <string name="settingsAddProjectName">名稱</string>
     <string name="settingsAddProjectNew">新專案</string>
@@ -9650,7 +9650,7 @@
     <string name="settingsRunbookCareName">謹慎度等級</string>
     <string name="settingsRunbookCasualProjectsDescription">GM 如何建立用於娛樂或個人用途的小專案。</string>
     <string name="settingsRunbookCasualProjectsName">休閒專案</string>
-    <string name="settingsRunbookCleanUiDescription">讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。</string>
+    <string name="settingsRunbookCleanUiDescription">讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。</string>
     <string name="settingsRunbookCleanUiName">簡潔介面</string>
     <string name="settingsRunbookComputerCleanupDescription">獲得許可後進行唯讀查看，用一張卡片選擇要停止或刪除哪些殘留，並留意每台 Mac 的檔案變更服務。</string>
     <string name="settingsRunbookComputerCleanupName">電腦清理</string>

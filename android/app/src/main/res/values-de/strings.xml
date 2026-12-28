@@ -4252,7 +4252,7 @@
     <string name="mergeButtonSkippingRules">Zusammenführen, Regeln überspringen</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
-    <string name="mergeDirectionAsk">Deine Anweisung %1$s überlässt dir diese Zusammenführung.</string>
+    <string name="mergeDirectionAsk">Du wolltest über solche Änderungen selbst entscheiden, deshalb wartet es auf dein Ja.</string>
     <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr</string>
     <string name="mergeDirectionNone">Keine dauerhafte Anweisung gilt für diese Zusammenführung.</string>
@@ -7516,7 +7516,7 @@
     <string name="settingsAddProjectFolderPathOn">Der Pfad des Ordners auf %1$s</string>
     <string name="settingsAddProjectGoesInto">Kommt in deinen Projektordner, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Projekt auf %1$s</string>
-    <string name="settingsAddProjectLabel">Projekt hinzufügen</string>
+    <string name="settingsAddProjectLabel">Spiel hinzufügen</string>
     <string name="settingsAddProjectLimitedAccounts">Beschränkte Konten für dieses Projekt</string>
     <string name="settingsAddProjectName">Name</string>
     <string name="settingsAddProjectNew">Neues Projekt</string>
@@ -9951,7 +9951,7 @@
     <string name="settingsRunbookCareName">Sorgfaltsstufen</string>
     <string name="settingsRunbookCasualProjectsDescription">Wie der GM kleine Projekte zum Spaß oder für den eigenen Gebrauch anlegt.</string>
     <string name="settingsRunbookCasualProjectsName">Kleine Projekte</string>
-    <string name="settingsRunbookCleanUiDescription">Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.</string>
+    <string name="settingsRunbookCleanUiDescription">Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.</string>
     <string name="settingsRunbookCleanUiName">Aufgeräumte Oberfläche</string>
     <string name="settingsRunbookComputerCleanupDescription">Ein reiner Lese-Blick nach deiner Erlaubnis, eine Karte, um zu wählen, welche Reste gestoppt oder gelöscht werden, und die Beobachtung des Dateiänderungsdienstes auf jedem Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Computer aufräumen</string>

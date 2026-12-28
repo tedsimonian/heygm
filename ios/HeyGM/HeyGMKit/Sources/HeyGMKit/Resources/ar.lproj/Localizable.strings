@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
 "mergeContinues" = "تستمر المهمة بعد هذا الدمج.";
-"mergeDirectionAsk" = "يترك توجيهك %1$@ قرار هذا الدمج لك.";
+"mergeDirectionAsk" = "طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.";
 "mergeDirectionAtVersion" = "الإصدار %2$@: %1$@";
 "mergeDirectionInvalidated" = "لم يعد التوجيه يسمح بدمج هذا الإصدار";
 "mergeDirectionNone" = "لا ينطبق أي توجيه دائم على هذا الدمج.";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "مسار المجلد على %1$@";
 "settingsAddProjectGoesInto" = "يوضع في مجلد مشاريعك، %1$@.";
 "settingsAddProjectHostRepo" = "مستودع على %1$@";
-"settingsAddProjectLabel" = "إضافة مشروع";
+"settingsAddProjectLabel" = "إضافة لعبة";
 "settingsAddProjectLimitedAccounts" = "الحسابات المقيّدة التي يمكن لهذا المشروع استخدامها";
 "settingsAddProjectName" = "الاسم";
 "settingsAddProjectNew" = "مشروع جديد";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "مستويات العناية";
 "settingsRunbookCasualProjectsDescription" = "كيف يجهّز GM مشاريع صغيرة للمتعة أو للاستخدام الشخصي.";
 "settingsRunbookCasualProjectsName" = "المشاريع الخفيفة";
-"settingsRunbookCleanUiDescription" = "ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.";
+"settingsRunbookCleanUiDescription" = "ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.";
 "settingsRunbookCleanUiName" = "واجهة نظيفة";
 "settingsRunbookComputerCleanupDescription" = "نظرة للقراءة فقط بعد الإذن، وبطاقة لاختيار ما يُوقف أو يُحذف من البقايا، ومراقبة خدمة تغييرات الملفات على كل Mac.";
 "settingsRunbookComputerCleanupName" = "تنظيف الحاسوب";

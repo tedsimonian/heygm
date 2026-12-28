@@ -134,7 +134,9 @@ describe("a task set at its start to merge by itself under a direction", () => {
       outcome: "answered",
     });
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
-    expect(card()?.body).toContain("Your direction d:d-meter-fixes leaves this merge to you.");
+    expect(card()?.body).toContain(
+      "You asked to decide about changes like this yourself, so it waits for your yes.",
+    );
     expect(h.forge.merges).toEqual([]);
   });
 

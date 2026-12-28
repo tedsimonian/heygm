@@ -4380,7 +4380,7 @@
     <string name="mergeButtonSkippingRules">Fusionar omitiendo las reglas</string>
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
     <string name="mergeContinues">La tarea continúa después de esta fusión.</string>
-    <string name="mergeDirectionAsk">Tu directriz %1$s te reserva esta fusión.</string>
+    <string name="mergeDirectionAsk">Pediste decidir tú sobre cambios como este, así que espera tu sí.</string>
     <string name="mergeDirectionAtVersion">Versión %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">la directriz ya no permite fusionar esta versión</string>
     <string name="mergeDirectionNone">Ninguna directriz permanente cubre esta fusión.</string>
@@ -7763,7 +7763,7 @@
     <string name="settingsAddProjectFolderPathOn">La ruta de la carpeta en %1$s</string>
     <string name="settingsAddProjectGoesInto">Va a tu carpeta de proyectos, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Repositorio de %1$s</string>
-    <string name="settingsAddProjectLabel">Agregar proyecto</string>
+    <string name="settingsAddProjectLabel">Agregar un juego</string>
     <string name="settingsAddProjectLimitedAccounts">Cuentas limitadas que este proyecto puede usar</string>
     <string name="settingsAddProjectName">Nombre</string>
     <string name="settingsAddProjectNew">Proyecto nuevo</string>
@@ -10252,7 +10252,7 @@
     <string name="settingsRunbookCareName">Niveles de cuidado</string>
     <string name="settingsRunbookCasualProjectsDescription">Cómo prepara el GM proyectos pequeños por diversión o para uso personal.</string>
     <string name="settingsRunbookCasualProjectsName">Proyectos informales</string>
-    <string name="settingsRunbookCleanUiDescription">Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.</string>
+    <string name="settingsRunbookCleanUiDescription">Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.</string>
     <string name="settingsRunbookCleanUiName">Interfaz limpia</string>
     <string name="settingsRunbookComputerCleanupDescription">Una revisión de solo lectura tras tu permiso, una tarjeta para elegir qué restos detener o eliminar, y la vigilancia del servicio de cambios de archivos en cada Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Limpieza de la computadora</string>

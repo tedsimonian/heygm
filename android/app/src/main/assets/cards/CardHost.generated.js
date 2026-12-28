@@ -137606,41 +137606,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The task continues after this merge.`;
   }
-  function mergeDirectionAsk(input2) {
-    const id2 = input2.id;
+  function mergeDirectionAsk() {
     switch (currentLanguage()) {
       case "ar":
-        return `يترك توجيهك ${id2} قرار هذا الدمج لك.`;
+        return `طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.`;
       case "cs":
-        return `Vaše zásada ${id2} nechává toto sloučení na vás.`;
+        return `O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.`;
       case "de":
-        return `Deine Anweisung ${id2} überlässt dir diese Zusammenführung.`;
+        return `Du wolltest über solche Änderungen selbst entscheiden, deshalb wartet es auf dein Ja.`;
       case "es":
-        return `Tu directriz ${id2} te reserva esta fusión.`;
+        return `Pediste decidir tú sobre cambios como este, así que espera tu sí.`;
       case "fr":
-        return `Votre directive ${id2} vous réserve cette fusion.`;
+        return `Vous avez demandé à décider vous-même de ce genre de changement, il attend donc votre accord.`;
       case "ja":
-        return `指示 ${id2} により、このマージはあなたが判断します。`;
+        return `このような変更は自分で決めるとのことなので、あなたの承認を待っています。`;
       case "ko":
-        return `지침 ${id2}에 따라 이번 병합은 직접 결정합니다.`;
+        return `이런 변경은 직접 결정하겠다고 하셔서 승인을 기다리고 있어요.`;
       case "pl":
-        return `Twoja wytyczna ${id2} zostawia decyzję o tym scaleniu tobie.`;
+        return `O takich zmianach chcesz decydować samodzielnie, więc czeka to na twoją zgodę.`;
       case "pt-BR":
-        return `Sua diretriz ${id2} deixa esta mesclagem a seu critério.`;
+        return `Você pediu para decidir sobre mudanças como esta, então ela espera o seu sim.`;
       case "ru":
-        return `Согласно вашему указанию ${id2}, решение об этом слиянии принимаете вы.`;
+        return `Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.`;
       case "vi":
-        return `Theo chỉ dẫn ${id2}, bạn quyết định lần hợp nhất này.`;
+        return `Bạn đã yêu cầu tự quyết định những thay đổi như thế này, nên nó đang chờ bạn đồng ý.`;
       case "zh-Hans":
-        return `根据你的指示 ${id2}，此次合并由你决定。`;
+        return `你说过这类更改由你自己决定，所以正在等你同意。`;
       case "zh-Hant":
-        return `根據你的指示 ${id2}，這次合併由你決定。`;
+        return `你說過這類變更由你自己決定，所以正在等你同意。`;
       case "en-XA":
-        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ļéáṽéš ţĥîš ɱéŕĝé ţö ýöû. ~~~~~~~~~~~~~~]`;
+        return `[Ýöû ášķéð ţö ðéçîðé áƀöûţ çĥáñĝéš ļîķé ţĥîš ýöûŕšéļƒ, šö îţ ŵáîţš ƒöŕ ýöûŕ ýéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your direction ‬${id2}‮ leaves this merge to you.‬`;
+        return `‮You asked to decide about changes like this yourself, so it waits for your yes.‬`;
     }
-    return `Your direction ${id2} leaves this merge to you.`;
+    return `You asked to decide about changes like this yourself, so it waits for your yes.`;
   }
   function mergeDirectionAtVersion(input2) {
     const answer = input2.answer;
@@ -213028,37 +213027,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAddProjectLabel() {
     switch (currentLanguage()) {
       case "ar":
-        return `إضافة مشروع`;
+        return `إضافة لعبة`;
       case "cs":
-        return `Přidat projekt`;
+        return `Přidat hru`;
       case "de":
-        return `Projekt hinzufügen`;
+        return `Spiel hinzufügen`;
       case "es":
-        return `Agregar proyecto`;
+        return `Agregar un juego`;
       case "fr":
-        return `Ajouter un projet`;
+        return `Ajouter un jeu`;
       case "ja":
-        return `プロジェクトを追加`;
+        return `ゲームを追加`;
       case "ko":
-        return `프로젝트 추가`;
+        return `게임 추가`;
       case "pl":
-        return `Dodaj projekt`;
+        return `Dodaj grę`;
       case "pt-BR":
-        return `Adicionar projeto`;
+        return `Adicionar um jogo`;
       case "ru":
-        return `Добавить проект`;
+        return `Добавить игру`;
       case "vi":
-        return `Thêm dự án`;
+        return `Thêm trò chơi`;
       case "zh-Hans":
-        return `添加项目`;
+        return `添加游戏`;
       case "zh-Hant":
-        return `加入專案`;
+        return `加入遊戲`;
       case "en-XA":
-        return `[Åðð þŕöĵéçţ ~~~~]`;
+        return `[Åðð á ĝáɱé ~~~~]`;
       case "ar-XB":
-        return `‮Add project‬`;
+        return `‮Add a game‬`;
     }
-    return `Add project`;
+    return `Add a game`;
   }
   function settingsAddProjectLimitedAccounts() {
     switch (currentLanguage()) {
@@ -227915,11 +227914,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `略過不符合自動化條件的事件`;
       case "en-XA":
-        return `[Šķîþš éṽéñţš ţĥáţ ɱîšš áñ áûţöɱáţîöñ'š çöñðîţîöñ ~~~~~~~~~~~~~~~~]`;
+        return `[Šķîþš éṽéñţš ţĥáţ ɱîšš áñ áûţöɱáţîç ĵöƀ'š çöñðîţîöñ ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Skips events that miss an automation's condition‬`;
+        return `‮Skips events that miss an automatic job's condition‬`;
     }
-    return `Skips events that miss an automation's condition`;
+    return `Skips events that miss an automatic job's condition`;
   }
   function settingsDecisionUseEventScreenName() {
     switch (currentLanguage()) {
@@ -298643,37 +298642,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCleanUiDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
+        return `ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.`;
       case "cs":
-        return `Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
+        return `Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.`;
       case "de":
-        return `Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
+        return `Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.`;
       case "es":
-        return `Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
+        return `Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.`;
       case "fr":
-        return `Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
+        return `Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.`;
       case "ja":
-        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
+        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。`;
       case "ko":
-        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미와 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
+        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미를 위한 것이에요.`;
       case "pl":
-        return `Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
+        return `Co utrzymuje przejrzystość ekranu, dla pomocników, których praca zmienia to, co widzi człowiek.`;
       case "pt-BR":
-        return `O que mantém uma tela limpa, para ajudantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
+        return `O que mantém uma tela limpa, para ajudantes cujo trabalho muda o que as pessoas veem.`;
       case "ru":
-        return `Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
+        return `Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.`;
       case "vi":
-        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
+        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.`;
       case "zh-Hans":
-        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。`;
+        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手使用。`;
       case "zh-Hant":
-        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。`;
+        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。`;
       case "en-XA":
-        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
+        return `‮What keeps a screen clean, for helpers whose work changes what a person sees.‬`;
     }
-    return `What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
+    return `What keeps a screen clean, for helpers whose work changes what a person sees.`;
   }
   function settingsRunbookCleanUiName() {
     switch (currentLanguage()) {
@@ -398177,7 +398176,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeButtonSkippingRules": [],
     "mergeButtonWhenChecksPass": [],
     "mergeContinues": [],
-    "mergeDirectionAsk": ["id"],
+    "mergeDirectionAsk": [],
     "mergeDirectionAtVersion": ["answer", "head"],
     "mergeDirectionInvalidated": [],
     "mergeDirectionNone": [],

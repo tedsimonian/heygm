@@ -626,7 +626,7 @@ describe("refusal-counts on answers that come after their call", () => {
       piToolResult("j2", receiptOf("566faac1"), false, "2026-12-19T04:20:33Z"),
       // One wake holds each job that ended since the last, and the words served after them.
       piUserText(
-        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. Captain-origin records are instructions; other origins are advice.\nNo current standing directions.`,
+        `${PREPARE_EXIT}\n\n${TEST_RUN_EXIT}\n\nStanding directions. User-origin records (origin captain-turn) are instructions; other origins are advice.\nNo current standing directions.`,
         "2026-12-19T04:26:16Z",
       ),
       piShellCall(

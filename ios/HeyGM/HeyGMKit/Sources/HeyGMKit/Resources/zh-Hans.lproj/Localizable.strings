@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "跳过规则合并";
 "mergeButtonWhenChecksPass" = "检查通过后合并";
 "mergeContinues" = "这次合并之后，任务还会继续。";
-"mergeDirectionAsk" = "根据你的指示 %1$@，此次合并由你决定。";
+"mergeDirectionAsk" = "你说过这类更改由你自己决定，所以正在等你同意。";
 "mergeDirectionAtVersion" = "版本 %2$@：%1$@";
 "mergeDirectionInvalidated" = "该指示不再允许合并此版本";
 "mergeDirectionNone" = "没有适用于此次合并的长期指示。";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "该文件夹在 %1$@ 上的路径";
 "settingsAddProjectGoesInto" = "放入你的项目文件夹 %1$@。";
 "settingsAddProjectHostRepo" = "%1$@ 仓库";
-"settingsAddProjectLabel" = "添加项目";
+"settingsAddProjectLabel" = "添加游戏";
 "settingsAddProjectLimitedAccounts" = "此项目可使用的受限账户";
 "settingsAddProjectName" = "名称";
 "settingsAddProjectNew" = "新项目";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "把关级别";
 "settingsRunbookCasualProjectsDescription" = "GM 如何搭建用于娱乐或个人用途的小项目。";
 "settingsRunbookCasualProjectsName" = "休闲项目";
-"settingsRunbookCleanUiDescription" = "让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。";
+"settingsRunbookCleanUiDescription" = "让界面保持简洁的做法，供工作会改变用户所见内容的助手使用。";
 "settingsRunbookCleanUiName" = "简洁界面";
 "settingsRunbookComputerCleanupDescription" = "获得许可后进行只读查看，用一张卡片选择要停止或删除哪些残留，并留意每台 Mac 的文件变更服务。";
 "settingsRunbookComputerCleanupName" = "电脑清理";

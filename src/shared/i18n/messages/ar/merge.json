@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "دمج مع تخطي القواعد",
   "mergeButtonWhenChecksPass": "الدمج عند نجاح الفحوصات",
   "mergeContinues": "تستمر المهمة بعد هذا الدمج.",
-  "mergeDirectionAsk": "يترك توجيهك {id} قرار هذا الدمج لك.",
+  "mergeDirectionAsk": "طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.",
   "mergeDirectionAtVersion": "الإصدار {head}: {answer}",
   "mergeDirectionInvalidated": "لم يعد التوجيه يسمح بدمج هذا الإصدار",
   "mergeDirectionNone": "لا ينطبق أي توجيه دائم على هذا الدمج.",

@@ -4508,7 +4508,7 @@
     <string name="mergeButtonSkippingRules">Sloučit s obejitím pravidel</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
     <string name="mergeContinues">Úkol po tomto sloučení pokračuje.</string>
-    <string name="mergeDirectionAsk">Vaše zásada %1$s nechává toto sloučení na vás.</string>
+    <string name="mergeDirectionAsk">O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.</string>
     <string name="mergeDirectionAtVersion">Verze %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">zásada už tuto verzi neschvaluje</string>
     <string name="mergeDirectionNone">Na toto sloučení se nevztahuje žádná trvalá zásada.</string>
@@ -8010,7 +8010,7 @@
     <string name="settingsAddProjectFolderPathOn">Cesta ke složce na počítači %1$s</string>
     <string name="settingsAddProjectGoesInto">Uloží se do vaší složky projektů, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Repozitář %1$s</string>
-    <string name="settingsAddProjectLabel">Přidat projekt</string>
+    <string name="settingsAddProjectLabel">Přidat hru</string>
     <string name="settingsAddProjectLimitedAccounts">Omezené účty, které smí tento projekt používat</string>
     <string name="settingsAddProjectName">Název</string>
     <string name="settingsAddProjectNew">Nový projekt</string>
@@ -10553,7 +10553,7 @@
     <string name="settingsRunbookCareName">Úrovně důkladnosti</string>
     <string name="settingsRunbookCasualProjectsDescription">Jak GM zakládá malé projekty pro zábavu nebo osobní potřebu.</string>
     <string name="settingsRunbookCasualProjectsName">Nenáročné projekty</string>
-    <string name="settingsRunbookCleanUiDescription">Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.</string>
+    <string name="settingsRunbookCleanUiDescription">Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.</string>
     <string name="settingsRunbookCleanUiName">Čisté rozhraní</string>
     <string name="settingsRunbookComputerCleanupDescription">Prohlídka jen pro čtení po vašem svolení, karta k výběru zbytků, které se mají zastavit nebo smazat, a dohled nad službou sledování změn souborů na každém Macu.</string>
     <string name="settingsRunbookComputerCleanupName">Úklid počítače</string>

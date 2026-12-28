@@ -436,7 +436,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       needs_firstmate: Type.Optional(
         Type.String({
           description:
-            "Relay captain-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), or unrunnable checks/other-computer work (computer, need, destination). Wakes the GM even with a card or wait; authorizes nothing. Requested answers use responses, not progress or news.",
+            "Relay user-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), or unrunnable checks/other-computer work (computer, need, destination). Wakes the GM even with a card or wait; authorizes nothing. Requested answers use responses, not progress or news.",
         }),
       ),
       captain_words_from: Type.Optional(

@@ -16843,37 +16843,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCleanUiDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
+        return `ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.`;
       case "cs":
-        return `Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
+        return `Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.`;
       case "de":
-        return `Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
+        return `Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.`;
       case "es":
-        return `Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
+        return `Lo que mantiene limpia una pantalla, para los ayudantes cuyo trabajo cambia lo que ve una persona.`;
       case "fr":
-        return `Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
+        return `Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.`;
       case "ja":
-        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
+        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。`;
       case "ko":
-        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미와 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
+        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미를 위한 것이에요.`;
       case "pl":
-        return `Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
+        return `Co utrzymuje przejrzystość ekranu, dla pomocników, których praca zmienia to, co widzi człowiek.`;
       case "pt-BR":
-        return `O que mantém uma tela limpa, para ajudantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
+        return `O que mantém uma tela limpa, para ajudantes cujo trabalho muda o que as pessoas veem.`;
       case "ru":
-        return `Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
+        return `Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.`;
       case "vi":
-        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
+        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.`;
       case "zh-Hans":
-        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。`;
+        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手使用。`;
       case "zh-Hant":
-        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。`;
+        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。`;
       case "en-XA":
-        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
+        return `‮What keeps a screen clean, for helpers whose work changes what a person sees.‬`;
     }
-    return `What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
+    return `What keeps a screen clean, for helpers whose work changes what a person sees.`;
   }
   function settingsRunbookCleanUiName() {
     switch (currentLanguage()) {

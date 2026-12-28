@@ -4124,7 +4124,7 @@
     <string name="mergeButtonSkippingRules">Gộp, bỏ qua quy tắc</string>
     <string name="mergeButtonWhenChecksPass">Gộp khi các kiểm tra đạt</string>
     <string name="mergeContinues">Tác vụ sẽ tiếp tục sau lần gộp này.</string>
-    <string name="mergeDirectionAsk">Theo chỉ dẫn %1$s, bạn quyết định lần hợp nhất này.</string>
+    <string name="mergeDirectionAsk">Bạn đã yêu cầu tự quyết định những thay đổi như thế này, nên nó đang chờ bạn đồng ý.</string>
     <string name="mergeDirectionAtVersion">Phiên bản %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">chỉ dẫn không còn cho phép hợp nhất phiên bản này</string>
     <string name="mergeDirectionNone">Không có chỉ dẫn thường trực nào áp dụng cho lần hợp nhất này.</string>
@@ -7269,7 +7269,7 @@
     <string name="settingsAddProjectFolderPathOn">Đường dẫn thư mục trên %1$s</string>
     <string name="settingsAddProjectGoesInto">Sẽ nằm trong thư mục dự án của bạn, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Dự án %1$s</string>
-    <string name="settingsAddProjectLabel">Thêm dự án</string>
+    <string name="settingsAddProjectLabel">Thêm trò chơi</string>
     <string name="settingsAddProjectLimitedAccounts">Các tài khoản giới hạn mà dự án này có thể dùng</string>
     <string name="settingsAddProjectName">Tên</string>
     <string name="settingsAddProjectNew">Dự án mới</string>
@@ -9650,7 +9650,7 @@
     <string name="settingsRunbookCareName">Các mức độ kỹ lưỡng</string>
     <string name="settingsRunbookCasualProjectsDescription">Cách GM thiết lập các dự án nhỏ để giải trí hoặc dùng cá nhân.</string>
     <string name="settingsRunbookCasualProjectsName">Dự án cá nhân nhỏ</string>
-    <string name="settingsRunbookCleanUiDescription">Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.</string>
+    <string name="settingsRunbookCleanUiDescription">Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.</string>
     <string name="settingsRunbookCleanUiName">Giao diện gọn gàng</string>
     <string name="settingsRunbookComputerCleanupDescription">Kiểm tra chỉ đọc sau khi được phép, một thẻ để chọn phần dư thừa cần dừng hoặc xóa, và theo dõi dịch vụ thay đổi tệp trên từng máy Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Dọn dẹp máy tính</string>

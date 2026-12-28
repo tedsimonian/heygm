@@ -4252,7 +4252,7 @@
     <string name="mergeButtonSkippingRules">Merge, skipping the rules</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
-    <string name="mergeDirectionAsk">Your direction %1$s leaves this merge to you.</string>
+    <string name="mergeDirectionAsk">You asked to decide about changes like this yourself, so it waits for your yes.</string>
     <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">the direction no longer approves this version</string>
     <string name="mergeDirectionNone">No standing direction covers this merge.</string>
@@ -7516,7 +7516,7 @@
     <string name="settingsAddProjectFolderPathOn">The folder\'s path on %1$s</string>
     <string name="settingsAddProjectGoesInto">Goes into your projects folder, %1$s.</string>
     <string name="settingsAddProjectHostRepo">%1$s repo</string>
-    <string name="settingsAddProjectLabel">Add project</string>
+    <string name="settingsAddProjectLabel">Add a game</string>
     <string name="settingsAddProjectLimitedAccounts">Limited accounts this project may use</string>
     <string name="settingsAddProjectName">Name</string>
     <string name="settingsAddProjectNew">New project</string>
@@ -7939,7 +7939,7 @@
     <string name="settingsDecisionUseComputerReads">When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task\'s title, goal and priority, your standing directions, and each computer\'s room and models.</string>
     <string name="settingsDecisionUseEventScreenChoice">Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your GM again.</string>
     <string name="settingsDecisionUseEventScreenCost">One short question per event. When the answer is unclear, or no answer comes, the event reaches your GM as before.</string>
-    <string name="settingsDecisionUseEventScreenDoes">Skips events that miss an automation\'s condition</string>
+    <string name="settingsDecisionUseEventScreenDoes">Skips events that miss an automatic job\'s condition</string>
     <string name="settingsDecisionUseEventScreenName">Screen automation events</string>
     <string name="settingsDecisionUseEventScreenReads">When an automation sets an Only if condition, events that plainly do not meet it skip your GM and are listed in the automation\'s history. It reads each new event\'s summary, such as an email\'s sender and subject, and the automation\'s condition.</string>
     <string name="settingsDecisionUseEventScreenShared">Each new event\'s summary, such as an email\'s sender and subject, and the automation\'s Only if condition go to the model answering decisions.</string>
@@ -9951,7 +9951,7 @@
     <string name="settingsRunbookCareName">Rigor levels</string>
     <string name="settingsRunbookCasualProjectsDescription">How the GM sets up small projects for fun or personal use.</string>
     <string name="settingsRunbookCasualProjectsName">Casual projects</string>
-    <string name="settingsRunbookCleanUiDescription">What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.</string>
+    <string name="settingsRunbookCleanUiDescription">What keeps a screen clean, for helpers whose work changes what a person sees.</string>
     <string name="settingsRunbookCleanUiName">Clean UI</string>
     <string name="settingsRunbookComputerCleanupDescription">A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac\'s file change service.</string>
     <string name="settingsRunbookComputerCleanupName">Computer cleanup</string>

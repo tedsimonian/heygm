@@ -4764,7 +4764,7 @@
     <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
     <string name="mergeContinues">تستمر المهمة بعد هذا الدمج.</string>
-    <string name="mergeDirectionAsk">يترك توجيهك %1$s قرار هذا الدمج لك.</string>
+    <string name="mergeDirectionAsk">طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.</string>
     <string name="mergeDirectionAtVersion">الإصدار %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">لم يعد التوجيه يسمح بدمج هذا الإصدار</string>
     <string name="mergeDirectionNone">لا ينطبق أي توجيه دائم على هذا الدمج.</string>
@@ -8504,7 +8504,7 @@
     <string name="settingsAddProjectFolderPathOn">مسار المجلد على %1$s</string>
     <string name="settingsAddProjectGoesInto">يوضع في مجلد مشاريعك، %1$s.</string>
     <string name="settingsAddProjectHostRepo">مستودع على %1$s</string>
-    <string name="settingsAddProjectLabel">إضافة مشروع</string>
+    <string name="settingsAddProjectLabel">إضافة لعبة</string>
     <string name="settingsAddProjectLimitedAccounts">الحسابات المقيّدة التي يمكن لهذا المشروع استخدامها</string>
     <string name="settingsAddProjectName">الاسم</string>
     <string name="settingsAddProjectNew">مشروع جديد</string>
@@ -11155,7 +11155,7 @@
     <string name="settingsRunbookCareName">مستويات العناية</string>
     <string name="settingsRunbookCasualProjectsDescription">كيف يجهّز GM مشاريع صغيرة للمتعة أو للاستخدام الشخصي.</string>
     <string name="settingsRunbookCasualProjectsName">المشاريع الخفيفة</string>
-    <string name="settingsRunbookCleanUiDescription">ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.</string>
+    <string name="settingsRunbookCleanUiDescription">ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.</string>
     <string name="settingsRunbookCleanUiName">واجهة نظيفة</string>
     <string name="settingsRunbookComputerCleanupDescription">نظرة للقراءة فقط بعد الإذن، وبطاقة لاختيار ما يُوقف أو يُحذف من البقايا، ومراقبة خدمة تغييرات الملفات على كل Mac.</string>
     <string name="settingsRunbookComputerCleanupName">تنظيف الحاسوب</string>

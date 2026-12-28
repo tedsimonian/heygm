@@ -3737,7 +3737,7 @@
 "mergeButtonSkippingRules" = "Слить в обход правил";
 "mergeButtonWhenChecksPass" = "Слить, когда проверки пройдут";
 "mergeContinues" = "После этого слияния задача продолжится.";
-"mergeDirectionAsk" = "Согласно вашему указанию %1$@, решение об этом слиянии принимаете вы.";
+"mergeDirectionAsk" = "Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.";
 "mergeDirectionAtVersion" = "Версия %2$@: %1$@";
 "mergeDirectionInvalidated" = "указание больше не разрешает слияние этой версии";
 "mergeDirectionNone" = "Ни одно постоянное указание не охватывает это слияние.";
@@ -6525,7 +6525,7 @@
 "settingsAddProjectFolderPathOn" = "Путь к папке на компьютере %1$@";
 "settingsAddProjectGoesInto" = "Попадёт в вашу папку проектов: %1$@.";
 "settingsAddProjectHostRepo" = "Репозиторий на %1$@";
-"settingsAddProjectLabel" = "Добавить проект";
+"settingsAddProjectLabel" = "Добавить игру";
 "settingsAddProjectLimitedAccounts" = "Ограниченные аккаунты, которые может использовать этот проект";
 "settingsAddProjectName" = "Название";
 "settingsAddProjectNew" = "Новый проект";
@@ -8744,7 +8744,7 @@
 "settingsRunbookCareName" = "Уровни тщательности";
 "settingsRunbookCasualProjectsDescription" = "Как GM настраивает небольшие проекты для развлечения или личного использования.";
 "settingsRunbookCasualProjectsName" = "Проекты для себя";
-"settingsRunbookCleanUiDescription" = "Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.";
+"settingsRunbookCleanUiDescription" = "Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.";
 "settingsRunbookCleanUiName" = "Чистый интерфейс";
 "settingsRunbookComputerCleanupDescription" = "После вашего разрешения — осмотр, который только читает данные, карточка, где вы выбираете, какие остатки остановить или удалить, и наблюдение за службой изменений файлов на каждом Mac.";
 "settingsRunbookComputerCleanupName" = "Очистка компьютера";

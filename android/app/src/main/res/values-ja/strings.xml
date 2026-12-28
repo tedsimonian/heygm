@@ -4124,7 +4124,7 @@
     <string name="mergeButtonSkippingRules">ルールをスキップしてマージ</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
-    <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
+    <string name="mergeDirectionAsk">このような変更は自分で決めるとのことなので、あなたの承認を待っています。</string>
     <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
     <string name="mergeDirectionInvalidated">このバージョンのマージは指示で許可されなくなりました</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
@@ -7269,7 +7269,7 @@
     <string name="settingsAddProjectFolderPathOn">%1$s 上のフォルダのパス</string>
     <string name="settingsAddProjectGoesInto">プロジェクトのフォルダ %1$s に入ります。</string>
     <string name="settingsAddProjectHostRepo">%1$s のリポジトリ</string>
-    <string name="settingsAddProjectLabel">プロジェクトを追加</string>
+    <string name="settingsAddProjectLabel">ゲームを追加</string>
     <string name="settingsAddProjectLimitedAccounts">このプロジェクトで使用できる制限付きアカウント</string>
     <string name="settingsAddProjectName">名前</string>
     <string name="settingsAddProjectNew">新しいプロジェクト</string>
@@ -9650,7 +9650,7 @@
     <string name="settingsRunbookCareName">慎重さのレベル</string>
     <string name="settingsRunbookCasualProjectsDescription">GMが趣味や個人用の小さなプロジェクトをどう用意するか。</string>
     <string name="settingsRunbookCasualProjectsName">気軽なプロジェクト</string>
-    <string name="settingsRunbookCleanUiDescription">画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。</string>
+    <string name="settingsRunbookCleanUiDescription">画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。</string>
     <string name="settingsRunbookCleanUiName">すっきりした UI</string>
     <string name="settingsRunbookComputerCleanupDescription">許可を得てから読み取りだけで確認し、止めるか削除する残りものをカードで選び、各 Mac のファイル変更サービスを見守ります。</string>
     <string name="settingsRunbookComputerCleanupName">コンピューターの片付け</string>

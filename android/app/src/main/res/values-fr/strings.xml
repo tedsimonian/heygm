@@ -4380,7 +4380,7 @@
     <string name="mergeButtonSkippingRules">Fusionner en ignorant les règles</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
     <string name="mergeContinues">La tâche se poursuit après cette fusion.</string>
-    <string name="mergeDirectionAsk">Votre directive %1$s vous réserve cette fusion.</string>
+    <string name="mergeDirectionAsk">Vous avez demandé à décider vous-même de ce genre de changement, il attend donc votre accord.</string>
     <string name="mergeDirectionAtVersion">Version %2$s : %1$s</string>
     <string name="mergeDirectionInvalidated">la directive n’autorise plus la fusion de cette version</string>
     <string name="mergeDirectionNone">Aucune directive permanente ne couvre cette fusion.</string>
@@ -7763,7 +7763,7 @@
     <string name="settingsAddProjectFolderPathOn">Le chemin du dossier sur %1$s</string>
     <string name="settingsAddProjectGoesInto">Va dans votre dossier de projets, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Dépôt %1$s</string>
-    <string name="settingsAddProjectLabel">Ajouter un projet</string>
+    <string name="settingsAddProjectLabel">Ajouter un jeu</string>
     <string name="settingsAddProjectLimitedAccounts">Comptes limités que ce projet peut utiliser</string>
     <string name="settingsAddProjectName">Nom</string>
     <string name="settingsAddProjectNew">Nouveau projet</string>
@@ -10252,7 +10252,7 @@
     <string name="settingsRunbookCareName">Niveaux de soin</string>
     <string name="settingsRunbookCasualProjectsDescription">Comment le GM met en place de petits projets pour le plaisir ou un usage personnel.</string>
     <string name="settingsRunbookCasualProjectsName">Projets de loisir</string>
-    <string name="settingsRunbookCleanUiDescription">Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.</string>
+    <string name="settingsRunbookCleanUiDescription">Ce qui garde un écran épuré, pour les assistants dont le travail change ce que l’on voit.</string>
     <string name="settingsRunbookCleanUiName">Interface épurée</string>
     <string name="settingsRunbookComputerCleanupDescription">Un examen en lecture seule après autorisation, une carte pour choisir les restes à arrêter ou supprimer, et la surveillance du service de suivi des fichiers sur chaque Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Nettoyage de l’ordinateur</string>
