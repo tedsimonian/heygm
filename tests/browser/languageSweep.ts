@@ -58,6 +58,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "[data-revision-link]",
       // The running version, under Settings' list, reads the same in every language.
       '[data-settings-foot] [data-settings-open="version"]',
+      // An AI's own name reads the same in every language.
+      "[data-connect-provider] > b",
+      ".fm-connect-account > b",
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
     ].join(","),
