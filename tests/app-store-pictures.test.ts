@@ -20,7 +20,7 @@ describe.runIf(process.platform === "darwin")("an App Store picture", () => {
 
   it("keeps a simulator picture's size and every colour, with no alpha channel", () => {
     // A picture the phone check took on a simulator, kept with an alpha channel.
-    const source = "release-notes/pictures/native-phone-crew-scene-light.png";
+    const source = "tests/fixtures/pictures/native-phone-crew-scene-light.png";
     const out = join(folder, "crew.png");
     expect(opaqueRgbPng(source, out)).toEqual({ width: 1344, height: 756 });
     const before = read(source, "400,300", "1000,200");
@@ -67,7 +67,7 @@ describe.runIf(process.platform === "darwin")("an App Store picture", () => {
     );
     exported
       .get("ipad")
-      ?.set("store-close", "release-notes/pictures/native-phone-crew-scene-light.png");
+      ?.set("store-close", "tests/fixtures/pictures/native-phone-crew-scene-light.png");
     await expect(storePictures(config, exported, join(folder, "staged"), target)).rejects.toThrow(
       "store-close on the ipad is 1344 x 756, not the App Store's 2752 x 2064",
     );
