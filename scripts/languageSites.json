@@ -835,26 +835,12 @@
           "en-XA home/card-action-feedback-accounts"
         ],
         "issues": [
+          "b text: Claude",
+          "b text: Codex",
+          "b text: Copilot",
+          "b text: Grok",
           "b text: OpenRouter",
-          "span text: Amazon Bedrock",
-          "span text: Antigravity",
-          "span text: Claude",
-          "span text: Codex",
-          "span text: Copilot",
-          "span text: Grok",
-          "span text: Kimi Code",
-          "span text: OpenCode Go",
           "span text: Personal"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-action-feedback-accounts"
-        ],
-        "platform": "linux",
-        "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "fm-connect-chip-note text: install Antigravity CLI first"
         ]
       },
       {
