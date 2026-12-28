@@ -105,6 +105,7 @@
   }
   .fm-bar-word {
     padding: 0 6px;
+    font-size: var(--text-sm);
   }
   /* The studio's facts say the closed pill's counts, so its name takes the room. */
   [data-topbar] [data-project-focus="closed"] .fm-pf-n {
