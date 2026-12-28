@@ -114453,6 +114453,184 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continue`;
   }
+  function gameCostChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير هذا المبلغ`;
+      case "cs":
+        return `Změnit tuto částku`;
+      case "de":
+        return `Betrag ändern`;
+      case "es":
+        return `Cambiar esta cantidad`;
+      case "fr":
+        return `Changer ce montant`;
+      case "ja":
+        return `この金額を変える`;
+      case "ko":
+        return `이 금액 바꾸기`;
+      case "pl":
+        return `Zmień tę kwotę`;
+      case "pt-BR":
+        return `Mudar este valor`;
+      case "ru":
+        return `Изменить сумму`;
+      case "vi":
+        return `Đổi số tiền này`;
+      case "zh-Hans":
+        return `更改这个金额`;
+      case "zh-Hant":
+        return `更改這個金額`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥîš áɱöûñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Change this amount‬`;
+    }
+    return `Change this amount`;
+  }
+  function gameCostFirst(input2) {
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في اختباراتنا، استهلكت نسخة أولى صغيرة نحو ${low} إلى ${high}. واللعبة الأكبر تستهلك أكثر.`;
+      case "cs":
+        return `V našich testech malá první verze spotřebovala asi ${low} až ${high}. Větší hra spotřebuje víc.`;
+      case "de":
+        return `In unseren Tests hat eine kleine erste Version etwa ${low} bis ${high} verbraucht. Ein größeres Spiel braucht mehr.`;
+      case "es":
+        return `En nuestras pruebas, una primera versión pequeña usó entre ${low} y ${high}, más o menos. Un juego más grande usa más.`;
+      case "fr":
+        return `Dans nos tests, une petite première version a coûté environ ${low} à ${high}. Un jeu plus grand coûte plus.`;
+      case "ja":
+        return `私たちのテストでは、小さな最初のバージョンで約 ${low}～${high} かかりました。大きなゲームはもっとかかります。`;
+      case "ko":
+        return `우리 테스트에서 작은 첫 버전에는 약 ${low}~${high}가 들었어요. 큰 게임은 더 들어요.`;
+      case "pl":
+        return `W naszych testach mała pierwsza wersja zużyła około ${low} do ${high}. Większa gra zużywa więcej.`;
+      case "pt-BR":
+        return `Nos nossos testes, uma primeira versão pequena usou cerca de ${low} a ${high}. Um jogo maior usa mais.`;
+      case "ru":
+        return `В наших проверках маленькая первая версия потратила примерно от ${low} до ${high}. Большая игра тратит больше.`;
+      case "vi":
+        return `Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng ${low} đến ${high}. Trò chơi lớn hơn dùng nhiều hơn.`;
+      case "zh-Hans":
+        return `在我们的测试中，一个小的初版大约用了 ${low} 到 ${high}。更大的游戏会用得更多。`;
+      case "zh-Hant":
+        return `在我們的測試中，一個小的初版大約用了 ${low} 到 ${high}。更大的遊戲會用得更多。`;
+      case "en-XA":
+        return `[Îñ öûŕ ţéšţš, á šɱáļļ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${low} ţö ${high}. Å ƀîĝĝéŕ ĝáɱé ûšéš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮In our tests, a small first version used about ‬${low}‮ to ‬${high}‮. A bigger game uses more.‬`;
+    }
+    return `In our tests, a small first version used about ${low} to ${high}. A bigger game uses more.`;
+  }
+  function gameCostLimit(input2) {
+    const limit = input2.limit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أتوقف وأسألك عند نحو ${limit}.`;
+      case "cs":
+        return `Asi při ${limit} se zastavím a zeptám se tě.`;
+      case "de":
+        return `Bei etwa ${limit} halte ich an und frage dich.`;
+      case "es":
+        return `Me detengo y te pregunto al llegar a unos ${limit}.`;
+      case "fr":
+        return `Je m’arrête et je te demande à environ ${limit}.`;
+      case "ja":
+        return `約 ${limit} になったら止まって、あなたに聞きます。`;
+      case "ko":
+        return `약 ${limit}가 되면 멈추고 물어볼게요.`;
+      case "pl":
+        return `Przy około ${limit} zatrzymam się i zapytam cię.`;
+      case "pt-BR":
+        return `Eu paro e pergunto a você em cerca de ${limit}.`;
+      case "ru":
+        return `Примерно на ${limit} я остановлюсь и спрошу вас.`;
+      case "vi":
+        return `Đến khoảng ${limit}, tôi dừng lại và hỏi bạn.`;
+      case "zh-Hans":
+        return `花到大约 ${limit} 时，我会停下来问你。`;
+      case "zh-Hant":
+        return `花到大約 ${limit} 時，我會停下來問你。`;
+      case "en-XA":
+        return `[Î šţöþ áñð ášķ ýöû áţ áƀöûţ ${limit}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I stop and ask you at about ‬${limit}‮.‬`;
+    }
+    return `I stop and ask you at about ${limit}.`;
+  }
+  function gameCostNoLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حد التكلفة متوقف، لذلك لن أتوقف لأسألك.`;
+      case "cs":
+        return `Limit nákladů je vypnutý, takže se nezastavím, abych se zeptal.`;
+      case "de":
+        return `Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.`;
+      case "es":
+        return `El límite de costo está desactivado, así que no me detengo a preguntar.`;
+      case "fr":
+        return `La limite de coût est désactivée : je ne m’arrête pas pour demander.`;
+      case "ja":
+        return `費用の上限がオフなので、止まって聞くことはありません。`;
+      case "ko":
+        return `비용 한도가 꺼져 있어서 멈추고 묻지 않아요.`;
+      case "pl":
+        return `Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.`;
+      case "pt-BR":
+        return `O limite de custo está desligado, então eu não paro para perguntar.`;
+      case "ru":
+        return `Предел расходов выключен, поэтому я не остановлюсь, чтобы спросить.`;
+      case "vi":
+        return `Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.`;
+      case "zh-Hans":
+        return `花费上限已关闭，所以我不会停下来问你。`;
+      case "zh-Hant":
+        return `花費上限已關閉，所以我不會停下來問你。`;
+      case "en-XA":
+        return `[Ţĥé çöšţ ļîɱîţ îš öƒƒ, šö Î ðö ñöţ šţöþ ţö ášķ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The cost limit is off, so I do not stop to ask.‬`;
+    }
+    return `The cost limit is off, so I do not stop to ask.`;
+  }
+  function gameCostUses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم هذا حساب الذكاء الاصطناعي الذي ربطته.`;
+      case "cs":
+        return `Použije se účet AI, který máš připojený.`;
+      case "de":
+        return `Das nutzt das KI-Konto, das du verbunden hast.`;
+      case "es":
+        return `Esto usa la cuenta de IA que conectaste.`;
+      case "fr":
+        return `Cela utilise le compte d’IA que tu as connecté.`;
+      case "ja":
+        return `つないだ AI アカウントを使います。`;
+      case "ko":
+        return `연결한 AI 계정을 사용해요.`;
+      case "pl":
+        return `To korzysta z podłączonego przez ciebie konta AI.`;
+      case "pt-BR":
+        return `Isto usa a conta de IA que você conectou.`;
+      case "ru":
+        return `Для этого используется подключённый вами аккаунт ИИ.`;
+      case "vi":
+        return `Việc này dùng tài khoản AI bạn đã kết nối.`;
+      case "zh-Hans":
+        return `这会使用你连接的 AI 账号。`;
+      case "zh-Hant":
+        return `這會使用你連接的 AI 帳號。`;
+      case "en-XA":
+        return `[Ţĥîš ûšéš ţĥé ÅÎ áççöûñţ ýöû çöññéçţéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This uses the AI account you connected.‬`;
+    }
+    return `This uses the AI account you connected.`;
+  }
   function gameDecisionBecause(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
@@ -405967,6 +406145,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameComfortWhy,
     gameConsoleNote,
     gameContinue,
+    gameCostChange,
+    gameCostFirst,
+    gameCostLimit,
+    gameCostNoLimit,
+    gameCostUses,
     gameDecisionBecause,
     gameDecisionCancel,
     gameDecisionChange,
@@ -416359,6 +416542,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameComfortWhy": [],
     "gameConsoleNote": [],
     "gameContinue": [],
+    "gameCostChange": [],
+    "gameCostFirst": ["high", "low"],
+    "gameCostLimit": ["limit"],
+    "gameCostNoLimit": [],
+    "gameCostUses": [],
     "gameDecisionBecause": ["why"],
     "gameDecisionCancel": [],
     "gameDecisionChange": [],

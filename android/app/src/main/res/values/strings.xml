@@ -3306,6 +3306,11 @@
     <string name="gameComfortWhy">Some players cannot hear, read small words or press fast. Each of these lets more people enjoy your game.</string>
     <string name="gameConsoleNote">A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.</string>
     <string name="gameContinue">Continue</string>
+    <string name="gameCostChange">Change this amount</string>
+    <string name="gameCostFirst">In our tests, a small first version used about %2$s to %1$s. A bigger game uses more.</string>
+    <string name="gameCostLimit">I stop and ask you at about %1$s.</string>
+    <string name="gameCostNoLimit">The cost limit is off, so I do not stop to ask.</string>
+    <string name="gameCostUses">This uses the AI account you connected.</string>
     <string name="gameDecisionBecause">Why: %1$s</string>
     <string name="gameDecisionCancel">Cancel</string>
     <string name="gameDecisionChange">Change</string>

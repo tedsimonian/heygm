@@ -3306,6 +3306,11 @@
     <string name="gameComfortWhy">Manche Spieler können nicht hören, kleine Schrift nicht lesen oder nicht schnell drücken. Jeder dieser Punkte lässt mehr Menschen dein Spiel genießen.</string>
     <string name="gameConsoleNote">Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.</string>
     <string name="gameContinue">Weiter</string>
+    <string name="gameCostChange">Betrag ändern</string>
+    <string name="gameCostFirst">In unseren Tests hat eine kleine erste Version etwa %2$s bis %1$s verbraucht. Ein größeres Spiel braucht mehr.</string>
+    <string name="gameCostLimit">Bei etwa %1$s halte ich an und frage dich.</string>
+    <string name="gameCostNoLimit">Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.</string>
+    <string name="gameCostUses">Das nutzt das KI-Konto, das du verbunden hast.</string>
     <string name="gameDecisionBecause">Warum: %1$s</string>
     <string name="gameDecisionCancel">Abbrechen</string>
     <string name="gameDecisionChange">Ändern</string>

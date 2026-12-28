@@ -3196,6 +3196,11 @@
     <string name="gameComfortWhy">Có người chơi không nghe được, không đọc được chữ nhỏ hoặc không bấm nhanh được. Mỗi điều dưới đây giúp thêm nhiều người thích trò chơi của bạn.</string>
     <string name="gameConsoleNote">Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.</string>
     <string name="gameContinue">Tiếp tục</string>
+    <string name="gameCostChange">Đổi số tiền này</string>
+    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng %2$s đến %1$s. Trò chơi lớn hơn dùng nhiều hơn.</string>
+    <string name="gameCostLimit">Đến khoảng %1$s, tôi dừng lại và hỏi bạn.</string>
+    <string name="gameCostNoLimit">Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.</string>
+    <string name="gameCostUses">Việc này dùng tài khoản AI bạn đã kết nối.</string>
     <string name="gameDecisionBecause">Lý do: %1$s</string>
     <string name="gameDecisionCancel">Hủy</string>
     <string name="gameDecisionChange">Đổi</string>

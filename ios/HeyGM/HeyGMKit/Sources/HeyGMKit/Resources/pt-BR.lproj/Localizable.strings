@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "Alguns jogadores não conseguem ouvir, ler letras pequenas ou apertar rápido. Cada item destes deixa mais pessoas aproveitarem seu jogo.";
 "gameConsoleNote" = "Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.";
 "gameContinue" = "Continuar";
+"gameCostChange" = "Mudar este valor";
+"gameCostFirst" = "Nos nossos testes, uma primeira versão pequena usou cerca de %2$@ a %1$@. Um jogo maior usa mais.";
+"gameCostLimit" = "Eu paro e pergunto a você em cerca de %1$@.";
+"gameCostNoLimit" = "O limite de custo está desligado, então eu não paro para perguntar.";
+"gameCostUses" = "Isto usa a conta de IA que você conectou.";
 "gameDecisionBecause" = "Por quê: %1$@";
 "gameDecisionCancel" = "Cancelar";
 "gameDecisionChange" = "Mudar";

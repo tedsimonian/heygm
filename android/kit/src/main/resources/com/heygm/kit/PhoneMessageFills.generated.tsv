@@ -2972,6 +2972,11 @@ gameComfortTitle
 gameComfortWhy		
 gameConsoleNote		
 gameContinue		
+gameCostChange		
+gameCostFirst	high,low	
+gameCostLimit	limit	
+gameCostNoLimit		
+gameCostUses		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		

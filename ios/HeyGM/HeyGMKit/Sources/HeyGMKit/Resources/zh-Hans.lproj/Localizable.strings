@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "有些玩家听不见、看不清小字，或者按不快。下面每一项都能让更多人喜欢你的游戏。";
 "gameConsoleNote" = "任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。";
 "gameContinue" = "继续";
+"gameCostChange" = "更改这个金额";
+"gameCostFirst" = "在我们的测试中，一个小的初版大约用了 %2$@ 到 %1$@。更大的游戏会用得更多。";
+"gameCostLimit" = "花到大约 %1$@ 时，我会停下来问你。";
+"gameCostNoLimit" = "花费上限已关闭，所以我不会停下来问你。";
+"gameCostUses" = "这会使用你连接的 AI 账号。";
 "gameDecisionBecause" = "原因：%1$@";
 "gameDecisionCancel" = "取消";
 "gameDecisionChange" = "修改";

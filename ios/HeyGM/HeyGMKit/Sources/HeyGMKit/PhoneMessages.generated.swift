@@ -2978,6 +2978,11 @@ public enum PhoneMessages {
     public static func `gameComfortWhy`() -> String { PhoneWords.format("gameComfortWhy", []) }
     public static func `gameConsoleNote`() -> String { PhoneWords.format("gameConsoleNote", []) }
     public static func `gameContinue`() -> String { PhoneWords.format("gameContinue", []) }
+    public static func `gameCostChange`() -> String { PhoneWords.format("gameCostChange", []) }
+    public static func `gameCostFirst`(`high`: String, `low`: String) -> String { PhoneWords.format("gameCostFirst", [`high`, `low`]) }
+    public static func `gameCostLimit`(`limit`: String) -> String { PhoneWords.format("gameCostLimit", [`limit`]) }
+    public static func `gameCostNoLimit`() -> String { PhoneWords.format("gameCostNoLimit", []) }
+    public static func `gameCostUses`() -> String { PhoneWords.format("gameCostUses", []) }
     public static func `gameDecisionBecause`(`why`: String) -> String { PhoneWords.format("gameDecisionBecause", [`why`]) }
     public static func `gameDecisionCancel`() -> String { PhoneWords.format("gameDecisionCancel", []) }
     public static func `gameDecisionChange`() -> String { PhoneWords.format("gameDecisionChange", []) }
@@ -14786,6 +14791,11 @@ extension PhoneWords {
         "gameComfortWhy": [],
         "gameConsoleNote": [],
         "gameContinue": [],
+        "gameCostChange": [],
+        "gameCostFirst": ["high", "low"],
+        "gameCostLimit": ["limit"],
+        "gameCostNoLimit": [],
+        "gameCostUses": [],
         "gameDecisionBecause": ["why"],
         "gameDecisionCancel": [],
         "gameDecisionChange": [],

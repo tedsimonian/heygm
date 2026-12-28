@@ -3196,6 +3196,11 @@
     <string name="gameComfortWhy">有些玩家聽不見、看不清小字，或者按不快。下面每一項都能讓更多人喜歡你的遊戲。</string>
     <string name="gameConsoleNote">任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。</string>
     <string name="gameContinue">繼續</string>
+    <string name="gameCostChange">更改這個金額</string>
+    <string name="gameCostFirst">在我們的測試中，一個小的初版大約用了 %2$s 到 %1$s。更大的遊戲會用得更多。</string>
+    <string name="gameCostLimit">花到大約 %1$s 時，我會停下來問你。</string>
+    <string name="gameCostNoLimit">花費上限已關閉，所以我不會停下來問你。</string>
+    <string name="gameCostUses">這會使用你連接的 AI 帳號。</string>
     <string name="gameDecisionBecause">原因：%1$s</string>
     <string name="gameDecisionCancel">取消</string>
     <string name="gameDecisionChange">修改</string>
