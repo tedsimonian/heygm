@@ -3,7 +3,6 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { emoteMark } from "../../src/core/orchestrator/emoteMarks";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
-import { activityPanelNothing } from "../../src/panels/activity/messages.generated";
 import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -107,7 +106,7 @@ for (const theme of ["dark", "light"] as const) {
       if (quiet) {
         // A question on the stage puts the message box away; Panels brings the chat back.
         await page.getByRole("button", { name: m.shellSidePanels(), exact: true }).click();
-        await expect(panelBody(page, "activity").getByText(activityPanelNothing())).toBeVisible();
+        await expect(panelBody(page, "activity").getByText("Nothing here yet.")).toBeVisible();
         await page.locator('[data-side-tab="chat"]').click();
       }
       await askFirstmate(page, ASK);
