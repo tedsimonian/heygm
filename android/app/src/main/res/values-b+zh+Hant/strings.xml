@@ -8403,9 +8403,10 @@
     <string name="settingsGeneralDictationDescription">按下或按住這個鍵就能說話。你的話會在 %1$s 上轉成文字。</string>
     <string name="settingsGeneralDictationKey">聽寫鍵</string>
     <string name="settingsGeneralDictationOnView">按下或按住這個鍵即可聽寫。音訊不會離開這台電腦，按鍵和開關設定也只對這台電腦生效。</string>
-    <string name="settingsGeneralDictationPicking">按下右側 %1$s、右側 %3$s 或右側 %4$s 設為按住聽寫的鍵。按 Esc 保留右側 %2$s。</string>
+    <string name="settingsGeneralDictationPicking">按下右側 %1$s、右側 %4$s、右側 %5$s 或右側 %2$s，把它設為說話鍵。按 Esc 保留右側 %3$s。</string>
     <string name="settingsGeneralDictationPickingKey">請按一個鍵…</string>
     <string name="settingsGeneralDictationRight">右側</string>
+    <string name="settingsGeneralDictationShiftWindows">按住 Shift 8 秒時，Windows 可能會詢問是否啟用篩選鍵。要長時間說話，請按一下開始，再按一下停止。</string>
     <string name="settingsGeneralFirstMateModel">你的 GM 用的 AI 模型</string>
     <string name="settingsGeneralFirstMateModelAccount">GM 的模型和帳號</string>
     <string name="settingsGeneralHeading">一般</string>
@@ -8620,8 +8621,8 @@
     <string name="settingsInnerJobsAbout">你的 GM 在你選的時間自己做的任務。</string>
     <string name="settingsInnerKeepOpen">讓清單保持開啟</string>
     <string name="settingsInnerKeepOpenAbout">選擇哪些清單留在工作室旁邊。</string>
-    <string name="settingsInnerKeys">更改按鍵</string>
-    <string name="settingsInnerKeysAbout">所有按鍵都在一個可以搜尋的清單裡。</string>
+    <string name="settingsInnerKeys">鍵盤快速鍵</string>
+    <string name="settingsInnerKeysAbout">查看所有快速鍵，並可更改任何一個。</string>
     <string name="settingsInnerLinks">其他連線</string>
     <string name="settingsInnerLinksAbout">程式碼存放的地方，以及你的工作應用程式。</string>
     <string name="settingsInnerModels">任務用的模型</string>
@@ -8786,6 +8787,11 @@
     <string name="settingsKeyboardClashSame">%2$s 已在%3$s執行「%1$s」</string>
     <string name="settingsKeyboardClashStarts">%2$s 在%3$s執行「%1$s」，並以此按鍵開頭</string>
     <string name="settingsKeyboardFree">沒有其他指令使用它。</string>
+    <string name="settingsKeyboardGroupCards">問題和卡片</string>
+    <string name="settingsKeyboardGroupLook">大小、聲音和隱私</string>
+    <string name="settingsKeyboardGroupMove">移動</string>
+    <string name="settingsKeyboardGroupOpen">尋找和開啟</string>
+    <string name="settingsKeyboardGroupWrite">說話和書寫</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s 用於切換輸入方式</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s 用於後退一個字元</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s 用於前進一個字元</string>
@@ -8861,9 +8867,10 @@
     <string name="settingsKeyboardPrefixSaving">儲存中…</string>
     <string name="settingsKeyboardPreset">按鍵風格</string>
     <string name="settingsKeyboardPresetDescription">一整組可以當作起點的按鍵。每組都會保留你在其中改過的按鍵。</string>
+    <string name="settingsKeyboardPresetStandard">標準</string>
     <string name="settingsKeyboardPress">按下你想要的按鍵。</string>
-    <string name="settingsKeyboardRecord">錄製</string>
-    <string name="settingsKeyboardRecordLabel">為 %1$s 錄製一個按鍵</string>
+    <string name="settingsKeyboardRecord">更改按鍵</string>
+    <string name="settingsKeyboardRecordLabel">更改 %1$s 的按鍵</string>
     <string name="settingsKeyboardRecorderKeys">Enter 儲存 · %1$s 加在其他按鍵旁 · Esc 取消</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter 儲存 · %1$s 加在其他按鍵旁 · Esc 取消 · 現在再按一個鍵，就會變成連續兩個按鍵</string>
     <string name="settingsKeyboardRecordingLabel">正在為 %1$s 錄製按鍵</string>

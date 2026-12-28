@@ -1,5 +1,5 @@
 export interface KeyCapProps {
-  /** Key label: "⌥", "⌘", "space", "K". Use real keyboard glyphs. */
+  /** A key or keys as a hint writes them: "⌥", "I", "Ctrl+Shift+L". Each is drawn as its own key. */
   children?: React.ReactNode;
   size?: "sm" | "md";
   /** The one key pressed and waiting: accent fill and border. */

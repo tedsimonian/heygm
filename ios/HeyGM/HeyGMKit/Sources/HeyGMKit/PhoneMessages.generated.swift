@@ -7871,9 +7871,10 @@ public enum PhoneMessages {
     public static func `settingsGeneralDictationDescription`(`place`: String) -> String { PhoneWords.format("settingsGeneralDictationDescription", [`place`]) }
     public static func `settingsGeneralDictationKey`() -> String { PhoneWords.format("settingsGeneralDictationKey", []) }
     public static func `settingsGeneralDictationOnView`() -> String { PhoneWords.format("settingsGeneralDictationOnView", []) }
-    public static func `settingsGeneralDictationPicking`(`first`: String, `key`: String, `second`: String, `third`: String) -> String { PhoneWords.format("settingsGeneralDictationPicking", [`first`, `key`, `second`, `third`]) }
+    public static func `settingsGeneralDictationPicking`(`first`: String, `fourth`: String, `key`: String, `second`: String, `third`: String) -> String { PhoneWords.format("settingsGeneralDictationPicking", [`first`, `fourth`, `key`, `second`, `third`]) }
     public static func `settingsGeneralDictationPickingKey`() -> String { PhoneWords.format("settingsGeneralDictationPickingKey", []) }
     public static func `settingsGeneralDictationRight`() -> String { PhoneWords.format("settingsGeneralDictationRight", []) }
+    public static func `settingsGeneralDictationShiftWindows`() -> String { PhoneWords.format("settingsGeneralDictationShiftWindows", []) }
     public static func `settingsGeneralFirstMateModel`() -> String { PhoneWords.format("settingsGeneralFirstMateModel", []) }
     public static func `settingsGeneralFirstMateModelAccount`() -> String { PhoneWords.format("settingsGeneralFirstMateModelAccount", []) }
     public static func `settingsGeneralHeading`() -> String { PhoneWords.format("settingsGeneralHeading", []) }
@@ -8224,6 +8225,11 @@ public enum PhoneMessages {
     public static func `settingsKeyboardClashSame`(`command`: String, `keys`: String, `place`: String) -> String { PhoneWords.format("settingsKeyboardClashSame", [`command`, `keys`, `place`]) }
     public static func `settingsKeyboardClashStarts`(`command`: String, `keys`: String, `place`: String) -> String { PhoneWords.format("settingsKeyboardClashStarts", [`command`, `keys`, `place`]) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
+    public static func `settingsKeyboardGroupCards`() -> String { PhoneWords.format("settingsKeyboardGroupCards", []) }
+    public static func `settingsKeyboardGroupLook`() -> String { PhoneWords.format("settingsKeyboardGroupLook", []) }
+    public static func `settingsKeyboardGroupMove`() -> String { PhoneWords.format("settingsKeyboardGroupMove", []) }
+    public static func `settingsKeyboardGroupOpen`() -> String { PhoneWords.format("settingsKeyboardGroupOpen", []) }
+    public static func `settingsKeyboardGroupWrite`() -> String { PhoneWords.format("settingsKeyboardGroupWrite", []) }
     public static func `settingsKeyboardJobChangesInputSource`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobChangesInputSource", [`key`]) }
     public static func `settingsKeyboardJobCharacterBack`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobCharacterBack", [`key`]) }
     public static func `settingsKeyboardJobCharacterForward`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobCharacterForward", [`key`]) }
@@ -8297,6 +8303,7 @@ public enum PhoneMessages {
     public static func `settingsKeyboardPrefixSaving`() -> String { PhoneWords.format("settingsKeyboardPrefixSaving", []) }
     public static func `settingsKeyboardPreset`() -> String { PhoneWords.format("settingsKeyboardPreset", []) }
     public static func `settingsKeyboardPresetDescription`() -> String { PhoneWords.format("settingsKeyboardPresetDescription", []) }
+    public static func `settingsKeyboardPresetStandard`() -> String { PhoneWords.format("settingsKeyboardPresetStandard", []) }
     public static func `settingsKeyboardPress`() -> String { PhoneWords.format("settingsKeyboardPress", []) }
     public static func `settingsKeyboardRecord`() -> String { PhoneWords.format("settingsKeyboardRecord", []) }
     public static func `settingsKeyboardRecordLabel`(`command`: String) -> String { PhoneWords.format("settingsKeyboardRecordLabel", [`command`]) }
@@ -19181,9 +19188,10 @@ extension PhoneWords {
         "settingsGeneralDictationDescription": ["place"],
         "settingsGeneralDictationKey": [],
         "settingsGeneralDictationOnView": [],
-        "settingsGeneralDictationPicking": ["first", "key", "second", "third"],
+        "settingsGeneralDictationPicking": ["first", "fourth", "key", "second", "third"],
         "settingsGeneralDictationPickingKey": [],
         "settingsGeneralDictationRight": [],
+        "settingsGeneralDictationShiftWindows": [],
         "settingsGeneralFirstMateModel": [],
         "settingsGeneralFirstMateModelAccount": [],
         "settingsGeneralHeading": [],
@@ -19534,6 +19542,11 @@ extension PhoneWords {
         "settingsKeyboardClashSame": ["command", "keys", "place"],
         "settingsKeyboardClashStarts": ["command", "keys", "place"],
         "settingsKeyboardFree": [],
+        "settingsKeyboardGroupCards": [],
+        "settingsKeyboardGroupLook": [],
+        "settingsKeyboardGroupMove": [],
+        "settingsKeyboardGroupOpen": [],
+        "settingsKeyboardGroupWrite": [],
         "settingsKeyboardJobChangesInputSource": ["key"],
         "settingsKeyboardJobCharacterBack": ["key"],
         "settingsKeyboardJobCharacterForward": ["key"],
@@ -19607,6 +19620,7 @@ extension PhoneWords {
         "settingsKeyboardPrefixSaving": [],
         "settingsKeyboardPreset": [],
         "settingsKeyboardPresetDescription": [],
+        "settingsKeyboardPresetStandard": [],
         "settingsKeyboardPress": [],
         "settingsKeyboardRecord": [],
         "settingsKeyboardRecordLabel": ["command"],

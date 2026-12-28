@@ -8,12 +8,12 @@ import {
   type KeyBinding,
   type KeyChord,
 } from "../../src/shared/keyboard";
-import { type PresetId, presetKeys, TMUX_PREFIX } from "../../src/shared/keyPresets";
+import { PRESET_IDS, type PresetId, presetKeys, TMUX_PREFIX } from "../../src/shared/keyPresets";
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
-import { settingsTab } from "./settingsPlaces";
+import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { boardCard } from "./taskBoard";
 import {
   commandSearch,
@@ -76,14 +76,33 @@ async function showsPresetKeys(page: Page, preset: PresetId, id: AnyCommandId) {
   await showsKeys(page, id, presetKeys(preset, id, THIS_DESKTOP.keys));
 }
 
+/** The Preset and Prefix rows stand on Settings' Keyboard and voice page, a press away from the list. */
+async function presetRows(page: Page) {
+  await openSettingsPlace(page, "keyboard", { item: "keyboard-preset", keys: true });
+}
+
+/** The list of every shortcut, opened from that page. */
+async function shortcutList(page: Page) {
+  await openSettingsPlace(page, "keyboard", { keys: true });
+}
+
+async function presetIsChosen(page: Page, preset: PresetId) {
+  await presetRows(page);
+  await expect(keyboardSettings(page).preset(preset)).toBeChecked();
+  await shortcutList(page);
+}
+
+/** Picks a preset on its page and comes back to the list, which shows its keys. */
 async function pickPreset(page: Page, preset: PresetId) {
   const keyboard = keyboardSettings(page);
+  await presetRows(page);
   const count = await keyboard.presets.count();
   for (let i = 0; i < count; i++) {
     if (await keyboard.preset(preset).isChecked()) break;
     await pressKey(keyboard.presets.and(page.locator(":checked")), "ArrowRight");
   }
   await expect(keyboard.preset(preset)).toBeChecked();
+  await shortcutList(page);
 }
 
 /**
@@ -113,7 +132,7 @@ async function keepsItsChanges(
   await pressKey(keyboard.resetAll, "Enter");
   await pressKey(keyboard.resetAll, "Enter");
   await showsPresetKeys(page, preset, "settings.open");
-  await expect(keyboard.preset(preset)).toBeChecked();
+  await presetIsChosen(page, preset);
 }
 
 /** Settings' first tab, which shows while Settings is open. */
@@ -121,18 +140,20 @@ function settingsOpen(page: Page) {
   return settingsTab(page, "basics");
 }
 
-test("Vim: a new profile starts on it, with no Legacy, and moves by its plain keys", async () => {
+test("Standard and Vim: a new profile starts on Standard, picks Vim, and moves by its plain keys", async () => {
   const launched = await launchApp({ withMockProvider: true, keys: "new-profile" });
   const { app, page } = launched;
   const keyboard = keyboardSettings(page);
   const prompt = promptInput(page);
   try {
-    await test.step("the Preset row offers Vim, chosen, and no Legacy", async () => {
+    await test.step("the Preset row offers every preset, Standard chosen, and picks Vim", async () => {
       await runFromSearch(app, page, "settings.keyboard");
-      await expect(keyboard.preset("vim")).toBeChecked();
-      await expect(keyboard.preset("vscode")).toBeVisible();
-      await expect(keyboard.preset("emacs")).toBeVisible();
-      await expect(keyboard.preset("legacy")).toHaveCount(0);
+      await presetRows(page);
+      await expect(keyboard.preset("legacy")).toBeChecked();
+      for (const preset of PRESET_IDS) await expect(keyboard.preset(preset)).toBeVisible();
+      await shortcutList(page);
+      await showsPresetKeys(page, "legacy", "settings.open");
+      await pickPreset(page, "vim");
       await showsPresetKeys(page, "vim", "move.down");
       await showsPresetKeys(page, "vim", "regions.left");
     });
@@ -194,7 +215,7 @@ test("Emacs: picked in the Preset row, and driven by ⌥X, ⌃G, ⌃H, ⌃X and 
       await pressWindowKey(app, "h", ["control"]);
       await pressWindowKey(app, "b");
       await expect(keyboard.section).toBeVisible();
-      await expect(keyboard.preset("emacs")).toBeChecked();
+      await presetIsChosen(page, "emacs");
     });
 
     // INF-3547's later piece 5, the captain's approved Linux keys: outside a
@@ -250,7 +271,7 @@ test("VS Code: picked in the Preset row, and driven by ⇧⌘P and ⌘K ⌘S", a
       await expect(search.dialog).toHaveCount(0);
       await pressWindowKey(app, "s", ["meta"]);
       await expect(keyboard.section).toBeVisible();
-      await expect(keyboard.preset("vscode")).toBeChecked();
+      await presetIsChosen(page, "vscode");
     });
   } finally {
     await launched.close();
@@ -270,12 +291,15 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
   try {
     await test.step("the Preset row picks tmux, showing its prefix and Vim's keys beside its own", async () => {
       await runFromSearch(app, page, "settings.keyboard");
+      await presetRows(page);
       await expect(keyboard.prefix).toHaveCount(0);
       await pickPreset(page, "tmux");
+      await presetRows(page);
       await expect(keyboard.prefix).toHaveAttribute(
         "data-keyboard-prefix",
         prefixShown(TMUX_PREFIX),
       );
+      await shortcutList(page);
       await showsPresetKeys(page, "tmux", "cards.next");
       // What the prefix takes: Vim's ⌃B page up on a Mac, and on a Ctrl
       // system Open task board's Ctrl+B (Vim's ⌘B there).
@@ -305,10 +329,11 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
       await pressWindowKey(app, "b", ["control"]);
       await pressWindowKey(app, "?");
       await expect(keyboard.section).toBeVisible();
-      await expect(keyboard.preset("tmux")).toBeChecked();
+      await presetIsChosen(page, "tmux");
     });
 
     await test.step("the Prefix row moves every tmux key to another prefix, and Reset puts ⌃B back", async () => {
+      await presetRows(page);
       await startPrefixRecording(page);
       await pressWindowKey(app, "q");
       await expect(keyboard.prefixVerdict).toHaveAttribute("data-keyboard-verdict", "refused");
@@ -316,6 +341,7 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
       await expect(keyboard.prefixVerdict).toHaveAttribute("data-keyboard-verdict", "free");
       await endRecording(app, page, "Enter");
       await expect(keyboard.prefix).toHaveAttribute("data-keyboard-prefix", prefixShown(moved));
+      await shortcutList(page);
       await showsKeys(page, "cards.next", keysHere("tmux", "cards.next", moved));
       await showsKeys(page, "move.page-up", keysHere("tmux", "move.page-up", moved));
       await showsKeys(page, "panel:now/board", keysHere("tmux", "panel:now/board", moved));
@@ -328,11 +354,13 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
       await expect(search.dialog).toHaveCount(0);
 
       await runFromSearch(app, page, "settings.keyboard");
+      await presetRows(page);
       await pressKey(keyboard.prefixReset, "Enter");
       await expect(keyboard.prefix).toHaveAttribute(
         "data-keyboard-prefix",
         prefixShown(TMUX_PREFIX),
       );
+      await shortcutList(page);
       await showsPresetKeys(page, "tmux", "cards.next");
     });
   } finally {
@@ -340,7 +368,7 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
   }
 });
 
-test("Legacy: a profile updated from before presets stays on it with its changed key", async () => {
+test("Standard: a profile updated from before presets stays on it with its changed key", async () => {
   const userDataDir = scratchDir("heygm-keyboard-presets-");
   // Saved as it stood just before the presets migration, wherever later migrations put it.
   const db = openDatabase(userDataDir, MIGRATIONS.indexOf(keyboardPresets));
@@ -354,10 +382,9 @@ test("Legacy: a profile updated from before presets stays on it with its changed
   const keyboard = keyboardSettings(page);
   const prompt = promptInput(page);
   try {
-    await test.step("Legacy is offered and chosen, with the key it changed", async () => {
+    await test.step("Standard is chosen, with the key it changed", async () => {
       await runFromSearch(app, page, "settings.keyboard");
-      await expect(keyboard.preset("legacy")).toBeChecked();
-      await expect(keyboard.preset("vim")).toBeVisible();
+      await presetIsChosen(page, "legacy");
       await expect(keyboard.row("settings.open")).toHaveAttribute("data-keyboard-changed", "true");
       await showsKeys(page, "settings.open", [OWN_KEY]);
       await showsPresetKeys(page, "legacy", "commands.search");
@@ -370,7 +397,7 @@ test("Legacy: a profile updated from before presets stays on it with its changed
       await expect(settingsOpen(page)).toBeVisible();
     });
 
-    await test.step("Legacy keeps its change through Vim and back, and Reset all keys returns to it", async () => {
+    await test.step("Standard keeps its change through Vim and back, and Reset all keys returns to it", async () => {
       await runFromSearch(app, page, "settings.keyboard");
       await pickPreset(page, "vim");
       await showsPresetKeys(page, "vim", "settings.open");
@@ -379,7 +406,7 @@ test("Legacy: a profile updated from before presets stays on it with its changed
       await pressKey(keyboard.resetAll, "Enter");
       await pressKey(keyboard.resetAll, "Enter");
       await showsPresetKeys(page, "legacy", "settings.open");
-      await expect(keyboard.preset("legacy")).toBeChecked();
+      await presetIsChosen(page, "legacy");
     });
   } finally {
     await launched.close();

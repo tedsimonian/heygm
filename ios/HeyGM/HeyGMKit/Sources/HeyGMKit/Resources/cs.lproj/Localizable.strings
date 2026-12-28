@@ -7599,9 +7599,10 @@
 "settingsGeneralDictationDescription" = "Stiskněte nebo podržte klávesu a mluvte. Přepis zajišťuje %1$@.";
 "settingsGeneralDictationKey" = "Klávesa pro diktování";
 "settingsGeneralDictationOnView" = "Stiskněte nebo podržte klávesu a diktujte. Zvuk, zvolená klávesa i stav přepínače zůstávají na tomto počítači.";
-"settingsGeneralDictationPicking" = "Stiskněte klávesu, kterou budete při diktování držet: pravý %1$@, pravý %3$@ nebo pravý %4$@. Esc ponechá pravý %2$@.";
+"settingsGeneralDictationPicking" = "Stiskněte klávesu, kterou chcete používat k mluvení: pravý %1$@, pravý %4$@, pravý %5$@ nebo pravý %2$@. Esc ponechá pravý %3$@.";
 "settingsGeneralDictationPickingKey" = "stiskněte klávesu…";
 "settingsGeneralDictationRight" = "pravý";
+"settingsGeneralDictationShiftWindows" = "Když podržíte Shift 8 sekund, Windows se mohou zeptat na filtrování kláves. Při delším mluvení ho stiskněte jednou pro začátek a jednou pro konec.";
 "settingsGeneralFirstMateModel" = "Model AI vašeho GM";
 "settingsGeneralFirstMateModelAccount" = "Model a účet GM";
 "settingsGeneralHeading" = "Obecné";
@@ -7783,8 +7784,8 @@
 "settingsInnerJobsAbout" = "Úkoly, které GM dělá sám v čas, který určíte.";
 "settingsInnerKeepOpen" = "Nechat seznam otevřený";
 "settingsInnerKeepOpenAbout" = "Vyberte, které seznamy zůstanou vedle studia.";
-"settingsInnerKeys" = "Změnit klávesu";
-"settingsInnerKeysAbout" = "Všechny klávesy v jednom seznamu s hledáním.";
+"settingsInnerKeys" = "Klávesové zkratky";
+"settingsInnerKeysAbout" = "Prohlédněte si všechny zkratky a kteroukoli změňte.";
 "settingsInnerLinks" = "Další připojení";
 "settingsInnerLinksAbout" = "Kde je váš kód a vaše pracovní aplikace.";
 "settingsInnerModels" = "Modely pro úkoly";
@@ -7937,6 +7938,11 @@
 "settingsKeyboardClashSame" = "%2$@ už spouští příkaz „%1$@“ %3$@";
 "settingsKeyboardClashStarts" = "%2$@ spouští příkaz „%1$@“ %3$@ a začíná touto klávesou";
 "settingsKeyboardFree" = "Žádný jiný příkaz ji nepoužívá.";
+"settingsKeyboardGroupCards" = "Otázky a karty";
+"settingsKeyboardGroupLook" = "Velikost, zvuk a soukromí";
+"settingsKeyboardGroupMove" = "Pohyb po okně";
+"settingsKeyboardGroupOpen" = "Hledání a otevírání";
+"settingsKeyboardGroupWrite" = "Mluvení a psaní";
 "settingsKeyboardJobChangesInputSource" = "%1$@ přepíná zdroj vstupu";
 "settingsKeyboardJobCharacterBack" = "%1$@ posouvá kurzor o znak zpět";
 "settingsKeyboardJobCharacterForward" = "%1$@ posouvá kurzor o znak vpřed";
@@ -8009,9 +8015,10 @@
 "settingsKeyboardPrefixSaving" = "Ukládání...";
 "settingsKeyboardPreset" = "Styl kláves";
 "settingsKeyboardPresetDescription" = "Celá sada kláves, od které můžete začít. Každá předvolba si pamatuje klávesy, které v ní změníte.";
+"settingsKeyboardPresetStandard" = "Standardní";
 "settingsKeyboardPress" = "Stiskněte požadované klávesy.";
-"settingsKeyboardRecord" = "Nahrát";
-"settingsKeyboardRecordLabel" = "Nahrát klávesu pro příkaz %1$@";
+"settingsKeyboardRecord" = "Změnit klávesu";
+"settingsKeyboardRecordLabel" = "Změnit klávesu pro příkaz %1$@";
 "settingsKeyboardRecorderKeys" = "Enter uloží · %1$@ ji přidá k ostatním klávesám · Esc zruší";
 "settingsKeyboardRecorderKeysSecond" = "Enter uloží · %1$@ ji přidá k ostatním klávesám · Esc zruší · Další klávesa teď vytvoří dvojici kláves";
 "settingsKeyboardRecordingLabel" = "Nahrává se klávesa pro příkaz %1$@";

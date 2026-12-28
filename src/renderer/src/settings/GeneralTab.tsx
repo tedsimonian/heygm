@@ -1,14 +1,20 @@
 import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
 import type { ThisMac } from "@shared/devices";
-import { type DictationSettings, dictationKeyCap, dictationKeySchema } from "@shared/dictation";
+import {
+  type DictationKey,
+  type DictationSettings,
+  dictationKeyCap,
+  dictationKeySchema,
+} from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
+import { markKey } from "@shared/keyCaps";
 import { catalogEntry, catalogServesRole } from "@shared/providers";
 import type { PiModelRefView } from "@shared/quota";
 import type { PresenceSettings } from "@shared/update";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Button, Input, KeyCap, Switch } from "../design";
+import { Button, Input, KeyCap, KeyWords, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -402,6 +408,7 @@ export function DictationRow() {
   const remote = useShellStore((s) => isView(s.thisMac));
   const desktop = thisDesktop();
   const key = useShellStore((s) => s.dictation?.key) ?? desktop.dictationKey;
+  const cap = (each: DictationKey) => markKey(dictationKeyCap(each, desktop.keys));
   const dictation = useShellStore((s) => s.dictation);
   const picking = useShellStore((s) => s.pickingDictationKey);
   const save = useSettingSave(async () => {
@@ -443,23 +450,26 @@ export function DictationRow() {
     return () => window.removeEventListener("keydown", pick, true);
   }, [picking, dictation, write]);
 
+  const holdNote =
+    desktop.windows && key === "ShiftRight" ? ` ${m.settingsGeneralDictationShiftWindows()}` : "";
+  const about = picking
+    ? m.settingsGeneralDictationPicking({
+        first: cap("AltRight"),
+        second: cap("ControlRight"),
+        third: cap("ShiftRight"),
+        fourth: cap("MetaRight"),
+        key: cap(key),
+      })
+    : remote
+      ? m.settingsGeneralDictationOnView()
+      : `${m.settingsGeneralDictationDescription({ place: HERE.this })}${holdNote}`;
+
   return (
     <SettingRow
       id="dictation"
       title={m.settingsGeneralDictation()}
       error={save.error}
-      description={
-        picking
-          ? m.settingsGeneralDictationPicking({
-              first: dictationKeyCap("AltRight", desktop.keys),
-              second: dictationKeyCap("MetaRight", desktop.keys),
-              third: dictationKeyCap("ControlRight", desktop.keys),
-              key: dictationKeyCap(key, desktop.keys),
-            })
-          : remote
-            ? m.settingsGeneralDictationOnView()
-            : m.settingsGeneralDictationDescription({ place: HERE.this })
-      }
+      description={<KeyWords>{about}</KeyWords>}
       control={
         <div
           style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexShrink: 0 }}

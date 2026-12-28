@@ -15,13 +15,13 @@ import {
   keysOf,
   type PanelCommand,
 } from "@shared/keyboard";
+import { markKey } from "@shared/keyCaps";
 import {
   bindingWarning,
   chordOfPress,
   isChanged,
   type KeymapSnapshot,
   keymapRefusal,
-  legacyOffered,
   prefixOf,
   prefixProblem,
   type SavedKeymap,
@@ -35,12 +35,13 @@ import {
   withPreset,
 } from "@shared/keymap";
 import {
+  PRESET_IDS,
   PRESET_LABELS,
   type PresetId,
-  presetsOffered,
   sameChord,
   TMUX_PREFIX,
 } from "@shared/keyPresets";
+import { SHORTCUT_GROUP_NAMES, SHORTCUT_GROUPS, shortcutGroupOf } from "@shared/shortcutGroups";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { commandMatches, commandOffered } from "../app/commandRows";
@@ -53,6 +54,7 @@ import {
   GroupedPills,
   Input,
   KeyCap,
+  KeyWords,
   RowMenu,
   type RowMenuItem,
   Switch,
@@ -60,7 +62,7 @@ import {
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import {
-  keysAfterPress,
+  keysTried,
   recorderKey,
   recorderVerdict,
   savedAfterRecording,
@@ -123,7 +125,7 @@ export function KeyboardTab({
    * component draws both, since one key at a time is recorded for either.
    */
   view: "page" | "keys";
-  /** The page's talking rows, between its key style and Change a key. */
+  /** The talk key: the page's first rows, and the list's first row, since it is a key to change too. */
   dictation?: React.ReactNode;
 }) {
   const snapshot = useInstalledKeymap();
@@ -260,10 +262,11 @@ export function KeyboardTab({
         else if (action.kind === "press")
           record({
             id: now.id,
-            keys: keysAfterPress(
+            keys: keysTried(
               now.id,
               now.keys,
               action.key,
+              installed.bindings,
               installed.panels,
               thisDesktop().keys,
               prefix,
@@ -394,9 +397,7 @@ export function KeyboardTab({
               value={snapshot.saved.preset}
               // Not while saving: a disabled pill drops the focus an arrow just moved.
               disabled={anyRecording}
-              options={presetsOffered(legacyOffered(snapshot.saved), snapshot.saved.preset).map(
-                (value) => ({ value, label: PRESET_LABELS[value] }),
-              )}
+              options={PRESET_IDS.map((value) => ({ value, label: PRESET_LABELS[value] }))}
               onChange={(next) => {
                 setResetArmed(false);
                 write(withPreset(snapshot.saved, next), "all");
@@ -490,10 +491,23 @@ export function KeyboardTab({
         </p>
       )}
       {error?.at === "all" && <SettingError error={error.text} surface="keyboard" />}
-      <ul style={LIST}>
-        {listed.map(commandRow)}
+      {dictation && query.trim() === "" && <div style={{ marginBottom: ROW_GAP }}>{dictation}</div>}
+      {SHORTCUT_GROUPS.map((group) => {
+        const here = listed.filter((id) => shortcutGroupOf(id) === group);
+        if (here.length === 0) return null;
+        const heading = `keyboard-group-${group}`;
+        return (
+          <section key={group} aria-labelledby={heading} data-keyboard-group={group}>
+            <h3 id={heading} style={GROUP_NAME}>
+              {SHORTCUT_GROUP_NAMES[group]()}
+            </h3>
+            <ul style={LIST}>{here.map(commandRow)}</ul>
+          </section>
+        );
+      })}
+      <ul style={{ ...LIST, ...(waiting.length > 0 || shown.length === 0 ? REST : EMPTY) }}>
         {waiting.length > 0 && (
-          <li style={{ ...ROW, padding: "var(--space-1) var(--space-2)" }}>
+          <li style={{ ...ROW, borderTop: "none", padding: "var(--space-1) var(--space-2)" }}>
             <Button
               variant="ghost"
               size="sm"
@@ -550,6 +564,17 @@ const LIST: React.CSSProperties = {
   background: "var(--bg-1)",
   border: "1px solid var(--line-1)",
   borderRadius: "var(--radius-m)",
+};
+
+/** The list after the groups: the shortcuts with no key, or that nothing matched. */
+const REST: React.CSSProperties = { marginTop: "var(--space-5)" };
+const EMPTY: React.CSSProperties = { display: "none" };
+
+const GROUP_NAME: React.CSSProperties = {
+  margin: "var(--space-5) 0 var(--space-2)",
+  fontSize: "var(--text-base)",
+  fontWeight: 600,
+  color: "var(--fg-1)",
 };
 
 const ROW: React.CSSProperties = {
@@ -652,7 +677,15 @@ function CommandRow({
         {error && <SettingError error={error} surface="keyboard" />}
       </div>
       <Keys keys={keys} />
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-1)" }}>
+      {/* Below long keys the button keeps its place at the row's end. */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--space-1)",
+          marginInlineStart: "auto",
+        }}
+      >
         <Button
           variant="secondary"
           size="sm"
@@ -777,8 +810,8 @@ function Recorder({
   // i18n-exempt: key names
   const addKey = system === "mac" ? "⇧Enter" : "Shift+Enter";
   const hint = takesSecondKey(id, keys, panels, system, prefix)
-    ? m.settingsKeyboardRecorderKeysSecond({ addKey })
-    : m.settingsKeyboardRecorderKeys({ addKey });
+    ? m.settingsKeyboardRecorderKeysSecond({ addKey: markKey(addKey) })
+    : m.settingsKeyboardRecorderKeys({ addKey: markKey(addKey) });
   return (
     <fieldset
       data-keyboard-recorder=""
@@ -824,7 +857,9 @@ function Recorder({
           {warning}
         </p>
       )}
-      <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>{hint}</div>
+      <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+        <KeyWords>{hint}</KeyWords>
+      </div>
       <div style={{ display: "flex", gap: "var(--space-2)" }}>
         <Button
           size="sm"
@@ -883,7 +918,11 @@ function PrefixRow({
     <SettingRow
       id="keyboard-prefix"
       title={m.settingsKeyboardPrefix()}
-      description={m.settingsKeyboardPrefixDescription({ key: chordLabel(prefix, system) })}
+      description={
+        <KeyWords>
+          {m.settingsKeyboardPrefixDescription({ key: markKey(chordLabel(prefix, system)) })}
+        </KeyWords>
+      }
       control={
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
           <span data-keyboard-prefix={chordLabel(prefix, system)}>
@@ -947,7 +986,7 @@ function PrefixRow({
                 : (problem ?? m.settingsKeyboardPrefixFree())}
             </div>
             <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-              {m.settingsKeyboardPrefixKeys()}
+              <KeyWords>{m.settingsKeyboardPrefixKeys()}</KeyWords>
             </div>
             <div style={{ display: "flex", gap: "var(--space-2)" }}>
               <Button
@@ -1167,11 +1206,15 @@ function CardOverlayRow({
         id="keyboard-card-overlay"
         title={m.settingsKeyboardCardOverlay()}
         description={
-          arm
-            ? m.settingsKeyboardCardOverlayArm()
-            : desktop.windows
-              ? m.settingsKeyboardCardOverlayDescriptionWindows({ key: keyLabel })
-              : m.settingsKeyboardCardOverlayDescription({ key: keyLabel })
+          arm ? (
+            m.settingsKeyboardCardOverlayArm()
+          ) : (
+            <KeyWords>
+              {desktop.windows
+                ? m.settingsKeyboardCardOverlayDescriptionWindows({ key: markKey(keyLabel) })
+                : m.settingsKeyboardCardOverlayDescription({ key: markKey(keyLabel) })}
+            </KeyWords>
+          )
         }
         control={
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
@@ -1213,7 +1256,11 @@ function CardOverlayRow({
         <SettingRow
           id="keyboard-call-mute"
           title={m.settingsKeyboardCallMute()}
-          description={m.settingsKeyboardCallMuteDescription({ key: muteLabel })}
+          description={
+            <KeyWords>
+              {m.settingsKeyboardCallMuteDescription({ key: markKey(muteLabel) })}
+            </KeyWords>
+          }
           control={
             <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
               <span data-keyboard-call-mute-key={muteLabel}>
@@ -1267,9 +1314,11 @@ function OverlayRecorder({ label, onStop }: { label: string; onStop: () => void 
       }}
     >
       <div aria-live="polite" style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {desktop.windows
-          ? m.settingsKeyboardCardOverlayPressWindows()
-          : m.settingsKeyboardCardOverlayPress()}
+        <KeyWords>
+          {desktop.windows
+            ? m.settingsKeyboardCardOverlayPressWindows()
+            : m.settingsKeyboardCardOverlayPress()}
+        </KeyWords>
       </div>
       <div>
         <Button variant="ghost" size="sm" onClick={onStop}>

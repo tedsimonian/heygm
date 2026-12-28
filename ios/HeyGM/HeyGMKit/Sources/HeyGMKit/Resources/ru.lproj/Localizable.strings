@@ -7599,9 +7599,10 @@
 "settingsGeneralDictationDescription" = "Нажмите или удерживайте клавишу, чтобы говорить. Речь распознаёт %1$@.";
 "settingsGeneralDictationKey" = "Клавиша диктовки";
 "settingsGeneralDictationOnView" = "Нажмите или удерживайте клавишу, чтобы диктовать. Звук не покидает этот компьютер, а клавиша и переключатель действуют только на нём.";
-"settingsGeneralDictationPicking" = "Нажмите правый %1$@, правый %3$@ или правый %4$@ — эту клавишу вы будете удерживать для диктовки. Esc оставит правый %2$@.";
+"settingsGeneralDictationPicking" = "Нажмите правый %1$@, правый %4$@, правый %5$@ или правый %2$@ — он станет клавишей для речи. Esc оставит правый %3$@.";
 "settingsGeneralDictationPickingKey" = "нажмите клавишу…";
 "settingsGeneralDictationRight" = "правый";
+"settingsGeneralDictationShiftWindows" = "Если держать Shift 8 секунд, Windows может спросить о фильтрации ввода. Чтобы говорить долго, нажмите один раз для начала и ещё раз для остановки.";
 "settingsGeneralFirstMateModel" = "Модель ИИ вашего GM";
 "settingsGeneralFirstMateModelAccount" = "Модель и аккаунт GM";
 "settingsGeneralHeading" = "Основные";
@@ -7783,8 +7784,8 @@
 "settingsInnerJobsAbout" = "Задачи, которые GM делает сам в выбранное вами время.";
 "settingsInnerKeepOpen" = "Держать список открытым";
 "settingsInnerKeepOpenAbout" = "Выберите списки, которые остаются рядом со студией.";
-"settingsInnerKeys" = "Изменить клавишу";
-"settingsInnerKeysAbout" = "Все клавиши в одном списке с поиском.";
+"settingsInnerKeys" = "Сочетания клавиш";
+"settingsInnerKeysAbout" = "Все сочетания клавиш: смотрите и меняйте любое.";
 "settingsInnerLinks" = "Другие подключения";
 "settingsInnerLinksAbout" = "Где хранится ваш код, и ваши рабочие приложения.";
 "settingsInnerModels" = "Модели для задач";
@@ -7937,6 +7938,11 @@
 "settingsKeyboardClashSame" = "Сочетание %2$@ уже запускает команду «%1$@» %3$@";
 "settingsKeyboardClashStarts" = "Сочетание %2$@ запускает команду «%1$@» %3$@ и начинается с этой клавиши";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
+"settingsKeyboardGroupCards" = "Вопросы и карточки";
+"settingsKeyboardGroupLook" = "Размер, звук и приватность";
+"settingsKeyboardGroupMove" = "Перемещение";
+"settingsKeyboardGroupOpen" = "Найти и открыть";
+"settingsKeyboardGroupWrite" = "Говорить и писать";
 "settingsKeyboardJobChangesInputSource" = "Сочетание %1$@ меняет источник ввода";
 "settingsKeyboardJobCharacterBack" = "Сочетание %1$@ сдвигает на символ назад";
 "settingsKeyboardJobCharacterForward" = "Сочетание %1$@ сдвигает на символ вперёд";
@@ -8009,9 +8015,10 @@
 "settingsKeyboardPrefixSaving" = "Сохранение…";
 "settingsKeyboardPreset" = "Стиль клавиш";
 "settingsKeyboardPresetDescription" = "Готовый набор клавиш, с которого можно начать. Каждый набор помнит клавиши, которые вы в нём изменили.";
+"settingsKeyboardPresetStandard" = "Обычный";
 "settingsKeyboardPress" = "Нажмите нужные клавиши.";
-"settingsKeyboardRecord" = "Записать";
-"settingsKeyboardRecordLabel" = "Записать клавишу для команды «%1$@»";
+"settingsKeyboardRecord" = "Изменить клавишу";
+"settingsKeyboardRecordLabel" = "Изменить клавишу для команды «%1$@»";
 "settingsKeyboardRecorderKeys" = "Enter — сохранить · %1$@ — добавить к другим клавишам · Esc — отменить";
 "settingsKeyboardRecorderKeysSecond" = "Enter — сохранить · %1$@ — добавить к другим клавишам · Esc — отменить · Ещё одна клавиша сейчас — последовательность из двух клавиш";
 "settingsKeyboardRecordingLabel" = "Запись клавиши для команды «%1$@»";

@@ -8937,9 +8937,10 @@
     <string name="settingsGeneralDictationDescription">Pressione ou segure a tecla para falar. Suas palavras são transcritas em %1$s.</string>
     <string name="settingsGeneralDictationKey">Tecla de ditado</string>
     <string name="settingsGeneralDictationOnView">Pressione ou segure a tecla para ditar. O áudio, a tecla e o ajuste do botão ficam neste computador.</string>
-    <string name="settingsGeneralDictationPicking">Pressione o %1$s direito, o %3$s direito ou o %4$s direito para escolher a tecla a segurar no ditado. Esc mantém o %2$s direito.</string>
+    <string name="settingsGeneralDictationPicking">Pressione o %1$s direito, o %4$s direito, o %5$s direito ou o %2$s direito para usá-lo como tecla de falar. Esc mantém o %3$s direito.</string>
     <string name="settingsGeneralDictationPickingKey">pressione uma tecla…</string>
     <string name="settingsGeneralDictationRight">direita</string>
+    <string name="settingsGeneralDictationShiftWindows">Se você segurar Shift por 8 segundos, o Windows pode perguntar sobre as Teclas de Filtragem. Para falar por mais tempo, pressione uma vez para começar e outra para parar.</string>
     <string name="settingsGeneralFirstMateModel">O modelo de IA do seu GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Modelo e conta do GM</string>
     <string name="settingsGeneralHeading">Geral</string>
@@ -9176,8 +9177,8 @@
     <string name="settingsInnerJobsAbout">Tarefas que seu GM faz sozinho, na hora que você escolher.</string>
     <string name="settingsInnerKeepOpen">Deixar uma lista aberta</string>
     <string name="settingsInnerKeepOpenAbout">Escolha quais listas ficam ao lado do seu estúdio.</string>
-    <string name="settingsInnerKeys">Mudar uma tecla</string>
-    <string name="settingsInnerKeysAbout">Todas as teclas em uma lista em que dá para buscar.</string>
+    <string name="settingsInnerKeys">Atalhos de teclado</string>
+    <string name="settingsInnerKeysAbout">Veja todos os atalhos e mude o que quiser.</string>
     <string name="settingsInnerLinks">Outras conexões</string>
     <string name="settingsInnerLinksAbout">Onde seu código fica, e seus apps de trabalho.</string>
     <string name="settingsInnerModels">Modelos para as tarefas</string>
@@ -9350,6 +9351,11 @@
     <string name="settingsKeyboardClashSame">%2$s já executa “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s executa “%1$s” %3$s, e começa com esta tecla</string>
     <string name="settingsKeyboardFree">Nenhum outro comando a usa.</string>
+    <string name="settingsKeyboardGroupCards">Perguntas e cartões</string>
+    <string name="settingsKeyboardGroupLook">Tamanho, som e privacidade</string>
+    <string name="settingsKeyboardGroupMove">Mover-se</string>
+    <string name="settingsKeyboardGroupOpen">Encontrar e abrir</string>
+    <string name="settingsKeyboardGroupWrite">Falar e escrever</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s muda a fonte de entrada</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s volta um caractere</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s avança um caractere</string>
@@ -9427,9 +9433,10 @@
     <string name="settingsKeyboardPrefixSaving">Salvando...</string>
     <string name="settingsKeyboardPreset">Estilo de teclas</string>
     <string name="settingsKeyboardPresetDescription">Um conjunto completo de teclas para começar. Cada um guarda as teclas que você muda nele.</string>
+    <string name="settingsKeyboardPresetStandard">Padrão</string>
     <string name="settingsKeyboardPress">Pressione as teclas que você quer.</string>
-    <string name="settingsKeyboardRecord">Gravar</string>
-    <string name="settingsKeyboardRecordLabel">Gravar uma tecla para %1$s</string>
+    <string name="settingsKeyboardRecord">Mudar tecla</string>
+    <string name="settingsKeyboardRecordLabel">Mudar a tecla de %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter salva · %1$s adiciona ao lado das outras teclas · Esc cancela</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter salva · %1$s adiciona ao lado das outras teclas · Esc cancela · Outra tecla agora forma uma sequência de duas teclas</string>
     <string name="settingsKeyboardRecordingLabel">Gravando uma tecla para %1$s</string>

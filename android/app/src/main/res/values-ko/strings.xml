@@ -8403,9 +8403,10 @@
     <string name="settingsGeneralDictationDescription">말하려면 키를 누르거나 누르고 있으세요. 받아쓰기는 %1$s에서 처리돼요.</string>
     <string name="settingsGeneralDictationKey">받아쓰기 키</string>
     <string name="settingsGeneralDictationOnView">키를 누르거나 길게 눌러 받아쓰세요. 음성은 이 컴퓨터 밖으로 나가지 않고 키와 스위치 설정도 이 컴퓨터에만 적용돼요.</string>
-    <string name="settingsGeneralDictationPicking">받아쓰기 때 누르고 있을 키로 오른쪽 %1$s, 오른쪽 %3$s, 오른쪽 %4$s 중 하나를 누르세요. Esc를 누르면 오른쪽 %2$s 키를 그대로 써요.</string>
+    <string name="settingsGeneralDictationPicking">말하기 키로 쓸 오른쪽 %1$s, 오른쪽 %4$s, 오른쪽 %5$s, 오른쪽 %2$s 중 하나를 누르세요. Esc를 누르면 오른쪽 %3$s 키를 그대로 써요.</string>
     <string name="settingsGeneralDictationPickingKey">키를 누르세요…</string>
     <string name="settingsGeneralDictationRight">오른쪽</string>
+    <string name="settingsGeneralDictationShiftWindows">Shift를 8초 동안 누르고 있으면 Windows가 필터 키를 물어볼 수 있어요. 길게 말할 때는 한 번 눌러 시작하고 한 번 더 눌러 멈추세요.</string>
     <string name="settingsGeneralFirstMateModel">GM의 AI 모델</string>
     <string name="settingsGeneralFirstMateModelAccount">GM 모델과 계정</string>
     <string name="settingsGeneralHeading">일반</string>
@@ -8620,8 +8621,8 @@
     <string name="settingsInnerJobsAbout">정한 시간에 GM이 스스로 하는 일이에요.</string>
     <string name="settingsInnerKeepOpen">목록 열어 두기</string>
     <string name="settingsInnerKeepOpenAbout">스튜디오 옆에 둘 목록을 고르세요.</string>
-    <string name="settingsInnerKeys">키 바꾸기</string>
-    <string name="settingsInnerKeysAbout">모든 키를 검색할 수 있는 목록 하나로 봐요.</string>
+    <string name="settingsInnerKeys">키보드 단축키</string>
+    <string name="settingsInnerKeysAbout">모든 단축키를 보고 원하는 대로 바꿔요.</string>
     <string name="settingsInnerLinks">다른 연결</string>
     <string name="settingsInnerLinksAbout">코드를 보관하는 곳과 업무용 앱이에요.</string>
     <string name="settingsInnerModels">작업별 모델</string>
@@ -8786,6 +8787,11 @@
     <string name="settingsKeyboardClashSame">%2$s은(는) %3$s 이미 “%1$s”을(를) 실행해요</string>
     <string name="settingsKeyboardClashStarts">%2$s은(는) %3$s “%1$s”을(를) 실행하고, 이 키로 시작해요</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
+    <string name="settingsKeyboardGroupCards">질문과 카드</string>
+    <string name="settingsKeyboardGroupLook">크기, 소리, 개인정보</string>
+    <string name="settingsKeyboardGroupMove">이동하기</string>
+    <string name="settingsKeyboardGroupOpen">찾기와 열기</string>
+    <string name="settingsKeyboardGroupWrite">말하기와 쓰기</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s은(는) 입력 소스를 바꿔요</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s은(는) 한 글자 뒤로 이동해요</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s은(는) 한 글자 앞으로 이동해요</string>
@@ -8861,9 +8867,10 @@
     <string name="settingsKeyboardPrefixSaving">저장 중...</string>
     <string name="settingsKeyboardPreset">키 스타일</string>
     <string name="settingsKeyboardPresetDescription">처음 시작할 키 묶음 전체예요. 각 프리셋은 그 안에서 바꾼 키를 기억해요.</string>
+    <string name="settingsKeyboardPresetStandard">표준</string>
     <string name="settingsKeyboardPress">원하는 키를 누르세요.</string>
-    <string name="settingsKeyboardRecord">기록</string>
-    <string name="settingsKeyboardRecordLabel">%1$s에 쓸 키 기록</string>
+    <string name="settingsKeyboardRecord">키 바꾸기</string>
+    <string name="settingsKeyboardRecordLabel">%1$s에 쓸 키 바꾸기</string>
     <string name="settingsKeyboardRecorderKeys">Enter 저장 · %1$s 다른 키 옆에 추가 · Esc 취소</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter 저장 · %1$s 다른 키 옆에 추가 · Esc 취소 · 지금 다른 키를 누르면 두 키를 이어 누르는 키가 돼요</string>
     <string name="settingsKeyboardRecordingLabel">%1$s에 쓸 키를 기록하는 중</string>

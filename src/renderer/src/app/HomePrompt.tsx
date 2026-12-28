@@ -2,6 +2,7 @@ import { type DictationSettings, dictationKeyCap } from "@shared/dictation";
 import { type FirstRunView, isFirstRunHint } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
+import { markKey } from "@shared/keyCaps";
 import { memo, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
@@ -69,7 +70,10 @@ export function inputPlaceholder(input: {
   transcribing: boolean;
   returnToMessageKey?: string;
   onCall?: boolean;
+  /** Mark each key, for a field that draws it (`markKey`); the words alone otherwise. */
+  drawKeys?: boolean;
 }): readonly string[] {
+  const named = (key: string) => (input.drawKeys ? markKey(key) : key);
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
     return [
@@ -78,7 +82,7 @@ export function inputPlaceholder(input: {
   if (input.onCall) return [m.shellPromptOnCall()];
   const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.returnToMessageKey) {
-    const key = typedKeys(input.returnToMessageKey);
+    const key = named(typedKeys(input.returnToMessageKey));
     return [
       m.shellPromptReturnToMessage({ key }),
       m.shellPromptReturnToMessageShort({ key }),
@@ -92,7 +96,7 @@ export function inputPlaceholder(input: {
     input.dictation?.enabled === false;
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
-  const key = dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys);
+  const key = named(dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys));
   if (input.firstRun && isFirstRunHint(input.firstRun)) {
     const frame = [m.shellPromptFirstTask(), ...typeOnly];
     return noVoice
@@ -367,6 +371,7 @@ export const HomePrompt = memo(function HomePrompt({
             transcribing,
             returnToMessageKey,
             onCall,
+            drawKeys: true,
           })}
           call={call}
           attachments={attachments}

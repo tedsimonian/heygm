@@ -7865,9 +7865,10 @@ settingsGeneralDictation
 settingsGeneralDictationDescription	place	
 settingsGeneralDictationKey		
 settingsGeneralDictationOnView		
-settingsGeneralDictationPicking	first,key,second,third	
+settingsGeneralDictationPicking	first,fourth,key,second,third	
 settingsGeneralDictationPickingKey		
 settingsGeneralDictationRight		
+settingsGeneralDictationShiftWindows		
 settingsGeneralFirstMateModel		
 settingsGeneralFirstMateModelAccount		
 settingsGeneralHeading		
@@ -8218,6 +8219,11 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardFree		
+settingsKeyboardGroupCards		
+settingsKeyboardGroupLook		
+settingsKeyboardGroupMove		
+settingsKeyboardGroupOpen		
+settingsKeyboardGroupWrite		
 settingsKeyboardJobChangesInputSource	key	
 settingsKeyboardJobCharacterBack	key	
 settingsKeyboardJobCharacterForward	key	
@@ -8291,6 +8297,7 @@ settingsKeyboardPrefixSave
 settingsKeyboardPrefixSaving		
 settingsKeyboardPreset		
 settingsKeyboardPresetDescription		
+settingsKeyboardPresetStandard		
 settingsKeyboardPress		
 settingsKeyboardRecord		
 settingsKeyboardRecordLabel	command	

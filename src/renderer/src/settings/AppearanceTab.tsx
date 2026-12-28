@@ -4,6 +4,7 @@ import { ownLanguageName, SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { loadLanguage } from "@shared/i18n/load";
 import * as m from "@shared/i18n/messages.generated";
 import { choosableLanguages, FOLLOWS_COMPUTER } from "@shared/i18n/start";
+import { markKey } from "@shared/keyCaps";
 import { ambientStyleIn, UI_SIZES, type UiSize } from "@shared/preferences";
 import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../ambient/presence";
@@ -13,7 +14,7 @@ import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
 import { useShellStore } from "../app/store";
-import { Button, GroupedPills, Switch } from "../design";
+import { Button, GroupedPills, KeyWords, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
@@ -151,10 +152,14 @@ export function LanguageRow({
  * "Key hints").
  */
 function sizeDescription(larger: string | undefined, smaller: string | undefined): string {
-  if (larger && smaller) return m.settingsAppearanceSizeDescriptionKeys({ larger, smaller });
+  if (larger && smaller)
+    return m.settingsAppearanceSizeDescriptionKeys({
+      larger: markKey(larger),
+      smaller: markKey(smaller),
+    });
   const one = larger ?? smaller;
   return one
-    ? m.settingsAppearanceSizeDescriptionKey({ key: one })
+    ? m.settingsAppearanceSizeDescriptionKey({ key: markKey(one) })
     : m.settingsAppearanceSizeDescription();
 }
 
@@ -235,7 +240,7 @@ export function SizeRow() {
       id="size"
       error={error}
       title={m.settingsAppearanceSize()}
-      description={sizeDescription(largerKeys.keys, smallerKeys.keys)}
+      description={<KeyWords>{sizeDescription(largerKeys.keys, smallerKeys.keys)}</KeyWords>}
       control={
         <GroupedPills
           name={m.settingsAppearanceSize()}

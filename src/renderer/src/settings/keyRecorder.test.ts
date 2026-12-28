@@ -6,6 +6,7 @@ import { TMUX_PREFIX } from "@shared/keyPresets";
 import { describe, expect, it } from "vitest";
 import {
   keysAfterPress,
+  keysTried,
   recorderKey,
   recorderVerdict,
   savedAfterRecording,
@@ -208,5 +209,23 @@ describe("recording on tmux", () => {
     expect(saved?.keys["settings.open"]).toEqual([{ key: "b", ctrl: true, second: { key: "," } }]);
     // Without a prefix, as on Vim, ⌃B is the text field's and takes no second key.
     expect(takesSecondKey("settings.open", first)).toBe(false);
+  });
+});
+
+describe("trying one key after another", () => {
+  it("starts over when the first key already runs something, and still makes two free keys a pair", () => {
+    const ctrl = (letter: string) => key(letter, { ctrl: true });
+    const keys = resolveBindings(presetKeymap("legacy"), [], "ctrl");
+    const tried = (first: string, second: string) =>
+      keysTried(
+        "settings.keyboard",
+        keysTried("settings.keyboard", null, ctrl(first), keys, [], "ctrl"),
+        ctrl(second),
+        keys,
+        [],
+        "ctrl",
+      );
+    expect(tried("1", "y")).toEqual({ key: "y", ctrl: true });
+    expect(tried("d", "e")).toEqual({ key: "d", ctrl: true, second: { key: "e", ctrl: true } });
   });
 });

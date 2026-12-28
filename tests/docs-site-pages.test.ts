@@ -102,7 +102,11 @@ describe("the Keyboard page", () => {
   // each command exactly as the app shows it in that language.
   it("words each command in the page's language, as the app words it there", () => {
     const arabic = keyboardPage({ ...modules, current } as KeyboardModules, "ar");
-    const rows = tabRows(arabic, presets.PRESET_LABELS[presets.NEW_PROFILE_PRESET]);
+    const starts = current.inLanguage(
+      "ar",
+      () => presets.PRESET_LABELS[presets.NEW_PROFILE_PRESET],
+    );
+    const rows = tabRows(arabic, starts);
     const labels = current.inLanguage("ar", () =>
       keyboard.allCommandIds(panels).flatMap((id) => {
         const entry = keyboard.commandEntry(id, panels, "mac");

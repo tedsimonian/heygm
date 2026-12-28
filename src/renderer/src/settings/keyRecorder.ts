@@ -71,6 +71,27 @@ export function keysAfterPress(
     : binding;
 }
 
+/**
+ * `keysAfterPress`, but two keys that could never be saved, as when the
+ * first already runs another command alone, start over with the new key: a
+ * person who tries a taken key and then another one means the other one.
+ */
+export function keysTried(
+  id: AnyCommandId,
+  current: KeyBinding | null,
+  key: RecordedKey,
+  bindings: Bindings,
+  panels: readonly PanelCommand[] = [],
+  system: KeySystem = "mac",
+  prefix?: KeyChord,
+): KeyBinding {
+  const next = keysAfterPress(id, current, key, panels, system, prefix);
+  return next.second &&
+    recorderVerdict(id, next, bindings, panels, system, prefix).kind === "refused"
+    ? keysAfterPress(id, null, key, panels, system, prefix)
+    : next;
+}
+
 export function takesSecondKey(
   id: AnyCommandId,
   keys: KeyBinding | null,

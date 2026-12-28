@@ -7599,9 +7599,10 @@
 "settingsGeneralDictationDescription" = "按下或按住這個鍵就能說話。你的話會在 %1$@ 上轉成文字。";
 "settingsGeneralDictationKey" = "聽寫鍵";
 "settingsGeneralDictationOnView" = "按下或按住這個鍵即可聽寫。音訊不會離開這台電腦，按鍵和開關設定也只對這台電腦生效。";
-"settingsGeneralDictationPicking" = "按下右側 %1$@、右側 %3$@ 或右側 %4$@ 設為按住聽寫的鍵。按 Esc 保留右側 %2$@。";
+"settingsGeneralDictationPicking" = "按下右側 %1$@、右側 %4$@、右側 %5$@ 或右側 %2$@，把它設為說話鍵。按 Esc 保留右側 %3$@。";
 "settingsGeneralDictationPickingKey" = "請按一個鍵…";
 "settingsGeneralDictationRight" = "右側";
+"settingsGeneralDictationShiftWindows" = "按住 Shift 8 秒時，Windows 可能會詢問是否啟用篩選鍵。要長時間說話，請按一下開始，再按一下停止。";
 "settingsGeneralFirstMateModel" = "你的 GM 用的 AI 模型";
 "settingsGeneralFirstMateModelAccount" = "GM 的模型和帳號";
 "settingsGeneralHeading" = "一般";
@@ -7783,8 +7784,8 @@
 "settingsInnerJobsAbout" = "你的 GM 在你選的時間自己做的任務。";
 "settingsInnerKeepOpen" = "讓清單保持開啟";
 "settingsInnerKeepOpenAbout" = "選擇哪些清單留在工作室旁邊。";
-"settingsInnerKeys" = "更改按鍵";
-"settingsInnerKeysAbout" = "所有按鍵都在一個可以搜尋的清單裡。";
+"settingsInnerKeys" = "鍵盤快速鍵";
+"settingsInnerKeysAbout" = "查看所有快速鍵，並可更改任何一個。";
 "settingsInnerLinks" = "其他連線";
 "settingsInnerLinksAbout" = "程式碼存放的地方，以及你的工作應用程式。";
 "settingsInnerModels" = "任務用的模型";
@@ -7937,6 +7938,11 @@
 "settingsKeyboardClashSame" = "%2$@ 已在%3$@執行「%1$@」";
 "settingsKeyboardClashStarts" = "%2$@ 在%3$@執行「%1$@」，並以此按鍵開頭";
 "settingsKeyboardFree" = "沒有其他指令使用它。";
+"settingsKeyboardGroupCards" = "問題和卡片";
+"settingsKeyboardGroupLook" = "大小、聲音和隱私";
+"settingsKeyboardGroupMove" = "移動";
+"settingsKeyboardGroupOpen" = "尋找和開啟";
+"settingsKeyboardGroupWrite" = "說話和書寫";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用於切換輸入方式";
 "settingsKeyboardJobCharacterBack" = "%1$@ 用於後退一個字元";
 "settingsKeyboardJobCharacterForward" = "%1$@ 用於前進一個字元";
@@ -8009,9 +8015,10 @@
 "settingsKeyboardPrefixSaving" = "儲存中…";
 "settingsKeyboardPreset" = "按鍵風格";
 "settingsKeyboardPresetDescription" = "一整組可以當作起點的按鍵。每組都會保留你在其中改過的按鍵。";
+"settingsKeyboardPresetStandard" = "標準";
 "settingsKeyboardPress" = "按下你想要的按鍵。";
-"settingsKeyboardRecord" = "錄製";
-"settingsKeyboardRecordLabel" = "為 %1$@ 錄製一個按鍵";
+"settingsKeyboardRecord" = "更改按鍵";
+"settingsKeyboardRecordLabel" = "更改 %1$@ 的按鍵";
 "settingsKeyboardRecorderKeys" = "Enter 儲存 · %1$@ 加在其他按鍵旁 · Esc 取消";
 "settingsKeyboardRecorderKeysSecond" = "Enter 儲存 · %1$@ 加在其他按鍵旁 · Esc 取消 · 現在再按一個鍵，就會變成連續兩個按鍵";
 "settingsKeyboardRecordingLabel" = "正在為 %1$@ 錄製按鍵";

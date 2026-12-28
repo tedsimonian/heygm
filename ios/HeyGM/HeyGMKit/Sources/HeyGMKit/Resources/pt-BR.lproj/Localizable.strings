@@ -7599,9 +7599,10 @@
 "settingsGeneralDictationDescription" = "Pressione ou segure a tecla para falar. Suas palavras são transcritas em %1$@.";
 "settingsGeneralDictationKey" = "Tecla de ditado";
 "settingsGeneralDictationOnView" = "Pressione ou segure a tecla para ditar. O áudio, a tecla e o ajuste do botão ficam neste computador.";
-"settingsGeneralDictationPicking" = "Pressione o %1$@ direito, o %3$@ direito ou o %4$@ direito para escolher a tecla a segurar no ditado. Esc mantém o %2$@ direito.";
+"settingsGeneralDictationPicking" = "Pressione o %1$@ direito, o %4$@ direito, o %5$@ direito ou o %2$@ direito para usá-lo como tecla de falar. Esc mantém o %3$@ direito.";
 "settingsGeneralDictationPickingKey" = "pressione uma tecla…";
 "settingsGeneralDictationRight" = "direita";
+"settingsGeneralDictationShiftWindows" = "Se você segurar Shift por 8 segundos, o Windows pode perguntar sobre as Teclas de Filtragem. Para falar por mais tempo, pressione uma vez para começar e outra para parar.";
 "settingsGeneralFirstMateModel" = "O modelo de IA do seu GM";
 "settingsGeneralFirstMateModelAccount" = "Modelo e conta do GM";
 "settingsGeneralHeading" = "Geral";
@@ -7783,8 +7784,8 @@
 "settingsInnerJobsAbout" = "Tarefas que seu GM faz sozinho, na hora que você escolher.";
 "settingsInnerKeepOpen" = "Deixar uma lista aberta";
 "settingsInnerKeepOpenAbout" = "Escolha quais listas ficam ao lado do seu estúdio.";
-"settingsInnerKeys" = "Mudar uma tecla";
-"settingsInnerKeysAbout" = "Todas as teclas em uma lista em que dá para buscar.";
+"settingsInnerKeys" = "Atalhos de teclado";
+"settingsInnerKeysAbout" = "Veja todos os atalhos e mude o que quiser.";
 "settingsInnerLinks" = "Outras conexões";
 "settingsInnerLinksAbout" = "Onde seu código fica, e seus apps de trabalho.";
 "settingsInnerModels" = "Modelos para as tarefas";
@@ -7937,6 +7938,11 @@
 "settingsKeyboardClashSame" = "%2$@ já executa “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ executa “%1$@” %3$@, e começa com esta tecla";
 "settingsKeyboardFree" = "Nenhum outro comando a usa.";
+"settingsKeyboardGroupCards" = "Perguntas e cartões";
+"settingsKeyboardGroupLook" = "Tamanho, som e privacidade";
+"settingsKeyboardGroupMove" = "Mover-se";
+"settingsKeyboardGroupOpen" = "Encontrar e abrir";
+"settingsKeyboardGroupWrite" = "Falar e escrever";
 "settingsKeyboardJobChangesInputSource" = "%1$@ muda a fonte de entrada";
 "settingsKeyboardJobCharacterBack" = "%1$@ volta um caractere";
 "settingsKeyboardJobCharacterForward" = "%1$@ avança um caractere";
@@ -8009,9 +8015,10 @@
 "settingsKeyboardPrefixSaving" = "Salvando...";
 "settingsKeyboardPreset" = "Estilo de teclas";
 "settingsKeyboardPresetDescription" = "Um conjunto completo de teclas para começar. Cada um guarda as teclas que você muda nele.";
+"settingsKeyboardPresetStandard" = "Padrão";
 "settingsKeyboardPress" = "Pressione as teclas que você quer.";
-"settingsKeyboardRecord" = "Gravar";
-"settingsKeyboardRecordLabel" = "Gravar uma tecla para %1$@";
+"settingsKeyboardRecord" = "Mudar tecla";
+"settingsKeyboardRecordLabel" = "Mudar a tecla de %1$@";
 "settingsKeyboardRecorderKeys" = "Enter salva · %1$@ adiciona ao lado das outras teclas · Esc cancela";
 "settingsKeyboardRecorderKeysSecond" = "Enter salva · %1$@ adiciona ao lado das outras teclas · Esc cancela · Outra tecla agora forma uma sequência de duas teclas";
 "settingsKeyboardRecordingLabel" = "Gravando uma tecla para %1$@";

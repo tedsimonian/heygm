@@ -152281,7 +152281,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },
@@ -152308,7 +152309,8 @@
                 "enum": [
                   "AltRight",
                   "MetaRight",
-                  "ControlRight"
+                  "ControlRight",
+                  "ShiftRight"
                 ]
               }
             },
@@ -152333,7 +152335,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },
@@ -176286,11 +176289,11 @@
               "preset": {
                 "type": "string",
                 "enum": [
+                  "legacy",
+                  "vscode",
                   "vim",
                   "emacs",
-                  "vscode",
-                  "tmux",
-                  "legacy"
+                  "tmux"
                 ]
               },
               "keys": {
@@ -176492,11 +176495,11 @@
               "preset": {
                 "type": "string",
                 "enum": [
+                  "legacy",
+                  "vscode",
                   "vim",
                   "emacs",
-                  "vscode",
-                  "tmux",
-                  "legacy"
+                  "tmux"
                 ]
               },
               "keys": {
@@ -217860,7 +217863,8 @@
             "enum": [
               "AltRight",
               "MetaRight",
-              "ControlRight"
+              "ControlRight",
+              "ShiftRight"
             ]
           }
         },

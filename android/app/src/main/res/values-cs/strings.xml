@@ -9204,9 +9204,10 @@
     <string name="settingsGeneralDictationDescription">Stiskněte nebo podržte klávesu a mluvte. Přepis zajišťuje %1$s.</string>
     <string name="settingsGeneralDictationKey">Klávesa pro diktování</string>
     <string name="settingsGeneralDictationOnView">Stiskněte nebo podržte klávesu a diktujte. Zvuk, zvolená klávesa i stav přepínače zůstávají na tomto počítači.</string>
-    <string name="settingsGeneralDictationPicking">Stiskněte klávesu, kterou budete při diktování držet: pravý %1$s, pravý %3$s nebo pravý %4$s. Esc ponechá pravý %2$s.</string>
+    <string name="settingsGeneralDictationPicking">Stiskněte klávesu, kterou chcete používat k mluvení: pravý %1$s, pravý %4$s, pravý %5$s nebo pravý %2$s. Esc ponechá pravý %3$s.</string>
     <string name="settingsGeneralDictationPickingKey">stiskněte klávesu…</string>
     <string name="settingsGeneralDictationRight">pravý</string>
+    <string name="settingsGeneralDictationShiftWindows">Když podržíte Shift 8 sekund, Windows se mohou zeptat na filtrování kláves. Při delším mluvení ho stiskněte jednou pro začátek a jednou pro konec.</string>
     <string name="settingsGeneralFirstMateModel">Model AI vašeho GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Model a účet GM</string>
     <string name="settingsGeneralHeading">Obecné</string>
@@ -9454,8 +9455,8 @@
     <string name="settingsInnerJobsAbout">Úkoly, které GM dělá sám v čas, který určíte.</string>
     <string name="settingsInnerKeepOpen">Nechat seznam otevřený</string>
     <string name="settingsInnerKeepOpenAbout">Vyberte, které seznamy zůstanou vedle studia.</string>
-    <string name="settingsInnerKeys">Změnit klávesu</string>
-    <string name="settingsInnerKeysAbout">Všechny klávesy v jednom seznamu s hledáním.</string>
+    <string name="settingsInnerKeys">Klávesové zkratky</string>
+    <string name="settingsInnerKeysAbout">Prohlédněte si všechny zkratky a kteroukoli změňte.</string>
     <string name="settingsInnerLinks">Další připojení</string>
     <string name="settingsInnerLinksAbout">Kde je váš kód a vaše pracovní aplikace.</string>
     <string name="settingsInnerModels">Modely pro úkoly</string>
@@ -9632,6 +9633,11 @@
     <string name="settingsKeyboardClashSame">%2$s už spouští příkaz „%1$s“ %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s spouští příkaz „%1$s“ %3$s a začíná touto klávesou</string>
     <string name="settingsKeyboardFree">Žádný jiný příkaz ji nepoužívá.</string>
+    <string name="settingsKeyboardGroupCards">Otázky a karty</string>
+    <string name="settingsKeyboardGroupLook">Velikost, zvuk a soukromí</string>
+    <string name="settingsKeyboardGroupMove">Pohyb po okně</string>
+    <string name="settingsKeyboardGroupOpen">Hledání a otevírání</string>
+    <string name="settingsKeyboardGroupWrite">Mluvení a psaní</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s přepíná zdroj vstupu</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s posouvá kurzor o znak zpět</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s posouvá kurzor o znak vpřed</string>
@@ -9710,9 +9716,10 @@
     <string name="settingsKeyboardPrefixSaving">Ukládání...</string>
     <string name="settingsKeyboardPreset">Styl kláves</string>
     <string name="settingsKeyboardPresetDescription">Celá sada kláves, od které můžete začít. Každá předvolba si pamatuje klávesy, které v ní změníte.</string>
+    <string name="settingsKeyboardPresetStandard">Standardní</string>
     <string name="settingsKeyboardPress">Stiskněte požadované klávesy.</string>
-    <string name="settingsKeyboardRecord">Nahrát</string>
-    <string name="settingsKeyboardRecordLabel">Nahrát klávesu pro příkaz %1$s</string>
+    <string name="settingsKeyboardRecord">Změnit klávesu</string>
+    <string name="settingsKeyboardRecordLabel">Změnit klávesu pro příkaz %1$s</string>
     <string name="settingsKeyboardRecorderKeys">Enter uloží · %1$s ji přidá k ostatním klávesám · Esc zruší</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter uloží · %1$s ji přidá k ostatním klávesám · Esc zruší · Další klávesa teď vytvoří dvojici kláves</string>
     <string name="settingsKeyboardRecordingLabel">Nahrává se klávesa pro příkaz %1$s</string>

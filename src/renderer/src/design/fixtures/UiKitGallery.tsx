@@ -10,6 +10,7 @@ import {
   IconButton,
   Input,
   KeyCap,
+  KeyWords,
   MenuPanel,
   MicroLabel,
   PanelExpandChevron,
@@ -231,6 +232,9 @@ export function UiKitGallery() {
       </Item>
       <Item name="KeyCap">
         <KeyCap>⌥</KeyCap>
+      </Item>
+      <Item name="KeyWords">
+        <KeyWords>Enter saves · Esc cancels</KeyWords>
       </Item>
       <Item name="Switch">
         <Switch checked label="Compact rows" />

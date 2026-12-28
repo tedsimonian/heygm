@@ -157,14 +157,6 @@ export function readSavedKeymap(
 }
 
 /**
- * Whether the Preset row offers Legacy: the profile is on it, or was - it
- * ran a version from before presets and has since picked another.
- */
-export function legacyOffered(saved: SavedKeymap): boolean {
-  return saved.preset === "legacy" || Object.hasOwn(saved.kept, "legacy");
-}
-
-/**
  * Another preset picked: the chosen one's changes are kept for when it is
  * picked again, and the new one's changes, kept from before, come back.
  */

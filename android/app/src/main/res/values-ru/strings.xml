@@ -9204,9 +9204,10 @@
     <string name="settingsGeneralDictationDescription">Нажмите или удерживайте клавишу, чтобы говорить. Речь распознаёт %1$s.</string>
     <string name="settingsGeneralDictationKey">Клавиша диктовки</string>
     <string name="settingsGeneralDictationOnView">Нажмите или удерживайте клавишу, чтобы диктовать. Звук не покидает этот компьютер, а клавиша и переключатель действуют только на нём.</string>
-    <string name="settingsGeneralDictationPicking">Нажмите правый %1$s, правый %3$s или правый %4$s — эту клавишу вы будете удерживать для диктовки. Esc оставит правый %2$s.</string>
+    <string name="settingsGeneralDictationPicking">Нажмите правый %1$s, правый %4$s, правый %5$s или правый %2$s — он станет клавишей для речи. Esc оставит правый %3$s.</string>
     <string name="settingsGeneralDictationPickingKey">нажмите клавишу…</string>
     <string name="settingsGeneralDictationRight">правый</string>
+    <string name="settingsGeneralDictationShiftWindows">Если держать Shift 8 секунд, Windows может спросить о фильтрации ввода. Чтобы говорить долго, нажмите один раз для начала и ещё раз для остановки.</string>
     <string name="settingsGeneralFirstMateModel">Модель ИИ вашего GM</string>
     <string name="settingsGeneralFirstMateModelAccount">Модель и аккаунт GM</string>
     <string name="settingsGeneralHeading">Основные</string>
@@ -9454,8 +9455,8 @@
     <string name="settingsInnerJobsAbout">Задачи, которые GM делает сам в выбранное вами время.</string>
     <string name="settingsInnerKeepOpen">Держать список открытым</string>
     <string name="settingsInnerKeepOpenAbout">Выберите списки, которые остаются рядом со студией.</string>
-    <string name="settingsInnerKeys">Изменить клавишу</string>
-    <string name="settingsInnerKeysAbout">Все клавиши в одном списке с поиском.</string>
+    <string name="settingsInnerKeys">Сочетания клавиш</string>
+    <string name="settingsInnerKeysAbout">Все сочетания клавиш: смотрите и меняйте любое.</string>
     <string name="settingsInnerLinks">Другие подключения</string>
     <string name="settingsInnerLinksAbout">Где хранится ваш код, и ваши рабочие приложения.</string>
     <string name="settingsInnerModels">Модели для задач</string>
@@ -9632,6 +9633,11 @@
     <string name="settingsKeyboardClashSame">Сочетание %2$s уже запускает команду «%1$s» %3$s</string>
     <string name="settingsKeyboardClashStarts">Сочетание %2$s запускает команду «%1$s» %3$s и начинается с этой клавиши</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
+    <string name="settingsKeyboardGroupCards">Вопросы и карточки</string>
+    <string name="settingsKeyboardGroupLook">Размер, звук и приватность</string>
+    <string name="settingsKeyboardGroupMove">Перемещение</string>
+    <string name="settingsKeyboardGroupOpen">Найти и открыть</string>
+    <string name="settingsKeyboardGroupWrite">Говорить и писать</string>
     <string name="settingsKeyboardJobChangesInputSource">Сочетание %1$s меняет источник ввода</string>
     <string name="settingsKeyboardJobCharacterBack">Сочетание %1$s сдвигает на символ назад</string>
     <string name="settingsKeyboardJobCharacterForward">Сочетание %1$s сдвигает на символ вперёд</string>
@@ -9710,9 +9716,10 @@
     <string name="settingsKeyboardPrefixSaving">Сохранение…</string>
     <string name="settingsKeyboardPreset">Стиль клавиш</string>
     <string name="settingsKeyboardPresetDescription">Готовый набор клавиш, с которого можно начать. Каждый набор помнит клавиши, которые вы в нём изменили.</string>
+    <string name="settingsKeyboardPresetStandard">Обычный</string>
     <string name="settingsKeyboardPress">Нажмите нужные клавиши.</string>
-    <string name="settingsKeyboardRecord">Записать</string>
-    <string name="settingsKeyboardRecordLabel">Записать клавишу для команды «%1$s»</string>
+    <string name="settingsKeyboardRecord">Изменить клавишу</string>
+    <string name="settingsKeyboardRecordLabel">Изменить клавишу для команды «%1$s»</string>
     <string name="settingsKeyboardRecorderKeys">Enter — сохранить · %1$s — добавить к другим клавишам · Esc — отменить</string>
     <string name="settingsKeyboardRecorderKeysSecond">Enter — сохранить · %1$s — добавить к другим клавишам · Esc — отменить · Ещё одна клавиша сейчас — последовательность из двух клавиш</string>
     <string name="settingsKeyboardRecordingLabel">Запись клавиши для команды «%1$s»</string>

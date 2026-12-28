@@ -8,6 +8,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { Button } from "../core/Button";
 import { fixedKeys } from "../core/fixedKeys";
 import { IconButton } from "../core/IconButton";
+import { KeyWords } from "../core/KeyCap";
 import type { RowMenuItem } from "../core/MenuPanel";
 import { PointMenu } from "../core/PointMenu";
 import { useRestLabel } from "../core/restLabel";
@@ -663,7 +664,7 @@ export function PictureViewer({
     point.tool === "line" ? (
       m.cardNoteMarkHintLine()
     ) : (
-      m.cardNoteMarkHintBox()
+      <KeyWords>{m.cardNoteMarkHintBox()}</KeyWords>
     )
   ) : (
     <>

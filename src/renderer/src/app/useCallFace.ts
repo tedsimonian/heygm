@@ -1,5 +1,6 @@
 import { dictationKeyCap } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
+import { markKey } from "@shared/keyCaps";
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { endCall, toggleMute, useCallStore, useSharedCall } from "../call/callController";
@@ -62,7 +63,7 @@ export function useMessageBoxCall(): NonNullable<VoiceInputProps["call"]> {
   const mutedWords = useMemo(
     () =>
       dictation?.enabled
-        ? m.uiCallMutedKey({ key: dictationKeyCap(dictation.key, thisDesktop().keys) })
+        ? m.uiCallMutedKey({ key: markKey(dictationKeyCap(dictation.key, thisDesktop().keys)) })
         : m.uiCallMuted(),
     [dictation],
   );
