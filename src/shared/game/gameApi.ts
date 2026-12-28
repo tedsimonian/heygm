@@ -29,6 +29,8 @@ export type GameApi = {
   firstVersion: (repoId: string) => Promise<{ taskId: string }>;
   /** Hands a small change to a plain model, in the person's own words. */
   smallChange: (repoId: string, words: string) => Promise<{ taskId: string }>;
+  /** Hands one of the players' notes to a plain model to fix. */
+  fixNote: (repoId: string, noteId: string) => Promise<GameView>;
   /**
    * Opens the game on the computer HeyGM runs on: one task's build, or the
    * newest there is. A game with a path counts it for `step`, or for the step

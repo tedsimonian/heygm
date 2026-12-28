@@ -3035,6 +3035,7 @@ public enum PhoneMessages {
     public static func `gameEnginePick`() -> String { PhoneWords.format("gameEnginePick", []) }
     public static func `gameEnginePickSub`(`count`: String) -> String { PhoneWords.format("gameEnginePickSub", [`count`]) }
     public static func `gameEngineRow`() -> String { PhoneWords.format("gameEngineRow", []) }
+    public static func `gameEngineStartSmall`() -> String { PhoneWords.format("gameEngineStartSmall", []) }
     public static func `gameEngineTitle`() -> String { PhoneWords.format("gameEngineTitle", []) }
     public static func `gameEngineUse`(`engine`: String) -> String { PhoneWords.format("gameEngineUse", [`engine`]) }
     public static func `gameEngineWhy`() -> String { PhoneWords.format("gameEngineWhy", []) }
@@ -3194,15 +3195,32 @@ public enum PhoneMessages {
     public static func `gameNotFunNothing`() -> String { PhoneWords.format("gameNotFunNothing", []) }
     public static func `gameNotKept`() -> String { PhoneWords.format("gameNotKept", []) }
     public static func `gameNotSure`() -> String { PhoneWords.format("gameNotSure", []) }
+    public static func `gameNoteBack`() -> String { PhoneWords.format("gameNoteBack", []) }
     public static func `gameNoteConsole`() -> String { PhoneWords.format("gameNoteConsole", []) }
     public static func `gameNoteExperimental`(`place`: String) -> String { PhoneWords.format("gameNoteExperimental", [`place`]) }
+    public static func `gameNoteFix`() -> String { PhoneWords.format("gameNoteFix", []) }
+    public static func `gameNoteFixed`() -> String { PhoneWords.format("gameNoteFixed", []) }
     public static func `gameNoteGenre`() -> String { PhoneWords.format("gameNoteGenre", []) }
     public static func `gameNoteGodotWeb`() -> String { PhoneWords.format("gameNoteGodotWeb", []) }
+    public static func `gameNoteGone`() -> String { PhoneWords.format("gameNoteGone", []) }
     public static func `gameNoteHeavy`() -> String { PhoneWords.format("gameNoteHeavy", []) }
+    public static func `gameNoteLabel`(`action`: String, `note`: String) -> String { PhoneWords.format("gameNoteLabel", [`action`, `note`]) }
+    public static func `gameNoteLater`() -> String { PhoneWords.format("gameNoteLater", []) }
+    public static func `gameNoteLeave`() -> String { PhoneWords.format("gameNoteLeave", []) }
     public static func `gameNoteLook`() -> String { PhoneWords.format("gameNoteLook", []) }
+    public static func `gameNoteNoEditor`() -> String { PhoneWords.format("gameNoteNoEditor", []) }
     public static func `gameNoteNoTarget`(`place`: String) -> String { PhoneWords.format("gameNoteNoTarget", [`place`]) }
+    public static func `gameNoteStopped`() -> String { PhoneWords.format("gameNoteStopped", []) }
     public static func `gameNoteUsed`() -> String { PhoneWords.format("gameNoteUsed", []) }
     public static func `gameNoteWrapper`(`place`: String) -> String { PhoneWords.format("gameNoteWrapper", [`place`]) }
+    public static func `gameNotesAdd`() -> String { PhoneWords.format("gameNotesAdd", []) }
+    public static func `gameNotesAway`(`count`: String) -> String { PhoneWords.format("gameNotesAway", [`count`]) }
+    public static func `gameNotesFull`() -> String { PhoneWords.format("gameNotesFull", []) }
+    public static func `gameNotesHint`() -> String { PhoneWords.format("gameNotesHint", []) }
+    public static func `gameNotesMore`() -> String { PhoneWords.format("gameNotesMore", []) }
+    public static func `gameNotesRest`(`count`: String) -> String { PhoneWords.format("gameNotesRest", [`count`]) }
+    public static func `gameNotesTitle`() -> String { PhoneWords.format("gameNotesTitle", []) }
+    public static func `gameNotesUnreadable`() -> String { PhoneWords.format("gameNotesUnreadable", []) }
     public static func `gameOpenAgain`() -> String { PhoneWords.format("gameOpenAgain", []) }
     public static func `gameOpenNow`() -> String { PhoneWords.format("gameOpenNow", []) }
     public static func `gameOpenPath`() -> String { PhoneWords.format("gameOpenPath", []) }
@@ -14818,6 +14836,7 @@ extension PhoneWords {
         "gameEnginePick": [],
         "gameEnginePickSub": ["count"],
         "gameEngineRow": [],
+        "gameEngineStartSmall": [],
         "gameEngineTitle": [],
         "gameEngineUse": ["engine"],
         "gameEngineWhy": [],
@@ -14977,15 +14996,32 @@ extension PhoneWords {
         "gameNotFunNothing": [],
         "gameNotKept": [],
         "gameNotSure": [],
+        "gameNoteBack": [],
         "gameNoteConsole": [],
         "gameNoteExperimental": ["place"],
+        "gameNoteFix": [],
+        "gameNoteFixed": [],
         "gameNoteGenre": [],
         "gameNoteGodotWeb": [],
+        "gameNoteGone": [],
         "gameNoteHeavy": [],
+        "gameNoteLabel": ["action", "note"],
+        "gameNoteLater": [],
+        "gameNoteLeave": [],
         "gameNoteLook": [],
+        "gameNoteNoEditor": [],
         "gameNoteNoTarget": ["place"],
+        "gameNoteStopped": [],
         "gameNoteUsed": [],
         "gameNoteWrapper": ["place"],
+        "gameNotesAdd": [],
+        "gameNotesAway": ["count"],
+        "gameNotesFull": [],
+        "gameNotesHint": [],
+        "gameNotesMore": [],
+        "gameNotesRest": ["count"],
+        "gameNotesTitle": [],
+        "gameNotesUnreadable": [],
         "gameOpenAgain": [],
         "gameOpenNow": [],
         "gameOpenPath": [],

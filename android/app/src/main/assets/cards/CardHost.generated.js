@@ -115357,37 +115357,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `ساعدني على ترتيب ما يقوله اللاعبون عن لعبتي ${name}: ما يعجبهم، وما يزعجهم أكثر، وما نفعله أولًا. اقرأ أولًا الصفحات في ${folder}، ثم اسألني أين يوجد كلامهم.`;
+        return `ساعدني على ترتيب ما يقوله اللاعبون عن لعبتي ${name}: ما يعجبهم، وما يزعجهم أكثر، وما نفعله أولًا. اقرأ أولًا الصفحات في ${folder}، ثم كلامهم في players.json هناك، واسألني إن كان هناك المزيد.`;
       case "cs":
-        return `Pomoz mi roztřídit, co hráči říkají o mé hře ${name}: co se jim líbí, co je trápí nejvíc a co udělat nejdřív. Nejdřív si přečti stránky ve složce ${folder} a pak se mě zeptej, kde jejich slova jsou.`;
+        return `Pomoz mi roztřídit, co hráči říkají o mé hře ${name}: co se jim líbí, co je trápí nejvíc a co udělat nejdřív. Nejdřív si přečti stránky ve složce ${folder} pak jejich slova tamtéž v players.json, a zeptej se mě, jestli jich je víc.`;
       case "de":
-        return `Hilf mir zu ordnen, was Spieler über mein Spiel ${name} sagen: was sie mögen, was sie am meisten stört und was zuerst zu tun ist. Lies zuerst die Seiten in ${folder} und frag mich dann, wo ihre Worte sind.`;
+        return `Hilf mir zu ordnen, was Spieler über mein Spiel ${name} sagen: was sie mögen, was sie am meisten stört und was zuerst zu tun ist. Lies zuerst die Seiten in ${folder} dann ihre Worte dort in players.json, und frag mich, ob es noch mehr gibt.`;
       case "es":
-        return `Ayúdame a ordenar lo que dicen los jugadores de mi juego ${name}: qué les gusta, qué les molesta más y qué hacer primero. Lee primero las páginas de ${folder} y pregúntame dónde están sus palabras.`;
+        return `Ayúdame a ordenar lo que dicen los jugadores de mi juego ${name}: qué les gusta, qué les molesta más y qué hacer primero. Lee primero las páginas de ${folder} luego sus palabras en players.json, ahí mismo, y pregúntame si hay más.`;
       case "fr":
-        return `Aide-moi à trier ce que les joueurs disent de mon jeu ${name} : ce qu’ils aiment, ce qui les gêne le plus et quoi faire en premier. Lis d’abord les pages dans ${folder}, puis demande-moi où sont leurs avis.`;
+        return `Aide-moi à trier ce que les joueurs disent de mon jeu ${name} : ce qu’ils aiment, ce qui les gêne le plus et quoi faire en premier. Lis d’abord les pages dans ${folder}, puis leurs avis dans players.json au même endroit, et demande-moi s’il y en a d’autres.`;
       case "ja":
-        return `私のゲーム「${name}」へのプレイヤーの声を整理するのを手伝ってください。気に入っている点、いちばん困っている点、最初にすることを教えてください。まず ${folder} のページを読み、それから声がどこにあるか聞いてください。`;
+        return `私のゲーム「${name}」へのプレイヤーの声を整理するのを手伝ってください。気に入っている点、いちばん困っている点、最初にすることを教えてください。まず ${folder} のページを読み、次に同じ場所の players.json にある声を読み、ほかにもあるか聞いてください。`;
       case "ko":
-        return `플레이어들이 제 게임 ${name}에 대해 하는 말을 정리하는 걸 도와주세요. 무엇을 좋아하고, 무엇이 가장 불편하고, 무엇을 먼저 할지 알려 주세요. 먼저 ${folder}의 페이지를 읽고, 의견이 어디 있는지 물어봐 주세요.`;
+        return `플레이어들이 제 게임 ${name}에 대해 하는 말을 정리하는 걸 도와주세요. 무엇을 좋아하고, 무엇이 가장 불편하고, 무엇을 먼저 할지 알려 주세요. 먼저 ${folder}의 페이지를 읽고, 그다음 같은 곳의 players.json에 있는 의견을 읽고, 더 있는지 물어봐 주세요.`;
       case "pl":
-        return `Pomóż mi uporządkować, co gracze mówią o mojej grze ${name}: co im się podoba, co najbardziej przeszkadza i co zrobić najpierw. Najpierw przeczytaj strony w ${folder}, a potem zapytaj mnie, gdzie są ich słowa.`;
+        return `Pomóż mi uporządkować, co gracze mówią o mojej grze ${name}: co im się podoba, co najbardziej przeszkadza i co zrobić najpierw. Najpierw przeczytaj strony w ${folder}, potem ich słowa w pliku players.json w tym samym miejscu, i zapytaj mnie, czy jest ich więcej.`;
       case "pt-BR":
-        return `Me ajude a organizar o que os jogadores dizem do meu jogo ${name}: do que gostam, o que mais incomoda e o que fazer primeiro. Leia primeiro as páginas em ${folder} e depois me pergunte onde estão as palavras deles.`;
+        return `Me ajude a organizar o que os jogadores dizem do meu jogo ${name}: do que gostam, o que mais incomoda e o que fazer primeiro. Leia primeiro as páginas em ${folder} depois as palavras deles em players.json, ali mesmo, e me pergunte se há mais.`;
       case "ru":
-        return `Помоги разобрать, что игроки говорят о моей игре ${name}: что им нравится, что мешает больше всего и что делать сначала. Сначала прочитай страницы в ${folder}, а потом спроси меня, где их отзывы.`;
+        return `Помоги разобрать, что игроки говорят о моей игре ${name}: что им нравится, что мешает больше всего и что делать сначала. Сначала прочитай страницы в ${folder}, потом их слова там же в players.json, и спроси меня, есть ли ещё.`;
       case "vi":
-        return `Giúp tôi sắp xếp những gì người chơi nói về trò chơi ${name}: họ thích gì, điều gì làm họ khó chịu nhất và nên làm gì trước. Đọc các trang trong ${folder} trước, rồi hỏi tôi lời của họ ở đâu.`;
+        return `Giúp tôi sắp xếp những gì người chơi nói về trò chơi ${name}: họ thích gì, điều gì làm họ khó chịu nhất và nên làm gì trước. Đọc các trang trong ${folder} trước, rồi đọc lời của họ trong players.json ở đó, và hỏi tôi còn gì nữa không.`;
       case "zh-Hans":
-        return `请帮我整理玩家对我的游戏“${name}”的意见：他们喜欢什么、最困扰的是什么、先做什么。先读 ${folder} 里的页面，再问我这些意见在哪里。`;
+        return `请帮我整理玩家对我的游戏“${name}”的意见：他们喜欢什么、最困扰的是什么、先做什么。先读 ${folder} 里的页面，再读那里 players.json 里他们的话，然后问我还有没有更多。`;
       case "zh-Hant":
-        return `請幫我整理玩家對我的遊戲「${name}」的意見：他們喜歡什麼、最困擾的是什麼、先做什麼。先讀 ${folder} 裡的頁面，再問我這些意見在哪裡。`;
+        return `請幫我整理玩家對我的遊戲「${name}」的意見：他們喜歡什麼、最困擾的是什麼、先做什麼。先讀 ${folder} 裡的頁面，再讀那裡 players.json 裡他們的話，然後問我還有沒有更多。`;
       case "en-XA":
-        return `[Ĥéļþ ɱé šöŕţ ŵĥáţ þļáýéŕš šáý áƀöûţ ɱý ĝáɱé ${name}: ŵĥáţ ţĥéý ļîķé, ŵĥáţ ƀöţĥéŕš ţĥéɱ ɱöšţ, áñð ŵĥáţ ţö ðö ƒîŕšţ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ ášķ ɱé ŵĥéŕé ţĥéîŕ ŵöŕðš áŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþ ɱé šöŕţ ŵĥáţ þļáýéŕš šáý áƀöûţ ɱý ĝáɱé ${name}: ŵĥáţ ţĥéý ļîķé, ŵĥáţ ƀöţĥéŕš ţĥéɱ ɱöšţ, áñð ŵĥáţ ţö ðö ƒîŕšţ. Ŕéáð ţĥé þáĝéš îñ ${folder} ƒîŕšţ, ţĥéñ ţĥéîŕ ŵöŕðš îñ þļáýéŕš.ĵšöñ ţĥéŕé, áñð ášķ ɱé îƒ ţĥéŕé áŕé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Help me sort what players say about my game ‬${name}‮: what they like, what bothers them most, and what to do first. Read the pages in ‬${folder}‮ first, then ask me where their words are.‬`;
+        return `‮Help me sort what players say about my game ‬${name}‮: what they like, what bothers them most, and what to do first. Read the pages in ‬${folder}‮ first, then their words in players.json there, and ask me if there are more.‬`;
     }
-    return `Help me sort what players say about my game ${name}: what they like, what bothers them most, and what to do first. Read the pages in ${folder} first, then ask me where their words are.`;
+    return `Help me sort what players say about my game ${name}: what they like, what bothers them most, and what to do first. Read the pages in ${folder} first, then their words in players.json there, and ask me if there are more.`;
   }
   function gameDraftNotFun(input2) {
     const folder = input2.folder;
@@ -116208,6 +116208,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What to build it with‬`;
     }
     return `What to build it with`;
+  }
+  function gameEngineStartSmall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج العالم ثلاثي الأبعاد الواقعي إلى عمل كثير. ابدأ بمرحلة صغيرة واحدة، ثم وسّعها.`;
+      case "cs":
+        return `Realistické 3D dá hodně práce. Začněte jednou malou úrovní a pak ji rozšiřujte.`;
+      case "de":
+        return `Realistisches 3D macht viel Arbeit. Fang mit einem kleinen Level an und bau es dann aus.`;
+      case "es":
+        return `El 3D realista lleva mucho trabajo. Empieza con un nivel pequeño y hazlo crecer después.`;
+      case "fr":
+        return `La 3D réaliste demande beaucoup de travail. Commencez par un petit niveau, puis agrandissez-le.`;
+      case "ja":
+        return `リアルな3Dは手間がかかります。まず小さなレベルを1つ作り、そこから広げましょう。`;
+      case "ko":
+        return `사실적인 3D는 손이 많이 가요. 작은 레벨 하나로 시작해서 점점 키워 보세요.`;
+      case "pl":
+        return `Realistyczne 3D wymaga dużo pracy. Zacznij od jednego małego poziomu, a potem go rozbuduj.`;
+      case "pt-BR":
+        return `O 3D realista dá muito trabalho. Comece com uma fase pequena e depois a aumente.`;
+      case "ru":
+        return `Реалистичное 3D требует много труда. Начните с одного небольшого уровня, а потом расширяйте его.`;
+      case "vi":
+        return `3D chân thực tốn nhiều công sức. Hãy bắt đầu với một màn nhỏ rồi mở rộng dần.`;
+      case "zh-Hans":
+        return `写实 3D 需要很多工作。先做一个小关卡，再慢慢扩大。`;
+      case "zh-Hant":
+        return `寫實 3D 需要很多工作。先做一個小關卡，再慢慢擴大。`;
+      case "en-XA":
+        return `[Ŕéáļîšţîç 3Ð ţáķéš á ļöţ öƒ ŵöŕķ. Šţáŕţ ŵîţĥ öñé šɱáļļ ļéṽéļ, ţĥéñ ĝŕöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Realistic 3D takes a lot of work. Start with one small level, then grow it.‬`;
+    }
+    return `Realistic 3D takes a lot of work. Start with one small level, then grow it.`;
   }
   function gameEngineTitle() {
     switch (currentLanguage()) {
@@ -121785,6 +121820,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not sure yet`;
   }
+  function gameNoteBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعِده`;
+      case "cs":
+        return `Vrátit zpět`;
+      case "de":
+        return `Zurückholen`;
+      case "es":
+        return `Recuperar`;
+      case "fr":
+        return `Reprendre`;
+      case "ja":
+        return `戻す`;
+      case "ko":
+        return `다시 가져오기`;
+      case "pl":
+        return `Przywróć`;
+      case "pt-BR":
+        return `Trazer de volta`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Đưa trở lại`;
+      case "zh-Hans":
+        return `拿回来`;
+      case "zh-Hant":
+        return `拿回來`;
+      case "en-XA":
+        return `[Ɓŕîñĝ îţ ƀáçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Bring it back‬`;
+    }
+    return `Bring it back`;
+  }
   function gameNoteConsole() {
     switch (currentLanguage()) {
       case "ar":
@@ -121856,6 +121926,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Test this version early, support is new: ${place2}`;
   }
+  function gameNoteFix() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصلِحه`;
+      case "cs":
+        return `Opravit`;
+      case "de":
+        return `Beheben`;
+      case "es":
+        return `Arreglar`;
+      case "fr":
+        return `Corriger`;
+      case "ja":
+        return `直す`;
+      case "ko":
+        return `고치기`;
+      case "pl":
+        return `Napraw`;
+      case "pt-BR":
+        return `Corrigir`;
+      case "ru":
+        return `Исправить`;
+      case "vi":
+        return `Sửa`;
+      case "zh-Hans":
+        return `修好它`;
+      case "zh-Hant":
+        return `修好它`;
+      case "en-XA":
+        return `[Ƒîẋ îţ ~~]`;
+      case "ar-XB":
+        return `‮Fix it‬`;
+    }
+    return `Fix it`;
+  }
+  function gameNoteFixed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في لعبتك`;
+      case "cs":
+        return `Ve tvé hře`;
+      case "de":
+        return `In deinem Spiel`;
+      case "es":
+        return `En tu juego`;
+      case "fr":
+        return `Dans ton jeu`;
+      case "ja":
+        return `ゲームに入りました`;
+      case "ko":
+        return `게임에 들어감`;
+      case "pl":
+        return `W twojej grze`;
+      case "pt-BR":
+        return `No seu jogo`;
+      case "ru":
+        return `В твоей игре`;
+      case "vi":
+        return `Đã có trong trò chơi`;
+      case "zh-Hans":
+        return `已在你的游戏里`;
+      case "zh-Hant":
+        return `已在你的遊戲裡`;
+      case "en-XA":
+        return `[Îñ ýöûŕ ĝáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮In your game‬`;
+    }
+    return `In your game`;
+  }
   function gameNoteGenre() {
     switch (currentLanguage()) {
       case "ar":
@@ -121926,6 +122066,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `For the web, use its own language GDScript, not C#.`;
   }
+  function gameNoteGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه الملاحظة موجودة.`;
+      case "cs":
+        return `Tahle poznámka už tu není.`;
+      case "de":
+        return `Diese Notiz gibt es nicht mehr.`;
+      case "es":
+        return `Esa nota ya no está.`;
+      case "fr":
+        return `Cette note n’existe plus.`;
+      case "ja":
+        return `そのメモはもうありません。`;
+      case "ko":
+        return `그 메모는 더 이상 없습니다.`;
+      case "pl":
+        return `Tej uwagi już nie ma.`;
+      case "pt-BR":
+        return `Essa nota não existe mais.`;
+      case "ru":
+        return `Этой заметки больше нет.`;
+      case "vi":
+        return `Ghi chú đó không còn nữa.`;
+      case "zh-Hans":
+        return `那条记录已经不在了。`;
+      case "zh-Hant":
+        return `那則記錄已經不在了。`;
+      case "en-XA":
+        return `[Ţĥáţ ñöţé îš ñöţ ţĥéŕé áñý ɱöŕé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That note is not there any more.‬`;
+    }
+    return `That note is not there any more.`;
+  }
   function gameNoteHeavy() {
     switch (currentLanguage()) {
       case "ar":
@@ -121960,6 +122135,113 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It needs a strong computer.‬`;
     }
     return `It needs a strong computer.`;
+  }
+  function gameNoteLabel(input2) {
+    const action = input2.action;
+    const note = input2.note;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${action}: ${note}`;
+      case "cs":
+        return `${action}: ${note}`;
+      case "de":
+        return `${action}: ${note}`;
+      case "es":
+        return `${action}: ${note}`;
+      case "fr":
+        return `${action}: ${note}`;
+      case "ja":
+        return `${action}: ${note}`;
+      case "ko":
+        return `${action}: ${note}`;
+      case "pl":
+        return `${action}: ${note}`;
+      case "pt-BR":
+        return `${action}: ${note}`;
+      case "ru":
+        return `${action}: ${note}`;
+      case "vi":
+        return `${action}: ${note}`;
+      case "zh-Hans":
+        return `${action}: ${note}`;
+      case "zh-Hant":
+        return `${action}: ${note}`;
+      case "en-XA":
+        return `[${action}: ${note} ~]`;
+      case "ar-XB":
+        return `${action}‮: ‬${note}`;
+    }
+    return `${action}: ${note}`;
+  }
+  function gameNoteLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجولة التالية`;
+      case "cs":
+        return `Příští kolo`;
+      case "de":
+        return `Nächste Runde`;
+      case "es":
+        return `Próxima ronda`;
+      case "fr":
+        return `Prochain tour`;
+      case "ja":
+        return `次のラウンド`;
+      case "ko":
+        return `다음 라운드`;
+      case "pl":
+        return `Następna runda`;
+      case "pt-BR":
+        return `Próxima rodada`;
+      case "ru":
+        return `В следующем раунде`;
+      case "vi":
+        return `Vòng sau`;
+      case "zh-Hans":
+        return `下一轮`;
+      case "zh-Hant":
+        return `下一輪`;
+      case "en-XA":
+        return `[Ñéẋţ ŕöûñð ~~~~]`;
+      case "ar-XB":
+        return `‮Next round‬`;
+    }
+    return `Next round`;
+  }
+  function gameNoteLeave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتركه كما هو`;
+      case "cs":
+        return `Nechat být`;
+      case "de":
+        return `So lassen`;
+      case "es":
+        return `Dejarlo así`;
+      case "fr":
+        return `Laisser`;
+      case "ja":
+        return `そのままにする`;
+      case "ko":
+        return `그대로 두기`;
+      case "pl":
+        return `Zostaw`;
+      case "pt-BR":
+        return `Deixar assim`;
+      case "ru":
+        return `Оставить как есть`;
+      case "vi":
+        return `Để nguyên`;
+      case "zh-Hans":
+        return `保持原样`;
+      case "zh-Hant":
+        return `保持原樣`;
+      case "en-XA":
+        return `[Ļéáṽé îţ ~~~]`;
+      case "ar-XB":
+        return `‮Leave it‬`;
+    }
+    return `Leave it`;
   }
   function gameNoteLook() {
     switch (currentLanguage()) {
@@ -121996,6 +122278,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It is not made for this look.`;
   }
+  function gameNoteNoEditor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محرره لا يعمل على هذا الحاسوب.`;
+      case "cs":
+        return `Jeho editor na tomto počítači nefunguje.`;
+      case "de":
+        return `Ihr Editor läuft nicht auf diesem Computer.`;
+      case "es":
+        return `Su editor no funciona en este ordenador.`;
+      case "fr":
+        return `Son éditeur ne fonctionne pas sur cet ordinateur.`;
+      case "ja":
+        return `エディターはこのコンピューターでは動きません。`;
+      case "ko":
+        return `이 엔진의 편집기는 이 컴퓨터에서 실행되지 않아요.`;
+      case "pl":
+        return `Jego edytor nie działa na tym komputerze.`;
+      case "pt-BR":
+        return `O editor dele não roda neste computador.`;
+      case "ru":
+        return `Его редактор не работает на этом компьютере.`;
+      case "vi":
+        return `Trình chỉnh sửa của nó không chạy trên máy tính này.`;
+      case "zh-Hans":
+        return `它的编辑器无法在这台电脑上运行。`;
+      case "zh-Hant":
+        return `它的編輯器無法在這台電腦上執行。`;
+      case "en-XA":
+        return `[Îţš éðîţöŕ ðöéš ñöţ ŕûñ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its editor does not run on this computer.‬`;
+    }
+    return `Its editor does not run on this computer.`;
+  }
   function gameNoteNoTarget(input2) {
     const place2 = input2.place;
     switch (currentLanguage()) {
@@ -122031,6 +122348,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It cannot make this version: ‬${place2}`;
     }
     return `It cannot make this version: ${place2}`;
+  }
+  function gameNoteStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف هذا العمل.`;
+      case "cs":
+        return `Tato práce byla zastavena.`;
+      case "de":
+        return `Diese Arbeit wurde beendet.`;
+      case "es":
+        return `Este trabajo se detuvo.`;
+      case "fr":
+        return `Ce travail a été arrêté.`;
+      case "ja":
+        return `この作業は止まりました。`;
+      case "ko":
+        return `이 작업은 중단되었습니다.`;
+      case "pl":
+        return `Ta praca została zatrzymana.`;
+      case "pt-BR":
+        return `Este trabalho foi interrompido.`;
+      case "ru":
+        return `Эта работа остановлена.`;
+      case "vi":
+        return `Việc này đã dừng.`;
+      case "zh-Hans":
+        return `这项工作已停止。`;
+      case "zh-Hant":
+        return `這項工作已停止。`;
+      case "en-XA":
+        return `[Ţĥîš ŵöŕķ ŵáš šţöþþéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This work was stopped.‬`;
+    }
+    return `This work was stopped.`;
   }
   function gameNoteUsed() {
     switch (currentLanguage()) {
@@ -122102,6 +122454,288 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This version needs an extra tool: ‬${place2}`;
     }
     return `This version needs an extra tool: ${place2}`;
+  }
+  function gameNotesAdd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف هذه`;
+      case "cs":
+        return `Přidat`;
+      case "de":
+        return `Hinzufügen`;
+      case "es":
+        return `Añadir`;
+      case "fr":
+        return `Ajouter`;
+      case "ja":
+        return `追加する`;
+      case "ko":
+        return `추가하기`;
+      case "pl":
+        return `Dodaj`;
+      case "pt-BR":
+        return `Adicionar`;
+      case "ru":
+        return `Добавить`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `添加`;
+      case "zh-Hant":
+        return `新增`;
+      case "en-XA":
+        return `[Åðð ţĥéšé ~~~]`;
+      case "ar-XB":
+        return `‮Add these‬`;
+    }
+    return `Add these`;
+  }
+  function gameNotesAway(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `محسوم (${count})`;
+      case "cs":
+        return `Vyřešeno (${count})`;
+      case "de":
+        return `Erledigt (${count})`;
+      case "es":
+        return `Resuelto (${count})`;
+      case "fr":
+        return `Réglé (${count})`;
+      case "ja":
+        return `決めたもの（${count}）`;
+      case "ko":
+        return `정리됨(${count})`;
+      case "pl":
+        return `Załatwione (${count})`;
+      case "pt-BR":
+        return `Resolvido (${count})`;
+      case "ru":
+        return `Решено (${count})`;
+      case "vi":
+        return `Đã xong (${count})`;
+      case "zh-Hans":
+        return `已处理（${count}）`;
+      case "zh-Hant":
+        return `已處理（${count}）`;
+      case "en-XA":
+        return `[Šéţţļéð (${count}) ~~~~]`;
+      case "ar-XB":
+        return `‮Settled (‬${count}‮)‬`;
+    }
+    return `Settled (${count})`;
+  }
+  function gameNotesFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه أكثر من 300 ملاحظة، لذلك لم أُضِف أيًّا منها. أضف عددًا أقل.`;
+      case "cs":
+        return `To je víc než 300 poznámek, takže se nepřidala žádná. Přidej jich méně.`;
+      case "de":
+        return `Das sind mehr als 300 Notizen, darum habe ich keine hinzugefügt. Nimm weniger.`;
+      case "es":
+        return `Son más de 300 notas, así que no añadí ninguna. Añade menos.`;
+      case "fr":
+        return `Cela fait plus de 300 notes, je n’en ai donc ajouté aucune. Ajoutes-en moins.`;
+      case "ja":
+        return `300件を超えるため、1件も追加しませんでした。減らしてください。`;
+      case "ko":
+        return `300개가 넘어 하나도 추가하지 않았습니다. 줄여서 추가하세요.`;
+      case "pl":
+        return `To ponad 300 uwag, więc nie dodano żadnej. Dodaj mniej.`;
+      case "pt-BR":
+        return `São mais de 300 notas, então não adicionei nenhuma. Adicione menos.`;
+      case "ru":
+        return `Это больше 300 заметок, поэтому ни одна не добавлена. Добавь меньше.`;
+      case "vi":
+        return `Hơn 300 ghi chú nên tôi chưa thêm gì. Hãy thêm ít hơn.`;
+      case "zh-Hans":
+        return `超过 300 条，所以一条也没有添加。请少加一些。`;
+      case "zh-Hant":
+        return `超過 300 則，所以一則也沒有新增。請少加一些。`;
+      case "en-XA":
+        return `[Ţĥáţ îš ɱöŕé ţĥáñ 300 ñöţéš, šö Î áððéð ñöñé öƒ ţĥéɱ. Åðð ƒéŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That is more than 300 notes, so I added none of them. Add fewer.‬`;
+    }
+    return `That is more than 300 notes, so I added none of them. Add fewer.`;
+  }
+  function gameNotesHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب كل أمر في سطر وحده، دون أسماء الأشخاص. أنت تختار ما يُصلَح.`;
+      case "cs":
+        return `Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.`;
+      case "de":
+        return `Schreib jede Sache in eine eigene Zeile und lass Namen weg. Du wählst, was behoben wird.`;
+      case "es":
+        return `Pon cada cosa en su propia línea, sin nombres de personas. Tú eliges qué arreglar.`;
+      case "fr":
+        return `Mets chaque remarque sur sa propre ligne, sans le nom des gens. Tu choisis quoi corriger.`;
+      case "ja":
+        return `1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。`;
+      case "ko":
+        return `한 줄에 하나씩, 사람 이름은 빼고 적으세요. 무엇을 고칠지는 직접 고릅니다.`;
+      case "pl":
+        return `Wpisz każdą rzecz w osobnym wierszu, bez imion i nazwisk. Ty wybierasz, co naprawić.`;
+      case "pt-BR":
+        return `Coloque cada coisa em uma linha, sem nomes de pessoas. Você escolhe o que corrigir.`;
+      case "ru":
+        return `Пиши каждую мысль с новой строки и без имён людей. Ты выбираешь, что исправить.`;
+      case "vi":
+        return `Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.`;
+      case "zh-Hans":
+        return `每件事写一行，不要写人名。由你决定修什么。`;
+      case "zh-Hant":
+        return `每件事寫一行，不要寫人名。由你決定修什麼。`;
+      case "en-XA":
+        return `[Þûţ éáçĥ ţĥîñĝ öñ îţš öŵñ ļîñé, áñð ļéáṽé öûţ þéöþļé'š ñáɱéš. Ýöû þîçķ ŵĥáţ ţö ƒîẋ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put each thing on its own line, and leave out people's names. You pick what to fix.‬`;
+    }
+    return `Put each thing on its own line, and leave out people's names. You pick what to fix.`;
+  }
+  function gameNotesMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضف المزيد مما قاله اللاعبون`;
+      case "cs":
+        return `Přidat další slova hráčů`;
+      case "de":
+        return `Mehr von dem hinzufügen, was Spieler sagten`;
+      case "es":
+        return `Añadir más de lo que dijeron los jugadores`;
+      case "fr":
+        return `Ajouter d’autres avis de joueurs`;
+      case "ja":
+        return `プレイヤーの声をさらに追加`;
+      case "ko":
+        return `플레이어들이 한 말 더 추가`;
+      case "pl":
+        return `Dodaj więcej słów graczy`;
+      case "pt-BR":
+        return `Adicionar mais do que os jogadores disseram`;
+      case "ru":
+        return `Добавить ещё слова игроков`;
+      case "vi":
+        return `Thêm lời người chơi`;
+      case "zh-Hans":
+        return `添加更多玩家的话`;
+      case "zh-Hant":
+        return `新增更多玩家的話`;
+      case "en-XA":
+        return `[Åðð ɱöŕé öƒ ŵĥáţ þļáýéŕš šáîð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add more of what players said‬`;
+    }
+    return `Add more of what players said`;
+  }
+  function gameNotesRest(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الباقي: ${count}`;
+      case "cs":
+        return `Zobrazit další: ${count}`;
+      case "de":
+        return `Die anderen ${count} zeigen`;
+      case "es":
+        return `Mostrar los otros ${count}`;
+      case "fr":
+        return `Afficher les ${count} autres`;
+      case "ja":
+        return `残り${count}件を表示`;
+      case "ko":
+        return `나머지 ${count}개 보기`;
+      case "pl":
+        return `Pokaż pozostałe: ${count}`;
+      case "pt-BR":
+        return `Mostrar os outros ${count}`;
+      case "ru":
+        return `Показать остальные: ${count}`;
+      case "vi":
+        return `Xem ${count} điều còn lại`;
+      case "zh-Hans":
+        return `显示另外 ${count} 条`;
+      case "zh-Hant":
+        return `顯示另外 ${count} 則`;
+      case "en-XA":
+        return `[Šĥöŵ ţĥé öţĥéŕ ${count} ~~~~~]`;
+      case "ar-XB":
+        return `‮Show the other ‬${count}`;
+    }
+    return `Show the other ${count}`;
+  }
+  function gameNotesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما قاله اللاعبون`;
+      case "cs":
+        return `Co řekli hráči`;
+      case "de":
+        return `Was Spieler sagten`;
+      case "es":
+        return `Lo que dijeron los jugadores`;
+      case "fr":
+        return `Ce que les joueurs ont dit`;
+      case "ja":
+        return `プレイヤーの声`;
+      case "ko":
+        return `플레이어들이 한 말`;
+      case "pl":
+        return `Co powiedzieli gracze`;
+      case "pt-BR":
+        return `O que os jogadores disseram`;
+      case "ru":
+        return `Что сказали игроки`;
+      case "vi":
+        return `Người chơi đã nói gì`;
+      case "zh-Hans":
+        return `玩家说了什么`;
+      case "zh-Hant":
+        return `玩家說了什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ þļáýéŕš šáîð ~~~~~~]`;
+      case "ar-XB":
+        return `‮What players said‬`;
+    }
+    return `What players said`;
+  }
+  function gameNotesUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملف game/players.json تالف، لذلك لم أغيّره. استعِد نسخة أقدم ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Soubor game/players.json je poškozený, takže se nezměnil. Obnov starší kopii a zkus to znovu.`;
+      case "de":
+        return `Die Datei game/players.json ist beschädigt, darum habe ich sie nicht geändert. Stell eine ältere Kopie wieder her und versuch es noch einmal.`;
+      case "es":
+        return `El archivo game/players.json está dañado, así que no lo cambié. Restaura una copia anterior e inténtalo de nuevo.`;
+      case "fr":
+        return `Le fichier game/players.json est abîmé, je ne l’ai donc pas modifié. Restaure une copie plus ancienne, puis réessaie.`;
+      case "ja":
+        return `game/players.json が壊れているため、変更しませんでした。古いコピーを復元してから、もう一度お試しください。`;
+      case "ko":
+        return `game/players.json 파일이 손상되어 바꾸지 않았습니다. 이전 사본을 복원한 뒤 다시 시도하세요.`;
+      case "pl":
+        return `Plik game/players.json jest uszkodzony, więc nie został zmieniony. Przywróć starszą kopię i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O arquivo game/players.json está danificado, então não o alterei. Restaure uma cópia mais antiga e tente de novo.`;
+      case "ru":
+        return `Файл game/players.json повреждён, поэтому он не изменён. Восстанови старую копию и попробуй снова.`;
+      case "vi":
+        return `Tệp game/players.json bị hỏng nên tôi không thay đổi nó. Hãy khôi phục bản cũ rồi thử lại.`;
+      case "zh-Hans":
+        return `文件 game/players.json 已损坏，所以我没有改动它。请恢复较早的副本，然后重试。`;
+      case "zh-Hant":
+        return `檔案 game/players.json 已損壞，所以我沒有更動它。請還原較早的副本，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ƒîļé ĝáɱé/þļáýéŕš.ĵšöñ îš ðáɱáĝéð, šö Î ðîð ñöţ çĥáñĝé îţ. Ŕéšţöŕé áñ öļðéŕ çöþý, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The file game/players.json is damaged, so I did not change it. Restore an older copy, then try again.‬`;
+    }
+    return `The file game/players.json is damaged, so I did not change it. Restore an older copy, then try again.`;
   }
   function gameOpenAgain() {
     switch (currentLanguage()) {
@@ -404874,6 +405508,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameEnginePick,
     gameEnginePickSub,
     gameEngineRow,
+    gameEngineStartSmall,
     gameEngineTitle,
     gameEngineUse,
     gameEngineWhy,
@@ -405033,15 +405668,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNotFunNothing,
     gameNotKept,
     gameNotSure,
+    gameNoteBack,
     gameNoteConsole,
     gameNoteExperimental,
+    gameNoteFix,
+    gameNoteFixed,
     gameNoteGenre,
     gameNoteGodotWeb,
+    gameNoteGone,
     gameNoteHeavy,
+    gameNoteLabel,
+    gameNoteLater,
+    gameNoteLeave,
     gameNoteLook,
+    gameNoteNoEditor,
     gameNoteNoTarget,
+    gameNoteStopped,
     gameNoteUsed,
     gameNoteWrapper,
+    gameNotesAdd,
+    gameNotesAway,
+    gameNotesFull,
+    gameNotesHint,
+    gameNotesMore,
+    gameNotesRest,
+    gameNotesTitle,
+    gameNotesUnreadable,
     gameOpenAgain,
     gameOpenNow,
     gameOpenPath,
@@ -415241,6 +415893,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameEnginePick": [],
     "gameEnginePickSub": ["count"],
     "gameEngineRow": [],
+    "gameEngineStartSmall": [],
     "gameEngineTitle": [],
     "gameEngineUse": ["engine"],
     "gameEngineWhy": [],
@@ -415400,15 +416053,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNotFunNothing": [],
     "gameNotKept": [],
     "gameNotSure": [],
+    "gameNoteBack": [],
     "gameNoteConsole": [],
     "gameNoteExperimental": ["place"],
+    "gameNoteFix": [],
+    "gameNoteFixed": [],
     "gameNoteGenre": [],
     "gameNoteGodotWeb": [],
+    "gameNoteGone": [],
     "gameNoteHeavy": [],
+    "gameNoteLabel": ["action", "note"],
+    "gameNoteLater": [],
+    "gameNoteLeave": [],
     "gameNoteLook": [],
+    "gameNoteNoEditor": [],
     "gameNoteNoTarget": ["place"],
+    "gameNoteStopped": [],
     "gameNoteUsed": [],
     "gameNoteWrapper": ["place"],
+    "gameNotesAdd": [],
+    "gameNotesAway": ["count"],
+    "gameNotesFull": [],
+    "gameNotesHint": [],
+    "gameNotesMore": [],
+    "gameNotesRest": ["count"],
+    "gameNotesTitle": [],
+    "gameNotesUnreadable": [],
     "gameOpenAgain": [],
     "gameOpenNow": [],
     "gameOpenPath": [],
