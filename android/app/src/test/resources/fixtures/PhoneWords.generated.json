@@ -3591,6 +3591,7 @@
   {"said":{"m":"mergeRecheckUnsure","a":{"changes":"‹changes›"}},"words":"‹changes›, and read again at this version, the decision model could not tell whether a direction covers this merge"},
   {"said":{"m":"mergeRecheckWords"},"words":"your words on the task changed"},
   {"said":{"m":"mergeRefusedCommitted"},"words":"A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it."},
+  {"said":{"m":"mergeRefusedCostLimit"},"words":"Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge."},
   {"said":{"m":"mergeRefusedEarlier"},"words":"An earlier version of HeyGM showed this card, so I did not merge. Merge returns when the card is shown again."},
   {"said":{"m":"mergeRefusedUnpushed"},"words":"This task's branch has newer commits that were not pushed, so I did not merge. The crewmate must push them and show the card again."},
   {"said":{"m":"mergeRepairValidationEarlier","a":{"result":"‹result›"}},"words":"Earlier proof: ‹result›"},

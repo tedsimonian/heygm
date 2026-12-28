@@ -133344,6 +133344,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.`;
   }
+  function mergeRefusedCostLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.`;
+      case "cs":
+        return `Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.`;
+      case "de":
+        return `Die Arbeit an dieser Aufgabe wurde am Kostenlimit mittendrin angehalten, deshalb habe ich nicht zusammengeführt. Beantworte die Karte zum Limit, lass die Arbeit fertig werden und führe dann zusammen.`;
+      case "es":
+        return `El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.`;
+      case "fr":
+        return `Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.`;
+      case "ja":
+        return `このタスクの作業は費用の上限で途中で止まったため、マージしませんでした。上限についてのカードに答え、作業を終わらせてからマージしてください。`;
+      case "ko":
+        return `이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.`;
+      case "pl":
+        return `Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.`;
+      case "pt-BR":
+        return `O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.`;
+      case "ru":
+        return `Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.`;
+      case "vi":
+        return `Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.`;
+      case "zh-Hans":
+        return `这个任务的工作在达到费用上限时中途停下了，所以我没有合并。请先回答关于上限的卡片，让工作完成，然后再合并。`;
+      case "zh-Hant":
+        return `這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。`;
+      case "en-XA":
+        return `[Ŵöŕķ öñ ţĥîš ţášķ šţöþþéð þáŕţ ŵáý áţ îţš çöšţ ļîɱîţ, šö Î ðîð ñöţ ɱéŕĝé. Åñšŵéŕ ţĥé çáŕð áƀöûţ ţĥé ļîɱîţ, ļéţ ţĥé ŵöŕķ ƒîñîšĥ, ţĥéñ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.‬`;
+    }
+    return `Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.`;
+  }
   function mergeRefusedEarlier() {
     switch (currentLanguage()) {
       case "ar":
@@ -375583,6 +375618,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRecheckUnsure,
     mergeRecheckWords,
     mergeRefusedCommitted,
+    mergeRefusedCostLimit,
     mergeRefusedEarlier,
     mergeRefusedUnpushed,
     mergeRepairValidationEarlier,
@@ -385123,6 +385159,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRecheckUnsure": ["changes"],
     "mergeRecheckWords": [],
     "mergeRefusedCommitted": [],
+    "mergeRefusedCostLimit": [],
     "mergeRefusedEarlier": [],
     "mergeRefusedUnpushed": [],
     "mergeRepairValidationEarlier": ["result"],

@@ -51,6 +51,7 @@
   "mergeRecheckUnsure": "{changes}, y al volver a leerlas en esta versión, el modelo de decisión no pudo determinar si alguna directriz cubre esta fusión",
   "mergeRecheckWords": "cambiaron tus palabras sobre la tarea",
   "mergeRefusedCommitted": "Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta lo muestre.",
+  "mergeRefusedCostLimit": "El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.",
   "mergeRefusedEarlier": "Una versión anterior de HeyGM mostró esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta se muestre de nuevo.",
   "mergeRefusedUnpushed": "La rama de esta tarea tiene commits más recientes que no se insertaron, así que no fusioné. El tripulante debe insertarlos y mostrar la tarjeta de nuevo.",
   "mergeRepairValidationEarlier": "Prueba anterior: {result}",

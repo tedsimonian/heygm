@@ -3615,6 +3615,7 @@
 "mergeRecheckUnsure" = "%1$@, e ao relê-las nesta versão, o modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem";
 "mergeRecheckWords" = "suas palavras sobre a tarefa mudaram";
 "mergeRefusedCommitted" = "Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu, então não mesclei. Mesclar volta quando o cartão mostrar esse commit.";
+"mergeRefusedCostLimit" = "O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.";
 "mergeRefusedEarlier" = "Uma versão anterior do HeyGM mostrou este cartão, então não mesclei. Mesclar volta quando o cartão for mostrado de novo.";
 "mergeRefusedUnpushed" = "O branch desta tarefa tem commits mais recentes que não receberam push, então não mesclei. O tripulante precisa fazer push deles e mostrar o cartão de novo.";
 "mergeRepairValidationEarlier" = "Prova anterior: %1$@";

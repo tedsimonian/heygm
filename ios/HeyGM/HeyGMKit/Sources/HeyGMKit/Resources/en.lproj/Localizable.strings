@@ -3615,6 +3615,7 @@
 "mergeRecheckUnsure" = "%1$@, and read again at this version, the decision model could not tell whether a direction covers this merge";
 "mergeRecheckWords" = "your words on the task changed";
 "mergeRefusedCommitted" = "A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.";
+"mergeRefusedCostLimit" = "Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.";
 "mergeRefusedEarlier" = "An earlier version of HeyGM showed this card, so I did not merge. Merge returns when the card is shown again.";
 "mergeRefusedUnpushed" = "This task's branch has newer commits that were not pushed, so I did not merge. The crewmate must push them and show the card again.";
 "mergeRepairValidationEarlier" = "Earlier proof: %1$@";

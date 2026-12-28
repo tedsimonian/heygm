@@ -3996,6 +3996,7 @@
     <string name="mergeRecheckUnsure">%1$s, và khi đọc lại ở phiên bản này, mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không</string>
     <string name="mergeRecheckWords">lời của bạn về tác vụ đã thay đổi</string>
     <string name="mergeRefusedCommitted">Một commit mới hơn đã được tạo trên nhánh của tác vụ này sau khi thẻ này xuất hiện, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ hiển thị commit đó.</string>
+    <string name="mergeRefusedCostLimit">Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.</string>
     <string name="mergeRefusedEarlier">Một phiên bản HeyGM cũ hơn đã hiển thị thẻ này, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ được hiển thị lại.</string>
     <string name="mergeRefusedUnpushed">Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên, nên tôi chưa gộp. Thủy thủ phải đẩy chúng lên và hiển thị lại thẻ.</string>
     <string name="mergeRepairValidationEarlier">Kiểm chứng trước đó: %1$s</string>

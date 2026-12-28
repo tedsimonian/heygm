@@ -3746,6 +3746,7 @@ public enum PhoneMessages {
     public static func `mergeRecheckUnsure`(`changes`: String) -> String { PhoneWords.format("mergeRecheckUnsure", [`changes`]) }
     public static func `mergeRecheckWords`() -> String { PhoneWords.format("mergeRecheckWords", []) }
     public static func `mergeRefusedCommitted`() -> String { PhoneWords.format("mergeRefusedCommitted", []) }
+    public static func `mergeRefusedCostLimit`() -> String { PhoneWords.format("mergeRefusedCostLimit", []) }
     public static func `mergeRefusedEarlier`() -> String { PhoneWords.format("mergeRefusedEarlier", []) }
     public static func `mergeRefusedUnpushed`() -> String { PhoneWords.format("mergeRefusedUnpushed", []) }
     public static func `mergeRepairValidationEarlier`(`result`: String) -> String { PhoneWords.format("mergeRepairValidationEarlier", [`result`]) }
@@ -14701,6 +14702,7 @@ extension PhoneWords {
         "mergeRecheckUnsure": ["changes"],
         "mergeRecheckWords": [],
         "mergeRefusedCommitted": [],
+        "mergeRefusedCostLimit": [],
         "mergeRefusedEarlier": [],
         "mergeRefusedUnpushed": [],
         "mergeRepairValidationEarlier": ["result"],

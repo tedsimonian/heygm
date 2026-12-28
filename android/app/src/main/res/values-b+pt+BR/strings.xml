@@ -4248,6 +4248,7 @@
     <string name="mergeRecheckUnsure">%1$s, e ao relê-las nesta versão, o modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem</string>
     <string name="mergeRecheckWords">suas palavras sobre a tarefa mudaram</string>
     <string name="mergeRefusedCommitted">Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu, então não mesclei. Mesclar volta quando o cartão mostrar esse commit.</string>
+    <string name="mergeRefusedCostLimit">O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.</string>
     <string name="mergeRefusedEarlier">Uma versão anterior do HeyGM mostrou este cartão, então não mesclei. Mesclar volta quando o cartão for mostrado de novo.</string>
     <string name="mergeRefusedUnpushed">O branch desta tarefa tem commits mais recentes que não receberam push, então não mesclei. O tripulante precisa fazer push deles e mostrar o cartão de novo.</string>
     <string name="mergeRepairValidationEarlier">Prova anterior: %1$s</string>

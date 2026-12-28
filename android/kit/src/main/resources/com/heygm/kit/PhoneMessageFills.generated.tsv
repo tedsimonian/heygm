@@ -3740,6 +3740,7 @@ mergeRecheckUnasked	changes
 mergeRecheckUnsure	changes	
 mergeRecheckWords		
 mergeRefusedCommitted		
+mergeRefusedCostLimit		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	

@@ -4122,6 +4122,7 @@
     <string name="mergeRecheckUnsure">%1$s, and read again at this version, the decision model could not tell whether a direction covers this merge</string>
     <string name="mergeRecheckWords">your words on the task changed</string>
     <string name="mergeRefusedCommitted">A newer commit was made on this task\'s branch after this card went up, so I did not merge. Merge returns when the card shows it.</string>
+    <string name="mergeRefusedCostLimit">Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.</string>
     <string name="mergeRefusedEarlier">An earlier version of HeyGM showed this card, so I did not merge. Merge returns when the card is shown again.</string>
     <string name="mergeRefusedUnpushed">This task\'s branch has newer commits that were not pushed, so I did not merge. The crewmate must push them and show the card again.</string>
     <string name="mergeRepairValidationEarlier">Earlier proof: %1$s</string>

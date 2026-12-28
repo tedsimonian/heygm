@@ -4626,6 +4626,7 @@
     <string name="mergeRecheckUnsure">%1$s، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج</string>
     <string name="mergeRecheckWords">تغيّرت كلماتك بشأن المهمة</string>
     <string name="mergeRefusedCommitted">أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تعرضه البطاقة.</string>
+    <string name="mergeRefusedCostLimit">توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.</string>
     <string name="mergeRefusedEarlier">عرضت نسخة سابقة من HeyGM هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تُعرض البطاقة من جديد.</string>
     <string name="mergeRefusedUnpushed">يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع، لذلك لم أدمج. على فرد الطاقم أن يدفعها ويعرض البطاقة من جديد.</string>
     <string name="mergeRepairValidationEarlier">الدليل السابق: %1$s</string>

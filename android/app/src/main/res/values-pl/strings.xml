@@ -4374,6 +4374,7 @@
     <string name="mergeRecheckUnsure">%1$s, a po ponownym odczytaniu tej wersji modelowi decyzji nie udało się ustalić, czy jakaś wytyczna obejmuje to scalenie</string>
     <string name="mergeRecheckWords">zmieniły się twoje słowa dotyczące zadania</string>
     <string name="mergeRefusedCommitted">Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta go pokaże.</string>
+    <string name="mergeRefusedCostLimit">Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.</string>
     <string name="mergeRefusedEarlier">Tę kartę pokazała wcześniejsza wersja HeyGM, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta zostanie pokazana ponownie.</string>
     <string name="mergeRefusedUnpushed">Gałąź tego zadania ma nowsze commity, których nie wypchnięto, więc nie doszło do scalenia. Członek załogi musi je wypchnąć i pokazać kartę ponownie.</string>
     <string name="mergeRepairValidationEarlier">Wcześniejsze potwierdzenie: %1$s</string>

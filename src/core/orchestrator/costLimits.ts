@@ -112,6 +112,20 @@ export class CostLimits {
   }
 
   /**
+   * Whether the limit stopped this task's turn part way, and its answer is
+   * still owed: a row waits to carry that turn on. Its change is not
+   * finished, so a merge card that went up before waits too.
+   */
+  stoppedPartWay(taskId: string): boolean {
+    return (
+      this.heldBy(taskId) !== undefined &&
+      this.options.inbox
+        .allFor(taskId)
+        .some((row) => row.facts?.kind === "turn-resumed" && row.facts.stopped === "cost-limit")
+    );
+  }
+
+  /**
    * A response was recorded for this task: the outermost task above it, or
    * itself, whose family reached its limit is held, unless a hold already
    * stands over it. A turn running in a held family stops at a safe point.
@@ -179,7 +193,11 @@ export class CostLimits {
     });
   }
 
-  /** The step Allow more raises a limit by: the limit the task would follow without its own. */
+  /**
+   * The step Allow more raises a limit by: the limit the task would follow
+   * without its own, and never more than the limit it passed, so one press
+   * at most doubles a small limit someone set on purpose.
+   */
   private step(record: TaskRecord, limit: number): number {
     const facts = this.options.costLimits;
     if (!facts) return limit;
@@ -188,7 +206,7 @@ export class CostLimits {
       project: record.repoId ? facts.store.limitOf("project", record.repoId) : null,
       app: facts.appLimit(),
     }).limit;
-    return limitUsd(inherited) ?? limit;
+    return Math.min(limitUsd(inherited) ?? limit, limit);
   }
 
   private card({ held: record, budget, limit, spent, unpriced }: PassedLimit, now: number): Card {

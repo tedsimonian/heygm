@@ -7,12 +7,14 @@
  * harness (tests/helpers/crewHarness.ts) over a real usage ledger.
  */
 import { DEFAULT_COST_LIMIT } from "@shared/costLimit";
+import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
   reboot,
+  SETTLE_MERGE,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
@@ -151,6 +153,47 @@ describe("CostLimits", () => {
     expect(h.cards().find((card) => card.id === costCardId(h.taskId))).toBeUndefined();
     expect(h.crewmate.promptCalls.length).toBeGreaterThan(prompts);
     expect(h.crewmate.promptCalls.at(-1)).toContain("passed its cost limit");
+    await h.supervisor.disposeAll();
+  });
+
+  // Found on Windows: a job held at $1 offered "Allow $50 more", so one press made its limit $51.
+  it("steps a small limit by its own size, never by the app's larger one", async () => {
+    const h = costSetup();
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Draw a coin",
+      intent: intentOf("draw a coin"),
+    });
+    await tick();
+    h.supervisor.costLimits.setTaskLimit(taskId, { usd: 1 });
+    h.respond(1.01);
+    await tick();
+    const card = h.cards().find((each) => each.id === costCardId(taskId));
+    expect(card?.actions?.[0]?.label).toBe("Allow $1 more");
+    expect(card?.body).toContain("lets it go on until $2");
+    h.supervisor.cardActions.act(costCardId(taskId), "allow-more");
+    await tick();
+    expect(h.store().limitOf("task", taskId)).toEqual({ usd: 2 });
+    await h.supervisor.disposeAll();
+  });
+
+  // Found on Windows: the press failed on the unfinished change, and only the log said so.
+  it("says why a merge card cannot merge while the limit holds its work part way", async () => {
+    const h = await heldTask();
+    h.crewmate.stops[0]?.();
+    await tick();
+    const merge = h.supervisor.addFirstmateCard({
+      taskId: h.taskId,
+      requiredActions: [],
+      title: "The importer is ready",
+      body: "<p>The importer is ready.</p>",
+      actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],
+    });
+    expect(h.supervisor.costLimits.stoppedPartWay(h.taskId)).toBe(true);
+    expect(() => h.supervisor.cardActions.act(merge, "merge")).toThrow(m.mergeRefusedCostLimit());
+    expect(h.supervisor.cards.get(merge)?.actions).toHaveLength(1);
+    h.supervisor.cardActions.act(costCardId(h.taskId), "allow-more");
+    await tick();
+    expect(h.supervisor.costLimits.stoppedPartWay(h.taskId)).toBe(false);
     await h.supervisor.disposeAll();
   });
 

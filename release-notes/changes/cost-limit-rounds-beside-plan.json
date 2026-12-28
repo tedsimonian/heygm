@@ -11,6 +11,30 @@
       "provenance": {
         "origin": "change"
       }
+    },
+    {
+      "id": "cost-limit-small-step",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Allow more no longer jumps far past a small limit",
+      "body": "A job you gave a $1 limit now offers Allow $1 more. Before, it offered $50 more. To allow another amount, still reply on the card.",
+      "noPicture": "Only the amount on the button changes.",
+      "noDocsSite": "The docs site does not describe the size of the step.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "merge-waits-for-cost-limit",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A merge card says when the cost limit stopped its work",
+      "body": "Pressing merge while a job is stopped part way at its cost limit now tells you to answer the limit card first. Before, nothing seemed to happen.",
+      "noPicture": "Only the words of one refusal are new.",
+      "noDocsSite": "The docs site does not list each reason a merge waits.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

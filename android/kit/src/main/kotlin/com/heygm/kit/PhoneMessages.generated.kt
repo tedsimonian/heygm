@@ -3746,6 +3746,7 @@ object PhoneMessages {
     fun `mergeRecheckUnsure`(`changes`: String): String = PhoneWords.format("mergeRecheckUnsure", listOf(`changes`))
     fun `mergeRecheckWords`(): String = PhoneWords.format("mergeRecheckWords", listOf())
     fun `mergeRefusedCommitted`(): String = PhoneWords.format("mergeRefusedCommitted", listOf())
+    fun `mergeRefusedCostLimit`(): String = PhoneWords.format("mergeRefusedCostLimit", listOf())
     fun `mergeRefusedEarlier`(): String = PhoneWords.format("mergeRefusedEarlier", listOf())
     fun `mergeRefusedUnpushed`(): String = PhoneWords.format("mergeRefusedUnpushed", listOf())
     fun `mergeRepairValidationEarlier`(`result`: String): String = PhoneWords.format("mergeRepairValidationEarlier", listOf(`result`))

@@ -3996,6 +3996,7 @@
     <string name="mergeRecheckUnsure">%1$s，在此版本重新讀取後，決策模型無法確定是否有適用於這次合併的指示</string>
     <string name="mergeRecheckWords">你對任務的說明已變更</string>
     <string name="mergeRefusedCommitted">這張卡片出現後，這個任務的分支上又有了一個較新的提交，所以我沒有合併。卡片顯示該提交後，合併按鈕會回來。</string>
+    <string name="mergeRefusedCostLimit">這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。</string>
     <string name="mergeRefusedEarlier">這張卡片是由較早版本的 HeyGM 顯示的，所以我沒有合併。卡片重新顯示後，合併按鈕會回來。</string>
     <string name="mergeRefusedUnpushed">這個任務的分支有尚未推送的較新提交，所以我沒有合併。船員需要推送它們並重新顯示卡片。</string>
     <string name="mergeRepairValidationEarlier">先前的驗證：%1$s</string>
