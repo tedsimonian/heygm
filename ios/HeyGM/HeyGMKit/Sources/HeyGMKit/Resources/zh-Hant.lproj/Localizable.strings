@@ -8217,7 +8217,7 @@
 "settingsLiveVoiceWhyBedrockAddress" = "你的 Amazon Bedrock 登入使用的是你所屬組織自己的位址，該位址不提供 Nova Sonic。";
 "settingsLiveVoiceWhyKeyOnly" = "你的 Grok API 金鑰不包含 Grok Voice。";
 "settingsLiveVoiceWhyNoProfile" = "你的 Amazon Bedrock 登入使用的是 Bedrock 金鑰，而 Nova Sonic 只接受 AWS 設定檔。";
-"settingsLiveVoiceWhyNoStorage" = "這台電腦無法保存金鑰，因此不能在這裡新增 Gemini 金鑰。";
+"settingsLiveVoiceWhyNoStorage" = "HeyGM 無法在這裡保存金鑰，因此不能新增 Gemini 金鑰。";
 "settingsLiveVoiceWhyOpenaiAddress" = "你的 OpenAI 連線指向的不是 %1$@，而是其他位址。";
 "settingsLiveVoiceWhyOpenaiCommand" = "你的 OpenAI 連線透過指令取得金鑰，而這些聲音需要已儲存的金鑰。";
 "settingsLiveVoiceWhyOpenaiNoKey" = "你的 OpenAI 連線沒有金鑰。";
@@ -8348,7 +8348,7 @@
 "settingsPlaceWordsCommunityDiscord" = "聊天, 提問, 說明";
 "settingsPlaceWordsCommunityGitHub" = "點星, 開源, 儲存庫";
 "settingsPlaceWordsCommunityX" = "twitter, 推特, 消息, 追蹤";
-"settingsPlaceWordsCostLimit" = "花費, 預算, 錢, 費用, 美元";
+"settingsPlaceWordsCostLimit" = "花費, 預算, 錢, 費用, 美元, 上限, 限制, 限額";
 "settingsPlaceWordsCrewLabels" = "模型名稱, 任務編號, 簡短標題, 助手動畫";
 "settingsPlaceWordsDiagnostics" = "當機報告, 記錄, 隱私, 分享";
 "settingsPlaceWordsDictation" = "語音, 說話, 麥克風, 聽寫";

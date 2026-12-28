@@ -10484,7 +10484,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">يستخدم تسجيل دخولك إلى Amazon Bedrock عنوانًا خاصًا بمؤسستك لا يتيح Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">لا يشمل مفتاح API الخاص بك في Grok خدمة Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">يستخدم تسجيل دخولك إلى Amazon Bedrock مفتاح Bedrock، ولا يقبل Nova Sonic إلا ملف تعريف AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">لا يستطيع هذا الحاسوب حفظ المفاتيح، لذا لا يمكن إضافة مفتاح Gemini هنا.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">لا يستطيع HeyGM حفظ المفاتيح هنا، لذا لا يمكن إضافة مفتاح Gemini.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">يشير اتصالك بـ OpenAI إلى عنوان غير %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">يحصل اتصالك بـ OpenAI على مفتاحه من أمر، وهذه الأصوات تحتاج إلى مفتاح محفوظ.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">لا يحتوي اتصالك بـ OpenAI على مفتاح.</string>
@@ -10655,7 +10655,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">دردشة, أسئلة, مساعدة</string>
     <string name="settingsPlaceWordsCommunityGitHub">نجمة, مفتوح المصدر, مستودع</string>
     <string name="settingsPlaceWordsCommunityX">تويتر, أخبار, متابعة</string>
-    <string name="settingsPlaceWordsCostLimit">الإنفاق, ميزانية, مال, تكلفة, دولارات</string>
+    <string name="settingsPlaceWordsCostLimit">الإنفاق, ميزانية, مال, تكلفة, دولارات, حد, سقف, الحد الأقصى</string>
     <string name="settingsPlaceWordsCrewLabels">أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم المساعدين المتحركة</string>
     <string name="settingsPlaceWordsDiagnostics">تقارير الأعطال, سجلات, الخصوصية, مشاركة</string>
     <string name="settingsPlaceWordsDictation">صوت, كلام, ميكروفون, تحدث</string>

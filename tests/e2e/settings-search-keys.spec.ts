@@ -149,6 +149,14 @@ test("⌘K, Find a setting and Settings' field find a setting by its words and l
       await expect(field).toBeFocused();
       await expect(field).toHaveValue("");
 
+      await typeInto(field, "cost limit");
+      await expect(found.locator("[data-settings-found-row]").first()).toHaveAttribute(
+        "data-settings-found-row",
+        "cost-limit",
+      );
+      await page.keyboard.press("Escape");
+      await expect(found).toHaveCount(0);
+
       await typeInto(field, "notify");
       const first = found.getByRole("button").first();
       await expect(found.locator('[data-settings-found-row="notifications"]')).toBeVisible();

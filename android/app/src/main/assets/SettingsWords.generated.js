@@ -9384,11 +9384,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was changed.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was changed.‬`;
     }
-    return `Taken back before your GM read it, because the automation was changed.`;
+    return `Taken back before your GM read it, because the automatic job was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
@@ -9419,11 +9419,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was paused.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was paused.‬`;
     }
-    return `Taken back before your GM read it, because the automation was paused.`;
+    return `Taken back before your GM read it, because the automatic job was paused.`;
   }
   function settingsAutomationCard(input) {
     const title = input.title;
@@ -10588,11 +10588,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨這台電腦的時鐘，所以你旅行時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationLocalTimeNoteThere(input) {
     const where = input.where;
@@ -10624,11 +10624,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨 ${where} 上的時鐘，所以那台電腦移動到別的時區時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationMissedEvent() {
     switch (currentLanguage()) {
@@ -12504,11 +12504,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `目前無法讀取你的自動化。`;
       case "en-XA":
-        return `[Ýöûŕ áûţöɱáţîöñš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áûţöɱáţîç ĵöƀš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your automations cannot be read right now.‬`;
+        return `‮Your automatic jobs cannot be read right now.‬`;
     }
-    return `Your automations cannot be read right now.`;
+    return `Your automatic jobs cannot be read right now.`;
   }
   function settingsAutomationUseOnWhen() {
     switch (currentLanguage()) {
@@ -12715,11 +12715,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîç ĵöƀš ŕûñ öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input) {
     const where = input.where;
@@ -12751,11 +12751,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîç ĵöƀš ŕûñ öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automatic jobs run on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automatic jobs run on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsDevicesSignInsAsOf(input) {
     const time2 = input.time;

@@ -53,6 +53,8 @@ it("finds a row by the extra words its title lacks, naming its page", () => {
   ]);
   // Rows found by their own words come before the rest of a page whose name holds the word.
   expect(items("spending").slice(0, 2)).toEqual(["cost-limit", "paid-job-limit"]);
+  for (const words of ["limit", "cost limit", "money limit", "budget", "spending cap"])
+    expect(items(words)[0], words).toBe("cost-limit");
   expect(items("voice").slice(0, 2)).toEqual(["dictation", "paid-job-limit"]);
   expect(items("quantum")).toEqual([]);
 });

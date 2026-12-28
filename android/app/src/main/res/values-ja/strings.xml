@@ -9069,7 +9069,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Amazon Bedrock のサインインは組織独自のアドレスを使っており、そこでは Nova Sonic を使えません。</string>
     <string name="settingsLiveVoiceWhyKeyOnly">お使いの Grok API キーには Grok Voice が含まれていません。</string>
     <string name="settingsLiveVoiceWhyNoProfile">Amazon Bedrock のサインインは Bedrock キーを使っていますが、Nova Sonic は AWS プロファイルしか受け付けません。</string>
-    <string name="settingsLiveVoiceWhyNoStorage">このコンピューターはキーを保管できないため、ここでは Gemini キーを追加できません。</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM はここではキーを保管できないため、Gemini キーを追加できません。</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">OpenAI の接続は %1$s 以外のアドレスを指しています。</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">OpenAI の接続はコマンドからキーを取得していますが、これらの声には保存したキーが必要です。</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">OpenAI の接続にキーがありません。</string>
@@ -9215,7 +9215,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">チャット, 質問, ヘルプ</string>
     <string name="settingsPlaceWordsCommunityGitHub">スター, オープンソース, リポジトリ</string>
     <string name="settingsPlaceWordsCommunityX">twitter, ニュース, フォロー</string>
-    <string name="settingsPlaceWordsCostLimit">支出, 予算, お金, コスト, ドル</string>
+    <string name="settingsPlaceWordsCostLimit">支出, 予算, お金, コスト, ドル, 上限, 制限, 限度</string>
     <string name="settingsPlaceWordsCrewLabels">モデル名, タスクキー, 短いタイトル, ヘルパーのアニメーション</string>
     <string name="settingsPlaceWordsDiagnostics">クラッシュレポート, ログ, プライバシー, 共有</string>
     <string name="settingsPlaceWordsDictation">音声, 声, マイク, 話す</string>

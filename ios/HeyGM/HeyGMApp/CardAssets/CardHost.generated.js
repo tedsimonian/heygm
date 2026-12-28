@@ -215836,11 +215836,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was changed.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was changed.‬`;
     }
-    return `Taken back before your GM read it, because the automation was changed.`;
+    return `Taken back before your GM read it, because the automatic job was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
@@ -215871,11 +215871,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的 GM 讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ĜṀ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîç ĵöƀ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your GM read it, because the automation was paused.‬`;
+        return `‮Taken back before your GM read it, because the automatic job was paused.‬`;
     }
-    return `Taken back before your GM read it, because the automation was paused.`;
+    return `Taken back before your GM read it, because the automatic job was paused.`;
   }
   function settingsAutomationCard(input2) {
     const title = input2.title;
@@ -219539,11 +219539,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨這台電腦的時鐘，所以你旅行時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š çļöçķ, šö îţ ɱöṽéš ŵĥéñ ýöû ţŕáṽéļ. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows this computer's clock, so it moves when you travel. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationLocalTimeNoteThere(input2) {
     const where = input2.where;
@@ -219575,11 +219575,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項自動化跟隨 ${where} 上的時鐘，所以那台電腦移動到別的時區時它也會跟著變。選擇一個時區就能讓它固定。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ƒöļļöŵš ţĥé çļöçķ öñ ${where}, šö îţ ɱöṽéš ŵĥéñ ţĥáţ çöɱþûţéŕ ţŕáṽéļš. Þîçķ á ţîɱé žöñé ţö ķééþ îţ ƒîẋéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
+        return `‮This automatic job follows the clock on ‬${where}‮, so it moves when that computer travels. Pick a time zone to keep it fixed.‬`;
     }
-    return `This automation follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
+    return `This automatic job follows the clock on ${where}, so it moves when that computer travels. Pick a time zone to keep it fixed.`;
   }
   function settingsAutomationMinutes() {
     switch (currentLanguage()) {
@@ -220776,11 +220776,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此自動化的執行學到的內容，讓之後的執行更快開始。執行啟動的助手會編輯它們，你也可以。它們是建議，絕不是指令。`;
       case "en-XA":
-        return `[Ŵĥáţ ţĥîš áûţöɱáţîöñ'š ŕûñš ļéáŕñéð, šö ļáţéŕ ŕûñš šţáŕţ ƒášţéŕ. Å ĥéļþéŕ á ŕûñ šţáŕţš éðîţš ţĥéɱ; ýöû çáñ ţöö. Ţĥéý áŕé áðṽîçé, ñéṽéŕ îñšţŕûçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ţĥîš áûţöɱáţîç ĵöƀ'š ŕûñš ļéáŕñéð, šö ļáţéŕ ŕûñš šţáŕţ ƒášţéŕ. Å ĥéļþéŕ á ŕûñ šţáŕţš éðîţš ţĥéɱ; ýöû çáñ ţöö. Ţĥéý áŕé áðṽîçé, ñéṽéŕ îñšţŕûçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What this automation's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.‬`;
+        return `‮What this automatic job's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.‬`;
     }
-    return `What this automation's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.`;
+    return `What this automatic job's runs learned, so later runs start faster. A helper a run starts edits them; you can too. They are advice, never instructions.`;
   }
   function settingsAutomationNotesOlder() {
     switch (currentLanguage()) {
@@ -220811,11 +220811,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `寫於你上次變更此自動化之前。`;
       case "en-XA":
-        return `[Ŵŕîţţéñ ƀéƒöŕé ýöû ļášţ çĥáñĝéð ţĥîš áûţöɱáţîöñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ŵŕîţţéñ ƀéƒöŕé ýöû ļášţ çĥáñĝéð ţĥîš áûţöɱáţîç ĵöƀ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Written before you last changed this automation.‬`;
+        return `‮Written before you last changed this automatic job.‬`;
     }
-    return `Written before you last changed this automation.`;
+    return `Written before you last changed this automatic job.`;
   }
   function settingsAutomationNotesSave() {
     switch (currentLanguage()) {
@@ -222970,11 +222970,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開啟這項自動化`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîöñ ~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîç ĵöƀ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on this automation‬`;
+        return `‮Turn on this automatic job‬`;
     }
-    return `Turn on this automation`;
+    return `Turn on this automatic job`;
   }
   function settingsAutomationTurnOnQuestion() {
     switch (currentLanguage()) {
@@ -223040,11 +223040,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `目前無法讀取你的自動化。`;
       case "en-XA":
-        return `[Ýöûŕ áûţöɱáţîöñš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áûţöɱáţîç ĵöƀš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your automations cannot be read right now.‬`;
+        return `‮Your automatic jobs cannot be read right now.‬`;
     }
-    return `Your automations cannot be read right now.`;
+    return `Your automatic jobs cannot be read right now.`;
   }
   function settingsAutomationUnsaved() {
     switch (currentLanguage()) {
@@ -223110,11 +223110,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `此自動化每天執行多次，此版本的應用程式無法顯示。請更新應用程式後再變更它。`;
       case "en-XA":
-        return `[Ţĥîš áûţöɱáţîöñ ŕûñš áţ šéṽéŕáļ ţîɱéš á ðáý, ŵĥîçĥ ţĥîš ṽéŕšîöñ öƒ ţĥé áþþ çáññöţ šĥöŵ. Ûþðáţé ţĥé áþþ ţö çĥáñĝé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš áûţöɱáţîç ĵöƀ ŕûñš áţ šéṽéŕáļ ţîɱéš á ðáý, ŵĥîçĥ ţĥîš ṽéŕšîöñ öƒ ţĥé áþþ çáññöţ šĥöŵ. Ûþðáţé ţĥé áþþ ţö çĥáñĝé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.‬`;
+        return `‮This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.‬`;
     }
-    return `This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.`;
+    return `This automatic job runs at several times a day, which this version of the app cannot show. Update the app to change it.`;
   }
   function settingsAutomationUpdateHomeForTimes() {
     switch (currentLanguage()) {
@@ -223145,11 +223145,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在為自動化設定每天多個時間之前，請先更新你的 GM 所在的電腦上的 HeyGM。`;
       case "en-XA":
-        return `[Ûþðáţé ĤéýĜṀ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé ĤéýĜṀ öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ĜṀ ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîç ĵöƀ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update HeyGM on the computer where your GM lives before giving an automation several times a day.‬`;
+        return `‮Update HeyGM on the computer where your GM lives before giving an automatic job several times a day.‬`;
     }
-    return `Update HeyGM on the computer where your GM lives before giving an automation several times a day.`;
+    return `Update HeyGM on the computer where your GM lives before giving an automatic job several times a day.`;
   }
   function settingsAutomationUseOnNote() {
     switch (currentLanguage()) {
@@ -223743,11 +223743,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîç ĵöƀš ŕûñ öñļý ŵĥîļé ĤéýĜṀ îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, wherever this computer is. Automatic jobs run only while HeyGM is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneNoteThere(input2) {
     const where = input2.where;
@@ -223779,11 +223779,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 HeyGM 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîç ĵöƀš ŕûñ öñ ${where}, öñļý ŵĥîļé ĤéýĜṀ îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick. Automatic jobs run on ‬${where}‮, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick. Automatic jobs run on ${where}, only while HeyGM is open there and it is awake; a run missed meanwhile happens once when it returns.`;
   }
   function settingsAutomationZoneThisComputer(input2) {
     const zone = input2.zone;
@@ -277672,37 +277672,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLiveVoiceWhyNoStorage() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع هذا الحاسوب حفظ المفاتيح، لذا لا يمكن إضافة مفتاح Gemini هنا.`;
+        return `لا يستطيع HeyGM حفظ المفاتيح هنا، لذا لا يمكن إضافة مفتاح Gemini.`;
       case "cs":
-        return `Tento počítač nedokáže uchovat klíč, takže sem nelze přidat žádný klíč Gemini.`;
+        return `HeyGM tady nedokáže uchovat klíč, takže nelze přidat žádný klíč Gemini.`;
       case "de":
-        return `Dieser Computer kann keinen Schlüssel aufbewahren, deshalb lässt sich hier kein Gemini-Schlüssel hinzufügen.`;
+        return `HeyGM kann hier keinen Schlüssel aufbewahren, deshalb lässt sich kein Gemini-Schlüssel hinzufügen.`;
       case "es":
-        return `Esta computadora no puede guardar claves, así que aquí no se puede agregar una clave de Gemini.`;
+        return `HeyGM no puede guardar claves aquí, así que no se puede agregar una clave de Gemini.`;
       case "fr":
-        return `Cet ordinateur ne peut pas garder de clé, aucune clé Gemini ne peut donc être ajoutée ici.`;
+        return `HeyGM ne peut pas garder de clé ici, aucune clé Gemini ne peut donc être ajoutée.`;
       case "ja":
-        return `このコンピューターはキーを保管できないため、ここでは Gemini キーを追加できません。`;
+        return `HeyGM はここではキーを保管できないため、Gemini キーを追加できません。`;
       case "ko":
-        return `이 컴퓨터는 키를 보관할 수 없어서 여기에는 Gemini 키를 추가할 수 없어요.`;
+        return `HeyGM이 여기에서는 키를 보관할 수 없어서 Gemini 키를 추가할 수 없어요.`;
       case "pl":
-        return `Ten komputer nie może przechowywać kluczy, więc nie da się tu dodać klucza Gemini.`;
+        return `HeyGM nie może tu przechowywać kluczy, więc nie da się dodać klucza Gemini.`;
       case "pt-BR":
-        return `Este computador não consegue guardar chaves, então nenhuma chave do Gemini pode ser adicionada aqui.`;
+        return `O HeyGM não consegue guardar chaves aqui, então nenhuma chave do Gemini pode ser adicionada.`;
       case "ru":
-        return `Этот компьютер не может хранить ключи, поэтому ключ Gemini здесь добавить нельзя.`;
+        return `HeyGM не может хранить здесь ключи, поэтому ключ Gemini добавить нельзя.`;
       case "vi":
-        return `Máy tính này không thể giữ khóa, nên không thể thêm khóa Gemini ở đây.`;
+        return `HeyGM không thể giữ khóa ở đây, nên không thể thêm khóa Gemini.`;
       case "zh-Hans":
-        return `这台电脑无法保存密钥，因此不能在这里添加 Gemini 密钥。`;
+        return `HeyGM 无法在这里保存密钥，因此不能添加 Gemini 密钥。`;
       case "zh-Hant":
-        return `這台電腦無法保存金鑰，因此不能在這裡新增 Gemini 金鑰。`;
+        return `HeyGM 無法在這裡保存金鑰，因此不能新增 Gemini 金鑰。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ķééþ á ķéý, šö ñö Ĝéɱîñî ķéý çáñ ƀé áððéð ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çáññöţ ķééþ á ķéý ĥéŕé, šö ñö Ĝéɱîñî ķéý çáñ ƀé áððéð. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot keep a key, so no Gemini key can be added here.‬`;
+        return `‮HeyGM cannot keep a key here, so no Gemini key can be added.‬`;
     }
-    return `This computer cannot keep a key, so no Gemini key can be added here.`;
+    return `HeyGM cannot keep a key here, so no Gemini key can be added.`;
   }
   function settingsLiveVoiceWhyOpenaiAddress(input2) {
     const address = input2.address;
@@ -282956,37 +282956,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPlaceWordsCostLimit() {
     switch (currentLanguage()) {
       case "ar":
-        return `الإنفاق, ميزانية, مال, تكلفة, دولارات`;
+        return `الإنفاق, ميزانية, مال, تكلفة, دولارات, حد, سقف, الحد الأقصى`;
       case "cs":
-        return `výdaje, rozpočet, peníze, náklady, dolary`;
+        return `výdaje, rozpočet, peníze, náklady, dolary, limit, strop, maximum`;
       case "de":
-        return `Ausgaben, Budget, Geld, Kosten, Dollar`;
+        return `Ausgaben, Budget, Geld, Kosten, Dollar, Limit, Grenze, Kostenlimit, Obergrenze, Maximum`;
       case "es":
-        return `gasto, presupuesto, dinero, coste, dólares`;
+        return `gasto, presupuesto, dinero, coste, dólares, límite, tope, máximo`;
       case "fr":
-        return `dépenses, budget, argent, coût, dollars`;
+        return `dépenses, budget, argent, coût, dollars, limite, plafond, maximum`;
       case "ja":
-        return `支出, 予算, お金, コスト, ドル`;
+        return `支出, 予算, お金, コスト, ドル, 上限, 制限, 限度`;
       case "ko":
-        return `지출, 예산, 돈, 비용, 달러`;
+        return `지출, 예산, 돈, 비용, 달러, 한도, 제한, 상한`;
       case "pl":
-        return `wydatki, budżet, pieniądze, koszt, dolary`;
+        return `wydatki, budżet, pieniądze, koszt, dolary, limit, granica, maksimum`;
       case "pt-BR":
-        return `gastos, orçamento, dinheiro, custo, dólares`;
+        return `gastos, orçamento, dinheiro, custo, dólares, limite, teto, máximo`;
       case "ru":
-        return `расходы, бюджет, деньги, стоимость, доллары`;
+        return `расходы, бюджет, деньги, стоимость, доллары, лимит, предел, максимум`;
       case "vi":
-        return `chi tiêu, ngân sách, tiền, chi phí, đô la`;
+        return `chi tiêu, ngân sách, tiền, chi phí, đô la, giới hạn, hạn mức, tối đa`;
       case "zh-Hans":
-        return `花费, 预算, 钱, 费用, 美元`;
+        return `花费, 预算, 钱, 费用, 美元, 上限, 限制, 限额`;
       case "zh-Hant":
-        return `花費, 預算, 錢, 費用, 美元`;
+        return `花費, 預算, 錢, 費用, 美元, 上限, 限制, 限額`;
       case "en-XA":
-        return `[šþéñðîñĝ, ƀûðĝéţ, ɱöñéý, çöšţ, ðöļļáŕš ~~~~~~~~~~~~~]`;
+        return `[šþéñðîñĝ, ƀûðĝéţ, ɱöñéý, çöšţ, ðöļļáŕš, ļîɱîţ, çáþ, ɱáẋîɱûɱ ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮spending, budget, money, cost, dollars‬`;
+        return `‮spending, budget, money, cost, dollars, limit, cap, maximum‬`;
     }
-    return `spending, budget, money, cost, dollars`;
+    return `spending, budget, money, cost, dollars, limit, cap, maximum`;
   }
   function settingsPlaceWordsCrewLabels() {
     switch (currentLanguage()) {

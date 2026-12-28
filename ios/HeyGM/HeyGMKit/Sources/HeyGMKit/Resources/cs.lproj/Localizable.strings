@@ -8217,7 +8217,7 @@
 "settingsLiveVoiceWhyBedrockAddress" = "Vaše přihlášení k Amazon Bedrock používá vlastní adresu vaší organizace, přes kterou Nova Sonic nefunguje.";
 "settingsLiveVoiceWhyKeyOnly" = "Váš klíč API pro Grok nezahrnuje Grok Voice.";
 "settingsLiveVoiceWhyNoProfile" = "Vaše přihlášení k Amazon Bedrock používá klíč Bedrock, ale Nova Sonic přijímá jen profil AWS.";
-"settingsLiveVoiceWhyNoStorage" = "Tento počítač nedokáže uchovat klíč, takže sem nelze přidat žádný klíč Gemini.";
+"settingsLiveVoiceWhyNoStorage" = "HeyGM tady nedokáže uchovat klíč, takže nelze přidat žádný klíč Gemini.";
 "settingsLiveVoiceWhyOpenaiAddress" = "Vaše připojení k OpenAI vede na jinou adresu než %1$@.";
 "settingsLiveVoiceWhyOpenaiCommand" = "Vaše připojení k OpenAI získává klíč z příkazu, ale tyto hlasy potřebují uložený klíč.";
 "settingsLiveVoiceWhyOpenaiNoKey" = "Vaše připojení k OpenAI nemá klíč.";
@@ -8348,7 +8348,7 @@
 "settingsPlaceWordsCommunityDiscord" = "chat, otázky, pomoc";
 "settingsPlaceWordsCommunityGitHub" = "hvězdička, open source, repozitář";
 "settingsPlaceWordsCommunityX" = "twitter, novinky, sledovat";
-"settingsPlaceWordsCostLimit" = "výdaje, rozpočet, peníze, náklady, dolary";
+"settingsPlaceWordsCostLimit" = "výdaje, rozpočet, peníze, náklady, dolary, limit, strop, maximum";
 "settingsPlaceWordsCrewLabels" = "názvy modelů, zkratky úkolů, krátké názvy, animace pomocníků";
 "settingsPlaceWordsDiagnostics" = "hlášení o pádech, logy, soukromí, sdílení";
 "settingsPlaceWordsDictation" = "hlas, řeč, mikrofon, mluvit";

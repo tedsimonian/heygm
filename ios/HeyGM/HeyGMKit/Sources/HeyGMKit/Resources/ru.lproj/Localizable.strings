@@ -8217,7 +8217,7 @@
 "settingsLiveVoiceWhyBedrockAddress" = "Ваш вход в Amazon Bedrock использует собственный адрес вашей организации, через который Nova Sonic не работает.";
 "settingsLiveVoiceWhyKeyOnly" = "Ваш ключ API Grok не включает Grok Voice.";
 "settingsLiveVoiceWhyNoProfile" = "Ваш вход в Amazon Bedrock использует ключ Bedrock, а Nova Sonic принимает только профиль AWS.";
-"settingsLiveVoiceWhyNoStorage" = "Этот компьютер не может хранить ключи, поэтому ключ Gemini здесь добавить нельзя.";
+"settingsLiveVoiceWhyNoStorage" = "HeyGM не может хранить здесь ключи, поэтому ключ Gemini добавить нельзя.";
 "settingsLiveVoiceWhyOpenaiAddress" = "Ваше подключение к OpenAI указывает не на адрес %1$@, а на другой.";
 "settingsLiveVoiceWhyOpenaiCommand" = "Ваше подключение к OpenAI получает ключ через команду, а этим голосам нужен сохранённый ключ.";
 "settingsLiveVoiceWhyOpenaiNoKey" = "У вашего подключения к OpenAI нет ключа.";
@@ -8348,7 +8348,7 @@
 "settingsPlaceWordsCommunityDiscord" = "чат, вопросы, помощь";
 "settingsPlaceWordsCommunityGitHub" = "звезда, открытый код, репозиторий";
 "settingsPlaceWordsCommunityX" = "твиттер, новости, подписаться";
-"settingsPlaceWordsCostLimit" = "расходы, бюджет, деньги, стоимость, доллары";
+"settingsPlaceWordsCostLimit" = "расходы, бюджет, деньги, стоимость, доллары, лимит, предел, максимум";
 "settingsPlaceWordsCrewLabels" = "названия моделей, номера задач, краткие названия, анимация помощников";
 "settingsPlaceWordsDiagnostics" = "отчёты о сбоях, журналы, конфиденциальность, отправка";
 "settingsPlaceWordsDictation" = "голос, речь, микрофон, говорить";

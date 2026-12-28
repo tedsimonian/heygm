@@ -9069,7 +9069,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">你的 Amazon Bedrock 登入使用的是你所屬組織自己的位址，該位址不提供 Nova Sonic。</string>
     <string name="settingsLiveVoiceWhyKeyOnly">你的 Grok API 金鑰不包含 Grok Voice。</string>
     <string name="settingsLiveVoiceWhyNoProfile">你的 Amazon Bedrock 登入使用的是 Bedrock 金鑰，而 Nova Sonic 只接受 AWS 設定檔。</string>
-    <string name="settingsLiveVoiceWhyNoStorage">這台電腦無法保存金鑰，因此不能在這裡新增 Gemini 金鑰。</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM 無法在這裡保存金鑰，因此不能新增 Gemini 金鑰。</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">你的 OpenAI 連線指向的不是 %1$s，而是其他位址。</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">你的 OpenAI 連線透過指令取得金鑰，而這些聲音需要已儲存的金鑰。</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">你的 OpenAI 連線沒有金鑰。</string>
@@ -9215,7 +9215,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">聊天, 提問, 說明</string>
     <string name="settingsPlaceWordsCommunityGitHub">點星, 開源, 儲存庫</string>
     <string name="settingsPlaceWordsCommunityX">twitter, 推特, 消息, 追蹤</string>
-    <string name="settingsPlaceWordsCostLimit">花費, 預算, 錢, 費用, 美元</string>
+    <string name="settingsPlaceWordsCostLimit">花費, 預算, 錢, 費用, 美元, 上限, 限制, 限額</string>
     <string name="settingsPlaceWordsCrewLabels">模型名稱, 任務編號, 簡短標題, 助手動畫</string>
     <string name="settingsPlaceWordsDiagnostics">當機報告, 記錄, 隱私, 分享</string>
     <string name="settingsPlaceWordsDictation">語音, 說話, 麥克風, 聽寫</string>

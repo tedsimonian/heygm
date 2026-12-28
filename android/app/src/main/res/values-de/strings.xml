@@ -9352,7 +9352,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Deine Amazon-Bedrock-Anmeldung verwendet die eigene Adresse deiner Organisation, über die Nova Sonic nicht läuft.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Dein Grok-API-Schlüssel umfasst Grok Voice nicht.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Deine Amazon-Bedrock-Anmeldung verwendet einen Bedrock-Schlüssel, und Nova Sonic nimmt nur ein AWS-Profil.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Dieser Computer kann keinen Schlüssel aufbewahren, deshalb lässt sich hier kein Gemini-Schlüssel hinzufügen.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM kann hier keinen Schlüssel aufbewahren, deshalb lässt sich kein Gemini-Schlüssel hinzufügen.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Deine OpenAI-Verbindung zeigt auf eine andere Adresse als %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Deine OpenAI-Verbindung holt ihren Schlüssel über einen Befehl, und diese Stimmen brauchen einen gespeicherten Schlüssel.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">Deine OpenAI-Verbindung hat keinen Schlüssel.</string>
@@ -9503,7 +9503,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">Chat, Fragen, Hilfe</string>
     <string name="settingsPlaceWordsCommunityGitHub">Stern, Open Source, Repository</string>
     <string name="settingsPlaceWordsCommunityX">Twitter, Neuigkeiten, folgen</string>
-    <string name="settingsPlaceWordsCostLimit">Ausgaben, Budget, Geld, Kosten, Dollar</string>
+    <string name="settingsPlaceWordsCostLimit">Ausgaben, Budget, Geld, Kosten, Dollar, Limit, Grenze, Kostenlimit, Obergrenze, Maximum</string>
     <string name="settingsPlaceWordsCrewLabels">Modellnamen, Aufgabenkürzel, Kurztitel, Helfer-Animation</string>
     <string name="settingsPlaceWordsDiagnostics">Absturzberichte, Protokolle, Datenschutz, Teilen</string>
     <string name="settingsPlaceWordsDictation">Stimme, Sprache, Mikrofon, sprechen</string>

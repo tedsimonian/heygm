@@ -8217,7 +8217,7 @@
 "settingsLiveVoiceWhyBedrockAddress" = "Votre connexion Amazon Bedrock utilise l’adresse propre à votre organisation, qui ne propose pas Nova Sonic.";
 "settingsLiveVoiceWhyKeyOnly" = "Votre clé API Grok n’inclut pas Grok Voice.";
 "settingsLiveVoiceWhyNoProfile" = "Votre connexion Amazon Bedrock utilise une clé Bedrock, et Nova Sonic n’accepte qu’un profil AWS.";
-"settingsLiveVoiceWhyNoStorage" = "Cet ordinateur ne peut pas garder de clé, aucune clé Gemini ne peut donc être ajoutée ici.";
+"settingsLiveVoiceWhyNoStorage" = "HeyGM ne peut pas garder de clé ici, aucune clé Gemini ne peut donc être ajoutée.";
 "settingsLiveVoiceWhyOpenaiAddress" = "Votre connexion OpenAI pointe vers une autre adresse que %1$@.";
 "settingsLiveVoiceWhyOpenaiCommand" = "Votre connexion OpenAI obtient sa clé par une commande, et ces voix demandent une clé enregistrée.";
 "settingsLiveVoiceWhyOpenaiNoKey" = "Votre connexion OpenAI n’a pas de clé.";
@@ -8348,7 +8348,7 @@
 "settingsPlaceWordsCommunityDiscord" = "discussion, questions, aide";
 "settingsPlaceWordsCommunityGitHub" = "étoile, open source, dépôt";
 "settingsPlaceWordsCommunityX" = "twitter, actualité, suivre";
-"settingsPlaceWordsCostLimit" = "dépenses, budget, argent, coût, dollars";
+"settingsPlaceWordsCostLimit" = "dépenses, budget, argent, coût, dollars, limite, plafond, maximum";
 "settingsPlaceWordsCrewLabels" = "noms de modèle, clés de tâche, titres courts, animation des assistants";
 "settingsPlaceWordsDiagnostics" = "rapports de plantage, journaux, confidentialité, partage";
 "settingsPlaceWordsDictation" = "voix, parole, micro, parler";

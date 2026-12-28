@@ -9918,7 +9918,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Vaše přihlášení k Amazon Bedrock používá vlastní adresu vaší organizace, přes kterou Nova Sonic nefunguje.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Váš klíč API pro Grok nezahrnuje Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Vaše přihlášení k Amazon Bedrock používá klíč Bedrock, ale Nova Sonic přijímá jen profil AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Tento počítač nedokáže uchovat klíč, takže sem nelze přidat žádný klíč Gemini.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM tady nedokáže uchovat klíč, takže nelze přidat žádný klíč Gemini.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Vaše připojení k OpenAI vede na jinou adresu než %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Vaše připojení k OpenAI získává klíč z příkazu, ale tyto hlasy potřebují uložený klíč.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">Vaše připojení k OpenAI nemá klíč.</string>
@@ -10079,7 +10079,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">chat, otázky, pomoc</string>
     <string name="settingsPlaceWordsCommunityGitHub">hvězdička, open source, repozitář</string>
     <string name="settingsPlaceWordsCommunityX">twitter, novinky, sledovat</string>
-    <string name="settingsPlaceWordsCostLimit">výdaje, rozpočet, peníze, náklady, dolary</string>
+    <string name="settingsPlaceWordsCostLimit">výdaje, rozpočet, peníze, náklady, dolary, limit, strop, maximum</string>
     <string name="settingsPlaceWordsCrewLabels">názvy modelů, zkratky úkolů, krátké názvy, animace pomocníků</string>
     <string name="settingsPlaceWordsDiagnostics">hlášení o pádech, logy, soukromí, sdílení</string>
     <string name="settingsPlaceWordsDictation">hlas, řeč, mikrofon, mluvit</string>

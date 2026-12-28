@@ -9635,7 +9635,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Votre connexion Amazon Bedrock utilise l’adresse propre à votre organisation, qui ne propose pas Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Votre clé API Grok n’inclut pas Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Votre connexion Amazon Bedrock utilise une clé Bedrock, et Nova Sonic n’accepte qu’un profil AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Cet ordinateur ne peut pas garder de clé, aucune clé Gemini ne peut donc être ajoutée ici.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM ne peut pas garder de clé ici, aucune clé Gemini ne peut donc être ajoutée.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Votre connexion OpenAI pointe vers une autre adresse que %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Votre connexion OpenAI obtient sa clé par une commande, et ces voix demandent une clé enregistrée.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">Votre connexion OpenAI n’a pas de clé.</string>
@@ -9791,7 +9791,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">discussion, questions, aide</string>
     <string name="settingsPlaceWordsCommunityGitHub">étoile, open source, dépôt</string>
     <string name="settingsPlaceWordsCommunityX">twitter, actualité, suivre</string>
-    <string name="settingsPlaceWordsCostLimit">dépenses, budget, argent, coût, dollars</string>
+    <string name="settingsPlaceWordsCostLimit">dépenses, budget, argent, coût, dollars, limite, plafond, maximum</string>
     <string name="settingsPlaceWordsCrewLabels">noms de modèle, clés de tâche, titres courts, animation des assistants</string>
     <string name="settingsPlaceWordsDiagnostics">rapports de plantage, journaux, confidentialité, partage</string>
     <string name="settingsPlaceWordsDictation">voix, parole, micro, parler</string>

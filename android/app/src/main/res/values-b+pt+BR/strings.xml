@@ -9635,7 +9635,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Seu login do Amazon Bedrock usa o endereço próprio da sua organização, que não oferece o Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Sua chave de API do Grok não inclui o Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Seu login do Amazon Bedrock usa uma chave do Bedrock, e o Nova Sonic só aceita um perfil da AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Este computador não consegue guardar chaves, então nenhuma chave do Gemini pode ser adicionada aqui.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">O HeyGM não consegue guardar chaves aqui, então nenhuma chave do Gemini pode ser adicionada.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Sua conexão com a OpenAI aponta para um endereço diferente de %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Sua conexão com a OpenAI obtém a chave de um comando, e estas vozes precisam de uma chave salva.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">Sua conexão com a OpenAI não tem chave.</string>
@@ -9791,7 +9791,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">chat, perguntas, ajuda</string>
     <string name="settingsPlaceWordsCommunityGitHub">estrela, código aberto, repositório</string>
     <string name="settingsPlaceWordsCommunityX">twitter, novidades, seguir</string>
-    <string name="settingsPlaceWordsCostLimit">gastos, orçamento, dinheiro, custo, dólares</string>
+    <string name="settingsPlaceWordsCostLimit">gastos, orçamento, dinheiro, custo, dólares, limite, teto, máximo</string>
     <string name="settingsPlaceWordsCrewLabels">nomes de modelo, chaves de tarefa, títulos curtos, animação dos ajudantes</string>
     <string name="settingsPlaceWordsDiagnostics">relatórios de falhas, registros, privacidade, compartilhar</string>
     <string name="settingsPlaceWordsDictation">voz, fala, microfone, falar</string>

@@ -9069,7 +9069,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Đăng nhập Amazon Bedrock của bạn dùng địa chỉ riêng của tổ chức bạn, nơi không có Nova Sonic.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Khóa API Grok của bạn không bao gồm Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Đăng nhập Amazon Bedrock của bạn dùng khóa Bedrock, còn Nova Sonic chỉ nhận hồ sơ AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Máy tính này không thể giữ khóa, nên không thể thêm khóa Gemini ở đây.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM không thể giữ khóa ở đây, nên không thể thêm khóa Gemini.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Kết nối OpenAI của bạn trỏ đến một địa chỉ khác %1$s.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Kết nối OpenAI của bạn lấy khóa từ một lệnh, còn các giọng này cần một khóa đã lưu.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">Kết nối OpenAI của bạn không có khóa.</string>
@@ -9215,7 +9215,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">trò chuyện, câu hỏi, trợ giúp</string>
     <string name="settingsPlaceWordsCommunityGitHub">sao, mã nguồn mở, kho mã</string>
     <string name="settingsPlaceWordsCommunityX">twitter, tin tức, theo dõi</string>
-    <string name="settingsPlaceWordsCostLimit">chi tiêu, ngân sách, tiền, chi phí, đô la</string>
+    <string name="settingsPlaceWordsCostLimit">chi tiêu, ngân sách, tiền, chi phí, đô la, giới hạn, hạn mức, tối đa</string>
     <string name="settingsPlaceWordsCrewLabels">tên mô hình, mã tác vụ, tiêu đề ngắn, hình động các trợ thủ</string>
     <string name="settingsPlaceWordsDiagnostics">báo cáo sự cố, nhật ký, quyền riêng tư, chia sẻ</string>
     <string name="settingsPlaceWordsDictation">giọng nói, lời nói, micrô, nói</string>

@@ -9918,7 +9918,7 @@
     <string name="settingsLiveVoiceWhyBedrockAddress">Ваш вход в Amazon Bedrock использует собственный адрес вашей организации, через который Nova Sonic не работает.</string>
     <string name="settingsLiveVoiceWhyKeyOnly">Ваш ключ API Grok не включает Grok Voice.</string>
     <string name="settingsLiveVoiceWhyNoProfile">Ваш вход в Amazon Bedrock использует ключ Bedrock, а Nova Sonic принимает только профиль AWS.</string>
-    <string name="settingsLiveVoiceWhyNoStorage">Этот компьютер не может хранить ключи, поэтому ключ Gemini здесь добавить нельзя.</string>
+    <string name="settingsLiveVoiceWhyNoStorage">HeyGM не может хранить здесь ключи, поэтому ключ Gemini добавить нельзя.</string>
     <string name="settingsLiveVoiceWhyOpenaiAddress">Ваше подключение к OpenAI указывает не на адрес %1$s, а на другой.</string>
     <string name="settingsLiveVoiceWhyOpenaiCommand">Ваше подключение к OpenAI получает ключ через команду, а этим голосам нужен сохранённый ключ.</string>
     <string name="settingsLiveVoiceWhyOpenaiNoKey">У вашего подключения к OpenAI нет ключа.</string>
@@ -10079,7 +10079,7 @@
     <string name="settingsPlaceWordsCommunityDiscord">чат, вопросы, помощь</string>
     <string name="settingsPlaceWordsCommunityGitHub">звезда, открытый код, репозиторий</string>
     <string name="settingsPlaceWordsCommunityX">твиттер, новости, подписаться</string>
-    <string name="settingsPlaceWordsCostLimit">расходы, бюджет, деньги, стоимость, доллары</string>
+    <string name="settingsPlaceWordsCostLimit">расходы, бюджет, деньги, стоимость, доллары, лимит, предел, максимум</string>
     <string name="settingsPlaceWordsCrewLabels">названия моделей, номера задач, краткие названия, анимация помощников</string>
     <string name="settingsPlaceWordsDiagnostics">отчёты о сбоях, журналы, конфиденциальность, отправка</string>
     <string name="settingsPlaceWordsDictation">голос, речь, микрофон, говорить</string>
