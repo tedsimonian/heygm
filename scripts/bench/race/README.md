@@ -250,6 +250,22 @@ The "not fun" guide came closest: it had more points in both rounds, because it 
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
 
+### 2026-12-28, the console guide (`game-consoles`), with and without
+
+An AI that had not seen the guide wrote three jobs from beginners, with ten hidden marks each: a Godot game for Switch and PS5, a Unity game for Xbox and then PS5, and a finished Unreal game that must pass its first console check. The guide was frozen first. Claude Sonnet answered each job three times a side, both sides free to search the web. Two Claude Opus judges a job did not know the sides and had the letters swapped.
+
+| Job, three runs a side, two judges | Plain AI, of 60 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Can Godot get there | 56 | 58 | 2 to 4 | 64 | 53 |
+| Getting into Xbox and PS5 | 56 | 54 | 5 to 1 | 98 | 73 |
+| Preparing for the check | 47 | 50 | 2 to 4 | 95 | 69 |
+| Together, of 180 | 159 | 162 | 9 to 9 | 256 | 195 |
+
+**Equal answers for 24% fewer tokens, so it passes.** The saving is in looking things up: 143 tool calls against 260. It does not make the answers better. The guide lost the Unity job: its answers gave the console too late a place in the plan and said "I found no fee" where plain AI said joining is free.
+After the race two facts were added to its Xbox page, that the forms ask for a registered business and that both Series models count. They are not raced.
+
+What this does not show: answers in words, not a game put on a console; one kind of AI; the guide handed over, not opened by HeyGM; and the one line in the GM's guide and the skill's entry in each helper's list, which every job pays for whether or not it is about consoles. Money could not be read, only tokens. The saving shrinks as the facts age: they were read on 26 December 2026 and need reading again. Tokens are thousands above an empty helper's, for three runs.
+
 ### 2026-12-28, nineteen copied game skills, with and without
 
 The skills were copied from gamedev-craft (MIT, by Nemanja Dragun), and ten of them held rules HeyGM had added. An AI that had not read a skill wrote the jobs for its topic: small browser games to build or repair, with ten hidden marks each. Claude Sonnet did every job twice, once plain and once told to open the skill first, which is kinder than the app, where the GM may not name it. Claude Opus judged without knowing the sides. The pass marks were written before any run. A skill went to round two with more points than plain AI, if it did not lose both votes. To stay it then needed three votes of four and 10% more points for at most 10% more tokens, or 20% more points at a higher cost.

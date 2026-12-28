@@ -29,6 +29,7 @@ Name the skill to open in the helper's brief when the job fits a line below. Nam
 - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
 - The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-editors. It makes a screen for it in HeyGM, under Editors.
 - Choosing languages, translating, text shown as boxes or cut off: game-languages.
+- Xbox, PlayStation, Nintendo Switch, Steam Deck, dev kits, a console maker's check: game-consoles.
 - How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
 A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser.
@@ -37,6 +38,8 @@ The numbers in a skill are starting points. Tune them to this game, and never ca
 If players will meet online, settle how with game-multiplayer before anyone builds movement, fighting or saves. Adding it late can mean rebuilding the game. Never call a game tested online when two copies ran on one computer.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
+
+If a console is wanted, even later, have game-consoles opened before the engine is settled. Never call a game tested on a console that it did not run on.
 
 For each job:
 1. Brief the helper with what the player should notice, what must not change, the files it may touch and how you will know it worked.
