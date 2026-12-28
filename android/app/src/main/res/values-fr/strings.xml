@@ -2122,6 +2122,20 @@
     <string name="correctionOfferUntilMerges">Elle s’applique dès maintenant et reste jusqu’à la fusion de %1$s, puis l’app la retire.</string>
     <string name="correctionOfferYourCorrection">Votre correction</string>
     <string name="crewAPart">Une partie</string>
+    <string name="crewAreaAsk">Demander %1$s à votre GM</string>
+    <string name="crewAreaAskDraft">Commencer par %1$s :</string>
+    <string name="crewAreaEmpty">Personne ne travaille encore ici. J\'enverrai un assistant quand votre jeu en aura besoin.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s assistant</item>
+        <item quantity="many">%2$s, %1$s assistants</item>
+        <item quantity="other">%2$s, %1$s assistants</item>
+    </plurals>
+    <string name="crewAreaResting">Personne ne travaille ici en ce moment. Les assistants sont en pause.</string>
+    <string name="crewComputerAway">Je n\'arrive pas à le joindre pour l\'instant. Ses assistants attendent son retour.</string>
+    <string name="crewComputerAwayEmpty">Je n\'arrive pas à le joindre pour l\'instant. Rien n\'y tournait.</string>
+    <string name="crewComputerReady">Il est allumé et prêt. Je lui donnerai une tâche dès qu\'il y en aura une.</string>
+    <string name="crewFamilyBuild">Développement</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Revue : %1$s</string>
     <string name="crewLabels">Étiquettes des assistants</string>
@@ -2130,16 +2144,26 @@
     <string name="crewOrbitLabel">Assistants – %2$s au travail, %1$s au repos</string>
     <string name="crewOutOfReach">Hors de portée</string>
     <string name="crewPartsCount">%1$s terminées, %2$s en cours, %3$s en attente</string>
+    <string name="crewPlaceAnimation">Animation</string>
     <string name="crewPlaceArt">Art</string>
     <string name="crewPlaceCode">Code</string>
+    <string name="crewPlaceDesign">Game design</string>
     <string name="crewPlaceLevels">Niveaux</string>
+    <string name="crewPlaceRelease">Sortie</string>
     <string name="crewPlaceSound">Son</string>
     <string name="crewPlaceStory">Histoire</string>
     <string name="crewPlaceTests">Tests</string>
+    <string name="crewPlaceUi">Interface</string>
     <string name="crewPreviousComputers">Ordinateurs précédents</string>
     <string name="crewPreviousProjects">Projets précédents</string>
     <string name="crewProgramsAndParts">Programmes et leurs parties</string>
     <string name="crewProjectGroups">Groupes de projets</string>
+    <string name="crewResting">Au repos</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Afficher %1$s</item>
+        <item quantity="many">Tout afficher (%1$s)</item>
+        <item quantity="other">Tout afficher (%1$s)</item>
+    </plurals>
     <string name="crewStateIdle">Au repos</string>
     <string name="crewStateWorking">Au travail</string>
     <string name="crewSummaryAnotherTask">une autre tâche</string>
@@ -10982,6 +11006,7 @@
     <string name="settingsUsageWeek">Les 7 derniers jours</string>
     <string name="settingsUsageWeekAbout">ces 7 derniers jours, environ.</string>
     <string name="settingsUsageWeekBefore">ces 7 derniers jours, environ. Les 7 jours d’avant : %1$s.</string>
+    <string name="settingsUsageWeekNone">Rien ces 7 derniers jours. Ce qu’utilisent le GM et les assistants s’affichera ici.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Votre conversation</string>
     <string name="settingsUsageWhereHeading">Où c’est allé</string>

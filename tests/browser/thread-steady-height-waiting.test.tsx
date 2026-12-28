@@ -86,7 +86,7 @@ test("a crewmate card's height never goes down from the waiting line to working 
   const field = inShown("[data-card-reply] textarea");
   await userEvent.click(field);
   await userEvent.fill(field, "can the owners sit beside each step?");
-  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: "Send", exact: true }));
   const list = () => inShown("[data-card-thread] [data-thread-messages]");
   await expect.poll(() => list().querySelector("[data-thread-waiting]")).not.toBeNull();
   // Reading, not typing: the field's focus is no part of what moves the card.

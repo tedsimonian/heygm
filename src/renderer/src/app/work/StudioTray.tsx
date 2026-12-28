@@ -3,11 +3,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { feedRelativeAge } from "@shared/relativeAge";
 import type { TaskView } from "@shared/tasks";
 import { type ReactNode, useEffect, useRef } from "react";
+import { helperTitle } from "../../character/cartridge/helperOf";
+import { jobPlaceName } from "../../character/cartridge/paint";
 import { jobPlaceOf } from "../../character/cartridge/places";
 import { Button, IconButton } from "../../design";
 import { useMinute } from "../../design/core/useMinute";
 import { useShellStore } from "../store";
-import { areaWord } from "./areaWords";
 import { openTray, openWork, type TrayKind } from "./studio";
 import { areasOf, sinceOf } from "./studioCount";
 
@@ -147,21 +148,21 @@ export function StudioTray({
               <OpenRow
                 key={area}
                 tone="work"
-                title={areaWord(area)}
+                title={jobPlaceName(area)}
                 end={String(count)}
                 onClick={() => openWork(area)}
               />
             ))
           ) : (
-            rows.map(({ task, area }) => (
+            rows.map(({ task }) => (
               <OpenRow
                 key={task.id}
                 tone={rests.has(task.id) ? "rest" : "work"}
                 title={task.title}
                 small={
                   rests.has(task.id)
-                    ? `${areaWord(area)} · ${m.shellWorkResting()}`
-                    : areaWord(area)
+                    ? `${helperTitle(task)} · ${m.shellWorkResting()}`
+                    : helperTitle(task)
                 }
                 end={feedRelativeAge(sinceOf(task), now)}
                 onClick={leave(() => openRecord(task.id))}

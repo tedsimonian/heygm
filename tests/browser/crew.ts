@@ -13,15 +13,16 @@ export function nearCrew(): HTMLCanvasElement {
   return near;
 }
 
-/** How many crewmates' cartridges are on the table or on their way to it, once it is painted. */
+/** How many crewmates are on the table or on their way to it, those a place only counts included, once it is painted. */
 export async function crewOnTable(): Promise<number> {
   await expect
     .poll(() => document.querySelector("canvas[data-cartridges]") !== null, {
       message: "The crew's table is not painted yet",
     })
     .toBe(true);
-  const said = nearCrew().dataset.cartridges ?? "";
-  return said.split(" ").filter((one) => one && !one.endsWith(":finished")).length;
+  const { cartridges = "", piled = "" } = nearCrew().dataset;
+  const shown = cartridges.split(" ").filter((one) => one && !one.endsWith(":finished")).length;
+  return piled.split(" ").reduce((sum, place) => sum + Number(place.split(":").at(-1) ?? 0), shown);
 }
 
 /** The first mate's character canvases, hidden ones included. */

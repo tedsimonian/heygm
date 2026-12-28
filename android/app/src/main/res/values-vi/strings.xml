@@ -1954,6 +1954,18 @@
     <string name="correctionOfferUntilMerges">Chỉ dẫn áp dụng ngay và được giữ đến khi %1$s được gộp, lúc đó ứng dụng sẽ ngừng dùng nó.</string>
     <string name="correctionOfferYourCorrection">Chỉnh sửa của bạn</string>
     <string name="crewAPart">Một phần</string>
+    <string name="crewAreaAsk">Nhờ GM làm %1$s</string>
+    <string name="crewAreaAskDraft">Bắt đầu với %1$s:</string>
+    <string name="crewAreaEmpty">Chưa có ai làm việc ở đây. Tôi sẽ cử người giúp khi trò chơi của bạn cần.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="other">%2$s, %1$s người giúp</item>
+    </plurals>
+    <string name="crewAreaResting">Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.</string>
+    <string name="crewComputerAway">Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.</string>
+    <string name="crewComputerAwayEmpty">Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.</string>
+    <string name="crewComputerReady">Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.</string>
+    <string name="crewFamilyBuild">Phát triển</string>
+    <string name="crewFamilyDesign">Thiết kế</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">Rà soát: %1$s</string>
     <string name="crewLabels">Nhãn các trợ thủ</string>
@@ -1962,16 +1974,24 @@
     <string name="crewOrbitLabel">Các trợ thủ - %2$s đang làm, %1$s đang nghỉ</string>
     <string name="crewOutOfReach">Ngoài tầm với</string>
     <string name="crewPartsCount">%1$s đã xong, %2$s đang chạy, %3$s đang chờ</string>
+    <string name="crewPlaceAnimation">Hoạt ảnh</string>
     <string name="crewPlaceArt">Hình ảnh</string>
     <string name="crewPlaceCode">Mã</string>
+    <string name="crewPlaceDesign">Thiết kế game</string>
     <string name="crewPlaceLevels">Màn chơi</string>
+    <string name="crewPlaceRelease">Phát hành</string>
     <string name="crewPlaceSound">Âm thanh</string>
     <string name="crewPlaceStory">Cốt truyện</string>
     <string name="crewPlaceTests">Kiểm thử</string>
+    <string name="crewPlaceUi">Giao diện</string>
     <string name="crewPreviousComputers">Các máy tính trước</string>
     <string name="crewPreviousProjects">Các dự án trước</string>
     <string name="crewProgramsAndParts">Các chương trình và các phần của chúng</string>
     <string name="crewProjectGroups">Các nhóm dự án</string>
+    <string name="crewResting">Đang nghỉ</string>
+    <plurals name="crewShowAll">
+        <item quantity="other">Hiện tất cả %1$s</item>
+    </plurals>
     <string name="crewStateIdle">Đang nghỉ</string>
     <string name="crewStateWorking">Đang làm</string>
     <string name="crewSummaryAnotherTask">một tác vụ khác</string>
@@ -10360,6 +10380,7 @@
     <string name="settingsUsageWeek">7 ngày qua</string>
     <string name="settingsUsageWeekAbout">trong 7 ngày qua, ước chừng.</string>
     <string name="settingsUsageWeekBefore">trong 7 ngày qua, ước chừng. 7 ngày trước đó: %1$s.</string>
+    <string name="settingsUsageWeekNone">Không có gì trong 7 ngày qua. Những gì GM và trợ thủ dùng sẽ hiện ở đây.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Cuộc trò chuyện của bạn</string>
     <string name="settingsUsageWhereHeading">Phân bổ công việc</string>

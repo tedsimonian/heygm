@@ -21,6 +21,14 @@ describe("a long card's first look", () => {
     expect(more).toContain("Checked");
   });
 
+  it("keeps what the person must do after a yes in sight, under the fold", () => {
+    const strip = (who: string) =>
+      `<div data-inf-after-merge="end"><p data-inf-after-merge-lead="${who}">After</p></div>`;
+    const lead = `<h3>Why</h3><p>${words(30)}</p>`;
+    expect(fold(`${lead}${rest}${strip("captain")}`)[1]).toMatch(/<\/details><div data-inf-after/);
+    expect(fold(`${lead}${rest}${strip("crew")}`)[1]).toMatch(/<\/div><\/details>$/);
+  });
+
   it("leaves a short rest open", () => {
     expect(fold(`<p>${words(40)}</p><h3>More</h3><p>${words(20)}</p>`)).toHaveLength(1);
   });

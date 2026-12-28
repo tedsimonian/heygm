@@ -84,7 +84,13 @@ export function UsageGlance({
   const { value: tools } = useUsageTools(WEEK);
   const { canAsk, act } = useAdvice(onTaskTools);
   const [by, setBy] = useState<Breakdown>("game");
-  if (!week || week.total.records === 0) return null;
+  if (!week) return null;
+  if (week.total.records === 0)
+    return (
+      <p className="fm-usage-muted" data-usage-glance="none">
+        {m.settingsUsageWeekNone()}
+      </p>
+    );
   // Work nothing priced has tokens and no dollars.
   const unit = usageValue(week.total, wanted) === null ? "tokens" : wanted;
   const total = usageValue(week.total, unit) ?? 0;

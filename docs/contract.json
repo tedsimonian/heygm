@@ -107147,6 +107147,9 @@
                     ]
                   }
                 },
+                "area": {
+                  "type": "string"
+                },
                 "createdAt": {
                   "type": "number"
                 },
@@ -109814,6 +109817,9 @@
               ]
             }
           },
+          "area": {
+            "type": "string"
+          },
           "createdAt": {
             "type": "number"
           },
@@ -112385,6 +112391,9 @@
                     ]
                   }
                 },
+                "area": {
+                  "type": "string"
+                },
                 "createdAt": {
                   "type": "number"
                 },
@@ -114931,6 +114940,9 @@
                       "by"
                     ]
                   }
+                },
+                "area": {
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "number"
@@ -123411,6 +123423,9 @@
                 ]
               }
             },
+            "area": {
+              "type": "string"
+            },
             "createdAt": {
               "type": "number"
             },
@@ -125979,6 +125994,9 @@
                   "by"
                 ]
               }
+            },
+            "area": {
+              "type": "string"
             },
             "createdAt": {
               "type": "number"
@@ -128577,6 +128595,9 @@
                       "by"
                     ]
                   }
+                },
+                "area": {
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "number"
@@ -184306,6 +184327,9 @@
                             "reproduce"
                           ]
                         },
+                        "area": {
+                          "type": "string"
+                        },
                         "when": {
                           "type": "object",
                           "properties": {
@@ -213763,6 +213787,9 @@
                     ]
                   }
                 },
+                "area": {
+                  "type": "string"
+                },
                 "createdAt": {
                   "type": "number"
                 },
@@ -216380,6 +216407,9 @@
                       "by"
                     ]
                   }
+                },
+                "area": {
+                  "type": "string"
                 },
                 "createdAt": {
                   "type": "number"

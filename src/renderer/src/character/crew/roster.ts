@@ -18,8 +18,8 @@ import {
 // and moves it when what is said here changes.
 
 export const HOME_COMPUTER = HOME_GROUP;
-/** Groups on one page, the GM's own included. */
-export const COMPUTERS_PER_PAGE = 6;
+/** Groups on one page, the GM's own included: as many as there are ports round its table (../cartridge/peers.ts). */
+export const COMPUTERS_PER_PAGE = 11;
 
 export type CrewStatus = "working" | "idle";
 /** Working that is only a wait: for the host's checks, for a job it left running, or for a batch. */
@@ -485,20 +485,24 @@ export class CrewRoster {
     return list;
   }
 
-  /** The groups on this page that hold anyone, the GM's own first; none while it is the only one. */
+  /** The groups on this page that hold anyone or are in reach, the GM's own first; none while it is the only one. */
   clusters(): CrewGroup[] {
     if (!this.multiple) return [];
     const holding = new Set([...this.crew.keys()].map((id) => this.groupOf(id)));
     const [home, ...others] = this.groups();
     const size = COMPUTERS_PER_PAGE - 1;
     const page = others.slice(this.page * size, (this.page + 1) * size);
-    return [...(home ? [home] : []), ...page.filter((group) => holding.has(group.id))];
+    // A computer in reach is plugged in even while nobody works on it.
+    const here = page.filter((group) => holding.has(group.id) || (!this.plan && group.reachable));
+    return [...(home ? [home] : []), ...here];
   }
 
-  /** The groups that show their name: those with crew, and none while the GM's own is alone. */
+  /** The groups that show their name: all but the GM's own while that is alone or empty. */
   labeled(): CrewGroup[] {
     const crewed = new Set(this.present().map((id) => this.groupOf(id)));
-    const named = this.clusters().filter((group) => crewed.has(group.id) && group.name);
+    const named = this.clusters().filter(
+      (group) => group.name && (group.id !== HOME_COMPUTER || crewed.has(group.id)),
+    );
     return named.some((group) => group.id !== HOME_COMPUTER) ? named : [];
   }
 }

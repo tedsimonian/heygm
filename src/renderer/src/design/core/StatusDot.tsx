@@ -50,8 +50,8 @@ export function StatusDot({
   const rest = useRestLabel(focusable && nativeTitle ? label : undefined, { fact: true });
   return (
     <span
-      role="img"
-      aria-label={label}
+      // With no words of its own, the row beside it says the same.
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       title={nativeTitle && !focusable ? label : undefined}
       tabIndex={focusable && nativeTitle ? 0 : undefined}
       {...(focusable ? rest : {})}

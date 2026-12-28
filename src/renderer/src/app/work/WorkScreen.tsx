@@ -4,16 +4,19 @@ import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import { feedRelativeAge } from "@shared/relativeAge";
 import type { TaskView } from "@shared/tasks";
+import { WORK_AREA_IDS, WORK_AREAS, WORK_FAMILIES, workAreaOf } from "@shared/workAreas";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { JOB_PLACES, type JobPlace, savedSteps } from "../../character/cartridge/places";
+import { helperTitle } from "../../character/cartridge/helperOf";
+import { familyName, jobPlaceName } from "../../character/cartridge/paint";
+import { type JobPlace, savedSteps } from "../../character/cartridge/places";
 import { Button } from "../../design";
+import { SelectGroup } from "../../design/core/SelectGroup";
 import { useMinute } from "../../design/core/useMinute";
 import { PlayWork } from "../../game/PlayWork";
 import { appReadExecutor } from "../../plugins/reads/appExecutor";
 import { runWindowCommand } from "../shellCommands";
 import { useShellStore } from "../store";
-import { areaWord } from "./areaWords";
 import { NotJoined } from "./NotJoined";
 import { OpenRow } from "./StudioTray";
 import { useStudio, useStudioCards, useWholeBoard } from "./studio";
@@ -62,22 +65,28 @@ export function WorkScreen() {
           <select
             aria-label={m.shellWorkArea()}
             value={area ?? ""}
-            onChange={(event) =>
-              setArea(JOB_PLACES.find((place) => place === event.target.value) ?? null)
-            }
+            onChange={(event) => setArea(workAreaOf(event.target.value) ?? null)}
           >
             <option value="">{m.shellWorkAllAreas()}</option>
-            {JOB_PLACES.map((place) => (
-              <option key={place} value={place}>
-                {areaWord(place)}
-              </option>
+            {WORK_FAMILIES.map((family) => (
+              <SelectGroup key={family} label={familyName(family)}>
+                {WORK_AREA_IDS.filter((place) => WORK_AREAS[place].family === family).map(
+                  (place) => (
+                    <option key={place} value={place}>
+                      {jobPlaceName(place)}
+                    </option>
+                  ),
+                )}
+              </SelectGroup>
             ))}
           </select>
         </header>
         {tasks !== null && shown.length === 0 && (
           <div className="fm-work-none" data-work-none="">
             <b>
-              {area === null ? m.shellWorkEmpty() : m.shellWorkEmptyArea({ area: areaWord(area) })}
+              {area === null
+                ? m.shellWorkEmpty()
+                : m.shellWorkEmptyArea({ area: jobPlaceName(area) })}
             </b>
             {area === null ? (
               <p>{m.shellWorkEmptyHow()}</p>
@@ -102,7 +111,7 @@ export function WorkScreen() {
                     <OpenRow
                       tone={SECTION[section].tone}
                       title={task.title}
-                      small={areaWord(row.area)}
+                      small={helperTitle(task)}
                       end={feedRelativeAge(sinceOf(task), now)}
                       aria-expanded={on}
                       onClick={() => setOpen(on ? null : task.id)}

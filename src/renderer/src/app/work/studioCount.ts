@@ -2,7 +2,8 @@ import { type Card, onStage } from "@shared/cards";
 import { countsAsWorking, nowGroupOf, workingLightOf } from "@shared/nowPanel";
 import { studioKindOf, waitsInFinished } from "@shared/studioCards";
 import { notJoined, type TaskView } from "@shared/tasks";
-import { JOB_PLACES, type JobPlace, jobPlaceOf } from "../../character/cartridge/places";
+import { WORK_AREA_IDS } from "@shared/workAreas";
+import { type JobPlace, jobPlaceOf } from "../../character/cartridge/places";
 
 /** The cards the three facts count, newest first in each (docs/renderer.md, "The three facts"). */
 export type StudioCards = { asks: Card[]; problems: Card[]; news: Card[] };
@@ -85,7 +86,7 @@ export const sinceOf = (task: Pick<TaskView, "closedAt" | "startedAt" | "created
 
 /** How many rows each area has, for the areas that have any, in the table's order. */
 export function areasOf(rows: readonly WorkRow[]): { area: JobPlace; count: number }[] {
-  return JOB_PLACES.map((area) => ({
+  return WORK_AREA_IDS.map((area) => ({
     area,
     count: rows.filter((row) => row.area === area).length,
   })).filter(({ count }) => count > 0);

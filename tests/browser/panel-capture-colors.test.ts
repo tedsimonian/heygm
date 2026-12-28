@@ -17,8 +17,8 @@ import colors from "../../src/renderer/src/design/tokens/colors.css?raw";
  * read its own base's colors, or the chosen theme on that theme's base.
  */
 
-const DARK_ACCENT = "#7fdcff";
-const LIGHT_ACCENT = "#0e8fd0";
+const DARK_ACCENT = "#7fd8b5";
+const LIGHT_ACCENT = "#0f6b4c";
 const DRACULA_ACCENT = "#bd93f9";
 // Part 2: a person's own theme, the trial's old green terminal, whose accent the app keeps as asked.
 const TERMINAL: SavedOwnTheme = {

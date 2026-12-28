@@ -10,6 +10,7 @@ export const STUDIO = {
   second: "How loud is the rain?",
   problem: "The rain helper has stopped",
   news: ["Wing sound is in", "Letters can get wet in rain"],
+  areas: ["art", "story"],
   working: ["Drawing the lamp shop", "Writing the ferry talk"],
   waiting: "Rain on wood",
   later: "A photo mode for the pier",
@@ -41,8 +42,18 @@ export function seedStudio(
     // Held until next month, so nothing starts by itself.
     const gate = { kind: "at-time" as const, until: now + 30 * 24 * 60 * MINUTE };
     for (const [index, title] of STUDIO.working.entries())
-      work({ id: `studio-working-${index}`, title, status: "running" });
-    work({ id: "studio-rain", title: "Rain is too slow on old laptops", status: "idle" });
+      work({
+        id: `studio-working-${index}`,
+        title,
+        shape: { kind: "implement", area: STUDIO.areas[index] },
+        status: "running",
+      });
+    work({
+      id: "studio-rain",
+      title: "Rain is too slow on old laptops",
+      shape: { kind: "implement", area: "code" },
+      status: "idle",
+    });
     work({ id: "studio-waiting", title: STUDIO.waiting, status: "queued", gate });
     work({
       id: "studio-later",
