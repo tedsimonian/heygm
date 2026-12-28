@@ -24,16 +24,18 @@ import { pressKey } from "./windowKeys";
 const ASK = "put the rain fix away";
 const RAIN = "Rain is too slow on old laptops";
 
-const rainEnds: Scenario =
-  () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+const rainEnds: Scenario = () => {
+  let settled = false;
+  return ({ body, isFirstmate, wantsStream, hasToolResults }) => {
     // Its helper reports, so nothing holds the job open; the other helpers go on.
     if (!isFirstmate)
       return body.includes("studio-rain/evidence")
         ? { text: "The rain runs smoothly." }
         : undefined;
-    if (!wantsStream || !wantsStream || !latestUserTail.includes(ASK)) return undefined;
-    if (hasToolResults) return { text: "The rain fix is done." };
+    // Read from the whole request: the helper's report can land after the ask.
+    if (!wantsStream || !body.includes(ASK)) return undefined;
+    if (settled) return hasToolResults ? { text: "The rain fix is done." } : undefined;
+    settled = true;
     return {
       calls: [
         {
@@ -49,6 +51,7 @@ const rainEnds: Scenario =
       ],
     };
   };
+};
 
 const held = (page: Page) => page.locator("canvas[data-case]").getAttribute("data-case");
 
