@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { openGamePath } from "../game/gamePathStore";
 import { CoveredCall } from "./CoveredCall";
@@ -115,9 +116,7 @@ function WindowControls() {
       </IconButton>
       <IconButton
         label={m.shellTopBarCloseWindow()}
-        // Ctrl+W closes the window where the app draws its own buttons (main/keyboard.ts).
-        keys="Ctrl+W"
-        aria-keyshortcuts="Control+W"
+        {...fixedKeys("CloseWindow")}
         onClick={() => control("close")}
       >
         {Ico.close}
