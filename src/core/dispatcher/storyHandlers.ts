@@ -31,6 +31,7 @@ export function storyHandlers(services: Pick<CoreServices, "story" | "settings">
     "inf:story:write": (ask, untitled) => story().write(ask, untitled),
     "inf:story:check": (pageId) => story().check(pageId),
     "inf:story:sort": (pageId) => story().sort(pageId),
+    "inf:story:taste": (ask) => story().taste(ask),
     "inf:story:on-purpose": ({ projectId, said }) => {
       story().sayOnPurpose(projectId, said);
       return { ok: true };

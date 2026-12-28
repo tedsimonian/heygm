@@ -373600,6 +373600,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Approved`;
   }
+  function storyStateApprovedAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معتمدة، مع اقتراح جديد`;
+      case "cs":
+        return `Schváleno, s novým návrhem`;
+      case "de":
+        return `Freigegeben, mit neuem Vorschlag`;
+      case "es":
+        return `Aprobada, con una sugerencia nueva`;
+      case "fr":
+        return `Approuvée, avec une nouvelle suggestion`;
+      case "ja":
+        return `承認済み、新しい提案あり`;
+      case "ko":
+        return `승인됨, 새 제안 있음`;
+      case "pl":
+        return `Zatwierdzona, z nową propozycją`;
+      case "pt-BR":
+        return `Aprovada, com uma nova sugestão`;
+      case "ru":
+        return `Одобрено, есть новое предложение`;
+      case "vi":
+        return `Đã duyệt, có gợi ý mới`;
+      case "zh-Hans":
+        return `已批准，有新建议`;
+      case "zh-Hant":
+        return `已核准，有新建議`;
+      case "en-XA":
+        return `[Åþþŕöṽéð, ŵîţĥ á ñéŵ šûĝĝéšţîöñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Approved, with a new suggestion‬`;
+    }
+    return `Approved, with a new suggestion`;
+  }
   function storyStateChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -373914,6 +373949,677 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What happens‬`;
     }
     return `What happens`;
+  }
+  function storyTasteAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرّب لحظة أخرى`;
+      case "cs":
+        return `Zkusit jiný okamžik`;
+      case "de":
+        return `Einen anderen Moment probieren`;
+      case "es":
+        return `Probar con otro momento`;
+      case "fr":
+        return `Essayer un autre moment`;
+      case "ja":
+        return `別の場面で試す`;
+      case "ko":
+        return `다른 장면으로 해 보기`;
+      case "pl":
+        return `Spróbuj z inną chwilą`;
+      case "pt-BR":
+        return `Tentar outro momento`;
+      case "ru":
+        return `Попробовать другой момент`;
+      case "vi":
+        return `Thử một khoảnh khắc khác`;
+      case "zh-Hans":
+        return `换一个片段再试`;
+      case "zh-Hant":
+        return `換一個片段再試`;
+      case "en-XA":
+        return `[Ţŕý áñöţĥéŕ ɱöɱéñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Try another moment‬`;
+    }
+    return `Try another moment`;
+  }
+  function storyTasteBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتب كل ذكاء اصطناعي تحدده اللحظة القصيرة نفسها. تقرأ النصوص بلا أسماء، وتختار ما يعجبك، ثم ترى من كتبه.`;
+      case "cs":
+        return `Každá zaškrtnutá AI napíše stejný krátký okamžik. Texty čtete bez jmen, vyberete ten, který se vám líbí, a pak uvidíte, kdo ho napsal.`;
+      case "de":
+        return `Jede KI, die du ankreuzt, schreibt denselben kurzen Moment. Du liest die Texte ohne Namen, wählst den, der dir gefällt, und siehst dann, wer ihn geschrieben hat.`;
+      case "es":
+        return `Cada IA que marques escribe el mismo momento breve. Lees los textos sin nombres, eliges el que te gusta y entonces ves quién lo escribió.`;
+      case "fr":
+        return `Chaque IA cochée écrit le même court moment. Vous lisez les textes sans les noms, vous choisissez celui qui vous plaît, puis vous voyez qui l’a écrit.`;
+      case "ja":
+        return `チェックを入れた AI が、同じ短い場面を書きます。名前を伏せた文章を読んで好きなものを選ぶと、誰が書いたかがわかります。`;
+      case "ko":
+        return `선택한 AI가 모두 같은 짧은 장면을 씁니다. 이름 없이 글을 읽고 마음에 드는 글을 고르면 누가 썼는지 보여 줍니다.`;
+      case "pl":
+        return `Każda zaznaczona AI pisze tę samą krótką chwilę. Czytasz teksty bez nazw, wybierasz ten, który ci się podoba, a potem widzisz, kto go napisał.`;
+      case "pt-BR":
+        return `Cada IA que você marcar escreve o mesmo momento curto. Você lê os textos sem nomes, escolhe o que mais gosta e então vê quem escreveu.`;
+      case "ru":
+        return `Каждый отмеченный ИИ пишет один и тот же короткий момент. Вы читаете тексты без имён, выбираете понравившийся и только потом видите, кто его написал.`;
+      case "vi":
+        return `Mỗi AI bạn đánh dấu sẽ viết cùng một khoảnh khắc ngắn. Bạn đọc các đoạn văn không kèm tên, chọn đoạn mình thích, rồi mới thấy ai đã viết.`;
+      case "zh-Hans":
+        return `你勾选的每个 AI 都写同一个小片段。你先看不带名字的文字，选出喜欢的，然后才看到是谁写的。`;
+      case "zh-Hant":
+        return `你勾選的每個 AI 都寫同一個小片段。你先看不帶名字的文字，選出喜歡的，然後才看到是誰寫的。`;
+      case "en-XA":
+        return `[Éáçĥ ÅÎ ýöû ţîçķ ŵŕîţéš ţĥé šáɱé šĥöŕţ ɱöɱéñţ. Ýöû ŕéáð ţĥé ţéẋţš ŵîţĥöûţ ñáɱéš, þîçķ ţĥé öñé ýöû ļîķé, áñð ţĥéñ šéé ŵĥö ŵŕöţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each AI you tick writes the same short moment. You read the texts without names, pick the one you like, and then see who wrote it.‬`;
+    }
+    return `Each AI you tick writes the same short moment. You read the texts without names, pick the one you like, and then see who wrote it.`;
+  }
+  function storyTasteCost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتب كل ذكاء اصطناعي تحدده إجابة قصيرة واحدة من اشتراكك أنت.`;
+      case "cs":
+        return `Každá zaškrtnutá AI napíše jednu krátkou odpověď ve vašem vlastním tarifu.`;
+      case "de":
+        return `Jede angekreuzte KI schreibt eine kurze Antwort über dein eigenes Abo.`;
+      case "es":
+        return `Cada IA que marques escribe una respuesta corta con tu propio plan.`;
+      case "fr":
+        return `Chaque IA cochée écrit une courte réponse avec votre propre abonnement.`;
+      case "ja":
+        return `チェックを入れた AI が、それぞれご自身のプランで短い回答を 1 つ書きます。`;
+      case "ko":
+        return `선택한 AI마다 내 요금제로 짧은 답변을 하나씩 씁니다.`;
+      case "pl":
+        return `Każda zaznaczona AI pisze jedną krótką odpowiedź w ramach twojego planu.`;
+      case "pt-BR":
+        return `Cada IA marcada escreve uma resposta curta no seu próprio plano.`;
+      case "ru":
+        return `Каждый отмеченный ИИ пишет один короткий ответ по вашей собственной подписке.`;
+      case "vi":
+        return `Mỗi AI bạn đánh dấu viết một câu trả lời ngắn bằng gói của chính bạn.`;
+      case "zh-Hans":
+        return `你勾选的每个 AI 都会用你自己的订阅写一段简短回答。`;
+      case "zh-Hant":
+        return `你勾選的每個 AI 都會用你自己的訂閱寫一段簡短回答。`;
+      case "en-XA":
+        return `[Éáçĥ ÅÎ ýöû ţîçķ ŵŕîţéš öñé šĥöŕţ áñšŵéŕ öñ ýöûŕ öŵñ þļáñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each AI you tick writes one short answer on your own plan.‬`;
+    }
+    return `Each AI you tick writes one short answer on your own plan.`;
+  }
+  function storyTasteExample() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يلتقي شخصان أمام باب مقفل. أحدهما يكذب.`;
+      case "cs":
+        return `Dva lidé se setkají u zamčených dveří. Jeden z nich lže.`;
+      case "de":
+        return `Zwei Menschen treffen sich an einer verschlossenen Tür. Einer von ihnen lügt.`;
+      case "es":
+        return `Dos personas se encuentran ante una puerta cerrada. Una de ellas miente.`;
+      case "fr":
+        return `Deux personnes se croisent devant une porte fermée à clé. L’une d’elles ment.`;
+      case "ja":
+        return `鍵のかかった扉の前で二人が出会う。一人は嘘をついている。`;
+      case "ko":
+        return `두 사람이 잠긴 문 앞에서 만난다. 한 명은 거짓말을 하고 있다.`;
+      case "pl":
+        return `Dwie osoby spotykają się przy zamkniętych drzwiach. Jedna z nich kłamie.`;
+      case "pt-BR":
+        return `Duas pessoas se encontram diante de uma porta trancada. Uma delas está mentindo.`;
+      case "ru":
+        return `Двое встречаются у запертой двери. Один из них лжёт.`;
+      case "vi":
+        return `Hai người gặp nhau trước một cánh cửa khóa. Một người đang nói dối.`;
+      case "zh-Hans":
+        return `两个人在一扇锁着的门前相遇。其中一人在说谎。`;
+      case "zh-Hant":
+        return `兩個人在一扇上鎖的門前相遇。其中一人在說謊。`;
+      case "en-XA":
+        return `[Ţŵö þéöþļé ɱééţ áţ á ļöçķéð ðööŕ. Öñé öƒ ţĥéɱ îš ļýîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Two people meet at a locked door. One of them is lying.‬`;
+    }
+    return `Two people meet at a locked door. One of them is lying.`;
+  }
+  function storyTasteFew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج إلى نموذجي ذكاء اصطناعي متصلين على الأقل للمقارنة. اربط نموذجًا آخر في الإعدادات.`;
+      case "cs":
+        return `K porovnání potřebujete aspoň dva připojené modely AI. Připojte další v Nastavení.`;
+      case "de":
+        return `Zum Vergleichen brauchst du mindestens zwei verbundene KI-Modelle. Verbinde in den Einstellungen noch eines.`;
+      case "es":
+        return `Necesitas al menos dos modelos de IA conectados para comparar. Conecta uno más en Ajustes.`;
+      case "fr":
+        return `Il faut au moins deux modèles d’IA connectés pour comparer. Connectez-en un autre dans les réglages.`;
+      case "ja":
+        return `比べるには、接続済みの AI モデルが 2 つ以上必要です。設定でもう 1 つ接続してください。`;
+      case "ko":
+        return `비교하려면 연결된 AI 모델이 두 개 이상 필요합니다. 설정에서 하나 더 연결하세요.`;
+      case "pl":
+        return `Do porównania potrzebujesz co najmniej dwóch połączonych modeli AI. Połącz jeszcze jeden w Ustawieniach.`;
+      case "pt-BR":
+        return `Você precisa de pelo menos dois modelos de IA conectados para comparar. Conecte mais um nas Configurações.`;
+      case "ru":
+        return `Для сравнения нужны хотя бы две подключённые модели ИИ. Подключите ещё одну в настройках.`;
+      case "vi":
+        return `Bạn cần ít nhất hai mô hình AI đã kết nối để so sánh. Hãy kết nối thêm một mô hình trong Cài đặt.`;
+      case "zh-Hans":
+        return `至少需要两个已连接的 AI 模型才能比较。请在设置中再连接一个。`;
+      case "zh-Hant":
+        return `至少需要兩個已連接的 AI 模型才能比較。請在設定中再連接一個。`;
+      case "en-XA":
+        return `[Ýöû ñééð áţ ļéášţ ţŵö çöññéçţéð ÅÎ ɱöðéļš ţö çöɱþáŕé. Çöññéçţ öñé ɱöŕé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You need at least two connected AI models to compare. Connect one more in Settings.‬`;
+    }
+    return `You need at least two connected AI models to compare. Connect one more in Settings.`;
+  }
+  function storyTasteGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب النصوص`;
+      case "cs":
+        return `Napsat texty`;
+      case "de":
+        return `Texte schreiben lassen`;
+      case "es":
+        return `Escribir los textos`;
+      case "fr":
+        return `Écrire les textes`;
+      case "ja":
+        return `文章を書いてもらう`;
+      case "ko":
+        return `글 쓰게 하기`;
+      case "pl":
+        return `Napisz teksty`;
+      case "pt-BR":
+        return `Escrever os textos`;
+      case "ru":
+        return `Написать тексты`;
+      case "vi":
+        return `Viết các đoạn văn`;
+      case "zh-Hans":
+        return `开始写`;
+      case "zh-Hant":
+        return `開始寫`;
+      case "en-XA":
+        return `[Ŵŕîţé ţĥé ţéẋţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Write the texts‬`;
+    }
+    return `Write the texts`;
+  }
+  function storyTasteLike() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعجبني هذا`;
+      case "cs":
+        return `Tenhle se mi líbí`;
+      case "de":
+        return `Der gefällt mir`;
+      case "es":
+        return `Me gusta este`;
+      case "fr":
+        return `J’aime celui-ci`;
+      case "ja":
+        return `これが好き`;
+      case "ko":
+        return `이 글이 좋아요`;
+      case "pl":
+        return `Ten mi się podoba`;
+      case "pt-BR":
+        return `Gostei deste`;
+      case "ru":
+        return `Мне нравится этот`;
+      case "vi":
+        return `Tôi thích đoạn này`;
+      case "zh-Hans":
+        return `我喜欢这段`;
+      case "zh-Hant":
+        return `我喜歡這段`;
+      case "en-XA":
+        return `[Î ļîķé ţĥîš öñé ~~~~~]`;
+      case "ar-XB":
+        return `‮I like this one‬`;
+    }
+    return `I like this one`;
+  }
+  function storyTasteMissing(input2) {
+    const model = input2.model;
+    const why = input2.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقدّم ${model} أي نص. ${why}`;
+      case "cs":
+        return `${model} nedodal žádný text. ${why}`;
+      case "de":
+        return `${model} hat keinen Text geliefert. ${why}`;
+      case "es":
+        return `${model} no dio ningún texto. ${why}`;
+      case "fr":
+        return `${model} n’a donné aucun texte. ${why}`;
+      case "ja":
+        return `${model} は文章を返しませんでした。${why}`;
+      case "ko":
+        return `${model}: 글을 받지 못했습니다. ${why}`;
+      case "pl":
+        return `${model} nie dał żadnego tekstu. ${why}`;
+      case "pt-BR":
+        return `${model} não entregou nenhum texto. ${why}`;
+      case "ru":
+        return `${model}: текста нет. ${why}`;
+      case "vi":
+        return `${model} không đưa ra đoạn văn nào. ${why}`;
+      case "zh-Hans":
+        return `${model} 没有给出文字。${why}`;
+      case "zh-Hant":
+        return `${model} 沒有給出文字。${why}`;
+      case "en-XA":
+        return `[${model} ĝáṽé ñö ţéẋţ. ${why} ~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ gave no text. ‬${why}`;
+    }
+    return `${model} gave no text. ${why}`;
+  }
+  function storyTasteMoment() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا تكتب النماذج؟`;
+      case "cs":
+        return `Co mají napsat?`;
+      case "de":
+        return `Was sollen sie schreiben?`;
+      case "es":
+        return `¿Qué deben escribir?`;
+      case "fr":
+        return `Que doivent-elles écrire ?`;
+      case "ja":
+        return `何を書いてもらいますか？`;
+      case "ko":
+        return `무엇을 쓰게 할까요?`;
+      case "pl":
+        return `Co mają napisać?`;
+      case "pt-BR":
+        return `O que elas devem escrever?`;
+      case "ru":
+        return `Что им написать?`;
+      case "vi":
+        return `Các AI nên viết gì?`;
+      case "zh-Hans":
+        return `让它们写什么？`;
+      case "zh-Hant":
+        return `讓它們寫什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ šĥöûļð ţĥéý ŵŕîţé? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What should they write?‬`;
+    }
+    return `What should they write?`;
+  }
+  function storyTasteNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء من هذه`;
+      case "cs":
+        return `Žádný z těchto`;
+      case "de":
+        return `Keiner davon`;
+      case "es":
+        return `Ninguno de estos`;
+      case "fr":
+        return `Aucun de ceux-ci`;
+      case "ja":
+        return `どれも違う`;
+      case "ko":
+        return `마음에 드는 글 없음`;
+      case "pl":
+        return `Żaden z nich`;
+      case "pt-BR":
+        return `Nenhum destes`;
+      case "ru":
+        return `Ни один из них`;
+      case "vi":
+        return `Không thích đoạn nào`;
+      case "zh-Hans":
+        return `都不喜欢`;
+      case "zh-Hant":
+        return `都不喜歡`;
+      case "en-XA":
+        return `[Ñöñé öƒ ţĥéšé ~~~~~]`;
+      case "ar-XB":
+        return `‮None of these‬`;
+    }
+    return `None of these`;
+  }
+  function storyTasteOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نص قصير واحد اختبار صغير. جرّب لحظة أخرى لتتأكد أكثر.`;
+      case "cs":
+        return `Jeden krátký text je malá zkouška. Pro větší jistotu zkuste jiný okamžik.`;
+      case "de":
+        return `Ein kurzer Text ist ein kleiner Test. Probiere einen anderen Moment, um sicherer zu sein.`;
+      case "es":
+        return `Un texto corto es una prueba pequeña. Prueba con otro momento para estar más seguro.`;
+      case "fr":
+        return `Un seul texte court est un petit test. Essayez un autre moment pour en être plus sûr.`;
+      case "ja":
+        return `短い文章 1 つでは小さなテストです。別の場面でも試すと、より確かになります。`;
+      case "ko":
+        return `짧은 글 하나는 작은 시험일 뿐입니다. 다른 장면으로도 해 보면 더 확실해집니다.`;
+      case "pl":
+        return `Jeden krótki tekst to mała próba. Spróbuj z inną chwilą, żeby mieć większą pewność.`;
+      case "pt-BR":
+        return `Um texto curto é um teste pequeno. Tente outro momento para ter mais certeza.`;
+      case "ru":
+        return `Один короткий текст — маленькая проверка. Попробуйте другой момент, чтобы убедиться.`;
+      case "vi":
+        return `Một đoạn văn ngắn chỉ là phép thử nhỏ. Hãy thử một khoảnh khắc khác để chắc hơn.`;
+      case "zh-Hans":
+        return `一小段文字只是个小测试。换一个片段再试，会更有把握。`;
+      case "zh-Hant":
+        return `一小段文字只是個小測試。換一個片段再試，會更有把握。`;
+      case "en-XA":
+        return `[Öñé šĥöŕţ ţéẋţ îš á šɱáļļ ţéšţ. Ţŕý áñöţĥéŕ ɱöɱéñţ ţö ƀé ɱöŕé šûŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One short text is a small test. Try another moment to be more sure.‬`;
+    }
+    return `One short text is a small test. Try another moment to be more sure.`;
+  }
+  function storyTasteOne() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يوجد نص واحد فقط، فلا شيء للمقارنة.`;
+      case "cs":
+        return `Je tu jen jeden text, takže není co porovnat.`;
+      case "de":
+        return `Es gibt nur einen Text, also nichts zu vergleichen.`;
+      case "es":
+        return `Solo hay un texto, así que no hay nada que comparar.`;
+      case "fr":
+        return `Il n’y a qu’un texte, donc rien à comparer.`;
+      case "ja":
+        return `文章が 1 つしかないので、比べられません。`;
+      case "ko":
+        return `글이 하나뿐이라 비교할 수 없습니다.`;
+      case "pl":
+        return `Jest tylko jeden tekst, więc nie ma czego porównać.`;
+      case "pt-BR":
+        return `Só há um texto, então não há o que comparar.`;
+      case "ru":
+        return `Текст только один, сравнивать не с чем.`;
+      case "vi":
+        return `Chỉ có một đoạn văn nên không có gì để so sánh.`;
+      case "zh-Hans":
+        return `只有一段文字，没有可比较的。`;
+      case "zh-Hant":
+        return `只有一段文字，沒有可比較的。`;
+      case "en-XA":
+        return `[Ţĥéŕé îš öñļý öñé ţéẋţ, šö ţĥéŕé îš ñöţĥîñĝ ţö çöɱþáŕé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is only one text, so there is nothing to compare.‬`;
+    }
+    return `There is only one text, so there is nothing to compare.`;
+  }
+  function storyTasteOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر باختبار بلا أسماء`;
+      case "cs":
+        return `Vybrat naslepo`;
+      case "de":
+        return `Im Blindtest auswählen`;
+      case "es":
+        return `Elegir con una prueba a ciegas`;
+      case "fr":
+        return `Choisir à l’aveugle`;
+      case "ja":
+        return `名前を伏せて選ぶ`;
+      case "ko":
+        return `이름을 가리고 고르기`;
+      case "pl":
+        return `Wybierz w ślepym teście`;
+      case "pt-BR":
+        return `Escolher em um teste às cegas`;
+      case "ru":
+        return `Выбрать вслепую`;
+      case "vi":
+        return `Chọn bằng thử nghiệm ẩn tên`;
+      case "zh-Hans":
+        return `用盲测来选`;
+      case "zh-Hant":
+        return `用盲測來選`;
+      case "en-XA":
+        return `[Þîçķ ƀý á ƀļîñð ţéšţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick by a blind test‬`;
+    }
+    return `Pick by a blind test`;
+  }
+  function storyTastePicked(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من الآن يكتب ${model} قصتك.`;
+      case "cs":
+        return `Váš příběh odteď píše ${model}.`;
+      case "de":
+        return `${model} schreibt ab jetzt deine Geschichte.`;
+      case "es":
+        return `${model} escribe tu historia a partir de ahora.`;
+      case "fr":
+        return `${model} écrit votre histoire à partir de maintenant.`;
+      case "ja":
+        return `これからは ${model} があなたの物語を書きます。`;
+      case "ko":
+        return `이제부터 ${model} 모델이 이야기를 씁니다.`;
+      case "pl":
+        return `Od teraz twoją historię pisze ${model}.`;
+      case "pt-BR":
+        return `${model} escreve sua história a partir de agora.`;
+      case "ru":
+        return `Теперь вашу историю пишет ${model}.`;
+      case "vi":
+        return `Từ giờ ${model} viết câu chuyện của bạn.`;
+      case "zh-Hans":
+        return `从现在起由 ${model} 写你的故事。`;
+      case "zh-Hant":
+        return `從現在起由 ${model} 寫你的故事。`;
+      case "en-XA":
+        return `[${model} ŵŕîţéš ýöûŕ šţöŕý ƒŕöɱ ñöŵ öñ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ writes your story from now on.‬`;
+    }
+    return `${model} writes your story from now on.`;
+  }
+  function storyTasteText(input2) {
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النص ${number2}`;
+      case "cs":
+        return `Text ${number2}`;
+      case "de":
+        return `Text ${number2}`;
+      case "es":
+        return `Texto ${number2}`;
+      case "fr":
+        return `Texte ${number2}`;
+      case "ja":
+        return `文章 ${number2}`;
+      case "ko":
+        return `글 ${number2}`;
+      case "pl":
+        return `Tekst ${number2}`;
+      case "pt-BR":
+        return `Texto ${number2}`;
+      case "ru":
+        return `Текст ${number2}`;
+      case "vi":
+        return `Đoạn văn ${number2}`;
+      case "zh-Hans":
+        return `文字 ${number2}`;
+      case "zh-Hant":
+        return `文字 ${number2}`;
+      case "en-XA":
+        return `[Ţéẋţ ${number2} ~~]`;
+      case "ar-XB":
+        return `‮Text ‬${number2}`;
+    }
+    return `Text ${number2}`;
+  }
+  function storyTasteTick(input2) {
+    const least = input2.least;
+    const most = input2.most;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّد من ${least} إلى ${most}.`;
+      case "cs":
+        return `Zaškrtněte ${least} až ${most}.`;
+      case "de":
+        return `Kreuze ${least} bis ${most} an.`;
+      case "es":
+        return `Marca de ${least} a ${most}.`;
+      case "fr":
+        return `Cochez-en de ${least} à ${most}.`;
+      case "ja":
+        return `${least}～${most} 個にチェックを入れてください。`;
+      case "ko":
+        return `${least}~${most}개를 선택하세요.`;
+      case "pl":
+        return `Zaznacz od ${least} do ${most}.`;
+      case "pt-BR":
+        return `Marque de ${least} a ${most}.`;
+      case "ru":
+        return `Отметьте от ${least} до ${most}.`;
+      case "vi":
+        return `Đánh dấu từ ${least} đến ${most}.`;
+      case "zh-Hans":
+        return `勾选 ${least} 到 ${most} 个。`;
+      case "zh-Hant":
+        return `勾選 ${least} 到 ${most} 個。`;
+      case "en-XA":
+        return `[Ţîçķ ${least} ţö ${most}. ~~~~]`;
+      case "ar-XB":
+        return `‮Tick ‬${least}‮ to ‬${most}‮.‬`;
+    }
+    return `Tick ${least} to ${most}.`;
+  }
+  function storyTasteTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختر ذكاء الكتابة حسب ذوقك`;
+      case "cs":
+        return `Vyberte si AI na psaní podle vkusu`;
+      case "de":
+        return `Wähle deine Schreib-KI nach Geschmack`;
+      case "es":
+        return `Elige tu IA de escritura a tu gusto`;
+      case "fr":
+        return `Choisissez votre IA d’écriture selon vos goûts`;
+      case "ja":
+        return `物語を書く AI を好みで選ぶ`;
+      case "ko":
+        return `취향대로 글쓰기 AI 고르기`;
+      case "pl":
+        return `Wybierz AI do pisania według gustu`;
+      case "pt-BR":
+        return `Escolha sua IA de escrita pelo gosto`;
+      case "ru":
+        return `Выберите пишущий ИИ по вкусу`;
+      case "vi":
+        return `Chọn AI viết truyện theo gu của bạn`;
+      case "zh-Hans":
+        return `凭喜好选择写作 AI`;
+      case "zh-Hant":
+        return `憑喜好選擇寫作 AI`;
+      case "en-XA":
+        return `[Þîçķ ýöûŕ ŵŕîţîñĝ ÅÎ ƀý ţášţé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick your writing AI by taste‬`;
+    }
+    return `Pick your writing AI by taste`;
+  }
+  function storyTasteWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من يشارك؟`;
+      case "cs":
+        return `Kdo se zúčastní?`;
+      case "de":
+        return `Wer macht mit?`;
+      case "es":
+        return `¿Quién participa?`;
+      case "fr":
+        return `Qui participe ?`;
+      case "ja":
+        return `どの AI が参加しますか？`;
+      case "ko":
+        return `누가 참여하나요?`;
+      case "pl":
+        return `Kto bierze udział?`;
+      case "pt-BR":
+        return `Quem participa?`;
+      case "ru":
+        return `Кто участвует?`;
+      case "vi":
+        return `Ai tham gia?`;
+      case "zh-Hans":
+        return `谁来参加？`;
+      case "zh-Hant":
+        return `誰來參加？`;
+      case "en-XA":
+        return `[Ŵĥö ţáķéš þáŕţ? ~~~~~]`;
+      case "ar-XB":
+        return `‮Who takes part?‬`;
+    }
+    return `Who takes part?`;
+  }
+  function storyTasteYours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيارك`;
+      case "cs":
+        return `Vaše volba`;
+      case "de":
+        return `Deine Wahl`;
+      case "es":
+        return `Tu elección`;
+      case "fr":
+        return `Votre choix`;
+      case "ja":
+        return `あなたの選択`;
+      case "ko":
+        return `내 선택`;
+      case "pl":
+        return `Twój wybór`;
+      case "pt-BR":
+        return `Sua escolha`;
+      case "ru":
+        return `Ваш выбор`;
+      case "vi":
+        return `Lựa chọn của bạn`;
+      case "zh-Hans":
+        return `你的选择`;
+      case "zh-Hant":
+        return `你的選擇`;
+      case "en-XA":
+        return `[Ýöûŕ þîçķ ~~~]`;
+      case "ar-XB":
+        return `‮Your pick‬`;
+    }
+    return `Your pick`;
   }
   function storyThen() {
     switch (currentLanguage()) {
@@ -416049,6 +416755,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyStartSceneEnd,
     storyStartSceneMiddle,
     storyStateApproved,
+    storyStateApprovedAsked,
     storyStateChanged,
     storyStateDraft,
     storySuggestedNow,
@@ -416058,6 +416765,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storySuggestionUseHint,
     storySuggestions,
     storySynopsis,
+    storyTasteAgain,
+    storyTasteBody,
+    storyTasteCost,
+    storyTasteExample,
+    storyTasteFew,
+    storyTasteGo,
+    storyTasteLike,
+    storyTasteMissing,
+    storyTasteMoment,
+    storyTasteNone,
+    storyTasteOnce,
+    storyTasteOne,
+    storyTasteOpen,
+    storyTastePicked,
+    storyTasteText,
+    storyTasteTick,
+    storyTasteTitle,
+    storyTasteWho,
+    storyTasteYours,
     storyThen,
     storyTitle,
     storyToolFinds,
@@ -426540,6 +427266,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyStartSceneEnd": [],
     "storyStartSceneMiddle": [],
     "storyStateApproved": [],
+    "storyStateApprovedAsked": [],
     "storyStateChanged": [],
     "storyStateDraft": [],
     "storySuggestedNow": [],
@@ -426549,6 +427276,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storySuggestionUseHint": [],
     "storySuggestions": [],
     "storySynopsis": [],
+    "storyTasteAgain": [],
+    "storyTasteBody": [],
+    "storyTasteCost": [],
+    "storyTasteExample": [],
+    "storyTasteFew": [],
+    "storyTasteGo": [],
+    "storyTasteLike": [],
+    "storyTasteMissing": ["model", "why"],
+    "storyTasteMoment": [],
+    "storyTasteNone": [],
+    "storyTasteOnce": [],
+    "storyTasteOne": [],
+    "storyTasteOpen": [],
+    "storyTastePicked": ["model"],
+    "storyTasteText": ["number"],
+    "storyTasteTick": ["least", "most"],
+    "storyTasteTitle": [],
+    "storyTasteWho": [],
+    "storyTasteYours": [],
     "storyThen": [],
     "storyTitle": [],
     "storyToolFinds": [],

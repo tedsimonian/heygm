@@ -631,3 +631,47 @@ label[data-story-tick] {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* The blind test: every text looks the same until one is picked. */
+[data-story-tasters] {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-story-tasters] legend {
+  padding: 0;
+  color: var(--fg-1);
+  font-size: var(--text-md);
+  font-weight: 550;
+}
+[data-story-tasters] [data-story-way-list] {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+[data-story-taste-list] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+}
+[data-story-taste-text] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--line-1);
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+[data-story-taste-text="mine"] {
+  border-color: var(--accent);
+}
+[data-story-taste-text] p {
+  flex: 1;
+  margin: 0;
+  line-height: var(--leading-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

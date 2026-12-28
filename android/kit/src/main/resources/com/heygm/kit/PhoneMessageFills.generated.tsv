@@ -11071,6 +11071,7 @@ storyStartSceneBegin
 storyStartSceneEnd		
 storyStartSceneMiddle		
 storyStateApproved		
+storyStateApprovedAsked		
 storyStateChanged		
 storyStateDraft		
 storySuggestedNow		
@@ -11080,6 +11081,25 @@ storySuggestionUse
 storySuggestionUseHint		
 storySuggestions		
 storySynopsis		
+storyTasteAgain		
+storyTasteBody		
+storyTasteCost		
+storyTasteExample		
+storyTasteFew		
+storyTasteGo		
+storyTasteLike		
+storyTasteMissing	model,why	
+storyTasteMoment		
+storyTasteNone		
+storyTasteOnce		
+storyTasteOne		
+storyTasteOpen		
+storyTastePicked	model	
+storyTasteText	number	
+storyTasteTick	least,most	
+storyTasteTitle		
+storyTasteWho		
+storyTasteYours		
 storyThen		
 storyTitle		
 storyToolFinds		

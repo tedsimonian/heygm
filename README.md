@@ -111,7 +111,7 @@ Ideas and bug reports are welcome. Anyone can suggest a change, but **nothing me
 
 HeyGM would not exist without the project it started from. It is based on [Infinitary](https://github.com/infinitary-labs/infinitary-apps) by Infinitary Labs, Inc., used under the MIT License. It is a separate project. Infinitary Labs does not make, support or endorse it. [FORK.md](FORK.md) says what was changed.
 
-The game skills include work from [gamedev-craft](https://github.com/ndragun92/gamedev-craft) by Nemanja Dragun, used under the MIT License.
+Parts of the guide the GM follows are adapted from [gamedev-craft](https://github.com/ndragun92/gamedev-craft) by Nemanja Dragun, used under the MIT License.
 
 ## License
 
