@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Bild erstellt";
 "activityMadePicture" = "Bild erstellt: %1$@";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
+"activityPanelNothing" = "Hier ist noch nichts.";
 "activitySearchedWebWith" = "Mit %2$@ im Web nach „%1$@“ gesucht";
 "attachCancelled" = "%1$@ abgebrochen";
 "automationDaysEveryDay" = "Jeden Tag";
@@ -2957,7 +2958,6 @@
 "gameGenreTitle" = "Was für ein Spiel ist es?";
 "gameGenreWhy" = "Was am ehesten passt, reicht.";
 "gameGoOn" = "Weiter zu: %1$@";
-"gameGoOnWith" = "Weiter mit %1$@: %2$@";
 "gameHelpersBusy" = "Deine Helfer arbeiten";
 "gameHelpersBusyWhy" = "Du kannst weggehen. Ich rufe dich, wenn du dran bist.";
 "gameHoursFew" = "1 bis 3 Stunden";
@@ -3026,6 +3026,7 @@
 "gameMemorySuggest" = "Vorschlagen, was du früher gewählt hast";
 "gameMemoryTitle" = "Was ich mir für deine nächsten Spiele merke";
 "gameMemoryUnreadable" = "Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.";
+"gameMenu" = "%1$@: mehr";
 "gameMine" = "Meine Spiele";
 "gameMultiplayerNote" = "Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.";
 "gameMyPick" = "Mein Tipp";
@@ -3171,6 +3172,7 @@
 "gameReleasedSay" = "Mein Spiel ist draußen";
 "gameReleasedTitle" = "Ist dein Spiel draußen?";
 "gameReleasedWhy" = "Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.";
+"gameResume" = "%1$@ fortsetzen";
 "gameRetryHint" = "Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.";
 "gameRetryTitle" = "Was passiert, wenn man scheitert?";
 "gameRetryWhy" = "Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.";
@@ -3213,6 +3215,7 @@
 "gameSpeaksPick" = "Auswählen";
 "gameSpeaksTitle" = "Welche Sprachen soll dein Spiel sprechen?";
 "gameSpeaksWhy" = "Du kannst mit einer anfangen. Ich halte alle Texte an einem Ort, so kommen weitere Sprachen später leicht dazu.";
+"gameStartAnother" = "Ein weiteres Spiel starten";
 "gameStartEmpty" = "Schreib deine Idee hierher oder drück auf das Mikrofon.";
 "gameStartFailed" = "Ich konnte dieses Spiel nicht starten. Bitte versuch es noch einmal.";
 "gameStartHint" = "Eine Motte, die nachts Briefe austrägt …";
@@ -6796,6 +6799,8 @@
 "settingsAppearanceSizeDescription" = "Text und alles drumherum größer oder kleiner machen.";
 "settingsAppearanceSizeDescriptionKey" = "Text und alles drumherum größer oder kleiner machen. %1$@ ändert dieselbe Größe.";
 "settingsAppearanceSizeDescriptionKeys" = "Text und alles drumherum größer oder kleiner machen. %1$@ und %2$@ ändern dieselbe Größe.";
+"settingsAppearanceStudioOpen" = "Im Studio alles offen lassen";
+"settingsAppearanceStudioOpenDescription" = "Das Nachrichtenfeld und deine letzten Nachrichten stehen immer unter dem Brett, Panels auf beiden Seiten. Ausgeschaltet öffnen sie sich rechts, wenn du sie brauchst.";
 "settingsAppearanceTheme" = "Design";
 "settingsAppearanceThemeDark" = "Dunkel";
 "settingsAppearanceThemeFewer" = "Weniger Designs zeigen";
@@ -8424,6 +8429,7 @@
 "settingsPanelsCollapsed" = "Eingeklappt";
 "settingsPanelsHidden" = "Ausgeblendet";
 "settingsPanelsIntro" = "Wo jedes Panel auf deinen Leisten sitzt, der Reihe nach.";
+"settingsPanelsIntroSide" = "Diese Panels öffnen sich rechts in deinem Studio. Schalte aus, was du dort nicht willst.";
 "settingsPanelsKeysMove" = "verschieben ·";
 "settingsPanelsKeysOpenOrCollapse" = "aufklappen oder einklappen ·";
 "settingsPanelsKeysOtherRail" = "andere Leiste ·";
@@ -10177,6 +10183,27 @@
 "shellSettingSearchGroup" = "Einstellungen";
 "shellSettingSearchHint" = "Pfeiltasten wählen · Enter öffnet · Esc geht zurück";
 "shellSettingSearchLabel" = "Einstellungen suchen";
+"shellSideChat" = "Chat";
+"shellSideClose" = "Panels schließen";
+"shellSideEmpty" = "Noch nichts in %1$@.";
+"shellSideGmAnswered" = "Hat dir geantwortet";
+"shellSideGmReading" = "Liest deine Nachricht";
+"shellSideGmWorking" = "Arbeitet";
+"shellSideGmWriting" = "Schreibt zurück";
+"shellSideMore" = "Mehr";
+"shellSideMoreLabel" = "Weitere Panels";
+"shellSidePanels" = "Panels";
+"shellSideShowOne" = "Eins zeigen";
+"shellSideShowTwo" = "Zwei zeigen";
+"shellSideStartAsk" = "Eine Frage stellen";
+"shellSideStartAskDraft" = "Wie kann ich";
+"shellSideStartBroken" = "Etwas ist kaputt";
+"shellSideStartBrokenDraft" = "Das ist kaputt:";
+"shellSideStartChange" = "Etwas ändern";
+"shellSideStartChangeDraft" = "Bitte ändere";
+"shellSideStartIdea" = "Ich habe eine neue Idee";
+"shellSideStartIdeaDraft" = "Meine Idee:";
+"shellSideTalk" = "Mit deinem GM sprechen";
 "shellTopBarBack" = "Zurück";
 "shellTopBarCloseWindow" = "Fenster schließen";
 "shellTopBarMaximize" = "Maximieren";

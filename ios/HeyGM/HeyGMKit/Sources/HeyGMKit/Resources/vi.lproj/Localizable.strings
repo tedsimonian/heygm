@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Đã tạo hình ảnh";
 "activityMadePicture" = "Đã tạo hình ảnh: %1$@";
 "activityPanelLinesLabel" = "Các dòng hoạt động";
+"activityPanelNothing" = "Chưa có gì ở đây.";
 "activitySearchedWebWith" = "Đã tìm trên web bằng %2$@: \"%1$@\"";
 "attachCancelled" = "Đã hủy %1$@";
 "automationDaysEveryDay" = "Hằng ngày";
@@ -2957,7 +2958,6 @@
 "gameGenreTitle" = "Đây là loại trò chơi nào?";
 "gameGenreWhy" = "Chọn loại gần nhất là được.";
 "gameGoOn" = "Sang bước: %1$@";
-"gameGoOnWith" = "Tiếp tục %1$@: %2$@";
 "gameHelpersBusy" = "Các trợ thủ của bạn đang làm việc";
 "gameHelpersBusyWhy" = "Bạn có thể rời đi. Tôi sẽ gọi khi đến lượt bạn.";
 "gameHoursFew" = "1 đến 3 giờ";
@@ -3026,6 +3026,7 @@
 "gameMemorySuggest" = "Gợi ý những gì bạn từng chọn";
 "gameMemoryTitle" = "Những gì tôi nhớ cho các trò chơi sau của bạn";
 "gameMemoryUnreadable" = "Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.";
+"gameMenu" = "%1$@: thêm";
 "gameMine" = "Trò chơi của tôi";
 "gameMultiplayerNote" = "Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.";
 "gameMyPick" = "Gợi ý của tôi";
@@ -3171,6 +3172,7 @@
 "gameReleasedSay" = "Trò chơi của tôi đã ra mắt";
 "gameReleasedTitle" = "Trò chơi của bạn đã ra mắt chưa?";
 "gameReleasedWhy" = "Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.";
+"gameResume" = "Tiếp tục %1$@";
 "gameRetryHint" = "Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.";
 "gameRetryTitle" = "Chuyện gì xảy ra khi người chơi thất bại?";
 "gameRetryWhy" = "Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.";
@@ -3213,6 +3215,7 @@
 "gameSpeaksPick" = "Chọn một";
 "gameSpeaksTitle" = "Trò chơi của bạn nên có những ngôn ngữ nào?";
 "gameSpeaksWhy" = "Bạn có thể bắt đầu với một. Tôi giữ mọi câu chữ ở cùng một chỗ nên sau này dễ thêm ngôn ngữ khác.";
+"gameStartAnother" = "Bắt đầu trò chơi khác";
 "gameStartEmpty" = "Gõ ý tưởng vào đây, hoặc bấm micrô.";
 "gameStartFailed" = "Tôi không bắt đầu được trò chơi này. Vui lòng thử lại.";
 "gameStartHint" = "Một con bướm đêm đưa thư trong bóng tối…";
@@ -6796,6 +6799,8 @@
 "settingsAppearanceSizeDescription" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn.";
 "settingsAppearanceSizeDescriptionKey" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$@ cũng chỉnh cùng kích thước này.";
 "settingsAppearanceSizeDescriptionKeys" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$@ và %2$@ cũng chỉnh cùng kích thước này.";
+"settingsAppearanceStudioOpen" = "Giữ mọi thứ mở trong studio";
+"settingsAppearanceStudioOpenDescription" = "Ô tin nhắn và các tin nhắn gần nhất luôn nằm dưới bảng chơi, còn các bảng nằm hai bên. Khi tắt, chúng mở ở bên phải khi bạn cần.";
 "settingsAppearanceTheme" = "Chủ đề";
 "settingsAppearanceThemeDark" = "Tối";
 "settingsAppearanceThemeFewer" = "Hiện ít chủ đề hơn";
@@ -8424,6 +8429,7 @@
 "settingsPanelsCollapsed" = "Thu gọn";
 "settingsPanelsHidden" = "Đang ẩn";
 "settingsPanelsIntro" = "Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.";
+"settingsPanelsIntroSide" = "Các bảng này mở ở bên phải studio của bạn. Tắt những bảng bạn không muốn.";
 "settingsPanelsKeysMove" = "di chuyển ·";
 "settingsPanelsKeysOpenOrCollapse" = "mở hoặc thu gọn ·";
 "settingsPanelsKeysOtherRail" = "thanh bên kia ·";
@@ -10177,6 +10183,27 @@
 "shellSettingSearchGroup" = "Cài đặt";
 "shellSettingSearchHint" = "Phím mũi tên chọn · Enter mở · Escape quay lại";
 "shellSettingSearchLabel" = "Tìm trong Cài đặt";
+"shellSideChat" = "Trò chuyện";
+"shellSideClose" = "Đóng bảng";
+"shellSideEmpty" = "Chưa có gì trong %1$@.";
+"shellSideGmAnswered" = "Đã trả lời bạn";
+"shellSideGmReading" = "Đang đọc tin nhắn của bạn";
+"shellSideGmWorking" = "Đang làm việc";
+"shellSideGmWriting" = "Đang trả lời";
+"shellSideMore" = "Thêm";
+"shellSideMoreLabel" = "Thêm bảng";
+"shellSidePanels" = "Bảng";
+"shellSideShowOne" = "Hiện một bảng";
+"shellSideShowTwo" = "Hiện hai bảng";
+"shellSideStartAsk" = "Đặt câu hỏi";
+"shellSideStartAskDraft" = "Làm sao để tôi";
+"shellSideStartBroken" = "Có gì đó bị hỏng";
+"shellSideStartBrokenDraft" = "Phần này bị hỏng:";
+"shellSideStartChange" = "Thay đổi gì đó";
+"shellSideStartChangeDraft" = "Hãy thay đổi";
+"shellSideStartIdea" = "Tôi có ý tưởng mới";
+"shellSideStartIdeaDraft" = "Ý tưởng của tôi:";
+"shellSideTalk" = "Nói chuyện với GM";
 "shellTopBarBack" = "Quay lại";
 "shellTopBarCloseWindow" = "Đóng cửa sổ";
 "shellTopBarMaximize" = "Phóng to";

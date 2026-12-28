@@ -464,6 +464,7 @@
     <string name="activityMadeAPicture">Made a picture</string>
     <string name="activityMadePicture">Made a picture: %1$s</string>
     <string name="activityPanelLinesLabel">Activity lines</string>
+    <string name="activityPanelNothing">Nothing here yet.</string>
     <string name="activitySearchedWebWith">Searched the web with %2$s for \"%1$s\"</string>
     <string name="attachCancelled">Cancelled %1$s</string>
     <string name="automationDaysEveryDay">Every day</string>
@@ -3400,7 +3401,6 @@
     <string name="gameGenreTitle">What kind of game is it?</string>
     <string name="gameGenreWhy">The closest one is fine.</string>
     <string name="gameGoOn">Go on to: %1$s</string>
-    <string name="gameGoOnWith">Go on with %1$s: %2$s</string>
     <string name="gameHelpersBusy">Your helpers are working</string>
     <string name="gameHelpersBusyWhy">You can leave. I call you when it is your turn.</string>
     <string name="gameHoursFew">1 to 3 hours</string>
@@ -3469,6 +3469,7 @@
     <string name="gameMemorySuggest">Suggest what you picked before</string>
     <string name="gameMemoryTitle">What I remember for your next games</string>
     <string name="gameMemoryUnreadable">I could not read what I remember about your games, so I changed nothing.</string>
+    <string name="gameMenu">%1$s: more</string>
     <string name="gameMine">My games</string>
     <string name="gameMultiplayerNote">Playing with others online is much harder to build. For a first game, start alone or on one screen.</string>
     <string name="gameMyPick">My pick</string>
@@ -3476,7 +3477,7 @@
     <string name="gameNameDefault">My game</string>
     <string name="gameNameLabel">Name of your game</string>
     <string name="gameNameSave">Save the name</string>
-    <string name="gameNew">New game</string>
+    <string name="gameNew">New Game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>
     <string name="gameNotFunAsk">Ask my GM what to fix</string>
@@ -3614,6 +3615,7 @@
     <string name="gameReleasedSay">My game is out</string>
     <string name="gameReleasedTitle">Is your game out?</string>
     <string name="gameReleasedWhy">Do the last steps in the store yourself. The GM guides you, and never publishes for you.</string>
+    <string name="gameResume">Resume %1$s</string>
     <string name="gameRetryHint">The letter blows away, but the garden now has one light fewer.</string>
     <string name="gameRetryTitle">What happens when the player fails?</string>
     <string name="gameRetryWhy">And why would they want to try again? Skip this if nobody can fail in your game.</string>
@@ -3656,6 +3658,7 @@
     <string name="gameSpeaksPick">Pick one</string>
     <string name="gameSpeaksTitle">Which languages should your game speak?</string>
     <string name="gameSpeaksWhy">You can start with one. I keep all words in one place, so more languages are easy to add later.</string>
+    <string name="gameStartAnother">Start another game</string>
     <string name="gameStartEmpty">Type your idea here, or press the microphone.</string>
     <string name="gameStartFailed">I could not start this game. Please try again.</string>
     <string name="gameStartHint">A moth who carries letters at night…</string>
@@ -7803,6 +7806,8 @@
     <string name="settingsAppearanceSizeDescription">Make text and everything around it larger or smaller.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Make text and everything around it larger or smaller. %1$s changes the same size.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Make text and everything around it larger or smaller. %1$s and %2$s change the same size.</string>
+    <string name="settingsAppearanceStudioOpen">Keep everything open on the studio</string>
+    <string name="settingsAppearanceStudioOpenDescription">The message box and your last messages always stand under the board, and panels stand on both sides. Off, they open on the right when you ask for them.</string>
     <string name="settingsAppearanceTheme">Theme</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">Show %1$s theme</item>
@@ -9575,6 +9580,7 @@
     <string name="settingsPanelsCollapsed">Collapsed</string>
     <string name="settingsPanelsHidden">Hidden</string>
     <string name="settingsPanelsIntro">Where each panel sits on your rails, in order.</string>
+    <string name="settingsPanelsIntroSide">These panels open on the right of your studio. Switch off the ones you do not want there.</string>
     <string name="settingsPanelsKeysMove">move ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">open or collapse ·</string>
     <string name="settingsPanelsKeysOtherRail">other rail ·</string>
@@ -11520,6 +11526,27 @@
     <string name="shellSettingSearchGroup">Settings</string>
     <string name="shellSettingSearchHint">Arrow keys choose · Enter opens · Escape goes back</string>
     <string name="shellSettingSearchLabel">Search settings</string>
+    <string name="shellSideChat">Chat</string>
+    <string name="shellSideClose">Close panels</string>
+    <string name="shellSideEmpty">Nothing in %1$s yet.</string>
+    <string name="shellSideGmAnswered">Answered you</string>
+    <string name="shellSideGmReading">Reading your message</string>
+    <string name="shellSideGmWorking">Working</string>
+    <string name="shellSideGmWriting">Writing back</string>
+    <string name="shellSideMore">More</string>
+    <string name="shellSideMoreLabel">More panels</string>
+    <string name="shellSidePanels">Panels</string>
+    <string name="shellSideShowOne">Show one</string>
+    <string name="shellSideShowTwo">Show two</string>
+    <string name="shellSideStartAsk">Ask a question</string>
+    <string name="shellSideStartAskDraft">How do I</string>
+    <string name="shellSideStartBroken">Something is broken</string>
+    <string name="shellSideStartBrokenDraft">This is broken:</string>
+    <string name="shellSideStartChange">Change something</string>
+    <string name="shellSideStartChangeDraft">Please change</string>
+    <string name="shellSideStartIdea">I have a new idea</string>
+    <string name="shellSideStartIdeaDraft">My idea:</string>
+    <string name="shellSideTalk">Talk to your GM</string>
     <string name="shellTopBarBack">Back</string>
     <string name="shellTopBarCloseWindow">Close window</string>
     <string name="shellTopBarMaximize">Maximize</string>
