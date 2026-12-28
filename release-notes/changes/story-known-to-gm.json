@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "story-known-to-gm",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Your GM and your writing model know your story",
+      "body": "The GM reads the story pages you approved when you ask about your game's story. Help me write now also knows the pages that name the one you are on, and the ones you have not approved yet. Words typed just before you close HeyGM are saved.",
+      "noPicture": "The answers come from your own AI, and saving shows nothing on the screen.",
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

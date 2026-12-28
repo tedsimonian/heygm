@@ -11,12 +11,9 @@ The link comes from that computer's Settings → Devices (`DevicesTab.prompt.md`
 <JoinAnotherMac state="refused" reason="used" address="192.168.1.20"/>
 ```
 **The chip.**
-On the first-launch stage, under the choice One already running (readme, "The first launch"), the group follows a `--line-1` hairline apart: the micro label `YOUR FIRST MATE IS ON ANOTHER COMPUTER`, then on their own line three chips in the provider chips' shape, "+ Set up from your first mate's computer", "+ Paste its link" and "+ Join by its address" (captain's approval of INF-1827, and of INF-4931 for the first), each reached with Tab.
+On the first launch, the choice I already run somewhere opens a page of its own (readme, "The first launch"): the micro label `YOUR FIRST MATE IS ON ANOTHER COMPUTER`, then the ways in as the same full-width rows the list of AIs has, "Set up from your first mate's computer", "Paste its link" and "Join by its address", each reached with Tab.
 A Windows PC keeps the last two alone, since only a Mac and an x64 or ARM64 Linux computer can be added by their address.
-It is not a provider: it never appears on the Intelligence tab's foot, and the existing subscription chips above it remain under "Welcome aboard HeyGM, Captain".
-The caption is the first mate: "I'm your first mate.
-I'll help you manage the rest of the crew.", then its question "Where should I live?
-Pick a computer that stays on as much as possible." over the three choices.
+It is not a provider: it never appears in the list of AIs.
 Another computer's commands end at "Paste its link", which opens this group's paste aside directly, and its setup's "Connect to it instead" opens "By its address" with that address; Cancel leaves the chips.
 The words stay visible in short windows, within the stage's scrolling band.
 
@@ -52,8 +49,11 @@ Copy it again on your other computer."
 A link joins only by being pasted here: nothing on either computer opens one from a web page or a document.
 
 **By its address.**
-"+ Join by its address" opens the same aside: "Join by its address" at `--text-base --fg-1` weight 500, then the `--text-sm --fg-2` line "The account and computer, as you sign in to it with SSH.", followed by Devices' own "Remote Login must be on there."
-(on Linux, "Its SSH server, or Remote Login on a Mac, must be on.").
+"+ Join by its address" opens the same aside: "Join by its address" at `--text-base --fg-1` weight 500, then the `--text-sm --fg-2` line "Type your user name there, then @, then the computer's name.
+Not sure about the port?
+Leave it empty.", followed by Devices' own "Remote Login must be on there."
+(on Linux, "SSH must be on there, so I can sign in.
+On a Mac it is called Remote Login.").
 A mono `Input` with the placeholder "kun@studio", beside it the narrow mono "Port" field from Devices' "By its address" (`DevicesTab.prompt.md`), a small primary "Continue" that stays disabled while the address is empty, and a ghost "Cancel".
 A Mac and a Linux computer join alike.
 While it works, the aside reads "Reaching kun@studio with your SSH key…" over "This takes a moment.", with no spinner; while it lets HeyGM's own key in, "Letting HeyGM's own key in on kun@studio…".

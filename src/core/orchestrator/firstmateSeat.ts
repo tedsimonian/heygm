@@ -429,6 +429,9 @@ export class FirstmateSeat {
   /** The last attach found its account paused: the seat waits, as admission's pause does. */
   pausedAtAttach = false;
 
+  /** Whether the first launch's gate is up, as its last read found it. */
+  gateUp: () => boolean = () => false;
+
   /** Why the last session create failed, for the ask that turn had opened. */
   sessionFailure: string | undefined;
 
@@ -1513,10 +1516,13 @@ export class FirstmateSeat {
     if (isAuthFailureMessage(message) || message.includes("No signed-in model")) {
       const account = this.seatAccount();
       const access = account ? this.options.flagship?.accessOf(account) : undefined;
+      const body = this.signInCardBody();
+      // Nobody signed in yet: the first launch's gate asks for that, and a card would cover it.
+      if (body === FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS && this.gateUp()) return;
       this.options.supervisor.cards.hostCards.addAuthDecisionCard(
         FIRSTMATE_SIGN_IN_CARD_ID,
         "firstmate",
-        this.signInCardBody(),
+        body,
         { ...(account ? { account } : {}), ...(access ? { access } : {}) },
       );
       return;

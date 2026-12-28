@@ -67,7 +67,8 @@ test("a person has a page written, uses it, approves it and settles a clash by k
 
     await press(m.storyWriteHelp());
     const ask = screen.locator("[data-story-ask]");
-    await focusOn(ask);
+    await expect(ask).toBeFocused();
+    await expect(ask).toBeInViewport({ ratio: 1 });
     await typeInto(ask, "Say who she is.");
     await press(m.storyWrite());
     await expect(screen.getByText(WRITTEN_NOTE)).toBeVisible();

@@ -7,6 +7,7 @@ import type { ModelsCatalogView } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
+import { showEveryAi } from "./connectList";
 import type { LaunchedApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { writeMockCodexClient } from "./mockCodexClient";
@@ -340,6 +341,7 @@ test("Claude shows its allowance like any subscription, with no sign of its clie
     await expect(meters.filter({ hasText: percent })).toBeVisible();
   }
 
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   // The standing product rule (AGENTS.md): connecting Claude exposes no client machinery.
   // Antigravity has an explicit CLI-install step; only its chip and link may name the CLI.
   const agyInstall = `:is([data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"], [data-connect-install="${ANTIGRAVITY_PROVIDER_ID}"])`;
@@ -374,6 +376,7 @@ test("a Cursor account from an earlier version is skipped, and its store is kept
   await expect(intelligence).toBeVisible();
   await expect(intelligence.getByText(LEFTOVER_CURSOR_LABEL)).toHaveCount(0);
   await expect(intelligence.getByText("Cursor", { exact: true })).toHaveCount(0);
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   await expect(page.locator('[data-connect-provider="cursor"]')).toHaveCount(0);
   const accounts = await page.evaluate(() => window.heygm.accounts.list());
   expect(accounts.map((account) => account.id)).not.toContain(LEFTOVER_CURSOR);

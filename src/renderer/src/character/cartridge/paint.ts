@@ -1,3 +1,4 @@
+import { drawFace } from "@shared/gmFace";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkFamily } from "@shared/workAreas";
@@ -8,7 +9,7 @@ import { clamp01, see } from "./camera";
 import { dimmed } from "./dimmed";
 import { BODY_TALL, type CartridgeFace, drawShell, NAME_FACE, SHELL_ROOM, SHELLS } from "./figures";
 import { CASE_SIZE, caseStand } from "./layout";
-import { dotsOn, drawFace, FILM_STILL } from "./pixels";
+import { dotsOn, FILM_STILL } from "./pixels";
 import type { JobPlace } from "./places";
 import {
   type ArrowFrame,

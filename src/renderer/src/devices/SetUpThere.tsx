@@ -383,7 +383,7 @@ export function SetUpThereView(props: SetUpThereViewProps) {
             <Button variant="primary" size="sm" onClick={() => props.onKeyYes(phase.line)}>
               {m.devicesJoinKeyYes()}
             </Button>
-            <Button variant="ghost" size="sm" autoFocus onClick={props.onBack}>
+            <Button variant="ghost" size="sm" data-step-back="" autoFocus onClick={props.onBack}>
               {m.devicesJoinCancel()}
             </Button>
           </div>

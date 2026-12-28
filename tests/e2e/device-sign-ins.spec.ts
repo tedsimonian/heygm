@@ -40,6 +40,7 @@ import { signInsGitSends } from "../helpers/gitUpstream";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { waitForFirstmateIdle } from "./crew";
 import {
   addCustomHeader,
@@ -364,6 +365,7 @@ function scriptedClaude(terminalSignedIn = false, organization?: string) {
 /** Claude's row there, signed in with the code its link shows pasted back. */
 async function signInClaudeThere(page: Page, deviceId: string) {
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
   await aside.getByLabel(`The code for ${PLACE.who}`).fill(CLAUDE_CODE);
@@ -538,8 +540,10 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   await expect(group).toBeVisible();
   await expect(group.locator("[data-device-no-sign-ins]")).toBeVisible();
   // No Claude Code there, so its chip cannot start one.
+  await showEveryAi(group);
   await expect(group.locator('[data-connect-provider="anthropic-claude"]')).toBeDisabled();
 
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openrouter"]').click();
   await group.getByRole("button", { name: "API key", exact: true }).click();
   const aside = group.locator('[data-sign-in-step="openrouter"]');
@@ -585,6 +589,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   // sign-in does not wait: the address the browser ends on is pasted back
   // here, and the allowance it reads there shows in its row.
   await recordOpens(app);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openai-codex"]').click();
   const codex = group.locator('[data-sign-in-step="openai-codex"]');
   await codex.getByRole("button", { name: m.accountsConnectBrowser(), exact: true }).click();
@@ -621,6 +626,7 @@ test("a computer signs in to Claude with the link opened here and the code it sh
   });
   await openIntelligence(page, deviceId);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
   await expect(aside.getByRole("button", { name: "Open the link", exact: true })).toBeVisible();
@@ -933,6 +939,7 @@ test("a computer's own account is preferred, renamed and paused by keys from its
   const { app, page, deviceId, dataDir } = await homeAndComputer();
   await openIntelligence(page, deviceId);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  await showEveryAi(group);
   await group.locator('[data-connect-provider="openrouter"]').click();
   await group.getByRole("button", { name: "API key", exact: true }).click();
   const aside = group.locator('[data-sign-in-step="openrouter"]');
@@ -1238,6 +1245,7 @@ test("a custom API added on a computer is kept there and its model can be placed
   try {
     await openIntelligence(page, deviceId);
     const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+    await showEveryAi(group);
     await group.locator("[data-connect-custom-api]").click();
     await expect(page.getByRole("dialog", { name: "Add a custom API as Builder" })).toBeVisible();
     const key = "sk-e2e-custom-there";
@@ -1405,6 +1413,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
     );
   try {
     await openIntelligence(page);
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').first().click();
     await fillCustomApi(page, {
       name: "Studio models",
@@ -1527,6 +1536,7 @@ test("a custom API used on a computer, and approved again there, checks there on
   const thereKey = "sk-e2e-custom-borrowed-there";
   try {
     await openIntelligence(page);
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').first().click();
     await fillCustomApi(page, {
       name: "Studio models",

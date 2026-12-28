@@ -728,6 +728,18 @@ describe("FirstmateAgent", () => {
     ]);
     expect(new InboxStore(db).allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
     expect(tasks.list().filter((record) => record.kind === "question")).toEqual([]);
+
+    // The first launch's gate asks for a first sign-in itself, so no card
+    // covers it, and what was typed still waits.
+    supervisor.cards.hostCards.clearAuthDecisionCard(card.id);
+    agent.readsGate(() => true);
+    await agent.converse("a cat that fishes");
+    await tick();
+    expect(cards.filter((entry) => entry.title === PROVIDER_SIGN_IN_TITLE)).toEqual([]);
+    expect(tasks.capture.listOpenAsks().map((ask) => [ask.text, ask.delivery])).toEqual([
+      ["hello", "held"],
+      ["a cat that fishes", "held"],
+    ]);
   });
 
   it("reset clears the rolling session and the inbox", async () => {

@@ -13,6 +13,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import type { AppDatabase } from "../../src/core/storage/db";
 import { InboxStore } from "../../src/core/storage/inboxStore";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import type { StoryService } from "../../src/core/story/storyService";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import type { WorkspaceService } from "../../src/core/workspace/workspaceService";
@@ -98,6 +99,7 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
     supervisor,
     tasks,
     knowledge,
+    story: { projectNamed: () => undefined, approvedCount: () => 0 } as unknown as StoryService,
     integrations: new IntegrationsService({
       bindings: [],
       store: new IntegrationSettingsStore(paths.integrationsDir),

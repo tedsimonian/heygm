@@ -2,8 +2,10 @@ import type { UpdateStatus } from "@shared/update";
 import { UPDATE_WORDS, UPDATE_WORK_WORDS } from "@shared/updateWords";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
+import { Blocks } from "../design/core/Blocks";
 import { useMinute } from "../design/core/useMinute";
 import { useCommandKeys } from "./keyHints";
+import { UPDATE_BLOCKS, updateBlocks } from "./UpdateTray";
 import { checkForUpdates, installOfferedUpdate, updateLater, useUpdateState } from "./updateState";
 import {
   type UpdateStep,
@@ -40,7 +42,7 @@ export function runUpdateStep(action: UpdateStepAction, command?: string): Promi
   }
 }
 
-function Command({ command }: { command: string }) {
+export function UpdateCommand({ command }: { command: string }) {
   return (
     <code
       data-update-command=""
@@ -109,10 +111,13 @@ function StepLine({
 export function UpdateStepText({
   step,
   strong = false,
+  bare = false,
   onAction = (action) => void runUpdateStep(action),
 }: {
   step: UpdateStep;
   strong?: boolean;
+  /** The words alone: the update tray draws the bar and the command itself. */
+  bare?: boolean;
   onAction?: (action: UpdateStepAction) => void;
 }) {
   return (
@@ -125,7 +130,7 @@ export function UpdateStepText({
           data-update-line=""
           role={step.problem ? "alert" : "status"}
           style={{
-            fontSize: "var(--text-sm)",
+            fontSize: bare ? "inherit" : "var(--text-sm)",
             color: step.problem ? "var(--warn)" : strong ? "var(--fg-1)" : "var(--fg-2)",
           }}
         >
@@ -138,12 +143,12 @@ export function UpdateStepText({
           )}
         </div>
       )}
-      {step.percent !== undefined && (
-        <progress
-          aria-label={UPDATE_WORDS.progress}
-          value={step.percent}
-          max={100}
-          style={{ width: "100%", accentColor: "var(--accent)" }}
+      {!bare && step.percent !== undefined && (
+        <Blocks
+          value={updateBlocks(step.percent)}
+          of={UPDATE_BLOCKS}
+          label={UPDATE_WORDS.progress}
+          words={`${Math.round(step.percent)}%`}
         />
       )}
       {step.waiting?.map((task) => (
@@ -155,23 +160,25 @@ export function UpdateStepText({
           {UPDATE_WORK_WORDS.waitingFor(task)}
         </div>
       ))}
-      {step.command && <Command command={step.command} />}
+      {!bare && step.command && <UpdateCommand command={step.command} />}
     </div>
   );
 }
 
-function StepButton({
+export function StepButton({
   button,
   variant,
   command,
   onAction,
   hook,
+  size = "md",
 }: {
   button: UpdateStepButton;
   variant: "primary" | "secondary" | "ghost";
   command?: string;
   onAction: (action: UpdateStepAction) => void;
   hook?: boolean;
+  size?: "sm" | "md";
 }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -185,7 +192,7 @@ function StepButton({
   return (
     <Button
       variant={variant}
-      size="sm"
+      size={size}
       data-update-action={button.action}
       {...(hook ? { "data-update-check": "" } : {})}
       {...keys}
@@ -238,6 +245,7 @@ export function UpdateStepButtons({
       {step.secondary && (
         <StepButton
           key={step.secondary.action}
+          size="sm"
           button={step.secondary}
           variant="ghost"
           command={step.command}
@@ -247,6 +255,7 @@ export function UpdateStepButtons({
       )}
       <StepButton
         key={step.primary.action}
+        size="sm"
         button={step.primary}
         // Checking is the quiet step; every other next step is the primary.
         variant={step.primary.action === "check" ? "secondary" : "primary"}
