@@ -37,6 +37,19 @@ const Ico = {
       <path d="m15 18-6-6 6-6" />
     </svg>
   ),
+  // Lucide search and settings.
+  find: (
+    <svg width="18" height="18" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+  ),
+  settings: (
+    <svg width="18" height="18" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  ),
   // The window's own buttons where the app draws them: Lucide minus,
   // square, copy and x.
   minimize: (
@@ -131,6 +144,9 @@ function WindowControls() {
   );
 }
 
+/** An icon of the bar while its screen is the one shown, as a word is marked. */
+const HERE: React.CSSProperties = { background: "var(--bg-3)", color: "var(--fg-1)" };
+
 /** One word of the bar: a quiet button, marked while its screen is the one shown. */
 function Word({
   children,
@@ -158,14 +174,14 @@ export type TopBarProps = {
 
 /**
  * The window's bar: which game at the start, the studio's places as words in
- * the middle, and Find and Settings at the end (docs/renderer.md, "The top
- * bar"). Words, not icons; an icon stands only for something going on now.
+ * the middle of the window, and Find and Settings at the end as the two icons
+ * everyone knows, their names on rest (docs/renderer.md, "The top bar").
  */
 export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const home = view === "home";
-  const { keys: _settings, ...settingsKeys } = useCommandKeys("settings.open");
-  const { keys: _find, ...findKeys } = useCommandKeys("commands.search");
+  const settingsKeys = useCommandKeys("settings.open");
+  const findKeys = useCommandKeys("commands.search");
   const { keys: _story, ...storyKeys } = useCommandKeys("story.open");
   const { keys: _editors, ...editorsKeys } = useCommandKeys("editors.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
@@ -185,8 +201,9 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
     const bar = barRef.current?.getBoundingClientRect();
     const start = startRef.current?.getBoundingClientRect();
     const end = endRef.current?.getBoundingClientRect();
-    if (!bar || !start || !end) return null;
-    return { left: start.left - bar.left - 12, right: end.left - bar.left };
+    if (!startRef.current || !bar || !start || !end) return null;
+    const edge = Number.parseFloat(getComputedStyle(startRef.current).paddingInlineStart);
+    return { left: start.left - bar.left + edge - 12, right: end.left - bar.left };
   }, []);
   // The sound button stays while its music has played in this window, so
   // turning it off there does not take the button away from under the hand.
@@ -197,14 +214,16 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
     <div
       ref={barRef}
       data-topbar=""
-      style={{
-        height: TOP_BAR_HEIGHT,
-        // Leave room for a Mac's window buttons, which sit on the bar's line,
-        // or for the window's own buttons where the app draws them.
-        padding: appControls
-          ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
-          : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
-      }}
+      style={
+        {
+          height: TOP_BAR_HEIGHT,
+          // Room for a Mac's window buttons, which sit on the bar's line, or for
+          // the window's own where the app draws them. The parts beside the words
+          // hold it (topBar.css), so the words stay in the window's middle.
+          "--bar-left": appControls ? "16px" : `${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
+          "--bar-right": appControls ? `${WINDOW_CONTROLS_CLEARANCE}px` : "16px",
+        } as React.CSSProperties
+      }
     >
       <div ref={startRef} data-topbar-start="">
         {/* Path and Story are words of this bar, so Studio beside them is the way back. */}
@@ -228,6 +247,8 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
         {home && <FirstMateLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
         {home && <WorkSetupLine style={noDrag} />}
+        {/* Beside the game, where there is room: at the end it would push the words off the middle. */}
+        <UpdateIndicator />
       </div>
       <nav aria-label={m.shellNav()} data-topbar-nav="">
         <Word here={home || view === "work"} onClick={() => onView("home")}>
@@ -246,7 +267,6 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
       <div ref={endRef} data-topbar-actions="">
         {/* In December, Wrapped's door, first in the group (docs/usage.md, "The December door"). */}
         <WrappedDoor style={noDrag} hidden={!home} />
-        <UpdateIndicator />
         {home && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={!home || (quiet && !chatShown)} />
@@ -260,12 +280,24 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
             {m.shellSidePanels()}
           </Word>
         )}
-        <Word {...findKeys} onClick={() => openCommandSearch()} aria-haspopup="dialog">
-          {m.shellNavFind()}
-        </Word>
-        <Word {...settingsKeys} here={view === "settings"} onClick={() => onView("settings")}>
-          {m.shellTopBarSettings()}
-        </Word>
+        <IconButton
+          {...findKeys}
+          label={m.shellNavFind()}
+          style={noDrag}
+          aria-haspopup="dialog"
+          onClick={() => openCommandSearch()}
+        >
+          {Ico.find}
+        </IconButton>
+        <IconButton
+          {...settingsKeys}
+          label={m.shellTopBarSettings()}
+          style={view === "settings" ? { ...noDrag, ...HERE } : noDrag}
+          aria-current={view === "settings" ? "page" : undefined}
+          onClick={() => onView("settings")}
+        >
+          {Ico.settings}
+        </IconButton>
       </div>
       {appControls && <WindowControls />}
     </div>

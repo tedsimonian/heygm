@@ -511,6 +511,14 @@ export async function makeSmallChange(words: string, answers?: PathAnswers): Pro
   await startWork((repoId) => window.heygm.game.smallChange(repoId, words));
 }
 
+/** Hands a player's note to a plain model at once; its own row says how it goes. */
+export async function fixNote(noteId: string): Promise<void> {
+  const { game, busy } = read();
+  if (!game || busy || connectsFirst()) return;
+  const next = await run(m.gameStartFailed(), () => window.heygm.game.fixNote(game.repoId, noteId));
+  if (next && read().game?.repoId === next.repoId) set({ game: next });
+}
+
 /** Asks the GM about the game at once. Words already waiting in the message box are never sent with it. */
 export function askGm(words: string): void {
   leavePath();
