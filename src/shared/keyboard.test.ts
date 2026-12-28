@@ -109,6 +109,7 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "words.open",
       "work.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",
@@ -257,6 +258,7 @@ describe("the command catalog", () => {
       "cards.next-tab",
       "cards.previous-tab",
       "story.open",
+      "words.open",
       "work.open",
       "settings.open",
       "game.open", // The game path opens from its flag, or is chosen by name.

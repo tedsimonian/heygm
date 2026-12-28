@@ -28,6 +28,7 @@ import { FRAME_PRIVATE_SCRIPT } from "./framePrivateScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
+import { FRAME_WORDS_SCRIPT } from "./frameWordsScript";
 import { READ_VALUE_DECODER } from "./readTransfer";
 
 /**
@@ -228,6 +229,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_FIND_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
+  ${FRAME_WORDS_SCRIPT}
   var nextId = 1;
   var pending = {};
   var subscriptions = {};
@@ -687,6 +689,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (changed) themeListeners.slice().forEach(function (listener) { listener(theme); });
       // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
       privateSet(data.private);
+      wordsSet(data.words);
     }
   });
   var fm = {
@@ -1085,4 +1088,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-v0ypL9ha2bwEmtaf9PiWpcsUYosBRgcg8dLpbGcDzek=";
+export const FRAME_BRIDGE_SHA256 = "sha256-AbaQWBllpzEB35pDISJFE3x134OBOwh8qW+QoLq2hxg=";

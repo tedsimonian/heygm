@@ -1,0 +1,99 @@
+/* HeyGM's own words and what they mean (docs/words.md). Story's names draw the same line (story.css). */
+::highlight(inf-word) {
+  text-decoration: underline 1.5px var(--accent);
+  text-underline-offset: 3px;
+}
+.word-says {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.word-says strong {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.word-says p {
+  margin: 0;
+}
+/* A quiet button's words line up with the text above it. */
+.word-says button {
+  margin-inline-start: calc(-1 * var(--space-3));
+}
+.word-list-over {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
+  backdrop-filter: var(--blur-overlay);
+}
+.word-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(560px, 100%);
+  height: min(640px, 100%);
+  padding: var(--space-5);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-l);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-2);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  text-align: start;
+}
+.word-list h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.word-list-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: var(--radius-s);
+}
+.word-list-rows p {
+  margin: 0;
+  color: var(--fg-2);
+}
+.word-list-rows section + section {
+  margin-top: var(--space-5);
+}
+.word-list h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.word-list dl {
+  margin: 0;
+}
+.word-list dl > div {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-m);
+}
+.word-list dl > div[data-at] {
+  background: var(--accent-dim);
+}
+.word-list dt {
+  font-weight: 500;
+}
+.word-list dd {
+  margin: 0;
+  color: var(--fg-2);
+}
+.word-list-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.word-list-foot > :last-child {
+  margin-inline-start: auto;
+}
