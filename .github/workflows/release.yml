@@ -1,12 +1,13 @@
 name: Release
 
 # Every change that reaches main becomes a release (docs/releases.md): the next
-# version, its notes, an installer for Windows, Mac and Linux, and the update
-# files installed copies read.
+# version and a GitHub page with its notes.
 #
-# It is OFF until the owner sets the repository variable MAKE_INSTALLERS to
-# "on". While it is off this makes no installer, no version and no release; the
-# change files wait, and the first release carries them all.
+# Installers are OFF until the owner sets the repository variable
+# MAKE_INSTALLERS to "on". While they are off nothing is built, the page says
+# there is no download yet, and neither installed copies nor the product page
+# hear about the release. Once on, a release also carries an installer for
+# Windows, Mac and Linux and the update files installed copies read.
 #
 # workflow_run starts it with a token that can write, so it only ever runs code
 # that is already on main and passed every check there, never a pull request's.
@@ -29,8 +30,7 @@ jobs:
   version:
     name: Pick the version and write its notes
     if: >-
-      vars.MAKE_INSTALLERS == 'on'
-      && github.event.workflow_run.conclusion == 'success'
+      github.event.workflow_run.conclusion == 'success'
       && github.event.workflow_run.event == 'push'
       && github.event.workflow_run.head_branch == 'main'
       && github.event.workflow_run.head_repository.full_name == github.repository
@@ -41,6 +41,8 @@ jobs:
     outputs:
       version: ${{ steps.commit.outputs.version }}
       commit: ${{ steps.commit.outputs.commit }}
+      # Read once, so one release never changes its mind half way.
+      installers: ${{ vars.MAKE_INSTALLERS == 'on' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -54,13 +56,13 @@ jobs:
       - id: commit
         run: scripts/release/commit-version.sh
       - name: Keep the notes the app shows
-        if: steps.commit.outputs.version
+        if: steps.commit.outputs.version && vars.MAKE_INSTALLERS == 'on'
         env:
           VERSION: ${{ steps.commit.outputs.version }}
           COMMIT: ${{ steps.commit.outputs.commit }}
         run: node scripts/release-notes.ts generate --version "$VERSION" --source "$COMMIT" --out "$RUNNER_TEMP/release-notes/release-notes.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.commit.outputs.version
+        if: steps.commit.outputs.version && vars.MAKE_INSTALLERS == 'on'
         with:
           name: release-notes-catalog
           path: ${{ runner.temp }}/release-notes
@@ -70,7 +72,7 @@ jobs:
   windows:
     name: Build for Windows
     needs: version
-    if: needs.version.outputs.version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
     runs-on: windows-2025
     timeout-minutes: 60
     defaults:
@@ -135,7 +137,7 @@ jobs:
   linux:
     name: Build for Linux (${{ matrix.chip }})
     needs: version
-    if: needs.version.outputs.version
+    if: needs.version.outputs.version && needs.version.outputs.installers == 'true'
     strategy:
       matrix:
         include:
@@ -179,18 +181,19 @@ jobs:
           compression-level: 0
           retention-days: 3
 
-  mac:
-    name: Build for Mac
-    needs: version
-    if: needs.version.outputs.version
-    uses: ./.github/workflows/mac-app.yml
-    with:
-      ref: ${{ needs.version.outputs.commit }}
-      version: ${{ needs.version.outputs.version }}
+  # The Mac build joins here once its workflow is on main (docs/releases.md,
+  # "Before the installers"). Until then a release with installers stops at the
+  # missing Mac file.
 
   publish:
     name: Publish the release
-    needs: [version, windows, linux, mac]
+    needs: [version, windows, linux]
+    # With installers off the builds are skipped. With them on, all must succeed.
+    if: >-
+      !cancelled()
+      && needs.version.outputs.version
+      && (needs.version.outputs.installers != 'true'
+        || (needs.windows.result == 'success' && needs.linux.result == 'success'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -206,21 +209,30 @@ jobs:
         with:
           ref: ${{ needs.version.outputs.commit }}
           fetch-depth: 0
-      - *pnpm
       - *node
+      - name: Write the page of a release with no installers
+        if: needs.version.outputs.installers != 'true'
+        run: scripts/release/page-only.sh "$RUNNER_TEMP/release"
+      - uses: ./.github/actions/pnpm
+        if: needs.version.outputs.installers == 'true'
       - run: pnpm install --frozen-lockfile --ignore-scripts
+        if: needs.version.outputs.installers == 'true'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: needs.version.outputs.installers == 'true'
         with:
           path: ${{ runner.temp }}/built
           merge-multiple: true
       - name: Gather every file, with its checksum
+        if: needs.version.outputs.installers == 'true'
         run: scripts/release/gather-files.sh "$RUNNER_TEMP/built" "$RUNNER_TEMP/release"
       - name: Put the release on GitHub
         run: scripts/release/publish.sh "$RUNNER_TEMP/release"
       - name: Tell installed copies about it
+        if: needs.version.outputs.installers == 'true'
         run: scripts/release/publish-feed.sh "$RUNNER_TEMP/release" "$RUNNER_TEMP/feed"
       - name: Bring the version and the changelog to main
         run: scripts/release/bring-to-main.sh
       # A release made with this token starts no other job by itself.
       - name: Refresh the download button on heygm.dev
+        if: needs.version.outputs.installers == 'true'
         run: gh workflow run docs.yml --ref main

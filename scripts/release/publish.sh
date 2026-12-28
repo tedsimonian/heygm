@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Puts one release on GitHub (docs/releases.md): a draft first, every file into
-# it, and only then public, so nobody ever meets half a release. VERSION and
-# COMMIT name the release. A draft an earlier try left is replaced; a public
-# release of this version is never touched.
+# it, and only then public, so nobody ever meets half a release. A folder with no
+# files makes a page with the notes alone. VERSION and COMMIT name the release. A
+# draft an earlier try left is replaced; a public release of this version is
+# never touched.
 #
-#   scripts/release/publish.sh <folder from gather-files.sh>
+#   scripts/release/publish.sh <folder from gather-files.sh or page-only.sh>
 set -euo pipefail
 
 release="$1" tag="v$VERSION"
@@ -21,7 +22,9 @@ fi
 kind=()
 if [[ "$VERSION" == *-* ]]; then kind=(--prerelease); fi
 
+shopt -s nullglob
+files=("$release"/files/*)
 gh release create "$tag" --draft "${kind[@]}" --target "$COMMIT" \
-  --title "HeyGM $VERSION" --notes-file "$release/body.md" "$release"/files/*
+  --title "HeyGM $VERSION" --notes-file "$release/body.md" "${files[@]}"
 gh release edit "$tag" --draft=false
 echo "HeyGM $VERSION is out."

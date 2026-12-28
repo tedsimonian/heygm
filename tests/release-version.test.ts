@@ -62,9 +62,26 @@ describe("the notes", () => {
 
   it("calls only an early version a beta", () => {
     const body = (version: string) =>
-      releaseBody({ version, downloadBase: "https://x.example/", section: "Words" });
+      releaseBody({
+        version,
+        downloadBase: "https://x.example/",
+        section: "Words",
+        installers: true,
+      });
     expect(body("0.2.0-beta.1")).toContain("This is a beta");
     expect(body("0.2.0")).not.toContain("beta");
     expect(body("0.2.0")).toContain("(https://x.example/v0.2.0/HeyGM-0.2.0-windows-x64-setup.exe)");
+  });
+
+  it("offers no download when there are no installers", () => {
+    const body = releaseBody({
+      version: "0.2.0-beta.1",
+      downloadBase: "https://x.example/",
+      section: "Words",
+      installers: false,
+    });
+    expect(body).toContain("## No download yet");
+    expect(body).toContain("## What's new\n\nWords");
+    expect(body).not.toMatch(/x\.example|Update button|Open Anyway/);
   });
 });

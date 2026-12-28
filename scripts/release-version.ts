@@ -11,9 +11,9 @@
  *   node scripts/release-version.ts prepare [--date YYYY-MM-DD]
  *     Writes that version into package.json, adds its section on top of
  *     CHANGELOG.md and prints the version.
- *   node scripts/release-version.ts body --version <v> --out <file>
- *     The words of the GitHub release: what to download, then that version's
- *     section of CHANGELOG.md.
+ *   node scripts/release-version.ts body --version <v> --out <file> [--no-installers]
+ *     The words of the GitHub release: what to download, or that there is no
+ *     download yet, then that version's section of CHANGELOG.md.
  *
  * `--repo <dir>` points at another checkout. Nothing here commits, tags or
  * publishes. Plain Node 24 type stripping, so it runs before any install.
@@ -129,13 +129,32 @@ export function sectionOf(changelog: string, version: string): string {
   return (end < 0 ? rest : rest.slice(0, end)).join("\n").trim();
 }
 
-/** The GitHub release's own page: what to download and how to open it, then what is new. */
-export function releaseBody(input: { version: string; downloadBase: string; section: string }): string {
+/**
+ * The GitHub release's own page: what to download and how to open it, then what
+ * is new. With no `installers` it says there is no download yet.
+ */
+export function releaseBody(input: {
+  version: string;
+  downloadBase: string;
+  section: string;
+  installers: boolean;
+}): string {
   const { version } = input;
   const file = (name: string, words: string) => `[${words}](${input.downloadBase}v${version}/${name})`;
   const early = isEarlyVersion(version)
     ? "This is a beta: an early version. Things can still break or change.\n\n"
     : "";
+  if (!input.installers)
+    return `${early}## No download yet
+
+HeyGM isn't ready to download. This page only shows what changed. The download will come with a later version.
+
+GitHub adds two "Source code" files below by itself. They are for programmers and don't install HeyGM.
+
+## What's new
+
+${input.section}
+`;
   return `${early}## Download
 
 | Your computer | Get this |
@@ -241,6 +260,7 @@ function main(argv: string[]): void {
       date: { type: "string" },
       version: { type: "string" },
       out: { type: "string" },
+      "no-installers": { type: "boolean", default: false },
     },
   });
   const [command] = positionals;
@@ -260,9 +280,9 @@ function main(argv: string[]): void {
     const section = sectionOf(checkout.read(CHANGELOG), values.version);
     writeFileSync(
       resolve(values.out),
-      releaseBody({ version: values.version, downloadBase, section }),
+      releaseBody({ version: values.version, downloadBase, section, installers: !values["no-installers"] }),
     );
-  } else throw new Error("usage: node scripts/release-version.ts next | newest | prepare | body --version <v> --out <file>");
+  } else throw new Error("usage: node scripts/release-version.ts next | newest | prepare | body --version <v> --out <file> [--no-installers]");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]))

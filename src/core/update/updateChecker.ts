@@ -300,6 +300,8 @@ export function pickNewestStableRelease(payload: unknown, tap: TapNames = TAP): 
     if (!entry || typeof entry !== "object") continue;
     const record = entry as Record<string, unknown>;
     if (record.draft === true || record.prerelease === true) continue;
+    // A release with notes alone has nothing to update to (docs/releases.md, "The switch").
+    if (Array.isArray(record.assets) && record.assets.length === 0) continue;
     if (typeof record.tag_name !== "string") continue;
     if (!record.tag_name.startsWith(prefix)) continue;
     const version = record.tag_name.slice(prefix.length);

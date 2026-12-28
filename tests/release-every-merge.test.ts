@@ -236,6 +236,41 @@ it("makes one release for each merge, and carries on when main refuses the chang
   expect(version(m)?.version).toBe("0.2.0");
 }, 60_000);
 
+it("makes a page with the notes alone while installers are off", () => {
+  const m = machine();
+  const pageOnly = (made: { version: string; commit: string }) => {
+    const env = { VERSION: made.version, COMMIT: made.commit };
+    const release = join(m.home, `release-${made.version}`);
+    run(m, script("page-only.sh"), [release], env);
+    run(m, script("publish.sh"), [release], env);
+    run(m, script("bring-to-main.sh"), [], env);
+    git(m, "fetch", "-q", "--tags", "origin");
+    return readFileSync(join(release, "body.md"), "utf8");
+  };
+  merge(m, "first", "minor", "feature");
+  const one = version(m) as { version: string; commit: string };
+  const page = pageOnly(one);
+  expect(page).toContain("No download yet");
+  expect(page).toContain("- **About first**: Words.");
+  const made = readFileSync(join(m.home, "gh.log"), "utf8")
+    .split("\n")
+    .find((line) => line.startsWith("release create"));
+  expect(made).toContain("release create v0.2.0-beta.1 --draft --prerelease");
+  // Nothing follows the notes: the release holds no file.
+  expect(made).toMatch(/--notes-file \S+body\.md$/);
+  expect(JSON.parse(onMain(m, "package.json")).version).toBe("0.2.0-beta.1");
+  // Installed copies hear nothing about a version they cannot get.
+  expect(git(m, "ls-remote", "origin", "update-feed")).toBe("");
+
+  // The first release with installers takes the next number and tells them.
+  git(m, "checkout", "-q", "--detach", "origin/main");
+  merge(m, "second", "patch");
+  const two = version(m) as { version: string; commit: string };
+  expect(two.version).toBe("0.2.0-beta.2");
+  publish(m, two);
+  expect(feed(m, "heygm-updates.json").targets.alpha.version).toBe("0.2.0-beta.2");
+}, 60_000);
+
 it("stops when a system's installer is missing", () => {
   const m = machine();
   merge(m, "first", "patch");

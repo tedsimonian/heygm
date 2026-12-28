@@ -5,23 +5,31 @@ Everything a release needs lives in this project's own GitHub: no other server a
 
 ## The switch
 
-Releases are off.
-`.github/workflows/release.yml` makes no version, no installer and no release until the repository variable `MAKE_INSTALLERS` is `on`.
+Every merge into `main` makes a release page with its version and notes, but installers are off.
+`.github/workflows/release.yml` builds none until the repository variable `MAKE_INSTALLERS` is `on`.
 Only the owner decides when: the words are "Create the installers".
 The Mac build reads the same variable, so there is one switch.
 
-While it is off, change files keep collecting in `release-notes/changes/`, and the first release carries them all.
+| | Installers off | Installers on |
+| --- | --- | --- |
+| Version, changelog and release page | Yes | Yes |
+| The page says | "No download yet", then what is new | What to download, then what is new |
+| Windows, Mac and Linux files | None | All of them, or no release |
+| Installed copies are offered the version | No | Yes |
+| The product page builds again | No | Yes |
+
+The product page's download button must skip a release that holds no files, because pages with notes alone stay in the list.
 
 ## From a change to a release
 
 1. A pull request adds one change file, which says what changed in a player's words and how big it is.
 2. The pull request merges into `main`, and "Checks" passes there.
 3. The release job picks the next version from the change files and writes it into `package.json` and `CHANGELOG.md` (`scripts/release-version.ts`).
-4. GitHub's own machines build the installers, each from that same commit.
-5. A draft release takes every file and the notes, and only then becomes public (`scripts/release/`).
-6. The update files on the `update-feed` branch name the new version, so installed copies find it.
+4. With installers on, GitHub's own machines build them, each from that same commit.
+5. A draft release takes the notes and every file, and only then becomes public (`scripts/release/`).
+6. With installers on, the update files on the `update-feed` branch name the new version, so installed copies find it.
 7. The version and the changelog come back to `main`.
-8. The product page builds again, so its download button leads to the new files.
+8. With installers on, the product page builds again, so its download button leads to the new files.
 
 The app shows the same notes after it updates, from the same change files (`docs/release-notes.md`).
 If a step fails, nothing after it happens, and the next merge makes the next release with everything in it.
@@ -90,16 +98,18 @@ The rule in `.github/rulesets/main.json` also stops the release job from writing
 The release still goes out, the job shows a warning, and the next release starts from the last one's tag, so no version is used twice.
 `CHANGELOG.md` on `main` then stays behind.
 
-## The day of the first release
+## Before the installers
 
 Do these in order.
-Nothing before step 5 is public.
+No installer is public before step 6.
 
-1. Build two betas for Windows and Linux without publishing them, install the first and press Update to get the second.
+1. Let `release.yml` build the Mac files too: a `mac` job that calls the Mac build's workflow with the release's version and commit, and that `publish` needs.
+   Without it a release with installers stops at the missing Mac file.
+2. Build two betas for Windows and Linux without publishing them, install the first and press Update to get the second.
    `scripts/windows-update-source.ts` and the `update` job in `.github/upstream-workflows/windows.yml` do this for Windows.
-2. On a Mac, open the installer, start HeyGM, then install a newer build over it and check that games and settings stay.
-3. Replace the original project's picture behind the Mac installer (`FORK.md`, "Not changed yet").
-4. Show the owner the version number and the notes (`node scripts/release-version.ts next`), and wait for a yes.
-5. Set the repository variable `MAKE_INSTALLERS` to `on`.
-   The next merge into `main` makes the release.
-6. Download each file from the product page and open it.
+3. On a Mac, open the installer, start HeyGM, then install a newer build over it and check that games and settings stay.
+4. Replace the original project's picture behind the Mac installer (`FORK.md`, "Not changed yet").
+5. Show the owner the version number and the notes (`node scripts/release-version.ts next`), and wait for a yes.
+6. Set the repository variable `MAKE_INSTALLERS` to `on`.
+   The next merge into `main` makes the first release with files.
+7. Download each file from the product page and open it.

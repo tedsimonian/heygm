@@ -270,6 +270,8 @@ describe("before the targets file exists", () => {
       pickNewestStableRelease([{ tag_name: "heygm-v1.4.0", html_url: "https://example.com/x" }]),
     ).toEqual({ version: "1.4.0", url: null });
     expect(pickNewestStableRelease([{ tag_name: "other-tool-v1.0.0" }])).toBeNull();
+    // A release with notes alone has nothing to install.
+    expect(pickNewestStableRelease([{ tag_name: "heygm-v1.5.0", assets: [] }])).toBeNull();
     expect(pickNewestStableRelease({ tag_name: "heygm-v1.0.0" })).toBeNull();
     expect(pickNewestStableRelease(null)).toBeNull();
   });

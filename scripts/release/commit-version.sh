@@ -28,7 +28,10 @@ if [[ -z "$version" ]]; then
 fi
 git add package.json CHANGELOG.md
 git commit --quiet -m "chore(release): $version"
-git push --force origin HEAD:refs/heads/release-candidate
+# A new branch each time: GitHub refuses this job's token an update that brings
+# a workflow file's change to a branch, such as one merged since the last release.
+git push --quiet origin --delete release-candidate 2> /dev/null || true
+git push origin HEAD:refs/heads/release-candidate
 {
   echo "version=$version"
   echo "commit=$(git rev-parse HEAD)"
