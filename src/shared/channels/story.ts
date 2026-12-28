@@ -9,6 +9,7 @@ import {
   storyPageSaveSchema,
   storySavedSchema,
   storyShelfSchema,
+  storySortedSchema,
   storyWriteAskSchema,
   storyWriterViewSchema,
   storyWrittenSchema,
@@ -85,6 +86,14 @@ export const storyChannels = {
     reach: "views",
     request: z.tuple([id]),
     response: storyCheckedSchema,
+  },
+  /** Asks the writing model what a page's words hold to keep true or to find; each waits as a suggestion. */
+  "inf:story:sort": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([id]),
+    response: storySortedSchema,
   },
   "inf:story:on-purpose": {
     effect: "change",

@@ -21,6 +21,7 @@ import { Rail } from "../plugins/Rail";
 import { useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
 import { StoryScreen } from "../story/StoryScreen";
+import { Words } from "../words/Words";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
 import { cardReadyForCommands, cardStage } from "./cardStage";
@@ -334,6 +335,7 @@ export function App() {
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       <SharePanelHost />
       <LinkInputPanelHost />
+      <Words />
       {home && start === "no" && <HomeMate />}
       <div
         data-rail-row=""

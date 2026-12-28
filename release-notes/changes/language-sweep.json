@@ -1,8 +1,0 @@
-{
-  "exclusions": [
-    {
-      "id": "language-sweep",
-      "reason": "Checks the desktop's language coverage, layout, rotation direction and number formatting in repository tests without changing the app."
-    }
-  ]
-}

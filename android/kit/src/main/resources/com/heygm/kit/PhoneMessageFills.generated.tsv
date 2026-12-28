@@ -2841,6 +2841,7 @@ gameFilesAt	folder
 gameFilesTitle		
 gameFilesTooBig	names	
 gameFilesWhere		
+gameFirstTitle		
 gameFirstVersionTask	name	
 gameFirstWait		
 gameFolderRefused	path	
@@ -2881,6 +2882,8 @@ gameGenreTitle
 gameGenreWhy		
 gameGoOn	step	
 gameGoOnWith	name,step	
+gameHelpersBusy		
+gameHelpersBusyWhy		
 gameHoursFew		
 gameHoursMany		
 gameHoursSome		
@@ -2905,6 +2908,7 @@ gameIdeaName6
 gameIdeaName7		
 gameIdeaName8		
 gameIdeaName9		
+gameIdeaTold		
 gameIdeasMore		
 gameIdeasTitle		
 gameKeepGoing		
@@ -2929,6 +2933,7 @@ gameLineRelease
 gameLiveCrash		
 gameLiveListen		
 gameLiveNewPart		
+gameLiveTitle		
 gameLiveUpdate		
 gameLiveWhy		
 gameLoadFailed		
@@ -3027,6 +3032,7 @@ gamePlainSafeWhy
 gamePlainUnchecked		
 gamePlanDemo		
 gamePlanGo		
+gamePlanMake		
 gamePlanTitle		
 gamePlanWhole		
 gamePlanWhy		
@@ -3141,6 +3147,8 @@ gameStateDone
 gameStateHere		
 gameStateLater		
 gameStateLook		
+gameStateNext		
+gameStateNotYet		
 gameStateOpen		
 gameStateSaid		
 gameStateSkipped		
@@ -10401,9 +10409,10 @@ shellWorkWorking
 starAskButton		
 starAskLabel		
 starAskWords		
+storyAdd		
 storyAddChapter		
 storyAddChoice		
-storyAddFact		
+storyAddIt		
 storyAddPage		
 storyAddScene		
 storyAddSceneLast		
@@ -10413,17 +10422,24 @@ storyAliasesHint
 storyAllApproved		
 storyAppearsIn		
 storyApprove		
+storyApproveNamed	name	
 storyApprovePage		
 storyApproveScene		
 storyApproved		
 storyAskPlaceholder		
 storyBack		
+storyBackPlain		
 storyBackWorld		
 storyBeats		
 storyBeatsHint		
 storyBelieved		
+storyBelongs		
+storyBelongsHint		
 storyBoard		
 storyBody		
+storyCanFind		
+storyCanFindHint		
+storyCancel		
 storyCardAlso	names	
 storyCardConnected		
 storyCardEmpty		
@@ -10433,6 +10449,25 @@ storyCardLess
 storyCardMeant	name	
 storyCardMore		
 storyCardNowhere		
+storyCastHides		
+storyCastHidesNothing		
+storyCastHidesReading		
+storyCastHidesWell		
+storyCastHome		
+storyCastHomeHill		
+storyCastHomeMine		
+storyCastJob		
+storyCastJobMedic		
+storyCastJobMiner		
+storyCastJobRopes		
+storyCastNames		
+storyCastNamesHint		
+storyCastSay	home,job,secret	
+storyCastTell		
+storyCastTellHint	example	
+storyCastTown		
+storyCastUntitled		
+storyChangeTools		
 storyChanged		
 storyChapterEmpty		
 storyChapterNumber	number	
@@ -10452,34 +10487,64 @@ storyChoices
 storyClashOther	page	
 storyClashPurpose		
 storyClashThis		
-storyClues		
-storyCluesHint		
 storyConnect		
 storyConnectHow		
-storyConnections		
+storyConnectedHint		
+storyConnectedNone		
+storyConnectedWhy	words	
+storyDone		
 storyDraft		
 storyEarlier		
+storyEdit		
 storyEditChapters		
 storyEditDone		
+storyEditNamed	name	
 storyEditWords		
 storyEffects		
 storyEffectsHint		
-storyEmptyBody		
 storyEmptyTitle		
 storyEndsHere		
-storyFactText		
-storyFacts		
-storyFactsHint		
 storyFailedModelGone		
 storyFailedNoModel		
 storyFailedProvider		
 storyFailedTimeout		
 storyFailedUnreadable		
+storyFindAdd		
+storyFindAlone		
+storyFindExample		
+storyFindHints	secret	
+storyFindOn	page	
+storyFindTells		
+storyFindWhere		
+storyFindWords		
+storyFindWrongAbout	secret	
+storyFindWrongTick		
+storyFindsEmpty		
+storyFindsHint		
+storyFindsOf	secret	
+storyFindsOn		
+storyFindsTitle		
 storyFromChoice	choice	
 storyFromHelper		
 storyFromWriter	model	
 storyHere		
 storyInNoScene		
+storyKeep		
+storyKeepCost	model	
+storyKeepFind		
+storyKeepHint		
+storyKeepIt		
+storyKeepNone		
+storyKeepOwn		
+storyKeepOwnAdd		
+storyKeepWhy		
+storyKeepWhyExample		
+storyKeepWhyThen		
+storyKeepWords		
+storyKeyHasPage		
+storyKeyNoPage		
+storyKeyTypo		
+storyKindCast		
 storyKindCharacter		
 storyKindGroup		
 storyKindItem		
@@ -10491,7 +10556,19 @@ storyKindScene
 storyKindSecret		
 storyKindTerm		
 storyLater		
+storyLineAdd		
+storyLineAddFor	name	
+storyLineAnyTime		
+storyLineExample		
+storyLineNew		
+storyLineWhen		
+storyLineWords	name	
+storyLinesEmpty		
+storyLinesHint		
+storyLinesSaid		
+storyLinesTitle		
 storyMadeWith		
+storyMainTitle		
 storyMore		
 storyMoveDown	name	
 storyMoveEarlier	name	
@@ -10500,18 +10577,49 @@ storyMoveUp	name
 storyMoved		
 storyMovedKeep		
 storyMovedTake		
+storyNameNew	name	
+storyNameNewAsk		
 storyNamedIn		
 storyNewTitle	title	
 storyNo		
+storyNoPageShort		
 storyNoProject		
 storyNoScenes		
+storyNotName		
+storyNotThis		
 storyNote		
+storyOften	count	
+storyOftenOf	name	
 storyOnlyApproved		
 storyOpenPage		
 storyOrder		
 storyOrderDone		
 storyOutline		
 storyPageTitle		
+storyPartAdd		
+storyPartChoice	part	
+storyPartName		
+storyPartOwn	part	
+storyPartOwnShort		
+storyParts		
+storyPartsHint		
+storyPeopleBlank		
+storyPeopleBody		
+storyPeopleFree		
+storyPeopleGame		
+storyPeopleKeep		
+storyPeopleKeepNamed	name	
+storyPeopleKept		
+storyPeopleKeptHint		
+storyPeopleMake		
+storyPeopleMore		
+storyPeopleNoName		
+storyPeopleNobody		
+storyPeopleTitle		
+storyPeopleTown		
+storyPickName		
+storyPickNew		
+storyPickNewKind	kind	
 storyPlayerChooses		
 storyProblemChoiceOpen	choice	
 storyProblemLinkGone		
@@ -10527,6 +10635,7 @@ storyProblemUnreadable	expression
 storyProblems		
 storyProject		
 storyRemembersAfter		
+storyRemembersEdit		
 storyRemove		
 storyRemoveNamed	name	
 storyRemoved	name	
@@ -10534,10 +10643,30 @@ storyRevealedIn
 storyRevealedNever		
 storyRowClose		
 storyRowOpen		
+storyRuleAdd		
+storyRuleFirst		
+storyRuleKind		
+storyRuleKindNever		
+storyRuleKindOnce		
+storyRuleKindWith		
+storyRuleNever	first,second	
+storyRuleOnce	first	
+storyRuleSecond		
+storyRuleWith	first,second	
+storyRules		
+storyRulesHint		
+storySaidAny		
+storySaidEveryday		
+storySaidWhy	count	count
 storySaveFailed		
+storySay		
 storyScenesLoose		
 storyScript		
 storyScriptHint		
+storyShowAll		
+storySilence		
+storySilenceWhy		
+storySpeakerAdd		
 storyStart		
 storyStartChapterBegin		
 storyStartChapterEnd		
@@ -10560,7 +10689,24 @@ storySuggestions
 storySynopsis		
 storyThen		
 storyTitle		
-storyTrue		
+storyToolFinds		
+storyToolLines		
+storyToolPeople		
+storyToolWrite		
+storyTruthAdd		
+storyTruthExample		
+storyTruthFirst		
+storyTruthHidden		
+storyTruthInScene		
+storyTruthNew		
+storyTruthOpen		
+storyTruthPieces	count	count
+storyTruths		
+storyTruthsHint		
+storyTry		
+storyTryHint		
+storyTryPlain		
+storyTypoShort		
 storyUndo		
 storyUntitled	kind	
 storyUsedOld	task	
@@ -10575,13 +10721,31 @@ storyVariables
 storyVariablesHint		
 storyWaiting	count	count
 storyWaitsForYou		
+storyWayFinds		
+storyWayFindsAbout		
+storyWayLines		
+storyWayLinesAbout		
+storyWayPeople		
+storyWayPeopleAbout		
+storyWayScenes		
+storyWayScenesAbout		
+storyWays		
+storyWaysHint		
 storyWhatChange		
 storyWhen		
+storyWhenAdd		
 storyWhenHint		
+storyWhenNew		
+storyWhenNewExample		
+storyWhenNewWords		
+storyWhoTalks		
 storyWorld		
 storyWorldEmpty		
 storyWrite		
+storyWriteBody		
 storyWriteHelp		
+storyWriteStart		
+storyWriteTitle		
 storyWriterAuto		
 storyWriterAutoNow	model	
 storyWriterDescription		
@@ -11216,6 +11380,91 @@ welcomeStarterNewWords
 welcomeStartersLead		
 welcomeTasks		
 welcomeTitle		
+wordAllowanceForms		
+wordAllowanceText		
+wordAnimationForms		
+wordAnimationText		
+wordArtForms		
+wordArtText		
+wordAutomationForms		
+wordAutomationText		
+wordBacklogForms		
+wordBacklogText		
+wordBranchForms		
+wordBranchText		
+wordCodeForms		
+wordCodeText		
+wordCommitForms		
+wordCommitText		
+wordCostLimitForms		
+wordCostLimitText		
+wordDemoForms		
+wordDemoText		
+wordDesignForms		
+wordDesignText		
+wordEngineForms		
+wordEngineText		
+wordGmForms		
+wordGmText		
+wordHelperForms		
+wordHelperText		
+wordHookForms		
+wordHookText		
+wordLevelsForms		
+wordLevelsText		
+wordMcpForms		
+wordMcpText		
+wordMergeForms		
+wordMergeText		
+wordModelForms		
+wordModelText		
+wordPanelForms		
+wordPanelText		
+wordPlaytestForms		
+wordPlaytestText		
+wordPrototypeForms		
+wordPrototypeText		
+wordProviderForms		
+wordProviderText		
+wordPullRequestForms		
+wordPullRequestText		
+wordReasoningForms		
+wordReasoningText		
+wordReleaseForms		
+wordReleaseText		
+wordRepositoryForms		
+wordRepositoryText		
+wordRigorForms		
+wordRigorText		
+wordRunbookForms		
+wordRunbookText		
+wordSecretForms		
+wordSecretText		
+wordSkillForms		
+wordSkillText		
+wordSoundForms		
+wordSoundText		
+wordStoryForms		
+wordStoryText		
+wordTestsForms		
+wordTestsText		
+wordTokenForms		
+wordTokenText		
+wordUiForms		
+wordUiText		
+wordWorkingCopyForms		
+wordWorkingCopyText		
+wordsClose		
+wordsCommandWords		
+wordsGroupAi		
+wordsGroupGame		
+wordsGroupPeople		
+wordsGroupWork		
+wordsNone	search	
+wordsSearch		
+wordsSeeAll		
+wordsTitle		
+wordsUnderline		
 wrappedBrand		
 wrappedFigurePhrase	label,value	
 wrappedFile		

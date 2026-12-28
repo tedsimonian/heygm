@@ -1095,6 +1095,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandStoryOpenWords());
     },
   },
+  // What HeyGM's own words mean (docs/words.md): chosen by name, or from any word's card.
+  "words.open": {
+    get label() {
+      return m.wordsTitle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.wordsCommandWords());
+    },
+  },
   // Chosen by name or from the facts over the message box (docs/renderer.md, "All work").
   "work.open": {
     get label() {

@@ -1456,7 +1456,7 @@ it("counts new notes and exclusions since the previous stable, not the alpha", (
   f.tag("0.8.8-alpha.35");
   const exclusion = `${notes}/discord-release-announcer.json`;
   f.commit("Stable adds an exclusion and edits an existing note", {
-    [exclusion]: readFileSync(join(import.meta.dirname, "..", exclusion), "utf8"),
+    [exclusion]: fixture("discord-release-announcer"),
     [existing]: JSON.stringify(JSON.parse(fixture("feedback-command"))),
   });
   f.tag("0.8.8");

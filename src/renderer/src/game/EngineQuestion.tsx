@@ -147,11 +147,11 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
         </div>
       )}
       <div className="fm-game-foot">
-        <Button variant="ghost" size="lg" onClick={() => stepBy(-1)}>
+        <Button variant="secondary" size="lg" onClick={() => stepBy(-1)}>
           {m.gameBack()}
         </Button>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="lg"
           onClick={() => askGm(helpDraft(game, m.gameEngineTitle()))}
         >
