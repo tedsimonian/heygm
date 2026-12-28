@@ -24,11 +24,13 @@ it("runs a single fixed installer only for a missing client and confirms its res
         const commands: string[][] = [];
         const folders = new Set<string>();
         let nonInteractive: string | undefined;
+        let modules: string | undefined;
         const run = () =>
           runClientInstaller(
             client,
             async (program, args, { cwd, env }) => {
               folders.add(cwd);
+              if (program === "powershell.exe") modules = env.PSModulePath;
               if (program === "sh") nonInteractive = env.CODEX_NON_INTERACTIVE;
               commands.push([program, ...args]);
               if (state === "download failed") throw new Error("Could not download the installer");
@@ -55,6 +57,8 @@ it("runs a single fixed installer only for a missing client and confirms its res
             windows ? "powershell.exe" : client === "claude" ? "bash" : "sh",
           );
           expect(commands[1]?.at(-1)).toBe(file);
+          // Never the modules of a PowerShell 7 the app was opened from.
+          if (windows) expect(modules).toMatch(/WindowsPowerShell\\v1\.0\\Modules$/);
           // Codex can read the controlling terminal even without stdin (docs/run.md).
           if (client === "codex" && !windows) expect(nonInteractive).toBe("1");
         }
