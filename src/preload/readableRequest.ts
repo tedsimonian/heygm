@@ -70,6 +70,7 @@ export const REQUEST_COPY = {
   "inf:game:decide": { fallback: m.gameDecisionFailed(), prefix: "" },
   "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
+  "inf:game:fix-note": { fallback: m.gameStartFailed(), prefix: "" },
   "inf:game:play": { fallback: m.gamePlayFailed(), prefix: "" },
   "inf:game:fresh-choices": { fallback: m.gameFreshFailed(), prefix: "" },
   "inf:game:look": { fallback: m.gameLookFailed(), prefix: "" },

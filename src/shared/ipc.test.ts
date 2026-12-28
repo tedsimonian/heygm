@@ -725,6 +725,7 @@ describe("ipc contract", () => {
       "inf:game:change",
       "inf:game:decide",
       "inf:game:first-version",
+      "inf:game:fix-note",
       "inf:game:fresh-choices",
       "inf:game:list",
       "inf:game:memory",

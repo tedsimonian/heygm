@@ -2967,15 +2967,31 @@ gameNotFunLabel
 gameNotFunNothing		
 gameNotKept		
 gameNotSure		
+gameNoteBack		
 gameNoteConsole		
 gameNoteExperimental	place	
+gameNoteFix		
+gameNoteFixed		
 gameNoteGenre		
 gameNoteGodotWeb		
+gameNoteGone		
 gameNoteHeavy		
+gameNoteLabel	action,note	
+gameNoteLater		
+gameNoteLeave		
 gameNoteLook		
 gameNoteNoTarget	place	
+gameNoteStopped		
 gameNoteUsed		
 gameNoteWrapper	place	
+gameNotesAdd		
+gameNotesAway	count	
+gameNotesFull		
+gameNotesHint		
+gameNotesMore		
+gameNotesRest	count	
+gameNotesTitle		
+gameNotesUnreadable		
 gameOpenAgain		
 gameOpenNow		
 gameOpenPath		
