@@ -956,6 +956,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM заблокировал %1$s — программу на компьютере браузера. Верните управление, и помощник сможет открыть странице доступ к ней.</string>
     <string name="cardBrowserBlockedPolicy">Ваша организация заблокировала %1$s в браузерах задач.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM заблокировал %1$s — адрес в частной сети. Браузер задачи открывает частный сайт только по имени и только после того, как вы разрешите это имя в Настройках.</string>
+    <string name="cardBrowserCannotSeeNamed">Эту страницу не видит %1$s.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Скопировать адрес страницы</string>
     <string name="cardBrowserCrewmateCannotSee">Помощник не видит эту страницу.</string>
@@ -989,6 +990,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.</string>
     <string name="cardBrowserHandFailed">%1$s сейчас не может передать браузер.</string>
     <string name="cardBrowserHidePage">Скрыть эту страницу от помощника · для страницы, где показан новый ключ или код</string>
+    <string name="cardBrowserHidePageNamed">Скрыть эту страницу, чтобы её не видел %1$s · для страницы, где показан новый ключ или код</string>
     <string name="cardBrowserHttpUpdate">Чтобы открывать сайты по http, нужно обновить HeyGM на компьютере, где работает этот браузер.</string>
     <string name="cardBrowserManage">Управлять</string>
     <string name="cardBrowserMore">Ещё</string>
@@ -1354,6 +1356,8 @@
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
     <string name="cardNewChoices">Другие варианты</string>
     <string name="cardNewChoicesConfirm">Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.</string>
+    <string name="cardNoLimitConfirm">Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.</string>
+    <string name="cardNoLimitConfirmYes">Снять лимит</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -1404,7 +1408,7 @@
     <string name="cardPagesAdd">Добавить что-то</string>
     <string name="cardPagesAll">Ваши ответы</string>
     <string name="cardPagesAllWhy">Нажмите на ответ, чтобы изменить его.</string>
-    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.</string>
+    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы. Сначала ответьте словами, а рисунки меняйте только после этого.</string>
     <string name="cardPagesHelpSent">Вопрос отправлен. Ответ придёт в эту карточку. А пока можно идти дальше.</string>
     <string name="cardPagesHideHelp">Скрыть помощь</string>
     <string name="cardPagesNewAsk">Ни один вариант для «%1$s» не подходит. Покажите новые для этого вопроса и сохраните остальные мои ответы.</string>
@@ -1827,10 +1831,10 @@
     <string name="cardThreadSettingAsProposed">как предложено</string>
     <string name="cardThreadSettingChanged">изменено</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">настройки · %1$s значение</item>
-        <item quantity="few">настройки · %1$s значения</item>
-        <item quantity="many">настройки · %1$s значений</item>
-        <item quantity="other">настройки · %1$s значения</item>
+        <item quantity="one">ваш выбор на данный момент · %1$s</item>
+        <item quantity="few">ваш выбор на данный момент · %1$s</item>
+        <item quantity="many">ваш выбор на данный момент · %1$s</item>
+        <item quantity="other">ваш выбор на данный момент · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>
@@ -2303,6 +2307,7 @@
     <string name="crewmateEmpty">Строк разговора пока нет.</string>
     <string name="crewmateFailed">Его ход завершился ошибкой:</string>
     <string name="crewmateField">Сообщение помощнику</string>
+    <string name="crewmateFieldNamed">Сообщение, кому: %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">свернуть</string>
     <string name="crewmateIdle">Свободен</string>
@@ -2370,7 +2375,9 @@
         <item quantity="other">Сообщение помощнику %2$s сохранено, но %1$s изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Скажите помощнику, что делать дальше</string>
+    <string name="crewmatePlaceholderIdleNamed">Напишите, что дальше делает %1$s</string>
     <string name="crewmatePlaceholderWorking">Напишите помощнику; он услышит это на следующем шаге</string>
+    <string name="crewmatePlaceholderWorkingNamed">Напишите, что на следующем шаге учтёт %1$s</string>
     <string name="crewmatePlan">План</string>
     <string name="crewmateProgress">Прогресс</string>
     <string name="crewmateQueued">в очереди</string>
@@ -2378,6 +2385,7 @@
     <string name="crewmateRoutedAgain">Модели %1$s больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$s</string>
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">помощнику</string>
+    <string name="crewmateSendsToNamed">кому: %1$s</string>
     <string name="crewmateShowCard">Показать карточку</string>
     <string name="crewmateSpentCredits">дополнительное использование у провайдера %1$s исчерпано до %2$s</string>
     <string name="crewmateSpentLimit">отдельный лимит провайдера %2$s для %1$s исчерпан до %3$s</string>
@@ -3374,6 +3382,7 @@
     <string name="gameFilesTooBig">Больше 50 МБ, поэтому не добавлено: %1$s. Остальные файлы на месте.</string>
     <string name="gameFilesWhere">Где лежат заметки об игре</string>
     <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
+    <string name="gameFirstWait">Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
     <string name="gameFoundAdds">Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.</string>
     <string name="gameFoundEngine">Она сделана на %1$s.</string>
@@ -3475,11 +3484,14 @@
     <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
     <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
     <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
+    <string name="gameMine">Мои игры</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
+    <string name="gameNameChange">Изменить название</string>
     <string name="gameNameDefault">Моя игра</string>
     <string name="gameNameLabel">Название вашей игры</string>
     <string name="gameNameSave">Сохранить название</string>
+    <string name="gameNew">Новая игра</string>
     <string name="gameNewTitle">Какую игру будем делать?</string>
     <string name="gameNextPart">Сделать следующую часть</string>
     <string name="gameNotFunAsk">Спросить моего GM, что исправить</string>
@@ -3564,6 +3576,7 @@
     <string name="gamePlatformsWhy">Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.</string>
     <string name="gamePlay">Играть в свою игру</string>
     <string name="gamePlayAgain">Сыграть ещё раз</string>
+    <string name="gamePlayBefore">Помощник ещё меняет её. Это игра до изменения.</string>
     <string name="gamePlayFailed">Игра не открылась. Попросите GM исправить её запуск.</string>
     <string name="gamePlayNamed">Играть: %1$s</string>
     <string name="gamePlayNothing">Играть пока не во что</string>
@@ -4508,7 +4521,7 @@
     <string name="mergeButtonSkippingRules">Слить в обход правил</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
     <string name="mergeContinues">После этого слияния задача продолжится.</string>
-    <string name="mergeDirectionAsk">Согласно вашему указанию %1$s, решение об этом слиянии принимаете вы.</string>
+    <string name="mergeDirectionAsk">Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.</string>
     <string name="mergeDirectionAtVersion">Версия %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">указание больше не разрешает слияние этой версии</string>
     <string name="mergeDirectionNone">Ни одно постоянное указание не охватывает это слияние.</string>
@@ -6779,6 +6792,7 @@
     <string name="recordHelperLocalCare">Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».</string>
     <string name="recordHitProblem">возникла проблема: %1$s</string>
     <string name="recordInterruptRequested">запрошено прерывание</string>
+    <string name="recordJoinedBy">Эти изменения уже в игре. Их добавила работа «%1$s».</string>
     <string name="recordKnowledgeUsedNote">Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.</string>
     <string name="recordLabelKnowledgeUsed">Использованные знания</string>
     <string name="recordLabelLiveValidation">Проверка вживую</string>
@@ -8010,7 +8024,7 @@
     <string name="settingsAddProjectFolderPathOn">Путь к папке на компьютере %1$s</string>
     <string name="settingsAddProjectGoesInto">Попадёт в вашу папку проектов: %1$s.</string>
     <string name="settingsAddProjectHostRepo">Репозиторий на %1$s</string>
-    <string name="settingsAddProjectLabel">Добавить проект</string>
+    <string name="settingsAddProjectLabel">Добавить игру</string>
     <string name="settingsAddProjectLimitedAccounts">Ограниченные аккаунты, которые может использовать этот проект</string>
     <string name="settingsAddProjectName">Название</string>
     <string name="settingsAddProjectNew">Новый проект</string>
@@ -10560,7 +10574,7 @@
     <string name="settingsRunbookCareName">Уровни тщательности</string>
     <string name="settingsRunbookCasualProjectsDescription">Как GM настраивает небольшие проекты для развлечения или личного использования.</string>
     <string name="settingsRunbookCasualProjectsName">Проекты для себя</string>
-    <string name="settingsRunbookCleanUiDescription">Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.</string>
+    <string name="settingsRunbookCleanUiDescription">Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.</string>
     <string name="settingsRunbookCleanUiName">Чистый интерфейс</string>
     <string name="settingsRunbookComputerCleanupDescription">После вашего разрешения — осмотр, который только читает данные, карточка, где вы выбираете, какие остатки остановить или удалить, и наблюдение за службой изменений файлов на каждом Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Очистка компьютера</string>
@@ -12322,6 +12336,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Ваш GM снова запустил эту задачу из бэклога по вашим словам: «%1$s». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш GM не направит её, не перезапустит или не перенесёт.</string>
     <string name="taskBrowserDriverCaptain">управляете вы</string>
     <string name="taskBrowserDriverCrewmate">управляет помощник</string>
+    <string name="taskBrowserDriverNamed">управляет %1$s</string>
     <string name="taskBrowserDriverNobody">никто не управляет</string>
     <string name="taskBrowserDriverTaking">вы берёте управление</string>
     <string name="taskBrowserDriverWaiting">на паузе: нужна ваша помощь</string>

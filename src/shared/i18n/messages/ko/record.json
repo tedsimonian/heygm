@@ -261,6 +261,7 @@
   "recordHelperLocalCare": "로컬 병합에는 기본 주의 수준이 적용되고, 끌어오기 요청에는 여전히 신중하게가 요청돼요.",
   "recordHitProblem": "문제 발생: {error}",
   "recordInterruptRequested": "중단 요청됨",
+  "recordJoinedBy": "이 변경은 이제 게임에 들어 있습니다. “{title}” 작업이 넣었습니다.",
   "recordKnowledgeUsedNote": "이 작업이 근거로 삼았다고 밝힌 지식을 사용한 수정본 기준으로 보여 줘요. 열어 봐도 사용으로 기록되지 않아요.",
   "recordLabelKnowledgeUsed": "사용한 지식",
   "recordLabelLiveValidation": "실제 검증",

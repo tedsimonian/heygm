@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM zablokowało adres %1$@ – program na komputerze przeglądarki. Oddaj sterowanie, a pomocnik będzie mógł pozwolić stronie się z nim połączyć.";
 "cardBrowserBlockedPolicy" = "Twoja organizacja zablokowała adres %1$@ w przeglądarkach zadań.";
 "cardBrowserBlockedPrivate" = "HeyGM zablokowało adres %1$@, bo należy on do sieci prywatnej. Przeglądarka zadania łączy się z prywatną stroną tylko po jej nazwie, gdy zezwolisz na tę nazwę w Ustawieniach.";
+"cardBrowserCannotSeeNamed" = "Tej strony nie widzi %1$@.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Skopiuj adres strony";
 "cardBrowserCrewmateCannotSee" = "Pomocnik nie widzi tej strony.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Zainstaluj Google Chrome na komputerze przeglądarki, a potem oddaj sterowanie.";
 "cardBrowserHandFailed" = "%1$@ nie może teraz przekazać przeglądarki.";
 "cardBrowserHidePage" = "Ukryj tę stronę przed pomocnikiem · dla strony, która pokazuje nowy klucz lub kod";
+"cardBrowserHidePageNamed" = "Ukryj tę stronę, żeby nie widział jej %1$@ · dla strony, która pokazuje nowy klucz lub kod";
 "cardBrowserHttpUpdate" = "HeyGM na komputerze, na którym działa ta przeglądarka, wymaga aktualizacji, zanim będzie mogło otworzyć stronę przez http.";
 "cardBrowserManage" = "Zarządzaj";
 "cardBrowserMore" = "Więcej";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "Przenieść twojego GM z powrotem do dostawcy %1$@?";
 "cardNewChoices" = "Inne propozycje";
 "cardNewChoicesConfirm" = "Ta karta się zamknie. Twój GM wymyśli inne propozycje i zapyta cię jeszcze raz.";
+"cardNoLimitConfirm" = "Zadanie będzie wtedy wydawać pieniądze bez zatrzymywania się i pytania.";
+"cardNoLimitConfirmYes" = "Usuń limit";
 "cardNoteAnnotate" = "Dodaj uwagi";
 "cardNoteCancel" = "Anuluj";
 "cardNoteCommentLabel" = "Skomentuj tę część";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "Dodaj coś";
 "cardPagesAll" = "Twoje odpowiedzi";
 "cardPagesAllWhy" = "Naciśnij jedną, aby ją zmienić.";
-"cardPagesHelpAsk" = "Pomóż mi wybrać w „%1$@”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza.";
+"cardPagesHelpAsk" = "Pomóż mi wybrać w „%1$@”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza. Najpierw odpowiedz słowami, a rysunki zmieniaj dopiero potem.";
 "cardPagesHelpSent" = "Pytanie wysłane. Odpowiedź przyjdzie na tej karcie. Do tego czasu możesz iść dalej.";
 "cardPagesHideHelp" = "Ukryj pomoc";
 "cardPagesNewAsk" = "Żadna z opcji dla „%1$@” nie pasuje. Pokaż mi nowe do tego pytania i zachowaj moje pozostałe odpowiedzi.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "Nie ma jeszcze wierszy rozmowy do pokazania.";
 "crewmateFailed" = "Jego tura się nie powiodła:";
 "crewmateField" = "Wiadomość do pomocnika";
+"crewmateFieldNamed" = "Wiadomość, do kogo: %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "zwiń";
 "crewmateIdle" = "Bezczynny";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "Pokaż większy";
 "crewmatePictureSmaller" = "Pokaż mniejszy";
 "crewmatePlaceholderIdle" = "Powiedz pomocnikowi, co ma zrobić dalej";
+"crewmatePlaceholderIdleNamed" = "Napisz, co ma dalej robić %1$@";
 "crewmatePlaceholderWorking" = "Powiedz coś pomocnikowi; odbierze to przy następnym kroku";
+"crewmatePlaceholderWorkingNamed" = "Napisz, co w następnym kroku ma usłyszeć %1$@";
 "crewmatePlan" = "Plan";
 "crewmateProgress" = "Postęp";
 "crewmateQueued" = "w kolejce";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "Modelu %1$@ nie ma już na żadnym poziomie w Ustawieniach, więc to zadanie używa teraz modelu %2$@";
 "crewmateRunning" = "działa…";
 "crewmateSendsTo" = "do pomocnika";
+"crewmateSendsToNamed" = "do kogo: %1$@";
 "crewmateShowCard" = "Pokaż kartę";
 "crewmateSpentCredits" = "dodatkowe użycie u dostawcy %1$@ jest wyczerpane do %2$@";
 "crewmateSpentLimit" = "osobny limit dostawcy %2$@ dla %1$@ jest wyczerpany do %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "Ponad 50 MB, więc pominięto: %1$@. Pozostałe pliki zostały.";
 "gameFilesWhere" = "Gdzie są notatki o grze";
 "gameFirstVersionTask" = "Pierwsza wersja gry %1$@";
+"gameFirstWait" = "Najpierw rysuję dla ciebie kilka pytań, co może potrwać 10 minut. Po twoich odpowiedziach buduję grę.";
 "gameFolderRefused" = "Nie mogę zapisać w %1$@, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.";
 "gameFoundAdds" = "Dodam jeden folder „game” na nasze notatki i zacznę historię, jeśli projekt jej nie ma. Twoje pliki zostają bez zmian.";
 "gameFoundEngine" = "Używa %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "Podpowiadaj Twoje wcześniejsze wybory";
 "gameMemoryTitle" = "Co pamiętam dla Twoich następnych gier";
 "gameMemoryUnreadable" = "Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.";
+"gameMine" = "Moje gry";
 "gameMultiplayerNote" = "Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.";
 "gameMyPick" = "Moja propozycja";
+"gameNameChange" = "Zmień nazwę";
 "gameNameDefault" = "Moja gra";
 "gameNameLabel" = "Nazwa twojej gry";
 "gameNameSave" = "Zapisz nazwę";
+"gameNew" = "Nowa gra";
 "gameNewTitle" = "Jaką grę zrobimy?";
 "gameNextPart" = "Zbuduj następną część";
 "gameNotFunAsk" = "Zapytaj mojego GM, co naprawić";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "Nie wybieraj nic, jeśli jeszcze nie wiesz. Link internetowy najłatwiej udostępnić.";
 "gamePlay" = "Zagraj w swoją grę";
 "gamePlayAgain" = "Zagraj jeszcze raz";
+"gamePlayBefore" = "Pomocnik jeszcze ją zmienia. To jest gra sprzed zmiany.";
 "gamePlayFailed" = "Gra się nie otworzyła. Poproś GM o naprawę jej uruchamiania.";
 "gamePlayNamed" = "Zagraj: %1$@";
 "gamePlayNothing" = "Nie ma jeszcze w co grać";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "Scal z pominięciem reguł";
 "mergeButtonWhenChecksPass" = "Scal, gdy kontrole będą zaliczone";
 "mergeContinues" = "Po tym scaleniu zadanie trwa dalej.";
-"mergeDirectionAsk" = "Twoja wytyczna %1$@ zostawia decyzję o tym scaleniu tobie.";
+"mergeDirectionAsk" = "O takich zmianach chcesz decydować samodzielnie, więc czeka to na twoją zgodę.";
 "mergeDirectionAtVersion" = "Wersja %2$@: %1$@";
 "mergeDirectionInvalidated" = "wytyczna nie zatwierdza już tej wersji";
 "mergeDirectionNone" = "Żadna stała wytyczna nie obejmuje tego scalenia.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.";
 "recordHitProblem" = "napotkano problem: %1$@";
 "recordInterruptRequested" = "poproszono o przerwanie";
+"recordJoinedBy" = "Te zmiany są już w grze. Dodała je praca „%1$@”.";
 "recordKnowledgeUsedNote" = "Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.";
 "recordLabelKnowledgeUsed" = "Użyta wiedza";
 "recordLabelLiveValidation" = "Sprawdzenie na żywo";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "Ścieżka folderu na komputerze %1$@";
 "settingsAddProjectGoesInto" = "Trafi do twojego folderu projektów: %1$@.";
 "settingsAddProjectHostRepo" = "Repozytorium %1$@";
-"settingsAddProjectLabel" = "Dodaj projekt";
+"settingsAddProjectLabel" = "Dodaj grę";
 "settingsAddProjectLimitedAccounts" = "Ograniczone konta, których może używać ten projekt";
 "settingsAddProjectName" = "Nazwa";
 "settingsAddProjectNew" = "Nowy projekt";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "Poziomy staranności";
 "settingsRunbookCasualProjectsDescription" = "Jak GM przygotowuje małe projekty dla zabawy lub do użytku osobistego.";
 "settingsRunbookCasualProjectsName" = "Projekty hobbystyczne";
-"settingsRunbookCleanUiDescription" = "Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.";
+"settingsRunbookCleanUiDescription" = "Co utrzymuje przejrzystość ekranu, dla pomocników, których praca zmienia to, co widzi człowiek.";
 "settingsRunbookCleanUiName" = "Przejrzysty interfejs";
 "settingsRunbookComputerCleanupDescription" = "Przegląd bez wprowadzania zmian, po uzyskaniu zgody, karta do wyboru, które pozostałości zatrzymać lub usunąć, oraz obserwacja usługi zmian plików na każdym Macu.";
 "settingsRunbookComputerCleanupName" = "Porządkowanie komputera";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "Twój GM ponownie uruchomił to zadanie z backlogu na twoje słowa: „%1$@”. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój GM nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.";
 "taskBrowserDriverCaptain" = "masz kontrolę";
 "taskBrowserDriverCrewmate" = "steruje pomocnik";
+"taskBrowserDriverNamed" = "steruje %1$@";
 "taskBrowserDriverNobody" = "nikt nie steruje";
 "taskBrowserDriverTaking" = "przejmujesz kontrolę";
 "taskBrowserDriverWaiting" = "na pauzie – czeka na twoją pomoc";

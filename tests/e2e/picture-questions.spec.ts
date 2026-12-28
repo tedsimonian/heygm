@@ -119,8 +119,10 @@ const EIGHT = [
   ["Where will you play it?", "In a browser", "On a phone", "On the TV"],
 ] as const;
 const DRAWN = ["#26304f", "#417a55", "#6b4a2f"];
+const BEFORE = "Pick what looks most like your game.";
+const AFTER = "Next, I build the game from your picks.";
 const eightQuestions = () =>
-  `<svg width="0" height="0"><defs><symbol id="moth" viewBox="0 0 40 40"><path d="M20 20 4 6v22zM20 20 36 6v22z" fill="#ffb3a0"/><rect x="18" y="12" width="4" height="20" fill="#222"/></symbol></defs></svg>${EIGHT.map(
+  `<svg width="0" height="0"><defs><symbol id="moth" viewBox="0 0 40 40"><path d="M20 20 4 6v22zM20 20 36 6v22z" fill="#ffb3a0"/><rect x="18" y="12" width="4" height="20" fill="#222"/></symbol></defs></svg><p>${BEFORE}</p>${EIGHT.map(
     ([question, ...options], q) =>
       `<fieldset class="inf-picture-options" data-inf-options-only><legend>${question}</legend>${options
         .map(
@@ -132,7 +134,7 @@ const eightQuestions = () =>
         )}<label>More about this, or something else<textarea name="q${q + 1}_words" rows="1"></textarea></label></fieldset>`,
   ).join(
     "",
-  )}<p><label>What would annoy you?<br>Suggestion: nothing that hurries you<br><textarea name="q8"></textarea></label></p>`;
+  )}<p><label>What would annoy you?<br>Suggestion: nothing that hurries you<br><textarea name="q8"></textarea></label></p><p>${AFTER}</p>`;
 
 const NO_SPACE = "w".repeat(9_000);
 const LONG = "I want the wind to feel soft, like a warm summer night, ".repeat(30).trim();
@@ -180,6 +182,8 @@ test("eight questions come one at a time, each with room for the person's own wo
       await expect(tile(EIGHT[0][1])).toBeVisible();
       await expect(tile(EIGHT[1][1])).toBeHidden();
       await expect(frame.locator('[name="q1_words"]')).toBeHidden();
+      await expect(frame.getByText(BEFORE)).toBeVisible();
+      await expect(frame.getByText(AFTER)).toBeHidden();
       await expect(build).toHaveCount(0);
       await expect(back).toHaveCount(0);
       await picture(page, "q1");
@@ -190,6 +194,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await page.locator("[data-card-page-rest]").click();
       await onPage("all");
       await expect(build).toBeVisible();
+      await expect(frame.getByText(AFTER)).toBeVisible();
       await expect(field).toHaveCount(0);
       await picture(page, "q-rest");
       await page.locator("[data-card-page-add]").click();
@@ -206,6 +211,7 @@ test("eight questions come one at a time, each with room for the person's own wo
       await use.click();
       await onPage(2);
       await expect(tile(EIGHT[1][1])).toBeVisible();
+      await expect(frame.getByText(BEFORE)).toBeHidden();
     });
 
     await test.step("own words, a very long text and a picture stay with their question", async () => {

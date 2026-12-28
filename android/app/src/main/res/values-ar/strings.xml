@@ -1032,6 +1032,7 @@
     <string name="cardBrowserBlockedLocalHeld">حظر HeyGM ‏%1$s، وهو برنامج على حاسوب المتصفح. أعد التحكم، وسيتمكن المساعد من السماح للصفحة بالوصول إليه.</string>
     <string name="cardBrowserBlockedPolicy">حظرت مؤسستك %1$s في متصفحات المهام.</string>
     <string name="cardBrowserBlockedPrivate">حظر HeyGM ‏%1$s، وهو عنوان على شبكة خاصة. لا يصل متصفح المهمة إلى موقع خاص إلا باسمه، بعد أن تسمح بهذا الاسم في الإعدادات.</string>
+    <string name="cardBrowserCannotSeeNamed">لا يرى %1$s هذه الصفحة.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">نسخ عنوان الصفحة</string>
     <string name="cardBrowserCrewmateCannotSee">لا يرى المساعد هذه الصفحة.</string>
@@ -1069,6 +1070,7 @@
     <string name="cardBrowserGoogleRefusedHeld">ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.</string>
     <string name="cardBrowserHandFailed">تعذّر على %1$s تسليم المتصفح الآن.</string>
     <string name="cardBrowserHidePage">إخفاء هذه الصفحة عن المساعد · لصفحة تعرض مفتاحًا أو رمزًا جديدًا</string>
+    <string name="cardBrowserHidePageNamed">إخفاء هذه الصفحة عن %1$s · لصفحة تعرض مفتاحًا أو رمزًا جديدًا</string>
     <string name="cardBrowserHttpUpdate">يحتاج HeyGM على الكمبيوتر الذي يعمل عليه هذا المتصفح إلى تحديث قبل أن يتمكن من فتح موقع عبر http.</string>
     <string name="cardBrowserManage">إدارة</string>
     <string name="cardBrowserMore">المزيد</string>
@@ -1472,6 +1474,8 @@
     <string name="cardMoveBackTitle">هل تعيد GM إلى %1$s؟</string>
     <string name="cardNewChoices">خيارات أخرى</string>
     <string name="cardNewChoicesConfirm">تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.</string>
+    <string name="cardNoLimitConfirm">ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.</string>
+    <string name="cardNoLimitConfirmYes">إزالة الحد</string>
     <string name="cardNoteAnnotate">إضافة ملاحظة</string>
     <string name="cardNoteCancel">إلغاء</string>
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
@@ -1526,7 +1530,7 @@
     <string name="cardPagesAdd">أضف شيئًا</string>
     <string name="cardPagesAll">إجاباتك</string>
     <string name="cardPagesAllWhy">اضغط على إجابة لتغييرها.</string>
-    <string name="cardPagesHelpAsk">ساعدني في الاختيار في «%1$s». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت.</string>
+    <string name="cardPagesHelpAsk">ساعدني في الاختيار في «%1$s». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت. أجب بالكلمات أولًا، ولا تغيّر أي رسم إلا بعد ذلك.</string>
     <string name="cardPagesHelpSent">سألت. سيصل الجواب إلى هذه البطاقة. يمكنك المتابعة حتى ذلك الحين.</string>
     <string name="cardPagesHideHelp">إخفاء المساعدة</string>
     <string name="cardPagesNewAsk">لا يناسبني أي خيار في «%1$s». اعرض لي خيارات جديدة لهذا السؤال وأبقِ إجاباتي الأخرى.</string>
@@ -1991,12 +1995,12 @@
     <string name="cardThreadSettingAsProposed">كما اقتُرح</string>
     <string name="cardThreadSettingChanged">تغيّر</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="zero">الإعدادات · %1$s قيمة</item>
-        <item quantity="one">الإعدادات · %1$s قيمة</item>
-        <item quantity="two">الإعدادات · %1$s قيمتان</item>
-        <item quantity="few">الإعدادات · %1$s قيم</item>
-        <item quantity="many">الإعدادات · %1$s قيمةً</item>
-        <item quantity="other">الإعدادات · %1$s قيمة</item>
+        <item quantity="zero">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="one">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="two">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="few">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="many">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="other">اختياراتك حتى الآن · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.</string>
     <string name="cardThreadSettingsSent">أُرسلت الإعدادات مع ردك في %1$s</string>
@@ -2479,6 +2483,7 @@
     <string name="crewmateEmpty">لا توجد أسطر من المحادثة لعرضها بعد.</string>
     <string name="crewmateFailed">تعذّر إكمال دوره:</string>
     <string name="crewmateField">رسالة إلى المساعد</string>
+    <string name="crewmateFieldNamed">رسالة إلى %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">طي</string>
     <string name="crewmateIdle">خامل</string>
@@ -2550,7 +2555,9 @@
         <item quantity="other">الرسالة إلى %2$s محفوظة، لكن %1$s صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">قل للمساعد ما يفعله بعد ذلك</string>
+    <string name="crewmatePlaceholderIdleNamed">قل ما يفعله %1$s بعد ذلك</string>
     <string name="crewmatePlaceholderWorking">قل شيئًا للمساعد؛ يسمعه في خطوته التالية</string>
+    <string name="crewmatePlaceholderWorkingNamed">اكتب شيئًا يسمعه %1$s في الخطوة التالية</string>
     <string name="crewmatePlan">الخطة</string>
     <string name="crewmateProgress">التقدّم</string>
     <string name="crewmateQueued">في قائمة الانتظار</string>
@@ -2558,6 +2565,7 @@
     <string name="crewmateRoutedAgain">لم يعد %1$s في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$s</string>
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى المساعد</string>
+    <string name="crewmateSendsToNamed">إلى %1$s</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
     <string name="crewmateSpentCredits">نفد الاستخدام الإضافي لدى %1$s حتى %2$s</string>
     <string name="crewmateSpentLimit">نفد حد %2$s الخاص بـ %1$s حتى %3$s</string>
@@ -3586,6 +3594,7 @@
     <string name="gameFilesTooBig">أكبر من 50 ميغابايت، لذلك تركتها: %1$s. ملفاتك الأخرى باقية.</string>
     <string name="gameFilesWhere">مكان ملاحظات لعبتك</string>
     <string name="gameFirstVersionTask">النسخة الأولى من %1$s</string>
+    <string name="gameFirstWait">أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.</string>
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
     <string name="gameFoundAdds">أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.</string>
     <string name="gameFoundEngine">تستخدم %1$s.</string>
@@ -3687,11 +3696,14 @@
     <string name="gameMemorySuggest">اقتراح ما اخترته سابقًا</string>
     <string name="gameMemoryTitle">ما أتذكّره لألعابك القادمة</string>
     <string name="gameMemoryUnreadable">تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.</string>
+    <string name="gameMine">ألعابي</string>
     <string name="gameMultiplayerNote">اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.</string>
     <string name="gameMyPick">اقتراحي</string>
+    <string name="gameNameChange">تغيير الاسم</string>
     <string name="gameNameDefault">لعبتي</string>
     <string name="gameNameLabel">اسم لعبتك</string>
     <string name="gameNameSave">احفظ الاسم</string>
+    <string name="gameNew">لعبة جديدة</string>
     <string name="gameNewTitle">أي لعبة سنصنع؟</string>
     <string name="gameNextPart">بناء الجزء التالي</string>
     <string name="gameNotFunAsk">اسأل GM عمّا يجب إصلاحه</string>
@@ -3776,6 +3788,7 @@
     <string name="gamePlatformsWhy">لا تختر شيئًا إن لم تكن متأكدًا بعد. رابط الويب هو الأسهل في المشاركة.</string>
     <string name="gamePlay">العب لعبتك</string>
     <string name="gamePlayAgain">العبها مجددًا</string>
+    <string name="gamePlayBefore">ما زال أحد المساعدين يغيّرها. هذه هي اللعبة كما كانت من قبل.</string>
     <string name="gamePlayFailed">لم تُفتح لعبتك. اطلب من GM إصلاح طريقة تشغيلها.</string>
     <string name="gamePlayNamed">العب %1$s</string>
     <string name="gamePlayNothing">لا يوجد ما تلعبه بعد</string>
@@ -4764,7 +4777,7 @@
     <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
     <string name="mergeContinues">تستمر المهمة بعد هذا الدمج.</string>
-    <string name="mergeDirectionAsk">يترك توجيهك %1$s قرار هذا الدمج لك.</string>
+    <string name="mergeDirectionAsk">طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.</string>
     <string name="mergeDirectionAtVersion">الإصدار %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">لم يعد التوجيه يسمح بدمج هذا الإصدار</string>
     <string name="mergeDirectionNone">لا ينطبق أي توجيه دائم على هذا الدمج.</string>
@@ -7187,6 +7200,7 @@
     <string name="recordHelperLocalCare">يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.</string>
     <string name="recordHitProblem">واجهت مشكلة: %1$s</string>
     <string name="recordInterruptRequested">طُلبت المقاطعة</string>
+    <string name="recordJoinedBy">هذه التغييرات أصبحت في اللعبة الآن. أضافتها «%1$s».</string>
     <string name="recordKnowledgeUsedNote">ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.</string>
     <string name="recordLabelKnowledgeUsed">المعرفة المستخدمة</string>
     <string name="recordLabelLiveValidation">التحقق المباشر</string>
@@ -8504,7 +8518,7 @@
     <string name="settingsAddProjectFolderPathOn">مسار المجلد على %1$s</string>
     <string name="settingsAddProjectGoesInto">يوضع في مجلد مشاريعك، %1$s.</string>
     <string name="settingsAddProjectHostRepo">مستودع على %1$s</string>
-    <string name="settingsAddProjectLabel">إضافة مشروع</string>
+    <string name="settingsAddProjectLabel">إضافة لعبة</string>
     <string name="settingsAddProjectLimitedAccounts">الحسابات المقيّدة التي يمكن لهذا المشروع استخدامها</string>
     <string name="settingsAddProjectName">الاسم</string>
     <string name="settingsAddProjectNew">مشروع جديد</string>
@@ -11162,7 +11176,7 @@
     <string name="settingsRunbookCareName">مستويات العناية</string>
     <string name="settingsRunbookCasualProjectsDescription">كيف يجهّز GM مشاريع صغيرة للمتعة أو للاستخدام الشخصي.</string>
     <string name="settingsRunbookCasualProjectsName">المشاريع الخفيفة</string>
-    <string name="settingsRunbookCleanUiDescription">ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.</string>
+    <string name="settingsRunbookCleanUiDescription">ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.</string>
     <string name="settingsRunbookCleanUiName">واجهة نظيفة</string>
     <string name="settingsRunbookComputerCleanupDescription">نظرة للقراءة فقط بعد الإذن، وبطاقة لاختيار ما يُوقف أو يُحذف من البقايا، ومراقبة خدمة تغييرات الملفات على كل Mac.</string>
     <string name="settingsRunbookComputerCleanupName">تنظيف الحاسوب</string>
@@ -12988,6 +13002,7 @@
     <string name="taskBacklogStartedOnWordsHeld">بدأ GM هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$s». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه GM أو يعيد تشغيله أو ينقله.</string>
     <string name="taskBrowserDriverCaptain">التحكم بيدك</string>
     <string name="taskBrowserDriverCrewmate">المساعد يتحكم فيه</string>
+    <string name="taskBrowserDriverNamed">%1$s يتحكم فيه</string>
     <string name="taskBrowserDriverNobody">لا أحد يتحكم فيه</string>
     <string name="taskBrowserDriverTaking">أنت تتولى التحكم</string>
     <string name="taskBrowserDriverWaiting">متوقف مؤقتًا بانتظار مساعدتك</string>

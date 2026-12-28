@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "ルールをスキップしてマージ",
   "mergeButtonWhenChecksPass": "チェックに合格したらマージ",
   "mergeContinues": "このマージの後もタスクは続きます。",
-  "mergeDirectionAsk": "指示 {id} により、このマージはあなたが判断します。",
+  "mergeDirectionAsk": "このような変更は自分で決めるとのことなので、あなたの承認を待っています。",
   "mergeDirectionAtVersion": "バージョン {head}：{answer}",
   "mergeDirectionInvalidated": "このバージョンのマージは指示で許可されなくなりました",
   "mergeDirectionNone": "このマージに該当する常設の指示はありません。",

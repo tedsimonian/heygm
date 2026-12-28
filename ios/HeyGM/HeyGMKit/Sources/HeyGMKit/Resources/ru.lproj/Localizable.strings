@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM заблокировал %1$@ — программу на компьютере браузера. Верните управление, и помощник сможет открыть странице доступ к ней.";
 "cardBrowserBlockedPolicy" = "Ваша организация заблокировала %1$@ в браузерах задач.";
 "cardBrowserBlockedPrivate" = "HeyGM заблокировал %1$@ — адрес в частной сети. Браузер задачи открывает частный сайт только по имени и только после того, как вы разрешите это имя в Настройках.";
+"cardBrowserCannotSeeNamed" = "Эту страницу не видит %1$@.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Скопировать адрес страницы";
 "cardBrowserCrewmateCannotSee" = "Помощник не видит эту страницу.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.";
 "cardBrowserHandFailed" = "%1$@ сейчас не может передать браузер.";
 "cardBrowserHidePage" = "Скрыть эту страницу от помощника · для страницы, где показан новый ключ или код";
+"cardBrowserHidePageNamed" = "Скрыть эту страницу, чтобы её не видел %1$@ · для страницы, где показан новый ключ или код";
 "cardBrowserHttpUpdate" = "Чтобы открывать сайты по http, нужно обновить HeyGM на компьютере, где работает этот браузер.";
 "cardBrowserManage" = "Управлять";
 "cardBrowserMore" = "Ещё";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "Вернуть вашего GM к провайдеру %1$@?";
 "cardNewChoices" = "Другие варианты";
 "cardNewChoicesConfirm" = "Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.";
+"cardNoLimitConfirm" = "Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.";
+"cardNoLimitConfirmYes" = "Снять лимит";
 "cardNoteAnnotate" = "Пометить";
 "cardNoteCancel" = "Отменить";
 "cardNoteCommentLabel" = "Комментарий к этой части";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "Добавить что-то";
 "cardPagesAll" = "Ваши ответы";
 "cardPagesAllWhy" = "Нажмите на ответ, чтобы изменить его.";
-"cardPagesHelpAsk" = "Помогите мне выбрать для «%1$@». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.";
+"cardPagesHelpAsk" = "Помогите мне выбрать для «%1$@». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы. Сначала ответьте словами, а рисунки меняйте только после этого.";
 "cardPagesHelpSent" = "Вопрос отправлен. Ответ придёт в эту карточку. А пока можно идти дальше.";
 "cardPagesHideHelp" = "Скрыть помощь";
 "cardPagesNewAsk" = "Ни один вариант для «%1$@» не подходит. Покажите новые для этого вопроса и сохраните остальные мои ответы.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "Строк разговора пока нет.";
 "crewmateFailed" = "Его ход завершился ошибкой:";
 "crewmateField" = "Сообщение помощнику";
+"crewmateFieldNamed" = "Сообщение, кому: %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "свернуть";
 "crewmateIdle" = "Свободен";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "Показать крупнее";
 "crewmatePictureSmaller" = "Показать мельче";
 "crewmatePlaceholderIdle" = "Скажите помощнику, что делать дальше";
+"crewmatePlaceholderIdleNamed" = "Напишите, что дальше делает %1$@";
 "crewmatePlaceholderWorking" = "Напишите помощнику; он услышит это на следующем шаге";
+"crewmatePlaceholderWorkingNamed" = "Напишите, что на следующем шаге учтёт %1$@";
 "crewmatePlan" = "План";
 "crewmateProgress" = "Прогресс";
 "crewmateQueued" = "в очереди";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "Модели %1$@ больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$@";
 "crewmateRunning" = "выполняется…";
 "crewmateSendsTo" = "помощнику";
+"crewmateSendsToNamed" = "кому: %1$@";
 "crewmateShowCard" = "Показать карточку";
 "crewmateSpentCredits" = "дополнительное использование у провайдера %1$@ исчерпано до %2$@";
 "crewmateSpentLimit" = "отдельный лимит провайдера %2$@ для %1$@ исчерпан до %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "Больше 50 МБ, поэтому не добавлено: %1$@. Остальные файлы на месте.";
 "gameFilesWhere" = "Где лежат заметки об игре";
 "gameFirstVersionTask" = "Первая версия игры %1$@";
+"gameFirstWait" = "Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.";
 "gameFolderRefused" = "Не могу записать в %1$@: это ссылка или файл. Переименуйте и попробуйте ещё раз.";
 "gameFoundAdds" = "Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.";
 "gameFoundEngine" = "Она сделана на %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "Предлагать ваши прежние ответы";
 "gameMemoryTitle" = "Что я помню для ваших следующих игр";
 "gameMemoryUnreadable" = "Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.";
+"gameMine" = "Мои игры";
 "gameMultiplayerNote" = "Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.";
 "gameMyPick" = "Мой совет";
+"gameNameChange" = "Изменить название";
 "gameNameDefault" = "Моя игра";
 "gameNameLabel" = "Название вашей игры";
 "gameNameSave" = "Сохранить название";
+"gameNew" = "Новая игра";
 "gameNewTitle" = "Какую игру будем делать?";
 "gameNextPart" = "Сделать следующую часть";
 "gameNotFunAsk" = "Спросить моего GM, что исправить";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.";
 "gamePlay" = "Играть в свою игру";
 "gamePlayAgain" = "Сыграть ещё раз";
+"gamePlayBefore" = "Помощник ещё меняет её. Это игра до изменения.";
 "gamePlayFailed" = "Игра не открылась. Попросите GM исправить её запуск.";
 "gamePlayNamed" = "Играть: %1$@";
 "gamePlayNothing" = "Играть пока не во что";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "Слить в обход правил";
 "mergeButtonWhenChecksPass" = "Слить, когда проверки пройдут";
 "mergeContinues" = "После этого слияния задача продолжится.";
-"mergeDirectionAsk" = "Согласно вашему указанию %1$@, решение об этом слиянии принимаете вы.";
+"mergeDirectionAsk" = "Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.";
 "mergeDirectionAtVersion" = "Версия %2$@: %1$@";
 "mergeDirectionInvalidated" = "указание больше не разрешает слияние этой версии";
 "mergeDirectionNone" = "Ни одно постоянное указание не охватывает это слияние.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».";
 "recordHitProblem" = "возникла проблема: %1$@";
 "recordInterruptRequested" = "запрошено прерывание";
+"recordJoinedBy" = "Эти изменения уже в игре. Их добавила работа «%1$@».";
 "recordKnowledgeUsedNote" = "Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.";
 "recordLabelKnowledgeUsed" = "Использованные знания";
 "recordLabelLiveValidation" = "Проверка вживую";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "Путь к папке на компьютере %1$@";
 "settingsAddProjectGoesInto" = "Попадёт в вашу папку проектов: %1$@.";
 "settingsAddProjectHostRepo" = "Репозиторий на %1$@";
-"settingsAddProjectLabel" = "Добавить проект";
+"settingsAddProjectLabel" = "Добавить игру";
 "settingsAddProjectLimitedAccounts" = "Ограниченные аккаунты, которые может использовать этот проект";
 "settingsAddProjectName" = "Название";
 "settingsAddProjectNew" = "Новый проект";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "Уровни тщательности";
 "settingsRunbookCasualProjectsDescription" = "Как GM настраивает небольшие проекты для развлечения или личного использования.";
 "settingsRunbookCasualProjectsName" = "Проекты для себя";
-"settingsRunbookCleanUiDescription" = "Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.";
+"settingsRunbookCleanUiDescription" = "Что делает экран чистым, для помощников, чья работа меняет то, что видит человек.";
 "settingsRunbookCleanUiName" = "Чистый интерфейс";
 "settingsRunbookComputerCleanupDescription" = "После вашего разрешения — осмотр, который только читает данные, карточка, где вы выбираете, какие остатки остановить или удалить, и наблюдение за службой изменений файлов на каждом Mac.";
 "settingsRunbookComputerCleanupName" = "Очистка компьютера";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "Ваш GM снова запустил эту задачу из бэклога по вашим словам: «%1$@». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш GM не направит её, не перезапустит или не перенесёт.";
 "taskBrowserDriverCaptain" = "управляете вы";
 "taskBrowserDriverCrewmate" = "управляет помощник";
+"taskBrowserDriverNamed" = "управляет %1$@";
 "taskBrowserDriverNobody" = "никто не управляет";
 "taskBrowserDriverTaking" = "вы берёте управление";
 "taskBrowserDriverWaiting" = "на паузе: нужна ваша помощь";

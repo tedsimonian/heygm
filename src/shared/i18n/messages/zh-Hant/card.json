@@ -93,6 +93,7 @@
   "cardBrowserBlockedLocalHeld": "HeyGM 已封鎖 {site}，它是瀏覽器所在電腦上的程式。交還控制後，助手可以讓頁面連到它。",
   "cardBrowserBlockedPolicy": "你的組織在任務瀏覽器中封鎖了 {site}。",
   "cardBrowserBlockedPrivate": "HeyGM 已封鎖私人網路上的位址 {site}。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。",
+  "cardBrowserCannotSeeNamed": "{helper}看不到這個網頁。",
   "cardBrowserControlName": "{holder}。{action}",
   "cardBrowserCopyAddress": "複製網頁網址",
   "cardBrowserCrewmateCannotSee": "助手看不到這個網頁。",
@@ -122,6 +123,7 @@
   "cardBrowserGoogleRefusedHeld": "Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。",
   "cardBrowserHandFailed": "{place} 現在無法交出瀏覽器。",
   "cardBrowserHidePage": "對助手隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁",
+  "cardBrowserHidePageNamed": "對{helper}隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁",
   "cardBrowserHttpUpdate": "執行這個瀏覽器的電腦上的 HeyGM 需要更新，才能透過 http 開啟網站。",
   "cardBrowserManage": "管理",
   "cardBrowserMore": "更多",
@@ -449,6 +451,8 @@
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他選擇",
   "cardNewChoicesConfirm": "這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。",
+  "cardNoLimitConfirm": "之後它會繼續花費，不再停下來詢問你。",
+  "cardNoLimitConfirmYes": "取消上限",
   "cardNoteAnnotate": "加註",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "對這個部分留言",
@@ -495,7 +499,7 @@
   "cardPagesAdd": "補充一點",
   "cardPagesAll": "你的回答",
   "cardPagesAllWhy": "按一個就能修改。",
-  "cardPagesHelpAsk": "幫我選「{question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。",
+  "cardPagesHelpAsk": "幫我選「{question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。",
   "cardPagesHelpSent": "我問了。回答會出現在這張卡片裡。在那之前你可以繼續。",
   "cardPagesHideHelp": "收起說明",
   "cardPagesNewAsk": "「{question}」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。",
@@ -877,7 +881,7 @@
   "cardThreadSettingChanged": "已變更",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "設定 · {count} 個值"
+    "other": "你目前的選擇 · {count}"
   },
   "cardThreadSettingsNote": "已作為背景資訊送給作者。回覆絕不代表核准建置。",
   "cardThreadSettingsSent": "設定已在 {time} 隨你的回覆送出",

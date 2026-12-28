@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "Sloučit s obejitím pravidel",
   "mergeButtonWhenChecksPass": "Sloučit, až kontroly projdou",
   "mergeContinues": "Úkol po tomto sloučení pokračuje.",
-  "mergeDirectionAsk": "Vaše zásada {id} nechává toto sloučení na vás.",
+  "mergeDirectionAsk": "O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.",
   "mergeDirectionAtVersion": "Verze {head}: {answer}",
   "mergeDirectionInvalidated": "zásada už tuto verzi neschvaluje",
   "mergeDirectionNone": "Na toto sloučení se nevztahuje žádná trvalá zásada.",

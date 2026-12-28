@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "Fusionner en ignorant les règles",
   "mergeButtonWhenChecksPass": "Fusionner une fois les vérifications réussies",
   "mergeContinues": "La tâche se poursuit après cette fusion.",
-  "mergeDirectionAsk": "Votre directive {id} vous réserve cette fusion.",
+  "mergeDirectionAsk": "Vous avez demandé à décider vous-même de ce genre de changement, il attend donc votre accord.",
   "mergeDirectionAtVersion": "Version {head} : {answer}",
   "mergeDirectionInvalidated": "la directive n’autorise plus la fusion de cette version",
   "mergeDirectionNone": "Aucune directive permanente ne couvre cette fusion.",

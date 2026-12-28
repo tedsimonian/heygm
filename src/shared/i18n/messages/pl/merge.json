@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "Scal z pominięciem reguł",
   "mergeButtonWhenChecksPass": "Scal, gdy kontrole będą zaliczone",
   "mergeContinues": "Po tym scaleniu zadanie trwa dalej.",
-  "mergeDirectionAsk": "Twoja wytyczna {id} zostawia decyzję o tym scaleniu tobie.",
+  "mergeDirectionAsk": "O takich zmianach chcesz decydować samodzielnie, więc czeka to na twoją zgodę.",
   "mergeDirectionAtVersion": "Wersja {head}: {answer}",
   "mergeDirectionInvalidated": "wytyczna nie zatwierdza już tej wersji",
   "mergeDirectionNone": "Żadna stała wytyczna nie obejmuje tego scalenia.",

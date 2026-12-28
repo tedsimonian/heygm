@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>cài đặt · %1$ld giá trị</string>
+      <string>lựa chọn của bạn đến giờ · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

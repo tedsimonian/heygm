@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "GMがあなたの言葉を受けてこのタスクをバックログから再開しました:「{words}」。このタスクのターン中にアプリが予期せず2回停止したため、GMが指示を送るか、再開するか、移すまでターンは保留のままです。",
   "taskBrowserDriverCaptain": "あなたが操作中",
   "taskBrowserDriverCrewmate": "ヘルパーが操作中",
+  "taskBrowserDriverNamed": "{helper}が操作中",
   "taskBrowserDriverNobody": "誰も操作していません",
   "taskBrowserDriverTaking": "操作を引き継いでいます",
   "taskBrowserDriverWaiting": "あなたの手助け待ちで一時停止中",

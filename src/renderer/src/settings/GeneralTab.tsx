@@ -9,6 +9,7 @@ import {
 } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
 import { markKey } from "@shared/keyCaps";
+import { modelDisplayName } from "@shared/modelDisplayName";
 import { catalogEntry, catalogServesRole } from "@shared/providers";
 import type { PiModelRefView } from "@shared/quota";
 import type { PresenceSettings } from "@shared/update";
@@ -128,11 +129,18 @@ export function firstmateModelKey(model: PiModelRefView): string {
 }
 
 /** Provider catalog name and model id; never the raw provider id. */
-export function firstmateModelOptionLabel(model: PiModelRefView): string {
+export function firstmateModelOptionLabel(
+  model: PiModelRefView,
+  /** The name each model's Settings row gives it, by key; its id until those rows are read. */
+  names?: ReadonlyMap<string, string>,
+): string {
+  const label = names?.get(firstmateModelKey(model));
   const name = isCustomApiProvider(model.provider)
     ? m.settingsGeneralCustomApi()
     : (catalogEntry(model.provider)?.name ?? model.provider);
-  return `${name} · ${model.id}`;
+  // "Claude Opus 5.5" names its provider already.
+  if (label?.startsWith(`${name} `)) return label;
+  return `${name} · ${label ?? model.id}`;
 }
 
 /**
@@ -193,6 +201,7 @@ export function FirstmateModelSelect({
   chosen,
   available,
   byName = [],
+  names,
   disabled = false,
   onChange,
 }: {
@@ -204,6 +213,8 @@ export function FirstmateModelSelect({
    * .md): reachable by name, never an option of its own.
    */
   byName?: readonly ByNameModel[];
+  /** Each model's own name by its key, once its Settings row is read. */
+  names?: ReadonlyMap<string, string>;
   /** While the saved choice is unread or a change is still being saved. */
   disabled?: boolean;
   onChange: (model: PiModelRefView | null) => void;
@@ -287,18 +298,22 @@ export function FirstmateModelSelect({
       <option value="">{m.settingsGeneralModelAuto()}</option>
       {stranded && chosen && !namedPin ? (
         <option value={firstmateModelKey(chosen)}>
-          {m.settingsGeneralModelStranded({ model: firstmateModelOptionLabel(chosen) })}
+          {m.settingsGeneralModelStranded({ model: firstmateModelOptionLabel(chosen, names) })}
         </option>
       ) : null}
       {namedPin && chosen ? (
-        <option value={firstmateModelKey(chosen)}>{firstmateModelOptionLabel(chosen)}</option>
+        <option value={firstmateModelKey(chosen)}>
+          {firstmateModelOptionLabel(chosen, names)}
+        </option>
       ) : null}
       {pending && chosen ? (
-        <option value={firstmateModelKey(chosen)}>{firstmateModelOptionLabel(chosen)}</option>
+        <option value={firstmateModelKey(chosen)}>
+          {firstmateModelOptionLabel(chosen, names)}
+        </option>
       ) : null}
       {choices.map((model) => (
         <option key={firstmateModelKey(model)} value={firstmateModelKey(model)}>
-          {firstmateModelOptionLabel(model)}
+          {firstmateModelOptionLabel(model, names)}
         </option>
       ))}
       {nameable.length > 0 ? (
@@ -334,6 +349,7 @@ export function firstmateSeatDescription(providerName?: string): string {
 export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot } = {}) {
   const [available, setAvailable] = useState<PiModelRefView[] | null>(null);
   const [byName, setByName] = useState<ByNameModel[]>([]);
+  const [names, setNames] = useState<ReadonlyMap<string, string>>();
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
   const save = useSettingSave(async () => ({
     model: await window.heygm.settings.getFirstmateModel(),
@@ -342,15 +358,23 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
 
   const readLists = useCallback(() => {
     void window.heygm.models.available().then(setAvailable);
-    void window.heygm.models.slots().then((view) =>
+    void window.heygm.models.slots().then((view) => {
+      setNames(
+        new Map(
+          [...view.byName, ...view.models].map((model) => [
+            firstmateModelKey(model),
+            modelDisplayName(model),
+          ]),
+        ),
+      );
       setByName(
         view.byName.map((model) => ({
           provider: model.provider,
           id: model.id,
           label: `${model.providerLabel} · ${model.label}`,
         })),
-      ),
-    );
+      );
+    });
   }, []);
 
   useEffect(() => {
@@ -378,6 +402,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       chosen={chosen}
       available={available}
       byName={byName}
+      names={names}
       disabled={!save.value || save.saving}
       onChange={choose}
     />

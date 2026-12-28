@@ -290,7 +290,7 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
         "It authorizes no credential command, permission change, merge, or repair outside the approved work; fixing the approved work's own failures is part of building it.",
         "Backlog (on-request) waits for the user's word",
         "do not requeue a piece they moved there without fresh authorization",
-        "At a captain-only action, its helper asks on a card",
+        "At a user-only action, its helper asks on a card",
         "design-only limits even a filed build",
         "Start bounded work only when the settled scope authorizes it.",
       ],

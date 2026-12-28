@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "Слить в обход правил",
   "mergeButtonWhenChecksPass": "Слить, когда проверки пройдут",
   "mergeContinues": "После этого слияния задача продолжится.",
-  "mergeDirectionAsk": "Согласно вашему указанию {id}, решение об этом слиянии принимаете вы.",
+  "mergeDirectionAsk": "Вы просили решать о таких изменениях самостоятельно, поэтому ждём вашего согласия.",
   "mergeDirectionAtVersion": "Версия {head}: {answer}",
   "mergeDirectionInvalidated": "указание больше не разрешает слияние этой версии",
   "mergeDirectionNone": "Ни одно постоянное указание не охватывает это слияние.",

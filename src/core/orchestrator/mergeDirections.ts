@@ -101,7 +101,7 @@ export function mergeAnswerWords(receipt: MergeReceipt) {
     if (start.hold === "changed") return saidPart("mergeStartHoldChanged", { id });
     if (start.hold === "unread") return saidPart("mergeStartHoldUnread", { id });
     if (start.hold === "risk") return saidPart("mergeStartHoldRisk", { id });
-    if (start.hold === "ask") return saidPart("mergeDirectionAsk", { id });
+    if (start.hold === "ask") return saidPart("mergeDirectionAsk");
     if (answerAsks(receipt)) return saidPart("mergeUnsureAsks");
     return startSetWords(start);
   }
@@ -114,8 +114,7 @@ export function mergeAnswerWords(receipt: MergeReceipt) {
     );
   if (d && receipt.choice === `merge:d:${d.id}`)
     return saidPart("mergeDirectionSource", { id: `d:${d.id}`, words: d.words });
-  if (d && receipt.choice === `ask:d:${d.id}`)
-    return saidPart("mergeDirectionAsk", { id: `d:${d.id}` });
+  if (d && receipt.choice === `ask:d:${d.id}`) return saidPart("mergeDirectionAsk");
   return receipt.choice === "none"
     ? saidPart("mergeDirectionNone")
     : saidPart("mergeDirectionUnsure");

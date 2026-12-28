@@ -93,6 +93,7 @@
   "cardBrowserBlockedLocalHeld": "HeyGM 已阻止 {site}，它是浏览器所在电脑上的一个程序。交还控制后，助手可以让页面访问它。",
   "cardBrowserBlockedPolicy": "你的组织在任务浏览器中阻止了 {site}。",
   "cardBrowserBlockedPrivate": "HeyGM 已阻止私有网络上的地址 {site}。任务浏览器只能通过名称访问私有站点，需在设置中允许该名称。",
+  "cardBrowserCannotSeeNamed": "{helper}看不到此网页。",
   "cardBrowserControlName": "{holder}。{action}",
   "cardBrowserCopyAddress": "复制网页地址",
   "cardBrowserCrewmateCannotSee": "助手看不到此网页。",
@@ -122,6 +123,7 @@
   "cardBrowserGoogleRefusedHeld": "Google 拒绝在内置于应用的浏览器中登录。请在浏览器所在电脑上安装 Google Chrome，然后交还控制。",
   "cardBrowserHandFailed": "{place} 暂时无法交出浏览器。",
   "cardBrowserHidePage": "对助手隐藏此网页 · 适用于显示新密钥或新代码的网页",
+  "cardBrowserHidePageNamed": "对{helper}隐藏此网页 · 适用于显示新密钥或新代码的网页",
   "cardBrowserHttpUpdate": "运行这个浏览器的电脑上的 HeyGM 需要更新，才能通过 http 打开网站。",
   "cardBrowserManage": "管理",
   "cardBrowserMore": "更多",
@@ -449,6 +451,8 @@
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他选择",
   "cardNewChoicesConfirm": "这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。",
+  "cardNoLimitConfirm": "之后它会继续花费，不再停下来询问你。",
+  "cardNoLimitConfirmYes": "取消上限",
   "cardNoteAnnotate": "批注",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "对这个部分的评论",
@@ -495,7 +499,7 @@
   "cardPagesAdd": "补充一点",
   "cardPagesAll": "你的回答",
   "cardPagesAllWhy": "按一个就能修改。",
-  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。",
+  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。",
   "cardPagesHelpSent": "我问了。回答会出现在这张卡片里。在那之前你可以继续。",
   "cardPagesHideHelp": "收起帮助",
   "cardPagesNewAsk": "“{question}”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。",
@@ -877,7 +881,7 @@
   "cardThreadSettingChanged": "已更改",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "设置 · {count} 个值"
+    "other": "你目前的选择 · {count}"
   },
   "cardThreadSettingsNote": "已作为背景信息发给作者。回复永远不等于批准开始构建。",
   "cardThreadSettingsSent": "设置已于 {time} 随你的回复发送",

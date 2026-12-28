@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "GM của bạn đã bắt đầu lại tác vụ này từ Kho chờ theo lời bạn: “{words}”. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi GM của bạn định hướng, khởi động lại hoặc chuyển nó.",
   "taskBrowserDriverCaptain": "bạn đang điều khiển",
   "taskBrowserDriverCrewmate": "trợ thủ đang điều khiển",
+  "taskBrowserDriverNamed": "{helper} đang điều khiển",
   "taskBrowserDriverNobody": "không ai đang điều khiển",
   "taskBrowserDriverTaking": "bạn đang tiếp quản",
   "taskBrowserDriverWaiting": "đang tạm dừng chờ bạn giúp",

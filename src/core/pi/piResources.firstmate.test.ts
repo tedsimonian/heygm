@@ -403,7 +403,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.4 and v1.7, host-run settle outcome
     expect(buildFirstmateSystemPrompt()).toContain("read the escalation guide");
     const served = `${buildFirstmateSystemPrompt()}\n\n${ESCALATION_GUIDE}`;
     expect(served).toContain(
-      "Exhausted repairs follow stall recovery; only captain-owned decisions/access/information earn a card",
+      "Exhausted repairs follow stall recovery; only user-owned decisions/access/information earn a card",
     );
     expect(served).toContain(
       'Offer exactly one extra, non-default, effect-free "Try an on demand model" action',
@@ -523,14 +523,14 @@ describe("FIRSTMATE_PROMPT_CORE (contract v3.3, delivery rigor phase 2: the revi
   // INF-1540 approved B/C: recovery comes before a remaining captain-only choice (INF-1550).
   it("routes a crewmate blocker through stall recovery, then its guidance, without hard-coding a repair count", () => {
     expect(core).toContain(
-      "A blocker follows stall recovery then delivery guidance: coordinate the next owner or ask for a captain-only decision on its task, carrying the wake's other ways. Steer with the answer; never infer merge consent.",
+      "A blocker follows stall recovery then delivery guidance: coordinate the next owner or ask for a user-only decision on its task, carrying the wake's other ways. Steer with the answer; never infer merge consent.",
     );
     // A blocker never grants merge consent or invents a host allowance.
     expect(core).not.toContain("until then the host holds its completion card");
     // A repository's standing rigor is set by talking (phase 3): the tool,
     // named once, on the user's words alone - the Firstmate judges none.
     expect(core).toContain(
-      "A repository's standing rigor uses app_change project-settings, on a user message or captain-set schedule.",
+      "A repository's standing rigor uses app_change project-settings, on a user message or user-set schedule.",
     );
     // The rule sits with the escalation trigger it extends: the stronger
     // model is still only the captain's say-so (v3.1).

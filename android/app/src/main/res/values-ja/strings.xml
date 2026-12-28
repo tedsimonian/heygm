@@ -842,6 +842,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM が %1$s をブロックしました。ブラウザーのコンピューター上のプログラムです。操作を返すと、ヘルパーがページからそこへ届くようにできます。</string>
     <string name="cardBrowserBlockedPolicy">組織がタスクのブラウザーで %1$s をブロックしました。</string>
     <string name="cardBrowserBlockedPrivate">HeyGM がプライベートネットワーク上のアドレス %1$s をブロックしました。タスクのブラウザーは、プライベートなサイトに名前でだけ届きます。その名前を設定で許可してください。</string>
+    <string name="cardBrowserCannotSeeNamed">%1$sにはこのページが見えません。</string>
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">ページのアドレスをコピー</string>
     <string name="cardBrowserCrewmateCannotSee">ヘルパーにはこのページが見えません。</string>
@@ -869,6 +870,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。</string>
     <string name="cardBrowserHandFailed">%1$s は今、ブラウザを引き渡せませんでした。</string>
     <string name="cardBrowserHidePage">このページをヘルパーに見せない · 新しいキーやコードが表示されているページ向け</string>
+    <string name="cardBrowserHidePageNamed">このページを%1$sに見せない · 新しいキーやコードが表示されているページ向け</string>
     <string name="cardBrowserHttpUpdate">http でサイトを開くには、このブラウザが動いているコンピュータの HeyGM をアップデートする必要があります。</string>
     <string name="cardBrowserManage">管理</string>
     <string name="cardBrowserMore">その他</string>
@@ -1177,6 +1179,8 @@
     <string name="cardMoveBackTitle">GMを %1$s に戻しますか？</string>
     <string name="cardNewChoices">別の選択肢</string>
     <string name="cardNewChoicesConfirm">このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。</string>
+    <string name="cardNoLimitConfirm">以後は確認のために止まらず、費用を使い続けます。</string>
+    <string name="cardNoLimitConfirmYes">上限を外す</string>
     <string name="cardNoteAnnotate">注釈を付ける</string>
     <string name="cardNoteCancel">キャンセル</string>
     <string name="cardNoteCommentLabel">この部分へのコメント</string>
@@ -1221,7 +1225,7 @@
     <string name="cardPagesAdd">何か書き足す</string>
     <string name="cardPagesAll">あなたの答え</string>
     <string name="cardPagesAllWhy">押すと変えられます。</string>
-    <string name="cardPagesHelpAsk">「%1$s」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。</string>
+    <string name="cardPagesHelpAsk">「%1$s」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。</string>
     <string name="cardPagesHelpSent">質問しました。答えはこのカードに届きます。それまで先に進めます。</string>
     <string name="cardPagesHideHelp">ヘルプを閉じる</string>
     <string name="cardPagesNewAsk">「%1$s」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。</string>
@@ -1581,7 +1585,7 @@
     <string name="cardThreadSettingAsProposed">提案どおり</string>
     <string name="cardThreadSettingChanged">変更</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">設定 · %1$s項目</item>
+        <item quantity="other">ここまでの選択 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">参考として作成者に送られます。返信で作成が承認されることはありません。</string>
     <string name="cardThreadSettingsSent">%1$s に返信と一緒に設定を送信</string>
@@ -2039,6 +2043,7 @@
     <string name="crewmateEmpty">表示できる会話の行はまだありません。</string>
     <string name="crewmateFailed">ターンが失敗しました：</string>
     <string name="crewmateField">ヘルパーへのメッセージ</string>
+    <string name="crewmateFieldNamed">%1$sへのメッセージ</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">たたむ</string>
     <string name="crewmateIdle">待機中</string>
@@ -2100,7 +2105,9 @@
         <item quantity="other">%2$s へのメッセージは保存されましたが、最初の4枚より後の画像のうち %1$s 枚がフォルダに届きませんでした。必要なら送り直してください。</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">ヘルパーに次の作業を伝える</string>
+    <string name="crewmatePlaceholderIdleNamed">%1$sに次の作業を伝える</string>
     <string name="crewmatePlaceholderWorking">ヘルパーに伝えます。次のステップで届きます</string>
+    <string name="crewmatePlaceholderWorkingNamed">%1$sに伝えます。次のステップで届きます</string>
     <string name="crewmatePlan">プラン</string>
     <string name="crewmateProgress">進捗</string>
     <string name="crewmateQueued">待機中</string>
@@ -2108,6 +2115,7 @@
     <string name="crewmateRoutedAgain">%1$s は設定のどのレベルにもなくなったため、このタスクは今後 %2$s を使います</string>
     <string name="crewmateRunning">実行中…</string>
     <string name="crewmateSendsTo">ヘルパーへ</string>
+    <string name="crewmateSendsToNamed">%1$sへ</string>
     <string name="crewmateShowCard">カードを表示</string>
     <string name="crewmateSpentCredits">%1$s の追加使用量は %2$s まで使い切られています</string>
     <string name="crewmateSpentLimit">%2$s の %1$s 専用の上限は %3$s まで使い切られています</string>
@@ -3056,6 +3064,7 @@
     <string name="gameFilesTooBig">50 MB を超えるため追加しませんでした：%1$s。ほかのファイルは残っています。</string>
     <string name="gameFilesWhere">ゲームのメモの場所</string>
     <string name="gameFirstVersionTask">%1$s の最初のバージョン</string>
+    <string name="gameFirstWait">まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。</string>
     <string name="gameFolderRefused">%1$s はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。</string>
     <string name="gameFoundAdds">メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。</string>
     <string name="gameFoundEngine">%1$s を使っています。</string>
@@ -3157,11 +3166,14 @@
     <string name="gameMemorySuggest">前に選んだものを提案する</string>
     <string name="gameMemoryTitle">次のゲームのために覚えていること</string>
     <string name="gameMemoryUnreadable">ゲームについて覚えていることを読み取れなかったため、何も変更していません。</string>
+    <string name="gameMine">マイゲーム</string>
     <string name="gameMultiplayerNote">オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。</string>
     <string name="gameMyPick">おすすめ</string>
+    <string name="gameNameChange">名前を変える</string>
     <string name="gameNameDefault">マイゲーム</string>
     <string name="gameNameLabel">ゲームの名前</string>
     <string name="gameNameSave">名前を保存</string>
+    <string name="gameNew">新しいゲーム</string>
     <string name="gameNewTitle">どんなゲームを作りましょうか？</string>
     <string name="gameNextPart">次の部分を作る</string>
     <string name="gameNotFunAsk">直す所を GM に聞く</string>
@@ -3246,6 +3258,7 @@
     <string name="gamePlatformsWhy">まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。</string>
     <string name="gamePlay">ゲームを遊ぶ</string>
     <string name="gamePlayAgain">もう一度遊ぶ</string>
+    <string name="gamePlayBefore">ヘルパーがまだ変更中です。これは変更前のゲームです。</string>
     <string name="gamePlayFailed">ゲームが開きませんでした。起動の仕方を直すよう GM に頼んでください。</string>
     <string name="gamePlayNamed">%1$s を遊ぶ</string>
     <string name="gamePlayNothing">まだ遊べるものがありません</string>
@@ -4124,7 +4137,7 @@
     <string name="mergeButtonSkippingRules">ルールをスキップしてマージ</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
-    <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
+    <string name="mergeDirectionAsk">このような変更は自分で決めるとのことなので、あなたの承認を待っています。</string>
     <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
     <string name="mergeDirectionInvalidated">このバージョンのマージは指示で許可されなくなりました</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
@@ -6167,6 +6180,7 @@
     <string name="recordHelperLocalCare">ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。</string>
     <string name="recordHitProblem">問題が発生しました：%1$s</string>
     <string name="recordInterruptRequested">中断を要求</string>
+    <string name="recordJoinedBy">この変更はもうゲームに入っています。「%1$s」が追加しました。</string>
     <string name="recordKnowledgeUsedNote">この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。</string>
     <string name="recordLabelKnowledgeUsed">使用したナレッジ</string>
     <string name="recordLabelLiveValidation">実地検証</string>
@@ -7269,7 +7283,7 @@
     <string name="settingsAddProjectFolderPathOn">%1$s 上のフォルダのパス</string>
     <string name="settingsAddProjectGoesInto">プロジェクトのフォルダ %1$s に入ります。</string>
     <string name="settingsAddProjectHostRepo">%1$s のリポジトリ</string>
-    <string name="settingsAddProjectLabel">プロジェクトを追加</string>
+    <string name="settingsAddProjectLabel">ゲームを追加</string>
     <string name="settingsAddProjectLimitedAccounts">このプロジェクトで使用できる制限付きアカウント</string>
     <string name="settingsAddProjectName">名前</string>
     <string name="settingsAddProjectNew">新しいプロジェクト</string>
@@ -9657,7 +9671,7 @@
     <string name="settingsRunbookCareName">慎重さのレベル</string>
     <string name="settingsRunbookCasualProjectsDescription">GMが趣味や個人用の小さなプロジェクトをどう用意するか。</string>
     <string name="settingsRunbookCasualProjectsName">気軽なプロジェクト</string>
-    <string name="settingsRunbookCleanUiDescription">画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。</string>
+    <string name="settingsRunbookCleanUiDescription">画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。</string>
     <string name="settingsRunbookCleanUiName">すっきりした UI</string>
     <string name="settingsRunbookComputerCleanupDescription">許可を得てから読み取りだけで確認し、止めるか削除する残りものをカードで選び、各 Mac のファイル変更サービスを見守ります。</string>
     <string name="settingsRunbookComputerCleanupName">コンピューターの片付け</string>
@@ -11323,6 +11337,7 @@
     <string name="taskBacklogStartedOnWordsHeld">GMがあなたの言葉を受けてこのタスクをバックログから再開しました:「%1$s」。このタスクのターン中にアプリが予期せず2回停止したため、GMが指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskBrowserDriverCaptain">あなたが操作中</string>
     <string name="taskBrowserDriverCrewmate">ヘルパーが操作中</string>
+    <string name="taskBrowserDriverNamed">%1$sが操作中</string>
     <string name="taskBrowserDriverNobody">誰も操作していません</string>
     <string name="taskBrowserDriverTaking">操作を引き継いでいます</string>
     <string name="taskBrowserDriverWaiting">あなたの手助け待ちで一時停止中</string>

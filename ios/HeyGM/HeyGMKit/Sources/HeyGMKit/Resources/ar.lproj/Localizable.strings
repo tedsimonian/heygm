@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "حظر HeyGM ‏%1$@، وهو برنامج على حاسوب المتصفح. أعد التحكم، وسيتمكن المساعد من السماح للصفحة بالوصول إليه.";
 "cardBrowserBlockedPolicy" = "حظرت مؤسستك %1$@ في متصفحات المهام.";
 "cardBrowserBlockedPrivate" = "حظر HeyGM ‏%1$@، وهو عنوان على شبكة خاصة. لا يصل متصفح المهمة إلى موقع خاص إلا باسمه، بعد أن تسمح بهذا الاسم في الإعدادات.";
+"cardBrowserCannotSeeNamed" = "لا يرى %1$@ هذه الصفحة.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "نسخ عنوان الصفحة";
 "cardBrowserCrewmateCannotSee" = "لا يرى المساعد هذه الصفحة.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.";
 "cardBrowserHandFailed" = "تعذّر على %1$@ تسليم المتصفح الآن.";
 "cardBrowserHidePage" = "إخفاء هذه الصفحة عن المساعد · لصفحة تعرض مفتاحًا أو رمزًا جديدًا";
+"cardBrowserHidePageNamed" = "إخفاء هذه الصفحة عن %1$@ · لصفحة تعرض مفتاحًا أو رمزًا جديدًا";
 "cardBrowserHttpUpdate" = "يحتاج HeyGM على الكمبيوتر الذي يعمل عليه هذا المتصفح إلى تحديث قبل أن يتمكن من فتح موقع عبر http.";
 "cardBrowserManage" = "إدارة";
 "cardBrowserMore" = "المزيد";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "هل تعيد GM إلى %1$@؟";
 "cardNewChoices" = "خيارات أخرى";
 "cardNewChoicesConfirm" = "تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.";
+"cardNoLimitConfirm" = "ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.";
+"cardNoLimitConfirmYes" = "إزالة الحد";
 "cardNoteAnnotate" = "إضافة ملاحظة";
 "cardNoteCancel" = "إلغاء";
 "cardNoteCommentLabel" = "تعليق على هذا الجزء";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "أضف شيئًا";
 "cardPagesAll" = "إجاباتك";
 "cardPagesAllWhy" = "اضغط على إجابة لتغييرها.";
-"cardPagesHelpAsk" = "ساعدني في الاختيار في «%1$@». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت.";
+"cardPagesHelpAsk" = "ساعدني في الاختيار في «%1$@». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت. أجب بالكلمات أولًا، ولا تغيّر أي رسم إلا بعد ذلك.";
 "cardPagesHelpSent" = "سألت. سيصل الجواب إلى هذه البطاقة. يمكنك المتابعة حتى ذلك الحين.";
 "cardPagesHideHelp" = "إخفاء المساعدة";
 "cardPagesNewAsk" = "لا يناسبني أي خيار في «%1$@». اعرض لي خيارات جديدة لهذا السؤال وأبقِ إجاباتي الأخرى.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "لا توجد أسطر من المحادثة لعرضها بعد.";
 "crewmateFailed" = "تعذّر إكمال دوره:";
 "crewmateField" = "رسالة إلى المساعد";
+"crewmateFieldNamed" = "رسالة إلى %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "طي";
 "crewmateIdle" = "خامل";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "عرض أكبر";
 "crewmatePictureSmaller" = "عرض أصغر";
 "crewmatePlaceholderIdle" = "قل للمساعد ما يفعله بعد ذلك";
+"crewmatePlaceholderIdleNamed" = "قل ما يفعله %1$@ بعد ذلك";
 "crewmatePlaceholderWorking" = "قل شيئًا للمساعد؛ يسمعه في خطوته التالية";
+"crewmatePlaceholderWorkingNamed" = "اكتب شيئًا يسمعه %1$@ في الخطوة التالية";
 "crewmatePlan" = "الخطة";
 "crewmateProgress" = "التقدّم";
 "crewmateQueued" = "في قائمة الانتظار";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "لم يعد %1$@ في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$@";
 "crewmateRunning" = "قيد التشغيل…";
 "crewmateSendsTo" = "إلى المساعد";
+"crewmateSendsToNamed" = "إلى %1$@";
 "crewmateShowCard" = "عرض البطاقة";
 "crewmateSpentCredits" = "نفد الاستخدام الإضافي لدى %1$@ حتى %2$@";
 "crewmateSpentLimit" = "نفد حد %2$@ الخاص بـ %1$@ حتى %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "أكبر من 50 ميغابايت، لذلك تركتها: %1$@. ملفاتك الأخرى باقية.";
 "gameFilesWhere" = "مكان ملاحظات لعبتك";
 "gameFirstVersionTask" = "النسخة الأولى من %1$@";
+"gameFirstWait" = "أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.";
 "gameFolderRefused" = "لا يمكنني الكتابة في %1$@ لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.";
 "gameFoundAdds" = "أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.";
 "gameFoundEngine" = "تستخدم %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "اقتراح ما اخترته سابقًا";
 "gameMemoryTitle" = "ما أتذكّره لألعابك القادمة";
 "gameMemoryUnreadable" = "تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.";
+"gameMine" = "ألعابي";
 "gameMultiplayerNote" = "اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.";
 "gameMyPick" = "اقتراحي";
+"gameNameChange" = "تغيير الاسم";
 "gameNameDefault" = "لعبتي";
 "gameNameLabel" = "اسم لعبتك";
 "gameNameSave" = "احفظ الاسم";
+"gameNew" = "لعبة جديدة";
 "gameNewTitle" = "أي لعبة سنصنع؟";
 "gameNextPart" = "بناء الجزء التالي";
 "gameNotFunAsk" = "اسأل GM عمّا يجب إصلاحه";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "لا تختر شيئًا إن لم تكن متأكدًا بعد. رابط الويب هو الأسهل في المشاركة.";
 "gamePlay" = "العب لعبتك";
 "gamePlayAgain" = "العبها مجددًا";
+"gamePlayBefore" = "ما زال أحد المساعدين يغيّرها. هذه هي اللعبة كما كانت من قبل.";
 "gamePlayFailed" = "لم تُفتح لعبتك. اطلب من GM إصلاح طريقة تشغيلها.";
 "gamePlayNamed" = "العب %1$@";
 "gamePlayNothing" = "لا يوجد ما تلعبه بعد";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
 "mergeContinues" = "تستمر المهمة بعد هذا الدمج.";
-"mergeDirectionAsk" = "يترك توجيهك %1$@ قرار هذا الدمج لك.";
+"mergeDirectionAsk" = "طلبت أن تقرّر بنفسك في تغييرات كهذه، لذا ينتظر موافقتك.";
 "mergeDirectionAtVersion" = "الإصدار %2$@: %1$@";
 "mergeDirectionInvalidated" = "لم يعد التوجيه يسمح بدمج هذا الإصدار";
 "mergeDirectionNone" = "لا ينطبق أي توجيه دائم على هذا الدمج.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.";
 "recordHitProblem" = "واجهت مشكلة: %1$@";
 "recordInterruptRequested" = "طُلبت المقاطعة";
+"recordJoinedBy" = "هذه التغييرات أصبحت في اللعبة الآن. أضافتها «%1$@».";
 "recordKnowledgeUsedNote" = "ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.";
 "recordLabelKnowledgeUsed" = "المعرفة المستخدمة";
 "recordLabelLiveValidation" = "التحقق المباشر";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "مسار المجلد على %1$@";
 "settingsAddProjectGoesInto" = "يوضع في مجلد مشاريعك، %1$@.";
 "settingsAddProjectHostRepo" = "مستودع على %1$@";
-"settingsAddProjectLabel" = "إضافة مشروع";
+"settingsAddProjectLabel" = "إضافة لعبة";
 "settingsAddProjectLimitedAccounts" = "الحسابات المقيّدة التي يمكن لهذا المشروع استخدامها";
 "settingsAddProjectName" = "الاسم";
 "settingsAddProjectNew" = "مشروع جديد";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "مستويات العناية";
 "settingsRunbookCasualProjectsDescription" = "كيف يجهّز GM مشاريع صغيرة للمتعة أو للاستخدام الشخصي.";
 "settingsRunbookCasualProjectsName" = "المشاريع الخفيفة";
-"settingsRunbookCleanUiDescription" = "ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.";
+"settingsRunbookCleanUiDescription" = "ما يبقي الشاشة نظيفة، للمساعدين الذين يغيّر عملهم ما يراه الناس.";
 "settingsRunbookCleanUiName" = "واجهة نظيفة";
 "settingsRunbookComputerCleanupDescription" = "نظرة للقراءة فقط بعد الإذن، وبطاقة لاختيار ما يُوقف أو يُحذف من البقايا، ومراقبة خدمة تغييرات الملفات على كل Mac.";
 "settingsRunbookComputerCleanupName" = "تنظيف الحاسوب";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "بدأ GM هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$@». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه GM أو يعيد تشغيله أو ينقله.";
 "taskBrowserDriverCaptain" = "التحكم بيدك";
 "taskBrowserDriverCrewmate" = "المساعد يتحكم فيه";
+"taskBrowserDriverNamed" = "%1$@ يتحكم فيه";
 "taskBrowserDriverNobody" = "لا أحد يتحكم فيه";
 "taskBrowserDriverTaking" = "أنت تتولى التحكم";
 "taskBrowserDriverWaiting" = "متوقف مؤقتًا بانتظار مساعدتك";

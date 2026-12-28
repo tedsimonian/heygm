@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM blocked %1$@, a program on the browser's computer. Return control, and the helper can let the page reach it.";
 "cardBrowserBlockedPolicy" = "Your organization blocked %1$@ in task browsers.";
 "cardBrowserBlockedPrivate" = "HeyGM blocked %1$@, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.";
+"cardBrowserCannotSeeNamed" = "The %1$@ cannot see this page.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Copy page address";
 "cardBrowserCrewmateCannotSee" = "The helper cannot see this page.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.";
 "cardBrowserHandFailed" = "%1$@ could not hand the browser over right now.";
 "cardBrowserHidePage" = "Hide this page from the helper · for a page that shows a new key or code";
+"cardBrowserHidePageNamed" = "Hide this page from the %1$@ · for a page that shows a new key or code";
 "cardBrowserHttpUpdate" = "HeyGM on the computer this browser runs on needs an update before it can open a site over http.";
 "cardBrowserManage" = "Manage";
 "cardBrowserMore" = "More";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "Move your GM back to %1$@?";
 "cardNewChoices" = "Other choices";
 "cardNewChoicesConfirm" = "This card closes. Your GM thinks of other choices and asks you again.";
+"cardNoLimitConfirm" = "It then spends without stopping to ask you.";
+"cardNoLimitConfirmYes" = "Take the limit off";
 "cardNoteAnnotate" = "Annotate";
 "cardNoteCancel" = "Cancel";
 "cardNoteCommentLabel" = "Comment on this part";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "Add something";
 "cardPagesAll" = "Your answers";
 "cardPagesAllWhy" = "Press one to change it.";
-"cardPagesHelpAsk" = "Help me choose for “%1$@”. Tell me what each choice would do to my game, and which one you would pick.";
+"cardPagesHelpAsk" = "Help me choose for “%1$@”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.";
 "cardPagesHelpSent" = "I asked. The answer comes in this card. You can go on until then.";
 "cardPagesHideHelp" = "Hide help";
 "cardPagesNewAsk" = "None of the choices for “%1$@” fit. Show me new ones for this question, and keep my other answers.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "No session lines to show yet.";
 "crewmateFailed" = "Its turn failed:";
 "crewmateField" = "Message to the helper";
+"crewmateFieldNamed" = "Message to the %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "fold";
 "crewmateIdle" = "Idle";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "Show larger";
 "crewmatePictureSmaller" = "Show smaller";
 "crewmatePlaceholderIdle" = "Tell the helper what to do next";
+"crewmatePlaceholderIdleNamed" = "Tell the %1$@ what to do next";
 "crewmatePlaceholderWorking" = "Tell the helper something; it hears it at its next step";
+"crewmatePlaceholderWorkingNamed" = "Tell the %1$@ something for the next step";
 "crewmatePlan" = "Plan";
 "crewmateProgress" = "Progress";
 "crewmateQueued" = "queued";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "%1$@ is on no level in Settings any more, so this task now uses %2$@";
 "crewmateRunning" = "running…";
 "crewmateSendsTo" = "to the helper";
+"crewmateSendsToNamed" = "to the %1$@";
 "crewmateShowCard" = "Show the card";
 "crewmateSpentCredits" = "%1$@'s extra usage is used up until %2$@";
 "crewmateSpentLimit" = "%2$@'s own limit for %1$@ is used up until %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "Larger than 50 MB, so I left it out: %1$@. Your other files are kept.";
 "gameFilesWhere" = "Where your game's notes are";
 "gameFirstVersionTask" = "First version of %1$@";
+"gameFirstWait" = "First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.";
 "gameFolderRefused" = "I cannot write to %1$@, because it is a link or a file. Rename it, then try again.";
 "gameFoundAdds" = "I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.";
 "gameFoundEngine" = "It uses %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "Suggest what you picked before";
 "gameMemoryTitle" = "What I remember for your next games";
 "gameMemoryUnreadable" = "I could not read what I remember about your games, so I changed nothing.";
+"gameMine" = "My games";
 "gameMultiplayerNote" = "Playing with others online is much harder to build. For a first game, start alone or on one screen.";
 "gameMyPick" = "My pick";
+"gameNameChange" = "Change the name";
 "gameNameDefault" = "My game";
 "gameNameLabel" = "Name of your game";
 "gameNameSave" = "Save the name";
+"gameNew" = "New game";
 "gameNewTitle" = "What game shall we make?";
 "gameNextPart" = "Build the next part";
 "gameNotFunAsk" = "Ask my GM what to fix";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "Pick none if you are not sure yet. A web link is the easiest to share.";
 "gamePlay" = "Play your game";
 "gamePlayAgain" = "Play it again";
+"gamePlayBefore" = "A helper is still changing it. This is the game from before.";
 "gamePlayFailed" = "Your game did not open. Ask your GM to fix how it starts.";
 "gamePlayNamed" = "Play %1$@";
 "gamePlayNothing" = "There is nothing to play yet";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "Merge, skipping the rules";
 "mergeButtonWhenChecksPass" = "Merge when checks pass";
 "mergeContinues" = "The task continues after this merge.";
-"mergeDirectionAsk" = "Your direction %1$@ leaves this merge to you.";
+"mergeDirectionAsk" = "You asked to decide about changes like this yourself, so it waits for your yes.";
 "mergeDirectionAtVersion" = "Version %2$@: %1$@";
 "mergeDirectionInvalidated" = "the direction no longer approves this version";
 "mergeDirectionNone" = "No standing direction covers this merge.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "Local merge uses Default rigor; Careful remains requested for pull requests.";
 "recordHitProblem" = "hit a problem: %1$@";
 "recordInterruptRequested" = "interrupt requested";
+"recordJoinedBy" = "These changes are in the game now. “%1$@” added them.";
 "recordKnowledgeUsedNote" = "What this work declared it relied on, by the revision it used. Opening one records no use.";
 "recordLabelKnowledgeUsed" = "Knowledge used";
 "recordLabelLiveValidation" = "Live validation";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "The folder's path on %1$@";
 "settingsAddProjectGoesInto" = "Goes into your projects folder, %1$@.";
 "settingsAddProjectHostRepo" = "%1$@ repo";
-"settingsAddProjectLabel" = "Add project";
+"settingsAddProjectLabel" = "Add a game";
 "settingsAddProjectLimitedAccounts" = "Limited accounts this project may use";
 "settingsAddProjectName" = "Name";
 "settingsAddProjectNew" = "New project";
@@ -6920,7 +6934,7 @@
 "settingsDecisionUseComputerReads" = "When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task's title, goal and priority, your standing directions, and each computer's room and models.";
 "settingsDecisionUseEventScreenChoice" = "Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your GM again.";
 "settingsDecisionUseEventScreenCost" = "One short question per event. When the answer is unclear, or no answer comes, the event reaches your GM as before.";
-"settingsDecisionUseEventScreenDoes" = "Skips events that miss an automation's condition";
+"settingsDecisionUseEventScreenDoes" = "Skips events that miss an automatic job's condition";
 "settingsDecisionUseEventScreenName" = "Screen automation events";
 "settingsDecisionUseEventScreenReads" = "When an automation sets an Only if condition, events that plainly do not meet it skip your GM and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.";
 "settingsDecisionUseEventScreenShared" = "Each new event's summary, such as an email's sender and subject, and the automation's Only if condition go to the model answering decisions.";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "Rigor levels";
 "settingsRunbookCasualProjectsDescription" = "How the GM sets up small projects for fun or personal use.";
 "settingsRunbookCasualProjectsName" = "Casual projects";
-"settingsRunbookCleanUiDescription" = "What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.";
+"settingsRunbookCleanUiDescription" = "What keeps a screen clean, for helpers whose work changes what a person sees.";
 "settingsRunbookCleanUiName" = "Clean UI";
 "settingsRunbookComputerCleanupDescription" = "A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac's file change service.";
 "settingsRunbookComputerCleanupName" = "Computer cleanup";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "Your GM started this task again from the backlog on your words: “%1$@”. The app stopped unexpectedly twice during its turn, so the turn stays held until your GM steers it, restarts it or moves it.";
 "taskBrowserDriverCaptain" = "you have control";
 "taskBrowserDriverCrewmate" = "the helper is driving";
+"taskBrowserDriverNamed" = "the %1$@ is driving";
 "taskBrowserDriverNobody" = "nobody is driving";
 "taskBrowserDriverTaking" = "you are taking control";
 "taskBrowserDriverWaiting" = "paused for your help";

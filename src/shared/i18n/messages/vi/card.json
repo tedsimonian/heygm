@@ -93,6 +93,7 @@
   "cardBrowserBlockedLocalHeld": "HeyGM đã chặn {site}, một chương trình trên máy tính chạy trình duyệt. Hãy trả lại quyền điều khiển để trợ thủ cho phép trang truy cập vào đó.",
   "cardBrowserBlockedPolicy": "Tổ chức của bạn đã chặn {site} trong trình duyệt tác vụ.",
   "cardBrowserBlockedPrivate": "HeyGM đã chặn {site}, một địa chỉ trong mạng riêng tư. Trình duyệt tác vụ chỉ mở trang riêng tư theo tên, sau khi bạn cho phép tên đó trong Cài đặt.",
+  "cardBrowserCannotSeeNamed": "{helper} không thể thấy trang này.",
   "cardBrowserControlName": "{holder}. {action}",
   "cardBrowserCopyAddress": "Sao chép địa chỉ trang",
   "cardBrowserCrewmateCannotSee": "Trợ thủ không thể thấy trang này.",
@@ -122,6 +123,7 @@
   "cardBrowserGoogleRefusedHeld": "Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.",
   "cardBrowserHandFailed": "{place} không thể bàn giao trình duyệt ngay lúc này.",
   "cardBrowserHidePage": "Ẩn trang này với trợ thủ · dành cho trang hiển thị khóa hoặc mã mới",
+  "cardBrowserHidePageNamed": "Ẩn trang này với {helper} · dành cho trang hiển thị khóa hoặc mã mới",
   "cardBrowserHttpUpdate": "HeyGM trên máy tính chạy trình duyệt này cần được cập nhật trước khi có thể mở trang qua http.",
   "cardBrowserManage": "Quản lý",
   "cardBrowserMore": "Thêm",
@@ -449,6 +451,8 @@
   "cardMoveBackTitle": "Chuyển GM của bạn trở lại {provider}?",
   "cardNewChoices": "Lựa chọn khác",
   "cardNewChoicesConfirm": "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.",
+  "cardNoLimitConfirm": "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.",
+  "cardNoLimitConfirmYes": "Bỏ giới hạn",
   "cardNoteAnnotate": "Ghi chú",
   "cardNoteCancel": "Hủy",
   "cardNoteCommentLabel": "Nhận xét về phần này",
@@ -495,7 +499,7 @@
   "cardPagesAdd": "Thêm điều gì đó",
   "cardPagesAll": "Câu trả lời của bạn",
   "cardPagesAllWhy": "Nhấn vào một câu để đổi.",
-  "cardPagesHelpAsk": "Giúp tôi chọn cho “{question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.",
+  "cardPagesHelpAsk": "Giúp tôi chọn cho “{question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.",
   "cardPagesHelpSent": "Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.",
   "cardPagesHideHelp": "Ẩn trợ giúp",
   "cardPagesNewAsk": "Không lựa chọn nào cho “{question}” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.",
@@ -877,7 +881,7 @@
   "cardThreadSettingChanged": "đã thay đổi",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "cài đặt · {count} giá trị"
+    "other": "lựa chọn của bạn đến giờ · {count}"
   },
   "cardThreadSettingsNote": "Được gửi cho tác giả làm ngữ cảnh. Một phản hồi không bao giờ tự động duyệt việc xây dựng.",
   "cardThreadSettingsSent": "Cài đặt đã gửi kèm phản hồi của bạn lúc {time}",

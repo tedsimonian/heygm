@@ -12,7 +12,7 @@
   "mergeButtonSkippingRules": "Merge, skipping the rules",
   "mergeButtonWhenChecksPass": "Merge when checks pass",
   "mergeContinues": "The task continues after this merge.",
-  "mergeDirectionAsk": "Your direction {id} leaves this merge to you.",
+  "mergeDirectionAsk": "You asked to decide about changes like this yourself, so it waits for your yes.",
   "mergeDirectionAtVersion": "Version {head}: {answer}",
   "mergeDirectionInvalidated": "the direction no longer approves this version",
   "mergeDirectionNone": "No standing direction covers this merge.",

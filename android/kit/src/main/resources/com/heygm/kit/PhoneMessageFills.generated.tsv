@@ -762,6 +762,7 @@ cardBrowserBlockedLocal	site
 cardBrowserBlockedLocalHeld	site	
 cardBrowserBlockedPolicy	site	
 cardBrowserBlockedPrivate	site	
+cardBrowserCannotSeeNamed	helper	
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
 cardBrowserCrewmateCannotSee		
@@ -785,6 +786,7 @@ cardBrowserGoogleRefused
 cardBrowserGoogleRefusedHeld		
 cardBrowserHandFailed	place	
 cardBrowserHidePage		
+cardBrowserHidePageNamed	helper	
 cardBrowserHttpUpdate		
 cardBrowserManage		
 cardBrowserMore		
@@ -1055,6 +1057,8 @@ cardMoveBackStayHere
 cardMoveBackTitle	provider	
 cardNewChoices		
 cardNewChoicesConfirm		
+cardNoLimitConfirm		
+cardNoLimitConfirmYes		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -1859,6 +1863,7 @@ crewmateEffortReopenFailed	message
 crewmateEmpty		
 crewmateFailed		
 crewmateField		
+crewmateFieldNamed	helper	
 crewmateFirstmate		
 crewmateFold		
 crewmateIdle		
@@ -1916,7 +1921,9 @@ crewmatePictureLarger
 crewmatePictureSmaller		
 crewmatePicturesMissing	count,crewmate	count
 crewmatePlaceholderIdle		
+crewmatePlaceholderIdleNamed	helper	
 crewmatePlaceholderWorking		
+crewmatePlaceholderWorkingNamed	helper	
 crewmatePlan		
 crewmateProgress		
 crewmateQueued		
@@ -1924,6 +1931,7 @@ crewmateReport
 crewmateRoutedAgain	left,model	
 crewmateRunning		
 crewmateSendsTo		
+crewmateSendsToNamed	helper	
 crewmateShowCard		
 crewmateSpentCredits	provider,time	
 crewmateSpentLimit	limit,provider,time	
@@ -2840,6 +2848,7 @@ gameFilesTitle
 gameFilesTooBig	names	
 gameFilesWhere		
 gameFirstVersionTask	name	
+gameFirstWait		
 gameFolderRefused	path	
 gameFoundAdds		
 gameFoundEngine	engine	
@@ -2941,11 +2950,14 @@ gameMemoryForgetLabel	question
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
+gameMine		
 gameMultiplayerNote		
 gameMyPick		
+gameNameChange		
 gameNameDefault		
 gameNameLabel		
 gameNameSave		
+gameNew		
 gameNewTitle		
 gameNextPart		
 gameNotFunAsk		
@@ -3030,6 +3042,7 @@ gamePlatformsTitle
 gamePlatformsWhy		
 gamePlay		
 gamePlayAgain		
+gamePlayBefore		
 gamePlayFailed		
 gamePlayNamed	name	
 gamePlayNothing		
@@ -3864,7 +3877,7 @@ mergeButtonSendForReview
 mergeButtonSkippingRules		
 mergeButtonWhenChecksPass		
 mergeContinues		
-mergeDirectionAsk	id	
+mergeDirectionAsk		
 mergeDirectionAtVersion	answer,head	
 mergeDirectionInvalidated		
 mergeDirectionNone		
@@ -5755,6 +5768,7 @@ recordHelperClosed
 recordHelperLocalCare		
 recordHitProblem	error	
 recordInterruptRequested		
+recordJoinedBy	title	
 recordKnowledgeUsedNote		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		
@@ -10653,6 +10667,7 @@ taskBacklogStartedOnWords	words
 taskBacklogStartedOnWordsHeld	words	
 taskBrowserDriverCaptain		
 taskBrowserDriverCrewmate		
+taskBrowserDriverNamed	helper	
 taskBrowserDriverNobody		
 taskBrowserDriverTaking		
 taskBrowserDriverWaiting		

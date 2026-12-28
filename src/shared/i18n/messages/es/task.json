@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "Tu GM volvió a iniciar esta tarea desde Pendientes por tus palabras: «{words}». La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu GM lo guíe, lo reinicie o lo mueva.",
   "taskBrowserDriverCaptain": "tienes el control",
   "taskBrowserDriverCrewmate": "el ayudante lo está manejando",
+  "taskBrowserDriverNamed": "el {helper} lo está manejando",
   "taskBrowserDriverNobody": "nadie lo está manejando",
   "taskBrowserDriverTaking": "estás tomando el control",
   "taskBrowserDriverWaiting": "en pausa, esperando tu ayuda",

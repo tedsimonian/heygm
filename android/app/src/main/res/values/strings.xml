@@ -806,8 +806,8 @@
     <string name="cardAnswerDoneRest">Done · closes %1$s as answered; the answer stays on its record</string>
     <string name="cardAnswersChanged">%2$s · %1$s changed</string>
     <plurals name="cardAnswersDefaults">
-        <item quantity="one">%2$s · %1$s default</item>
-        <item quantity="other">%2$s · %1$s defaults</item>
+        <item quantity="one">%2$s · %1$s suggested</item>
+        <item quantity="other">%2$s · %1$s suggested</item>
     </plurals>
     <string name="cardAnswersPicked">%1$s of %2$s picked</string>
     <plurals name="cardAnswersToAnswer">
@@ -880,6 +880,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM blocked %1$s, a program on the browser\'s computer. Return control, and the helper can let the page reach it.</string>
     <string name="cardBrowserBlockedPolicy">Your organization blocked %1$s in task browsers.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM blocked %1$s, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.</string>
+    <string name="cardBrowserCannotSeeNamed">The %1$s cannot see this page.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Copy page address</string>
     <string name="cardBrowserCrewmateCannotSee">The helper cannot see this page.</string>
@@ -909,6 +910,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser\'s computer, then return control.</string>
     <string name="cardBrowserHandFailed">%1$s could not hand the browser over right now.</string>
     <string name="cardBrowserHidePage">Hide this page from the helper · for a page that shows a new key or code</string>
+    <string name="cardBrowserHidePageNamed">Hide this page from the %1$s · for a page that shows a new key or code</string>
     <string name="cardBrowserHttpUpdate">HeyGM on the computer this browser runs on needs an update before it can open a site over http.</string>
     <string name="cardBrowserManage">Manage</string>
     <string name="cardBrowserMore">More</string>
@@ -1236,6 +1238,8 @@
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
     <string name="cardNewChoices">Other choices</string>
     <string name="cardNewChoicesConfirm">This card closes. Your GM thinks of other choices and asks you again.</string>
+    <string name="cardNoLimitConfirm">It then spends without stopping to ask you.</string>
+    <string name="cardNoLimitConfirmYes">Take the limit off</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -1282,7 +1286,7 @@
     <string name="cardPagesAdd">Add something</string>
     <string name="cardPagesAll">Your answers</string>
     <string name="cardPagesAllWhy">Press one to change it.</string>
-    <string name="cardPagesHelpAsk">Help me choose for “%1$s”. Tell me what each choice would do to my game, and which one you would pick.</string>
+    <string name="cardPagesHelpAsk">Help me choose for “%1$s”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.</string>
     <string name="cardPagesHelpSent">I asked. The answer comes in this card. You can go on until then.</string>
     <string name="cardPagesHideHelp">Hide help</string>
     <string name="cardPagesNewAsk">None of the choices for “%1$s” fit. Show me new ones for this question, and keep my other answers.</string>
@@ -1663,8 +1667,8 @@
     <string name="cardThreadSettingAsProposed">as proposed</string>
     <string name="cardThreadSettingChanged">changed</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">settings · %1$s value</item>
-        <item quantity="other">settings · %1$s values</item>
+        <item quantity="one">your picks so far · %1$s</item>
+        <item quantity="other">your picks so far · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Sent to the author as context. A reply never approves building.</string>
     <string name="cardThreadSettingsSent">Settings sent with your reply at %1$s</string>
@@ -2127,6 +2131,7 @@
     <string name="crewmateEmpty">No session lines to show yet.</string>
     <string name="crewmateFailed">Its turn failed:</string>
     <string name="crewmateField">Message to the helper</string>
+    <string name="crewmateFieldNamed">Message to the %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">fold</string>
     <string name="crewmateIdle">Idle</string>
@@ -2190,7 +2195,9 @@
         <item quantity="other">The message to %2$s is kept, but %1$s pictures past the first four did not reach its folder. Send them again if they are needed.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Tell the helper what to do next</string>
+    <string name="crewmatePlaceholderIdleNamed">Tell the %1$s what to do next</string>
     <string name="crewmatePlaceholderWorking">Tell the helper something; it hears it at its next step</string>
+    <string name="crewmatePlaceholderWorkingNamed">Tell the %1$s something for the next step</string>
     <string name="crewmatePlan">Plan</string>
     <string name="crewmateProgress">Progress</string>
     <string name="crewmateQueued">queued</string>
@@ -2198,6 +2205,7 @@
     <string name="crewmateRoutedAgain">%1$s is on no level in Settings any more, so this task now uses %2$s</string>
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the helper</string>
+    <string name="crewmateSendsToNamed">to the %1$s</string>
     <string name="crewmateShowCard">Show the card</string>
     <string name="crewmateSpentCredits">%1$s\'s extra usage is used up until %2$s</string>
     <string name="crewmateSpentLimit">%2$s\'s own limit for %1$s is used up until %3$s</string>
@@ -3162,6 +3170,7 @@
     <string name="gameFilesTooBig">Larger than 50 MB, so I left it out: %1$s. Your other files are kept.</string>
     <string name="gameFilesWhere">Where your game\'s notes are</string>
     <string name="gameFirstVersionTask">First version of %1$s</string>
+    <string name="gameFirstWait">First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.</string>
     <string name="gameFolderRefused">I cannot write to %1$s, because it is a link or a file. Rename it, then try again.</string>
     <string name="gameFoundAdds">I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.</string>
     <string name="gameFoundEngine">It uses %1$s.</string>
@@ -3263,11 +3272,14 @@
     <string name="gameMemorySuggest">Suggest what you picked before</string>
     <string name="gameMemoryTitle">What I remember for your next games</string>
     <string name="gameMemoryUnreadable">I could not read what I remember about your games, so I changed nothing.</string>
+    <string name="gameMine">My games</string>
     <string name="gameMultiplayerNote">Playing with others online is much harder to build. For a first game, start alone or on one screen.</string>
     <string name="gameMyPick">My pick</string>
+    <string name="gameNameChange">Change the name</string>
     <string name="gameNameDefault">My game</string>
     <string name="gameNameLabel">Name of your game</string>
     <string name="gameNameSave">Save the name</string>
+    <string name="gameNew">New game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>
     <string name="gameNotFunAsk">Ask my GM what to fix</string>
@@ -3352,6 +3364,7 @@
     <string name="gamePlatformsWhy">Pick none if you are not sure yet. A web link is the easiest to share.</string>
     <string name="gamePlay">Play your game</string>
     <string name="gamePlayAgain">Play it again</string>
+    <string name="gamePlayBefore">A helper is still changing it. This is the game from before.</string>
     <string name="gamePlayFailed">Your game did not open. Ask your GM to fix how it starts.</string>
     <string name="gamePlayNamed">Play %1$s</string>
     <string name="gamePlayNothing">There is nothing to play yet</string>
@@ -4252,7 +4265,7 @@
     <string name="mergeButtonSkippingRules">Merge, skipping the rules</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
-    <string name="mergeDirectionAsk">Your direction %1$s leaves this merge to you.</string>
+    <string name="mergeDirectionAsk">You asked to decide about changes like this yourself, so it waits for your yes.</string>
     <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">the direction no longer approves this version</string>
     <string name="mergeDirectionNone">No standing direction covers this merge.</string>
@@ -6371,6 +6384,7 @@
     <string name="recordHelperLocalCare">Local merge uses Default rigor; Careful remains requested for pull requests.</string>
     <string name="recordHitProblem">hit a problem: %1$s</string>
     <string name="recordInterruptRequested">interrupt requested</string>
+    <string name="recordJoinedBy">These changes are in the game now. “%1$s” added them.</string>
     <string name="recordKnowledgeUsedNote">What this work declared it relied on, by the revision it used. Opening one records no use.</string>
     <string name="recordLabelKnowledgeUsed">Knowledge used</string>
     <string name="recordLabelLiveValidation">Live validation</string>
@@ -7516,7 +7530,7 @@
     <string name="settingsAddProjectFolderPathOn">The folder\'s path on %1$s</string>
     <string name="settingsAddProjectGoesInto">Goes into your projects folder, %1$s.</string>
     <string name="settingsAddProjectHostRepo">%1$s repo</string>
-    <string name="settingsAddProjectLabel">Add project</string>
+    <string name="settingsAddProjectLabel">Add a game</string>
     <string name="settingsAddProjectLimitedAccounts">Limited accounts this project may use</string>
     <string name="settingsAddProjectName">Name</string>
     <string name="settingsAddProjectNew">New project</string>
@@ -7939,7 +7953,7 @@
     <string name="settingsDecisionUseComputerReads">When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task\'s title, goal and priority, your standing directions, and each computer\'s room and models.</string>
     <string name="settingsDecisionUseEventScreenChoice">Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your GM again.</string>
     <string name="settingsDecisionUseEventScreenCost">One short question per event. When the answer is unclear, or no answer comes, the event reaches your GM as before.</string>
-    <string name="settingsDecisionUseEventScreenDoes">Skips events that miss an automation\'s condition</string>
+    <string name="settingsDecisionUseEventScreenDoes">Skips events that miss an automatic job\'s condition</string>
     <string name="settingsDecisionUseEventScreenName">Screen automation events</string>
     <string name="settingsDecisionUseEventScreenReads">When an automation sets an Only if condition, events that plainly do not meet it skip your GM and are listed in the automation\'s history. It reads each new event\'s summary, such as an email\'s sender and subject, and the automation\'s condition.</string>
     <string name="settingsDecisionUseEventScreenShared">Each new event\'s summary, such as an email\'s sender and subject, and the automation\'s Only if condition go to the model answering decisions.</string>
@@ -9958,7 +9972,7 @@
     <string name="settingsRunbookCareName">Rigor levels</string>
     <string name="settingsRunbookCasualProjectsDescription">How the GM sets up small projects for fun or personal use.</string>
     <string name="settingsRunbookCasualProjectsName">Casual projects</string>
-    <string name="settingsRunbookCleanUiDescription">What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.</string>
+    <string name="settingsRunbookCleanUiDescription">What keeps a screen clean, for helpers whose work changes what a person sees.</string>
     <string name="settingsRunbookCleanUiName">Clean UI</string>
     <string name="settingsRunbookComputerCleanupDescription">A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac\'s file change service.</string>
     <string name="settingsRunbookComputerCleanupName">Computer cleanup</string>
@@ -11656,6 +11670,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Your GM started this task again from the backlog on your words: “%1$s”. The app stopped unexpectedly twice during its turn, so the turn stays held until your GM steers it, restarts it or moves it.</string>
     <string name="taskBrowserDriverCaptain">you have control</string>
     <string name="taskBrowserDriverCrewmate">the helper is driving</string>
+    <string name="taskBrowserDriverNamed">the %1$s is driving</string>
     <string name="taskBrowserDriverNobody">nobody is driving</string>
     <string name="taskBrowserDriverTaking">you are taking control</string>
     <string name="taskBrowserDriverWaiting">paused for your help</string>

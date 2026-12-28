@@ -281,6 +281,7 @@
   "recordHelperLocalCare": "La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.",
   "recordHitProblem": "encontró un problema: {error}",
   "recordInterruptRequested": "interrupción solicitada",
+  "recordJoinedBy": "Estos cambios ya están en el juego. Los añadió «{title}».",
   "recordKnowledgeUsedNote": "En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.",
   "recordLabelKnowledgeUsed": "Conocimiento usado",
   "recordLabelLiveValidation": "Validación en vivo",

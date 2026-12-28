@@ -367,7 +367,7 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     intent: "consent",
     rule: "sensitive or costly validation asks the user first",
     home: "prompt",
-    says: "Before anything sensitive or costly - the user's sign-ins or accounts, plan allowance or money, real data or production, keychain or signing access, credential access, or anything others can see - ask for consent on a card unless a served captain-origin direction's words or the served Already allowed list cover it.",
+    says: "Before anything sensitive or costly - the user's sign-ins or accounts, plan allowance or money, real data or production, keychain or signing access, credential access, or anything others can see - ask for consent on a card unless a served user-origin direction's words or the served Already allowed list cover it.",
   },
   {
     intent: "consent",

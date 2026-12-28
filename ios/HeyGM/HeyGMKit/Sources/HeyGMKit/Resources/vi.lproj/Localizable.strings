@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM đã chặn %1$@, một chương trình trên máy tính chạy trình duyệt. Hãy trả lại quyền điều khiển để trợ thủ cho phép trang truy cập vào đó.";
 "cardBrowserBlockedPolicy" = "Tổ chức của bạn đã chặn %1$@ trong trình duyệt tác vụ.";
 "cardBrowserBlockedPrivate" = "HeyGM đã chặn %1$@, một địa chỉ trong mạng riêng tư. Trình duyệt tác vụ chỉ mở trang riêng tư theo tên, sau khi bạn cho phép tên đó trong Cài đặt.";
+"cardBrowserCannotSeeNamed" = "%1$@ không thể thấy trang này.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Sao chép địa chỉ trang";
 "cardBrowserCrewmateCannotSee" = "Trợ thủ không thể thấy trang này.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.";
 "cardBrowserHandFailed" = "%1$@ không thể bàn giao trình duyệt ngay lúc này.";
 "cardBrowserHidePage" = "Ẩn trang này với trợ thủ · dành cho trang hiển thị khóa hoặc mã mới";
+"cardBrowserHidePageNamed" = "Ẩn trang này với %1$@ · dành cho trang hiển thị khóa hoặc mã mới";
 "cardBrowserHttpUpdate" = "HeyGM trên máy tính chạy trình duyệt này cần được cập nhật trước khi có thể mở trang qua http.";
 "cardBrowserManage" = "Quản lý";
 "cardBrowserMore" = "Thêm";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "Chuyển GM của bạn trở lại %1$@?";
 "cardNewChoices" = "Lựa chọn khác";
 "cardNewChoicesConfirm" = "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.";
+"cardNoLimitConfirm" = "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.";
+"cardNoLimitConfirmYes" = "Bỏ giới hạn";
 "cardNoteAnnotate" = "Ghi chú";
 "cardNoteCancel" = "Hủy";
 "cardNoteCommentLabel" = "Nhận xét về phần này";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "Thêm điều gì đó";
 "cardPagesAll" = "Câu trả lời của bạn";
 "cardPagesAllWhy" = "Nhấn vào một câu để đổi.";
-"cardPagesHelpAsk" = "Giúp tôi chọn cho “%1$@”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.";
+"cardPagesHelpAsk" = "Giúp tôi chọn cho “%1$@”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.";
 "cardPagesHelpSent" = "Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.";
 "cardPagesHideHelp" = "Ẩn trợ giúp";
 "cardPagesNewAsk" = "Không lựa chọn nào cho “%1$@” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "Chưa có dòng cuộc trò chuyện nào để hiển thị.";
 "crewmateFailed" = "Lượt của nó không thành công:";
 "crewmateField" = "Tin nhắn cho trợ thủ";
+"crewmateFieldNamed" = "Tin nhắn cho %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "thu gọn";
 "crewmateIdle" = "Đang nghỉ";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "Xem lớn hơn";
 "crewmatePictureSmaller" = "Xem nhỏ hơn";
 "crewmatePlaceholderIdle" = "Cho trợ thủ biết cần làm gì tiếp theo";
+"crewmatePlaceholderIdleNamed" = "Cho %1$@ biết cần làm gì tiếp theo";
 "crewmatePlaceholderWorking" = "Nhắn gì đó cho trợ thủ; nó sẽ đọc ở bước tiếp theo";
+"crewmatePlaceholderWorkingNamed" = "Nhắn gì đó cho %1$@ ở bước tiếp theo";
 "crewmatePlan" = "Kế hoạch";
 "crewmateProgress" = "Tiến độ";
 "crewmateQueued" = "đang xếp hàng";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "%1$@ không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$@";
 "crewmateRunning" = "đang chạy…";
 "crewmateSendsTo" = "tới trợ thủ";
+"crewmateSendsToNamed" = "tới %1$@";
 "crewmateShowCard" = "Hiện thẻ";
 "crewmateSpentCredits" = "mức dùng thêm của %1$@ đã hết cho đến %2$@";
 "crewmateSpentLimit" = "giới hạn riêng của %2$@ cho %1$@ đã hết cho đến %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "Lớn hơn 50 MB nên tôi bỏ qua: %1$@. Các tệp khác vẫn còn.";
 "gameFilesWhere" = "Nơi lưu ghi chú của trò chơi";
 "gameFirstVersionTask" = "Phiên bản đầu tiên của %1$@";
+"gameFirstWait" = "Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.";
 "gameFolderRefused" = "Tôi không thể ghi vào %1$@ vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.";
 "gameFoundAdds" = "Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.";
 "gameFoundEngine" = "Trò chơi dùng %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "Gợi ý những gì bạn từng chọn";
 "gameMemoryTitle" = "Những gì tôi nhớ cho các trò chơi sau của bạn";
 "gameMemoryUnreadable" = "Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.";
+"gameMine" = "Trò chơi của tôi";
 "gameMultiplayerNote" = "Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.";
 "gameMyPick" = "Gợi ý của tôi";
+"gameNameChange" = "Đổi tên";
 "gameNameDefault" = "Trò chơi của tôi";
 "gameNameLabel" = "Tên trò chơi của bạn";
 "gameNameSave" = "Lưu tên";
+"gameNew" = "Trò chơi mới";
 "gameNewTitle" = "Chúng ta sẽ làm trò chơi gì?";
 "gameNextPart" = "Làm phần tiếp theo";
 "gameNotFunAsk" = "Hỏi GM của tôi cần sửa gì";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.";
 "gamePlay" = "Chơi trò chơi của bạn";
 "gamePlayAgain" = "Chơi lại";
+"gamePlayBefore" = "Một trợ lý vẫn đang sửa. Đây là trò chơi trước khi sửa.";
 "gamePlayFailed" = "Trò chơi không mở được. Hãy nhờ GM sửa cách khởi động.";
 "gamePlayNamed" = "Chơi %1$@";
 "gamePlayNothing" = "Chưa có gì để chơi";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "Gộp, bỏ qua quy tắc";
 "mergeButtonWhenChecksPass" = "Gộp khi các kiểm tra đạt";
 "mergeContinues" = "Tác vụ sẽ tiếp tục sau lần gộp này.";
-"mergeDirectionAsk" = "Theo chỉ dẫn %1$@, bạn quyết định lần hợp nhất này.";
+"mergeDirectionAsk" = "Bạn đã yêu cầu tự quyết định những thay đổi như thế này, nên nó đang chờ bạn đồng ý.";
 "mergeDirectionAtVersion" = "Phiên bản %2$@: %1$@";
 "mergeDirectionInvalidated" = "chỉ dẫn không còn cho phép hợp nhất phiên bản này";
 "mergeDirectionNone" = "Không có chỉ dẫn thường trực nào áp dụng cho lần hợp nhất này.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.";
 "recordHitProblem" = "gặp sự cố: %1$@";
 "recordInterruptRequested" = "đã yêu cầu ngắt";
+"recordJoinedBy" = "Các thay đổi này giờ đã có trong game. “%1$@” đã thêm chúng.";
 "recordKnowledgeUsedNote" = "Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.";
 "recordLabelKnowledgeUsed" = "Kiến thức đã dùng";
 "recordLabelLiveValidation" = "Kiểm chứng trực tiếp";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "Đường dẫn thư mục trên %1$@";
 "settingsAddProjectGoesInto" = "Sẽ nằm trong thư mục dự án của bạn, %1$@.";
 "settingsAddProjectHostRepo" = "Dự án %1$@";
-"settingsAddProjectLabel" = "Thêm dự án";
+"settingsAddProjectLabel" = "Thêm trò chơi";
 "settingsAddProjectLimitedAccounts" = "Các tài khoản giới hạn mà dự án này có thể dùng";
 "settingsAddProjectName" = "Tên";
 "settingsAddProjectNew" = "Dự án mới";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "Các mức độ kỹ lưỡng";
 "settingsRunbookCasualProjectsDescription" = "Cách GM thiết lập các dự án nhỏ để giải trí hoặc dùng cá nhân.";
 "settingsRunbookCasualProjectsName" = "Dự án cá nhân nhỏ";
-"settingsRunbookCleanUiDescription" = "Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.";
+"settingsRunbookCleanUiDescription" = "Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ có công việc thay đổi những gì người dùng nhìn thấy.";
 "settingsRunbookCleanUiName" = "Giao diện gọn gàng";
 "settingsRunbookComputerCleanupDescription" = "Kiểm tra chỉ đọc sau khi được phép, một thẻ để chọn phần dư thừa cần dừng hoặc xóa, và theo dõi dịch vụ thay đổi tệp trên từng máy Mac.";
 "settingsRunbookComputerCleanupName" = "Dọn dẹp máy tính";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "GM của bạn đã bắt đầu lại tác vụ này từ Kho chờ theo lời bạn: “%1$@”. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi GM của bạn định hướng, khởi động lại hoặc chuyển nó.";
 "taskBrowserDriverCaptain" = "bạn đang điều khiển";
 "taskBrowserDriverCrewmate" = "trợ thủ đang điều khiển";
+"taskBrowserDriverNamed" = "%1$@ đang điều khiển";
 "taskBrowserDriverNobody" = "không ai đang điều khiển";
 "taskBrowserDriverTaking" = "bạn đang tiếp quản";
 "taskBrowserDriverWaiting" = "đang tạm dừng chờ bạn giúp";

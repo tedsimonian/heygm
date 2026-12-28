@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "Votre GM a redémarré cette tâche depuis Réserve sur vos mots : « {words} ». L'app s'est arrêtée de façon inattendue deux fois pendant son tour, donc le tour reste retenu jusqu'à ce que votre GM l'oriente, le relance ou le déplace.",
   "taskBrowserDriverCaptain": "vous avez la main",
   "taskBrowserDriverCrewmate": "l’assistant pilote",
+  "taskBrowserDriverNamed": "le {helper} pilote",
   "taskBrowserDriverNobody": "personne ne pilote",
   "taskBrowserDriverTaking": "vous prenez la main",
   "taskBrowserDriverWaiting": "en pause, il attend votre aide",

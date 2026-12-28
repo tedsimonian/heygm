@@ -345,7 +345,7 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
   ),
   readBy(
     ["firstmate", "basis"],
-    "Acceptance queues approved plan pieces (when-ready); the host starts each as its prerequisites clear. It authorizes no credential command, permission change, merge, or repair outside the approved work; fixing the approved work's own failures is part of building it. Backlog (on-request) waits for the user's word; do not requeue a piece they moved there without fresh authorization. At a captain-only action, its helper asks on a card, unless it is a plan's step already its own task; design-only limits even a filed build.",
+    "Acceptance queues approved plan pieces (when-ready); the host starts each as its prerequisites clear. It authorizes no credential command, permission change, merge, or repair outside the approved work; fixing the approved work's own failures is part of building it. Backlog (on-request) waits for the user's word; do not requeue a piece they moved there without fresh authorization. At a user-only action, its helper asks on a card, unless it is a plan's step already its own task; design-only limits even a filed build.",
   ),
   readBy(
     ["plans", "answer"],

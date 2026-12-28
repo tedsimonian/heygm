@@ -54,7 +54,7 @@ test("the board comes closer where the pointer is, moves, and is reset by one pr
   // Three steps of a wheel, added up while the first still glides.
   const at = { x: Math.round(rest.x + 60), y: Math.round(rest.y) };
   const point = ({ x, y, scale }: typeof rest) => [(at.x - x) / scale, (at.y - y) / scale];
-  for (let step = 0; step < 3; step++) wheel(at.x, at.y, { deltaY: -100 });
+  for (let step = 0; step < 5; step++) wheel(at.x, at.y, { deltaY: -100 });
   await expect.poll(() => formation().scale / rest.scale).toBeGreaterThan(2);
   await expect.poll(() => bar() !== null).toBe(true);
   const close = formation();

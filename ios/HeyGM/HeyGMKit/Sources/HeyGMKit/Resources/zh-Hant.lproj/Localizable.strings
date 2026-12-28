@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM 已封鎖 %1$@，它是瀏覽器所在電腦上的程式。交還控制後，助手可以讓頁面連到它。";
 "cardBrowserBlockedPolicy" = "你的組織在任務瀏覽器中封鎖了 %1$@。";
 "cardBrowserBlockedPrivate" = "HeyGM 已封鎖私人網路上的位址 %1$@。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。";
+"cardBrowserCannotSeeNamed" = "%1$@看不到這個網頁。";
 "cardBrowserControlName" = "%2$@。%1$@";
 "cardBrowserCopyAddress" = "複製網頁網址";
 "cardBrowserCrewmateCannotSee" = "助手看不到這個網頁。";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。";
 "cardBrowserHandFailed" = "%1$@ 現在無法交出瀏覽器。";
 "cardBrowserHidePage" = "對助手隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁";
+"cardBrowserHidePageNamed" = "對%1$@隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁";
 "cardBrowserHttpUpdate" = "執行這個瀏覽器的電腦上的 HeyGM 需要更新，才能透過 http 開啟網站。";
 "cardBrowserManage" = "管理";
 "cardBrowserMore" = "更多";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "把你的 GM 移回 %1$@？";
 "cardNewChoices" = "其他選擇";
 "cardNewChoicesConfirm" = "這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。";
+"cardNoLimitConfirm" = "之後它會繼續花費，不再停下來詢問你。";
+"cardNoLimitConfirmYes" = "取消上限";
 "cardNoteAnnotate" = "加註";
 "cardNoteCancel" = "取消";
 "cardNoteCommentLabel" = "對這個部分留言";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "補充一點";
 "cardPagesAll" = "你的回答";
 "cardPagesAllWhy" = "按一個就能修改。";
-"cardPagesHelpAsk" = "幫我選「%1$@」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。";
+"cardPagesHelpAsk" = "幫我選「%1$@」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。";
 "cardPagesHelpSent" = "我問了。回答會出現在這張卡片裡。在那之前你可以繼續。";
 "cardPagesHideHelp" = "收起說明";
 "cardPagesNewAsk" = "「%1$@」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "還沒有可顯示的對話內容。";
 "crewmateFailed" = "它這一輪失敗了：";
 "crewmateField" = "給助手的訊息";
+"crewmateFieldNamed" = "給%1$@的訊息";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "收合";
 "crewmateIdle" = "閒置";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "放大顯示";
 "crewmatePictureSmaller" = "縮小顯示";
 "crewmatePlaceholderIdle" = "告訴助手接下來要做什麼";
+"crewmatePlaceholderIdleNamed" = "告訴%1$@接下來要做什麼";
 "crewmatePlaceholderWorking" = "對助手說些話；它會在下一步聽到";
+"crewmatePlaceholderWorkingNamed" = "對%1$@說些話，下一步會聽到";
 "crewmatePlan" = "計畫";
 "crewmateProgress" = "進度";
 "crewmateQueued" = "已排入佇列";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "%1$@ 已不在設定中的任何等級裡，所以這個任務現在改用 %2$@";
 "crewmateRunning" = "執行中…";
 "crewmateSendsTo" = "給助手";
+"crewmateSendsToNamed" = "給%1$@";
 "crewmateShowCard" = "顯示卡片";
 "crewmateSpentCredits" = "%1$@ 的額外用量已用完，%2$@ 重設";
 "crewmateSpentLimit" = "%2$@ 為 %1$@ 單設的限額已用完，%3$@ 重設";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "超過 50 MB，所以沒有加入：%1$@。其他檔案都還在。";
 "gameFilesWhere" = "遊戲筆記放在哪裡";
 "gameFirstVersionTask" = "%1$@ 的第一個版本";
+"gameFirstWait" = "我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。";
 "gameFolderRefused" = "我無法寫入 %1$@，因為它是連結或檔案。請重新命名，然後再試一次。";
 "gameFoundAdds" = "我會加一個名為「game」的資料夾來放筆記，如果專案沒有歷史記錄就建一個。你自己的檔案保持不變。";
 "gameFoundEngine" = "它使用 %1$@。";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "建議你以前選過的答案";
 "gameMemoryTitle" = "我為你以後的遊戲記住的內容";
 "gameMemoryUnreadable" = "我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。";
+"gameMine" = "我的遊戲";
 "gameMultiplayerNote" = "和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。";
 "gameMyPick" = "我的推薦";
+"gameNameChange" = "修改名稱";
 "gameNameDefault" = "我的遊戲";
 "gameNameLabel" = "遊戲名稱";
 "gameNameSave" = "儲存名稱";
+"gameNew" = "新遊戲";
 "gameNewTitle" = "我們來做什麼遊戲？";
 "gameNextPart" = "做下一部分";
 "gameNotFunAsk" = "問我的 GM 該改什麼";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "還不確定就什麼都不選。網頁連結最容易分享。";
 "gamePlay" = "玩你的遊戲";
 "gamePlayAgain" = "再玩一次";
+"gamePlayBefore" = "助手還在修改。這是修改之前的遊戲。";
 "gamePlayFailed" = "你的遊戲沒能開啟。請讓 GM 修好啟動方式。";
 "gamePlayNamed" = "玩 %1$@";
 "gamePlayNothing" = "還沒有可以玩的東西";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "略過規則合併";
 "mergeButtonWhenChecksPass" = "檢查通過後合併";
 "mergeContinues" = "這次合併後，任務會繼續進行。";
-"mergeDirectionAsk" = "根據你的指示 %1$@，這次合併由你決定。";
+"mergeDirectionAsk" = "你說過這類變更由你自己決定，所以正在等你同意。";
 "mergeDirectionAtVersion" = "版本 %2$@：%1$@";
 "mergeDirectionInvalidated" = "這項指示不再允許合併此版本";
 "mergeDirectionNone" = "沒有適用於這次合併的長期指示。";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "本機合併使用預設謹慎度；pull request 仍要求謹慎。";
 "recordHitProblem" = "遇到問題：%1$@";
 "recordInterruptRequested" = "已要求中斷";
+"recordJoinedBy" = "這些改動現在已在遊戲中，由「%1$@」加入。";
 "recordKnowledgeUsedNote" = "這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。";
 "recordLabelKnowledgeUsed" = "用到的知識";
 "recordLabelLiveValidation" = "實際驗證";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "這個資料夾在 %1$@ 上的路徑";
 "settingsAddProjectGoesInto" = "放進你的專案資料夾 %1$@。";
 "settingsAddProjectHostRepo" = "%1$@ 存放庫";
-"settingsAddProjectLabel" = "加入專案";
+"settingsAddProjectLabel" = "加入遊戲";
 "settingsAddProjectLimitedAccounts" = "此專案可使用的受限帳號";
 "settingsAddProjectName" = "名稱";
 "settingsAddProjectNew" = "新專案";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "謹慎度等級";
 "settingsRunbookCasualProjectsDescription" = "GM 如何建立用於娛樂或個人用途的小專案。";
 "settingsRunbookCasualProjectsName" = "休閒專案";
-"settingsRunbookCleanUiDescription" = "讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。";
+"settingsRunbookCleanUiDescription" = "讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。";
 "settingsRunbookCleanUiName" = "簡潔介面";
 "settingsRunbookComputerCleanupDescription" = "獲得許可後進行唯讀查看，用一張卡片選擇要停止或刪除哪些殘留，並留意每台 Mac 的檔案變更服務。";
 "settingsRunbookComputerCleanupName" = "電腦清理";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "你的 GM 依照你的話從待辦清單重新開始了這個任務：「%1$@」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的 GM 給它指引、重新開始它或移走它。";
 "taskBrowserDriverCaptain" = "你正在操作";
 "taskBrowserDriverCrewmate" = "助手正在操作";
+"taskBrowserDriverNamed" = "%1$@正在操作";
 "taskBrowserDriverNobody" = "沒有人在操作";
 "taskBrowserDriverTaking" = "你正在接手";
 "taskBrowserDriverWaiting" = "已暫停，等你協助";

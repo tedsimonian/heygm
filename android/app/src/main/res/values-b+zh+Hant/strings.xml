@@ -842,6 +842,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM 已封鎖 %1$s，它是瀏覽器所在電腦上的程式。交還控制後，助手可以讓頁面連到它。</string>
     <string name="cardBrowserBlockedPolicy">你的組織在任務瀏覽器中封鎖了 %1$s。</string>
     <string name="cardBrowserBlockedPrivate">HeyGM 已封鎖私人網路上的位址 %1$s。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。</string>
+    <string name="cardBrowserCannotSeeNamed">%1$s看不到這個網頁。</string>
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">複製網頁網址</string>
     <string name="cardBrowserCrewmateCannotSee">助手看不到這個網頁。</string>
@@ -869,6 +870,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。</string>
     <string name="cardBrowserHandFailed">%1$s 現在無法交出瀏覽器。</string>
     <string name="cardBrowserHidePage">對助手隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁</string>
+    <string name="cardBrowserHidePageNamed">對%1$s隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁</string>
     <string name="cardBrowserHttpUpdate">執行這個瀏覽器的電腦上的 HeyGM 需要更新，才能透過 http 開啟網站。</string>
     <string name="cardBrowserManage">管理</string>
     <string name="cardBrowserMore">更多</string>
@@ -1177,6 +1179,8 @@
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
     <string name="cardNewChoices">其他選擇</string>
     <string name="cardNewChoicesConfirm">這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。</string>
+    <string name="cardNoLimitConfirm">之後它會繼續花費，不再停下來詢問你。</string>
+    <string name="cardNoLimitConfirmYes">取消上限</string>
     <string name="cardNoteAnnotate">加註</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">對這個部分留言</string>
@@ -1221,7 +1225,7 @@
     <string name="cardPagesAdd">補充一點</string>
     <string name="cardPagesAll">你的回答</string>
     <string name="cardPagesAllWhy">按一個就能修改。</string>
-    <string name="cardPagesHelpAsk">幫我選「%1$s」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。</string>
+    <string name="cardPagesHelpAsk">幫我選「%1$s」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。</string>
     <string name="cardPagesHelpSent">我問了。回答會出現在這張卡片裡。在那之前你可以繼續。</string>
     <string name="cardPagesHideHelp">收起說明</string>
     <string name="cardPagesNewAsk">「%1$s」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。</string>
@@ -1581,7 +1585,7 @@
     <string name="cardThreadSettingAsProposed">照提議</string>
     <string name="cardThreadSettingChanged">已變更</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">設定 · %1$s 個值</item>
+        <item quantity="other">你目前的選擇 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">已作為背景資訊送給作者。回覆絕不代表核准建置。</string>
     <string name="cardThreadSettingsSent">設定已在 %1$s 隨你的回覆送出</string>
@@ -2039,6 +2043,7 @@
     <string name="crewmateEmpty">還沒有可顯示的對話內容。</string>
     <string name="crewmateFailed">它這一輪失敗了：</string>
     <string name="crewmateField">給助手的訊息</string>
+    <string name="crewmateFieldNamed">給%1$s的訊息</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">收合</string>
     <string name="crewmateIdle">閒置</string>
@@ -2100,7 +2105,9 @@
         <item quantity="other">傳給 %2$s 的訊息已保存，但前四張之後有 %1$s 張圖片沒有送達它的資料夾。如有需要，請重新傳送。</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">告訴助手接下來要做什麼</string>
+    <string name="crewmatePlaceholderIdleNamed">告訴%1$s接下來要做什麼</string>
     <string name="crewmatePlaceholderWorking">對助手說些話；它會在下一步聽到</string>
+    <string name="crewmatePlaceholderWorkingNamed">對%1$s說些話，下一步會聽到</string>
     <string name="crewmatePlan">計畫</string>
     <string name="crewmateProgress">進度</string>
     <string name="crewmateQueued">已排入佇列</string>
@@ -2108,6 +2115,7 @@
     <string name="crewmateRoutedAgain">%1$s 已不在設定中的任何等級裡，所以這個任務現在改用 %2$s</string>
     <string name="crewmateRunning">執行中…</string>
     <string name="crewmateSendsTo">給助手</string>
+    <string name="crewmateSendsToNamed">給%1$s</string>
     <string name="crewmateShowCard">顯示卡片</string>
     <string name="crewmateSpentCredits">%1$s 的額外用量已用完，%2$s 重設</string>
     <string name="crewmateSpentLimit">%2$s 為 %1$s 單設的限額已用完，%3$s 重設</string>
@@ -3056,6 +3064,7 @@
     <string name="gameFilesTooBig">超過 50 MB，所以沒有加入：%1$s。其他檔案都還在。</string>
     <string name="gameFilesWhere">遊戲筆記放在哪裡</string>
     <string name="gameFirstVersionTask">%1$s 的第一個版本</string>
+    <string name="gameFirstWait">我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。</string>
     <string name="gameFolderRefused">我無法寫入 %1$s，因為它是連結或檔案。請重新命名，然後再試一次。</string>
     <string name="gameFoundAdds">我會加一個名為「game」的資料夾來放筆記，如果專案沒有歷史記錄就建一個。你自己的檔案保持不變。</string>
     <string name="gameFoundEngine">它使用 %1$s。</string>
@@ -3157,11 +3166,14 @@
     <string name="gameMemorySuggest">建議你以前選過的答案</string>
     <string name="gameMemoryTitle">我為你以後的遊戲記住的內容</string>
     <string name="gameMemoryUnreadable">我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。</string>
+    <string name="gameMine">我的遊戲</string>
     <string name="gameMultiplayerNote">和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。</string>
     <string name="gameMyPick">我的推薦</string>
+    <string name="gameNameChange">修改名稱</string>
     <string name="gameNameDefault">我的遊戲</string>
     <string name="gameNameLabel">遊戲名稱</string>
     <string name="gameNameSave">儲存名稱</string>
+    <string name="gameNew">新遊戲</string>
     <string name="gameNewTitle">我們來做什麼遊戲？</string>
     <string name="gameNextPart">做下一部分</string>
     <string name="gameNotFunAsk">問我的 GM 該改什麼</string>
@@ -3246,6 +3258,7 @@
     <string name="gamePlatformsWhy">還不確定就什麼都不選。網頁連結最容易分享。</string>
     <string name="gamePlay">玩你的遊戲</string>
     <string name="gamePlayAgain">再玩一次</string>
+    <string name="gamePlayBefore">助手還在修改。這是修改之前的遊戲。</string>
     <string name="gamePlayFailed">你的遊戲沒能開啟。請讓 GM 修好啟動方式。</string>
     <string name="gamePlayNamed">玩 %1$s</string>
     <string name="gamePlayNothing">還沒有可以玩的東西</string>
@@ -4124,7 +4137,7 @@
     <string name="mergeButtonSkippingRules">略過規則合併</string>
     <string name="mergeButtonWhenChecksPass">檢查通過後合併</string>
     <string name="mergeContinues">這次合併後，任務會繼續進行。</string>
-    <string name="mergeDirectionAsk">根據你的指示 %1$s，這次合併由你決定。</string>
+    <string name="mergeDirectionAsk">你說過這類變更由你自己決定，所以正在等你同意。</string>
     <string name="mergeDirectionAtVersion">版本 %2$s：%1$s</string>
     <string name="mergeDirectionInvalidated">這項指示不再允許合併此版本</string>
     <string name="mergeDirectionNone">沒有適用於這次合併的長期指示。</string>
@@ -6167,6 +6180,7 @@
     <string name="recordHelperLocalCare">本機合併使用預設謹慎度；pull request 仍要求謹慎。</string>
     <string name="recordHitProblem">遇到問題：%1$s</string>
     <string name="recordInterruptRequested">已要求中斷</string>
+    <string name="recordJoinedBy">這些改動現在已在遊戲中，由「%1$s」加入。</string>
     <string name="recordKnowledgeUsedNote">這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。</string>
     <string name="recordLabelKnowledgeUsed">用到的知識</string>
     <string name="recordLabelLiveValidation">實際驗證</string>
@@ -7269,7 +7283,7 @@
     <string name="settingsAddProjectFolderPathOn">這個資料夾在 %1$s 上的路徑</string>
     <string name="settingsAddProjectGoesInto">放進你的專案資料夾 %1$s。</string>
     <string name="settingsAddProjectHostRepo">%1$s 存放庫</string>
-    <string name="settingsAddProjectLabel">加入專案</string>
+    <string name="settingsAddProjectLabel">加入遊戲</string>
     <string name="settingsAddProjectLimitedAccounts">此專案可使用的受限帳號</string>
     <string name="settingsAddProjectName">名稱</string>
     <string name="settingsAddProjectNew">新專案</string>
@@ -9657,7 +9671,7 @@
     <string name="settingsRunbookCareName">謹慎度等級</string>
     <string name="settingsRunbookCasualProjectsDescription">GM 如何建立用於娛樂或個人用途的小專案。</string>
     <string name="settingsRunbookCasualProjectsName">休閒專案</string>
-    <string name="settingsRunbookCleanUiDescription">讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。</string>
+    <string name="settingsRunbookCleanUiDescription">讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手使用。</string>
     <string name="settingsRunbookCleanUiName">簡潔介面</string>
     <string name="settingsRunbookComputerCleanupDescription">獲得許可後進行唯讀查看，用一張卡片選擇要停止或刪除哪些殘留，並留意每台 Mac 的檔案變更服務。</string>
     <string name="settingsRunbookComputerCleanupName">電腦清理</string>
@@ -11323,6 +11337,7 @@
     <string name="taskBacklogStartedOnWordsHeld">你的 GM 依照你的話從待辦清單重新開始了這個任務：「%1$s」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的 GM 給它指引、重新開始它或移走它。</string>
     <string name="taskBrowserDriverCaptain">你正在操作</string>
     <string name="taskBrowserDriverCrewmate">助手正在操作</string>
+    <string name="taskBrowserDriverNamed">%1$s正在操作</string>
     <string name="taskBrowserDriverNobody">沒有人在操作</string>
     <string name="taskBrowserDriverTaking">你正在接手</string>
     <string name="taskBrowserDriverWaiting">已暫停，等你協助</string>

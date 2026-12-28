@@ -956,6 +956,7 @@
     <string name="cardBrowserBlockedLocalHeld">Aplikace HeyGM zablokovala adresu %1$s: je to program na počítači s prohlížečem. Vraťte ovládání a pomocník pak stránce může povolit přístup k němu.</string>
     <string name="cardBrowserBlockedPolicy">Vaše organizace zablokovala web %1$s v prohlížečích úkolů.</string>
     <string name="cardBrowserBlockedPrivate">Aplikace HeyGM zablokovala adresu %1$s, protože je v soukromé síti. Prohlížeč úkolu se na soukromý web dostane jen přes jeho název, a to až když tento název povolíte v Nastavení.</string>
+    <string name="cardBrowserCannotSeeNamed">Tuto stránku nevidí %1$s.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Kopírovat adresu stránky</string>
     <string name="cardBrowserCrewmateCannotSee">Pomocník tuto stránku nevidí.</string>
@@ -989,6 +990,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google nepovoluje přihlášení v prohlížečích zabudovaných do aplikací. Nainstalujte Google Chrome na počítač s prohlížečem a pak vraťte ovládání.</string>
     <string name="cardBrowserHandFailed">%1$s teď nemohl předat prohlížeč.</string>
     <string name="cardBrowserHidePage">Skrýt tuto stránku před pomocníkem · pro stránku, která ukazuje nový klíč nebo kód</string>
+    <string name="cardBrowserHidePageNamed">Skrýt tuto stránku, ať ji nevidí %1$s · pro stránku, která ukazuje nový klíč nebo kód</string>
     <string name="cardBrowserHttpUpdate">Aplikaci HeyGM na počítači, na kterém tento prohlížeč běží, je potřeba aktualizovat, než bude moct otevřít web přes http.</string>
     <string name="cardBrowserManage">Spravovat</string>
     <string name="cardBrowserMore">Další</string>
@@ -1354,6 +1356,8 @@
     <string name="cardMoveBackTitle">Přesunout vašeho GM zpět k poskytovateli %1$s?</string>
     <string name="cardNewChoices">Jiné možnosti</string>
     <string name="cardNewChoicesConfirm">Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.</string>
+    <string name="cardNoLimitConfirm">Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.</string>
+    <string name="cardNoLimitConfirmYes">Zrušit limit</string>
     <string name="cardNoteAnnotate">Připomínkovat</string>
     <string name="cardNoteCancel">Zrušit</string>
     <string name="cardNoteCommentLabel">Komentovat tuto část</string>
@@ -1404,7 +1408,7 @@
     <string name="cardPagesAdd">Něco přidat</string>
     <string name="cardPagesAll">Vaše odpovědi</string>
     <string name="cardPagesAllWhy">Stisknutím odpověď změníte.</string>
-    <string name="cardPagesHelpAsk">Pomozte mi vybrat u „%1$s“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.</string>
+    <string name="cardPagesHelpAsk">Pomozte mi vybrat u „%1$s“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.</string>
     <string name="cardPagesHelpSent">Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.</string>
     <string name="cardPagesHideHelp">Skrýt nápovědu</string>
     <string name="cardPagesNewAsk">Žádná z možností u „%1$s“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.</string>
@@ -1827,10 +1831,10 @@
     <string name="cardThreadSettingAsProposed">jak bylo navrženo</string>
     <string name="cardThreadSettingChanged">změněno</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">nastavení · %1$s hodnota</item>
-        <item quantity="few">nastavení · %1$s hodnoty</item>
-        <item quantity="many">nastavení · %1$s hodnoty</item>
-        <item quantity="other">nastavení · %1$s hodnot</item>
+        <item quantity="one">tvé dosavadní volby · %1$s</item>
+        <item quantity="few">tvé dosavadní volby · %1$s</item>
+        <item quantity="many">tvé dosavadní volby · %1$s</item>
+        <item quantity="other">tvé dosavadní volby · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Odesláno autorovi jako kontext. Odpověď nikdy neschvaluje realizaci.</string>
     <string name="cardThreadSettingsSent">Nastavení odesláno s vaší odpovědí v %1$s</string>
@@ -2303,6 +2307,7 @@
     <string name="crewmateEmpty">Zatím tu nejsou žádné řádky konverzace.</string>
     <string name="crewmateFailed">Jeho kolo selhalo:</string>
     <string name="crewmateField">Zpráva pro pomocníka</string>
+    <string name="crewmateFieldNamed">Zpráva, komu: %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">sbalit</string>
     <string name="crewmateIdle">Nečinný</string>
@@ -2370,7 +2375,9 @@
         <item quantity="other">Zpráva pro pomocníka %2$s je uložená, ale %1$s obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Napište pomocníkovi, co má udělat dál</string>
+    <string name="crewmatePlaceholderIdleNamed">Napište, co má dělat dál %1$s</string>
     <string name="crewmatePlaceholderWorking">Napište pomocníkovi cokoli; uslyší to při svém dalším kroku</string>
+    <string name="crewmatePlaceholderWorkingNamed">Napište, co má při dalším kroku slyšet %1$s</string>
     <string name="crewmatePlan">Plán</string>
     <string name="crewmateProgress">Průběh</string>
     <string name="crewmateQueued">ve frontě</string>
@@ -2378,6 +2385,7 @@
     <string name="crewmateRoutedAgain">Model %1$s už v Nastavení není na žádné úrovni, takže tento úkol teď používá model %2$s</string>
     <string name="crewmateRunning">běží…</string>
     <string name="crewmateSendsTo">pomocníkovi</string>
+    <string name="crewmateSendsToNamed">komu: %1$s</string>
     <string name="crewmateShowCard">Zobrazit kartu</string>
     <string name="crewmateSpentCredits">využití navíc u poskytovatele %1$s je vyčerpané do %2$s</string>
     <string name="crewmateSpentLimit">vlastní limit poskytovatele %2$s pro %1$s je vyčerpaný do %3$s</string>
@@ -3374,6 +3382,7 @@
     <string name="gameFilesTooBig">Větší než 50 MB, proto vynecháno: %1$s. Ostatní soubory zůstaly.</string>
     <string name="gameFilesWhere">Kde jsou poznámky ke hře</string>
     <string name="gameFirstVersionTask">První verze hry %1$s</string>
+    <string name="gameFirstWait">Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.</string>
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
     <string name="gameFoundAdds">Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.</string>
     <string name="gameFoundEngine">Používá %1$s.</string>
@@ -3475,11 +3484,14 @@
     <string name="gameMemorySuggest">Navrhovat, co jste zvolili dříve</string>
     <string name="gameMemoryTitle">Co si pamatuji pro vaše další hry</string>
     <string name="gameMemoryUnreadable">Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.</string>
+    <string name="gameMine">Moje hry</string>
     <string name="gameMultiplayerNote">Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.</string>
     <string name="gameMyPick">Můj tip</string>
+    <string name="gameNameChange">Změnit název</string>
     <string name="gameNameDefault">Moje hra</string>
     <string name="gameNameLabel">Název vaší hry</string>
     <string name="gameNameSave">Uložit název</string>
+    <string name="gameNew">Nová hra</string>
     <string name="gameNewTitle">Jakou hru uděláme?</string>
     <string name="gameNextPart">Postavit další část</string>
     <string name="gameNotFunAsk">Zeptat se mého GM, co opravit</string>
@@ -3564,6 +3576,7 @@
     <string name="gamePlatformsWhy">Pokud ještě nevíte, nevybírejte nic. Webový odkaz se sdílí nejsnáz.</string>
     <string name="gamePlay">Zahrát si svou hru</string>
     <string name="gamePlayAgain">Zahrát si znovu</string>
+    <string name="gamePlayBefore">Pomocník ji ještě mění. Toto je hra z doby před změnou.</string>
     <string name="gamePlayFailed">Hra se neotevřela. Požádejte svého GM, ať opraví její spouštění.</string>
     <string name="gamePlayNamed">Zahrát si %1$s</string>
     <string name="gamePlayNothing">Zatím není co hrát</string>
@@ -4508,7 +4521,7 @@
     <string name="mergeButtonSkippingRules">Sloučit s obejitím pravidel</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
     <string name="mergeContinues">Úkol po tomto sloučení pokračuje.</string>
-    <string name="mergeDirectionAsk">Vaše zásada %1$s nechává toto sloučení na vás.</string>
+    <string name="mergeDirectionAsk">O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.</string>
     <string name="mergeDirectionAtVersion">Verze %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">zásada už tuto verzi neschvaluje</string>
     <string name="mergeDirectionNone">Na toto sloučení se nevztahuje žádná trvalá zásada.</string>
@@ -6779,6 +6792,7 @@
     <string name="recordHelperLocalCare">Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.</string>
     <string name="recordHitProblem">nastal problém: %1$s</string>
     <string name="recordInterruptRequested">požádáno o přerušení</string>
+    <string name="recordJoinedBy">Tyto změny jsou teď ve hře. Přidala je práce „%1$s“.</string>
     <string name="recordKnowledgeUsedNote">Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.</string>
     <string name="recordLabelKnowledgeUsed">Použité znalosti</string>
     <string name="recordLabelLiveValidation">Ověření naživo</string>
@@ -8010,7 +8024,7 @@
     <string name="settingsAddProjectFolderPathOn">Cesta ke složce na počítači %1$s</string>
     <string name="settingsAddProjectGoesInto">Uloží se do vaší složky projektů, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Repozitář %1$s</string>
-    <string name="settingsAddProjectLabel">Přidat projekt</string>
+    <string name="settingsAddProjectLabel">Přidat hru</string>
     <string name="settingsAddProjectLimitedAccounts">Omezené účty, které smí tento projekt používat</string>
     <string name="settingsAddProjectName">Název</string>
     <string name="settingsAddProjectNew">Nový projekt</string>
@@ -10560,7 +10574,7 @@
     <string name="settingsRunbookCareName">Úrovně důkladnosti</string>
     <string name="settingsRunbookCasualProjectsDescription">Jak GM zakládá malé projekty pro zábavu nebo osobní potřebu.</string>
     <string name="settingsRunbookCasualProjectsName">Nenáročné projekty</string>
-    <string name="settingsRunbookCleanUiDescription">Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.</string>
+    <string name="settingsRunbookCleanUiDescription">Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.</string>
     <string name="settingsRunbookCleanUiName">Čisté rozhraní</string>
     <string name="settingsRunbookComputerCleanupDescription">Prohlídka jen pro čtení po vašem svolení, karta k výběru zbytků, které se mají zastavit nebo smazat, a dohled nad službou sledování změn souborů na každém Macu.</string>
     <string name="settingsRunbookComputerCleanupName">Úklid počítače</string>
@@ -12322,6 +12336,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Váš GM tento úkol na základě vašich slov znovu spustil z backlogu: „%1$s“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš GM nenasměruje, nespustí znovu nebo nepřesune.</string>
     <string name="taskBrowserDriverCaptain">ovládáte ho vy</string>
     <string name="taskBrowserDriverCrewmate">ovládá ho pomocník</string>
+    <string name="taskBrowserDriverNamed">ovládá ho %1$s</string>
     <string name="taskBrowserDriverNobody">nikdo ho neovládá</string>
     <string name="taskBrowserDriverTaking">přebíráte ovládání</string>
     <string name="taskBrowserDriverWaiting">pozastaven, čeká na vaši pomoc</string>

@@ -181,6 +181,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
     checkInto: intoChecker({ repos: host.options.repos, tasks }),
     plan: ({ captainStop, waitsFor, ...input }) => {
       let record: TaskRecord;
+      const unnamed = supervisor.unnamedArea(input);
+      // i18n-exempt: served to the first mate's tool, never shown to a person
+      if (unnamed) return { taskId: "", key: "", text: `Nothing was filed. ${unnamed}` };
       // A side-effect task's outside event is watched as a plan part's is: filed waiting with
       // no time, then the rule that lifts it (`HoldRules.watchStart`).
       const unwatched = waitsFor ? supervisor.holdRules.eventRefusal(waitsFor) : undefined;

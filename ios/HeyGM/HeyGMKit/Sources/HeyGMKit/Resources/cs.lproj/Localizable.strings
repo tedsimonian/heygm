@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "Aplikace HeyGM zablokovala adresu %1$@: je to program na počítači s prohlížečem. Vraťte ovládání a pomocník pak stránce může povolit přístup k němu.";
 "cardBrowserBlockedPolicy" = "Vaše organizace zablokovala web %1$@ v prohlížečích úkolů.";
 "cardBrowserBlockedPrivate" = "Aplikace HeyGM zablokovala adresu %1$@, protože je v soukromé síti. Prohlížeč úkolu se na soukromý web dostane jen přes jeho název, a to až když tento název povolíte v Nastavení.";
+"cardBrowserCannotSeeNamed" = "Tuto stránku nevidí %1$@.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Kopírovat adresu stránky";
 "cardBrowserCrewmateCannotSee" = "Pomocník tuto stránku nevidí.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google nepovoluje přihlášení v prohlížečích zabudovaných do aplikací. Nainstalujte Google Chrome na počítač s prohlížečem a pak vraťte ovládání.";
 "cardBrowserHandFailed" = "%1$@ teď nemohl předat prohlížeč.";
 "cardBrowserHidePage" = "Skrýt tuto stránku před pomocníkem · pro stránku, která ukazuje nový klíč nebo kód";
+"cardBrowserHidePageNamed" = "Skrýt tuto stránku, ať ji nevidí %1$@ · pro stránku, která ukazuje nový klíč nebo kód";
 "cardBrowserHttpUpdate" = "Aplikaci HeyGM na počítači, na kterém tento prohlížeč běží, je potřeba aktualizovat, než bude moct otevřít web přes http.";
 "cardBrowserManage" = "Spravovat";
 "cardBrowserMore" = "Další";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "Přesunout vašeho GM zpět k poskytovateli %1$@?";
 "cardNewChoices" = "Jiné možnosti";
 "cardNewChoicesConfirm" = "Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.";
+"cardNoLimitConfirm" = "Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.";
+"cardNoLimitConfirmYes" = "Zrušit limit";
 "cardNoteAnnotate" = "Připomínkovat";
 "cardNoteCancel" = "Zrušit";
 "cardNoteCommentLabel" = "Komentovat tuto část";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "Něco přidat";
 "cardPagesAll" = "Vaše odpovědi";
 "cardPagesAllWhy" = "Stisknutím odpověď změníte.";
-"cardPagesHelpAsk" = "Pomozte mi vybrat u „%1$@“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.";
+"cardPagesHelpAsk" = "Pomozte mi vybrat u „%1$@“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.";
 "cardPagesHelpSent" = "Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.";
 "cardPagesHideHelp" = "Skrýt nápovědu";
 "cardPagesNewAsk" = "Žádná z možností u „%1$@“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "Zatím tu nejsou žádné řádky konverzace.";
 "crewmateFailed" = "Jeho kolo selhalo:";
 "crewmateField" = "Zpráva pro pomocníka";
+"crewmateFieldNamed" = "Zpráva, komu: %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "sbalit";
 "crewmateIdle" = "Nečinný";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "Zobrazit větší";
 "crewmatePictureSmaller" = "Zobrazit menší";
 "crewmatePlaceholderIdle" = "Napište pomocníkovi, co má udělat dál";
+"crewmatePlaceholderIdleNamed" = "Napište, co má dělat dál %1$@";
 "crewmatePlaceholderWorking" = "Napište pomocníkovi cokoli; uslyší to při svém dalším kroku";
+"crewmatePlaceholderWorkingNamed" = "Napište, co má při dalším kroku slyšet %1$@";
 "crewmatePlan" = "Plán";
 "crewmateProgress" = "Průběh";
 "crewmateQueued" = "ve frontě";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "Model %1$@ už v Nastavení není na žádné úrovni, takže tento úkol teď používá model %2$@";
 "crewmateRunning" = "běží…";
 "crewmateSendsTo" = "pomocníkovi";
+"crewmateSendsToNamed" = "komu: %1$@";
 "crewmateShowCard" = "Zobrazit kartu";
 "crewmateSpentCredits" = "využití navíc u poskytovatele %1$@ je vyčerpané do %2$@";
 "crewmateSpentLimit" = "vlastní limit poskytovatele %2$@ pro %1$@ je vyčerpaný do %3$@";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "Větší než 50 MB, proto vynecháno: %1$@. Ostatní soubory zůstaly.";
 "gameFilesWhere" = "Kde jsou poznámky ke hře";
 "gameFirstVersionTask" = "První verze hry %1$@";
+"gameFirstWait" = "Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.";
 "gameFolderRefused" = "Do %1$@ nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.";
 "gameFoundAdds" = "Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.";
 "gameFoundEngine" = "Používá %1$@.";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "Navrhovat, co jste zvolili dříve";
 "gameMemoryTitle" = "Co si pamatuji pro vaše další hry";
 "gameMemoryUnreadable" = "Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.";
+"gameMine" = "Moje hry";
 "gameMultiplayerNote" = "Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.";
 "gameMyPick" = "Můj tip";
+"gameNameChange" = "Změnit název";
 "gameNameDefault" = "Moje hra";
 "gameNameLabel" = "Název vaší hry";
 "gameNameSave" = "Uložit název";
+"gameNew" = "Nová hra";
 "gameNewTitle" = "Jakou hru uděláme?";
 "gameNextPart" = "Postavit další část";
 "gameNotFunAsk" = "Zeptat se mého GM, co opravit";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "Pokud ještě nevíte, nevybírejte nic. Webový odkaz se sdílí nejsnáz.";
 "gamePlay" = "Zahrát si svou hru";
 "gamePlayAgain" = "Zahrát si znovu";
+"gamePlayBefore" = "Pomocník ji ještě mění. Toto je hra z doby před změnou.";
 "gamePlayFailed" = "Hra se neotevřela. Požádejte svého GM, ať opraví její spouštění.";
 "gamePlayNamed" = "Zahrát si %1$@";
 "gamePlayNothing" = "Zatím není co hrát";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
 "mergeContinues" = "Úkol po tomto sloučení pokračuje.";
-"mergeDirectionAsk" = "Vaše zásada %1$@ nechává toto sloučení na vás.";
+"mergeDirectionAsk" = "O takových změnách chcete rozhodovat sami, takže to čeká na vaše ano.";
 "mergeDirectionAtVersion" = "Verze %2$@: %1$@";
 "mergeDirectionInvalidated" = "zásada už tuto verzi neschvaluje";
 "mergeDirectionNone" = "Na toto sloučení se nevztahuje žádná trvalá zásada.";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.";
 "recordHitProblem" = "nastal problém: %1$@";
 "recordInterruptRequested" = "požádáno o přerušení";
+"recordJoinedBy" = "Tyto změny jsou teď ve hře. Přidala je práce „%1$@“.";
 "recordKnowledgeUsedNote" = "Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.";
 "recordLabelKnowledgeUsed" = "Použité znalosti";
 "recordLabelLiveValidation" = "Ověření naživo";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "Cesta ke složce na počítači %1$@";
 "settingsAddProjectGoesInto" = "Uloží se do vaší složky projektů, %1$@.";
 "settingsAddProjectHostRepo" = "Repozitář %1$@";
-"settingsAddProjectLabel" = "Přidat projekt";
+"settingsAddProjectLabel" = "Přidat hru";
 "settingsAddProjectLimitedAccounts" = "Omezené účty, které smí tento projekt používat";
 "settingsAddProjectName" = "Název";
 "settingsAddProjectNew" = "Nový projekt";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "Úrovně důkladnosti";
 "settingsRunbookCasualProjectsDescription" = "Jak GM zakládá malé projekty pro zábavu nebo osobní potřebu.";
 "settingsRunbookCasualProjectsName" = "Nenáročné projekty";
-"settingsRunbookCleanUiDescription" = "Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.";
+"settingsRunbookCleanUiDescription" = "Co udržuje obrazovku přehlednou, pro pomocníky, jejichž práce mění to, co člověk vidí.";
 "settingsRunbookCleanUiName" = "Čisté rozhraní";
 "settingsRunbookComputerCleanupDescription" = "Prohlídka jen pro čtení po vašem svolení, karta k výběru zbytků, které se mají zastavit nebo smazat, a dohled nad službou sledování změn souborů na každém Macu.";
 "settingsRunbookComputerCleanupName" = "Úklid počítače";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "Váš GM tento úkol na základě vašich slov znovu spustil z backlogu: „%1$@“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš GM nenasměruje, nespustí znovu nebo nepřesune.";
 "taskBrowserDriverCaptain" = "ovládáte ho vy";
 "taskBrowserDriverCrewmate" = "ovládá ho pomocník";
+"taskBrowserDriverNamed" = "ovládá ho %1$@";
 "taskBrowserDriverNobody" = "nikdo ho neovládá";
 "taskBrowserDriverTaking" = "přebíráte ovládání";
 "taskBrowserDriverWaiting" = "pozastaven, čeká na vaši pomoc";

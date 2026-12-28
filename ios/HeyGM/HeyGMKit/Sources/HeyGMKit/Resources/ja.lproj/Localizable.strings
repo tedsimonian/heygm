@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM が %1$@ をブロックしました。ブラウザーのコンピューター上のプログラムです。操作を返すと、ヘルパーがページからそこへ届くようにできます。";
 "cardBrowserBlockedPolicy" = "組織がタスクのブラウザーで %1$@ をブロックしました。";
 "cardBrowserBlockedPrivate" = "HeyGM がプライベートネットワーク上のアドレス %1$@ をブロックしました。タスクのブラウザーは、プライベートなサイトに名前でだけ届きます。その名前を設定で許可してください。";
+"cardBrowserCannotSeeNamed" = "%1$@にはこのページが見えません。";
 "cardBrowserControlName" = "%2$@。%1$@";
 "cardBrowserCopyAddress" = "ページのアドレスをコピー";
 "cardBrowserCrewmateCannotSee" = "ヘルパーにはこのページが見えません。";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。";
 "cardBrowserHandFailed" = "%1$@ は今、ブラウザを引き渡せませんでした。";
 "cardBrowserHidePage" = "このページをヘルパーに見せない · 新しいキーやコードが表示されているページ向け";
+"cardBrowserHidePageNamed" = "このページを%1$@に見せない · 新しいキーやコードが表示されているページ向け";
 "cardBrowserHttpUpdate" = "http でサイトを開くには、このブラウザが動いているコンピュータの HeyGM をアップデートする必要があります。";
 "cardBrowserManage" = "管理";
 "cardBrowserMore" = "その他";
@@ -997,6 +999,8 @@
 "cardMoveBackTitle" = "GMを %1$@ に戻しますか？";
 "cardNewChoices" = "別の選択肢";
 "cardNewChoicesConfirm" = "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。";
+"cardNoLimitConfirm" = "以後は確認のために止まらず、費用を使い続けます。";
+"cardNoLimitConfirmYes" = "上限を外す";
 "cardNoteAnnotate" = "注釈を付ける";
 "cardNoteCancel" = "キャンセル";
 "cardNoteCommentLabel" = "この部分へのコメント";
@@ -1035,7 +1039,7 @@
 "cardPagesAdd" = "何か書き足す";
 "cardPagesAll" = "あなたの答え";
 "cardPagesAllWhy" = "押すと変えられます。";
-"cardPagesHelpAsk" = "「%1$@」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。";
+"cardPagesHelpAsk" = "「%1$@」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。";
 "cardPagesHelpSent" = "質問しました。答えはこのカードに届きます。それまで先に進めます。";
 "cardPagesHideHelp" = "ヘルプを閉じる";
 "cardPagesNewAsk" = "「%1$@」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。";
@@ -1772,6 +1776,7 @@
 "crewmateEmpty" = "表示できる会話の行はまだありません。";
 "crewmateFailed" = "ターンが失敗しました：";
 "crewmateField" = "ヘルパーへのメッセージ";
+"crewmateFieldNamed" = "%1$@へのメッセージ";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "たたむ";
 "crewmateIdle" = "待機中";
@@ -1827,7 +1832,9 @@
 "crewmatePictureLarger" = "拡大";
 "crewmatePictureSmaller" = "縮小";
 "crewmatePlaceholderIdle" = "ヘルパーに次の作業を伝える";
+"crewmatePlaceholderIdleNamed" = "%1$@に次の作業を伝える";
 "crewmatePlaceholderWorking" = "ヘルパーに伝えます。次のステップで届きます";
+"crewmatePlaceholderWorkingNamed" = "%1$@に伝えます。次のステップで届きます";
 "crewmatePlan" = "プラン";
 "crewmateProgress" = "進捗";
 "crewmateQueued" = "待機中";
@@ -1835,6 +1842,7 @@
 "crewmateRoutedAgain" = "%1$@ は設定のどのレベルにもなくなったため、このタスクは今後 %2$@ を使います";
 "crewmateRunning" = "実行中…";
 "crewmateSendsTo" = "ヘルパーへ";
+"crewmateSendsToNamed" = "%1$@へ";
 "crewmateShowCard" = "カードを表示";
 "crewmateSpentCredits" = "%1$@ の追加使用量は %2$@ まで使い切られています";
 "crewmateSpentLimit" = "%2$@ の %1$@ 専用の上限は %3$@ まで使い切られています";
@@ -2735,6 +2743,7 @@
 "gameFilesTooBig" = "50 MB を超えるため追加しませんでした：%1$@。ほかのファイルは残っています。";
 "gameFilesWhere" = "ゲームのメモの場所";
 "gameFirstVersionTask" = "%1$@ の最初のバージョン";
+"gameFirstWait" = "まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。";
 "gameFolderRefused" = "%1$@ はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。";
 "gameFoundAdds" = "メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。";
 "gameFoundEngine" = "%1$@ を使っています。";
@@ -2836,11 +2845,14 @@
 "gameMemorySuggest" = "前に選んだものを提案する";
 "gameMemoryTitle" = "次のゲームのために覚えていること";
 "gameMemoryUnreadable" = "ゲームについて覚えていることを読み取れなかったため、何も変更していません。";
+"gameMine" = "マイゲーム";
 "gameMultiplayerNote" = "オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。";
 "gameMyPick" = "おすすめ";
+"gameNameChange" = "名前を変える";
 "gameNameDefault" = "マイゲーム";
 "gameNameLabel" = "ゲームの名前";
 "gameNameSave" = "名前を保存";
+"gameNew" = "新しいゲーム";
 "gameNewTitle" = "どんなゲームを作りましょうか？";
 "gameNextPart" = "次の部分を作る";
 "gameNotFunAsk" = "直す所を GM に聞く";
@@ -2925,6 +2937,7 @@
 "gamePlatformsWhy" = "まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。";
 "gamePlay" = "ゲームを遊ぶ";
 "gamePlayAgain" = "もう一度遊ぶ";
+"gamePlayBefore" = "ヘルパーがまだ変更中です。これは変更前のゲームです。";
 "gamePlayFailed" = "ゲームが開きませんでした。起動の仕方を直すよう GM に頼んでください。";
 "gamePlayNamed" = "%1$@ を遊ぶ";
 "gamePlayNothing" = "まだ遊べるものがありません";
@@ -3737,7 +3750,7 @@
 "mergeButtonSkippingRules" = "ルールをスキップしてマージ";
 "mergeButtonWhenChecksPass" = "チェックに合格したらマージ";
 "mergeContinues" = "このマージの後もタスクは続きます。";
-"mergeDirectionAsk" = "指示 %1$@ により、このマージはあなたが判断します。";
+"mergeDirectionAsk" = "このような変更は自分で決めるとのことなので、あなたの承認を待っています。";
 "mergeDirectionAtVersion" = "バージョン %2$@：%1$@";
 "mergeDirectionInvalidated" = "このバージョンのマージは指示で許可されなくなりました";
 "mergeDirectionNone" = "このマージに該当する常設の指示はありません。";
@@ -5552,6 +5565,7 @@
 "recordHelperLocalCare" = "ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。";
 "recordHitProblem" = "問題が発生しました：%1$@";
 "recordInterruptRequested" = "中断を要求";
+"recordJoinedBy" = "この変更はもうゲームに入っています。「%1$@」が追加しました。";
 "recordKnowledgeUsedNote" = "この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。";
 "recordLabelKnowledgeUsed" = "使用したナレッジ";
 "recordLabelLiveValidation" = "実地検証";
@@ -6525,7 +6539,7 @@
 "settingsAddProjectFolderPathOn" = "%1$@ 上のフォルダのパス";
 "settingsAddProjectGoesInto" = "プロジェクトのフォルダ %1$@ に入ります。";
 "settingsAddProjectHostRepo" = "%1$@ のリポジトリ";
-"settingsAddProjectLabel" = "プロジェクトを追加";
+"settingsAddProjectLabel" = "ゲームを追加";
 "settingsAddProjectLimitedAccounts" = "このプロジェクトで使用できる制限付きアカウント";
 "settingsAddProjectName" = "名前";
 "settingsAddProjectNew" = "新しいプロジェクト";
@@ -8751,7 +8765,7 @@
 "settingsRunbookCareName" = "慎重さのレベル";
 "settingsRunbookCasualProjectsDescription" = "GMが趣味や個人用の小さなプロジェクトをどう用意するか。";
 "settingsRunbookCasualProjectsName" = "気軽なプロジェクト";
-"settingsRunbookCleanUiDescription" = "画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。";
+"settingsRunbookCleanUiDescription" = "画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーのためのものです。";
 "settingsRunbookCleanUiName" = "すっきりした UI";
 "settingsRunbookComputerCleanupDescription" = "許可を得てから読み取りだけで確認し、止めるか削除する残りものをカードで選び、各 Mac のファイル変更サービスを見守ります。";
 "settingsRunbookComputerCleanupName" = "コンピューターの片付け";
@@ -10321,6 +10335,7 @@
 "taskBacklogStartedOnWordsHeld" = "GMがあなたの言葉を受けてこのタスクをバックログから再開しました:「%1$@」。このタスクのターン中にアプリが予期せず2回停止したため、GMが指示を送るか、再開するか、移すまでターンは保留のままです。";
 "taskBrowserDriverCaptain" = "あなたが操作中";
 "taskBrowserDriverCrewmate" = "ヘルパーが操作中";
+"taskBrowserDriverNamed" = "%1$@が操作中";
 "taskBrowserDriverNobody" = "誰も操作していません";
 "taskBrowserDriverTaking" = "操作を引き継いでいます";
 "taskBrowserDriverWaiting" = "あなたの手助け待ちで一時停止中";

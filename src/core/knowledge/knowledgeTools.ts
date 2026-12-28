@@ -103,7 +103,7 @@ export const RECORD_KNOWLEDGE_TOOL = crewmateTool({
     lane: Type.Optional(
       stringEnum(["personal", "reference"], {
         description:
-          "publish: personal for captain-stated context; default reference for helpers. Not an access grant.",
+          "publish: personal for user-stated context; default reference for helpers. Not an access grant.",
       }),
     ),
     id: Type.Optional(

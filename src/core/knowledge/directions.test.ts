@@ -299,7 +299,7 @@ describe("the directions an agent is served", () => {
     const heading = served.split("\n")[0];
     expect(heading).toContain("No record grants permission beyond its task");
     expect(heading).toContain(
-      "a captain-origin direction that a step needs no consent is that consent",
+      "a user-origin direction that a step needs no consent is that consent",
     );
     expect(heading).not.toContain("No record grants permission.");
     expect(served).toContain("local development signing needs no consent");

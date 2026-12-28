@@ -880,6 +880,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM hat %1$s blockiert, ein Programm auf dem Computer des Browsers. Gib die Kontrolle zurück, dann kann der Helfer die Seite dorthin lassen.</string>
     <string name="cardBrowserBlockedPolicy">Deine Organisation hat %1$s in Aufgabenbrowsern blockiert.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM hat %1$s blockiert, eine Adresse in einem privaten Netzwerk. Ein Aufgabenbrowser erreicht eine private Seite nur über ihren Namen, wenn du diesen Namen in den Einstellungen erlaubst.</string>
+    <string name="cardBrowserCannotSeeNamed">Der %1$s sieht diese Seite nicht.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Seitenadresse kopieren</string>
     <string name="cardBrowserCrewmateCannotSee">Der Helfer sieht diese Seite nicht.</string>
@@ -909,6 +910,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Installiere Google Chrome auf dem Computer des Browsers und gib die Kontrolle zurück.</string>
     <string name="cardBrowserHandFailed">%1$s konnte den Browser gerade nicht übergeben.</string>
     <string name="cardBrowserHidePage">Diese Seite vor dem Helfer verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt</string>
+    <string name="cardBrowserHidePageNamed">Diese Seite vor dem %1$s verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt</string>
     <string name="cardBrowserHttpUpdate">HeyGM auf dem Computer, auf dem dieser Browser läuft, braucht ein Update, bevor es eine Seite über http öffnen kann.</string>
     <string name="cardBrowserManage">Verwalten</string>
     <string name="cardBrowserMore">Mehr</string>
@@ -1236,6 +1238,8 @@
     <string name="cardMoveBackTitle">Deinen GM zurück zu %1$s verschieben?</string>
     <string name="cardNewChoices">Andere Vorschläge</string>
     <string name="cardNewChoicesConfirm">Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.</string>
+    <string name="cardNoLimitConfirm">Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.</string>
+    <string name="cardNoLimitConfirmYes">Limit entfernen</string>
     <string name="cardNoteAnnotate">Anmerken</string>
     <string name="cardNoteCancel">Abbrechen</string>
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
@@ -1282,7 +1286,7 @@
     <string name="cardPagesAdd">Etwas hinzufügen</string>
     <string name="cardPagesAll">Deine Antworten</string>
     <string name="cardPagesAllWhy">Drück auf eine, um sie zu ändern.</string>
-    <string name="cardPagesHelpAsk">Hilf mir bei „%1$s“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.</string>
+    <string name="cardPagesHelpAsk">Hilf mir bei „%1$s“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.</string>
     <string name="cardPagesHelpSent">Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.</string>
     <string name="cardPagesHideHelp">Hilfe ausblenden</string>
     <string name="cardPagesNewAsk">Keine der Möglichkeiten bei „%1$s“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.</string>
@@ -1663,8 +1667,8 @@
     <string name="cardThreadSettingAsProposed">wie vorgeschlagen</string>
     <string name="cardThreadSettingChanged">geändert</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">Einstellungen · %1$s Wert</item>
-        <item quantity="other">Einstellungen · %1$s Werte</item>
+        <item quantity="one">deine Auswahl bisher · %1$s</item>
+        <item quantity="other">deine Auswahl bisher · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.</string>
     <string name="cardThreadSettingsSent">Einstellungen um %1$s mit deiner Antwort gesendet</string>
@@ -2127,6 +2131,7 @@
     <string name="crewmateEmpty">Noch keine Zeilen der Unterhaltung zu zeigen.</string>
     <string name="crewmateFailed">Sein Durchgang ist fehlgeschlagen:</string>
     <string name="crewmateField">Nachricht an den Helfer</string>
+    <string name="crewmateFieldNamed">Nachricht an den %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">einklappen</string>
     <string name="crewmateIdle">Frei</string>
@@ -2190,7 +2195,9 @@
         <item quantity="other">Die Nachricht an %2$s ist gespeichert, aber %1$s Bilder nach den ersten vier haben seinen Ordner nicht erreicht. Sende sie erneut, falls sie gebraucht werden.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Sag dem Helfer, was er als Nächstes tun soll</string>
+    <string name="crewmatePlaceholderIdleNamed">Sag dem %1$s, was er als Nächstes tun soll</string>
     <string name="crewmatePlaceholderWorking">Sag dem Helfer etwas; er hört es bei seinem nächsten Schritt</string>
+    <string name="crewmatePlaceholderWorkingNamed">Sag dem %1$s etwas für den nächsten Schritt</string>
     <string name="crewmatePlan">Plan</string>
     <string name="crewmateProgress">Fortschritt</string>
     <string name="crewmateQueued">eingereiht</string>
@@ -2198,6 +2205,7 @@
     <string name="crewmateRoutedAgain">%1$s ist in den Einstellungen auf keiner Stufe mehr, deshalb nutzt diese Aufgabe jetzt %2$s</string>
     <string name="crewmateRunning">läuft …</string>
     <string name="crewmateSendsTo">an den Helfer</string>
+    <string name="crewmateSendsToNamed">an den %1$s</string>
     <string name="crewmateShowCard">Karte anzeigen</string>
     <string name="crewmateSpentCredits">die zusätzliche Nutzung bei %1$s ist bis %2$s aufgebraucht</string>
     <string name="crewmateSpentLimit">das eigene Limit von %2$s für %1$s ist bis %3$s aufgebraucht</string>
@@ -3162,6 +3170,7 @@
     <string name="gameFilesTooBig">Größer als 50 MB, deshalb weggelassen: %1$s. Deine anderen Dateien sind da.</string>
     <string name="gameFilesWhere">Wo die Notizen zu deinem Spiel liegen</string>
     <string name="gameFirstVersionTask">Erste Version von %1$s</string>
+    <string name="gameFirstWait">Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.</string>
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
     <string name="gameFoundAdds">Ich lege einen Ordner „game“ für unsere Notizen an und führe einen Verlauf, falls dein Projekt keinen hat. Deine eigenen Dateien bleiben, wie sie sind.</string>
     <string name="gameFoundEngine">Es nutzt %1$s.</string>
@@ -3263,11 +3272,14 @@
     <string name="gameMemorySuggest">Vorschlagen, was du früher gewählt hast</string>
     <string name="gameMemoryTitle">Was ich mir für deine nächsten Spiele merke</string>
     <string name="gameMemoryUnreadable">Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.</string>
+    <string name="gameMine">Meine Spiele</string>
     <string name="gameMultiplayerNote">Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.</string>
     <string name="gameMyPick">Mein Tipp</string>
+    <string name="gameNameChange">Namen ändern</string>
     <string name="gameNameDefault">Mein Spiel</string>
     <string name="gameNameLabel">Name deines Spiels</string>
     <string name="gameNameSave">Namen speichern</string>
+    <string name="gameNew">Neues Spiel</string>
     <string name="gameNewTitle">Welches Spiel wollen wir machen?</string>
     <string name="gameNextPart">Den nächsten Teil bauen</string>
     <string name="gameNotFunAsk">Meinen GM fragen, was zu ändern ist</string>
@@ -3352,6 +3364,7 @@
     <string name="gamePlatformsWhy">Wähl nichts, wenn du noch nicht sicher bist. Ein Weblink lässt sich am leichtesten teilen.</string>
     <string name="gamePlay">Dein Spiel spielen</string>
     <string name="gamePlayAgain">Noch einmal spielen</string>
+    <string name="gamePlayBefore">Ein Helfer ändert es noch. Das ist das Spiel von vorher.</string>
     <string name="gamePlayFailed">Dein Spiel hat sich nicht geöffnet. Bitte deinen GM, den Start zu reparieren.</string>
     <string name="gamePlayNamed">%1$s spielen</string>
     <string name="gamePlayNothing">Es gibt noch nichts zu spielen</string>
@@ -4252,7 +4265,7 @@
     <string name="mergeButtonSkippingRules">Zusammenführen, Regeln überspringen</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
-    <string name="mergeDirectionAsk">Deine Anweisung %1$s überlässt dir diese Zusammenführung.</string>
+    <string name="mergeDirectionAsk">Du wolltest über solche Änderungen selbst entscheiden, deshalb wartet es auf dein Ja.</string>
     <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionInvalidated">die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr</string>
     <string name="mergeDirectionNone">Keine dauerhafte Anweisung gilt für diese Zusammenführung.</string>
@@ -6371,6 +6384,7 @@
     <string name="recordHelperLocalCare">Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.</string>
     <string name="recordHitProblem">auf ein Problem gestoßen: %1$s</string>
     <string name="recordInterruptRequested">Unterbrechung angefordert</string>
+    <string name="recordJoinedBy">Diese Änderungen sind jetzt im Spiel. „%1$s“ hat sie hinzugefügt.</string>
     <string name="recordKnowledgeUsedNote">Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.</string>
     <string name="recordLabelKnowledgeUsed">Genutztes Wissen</string>
     <string name="recordLabelLiveValidation">Live-Prüfung</string>
@@ -7516,7 +7530,7 @@
     <string name="settingsAddProjectFolderPathOn">Der Pfad des Ordners auf %1$s</string>
     <string name="settingsAddProjectGoesInto">Kommt in deinen Projektordner, %1$s.</string>
     <string name="settingsAddProjectHostRepo">Projekt auf %1$s</string>
-    <string name="settingsAddProjectLabel">Projekt hinzufügen</string>
+    <string name="settingsAddProjectLabel">Spiel hinzufügen</string>
     <string name="settingsAddProjectLimitedAccounts">Beschränkte Konten für dieses Projekt</string>
     <string name="settingsAddProjectName">Name</string>
     <string name="settingsAddProjectNew">Neues Projekt</string>
@@ -9958,7 +9972,7 @@
     <string name="settingsRunbookCareName">Sorgfaltsstufen</string>
     <string name="settingsRunbookCasualProjectsDescription">Wie der GM kleine Projekte zum Spaß oder für den eigenen Gebrauch anlegt.</string>
     <string name="settingsRunbookCasualProjectsName">Kleine Projekte</string>
-    <string name="settingsRunbookCleanUiDescription">Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.</string>
+    <string name="settingsRunbookCleanUiDescription">Was eine Ansicht aufgeräumt hält, für Helfer, deren Arbeit ändert, was man sieht.</string>
     <string name="settingsRunbookCleanUiName">Aufgeräumte Oberfläche</string>
     <string name="settingsRunbookComputerCleanupDescription">Ein reiner Lese-Blick nach deiner Erlaubnis, eine Karte, um zu wählen, welche Reste gestoppt oder gelöscht werden, und die Beobachtung des Dateiänderungsdienstes auf jedem Mac.</string>
     <string name="settingsRunbookComputerCleanupName">Computer aufräumen</string>
@@ -11656,6 +11670,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Dein GM hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$s“. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein GM ihn lenkt, neu startet oder verschiebt.</string>
     <string name="taskBrowserDriverCaptain">du hast die Steuerung</string>
     <string name="taskBrowserDriverCrewmate">der Helfer steuert</string>
+    <string name="taskBrowserDriverNamed">der %1$s steuert</string>
     <string name="taskBrowserDriverNobody">niemand steuert</string>
     <string name="taskBrowserDriverTaking">du übernimmst die Steuerung</string>
     <string name="taskBrowserDriverWaiting">pausiert, wartet auf deine Hilfe</string>
