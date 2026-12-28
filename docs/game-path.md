@@ -22,7 +22,9 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
-- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
+- The button and Enter both ask first, on one sheet that shows the idea and what the start will cost.
+  Yes makes the game.
+  **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
 - While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
@@ -36,6 +38,18 @@ The files are copied in after that, one at a time.
 Leaving the screen keeps the idea and its files until the game starts or the app closes.
 
 On Home, one row above the message box names the open game and its step, with **Play** when there is something to play (`GoOn.tsx`).
+
+## The cost comes first
+
+A button that starts a helper by itself says what it will use before it is pressed (`CostNote.tsx`): on the start's sheet, wherever the first version starts, and beside the plan's next round.
+
+- It names the AI account the person connected, and for a first version what a small one cost in HeyGM's own runs with a real model.
+  Those two numbers are measured and written in the file, never guessed by a model.
+- It says at about which amount the work stops and asks, read live: the project's own limit, else the app's (`docs/usage.md`, "The cost limit").
+  With the limit off it says that nothing stops to ask, and when the limit cannot be read it leaves that line out.
+- **Change this amount** opens the app's limit in the settings; the idea waits in the box.
+
+A small change has no such note, because it goes to a plain model on one short ask.
 
 ## A step's page
 

@@ -133,6 +133,12 @@
     padding: 0 9px;
   }
 }
+/* In the smallest window (960px) the Reduced motion badge is its dot: readers still hear its name, and its panel says it. */
+@media (max-width: 1000px) {
+  [data-reduced-motion-name] {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   [data-topbar] {
     gap: var(--space-2);

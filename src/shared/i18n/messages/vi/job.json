@@ -1,10 +1,12 @@
 {
+  "jobAdded": "Đã thêm vào trò chơi",
   "jobSeePage": "Xem trang web",
   "jobStepEmpty": "Chưa có gì ở đây.",
   "jobStepLook": "Bạn xem",
   "jobStepNow": "bây giờ",
   "jobStepStart": "Bắt đầu",
   "jobStepWork": "Làm",
+  "jobStepWorking": "Đang làm. Tin mới sẽ hiện ở đây.",
   "jobTell": "Nói với trợ thủ",
   "jobTellNamed": "Nói với {helper}"
 }

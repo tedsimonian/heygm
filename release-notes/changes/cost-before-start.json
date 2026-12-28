@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "cost-before-start",
+      "kind": "improvement",
+      "area": "projects",
+      "title": "See what a new game may cost before it starts",
+      "body": "Start from an idea now asks first. It shows your idea, about how much AI a small first version uses, and the amount where HeyGM stops and asks you. Nothing runs until you press yes. You can change that amount from the same place.",
+      "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
+      "noDocsSite": "The public help pages for making a game are not written yet, and no page describes this screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

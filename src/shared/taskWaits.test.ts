@@ -159,7 +159,7 @@ it("keeps each decision wait in its current owner without losing its recorded ti
   };
   expect(recordAttentionWaits(ready)).toEqual([]);
   expect(taskWaitStatus(ready, taskStatusOf(ready), now).reason).toContain(
-    "Waiting for your merge · wait recorded",
+    "Ready to add to the game · wait recorded",
   );
   const paused = {
     ...task,
