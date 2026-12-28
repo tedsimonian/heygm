@@ -3162,6 +3162,7 @@
     <string name="gameNameDefault">Trò chơi của tôi</string>
     <string name="gameNameLabel">Tên trò chơi của bạn</string>
     <string name="gameNameSave">Lưu tên</string>
+    <string name="gameNew">Trò chơi mới</string>
     <string name="gameNewTitle">Chúng ta sẽ làm trò chơi gì?</string>
     <string name="gameNextPart">Làm phần tiếp theo</string>
     <string name="gameNotFunAsk">Hỏi GM của tôi cần sửa gì</string>

@@ -3019,6 +3019,7 @@
   {"said":{"m":"gameNameDefault"},"words":"My game"},
   {"said":{"m":"gameNameLabel"},"words":"Name of your game"},
   {"said":{"m":"gameNameSave"},"words":"Save the name"},
+  {"said":{"m":"gameNew"},"words":"New game"},
   {"said":{"m":"gameNewTitle"},"words":"What game shall we make?"},
   {"said":{"m":"gameNextPart"},"words":"Build the next part"},
   {"said":{"m":"gameNotFunAsk"},"words":"Ask my GM what to fix"},

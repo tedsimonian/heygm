@@ -2952,6 +2952,7 @@ object PhoneMessages {
     fun `gameNameDefault`(): String = PhoneWords.format("gameNameDefault", listOf())
     fun `gameNameLabel`(): String = PhoneWords.format("gameNameLabel", listOf())
     fun `gameNameSave`(): String = PhoneWords.format("gameNameSave", listOf())
+    fun `gameNew`(): String = PhoneWords.format("gameNew", listOf())
     fun `gameNewTitle`(): String = PhoneWords.format("gameNewTitle", listOf())
     fun `gameNextPart`(): String = PhoneWords.format("gameNextPart", listOf())
     fun `gameNotFunAsk`(): String = PhoneWords.format("gameNotFunAsk", listOf())

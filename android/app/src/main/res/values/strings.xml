@@ -3268,6 +3268,7 @@
     <string name="gameNameDefault">My game</string>
     <string name="gameNameLabel">Name of your game</string>
     <string name="gameNameSave">Save the name</string>
+    <string name="gameNew">New game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>
     <string name="gameNotFunAsk">Ask my GM what to fix</string>

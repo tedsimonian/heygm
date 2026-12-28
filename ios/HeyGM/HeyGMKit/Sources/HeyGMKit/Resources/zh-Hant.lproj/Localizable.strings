@@ -2841,6 +2841,7 @@
 "gameNameDefault" = "我的遊戲";
 "gameNameLabel" = "遊戲名稱";
 "gameNameSave" = "儲存名稱";
+"gameNew" = "新遊戲";
 "gameNewTitle" = "我們來做什麼遊戲？";
 "gameNextPart" = "做下一部分";
 "gameNotFunAsk" = "問我的 GM 該改什麼";

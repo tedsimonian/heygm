@@ -3374,6 +3374,7 @@
     <string name="gameNameDefault">Mon jeu</string>
     <string name="gameNameLabel">Nom de votre jeu</string>
     <string name="gameNameSave">Enregistrer le nom</string>
+    <string name="gameNew">Nouveau jeu</string>
     <string name="gameNewTitle">Quel jeu allons-nous créer ?</string>
     <string name="gameNextPart">Construire la partie suivante</string>
     <string name="gameNotFunAsk">Demander à mon GM quoi corriger</string>

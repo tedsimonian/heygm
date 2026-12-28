@@ -3480,6 +3480,7 @@
     <string name="gameNameDefault">Moje hra</string>
     <string name="gameNameLabel">Název vaší hry</string>
     <string name="gameNameSave">Uložit název</string>
+    <string name="gameNew">Nová hra</string>
     <string name="gameNewTitle">Jakou hru uděláme?</string>
     <string name="gameNextPart">Postavit další část</string>
     <string name="gameNotFunAsk">Zeptat se mého GM, co opravit</string>

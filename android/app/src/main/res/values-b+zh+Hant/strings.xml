@@ -3162,6 +3162,7 @@
     <string name="gameNameDefault">我的遊戲</string>
     <string name="gameNameLabel">遊戲名稱</string>
     <string name="gameNameSave">儲存名稱</string>
+    <string name="gameNew">新遊戲</string>
     <string name="gameNewTitle">我們來做什麼遊戲？</string>
     <string name="gameNextPart">做下一部分</string>
     <string name="gameNotFunAsk">問我的 GM 該改什麼</string>

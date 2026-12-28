@@ -3162,6 +3162,7 @@
     <string name="gameNameDefault">マイゲーム</string>
     <string name="gameNameLabel">ゲームの名前</string>
     <string name="gameNameSave">名前を保存</string>
+    <string name="gameNew">新しいゲーム</string>
     <string name="gameNewTitle">どんなゲームを作りましょうか？</string>
     <string name="gameNextPart">次の部分を作る</string>
     <string name="gameNotFunAsk">直す所を GM に聞く</string>

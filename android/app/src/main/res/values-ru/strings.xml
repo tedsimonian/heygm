@@ -3480,6 +3480,7 @@
     <string name="gameNameDefault">Моя игра</string>
     <string name="gameNameLabel">Название вашей игры</string>
     <string name="gameNameSave">Сохранить название</string>
+    <string name="gameNew">Новая игра</string>
     <string name="gameNewTitle">Какую игру будем делать?</string>
     <string name="gameNextPart">Сделать следующую часть</string>
     <string name="gameNotFunAsk">Спросить моего GM, что исправить</string>

@@ -2841,6 +2841,7 @@
 "gameNameDefault" = "제 게임";
 "gameNameLabel" = "게임 이름";
 "gameNameSave" = "이름 저장";
+"gameNew" = "새 게임";
 "gameNewTitle" = "어떤 게임을 만들까요?";
 "gameNextPart" = "다음 부분 만들기";
 "gameNotFunAsk" = "무엇을 고칠지 GM에게 묻기";

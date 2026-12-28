@@ -3692,6 +3692,7 @@
     <string name="gameNameDefault">لعبتي</string>
     <string name="gameNameLabel">اسم لعبتك</string>
     <string name="gameNameSave">احفظ الاسم</string>
+    <string name="gameNew">لعبة جديدة</string>
     <string name="gameNewTitle">أي لعبة سنصنع؟</string>
     <string name="gameNextPart">بناء الجزء التالي</string>
     <string name="gameNotFunAsk">اسأل GM عمّا يجب إصلاحه</string>

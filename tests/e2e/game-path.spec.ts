@@ -761,10 +761,7 @@ test("a story game opens its own story before the work, and a puzzle is not aske
     };
     const another = async () => {
       await page.keyboard.press("Escape");
-      await page
-        .locator("[data-game-go-on]")
-        .getByRole("button", { name: m.gameAnother() })
-        .click();
+      await page.locator("[data-game-go-on]").getByRole("button", { name: m.gameNew() }).click();
     };
     await page.locator("[data-open-game-path]").click();
     await at(page, "plan");
@@ -883,14 +880,14 @@ test("the next game knows what the person picked before, and asks before it reme
       await at(page, "prototype");
       // The path goes on with the game that was open, so the new one is picked from the list.
       await page.keyboard.press("Escape");
-      await say(m.gameAnother()).click();
+      await say(m.gameNew()).click();
       await page.locator("[data-game-open]").filter({ hasText: name }).click();
       await at(page, "prototype");
       await questions();
     };
     const openMemory = async () => {
       await page.keyboard.press("Escape");
-      await say(m.gameAnother()).click();
+      await say(m.gameNew()).click();
       await page.locator("[data-game-start-screen] summary").click();
     };
     await test.step("a first game says nothing about the past", async () => {

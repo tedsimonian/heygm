@@ -2841,6 +2841,7 @@
 "gameNameDefault" = "Meu jogo";
 "gameNameLabel" = "Nome do seu jogo";
 "gameNameSave" = "Salvar o nome";
+"gameNew" = "Novo jogo";
 "gameNewTitle" = "Que jogo vamos fazer?";
 "gameNextPart" = "Construir a próxima parte";
 "gameNotFunAsk" = "Perguntar ao meu GM o que corrigir";

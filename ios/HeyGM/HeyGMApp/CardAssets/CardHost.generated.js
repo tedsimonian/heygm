@@ -112902,6 +112902,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save the name`;
   }
+  function gameNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة جديدة`;
+      case "cs":
+        return `Nová hra`;
+      case "de":
+        return `Neues Spiel`;
+      case "es":
+        return `Juego nuevo`;
+      case "fr":
+        return `Nouveau jeu`;
+      case "ja":
+        return `新しいゲーム`;
+      case "ko":
+        return `새 게임`;
+      case "pl":
+        return `Nowa gra`;
+      case "pt-BR":
+        return `Novo jogo`;
+      case "ru":
+        return `Новая игра`;
+      case "vi":
+        return `Trò chơi mới`;
+      case "zh-Hans":
+        return `新游戏`;
+      case "zh-Hant":
+        return `新遊戲`;
+      case "en-XA":
+        return `[Ñéŵ ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮New game‬`;
+    }
+    return `New game`;
+  }
   function gameNewTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -384722,6 +384757,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNameDefault,
     gameNameLabel,
     gameNameSave,
+    gameNew,
     gameNewTitle,
     gameNextPart,
     gameNotFunAsk,
@@ -394535,6 +394571,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNameDefault": [],
     "gameNameLabel": [],
     "gameNameSave": [],
+    "gameNew": [],
     "gameNewTitle": [],
     "gameNextPart": [],
     "gameNotFunAsk": [],
@@ -426627,7 +426664,7 @@ ${startersHtml()}`;
   };
   const WORK_AREA_IDS = Object.keys(WORK_AREAS);
   const savedWorkAreaSchema = string();
-  `On every task of a game, the area of most of its work: ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
+  `Required on every task of a game: the area most of its work belongs to, one of ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
   const workKindSchema = _enum([
     "plan",
     "research",

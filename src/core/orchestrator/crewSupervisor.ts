@@ -68,6 +68,7 @@ import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
+import { unnamedAreaRefusal } from "./namedArea";
 import { endCritiqueAway } from "./planCritiques";
 import {
   checkPlanDeclaration,
@@ -1481,6 +1482,11 @@ export class CrewSupervisor {
           text: `Withdrew ${approvalOwner(standingAuthorization(record.delivery)?.issuer)} kept merge approval on ${handle}. Its work stays; only the captain's new merge click merges it.`,
         }
       : { ok: false, text: `${handle} has no kept merge approval to withdraw.` };
+  }
+
+  /** Why work the first mate files names no area it needs (`unnamedAreaRefusal`). */
+  unnamedArea(work: Parameters<typeof unnamedAreaRefusal>[1]): string | undefined {
+    return unnamedAreaRefusal(this.options, work);
   }
 
   escalationEligible(taskId: string): boolean {

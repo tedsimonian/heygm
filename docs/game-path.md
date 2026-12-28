@@ -12,7 +12,7 @@ The GM is the one agent people talk to; code and older text say first mate.
 ## The start
 
 One box asks what game to make (`StartHome.tsx`).
-It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **Start another game** opens it later, with the games there already under it.
+It stands on Home until there is a game (`docs/first-launch.md`, "The first game"), and **New game** opens it later, with the games there already under it.
 
 - **Start from an idea** makes the game from the words and files in the box:
   the app makes a project,

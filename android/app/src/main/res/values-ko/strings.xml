@@ -3162,6 +3162,7 @@
     <string name="gameNameDefault">제 게임</string>
     <string name="gameNameLabel">게임 이름</string>
     <string name="gameNameSave">이름 저장</string>
+    <string name="gameNew">새 게임</string>
     <string name="gameNewTitle">어떤 게임을 만들까요?</string>
     <string name="gameNextPart">다음 부분 만들기</string>
     <string name="gameNotFunAsk">무엇을 고칠지 GM에게 묻기</string>
