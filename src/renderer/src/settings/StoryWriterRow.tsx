@@ -1,6 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { StoryModelRef } from "@shared/story/types";
 import { useEffect } from "react";
+import { Button } from "../design";
+import { openTaste } from "../story/openStory";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
@@ -53,6 +55,11 @@ export function StoryWriterRow({ accountsKey }: { accountsKey: string }) {
             </option>
           ))}
         </select>
+      }
+      below={
+        <Button variant="ghost" data-story-taste-open="" onClick={openTaste}>
+          {m.storyTasteOpen()}
+        </Button>
       }
     />
   );

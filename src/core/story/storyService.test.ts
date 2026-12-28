@@ -17,6 +17,8 @@ let db: AppDatabase;
 let story: StoryService;
 let changes: number;
 let answer: (text: string, instruction: string) => QuestionTurn;
+/** Answers by the model asked, when a test sets it. */
+let turnFor: ((named: StoryModelRef) => QuestionTurn) | undefined;
 let picked: StoryModelRef | null;
 let ready: string[];
 let asked: { named?: StoryModelRef; text: string }[];
@@ -27,13 +29,14 @@ beforeEach(() => {
   picked = null;
   ready = ["strong", "small"];
   asked = [];
+  turnFor = undefined;
   answer = () => ({ failed: "no-model" });
   const writer = new StoryWriter({
     turns: {
       pinState: (model) => (model && ready.includes(model.id) ? "ready" : "fallback"),
       turn: async ({ named, text, instruction }) => {
         asked.push({ text, ...(named ? { named } : {}) });
-        return answer(text, instruction);
+        return named && turnFor ? turnFor(named) : answer(text, instruction);
       },
     },
     picked: () => picked,
@@ -339,6 +342,59 @@ describe("sorting a page", () => {
     const note = add({ ...emptyContent("note", "Mine"), body: "Mara is based on my aunt." }, false);
     expect(await story.sort(note)).toEqual({ found: 0 });
     expect(asked).toEqual([]);
+  });
+});
+
+describe("the blind test", () => {
+  const ask = (models: StoryModelRef[]) =>
+    story.taste({ projectId: PROJECT, moment: "Two people at a locked door.", models });
+
+  it("asks every ticked model for the same words and leaves the pick to the person", async () => {
+    add(mara());
+    const told: string[] = [];
+    turnFor = (named) => {
+      told.push(named.id);
+      return says(JSON.stringify({ text: ` ${named.id} wrote this. ` }), named);
+    };
+    const { texts, missing } = await ask([HIGH, LOW]);
+    expect(told.sort()).toEqual(["small", "strong"]);
+    expect(new Set(asked.map(({ text }) => text)).size).toBe(1);
+    expect(asked[0]?.text).toContain("Two people at a locked door.");
+    expect(missing).toEqual([]);
+    expect(texts).toHaveLength(2);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        { model: HIGH, text: "strong wrote this." },
+        { model: LOW, text: "small wrote this." },
+      ]),
+    );
+    expect(picked).toBeNull();
+    expect(story.book(PROJECT).suggestions).toEqual([]);
+  });
+
+  it("never shows a stand-in's words under a model's name, and says who is missing", async () => {
+    turnFor = () => says(JSON.stringify({ text: "Words." }), HIGH);
+    expect(await ask([HIGH, LOW])).toEqual({
+      texts: [{ model: HIGH, text: "Words." }],
+      missing: [{ model: LOW, failed: "model-gone" }],
+    });
+    ready = ["strong"];
+    turnFor = () => says("no JSON");
+    expect(await ask([HIGH, LOW])).toEqual({
+      texts: [],
+      missing: [
+        { model: HIGH, failed: "unreadable" },
+        { model: LOW, failed: "model-gone" },
+      ],
+    });
+  });
+
+  it("puts the texts in an order that says nothing about who wrote them", async () => {
+    turnFor = (named) => says(JSON.stringify({ text: named.id }), named);
+    const firsts = new Set<string | undefined>();
+    for (let round = 0; round < 60; round += 1)
+      firsts.add((await ask([HIGH, LOW])).texts[0]?.model.id);
+    expect(firsts).toEqual(new Set(["strong", "small"]));
   });
 });
 

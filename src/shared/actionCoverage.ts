@@ -626,6 +626,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Asks the writing model what one page's words hold to keep true or to find, as suggestions the person answers on the Story screen",
   ],
+  "inf:story:taste": [
+    "window",
+    "Asks the models the person ticked for the same short moment, so they can pick a writing voice without the names; nothing is set",
+  ],
   "inf:story:writer:set": [
     "window",
     "The person's pick of whose voice helps write their story, made in Settings while they compare models",

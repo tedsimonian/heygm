@@ -956,6 +956,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
       check: (pageId) => invoke("inf:story:check", pageId),
       sort: (pageId) => invoke("inf:story:sort", pageId),
+      taste: (ask) => invoke("inf:story:taste", ask),
       sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
       writer: () => invoke("inf:story:writer:get"),
       setWriter: (model) => invoke("inf:story:writer:set", model),

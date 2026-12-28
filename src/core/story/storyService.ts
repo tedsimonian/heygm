@@ -17,6 +17,8 @@ import {
   type StorySaved,
   type StoryShelf,
   type StorySorted,
+  type StoryTasteAsk,
+  type StoryTasted,
   type StoryToolId,
   type StoryWriteAsk,
   type StoryWritten,
@@ -240,6 +242,17 @@ export class StoryService {
     });
     changed();
     return { found: fresh.length };
+  }
+
+  /** The same moment from each model the person ticked, in an order that says nothing about who wrote it. */
+  async taste({ projectId, moment, models }: StoryTasteAsk): Promise<StoryTasted> {
+    this.projectOf(projectId);
+    return this.options.writer.taste({
+      story: this.approved(projectId),
+      moment,
+      models,
+      signal: new AbortController().signal,
+    });
   }
 
   /** How many approved pages a project has: what a brief says before a helper reads any. */

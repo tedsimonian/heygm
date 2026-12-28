@@ -34,12 +34,18 @@ import { SuggestionCard } from "./SuggestionCard";
 import { changeOutline, type Saves, SavesContext, saveAll } from "./saves";
 import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
+import { Taste } from "./Taste";
 import { toolWord, Ways } from "./Ways";
 import "../app/work/work.css";
 import "./story.css";
 
-/** What is open over the storyboard and the world: a page, a suggested new page, or the chapters. */
-type StoryPlace = { at: "page"; id: string } | { at: "suggestion"; id: string } | { at: "outline" };
+/** What is open over the storyboard and the world. */
+type StoryPlace =
+  | { at: "page"; id: string }
+  | { at: "suggestion"; id: string }
+  | { at: "outline" }
+  /** The blind test, with the page it was opened from. */
+  | { at: "taste"; from?: string | undefined };
 /** The page the whole story is written on, the list of pages, and the tools this game uses. */
 type View = "write" | "world" | StoryToolId;
 const viewOf = (kind: StoryPageKind): View => (kind === "scene" ? "scenes" : "world");
@@ -64,8 +70,11 @@ export function StoryScreen() {
   const asked = useStoryAsk((s) => s.asked);
   useEffect(() => {
     if (!asked) return;
-    setProjectId(asked.projectId);
-    setPlace({ at: "page", id: asked.pageId });
+    if (asked === "taste") setPlace({ at: "taste" });
+    else {
+      setProjectId(asked.projectId);
+      setPlace({ at: "page", id: asked.pageId });
+    }
     useStoryAsk.setState({ asked: null });
   }, [asked]);
   const [picked, setView] = useState<View | null>(null);
@@ -252,8 +261,10 @@ export function StoryScreen() {
     if (view === "scenes" || view === "world") setView(viewOf(draft.kind));
     open(null);
   };
+  const leaveTaste = (from: string | undefined) => open(from ? { at: "page", id: from } : null);
   goBack.current = place
     ? () => {
+        if (place.at === "taste") return leaveTaste(place.from);
         setView(back);
         void saveFirst().then(() => open(null));
       }
@@ -279,7 +290,15 @@ export function StoryScreen() {
           problems={problems.filter(({ pageId }) => pageId === page.id)}
         />
       }
-      help={<WriteHelp book={shown} page={page} writer={writer} saveFirst={saveFirst} />}
+      help={
+        <WriteHelp
+          book={shown}
+          page={page}
+          writer={writer}
+          saveFirst={saveFirst}
+          onTaste={() => open({ at: "taste", from: place?.at === "page" ? page.id : undefined })}
+        />
+      }
       more={
         <PageMore
           book={shown}
@@ -355,11 +374,13 @@ export function StoryScreen() {
             {place && shown ? (
               <div>
                 <Button variant="ghost" data-story-back="" onClick={() => goBack.current?.()}>
-                  {back === "scenes"
-                    ? m.storyBack()
-                    : back === "world"
-                      ? m.storyBackWorld()
-                      : m.storyBackPlain()}
+                  {place.at === "taste"
+                    ? m.storyBackPlain()
+                    : back === "scenes"
+                      ? m.storyBack()
+                      : back === "world"
+                        ? m.storyBackWorld()
+                        : m.storyBackPlain()}
                 </Button>
               </div>
             ) : (
@@ -475,6 +496,13 @@ export function StoryScreen() {
                     key={chosen}
                     book={shown}
                     problems={problems.filter(({ pageId }) => pageId === undefined)}
+                  />
+                ) : place?.at === "taste" ? (
+                  <Taste
+                    projectId={chosen}
+                    writer={writer}
+                    onPicked={setWriter}
+                    onDone={() => leaveTaste(place.from)}
                   />
                 ) : place ? null : choosing || (view !== "scenes" && view !== "world") ? (
                   drawView(shown)

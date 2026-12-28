@@ -7,7 +7,13 @@ import { emptyContent, type StoryContent } from "../../src/shared/story/types";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { readSavedData } from "./savedData";
-import { SORTED, storySorting } from "./scenarios/storyWriting";
+import {
+  SORTED,
+  storySorting,
+  storyTasting,
+  TASTERS,
+  tasterModels,
+} from "./scenarios/storyWriting";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 const PROJECT = "repo-ember";
@@ -439,6 +445,65 @@ test("an older story opens whole, and people can be made from nothing", async ()
       await press(m.storyRemoveNamed({ name: "Job" }));
       await expect(make).toBeDisabled();
     });
+  } finally {
+    await close();
+  }
+});
+
+/**
+ * A person picks the writing model by reading (docs/story.md, "The writing model").
+ *
+ * - Promised result: both texts show with no name in the window, the pick
+ *   names its writer and saves it, and "None of these" keeps the moment typed.
+ * - Data: a game with no story and two connected models.
+ * - Completion signal: the saved writing model, and its name in Help me write.
+ * - Platform prerequisites: none beyond the hermetic launcher.
+ * - Shared resources: none; its own userData and HOME.
+ */
+test("a blind test hides who wrote each text until one is picked", async () => {
+  test.setTimeout(120_000);
+  const userDataDir = emptyGame();
+  const { app, page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    modelsJson: tasterModels,
+    scenarios: [storyTasting],
+  });
+  const { screen, press, type, tab } = hands(page);
+  const taste = screen.locator("[data-story-taste]");
+  try {
+    await runFromSearch(app, page, "story.open");
+    await tab(m.storyToolWrite());
+    await press(m.storyWriteStart());
+    await press(m.storyWriteHelp());
+    await press(m.storyTasteOpen());
+    await expect(taste.getByRole("checkbox", { checked: true })).toHaveCount(TASTERS.length);
+    await type(m.storyTasteMoment(), SAID.met);
+    await press(m.storyTasteGo());
+
+    const texts = taste.getByRole("article");
+    await expect(texts).toHaveCount(TASTERS.length);
+    await expect(texts.first().getByRole("button")).toBeFocused();
+    const seen = await screen.innerHTML();
+    for (const { id } of TASTERS) expect(seen).not.toContain(id);
+
+    await press(m.storyTasteNone());
+    await expect(taste.getByLabel(m.storyTasteMoment(), { exact: true })).toHaveValue(SAID.met);
+    await press(m.storyTasteGo());
+    const [, second] = TASTERS;
+    const liked = texts.filter({ hasText: second.text });
+    await pressKey(liked.getByRole("button"), "Enter");
+    await expect(taste.getByRole("status")).toContainText(m.storyTastePicked({ model: second.id }));
+    await expect(liked).toContainText(second.id);
+    await expect(liked).toContainText(m.storyTasteYours());
+    await expect(screen.getByRole("button", { name: m.storyDone(), exact: true })).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    await press(m.storyWriteHelp());
+    await expect(screen).toContainText(m.storyWriterNow({ model: second.id }));
+    await press(m.storyTasteOpen());
+    await page.keyboard.press("Escape");
+    await expect(taste).toHaveCount(0);
   } finally {
     await close();
   }

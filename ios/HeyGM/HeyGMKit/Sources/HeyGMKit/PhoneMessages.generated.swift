@@ -10650,6 +10650,25 @@ public enum PhoneMessages {
     public static func `storySuggestionUseHint`() -> String { PhoneWords.format("storySuggestionUseHint", []) }
     public static func `storySuggestions`() -> String { PhoneWords.format("storySuggestions", []) }
     public static func `storySynopsis`() -> String { PhoneWords.format("storySynopsis", []) }
+    public static func `storyTasteAgain`() -> String { PhoneWords.format("storyTasteAgain", []) }
+    public static func `storyTasteBody`() -> String { PhoneWords.format("storyTasteBody", []) }
+    public static func `storyTasteCost`() -> String { PhoneWords.format("storyTasteCost", []) }
+    public static func `storyTasteExample`() -> String { PhoneWords.format("storyTasteExample", []) }
+    public static func `storyTasteFew`() -> String { PhoneWords.format("storyTasteFew", []) }
+    public static func `storyTasteGo`() -> String { PhoneWords.format("storyTasteGo", []) }
+    public static func `storyTasteLike`() -> String { PhoneWords.format("storyTasteLike", []) }
+    public static func `storyTasteMissing`(`model`: String, `why`: String) -> String { PhoneWords.format("storyTasteMissing", [`model`, `why`]) }
+    public static func `storyTasteMoment`() -> String { PhoneWords.format("storyTasteMoment", []) }
+    public static func `storyTasteNone`() -> String { PhoneWords.format("storyTasteNone", []) }
+    public static func `storyTasteOnce`() -> String { PhoneWords.format("storyTasteOnce", []) }
+    public static func `storyTasteOne`() -> String { PhoneWords.format("storyTasteOne", []) }
+    public static func `storyTasteOpen`() -> String { PhoneWords.format("storyTasteOpen", []) }
+    public static func `storyTastePicked`(`model`: String) -> String { PhoneWords.format("storyTastePicked", [`model`]) }
+    public static func `storyTasteText`(`number`: String) -> String { PhoneWords.format("storyTasteText", [`number`]) }
+    public static func `storyTasteTick`(`least`: String, `most`: String) -> String { PhoneWords.format("storyTasteTick", [`least`, `most`]) }
+    public static func `storyTasteTitle`() -> String { PhoneWords.format("storyTasteTitle", []) }
+    public static func `storyTasteWho`() -> String { PhoneWords.format("storyTasteWho", []) }
+    public static func `storyTasteYours`() -> String { PhoneWords.format("storyTasteYours", []) }
     public static func `storyThen`() -> String { PhoneWords.format("storyThen", []) }
     public static func `storyTitle`() -> String { PhoneWords.format("storyTitle", []) }
     public static func `storyToolFinds`() -> String { PhoneWords.format("storyToolFinds", []) }
@@ -22033,6 +22052,25 @@ extension PhoneWords {
         "storySuggestionUseHint": [],
         "storySuggestions": [],
         "storySynopsis": [],
+        "storyTasteAgain": [],
+        "storyTasteBody": [],
+        "storyTasteCost": [],
+        "storyTasteExample": [],
+        "storyTasteFew": [],
+        "storyTasteGo": [],
+        "storyTasteLike": [],
+        "storyTasteMissing": ["model", "why"],
+        "storyTasteMoment": [],
+        "storyTasteNone": [],
+        "storyTasteOnce": [],
+        "storyTasteOne": [],
+        "storyTasteOpen": [],
+        "storyTastePicked": ["model"],
+        "storyTasteText": ["number"],
+        "storyTasteTick": ["least", "most"],
+        "storyTasteTitle": [],
+        "storyTasteWho": [],
+        "storyTasteYours": [],
         "storyThen": [],
         "storyTitle": [],
         "storyToolFinds": [],
