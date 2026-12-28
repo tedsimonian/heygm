@@ -30,4 +30,17 @@ grep -q arm64 "$PICTURES/chips.txt" && grep -q x86_64 "$PICTURES/chips.txt"
 # What macOS says of an app from the internet: refused until the person allows it.
 spctl --assess --type execute --verbose "$APP" 2>&1 | tee "$PICTURES/gatekeeper.txt" || true
 
+# GitHub's Mac starts with a screen the window fills, where Maximize has nothing to do.
+swift - <<'SWIFT'
+import CoreGraphics
+let screen = CGMainDisplayID()
+let modes = (CGDisplayCopyAllDisplayModes(screen, nil) as! [CGDisplayMode]).filter { $0.isUsableForDesktopGUI() }
+let largest = modes.max { $0.width * $0.height < $1.width * $1.height }!
+var change: CGDisplayConfigRef?
+CGBeginDisplayConfiguration(&change)
+CGConfigureDisplayWithDisplayMode(change, screen, largest, nil)
+CGCompleteDisplayConfiguration(change, .forSession)
+print("The screen is \(CGDisplayPixelsWide(screen)) by \(CGDisplayPixelsHigh(screen)).")
+SWIFT
+
 node "$(dirname "$0")/check-mac-window.ts" "$APP/Contents/MacOS/HeyGM" "$PICTURES"

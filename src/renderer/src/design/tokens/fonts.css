@@ -232,6 +232,7 @@
    when its upstream font has them, then "HeyGM Signs" (Inter, and Noto Sans
    Symbols 2 and Noto Sans Math for what Inter lacks), which every type token
    names after its face, so no sign falls to whichever font a computer has.
+   Its files share one weight range, since a browser reads only the closest range of a family.
    Cut by Google Fonts: the css2 URL above with `&text=` and these signs. */
 @font-face {
   font-family: "Onest";
@@ -271,7 +272,7 @@
 @font-face {
   font-family: "HeyGM Signs";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
   src: url(../assets/fonts/heygm-signs-shapes.woff2) format("woff2");
   unicode-range: U+241B, U+2610, U+2611, U+2731;
@@ -279,7 +280,7 @@
 @font-face {
   font-family: "HeyGM Signs";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
   src: url(../assets/fonts/heygm-signs-dots.woff2) format("woff2");
   unicode-range: U+22EF;

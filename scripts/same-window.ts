@@ -1,7 +1,8 @@
 /**
  * Compares what the app drew on Linux, Windows and a Mac
  * (tests/e2e/same-window.spec.ts, docs/testing/same-window.md) and fails on
- * any difference but the ones named in ALLOWED.
+ * any difference. What a system itself decides is evened out before, in the
+ * spec's `drawn`.
  *
  * usage: same-window.ts <folder>, holding same-window-linux, -windows and -mac
  */
@@ -62,6 +63,6 @@ for (const system of ["windows", "mac"]) {
     }
   }
 }
-for (const [line, where] of found) console.log(`${line} (${where.length}: ${where[0]})`);
+for (const [line, where] of found) console.log(`${line} (${where.length}: ${where.slice(0, 3).join(", ")})`);
 console.log(`${screens.length} screens on each system, ${found.size} differences.`);
 if (found.size > 0) process.exitCode = 1;

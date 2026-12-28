@@ -12,8 +12,13 @@ HeyGM looks and moves the same on Linux, Windows and a Mac.
 A part may stand up to one pixel away, since systems round letters differently.
 The pictures are for a person to look at and are not compared by pixel, because each system smooths letters its own way.
 
-The few differences the systems need are named, each with its reason, in `ALLOWED` in the script.
-A new entry needs a reason that the system itself forces; a view that looks better on one system is not one.
+What a system or a computer itself decides is evened out while a screen is read:
+the names of keys (⌘ or Ctrl),
+the computer's name,
+folders,
+and the parts hidden at the top of `drawn` in the spec,
+each with its reason.
+Add to them only what the system itself forces; a view that looks better on one system is not one.
 
 To run the first half on one computer, name a folder:
 
