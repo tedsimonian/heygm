@@ -42,7 +42,6 @@ import { COMPUTER, hereAs } from "../../src/shared/deviceNames";
 import { type DeviceView, PAIRING_LINK_PREFIX, sharedVersion } from "../../src/shared/devices";
 import { feedLineFrom } from "../../src/shared/feed";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { RETURN_CONTROL_LABEL, TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices, selectDevice } from "./deviceFixtures";
@@ -812,7 +811,7 @@ test("a Mac that controls another takes over a task's browser there and types in
     });
 
     await test.step("Take control hands the page to this Mac, and what it types reaches the page there", async () => {
-      await view.getByRole("button", { name: TAKE_CONTROL_LABEL }).click();
+      await view.getByRole("button", { name: m.cardPageTake() }).click();
       await expect(view).toHaveAttribute("data-browser-state", "captain");
       await expect
         .poll(async () => (await detail())?.browser)
@@ -828,7 +827,7 @@ test("a Mac that controls another takes over a task's browser there and types in
       // Only a sign-in request opens the kept profile (INF-4585), so no rule for later tasks is asked.
       await expect(view.locator("[data-browser-sharing]")).toBeVisible();
       await expect(view.locator("[data-browser-rule]")).toHaveCount(0);
-      await view.getByRole("button", { name: RETURN_CONTROL_LABEL }).click();
+      await view.getByRole("button", { name: m.cardPageGive() }).click();
       await expect.poll(async () => (await detail())?.browser).toMatchObject({ returned: true });
       const returned = (await detail())?.browser;
       expect(returned).not.toMatchObject({ control: "captain" });
@@ -840,7 +839,7 @@ test("a Mac that controls another takes over a task's browser there and types in
     await test.step("while that Mac is out of reach, Take control is marked off with the reason", async () => {
       await pro.close();
       await expect(topLine(page)).toHaveAttribute("data-remote-control", "closed");
-      const take = view.getByRole("button", { name: TAKE_CONTROL_LABEL });
+      const take = view.getByRole("button", { name: m.cardPageTake() });
       await expect(take).toBeDisabled();
       await expect(take).toHaveAttribute(
         "aria-description",

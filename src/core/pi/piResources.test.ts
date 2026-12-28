@@ -500,7 +500,8 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     // FI3-542: the habits are the project's own words. No persona is told to
     // write in an outside standard, and none carries a word list for it.
     const habits = [
-      "A card sentence holds one fact in at most 25 words.",
+      "a title of at most 8 everyday words, then sentences of at most 12",
+      "A fold's sentence holds one fact in at most 25 words.",
       "One thing keeps one name, and takes its full name wherever two things share a number",
       "A sentence names who or what did the work",
       "Speak literally, without figures of speech.",

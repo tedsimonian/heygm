@@ -1,4 +1,5 @@
 import type { CardAnswer } from "@shared/cards";
+import type { FramePart } from "@shared/plugins/bridge";
 import { useEffect } from "react";
 import type { FrameController } from "../plugins/frames/frameController";
 
@@ -32,6 +33,11 @@ export function showPageInBodies(cardId: string, page: number | "all", focus: bo
     if (focus) frameRef.current?.focus({ preventScroll: true });
     controllerRef.current?.page(page, focus);
   }
+}
+
+/** Shows one tab of the card's long body in every body on screen. */
+export function showPartInBodies(cardId: string, part: FramePart): void {
+  for (const { controllerRef } of shown.get(cardId) ?? []) controllerRef.current?.part(part);
 }
 
 export function useDraftFill(

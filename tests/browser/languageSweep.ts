@@ -41,6 +41,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
   for (const node of root.querySelectorAll(
     [
       "[data-card-title]",
+      // The reasons a helper gave for a risk rating.
+      "[data-risk-band] li",
+      "[data-advanced-risks] .why",
       "[data-card-meta]",
       "[data-last-turn-words]",
       "[data-last-turn] .status",

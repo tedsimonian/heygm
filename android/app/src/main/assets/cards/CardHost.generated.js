@@ -26026,6 +26026,568 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The active ${provider} account was removed, so this work is waiting:`;
   }
+  function cardAdvanced() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معلومات متقدمة`;
+      case "cs":
+        return `Pokročilé informace`;
+      case "de":
+        return `Erweiterte Infos`;
+      case "es":
+        return `Información avanzada`;
+      case "fr":
+        return `Informations avancées`;
+      case "ja":
+        return `詳細情報`;
+      case "ko":
+        return `고급 정보`;
+      case "pl":
+        return `Informacje zaawansowane`;
+      case "pt-BR":
+        return `Informações avançadas`;
+      case "ru":
+        return `Подробности для опытных`;
+      case "vi":
+        return `Thông tin nâng cao`;
+      case "zh-Hans":
+        return `高级信息`;
+      case "zh-Hant":
+        return `進階資訊`;
+      case "en-XA":
+        return `[Åðṽáñçéð îñƒöŕɱáţîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advanced information‬`;
+    }
+    return `Advanced information`;
+  }
+  function cardAdvancedAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الذكاء الاصطناعي والتكلفة`;
+      case "cs":
+        return `AI a cena`;
+      case "de":
+        return `KI und Kosten`;
+      case "es":
+        return `IA y coste`;
+      case "fr":
+        return `IA et coût`;
+      case "ja":
+        return `AIと費用`;
+      case "ko":
+        return `AI와 비용`;
+      case "pl":
+        return `AI i koszt`;
+      case "pt-BR":
+        return `IA e custo`;
+      case "ru":
+        return `ИИ и цена`;
+      case "vi":
+        return `AI và chi phí`;
+      case "zh-Hans":
+        return `AI 与费用`;
+      case "zh-Hant":
+        return `AI 與費用`;
+      case "en-XA":
+        return `[ÅÎ áñð çöšţ ~~~~]`;
+      case "ar-XB":
+        return `‮AI and cost‬`;
+    }
+    return `AI and cost`;
+  }
+  function cardAdvancedAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما طلبته`;
+      case "cs":
+        return `Co jsi chtěl/a`;
+      case "de":
+        return `Dein Wunsch`;
+      case "es":
+        return `Lo que pediste`;
+      case "fr":
+        return `Ta demande`;
+      case "ja":
+        return `あなたのお願い`;
+      case "ko":
+        return `내가 부탁한 것`;
+      case "pl":
+        return `Twoja prośba`;
+      case "pt-BR":
+        return `O que você pediu`;
+      case "ru":
+        return `Твоя просьба`;
+      case "vi":
+        return `Bạn đã nhờ`;
+      case "zh-Hans":
+        return `你的要求`;
+      case "zh-Hant":
+        return `你的要求`;
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ášķéð ~~~~~]`;
+      case "ar-XB":
+        return `‮What you asked‬`;
+    }
+    return `What you asked`;
+  }
+  function cardAdvancedClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "cs":
+        return `Zavřít`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function cardAdvancedCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة`;
+      case "cs":
+        return `Kopie`;
+      case "de":
+        return `Kopie`;
+      case "es":
+        return `Copia`;
+      case "fr":
+        return `Copie`;
+      case "ja":
+        return `コピー`;
+      case "ko":
+        return `사본`;
+      case "pl":
+        return `Kopia`;
+      case "pt-BR":
+        return `Cópia`;
+      case "ru":
+        return `Копия`;
+      case "vi":
+        return `Bản sao`;
+      case "zh-Hans":
+        return `副本`;
+      case "zh-Hant":
+        return `副本`;
+      case "en-XA":
+        return `[Çöþý ~~]`;
+      case "ar-XB":
+        return `‮Copy‬`;
+    }
+    return `Copy`;
+  }
+  function cardAdvancedCopyGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك`;
+      case "cs":
+        return `Vaše hra`;
+      case "de":
+        return `Dein Spiel`;
+      case "es":
+        return `Tu juego`;
+      case "fr":
+        return `Votre jeu`;
+      case "ja":
+        return `あなたのゲーム`;
+      case "ko":
+        return `내 게임`;
+      case "pl":
+        return `Twoja gra`;
+      case "pt-BR":
+        return `Seu jogo`;
+      case "ru":
+        return `Ваша игра`;
+      case "vi":
+        return `Trò chơi của bạn`;
+      case "zh-Hans":
+        return `你的游戏`;
+      case "zh-Hant":
+        return `你的遊戲`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮Your game‬`;
+    }
+    return `Your game`;
+  }
+  function cardAdvancedCopyName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم النسخة:`;
+      case "cs":
+        return `Název kopie:`;
+      case "de":
+        return `Name der Kopie:`;
+      case "es":
+        return `Nombre de la copia:`;
+      case "fr":
+        return `Nom de la copie :`;
+      case "ja":
+        return `コピーの名前:`;
+      case "ko":
+        return `사본 이름:`;
+      case "pl":
+        return `Nazwa kopii:`;
+      case "pt-BR":
+        return `Nome da cópia:`;
+      case "ru":
+        return `Имя копии:`;
+      case "vi":
+        return `Tên bản sao:`;
+      case "zh-Hans":
+        return `副本名称:`;
+      case "zh-Hant":
+        return `副本名稱:`;
+      case "en-XA":
+        return `[Ñáɱé öƒ ţĥé çöþý: ~~~~~~]`;
+      case "ar-XB":
+        return `‮Name of the copy:‬`;
+    }
+    return `Name of the copy:`;
+  }
+  function cardAdvancedCopyOf(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة ${helper}`;
+      case "cs":
+        return `Kopie: ${helper}`;
+      case "de":
+        return `Kopie: ${helper}`;
+      case "es":
+        return `Copia: ${helper}`;
+      case "fr":
+        return `Copie : ${helper}`;
+      case "ja":
+        return `${helper}のコピー`;
+      case "ko":
+        return `${helper}의 사본`;
+      case "pl":
+        return `Kopia: ${helper}`;
+      case "pt-BR":
+        return `Cópia: ${helper}`;
+      case "ru":
+        return `Копия: ${helper}`;
+      case "vi":
+        return `Bản sao: ${helper}`;
+      case "zh-Hans":
+        return `${helper}的副本`;
+      case "zh-Hant":
+        return `${helper}的副本`;
+      case "en-XA":
+        return `[${helper}'š çöþý ~~~]`;
+      case "ar-XB":
+        return `${helper}‮'s copy‬`;
+    }
+    return `${helper}'s copy`;
+  }
+  function cardAdvancedCopySafe() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك آمنة: يجري العمل في نسخة.`;
+      case "cs":
+        return `Vaše hra je v bezpečí: pracuje se na kopii.`;
+      case "de":
+        return `Dein Spiel ist sicher: Gearbeitet wird in einer Kopie.`;
+      case "es":
+        return `Tu juego está a salvo: el trabajo se hace en una copia.`;
+      case "fr":
+        return `Votre jeu est en sécurité : le travail se fait dans une copie.`;
+      case "ja":
+        return `ゲームは安全です。作業はコピーで行われます。`;
+      case "ko":
+        return `게임은 안전합니다. 작업은 사본에서 이루어집니다.`;
+      case "pl":
+        return `Twoja gra jest bezpieczna: praca odbywa się na kopii.`;
+      case "pt-BR":
+        return `Seu jogo está seguro: o trabalho acontece em uma cópia.`;
+      case "ru":
+        return `Ваша игра в безопасности: работа идёт в копии.`;
+      case "vi":
+        return `Trò chơi của bạn an toàn: công việc diễn ra trên bản sao.`;
+      case "zh-Hans":
+        return `你的游戏很安全:工作在副本中进行。`;
+      case "zh-Hant":
+        return `你的遊戲很安全:工作在副本中進行。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé îš šáƒé: ţĥé ŵöŕķ ĥáþþéñš îñ á çöþý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game is safe: the work happens in a copy.‬`;
+    }
+    return `Your game is safe: the work happens in a copy.`;
+  }
+  function cardAdvancedDid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما تم`;
+      case "cs":
+        return `Co se udělalo`;
+      case "de":
+        return `Was passiert ist`;
+      case "es":
+        return `Qué hizo`;
+      case "fr":
+        return `Ce qui a été fait`;
+      case "ja":
+        return `したこと`;
+      case "ko":
+        return `한 일`;
+      case "pl":
+        return `Co zrobiono`;
+      case "pt-BR":
+        return `O que fez`;
+      case "ru":
+        return `Что сделано`;
+      case "vi":
+        return `Đã làm gì`;
+      case "zh-Hans":
+        return `做了什么`;
+      case "zh-Hant":
+        return `做了什麼`;
+      case "en-XA":
+        return `[Ŵĥáţ îţ ðîð ~~~~]`;
+      case "ar-XB":
+        return `‮What it did‬`;
+    }
+    return `What it did`;
+  }
+  function cardAdvancedMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النص الكامل`;
+      case "cs":
+        return `Celý text`;
+      case "de":
+        return `Alles lesen`;
+      case "es":
+        return `La versión larga`;
+      case "fr":
+        return `La version longue`;
+      case "ja":
+        return `くわしい説明`;
+      case "ko":
+        return `자세한 설명`;
+      case "pl":
+        return `Pełna wersja`;
+      case "pt-BR":
+        return `A versão completa`;
+      case "ru":
+        return `Полностью`;
+      case "vi":
+        return `Bản đầy đủ`;
+      case "zh-Hans":
+        return `完整说明`;
+      case "zh-Hant":
+        return `完整說明`;
+      case "en-XA":
+        return `[Ţĥé ļöñĝ ṽéŕšîöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮The long version‬`;
+    }
+    return `The long version`;
+  }
+  function cardAdvancedReading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ القراءة…`;
+      case "cs":
+        return `Načítání…`;
+      case "de":
+        return `Wird gelesen …`;
+      case "es":
+        return `Leyendo…`;
+      case "fr":
+        return `Lecture…`;
+      case "ja":
+        return `読み込み中…`;
+      case "ko":
+        return `읽는 중…`;
+      case "pl":
+        return `Wczytywanie…`;
+      case "pt-BR":
+        return `Lendo…`;
+      case "ru":
+        return `Чтение…`;
+      case "vi":
+        return `Đang đọc…`;
+      case "zh-Hans":
+        return `正在读取…`;
+      case "zh-Hant":
+        return `正在讀取…`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Reading…‬`;
+    }
+    return `Reading…`;
+  }
+  function cardAdvancedRisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطر`;
+      case "cs":
+        return `Riziko`;
+      case "de":
+        return `Risiko`;
+      case "es":
+        return `Riesgo`;
+      case "fr":
+        return `Risque`;
+      case "ja":
+        return `リスク`;
+      case "ko":
+        return `위험`;
+      case "pl":
+        return `Ryzyko`;
+      case "pt-BR":
+        return `Risco`;
+      case "ru":
+        return `Риск`;
+      case "vi":
+        return `Rủi ro`;
+      case "zh-Hans":
+        return `风险`;
+      case "zh-Hant":
+        return `風險`;
+      case "en-XA":
+        return `[Ŕîšķ ~~]`;
+      case "ar-XB":
+        return `‮Risk‬`;
+    }
+    return `Risk`;
+  }
+  function cardAdvancedThinking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرض كل ما يكتبه المساعد`;
+      case "cs":
+        return `Ukázat vše, co pomocník píše`;
+      case "de":
+        return `Alles zeigen, was der Helfer schreibt`;
+      case "es":
+        return `Mostrar todo lo que escribe el ayudante`;
+      case "fr":
+        return `Voir tout ce que l’assistant écrit`;
+      case "ja":
+        return `ヘルパーが書いた内容をすべて見る`;
+      case "ko":
+        return `도우미가 쓴 내용 모두 보기`;
+      case "pl":
+        return `Pokaż wszystko, co pisze pomocnik`;
+      case "pt-BR":
+        return `Mostrar tudo o que o ajudante escreve`;
+      case "ru":
+        return `Показать всё, что пишет помощник`;
+      case "vi":
+        return `Xem mọi thứ trợ thủ viết`;
+      case "zh-Hans":
+        return `查看助手写的所有内容`;
+      case "zh-Hant":
+        return `查看助手寫的所有內容`;
+      case "en-XA":
+        return `[Šĥöŵ éṽéŕýţĥîñĝ ţĥé ĥéļþéŕ ŵŕîţéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show everything the helper writes‬`;
+    }
+    return `Show everything the helper writes`;
+  }
+  function cardAdvancedThinkingOf(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرض كل ما يكتبه ${helper}`;
+      case "cs":
+        return `Ukázat vše, co píše ${helper}`;
+      case "de":
+        return `Alles zeigen, was ${helper} schreibt`;
+      case "es":
+        return `Mostrar todo lo que escribe ${helper}`;
+      case "fr":
+        return `Voir tout ce que ${helper} écrit`;
+      case "ja":
+        return `${helper}が書いた内容をすべて見る`;
+      case "ko":
+        return `${helper}가 쓴 내용 모두 보기`;
+      case "pl":
+        return `Pokaż wszystko, co pisze ${helper}`;
+      case "pt-BR":
+        return `Mostrar tudo o que ${helper} escreve`;
+      case "ru":
+        return `Показать всё, что пишет ${helper}`;
+      case "vi":
+        return `Xem mọi thứ ${helper} viết`;
+      case "zh-Hans":
+        return `查看${helper}写的所有内容`;
+      case "zh-Hant":
+        return `查看${helper}寫的所有內容`;
+      case "en-XA":
+        return `[Šĥöŵ éṽéŕýţĥîñĝ ţĥé ${helper} ŵŕîţéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show everything the ‬${helper}‮ writes‬`;
+    }
+    return `Show everything the ${helper} writes`;
+  }
+  function cardAdvancedUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة هذا الآن.`;
+      case "cs":
+        return `Teď se to nepodařilo načíst.`;
+      case "de":
+        return `Das ließ sich gerade nicht lesen.`;
+      case "es":
+        return `No se pudo leer ahora.`;
+      case "fr":
+        return `Lecture impossible pour le moment.`;
+      case "ja":
+        return `今は読み込めませんでした。`;
+      case "ko":
+        return `지금은 읽을 수 없습니다.`;
+      case "pl":
+        return `Nie udało się tego teraz odczytać.`;
+      case "pt-BR":
+        return `Não foi possível ler isto agora.`;
+      case "ru":
+        return `Сейчас не удалось прочитать.`;
+      case "vi":
+        return `Hiện không đọc được.`;
+      case "zh-Hans":
+        return `暂时无法读取。`;
+      case "zh-Hant":
+        return `暫時無法讀取。`;
+      case "en-XA":
+        return `[Ţĥîš çöûļð ñöţ ƀé ŕéáð ĵûšţ ñöŵ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This could not be read just now.‬`;
+    }
+    return `This could not be read just now.`;
+  }
   function cardAfterMergeDoerCrewmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -28987,11 +29549,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `HeyGM 已封鎖 ${site}，它是瀏覽器所在電腦上的程式。交還控制後，助手可以讓頁面連到它。`;
       case "en-XA":
-        return `[ĤéýĜṀ ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ. Ŕéţûŕñ çöñţŕöļ, áñð ţĥé ĥéļþéŕ çáñ ļéţ ţĥé þáĝé ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ ƀļöçķéð ${site}, á þŕöĝŕáɱ öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ. Ĝîṽé ţĥé þáĝé ƀáçķ, áñð ţĥé ĥéļþéŕ çáñ ļéţ ţĥé þáĝé ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM blocked ‬${site}‮, a program on the browser's computer. Return control, and the helper can let the page reach it.‬`;
+        return `‮HeyGM blocked ‬${site}‮, a program on the browser's computer. Give the page back, and the helper can let the page reach it.‬`;
     }
-    return `HeyGM blocked ${site}, a program on the browser's computer. Return control, and the helper can let the page reach it.`;
+    return `HeyGM blocked ${site}, a program on the browser's computer. Give the page back, and the helper can let the page reach it.`;
   }
   function cardBrowserBlockedPolicy(input2) {
     const site = input2.site;
@@ -29065,42 +29627,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM blocked ${site}, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.`;
   }
-  function cardBrowserCannotSeeNamed(input2) {
-    const helper = input2.helper;
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يرى ${helper} هذه الصفحة.`;
-      case "cs":
-        return `Tuto stránku nevidí ${helper}.`;
-      case "de":
-        return `Der ${helper} sieht diese Seite nicht.`;
-      case "es":
-        return `El ${helper} no ve esta página.`;
-      case "fr":
-        return `Le ${helper} ne voit pas cette page.`;
-      case "ja":
-        return `${helper}にはこのページが見えません。`;
-      case "ko":
-        return `이 페이지는 ${helper}에게 보이지 않아요.`;
-      case "pl":
-        return `Tej strony nie widzi ${helper}.`;
-      case "pt-BR":
-        return `O ${helper} não vê esta página.`;
-      case "ru":
-        return `Эту страницу не видит ${helper}.`;
-      case "vi":
-        return `${helper} không thể thấy trang này.`;
-      case "zh-Hans":
-        return `${helper}看不到此网页。`;
-      case "zh-Hant":
-        return `${helper}看不到這個網頁。`;
-      case "en-XA":
-        return `[Ţĥé ${helper} çáññöţ šéé ţĥîš þáĝé. ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The ‬${helper}‮ cannot see this page.‬`;
-    }
-    return `The ${helper} cannot see this page.`;
-  }
   function cardBrowserControlName(input2) {
     const action = input2.action;
     const holder = input2.holder;
@@ -29172,41 +29698,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Copy page address‬`;
     }
     return `Copy page address`;
-  }
-  function cardBrowserCrewmateCannotSee() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يرى المساعد هذه الصفحة.`;
-      case "cs":
-        return `Pomocník tuto stránku nevidí.`;
-      case "de":
-        return `Der Helfer sieht diese Seite nicht.`;
-      case "es":
-        return `El ayudante no ve esta página.`;
-      case "fr":
-        return `L’assistant ne voit pas cette page.`;
-      case "ja":
-        return `ヘルパーにはこのページが見えません。`;
-      case "ko":
-        return `도우미는 이 페이지를 볼 수 없어요.`;
-      case "pl":
-        return `Pomocnik nie widzi tej strony.`;
-      case "pt-BR":
-        return `O ajudante não vê esta página.`;
-      case "ru":
-        return `Помощник не видит эту страницу.`;
-      case "vi":
-        return `Trợ thủ không thể thấy trang này.`;
-      case "zh-Hans":
-        return `助手看不到此网页。`;
-      case "zh-Hant":
-        return `助手看不到這個網頁。`;
-      case "en-XA":
-        return `[Ţĥé ĥéļþéŕ çáññöţ šéé ţĥîš þáĝé. ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The helper cannot see this page.‬`;
-    }
-    return `The helper cannot see this page.`;
   }
   function cardBrowserDialogAnswer() {
     switch (currentLanguage()) {
@@ -30034,11 +30525,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。`;
       case "en-XA":
-        return `[Ĝööĝļé ŕéƒûšéš šîĝñ-îñ îñ ƀŕöŵšéŕš ƀûîļţ îñţö áþþš. Îñšţáļļ Ĝööĝļé Çĥŕöɱé öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ, ţĥéñ ŕéţûŕñ çöñţŕöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ŕéƒûšéš šîĝñ-îñ îñ ƀŕöŵšéŕš ƀûîļţ îñţö áþþš. Îñšţáļļ Ĝööĝļé Çĥŕöɱé öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ, ţĥéñ ĝîṽé ţĥé þáĝé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.‬`;
+        return `‮Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then give the page back.‬`;
     }
-    return `Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.`;
+    return `Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then give the page back.`;
   }
   function cardBrowserHandFailed(input2) {
     const place2 = input2.place;
@@ -30075,77 +30566,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${place2}‮ could not hand the browser over right now.‬`;
     }
     return `${place2} could not hand the browser over right now.`;
-  }
-  function cardBrowserHidePage() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إخفاء هذه الصفحة عن المساعد · لصفحة تعرض مفتاحًا أو رمزًا جديدًا`;
-      case "cs":
-        return `Skrýt tuto stránku před pomocníkem · pro stránku, která ukazuje nový klíč nebo kód`;
-      case "de":
-        return `Diese Seite vor dem Helfer verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt`;
-      case "es":
-        return `Ocultar esta página al ayudante · para una página que muestra una clave o un código nuevos`;
-      case "fr":
-        return `Masquer cette page à l’assistant · pour une page qui affiche une nouvelle clé ou un nouveau code`;
-      case "ja":
-        return `このページをヘルパーに見せない · 新しいキーやコードが表示されているページ向け`;
-      case "ko":
-        return `도우미에게 이 페이지 숨기기 · 새 키나 코드가 표시된 페이지용`;
-      case "pl":
-        return `Ukryj tę stronę przed pomocnikiem · dla strony, która pokazuje nowy klucz lub kod`;
-      case "pt-BR":
-        return `Ocultar esta página do ajudante · para uma página que mostra uma chave ou um código novo`;
-      case "ru":
-        return `Скрыть эту страницу от помощника · для страницы, где показан новый ключ или код`;
-      case "vi":
-        return `Ẩn trang này với trợ thủ · dành cho trang hiển thị khóa hoặc mã mới`;
-      case "zh-Hans":
-        return `对助手隐藏此网页 · 适用于显示新密钥或新代码的网页`;
-      case "zh-Hant":
-        return `對助手隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁`;
-      case "en-XA":
-        return `[Ĥîðé ţĥîš þáĝé ƒŕöɱ ţĥé ĥéļþéŕ · ƒöŕ á þáĝé ţĥáţ šĥöŵš á ñéŵ ķéý öŕ çöðé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Hide this page from the helper · for a page that shows a new key or code‬`;
-    }
-    return `Hide this page from the helper · for a page that shows a new key or code`;
-  }
-  function cardBrowserHidePageNamed(input2) {
-    const helper = input2.helper;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إخفاء هذه الصفحة عن ${helper} · لصفحة تعرض مفتاحًا أو رمزًا جديدًا`;
-      case "cs":
-        return `Skrýt tuto stránku, ať ji nevidí ${helper} · pro stránku, která ukazuje nový klíč nebo kód`;
-      case "de":
-        return `Diese Seite vor dem ${helper} verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt`;
-      case "es":
-        return `Ocultar esta página al ${helper} · para una página que muestra una clave o un código nuevos`;
-      case "fr":
-        return `Masquer cette page au ${helper} · pour une page qui affiche une nouvelle clé ou un nouveau code`;
-      case "ja":
-        return `このページを${helper}に見せない · 新しいキーやコードが表示されているページ向け`;
-      case "ko":
-        return `${helper}에게 이 페이지 숨기기 · 새 키나 코드가 표시된 페이지용`;
-      case "pl":
-        return `Ukryj tę stronę, żeby nie widział jej ${helper} · dla strony, która pokazuje nowy klucz lub kod`;
-      case "pt-BR":
-        return `Ocultar esta página do ${helper} · para uma página que mostra uma chave ou um código novo`;
-      case "ru":
-        return `Скрыть эту страницу, чтобы её не видел ${helper} · для страницы, где показан новый ключ или код`;
-      case "vi":
-        return `Ẩn trang này với ${helper} · dành cho trang hiển thị khóa hoặc mã mới`;
-      case "zh-Hans":
-        return `对${helper}隐藏此网页 · 适用于显示新密钥或新代码的网页`;
-      case "zh-Hant":
-        return `對${helper}隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁`;
-      case "en-XA":
-        return `[Ĥîðé ţĥîš þáĝé ƒŕöɱ ţĥé ${helper} · ƒöŕ á þáĝé ţĥáţ šĥöŵš á ñéŵ ķéý öŕ çöðé ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Hide this page from the ‬${helper}‮ · for a page that shows a new key or code‬`;
-    }
-    return `Hide this page from the ${helper} · for a page that shows a new key or code`;
   }
   function cardBrowserHttpUpdate() {
     switch (currentLanguage()) {
@@ -31199,11 +31619,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你交還控制前，${site} 可以連到 ${port}。請在頁面上重新開始登入。`;
       case "en-XA":
-        return `[${site} ɱáý ŕéáçĥ ${port} ûñţîļ ýöû ŕéţûŕñ çöñţŕöļ. Šţáŕţ ţĥé šîĝñ-îñ áĝáîñ öñ ţĥé þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${site} ɱáý ŕéáçĥ ${port} ûñţîļ ýöû ĝîṽé ţĥé þáĝé ƀáçķ. Šţáŕţ ţĥé šîĝñ-îñ áĝáîñ öñ ţĥé þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${site}‮ may reach ‬${port}‮ until you return control. Start the sign-in again on the page.‬`;
+        return `${site}‮ may reach ‬${port}‮ until you give the page back. Start the sign-in again on the page.‬`;
     }
-    return `${site} may reach ${port} until you return control. Start the sign-in again on the page.`;
+    return `${site} may reach ${port} until you give the page back. Start the sign-in again on the page.`;
   }
   function cardBrowserReachApp(input2) {
     const app = input2.app;
@@ -31448,11 +31868,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `欄位中的文字太長，無法在交還控制時一起送出。請先縮短。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕðš îñ ţĥé ƒîéļð áŕé ţöö ļöñĝ ţö ĝö ŵîţĥ Ŕéţûŕñ çöñţŕöļ. Šĥöŕţéñ ţĥéɱ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕðš îñ ţĥé ƒîéļð áŕé ţöö ļöñĝ ţö šéñð ŵĥéñ ýöû ĝîṽé ţĥé þáĝé ƀáçķ. Šĥöŕţéñ ţĥéɱ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The words in the field are too long to go with Return control. Shorten them first.‬`;
+        return `‮The words in the field are too long to send when you give the page back. Shorten them first.‬`;
     }
-    return `The words in the field are too long to go with Return control. Shorten them first.`;
+    return `The words in the field are too long to send when you give the page back. Shorten them first.`;
   }
   function cardBrowserSignInChanged() {
     switch (currentLanguage()) {
@@ -31483,11 +31903,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這張卡片提供的登入已與目前頁面不符。請取得控制權自行登入，或讓助手重新詢問。`;
       case "en-XA":
-        return `[Ţĥé šîĝñ-îñ ţĥîš çáŕð öƒƒéŕéð ñö ļöñĝéŕ ɱáţçĥéš ţĥé þáĝé. Ţáķé çöñţŕöļ ţö šîĝñ îñ ýöûŕšéļƒ, öŕ ĥáṽé ţĥé ĥéļþéŕ ášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šîĝñ-îñ ţĥîš çáŕð öƒƒéŕéð ñö ļöñĝéŕ ɱáţçĥéš ţĥé þáĝé. Ûšé ţĥé þáĝé ýöûŕšéļƒ ţö šîĝñ îñ, öŕ ĥáṽé ţĥé ĥéļþéŕ ášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The sign-in this card offered no longer matches the page. Take control to sign in yourself, or have the helper ask again.‬`;
+        return `‮The sign-in this card offered no longer matches the page. Use the page yourself to sign in, or have the helper ask again.‬`;
     }
-    return `The sign-in this card offered no longer matches the page. Take control to sign in yourself, or have the helper ask again.`;
+    return `The sign-in this card offered no longer matches the page. Use the page yourself to sign in, or have the helper ask again.`;
   }
   function cardBrowserStop() {
     switch (currentLanguage()) {
@@ -43098,6 +43518,643 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Describe my own…`;
   }
+  function cardPageCannotSee(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع ${helper} رؤية هذه الصفحة الآن.`;
+      case "cs":
+        return `${helper} teď tuto stránku nevidí.`;
+      case "de":
+        return `Der ${helper} sieht diese Seite gerade nicht.`;
+      case "es":
+        return `El ${helper} no ve esta página ahora.`;
+      case "fr":
+        return `Le ${helper} ne voit pas cette page pour l’instant.`;
+      case "ja":
+        return `今、${helper}にはこのページが見えません。`;
+      case "ko":
+        return `지금은 ${helper}님에게 이 페이지가 보이지 않습니다.`;
+      case "pl":
+        return `${helper} nie widzi teraz tej strony.`;
+      case "pt-BR":
+        return `O ${helper} não vê esta página agora.`;
+      case "ru":
+        return `${helper} сейчас не видит эту страницу.`;
+      case "vi":
+        return `${helper} hiện không thấy trang này.`;
+      case "zh-Hans":
+        return `${helper}现在看不到此页面。`;
+      case "zh-Hant":
+        return `${helper}現在看不到此頁面。`;
+      case "en-XA":
+        return `[Ţĥé ${helper} çáññöţ šéé ţĥîš þáĝé ñöŵ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ cannot see this page now.‬`;
+    }
+    return `The ${helper} cannot see this page now.`;
+  }
+  function cardPageClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلق الصفحة`;
+      case "cs":
+        return `Zavřít stránku`;
+      case "de":
+        return `Seite schließen`;
+      case "es":
+        return `Cerrar la página`;
+      case "fr":
+        return `Fermer la page`;
+      case "ja":
+        return `ページを閉じる`;
+      case "ko":
+        return `페이지 닫기`;
+      case "pl":
+        return `Zamknij stronę`;
+      case "pt-BR":
+        return `Fechar a página`;
+      case "ru":
+        return `Закрыть страницу`;
+      case "vi":
+        return `Đóng trang`;
+      case "zh-Hans":
+        return `关闭页面`;
+      case "zh-Hant":
+        return `關閉頁面`;
+      case "en-XA":
+        return `[Çļöšé ţĥé þáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Close the page‬`;
+    }
+    return `Close the page`;
+  }
+  function cardPageGive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعدها`;
+      case "cs":
+        return `Vrátit`;
+      case "de":
+        return `Zurückgeben`;
+      case "es":
+        return `Devolverla`;
+      case "fr":
+        return `La rendre`;
+      case "ja":
+        return `返す`;
+      case "ko":
+        return `돌려주기`;
+      case "pl":
+        return `Oddaj`;
+      case "pt-BR":
+        return `Devolver`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Trả lại`;
+      case "zh-Hans":
+        return `还回去`;
+      case "zh-Hant":
+        return `還回去`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Give it back‬`;
+    }
+    return `Give it back`;
+  }
+  function cardPageGiveNotice(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد أن تعيدها، يستطيع ${helper} قراءة هذه الصفحة واستخدامها، ومعها الصفحات التي سجلت الدخول إليها.`;
+      case "cs":
+        return `Až ji vrátíš, ${helper} může tuto stránku číst a používat, i stránky, kde máš přihlášení.`;
+      case "de":
+        return `Nach dem Zurückgeben kann der ${helper} diese Seite lesen und benutzen, auch Seiten mit deiner Anmeldung.`;
+      case "es":
+        return `Cuando la devuelvas, el ${helper} podrá leer y usar esta página, y las páginas donde iniciaste sesión.`;
+      case "fr":
+        return `Une fois rendue, le ${helper} peut lire et utiliser cette page, et les pages où tu t’es connecté.`;
+      case "ja":
+        return `返すと、${helper}はこのページと、あなたがサインインしたページを読んで使えます。`;
+      case "ko":
+        return `돌려주면 ${helper}도 이 페이지와 로그인한 페이지를 읽고 쓸 수 있습니다.`;
+      case "pl":
+        return `Gdy ją oddasz, ${helper} może czytać tę stronę i jej używać, także stron, na których jesteś po zalogowaniu.`;
+      case "pt-BR":
+        return `Depois que você devolver, o ${helper} pode ler e usar esta página e as páginas em que você entrou.`;
+      case "ru":
+        return `Когда вы её вернёте, ${helper} сможет читать эту страницу и пользоваться ею, а также страницами, где вы вошли.`;
+      case "vi":
+        return `Khi bạn trả lại, ${helper} có thể đọc và dùng trang này, cả những trang bạn đã đăng nhập.`;
+      case "zh-Hans":
+        return `还回去后，${helper}可以查看和使用此页面，以及你已登录的页面。`;
+      case "zh-Hant":
+        return `還回去後，${helper}可以查看和使用此頁面，以及你已登入的頁面。`;
+      case "en-XA":
+        return `[Öñçé ýöû ĝîṽé îţ ƀáçķ, ţĥé ${helper} çáñ ŕéáð áñð ûšé ţĥîš þáĝé, áñð þáĝéš ýöû šîĝñéð îñ ţö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Once you give it back, the ‬${helper}‮ can read and use this page, and pages you signed in to.‬`;
+    }
+    return `Once you give it back, the ${helper} can read and use this page, and pages you signed in to.`;
+  }
+  function cardPageHide(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أخفِ هذه الصفحة عن ${helper} · لصفحة تعرض مفتاحًا أو رمزًا جديدًا`;
+      case "cs":
+        return `Skrýt tuto stránku, ať ji ${helper} nevidí · pro stránku s novým klíčem nebo kódem`;
+      case "de":
+        return `Diese Seite vor dem ${helper} verbergen · für eine Seite mit einem neuen Schlüssel oder Code`;
+      case "es":
+        return `Ocultar esta página al ${helper} · para una página que muestra una clave o un código nuevo`;
+      case "fr":
+        return `Cacher cette page au ${helper} · pour une page qui montre une nouvelle clé ou un nouveau code`;
+      case "ja":
+        return `このページを${helper}に見せない · 新しいキーやコードが出るページ用`;
+      case "ko":
+        return `${helper}님에게 이 페이지 숨기기 · 새 키나 코드가 보이는 페이지용`;
+      case "pl":
+        return `Ukryj tę stronę, aby ${helper} jej nie widział · dla strony z nowym kluczem lub kodem`;
+      case "pt-BR":
+        return `Ocultar esta página do ${helper} · para uma página que mostra uma chave ou um código novo`;
+      case "ru":
+        return `Скрыть страницу, чтобы ${helper} её не видел · для страницы с новым ключом или кодом`;
+      case "vi":
+        return `Ẩn trang này với ${helper} · cho trang hiện khóa hoặc mã mới`;
+      case "zh-Hans":
+        return `对${helper}隐藏此页面 · 用于显示新密钥或代码的页面`;
+      case "zh-Hant":
+        return `對${helper}隱藏此頁面 · 用於顯示新金鑰或代碼的頁面`;
+      case "en-XA":
+        return `[Ĥîðé ţĥîš þáĝé ƒŕöɱ ţĥé ${helper} · ƒöŕ á þáĝé ţĥáţ šĥöŵš á ñéŵ ķéý öŕ çöðé ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hide this page from the ‬${helper}‮ · for a page that shows a new key or code‬`;
+    }
+    return `Hide this page from the ${helper} · for a page that shows a new key or code`;
+  }
+  function cardPageStoppedGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت هذه الصفحة عن العمل.`;
+      case "cs":
+        return `Tato stránka přestala fungovat.`;
+      case "de":
+        return `Diese Seite funktioniert nicht mehr.`;
+      case "es":
+        return `Esta página dejó de funcionar.`;
+      case "fr":
+        return `Cette page ne marche plus.`;
+      case "ja":
+        return `このページは動かなくなりました。`;
+      case "ko":
+        return `이 페이지가 작동을 멈췄습니다.`;
+      case "pl":
+        return `Ta strona przestała działać.`;
+      case "pt-BR":
+        return `Esta página parou de funcionar.`;
+      case "ru":
+        return `Страница перестала работать.`;
+      case "vi":
+        return `Trang này đã ngừng hoạt động.`;
+      case "zh-Hans":
+        return `此页面停止工作了。`;
+      case "zh-Hant":
+        return `此頁面停止運作了。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé šţöþþéð ŵöŕķîñĝ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page stopped working.‬`;
+    }
+    return `This page stopped working.`;
+  }
+  function cardPageStoppedHelper(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلق ${helper} هذه الصفحة.`;
+      case "cs":
+        return `${helper} tuto stránku zavřel.`;
+      case "de":
+        return `Der ${helper} hat diese Seite geschlossen.`;
+      case "es":
+        return `El ${helper} cerró esta página.`;
+      case "fr":
+        return `Le ${helper} a fermé cette page.`;
+      case "ja":
+        return `${helper}がこのページを閉じました。`;
+      case "ko":
+        return `${helper}님이 이 페이지를 닫았습니다.`;
+      case "pl":
+        return `${helper} zamknął tę stronę.`;
+      case "pt-BR":
+        return `O ${helper} fechou esta página.`;
+      case "ru":
+        return `${helper} закрыл эту страницу.`;
+      case "vi":
+        return `${helper} đã đóng trang này.`;
+      case "zh-Hans":
+        return `${helper}关闭了此页面。`;
+      case "zh-Hant":
+        return `${helper}關閉了此頁面。`;
+      case "en-XA":
+        return `[Ţĥé ${helper} çļöšéð ţĥîš þáĝé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ closed this page.‬`;
+    }
+    return `The ${helper} closed this page.`;
+  }
+  function cardPageStoppedIdle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت هذه الصفحة لأن أحدًا لم يستخدمها لمدة 30 دقيقة.`;
+      case "cs":
+        return `Stránka se zavřela, 30 minut ji nikdo nepoužil.`;
+      case "de":
+        return `Diese Seite wurde geschlossen, weil sie 30 Minuten niemand benutzt hat.`;
+      case "es":
+        return `Esta página se cerró porque nadie la usó en 30 minutos.`;
+      case "fr":
+        return `Cette page s’est fermée, car personne ne l’a utilisée pendant 30 minutes.`;
+      case "ja":
+        return `30分間だれも使わなかったので、このページは閉じました。`;
+      case "ko":
+        return `30분 동안 아무도 쓰지 않아 이 페이지가 닫혔습니다.`;
+      case "pl":
+        return `Ta strona się zamknęła, bo nikt jej nie używał przez 30 minut.`;
+      case "pt-BR":
+        return `Esta página fechou porque ninguém a usou por 30 minutos.`;
+      case "ru":
+        return `Страница закрылась: 30 минут ею никто не пользовался.`;
+      case "vi":
+        return `Trang này đã đóng vì 30 phút không ai dùng.`;
+      case "zh-Hans":
+        return `此页面已关闭，因为 30 分钟没有人使用。`;
+      case "zh-Hant":
+        return `此頁面已關閉，因為 30 分鐘沒有人使用。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé çļöšéð ƀéçáûšé ñö öñé ûšéð îţ ƒöŕ 30 ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page closed because no one used it for 30 minutes.‬`;
+    }
+    return `This page closed because no one used it for 30 minutes.`;
+  }
+  function cardPageStoppedKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبقى عمليات تسجيل الدخول التي طُلبت منك. لم يُحفظ أي شيء آخر.`;
+      case "cs":
+        return `Přihlášení, o která tě požádal, zůstávají. Nic dalšího se neuložilo.`;
+      case "de":
+        return `Anmeldungen, um die du gebeten wurdest, bleiben. Sonst wurde nichts behalten.`;
+      case "es":
+        return `Se quedan los inicios de sesión que te pidieron. No se guardó nada más.`;
+      case "fr":
+        return `Les connexions qu’on t’a demandées restent. Rien d’autre n’est gardé.`;
+      case "ja":
+        return `頼まれてしたサインインは残ります。ほかには何も残していません。`;
+      case "ko":
+        return `요청받아 한 로그인은 남습니다. 다른 것은 보관하지 않았습니다.`;
+      case "pl":
+        return `Logowania, o które cię poproszono, zostają. Nic więcej nie zachowano.`;
+      case "pt-BR":
+        return `Os logins que pediram a você ficam. Nada mais foi guardado.`;
+      case "ru":
+        return `Входы, о которых вас просили, остаются. Больше ничего не сохранено.`;
+      case "vi":
+        return `Các lần đăng nhập được yêu cầu vẫn còn. Không giữ gì khác.`;
+      case "zh-Hans":
+        return `应请求完成的登录会保留。其他内容都没有保留。`;
+      case "zh-Hant":
+        return `應要求完成的登入會保留。其他內容都沒有保留。`;
+      case "en-XA":
+        return `[Šîĝñ-îñš ýöû ŵéŕé ášķéð ƒöŕ šţáý. Ñöţĥîñĝ éļšé ŵáš ķéþţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign-ins you were asked for stay. Nothing else was kept.‬`;
+    }
+    return `Sign-ins you were asked for stay. Nothing else was kept.`;
+  }
+  function cardPageStoppedRecord() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صورها موجودة في سجل المهمة.`;
+      case "cs":
+        return `Její obrázky jsou v záznamu úkolu.`;
+      case "de":
+        return `Ihre Bilder stehen im Protokoll der Aufgabe.`;
+      case "es":
+        return `Sus imágenes se guardan con el trabajo.`;
+      case "fr":
+        return `Ses images sont gardées avec la tâche.`;
+      case "ja":
+        return `画像はジョブと一緒に残しています。`;
+      case "ko":
+        return `그림은 작업과 함께 보관됩니다.`;
+      case "pl":
+        return `Jej obrazy są zachowane przy zadaniu.`;
+      case "pt-BR":
+        return `As imagens ficam guardadas com o trabalho.`;
+      case "ru":
+        return `Её картинки хранятся вместе с задачей.`;
+      case "vi":
+        return `Hình của trang được giữ cùng công việc.`;
+      case "zh-Hans":
+        return `页面的图片与任务一起保留。`;
+      case "zh-Hant":
+        return `頁面的圖片與任務一起保留。`;
+      case "en-XA":
+        return `[Îţš þîçţûŕéš áŕé ķéþţ ŵîţĥ ţĥé ĵöƀ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its pictures are kept with the job.‬`;
+    }
+    return `Its pictures are kept with the job.`;
+  }
+  function cardPageStoppedTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت هذه الصفحة عند انتهاء المهمة.`;
+      case "cs":
+        return `Stránka se zavřela s koncem úkolu.`;
+      case "de":
+        return `Diese Seite wurde mit dem Ende der Aufgabe geschlossen.`;
+      case "es":
+        return `Esta página se cerró al terminar el trabajo.`;
+      case "fr":
+        return `Cette page s’est fermée à la fin de la tâche.`;
+      case "ja":
+        return `ジョブが終わったので、このページは閉じました。`;
+      case "ko":
+        return `작업이 끝나 이 페이지가 닫혔습니다.`;
+      case "pl":
+        return `Ta strona zamknęła się, gdy zadanie się skończyło.`;
+      case "pt-BR":
+        return `Esta página fechou quando o trabalho terminou.`;
+      case "ru":
+        return `Страница закрылась, когда задача закончилась.`;
+      case "vi":
+        return `Trang này đã đóng khi công việc kết thúc.`;
+      case "zh-Hans":
+        return `任务结束时，此页面已关闭。`;
+      case "zh-Hant":
+        return `任務結束時，此頁面已關閉。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé çļöšéð ŵĥéñ ţĥé ĵöƀ éñðéð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page closed when the job ended.‬`;
+    }
+    return `This page closed when the job ended.`;
+  }
+  function cardPageStoppedYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لقد أغلقت هذه الصفحة.`;
+      case "cs":
+        return `Tuto stránku máš zavřenou.`;
+      case "de":
+        return `Du hast diese Seite geschlossen.`;
+      case "es":
+        return `Cerraste esta página.`;
+      case "fr":
+        return `Tu as fermé cette page.`;
+      case "ja":
+        return `あなたがこのページを閉じました。`;
+      case "ko":
+        return `이 페이지를 닫았습니다.`;
+      case "pl":
+        return `Ta strona jest zamknięta przez ciebie.`;
+      case "pt-BR":
+        return `Você fechou esta página.`;
+      case "ru":
+        return `Вы закрыли эту страницу.`;
+      case "vi":
+        return `Bạn đã đóng trang này.`;
+      case "zh-Hans":
+        return `你关闭了此页面。`;
+      case "zh-Hant":
+        return `你關閉了此頁面。`;
+      case "en-XA":
+        return `[Ýöû çļöšéð ţĥîš þáĝé. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮You closed this page.‬`;
+    }
+    return `You closed this page.`;
+  }
+  function cardPageTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سأستخدمها بنفسي`;
+      case "cs":
+        return `Použiju ji sám za sebe`;
+      case "de":
+        return `Selbst benutzen`;
+      case "es":
+        return `La uso yo`;
+      case "fr":
+        return `Je l’utilise moi-même`;
+      case "ja":
+        return `自分で使う`;
+      case "ko":
+        return `내가 직접 쓰기`;
+      case "pl":
+        return `Użyję jej osobiście`;
+      case "pt-BR":
+        return `Eu mesmo uso`;
+      case "ru":
+        return `Воспользуюсь сам`;
+      case "vi":
+        return `Tự tôi dùng`;
+      case "zh-Hans":
+        return `我自己来用`;
+      case "zh-Hant":
+        return `我自己來用`;
+      case "en-XA":
+        return `[Ûšé îţ ɱýšéļƒ ~~~~~]`;
+      case "ar-XB":
+        return `‮Use it myself‬`;
+    }
+    return `Use it myself`;
+  }
+  function cardPageWhoHelper(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${helper} يستخدم هذه الصفحة`;
+      case "cs":
+        return `${helper} teď používá tuto stránku`;
+      case "de":
+        return `der ${helper} benutzt diese Seite`;
+      case "es":
+        return `el ${helper} está usando esta página`;
+      case "fr":
+        return `le ${helper} utilise cette page`;
+      case "ja":
+        return `${helper}がこのページを使っています`;
+      case "ko":
+        return `${helper}님이 이 페이지를 쓰는 중`;
+      case "pl":
+        return `${helper} używa tej strony`;
+      case "pt-BR":
+        return `o ${helper} está usando esta página`;
+      case "ru":
+        return `${helper} пользуется этой страницей`;
+      case "vi":
+        return `${helper} đang dùng trang này`;
+      case "zh-Hans":
+        return `${helper}正在使用此页面`;
+      case "zh-Hant":
+        return `${helper}正在使用此頁面`;
+      case "en-XA":
+        return `[ţĥé ${helper} îš ûšîñĝ ţĥîš þáĝé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the ‬${helper}‮ is using this page‬`;
+    }
+    return `the ${helper} is using this page`;
+  }
+  function cardPageWhoNobody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يستخدم هذه الصفحة`;
+      case "cs":
+        return `tuto stránku teď nikdo nepoužívá`;
+      case "de":
+        return `niemand benutzt diese Seite`;
+      case "es":
+        return `nadie está usando esta página`;
+      case "fr":
+        return `personne n’utilise cette page`;
+      case "ja":
+        return `このページは今だれも使っていません`;
+      case "ko":
+        return `아무도 이 페이지를 쓰지 않음`;
+      case "pl":
+        return `nikt nie używa tej strony`;
+      case "pt-BR":
+        return `ninguém está usando esta página`;
+      case "ru":
+        return `этой страницей никто не пользуется`;
+      case "vi":
+        return `không ai đang dùng trang này`;
+      case "zh-Hans":
+        return `没有人在使用此页面`;
+      case "zh-Hant":
+        return `沒有人在使用此頁面`;
+      case "en-XA":
+        return `[ñö öñé îš ûšîñĝ ţĥîš þáĝé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no one is using this page‬`;
+    }
+    return `no one is using this page`;
+  }
+  function cardPageWhoTaking(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${helper} ينهي خطوة أخيرة…`;
+      case "cs":
+        return `${helper} dokončuje poslední krok…`;
+      case "de":
+        return `der ${helper} macht noch einen Schritt fertig…`;
+      case "es":
+        return `el ${helper} termina un último paso…`;
+      case "fr":
+        return `le ${helper} finit une dernière étape…`;
+      case "ja":
+        return `${helper}が最後の手順を終えています…`;
+      case "ko":
+        return `${helper}님이 마지막 단계를 끝내는 중…`;
+      case "pl":
+        return `${helper} kończy ostatni krok…`;
+      case "pt-BR":
+        return `o ${helper} está terminando um último passo…`;
+      case "ru":
+        return `${helper} заканчивает последний шаг…`;
+      case "vi":
+        return `${helper} đang làm nốt một bước…`;
+      case "zh-Hans":
+        return `${helper}正在完成最后一步…`;
+      case "zh-Hant":
+        return `${helper}正在完成最後一步…`;
+      case "en-XA":
+        return `[ţĥé ${helper} ƒîñîšĥéš öñé ļášţ šţéþ… ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the ‬${helper}‮ finishes one last step…‬`;
+    }
+    return `the ${helper} finishes one last step…`;
+  }
+  function cardPageWhoWaiting(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${helper} ينتظرك هنا`;
+      case "cs":
+        return `${helper} tu na tebe čeká`;
+      case "de":
+        return `der ${helper} wartet hier auf dich`;
+      case "es":
+        return `el ${helper} te espera aquí`;
+      case "fr":
+        return `le ${helper} t’attend ici`;
+      case "ja":
+        return `${helper}がここであなたを待っています`;
+      case "ko":
+        return `${helper}님이 여기서 기다리는 중`;
+      case "pl":
+        return `${helper} czeka tu na ciebie`;
+      case "pt-BR":
+        return `o ${helper} espera por você aqui`;
+      case "ru":
+        return `${helper} ждёт вас здесь`;
+      case "vi":
+        return `${helper} đang đợi bạn ở đây`;
+      case "zh-Hans":
+        return `${helper}在这里等你`;
+      case "zh-Hant":
+        return `${helper}在這裡等你`;
+      case "en-XA":
+        return `[ţĥé ${helper} ŵáîţš ƒöŕ ýöû ĥéŕé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the ‬${helper}‮ waits for you here‬`;
+    }
+    return `the ${helper} waits for you here`;
+  }
+  function cardPageWhoYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت تستخدم هذه الصفحة`;
+      case "cs":
+        return `tuto stránku používáš ty`;
+      case "de":
+        return `du benutzt diese Seite`;
+      case "es":
+        return `tú estás usando esta página`;
+      case "fr":
+        return `tu utilises cette page`;
+      case "ja":
+        return `あなたがこのページを使っています`;
+      case "ko":
+        return `내가 이 페이지를 쓰는 중`;
+      case "pl":
+        return `ty używasz tej strony`;
+      case "pt-BR":
+        return `você está usando esta página`;
+      case "ru":
+        return `вы пользуетесь этой страницей`;
+      case "vi":
+        return `bạn đang dùng trang này`;
+      case "zh-Hans":
+        return `你正在使用此页面`;
+      case "zh-Hant":
+        return `你正在使用此頁面`;
+      case "en-XA":
+        return `[ýöû áŕé ûšîñĝ ţĥîš þáĝé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you are using this page‬`;
+    }
+    return `you are using this page`;
+  }
   function cardPagesAbout(input2) {
     const question = input2.question;
     switch (currentLanguage()) {
@@ -43591,6 +44648,182 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Use this one‬`;
     }
     return `Use this one`;
+  }
+  function cardPartAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسئلة`;
+      case "cs":
+        return `Otázky`;
+      case "de":
+        return `Fragen`;
+      case "es":
+        return `Preguntas`;
+      case "fr":
+        return `Questions`;
+      case "ja":
+        return `質問`;
+      case "ko":
+        return `질문`;
+      case "pl":
+        return `Pytania`;
+      case "pt-BR":
+        return `Perguntas`;
+      case "ru":
+        return `Вопросы`;
+      case "vi":
+        return `Câu hỏi`;
+      case "zh-Hans":
+        return `问题`;
+      case "zh-Hant":
+        return `問題`;
+      case "en-XA":
+        return `[Ǫûéšţîöñš ~~~]`;
+      case "ar-XB":
+        return `‮Questions‬`;
+    }
+    return `Questions`;
+  }
+  function cardPartAskLeft(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسئلة (بقي ${count})`;
+      case "cs":
+        return `Otázky (zbývá ${count})`;
+      case "de":
+        return `Fragen (${count} offen)`;
+      case "es":
+        return `Preguntas (faltan ${count})`;
+      case "fr":
+        return `Questions (reste ${count})`;
+      case "ja":
+        return `質問（残り${count}）`;
+      case "ko":
+        return `질문(${count}개 남음)`;
+      case "pl":
+        return `Pytania (zostało ${count})`;
+      case "pt-BR":
+        return `Perguntas (faltam ${count})`;
+      case "ru":
+        return `Вопросы (осталось ${count})`;
+      case "vi":
+        return `Câu hỏi (còn ${count})`;
+      case "zh-Hans":
+        return `问题（还剩 ${count} 个）`;
+      case "zh-Hant":
+        return `問題（還剩 ${count} 個）`;
+      case "en-XA":
+        return `[Ǫûéšţîöñš (${count} ļéƒţ) ~~~~~~]`;
+      case "ar-XB":
+        return `‮Questions (‬${count}‮ left)‬`;
+    }
+    return `Questions (${count} left)`;
+  }
+  function cardPartToAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى الأسئلة`;
+      case "cs":
+        return `K otázkám`;
+      case "de":
+        return `Zu den Fragen`;
+      case "es":
+        return `Ir a las preguntas`;
+      case "fr":
+        return `Aller aux questions`;
+      case "ja":
+        return `質問へ`;
+      case "ko":
+        return `질문으로 가기`;
+      case "pl":
+        return `Do pytań`;
+      case "pt-BR":
+        return `Ir para as perguntas`;
+      case "ru":
+        return `К вопросам`;
+      case "vi":
+        return `Đến phần câu hỏi`;
+      case "zh-Hans":
+        return `去回答问题`;
+      case "zh-Hant":
+        return `去回答問題`;
+      case "en-XA":
+        return `[Ĝö ţö ţĥé ǫûéšţîöñš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go to the questions‬`;
+    }
+    return `Go to the questions`;
+  }
+  function cardPartTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرّب`;
+      case "cs":
+        return `Vyzkoušej`;
+      case "de":
+        return `Ausprobieren`;
+      case "es":
+        return `Pruébalo`;
+      case "fr":
+        return `Essaie`;
+      case "ja":
+        return `試す`;
+      case "ko":
+        return `해 보기`;
+      case "pl":
+        return `Wypróbuj`;
+      case "pt-BR":
+        return `Experimentar`;
+      case "ru":
+        return `Попробовать`;
+      case "vi":
+        return `Dùng thử`;
+      case "zh-Hans":
+        return `试一试`;
+      case "zh-Hant":
+        return `試試看`;
+      case "en-XA":
+        return `[Ţŕý îţ ~~]`;
+      case "ar-XB":
+        return `‮Try it‬`;
+    }
+    return `Try it`;
+  }
+  function cardPartsLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجزاء البطاقة`;
+      case "cs":
+        return `Části karty`;
+      case "de":
+        return `Teile der Karte`;
+      case "es":
+        return `Partes de la tarjeta`;
+      case "fr":
+        return `Parties de la carte`;
+      case "ja":
+        return `カードの内容`;
+      case "ko":
+        return `카드의 부분`;
+      case "pl":
+        return `Części karty`;
+      case "pt-BR":
+        return `Partes do cartão`;
+      case "ru":
+        return `Части карточки`;
+      case "vi":
+        return `Các phần của thẻ`;
+      case "zh-Hans":
+        return `卡片的各部分`;
+      case "zh-Hant":
+        return `卡片的各部分`;
+      case "en-XA":
+        return `[Þáŕţš öƒ ţĥé çáŕð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Parts of the card‬`;
+    }
+    return `Parts of the card`;
   }
   function cardPastMark() {
     switch (currentLanguage()) {
@@ -50034,6 +51267,216 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show fewer`;
   }
+  function cardRiskConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التغيير فيه خطر. هل تريد إضافته؟`;
+      case "cs":
+        return `Tahle změna je riskantní. Přidat ji?`;
+      case "de":
+        return `Diese Änderung ist riskant. Trotzdem einbauen?`;
+      case "es":
+        return `Este cambio es arriesgado. ¿Lo quieres en tu juego?`;
+      case "fr":
+        return `Ce changement est risqué. Tu le veux dans ton jeu ?`;
+      case "ja":
+        return `この変更にはリスクがあります。ゲームに入れますか？`;
+      case "ko":
+        return `이 변경은 위험할 수 있어요. 게임에 넣을까요?`;
+      case "pl":
+        return `Ta zmiana jest ryzykowna. Dodać ją do gry?`;
+      case "pt-BR":
+        return `Esta mudança é arriscada. Quer colocar no seu jogo?`;
+      case "ru":
+        return `Это рискованное изменение. Добавить его в игру?`;
+      case "vi":
+        return `Thay đổi này có rủi ro. Bạn có muốn đưa vào game không?`;
+      case "zh-Hans":
+        return `这项改动有风险。要放进游戏吗？`;
+      case "zh-Hant":
+        return `這項改動有風險。要放進遊戲嗎？`;
+      case "en-XA":
+        return `[Ţĥîš çĥáñĝé îš ŕîšķý. Ðö ýöû ŵáñţ îţ îñ ýöûŕ ĝáɱé? ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This change is risky. Do you want it in your game?‬`;
+    }
+    return `This change is risky. Do you want it in your game?`;
+  }
+  function cardRiskConfirmYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضِفه على أي حال`;
+      case "cs":
+        return `Přesto přidat`;
+      case "de":
+        return `Trotzdem einbauen`;
+      case "es":
+        return `Añadirlo igualmente`;
+      case "fr":
+        return `L’ajouter quand même`;
+      case "ja":
+        return `それでも入れる`;
+      case "ko":
+        return `그래도 넣기`;
+      case "pl":
+        return `Dodaj mimo to`;
+      case "pt-BR":
+        return `Colocar mesmo assim`;
+      case "ru":
+        return `Всё равно добавить`;
+      case "vi":
+        return `Vẫn thêm vào`;
+      case "zh-Hans":
+        return `仍然加入`;
+      case "zh-Hant":
+        return `仍然加入`;
+      case "en-XA":
+        return `[Åðð îţ áñýŵáý ~~~~~]`;
+      case "ar-XB":
+        return `‮Add it anyway‬`;
+    }
+    return `Add it anyway`;
+  }
+  function cardRiskHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير عالي الخطورة`;
+      case "cs":
+        return `Velmi riziková změna`;
+      case "de":
+        return `Änderung mit hohem Risiko`;
+      case "es":
+        return `Cambio de alto riesgo`;
+      case "fr":
+        return `Changement à haut risque`;
+      case "ja":
+        return `リスクの高い変更`;
+      case "ko":
+        return `위험이 큰 변경`;
+      case "pl":
+        return `Zmiana wysokiego ryzyka`;
+      case "pt-BR":
+        return `Mudança de alto risco`;
+      case "ru":
+        return `Очень рискованное изменение`;
+      case "vi":
+        return `Thay đổi rủi ro cao`;
+      case "zh-Hans":
+        return `高风险改动`;
+      case "zh-Hant":
+        return `高風險改動`;
+      case "en-XA":
+        return `[Ĥîĝĥ ŕîšķ çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮High risk change‬`;
+    }
+    return `High risk change`;
+  }
+  function cardRiskIfWrong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إذا حدث خطأ`;
+      case "cs":
+        return `Když se to pokazí`;
+      case "de":
+        return `Wenn es schiefgeht`;
+      case "es":
+        return `Si sale mal`;
+      case "fr":
+        return `Si ça se passe mal`;
+      case "ja":
+        return `失敗した場合`;
+      case "ko":
+        return `잘못되면`;
+      case "pl":
+        return `Jeśli coś pójdzie nie tak`;
+      case "pt-BR":
+        return `Se der errado`;
+      case "ru":
+        return `Если что-то пойдёт не так`;
+      case "vi":
+        return `Nếu có sự cố`;
+      case "zh-Hans":
+        return `如果出错`;
+      case "zh-Hant":
+        return `如果出錯`;
+      case "en-XA":
+        return `[Îƒ îţ ĝöéš ŵŕöñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮If it goes wrong‬`;
+    }
+    return `If it goes wrong`;
+  }
+  function cardRiskMedium() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير فيه خطورة`;
+      case "cs":
+        return `Riziková změna`;
+      case "de":
+        return `Riskante Änderung`;
+      case "es":
+        return `Cambio arriesgado`;
+      case "fr":
+        return `Changement risqué`;
+      case "ja":
+        return `リスクのある変更`;
+      case "ko":
+        return `위험이 있는 변경`;
+      case "pl":
+        return `Ryzykowna zmiana`;
+      case "pt-BR":
+        return `Mudança arriscada`;
+      case "ru":
+        return `Рискованное изменение`;
+      case "vi":
+        return `Thay đổi có rủi ro`;
+      case "zh-Hans":
+        return `有风险的改动`;
+      case "zh-Hant":
+        return `有風險的改動`;
+      case "en-XA":
+        return `[Ŕîšķý çĥáñĝé ~~~~]`;
+      case "ar-XB":
+        return `‮Risky change‬`;
+    }
+    return `Risky change`;
+  }
+  function cardRiskSecondLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فكرة جيدة أن يراجعه مساعد آخر أولًا.`;
+      case "cs":
+        return `Je dobré, aby se na to nejdřív podíval druhý pomocník.`;
+      case "de":
+        return `Lass am besten zuerst einen zweiten Helfer draufschauen.`;
+      case "es":
+        return `Es buena idea que otro ayudante lo mire primero.`;
+      case "fr":
+        return `C’est une bonne idée qu’un autre assistant regarde d’abord.`;
+      case "ja":
+        return `先に別のヘルパーにも見てもらうと安心です。`;
+      case "ko":
+        return `다른 도우미가 먼저 살펴보는 것이 좋습니다.`;
+      case "pl":
+        return `Dobrze, by najpierw spojrzał na to drugi pomocnik.`;
+      case "pt-BR":
+        return `É uma boa ideia outro ajudante olhar primeiro.`;
+      case "ru":
+        return `Лучше, чтобы сначала посмотрел второй помощник.`;
+      case "vi":
+        return `Nên để một trợ thủ khác xem trước.`;
+      case "zh-Hans":
+        return `最好先让另一位助手看一看。`;
+      case "zh-Hant":
+        return `最好先讓另一位助手看一看。`;
+      case "en-XA":
+        return `[Îţ îš á ĝööð îðéá ţö ļéţ á šéçöñð ĥéļþéŕ ļööķ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is a good idea to let a second helper look first.‬`;
+    }
+    return `It is a good idea to let a second helper look first.`;
+  }
   function cardRunDecline() {
     switch (currentLanguage()) {
       case "ar":
@@ -55507,6 +56950,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Task card`;
   }
+  function cardTellerGm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدير اللعبة`;
+      case "cs":
+        return `Tvůj GM`;
+      case "de":
+        return `Dein GM`;
+      case "es":
+        return `Tu GM`;
+      case "fr":
+        return `Ton GM`;
+      case "ja":
+        return `あなたのGM`;
+      case "ko":
+        return `내 GM`;
+      case "pl":
+        return `Twój GM`;
+      case "pt-BR":
+        return `Seu GM`;
+      case "ru":
+        return `Твой GM`;
+      case "vi":
+        return `GM của bạn`;
+      case "zh-Hans":
+        return `你的 GM`;
+      case "zh-Hant":
+        return `你的 GM`;
+      case "en-XA":
+        return `[Ýöûŕ ĜṀ ~~~]`;
+      case "ar-XB":
+        return `‮Your GM‬`;
+    }
+    return `Your GM`;
+  }
   function cardTheirMergeRequest(input2) {
     const handle = input2.handle;
     switch (currentLanguage()) {
@@ -58444,6 +59922,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮cancel, escape, esc‬`;
     }
     return `cancel, escape, esc`;
+  }
+  function commandCardsAdvancedWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تفاصيل, نموذج, تكلفة, ملفات, خطر`;
+      case "cs":
+        return `podrobnosti, model, cena, soubory, riziko`;
+      case "de":
+        return `details, modell, kosten, dateien, risiko`;
+      case "es":
+        return `detalles, modelo, coste, archivos, riesgo`;
+      case "fr":
+        return `détails, modèle, coût, fichiers, risque`;
+      case "ja":
+        return `詳細, モデル, 費用, ファイル, リスク`;
+      case "ko":
+        return `자세히, 모델, 비용, 파일, 위험`;
+      case "pl":
+        return `szczegóły, model, koszt, pliki, ryzyko`;
+      case "pt-BR":
+        return `detalhes, modelo, custo, arquivos, risco`;
+      case "ru":
+        return `подробности, модель, стоимость, файлы, риск`;
+      case "vi":
+        return `chi tiết, mô hình, chi phí, tệp, rủi ro`;
+      case "zh-Hans":
+        return `详情, 模型, 费用, 文件, 风险`;
+      case "zh-Hant":
+        return `詳情, 模型, 費用, 檔案, 風險`;
+      case "en-XA":
+        return `[ðéţáîļš, ɱöðéļ, çöšţ, ƒîļéš, ŕîšķ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮details, model, cost, files, risk‬`;
+    }
+    return `details, model, cost, files, risk`;
   }
   function commandCardsChoice1() {
     switch (currentLanguage()) {
@@ -130971,6 +132484,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `levels guy`;
   }
+  function helperNamePlain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد`;
+      case "cs":
+        return `pomocník`;
+      case "de":
+        return `Helfer`;
+      case "es":
+        return `ayudante`;
+      case "fr":
+        return `assistant`;
+      case "ja":
+        return `ヘルパー`;
+      case "ko":
+        return `도우미`;
+      case "pl":
+        return `pomocnik`;
+      case "pt-BR":
+        return `ajudante`;
+      case "ru":
+        return `помощник`;
+      case "vi":
+        return `trợ thủ`;
+      case "zh-Hans":
+        return `助手`;
+      case "zh-Hant":
+        return `助手`;
+      case "en-XA":
+        return `[ĥéļþéŕ ~~]`;
+      case "ar-XB":
+        return `‮helper‬`;
+    }
+    return `helper`;
+  }
   function helperNameRandom() {
     switch (currentLanguage()) {
       case "ar":
@@ -142196,6 +143744,287 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮X app‬`;
     }
     return `X app`;
+  }
+  function jobSeePage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض صفحة الويب`;
+      case "cs":
+        return `Ukázat webovou stránku`;
+      case "de":
+        return `Webseite ansehen`;
+      case "es":
+        return `Ver la página web`;
+      case "fr":
+        return `Voir la page web`;
+      case "ja":
+        return `Webページを見る`;
+      case "ko":
+        return `웹 페이지 보기`;
+      case "pl":
+        return `Zobacz stronę`;
+      case "pt-BR":
+        return `Ver a página`;
+      case "ru":
+        return `Показать веб-страницу`;
+      case "vi":
+        return `Xem trang web`;
+      case "zh-Hans":
+        return `查看网页`;
+      case "zh-Hant":
+        return `查看網頁`;
+      case "en-XA":
+        return `[Šéé ţĥé ŵéƀ þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮See the web page‬`;
+    }
+    return `See the web page`;
+  }
+  function jobStepEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا جديد هنا بعد.`;
+      case "cs":
+        return `Zatím tu nic není.`;
+      case "de":
+        return `Hier ist noch nichts passiert.`;
+      case "es":
+        return `Aún no hay nada aquí.`;
+      case "fr":
+        return `Rien ici pour l’instant.`;
+      case "ja":
+        return `まだ何もありません。`;
+      case "ko":
+        return `아직 아무것도 없어요.`;
+      case "pl":
+        return `Jeszcze nic tu nie ma.`;
+      case "pt-BR":
+        return `Nada aqui ainda.`;
+      case "ru":
+        return `Здесь пока пусто.`;
+      case "vi":
+        return `Chưa có gì ở đây.`;
+      case "zh-Hans":
+        return `这里还没有内容。`;
+      case "zh-Hant":
+        return `這裡還沒有內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé ýéţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here yet.‬`;
+    }
+    return `Nothing here yet.`;
+  }
+  function jobStepLook() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألقِ نظرة`;
+      case "cs":
+        return `Podíváš se`;
+      case "de":
+        return `Du schaust es dir an`;
+      case "es":
+        return `Tú lo miras`;
+      case "fr":
+        return `Tu regardes`;
+      case "ja":
+        return `あなたが見る`;
+      case "ko":
+        return `직접 보기`;
+      case "pl":
+        return `Ty to oglądasz`;
+      case "pt-BR":
+        return `Você dá uma olhada`;
+      case "ru":
+        return `Ты смотришь`;
+      case "vi":
+        return `Bạn xem`;
+      case "zh-Hans":
+        return `你来看看`;
+      case "zh-Hant":
+        return `你來看看`;
+      case "en-XA":
+        return `[Ýöû ļööķ áţ îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮You look at it‬`;
+    }
+    return `You look at it`;
+  }
+  function jobStepNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الآن`;
+      case "cs":
+        return `teď`;
+      case "de":
+        return `jetzt`;
+      case "es":
+        return `ahora`;
+      case "fr":
+        return `maintenant`;
+      case "ja":
+        return `いま`;
+      case "ko":
+        return `지금`;
+      case "pl":
+        return `teraz`;
+      case "pt-BR":
+        return `agora`;
+      case "ru":
+        return `сейчас`;
+      case "vi":
+        return `bây giờ`;
+      case "zh-Hans":
+        return `现在`;
+      case "zh-Hant":
+        return `現在`;
+      case "en-XA":
+        return `[ñöŵ ~]`;
+      case "ar-XB":
+        return `‮now‬`;
+    }
+    return `now`;
+  }
+  function jobStepStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية`;
+      case "cs":
+        return `Začátek`;
+      case "de":
+        return `Losgelegt`;
+      case "es":
+        return `Empezar`;
+      case "fr":
+        return `On démarre`;
+      case "ja":
+        return `はじめる`;
+      case "ko":
+        return `시작하기`;
+      case "pl":
+        return `Start`;
+      case "pt-BR":
+        return `Começar`;
+      case "ru":
+        return `Начало`;
+      case "vi":
+        return `Bắt đầu`;
+      case "zh-Hans":
+        return `开始`;
+      case "zh-Hant":
+        return `開始`;
+      case "en-XA":
+        return `[Ĝéţ šţáŕţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Get started‬`;
+    }
+    return `Get started`;
+  }
+  function jobStepWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل`;
+      case "cs":
+        return `Práce`;
+      case "de":
+        return `Bauen`;
+      case "es":
+        return `Hacerlo`;
+      case "fr":
+        return `On le fait`;
+      case "ja":
+        return `つくる`;
+      case "ko":
+        return `만들기`;
+      case "pl":
+        return `Praca`;
+      case "pt-BR":
+        return `Fazer`;
+      case "ru":
+        return `Работа`;
+      case "vi":
+        return `Làm`;
+      case "zh-Hans":
+        return `制作`;
+      case "zh-Hant":
+        return `製作`;
+      case "en-XA":
+        return `[Ṁáķé îţ ~~~]`;
+      case "ar-XB":
+        return `‮Make it‬`;
+    }
+    return `Make it`;
+  }
+  function jobTell() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قل شيئًا للمساعد`;
+      case "cs":
+        return `Řekni něco pomocníkovi`;
+      case "de":
+        return `Dem Helfer etwas sagen`;
+      case "es":
+        return `Dile algo al ayudante`;
+      case "fr":
+        return `Dire quelque chose à l’assistant`;
+      case "ja":
+        return `ヘルパーに伝える`;
+      case "ko":
+        return `도우미에게 말하기`;
+      case "pl":
+        return `Powiedz coś pomocnikowi`;
+      case "pt-BR":
+        return `Diga algo ao ajudante`;
+      case "ru":
+        return `Сказать помощнику`;
+      case "vi":
+        return `Nói với trợ thủ`;
+      case "zh-Hans":
+        return `告诉助手一些事`;
+      case "zh-Hant":
+        return `告訴幫手一些事`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ĥéļþéŕ šöɱéţĥîñĝ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the helper something‬`;
+    }
+    return `Tell the helper something`;
+  }
+  function jobTellNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قل شيئًا: ${helper}`;
+      case "cs":
+        return `Řekni něco: ${helper}`;
+      case "de":
+        return `Etwas sagen: ${helper}`;
+      case "es":
+        return `Decir algo: ${helper}`;
+      case "fr":
+        return `Dire quelque chose : ${helper}`;
+      case "ja":
+        return `${helper}に伝える`;
+      case "ko":
+        return `${helper}에게 말하기`;
+      case "pl":
+        return `Powiedz coś: ${helper}`;
+      case "pt-BR":
+        return `Dizer algo: ${helper}`;
+      case "ru":
+        return `Сказать: ${helper}`;
+      case "vi":
+        return `Nói với ${helper}`;
+      case "zh-Hans":
+        return `告诉${helper}一些事`;
+      case "zh-Hant":
+        return `告訴${helper}一些事`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ${helper} šöɱéţĥîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the ‬${helper}‮ something‬`;
+    }
+    return `Tell the ${helper} something`;
   }
   function keptChecks() {
     switch (currentLanguage()) {
@@ -187180,11 +189009,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的頁面要求提供檔案，但你無法把檔案附加到另一台電腦上的瀏覽器；交還控制權後，它的助手可以從它的工作副本附加檔案`;
       case "en-XA":
-        return `[îţš þáĝé ášķéð ƒöŕ á ƒîļé, ŵĥîçĥ ýöû çáññöţ áţţáçĥ ţö á ƀŕöŵšéŕ öñ áñöţĥéŕ çöɱþûţéŕ; ŕéţûŕñ çöñţŕöļ áñð îţš ĥéļþéŕ çáñ áţţáçĥ öñé ƒŕöɱ îţš ŵöŕķîñĝ çöþý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš þáĝé ášķéð ƒöŕ á ƒîļé, ŵĥîçĥ ýöû çáññöţ áţţáçĥ ţö á ƀŕöŵšéŕ öñ áñöţĥéŕ çöɱþûţéŕ; ĝîṽé ţĥé þáĝé ƀáçķ áñð îţš ĥéļþéŕ çáñ áţţáçĥ öñé ƒŕöɱ îţš ŵöŕķîñĝ çöþý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its page asked for a file, which you cannot attach to a browser on another computer; return control and its helper can attach one from its working copy‬`;
+        return `‮its page asked for a file, which you cannot attach to a browser on another computer; give the page back and its helper can attach one from its working copy‬`;
     }
-    return `its page asked for a file, which you cannot attach to a browser on another computer; return control and its helper can attach one from its working copy`;
+    return `its page asked for a file, which you cannot attach to a browser on another computer; give the page back and its helper can attach one from its working copy`;
   }
   function recordNoteHostBrowserGone() {
     switch (currentLanguage()) {
@@ -202224,6 +204053,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮HeyGM could not confirm how this copy was installed‬`;
     }
     return `HeyGM could not confirm how this copy was installed`;
+  }
+  function refuseNoAdvancedInformation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد معلومات متقدمة لهذه البطاقة`;
+      case "cs":
+        return `Tato karta nemá další podrobnosti`;
+      case "de":
+        return `Diese Karte hat keine weiteren Informationen`;
+      case "es":
+        return `Esta tarjeta no tiene información avanzada`;
+      case "fr":
+        return `Cette carte n’a pas d’informations avancées`;
+      case "ja":
+        return `このカードに詳細情報はありません`;
+      case "ko":
+        return `이 카드에는 고급 정보가 없어요`;
+      case "pl":
+        return `Ta karta nie ma dodatkowych informacji`;
+      case "pt-BR":
+        return `Este cartão não tem informações avançadas`;
+      case "ru":
+        return `У этой карточки нет подробностей`;
+      case "vi":
+        return `Thẻ này không có thông tin nâng cao`;
+      case "zh-Hans":
+        return `这张卡片没有高级信息`;
+      case "zh-Hant":
+        return `這張卡片沒有進階資訊`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš ñö Åðṽáñçéð îñƒöŕɱáţîöñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has no Advanced information‬`;
+    }
+    return `This card has no Advanced information`;
   }
   function refuseNoCallIsOn() {
     switch (currentLanguage()) {
@@ -339821,11 +341685,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。`;
       case "en-XA":
-        return `[Ñöñé ýéţ. Å šîţé îš áððéð ŵĥéñ ýöû šîĝñ îñ ţö îţ îñ á ţášķ'š ƀŕöŵšéŕ áñð ŕéţûŕñ çöñţŕöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöñé ýéţ. Å šîţé îš áððéð ŵĥéñ ýöû šîĝñ îñ ţö îţ îñ á ţášķ'š ƀŕöŵšéŕ áñð ĝîṽé ţĥé þáĝé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮None yet. A site is added when you sign in to it in a task's browser and return control.‬`;
+        return `‮None yet. A site is added when you sign in to it in a task's browser and give the page back.‬`;
     }
-    return `None yet. A site is added when you sign in to it in a task's browser and return control.`;
+    return `None yet. A site is added when you sign in to it in a task's browser and give the page back.`;
   }
   function settingsWebsiteSignInsOn(input2) {
     const computer = input2.computer;
@@ -404482,6 +406346,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAccountSwitchNoneActiveBody,
     cardAccountSwitchPausedBody,
     cardAccountSwitchRemovedBody,
+    cardAdvanced,
+    cardAdvancedAi,
+    cardAdvancedAsked,
+    cardAdvancedClose,
+    cardAdvancedCopy,
+    cardAdvancedCopyGame,
+    cardAdvancedCopyName,
+    cardAdvancedCopyOf,
+    cardAdvancedCopySafe,
+    cardAdvancedDid,
+    cardAdvancedMore,
+    cardAdvancedReading,
+    cardAdvancedRisk,
+    cardAdvancedThinking,
+    cardAdvancedThinkingOf,
+    cardAdvancedUnread,
     cardAfterMergeDoerCrewmate,
     cardAfterMergeDoerFirstmate,
     cardAfterMergeLead,
@@ -404554,10 +406434,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserBlockedLocalHeld,
     cardBrowserBlockedPolicy,
     cardBrowserBlockedPrivate,
-    cardBrowserCannotSeeNamed,
     cardBrowserControlName,
     cardBrowserCopyAddress,
-    cardBrowserCrewmateCannotSee,
     cardBrowserDialogAnswer,
     cardBrowserDialogCancel,
     cardBrowserDialogFailed,
@@ -404577,8 +406455,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserGoogleRefused,
     cardBrowserGoogleRefusedHeld,
     cardBrowserHandFailed,
-    cardBrowserHidePage,
-    cardBrowserHidePageNamed,
     cardBrowserHttpUpdate,
     cardBrowserManage,
     cardBrowserMore,
@@ -404887,6 +406763,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardOverlayNothing,
     cardOverlayOpensWindow,
     cardOwnAnswer,
+    cardPageCannotSee,
+    cardPageClose,
+    cardPageGive,
+    cardPageGiveNotice,
+    cardPageHide,
+    cardPageStoppedGone,
+    cardPageStoppedHelper,
+    cardPageStoppedIdle,
+    cardPageStoppedKept,
+    cardPageStoppedRecord,
+    cardPageStoppedTask,
+    cardPageStoppedYou,
+    cardPageTake,
+    cardPageWhoHelper,
+    cardPageWhoNobody,
+    cardPageWhoTaking,
+    cardPageWhoWaiting,
+    cardPageWhoYou,
     cardPagesAbout,
     cardPagesAdd,
     cardPagesAll,
@@ -404901,6 +406795,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPagesUseBoth,
     cardPagesUseMine,
     cardPagesUseThis,
+    cardPartAsk,
+    cardPartAskLeft,
+    cardPartToAsk,
+    cardPartTry,
+    cardPartsLabel,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -405058,6 +406957,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRevisionLinksUnavailable,
     cardRevisionMore,
     cardRevisionShowFewer,
+    cardRiskConfirm,
+    cardRiskConfirmYes,
+    cardRiskHigh,
+    cardRiskIfWrong,
+    cardRiskMedium,
+    cardRiskSecondLook,
     cardRunDecline,
     cardRunDeclineWords,
     cardRunFinished,
@@ -405185,6 +407090,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardStandingStripNote,
     cardStandingYes,
     cardTabStripLabel,
+    cardTellerGm,
     cardTheirMergeRequest,
     cardTheirPullRequest,
     cardTheirRest,
@@ -405260,6 +407166,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCallToggleWords,
     commandCancel,
     commandCancelWords,
+    commandCardsAdvancedWords,
     commandCardsChoice1,
     commandCardsChoice1Words,
     commandCardsChoice2,
@@ -407231,6 +409138,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     helperNameCode,
     helperNameDesign,
     helperNameLevels,
+    helperNamePlain,
     helperNameRandom,
     helperNameRelease,
     helperNameSound,
@@ -407538,6 +409446,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsXSetupTitle,
     integrationsXSetupTraining,
     integrationsXSetupWhichApp,
+    jobSeePage,
+    jobStepEmpty,
+    jobStepLook,
+    jobStepNow,
+    jobStepStart,
+    jobStepWork,
+    jobTell,
+    jobTellNamed,
     keptChecks,
     keptChecksFailed,
     keptConflict,
@@ -409057,6 +410973,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHeyGMCouldNotConfirmHowThisCopy,
+    refuseNoAdvancedInformation,
     refuseNoCallIsOn,
     refuseNoCardInThisProjectIsPutAside,
     refuseNoCardIsShown,
@@ -414904,6 +416821,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAccountSwitchNoneActiveBody": ["provider"],
     "cardAccountSwitchPausedBody": ["from"],
     "cardAccountSwitchRemovedBody": ["provider"],
+    "cardAdvanced": [],
+    "cardAdvancedAi": [],
+    "cardAdvancedAsked": [],
+    "cardAdvancedClose": [],
+    "cardAdvancedCopy": [],
+    "cardAdvancedCopyGame": [],
+    "cardAdvancedCopyName": [],
+    "cardAdvancedCopyOf": ["helper"],
+    "cardAdvancedCopySafe": [],
+    "cardAdvancedDid": [],
+    "cardAdvancedMore": [],
+    "cardAdvancedReading": [],
+    "cardAdvancedRisk": [],
+    "cardAdvancedThinking": [],
+    "cardAdvancedThinkingOf": ["helper"],
+    "cardAdvancedUnread": [],
     "cardAfterMergeDoerCrewmate": [],
     "cardAfterMergeDoerFirstmate": [],
     "cardAfterMergeLead": [],
@@ -414976,10 +416909,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserBlockedLocalHeld": ["site"],
     "cardBrowserBlockedPolicy": ["site"],
     "cardBrowserBlockedPrivate": ["site"],
-    "cardBrowserCannotSeeNamed": ["helper"],
     "cardBrowserControlName": ["action", "holder"],
     "cardBrowserCopyAddress": [],
-    "cardBrowserCrewmateCannotSee": [],
     "cardBrowserDialogAnswer": [],
     "cardBrowserDialogCancel": [],
     "cardBrowserDialogFailed": [],
@@ -414999,8 +416930,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserGoogleRefused": [],
     "cardBrowserGoogleRefusedHeld": [],
     "cardBrowserHandFailed": ["place"],
-    "cardBrowserHidePage": [],
-    "cardBrowserHidePageNamed": ["helper"],
     "cardBrowserHttpUpdate": [],
     "cardBrowserManage": [],
     "cardBrowserMore": [],
@@ -415309,6 +417238,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
     "cardOwnAnswer": [],
+    "cardPageCannotSee": ["helper"],
+    "cardPageClose": [],
+    "cardPageGive": [],
+    "cardPageGiveNotice": ["helper"],
+    "cardPageHide": ["helper"],
+    "cardPageStoppedGone": [],
+    "cardPageStoppedHelper": ["helper"],
+    "cardPageStoppedIdle": [],
+    "cardPageStoppedKept": [],
+    "cardPageStoppedRecord": [],
+    "cardPageStoppedTask": [],
+    "cardPageStoppedYou": [],
+    "cardPageTake": [],
+    "cardPageWhoHelper": ["helper"],
+    "cardPageWhoNobody": [],
+    "cardPageWhoTaking": ["helper"],
+    "cardPageWhoWaiting": ["helper"],
+    "cardPageWhoYou": [],
     "cardPagesAbout": ["question"],
     "cardPagesAdd": [],
     "cardPagesAll": [],
@@ -415323,6 +417270,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPagesUseBoth": [],
     "cardPagesUseMine": [],
     "cardPagesUseThis": [],
+    "cardPartAsk": [],
+    "cardPartAskLeft": ["count"],
+    "cardPartToAsk": [],
+    "cardPartTry": [],
+    "cardPartsLabel": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],
@@ -415480,6 +417432,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRevisionLinksUnavailable": [],
     "cardRevisionMore": ["count"],
     "cardRevisionShowFewer": [],
+    "cardRiskConfirm": [],
+    "cardRiskConfirmYes": [],
+    "cardRiskHigh": [],
+    "cardRiskIfWrong": [],
+    "cardRiskMedium": [],
+    "cardRiskSecondLook": [],
     "cardRunDecline": [],
     "cardRunDeclineWords": [],
     "cardRunFinished": ["count"],
@@ -415607,6 +417565,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardStandingStripNote": [],
     "cardStandingYes": [],
     "cardTabStripLabel": [],
+    "cardTellerGm": [],
     "cardTheirMergeRequest": ["handle"],
     "cardTheirPullRequest": ["handle"],
     "cardTheirRest": ["handle", "host"],
@@ -415682,6 +417641,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
+    "commandCardsAdvancedWords": [],
     "commandCardsChoice1": [],
     "commandCardsChoice1Words": [],
     "commandCardsChoice2": [],
@@ -417653,6 +419613,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "helperNameCode": [],
     "helperNameDesign": [],
     "helperNameLevels": [],
+    "helperNamePlain": [],
     "helperNameRandom": [],
     "helperNameRelease": [],
     "helperNameSound": [],
@@ -417960,6 +419921,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsXSetupTitle": [],
     "integrationsXSetupTraining": [],
     "integrationsXSetupWhichApp": [],
+    "jobSeePage": [],
+    "jobStepEmpty": [],
+    "jobStepLook": [],
+    "jobStepNow": [],
+    "jobStepStart": [],
+    "jobStepWork": [],
+    "jobTell": [],
+    "jobTellNamed": ["helper"],
     "keptChecks": [],
     "keptChecksFailed": [],
     "keptConflict": [],
@@ -419479,6 +421448,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHeyGMCouldNotConfirmHowThisCopy": [],
+    "refuseNoAdvancedInformation": [],
     "refuseNoCallIsOn": [],
     "refuseNoCardInThisProjectIsPutAside": ["count"],
     "refuseNoCardIsShown": [],
@@ -427608,6 +429578,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const frameAnswerSchema = cardAnswerSchema.extend({
     written: string().min(1).max(CARD_WRITTEN_MAX).optional()
   });
+  const framePartSchema = _enum(["try", "ask", "more"]);
   const frameAnswersSchema = object({
     answered: answerCount,
     of: answerCount,
@@ -427619,7 +429590,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     steps: answerCount.optional(),
     answers: array(frameAnswerSchema).max(CARD_MAX_ANSWERS),
     /** The pages of a body its host shows one question at a time; absent on every other. */
-    pages: array(framePageSchema).max(CARD_MAX_ANSWERS).optional()
+    pages: array(framePageSchema).max(CARD_MAX_ANSWERS).optional(),
+    /** The tabs of a long body and the one that shows (./framePartsScript.ts); absent on every other. */
+    parts: object({ all: array(framePartSchema).max(3), at: framePartSchema }).optional()
   });
   const FRAME_TASK_GESTURES = ["rest", "leave", "open"];
   const FRAME_TASK_KEY_PARTS = ["project", "number"];
@@ -428741,12 +430714,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   document.addEventListener("keydown", function (event) {
     if (!event.repeat && (event.key === "Enter" || event.key === " ") && !event.metaKey && !event.ctrlKey && !event.altKey) askPage(event);
   }, true);`;
+  const FRAME_PARTS_SCRIPT = `  var PART_WORDS = 60;
+  function partBlocks() {
+    var blocks = function (box) {
+      return Array.prototype.filter.call(box.children, function (child) { return !/^(SCRIPT|STYLE|TEMPLATE|LINK|META)$/.test(child.tagName) && !child.hidden; });
+    };
+    var found = blocks(document.body);
+    while (found.length === 1 && /^(DIV|SECTION|ARTICLE|MAIN|FORM)$/.test(found[0].tagName) && found[0].children.length > 1) found = blocks(found[0]);
+    return found;
+  }
+  function readParts() {
+    if (form.page === undefined || form.locked || pageRoots().length) return null;
+    var blocks = partBlocks();
+    var asked = questions().filter(function (group) { return group.controls.some(function (control) { return kindOf(control) !== "hidden"; }); });
+    var media = "canvas, iframe, video, img, svg[viewBox], figure";
+    var seen = -1;
+    var of = blocks.map(function (block, index) {
+      var asks = asked.some(function (group) { return group.controls.some(function (control) { return block.contains(control); }); });
+      if (asks && !block.querySelector("canvas, iframe")) return "ask";
+      if (block.matches(media) || block.querySelector(media)) { if (seen < 0) seen = index; return "try"; }
+      return "";
+    });
+    if (seen < 0) return null;
+    var words = 0;
+    of.forEach(function (part, index) {
+      if (part) return;
+      // A heading goes with what it is about; words after the picture that say what to do stay with it.
+      if (/^H[1-6]$/.test(blocks[index].tagName) && of[index + 1] === "ask") { of[index] = "ask"; return; }
+      if (index < seen || blocks[index].closest("[data-inf-after-merge-lead]") || blocks[index].hasAttribute("data-inf-changed")) { of[index] = "try"; return; }
+      of[index] = "more";
+      words += (blocks[index].textContent.match(/\\S+/g) || []).length;
+    });
+    var asks = asked.length > 1 && of.indexOf("ask") >= 0;
+    var more = words > PART_WORDS;
+    if (!asks && !more) return null;
+    of = of.map(function (part) { return (part === "ask" && !asks) || (part === "more" && !more) ? "try" : part; });
+    return { blocks: blocks, of: of, all: ["try", "ask", "more"].filter(function (part) { return of.indexOf(part) >= 0; }) };
+  }
+  function dressParts() {
+    var parts = readParts();
+    var at = parts && parts.all.indexOf(form.part) >= 0 ? form.part : "try";
+    form.parts = parts && { all: parts.all, at: at };
+    document.querySelectorAll("[data-inf-part]").forEach(function (block) {
+      if (!parts || parts.blocks.indexOf(block) < 0) { block.removeAttribute("data-inf-part"); block.removeAttribute("data-inf-part-off"); }
+    });
+    if (parts) parts.blocks.forEach(function (block, index) {
+      if (block.getAttribute("data-inf-part") !== parts.of[index]) block.setAttribute("data-inf-part", parts.of[index]);
+      setMark(block, "data-inf-part-off", parts.of[index] !== at);
+    });
+  }
+  function showPart(part) {
+    if (!form.parts || form.parts.at === part || form.parts.all.indexOf(part) < 0) return;
+    form.part = part;
+    dressParts();
+    readForm();
+    resize();
+  }
+  function showPartOf(element) {
+    var block = element && element.closest("[data-inf-part-off]");
+    if (block) showPart(block.getAttribute("data-inf-part"));
+  }`;
   const FRAME_QUESTION_SCRIPT = `  // Moving between the body's questions (docs/keyboard.md, "Moving between a
   // card's questions"): each question with a control a person can reach, in
   // the order the body asks them. A preview's staged settings have none.
   function reachable(control) {
     if (control.closest("[inert]") || control.matches(":disabled") || kindOf(control) === "hidden" || getComputedStyle(control).visibility !== "visible") return false;
     if (!boxless(control)) return true;
+    // One in a tab that is not shown is a press away (./framePartsScript.ts).
+    if (control.closest("[data-inf-part-off]") && !control.hidden) return true;
     // A folded section can be opened on landing, but not a control hidden independently of it.
     if (!control.closest("details:not([open])")) return false;
     for (var node = control; node; node = node.parentElement) {
@@ -428812,6 +430847,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var group = list[to];
     form.current = group.name;
     var control = landing(group);
+    showPartOf(control);
     // A plan's careful ticks are one group that holds every part's row, so a
     // step there shows the row it lands in (docs/task-graph.md).
     var box = holderOf(control) || control;
@@ -429192,11 +431228,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
-    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && !boxless(control); });
+    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && (!boxless(control) || control.closest("[data-inf-part-off]")); });
+    showPartOf(control);
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
 ${FRAME_QUESTION_SCRIPT}
 ${FRAME_PAGES_SCRIPT}
+${FRAME_PARTS_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
   // until the captain chooses, so any answer it has is the captain's pick.
   function tagged(group) {
@@ -429423,6 +431461,7 @@ ${FRAME_PAGES_SCRIPT}
     var message = { type: "answers", answered: answered, of: answers.length, steps: form.steps, changed: changed, picked: picked, defaults: defaults, answers: answers };
     var pages = readPages();
     if (pages.length) message.pages = pages;
+    if (form.parts) message.parts = form.parts;
     var key = JSON.stringify(message);
     if (seq === undefined && key === form.last) return;
     form.last = key;
@@ -429719,6 +431758,7 @@ ${FRAME_TAG_SCRIPT}
     offerWriteIns();
     showCheckAll();
     dressPages();
+    dressParts();
   }
   function startForm() {
     dressForm();
@@ -432355,6 +434395,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (form.page === undefined) return;
       if (form.on) showPage(data.page, data.focus === true);
       else form.page = data.page;
+    } else if (data.type === "part") {
+      if (form.on) showPart(data.part);
     } else if (data.type === "fill") {
       // Another window's change to the draft: applied to the body on screen.
       if (form.on && !form.locked && Array.isArray(data.answers)) fillForm(data.answers, true);
@@ -432914,7 +434956,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-uoKi1RkTgI+CRLJPfabyf95YFl71x8b1GLZyQYzl3v4=";
+  const FRAME_BRIDGE_SHA256 = "sha256-jlmA7XacvrBm3jei/jKJORfGtRW4B7Y6LvfT08wYSuk=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -433436,6 +435478,19 @@ ${FRAME_KEYBOARD_SCRIPT}
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const ADVANCED_COMMAND = {
+    get label() {
+      return cardAdvanced();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(commandCardsAdvancedWords());
+    }
+  };
   const MESSAGE_KEYBOARD_COMMANDS = {
     "message.delete-to-line-start": {
       get label() {
@@ -434318,6 +436373,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     // Activity (INF-2261), the crewmate's session and the browser's pages,
     // and on a card about a task its way to them (INF-358). No key of their
     // own yet: chosen by name.
+    "cards.advanced": ADVANCED_COMMAND,
     "cards.show-info": {
       get label() {
         return commandCardsShowInfo();
@@ -440240,6 +442296,7 @@ details[open]::details-content {
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+/* No digits: this face draws a 5 as an S or an 8, so a price in a title reads wrong. Onest draws them. */
 @font-face {
   font-family: "Pixelify Sans";
   font-style: normal;
@@ -440247,7 +442304,7 @@ details[open]::details-content {
   font-display: swap;
   src: url(../assets/fonts/pixelifysans-latin.woff2) format("woff2");
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+0000-002F, U+003A-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "Onest";
@@ -441021,6 +443078,8 @@ a:hover {
      kept there may be one that the options use, so it stays. */
   [data-inf-paged="one"] [data-inf-pages]:has(> [data-inf-page] ~ [data-inf-page-on]) > :not([data-inf-page], [data-inf-page] ~ *, svg),
   [data-inf-paged="one"] [data-inf-page] ~ :not([data-inf-page], :has(~ [data-inf-page]), svg) { display: none; }
+  /* A long card in tabs (framePartsScript.ts): one part shows at a time. */
+  [data-inf-part-off] { display: none !important; }
   [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
   [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);

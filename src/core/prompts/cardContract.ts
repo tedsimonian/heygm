@@ -219,7 +219,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for HeyGM, the design system above), and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
   ),
   "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA, a task key always with its title.",
-  "A card sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
+  "Write a card's title and open text so a five-year-old follows them: a title of at most 8 everyday words, then sentences of at most 12, saying what they will see or do, never how it is built. A fold's sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
   "Say file only for the backlog and start for now or with its moment; a decision proposing new tasks offers both for each. A key or a file path sits in mono.",
   // INF-2326 piece 2 and INF-13270's stakes rule: measured by the replay gate's
   // change_effect_share and change_stakes_share (docs/replay-harness.md).
@@ -545,7 +545,7 @@ export const CLAUDE_TOOL_DESCRIPTION_CAP = 2_048;
  */
 const RISK_PARAM = [
   `Required on your own change's merge card, allowed on one naming a reviewed pull request, nowhere else: your assessment of the change's risk.`,
-  `Key each of the seven dimensions to {level, why}: a level - low, medium or high, rating the change itself, never how careful you were - and why: one plain line of at most ${RISK_WHY_MAX} characters naming the concrete reason.`,
+  `Key each of the seven dimensions to {level, why}: a level - low, medium or high, rating the change itself, never how careful you were - and why: one line of at most ${RISK_WHY_MAX} characters, in everyday words, naming what a person could lose or notice, never a file or code name.`,
   "The app adds no measurements; the body never repeats the assessment. Read your standing directions against it first, as your care guidance says.",
   ...RISK_DIMENSIONS.map((dimension) => {
     const { label, ask, levels } = RISK_WORDS[dimension];
@@ -595,7 +595,7 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
 }
 
 export const CARD_PARAMS = {
-  title: "Short sentence-case title",
+  title: "Sentence-case title of at most 8 everyday words",
   body: "Raw HTML fragment",
   /**
    * The first mate's body, which `CARD_MECHANICS` already says is a raw

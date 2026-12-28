@@ -17,7 +17,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { putInLine } from "./rails";
+import { openAdvancedTab, putInLine } from "./rails";
 import { MOCK_SENT_UP_CARD_TITLE, SEND_UP_PROMPT_MARKER, sendUp } from "./scenarios/sendUp";
 import { factsStrip, shownCard } from "./stack";
 
@@ -168,6 +168,7 @@ test("a project on a plain Git host: the work is sent up, the card names it ther
   // the change by its working copy's name (it has no number and no page
   // there), and the checks.
   const frame = cardBody(page, MOCK_SENT_UP_CARD_TITLE);
+  await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   await expect(facts.care).toHaveText("Quick rigor");
   await expect(facts.change).toHaveText(branch);
