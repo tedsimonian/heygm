@@ -1,19 +1,19 @@
 import * as m from "@shared/i18n/messages.generated";
 import { workingLightOf } from "@shared/nowPanel";
 import type { TaskView } from "@shared/tasks";
-import { type WorkArea, workAreaOf } from "@shared/workAreas";
+import { workAreaOf } from "@shared/workAreas";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "../../design/core/Button";
 import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
 import { picture, ready, usePictures } from "../cartridge/art";
-import { drawShell } from "../cartridge/figures";
+import { type CartridgeFace, drawShell } from "../cartridge/figures";
 import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
 import { FILM_STILL } from "../cartridge/pixels";
-import { jobPlaceOf, namedPlaceOf } from "../cartridge/places";
-import { type CartridgeLook, type PlaceSaid, shellOf } from "../cartridge/table";
+import { jobPlaceOf, namedPlaceOf, runsOf } from "../cartridge/places";
+import type { CartridgeLook, PlaceSaid } from "../cartridge/table";
 import { doing, type TableSaid } from "./CrewPlaces";
 import type { CrewGroup } from "./roster";
 import type { CrewFacts } from "./useCrewBoard";
@@ -40,7 +40,7 @@ const LOW_ROWS = 4;
 const LOW_WINDOW = 760;
 
 export type CloserProps = {
-  /** What was pressed: an area, `case` for the trays, or `@` and a computer's id. */
+  /** What was pressed: an area, `tray` for the ones that rest, or `@` and a computer's id. */
   place: string;
   said: TableSaid;
   clusters: readonly CrewGroup[];
@@ -80,9 +80,9 @@ export function CrewCloser({
     ? clusters.find(({ id }) => id === place.slice(1))
     : undefined;
   const mates = said.places.find(({ key }) => key === place)?.mates ?? [];
-  // An area is empty too while everyone who works there rests in the trays.
+  // An area is empty too while everyone who works there rests in the tray.
   const rests = said.places
-    .find(({ key }) => key === "case")
+    .find(({ key }) => key === "tray")
     ?.mates.some(({ id }) => namedPlaceOf(facts?.[id]?.task) === area);
   const title = cluster?.name ?? (area ? jobPlaceName(area) : m.crewResting());
   const away = cluster?.reachable === false;
@@ -115,7 +115,7 @@ export function CrewCloser({
               key={mate.id}
               mate={mate}
               facts={facts?.[mate.id]}
-              look={away || place === "case" ? "resting" : mate.asks ? "asking" : "working"}
+              look={away || place === "tray" ? "resting" : mate.asks ? "asking" : "working"}
               onOpen={() => onOpen?.(mate.id)}
             />
           ))}
@@ -182,7 +182,11 @@ function Mate({
   return (
     <li>
       <button type="button" data-crew-closer-mate={mate.id} onClick={onOpen}>
-        <SmallCartridge place={jobPlaceOf(task)} look={look} shell={shellOf(task?.tier)} />
+        <SmallCartridge
+          place={jobPlaceOf(task)}
+          look={look}
+          {...runsOf(task, facts?.modelName ?? String)}
+        />
         <span>
           <b>{task?.title ?? mate.id}</b>
           {/* A resting one only waits, and what one on a computer that is away does is not known. */}
@@ -199,15 +203,7 @@ function Mate({
 }
 
 /** A crewmate's cartridge as the table shows it, held still. */
-function SmallCartridge({
-  place,
-  look,
-  shell,
-}: {
-  place: WorkArea;
-  look: CartridgeLook;
-  shell: number;
-}) {
+function SmallCartridge({ place, look, model, think }: CartridgeFace & { look: CartridgeLook }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const pictures = usePictures();
   // biome-ignore lint/correctness/useExhaustiveDependencies: a picture that arrives is drawn
@@ -216,17 +212,17 @@ function SmallCartridge({
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const sharp = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-    canvas.width = 30 * sharp;
-    canvas.height = 36 * sharp;
+    canvas.width = 28 * sharp;
+    canvas.height = 42 * sharp;
     ctx.scale(sharp, sharp);
     const { image } = picture("shells");
     drawShell(
       ctx,
       ready(image) ? image : null,
-      { x: 15, y: 18, width: 48, height: 57.6 },
-      { shell, look, place, t: FILM_STILL },
+      { x: 14, y: 21, width: 24 },
+      { place, model, think, look, t: FILM_STILL },
     );
-  }, [place, look, shell, pictures]);
+  }, [place, look, model, think, pictures]);
   return (
     <span aria-hidden="true">
       <canvas ref={ref} />

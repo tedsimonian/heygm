@@ -59,6 +59,7 @@ import type { ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { FreshChoices } from "./game/freshChoices";
+import type { GameEditors } from "./game/gameEditors";
 import type { GameMemories } from "./game/gameMemories";
 import type { GameNotebook } from "./game/gameNotebook";
 import type { GamePaths } from "./game/gamePaths";
@@ -303,6 +304,8 @@ export type CoreServices = {
   repos: RepoRegistry;
   /** Each game's path from an idea to a release (docs/game-path.md). */
   gamePaths: GamePaths;
+  /** The editors of each game's own systems (docs/game-editors.md). */
+  gameEditors: GameEditors;
   gamePlay: GamePlay;
   /** New answers to a question of the path, when none it lists fits (docs/game-path.md, "Your own answer"). */
   freshChoices: FreshChoices;

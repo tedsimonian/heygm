@@ -21,8 +21,23 @@ vi.mock("node:fs", async (importOriginal) => {
   return { ...actual, default: { ...actual, watch }, watch };
 });
 
+// Runs once a panel is compiled, while the pass that asked for it still runs.
+const compiler = vi.hoisted(() => ({ compiled: null as (() => void) | null }));
+vi.mock("./compiler", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./compiler")>();
+  return {
+    ...actual,
+    compilePersonalModule: async (options: Parameters<typeof actual.compilePersonalModule>[0]) => {
+      const module = await actual.compilePersonalModule(options);
+      compiler.compiled?.();
+      return module;
+    },
+  };
+});
+
 afterEach(async () => {
   vi.useRealTimers();
+  compiler.compiled = null;
   folderWatch.report = null;
   await disposeRuntimes();
 });
@@ -106,6 +121,30 @@ describe("a save whose folder event is lost", () => {
         },
         { timeout: 3_000 },
       );
+    } finally {
+      await service.dispose();
+      rmSync(join(h.workspaceDir, ".."), { recursive: true, force: true });
+    }
+  });
+
+  it("is read at the next look when it lands while a reload runs", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+    const h = await harness();
+    const { service, versionOf, first } = await started(h);
+    try {
+      await atRest();
+
+      h.write("clock/panel.tsx", `${PANEL}\n// first save`);
+      compiler.compiled = () => {
+        compiler.compiled = null;
+        h.write("clock/panel.tsx", `${PANEL}\n// second save, its event lost`);
+      };
+      await service.refresh();
+      const reloaded = versionOf();
+      expect(reloaded).not.toBe(first);
+
+      service.windowFocused();
+      await vi.waitFor(() => expect(versionOf()).not.toBe(reloaded), { timeout: 3_000 });
     } finally {
       await service.dispose();
       rmSync(join(h.workspaceDir, ".."), { recursive: true, force: true });

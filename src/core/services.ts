@@ -40,6 +40,7 @@ import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { startFreshChoices } from "./game/freshChoices";
+import { GameEditors } from "./game/gameEditors";
 import { GameMemories } from "./game/gameMemories";
 import { GameNotebook } from "./game/gameNotebook";
 import { GameNotebookReads } from "./game/gameNotebookReads";
@@ -1717,6 +1718,7 @@ async function buildServices(
     launchWatch,
     runNote,
     repos,
+    gameEditors: new GameEditors({ repos, notebook: gameNotebook, steer: supervisor.steer }),
     gamePaths,
     gamePlay,
     freshChoices,

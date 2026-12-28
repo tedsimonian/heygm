@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 
 /**
  * Hover targets follow the drawn size (INF-10492). Ninety-six resting crew
- * fill the two trays, whose cartridges lie closer together than their keyboard targets of
+ * fill the tray, whose cartridges lie closer together than their keyboard targets of
  * at least 24 px, so a neighbour's target can cover a cartridge's painted
  * middle. Pointing or pressing there reads the crewmate drawn there.
  *
@@ -22,8 +22,8 @@ import { openWindow } from "./window";
  */
 
 const CREW = 96;
-/** The trays show this many of them, and a number counts the others. */
-const SHOWN = 16;
+/** The tray shows this many of them, and a number counts the others. */
+const SHOWN = 8;
 const PEER: DeviceView = {
   id: "mini",
   kind: "mac",

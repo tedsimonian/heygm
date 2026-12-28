@@ -1,17 +1,29 @@
 import type { AccountView } from "@shared/accounts";
+import {
+  CLIENT_SETUP_NAMES,
+  type ClientSetupState,
+  clientSetupTitle,
+  clientSetupWords,
+  type SetupClient,
+  setupBlocks,
+  setupRuns,
+} from "@shared/clientSetup";
 import type { FreshCheck } from "@shared/firstRun";
+import type { GmFace } from "@shared/gmFace";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
-import { catalogEntry } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, catalogEntry } from "@shared/providers";
 import { allowsOf, type RemoteAllows } from "@shared/remoteAccess";
 import { remotePolicyLine } from "@shared/remoteAccessWords";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { InstallRow, SetupProgress } from "../accounts/ClientSetup";
 import {
   AuthMethodChoice,
   asksFirst,
   connectMethods,
   ProviderChips,
+  stepBack,
 } from "../accounts/ConnectChips";
 import { SignInStep } from "../accounts/SignInStep";
 import {
@@ -24,6 +36,8 @@ import {
   subscribeSignInFlight,
 } from "../accounts/signInFlight";
 import { codeRanOut } from "../accounts/signInFlow";
+import { type ClientSetups, SETUP_PROVIDERS, useClientSetups } from "../accounts/useClientSetups";
+import { holdFace } from "../character/heldFace";
 import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
 import { JoinAnotherMac } from "../devices/JoinAnotherMac";
@@ -65,28 +79,29 @@ import "./firstRunGate.css";
  * The first-launch gate (captain decisions 2026-09-19; docs/first-launch.md).
  * While no model can answer the Firstmate, the null state carries one
  * caption under the character in the design system's reserved null-state
- * display type, and the same provider chip row the Intelligence tab has, so
+ * display type, and the same list of AIs Settings has, so
  * the sign-in happens right here; the input is disabled meanwhile. It is
  * derived from state, not a first-run flag: it returns if the last such
  * account is ever removed, and an account connected that cannot answer yet
- * shows in place of its chip while the caption restates the one remaining
+ * shows in place of its row while the caption restates the one remaining
  * need. When the gate closes the caption dissolves over `--dur-slow`, and
  * the host commits approved Firstmate copy before publishing readiness.
  *
- * On the first mate's own computer the gate asks first where the first mate
- * lives (captain's approval of INF-6207): three equal choices, This
- * computer (the chips), Another computer (set up there over SSH from here,
- * or the commands that set it up there, ending at Paste its link) and One
- * already running (the chips that
- * join it, docs/view.md), with a line that moving it later stays possible.
- * No choice opens until a press; a subscription connected that cannot answer
- * yet opens on This computer, where it shows. After this app left a first
- * mate, a line under the choices says which. An organization's remote
- * access policy leaves only the choices its kinds allow, and its line
- * stands in for whatever it took away (docs/managed-policy.md, "Remote
- * access by kind"). An app that controls another computer shows that
- * computer's gate with its chips, and the first mate there signs in from
- * here (docs/view.md).
+ * On the first mate's own computer the gate holds one step at a time with
+ * one main button: set up Claude, or sign in to it where Claude Code is
+ * already here. Use another AI opens the list of the others, and an install
+ * takes the page with its bar until it is ready or stopped
+ * (../accounts/useClientSetups.ts). Use another computer, in the corner,
+ * asks where the first mate lives: three choices, This computer, Another
+ * computer (set up there over SSH from here, or the commands that set it up
+ * there, ending at Paste its link) and One already running (the chips that
+ * join it, docs/view.md). An account connected that cannot answer yet opens
+ * on the list, where it shows. After this app left a first mate, a line
+ * says which. An organization's remote access policy leaves only the
+ * choices its kinds allow, and its line stands in for whatever it took away
+ * (docs/managed-policy.md, "Remote access by kind"). An app that controls
+ * another computer shows that computer's gate with its list, and the first
+ * mate there signs in from here (docs/view.md).
  *
  * When the gate is open only because the custom connection the Firstmate
  * was chosen on needs one fresh check (`FreshCheck`, saved checks an earlier
@@ -103,8 +118,8 @@ export function FirstRunGate() {
   const view = isView(thisMac);
   const left = thisMac?.role === "home" ? thisMac.left : null;
   const [joining, setJoining] = useState(false);
-  // Where the first mate lives, as pressed: nothing until a press, and "ask" after Where I live.
-  const [picked, setPicked] = useState<GateChoice | "ask" | null>(null);
+  // The step a press opened; none is the one the gate opens on.
+  const [picked, setPicked] = useState<GateStep | null>(null);
   // Another computer's commands end at One already running's paste box, and its
   // setup, where HeyGM already runs there, at Join by its address.
   const [joinOpens, setJoinOpens] = useState<
@@ -127,11 +142,11 @@ export function FirstRunGate() {
     policyRead.policy && (choices.length < GATE_CHOICES.length || !movesLater)
       ? remotePolicyLine(policyRead.policy.effective)
       : null;
-  const pickedClosed = picked !== null && picked !== "ask" && !choices.includes(picked);
+  const pickedClosed = (picked === "another" || picked === "running") && !choices.includes(picked);
   useEffect(() => {
     if (!pickedClosed) return;
-    // A policy that closes the opened choice while the gate is up brings back the choices left.
-    setPicked("ask");
+    // A policy that closes the opened choice while the gate is up goes back to the first step.
+    setPicked(null);
     setJoinOpens(null);
     setByCommands(false);
     setHomeAddress(undefined);
@@ -148,7 +163,7 @@ export function FirstRunGate() {
       setShown(true);
       return;
     }
-    // A gate that comes back asks afresh where the first mate lives.
+    // A gate that comes back starts afresh.
     const id = window.setTimeout(() => {
       setShown(false);
       setPicked(null);
@@ -252,6 +267,8 @@ export function FirstRunGate() {
     void window.heygm.auth.cancel().catch(() => {});
   };
 
+  const setups = useClientSetups({ providers, off: !shown || waits, onInstalled: refresh });
+
   useEffect(() => {
     let sawFlight = false;
     const apply = () => {
@@ -322,257 +339,510 @@ export function FirstRunGate() {
     open && !view && !connecting && runningOpen,
     firstRun?.untouched === true,
   );
-  if (!shown) return null;
   const connectingName =
     methodChoice?.name ??
     expired?.name ??
     providers.find((entry) => entry.id === busyProviderId)?.name ??
     null;
   const busyProvider = providers.find((entry) => entry.id === busyProviderId);
-  // The first mate's own computer asks where it lives; a view and a fresh check do not.
+  // The first mate's own computer opens on one step; a view and a fresh check show the list.
   const asks = !view && !fresh;
-  const choice = asks
-    ? pickedClosed
-      ? "ask"
-      : (picked ?? (accounts.length > 0 ? "here" : "ask"))
+  const recovery = accounts.length > 0;
+  const step: GateStep | null = asks
+    ? ((pickedClosed ? null : picked) ?? (recovery ? "list" : "start"))
     : null;
-  const pick = (next: GateChoice | "ask") => {
+  const pick = (next: GateStep | null) => {
     setJoinOpens(null);
     setByCommands(false);
     setHomeAddress(undefined);
     setError(null);
     setPicked(next);
   };
+  const signedIn = (client: SetupClient) =>
+    accounts.some((account) => account.providerId === SETUP_PROVIDERS[client]);
+  // An install takes the page until it is over and its next step pressed.
+  const install =
+    fresh || connecting || joining || picked !== null ? undefined : installShown(setups, signedIn);
+  const claude = providers.find((entry) => entry.id === CLAUDE_PROVIDER_ID);
+  const signInTo = (client: SetupClient) => {
+    const provider = providers.find((entry) => entry.id === SETUP_PROVIDERS[client]);
+    if (provider) connect(provider);
+  };
+  const setUp = (client: SetupClient) => {
+    pick(null);
+    setups.install(client);
+  };
+  const page = connecting ? "connecting" : install ? `install-${install.step}` : (step ?? "list");
+  const blocks = install && setupRuns(install) ? setupBlocks(install) : undefined;
+  useEffect(() => {
+    if (!open || fresh) return;
+    holdFace(
+      blocks !== undefined
+        ? { face: "work", dots: Math.max(0, blocks - 1) }
+        : { face: GATE_FACES[page] ?? "listen" },
+    );
+    return () => holdFace(null);
+  }, [open, fresh, page, blocks]);
+  // The button that was pressed left with its step: the keyboard goes on at the next one's.
+  const gateRef = useRef<HTMLDivElement>(null);
+  const place = joining ? `${page}-open` : page;
+  const placeNow = useRef(place);
+  useEffect(() => {
+    if (placeNow.current === place) return;
+    placeNow.current = place;
+    const now = document.activeElement;
+    if (now && now !== document.body) return;
+    const gate = gateRef.current;
+    const next =
+      gate?.querySelector<HTMLElement>(
+        "[data-gate-main], .fm-gate-choice:not(:disabled), .fm-ai-row:not(:disabled)",
+      ) ?? gate?.querySelector<HTMLElement>("button:not(:disabled)");
+    next?.focus({ preventScroll: true });
+  }, [place]);
+  // Escape presses the shown step's own Back or Cancel (docs/keyboard.md).
+  useEffect(() => {
+    if (!open) return;
+    const down = (event: KeyboardEvent) => {
+      const gate = gateRef.current;
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || !gate) return;
+      const at = document.activeElement;
+      if (at && at !== document.body && !gate.contains(at)) return;
+      if (stepBack(gate)) event.preventDefault();
+    };
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
+  }, [open]);
+  if (!shown) return null;
   const leftNote = left && (
     <p className="fm-join-left" data-left-mac={left.reason}>
       {leftLine(left)}
     </p>
   );
-  return (
-    <div
-      className="fm-gate"
-      data-first-run-gate={open ? "open" : "closing"}
-      data-open={open}
-      data-sign-in-step={
-        methodChoice || notice || prompt || expired || choice === "another" ? "" : undefined
-      }
+  const anotherAi = (
+    <Button variant="ghost" data-gate-another-ai="" onClick={() => pick("list")}>
+      {m.shellGateAnotherAi()}
+    </Button>
+  );
+  const back = (
+    <Button
+      variant="ghost"
+      data-gate-back={step}
+      data-step-back=""
+      onClick={() => pick(backFrom(step))}
     >
-      <div className="fm-gate-inner">
-        {/* The commands route is a setup step, as a sign-in is: it takes the heading's room. */}
-        {choice !== "another" && (
-          <p className="fm-gate-display" data-gate-title="">
-            {fresh
-              ? freshCheckTitle(fresh.label)
-              : view
-                ? GATE_TITLE()
-                : accounts.length > 0
+      {gateBack()}
+    </Button>
+  );
+  const title =
+    connecting && connectingName
+      ? m.accountsSignInTo({ provider: connectingName })
+      : install
+        ? clientSetupTitle(install)
+        : fresh
+          ? freshCheckTitle(fresh.label)
+          : view
+            ? GATE_TITLE()
+            : step === "where"
+              ? gateWhere()
+              : step === "running"
+                ? gateChoiceWords("running").name
+                : recovery
                   ? gateRecoveryTitle()
-                  : gateHomeTitle()}
-          </p>
-        )}
-        {!connecting && ideaKept && (
-          <p className="fm-gate-sub" data-idea-kept="">
-            {m.gameIdeaKept()}
-          </p>
-        )}
-        {!connecting && view && !fresh && (
-          <p className="fm-gate-sub" data-run-line="">
-            {thisMac.needsUpdateThere ? updateThereWords(thisMac) : gateRunLine(thisMac.name)}
-          </p>
-        )}
-        {!connecting && !joining && fresh && (
-          <div className="fm-gate-check" data-fresh-check={fresh.accountId}>
-            {checkError ? (
-              <p role="alert" className="fm-gate-error" data-fresh-check-line="">
-                {checkError}
-              </p>
-            ) : (
-              <p className="fm-gate-sub" data-fresh-check-line="">
-                {freshCheckLine(fresh)}
-              </p>
-            )}
-            <Button
-              variant="primary"
-              pending={checking}
-              pendingLabel={FRESH_CHECK_PENDING()}
-              onClick={() => checkAgain(fresh)}
-            >
-              {FRESH_CHECK_ACTION()}
-            </Button>
-          </div>
-        )}
-        {!connecting && !joining && asks && choice !== "another" && (
-          <p className="fm-gate-sub" data-mac-choice="">
-            {accounts.length > 0 ? (
-              <>
-                {GATE_STILL_NEEDS()}
-                <br />
-                {gateStaysOn()}
-              </>
-            ) : choice === "here" ? (
-              GATE_TITLE()
-            ) : (
-              gateIntro()
-            )}
-          </p>
-        )}
-        {!connecting && choice === "ask" && policySettled && (
-          <>
-            <p className="fm-gate-sub" data-gate-where="">
-              {gateWhere()}
+                  : step === "list"
+                    ? m.accountsListTitle()
+                    : gateHomeTitle();
+  return (
+    <>
+      {asks && !connecting && choices.length > 1 && policySettled && !placeStep(step) && (
+        <div className="fm-gate-corner" data-open={open}>
+          <Button variant="ghost" data-gate-where-open="" onClick={() => pick("where")}>
+            {m.shellGateAnotherComputer()}
+          </Button>
+        </div>
+      )}
+      <div
+        ref={gateRef}
+        className="fm-gate"
+        data-first-run-gate={open ? "open" : "closing"}
+        data-open={open}
+        data-gate-step={page}
+        data-sign-in-step={
+          methodChoice || notice || prompt || expired || step === "another" ? "" : undefined
+        }
+      >
+        <div className="fm-gate-inner">
+          {/* The commands route is a setup step, as a sign-in is: it takes the heading's room. */}
+          {(step !== "another" || connecting) && (
+            <p className="fm-gate-display" data-gate-title="" aria-live="polite">
+              {title}
             </p>
-            <GateChoices choices={choices} onPick={pick} />
-            {movesLater && (
-              <p className="fm-gate-later" data-gate-later="">
-                {gateMoveLater()}
+          )}
+          {!connecting && !install && ideaKept && (
+            <p className="fm-gate-sub" data-idea-kept="">
+              {m.gameIdeaKept()}
+            </p>
+          )}
+          {!connecting && !install && view && !fresh && (
+            <p className="fm-gate-sub" data-run-line="">
+              {thisMac.needsUpdateThere ? updateThereWords(thisMac) : gateRunLine(thisMac.name)}
+            </p>
+          )}
+          {!connecting && !joining && fresh && (
+            <div className="fm-gate-check" data-fresh-check={fresh.accountId}>
+              {checkError ? (
+                <p role="alert" className="fm-gate-error" data-fresh-check-line="">
+                  {checkError}
+                </p>
+              ) : (
+                <p className="fm-gate-sub" data-fresh-check-line="">
+                  {freshCheckLine(fresh)}
+                </p>
+              )}
+              <Button
+                variant="primary"
+                pending={checking}
+                pendingLabel={FRESH_CHECK_PENDING()}
+                onClick={() => checkAgain(fresh)}
+              >
+                {FRESH_CHECK_ACTION()}
+              </Button>
+            </div>
+          )}
+          {install && (
+            <InstallStep
+              state={install}
+              provider={
+                providers.find((entry) => entry.id === SETUP_PROVIDERS[install.client])?.name ?? ""
+              }
+              onSignIn={() => signInTo(install.client)}
+              onAgain={() => setUp(install.client)}
+              other={anotherAi}
+            />
+          )}
+          {!connecting && !install && step === "start" && (
+            <StartStep
+              claude={claude}
+              read={providers.length > 0 && setups.read}
+              missing={setups.missing.includes("claude")}
+              wsl={setups.wsl}
+              onSignIn={() => signInTo("claude")}
+              onSetUp={() => setUp("claude")}
+              onChoose={() => pick("list")}
+              other={anotherAi}
+            />
+          )}
+          {!connecting && !install && step === "list" && recovery && (
+            <p className="fm-gate-sub" data-mac-choice="">
+              {GATE_STILL_NEEDS()}
+            </p>
+          )}
+          {!connecting && step === "where" && (
+            <>
+              <p className="fm-gate-sub" data-gate-later="">
+                {movesLater ? gateMoveLater() : gateStaysOn()}
               </p>
+              <GateChoices
+                choices={choices}
+                onPick={(choice) => pick(choice === "here" ? null : choice)}
+              />
+              {back}
+            </>
+          )}
+          {!connecting && !install && (step === "start" || step === "where") && (
+            <>
+              {policySettled && policyLine && (
+                <p className="fm-gate-later" data-gate-policy="">
+                  {policyLine}
+                </p>
+              )}
+              {leftNote}
+            </>
+          )}
+          {!connecting &&
+            !joining &&
+            fresh &&
+            setups.states
+              .filter((state) => setupRuns(state) || state === installShown(setups, signedIn))
+              .map((state) => (
+                <InstallRow
+                  key={state.client}
+                  state={state}
+                  signedIn={signedIn(state.client)}
+                  onSignIn={signInTo}
+                  onAgain={setups.install}
+                />
+              ))}
+          {!connecting && !joining && !waits && !install && (step === null || step === "list") && (
+            <ProviderChips
+              providers={providers}
+              accounts={accounts}
+              busyProviderId={busyProviderId}
+              onConnect={connect}
+              setups={{ ...setups, install: setUp }}
+              variant="stage"
+            >
+              {step === "list" && !recovery && back}
+            </ProviderChips>
+          )}
+          {!connecting && step === "another" && byCommands && (
+            <CommandsRoute
+              onPaste={() => {
+                setPicked("running");
+                setJoinOpens({ opens: "paste" });
+              }}
+            />
+          )}
+          {!connecting && step === "another" && !byCommands && (
+            <SetUpThere
+              {...(homeAddress ? { address: homeAddress } : {})}
+              onCommands={() => setByCommands(true)}
+              onConnect={(address) => {
+                setPicked("running");
+                setJoinOpens({ opens: "address", address });
+              }}
+            />
+          )}
+          {/* A fresh check shows One already running's group unasked; the policy's line stands in for it. */}
+          {!connecting && step === null && !view && !runningOpen && policyLine && (
+            <p className="fm-gate-later" data-gate-policy="">
+              {policyLine}
+            </p>
+          )}
+          {!connecting &&
+            (step === "running" || (step === null && !view && policySettled && runningOpen)) && (
+              <JoinAnotherMac
+                followStatus={followStatus}
+                cards={step === "running"}
+                key={joinOpens?.opens ?? "chips"}
+                {...(joinOpens ?? {})}
+                {...(step === "running"
+                  ? {
+                      onSetUpFrom: (address: string) => {
+                        setPicked("another");
+                        setJoinOpens(null);
+                        setByCommands(false);
+                        setHomeAddress(address);
+                        setJoining(false);
+                      },
+                    }
+                  : {})}
+                onOpenChange={setJoining}
+                note={step === null ? leftNote : undefined}
+              />
             )}
-            {policyLine && (
-              <p className="fm-gate-later" data-gate-policy="">
-                {policyLine}
+          {!connecting && !joining && (step === "another" || step === "running") && back}
+          {connecting && connectingName && !methodChoice && !prompt && !notice && !expired && (
+            <>
+              <p className="fm-gate-sub" data-connecting={connectingName}>
+                {m.shellGateConnecting({ name: connectingName })}
               </p>
-            )}
-            {leftNote}
-          </>
-        )}
-        {!connecting && !joining && choice !== null && choice !== "ask" && (
-          <button
-            type="button"
-            className="fm-gate-back"
-            data-gate-back={choice}
-            onClick={() => pick("ask")}
-          >
-            <span aria-hidden="true">‹</span> {gateBack()}
-          </button>
-        )}
-        {!connecting && !joining && !waits && (choice === null || choice === "here") && (
-          <ProviderChips
-            providers={providers}
-            accounts={accounts}
-            busyProviderId={busyProviderId}
-            onConnect={connect}
-            setup={{ onInstalled: refresh }}
-            variant="stage"
-          />
-        )}
-        {!connecting && choice === "another" && byCommands && (
-          <CommandsRoute
-            onPaste={() => {
-              setPicked("running");
-              setJoinOpens({ opens: "paste" });
-            }}
-          />
-        )}
-        {!connecting && choice === "another" && !byCommands && (
-          <SetUpThere
-            {...(homeAddress ? { address: homeAddress } : {})}
-            onCommands={() => setByCommands(true)}
-            onConnect={(address) => {
-              setPicked("running");
-              setJoinOpens({ opens: "address", address });
-            }}
-          />
-        )}
-        {/* A fresh check shows One already running's group unasked; the policy's line stands in for it. */}
-        {!connecting && choice === null && !view && !runningOpen && policyLine && (
-          <p className="fm-gate-later" data-gate-policy="">
-            {policyLine}
-          </p>
-        )}
-        {!connecting &&
-          (choice === "running" || (choice === null && !view && policySettled && runningOpen)) && (
-            <JoinAnotherMac
-              followStatus={followStatus}
-              key={joinOpens?.opens ?? "chips"}
-              {...(joinOpens ?? {})}
-              {...(choice === "running"
+              <Button
+                variant="ghost"
+                size="sm"
+                data-connecting-cancel=""
+                data-step-back=""
+                onClick={cancel}
+              >
+                {m.accountsConnectCancel()}
+              </Button>
+            </>
+          )}
+          {error && (
+            <p role="alert" className="fm-gate-error">
+              {error}
+            </p>
+          )}
+          {error && unanswered && !connecting && (
+            <Button
+              variant="secondary"
+              size="sm"
+              data-gate-try-again={unanswered.provider.id}
+              onClick={() => start(unanswered.provider, unanswered.type, unanswered.host)}
+            >
+              {m.settingsForgeTryAgain()}
+            </Button>
+          )}
+          {methodChoice && (
+            <AuthMethodChoice
+              framed
+              provider={methodChoice}
+              onPick={(type) => start(methodChoice, type)}
+              onCancel={() => setMethodChoice(null)}
+            />
+          )}
+          {(notice || prompt) && (
+            <SignInStep
+              framed
+              flow={{
+                key: `${prompt?.providerId ?? notice?.providerId}:${prompt?.promptId ?? ""}`,
+                providerId: prompt?.providerId ?? notice?.providerId ?? "",
+                ...(notice ? { notice } : {}),
+                ...(prompt ? { prompt } : {}),
+              }}
+              providerName={busyProvider?.name ?? ""}
+              onAnswer={answerPrompt}
+              onCancel={() => (prompt ? answerPrompt(null) : cancel())}
+              {...(busyProvider && catalogEntry(busyProvider.id)?.codeSignIn?.enterprise
                 ? {
-                    onSetUpFrom: (address: string) => {
-                      setPicked("another");
-                      setJoinOpens(null);
-                      setByCommands(false);
-                      setHomeAddress(address);
-                      setJoining(false);
+                    enterprise: {
+                      ...(enterpriseHost ? { host: enterpriseHost } : {}),
+                      onUse: (host: string | null) => {
+                        restart.current = { provider: busyProvider, host: host ?? undefined };
+                        cancel();
+                      },
                     },
                   }
                 : {})}
-              onOpenChange={setJoining}
-              note={choice === null ? leftNote : undefined}
             />
           )}
-        {connecting && connectingName && !methodChoice && !prompt && !notice && !expired && (
-          <>
-            <p className="fm-gate-sub" data-connecting={connectingName}>
-              {m.shellGateConnecting({ name: connectingName })}
-            </p>
-            <Button variant="ghost" size="sm" data-connecting-cancel="" onClick={cancel}>
-              {m.accountsConnectCancel()}
-            </Button>
-          </>
-        )}
-        {error && (
-          <p role="alert" className="fm-gate-error">
-            {error}
-          </p>
-        )}
-        {error && unanswered && !connecting && (
-          <Button
-            variant="secondary"
-            size="sm"
-            data-gate-try-again={unanswered.provider.id}
-            onClick={() => start(unanswered.provider, unanswered.type, unanswered.host)}
-          >
+          {expired && !notice && !prompt && (
+            <SignInStep
+              framed
+              flow={{
+                key: `${expired.id}:ended`,
+                providerId: expired.id,
+                ended: { outcome: "failed", expired: true },
+              }}
+              providerName={expired.name}
+              onAnswer={() => {}}
+              onCancel={() => setExpired(null)}
+              onNewCode={() => start(expired, "oauth", enterpriseHost)}
+              onClose={() => setExpired(null)}
+            />
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** The gate's steps on the first mate's own computer: its first page, the AIs, and where the GM lives. */
+type GateStep = "start" | "list" | "where" | "another" | "running";
+
+const placeStep = (step: GateStep | null) =>
+  step === "where" || step === "another" || step === "running";
+
+/** Back goes to the question it came from, then to the gate's first page. */
+const backFrom = (step: GateStep | null): GateStep | null =>
+  step === "another" || step === "running" ? "where" : null;
+
+/** The GM's face on each page; any other waits for the person. */
+const GATE_FACES: Partial<Record<string, GmFace>> = {
+  start: "hello",
+  "install-ready": "star",
+  "install-failed": "oops",
+};
+
+/** The install the page shows: the one that runs, else one whose end asks something. */
+function installShown(
+  setups: ClientSetups,
+  signedIn: (client: SetupClient) => boolean,
+): ClientSetupState | undefined {
+  const running = setups.states.find(setupRuns);
+  if (running) return running;
+  if (setups.installing) return { client: setups.installing, step: "working", running: 0 };
+  const asks = setups.states.filter(({ client, step }) =>
+    step === "failed"
+      ? setups.missing.includes(client)
+      : // Codex signs in without its client, so only whoever watched it install hears of it.
+        !signedIn(client) && (client === "claude" || setups.watched === client),
+  );
+  return asks.find(({ client }) => client === setups.watched) ?? asks[0];
+}
+
+/** The first page: Claude, by the one step it still needs here, or another AI. */
+function StartStep({
+  claude,
+  read,
+  missing,
+  wsl,
+  onSignIn,
+  onSetUp,
+  onChoose,
+  other,
+}: {
+  claude: ProviderView | undefined;
+  /** What this computer has is known, so the button can say what it does. */
+  read: boolean;
+  missing: boolean;
+  wsl: boolean;
+  onSignIn: () => void;
+  onSetUp: () => void;
+  onChoose: () => void;
+  other: React.ReactNode;
+}) {
+  const here = (claude?.authTypes.length ?? 0) > 0;
+  const main = here
+    ? { does: "sign-in", words: m.accountsSignInTo({ provider: claude?.name ?? "" }), go: onSignIn }
+    : missing
+      ? { does: "set-up", words: m.shellGateSetUp({ provider: claude?.name ?? "" }), go: onSetUp }
+      : { does: "choose", words: m.shellGateChooseAi(), go: onChoose };
+  return (
+    <>
+      <p className="fm-gate-sub" data-mac-choice="" data-connect-wsl={wsl || undefined}>
+        {here
+          ? m.shellGateFoundClient({ client: CLIENT_SETUP_NAMES.claude })
+          : wsl
+            ? m.accountsClaudeInWsl()
+            : gateIntro()}
+      </p>
+      <div className="fm-gate-acts">
+        <Button
+          size="lg"
+          data-gate-main={main.does}
+          style={here || read ? undefined : { visibility: "hidden" }}
+          onClick={main.go}
+        >
+          {main.words}
+        </Button>
+        {main.does !== "choose" && other}
+      </div>
+    </>
+  );
+}
+
+/** An install's page: its bar while it runs, then the one next step. */
+function InstallStep({
+  state,
+  provider,
+  onSignIn,
+  onAgain,
+  other,
+}: {
+  state: ClientSetupState;
+  /** The AI the client runs, by name. */
+  provider: string;
+  onSignIn: () => void;
+  onAgain: () => void;
+  other: React.ReactNode;
+}) {
+  if (setupRuns(state))
+    return (
+      <div className="fm-gate-install" data-client-setup={state.step}>
+        <SetupProgress state={state} />
+        <p className="fm-gate-sub" data-mac-choice="">
+          {m.shellGateInstallAside()}
+        </p>
+        {other}
+      </div>
+    );
+  const failed = state.step === "failed";
+  return (
+    <div className="fm-gate-install" data-client-setup={state.step}>
+      <p className="fm-gate-sub" data-mac-choice="" role="status">
+        {failed ? clientSetupWords(state) : m.shellGateLastStep({ provider })}
+      </p>
+      <div className="fm-gate-acts">
+        {failed ? (
+          <Button size="lg" data-gate-main="again" onClick={onAgain}>
             {m.settingsForgeTryAgain()}
           </Button>
+        ) : (
+          <Button size="lg" data-gate-main="sign-in" onClick={onSignIn}>
+            {m.settingsSubscriptionsSignIn()}
+          </Button>
         )}
-        {methodChoice && (
-          <AuthMethodChoice
-            framed
-            provider={methodChoice}
-            onPick={(type) => start(methodChoice, type)}
-            onCancel={() => setMethodChoice(null)}
-          />
-        )}
-        {(notice || prompt) && (
-          <SignInStep
-            framed
-            flow={{
-              key: `${prompt?.providerId ?? notice?.providerId}:${prompt?.promptId ?? ""}`,
-              providerId: prompt?.providerId ?? notice?.providerId ?? "",
-              ...(notice ? { notice } : {}),
-              ...(prompt ? { prompt } : {}),
-            }}
-            providerName={busyProvider?.name ?? ""}
-            onAnswer={answerPrompt}
-            onCancel={() => (prompt ? answerPrompt(null) : cancel())}
-            {...(busyProvider && catalogEntry(busyProvider.id)?.codeSignIn?.enterprise
-              ? {
-                  enterprise: {
-                    ...(enterpriseHost ? { host: enterpriseHost } : {}),
-                    onUse: (host: string | null) => {
-                      restart.current = { provider: busyProvider, host: host ?? undefined };
-                      cancel();
-                    },
-                  },
-                }
-              : {})}
-          />
-        )}
-        {expired && !notice && !prompt && (
-          <SignInStep
-            framed
-            flow={{
-              key: `${expired.id}:ended`,
-              providerId: expired.id,
-              ended: { outcome: "failed", expired: true },
-            }}
-            providerName={expired.name}
-            onAnswer={() => {}}
-            onCancel={() => setExpired(null)}
-            onNewCode={() => start(expired, "oauth", enterpriseHost)}
-            onClose={() => setExpired(null)}
-          />
-        )}
+        {failed && other}
       </div>
     </div>
   );
@@ -580,8 +850,8 @@ export function FirstRunGate() {
 
 /**
  * The choices of where the first mate lives (captain's approval of
- * INF-6207), those the organization's policy leaves open: equal cards in one
- * row, each a button saying what happens before it is pressed. Tab reaches
+ * INF-6207), those the organization's policy leaves open: equal cards one
+ * under the other, each a button saying what happens before it is pressed. Tab reaches
  * each, the arrow keys move between them, and Enter or Space opens one.
  */
 function GateChoices({

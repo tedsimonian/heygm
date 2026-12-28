@@ -7,7 +7,6 @@ import { providerLabel, slotSchema } from "@shared/modelSlots";
 import { personalReadOf } from "@shared/personalSet";
 import { failureProblem } from "@shared/plainProblem";
 import { isAllowanceProvider, servedProviderOf } from "@shared/quota";
-import { type Reasoning, reasoningSchema } from "@shared/reasoning";
 import { type TaskHold, taskHoldWords } from "@shared/taskHold";
 import { planOf } from "@shared/taskPlan";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
@@ -138,7 +137,6 @@ export function taskDetailOf(
     repo: record.repoId ? options.repos.get(record.repoId) : undefined,
   });
   const personal = personalReadOf(timeline);
-  const reasoning = reasoningOf(record, timeline);
   const browser = options.browser?.(id);
   const cost = options.cost?.(record);
   // One read of the task's card evidence serves its time, timeline and Cards row (#2092).
@@ -248,7 +246,6 @@ export function taskDetailOf(
     modelLabel: record.model ? modelLabel(record.model) : null,
     ...(modelReason ? { modelReason } : {}),
     ...(modelChoice ? { modelChoice } : {}),
-    ...(reasoning ? { reasoning } : {}),
     cards,
     events,
     ...(options.timeline
@@ -341,28 +338,6 @@ function cardIdsOf(timeline: readonly TaskEvent[]): string[] {
       ids.add(event.ref);
   }
   return [...ids];
-}
-
-/**
- * The reasoning the crewmate's session opened at (`TaskDetail.reasoning`,
- * FI3-439): what its newest dispatch recorded beside the model, or the
- * newest reopen that carried out a change of effort
- * (`TaskPlacement.setEffortSwitch`), while the record still names that
- * model.
- */
-function reasoningOf(record: TaskRecord, timeline: readonly TaskEvent[]): Reasoning | undefined {
-  const opened = timeline.findLast(
-    (event) =>
-      event.kind === "dispatched" ||
-      (event.kind === "note" && typeof event.data?.effortOpened === "object"),
-  );
-  const fact =
-    opened?.kind === "dispatched"
-      ? opened.data
-      : (opened?.data?.effortOpened as Record<string, unknown> | undefined);
-  if (!fact || !record.model || fact.model !== record.model) return undefined;
-  const reasoning = reasoningSchema.safeParse(fact.reasoning);
-  return reasoning.success ? reasoning.data : undefined;
 }
 
 /**

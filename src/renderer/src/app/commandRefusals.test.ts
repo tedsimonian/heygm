@@ -407,6 +407,7 @@ describe("why a window command cannot run now", () => {
       "settings.keyboard",
       "whats-new.show",
       "story.open",
+      "editors.open",
       "work.open",
       "words.open",
       "size.larger",

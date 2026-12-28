@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "Můžete dělat něco jiného. HeyGM se otevře, až bude hotovo.",
+  "gitSetupClose": "Zavřít HeyGM",
+  "gitSetupFailed": "Git není nainstalován. Zkuste to znovu.",
+  "gitSetupFailedDownload": "Git není nainstalován. Zkontrolujte internet a zkuste to znovu.",
+  "gitSetupInstall": "Nainstalovat Git",
+  "gitSetupNeedsPc": "HeyGM potřebuje Git pro Windows. Nainstalujte ho na tento počítač a pak HeyGM spusťte znovu.",
+  "gitSetupOpens": "HeyGM se teď otevírá.",
+  "gitSetupReady": "Git je připraven",
+  "gitSetupRunning": "Instaluje se Git",
+  "gitSetupTitle": "HeyGM potřebuje Git",
+  "gitSetupUnsafe": "Stažený soubor nebyl správný",
+  "gitSetupUnsafeWhy": "Nebyl to soubor podepsaný tvůrci Gitu, takže ho HeyGM neotevřel. Zkuste to znovu.",
+  "gitSetupWhy": "Git uchovává každou verzi vaší hry, takže se můžete vždy vrátit."
+}

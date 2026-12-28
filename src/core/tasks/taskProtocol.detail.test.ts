@@ -216,9 +216,11 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.reasoning).toEqual({ level: "high", lower: "quick" });
     expect(taskDetailSchema.safeParse(detail).success).toBe(true);
     expect(protocol.detail("unsaid")).not.toHaveProperty("reasoning");
-    expect(protocol.board().tasks.find((task) => task.id === "quick")).not.toHaveProperty(
-      "reasoning",
-    );
+    // The board's row says the same: a cartridge shows it (docs/crew-stage.md).
+    const row = (id: string) => protocol.board().tasks.find((task) => task.id === id);
+    expect(row("quick")?.reasoning).toEqual({ level: "high", lower: "quick" });
+    expect(row("unsaid")).toBeDefined();
+    expect(row("unsaid")).not.toHaveProperty("reasoning");
     // Dispatched again on another model that says nothing: the old reasoning
     // was about the old model, so the record no longer claims one.
     tasks.starts.dispatch("quick", {

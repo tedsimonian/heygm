@@ -11,6 +11,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { customChatCall, customChatText, sendCustomStream } from "../helpers/customApiDialect";
 import { scratchDir } from "../helpers/scratchDirs";
+import { showEveryAi } from "./connectList";
 import {
   customApiBlock,
   customApiEditDialog,
@@ -231,6 +232,7 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     await fillCustomApi(page, {
@@ -302,6 +304,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     expect(api.requests).toHaveLength(sentBeforeRestart);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await expect(
       page.locator('[data-connect-chips="foot"] [data-connect-custom-api]'),
     ).toBeVisible();
@@ -880,6 +883,7 @@ test("a name DNS answers with a reserved address is refused naming the answers, 
   const page = launched.page;
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("tab", { name: "Intelligence" }).click();
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
   const f = customApiForm(page);
   const address = `https://${target}${new URL(api.baseUrl).pathname}`;
@@ -1039,6 +1043,7 @@ for (const mode of [
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     const protocol = networkMode === "public" ? "openai-completions" : "openai-responses";

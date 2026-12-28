@@ -22,6 +22,7 @@ import { CLAUDE_PROVIDER_ID, catalogEntry } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { consumerConfigMessage, grpcWebOkBody } from "../support/grpcWebEncoder";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { type StubCopilot, startStubCopilot } from "./copilotAllowance";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -555,6 +556,7 @@ test.describe("the real quota sensor, end to end", () => {
     // Terminal's login, which an outside switch moves, and the Claude chip
     // stays a live way to add another account in a folder of its own.
     await expect(row).toContainText(m.settingsSubscriptionsClaudeTerminalLogin());
+    await showEveryAi(app.page.locator("[data-subscriptions-list]"));
     const claudeChip = app.page.locator(
       `[data-connect-chips="foot"] [data-connect-provider="${CLAUDE_PROVIDER_ID}"]`,
     );
@@ -966,7 +968,10 @@ test.describe("the real quota sensor, end to end", () => {
 
     // The chip to add another account names Copilot, with no note under it
     // (INF-838, the captain's answer).
+    await showEveryAi(app.page.locator("[data-subscriptions-list]"));
     const chip = app.page.locator('[data-connect-provider="github-copilot"]');
-    await expect(chip).toHaveText(catalogEntry("github-copilot")?.name as string);
+    await expect(chip).toHaveText(
+      `${catalogEntry("github-copilot")?.name}${m.accountsListAnother()}`,
+    );
   });
 });
