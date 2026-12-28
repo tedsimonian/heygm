@@ -24,7 +24,7 @@ const job = (id: string) => {
 const needs = (id: string) => [job(id).needs ?? []].flat();
 
 // What the jobs after a called workflow read once GitHub never placed one of
-// its legs (docs/testing.md, "A probe of a job GitHub never placed").
+// its legs.
 const afterRefusal = { success: false, failure: false, always: true, cancelled: false };
 const afterPass = { ...afterRefusal, success: true };
 const cancelledRun = { ...afterRefusal, cancelled: true };
