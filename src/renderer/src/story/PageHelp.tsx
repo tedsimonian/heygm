@@ -9,12 +9,12 @@ import {
   smallSuggestion,
 } from "@shared/story/types";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { useShellStore } from "../app/store";
 import { Button, TextArea } from "../design";
-import { settingsPlaceState } from "../plugins/point/settingsPlace";
+import { openWriterSettings } from "./openStory";
 import { PageButton } from "./StoryNames";
 import { SuggestionCard } from "./SuggestionCard";
 import { failureWords, problemWords } from "./storyWords";
+import { useTyped, wishBox } from "./typed";
 
 type Asking = {
   book: StoryBook;
@@ -71,8 +71,14 @@ export function PageSuggestions({ book, page, saveFirst }: Omit<Asking, "writer"
 }
 
 /** Asks the writing model for new words. They come back as a suggestion. */
-export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
-  const [ask, setAsk] = useState("");
+export function WriteHelp({
+  book,
+  page,
+  writer,
+  saveFirst,
+  onTaste,
+}: Asking & { onTaste: () => void }) {
+  const [ask, setAsk] = useTyped(wishBox(page.id));
   const { busy, failed, run } = useAsk(saveFirst);
   const write = async () => {
     if (ask.trim() === "" || busy) return;
@@ -120,13 +126,18 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
           onClick={() =>
             void saveFirst().then((saved) => {
               if (saved === null) return;
-              useShellStore.setState(
-                settingsPlaceState({ section: "subscriptions", item: "story-writer" }),
-              );
+              openWriterSettings();
             })
           }
         >
           {m.commandSettingsOpen()}
+        </Button>
+        <Button
+          variant="ghost"
+          data-story-taste-open=""
+          onClick={() => void saveFirst().then((saved) => saved !== null && onTaste())}
+        >
+          {m.storyTasteOpen()}
         </Button>
       </div>
       <div data-story-hint="">

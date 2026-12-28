@@ -136,6 +136,7 @@ Each read by a task is recorded with the page's version.
 When a page is approved again, the Story screen names the tasks made with the older version.
 
 A suggestion changes a page or adds one.
+A new page of a name that already waits for the person is refused, so there is no second one; a private note is never spoken of.
 It waits on the page, and Use it puts it in the draft, where the person can still change it before approving.
 Lists only ever grow by a suggestion, so using one never drops the person's own facts.
 
@@ -143,6 +144,13 @@ Lists only ever grow by a suggestion, so using one never drops the person's own 
 
 Settings → Intelligence, "Story writing model", picks any connected model that can write.
 With no pick, HeyGM uses the strongest slotted model below the costliest slot.
+
+"Pick by a blind test", there and under Help me write, lets the person judge with their own eyes (`src/renderer/src/story/Taste.tsx`).
+They say what moment to write and tick two to four connected models, and each writes that moment once with the pages it touches, a page still waiting for approval marked as a draft.
+The texts come back in a random order, with no name in the window's text or labels until the person picks one; the pick becomes the writing model.
+A model that gives no text is named as missing, never replaced by another, and one text alone is not shown, since there is nothing to compare it with.
+A wish typed in Help me write starts the test, and both boxes keep their words while the window runs (`typed.ts`); leaving the test goes back to where it was opened, Help me write or Settings.
+
 A picked model that is not connected is never replaced by another, since the voice is what was picked: the Story screen says so and asks for nothing.
 
 Help me write sends the page, the page the story is told on, the pages it touches and the person's words, and the answer becomes a suggestion.
@@ -153,7 +161,8 @@ A clash is kept only when both quotes are in the two pages word for word, so the
 "It's on purpose" keeps that pair from being shown again.
 Each spends one turn on the person's own subscription and are recorded in the usage ledger.
 Find them in my words is the third use, and a note is never sent.
-`src/core/story/storyWriter.ts` owns all three.
+The blind test is the fourth, one turn for each model ticked.
+`src/core/story/storyWriter.ts` owns all four.
 
 ## Problems the app finds by itself
 
