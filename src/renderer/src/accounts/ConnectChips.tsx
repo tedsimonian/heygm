@@ -4,7 +4,7 @@ import {
   ANTIGRAVITY_SIGN_IN_WORDS,
   antigravityMissingText,
 } from "@shared/antigravity";
-import type { SetupClient } from "@shared/clientSetup";
+import { CLIENT_SETUP_NAMES, type SetupClient } from "@shared/clientSetup";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthPromptView, ProviderView, SignInWarning } from "@shared/providers";
 import {
@@ -16,40 +16,24 @@ import {
   providerSignInNote,
 } from "@shared/providers";
 import type React from "react";
-import { Fragment, useEffect, useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
+import { type ClientSetups, installerFor } from "./useClientSetups";
 import "./connectChips.css";
 
 /**
- * The provider chip row and the sign-in aside, shared by the first-launch
- * gate on the stage and the Intelligence tab's "Add account" foot (design
- * skill `components/core/ConnectChips`). One row: the providers whose
- * accounts can serve Firstmate itself, and - a hairline apart, under the
- * micro label "crew only" - any whose accounts can only run crew. The
- * grouping is derived from the catalog's roles and is the guidance; every
- * provider in today's catalog serves Firstmate, so the row is one group.
- * Every chip stays a live button. Sign-in is the provider's
+ * The list of AIs to connect and the sign-in aside, shared by the
+ * first-launch gate on the stage and Settings' Add an AI (design skill
+ * `components/core/ConnectChips`). One row each: the four most people have,
+ * then the rest behind Show more, where one whose accounts can only run
+ * crew says so on its row, derived from the catalog's roles. A row signs
+ * in, or first installs the program its AI needs. Sign-in is the provider's
  * own flow (a browser bounce, a device code, a pasted key), rendered by the
- * same aside wherever the row sits; nothing here names the machinery.
+ * same aside wherever the list sits; nothing here names the machinery.
  */
-
-const plusIcon = (
-  <svg
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14M12 5v14" />
-  </svg>
-);
 
 /**
  * A connected account on the stage, in its chip's place: why it cannot
@@ -97,12 +81,15 @@ function ProviderChip({
   providerId,
   name,
   reason,
+  installs,
   busy,
   onConnect,
   children,
 }: {
   providerId: string;
   name: string;
+  /** The program a press installs first; absent while the press connects. */
+  installs: SetupClient | undefined;
   /** Why the chip cannot be pressed; absent while it can. */
   reason: string | undefined;
   busy: boolean;
@@ -113,8 +100,9 @@ function ProviderChip({
   return (
     <button
       type="button"
-      className="fm-connect-chip"
+      className="fm-ai-row"
       data-connect-provider={providerId}
+      data-install-client={installs}
       aria-label={name}
       title={reason === undefined ? name : undefined}
       aria-description={reason !== undefined && reason !== name ? reason : undefined}
@@ -172,7 +160,12 @@ export type ProviderChipsProps = {
    */
   place?: "here" | "there";
   placeName?: string;
-  setup?: { deviceId?: string; onInstalled?: () => void };
+  /** Installing what an AI needs first, where this list can (./useClientSetups.ts). */
+  setups?: ClientSetups;
+  /** A provider to show even while it waits behind Show more. */
+  show?: string | undefined;
+  /** A button of its place, such as Back, in front of Show more. */
+  children?: React.ReactNode;
   /**
    * A computer's Custom API chip. `onOpen` absent keeps it disabled, with
    * `note` (an older Firstmate there).
@@ -180,13 +173,17 @@ export type ProviderChipsProps = {
   custom?: { onOpen?: () => void; note?: string };
 };
 
-function installerFor(provider: ProviderView): SetupClient | undefined {
-  if (provider.unavailable?.comingSoon) return undefined;
-  if (provider.id === CLAUDE_PROVIDER_ID) return "claude";
-  if (provider.id === CODEX_PROVIDER_ID) return "codex";
-  return undefined;
-}
+/** The AIs a list opens with, in order; the rest wait behind Show more. */
+const FIRST_AIS: readonly string[] = [
+  CLAUDE_PROVIDER_ID,
+  CODEX_PROVIDER_ID,
+  "xai",
+  "github-copilot",
+];
+/** A list this short shows whole: Show more would save nothing. */
+const WHOLE_LIST = FIRST_AIS.length + 1;
 
+/** The AIs to choose from (design skill `components/core/ConnectChips`), one row each. */
 export function ProviderChips({
   providers,
   accounts,
@@ -196,49 +193,36 @@ export function ProviderChips({
   variant,
   place = "here",
   placeName,
-  setup: clientSetup,
+  setups,
   custom,
+  show,
+  children,
 }: ProviderChipsProps) {
   const [customOpen, setCustomOpen] = useState(false);
-  const [missing, setMissing] = useState<SetupClient[]>([]);
-  const [installing, setInstalling] = useState<SetupClient>();
-  const [failed, setFailed] = useState<SetupClient>();
-  const deviceId = clientSetup?.deviceId;
-  const canInstall = !!clientSetup && !signInOff && providers.some(installerFor);
-  useEffect(() => {
-    let live = true;
-    setMissing([]);
-    if (canInstall)
-      void window.heygm.auth
-        .missingClients?.(deviceId)
-        .then((answer) => {
-          if (live) setMissing(answer);
-        })
-        .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [canInstall, deviceId]);
-  const setup = async (client: SetupClient) => {
-    setInstalling(client);
-    setFailed(undefined);
-    try {
-      if (!(await window.heygm.auth.installClient(client, deviceId))) setFailed(client);
-      setMissing(await window.heygm.auth.missingClients(deviceId));
-      clientSetup?.onInstalled?.();
-    } catch {
-      setFailed(client);
-    } finally {
-      setInstalling(undefined);
-    }
-  };
+  const [more, setMore] = useState(false);
+  const missing = setups?.missing ?? [];
+  const installing = setups?.installing;
   const home = useFirstMatePlace();
   const groups = groupProviders(providers);
   const connected = new Map<string, AccountView>();
   for (const account of accounts) {
     if (!connected.has(account.providerId)) connected.set(account.providerId, account);
   }
+  // The program an account that is there still needs: a row under the account.
+  const installRow = (client: SetupClient) => (
+    <button
+      type="button"
+      className="fm-ai-row"
+      data-install-client={client}
+      disabled={!!installing}
+      onClick={() => setups?.install(client)}
+    >
+      <b>{client === "claude" ? m.accountsInstallClaude() : m.accountsInstallCodex()}</b>
+    </button>
+  );
   const chip = (provider: ProviderView) => {
+    const client = installerFor(provider);
+    const setupClient = client && !signInOff && missing.includes(client) ? client : undefined;
     const busy = busyProviderId === provider.id;
     const account = connected.get(provider.id);
     // No way in, and the backend said why (a client the person installs,
@@ -256,7 +240,7 @@ export function ProviderChips({
         (account.connected
           ? undefined
           : m.accountsConnectNotSignedInYet({ provider: provider.name, here: home.this }));
-      return (
+      const shown = (
         <ConnectedAccount
           key={provider.id}
           providerId={provider.id}
@@ -268,6 +252,14 @@ export function ProviderChips({
           <span>{account.label}</span>
           {note && <span className="fm-connect-chip-note">{note}</span>}
         </ConnectedAccount>
+      );
+      return setupClient === "claude" ? (
+        <Fragment key={provider.id}>
+          {shown}
+          {installRow(setupClient)}
+        </Fragment>
+      ) : (
+        shown
       );
     }
     // Each Claude and Antigravity account here, and on a newer work computer,
@@ -298,8 +290,6 @@ export function ProviderChips({
     // account and the row follows it (docs/quota.md, "A changed login").
     // Neither names the client behind Claude (tests/e2e/phase5-quota.spec.ts).
     const claudeTaken = loginTaken && provider.id === CLAUDE_PROVIDER_ID;
-    const client = installerFor(provider);
-    const setupClient = client && canInstall && missing.includes(client) ? client : undefined;
     const note = setupClient
       ? undefined
       : unavailable && provider.id === CLAUDE_PROVIDER_ID && place === "there"
@@ -336,50 +326,43 @@ export function ProviderChips({
         : loginTaken
           ? (claudeRest ?? name)
           : undefined;
-    const chipElement = (
+    // Claude runs only through its own client, so its row installs that first.
+    // Codex signs in without one, so its client waits behind Show more.
+    const installs = setupClient === "claude" ? setupClient : undefined;
+    const small = busy
+      ? m.accountsConnectConnecting()
+      : installs
+        ? m.accountsListInstalls({ client: CLIENT_SETUP_NAMES[installs] })
+        : (note ??
+          providerSignInNote(provider) ??
+          (account
+            ? reason
+              ? undefined
+              : m.accountsListAnother()
+            : catalogServesRole(provider.id, "firstmate")
+              ? undefined
+              : m.accountsConnectCrewOnly()));
+    const row = (
       <ProviderChip
         key={provider.id}
         providerId={provider.id}
         name={name}
-        reason={signInOff ?? reason}
-        busy={busy}
-        onConnect={() => onConnect(provider)}
+        reason={signInOff ?? (installs ? undefined : reason)}
+        installs={installs}
+        busy={busy || (installs !== undefined && installing !== undefined)}
+        onConnect={() => (installs ? setups?.install(installs) : onConnect(provider))}
       >
-        {plusIcon}
-        <span>{busy ? m.accountsConnectConnecting() : provider.name}</span>
-        {note && <span className="fm-connect-chip-note">{note}</span>}
-        {providerSignInNote(provider) && (
-          <span className="fm-connect-chip-note">{providerSignInNote(provider)}</span>
-        )}
+        <b>{provider.name}</b>
+        {small && <span className="fm-connect-chip-note">{small}</span>}
       </ProviderChip>
     );
-    if (setupClient)
-      return (
-        <Fragment key={provider.id}>
-          {chipElement}
-          <button
-            type="button"
-            className="fm-connect-chip"
-            data-install-client={setupClient}
-            disabled={!!installing}
-            onClick={() => void setup(setupClient)}
-          >
-            {installing === setupClient
-              ? m.accountsInstalling()
-              : setupClient === "claude"
-                ? m.accountsInstallClaude()
-                : m.accountsInstallCodex()}
-          </button>
-          {failed === setupClient && <span role="status">{m.accountsInstallFailed()}</span>}
-        </Fragment>
-      );
-    const install = unavailable?.link;
-    if (!install) return chipElement;
-    // Where to install what is missing sits beside the chip, never inside
-    // it: the chip is a button, and a link inside a button is never reached.
+    const install = installs ? undefined : unavailable?.link;
+    if (!install) return row;
+    // Where to install what is missing sits under the row, never inside
+    // it: the row is a button, and a link inside a button is never reached.
     return (
-      <Fragment key={provider.id}>
-        {chipElement}
+      <div key={provider.id} className="fm-ai-with-link">
+        {row}
         <a
           href={install.url}
           className="fm-connect-chip-link"
@@ -391,50 +374,82 @@ export function ProviderChips({
         >
           {install.label}
         </a>
-      </Fragment>
+      </div>
     );
   };
+  // An account on the stage, an AI at work and one a card asked for always show.
+  const forward = (provider: ProviderView) =>
+    FIRST_AIS.includes(provider.id) ||
+    busyProviderId === provider.id ||
+    show === provider.id ||
+    (variant === "stage" && connected.has(provider.id));
+  const rank = (provider: ProviderView) => {
+    const at = FIRST_AIS.indexOf(provider.id);
+    return at < 0 ? FIRST_AIS.length : at;
+  };
+  const customRow = place === "here" || (place === "there" && custom !== undefined);
+  // Codex signs in without its client, so the first launch leaves that install to Settings.
+  const codexClient = variant === "foot" && missing.includes("codex") && !signInOff;
+  const whole = providers.length + (customRow ? 1 : 0) <= WHOLE_LIST && !codexClient;
+  const hidden = !whole && !providers.every(forward);
+  const wide = whole || more || !hidden;
+  const shownOf = (group: readonly ProviderView[]) =>
+    [...group].sort((a, b) => rank(a) - rank(b)).filter((entry) => wide || forward(entry));
+  const crew = shownOf(groups.crew);
   return (
-    <div className="fm-connect-chips" data-connect-chips={variant}>
-      {groups.firstmate.map(chip)}
-      {place === "here" && (
-        <button
-          type="button"
-          className="fm-connect-chip"
-          data-connect-custom-api
-          onClick={() => setCustomOpen(true)}
-        >
-          {plusIcon}
-          <span>{m.accountsConnectCustomApi()}</span>
-        </button>
-      )}
-      {place === "there" && custom && (
-        <button
-          type="button"
-          className="fm-connect-chip"
-          data-connect-custom-api
-          disabled={!custom.onOpen}
-          title={custom.note}
-          onClick={() => custom.onOpen?.()}
-        >
-          {plusIcon}
-          <span>{m.accountsConnectCustomApi()}</span>
-          {custom.note && <span className="fm-connect-chip-note">{custom.note}</span>}
-        </button>
+    <div className="fm-ai-list" data-connect-chips={variant} data-wide={wide || undefined}>
+      <div className="fm-ai-rows">
+        {shownOf(groups.firstmate).map(chip)}
+        {crew.length > 0 && (
+          <div className="fm-ai-crew" data-connect-group="crew">
+            {crew.map(chip)}
+          </div>
+        )}
+        {wide && customRow && (
+          <button
+            type="button"
+            className="fm-ai-row"
+            data-connect-custom-api
+            disabled={place === "there" && !custom?.onOpen}
+            title={place === "there" ? custom?.note : undefined}
+            onClick={() => (place === "there" ? custom?.onOpen?.() : setCustomOpen(true))}
+          >
+            <b>{m.accountsConnectCustomApi()}</b>
+            {place === "there" && custom?.note && (
+              <span className="fm-connect-chip-note">{custom.note}</span>
+            )}
+          </button>
+        )}
+      </div>
+      {(children || hidden || codexClient) && (
+        <div className="fm-ai-foot">
+          {children}
+          {wide && codexClient && (
+            <Button
+              variant="ghost"
+              data-install-client="codex"
+              disabled={installing !== undefined}
+              onClick={() => setups?.install("codex")}
+            >
+              {m.accountsInstallCodex()}
+            </Button>
+          )}
+          {hidden && (
+            <Button
+              variant="ghost"
+              data-connect-more=""
+              aria-expanded={more}
+              onClick={() => setMore(!more)}
+            >
+              {more ? m.cardFilesShowFewer() : m.storyCardMore()}
+            </Button>
+          )}
+        </div>
       )}
       {customOpen && (
         <CustomApiDialog label={m.accountsCustomApiAddTitle()} onClose={() => setCustomOpen(false)}>
           <CustomApiForm firstSetup={variant === "stage"} onClose={() => setCustomOpen(false)} />
         </CustomApiDialog>
-      )}
-      {groups.crew.length > 0 && (
-        // The label and its chips wrap as one unit, so "crew only" never
-        // ends a line with its group on the next.
-        <span className="fm-connect-group" data-connect-group="crew">
-          {groups.firstmate.length > 0 && <span className="fm-connect-sep" aria-hidden="true" />}
-          <span className="fm-connect-label">{m.accountsConnectCrewOnly()}</span>
-          {groups.crew.map(chip)}
-        </span>
       )}
     </div>
   );
@@ -523,7 +538,7 @@ export function AuthMethodChoice({
         <Button variant="secondary" size="sm" onClick={() => onPick("api_key")}>
           {API_KEY_LABEL}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onCancel}>
+        <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
           {m.accountsConnectCancel()}
         </Button>
       </div>
@@ -613,6 +628,16 @@ function signInWays(prompt: AuthPromptView): Readonly<Record<string, string>> | 
     : undefined;
 }
 
+/**
+ * Presses the Back or Cancel of the step shown in `root`, for Escape: each
+ * step marks its own with `data-step-back`. False with none to press.
+ */
+export function stepBack(root: HTMLElement): boolean {
+  const back = root.querySelector<HTMLButtonElement>("[data-step-back]:not(:disabled)");
+  back?.click();
+  return back !== null;
+}
+
 export function AuthPromptPanel({
   prompt,
   promptValue,
@@ -627,6 +652,8 @@ export function AuthPromptPanel({
   const entry = catalogEntry(prompt.providerId);
   const keyWhere = prompt.kind === "secret" ? entry?.keySignIn : undefined;
   const ways = entry && signInWays(prompt);
+  // A key or a code is needed; only a text question may be left blank.
+  const empty = prompt.kind !== "text" && promptValue.trim() === "";
   return (
     <div
       className="fm-connect-aside"
@@ -652,7 +679,7 @@ export function AuthPromptPanel({
               {ways?.[option.id] ?? option.label}
             </Button>
           ))}
-          <Button variant="ghost" size="sm" onClick={() => onAnswer(null)}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={() => onAnswer(null)}>
             {m.accountsConnectCancel()}
           </Button>
         </div>
@@ -661,7 +688,7 @@ export function AuthPromptPanel({
           style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}
           onSubmit={(event: React.FormEvent) => {
             event.preventDefault();
-            onAnswer(promptValue);
+            if (!empty) onAnswer(promptValue);
           }}
         >
           <div style={{ flex: 1, minWidth: 220 }}>
@@ -674,10 +701,10 @@ export function AuthPromptPanel({
               autoFocus
             />
           </div>
-          <Button variant="primary" size="sm" type="submit">
+          <Button variant="primary" size="sm" type="submit" disabled={empty}>
             {m.accountsConnectSubmit()}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => onAnswer(null)}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={() => onAnswer(null)}>
             {m.accountsConnectCancel()}
           </Button>
         </form>

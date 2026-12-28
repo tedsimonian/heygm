@@ -83,7 +83,7 @@ describe("a review window's reads on a computer that runs work", () => {
     await expect(async () =>
       callbacks.onQueryTasks?.({ since: SINCE, until: UNTIL }, new AbortController().signal),
     ).rejects.toThrow(
-      "the computer where your first mate lives runs an older HeyGM that cannot read a review window. Update HeyGM there, or list tasks without since and until.",
+      "the computer where your GM lives runs an older HeyGM that cannot read a review window. Update HeyGM there, or list tasks without since and until.",
     );
     await expect(async () =>
       callbacks.onReadConversation?.(

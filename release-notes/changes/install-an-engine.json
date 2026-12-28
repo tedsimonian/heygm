@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "install-an-engine",
+      "kind": "feature",
+      "title": "HeyGM shows you how to install a game engine",
+      "body": "When the engine you picked is not on your computer, HeyGM now shows the steps to install it on Windows or Linux, in your language. Press Look again and HeyGM checks that it worked. HeyGM installs nothing by itself. Find the steps in Make a game, or in Settings, General, Game tests.",
+      "area": "settings",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "The website's pages for game tests come with the feature that starts them from a conversation.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

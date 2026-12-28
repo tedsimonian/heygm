@@ -1,6 +1,5 @@
 import { HERE } from "@shared/deviceNames";
 import { currentLanguage } from "@shared/i18n/current";
-import { formatNumber } from "@shared/i18n/format";
 import { ownLanguageName, SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { loadLanguage } from "@shared/i18n/load";
 import * as m from "@shared/i18n/messages.generated";
@@ -14,9 +13,9 @@ import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
 import { useShellStore } from "../app/store";
-import { CREW_NAMES_UP_TO } from "../character/crew/orbitalPlanes";
 import { Button, GroupedPills, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { FontRows } from "./FontRows";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
@@ -118,7 +117,7 @@ export function LanguageRow({ computer, view }: { computer: string; view: boolea
           onBlur={() => {
             if (draft !== null) apply(draft);
           }}
-          style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+          style={FIRSTMATE_SELECT_STYLE}
         >
           <option value={NO_CHOICE}>
             {FOLLOWS_COMPUTER
@@ -269,9 +268,7 @@ export function AppearanceTab() {
           id="crew-labels"
           error={errorFor("crewLabels")}
           title={m.settingsAppearanceCrewLabels()}
-          description={m.settingsAppearanceCrewLabelsDescription({
-            count: formatNumber(CREW_NAMES_UP_TO),
-          })}
+          description={m.settingsAppearanceCrewLabelsDescription()}
           control={
             <GroupedPills
               name={m.settingsAppearanceCrewLabels()}
@@ -408,25 +405,25 @@ function SoundRows() {
               aria-label={m.settingsSoundStyle()}
               value={style}
               onChange={(event) => setAmbientStyle(event.target.value)}
-              style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+              style={FIRSTMATE_SELECT_STYLE}
             >
               {STYLE_GROUPS.map(([group, styles]) => (
-                <optgroup key={styles[0]} label={group()}>
+                <SelectGroup key={styles[0]} label={group()}>
                   {styles.map((id) => (
                     <option key={id} value={id}>
                       {STYLE_WORDS[id].name()}
                     </option>
                   ))}
-                </optgroup>
+                </SelectGroup>
               ))}
               {own.length > 0 && (
-                <optgroup label={m.settingsSoundStyleGroupYours()}>
+                <SelectGroup label={m.settingsSoundStyleGroupYours()}>
                   {own.map((saved) => (
                     <option key={saved.id} value={saved.id}>
                       {saved.name}
                     </option>
                   ))}
-                </optgroup>
+                </SelectGroup>
               )}
             </select>
           }

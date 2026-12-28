@@ -1,4 +1,11 @@
-How the first mate communicates: a card, never a chat bubble.
+How the GM communicates: a card, never a chat bubble.
+A card shows one thing at a time.
+Its head says who asks in words, “Your GM asks”, in place of the Decision chip; news wears no chip, since its place in Finished says it.
+The work it is about leads the head by its name, once: a code such as SCR-7 stays in its Details, and a meta line that only repeats the name is not drawn.
+Its first words, first picture and question stay in sight and a long rest waits behind Read more (`docs/card-authoring.md`).
+Its foot is one row, the field and then the choices, and becomes two while the person writes or when one row cannot hold them; Chat reads Send once something is typed.
+The air around the lower rows is `--card-foot-air`, `--space-3`, and `--space-2` in a window 700 px high or less, so a low window keeps its room for the words.
+A decision with two choices or more offers Other choices, which asks for new ones; one with a single choice, or with a choice that runs a step, offers Decline.
 ONE card shape; the chip is derived from what the card is, never declared: `decision` (chip "Decision", accent) has actions and asks the user to choose; `note` (chip "Note", neutral) has none and states a fact; `attention` (chip "Attention", danger) is the app's own card when no agent can act on it - a provider needs sign in, the first mate is out of quota or hit an error, or a crewmate has stayed stuck through a nudge and two unanswered wakes (the stall card: "<task> has been stuck for 1h 20m", with Nudge, Back to backlog and a danger Discard); every attention card has a reply row the first mate answers, and one shown while the first mate is down keeps the reply and stays up until the first mate is back and answers it; plus `record` - a task's record (status pill in the task record card; body `TaskRecord`; never any card actions - its footer is the host's action bar, a lead sentence then Drop task and the one next step, Start / Continue / Show the card, and put in, discard and keep stay on cards).
 A card the first mate writes is its own: its head says “first mate”, even when its buttons act on a task, and it names the tasks it is about in its words, where each key is a link.
 Before “first mate” its head names the projects of those tasks as project parts, `INF · DOP · first mate`, the first two then `+1` (`../core/TaskKey`, "The card's own key"), so its project reads at a glance as a crewmate card's does.
@@ -9,6 +16,9 @@ A working preview is a decision whose body is interactive, not a kind of its own
 An ended card (chip "Ended", neutral) is a card its author ended after the user had seen it: it keeps its place, its body as last seen and its field, and its choices give way to one primary Close on ⌘1, where a note's button sits; the corner minus reads Close too, and its thread ends with the app's line saying who ended it and why (`CardThread.prompt.md`, "An ended card's line").
 Every agent card is the head of a thread with its author and carries one field above its buttons, with Chat after them (but the welcome, which takes none, `CardThread.prompt.md`); the thread's own rules are `CardThread.prompt.md`, and a card with a thread open is one column of a single container rather than a surface of its own.
 While a crewmate's turn runs on its card before anyone wrote under it, a working row stands between the hairline and the field, or above the buttons on a card with no field, where a collapsed thread's latest line would (`CardThread.prompt.md`, "Working before a thread").
+A card that asks for a choice says "Your GM asks" in `--fg-3` where other kinds wear their chip.
+At rest its corner shows only the minus; Point at, the ⋯ menu, the size control and the reply field's key come forward while the pointer or the keyboard is in the card, and always on a touch screen (`design/cards/responseCard.css`).
+
 A card whose author ran on a model names it as the model chip (`ModelChip`, `../core/Badge.prompt.md`) right after the meta line: the meta line and the chip share the room between the kind chip and close, and the meta line is the one that gives way (ellipsis); the chip keeps its whole name, never cut and never pushed past close, wrapping inside itself only when the name is longer than all the room there is.
 In a narrow card, where the kind chips leave too little room for the key and the whole chip, the meta line moves under the chips as one line that starts at their left edge, while close and the other corner buttons keep the top right, level with the chips.
 On that line of its own, a chip that still does not fit after the key and the place moves under them, so the chip never breaks its name letter by letter and nothing in the head is drawn over anything else.
@@ -127,6 +137,7 @@ Picking another option hides the field and keeps its words, which are sent only 
 What the captain writes there counts as picked and changed, and reaches the author as the captain's own answer.
 A question whose options are the only possible answers carries `data-inf-options-only` instead, a mark for the card check that the app does not draw.
 Putting a decision away preserves its picks and unsent words without a popover; its picks also come back after a restart.
+A question picked by looking takes `fieldset.inf-picture-options`: each option a tile with a hairline `--line-1` border at `--radius-m`, its drawing edge to edge above its words, `--line-2` on hover and an `--accent` border once picked, three across and fewer when narrow, with any text field on a line of its own beneath (`docs/card-authoring.md`, "Picture options").
 The frame stylesheet dresses a plain `fieldset` as a hairline `--line-1` box at `--radius-m` with its `legend` in `--fg-1` weight 500, each radio or checkbox label a row with `--space-2` between control and text (`accent-color: --accent`, a checked row's text `--fg-1`), and a `textarea` full width under its label.
 Every ready card body is semantic HTML in a sandboxed iframe.
 The host owns the chip, title, size control, minimize corner, pager, and footer actions.

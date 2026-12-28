@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-coffee",
+      "reason": "Docs website only: a link to support the maker in the footer of the home page; app behavior is unchanged."
+    }
+  ]
+}

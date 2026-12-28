@@ -20,7 +20,7 @@ export const MOCK_STANDARD_CARD_TITLE = "The meter test is steady";
 const MOCK_STANDARD_CARD_ACTIONS: ScriptedCardAction[] = [
   {
     id: "merge",
-    label: "Merge the branch",
+    label: "Add it to the game",
     default: true,
     effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
   },

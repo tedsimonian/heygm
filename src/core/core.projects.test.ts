@@ -732,7 +732,7 @@ describe("the core, driven with no Electron in the process", () => {
       });
       expect(shown("fr")).toMatchObject({ title: french.title, labels: french.labels });
       expect(shown("fr").body).toContain(french.asks);
-      expect(shown("fr").body).not.toContain("Your first mate asks");
+      expect(shown("fr").body).not.toContain("Your GM asks");
       expect(core.services.repos.projectOf(kit.id)?.key).toBe("SHK");
 
       const applied = await words.run({
@@ -1047,6 +1047,9 @@ describe("the core, driven with no Electron in the process", () => {
       // INF-751: the captain's choices, relayed in a crewmate's report, apply
       // on its wake, each with its trail.
       wake = "other";
+      await core.dispatch("inf:settings:layout:set", [
+        { collapsedPanels: {}, hiddenPanels: { now: false }, placements: {} },
+      ]);
       const beforeRelayed = count();
       await apply("theme", { theme: "light" });
       expect((await core.dispatch("inf:settings:appearance:get", [])).theme).toBe("light");
@@ -1071,7 +1074,11 @@ describe("the core, driven with no Electron in the process", () => {
       const afterTheme = count();
       await apply("theme", { theme: "light" });
       expect(count()).toBe(afterTheme);
-      const layout = { collapsedPanels: { activity: true }, hiddenPanels: {}, placements: {} };
+      const layout = {
+        collapsedPanels: { activity: true },
+        hiddenPanels: { now: false },
+        placements: {},
+      };
       await core.dispatch("inf:settings:layout:set", [layout]);
       // INF-2344: a move is written in the one saved arrangement, never in
       // the placements an older build read.
@@ -1087,7 +1094,7 @@ describe("the core, driven with no Electron in the process", () => {
       await apply("panel", { surface: "now", rail: "right", position: "bottom", visible: true });
       const back = await core.dispatch("inf:settings:layout:get", []);
       expect(back).toMatchObject(layout);
-      expect(back.hiddenPanels).toEqual({});
+      expect(back.hiddenPanels).toEqual({ now: false });
       expect(where(back)).toEqual({ x: "right", y: "bottom" });
       expect((await apply("panel", { surface: "missing", visible: false })).text).toContain(
         "Your surfaces:",

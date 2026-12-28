@@ -1982,17 +1982,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>one</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>two</key>
-      <string>الإعدادات · %1$ld قيمتان</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>few</key>
-      <string>الإعدادات · %1$ld قيم</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>many</key>
-      <string>الإعدادات · %1$ld قيمةً</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>other</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -2017,6 +2017,54 @@
       <string>%1$ld سطرًا</string>
       <key>other</key>
       <string>%1$ld سطر</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%2$@، %1$ld مساعد</string>
+      <key>one</key>
+      <string>%2$@، مساعد واحد (%1$ld)</string>
+      <key>two</key>
+      <string>%2$@، مساعدان (%1$ld)</string>
+      <key>few</key>
+      <string>%2$@، %1$ld مساعدين</string>
+      <key>many</key>
+      <string>%2$@، %1$ld مساعدًا</string>
+      <key>other</key>
+      <string>%2$@، %1$ld مساعد</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>إظهار الكل (%1$ld)</string>
+      <key>one</key>
+      <string>إظهار الكل (%1$ld)</string>
+      <key>two</key>
+      <string>إظهار الكل (%1$ld)</string>
+      <key>few</key>
+      <string>إظهار الكل (%1$ld)</string>
+      <key>many</key>
+      <string>إظهار الكل (%1$ld)</string>
+      <key>other</key>
+      <string>إظهار الكل (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -2174,17 +2222,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>%2$ld خطوة أخرى لم تبدأ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>%2$ld خطوة أخرى لم تبدأ · يبقى GM يعمل على %1$@</string>
       <key>one</key>
-      <string>خطوة أخرى (%2$ld) لم تبدأ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>خطوة أخرى (%2$ld) لم تبدأ · يبقى GM يعمل على %1$@</string>
       <key>two</key>
-      <string>خطوتان أخريان (%2$ld) لم تبدآ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>خطوتان أخريان (%2$ld) لم تبدآ · يبقى GM يعمل على %1$@</string>
       <key>few</key>
-      <string>%2$ld خطوات أخرى لم تبدأ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>%2$ld خطوات أخرى لم تبدأ · يبقى GM يعمل على %1$@</string>
       <key>many</key>
-      <string>%2$ld خطوة أخرى لم تبدأ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>%2$ld خطوة أخرى لم تبدأ · يبقى GM يعمل على %1$@</string>
       <key>other</key>
-      <string>%2$ld خطوة أخرى لم تبدأ · يبقى نائب القبطان يعمل على %1$@</string>
+      <string>%2$ld خطوة أخرى لم تبدأ · يبقى GM يعمل على %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -2257,6 +2305,102 @@
       <string>%1$ld مشروعًا</string>
       <key>other</key>
       <string>%1$ld مشروع</string>
+    </dict>
+  </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا تغييرات خارج لعبتك (%1$ld)</string>
+      <key>one</key>
+      <string>تغيير واحد (%1$ld) ليس في لعبتك بعد</string>
+      <key>two</key>
+      <string>تغييران (%1$ld) ليسا في لعبتك بعد</string>
+      <key>few</key>
+      <string>%1$ld تغييرات ليست في لعبتك بعد</string>
+      <key>many</key>
+      <string>%1$ld تغييرًا ليس في لعبتك بعد</string>
+      <key>other</key>
+      <string>%1$ld تغيير ليس في لعبتك بعد</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>حفظ (%1$ld)</string>
+      <key>one</key>
+      <string>حفظ تغيير واحد (%1$ld)</string>
+      <key>two</key>
+      <string>حفظ تغييرين (%1$ld)</string>
+      <key>few</key>
+      <string>حفظ %1$ld تغييرات</string>
+      <key>many</key>
+      <string>حفظ %1$ld تغييرًا</string>
+      <key>other</key>
+      <string>حفظ %1$ld تغيير</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لم يُحفظ أي تغيير (%1$ld).</string>
+      <key>one</key>
+      <string>حُفظ تغيير واحد (%1$ld) في لعبتك. لا يعلم به إلا المساعدون الذين يعملون عليه.</string>
+      <key>two</key>
+      <string>حُفظ تغييران (%1$ld) في لعبتك. لا يعلم بهما إلا المساعدون الذين يعملون عليهما.</string>
+      <key>few</key>
+      <string>حُفظت %1$ld تغييرات في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+      <key>many</key>
+      <string>حُفظ %1$ld تغييرًا في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+      <key>other</key>
+      <string>حُفظ %1$ld تغيير في لعبتك. لا يعلم بها إلا المساعدون الذين يعملون عليها.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا تغييرات غير محفوظة (%1$ld)</string>
+      <key>one</key>
+      <string>تغيير واحد (%1$ld) غير محفوظ</string>
+      <key>two</key>
+      <string>تغييران (%1$ld) غير محفوظين</string>
+      <key>few</key>
+      <string>%1$ld تغييرات غير محفوظة</string>
+      <key>many</key>
+      <string>%1$ld تغييرًا غير محفوظ</string>
+      <key>other</key>
+      <string>%1$ld تغيير غير محفوظ</string>
     </dict>
   </dict>
   <key>feedBatchAnswerSendBack</key>
@@ -2366,17 +2510,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
       <key>one</key>
-      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
       <key>two</key>
-      <string>بعد %1$ld محاولتين للإصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولتين للإصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
       <key>few</key>
-      <string>بعد %1$ld محاولات إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولات إصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
       <key>many</key>
-      <string>بعد %1$ld محاولةً للإصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولةً للإصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
       <key>other</key>
-      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك نائب القبطان عمّا تريد فعله</string>
+      <string>بعد %1$ld محاولة إصلاح لم تنجح الفحوصات - سيسألك GM عمّا تريد فعله</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -4286,17 +4430,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>يطلب نائب القبطان نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
       <key>one</key>
-      <string>يطلب نائب القبطان نقل هذا المستودع. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذا المستودع. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
       <key>two</key>
-      <string>يطلب نائب القبطان نقل هذين المستودعين. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذين المستودعين. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
       <key>few</key>
-      <string>يطلب نائب القبطان نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
       <key>many</key>
-      <string>يطلب نائب القبطان نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
       <key>other</key>
-      <string>يطلب نائب القبطان نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
+      <string>يطلب GM نقل هذه المستودعات. لن يُنقل شيء حتى تنقر على «تطبيق النقل».</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -4838,17 +4982,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى المساعد.</string>
       <key>one</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى المساعد.</string>
       <key>two</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطتين للتصحيح؛ أرسلهما التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطتين للتصحيح؛ أرسلهما التطبيق إلى المساعد.</string>
       <key>few</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقاط للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقاط للتصحيح؛ أرسلها التطبيق إلى المساعد.</string>
       <key>many</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى المساعد.</string>
       <key>other</key>
-      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى فرد الطاقم.</string>
+      <string>وجدت جولة المراجعة %3$@ على النسخة %2$@: %1$ld نقطة للتصحيح؛ أرسلها التطبيق إلى المساعد.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -5150,17 +5294,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه مساعدها، %2$@</string>
       <key>one</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه مساعدها، %2$@</string>
       <key>two</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld شيئان تركهما فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيئان تركهما مساعدها، %2$@</string>
       <key>few</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld أشياء تركها فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld أشياء تركها مساعدها، %2$@</string>
       <key>many</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld شيئًا تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيئًا تركه مساعدها، %2$@</string>
       <key>other</key>
-      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: %1$ld شيء تركه مساعدها، %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -5174,17 +5318,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه مساعدها، %2$@</string>
       <key>one</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه مساعدها، %2$@</string>
       <key>two</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئان آخران تركهما فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئان آخران تركهما مساعدها، %2$@</string>
       <key>few</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld أشياء أخرى تركها فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld أشياء أخرى تركها مساعدها، %2$@</string>
       <key>many</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئًا آخر تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيئًا آخر تركه مساعدها، %2$@</string>
       <key>other</key>
-      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه فرد طاقمها، %2$@</string>
+      <string>أُزيلت الملفات المتبقية: مجلد الأدلة و%1$ld شيء آخر تركه مساعدها، %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5918,17 +6062,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>one</key>
-      <string>يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>two</key>
-      <string>يعمل نحو مرتين في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو مرتين في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>few</key>
-      <string>يعمل نحو %1$ld مرات في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرات في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>many</key>
-      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>other</key>
-      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -5942,17 +6086,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
       <key>one</key>
-      <string>يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
       <key>two</key>
-      <string>يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
       <key>few</key>
-      <string>يتحقق كل %1$ld دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل %1$ld دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
       <key>many</key>
-      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
       <key>other</key>
-      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لـ GM، بحد أقصى %2$@ في الساعة.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -5966,17 +6110,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>one</key>
-      <string>يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>two</key>
-      <string>يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>few</key>
-      <string>يعمل نحو %1$ld مرات في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرات في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>many</key>
-      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
       <key>other</key>
-      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لـ GM، حتى إن لم يتغير شيء.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -6710,17 +6854,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
       <key>one</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيل الدخول هذا.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيل الدخول هذا.</string>
       <key>two</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
       <key>few</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
       <key>many</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
       <key>other</key>
-      <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
+      <string>حاسوب GM. يصل GM والمساعدون على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -7502,17 +7646,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>one</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>two</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>few</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>many</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>other</key>
-      <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+      <string>عدد الأرقام في %2$@: %1$ld، وذروة المساعدين في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -7779,6 +7923,54 @@
       <string>%1$ld صوت حتى الآن. صوّت لترى كيف توزعت.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>one</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>two</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>few</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>many</key>
+      <string>بانتظارك: %1$ld</string>
+      <key>other</key>
+      <string>بانتظارك: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>مشكلات: %1$ld</string>
+      <key>one</key>
+      <string>مشكلات: %1$ld</string>
+      <key>two</key>
+      <string>مشكلات: %1$ld</string>
+      <key>few</key>
+      <string>مشكلات: %1$ld</string>
+      <key>many</key>
+      <string>مشكلات: %1$ld</string>
+      <key>other</key>
+      <string>مشكلات: %1$ld</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -7790,17 +7982,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
       <key>one</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونموذجه (%1$ld) يحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونموذجه (%1$ld) يحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
       <key>two</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونموذجاه (%1$ld) يحتاجان إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونموذجاه (%1$ld) يحتاجان إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
       <key>few</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
       <key>many</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
       <key>other</key>
-      <string>يجيب نائب القبطان عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
+      <string>يجيب GM عبر %2$@، ونماذجه (%1$ld) تحتاج إلى فحص جديد واحد. قد يستهلك الفحص رموزًا مدفوعة، ولا يرسل إلا نصًا تجريبيًا، وليس عملك أبدًا.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -7849,6 +8041,102 @@
       <string>%1$ld بانتظارك في مشاريع أخرى</string>
       <key>other</key>
       <string>%1$ld بانتظارك في مشاريع أخرى</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
+      <key>one</key>
+      <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
+      <key>two</key>
+      <string>لا تناقض. قُرئت %1$ld صفحتان معتمدتان.</string>
+      <key>few</key>
+      <string>لا تناقض. قُرئت %1$ld صفحات معتمدة.</string>
+      <key>many</key>
+      <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
+      <key>other</key>
+      <string>لا تناقض. قُرئت %1$ld صفحة معتمدة.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>one</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>two</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>few</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>many</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+      <key>other</key>
+      <string>فازت هذه الجملة لأن عدد الشروط المناسبة %1$ld. تفوز الجملة ذات العدد الأكبر.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>one</key>
+      <string>عدد القطع في اللعبة: %1$ld. يسهل تفويتها.</string>
+      <key>two</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>few</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>many</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+      <key>other</key>
+      <string>عدد القطع في اللعبة: %1$ld</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld عنصر ينتظر موافقتك</string>
+      <key>one</key>
+      <string>%1$ld عنصر ينتظر موافقتك</string>
+      <key>two</key>
+      <string>%1$ld عنصران ينتظران موافقتك</string>
+      <key>few</key>
+      <string>%1$ld عناصر تنتظر موافقتك</string>
+      <key>many</key>
+      <string>%1$ld عنصرًا ينتظر موافقتك</string>
+      <key>other</key>
+      <string>%1$ld عنصر ينتظر موافقتك</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>
@@ -8222,17 +8510,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>مجلد الأدلة و%1$ld شيء آخر تركه فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة و%1$ld شيء آخر تركه المساعد، %2$@</string>
       <key>one</key>
-      <string>مجلد الأدلة وشيء آخر تركه فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة وشيء آخر تركه المساعد، %2$@</string>
       <key>two</key>
-      <string>مجلد الأدلة وشيئان آخران تركهما فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة وشيئان آخران تركهما المساعد، %2$@</string>
       <key>few</key>
-      <string>مجلد الأدلة و%1$ld أشياء أخرى تركها فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة و%1$ld أشياء أخرى تركها المساعد، %2$@</string>
       <key>many</key>
-      <string>مجلد الأدلة و%1$ld شيئًا آخر تركه فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة و%1$ld شيئًا آخر تركه المساعد، %2$@</string>
       <key>other</key>
-      <string>مجلد الأدلة و%1$ld شيء آخر تركه فرد الطاقم، %2$@</string>
+      <string>مجلد الأدلة و%1$ld شيء آخر تركه المساعد، %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -8246,17 +8534,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>%1$ld شيء تركه فرد الطاقم، %2$@</string>
+      <string>%1$ld شيء تركه المساعد، %2$@</string>
       <key>one</key>
-      <string>شيء واحد تركه فرد الطاقم، %2$@</string>
+      <string>شيء واحد تركه المساعد، %2$@</string>
       <key>two</key>
-      <string>شيئان تركهما فرد الطاقم، %2$@</string>
+      <string>شيئان تركهما المساعد، %2$@</string>
       <key>few</key>
-      <string>%1$ld أشياء تركها فرد الطاقم، %2$@</string>
+      <string>%1$ld أشياء تركها المساعد، %2$@</string>
       <key>many</key>
-      <string>%1$ld شيئًا تركه فرد الطاقم، %2$@</string>
+      <string>%1$ld شيئًا تركه المساعد، %2$@</string>
       <key>other</key>
-      <string>%1$ld شيء تركه فرد الطاقم، %2$@</string>
+      <string>%1$ld شيء تركه المساعد، %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

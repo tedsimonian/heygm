@@ -29,11 +29,14 @@ import { isView } from "../devices/viewWords";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { SectionLabel, SettingError } from "./settingRows";
 import { CostPerTask } from "./UsageCostPerTask";
+import { UsageGlance } from "./UsageGlance";
+import { SpendLess, ToolsAndSkills, type ToolTask } from "./UsageTools";
 import { UsageWrapped } from "./UsageWrapped";
 import { WrappedMark } from "./WrappedMark";
 import { askWrapped, onWrappedAsk, takeDoorReturn, takeWrappedAsk } from "./wrappedAsk";
 import "./usage.css";
 import { useHereAs } from "../devices/useFirstMatePlace";
+import { rereadLine } from "./usageToolWords";
 import {
   createdWords,
   formatDay,
@@ -89,6 +92,14 @@ export function UsageTab() {
   const canSortTasks = thisMac !== null && (!isView(thisMac) || thisMac.homeUsageTaskSort === true);
   const root = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
+  // Every number past this week's waits behind one line.
+  const [all, setAll] = useState(false);
+  // The one task Tools and skills shows; a new period or work starts it over.
+  const [toolTask, setToolTask] = useState<ToolTask | null>(null);
+  const showTaskTools = (task: ToolTask) => {
+    setAll(true);
+    setToolTask(task);
+  };
   const opening = useRef(false);
   // Wrapped's view, in place of the tab's body while open (docs/usage.md, "Wrapped").
   const [wrapped, setWrapped] = useState(takeWrappedAsk);
@@ -162,6 +173,7 @@ export function UsageTab() {
   };
   const choose = (next: Partial<UsageQuery>) => {
     setOpenModel(null);
+    setToolTask(null);
     setQuery((current) => ({ ...current, ...next }));
   };
 
@@ -181,94 +193,107 @@ export function UsageTab() {
       ) : (
         <>
           {reporting && <ReportingLine reporting={reporting} />}
-          {reporting && <ConnectionLine reporting={reporting} />}
           <SettingError error={unitError} surface="usage-unit" />
-          <div className="fm-usage-filters" data-usage-header="">
-            <label>
-              {m.settingsUsagePeriodLabel()}
-              <select
-                data-usage-period=""
-                value={query.period}
-                onChange={(event) => choose({ period: event.target.value as UsagePeriod })}
-              >
-                {USAGE_PERIODS.map((period) => (
-                  <option key={period} value={period}>
-                    {PERIOD_WORDS[period]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {m.settingsUsageWorkLabel()}
-              <select
-                data-usage-scope=""
-                value={query.scope}
-                onChange={(event) => choose({ scope: event.target.value as UsageScope })}
-              >
-                {USAGE_SCOPES.map((scope) => (
-                  <option key={scope} value={scope}>
-                    {SCOPE_WORDS[scope]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {shown && <span className="fm-usage-muted">{periodLabel(summary)}</span>}
-            <div className="fm-usage-filters-end">
-              <div data-usage-unit="">
-                <GroupedPills<UsageUnit>
-                  name={m.settingsUsageShowAs()}
-                  htmlName="usage-unit"
-                  value={unit}
-                  options={(["tokens", "usd"] as const).map((value) => ({
-                    value,
-                    label: UNIT_WORDS[value],
-                  }))}
-                  onChange={setUnit}
-                  {...unitKeys}
-                />
-              </div>
-              {/* From the first finished task, as the plan has it: before that there is nothing to draw. */}
-              {summary && summary.finishedEver > 0 && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  data-usage-wrapped-open=""
-                  onClick={() => askWrapped()}
-                >
-                  <WrappedMark />
-                  {m.settingsUsageWrappedOpen()}
-                </Button>
-              )}
+          <div className="fm-usage-filters-end" data-usage-header="">
+            <div data-usage-unit="">
+              <GroupedPills<UsageUnit>
+                name={m.settingsUsageShowAs()}
+                htmlName="usage-unit"
+                value={unit}
+                options={(["tokens", "usd"] as const).map((value) => ({
+                  value,
+                  label: UNIT_WORDS[value],
+                }))}
+                onChange={setUnit}
+                {...unitKeys}
+              />
             </div>
+            {/* From the first finished task, as the plan has it: before that there is nothing to draw. */}
+            {summary && summary.finishedEver > 0 && (
+              <Button
+                variant="secondary"
+                size="sm"
+                data-usage-wrapped-open=""
+                onClick={() => askWrapped()}
+              >
+                <WrappedMark />
+                {m.settingsUsageWrappedOpen()}
+              </Button>
+            )}
           </div>
-          {failed && <SettingError error={m.settingsUsageReadFailed()} surface="usage" />}
-          {shown ? (
-            <UsageBody
-              summary={summary}
-              unit={unit}
-              costSelection={costSelection}
-              onCostSelection={setCostSelection}
-              taskSort={canSortTasks ? taskSort : "newest"}
-              onTaskSort={canSortTasks ? setTaskSort : undefined}
-              model={model}
-              onModel={(id) => {
-                if (id === openModel) {
-                  setOpenModel(null);
-                  return;
-                }
-                opening.current = true;
-                setOpenModel(id);
-              }}
-              onClose={closeModel}
-              closeRef={close}
-            />
-          ) : (
-            !failed && (
-              <p className="fm-usage-muted" style={{ marginTop: "var(--space-5)" }}>
-                {m.settingsUsageReading()}
-              </p>
-            )
-          )}
+          <UsageGlance unit={unit} sortsTasks={canSortTasks} onTaskTools={showTaskTools} />
+          <details
+            className="fm-usage-all"
+            data-usage-all=""
+            open={all}
+            onToggle={(event) => setAll(event.currentTarget.open)}
+          >
+            <summary>{m.settingsUsageAllNumbers()}</summary>
+            {reporting && <ConnectionLine reporting={reporting} />}
+            <div className="fm-usage-filters">
+              <label>
+                {m.settingsUsagePeriodLabel()}
+                <select
+                  data-usage-period=""
+                  value={query.period}
+                  onChange={(event) => choose({ period: event.target.value as UsagePeriod })}
+                >
+                  {USAGE_PERIODS.map((period) => (
+                    <option key={period} value={period}>
+                      {PERIOD_WORDS[period]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {m.settingsUsageWorkLabel()}
+                <select
+                  data-usage-scope=""
+                  value={query.scope}
+                  onChange={(event) => choose({ scope: event.target.value as UsageScope })}
+                >
+                  {USAGE_SCOPES.map((scope) => (
+                    <option key={scope} value={scope}>
+                      {SCOPE_WORDS[scope]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {shown && <span className="fm-usage-muted">{periodLabel(summary)}</span>}
+            </div>
+            {failed && <SettingError error={m.settingsUsageReadFailed()} surface="usage" />}
+            {shown ? (
+              <UsageBody
+                key={`${query.period}/${query.scope}`}
+                summary={summary}
+                unit={unit}
+                sortsTasks={canSortTasks}
+                costSelection={costSelection}
+                onCostSelection={setCostSelection}
+                taskSort={canSortTasks ? taskSort : "newest"}
+                onTaskSort={canSortTasks ? setTaskSort : undefined}
+                model={model}
+                onModel={(id) => {
+                  if (id === openModel) {
+                    setOpenModel(null);
+                    return;
+                  }
+                  opening.current = true;
+                  setOpenModel(id);
+                }}
+                onClose={closeModel}
+                closeRef={close}
+                toolTask={toolTask}
+                onToolTask={setToolTask}
+              />
+            ) : (
+              !failed && (
+                <p className="fm-usage-muted" style={{ marginTop: "var(--space-5)" }}>
+                  {m.settingsUsageReading()}
+                </p>
+              )
+            )}
+          </details>
         </>
       )}
     </div>
@@ -288,9 +313,16 @@ function leaveForDoor(): void {
   });
 }
 
+/** The section is above the button pressed, so the keyboard goes to it. */
+function goToTools(heading: HTMLElement | null): void {
+  heading?.scrollIntoView({ block: "start" });
+  if (heading) focusWithRing(heading, { preventScroll: true });
+}
+
 function UsageBody({
   summary,
   unit,
+  sortsTasks,
   costSelection,
   onCostSelection,
   taskSort,
@@ -299,9 +331,12 @@ function UsageBody({
   onModel,
   onClose,
   closeRef,
+  toolTask,
+  onToolTask,
 }: {
   summary: UsageSummary;
   unit: UsageUnit;
+  sortsTasks: boolean;
   costSelection: CostSelection;
   onCostSelection: (next: CostSelection) => void;
   taskSort: UsageTaskSort;
@@ -310,7 +345,18 @@ function UsageBody({
   onModel: (id: string) => void;
   onClose: () => void;
   closeRef: RefObject<HTMLButtonElement | null>;
+  toolTask: ToolTask | null;
+  onToolTask: (task: ToolTask | null) => void;
 }) {
+  const tools = useRef<HTMLHeadingElement>(null);
+  const showTools = (task: ToolTask | null) => {
+    onToolTask(task);
+    goToTools(tools.current);
+  };
+  // Picked from this week's numbers above, before these were open.
+  useEffect(() => {
+    if (toolTask) goToTools(tools.current);
+  }, [toolTask]);
   return (
     <>
       {summary.total.records === 0 ? (
@@ -323,6 +369,7 @@ function UsageBody({
         <>
           <UsageTotal summary={summary} unit={unit} />
           <DailyUsage summary={summary} unit={unit} />
+          <SpendLess summary={summary} sortsTasks={sortsTasks} onTaskTools={showTools} />
           <div className="fm-usage-columns">
             <ModelList summary={summary} unit={unit} open={model?.id ?? null} onModel={onModel} />
             <WhereItWent
@@ -334,6 +381,13 @@ function UsageBody({
             />
           </div>
           {model && <ModelDetail model={model} unit={unit} onClose={onClose} closeRef={closeRef} />}
+          <ToolsAndSkills
+            summary={summary}
+            unit={unit}
+            task={toolTask}
+            onAllTasks={() => showTools(null)}
+            headingRef={tools}
+          />
           {(summary.query.scope === "all" || summary.query.scope === "task") && (
             <CostPerTask
               period={summary.query.period}
@@ -351,6 +405,7 @@ function UsageBody({
         unit={unit}
         sort={taskSort}
         onSort={onTaskSort}
+        onTools={summary.total.records > 0 ? showTools : undefined}
       />
     </>
   );
@@ -359,22 +414,30 @@ function UsageBody({
 /** The period's total over its daily chart, with the period's two counts at the line's end. */
 function UsageTotal({ summary, unit }: { summary: UsageSummary; unit: UsageUnit }) {
   const [total, finished, models] = readouts(summary, unit);
+  const reread = rereadLine(summary);
   return (
-    <div className="fm-usage-total">
-      <span className="fm-usage-total-value fm-usage-mono" data-usage-readout="usage">
-        {total?.value}
-      </span>
-      <span className="fm-usage-muted">
-        <span style={{ color: "var(--fg-2)" }}>{total?.label}</span>
-        <br />
-        {total?.note}
-      </span>
-      <span className="fm-usage-muted fm-usage-total-counts">
-        {finished && <Count readout={finished} data="finished" />}
-        <br />
-        {models && <Count readout={models} data="models" />}
-      </span>
-    </div>
+    <>
+      <div className="fm-usage-total">
+        <span className="fm-usage-total-value fm-usage-mono" data-usage-readout="usage">
+          {total?.value}
+        </span>
+        <span className="fm-usage-muted">
+          <span style={{ color: "var(--fg-2)" }}>{total?.label}</span>
+          <br />
+          {total?.note}
+        </span>
+        <span className="fm-usage-muted fm-usage-total-counts">
+          {finished && <Count readout={finished} data="finished" />}
+          <br />
+          {models && <Count readout={models} data="models" />}
+        </span>
+      </div>
+      {reread && (
+        <p className="fm-usage-muted" style={{ margin: "0 0 var(--space-5)" }} data-usage-reread="">
+          {reread}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -761,11 +824,13 @@ function RecentTasks({
   unit,
   sort,
   onSort,
+  onTools,
 }: {
   query: UsageQuery;
   unit: UsageUnit;
   sort: UsageTaskSort;
   onSort?: (next: UsageTaskSort) => void;
+  onTools?: (task: ToolTask) => void;
 }) {
   const [limit, setLimit] = useState(USAGE_TASK_PAGE);
   const [attempt, setAttempt] = useState(0);
@@ -820,6 +885,7 @@ function RecentTasks({
           onSort(next);
         })
       }
+      onTools={onTools}
       listRef={list}
       onMore={() => {
         const shown = value?.tasks.length ?? 0;
@@ -838,6 +904,8 @@ export type RecentTasksViewProps = {
   unit: UsageUnit;
   sort?: UsageTaskSort;
   onSort?: (next: UsageTaskSort) => void;
+  /** Shows a task's tools and skills. */
+  onTools?: (task: ToolTask) => void;
   listRef?: RefObject<HTMLOListElement | null>;
   onMore: () => void;
   onRetry: () => void;
@@ -849,6 +917,7 @@ export function RecentTasksView({
   unit,
   sort = "newest",
   onSort,
+  onTools,
   listRef,
   onMore,
   onRetry,
@@ -915,6 +984,17 @@ export function RecentTasksView({
                       </span>
                     </span>
                     <span className="fm-usage-muted">{createdWords(each.createdAt)}</span>
+                    {onTools && (
+                      <button
+                        type="button"
+                        className="fm-usage-model fm-usage-task-tools"
+                        data-usage-task-tools=""
+                        aria-label={m.settingsUsageTaskToolsLabel({ task: each.task.title })}
+                        onClick={() => onTools({ key: each.task.key, title: each.task.title })}
+                      >
+                        {m.settingsUsageToolsHeading()}
+                      </button>
+                    )}
                   </div>
                   <dl className="fm-usage-figures">
                     {taskFigures(each, unit).map((figure) => (

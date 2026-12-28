@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "home-board",
+      "kind": "feature",
+      "area": "other",
+      "title": "Your whole studio on one board, with your GM in the middle",
+      "body": "Ten work areas stand around your GM: Game design, Story, Levels, UI, Sound, Art, Animation, Code, Tests and Release. The board grows as more helpers join. Your other computers plug in on every side. Press an area or a computer to see who works there, each helper called by its work, such as Art guy. Scroll to zoom, drag to move, and press Reset view to go back. HeyGM remembers the view you like.",
+      "picture": {
+        "dark": "home-board-dark.webp",
+        "light": "home-board-light.webp",
+        "alt": "The studio board with the GM's red console in the middle, ten work areas around it with game cartridges plugged in, and two other computers connected by cables"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "my-games-stays-open",
+      "kind": "fix",
+      "title": "My games stays open when you press it early",
+      "body": "When you pressed My games while your game was still loading, the path could jump back to that game. Now the list stays open.",
+      "area": "other",
+      "noPicture": "The list looks the same.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
+    }
+  ],
+  "exclusions": []
+}

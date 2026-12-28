@@ -31,17 +31,17 @@ const EFFECTS = ["reads", "changes", "sends"] as const;
 const BOOLS = [false, true] as const;
 const TYPED = ["always", "group", "place-asks", "place", "task"] as const;
 
-/** Every caller of an action call: the first mate, a panel, and a crewmate or reader's crewmate in each mode. */
+/** Every caller of an action call: the first mate, a panel, and a crewmate, one that only answers or a reader's crewmate in each mode. */
 const CALLERS: OutsideCaller[] = [
   { kind: "firstmate" },
   { kind: "panel" },
   ...APPROVAL_MODES.flatMap((mode) =>
-    BOOLS.map(
-      (reader): OutsideCaller => ({
+    [{ reader: false }, { reader: false, answers: true }, { reader: true }].map(
+      (facts): OutsideCaller => ({
         kind: "task",
         taskId: "t-1",
-        reader,
         mode,
+        ...facts,
       }),
     ),
   ),
@@ -145,7 +145,7 @@ describe("the crew's mode for an action call", () => {
                 expect(read, label).toEqual([]);
               }
             }
-    expect(cases).toBe(8 * 3 * 2 * 6 * 32);
+    expect(cases).toBe(11 * 3 * 2 * 6 * 32);
   });
 
   it("step 3: the answer that cannot wait for the reviewer treats it as giving no answer, so the write asks", () => {

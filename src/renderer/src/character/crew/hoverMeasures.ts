@@ -9,7 +9,7 @@ export const CREW_HOVER = {
   /** It stays on that crewmate out to this many times the acquire radius. */
   release: 1.6,
   /**
-   * The stage slows this far outside an occupied orbit or from a crewmate,
+   * The stage slows this far from a crewmate,
    * px: past the reach of the largest glyph, so it slows just before the
    * pointer lands.
    */
@@ -20,6 +20,6 @@ export const CREW_HOVER = {
   bracketPadPx: 4,
   /** Clear air between the crewmate and its summary, where the hairline runs, px. */
   leadPx: 14,
-  /** The summary is never wider than this, px; a longer line ends in an ellipsis. */
-  maxWidthPx: 360,
+  /** The summary is never wider than this, px; a longer line ends in an ellipsis. It fits between both rails of the smallest window with its margins. */
+  maxWidthPx: 366,
 };

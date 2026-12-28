@@ -84,7 +84,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     expect(box?.attribs?.["data-attachment-standing"]).toBe("same");
     expect(textOf(marked(root, "data-attachment-line"))).toBe("localhost:5173 · nobody is driving");
     expect(textOf(strip(attachmentReading(ATTACHMENT, detail(OPEN, true))))).toContain(
-      "localhost:5173 · the crewmate is driving",
+      "localhost:5173 · the helper is driving",
     );
     // One host button, the crewmate's words on it, and nothing a body script could name.
     expect(buttons(root).map(textOf)).toEqual(["Try it"]);
@@ -155,7 +155,7 @@ describe('a card\'s live attachment (docs/task-browser.md, "From a card")', () =
     // Returned, the request is done and the strip is the ordinary one.
     expect(box()).toMatchObject({
       handoff: "done",
-      line: "localhost:5173 · the crewmate is driving",
+      line: "localhost:5173 · the helper is driving",
     });
     expect(box().style).not.toContain("-dim");
     // The captain's words on INF-155's sign-in card: "there are two "open

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "windows-game-tests",
+      "kind": "feature",
+      "title": "HeyGM can test Windows games on your computer",
+      "body": "On Windows, HeyGM can now play a built Windows game to check it. It asks you before every test and says the longest it can take, because it uses your real screen, keyboard and mouse. The game opens in a window you can see. Switch to another window to stop the test. HeyGM closes the game at a fixed time and always gives you the mouse back.",
+      "area": "settings",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "The website's pages for game tests come with the feature that starts them from a conversation.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

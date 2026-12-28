@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key} « {title} » est terminée",
   "planNeedTaskMerged": "{key} « {title} » est fusionnée",
   "planNeedTaskMergedFor": "{key} « {title} » est fusionnée (pour {why})",
+  "planNeedYourYes": "vous y avez joué et dit oui",
   "planPartAnswers": "Trouve la réponse et ne modifie rien",
   "planPartCareful": "Construire la partie {part} avec une revue minutieuse",
   "planPartOnlyIf": "Seulement si vous choisissez « {choice} »",

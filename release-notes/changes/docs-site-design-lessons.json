@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-site-design-lessons",
+      "reason": "Repo rule: adds eight game design lessons for people to the public docs website; nothing in the app changes."
+    }
+  ]
+}

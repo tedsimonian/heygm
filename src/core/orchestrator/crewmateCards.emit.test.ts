@@ -567,7 +567,7 @@ describe("a card places the captain gate (cards as tasks)", () => {
     expect(row).toMatchObject({
       kind: "operation",
       status: "open",
-      title: "Your first mate has used up its allowance",
+      title: "Your GM has used up its allowance",
       gate: { kind: "captain", ref: "card-fm-flagship-move" },
     });
     supervisor.cards.hostCards.addFirstmatePauseCard({

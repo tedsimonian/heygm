@@ -22,7 +22,7 @@
   "projectsMoveApply": "Áp dụng di chuyển",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "Thuyền phó của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển."
+    "other": "GM của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,19 +82,19 @@
   "projectsPickerSelectShown": "Chọn tất cả đang hiện",
   "projectsPickerSelected": "Dự án đã chọn",
   "projectsSetupBatchAdd": "Thêm dự án",
-  "projectsSetupBatchLead": "Thuyền phó của bạn đề nghị thêm các dự án này. Bỏ chọn mục bạn muốn bỏ qua, hoặc mở một dòng để đổi cài đặt. Chưa có gì thay đổi cho đến khi bạn nhấp Thêm dự án.",
+  "projectsSetupBatchLead": "GM của bạn đề nghị thêm các dự án này. Bỏ chọn mục bạn muốn bỏ qua, hoặc mở một dòng để đổi cài đặt. Chưa có gì thay đổi cho đến khi bạn nhấp Thêm dự án.",
   "projectsSetupBatchListLegend": "Các dự án cần thêm",
   "projectsSetupBatchSuggested": "Đề xuất",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "Thêm {count} dự án?"
   },
-  "projectsSetupBatchWork": "Sau khi thêm xong, thuyền phó của bạn sẽ khởi chạy công việc này: {work}",
+  "projectsSetupBatchWork": "Sau khi thêm xong, GM của bạn sẽ khởi chạy công việc này: {work}",
   "projectsSetupDeliveryDirectPr": "Pull request",
   "projectsSetupDeliveryLocalOnly": "Gộp cục bộ",
   "projectsSetupDeliveryQueuePr": "Pull request theo lô",
-  "projectsSetupFolderElsewhere": "Khi thêm, thư mục trên {computer} được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên {computer} vẫn giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.",
-  "projectsSetupFolderElsewherePlain": "Khi thêm, thư mục trên {computer} được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên {computer} giữ nguyên và không nhận phần việc nào của thủy thủ đoàn.",
+  "projectsSetupFolderElsewhere": "Khi thêm, thư mục trên {computer} được sao chép vào thư mục dự án của bạn: mọi nhánh và tag, cùng các tệp đã thay đổi kể từ commit gần nhất. Các tệp git bỏ qua, như .env, vẫn ở lại đó. Thư mục trên {computer} vẫn giữ nguyên và không nhận phần việc nào của các trợ thủ.",
+  "projectsSetupFolderElsewherePlain": "Khi thêm, thư mục trên {computer} được sao chép vào thư mục dự án của bạn, các tệp của nó thành commit đầu tiên của bản sao. Chỉ các tệp mà .gitignore của nó nêu tên ở lại đó. Thư mục trên {computer} giữ nguyên và không nhận phần việc nào của các trợ thủ.",
   "projectsSetupFolderOrigin": "origin của nó, {address}, là một thư mục trên {computer}, nên bản sao giữ nó làm remote {remote} và bắt đầu với Gộp cục bộ.",
   "projectsSetupLeftFolder": "Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.",
   "projectsSetupPanels": {
@@ -105,8 +105,8 @@
     "plural": "count",
     "other": "Các tệp của nó có {count} quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình."
   },
-  "projectsSetupWorkLead": "Bắt đầu sẽ thêm {name} vào các dự án của bạn và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
-  "projectsSetupWorkLeadInto": "Bắt đầu sẽ thêm kho lưu trữ {name} vào {project} (mã {key}) và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
+  "projectsSetupWorkLead": "Bắt đầu sẽ thêm {name} vào các dự án của bạn và một trợ thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
+  "projectsSetupWorkLeadInto": "Bắt đầu sẽ thêm kho lưu trữ {name} vào {project} (mã {key}) và một trợ thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
   "projectsSetupWorkStart": "Bắt đầu",
   "projectsSetupWorkSuggested": "Cài đặt đề xuất · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} trong một bản clone của {name}?",

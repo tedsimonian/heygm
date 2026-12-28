@@ -75,10 +75,10 @@ const SURFACE: React.CSSProperties = {
   flexDirection: "column",
   overflowX: "hidden",
   overflowY: "auto",
-  background: "var(--acrylic-bg)",
+  backgroundColor: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
 };
@@ -805,6 +805,7 @@ export function CrewmateView({
   return (
     <section
       ref={surface}
+      data-card-shell=""
       data-task-crewmate={taskId}
       data-crew-state={state}
       aria-label={m.cardCrewmateSurface()}

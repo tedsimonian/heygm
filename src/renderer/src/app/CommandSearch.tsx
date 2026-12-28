@@ -12,15 +12,17 @@ import {
 import { usePresence } from "../ambient/presence";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
-import { crewOrbit } from "../character/crew/crewSignal";
+import { crewRoster } from "../character/crew/crewSignal";
 import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
 import { usePopoverPresence } from "../design/motion";
 import { showFirstMate } from "../devices/FirstMateSwitcher";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
+import { openStory } from "../story/openStory";
 import { bringForwardHeld } from "./bringForwardHeld";
 import { useCardPlaces } from "./cardPlacesRead";
 import {
@@ -30,13 +32,28 @@ import {
   searchableCard,
 } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
-import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import {
+  type CommandRow,
+  closestFirst,
+  commandRows,
+  selectedSearchIndex,
+  stepSelection,
+} from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
+import {
+  type StorySearchRow,
+  storySearchRows,
+  TYPED,
+  useStoryBooks,
+  type WorkSearchRow,
+  workSearchRows,
+} from "./gameSearchRows";
 import { useProjectFocus } from "./projectFocus";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
+import { useWholeBoard } from "./work/studio";
 
 export function CommandSearch() {
   const open = useShellStore((s) => s.commandSearchOpen);
@@ -69,11 +86,27 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow | SettingSearchRow;
+type SearchRow =
+  | CommandRow
+  | FirstMateSearchRow
+  | CardSearchRow
+  | SettingSearchRow
+  | StorySearchRow
+  | WorkSearchRow;
+
+/** What Find offers first, before any words; every other command follows under its own heading. */
+const OFFERED_FIRST: readonly string[] = [
+  "game.open",
+  "work.open",
+  "call.toggle",
+  "settings.usage",
+];
 
 function rowIdentity(row: SearchRow): string {
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
+  if ("storyPage" in row) return `story:${row.storyPage.pageId}`;
+  if ("taskId" in row) return `task:${row.taskId}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
   return `command:${row.id}`;
 }
@@ -127,28 +160,31 @@ function SearchPanel({
     typed ? found : found.filter((row) => row.refusal === null);
   const commands = only
     ? []
-    : offered(
-        commandRows(
-          query,
-          (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-          bindings,
-          {
-            devices: shell.devicesShown,
-            secrets: shell.secretsShown,
-            secretsTab: shell.secretsShown || shell.secretsSitesOnly,
-            calls: shell.callsShown,
-            browserDisabled: shell.browserDisabled,
-          },
-          panels,
-          thisDesktop().keys,
-          // The crew's pages are project groups while the crew animation is grouped by project.
-          crewOrbit().byProject
-            ? {
-                "computers.previous": m.crewPreviousProjects(),
-                "computers.next": m.crewNextProjects(),
-              }
-            : {},
+    : closestFirst(
+        offered(
+          commandRows(
+            query,
+            (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+            bindings,
+            {
+              devices: shell.devicesShown,
+              secrets: shell.secretsShown,
+              secretsTab: shell.secretsShown || shell.secretsSitesOnly,
+              calls: shell.callsShown,
+              browserDisabled: shell.browserDisabled,
+            },
+            panels,
+            thisDesktop().keys,
+            // The crew's pages are project groups while the crew animation is grouped by project.
+            crewRoster().byProject
+              ? {
+                  "computers.previous": m.crewPreviousProjects(),
+                  "computers.next": m.crewNextProjects(),
+                }
+              : {},
+          ),
         ),
+        query,
       );
   const cards = includeCards
     ? cardSearchRows(
@@ -191,7 +227,38 @@ function SearchPanel({
         },
       })
     : [];
-  const rows: SearchRow[] = [...commands, ...firstMates, ...cards, ...settings];
+  const books = useStoryBooks(open && only === null);
+  const board = useWholeBoard();
+  const story = only ? [] : storySearchRows(books, query);
+  const work = only ? [] : workSearchRows(board ?? [], query);
+  const isFirst = ({ id }: CommandRow) => OFFERED_FIRST.includes(id);
+  const groups: { heading?: string; rows: SearchRow[] }[] = typed
+    ? [
+        { heading: only ? undefined : m.shellFindDo(), rows: commands },
+        { heading: m.commandFirstMatesGroup(), rows: firstMates },
+        { heading: m.shellFindGame(), rows: story },
+        { heading: m.shellFindWork(), rows: work },
+        { heading: m.shellCardSearchGroup(), rows: only ? cards : cards.slice(0, TYPED) },
+        { heading: m.shellSettingSearchGroup(), rows: settings },
+      ]
+    : [
+        {
+          heading: m.shellFindDo(),
+          rows: OFFERED_FIRST.flatMap((id) => commands.filter((row) => row.id === id)),
+        },
+        { heading: m.shellFindGame(), rows: story },
+        { heading: m.shellFindWork(), rows: work },
+        { heading: m.shellCardSearchGroup(), rows: cards },
+        { heading: m.shellSettingSearchGroup(), rows: settings },
+        { heading: m.shellFindEverything(), rows: commands.filter((row) => !isFirst(row)) },
+        { heading: m.commandFirstMatesGroup(), rows: firstMates },
+      ];
+  const rows = groups.flatMap((group) => group.rows);
+  const headings = new Map(
+    groups.flatMap(({ heading, rows: [row] }) =>
+      heading && row ? [[rowIdentity(row), heading] as const] : [],
+    ),
+  );
   const label =
     only === "cards"
       ? m.shellCardSearchLabel()
@@ -239,7 +306,15 @@ function SearchPanel({
   const choose = (index: number) => {
     const row = rows[index];
     if (!row) return;
-    if ("firstMateId" in row) {
+    if ("storyPage" in row) {
+      closeCommandSearch();
+      openStory(row.storyPage.projectId, row.storyPage.pageId);
+    } else if ("taskId" in row) {
+      closeCommandSearch();
+      const shellNow = useShellStore.getState();
+      if (shellNow.view !== "home") shellNow.setView("home");
+      shellNow.openRecord(row.taskId);
+    } else if ("firstMateId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
       void showFirstMate(row.firstMateId, { menu: true });
@@ -336,7 +411,7 @@ function SearchPanel({
         gap: "var(--space-2)",
         padding: "var(--space-3)",
         background: "var(--bg-2)",
-        border: "1px solid var(--line-2)",
+        border: "2px solid var(--control-edge)",
         borderRadius: "var(--radius-l)",
         boxShadow: "var(--shadow-2)",
         fontFamily: "var(--font-ui)",
@@ -374,7 +449,7 @@ function SearchPanel({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "var(--space-1)",
+          gap: 2,
           maxHeight: "50vh",
           overflowY: "auto",
         }}
@@ -386,21 +461,12 @@ function SearchPanel({
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
-          const heading = setting
-            ? index === commands.length + firstMates.length + cards.length
-              ? m.shellSettingSearchGroup()
-              : undefined
-            : card
-              ? index === commands.length + firstMates.length
-                ? m.shellCardSearchGroup()
-                : undefined
-              : firstMate
-                ? index === commands.length
-                  ? m.commandFirstMatesGroup()
-                  : undefined
-                : command?.panel !== previousPanel
-                  ? command?.panel
-                  : undefined;
+          const place = "storyPage" in row || "taskId" in row ? row.context : undefined;
+          // Another panel's commands stand under its own title.
+          const heading =
+            command?.panel !== previousPanel && command?.panel !== undefined
+              ? command.panel
+              : headings.get(rowIdentity(row));
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -410,11 +476,9 @@ function SearchPanel({
                   data-command-cards={card ? "" : undefined}
                   data-command-settings={setting ? "" : undefined}
                   style={{
-                    padding: "var(--space-2) var(--space-3) 0",
-                    fontSize: "var(--text-xs)",
-                    fontWeight: 500,
-                    letterSpacing: "var(--tracking-label)",
-                    textTransform: "uppercase",
+                    padding: `${index === 0 ? "var(--space-1)" : "var(--space-4)"} var(--space-3) var(--space-1)`,
+                    fontSize: "var(--text-sm)",
+                    fontWeight: 600,
                     color: "var(--fg-3)",
                   }}
                 >
@@ -437,6 +501,8 @@ function SearchPanel({
                 data-command-setting={setting ? setting.setting.item : undefined}
                 data-command-setting-section={setting?.setting.section}
                 data-command-first-mate={firstMate?.firstMateId}
+                data-find-story={"storyPage" in row ? row.storyPage.pageId : undefined}
+                data-find-work={"taskId" in row ? row.taskId : undefined}
                 onPointerMove={() => {
                   if (index !== at) setSelected(rowIdentity(row));
                 }}
@@ -447,7 +513,7 @@ function SearchPanel({
                   alignItems: "center",
                   gap: "var(--space-3)",
                   padding: "var(--space-1) var(--space-3)",
-                  minHeight: "calc(var(--space-6) + var(--space-1))",
+                  minHeight: "var(--control-height)",
                   // The list scrolls past its height cap; a row shrunk to fit would lose its padding.
                   flexShrink: 0,
                   boxSizing: "border-box",
@@ -491,6 +557,11 @@ function SearchPanel({
                     </span>
                   )}
                 </span>
+                {place && (
+                  <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)", flexShrink: 0 }}>
+                    {place}
+                  </span>
+                )}
                 {command?.keys && <KeyCap>{command.keys}</KeyCap>}
               </div>
             </Fragment>
@@ -529,13 +600,3 @@ function SearchPanel({
     </div>
   );
 }
-
-/** Read aloud, never drawn. */
-const VISUALLY_HIDDEN: React.CSSProperties = {
-  position: "absolute",
-  width: 1,
-  height: 1,
-  overflow: "hidden",
-  clip: "rect(0 0 0 0)",
-  whiteSpace: "nowrap",
-};

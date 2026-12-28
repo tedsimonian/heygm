@@ -4,10 +4,14 @@ import { lstat, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises
 import { homedir } from "node:os";
 import { basename, isAbsolute, join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { readGitSpec } from "@shared/pluginText";
 import { hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { git } from "../workspace/git";
+import { borrowPlugin, type LeftOut } from "./borrowedPlugin";
+import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "./pluginCaps";
 import type { PluginInstallSource } from "./pluginRecords";
+import { PluginSourceError } from "./pluginSourceError";
 
 const execFileAsync = promisify(execFile);
 
@@ -25,24 +29,12 @@ const execFileAsync = promisify(execFile);
  * data until the frame realm draws its panel, contained (Phase A item 4).
  */
 
-/** A plugin tree bigger than this is refused: a panel is a few small files. */
-export const PLUGIN_FILE_CAP = 400;
-export const PLUGIN_BYTES_CAP = 8 * 1024 * 1024;
+export { PluginSourceError };
+
 /** How long one fetch step may take before the install is refused. */
 const FETCH_TIMEOUT_MS = 120_000;
 
 const SKIPPED_DIRS = new Set([".git", "node_modules"]);
-
-export class PluginSourceError extends Error {
-  constructor(
-    message: string,
-    /** The file at fault and what to change, where a file is; the listing check prints them. */
-    readonly at?: { file: string; fix: string },
-  ) {
-    super(message);
-    this.name = "PluginSourceError";
-  }
-}
 
 export type FetchedPlugin = {
   /** The plugin's files, copied as plain files. */
@@ -53,6 +45,8 @@ export type FetchedPlugin = {
   suggestedId: string;
   /** What identifies the source across versions: the folder, the address, the package name. */
   identity: string;
+  /** Set when the files were a skill or plugin made for another tool, now a runbook: what stayed behind. */
+  leftOut?: LeftOut;
 };
 
 export type PluginFetchRequest = {
@@ -71,6 +65,11 @@ export type PluginFetchRequest = {
    * elsewhere. Absent, npm's own settings choose, as with no policy.
    */
   registry?: string;
+  /**
+   * Take a skill or plugin made for another tool too, rewritten as a runbook
+   * (./borrowedPlugin.ts). A listed item is HeyGM's own format, so it never is.
+   */
+  borrow?: boolean;
 };
 
 export type PluginFetcher = (request: PluginFetchRequest) => Promise<FetchedPlugin>;
@@ -85,11 +84,11 @@ export const fetchPluginSource: PluginFetcher = async (request) => {
   const dest = join(request.workDir, "files");
   switch (request.source) {
     case "path":
-      return fetchFolder(spec, dest);
+      return fetchFolder(spec, dest, request);
     case "git":
       return fetchGit(spec, request.workDir, dest, request);
     case "npm":
-      return fetchNpm(spec, request.workDir, dest, request.registry);
+      return fetchNpm(spec, dest, request);
   }
 };
 
@@ -106,14 +105,39 @@ export function sourceIdentity(source: PluginInstallSource, spec: string, pinned
     return resolve(expanded);
   }
   if (source === "git") {
-    const hash = trimmed.lastIndexOf("#");
-    return hash > 0 ? trimmed.slice(0, hash) : trimmed;
+    const { address, folder } = readGitSpec(trimmed);
+    return gitIdentity(address, folder);
   }
   const nameAtVersion = pinned.split(" ")[0] ?? pinned;
   return nameAtVersion.slice(0, Math.max(nameAtVersion.lastIndexOf("@"), 0)) || nameAtVersion;
 }
 
-async function fetchFolder(spec: string, dest: string): Promise<FetchedPlugin> {
+/** Two folders of one repository are two things to add, each with its own updates. */
+function gitIdentity(address: string, folder?: string): string {
+  return folder ? `${address}/${folder}` : address;
+}
+
+/**
+ * Copies what was fetched as plain files: a plugin made for another tool as
+ * the runbook it becomes, so only what is taken over counts against the
+ * caps, and anything else whole. The pin is over what was copied.
+ */
+async function takeFiles(
+  from: string,
+  dest: string,
+  { workDir, borrow }: PluginFetchRequest,
+  known: { suggestedId: string; author?: string; version?: string },
+): Promise<{ pinned: string; leftOut?: LeftOut }> {
+  const borrowed = borrow ? await borrowPlugin(from, join(workDir, "borrowed"), known) : null;
+  if (!borrowed) return { pinned: await copyPlainTree(from, dest) };
+  return { pinned: await copyPlainTree(borrowed.dir, dest), leftOut: borrowed.leftOut };
+}
+
+async function fetchFolder(
+  spec: string,
+  dest: string,
+  request: PluginFetchRequest,
+): Promise<FetchedPlugin> {
   const expanded = spec === "~" || spec.startsWith("~/") ? join(homedir(), spec.slice(1)) : spec;
   if (!isAbsolute(expanded)) {
     throw new PluginSourceError(`"${spec}" is not a full folder path; name it from the top.`);
@@ -121,8 +145,9 @@ async function fetchFolder(spec: string, dest: string): Promise<FetchedPlugin> {
   const folder = resolve(expanded);
   const info = await lstat(folder).catch(() => null);
   if (!info?.isDirectory()) throw new PluginSourceError(`There is no folder at ${folder}.`);
-  const pinned = await copyPlainTree(folder, dest);
-  return { dir: dest, pinned, suggestedId: basename(folder), identity: folder };
+  const suggestedId = basename(folder);
+  const taken = await takeFiles(folder, dest, request, { suggestedId });
+  return { dir: dest, ...taken, suggestedId, identity: folder };
 }
 
 /**
@@ -138,11 +163,12 @@ async function fetchGit(
   spec: string,
   workDir: string,
   dest: string,
-  { folder, asCommitted }: Pick<PluginFetchRequest, "folder" | "asCommitted">,
+  request: PluginFetchRequest,
 ): Promise<FetchedPlugin> {
-  const hash = spec.lastIndexOf("#");
-  const address = hash > 0 ? spec.slice(0, hash) : spec;
-  const ref = hash > 0 ? spec.slice(hash + 1) : "";
+  const { folder: listedFolder, asCommitted } = request;
+  const named = readGitSpec(spec);
+  const { address, ref } = named;
+  const folder = listedFolder ?? named.folder;
   if (address.startsWith("-") || /^ext::/i.test(address)) {
     throw new PluginSourceError(`"${address}" is not an address it can come from.`);
   }
@@ -180,17 +206,25 @@ async function fetchGit(
     );
   }
   const commit = await git(clone, ["rev-parse", "HEAD"]);
-  await copyPlainTree(folder ? await folderInside(clone, folder) : clone, dest);
   const name =
     (folder ?? address)
       .replace(/[/\\]+$/, "")
       .split(/[/:\\]/)
       .pop() ?? "";
+  const suggestedId = name.replace(/\.git$/, "");
+  const author = /github\.com[/:]([\w.-]+)\//i.exec(address)?.[1];
+  const { leftOut } = await takeFiles(
+    folder ? await folderInside(clone, folder) : clone,
+    dest,
+    request,
+    { suggestedId, version: commit.slice(0, 7), ...(author ? { author } : {}) },
+  );
   return {
     dir: dest,
     pinned: commit,
-    suggestedId: name.replace(/\.git$/, ""),
-    identity: address,
+    ...(leftOut ? { leftOut } : {}),
+    suggestedId,
+    identity: gitIdentity(address, named.folder),
   };
 }
 
@@ -226,10 +260,10 @@ async function folderInside(clone: string, folder: string): Promise<string> {
 
 async function fetchNpm(
   spec: string,
-  workDir: string,
   dest: string,
-  registry?: string,
+  request: PluginFetchRequest,
 ): Promise<FetchedPlugin> {
+  const { workDir, registry } = request;
   const packed = join(workDir, "packed");
   const scope = /^(@[^/]+)\//.exec(spec)?.[1];
   const named = registry
@@ -274,11 +308,16 @@ async function fetchNpm(
   } catch (error) {
     throw new PluginSourceError(`Could not unpack ${name}@${version}: ${firstLine(error)}`);
   }
-  await copyPlainTree(join(unpacked, "package"), dest);
+  const suggestedId = name.replace(/^@[^/]+\//, "");
+  const { leftOut } = await takeFiles(join(unpacked, "package"), dest, request, {
+    suggestedId,
+    version,
+  });
   return {
     dir: dest,
     pinned: `${name}@${version}${typeof integrity === "string" ? ` ${integrity}` : ""}`,
-    suggestedId: name.replace(/^@[^/]+\//, ""),
+    ...(leftOut ? { leftOut } : {}),
+    suggestedId,
     identity: name,
   };
 }

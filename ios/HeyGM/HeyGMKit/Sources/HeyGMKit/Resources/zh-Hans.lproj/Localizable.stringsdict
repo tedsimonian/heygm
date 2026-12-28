@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>设置 · %1$ld 个值</string>
+      <string>你目前的选择 · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1177,6 +1177,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 行</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@，%1$ld 个帮手</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>显示全部 %1$ld 个</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -1274,7 +1302,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>还有 %2$ld 个步骤未开始 · 你的大副会在 %1$@ 上继续运行</string>
+      <string>还有 %2$ld 个步骤未开始 · 你的 GM 会在 %1$@ 上继续运行</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1317,6 +1345,62 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 个项目</string>
+    </dict>
+  </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 项更改还没进入游戏</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>保存 %1$ld 项更改</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>已把 %1$ld 项更改保存到游戏。只有正在做这部分的助手会收到通知。</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 项更改未保存</string>
     </dict>
   </dict>
   <key>feedBatchAnswerSendBack</key>
@@ -1386,7 +1470,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld 次修复仍未让检查通过——你的大副会问你接下来怎么办</string>
+      <string>%1$ld 次修复仍未让检查通过——你的 GM 会问你接下来怎么办</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2506,7 +2590,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。</string>
+      <string>你的 GM 请求移动下列仓库。点击“应用移动”之前，不会移动任何内容。</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -2828,7 +2912,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>第 %3$@ 轮审查（%2$@）发现 %1$ld 处需要修正，应用已把它们发给船员。</string>
+      <string>第 %3$@ 轮审查（%2$@）发现 %1$ld 处需要修正，应用已把它们发给助手。</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3094,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩余文件：船员留下的 %1$ld 项，%2$@</string>
+      <string>已移除剩余文件：助手留下的 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3108,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩余文件：证据文件夹和船员留下的其他 %1$ld 项，%2$@</string>
+      <string>已移除剩余文件：证据文件夹和助手留下的其他 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3458,7 +3542,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每天约运行 %1$ld 次。即使没有变化，每次运行也是大副的一轮。</string>
+      <string>每天约运行 %1$ld 次。即使没有变化，每次运行也是 GM 的一轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3556,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每 %1$ld 分钟查看一次，不占用你的额度。每次变化是大副的一轮，每小时最多 %2$@ 轮。</string>
+      <string>每 %1$ld 分钟查看一次，不占用你的额度。每次变化是 GM 的一轮，每小时最多 %2$@ 轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3570,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>每周约运行 %1$ld 次。即使没有变化，每次运行也是大副的一轮。</string>
+      <string>每周约运行 %1$ld 次。即使没有变化，每次运行也是 GM 的一轮。</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +4004,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 %2$@。</string>
+      <string>GM 所在的电脑。每台电脑上的 GM 和助手都通过这里的登录访问 %2$@。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4382,7 +4466,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@显示 %1$ld 个数字，峰值船员始终排在首位。在图片上按下一个数字即可更换。</string>
+      <string>%2$@显示 %1$ld 个数字，峰值助手始终排在首位。在图片上按下一个数字即可更换。</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4539,6 +4623,34 @@
       <string>目前 %1$ld 票。投票后可查看结果。</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 项需要你</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个问题</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4550,7 +4662,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>你的大副通过 %2$@ 应答，它的 %1$ld 个模型需要重新检查一次。检查可能产生计费的 token 用量，且只发送测试文本，绝不发送你的工作。</string>
+      <string>你的 GM 通过 %2$@ 应答，它的 %1$ld 个模型需要重新检查一次。检查可能产生计费的 token 用量，且只发送测试文本，绝不发送你的工作。</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -4579,6 +4691,62 @@
       <string>ld</string>
       <key>other</key>
       <string>其他项目有 %1$ld 个等你处理</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>没有发现矛盾。已读 %1$ld 个批准的页面。</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>这句胜出，因为有 %1$ld 项符合。符合最多的台词胜出。</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>游戏里有 %1$ld 块碎片</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 项等待你批准</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>
@@ -4802,7 +4970,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>证据文件夹和船员留下的其他 %1$ld 项，%2$@</string>
+      <string>证据文件夹和助手留下的其他 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4816,7 +4984,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>船员留下的 %1$ld 项，%2$@</string>
+      <string>助手留下的 %1$ld 项，%2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

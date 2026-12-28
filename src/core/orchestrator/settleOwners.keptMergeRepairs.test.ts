@@ -785,7 +785,7 @@ describe("CrewSupervisor", () => {
         await harness.emit("Ready to merge the changed fix");
       });
       expect(harness.tasks.timeline(harness.taskId).map((event) => event.text)).toContain(
-        "Your kept merge approval ended: its crewmate said its fix changed the approved work. The task merges on its own, so the app approves its new merge card once its checks pass.",
+        "Your kept merge approval ended: its helper said its fix changed the approved work. The task merges on its own, so the app approves its new merge card once its checks pass.",
       );
       await vi.waitFor(() => expect(harness.forge.merges).toEqual([REPAIRED]));
       expect(harness.tasks.get(harness.taskId)).toMatchObject({
@@ -804,7 +804,7 @@ describe("CrewSupervisor", () => {
       });
       expect(harness.authorization()).toMatchObject({ status: "invalidated", holds: true });
       expect(harness.tasks.timeline(harness.taskId).map((event) => event.text)).toContain(
-        "Your kept merge approval ended: its crewmate said its fix changed the approved work. You decide on its new merge card.",
+        "Your kept merge approval ended: its helper said its fix changed the approved work. You decide on its new merge card.",
       );
       editPolicies(harness, { autonomy: true });
       expect(
@@ -837,7 +837,7 @@ describe("CrewSupervisor", () => {
         await harness.emit("Ready to merge the second fix");
       });
       expect(harness.tasks.timeline(harness.taskId).map((event) => event.text)).toContain(
-        "The app's kept merge approval ended: its crewmate said its fix changed the approved work. The task merges on its own, so the app approves its new merge card once its checks pass.",
+        "The app's kept merge approval ended: its helper said its fix changed the approved work. The task merges on its own, so the app approves its new merge card once its checks pass.",
       );
       await vi.waitFor(() => expect(harness.forge.merges).toEqual([REPAIRED]));
       const card = harness.cards().find((entry) => entry.title === "Ready to merge the second fix");
@@ -851,7 +851,7 @@ describe("CrewSupervisor", () => {
       expect(withdrawn.authorization()).toMatchObject({ status: "revoked", holds: true });
       expect(
         await withdrawn.supervisor.settling.settle.settleTask(withdrawn.taskId, "merge-pr"),
-      ).toContain("the captain's merge approval ended because the captain withdrew it");
+      ).toContain("the captain's merge approval ended because the user withdrew it");
       expect(withdrawn.forge.merges).toEqual([]);
 
       const guided = await kept();
@@ -1515,7 +1515,7 @@ describe("CrewSupervisor", () => {
       expect(
         await harness.supervisor.settling.settle.settleTask(harness.taskId, "merge-pr"),
       ).toContain(
-        "is not yours to do: the captain's merge approval ended because the captain withdrew it",
+        "is not yours to do: the captain's merge approval ended because the user withdrew it",
       );
       await repairTurn(harness, async () => {});
       expect(harness.forge.merges).toEqual([]);
@@ -1647,7 +1647,7 @@ describe("CrewSupervisor", () => {
       await tick();
       await vi.waitFor(() =>
         expect(settleLines(h.tasks, h.taskId)).toContain(
-          "Cannot merge yet: its crewmate has not said whether your newer words change the work you approved. Your merge is kept and runs once it says they do not.",
+          "Cannot merge yet: its helper has not said whether your newer words change the work you approved. Your merge is kept and runs once it says they do not.",
         ),
       );
       expect(h.authorization()).toMatchObject({
@@ -1717,7 +1717,7 @@ describe("CrewSupervisor", () => {
       supervisor.cardActions.act(id, "merge-pr");
       await vi.waitFor(() =>
         expect(settleLines(tasks, "merge")).toContain(
-          "Cannot merge: it conflicts with newer work in the project - its crewmate needs to bring it up to date",
+          "Cannot merge: it conflicts with newer work in the project - its helper needs to bring it up to date",
         ),
       );
       expect(tasks.get("merge")?.delivery?.mergeAuthorization).toBeUndefined();

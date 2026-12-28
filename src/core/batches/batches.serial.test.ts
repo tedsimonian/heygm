@@ -228,7 +228,7 @@ describe("a write to a project's batches while passes run and wait", () => {
     await settle();
     expect(declared).toEqual({
       error:
-        "The computer where your first mate lives waited 2 minutes for this write's turn at meter's batches, behind meter's batch pass, running 9m when it was asked, and dropped it before it ran, so nothing of it was recorded there. Send it again.",
+        "The computer where your GM lives waited 2 minutes for this write's turn at meter's batches, behind meter's batch pass, running 9m when it was asked, and dropped it before it ran, so nothing of it was recorded there. Send it again.",
       done: true,
     });
 

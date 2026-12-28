@@ -1,6 +1,7 @@
 import { FONT_SLOTS } from "./fonts";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
+import { DISCORD_INVITE_URL, X_PAGE_URL } from "./releaseTracking";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
 import { UPDATE_WORDS } from "./updateWords";
 
@@ -64,9 +65,16 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
 
 // These hooks do not accept a generic arrival: the section owns it or the row only reports state.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
+  ...(DISCORD_INVITE_URL ? [] : (["community-discord"] as const)),
+  ...(X_PAGE_URL ? [] : (["community-x"] as const)),
   "delete-outside-data",
   "device-address",
   "home-update",
+  "playtest-android",
+  "playtest-engine",
+  "playtest-game",
+  "playtest-latest",
+  "playtest-screen",
   "policy-address",
   "policy-held",
   "policy-local-yes",
@@ -120,6 +128,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralPrivateDetails,
     words: m.settingsPlaceWordsPrivateDetails,
   },
+  { section: "general", item: "playtest", title: m.playtestLook },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
@@ -306,8 +315,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsPaidJobLimitTitle,
     words: m.settingsPlaceWordsPaidJobLimit,
   },
+  { section: "subscriptions", item: "paid-job-models", title: m.settingsPaidJobModelsTitle },
   { section: "subscriptions", item: "usage-connection", title: m.settingsUsageConnectionTitle },
+  { section: "subscriptions", item: "story-writer", title: m.storyWriterTitle },
   { section: "subscriptions", item: "summary-point", title: m.settingsSummaryPointTitle },
+  { section: "runbooks", item: "runbooks-add", title: m.settingsPluginsAdd },
   { section: "runbooks", item: "runbooks-folder", title: m.settingsRunbooksFolder },
   // The HeyGM command's box, which Settings titles so and the served words call the inbox.
   {
@@ -329,18 +341,27 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCommunityGitHub,
     words: m.settingsPlaceWordsCommunityGitHub,
   },
-  {
-    section: "community",
-    item: "community-discord",
-    title: m.settingsCommunityDiscord,
-    words: m.settingsPlaceWordsCommunityDiscord,
-  },
-  {
-    section: "community",
-    item: "community-x",
-    title: m.settingsCommunityX,
-    words: m.settingsPlaceWordsCommunityX,
-  },
+  // Each only once its address is set (releaseTracking.ts).
+  ...(DISCORD_INVITE_URL
+    ? [
+        {
+          section: "community" as const,
+          item: "community-discord",
+          title: m.settingsCommunityDiscord,
+          words: m.settingsPlaceWordsCommunityDiscord,
+        },
+      ]
+    : []),
+  ...(X_PAGE_URL
+    ? [
+        {
+          section: "community" as const,
+          item: "community-x",
+          title: m.settingsCommunityX,
+          words: m.settingsPlaceWordsCommunityX,
+        },
+      ]
+    : []),
 ];
 
 /** The place a section and row name, if the list holds it. */

@@ -1,4 +1,5 @@
 import {
+  hasItsOwnReader,
   PROJECT_FILE_CHANGES_KEPT,
   PROJECT_FILE_MAX_BYTES,
   PROJECT_FOLDER,
@@ -40,6 +41,7 @@ export async function readProjectFolder(
     const path = entry.slice(tab + 1);
     // A runbook's or panel's folder is read whole as its own (`runbookFolders.ts`), within the installer's bounds.
     if (runbookFolderOf(path) !== undefined || panelFolderOf(path) !== undefined) continue;
+    if (hasItsOwnReader(path)) continue;
     if (type !== "blob" || !object) {
       files.set(path, { notText: true });
       continue;

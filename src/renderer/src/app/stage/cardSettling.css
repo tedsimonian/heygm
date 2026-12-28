@@ -1,0 +1,5 @@
+/* A card that just opened by itself lets a click fall through its buttons
+   (./cardSettling.ts). They keep their look, since this ends before it is read. */
+[data-card-settling] :is([data-card-actions], [data-card-lifted]) button {
+  pointer-events: none;
+}

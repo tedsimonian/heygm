@@ -98,7 +98,7 @@ it("omits a visible card that its author ended", () => {
     ended: {
       by: "crewmate",
       at: 2,
-      line: "Its crewmate ended this card. Nothing on it waits on you.",
+      line: "Its helper ended this card. Nothing on it waits on you.",
     },
   });
   expect(cardSearchRows({ ...shell, cards: [ended] }, "installer", () => ({}))).toEqual([]);
@@ -168,7 +168,7 @@ it("lists cards waiting off the stack with where each waits", () => {
   expect(
     rows.map(({ cardId, context, refusal, release }) => [cardId, context, refusal, release]),
   ).toEqual([
-    ["mate-close", "Waiting", "Comes back when the first mate's turn ends", false],
+    ["mate-close", "Waiting", "Comes back when the GM's turn ends", false],
     ["crew-close", "Waiting", null, true],
     ["answer", "Waiting", "Comes back when its author answers", false],
     ["merge", "Waiting", "Comes back when its change merges", false],

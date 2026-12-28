@@ -13,36 +13,62 @@ See `docs/saved-data-compatibility.md` for the guard.
 ## What a fresh install shows
 
 The null state is unchanged - the character greets - except that the message box waits hidden, and for one caption while **no model can answer the first mate**.
-The caption stands under the character: "Welcome aboard HeyGM, Captain", then the first mate's own line.
-That line reads "I'm your first mate.
-I'll help you manage the rest of the crew."
-Under it the first mate asks where it lives before anything opens (the captain's approval of INF-6207, "ask first"): "Where should I live?
-Pick a computer that stays on as much as possible."
-Three equal cards follow in one row, each a button whose line says how that setup works:
+The caption asks one thing at a time and holds one filled button on each page (`FirstRunGate`, `src/renderer/src/app/FirstRunGate.tsx`); the rest waits one press deeper.
 
-1. **This computer** - "Sign in to a subscription here.
-   I live and work on this computer." - opens the provider chips below.
-2. **Another computer** - "Let me run on another computer.
-   You control me from here." - opens the setup over SSH, with the commands route one press away ("Setting it up from here" below).
-3. **One already running** - "Connect to me where I already run on another computer, and control me from here." - opens the chips that join a first mate on another computer.
+1. **Start.**
+   "Let's connect your AI" with one line and one button, worded by what this computer has.
+   With Claude Code here the button is **Sign in to Claude**;
+   without it,
+   **Set up Claude**,
+   which installs Claude Code (`docs/subscriptions-tab.md`);
+   where Claude cannot be set up here,
+   **Choose your AI**.
+   A Windows PC with WSL gets a line on why Windows needs its own Claude Code (`docs/claude-client.md`).
+   Under it, **Use another AI** opens the list, and the corner's **Use another computer** opens the question of where the GM lives.
+2. **Which AI do you use?**
+   The list Settings has (`ConnectChips`): the first four AIs as rows, with **Show more** for the rest and Custom API.
+   Codex signs in without its CLI, so that install stays in Settings.
+   A key page's **Submit** waits until something is typed, and a blank key saves no account (`buildAuthInteraction`).
+3. **Where should I live?**
+   Three equal choices with "Pick a computer that stays on.
+   You can move me later." above them:
+   **This computer** returns to the start,
+   **Another computer** opens the setup over SSH with the commands route one press away ("Setting it up from here" below),
+   and **I already run somewhere** opens the ways to join a GM on another computer, each a card like these.
+   Tab reaches each choice, the arrow keys move between them, and Enter or Space opens one.
+4. **Installing.**
+   The client's name, one line on the step under way with its time so far, and a bar of blocks.
+   The installer says only which step it is on,
+   so inside a step the time fills the blocks,
+   slower and slower,
+   and the bar is full only once the client is there (`setupBlocks`,
+   `src/shared/clientSetup.ts`).
+   The page says the person can do something else, and the GM says when it is done; **Use another AI** stays.
+5. **Ready or stopped.**
+   Ready has **Sign in to Claude** alone; a stop says what happened in one line and has **Try again**.
 
-Tab reaches each card, the arrow keys move between them, and Enter or Space opens one; a narrow stage stacks them.
-`tests/browser/first-launch-choices.test.tsx` drives the cards by keys, the commands route to the paste box, and Where I live back.
-Under the cards, "You can move me to another computer later, in Settings → Devices." says the move after setup stays the fallback (`docs/devices.md`).
-An organization's remote access policy (`disableRemoteAccess`, or an `allowRemoteAccess` list; `docs/managed-policy.md`, "Remote access by kind") leaves only the cards whose kind it allows (`gateChoicesOpen`, `src/renderer/src/app/firstRunGateWords.ts`).
-Another computer and One already running both need `computer-windows`, since each ends with this app as another first mate's window, which the shell refuses while that kind is closed (`src/main/shellJoin.ts`); the move-later line needs `work-computers`, which moving the first mate takes.
-In place of whatever the policy took away, a line under the cards names what it allows, worded as Settings → Devices words it (`remotePolicyLine`): with remote access off, This computer is the one card, and the line reads "Set by your organization · Connections from other devices: Off.
-Only this computer's window and command line reach your first mate."
-The cards left keep a third of the row each, centred.
-A gate up for a fresh check leaves out One already running's group the same way, with the same line.
-The cards wait for the policy's first read, so none shows and then goes; a read that fails limits nothing, since the shell still refuses each join.
-A policy that closes the opened choice while the gate is up brings the cards back.
-`tests/browser/first-launch-remote-off.test.tsx` draws the gate on a home booted with remote access off.
-An opened choice shows "‹ Where I live" above it, which returns to the three cards; a gate that closes and comes back asks afresh.
-A subscription that is connected and still cannot answer keeps the older heading, "Set up your first mate on this computer", and its remaining-need line, and opens on This computer, where that account shows.
-A computer that controls another's first mate, and a fresh check (below), ask nothing: they show their chips at once.
-The same provider chip row the Intelligence tab has sits under This computer, in catalog order, one group.
-Sign-in happens right there: a chip runs the provider's own flow (Pi's select, a browser bounce or a device code, a pasted key) through the same aside the tab renders, anchored under the row.
+**Back** on each page goes to the page it came from, and Escape presses the page's Back or Cancel (`stepBack`).
+Words sent from the Path before an AI is connected wait on this page with no card over it, and are answered after the sign-in (`FirstmateSeat.gateUp`).
+A gate that closes and comes back starts at the first page, except while an install runs or its end still asks something: that page opens then, after a restart of the window too.
+An organization's remote access policy (`disableRemoteAccess`,
+or an `allowRemoteAccess` list;
+`docs/managed-policy.md`,
+"Remote access by kind") leaves only the choices whose kind it allows (`gateChoicesOpen`,
+`src/renderer/src/app/firstRunGateWords.ts`).
+Another computer and I already run somewhere both need `computer-windows`,
+since each ends with this app as another GM's window,
+which the shell refuses while that kind is closed (`src/main/shellJoin.ts`);
+the move-later words need `work-computers`,
+which moving the GM takes.
+With only This computer allowed, the start has no Use another computer, and a line in its place names what the policy allows, worded as Settings → Devices words it (`remotePolicyLine`).
+The corner waits for the policy's first read, so it never shows and then goes; a read that fails limits nothing, since the shell still refuses each join.
+A subscription that is connected and still cannot answer has the older heading, "Set up your GM on this computer", and its remaining-need line, and opens on the list, where that account shows.
+A computer that controls another's GM, and a fresh check (below), ask nothing: they show the list at once.
+`tests/browser/first-launch-choices.test.tsx` drives the pages by keys,
+`first-launch-install-claude.test.tsx` the install,
+`first-launch-install-running.test.tsx` a window that comes back to a running one,
+and `first-launch-remote-off.test.tsx` a home with remote access off.
+Sign-in happens right there: a chip runs the provider's own flow (Pi's select, a browser bounce or a device code, a pasted key) through the same aside the tab renders, in place of the page.
 Until the sign-in's first step comes back, the band says "Connecting Claude" with a Cancel under it, and a step that says the provider is opening has Cancel too.
 An add whose first step has not come within a minute (`FIRST_STEP_MS`, `src/renderer/src/accounts/signInFlight.ts`) ends there, in Settings → Intelligence too: the band says the provider did not answer, so its sign-in never started, with Try again, and the home is asked to stop whatever may still run.
 `tests/browser/first-launch-connecting.test.tsx` drives both Cancels against a home that never answers, and `signInFlight.test.ts` the limit.
@@ -50,7 +76,6 @@ While the gate is up the input is hidden, since nobody can type yet, and the ban
 The input comes back when the gate closes, with any words already in it.
 A card takes the stage from the gate, so the input then shows, disabled, and its own line ("connect a subscription first") says why nobody can type.
 The last turn of a gate that reopens over a conversation comes down to the hidden input's foot (`--last-turn-foot`), and the band ends above it.
-This computer's step says "Connect a subscription to begin" over its chips.
 While a sign-in step is up (`data-sign-in-step`), it sits at the band's foot, and a window under 720 pixels tall hides the heading, so a code step fits the smallest window without scrolling (INF-842).
 The input is disabled meanwhile, and hold-to-talk is ignored in the same state.
 Before the window's first read of the gate settles, nobody knows yet whether it is up, so a send waits (`mainSendWaits`, `src/renderer/src/app/composer.ts`): words sent in that moment would reach a first mate that cannot answer and skip the stage greeting.
@@ -59,7 +84,18 @@ The input keeps its usual hint at full strength, as the gated input does, so not
 A first read that fails still settles it, and a send goes as it would with no gate rather than waiting for a read that may not come.
 An answer that would let a send go applies only after the window's fence (`docs/architecture.md` section 17), so every push the core sent before answering reaches the window before the send.
 A newer read wins over an older one still waiting at the fence.
-An account connected while the gate is up - one that cannot answer yet - shows in place of its chip, with a hollow dot and why when the app knows ("install Claude Code first" when the Mac has no Claude Code, "not signed in" for a login not signed in yet), and the caption restates the one remaining need: "Your first mate still needs a subscription that answers - Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in."
+An account connected while the gate is up - one that cannot answer yet - shows above the list,
+with a hollow dot and why when the app knows ("install Claude Code first" when the Mac has no Claude Code,
+"not signed in" for a login not signed in yet),
+and the caption restates the one remaining need:
+"Your first mate still needs a subscription that answers - Codex,
+Grok,
+Claude,
+Kimi Code,
+Copilot,
+OpenCode Go,
+OpenRouter with an API key,
+or Amazon Bedrock with your AWS sign-in."
 
 When the gate is up only because the custom connection the first mate was chosen on needs one fresh check, the caption asks for that check instead of a subscription.
 That happens after an upgrade whose check profile is new, which makes every saved check an earlier version's (`docs/custom-api.md`, "Protocol and storage profile").
@@ -68,9 +104,13 @@ The caption names the connection ("Check Operator gateway again to begin"), then
 The words live in `src/renderer/src/app/firstRunGateWords.ts`, and the input reads "check your connection first" (`shellPromptCheckConnection`).
 **Check again** runs the check right there (`inf:accounts:custom:recheck`); a failure takes the sentence's place above the button, and a passing check closes the gate without a restart.
 A short window keeps that sentence, since it says what the check may cost before it is pressed, and the band scrolls.
-The provider chips stay below it for a person who would rather connect a subscription, and a Mac that controls another's first mate runs the same check there.
+The list of AIs stays below it for a person who would rather connect a subscription, and a Mac that controls another's first mate runs the same check there.
 
-A person with only Claude on this Mac completes the first launch on it: the Claude chip goes straight to the Mac's own login (Claude signs in one way), the gate closes, the stage greets them, and the first mate - seated on Claude (`docs/architecture.md` §16.1) - answers the first turn.
+A person with only Claude on this Mac completes the first launch on it:
+**Sign in to Claude** goes straight to the Mac's own login (Claude signs in one way),
+the gate closes,
+the stage greets them,
+and the first mate - seated on Claude (`docs/architecture.md` §16.1) - answers the first turn.
 `tests/e2e/first-launch.spec.ts` runs it against the mock provider through the SDK's own client, as a user the Keychain holds no Claude login for, so the sign-in never reaches the person's own (`tests/e2e/claudeSeat.ts`).
 
 The gate is **derived, never flagged**: `FirstRunService` (`src/core/ firstRun.ts`) reads it as "no routable model can answer the first mate" - its provider's role and an account the seat can stand on (`Flagship.servesFirstmate`), the exact pre-flight `resolveModel` (`firstmateModelPick.ts`) performs before a session can be built.
@@ -82,16 +122,19 @@ The renderer reads it over `inf:app:first-run` (a core channel on the frozen `ap
 
 ## Joining the first mate on another Mac
 
-One already running opens a group, a hairline apart, that offers the other way in: `YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address", which join the first mate on a computer the person already has instead (`docs/view.md`, "Joining").
+I already run somewhere opens the other way in:
+`YOUR FIRST MATE IS ON ANOTHER COMPUTER` with "+ Paste its link" and "+ Join by its address",
+which join the first mate on a computer the person already has instead (`docs/view.md`,
+"Joining").
 On a Mac or an x64 or ARM64 Linux computer "+ Set up from your first mate's computer" leads them, with the three chips on their own line: its aside shows this computer's address, private network first, whether Remote Login is on, and the line to compare, and waits for that computer to add this one (`docs/view.md`, "Set up from your first mate's computer").
 Once it does, this window opens that first mate by itself, with no relaunch, while nothing was done on this computer yet: no sign-in, connection, project or turn (`docs/view.md`, "Following along").
 Another computer's "Set it up with commands", under its address form and on each of its stops, sets the first mate up there by commands instead (`docs/run.md`), in numbered steps under "Set me up on another computer with commands": install HeyGM there; start it, with `heygm start-at-boot` ("Starting at boot"); make a link for this computer, with `heygm link` ("A link by command"); and paste the link it prints here.
 Each command sits in a mono box with its own Copy, and a line under the steps says a Mac types `/Applications/HeyGM.app/Contents/MacOS/HeyGM` in place of `heygm`.
-The last step's "Paste its link" opens One already running at its paste box, so the link joins as any pasted link does; its Cancel leaves One already running's chips.
+The last step's "Paste its link" opens I already run somewhere at its paste box, so the link joins as any pasted link does; its Cancel leaves that page's buttons.
 When a connected subscription still cannot answer, the first mate's line keeps "Pick a computer that stays on.
 Other computers need it awake."
 These explanations stay visible in a short window, where the band scrolls.
-After this app stops controlling that Mac it returns here, and one line under the three cards says which Mac it left, or that the Mac removed it.
+After this app stops controlling that Mac it returns here, and one line on the start says which Mac it left, or that the Mac removed it.
 The gate itself stays derived; the line only says what happened.
 
 ## Setting it up from here
@@ -136,22 +179,26 @@ The first-run steps themselves (the gate shown, the first sign-in, the first tur
 The captain's approved plan on INF-9573 (2026-12-05) replaces the five-page “How we work” welcome card for new profiles with an empty-stage greeting, so a new person's first card is the answer to their own ask rather than arriving behind a welcome card.
 On an eligible new profile, the host commits no How we work card: when a usable model closes the gate, `FirstRunService` records `welcomeState: "consumed"`, `welcomedAt`, and `greetingState: "stage"` (`src/shared/firstRun.ts`).
 
-While the gate is closed, `greetingState` is `"stage"`, no captain message has been accepted (`firstTurnAt === null`), and no card is up (`showsStageGreeting`), the empty stage shows the greeting in the gate caption's place under the first mate (`StageGreeting`, `src/renderer/src/app/StageGreeting.tsx`), on iPhone and iPad on the empty Home stage (`PhoneStageGreeting`, `ios/HeyGM/HeyGMApp/PhoneStageGreeting.swift`), and on Android on the empty Home stage (`StageGreeting`, `android/app/src/main/kotlin/com/heygm/app/StageGreeting.kt`):
+### The first game
 
-- Heading: “What should we work on first?”
-- Line: “Tell me in the message box.”
-  (Under the captain's `lesson: note` answer, how a crewmate works is taught in the first crewmate's note alone.)
-- Starters lead: “Or start with one:” and four outcome starters:
-  - **Build something new** drafts “Build me ” in the message box.
-  - **Work in a folder on my computer** on the first mate's own computer opens the system's folder picker (`inf:app:choose-folder`), adds the chosen folder as a project (`pickProjectFolder`, `src/renderer/src/app/projectFolder.ts`), and drafts “In `<project>`, ” in the message box; Cancel changes nothing, and a refusal shows on the greeting's error line.
-    In a view (`docs/view.md`) or on iPhone/iPad it drafts “Work in the folder ” instead.
-  - **Clone a project** drafts “Clone the project at ” in the message box.
-  - **Find something out** drafts “Find out ” in the message box.
+While the gate is closed,
+`greetingState` is `"stage"`,
+no message has been accepted (`firstTurnAt === null`),
+no card is up (`showsStageGreeting`) and the home has no game,
+Home is the start of the first game (`useFirstStart`,
+`src/renderer/src/game/GoOn.tsx`).
+It is the same screen every later game starts from (`StartHome`, `src/renderer/src/game/StartHome.tsx`; `docs/game-path.md`, "The start"), so a new person learns one place.
 
-The saved welcome card draws the folder starter with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
-Every starter press drafts through `beginDraft`, sends nothing, and is refused while the message box is held (`mainMessageRefusal`).
-Focus stays in the message box; Tab reaches each starter and Enter or Space activates it.
-The greeting fits the smallest window without clipping or overlapping the message box, and leaves immediately at the first accepted message (`markFirstTurn` / `noteCaptainTurn`).
+- Its box takes the message box's place, so one box is on screen and it has the focus.
+- Words already typed in the message box, or files on it, keep the message box; the start comes back once it is empty.
+- Enter asks whether to make the words into a game before anything starts.
+  **No, just talk** sends them to the GM as a message, which is the first turn and ends the start.
+- A game started here ends it too: from then on Home shows the game to go on with.
+
+It fits the smallest window, and every part of it is reached by Tab.
+The iPhone, iPad and Android apps keep the greeting with four starters on their empty Home (`PhoneStageGreeting.swift`, `StageGreeting.kt`), which put words in the message box and send nothing.
+A saved welcome card draws its folder starter with `data-welcome-starter`; only a welcome body can route that typed draft to the picker.
+
 The first mate's context carries the stage greeting's English words (`STAGE_GREETING_TITLE`, `STAGE_GREETING_ANSWER` in `src/shared/stageGreeting.ts`) in `introduction` (`surface: "stage"`), without a composition wake.
 
 An existing profile whose How we work welcome card (`welcomeCardId`) already exists keeps that card, rendered via `appBodyOf` and `wordedTitle` (`src/shared/welcome.ts`), and never shows the stage greeting.
@@ -207,11 +254,18 @@ The captain's call of 2026-10-01 (task FI3-436, on a reviewed plan): ember and c
 So for someone new, the first crewmate on the home stage carries its state in a word directly under it - "Working" while it is ember, "Idle" once it is cyan - and each word is taught once per profile.
 No tour, legend, setting or dismiss control; colors, motion, the hover summary, the Tasks dots and the welcome note do not change.
 
-`src/renderer/src/character/crew/stateWords.ts` is the pure, time-injected rule (like the character machine); `CrewOrbit` reads the painted frames on a 200 ms clock of its own (so it works while reduced motion holds one still frame, and its seconds are real seconds whatever the stage rate) and draws the one word on the anchors the model names use, 4 px under the solid: `--text-xs`, `--fg-2`, never the state's color.
+`src/renderer/src/character/crew/stateWords.ts` is the pure,
+time-injected rule (like the character machine);
+`CrewStage` reads the painted frames on a 200 ms clock of its own (so it works while reduced motion holds one still frame,
+and its seconds are real seconds whatever the stage rate) and draws the one word on the anchors the model names use,
+4 px under the solid:
+`--text-xs`,
+`--fg-2`,
+never the state's color.
 The clock runs only while the crew can be seen (`figuresSeen` in `character/motion.ts`, `docs/renderer.md` "When the figures can be seen"); a stretch unseen longer than 1.5 s is a stalled clock, so each crewmate holds its state for 1 s again once shown.
 
 - **When a word appears.**
-  Only on a crewmate settled on its orbit (frame phase `orbiting`, never spawning or leaving) whose working blend has settled, after it has held that state for 1 s.
+  Only on a crewmate settled in its place (frame phase `landed`, never spawning or leaving), after it has held that state for 1 s.
   The earliest crewmate in the state carries it.
   It hides while that crewmate's summary is open.
 - **When it counts.**
@@ -236,7 +290,12 @@ Everything in it is app copy in `src/shared/firstCrewmateNote.ts`, never a model
 The body says the ask went to a crewmate that works in the background and can take a while, then draws two panels side by side: Now, “A crewmate works” and “No need to watch it”, beside the crewmate's tetrahedron in ember; Later, “A card comes back here” and “An answer or a choice”, beside a card in `--accent`.
 Under them it says that an answer or a choice comes back as a card like this one and that cards are the only part that needs the person, and that the card can be put away while the work goes on.
 The panels are boxes of text that wrap, not a drawing, so every language fits; on a narrow card the second panel moves under the first.
-Between the first sentence and the panels, a send-off stage 180 px wide shows the real first mate sending a crewmate off into its orbit, as the center does when a crewmate starts, and Now's crewmate is the real one, 40 px, working (INF-5609).
+Between the first sentence and the panels,
+a send-off stage 180 px wide shows the real first mate sending a cartridge into its slot,
+as the center does when a crewmate starts,
+and Now's crewmate is the real one,
+40 px,
+working (INF-5609).
 Both are the app's own stage part (`docs/card-authoring.md`, "The app's own stage"), in the calm motion the welcome uses; a reader without the part shows no stage and Now's still tetrahedron.
 Every run of words is a saved fact (`saidMark`) and the title's fact rides `cardWordsMark` (docs/i18n.md, "Saved facts"), so the window and the phone word the note in their own language when they draw it.
 Its record keeps the note's sentences in English as its answer, without the panels.

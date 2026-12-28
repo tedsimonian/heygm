@@ -17,6 +17,7 @@ import {
 import { repoDeliverySchema, repoSetupKindSchema } from "./repos";
 import { rigorSchema } from "./rigor";
 import { throughSchema } from "./through";
+import { toolSpendSchema } from "./toolSpend";
 import { workPostureSchema } from "./workPosture";
 
 /**
@@ -286,6 +287,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     isError: z.boolean(),
     /** Usage reported by model-powered tool work, separate from a conversational turn. */
     usage: usageSchema.optional(),
+    /** What the call put in the conversation (docs/usage.md, "Tools and skills"). */
+    spend: toolSpendSchema.optional(),
     observed: observedSchema,
   }),
   z.object({
@@ -801,7 +804,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     workPosture: workPostureSchema.optional(),
     /**
      * A work task's served slot as the board reads it (`TaskView.tier`),
-     * so the crew orbit can paint the crewmate's solid; null when it never
+     * so the stage can pick its cartridge's shell; null when it never
      * routed. Absent on a non-work row.
      */
     tier: slotSchema.nullable().optional(),
@@ -858,7 +861,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   /**
    * The Firstmate agent's own busy state (drives the thinking phase), and
-   * whether it is shortening its conversation now (the character's cinch);
+   * whether it is shortening its conversation now (the character's thinking face);
    * absent means not.
    */
   z.object({

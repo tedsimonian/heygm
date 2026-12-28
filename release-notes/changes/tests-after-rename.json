@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tests-after-rename",
+      "reason": "Tests and their saved data only: they expected the original project's name; app behavior is unchanged."
+    }
+  ]
+}

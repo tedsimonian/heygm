@@ -31,7 +31,12 @@ import {
   type TaskBoardDelta,
   type TaskDetail,
 } from "./tasks";
-import { usageQuerySchema, usageTaskCostsQuerySchema, usageTasksQuerySchema } from "./usage";
+import {
+  usageQuerySchema,
+  usageTaskCostsQuerySchema,
+  usageTasksQuerySchema,
+  usageToolsQuerySchema,
+} from "./usage";
 import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
 
 /**
@@ -417,6 +422,18 @@ export const readCatalog = {
     // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
     description:
       "Each task finished in a period, and in the week before it, with what it and its reviews spent in tokens and estimated dollars.",
+  }),
+  "usage.tools": entry({
+    channel: "inf:usage:tools",
+    args: usageToolsQuerySchema,
+    toRequest: (args) => [args],
+    invalidate: {
+      events: (event) => event.type === "turn_end",
+      pushes: ["inf:tasks", "inf:tasks:delta"],
+    },
+    // i18n-exempt: served only to the first mate, as the read's description (src/core/pi/appReads.ts).
+    description:
+      "Each tool and skill used in a period, for all work, one project (its id) or one task (its key): calls, failed calls, and estimated tokens and dollars. No provider bills a tool call, so both are estimates.",
   }),
   // Usage's Wrapped numbers also count answered cards and merged changes,
   // so a card's answer re-reads them too.

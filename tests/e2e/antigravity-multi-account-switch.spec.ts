@@ -8,6 +8,7 @@ import type { AgyCommandScenario } from "../helpers/agyCommandStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
+import { showEveryAi } from "./connectList";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_KEY_PROVIDER_ID, mockProviderOverrideModelsJson } from "./mockModels";
@@ -41,7 +42,7 @@ const CODE_SECOND = "4/0Abc-work-code";
 const TIER = "Antigravity Starter Quota";
 const TASK_TITLE = "Check Antigravity account switch";
 /**
- * The first mate's account: an OpenRouter key the app's models.json points
+ * The GM's account: an OpenRouter key the app's models.json points
  * at the stand-in provider, since Antigravity runs crewmates only
  * (INF-11256's plan) and cannot answer the first mate itself.
  */
@@ -119,6 +120,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
     let workId = "";
 
     await test.step("connect first Antigravity account (Personal, Active)", async () => {
+      await showEveryAi(list);
       await expect(chip).toBeVisible({ timeout: 20_000 });
       await pressKey(chip, "Enter");
       await expect(warning).toBeVisible();
@@ -162,6 +164,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       // A lone account draws no one-at-a-time group: no stop and no tag (INF-9589's plan).
       await expect(row.locator("[data-one-active-stop]")).toHaveCount(0);
       // Add account offers Antigravity again after the first connects.
+      await showEveryAi(list);
       await expect(chip).not.toHaveAttribute("aria-disabled", "true");
     });
 
@@ -172,6 +175,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
         .filter(
           (e) => Array.isArray(e.args) && e.args[0] === "acp" && e.args.includes("--login"),
         ).length;
+      await showEveryAi(list);
       await pressKey(chip, "Enter");
       await expect(warning).toBeVisible();
       const cancel = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.notNow });
@@ -190,6 +194,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
         ...initialScenario,
         login: { stdout: SIGN_IN_WORDS, readCode: true, writeToken: false, exit: 0 },
       });
+      await showEveryAi(list);
       await pressKey(chip, "Enter");
       await expect(warning).toBeVisible();
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });
@@ -198,9 +203,11 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       const code = list.getByPlaceholder("paste the code");
       await expect(code).toBeFocused({ timeout: 15_000 });
       // While sign-in is in flight, a second Antigravity sign-in cannot start.
+      await showEveryAi(list);
       await expect(chip).toBeDisabled();
       await code.fill(CODE_SECOND);
       await pressKey(code, "Enter");
+      await showEveryAi(list);
       await expect(chip).toBeEnabled({ timeout: 15_000 });
       const afterMissingToken = (await page.evaluate(() => window.heygm.accounts.list())).filter(
         (a) => a.providerId === ANTIGRAVITY_PROVIDER_ID,
@@ -212,6 +219,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
     });
 
     await test.step("connect second Antigravity account (Work, inactive) in its own folder", async () => {
+      await showEveryAi(list);
       await pressKey(chip, "Enter");
       await expect(warning).toBeVisible();
       const go = warning.getByRole("button", { name: ANTIGRAVITY_SIGN_IN_WORDS.go });

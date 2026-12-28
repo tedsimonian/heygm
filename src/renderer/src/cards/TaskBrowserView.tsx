@@ -477,7 +477,7 @@ const SURFACE: React.CSSProperties = {
   background: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
 };

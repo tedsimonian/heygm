@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>cài đặt · %1$ld giá trị</string>
+      <string>lựa chọn của bạn đến giờ · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1177,6 +1177,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld dòng</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@, %1$ld người giúp</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Hiện tất cả %1$ld</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -1274,7 +1302,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Còn %2$ld bước chưa bắt đầu · thuyền phó của bạn vẫn tiếp tục chạy trên %1$@</string>
+      <string>Còn %2$ld bước chưa bắt đầu · GM của bạn vẫn tiếp tục chạy trên %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1317,6 +1345,62 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld dự án</string>
+    </dict>
+  </dict>
+  <key>editorNotInGame</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld thay đổi chưa có trong trò chơi</string>
+    </dict>
+  </dict>
+  <key>editorSaveCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Lưu %1$ld thay đổi</string>
+    </dict>
+  </dict>
+  <key>editorSaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đã lưu %1$ld thay đổi vào trò chơi. Chỉ những trợ lý đang làm phần này được báo.</string>
+    </dict>
+  </dict>
+  <key>editorUnsaved</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld thay đổi chưa lưu</string>
     </dict>
   </dict>
   <key>feedBatchAnswerSendBack</key>
@@ -1386,7 +1470,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld lần sửa chữa vẫn chưa giúp các kiểm tra đạt – thuyền phó của bạn sẽ hỏi bạn muốn làm gì</string>
+      <string>%1$ld lần sửa chữa vẫn chưa giúp các kiểm tra đạt – GM của bạn sẽ hỏi bạn muốn làm gì</string>
     </dict>
   </dict>
   <key>feedServerRestarted</key>
@@ -2506,7 +2590,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Thuyền phó của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển.</string>
+      <string>GM của bạn đề nghị chuyển kho lưu trữ này. Chưa có gì thay đổi cho đến khi bạn nhấn Áp dụng di chuyển.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -2828,7 +2912,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Vòng rà soát %3$@ ở %2$@ tìm thấy %1$ld điểm cần sửa; ứng dụng đã gửi chúng cho thủy thủ.</string>
+      <string>Vòng rà soát %3$@ ở %2$@ tìm thấy %1$ld điểm cần sửa; ứng dụng đã gửi chúng cho trợ thủ.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3094,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>đã xóa tệp còn lại: %1$ld mục mà thủy thủ của nó để lại, %2$@</string>
+      <string>đã xóa tệp còn lại: %1$ld mục mà trợ thủ của nó để lại, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3108,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>đã xóa tệp còn lại: thư mục bằng chứng và %1$ld mục khác mà thủy thủ của nó để lại, %2$@</string>
+      <string>đã xóa tệp còn lại: thư mục bằng chứng và %1$ld mục khác mà trợ thủ của nó để lại, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3458,7 +3542,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Chạy khoảng %1$ld lần mỗi ngày. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</string>
+      <string>Chạy khoảng %1$ld lần mỗi ngày. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWatch</key>
@@ -3472,7 +3556,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Kiểm tra mỗi %1$ld phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của thuyền phó, tối đa %2$@ lượt mỗi giờ.</string>
+      <string>Kiểm tra mỗi %1$ld phút mà không tốn hạn mức của bạn. Mỗi thay đổi là một lượt của GM, tối đa %2$@ lượt mỗi giờ.</string>
     </dict>
   </dict>
   <key>settingsAutomationCostWeek</key>
@@ -3486,7 +3570,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Chạy khoảng %1$ld lần mỗi tuần. Mỗi lần chạy là một lượt của thuyền phó, kể cả khi không có gì thay đổi.</string>
+      <string>Chạy khoảng %1$ld lần mỗi tuần. Mỗi lần chạy là một lượt của GM, kể cả khi không có gì thay đổi.</string>
     </dict>
   </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
@@ -3920,7 +4004,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
+      <string>Máy tính của GM. GM và các trợ thủ trên mọi máy tính truy cập %2$@ qua đăng nhập này.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4382,7 +4466,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@ hiển thị %1$ld con số, và thủy thủ đoàn lúc cao điểm luôn đứng đầu. Nhấn vào một số trên ảnh để thay đổi.</string>
+      <string>%2$@ hiển thị %1$ld con số, và các trợ thủ lúc cao điểm luôn đứng đầu. Nhấn vào một số trên ảnh để thay đổi.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4539,6 +4623,34 @@
       <string>Đến nay có %1$ld phiếu. Hãy bình chọn để xem kết quả.</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld việc cần bạn</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld vấn đề</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4550,7 +4662,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Thuyền phó của bạn trả lời từ %2$@, và %1$ld mô hình của nguồn này cần một lần kiểm tra mới. Việc kiểm tra có thể dùng token tính phí và chỉ gửi văn bản thử nghiệm, không bao giờ gửi công việc của bạn.</string>
+      <string>GM của bạn trả lời từ %2$@, và %1$ld mô hình của nguồn này cần một lần kiểm tra mới. Việc kiểm tra có thể dùng token tính phí và chỉ gửi văn bản thử nghiệm, không bao giờ gửi công việc của bạn.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
@@ -4579,6 +4691,62 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld đang chờ nơi khác</string>
+    </dict>
+  </dict>
+  <key>storyCheckClean</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Không thấy mâu thuẫn. Đã đọc %1$ld trang được duyệt.</string>
+    </dict>
+  </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Câu này thắng vì có %1$ld điều phù hợp. Câu có nhiều điều phù hợp nhất sẽ thắng.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mảnh trong trò chơi</string>
+    </dict>
+  </dict>
+  <key>storyWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mục chờ bạn duyệt</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>
@@ -4802,7 +4970,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>thư mục bằng chứng và %1$ld mục khác mà thủy thủ để lại, %2$@</string>
+      <string>thư mục bằng chứng và %1$ld mục khác mà trợ thủ để lại, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4816,7 +4984,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%1$ld mục mà thủy thủ để lại, %2$@</string>
+      <string>%1$ld mục mà trợ thủ để lại, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

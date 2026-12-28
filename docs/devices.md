@@ -461,7 +461,7 @@ A Linux home listens for the same with Avahi's `avahi-browse --parsable --resolv
 It hears every Mac with Remote Login on, and a Linux computer whose SSH server Avahi announces, which many do not by default (Ubuntu ships the announcement as an example, `/usr/share/doc/avahi-daemon/examples/ssh.service`); typing its address always works.
 A Linux home with no `avahi-browse` lists nothing, as before.
 A Windows home listens with Windows' own network browsing, the `DnsServiceBrowse` and `DnsServiceResolve` calls its DNS client service answers since Windows 10 (1809), which Windows' own PowerShell makes, as it announces (`runWindowsDnsSd`, `src/core/devices/windowsDnsSd.ts`); it prints what it heard as dns-sd does, so the same readers read it, and it only listens.
-While nothing answered, a Linux home's list reads "Looking for computers on this network that announce SSH…".
+While nothing answered, a Linux home's list reads "Looking for computers on this network…".
 Each Mac that announces it is asked once for its name on this network (`dns-sd -L`), four at a time, and is listed by the name it announces, drawn as text, with the address it fills in: the user HeyGM runs as here, at that name, such as `sam@Sams-Mac-mini.local`.
 This Mac answers too, and is left out by its own names on the network (`ownNetworkNames`, `src/core/devices/computerName.ts`); nothing is listed until those are read.
 A Mac already on Your devices is marked "on your list": one added at that name, or one not on this Mac that joined under the same name (`nearbyOnList`, `src/shared/nearbyMacs.ts`).
@@ -1566,6 +1566,8 @@ A watch thread that fails or ends is opened again at the next look, which finds 
 A full copy's list of files walks the record in turns on the main thread, giving the rest of the home its turn after every 8 ms of work (`WALK_SLICE_MS`), so a computer that runs work never misses the home's answer to its ping while a large record is listed.
 A full copy and every look wait until that first list is whole: it then reads each file before a full copy does, so a change the watch missed after the full copy read a file still differs from the list at the next look.
 The home keeps the changes on its own disk, in `standby-stream/` beside the record and never part of it, until every copy has them, but never more than a full copy's size.
+Each start works in a new folder there and clears what earlier runs left with asynchronous file calls (`clearLeftStaging`), so clearing never holds up the app or takes a new copy.
+What it copies there it marks writable, since Electron on Windows refuses to remove a read-only file, and a folder that will not clear is only logged (`clearStaging`), never a reason not to start.
 
 ### A full copy
 
@@ -1581,6 +1583,9 @@ so each file's size and SHA-256 are those of the bytes that crossed,
 which the full copy then names;
 a file gone since it was listed crosses empty,
 and the stream's next change of it says it went.
+A file that is there but does not read, such as one another program holds on Windows, never crosses as empty or as gone (`isUnread`, `src/core/standby/staging.ts`):
+the full copy is tried again and leaves out one its list could not read,
+and a change of it is tried again `UNREAD_TRIES` times, then each copy keeps the version it had.
 The computer keeps each file as a blob by its hash only once every file of the order matched its size and hash, and refuses the whole order otherwise.
 A blob that crosses in pieces is checked against its hash once its last piece is written, read in pieces, since Node reads no file over 2 GiB whole.
 A computer from before takes each file as a blob of its own with `inf:standby:piece`, several files on their way at once.
@@ -1965,7 +1970,11 @@ While its update goes on, the computer reads updating, never out of reach (`upda
 - **What says so.**
   In Devices its row follows the update's own step, even when Devices opened part way, with an idle dot while it is out of reach, and the Map reads "Updating" on a dotted edge, never Out of reach.
   Each task there carries `place.updating`: its Tasks row reads "updating" in `--fg-3` with no warn mark, and its status says "Mac mini is updating" with the mark as it was (`docs/helper.md`, "Runs on").
-  Runs on, the sign-ins note, the device forge rows, Remove's lines and Automatic's compared computers say "updating" too, and so do the phone's task rows and the line under that computer's name in the center (`docs/crew-orbits.md`).
+  Runs on,
+  the sign-ins note,
+  the device forge rows,
+  Remove's lines and Automatic's compared computers say "updating" too,
+  and so do the phone's task rows and the line under that computer's name in the center (`docs/crew-stage.md`).
 - **How long without a word.**
   Anything heard of the update renews it: the computer's connection, each step the feed says, and each Remote Login setup step.
   After `UPDATE_RETURN_MS` (3 minutes) heard from nowhere, a computer still not in reach reads out of reach in `--warn`, update or no update, and reads updating again at the next word heard.
@@ -2590,7 +2599,8 @@ The tab after Usage, built to the agreed design in the design skill's `component
 - **+ A computer** opens the address form at once, with the caret in its field (captain's pick on INF-4926): "The other computer's address" over "The one you use with SSH.
   Remote Login must be on there." and "This computer then keeps it updated and reaches it by itself.", an address field with "you@mini.local" as its placeholder, Add it and Cancel.
   On a Linux home, where the other computer is as likely Linux, the line under the label reads "The one you use with SSH.
-  Its SSH server, or Remote Login on a Mac, must be on.", as does a row's own address question.
+  SSH must be on there, so I can sign in.
+  On a Mac it is called Remote Login.", as does a row's own address question.
   Under them, the micro label "On this network" over the Macs nearby (above, "Macs nearby"): each by its name with the address it fills in, in mono, and "on your list" on one already added.
   The list is one Tab stop: ↑, ↓, Home and End move in it, ↓ in the field reaches it and ↑ from its first row goes back, and Enter or a click fills the field with the user name selected.
   Under the list, a hairline and "Can't turn on Remote Login there?" lead the two other ways, each a secondary button with when to use it beside it and each reached with Tab: "Paste a link into HeyGM there", "You're at that computer, or it is a Windows PC.", which opens the link panel for a Mac (`mac`); and "Run a command there", "You can type in Terminal there.", which opens the command panel for another Mac.

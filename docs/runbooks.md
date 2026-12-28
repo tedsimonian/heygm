@@ -46,6 +46,7 @@ Clean UI,
 Programs,
 Casual projects,
 Game craft,
+Game art and sound,
 Lessons,
 Batched pull requests,
 Pull request comments,
@@ -95,6 +96,15 @@ It brings no wake or choice, which a manifest may not declare; the panels it lis
 
 ## Adding and removing
 
+A person adds one in Settings → Runbooks:
+the box at the top of Yours takes a web address,
+`owner/repository`,
+a GitHub page of one folder,
+`npm:<package>` or a full folder path on the computer where the first mate lives.
+`typedSource` (`src/shared/pluginText.ts`) reads those shapes and nothing else; other words answer with the shapes it knows.
+Check it (`inf:settings:runbooks:add`, `HomePlugins.addPlugin`) runs the same fetch, checks and card as the first mate's tool, and only that card's Add it adds anything.
+Every added runbook's row under Yours has Remove, which asks once in the row.
+
 Ask the first mate to add a runbook from a full folder path,
 a git address (optionally pinned with `#ref`),
 an npm package,
@@ -122,12 +132,51 @@ Built-in runbooks and the person's own runbooks are never blocked by this key.
 
 An installed manifest uses the bundle's schema and additionally names `author` and `version`.
 An added runbook may hold no `rules` folder: one that does reads as unreadable, also when it was added before runbooks brought rules ("Rules a runbook brings").
-The admission reader, `checkRunbookFiles`, accepts Markdown, text, JSON, HTML, CSS and pictures as plain files, not symlinks or executable source.
+The admission reader, `checkRunbookFiles`, accepts Markdown, text, JSON, HTML, CSS and pictures as plain files, not symlinks; it accepts a program only as "Programs in a skill" below says.
 Section paths stay inside the folder and name plain text; skills and parts name folders.
 Crew sections and Markdown files under `skills` may use `{{tool:<name>}}` placeholders to refer to any bridged crewmate app tool (`src/core/axi/appToolWords.ts`); the host expands them for the session's active mode when serving or staging, and `checkRunbookFiles` refuses an unknown tool name so a typo surfaces as an unreadable runbook instead of failing at crewmate start.
 The same check runs when the global runbook root reads an installed folder, so an added script or escaping path on disk withdraws that runbook from reach.
 The shared source fetcher's tree and byte bounds apply before admission; npm lifecycle scripts, git hooks and submodules never run.
 The same checks run outside the app for a runbook meant for the public registry (`docs/personal-panels.md`, "Listing for others").
+
+## Skills and plugins from other tools
+
+An address or folder that holds no `runbook.json` or panel may still hold skills other AI tools use.
+`borrowPlugin` (`src/core/plugins/borrowedPlugin.ts`) reads it and writes one ordinary runbook folder from it, so one card, one switch, one update and one Remove serve every kind.
+A listed one is never borrowed, because the public list holds runbooks and panels only.
+
+It reads:
+
+- one skill, a `SKILL.md` at the top;
+- skills in `skills/`, `.claude/skills/`, `.agents/skills/`, a folder the plugin's manifest names, or the folders right under the top;
+- a plugin manifest: `plugin.json` ([Agent Plugins](https://agent-plugins.org/specification)) at the top or in `.claude-plugin/`, `.cursor-plugin/` or `.codex-plugin/`;
+- outside tools in `mcp.json`, `.mcp.json` or the manifest's `mcpServers`.
+
+A repository that is a list of several plugins is refused, naming the folders, so the person picks one.
+A skill without a description, a skill that carries hooks, and a file or folder that leads outside the plugin are left out.
+Hooks, agents, commands and other parts only the first tool runs are left out too, since HeyGM has no meaning for them.
+Size limits count only the files taken over: 400 files and 8 MB.
+
+Its add card says, beside the rows above:
+
+- Skills, and which of them the crew already has by that name, where the one already there is served;
+- Programs, every program file its skills hold;
+- Outside tools, which are only named: the person connects each one in Settings → Integrations, or asks the first mate to;
+- Tokens,
+  about how many each new crew conversation reads because of it (`runbookBrings`,
+  four characters to a token,
+  counting skill names and descriptions and crew sections),
+  with a plain warning from 1,500 on;
+- Left out, what was not taken over.
+
+After Add it, the first mate is told which outside tools were named, as outside data, so it can offer to connect them.
+
+### Programs in a skill
+
+A runbook's `programs` lists the program files its skills hold.
+`checkRunbookFiles` accepts a program (`PROGRAM_FILES`) only when that list names it and it lies inside the skills folder, and refuses one in a project's runbook.
+A borrowed script with no ending counts as a program when its first line starts with `#!`.
+HeyGM never runs one by itself; a crewmate may run it while it follows the skill, with the same permissions as any command it runs, and the card says so.
 
 ## Panels
 
@@ -312,8 +361,14 @@ Its retrieval line follows INF-1441: a fact or how/why answer from what the app 
 Programs has its own switch, so turning Common workflows off does not remove the programs guidance.
 Its first-mate guide sends a programs ask to one crewmate nudged to use `start_program`, and its `programs` skill holds the dialect, the shapes and the bound for that crewmate; turning it off serves neither, and no crewmate is served `start_program` (`docs/programs.md`, "Starting a program").
 Casual projects holds the small-project setup guidance.
-Game craft holds the guide that picks a game development skill for each job, and 19 skills copied from gamedev-craft under its MIT license (`resources/runbooks/game-craft/CREDITS.md`).
+Game craft holds the guide that picks a game development skill for each job,
+and 19 skills copied from gamedev-craft under its MIT license,
+ten of them with rules HeyGM added (`resources/runbooks/game-craft/CREDITS.md`).
+Its crew section and its `game-map` skill hold what a crewmate does with a game's own checks (`docs/game-map.md`).
+Its `game-editors` skill holds how a crewmate makes a screen for one of a game's own systems (`docs/game-editors.md`).
+Its `game-code` skill holds the facts for choosing a game's coding language.
 Game art and sound holds how a game's assets are chosen, made, checked and imported, and its `game-assets` skill names the `heygm-assets-axi` command (`docs/game-assets.md`).
+Its `game-techniques` skill holds how to choose the way a system works, and `scripts/sketch.mjs` in it draws what each choice gives the player.
 Lessons holds its first-mate section and the lesson skill with its tested card parts and warm voice.
 Its guide points to the workspace-owned `personal-panel/parts/lesson/` template; executable panel source is not inside the runbook's guidance skill.
 It declares ongoing work and a requested intelligence rather than a special task kind.

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { recordNewerMigration } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { assertSavedDataCompatible, openDatabase, openInMemoryDatabase } from "./db";
@@ -31,6 +31,22 @@ describe("saved-data compatibility before writable initialization", () => {
         revision: 1,
       });
     }
+  });
+
+  // It read as data from a newer version, whose only way on was to start over.
+  it("opens healthy data while the system's temporary folder is missing", () => {
+    const dir = scratchDir("fm-compat-no-temp-");
+    openDatabase(dir).close();
+    const before = readdirSync(dir).sort();
+    vi.stubEnv("TMPDIR", join(dir, "missing"));
+    vi.stubEnv("TEMP", join(dir, "missing"));
+    vi.stubEnv("TMP", join(dir, "missing"));
+    try {
+      expect(() => assertSavedDataCompatible(dir)).not.toThrow();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(readdirSync(dir).sort()).toEqual(before);
   });
 
   it("refuses future migrations without altering database, views or saved files", () => {

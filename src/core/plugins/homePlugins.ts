@@ -147,6 +147,7 @@ export async function startHomePlugins({
   return {
     listings,
     pluginInstaller,
+    addPlugin: (typed: string) => pluginInstaller.installTyped(typed),
     removeRunbook: (id: string) =>
       pluginInstaller.install({ source: "path", spec: id, action: "remove" }),
     removePanel: bindPanelRemoval({

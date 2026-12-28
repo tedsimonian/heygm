@@ -1,21 +1,17 @@
 import { remotePolicyLine } from "@shared/remoteAccessWords";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { gateChoiceWords } from "../../src/renderer/src/app/firstRunGateWords";
 import { fakeBridge } from "./bridge";
 import { gone, shown, unansweredOf } from "./devicesTab";
 import { seededHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * With `disableRemoteAccess` set, the first launch offers only This computer
- * and shows the organization's line in place of Another computer, One
- * already running and the move-later line (INF-17124, found with the admin
+ * With `disableRemoteAccess` set, the first launch offers no Use another
+ * computer and shows the organization's line in place of it (INF-17124, found with the admin
  * guide's sample profile installed): the shell refuses every join under that
  * policy, so those choices were dead ends (docs/view.md, docs/first-launch.md).
  */
-
-const CHOICES = "[data-gate-choices]";
 
 test("a computer with remote access turned off offers only This computer at its first launch", async () => {
   const home = await seededHome();
@@ -26,27 +22,26 @@ test("a computer with remote access turned off offers only This computer at its 
   await openSize();
   await openWindow(bridge);
 
-  // Section: one choice, This computer, and the organization's line where the others and the move line were.
-  const row = await shown(CHOICES);
+  // Section: this computer alone, and the organization's line where the way to the others was.
+  const start = await shown("[data-gate-another-ai], [data-gate-main='choose']");
   const gate = document.querySelector<HTMLElement>('[data-first-run-gate="open"]') as HTMLElement;
-  const cards = [...row.querySelectorAll<HTMLButtonElement>("[data-gate-choice]")];
-  const here = gateChoiceWords("here");
-  expect(cards.map((card) => card.textContent)).toEqual([`${here.name}${here.line}`]);
+  expect(document.querySelector("[data-gate-where-open]")).toBeNull();
+  expect(gate.querySelector("[data-gate-choice]")).toBeNull();
   expect(gate.querySelector("[data-gate-later]")).toBeNull();
   expect(gate.querySelector("[data-gate-policy]")?.textContent).toBe(
     remotePolicyLine(read.effective),
   );
   expect(gate.querySelector("[data-join-another-mac]")).toBeNull();
 
-  // Section: This computer still opens the provider chips, by keys, and Where I live comes back to it alone.
-  cards[0]?.focus();
+  // Section: the AIs still open, by keys, and Back comes back with no other computer offered.
+  start.focus();
   await userEvent.keyboard("{Enter}");
   await expect
     .poll(() => gate.querySelectorAll("[data-connect-provider]").length)
     .toBeGreaterThan(0);
   await gone("[data-join-another-mac]");
-  await userEvent.click(await shown('[data-gate-back="here"]'));
-  const again = await shown(CHOICES);
-  expect(again.querySelectorAll("[data-gate-choice]").length).toBe(1);
+  await userEvent.click(await shown('[data-gate-back="list"]'));
+  await shown("[data-gate-main]");
+  expect(document.querySelector("[data-gate-where-open]")).toBeNull();
   expect(unansweredOf(bridge)).toEqual([]);
 });

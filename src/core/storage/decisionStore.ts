@@ -97,7 +97,7 @@ const mergeReceiptSchema = z.object({
       id: z.string(),
       revision: z.number(),
       item: z.string().optional(),
-      hold: z.enum(["changed", "unread", "risk", "ask"]).optional(),
+      hold: z.enum(["changed", "unread", "risk", "ask", "unsure"]).optional(),
     })
     .optional()
     .catch(undefined),
@@ -124,14 +124,18 @@ type RadarReading = z.infer<typeof radarReadingSchema>;
 export type MergeReceipt = z.infer<typeof mergeReceiptSchema> & { row: number };
 
 /**
- * Whether a merge answer leaves the merge to the person. On a task set at its
- * start to merge by itself, only the cited direction's hold does (`startHold`),
- * whatever the question chose; otherwise any ask answer does. The merge gate,
+ * Whether a merge answer leaves the merge to the person: any ask answer does,
+ * and so does an unsure one, since a direction that says to ask may be the one
+ * it could not tell about. On a task set at its start to merge by itself, any
+ * hold (`startHold`) and any choice but the cited direction's merge does, read
+ * from the choice too since an earlier version kept no hold for it. The merge gate,
  * the batch's coverage and the dispatch read it alike, so a card the app
  * takes is never one they refuse.
  */
 export function answerAsks(receipt: Pick<MergeReceipt, "choice" | "start">): boolean {
-  return receipt.start ? receipt.start.hold !== undefined : receipt.choice.startsWith("ask:");
+  const { choice, start } = receipt;
+  if (start) return start.hold !== undefined || choice !== `merge:d:${start.id}`;
+  return choice.startsWith("ask:") || choice === "unsure";
 }
 export type MergeFactsDigest = NonNullable<MergeReceipt["digest"]>;
 

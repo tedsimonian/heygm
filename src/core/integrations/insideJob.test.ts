@@ -224,7 +224,7 @@ describe("a request inside a job the captain allowed (INF-7339 piece 6)", () => 
     expect(JSON.stringify(asked[0]?.state)).not.toContain("answer inside");
     const card = f.allowances.get("task-1")?.[0]?.card;
     expect(f.notes).toEqual([
-      `A decision model placed write on GitHub (PUT octo-org/scratch contents/total.txt) inside the job the captain allowed on card ${card} for adds and changes in octo/scratch; it ran once without a card.`,
+      `A decision model placed write on GitHub (PUT octo-org/scratch contents/total.txt) inside the job the user allowed on card ${card} for adds and changes in octo/scratch; it ran once without a card.`,
     ]);
   });
 

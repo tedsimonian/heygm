@@ -49,6 +49,7 @@ export function startHomeQuestions({
   const { decisionServedModels, capabilityFor, decisionNamedModels, accounts } = routing;
   // The decision models (decisions/homeDecisions.ts): typed, bounded questions for any module.
   const questionModels = {
+    namedModels: () => decisionNamedModels(),
     availableModels: () => decisionServedModels(),
     capabilityFor,
     quotaModels: () => quota.latestModels(),
@@ -65,7 +66,7 @@ export function startHomeQuestions({
     secrets,
     vault,
     baseRuntime: auth.modelRuntime,
-    adapted: { ...questionModels, namedModels: () => decisionNamedModels() },
+    adapted: questionModels,
     selectAccount: selectQuestionAccount,
     mergeUseOff,
     recordUsage,
@@ -84,5 +85,5 @@ export function startHomeQuestions({
   });
   // The class's first consumer (S7a): what a spawn IS, so the captain's table can route it.
   const classifier = new DecisionKindClassifier(decisions);
-  return { decisions, moveDecisionKeys, programQuestions, classifier };
+  return { decisions, moveDecisionKeys, programQuestions, classifier, questionModels };
 }

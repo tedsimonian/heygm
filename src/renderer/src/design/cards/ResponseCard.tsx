@@ -97,6 +97,8 @@ export type ResponseCardProps = {
    * skill `components/cards/ResponseCard.prompt.md`, "Height").
    */
   commentEnd?: React.ReactNode;
+  /** The field and the buttons share one row, which leaves the body the most room (`useFooterLift`). */
+  footRow?: boolean;
   /**
    * Host chrome with the actions: a settle card's fact strip, in view
    * however long the body is. It starts the buttons' row when all of it fits
@@ -200,7 +202,7 @@ const cardKinds: Record<ResponseCardKind, { readonly label: string; tone: BadgeT
   },
   attention: {
     get label() {
-      return m.uiCardKindAttention();
+      return m.shellWorkNeedsYou();
     },
     tone: "danger",
   },
@@ -284,6 +286,7 @@ export function ResponseCard({
   attachment,
   comment,
   commentEnd,
+  footRow = false,
   facts,
   factsLine,
   aside,
@@ -316,6 +319,7 @@ export function ResponseCard({
   return (
     <section
       data-response-card=""
+      data-card-shell={surface ? "" : undefined}
       data-task-record={recordTaskId}
       aria-label={recordTaskId ? m.uiCardTaskRecord() : title}
       style={{
@@ -326,10 +330,10 @@ export function ResponseCard({
         ...(surface
           ? {
               maxHeight: CARD_MAX_HEIGHT,
-              background: "var(--acrylic-bg)",
+              backgroundColor: "var(--acrylic-bg)",
               backdropFilter: "var(--acrylic-blur)",
               WebkitBackdropFilter: "var(--acrylic-blur)",
-              border: "1px solid var(--acrylic-border)",
+              border: "var(--acrylic-line) solid var(--acrylic-border)",
               borderRadius: "var(--radius-l)",
               boxShadow: "var(--acrylic-shadow)",
             }
@@ -353,7 +357,7 @@ export function ResponseCard({
                 display: "flex",
                 alignItems: "flex-start",
                 gap: HEAD_GAP,
-                padding: "14px 12px 0 20px",
+                padding: "12px 12px 0 20px",
                 flexShrink: 0,
               }}
             >
@@ -381,11 +385,14 @@ export function ResponseCard({
                     style={{ height: ICON_BUTTON_SIZE, marginInlineEnd: -HEAD_GAP }}
                   />
                 )}
-                {kindChip && (
-                  <Badge tone={k.tone} dot style={{ flexShrink: 0 }}>
-                    {k.label}
-                  </Badge>
-                )}
+                {kindChip &&
+                  (kind === "decision" ? (
+                    <span data-card-asks="">{m.cardAsksYou()}</span>
+                  ) : kind === "note" ? null : (
+                    <Badge tone={k.tone} dot style={{ flexShrink: 0 }}>
+                      {k.label}
+                    </Badge>
+                  ))}
                 {reviewFinding && (
                   <Badge tone="warn" style={{ flexShrink: 0 }}>
                     {m.cardReviewFinding()}
@@ -445,7 +452,7 @@ export function ResponseCard({
                             <span
                               data-card-key=""
                               style={{
-                                flexShrink: 0,
+                                minWidth: 0,
                                 display: "inline-flex",
                                 ...(model && !meta && !place ? beforeChip : {}),
                               }}
@@ -481,7 +488,7 @@ export function ResponseCard({
                                 ...(model ? beforeChip : {}),
                               }}
                             >
-                              {meta ? `· ${place}` : place}
+                              {meta || taskKey ? `· ${place}` : place}
                             </span>
                           )}
                         </span>
@@ -530,10 +537,11 @@ export function ResponseCard({
             style={{
               order: 4,
               position: aside ? "relative" : undefined,
-              padding: `10px ${asideRoom} 0 20px`,
+              padding: `var(--space-2) ${asideRoom} 0 20px`,
               flexShrink: 0,
+              fontFamily: "var(--font-title)",
               fontSize: "var(--text-lg)",
-              fontWeight: 500,
+              fontWeight: "var(--weight-title)",
               letterSpacing: "var(--tracking-display)",
               color: "var(--fg-1)",
               lineHeight: "var(--leading-tight)",
@@ -633,98 +641,119 @@ export function ResponseCard({
           style={{
             flexShrink: 0,
             borderTop: "1px solid var(--line-1)",
-            padding: "var(--space-2) var(--space-4)",
+            padding: "calc(var(--card-foot-air) - var(--space-1)) var(--space-4)",
           }}
         >
           {attachment}
         </div>
       )}
-      {!bare && comment && (
-        <div
-          data-card-comment-row=""
-          style={{
-            // The one row below the middle that gives way: once the middle is
-            // at its floor, a shorter card shrinks this row and it scrolls.
-            flexShrink: 1,
-            minHeight: 0,
-            overflowY: "auto",
-            borderTop: "1px solid var(--line-1)",
-            // The air between the field and the buttons sits inside this row,
-            // which scrolls and so cuts what it does not hold: the field's
-            // focus glow needs it on every side.
-            padding: "var(--space-3) 16px",
-          }}
-        >
-          {/* One tree whether or not `commentEnd` stands beside the field, so
+      {/* One tree in one row or two, so the field and the buttons never remount. */}
+      <div
+        data-card-foot={footRow ? "row" : "rows"}
+        style={
+          footRow
+            ? {
+                display: "flex",
+                alignItems: "flex-end",
+                flexShrink: 0,
+                borderTop: "1px solid var(--line-1)",
+                padding: "var(--card-foot-air) 16px",
+                gap: "var(--space-3)",
+              }
+            : { display: "contents" }
+        }
+      >
+        {!bare && comment && (
+          <div
+            data-card-comment-row=""
+            style={{
+              // The one row below the middle that gives way: once the middle is
+              // at its floor, a shorter card shrinks this row and it scrolls.
+              flexShrink: 1,
+              minHeight: 0,
+              overflowY: footRow ? "visible" : "auto",
+              ...(footRow
+                ? { flexGrow: 1, flexBasis: 0, minWidth: 0 }
+                : { borderTop: "1px solid var(--line-1)" }),
+              // The air between the field and the buttons sits inside this row,
+              // which scrolls and so cuts what it does not hold: the field's
+              // focus glow needs it on every side.
+              padding: footRow ? 0 : "var(--card-foot-air) 16px",
+            }}
+          >
+            {/* One tree whether or not `commentEnd` stands beside the field, so
               a lift never remounts the field and loses its caret. */}
-          <div
-            style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", minWidth: 0 }}
-          >
-            <div style={{ flex: 1, minWidth: 0 }}>{comment}</div>
-            {commentEnd}
-          </div>
-        </div>
-      )}
-      {!bare && (actions || facts) && (
-        <div
-          // The card's buttons: one of the shown card's places a key goes to
-          // (docs/keyboard.md, "Cards and frames"). Its fact strip stands
-          // with them, and stays here alone while the buttons stand under an
-          // open thread's field.
-          data-card-actions={actions ? "" : undefined}
-          style={{
-            display: "flex",
-            flexShrink: 0,
-            flexWrap: "wrap",
-            justifyContent: "flex-end",
-            // Beside a line of words taller than they are, buttons keep their height.
-            alignItems: facts ? "center" : undefined,
-            gap: "var(--space-2)",
-            rowGap: "var(--space-2)",
-            // Keep the body separate from its choices and keep air above the
-            // footer's hairline.
-            // The field's row above already holds the air between them.
-            padding: `${comment && !bare ? "0" : "var(--space-3)"} 16px ${footer ? "var(--space-3)" : "16px"}`,
-          }}
-        >
-          {facts && (
             <div
-              data-card-facts=""
-              // The row breaks after the facts unless their one line and every
-              // button fit on it, so the browser's own layout decides. Alone on
-              // a line they fill it; beside the buttons they keep their width,
-              // and the buttons' far larger share takes what is left.
-              style={{
-                flex: `1 0 ${factsLine === undefined ? "100%" : `${factsLine}px`}`,
-                maxWidth: "100%",
-                minWidth: 0,
-              }}
+              style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", minWidth: 0 }}
             >
-              {facts}
+              <div style={{ flex: 1, minWidth: 0 }}>{comment}</div>
+              {commentEnd}
             </div>
-          )}
-          {/* One tree with or without facts, so none of the buttons remounts under a press. */}
-          <div
-            data-card-buttons=""
-            style={
-              facts && actions
-                ? {
-                    display: "flex",
-                    flex: "9999 1 auto",
-                    flexWrap: "wrap",
-                    justifyContent: "flex-end",
-                    alignItems: "center",
-                    gap: "var(--space-2)",
-                    minWidth: 0,
-                    maxWidth: "100%",
-                  }
-                : { display: "contents" }
-            }
-          >
-            {actions}
           </div>
-        </div>
-      )}
+        )}
+        {!bare && (actions || facts) && (
+          <div
+            // The card's buttons: one of the shown card's places a key goes to
+            // (docs/keyboard.md, "Cards and frames"). Its fact strip stands
+            // with them, and stays here alone while the buttons stand under an
+            // open thread's field.
+            data-card-actions={actions ? "" : undefined}
+            style={{
+              display: "flex",
+              flexShrink: 0,
+              flexWrap: "wrap",
+              justifyContent: "flex-end",
+              // Beside a line of words taller than they are, buttons keep their height.
+              alignItems: facts ? "center" : undefined,
+              gap: "var(--space-2)",
+              rowGap: "var(--space-2)",
+              // Keep the body separate from its choices and keep air above the
+              // footer's hairline.
+              // The field's row above already holds the air between them.
+              padding: footRow
+                ? 0
+                : `${comment && !bare ? "0" : "var(--card-foot-air)"} 16px ${footer ? "var(--card-foot-air)" : "calc(var(--card-foot-air) + var(--space-1))"}`,
+            }}
+          >
+            {facts && (
+              <div
+                data-card-facts=""
+                // The row breaks after the facts unless their one line and every
+                // button fit on it, so the browser's own layout decides. Alone on
+                // a line they fill it; beside the buttons they keep their width,
+                // and the buttons' far larger share takes what is left.
+                style={{
+                  flex: `1 0 ${factsLine === undefined ? "100%" : `${factsLine}px`}`,
+                  maxWidth: "100%",
+                  minWidth: 0,
+                }}
+              >
+                {facts}
+              </div>
+            )}
+            {/* One tree with or without facts, so none of the buttons remounts under a press. */}
+            <div
+              data-card-buttons=""
+              style={
+                facts && actions
+                  ? {
+                      display: "flex",
+                      flex: "9999 1 auto",
+                      flexWrap: "wrap",
+                      justifyContent: "flex-end",
+                      alignItems: "center",
+                      gap: "var(--space-2)",
+                      minWidth: 0,
+                      maxWidth: "100%",
+                    }
+                  : { display: "contents" }
+              }
+            >
+              {actions}
+            </div>
+          </div>
+        )}
+      </div>
       {!bare && footer && <div style={{ padding: "0 16px 16px", flexShrink: 0 }}>{footer}</div>}
     </section>
   );
@@ -735,20 +764,28 @@ export function ResponseCard({
  * top edge fades there (design/styles.css). The middle is a reversed column:
  * its scroll position counts up from its end, so what is hidden above is
  * what scrolling up would still show. Its size and its contents' sizes
- * change that as much as a scroll does.
+ * change that as much as a scroll does. It also makes a body whose words do
+ * not all fit reachable by Tab.
  */
 function useScrolledUnder(ref: React.RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const middle = ref.current;
     if (!middle) return;
-    const mark = () =>
+    const body = middle.querySelector<HTMLElement>(":scope > [data-card-body]");
+    const mark = () => {
       middle.toggleAttribute(
         "data-card-scrolled",
         middle.scrollHeight - middle.clientHeight + middle.scrollTop > 1,
       );
+      // Words that do not fit are a Tab stop, so the arrows scroll them.
+      if (!body) return;
+      if (body.scrollHeight - body.clientHeight > 1) body.tabIndex = 0;
+      else body.removeAttribute("tabindex");
+    };
     mark();
     const observer = new ResizeObserver(mark);
     observer.observe(middle);
+    for (const child of body?.children ?? []) observer.observe(child);
     for (const child of middle.children) observer.observe(child);
     middle.addEventListener("scroll", mark, { passive: true });
     return () => {

@@ -53,7 +53,7 @@ A pattern matches in any folder; `*` stays inside one name, `**` stands for any 
 Use them when the guidance is about one kind of file, so other projects and reviews pay nothing for it.
 Never narrow the reach when the captain asked for every crewmate.
 A runbook may also name a `parts` folder for HTML parts and pictures.
-Use only plain Markdown, text, JSON, HTML, CSS and picture files, with no symbolic links, executable source or paths outside the runbook; the one exception is a panel folder listed in `panels`, below, which holds a panel's own source.
+Use only plain Markdown, text, JSON, HTML, CSS and picture files, with no symbolic links, executable source or paths outside the runbook, with two exceptions: a panel folder listed in `panels`, below, holds a panel's own source, and a skill may hold a script when the top-level `programs` array names its path inside the runbook, such as `"programs": ["skills/cut-sheets/scripts/cut.py"]`.
 Do not install a panel just because a runbook carries parts.
 
 ## Show panels while the runbook is on

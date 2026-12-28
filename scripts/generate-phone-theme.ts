@@ -87,15 +87,16 @@ const card = `    /// The card's light top edge: a line this tall inside its top
  * second copy of the math: each theme's palette is written here, and a theme sits on Dark or Light, its base.
  */
 const runner = await openModuleRunner();
-const { BUILT_IN_THEME_IDS, BUILT_IN_THEMES, builtInTheme, SHIPPED_ON_ACCENT } = await runner
+const { BUILT_IN_THEME_IDS, BUILT_IN_THEMES, builtInTheme, shippedTokens } = await runner
   .import<typeof import("../src/shared/colorThemes.ts")>(join(REPO_ROOT, "src/shared/colorThemes.ts"))
   .finally(() => runner.close());
 const themeCase = (id: string) => id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 const tokenNames = Object.keys(tokens);
 const paletteOf = (color: (token: string) => string, onAccent: string) =>
   `PhonePalette(${tokenNames.map((name) => `${name}: ${color(tokens[name as keyof typeof tokens])}`).join(", ")}, onAccent: ${onAccent})`;
-// Dark and Light keep the fixed near-black their own --on-accent names in the window's colors.css.
-const shippedPalette = (scope: string) => paletteOf((token) => rgba(scope, token), rgba(`--on-accent:${SHIPPED_ON_ACCENT};`, "on-accent"));
+// Dark and Light keep the words on the accent their own --on-accent names in the window's colors.css.
+const onAccentOf = (scope: string) => `--on-accent:${shippedTokens(scope === dark ? "dark" : "light")["--on-accent"]};`;
+const shippedPalette = (scope: string) => paletteOf((token) => rgba(scope, token), rgba(onAccentOf(scope), "on-accent"));
 const themePalette = (id: (typeof BUILT_IN_THEME_IDS)[number]) => {
   const worked = builtInTheme(id);
   if (worked.faults.length) throw new Error(`${id} has faults: ${worked.faults.join("; ")}`);
@@ -195,7 +196,7 @@ const ktTokenColor = (scope: string, token: string) => ktColor(rgbaParts(scope, 
 const ktPalette = (color: (token: string) => string, onAccent: string) =>
   `PhonePalette(\n${tokenNames.map((name) => `        ${name} = ${color(tokens[name as keyof typeof tokens])},`).join("\n")}\n        onAccent = ${onAccent},\n    )`;
 const ktShippedPalette = (scope: string) =>
-  ktPalette((token) => ktTokenColor(scope, token), ktTokenColor(`--on-accent:${SHIPPED_ON_ACCENT};`, "on-accent"));
+  ktPalette((token) => ktTokenColor(scope, token), ktTokenColor(onAccentOf(scope), "on-accent"));
 const ktThemePalette = (id: (typeof BUILT_IN_THEME_IDS)[number]) => {
   const scope = Object.entries(builtInTheme(id).tokens).map(([name, value]) => `${name}:${value};`).join("");
   return ktPalette((token) => ktTokenColor(scope, token), ktTokenColor(scope, "on-accent"));

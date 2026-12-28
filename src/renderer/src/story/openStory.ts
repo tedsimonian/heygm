@@ -1,0 +1,23 @@
+import { create } from "zustand";
+import { useShellStore } from "../app/store";
+
+/** The project whose story was open last, kept while the window runs. */
+let last: string | null = null;
+
+export const lastStory = (): string | null => last;
+
+export function rememberStory(projectId: string): void {
+  last = projectId;
+}
+
+/** The page the Story screen is asked to open, until it has. */
+export const useStoryAsk = create<{ asked: { projectId: string; pageId: string } | null }>()(
+  () => ({ asked: null }),
+);
+
+/** Opens the Story screen at one project's story, or at one page of it. */
+export function openStory(projectId: string, pageId?: string): void {
+  rememberStory(projectId);
+  useStoryAsk.setState({ asked: pageId === undefined ? null : { projectId, pageId } });
+  useShellStore.getState().setView("story");
+}

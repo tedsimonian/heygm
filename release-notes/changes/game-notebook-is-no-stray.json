@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-notebook-is-no-stray",
+      "kind": "fix",
+      "title": "HeyGM knows its own game notebook",
+      "body": "HeyGM no longer calls a game's notebook or game map a file it does not read, so nobody moves them away. A file that changes nothing is named in Settings only, never on a card.",
+      "area": "projects",
+      "noPicture": "It removes a wrong message.",
+      "noDocsSite": "The docs site does not cover Make a game yet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

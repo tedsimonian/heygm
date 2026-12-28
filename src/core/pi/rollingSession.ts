@@ -367,7 +367,7 @@ export class PiRollingSession implements ModelSession {
           } catch {
             throw new Error(
               this.failure ??
-                "Your first mate could not shorten this conversation enough for the local model. Send less at once or choose a model with more room.",
+                "Your GM could not shorten this conversation enough for the local model. Send less at once or choose a model with more room.",
             );
           }
           if (!(await fits()))
@@ -401,7 +401,7 @@ export class PiRollingSession implements ModelSession {
         const last = this.lastAssistant as AssistantMessage | undefined;
         if (last && isContextOverflow(last, this.session.model?.contextWindow)) {
           throw new Error(
-            "Your first mate could not shorten this conversation enough for the local model. Send less at once or choose a model with more room.",
+            "Your GM could not shorten this conversation enough for the local model. Send less at once or choose a model with more room.",
           );
         }
         if (

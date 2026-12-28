@@ -28,6 +28,7 @@ import type {
   WorkflowRun,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import type { GameNotebook } from "../game/gameNotebook";
 import type { IntegrationAskTaken, TaskIntegrations } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -50,6 +51,7 @@ import type { DeclaredCardInput, SecretUsesElsewhere } from "../session/tools";
 import type { CardStore } from "../storage/cardStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { ScheduleRecord } from "../storage/scheduleStore";
+import type { StoryService } from "../story/storyService";
 import type { TaskService } from "../tasks/taskService";
 import type { WebReadInput } from "../web/publicPage";
 import type { CommitName } from "../workspace/commitName";
@@ -561,6 +563,12 @@ export type CrewSupervisorOptions = {
    * Optional only for isolated callers that provide no Knowledge service.
    */
   knowledge?: KnowledgeService;
+  /** Each project's story (docs/story.md): a crewmate on this computer reads its approved pages. */
+  story?: StoryService;
+  /** Each game's notebook (docs/game-notebook.md): a crewmate on this computer reads and writes it. */
+  gameNotebook?: GameNotebook;
+  /** A game's plan was approved and filed, which ends its Plan step (docs/game-path.md, "Rounds"). */
+  gamePlanApproved?: (repoId: string) => void;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.
@@ -758,6 +766,8 @@ export type CrewSupervisorOptions = {
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /** Whether a stored review may be offered now. Absent in tests that publish unchecked. */
   reviewGate?: (taskId: string, reviewId: string) => Promise<string | undefined>;
+  /** HeyGM's own checks of a game with a map (docs/game-map.md), which a merge card waits for. */
+  gameChecks?: Pick<import("../factory/gameChecks").GameChecks, "applies">;
   /**
    * The captain's click on a `request_write` card (FI3-1571 piece 4): send
    * the kept write once, through the gateway. Absent where nothing can be

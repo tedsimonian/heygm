@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build-time self-source bundle: the git-tracked tree at HEAD, without
-// test data, draft data terms, the App Store listing or the pictures of the
+// test data, draft data terms or the pictures of the
 // README, past release notes and the docs site, plus self-map.json, the
 // behavior→source index. Packaged via extraResources as
 // Contents/Resources/self-source/ and Contents/Resources/self-map.json.
@@ -23,7 +23,7 @@ const repoRoot = join(here, "..");
 // Filter only the installer input, not ordinary source archives or checkouts.
 // The replay gate and other tests still read their fixtures from the checkout.
 const excludedFromSelfSource = [
-  ...["tests/fixtures", "DATA-TERMS.md", ".github/readme", "release-notes/pictures", "packaging/app-store"].map(
+  ...["tests/fixtures", "DATA-TERMS.md", ".github/readme", "release-notes/pictures"].map(
     (path) => `:(top,exclude,literal)${path}`,
   ),
   // The docs site's public folder also holds the policy samples and schemas, which stay.

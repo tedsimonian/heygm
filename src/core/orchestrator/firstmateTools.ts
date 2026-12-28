@@ -54,6 +54,8 @@ import { pageToolAnswers } from "../session/answerPages";
 import { LOCAL_MACHINE_ID, type WritingModel } from "../session/session";
 import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
+import type { StoryService } from "../story/storyService";
+import { STORY_TOOL, type StoryBinding } from "../story/storyTool";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
@@ -157,6 +159,7 @@ export function buildFirstmateTools(
       },
     ),
   };
+  const { story } = host.options;
   // A direction move_task's stay_from may cite: one that applies to the
   // task's project, First mate only ones included, as the computer question
   // reads them (`computerChoice.ts`); a keep asks nothing of the captain,
@@ -268,6 +271,8 @@ export function buildFirstmateTools(
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
     commission: async ({ direction, directionItem, leaveMergingToProject, ...given }) => {
+      const unnamed = supervisor.unnamedArea(given);
+      if (unnamed) throw new Error(`Nothing spawned. ${unnamed}`);
       let input = given;
       if (
         input.shape?.autonomy_ask === true &&
@@ -1003,6 +1008,9 @@ export function buildFirstmateTools(
           },
         )
       : []),
+    // The approved story (docs/story.md): read, checked against, and a change
+    // suggested; a suggestion waits for the person and is the turn's action.
+    ...(story ? [bindTool(STORY_TOOL, { story: storyFor(host, story) })] : []),
     // Two fixed tools whatever is connected (docs/integrations.md). A held
     // call's approval card is what the turn did, on the row the host filed
     // for it; a change or send that ran is an operation (INF-1108).
@@ -1346,6 +1354,19 @@ function fileCard(
   });
   host.asks.attach(row.id, "emit_card", true);
   return row.id;
+}
+
+/** The story as the first mate reads it: of the project it names, or of the only one there is. */
+function storyFor(host: FirstmateToolHost, story: StoryService): StoryBinding {
+  return (input) => {
+    const projectId = story.projectNamed(input.project);
+    if (projectId === undefined)
+      // i18n-exempt: a tool answer served to the first mate
+      return "Name the project: its repo id, or its name as the app shows it.";
+    if (input.action === "suggest")
+      host.noteDelivery({ outcome: "action", kind: "record", tool: "story" });
+    return story.answer({ projectId }, input);
+  };
 }
 
 /**

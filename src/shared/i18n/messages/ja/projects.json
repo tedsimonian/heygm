@@ -22,7 +22,7 @@
   "projectsMoveApply": "移動を適用",
   "projectsMoveAsks": {
     "plural": "count",
-    "other": "一等航海士がこれらのリポジトリの移動を求めています。「移動を適用」をクリックするまで、何も移動しません。"
+    "other": "GMがこれらのリポジトリの移動を求めています。「移動を適用」をクリックするまで、何も移動しません。"
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -82,19 +82,19 @@
   "projectsPickerSelectShown": "表示中をすべて選択",
   "projectsPickerSelected": "選んだプロジェクト",
   "projectsSetupBatchAdd": "プロジェクトを追加",
-  "projectsSetupBatchLead": "一等航海士がこれらのプロジェクトの追加を求めています。スキップしたいもののチェックを外すか、行を開いて設定を変更してください。「プロジェクトを追加」をクリックするまで、何も変更されません。",
+  "projectsSetupBatchLead": "GMがこれらのプロジェクトの追加を求めています。スキップしたいもののチェックを外すか、行を開いて設定を変更してください。「プロジェクトを追加」をクリックするまで、何も変更されません。",
   "projectsSetupBatchListLegend": "追加するプロジェクト",
   "projectsSetupBatchSuggested": "提案",
   "projectsSetupBatchTitle": {
     "plural": "count",
     "other": "{count}件のプロジェクトを追加しますか？"
   },
-  "projectsSetupBatchWork": "追加されると、一等航海士は次の作業を開始します: {work}",
+  "projectsSetupBatchWork": "追加されると、GMは次の作業を開始します: {work}",
   "projectsSetupDeliveryDirectPr": "プルリクエスト",
   "projectsSetupDeliveryLocalOnly": "ローカルマージ",
   "projectsSetupDeliveryQueuePr": "一括プルリクエスト",
-  "projectsSetupFolderElsewhere": "追加すると、{computer} のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。{computer} のフォルダはそのまま残り、乗組員の作業は一切入りません。",
-  "projectsSetupFolderElsewherePlain": "追加すると、{computer} のフォルダをプロジェクトのフォルダにコピーし、そのファイルがコピーの最初のコミットになります。そちらに残るのは、そのフォルダの .gitignore が指定するファイルだけです。{computer} のフォルダはそのまま残り、クルーの作業は届きません。",
+  "projectsSetupFolderElsewhere": "追加すると、{computer} のフォルダをプロジェクトのフォルダにコピーします。すべてのブランチとタグ、そして最後のコミットから変わったファイルが含まれます。.env のように git が無視するファイルはそちらに残ります。{computer} のフォルダはそのまま残り、ヘルパーの作業は一切入りません。",
+  "projectsSetupFolderElsewherePlain": "追加すると、{computer} のフォルダをプロジェクトのフォルダにコピーし、そのファイルがコピーの最初のコミットになります。そちらに残るのは、そのフォルダの .gitignore が指定するファイルだけです。{computer} のフォルダはそのまま残り、ヘルパーの作業は届きません。",
   "projectsSetupFolderOrigin": "origin の {address} は {computer} 上のフォルダなので、コピーはそれをリモート {remote} として残し、ローカルマージで始めます。",
   "projectsSetupLeftFolder": "フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。",
   "projectsSetupPanels": {
@@ -105,8 +105,8 @@
     "plural": "count",
     "other": "このファイルからランブックが{count}件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。"
   },
-  "projectsSetupWorkLead": "「開始」をクリックすると {name} がプロジェクトに追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。",
-  "projectsSetupWorkLeadInto": "「開始」をクリックするとリポジトリ {name} が {project}（キー {key}）に追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。",
+  "projectsSetupWorkLead": "「開始」をクリックすると {name} がプロジェクトに追加され、ヘルパーが作業を始めます。「開始」をクリックするまで、何も変更されません。",
+  "projectsSetupWorkLeadInto": "「開始」をクリックするとリポジトリ {name} が {project}（キー {key}）に追加され、ヘルパーが作業を始めます。「開始」をクリックするまで、何も変更されません。",
   "projectsSetupWorkStart": "開始",
   "projectsSetupWorkSuggested": "提案された設定 · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{name} のクローンで「{work}」を始めますか？",

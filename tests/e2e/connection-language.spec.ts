@@ -57,7 +57,7 @@ test("Japanese first launch joins another computer and reports its connection", 
     await method
       .getByRole("button", { name: inLanguage("ja", () => m.accountsConnectCancel()) })
       .click();
-    await page.locator('[data-gate-back="here"]').click();
+    await page.locator('[data-gate-back="list"]').click();
     await chooseWhereFirstMateLives(page, "running");
     await page.locator("[data-join-chip]").click();
     const join = page.locator('[data-join-another-mac="paste"]');

@@ -39,7 +39,7 @@ Its tasks and conversation stay here.
 From any computer you add you can control it, and any computer you add can run a project's work.
 Running as another user on this computer runs work, and your first mate can move there.
 Like every user here, it can read files in your home folder."
-The default Map is 380 px high and centers a cyan tesseract with quiet wireframe devices at fixed seats around it.
+The default Map is 380 px high and centers the GM's console mark in the accent, which gives like a pressed key when chosen, with quiet wireframe devices at fixed seats around it.
 Use up to eight seats, then six, four or two as the tab narrows, with a fleet-wide count and a shape-coded edge legend: solid for contact, dots for an attempt, and a capped gap for out of reach.
 Map and List select by device ID, use ordinary buttons and show the same inspector below.
 Each line carries its words in a small box between the two tiles (INF-9862's approved plan, captain's pick: on the line), `--font-mono` 11px on `--bg-0` with a `--line-1` border: "Connected" in `--accent`, "Connecting" and "Out of reach" in `--fg-2`, "Signing in" in `--accent`, and "No Tailscale" in `--warn` with a `--warn` border.
@@ -277,7 +277,8 @@ Under the computers on this network, after a `--line-1` hairline, the question l
   Each closes the form and opens its panel as it always did.
   The port stays empty for SSH's usual one; another port joins the address as SSH writes it, `ssh://you@mini.local:2222`, and that is the address the row names and later updates reach.
   On a Linux home, where the other computer is as likely Linux, the line under the label reads "The one you use with SSH.
-  Its SSH server, or Remote Login on a Mac, must be on.", and the same in place of "Remote Login must be on there." on a row's own address question.
+  SSH must be on there, so I can sign in.
+  On a Mac it is called Remote Login.", and the same in place of "Remote Login must be on there." on a row's own address question.
   Under the fields, the computers on this network with Remote Login on, under the micro label `ON THIS NETWORK`, each filling in the field when picked (`AddAMac.prompt.md`, "Nearby").
   While it works, its row stands at the end of the list: the address as its name until the computer says its own, the mono line "a computer · sam@mini.local", an `idle` dot, and the summary "Checking sam@mini.local…" while its key is read, "Reaching sam@mini.local with your SSH key…", then "Preparing HeyGM for Mac mini…", "Sending HeyGM to Mac mini… 42.3 MB sent" with the count moving, and "Starting HeyGM on Mac mini…" (`AddAMac.prompt.md`, "By its address").
   After the password typed once (`AddAMac.prompt.md`, "The password, once"), the summary reads "Letting HeyGM's own key in on sam@mini.local…" until "Preparing HeyGM for Mac mini…".

@@ -32,11 +32,11 @@ export type ProvenanceOrigin = (typeof PROVENANCE_ORIGINS)[number];
  * declares none, which is backfilled history.
  */
 export const NOTE_AREAS = [
-  { id: "firstmate", label: "First mate" },
+  { id: "firstmate", label: "GM" },
   { id: "message-box", label: "Message box" },
   { id: "cards", label: "Cards" },
   { id: "tasks", label: "Tasks" },
-  { id: "crewmates", label: "Crewmates" },
+  { id: "crewmates", label: "Helpers" },
   { id: "projects", label: "Projects" },
   { id: "subscriptions", label: "Subscriptions" },
   { id: "settings", label: "Settings and appearance" },

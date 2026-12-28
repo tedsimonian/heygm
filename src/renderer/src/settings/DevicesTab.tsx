@@ -34,6 +34,7 @@ import {
   remoteLoginRefusalLines,
 } from "@shared/remoteLogin";
 import type { DeviceSignIns } from "@shared/signIns";
+import { PHONE_APPS_LISTED } from "@shared/sitePages";
 import type { DeviceTailscale, TailscaleStatus } from "@shared/tailscale";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../accounts/connectChips.css";
@@ -991,10 +992,11 @@ function HomeDevicesTab({
       // before its link exists.
       void window.heygm.devices.list().then(
         (listed) => {
-          if (takeArrival()) void phoneStep(listed.some(isPhone) ? "join" : "app");
+          if (takeArrival())
+            void phoneStep(!PHONE_APPS_LISTED || listed.some(isPhone) ? "join" : "app");
         },
         () => {
-          if (takeArrival()) void phoneStep("app");
+          if (takeArrival()) void phoneStep(PHONE_APPS_LISTED ? "app" : "join");
         },
       );
     } else {

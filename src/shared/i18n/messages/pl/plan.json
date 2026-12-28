@@ -11,6 +11,7 @@
   "planNeedTaskDone": "zadanie {key} „{title}” będzie gotowe",
   "planNeedTaskMerged": "zadanie {key} „{title}” zostanie scalone",
   "planNeedTaskMergedFor": "zadanie {key} „{title}” zostanie scalone – potrzebne dla: {why}",
+  "planNeedYourYes": "zagrasz i powiesz „tak”",
   "planPartAnswers": "Znajduje odpowiedź i niczego nie zmienia",
   "planPartCareful": "Zbuduj część {part} ze staranną recenzją",
   "planPartOnlyIf": "Tylko jeśli wybierzesz „{choice}”",

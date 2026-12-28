@@ -1,4 +1,5 @@
 import { cardPresentation } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import type { Theme } from "@shared/preferences";
 import { type CSSProperties, lazy, Suspense, useCallback, useRef, useState } from "react";
 import { dockedCardOf } from "../../cards/browserRequest";
@@ -43,10 +44,10 @@ const TaskBrowserView = lazy(() =>
 /** The one surface a live card and its thread share (`CardSurface`). */
 const PAIR_SURFACE: CSSProperties = {
   boxSizing: "border-box",
-  background: "var(--acrylic-bg)",
+  backgroundColor: "var(--acrylic-bg)",
   backdropFilter: "var(--acrylic-blur)",
   WebkitBackdropFilter: "var(--acrylic-blur)",
-  border: "1px solid var(--acrylic-border)",
+  border: "var(--acrylic-line) solid var(--acrylic-border)",
   borderRadius: "var(--radius-l)",
   boxShadow: "var(--acrylic-shadow)",
   overflow: "hidden",
@@ -74,6 +75,7 @@ function CardSurface({
   return (
     <div
       data-card-surface=""
+      data-card-shell=""
       data-card-pair={beside ? "" : undefined}
       style={{
         ...PAIR_SURFACE,
@@ -196,6 +198,7 @@ export function EntrySurface({
       // hairline between the columns.
       <div
         data-card-pair=""
+        data-card-shell=""
         style={{
           ...PAIR_SURFACE,
           display: "flex",
@@ -350,7 +353,12 @@ export function EntrySurface({
   );
   // Mounted while the card could show it, so its held height outlives the turn.
   const beforeThread =
-    replyable && !beside && messageCount === 0 && sign !== "thread" ? (
+    // A question is what the person looks at: that its helper still works is on All work.
+    replyable &&
+    !beside &&
+    messageCount === 0 &&
+    sign !== "thread" &&
+    kind.chrome !== "decision" ? (
       <WorkingBeforeThread card={entry} working={sign === "before-thread"} />
     ) : undefined;
   const cue =
@@ -395,7 +403,14 @@ export function EntrySurface({
                 lead
               ) : undefined
             ) : replyable && !beside ? (
-              <ReplyRow cardId={id} onScrollCard={scrollShownCard} lead={lead} collect={collect} />
+              <ReplyRow
+                cardId={id}
+                onScrollCard={scrollShownCard}
+                lead={lead}
+                collect={collect}
+                // A question always takes the person's own answer too.
+                {...(kind.chrome === "decision" ? { placeholder: m.cardOwnAnswer() } : {})}
+              />
             ) : undefined
           }
           {...(replyable && !beside && view.chatFirst

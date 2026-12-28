@@ -39,20 +39,20 @@ describe("task feed updates", () => {
     ["report", null, "Reported: The update itself."],
     ["report", { summary: "The chosen headline." }, "Reported: The chosen headline."],
     // INF-14703: a crewmate's task that fails closes, so nobody is told to try again.
-    ["failed", null, "Failed: something went wrong - your first mate is told"],
+    ["failed", null, "Failed: something went wrong - your GM is told"],
     // INF-14709: a failure on a task that lives on, which the honest retry did not
     // take, tells the first mate too, so it never asks anyone to try again.
-    ["failed", { fatal: false }, "Problem: something went wrong - your first mate is told"],
+    ["failed", { fatal: false }, "Problem: something went wrong - your GM is told"],
     // INF-14931: a named line the honest retry did not take says who heard it too.
     [
       "failed",
       { fatal: false, error: "Connection error." },
-      "Problem: could not reach the provider - your first mate is told",
+      "Problem: could not reach the provider - your GM is told",
     ],
     [
       "failed",
       { error: "429 Too Many Requests" },
-      "Failed: the provider asked to slow down - your first mate is told",
+      "Failed: the provider asked to slow down - your GM is told",
     ],
     ["landed", null, "Merged"],
     ["merged", null, "Merged"],
@@ -84,7 +84,7 @@ describe("task feed updates", () => {
       "Moved to a stronger model: Hard; continues as FM3K-43",
     ],
     ["escalated", null, "Updated: The update itself."],
-    ["note", { ledger: "verdict" }, "First mate: The update itself."],
+    ["note", { ledger: "verdict" }, "GM: The update itself."],
     [
       "note",
       { undelivered: 1, why: "the task finished" },
@@ -101,7 +101,7 @@ describe("task feed updates", () => {
     [
       "ci",
       { ciRounds: 3, ciCapAt: 123 },
-      "3 repairs did not get the checks to pass - your first mate will ask you what to do",
+      "3 repairs did not get the checks to pass - your GM will ask you what to do",
     ],
     ["review", { reviewVerdict: "pass", reviewRisk: "low" }, "Passed its review, low risk"],
     ["review", { reviewVerdict: "findings" }, "The review found things to fix"],
@@ -159,7 +159,7 @@ describe("task feed updates", () => {
   it("keeps naming the first mate on a Problem line once its task went back to the queue", () => {
     expect(
       taskFeedLine({ ...record, assignee: null }, event("failed", { fatal: false }))?.text,
-    ).toBe("Problem: something went wrong - your first mate is told");
+    ).toBe("Problem: something went wrong - your GM is told");
   });
 
   it("keeps built-in-place and unassigned close updates without a title", () => {
@@ -215,7 +215,7 @@ describe("a refused turn's server reason on the feed", () => {
 
   it("closes the failure's line with the server's reason", () => {
     expect(taskFeedLine(record, event("failed", refused))?.text).toBe(
-      "Problem: the provider refused the crewmate's request · The server said: The block is bound to a different conversation.",
+      "Problem: the provider refused the helper's request · The server said: The block is bound to a different conversation.",
     );
   });
 
@@ -224,7 +224,7 @@ describe("a refused turn's server reason on the feed", () => {
     if (!fact) throw new Error("the line saved no fact");
     setCurrentLanguage("de");
     expect(wordSaid(fact)).toBe(
-      "Problem: the provider refused the crewmate's request · Der Server meldete: The block is bound to a different conversation.",
+      "Problem: the provider refused the helper's request · Der Server meldete: The block is bound to a different conversation.",
     );
   });
 });

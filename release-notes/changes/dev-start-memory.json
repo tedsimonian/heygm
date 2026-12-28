@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "dev-start-memory",
+      "reason": "Developer command only: pnpm dev gets the same memory limit as pnpm build, so it no longer stops on computers with less memory."
+    }
+  ]
+}

@@ -160,7 +160,7 @@ describe("Settings -> Devices", () => {
     expect(render({ selection: null }).indexOf("This computer")).toBeLessThan(
       render({ selection: null }).indexOf("MacBook Air"),
     );
-    expect(render({ selection: null })).toContain("Your first mate lives here");
+    expect(render({ selection: null })).toContain("Your GM lives here");
     expect(words(html)).toContain(
       `a computer · joined today ${new Date(AIR.pairedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
     );
@@ -172,12 +172,14 @@ describe("Settings -> Devices", () => {
     expect(html).not.toContain("data-device-chooser");
   });
 
-  // INF-416 L: every build offers a phone; no capability flag remains.
-  it("offers a computer, another user, and a phone", () => {
+  // No store lists the phone app yet (`PHONE_APPS_LISTED`), so only a home a phone already joined offers one.
+  it("offers a computer and another user, and a phone only once one has joined", () => {
     const offered = render();
-    for (const kind of ["mac", "user", "phone"])
-      expect(offered).toContain(`data-device-add="${kind}"`);
-    expect(offered).toContain("A phone");
+    for (const kind of ["mac", "user"]) expect(offered).toContain(`data-device-add="${kind}"`);
+    expect(offered).not.toContain('data-device-add="phone"');
+    const withPhone = render({ devices: [{ ...AIR, system: "ios" }] });
+    expect(withPhone).toContain('data-device-add="phone"');
+    expect(withPhone).toContain("A phone");
   });
 
   // INF-1456, the captain's answer: each computer's row names its chip, "one
@@ -203,7 +205,7 @@ describe("Settings -> Devices", () => {
   it("says beside the way to add one that running as another user can read your home folder's files", () => {
     // macOS opens every home folder to every user on the Mac (FI3-862).
     expect(render()).toContain(
-      "Running as another user on this computer runs work, and your first mate can move there. Like every user here, it can read files in your home folder.",
+      "Running as another user on this computer runs work, and your GM can move there. Like every user here, it can read files in your home folder.",
     );
   });
 
@@ -215,7 +217,7 @@ describe("Settings -> Devices", () => {
     });
     expect(words(html)).toContain(`a computer · joined today ${time(AIR.pairedAt)}`);
     expect(html).toContain(">seen just now<");
-    expect(html).toContain("Controlling your first mate now");
+    expect(html).toContain("Controlling your GM now");
     expect(html).toMatch(
       /data-device-row="air" data-controlling=""[^>]*><div class="fm-devices-head"><span class="fm-devices-dot" data-device-dot="" data-tone="ok">/,
     );
@@ -233,7 +235,7 @@ describe("Settings -> Devices", () => {
       status: `out of reach since ${time(gone.seenAt)}`,
     });
     expect(away).toContain(`>out of reach since ${time(gone.seenAt)}<`);
-    expect(away).not.toContain("Controlling your first mate now");
+    expect(away).not.toContain("Controlling your GM now");
     expect(away).toMatch(
       /data-device-row="air"[^>]*><div class="fm-devices-head"><span class="fm-devices-dot" data-device-dot="" data-tone="warn">/,
     );
@@ -273,9 +275,7 @@ describe("Settings -> Devices", () => {
       controlling: true,
       seenAt: NOW,
     };
-    expect(deviceSummary(imac, undefined)).toBe(
-      "Controlling your first mate now · Runs website and api",
-    );
+    expect(deviceSummary(imac, undefined)).toBe("Controlling your GM now · Runs website and api");
     expect(deviceSummary({ ...imac, controlling: false, runs: [] }, undefined)).toBe(
       "Runs no project yet",
     );
@@ -321,7 +321,7 @@ describe("Settings -> Devices", () => {
       },
     });
     expect(joined).toContain(
-      "iMac joined. It can control your first mate. Your first mate&#x27;s tasks and conversation stay on this computer.",
+      "iMac joined. It can control your GM. Your GM&#x27;s tasks and conversation stay on this computer.",
     );
     expect(joined).toContain("Done");
     expect(joined).not.toContain("heygm://");
@@ -356,7 +356,7 @@ describe("Settings -> Devices", () => {
     ).not.toContain("data-device-other-ways");
   });
 
-  // INF-9920's spec, part 2: "a What it can do group with Can control your first mate and
+  // INF-9920's spec, part 2: "a What it can do group with Can control your GM and
   // Can take work above the link, command and address field".
   it("asks what the computer can do above the address field, the link and the command", () => {
     const html = render({
@@ -370,7 +370,7 @@ describe("Settings -> Devices", () => {
     expect(group).toBeLessThan(html.indexOf("data-device-other-ways"));
     expect(html).toMatch(/data-ability="control"(?![^>]*data-on)/);
     expect(html).toMatch(/data-ability="work"[^>]*data-on=""/);
-    expect(html).toContain("Can run your first mate is set later, on its row.");
+    expect(html).toContain("Can run your GM is set later, on its row.");
     // A Windows home's link and command alone carry it too.
     const alone = render({
       askingAddress: true,
@@ -405,11 +405,11 @@ describe("Settings -> Devices", () => {
       );
     const workOnly = panel(`${LINK.replace("as=view", "as=mac")}&can=work`, "link");
     expect(workOnly).toContain(
-      "It adds a computer that takes work only and cannot control your first mate.",
+      "It adds a computer that takes work only and cannot control your GM.",
     );
     expect(workOnly).not.toContain("can run work for it");
     expect(panel(`${LINK.replace("as=view", "as=mac")}&can=control`, "command")).toContain(
-      "It adds a computer that can control your first mate and takes no work.",
+      "It adds a computer that can control your GM and takes no work.",
     );
     expect(panel(LINK.replace("as=view", "as=mac"), "link")).toContain("can run work for it");
   });
@@ -1024,9 +1024,9 @@ describe("Settings -> Devices", () => {
     const abilities = { control: { on: false }, work: { on: true } };
     const html = render({ devices: [{ ...BUILDER, abilities, joinFailed: true }] });
     expect(html).toMatch(
-      /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your first mate on the same computer, so it keeps running as before\. Your first mate tries again after its next update\.<\/span>/,
+      /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your GM on the same computer, so it keeps running as before\. Your GM tries again after its next update\.<\/span>/,
     );
-    // The first mate already runs on that computer: Can run and Runs your first mate are not its row's.
+    // The first mate already runs on that computer: Can run and Runs your GM are not its row's.
     const row = (markup: string) => markup.slice(markup.indexOf('data-device-row="builder"'));
     expect(row(html)).toMatch(/data-ability="work"/);
     expect(row(html)).not.toMatch(/data-ability="runs?"/);
@@ -1389,7 +1389,7 @@ describe("Settings -> Devices", () => {
       ssh: { state: "stopped", reason: "other-home" },
     };
     expect(sshStoppedLine(left)).toBe(
-      "sam@mini.local runs work for another first mate now. Remove Mac mini here. Nothing changes there for the other first mate.",
+      "sam@mini.local runs work for another GM now. Remove Mac mini here. Nothing changes there for the other first mate.",
     );
     const row = render({ devices: [left] });
     expect(row).not.toContain("reaches a computer that is not");
@@ -1398,8 +1398,8 @@ describe("Settings -> Devices", () => {
 
     // Its work never comes to this computer, so Remove asks nothing about waiting for it.
     expect(removeLines(left)).toEqual([
-      "Remove Mac mini? It runs work for another first mate now.",
-      "Its unmerged work on website and api stays there. Nothing changes there for the other first mate.",
+      "Remove Mac mini? It runs work for another GM now.",
+      "Its unmerged work on website and api stays there. Nothing changes there for the other GM.",
     ]);
     const asking = render({ devices: [left], removing: "mini" });
     expect(asking).not.toContain("Remove when it is back");
@@ -1592,7 +1592,7 @@ describe("Settings -> Devices", () => {
         onThisMac: false,
         again: true,
       })?.text,
-    ).toBe("Kun's iPhone found this computer again. It can control your first mate.");
+    ).toBe("Kun's iPhone found this computer again. It can control your GM.");
   });
 });
 

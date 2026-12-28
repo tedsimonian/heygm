@@ -86,15 +86,15 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("wash", facts({ material: false }))).toEqual([]);
   expect(items("prefix")).toEqual(["keyboard-prefix"]);
   expect(items("prefix", facts({ tmux: false }))).toEqual([]);
-  expect(items("group crew animation")).toEqual(["crew-grouping"]);
-  expect(items("group crew animation", facts({ grouping: false }))).toEqual([]);
+  expect(items("group helper animation")).toEqual(["crew-grouping"]);
+  expect(items("group helper animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);
   // Intelligence draws it, so it lands there.
-  expect(settingSearchRows("first mate model", facts())[0]?.setting).toEqual({
+  expect(settingSearchRows("gm model", facts())[0]?.setting).toEqual({
     section: "subscriptions",
     item: "firstmate-model",
   });

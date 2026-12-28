@@ -135,7 +135,7 @@ export function presentNumbers(read: UsageWrapped): ReadonlySet<WrappedNumber> {
 
 /**
  * The numbers a look shows, in their places, lead first. The lead is the
- * first number in `order` that can lead (Crew orbit's is always peak crew
+ * first number in `order` that can lead (Crew table's is always peak crew
  * while the read has it); the rest follow in `order` until the look is full.
  */
 export function shownNumbers(
@@ -165,7 +165,7 @@ export function swapNumbers(
  * What the menu of the number in `place` offers: every number that, swapped
  * with it, lands in that very place. So each choice changes the picture, a
  * look offers only what it has room to draw, the lead offers only numbers
- * that can lead, and Crew orbit's other places never offer peak crew.
+ * that can lead, and Crew table's other places never offer peak crew.
  */
 export function placeChoices(
   look: WrappedLook,

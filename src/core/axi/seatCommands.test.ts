@@ -135,7 +135,7 @@ describe("the first mate's commands", () => {
 
   // Intent: a first mate on commands reads the reply alone's rules on body and title, which its
   // prompt gives only as emit's placeholders, since it carries no field descriptions. Worded past a
-  // placeholder's limit, body's rule showed as `--body "<body>"`, and a Claude first mate on
+  // placeholder's limit, body's rule showed as `--body "<body>"`, and a Claude GM on
   // commands sent the card's body with every sign-off and settle reply (INF-16635).
   it("show emit's body and title rules as their placeholders in its template", async () => {
     const note = seatCommandsNote(await firstmateTools());
@@ -574,7 +574,7 @@ describe("the first mate's commands", () => {
   });
 
   // Intent: INF-17722's goal: "A first mate's first use-integration call with the action's input
-  // runs, without a refused line and a retry". In INF-17702's checks a Claude first mate sent the
+  // runs, without a refused line and a retry". In INF-17702's checks a Claude GM sent the
   // action's input under --input in 5 of 6 fresh turns, and the line was refused.
   it("take an --input naming no field of use-integration as the action's input", async () => {
     const { ran, run } = await recording();
@@ -680,7 +680,7 @@ describe("a line with a quote that never closes", () => {
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
-      /^This line has an unterminated quote, so nothing ran: the " at character 111 opens text that never closes, in /,
+      /^This line has an unterminated quote, so nothing ran: the " at character 106 opens text that never closes, in /,
     );
     expect(refusal).toContain("the apostrophe in captain's ended it early");
     expect(ran).toEqual([]);
@@ -692,7 +692,7 @@ describe("a line with a quote that never closes", () => {
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
-      /^This line has an unterminated quote, so nothing ran: the " at character 37 /,
+      /^This line has an unterminated quote, so nothing ran: the " at character 32 /,
     );
     expect(refusal).not.toContain("apostrophe");
   });

@@ -261,6 +261,21 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
         "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on Mac mini has used 8.0 processors on average over the last 5m. You declared 2. That is at least 4 times your ask, so other work there slows. If the run was not meant to spread this far, such as more workers than you planned, stop it with `heygm-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and start it again with a limit of its own. If the work needs this many, leave it running and declare that next time. Say which in your next report. The app stopped nothing.",
     },
   ],
+  "game-notebook-changed": [
+    {
+      name: "a page of the game's notebook changes under a helper at work on it",
+      wake: {
+        facts: {
+          kind: "game-notebook-changed",
+          area: "combat",
+          by: "MOTH-4",
+          lines: ["sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)"],
+        },
+      },
+      words:
+        'The game\'s notebook changed under "combat", which your work touches (written by MOTH-4):\n- sword-damage: The sword does 14 damage. (was: The sword does 10 damage.)\nThis is the newest word: keep your work in line with it. If nothing you do is affected, carry on.',
+    },
+  ],
   // #480 (INF-11789's plan, part 2): the lab VM's 2,960,756 kB of memory gives a
   // 1,421,201,408-byte ceiling (less the 1.5 GiB reserve); a 400 MiB holder was stopped.
   "crew-memory": [
@@ -325,6 +340,36 @@ const CASES: WordsCases<CrewmateJobWakeKind> = {
       },
       words:
         "Your program `powershell.exe -NoProfile -File hog.ps1` asked for more memory on Windows PC than the system allows your task's programs: together they use 9.57 GB, at the 9.60 GB memory ceiling that every task's programs share there. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.",
+    },
+  ],
+  "editor-changed": [
+    {
+      name: "a change kept in the project's history",
+      wake: {
+        facts: {
+          kind: "editor-changed",
+          editor: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: "abc1234",
+        },
+      },
+      words:
+        'The person just changed their game on its editor "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nCommit abc1234 on the project\'s own branch holds it, in `data/powers.json`. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
+    },
+    {
+      name: "a change in a folder the person brought",
+      wake: {
+        facts: {
+          kind: "editor-changed",
+          editor: "Powers",
+          files: ["data/powers.json"],
+          lines: ["Fire Ball: damage 10 -> 14"],
+          commit: null,
+        },
+      },
+      words:
+        'The person just changed their game on its editor "Powers", while you work:\n- Fire Ball: damage 10 -> 14\nIt is in `data/powers.json` in the project\'s own folder, not committed yet. Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.',
     },
   ],
   // INF-17679: the app names a program it stopped for opening the microphone.

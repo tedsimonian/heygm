@@ -10,7 +10,7 @@ import { createKeyIdentity } from "./identity";
 import { DevicePairing } from "./pairing";
 
 /**
- * Each computer's two switches, Can control your first mate and Can take
+ * Each computer's two switches, Can control your GM and Can take
  * work (docs/devices.md, "What a computer can do" and "The saved list"),
  * as the first mate's computer keeps them: the captain's ask that a computer
  * can be added to run work only (outside request #341), checked by a bounded

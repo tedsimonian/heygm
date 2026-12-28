@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "usage-tools-and-skills",
+      "kind": "feature",
+      "area": "settings",
+      "title": "See what your AI spends, and how to spend less",
+      "body": "Settings, Usage now shows about how much each tool and skill costs, for all your work, one project or one task. A new list, Ways to spend less, points at what stands out, such as one task that used a lot, and gives you a button to act on it. Counting starts the day you get this version.",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "The website has no page about Usage yet.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

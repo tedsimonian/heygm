@@ -7,7 +7,7 @@ import {
   crewModelName,
   crewModelNameLayout,
   crewModelNames,
-  crewPlaneCounts,
+  crewOnTable,
   crewSummary,
 } from "./crew";
 import { crewRoster } from "./crewRoster";
@@ -90,7 +90,7 @@ test("crew labels default to short titles, change at once and survive restart in
     await page.keyboard.press("Escape");
     await expect(crewSummary(page)).toHaveCount(0);
     // Current main uses records in the card stack: their hidden/inert frame
-    // must also hide names and inspection, then restore the single orbit.
+    // must also hide names and inspection, then restore them.
     const task = board.tasks.find((task) => task.id === "label-crew-0");
     if (!task) throw new Error("The seeded task record is missing");
     await focusOn(crewModelName(page, "label-crew-1"));
@@ -126,7 +126,10 @@ test("crew labels default to short titles, change at once and survive restart in
     const keyOf = (id: string) => board.tasks.find((row) => row.id === id)?.key ?? "";
     await expect(crewModelName(page, "label-crew-0")).toHaveText(keyOf("label-crew-0"));
     await expect(crewModelName(page, "label-crew-1")).toHaveText(keyOf("label-crew-1"));
-    const fonts = await crewModelName(page, "label-crew-0").evaluate((element) => {
+    await focusOn(crewModelName(page, "label-crew-0"));
+    const shown = page.locator("[data-crew-job]");
+    await expect(shown).toHaveText(keyOf("label-crew-0"));
+    const fonts = await shown.evaluate((element) => {
       const mono = document.createElement("span");
       mono.style.fontFamily = "var(--font-mono)";
       document.body.append(mono);
@@ -187,11 +190,9 @@ test("crew labels default to short titles, change at once and survive restart in
       rmSync(join(fixture.userDataDir, name), { recursive: true, force: true });
     }
     app = await launchApp({ ...fixture, withMockProvider: true });
-    // Hidden names must not remove the seeded crew. Formation tuning is owned
-    // by the orbit tests, not by this restart/persistence journey.
-    await expect
-      .poll(async () => (await crewPlaneCounts(app.page)).reduce((sum, count) => sum + count, 0))
-      .toBe(6);
+    // Hidden names must not remove the seeded crew. The table's own tests hold where they
+    // stand, not this restart/persistence journey.
+    await expect.poll(() => crewOnTable(app.page)).toBe(6);
     await expect(crewModelNames(app.page)).toHaveCount(0);
     expect(
       (await app.page.evaluate(() => window.heygm.settings.getPreferences())).appearance
@@ -265,24 +266,22 @@ test("a reviewer's short-title label names the builder it reviews by that builde
   }
 });
 
-// Labels show only while the one orbit has twelve crew or fewer: the captain
-// raised it from eight (INF-1179) with "actually let's increase the threshold to 12".
-test("labels switched off stay off while the crew grows past twelve and back", async () => {
-  const count = 12;
+// The case has room for the names of six resting crew (src/renderer/src/character/cartridge/table.ts).
+test("labels switched off stay off while the crew outgrows the case's names and comes back", async () => {
+  const count = 6;
   const fixture = await roster(count);
   // Only the local mock may serve new turns. The existing isolated idle tasks
   // keep their assigned identities even when their catalog is unavailable.
   // e2e-fixture: mutation -- Prove saved crew labels survive loss of window caches or the account catalog.
   rmSync(join(fixture.userDataDir, "accounts"), { recursive: true, force: true });
   const app = await launchApp({ ...fixture, withMockProvider: true });
-  const title = "Second orbit example";
+  const title = "Second place example";
   const send = async (text: string) => {
     const input = promptInput(app.page);
     await input.fill(text);
     await input.press("Enter");
   };
-  const onStage = async () =>
-    (await crewPlaneCounts(app.page)).reduce((sum, value) => sum + value, 0);
+  const onStage = () => crewOnTable(app.page);
   const switchNames = async (label: "Model" | "Off") => {
     await chooseLabels(app.page, label);
     await app.page.keyboard.press("Escape");
@@ -301,7 +300,7 @@ test("labels switched off stay off while the crew grows past twelve and back", a
     await expect.poll(onStage, { timeout: 30_000 }).toBe(count + 1);
     await send(`${CANCEL_PROMPT_MARKER}${title}`);
     // The closing note hides the stage (INF-547), so its painted crew
-    // count may still be thirteen. Dismiss the note before reading the stage.
+    // count may still be one more. Dismiss the note before reading the stage.
     const notes = () => app.page.evaluate(() => window.heygm.cards.list());
     await expect
       .poll(async () => (await notes()).map((card) => card.author))

@@ -7,7 +7,10 @@ import { resizeWindow, settled } from "./layout";
 import { expandDock, hideRecord, recordCard } from "./rails";
 import { pressWindowKey } from "./windowKeys";
 
-test("the approved crew camera pans, zooms at the pointer and returns to fit", async () => {
+/** How near the view comes (src/renderer/src/character/crew/crewCanvas.ts). */
+const CLOSEST = 2;
+
+test("the approved crew camera pans, zooms at the pointer and returns to the whole board", async () => {
   const app = await launchApp({ userDataDir: clusterFixture([12, 8]), withMockProvider: true });
   try {
     const { page } = app;
@@ -22,9 +25,14 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
         const box = element.getBoundingClientRect();
         return {
           x: (box.left + box.right) / 2,
-          scale: box.width / (element as HTMLElement).offsetWidth,
+          // Layout keeps a box in 64ths of a pixel, so the scale is read to a ten-thousandth.
+          scale: Math.round((box.width / (element as HTMLElement).offsetWidth) * 1e4) / 1e4,
         };
       });
+    // One turn of the wheel comes only so much closer; these reach the nearest.
+    const closer = async () => {
+      for (let turn = 0; turn < 4; turn++) await page.mouse.wheel(0, -900);
+    };
     await expect.poll(async () => (await center()).scale < 1).toBe(true);
     await expect
       .poll(() =>
@@ -37,10 +45,8 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     const rest = await center();
     const pointer = Math.round(rest.x + 40);
     await page.mouse.move(pointer, 300);
-    await page.keyboard.down("Control");
-    await page.mouse.wheel(0, -150);
-    await page.keyboard.up("Control");
-    await expect.poll(async () => (await center()).scale).toBe(1);
+    await closer();
+    await expect.poll(async () => (await center()).scale).toBe(CLOSEST);
     const zoom = await center();
     expect((pointer - zoom.x) / zoom.scale).toBeCloseTo((pointer - rest.x) / rest.scale, 0);
     await page.mouse.wheel(85, 0);
@@ -51,17 +57,19 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     await page.mouse.move(550, 340, { steps: 10 });
     await page.mouse.up();
     await expect.poll(async () => (await center()).x).toBeGreaterThan(panned.x);
-    // A crewmate passing under the double-click takes its first click and
-    // opens its record, and crowded planes keep every point of their path
-    // only briefly bare. So the stage stands still, as reduced motion holds
-    // it, from choosing the point until the press lands.
+    // A crewmate under the double-click would take its first click and open
+    // its record, so the point is chosen while the stage stands still.
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Reset view", exact: true }).click();
+    await expect.poll(async () => (await center()).scale).toBeCloseTo(rest.scale);
     const { point: bare } = await settled(page, () => farthestBareStage(page));
     if (!bare) throw new Error("The camera's room shows no bare stage");
     await page.mouse.move(bare.x, bare.y);
     await nextFrame(page);
     expect(await crewInspecting(page), "The chosen bare stage is on a crewmate").toBeNull();
     await page.mouse.dblclick(bare.x, bare.y);
+    await expect.poll(async () => (await center()).scale).toBeGreaterThan(rest.scale * 1.2);
+    await page.getByRole("button", { name: "Reset view", exact: true }).click();
     await expect.poll(async () => (await center()).scale).toBeCloseTo(rest.scale);
     await page.emulateMedia({ reducedMotion: null });
 
@@ -70,9 +78,9 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     await expect(scene).toBeFocused();
     await page.mouse.move(pointer, 300);
     await page.keyboard.down("Control");
-    await page.mouse.wheel(0, -150);
+    await closer();
     await page.keyboard.up("Control");
-    await expect.poll(async () => (await center()).scale).toBe(1);
+    await expect.poll(async () => (await center()).scale).toBe(CLOSEST);
     const beforeKey = await center();
     await pressWindowKey(app.app, "Right");
     await expect.poll(async () => (await center()).x).toBeLessThan(beforeKey.x);
@@ -89,10 +97,15 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.mouse.move(pointer, 300);
     await page.keyboard.down("Control");
-    await page.mouse.wheel(0, -150);
+    await page.mouse.wheel(0, -100);
     await page.keyboard.up("Control");
-    await expect.poll(async () => (await center()).scale).toBe(1);
+    await expect.poll(async () => (await center()).scale).toBeGreaterThan(rest.scale * 1.1);
 
+    // A drag brings the tray, where resting crew lie, into the room between the panels.
+    await page.mouse.move(480, 470);
+    await page.mouse.down();
+    await page.mouse.move(560, 470, { steps: 10 });
+    await page.mouse.up();
     // The approved still press must also work on painted glyphs with no DOM hit target.
     const room = await page.evaluate(() => ({
       left: document.querySelector('[data-rail="left"]')?.getBoundingClientRect().right ?? 0,
@@ -123,9 +136,9 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
       node.parentNode?.removeChild(node);
     });
     await hideRecord(page).click();
-    const crewmate = page.locator('[data-crew-model-name="sample-0-0"]');
-    await crewmate.click();
-    await expect(recordCard(page)).toHaveAttribute("data-task-record", "sample-0-0");
+    // Its own target takes the press now, or a neighbour's that covers it hands it over.
+    await page.mouse.click(glyph.x, glyph.y);
+    await expect(recordCard(page)).toHaveAttribute("data-task-record", glyph.id);
   } finally {
     await app.close();
   }

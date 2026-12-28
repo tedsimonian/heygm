@@ -54,7 +54,7 @@ async function arrange() {
     ["action-reply-line-light", "light.webp"],
     ["action-reply-line-light", "part.webp"],
   ] as const)
-    copyFileSync(resolve(`release-notes/pictures/${from}.webp`), join(worktree, to));
+    copyFileSync(resolve(`tests/fixtures/pictures/${from}.webp`), join(worktree, to));
   const db = openDatabase(join(root, "data"));
   closes.push(() => db.close());
   const tasks = new TaskService({ db, strict: true });

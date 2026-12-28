@@ -1,6 +1,6 @@
 /**
  * A crewmate stuck at its provider (INF-3714's direction A, approved by the
- * captain with "Approve and build": "Ask the first mate, and stop the retry
+ * captain with "Approve and build": "Ask the GM, and stop the retry
  * after three identical refusals"; docs/inbox.md, "Stuck at its provider").
  * Each case replays INF-3570's shape - a stand-in provider answering 400
  * "Bad Request" to every request - through a real CrewSupervisor and its
@@ -70,7 +70,7 @@ describe("a crewmate stuck at its provider", () => {
     // never asking anyone to try again; the status says it retries.
     const first = feedOf(harness).at(-1) ?? "";
     expect(first).toMatch(
-      /^Problem: the provider refused the crewmate's request - the app tries again on its own \(1 try failed since .+\)$/,
+      /^Problem: the provider refused the helper's request - the app tries again on its own \(1 try failed since .+\)$/,
     );
     expect(first).not.toMatch(/\btry again\b/);
     expect(statusOf(harness)).toBe(AT_PROVIDER_WORDS.retrying);
@@ -88,7 +88,7 @@ describe("a crewmate stuck at its provider", () => {
     const outageLines = feedOf(harness).filter((line) => line.includes("provider refused"));
     expect(outageLines).toHaveLength(1);
     expect(outageLines[0]).toMatch(
-      /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+      /^Stuck at its provider: the provider refused the helper's request, 3 tries in a row since .+ - the app stopped retrying, and your GM is choosing what to do$/,
     );
     expect(
       tasks.timeline(taskId).filter((event) => event.text === `hit a problem: ${REFUSAL}`),
@@ -196,7 +196,7 @@ describe("a crewmate stuck at its provider", () => {
     ).toEqual([tooLarge.serverReason, bound.serverReason, bound.serverReason, bound.serverReason]);
     // The outage counts every failed try; the stuck count only the alike ones.
     expect(feedOf(harness).at(-1)).toMatch(
-      /^Stuck at its provider: the provider refused the crewmate's request, 4 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do · The server said: The block is bound to a different conversation\.$/,
+      /^Stuck at its provider: the provider refused the helper's request, 4 tries in a row since .+ - the app stopped retrying, and your GM is choosing what to do · The server said: The block is bound to a different conversation\.$/,
     );
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain(
@@ -219,7 +219,7 @@ describe("a crewmate stuck at its provider", () => {
     // The feed names the refusal as a stuck 400 refusal's line does.
     expect(feedOf(harness).filter((line) => line.startsWith("Stuck at its provider"))).toEqual([
       expect.stringMatching(
-        /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+        /^Stuck at its provider: the provider refused the helper's request, 3 tries in a row since .+ - the app stopped retrying, and your GM is choosing what to do$/,
       ),
     ]);
     // The first mate hears once, with the refusal's own words, which name
@@ -253,7 +253,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(inbox.stuck(taskId)).toMatchObject({ refusals: 1 });
     expect(statusOf(harness)).toBe(AT_PROVIDER_WORDS.stuck);
     expect(feedOf(harness).at(-1)).toMatch(
-      /^Stuck at its provider: a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+      /^Stuck at its provider: a Claude Code policy leaves this helper neither permission bypass nor auto mode, so it cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your GM is choosing what to do$/,
     );
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain("turns permission bypass off");
@@ -310,7 +310,7 @@ describe("a crewmate stuck at its provider", () => {
     const there = cards.filter((card) => card.id === claudeBypassThereCardId(MINI));
     expect(there).toHaveLength(1);
     expect(there[0]?.body).toContain(
-      "A Claude Code policy on Studio Mac mini, or from your Claude organization, turns off permission bypass for the Claude crewmates there, and Claude Code would not run in auto mode instead.",
+      "A Claude Code policy on Studio Mac mini, or from your Claude organization, turns off permission bypass for the Claude helpers there, and Claude Code would not run in auto mode instead.",
     );
     expect(there[0]?.body).not.toContain("this computer");
   });

@@ -1,93 +1,101 @@
-/* HeyGM — color system. Dark ("deep space") is the default theme; light opts in via [data-theme="light"]. */
+/* HeyGM — color system. Dark is the default theme; light opts in via [data-theme="light"]. */
 :root{
   /* base */
-  --bg-0:#05070d; /* void — the opaque fallback; the window paints --material-tint */
-  --material-tint:rgba(5,7,13,1); /* opaque tint mixed toward clear by the wash percentage (docs/translucent-window.md) */
-  --bg-1:#0a0e18; /* surface — panels, input shell */
-  --bg-2:#0f1424; /* raised — cards */
-  --bg-3:#161c30; /* overlay hover */
-  --line-1:rgba(150,180,255,0.20); /* hairline borders — 1.5x the opaque-era 0.13 so they read over the material */
-  --line-2:rgba(150,180,255,0.24); /* focused / active borders */
-  --fg-1:#e9eef8; /* primary text */
-  --fg-2:#98a4bd; /* secondary text */
-  --fg-3:#7a86a0; /* tertiary / placeholder — lifted one step for the translucent window */
+  --bg-0:#1a171d; /* void — the opaque fallback; the window paints --material-tint */
+  --material-tint:rgba(26, 23, 29, 1); /* opaque tint mixed toward clear by the wash percentage (docs/translucent-window.md) */
+  --bg-1:#232026; /* surface — panels, input shell */
+  --bg-2:#2c2830; /* raised — cards */
+  --bg-3:#3a3540; /* overlay hover */
+  --line-1:rgba(246, 240, 234, 0.16); /* hairline borders — 1.5x the opaque-era 0.13 so they read over the material */
+  --line-2:rgba(246, 240, 234, 0.28); /* focused / active borders */
+  --fg-1:#f6f0ea; /* primary text */
+  --fg-2:#c8bfc9; /* secondary text */
+  --fg-3:#a297a6; /* tertiary / placeholder — lifted one step for the translucent window */
   /* accent — ice cyan, the Firstmate's light */
-  --accent:#7fdcff;
-  --accent-strong:#38aae6;
-  --accent-hover:#38aae6; /* an accent-filled control under the pointer; its words read at least 4.5:1 on it */
-  --accent-dim:rgba(127,220,255,0.14);
-  --accent-glow:rgba(127,220,255,0.35);
+  --accent:#7fd8b5;
+  --accent-strong:#5cc49c;
+  --accent-hover:#9be3c7; /* an accent-filled control under the pointer; its words read at least 4.5:1 on it */
+  --accent-dim:rgba(127, 216, 181, 0.14);
+  --accent-glow:rgba(127, 216, 181, 0.35);
   /* semantic — two chromatic families only: ice cyan (calm) and ember (hot) */
-  --ok:#7fdcff;        /* calm cyan — done, pace ahead (same family as accent) */
-  --ok-dim:rgba(127,220,255,0.14);
-  --hot:#ffa257;       /* ember — the one hot color: energy, sun, fire */
-  --hot-dim:rgba(255,162,87,0.14);
-  --hot-glow:rgba(255,148,66,0.35);
-  --warn:#ffa257;      /* attention, pace behind — ember */
-  --warn-dim:rgba(255,162,87,0.14);
-  --danger:#ff6b52;    /* lava — errors, exhausted quota (hot family, redder) */
-  --danger-dim:rgba(255,107,82,0.12);
-  --captain:#b99aff;   /* violet — the captain's own activity */
-  --captain-dim:rgba(185,154,255,0.14);
-  --idle:#5d6884;      /* dormant crewmates, inactive */
+  --on-accent: #1a171d;
+  --button-main: #ffc83d;
+  --button-main-hover: #ffd566;
+  --on-button-main: #2a212c;
+  --ok:#7fd8b5;        /* calm cyan — done, pace ahead (same family as accent) */
+  --ok-dim:rgba(127, 216, 181, 0.14);
+  --hot:#a3c2ff;       /* ember — the one hot color: energy, sun, fire */
+  --hot-dim:rgba(163, 194, 255, 0.14);
+  --hot-glow:rgba(163, 194, 255, 0.35);
+  --warn:#ffc83d;      /* attention, pace behind — ember */
+  --warn-dim:rgba(255, 200, 61, 0.14);
+  --danger:#ffb0a3;    /* lava — errors, exhausted quota (hot family, redder) */
+  --danger-dim:rgba(255, 176, 163, 0.14);
+  --captain:#e0b8f0;   /* violet — the captain's own activity */
+  --captain-dim:rgba(224, 184, 240, 0.14);
+  --idle:#8d8494;      /* dormant crewmates, inactive */
   /* intelligence buckets — celestial: supernova (lava) / sun (hot) / earth (calm cyan) / moon (gray).
      supernova sits above the sun and is the one tier the app never reaches for on its own —
      it takes the hot family's lava end so "the user asked for this" reads at a glance. */
-  --slot-premium:#ff6b52;
-  --slot-high:#ffa257;
-  --slot-medium:#7fdcff;
-  --slot-low:#8a93a8;
+  --slot-premium:#ff9dab;
+  --slot-high:#ffc83d;
+  --slot-medium:#a3c2ff;
+  --slot-low:#a297a6;
   --bucket-premium:var(--slot-premium);
   --bucket-high:var(--slot-high);
   --bucket-medium:var(--slot-medium);
   --bucket-low:var(--slot-low);
   /* wireframe characters (canvas) */
-  --wire-accent:#7fdcff;
-  --wire-hot:#ffa257;
-  --wire-dim:#2e6a8c; /* far side — same cyan family, darker */
+  --wire-accent:#7fd8b5;
+  --wire-hot:#a3c2ff;
+  --wire-dim:#5f5668; /* far side — same cyan family, darker */
   --wire-boost:1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
   --halo-boost:1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg-0:#eef1f7;
-  --material-tint:rgba(238,241,247,1);
-  --bg-1:#f7f9fc;
-  --bg-2:#ffffff;
-  --bg-3:#e7ecf5;
-  --line-1:rgba(30,50,90,0.18);
-  --line-2:rgba(30,50,90,0.26);
-  --fg-1:#151b2b;
-  --fg-2:#4d5a75;
-  --fg-3:#6c7891;
-  --accent:#0e8fd0;
-  --accent-strong:#0a72a8;
-  --accent-hover:#0c80bc; /* halfway to --accent-strong, which leaves dark words at 3.8:1 */
-  --accent-dim:rgba(14,143,208,0.10);
-  --accent-glow:rgba(14,143,208,0.25);
-  --ok:#0e8fd0;
-  --ok-dim:rgba(14,143,208,0.10);
-  --hot:#d97a1f;
-  --hot-dim:rgba(217,122,31,0.12);
-  --hot-glow:rgba(217,122,31,0.28);
-  --warn:#d97a1f;
-  --warn-dim:rgba(217,122,31,0.12);
-  --danger:#cf4a2e;
-  --danger-dim:rgba(207,74,46,0.10);
-  --captain:#7254c9;
-  --captain-dim:rgba(114,84,201,0.12);
-  --idle:#8b96ad;
-  --slot-premium:#cf4a2e;
-  --slot-high:#d97a1f;
-  --slot-medium:#0e8fd0;
-  --slot-low:#8b96ad;
+  --bg-0:#f3efee;
+  --material-tint:rgba(243, 239, 238, 1);
+  --bg-1:#faf6f2;
+  --bg-2:#fffdf8;
+  --bg-3:#ebe4e0;
+  --line-1:rgba(47, 38, 48, 0.18);
+  --line-2:rgba(47, 38, 48, 0.34);
+  --fg-1:#2a212c;
+  --fg-2:#5e525f;
+  --fg-3:#6e6270;
+  --accent:#0f6b4c;
+  --accent-strong:#0a5139;
+  --accent-hover:#0a5139; /* halfway to --accent-strong, which leaves dark words at 3.8:1 */
+  --accent-dim:rgba(15, 107, 76, 0.1);
+  --accent-glow:rgba(15, 107, 76, 0.25);
+  --on-accent: #ffffff;
+  --button-main: #ffc83d;
+  --button-main-hover: #f5b92a;
+  --on-button-main: #2a212c;
+  --ok:#0f6b4c;
+  --ok-dim:rgba(15, 107, 76, 0.1);
+  --hot:#2557a8;
+  --hot-dim:rgba(37, 87, 168, 0.1);
+  --hot-glow:rgba(37, 87, 168, 0.25);
+  --warn:#8a5a00;
+  --warn-dim:rgba(138, 90, 0, 0.12);
+  --danger:#b3261a;
+  --danger-dim:rgba(179, 38, 26, 0.1);
+  --captain:#7a3f96;
+  --captain-dim:rgba(122, 63, 150, 0.1);
+  --idle:#8f8492;
+  --slot-premium:#b83a56;
+  --slot-high:#9a6500;
+  --slot-medium:#2557a8;
+  --slot-low:#776a78;
   --bucket-premium:var(--slot-premium);
   --bucket-high:var(--slot-high);
   --bucket-medium:var(--slot-medium);
   --bucket-low:var(--slot-low);
-  --wire-accent:#0a72a8;
-  --wire-hot:#e8760a;
-  --wire-dim:#82b4cf; /* far side — same cyan family, lighter/desaturated */
+  --wire-accent:#0f6b4c;
+  --wire-hot:#2557a8;
+  --wire-dim:#c4b9c2; /* far side — same cyan family, lighter/desaturated */
   --wire-boost:1.4; /* @kind other */
   --halo-boost:1.2; /* @kind other */
   color-scheme:light;
@@ -99,6 +107,6 @@
   --text-body:var(--fg-1);
   --text-muted:var(--fg-2);
   --text-faint:var(--fg-3);
-  --focus-ring:0 0 0 1px var(--line-2),0 0 24px -6px var(--accent-glow);
+  --focus-ring:0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
   --focus-ring-inset:inset 0 0 0 1px var(--line-2),inset 0 0 24px -6px var(--accent-glow); /* the same ring, drawn inside an edge that cuts it */
 }

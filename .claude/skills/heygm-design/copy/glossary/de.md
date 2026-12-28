@@ -11,7 +11,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 
 | English | German | Note |
 | --- | --- | --- |
-| a crewmate's notes | die Notizen des Crewmitglieds | |
+| a helper's notes | die Notizen des Helfers | |
 | a panel by <name> | ein Panel von <Name> | |
 | A phone (the item under Devices) | „Ein Telefon“ | Quoted mid-sentence. |
 | a stronger model | ein stärkeres Modell | |
@@ -30,16 +30,16 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Always allowed (a secret's or an integration action's setting) | „Immer erlaubt“ | Quoted mid-sentence; the status line writes it bare. |
 | Always use | Immer verwenden | Quoted „Immer verwenden“ mid-sentence. |
 | Appearance | Erscheinungsbild | As macOS German names it. |
-| approval mode (`allowedApprovalModes`) | Genehmigungsmodus | One of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | Genehmigungsmodus | One of the Helper actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | Bestätigungsbildschirm | |
 | Approves secret uses (switch) | Gibt Geheimnisse frei | The computer's Settings → Devices should show the same words. |
-| Ask first | Vorher fragen | a Crew actions mode |
+| Ask first | Vorher fragen | a Helper actions mode |
 | Asks first | Fragt vorher | |
 | Asks you (the other choice of that setting) | „Fragt dich“ | |
 | assessment (a repair's) | Bewertung |  |
 | audit event | Audit-Ereignis | Neuter, plural "Audit-Ereignisse"; one record of the audit log an administrator's collector receives. |
 | audit log (sent to an organization's collector) | Audit-Protokoll | Neuter; kept apart from a task's own Protokoll by the prefix. |
-| Automatic review | Automatisches Review | a Crew actions mode |
+| Automatic review | Automatisches Review | a Helper actions mode |
 | Automation | Automatisierung | The Settings section; one of them is "eine Automatisierung", feminine. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS-Profil | Neuter; Nova Sonic takes only one, never a Bedrock-Schlüssel. |
 | backlog | Backlog | |
@@ -51,7 +51,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | bot (a Discord bot) | Bot | Masculine, „der Bot“, „Discord-Bot“; Discord's own word. |
 | branch | Branch | Masculine; "main branch" is "Hauptbranch". |
 | bring up to date | auf den neuesten Stand bringen | Replaces rebase and conflict; "kollidiert mit neuerer Arbeit" says what happened. |
-| builder (the crewmate whose change a review reads) | Ersteller | The crewmate whose change a review reads; "der Anbieter des Erstellers". |
+| builder (the helper whose change a review reads) | Ersteller | The helper whose change a review reads; "der Anbieter des Erstellers". |
 | built in place | direkt im Ordner gebaut | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | Cache-Markierung | |
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalender, Drive, Docs, Tabellen | Google's own German names; Gmail stays Gmail. |
@@ -59,7 +59,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | call (one request an integration action sends) | Aufruf | Masculine; "{place} hat den Aufruf gestoppt". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Umzug abbrechen | The record's button while the move waits. |
-| captain | Kapitän | The usual word a ship's crew uses; masculine default form, see Register. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
 | Chat (card button) | Chat | The established German word (der Chat); pages name it as the button shows. |
@@ -81,11 +80,6 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | could not start (the Tasks count) | Start gescheitert | "1 Start gescheitert": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Konnte nicht starten". |
 | credits (a provider's, paid past the allowance) | Guthaben | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | Guthaben | The same word as a provider's credits; „nutzungsabhängiges Guthaben“ where the pay-per-use sense matters. |
-| crew | Crew | Common in German; "Besatzung" reads stiffer. |
-| Crew actions | Crew-Aktionen | Settings → General's setting |
-| crew section (a runbook's guidance for crewmates) | Crew-Abschnitt | Masculine, plural "Crew-Abschnitte"; listed among a runbook's changed parts. |
-| Crew use (a secret's label for Always allowed or Asks you) | Nutzung durch die Crew | |
-| crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
 | custom API | eigene API | A connection to a model server the person adds; "Eigene API hinzufügen". |
 | decision / note (card kinds) | Entscheidung / Notiz | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Entscheidungskarten / Mich fragen / Standards vorschlagen / Automatisch entscheiden | |
@@ -118,32 +112,35 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | file (to the backlog) | im Backlog ablegen | "Warum sie abgelegt wurde". |
 | file picker (the computer's own) | Dateiauswahl | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | Fingerabdruck |  |
-| first mate | erster Offizier | The German merchant-navy rank for a ship's second-in-command; a common noun with a lowercase adjective mid-sentence ("dein erster Offizier"), "Erster Offizier" only at a sentence start or as a short label. |
-| first mate (thread author tag) | Offizier | The very short author label in a card's thread. |
 | first-mate guide (a runbook's guidance for the first mate) | Anleitung für den ersten Offizier | Feminine; "Anleitungen" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
 | font (Settings → Appearance) | Schrift | |
 | forget (a computer, on the phone) | vergessen | Pairs with "Verlassen" for Leave. |
-| frame (a frame inside a web page) | Frame | Masculine, plural "Frames", as German web docs say it; in the administrator guide's section on the crew's browser. |
-| Full access | Voller Zugriff | a Crew actions mode |
+| frame (a frame inside a web page) | Frame | Masculine, plural "Frames", as German web docs say it; in the administrator guide's section on the helpers' browser. |
+| Full access | Voller Zugriff | a Helper actions mode |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | Gruppenrichtlinie | Windows' own German word. |
 | guest (an anonymous viewer of a shared card) | Gast | "Gast 3". |
-| guidance (words held for a crewmate) | Hinweise |  |
+| guidance (words held for a helper) | Hinweise |  |
 | hand-over folder | Übergabeordner |  |
 | harness (the program the crew runs in, which enforces its rules) | Laufumgebung | Feminine; "HeyGM ist seine eigene Laufumgebung". |
-| header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | Heartbeat | Masculine; the established IT word. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |
 | held button (a card button held for the captain's click) | Schaltfläche, die auf deinen Klick wartet | A live voice either confirms it by voice or leaves it to the click; never „gehaltene Schaltfläche“. |
+| helper (one of the GM's helpers) | Helfer | "crew" and "crewmate" are no longer shown. |
+| Helper actions | Helfer-Aktionen | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | Helfer-Abschnitte | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | Nutzung durch die Helfer | |
 | HeyGM | HeyGM | Never translated. |
 | hold (on a task) | zurückhalten | "sobald sie nicht mehr zurückgehalten wird" instead of a noun |
 | holds an override passes (named on a task's Activity) | asking first: das Fragen vorher; the open decisions: die offenen Entscheidungen; the waits: das Warten auf andere Arbeit; the open parts: die offenen Teile; the checks: die Überprüfungen; the delivery proof: der Nachweis der Auslieferung; the saved story: die gespeicherte Geschichte; the heavy-run line: die Warteschlange für aufwendige Läufe; the cost limit: die Kostengrenze; a retired hold: ein Halt, den es nicht mehr gibt | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | Hook | Masculine, plural "Hooks", as Claude Code's German docs keep it; the setting is „Hooks“. |
 | hours (a computer's, for work the app sends it on its own) | Zeiten | „die Zeiten, zu denen die App ihm Arbeit schickt“, „Arbeit, die die App von sich aus schickt“; never named by the routing's own name. |
-| How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | So bekommst du es | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | Hub | |
 | idle (a count under Working) | im Leerlauf | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | intake round (a docs site guide) | Eingangsrunde | A scheduled task that reads new issues and pull requests and drafts replies; "Eingang" as in an inbox of what arrived. |
@@ -233,8 +230,8 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Remove (a device) | Entfernen | |
 | repair (the task repairing a held batch) | Reparatur | Feminine ("die Reparatur"); "{key} repariert es" for the task at work; the change it makes stays Korrektur. |
 | report | Bericht, berichten | |
-| report (flag a model's words, the phone's Report) | melden, Meldung | „Diese Karte melden“, „Meldung senden“. Not a crewmate's report (Bericht). |
-| report (of a shared page, to HeyGM) | melden, Meldung | "Diese Seite melden"; kept apart from "Bericht", a crewmate's report. |
+| report (flag a model's words, the phone's Report) | melden, Meldung | „Diese Karte melden“, „Meldung senden“. Not a helper's report (Bericht). |
+| report (of a shared page, to HeyGM) | melden, Meldung | "Diese Seite melden"; kept apart from "Bericht", a helper's report. |
 | repository (one of a project's) | Repository | Neuter, plural Repositorys; "Ein Repository hinzufügen", "2 Repositorys". Names one of a project's repositories; what work belongs to stays Projekt. |
 | required action (a step only you can take) | erforderlicher Schritt | The cards already call it "Schritt". |
 | reset (HeyGM on this computer) | zurücksetzen | Settings → General's row that deletes everything the app keeps on this computer; apart from "endgültig löschen", which clears tasks only. |
@@ -259,7 +256,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
-| skill (a runbook's, for crewmates) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
+| skill (a runbook's, for helpers) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |
 | squash (the host's merge method) | Squash | Kept as GitHub's method name; "Squash" on the merge strip's call line. |
 | Stable, Alpha (the update channels) | Stabil, Alpha | Quoted in a sentence, as in: im Kanal „Stabil“. |
@@ -280,7 +277,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | task | Aufgabe | Feminine. |
 | task board | Aufgabenboard | "Board" alone for the board itself. |
 | task key (a project's task numbering, "INF") | Aufgabenkürzel, Kürzel | Kept apart from "Schlüssel", which is a key that unlocks something. |
-| tenant (a Microsoft Entra tenant) | Mandant | Microsoft's own German word ("Mandanteneinschränkungen"); in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | Mandant | Microsoft's own German word ("Mandanteneinschränkungen"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's check) | Testanruf | Masculine, as Anruf. |
 | Text size; Text Size, Control Center (iOS's own names) | Textgröße; Textgröße, Kontrollzentrum | iOS's own German names for the control. |
 | the branch work goes into | Ziel-Branch | As `recordFactGoesInto`. |
@@ -299,7 +296,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | token (a sign-in token a command prints) | Token | Neuter ("das Token"); only in the custom API form, plural "Tokens" for counted model tokens. |
 | top bar | obere Leiste | |
 | turn (one answer a model serves) | Durchgang | „diesen Durchgang übernehmen“; kept apart from a run (Lauf). |
-| unsafe data reader | Leser unsicherer Daten | A crewmate that reads words anyone can write. |
+| unsafe data reader | Leser unsicherer Daten | A helper that reads words anyone can write. |
 | Usage | Nutzung | |
 | Use on (an account's setting) | Verwenden für | Which projects an account may serve; „Alle Projekte“ or „Ausgewählte Projekte“. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | „Use this client for an AI-powered agent“ | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -309,7 +306,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | waiting on others (sub-line under Working) | wartet auf andere | |
 | Waiting on you (board lane) | Wartet auf dich | |
 | warm working copy | bereitgehaltene Arbeitskopie |  |
-| watch (on a crewmate's change while its checks run) | Beobachtung, beobachten | "Die Beobachtung endet". |
+| watch (on a helper's change while its checks run) | Beobachtung, beobachten | "Die Beobachtung endet". |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
 | workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |

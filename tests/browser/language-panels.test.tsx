@@ -39,7 +39,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     text: "Write every card in plain words, with no technical terms.",
     scope: "captain",
     // What the core names the captain scope for the first mate, in English.
-    scopeName: "First mate only",
+    scopeName: "GM only",
     origin: "captain-turn",
     authority: "instruction",
     revision: 1,
@@ -125,14 +125,14 @@ for (const id of ["automation", "knowledge"] as const) {
           host.querySelector(`[data-knowledge-direction="${key}"] .fm-knowledge-panel-tag`)
             ?.textContent;
         await expect.poll(() => tagOf("plain-words")).toBe(knowledgePanelDirectionsEverywhere());
-        if (tag === "es") expect(tagOf("plain-words")).toBe("Solo el primer oficial");
+        if (tag === "es") expect(tagOf("plain-words")).toBe("Solo el GM");
         if (tag === "en")
           expect(
             host
               .querySelector('[data-knowledge-direction="plain-words"]')
               ?.getAttribute("aria-label"),
           ).toBe(
-            "Write every card in plain words, with no technical terms. · First mate only · Open Knowledge",
+            "Write every card in plain words, with no technical terms. · GM only · Open Knowledge",
           );
         expect(tagOf("harbor-release")).toBe("harbor");
       }

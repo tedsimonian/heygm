@@ -4,7 +4,7 @@ import { said as fact, saidList } from "@shared/i18n/said";
 import type { MouseEvent, ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
-import { CardThread, LatestLine, MessageList, settingsRows } from "./CardThread";
+import { CardThread, HelperContext, LatestLine, MessageList, settingsRows } from "./CardThread";
 import { threadWaitLine } from "./useThreadWait";
 
 describe("card thread working state", () => {
@@ -41,6 +41,26 @@ describe("card thread working state", () => {
 });
 
 describe("card thread messages", () => {
+  it("calls the helper by its work, open and collapsed, and only a helper without one", () => {
+    const messages: CardMessage[] = [
+      { id: 1, cardId: "c", who: "crewmate", text: "The lamp is drawn", at: 0 },
+    ];
+    const open = (helper?: string) =>
+      renderToStaticMarkup(
+        <HelperContext value={helper}>
+          <MessageList messages={messages} />
+        </HelperContext>,
+      );
+    const cue = (helper?: string) =>
+      renderToStaticMarkup(
+        <LatestLine cardId="c" messages={messages} helper={helper} onOpen={() => {}} />,
+      );
+    for (const draw of [open, cue]) {
+      expect(draw("art guy")).toContain(">art guy</span>");
+      expect(draw()).toContain(">helper</span>");
+    }
+  });
+
   it("keeps a multi-line reply's line breaks, as typed", () => {
     const markup = renderToStaticMarkup(
       <MessageList
@@ -89,7 +109,7 @@ describe("card thread messages", () => {
             who: "firstmate",
             text: "For the record.",
             at: 3,
-            contributor: { actor: "firstmate", label: "your first mate" },
+            contributor: { actor: "firstmate", label: "your GM" },
             clarification: true,
           },
         ]}
@@ -101,7 +121,7 @@ describe("card thread messages", () => {
     expect(said).toEqual([
       "Revised by the crewmate on DOP-208",
       "Written by the crewmate on DOP-208",
-      "Written by your first mate, after the card closed",
+      "Written by your GM, after the card closed",
     ]);
   });
 
@@ -139,7 +159,7 @@ describe("an ended card's thread", () => {
         messages={[
           { id: 1, cardId: "c", who: "captain", text: "start a planning crewmate", at: 10 },
           { id: 2, cardId: "c", who: "crewmate", text: "I passed your words on.", at: 20 },
-          { id: 3, cardId: "c", who: "host", text: "Your first mate started INF-9 here.", at: 40 },
+          { id: 3, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 40 },
         ]}
         ended={<p data-ended-line="">ended</p>}
         endedAt={30}
@@ -147,7 +167,7 @@ describe("an ended card's thread", () => {
     );
     const at = (needle: string) => markup.indexOf(needle);
     expect(at("I passed your words on.")).toBeLessThan(at("data-ended-line"));
-    expect(at("data-ended-line")).toBeLessThan(at("Your first mate started INF-9"));
+    expect(at("data-ended-line")).toBeLessThan(at("Your GM started INF-9"));
   });
 
   // Only a revision's line carries change links, so only an old one says
@@ -157,13 +177,13 @@ describe("an ended card's thread", () => {
       <MessageList
         messages={[
           { id: 1, cardId: "c", who: "host", text: "revised: The meter plan", at: 1 },
-          { id: 2, cardId: "c", who: "host", text: "Your first mate started INF-9 here.", at: 2 },
+          { id: 2, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 2 },
         ]}
       />,
     );
     expect(markup.match(/data-revision-unavailable/g)).toHaveLength(1);
     expect(markup.indexOf("data-revision-unavailable")).toBeLessThan(
-      markup.indexOf("Your first mate started INF-9"),
+      markup.indexOf("Your GM started INF-9"),
     );
   });
 });
@@ -229,7 +249,7 @@ describe("card thread reply settings", () => {
     expect(markup).toMatch(
       /<button type="button" data-thread-settings-toggle="" aria-expanded="false" aria-controls="[^"]+">/,
     );
-    expect(markup).toContain("settings · 2 values");
+    expect(markup).toContain("your picks so far · 2");
     // Collapsed by default: the panel is not drawn until he opens it.
     expect(markup).not.toContain("data-thread-settings=");
   });
@@ -376,7 +396,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     expect(markup).toMatch(/^<button type="button" data-thread-cue="c"/);
     expect(markup).toContain('aria-label="Show thread, 3 messages"');
     expect(markup).toContain('aria-keyshortcuts="Meta+\\"');
-    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">crew</);
+    expect(markup).toMatch(/data-thread-cue-who="" style="color:var\(--accent\)">helper</);
     expect(markup).toContain(">Done in the preview. The headings read Fixes, Features, Other.<");
     expect(markup).toContain('data-thread-cue-state="">3 messages<');
     // Its chevron points right, toward where the thread opens.

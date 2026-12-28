@@ -129,10 +129,10 @@ describe("controlling another Mac", () => {
     );
     // INF-4012 piece 2: a first mate there that still hears plain words says so, naming the side to update.
     expect(pillWords({ ...PRO, readOnly: "older-there", messagesWhileReading: true })).toBe(
-      "MacBook Pro has an older HeyGM. Your first mate still hears your messages, and buttons come back once HeyGM there is updated.",
+      "MacBook Pro has an older HeyGM. Your GM still hears your messages, and buttons come back once HeyGM there is updated.",
     );
     expect(pillWords({ ...PRO, readOnly: "newer-there", messagesWhileReading: true })).toBe(
-      "MacBook Pro has a newer HeyGM. Your first mate still hears your messages, and buttons come back once HeyGM on this computer is updated.",
+      "MacBook Pro has a newer HeyGM. Your GM still hears your messages, and buttons come back once HeyGM on this computer is updated.",
     );
     expect(changesOffWords(AWAY)).toBe("Changes are off until MacBook Pro is back");
     expect(notSentWords(AWAY)).toBe("Not sent. Your words stay here until MacBook Pro is back.");
@@ -314,7 +314,7 @@ describe("joining another Mac at first launch", () => {
 
   it("offers two chips under the provider chips, and an aside that takes only a pasted link", () => {
     const closed = render({ step: "closed" });
-    expect(closed).toContain("Your first mate is on another computer");
+    expect(closed).toContain("Your GM is on another computer");
     expect(closed).toContain("Paste its link");
     // INF-1827: Join by its address sits beside it, a button of its own, so Tab reaches both.
     expect(closed).toMatch(
@@ -332,13 +332,13 @@ describe("joining another Mac at first launch", () => {
   it("confirms the address the link names before this Mac sends anything", () => {
     const confirm = render({ step: "confirm", address: "192.168.1.20", runsWork: false });
     expect(confirm).toContain(
-      "Your first mate stays on the computer at <code>192.168.1.20</code>. Control it from here?",
+      "Your GM stays on the computer at <code>192.168.1.20</code>. Control it from here?",
     );
     expect(confirm).toContain(
-      "This computer shows your first mate. Its cards, tasks and conversation stay on that computer.",
+      "This computer shows your GM. Its cards, tasks and conversation stay on that computer.",
     );
     expect(confirm).toContain(
-      "To keep your first mate on this computer instead, cancel and set it up here.",
+      "To keep your GM on this computer instead, cancel and set it up here.",
     );
     expect(confirm).toContain("Control it from here");
     expect(confirm).not.toContain(joinRunsWorkWords());
@@ -363,7 +363,7 @@ describe("joining another Mac at first launch", () => {
     });
     expect(html).toContain("data-join-work-only");
     expect(html).toContain(
-      "This link lets this computer take work for the first mate on the computer at <code>192.168.1.20</code>. It cannot control it.",
+      "This link lets this computer take work for the GM on the computer at <code>192.168.1.20</code>. It cannot control it.",
     );
     expect(html).toContain("It runs only the projects you give it, with sign-ins of its own.");
     expect(html).toContain("Take work for it");
@@ -374,7 +374,7 @@ describe("joining another Mac at first launch", () => {
   it("says a link that only takes work cannot join a computer that only controls", () => {
     const refused = render({ step: "refused", refused: "kind", address: null, workOnly: true });
     expect(refused).toContain(
-      "That link only takes work, and this computer only controls your first mate. Make a link there with Can control your first mate on.",
+      "That link only takes work, and this computer only controls your GM. Make a link there with Can control your GM on.",
     );
     expect(refused).not.toContain("another user");
   });
@@ -443,7 +443,7 @@ describe("joining another computer by its address at first launch", () => {
   it("asks the account and computer and an optional port, with Your account above the computers nearby", () => {
     const html = render({ step: "address" }, { account: "kun", nearby: STUDIO_NEARBY });
     expect(html).toContain("Join by its address");
-    expect(html).toContain('placeholder="kun@studio"');
+    expect(html).toContain('placeholder="you@studio"');
     expect(html).toContain('aria-label="Port"');
     expect(html).toContain('placeholder="Port 22"');
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*disabled=""[^>]*>Continue/);
@@ -496,7 +496,7 @@ describe("joining another computer by its address at first launch", () => {
       byAddress: true,
     });
     expect(confirm).toContain(
-      "Your first mate stays on the computer at <code>studio</code>. Control it from here?",
+      "Your GM stays on the computer at <code>studio</code>. Control it from here?",
     );
     expect(confirm).toContain(joinRunsWorkWords());
     const refused = render({

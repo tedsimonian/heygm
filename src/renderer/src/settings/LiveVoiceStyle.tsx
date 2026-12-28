@@ -212,7 +212,7 @@ export function LiveVoiceStyle({
                 },
               }).catch(() => {})
             }
-            style={{ ...FIRSTMATE_SELECT_STYLE, fontFamily: "var(--font-ui)" }}
+            style={FIRSTMATE_SELECT_STYLE}
           >
             {pick.standard === null && (
               <option value={STANDARD}>{m.settingsLiveVoiceSpeakerDefault({ provider })}</option>

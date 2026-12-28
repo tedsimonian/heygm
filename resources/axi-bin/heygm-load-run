@@ -151,6 +151,28 @@ if [ "${1:-}" = _list ]; then
   exit 0
 fi
 
+# Runs the program as Git Bash's child on Windows. Git Bash hands a Windows
+# program a lone `/c` as the folder C:/, which leaves cmd.exe at an empty
+# prompt that never ends, and hands it `//c` as `/c`: cmd's own switches, up to
+# the one its command follows, are doubled. Every other program is as it was.
+_windows_run() {
+  local program=$1 switch
+  local switches=()
+  case ${program##*[\\/]} in
+    [Cc][Mm][Dd] | [Cc][Mm][Dd].[Ee][Xx][Ee]) ;;
+    *) "$@"; return ;;
+  esac
+  shift
+  while [ "$#" -gt 0 ]; do
+    case $1 in /[A-Za-z] | /[A-Za-z]:*) ;; *) break ;; esac
+    switch=$1
+    switches+=("/$1")
+    shift
+    case $switch in /[CcKkRr]) break ;; esac
+  done
+  "$program" "${switches[@]}" "$@"
+}
+
 invalid() {
   printf 'error: %s\ncode: VALIDATION_ERROR\n' "$1" >&2
   exit 2
@@ -458,7 +480,7 @@ while :; do
       # in this job as this leader's child. Git Bash's exec of one of its own
       # programs would end this Windows process, which the app reads as the
       # run's end, so the leader waits and answers with the program's status.
-      if [ -n "$windows" ]; then "$@"; exit $?; fi
+      if [ -n "$windows" ]; then _windows_run "$@"; exit $?; fi
       supervisor=${0%/*}/../load-bin/heygm-load-supervisor
       [ -x "$supervisor" ] || supervisor=${0%/*}/../../vendor/load-bin/heygm-load-supervisor
       [ -x "$supervisor" ] || invalid 'The native run supervisor is missing; nothing started.'

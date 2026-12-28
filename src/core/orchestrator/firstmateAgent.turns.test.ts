@@ -6,6 +6,7 @@ import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { AUTOMATIC_WORD } from "@shared/placement";
 import { signInPlace } from "@shared/signIns";
+import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { describe, expect, it, vi } from "vitest";
 import {
   crewCard,
@@ -576,7 +577,7 @@ describe("FirstmateAgent", () => {
     ]);
   });
 
-  /** INF-3011, captain's pick: the character's cinch lasts as long as the shortening does. */
+  /** INF-3011: the character's thinking face lasts as long as the shortening does. */
   it("INF-3011: tells the window the conversation is shortening from its start to its end", async () => {
     const { agent, session, events } = setup();
     await agent.converse("check usage");
@@ -871,7 +872,7 @@ describe("FirstmateAgent", () => {
     });
     expect(decodeContext(f.agent.buildContextBlock()).introduction).toMatchObject({
       surface: "stage",
-      title: "What should we work on first?",
+      title: STAGE_GREETING_TITLE,
       already_created: true,
     });
     // Restore the welcome card record for the reply check below.
@@ -1224,7 +1225,7 @@ describe("FirstmateAgent", () => {
     await agent.converse({ text: "why was this kept?", pastCardId: id });
     expect(decodeContext(session.prompts.at(-1) as string).about).toMatch(
       new RegExp(
-        `^past card ${id} "Read the harbour chart" \\(Your first mate chose Keep this chart\\) - `,
+        `^past card ${id} "Read the harbour chart" \\(Your GM chose Keep this chart\\) - `,
       ),
     );
   });

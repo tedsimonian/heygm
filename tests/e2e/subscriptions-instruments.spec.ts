@@ -15,7 +15,7 @@ import type { LaunchedApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { modelsSection } from "./modelsBoard";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { pressKey, pressWindowKey } from "./windowKeys";
+import { pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * The Subscriptions tab in the Instruments direction (captain's pick from
@@ -546,17 +546,17 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   );
   const picker = page
     .locator('[data-setting="firstmate-model"]')
-    .getByRole("combobox", { name: "First mate account" });
+    .getByRole("combobox", { name: "GM account" });
   await expect(picker).toHaveValue(ID.codexPersonal, { timeout: 15_000 });
   // A paused account is listed and cannot be picked.
   await expect(picker.locator(`option[value="${ID.codexOld}"]`)).toBeDisabled();
 
   // By keys: Tab from Firstmate model reaches the picker, which shows where
-  // focus is, and typing an account's first letter picks it.
-  await pressKey(page.getByRole("combobox", { name: "First mate model" }), "Tab");
+  // focus is, and typing an account's first letter then Enter picks it.
+  await pressKey(page.getByRole("combobox", { name: "GM model" }), "Tab");
   await expect(picker).toBeFocused();
   expect(await picker.evaluate((select) => select.matches(":focus-visible"))).toBe(true);
-  await page.keyboard.press("w");
+  await pickByTyping(picker, "w");
   await expect
     .poll(() => page.evaluate(() => window.heygm.settings.getFirstmateAccount()))
     .toBe(ID.codexWork);

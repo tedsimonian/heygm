@@ -11,7 +11,7 @@ import { create, type StoreApi } from "zustand";
 import {
   applyCrewDependencies,
   applyCrewEvent,
-  crewOrbit,
+  crewRoster,
   reconcileCrew,
   seedCrew,
 } from "../character/crew/crewSignal";
@@ -55,9 +55,14 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * This file keeps the window's own state, its boot, its reconnect and the
  * core's events. Any stack entry claims the Working layout; Firstmate
  * mid-turn is `firstmateBusy`; crew work never heats the character (a
- * working crewmate heats only its own glyph in the orbit).
+ * working crewmate shows only on its own cartridge).
  */
-export type ShellView = "home" | "settings";
+/**
+ * `game` is the path from an idea to a finished game (docs/game-path.md); `story`
+ * its story (docs/story.md); `editors` the editors of its systems
+ * (docs/game-editors.md); `work` every helper's work in one list (docs/renderer.md).
+ */
+export type ShellView = "home" | "settings" | "game" | "story" | "editors" | "work";
 
 /** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
 export type CommandSearchOnly = "cards" | "settings" | null;
@@ -71,10 +76,8 @@ type ShellCore = {
   cardOverlayArriving: boolean;
   /** The Firstmate agent is mid-turn: the character thinks while no entry is on the stack. */
   firstmateBusy: boolean;
-  /** The Firstmate agent is shortening its conversation: the character's cinch. */
+  /** The Firstmate agent is shortening its conversation: its face shows it thinking. */
   firstmateFolding: boolean;
-  /** Shortenings begun, counted: each one plays a cinch, even one heard only ending. */
-  firstmateFoldStarts: number;
   /** Active work-task activity, keyed for card-thread indicators. */
   crewActivity: Record<string, import("@shared/tasks").TaskView["activity"]>;
   /** Keyboard settings is recording a key: the window's keys run nothing (docs/keyboard.md). */
@@ -392,15 +395,15 @@ windowReads.follow((round, reload) => {
 });
 
 function readBoard(round?: ReadRound): Promise<void> {
-  // The orbit has no use for closed rows: they never fly.
+  // The stage has no use for closed rows.
   return readBoardWithoutClosed(round)
     .then(seatCrew)
     .catch(() => {});
 }
 
 function seatCrew(board: TaskBoard): void {
-  seedCrew(crewOrbit(), board.tasks, stageNow());
-  reconcileCrew(crewOrbit(), board, stageNow());
+  seedCrew(crewRoster(), board.tasks, stageNow());
+  reconcileCrew(crewRoster(), board, stageNow());
   useShellStore.setState({
     crewActivity: Object.fromEntries(
       board.tasks
@@ -436,7 +439,6 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   cardOverlayArriving: false,
   firstmateBusy: false,
   firstmateFolding: false,
-  firstmateFoldStarts: 0,
   crewActivity: {},
   recordingKeys: false,
   releaseNotes: null,
@@ -579,7 +581,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     }))
       .then((read) => (read ? openNotifiedCard(get) : undefined))
       .catch(() => {});
-    // The crew orbit's roster at boot (a side channel, never shell state) is
+    // The crew's roster at boot (a side channel, never shell state) is
     // the first board the stage holds. A new or cleared wait, and a task's
     // parts and their links, arrive on the sequenced board, not on
     // task_changed, and so does a record erased with no close of its own,
@@ -589,8 +591,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     followStageBoard(appReadExecutor(), {
       seat: seatCrew,
       move: (board) => {
-        applyCrewDependencies(crewOrbit(), board.tasks, stageNow());
-        reconcileCrew(crewOrbit(), board, stageNow());
+        applyCrewDependencies(crewRoster(), board.tasks);
+        reconcileCrew(crewRoster(), board, stageNow());
       },
     });
     // The activity feed is not shell state: its rail panel reads it from
@@ -849,9 +851,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         };
       });
     }
-    // The crew orbit follows the same stream: spawns, activity, packets,
+    // The crew stage follows the same stream: spawns, activity, packets,
     // closes (character/crew/crewSignal.ts) - a side channel like the emotes.
-    applyCrewEvent(crewOrbit(), event, stageNow());
+    applyCrewEvent(crewRoster(), event, stageNow());
     if (event.type === "task_changed" && event.kind === "work") {
       set((s) => ({
         crewActivity:
@@ -863,12 +865,11 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (event.type === "firstmate_state") {
       firstmateStatesHeard += 1;
       const folding = event.folding === true;
-      set((s) => ({
+      set({
         firstmateBusy: event.busy,
         ...(event.busy ? {} : { firstmateWriting: null }),
         firstmateFolding: folding,
-        firstmateFoldStarts: s.firstmateFoldStarts + (folding && !s.firstmateFolding ? 1 : 0),
-      }));
+      });
     }
   },
 }));

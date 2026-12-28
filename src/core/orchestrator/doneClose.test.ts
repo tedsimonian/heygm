@@ -18,6 +18,7 @@ import { deliveryFactsOf } from "@shared/deliveryFacts";
 import { inLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
 import type { MergeReview } from "@shared/mergeReview";
+import { notJoined } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import { activityWords, lastLine } from "../../../tests/helpers/activityWords";
 import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
@@ -471,10 +472,10 @@ describe("the captain's words pass every soft hold", () => {
     const close = world.tasks
       .timeline(TASK)
       .find((event) => event.data?.deliveryFacts && event.text?.startsWith("answered"));
-    expect(close?.text).toBe("answered - its crewmate reported no answer");
+    expect(close?.text).toBe("answered - its helper reported no answer");
     expect(close?.data).toMatchObject({ reported: false });
     expect(recorded(world).facts).toContainEqual(
-      expect.objectContaining({ kind: "answer", text: "Its crewmate reported no answer" }),
+      expect.objectContaining({ kind: "answer", text: "Its helper reported no answer" }),
     );
   });
 
@@ -662,6 +663,43 @@ describe("why the work is done", () => {
     });
   });
 
+  // docs/task-record.md, "Work that is not in the game".
+  it("keeps finished changes nothing joined waiting for the person's word, who may leave them out once", async () => {
+    const world = settleWorld();
+    world.live.pull = { ...merged(PR), merged: false, headSha: HEAD };
+    world.live.work = { dirty: false, unlandedCommits: 2 };
+    expect(world.tasks.leaveOut(TASK)).toMatchObject({ ok: false });
+    await world.done.close(TASK, { why: "finished", evidence: EVIDENCE, captainWords: WORDS });
+    const closed = () => world.tasks.get(TASK) as NonNullable<ReturnType<typeof world.tasks.get>>;
+    expect(closed().status).toBe("done");
+    expect(notJoined(closed())).toBe(true);
+
+    expect(world.tasks.leaveOut(TASK)).toEqual({ ok: true });
+    expect(notJoined(closed())).toBe(false);
+    expect(lastLine(activityWords(world.tasks, TASK, "note", "fr")).english).toBe(
+      "You left these changes out of the game.",
+    );
+    expect(world.tasks.leaveOut(TASK)).toMatchObject({ ok: false });
+  });
+
+  it("asks nothing about finished work whose copy holds no change of its own, or whose change joined", async () => {
+    for (const [work, pull] of [
+      [
+        { dirty: false, unlandedCommits: 0 },
+        { ...merged(PR), merged: false },
+      ],
+      [{ dirty: false, unlandedCommits: 2 }, merged(PR)],
+    ] as const) {
+      const world = settleWorld();
+      world.live.pull = { ...pull, headSha: HEAD };
+      world.live.work = work;
+      await world.done.close(TASK, { why: "finished", evidence: EVIDENCE, captainWords: WORDS });
+      const record = world.tasks.get(TASK);
+      expect(record?.status).toBe("done");
+      expect(record && notJoined(record)).toBe(false);
+    }
+  });
+
   // Intent (INF-17293): the Delivered row reads in the window's language,
   // while the close's own answer, which an agent reads, stays English and the
   // words the first mate wrote stay as written.
@@ -676,13 +714,13 @@ describe("why the work is done", () => {
     const { facts } = recorded(world);
     const english = [
       "2 commits not on the main branch and uncommitted edits, saved",
-      "Release named by the first mate: Version 1.2.3",
+      "Release named by the GM: Version 1.2.3",
     ];
     expect(facts.map((fact) => fact.text)).toEqual(english);
     for (const text of english) expect(closed.text).toContain(text);
     expect(inLanguage("de", () => facts.map(wordedLine))).toEqual([
       "2 Commits nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert",
-      "Vom ersten Offizier genannte Veröffentlichung: Version 1.2.3",
+      "Vom GM genannte Veröffentlichung: Version 1.2.3",
     ]);
   });
 
@@ -825,7 +863,7 @@ describe("guidance its crewmate never took", () => {
           (event) =>
             event.actor === "firstmate" &&
             event.text?.includes(
-              'dropped guidance waiting for its crewmate: "Re-run the meter bench',
+              'dropped guidance waiting for its helper: "Re-run the meter bench',
             ),
         ),
     ).toBe(true);

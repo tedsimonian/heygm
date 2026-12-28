@@ -141,7 +141,7 @@ describe("ModelsSection - slot taglines", () => {
       return group as string;
     };
     expect(hint("premium")).toContain(
-      "Crew never picks this automatically; your first mate&#x27;s Auto may fall back to it after your models for hard and normal tasks.",
+      "Helpers never pick this automatically; your GM&#x27;s Auto may fall back to it after your models for hard and normal tasks.",
     );
     expect(hint("high")).toContain(
       "Plans, research, reproduction, and work without a verified basis",

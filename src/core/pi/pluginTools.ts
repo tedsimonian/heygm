@@ -38,6 +38,7 @@ export function createInstallPluginTool(delegate: InstallPluginDelegate) {
     description: [
       `Add a panel or runbook on the captain's word: from npm (a package, optionally @version), a git address (optionally #tag, branch or commit), a folder on ${HERE.this}, or listed (one people shared, by its listing id).`,
       `When the captain asks to find or build a panel or runbook, search the shared ones first with app_state read ${LISTINGS_READ}, args {"text": "<words>"}, and offer a match before starting work on a new one; never add one they did not ask for.`,
+      "A runbook can also be an Agent Skills folder or a plugin made for another AI tool, given as it is; the host fits it.",
       "The host fetches, pins and checks it; only the captain's consent card adds it.",
       "A panel inside stays inert: add its folder separately for consent. Runbook updates always ask.",
       "Acts only on the captain's own turn.",

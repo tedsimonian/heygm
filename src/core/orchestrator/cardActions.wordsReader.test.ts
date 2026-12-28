@@ -510,7 +510,7 @@ const KINDS: { name: string; reader: Reader; build: () => Promise<Built> }[] = [
       const h = await crewTask("Redesign the settings page");
       h.supervisor.cards.hostCards.raiseHostCard({
         id: "card-app-firstmate",
-        title: "Your first mate paused",
+        title: "Your GM paused",
         meta: "the app",
         body: "<p>Pick one.</p>",
         answeredBy: "firstmate",

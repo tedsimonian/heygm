@@ -94,7 +94,7 @@ export function formatFlagshipError(
  * and why.
  */
 export function seatSiblingLine(to: string, why: string): string {
-  return `Your first mate moved to ${to} - ${why}`;
+  return `Your GM moved to ${to} - ${why}`;
 }
 
 /**
@@ -429,6 +429,9 @@ export class FirstmateSeat {
   /** The last attach found its account paused: the seat waits, as admission's pause does. */
   pausedAtAttach = false;
 
+  /** Whether the first launch's gate is up, as its last read found it. */
+  gateUp: () => boolean = () => false;
+
   /** Why the last session create failed, for the ask that turn had opened. */
   sessionFailure: string | undefined;
 
@@ -437,7 +440,7 @@ export class FirstmateSeat {
     const left = this.localSeat ? undefined : crewOnlyFirstmate(this.options);
     const model = resolveModel(this.options, this.localSeat);
     if (!model) {
-      throw new Error("No signed-in model is available for your first mate.");
+      throw new Error("No signed-in model is available for your GM.");
     }
     if (left) this.leaveCrewOnly(left, model);
     // The flagship binding is a property of this ATTACHMENT: resolved here
@@ -458,7 +461,7 @@ export class FirstmateSeat {
       const flagship = this.options.flagship;
       throw new Error(
         (accountId ? flagship?.ineligibilityReason(accountId) : undefined) ??
-          `${(accountId ? flagship?.labelOf(accountId) : undefined) ?? "That account"} cannot run your first mate.`,
+          `${(accountId ? flagship?.labelOf(accountId) : undefined) ?? "That account"} cannot run your GM.`,
       );
     }
     this.boundAccountId = binding.accountId;
@@ -706,7 +709,12 @@ export class FirstmateSeat {
     this.host.onSessionEvent(
       event.type === "start"
         ? { type: "tool_start", ...call }
-        : { type: "tool_end", ...call, isError: event.isError === true },
+        : {
+            type: "tool_end",
+            ...call,
+            isError: event.isError === true,
+            ...(event.spend ? { spend: event.spend } : {}),
+          },
     );
   }
 
@@ -1071,7 +1079,7 @@ export class FirstmateSeat {
       // One account (Claude has one login ever) is named, never counted.
       const spent =
         providerId && !pause.model && flagship.accountCount(providerId) > 1
-          ? `Your first mate's ${providerName} accounts have used up their allowance (${summary}).`
+          ? `Your GM's ${providerName} accounts have used up their allowance (${summary}).`
           : flagship.pauseSentence(accountId, pause);
       const checked = `${this.allowanceCheckWords(accountId)}${
         this.offersAttempt(accountId, pause)
@@ -1081,33 +1089,33 @@ export class FirstmateSeat {
       const resets = this.savedResetsWords(accountId, providerName);
       const offer = flagship.creditsOffer(accountId);
       if (offer)
-        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
+        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your GM and helpers wait until then unless you keep going on credits.${checked}${resets}`;
       if (pause.model)
         return moveTo
           ? `${spent} ${m.cardModelCreditsOthers()}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`
           : `${spent} ${m.cardModelCreditsWaits()}${checked}`;
       return moveTo
-        ? `${spent} Your messages are kept.${checked}${resets} Move your first mate to ${moveTo} until then?`
-        : `No connected account has allowance left for your first mate right now${
+        ? `${spent} Your messages are kept.${checked}${resets} Move your GM to ${moveTo} until then?`
+        : `No connected account has allowance left for your GM right now${
             summary ? ` (${summary})` : ""
           }. Your messages are kept. It will resume when one resets.${checked}${resets}`;
     }
     if (pause.class === "unavailable" && !moveTo) {
-      return "Your first mate's account was disconnected and no other account can serve it. Connect an account to continue.";
+      return "Your GM's account was disconnected and no other account can serve it. Connect an account to continue.";
     }
     const said =
       pause.class === "refused"
-        ? `${providerName} is not answering your first mate right now, and your messages are kept. If something on your ${providerName} account needed fixing, such as billing, fix it there first.`
+        ? `${providerName} is not answering your GM right now, and your messages are kept. If something on your ${providerName} account needed fixing, such as billing, fix it there first.`
         : `${flagship.pauseSentence(accountId, pause)} Your messages are kept.`;
-    if (moveTo) return `${said} Move your first mate to ${moveTo} in the meantime?`;
+    if (moveTo) return `${said} Move your GM to ${moveTo} in the meantime?`;
     if (pause.class === "refused") return `${said} Then choose Try ${providerName} again.`;
     if (pause.class === "signed_out") {
       const access = flagship.accessOf(accountId);
       return access
         ? `${said} ${CLAUDE_ACCESS_RENEW_WORDS[access]}`
-        : `${said} Your first mate picks them up once you sign in.`;
+        : `${said} Your GM picks them up once you sign in.`;
     }
-    return `${said} Your first mate picks them up once it can run.`;
+    return `${said} Your GM picks them up once it can run.`;
   }
 
   /**
@@ -1170,7 +1178,7 @@ export class FirstmateSeat {
     flagship.record("serves-again", paused.accountId, [`${label}: no longer ${paused.class}`]);
     this.options.broadcastEvent({
       type: "firstmate_note",
-      text: `Your first mate is answering again on ${label}.`,
+      text: `Your GM is answering again on ${label}.`,
     });
   }
 
@@ -1508,10 +1516,13 @@ export class FirstmateSeat {
     if (isAuthFailureMessage(message) || message.includes("No signed-in model")) {
       const account = this.seatAccount();
       const access = account ? this.options.flagship?.accessOf(account) : undefined;
+      const body = this.signInCardBody();
+      // Nobody signed in yet: the first launch's gate asks for that, and a card would cover it.
+      if (body === FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS && this.gateUp()) return;
       this.options.supervisor.cards.hostCards.addAuthDecisionCard(
         FIRSTMATE_SIGN_IN_CARD_ID,
         "firstmate",
-        this.signInCardBody(),
+        body,
         { ...(account ? { account } : {}), ...(access ? { access } : {}) },
       );
       return;
@@ -1556,15 +1567,15 @@ export class FirstmateSeat {
           ? flagship.labelOf(account)
           : undefined;
       const connection = label ? `${label}, your custom connection` : "its custom connection";
-      return `Your first mate could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
+      return `Your GM could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
     }
     // Claude access set up for Claude Code is renewed where the person
     // renews it for Claude Code, never with a sign-in here.
     const access = account ? flagship?.accessOf(account) : undefined;
-    if (access) return claudeAccessRefusedText("Your first mate", access);
+    if (access) return claudeAccessRefusedText("Your GM", access);
     const name = provider ? catalogEntry(provider)?.name : undefined;
     return name
-      ? `Your first mate could not reach ${name}, which needs you to sign in again.`
+      ? `Your GM could not reach ${name}, which needs you to sign in again.`
       : FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS;
   }
 

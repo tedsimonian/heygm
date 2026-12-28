@@ -129,7 +129,7 @@ export function joinAtRefusalWords(
 ): string {
   switch (refused) {
     case "not-an-address":
-      return `That is not an address to reach a ${COMPUTER.one} at, such as kun@studio, with a port from 1 to 65535 or none.`;
+      return `That is not an address to reach a ${COMPUTER.one} at, such as you@studio, with a port from 1 to 65535 or none.`;
     case "not-open":
       return `HeyGM is not open on ${address}. Open it there, then try again.`;
     case "too-old":
@@ -137,11 +137,11 @@ export function joinAtRefusalWords(
     case "no-curl":
       return `${address} has no curl, which ${HERE.this} asks HeyGM there for a link with. Install curl there, then try again.`;
     case "controls":
-      return `HeyGM on ${address} controls your first mate on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
+      return `HeyGM on ${address} controls your GM on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
     case "no-link":
       return `HeyGM on ${address} made no link. Make one there, in Settings → Devices, and paste it instead.`;
     case "self":
-      return `${address} is ${HERE.this}. Type the address of the ${COMPUTER.one} your first mate is on.`;
+      return `${address} is ${HERE.this}. Type the address of the ${COMPUTER.one} your GM is on.`;
     case "password-off":
       return `${address} did not accept your SSH key, and does not take a password. Let your SSH key in there, then try again.`;
     case "key-not-taken":
@@ -154,9 +154,9 @@ export function joinAtRefusalWords(
 }
 
 /**
- * Set up from your first mate's computer, at this app's first launch
+ * Set up from your GM's computer, at this app's first launch
  * (docs/view.md, "Joining"; design skill `components/devices/JoinAnotherMac`,
- * "Set up from your first mate's computer"): what the person types or
+ * "Set up from your GM's computer"): what the person types or
  * compares on their first mate's computer to add this one by its address,
  * read here without an administrator. `offered` is false on a system the
  * address way cannot set up (a Windows PC, or Linux on an unsupported chip),

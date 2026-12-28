@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "one-button-installs",
+      "kind": "feature",
+      "area": "other",
+      "title": "Installs show one button, one line and one bar",
+      "body": "The first screen now asks one thing at a time: sign in to Claude, or press Set up Claude and watch the bar fill until it is ready. Other AIs and other computers wait one press away. Settings has one Add an AI button, a new HeyGM version shows as a word in the top bar, and Git for Windows installs in a HeyGM window with the same bar.",
+      "picture": {
+        "dark": "one-button-installs-dark.webp",
+        "light": "one-button-installs-light.webp",
+        "alt": "The first screen while Claude Code installs: the GM's console, the words Installing Claude Code, step 1 of 2, and a bar of blocks that is part full"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

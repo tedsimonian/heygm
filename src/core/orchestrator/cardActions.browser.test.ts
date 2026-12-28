@@ -442,7 +442,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ).toEqual(["captain"]);
     expect(h.events).toContainEqual({
       type: "firstmate_note",
-      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when HeyGM quit, so its crewmate is told to open the site again and ask you anew.`,
+      text: `The card's browser for "Help me book a flight to Lisbon" had stopped when HeyGM quit, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });
@@ -476,7 +476,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     );
     expect(h.events).toContainEqual({
       type: "firstmate_note",
-      text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its crewmate is told to open the site again and ask you anew.`,
+      text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });
@@ -525,7 +525,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     // The feed no longer says the browser is still paused for him.
     expect(h.events).toContainEqual({
       type: "firstmate_note",
-      text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its crewmate is told to open the site again and ask you anew.`,
+      text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
     expect(

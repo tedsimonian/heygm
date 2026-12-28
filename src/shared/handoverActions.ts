@@ -56,7 +56,7 @@ function workComputer(current: unknown, deviceId: unknown): { device: DeviceView
     throw new Error(`${label} controls the first mate and runs no work, so this does not apply.`);
   if (device.removal) throw new Error(`${label} is being removed.`);
   if (runsForAnotherFirstmate(device.ssh))
-    throw new Error(`${label} runs work for another first mate now, so only Remove applies.`);
+    throw new Error(`${label} runs work for another GM now, so only Remove applies.`);
   return { device, label };
 }
 
@@ -137,25 +137,25 @@ export const handoverLines = {
     change: null,
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your first mate shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
+    line: `Offer to move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your GM shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
     alwaysTrail: true,
     toRequest: () => [],
     readValue: devicesValue,
-    done: () => "offered to move the first mate",
+    done: () => "offered to move the GM",
     offer: (v, c) => {
       const { device, label } = workComputer(c, v.deviceId);
       if (device.inReach !== true)
-        throw new Error(`${label} is out of reach, so the first mate cannot move there now.`);
+        throw new Error(`${label} is out of reach, so the GM cannot move there now.`);
       if (device.otherVersion)
         throw new Error(`${label} runs another version of HeyGM. Update it first.`);
-      if (!offersHomeMove(device)) throw new Error(`${label} cannot take the first mate now.`);
+      if (!offersHomeMove(device)) throw new Error(`${label} cannot take the GM now.`);
       return deviceCard(
         "app-home-move",
         device,
-        `Move your first mate to ${label}?`,
+        `Move your GM to ${label}?`,
         [
-          `Your first mate and its record would then run on ${label}. ${HOME.The} would still control your first mate and keep a copy, so it could run it again.`,
-          `Turning on Runs your first mate on its row shows what differs after the move first. Only your Move now starts it.`,
+          `Your GM and its record would then run on ${label}. ${HOME.The} would still control your GM and keep a copy, so it could run it again.`,
+          `Turning on Runs your GM on its row shows what differs after the move first. Only your Move now starts it.`,
         ],
         true,
       );
@@ -169,7 +169,7 @@ export const handoverLines = {
     change: "inf:standby:name",
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the captain asks: app_change puts up one card, and only the captain's press on it, or on that ${COMPUTER.one}'s Can run your first mate in Settings → Devices, starts it. copy-stop stops one. Name it by its id from app_state.`,
+    line: `Offer to keep a live copy of your record on a ${COMPUTER.one} that runs work, so it can take over if ${HERE.this} is lost, when the captain asks: app_change puts up one card, and only the captain's press on it, or on that ${COMPUTER.one}'s Can run your GM in Settings → Devices, starts it. copy-stop stops one. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId, true],
     readValue: devicesValue,
     // Stopping a copy is copy-stop's own line.
@@ -249,16 +249,16 @@ export const handoverLines = {
       const other = (c as StandbyViews).twoHomes;
       return other ? { twoHomes: { name: other.name } } : {};
     },
-    done: () => "offered to keep one of two first mates",
+    done: () => "offered to keep one of two GMs",
     offer: (_v, c) => {
       const other = (c as StandbyViews).twoHomes;
-      if (!other) throw new Error("Only one first mate answers, so there is nothing to keep.");
+      if (!other) throw new Error("Only one GM answers, so there is nothing to keep.");
       return {
         cardId: "app-keep-home",
-        title: "Keep one of your two first mates",
+        title: "Keep one of your two GMs",
         paragraphs: [
-          `The first mate on ${other.name} answers with this first mate's number too, so acts that cannot be undone wait until you keep one.`,
-          "Settings → Devices asks which one to keep. The other stops running your first mate and keeps a copy.",
+          `The GM on ${other.name} answers with this GM's number too, so acts that cannot be undone wait until you keep one.`,
+          "Settings → Devices asks which one to keep. The other stops running your GM and keeps a copy.",
         ],
         label: "Open Devices",
         decline: "Not now",

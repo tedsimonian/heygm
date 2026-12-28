@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { firstMateSearchRows } from "./firstMateSearchRows";
 
 // The approved plan for outside request #341: a kept first mate that turned off this computer's
-// Can control your first mate is listed "with no way to switch to it" (docs/view.md, "Whether each answers").
+// Can control your GM is listed "with no way to switch to it" (docs/view.md, "Whether each answers").
 describe("command search's first mates", () => {
   it("refuses showing a first mate that cannot be controlled from here, and says why", () => {
     const view: FirstMatesView = {

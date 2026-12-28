@@ -1,11 +1,17 @@
 import type { DeviceInvite, DeviceInviteRequest, DeviceView } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
 import { ADDRESSES, AIR, openDevices, refusedAs, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
+
+// No store lists the phone app yet; its step is kept ready for the day one does.
+vi.mock("@shared/sitePages", async (original) => ({
+  ...(await original<typeof import("@shared/sitePages")>()),
+  PHONE_APPS_LISTED: true,
+}));
 
 /**
  * The first mate's Connect your phone card in Settings -> Devices

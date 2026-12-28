@@ -1,3 +1,4 @@
+import { escapeHtml } from "@shared/cardBodyMarkup";
 import { type Card, cardWord } from "@shared/cards";
 import {
   type CostLimit,
@@ -9,6 +10,7 @@ import {
   raisedLimit,
 } from "@shared/costLimit";
 import { overridePasses } from "@shared/holds";
+import * as m from "@shared/i18n/messages.generated";
 import { said } from "@shared/i18n/said";
 import type { CostHold, CostLimitStore } from "../storage/costLimitStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -29,6 +31,21 @@ export type CostLimitFacts = {
 
 /** The captain's answer on a hold's card. */
 export type CostAnswer = "allow" | "lift" | "stop";
+
+/** A limit that was passed: whose it is, and the open task held for it. */
+type PassedLimit = {
+  held: TaskRecord;
+  /** The task the limit and the spending are counted for: the held one, or a closed task above it. */
+  budget: TaskRecord;
+  limit: number;
+  spent: number;
+  unpriced: number;
+};
+
+/** Whether the captain's words passed the limit on this task's current version. */
+function overrides(record: TaskRecord): boolean {
+  return overridePasses(record.delivery, "cost-limit", record.delivery?.headSha);
+}
 
 /** What the cost limits reach of the supervisor beyond its options. */
 export type CostLimitsHost = {
@@ -52,7 +69,9 @@ export type CostLimitsHost = {
  * The per-task cost limit (docs/usage.md, "The cost limit"; INF-3112's
  * plan). Each recorded response checks the task and every task above it:
  * the outermost one whose family - it and everything under it - has spent
- * its limit is held (the `cost-limit` soft hold). Its crewmates stop at a
+ * its limit is held (the `cost-limit` soft hold). A closed task above still
+ * counts, such as a plan closed once it was approved, whose rounds run under
+ * it: its open work is held in its place, since a closed task takes no answer. Its crewmates stop at a
  * safe point, nothing new starts on its family's lanes, and one host card
  * asks the captain: Allow more, No limit for this task, or Stop here. The
  * captain's words, declared as an override, pass it too.
@@ -84,7 +103,7 @@ export class CostLimits {
     const store = this.options.costLimits?.store;
     if (!store) return undefined;
     for (const record of this.chain(taskId)) {
-      // A closed task holds nothing: its parts carry on under their own limits.
+      // A closed task takes no answer: the open work under it holds in its place (`passed`).
       const hold = TaskService.isClosed(record) ? undefined : store.hold(record.id);
       if (hold) return hold;
     }
@@ -99,26 +118,44 @@ export class CostLimits {
   recorded(taskId: string): void {
     const facts = this.options.costLimits;
     if (!facts) return;
-    const chain = this.chain(taskId);
     const standing = this.heldBy(taskId);
     if (standing) {
       this.stopFamily(standing.taskId);
       return;
     }
-    for (const record of [...chain].reverse()) {
-      if (TaskService.isClosed(record)) continue;
-      const limit = this.limitFor(record);
-      const usd = limit ? limitUsd(limit.limit) : null;
-      if (usd === null) continue;
-      if (overridePasses(record.delivery, "cost-limit", record.delivery?.headSha)) continue;
-      const spent = facts.store.familySpend(record.id);
-      if (spent.usd < usd) continue;
-      this.hold(record, usd, spent.usd, spent.unpriced);
-      return;
-    }
+    const passed = this.passed(taskId);
+    if (passed) this.hold(passed);
   }
 
-  private hold(record: TaskRecord, limit: number, spent: number, unpriced: number): void {
+  /** The outermost limit this task's spending passed, or undefined while it passed none. */
+  private passed(taskId: string): PassedLimit | undefined {
+    const facts = this.options.costLimits;
+    if (!facts) return undefined;
+    const chain = this.chain(taskId).reverse();
+    for (const [at, budget] of chain.entries()) {
+      const held = chain.slice(at).find((record) => !TaskService.isClosed(record));
+      if (!held) return undefined;
+      const limit = limitUsd(this.limitFor(budget)?.limit ?? { none: true });
+      if (limit === null) continue;
+      if ([budget, held].some(overrides)) continue;
+      // The captain's No limit on the open work answers for the closed task above it too.
+      const own = facts.store.taskLimit(held.id);
+      if (held !== budget && own?.taskId === held.id && limitUsd(own.limit) === null) continue;
+      const spent = facts.store.familySpend(budget.id);
+      if (spent.usd < limit) continue;
+      return { held, budget, limit, spent: spent.usd, unpriced: spent.unpriced };
+    }
+    return undefined;
+  }
+
+  /** The closed task whose limit this open one stands held for, or the task itself. */
+  private budgetOf(record: TaskRecord): TaskRecord {
+    const passed = this.passed(record.id);
+    return passed?.held.id === record.id ? passed.budget : record;
+  }
+
+  private hold(passed: PassedLimit): void {
+    const { held: record, limit, spent } = passed;
     const store = this.options.costLimits?.store;
     if (!store) return;
     const now = this.host.now();
@@ -129,7 +166,7 @@ export class CostLimits {
       { news: true, feed: true, data: { costHold: { limitUsd: limit, spentUsd: spent } } },
     );
     this.stopFamily(record.id);
-    const card = this.card(record, limit, spent, unpriced, now);
+    const card = this.card(passed, now);
     this.host.raiseCard(card);
     this.options.tasks.capture.recordCardRaised(record.id, {
       cardId: card.id,
@@ -151,14 +188,8 @@ export class CostLimits {
     return limitUsd(inherited) ?? limit;
   }
 
-  private card(
-    record: TaskRecord,
-    limit: number,
-    spent: number,
-    unpriced: number,
-    now: number,
-  ): Card {
-    const step = this.step(record, limit);
+  private card({ held: record, budget, limit, spent, unpriced }: PassedLimit, now: number): Card {
+    const step = this.step(budget, limit);
     const next = raisedLimit(limit, step, spent);
     const source = this.limitFor(record)?.source ?? "app";
     const setAt =
@@ -172,8 +203,24 @@ export class CostLimits {
     const hasParts = this.options.tasks.graph.children(record.id).length > 0;
     const counted = hasParts ? "This task and the work under it have" : "This task has";
     const stopped = record.assignee
-      ? "Its crewmate stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
+      ? "Your helper stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
       : "Work under this task stops at a safe point, and nothing new starts until you answer.";
+    const passed =
+      budget === record
+        ? [
+            `<p>${counted} spent about ${formatUsd(spent)}, past ${setAt}, ${formatUsd(limit)}. ${stopped}</p>`,
+          ]
+        : [
+            "<p>",
+            m.cardCostClosedTask({
+              task: escapeHtml(budget.title),
+              spent: formatUsd(spent),
+              limit: formatUsd(limit),
+            }),
+            "</p><p>",
+            stopped,
+            "</p>",
+          ];
     return {
       id: costCardId(record.id),
       taskId: record.id,
@@ -182,8 +229,8 @@ export class CostLimits {
       title: costHoldTitle(record.title, limit),
       meta: "",
       body: [
-        `<p>${counted} spent about ${formatUsd(spent)}, past ${setAt}, ${formatUsd(limit)}. ${stopped}</p>`,
-        `<p>Allow ${formatUsd(step)} more lets it go on until ${formatUsd(next)}. No limit for this task lets it finish without asking again. Stop here moves it to the backlog with its work kept. To set another amount, reply here.</p>`,
+        ...passed,
+        `<p>Allow ${formatUsd(step)} more lets it go on until ${formatUsd(next)}. No limit for this task lets it finish without asking again. Stop here sets it aside for later with its work kept. To set another amount, reply here.</p>`,
         `<p class="inf-muted">The amount is the estimate Settings → Usage shows, at the models' listed prices, not your bill. Some models report their cost only when a turn ends, so a task can pass its limit by up to one turn.${unpriced > 0 ? ` ${unpriced === 1 ? "One response" : `${unpriced} responses`} could not be priced and ${unpriced === 1 ? "adds" : "add"} nothing here.` : ""}</p>`,
       ].join(""),
       // A reply goes to the first mate, which can set another amount or
@@ -216,8 +263,9 @@ export class CostLimits {
   }
 
   /**
-   * The captain's click on a hold's card. Allow more raises this task's own
-   * limit by one step past what it spent; No limit sets none on it; Stop
+   * The captain's click on a hold's card. Allow more raises the passed
+   * limit, this task's own or the closed task's it is held for, by one step
+   * past what was spent; No limit sets none on it; Stop
    * here moves every started task of its family to the backlog with its
    * work kept. Each lifts the hold, and the family's lanes carry on.
    */
@@ -233,8 +281,9 @@ export class CostLimits {
         this.release(record.id);
         return;
       }
-      const spent = facts.store.familySpend(taskId).usd;
-      const next = raisedLimit(limit, this.step(record, limit), spent);
+      const budget = this.budgetOf(record);
+      const spent = facts.store.familySpend(budget.id).usd;
+      const next = raisedLimit(limit, this.step(budget, limit), spent);
       this.setTaskLimit(taskId, { usd: next });
       return;
     }
@@ -263,15 +312,20 @@ export class CostLimits {
   /**
    * Sets one task's own limit, on the captain's click or their words
    * (`update_task cost_limit`): a hold it no longer passes is lifted, and
-   * its family carries on. Null lets the task follow the nearest answer
+   * its family carries on. An amount for work held for a closed task above
+   * it sets that task's limit, the one its card names. Null lets the task follow the nearest answer
    * above it, then its project's or the app's limit again.
    */
   setTaskLimit(taskId: string, limit: CostLimit | null): void {
     const facts = this.options.costLimits;
     const record = this.options.tasks.get(taskId);
     if (!facts || !record) return;
-    facts.store.setLimit("task", taskId, limit, this.host.now());
-    const usd = limitUsd(this.limitFor(record)?.limit ?? { none: true });
+    const budget =
+      limit && limitUsd(limit) !== null && facts.store.hold(taskId)
+        ? this.budgetOf(record)
+        : record;
+    facts.store.setLimit("task", budget.id, limit, this.host.now());
+    const usd = limitUsd(this.limitFor(budget)?.limit ?? { none: true });
     const words =
       limit === null
         ? said("recordNoteCrewCostLimitFollows")
@@ -280,12 +334,11 @@ export class CostLimits {
           : said("recordNoteCrewCostLimitNow", { limit: formatUsd(usd) });
     this.options.tasks.note(taskId, words, { news: true });
     // An answer above a part also changes the limit beneath an already raised card.
-    for (const member of this.family(taskId)) {
-      const hold = facts.store.hold(member.id);
-      if (!hold) continue;
+    for (const member of this.family(budget.id)) {
+      if (!facts.store.hold(member.id)) continue;
       const effective = limitUsd(this.limitFor(member)?.limit ?? { none: true });
-      if (effective === null || facts.store.familySpend(member.id).usd < effective)
-        this.release(member.id);
+      const clears = effective === null || facts.store.familySpend(member.id).usd < effective;
+      if (clears && this.budgetOf(member) === member) this.release(member.id);
     }
   }
 

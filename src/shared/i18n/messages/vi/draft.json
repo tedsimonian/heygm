@@ -7,7 +7,7 @@
   "draftOnlyMissing": "Máy chủ không tìm thấy bản nháp.",
   "draftOnlyMoved": "Phiên bản đã thay đổi trong khi gửi yêu cầu. Người rà soát có thể thấy phiên bản mới hơn. Việc gộp chưa được phê duyệt.",
   "draftOnlyNotSent": "Bản nháp đã thay đổi hoặc không thể kiểm tra. Ứng dụng chưa gửi yêu cầu.",
-  "draftOnlyOfferEnded": "Lựa chọn này không còn khớp với bản nháp chờ gửi. Đội có thể hiển thị thẻ mới sau khi kiểm tra yêu cầu hiện tại.",
+  "draftOnlyOfferEnded": "Lựa chọn này không còn khớp với bản nháp chờ gửi. Các trợ thủ có thể hiển thị thẻ mới sau khi kiểm tra yêu cầu hiện tại.",
   "draftOnlyRecipientsUnknown": "Máy chủ không cho biết ai sẽ nhận yêu cầu.",
   "draftOnlyRefused": "Máy chủ từ chối yêu cầu gửi bản nháp để xét duyệt.",
   "draftOnlySignIn": "Máy chủ không chấp nhận thông tin đăng nhập. Bản nháp chưa được gửi để xét duyệt.",

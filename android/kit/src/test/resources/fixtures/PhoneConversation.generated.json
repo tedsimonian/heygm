@@ -251,9 +251,9 @@
         },
         {
           "id": "app-decline",
-          "label": "Decline",
+          "label": "Other choices",
           "labelSaid": {
-            "m": "cardDecline"
+            "m": "cardNewChoices"
           },
           "variant": "ghost",
           "declines": true
@@ -269,7 +269,7 @@
       "corner": {
         "icon": "minus",
         "label": "Put aside",
-        "restWords": "Put aside · still waits on you; Decline ends it",
+        "restWords": "Put aside · still waits on you",
         "operation": "aside"
       },
       "currentUpdateId": "00000000-0000-4000-8000-000000000003",
@@ -298,9 +298,9 @@
         },
         {
           "id": "app-decline",
-          "label": "Decline",
+          "label": "Other choices",
           "labelSaid": {
-            "m": "cardDecline"
+            "m": "cardNewChoices"
           },
           "variant": "ghost",
           "declines": true
@@ -314,7 +314,7 @@
       "corner": {
         "icon": "minus",
         "label": "Put aside",
-        "restWords": "Put aside · still waits on you; Decline ends it",
+        "restWords": "Put aside · still waits on you",
         "operation": "aside"
       },
       "currentUpdateId": "00000000-0000-4000-8000-000000000006",
@@ -373,7 +373,7 @@
         "takenBack": true,
         "you": "chart the open tasks",
         "reply": {
-          "text": "Reverted before your first mate read it",
+          "text": "Reverted before your GM read it",
           "eligibility": "completed",
           "withdrawn": true
         }
@@ -396,7 +396,7 @@
           "kind": "message",
           "you": "chart the open tasks",
           "reply": {
-            "text": "Reverted before your first mate read it",
+            "text": "Reverted before your GM read it",
             "eligibility": "completed",
             "withdrawn": true
           },
@@ -595,9 +595,9 @@
             },
             {
               "id": "app-decline",
-              "label": "Decline",
+              "label": "Other choices",
               "labelSaid": {
-                "m": "cardDecline"
+                "m": "cardNewChoices"
               },
               "variant": "ghost",
               "declines": true
@@ -613,7 +613,7 @@
           "corner": {
             "icon": "minus",
             "label": "Put aside",
-            "restWords": "Put aside · still waits on you; Decline ends it",
+            "restWords": "Put aside · still waits on you",
             "operation": "aside"
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000003",
@@ -829,9 +829,9 @@
             },
             {
               "id": "app-decline",
-              "label": "Decline",
+              "label": "Other choices",
               "labelSaid": {
-                "m": "cardDecline"
+                "m": "cardNewChoices"
               },
               "variant": "ghost",
               "declines": true
@@ -847,7 +847,7 @@
           "corner": {
             "icon": "minus",
             "label": "Put aside",
-            "restWords": "Put aside · still waits on you; Decline ends it",
+            "restWords": "Put aside · still waits on you",
             "operation": "aside"
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000003",

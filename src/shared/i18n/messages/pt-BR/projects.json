@@ -26,9 +26,9 @@
   "projectsMoveApply": "Aplicar mudança",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Seu imediato pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.",
-    "many": "Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.",
-    "other": "Seu imediato pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”."
+    "one": "Seu GM pede para mover este repositório. Nada muda até você clicar em “Aplicar mudança”.",
+    "many": "Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”.",
+    "other": "Seu GM pede para mover estes repositórios. Nada muda até você clicar em “Aplicar mudança”."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -106,7 +106,7 @@
   "projectsPickerSelectShown": "Escolher todos os mostrados",
   "projectsPickerSelected": "Projetos escolhidos",
   "projectsSetupBatchAdd": "Adicionar projetos",
-  "projectsSetupBatchLead": "Seu imediato pede para adicionar estes projetos. Desmarque os que quiser pular ou abra uma linha para mudar as configurações. Nada muda até você clicar em “Adicionar projetos”.",
+  "projectsSetupBatchLead": "Seu GM pede para adicionar estes projetos. Desmarque os que quiser pular ou abra uma linha para mudar as configurações. Nada muda até você clicar em “Adicionar projetos”.",
   "projectsSetupBatchListLegend": "Projetos para adicionar",
   "projectsSetupBatchSuggested": "Sugerido",
   "projectsSetupBatchTitle": {
@@ -115,12 +115,12 @@
     "many": "Adicionar {count} projetos?",
     "other": "Adicionar {count} projetos?"
   },
-  "projectsSetupBatchWork": "Assim que forem adicionados, seu imediato inicia este trabalho: {work}",
+  "projectsSetupBatchWork": "Assim que forem adicionados, seu GM inicia este trabalho: {work}",
   "projectsSetupDeliveryDirectPr": "Solicitações de pull",
   "projectsSetupDeliveryLocalOnly": "Mesclagem local",
   "projectsSetupDeliveryQueuePr": "Solicitações de pull em lote",
-  "projectsSetupFolderElsewhere": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em {computer} continua como está e não recebe nada do trabalho da tripulação.",
-  "projectsSetupFolderElsewherePlain": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em {computer} fica como está e não recebe nada do trabalho da tripulação.",
+  "projectsSetupFolderElsewhere": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em {computer} continua como está e não recebe nada do trabalho dos ajudantes.",
+  "projectsSetupFolderElsewherePlain": "Adicioná-lo copia a pasta de {computer} para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em {computer} fica como está e não recebe nada do trabalho dos ajudantes.",
   "projectsSetupFolderOrigin": "A origin dele, {address}, é uma pasta em {computer}, então a cópia a mantém como o remoto {remote} e começa com Mesclagem local.",
   "projectsSetupLeftFolder": "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.",
   "projectsSetupPanels": {
@@ -135,8 +135,8 @@
     "many": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais.",
     "other": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais."
   },
-  "projectsSetupWorkLead": "“Iniciar” adiciona {name} aos seus projetos e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
-  "projectsSetupWorkLeadInto": "“Iniciar” adiciona o repositório {name} a {project} (chave {key}) e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
+  "projectsSetupWorkLead": "“Iniciar” adiciona {name} aos seus projetos e um ajudante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
+  "projectsSetupWorkLeadInto": "“Iniciar” adiciona o repositório {name} a {project} (chave {key}) e um ajudante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
   "projectsSetupWorkStart": "Iniciar",
   "projectsSetupWorkSuggested": "Configurações sugeridas · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} em um clone de {name}?",

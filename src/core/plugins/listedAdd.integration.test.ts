@@ -49,7 +49,7 @@ describe("adding by a listing", () => {
       expect(panel?.body).not.toContain("will follow its guidance");
       const runbook = await card("standup-notes");
       expect(runbook?.body).toContain("Listed in Community as standup-notes, version 2.0.0");
-      expect(runbook?.body).toContain("Your first mate and crew will follow its guidance.");
+      expect(runbook?.body).toContain("Your GM and helpers will follow its guidance.");
       expect(h.feed()).toEqual([
         'added "Token watch", a panel by ana-r',
         'added "Standup notes", a runbook by ana-r',

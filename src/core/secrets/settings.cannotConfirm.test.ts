@@ -292,7 +292,7 @@ describe("Secrets on a computer that cannot confirm the person and has no approv
       environment: "",
     });
     expect(refused.message).toBe(
-      "This computer cannot confirm it is you, so no crewmate could use a new secret. Nothing was kept.",
+      "This computer cannot confirm it is you, so no helper could use a new secret. Nothing was kept.",
     );
     expect(refused.entries.map((entry) => entry.label)).toEqual(["Website deployment"]);
     const replaced = await f.settings.put({
@@ -544,7 +544,7 @@ describe("Secrets on a computer that cannot confirm the person, with an approvin
   });
 
   // INF-9920's approved plan: "A computer approves secret uses only while it
-  // can control." A Mac whose Can control your first mate is off keeps its key,
+  // can control." A Mac whose Can control your GM is off keeps its key,
   // but its window is refused, so the card never sends the person there.
   it("leaves out a Mac whose control is off, and reads nowhere when it was the only one", async () => {
     const f = fixture();

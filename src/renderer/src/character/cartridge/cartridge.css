@@ -1,0 +1,17 @@
+/* The GM's console and the cartridges' names on the dark mat (./table.ts,
+   ./CartridgeGm.tsx). The mat is dark in every theme, so its words are light
+   in every theme. */
+.fm-cartridge-gm {
+  display: block;
+  /* Centred on the scene's middle, where its holder stands with no size of its own. */
+  position: absolute;
+  /* CrewStage's loop writes where the table has it. */
+  translate: 0 var(--crew-console-y, 0);
+}
+/* Names are placed from the scene's corner, and the farthest lie beyond its square. */
+[data-crew-formation] .fm-crew-model-names {
+  inset: 0 auto auto 0; /* physical: the painter writes left-based coordinates */
+  width: 0;
+  height: 0;
+  contain: layout;
+}

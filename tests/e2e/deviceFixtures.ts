@@ -125,7 +125,7 @@ export function reachDot(row: Locator): Locator {
 /**
  * One of a computer's switches under What it can do (design skill
  * components/devices/DevicesTab, "What a computer can do"): `control`,
- * `work`, `run` (Can run your first mate) or `runs` (Runs your first mate).
+ * `work`, `run` (Can run your GM) or `runs` (Runs your GM).
  * The home's own row is `this`. The row must be drawn; `selectDevice` draws it.
  */
 export function abilitySwitch(page: Page, id: string, role: FirstMateRole): Locator {

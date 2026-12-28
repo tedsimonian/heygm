@@ -29,11 +29,11 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Always use | 항상 사용 | The model setting that skips levels |
 | Appearance | 모양 | As macOS's Korean System Settings names it |
 | Approves secret uses (switch) | 비밀 정보 사용 승인 | The computer's Settings → Devices should show the same words. |
-| Ask first | 먼저 묻기 | a Crew actions mode |
+| Ask first | 먼저 묻기 | a Helper actions mode |
 | Asks you (the other choice of that setting) | “매번 물어봄” | |
 | assessment (a repair's) | 평가 |  |
 | audit log / audit event | 감사 로그 / 감사 이벤트 | What HeyGM sends an organization's collector about what the crew did. |
-| Automatic review | 자동 검토 | a Crew actions mode |
+| Automatic review | 자동 검토 | a Helper actions mode |
 | Automation | 자동화 | |
 | autonomy | (not used) | 알아서 병합 / 먼저 물어봄 instead |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS 프로필 | As AWS's Korean docs name it; 프로파일 stays the Mac configuration profile. |
@@ -45,7 +45,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | branch | 분기 | GitHub's Korean docs say 분기; the main branch is 기본 분기 |
 | bring up to date | 최신 상태로 맞추다 | Replaces rebase and conflict; "conflicts with newer work" is 더 새로운 작업과 겹쳐요 |
 | budget (an account's spending budget) | 예산, 지출 예산 | An amount in US dollars per day, week or month; the menu item and command say 지출 예산. Kept apart from 사용 한도 (a plan's allowance). |
-| builder (the crewmate whose change a review reads) | 빌더 | The crewmate whose change a review reads; 빌더의 제공자. |
+| builder (the helper whose change a review reads) | 빌더 | The helper whose change a review reads; 빌더의 제공자. |
 | built in place | 그 자리에서 만듦 | |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 캐시 표시 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 캘린더, 드라이브, 문서, 스프레드시트 | Google's own Korean names; Gmail stays Gmail. |
@@ -53,7 +53,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | call (one request an integration action sends) | 호출 | "호출을 중지". |
 | Can run your first mate, Runs your first mate (a computer's switches) | 일등항해사를 실행할 수 있음; 일등항해사를 실행 중 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 옮기기 취소 | The record's button while the move waits. |
-| captain | 선장, 선장님 | 선장님 when addressed in a sentence, 선장 in a label or the feed |
 | card | 카드 | |
 | certificate | 인증서 | An organization CA certificate in the custom API form |
 | Chat (card button) | 채팅 | Pages name it as the button shows. |
@@ -71,13 +70,9 @@ Particles after a filled value are avoided by word order, or written in the pair
 | concept / finding | 개념 / 발견 | As the card references already say |
 | configuration profile (Mac) | 구성 프로파일 | As the app's Set by your organization rows name it. |
 | connection file | 연결 파일 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | 대화 | Replaces session and transcript; "The crewmate's session" is 선원의 대화 |
+| conversation | 대화 | Replaces session and transcript; "The helper's session" is 선원의 대화 |
 | credits (a provider's, paid past the allowance) | 크레딧 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | 크레딧 | The same word as a provider's credits; 종량제 크레딧 where the pay-per-use sense matters. |
-| crew | 선원들 | The first mate's helpers as a group |
-| Crew actions | 선원들의 동작 | Settings → General's setting |
-| Crew use (a secret's label for Always allowed or Asks you) | 선원들의 사용 | |
-| crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
 | critique (a plan's) | 비평 |  |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
@@ -110,30 +105,33 @@ Particles after a filled value are avoided by word order, or written in the pair
 | file (to the backlog) | 백로그에 등록 | "Why it was filed" is 등록한 이유 |
 | file picker (the computer's own) | 파일 선택 창 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | 지문 |  |
-| first mate | 일등항해사 | The ship's second-in-command, a common noun; the thread's short author tag is 항해사 |
 | fold (where an iPhone Duo folds) | 접히는 부분 | |
 | folder picker | 폴더 선택 창 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | 글꼴 | |
 | forget (a computer, on the phone) | 지우기 | As iOS forgets a network; kept apart from 제거 and 나가기. |
-| frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the crew's browser. |
-| Full access | 전체 권한 | a Crew actions mode |
+| frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the helpers' browser. |
+| Full access | 전체 권한 | a Helper actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 그룹 정책 | Windows's own Korean name. |
 | guest (an anonymous viewer of a shared card) | 게스트 | "게스트 3". |
-| guidance (words held for a crewmate) | 안내 |  |
+| guidance (words held for a helper) | 안내 |  |
 | hand-over folder | 전달 폴더 |  |
 | harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
-| header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the crew's browser and the administrator guide. |
+| header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | 무거운 실행 | As in 무거운 실행 대기열, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | 무거운 실행 | As in 무거운 실행 대기열, the heavy-run line. |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
 | held button (a card button held for the captain's click) | 클릭을 기다리는 버튼 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 도우미 | "crew" and "crewmate" are no longer shown. |
+| Helper actions | 도우미들의 동작 | Settings → General's setting |
+| Helper use (a secret's label for Always allowed or Asks you) | 도우미들의 사용 | |
 | HeyGM | HeyGM | Never translated |
 | hold (on a task) | 보류 | "once its hold ends" is 보류가 풀리면 |
 | holds an override passes (named on a task's Activity) | asking first: 먼저 묻기; the open decisions: 열린 결정; the waits: 다른 작업 대기; the open parts: 열린 부분; the checks: 검사; the delivery proof: 전달 증명; the saved story: 저장된 스토리; the heavy-run line: 무거운 실행 대기열; the cost limit: 비용 한도; a retired hold: 더 이상 없는 보류 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | 훅 | As Claude Code's Korean docs name it; the setting is 훅. |
 | hours (a computer's, for work the app sends it on its own) | 시간 | "앱이 알아서 보내는 작업을 맡는 시간"; 시간대 stays the time zone. |
-| How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | 받는 방법 | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 허브 | |
 | idle (a count under Working) | 유휴 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | inspector | 상세 보기 | Avoids 검사, which is the checks |
@@ -233,8 +231,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | reply | 답장 | |
 | repo | (not used) | 프로젝트 instead |
 | report | 보고, 보고하다 | |
-| report (flag a model's words, the phone's Report) | 신고, 신고하다 | "이 카드 신고", "신고 보내기". Not a crewmate's report (보고). |
-| report (of a shared page, to HeyGM) | 신고 | "이 페이지 신고"; kept apart from 보고, a crewmate's report. |
+| report (flag a model's words, the phone's Report) | 신고, 신고하다 | "이 카드 신고", "신고 보내기". Not a helper's report (보고). |
+| report (of a shared page, to HeyGM) | 신고 | "이 페이지 신고"; kept apart from 보고, a helper's report. |
 | repository (one of a project's) | 저장소 | GitHub's own Korean word; "저장소 추가", "저장소 2개". Names one of a project's repositories; what work belongs to stays 프로젝트. |
 | required action (a step only you can take) | 필수 조치 |  |
 | reset (HeyGM on this computer) | 재설정 | Settings → General's row that deletes everything the app keeps on this computer; distinct from 완전 삭제, which clears tasks only. |
@@ -280,7 +278,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | task | 작업 | |
 | task board | 작업 보드 | 보드 alone for the board itself. |
 | task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |
-| tenant (a Microsoft Entra tenant) | 테넌트 | Microsoft's own Korean word; in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | 테넌트 | Microsoft's own Korean word; in the administrator guide's section on the helpers' browser. |
 | test call (when a live voice model is picked) | 테스트 통화 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 텍스트 크기; 텍스트 크기, 제어 센터 | iOS's own Korean names for the control. |
 | the checks (passed / failed / running) | 검사 (통과 / 실패 / 실행 중) | GitHub's Korean docs call checks 검사; "batch check" is 일괄 검사 |
@@ -295,7 +293,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | token, OAuth, credential | (not used) | 로그인 or 키 instead; "billable tokens" stays 토큰 where English names them |
 | top bar | 상단 막대 | The bar across the top of the window. |
 | turn (one answer a model serves) | 차례 | "이번 차례를 맡을 수 없음". |
-| unsafe data reader | 안전하지 않은 데이터 읽기 작업 | A crewmate that reads words anyone can write. |
+| unsafe data reader | 안전하지 않은 데이터 읽기 작업 | A helper that reads words anyone can write. |
 | Usage | 사용량 | |
 | Use on (an account's setting) | 사용 범위 | Which projects an account may serve; 모든 프로젝트 or 선택한 프로젝트. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | “Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -305,7 +303,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | waiting on others (sub-line under Working) | 다른 사람을 기다림 | |
 | Waiting on you (board lane) | 선장님을 기다림 | |
 | warm working copy | 미리 준비된 작업 사본 |  |
-| watch (on a crewmate's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
+| watch (on a helper's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |
 | where the project lives | 프로젝트가 있는 곳 | "the project's host" is 프로젝트 호스트 |
 | workflow run (GitHub Actions) | 워크플로 실행 | "워크플로 실행이 실패함"; the workflow itself is 워크플로. |

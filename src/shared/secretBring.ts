@@ -108,7 +108,7 @@ export const SECRET_BRING_CARD_WORDS = {
       ? `Read secrets from ${tool}?`
       : `Bring ${count === 1 ? "1 secret" : `${count} secrets`} from ${tool}?`,
   from: "From",
-  fromValue: (tool: string) => `${tool}, in the crewmate's word`,
+  fromValue: (tool: string) => `${tool}, in the helper's word`,
   /** A bring from a computer that runs work: that computer, by the name the person knows it by. */
   computer: () => m.secretsApprovalComputer(),
   runs: "Runs",

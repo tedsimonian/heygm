@@ -8,7 +8,7 @@
   "mergedChangeSkippingRules": "Đã gộp {change} trên {place}, bỏ qua quy tắc nhánh",
   "mergedChangeWhereItLives": "Đã gộp {change} tại nơi lưu trữ dự án",
   "mergedChangeWithFailedChecks": "Đã gộp {change} trên {place} dù có kiểm tra thất bại",
-  "mergedFiledNoShownStep": "Thẻ gộp bạn đã bấm có liệt kê các bước sau khi gộp, nhưng lần gộp không tạo bước nào: {steps}. Thuyền phó của bạn đã được báo.",
+  "mergedFiledNoShownStep": "Thẻ gộp bạn đã bấm có liệt kê các bước sau khi gộp, nhưng lần gộp không tạo bước nào: {steps}. GM của bạn đã được báo.",
   "mergedInCommit": "Đã gộp trong commit {commit}",
   "mergedInPull": "Đã gộp trong pull request {change}",
   "mergedOn": "Đã gộp trên {place}",

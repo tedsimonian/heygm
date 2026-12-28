@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "remove-old-release-history",
+      "reason": "Repo rule: removes the original app's old release notes, changelog and unused files from the repository; HeyGM never published them."
+    }
+  ]
+}

@@ -30,13 +30,13 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Always allowed (a secret's or an integration action's setting) | 「一律允許」 | Quoted mid-sentence; the status line writes it bare. |
 | Always use | 一律使用 | The setting that sends all crew work to one model; quoted as「一律使用」in sentences. |
 | Appearance | 外觀 | Standard. |
-| approval mode (`allowedApprovalModes`, what Crew actions picks) | 核准模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
+| approval mode (`allowedApprovalModes`, what Helper actions picks) | 核准模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 核准使用機密 | The computer's Settings → Devices should show the same words. |
-| Ask first | 先問過你 | a Crew actions mode |
+| Ask first | 先問過你 | a Helper actions mode |
 | Asks first | 先問過你 | Warmer than 先詢問 and still short. |
 | Asks you (the other choice of that setting) | 「詢問你」 | |
 | audit log / audit event (sent to an organization's collector) | 稽核日誌 / 稽核事件 | Taiwan's 稽核, as Microsoft Taiwan writes it; 審計 reads as mainland. |
-| Automatic review | 自動審查 | a Crew actions mode |
+| Automatic review | 自動審查 | a Helper actions mode |
 | Automation | 自動化 | Standard. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | AWS 設定檔 | As AWS's Traditional Chinese docs name it. |
 | backlog | 待辦清單 | Standard. |
@@ -47,7 +47,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | branch | 分支 | Standard. |
 | bring up to date | 更新到最新 | Avoids 重定基底 (rebase) and does not lean on 衝突 alone; 衝突 appears only where English says "conflicts". |
 | budget (an account's spending budget) | 預算 / 支出預算 | An amount in US dollars per day, week or month; kept apart from 額度 (a plan's allowance). |
-| builder (the crewmate whose change a review reads) | 建置者 | The crewmate whose change a review reads; 建置者的供應商. |
+| builder (the helper whose change a review reads) | 建置者 | The helper whose change a review reads; 建置者的供應商. |
 | built in place | 就地建置 | Taiwan writes 建置 for build, not 構建. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | 快取標記 | |
 | Calendar, Drive, Docs, Sheets (Google's products) | 日曆、雲端硬碟、文件、試算表 | Google's own Taiwan names; Gmail stays Gmail. |
@@ -55,7 +55,6 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
-| captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
 | card | 卡片 | Counter 張. |
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |
 | Chat (card button) | 聊天 | Pages name it as the button shows. |
@@ -74,14 +73,9 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | configuration profile (Mac) | 設定描述檔 | Apple's own Taiwan name, as Settings → General names a policy's place. |
 | connection (between concepts) | 關聯 | A graph link, counter 條. |
 | connection file | 連線檔案 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
-| conversation | 對話 | Also used for a crewmate's session; 工作階段 is avoided. |
+| conversation | 對話 | Also used for a helper's session; 工作階段 is avoided. |
 | credits (a provider's, paid past the allowance) | 點數 | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | 點數 | The same word as a provider's credits; 按量計費點數 where the pay-per-use sense matters. |
-| crew | 船員 | Chinese needs no plural; the orbit label reads 船員 and counts take 位. |
-| Crew actions | 船員操作 | Settings → General's setting |
-| crew sections (a runbook's) | 船員章節 | What a runbook tells its crewmates. |
-| Crew use (a secret's label for Always allowed or Asks you) | 船員使用 | |
-| crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
 | critique (a plan's) | 評審 |  |
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
@@ -112,32 +106,36 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | file picker (the computer's own) | 檔案選擇器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 發現 | Counter 項, as on cards. |
 | fingerprint (a computer's key) | 指紋 |  |
-| first mate | 大副 | The ship's second-in-command in Chinese naval usage, written as a common noun, often 你的大副. |
 | first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 摺痕 | |
 | folder picker (the computer's own) | 資料夾選擇器 | What Work in a folder on my computer opens; as the file picker is 檔案選擇器. |
 | font (Settings → Appearance) | 字體 | |
 | forget (a computer, on the phone) | 忘記 | As Apple's 忘記此網路; Leave stays 退出. |
-| frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
+| frame (a frame inside a web page) | 框架 | In the administrator guide's section on the helpers' browser. |
 | From your projects (Settings, Runbooks group) | 來自你的專案 | Runbooks a repository keeps in its own `.heygm/runbooks` folder. |
-| Full access | 完整存取 | a Crew actions mode |
+| Full access | 完整存取 | a Helper actions mode |
 | gate (the checks work passes before it merges) | 把關 | As in 不經過把關; 閘門 and 關卡 are avoided. |
+| GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
 | guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
-| guidance (words held for a crewmate) | 引導訊息 |  |
+| guidance (words held for a helper) | 引導訊息 |  |
 | hand-over folder | 交接資料夾 |  |
 | harness (what the first mate and crew run in) | 執行環境 | HeyGM itself, as against the programs it runs models through. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重執行 | As in 繁重執行的排隊, the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | 繁重執行 | As in 繁重執行的排隊, the heavy-run line. |
 | held (a batch that stopped) | 暫緩 | 暫停 stays for what a person pauses. |
 | held button (a card button held for the captain's click) | 等待你點按的按鈕 | A live voice confirms it by voice or leaves it to the click. |
+| helper (one of the GM's helpers) | 助手 | "crew" and "crewmate" are no longer shown. |
+| Helper actions | 助手操作 | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | 助手章節 | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | 助手使用 | |
 | HeyGM | HeyGM | Never translated. |
 | hold (on a task) | 暫緩 | 暫緩結束 for a hold ending. |
 | holds an override passes (named on a task's Activity) | asking first: 先問過你; the open decisions: 未決的決定; the waits: 對其他工作的等待; the open parts: 未完成的部分; the checks: 檢查; the delivery proof: 交付證明; the saved story: 已儲存的變更說明; the heavy-run line: 繁重執行的排隊; the cost limit: 費用上限; a retired hold: 已停用的項目 | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | Hook | Kept in English, as Taiwan's developers say it, like pull request; the setting is「Hook」. |
 | hours (a computer's, for work the app sends it on its own) | 時段 | 「接應用程式自行傳給它的工作的時段」; never named by the routing's own name. |
-| How to get it (an ask for a secret) | 取得方法 | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | 取得方法 | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (a company's own service Claude Code access goes through) | 中轉服務 | |
 | idle (a count under Working) | 閒置 | The tasks under Working whose row mark is not the ember working mark, such as one waiting for its checks. |
 | inspector | 檢閱器 | The Knowledge pane that reads one entry, as Apple's Taiwan apps say. |
@@ -238,7 +236,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | repair (the task repairing a held batch) | 修復 | 「{key} 正在修復」 for the task at work; the change it makes stays 修正. |
 | repo (never said) | 專案 | The app's noun for what work belongs to stays 專案. |
 | report | 回報 | Taiwan's everyday word for reporting back. |
-| report (flag a model's words, the phone's Report) | 檢舉 | 「檢舉這張卡片」「傳送檢舉」. Not a crewmate's report (回報). |
+| report (flag a model's words, the phone's Report) | 檢舉 | 「檢舉這張卡片」「傳送檢舉」. Not a helper's report (回報). |
 | report (of a shared page, to HeyGM) | 檢舉 | A report about a shared page, kept apart from 回報. |
 | repository (one of a project's) | 存放庫 | GitHub's own Traditional Chinese word; 「加入存放庫」「2 個存放庫」. Names one of a project's repositories, or the thing on GitHub. |
 | required action (a step only you can take) | 必要操作 |  |
@@ -292,7 +290,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | task | 任務 | Counter 項, as in 另一項任務. |
 | task board | 任務看板 | 看板 alone for the Board view. |
 | task key | 任務編號前綴 | The letters tasks are numbered with, such as {key}-1; 鍵 alone would read as a keyboard key. |
-| tenant (a Microsoft Entra tenant) | 租用戶 | Microsoft Taiwan's word; in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | 租用戶 | Microsoft Taiwan's word; in the administrator guide's section on the helpers' browser. |
 | test call (when a live voice model is picked) | 測試通話 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |
 | the app (thread author, "app") | 程式 / HeyGM | 程式 as a short label, HeyGM where a sentence needs the app's name. |
@@ -312,7 +310,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | token, credential (never said for a sign-in) | 登入 | Billable tokens on the usage line stay as token, as in English. |
 | top bar | 頂端列 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一輪 | 「處理這一輪」. |
-| unsafe data reader | 不安全資料讀取者 | A crewmate that reads words anyone can write. |
+| unsafe data reader | 不安全資料讀取者 | A helper that reads words anyone can write. |
 | Usage | 用量 | Standard. |
 | usage record (on the Usage page) | 紀錄 | Counter 筆, as in 12 筆紀錄. |
 | Use on (an account's setting) | 用於 | Which projects an account may serve; 所有專案 or 選定的專案. |
@@ -321,7 +319,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | vote (on a shared card's options) | 投票、票 | A count takes 票: 「{count} 票」. |
 | waiting on others (sub-line under Working) | 等待他人 | |
 | warm working copy | 預先準備好的工作副本 |  |
-| watch (on a crewmate's change while its checks run) | 關注 | 「結束關注」. |
+| watch (on a helper's change while its checks run) | 關注 | 「結束關注」. |
 | web search (Settings > Intelligence list) | 網頁搜尋 | Exa Free keeps its own name. |
 | where the project lives | 專案所在處 | Used for the host in general; a named host follows 在, as in 在 GitHub 合併. |
 | workflow run (GitHub Actions) | 工作流程執行 | 「工作流程執行失敗」; the workflow itself is 工作流程. |

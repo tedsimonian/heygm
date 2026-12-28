@@ -11,6 +11,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { customChatCall, customChatText, sendCustomStream } from "../helpers/customApiDialect";
 import { scratchDir } from "../helpers/scratchDirs";
+import { showEveryAi } from "./connectList";
 import {
   customApiBlock,
   customApiEditDialog,
@@ -20,7 +21,12 @@ import {
   saveCustomApi,
 } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
+import {
+  chooseWhereFirstMateLives,
+  committedStageGreeting,
+  firstGameBox,
+  justTalkFromStart,
+} from "./firstLaunch";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
@@ -226,6 +232,7 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     await fillCustomApi(page, {
@@ -297,6 +304,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     expect(api.requests).toHaveLength(sentBeforeRestart);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await expect(
       page.locator('[data-connect-chips="foot"] [data-connect-custom-api]'),
     ).toBeVisible();
@@ -359,7 +367,6 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     await page.screenshot({ path: test.info().outputPath(`custom-${protocol}-selected.png`) });
     await page.keyboard.press("Escape");
     const input = promptInput(page);
-    await expect(input).toBeEnabled();
     // A profile set up here is still new: its once-only stage greeting is on
     // the stage once the Firstmate can answer (docs/first-launch.md).
     await committedStageGreeting(page);
@@ -367,9 +374,11 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       path: test.info().outputPath(`custom-${protocol}-welcome.png`),
       animations: "disabled",
     });
-    await pastePictures(input, [{ name: "capture.png" }]);
-    await input.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`);
-    await input.press("Enter");
+    await pastePictures(firstGameBox(page), [{ name: "capture.png" }]);
+    await justTalkFromStart(
+      page,
+      `please ${ANSWER_PROMPT_MARKER}: show a synthetic custom API card`,
+    );
     await expect
       .poll(
         async () =>
@@ -874,6 +883,7 @@ test("a name DNS answers with a reserved address is refused naming the answers, 
   const page = launched.page;
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("tab", { name: "Intelligence" }).click();
+  await showEveryAi(page.locator("[data-subscriptions-list]"));
   await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
   const f = customApiForm(page);
   const address = `https://${target}${new URL(api.baseUrl).pathname}`;
@@ -1033,6 +1043,7 @@ for (const mode of [
     const page = launched.page;
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence" }).click();
+    await showEveryAi(page.locator("[data-subscriptions-list]"));
     await page.locator('[data-connect-chips="foot"] [data-connect-custom-api]').click();
     const f = customApiForm(page);
     const protocol = networkMode === "public" ? "openai-completions" : "openai-responses";
@@ -1133,8 +1144,7 @@ for (const mode of [
       path: test.info().outputPath(`custom-${mode}-welcome.png`),
       animations: "disabled",
     });
-    await prompt.fill(`please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
-    await prompt.press("Enter");
+    await justTalkFromStart(page, `please ${ANSWER_PROMPT_MARKER}: show a synthetic HTTPS card`);
     await expect
       .poll(async () =>
         (await page.evaluate(() => window.heygm.cards.list())).some(

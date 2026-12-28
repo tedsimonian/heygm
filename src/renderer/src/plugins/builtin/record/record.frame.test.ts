@@ -802,13 +802,13 @@ describe("compact task record frame", () => {
           value.text(),
         ]),
     ).toEqual([
-      ["crewmate", "Crewmate", "crewmate 21 on GPT-6 Sol"],
+      ["crewmate", "Helper", "crewmate 21 on GPT-6 Sol"],
       ["branch", "Branch", "fm/task-ab12"],
       ["delivery", "Delivery", "As a pull request · rigor: Default"],
     ]);
     expect(frame.node("more-preview").text()).toBe("branch · delivery");
     const facts = frame.node("facts").text();
-    expect(facts).toContain("Crewmate crewmate 21 on GPT-6 Sol");
+    expect(facts).toContain("Helper crewmate 21 on GPT-6 Sol");
     expect(facts).toContain("Branch fm/task-ab12");
     expect(facts).toContain("Delivery As a pull request · rigor: Default");
     expect(facts).not.toContain("openai/gpt-6-sol");
@@ -841,7 +841,7 @@ describe("compact task record frame", () => {
     frame.push(task({ runsOn: { label: "Mac mini", source: "task" } }));
     expect(frame.fact("runs-on")?.text()).toBe("Mac miniThis task");
     expect(frame.node("facts").text()).toBe("Runs on Mac miniThis task");
-    expect(frame.helper().text()).toBe("Ask your first mate to change these for this task.");
+    expect(frame.helper().text()).toBe("Ask your GM to change these for this task.");
     frame.push(task({ runsOn: { label: "Running as Builder", source: "parent" } }));
     expect(frame.fact("runs-on")?.text()).toBe("Running as BuilderParent task");
     frame.push(task({ status: "done", runsOn: { label: "This Mac", source: "project" } }));

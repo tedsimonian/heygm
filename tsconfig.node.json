@@ -86,25 +86,13 @@
     "src/renderer/src/settings/modelsWords.ts",
     "src/renderer/src/settings/reasoningWords.ts",
     "src/renderer/src/settings/levelDrops.ts",
-    "src/renderer/src/character/crew/orbitalPlanes.ts",
-    "src/renderer/src/character/crew/largeFleet.ts",
-    "src/renderer/src/character/crew/crewWeb.ts",
-    "src/renderer/src/character/crew/fixedStars.ts",
     // The native scene generator consumes desktop geometry and motion without React.
-    "src/renderer/src/character/targets.ts",
-    "src/renderer/src/character/flicker.ts",
     "src/renderer/src/character/requests.ts",
-    "src/renderer/src/character/crew/crewmate.ts",
-    "src/renderer/src/character/crew/constellation.ts",
-    "src/renderer/src/character/crew/orbit.ts",
-    "src/renderer/src/character/crew/orbitFrame.ts",
-    "src/renderer/src/character/crew/orbitPaths.ts",
-    "src/renderer/src/character/crew/companions.ts",
-    "src/renderer/src/character/crew/programs.ts",
-    "src/renderer/src/character/crew/computers.ts",
     "src/renderer/src/character/crew/crewGroups.ts",
     "src/renderer/src/character/crew/focusLight.ts",
-    "src/renderer/src/character/crew/satellites.ts",
+    "src/renderer/src/character/crew/programProgress.ts",
+    "src/renderer/src/character/crew/roster.ts",
+    "src/renderer/src/character/crew/stageFrame.ts",
     "src/renderer/src/character/crew/stateWords.ts",
     "src/renderer/src/character/crew/programWords.ts",
     // The built-in manifest is pure data; the side-rails e2e reads the
@@ -114,29 +102,8 @@
     "src/renderer/src/plugins/railRoom.ts",
     // The first turn's label rule is pure too; its e2e reads the label's words here.
     "src/renderer/src/app/firstTurn.ts",
-    // The sky fidgets' geometry and the fidget pool are pure too; the sky
-    // fidget e2e reads its star positions, ring points, arm points and the
-    // pool's draw order from them.
-    "src/renderer/src/character/algol.ts",
-    "src/renderer/src/character/constellations.ts",
-    "src/renderer/src/character/face.ts",
-    "src/renderer/src/character/galaxy.ts",
+    // The GM's moves are pure too; the emote e2e reads their lengths here.
     "src/renderer/src/character/machine.ts",
-    "src/renderer/src/character/replies.ts",
-    "src/renderer/src/character/saturn.ts",
-    "src/renderer/src/character/sky.ts",
-    // The black hole's rush is pure too; its e2e reads the crew's top speed
-    // from it, and the rush reads the black hole's schedule.
-    "src/renderer/src/character/crew/rush.ts",
-    "src/renderer/src/character/blackhole.ts",
-    "src/renderer/src/character/cinch.ts",
-    "src/renderer/src/character/calm.ts",
-    "src/renderer/src/character/warp.ts",
-    "src/renderer/src/character/crew/warp.ts",
-    "src/renderer/src/character/supernova.ts",
-    "src/renderer/src/character/crew/supernova.ts",
-    "src/renderer/src/character/meteors.ts",
-    "src/renderer/src/character/crew/meteors.ts",
     // The stage clock is pure too; the crew hover e2e reads its slow rate,
     // and the summary's beat from the hover measures.
     "src/renderer/src/character/stageClock.ts",
@@ -173,6 +140,7 @@
     "src/renderer/src/plugins/frames/frameSubscriptions.ts",
     "src/renderer/src/plugins/frames/namedCardFile.ts",
     "src/renderer/src/plugins/frames/storeSeen.ts",
+    "src/renderer/src/plugins/frames/widthMessage.ts",
     "src/panels/knowledge/graph.ts",
     // The stack the views draw, which the card places' bounded check compares
     // each place against (tests/card-places.bounded.test.ts).

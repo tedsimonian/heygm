@@ -10,6 +10,7 @@ import { MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
 import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest } from "@shared/repos";
 import { seatTool, seatWords } from "../axi/appToolWords";
+import { gameCheckRefusal } from "../factory/gameCheckWords";
 import type { ForgePull } from "../forge";
 import { appMergedAt, currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
@@ -197,6 +198,10 @@ export class SettleService {
         if (ready.head !== initialStory.head)
           return `${MERGE_HOLD_REFUSAL.commitAfterCard} ${seatWords(softHoldWords("story", "firstmate"))}`;
       }
+      // A game HeyGM has checked merges only at a version it checked (docs/game-map.md).
+      const game =
+        record.delivery?.gameCheck && at ? gameCheckRefusal(record, at, "firstmate") : undefined;
+      if (game) return seatWords(game);
       if (!clickedByCaptain(record, actor)) {
         const decisions = this.decisionsHold(record, taskId, at);
         if (decisions) return decisions;

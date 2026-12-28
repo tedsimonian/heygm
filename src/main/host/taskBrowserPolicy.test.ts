@@ -179,7 +179,7 @@ it("the enterprise controls plan closes a project server that finishes after pol
     ready.resolve({ origin: "http://127.0.0.1:5174", folder: dir, close });
     expect(await open).toEqual({
       ok: false,
-      text: "Off. The crew opens no web page in a browser of its own.",
+      text: "Off. Your helpers open no web page in a browser of their own.",
     });
     expect(close).toHaveBeenCalledOnce();
   } finally {

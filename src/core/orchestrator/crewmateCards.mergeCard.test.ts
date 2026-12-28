@@ -86,6 +86,66 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     });
   });
 
+  // Ted's go on the factory's first slice: the result is checked before the user sees it.
+  it("holds a game's merge card until HeyGM passed that exact version, or the user's words let it go", async () => {
+    const at = await ready("green", false, { gameChecks: { applies: async () => true } });
+    const checked = (head: string, result: "passed" | "failed") =>
+      seedDelivery(at.tasks, at.taskId, {
+        gameCheck: {
+          head,
+          at: 1,
+          rows: [{ id: "jump", kind: "rules", what: "The hero jumps", result }],
+        },
+      });
+    expect(await at.call({ id: "merge-meter" })).toContain(
+      "HeyGM has not checked the game at this version",
+    );
+    checked(PUSHED, "passed");
+    expect(await at.call({ id: "merge-meter" })).toContain(
+      "HeyGM has not checked the game at this version",
+    );
+    checked(HEAD, "failed");
+    expect(await at.call({ id: "merge-meter" })).toContain("it failed. jump: failed.");
+    seedDelivery(at.tasks, at.taskId, {
+      override: { words: "Ship it.", holds: ["game-check"], until: "version", head: HEAD, at: 1 },
+    });
+    expect(await at.call({ id: "merge-meter" })).toContain("Showed the merge card");
+    seedDelivery(at.tasks, at.taskId, { override: undefined });
+    checked(HEAD, "passed");
+    expect(await at.call({ id: "merge-meter" })).toContain("Showed the merge card");
+  });
+
+  it("refuses at the click to merge a version of the game HeyGM did not check", async () => {
+    const asked: (string | undefined)[] = [];
+    const at = await ready("green", true, {
+      gameChecks: { applies: async () => true },
+      mergePullRequest: async (_taskId, _guard, boundary) => {
+        const refusal = boundary?.beforeDispatch(PUSHED);
+        const withdrawn = typeof refusal === "string" ? refusal : refusal?.text;
+        asked.push(withdrawn);
+        return withdrawn
+          ? { ok: false, text: withdrawn }
+          : { ok: true, text: "Merged #7 on GitHub.", receipt: { head: PUSHED } };
+      },
+    });
+    seedDelivery(at.tasks, at.taskId, {
+      gameCheck: {
+        head: HEAD,
+        at: 1,
+        rows: [{ id: "jump", kind: "rules", what: "The hero jumps", result: "passed" }],
+      },
+    });
+    await at.call({ id: "merge-meter" });
+    at.crewmate.finishPrompt();
+    await tick();
+    const card = at.cards().find((entry) => entry.title === "The meter reads true") as Card;
+    at.supervisor.cardActions.act(card.id, "merge");
+    await tick();
+    expect(asked).toEqual([
+      expect.stringContaining("HeyGM has not checked the game at this version"),
+    ]);
+  });
+
   it("stops at the checks while they run, recording no refused card", async () => {
     const at = await ready("pending");
     const answer = await at.call({ id: "merge-meter" });
@@ -1021,7 +1081,11 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
   it("still says so when no standing direction covers the merge", async () => {
     const { body, decide } = await shown([]);
     expect(decide).not.toHaveBeenCalled();
-    expect(body).toContain("No standing direction covers this merge.");
+    // What was made comes first, and why the card asks after it.
+    expect(body.indexOf("No standing direction covers this merge.")).toBeGreaterThan(
+      body.indexOf("The meter reads the true value."),
+    );
+    expect(body).toContain("The meter reads the true value.");
   });
 });
 
@@ -1178,7 +1242,7 @@ describe("a merge the app took under a direction when the directions change", ()
       if (given.end === "a newer version") h.push();
       if (given.end === "another answer at its version") h.directions.push(SWEEP_DIRECTION);
       if (given.end === "a withdrawal")
-        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the captain withdrew it");
+        supervisor.settling.approvals.revokeMergeAuthorization(taskId, "the user withdrew it");
       await h.run();
       expect(["invalidated", "revoked"]).toContain(h.approval()?.status);
       if (given.when === "after") change();

@@ -93,7 +93,7 @@ export async function firstmateIdleReadings(
     join(context.project.config.root, "tests/e2e/crew.ts"),
   );
   return onPlainPage(context, async (page) => {
-    await page.setContent('<canvas role="img" aria-label="First mate - idle" hidden></canvas>');
+    await page.setContent('<canvas role="img" aria-label="GM - idle" hidden></canvas>');
     await page.evaluate(() => {
       const canvas = document.querySelector<HTMLCanvasElement>('[role="img"]');
       if (!canvas) throw new Error("Missing character fixture");
@@ -103,7 +103,7 @@ export async function firstmateIdleReadings(
         return read(...args);
       };
     });
-    const character = page.getByRole("img", { name: /^First mate - /, includeHidden: true });
+    const character = page.getByRole("img", { name: /^GM - /, includeHidden: true });
     let resolved = false;
     const idle = waitForFirstmateIdle(page).then(() => {
       resolved = true;
@@ -122,20 +122,20 @@ export async function firstmateIdleReadings(
       readings.push({ read: await character.getAttribute("data-read"), resolved });
     };
     // The helper has read the undrawn idle.
-    await readAfter("First mate - idle");
+    await readAfter("GM - idle");
     await character.evaluate((node) => {
       const canvas = node as HTMLCanvasElement;
-      canvas.setAttribute("aria-label", "First mate - greet");
+      canvas.setAttribute("aria-label", "GM - greet");
       canvas.getContext("2d")?.fillRect(0, 0, 10, 10);
     });
-    await readAfter("First mate - greet");
+    await readAfter("GM - greet");
     await character.evaluate((node, released) => {
       const canvas = node as HTMLCanvasElement;
       if (released) {
         canvas.width = 0;
         canvas.height = 0;
       }
-      canvas.setAttribute("aria-label", "First mate - idle");
+      canvas.setAttribute("aria-label", "GM - idle");
     }, released);
     await idle;
     readings.push({ read: await character.getAttribute("data-read"), resolved });

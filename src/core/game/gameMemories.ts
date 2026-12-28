@@ -1,0 +1,46 @@
+import { readFile } from "node:fs/promises";
+import {
+  changeMemory,
+  type GameMemory,
+  type GameMemoryChange,
+  gameMemorySchema,
+  newGameMemory,
+} from "@shared/game/pastChoices";
+import * as m from "@shared/i18n/messages.generated";
+import { replaceFile } from "../gameAssets/records";
+
+/**
+ * The one writer of what the person asked HeyGM to remember for their next
+ * games (docs/game-path.md, "Your choices in the next game"). A file it
+ * cannot read, such as a newer HeyGM's, is never written over.
+ */
+export class GameMemories {
+  private tail: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly file: string) {}
+
+  async read(): Promise<GameMemory> {
+    let text: string;
+    try {
+      text = await readFile(this.file, "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return newGameMemory();
+      throw new Error(m.gameMemoryUnreadable());
+    }
+    try {
+      return gameMemorySchema.parse(JSON.parse(text));
+    } catch {
+      throw new Error(m.gameMemoryUnreadable());
+    }
+  }
+
+  change(change: GameMemoryChange): Promise<GameMemory> {
+    const changed = this.tail.then(async () => {
+      const next = changeMemory(await this.read(), change);
+      await replaceFile(this.file, `${JSON.stringify(next, null, 2)}\n`);
+      return next;
+    });
+    this.tail = changed.catch(() => {});
+    return changed;
+  }
+}

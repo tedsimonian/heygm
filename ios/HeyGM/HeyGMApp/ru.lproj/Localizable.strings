@@ -6,9 +6,9 @@
 "phoneShortcutGlanceType" = "Что ждёт вас";
 "phoneShortcutGlanceWaiting" = "Задачи в ожидании";
 "phoneShortcutGlanceWorking" = "Задачи в работе";
-"phoneShortcutMessageAsk" = "Что передать старпому?";
-"phoneShortcutMessageDescription" = "Отправляет сообщение старпому на компьютере, открытом в HeyGM, не открывая приложение.";
-"phoneShortcutMessageTitle" = "Написать старпому";
+"phoneShortcutMessageAsk" = "Что передать GM?";
+"phoneShortcutMessageDescription" = "Отправляет сообщение GM на компьютере, открытом в HeyGM, не открывая приложение.";
+"phoneShortcutMessageTitle" = "Написать GM";
 "phoneShortcutMessageWords" = "Сообщение";
 "phoneShortcutOpenCard" = "Карточка";
 "phoneShortcutOpenDescription" = "Открывает HeyGM на карточке, которая ждёт вас: самой новой или выбранной вами.";

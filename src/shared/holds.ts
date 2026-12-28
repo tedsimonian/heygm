@@ -90,6 +90,14 @@ export const HOLDS = {
     restsOn: "record",
     name: "the delivery proof",
   },
+  "game-check": {
+    appliesWhen: ["merge"],
+    endedBy: ["crewmate"],
+    level: "soft",
+    restsOn: "record",
+    // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
+    name: "the game check",
+  },
   story: {
     appliesWhen: ["publish", "merge"],
     endedBy: ["crewmate"],
@@ -460,6 +468,7 @@ const HOLD_SAID = {
   parts: "taskHoldParts",
   checks: "taskHoldChecks",
   proof: "taskHoldProof",
+  "game-check": "taskHoldGameCheck",
   story: "taskHoldStory",
   "load-line": "taskHoldLoadLine",
   "cost-limit": "taskHoldCostLimit",

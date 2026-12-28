@@ -411,8 +411,8 @@ export function projectSkillsLine(noRepositorySkills?: boolean): string {
 export function crewApprovalNote(mode: Exclude<ApprovalMode, "full">): string {
   // i18n-exempt: served to a model
   return mode === "auto"
-    ? "The captain's Crew actions setting is Automatic review: a reviewer checks each command, web request and edit outside your working copy before it runs, against the organization's rules, and may stop one. A stopped action is the rules' answer, never a fault to work around with another tool or a different command: do what the task needs without it, or ask the captain on a consent card naming the exact action, why, and in allows the action key the refusal gave as gate; run the same call again once they say yes."
-    : "The captain's Crew actions setting is Ask first: each command, web request and edit outside your working copy stops before it runs until the captain says yes to that exact call. Read and edit inside your working copy freely. When a call stops, never work around it with another tool or a different command: ask the captain on a consent card naming the exact action, why, and in allows the action key the refusal gave as gate, and run the same call again once they say yes.";
+    ? "The captain's Helper actions setting is Automatic review: a reviewer checks each command, web request and edit outside your working copy before it runs, against the organization's rules, and may stop one. A stopped action is the rules' answer, never a fault to work around with another tool or a different command: do what the task needs without it, or ask the captain on a consent card naming the exact action, why, and in allows the action key the refusal gave as gate; run the same call again once they say yes."
+    : "The captain's Helper actions setting is Ask first: each command, web request and edit outside your working copy stops before it runs until the captain says yes to that exact call. Read and edit inside your working copy freely. When a call stops, never work around it with another tool or a different command: ask the captain on a consent card naming the exact action, why, and in allows the action key the refusal gave as gate, and run the same call again once they say yes.";
 }
 
 /**
@@ -422,7 +422,7 @@ export function crewApprovalNote(mode: Exclude<ApprovalMode, "full">): string {
  * - who it works for and how it reports - and name no new identity
  * (docs/antigravity-client.md, "Google's terms").
  */
-function crewmateOpening(backend: CrewmateBackend | undefined): string {
+export function crewmateOpening(backend: CrewmateBackend | undefined): string {
   // i18n-exempt: served to a model
   return backend === "antigravity"
     ? "Here is a task to carry out in the background for the first mate, the calm desktop first officer of HeyGM's captain, the person you work for. You report to the first mate through the app's tools."

@@ -1,4 +1,3 @@
-import { fileSizeWords } from "@shared/attachments";
 import type { CardFile, SavedCardFiles } from "@shared/cardFiles";
 import { languageLocale } from "@shared/i18n/current";
 import { viewableKindOf } from "@shared/viewableFiles";
@@ -18,6 +17,7 @@ import {
   cardFilesSavedAllWords,
 } from "./cardFileWords";
 import { FileViewer } from "./FileViewer";
+import { fileSizeShown } from "./fileSize";
 
 /**
  * How many rows a card's files fold to: up to `FOLD_AT` files show one row
@@ -349,14 +349,11 @@ export function CardFilesCount({
       >
         {line ?? (
           <>
-            <span style={{ color: "var(--fg-1)" }}>{count}</span> · {fileSizeWords(bytes)}
+            <span style={{ color: "var(--fg-1)" }}>{count}</span> · {fileSizeShown(bytes)}
             {names && (
               <>
                 {" · "}
-                <span
-                  data-card-files-names=""
-                  style={{ fontFamily: "var(--font-mono)", color: "var(--fg-2)" }}
-                >
+                <span data-card-files-names="" style={{ color: "var(--fg-2)" }}>
                   {names}
                 </span>
               </>
@@ -517,7 +514,7 @@ export function CardFileStrip({
     saved &&
     (saved.folder ? cardFileInFolderWords(saved.folder) : cardFileSavedWords(saved.savedAs));
   const origin = file.origin ? cardFileOriginWords(file.origin) : undefined;
-  const said = [file.name, fileSizeWords(file.bytes), origin, detail].filter(Boolean).join(" · ");
+  const said = [file.name, fileSizeShown(file.bytes), origin, detail].filter(Boolean).join(" · ");
   return (
     <div
       data-card-file={file.id}
@@ -548,7 +545,7 @@ export function CardFileStrip({
             <span style={{ fontFamily: "var(--font-mono)", color: "var(--fg-1)" }}>
               {file.name}
             </span>{" "}
-            · {fileSizeWords(file.bytes)}
+            · {fileSizeShown(file.bytes)}
             {origin ? (
               <span data-card-file-origin={file.origin} style={{ color: "var(--fg-2)" }}>
                 {` · ${origin}`}

@@ -113,7 +113,11 @@ Starting a task again copies its short title with its title into the fresh task.
 The record keeps it in the task row's `short_title` column (`docs/saved-data-compatibility.md`, "A task's short title"), the task export carries it, a task's view carries it as `shortTitle` on `tasks.board` and `tasks.detail` (`src/shared/contract-changes/short-titles.md`), and a by-key task read (`tasks` with `key`, `src/core/tasks/taskQuery.ts`) carries it as `short_title`, null when the task has none and marked as its title is for an unsafe data reader's follow-up (`docs/agents-reach.md`), so the first mate can find the tasks whose labels read a cut title; a list read leaves it off.
 A task with none - one saved before short titles, one whose author wrote none, a program's part titled from its label, and every title the host makes itself, such as a review's or an intake step's - reads its title in a short title's place through one shared helper (`taskShortTitle`): the title whole when it has three words or fewer, else its first three whole words marked with an ellipsis.
 The helper never chooses or cuts a word, so a single word longer than the room stays whole and the surface that draws it decides what fits.
-A review's crew label reads `Review: ` before its builder's short title, while its builder is on the task board, rather than its own title's first three words, which the `Review: ` prefix spends (`docs/crew-orbits.md`, "Crew labels").
+A review's crew label reads `Review: ` before its builder's short title,
+while its builder is on the task board,
+rather than its own title's first three words,
+which the `Review: ` prefix spends (`docs/crew-stage.md`,
+"Crew labels").
 
 ## A task's markers
 
@@ -831,9 +835,24 @@ A close the captain's word asked reads `Finished on your word` (`closing.onWord`
 
 A started task's record offers Close as done (`recordOffersCloseDone`, `src/shared/recordCloseDone.ts`): the captain's own word, from the record, that the work is done.
 It sits just left of the bar's next slot on started work whose start was accepted and that has no saved answer waiting for Done, and command search lists it as Close the task as done (`task.close-done`).
-It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working crewmate stops, unmerged work is saved and an open pull request stays open, and a second Close as done closes it.
+It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working helper stops and changes the game does not have are saved but not added, and a second Close as done closes it.
 The press closes the task through the one close as done (`HostOps.closeDoneFromRecord`, `inf:task:close-done`) as the captain's, from the task card, with the press as their words, so it passes every soft hold and meets only the real limits; with no why named it closes `finished`.
 The record stays shown and reads Done with its facts; a refusal is the bar's inline line and writes nothing.
+
+## Work that is not in the game
+
+Finished work can hold changes nothing joined: a close as `finished` whose working copy has commits off the main branch or edits, no merged pull request, and a deliverable that is not an answer.
+The close saves them, as every close does, and marks the task's delivery `unjoined: "waiting"` (`doneClose.ts`), which `notJoined` (`src/shared/tasks.ts`) reads; a later join wins over the mark.
+Another task's merge in the same repository can bring such work in,
+as the one Add it to the game starts does,
+so every merge asks (`joinedLater.ts`):
+when the saved work would change nothing in the main branch any more,
+or when the merged task was asked about this work and the main branch has its own version of every file it changed,
+the mark goes and the record says which task added it.
+All work lists such a task under Not in your game yet, and its details and its record offer two ways on (`src/renderer/src/app/work/NotJoined.tsx`).
+Add it to the game sends the GM a message about the task, so the join meets the same rules, checks and questions as any other.
+Leave it out (`TaskService.leaveOut`, `inf:task:leave-out`) marks it `left` and deletes nothing.
+Close as done says before the press that such changes are saved and not added.
 
 ## One drop
 

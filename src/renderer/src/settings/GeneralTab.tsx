@@ -21,6 +21,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { PlaytestSection } from "./PlaytestSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
@@ -54,7 +55,13 @@ function PrivateDetailsRow() {
       title={m.settingsGeneralPrivateDetails()}
       titleTag={<InfoMark words={m.settingsGeneralPrivateDetailsNote()} />}
       description={m.settingsGeneralPrivateDetailsDescription()}
-      control={<Switch checked={shown} onChange={setShown} />}
+      control={
+        <Switch
+          aria-label={m.settingsGeneralPrivateDetails()}
+          checked={shown}
+          onChange={setShown}
+        />
+      }
     />
   );
 }
@@ -160,15 +167,8 @@ export function nextFirstmateModel(
   return pool.find((model) => firstmateModelKey(model) === value) ?? null;
 }
 
-/** The native select Firstmate's own model and account pickers share. */
+/** How wide a settings row's dropdown may grow; its look is design/controls.css. */
 export const FIRSTMATE_SELECT_STYLE = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-sm)",
-  color: "var(--fg-1)",
-  background: "var(--bg-2)",
-  border: "1px solid var(--line-1)",
-  borderRadius: "var(--radius-m)",
-  padding: "var(--space-2) var(--space-3)",
   maxWidth: "calc(var(--space-9) * 3)",
 } as const;
 
@@ -694,6 +694,7 @@ export function GeneralTab() {
             description={byCommand ? m.settingsCommandStartAtLogin() : null}
             control={
               <Switch
+                aria-label={m.settingsGeneralStartAtLogin()}
                 checked={presence?.startAtLogin ?? false}
                 disabled={!presence || presenceSave.saving}
                 onChange={(checked) =>
@@ -712,6 +713,7 @@ export function GeneralTab() {
             description={null}
             control={
               <Switch
+                aria-label={m.settingsGeneralShowInDock()}
                 checked={presence?.showInDock ?? true}
                 disabled={!presence || presenceSave.saving}
                 onChange={(checked) =>
@@ -729,6 +731,7 @@ export function GeneralTab() {
           description={null}
           control={
             <Switch
+              aria-label={m.settingsGeneralNotify()}
               checked={notifications ?? true}
               disabled={notifications === null || notificationSave.saving}
               onChange={saveNotifications}
@@ -770,6 +773,7 @@ export function GeneralTab() {
         {/* On a computer that controls another's first mate, the row resets both (docs/reset.md). */}
         {!remote ? <ResetRow /> : thisMac.homeResets && <ResetRow home={thisMac.name} />}
       </div>
+      <PlaytestSection />
       <OrganizationSection />
       <ClaudePolicySection />
       <SharingSection />

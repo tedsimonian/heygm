@@ -517,7 +517,7 @@ describe("explicit manual verification scope (INF-2374)", () => {
     }
     const legacy = {
       ...github,
-      repository: "tedsimonian/heygm",
+      repository: "tedsimonian/heygm-archive",
       ref: "refs/heads/inf/rehearsal",
     };
     expect(

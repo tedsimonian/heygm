@@ -25,6 +25,8 @@ import {
   usageTaskCostsSchema,
   usageTasksQuerySchema,
   usageTasksSchema,
+  usageToolsQuerySchema,
+  usageToolsSchema,
 } from "../usage";
 import { usageWrappedQuerySchema, usageWrappedSchema } from "../usageWrapped";
 import { commitSchema } from "../workIdentity";
@@ -205,6 +207,15 @@ export const activityChannels = {
     reach: "views",
     request: z.tuple([usageTaskCostsQuerySchema]),
     response: usageTaskCostsSchema,
+  },
+  // Usage's Tools and skills: how often each ran and about how much it put
+  // in the conversations; names and sizes only, never arguments or answers.
+  "inf:usage:tools": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([usageToolsQuerySchema]),
+    response: usageToolsSchema,
   },
   // Usage's Wrapped numbers: what the crew did over a period, counts and
   // measures only, never a project name, a task title or a card's words.

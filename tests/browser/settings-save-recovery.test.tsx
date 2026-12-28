@@ -74,6 +74,11 @@ const row = (id: string) => document.querySelector<HTMLElement>(`[data-setting="
 const switchOf = (id: string) =>
   row(id)?.querySelector<HTMLButtonElement>('[role="switch"]') ?? null;
 const alertOf = (id: string) => row(id)?.querySelector<HTMLElement>('[role="alert"]') ?? null;
+/** A switch that waits for its save takes no press; the one just pressed keeps the keyboard's place meanwhile. */
+const held = (id: string) => {
+  const control = switchOf(id);
+  return control && (control.disabled || control.getAttribute("aria-disabled") === "true");
+};
 const checked = (id: string) => switchOf(id)?.getAttribute("aria-checked");
 
 async function openSettings(tab?: string) {
@@ -224,7 +229,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     await expect.poll(() => checked("your-panels")).toBe("true");
     refuse.refuseNext("inf:settings:panels:set", REFUSAL, true);
     await userEvent.click(switchOf("your-panels") as HTMLElement);
-    await expect.poll(() => switchOf("your-panels")?.disabled).toBe(true);
+    await expect.poll(() => held("your-panels")).toBe(true);
     refuse.release();
     await expectRefusal(() => alertOf("your-panels"));
     expect(checked("your-panels")).toBe("true");
@@ -259,9 +264,8 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
   {
     await openSettings("Intelligence");
     const picker = () =>
-      row("firstmate-model")?.querySelector<HTMLSelectElement>(
-        'select[aria-label="First mate model"]',
-      ) ?? null;
+      row("firstmate-model")?.querySelector<HTMLSelectElement>('select[aria-label="GM model"]') ??
+      null;
     await expect.poll(() => picker()?.disabled).toBe(false);
     await expect.poll(() => picker()?.options.length ?? 0).toBeGreaterThan(1);
     const pick = [...(picker()?.options ?? [])].find(
@@ -336,7 +340,7 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
       },
       {
         channel: "inf:accounts:pin",
-        act: () => choose(/^Prefer for crew work/, "menuitemcheckbox"),
+        act: () => choose(/^Prefer for helper work/, "menuitemcheckbox"),
         unchanged: async () => {
           expect(accountRow()?.querySelectorAll("[data-crew-preferred]")).toHaveLength(0);
         },

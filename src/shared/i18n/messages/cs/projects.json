@@ -28,10 +28,10 @@
   "projectsMoveApply": "Provést přesun",
   "projectsMoveAsks": {
     "plural": "count",
-    "one": "Váš první důstojník žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "few": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "many": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
-    "other": "Váš první důstojník žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“."
+    "one": "Váš GM žádá o přesun tohoto repozitáře. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "few": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "many": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“.",
+    "other": "Váš GM žádá o přesun těchto repozitářů. Nic se nepřesune, dokud nekliknete na „Provést přesun“."
   },
   "projectsMoveAutomations": {
     "plural": "count",
@@ -118,7 +118,7 @@
   "projectsPickerSelectShown": "Vybrat všechny zobrazené",
   "projectsPickerSelected": "Vybrané projekty",
   "projectsSetupBatchAdd": "Přidat projekty",
-  "projectsSetupBatchLead": "Váš první důstojník žádá o přidání těchto projektů. U těch, které chcete vynechat, zrušte zaškrtnutí, nebo otevřete řádek a změňte jeho nastavení. Nic se nezmění, dokud nekliknete na „Přidat projekty“.",
+  "projectsSetupBatchLead": "Váš GM žádá o přidání těchto projektů. U těch, které chcete vynechat, zrušte zaškrtnutí, nebo otevřete řádek a změňte jeho nastavení. Nic se nezmění, dokud nekliknete na „Přidat projekty“.",
   "projectsSetupBatchListLegend": "Projekty k přidání",
   "projectsSetupBatchSuggested": "Navrženo",
   "projectsSetupBatchTitle": {
@@ -128,12 +128,12 @@
     "many": "Přidat {count} projektu?",
     "other": "Přidat {count} projektů?"
   },
-  "projectsSetupBatchWork": "Jakmile budou přidány, váš první důstojník zahájí tuto práci: {work}",
+  "projectsSetupBatchWork": "Jakmile budou přidány, váš GM zahájí tuto práci: {work}",
   "projectsSetupDeliveryDirectPr": "Pull requesty",
   "projectsSetupDeliveryLocalOnly": "Lokální sloučení",
   "projectsSetupDeliveryQueuePr": "Hromadné pull requesty",
-  "projectsSetupFolderElsewhere": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce posádky.",
-  "projectsSetupFolderElsewherePlain": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce posádky.",
+  "projectsSetupFolderElsewhere": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce pomocníků.",
+  "projectsSetupFolderElsewherePlain": "Přidáním se složka z počítače {computer} zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači {computer} zůstane tak, jak je, a nedostane nic z práce pomocníků.",
   "projectsSetupFolderOrigin": "Jeho origin, {address}, je složka na počítači {computer}, takže si ho kopie ponechá jako vzdálený repozitář {remote} a začne s Lokálním sloučením.",
   "projectsSetupLeftFolder": "Jeho složka je stále ve vaší složce projektů, takže se při přidání tato složka propojí, místo aby se klonovala druhá kopie.",
   "projectsSetupPanels": {
@@ -150,8 +150,8 @@
     "many": "Jeho soubory přinášejí {count} postupu ve vypnutém stavu; každý zapnete v Nastavení v části Postupy.",
     "other": "Jeho soubory přinášejí {count} postupů ve vypnutém stavu; každý zapnete v Nastavení v části Postupy."
   },
-  "projectsSetupWorkLead": "„Spustit“ přidá {name} mezi vaše projekty a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
-  "projectsSetupWorkLeadInto": "„Spustit“ přidá repozitář {name} do projektu {project} (zkratka {key}) a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
+  "projectsSetupWorkLead": "„Spustit“ přidá {name} mezi vaše projekty a pomocník začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
+  "projectsSetupWorkLeadInto": "„Spustit“ přidá repozitář {name} do projektu {project} (zkratka {key}) a pomocník začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.",
   "projectsSetupWorkStart": "Spustit",
   "projectsSetupWorkSuggested": "Navržené nastavení · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "{work} v klonu repozitáře {name}?",

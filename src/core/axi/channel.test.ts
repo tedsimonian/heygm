@@ -821,7 +821,7 @@ describe("the heygm-files-axi command", () => {
           computers: [
             {
               name: "home",
-              role: "the computer where your first mate lives",
+              role: "the computer where your GM lives",
               reach: "in reach",
               thisTask: false,
             },

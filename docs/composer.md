@@ -138,7 +138,12 @@ A round is one thing the captain did and what came back: a message and the reply
 - **What shows.**
   The newest round sits nearest the input and the older round above it at 50% opacity.
   The captain's words sit on the right in a soft grey bubble (`--fg-1` mixed at 8%, corners 11, 11, 4 and 11 px, padding 2 px by 10 px), `--text-sm` in `--fg-1` on a 22 px row, at most 75% of the width; a message that was only pictures reads "A picture", and one that sent only files names its first file (the conversation shows such a message as its rows alone, "Pictures you sent").
-  The first mate's reply sits 2 px below on the left, plain `--text-sm` in `--fg-1` on a 20 px row, after the first mate's mark, the app's 14 px hexagon in `--accent`, 8 px before the words, at most 80% of the width.
+  The first mate's reply sits 2 px below on the left,
+  plain `--text-sm` in `--fg-1` on a 20 px row,
+  after the first mate's mark,
+  the GM's console at 14 px (`src/renderer/src/design/core/consoleMark.ts`) in `--accent`,
+  8 px before the words,
+  at most 80% of the width.
   Newest ordinary words rest at 75% `--fg-2` mixed with 25% `--fg-3`, and the newest bubble rests at 4% `--fg-1` over transparent (INF-1968, the captain’s C selection).
   Hovering a round or focusing its button lights only that round's words, never its sibling's.
   Resting anywhere on the strip or focusing its button lays one `--bg-3` fill with `--radius-m` corners behind the whole strip, 6 px past it on every side, so a press reads as the strip's (INF-6623's plan, the captain's words: "highlight the whole area"); once the older round has dissolved, the newest round alone takes the pointer across its whole width and the fill covers it, so a press anywhere on it opens the conversation (the captain's choice on INF-6624's review: "Light the whole newest row and open on any click there"), and the fill comes and goes over `--dur-fast` and moves nothing.
@@ -182,15 +187,19 @@ A round is one thing the captain did and what came back: a message and the reply
   The row of a card answer the voice gave in it stands under its bubble, 2 px apart, in the bubble of a card round; its card name opens the conversation at that answer.
   A turn with such a row is 68 px tall and takes the room of both rounds, so the older round leaves for it, and with a card up it keeps the row; once a newer round comes, it draws without it.
   While the voice says an older turn's answer, that round stands at full strength, after it dissolved too.
-  Its mark spins while a request of the turn is open, on the older round too.
+  Its mark works while a request of the turn is open, on the older round too.
 - **Working.**
-  While the first mate's busy signal is up (`firstmate_state`), the newest round's mark turns `--hot`, the ember the app uses for work in flight, over `--dur-fast` and spins one steady turn every 2 seconds; no dots show.
-  Working never takes a reply's place: an operational wake leaves the reply on screen with its own mark spinning beside it.
-  A message with no reply yet shows the spinning mark and "Working…" in `--fg-3` where its reply will go.
-  When the busy signal falls, the mark eases on to its next resting sixth of a turn over `--dur-med` as it fades back to `--accent`; the older round's mark never spins.
-  A card round has no reply line, so while it is the newest round its row starts with the same spinning mark, at least 8 px before the card's glyph, with no words, and stays 22 px.
-  The mark leaves when the busy signal falls (INF-6365's review, the captain's choice: "Spin the first mate's mark beside your card answer").
-  The phone draws the same spinning mark (`MessageComposer.swift`); card threads keep their own working words.
+  While the first mate's busy signal is up (`firstmate_state`),
+  the newest round's mark turns `--hot`,
+  the ember the app uses for work in flight,
+  over `--dur-fast` and three blocks on its screen light up one after another in place of its eyes;
+  no other dots show.
+  Working never takes a reply's place: an operational wake leaves the reply on screen with its own mark at work beside it.
+  A message with no reply yet shows the working mark and "Working…" in `--fg-3` where its reply will go.
+  When the busy signal falls, the mark's eyes come back as it fades to `--accent`; the older round's mark never works.
+  A card round has no reply line, so while it is the newest round its row starts with the same working mark, at least 8 px before the card's glyph, with no words, and stays 22 px.
+  The mark leaves when the busy signal falls (INF-6365's review, the captain's choice: a working mark beside the card answer).
+  The phone keeps the original's spinning mark (`MessageComposer.swift`); card threads keep their own working words.
   Before its turn has started, and after a turn that closed with no words where nothing took effect, the first mate's line is absent and the captain's words stand alone.
 - **The reply line.**
   The core chooses it at the end of each captain turn that read the newest message (`replyLine`; INF-772's plan, the captain's Approve and build).
@@ -210,7 +219,14 @@ A round is one thing the captain did and what came back: a message and the reply
   A failed or paused turn's line is `plainProblem`'s words for it, in `--danger`.
   A message the paused seat keeps says so at once: its receipt (`keptMessageWords`) is the reply line as well as a feed line.
   The core sends it as `firstmate_reply` before the busy signal falls, so the working words turn straight into it as it arrives, and an operational wake never sends one.
-  While the turn that read the newest message writes, its words so far stand in that place, in the reply's color with the mark still spinning, as they arrive (`firstmate_writing`, `FirstmateSessionEvents`): the words of the request running now, with emote marks removed and one still being written held back (`wordsSoFar`), whole each time.
+  While the turn that read the newest message writes,
+  its words so far stand in that place,
+  in the reply's color with the mark still at work,
+  as they arrive (`firstmate_writing`,
+  `FirstmateSessionEvents`):
+  the words of the request running now,
+  with emote marks removed and one still being written held back (`wordsSoFar`),
+  whole each time.
   It stays one reply, never a stream view: a new request of the same turn starts its words over, and the turn's line replaces them in place with no second rise.
   They are live only (`isStreamedEvent`, `docs/connection.md`), so a window that opens mid-turn shows Working… until the next words, and a phone shows Working… until the line.
   When the closing words are the line and differ from it, the core keeps them as written beside it (`replyWords`, the reply's optional `words`), line breaks included, for the conversation.
@@ -503,6 +519,12 @@ While it records, that field keeps its draft read-only and dimmed, and a mark ro
 Microphone lines and voice errors draw under the field that records (`VoiceNotice`'s `field`), and the main message keeps its own pill and hint.
 Enter in a field that records sends nothing, and Esc there abandons the recording and keeps the draft, before the field's own Escape.
 A field that leaves the page before its words come back hands the recording, its words and its lines to the main message, so nothing said is lost.
+In a view of its own,
+such as the game path (`docs/game-path.md`,
+"Writing and talking"),
+the key and the box's microphone button record only into a field with focus,
+and a field that leaves the page while it records ends the recording,
+since no main message is there to show it.
 Each field keeps its own limit: dictated words are never cut, and a field past its limit says so and sends nothing until trimmed ("The card reply row"; `docs/card-threads.md`, "Pointing at a card"; `docs/task-card-tabs.md`, "Typing").
 The other fields still stop every other key at the field: the dictation key is the one key that passes.
 Under control of a task's browser with focus on its page, the keys the page takes stay the page's: right ⌥ and right ⌃ go to the page and record nothing (`TaskBrowserView.tsx`, `docs/task-browser.md`).

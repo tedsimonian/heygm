@@ -22,6 +22,7 @@ import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
 import { projectCommitNames } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
+import type { GameNotebook } from "../game/gameNotebook";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
@@ -64,6 +65,7 @@ import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { UsageStore } from "../storage/usageStore";
+import type { StoryService } from "../story/storyService";
 import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
 import type { startHomeCrewRecords } from "../tasks/homeCrewRecords";
 import type { startHomeTaskProtocol } from "../tasks/homeTaskProtocol";
@@ -125,6 +127,9 @@ export function startHomeCrew({
   taskAhead,
   cardStore,
   knowledge,
+  story,
+  gameNotebook,
+  gamePlanApproved,
   inbox,
   router,
   auth,
@@ -207,6 +212,9 @@ export function startHomeCrew({
   taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskReads"]["taskAhead"];
   cardStore: CardStore;
   knowledge: KnowledgeService;
+  story: StoryService;
+  gameNotebook: GameNotebook;
+  gamePlanApproved: (repoId: string) => void;
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
@@ -424,6 +432,9 @@ export function startHomeCrew({
     taskAhead,
     cardStore,
     knowledge,
+    story,
+    gameNotebook,
+    gamePlanApproved,
     agentSql,
     inbox,
     router,
@@ -506,6 +517,7 @@ export function startHomeCrew({
     jobEnds,
     hasRunningJobs: (taskId) =>
       jobs.hasRunningJobs(taskId) ||
+      changeDelivery.games.running(taskId) ||
       computerLoads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
     lineRun: (taskId) => computerLoads.waitingRun(taskId, tasks.get(taskId)?.deviceId ?? null),
     moveChangedLine: (computerId) =>
@@ -583,7 +595,11 @@ export function startHomeCrew({
     stackDisposition: batches.stackDisposition.bind(batches),
     batchStanding: batches.standing.bind(batches),
     readRunBatch: (taskId, run) => runBatchFacts({ tasks, repos, batches, forgeFor }, taskId, run),
-    killJobs: (taskId, also) => jobs.killForOwner(taskId, also),
+    killJobs: (taskId, also) => {
+      changeDelivery.games.stop(taskId);
+      jobs.killForOwner(taskId, also);
+    },
+    gameChecks: changeDelivery.games,
     purgedFolders,
     leftovers: leftoverPrograms,
     step,

@@ -16,12 +16,10 @@ export interface VoiceInputProps {
   /** Left end of the pill while recording. */
   onAbandon?: () => void;
   onAccept?: () => void;
-  /** Rightmost control while recording. */
+  /** Rightmost control while recording. Enter in the idle input sends (onSubmit) when there is something to send; Shift/left-Option+Enter, or Enter inside an open ``` block, adds a line; Cmd/Ctrl+Enter always sends; an Enter confirming an input-method candidate neither sends nor adds a line. */
   onSubmit?: () => void;
   /** Fired with true/false as the idle input gains/loses focus — hosts use it to put the Firstmate into listening. */
   onFocusChange?: (focused: boolean) => void;
-  /** Fired per keydown in the idle input other than Enter. Enter sends (onSubmit) when there is something to send; Shift/left-Option+Enter, or Enter inside an open ``` block, adds a line; Cmd/Ctrl+Enter always sends; an Enter confirming an input-method candidate neither sends nor adds a line. Hosts use it to kick the Firstmate's spin. */
-  onKeystroke?: () => void;
   width?: number | string;
   style?: React.CSSProperties;
   /** Compose attachments (images only for v1). Each carries a transient preview data URL for the chip. Host owns the list. */

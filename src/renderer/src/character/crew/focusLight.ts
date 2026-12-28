@@ -1,7 +1,7 @@
-import type { OrbitFrame } from "./orbit";
+import type { StageFrame } from "./stageFrame";
 
 /**
- * The project focus on the stage (docs/project-focus.md, docs/crew-orbits.md
+ * The project focus on the stage (docs/project-focus.md, docs/crew-stage.md
  * "Focus"): while the window is focused on a project, a pointer or the
  * keyboard rests on a project's pill, or a crewmate's summary is open,
  * crewmates of every other project drop
@@ -56,12 +56,12 @@ export function lightTarget(input: FocusLightInput, taskId: string): number {
  * from the frame lets its light go.
  */
 export function lightFrame(
-  frame: OrbitFrame,
+  frame: StageFrame,
   input: FocusLightInput,
   state: FocusLightState,
   elapsedMs: number,
   durationMs: number,
-): OrbitFrame {
+): StageFrame {
   const present = new Set<string>();
   let changed = false;
   const crew = frame.crew.map((cm) => {

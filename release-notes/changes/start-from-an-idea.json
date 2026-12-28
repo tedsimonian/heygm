@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "start-from-an-idea",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Start a game from an idea, or from a game you have",
+      "body": "Make a game now opens with two clear choices. Start from an idea takes your whole idea, however long, with pictures and files to look at, and Help me find an idea fills one in for you. Every text box on the way has a microphone button, and no text is ever cut off.",
+      "noPicture": "A release review takes the question if this becomes a highlight.",
+      "noDocsSite": "docs-site/ is the original project's site, which this fork does not publish.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

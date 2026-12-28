@@ -1,0 +1,201 @@
+name: Checks
+
+# This runs a stranger's code, so it gets no secret, a read-only token and
+# GitHub's own throwaway machines. Never change pull_request to
+# pull_request_target here, and never add a secret or a write permission.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  PLAYED_ALONE: src/core/playtest/playtest.integration.test.ts
+
+jobs:
+  code:
+    name: Types, project rules and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      # The whole history, so the change can be compared with where it left main.
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - &pnpm
+        uses: ./.github/actions/pnpm
+      - &node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - &install
+        run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm check
+      - run: pnpm build
+      # These play real games and measure their speed, so nothing else may run beside them.
+      - uses: ./.github/actions/browser-chromium
+      - run: pnpm test "$PLAYED_ALONE"
+
+  # Most people run the app on Windows, whose disk reads two names that differ
+  # only by capital letters as one, so a build that passes on Linux can stop there.
+  windows:
+    name: The app builds on Windows
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - run: pnpm build
+
+  tests:
+    name: Tests, part ${{ matrix.part }} of 8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/browser-chromium
+      - uses: ./.github/actions/linux-test-tools
+      - run: pnpm test --project pure --project unit --project unit-isolated --project integration --exclude "$PLAYED_ALONE" --shard="$PART/8"
+        env:
+          PART: ${{ matrix.part }}
+
+  # Tests that lean on SSH, dns-sd, release rehearsals or a real Chrome are not in the 8 parts
+  # (docs/test-cohorts.md, "Probes"). A change runs the ones it touches.
+  probes:
+    name: The slower tests this change touches
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/browser-chromium
+      - uses: ./.github/actions/linux-test-tools
+      - run: node scripts/affected-probes.ts --run --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+
+  window:
+    name: The app in its real window
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/linux-desktop
+      - run: pnpm build
+      # Every screen, then the two journeys a new person takes (docs/testing/before-done.md).
+      - run: >-
+          xvfb-run -a -s "-screen 0 1600x1000x24"
+          pnpm exec playwright test --no-deps
+          tests/e2e/every-screen.spec.ts tests/e2e/studio.spec.ts tests/e2e/game-path.spec.ts
+          tests/e2e/story.spec.ts tests/e2e/story-tools.spec.ts
+
+  # A change of words can touch hundreds of test files, too many for one computer, so they are split.
+  proof-split:
+    name: Split the change's tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      parts: ${{ steps.split.outputs.parts }}
+    steps:
+      - *checkout
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - id: split
+        run: echo "parts=$(node scripts/contribution/prove-tests.mjs --parts --base "$BASE")" >> "$GITHUB_OUTPUT"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+
+  proof-part:
+    name: The change's tests, part ${{ matrix.part }}
+    needs: proof-split
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.proof-split.outputs.parts) }}
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - uses: ./.github/actions/browser-chromium
+      - uses: ./.github/actions/linux-test-tools
+      # The title is a stranger's text, so it goes in as a variable, never into the command itself.
+      - run: node scripts/contribution/prove-tests.mjs --base "$BASE" --title "$TITLE" --part "$PART" --proof "$RUNNER_TEMP/proof.txt"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PART: ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proof-${{ matrix.part }}
+          path: ${{ runner.temp }}/proof.txt
+          if-no-files-found: ignore
+          overwrite: true
+
+  # Every part passed with the change, and at least one failed without it.
+  proof:
+    name: The change's tests fail without it
+    if: always() && github.event_name == 'pull_request'
+    needs: proof-part
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.proof-part.result }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: proof-*
+          path: proof
+      - run: |
+          grep -rh . proof || {
+            echo "Not proven: no test failed when the change was taken away. Test what was broken."
+            exit 1
+          }
+
+  # One name for the main branch's rule to require (docs/contributions.md).
+  all:
+    name: All checks
+    if: always()
+    needs: [code, windows, tests, probes, window, proof]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "$RESULTS"
+          ! grep -Eq 'failure|cancelled' <<<"$RESULTS"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
