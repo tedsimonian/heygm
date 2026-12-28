@@ -44,8 +44,6 @@ Use what the engine or its maker already offers before writing your own. Read th
 8. **Never show players each other's internet address** if a relay can carry the match instead.
 9. **Any chat or voice needs mute, block and report** before strangers meet. Stores have rules for this ([Xbox](https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/policies/xr/xr015)). Fixed phrases or pings are a safer start (**Ours**). Tell the person to check the rules for children and privacy where they sell.
 
-For coming back after a disconnect, seats, shared rewards and joining late, open gamedev-craft-coop.
-
 ## 4. Prove it with two boxes
 
 Before art or levels: two players, one room, one box each, one thing they both can take. Both see the same winner. It must work with the `home` setting in step 5. If it does not feel good now, more content will not fix it.
@@ -70,4 +68,4 @@ Say for each: **passed**, **failed** or **not tested**.
 
 Two copies on one computer never count as "tested online". Before any paid server, service plan or account, say the likely cost and ask.
 
-Every match should record its id, build number, players' ping and how it ended. That is what crash reports, feedback and gamedev-craft-playtesting need. For who wins too often, open game-balance.
+Every match should record its id, build number, players' ping and how it ended. That is what crash reports, feedback and playtests need. For who wins too often, open game-balance.

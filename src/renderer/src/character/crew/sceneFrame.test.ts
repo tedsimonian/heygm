@@ -104,6 +104,7 @@ describe("the framed scene's rule", () => {
         placeOf: () => "code",
         stepsOf: () => 0,
         checks: () => false,
+        runsOn: () => ({ model: "Opus 5.6", think: 3 }),
       });
       for (const still of [true, false]) {
         const frame = table.arrange(model.update(0, still), model.clusters(), 0, still);

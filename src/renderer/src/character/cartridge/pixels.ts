@@ -5,19 +5,36 @@ import type { CartridgeLook } from "./table";
 // The little pixel pictures the table shows: a film on each cartridge's
 // label, one for each kind of job. The GM's face is in `@shared/gmFace`.
 
+type Inks = Readonly<Record<keyof typeof INK, string>>;
+
 export function dotsOn(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
   dotWidth: number,
   dotHeight: number,
+  inks: Inks = INK,
 ): Dots {
   return (dx, dy, w, h, ink) => {
-    ctx.fillStyle = INK[ink];
+    ctx.fillStyle = inks[ink];
     // The sliver over keeps neighbouring dots from showing a seam between them.
     ctx.fillRect(x + dx * dotWidth, y + dy * dotHeight, w * dotWidth + 0.4, h * dotHeight + 0.4);
   };
 }
+
+/** The inks of a cartridge's little screen: cream and its shell's own color, so no other color seems to say something. */
+export const filmInks = (tint: string): Inks => ({
+  ...INK,
+  yellow: INK.cream,
+  red: tint,
+  blue: tint,
+  green: tint,
+  pink: tint,
+  brown: tint,
+});
+/** A question keeps the yellow that says it needs the person, and a tick stands on cream. */
+export const ASKS_INKS: Inks = INK;
+export const TICK_INKS: Inks = { ...INK, green: "#0f6b4c" };
 
 /** A label is 14 dots by 11. */
 export const LABEL = { columns: 14, rows: 11 } as const;

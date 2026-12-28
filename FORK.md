@@ -16,7 +16,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
 - **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
-- **Game craft.** Added a runbook with 19 game skills from gamedev-craft. Ten of them also hold rules from our own record of an 18-week game.
+- **Game craft.** Added a runbook with our own game skills and a guide for the GM. Parts of the guide are adapted from gamedev-craft.
 - **Game notebook.** Added a notebook for each game, kept in the game's own folder. Helpers read the newest version, and a change is told only to those at work on that part (`docs/game-notebook.md`).
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
 - **Game code.** Added our own skill, `game-code`, a page of facts for choosing a coding language.
@@ -26,6 +26,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **App icon and logo.** Our own: the GM's console (`scripts/render-app-icon.mjs`).
 - **Game art and sound.** Added the asset folder, its checks and license records, the limit for paid jobs, and the import into engines (`docs/game-assets.md`).
 - **Game languages.** Added our own skill, `game-languages`, with a checker for a game's translation files.
+- **Console games.** Added our own skill, `game-consoles`, for Xbox, PlayStation, Nintendo Switch and Steam Deck, from public pages only.
 - **Multiplayer and balance.** Added our own skills, `game-multiplayer` with a bad internet tester and `game-balance` with a match results checker.
 - **Plugins from other AI tools.** Settings → Runbooks takes the address of a skill or plugin made for another AI tool, shows what it brings and what it costs in tokens, and adds it after a yes (`docs/runbooks.md`, "Skills and plugins from other tools").
 - **Game tools.** Settings → Integrations has buttons for Unity, Unreal Engine, Godot, Blender, PixelLab, Tripo, ElevenLabs and Meshy. Actions that may cost money ask first, unless a listed price fits the person's limit for paid jobs (`docs/integrations.md`, "Game tools" and "Paid actions").

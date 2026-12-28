@@ -33,7 +33,7 @@ export type ReviewerChoiceModel = {
   miss?: string;
 };
 
-export type ReviewStart = "first-mate" | "click" | "repair" | "critique";
+export type ReviewStart = "first-mate" | "click" | "risk" | "repair" | "critique";
 
 export type ReviewerChoiceInput = {
   builder: {
@@ -73,13 +73,15 @@ const UNSURE = "unsure";
 const IF_NOT_NOW = { wait: "wait" } as const;
 
 const STARTED: Record<ReviewStart, string> = {
-  "first-mate": "the first mate started it; nobody pressed the Review carefully button",
-  click: "the person pressed the Review carefully button on the task's merge card",
+  "first-mate": "the first mate started it; nobody pressed the Review first button",
+  click: "the person pressed the Review first button on the task's merge card",
+  // i18n-exempt: served to the model that answers the reviewer question
+  risk: "the app started it on its own, because the change was rated high risk; nobody pressed the Review first button",
   repair:
-    "the app started it on its own, to check that bringing an approved change up to date kept it; nobody pressed the Review carefully button",
+    "the app started it on its own, to check that bringing an approved change up to date kept it; nobody pressed the Review first button",
   critique:
     // i18n-exempt: served to the model that answers the reviewer question
-    "the person pressed the Critique button on the plan card, asking for an independent critique of the plan before approving it; a critique of a plan is a review of a plan, so a direction about which model reviews plans or answers applies to it; nobody pressed the Review carefully button",
+    "the person pressed the Critique button on the plan card, asking for an independent critique of the plan before approving it; a critique of a plan is a review of a plan, so a direction about which model reviews plans or answers applies to it; nobody pressed the Review first button",
 };
 
 const DELIVERS: Record<Deliverable, string> = {
@@ -142,7 +144,7 @@ export function reviewerChoiceOptions(
 }
 
 const WHICH =
-  "A direction calls for a model when it says which model reviews, or independently reviews, work like this, by its name, a shortened name or its provider and line (for example GPT-6.2 Sol, Sol, Opus 5.5 or Claude Opus). Check each condition it sets against the facts: the project against project, plans, answers or code changes against task_delivers, how carefully it ships (Quick, Default or Careful) against care, a press of the Review carefully button against review_started only, never against care, which model or provider built it against built_on_model, and how the review started against review_started. When every condition holds, the direction calls for its model even though the usual pick is another, and even when it says other reviews use the usual model. A direction that keeps a review off the model or provider that built the work never calls for that model.";
+  "A direction calls for a model when it says which model reviews, or independently reviews, work like this, by its name, a shortened name or its provider and line (for example GPT-6.2 Sol, Sol, Opus 5.5 or Claude Opus). Check each condition it sets against the facts: the project against project, plans, answers or code changes against task_delivers, how carefully it ships (Quick, Default or Careful) against care, a press of the Review first button against review_started only, never against care, which model or provider built it against built_on_model, and how the review started against review_started. When every condition holds, the direction calls for its model even though the usual pick is another, and even when it says other reviews use the usual model. A direction that keeps a review off the model or provider that built the work never calls for that model.";
 // i18n-exempt: served to the model that answers the reviewer question
 const PRESS_WORDS =
   "4. The person pressed Critique with words (words_sent_with_press). When those words name a listed model, by its name, a shortened name or its provider and line, as the one to critique, review or look at the plan, they call for that model as a direction does, and the answer names it even with no standing direction. Words that only say what to look at, or ask for care or thoroughness, name no model.";

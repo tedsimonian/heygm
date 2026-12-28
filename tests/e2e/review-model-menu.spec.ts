@@ -33,7 +33,7 @@ import { starterFor } from "./starters";
 import { pressKey, pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 /**
- * The model menu on Critique and Review carefully (INF-17040's plan, part
+ * The model menu on Critique and Review first (INF-17040's plan, part
  * review-model-menu; docs/delivery-rigor.md, "Choosing the model that
  * reviews"). The captain's words: "i want these critique, advise and review
  * carefully button to all have a dropdown that can allow the user to
@@ -296,7 +296,7 @@ test("Critique's model menu: a pick sets the button and starts nothing, Auto and
   });
 });
 
-test("Review carefully's model menu: the press reviews on the picked model and the builder's timeline names it", async () => {
+test("Review first's model menu: the press reviews on the picked model and the builder's timeline names it", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-review-model-menu-merge-");
   const repo = seedRepo(userDataDir);

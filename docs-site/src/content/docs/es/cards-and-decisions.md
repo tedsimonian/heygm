@@ -282,12 +282,14 @@ Un archivo del cambio sale de la versión que se ofrece, y la fila indica cuánd
 Una tarjeta de fusión sobre una solicitud de incorporación de cambios que abrió otra persona dice de quién es en su línea superior, como **Solicitud de incorporación de cambios de @octo-crew**.
 Todo lo demás se ve como en las tuyas.
 Si su autor la presentó con la revisión cuidadosa de HeyGM, la línea Revisión muestra su registro, que la app lee de la descripción de la solicitud y no puede confirmar; la revisión de tu propia tripulación siempre va primero.
-Si su registro ya cubre la versión ofrecida, **Revisar con cuidado** pregunta otra vez antes de empezar otra revisión.
+Si su registro ya cubre la versión ofrecida, **Revisar primero** pregunta otra vez antes de empezar otra revisión.
 
 **Los botones.**
-**Fusionar la solicitud de incorporación de cambios** la fusiona, **Revisar con cuidado** pide primero una revisión independiente, y **Descartar** pide confirmación antes de terminar la tarea sin fusionar los cambios.
+**Fusionar la solicitud de incorporación de cambios** la fusiona, **Revisar primero** pide primero una revisión independiente, y **Descartar** pide confirmación antes de terminar la tarea sin fusionar los cambios.
 Tu trabajo queda guardado.
-**Revisar con cuidado** también aparece en un proyecto que fusiona por su cuenta cuando el tripulante, siguiendo una de tus directrices, te deja esta fusión a ti.
+En un proyecto que se queda en tu computadora, **Revisar primero** aparece cuando un riesgo se califica como medio o más alto.
+
+**Revisar primero** también aparece en un proyecto que fusiona por su cuenta cuando el tripulante, siguiendo una de tus directrices, te deja esta fusión a ti.
 Cuando el servidor del proyecto todavía necesita la revisión de una persona, el botón dice **Fusionar cuando se apruebe**: tu clic se guarda, la tarea espera a los revisores que nombra, y el cambio se fusiona en cuanto lo aprueban. Si GitHub permite a tu sesión fusionar sin la revisión, el botón sigue diciendo **Fusionar la solicitud de incorporación de cambios**, la línea **Aprobación** dice que tu sesión puede fusionar sin ella, y tu clic fusiona en el acto.
 Cuando las fusiones de un proyecto necesitan revisión, su solicitud de incorporación de cambios se abre como un borrador, y el botón dice **Enviar a revisión**: tu clic la marca como lista para las personas que nombra la tarjeta, o la tarjeta dice quién puede aprobarla cuando el servicio no pide revisión a nadie, y el cambio se fusiona cuando se aprueba.
 Consulta [Tu primera tarea](/es/your-first-task/) para saber qué hace cada botón mientras las comprobaciones están en curso o después de que fallan.
@@ -307,7 +309,7 @@ Una línea de crítica al final de la tarjeta, justo encima de sus botones, dice
 Después de que el plan cambie, el botón dice **Criticar de nuevo**.
 Decidir automáticamente y deslizar nunca lo pulsan.
 
-**Criticar** y **Revisar con cuidado** tienen cada uno una pequeña flecha junto a sus palabras que elige el modelo que hace la revisión.
+**Criticar** y **Revisar primero** tienen cada uno una pequeña flecha junto a sus palabras que elige el modelo que hace la revisión.
 **Auto**, el valor por defecto, deja que la app elija como antes; un nivel o un modelo que elijas aparece en el botón, como **Criticar con Grok 5 Heavy**, y no inicia nada hasta que pulses el botón.
 Elige **Auto** otra vez, o pulsa Suprimir sobre la flecha, para borrarlo.
 

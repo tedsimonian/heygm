@@ -122,6 +122,8 @@ export type CrewStageProps = {
   onAskGm?: (place: string) => void;
   /** Where a computer that is away can be looked after. */
   onDevices?: () => void;
+  /** Shows what lies in the case. */
+  onCase?: () => void;
   /** Where the view's own buttons are drawn: over the stage, not in the scene that moves. */
   viewHost?: HTMLElement | null | undefined;
   /** Whether the view comes closer than full size, or leaves it. */
@@ -189,6 +191,7 @@ export function CrewStage({
   onOpen,
   onAskGm,
   onDevices,
+  onCase,
   viewHost,
   onNear,
   summaryRoom,
@@ -963,7 +966,7 @@ export function CrewStage({
           dark: on < 0.5,
         })),
         piles: [...piles],
-        trays: spots.filter(({ kind }) => kind === "tray").length,
+        finished: table.shown().case.count,
       };
       const saidKey = JSON.stringify(saidNow);
       if (saidRef.current !== saidKey) {
@@ -972,7 +975,7 @@ export function CrewStage({
       }
       placeSpots(spotRefs.current, spots, extent);
       if (openRef.current) {
-        // A computer that was unplugged, or trays nobody rests in, take their list with them.
+        // A computer that was unplugged, or a tray nobody rests in, takes their list with them.
         if (spots.some(({ key }) => key === openRef.current)) placeCloser();
         else setOpenPlace(null);
       }
@@ -1184,8 +1187,12 @@ export function CrewStage({
           clusters={clusters}
           homeNamed={byProject}
           open={openPlace}
+          caseOpen={table.looksIn}
           interactive={interactive}
-          onPress={(key) => setOpenPlace((now) => (now === key ? null : key))}
+          onPress={(key) => {
+            setOpenPlace((now) => (now === key || key === "case" ? null : key));
+            if (key === "case") onCase?.();
+          }}
           hold={(key, node) => {
             if (!node) {
               spotRefs.current.delete(key);

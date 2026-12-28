@@ -111,6 +111,7 @@ export function ReducedMotionIndicator() {
       <button
         ref={buttonRef}
         type="button"
+        aria-label={REDUCED_MOTION_COPY.label}
         aria-describedby={open ? panelId : undefined}
         aria-expanded={open}
         onFocus={(event) => {
@@ -134,7 +135,7 @@ export function ReducedMotionIndicator() {
         }}
       >
         <Badge tone="warn" dot>
-          {REDUCED_MOTION_COPY.label}
+          <span data-reduced-motion-name="">{REDUCED_MOTION_COPY.label}</span>
         </Badge>
       </button>
       {drawn && <ReducedMotionPanel ref={panelRef} id={panelId} />}

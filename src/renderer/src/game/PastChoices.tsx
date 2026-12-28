@@ -86,7 +86,7 @@ export function RememberedChoices() {
               <span>{QUESTION_WORDS[id].title()}</span>
               <span className="fm-game-small">{pickWords({ [id]: memory.remembered[id] })}</span>
               <Button
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 disabled={busy}
                 aria-label={m.gameMemoryForgetLabel({ question: QUESTION_WORDS[id].title() })}

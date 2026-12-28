@@ -1,0 +1,13 @@
+{
+  "wordsClose": "Закрыть",
+  "wordsCommandWords": "глоссарий, значение, термины, объяснить, словарь, помощь",
+  "wordsGroupAi": "ИИ и инструменты",
+  "wordsGroupGame": "Создание игры",
+  "wordsGroupPeople": "Кто делает работу",
+  "wordsGroupWork": "Ваша работа и её изменения",
+  "wordsNone": "Ни одно слово не подходит к «{search}».",
+  "wordsSearch": "Искать слова",
+  "wordsSeeAll": "Посмотреть все слова",
+  "wordsTitle": "Слова HeyGM",
+  "wordsUnderline": "Подчёркивать эти слова"
+}

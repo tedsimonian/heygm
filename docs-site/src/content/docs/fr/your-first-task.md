@@ -64,7 +64,7 @@ Lisez la carte, puis choisissez :
 
 - **Fusionner la demande de tirage** fusionne le changement là où votre projet est hébergé.
   Pour un projet conservé uniquement sur l’ordinateur où vit votre second, le bouton indique **Fusionner la branche**.
-- **Revoir minutieusement**, sur une demande de tirage, demande d’abord une revue indépendante.
+- **Revoir d’abord** demande d’abord une revue indépendante.
   Une nouvelle carte de fusion revient une fois la revue réussie.
 - **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
   Votre travail reste enregistré.

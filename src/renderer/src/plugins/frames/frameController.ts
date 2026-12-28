@@ -26,7 +26,6 @@ import {
   type FrameError,
   type FrameLog,
   type FramePicture,
-  type FramePrivacy,
   type FrameQuestioned,
   type FrameRequest,
   type FrameSound,
@@ -41,6 +40,7 @@ import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocum
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
+import { type FrameLook, type FrameWord, lookMessage } from "./frameLook";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
@@ -264,6 +264,8 @@ export type FrameMountSpec = {
   onPrivateShown?: (document: string, shown: boolean) => void;
   /** The document's Esc hid the details a press showed there; the mount checks focus before hiding the rest. */
   onPrivateHide?: () => void;
+  /** The word of HeyGM the pointer is on in the document, or null as it leaves (docs/words.md). */
+  onWord?: (word: FrameWord) => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
    * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
@@ -494,11 +496,7 @@ export type FrameRevealed = {
 
 export class FrameController {
   private spec: FrameMountSpec;
-  private theme: FrameTheme;
-  /** The window's choice on personal details, sent with every theme; none until a host gives one. */
-  private privacy: FramePrivacy | undefined;
-  /** The color theme's rule last given, sent with every theme; none until a host gives one. */
-  private colors: string | undefined;
+  private look: FrameLook;
   private ready = false;
   private reuseReads = false;
   private documentId: string | undefined;
@@ -562,7 +560,7 @@ export class FrameController {
     private readonly port: FramePort,
   ) {
     this.spec = spec;
-    this.theme = theme;
+    this.look = { theme };
     this.subscriptions = new FrameSubscriptions(
       deps.executor,
       (message) => this.port.post(message),
@@ -598,25 +596,13 @@ export class FrameController {
 
   /** Dark or Light, and the rule that lays the window's color theme over it (docs/themes.md). */
   setTheme(theme: FrameTheme, colors?: string): void {
-    this.theme = theme;
-    this.colors = colors;
-    if (this.ready) this.port.post(this.themeMessage());
+    this.setLook({ theme, colors });
   }
 
-  /** Whether the page hides personal details, sent with the theme as part of the window's look. */
-  setPrivacy(privacy: FramePrivacy): void {
-    this.privacy = privacy;
-    if (this.ready) this.port.post(this.themeMessage());
-  }
-
-  private themeMessage(): HostMessage {
-    return {
-      fm: V,
-      type: "theme",
-      theme: this.theme,
-      ...(this.colors === undefined ? {} : { colors: this.colors }),
-      ...(this.privacy === undefined ? {} : { private: this.privacy }),
-    };
+  /** The theme, whether personal details hide, or the words underlined: the page hears its whole look. */
+  setLook(look: Partial<FrameLook>): void {
+    this.look = { ...this.look, ...look };
+    if (this.ready) this.port.post(lookMessage(this.look));
   }
 
   /** Hands a part back its state from the full-screen copy (`inf-expanded`). */
@@ -747,7 +733,7 @@ export class FrameController {
         this.ready = true;
         this.reuseReads = message.reuseReads === true;
         this.documentId = message.document;
-        this.port.post(this.themeMessage());
+        this.port.post(lookMessage(this.look));
         if (this.spec.state !== undefined) {
           this.port.post({ fm: V, type: "state", state: this.spec.state });
         }
@@ -928,6 +914,9 @@ export class FrameController {
         return;
       case "private-hide":
         if (message.document === this.documentId) this.spec.onPrivateHide?.();
+        return;
+      case "word":
+        if (message.document === this.documentId) this.spec.onWord?.(message);
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
