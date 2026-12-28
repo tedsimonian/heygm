@@ -501,6 +501,8 @@
   "cardMoveBackTitle": "¿Devolver a tu GM a {provider}?",
   "cardNewChoices": "Otras opciones",
   "cardNewChoicesConfirm": "Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.",
+  "cardNoLimitConfirm": "Entonces gastará sin detenerse a preguntarte.",
+  "cardNoLimitConfirmYes": "Quitar el límite",
   "cardNoteAnnotate": "Anotar",
   "cardNoteCancel": "Cancelar",
   "cardNoteCommentLabel": "Comentar esta parte",
@@ -551,7 +553,7 @@
   "cardPagesAdd": "Añadir algo",
   "cardPagesAll": "Tus respuestas",
   "cardPagesAllWhy": "Pulsa una para cambiarla.",
-  "cardPagesHelpAsk": "Ayúdame a elegir en «{question}». Dime qué haría cada opción en mi juego y cuál elegirías tú.",
+  "cardPagesHelpAsk": "Ayúdame a elegir en «{question}». Dime qué haría cada opción en mi juego y cuál elegirías tú. Responde primero con palabras y cambia un dibujo solo después.",
   "cardPagesHelpSent": "He preguntado. La respuesta llegará a esta tarjeta. Mientras tanto puedes seguir.",
   "cardPagesHideHelp": "Ocultar la ayuda",
   "cardPagesNewAsk": "Ninguna de las opciones de «{question}» me sirve. Muéstrame otras para esta pregunta y conserva mis demás respuestas.",
@@ -975,9 +977,9 @@
   "cardThreadSettingChanged": "cambiado",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "ajustes · {count} valor",
-    "many": "ajustes · {count} de valores",
-    "other": "ajustes · {count} valores"
+    "one": "lo que elegiste hasta ahora · {count}",
+    "many": "lo que elegiste hasta ahora · {count}",
+    "other": "lo que elegiste hasta ahora · {count}"
   },
   "cardThreadSettingsNote": "Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.",
   "cardThreadSettingsSent": "Ajustes enviados con tu respuesta a las {time}",

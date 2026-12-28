@@ -501,6 +501,8 @@
   "cardMoveBackTitle": "Ramener votre GM sur {provider} ?",
   "cardNewChoices": "D’autres choix",
   "cardNewChoicesConfirm": "Cette carte se ferme. Votre GM cherche d’autres choix et vous repose la question.",
+  "cardNoLimitConfirm": "La tâche dépensera alors sans s’arrêter pour vous demander.",
+  "cardNoLimitConfirmYes": "Retirer la limite",
   "cardNoteAnnotate": "Annoter",
   "cardNoteCancel": "Annuler",
   "cardNoteCommentLabel": "Commentaire sur cette partie",
@@ -551,7 +553,7 @@
   "cardPagesAdd": "Ajouter quelque chose",
   "cardPagesAll": "Vos réponses",
   "cardPagesAllWhy": "Appuyez sur l’une d’elles pour la changer.",
-  "cardPagesHelpAsk": "Aidez-moi à choisir pour « {question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.",
+  "cardPagesHelpAsk": "Aidez-moi à choisir pour « {question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez. Répondez d’abord avec des mots, et ne changez un dessin qu’ensuite.",
   "cardPagesHelpSent": "J’ai posé la question. La réponse arrivera dans cette carte. Vous pouvez continuer en attendant.",
   "cardPagesHideHelp": "Masquer l’aide",
   "cardPagesNewAsk": "Aucun des choix pour « {question} » ne convient. Montrez-m’en d’autres pour cette question et gardez mes autres réponses.",
@@ -975,9 +977,9 @@
   "cardThreadSettingChanged": "modifié",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "réglages · {count} valeur",
-    "many": "réglages · {count} valeurs",
-    "other": "réglages · {count} valeurs"
+    "one": "vos choix jusqu’ici · {count}",
+    "many": "vos choix jusqu’ici · {count}",
+    "other": "vos choix jusqu’ici · {count}"
   },
   "cardThreadSettingsNote": "Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.",
   "cardThreadSettingsSent": "Réglages envoyés avec votre réponse à {time}",

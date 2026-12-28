@@ -997,6 +997,8 @@
 "cardMoveBackTitle" = "Chuyển GM của bạn trở lại %1$@?";
 "cardNewChoices" = "Lựa chọn khác";
 "cardNewChoicesConfirm" = "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.";
+"cardNoLimitConfirm" = "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.";
+"cardNoLimitConfirmYes" = "Bỏ giới hạn";
 "cardNoteAnnotate" = "Ghi chú";
 "cardNoteCancel" = "Hủy";
 "cardNoteCommentLabel" = "Nhận xét về phần này";
@@ -1035,7 +1037,7 @@
 "cardPagesAdd" = "Thêm điều gì đó";
 "cardPagesAll" = "Câu trả lời của bạn";
 "cardPagesAllWhy" = "Nhấn vào một câu để đổi.";
-"cardPagesHelpAsk" = "Giúp tôi chọn cho “%1$@”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.";
+"cardPagesHelpAsk" = "Giúp tôi chọn cho “%1$@”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.";
 "cardPagesHelpSent" = "Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.";
 "cardPagesHideHelp" = "Ẩn trợ giúp";
 "cardPagesNewAsk" = "Không lựa chọn nào cho “%1$@” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.";
@@ -2735,6 +2737,7 @@
 "gameFilesTooBig" = "Lớn hơn 50 MB nên tôi bỏ qua: %1$@. Các tệp khác vẫn còn.";
 "gameFilesWhere" = "Nơi lưu ghi chú của trò chơi";
 "gameFirstVersionTask" = "Phiên bản đầu tiên của %1$@";
+"gameFirstWait" = "Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.";
 "gameFolderRefused" = "Tôi không thể ghi vào %1$@ vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.";
 "gameFoundAdds" = "Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.";
 "gameFoundEngine" = "Trò chơi dùng %1$@.";
@@ -2836,8 +2839,10 @@
 "gameMemorySuggest" = "Gợi ý những gì bạn từng chọn";
 "gameMemoryTitle" = "Những gì tôi nhớ cho các trò chơi sau của bạn";
 "gameMemoryUnreadable" = "Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.";
+"gameMine" = "Trò chơi của tôi";
 "gameMultiplayerNote" = "Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.";
 "gameMyPick" = "Gợi ý của tôi";
+"gameNameChange" = "Đổi tên";
 "gameNameDefault" = "Trò chơi của tôi";
 "gameNameLabel" = "Tên trò chơi của bạn";
 "gameNameSave" = "Lưu tên";
@@ -2926,6 +2931,7 @@
 "gamePlatformsWhy" = "Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.";
 "gamePlay" = "Chơi trò chơi của bạn";
 "gamePlayAgain" = "Chơi lại";
+"gamePlayBefore" = "Một trợ lý vẫn đang sửa. Đây là trò chơi trước khi sửa.";
 "gamePlayFailed" = "Trò chơi không mở được. Hãy nhờ GM sửa cách khởi động.";
 "gamePlayNamed" = "Chơi %1$@";
 "gamePlayNothing" = "Chưa có gì để chơi";
@@ -5553,6 +5559,7 @@
 "recordHelperLocalCare" = "Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.";
 "recordHitProblem" = "gặp sự cố: %1$@";
 "recordInterruptRequested" = "đã yêu cầu ngắt";
+"recordJoinedBy" = "Các thay đổi này giờ đã có trong game. “%1$@” đã thêm chúng.";
 "recordKnowledgeUsedNote" = "Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.";
 "recordLabelKnowledgeUsed" = "Kiến thức đã dùng";
 "recordLabelLiveValidation" = "Kiểm chứng trực tiếp";

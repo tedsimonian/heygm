@@ -1177,6 +1177,8 @@
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
     <string name="cardNewChoices">其他選擇</string>
     <string name="cardNewChoicesConfirm">這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。</string>
+    <string name="cardNoLimitConfirm">之後它會繼續花費，不再停下來詢問你。</string>
+    <string name="cardNoLimitConfirmYes">取消上限</string>
     <string name="cardNoteAnnotate">加註</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">對這個部分留言</string>
@@ -1221,7 +1223,7 @@
     <string name="cardPagesAdd">補充一點</string>
     <string name="cardPagesAll">你的回答</string>
     <string name="cardPagesAllWhy">按一個就能修改。</string>
-    <string name="cardPagesHelpAsk">幫我選「%1$s」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。</string>
+    <string name="cardPagesHelpAsk">幫我選「%1$s」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。</string>
     <string name="cardPagesHelpSent">我問了。回答會出現在這張卡片裡。在那之前你可以繼續。</string>
     <string name="cardPagesHideHelp">收起說明</string>
     <string name="cardPagesNewAsk">「%1$s」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。</string>
@@ -1581,7 +1583,7 @@
     <string name="cardThreadSettingAsProposed">照提議</string>
     <string name="cardThreadSettingChanged">已變更</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">設定 · %1$s 個值</item>
+        <item quantity="other">你目前的選擇 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">已作為背景資訊送給作者。回覆絕不代表核准建置。</string>
     <string name="cardThreadSettingsSent">設定已在 %1$s 隨你的回覆送出</string>
@@ -3056,6 +3058,7 @@
     <string name="gameFilesTooBig">超過 50 MB，所以沒有加入：%1$s。其他檔案都還在。</string>
     <string name="gameFilesWhere">遊戲筆記放在哪裡</string>
     <string name="gameFirstVersionTask">%1$s 的第一個版本</string>
+    <string name="gameFirstWait">我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。</string>
     <string name="gameFolderRefused">我無法寫入 %1$s，因為它是連結或檔案。請重新命名，然後再試一次。</string>
     <string name="gameFoundAdds">我會加一個名為「game」的資料夾來放筆記，如果專案沒有歷史記錄就建一個。你自己的檔案保持不變。</string>
     <string name="gameFoundEngine">它使用 %1$s。</string>
@@ -3157,8 +3160,10 @@
     <string name="gameMemorySuggest">建議你以前選過的答案</string>
     <string name="gameMemoryTitle">我為你以後的遊戲記住的內容</string>
     <string name="gameMemoryUnreadable">我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。</string>
+    <string name="gameMine">我的遊戲</string>
     <string name="gameMultiplayerNote">和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。</string>
     <string name="gameMyPick">我的推薦</string>
+    <string name="gameNameChange">修改名稱</string>
     <string name="gameNameDefault">我的遊戲</string>
     <string name="gameNameLabel">遊戲名稱</string>
     <string name="gameNameSave">儲存名稱</string>
@@ -3247,6 +3252,7 @@
     <string name="gamePlatformsWhy">還不確定就什麼都不選。網頁連結最容易分享。</string>
     <string name="gamePlay">玩你的遊戲</string>
     <string name="gamePlayAgain">再玩一次</string>
+    <string name="gamePlayBefore">助手還在修改。這是修改之前的遊戲。</string>
     <string name="gamePlayFailed">你的遊戲沒能開啟。請讓 GM 修好啟動方式。</string>
     <string name="gamePlayNamed">玩 %1$s</string>
     <string name="gamePlayNothing">還沒有可以玩的東西</string>
@@ -6168,6 +6174,7 @@
     <string name="recordHelperLocalCare">本機合併使用預設謹慎度；pull request 仍要求謹慎。</string>
     <string name="recordHitProblem">遇到問題：%1$s</string>
     <string name="recordInterruptRequested">已要求中斷</string>
+    <string name="recordJoinedBy">這些改動現在已在遊戲中，由「%1$s」加入。</string>
     <string name="recordKnowledgeUsedNote">這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。</string>
     <string name="recordLabelKnowledgeUsed">用到的知識</string>
     <string name="recordLabelLiveValidation">實際驗證</string>

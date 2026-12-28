@@ -527,6 +527,8 @@
   "cardMoveBackTitle": "Přesunout vašeho GM zpět k poskytovateli {provider}?",
   "cardNewChoices": "Jiné možnosti",
   "cardNewChoicesConfirm": "Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.",
+  "cardNoLimitConfirm": "Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.",
+  "cardNoLimitConfirmYes": "Zrušit limit",
   "cardNoteAnnotate": "Připomínkovat",
   "cardNoteCancel": "Zrušit",
   "cardNoteCommentLabel": "Komentovat tuto část",
@@ -579,7 +581,7 @@
   "cardPagesAdd": "Něco přidat",
   "cardPagesAll": "Vaše odpovědi",
   "cardPagesAllWhy": "Stisknutím odpověď změníte.",
-  "cardPagesHelpAsk": "Pomozte mi vybrat u „{question}“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.",
+  "cardPagesHelpAsk": "Pomozte mi vybrat u „{question}“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.",
   "cardPagesHelpSent": "Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.",
   "cardPagesHideHelp": "Skrýt nápovědu",
   "cardPagesNewAsk": "Žádná z možností u „{question}“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.",
@@ -1024,10 +1026,10 @@
   "cardThreadSettingChanged": "změněno",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "nastavení · {count} hodnota",
-    "few": "nastavení · {count} hodnoty",
-    "many": "nastavení · {count} hodnoty",
-    "other": "nastavení · {count} hodnot"
+    "one": "tvé dosavadní volby · {count}",
+    "few": "tvé dosavadní volby · {count}",
+    "many": "tvé dosavadní volby · {count}",
+    "other": "tvé dosavadní volby · {count}"
   },
   "cardThreadSettingsNote": "Odesláno autorovi jako kontext. Odpověď nikdy neschvaluje realizaci.",
   "cardThreadSettingsSent": "Nastavení odesláno s vaší odpovědí v {time}",

@@ -228,7 +228,8 @@ export const AS_BUILT_WORDS = "As built";
  * is not a preview. A skip sends that option, and the record says so
  * (`cardAnswerLines`).
  */
-export const DEFAULT_WORDS = "Default";
+// i18n-exempt: one of the frame's own tags, which are English in every language, as Recommended is
+export const DEFAULT_WORDS = "Suggested";
 
 const correlationId = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
 const fmMarker = z.literal(FRAME_BRIDGE_VERSION);

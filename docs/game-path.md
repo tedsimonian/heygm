@@ -16,7 +16,7 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
 
 - **Start from an idea** makes the game from the words and files in the box:
   the app makes a project,
-  names the game from the first words,
+  names the game from the first words, with three dots when the idea goes on,
   or by its own short name for one of our ideas,
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
@@ -37,15 +37,19 @@ On Home, one row above the message box names the open game and its step, with **
 
 ## A step's page
 
-The eight steps stand in one row at the top (`PathRow.tsx`), and Build and Demo share a frame with the number of the round.
+The open game's name stands above everything, with **Change the name**, and **My games** when there is more than one (`GamePath.tsx`).
+The eight steps stand in one row under it (`PathRow.tsx`), and Build and Demo share a frame with the number of the round.
 Below is the page of the step that is open (`StepPage.tsx`): what the step is for, the real work in it, and one yellow button for the next thing.
 
 - The work rows are the game's own tasks from the board (`useGameTasks.ts`), each opened by its button.
   Starting the first version or a small change stays on the page, where its row says how it goes.
+  While the first version is made, the row also says that questions with drawings come first and can take 10 minutes.
   A task names its project and not the folder, so a task is matched through the board's `projects[].repos[]`.
+  Finished work that is not in the game says so, as on the page of all work (`notJoined`).
+  While a helper changes the game, the row to play says that what opens is the game from before.
 - A helper that waits for the person makes the yellow button **Answer**.
 - A step the person is not in says how it stands and offers to work on it now.
-- The step's other questions are listed with their answers, each with a way to change it.
+- The idea and the step's other questions are listed with their answers, each with a way to change it.
 
 ## Rounds
 
@@ -252,3 +256,12 @@ The folder may not be a link.
 In a project the app made, the folder is committed when a step ends or the person leaves the path, on its own and with nothing else, so a crewmate's working copy has it.
 Before a task's work is merged, the app commits what the path wrote since then (`keepBeforeLanding`), so an answer or a play never stands in the way of a merge.
 In a folder the person brought, their history is theirs: the files are written and the last page says that they are not committed.
+
+A folder that came without a history gets one from the app (`gameHistory.ts`), because a helper works in a copy made from the last save.
+The whole game is saved when its path starts, when a step ends, before a small change and before a task's work is merged.
+Left out are files with keys and passwords,
+what the engine makes again by itself,
+folders with a history of their own,
+and files over 100 MB;
+the list is in the folder's `.git/info/exclude`,
+so no file of the person's changes.

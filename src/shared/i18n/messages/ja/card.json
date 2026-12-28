@@ -449,6 +449,8 @@
   "cardMoveBackTitle": "GMを {provider} に戻しますか？",
   "cardNewChoices": "別の選択肢",
   "cardNewChoicesConfirm": "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。",
+  "cardNoLimitConfirm": "以後は確認のために止まらず、費用を使い続けます。",
+  "cardNoLimitConfirmYes": "上限を外す",
   "cardNoteAnnotate": "注釈を付ける",
   "cardNoteCancel": "キャンセル",
   "cardNoteCommentLabel": "この部分へのコメント",
@@ -495,7 +497,7 @@
   "cardPagesAdd": "何か書き足す",
   "cardPagesAll": "あなたの答え",
   "cardPagesAllWhy": "押すと変えられます。",
-  "cardPagesHelpAsk": "「{question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。",
+  "cardPagesHelpAsk": "「{question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。",
   "cardPagesHelpSent": "質問しました。答えはこのカードに届きます。それまで先に進めます。",
   "cardPagesHideHelp": "ヘルプを閉じる",
   "cardPagesNewAsk": "「{question}」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。",
@@ -877,7 +879,7 @@
   "cardThreadSettingChanged": "変更",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "設定 · {count}項目"
+    "other": "ここまでの選択 · {count}"
   },
   "cardThreadSettingsNote": "参考として作成者に送られます。返信で作成が承認されることはありません。",
   "cardThreadSettingsSent": "{time} に返信と一緒に設定を送信",

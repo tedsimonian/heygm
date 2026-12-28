@@ -558,9 +558,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$@ · %1$ld default</string>
+      <string>%2$@ · %1$ld suggested</string>
       <key>other</key>
-      <string>%2$@ · %1$ld defaults</string>
+      <string>%2$@ · %1$ld suggested</string>
     </dict>
   </dict>
   <key>cardAnswersToAnswer</key>
@@ -1326,9 +1326,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>settings · %1$ld value</string>
+      <string>your picks so far · %1$ld</string>
       <key>other</key>
-      <string>settings · %1$ld values</string>
+      <string>your picks so far · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

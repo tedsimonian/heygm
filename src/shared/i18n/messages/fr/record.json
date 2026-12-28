@@ -281,6 +281,7 @@
   "recordHelperLocalCare": "La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.",
   "recordHitProblem": "a rencontré un problème : {error}",
   "recordInterruptRequested": "interruption demandée",
+  "recordJoinedBy": "Ces changements sont maintenant dans le jeu. « {title} » les a ajoutés.",
   "recordKnowledgeUsedNote": "Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.",
   "recordLabelKnowledgeUsed": "Connaissances utilisées",
   "recordLabelLiveValidation": "Validation en direct",

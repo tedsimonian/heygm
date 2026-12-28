@@ -1354,6 +1354,8 @@
     <string name="cardMoveBackTitle">Вернуть вашего GM к провайдеру %1$s?</string>
     <string name="cardNewChoices">Другие варианты</string>
     <string name="cardNewChoicesConfirm">Эта карточка закроется. Ваш GM придумает другие варианты и спросит ещё раз.</string>
+    <string name="cardNoLimitConfirm">Дальше она будет тратить деньги, не останавливаясь, чтобы спросить вас.</string>
+    <string name="cardNoLimitConfirmYes">Снять лимит</string>
     <string name="cardNoteAnnotate">Пометить</string>
     <string name="cardNoteCancel">Отменить</string>
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
@@ -1404,7 +1406,7 @@
     <string name="cardPagesAdd">Добавить что-то</string>
     <string name="cardPagesAll">Ваши ответы</string>
     <string name="cardPagesAllWhy">Нажмите на ответ, чтобы изменить его.</string>
-    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.</string>
+    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы. Сначала ответьте словами, а рисунки меняйте только после этого.</string>
     <string name="cardPagesHelpSent">Вопрос отправлен. Ответ придёт в эту карточку. А пока можно идти дальше.</string>
     <string name="cardPagesHideHelp">Скрыть помощь</string>
     <string name="cardPagesNewAsk">Ни один вариант для «%1$s» не подходит. Покажите новые для этого вопроса и сохраните остальные мои ответы.</string>
@@ -1827,10 +1829,10 @@
     <string name="cardThreadSettingAsProposed">как предложено</string>
     <string name="cardThreadSettingChanged">изменено</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">настройки · %1$s значение</item>
-        <item quantity="few">настройки · %1$s значения</item>
-        <item quantity="many">настройки · %1$s значений</item>
-        <item quantity="other">настройки · %1$s значения</item>
+        <item quantity="one">ваш выбор на данный момент · %1$s</item>
+        <item quantity="few">ваш выбор на данный момент · %1$s</item>
+        <item quantity="many">ваш выбор на данный момент · %1$s</item>
+        <item quantity="other">ваш выбор на данный момент · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>
@@ -3374,6 +3376,7 @@
     <string name="gameFilesTooBig">Больше 50 МБ, поэтому не добавлено: %1$s. Остальные файлы на месте.</string>
     <string name="gameFilesWhere">Где лежат заметки об игре</string>
     <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
+    <string name="gameFirstWait">Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
     <string name="gameFoundAdds">Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.</string>
     <string name="gameFoundEngine">Она сделана на %1$s.</string>
@@ -3475,8 +3478,10 @@
     <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
     <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
     <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
+    <string name="gameMine">Мои игры</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
+    <string name="gameNameChange">Изменить название</string>
     <string name="gameNameDefault">Моя игра</string>
     <string name="gameNameLabel">Название вашей игры</string>
     <string name="gameNameSave">Сохранить название</string>
@@ -3565,6 +3570,7 @@
     <string name="gamePlatformsWhy">Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.</string>
     <string name="gamePlay">Играть в свою игру</string>
     <string name="gamePlayAgain">Сыграть ещё раз</string>
+    <string name="gamePlayBefore">Помощник ещё меняет её. Это игра до изменения.</string>
     <string name="gamePlayFailed">Игра не открылась. Попросите GM исправить её запуск.</string>
     <string name="gamePlayNamed">Играть: %1$s</string>
     <string name="gamePlayNothing">Играть пока не во что</string>
@@ -6780,6 +6786,7 @@
     <string name="recordHelperLocalCare">Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».</string>
     <string name="recordHitProblem">возникла проблема: %1$s</string>
     <string name="recordInterruptRequested">запрошено прерывание</string>
+    <string name="recordJoinedBy">Эти изменения уже в игре. Их добавила работа «%1$s».</string>
     <string name="recordKnowledgeUsedNote">Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.</string>
     <string name="recordLabelKnowledgeUsed">Использованные знания</string>
     <string name="recordLabelLiveValidation">Проверка вживую</string>
