@@ -7,6 +7,8 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { CREWMATE_TAB_LABEL, CREWMATE_WORDS } from "../../src/shared/crewTranscript";
 import { reportSummary } from "../../src/shared/feed";
+import { helperName } from "../../src/shared/helperNames";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { CREWMATE_TAB_VIA } from "../../src/shared/provenance";
 import { INFO_TAB_LABEL } from "../../src/shared/taskBrowser";
 import type { TaskDetail } from "../../src/shared/tasks";
@@ -100,7 +102,7 @@ function seededReplay(): string {
       intent: { goal: "Light and Dark from Settings.", userWords: "add a theme toggle" },
       status: "idle",
       worktreeDir: WORKTREE,
-      ...(id === UNDERWAY ? { shape: { area: "ui" as const } } : {}),
+      ...(id === UNDERWAY ? { shape: { kind: "implement" as const, area: "ui" as const } } : {}),
     });
     const typed = typedLine(TYPED);
     at = base + 6 * 60_000;
@@ -363,14 +365,16 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
       const underway = await detailOf(page, UNDERWAY);
       await pressRow(page, underway.key);
       // Its work is on the game's UI, so the tab and the prompt say who does it.
-      await crewmateByKeys(page, "UI guy");
+      const helper = helperName("ui");
+      await crewmateByKeys(page, helper);
       const open = crewmateView(page, UNDERWAY);
       await expect(open).toHaveAttribute("data-crew-state", "idle");
-      await expect(open.locator("[data-crew-sends]")).toContainText("to the UI guy");
-      await expect(open.getByRole("textbox", { name: "Message to the UI guy" })).toHaveAttribute(
-        "placeholder",
-        "Tell the UI guy what to do next",
+      await expect(open.locator("[data-crew-sends]")).toContainText(
+        m.crewmateSendsToNamed({ helper }),
       );
+      await expect(
+        open.getByRole("textbox", { name: m.crewmateFieldNamed({ helper }) }),
+      ).toHaveAttribute("placeholder", m.crewmatePlaceholderIdleNamed({ helper }));
       await expect(open.locator("[data-crew-closed]")).toHaveCount(0);
       const edit = callTo(open, "Edit");
       await pressKey(edit.result.locator("[data-crew-fold]"), "Enter");
