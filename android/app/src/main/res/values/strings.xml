@@ -3306,6 +3306,11 @@
     <string name="gameComfortWhy">Some players cannot hear, read small words or press fast. Each of these lets more people enjoy your game.</string>
     <string name="gameConsoleNote">A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.</string>
     <string name="gameContinue">Continue</string>
+    <string name="gameCostChange">Change this amount</string>
+    <string name="gameCostFirst">In our tests, a small first version used about %2$s to %1$s. A bigger game uses more.</string>
+    <string name="gameCostLimit">I stop and ask you at about %1$s.</string>
+    <string name="gameCostNoLimit">The cost limit is off, so I do not stop to ask.</string>
+    <string name="gameCostUses">This uses the AI account you connected.</string>
     <string name="gameDecisionBecause">Why: %1$s</string>
     <string name="gameDecisionCancel">Cancel</string>
     <string name="gameDecisionChange">Change</string>
@@ -3333,6 +3338,15 @@
     <string name="gameDemoSaved">Saved</string>
     <string name="gameDemoTitle">Do new people enjoy your demo?</string>
     <string name="gameDemoWhy">Show what you built to people who have never seen it, and watch them play.</string>
+    <string name="gameDiaryBack">Back to the studio</string>
+    <string name="gameDiaryBuilding">Building your game</string>
+    <string name="gameDiaryMinute">Minute %1$s</string>
+    <string name="gameDiaryMore">More pictures come as your game gets better.</string>
+    <string name="gameDiaryNow">Play it now</string>
+    <string name="gameDiaryOlder">This is an older picture. You play the newest version.</string>
+    <string name="gameDiaryPlayNote">It opens in your browser. Some things may be unfinished.</string>
+    <string name="gameDiaryRuns">Your game runs</string>
+    <string name="gameDiaryWait">The first picture comes as soon as your game runs. You can keep talking to your GM.</string>
     <string name="gameDoneMissing">Not yet</string>
     <string name="gameDraftBuild">Build the next small part of my game %2$s, until it looks and feels finished. Read the pages in %1$s first, then show me which part you would build and why.</string>
     <string name="gameDraftCrash">My game %2$s breaks for some players. Help me find the cause, show me the proof, and fix the worst problem first. Read the pages in %1$s first, then ask me for the reports.</string>
@@ -3655,7 +3669,7 @@
     <string name="gameReadyLooking">Looking for it...</string>
     <string name="gameReadyMissing">I did not find it in the usual places. It may be somewhere else.</string>
     <string name="gameReadyNeeds">%1$s needs %2$s, so I look for %2$s.</string>
-    <string name="gameReadyOther">I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.</string>
+    <string name="gameReadyOther">I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.</string>
     <string name="gameReadyStuck">I am stuck, help me</string>
     <string name="gameReadyTeach">Show me how to install it</string>
     <string name="gameReadyTitle">Is %1$s on your computer?</string>

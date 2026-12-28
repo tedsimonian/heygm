@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "Manche Spieler können nicht hören, kleine Schrift nicht lesen oder nicht schnell drücken. Jeder dieser Punkte lässt mehr Menschen dein Spiel genießen.";
 "gameConsoleNote" = "Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.";
 "gameContinue" = "Weiter";
+"gameCostChange" = "Betrag ändern";
+"gameCostFirst" = "In unseren Tests hat eine kleine erste Version etwa %2$@ bis %1$@ verbraucht. Ein größeres Spiel braucht mehr.";
+"gameCostLimit" = "Bei etwa %1$@ halte ich an und frage dich.";
+"gameCostNoLimit" = "Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.";
+"gameCostUses" = "Das nutzt das KI-Konto, das du verbunden hast.";
 "gameDecisionBecause" = "Warum: %1$@";
 "gameDecisionCancel" = "Abbrechen";
 "gameDecisionChange" = "Ändern";
@@ -2890,6 +2895,15 @@
 "gameDemoSaved" = "Gespeichert";
 "gameDemoTitle" = "Haben neue Leute Spaß an deiner Demo?";
 "gameDemoWhy" = "Zeig das Gebaute Leuten, die es noch nie gesehen haben, und sieh ihnen beim Spielen zu.";
+"gameDiaryBack" = "Zurück ins Studio";
+"gameDiaryBuilding" = "Dein Spiel entsteht";
+"gameDiaryMinute" = "Minute %1$@";
+"gameDiaryMore" = "Weitere Bilder kommen, während dein Spiel besser wird.";
+"gameDiaryNow" = "Jetzt spielen";
+"gameDiaryOlder" = "Das ist ein älteres Bild. Du spielst die neueste Version.";
+"gameDiaryPlayNote" = "Es öffnet sich in deinem Browser. Manches ist vielleicht noch nicht fertig.";
+"gameDiaryRuns" = "Dein Spiel läuft";
+"gameDiaryWait" = "Das erste Bild kommt, sobald dein Spiel läuft. Du kannst weiter mit deinem GM reden.";
 "gameDoneMissing" = "Noch nicht";
 "gameDraftBuild" = "Baue den nächsten kleinen Teil meines Spiels %2$@, bis er fertig aussieht und sich fertig anfühlt. Lies zuerst die Seiten in %1$@ und zeig mir dann, welchen Teil du bauen würdest und warum.";
 "gameDraftCrash" = "Mein Spiel %2$@ stürzt bei manchen Spielern ab. Hilf mir, die Ursache zu finden, zeig mir den Beweis und behebe zuerst das schlimmste Problem. Lies zuerst die Seiten in %1$@ und frag mich dann nach den Berichten.";
@@ -3212,7 +3226,7 @@
 "gameReadyLooking" = "Ich suche danach …";
 "gameReadyMissing" = "An den üblichen Orten habe ich sie nicht gefunden. Vielleicht liegt sie woanders.";
 "gameReadyNeeds" = "%1$@ braucht %2$@, deshalb suche ich nach %2$@.";
-"gameReadyOther" = "Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.";
+"gameReadyOther" = "Für diese Engine habe ich noch keine Anleitung, deshalb prüfe ich unterwegs mehr. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.";
 "gameReadyStuck" = "Ich komme nicht weiter, hilf mir";
 "gameReadyTeach" = "Zeig mir, wie ich sie installiere";
 "gameReadyTitle" = "Ist %1$@ auf deinem Computer?";

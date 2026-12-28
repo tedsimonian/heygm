@@ -249,3 +249,17 @@ The guides: will this game work (pillars and what to leave out), "this is not fu
 The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
+
+### 2026-12-28, an engine the app does not list, with and without one line
+
+The line, in `game/engine.md`: "read the official manual of the installed version, then make a tiny test run, before you build". Each side built the same small catch-and-dodge game in the same folder. Claude Sonnet, one run a side. The marks were written before any run: ten checks by a program, then two Claude Opus judges who did not know the sides, with the letters swapped, 20 points a game each. Tokens are the helpers' whole totals in thousands, not above an empty helper's.
+
+| Engine | Tokens, plain | Tokens, with the line | Points, plain, of 40 | Points, with the line | Votes |
+|---|---|---|---|---|---|
+| Excalibur 1.0.1 | 91 | 97 | 33 | 29 | plain, both |
+| LittleJS 1.31.6 | 100 | 139 | 30 | 33 | the line, both |
+| Pyxel 3.0.8 | 95 | 97 | 33 | 30 | plain, both |
+
+**Loss: 16% more tokens (333 against 286) for no better work.** All six games passed the checks, and plain AI won 4 of 6 votes. So the line does not go in, and the page no longer promises what it said.
+
+What this does not show: one run a side, so a gap of a few points is luck; engines with an editor of their own; rare engines with little written about them. The helpers could look up documentation online, and nobody counted which ones did. A helper without that reach may need the line more.

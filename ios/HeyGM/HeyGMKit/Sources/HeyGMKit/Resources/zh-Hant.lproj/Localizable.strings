@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "有些玩家聽不見、看不清小字，或者按不快。下面每一項都能讓更多人喜歡你的遊戲。";
 "gameConsoleNote" = "任天堂、索尼、微軟等主機廠商要先核准你。先做電腦版，等待期間就可以邊玩邊測試。";
 "gameContinue" = "繼續";
+"gameCostChange" = "更改這個金額";
+"gameCostFirst" = "在我們的測試中，一個小的初版大約用了 %2$@ 到 %1$@。更大的遊戲會用得更多。";
+"gameCostLimit" = "花到大約 %1$@ 時，我會停下來問你。";
+"gameCostNoLimit" = "花費上限已關閉，所以我不會停下來問你。";
+"gameCostUses" = "這會使用你連接的 AI 帳號。";
 "gameDecisionBecause" = "原因：%1$@";
 "gameDecisionCancel" = "取消";
 "gameDecisionChange" = "修改";
@@ -2890,6 +2895,15 @@
 "gameDemoSaved" = "已儲存";
 "gameDemoTitle" = "新玩家喜歡你的試玩版嗎？";
 "gameDemoWhy" = "把做好的部分給從沒見過的人看，並觀察他們怎麼玩。";
+"gameDiaryBack" = "回到工作室";
+"gameDiaryBuilding" = "正在製作你的遊戲";
+"gameDiaryMinute" = "第 %1$@ 分鐘";
+"gameDiaryMore" = "遊戲變得更好時，會有更多圖片。";
+"gameDiaryNow" = "現在就玩";
+"gameDiaryOlder" = "這是較早的圖片。你玩到的是最新版本。";
+"gameDiaryPlayNote" = "它會在瀏覽器中開啟。有些地方可能還沒做完。";
+"gameDiaryRuns" = "你的遊戲能執行了";
+"gameDiaryWait" = "遊戲一能執行，就會出現第一張圖片。你可以繼續和 GM 聊。";
 "gameDoneMissing" = "還沒有";
 "gameDraftBuild" = "請做我的遊戲「%2$@」的下一小部分，直到它看起來和玩起來都像成品。先讀 %1$@ 裡的頁面，再告訴我你會做哪一部分，以及為什麼。";
 "gameDraftCrash" = "我的遊戲「%2$@」在一些玩家那裡會當機。請幫我找出原因，給我看證據，先修最嚴重的問題。先讀 %1$@ 裡的頁面，再向我要報告。";
@@ -3212,7 +3226,7 @@
 "gameReadyLooking" = "正在尋找...";
 "gameReadyMissing" = "我在常見的位置沒有找到它。它可能在別的地方。";
 "gameReadyNeeds" = "%1$@ 需要 %2$@，所以我會找 %2$@。";
-"gameReadyOther" = "我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。";
+"gameReadyOther" = "我還沒有這個引擎的指南，所以過程中我會多做檢查。你的劇情、美術和聲音計畫適用於任何引擎。";
 "gameReadyStuck" = "我卡住了，幫幫我";
 "gameReadyTeach" = "教我怎麼安裝";
 "gameReadyTitle" = "你的電腦上有 %1$@ 嗎？";

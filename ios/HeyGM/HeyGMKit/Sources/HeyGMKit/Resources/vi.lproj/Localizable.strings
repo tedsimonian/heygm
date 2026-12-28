@@ -2863,6 +2863,11 @@
 "gameComfortWhy" = "Có người chơi không nghe được, không đọc được chữ nhỏ hoặc không bấm nhanh được. Mỗi điều dưới đây giúp thêm nhiều người thích trò chơi của bạn.";
 "gameConsoleNote" = "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.";
 "gameContinue" = "Tiếp tục";
+"gameCostChange" = "Đổi số tiền này";
+"gameCostFirst" = "Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng %2$@ đến %1$@. Trò chơi lớn hơn dùng nhiều hơn.";
+"gameCostLimit" = "Đến khoảng %1$@, tôi dừng lại và hỏi bạn.";
+"gameCostNoLimit" = "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.";
+"gameCostUses" = "Việc này dùng tài khoản AI bạn đã kết nối.";
 "gameDecisionBecause" = "Lý do: %1$@";
 "gameDecisionCancel" = "Hủy";
 "gameDecisionChange" = "Đổi";
@@ -2890,6 +2895,15 @@
 "gameDemoSaved" = "Đã lưu";
 "gameDemoTitle" = "Người chơi mới có thích bản demo không?";
 "gameDemoWhy" = "Cho những người chưa từng thấy trò chơi xem phần bạn đã làm, và quan sát họ chơi.";
+"gameDiaryBack" = "Quay lại studio";
+"gameDiaryBuilding" = "Đang làm trò chơi của bạn";
+"gameDiaryMinute" = "Phút %1$@";
+"gameDiaryMore" = "Sẽ có thêm ảnh khi trò chơi tốt hơn.";
+"gameDiaryNow" = "Chơi ngay";
+"gameDiaryOlder" = "Đây là ảnh cũ hơn. Bạn sẽ chơi phiên bản mới nhất.";
+"gameDiaryPlayNote" = "Trò chơi mở trong trình duyệt. Có thể còn vài thứ chưa xong.";
+"gameDiaryRuns" = "Trò chơi của bạn đã chạy";
+"gameDiaryWait" = "Ảnh đầu tiên sẽ có ngay khi trò chơi chạy được. Bạn vẫn có thể nói chuyện với GM.";
 "gameDoneMissing" = "Chưa có";
 "gameDraftBuild" = "Hãy làm phần nhỏ tiếp theo của trò chơi %2$@ của tôi, đến khi nó trông và chơi như đã hoàn thiện. Đọc các trang trong %1$@ trước, rồi cho tôi biết bạn sẽ làm phần nào và vì sao.";
 "gameDraftCrash" = "Trò chơi %2$@ của tôi bị hỏng ở một số người chơi. Giúp tôi tìm nguyên nhân, cho tôi xem bằng chứng và sửa lỗi nặng nhất trước. Đọc các trang trong %1$@ trước, rồi hỏi tôi các báo cáo.";
@@ -3212,7 +3226,7 @@
 "gameReadyLooking" = "Đang tìm...";
 "gameReadyMissing" = "Tôi không thấy nó ở những nơi thường gặp. Có thể nó ở chỗ khác.";
 "gameReadyNeeds" = "%1$@ cần %2$@, nên tôi tìm %2$@.";
-"gameReadyOther" = "Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.";
+"gameReadyOther" = "Tôi chưa có hướng dẫn cho engine này, nên tôi sẽ kiểm tra kỹ hơn trong lúc làm. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.";
 "gameReadyStuck" = "Tôi bị kẹt, giúp tôi với";
 "gameReadyTeach" = "Chỉ tôi cách cài";
 "gameReadyTitle" = "%1$@ có trên máy tính của bạn không?";

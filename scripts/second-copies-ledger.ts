@@ -27,6 +27,8 @@ const SETTINGS_ROWS = "Settings and the channels it reads draw the home's own ro
 const OWN_WIRING = "the home's own wiring hands its own store to the part that serves it, before the shape is built from it";
 const GAME_OPENS_HERE =
   "a game opens on the screen of the computer the person sits at, so only a copy on this computer has something to play here";
+const GAME_PICTURED_HERE =
+  "a game being built runs in a hidden page of this computer, so only a copy on this computer has its picture taken";
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
@@ -52,6 +54,8 @@ export const LEDGER: Ledger = {
       stands("owns", "a game's checks run on the computer that holds its files, and HeyGM runs them only on this one so far", 1),
     ],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 4)],
+    "src/core/game/gameDiary.ts": [stands("one record", GAME_PICTURED_HERE, 1)],
+    "src/core/game/homeGames.ts": [stands("one record", GAME_OPENS_HERE, 2)],
     "src/core/homeMove/arriving.ts": [stands("link", HAND_OVER, 1)],
     "src/core/homeMove/wiring.ts": [stands("link", "moving the home finds the tasks that run on the home itself", 1)],
     "src/core/integrations/savedOutsideData.ts": [
@@ -200,7 +204,6 @@ export const LEDGER: Ledger = {
     "src/core/routing/router.ts": [
       stands("owns", "a run-out fact names the computer whose own sign-ins ran out; a pool of no one computer raises none", 4),
     ],
-    "src/core/services.ts": [stands("one record", GAME_OPENS_HERE, 2)],
     "src/core/tasks/closedTaskFiles.ts": [
       stands("link", OUT_OF_REACH, 2),
       stands("owns", "the task's files live on the computer that runs it, so the home keeps them longer there by holding that computer's cleanup order", 1),
@@ -539,6 +542,8 @@ export const LEDGER: Ledger = {
       reads: {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/game/gameDiary.ts": [stands("one record", GAME_PICTURED_HERE, 2)],
+        "src/core/game/homeGames.ts": [stands("one record", GAME_OPENS_HERE, 2)],
         "src/core/game/gameNotebook.ts": [
           stands("one record", "a crewmate on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed and whether it is the crewmate's own", 3),
         ],
@@ -579,8 +584,7 @@ export const LEDGER: Ledger = {
         "src/core/storage/taskRecordRows.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecordTypes.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/storage/taskRecords.ts": [stands("one record", FOLDER_RECORD, 3)],
-        "src/core/services.ts": [stands("one record", GAME_OPENS_HERE, 2)],
-        "src/core/tasks/crewActions.ts": [stands("one record", FOLDER_RECORD, 3)],
+            "src/core/tasks/crewActions.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/tasks/crewTranscript.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/tasks/homeTaskFiles.ts": [stands("one record", FOLDER_RECORD, 2)],
         "src/core/tasks/leftoverPrograms.ts": [merges("copy-shape", 2)],

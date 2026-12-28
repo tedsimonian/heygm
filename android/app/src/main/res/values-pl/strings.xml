@@ -3526,6 +3526,11 @@
     <string name="gameComfortWhy">Niektórzy gracze nie słyszą, nie przeczytają małych liter albo nie nacisną szybko. Każda z tych rzeczy pozwala większej liczbie osób cieszyć się twoją grą.</string>
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
+    <string name="gameCostChange">Zmień tę kwotę</string>
+    <string name="gameCostFirst">W naszych testach mała pierwsza wersja zużyła około %2$s do %1$s. Większa gra zużywa więcej.</string>
+    <string name="gameCostLimit">Przy około %1$s zatrzymam się i zapytam cię.</string>
+    <string name="gameCostNoLimit">Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.</string>
+    <string name="gameCostUses">To korzysta z podłączonego przez ciebie konta AI.</string>
     <string name="gameDecisionBecause">Dlaczego: %1$s</string>
     <string name="gameDecisionCancel">Anuluj</string>
     <string name="gameDecisionChange">Zmień</string>
@@ -3553,6 +3558,15 @@
     <string name="gameDemoSaved">Zapisane</string>
     <string name="gameDemoTitle">Czy nowym osobom podoba się twoje demo?</string>
     <string name="gameDemoWhy">Pokaż to, co powstało, ludziom, którzy nigdy tego nie widzieli, i patrz, jak grają.</string>
+    <string name="gameDiaryBack">Wróć do studia</string>
+    <string name="gameDiaryBuilding">Twoja gra powstaje</string>
+    <string name="gameDiaryMinute">Minuta %1$s</string>
+    <string name="gameDiaryMore">Kolejne obrazy pojawiają się, gdy gra staje się lepsza.</string>
+    <string name="gameDiaryNow">Zagraj teraz</string>
+    <string name="gameDiaryOlder">To starszy obraz. Zagrasz w najnowszą wersję.</string>
+    <string name="gameDiaryPlayNote">Otworzy się w przeglądarce. Coś może być jeszcze niedokończone.</string>
+    <string name="gameDiaryRuns">Twoja gra działa</string>
+    <string name="gameDiaryWait">Pierwszy obraz pojawi się, gdy tylko gra zadziała. Możesz dalej rozmawiać z GM.</string>
     <string name="gameDoneMissing">Jeszcze nie</string>
     <string name="gameDraftBuild">Zbuduj następną małą część mojej gry %2$s, aż będzie wyglądać i działać jak gotowa. Najpierw przeczytaj strony w %1$s, a potem powiedz mi, którą część chcesz zbudować i dlaczego.</string>
     <string name="gameDraftCrash">Moja gra %2$s psuje się u niektórych graczy. Pomóż mi znaleźć przyczynę, pokaż mi dowód i najpierw napraw najgorszy problem. Najpierw przeczytaj strony w %1$s, a potem poproś mnie o raporty.</string>
@@ -3875,7 +3889,7 @@
     <string name="gameReadyLooking">Szukam go...</string>
     <string name="gameReadyMissing">Nie ma go w zwykłych miejscach. Może być gdzie indziej.</string>
     <string name="gameReadyNeeds">%1$s potrzebuje %2$s, więc szukam %2$s.</string>
-    <string name="gameReadyOther">Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.</string>
+    <string name="gameReadyOther">Nie mam jeszcze poradnika do tego silnika, więc po drodze będę więcej sprawdzać. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.</string>
     <string name="gameReadyStuck">Nie idzie mi, pomóż</string>
     <string name="gameReadyTeach">Pokaż, jak go zainstalować</string>
     <string name="gameReadyTitle">Czy %1$s jest na twoim komputerze?</string>

@@ -60,7 +60,7 @@ export class GameNotebook {
       /** The started tasks of a project, one waiting on the person included. */
       atWork: (repoId: string) => LiveTask[];
       /** What jobs wrote whose own work is not in the game yet. */
-      waiting: GameNotebookWaiting;
+      waiting: Pick<GameNotebookWaiting, "save" | "of" | "tasks" | "end">;
       /** Whether a job closed with its work in the game. */
       inGame: (taskId: string) => boolean;
       tell: (taskId: string, facts: GameNotebookChangedFacts) => void;

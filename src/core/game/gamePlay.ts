@@ -64,6 +64,11 @@ export async function playableIn(folder: string): Promise<Playable | null> {
   const text = await readPlainFile(join(folder, GAME_MAP_FILE), MAP_MAX_BYTES).catch(() => null);
   const map = text ? gameMapSchema.safeParse(json(text)) : null;
   if (map?.data?.start) return { kind: "command", folder, command: map.data.start };
+  return pageIn(folder);
+}
+
+/** The page of a game that opens in a browser by itself. */
+export async function pageIn(folder: string): Promise<PlayablePage | null> {
   for (const place of PAGE_PLACES) {
     const path = join(folder, place, "index.html");
     if (!(await isFile(path))) continue;
