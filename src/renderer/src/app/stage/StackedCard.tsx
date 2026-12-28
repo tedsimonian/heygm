@@ -1042,7 +1042,11 @@ export function StackedCard({
             <HelperTeller task={found ?? undefined} />
           ) : undefined
         }
-        warning={card.risk && !showThread ? <RiskBand risk={card.risk} /> : undefined}
+        warning={
+          card.risk && !showThread ? (
+            <RiskBand risk={card.risk} canReview={card.actions.some((action) => action.care)} />
+          ) : undefined
+        }
         width="100%"
         // One column of the pair's single container (`CardSurface`), which
         // holds the surface and the floor.

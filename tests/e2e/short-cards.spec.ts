@@ -5,6 +5,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { RISK_DIMENSIONS, type RiskAssessment } from "../../src/shared/risk";
+import { REVIEW_CAREFULLY_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
@@ -66,6 +67,7 @@ function seed(userDataDir: string) {
           variant: "primary",
           effect: { kind: "merge", after: "close" },
         },
+        { id: "review", label: REVIEW_CAREFULLY_WORDS, care: "reviewed" },
         { id: "discard", label: "Discard", effect: { kind: "settle", mode: "discard" } },
       ],
     });
@@ -97,6 +99,7 @@ test("a card keeps a few words, warns of a risk, and holds the rest one press aw
     await test.step("the long words wait in Advanced information", async () => {
       await expect(front.locator("[data-risk-band]")).toHaveAttribute("data-risk-band", "high");
       await expect(front.locator("[data-risk-band]")).toContainText(LOST);
+      await expect(front.getByText(m.cardRiskSecondLook())).toBeVisible();
       await expect(body.getByText("Hearts now stay")).toBeVisible();
       await expect(body.getByText("The save file has a new line").first()).toBeHidden();
       await front.locator("[data-advanced-button]").click();

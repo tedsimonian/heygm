@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { POLICY_GUIDANCE_HEADING } from "../../src/core/orchestrator/noticeWakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { reportSummary } from "../../src/shared/feed";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { CARD_CHOICE_COMMANDS } from "../../src/shared/keyboard";
 import type { TaskView } from "../../src/shared/tasks";
 import {
@@ -331,7 +332,11 @@ test("a high-risk change is reviewed before its merge card shows", async () => {
     true,
   );
   await expect(buttons(again)).toHaveText([/^Discard/, new RegExp(`^${MERGE_WORDS.land}`)]);
+  // A second helper looked already, so the warning no longer asks for one.
+  await expect(again.locator("[data-risk-band]")).toHaveAttribute("data-risk-band", "high");
+  await expect(again.getByText(m.cardRiskSecondLook())).toHaveCount(0);
   await again.screenshot({ path: test.info().outputPath("high-after-review.png") });
   await again.getByRole("button", { name: MERGE_WORDS.land }).click();
+  await again.getByRole("button", { name: m.cardRiskConfirmYes(), exact: true }).click();
   await expect.poll(landed, { timeout: 30_000 }).toBe(MOCK_REVIEWED_CHANGE.title);
 });

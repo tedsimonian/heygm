@@ -48,9 +48,10 @@ export function riskReading(risk: RiskAssessment): RiskReading | null {
 /**
  * The warning over a risky change: a sign, a word, a meter and what can go
  * wrong, so it never reads like any other job and never leans on its color
- * alone (docs/advanced-information.md, "A risky change").
+ * alone (docs/advanced-information.md, "A risky change"). `canReview`: the card has a button that lets a second
+ * helper look, so the warning tells the person to use it.
  */
-export function RiskBand({ risk }: { risk: RiskAssessment }) {
+export function RiskBand({ risk, canReview }: { risk: RiskAssessment; canReview: boolean }) {
   const reading = riskReading(risk);
   if (!reading) return null;
   const { level, reasons } = reading;
@@ -75,7 +76,7 @@ export function RiskBand({ risk }: { risk: RiskAssessment }) {
             <li key={reason}>{reason}</li>
           ))}
         </ul>
-        <p>{m.cardRiskSecondLook()}</p>
+        {canReview && <p>{m.cardRiskSecondLook()}</p>}
       </div>
     </div>
   );
