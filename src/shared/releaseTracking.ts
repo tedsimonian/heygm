@@ -119,7 +119,7 @@ export type StarView = z.infer<typeof starViewSchema>;
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
-  return isAlphaVersion(version) ? version : `stable ${version}`;
+  return `${isAlphaVersion(version) ? "" : "stable "}${version}`;
 }
 
 /**

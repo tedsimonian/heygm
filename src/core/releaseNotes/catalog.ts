@@ -395,6 +395,7 @@ export function parseNoteFile(
   const bump = BUMPS.find((size) => size === value.bump);
   if (bump) file.bump = bump;
   else if (value.bump !== undefined)
+    // i18n-exempt: a release-note check refusal, read by the change author in a terminal or a check log
     problems.push(`${where}.bump: expected ${BUMPS.map((size) => `"${size}"`).join(", ")}`);
   for (const key of ["entries", "exclusions"] as const) {
     const list = value[key] ?? [];
