@@ -141,14 +141,14 @@ export const handoverLines = {
     alwaysTrail: true,
     toRequest: () => [],
     readValue: devicesValue,
-    done: () => "offered to move the first mate",
+    done: () => "offered to move the GM",
     offer: (v, c) => {
       const { device, label } = workComputer(c, v.deviceId);
       if (device.inReach !== true)
-        throw new Error(`${label} is out of reach, so the first mate cannot move there now.`);
+        throw new Error(`${label} is out of reach, so the GM cannot move there now.`);
       if (device.otherVersion)
         throw new Error(`${label} runs another version of HeyGM. Update it first.`);
-      if (!offersHomeMove(device)) throw new Error(`${label} cannot take the first mate now.`);
+      if (!offersHomeMove(device)) throw new Error(`${label} cannot take the GM now.`);
       return deviceCard(
         "app-home-move",
         device,
@@ -249,13 +249,13 @@ export const handoverLines = {
       const other = (c as StandbyViews).twoHomes;
       return other ? { twoHomes: { name: other.name } } : {};
     },
-    done: () => "offered to keep one of two first mates",
+    done: () => "offered to keep one of two GMs",
     offer: (_v, c) => {
       const other = (c as StandbyViews).twoHomes;
-      if (!other) throw new Error("Only one first mate answers, so there is nothing to keep.");
+      if (!other) throw new Error("Only one GM answers, so there is nothing to keep.");
       return {
         cardId: "app-keep-home",
-        title: "Keep one of your two first mates",
+        title: "Keep one of your two GMs",
         paragraphs: [
           `The GM on ${other.name} answers with this GM's number too, so acts that cannot be undone wait until you keep one.`,
           "Settings → Devices asks which one to keep. The other stops running your GM and keeps a copy.",

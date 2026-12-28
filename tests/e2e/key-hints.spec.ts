@@ -68,7 +68,7 @@ test("a control's label names the key its command has now, as Keyboard settings 
       await expect(tab).toHaveAttribute("aria-keyshortcuts", "F7");
       await restOnTab();
       await expect(label).toBeVisible();
-      await expect(label).toContainText("Automation");
+      await expect(label).toContainText("Automatic jobs");
       await expect(label).toContainText("F7");
     });
 

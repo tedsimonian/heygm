@@ -1,8 +1,8 @@
 The body of a task's record card.
-Its top row is the status pill, the reason beside it, and the task key, then the shared minimize minus; the title sits alone beneath at `--text-lg`, the decision card's title size.
+Info opens on what the work is for and what happens now; its number, model, effort, cost, checks and change wait in Details, one line under them that opens (`[data-record-strip]`).
+Its top row is the status pill and the reason beside it, with no code, then the shared minimize minus; the title sits alone beneath at `--text-lg`, the decision card's title size.
 The pill uses the shared eight-state task mark and word (`components/now/NowPanel`, Shared task status).
 The whole pill tints for Waiting on you (`accent`) or Interrupted/failed Dropped (`danger`); its mark never changes because of tint.
-The key gives way (ellipsis).
 While the record is first read the pill reads Loading alone.
 When that read fails, the pill reads Not loaded, untinted, since the failure is the read's and not the task's; beside it "This record could not be read." and `Try again` (secondary, small, a Tab stop), which is pending while it reads, and nothing is drawn below.
 The record also comes by itself once the link to the first mate's computer is back.

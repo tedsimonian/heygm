@@ -737,6 +737,7 @@ cardAskedYouReplied
 cardAskedYouSaid		
 cardAsksMoreHow		
 cardAsksMoreWaiting	count	count
+cardAsksYou		
 cardBodyDrawingsOff		
 cardBodyFailed		
 cardBodyFrameTitle	title	
@@ -932,6 +933,7 @@ cardConsentUsesEvents	count,integration,names	count
 cardConsentUsesLine	integration,names	
 cardConsentUsesWhy	why	
 cardContributionUncredited	count	count
+cardCostClosedTask	limit,spent,task	
 cardCreditsKeepWaiting		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		
@@ -969,6 +971,8 @@ cardFileRevealed	name
 cardFileSave		
 cardFileSaved	savedAs	
 cardFileSaving		
+cardFileSizeB	size	
+cardFileSizeKb	size	
 cardFileView		
 cardFilesAll	count	count
 cardFilesMore	count	count
@@ -1049,6 +1053,10 @@ cardMoveBackReady	account
 cardMoveBackStay	provider	
 cardMoveBackStayHere		
 cardMoveBackTitle	provider	
+cardNewChoices		
+cardNewChoicesConfirm		
+cardNoLimitConfirm		
+cardNoLimitConfirmYes		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -1084,6 +1092,21 @@ cardOverlayCallNoModel
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardOwnAnswer		
+cardPagesAbout	question	
+cardPagesAdd		
+cardPagesAll		
+cardPagesAllWhy		
+cardPagesHelpAsk	question	
+cardPagesHelpSent		
+cardPagesHideHelp		
+cardPagesNewAsk	question	
+cardPagesNewSent		
+cardPagesRest		
+cardPagesUse	choice	
+cardPagesUseBoth		
+cardPagesUseMine		
+cardPagesUseThis		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1109,6 +1132,7 @@ cardPlanCritiqueStartedWords	words
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadMore		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -1761,6 +1785,16 @@ correctionOfferUntilDone	task,title
 correctionOfferUntilMerges	task	
 correctionOfferYourCorrection		
 crewAPart		
+crewAreaAsk	place	
+crewAreaAskDraft	place	
+crewAreaEmpty		
+crewAreaHelpers	count,place	count
+crewAreaResting		
+crewComputerAway		
+crewComputerAwayEmpty		
+crewComputerReady		
+crewFamilyBuild		
+crewFamilyDesign		
 crewFirstmateLabel	state	
 crewLabelReview	name	
 crewLabels		
@@ -1769,16 +1803,22 @@ crewNextProjects
 crewOrbitLabel	idle,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
+crewPlaceAnimation		
 crewPlaceArt		
 crewPlaceCode		
+crewPlaceDesign		
 crewPlaceLevels		
+crewPlaceRelease		
 crewPlaceSound		
 crewPlaceStory		
 crewPlaceTests		
+crewPlaceUi		
 crewPreviousComputers		
 crewPreviousProjects		
 crewProgramsAndParts		
 crewProjectGroups		
+crewResting		
+crewShowAll	count	count
 crewStateIdle		
 crewStateWorking		
 crewSummaryAnotherTask		
@@ -2664,7 +2704,14 @@ fseventsdTurnedOff	computer
 fseventsdTurnedOffTitle	computer	
 fseventsdTurningOff		
 fseventsdUnconfirmed		
+gameAfterPartSub		
+gameAfterTitle		
+gameAfterWhole		
+gameAfterWholeSub		
 gameAndroidNote		
+gameAnother		
+gameAnswersMore	count	
+gameAnswersTitle		
 gameArtistFree		
 gameArtistHelpers		
 gameArtistMe		
@@ -2677,7 +2724,6 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
-gameChangeAnswers		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2705,7 +2751,6 @@ gameComfortTitle
 gameComfortWhy		
 gameConsoleNote		
 gameContinue		
-gameCreate		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -2720,44 +2765,58 @@ gameDecisionSave
 gameDecisionSays		
 gameDecisionYours		
 gameDecisionsEmpty		
-gameDecisionsHide		
 gameDecisionsShow		
 gameDecisionsTitle		
 gameDecisionsUnreadable		
 gameDecisionsWhy		
+gameDemoCopy		
+gameDemoCopySub		
+gameDemoHint		
+gameDemoPeople		
+gameDemoPrepare		
+gameDemoSave		
+gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
-gameDoneOk		
-gameDoneTitle		
-gameDoneUntested		
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
 gameDraftHelp	folder,name,question	
 gameDraftInstall	engine,name	
 gameDraftListen	folder,name	
+gameDraftNotFun	folder,name,words	
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
 gameDraftSafe	folder,name	
 gameDraftUpdate	folder,name	
 gameEngineAlso		
+gameEngineChoose		
 gameEngineChosen		
 gameEngineClose		
 gameEngineNoFit		
 gameEngineNone		
 gameEngineNoneFits		
 gameEngineNoneSub		
+gameEngineOpen		
 gameEngineOther		
 gameEngineOtherLabel		
 gameEngineOtherSub		
 gameEngineOwnWay		
 gameEnginePick		
 gameEnginePickSub	count	
+gameEngineRow		
 gameEngineTitle		
 gameEngineUse	engine	
 gameEngineWhy		
+gameFarBegun		
+gameFarBegunSub		
+gameFarNearly		
+gameFarNearlySub		
+gameFarPlays		
+gameFarPlaysSub		
+gameFarTitle		
 gameFeatureBigWorld		
 gameFeatureManyUnits		
 gameFeatureMultiplayer		
@@ -2775,9 +2834,35 @@ gameFeelingSilly
 gameFeelingTense		
 gameFeelingsTitle		
 gameFeelingsWhy		
+gameFileFromWeb		
+gameFileNotTaken		
+gameFilesAdded		
 gameFilesAt	folder	
+gameFilesTitle		
+gameFilesTooBig	names	
+gameFilesWhere		
 gameFirstVersionTask	name	
+gameFirstWait		
 gameFolderRefused	path	
+gameFoundAdds		
+gameFoundEngine	engine	
+gameFoundNoEngine		
+gameFoundOpen		
+gameFoundOther		
+gameFoundTitle	name	
+gameFreshFailed		
+gameFreshIdeas		
+gameFreshNoModel		
+gameFreshThinking		
+gameFreshTitle		
+gameFunAlmost		
+gameFunFirst		
+gameFunGo		
+gameFunNo		
+gameFunPick		
+gameFunRow		
+gameFunTitle		
+gameFunYes		
 gameGenreAction2d		
 gameGenreAction3d		
 gameGenreFarming		
@@ -2795,7 +2880,7 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
-gameGoOnAnyway	step	
+gameGoOnWith	name,step	
 gameHoursFew		
 gameHoursMany		
 gameHoursSome		
@@ -2810,11 +2895,23 @@ gameIdea6
 gameIdea7		
 gameIdea8		
 gameIdea9		
+gameIdeaChange		
+gameIdeaName1		
+gameIdeaName2		
+gameIdeaName3		
+gameIdeaName4		
+gameIdeaName5		
+gameIdeaName6		
+gameIdeaName7		
+gameIdeaName8		
+gameIdeaName9		
 gameIdeasMore		
+gameIdeasTitle		
 gameKeepGoing		
 gameLanguageNone		
 gameLanguageTitle		
 gameLanguageWhy		
+gameLaterAfter	step	
 gameLevelComfortable		
 gameLevelLittle		
 gameLevelNever		
@@ -2822,6 +2919,13 @@ gameLevelProfessional
 gameLevelsAllNew		
 gameLevelsTitle		
 gameLevelsWhy		
+gameLineBuild		
+gameLineDemo		
+gameLineIdea		
+gameLinePlan		
+gameLinePolish		
+gameLinePrototype		
+gameLineRelease		
 gameLiveCrash		
 gameLiveListen		
 gameLiveNewPart		
@@ -2830,30 +2934,30 @@ gameLiveWhy
 gameLoadFailed		
 gameLook2d		
 gameLook3d		
+gameLookAgain		
+gameLookFailed		
 gameLookRealistic		
 gameLookTitle		
 gameLookWhy		
-gameLoopWhy		
-gameMapAgain		
-gameMapHere		
-gameMapHide		
-gameMapLater		
-gameMapShow		
-gameMapTitle		
 gameMemoryEmpty		
 gameMemoryForgetLabel	question	
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
-gameMissingNote		
+gameMine		
 gameMultiplayerNote		
 gameMyPick		
+gameNameChange		
 gameNameDefault		
-gameNameHint		
 gameNameLabel		
+gameNameSave		
+gameNew		
 gameNewTitle		
-gameNewWhy		
 gameNextPart		
+gameNotFunAsk		
+gameNotFunHint		
+gameNotFunLabel		
+gameNotFunNothing		
 gameNotKept		
 gameNotSure		
 gameNoteConsole		
@@ -2865,9 +2969,16 @@ gameNoteLook
 gameNoteNoTarget	place	
 gameNoteUsed		
 gameNoteWrapper	place	
+gameOpenAgain		
+gameOpenNow		
 gameOpenPath		
 gameOpenPathWords		
+gameOwnDescribe		
+gameOwnHint		
+gameOwnLabel		
+gameOwnNew		
 gameOwnPages	pages	
+gameOwnSave		
 gamePaletteCandy		
 gamePaletteDusk		
 gamePaletteForest		
@@ -2875,6 +2986,7 @@ gamePaletteInk
 gamePaletteTitle		
 gamePaletteWhy		
 gamePartEngine		
+gamePartKeep		
 gamePartLook		
 gamePartMood		
 gamePartRough		
@@ -2913,6 +3025,7 @@ gamePlainSafe
 gamePlainSafeWhy		
 gamePlainUnchecked		
 gamePlanDemo		
+gamePlanGo		
 gamePlanTitle		
 gamePlanWhole		
 gamePlanWhy		
@@ -2921,10 +3034,23 @@ gamePlatformConsole
 gamePlatformWeb		
 gamePlatformsTitle		
 gamePlatformsWhy		
+gamePlay		
+gamePlayAgain		
+gamePlayBefore		
+gamePlayFailed		
+gamePlayNamed	name	
+gamePlayNothing		
+gamePlayOther		
+gamePlayRow		
+gamePlayShort		
 gamePlayedChange		
+gamePlayedElsewhere		
+gamePlayedHere		
 gamePlayedNot		
+gamePlayedSay		
 gamePlayedYes		
 gamePolishAsk		
+gamePolishGo		
 gamePolishTitle		
 gamePolishWhy		
 gameProblemNewer		
@@ -2940,6 +3066,7 @@ gameQuestionOf	number,total
 gameReadyAgain		
 gameReadyAsk		
 gameReadyBrowser		
+gameReadyFirst		
 gameReadyFound		
 gameReadyGet		
 gameReadyHave		
@@ -2958,6 +3085,7 @@ gameReasonLevels
 gameReasonSlow		
 gameReasonTargets	places	
 gameReleasedAsk		
+gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
 gameRetryHint		
@@ -2967,13 +3095,19 @@ gameRoughBuild
 gameRoughTitle		
 gameRoughWhy		
 gameRound	number	
+gameRoundGo		
+gameRoundStart	number	
+gameRounds		
 gameSafeAsk		
 gameSafeCrash		
 gameSafeFeedback		
+gameSafeLeft	count	
 gameSafeTitle		
 gameSafeVersion		
 gameSafeWhy		
+gameSaidWhy		
 gameSaveFailed		
+gameSend		
 gameSizeLarge		
 gameSizeMedium		
 gameSizeSmall		
@@ -2985,6 +3119,7 @@ gameSkillCode
 gameSkillDesign		
 gameSkillRelease		
 gameSkip		
+gameSkipStep		
 gameSmallExample		
 gameSmallHint		
 gameSmallLabel		
@@ -2995,14 +3130,21 @@ gameSpeaksMore
 gameSpeaksPick		
 gameSpeaksTitle		
 gameSpeaksWhy		
+gameStartEmpty		
 gameStartFailed		
+gameStartHint		
+gameStartOne		
+gameStartWhy		
 gameStateDone		
+gameStateHere		
+gameStateLater		
 gameStateLook		
+gameStateOpen		
+gameStateSaid		
 gameStateSkipped		
 gameStepBuild		
 gameStepDemo		
 gameStepIdea		
-gameStepOf	step,total	
 gameStepPlan		
 gameStepPolish		
 gameStepPrototype		
@@ -3023,17 +3165,36 @@ gameStyleShapes
 gameStyleTitle		
 gameStyleToon		
 gameStyleWhy		
+gameSureTalk		
+gameSureTitle		
+gameSureYes		
+gameTellIdea		
 gameTitle		
 gameTooLong		
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
-gameWhole	step	
+gameWebFailed		
+gameWebGet		
+gameWebTitle		
+gameWebWhy		
+gameWhereElsewhere		
+gameWherePick		
+gameWhereTitle		
+gameWhereWeb		
+gameWhereWhy		
 gameWorkAgent		
+gameWorkAnswer		
 gameWorkCode		
+gameWorkNext		
+gameWorkNow		
+gameWorkOpen		
+gameWorkOpenLabel	title	
 gameWorkTitle		
 gameWorkVisual		
 gameWorkWhy		
+gameWorkYou		
+gameYouPublish		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	
@@ -3058,6 +3219,16 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+helperNameAnimation		
+helperNameArt		
+helperNameCode		
+helperNameDesign		
+helperNameLevels		
+helperNameRelease		
+helperNameSound		
+helperNameStory		
+helperNameTests		
+helperNameUi		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -5114,6 +5285,7 @@ planNeedTaskApproved	key,title
 planNeedTaskDone	key,title	
 planNeedTaskMerged	key,title	
 planNeedTaskMergedFor	key,title,why	
+planNeedYourYes		
 planPartAnswers		
 planPartCareful	part	
 planPartOnlyIf	choice	
@@ -5432,6 +5604,7 @@ recordChecksReadOnPullRequest	change,tally
 recordChecksRunning		
 recordChecksRunningOnBranch	change	
 recordChecksRunningOnPullRequest	change	
+recordCloseDoneConfirm		
 recordClosedAllFinished		
 recordClosedAnswered		
 recordClosedBeforeStart		
@@ -5533,6 +5706,7 @@ recordDeliveredResult	evidence
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
+recordDetails		
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
@@ -5588,12 +5762,14 @@ recordHelperClosed
 recordHelperLocalCare		
 recordHitProblem	error	
 recordInterruptRequested		
+recordJoinedBy	title	
 recordKnowledgeUsedNote		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		
 recordLabelMore		
 recordLandsCare	care	
 recordLandsMerged		
+recordLeftOut		
 recordLinkedFollowUp	key,title	
 recordLinkedRelated	key,title	
 recordLinkedReplaces	key,title	
@@ -5995,6 +6171,7 @@ recordNoteTaskValidationRun
 recordNoteTaskWorkingCopyRemoved		
 recordNoteTaskYesGiven	covers,words	
 recordNoteTaskYesTakenBack	words	
+recordNumber		
 recordOpenKeptEvidence		
 recordOpenedPullRequest	change	
 recordPartsClosedFold	count	count
@@ -6675,6 +6852,7 @@ settingsAppearanceWashDescription
 settingsAppearanceWashValue	percent	
 settingsAutomationAddTime		
 settingsAutomationBack		
+settingsAutomationBackToList		
 settingsAutomationBroughtNote	runbook	
 settingsAutomationCancelCleared		
 settingsAutomationCancelEdited		
@@ -6688,7 +6866,6 @@ settingsAutomationCostDay	count	count
 settingsAutomationCostOnce		
 settingsAutomationCostWatch	count,perHour	count
 settingsAutomationCostWeek	count	count
-settingsAutomationDateAndTime		
 settingsAutomationDelete		
 settingsAutomationDeleteForGood		
 settingsAutomationDeliveryCancelled		
@@ -6719,6 +6896,7 @@ settingsAutomationEventWorkflowRunFailed
 settingsAutomationEventWorkflowRunFinished		
 settingsAutomationEventWorkflowRunSucceeded		
 settingsAutomationEventsPreview		
+settingsAutomationFileNeedsPlace		
 settingsAutomationFilterDiscordChannel		
 settingsAutomationFilterDiscordFrom		
 settingsAutomationFilterDiscordServer		
@@ -6744,6 +6922,7 @@ settingsAutomationFilterXFrom
 settingsAutomationFirstMateGets		
 settingsAutomationFri		
 settingsAutomationFriday		
+settingsAutomationGoOn		
 settingsAutomationHistory		
 settingsAutomationInsert		
 settingsAutomationInsertDetail		
@@ -6786,6 +6965,7 @@ settingsAutomationMissedRepeatsThere	where
 settingsAutomationMissedTime		
 settingsAutomationMon		
 settingsAutomationMonday		
+settingsAutomationMore		
 settingsAutomationName		
 settingsAutomationNamePlaceholder		
 settingsAutomationNew		
@@ -6816,9 +6996,9 @@ settingsAutomationPastCard	title
 settingsAutomationPause		
 settingsAutomationPauseAll		
 settingsAutomationPickDateTime		
+settingsAutomationPickDay		
 settingsAutomationPickDays		
 settingsAutomationPickEvent		
-settingsAutomationPickOne		
 settingsAutomationPickTime		
 settingsAutomationPreview		
 settingsAutomationPreviewNext	dates	
@@ -6864,6 +7044,7 @@ settingsAutomationTurnOn
 settingsAutomationTurnOnLabel		
 settingsAutomationTurnOnQuestion		
 settingsAutomationUnreadable		
+settingsAutomationUnsaved		
 settingsAutomationUpdateForTimes		
 settingsAutomationUpdateHomeForTimes		
 settingsAutomationUseOnNote		
@@ -8283,6 +8464,7 @@ settingsLocalSeatHeading
 settingsLocalSeatModel		
 settingsLocalSeatModelDescription	model	
 settingsLocalSeatModelLabel		
+settingsLocalSeatOff		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
 settingsMenuPaused		
@@ -9322,10 +9504,14 @@ settingsUsageAdviceTaskTools
 settingsUsageAdviceTool	tool	
 settingsUsageAdviceToolDraft	tool	
 settingsUsageAdviceToolNote		
+settingsUsageAllNumbers		
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
 settingsUsageBarsPriced		
+settingsUsageByGame		
+settingsUsageByTool		
+settingsUsageByWork		
 settingsUsageCloseDetails		
 settingsUsageConnectionAdd		
 settingsUsageConnectionAddHeader		
@@ -9421,9 +9607,11 @@ settingsUsageDailyChartUsd
 settingsUsageDailyHeading		
 settingsUsageDailyValues		
 settingsUsageDayValue	date,value	
+settingsUsageEachDay		
 settingsUsageEmptyLead		
 settingsUsageEmptyNote		
 settingsUsageEmptyTitle		
+settingsUsageEverythingElse		
 settingsUsageFigureCacheRead		
 settingsUsageFigureCacheWrite		
 settingsUsageFigureInput		
@@ -9463,6 +9651,7 @@ settingsUsageNoActivity
 settingsUsageNoSplit		
 settingsUsageNotAvailable		
 settingsUsageNothingRecorded		
+settingsUsageOneWay		
 settingsUsageOpenModel		
 settingsUsagePeriod30d		
 settingsUsagePeriod7d		
@@ -9519,6 +9708,7 @@ settingsUsageScopeTask
 settingsUsageSeeLess		
 settingsUsageSeeMore		
 settingsUsageShowAs		
+settingsUsageShowBy		
 settingsUsageSkillsList		
 settingsUsageSkillsNone		
 settingsUsageSortHighestCost		
@@ -9566,6 +9756,10 @@ settingsUsageToolsTask	task
 settingsUsageTryAgain		
 settingsUsageUnitTokens		
 settingsUsageUnitUsd		
+settingsUsageWeek		
+settingsUsageWeekAbout		
+settingsUsageWeekBefore	before	
+settingsUsageWeekNone		
 settingsUsageWhereFirstmate		
 settingsUsageWhereFirstmateNote		
 settingsUsageWhereHeading		
@@ -9798,6 +9992,7 @@ settleMergingChangeAfterTurn	change
 settleOverrideLabel		
 settleProblemConflict		
 settleProblemDetachedHead		
+settleProblemGitRefused		
 settleProblemHostRefused		
 settleProblemHostUnreached		
 settleProblemLocalConflict		
@@ -10000,6 +10195,19 @@ shellDiagnosticsOk
 shellDiagnosticsRetry		
 shellDiagnosticsSaving		
 shellDiagnosticsTurnOff		
+shellFactFinished	count	
+shellFactNeedsYou	count	count
+shellFactProblem	count	count
+shellFactResting	count	
+shellFactWorking	count	
+shellFacts		
+shellFindDo		
+shellFindEverything		
+shellFindGame		
+shellFindWork		
+shellFinishedClear		
+shellFinishedEmpty		
+shellFinishedTitle		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		
@@ -10038,6 +10246,10 @@ shellLastTurnWorking
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		
 shellMainMessageRecording		
+shellNav		
+shellNavFind		
+shellNavPath		
+shellNavStudio		
 shellNextKeysHint		
 shellNextKeysLabel		
 shellNextKeysThen		
@@ -10125,6 +10337,41 @@ shellVoiceModelSize
 shellVoiceNotNow		
 shellVoiceOpenSettings		
 shellVoiceOpenWindowsSettings		
+shellWorkAllAreas		
+shellWorkAnswer		
+shellWorkArea		
+shellWorkBoard		
+shellWorkCommandWords		
+shellWorkEmpty		
+shellWorkEmptyArea	area	
+shellWorkEmptyHow		
+shellWorkHere		
+shellWorkJoin		
+shellWorkJoinAsk	title	
+shellWorkJoinAsked		
+shellWorkJoinFailed		
+shellWorkLater		
+shellWorkLeaveOut		
+shellWorkLeftOut		
+shellWorkLeftOutWhy		
+shellWorkLog		
+shellWorkMore	count	
+shellWorkNeedsYou		
+shellWorkNotJoined		
+shellWorkNotJoinedWhy		
+shellWorkOpen		
+shellWorkOpenAll		
+shellWorkProblems		
+shellWorkResting		
+shellWorkShowAllAreas		
+shellWorkStepJoined		
+shellWorkStepReviewed		
+shellWorkStepSaved		
+shellWorkStepTested		
+shellWorkSteps		
+shellWorkTitle		
+shellWorkWaiting		
+shellWorkWorking		
 starAskButton		
 starAskLabel		
 starAskWords		
@@ -10133,28 +10380,36 @@ storyAddChoice
 storyAddFact		
 storyAddPage		
 storyAddScene		
+storyAddSceneLast		
 storyAddVariable		
 storyAliases		
 storyAliasesHint		
+storyAllApproved		
+storyAppearsIn		
 storyApprove		
+storyApprovePage		
+storyApproveScene		
 storyApproved		
 storyAskPlaceholder		
+storyBack		
+storyBackWorld		
 storyBeats		
 storyBeatsHint		
 storyBelieved		
+storyBoard		
 storyBody		
 storyCardAlso	names	
 storyCardConnected		
 storyCardEmpty		
 storyCardFirst		
 storyCardFix		
-storyCardHere		
-storyCardHereHint		
 storyCardLess		
 storyCardMeant	name	
 storyCardMore		
 storyCardNowhere		
 storyChanged		
+storyChapterEmpty		
+storyChapterNumber	number	
 storyChapterTitle		
 storyChapters		
 storyChaptersHint		
@@ -10177,10 +10432,15 @@ storyConnect
 storyConnectHow		
 storyConnections		
 storyDraft		
+storyEarlier		
+storyEditChapters		
+storyEditDone		
+storyEditWords		
 storyEffects		
 storyEffectsHint		
 storyEmptyBody		
 storyEmptyTitle		
+storyEndsHere		
 storyFactText		
 storyFacts		
 storyFactsHint		
@@ -10189,10 +10449,11 @@ storyFailedNoModel
 storyFailedProvider		
 storyFailedTimeout		
 storyFailedUnreadable		
-storyFind		
+storyFromChoice	choice	
 storyFromHelper		
 storyFromWriter	model	
 storyHere		
+storyInNoScene		
 storyKindCharacter		
 storyKindGroup		
 storyKindItem		
@@ -10203,8 +10464,12 @@ storyKindRules
 storyKindScene		
 storyKindSecret		
 storyKindTerm		
-storyMissing	words	
+storyLater		
+storyMadeWith		
+storyMore		
 storyMoveDown	name	
+storyMoveEarlier	name	
+storyMoveLater	name	
 storyMoveUp	name	
 storyMoved		
 storyMovedKeep		
@@ -10213,10 +10478,15 @@ storyNamedIn
 storyNewTitle	title	
 storyNo		
 storyNoProject		
+storyNoScenes		
 storyNote		
+storyOnlyApproved		
+storyOpenPage		
+storyOrder		
+storyOrderDone		
 storyOutline		
 storyPageTitle		
-storyPagesSection		
+storyPlayerChooses		
 storyProblemChoiceOpen	choice	
 storyProblemLinkGone		
 storyProblemMismatch	expression	
@@ -10230,11 +10500,14 @@ storyProblemUnreachable
 storyProblemUnreadable	expression	
 storyProblems		
 storyProject		
+storyRemembersAfter		
 storyRemove		
 storyRemoveNamed	name	
 storyRemoved	name	
 storyRevealedIn		
 storyRevealedNever		
+storyRowClose		
+storyRowOpen		
 storySaveFailed		
 storyScenesLoose		
 storyScript		
@@ -10259,6 +10532,7 @@ storySuggestionUse
 storySuggestionUseHint		
 storySuggestions		
 storySynopsis		
+storyThen		
 storyTitle		
 storyTrue		
 storyUndo		
@@ -10274,8 +10548,12 @@ storyVariableValues
 storyVariables		
 storyVariablesHint		
 storyWaiting	count	count
+storyWaitsForYou		
+storyWhatChange		
 storyWhen		
 storyWhenHint		
+storyWorld		
+storyWorldEmpty		
 storyWrite		
 storyWriteHelp		
 storyWriterAuto		
@@ -10378,6 +10656,7 @@ taskKeptLeftoversForever	what
 taskKeptRemoved	size	
 taskKeptTemp	size,until	
 taskKeptTempForever	size	
+taskLeaveOutNothing		
 taskLeftoversEvidence	size	
 taskLeftoversEvidenceAnd	count,size	count
 taskLeftoversOthers	count,size	count
@@ -10576,6 +10855,8 @@ uiCardStackShowNew
 uiCardTaskRecord		
 uiCardViews		
 uiConsentNotNow		
+uiDayMonthAfter		
+uiDayMonthBefore		
 uiFileViewerNextPage		
 uiFileViewerNotViewable		
 uiFileViewerPage	page,pages	
@@ -10703,6 +10984,10 @@ uiTaskResourceUseProcesses	processes	processes
 uiTaskResourceUseProcessors	processors,used	processors
 uiTaskResourceUseProcessorsUnavailable		
 uiTaskResourceUseUnavailable		
+uiView		
+uiViewReset		
+uiViewZoomIn		
+uiViewZoomOut		
 uiVoiceAbandon		
 uiVoiceAccept		
 uiVoiceHint		

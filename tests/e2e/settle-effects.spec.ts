@@ -120,7 +120,7 @@ const READY_CARD_TITLE = "The PR is ready";
 function seedCompletionCard(
   db: ReturnType<typeof openDatabase>,
   taskId: string,
-  mergeLabel: "Merge the pull request" | "Merge the branch",
+  mergeLabel: "Merge the pull request" | "Add it to the game",
   offerId?: string,
 ) {
   new CardStore(db).upsert({
@@ -573,14 +573,14 @@ test("the same settle merge effect on a local-only task lands the branch into th
     worktreeDir: repo.worktreeDir,
     branch: repo.branch,
   });
-  seedCompletionCard(db, taskId, "Merge the branch");
+  seedCompletionCard(db, taskId, "Add it to the game");
   db.close();
 
   const launched = await launchApp({ userDataDir, env: github.env });
   try {
     const { page } = launched;
     await expandDock(page, "activity");
-    await page.getByRole("button", { name: "Merge the branch", exact: true }).click();
+    await page.getByRole("button", { name: "Add it to the game", exact: true }).click();
     await expectNoCard(page, READY_CARD_TITLE);
     await expect(putInLine(page, await taskKey(page, "Land the branch"))).toBeVisible({
       timeout: 20_000,
@@ -613,16 +613,19 @@ test("closing a settle card is the keep: nothing lands, nothing goes, the crewma
     worktreeDir: repo.worktreeDir,
     branch: repo.branch,
   });
-  seedCompletionCard(db, taskId, "Merge the branch");
+  seedCompletionCard(db, taskId, "Add it to the game");
   db.close();
 
   const launched = await launchApp({ userDataDir });
   try {
     const { page } = launched;
     // There is no keep button: the card offers exactly its two effects.
-    await expect(page.getByRole("button", { name: "Merge the branch", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Add it to the game", exact: true }),
+    ).toBeVisible();
     await expect(page.getByRole("button", { name: "Discard", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Keep" })).toHaveCount(0);
+    // Exact: the card also names its work, "Keep the work".
+    await expect(page.getByRole("button", { name: "Keep", exact: true })).toHaveCount(0);
     await expandDock(page, "activity");
     await cardLeave(page).click();
     await expect(shownCard(page, READY_CARD_TITLE)).toBeHidden();

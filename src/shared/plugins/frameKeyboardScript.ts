@@ -178,7 +178,7 @@ export const FRAME_KEYBOARD_SCRIPT = `  // The keyboard rests on a key as the po
       return;
     }
     if (event.key !== "Escape" || !caps.escape || event.repeat || quieted === event) return;
-    if (document.querySelector("dialog:modal, :popover-open")) return;
+    if (document.querySelector("dialog:modal, :popover-open, select:open")) return;
     if (target && target.tagName === "INPUT" && target.type === "search" && target.value !== "") return;
     post({ type: "escape" });
   });`;

@@ -146,7 +146,7 @@ describe("the crew's mode on an integration call", () => {
 
     const kept = await create();
     expect(kept.refused).toBe("refused");
-    expect(kept.text).toContain("Crew actions is Ask first");
+    expect(kept.text).toContain("Helper actions is Ask first");
     expect(api.seen).toHaveLength(1);
     const ask = asks()[0];
     expect(ask?.once).toBe(true);

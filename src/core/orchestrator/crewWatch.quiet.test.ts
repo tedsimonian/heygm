@@ -369,7 +369,7 @@ describe("fleet hygiene (interaction P0, WI-7)", () => {
     expect(crewmate.promptCalls).toHaveLength(1);
     expect(tasks.get(taskId)?.status).toBe("active");
     expect(tasks.timeline(taskId).map((event) => event.text)).toContain(
-      "could not install the project's dependencies - ERR_PNPM_FETCH_404 not found; the crewmate can do it itself",
+      "could not install the project's dependencies - ERR_PNPM_FETCH_404 not found; the helper can do it itself",
     );
   });
 

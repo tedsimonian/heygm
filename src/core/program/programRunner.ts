@@ -12,6 +12,7 @@ import { parseSpawnIntent, renderIntentBrief, type SpawnIntent } from "../orches
 import type { SettleOwners } from "../orchestrator/settleOwners";
 import type { TypedWake } from "../orchestrator/wakes";
 import {
+  areaOf,
   handOffShape,
   mergeFromShape,
   withDeliverable,
@@ -807,6 +808,7 @@ export class CrewPrograms {
     });
     const shape = withDeliverable(
       {
+        ...areaOf(this.options.tasks, ask, program.id),
         ...workShape(this.options.tasks, ask),
         ...handOff,
         ...(merging ? merging : {}),

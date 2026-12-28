@@ -1,4 +1,8 @@
+import { createContext, useContext, useState } from "react";
 import { useRestLabelWith } from "./restLabel";
+
+/** The name a switch takes when it has none of its own: a settings row lends its title. */
+export const SwitchNameContext = createContext<string | undefined>(undefined);
 
 export type SwitchProps = {
   checked?: boolean;
@@ -33,6 +37,12 @@ export function Switch({
   off = false,
   note,
 }: SwitchProps) {
+  const rowName = useContext(SwitchNameContext);
+  // A switch is often held while its change saves. Turned off for real it
+  // would drop the keyboard's place on the page, so while it has the focus it
+  // is only marked off.
+  const [focused, setFocused] = useState(false);
+  const held = disabled && focused;
   const restLabel = useRestLabelWith<HTMLButtonElement>(note, { fact: true }, {});
   const labelNode = label && (
     <span
@@ -59,18 +69,21 @@ export function Switch({
         type="button"
         role="switch"
         aria-checked={checked ?? false}
-        aria-label={ariaLabel ?? label}
-        aria-disabled={off || undefined}
+        aria-label={ariaLabel ?? label ?? rowName}
+        aria-disabled={off || held || undefined}
         aria-description={note}
-        disabled={disabled}
+        disabled={disabled && !held}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={() => setFocused(false)}
         tabIndex={tabIndex}
         onClick={() => !disabled && !off && onChange?.(!checked)}
         style={{
-          width: 36,
-          height: 20,
+          width: 44,
+          height: 24,
+          boxSizing: "border-box",
           borderRadius: "var(--radius-s)",
-          background: checked ? "var(--accent)" : "var(--bg-3)",
-          border: `1px solid ${checked ? "transparent" : "var(--line-1)"}`,
+          background: checked ? "var(--accent)" : "var(--surface-input)",
+          border: `2px solid ${checked ? "var(--accent)" : "var(--control-edge)"}`,
           position: "relative",
           transition: "background var(--dur-med) var(--ease-out)",
           flexShrink: 0,
@@ -82,13 +95,13 @@ export function Switch({
           style={{
             position: "absolute",
             top: 2,
-            left: checked ? 17 : 2,
-            width: 14,
-            height: 14,
+            insetInlineStart: checked ? 22 : 2,
+            width: 16,
+            height: 16,
             borderRadius: "var(--radius-xs)",
             background: checked ? "var(--on-accent)" : "var(--fg-2)",
             transition:
-              "left var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",
+              "inset-inline-start var(--dur-med) var(--ease-out),background var(--dur-med) var(--ease-out)",
           }}
         />
       </button>

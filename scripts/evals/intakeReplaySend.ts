@@ -11,7 +11,7 @@ import { STRATEGY_LINE } from "./intakeScripts.ts";
  */
 
 export const CREW_LINE =
-  "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._";
+  "_Written by a HeyGM helper, an AI agent working for this project's maintainer._";
 const REPO = "/repos/example-org/heygm";
 
 /** The page's own reply to a bug the crew does not take, as the seat's draft-check.mjs expects it. */

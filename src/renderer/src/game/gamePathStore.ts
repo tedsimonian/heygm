@@ -1,30 +1,41 @@
 import type { EngineChoice, PathAnswers } from "@shared/game/answers";
 import type { GameDecision, GameNotebookView } from "@shared/game/notebook";
+import type { FreshAsk, FreshChoice, FreshQuestionId } from "@shared/game/ownAnswers";
 import type { GameMemory, GameMemoryChange } from "@shared/game/pastChoices";
 import {
+  type FoundGame,
+  GAME_NAME_MAX,
   type GameListing,
   type GameStart,
   type GameView,
   gameFolderName,
   isOpenStep,
-  type Journey,
-  OPEN_STEPS,
   type OpenStepId,
   type PathChange,
   type PathStepId,
   type QuestionId,
   questionsOf,
-  stateOf,
 } from "@shared/game/path";
 import * as m from "@shared/i18n/messages.generated";
 import { create } from "zustand";
-import { pickProjectFolder } from "../app/projectFolder";
+import { mainInputHeld } from "../app/composer";
 import { useShellStore } from "../app/store";
-import { openTask } from "../plugins/point/openTask";
+import { mainDestination } from "../attachments/destinations";
+import { giveFiles } from "../attachments/intake";
+import { type AddedFile, toCopy } from "./addedFiles";
+import { IDEAS } from "./gameWords";
 import type { Idea } from "./IdeaBox";
 
-/** Where in a step the window stands: a question, or the step's end. */
-export type PathPlace = { step: PathStepId; question: QuestionId | null };
+/**
+ * Where on the path the window stands: a step's own page, or one of its
+ * questions opened from there. `asked` is the questions of this visit; after
+ * the last one the page is back.
+ */
+export type PathPlace = {
+  step: PathStepId;
+  question: QuestionId | null;
+  asked?: readonly QuestionId[];
+};
 
 export type GamePathState = {
   /** Kept until its game starts, so leaving the screen never loses an idea. */
@@ -36,18 +47,24 @@ export type GamePathState = {
   /** The game that is open, null on the first screen. */
   game: GameView | null;
   place: PathPlace;
-  /** What is shown in place of the question: the map of all the steps, or the game's decisions. */
-  over: "map" | "decisions" | null;
+  /** The game's decisions are shown in place of the step's page. */
+  over: "decisions" | null;
   /** The open game's decisions, null until read. */
   notebook: GameNotebookView | null;
+  /** New choices thought of for a question, by game and question, so leaving it never loses them. */
+  fresh: Record<string, readonly FreshChoice[]>;
+  /** The question that new choices are being thought of for. */
+  thinking: string | null;
+  /** Why the last ask for new choices brought none, and for which question. */
+  missed: { key: string; why: string } | null;
   /** A change is on its way; the screen's buttons wait for it. */
   busy: boolean;
   error: string | null;
 };
 
 /** What the person has written on the first screen for a game not started yet. */
-type NewGame = { idea: Idea; files: string[]; name: string };
-export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [], name: "" };
+type NewGame = { idea: Idea; files: AddedFile[] };
+export const NO_NEW_GAME: NewGame = { idea: { text: "" }, files: [] };
 
 export const useGamePath = create<GamePathState>()(() => ({
   newGame: NO_NEW_GAME,
@@ -57,6 +74,9 @@ export const useGamePath = create<GamePathState>()(() => ({
   place: { step: "idea", question: null },
   over: null,
   notebook: null,
+  fresh: {},
+  thinking: null,
+  missed: null,
   busy: false,
   error: null,
 }));
@@ -83,24 +103,41 @@ async function run<T>(fallback: string, ask: () => Promise<T>): Promise<T | null
 export const writeNewGame = (change: Partial<NewGame>): void =>
   set({ newGame: { ...read().newGame, ...change } });
 
-/** Opens the path: at the game last open here, or the first screen. */
+/** The game to go on with: the one open last here, or else the one started last. */
+export function currentGame(games: readonly GameListing[], open: GameView | null) {
+  const usable = games.filter((game) => game.problem === null);
+  return (
+    usable.find((game) => game.repoId === open?.repoId) ??
+    usable.toSorted((a, b) => (b.past?.startedAt ?? "").localeCompare(a.past?.startedAt ?? ""))[0]
+  );
+}
+
+/** Counts the person's own moves to a game or to the start; a game that opens late never undoes one. */
+let moves = 0;
+
+/** Opens the path: at the game to go on with, or at the start when there is none. */
 export function openGamePath(): void {
+  const move = ++moves;
+  useShellStore.getState().setView("game");
+  void readGames().then(() => {
+    if (move !== moves) return;
+    const { games, game } = read();
+    const last = currentGame(games ?? [], game);
+    if (last) void openGame(last.repoId);
+  });
+}
+
+/** The start screen for one more game; the one that is open stays as it is. */
+export function startAnother(): void {
+  moves++;
+  leavePath();
+  set({ game: null, over: null, error: null });
   useShellStore.getState().setView("game");
   void readGames();
 }
 
-/** Opens one step of the open game, as the map's cartridges do. */
-export function openGameStep(step: PathStepId): void {
-  useShellStore.getState().setView("game");
-  const { game } = read();
-  if (game) goTo(step, firstQuestion(step, game));
-}
+export const openGameStep = (step: PathStepId): void => goTo(step, null);
 
-/** A step with questions, or a later one the person has reached. */
-export const canOpenStep = (step: PathStepId, journey: Pick<Journey, "steps">): boolean =>
-  isOpenStep(step) || stateOf(journey, step) !== "not-started";
-
-export const openMap = (): void => set({ over: "map", error: null });
 export const closeOver = (): void => set({ over: null, error: null });
 
 export function openDecisions(): void {
@@ -151,12 +188,6 @@ export function goTo(step: PathStepId, question: QuestionId | null): void {
   set({ place: { step, question }, over: null, error: null });
 }
 
-export function showGames(): void {
-  leavePath();
-  set({ game: null, over: null, error: null });
-  void readGames();
-}
-
 /** What is saved so far goes into the game's history as the window leaves it. */
 export function leavePath(): void {
   const { game } = read();
@@ -169,41 +200,61 @@ export function leavePath(): void {
     .catch(() => {});
 }
 
-/** The first question of a step nobody has answered, or the step's end. */
-function firstQuestion(step: PathStepId, { journey }: GameView): QuestionId | null {
-  if (!isOpenStep(step)) return null;
-  const open = questionsOf(step, journey.answers);
-  if (journey.steps[step]?.state === "passed") return null;
-  return open.find((id) => id !== "pictures" && journey.answers[id] === undefined) ?? null;
-}
-
-function show(game: GameView): void {
-  const { step } = game.journey;
-  set({ game, over: null, place: { step, question: firstQuestion(step, game) } });
+/** Opens questions of a step, one after another, and then its page again. */
+export function askQuestions(step: OpenStepId, asked: readonly QuestionId[]): void {
+  const { game } = read();
+  const first = game && questionsOf(step, game.journey.answers).find((id) => asked.includes(id));
+  if (first) set({ place: { step, question: first, asked }, over: null, error: null });
 }
 
 export async function openGame(repoId: string): Promise<void> {
+  const move = moves;
   const game = await run(m.gameLoadFailed(), () => window.heygm.game.open(repoId));
-  if (game) show(game);
+  if (game && move === moves)
+    set({ game, over: null, place: { step: game.journey.step, question: null } });
+}
+
+/** Reads the open game again, since work on it changes what there is to play. */
+export async function readGameAgain(): Promise<void> {
+  const { game } = read();
+  if (!game) return;
+  const next = await window.heygm.game.open(game.repoId).catch(() => null);
+  if (next && read().game?.repoId === next.repoId && !read().busy) set({ game: next });
+}
+
+const IDEA_NAME_MAX = 30;
+
+/** A first name for a game from the first words of its idea; the person can change it. */
+export function nameFromIdea(idea: string): string {
+  const offered = IDEAS.find(({ words }) => words() === idea.trim());
+  if (offered) return offered.name();
+  const phrase = idea.trim().split(/[.,!?;:\n。、，！？]/)[0] ?? "";
+  const words = phrase.split(/\s+/);
+  const whole = words.join(" ");
+  if (whole.length <= IDEA_NAME_MAX) return whole || m.gameNameDefault();
+  while (words.length > 1 && words.join(" ").length >= IDEA_NAME_MAX) words.pop();
+  // The three dots say that this is the start of the idea and not yet a name.
+  return `${[...words.join(" ")]
+    .slice(0, IDEA_NAME_MAX - 1)
+    .join("")
+    .trim()}…`;
 }
 
 // A project made for a game whose path could not start is used by the next try.
 let madeFor: { name: string; repoId: string } | null = null;
 
-// The idea told on the first screen is not asked again on the way forward; Back still shows it.
-let ideaTold: string | null = null;
-
-/** Starts a game with what the first screen says; the files chosen there are copied in after it. */
-export async function startGame(spec: GameStart, files: readonly string[] = []): Promise<void> {
-  const { name, way } = spec;
+/** Starts a game from the words and files of the start screen, and its first helper with it. */
+export async function startFromIdea(): Promise<void> {
+  const { idea, files } = read().newGame;
+  const pitch = idea.text.trim();
+  const name = nameFromIdea(pitch).slice(0, GAME_NAME_MAX);
+  const spec: GameStart = {
+    name,
+    way: pitch ? "idea" : "picture",
+    ...(pitch ? { pitch } : {}),
+    ...(pitch && idea.genre ? { genre: idea.genre } : {}),
+  };
   const game = await run(m.gameStartFailed(), async () => {
-    if (way === "existing") {
-      const pick = await pickProjectFolder();
-      if (pick.kind === "cancelled") return null;
-      if (pick.kind === "refused") throw new Error(pick.text);
-      const { repo } = pick.result;
-      return window.heygm.game.start(repo.id, { name: repo.name, way });
-    }
     if (madeFor?.name !== name) {
       const taken = (await window.heygm.repos.list()).map((repo) => repo.name);
       const made = await window.heygm.repos.setup({
@@ -217,10 +268,100 @@ export async function startGame(spec: GameStart, files: readonly string[] = []):
     return started;
   });
   if (!game) return;
-  show(game);
-  ideaTold = spec.pitch ? game.repoId : null;
-  if (way === "idea") set({ newGame: NO_NEW_GAME });
+  set({ game, over: null, newGame: NO_NEW_GAME, place: { step: "prototype", question: null } });
+  await readGames();
   if (files.length) await attachFiles(files);
+  const filesProblem = read().error;
+  // The idea is told, so the next step is the first room, and its helper asks the rest.
+  if (await changeGame({ step: { id: "idea", to: "passed" } })) await buildFirstVersion();
+  if (read().error ?? filesProblem) {
+    set({ error: read().error ?? filesProblem });
+    useShellStore.getState().setView("game");
+  }
+}
+
+/** Lets the person choose the folder of a game they have, and says what is in it. */
+export async function findExisting(): Promise<{ path: string; found: FoundGame } | null> {
+  return run(m.gameLookFailed(), async () => {
+    const path = await window.heygm.app.chooseFolder();
+    return path ? { path, found: await window.heygm.game.look(path) } : null;
+  });
+}
+
+/** Copies a game on the web to this computer, and says what is in it. */
+export async function fetchExisting(origin: string): Promise<{
+  path: string;
+  found: FoundGame;
+  repoId: string;
+} | null> {
+  return run(m.gameLookFailed(), async () => {
+    // Git's own words name commands and codes, so the person is told what to check instead.
+    const { repo } = await window.heygm.repos
+      .setup({ kind: "clone", origin: origin.trim() })
+      .catch(() => {
+        throw new Error(m.gameWebFailed());
+      });
+    const found = await window.heygm.game.look(repo.path);
+    return { path: repo.path, found, repoId: repo.id };
+  });
+}
+
+/** Adds the folder as a project and opens its path at the step the person is in. */
+export async function openExisting(
+  { path, found, repoId }: { path: string; found: FoundGame; repoId?: string },
+  at: PathStepId,
+): Promise<void> {
+  const game = await run(m.gameStartFailed(), async () => {
+    const id = repoId ?? (await window.heygm.repos.setup({ kind: "adopt", path })).repo.id;
+    return window.heygm.game.start(id, {
+      name: found.name.slice(0, GAME_NAME_MAX),
+      way: "existing",
+      at,
+      ...(found.engine ? { engine: { kind: "listed", id: found.engine } } : {}),
+    });
+  });
+  if (!game) return;
+  set({ game, over: null, place: { step: game.journey.step, question: null } });
+  useShellStore.getState().setView("game");
+  void readGames();
+}
+
+/** Sends the start screen's words and files to the GM as a message, and starts no game. */
+export async function justTalk(): Promise<void> {
+  const { idea, files } = read().newGame;
+  const shell = useShellStore.getState();
+  shell.setView("home");
+  const before = shell.inputText;
+  shell.beginDraft(idea.text.trim());
+  if (files.length)
+    await giveFiles(
+      mainDestination(
+        () => null,
+        () => mainInputHeld(useShellStore.getState()),
+      ),
+      files.map(({ file }) => file),
+      window.heygm.files,
+    );
+  set({ newGame: NO_NEW_GAME });
+  // Words that were waiting in the message box are the person's to send.
+  if (!before.trim()) useShellStore.getState().submit();
+}
+
+/** A project's game, or the build of one of its tasks. A task's own `projectId` fits here, and so does a game's `repoId`. */
+export type PlayWhat = { projectId: string; taskId?: string };
+
+/**
+ * Opens a game to play it, from anywhere in the app. Playing counts for the
+ * step the person is in. Answers why it did not open, or null.
+ */
+export async function openGameToPlay({ projectId, taskId }: PlayWhat): Promise<string | null> {
+  try {
+    const game = await window.heygm.game.play(projectId, taskId ? { taskId } : {});
+    if (game && read().game?.repoId === game.repoId) set({ game });
+    return null;
+  } catch (caught) {
+    return refusal(caught, m.gamePlayFailed());
+  }
 }
 
 /** Saves a change; false when it was not saved, so the screen stays where it is. */
@@ -233,48 +374,62 @@ export async function changeGame(change: PathChange): Promise<boolean> {
   return true;
 }
 
+export const freshKey = (game: GameView, question: QuestionId) => `${game.repoId}/${question}`;
+
+/** New choices for a question, after the ones it already got. The rest of the screen goes on. */
+export async function askFresh(question: FreshQuestionId, ask: Omit<FreshAsk, "question">) {
+  const { game, thinking } = read();
+  if (!game || thinking) return;
+  const key = freshKey(game, question);
+  set({ thinking: key, missed: null });
+  try {
+    const more = await window.heygm.game.freshChoices(game.repoId, { ...ask, question });
+    set({ fresh: { ...read().fresh, [key]: more } });
+  } catch (caught) {
+    set({ missed: { key, why: refusal(caught, m.gameFreshFailed()) } });
+  } finally {
+    set({ thinking: null });
+  }
+}
+
 /** Remembers or forgets choices for the next games. */
 export async function changeMemory(change: GameMemoryChange): Promise<void> {
   const memory = await run(m.gameSaveFailed(), () => window.heygm.game.remember(change));
   if (memory) set({ memory });
 }
 
-/** The question after or before the one shown; the step's end after the last. */
+/** The question after or before the one shown; past either end, the step's page. */
 export function step(by: 1 | -1): void {
   const { game, place } = read();
-  if (!game || !isOpenStep(place.step)) return;
-  const questions = questionsOf(place.step, game.journey.answers);
-  const at = place.question === null ? questions.length : questions.indexOf(place.question);
-  if (at + by < 0) {
-    const before = previousStep(place.step);
-    if (before) goTo(before, null);
-    else showGames();
-    return;
-  }
-  const told = by === 1 && questions[at + 1] === "pitch" && ideaTold === game.repoId;
-  if (told) ideaTold = null;
-  goTo(place.step, questions[at + (told ? 2 : by)] ?? null);
+  if (!game || !isOpenStep(place.step) || place.question === null) return;
+  const { step, question, asked } = place;
+  const questions = questionsOf(step, game.journey.answers).filter(
+    (id) => id === question || !asked || asked.includes(id),
+  );
+  const next = questions[questions.indexOf(question) + by];
+  if (next) set({ place: { ...place, question: next }, error: null });
+  else goTo(step, null);
 }
 
-const previousStep = (step: OpenStepId): OpenStepId | null =>
-  OPEN_STEPS[OPEN_STEPS.indexOf(step) - 1] ?? null;
-
 export async function finishStep(id: OpenStepId, to: "passed" | "skipped"): Promise<void> {
-  const before = read().game;
   if (!(await changeGame({ step: { id, to } }))) return;
   const { game } = read();
+  if (game) goTo(game.journey.step, null);
+}
+
+/** Opens the game on this computer; the step's question can be answered after it. */
+export async function playGame(step: PathStepId): Promise<void> {
+  const { game } = read();
   if (!game) return;
-  const { step, answers } = game.journey;
-  // A step opened for the first time starts at its first question, answered in an earlier step or not.
-  const fresh = isOpenStep(step) && !before?.journey.steps[step];
-  goTo(step, fresh ? (questionsOf(step, answers)[0] ?? null) : firstQuestion(step, game));
+  const played = await run(m.gamePlayFailed(), () => window.heygm.game.play(game.repoId, { step }));
+  if (played && read().game?.repoId === played.repoId) set({ game: played });
 }
 
 /** After a demo or a release: the next round, back in Build. */
 export async function buildNextPart(): Promise<void> {
   if (!(await changeGame({ again: true }))) return;
   const { game } = read();
-  if (game) goTo(game.journey.step, firstQuestion(game.journey.step, game));
+  if (game) goTo(game.journey.step, null);
 }
 
 export async function addPicture(mine: boolean): Promise<void> {
@@ -288,13 +443,13 @@ export async function addPicture(mine: boolean): Promise<void> {
 }
 
 /** Copies files into the game for the GM to look at, and answers their names there. */
-export async function attachFiles(paths: readonly string[]): Promise<string[]> {
+export async function attachFiles(files: readonly AddedFile[]): Promise<string[]> {
   const { game } = read();
   if (!game) return [];
   const before = game.journey.pictures.length;
   await run(m.gamePictureFailed(), async () => {
-    for (const path of paths) {
-      const view = await window.heygm.game.addPicture(game.repoId, path, false);
+    for (const file of files) {
+      const view = await window.heygm.game.addPicture(game.repoId, await toCopy(file), false);
       if (read().game?.repoId === view.repoId) set({ game: view });
     }
   });
@@ -305,7 +460,7 @@ export async function chooseEngine(engine: EngineChoice): Promise<void> {
   if (await changeGame({ set: { engine } })) step(1);
 }
 
-/** Starts the first version at once, with no message to send, and opens its task. */
+/** Starts the first version at once, with no message to send, and shows it on the path. */
 export async function buildFirstVersion(): Promise<void> {
   await startWork((repoId) => window.heygm.game.firstVersion(repoId));
 }
@@ -315,20 +470,38 @@ async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): 
   if (!game || busy) return;
   const started = await run(m.gameStartFailed(), () => ask(game.repoId));
   if (!started) return;
-  useShellStore.getState().setView("home");
-  await openTask(started);
+  // Its row on the step says how it goes, and the step's button opens it once it waits for the person.
+  useShellStore.getState().setView("game");
 }
 
-/** Hands a small change to a plain model at once, and opens its task. */
+/** Starts the approved plan's next part, on the person's own press; its row says how it goes. */
+export async function startRound(taskId: string): Promise<void> {
+  if (read().busy) return;
+  await run(m.gameStartFailed(), async () => {
+    const started = await window.heygm.task.run(taskId, "start-task");
+    if (!started.ok) throw new Error(started.text);
+  });
+}
+
+/** Hands a small change to a plain model at once, and shows it on the path. */
 export async function makeSmallChange(words: string, answers?: PathAnswers): Promise<void> {
-  if (answers && !(await changeGame({ set: answers }))) return;
+  const at = read().place.step;
+  // What changes is played again before the person says how it is.
+  if (
+    !(await changeGame({ ...(answers ? { set: answers } : {}), played: { step: at, how: null } }))
+  )
+    return;
   await startWork((repoId) => window.heygm.game.smallChange(repoId, words));
 }
 
-/** Puts a request about the game in the message box, for the person to send. */
-export function askAbout(words: string): void {
+/** Asks the GM about the game at once. Words already waiting in the message box are never sent with it. */
+export function askGm(words: string): void {
   leavePath();
   const shell = useShellStore.getState();
   shell.setView("home");
+  const waiting =
+    shell.inputText.trim() !== "" ||
+    shell.attachments.length + shell.pastes.length + shell.attachedFiles.length > 0;
   shell.beginDraft(words);
+  if (!waiting) useShellStore.getState().submit();
 }

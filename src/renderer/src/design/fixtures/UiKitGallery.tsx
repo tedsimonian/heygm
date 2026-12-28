@@ -29,6 +29,7 @@ import {
   TaskPriorityMark,
   TaskStatusMark,
   TextArea,
+  ViewControls,
 } from "../index";
 
 /**
@@ -233,6 +234,9 @@ export function UiKitGallery() {
       </Item>
       <Item name="Switch">
         <Switch checked label="Compact rows" />
+      </Item>
+      <Item name="ViewControls">
+        <ViewControls moved onZoom={() => {}} onReset={() => {}} />
       </Item>
       <Item name="GroupedPills">
         <GroupedPills

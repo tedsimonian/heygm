@@ -1,6 +1,7 @@
 import type { Card } from "@shared/cards";
 import { type Appearance, DEFAULT_APPEARANCE } from "@shared/preferences";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { railStore } from "../plugins/railStore";
 import {
   type ConversationEntry,
   centerView,
@@ -14,7 +15,7 @@ import {
   stackOf,
 } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell, settle } from "./storeTestKit";
+import { card, DECIDE, LISTS_OPEN, resetShell, settle } from "./storeTestKit";
 
 // The card list view (the captain's ask on INF-8704: "switch between the
 // stack view and the list view ... jump straight to a card i want to handle
@@ -147,6 +148,9 @@ it("follows a changed card view like the switch, without writing it back", async
 });
 
 describe("the list's order", () => {
+  beforeEach(() => railStore.hydrate(LISTS_OPEN));
+  afterEach(() => railStore.reset());
+
   it("draws every entry of the stack and nothing else, each row opening the card at its pager place", async () => {
     // Read after the store, which builds the stack's slice from it.
     const { cardsPutAside } = await import("./stackActions");

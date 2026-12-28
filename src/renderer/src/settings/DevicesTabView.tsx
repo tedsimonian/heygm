@@ -11,6 +11,7 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { RemoteKind } from "@shared/remoteAccess";
 import { remoteAllowsLine } from "@shared/remoteAccessWords";
+import { PHONE_APPS_LISTED } from "@shared/sitePages";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { MacPrompt } from "../devices/MacPrompt";
 import { addOpen, RemoteAllowsNotice } from "./remoteAllows";
@@ -552,18 +553,19 @@ export function DevicesTabView(
               <span>{m.settingsDevicesAddComputer()}</span>
             </button>
           )}
-          {addOpen(props.remoteAllows, "phone") && (
-            <button
-              type="button"
-              className="fm-connect-chip"
-              data-device-add="phone"
-              disabled={busy === "link" || !!packageOwner}
-              onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
-            >
-              {plusIcon}
-              <span>{m.settingsDevicesAddPhone()}</span>
-            </button>
-          )}
+          {addOpen(props.remoteAllows, "phone") &&
+            (PHONE_APPS_LISTED || props.devices.some(isPhone)) && (
+              <button
+                type="button"
+                className="fm-connect-chip"
+                data-device-add="phone"
+                disabled={busy === "link" || !!packageOwner}
+                onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
+              >
+                {plusIcon}
+                <span>{m.settingsDevicesAddPhone()}</span>
+              </button>
+            )}
           {addOpen(props.remoteAllows, "user") && (
             <button
               type="button"

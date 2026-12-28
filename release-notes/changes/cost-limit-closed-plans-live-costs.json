@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "cost-limit-counts-closed-plan",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "The cost limit counts a finished plan with its rounds",
+      "body": "A plan that closed once you approved it no longer drops out of the cost limit. The plan and the rounds built from it now share one limit, and the card that asks names the plan. Allow more raises the limit for all of them.",
+      "noPicture": "The card and its buttons look the same; only one sentence on it changes.",
+      "noDocsSite": "The limit already reads as covering a task and everything under it.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "claude-costs-arrive-live",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Claude's costs arrive while a job runs",
+      "body": "HeyGM counts what a Claude job spends after each step again, instead of only when its whole turn ends, so the cost limit can stop a long job in time.",
+      "noPicture": "No screen changes; the same numbers arrive earlier.",
+      "noDocsSite": "No setting or screen changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

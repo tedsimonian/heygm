@@ -1,0 +1,102 @@
+/* The window's bar (./TopBar.tsx): the game, the studio's places in words, Find and Settings. */
+[data-topbar] {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  -webkit-app-region: drag;
+}
+
+[data-topbar-start],
+[data-topbar-nav],
+[data-topbar-actions] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+[data-topbar-start] {
+  gap: var(--space-2);
+}
+
+[data-topbar-actions] {
+  justify-content: flex-end;
+}
+
+.fm-bar-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--fg-2);
+  font: 550 var(--text-base) / 1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast);
+  -webkit-app-region: no-drag;
+}
+
+.fm-bar-word:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+
+.fm-bar-word[aria-current] {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+
+[data-topbar-back] {
+  padding-inline-start: 6px;
+}
+
+[data-topbar-back] svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* However long a game's name is, its closed pill ends before the bar's words. */
+[data-topbar] [data-project-focus="closed"],
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+  overflow: hidden;
+}
+
+/* The open row of games lies over the bar's words. */
+[data-topbar]:has([data-project-focus="open"], [data-project-focus="closing"]) [data-topbar-nav] {
+  visibility: hidden;
+}
+
+/* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
+@media (max-width: 1100px) {
+  .fm-wrapped-door > span {
+    display: none;
+  }
+  .fm-bar-word {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 900px) {
+  [data-topbar] {
+    gap: var(--space-2);
+  }
+  .fm-bar-word {
+    padding: 0 7px;
+  }
+  /* The studio's facts say the closed pill's counts, so its name takes the room. */
+  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
+    display: none;
+  }
+}

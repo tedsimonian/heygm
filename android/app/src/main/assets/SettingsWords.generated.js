@@ -6681,72 +6681,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningClaude() {
     switch (currentLanguage()) {
       case "ar":
-        return `تبدأ نماذج Claude التي تقدّمها خطتك في «غير مستخدمة»، فلا يستهلك أفراد الطاقم حصة Claude في خطتك إلا بعد أن تضع أحدها في مستوى في الإعدادات.`;
+        return `تبدأ نماذج Claude التي تقدّمها خطتك في «غير مستخدمة»، فلا يستهلك المساعدون حصة Claude في خطتك إلا بعد أن تضع أحدها في مستوى في الإعدادات.`;
       case "cs":
-        return `Modely Claude, které váš tarif nabízí, začínají mezi „Nepoužívané“, takže členové posádky čerpají limit vašeho tarifu pro Claude, až když některý z nich v Nastavení zařadíte do úrovně.`;
+        return `Modely Claude, které váš tarif nabízí, začínají mezi „Nepoužívané“, takže pomocníci čerpají limit vašeho tarifu pro Claude, až když některý z nich v Nastavení zařadíte do úrovně.`;
       case "de":
-        return `Die Claude-Modelle deines Tarifs starten unter „Nicht in Gebrauch“, deshalb verbrauchen Crewmitglieder das Claude-Kontingent deines Tarifs erst, wenn du eines in den Einstellungen einer Stufe zuordnest.`;
+        return `Die Claude-Modelle deines Tarifs starten unter „Nicht in Gebrauch“, deshalb verbrauchen Helfer das Claude-Kontingent deines Tarifs erst, wenn du eines in den Einstellungen einer Stufe zuordnest.`;
       case "es":
-        return `Los modelos de Claude que ofrece tu plan empiezan en Sin usar, así que los tripulantes gastan la cuota de Claude de tu plan solo cuando colocas uno en un nivel en Configuración.`;
+        return `Los modelos de Claude que ofrece tu plan empiezan en Sin usar, así que los ayudantes gastan la cuota de Claude de tu plan solo cuando colocas uno en un nivel en Configuración.`;
       case "fr":
-        return `Les modèles Claude de votre forfait démarrent dans Inutilisés, donc les équipiers ne consomment le quota Claude de votre forfait qu’après que vous en placez un à un niveau dans Réglages.`;
+        return `Les modèles Claude de votre forfait démarrent dans Inutilisés, donc les assistants ne consomment le quota Claude de votre forfait qu’après que vous en placez un à un niveau dans Réglages.`;
       case "ja":
-        return `プランで使える Claude のモデルは「未使用」から始まります。設定でいずれかをレベルに配置するまで、乗組員がプランの Claude の利用枠を使うことはありません。`;
+        return `プランで使える Claude のモデルは「未使用」から始まります。設定でいずれかをレベルに配置するまで、ヘルパーがプランの Claude の利用枠を使うことはありません。`;
       case "ko":
-        return `요금제가 제공하는 Claude 모델은 '사용 안 함'에서 시작해요. 그래서 설정에서 하나를 수준에 배치하기 전까지 선원들은 요금제의 Claude 사용 한도를 쓰지 않아요.`;
+        return `요금제가 제공하는 Claude 모델은 '사용 안 함'에서 시작해요. 그래서 설정에서 하나를 수준에 배치하기 전까지 도우미들은 요금제의 Claude 사용 한도를 쓰지 않아요.`;
       case "pl":
-        return `Modele Claude z twojego planu zaczynają w grupie Nieużywane, więc członkowie załogi zużywają limit Claude z twojego planu dopiero, gdy umieścisz jeden z nich na poziomie w Ustawieniach.`;
+        return `Modele Claude z twojego planu zaczynają w grupie Nieużywane, więc pomocnicy zużywają limit Claude z twojego planu dopiero, gdy umieścisz jeden z nich na poziomie w Ustawieniach.`;
       case "pt-BR":
-        return `Os modelos do Claude que seu plano oferece começam em Sem uso, então os tripulantes só gastam a cota do Claude do seu plano depois que você coloca um deles em um nível em Ajustes.`;
+        return `Os modelos do Claude que seu plano oferece começam em Sem uso, então os ajudantes só gastam a cota do Claude do seu plano depois que você coloca um deles em um nível em Ajustes.`;
       case "ru":
-        return `Модели Claude из вашего тарифа изначально стоят в группе «Не используются», поэтому члены экипажа расходуют лимит Claude вашего тарифа, только когда вы поставите одну из них на уровень в Настройках.`;
+        return `Модели Claude из вашего тарифа изначально стоят в группе «Не используются», поэтому помощники расходуют лимит Claude вашего тарифа, только когда вы поставите одну из них на уровень в Настройках.`;
       case "vi":
-        return `Các mô hình Claude trong gói của bạn bắt đầu ở Không dùng, nên các thủy thủ chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn xếp một mô hình vào một mức trong Cài đặt.`;
+        return `Các mô hình Claude trong gói của bạn bắt đầu ở Không dùng, nên các trợ thủ chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn xếp một mô hình vào một mức trong Cài đặt.`;
       case "zh-Hans":
-        return `你的套餐提供的 Claude 模型一开始在“未使用”中，所以只有在你于设置中把其中一个放到某个级别后，船员才会消耗你套餐中的 Claude 额度。`;
+        return `你的套餐提供的 Claude 模型一开始在“未使用”中，所以只有在你于设置中把其中一个放到某个级别后，助手才会消耗你套餐中的 Claude 额度。`;
       case "zh-Hant":
-        return `你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，船員才會花用你方案中的 Claude 額度。`;
+        return `你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，助手才會花用你方案中的 Claude 額度。`;
       case "en-XA":
-        return `[Çļáûðé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš šţáŕţ îñ Ñöţ îñ ûšé, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš šţáŕţ îñ Ñöţ îñ ûšé, šö ĥéļþéŕš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.‬`;
+        return `‮Claude models your plan offers start in Not in use, so helpers spend your plan's Claude allowance only after you place one in a level in Settings.‬`;
     }
-    return `Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.`;
+    return `Claude models your plan offers start in Not in use, so helpers spend your plan's Claude allowance only after you place one in a level in Settings.`;
   }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل على Antigravity أفراد الطاقم فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
+        return `يعمل على Antigravity المساعدين فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل GM على اشتراك آخر.`;
       case "cs":
-        return `V Antigravity běží jen členové posádky a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
+        return `V Antigravity běží jen pomocníci a každý dostane celý úkol, jak to dovoluje odpověď společnosti Google v jejím systému pro hlášení problémů. Váš GM běží na jiném předplatném.`;
       case "de":
-        return `Auf Antigravity laufen nur Crewmitglieder, jedes mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
+        return `Auf Antigravity laufen nur Helfer, jeder mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein GM läuft auf einem anderen Abo.`;
       case "es":
-        return `En Antigravity solo trabajan los tripulantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
+        return `En Antigravity solo trabajan los ayudantes, cada uno con una tarea completa, como permite la respuesta de Google en su gestor de incidencias. Tu GM trabaja en otra suscripción.`;
       case "fr":
-        return `Seuls les équipiers tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
+        return `Seuls les assistants tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre GM tourne sur un autre abonnement.`;
       case "ja":
-        return `Antigravity で動くのは乗組員だけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
+        return `Antigravity で動くのはヘルパーだけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。GMは別のサブスクリプションで動きます。`;
       case "ko":
-        return `Antigravity에서는 선원만 실행되고, 각 선원에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
+        return `Antigravity에서는 도우미만 실행되고, 각 도우미에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. GM은 다른 구독에서 실행돼요.`;
       case "pl":
-        return `Na Antigravity działają tylko członkowie załogi, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
+        return `Na Antigravity działają tylko pomocnicy, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój GM działa na innej subskrypcji.`;
       case "pt-BR":
-        return `Só os tripulantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
+        return `Só os ajudantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu GM roda em outra assinatura.`;
       case "ru":
-        return `На Antigravity работают только члены экипажа, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
+        return `На Antigravity работают только помощники, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. GM работает на другой подписке.`;
       case "vi":
-        return `Chỉ các thủy thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
+        return `Chỉ các trợ thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. GM của bạn chạy trên một gói đăng ký khác.`;
       case "zh-Hans":
-        return `Antigravity 上只运行船员，每位船员接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
+        return `Antigravity 上只运行助手，每位助手接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的 GM 在另一个订阅上运行。`;
       case "zh-Hant":
-        return `Antigravity 上只執行船員，每位船員接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
+        return `Antigravity 上只執行助手，每位助手接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的 GM 在另一個訂閱方案上執行。`;
       case "en-XA":
-        return `[Öñļý çŕéŵɱáţéš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý ĥéļþéŕš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ĜṀ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
+        return `‮Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.‬`;
     }
-    return `Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
+    return `Only helpers run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your GM runs on another subscription.`;
   }
   function accountsAntigravityWarningFaq() {
     switch (currentLanguage()) {
@@ -6787,37 +6787,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const here = input.here;
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل أفراد الطاقم على النماذج التي تقدّمها خطتك، ومنها نماذج Claude، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
+        return `يعمل المساعدون على النماذج التي تقدّمها خطتك، ومنها نماذج Claude، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
       case "cs":
-        return `Členové posádky běží na modelech, které váš tarif nabízí, včetně modelů Claude, přes Antigravity na ${here} a vaše vlastní přihlášení Google.`;
+        return `Pomocníci běží na modelech, které váš tarif nabízí, včetně modelů Claude, přes Antigravity na ${here} a vaše vlastní přihlášení Google.`;
       case "de":
-        return `Crewmitglieder arbeiten mit den Modellen, die dein Tarif anbietet, Claude-Modelle eingeschlossen, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
+        return `Helfer arbeiten mit den Modellen, die dein Tarif anbietet, Claude-Modelle eingeschlossen, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
       case "es":
-        return `Los tripulantes usan los modelos que ofrece tu plan, incluidos los modelos de Claude, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
+        return `Los ayudantes usan los modelos que ofrece tu plan, incluidos los modelos de Claude, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
       case "fr":
-        return `Les équipiers utilisent les modèles que propose votre forfait, modèles Claude compris, via Antigravity sur ${here} et votre propre connexion Google.`;
+        return `Les assistants utilisent les modèles que propose votre forfait, modèles Claude compris, via Antigravity sur ${here} et votre propre connexion Google.`;
       case "ja":
-        return `乗組員は、${here} の Antigravity とあなた自身の Google サインインを通じて、Claude のモデルを含め、プランが提供するモデルで動きます。`;
+        return `ヘルパーは、${here} の Antigravity とあなた自身の Google サインインを通じて、Claude のモデルを含め、プランが提供するモデルで動きます。`;
       case "ko":
-        return `선원들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해, Claude 모델을 포함해 요금제가 제공하는 모델로 일해요.`;
+        return `도우미들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해, Claude 모델을 포함해 요금제가 제공하는 모델로 일해요.`;
       case "pl":
-        return `Członkowie załogi działają na modelach, które oferuje twój plan, w tym na modelach Claude, przez Antigravity na ${here} i twoje własne logowanie Google.`;
+        return `Pomocnicy działają na modelach, które oferuje twój plan, w tym na modelach Claude, przez Antigravity na ${here} i twoje własne logowanie Google.`;
       case "pt-BR":
-        return `Os tripulantes usam os modelos que seu plano oferece, incluindo os modelos do Claude, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
+        return `Os ajudantes usam os modelos que seu plano oferece, incluindo os modelos do Claude, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
       case "ru":
-        return `Члены экипажа работают на моделях, которые предлагает ваш тариф, включая модели Claude, — через Antigravity на ${here} и ваш собственный вход в Google.`;
+        return `Помощники работают на моделях, которые предлагает ваш тариф, включая модели Claude, — через Antigravity на ${here} и ваш собственный вход в Google.`;
       case "vi":
-        return `Các thủy thủ chạy trên các mô hình mà gói của bạn cung cấp, gồm cả các mô hình Claude, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
+        return `Các trợ thủ chạy trên các mô hình mà gói của bạn cung cấp, gồm cả các mô hình Claude, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
       case "zh-Hans":
-        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐提供的模型，包括 Claude 模型。`;
+        return `助手通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐提供的模型，包括 Claude 模型。`;
       case "zh-Hant":
-        return `船員會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案提供的模型，包括 Claude 模型。`;
+        return `助手會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案提供的模型，包括 Claude 模型。`;
       case "en-XA":
-        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš, Çļáûðé ɱöðéļš îñçļûðéð, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþéŕš ŕûñ öñ ţĥé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš, Çļáûðé ɱöðéļš îñçļûðéð, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crewmates run on the models your plan offers, Claude models included, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
+        return `‮Helpers run on the models your plan offers, Claude models included, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
     }
-    return `Crewmates run on the models your plan offers, Claude models included, through Antigravity on ${here} and your own Google sign-in.`;
+    return `Helpers run on the models your plan offers, Claude models included, through Antigravity on ${here} and your own Google sign-in.`;
   }
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
@@ -11409,37 +11409,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationPrompt() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما تقوله لـ GM`;
+        return `ماذا يجب أن يفعل الـ GM؟`;
       case "cs":
-        return `Řekněte svému GM`;
+        return `Co má váš GM dělat?`;
       case "de":
-        return `Sag deinem GM`;
+        return `Was soll dein GM tun?`;
       case "es":
-        return `Dile a tu GM`;
+        return `¿Qué debe hacer tu GM?`;
       case "fr":
-        return `Dites à votre GM`;
+        return `Que doit faire votre GM ?`;
       case "ja":
-        return `GMに伝えること`;
+        return `GM に何をしてもらいますか？`;
       case "ko":
-        return `GM에게 전할 말`;
+        return `GM이 무엇을 할까요?`;
       case "pl":
-        return `Powiedz GM`;
+        return `Co ma zrobić twój GM?`;
       case "pt-BR":
-        return `Diga ao seu GM`;
+        return `O que seu GM deve fazer?`;
       case "ru":
-        return `Сообщение GM`;
+        return `Что должен сделать ваш GM?`;
       case "vi":
-        return `Yêu cầu gửi GM`;
+        return `GM của bạn nên làm gì?`;
       case "zh-Hans":
-        return `告诉你的 GM`;
+        return `你的 GM 要做什么？`;
       case "zh-Hant":
-        return `告訴你的 GM`;
+        return `你的 GM 要做什麼？`;
       case "en-XA":
-        return `[Ţéļļ ýöûŕ ĜṀ ~~~~]`;
+        return `[Ŵĥáţ šĥöûļð ýöûŕ ĜṀ ðö? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tell your GM‬`;
+        return `‮What should your GM do?‬`;
     }
-    return `Tell your GM`;
+    return `What should your GM do?`;
   }
   function settingsAutomationPromptAsSent() {
     switch (currentLanguage()) {
@@ -12443,37 +12443,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationTurnOnQuestion() {
     switch (currentLanguage()) {
       case "ar":
-        return `تشغيل هذه الأتمتة؟`;
+        return `هل تريد تشغيل هذه المهمة؟`;
       case "cs":
-        return `Zapnout tuto automatizaci?`;
+        return `Zapnout tento úkol?`;
       case "de":
-        return `Diese Automatisierung einschalten?`;
+        return `Diese Aufgabe einschalten?`;
       case "es":
-        return `¿Activar esta automatización?`;
+        return `¿Activar esta tarea?`;
       case "fr":
-        return `Activer cette automatisation ?`;
+        return `Activer cette tâche ?`;
       case "ja":
-        return `この自動化をオンにしますか？`;
+        return `このジョブをオンにしますか？`;
       case "ko":
-        return `이 자동화를 켤까요?`;
+        return `이 작업을 켤까요?`;
       case "pl":
-        return `Włączyć tę automatyzację?`;
+        return `Włączyć to zadanie?`;
       case "pt-BR":
-        return `Ativar esta automação?`;
+        return `Ativar esta tarefa?`;
       case "ru":
-        return `Включить эту автоматизацию?`;
+        return `Включить это задание?`;
       case "vi":
-        return `Bật tự động hóa này?`;
+        return `Bật việc này?`;
       case "zh-Hans":
-        return `打开这项自动化？`;
+        return `要开启这个任务吗？`;
       case "zh-Hant":
-        return `要開啟這項自動化嗎？`;
+        return `要開啟這個任務嗎？`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥîš áûţöɱáţîöñ? ~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥîš ĵöƀ? ~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on this automation?‬`;
+        return `‮Turn on this job?‬`;
     }
-    return `Turn on this automation?`;
+    return `Turn on this job?`;
   }
   function settingsAutomationUnreadable() {
     switch (currentLanguage()) {
@@ -13727,37 +13727,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPhoneRunbooksLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `إرشادات يتبعها GM والطاقم. أوقف أحدها للعمل من دونه.`;
+        return `إرشادات يتبعها GM والمساعدون. أوقف أحدها للعمل من دونه.`;
       case "cs":
-        return `Návody, kterými se řídí váš GM a posádka. Když některý vypnete, pracují bez něj.`;
+        return `Návody, kterými se řídí váš GM a pomocníci. Když některý vypnete, pracují bez něj.`;
       case "de":
-        return `Anleitungen, denen dein GM und deine Crew folgen. Schalte eine aus, um ohne sie zu arbeiten.`;
+        return `Anleitungen, denen dein GM und deine Helfer folgen. Schalte eine aus, um ohne sie zu arbeiten.`;
       case "es":
-        return `Guía que siguen tu GM y tu tripulación. Desactiva un manual para trabajar sin él.`;
+        return `Guía que siguen tu GM y tus ayudantes. Desactiva un manual para trabajar sin él.`;
       case "fr":
-        return `Les instructions que suivent votre GM et l’équipage. Désactivez-en une pour travailler sans elle.`;
+        return `Les instructions que suivent votre GM et les assistants. Désactivez-en une pour travailler sans elle.`;
       case "ja":
-        return `GMと乗組員が従う手引きです。オフにすると、その手引きなしで作業します。`;
+        return `GMとヘルパーが従う手引きです。オフにすると、その手引きなしで作業します。`;
       case "ko":
-        return `GM과 선원들이 따르는 안내예요. 하나를 끄면 그 안내 없이 일해요.`;
+        return `GM과 도우미들이 따르는 안내예요. 하나를 끄면 그 안내 없이 일해요.`;
       case "pl":
-        return `Wskazówki, którymi kierują się twój GM i załoga. Wyłącz procedurę, aby pracować bez niej.`;
+        return `Wskazówki, którymi kierują się twój GM i pomocnicy. Wyłącz procedurę, aby pracować bez niej.`;
       case "pt-BR":
-        return `Orientações que seu GM e a tripulação seguem. Desative uma para trabalhar sem ela.`;
+        return `Orientações que seu GM e os ajudantes seguem. Desative uma para trabalhar sem ela.`;
       case "ru":
-        return `Руководства, которым следуют ваш GM и экипаж. Выключите любое из них, чтобы работать без него.`;
+        return `Руководства, которым следуют ваш GM и помощники. Выключите любое из них, чтобы работать без него.`;
       case "vi":
-        return `Hướng dẫn mà GM và thủy thủ đoàn làm theo. Tắt một mục để làm việc không dùng đến nó.`;
+        return `Hướng dẫn mà GM và các trợ thủ làm theo. Tắt một mục để làm việc không dùng đến nó.`;
       case "zh-Hans":
-        return `你的 GM 和船员们遵循的指南。关闭其中一份，工作时就不再使用它。`;
+        return `你的 GM 和助手们遵循的指南。关闭其中一份，工作时就不再使用它。`;
       case "zh-Hant":
-        return `你的 GM 和船員遵循的指引。關閉其中一項，工作時就不會用到它。`;
+        return `你的 GM 和助手遵循的指引。關閉其中一項，工作時就不會用到它。`;
       case "en-XA":
-        return `[Ĝûîðáñçé ýöûŕ ĜṀ áñð çŕéŵ ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝûîðáñçé ýöûŕ ĜṀ áñð ĥéļþéŕš ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Guidance your GM and crew follow. Turn one off to work without it.‬`;
+        return `‮Guidance your GM and helpers follow. Turn one off to work without it.‬`;
     }
-    return `Guidance your GM and crew follow. Turn one off to work without it.`;
+    return `Guidance your GM and helpers follow. Turn one off to work without it.`;
   }
   function settingsPhoneRunbooksOff(input) {
     const count = formatNumber(input.count);
@@ -15152,37 +15152,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsDecisionCardsAskDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل قرار يطلبه فرد الطاقم ينتظر اختيارك.`;
+        return `كل قرار يطلبه المساعد ينتظر اختيارك.`;
       case "cs":
-        return `Každé rozhodnutí, na které se člen posádky zeptá, čeká na vaši volbu.`;
+        return `Každé rozhodnutí, na které se pomocník zeptá, čeká na vaši volbu.`;
       case "de":
-        return `Jede Entscheidung, die ein Crewmitglied erfragt, wartet auf deine Wahl.`;
+        return `Jede Entscheidung, die ein Helfer erfragt, wartet auf deine Wahl.`;
       case "es":
-        return `Cada decisión que pide un tripulante espera tu elección.`;
+        return `Cada decisión que pide un ayudante espera tu elección.`;
       case "fr":
-        return `Chaque décision demandée par un équipier attend votre choix.`;
+        return `Chaque décision demandée par un assistant attend votre choix.`;
       case "ja":
-        return `乗組員が求める判断は、すべてあなたの選択を待ちます。`;
+        return `ヘルパーが求める判断は、すべてあなたの選択を待ちます。`;
       case "ko":
-        return `선원이 묻는 모든 결정은 사용자님의 선택을 기다려요.`;
+        return `도우미가 묻는 모든 결정은 사용자님의 선택을 기다려요.`;
       case "pl":
-        return `Każda decyzja, o którą pyta członek załogi, czeka na twój wybór.`;
+        return `Każda decyzja, o którą pyta pomocnik, czeka na twój wybór.`;
       case "pt-BR":
-        return `Cada decisão que um tripulante pede espera sua escolha.`;
+        return `Cada decisão que um ajudante pede espera sua escolha.`;
       case "ru":
-        return `Каждое решение, о котором спрашивает член экипажа, ждёт вашего выбора.`;
+        return `Каждое решение, о котором спрашивает помощник, ждёт вашего выбора.`;
       case "vi":
-        return `Mọi quyết định mà thủy thủ hỏi đều chờ bạn chọn.`;
+        return `Mọi quyết định mà trợ thủ hỏi đều chờ bạn chọn.`;
       case "zh-Hans":
-        return `船员提出的每个决定都等你来选。`;
+        return `助手提出的每个决定都等你来选。`;
       case "zh-Hant":
-        return `船員提出的每個決定都等你來選。`;
+        return `助手提出的每個決定都等你來選。`;
       case "en-XA":
-        return `[Éṽéŕý ðéçîšîöñ á çŕéŵɱáţé ášķš ŵáîţš ƒöŕ ýöûŕ þîçķ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ðéçîšîöñ á ĥéļþéŕ ášķš ŵáîţš ƒöŕ ýöûŕ þîçķ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every decision a crewmate asks waits for your pick.‬`;
+        return `‮Every decision a helper asks waits for your pick.‬`;
     }
-    return `Every decision a crewmate asks waits for your pick.`;
+    return `Every decision a helper asks waits for your pick.`;
   }
   function settingsProjectsDecisionCardsChoose() {
     switch (currentLanguage()) {
@@ -15222,37 +15222,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsDecisionCardsChooseDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يأخذ التطبيق فورًا الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم، وتعرض ملاحظة كل اختيار.`;
+        return `يأخذ التطبيق فورًا الخيار الافتراضي والإجابات الموصى بها من المساعد، وتعرض ملاحظة كل اختيار.`;
       case "cs":
-        return `Aplikace hned přijme výchozí a doporučené odpovědi člena posádky a každou volbu ukáže v oznámení.`;
+        return `Aplikace hned přijme výchozí a doporučené odpovědi pomocníka a každou volbu ukáže v oznámení.`;
       case "de":
-        return `Die App übernimmt sofort die Standardwahl und die empfohlenen Antworten des Crewmitglieds, und ein Hinweis zeigt jede Wahl.`;
+        return `Die App übernimmt sofort die Standardwahl und die empfohlenen Antworten des Helfers, und ein Hinweis zeigt jede Wahl.`;
       case "es":
-        return `La app toma al instante la opción por defecto y las respuestas recomendadas del tripulante, y una nota muestra cada elección.`;
+        return `La app toma al instante la opción por defecto y las respuestas recomendadas del ayudante, y una nota muestra cada elección.`;
       case "fr":
-        return `L’app prend aussitôt l’option par défaut et les réponses recommandées de l’équipier, et une note montre chaque choix.`;
+        return `L’app prend aussitôt l’option par défaut et les réponses recommandées de l’assistant, et une note montre chaque choix.`;
       case "ja":
-        return `アプリが乗組員の既定の選択と推奨の回答をすぐに選び、選んだ内容をお知らせで伝えます。`;
+        return `アプリがヘルパーの既定の選択と推奨の回答をすぐに選び、選んだ内容をお知らせで伝えます。`;
       case "ko":
-        return `앱이 선원의 기본 선택과 추천 답을 바로 고르고, 각 선택을 알림으로 보여 줘요.`;
+        return `앱이 도우미의 기본 선택과 추천 답을 바로 고르고, 각 선택을 알림으로 보여 줘요.`;
       case "pl":
-        return `Aplikacja od razu przyjmuje opcje domyślne i polecane odpowiedzi członka załogi, a notatka pokazuje każdy wybór.`;
+        return `Aplikacja od razu przyjmuje opcje domyślne i polecane odpowiedzi pomocnika, a notatka pokazuje każdy wybór.`;
       case "pt-BR":
-        return `O app aceita na hora a opção padrão e as respostas recomendadas do tripulante, e uma nota mostra cada escolha.`;
+        return `O app aceita na hora a opção padrão e as respostas recomendadas do ajudante, e uma nota mostra cada escolha.`;
       case "ru":
-        return `Приложение сразу принимает варианты по умолчанию и рекомендованные ответы члена экипажа, а каждый выбор показывается в заметке.`;
+        return `Приложение сразу принимает варианты по умолчанию и рекомендованные ответы помощника, а каждый выбор показывается в заметке.`;
       case "vi":
-        return `Ứng dụng chọn ngay câu trả lời mặc định và được đề xuất của thủy thủ, kèm ghi chú cho từng lựa chọn.`;
+        return `Ứng dụng chọn ngay câu trả lời mặc định và được đề xuất của trợ thủ, kèm ghi chú cho từng lựa chọn.`;
       case "zh-Hans":
-        return `应用会立刻采用船员的默认选项和推荐答案，并用便笺告诉你每次的选择。`;
+        return `应用会立刻采用助手的默认选项和推荐答案，并用便笺告诉你每次的选择。`;
       case "zh-Hant":
-        return `應用程式會立刻採用船員的預設選項和推薦答案，並用便箋告訴你每次的選擇。`;
+        return `應用程式會立刻採用助手的預設選項和推薦答案，並用便箋告訴你每次的選擇。`;
       case "en-XA":
-        return `[Ţĥé áþþ ţáķéš ţĥé çŕéŵɱáţé'š ðéƒáûļţ áñð ŕéçöɱɱéñðéð áñšŵéŕš áţ öñçé, áñð á ñöţé šĥöŵš éáçĥ çĥöîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ ţáķéš ţĥé ĥéļþéŕ'š ðéƒáûļţ áñð ŕéçöɱɱéñðéð áñšŵéŕš áţ öñçé, áñð á ñöţé šĥöŵš éáçĥ çĥöîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app takes the crewmate's default and recommended answers at once, and a note shows each choice.‬`;
+        return `‮The app takes the helper's default and recommended answers at once, and a note shows each choice.‬`;
     }
-    return `The app takes the crewmate's default and recommended answers at once, and a note shows each choice.`;
+    return `The app takes the helper's default and recommended answers at once, and a note shows each choice.`;
   }
   function settingsProjectsDecisionCardsConsents() {
     switch (currentLanguage()) {
@@ -15327,37 +15327,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsDecisionCardsRecommendDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل قرار ما زال ينتظرك، مع تحديد الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم مسبقًا، فتكفي ضغطة واحدة لقبولها.`;
+        return `كل قرار ما زال ينتظرك، مع تحديد الخيار الافتراضي والإجابات الموصى بها من المساعد مسبقًا، فتكفي ضغطة واحدة لقبولها.`;
       case "cs":
-        return `Každé rozhodnutí na vás dál čeká, ale výchozí a doporučené odpovědi člena posádky už jsou vybrané, takže je přijmete jedním stisknutím.`;
+        return `Každé rozhodnutí na vás dál čeká, ale výchozí a doporučené odpovědi pomocníka už jsou vybrané, takže je přijmete jedním stisknutím.`;
       case "de":
-        return `Jede Entscheidung wartet weiter auf dich, mit der Standardwahl und den empfohlenen Antworten des Crewmitglieds schon ausgewählt, sodass ein Klick sie übernimmt.`;
+        return `Jede Entscheidung wartet weiter auf dich, mit der Standardwahl und den empfohlenen Antworten des Helfers schon ausgewählt, sodass ein Klick sie übernimmt.`;
       case "es":
-        return `Cada decisión sigue esperándote, con la opción por defecto y las respuestas recomendadas del tripulante ya marcadas, así que un toque las acepta.`;
+        return `Cada decisión sigue esperándote, con la opción por defecto y las respuestas recomendadas del ayudante ya marcadas, así que un toque las acepta.`;
       case "fr":
-        return `Chaque décision vous attend toujours, avec l’option par défaut et les réponses recommandées de l’équipier déjà cochées : un seul clic les accepte.`;
+        return `Chaque décision vous attend toujours, avec l’option par défaut et les réponses recommandées de l’assistant déjà cochées : un seul clic les accepte.`;
       case "ja":
-        return `判断はこれまでどおりあなたを待ちますが、乗組員の既定の選択と推奨の回答があらかじめ選ばれていて、ワンタップで受け入れられます。`;
+        return `判断はこれまでどおりあなたを待ちますが、ヘルパーの既定の選択と推奨の回答があらかじめ選ばれていて、ワンタップで受け入れられます。`;
       case "ko":
-        return `결정은 여전히 사용자님을 기다리지만, 선원의 기본 선택과 추천 답이 미리 골라져 있어 한 번 누르면 받아들여져요.`;
+        return `결정은 여전히 사용자님을 기다리지만, 도우미의 기본 선택과 추천 답이 미리 골라져 있어 한 번 누르면 받아들여져요.`;
       case "pl":
-        return `Każda decyzja nadal czeka na ciebie, ale opcje domyślne i polecane odpowiedzi członka załogi są już zaznaczone, więc wystarczy jedno naciśnięcie, aby je przyjąć.`;
+        return `Każda decyzja nadal czeka na ciebie, ale opcje domyślne i polecane odpowiedzi pomocnika są już zaznaczone, więc wystarczy jedno naciśnięcie, aby je przyjąć.`;
       case "pt-BR":
-        return `Cada decisão continua esperando por você, com a opção padrão e as respostas recomendadas do tripulante já marcadas, então um toque as aceita.`;
+        return `Cada decisão continua esperando por você, com a opção padrão e as respostas recomendadas do ajudante já marcadas, então um toque as aceita.`;
       case "ru":
-        return `Каждое решение по-прежнему ждёт вас, но варианты по умолчанию и рекомендованные ответы члена экипажа уже выбраны, так что их можно принять одним нажатием.`;
+        return `Каждое решение по-прежнему ждёт вас, но варианты по умолчанию и рекомендованные ответы помощника уже выбраны, так что их можно принять одним нажатием.`;
       case "vi":
-        return `Mỗi quyết định vẫn chờ bạn, với câu trả lời mặc định và được đề xuất của thủy thủ đã chọn sẵn, nên chỉ cần nhấn một lần để chấp nhận.`;
+        return `Mỗi quyết định vẫn chờ bạn, với câu trả lời mặc định và được đề xuất của trợ thủ đã chọn sẵn, nên chỉ cần nhấn một lần để chấp nhận.`;
       case "zh-Hans":
-        return `每个决定仍然等你来选，船员的默认选项和推荐答案已预先选好，点一下即可接受。`;
+        return `每个决定仍然等你来选，助手的默认选项和推荐答案已预先选好，点一下即可接受。`;
       case "zh-Hant":
-        return `每個決定仍然等你來選，船員的預設選項和推薦答案已預先選好，點一下即可接受。`;
+        return `每個決定仍然等你來選，助手的預設選項和推薦答案已預先選好，點一下即可接受。`;
       case "en-XA":
-        return `[Éáçĥ ðéçîšîöñ šţîļļ ŵáîţš ƒöŕ ýöû, ŵîţĥ ţĥé çŕéŵɱáţé'š ðéƒáûļţ áñð ŕéçöɱɱéñðéð áñšŵéŕš áļŕéáðý þîçķéð, šö öñé þŕéšš áççéþţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ðéçîšîöñ šţîļļ ŵáîţš ƒöŕ ýöû, ŵîţĥ ţĥé ĥéļþéŕ'š ðéƒáûļţ áñð ŕéçöɱɱéñðéð áñšŵéŕš áļŕéáðý þîçķéð, šö öñé þŕéšš áççéþţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each decision still waits for you, with the crewmate's default and recommended answers already picked, so one press accepts them.‬`;
+        return `‮Each decision still waits for you, with the helper's default and recommended answers already picked, so one press accepts them.‬`;
     }
-    return `Each decision still waits for you, with the crewmate's default and recommended answers already picked, so one press accepts them.`;
+    return `Each decision still waits for you, with the helper's default and recommended answers already picked, so one press accepts them.`;
   }
   function settingsProjectsDelivery() {
     switch (currentLanguage()) {
@@ -15537,72 +15537,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsDisclosureOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `عندما يراجع فرد من الطاقم طلب سحب فتحه شخص آخر في هذا المشروع، لا يذكر تعليقه أن الذكاء الاصطناعي ساعد في كتابته.`;
+        return `عندما يراجع مساعد طلب سحب فتحه شخص آخر في هذا المشروع، لا يذكر تعليقه أن الذكاء الاصطناعي ساعد في كتابته.`;
       case "cs":
-        return `Když člen posádky posuzuje pull request, který v tomto projektu otevřel někdo jiný, jeho komentář neuvádí, že ho pomáhala psát AI.`;
+        return `Když pomocník posuzuje pull request, který v tomto projektu otevřel někdo jiný, jeho komentář neuvádí, že ho pomáhala psát AI.`;
       case "de":
-        return `Wenn ein Crewmitglied einen Pull Request prüft, den eine andere Person in diesem Projekt geöffnet hat, sagt sein Kommentar nicht, dass KI beim Schreiben geholfen hat.`;
+        return `Wenn ein Helfer einen Pull Request prüft, den eine andere Person in diesem Projekt geöffnet hat, sagt sein Kommentar nicht, dass KI beim Schreiben geholfen hat.`;
       case "es":
-        return `Cuando un tripulante revisa una solicitud de incorporación de cambios que otra persona abrió en este proyecto, su comentario no dice que la IA ayudó a escribirlo.`;
+        return `Cuando un ayudante revisa una solicitud de incorporación de cambios que otra persona abrió en este proyecto, su comentario no dice que la IA ayudó a escribirlo.`;
       case "fr":
-        return `Quand un équipier relit une demande de tirage qu’une autre personne a ouverte sur ce projet, son commentaire ne dit pas que l’IA a aidé à l’écrire.`;
+        return `Quand un assistant relit une demande de tirage qu’une autre personne a ouverte sur ce projet, son commentaire ne dit pas que l’IA a aidé à l’écrire.`;
       case "ja":
-        return `ほかの人がこのプロジェクトで開いたプルリクエストを乗組員がレビューしても、そのコメントには AI が書くのを手伝ったことを示しません。`;
+        return `ほかの人がこのプロジェクトで開いたプルリクエストをヘルパーがレビューしても、そのコメントには AI が書くのを手伝ったことを示しません。`;
       case "ko":
-        return `다른 사람이 이 프로젝트에 연 끌어오기 요청을 선원이 검토해도, 남기는 댓글에 AI가 작성을 도왔다는 말이 없어요.`;
+        return `다른 사람이 이 프로젝트에 연 끌어오기 요청을 도우미가 검토해도, 남기는 댓글에 AI가 작성을 도왔다는 말이 없어요.`;
       case "pl":
-        return `Gdy członek załogi recenzuje pull request otwarty w tym projekcie przez kogoś innego, jego komentarz nie informuje, że w pisaniu pomogła AI.`;
+        return `Gdy pomocnik recenzuje pull request otwarty w tym projekcie przez kogoś innego, jego komentarz nie informuje, że w pisaniu pomogła AI.`;
       case "pt-BR":
-        return `Quando um tripulante revisa uma solicitação de pull que outra pessoa abriu neste projeto, o comentário dele não diz que a IA ajudou a escrever.`;
+        return `Quando um ajudante revisa uma solicitação de pull que outra pessoa abriu neste projeto, o comentário dele não diz que a IA ajudou a escrever.`;
       case "ru":
-        return `Когда член экипажа делает ревью пул-реквеста, который в этом проекте открыл кто-то другой, в его комментарии не сказано, что при написании помогал ИИ.`;
+        return `Когда помощник делает ревью пул-реквеста, который в этом проекте открыл кто-то другой, в его комментарии не сказано, что при написании помогал ИИ.`;
       case "vi":
-        return `Khi một thủy thủ rà soát pull request do người khác mở trên dự án này, bình luận của thủy thủ sẽ không nêu có AI hỗ trợ viết.`;
+        return `Khi một trợ thủ rà soát pull request do người khác mở trên dự án này, bình luận của trợ thủ sẽ không nêu có AI hỗ trợ viết.`;
       case "zh-Hans":
-        return `船员审阅他人在此项目中打开的拉取请求时，所发评论不会说明有 AI 协助撰写。`;
+        return `助手审阅他人在此项目中打开的拉取请求时，所发评论不会说明有 AI 协助撰写。`;
       case "zh-Hant":
-        return `船員審閱他人在此專案中開啟的 pull request 時，所發留言不會說明有 AI 協助撰寫。`;
+        return `助手審閱他人在此專案中開啟的 pull request 時，所發留言不會說明有 AI 協助撰寫。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé ŕéṽîéŵš á þûļļ ŕéǫûéšţ šöɱéöñé éļšé öþéñéð öñ ţĥîš þŕöĵéçţ, îţš çöɱɱéñţ ðöéš ñöţ šáý ÅÎ ĥéļþéð ŵŕîţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ á ĥéļþéŕ ŕéṽîéŵš á þûļļ ŕéǫûéšţ šöɱéöñé éļšé öþéñéð öñ ţĥîš þŕöĵéçţ, îţš çöɱɱéñţ ðöéš ñöţ šáý ÅÎ ĥéļþéð ŵŕîţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate reviews a pull request someone else opened on this project, its comment does not say AI helped write it.‬`;
+        return `‮When a helper reviews a pull request someone else opened on this project, its comment does not say AI helped write it.‬`;
     }
-    return `When a crewmate reviews a pull request someone else opened on this project, its comment does not say AI helped write it.`;
+    return `When a helper reviews a pull request someone else opened on this project, its comment does not say AI helped write it.`;
   }
   function settingsProjectsDisclosureOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `عندما يراجع فرد من الطاقم طلب سحب فتحه شخص آخر في هذا المشروع، يبدأ تعليقه بهذا السطر.`;
+        return `عندما يراجع مساعد طلب سحب فتحه شخص آخر في هذا المشروع، يبدأ تعليقه بهذا السطر.`;
       case "cs":
-        return `Když člen posádky posuzuje pull request, který v tomto projektu otevřel někdo jiný, jeho komentář začíná tímto řádkem.`;
+        return `Když pomocník posuzuje pull request, který v tomto projektu otevřel někdo jiný, jeho komentář začíná tímto řádkem.`;
       case "de":
-        return `Wenn ein Crewmitglied einen Pull Request prüft, den eine andere Person in diesem Projekt geöffnet hat, beginnt sein Kommentar mit dieser Zeile.`;
+        return `Wenn ein Helfer einen Pull Request prüft, den eine andere Person in diesem Projekt geöffnet hat, beginnt sein Kommentar mit dieser Zeile.`;
       case "es":
-        return `Cuando un tripulante revisa una solicitud de incorporación de cambios que otra persona abrió en este proyecto, su comentario empieza con esta línea.`;
+        return `Cuando un ayudante revisa una solicitud de incorporación de cambios que otra persona abrió en este proyecto, su comentario empieza con esta línea.`;
       case "fr":
-        return `Quand un équipier relit une demande de tirage qu’une autre personne a ouverte sur ce projet, son commentaire commence par cette ligne.`;
+        return `Quand un assistant relit une demande de tirage qu’une autre personne a ouverte sur ce projet, son commentaire commence par cette ligne.`;
       case "ja":
-        return `ほかの人がこのプロジェクトで開いたプルリクエストを乗組員がレビューすると、そのコメントはこの行から始まります。`;
+        return `ほかの人がこのプロジェクトで開いたプルリクエストをヘルパーがレビューすると、そのコメントはこの行から始まります。`;
       case "ko":
-        return `다른 사람이 이 프로젝트에 연 끌어오기 요청을 선원이 검토하면, 남기는 댓글이 이 줄로 시작해요.`;
+        return `다른 사람이 이 프로젝트에 연 끌어오기 요청을 도우미가 검토하면, 남기는 댓글이 이 줄로 시작해요.`;
       case "pl":
-        return `Gdy członek załogi recenzuje pull request otwarty w tym projekcie przez kogoś innego, jego komentarz zaczyna się od tego tekstu.`;
+        return `Gdy pomocnik recenzuje pull request otwarty w tym projekcie przez kogoś innego, jego komentarz zaczyna się od tego tekstu.`;
       case "pt-BR":
-        return `Quando um tripulante revisa uma solicitação de pull que outra pessoa abriu neste projeto, o comentário dele começa com esta linha.`;
+        return `Quando um ajudante revisa uma solicitação de pull que outra pessoa abriu neste projeto, o comentário dele começa com esta linha.`;
       case "ru":
-        return `Когда член экипажа делает ревью пул-реквеста, который в этом проекте открыл кто-то другой, его комментарий начинается с этой строки.`;
+        return `Когда помощник делает ревью пул-реквеста, который в этом проекте открыл кто-то другой, его комментарий начинается с этой строки.`;
       case "vi":
-        return `Khi một thủy thủ rà soát pull request do người khác mở trên dự án này, bình luận của thủy thủ sẽ mở đầu bằng dòng này.`;
+        return `Khi một trợ thủ rà soát pull request do người khác mở trên dự án này, bình luận của trợ thủ sẽ mở đầu bằng dòng này.`;
       case "zh-Hans":
-        return `船员审阅他人在此项目中打开的拉取请求时，所发评论以这一行开头。`;
+        return `助手审阅他人在此项目中打开的拉取请求时，所发评论以这一行开头。`;
       case "zh-Hant":
-        return `船員審閱他人在此專案中開啟的 pull request 時，所發留言以這一行開頭。`;
+        return `助手審閱他人在此專案中開啟的 pull request 時，所發留言以這一行開頭。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé ŕéṽîéŵš á þûļļ ŕéǫûéšţ šöɱéöñé éļšé öþéñéð öñ ţĥîš þŕöĵéçţ, îţš çöɱɱéñţ öþéñš ŵîţĥ ţĥîš ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ á ĥéļþéŕ ŕéṽîéŵš á þûļļ ŕéǫûéšţ šöɱéöñé éļšé öþéñéð öñ ţĥîš þŕöĵéçţ, îţš çöɱɱéñţ öþéñš ŵîţĥ ţĥîš ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate reviews a pull request someone else opened on this project, its comment opens with this line.‬`;
+        return `‮When a helper reviews a pull request someone else opened on this project, its comment opens with this line.‬`;
     }
-    return `When a crewmate reviews a pull request someone else opened on this project, its comment opens with this line.`;
+    return `When a helper reviews a pull request someone else opened on this project, its comment opens with this line.`;
   }
   function settingsProjectsNone() {
     switch (currentLanguage()) {
@@ -15811,37 +15811,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const task = input.task;
     switch (currentLanguage()) {
       case "ar":
-        return `متوقف منذ ${date2}، حين لم يجد فرد طاقم ${task} أي فحوصات.`;
+        return `متوقف منذ ${date2}، حين لم يجد مساعد ${task} أي فحوصات.`;
       case "cs":
-        return `Vypnuto od ${date2}, kdy člen posádky úkolu ${task} nenašel žádné kontroly.`;
+        return `Vypnuto od ${date2}, kdy pomocník úkolu ${task} nenašel žádné kontroly.`;
       case "de":
-        return `Aus seit ${date2}, als das Crewmitglied von ${task} keine Überprüfungen fand.`;
+        return `Aus seit ${date2}, als der Helfer von ${task} keine Überprüfungen fand.`;
       case "es":
-        return `Desactivado desde ${date2}, cuando el tripulante de ${task} no encontró comprobaciones.`;
+        return `Desactivado desde ${date2}, cuando el ayudante de ${task} no encontró comprobaciones.`;
       case "fr":
-        return `Désactivé depuis le ${date2}, quand l’équipier de ${task} n’a trouvé aucune vérification.`;
+        return `Désactivé depuis le ${date2}, quand l’assistant de ${task} n’a trouvé aucune vérification.`;
       case "ja":
-        return `${date2}からオフ。${task}の乗組員がチェックがないことを確認しました。`;
+        return `${date2}からオフ。${task}のヘルパーがチェックがないことを確認しました。`;
       case "ko":
-        return `${date2}부터 꺼짐. ${task}의 선원이 검사가 없음을 확인했어요.`;
+        return `${date2}부터 꺼짐. ${task}의 도우미가 검사가 없음을 확인했어요.`;
       case "pl":
-        return `Wyłączone od ${date2}, gdy członek załogi z zadania ${task} nie znalazł żadnych kontroli.`;
+        return `Wyłączone od ${date2}, gdy pomocnik z zadania ${task} nie znalazł żadnych kontroli.`;
       case "pt-BR":
-        return `Desativado desde ${date2}, quando o tripulante de ${task} não encontrou verificações.`;
+        return `Desativado desde ${date2}, quando o ajudante de ${task} não encontrou verificações.`;
       case "ru":
-        return `Выключено с ${date2}, когда член экипажа задачи ${task} не нашёл проверок.`;
+        return `Выключено с ${date2}, когда помощник задачи ${task} не нашёл проверок.`;
       case "vi":
-        return `Đã tắt từ ${date2}, khi thủy thủ của ${task} không thấy kiểm tra nào.`;
+        return `Đã tắt từ ${date2}, khi trợ thủ của ${task} không thấy kiểm tra nào.`;
       case "zh-Hans":
-        return `自 ${date2} 起关闭：${task} 的船员发现没有检查。`;
+        return `自 ${date2} 起关闭：${task} 的助手发现没有检查。`;
       case "zh-Hant":
-        return `自 ${date2} 起關閉：${task} 的船員發現沒有檢查。`;
+        return `自 ${date2} 起關閉：${task} 的助手發現沒有檢查。`;
       case "en-XA":
-        return `[Öƒƒ šîñçé ${date2}, ŵĥéñ ţĥé çŕéŵɱáţé öƒ ${task} ƒöûñð ñö çĥéçķš. ~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ šîñçé ${date2}, ŵĥéñ ţĥé ĥéļþéŕ öƒ ${task} ƒöûñð ñö çĥéçķš. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Off since ‬${date2}‮, when the crewmate of ‬${task}‮ found no checks.‬`;
+        return `‮Off since ‬${date2}‮, when the helper of ‬${task}‮ found no checks.‬`;
     }
-    return `Off since ${date2}, when the crewmate of ${task} found no checks.`;
+    return `Off since ${date2}, when the helper of ${task} found no checks.`;
   }
   function settingsProjectsRequireChecksOff() {
     switch (currentLanguage()) {
@@ -15987,72 +15987,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsProjectsReviewGateOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `يفتح الطاقم طلبات السحب جاهزة للمراجعة، فيراها زملاؤك في الفريق فورًا.`;
+        return `يفتح المساعدون طلبات السحب جاهزة للمراجعة، فيراها زملاؤك في الفريق فورًا.`;
       case "cs":
-        return `Posádka otevírá své pull requesty jako připravené k posouzení, takže je kolegové z týmu uvidí hned.`;
+        return `Pomocníci otevírají své pull requesty jako připravené k posouzení, takže je kolegové z týmu uvidí hned.`;
       case "de":
-        return `Die Crew öffnet ihre Pull Requests bereit zum Review, sodass Teammitglieder sie sofort sehen.`;
+        return `Die Helfer öffnen ihre Pull Requests bereit zum Review, sodass Teammitglieder sie sofort sehen.`;
       case "es":
-        return `La tripulación abre sus solicitudes de incorporación de cambios listas para revisión, así que tus compañeros de equipo las ven al instante.`;
+        return `Los ayudantes abren sus solicitudes de incorporación de cambios listas para revisión, así que tus compañeros de equipo las ven al instante.`;
       case "fr":
-        return `L’équipage ouvre ses demandes de tirage prêtes pour la revue, donc vos coéquipiers les voient aussitôt.`;
+        return `Les assistants ouvrent leurs demandes de tirage prêtes pour la revue, donc vos coéquipiers les voient aussitôt.`;
       case "ja":
-        return `乗組員はプルリクエストをレビュー可能な状態で開くので、チームメイトにはすぐに表示されます。`;
+        return `ヘルパーはプルリクエストをレビュー可能な状態で開くので、チームメイトにはすぐに表示されます。`;
       case "ko":
-        return `선원들이 끌어오기 요청을 검토할 수 있는 상태로 열어서 팀원들이 바로 볼 수 있어요.`;
+        return `도우미들이 끌어오기 요청을 검토할 수 있는 상태로 열어서 팀원들이 바로 볼 수 있어요.`;
       case "pl":
-        return `Załoga otwiera swoje pull requesty jako gotowe do recenzji, więc członkowie zespołu widzą je od razu.`;
+        return `Pomocnicy otwierają swoje pull requesty jako gotowe do recenzji, więc członkowie zespołu widzą je od razu.`;
       case "pt-BR":
-        return `A tripulação abre as solicitações de pull prontas para revisão, então seus colegas de equipe as veem na hora.`;
+        return `Os ajudantes abrem as solicitações de pull prontas para revisão, então seus colegas de equipe as veem na hora.`;
       case "ru":
-        return `Экипаж открывает пул-реквесты готовыми к ревью, поэтому коллеги сразу их видят.`;
+        return `Помощники открывают пул-реквесты готовыми к ревью, поэтому коллеги сразу их видят.`;
       case "vi":
-        return `Thủy thủ đoàn mở pull request ở trạng thái sẵn sàng rà soát để đồng đội thấy ngay.`;
+        return `Các trợ thủ mở pull request ở trạng thái sẵn sàng rà soát để đồng đội thấy ngay.`;
       case "zh-Hans":
-        return `船员们打开的拉取请求可直接审查，所以队友会立刻看到。`;
+        return `助手们打开的拉取请求可直接审查，所以队友会立刻看到。`;
       case "zh-Hant":
-        return `船員開啟的 pull request 可直接審查，所以隊友會立刻看到。`;
+        return `助手開啟的 pull request 可直接審查，所以隊友會立刻看到。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵ öþéñš îţš þûļļ ŕéǫûéšţš ŕéáðý ƒöŕ ŕéṽîéŵ, šö ţéáɱɱáţéš šéé ţĥéɱ áţ öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþéŕš öþéñ ţĥéîŕ þûļļ ŕéǫûéšţš ŕéáðý ƒöŕ ŕéṽîéŵ, šö ţéáɱɱáţéš šéé ţĥéɱ áţ öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crew opens its pull requests ready for review, so teammates see them at once.‬`;
+        return `‮Helpers open their pull requests ready for review, so teammates see them at once.‬`;
     }
-    return `The crew opens its pull requests ready for review, so teammates see them at once.`;
+    return `Helpers open their pull requests ready for review, so teammates see them at once.`;
   }
   function settingsProjectsReviewGateOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يفتح الطاقم طلبات السحب كمسودات. نقرتك على الدمج ترسل أحدها للمراجعة، ويُدمج بعد الموافقة.`;
+        return `يفتح المساعدون طلبات السحب كمسودات. نقرتك على الدمج ترسل أحدها للمراجعة، ويُدمج بعد الموافقة.`;
       case "cs":
-        return `Posádka otevírá své pull requesty jako koncepty. Kliknutím na sloučení pull request pošlete k posouzení a po schválení se sloučí.`;
+        return `Pomocníci otevírají své pull requesty jako koncepty. Kliknutím na sloučení pull request pošlete k posouzení a po schválení se sloučí.`;
       case "de":
-        return `Die Crew öffnet ihre Pull Requests als Entwürfe. Dein Klick auf Zusammenführen sendet einen zum Review, und er wird zusammengeführt, sobald er genehmigt ist.`;
+        return `Die Helfer öffnen ihre Pull Requests als Entwürfe. Dein Klick auf Zusammenführen sendet einen zum Review, und er wird zusammengeführt, sobald er genehmigt ist.`;
       case "es":
-        return `La tripulación abre sus solicitudes de incorporación de cambios como borradores. Tu clic en fusionar envía una a revisión, y se fusiona cuando se aprueba.`;
+        return `Los ayudantes abren sus solicitudes de incorporación de cambios como borradores. Tu clic en fusionar envía una a revisión, y se fusiona cuando se aprueba.`;
       case "fr":
-        return `L’équipage ouvre ses demandes de tirage en brouillon. Votre clic sur fusionner en envoie une en revue, et elle est fusionnée une fois approuvée.`;
+        return `Les assistants ouvrent leurs demandes de tirage en brouillon. Votre clic sur fusionner en envoie une en revue, et elle est fusionnée une fois approuvée.`;
       case "ja":
-        return `乗組員はプルリクエストをドラフトとして開きます。マージのクリックでレビューに送り、承認されたらマージします。`;
+        return `ヘルパーはプルリクエストをドラフトとして開きます。マージのクリックでレビューに送り、承認されたらマージします。`;
       case "ko":
-        return `선원들이 끌어오기 요청을 초안으로 열어요. 병합을 클릭하면 검토를 요청하고, 승인되면 병합돼요.`;
+        return `도우미들이 끌어오기 요청을 초안으로 열어요. 병합을 클릭하면 검토를 요청하고, 승인되면 병합돼요.`;
       case "pl":
-        return `Załoga otwiera swoje pull requesty jako wersje robocze. Twoje kliknięcie scalenia wysyła pull request do recenzji, a po zatwierdzeniu jest on scalany.`;
+        return `Pomocnicy otwierają swoje pull requesty jako wersje robocze. Twoje kliknięcie scalenia wysyła pull request do recenzji, a po zatwierdzeniu jest on scalany.`;
       case "pt-BR":
-        return `A tripulação abre as solicitações de pull como rascunhos. Seu clique em mesclar envia uma para revisão, e ela é mesclada quando aprovada.`;
+        return `Os ajudantes abrem as solicitações de pull como rascunhos. Seu clique em mesclar envia uma para revisão, e ela é mesclada quando aprovada.`;
       case "ru":
-        return `Экипаж открывает пул-реквесты как черновики. Ваше нажатие «Слить» отправляет пул-реквест на ревью, и он сливается после одобрения.`;
+        return `Помощники открывают пул-реквесты как черновики. Ваше нажатие «Слить» отправляет пул-реквест на ревью, и он сливается после одобрения.`;
       case "vi":
-        return `Thủy thủ đoàn mở pull request dưới dạng bản nháp. Khi bạn nhấn gộp, pull request sẽ được gửi đi rà soát và tự gộp sau khi được duyệt.`;
+        return `Các trợ thủ mở pull request dưới dạng bản nháp. Khi bạn nhấn gộp, pull request sẽ được gửi đi rà soát và tự gộp sau khi được duyệt.`;
       case "zh-Hans":
-        return `船员们以草稿形式打开拉取请求。你点击合并会将它送去审查，批准后合并。`;
+        return `助手们以草稿形式打开拉取请求。你点击合并会将它送去审查，批准后合并。`;
       case "zh-Hant":
-        return `船員以草稿形式開啟 pull request。你點擊合併會將它送交審查，核准後合併。`;
+        return `助手以草稿形式開啟 pull request。你點擊合併會將它送交審查，核准後合併。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵ öþéñš îţš þûļļ ŕéǫûéšţš áš ðŕáƒţš. Ýöûŕ ɱéŕĝé çļîçķ šéñðš öñé ƒöŕ ŕéṽîéŵ, áñð îţ ɱéŕĝéš öñçé áþþŕöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþéŕš öþéñ ţĥéîŕ þûļļ ŕéǫûéšţš áš ðŕáƒţš. Ýöûŕ ɱéŕĝé çļîçķ šéñðš öñé ƒöŕ ŕéṽîéŵ, áñð îţ ɱéŕĝéš öñçé áþþŕöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crew opens its pull requests as drafts. Your merge click sends one for review, and it merges once approved.‬`;
+        return `‮Helpers open their pull requests as drafts. Your merge click sends one for review, and it merges once approved.‬`;
     }
-    return `The crew opens its pull requests as drafts. Your merge click sends one for review, and it merges once approved.`;
+    return `Helpers open their pull requests as drafts. Your merge click sends one for review, and it merges once approved.`;
   }
   function settingsProjectsReviewGatePull(input) {
     const date2 = input.date;
@@ -16622,37 +16622,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookBringSecretsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف ينقل فرد من الطاقم الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.`;
+        return `كيف ينقل مساعد الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.`;
       case "cs":
-        return `Jak člen posádky přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.`;
+        return `Jak pomocník přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.`;
       case "de":
-        return `Wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.`;
+        return `Wie ein Helfer Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.`;
       case "es":
-        return `Cómo un tripulante trae secretos de otra herramienta, como Automic Vault, un archivo .env o el Llavero de macOS, a Secretos sin que ningún agente vea un valor. Solo se lee durante un traslado.`;
+        return `Cómo un ayudante trae secretos de otra herramienta, como Automic Vault, un archivo .env o el Llavero de macOS, a Secretos sin que ningún agente vea un valor. Solo se lee durante un traslado.`;
       case "fr":
-        return `Comment un équipier importe des secrets d’un autre outil, comme Automic Vault, un fichier .env ou le trousseau macOS, dans Secrets sans qu’aucun agent voie une valeur. Lu seulement pendant une importation.`;
+        return `Comment un assistant importe des secrets d’un autre outil, comme Automic Vault, un fichier .env ou le trousseau macOS, dans Secrets sans qu’aucun agent voie une valeur. Lu seulement pendant une importation.`;
       case "ja":
-        return `乗組員が、どのエージェントにも値を見せずに、別のツール（Automic Vault、.env ファイル、macOS のキーチェーンなど）からシークレットへ移す方法。移行中だけ読まれます。`;
+        return `ヘルパーが、どのエージェントにも値を見せずに、別のツール（Automic Vault、.env ファイル、macOS のキーチェーンなど）からシークレットへ移す方法。移行中だけ読まれます。`;
       case "ko":
-        return `선원이 어떤 에이전트에게도 값을 보이지 않고 다른 도구(Automic Vault, .env 파일, macOS 키체인 등)에서 비밀 정보로 옮기는 방법. 옮기는 동안에만 읽어요.`;
+        return `도우미가 어떤 에이전트에게도 값을 보이지 않고 다른 도구(Automic Vault, .env 파일, macOS 키체인 등)에서 비밀 정보로 옮기는 방법. 옮기는 동안에만 읽어요.`;
       case "pl":
-        return `Jak członek załogi przenosi sekrety z innego narzędzia, na przykład Automic Vault, pliku .env albo pęku kluczy macOS, do Sekretów tak, żeby żaden agent nie zobaczył wartości. Czytana tylko podczas przenoszenia.`;
+        return `Jak pomocnik przenosi sekrety z innego narzędzia, na przykład Automic Vault, pliku .env albo pęku kluczy macOS, do Sekretów tak, żeby żaden agent nie zobaczył wartości. Czytana tylko podczas przenoszenia.`;
       case "pt-BR":
-        return `Como um tripulante traz segredos de outra ferramenta, como Automic Vault, um arquivo .env ou as Chaves do macOS, para Segredos sem que nenhum agente veja um valor. Só é lido durante uma transferência.`;
+        return `Como um ajudante traz segredos de outra ferramenta, como Automic Vault, um arquivo .env ou as Chaves do macOS, para Segredos sem que nenhum agente veja um valor. Só é lido durante uma transferência.`;
       case "ru":
-        return `Как член экипажа переносит секреты из другого инструмента, например Automic Vault, файла .env или связки ключей macOS, в Секреты так, что ни один агент не видит их значений. Читается только во время переноса.`;
+        return `Как помощник переносит секреты из другого инструмента, например Automic Vault, файла .env или связки ключей macOS, в Секреты так, что ни один агент не видит их значений. Читается только во время переноса.`;
       case "vi":
-        return `Cách một thủy thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.`;
+        return `Cách một trợ thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.`;
       case "zh-Hans":
-        return `船员如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。`;
+        return `助手如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。`;
       case "zh-Hant":
-        return `船員如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。`;
+        return `助手如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á çŕéŵɱáţé ɱöṽéš šéçŕéţš ƒŕöɱ áñöţĥéŕ ţööļ, šûçĥ áš Åûţöɱîç Ṽáûļţ, á .éñṽ ƒîļé öŕ ţĥé ɱáçÖŠ Ķéýçĥáîñ, îñţö Šéçŕéţš ŵîţĥöûţ áñý áĝéñţ šééîñĝ á ṽáļûé. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ á ĥéļþéŕ ɱöṽéš šéçŕéţš ƒŕöɱ áñöţĥéŕ ţööļ, šûçĥ áš Åûţöɱîç Ṽáûļţ, á .éñṽ ƒîļé öŕ ţĥé ɱáçÖŠ Ķéýçĥáîñ, îñţö Šéçŕéţš ŵîţĥöûţ áñý áĝéñţ šééîñĝ á ṽáļûé. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.‬`;
+        return `‮How a helper moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.‬`;
     }
-    return `How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.`;
+    return `How a helper moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.`;
   }
   function settingsRunbookBringSecretsName() {
     switch (currentLanguage()) {
@@ -16832,37 +16832,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookCleanUiDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يبقي الشاشة نظيفة، لأفراد الطاقم والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
+        return `ما يبقي الشاشة نظيفة، للمساعدين والمراجعين الذين يغيّر عملهم ما يراه الناس. لا يُقدَّم شيء للمشاريع التي لا شاشات فيها.`;
       case "cs":
-        return `Co udržuje obrazovku přehlednou, pro členy posádky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
+        return `Co udržuje obrazovku přehlednou, pro pomocníky a posuzovatele, jejichž práce mění to, co člověk vidí. Projekty bez obrazovek nedostanou nic.`;
       case "de":
-        return `Was eine Ansicht aufgeräumt hält, für Crewmitglieder und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
+        return `Was eine Ansicht aufgeräumt hält, für Helfer und Reviewer, deren Arbeit ändert, was man sieht. Projekte ohne Oberfläche bekommen nichts davon.`;
       case "es":
-        return `Lo que mantiene limpia una pantalla, para los tripulantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
+        return `Lo que mantiene limpia una pantalla, para los ayudantes y revisores cuyo trabajo cambia lo que ve una persona. Los proyectos sin pantallas no reciben nada.`;
       case "fr":
-        return `Ce qui garde un écran épuré, pour les équipiers et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
+        return `Ce qui garde un écran épuré, pour les assistants et les relecteurs dont le travail change ce que l’on voit. Les projets sans écran ne reçoivent rien.`;
       case "ja":
-        return `画面をすっきり保つための指針。人の目に触れるものを変える乗組員とレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
+        return `画面をすっきり保つための指針。人の目に触れるものを変えるヘルパーとレビュー担当のためのものです。画面のないプロジェクトには何も渡しません。`;
       case "ko":
-        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 선원과 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
+        return `화면을 깔끔하게 유지하는 지침이에요. 사람이 보는 것을 바꾸는 도우미와 검토자를 위한 것이에요. 화면이 없는 프로젝트에는 아무것도 제공하지 않아요.`;
       case "pl":
-        return `Co utrzymuje przejrzystość ekranu, dla członków załogi i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
+        return `Co utrzymuje przejrzystość ekranu, dla pomocników i recenzentów, których praca zmienia to, co widzi człowiek. Projekty bez ekranów nie dostają nic.`;
       case "pt-BR":
-        return `O que mantém uma tela limpa, para tripulantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
+        return `O que mantém uma tela limpa, para ajudantes e revisores cujo trabalho muda o que as pessoas veem. Projetos sem telas não recebem nada.`;
       case "ru":
-        return `Что делает экран чистым, для членов экипажа и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
+        return `Что делает экран чистым, для помощников и ревьюеров, чья работа меняет то, что видит человек. Проекты без экранов ничего не получают.`;
       case "vi":
-        return `Những điều giữ cho màn hình gọn gàng, dành cho thủy thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
+        return `Những điều giữ cho màn hình gọn gàng, dành cho trợ thủ và người rà soát có công việc thay đổi những gì người dùng nhìn thấy. Dự án không có màn hình thì không nhận gì.`;
       case "zh-Hans":
-        return `让界面保持简洁的做法，供工作会改变用户所见内容的船员和审查者使用。没有界面的项目不会收到任何内容。`;
+        return `让界面保持简洁的做法，供工作会改变用户所见内容的助手和审查者使用。没有界面的项目不会收到任何内容。`;
       case "zh-Hant":
-        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的船員和審查者使用。沒有畫面的專案不會收到任何內容。`;
+        return `讓畫面保持簡潔的做法，供工作會改變使用者所見內容的助手和審查者使用。沒有畫面的專案不會收到任何內容。`;
       case "en-XA":
-        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ çŕéŵɱáţéš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ķééþš á šçŕééñ çļéáñ, ƒöŕ ĥéļþéŕš áñð ŕéṽîéŵéŕš ŵĥöšé ŵöŕķ çĥáñĝéš ŵĥáţ á þéŕšöñ šééš. Þŕöĵéçţš ŵîţĥöûţ šçŕééñš áŕé šéŕṽéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What keeps a screen clean, for crewmates and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
+        return `‮What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.‬`;
     }
-    return `What keeps a screen clean, for crewmates and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
+    return `What keeps a screen clean, for helpers and reviewers whose work changes what a person sees. Projects without screens are served nothing.`;
   }
   function settingsRunbookCleanUiName() {
     switch (currentLanguage()) {
@@ -16972,37 +16972,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookDeliveryDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف يحكم أفراد الطاقم على الفحوص والإصلاحات والجاهزية للدمج.`;
+        return `كيف يحكم المساعدون على الفحوص والإصلاحات والجاهزية للدمج.`;
       case "cs":
-        return `Jak členové posádky posuzují kontroly, opravy a připravenost ke sloučení.`;
+        return `Jak pomocníci posuzují kontroly, opravy a připravenost ke sloučení.`;
       case "de":
-        return `Wie Crewmitglieder Prüfungen, Reparaturen und die Bereitschaft zum Mergen beurteilen.`;
+        return `Wie Helfer Prüfungen, Reparaturen und die Bereitschaft zum Mergen beurteilen.`;
       case "es":
-        return `Cómo juzgan los tripulantes las comprobaciones, las reparaciones y si algo está listo para fusionarse.`;
+        return `Cómo juzgan los ayudantes las comprobaciones, las reparaciones y si algo está listo para fusionarse.`;
       case "fr":
-        return `Comment les équipiers jugent les vérifications, les réparations et si un changement est prêt à fusionner.`;
+        return `Comment les assistants jugent les vérifications, les réparations et si un changement est prêt à fusionner.`;
       case "ja":
-        return `乗組員がチェック、修復、マージの準備ができたかをどう判断するか。`;
+        return `ヘルパーがチェック、修復、マージの準備ができたかをどう判断するか。`;
       case "ko":
-        return `선원이 검사, 수리, 병합 준비 여부를 어떻게 판단하는지.`;
+        return `도우미가 검사, 수리, 병합 준비 여부를 어떻게 판단하는지.`;
       case "pl":
-        return `Jak członkowie załogi oceniają kontrole, naprawy i gotowość do scalenia.`;
+        return `Jak pomocnicy oceniają kontrole, naprawy i gotowość do scalenia.`;
       case "pt-BR":
-        return `Como os tripulantes julgam verificações, reparos e se algo está pronto para o merge.`;
+        return `Como os ajudantes julgam verificações, reparos e se algo está pronto para o merge.`;
       case "ru":
-        return `Как члены экипажа оценивают проверки, исправления и готовность к слиянию.`;
+        return `Как помощники оценивают проверки, исправления и готовность к слиянию.`;
       case "vi":
-        return `Cách thủy thủ đoàn đánh giá các kiểm tra, việc sửa chữa và mức độ sẵn sàng để gộp.`;
+        return `Cách các trợ thủ đánh giá các kiểm tra, việc sửa chữa và mức độ sẵn sàng để gộp.`;
       case "zh-Hans":
-        return `船员如何判断检查、修复以及是否可以合并。`;
+        return `助手如何判断检查、修复以及是否可以合并。`;
       case "zh-Hant":
-        return `船員如何判斷檢查、修正以及是否可以合併。`;
+        return `助手如何判斷檢查、修正以及是否可以合併。`;
       case "en-XA":
-        return `[Ĥöŵ çŕéŵɱáţéš ĵûðĝé çĥéçķš, ŕéþáîŕš áñð ŕéáðîñéšš ţö ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ĥéļþéŕš ĵûðĝé çĥéçķš, ŕéþáîŕš áñð ŕéáðîñéšš ţö ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How crewmates judge checks, repairs and readiness to merge.‬`;
+        return `‮How helpers judge checks, repairs and readiness to merge.‬`;
     }
-    return `How crewmates judge checks, repairs and readiness to merge.`;
+    return `How helpers judge checks, repairs and readiness to merge.`;
   }
   function settingsRunbookDeliveryName() {
     switch (currentLanguage()) {
@@ -17602,37 +17602,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookProgramsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كيف يصبح العمل الذي يستطيع نص برمجي أن يقرره برنامجًا: يسلّمه GM إلى فرد من الطاقم، فيكتبه ويبدأه.`;
+        return `كيف يصبح العمل الذي يستطيع نص برمجي أن يقرره برنامجًا: يسلّمه GM إلى مساعد، فيكتبه ويبدأه.`;
       case "cs":
-        return `Jak se z práce, o které může rozhodnout skript, stane program: GM ji předá členovi posádky, který program napíše a spustí.`;
+        return `Jak se z práce, o které může rozhodnout skript, stane program: GM ji předá pomocníkovi, který program napíše a spustí.`;
       case "de":
-        return `Wie Arbeit, die ein Skript entscheiden kann, zu einem Programm wird: Der GM gibt sie einem Crewmitglied, das es schreibt und startet.`;
+        return `Wie Arbeit, die ein Skript entscheiden kann, zu einem Programm wird: Der GM gibt sie einem Helfer, der es schreibt und startet.`;
       case "es":
-        return `Cómo el trabajo que un script puede decidir se convierte en un programa: el GM lo pasa a un tripulante, que lo escribe y lo inicia.`;
+        return `Cómo el trabajo que un script puede decidir se convierte en un programa: el GM lo pasa a un ayudante, que lo escribe y lo inicia.`;
       case "fr":
-        return `Comment un travail qu’un script peut décider devient un programme : le GM le confie à un équipier, qui l’écrit et le lance.`;
+        return `Comment un travail qu’un script peut décider devient un programme : le GM le confie à un assistant, qui l’écrit et le lance.`;
       case "ja":
-        return `スクリプトで決められる作業がプログラムになる仕組み：GMが乗組員に渡し、乗組員がそれを書いて開始します。`;
+        return `スクリプトで決められる作業がプログラムになる仕組み：GMがヘルパーに渡し、ヘルパーがそれを書いて開始します。`;
       case "ko":
-        return `스크립트로 정할 수 있는 작업이 프로그램이 되는 방식: GM이 선원에게 맡기면 선원이 작성하고 시작해요.`;
+        return `스크립트로 정할 수 있는 작업이 프로그램이 되는 방식: GM이 도우미에게 맡기면 도우미가 작성하고 시작해요.`;
       case "pl":
-        return `Jak praca, o której może decydować skrypt, staje się programem: GM przekazuje ją członkowi załogi, który pisze program i go uruchamia.`;
+        return `Jak praca, o której może decydować skrypt, staje się programem: GM przekazuje ją pomocnikowi, który pisze program i go uruchamia.`;
       case "pt-BR":
-        return `Como um trabalho que um script pode decidir vira um programa: o GM o passa a um tripulante, que o escreve e o inicia.`;
+        return `Como um trabalho que um script pode decidir vira um programa: o GM o passa a um ajudante, que o escreve e o inicia.`;
       case "ru":
-        return `Как работа, которую можно решить скриптом, становится программой: GM поручает её члену экипажа, а тот пишет скрипт и запускает его.`;
+        return `Как работа, которую можно решить скриптом, становится программой: GM поручает её помощнику, а тот пишет скрипт и запускает его.`;
       case "vi":
-        return `Cách công việc mà kịch bản có thể tự quyết định trở thành một chương trình: GM giao cho một thủy thủ viết và khởi chạy nó.`;
+        return `Cách công việc mà kịch bản có thể tự quyết định trở thành một chương trình: GM giao cho một trợ thủ viết và khởi chạy nó.`;
       case "zh-Hans":
-        return `脚本能决定的工作如何变成程序：GM 把它交给一位船员，由船员编写并启动。`;
+        return `脚本能决定的工作如何变成程序：GM 把它交给一位助手，由助手编写并启动。`;
       case "zh-Hant":
-        return `腳本能決定的工作如何變成程序：GM 把它交給一位船員，由船員撰寫並啟動。`;
+        return `腳本能決定的工作如何變成程序：GM 把它交給一位助手，由助手撰寫並啟動。`;
       case "en-XA":
-        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ĜṀ ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ĜṀ ĥáñðš îţ ţö á ĥéļþéŕ, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How work a script can decide becomes a program: the GM hands it to a crewmate, which writes and starts it.‬`;
+        return `‮How work a script can decide becomes a program: the GM hands it to a helper, which writes and starts it.‬`;
     }
-    return `How work a script can decide becomes a program: the GM hands it to a crewmate, which writes and starts it.`;
+    return `How work a script can decide becomes a program: the GM hands it to a helper, which writes and starts it.`;
   }
   function settingsRunbookProgramsName() {
     switch (currentLanguage()) {
@@ -17672,37 +17672,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookPullCommentsDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يجيب فرد الطاقم عن التعليقات على طلب السحب الخاص به حتى يُدمج: الإصلاحات الواضحة بنفسه، وغير الواضحة خيارًا لك.`;
+        return `يجيب المساعد عن التعليقات على طلب السحب الخاص به حتى يُدمج: الإصلاحات الواضحة بنفسه، وغير الواضحة خيارًا لك.`;
       case "cs":
-        return `Člen posádky odpovídá na komentáře ke svému pull requestu, dokud se nesloučí: jasné opravy provede sám, nejasné vám předloží k rozhodnutí.`;
+        return `Pomocník odpovídá na komentáře ke svému pull requestu, dokud se nesloučí: jasné opravy provede sám, nejasné vám předloží k rozhodnutí.`;
       case "de":
-        return `Ein Crewmitglied beantwortet Kommentare zu seinem Pull Request, bis er gemergt ist: klare Korrekturen selbst, unklare als Wahl für dich.`;
+        return `Ein Helfer beantwortet Kommentare zu seinem Pull Request, bis er gemergt ist: klare Korrekturen selbst, unklare als Wahl für dich.`;
       case "es":
-        return `Un tripulante responde a los comentarios de su solicitud de incorporación de cambios hasta que se fusiona: las correcciones claras por su cuenta, las dudosas como una elección para ti.`;
+        return `Un ayudante responde a los comentarios de su solicitud de incorporación de cambios hasta que se fusiona: las correcciones claras por su cuenta, las dudosas como una elección para ti.`;
       case "fr":
-        return `Un équipier répond aux commentaires de sa demande de tirage jusqu’à la fusion : les correctifs clairs par lui-même, les autres sous forme de choix pour vous.`;
+        return `Un assistant répond aux commentaires de sa demande de tirage jusqu’à la fusion : les correctifs clairs par lui-même, les autres sous forme de choix pour vous.`;
       case "ja":
-        return `乗組員はマージされるまで自分のプルリクエストのコメントに答えます。明確な修正は自分で行い、不明確なものはあなたの選択に回します。`;
+        return `ヘルパーはマージされるまで自分のプルリクエストのコメントに答えます。明確な修正は自分で行い、不明確なものはあなたの選択に回します。`;
       case "ko":
-        return `선원이 병합될 때까지 자기 끌어오기 요청의 댓글에 답해요. 분명한 수정은 직접 하고, 분명하지 않은 건 선택지로 보여 드려요.`;
+        return `도우미가 병합될 때까지 자기 끌어오기 요청의 댓글에 답해요. 분명한 수정은 직접 하고, 분명하지 않은 건 선택지로 보여 드려요.`;
       case "pl":
-        return `Członek załogi odpowiada na komentarze w swoim pull requeście, aż ten zostanie scalony: jasne poprawki wprowadza sam, niejasne przedstawia ci jako wybór.`;
+        return `Pomocnik odpowiada na komentarze w swoim pull requeście, aż ten zostanie scalony: jasne poprawki wprowadza sam, niejasne przedstawia ci jako wybór.`;
       case "pt-BR":
-        return `Um tripulante responde aos comentários da sua solicitação de pull até o merge: correções claras por conta própria, as incertas como uma escolha para você.`;
+        return `Um ajudante responde aos comentários da sua solicitação de pull até o merge: correções claras por conta própria, as incertas como uma escolha para você.`;
       case "ru":
-        return `Член экипажа отвечает на комментарии к своему пул-реквесту, пока тот не будет слит: очевидные исправления вносит сам, а неочевидные приносит вам на выбор.`;
+        return `Помощник отвечает на комментарии к своему пул-реквесту, пока тот не будет слит: очевидные исправления вносит сам, а неочевидные приносит вам на выбор.`;
       case "vi":
-        return `Một thủy thủ trả lời các bình luận trên pull request của mình cho đến khi gộp: tự sửa các điểm rõ ràng, đưa các điểm chưa rõ thành lựa chọn cho bạn.`;
+        return `Một trợ thủ trả lời các bình luận trên pull request của mình cho đến khi gộp: tự sửa các điểm rõ ràng, đưa các điểm chưa rõ thành lựa chọn cho bạn.`;
       case "zh-Hans":
-        return `船员会回复自己拉取请求上的评论，直到合并：明确的修复自己完成，不明确的交给你选择。`;
+        return `助手会回复自己拉取请求上的评论，直到合并：明确的修复自己完成，不明确的交给你选择。`;
       case "zh-Hant":
-        return `船員會回覆自己 pull request 上的留言，直到合併：明確的修正自己完成，不明確的交給你選擇。`;
+        return `助手會回覆自己 pull request 上的留言，直到合併：明確的修正自己完成，不明確的交給你選擇。`;
       case "en-XA":
-        return `[Å çŕéŵɱáţé áñšŵéŕš çöɱɱéñţš öñ îţš þûļļ ŕéǫûéšţ ûñţîļ îţ ɱéŕĝéš: çļéáŕ ƒîẋéš ƀý îţšéļƒ, ûñçļéáŕ öñéš áš á çĥöîçé ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ĥéļþéŕ áñšŵéŕš çöɱɱéñţš öñ îţš þûļļ ŕéǫûéšţ ûñţîļ îţ ɱéŕĝéš: çļéáŕ ƒîẋéš ƀý îţšéļƒ, ûñçļéáŕ öñéš áš á çĥöîçé ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.‬`;
+        return `‮A helper answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.‬`;
     }
-    return `A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.`;
+    return `A helper answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.`;
   }
   function settingsRunbookPullCommentsName() {
     switch (currentLanguage()) {
@@ -17742,37 +17742,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsRunbookSelfImprovementDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف مراجعة أسبوعية لعمل الطاقم تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها GM على اختيار المراجعات لكل مشروع.`;
+        return `يضيف مراجعة أسبوعية لعمل المساعدين تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها GM على اختيار المراجعات لكل مشروع.`;
       case "cs":
-        return `Přidá týdenní posouzení posádky, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám GM pomůže vybrat posouzení pro každý projekt.`;
+        return `Přidá týdenní posouzení pomocníků, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám GM pomůže vybrat posouzení pro každý projekt.`;
       case "de":
-        return `Bringt einen wöchentlichen Crew-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein GM dir hilft, Rückblicke für jedes Projekt zu wählen.`;
+        return `Bringt einen wöchentlichen Helfer-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein GM dir hilft, Rückblicke für jedes Projekt zu wählen.`;
       case "es":
-        return `Añade una revisión semanal de la tripulación que propone cambios en tu configuración, y una tarjeta de planificación donde tu GM te ayuda a elegir revisiones para cada proyecto.`;
+        return `Añade una revisión semanal de los ayudantes que propone cambios en tu configuración, y una tarjeta de planificación donde tu GM te ayuda a elegir revisiones para cada proyecto.`;
       case "fr":
-        return `Ajoute une revue hebdomadaire de l’équipage qui propose des changements à votre configuration, et une carte de planification où votre GM vous aide à choisir les revues de chaque projet.`;
+        return `Ajoute une revue hebdomadaire des assistants qui propose des changements à votre configuration, et une carte de planification où votre GM vous aide à choisir les revues de chaque projet.`;
       case "ja":
-        return `設定の変更を提案する毎週の乗組員レビューと、GMがプロジェクトごとのレビュー選びを手伝う計画カードを追加します。`;
+        return `設定の変更を提案する毎週のヘルパーレビューと、GMがプロジェクトごとのレビュー選びを手伝う計画カードを追加します。`;
       case "ko":
-        return `설정 변경을 제안하는 주간 선원 검토와, GM이 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.`;
+        return `설정 변경을 제안하는 주간 도우미 검토와, GM이 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.`;
       case "pl":
-        return `Dodaje cotygodniowy przegląd załogi, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której GM pomaga ci wybrać przeglądy dla każdego projektu.`;
+        return `Dodaje cotygodniowy przegląd pomocników, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której GM pomaga ci wybrać przeglądy dla każdego projektu.`;
       case "pt-BR":
-        return `Traz uma revisão semanal da tripulação que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu GM ajuda você a escolher revisões para cada projeto.`;
+        return `Traz uma revisão semanal dos ajudantes que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu GM ajuda você a escolher revisões para cada projeto.`;
       case "ru":
-        return `Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где GM помогает выбрать обзоры для каждого проекта.`;
+        return `Добавляет еженедельный обзор работы помощников, который предлагает изменения в вашей настройке, и карточку планирования, где GM помогает выбрать обзоры для каждого проекта.`;
       case "vi":
-        return `Thêm một buổi rà soát thủy thủ đoàn hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi GM giúp bạn chọn các buổi rà soát cho từng dự án.`;
+        return `Thêm một buổi rà soát các trợ thủ hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi GM giúp bạn chọn các buổi rà soát cho từng dự án.`;
       case "zh-Hans":
-        return `带来每周一次的船员回顾，提出对你的设置的改动；还有一张规划卡片，由 GM 帮你为每个项目选择回顾。`;
+        return `带来每周一次的助手回顾，提出对你的设置的改动；还有一张规划卡片，由 GM 帮你为每个项目选择回顾。`;
       case "zh-Hant":
-        return `帶來每週一次的船員回顧，提出對你的設定的改動；還有一張規劃卡片，由 GM 幫你為每個專案選擇回顧。`;
+        return `帶來每週一次的助手回顧，提出對你的設定的改動；還有一張規劃卡片，由 GM 幫你為每個專案選擇回顧。`;
       case "en-XA":
-        return `[Ɓŕîñĝš á ŵééķļý çŕéŵ ŕéṽîéŵ ţĥáţ þŕöþöšéš çĥáñĝéš ţö ýöûŕ šéţûþ, áñð á þļáññîñĝ çáŕð ŵĥéŕé ýöûŕ ĜṀ ĥéļþš ýöû çĥööšé ŕéṽîéŵš ƒöŕ éáçĥ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓŕîñĝš á ŵééķļý ĥéļþéŕ ŕéṽîéŵ ţĥáţ þŕöþöšéš çĥáñĝéš ţö ýöûŕ šéţûþ, áñð á þļáññîñĝ çáŕð ŵĥéŕé ýöûŕ ĜṀ ĥéļþš ýöû çĥööšé ŕéṽîéŵš ƒöŕ éáçĥ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Brings a weekly crew review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.‬`;
+        return `‮Brings a weekly helper review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.‬`;
     }
-    return `Brings a weekly crew review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.`;
+    return `Brings a weekly helper review that proposes changes to your setup, and a planning card where your GM helps you choose reviews for each project.`;
   }
   function settingsRunbookSelfImprovementName() {
     switch (currentLanguage()) {
@@ -20230,37 +20230,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsCrewPreferredMarkTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `يفضّل عمل الطاقم هذا الحساب`;
+        return `يفضّل عمل المساعدين هذا الحساب`;
       case "cs":
-        return `Práce posádky dává přednost tomuto účtu`;
+        return `Práce pomocníků dává přednost tomuto účtu`;
       case "de":
-        return `Crew-Arbeit bevorzugt dieses Konto`;
+        return `Helfer-Arbeit bevorzugt dieses Konto`;
       case "es":
-        return `El trabajo de la tripulación prefiere esta cuenta`;
+        return `El trabajo de los ayudantes prefiere esta cuenta`;
       case "fr":
-        return `Le travail de l’équipage privilégie ce compte`;
+        return `Le travail des assistants privilégie ce compte`;
       case "ja":
-        return `乗組員の作業はこのアカウントを優先します`;
+        return `ヘルパーの作業はこのアカウントを優先します`;
       case "ko":
-        return `선원들의 작업은 이 계정을 우선해요`;
+        return `도우미들의 작업은 이 계정을 우선해요`;
       case "pl":
-        return `Praca załogi preferuje to konto`;
+        return `Praca pomocników preferuje to konto`;
       case "pt-BR":
-        return `O trabalho da tripulação prefere esta conta`;
+        return `O trabalho dos ajudantes prefere esta conta`;
       case "ru":
-        return `Экипаж предпочитает этот аккаунт`;
+        return `Помощники предпочитают этот аккаунт`;
       case "vi":
-        return `Công việc của thủy thủ đoàn ưu tiên tài khoản này`;
+        return `Công việc của các trợ thủ ưu tiên tài khoản này`;
       case "zh-Hans":
-        return `船员工作优先使用这个账户`;
+        return `助手工作优先使用这个账户`;
       case "zh-Hant":
-        return `船員工作優先使用這個帳號`;
+        return `助手工作優先使用這個帳號`;
       case "en-XA":
-        return `[Çŕéŵ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~]`;
+        return `[Ĥéļþéŕ ŵöŕķ þŕéƒéŕš ţĥîš áççöûñţ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew work prefers this account‬`;
+        return `‮Helper work prefers this account‬`;
     }
-    return `Crew work prefers this account`;
+    return `Helper work prefers this account`;
   }
   function settingsSubscriptionsDotNoReading(input) {
     const signedIn = input.signedIn;
@@ -20656,13 +20656,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `GM`;
       case "cs":
-        return `důstojník`;
+        return `GM`;
       case "de":
-        return `Offizier`;
+        return `GM`;
       case "es":
         return `GM`;
       case "fr":
-        return `second`;
+        return `GM`;
       case "ja":
         return `GM`;
       case "ko":
@@ -20670,7 +20670,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `GM`;
       case "pt-BR":
-        return `imediato`;
+        return `GM`;
       case "ru":
         return `GM`;
       case "vi":
@@ -20680,11 +20680,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `GM`;
       case "en-XA":
-        return `[ƒîŕšţɱáţé ~~~]`;
+        return `[ĜṀ ~]`;
       case "ar-XB":
-        return `‮firstmate‬`;
+        return `‮GM‬`;
     }
-    return `firstmate`;
+    return `GM`;
   }
   function settingsSubscriptionsFirstmateAccountTagTitle() {
     switch (currentLanguage()) {
@@ -21799,37 +21799,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsUsageEmptyLead() {
     switch (currentLanguage()) {
       case "ar":
-        return `يظهر الاستخدام بعد أن يُنهي GM أو فرد من الطاقم ردًّا من نموذج.`;
+        return `يظهر الاستخدام بعد أن يُنهي GM أو مساعد ردًّا من نموذج.`;
       case "cs":
-        return `Využití se zobrazí, jakmile GM nebo člen posádky dokončí odpověď modelu.`;
+        return `Využití se zobrazí, jakmile GM nebo pomocník dokončí odpověď modelu.`;
       case "de":
-        return `Die Nutzung erscheint, sobald dein GM oder ein Crewmitglied eine Modellantwort abschließt.`;
+        return `Die Nutzung erscheint, sobald dein GM oder ein Helfer eine Modellantwort abschließt.`;
       case "es":
-        return `El uso aparece cuando el GM o un tripulante termina una respuesta de un modelo.`;
+        return `El uso aparece cuando el GM o un ayudante termina una respuesta de un modelo.`;
       case "fr":
-        return `L’utilisation apparaît dès que le GM ou un équipier termine une réponse d’un modèle.`;
+        return `L’utilisation apparaît dès que le GM ou un assistant termine une réponse d’un modèle.`;
       case "ja":
-        return `GMか乗組員がモデルの応答を1回終えると、使用量が表示されます。`;
+        return `GMかヘルパーがモデルの応答を1回終えると、使用量が表示されます。`;
       case "ko":
-        return `GM이나 선원이 모델 응답을 하나 끝내면 사용량이 나타나요.`;
+        return `GM이나 도우미가 모델 응답을 하나 끝내면 사용량이 나타나요.`;
       case "pl":
-        return `Użycie pojawia się, gdy GM lub członek załogi zakończy odpowiedź modelu.`;
+        return `Użycie pojawia się, gdy GM lub pomocnik zakończy odpowiedź modelu.`;
       case "pt-BR":
-        return `O uso aparece depois que o GM ou um tripulante termina uma resposta de um modelo.`;
+        return `O uso aparece depois que o GM ou um ajudante termina uma resposta de um modelo.`;
       case "ru":
-        return `Данные об использовании появятся, когда GM или член экипажа получит ответ модели.`;
+        return `Данные об использовании появятся, когда GM или помощник получит ответ модели.`;
       case "vi":
-        return `Dữ liệu sử dụng xuất hiện sau khi GM hoặc thủy thủ hoàn thành một phản hồi từ mô hình.`;
+        return `Dữ liệu sử dụng xuất hiện sau khi GM hoặc trợ thủ hoàn thành một phản hồi từ mô hình.`;
       case "zh-Hans":
-        return `GM 或船员完成一次模型回复后，这里会显示用量。`;
+        return `GM 或助手完成一次模型回复后，这里会显示用量。`;
       case "zh-Hant":
-        return `GM 或船員完成一次模型回應後，這裡就會顯示用量。`;
+        return `GM 或助手完成一次模型回應後，這裡就會顯示用量。`;
       case "en-XA":
-        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ĜṀ öŕ á çŕéŵɱáţé ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ĜṀ öŕ á ĥéļþéŕ ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Usage appears after the GM or a crewmate finishes a model response.‬`;
+        return `‮Usage appears after the GM or a helper finishes a model response.‬`;
     }
-    return `Usage appears after the GM or a crewmate finishes a model response.`;
+    return `Usage appears after the GM or a helper finishes a model response.`;
   }
   function settingsUsageEmptyTitle() {
     switch (currentLanguage()) {
@@ -25055,8 +25055,9 @@ ${events}` : prompt;
         return automationWhenOnce({ date: automationDateWords(spec.at) });
     }
   }
+  const FILE_PLACE = /"(?:[A-Za-z]:[\\/]|[\\/])[^"\n]*?([^"\\/\n]+)"/g;
   function automationRuleTitle(rule) {
-    return rule.name || cutText(rule.prompt, 48);
+    return rule.name || cutText(rule.prompt.replace(FILE_PLACE, "$1"), 48);
   }
   function automationNextWords(rule) {
     if (rule.state === "enabled" && rule.nextFire !== null) {

@@ -332,7 +332,7 @@
   "devicesPressJobRemove": "Forget is only for a job whose remove did not finish. Remove this one instead.",
   "devicesPressNoCopies": "Your GM cannot keep a copy on another computer now.",
   "devicesPressNothing": "Nothing was changed",
-  "devicesPressSchedulerOff": "Your crew's heavy runs there then start at once instead of waiting their turn.",
+  "devicesPressSchedulerOff": "Your helpers' heavy runs there then start at once instead of waiting their turn.",
   "devicesPressSchedulerOnTitle": "Turn on the System resource scheduler on {device}?",
   "devicesReachAskAgain": "Then ask again.",
   "devicesReachCheck": "Check its address and that it is on. Both computers need the same network or private network, such as Tailscale.",

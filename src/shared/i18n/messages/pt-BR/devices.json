@@ -338,7 +338,7 @@
   "devicesPressJobRemove": "Esquecer serve só para uma rotina cuja remoção não terminou. Remova esta.",
   "devicesPressNoCopies": "Seu GM não pode manter uma cópia em outro computador agora.",
   "devicesPressNothing": "Nada foi alterado",
-  "devicesPressSchedulerOff": "As execuções pesadas da sua tripulação passam a começar lá na hora, em vez de esperar a vez delas.",
+  "devicesPressSchedulerOff": "As execuções pesadas dos seus ajudantes passam a começar lá na hora, em vez de esperar a vez delas.",
   "devicesPressSchedulerOnTitle": "Ativar o Agendador de recursos do sistema em {device}?",
   "devicesReachAskAgain": "Depois peça de novo.",
   "devicesReachCheck": "Verifique o endereço dele e se ele está ligado. Os dois computadores precisam da mesma rede ou rede privada, como a Tailscale.",

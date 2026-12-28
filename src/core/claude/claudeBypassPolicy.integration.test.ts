@@ -841,7 +841,7 @@ describe("the crew's approval mode with no Claude Code policy", () => {
     const b = claudeSeatBox(api);
     const run = await crewRuns(b, "touch MARKER", ALLOWS, undefined, { mode: "ask" });
     expect(run).toMatchObject({ failed: [], ran: false, reviewed: 0 });
-    expect(run.result).toContain("Crew actions is Ask first");
+    expect(run.result).toContain("Helper actions is Ask first");
     expect(b.withheld).toEqual([]);
   });
 });

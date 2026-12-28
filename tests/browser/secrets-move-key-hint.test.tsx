@@ -45,5 +45,8 @@ test("Move from another tool names the key a person gave Move secrets from anoth
 
   const move = page.getByRole("button", { name: m.settingsSecretsMove(), exact: true });
   await expect.element(move).toHaveAttribute("aria-keyshortcuts", "F9");
-  expect(move.element().querySelector("[data-button-key]")?.textContent).toBe("F9");
+  // At rest a button shows its words alone; the pointer's rest adds the key.
+  await expect.element(move).toHaveTextContent(new RegExp(`^${m.settingsSecretsMove()}$`));
+  await userEvent.hover(move);
+  await expect.element(page.getByText("F9", { exact: true })).toBeVisible();
 });

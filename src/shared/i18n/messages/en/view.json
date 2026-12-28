@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "This copy is updated at the computer itself, not from afar.",
   "viewHomeUpdateButton": "Update {name}",
   "viewHomeUpdateConfirmJobs": "Background jobs that stop at the restart: {jobs}.",
-  "viewHomeUpdateConfirmNoTasks": "No crewmate is running work there now.",
+  "viewHomeUpdateConfirmNoTasks": "No helper is running work there now.",
   "viewHomeUpdateConfirmNoUndo": "If the new version does not start, someone needs to be at {name}. It cannot be undone from here.",
   "viewHomeUpdateConfirmTasks": "Running work finishes first, then carries on after the restart: {tasks}.",
   "viewHomeUpdateConfirmTitle": "Update {name} to {version}?",

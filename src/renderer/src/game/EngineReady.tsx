@@ -10,7 +10,7 @@ import { usePlaytest } from "../app/usePlaytest";
 import { Button } from "../design";
 import { isView } from "../devices/viewWords";
 import type { HeadingRef } from "./GamePath";
-import { askAbout, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
+import { askGm, changeGame, step as stepBy, useGamePath } from "./gamePathStore";
 import { QuestionHead } from "./Question";
 
 const WORDS = {
@@ -119,7 +119,7 @@ export function EngineReady({ game, heading }: { game: GameView; heading: Headin
           <Button
             variant="secondary"
             size="lg"
-            onClick={() => askAbout(m.gameDraftInstall({ engine: name, name: game.journey.name }))}
+            onClick={() => askGm(m.gameDraftInstall({ engine: name, name: game.journey.name }))}
           >
             {guided ? m.gameReadyStuck() : m.gameReadyTeach()}
           </Button>

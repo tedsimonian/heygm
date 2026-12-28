@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>設定 · %1$ld項目</string>
+      <string>ここまでの選択 · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1177,6 +1177,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld行</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@、助っ人%1$ld人</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件すべて表示</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -2828,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>レビューの第%3$@ラウンド（%2$@）で直す点が%1$ld件見つかり、アプリが乗組員に送りました。</string>
+      <string>レビューの第%3$@ラウンド（%2$@）で直す点が%1$ld件見つかり、アプリがヘルパーに送りました。</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3038,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>残りのファイルを削除しました：乗組員が残した%1$ld件、%2$@</string>
+      <string>残りのファイルを削除しました：ヘルパーが残した%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3052,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>残りのファイルを削除しました：証拠フォルダと、乗組員が残したほかの%1$ld件、%2$@</string>
+      <string>残りのファイルを削除しました：証拠フォルダと、ヘルパーが残したほかの%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3948,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>GMのコンピュータです。どのコンピュータのGMと乗組員も、このサインインで %2$@ に届きます。</string>
+      <string>GMのコンピュータです。どのコンピュータのGMとヘルパーも、このサインインで %2$@ に届きます。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4539,6 +4567,34 @@
       <string>現在%1$ld票。投票すると結果を見られます。</string>
     </dict>
   </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件があなた待ち</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>問題 %1$ld件</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4830,7 +4886,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>証拠フォルダと、乗組員が残したほかの%1$ld件、%2$@</string>
+      <string>証拠フォルダと、ヘルパーが残したほかの%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4844,7 +4900,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>乗組員が残した%1$ld件、%2$@</string>
+      <string>ヘルパーが残した%1$ld件、%2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

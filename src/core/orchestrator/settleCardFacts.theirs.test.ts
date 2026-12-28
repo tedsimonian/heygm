@@ -89,7 +89,7 @@ describe("someone else's pull request on a merge card", () => {
       `title="Der HeyGM-Nachweis von @octo-crew bei ${HEAD.slice(0, 7)} sagt: Review bestanden, Live-Prüfung go, 6 von 7 live.`,
     );
     expect(german).toContain(
-      'title="Aus dem HeyGM-Nachweis von @octo-crew; deine Crew hat diese Sorgfalt nicht gesetzt."',
+      'title="Aus dem HeyGM-Nachweis von @octo-crew; deine Helfer haben diese Sorgfalt nicht gesetzt."',
     );
   });
 

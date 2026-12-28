@@ -106,7 +106,7 @@ describe("a signed-off answer the captain had seen", () => {
 });
 
 // INF-15314: the past card saves Done's English under the signed-off action, so
-// a French reader read "Son équipier a choisi Done" on its strip and the
+// a French reader read "Son assistant a choisi Done" on its strip and the
 // record's Cards row, where a past note's Got it reads in their language.
 describe("a signed-off answer's past card", () => {
   it("names Done in the reader's language on its strip and the record's Cards row, and in English as before", () => {
@@ -119,12 +119,14 @@ describe("a signed-off answer's past card", () => {
     });
     const past = f.cardStore.past(f.card.id);
     if (!past) throw new Error("the signed-off card saved no past card");
-    expect(inLanguage("fr", () => pastCardEndingWords(past))).toBe("Son équipier a choisi Terminé");
-    expect(pastCardEndingWords(past)).toBe("Its crewmate chose Done");
+    expect(inLanguage("fr", () => pastCardEndingWords(past))).toBe(
+      "Son assistant a choisi Terminé",
+    );
+    expect(pastCardEndingWords(past)).toBe("Its helper chose Done");
     const row = f.cardStore.forTask("carried").find((entry) => entry.id === f.card.id);
-    expect(row?.ending).toBe("Its crewmate chose Done");
+    expect(row?.ending).toBe("Its helper chose Done");
     expect(inLanguage("fr", () => row?.endingSaid && wordSaid(row.endingSaid))).toBe(
-      "Son équipier a choisi Terminé",
+      "Son assistant a choisi Terminé",
     );
   });
 });

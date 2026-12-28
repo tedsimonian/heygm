@@ -177,6 +177,16 @@ export function resolveEscalation(
   };
 }
 
+/** The area of a game's work a new task stands at: the one its ask names, else its parent's. */
+export function areaOf(
+  tasks: Pick<TaskService, "get">,
+  ask: WorkShapeAsk | undefined,
+  parentId: string | null | undefined,
+): Pick<WorkShape, "area"> {
+  const area = ask?.area ?? (parentId ? tasks.get(parentId)?.shape?.area : undefined);
+  return area ? { area } : {};
+}
+
 /**
  * The shape the tier is computed from (S2). The Firstmate supplies the
  * facts only it can see; the host adds the two it must not be trusted
@@ -238,6 +248,7 @@ export function workShape(
       ...((ask?.intelligence ?? inherited?.intelligence)
         ? { intelligence: ask?.intelligence ?? inherited?.intelligence }
         : {}),
+      ...((ask?.area ?? inherited?.area) ? { area: ask?.area ?? inherited?.area } : {}),
       kind: inherited?.kind ?? "unclear",
       kind_source: "none",
       ...(ask?.premium_ask ? { premium_ask: true as const } : {}),
@@ -272,6 +283,7 @@ export function workShape(
   return {
     ...(ask?.ongoing !== undefined ? { ongoing: ask.ongoing } : {}),
     ...(ask?.intelligence ? { intelligence: ask.intelligence } : {}),
+    ...(ask?.area ? { area: ask.area } : {}),
     kind: ask?.kind ?? "unclear",
     kind_source: ask?.kind ? "firstmate:declared" : "none",
     ...(ask?.premium_ask ? { premium_ask: true as const } : {}),

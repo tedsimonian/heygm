@@ -119,8 +119,8 @@
   "projectsSetupDeliveryDirectPr": "Solicitudes de incorporación de cambios",
   "projectsSetupDeliveryLocalOnly": "Fusión local",
   "projectsSetupDeliveryQueuePr": "Solicitudes de incorporación de cambios por lotes",
-  "projectsSetupFolderElsewhere": "Al agregarlo se copia la carpeta de {computer} a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en {computer} se queda como está y no recibe nada del trabajo de la tripulación.",
-  "projectsSetupFolderElsewherePlain": "Al agregarlo se copia la carpeta de {computer} a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en {computer} queda como está y no recibe nada del trabajo de la tripulación.",
+  "projectsSetupFolderElsewhere": "Al agregarlo se copia la carpeta de {computer} a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en {computer} se queda como está y no recibe nada del trabajo de los ayudantes.",
+  "projectsSetupFolderElsewherePlain": "Al agregarlo se copia la carpeta de {computer} a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en {computer} queda como está y no recibe nada del trabajo de los ayudantes.",
   "projectsSetupFolderOrigin": "Su origin, {address}, es una carpeta en {computer}, así que la copia lo conserva como el remoto {remote} y empieza con Fusión local.",
   "projectsSetupLeftFolder": "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.",
   "projectsSetupPanels": {
@@ -135,8 +135,8 @@
     "many": "Sus archivos traen {count} de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.",
     "other": "Sus archivos traen {count} manuales, que llegan desactivados; activa cada uno en Configuración, Manuales."
   },
-  "projectsSetupWorkLead": "«Empezar» añade {name} a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
-  "projectsSetupWorkLeadInto": "«Empezar» añade el repositorio {name} a {project} (clave {key}) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
+  "projectsSetupWorkLead": "«Empezar» añade {name} a tus proyectos y un ayudante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
+  "projectsSetupWorkLeadInto": "«Empezar» añade el repositorio {name} a {project} (clave {key}) y un ayudante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
   "projectsSetupWorkStart": "Empezar",
   "projectsSetupWorkSuggested": "Ajustes sugeridos · {delivery} · {autonomy} · {care}",
   "projectsSetupWorkTitleClone": "¿{work} en un clon de {name}?",

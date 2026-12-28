@@ -128,7 +128,7 @@ export type TypedFailure = {
   contextOverflow?: true;
 };
 
-const PROVIDER_REFUSED_LINE = "the provider refused the crewmate's request";
+const PROVIDER_REFUSED_LINE = "the provider refused the helper's request";
 const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
 const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
 
@@ -140,6 +140,11 @@ const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it re
  * Keyed on the exact texts those programs print, never on loose words.
  */
 const GIT_RULES: readonly WordedRule[] = [
+  {
+    // First, since Git's quoted words can hold what a rule below looks for (`refusedMerge`, localLand.ts).
+    test: (error) => /^Git did not merge \S+ into \S+: /.test(error),
+    line: saidPart("settleProblemGitRefused"),
+  },
   // The app's own sign-in where projects live (git integration PR 1.2):
   // the forge seam's words for no sign-in, and a host's REST answers as the
   // REST forges phrase them (`GitHub answered <status> to <request>`).
@@ -198,7 +203,7 @@ const GIT_RULES: readonly WordedRule[] = [
     line: saidPart("settleProblemDetachedHead"),
   },
   {
-    test: (error) => /hit a conflict; resolve it manually/.test(error),
+    test: (error) => /^Local merge conflict with |hit a conflict; resolve it manually/.test(error),
     line: saidPart("settleProblemLocalConflict"),
   },
   {

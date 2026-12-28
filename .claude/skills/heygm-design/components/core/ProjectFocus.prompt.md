@@ -1,4 +1,4 @@
-The top bar's project pill: one pill, centred in the bar, that focuses the window on one project and opens into a row of project pills centred on the bar (`docs/project-focus.md`).
+The top bar's project pill: one pill at the bar's start that focuses the window on one project and opens into a row of project pills centred on the bar (`docs/project-focus.md`).
 It shows only while there are two projects or more; Scratch and the app's own workspace count only while each has a task the Tasks panel lists.
 The bar's left group stops 12px short of the pill at rest, so its words never run under it: the line that names another computer gives up its room first, its name cut short.
 
@@ -13,7 +13,7 @@ After that, a quiet mono `--text-xs` `--fg-3` tail, "2 waiting elsewhere", count
 **The open row.**
 A radio group, "Focus on a project": All projects, then one pill per project in the task board's order, 6px apart, each with its counts.
 The checked pill has the focused pill's accent; a project with nothing waiting, working or idle has its name in `--fg-3`.
-The row is centred on the bar, the same line as the folded pill, and held 12px inside the room between the bar's two groups when it is wider.
+The row is centred on the bar, over its words, and held 12px inside the room between the bar's two groups when it is wider.
 A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`); the focused project always keeps its pill in the row.
 The row ends in a 26px icon button, the same chevron turned back to point left, Close the project row, with the key Esc.
 

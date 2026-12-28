@@ -1,28 +1,23 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import {
-  STAGE_GREETING_STARTERS,
-  STAGE_GREETING_SUB,
-  STAGE_GREETING_TITLE,
-} from "@shared/stageGreeting";
+import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { WELCOME_TITLE } from "@shared/welcome";
 import { GATE_HOME_TITLE, gateIntro } from "../../src/renderer/src/app/firstRunGateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { expectClaudeConnected } from "./claudeAccount";
 import { claudeSeatRequests, NO_CLAUDE_LOGIN_USER, otherSeatRequests } from "./claudeSeat";
-import {
-  DICTATION_KEY,
-  firstRunHintOnThisComputer,
-  hintOnThisComputer,
-  holdPastTheHold,
-} from "./dictation";
+import { DICTATION_KEY, hintOnThisComputer, holdPastTheHold } from "./dictation";
 import {
   chooseWhereFirstMateLives,
   committedStageGreeting,
   EARLY_WORDS,
+  firstGame,
+  firstGameBox,
+  justTalkFromStart,
   reloadTypingEarly,
 } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -70,6 +65,10 @@ async function connectThroughGate(page: Page): Promise<void> {
   await aside.getByRole("button", { name: "Submit" }).click();
 }
 
+/** Every project but the app's own personal one. */
+const gameProjects = async (page: Page) =>
+  (await page.evaluate(() => window.heygm.repos.list())).filter(({ kind }) => kind !== "personal");
+
 /** The Tasks panel on its rail, collapsed: the header the welcome's words point at. */
 const collapsedTasks = (page: Page) =>
   page.locator('[data-rail="right"] > [data-side-panel="now"][data-side-panel-collapsed]');
@@ -99,8 +98,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   await expect(gate.locator("[data-mac-choice]")).toHaveText(gateIntro());
   await connectThroughGate(page);
   await committedStageGreeting(page);
-  await promptInput(page).fill(`Where should I begin? ${ANSWER_PROMPT_MARKER}`);
-  await promptInput(page).press("Enter");
+  await justTalkFromStart(page, `Where should I begin? ${ANSWER_PROMPT_MARKER}`);
   await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
   const layer = page.locator("[data-card-layer]");
   const readings: unknown[] = [];
@@ -134,7 +132,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
       page,
       "activity",
       { x, y: "bottom" },
-      { collapsedPanels: { activity: false }, hiddenPanels: {} },
+      { collapsedPanels: { activity: false }, hiddenPanels: { activity: false } },
     );
     await expect(page.locator(`[data-rail="${x}"] > [data-side-panel="activity"]`)).toBeVisible();
     await reachable(`expanded-${x}`);
@@ -143,6 +141,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   }
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
+      newsAsCards: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true },
       placements: {},
@@ -151,6 +150,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
   await reachable("tasks-only-right");
   await page.evaluate(() =>
     window.heygm.settings.setLayout({
+      newsAsCards: true,
       collapsedPanels: {},
       hiddenPanels: { activity: true, now: true },
       placements: {},
@@ -166,7 +166,7 @@ test("first-launch cards stay reachable with collapsed, expanded or one-sided pa
       page,
       "activity",
       { x, y: "bottom" },
-      { collapsedPanels: { activity: false }, hiddenPanels: {} },
+      { collapsedPanels: { activity: false }, hiddenPanels: { activity: false } },
     );
     for (const width of [1200, 1728]) {
       await resizeWindow(app, page, { width, height: width === 1728 ? 1000 : 800 });
@@ -202,34 +202,41 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   await aside.locator("input[type='password']").fill("sk-first-launch");
   await page.screenshot({ path: test.info().outputPath("first-launch-api-key.png") });
   await aside.getByRole("button", { name: "Submit" }).click();
-  await expect(promptInput(page)).toBeEnabled();
-  await expect(page.getByPlaceholder(firstRunHintOnThisComputer())).toBeEnabled();
   const initial = await committedStageGreeting(page);
   await expectNoCard(page, WELCOME_TITLE);
   expect(mockProvider.requestBodies()).toEqual([]);
 
   const min = await minimumWindowSize(launched.app);
   await resizeWindow(launched.app, page, min);
-  const greeting = page.locator("[data-stage-greeting]");
+  const start = firstGame(page);
+  // The first game's box takes the message box's place: one box at a time.
+  await expect(promptInput(page)).toHaveCount(0);
+  await expect(firstGameBox(page)).toBeFocused();
   for (const theme of ["dark", "light"] as const) {
     await page.evaluate((theme) => window.heygm.settings.setAppearance({ theme }), theme);
     await expect(page.locator("[data-theme]").first()).toHaveAttribute("data-theme", theme);
-    await expect(greeting.locator("[data-stage-greeting-title]")).toHaveText(STAGE_GREETING_TITLE);
-    await expect(greeting.locator("[data-stage-greeting-sub]")).toHaveText(STAGE_GREETING_SUB);
-    await expectClearOf(page, greeting, page.locator("[data-prompt-dock]"));
-    const input = await promptInput(page).boundingBox();
+    await expect(start.getByRole("heading", { level: 1 })).toHaveText(STAGE_GREETING_TITLE);
+    const parts = [
+      firstGameBox(page),
+      start.locator('[data-game-way="idea"]'),
+      start.locator('[data-game-way="existing"]'),
+      start.locator("[data-game-ideas]"),
+    ];
+    const boxes = await Promise.all(parts.map((part) => part.boundingBox()));
     const viewport = await page.evaluate(() => ({
       width: window.innerWidth,
       height: window.innerHeight,
     }));
-    if (!input || !viewport) throw new Error("missing input bounds");
-    expect(within(input, { x: 0, y: 0, ...viewport })).toEqual([]);
+    for (const box of boxes) {
+      if (!box) throw new Error("a part of the start is not drawn");
+      expect(within(box, { x: 0, y: 0, ...viewport })).toEqual([]);
+    }
     await page.screenshot({ path: test.info().outputPath(`stage-greeting-ready-${theme}.png`) });
   }
-  await promptInput(page).fill("a draft stays here");
+  await firstGameBox(page).fill("a draft stays here");
   await page.evaluate(() => window.heygm.app.firstRun());
-  await expect(promptInput(page)).toHaveValue("a draft stays here");
-  await expect(promptInput(page)).toBeFocused();
+  await expect(firstGameBox(page)).toHaveValue("a draft stays here");
+  await expect(firstGameBox(page)).toBeFocused();
 
   const { userDataDir, homeDir } = launched;
   await launched.close();
@@ -244,14 +251,12 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
   expect(restored.record).toEqual(initial.record);
   expect(mockProvider.requests()).toBe(0);
 
-  // Pressing Build something new drafts "Build me " without sending; sending clears the greeting
+  // Enter asks before anything starts; "just talk" sends the words, which clears the greeting
   // and brings the first answer card up alone in front, with the greeting words in first-mate context.
   mockProvider.failFirstmate(false);
-  await launched.page.locator('[data-stage-starter="build"]').click();
-  await expect(promptInput(launched.page)).toHaveValue("Build me ");
-  await promptInput(launched.page).fill(`Build me a habit tracker ${ANSWER_PROMPT_MARKER}`);
-  await promptInput(launched.page).press("Enter");
-  await expect(launched.page.locator("[data-stage-greeting]")).toHaveCount(0);
+  await justTalkFromStart(launched.page, `What can we make? ${ANSWER_PROMPT_MARKER}`);
+  await expect(firstGame(launched.page)).toHaveCount(0);
+  expect(await gameProjects(launched.page)).toEqual([]);
   await expect(
     launched.page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice)),
   ).toBeVisible();
@@ -271,11 +276,11 @@ test("fresh key setup shows the stage greeting without inference, restores it, a
     env: clients(),
   });
   await expect(promptInput(launched.page)).toBeEnabled();
-  await expect(launched.page.locator("[data-stage-greeting]")).toHaveCount(0);
+  await expect(firstGame(launched.page)).toHaveCount(0);
   expect(await launched.page.evaluate(() => window.heygm.app.firstRun())).toEqual(afterTurn);
 });
 
-test("the stage greeting's starters draft by keys, and folder and firstmate starters open the folder picker", async () => {
+test("the start works by keys: an idea to begin from, a game that exists already, and one on the web", async () => {
   const { app, page, mockProvider } = launched;
   if (!mockProvider) throw new Error("no mock provider");
   mockProvider.failFirstmate(true);
@@ -283,27 +288,29 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
   await committedStageGreeting(page);
   await resizeWindow(app, page, await minimumWindowSize(app));
 
-  const greeting = page.locator("[data-stage-greeting]");
-  const prompt = promptInput(page);
+  const box = firstGameBox(page);
+  const sheet = (kind: string) => page.locator(`[data-game-start-screen="${kind}"]`);
   const requests = mockProvider.requests();
+  const projects = () => gameProjects(page);
 
-  await test.step("outcome starters put their words in the message box by keys without sending", async () => {
-    const [build, , clone, find] = STAGE_GREETING_STARTERS;
-    await pressKey(greeting.locator('[data-stage-starter="build"]'), "Enter");
-    await expect(prompt).toBeFocused();
-    await expect(prompt).toHaveValue(build.words);
-    expect(await prompt.evaluate((field: HTMLTextAreaElement) => field.selectionStart)).toBe(
-      build.words.length,
-    );
-    await pressKey(greeting.locator('[data-stage-starter="clone"]'), " ");
-    await expect(prompt).toBeFocused();
-    await expect(prompt).toHaveValue(clone.words);
-    await pressKey(greeting.locator('[data-stage-starter="find"]'), "Enter");
-    await expect(prompt).toBeFocused();
-    await expect(prompt).toHaveValue(find.words);
-    await expect(greeting).toBeVisible();
+  await test.step("an idea to begin from goes into the box, after the person's own words", async () => {
+    await box.fill("my own words");
+    await pressKey(firstGame(page).locator("[data-game-ideas]"), "Enter");
+    const idea = sheet("ideas").locator("[data-game-idea]").first();
+    await expect(idea).toBeFocused();
+    const words = (await idea.textContent())?.trim() ?? "";
+    await pressKey(idea, "Enter");
+    await expect(box).toBeFocused();
+    await expect(box).toHaveValue(`my own words\n${words}`);
+  });
+
+  await test.step("Escape closes the question a sent idea asks, and starts nothing", async () => {
+    await box.press("Enter");
+    await expect(page.locator('[data-game-sure="yes"]')).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(box).toBeFocused();
+    expect(await projects()).toEqual([]);
     expect(mockProvider.requests()).toBe(requests);
-    expect((await page.evaluate(() => window.heygm.app.firstRun())).firstTurnAt).toBeNull();
   });
 
   const standInPicker = (path: string | null) =>
@@ -314,27 +321,57 @@ test("the stage greeting's starters draft by keys, and folder and firstmate star
           : { canceled: true, filePaths: [] }) as typeof dialog.showOpenDialog;
     }, path);
 
-  await test.step("the folder starter opens the folder picker, adds the project, and drafts In <project>, ", async () => {
-    const folderButton = greeting.locator('[data-stage-starter="folder"]');
-    const projects = () => page.evaluate(() => window.heygm.repos.list());
-    const before = await projects();
-    await prompt.fill("my own words");
+  await test.step("a game that exists: no folder chosen changes nothing, a chosen one is found first", async () => {
+    await pressKey(firstGame(page).locator('[data-game-way="existing"]'), "Enter");
+    const pick = sheet("existing").locator("[data-game-pick-folder]");
+    await expect(pick).toBeFocused();
     await standInPicker(null);
-    await pressKey(folderButton, "Enter");
-    await expect(prompt).toHaveValue("my own words");
-    expect(await projects()).toEqual(before);
+    await pressKey(pick, "Enter");
+    await expect(pick).toBeVisible();
+    expect(await projects()).toEqual([]);
 
     const folder = scratchDir("heygm-greeting-folder-");
     await standInPicker(folder);
-    await pressKey(folderButton, "Enter");
-    await expect.poll(async () => (await projects()).length).toBe(before.length + 1);
-    const added = (await projects()).find((repo) => !before.some((had) => had.id === repo.id));
-    if (!added) throw new Error("the folder starter added no project");
-    expect(added.path.endsWith(basename(folder))).toBe(true);
-    await expect(prompt).toBeFocused();
-    await expect(prompt).toHaveValue(`In ${added.name}, my own words`);
-    await expect(greeting).toBeVisible();
-    expect((await page.evaluate(() => window.heygm.app.firstRun())).firstTurnAt).toBeNull();
+    await pressKey(pick, "Enter");
+    await expect(sheet("found")).toContainText(basename(folder));
+    await expect(sheet("found").locator("[data-game-open-existing]")).toBeVisible();
+    expect(await projects()).toEqual([]);
+    await page.screenshot({ path: test.info().outputPath("start-found.png") });
+    await page.keyboard.press("Escape");
+    await expect(box).toBeFocused();
+  });
+
+  await test.step("a game on the web: a wrong address says so, a right one is found and opens", async () => {
+    await pressKey(firstGame(page).locator('[data-game-way="existing"]'), "Enter");
+    await pressKey(sheet("existing").locator("[data-game-clone]"), "Enter");
+    const address = sheet("web").locator('[data-game-text="web"]');
+    const get = sheet("web").locator("[data-game-web-get]");
+    await expect(address).toBeFocused();
+    await expect(get).toBeDisabled();
+    await page.screenshot({ path: test.info().outputPath("start-web.png") });
+
+    const kept = join(scratchDir("heygm-greeting-web-"), "moth-post");
+    await address.fill(`${kept}-not-there`);
+    await address.press("Enter");
+    await expect(sheet("web").getByText(m.gameWebFailed())).toBeVisible();
+    await expect(address).toBeFocused();
+    await expect(address).toHaveValue(`${kept}-not-there`);
+    expect(await projects()).toEqual([]);
+    await page.screenshot({ path: test.info().outputPath("start-web-failed.png") });
+
+    // A repository on this disk stands in for one on the web.
+    execFileSync("git", ["init", "-q", "-b", "main", kept]);
+    const who = ["-c", "user.name=T", "-c", "user.email=t@example.com"];
+    execFileSync("git", ["-C", kept, ...who, "commit", "-q", "--allow-empty", "-m", "start"]);
+    await address.fill(kept);
+    await pressKey(get, "Enter");
+    await expect(sheet("found")).toContainText("moth-post");
+    await expect(sheet("found").getByRole("radio", { checked: true })).toBeFocused();
+    await page.screenshot({ path: test.info().outputPath("start-web-found.png") });
+    expect(mockProvider.requests()).toBe(requests);
+    await pressKey(sheet("found").locator("[data-game-open-existing]"), "Enter");
+    await expect(page.locator('[data-game-path$="/build"]')).toBeVisible();
+    expect(await projects()).toHaveLength(1);
   });
 });
 
@@ -360,7 +397,11 @@ test("a fresh profile keeps words typed before it has read the gate, sends none,
   await page.screenshot({ path: test.info().outputPath("early-typing-gate.png") });
 
   await connectThroughGate(page);
-  await expect(page.getByPlaceholder(firstRunHintOnThisComputer())).toBeEnabled();
+  // The words are still the person's to send, so the message box keeps its place.
+  await expect(page.locator("[data-first-run-gate]")).toHaveCount(0, { timeout: 30_000 });
+  await expect(promptInput(page)).toHaveValue(EARLY_WORDS);
+  await expect(firstGame(page)).toHaveCount(0);
+  await promptInput(page).fill("");
   await committedStageGreeting(page);
   expect(mockProvider.requestBodies()).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("early-typing-greeting.png") });
@@ -411,9 +452,6 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     expect(
       existsSync(join(claudeAccountFolder(app.homeDir, connected.id), "stub-credential")),
     ).toBe(true);
-    const input = page.getByPlaceholder(firstRunHintOnThisComputer());
-    await expect(input).toBeEnabled({ timeout: 10_000 });
-
     await committedStageGreeting(page);
     expect(mockProvider.requestBodies()).toEqual([]);
     await page.screenshot({ path: test.info().outputPath("stage-greeting-claude-ready.png") });
@@ -422,10 +460,8 @@ test("a Mac with only Claude: connecting it on the stage closes the gate, and th
     const model = await page.evaluate(() => window.heygm.settings.getFirstmateModel());
     expect(model?.provider).toBe(CLAUDE_PROVIDER_ID);
 
-    await input.click();
-    await input.fill(`what can you do? ${ANSWER_PROMPT_MARKER}`);
-    await input.press("Enter");
-    await expect(page.locator("[data-stage-greeting]")).toHaveCount(0);
+    await justTalkFromStart(page, `what can you do? ${ANSWER_PROMPT_MARKER}`);
+    await expect(firstGame(page)).toHaveCount(0);
     await expect
       .poll(
         () =>

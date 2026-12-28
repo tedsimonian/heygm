@@ -130,7 +130,7 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   await userEvent.fill(field, "");
 
   // A line the core refuses keeps its words, its picture and its file, and says why.
-  answer = { ok: false, text: "This task's crewmate has not started yet." };
+  answer = { ok: false, text: "This task's helper has not started yet." };
   chosen = [
     { kind: "image", name: "settings-dark.png", mimeType: "image/png", data: png },
     { kind: "text", name: "notes.md", data: new TextEncoder().encode(NOTES) },
@@ -148,12 +148,12 @@ test("pictures and files given to the Crewmate tab's box every way leave as a li
   ]);
   await expect
     .element(page.getByRole("alert"))
-    .toHaveTextContent("This task's crewmate has not started yet.");
+    .toHaveTextContent("This task's helper has not started yet.");
   expect(pictures()).toBe(1);
   expect(fileChips()).toBe(1);
   await expect.element(field).toHaveValue("Match this picture");
   // A reason the view or its home throws, such as an update it needs, is said as given.
-  thrown = "Update HeyGM on the other Mac before pictures or files go from the Crewmate tab.";
+  thrown = "Update HeyGM on the other Mac before pictures or files go from the Helper tab.";
   await userEvent.click(field);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => steers().length).toBe(5);

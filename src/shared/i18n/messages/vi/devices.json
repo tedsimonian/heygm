@@ -326,7 +326,7 @@
   "devicesPressJobRemove": "Chỉ có thể quên công việc mà việc gỡ bỏ chưa hoàn tất. Hãy gỡ bỏ công việc này.",
   "devicesPressNoCopies": "Hiện GM không thể giữ bản sao trên máy tính khác.",
   "devicesPressNothing": "Không có gì thay đổi",
-  "devicesPressSchedulerOff": "Khi đó các lượt chạy nặng của thủy thủ đoàn ở đó bắt đầu ngay thay vì chờ đến lượt.",
+  "devicesPressSchedulerOff": "Khi đó các lượt chạy nặng của các trợ thủ ở đó bắt đầu ngay thay vì chờ đến lượt.",
   "devicesPressSchedulerOnTitle": "Bật Bộ điều phối tài nguyên hệ thống trên {device}?",
   "devicesReachAskAgain": "Sau đó hỏi lại.",
   "devicesReachCheck": "Kiểm tra địa chỉ của máy và đảm bảo máy đang bật. Cả hai máy tính cần ở cùng một mạng hoặc mạng riêng như Tailscale.",

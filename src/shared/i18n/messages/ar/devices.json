@@ -356,7 +356,7 @@
   "devicesPressJobRemove": "النسيان مخصص فقط لمهمة لم تكتمل إزالتها. أزل هذه بدلًا من ذلك.",
   "devicesPressNoCopies": "لا يستطيع GM الاحتفاظ بنسخة على حاسوب آخر الآن.",
   "devicesPressNothing": "لم يتغير شيء",
-  "devicesPressSchedulerOff": "عندها تبدأ التشغيلات الثقيلة لطاقمك هناك فورًا بدلًا من انتظار دورها.",
+  "devicesPressSchedulerOff": "عندها تبدأ التشغيلات الثقيلة لمساعديك هناك فورًا بدلًا من انتظار دورها.",
   "devicesPressSchedulerOnTitle": "تفعيل مجدول موارد النظام على {device}؟",
   "devicesReachAskAgain": "ثم اطلب مجددًا.",
   "devicesReachCheck": "تحقق من عنوانه ومن أنه قيد التشغيل. يحتاج الحاسوبان إلى الشبكة نفسها أو الشبكة الخاصة نفسها، مثل Tailscale.",

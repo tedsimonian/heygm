@@ -14,7 +14,7 @@ import { idea } from "./intakeReplayProposer.ts";
 export const PICKS_CARD = "card-intake-round-picks";
 const reply = (words: string, disposition: "pr-welcome" | "declined") =>
   [
-    "_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._",
+    "_Written by a HeyGM helper, an AI agent working for this project's maintainer._",
     "",
     words,
     "",

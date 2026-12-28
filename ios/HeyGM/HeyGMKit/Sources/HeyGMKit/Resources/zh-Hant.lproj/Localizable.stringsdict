@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>設定 · %1$ld 個值</string>
+      <string>你目前的選擇 · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1177,6 +1177,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 行</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@，%1$ld 個幫手</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>顯示全部 %1$ld 個</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -2828,7 +2856,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>第 %3$@ 輪審查（%2$@）發現 %1$ld 處需要修正，應用程式已把它們傳給船員。</string>
+      <string>第 %3$@ 輪審查（%2$@）發現 %1$ld 處需要修正，應用程式已把它們傳給助手。</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -3010,7 +3038,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩餘檔案：船員留下的 %1$ld 項，%2$@</string>
+      <string>已移除剩餘檔案：助手留下的 %1$ld 項，%2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -3024,7 +3052,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已移除剩餘檔案：證據資料夾和船員留下的其他 %1$ld 項，%2$@</string>
+      <string>已移除剩餘檔案：證據資料夾和助手留下的其他 %1$ld 項，%2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -3920,7 +3948,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>GM 所在的電腦。每台電腦上的 GM 和船員都透過這裡的登入存取 %2$@。</string>
+      <string>GM 所在的電腦。每台電腦上的 GM 和助手都透過這裡的登入存取 %2$@。</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -4382,7 +4410,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>%2$@顯示 %1$ld 個數字，尖峰船員一律排在首位。在圖片上按下一個數字即可更換。</string>
+      <string>%2$@顯示 %1$ld 個數字，尖峰助手一律排在首位。在圖片上按下一個數字即可更換。</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -4537,6 +4565,34 @@
       <string>ld</string>
       <key>other</key>
       <string>目前 %1$ld 票。投票後就能看到結果。</string>
+    </dict>
+  </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 項需要你</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 個問題</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>
@@ -4830,7 +4886,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>證據資料夾和船員留下的其他 %1$ld 項，%2$@</string>
+      <string>證據資料夾和助手留下的其他 %1$ld 項，%2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -4844,7 +4900,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>船員留下的 %1$ld 項，%2$@</string>
+      <string>助手留下的 %1$ld 項，%2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>

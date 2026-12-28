@@ -9,16 +9,13 @@ import { runFromSearch } from "./windowKeys";
 
 /**
  * Settings → Community (INF-17153's approved plan; docs/release-notes.md
- * "The star ask"): GitHub, Discord and X, each opening its page in the
- * browser, and the star's two states. The addresses are typed here, the one
+ * "The star ask"): the project on GitHub, opening its page in the browser,
+ * and the star's two states. Discord and X stay out until their addresses
+ * are set. The addresses are typed here, the one
  * place that checks where each button takes the person.
  */
 const STAR_READ = "GET /user/starred/tedsimonian/heygm";
-const PAGES = [
-  ["community-github", "https://github.com/tedsimonian/heygm"],
-  ["community-discord", "https://heygm.invalid/community"],
-  ["community-x", "https://heygm.invalid/news"],
-] as const;
+const PAGES = [["community-github", "https://github.com/tedsimonian/heygm"]] as const;
 
 /** The system browser, replaced by a recorder: nothing here opens a page. */
 async function recordOpened(app: ElectronApplication): Promise<() => Promise<string[]>> {
@@ -76,7 +73,7 @@ test("Community opens from command search, and each row opens its page by keyboa
     const { app, page } = launched;
     const opened = await recordOpened(app);
     await runFromSearch(app, page, "settings.community");
-    await expect(rows(page)).toHaveCount(3);
+    await expect(rows(page)).toHaveCount(PAGES.length);
     const star = row(page, "community-github");
     await expect(star).toContainText(m.settingsCommunityGitHubAsk());
     // The command leaves the first button focused, so Enter and Tab reach every page.

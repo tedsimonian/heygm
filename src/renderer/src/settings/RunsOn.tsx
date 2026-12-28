@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import "./devices.css";
 import { awayWord, type DeviceView, deviceTakesWork } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
+import { SelectGroup } from "../design/core/SelectGroup";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 
 /**
@@ -103,10 +104,10 @@ export function RunsOnControl({
       <option value={AUTOMATIC_COMPUTER}>{AUTOMATIC_WORD}</option>
       <option value="">{place.This}</option>
       {macs.length > 0 && (
-        <optgroup label={m.settingsRunsOnYourComputers()}>{macs.map(option)}</optgroup>
+        <SelectGroup label={m.settingsRunsOnYourComputers()}>{macs.map(option)}</SelectGroup>
       )}
       {users.length > 0 && (
-        <optgroup label={m.settingsRunsOnAnotherUser()}>{users.map(option)}</optgroup>
+        <SelectGroup label={m.settingsRunsOnAnotherUser()}>{users.map(option)}</SelectGroup>
       )}
       {gone && repo.runsOn && <option value={repo.runsOn}>{m.settingsRunsOnRemoved()}</option>}
     </select>

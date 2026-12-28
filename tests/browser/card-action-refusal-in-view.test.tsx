@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { bodyDrawn, inShown, stageAtRest } from "./stack";
+import { bodyDrawn, inShown, openReadMore, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -43,6 +43,7 @@ test("a refused press shows its words in view beside the buttons with the body s
   await expect.element(merge).toBeVisible();
   await bodyDrawn(TITLE);
   await stageAtRest();
+  await openReadMore(TITLE);
   const body = inShown("[data-card-body]");
   await expect.poll(() => body.scrollHeight > body.clientHeight).toBe(true);
   body.scrollTop = body.scrollHeight;

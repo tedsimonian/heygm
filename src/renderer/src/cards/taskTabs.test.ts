@@ -64,9 +64,9 @@ describe("the task card's tabs", () => {
   });
 
   it("adds Crewmate after Info once a crewmate has run the task, with or without a browser", () => {
-    expect(taskTabsOf(undefined, crewmate).map((tab) => tab.label)).toEqual(["Info", "Crewmate"]);
+    expect(taskTabsOf(undefined, crewmate).map((tab) => tab.label)).toEqual(["Info", "Helper"]);
     const tabs = taskTabsOf(open(), crewmate);
-    expect(tabs.map((tab) => tab.label)).toEqual(["Info", "Crewmate", "Browser · Settings"]);
+    expect(tabs.map((tab) => tab.label)).toEqual(["Info", "Helper", "Browser · Settings"]);
     expect(shownTabIndex(tabs, "crewmate", open())).toBe(1);
     expect(shownTabIndex(tabs, "browser", open())).toBe(2);
     expect(hasCrewmateTab({ startedAt: null })).toBe(false);

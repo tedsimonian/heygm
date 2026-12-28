@@ -55,6 +55,8 @@ export type HomeSeed = (userDataDir: string, input: never) => void | Promise<voi
  */
 export type HomePolicy = Record<string, unknown>;
 
+const WEEK = { period: "7d", scope: "all" } as const;
+
 /**
  * The reads with arguments the window sends a fresh home, each with the
  * request it sends: what Usage opens on.
@@ -62,8 +64,13 @@ export type HomePolicy = Record<string, unknown>;
 const ASKED: HomeRead[] = [
   ["inf:usage:summary", [DEFAULT_USAGE_QUERY]],
   ["inf:usage:tasks", [{ ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }]],
+  ["inf:usage:tasks", [{ ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE, sort: "highest-cost" }]],
   ["inf:usage:task-costs", [{ period: DEFAULT_USAGE_QUERY.period }]],
   ["inf:usage:tools", [DEFAULT_USAGE_QUERY]],
+  // This week, over the numbers above (settings/UsageGlance.tsx).
+  ["inf:usage:summary", [WEEK]],
+  ["inf:usage:tasks", [{ ...WEEK, limit: 3, sort: "highest-cost" }]],
+  ["inf:usage:tools", [WEEK]],
 ];
 
 /**

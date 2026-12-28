@@ -15,6 +15,7 @@ describe("firstVersionTask", () => {
     expect(page?.text).toContain(FIRST_VERSION_PAGE);
     expect(page?.text).toContain(game.folder);
     expect(shape.skipped_plan_because).toBeTruthy();
+    expect(shape.area).toBe("code");
   });
 
   it("adds what makers of that kind learned only where a card won its race", () => {
