@@ -6086,7 +6086,9 @@
     <string name="recordCreated">タスク「%1$s」を作成しました</string>
     <string name="recordCrewmateOnModel">%1$s（%2$s）</string>
     <string name="recordCrewmateReplied">ヘルパーが「%1$s」で返信しました：%2$s</string>
+    <string name="recordCrewmateRepliedNamed">%1$sが「%2$s」で返信しました：%3$s</string>
     <string name="recordCrewmateRepliedUntitled">ヘルパーがカードで返信しました：%1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">%1$sがカードで返信しました：%2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">回答は %1$s「%2$s」が引き継ぎます</string>
     <string name="recordDeliveredAnswerNone">担当のヘルパーは回答を報告しませんでした</string>
     <string name="recordDeliveredAnswerReported">担当のヘルパーが回答を報告しました</string>
@@ -6688,7 +6690,9 @@
     <string name="recordStartAgain">もう一度開始</string>
     <string name="recordStarted">%1$s が開始しました。</string>
     <string name="recordStartedCrewmate">ヘルパーが開始しました。</string>
+    <string name="recordStartedCrewmateNamed">%1$sが開始しました。</string>
     <string name="recordStartedCrewmateOn">ヘルパーが %1$s で開始しました。</string>
+    <string name="recordStartedCrewmateOnNamed">%1$sが %2$s で開始しました。</string>
     <string name="recordStartedOn">%2$s が %1$s で開始しました。</string>
     <string name="recordStarting">開始中</string>
     <string name="recordStatusCardWaitLifted">カードは %1$s を待たなくなりました</string>
@@ -6709,7 +6713,9 @@
     <string name="recordTagsFailed">タグの変更を保存できませんでした。</string>
     <string name="recordTagsNone">タグなし</string>
     <string name="recordToldCrewmate">ヘルパーに伝えました：%1$s</string>
+    <string name="recordToldCrewmateNamed">%1$sに伝えました：%2$s</string>
     <string name="recordToldCrewmateSomething">ヘルパーに何かを伝えました。</string>
+    <string name="recordToldCrewmateSomethingNamed">%1$sに何かを伝えました。</string>
     <string name="recordTryAgain">もう一度試す</string>
     <string name="recordUndated">日付なし · %1$s</string>
     <string name="recordUnlinkedBlockedBy">「%1$s」の待ちを解除</string>

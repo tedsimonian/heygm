@@ -1,4 +1,5 @@
-import * as m from "./i18n/messages.generated";
+import { MESSAGES, type MessageName } from "./i18n/messages.generated";
+import { type SaidPart, saidPart } from "./i18n/said";
 import type { WorkArea } from "./workAreas";
 
 /**
@@ -8,23 +9,28 @@ import type { WorkArea } from "./workAreas";
  * no named kind is just a helper.
  */
 const HELPER_NAMES = {
-  design: m.helperNameDesign,
-  story: m.helperNameStory,
-  levels: m.helperNameLevels,
-  ui: m.helperNameUi,
-  sound: m.helperNameSound,
-  art: m.helperNameArt,
-  animation: m.helperNameAnimation,
-  code: m.helperNameCode,
-  tests: m.helperNameTests,
-  release: m.helperNameRelease,
-} as const satisfies Record<WorkArea, () => string>;
+  design: "helperNameDesign",
+  story: "helperNameStory",
+  levels: "helperNameLevels",
+  ui: "helperNameUi",
+  sound: "helperNameSound",
+  art: "helperNameArt",
+  animation: "helperNameAnimation",
+  code: "helperNameCode",
+  tests: "helperNameTests",
+  release: "helperNameRelease",
+} as const satisfies Record<WorkArea, MessageName>;
 export type HelperKind = keyof typeof HELPER_NAMES;
 export const HELPER_KINDS = Object.keys(HELPER_NAMES) as HelperKind[];
 
 /** A helper's name in the reader's language, such as "art guy". */
 export function helperName(kind: HelperKind): string {
-  return HELPER_NAMES[kind]();
+  return MESSAGES[HELPER_NAMES[kind]]();
+}
+
+/** The same name as a saved fact's fill, worded where the fact is shown (`said`). */
+export function helperNamePart(kind: HelperKind): SaidPart {
+  return saidPart(HELPER_NAMES[kind]);
 }
 
 /** Who wrote a card line, in the words the agents read: the stored names are older than the product's. */

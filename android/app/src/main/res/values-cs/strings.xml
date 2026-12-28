@@ -6680,7 +6680,9 @@
     <string name="recordCreated">vytvořen úkol „%1$s“</string>
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Pomocník odpověděl pod kartou „%1$s“: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">Pod kartou „%2$s“ odpověděl %1$s: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">Pomocník odpověděl pod kartou: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">Pod kartou odpověděl %1$s: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Jeho odpověď pokračuje v úkolu %1$s „%2$s“</string>
     <string name="recordDeliveredAnswerNone">Jeho pomocník neohlásil žádnou odpověď</string>
     <string name="recordDeliveredAnswerReported">Jeho pomocník odpověď ohlásil</string>
@@ -7372,7 +7374,9 @@
     <string name="recordStartAgain">Spustit znovu</string>
     <string name="recordStarted">Pomocník %1$s začal pracovat.</string>
     <string name="recordStartedCrewmate">Pomocník začal pracovat.</string>
+    <string name="recordStartedCrewmateNamed">Začal pracovat %1$s.</string>
     <string name="recordStartedCrewmateOn">Pomocník začal pracovat na modelu %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">Začal pracovat %1$s na modelu %2$s.</string>
     <string name="recordStartedOn">Pomocník %2$s začal pracovat na modelu %1$s.</string>
     <string name="recordStarting">Spouští se</string>
     <string name="recordStatusCardWaitLifted">Jeho karta už nečeká na událost: %1$s</string>
@@ -7393,7 +7397,9 @@
     <string name="recordTagsFailed">Vaši změnu štítků se nepodařilo uložit.</string>
     <string name="recordTagsNone">Žádné štítky</string>
     <string name="recordToldCrewmate">Vaše zpráva pomocníkovi: %1$s</string>
+    <string name="recordToldCrewmateNamed">Vaše zpráva, komu: %1$s. %2$s</string>
     <string name="recordToldCrewmateSomething">Vaše zpráva pomocníkovi.</string>
+    <string name="recordToldCrewmateSomethingNamed">Vaše zpráva, komu: %1$s.</string>
     <string name="recordTryAgain">Zkusit znovu</string>
     <string name="recordUndated">Bez data · %1$s</string>
     <string name="recordUnlinkedBlockedBy">už ho neblokuje úkol „%1$s“</string>

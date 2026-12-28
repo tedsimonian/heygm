@@ -35,6 +35,27 @@ export function workAreaOf(saved: string | undefined): WorkArea | undefined {
   return WORK_AREA_IDS.find((area) => area === word);
 }
 
+/** What of a task says which area its work is in. */
+export type AreaSource = {
+  tags?: readonly { name: string }[] | undefined;
+  reviewOf?: unknown;
+  area?: string | undefined;
+};
+
+/**
+ * The area a task's work names: the first of its tags that names one, by the
+ * tag's exact word, since a tag is the person's own say. A check of another
+ * task's work is a test. Other work stands at the area the GM filed it under,
+ * and a task with none, or with one this build does not know, names none.
+ */
+export function workAreaOfTask(task: AreaSource | undefined): WorkArea | undefined {
+  for (const tag of task?.tags ?? []) {
+    const area = workAreaOf(tag.name);
+    if (area) return area;
+  }
+  return task?.reviewOf ? "tests" : workAreaOf(task?.area);
+}
+
 /** What the GM reads where it names a task's area. */
 // i18n-exempt: served to the first mate in English
 export const WORK_AREA_RULE = `Required on every task of a game: the area most of its work belongs to, one of ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;

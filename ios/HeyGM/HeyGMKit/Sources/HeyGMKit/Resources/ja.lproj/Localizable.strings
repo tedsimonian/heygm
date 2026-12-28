@@ -5489,7 +5489,9 @@
 "recordCreated" = "タスク「%1$@」を作成しました";
 "recordCrewmateOnModel" = "%1$@（%2$@）";
 "recordCrewmateReplied" = "ヘルパーが「%1$@」で返信しました：%2$@";
+"recordCrewmateRepliedNamed" = "%1$@が「%2$@」で返信しました：%3$@";
 "recordCrewmateRepliedUntitled" = "ヘルパーがカードで返信しました：%1$@";
+"recordCrewmateRepliedUntitledNamed" = "%1$@がカードで返信しました：%2$@";
 "recordDeliveredAnswerCarriesOn" = "回答は %1$@「%2$@」が引き継ぎます";
 "recordDeliveredAnswerNone" = "担当のヘルパーは回答を報告しませんでした";
 "recordDeliveredAnswerReported" = "担当のヘルパーが回答を報告しました";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "もう一度開始";
 "recordStarted" = "%1$@ が開始しました。";
 "recordStartedCrewmate" = "ヘルパーが開始しました。";
+"recordStartedCrewmateNamed" = "%1$@が開始しました。";
 "recordStartedCrewmateOn" = "ヘルパーが %1$@ で開始しました。";
+"recordStartedCrewmateOnNamed" = "%1$@が %2$@ で開始しました。";
 "recordStartedOn" = "%2$@ が %1$@ で開始しました。";
 "recordStarting" = "開始中";
 "recordStatusCardWaitLifted" = "カードは %1$@ を待たなくなりました";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "タグの変更を保存できませんでした。";
 "recordTagsNone" = "タグなし";
 "recordToldCrewmate" = "ヘルパーに伝えました：%1$@";
+"recordToldCrewmateNamed" = "%1$@に伝えました：%2$@";
 "recordToldCrewmateSomething" = "ヘルパーに何かを伝えました。";
+"recordToldCrewmateSomethingNamed" = "%1$@に何かを伝えました。";
 "recordTryAgain" = "もう一度試す";
 "recordUndated" = "日付なし · %1$@";
 "recordUnlinkedBlockedBy" = "「%1$@」の待ちを解除";

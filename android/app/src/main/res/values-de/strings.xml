@@ -6284,7 +6284,9 @@
     <string name="recordCreated">Aufgabe „%1$s“ angelegt</string>
     <string name="recordCrewmateOnModel">%1$s mit %2$s</string>
     <string name="recordCrewmateReplied">Der Helfer hat unter „%1$s“ geantwortet: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">Der %1$s hat unter „%2$s“ geantwortet: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">Der Helfer hat unter einer Karte geantwortet: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">Der %1$s hat unter einer Karte geantwortet: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Ihre Antwort geht weiter in %1$s „%2$s“</string>
     <string name="recordDeliveredAnswerNone">Ihr Helfer hat keine Antwort berichtet</string>
     <string name="recordDeliveredAnswerReported">Ihr Helfer hat die Antwort berichtet</string>
@@ -6916,7 +6918,9 @@
     <string name="recordStartAgain">Erneut starten</string>
     <string name="recordStarted">%1$s hat gestartet.</string>
     <string name="recordStartedCrewmate">Ein Helfer hat gestartet.</string>
+    <string name="recordStartedCrewmateNamed">Der %1$s hat gestartet.</string>
     <string name="recordStartedCrewmateOn">Ein Helfer hat mit %1$s gestartet.</string>
+    <string name="recordStartedCrewmateOnNamed">Der %1$s hat mit %2$s gestartet.</string>
     <string name="recordStartedOn">%2$s hat mit %1$s gestartet.</string>
     <string name="recordStarting">Startet</string>
     <string name="recordStatusCardWaitLifted">Ihre Karte wartet nicht mehr auf %1$s</string>
@@ -6937,7 +6941,9 @@
     <string name="recordTagsFailed">Deine Änderung an den Tags konnte nicht gespeichert werden.</string>
     <string name="recordTagsNone">Keine Tags</string>
     <string name="recordToldCrewmate">Du hast dem Helfer gesagt: %1$s</string>
+    <string name="recordToldCrewmateNamed">Du hast dem %1$s gesagt: %2$s</string>
     <string name="recordToldCrewmateSomething">Du hast dem Helfer etwas gesagt.</string>
+    <string name="recordToldCrewmateSomethingNamed">Du hast dem %1$s etwas gesagt.</string>
     <string name="recordTryAgain">Erneut versuchen</string>
     <string name="recordUndated">Ohne Datum · %1$s</string>
     <string name="recordUnlinkedBlockedBy">nicht mehr von „%1$s“ blockiert</string>

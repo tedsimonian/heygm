@@ -6284,7 +6284,9 @@
     <string name="recordCreated">created \"%1$s\"</string>
     <string name="recordCrewmateOnModel">%1$s on %2$s</string>
     <string name="recordCrewmateReplied">The helper replied under \"%1$s\": %2$s</string>
+    <string name="recordCrewmateRepliedNamed">The %1$s replied under \"%2$s\": %3$s</string>
     <string name="recordCrewmateRepliedUntitled">The helper replied under a card: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">The %1$s replied under a card: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Its answer carries on in %1$s \"%2$s\"</string>
     <string name="recordDeliveredAnswerNone">Its helper reported no answer</string>
     <string name="recordDeliveredAnswerReported">Its helper reported the answer</string>
@@ -6916,7 +6918,9 @@
     <string name="recordStartAgain">Start again</string>
     <string name="recordStarted">%1$s started.</string>
     <string name="recordStartedCrewmate">A helper started.</string>
+    <string name="recordStartedCrewmateNamed">The %1$s started.</string>
     <string name="recordStartedCrewmateOn">A helper started on %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">The %1$s started on %2$s.</string>
     <string name="recordStartedOn">%2$s started on %1$s.</string>
     <string name="recordStarting">Starting</string>
     <string name="recordStatusCardWaitLifted">Its card no longer waits for %1$s</string>
@@ -6937,7 +6941,9 @@
     <string name="recordTagsFailed">Your change to the tags could not be saved.</string>
     <string name="recordTagsNone">No tags</string>
     <string name="recordToldCrewmate">You told the helper: %1$s</string>
+    <string name="recordToldCrewmateNamed">You told the %1$s: %2$s</string>
     <string name="recordToldCrewmateSomething">You told the helper something.</string>
+    <string name="recordToldCrewmateSomethingNamed">You told the %1$s something.</string>
     <string name="recordTryAgain">Try again</string>
     <string name="recordUndated">Undated · %1$s</string>
     <string name="recordUnlinkedBlockedBy">no longer blocked by \"%1$s\"</string>

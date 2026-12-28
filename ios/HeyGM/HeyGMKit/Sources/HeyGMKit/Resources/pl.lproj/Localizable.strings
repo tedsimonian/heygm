@@ -5489,7 +5489,9 @@
 "recordCreated" = "Utworzono zadanie „%1$@”";
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
 "recordCrewmateReplied" = "Odpowiedź pomocnika na karcie „%1$@”: %2$@";
+"recordCrewmateRepliedNamed" = "Na karcie „%2$@” odpowiada %1$@: %3$@";
 "recordCrewmateRepliedUntitled" = "Odpowiedź pomocnika na karcie: %1$@";
+"recordCrewmateRepliedUntitledNamed" = "Na karcie odpowiada %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Jego odpowiedź jest kontynuowana w zadaniu %1$@ „%2$@”";
 "recordDeliveredAnswerNone" = "Jego pomocnik nie zgłosił odpowiedzi";
 "recordDeliveredAnswerReported" = "Jego pomocnik zgłosił odpowiedź";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "Uruchom ponownie";
 "recordStarted" = "%1$@ rozpoczął pracę.";
 "recordStartedCrewmate" = "Pomocnik rozpoczął pracę.";
+"recordStartedCrewmateNamed" = "Pracę zaczyna %1$@.";
 "recordStartedCrewmateOn" = "Pomocnik rozpoczął pracę na modelu %1$@.";
+"recordStartedCrewmateOnNamed" = "Pracę zaczyna %1$@ na modelu %2$@.";
 "recordStartedOn" = "%2$@ rozpoczął pracę na modelu %1$@.";
 "recordStarting" = "Uruchamianie";
 "recordStatusCardWaitLifted" = "Jego karta nie czeka już na zdarzenie: %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "Nie udało się zapisać twojej zmiany etykiet.";
 "recordTagsNone" = "Brak etykiet";
 "recordToldCrewmate" = "Twoja wiadomość do pomocnika: %1$@";
+"recordToldCrewmateNamed" = "Twoja wiadomość, do kogo: %1$@. %2$@";
 "recordToldCrewmateSomething" = "Twoja wiadomość do pomocnika.";
+"recordToldCrewmateSomethingNamed" = "Twoja wiadomość, do kogo: %1$@.";
 "recordTryAgain" = "Spróbuj ponownie";
 "recordUndated" = "Bez daty · %1$@";
 "recordUnlinkedBlockedBy" = "nie jest już zablokowane przez zadanie „%1$@”";

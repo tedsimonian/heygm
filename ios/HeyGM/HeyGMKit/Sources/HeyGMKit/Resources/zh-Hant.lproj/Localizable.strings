@@ -5489,7 +5489,9 @@
 "recordCreated" = "建立了任務「%1$@」";
 "recordCrewmateOnModel" = "%1$@，使用 %2$@";
 "recordCrewmateReplied" = "助手在「%1$@」下回覆：%2$@";
+"recordCrewmateRepliedNamed" = "%1$@在「%2$@」下回覆：%3$@";
 "recordCrewmateRepliedUntitled" = "助手在一張卡片下回覆：%1$@";
+"recordCrewmateRepliedUntitledNamed" = "%1$@在一張卡片下回覆：%2$@";
 "recordDeliveredAnswerCarriesOn" = "它的回答由 %1$@「%2$@」接續";
 "recordDeliveredAnswerNone" = "它的助手沒有回報回答";
 "recordDeliveredAnswerReported" = "它的助手回報了回答";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "重新開始";
 "recordStarted" = "%1$@ 已開始。";
 "recordStartedCrewmate" = "一位助手已開始。";
+"recordStartedCrewmateNamed" = "%1$@已開始。";
 "recordStartedCrewmateOn" = "一位助手已使用 %1$@ 開始。";
+"recordStartedCrewmateOnNamed" = "%1$@已使用 %2$@ 開始。";
 "recordStartedOn" = "%2$@ 已使用 %1$@ 開始。";
 "recordStarting" = "正在啟動";
 "recordStatusCardWaitLifted" = "它的卡片不再等待 %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "無法儲存你對標籤的變更。";
 "recordTagsNone" = "沒有標籤";
 "recordToldCrewmate" = "你告訴助手：%1$@";
+"recordToldCrewmateNamed" = "你告訴%1$@：%2$@";
 "recordToldCrewmateSomething" = "你對助手說了些什麼。";
+"recordToldCrewmateSomethingNamed" = "你對%1$@說了些什麼。";
 "recordTryAgain" = "再試一次";
 "recordUndated" = "無日期 · %1$@";
 "recordUnlinkedBlockedBy" = "不再被「%1$@」擋住";

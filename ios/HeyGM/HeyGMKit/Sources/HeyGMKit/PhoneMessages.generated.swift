@@ -5692,7 +5692,9 @@ public enum PhoneMessages {
     public static func `recordCreated`(`title`: String) -> String { PhoneWords.format("recordCreated", [`title`]) }
     public static func `recordCrewmateOnModel`(`crewmate`: String, `model`: String) -> String { PhoneWords.format("recordCrewmateOnModel", [`crewmate`, `model`]) }
     public static func `recordCrewmateReplied`(`title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateReplied", [`title`, `words`]) }
+    public static func `recordCrewmateRepliedNamed`(`helper`: String, `title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateRepliedNamed", [`helper`, `title`, `words`]) }
     public static func `recordCrewmateRepliedUntitled`(`words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitled", [`words`]) }
+    public static func `recordCrewmateRepliedUntitledNamed`(`helper`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitledNamed", [`helper`, `words`]) }
     public static func `recordDeliveredAnswerCarriesOn`(`key`: String, `title`: String) -> String { PhoneWords.format("recordDeliveredAnswerCarriesOn", [`key`, `title`]) }
     public static func `recordDeliveredAnswerNone`() -> String { PhoneWords.format("recordDeliveredAnswerNone", []) }
     public static func `recordDeliveredAnswerReported`() -> String { PhoneWords.format("recordDeliveredAnswerReported", []) }
@@ -6234,7 +6236,9 @@ public enum PhoneMessages {
     public static func `recordStartAgain`() -> String { PhoneWords.format("recordStartAgain", []) }
     public static func `recordStarted`(`who`: String) -> String { PhoneWords.format("recordStarted", [`who`]) }
     public static func `recordStartedCrewmate`() -> String { PhoneWords.format("recordStartedCrewmate", []) }
+    public static func `recordStartedCrewmateNamed`(`helper`: String) -> String { PhoneWords.format("recordStartedCrewmateNamed", [`helper`]) }
     public static func `recordStartedCrewmateOn`(`model`: String) -> String { PhoneWords.format("recordStartedCrewmateOn", [`model`]) }
+    public static func `recordStartedCrewmateOnNamed`(`helper`: String, `model`: String) -> String { PhoneWords.format("recordStartedCrewmateOnNamed", [`helper`, `model`]) }
     public static func `recordStartedOn`(`model`: String, `who`: String) -> String { PhoneWords.format("recordStartedOn", [`model`, `who`]) }
     public static func `recordStarting`() -> String { PhoneWords.format("recordStarting", []) }
     public static func `recordStatusCardWaitLifted`(`event`: String) -> String { PhoneWords.format("recordStatusCardWaitLifted", [`event`]) }
@@ -6255,7 +6259,9 @@ public enum PhoneMessages {
     public static func `recordTagsFailed`() -> String { PhoneWords.format("recordTagsFailed", []) }
     public static func `recordTagsNone`() -> String { PhoneWords.format("recordTagsNone", []) }
     public static func `recordToldCrewmate`(`words`: String) -> String { PhoneWords.format("recordToldCrewmate", [`words`]) }
+    public static func `recordToldCrewmateNamed`(`helper`: String, `words`: String) -> String { PhoneWords.format("recordToldCrewmateNamed", [`helper`, `words`]) }
     public static func `recordToldCrewmateSomething`() -> String { PhoneWords.format("recordToldCrewmateSomething", []) }
+    public static func `recordToldCrewmateSomethingNamed`(`helper`: String) -> String { PhoneWords.format("recordToldCrewmateSomethingNamed", [`helper`]) }
     public static func `recordTryAgain`() -> String { PhoneWords.format("recordTryAgain", []) }
     public static func `recordUndated`(`summary`: String) -> String { PhoneWords.format("recordUndated", [`summary`]) }
     public static func `recordUnlinkedBlockedBy`(`title`: String) -> String { PhoneWords.format("recordUnlinkedBlockedBy", [`title`]) }
@@ -17017,7 +17023,9 @@ extension PhoneWords {
         "recordCreated": ["title"],
         "recordCrewmateOnModel": ["crewmate", "model"],
         "recordCrewmateReplied": ["title", "words"],
+        "recordCrewmateRepliedNamed": ["helper", "title", "words"],
         "recordCrewmateRepliedUntitled": ["words"],
+        "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
         "recordDeliveredAnswerCarriesOn": ["key", "title"],
         "recordDeliveredAnswerNone": [],
         "recordDeliveredAnswerReported": [],
@@ -17559,7 +17567,9 @@ extension PhoneWords {
         "recordStartAgain": [],
         "recordStarted": ["who"],
         "recordStartedCrewmate": [],
+        "recordStartedCrewmateNamed": ["helper"],
         "recordStartedCrewmateOn": ["model"],
+        "recordStartedCrewmateOnNamed": ["helper", "model"],
         "recordStartedOn": ["model", "who"],
         "recordStarting": [],
         "recordStatusCardWaitLifted": ["event"],
@@ -17580,7 +17590,9 @@ extension PhoneWords {
         "recordTagsFailed": [],
         "recordTagsNone": [],
         "recordToldCrewmate": ["words"],
+        "recordToldCrewmateNamed": ["helper", "words"],
         "recordToldCrewmateSomething": [],
+        "recordToldCrewmateSomethingNamed": ["helper"],
         "recordTryAgain": [],
         "recordUndated": ["summary"],
         "recordUnlinkedBlockedBy": ["title"],

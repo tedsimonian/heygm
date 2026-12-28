@@ -7076,7 +7076,9 @@
     <string name="recordCreated">أُنشئت المهمة «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s باستخدام %2$s</string>
     <string name="recordCrewmateReplied">ردّ المساعد في «%1$s»: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">ردّ %1$s في «%2$s»: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">ردّ المساعد في بطاقة: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">ردّ %1$s في بطاقة: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">تستمر إجابتها في %1$s «%2$s»</string>
     <string name="recordDeliveredAnswerNone">لم يقدّم المساعد إجابة في تقريره</string>
     <string name="recordDeliveredAnswerReported">قدّم المساعد الإجابة في تقريره</string>
@@ -7828,7 +7830,9 @@
     <string name="recordStartAgain">بدء من جديد</string>
     <string name="recordStarted">بدأ %1$s.</string>
     <string name="recordStartedCrewmate">بدأ مساعد.</string>
+    <string name="recordStartedCrewmateNamed">بدأ %1$s.</string>
     <string name="recordStartedCrewmateOn">بدأ مساعد باستخدام %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">بدأ %1$s باستخدام %2$s.</string>
     <string name="recordStartedOn">بدأ %2$s باستخدام %1$s.</string>
     <string name="recordStarting">جارٍ البدء</string>
     <string name="recordStatusCardWaitLifted">لم تعد بطاقتها تنتظر %1$s</string>
@@ -7849,7 +7853,9 @@
     <string name="recordTagsFailed">تعذّر حفظ تغييرك على الوسوم.</string>
     <string name="recordTagsNone">لا وسوم</string>
     <string name="recordToldCrewmate">قلت للمساعد: %1$s</string>
+    <string name="recordToldCrewmateNamed">قلت إلى %1$s: %2$s</string>
     <string name="recordToldCrewmateSomething">قلت شيئًا للمساعد.</string>
+    <string name="recordToldCrewmateSomethingNamed">قلت شيئًا إلى %1$s.</string>
     <string name="recordTryAgain">إعادة المحاولة</string>
     <string name="recordUndated">بلا تاريخ · %1$s</string>
     <string name="recordUnlinkedBlockedBy">لم تعد «%1$s» تعيقها</string>

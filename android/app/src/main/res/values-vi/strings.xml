@@ -6086,7 +6086,9 @@
     <string name="recordCreated">Đã tạo tác vụ “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s trên %2$s</string>
     <string name="recordCrewmateReplied">Trợ thủ đã trả lời trên “%1$s”: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">Trên “%2$s”, %1$s đã trả lời: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">Trợ thủ đã trả lời trên một thẻ: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">Trên một thẻ, %1$s đã trả lời: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Câu trả lời của nó được tiếp nối trong %1$s “%2$s”</string>
     <string name="recordDeliveredAnswerNone">Trợ thủ của nó không báo cáo câu trả lời nào</string>
     <string name="recordDeliveredAnswerReported">Trợ thủ của nó đã báo cáo câu trả lời</string>
@@ -6688,7 +6690,9 @@
     <string name="recordStartAgain">Bắt đầu lại</string>
     <string name="recordStarted">%1$s đã bắt đầu.</string>
     <string name="recordStartedCrewmate">Một trợ thủ đã bắt đầu.</string>
+    <string name="recordStartedCrewmateNamed">Đã bắt đầu: %1$s.</string>
     <string name="recordStartedCrewmateOn">Một trợ thủ đã bắt đầu trên %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">Đã bắt đầu trên %2$s: %1$s.</string>
     <string name="recordStartedOn">%2$s đã bắt đầu trên %1$s.</string>
     <string name="recordStarting">Đang khởi chạy</string>
     <string name="recordStatusCardWaitLifted">Thẻ của nó không còn chờ %1$s</string>
@@ -6709,7 +6713,9 @@
     <string name="recordTagsFailed">Không thể lưu thay đổi đối với các nhãn.</string>
     <string name="recordTagsNone">Chưa gắn nhãn</string>
     <string name="recordToldCrewmate">Bạn đã nói với trợ thủ: %1$s</string>
+    <string name="recordToldCrewmateNamed">Bạn đã nói với %1$s: %2$s</string>
     <string name="recordToldCrewmateSomething">Bạn đã nói gì đó với trợ thủ.</string>
+    <string name="recordToldCrewmateSomethingNamed">Bạn đã nói gì đó với %1$s.</string>
     <string name="recordTryAgain">Thử lại</string>
     <string name="recordUndated">Không ghi ngày · %1$s</string>
     <string name="recordUnlinkedBlockedBy">không còn chờ “%1$s”</string>

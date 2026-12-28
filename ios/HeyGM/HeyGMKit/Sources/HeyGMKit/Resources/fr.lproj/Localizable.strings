@@ -5489,7 +5489,9 @@
 "recordCreated" = "Tâche créée : « %1$@ »";
 "recordCrewmateOnModel" = "%1$@ avec %2$@";
 "recordCrewmateReplied" = "L’assistant a répondu sous « %1$@ » : %2$@";
+"recordCrewmateRepliedNamed" = "Le %1$@ a répondu sous « %2$@ » : %3$@";
 "recordCrewmateRepliedUntitled" = "L’assistant a répondu sous une carte : %1$@";
+"recordCrewmateRepliedUntitledNamed" = "Le %1$@ a répondu sous une carte : %2$@";
 "recordDeliveredAnswerCarriesOn" = "Sa réponse se poursuit dans %1$@ « %2$@ »";
 "recordDeliveredAnswerNone" = "Son assistant n’a rapporté aucune réponse";
 "recordDeliveredAnswerReported" = "Son assistant a rapporté la réponse";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "Redémarrer";
 "recordStarted" = "%1$@ a démarré.";
 "recordStartedCrewmate" = "Un assistant a démarré.";
+"recordStartedCrewmateNamed" = "Le %1$@ a démarré.";
 "recordStartedCrewmateOn" = "Un assistant a démarré avec %1$@.";
+"recordStartedCrewmateOnNamed" = "Le %1$@ a démarré avec %2$@.";
 "recordStartedOn" = "%2$@ a démarré avec %1$@.";
 "recordStarting" = "Démarrage";
 "recordStatusCardWaitLifted" = "Sa carte n’attend plus %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "Votre modification des étiquettes n’a pas pu être enregistrée.";
 "recordTagsNone" = "Aucune étiquette";
 "recordToldCrewmate" = "Vous avez dit à l’assistant : %1$@";
+"recordToldCrewmateNamed" = "Vous avez dit au %1$@ : %2$@";
 "recordToldCrewmateSomething" = "Vous avez dit quelque chose à l’assistant.";
+"recordToldCrewmateSomethingNamed" = "Vous avez dit quelque chose au %1$@.";
 "recordTryAgain" = "Réessayer";
 "recordUndated" = "Sans date · %1$@";
 "recordUnlinkedBlockedBy" = "n’est plus bloquée par « %1$@ »";

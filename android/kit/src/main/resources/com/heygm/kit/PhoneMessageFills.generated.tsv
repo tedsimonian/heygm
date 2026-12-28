@@ -5686,7 +5686,9 @@ recordContinue
 recordCreated	title	
 recordCrewmateOnModel	crewmate,model	
 recordCrewmateReplied	title,words	
+recordCrewmateRepliedNamed	helper,title,words	
 recordCrewmateRepliedUntitled	words	
+recordCrewmateRepliedUntitledNamed	helper,words	
 recordDeliveredAnswerCarriesOn	key,title	
 recordDeliveredAnswerNone		
 recordDeliveredAnswerReported		
@@ -6228,7 +6230,9 @@ recordStart
 recordStartAgain		
 recordStarted	who	
 recordStartedCrewmate		
+recordStartedCrewmateNamed	helper	
 recordStartedCrewmateOn	model	
+recordStartedCrewmateOnNamed	helper,model	
 recordStartedOn	model,who	
 recordStarting		
 recordStatusCardWaitLifted	event	
@@ -6249,7 +6253,9 @@ recordTagsEdit
 recordTagsFailed		
 recordTagsNone		
 recordToldCrewmate	words	
+recordToldCrewmateNamed	helper,words	
 recordToldCrewmateSomething		
+recordToldCrewmateSomethingNamed	helper	
 recordTryAgain		
 recordUndated	summary	
 recordUnlinkedBlockedBy	title	

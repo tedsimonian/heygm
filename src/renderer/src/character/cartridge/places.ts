@@ -1,5 +1,5 @@
 import type { TaskView } from "@shared/tasks";
-import { type WorkArea, workAreaOf } from "@shared/workAreas";
+import { type WorkArea, workAreaOfTask } from "@shared/workAreas";
 import type { Stand } from "./layout";
 
 // The kinds of job that have a place on the table, what says a task's kind,
@@ -11,19 +11,9 @@ export type JobPlace = WorkArea;
 /** What of a task says which kind of job it is. */
 export type PlacedTask = Pick<TaskView, "tags" | "reviewOf" | "area">;
 
-/**
- * The kind of job a task names: the first of its tags that names one, by the
- * tag's exact word, since a tag is the person's own say. A check of another
- * task's work is a test. Other work stands at the area the GM filed it under,
- * and a task with none, or with one this build does not know, names no kind.
- */
-export function namedPlaceOf(task: PlacedTask | undefined): JobPlace | undefined {
-  for (const tag of task?.tags ?? []) {
-    const place = workAreaOf(tag.name);
-    if (place) return place;
-  }
-  return task?.reviewOf ? "tests" : workAreaOf(task?.area);
-}
+/** The kind of job a task names (`workAreaOfTask`), or undefined while it names none. */
+export const namedPlaceOf = (task: PlacedTask | undefined): JobPlace | undefined =>
+  workAreaOfTask(task);
 
 /** Where a task's cartridge stands: its kind of job, and Code for one that names none. */
 export const jobPlaceOf = (task: PlacedTask | undefined): JobPlace => namedPlaceOf(task) ?? "code";
