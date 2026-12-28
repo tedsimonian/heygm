@@ -7,7 +7,6 @@ import type { CartridgeLook } from "./table";
 // a picture the caller holds, so the home stage (./CartridgeGm.tsx, ./paint.ts)
 // and the first-run cards (../stage/cardStage.ts) show the same ones.
 
-
 /** The console with its face, its top left corner at 0, 0. `t` is in seconds. */
 export function drawConsole(
   ctx: CanvasRenderingContext2D,
