@@ -74,6 +74,7 @@ export const REQUEST_COPY = {
   "inf:game:play": { fallback: m.gamePlayFailed(), prefix: "" },
   "inf:game:fresh-choices": { fallback: m.gameFreshFailed(), prefix: "" },
   "inf:game:look": { fallback: m.gameLookFailed(), prefix: "" },
+  "inf:game:look-art": { fallback: m.gameLookFailed(), prefix: "" },
   "inf:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },
   "inf:game:editors": { fallback: m.editorLoadFailed(), prefix: "" },
   "inf:game:editor": { fallback: m.editorLoadFailed(), prefix: "" },
