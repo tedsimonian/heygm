@@ -9,6 +9,8 @@ import {
   eventWaitRefusal,
   mergedNeedRefusal,
   missingKindRefusal,
+  missingPartAreaRefusal,
+  partRepoId,
   planChainRefusal,
   type StartedPlan,
   splitPlanDeclaration,
@@ -113,7 +115,8 @@ export function refuseStepsWithoutMoment(
  * card goes up: parts on a task that is no answer, a chain with a cycle or
  * an unresolved reference, a step's `when` on a card that is no plan's, a
  * part that names no kind
- * (`missingKindRefusal`), a review or a merged need on an answer part
+ * (`missingKindRefusal`), a part of a game that names no area
+ * (`missingPartAreaRefusal`), a review or a merged need on an answer part
  * (`answerPartRefusal`), a merged need that does not say why
  * (`mergedNeedRefusal`), a part waiting for an outside event Automation
  * cannot watch, or careful review asked in the card's own words where the
@@ -123,7 +126,7 @@ export function refuseStepsWithoutMoment(
  */
 
 export function checkPlanDeclaration(
-  { tasks, repos }: PlanStartHost["options"],
+  { tasks, repos, gameNotebook }: PlanStartHost["options"],
   taskId: string,
   isAnswer: boolean,
   input: {
@@ -193,6 +196,12 @@ export function checkPlanDeclaration(
   if (careful) throw new CardRefusedError(`Card refused: ${careful}`, "shape", careful);
   const unsaid =
     missingKindRefusal(input.planParts) ??
+    (olderComputer
+      ? undefined
+      : missingPartAreaRefusal(input.planParts, (part) => {
+          const repoId = partRepoId(repos, part, tasks.get(taskId)?.repoId ?? undefined);
+          return !!repoId && !!gameNotebook?.isGame(repoId);
+        })) ??
     answerPartRefusal(input.planParts, input.planParts) ??
     mergedNeedRefusal(input.planParts);
   if (unsaid) throw new CardRefusedError(`Card refused: ${unsaid}`, "shape", unsaid);

@@ -313,9 +313,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ongoing: Type.Optional(Type.Boolean({ description: "As spawn_crewmate shape.ongoing." })),
       intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
       kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
-      area: Type.Optional(
-        stringEnum(WORK_AREA_IDS, { description: "As spawn_crewmate's shape.area." }),
-      ),
+      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: "As spawn_crewmate's area." })),
       basis: Type.Optional(Type.String({ description: "As spawn_crewmate's shape.basis." })),
       placement_requirements: Type.Optional(
         described(

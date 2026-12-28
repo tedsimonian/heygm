@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import type { TaskView } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import { card, DECIDE } from "../storeTestKit";
-import { helpersOf, studioCards, workList } from "./studioCount";
+import { finishedFacts, helpersOf, studioCards, workList } from "./studioCount";
 
 const task = (id: string, facts: object = {}) =>
   ({ id, kind: "work", status: "open", tags: [], ...facts }) as unknown as TaskView;
@@ -25,6 +25,59 @@ describe("the three facts", () => {
 
   it("holds no news while news comes forward by itself", () => {
     expect(studioCards(cards, false).news).toEqual([]);
+  });
+});
+
+describe("what Finished counts", () => {
+  const seen = { before: 10, opened: ["read"] };
+  const note = (id: string, taskId: string, createdAt: number) =>
+    card({ id, status: "ready", createdAt, projects: [{ projectId: "p", key: "G-1", taskId }] });
+  const going = task("coin", { status: "active", activity: "running" });
+  const coin = task("coin", { status: "done", closedAt: 50 });
+  const named = (facts: ReturnType<typeof finishedFacts>) => ({
+    finished: facts.finished.map((each) => (each.card ?? each.task).id),
+    earlier: facts.earlier.map((each) => each.id),
+    underway: facts.underway.map((each) => each.id),
+  });
+
+  it("holds no note about work that still goes on", () => {
+    expect(named(finishedFacts([note("on it", "coin", 20)], [going], seen))).toEqual({
+      finished: [],
+      earlier: [],
+      underway: ["on it"],
+    });
+  });
+
+  it("keeps a helper's own report, though the helper still works", () => {
+    const report = card({ id: "report", status: "ready", author: "crewmate", taskId: "coin" });
+    expect(named(finishedFacts([report], [going], seen)).finished).toEqual(["report"]);
+  });
+
+  it("counts the work once it ended, and not the note from before", () => {
+    expect(named(finishedFacts([note("on it", "coin", 20)], [coin], seen))).toEqual({
+      finished: ["coin"],
+      earlier: ["on it"],
+      underway: [],
+    });
+  });
+
+  it("counts work once when a card tells how it ended", () => {
+    const report = card({ id: "report", status: "ready", author: "crewmate", taskId: "coin" });
+    expect(named(finishedFacts([report], [coin], seen)).finished).toEqual(["report"]);
+    expect(named(finishedFacts([note("done", "coin", 60)], [coin], seen)).finished).toEqual([
+      "done",
+    ]);
+  });
+
+  it("leaves out what was opened or cleared, parts, and work that is not in the game", () => {
+    const tasks = [
+      task("read", { status: "done", closedAt: 50 }),
+      task("old", { status: "done", closedAt: 9 }),
+      task("part", { status: "done", closedAt: 50, parentId: "coin" }),
+      task("outside", { status: "done", closedAt: 50, delivery: { unjoined: "waiting" } }),
+      task("dropped", { status: "dropped", closedAt: 50 }),
+    ];
+    expect(finishedFacts([], tasks, seen).finished).toEqual([]);
   });
 });
 

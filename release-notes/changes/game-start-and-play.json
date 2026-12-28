@@ -43,6 +43,18 @@
         "origin": "change"
       },
       "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
+    },
+    {
+      "id": "brought-game-is-saved",
+      "kind": "fix",
+      "title": "A game folder you bring in gets a history",
+      "body": "When you start from a game folder that has no history, HeyGM now saves all its files first. So a helper sees the whole game, and Add it to the game works. Keys, passwords, files over 100 MB and what your engine makes again by itself are left out.",
+      "area": "other",
+      "noPicture": "Nothing on the screen changes.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
     }
   ],
   "exclusions": []

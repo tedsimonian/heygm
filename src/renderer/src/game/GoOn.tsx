@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useCardUp } from "../app/LastTurn";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
+import { useOverflowTitle } from "../design/core/overflowTitle";
 import { isView } from "../devices/viewWords";
 import {
   currentGame,
@@ -49,16 +50,20 @@ export function GoOn() {
   // What there is to play changes with the work.
   // biome-ignore lint/correctness/useExhaustiveDependencies: each change of the work reads the games again.
   useEffect(() => void readGames(), [news]);
+  const last = currentGame(games ?? [], game);
+  const words =
+    last &&
+    (last.step ? m.gameGoOnWith({ name: last.name, step: STEP_WORDS[last.step]() }) : last.name);
+  const cut = useOverflowTitle(words);
   if (!games || cardUp || gate) return null;
-  const last = currentGame(games, game);
   return (
     <div className="fm-go-on" data-game-go-on="">
       {last ? (
         <>
-          <Button onClick={openGamePath}>
-            {last.step
-              ? m.gameGoOnWith({ name: last.name, step: STEP_WORDS[last.step]() })
-              : last.name}
+          <Button onClick={openGamePath} style={{ minWidth: 0, flexShrink: 1 }}>
+            <span ref={cut.ref} title={cut.title} className="fm-go-on-words">
+              {words}
+            </span>
           </Button>
           {last.playable && !view && (
             <Button
@@ -77,8 +82,8 @@ export function GoOn() {
               {m.gamePlayShort()}
             </Button>
           )}
-          <Button variant="ghost" onClick={startAnother}>
-            {m.gameAnother()}
+          <Button variant="secondary" onClick={startAnother}>
+            {m.gameNew()}
           </Button>
         </>
       ) : (

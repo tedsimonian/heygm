@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>настройки · %1$ld значение</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>few</key>
-      <string>настройки · %1$ld значения</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>many</key>
-      <string>настройки · %1$ld значений</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
       <key>other</key>
-      <string>настройки · %1$ld значения</string>
+      <string>ваш выбор на данный момент · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

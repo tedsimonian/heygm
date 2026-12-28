@@ -271,6 +271,7 @@
   "recordHelperLocalCare": "Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.",
   "recordHitProblem": "auf ein Problem gestoßen: {error}",
   "recordInterruptRequested": "Unterbrechung angefordert",
+  "recordJoinedBy": "Diese Änderungen sind jetzt im Spiel. „{title}“ hat sie hinzugefügt.",
   "recordKnowledgeUsedNote": "Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.",
   "recordLabelKnowledgeUsed": "Genutztes Wissen",
   "recordLabelLiveValidation": "Live-Prüfung",

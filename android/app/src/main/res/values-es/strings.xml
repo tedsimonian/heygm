@@ -1141,6 +1141,7 @@
         <item quantity="many">%1$s confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</item>
         <item quantity="other">%1$s confirmaciones no acreditan a nadie: su dirección de autor o de confirmación no pertenece a ninguna persona</item>
     </plurals>
+    <string name="cardCostClosedTask">La tarea cerrada “%3$s” y el trabajo que surgió de ella han gastado unos %2$s y han superado su límite de %1$s.</string>
     <string name="cardCreditsKeepWaiting">Seguir esperando</string>
     <string name="cardCrewRefusedHeld">No empieza trabajo nuevo de los ayudantes en esta cuenta, y el que ya está en ella espera, hasta que la reanudes. Pausar o quitar la cuenta sigue en Ajustes.</string>
     <string name="cardCrewRefusedKeep">Mantenerla retenida</string>
@@ -1294,6 +1295,8 @@
     <string name="cardMoveBackTitle">¿Devolver a tu GM a %1$s?</string>
     <string name="cardNewChoices">Otras opciones</string>
     <string name="cardNewChoicesConfirm">Esta tarjeta se cierra. Tu GM piensa otras opciones y te vuelve a preguntar.</string>
+    <string name="cardNoLimitConfirm">Entonces gastará sin detenerse a preguntarte.</string>
+    <string name="cardNoLimitConfirmYes">Quitar el límite</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -1342,7 +1345,7 @@
     <string name="cardPagesAdd">Añadir algo</string>
     <string name="cardPagesAll">Tus respuestas</string>
     <string name="cardPagesAllWhy">Pulsa una para cambiarla.</string>
-    <string name="cardPagesHelpAsk">Ayúdame a elegir en «%1$s». Dime qué haría cada opción en mi juego y cuál elegirías tú.</string>
+    <string name="cardPagesHelpAsk">Ayúdame a elegir en «%1$s». Dime qué haría cada opción en mi juego y cuál elegirías tú. Responde primero con palabras y cambia un dibujo solo después.</string>
     <string name="cardPagesHelpSent">He preguntado. La respuesta llegará a esta tarjeta. Mientras tanto puedes seguir.</string>
     <string name="cardPagesHideHelp">Ocultar la ayuda</string>
     <string name="cardPagesNewAsk">Ninguna de las opciones de «%1$s» me sirve. Muéstrame otras para esta pregunta y conserva mis demás respuestas.</string>
@@ -1744,9 +1747,9 @@
     <string name="cardThreadSettingAsProposed">según lo propuesto</string>
     <string name="cardThreadSettingChanged">cambiado</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">ajustes · %1$s valor</item>
-        <item quantity="many">ajustes · %1$s de valores</item>
-        <item quantity="other">ajustes · %1$s valores</item>
+        <item quantity="one">lo que elegiste hasta ahora · %1$s</item>
+        <item quantity="many">lo que elegiste hasta ahora · %1$s</item>
+        <item quantity="other">lo que elegiste hasta ahora · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados con tu respuesta a las %1$s</string>
@@ -3267,6 +3270,7 @@
     <string name="gameFilesTooBig">Más de 50 MB, así que no lo añadí: %1$s. Tus otros archivos siguen aquí.</string>
     <string name="gameFilesWhere">Dónde están las notas de tu juego</string>
     <string name="gameFirstVersionTask">Primera versión de %1$s</string>
+    <string name="gameFirstWait">Primero dibujo unas preguntas para ti, y eso puede tardar 10 minutos. Después de tus respuestas construyo el juego.</string>
     <string name="gameFolderRefused">No puedo escribir en %1$s porque es un enlace o un archivo. Cámbiale el nombre e inténtalo de nuevo.</string>
     <string name="gameFoundAdds">Añado una carpeta llamada «game» para nuestras notas y guardo un historial si tu proyecto no tiene. Tus archivos se quedan como están.</string>
     <string name="gameFoundEngine">Usa %1$s.</string>
@@ -3368,11 +3372,14 @@
     <string name="gameMemorySuggest">Sugerir lo que elegiste antes</string>
     <string name="gameMemoryTitle">Lo que recuerdo para tus próximos juegos</string>
     <string name="gameMemoryUnreadable">No pude leer lo que recuerdo de tus juegos, así que no cambié nada.</string>
+    <string name="gameMine">Mis juegos</string>
     <string name="gameMultiplayerNote">Jugar en línea con otras personas es mucho más difícil de construir. Para un primer juego, empieza en solitario o en una sola pantalla.</string>
     <string name="gameMyPick">Mi elección</string>
+    <string name="gameNameChange">Cambiar el nombre</string>
     <string name="gameNameDefault">Mi juego</string>
     <string name="gameNameLabel">Nombre de tu juego</string>
     <string name="gameNameSave">Guardar el nombre</string>
+    <string name="gameNew">Juego nuevo</string>
     <string name="gameNewTitle">¿Qué juego hacemos?</string>
     <string name="gameNextPart">Construir la siguiente parte</string>
     <string name="gameNotFunAsk">Preguntar a mi GM qué arreglar</string>
@@ -3457,6 +3464,7 @@
     <string name="gamePlatformsWhy">No elijas nada si aún no lo sabes. Un enlace web es lo más fácil de compartir.</string>
     <string name="gamePlay">Jugar a tu juego</string>
     <string name="gamePlayAgain">Jugar otra vez</string>
+    <string name="gamePlayBefore">Un ayudante todavía lo está cambiando. Este es el juego de antes.</string>
     <string name="gamePlayFailed">Tu juego no se abrió. Pide a tu GM que arregle cómo arranca.</string>
     <string name="gamePlayNamed">Jugar a %1$s</string>
     <string name="gamePlayNothing">Todavía no hay nada que jugar</string>
@@ -6574,6 +6582,7 @@
     <string name="recordHelperLocalCare">La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.</string>
     <string name="recordHitProblem">encontró un problema: %1$s</string>
     <string name="recordInterruptRequested">interrupción solicitada</string>
+    <string name="recordJoinedBy">Estos cambios ya están en el juego. Los añadió «%1$s».</string>
     <string name="recordKnowledgeUsedNote">En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.</string>
     <string name="recordLabelKnowledgeUsed">Conocimiento usado</string>
     <string name="recordLabelLiveValidation">Validación en vivo</string>

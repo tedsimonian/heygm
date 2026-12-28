@@ -1490,11 +1490,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>réglages · %1$ld valeur</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
       <key>many</key>
-      <string>réglages · %1$ld valeurs</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
       <key>other</key>
-      <string>réglages · %1$ld valeurs</string>
+      <string>vos choix jusqu’ici · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

@@ -15,6 +15,18 @@
       "provenance": {
         "origin": "change"
       }
+    },
+    {
+      "id": "my-games-stays-open",
+      "kind": "fix",
+      "title": "My games stays open when you press it early",
+      "body": "When you pressed My games while your game was still loading, the path could jump back to that game. Now the list stays open.",
+      "area": "other",
+      "noPicture": "The list looks the same.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about games."
     }
   ],
   "exclusions": []

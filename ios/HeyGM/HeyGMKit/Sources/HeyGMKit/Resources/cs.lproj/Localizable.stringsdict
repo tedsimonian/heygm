@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>nastavení · %1$ld hodnota</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>few</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>many</key>
-      <string>nastavení · %1$ld hodnoty</string>
+      <string>tvé dosavadní volby · %1$ld</string>
       <key>other</key>
-      <string>nastavení · %1$ld hodnot</string>
+      <string>tvé dosavadní volby · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

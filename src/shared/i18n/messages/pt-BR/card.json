@@ -339,6 +339,7 @@
     "many": "{count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa",
     "other": "{count} commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa"
   },
+  "cardCostClosedTask": "A tarefa fechada “{task}” e o trabalho que veio dela gastaram cerca de {spent}, acima do limite de {limit}.",
   "cardCreditsKeepWaiting": "Continuar esperando",
   "cardCrewRefusedHeld": "Nenhum trabalho novo dos ajudantes começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.",
   "cardCrewRefusedKeep": "Manter retida",
@@ -500,6 +501,8 @@
   "cardMoveBackTitle": "Trazer seu GM de volta para {provider}?",
   "cardNewChoices": "Outras opções",
   "cardNewChoicesConfirm": "Este cartão se fecha. Seu GM pensa em outras opções e pergunta de novo.",
+  "cardNoLimitConfirm": "Ela passará a gastar sem parar para perguntar a você.",
+  "cardNoLimitConfirmYes": "Remover o limite",
   "cardNoteAnnotate": "Anotar",
   "cardNoteCancel": "Cancelar",
   "cardNoteCommentLabel": "Comentar esta parte",
@@ -550,7 +553,7 @@
   "cardPagesAdd": "Acrescentar algo",
   "cardPagesAll": "Suas respostas",
   "cardPagesAllWhy": "Pressione uma para mudar.",
-  "cardPagesHelpAsk": "Ajude-me a escolher em “{question}”. Diga o que cada opção faria com o meu jogo e qual você escolheria.",
+  "cardPagesHelpAsk": "Ajude-me a escolher em “{question}”. Diga o que cada opção faria com o meu jogo e qual você escolheria. Responda primeiro com palavras e só depois mude um desenho.",
   "cardPagesHelpSent": "Perguntei. A resposta chega neste cartão. Enquanto isso, você pode continuar.",
   "cardPagesHideHelp": "Ocultar ajuda",
   "cardPagesNewAsk": "Nenhuma das opções de “{question}” serve. Mostre outras para esta pergunta e mantenha minhas outras respostas.",
@@ -974,9 +977,9 @@
   "cardThreadSettingChanged": "alterado",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "one": "ajustes · {count} valor",
-    "many": "ajustes · {count} valores",
-    "other": "ajustes · {count} valores"
+    "one": "suas escolhas até agora · {count}",
+    "many": "suas escolhas até agora · {count}",
+    "other": "suas escolhas até agora · {count}"
   },
   "cardThreadSettingsNote": "Enviado ao autor como contexto. Uma resposta nunca aprova a construção.",
   "cardThreadSettingsSent": "Ajustes enviados com sua resposta às {time}",
