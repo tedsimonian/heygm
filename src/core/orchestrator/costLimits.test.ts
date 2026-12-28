@@ -255,20 +255,25 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
-  // A plan closes once it is approved, and its rounds are created under it
-  // afterwards: together they passed a limit neither passed alone.
-  describe("a closed plan and its rounds", () => {
+  // A plan closes once it is approved, and its rounds are created afterwards,
+  // under it or beside it on its basis, as the first mate files them: together
+  // they passed a limit neither passed alone.
+  describe.each(["under it", "on its basis"] as const)("a closed plan and rounds %s", (where) => {
     /** An approved plan that spent `planCost` and closed, then its first round, at work. */
     async function closedPlan(planCost: number) {
       const h = costSetup();
-      const add = (id: string, title: string, parentId?: string) =>
+      const add = (id: string, title: string, plan?: string) =>
         h.tasks.create({
           id,
           kind: "work",
           title,
           prompt: "",
           repoId: null,
-          ...(parentId ? { parentId } : {}),
+          ...(plan && where === "under it" ? { parentId: plan } : {}),
+          // The key a reference may name it by, as the first mate writes it.
+          ...(plan && where === "on its basis"
+            ? { shape: { kind: "implement", basis: plan } }
+            : {}),
           status: "open",
           actor: "host",
         });
@@ -281,7 +286,7 @@ describe("CostLimits", () => {
       await spend("plan", planCost);
       h.tasks.close("plan", {
         status: "done",
-        reason: "finished",
+        reason: "answered",
         actor: "host",
         text: "approved",
       });

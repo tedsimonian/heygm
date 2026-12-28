@@ -461,7 +461,7 @@ INF-6217's plan added Cost per task, which is one line until a week of the perio
 
 A task, and everything under it, that passes its cost limit stops at a safe point and asks the captain before it spends more (INF-3112's plan, built by INF-3131).
 The limit is an amount in the same estimated dollars the ledger keeps, or no limit, and it is a ceiling, never a forecast.
-The first explicit answer wins, read live: the task itself, the nearest task above it, its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
+The first explicit answer wins, read live: the task itself, the nearest task above it (`CostLimitStore.line`), its project, then the app (`CostLimitStore.taskLimit` and `effectiveCostLimit`).
 A raised amount or No limit on a task covers its parts unless a part has its own answer.
 The app's own limit starts at $50, the captain's choice drawn from their own ledger, and lives in Settings → Intelligence (`CostLimitRow.tsx`), whose row also says how many of the task families that spent anything in the last 30 days would have asked under it (`CostLimitStore.recent`, counted in the record process: "Off the main thread").
 Settings → Projects adds Cost limit to the Tasks group of each repository's settings on its project's page: Follow app, Own amount or No limit, saved through `project-settings` as `costLimit` (`null`, `{ usd }`, or `{ none: true }`).
@@ -480,9 +480,16 @@ An open record refreshes after model responses (including a part's), project con
 | The crossing, the card and its answers | `CostLimits` (`src/core/orchestrator/costLimits.ts`) |
 
 - What a task spends is its own ledger records and those of every task under it, its parts, pieces and review included (`CostLimitStore.familySpend`); the first mate's own conversation counts against no task.
+  An answer the captain accepted, such as a plan, also counts the work built on it: the first mate files a plan's rounds beside the plan with the plan as their `basis`, not under it.
+  That is a `basis` reference naming a task closed as `answered`,
+  read by id or key in one owner (`COUNTS_UNDER_ANSWER`,
+  `src/core/storage/costLimitStore.ts`);
+  work built on merged work starts a budget of its own.
+  A task built on an answer and filed under another task counts for both.
 - After each model response is recorded, `CostLimits.recorded` walks from the outermost task down and holds the first whose family spend reached its limit.
   A closed task counts too, such as a plan closed once it was approved, so its rounds share one limit with it.
-  A closed task takes no answer, so the outermost open task under it is held in its place, and the card names the closed one.
+  A round that starts when its plan alone passed the limit is held at its first priced response.
+  A closed task takes no answer, so the outermost open task it counts is held in its place, and the card names the closed one.
   Allow more, or an amount in the captain's words, then sets the closed task's limit, so the next round asks only past the new one; No limit covers the held task alone.
   A task whose limit is no limit, or whose captain's words passed the `cost-limit` hold (`docs/delivery-rigor.md`, "The holds"), is skipped.
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "cost-limit-counts-rounds-beside-plan",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "The cost limit counts every round built from a plan",
+      "body": "When the GM builds a round from a plan you approved, the plan's cost and the round's cost now count together. Before, the round started with a full limit of its own, so a $0.50 limit let a plan and its round spend about $2.",
+      "noPicture": "The card and its buttons look the same; it comes sooner and names the plan.",
+      "noDocsSite": "The limit already reads as covering a task and everything under it.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
