@@ -90,13 +90,6 @@ jobs:
       # Opened the way a person opens it: from the disk image when there is one.
       - name: Install the app and open it
         run: scripts/check-mac-app.sh dist "$RUNNER_TEMP/mac-check"
-      - name: Pictures in the log (removed before merge)
-        if: ${{ !cancelled() }}
-        run: |
-          for p in "$RUNNER_TEMP"/mac-check/*.png; do
-            sips -s format jpeg -s formatOptions 60 -Z 1300 "$p" --out /tmp/p.jpg >/dev/null
-            echo "PIC $(basename "$p")"; base64 -b 4000 -i /tmp/p.jpg; echo "ENDPIC"
-          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
