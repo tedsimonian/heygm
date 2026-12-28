@@ -179,6 +179,12 @@ button[data-story-shot]:focus-visible {
   padding: var(--space-3) 0;
   background: var(--bg-0);
 }
+/* A low window, or big letters, has no room for it over the words. */
+@media (max-height: 640px) {
+  [data-story-fields] ~ [data-story-acts] {
+    position: static;
+  }
+}
 [data-story-panel] {
   display: grid;
   gap: var(--space-3);

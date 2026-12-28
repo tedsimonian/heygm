@@ -19,6 +19,7 @@ export function smallChangeTask(words: string): {
     intent: { goal: words, userWords: words },
     shape: {
       kind: "implement",
+      area: "code",
       // i18n-exempt: served to a model, not shown to a person
       skipped_plan_because: "The person asked for one small change in their own words.",
     },

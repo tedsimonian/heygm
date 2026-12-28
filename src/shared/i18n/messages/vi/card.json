@@ -303,6 +303,7 @@
     "plural": "count",
     "other": "{count} commit không ghi công cho ai: địa chỉ tác giả hoặc người commit không thuộc về người nào"
   },
+  "cardCostClosedTask": "Tác vụ đã đóng “{task}” và phần việc sinh ra từ nó đã tiêu khoảng {spent}, vượt giới hạn {limit}.",
   "cardCreditsKeepWaiting": "Tiếp tục chờ",
   "cardCrewRefusedHeld": "Không có công việc mới nào của các trợ thủ bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.",
   "cardCrewRefusedKeep": "Tiếp tục giữ lại",
@@ -448,6 +449,8 @@
   "cardMoveBackTitle": "Chuyển GM của bạn trở lại {provider}?",
   "cardNewChoices": "Lựa chọn khác",
   "cardNewChoicesConfirm": "Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.",
+  "cardNoLimitConfirm": "Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.",
+  "cardNoLimitConfirmYes": "Bỏ giới hạn",
   "cardNoteAnnotate": "Ghi chú",
   "cardNoteCancel": "Hủy",
   "cardNoteCommentLabel": "Nhận xét về phần này",
@@ -494,7 +497,7 @@
   "cardPagesAdd": "Thêm điều gì đó",
   "cardPagesAll": "Câu trả lời của bạn",
   "cardPagesAllWhy": "Nhấn vào một câu để đổi.",
-  "cardPagesHelpAsk": "Giúp tôi chọn cho “{question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.",
+  "cardPagesHelpAsk": "Giúp tôi chọn cho “{question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.",
   "cardPagesHelpSent": "Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.",
   "cardPagesHideHelp": "Ẩn trợ giúp",
   "cardPagesNewAsk": "Không lựa chọn nào cho “{question}” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.",
@@ -876,7 +879,7 @@
   "cardThreadSettingChanged": "đã thay đổi",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "cài đặt · {count} giá trị"
+    "other": "lựa chọn của bạn đến giờ · {count}"
   },
   "cardThreadSettingsNote": "Được gửi cho tác giả làm ngữ cảnh. Một phản hồi không bao giờ tự động duyệt việc xây dựng.",
   "cardThreadSettingsSent": "Cài đặt đã gửi kèm phản hồi của bạn lúc {time}",

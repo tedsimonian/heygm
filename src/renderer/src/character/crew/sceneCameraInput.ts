@@ -33,6 +33,8 @@ const GLIDE_MS = 180;
 const STEP = 1.4;
 /** A wheel's step is at least this many px; a trackpad's pinch comes in smaller ones. */
 const NOTCH = 40;
+/** How much one px of the wheel zooms: a mouse's step of 100 px comes about a sixth closer. */
+const WHEEL = 0.0015;
 
 export function followSceneCamera(input: CameraInput): SceneCamera & { stop: () => void } {
   const scope = new AbortController();
@@ -135,9 +137,9 @@ export function followSceneCamera(input: CameraInput): SceneCamera & { stop: () 
       e.preventDefault();
       if (e.shiftKey && e.deltaX === 0) pan(-down, 0);
       else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pan(-e.deltaX * pixels, 0);
-      else if (Math.abs(down) >= NOTCH) zoomStep(Math.exp(-down * 0.0025), at);
+      else if (Math.abs(down) >= NOTCH) zoomStep(Math.exp(-down * WHEEL), at);
       // A pinch arrives as small steps with Ctrl held, and follows the fingers.
-      else zoom(Math.exp(-down * (e.ctrlKey ? 0.01 : 0.0025)), at);
+      else zoom(Math.exp(-down * (e.ctrlKey ? 0.01 : WHEEL)), at);
     },
     { signal, passive: false, capture: true },
   );

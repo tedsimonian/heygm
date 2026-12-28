@@ -37,4 +37,4 @@ export function workAreaOf(saved: string | undefined): WorkArea | undefined {
 
 /** What the GM reads where it names a task's area. */
 // i18n-exempt: served to the first mate in English
-export const WORK_AREA_RULE = `On every task of a game, the area of most of its work: ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
+export const WORK_AREA_RULE = `Required on every task of a game: the area most of its work belongs to, one of ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;

@@ -261,6 +261,7 @@
   "recordHelperLocalCare": "ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。",
   "recordHitProblem": "問題が発生しました：{error}",
   "recordInterruptRequested": "中断を要求",
+  "recordJoinedBy": "この変更はもうゲームに入っています。「{title}」が追加しました。",
   "recordKnowledgeUsedNote": "この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。",
   "recordLabelKnowledgeUsed": "使用したナレッジ",
   "recordLabelLiveValidation": "実地検証",

@@ -34,6 +34,8 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   `tests` or `release`,
   in any case) stands there and a review stands at Tests.
   Every other task stands at its work area (`src/shared/workAreas.ts`): the one the GM named as it filed the task or its plan's part.
+  In a game a filing with no area is refused with the areas to pick from (`src/core/orchestrator/namedArea.ts`), since a model leaves an optional fact out.
+  A game's first version and a small change, which the app files itself, stand at Code.
   Work filed under a task, or found by a helper at work on one, takes that task's area when it names none, and work with no area stands at Code.
   The area only places the cartridge; it changes nothing about how the work runs.
 - **What it looks like**: the shell's color says the strength of the model it runs on; the light round it says working, waiting, checking or asking.

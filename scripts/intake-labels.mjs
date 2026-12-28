@@ -6,8 +6,7 @@
  * crew's updates that the Careful review check and the failed-check note
  * share.
  *
- * The workflows that run this (contributor-agreement.yml,
- * careful-review-check.yml, failed-checks.yml) check out only this project's
+ * The workflows that run this (careful-review-check.yml, failed-checks.yml) check out only this project's
  * own copy of this file, never the pull request's code.
  */
 

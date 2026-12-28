@@ -60,6 +60,7 @@ export function firstVersionTask(game: { name: string; folder: string; genre?: G
       ],
     },
     shape: {
+      area: "code",
       // i18n-exempt: served to a crewmate model, not shown to a person
       skipped_plan_because:
         "The person's saved answers and their replies to the questions are the plan.",

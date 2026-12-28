@@ -225,16 +225,27 @@ const STATE_WORDS = {
   next: m.gameWorkNext,
 };
 
-/** The real work on the game, each piece opened by its own button. */
-function WorkRows({ work }: { work: readonly GameWork[] }) {
-  return work.map(({ task, state }) => (
-    <li key={task.id} className="fm-game-todo" data-tone={TONES[state]} data-game-work={state}>
-      <Lamp tone={TONES[state]} />
+/** The real work on the game, each piece opened by its own button. `wait` says what a running one does. */
+function WorkRows({ work, wait }: { work: readonly GameWork[]; wait?: string }) {
+  return work.map(({ task, state, apart }) => (
+    <li
+      key={task.id}
+      className="fm-game-todo"
+      data-tone={apart ? "off" : TONES[state]}
+      data-game-work={state}
+      data-game-apart={apart}
+    >
+      <Lamp tone={apart ? "off" : TONES[state]} />
       <span>
         <b>{task.title}</b>
+        {state === "working" && wait && <small>{wait}</small>}
       </span>
       <span className="fm-game-todo-end">
-        {STATE_WORDS[state]()}
+        {apart === "left"
+          ? m.shellWorkLeftOut()
+          : apart
+            ? m.shellWorkNotJoined()
+            : STATE_WORDS[state]()}
         <Button
           variant="ghost"
           size="sm"
@@ -256,7 +267,7 @@ const open = (taskId: string) => {
 const waitingOne = (work: readonly GameWork[]) => work.find(({ state }) => state === "you");
 
 /** The row that says whether the step's game was played, and the buttons that play it. */
-function usePlay(step: PathStepId, game: GameView) {
+function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
   const busy = useGamePath((s) => s.busy);
   // The game opens on the computer HeyGM runs on, so a window onto another one cannot start it.
   const view = useShellStore((s) => isView(s.thisMac));
@@ -264,13 +275,24 @@ function usePlay(step: PathStepId, game: GameView) {
   const can = game.playable === true && !view;
   const playedWords =
     played?.how === "elsewhere" ? m.gamePlayedElsewhere() : played ? m.gamePlayedHere() : null;
+  const changing = can && !played && work.some(({ state }) => state === "working");
   const row = (
     <Row
       name="play"
-      tone={played ? "done" : can ? "need" : "off"}
+      tone={played ? "done" : can && !changing ? "need" : "off"}
       title={m.gamePlayRow()}
-      sub={played ? undefined : view ? m.gamePlayOther() : can ? undefined : m.gamePlayNothing()}
-      end={playedWords ?? (can ? m.gameWorkYou() : m.gameStateLater())}
+      sub={
+        played
+          ? undefined
+          : view
+            ? m.gamePlayOther()
+            : changing
+              ? m.gamePlayBefore()
+              : can
+                ? undefined
+                : m.gamePlayNothing()
+      }
+      end={playedWords ?? (changing ? undefined : can ? m.gameWorkYou() : m.gameStateLater())}
     />
   );
   const play = (main: boolean) =>
@@ -438,7 +460,7 @@ function GameFiles({ game }: { game: GameView }) {
 function PrototypePage({ game, work }: PageProps) {
   const { answers } = game.journey;
   const busy = useGamePath((s) => s.busy);
-  const play = usePlay("prototype", game);
+  const play = usePlay("prototype", game, work);
   const [fun, setFun] = useState<"yes" | "change" | "no" | null>(null);
   const waiting = waitingOne(work);
   return (
@@ -460,7 +482,7 @@ function PrototypePage({ game, work }: PageProps) {
             </Button>
           }
         />
-        <WorkRows work={work} />
+        <WorkRows work={work} wait={game.playable ? undefined : m.gameFirstWait()} />
         {play.row}
         <Row
           name="fun"
@@ -651,7 +673,7 @@ function PlanPage({ game, work }: PageProps) {
 
 function BuildPage({ game, work }: PageProps) {
   const busy = useGamePath((s) => s.busy);
-  const play = usePlay("build", game);
+  const play = usePlay("build", game, work);
   const waiting = waitingOne(work);
   const asked = work.some(({ state }) => state !== "next");
   // The approved plan's next part, once the work it is built on is in the game.
@@ -842,7 +864,7 @@ function OwnRow({ id, game }: { id: "comfort" | "stores"; game: GameView }) {
 function PolishPage({ game, work }: PageProps) {
   const comfort = game.journey.answers.comfort ?? [];
   const busy = useGamePath((s) => s.busy);
-  const play = usePlay("polish", game);
+  const play = usePlay("polish", game, work);
   return (
     <>
       <h2 className="fm-game-subtitle">{m.gameComfortTitle()}</h2>
@@ -1030,6 +1052,22 @@ function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open:
     <details className="fm-game-more" open={open} data-game-answers="">
       <summary>{m.gameAnswersTitle()}</summary>
       <ul className="fm-game-list">
+        {step !== "idea" && answers.pitch && (
+          <li className="fm-game-answer" data-game-said="pitch">
+            <span>
+              <small>{titleOf("pitch", answers)}</small>
+              <b>{answers.pitch}</b>
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label={m.gameDecisionChangeLabel({ decision: titleOf("pitch", answers) })}
+              onClick={() => askQuestions("idea", ["pitch"])}
+            >
+              {m.gameDecisionChange()}
+            </Button>
+          </li>
+        )}
         {questions
           .filter((id) => said(id) !== null)
           .map((id) => {

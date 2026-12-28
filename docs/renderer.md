@@ -19,6 +19,8 @@ The sound button shows only while music plays or once it has, and Wrapped only i
 A question or a problem comes forward as a card.
 News waits in Finished (`waitsInFinished`, held by `holdOf` in `stackActions.ts`), unless it answers what the person just asked or its author keeps it in front.
 News that was read and put aside, or cleared, leaves Finished; its card stays with the cards put aside.
+Finished also lists work that ended with no card to tell of it, once, until it is opened or cleared (`finishedFacts` in `app/work/studioCount.ts`, `finishedSeen.ts`).
+The GM's note about work that still goes on is not finished work: it stands in the Working list under the helpers and no count holds it, while a helper's own report is news as before.
 A host note with no button, and a host card whose button gets stopped work going, is a problem.
 
 The line over the message box (`app/work/StudioFacts.tsx`) counts them: how many need the person, problems, finished and working, and it draws nothing for a count of zero.

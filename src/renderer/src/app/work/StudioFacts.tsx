@@ -1,10 +1,18 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useShellStore } from "../store";
+import { useFinishedSeen } from "./finishedSeen";
 import { StudioTray } from "./StudioTray";
-import { openTray, type TrayKind, useStudio, useStudioCards, useStudioTasks } from "./studio";
-import { helpersOf } from "./studioCount";
+import {
+  openTray,
+  type TrayKind,
+  useStudio,
+  useStudioCards,
+  useStudioTasks,
+  useWholeBoard,
+} from "./studio";
+import { finishedFacts, helpersOf } from "./studioCount";
 import "./work.css";
 
 /** The room the row takes above the message box, px, with its gap (work.css). */
@@ -14,9 +22,15 @@ export const FACTS_ROW = 36;
 export function useStudioFacts() {
   const { asks, problems, news } = useStudioCards();
   const tasks = useStudioTasks();
+  const board = useWholeBoard();
+  const seen = useFinishedSeen();
   const { working, resting } = helpersOf(tasks);
-  const any = asks.length + problems.length + news.length + working.length + resting.length > 0;
-  return { asks, problems, news, working, resting, any };
+  const { finished, earlier, underway } = useMemo(
+    () => finishedFacts(news, board ?? [], seen),
+    [news, board, seen],
+  );
+  const any = asks.length + problems.length + finished.length + working.length + resting.length > 0;
+  return { asks, problems, finished, earlier, underway, working, resting, any };
 }
 
 /**
@@ -29,7 +43,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
   const tray = useStudio((s) => s.tray);
   const opener = useRef<HTMLButtonElement>(null);
   const focusCard = useShellStore((s) => s.focusCard);
-  const { asks, problems, news, working, resting } = facts;
+  const { asks, problems, finished, working, resting } = facts;
   const chip = (
     tone: "need" | "bad" | "done" | "work" | "rest",
     words: string,
@@ -64,10 +78,10 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
     <div className="studio-facts" role="group" aria-label={m.shellFacts()} data-studio-facts="">
       {cardsChip("need", m.shellFactNeedsYou({ count: asks.length }), asks)}
       {cardsChip("bad", m.shellFactProblem({ count: problems.length }), problems)}
-      {news.length > 0 &&
+      {finished.length > 0 &&
         chip(
           "done",
-          m.shellFactFinished({ count: formatNumber(news.length) }),
+          m.shellFactFinished({ count: formatNumber(finished.length) }),
           toggle("finished"),
           "finished",
         )}

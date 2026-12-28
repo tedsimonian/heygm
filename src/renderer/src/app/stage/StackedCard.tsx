@@ -132,6 +132,10 @@ function pickedCount(answers: FrameAnswers | undefined): number {
 const asksForOthers = (action: CardAction) =>
   action.id === DECLINE_ACTION_ID && action.label === NEW_CHOICES_LABEL;
 
+/** The host's "No limit": the work may then spend without ever asking again. */
+const liftsLimit = (action: CardAction) =>
+  action.effect?.kind === "host" && action.effect.op === "lift-cost-limit";
+
 /** No question waits for an answer or stands at its default: the buttons say what is next. */
 const allPicked = (answers: FrameAnswers) => answers.of === answers.answered && !answers.defaults;
 
@@ -476,7 +480,13 @@ export function StackedCard({
   useLayoutEffect(() => {
     if (!others && othersOffer !== null) askOthers(null);
   }, [others, othersOffer]);
-  const confirming = discard ?? careful ?? others;
+  // One click on No limit would switch the money stop off, so it asks first too.
+  const [limitOffer, askLimit] = useState<string | null>(null);
+  const unlimited = active && limitOffer === offer ? card.actions.find(liftsLimit) : undefined;
+  useLayoutEffect(() => {
+    if (!unlimited && limitOffer !== null) askLimit(null);
+  }, [unlimited, limitOffer]);
+  const confirming = discard ?? careful ?? others ?? unlimited;
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
   const footPlace = useFooterLift(
     bodyElement,
@@ -655,6 +665,10 @@ export function StackedCard({
                   askOthers(offer);
                   return;
                 }
+                if (liftsLimit(action)) {
+                  askLimit(offer);
+                  return;
+                }
                 // What pressed it rides the click, read now (./pressInput).
                 const input = pressInputOf(event.nativeEvent, event.currentTarget);
                 void onAction(action.id, "chrome", undefined, collect, card, input);
@@ -812,7 +826,9 @@ export function StackedCard({
             off={offWords !== null || filesFirst}
             note={offWords ?? (filesFirst ? pendingReplyWords : undefined)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && event.repeat) event.preventDefault();
+              // Enter never says yes to a choice with a cost; Space or a click does.
+              if (event.key === "Enter" && (event.repeat || variant === "danger"))
+                event.preventDefault();
             }}
             onClick={(event) => {
               done();
@@ -851,7 +867,13 @@ export function StackedCard({
             yes: m.cardNewChoices(),
             variant: "primary",
           })
-        : undefined;
+        : unlimited
+          ? ask(unlimited, () => askLimit(null), {
+              words: m.cardNoLimitConfirm(),
+              yes: m.cardNoLimitConfirmYes(),
+              variant: "danger",
+            })
+          : undefined;
   const footer =
     onPages && !page.field ? undefined : card.actions.length > 0 ||
       chat ||

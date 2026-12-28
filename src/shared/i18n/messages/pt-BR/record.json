@@ -281,6 +281,7 @@
   "recordHelperLocalCare": "A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.",
   "recordHitProblem": "encontrou um problema: {error}",
   "recordInterruptRequested": "interrupção solicitada",
+  "recordJoinedBy": "Estas mudanças já estão no jogo. “{title}” as adicionou.",
   "recordKnowledgeUsedNote": "Aquilo em que este trabalho declarou se apoiar, pela versão que usou. Abrir um não registra uso.",
   "recordLabelKnowledgeUsed": "Conhecimento usado",
   "recordLabelLiveValidation": "Validação ao vivo",

@@ -38,7 +38,7 @@ export default async function seed(userDataDir: string, words: Words): Promise<v
   const { views } = words;
   const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const shown = (name: string) => ({
-    path: `release-notes/pictures/${name}.webp`,
+    path: `tests/fixtures/pictures/${name}.webp`,
     alt: name.replaceAll("-", " "),
     inspected: true as const,
     captureHead: head,

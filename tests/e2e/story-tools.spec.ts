@@ -94,7 +94,9 @@ test("writing on one page finds names, what must stay true and what belongs in t
     await runFromSearch(app, page, "story.open");
     await tab(m.storyToolWrite());
     await press(m.storyWriteStart());
-    await type(m.storyMainTitle(), SORTED.words);
+    const body = screen.getByLabel(m.storyMainTitle(), { exact: true });
+    await expect(body).toBeFocused();
+    await typeInto(body, SORTED.words);
 
     await test.step("a name with no page gets one, and a word that is no name goes quiet", async () => {
       await press(`Sister Maren · ${m.storyNoPageShort()}`);
@@ -231,10 +233,10 @@ test("a game shows the story tools it needs, and each does what it says", async 
       await type(m.storyPageTitle(), "Hot Dog Hal");
       await press(m.storyAddIt());
       const said = screen.getByLabel(m.storyLineWords({ name: "Hot Dog Hal" }), { exact: true });
-      await focusOn(said);
+      await expect(said).toBeFocused();
       await typeInto(said, SAID.everyday);
       await press(m.storyLineAddFor({ name: "Hot Dog Hal" }));
-      await focusOn(said.nth(1));
+      await expect(said.nth(1)).toBeFocused();
       await typeInto(said.nth(1), SAID.rain);
       await pick(m.storyWhenAdd(), m.storyWhenNew());
       await type(m.storyWhenNewWords(), "it is raining");
@@ -508,3 +510,49 @@ test("a blind test hides who wrote each text until one is picked", async () => {
     await close();
   }
 });
+
+/**
+ * Words typed a moment before HeyGM goes away are kept (docs/story.md, "The screen").
+ *
+ * - Promised result: closing the window, quitting, and typing on without a
+ *   rest each leave every word in the saved page.
+ * - Data: a game with one page.
+ * - Completion signal: the saved draft, read after the app has ended.
+ * - Platform prerequisites: none beyond the hermetic launcher.
+ * - Shared resources: none; its own userData and HOME.
+ */
+for (const ending of ["the window closes", "the app quits"] as const)
+  test(`the last words typed are saved when ${ending}`, async () => {
+    const userDataDir = emptyGame();
+    const db = openDatabase(userDataDir);
+    const vell = new StoryStore(db).addPage(PROJECT, emptyContent("place", "Vell"), Date.now());
+    db.close();
+    const kept = () => bookOf(userDataDir).pages.find(({ id }) => id === vell)?.draft.body;
+    const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
+    const { screen, tab } = hands(page);
+    try {
+      await runFromSearch(app, page, "story.open");
+      await tab(m.storyWorld());
+      await pressKey(screen.locator(`[data-story-item="${vell}"]`), "Enter");
+      await pressKey(screen.locator("[data-story-open-page]"), "Enter");
+      const body = screen.locator("[data-story-body]");
+      await focusOn(body);
+      // Never a rest as long as the save waits for, so only the longest wait can save these.
+      await body.pressSequentially("The river Vell floods in spring. ", { delay: 120 });
+      expect(kept()).toContain("The river");
+      const last = "Nobody can cross it then.";
+      await typeInto(body, last);
+      const ended = app.waitForEvent("close");
+      await app.evaluate(({ app: running, BrowserWindow }, quits) => {
+        // Not awaited by the page: the window goes at once, as a press on its X has it.
+        setImmediate(() => {
+          if (quits) running.quit();
+          else for (const window of BrowserWindow.getAllWindows()) window.close();
+        });
+      }, ending === "the app quits");
+      await ended;
+      expect(kept()).toBe(`The river Vell floods in spring. ${last}`);
+    } finally {
+      await close();
+    }
+  });
