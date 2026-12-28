@@ -19,6 +19,7 @@ import { railsFolded } from "../../app/shellLayout";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
 import { hasShellPainted } from "../../design/reveals";
+import { pointFrameWord, useFrameWords } from "../../words/wordStore";
 import { appReadExecutor } from "../reads/appExecutor";
 import { windowReads } from "../reads/oneTime";
 import { onResync } from "../reads/resync";
@@ -219,6 +220,7 @@ export function useFrameController(
         onPrivateHide: () => {
           if (document.activeElement === frameRef.current) hideShownPrivate();
         },
+        onWord: (word) => pointFrameWord(frameRef.current, word),
         onTyping: (typing) => {
           if (typing === undefined) forgetTyping();
           else {
@@ -299,7 +301,7 @@ export function useFrameController(
       port,
     );
     // Born with the window's choice on personal details, so its first theme carries it.
-    controller.setPrivacy(framePrivacy());
+    controller.setLook({ private: framePrivacy() });
     controllerRef.current = controller;
     const listener = (event: MessageEvent) => {
       if (event.source !== frameRef.current?.contentWindow) return;
@@ -367,8 +369,13 @@ export function useFrameController(
   // Whether the page hides personal details, as the window does (docs/private-details.md).
   const privacy = useFramePrivacy();
   useEffect(() => {
-    controllerRef.current?.setPrivacy(privacy);
+    controllerRef.current?.setLook({ private: privacy });
   }, [privacy]);
+
+  const words = useFrameWords();
+  useEffect(() => {
+    controllerRef.current?.setLook({ words });
+  }, [words]);
 
   useEffect(() => {
     controllerRef.current?.setState(spec.state);

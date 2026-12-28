@@ -60,7 +60,7 @@ A page's videos are silent H.264 MP4 files under `docs-site/public/videos/`, eac
 A video shows the app as it was recorded, so one file serves both themes and every language: a translated page names the English page's file and poster ("The languages check") and words only its `aria-label` in its language.
 The site's security policy plays media only from the site's own files ("Publishing").
 
-`join-your-computer.mp4`, on the iPhone and iPad page, is the pairing video the App Store review notes send reviewers to (`docs/ios.md`, "App Store releases").
+`join-your-computer.mp4`, on the iPhone and iPad page, is the pairing video the App Store review notes send reviewers to.
 It sets the desktop app, launched through `tests/e2e/launch.ts` with a made-up computer name and one seeded card, beside the phone app in an iOS simulator in dark appearance, on a 1920 by 1080 frame with no words of its own.
 On the desktop, **+ A phone** opens **Get the app** with the App Store code, then **I have the app** opens **Join** with the joining code.
 The phone joins through **Paste its link**, because a simulator has no camera, with the link placed on the simulator's own pasteboard, then answers the card, which leaves the computer too.

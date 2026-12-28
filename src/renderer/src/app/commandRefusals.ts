@@ -544,6 +544,7 @@ const REFUSALS: Readonly<
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
   "story.open": (s) => (s.view === "story" ? m.storyHere() : null),
+  "words.open": () => null,
   "work.open": (s) => (s.view === "work" ? m.shellWorkHere() : null),
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.

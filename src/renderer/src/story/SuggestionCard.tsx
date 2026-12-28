@@ -23,12 +23,19 @@ function shownParts(change: StoryChange, draft: StoryContent | undefined): Shown
       draft?.body,
     ),
     ...added(
-      m.storyFacts(),
+      m.storyKeep(),
       change.addFacts?.map((fact) =>
         fact.truth === "believed" ? `${fact.text} (${m.storyBelieved()})` : fact.text,
       ),
     ),
-    ...added(m.storyClues(), change.addClues),
+    ...added(
+      m.storyFindsOn(),
+      change.addClues?.map(({ text }) => text),
+    ),
+    ...added(
+      m.storyLinesSaid(),
+      change.addLines?.map(({ text }) => text),
+    ),
   ];
 }
 

@@ -21,6 +21,7 @@ import { openTask } from "../plugins/point/openTask";
 import { openStory } from "../story/openStory";
 import { FileChips, gamePicture, readFiles, useFilePicker } from "./addedFiles";
 import type { HeadingRef } from "./GamePath";
+import { GmPicture } from "./GmPicture";
 import {
   askGm,
   askQuestions,
@@ -45,8 +46,10 @@ import {
   SAFE_WORDS,
   STEP_WORDS,
   saidWords,
+  stateWord,
   storeWord,
 } from "./gameWords";
+import { type IconName, Mark, PixelIcon, type Tone } from "./Mark";
 import { OwnAnswer } from "./OwnAnswer";
 import { folderWords } from "./Question";
 import { SmallChange } from "./SmallChange";
@@ -69,8 +72,9 @@ const LINES: Record<PathStepId, () => string> = {
 type PageProps = { game: GameView; work: readonly GameWork[] };
 
 /**
- * One step's own page (docs/game-path.md, "A step's page"): what it is for,
- * the real work in it, and one yellow button for the next thing. A question
+ * One step's own page (docs/game-path.md, "A step's page"), beside the map:
+ * one box with what the person decides or does now, its choices and its yellow
+ * button together, and under it a small row for each other thing. A question
  * that only playing can answer waits until the person has played.
  */
 export function StepPage({
@@ -102,10 +106,15 @@ export function StepPage({
   );
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} className="fm-game-title">
-        {STEP_WORDS[step]()}
-      </h1>
-      <p className="fm-game-why">{LINES[step]()}</p>
+      <header className="fm-step-head">
+        <div>
+          <h1 ref={heading} tabIndex={-1} className="fm-game-title">
+            {STEP_WORDS[step]()}
+          </h1>
+          <p className="fm-game-why">{LINES[step]()}</p>
+        </div>
+        <GmPicture face={work.some(({ state }) => state === "working") ? "work" : "rest"} small />
+      </header>
       {here || step === "idea" ? (
         <Page step={step} game={game} work={work.slice(-6)} />
       ) : (
@@ -117,7 +126,7 @@ export function StepPage({
       {here && isOpenStep(step) && step !== "idea" && (
         <div>
           <Button
-            variant="ghost"
+            variant="secondary"
             data-game-skip-step=""
             onClick={() => void finishStep(step, "skipped")}
           >
@@ -170,36 +179,126 @@ function Elsewhere({ step, state }: { step: PathStepId; state: ReturnType<typeof
     "needs-a-look": m.gameLookAgain(),
     said: m.gameSaidWhy(),
   };
+  const tone =
+    state === "passed" || state === "said" ? "done" : state === "needs-a-look" ? "need" : "off";
   return (
-    <>
-      <p className="fm-game-line" data-game-stands={state}>
-        <Lamp tone={state === "passed" ? "done" : state === "needs-a-look" ? "need" : "off"} />
-        {words[state]}
-      </p>
-      <div>
+    <Now
+      icon={tone === "done" ? "tick" : tone === "need" ? "arrow" : "clock"}
+      tone={tone}
+      name="stands"
+      title={later ? m.gameStateNotYet() : stateWord(state)}
+      sub={<span data-game-stands={state}>{words[state]}</span>}
+      foot={
         <Button
           variant="secondary"
+          size="lg"
           data-game-open-step=""
           onClick={() => void changeGame({ step: { id: step, to: "active" } })}
         >
           {later ? m.gameOpenNow() : m.gameOpenAgain()}
         </Button>
-      </div>
-    </>
+      }
+    />
   );
 }
 
-type Tone = "done" | "need" | "work" | "off";
-const Lamp = ({ tone }: { tone: Tone }) => <i className="fm-game-lamp" data-tone={tone} />;
+/**
+ * What the person decides or does now: the choices and the button that settles
+ * them stand in one box, so nobody scrolls from one to the other.
+ */
+function Now({
+  icon,
+  title,
+  sub,
+  tone = "need",
+  mark,
+  name,
+  foot,
+  children,
+}: {
+  icon: IconName;
+  title: ReactNode;
+  sub?: ReactNode;
+  tone?: Tone;
+  mark?: ReactNode;
+  name: string;
+  foot?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="fm-now" data-tone={tone} data-game-now={name} data-game-row={name}>
+      <header>
+        <i className="fm-now-badge">
+          <PixelIcon name={icon} />
+        </i>
+        <div>
+          <h2 className="fm-game-subtitle">{title}</h2>
+          {sub && <p className="fm-game-small">{sub}</p>}
+        </div>
+        {mark}
+      </header>
+      {children && <div className="fm-now-body">{children}</div>}
+      {foot && <div className="fm-now-foot">{foot}</div>}
+    </section>
+  );
+}
+const YourTurn = () => <Mark tone="need">{m.gameWorkYou()}</Mark>;
+
+/** The box while helpers are at it and nothing waits for the person. */
+function Helpers({
+  work,
+  wait,
+  foot,
+}: {
+  work: readonly GameWork[];
+  wait?: string;
+  foot?: ReactNode;
+}) {
+  return (
+    <Now
+      icon="clock"
+      tone="work"
+      name="helpers"
+      title={m.gameHelpersBusy()}
+      sub={m.gameHelpersBusyWhy()}
+      foot={foot}
+    >
+      <ul className="fm-game-list">
+        <WorkRows work={work.filter(isWorking)} wait={wait} />
+      </ul>
+    </Now>
+  );
+}
+
+/** The box for the piece of work that waits for the person. */
+function Waiting({ work, foot }: { work: GameWork; foot?: ReactNode }) {
+  return (
+    <Now
+      icon="people"
+      name="waiting"
+      title={work.task.title}
+      mark={<YourTurn />}
+      foot={
+        <>
+          <AnswerWork work={work} />
+          {foot}
+        </>
+      }
+    />
+  );
+}
+const isWorking = ({ state }: GameWork) => state === "working";
 
 function Row({
   tone,
+  icon,
   title,
   sub,
   end,
   name,
 }: {
   tone: Tone;
+  icon: IconName;
   title: ReactNode;
   sub?: ReactNode;
   end?: ReactNode;
@@ -207,7 +306,9 @@ function Row({
 }) {
   return (
     <li className="fm-game-todo" data-tone={tone} data-game-row={name}>
-      <Lamp tone={tone} />
+      <i className="fm-now-badge">
+        <PixelIcon name={icon} />
+      </i>
       <span>
         <b>{title}</b>
         {sub && <small>{sub}</small>}
@@ -235,19 +336,23 @@ function WorkRows({ work, wait }: { work: readonly GameWork[]; wait?: string }) 
       data-game-work={state}
       data-game-apart={apart}
     >
-      <Lamp tone={apart ? "off" : TONES[state]} />
+      <i className="fm-now-badge">
+        <PixelIcon name="brick" />
+      </i>
       <span>
         <b>{task.title}</b>
         {state === "working" && wait && <small>{wait}</small>}
       </span>
       <span className="fm-game-todo-end">
-        {apart === "left"
-          ? m.shellWorkLeftOut()
-          : apart
-            ? m.shellWorkNotJoined()
-            : STATE_WORDS[state]()}
+        <Mark tone={apart ? "off" : TONES[state]}>
+          {apart === "left"
+            ? m.shellWorkLeftOut()
+            : apart
+              ? m.shellWorkNotJoined()
+              : STATE_WORDS[state]()}
+        </Mark>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="sm"
           aria-label={m.gameWorkOpenLabel({ title: task.title })}
           onClick={() => open(task.id)}
@@ -266,7 +371,7 @@ const open = (taskId: string) => {
 /** The piece of work that waits for the person and has nothing to play yet, such as open questions. */
 const waitingOne = (work: readonly GameWork[]) => work.find(({ state }) => state === "you");
 
-/** The row that says whether the step's game was played, and the buttons that play it. */
+/** The row that says whether the step's game was played, the buttons that play it, and the box that asks for it. */
 function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
   const busy = useGamePath((s) => s.busy);
   // The game opens on the computer HeyGM runs on, so a window onto another one cannot start it.
@@ -276,29 +381,33 @@ function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
   const playedWords =
     played?.how === "elsewhere" ? m.gamePlayedElsewhere() : played ? m.gamePlayedHere() : null;
   const changing = can && !played && work.some(({ state }) => state === "working");
+  const sub = played
+    ? undefined
+    : view
+      ? m.gamePlayOther()
+      : changing
+        ? m.gamePlayBefore()
+        : can
+          ? undefined
+          : m.gamePlayNothing();
   const row = (
     <Row
       name="play"
-      tone={played ? "done" : can && !changing ? "need" : "off"}
+      icon="play"
+      tone={played ? "done" : "off"}
       title={m.gamePlayRow()}
-      sub={
-        played
-          ? undefined
-          : view
-            ? m.gamePlayOther()
-            : changing
-              ? m.gamePlayBefore()
-              : can
-                ? undefined
-                : m.gamePlayNothing()
+      sub={sub}
+      end={
+        <Mark key={played ? "played" : "not-yet"} tone={played ? "done" : "off"}>
+          {playedWords ?? m.gameStateLater()}
+        </Mark>
       }
-      end={playedWords ?? (changing ? undefined : can ? m.gameWorkYou() : m.gameStateLater())}
     />
   );
   const play = (main: boolean) =>
     can && (
       <Button
-        variant={main ? "primary" : "ghost"}
+        variant={main ? "primary" : "secondary"}
         size="lg"
         pending={busy}
         data-game-play=""
@@ -309,7 +418,7 @@ function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
     );
   const elsewhere = !played && (
     <Button
-      variant="ghost"
+      variant="secondary"
       size="lg"
       disabled={busy}
       data-game-played-elsewhere=""
@@ -318,7 +427,22 @@ function usePlay(step: PathStepId, game: GameView, work: readonly GameWork[]) {
       {m.gamePlayedSay()}
     </Button>
   );
-  return { played: played !== undefined, can, row, play, elsewhere };
+  const now = (
+    <Now
+      icon="play"
+      name="play"
+      title={m.gamePlayRow()}
+      sub={sub}
+      mark={<YourTurn />}
+      foot={
+        <>
+          {play(true)}
+          {elsewhere}
+        </>
+      }
+    />
+  );
+  return { played: played !== undefined, can, row, now, play, elsewhere };
 }
 
 /** Opens the helper's questions or its finished work, when it waits for the person. */
@@ -346,36 +470,45 @@ function IdeaPage({ game }: PageProps) {
   const { journey } = game;
   const busy = useGamePath((s) => s.busy);
   const waits = journey.step === "idea";
+  const told = journey.answers.pitch !== undefined || journey.pictures.length > 0;
   return (
     <>
-      <GameName key={journey.name} name={journey.name} />
-      {journey.answers.pitch && (
-        <blockquote className="fm-start-quote">{journey.answers.pitch}</blockquote>
-      )}
-      <GameFiles game={game} />
-      <div className="fm-game-foot">
-        {waits && (
-          <Button
-            size="lg"
-            pending={busy}
-            data-game-ask="roughGame"
-            onClick={() =>
-              journey.answers.pitch || journey.pictures.length > 0
-                ? void changeGame({ step: { id: "idea", to: "passed" } }).then((saved) =>
-                    saved ? buildFirstVersion() : undefined,
-                  )
-                : askQuestions("idea", ["pitch"])
-            }
-          >
-            {journey.answers.pitch || journey.pictures.length > 0
-              ? m.gameRoughBuild()
-              : m.gameTellIdea()}
-          </Button>
+      <Now
+        icon="pen"
+        name="idea"
+        tone={waits ? "need" : "done"}
+        title={told ? m.gameIdeaTold() : m.gamePitchTitle()}
+        mark={waits ? <YourTurn /> : <Mark tone="done">{stateWord(stateOf(journey, "idea"))}</Mark>}
+        foot={
+          <>
+            {waits && (
+              <Button
+                size="lg"
+                pending={busy}
+                data-game-ask="roughGame"
+                onClick={() =>
+                  told
+                    ? void changeGame({ step: { id: "idea", to: "passed" } }).then((saved) =>
+                        saved ? buildFirstVersion() : undefined,
+                      )
+                    : askQuestions("idea", ["pitch"])
+                }
+              >
+                {told ? m.gameRoughBuild() : m.gameTellIdea()}
+              </Button>
+            )}
+            <Button variant="secondary" size="lg" data-game-decisions="" onClick={openDecisions}>
+              {m.gameDecisionsShow()}
+            </Button>
+          </>
+        }
+      >
+        {journey.answers.pitch && (
+          <blockquote className="fm-start-quote">{journey.answers.pitch}</blockquote>
         )}
-        <Button variant="secondary" size="lg" data-game-decisions="" onClick={openDecisions}>
-          {m.gameDecisionsShow()}
-        </Button>
-      </div>
+      </Now>
+      <GameName key={journey.name} name={journey.name} />
+      <GameFiles game={game} />
     </>
   );
 }
@@ -463,18 +596,88 @@ function PrototypePage({ game, work }: PageProps) {
   const play = usePlay("prototype", game, work);
   const [fun, setFun] = useState<"yes" | "change" | "no" | null>(null);
   const waiting = waitingOne(work);
+  const working = work.some(isWorking);
+  const wait = game.playable ? undefined : m.gameFirstWait();
+  // One box at a time: is it fun, play it, answer the helper, wait for it, or start it.
+  const at = play.played
+    ? "fun"
+    : play.can
+      ? "play"
+      : waiting
+        ? "waiting"
+        : working
+          ? "helpers"
+          : "first";
   return (
     <>
+      {at === "fun" && (
+        <Now
+          icon="star"
+          name="fun"
+          title={m.gameFunTitle()}
+          mark={<YourTurn />}
+          foot={
+            <>
+              {fun !== "change" && fun !== "no" && (
+                <Button
+                  size="lg"
+                  pending={busy}
+                  disabled={fun === null}
+                  data-game-fun-go=""
+                  onClick={() =>
+                    void changeGame({ set: { roughGame: "yes" } }).then((saved) =>
+                      saved ? finishStep("prototype", "passed") : undefined,
+                    )
+                  }
+                >
+                  {fun === null ? m.gameFunPick() : m.gameFunGo()}
+                </Button>
+              )}
+              {play.play(false)}
+            </>
+          }
+        >
+          <Fun value={fun} onPick={setFun} />
+          {fun === "change" && <SmallChange answers={{ roughGame: "change" }} />}
+          {fun === "no" && <NotFun game={game} />}
+        </Now>
+      )}
+      {at === "play" && play.now}
+      {at === "waiting" && waiting && <Waiting work={waiting} foot={play.elsewhere} />}
+      {at === "helpers" && <Helpers work={work} wait={wait} foot={play.elsewhere} />}
+      {at === "first" && (
+        <Now
+          icon="brick"
+          name="first"
+          title={m.gameFirstTitle()}
+          mark={<YourTurn />}
+          foot={
+            <>
+              <Button
+                size="lg"
+                pending={busy}
+                data-game-ask="roughGame"
+                onClick={() => void buildFirstVersion()}
+              >
+                {m.gameRoughBuild()}
+              </Button>
+              {play.elsewhere}
+            </>
+          }
+        />
+      )}
       <StoryNote game={game} />
       <ul className="fm-game-list">
         <Row
           name="engine"
+          icon="gear"
           tone={answers.engine ? "done" : "off"}
           title={m.gameEngineRow()}
           sub={answers.engine ? engineWords(answers.engine) : m.gameEngineOpen()}
           end={
             <Button
               variant="secondary"
+              size="sm"
               data-game-pick-engine=""
               onClick={() => askQuestions("prototype", ["engine", "engineReady"])}
             >
@@ -482,60 +685,24 @@ function PrototypePage({ game, work }: PageProps) {
             </Button>
           }
         />
-        <WorkRows work={work} wait={game.playable ? undefined : m.gameFirstWait()} />
-        {play.row}
-        <Row
-          name="fun"
-          tone={play.played ? "need" : "off"}
-          title={m.gameFunRow()}
-          sub={play.played ? undefined : m.gameFunFirst()}
-          end={play.played ? m.gameWorkYou() : m.gameStateLater()}
+        <WorkRows
+          work={work.filter((one) =>
+            at === "helpers" ? !isWorking(one) : at !== "waiting" || one !== waiting,
+          )}
+          wait={wait}
         />
+        {at !== "play" && play.row}
+        {at !== "fun" && (
+          <Row
+            name="fun"
+            icon="star"
+            tone="off"
+            title={m.gameFunRow()}
+            sub={m.gameFunFirst()}
+            end={<Mark tone="off">{m.gameStateLater()}</Mark>}
+          />
+        )}
       </ul>
-      {play.played ? (
-        <>
-          <Fun value={fun} onPick={setFun} />
-          {fun === "change" && <SmallChange answers={{ roughGame: "change" }} />}
-          {fun === "no" && <NotFun game={game} />}
-          <div className="fm-game-foot">
-            {fun !== "change" && fun !== "no" && (
-              <Button
-                size="lg"
-                pending={busy}
-                disabled={fun === null}
-                data-game-fun-go=""
-                onClick={() =>
-                  void changeGame({ set: { roughGame: "yes" } }).then((saved) =>
-                    saved ? finishStep("prototype", "passed") : undefined,
-                  )
-                }
-              >
-                {fun === null ? m.gameFunPick() : m.gameFunGo()}
-              </Button>
-            )}
-            {play.play(false)}
-          </div>
-        </>
-      ) : (
-        <div className="fm-game-foot">
-          {play.play(true) ||
-            (waiting ? (
-              <AnswerWork work={waiting} />
-            ) : (
-              work.every(({ state }) => state === "finished") && (
-                <Button
-                  size="lg"
-                  pending={busy}
-                  data-game-ask="roughGame"
-                  onClick={() => void buildFirstVersion()}
-                >
-                  {m.gameRoughBuild()}
-                </Button>
-              )
-            ))}
-          {play.elsewhere}
-        </div>
-      )}
     </>
   );
 }
@@ -550,7 +717,7 @@ function Fun({
   const words = { yes: m.gameFunYes, change: m.gameFunAlmost, no: m.gameFunNo };
   return (
     <fieldset className="fm-game-options fm-game-fun" data-columns="3">
-      <legend className="fm-game-subtitle">{m.gameFunTitle()}</legend>
+      <legend className="fm-game-hidden">{m.gameFunTitle()}</legend>
       {(["yes", "change", "no"] as const).map((id) => (
         <label key={id} className="fm-game-option" data-picture="">
           <input
@@ -642,31 +809,61 @@ const settle = (step: OpenStepId, set: PathAnswers) =>
 function PlanPage({ game, work }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const waiting = waitingOne(work);
+  const working = work.some(isWorking);
   const asked = work.length > 0;
+  const ready = asked && !waiting && !working;
+  const ask = <AskButton question="gamePlan" game={game} main={!asked} />;
+  const settled = (
+    <Button
+      variant={ready ? "primary" : "secondary"}
+      size="lg"
+      pending={busy}
+      data-game-settle="gamePlan"
+      onClick={() => settle("plan", { gamePlan: "yes" })}
+    >
+      {m.gamePlanGo()}
+    </Button>
+  );
   return (
     <>
-      <StoryNote game={game} />
-      {asked && (
-        <ul className="fm-game-list">
-          <WorkRows work={work} />
-        </ul>
+      {waiting ? (
+        <Waiting work={waiting} foot={settled} />
+      ) : working ? (
+        <Helpers
+          work={work}
+          foot={
+            <>
+              {settled}
+              {ask}
+            </>
+          }
+        />
+      ) : (
+        <Now
+          icon="list"
+          name="plan"
+          title={ready ? m.gamePlanTitle() : m.gamePlanMake()}
+          sub={ready ? undefined : m.gamePlanWhy()}
+          mark={<YourTurn />}
+          foot={
+            ready ? (
+              <>
+                {settled}
+                {ask}
+              </>
+            ) : (
+              <>
+                {ask}
+                {settled}
+              </>
+            )
+          }
+        />
       )}
-      <div className="fm-game-foot">
-        {waiting ? (
-          <AnswerWork work={waiting} />
-        ) : (
-          <AskButton question="gamePlan" game={game} main={!asked} />
-        )}
-        <Button
-          variant={asked && !waiting ? "primary" : "secondary"}
-          size="lg"
-          pending={busy}
-          data-game-settle="gamePlan"
-          onClick={() => settle("plan", { gamePlan: "yes" })}
-        >
-          {m.gamePlanGo()}
-        </Button>
-      </div>
+      <StoryNote game={game} />
+      <ul className="fm-game-list">
+        <WorkRows work={work.filter((one) => (waiting ? one !== waiting : !isWorking(one)))} />
+      </ul>
     </>
   );
 }
@@ -675,6 +872,7 @@ function BuildPage({ game, work }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const play = usePlay("build", game, work);
   const waiting = waitingOne(work);
+  const working = work.some(isWorking);
   const asked = work.some(({ state }) => state !== "next");
   // The approved plan's next part, once the work it is built on is in the game.
   const next = work.find(({ state, task }) => state === "next" && task.blockedBy.length === 0);
@@ -688,44 +886,72 @@ function BuildPage({ game, work }: PageProps) {
       {m.gameRoundGo()}
     </Button>
   );
+  // A game that was playable before the round is played after its part is built.
+  const at = play.played
+    ? "show"
+    : asked && play.can
+      ? "play"
+      : waiting
+        ? "waiting"
+        : working
+          ? "helpers"
+          : asked && !round
+            ? "nothing"
+            : "part";
   return (
     <>
-      <ul className="fm-game-list">
-        <WorkRows work={work} />
-        {play.row}
-      </ul>
-      {play.played ? (
-        <>
-          <div className="fm-game-foot">
-            <Button
-              size="lg"
-              pending={busy}
-              data-game-settle="gamePart"
-              onClick={() => settle("build", { gamePart: "yes" })}
-            >
-              {m.gamePartKeep()}
-            </Button>
-            {play.play(false)}
-            <AskButton question="gamePart" game={game} main={false} />
-          </div>
+      {at === "show" && (
+        <Now
+          icon="star"
+          name="show"
+          title={m.gameBuildTitle()}
+          mark={<YourTurn />}
+          foot={
+            <>
+              <Button
+                size="lg"
+                pending={busy}
+                data-game-settle="gamePart"
+                onClick={() => settle("build", { gamePart: "yes" })}
+              >
+                {m.gamePartKeep()}
+              </Button>
+              {play.play(false)}
+              <AskButton question="gamePart" game={game} main={false} />
+            </>
+          }
+        >
           <SmallChange />
-        </>
-      ) : (
-        <div className="fm-game-foot">
-          {/* A game that was playable before the round is played after its part is built. */}
-          {asked ? (
-            play.play(true) ||
-            (waiting && <AnswerWork work={waiting} />) ||
-            (!work.some(({ state }) => state === "working") && round)
-          ) : (
+        </Now>
+      )}
+      {at === "play" && play.now}
+      {at === "waiting" && waiting && <Waiting work={waiting} foot={play.elsewhere} />}
+      {at === "helpers" && <Helpers work={work} foot={play.elsewhere} />}
+      {at === "part" && (
+        <Now
+          icon="brick"
+          name="part"
+          title={m.gameNextPart()}
+          sub={next?.task.title}
+          mark={<YourTurn />}
+          foot={
             <>
               {round || <AskButton question="gamePart" game={game} main />}
-              {play.play(false)}
+              {!asked && play.play(false)}
+              {play.elsewhere}
             </>
-          )}
-          {play.elsewhere}
-        </div>
+          }
+        />
       )}
+      <ul className="fm-game-list">
+        <WorkRows
+          work={work.filter((one) =>
+            at === "helpers" ? !isWorking(one) : at !== "waiting" || one !== waiting,
+          )}
+        />
+        {at !== "play" && play.row}
+      </ul>
+      {at === "nothing" && <div className="fm-game-foot">{play.elsewhere}</div>}
     </>
   );
 }
@@ -740,35 +966,29 @@ function DemoPage({ game, work }: PageProps) {
   const shown = answers.demoGame === "yes" || answers.demoGame === "change";
   return (
     <>
-      <ul className="fm-game-list">
-        <Row
-          name="copy"
-          tone="off"
-          title={m.gameDemoCopy()}
-          sub={m.gameDemoCopySub()}
-          end={
+      {shown ? (
+        <Now
+          icon="loop"
+          name="after"
+          title={m.gameAfterTitle()}
+          mark={<YourTurn />}
+          foot={
             <Button
-              variant="secondary"
-              data-game-ask="demoGame"
-              onClick={() => askFor("demoGame", game)}
+              size="lg"
+              pending={busy}
+              data-game-next-part={after}
+              onClick={() =>
+                void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
+              }
             >
-              {m.gameDemoPrepare()}
+              {after === "part"
+                ? m.gameRoundStart({ number: formatNumber(round + 1) })
+                : m.gameGoOn({ step: STEP_WORDS.polish() })}
             </Button>
           }
-        />
-        <WorkRows work={work} />
-        <Row
-          name="people"
-          tone={shown ? "done" : "need"}
-          title={m.gameDemoPeople()}
-          sub={shown ? answers.demoNotes : undefined}
-          end={shown ? m.gameDemoSaved() : m.gameWorkYou()}
-        />
-      </ul>
-      {shown ? (
-        <>
+        >
           <fieldset className="fm-game-options" data-columns="2">
-            <legend className="fm-game-subtitle">{m.gameAfterTitle()}</legend>
+            <legend className="fm-game-hidden">{m.gameAfterTitle()}</legend>
             {(["part", "whole"] as const).map((next) => (
               <label key={next} className="fm-game-option">
                 <input
@@ -785,24 +1005,25 @@ function DemoPage({ game, work }: PageProps) {
               </label>
             ))}
           </fieldset>
-          <div className="fm-game-foot">
+        </Now>
+      ) : (
+        <Now
+          icon="people"
+          name="people"
+          title={<label htmlFor={id}>{m.gameDemoPeople()}</label>}
+          mark={<YourTurn />}
+          foot={
             <Button
               size="lg"
               pending={busy}
-              data-game-next-part={after}
-              onClick={() =>
-                void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))
-              }
+              disabled={!notes.trim() || !fits(notes, GAME_PITCH_MAX) || talking}
+              data-game-save-demo=""
+              onClick={() => void changeGame({ set: { demoGame: "yes", demoNotes: notes.trim() } })}
             >
-              {after === "part"
-                ? m.gameRoundStart({ number: formatNumber(round + 1) })
-                : m.gameGoOn({ step: STEP_WORDS.polish() })}
+              {m.gameDemoSave()}
             </Button>
-          </div>
-        </>
-      ) : (
-        <div className="fm-game-field">
-          <label htmlFor={id}>{m.gameDemoPeople()}</label>
+          }
+        >
           <TextBox
             id={id}
             marker="demo"
@@ -813,19 +1034,38 @@ function DemoPage({ game, work }: PageProps) {
             onChange={setNotes}
             onAttach={(files) => void attachFiles(files)}
           />
-          <div>
-            <Button
-              size="lg"
-              pending={busy}
-              disabled={!notes.trim() || !fits(notes, GAME_PITCH_MAX) || talking}
-              data-game-save-demo=""
-              onClick={() => void changeGame({ set: { demoGame: "yes", demoNotes: notes.trim() } })}
-            >
-              {m.gameDemoSave()}
-            </Button>
-          </div>
-        </div>
+        </Now>
       )}
+      <ul className="fm-game-list">
+        <Row
+          name="copy"
+          icon="box"
+          tone="off"
+          title={m.gameDemoCopy()}
+          sub={m.gameDemoCopySub()}
+          end={
+            <Button
+              variant="secondary"
+              size="sm"
+              data-game-ask="demoGame"
+              onClick={() => askFor("demoGame", game)}
+            >
+              {m.gameDemoPrepare()}
+            </Button>
+          }
+        />
+        <WorkRows work={work} />
+        {shown && (
+          <Row
+            name="people"
+            icon="people"
+            tone="done"
+            title={m.gameDemoPeople()}
+            sub={answers.demoNotes}
+            end={<Mark tone="done">{m.gameDemoSaved()}</Mark>}
+          />
+        )}
+      </ul>
     </>
   );
 }
@@ -867,48 +1107,70 @@ function PolishPage({ game, work }: PageProps) {
   const play = usePlay("polish", game, work);
   return (
     <>
-      <h2 className="fm-game-subtitle">{m.gameComfortTitle()}</h2>
-      <ul className="fm-game-list">
-        {COMFORTS.map((id) => (
-          <li key={id} className="fm-game-switch">
-            <Switch
-              checked={comfort.includes(id)}
-              disabled={busy}
-              label={COMFORT_WORDS[id]()}
-              onChange={(on) =>
-                void changeGame({
-                  set: {
-                    comfort: COMFORTS.filter((one) => (one === id ? on : comfort.includes(one))),
-                  },
-                })
-              }
-            />
-          </li>
-        ))}
-      </ul>
-      <OwnRow id="comfort" game={game} />
+      {play.played && (
+        <Now
+          icon="star"
+          name="whole"
+          title={m.gamePolishTitle()}
+          mark={<YourTurn />}
+          foot={
+            <>
+              <Button
+                size="lg"
+                pending={busy}
+                data-game-settle="wholeGame"
+                onClick={() => settle("polish", { wholeGame: "yes" })}
+              >
+                {m.gamePolishGo()}
+              </Button>
+              {play.play(false)}
+              <AskButton question="wholeGame" game={game} main={false} />
+            </>
+          }
+        >
+          <SmallChange />
+        </Now>
+      )}
+      <Now
+        icon="people"
+        name="comfort"
+        tone={play.played ? "off" : "need"}
+        title={m.gameComfortTitle()}
+        mark={!play.played && <YourTurn />}
+        foot={
+          !play.played && (
+            <>
+              {play.play(true)}
+              <AskButton question="wholeGame" game={game} main={!play.can} />
+              {play.elsewhere}
+            </>
+          )
+        }
+      >
+        <ul className="fm-now-switches">
+          {COMFORTS.map((id) => (
+            <li key={id}>
+              <Switch
+                checked={comfort.includes(id)}
+                disabled={busy}
+                label={COMFORT_WORDS[id]()}
+                onChange={(on) =>
+                  void changeGame({
+                    set: {
+                      comfort: COMFORTS.filter((one) => (one === id ? on : comfort.includes(one))),
+                    },
+                  })
+                }
+              />
+            </li>
+          ))}
+        </ul>
+        <OwnRow id="comfort" game={game} />
+      </Now>
       <ul className="fm-game-list">
         <WorkRows work={work} />
-        {play.row}
+        {(play.played || !play.can) && play.row}
       </ul>
-      <div className="fm-game-foot">
-        {play.played ? (
-          <Button
-            size="lg"
-            pending={busy}
-            data-game-settle="wholeGame"
-            onClick={() => settle("polish", { wholeGame: "yes" })}
-          >
-            {m.gamePolishGo()}
-          </Button>
-        ) : (
-          play.play(true)
-        )}
-        <AskButton question="wholeGame" game={game} main={!play.can && !play.played} />
-        {play.played && play.play(false)}
-        {play.elsewhere}
-      </div>
-      {play.played && <SmallChange />}
     </>
   );
 }
@@ -921,59 +1183,75 @@ function ReleasePage({ game, work }: PageProps) {
   const left = SAFE.length - safe.length;
   return (
     <>
-      <h2 className="fm-game-subtitle">{m.gameStoresTitle()}</h2>
-      <fieldset className="fm-game-options" data-columns="3" aria-label={m.gameStoresTitle()}>
-        {STORES.map((id) => (
-          <label key={id} className="fm-game-option" data-low="">
-            <input
-              type="checkbox"
-              checked={stores.includes(id)}
-              disabled={busy}
-              data-game-answer={id}
-              onChange={() =>
-                void changeGame({
-                  set: { stores: STORES.filter((one) => (one === id) !== stores.includes(one)) },
-                })
-              }
-            />
-            <span>{storeWord(id)}</span>
-          </label>
-        ))}
-      </fieldset>
-      <OwnRow id="stores" game={game} />
-      <h2 className="fm-game-subtitle">{m.gameReadyFirst()}</h2>
+      <Now
+        icon="tag"
+        name="stores"
+        title={m.gameStoresTitle()}
+        sub={m.gameYouPublish()}
+        mark={<YourTurn />}
+        foot={
+          <>
+            <AskButton question="released" game={game} main />
+            <Button
+              variant="secondary"
+              size="lg"
+              pending={busy}
+              data-game-settle="released"
+              onClick={() => settle("release", { released: "yes" })}
+            >
+              {m.gameReleasedSay()}
+            </Button>
+          </>
+        }
+      >
+        <fieldset className="fm-game-options" data-columns="3" aria-label={m.gameStoresTitle()}>
+          {STORES.map((id) => (
+            <label key={id} className="fm-game-option" data-low="">
+              <input
+                type="checkbox"
+                checked={stores.includes(id)}
+                disabled={busy}
+                data-game-answer={id}
+                onChange={() =>
+                  void changeGame({
+                    set: { stores: STORES.filter((one) => (one === id) !== stores.includes(one)) },
+                  })
+                }
+              />
+              <span>{storeWord(id)}</span>
+            </label>
+          ))}
+        </fieldset>
+        <OwnRow id="stores" game={game} />
+      </Now>
+      <Now
+        icon="list"
+        name="safe"
+        tone={left > 0 ? "off" : "done"}
+        title={m.gameReadyFirst()}
+        sub={left > 0 && m.gameSafeLeft({ count: formatNumber(left) })}
+        foot={left > 0 && <AskButton question="safe" game={game} main={false} />}
+      >
+        <ul className="fm-now-switches">
+          {SAFE.map((id) => (
+            <li key={id}>
+              <Switch
+                checked={safe.includes(id)}
+                disabled={busy}
+                label={SAFE_WORDS[id]()}
+                onChange={(on) =>
+                  void changeGame({
+                    set: { safe: SAFE.filter((one) => (one === id ? on : safe.includes(one))) },
+                  })
+                }
+              />
+            </li>
+          ))}
+        </ul>
+      </Now>
       <ul className="fm-game-list">
-        {SAFE.map((id) => (
-          <li key={id} className="fm-game-switch">
-            <Switch
-              checked={safe.includes(id)}
-              disabled={busy}
-              label={SAFE_WORDS[id]()}
-              onChange={(on) =>
-                void changeGame({
-                  set: { safe: SAFE.filter((one) => (one === id ? on : safe.includes(one))) },
-                })
-              }
-            />
-          </li>
-        ))}
         <WorkRows work={work} />
       </ul>
-      {left > 0 && <p className="fm-game-small">{m.gameSafeLeft({ count: formatNumber(left) })}</p>}
-      <div className="fm-game-foot">
-        <AskButton question="released" game={game} main />
-        {left > 0 && <AskButton question="safe" game={game} main={false} />}
-        <Button
-          variant="secondary"
-          size="lg"
-          pending={busy}
-          data-game-settle="released"
-          onClick={() => settle("release", { released: "yes" })}
-        >
-          {m.gameReleasedSay()}
-        </Button>
-      </div>
-      <p className="fm-game-small">{m.gameYouPublish()}</p>
     </>
   );
 }
@@ -983,38 +1261,45 @@ function LivePage({ game, work }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   return (
     <>
-      {work.length > 0 && (
-        <ul className="fm-game-list">
-          <WorkRows work={work} />
-        </ul>
-      )}
-      <div className="fm-game-options" data-columns="3">
-        {LIVE_ASKS.map(({ id, button, draft }) => (
-          <button
-            key={id}
-            type="button"
-            className="fm-game-option"
-            data-game-ask={id}
-            onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
-          >
-            {button()}
-          </button>
-        ))}
-      </div>
-      <SmallChange />
-      <div className="fm-game-foot">
-        <Button
-          size="lg"
-          pending={busy}
-          data-game-next-part="part"
-          onClick={() => void buildNextPart()}
-        >
-          {m.gameLiveNewPart()}
-        </Button>
-        <Button variant="ghost" size="lg" data-game-another="" onClick={startAnother}>
-          {m.gameAnother()}
-        </Button>
-      </div>
+      <Now
+        icon="people"
+        name="live"
+        title={m.gameLiveTitle()}
+        mark={<YourTurn />}
+        foot={
+          <>
+            <Button
+              size="lg"
+              pending={busy}
+              data-game-next-part="part"
+              onClick={() => void buildNextPart()}
+            >
+              {m.gameLiveNewPart()}
+            </Button>
+            <Button variant="secondary" size="lg" data-game-another="" onClick={startAnother}>
+              {m.gameAnother()}
+            </Button>
+          </>
+        }
+      >
+        <div className="fm-game-options" data-columns="3">
+          {LIVE_ASKS.map(({ id, button, draft }) => (
+            <button
+              key={id}
+              type="button"
+              className="fm-game-option"
+              data-game-ask={id}
+              onClick={() => askGm(draft({ name: journey.name, folder: folderWords(game) }))}
+            >
+              {button()}
+            </button>
+          ))}
+        </div>
+        <SmallChange />
+      </Now>
+      <ul className="fm-game-list">
+        <WorkRows work={work} />
+      </ul>
       <details className="fm-game-more">
         <summary>{m.gameFilesWhere()}</summary>
         <p className="fm-game-small">{m.gameFilesAt({ folder })}</p>
@@ -1059,7 +1344,7 @@ function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open:
               <b>{answers.pitch}</b>
             </span>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
               aria-label={m.gameDecisionChangeLabel({ decision: titleOf("pitch", answers) })}
               onClick={() => askQuestions("idea", ["pitch"])}
@@ -1079,7 +1364,7 @@ function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open:
                   <b>{said(id)}</b>
                 </span>
                 <Button
-                  variant="ghost"
+                  variant="secondary"
                   size="sm"
                   aria-label={m.gameDecisionChangeLabel({ decision: title })}
                   onClick={() => askQuestions(step, [id])}

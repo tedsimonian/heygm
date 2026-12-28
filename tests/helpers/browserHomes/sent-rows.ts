@@ -60,7 +60,7 @@ export default function seed(userDataDir: string, home: SentRowsHome): void {
     const kept = keepImages("card-line-pictures", [
       {
         mimeType: "image/png",
-        data: png("release-notes/pictures/home-scene-never-cut-light.png"),
+        data: png("tests/fixtures/pictures/home-scene-never-cut-light.png"),
         name: home.pictures[0],
       },
       {
