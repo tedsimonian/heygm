@@ -3,6 +3,7 @@ import { openingWords } from "@shared/story/card";
 import type { StoryBook, StoryPage } from "@shared/story/types";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
+import { NamedGlance } from "./StoryNames";
 import { chapterStrips, movedScene } from "./sceneMoves";
 import { PageState } from "./storyParts";
 
@@ -107,7 +108,9 @@ function SceneFace({ book, page, asked }: { book: StoryBook; page: StoryPage; as
   return (
     <>
       <span data-story-shot-words="">
-        {openingWords(draft.scene?.synopsis || draft.body) || m.storyCardEmpty()}
+        <NamedGlance
+          text={openingWords(draft.scene?.synopsis || draft.body) || m.storyCardEmpty()}
+        />
       </span>
       {way ? <small>{m.storyFromChoice({ choice: way })}</small> : null}
       <b>{draft.title}</b>

@@ -945,6 +945,7 @@ describe("ipc contract", () => {
       "inf:story:page:remove",
       "inf:story:page:save",
       "inf:story:shelf",
+      "inf:story:sort",
       "inf:story:suggestion:answer",
       "inf:story:write",
       "inf:story:writer:get",

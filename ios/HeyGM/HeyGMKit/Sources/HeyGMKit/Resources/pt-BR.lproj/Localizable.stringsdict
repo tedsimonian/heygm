@@ -6051,6 +6051,42 @@
       <string>Nenhuma contradição encontrada. %1$ld páginas aprovadas foram lidas.</string>
     </dict>
   </dict>
+  <key>storySaidWhy</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Esta venceu porque %1$ld coisa combina. Vence a fala com mais.</string>
+      <key>many</key>
+      <string>Esta venceu porque %1$ld coisas combinam. Vence a fala com mais.</string>
+      <key>other</key>
+      <string>Esta venceu porque %1$ld coisas combinam. Vence a fala com mais.</string>
+    </dict>
+  </dict>
+  <key>storyTruthPieces</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Só %1$ld peça. Fácil de perder.</string>
+      <key>many</key>
+      <string>%1$ld peças no jogo</string>
+      <key>other</key>
+      <string>%1$ld peças no jogo</string>
+    </dict>
+  </dict>
   <key>storyWaiting</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
