@@ -1354,12 +1354,18 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 Host adapters and system integrations read it, while explicitly supplied platform inputs remain usable in focused tests.
 `src/shared/platform.ts` owns the desktop profile: the fallback login shell and whether Electron supports native login items.
 Mac uses zsh and its existing login-item APIs; Linux uses sh and never calls those APIs.
-The same file owns each desktop's conventions (`desktopConventions`, read in the main process through `hostDesktop()` and in the page through `thisDesktop()`), the design skill's "One window on every desktop" in typed form.
+The same file owns each desktop's conventions (`desktopConventions`,
+read in the main process through `hostDesktop()` and in the page through `thisDesktop()`),
+the design skill's "One window on every desktop" in typed form.
 The window looks the same on every desktop, and only what the system or its keyboard decides differs; a platform the app has no conventions for takes a Mac's.
 A unit that needs one takes it from its composer rather than reading the host itself: the core's default dictation key comes from `host.app.platform`, and the shell's keys from `ShellOptions.keySystem`, so a unit test reads the same on a Mac and on the Linux runner.
 
 - Keys: a Mac's ⌘, or Ctrl in ⌘'s place on every other desktop (`docs/keyboard.md`, "Keys on each system").
-- Window controls: on every desktop the window has no system frame, and its top bar draws Minimize, Maximize or Restore and Close window at its right (`src/main/windowControls.ts`, the host channels `inf:window:control` and `inf:window:state`).
+- Window controls:
+  on every desktop the window has no system frame,
+  and its top bar draws Minimize,
+  Maximize or Restore and Close window at its right (`src/main/windowControls.ts`,
+  the host channels `inf:window:control` and `inf:window:state`).
 - App menu: a Mac shows the front app's menu at the top of the screen, which no app can leave out, so HeyGM fills it there (`menuBar`).
   Any other desktop sets no application menu, so no window carries Electron's default menu or its keys; the window takes Ctrl+Q and Ctrl+W itself (`followWindowCommands`).
 - Closing: a Mac keeps HeyGM in its Dock; another desktop keeps it working with its icon in the top bar (`src/main/trayIcon.ts`, drawn by `scripts/render-app-icon.mjs`).

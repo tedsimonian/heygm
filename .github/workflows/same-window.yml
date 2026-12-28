@@ -63,6 +63,7 @@ jobs:
   compare:
     name: Compare the three systems
     needs: draw
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -77,3 +78,11 @@ jobs:
           pattern: same-window-*
           path: drawn
       - run: node scripts/same-window.ts drawn
+      - name: Pictures in the log (removed before merge)
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          for n in dark-Home light-Home dark-Story dark-Settings-Appearance light-Settings-Panels; do
+            montage drawn/same-window-{linux,windows,mac}/$n.png -tile 1x3 -geometry 1280x+0+6 -quality 70 /tmp/p.jpg
+            echo "PIC $n.png"; base64 -w 4000 /tmp/p.jpg; echo "ENDPIC"
+          done

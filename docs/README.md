@@ -183,6 +183,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
+- `mac-app.md`: the Mac app without an Apple account, and the switch that turns its installer on.
 - `mac-installation.md`: installing and updating HeyGM on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.

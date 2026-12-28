@@ -15,7 +15,7 @@ import { lintMacTag, macTests, needsMac } from "./lint/e2eMacTag";
  * skipped there without it.
  */
 
-const untag = (source: string) => source.replace(/\{\s*tag: MAC_ONLY_TAG,?\s*\},\s*/, "");
+const untag = (source: string) => source.replace(/\{\s*tag: MAC_ONLY_TAG,?\s*\},\s*/g, "");
 const spec = (name: string) => readFileSync(new URL(`./e2e/${name}`, import.meta.url), "utf8");
 
 function lint(source: string): { line: number; message: string }[] {

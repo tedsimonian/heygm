@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "one-window-on-mac",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "HeyGM looks the same on Mac, Windows and Linux",
+      "body": "The Mac window now has the same bar, buttons, background and settings as Windows and Linux. Arrows and key pictures are drawn in the same shape on every computer. The Mac settings Window wash and Show in dock are gone.",
+      "noPicture": "The change makes the Mac window match the pictures the other systems already have.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

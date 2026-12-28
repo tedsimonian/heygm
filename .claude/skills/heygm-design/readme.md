@@ -203,7 +203,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
-  One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure; large areas are the tint over the desktop - `--material-tint`, the void at 40% by default - and read against the blurred desktop rather than as a fixed opaque color.
+  One accent at a time within each thing being read - a screen's chrome, and inside a card each figure on its own, so a card with several figures may light one element per figure.
 - **Type:** Pixelify Sans for titles (`--font-title`, with `font-variant-ligatures: none`, since its "fi" joins into another letter; Handjet draws Vietnamese titles, which Pixelify Sans lacks), Onest for every other word (`--font-ui`), JetBrains Mono for data.
   The phone apps keep Space Grotesk.
   **The font choice:** Settings → Appearance lets a person put any installed font, or the computer's own, in three places - the app (`--font-ui`), reading, what the crew writes on cards (`--font-text`, the app's face unless chosen), and code (`--font-mono`).
@@ -228,8 +228,6 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 - **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
   No textures, no patterns.
   Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
-  Hairlines (`--line-1`) and tertiary text (`--fg-3`) are set for the material, not the opaque void.
-  Reduce transparency in macOS accessibility brings the opaque `--bg-0` back.
   While Settings shows, the same one tint rises to at least 65%, and a stronger wash is kept (`components/core/SettingsTabs.prompt.md`, "On the see-through window").
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
@@ -381,6 +379,7 @@ KeyCap exists because keybinds are a first-class UI concept here.
 ## Offline completeness
 This package is fully self-contained; nothing loads from a CDN at runtime.
 - Fonts: Pixelify Sans, Handjet, Onest, JetBrains Mono and the phones' Space Grotesk as woff2 binaries are vendored in `assets/fonts/` (SIL Open Font License 1.1); `tokens/fonts.css` declares local `@font-face` rules.
+  "HeyGM Signs" (Inter, Noto Sans Symbols 2, Noto Sans Math) stands after every face and draws the arrows, key pictures and other signs a face lacks, so a new sign is added there before it is used (`docs/fonts.md`, "Signs").
   Pixelify Sans is our changed copy: its C, B and 2 are redrawn, since they read as O, 8 and S. Regeneration instructions are in the header of that file.
 - Mock runtime: the click-through pages (`ui_kits/`, `components/*.card.html`) load React 18.3.1, ReactDOM, and Babel standalone 7.29.0 from `vendor/` (verified against the upstream SRI hashes).
   This runtime is for the mock only - production code bundles its own dependencies.

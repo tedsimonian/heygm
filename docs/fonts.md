@@ -26,10 +26,10 @@ A saved font this computer does not have stays chosen, and its row says it is no
 ## How a choice reaches every view
 
 Every view reads the type tokens, and no view names a font outright.
-Each token is a stack: the face, then the faces for other scripts, then the computer's own (`tokens/typography.css`):
+Each token is a stack: the face, then HeyGM's own signs, then the faces for other scripts, then the computer's own (`tokens/typography.css`):
 
 ```css
---font-ui: var(--font-ui-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
+--font-ui: var(--font-ui-face), "HeyGM Signs", var(--font-script-ui, system-ui), system-ui, sans-serif;
 ```
 
 A choice sets only the faces, `--font-ui-face`, `--font-text-face` and `--font-mono-face`, each the chosen family with HeyGM's own after it for any letter it lacks (`fontDeclarations`).
@@ -39,6 +39,13 @@ A preview drawn in a project's own look keeps its own fonts, since it names them
 
 A key hint on a button takes the room of the code font's glyphs: the window measures one glyph of the chosen code font and sets `--key-glyph`, and a button reserves that room for each glyph of the key (`keyPadding` in `src/renderer/src/design/core/Button.tsx`).
 HeyGM's own JetBrains Mono needs no measuring.
+
+## Signs
+
+An arrow, a tick or a key picture such as ⌘ or ⇥ is not a letter, and a letter font often lacks it.
+Left alone, each system draws it in some font of its own, in another shape and width.
+So `tokens/fonts.css` adds each face's own signs where its upstream font has them, and the family "HeyGM Signs" for the rest, which every stack names after its face.
+Before a view uses a new sign, add it there: `tests/e2e/same-window.spec.ts` fails on any word drawn in a computer's own font.
 
 ## Letters in other scripts
 

@@ -21,21 +21,24 @@ import { runFromSearch } from "./windowKeys";
  */
 const kept = process.env.HEYGM_SAME_WINDOW;
 
-/** Everything the page draws, with its motion stopped at its start: boxes, looks and animations. */
+/** Everything the page draws: what ends is ended, what loops stands at its start, and then moves on. */
 function drawn() {
-  const moving = document.getAnimations().map((animation) => {
-    const effect = animation.effect as KeyframeEffect | null;
+  const loops: Animation[] = [];
+  for (const animation of document.getAnimations()) {
     // One a scroll drives stands where its scroll does.
-    if (animation.timeline === document.timeline) {
+    if (animation.timeline !== document.timeline) continue;
+    if (animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY) {
       animation.pause();
       animation.currentTime = 0;
-    }
+      loops.push(animation);
+    } else animation.finish();
+  }
+  const moving = loops.map((animation) => {
+    const effect = animation.effect as KeyframeEffect;
     return JSON.stringify([
-      (animation as CSSAnimation).animationName ??
-        (animation as CSSTransition).transitionProperty ??
-        "",
-      effect?.getTiming() ?? null,
-      effect?.getKeyframes() ?? null,
+      (animation as CSSAnimation).animationName ?? "",
+      effect.getTiming(),
+      effect.getKeyframes(),
     ]);
   });
   const looks = [
@@ -68,6 +71,8 @@ function drawn() {
             .filter((node) => node.nodeType === Node.TEXT_NODE)
             .map((node) => node.textContent?.trim())
             .join(" ")
+            // This run's own scratch folder, another one each time.
+            .replace(/\S*heygm-e2e-\S+/g, "a folder")
             .trim(),
           box: [x, y, width, height].map((side) => Math.round(side * 10) / 10),
           look: looks.map((name) => style[name]),
@@ -75,6 +80,7 @@ function drawn() {
       ];
     },
   );
+  for (const loop of loops) loop.play();
   return { looks, elements, moving: moving.toSorted() };
 }
 
@@ -121,10 +127,21 @@ for (const theme of ["dark", "light"] as const) {
     const read = async (screen: string) => {
       const name = `${theme}-${screen.replace(/\W+/g, "-")}`;
       await page.evaluate(() => document.fonts.ready);
+      // Read until two readings agree: a list still loading or a scene still gliding is no picture.
+      let record = "";
+      await expect
+        .poll(
+          async () => {
+            const before = record;
+            record = JSON.stringify(await page.evaluate(drawn));
+            return record === before;
+          },
+          { message: `${name} comes to rest`, intervals: [300], timeout: 20_000 },
+        )
+        .toBe(true);
       foreign.push(...(await computerFonts(page)).map((line) => `${name}: ${line}`));
       if (!kept) return;
-      const record = await page.evaluate(drawn);
-      writeFileSync(join(kept, `${name}.json`), JSON.stringify(record));
+      writeFileSync(join(kept, `${name}.json`), record);
       await page.screenshot({ path: join(kept, `${name}.png`) });
     };
     const topBar = (name: string) => page.getByRole("button", { name, exact: true });
@@ -158,7 +175,7 @@ for (const theme of ["dark", "light"] as const) {
         await read(`Settings ${name}`);
       }
       if (kept) writeFileSync(join(kept, `${theme}-fonts.json`), JSON.stringify(foreign, null, 1));
-      else expect(foreign).toEqual([]);
+      expect(foreign).toEqual([]);
     } finally {
       await close();
     }

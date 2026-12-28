@@ -2,13 +2,18 @@ name: Mac app
 
 # Builds and opens HeyGM on GitHub's own Macs, with no Apple account and no
 # secret (docs/mac-app.md). It makes the installer a person downloads only when
-# the owner has set the repository variable MAKE_INSTALLERS to "on". It runs a stranger's code on a pull request,
-# so the rules at the top of checks.yml hold here too.
+# the owner has set the repository variable MAKE_INSTALLERS to "on". It runs a
+# stranger's code on a pull request, so the rules at the top of checks.yml hold
+# here too.
 on:
   workflow_call:
     inputs:
       version:
         description: The version the app carries, such as 0.2.0-beta.1; empty keeps package.json's
+        type: string
+        default: ''
+      ref:
+        description: The release's own commit, whose patch notes an earlier job of the run left; empty tests the run's commit
         type: string
         default: ''
   pull_request:
@@ -38,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
       - uses: ./.github/actions/pnpm
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -54,8 +60,17 @@ jobs:
       - run: pnpm build
         env:
           HEYGM_RELEASE_VERSION: ${{ inputs.version }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: ${{ inputs.ref }}
+        with:
+          name: release-notes-catalog
+          path: packaging/generated
+      - run: mkdir -p packaging/generated/release-notes/pictures
+        if: ${{ inputs.ref }}
       - name: Pack the app
         env:
+          # The signature is ad hoc, so a pull request has no certificate to misuse.
+          CSC_FOR_PULL_REQUEST: 'true'
           VERSION: ${{ inputs.version }}
           # An app folder to test, or the disk image and its zip.
           KINDS: ${{ vars.MAKE_INSTALLERS == 'on' && 'dmg zip' || 'dir' }}
@@ -63,9 +78,25 @@ jobs:
           pnpm exec electron-builder --mac $KINDS --universal --publish never \
             --config electron-builder.mac.yml ${VERSION:+"-c.extraMetadata.version=$VERSION"}
           ls -lh dist
+      - name: Check the patch notes in the app
+        if: ${{ inputs.ref }}
+        env:
+          VERSION: ${{ inputs.version }}
+          REF: ${{ inputs.ref }}
+        run: |
+          APP="$(find dist -maxdepth 2 -name HeyGM.app -path '*universal/*')"
+          node scripts/release-notes.ts verify-package --version "$VERSION" --source "$REF" \
+            --catalog "$APP/Contents/Resources/release-notes.json"
       # Opened the way a person opens it: from the disk image when there is one.
       - name: Install the app and open it
         run: scripts/check-mac-app.sh dist "$RUNNER_TEMP/mac-check"
+      - name: Pictures in the log (removed before merge)
+        if: ${{ !cancelled() }}
+        run: |
+          for p in "$RUNNER_TEMP"/mac-check/*.png; do
+            sips -s format jpeg -s formatOptions 60 -Z 1300 "$p" --out /tmp/p.jpg >/dev/null
+            echo "PIC $(basename "$p")"; base64 -b 4000 -i /tmp/p.jpg; echo "ENDPIC"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
