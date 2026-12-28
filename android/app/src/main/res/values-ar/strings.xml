@@ -1293,6 +1293,7 @@
         <item quantity="many">%1$s إيداعًا لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
         <item quantity="other">%1$s إيداع لا يُنسب إلى أحد: عنوان المؤلف أو المُودِع فيها لا يخص أي شخص</item>
     </plurals>
+    <string name="cardCostClosedTask">أنفقت المهمة المغلقة «%3$s» والعمل الناتج عنها نحو %2$s، متجاوزةً الحد البالغ %1$s.</string>
     <string name="cardCreditsKeepWaiting">متابعة الانتظار</string>
     <string name="cardCrewRefusedHeld">لن يبدأ أي عمل جديد للطاقم على هذا الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه. يبقى إيقاف الحساب مؤقتًا أو إزالته في الإعدادات.</string>
     <string name="cardCrewRefusedKeep">إبقاؤه محتجزًا</string>

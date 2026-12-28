@@ -882,6 +882,7 @@
 "cardConsentUses" = "Sử dụng";
 "cardConsentUsesLine" = "Sử dụng %1$@: %2$@";
 "cardConsentUsesWhy" = "Lý do, theo lời mô tả: “%1$@”";
+"cardCostClosedTask" = "Tác vụ đã đóng “%3$@” và phần việc sinh ra từ nó đã tiêu khoảng %2$@, vượt giới hạn %1$@.";
 "cardCreditsKeepWaiting" = "Tiếp tục chờ";
 "cardCrewRefusedHeld" = "Không có công việc mới nào của thủy thủ đoàn bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.";
 "cardCrewRefusedKeep" = "Tiếp tục giữ lại";

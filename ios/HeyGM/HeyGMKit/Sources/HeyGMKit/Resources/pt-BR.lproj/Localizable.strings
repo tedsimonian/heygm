@@ -882,6 +882,7 @@
 "cardConsentUses" = "Usa";
 "cardConsentUsesLine" = "Usa %1$@: %2$@";
 "cardConsentUsesWhy" = "Por quê, nas palavras dele: “%1$@”";
+"cardCostClosedTask" = "A tarefa fechada “%3$@” e o trabalho que veio dela gastaram cerca de %2$@, acima do limite de %1$@.";
 "cardCreditsKeepWaiting" = "Continuar esperando";
 "cardCrewRefusedHeld" = "Nenhum trabalho novo da tripulação começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.";
 "cardCrewRefusedKeep" = "Manter retida";

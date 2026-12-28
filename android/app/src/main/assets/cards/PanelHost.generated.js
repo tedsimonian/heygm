@@ -36312,6 +36312,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} commits credit nobody: their author or committer address belongs to no person`;
     }
   }
+  function cardCostClosedTask(input2) {
+    const limit = input2.limit;
+    const spent = input2.spent;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنفقت المهمة المغلقة «${task}» والعمل الناتج عنها نحو ${spent}، متجاوزةً الحد البالغ ${limit}.`;
+      case "cs":
+        return `Uzavřený úkol „${task}“ a práce, která z něj vzešla, stály asi ${spent}, což je víc než jejich limit ${limit}.`;
+      case "de":
+        return `Die abgeschlossene Aufgabe „${task}“ und die daraus entstandene Arbeit haben etwa ${spent} ausgegeben und damit ihr Limit von ${limit} überschritten.`;
+      case "es":
+        return `La tarea cerrada “${task}” y el trabajo que surgió de ella han gastado unos ${spent} y han superado su límite de ${limit}.`;
+      case "fr":
+        return `La tâche fermée « ${task} » et le travail qui en découle ont dépensé environ ${spent}, au-delà de leur limite de ${limit}.`;
+      case "ja":
+        return `完了したタスク「${task}」とそこから生まれた作業が、合わせて約${spent}を使い、上限の${limit}を超えました。`;
+      case "ko":
+        return `닫힌 작업 ‘${task}’과 거기서 나온 작업이 약 ${spent}를 써서 한도 ${limit}를 넘었어요.`;
+      case "pl":
+        return `Zamknięte zadanie „${task}” i praca, która z niego wynikła, kosztowały około ${spent}, czyli więcej niż ich limit ${limit}.`;
+      case "pt-BR":
+        return `A tarefa fechada “${task}” e o trabalho que veio dela gastaram cerca de ${spent}, acima do limite de ${limit}.`;
+      case "ru":
+        return `Закрытая задача «${task}» и работа, которая из неё выросла, потратили около ${spent} — больше их лимита ${limit}.`;
+      case "vi":
+        return `Tác vụ đã đóng “${task}” và phần việc sinh ra từ nó đã tiêu khoảng ${spent}, vượt giới hạn ${limit}.`;
+      case "zh-Hans":
+        return `已关闭的任务“${task}”和由它产生的工作共花费约 ${spent}，超过了 ${limit} 的上限。`;
+      case "zh-Hant":
+        return `已關閉的任務「${task}」和由它產生的工作共花費約 ${spent}，超過了 ${limit} 的上限。`;
+      case "en-XA":
+        return `[“${task}”, ŵĥîçĥ îš çļöšéð, áñð ţĥé ŵöŕķ ţĥáţ çáɱé ƒŕöɱ îţ ĥáṽé šþéñţ áƀöûţ ${spent}, þášţ ţĥéîŕ ļîɱîţ öƒ ${limit}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${task}‮”, which is closed, and the work that came from it have spent about ‬${spent}‮, past their limit of ‬${limit}‮.‬`;
+    }
+    return `“${task}”, which is closed, and the work that came from it have spent about ${spent}, past their limit of ${limit}.`;
+  }
   function cardCreditsKeepWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -372898,6 +372936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentUsesLine,
     cardConsentUsesWhy,
     cardContributionUncredited,
+    cardCostClosedTask,
     cardCreditsKeepWaiting,
     cardCrewRefusedHeld,
     cardCrewRefusedKeep,
@@ -382435,6 +382474,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentUsesLine": ["integration", "names"],
     "cardConsentUsesWhy": ["why"],
     "cardContributionUncredited": ["count"],
+    "cardCostClosedTask": ["limit", "spent", "task"],
     "cardCreditsKeepWaiting": [],
     "cardCrewRefusedHeld": [],
     "cardCrewRefusedKeep": [],

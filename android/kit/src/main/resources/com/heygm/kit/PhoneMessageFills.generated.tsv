@@ -932,6 +932,7 @@ cardConsentUsesEvents	count,integration,names	count
 cardConsentUsesLine	integration,names	
 cardConsentUsesWhy	why	
 cardContributionUncredited	count	count
+cardCostClosedTask	limit,spent,task	
 cardCreditsKeepWaiting		
 cardCrewRefusedHeld		
 cardCrewRefusedKeep		

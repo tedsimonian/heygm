@@ -1038,6 +1038,7 @@
     <plurals name="cardContributionUncredited">
         <item quantity="other">%1$s 个提交未计入任何人名下：其作者或提交者地址不属于任何人</item>
     </plurals>
+    <string name="cardCostClosedTask">已关闭的任务“%3$s”和由它产生的工作共花费约 %2$s，超过了 %1$s 的上限。</string>
     <string name="cardCreditsKeepWaiting">继续等待</string>
     <string name="cardCrewRefusedHeld">在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。暂停或移除账户仍在设置中进行。</string>
     <string name="cardCrewRefusedKeep">继续保留</string>

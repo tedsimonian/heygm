@@ -302,6 +302,7 @@
     "plural": "count",
     "other": "{count} 件のコミットは誰の功績にもなりません。作成者またはコミッターのアドレスがどの人にも結び付いていません"
   },
+  "cardCostClosedTask": "完了したタスク「{task}」とそこから生まれた作業が、合わせて約{spent}を使い、上限の{limit}を超えました。",
   "cardCreditsKeepWaiting": "このまま待つ",
   "cardCrewRefusedHeld": "再開するまで、このアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。アカウントの一時停止や削除は引き続き設定で行います。",
   "cardCrewRefusedKeep": "保留のままにする",

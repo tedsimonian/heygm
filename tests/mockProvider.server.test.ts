@@ -578,7 +578,10 @@ describe("each wire carries a text turn and a tool turn the way its client reads
         data: {
           type: "message_delta",
           delta: { stop_reason: "end_turn", stop_sequence: null },
-          usage: { output_tokens: 17 },
+          usage: {
+            output_tokens: 17,
+            iterations: [{ type: "message", input_tokens: 42, output_tokens: 17 }],
+          },
         },
       },
       { event: "message_stop", data: { type: "message_stop" } },

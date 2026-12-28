@@ -1140,6 +1140,7 @@
         <item quantity="many">%1$s commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa</item>
         <item quantity="other">%1$s commits não creditam ninguém: o endereço do autor ou de quem fez o commit não pertence a nenhuma pessoa</item>
     </plurals>
+    <string name="cardCostClosedTask">A tarefa fechada “%3$s” e o trabalho que veio dela gastaram cerca de %2$s, acima do limite de %1$s.</string>
     <string name="cardCreditsKeepWaiting">Continuar esperando</string>
     <string name="cardCrewRefusedHeld">Nenhum trabalho novo da tripulação começa nesta conta, e o que já está nela espera, até você retomá-la. Pausar ou remover a conta continua nos Ajustes.</string>
     <string name="cardCrewRefusedKeep">Manter retida</string>

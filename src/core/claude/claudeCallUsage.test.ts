@@ -145,6 +145,43 @@ describe("approved Claude local-cost reports and independent turn-end fallback",
     expect(recorded.map((u) => u.models?.[0]?.model)).toEqual([other.model, CALL.model]);
     expect(calls.settle(ending(CALL, other))).toEqual([{ type: "turn_end", taskId: "task" }]);
   });
+  // Read from a real run's saved replies: every one listed its own sampling once.
+  it.each([
+    [[{ type: "message", input_tokens: 42 }]],
+    [[{ type: "message", model: CALL.model }]],
+    [
+      [
+        { type: "message", model: CALL.model },
+        { type: "message", model: CALL.model },
+      ],
+    ],
+    [[]],
+  ])("charges an ordinary reply that lists only its own sampling: %j", (iterations) => {
+    const { calls, recorded } = setup();
+    completed(calls, CALL, { iterations });
+    calls.report(CALL);
+    nextBoundary(calls);
+    expect(recorded).toHaveLength(1);
+    expect(calls.settle(ending(CALL))).toEqual([{ type: "turn_end", taskId: "task" }]);
+  });
+  it.each(["advisor_message", "fallback_message", "compaction"])(
+    "leaves a reply with a %s iteration to the result",
+    (type) => {
+      const { calls, recorded } = setup();
+      const own = { type: "message", model: CALL.model };
+      completed(calls, CALL, { iterations: [own, { type, model: "claude-sonnet-5-5" }] });
+      calls.report(CALL);
+      nextBoundary(calls);
+      expect(recorded).toEqual([]);
+    },
+  );
+  it("leaves a sampling by another model to the result", () => {
+    const { calls, recorded } = setup();
+    completed(calls, CALL, { iterations: [{ type: "message", model: "claude-sonnet-5-5" }] });
+    calls.report(CALL);
+    nextBoundary(calls);
+    expect(recorded).toEqual([]);
+  });
   it("does not treat incomplete, failed or advisor-bearing requests as independently priced calls", () => {
     const { calls, recorded } = setup();
     completed(calls, CALL, { iterations: [{ model: "claude-sonnet-5-5" }] });
