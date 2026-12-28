@@ -1288,6 +1288,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     }
     const to = shown[pagedIndex(index, shown.length, dir)]?.id;
     turned.current = to ? { to, dir } : null;
+    pointedAt.current = to ?? null;
     if (dir === 1) nextCard();
     else prevCard();
   };
@@ -1298,6 +1299,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (!entry) return;
     if (listing) return lightListRow(to);
     turned.current = { to: entry.id, dir: 0 };
+    pointedAt.current = entry.id;
     showNewCard(unreadEntry?.id);
   };
   // The thread collapses into the card's foot or opens beside it again. A
