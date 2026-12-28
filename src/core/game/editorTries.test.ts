@@ -102,7 +102,7 @@ describe("a test of an editor", () => {
     ],
     ["a file that is not there", `import { a } from "../../x.js"; a;`, /imports/],
     ["broken code", `export const once = (`, /drops\.js:1/],
-    ["too much code", `// ${"x".repeat(500_000)}`, /too much/],
+    ["too much code", `// ${"x".repeat(530_000)}`, /too much/],
   ])("refuses %s in words the helper can act on", async (_, text, words) => {
     const made = await make({ ".heygm/editors/drops.js": text });
     expect("problem" in made && made.problem).toMatch(words);

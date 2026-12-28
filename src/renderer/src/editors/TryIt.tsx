@@ -1,5 +1,5 @@
 import { type Json, sameValue } from "@shared/editors/data";
-import type { EditorData, TryScript } from "@shared/editors/editor";
+import { type EditorData, TRY_WRONG, type TryScript } from "@shared/editors/editor";
 import type { PartProps } from "@shared/editors/parts";
 import { withPicks } from "@shared/editors/rows";
 import * as m from "@shared/i18n/messages.generated";
@@ -26,7 +26,6 @@ const amountSchema = z.number().or(z.literal(Number.POSITIVE_INFINITY));
 type Said = z.output<typeof saysSchema>;
 type Read<T> = { value: T } | { problem: string };
 
-// What a test got wrong is read by the helper that mends it.
 /** One answer of the test, read; what is wrong with it is for the helper that made it. */
 function readAs<T>(
   schema: z.ZodType<T, unknown>,
@@ -37,13 +36,6 @@ function readAs<T>(
   const read = schema.safeParse(got?.value);
   return read.success ? { value: read.data } : { problem: wants };
 }
-// i18n-exempt: what is wrong with a test, for the crewmate that mends it
-const WRONG = {
-  once: "once must return a sentence, or { says, more }",
-  many: "many must return one number",
-  slow: "it took longer than 3 seconds; try fewer times",
-  start: "it did not start",
-};
 
 export type TryItProps = Omit<PartProps<"Try">, "run"> & {
   /** The script, or none while the editor says what is wrong with it. */
@@ -102,8 +94,8 @@ export function TryIt(props: TryItProps) {
       });
       if (!got) stopped.current = numbers;
       if (mine !== turn.current) return;
-      const [now = { problem: WRONG.slow }, before] = (got ?? []).map((one) =>
-        readAs(amountSchema, one, WRONG.many),
+      const [now = { problem: TRY_WRONG.slow }, before] = (got ?? []).map((one) =>
+        readAs(amountSchema, one, TRY_WRONG.many),
       );
       setBars({ now, ...(before ? { before } : {}) });
       // With the person's numbers alone it may be the numbers; with the game's own it is the test.
@@ -113,12 +105,12 @@ export function TryIt(props: TryItProps) {
     return () => clearTimeout(timer);
   }, [ready, run, numbers]);
   useEffect(() => {
-    if (stuck) broken.current(WRONG.start);
+    if (stuck) broken.current(TRY_WRONG.start);
   }, [stuck]);
 
   const press = async () => {
     const got = await run({ many: false, numbers: [data], pick: picked });
-    const said = got ? readAs(saysSchema, got[0], WRONG.once) : { problem: WRONG.slow };
+    const said = got ? readAs(saysSchema, got[0], TRY_WRONG.once) : { problem: TRY_WRONG.slow };
     setOnce({ said, data, picked: picked ?? null });
   };
   // A result of other numbers would be read as a result of these.

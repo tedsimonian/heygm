@@ -325,6 +325,15 @@ export type EditorListing = z.infer<typeof editorListingSchema>;
 export const tryScriptSchema = z.strictObject({ code: z.string(), copy: z.boolean() });
 export type TryScript = z.infer<typeof tryScriptSchema>;
 
+/** What a test can get wrong in the window, for the helper that mends it. */
+// i18n-exempt: what is wrong with a test, for the crewmate that mends it
+export const TRY_WRONG = {
+  once: "once must return a sentence, or { says, more }",
+  many: "many must return one number",
+  slow: "it took longer than 3 seconds; try fewer times",
+  start: "it did not start",
+};
+
 export const editorViewSchema = z.strictObject({
   repoId: z.string(),
   id: z.string(),

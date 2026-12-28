@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { TRY_WRONG } from "../../src/shared/editors/editor";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
 import { focusOn, pressKey } from "./windowKeys";
@@ -19,6 +20,15 @@ const beside = (first: object, tried: object, component = "Row") => [
 ];
 const editor = (title: string, data: object, components: object[]) =>
   JSON.stringify({ version: 1, title, data, components }, null, 2);
+
+/** What this file's own rules say. */
+const SAID = {
+  strike: "5 damage in all.",
+  ember: "12 damage in all.",
+  lap: "45.6 seconds.",
+  alone: "Reached: nothing",
+  wheels: "this car has no wheels",
+};
 
 const GAMES: Record<string, Record<string, string>> = {
   loot: {
@@ -110,7 +120,7 @@ export const many = (_, card) => Math.ceil(40 / total(card));`,
     // Copied from car.gd. At 13 it never ends, at 666 it throws, and it may reach nothing.
     ".heygm/editors/car.js": `const lap = ({ speed, grip }) => {
   while (speed === 13);
-  if (speed === 666) throw new Error("this car has no wheels");
+  if (speed === 666) throw new Error("${SAID.wheels}");
   return 60 - speed * 0.12 - grip * 0.08 + Math.max(0, speed - grip * 1.4) * 0.3;
 };
 export const once = ({ car }) => {
@@ -202,7 +212,7 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await main.getByRole("button", { name: /Strike/ }).click();
     await expect(which).toHaveValue("1");
     await btn("Play the card").click();
-    await expect(said).toHaveText("5 damage in all.");
+    await expect(said).toHaveText(SAID.strike);
     await field("Damage").fill("20");
     await expect(before.locator("b")).toHaveText("8");
     await expect(now.locator("b")).toHaveText("2");
@@ -215,7 +225,7 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await which.selectOption("Ember");
     await expect(now.locator("b")).toHaveText("4");
     await btn("Play the card").click();
-    await expect(said).toHaveText("12 damage in all.");
+    await expect(said).toHaveText(SAID.ember);
     // A new card is not in the game yet, so there is nothing to compare it with.
     await btn(m.editorAdd()).click();
     await field("Damage").fill("10");
@@ -229,17 +239,17 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await go("car");
     await expect(box).toContainText(m.editorTryCopy());
     await btn("Drive one lap").click();
-    await expect(said).toContainText("45.6 seconds.");
-    await expect(said).toContainText("Reached: nothing");
+    await expect(said).toContainText(SAID.lap);
+    await expect(said).toContainText(SAID.alone);
     await shot(page, "race");
     // One that throws or never ends says so here, and the next number works again.
     await field("Top speed").fill("666");
     await expect(box).toContainText(m.editorTryWrong());
     await box.getByRole("button", { name: m.editorProblemWhy() }).click();
-    await expect(box).toContainText("this car has no wheels");
+    await expect(box).toContainText(SAID.wheels);
     await shot(page, "race-wrong");
     await field("Top speed").fill("13");
-    await expect(box).toContainText("longer than 3 seconds", { timeout: 15_000 });
+    await expect(box).toContainText(TRY_WRONG.slow, { timeout: 15_000 });
     await expect(page.locator("[data-editors-trouble]")).toHaveCount(0);
     await field("Top speed").fill("100");
     await expect(now.locator("b")).toHaveText("48 s", { timeout: 15_000 });

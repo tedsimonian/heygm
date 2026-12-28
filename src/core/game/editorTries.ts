@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { posix } from "node:path";
 import { EDITORS_FOLDER, type TryScript } from "@shared/editors/editor";
+import { FRAME_TEMPLATE_MAX_BYTES } from "@shared/plugins/frameDocument";
 import type TypeScript from "typescript";
 import { errorText } from "../personal/errorText";
 
@@ -11,8 +12,6 @@ import { errorText } from "../personal/errorText";
  * sandboxed frame that reaches no file, no network and nothing of the app.
  */
 
-const FILES_MAX = 60;
-const CODE_MAX_BYTES = 400_000;
 const ENDINGS = ["", ".js", ".mjs", ".ts", ".tsx", ".jsx", "/index.js", "/index.ts"];
 
 /** One script, or what keeps it from being made, for the helper that mends it. */
@@ -84,17 +83,18 @@ export async function tryCode(
   const files: string[] = [];
   const seen = new Set([entry]);
   let size = 0;
+  /** More than a frame takes. */
+  const tooMuch = {
+    // i18n-exempt: what is wrong with a test, for the crewmate that mends it
+    problem: `${run} reaches too much of the game; import only the file with the rule`,
+  };
   try {
     for (const path of seen) {
       const text = await read(path);
       // i18n-exempt: what is wrong with a test, for the crewmate that mends it
       if (text === null) return { problem: `${path} is not there` };
       size += Buffer.byteLength(text);
-      if (seen.size > FILES_MAX || size > CODE_MAX_BYTES)
-        return {
-          // i18n-exempt: what is wrong with a test, for the crewmate that mends it
-          problem: `${run} reaches too much of the game; import only the file with the rule`,
-        };
+      if (size > FRAME_TEMPLATE_MAX_BYTES) return tooMuch;
       const code = path.endsWith(".json") ? `module.exports = ${text.trim()};` : plain(path, text);
       const links: Record<string, string> = {};
       for (const { fileName: name } of ts.preProcessFile(code, true, true).importedFiles) {
@@ -118,10 +118,10 @@ export async function tryCode(
   const code = `(() => {\nconst ENTRY = ${JSON.stringify(entry)};\nconst DATA = ${JSON.stringify(names)};\nconst FILES = {\n${files.join(",\n")}\n};\n${RUNNER}})();`;
   // The page reads every line end as one kind, so its check of the code must too; and it would end
   // at these, wherever they are in the code.
-  return {
-    code: code.replace(/\r\n?/g, "\n").replace(/<(\/script|!--)/gi, "\\x3c$1"),
-    copy: files.length === 1,
-  };
+  const safe = code.replace(/\r\n?/g, "\n").replace(/<(\/script|!--)/gi, "\\x3c$1");
+  // The page adds its own script tags around it.
+  if (`<script>${safe}</script>`.length > FRAME_TEMPLATE_MAX_BYTES) return tooMuch;
+  return { code: safe, copy: files.length === 1 };
 }
 
 /** One file as a script the frame can load: no types, no import or export left. */
