@@ -151,7 +151,7 @@ export const RETRIEVAL_TASK_GOAL =
  */
 export const STANDARD_TIER_HOST_BUTTONS_MARKER = "ship at the standard tier with host buttons";
 /**
- * Review carefully (INF-562). A spawn whose title carries this asks for the
+ * Review first (INF-562). A spawn whose title carries this asks for the
  * standard tier; the careful builder and its review are
  * `scenarios/reviewCarefully.ts`.
  */

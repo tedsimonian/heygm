@@ -25,7 +25,7 @@ function ledger() {
     });
   const task = (id: string, parentId?: string) =>
     seedTask(tasks, { id, title: id, status: "idle", ...(parentId ? { parentId } : {}) });
-  return { db, store, spend, task };
+  return { db, tasks, store, spend, task };
 }
 
 describe("CostLimitStore", () => {
@@ -43,6 +43,61 @@ describe("CostLimitStore", () => {
     expect(store.familySpend("plan")).toEqual({ usd: 50.75, unpriced: 1 });
     expect(store.familySpend("piece")).toEqual({ usd: 38.25, unpriced: 1 });
     expect(store.familySpend("other")).toEqual({ usd: 400, unpriced: 0 });
+    db.close();
+  });
+
+  // Found on Windows with a real plan: the first mate files an approved plan's
+  // round beside the plan, on its basis, so the round began a budget of its own.
+  it("counts work built on an accepted answer with it, never work built on merged work", () => {
+    const { db, tasks, store, spend, task } = ledger();
+    const close = (id: string, reason: "answered" | "merged") =>
+      tasks.close(id, { status: "done", reason, actor: "captain" });
+    const built = (id: string, basis: string) =>
+      seedTask(tasks, { id, title: id, status: "idle", shape: { kind: "implement", basis } });
+    task("plan");
+    const key = tasks.get("plan")?.key;
+    if (!key) throw new Error("a task has a key");
+    close("plan", "answered");
+    built("round", key.toLowerCase());
+    task("round-part", "round");
+    task("shipped");
+    close("shipped", "merged");
+    built("next", "shipped");
+    spend("plan", 30);
+    spend("round", 15);
+    spend("round-part", 6);
+    spend("shipped", 45);
+    spend("next", 10);
+    expect(store.familySpend("plan").usd).toBe(51);
+    expect(store.familySpend("round").usd).toBe(21);
+    expect(store.familySpend("shipped").usd).toBe(45);
+    expect(store.line("round-part")).toEqual(["round-part", "round", "plan"]);
+    expect(store.line("next")).toEqual(["next"]);
+    expect(store.recent(50, NOW - DAY)).toEqual({ asked: 1, tasks: 3 });
+    store.setLimit("task", "plan", { usd: 100 }, NOW);
+    expect(store.taskLimit("round")).toEqual({ limit: { usd: 100 }, taskId: "plan" });
+    db.close();
+  });
+
+  it("counts a round under both its parent and its plan, each before what it counts", () => {
+    const { db, tasks, store, spend, task } = ledger();
+    task("goal");
+    task("plan");
+    tasks.close("plan", { status: "done", reason: "answered", actor: "captain" });
+    seedTask(tasks, {
+      id: "round",
+      title: "round",
+      status: "idle",
+      parentId: "goal",
+      shape: { kind: "implement", basis: "plan" },
+    });
+    spend("plan", 20);
+    spend("goal", 5);
+    spend("round", 40);
+    expect(store.line("round")).toEqual(["round", "plan", "goal"]);
+    expect(store.familySpend("plan").usd).toBe(60);
+    expect(store.familySpend("goal").usd).toBe(45);
+    expect(store.recent(50, NOW - DAY)).toEqual({ asked: 1, tasks: 2 });
     db.close();
   });
 

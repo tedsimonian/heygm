@@ -282,12 +282,14 @@ Một tệp trong thay đổi lấy từ phiên bản đang được đề xuấ
 Thẻ gộp về một pull request do người khác mở cho biết nó của ai ở dòng trên cùng, chẳng hạn **Pull request của @octo-crew**.
 Mọi thứ khác hiện giống như với pull request của bạn.
 Nếu tác giả gửi nó qua lượt rà soát kỹ của HeyGM, dòng Rà soát hiện bản ghi của họ, mà ứng dụng đọc từ mô tả của pull request và không thể xác nhận; lượt rà soát của chính đội bạn luôn được ưu tiên.
-Nếu bản ghi đó đã bao phủ phiên bản đang đề xuất, **Rà soát kỹ** sẽ hỏi lại trước khi bắt đầu một lượt rà soát khác.
+Nếu bản ghi đó đã bao phủ phiên bản đang đề xuất, **Rà soát trước** sẽ hỏi lại trước khi bắt đầu một lượt rà soát khác.
 
 **Các nút.**
-**Gộp pull request** gộp nó, **Rà soát kỹ** yêu cầu một lượt rà soát độc lập trước, và **Hủy bỏ** yêu cầu bạn xác nhận trước khi kết thúc tác vụ mà không gộp.
+**Gộp pull request** gộp nó, **Rà soát trước** yêu cầu một lượt rà soát độc lập trước, và **Hủy bỏ** yêu cầu bạn xác nhận trước khi kết thúc tác vụ mà không gộp.
 Công việc của bạn vẫn được lưu.
-**Rà soát kỹ** cũng hiện trên một dự án tự gộp khi thủy thủ, theo một chỉ dẫn của bạn, để lần gộp này cho bạn quyết định.
+Với dự án chỉ nằm trên máy tính của bạn, **Rà soát trước** hiện khi có một rủi ro được chấm từ trung bình trở lên.
+
+**Rà soát trước** cũng hiện trên một dự án tự gộp khi thủy thủ, theo một chỉ dẫn của bạn, để lần gộp này cho bạn quyết định.
 Khi máy chủ dự án vẫn cần một người rà soát, nút ghi **Gộp ngay khi được phê duyệt**: lần nhấp của bạn được giữ lại, tác vụ chờ những người rà soát mà nó nêu tên, và thay đổi được gộp ngay khi họ phê duyệt. Nếu GitHub cho phép tài khoản đăng nhập của bạn gộp mà không cần rà soát, nút vẫn là **Gộp pull request**, dòng Phê duyệt cho biết tài khoản đăng nhập của bạn có thể gộp mà không cần rà soát, và lần nhấp của bạn gộp ngay lập tức.
 Khi việc gộp của một dự án cần rà soát, pull request của nó mở dưới dạng bản nháp, và nút ghi **Gửi đi rà soát**: lần nhấp của bạn đánh dấu nó sẵn sàng cho những người rà soát mà thẻ nêu tên, hoặc cho biết ai có thể phê duyệt khi máy chủ không yêu cầu ai cả, và thay đổi được gộp ngay khi được phê duyệt.
 Xem [Tác vụ đầu tiên của bạn](/vi/your-first-task/) để biết mỗi nút làm gì trong khi các kiểm tra đang chạy hoặc sau khi chúng thất bại.
@@ -307,7 +309,7 @@ Một dòng phản biện ở cuối thẻ, ngay trên các nút, cho biết ph�
 Sau khi kế hoạch thay đổi, nút đổi thành **Phản biện lại**.
 Tự động quyết định và vuốt không bao giờ nhấn nút này.
 
-**Phản biện** và **Rà soát kỹ** mỗi nút có một mũi tên nhỏ bên cạnh chữ để chọn mô hình làm việc rà soát.
+**Phản biện** và **Rà soát trước** mỗi nút có một mũi tên nhỏ bên cạnh chữ để chọn mô hình làm việc rà soát.
 **Tự động**, mặc định, để ứng dụng chọn như trước; mức hoặc mô hình bạn chọn hiện trên nút, chẳng hạn **Phản biện bằng Grok 5 Heavy**, và không bắt đầu gì cho đến khi bạn nhấn nút.
 Chọn lại **Tự động**, hoặc nhấn Delete trên mũi tên, để xóa lựa chọn.
 

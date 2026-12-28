@@ -62,7 +62,7 @@ const MERGE: Version[] = [
     lifecycleId: "life-merge-1",
     actions: [
       { id: "merge", label: "Merge", default: true, effect: { kind: "merge", after: "close" } },
-      { id: "careful", label: "Review carefully", care: "reviewed" },
+      { id: "careful", label: "Review first", care: "reviewed" },
       { id: "settings", label: "Open Settings", effect: { kind: "open", target: "settings" } },
       {
         id: "secret",

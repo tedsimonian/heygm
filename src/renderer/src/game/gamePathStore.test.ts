@@ -1,5 +1,15 @@
+import * as m from "@shared/i18n/messages.generated";
 import { afterEach, expect, test, vi } from "vitest";
-import { openGame, openGamePath, startAnother, useGamePath } from "./gamePathStore";
+import { useShellStore } from "../app/store";
+import {
+  justTalk,
+  openGame,
+  openGamePath,
+  startAnother,
+  startFromIdea,
+  useGamePath,
+  writeNewGame,
+} from "./gamePathStore";
 
 /** An answer the test gives when it wants to. */
 function later() {
@@ -28,6 +38,7 @@ const settled = () => new Promise((done) => setTimeout(done, 0));
 afterEach(() => {
   vi.unstubAllGlobals();
   useGamePath.setState(useGamePath.getInitialState(), true);
+  useShellStore.setState(useShellStore.getInitialState(), true);
 });
 
 test("a game that opens late does not take the person back from My games", async () => {
@@ -55,4 +66,37 @@ test("the path opens the game to go on with when nobody moved on", async () => {
   open.resolve(VIEW);
   await settled();
   expect(useGamePath.getState().game).toEqual(VIEW);
+});
+
+const WORDS = "A cat that delivers letters";
+
+/** A start screen with an idea in its box, and an AI that can answer or none. */
+function idea({ gateOpen }: { gateOpen: boolean }) {
+  const submit = vi.fn();
+  useShellStore.setState({
+    view: "game",
+    submit,
+    firstRun: { gateOpen } as ReturnType<typeof useShellStore.getState>["firstRun"],
+  });
+  writeNewGame({ idea: { text: WORDS } });
+  return submit;
+}
+
+test("just talking tells the GM that no game is wanted yet", async () => {
+  const submit = idea({ gateOpen: false });
+  await justTalk();
+  expect(useShellStore.getState().inputText).toBe(m.gameDraftTalk({ words: WORDS }));
+  expect(submit).toHaveBeenCalledOnce();
+  expect(useGamePath.getState().newGame.idea.text).toBe("");
+});
+
+test("with no AI connected, both ways open the page to connect one and keep the idea", async () => {
+  for (const go of [justTalk, startFromIdea]) {
+    const submit = idea({ gateOpen: true });
+    await go();
+    expect(useShellStore.getState().view).toBe("home");
+    expect(useShellStore.getState().inputText).toBe("");
+    expect(submit).not.toHaveBeenCalled();
+    expect(useGamePath.getState().newGame.idea.text).toBe(WORDS);
+  }
 });

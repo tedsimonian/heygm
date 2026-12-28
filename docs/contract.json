@@ -105692,6 +105692,38 @@
                     }
                   ]
                 },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
+                  ]
+                },
                 "repo": {
                   "anyOf": [
                     {
@@ -108362,6 +108394,38 @@
               }
             ]
           },
+          "reasoning": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "default"
+                ]
+              },
+              "lower": {
+                "type": "string",
+                "enum": [
+                  "quick",
+                  "capped"
+                ]
+              },
+              "persistent": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
           "repo": {
             "anyOf": [
               {
@@ -110936,6 +111000,38 @@
                     }
                   ]
                 },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
+                  ]
+                },
                 "repo": {
                   "anyOf": [
                     {
@@ -113484,6 +113580,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {
@@ -117250,38 +117378,6 @@
               "decidedBy",
               "floorPercent",
               "candidates"
-            ]
-          },
-          "reasoning": {
-            "type": "object",
-            "properties": {
-              "level": {
-                "type": "string",
-                "enum": [
-                  "off",
-                  "minimal",
-                  "low",
-                  "medium",
-                  "high",
-                  "xhigh",
-                  "max",
-                  "default"
-                ]
-              },
-              "lower": {
-                "type": "string",
-                "enum": [
-                  "quick",
-                  "capped"
-                ]
-              },
-              "persistent": {
-                "type": "boolean",
-                "const": true
-              }
-            },
-            "required": [
-              "level"
             ]
           },
           "cards": {
@@ -121968,6 +122064,38 @@
                 }
               ]
             },
+            "reasoning": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "lower": {
+                  "type": "string",
+                  "enum": [
+                    "quick",
+                    "capped"
+                  ]
+                },
+                "persistent": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "level"
+              ]
+            },
             "repo": {
               "anyOf": [
                 {
@@ -124538,6 +124666,38 @@
                 {
                   "type": "null"
                 }
+              ]
+            },
+            "reasoning": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "minimal",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                },
+                "lower": {
+                  "type": "string",
+                  "enum": [
+                    "quick",
+                    "capped"
+                  ]
+                },
+                "persistent": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "level"
               ]
             },
             "repo": {
@@ -127139,6 +127299,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {
@@ -212771,6 +212963,38 @@
                     }
                   ]
                 },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
+                  ]
+                },
                 "repo": {
                   "anyOf": [
                     {
@@ -215390,6 +215614,38 @@
                     {
                       "type": "null"
                     }
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "minimal",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max",
+                        "default"
+                      ]
+                    },
+                    "lower": {
+                      "type": "string",
+                      "enum": [
+                        "quick",
+                        "capped"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "level"
                   ]
                 },
                 "repo": {

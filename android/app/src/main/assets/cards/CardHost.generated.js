@@ -113990,6 +113990,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Get my game ${name} ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in ${folder} first, then show me the plan before you build.`;
   }
+  function gameDraftTalk(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أريد الآن أن أتحدث عن هذا فقط. لا تبدأ لعبة ولا تطرح عليّ أسئلتك الخاصة بلعبة جديدة. ${words2}`;
+      case "cs":
+        return `Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. ${words2}`;
+      case "de":
+        return `Ich möchte jetzt nur darüber reden. Starte kein Spiel und stelle mir nicht deine Fragen für ein neues Spiel. ${words2}`;
+      case "es":
+        return `Por ahora solo quiero hablar de esto. No empieces un juego ni me hagas tus preguntas para un juego nuevo. ${words2}`;
+      case "fr":
+        return `Pour le moment, je veux seulement en parler. Ne commence pas de jeu et ne me pose pas tes questions pour un nouveau jeu. ${words2}`;
+      case "ja":
+        return `今はこれについて話したいだけです。ゲームは始めず、新しいゲームのための質問もしないでください。${words2}`;
+      case "ko":
+        return `지금은 이것에 대해 이야기만 하고 싶어요. 게임을 시작하지 말고, 새 게임을 위한 질문도 하지 마세요. ${words2}`;
+      case "pl":
+        return `Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. ${words2}`;
+      case "pt-BR":
+        return `Por enquanto só quero conversar sobre isto. Não comece um jogo e não me faça suas perguntas para um jogo novo. ${words2}`;
+      case "ru":
+        return `Пока я хочу только поговорить об этом. Не начинай игру и не задавай мне вопросы для новой игры. ${words2}`;
+      case "vi":
+        return `Bây giờ tôi chỉ muốn nói chuyện về điều này. Đừng bắt đầu trò chơi và đừng hỏi tôi các câu hỏi cho trò chơi mới. ${words2}`;
+      case "zh-Hans":
+        return `我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。${words2}`;
+      case "zh-Hant":
+        return `我現在只想聊聊這個。不要開始做遊戲，也不要問我新遊戲的問題。${words2}`;
+      case "en-XA":
+        return `[Î öñļý ŵáñţ ţö ţáļķ áƀöûţ ţĥîš ƒöŕ ñöŵ. Ðö ñöţ šţáŕţ á ĝáɱé, áñð ðö ñöţ ášķ ɱé ýöûŕ ǫûéšţîöñš ƒöŕ á ñéŵ ĝáɱé. ${words2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ‬${words2}`;
+    }
+    return `I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. ${words2}`;
+  }
   function gameDraftUpdate(input2) {
     const folder = input2.folder;
     const name = input2.name;
@@ -115781,6 +115817,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Where your game's notes are`;
   }
+  function gameFirstTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسختك الأولى`;
+      case "cs":
+        return `Vaše první verze`;
+      case "de":
+        return `Deine erste Version`;
+      case "es":
+        return `Tu primera versión`;
+      case "fr":
+        return `Votre première version`;
+      case "ja":
+        return `最初のバージョン`;
+      case "ko":
+        return `첫 번째 버전`;
+      case "pl":
+        return `Twoja pierwsza wersja`;
+      case "pt-BR":
+        return `Sua primeira versão`;
+      case "ru":
+        return `Ваша первая версия`;
+      case "vi":
+        return `Phiên bản đầu tiên của bạn`;
+      case "zh-Hans":
+        return `你的第一个版本`;
+      case "zh-Hant":
+        return `你的第一個版本`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ṽéŕšîöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first version‬`;
+    }
+    return `Your first version`;
+  }
   function gameFirstVersionTask(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -117188,6 +117259,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go on with ${name}: ${step}`;
   }
+  function gameHelpersBusy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعدوك يعملون`;
+      case "cs":
+        return `Vaši pomocníci pracují`;
+      case "de":
+        return `Deine Helfer arbeiten`;
+      case "es":
+        return `Tus ayudantes están trabajando`;
+      case "fr":
+        return `Vos assistants travaillent`;
+      case "ja":
+        return `ヘルパーが作業中です`;
+      case "ko":
+        return `도우미들이 작업 중이에요`;
+      case "pl":
+        return `Twoi pomocnicy pracują`;
+      case "pt-BR":
+        return `Seus ajudantes estão trabalhando`;
+      case "ru":
+        return `Ваши помощники работают`;
+      case "vi":
+        return `Các trợ thủ của bạn đang làm việc`;
+      case "zh-Hans":
+        return `你的帮手正在工作`;
+      case "zh-Hant":
+        return `你的幫手正在工作`;
+      case "en-XA":
+        return `[Ýöûŕ ĥéļþéŕš áŕé ŵöŕķîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your helpers are working‬`;
+    }
+    return `Your helpers are working`;
+  }
+  function gameHelpersBusyWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك المغادرة. سأناديك عندما يحين دورك.`;
+      case "cs":
+        return `Můžete odejít. Zavolám vás, až budete na řadě.`;
+      case "de":
+        return `Du kannst weggehen. Ich rufe dich, wenn du dran bist.`;
+      case "es":
+        return `Puedes irte. Te aviso cuando te toque.`;
+      case "fr":
+        return `Vous pouvez partir. Je vous appelle quand c’est à vous.`;
+      case "ja":
+        return `離れても大丈夫です。あなたの番になったら呼びます。`;
+      case "ko":
+        return `자리를 비워도 괜찮아요. 차례가 되면 부를게요.`;
+      case "pl":
+        return `Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.`;
+      case "pt-BR":
+        return `Você pode sair. Eu chamo quando for a sua vez.`;
+      case "ru":
+        return `Можно отойти. Я позову, когда придёт ваш ход.`;
+      case "vi":
+        return `Bạn có thể rời đi. Tôi sẽ gọi khi đến lượt bạn.`;
+      case "zh-Hans":
+        return `你可以离开。轮到你时我会叫你。`;
+      case "zh-Hant":
+        return `你可以離開。輪到你時我會叫你。`;
+      case "en-XA":
+        return `[Ýöû çáñ ļéáṽé. Î çáļļ ýöû ŵĥéñ îţ îš ýöûŕ ţûŕñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can leave. I call you when it is your turn.‬`;
+    }
+    return `You can leave. I call you when it is your turn.`;
+  }
   function gameHoursFew() {
     switch (currentLanguage()) {
       case "ar":
@@ -117713,6 +117854,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You can change every word of it.`;
   }
+  function gameIdeaKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولًا، اربط الذكاء الاصطناعي الخاص بك. فكرتك محفوظة.`;
+      case "cs":
+        return `Nejdřív připojte svou AI. Váš nápad je uložený.`;
+      case "de":
+        return `Verbinde zuerst deine KI. Deine Idee ist gespeichert.`;
+      case "es":
+        return `Primero conecta tu IA. Tu idea está guardada.`;
+      case "fr":
+        return `Connectez d’abord votre IA. Votre idée est gardée.`;
+      case "ja":
+        return `まず AI を接続してください。アイデアは残してあります。`;
+      case "ko":
+        return `먼저 AI를 연결하세요. 아이디어는 그대로 있어요.`;
+      case "pl":
+        return `Najpierw połącz swoje AI. Twój pomysł jest zachowany.`;
+      case "pt-BR":
+        return `Primeiro, conecte sua IA. Sua ideia está guardada.`;
+      case "ru":
+        return `Сначала подключите свой ИИ. Ваша идея сохранена.`;
+      case "vi":
+        return `Trước tiên, hãy kết nối AI của bạn. Ý tưởng của bạn đã được giữ lại.`;
+      case "zh-Hans":
+        return `请先连接你的 AI。你的想法已保留。`;
+      case "zh-Hant":
+        return `請先連接你的 AI。你的想法已保留。`;
+      case "en-XA":
+        return `[Ƒîŕšţ, çöññéçţ ýöûŕ ÅÎ. Ýöûŕ îðéá îš ķéþţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First, connect your AI. Your idea is kept.‬`;
+    }
+    return `First, connect your AI. Your idea is kept.`;
+  }
   function gameIdeaName1() {
     switch (currentLanguage()) {
       case "ar":
@@ -118027,6 +118203,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Walking House‬`;
     }
     return `Walking House`;
+  }
+  function gameIdeaTold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فكرتك`;
+      case "cs":
+        return `Váš nápad`;
+      case "de":
+        return `Deine Idee`;
+      case "es":
+        return `Tu idea`;
+      case "fr":
+        return `Votre idée`;
+      case "ja":
+        return `あなたのアイデア`;
+      case "ko":
+        return `내 아이디어`;
+      case "pl":
+        return `Twój pomysł`;
+      case "pt-BR":
+        return `Sua ideia`;
+      case "ru":
+        return `Ваша идея`;
+      case "vi":
+        return `Ý tưởng của bạn`;
+      case "zh-Hans":
+        return `你的想法`;
+      case "zh-Hant":
+        return `你的想法`;
+      case "en-XA":
+        return `[Ýöûŕ îðéá ~~~]`;
+      case "ar-XB":
+        return `‮Your idea‬`;
+    }
+    return `Your idea`;
   }
   function gameIdeasMore() {
     switch (currentLanguage()) {
@@ -118868,6 +119079,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Build a new part‬`;
     }
     return `Build a new part`;
+  }
+  function gameLiveTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا تريد أن تفعل الآن؟`;
+      case "cs":
+        return `Co chcete udělat teď?`;
+      case "de":
+        return `Was möchtest du jetzt tun?`;
+      case "es":
+        return `¿Qué quieres hacer ahora?`;
+      case "fr":
+        return `Que voulez-vous faire maintenant ?`;
+      case "ja":
+        return `今、何をしますか？`;
+      case "ko":
+        return `지금 무엇을 하고 싶나요?`;
+      case "pl":
+        return `Co chcesz teraz zrobić?`;
+      case "pt-BR":
+        return `O que você quer fazer agora?`;
+      case "ru":
+        return `Что вы хотите сделать сейчас?`;
+      case "vi":
+        return `Bây giờ bạn muốn làm gì?`;
+      case "zh-Hans":
+        return `你现在想做什么？`;
+      case "zh-Hant":
+        return `你現在想做什麼？`;
+      case "en-XA":
+        return `[Ŵĥáţ ðö ýöû ŵáñţ ţö ðö ñöŵ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What do you want to do now?‬`;
+    }
+    return `What do you want to do now?`;
   }
   function gameLiveUpdate() {
     switch (currentLanguage()) {
@@ -122273,6 +122519,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The plan is good. Build it`;
   }
+  function gamePlanMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضع خطة للعبتك`;
+      case "cs":
+        return `Udělejte plán své hry`;
+      case "de":
+        return `Mach einen Plan für dein Spiel`;
+      case "es":
+        return `Haz un plan para tu juego`;
+      case "fr":
+        return `Faire un plan pour votre jeu`;
+      case "ja":
+        return `ゲームの計画を作る`;
+      case "ko":
+        return `게임 계획 세우기`;
+      case "pl":
+        return `Zrób plan swojej gry`;
+      case "pt-BR":
+        return `Faça um plano para o seu jogo`;
+      case "ru":
+        return `Составьте план игры`;
+      case "vi":
+        return `Lập kế hoạch cho trò chơi của bạn`;
+      case "zh-Hans":
+        return `为你的游戏做个计划`;
+      case "zh-Hant":
+        return `為你的遊戲做個計畫`;
+      case "en-XA":
+        return `[Ṁáķé á þļáñ ƒöŕ ýöûŕ ĝáɱé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make a plan for your game‬`;
+    }
+    return `Make a plan for your game`;
+  }
   function gamePlanTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -125052,37 +125333,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameSaidWhy() {
     switch (currentLanguage()) {
       case "ar":
-        return `كان هذا لديك قبل HeyGM، أو جرّبته في مكان آخر. لم أتحقق منه.`;
+        return `انتهى هذا قبل قدومك إلى HeyGM، أو جُرّب في مكان آخر. لم أتحقق منه.`;
       case "cs":
-        return `Tohle jste měli už před HeyGM, nebo zkoušeli jinde. Ověřené to nemám.`;
+        return `Toto bylo hotové před příchodem do HeyGM, nebo vyzkoušené jinde. Nekontroloval jsem to.`;
       case "de":
-        return `Das hattest du schon vor HeyGM oder hast es woanders ausprobiert. Ich habe es nicht geprüft.`;
+        return `Das war schon fertig, bevor du zu HeyGM kamst, oder du hast es woanders ausprobiert. Ich habe es nicht geprüft.`;
       case "es":
-        return `Ya lo tenías antes de HeyGM o lo probaste en otro sitio. No lo he comprobado.`;
+        return `Lo terminaste antes de llegar a HeyGM, o lo probaste en otro sitio. No lo he comprobado.`;
       case "fr":
-        return `Vous l’aviez avant HeyGM, ou vous l’avez essayé ailleurs. Je ne l’ai pas vérifié.`;
+        return `Vous l’aviez fini avant de venir sur HeyGM, ou essayé ailleurs. Je ne l’ai pas vérifié.`;
       case "ja":
-        return `HeyGM に来る前からあったか、ほかの場所で試したものです。こちらでは確認していません。`;
+        return `HeyGM に来る前に終わっていたか、別の場所で試したものです。私は確認していません。`;
       case "ko":
-        return `HeyGM에 오기 전에 이미 있었거나 다른 곳에서 해 본 단계예요. 제가 확인하지는 않았어요.`;
+        return `HeyGM에 오기 전에 끝냈거나 다른 곳에서 해 본 것이에요. 저는 확인하지 않았어요.`;
       case "pl":
-        return `Było to przed HeyGM albo sprawdzono to gdzie indziej. Nie mam tego potwierdzonego.`;
+        return `To było gotowe, zanim zaczęto pracę w HeyGM, albo wypróbowane gdzie indziej. Nie sprawdzałem tego.`;
       case "pt-BR":
-        return `Você já tinha isto antes do HeyGM ou testou em outro lugar. Eu não verifiquei.`;
+        return `Você terminou isto antes de vir para o HeyGM, ou testou em outro lugar. Eu não verifiquei.`;
       case "ru":
-        return `Это было у вас до HeyGM или проверено в другом месте. У меня подтверждения нет.`;
+        return `Это было готово до прихода в HeyGM или проверено в другом месте. Я это не проверял.`;
       case "vi":
-        return `Bạn đã có phần này trước khi đến HeyGM, hoặc đã thử ở nơi khác. Tôi chưa kiểm tra.`;
+        return `Bạn đã làm xong việc này trước khi đến với HeyGM, hoặc đã thử ở nơi khác. Tôi chưa kiểm tra.`;
       case "zh-Hans":
-        return `你来 HeyGM 之前就有了，或者在别处试过。我没有检查过。`;
+        return `这是你来 HeyGM 之前就完成的，或者在别处试过的。我没有检查过。`;
       case "zh-Hant":
-        return `你來 HeyGM 之前就有了，或者在別處試過。我沒有檢查過。`;
+        return `這是你來 HeyGM 之前就完成的，或者在別處試過的。我沒有檢查過。`;
       case "en-XA":
-        return `[Ýöû ĥáð ţĥîš ƀéƒöŕé ýöû çáɱé ţö ĤéýĜṀ, öŕ ţŕîéð îţ áŵáý ƒŕöɱ ĥéŕé. Î ðîð ñöţ çĥéçķ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû ƒîñîšĥéð ţĥîš ƀéƒöŕé ýöû çáɱé ţö ĤéýĜṀ, öŕ ţŕîéð îţ áŵáý ƒŕöɱ ĥéŕé. Î ðîð ñöţ çĥéçķ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You had this before you came to HeyGM, or tried it away from here. I did not check it.‬`;
+        return `‮You finished this before you came to HeyGM, or tried it away from here. I did not check it.‬`;
     }
-    return `You had this before you came to HeyGM, or tried it away from here. I did not check it.`;
+    return `You finished this before you came to HeyGM, or tried it away from here. I did not check it.`;
   }
   function gameSaveFailed() {
     switch (currentLanguage()) {
@@ -126105,140 +126386,210 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `تم`;
       case "cs":
-        return `hotovo`;
+        return `Hotovo`;
       case "de":
-        return `fertig`;
+        return `Fertig`;
       case "es":
-        return `hecho`;
+        return `Hecho`;
       case "fr":
-        return `fait`;
+        return `Terminé`;
       case "ja":
         return `完了`;
       case "ko":
         return `완료`;
       case "pl":
-        return `gotowe`;
+        return `Gotowe`;
       case "pt-BR":
-        return `pronto`;
+        return `Pronto`;
       case "ru":
-        return `готово`;
+        return `Готово`;
       case "vi":
-        return `xong`;
+        return `Xong`;
       case "zh-Hans":
         return `已完成`;
       case "zh-Hant":
         return `已完成`;
       case "en-XA":
-        return `[ðöñé ~~]`;
+        return `[Ðöñé ~~]`;
       case "ar-XB":
-        return `‮done‬`;
+        return `‮Done‬`;
     }
-    return `done`;
+    return `Done`;
   }
   function gameStateHere() {
     switch (currentLanguage()) {
       case "ar":
-        return `هنا الآن`;
+        return `أنت هنا`;
       case "cs":
-        return `Teď zde`;
+        return `Jste tady`;
       case "de":
-        return `Gerade hier`;
+        return `Du bist hier`;
       case "es":
-        return `Aquí ahora`;
+        return `Estás aquí`;
       case "fr":
         return `Vous êtes ici`;
       case "ja":
-        return `今ここ`;
+        return `現在地`;
       case "ko":
-        return `지금 여기`;
+        return `현재 위치`;
       case "pl":
-        return `Tutaj teraz`;
+        return `Jesteś tutaj`;
       case "pt-BR":
-        return `Aqui agora`;
+        return `Você está aqui`;
       case "ru":
         return `Вы здесь`;
       case "vi":
-        return `Đang ở đây`;
+        return `Bạn đang ở đây`;
       case "zh-Hans":
-        return `现在在这里`;
+        return `你在这里`;
       case "zh-Hant":
-        return `現在在這裡`;
+        return `你在這裡`;
       case "en-XA":
-        return `[Ĥéŕé ñöŵ ~~~]`;
+        return `[Ýöû áŕé ĥéŕé ~~~~]`;
       case "ar-XB":
-        return `‮Here now‬`;
+        return `‮You are here‬`;
     }
-    return `Here now`;
+    return `You are here`;
   }
   function gameStateLater() {
     switch (currentLanguage()) {
       case "ar":
-        return `لاحقًا`;
+        return `في الانتظار`;
       case "cs":
-        return `Později`;
+        return `Čeká`;
       case "de":
-        return `Später`;
+        return `Wartet`;
       case "es":
-        return `Más tarde`;
+        return `En espera`;
       case "fr":
-        return `Plus tard`;
+        return `En attente`;
       case "ja":
-        return `後で`;
+        return `待機中`;
       case "ko":
-        return `나중에`;
+        return `대기 중`;
       case "pl":
-        return `Później`;
+        return `Czeka`;
       case "pt-BR":
-        return `Depois`;
+        return `Aguardando`;
       case "ru":
-        return `Позже`;
+        return `Ожидает`;
       case "vi":
-        return `Để sau`;
+        return `Đang chờ`;
       case "zh-Hans":
-        return `以后`;
+        return `等待中`;
       case "zh-Hant":
-        return `以後`;
+        return `等待中`;
       case "en-XA":
-        return `[Ļáţéŕ ~~]`;
+        return `[Ŵáîţîñĝ ~~~]`;
       case "ar-XB":
-        return `‮Later‬`;
+        return `‮Waiting‬`;
     }
-    return `Later`;
+    return `Waiting`;
   }
   function gameStateLook() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحتاج إلى مراجعة`;
+        return `يحتاج إلى نظرة`;
       case "cs":
-        return `potřebuje pohled`;
+        return `Potřebuje kontrolu`;
       case "de":
-        return `braucht einen Blick`;
+        return `Bitte ansehen`;
       case "es":
-        return `hay que revisarlo`;
+        return `Necesita revisión`;
       case "fr":
-        return `à revoir`;
+        return `À revoir`;
       case "ja":
-        return `見直しが必要`;
+        return `要確認`;
       case "ko":
-        return `다시 봐야 함`;
+        return `확인 필요`;
       case "pl":
-        return `do przejrzenia`;
+        return `Wymaga uwagi`;
       case "pt-BR":
-        return `precisa de revisão`;
+        return `Precisa de revisão`;
       case "ru":
-        return `нужно взглянуть`;
+        return `Нужно посмотреть`;
       case "vi":
-        return `cần xem lại`;
+        return `Cần xem lại`;
       case "zh-Hans":
-        return `需要再看看`;
+        return `需要看看`;
       case "zh-Hant":
-        return `需要再看看`;
+        return `需要看看`;
       case "en-XA":
-        return `[ñééðš á ļööķ ~~~~]`;
+        return `[Ñééðš á ļööķ ~~~~]`;
       case "ar-XB":
-        return `‮needs a look‬`;
+        return `‮Needs a look‬`;
     }
-    return `needs a look`;
+    return `Needs a look`;
+  }
+  function gameStateNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التالي`;
+      case "cs":
+        return `Další na řadě`;
+      case "de":
+        return `Als Nächstes`;
+      case "es":
+        return `A continuación`;
+      case "fr":
+        return `À suivre`;
+      case "ja":
+        return `次`;
+      case "ko":
+        return `다음`;
+      case "pl":
+        return `Następne`;
+      case "pt-BR":
+        return `A seguir`;
+      case "ru":
+        return `Дальше`;
+      case "vi":
+        return `Tiếp theo`;
+      case "zh-Hans":
+        return `下一步`;
+      case "zh-Hant":
+        return `下一步`;
+      case "en-XA":
+        return `[Ûþ ñéẋţ ~~~]`;
+      case "ar-XB":
+        return `‮Up next‬`;
+    }
+    return `Up next`;
+  }
+  function gameStateNotYet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ`;
+      case "cs":
+        return `Nezačato`;
+      case "de":
+        return `Noch nicht begonnen`;
+      case "es":
+        return `Sin empezar`;
+      case "fr":
+        return `Pas commencé`;
+      case "ja":
+        return `未着手`;
+      case "ko":
+        return `시작 전`;
+      case "pl":
+        return `Nierozpoczęte`;
+      case "pt-BR":
+        return `Não começou`;
+      case "ru":
+        return `Не начато`;
+      case "vi":
+        return `Chưa bắt đầu`;
+      case "zh-Hans":
+        return `未开始`;
+      case "zh-Hant":
+        return `未開始`;
+      case "en-XA":
+        return `[Ñöţ šţáŕţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not started‬`;
+    }
+    return `Not started`;
   }
   function gameStateOpen() {
     switch (currentLanguage()) {
@@ -126278,72 +126629,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameStateSaid() {
     switch (currentLanguage()) {
       case "ar":
-        return `كان لديك`;
+        return `تم`;
       case "cs":
-        return `To už máte`;
+        return `Hotovo`;
       case "de":
-        return `Hattest du schon`;
+        return `Fertig`;
       case "es":
-        return `Ya lo tenías`;
+        return `Hecho`;
       case "fr":
-        return `Vous l’aviez déjà`;
+        return `Terminé`;
       case "ja":
-        return `すでに済み`;
+        return `完了`;
       case "ko":
-        return `이미 있었어요`;
+        return `완료`;
       case "pl":
-        return `Już było`;
+        return `Gotowe`;
       case "pt-BR":
-        return `Você já tinha`;
+        return `Pronto`;
       case "ru":
-        return `Уже было у вас`;
+        return `Готово`;
       case "vi":
-        return `Bạn đã có`;
+        return `Xong`;
       case "zh-Hans":
-        return `你已经有了`;
+        return `已完成`;
       case "zh-Hant":
-        return `你已經有了`;
+        return `已完成`;
       case "en-XA":
-        return `[Ýöû ĥáð ţĥîš ~~~~]`;
+        return `[Ðöñé ~~]`;
       case "ar-XB":
-        return `‮You had this‬`;
+        return `‮Done‬`;
     }
-    return `You had this`;
+    return `Done`;
   }
   function gameStateSkipped() {
     switch (currentLanguage()) {
       case "ar":
-        return `تم تخطيها`;
+        return `تم تخطيه`;
       case "cs":
-        return `přeskočeno`;
+        return `Přeskočeno`;
       case "de":
-        return `übersprungen`;
+        return `Übersprungen`;
       case "es":
-        return `saltado`;
+        return `Omitido`;
       case "fr":
-        return `passé`;
+        return `Passé`;
       case "ja":
         return `スキップ済み`;
       case "ko":
         return `건너뜀`;
       case "pl":
-        return `pominięte`;
+        return `Pominięte`;
       case "pt-BR":
-        return `pulado`;
+        return `Pulado`;
       case "ru":
-        return `пропущено`;
+        return `Пропущено`;
       case "vi":
-        return `đã bỏ qua`;
+        return `Đã bỏ qua`;
       case "zh-Hans":
         return `已跳过`;
       case "zh-Hant":
-        return `已略過`;
+        return `已跳過`;
       case "en-XA":
-        return `[šķîþþéð ~~~]`;
+        return `[Šķîþþéð ~~~]`;
       case "ar-XB":
-        return `‮skipped‬`;
+        return `‮Skipped‬`;
     }
-    return `skipped`;
+    return `Skipped`;
   }
   function gameStepBuild() {
     switch (currentLanguage()) {
@@ -128134,37 +128485,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameWorkYou() {
     switch (currentLanguage()) {
       case "ar":
-        return `جاهز لك`;
+        return `دورك`;
       case "cs":
-        return `Připraveno pro vás`;
+        return `Jste na řadě`;
       case "de":
-        return `Bereit für dich`;
+        return `Du bist dran`;
       case "es":
-        return `Listo para ti`;
+        return `Te toca`;
       case "fr":
-        return `Prêt pour vous`;
+        return `À vous`;
       case "ja":
-        return `あなたの番です`;
+        return `あなたの番`;
       case "ko":
-        return `확인할 차례예요`;
+        return `내 차례`;
       case "pl":
-        return `Gotowe dla ciebie`;
+        return `Twoja kolej`;
       case "pt-BR":
-        return `Pronto para você`;
+        return `Sua vez`;
       case "ru":
-        return `Готово для вас`;
+        return `Ваш ход`;
       case "vi":
-        return `Sẵn sàng cho bạn`;
+        return `Đến lượt bạn`;
       case "zh-Hans":
-        return `等你来看`;
+        return `轮到你了`;
       case "zh-Hant":
-        return `等你來看`;
+        return `輪到你了`;
       case "en-XA":
-        return `[Ŕéáðý ƒöŕ ýöû ~~~~~]`;
+        return `[Ýöûŕ ţûŕñ ~~~]`;
       case "ar-XB":
-        return `‮Ready for you‬`;
+        return `‮Your turn‬`;
     }
-    return `Ready for you`;
+    return `Your turn`;
   }
   function gameYouPublish() {
     switch (currentLanguage()) {
@@ -144697,37 +145048,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeButtonReviewCarefully() {
     switch (currentLanguage()) {
       case "ar":
-        return `مراجعة متأنية`;
+        return `المراجعة أولًا`;
       case "cs":
-        return `Pečlivě posoudit`;
+        return `Nejdřív zkontrolovat`;
       case "de":
-        return `Sorgfältig prüfen`;
+        return `Zuerst prüfen`;
       case "es":
-        return `Revisar con cuidado`;
+        return `Revisar primero`;
       case "fr":
-        return `Revoir minutieusement`;
+        return `Revoir d’abord`;
       case "ja":
-        return `慎重にレビュー`;
+        return `先にレビュー`;
       case "ko":
-        return `신중하게 검토`;
+        return `먼저 검토`;
       case "pl":
-        return `Zrecenzuj starannie`;
+        return `Najpierw zrecenzuj`;
       case "pt-BR":
-        return `Revisar com cuidado`;
+        return `Revisar primeiro`;
       case "ru":
-        return `Провести тщательное ревью`;
+        return `Сначала ревью`;
       case "vi":
-        return `Rà soát kỹ`;
+        return `Rà soát trước`;
       case "zh-Hans":
-        return `仔细审查`;
+        return `先审查`;
       case "zh-Hant":
-        return `仔細審查`;
+        return `先審查`;
       case "en-XA":
-        return `[Ŕéṽîéŵ çáŕéƒûļļý ~~~~~~]`;
+        return `[Ŕéṽîéŵ ƒîŕšţ ~~~~]`;
       case "ar-XB":
-        return `‮Review carefully‬`;
+        return `‮Review first‬`;
     }
-    return `Review carefully`;
+    return `Review first`;
   }
   function mergeButtonSendForReview() {
     switch (currentLanguage()) {
@@ -146254,6 +146605,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.‬`;
     }
     return `A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.`;
+  }
+  function mergeRefusedCostLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.`;
+      case "cs":
+        return `Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.`;
+      case "de":
+        return `Die Arbeit an dieser Aufgabe wurde am Kostenlimit mittendrin angehalten, deshalb habe ich nicht zusammengeführt. Beantworte die Karte zum Limit, lass die Arbeit fertig werden und führe dann zusammen.`;
+      case "es":
+        return `El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.`;
+      case "fr":
+        return `Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.`;
+      case "ja":
+        return `このタスクの作業は費用の上限で途中で止まったため、マージしませんでした。上限についてのカードに答え、作業を終わらせてからマージしてください。`;
+      case "ko":
+        return `이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.`;
+      case "pl":
+        return `Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.`;
+      case "pt-BR":
+        return `O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.`;
+      case "ru":
+        return `Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.`;
+      case "vi":
+        return `Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.`;
+      case "zh-Hans":
+        return `这个任务的工作在达到费用上限时中途停下了，所以我没有合并。请先回答关于上限的卡片，让工作完成，然后再合并。`;
+      case "zh-Hant":
+        return `這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。`;
+      case "en-XA":
+        return `[Ŵöŕķ öñ ţĥîš ţášķ šţöþþéð þáŕţ ŵáý áţ îţš çöšţ ļîɱîţ, šö Î ðîð ñöţ ɱéŕĝé. Åñšŵéŕ ţĥé çáŕð áƀöûţ ţĥé ļîɱîţ, ļéţ ţĥé ŵöŕķ ƒîñîšĥ, ţĥéñ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.‬`;
+    }
+    return `Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.`;
   }
   function mergeRefusedEarlier() {
     switch (currentLanguage()) {
@@ -185629,6 +186015,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task is gone`;
   }
+  function recordNoteHighRiskReviewStarted(input2) {
+    const at = input2.at;
+    const key2 = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key2} للإصدار ${at} قبل أن يطلب منك الدمج`;
+      case "cs":
+        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key2} verze ${at}, než vás požádá o sloučení`;
+      case "de":
+        return `hohes Risiko, daher hat die App Review ${key2} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
+      case "es":
+        return `riesgo alto, así que la app inició la revisión ${key2} de la versión ${at} antes de pedirte que fusiones`;
+      case "fr":
+        return `risque élevé : l’application a lancé la revue ${key2} de la version ${at} avant de vous demander de fusionner`;
+      case "ja":
+        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key2} を開始しました`;
+      case "ko":
+        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key2}을(를) 시작했습니다`;
+      case "pl":
+        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key2} wersji ${at}, zanim poprosi Cię o scalenie`;
+      case "pt-BR":
+        return `risco alto, então o app iniciou a revisão ${key2} da versão ${at} antes de pedir que você faça o merge`;
+      case "ru":
+        return `высокий риск, поэтому приложение начало ревью ${key2} версии ${at}, прежде чем просить вас о слиянии`;
+      case "vi":
+        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key2} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
+      case "zh-Hans":
+        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key2}`;
+      case "zh-Hant":
+        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key2}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key2} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, so the app started review ‬${key2}‮ of version ‬${at}‮ before asking you to merge‬`;
+    }
+    return `rated high risk, so the app started review ${key2} of version ${at} before asking you to merge`;
+  }
+  function recordNoteHighRiskReviewUndone(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: ${reason}`;
+      case "cs":
+        return `změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: ${reason}`;
+      case "de":
+        return `hohes Risiko, aber die App konnte das Review nicht starten: ${reason}`;
+      case "es":
+        return `riesgo alto, pero la app no pudo iniciar su revisión: ${reason}`;
+      case "fr":
+        return `risque élevé, mais l’application n’a pas pu lancer sa revue : ${reason}`;
+      case "ja":
+        return `リスクが高い変更ですが、アプリはレビューを開始できませんでした: ${reason}`;
+      case "ko":
+        return `위험도가 높지만 앱이 검토를 시작하지 못했습니다: ${reason}`;
+      case "pl":
+        return `wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: ${reason}`;
+      case "pt-BR":
+        return `risco alto, mas o app não conseguiu iniciar a revisão: ${reason}`;
+      case "ru":
+        return `высокий риск, но приложение не смогло начать ревью: ${reason}`;
+      case "vi":
+        return `rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: ${reason}`;
+      case "zh-Hans":
+        return `风险较高，但应用无法启动审查：${reason}`;
+      case "zh-Hant":
+        return `風險較高，但應用程式無法啟動審查：${reason}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, ƀûţ ţĥé áþþ çöûļð ñöţ šţáŕţ îţš ŕéṽîéŵ: ${reason} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, but the app could not start its review: ‬${reason}`;
+    }
+    return `rated high risk, but the app could not start its review: ${reason}`;
+  }
   function recordNoteHostBrowserControlReturned() {
     switch (currentLanguage()) {
       case "ar":
@@ -201711,37 +202170,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function refuseShowACardWithAModelMenu() {
     switch (currentLanguage()) {
       case "ar":
-        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج`;
       case "cs":
-        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení`;
       case "de":
-        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte`;
       case "es":
-        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+        return `Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión`;
       case "fr":
-        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+        return `Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion`;
       case "ja":
-        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+        return `先に計画カードの批評か、マージカードの先にレビューを表示してください`;
       case "ko":
-        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+        return `먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요`;
       case "pl":
-        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+        return `Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia`;
       case "pt-BR":
-        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+        return `Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge`;
       case "ru":
-        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+        return `Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния`;
       case "vi":
-        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước`;
       case "zh-Hans":
-        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+        return `请先显示计划卡片的评审或合并卡片的先审查`;
       case "zh-Hant":
-        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+        return `請先顯示計畫卡片的評審或合併卡片的先審查`;
       case "en-XA":
-        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ ƒîŕšţ ƀûţţöñ ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+        return `‮Show a plan card's Critique or a merge card's Review first button first‬`;
     }
-    return `Show a plan card's Critique or a merge card's Review carefully first`;
+    return `Show a plan card's Critique or a merge card's Review first button first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -208996,37 +209455,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `يغيّر ما يحدث افتراضيًا`;
+        return `يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره`;
       case "cs":
-        return `mění výchozí chování`;
+        return `něco odebírá nebo mění to, co nikdo měnit nechtěl`;
       case "de":
-        return `ändert, was standardmäßig geschieht`;
+        return `nimmt etwas weg oder ändert, was niemand ändern wollte`;
       case "es":
-        return `cambia lo que ocurre de forma predeterminada`;
+        return `quita algo o cambia lo que nadie pidió cambiar`;
       case "fr":
-        return `change ce qui se passe par défaut`;
+        return `retire quelque chose, ou modifie ce que personne n’a demandé de modifier`;
       case "ja":
-        return `既定の動作が変わる`;
+        return `何かがなくなる、または頼まれていない変更`;
       case "ko":
-        return `기본으로 일어나는 일이 바뀜`;
+        return `무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈`;
       case "pl":
-        return `zmienia to, co dzieje się domyślnie`;
+        return `zabiera coś lub zmienia to, o czego zmianę nikt nie prosił`;
       case "pt-BR":
-        return `muda o que acontece por padrão`;
+        return `tira algo ou muda o que ninguém pediu para mudar`;
       case "ru":
-        return `меняет то, что происходит по умолчанию`;
+        return `убирает что-то или меняет то, что никто не просил менять`;
       case "vi":
-        return `thay đổi hành vi mặc định`;
+        return `bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu`;
       case "zh-Hans":
-        return `改变了默认情况下发生的事`;
+        return `去掉了某些内容，或改变了没人要求改变的内容`;
       case "zh-Hant":
-        return `改變預設會發生的事`;
+        return `移除了某些內容，或改變了沒人要求改變的內容`;
       case "en-XA":
-        return `[çĥáñĝéš ŵĥáţ ĥáþþéñš ƀý ðéƒáûļţ ~~~~~~~~~~~]`;
+        return `[ţáķéš šöɱéţĥîñĝ áŵáý, öŕ çĥáñĝéš ŵĥáţ ñöƀöðý ášķéð ţö çĥáñĝé ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮changes what happens by default‬`;
+        return `‮takes something away, or changes what nobody asked to change‬`;
     }
-    return `changes what happens by default`;
+    return `takes something away, or changes what nobody asked to change`;
   }
   function riskBehaviorLow() {
     switch (currentLanguage()) {
@@ -209066,37 +209525,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorMedium() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف شيئًا يختار الشخص تفعيله`;
+        return `يضيف شيئًا أو يغيّره كما طُلب`;
       case "cs":
-        return `přidává něco, co si člověk sám zapne`;
+        return `přidává nebo mění něco podle zadání`;
       case "de":
-        return `fügt etwas hinzu, das man selbst wählt`;
+        return `fügt etwas hinzu oder ändert es, wie gewünscht`;
       case "es":
-        return `agrega algo que una persona decide usar`;
+        return `agrega o cambia algo, como se pidió`;
       case "fr":
-        return `ajoute quelque chose qu’on choisit d’activer`;
+        return `ajoute ou modifie quelque chose, comme demandé`;
       case "ja":
-        return `利用者が選んで使える機能の追加`;
+        return `頼まれたとおりの追加や変更`;
       case "ko":
-        return `사용자가 선택해서 쓰는 기능 추가`;
+        return `요청한 대로 무언가를 추가하거나 바꿈`;
       case "pl":
-        return `dodaje coś, co trzeba samemu włączyć`;
+        return `dodaje lub zmienia coś zgodnie z prośbą`;
       case "pt-BR":
-        return `acrescenta algo que a pessoa escolhe usar`;
+        return `acrescenta ou muda algo, como pedido`;
       case "ru":
-        return `добавляет то, что человек включает сам`;
+        return `добавляет или меняет что-то, как просили`;
       case "vi":
-        return `thêm một tùy chọn người dùng chủ động bật`;
+        return `thêm hoặc thay đổi điều gì đó, đúng như yêu cầu`;
       case "zh-Hans":
-        return `新增了人们可自行选择启用的内容`;
+        return `按要求新增或改变了内容`;
       case "zh-Hant":
-        return `新增使用者可自行選擇的功能`;
+        return `依要求新增或改變了內容`;
       case "en-XA":
-        return `[áððš šöɱéţĥîñĝ á þéŕšöñ öþţš îñţö ~~~~~~~~~~~]`;
+        return `[áððš öŕ çĥáñĝéš šöɱéţĥîñĝ, áš ášķéð ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮adds something a person opts into‬`;
+        return `‮adds or changes something, as asked‬`;
     }
-    return `adds something a person opts into`;
+    return `adds or changes something, as asked`;
   }
   function riskBlast() {
     switch (currentLanguage()) {
@@ -209941,37 +210400,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskUndoHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج`;
+        return `صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج`;
       case "cs":
-        return `obtížné: data přepsána, vydána nebo odeslána ven`;
+        return `obtížné: data smazána nebo přepsána, vydána nebo odeslána ven`;
       case "de":
-        return `schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet`;
+        return `schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet`;
       case "es":
-        return `difícil: datos reescritos, publicados o enviados fuera`;
+        return `difícil: datos borrados o reescritos, publicados o enviados fuera`;
       case "fr":
-        return `difficile : données réécrites, publiées ou envoyées à l’extérieur`;
+        return `difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur`;
       case "ja":
-        return `難しい：データの書き換え、リリース、外部への送信`;
+        return `難しい：データの削除や書き換え、リリース、外部への送信`;
       case "ko":
-        return `어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
+        return `어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
       case "pl":
-        return `trudne: dane nadpisane, wydane lub wysłane na zewnątrz`;
+        return `trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz`;
       case "pt-BR":
-        return `difícil: dados reescritos, publicados ou enviados para fora`;
+        return `difícil: dados apagados ou reescritos, publicados ou enviados para fora`;
       case "ru":
-        return `сложно: данные перезаписаны, выпущены в релизе или отправлены наружу`;
+        return `сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу`;
       case "vi":
-        return `khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài`;
+        return `khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài`;
       case "zh-Hans":
-        return `困难：数据被改写、已发布或已发送到外部`;
+        return `困难：数据被删除或改写、已发布或已发送到外部`;
       case "zh-Hant":
-        return `困難：資料被改寫、已發布或已送出`;
+        return `困難：資料被刪除或改寫、已發布或已送出`;
       case "en-XA":
-        return `[ĥáŕð: ðáţá ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~]`;
+        return `[ĥáŕð: ðáţá ðéļéţéð öŕ ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮hard: data rewritten, released or sent outside‬`;
+        return `‮hard: data deleted or rewritten, released or sent outside‬`;
     }
-    return `hard: data rewritten, released or sent outside`;
+    return `hard: data deleted or rewritten, released or sent outside`;
   }
   function riskUndoLow() {
     switch (currentLanguage()) {
@@ -351159,37 +351618,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellNavPath() {
     switch (currentLanguage()) {
       case "ar":
-        return `المسار`;
+        return `خارطة الطريق`;
       case "cs":
-        return `Cesta`;
+        return `Plán cesty`;
       case "de":
-        return `Weg`;
+        return `Roadmap`;
       case "es":
-        return `Camino`;
+        return `Hoja de ruta`;
       case "fr":
-        return `Parcours`;
+        return `Feuille de route`;
       case "ja":
-        return `道のり`;
+        return `ロードマップ`;
       case "ko":
-        return `여정`;
+        return `로드맵`;
       case "pl":
-        return `Droga`;
+        return `Mapa drogi`;
       case "pt-BR":
-        return `Caminho`;
+        return `Roteiro`;
       case "ru":
-        return `Путь`;
+        return `Дорожная карта`;
       case "vi":
         return `Lộ trình`;
       case "zh-Hans":
-        return `路线`;
+        return `路线图`;
       case "zh-Hant":
-        return `路線`;
+        return `路線圖`;
       case "en-XA":
-        return `[Þáţĥ ~~]`;
+        return `[Ŕöáðɱáþ ~~~]`;
       case "ar-XB":
-        return `‮Path‬`;
+        return `‮Roadmap‬`;
     }
-    return `Path`;
+    return `Roadmap`;
   }
   function shellNavStudio() {
     switch (currentLanguage()) {
@@ -361046,37 +361505,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyHasPage() {
     switch (currentLanguage()) {
       case "ar":
-        return `خط: له صفحة`;
+        return `نقاط: له صفحة`;
       case "cs":
-        return `Čára: má stránku`;
+        return `Tečky: má stránku`;
       case "de":
-        return `Linie: hat eine Seite`;
+        return `Punkte: hat eine Seite`;
       case "es":
-        return `Línea: tiene página`;
+        return `Puntos: tiene página`;
       case "fr":
-        return `Ligne : a une page`;
+        return `Points : a une page`;
       case "ja":
-        return `線: ページあり`;
+        return `点線: ページあり`;
       case "ko":
-        return `실선: 페이지 있음`;
+        return `점: 페이지 있음`;
       case "pl":
-        return `Linia: ma stronę`;
+        return `Kropki: ma stronę`;
       case "pt-BR":
-        return `Linha: tem página`;
+        return `Pontos: tem página`;
       case "ru":
-        return `Линия: есть страница`;
+        return `Точки: есть страница`;
       case "vi":
-        return `Nét liền: đã có trang`;
+        return `Chấm: đã có trang`;
       case "zh-Hans":
-        return `实线：有页面`;
+        return `点线：有页面`;
       case "zh-Hant":
-        return `實線：有頁面`;
+        return `點線：有頁面`;
       case "en-XA":
-        return `[Ļîñé: ĥáš á þáĝé ~~~~~~]`;
+        return `[Ðöţš: ĥáš á þáĝé ~~~~~~]`;
       case "ar-XB":
-        return `‮Line: has a page‬`;
+        return `‮Dots: has a page‬`;
     }
-    return `Line: has a page`;
+    return `Dots: has a page`;
   }
   function storyKeyNoPage() {
     switch (currentLanguage()) {
@@ -361116,37 +361575,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyTypo() {
     switch (currentLanguage()) {
       case "ar":
-        return `نقاط: ربما خطأ إملائي`;
+        return `خطان: ربما خطأ إملائي`;
       case "cs":
-        return `Tečky: možná překlep`;
+        return `Dvě čáry: možná překlep`;
       case "de":
-        return `Punkte: vielleicht ein Tippfehler`;
+        return `Doppelte Linie: vielleicht ein Tippfehler`;
       case "es":
-        return `Puntos: quizá una errata`;
+        return `Línea doble: quizá una errata`;
       case "fr":
-        return `Points : peut-être une faute`;
+        return `Double ligne : peut-être une faute`;
       case "ja":
-        return `点線: 打ち間違いかも`;
+        return `二重線: 打ち間違いかも`;
       case "ko":
-        return `점: 오타일 수 있음`;
+        return `두 줄: 오타일 수 있음`;
       case "pl":
-        return `Kropki: może literówka`;
+        return `Dwie linie: może literówka`;
       case "pt-BR":
-        return `Pontos: talvez um erro de digitação`;
+        return `Linha dupla: talvez um erro de digitação`;
       case "ru":
-        return `Точки: возможно, опечатка`;
+        return `Две линии: возможно, опечатка`;
       case "vi":
-        return `Chấm: có thể viết sai`;
+        return `Hai nét: có thể viết sai`;
       case "zh-Hans":
-        return `点线：可能是错字`;
+        return `双线：可能是错字`;
       case "zh-Hant":
-        return `點線：可能是錯字`;
+        return `雙線：可能是錯字`;
       case "en-XA":
-        return `[Ðöţš: ɱáýƀé á ţýþö ~~~~~~]`;
+        return `[Ţŵö ļîñéš: ɱáýƀé á ţýþö ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Dots: maybe a typo‬`;
+        return `‮Two lines: maybe a typo‬`;
     }
-    return `Dots: maybe a typo`;
+    return `Two lines: maybe a typo`;
   }
   function storyKindCast() {
     switch (currentLanguage()) {
@@ -394902,6 +395361,2982 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How we work`;
   }
+  function wordAllowanceForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رصيد باقتك|رصيد الباقة|الرصيد`;
+      case "cs":
+        return `Limit vašeho tarifu|limit vašeho tarifu|limitu vašeho tarifu|limit tarifu|limitu tarifu`;
+      case "de":
+        return `Kontingent|Kontingents|Kontingente`;
+      case "es":
+        return `Asignación|asignación|asignaciones`;
+      case "fr":
+        return `Allocation|allocation|allocations`;
+      case "ja":
+        return `利用枠`;
+      case "ko":
+        return `사용 한도`;
+      case "pl":
+        return `Limit twojego planu|limit twojego planu|limitu twojego planu|limit planu|limitu planu`;
+      case "pt-BR":
+        return `Franquia|franquia do seu plano|franquia do plano`;
+      case "ru":
+        return `Лимит вашего тарифа|лимит вашего тарифа|лимита вашего тарифа|лимит тарифа|лимита тарифа`;
+      case "vi":
+        return `Hạn mức|hạn mức`;
+      case "zh-Hans":
+        return `额度`;
+      case "zh-Hant":
+        return `額度`;
+      case "en-XA":
+        return `[Åļļöŵáñçé|áļļöŵáñçé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowance|allowance‬`;
+    }
+    return `Allowance|allowance`;
+  }
+  function wordAllowanceText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار الذكاء الاصطناعي الذي تتيحه باقتك قبل أن تضطر إلى الانتظار.`;
+      case "cs":
+        return `Kolik AI vám tarif dovolí použít, než musíte počkat na další.`;
+      case "de":
+        return `Wie viel KI dein Tarif dir erlaubt, bevor du auf mehr warten musst.`;
+      case "es":
+        return `Cuánta IA te deja usar tu plan antes de tener que esperar a tener más.`;
+      case "fr":
+        return `La quantité d’IA que votre forfait vous laisse utiliser avant de devoir attendre.`;
+      case "ja":
+        return `次の補充を待たずに、プランで使える AI の量です。`;
+      case "ko":
+        return `더 기다리지 않고 요금제로 쓸 수 있는 AI의 양이에요.`;
+      case "pl":
+        return `Ile AI pozwala ci użyć twój plan, zanim trzeba poczekać na więcej.`;
+      case "pt-BR":
+        return `Quanta IA o seu plano deixa você usar antes de precisar esperar por mais.`;
+      case "ru":
+        return `Сколько ИИ тариф даёт использовать, прежде чем придётся подождать.`;
+      case "vi":
+        return `Lượng AI gói của bạn cho dùng trước khi phải chờ thêm.`;
+      case "zh-Hans":
+        return `在需要等待恢复之前，你的套餐能用多少 AI。`;
+      case "zh-Hant":
+        return `在需要等待恢復之前，你的方案能用多少 AI。`;
+      case "en-XA":
+        return `[Ĥöŵ ɱûçĥ ÅÎ ýöûŕ þļáñ ļéţš ýöû ûšé ƀéƒöŕé ýöû ĥáṽé ţö ŵáîţ ƒöŕ ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How much AI your plan lets you use before you have to wait for more.‬`;
+    }
+    return `How much AI your plan lets you use before you have to wait for more.`;
+  }
+  function wordAnimationForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الحركة`;
+      case "cs":
+        return `Borec přes animace|borec přes animace|borce přes animace|borci přes animace|borcem přes animace`;
+      case "de":
+        return `Animations-Typ|Animations-Typen`;
+      case "es":
+        return `Crack de la animación|crack de la animación|cracks de la animación`;
+      case "fr":
+        return `Gars de l’animation|gars de l’animation|gars de l'animation`;
+      case "ja":
+        return `アニメくん`;
+      case "ko":
+        return `애니 장인`;
+      case "pl":
+        return `Spec od animacji|spec od animacji|speca od animacji|specowi od animacji|specem od animacji`;
+      case "pt-BR":
+        return `Cara da animação|cara da animação|caras da animação`;
+      case "ru":
+        return `Спец по анимации|спец по анимации|спеца по анимации|спецу по анимации|спецом по анимации`;
+      case "vi":
+        return `Anh hoạt hình|anh hoạt hình`;
+      case "zh-Hans":
+        return `动画哥`;
+      case "zh-Hant":
+        return `動畫哥`;
+      case "en-XA":
+        return `[Åñîɱáţîöñ ĝûý|áñîɱáţîöñ ĝûý|áñîɱáţîöñ ĝûýš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Animation guy|animation guy|animation guys‬`;
+    }
+    return `Animation guy|animation guy|animation guys`;
+  }
+  function wordAnimationText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد حركة الأشياء، مثل الجري أو القفز أو ضربة السيف.`;
+      case "cs":
+        return `Pomocník pro pohyb, třeba běh, skok nebo máchnutí mečem.`;
+      case "de":
+        return `Der Helfer dafür, wie sich Dinge bewegen, zum Beispiel ein Lauf, ein Sprung oder ein Schwerthieb.`;
+      case "es":
+        return `El ayudante de cómo se mueven las cosas, como una carrera, un salto o un golpe de espada.`;
+      case "fr":
+        return `L’assistant des mouvements, comme une course, un saut ou un coup d’épée.`;
+      case "ja":
+        return `走る、跳ぶ、剣を振るなど、動き担当のヘルパーです。`;
+      case "ko":
+        return `달리기, 점프, 칼 휘두르기처럼 움직임을 맡은 도우미예요.`;
+      case "pl":
+        return `Pomocnik od ruchu, takiego jak bieg, skok czy cios mieczem.`;
+      case "pt-BR":
+        return `O ajudante de como as coisas se movem, como uma corrida, um pulo ou um golpe de espada.`;
+      case "ru":
+        return `Помощник по движению, например бег, прыжок или удар мечом.`;
+      case "vi":
+        return `Trợ thủ lo cách mọi thứ chuyển động, như chạy, nhảy hay vung kiếm.`;
+      case "zh-Hans":
+        return `负责动作的助手，比如奔跑、跳跃或挥剑。`;
+      case "zh-Hant":
+        return `負責動作的助手，例如奔跑、跳躍或揮劍。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ĥöŵ ţĥîñĝš ɱöṽé, šûçĥ áš á ŕûñ, á ĵûɱþ öŕ á šŵöŕð šŵîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for how things move, such as a run, a jump or a sword swing.‬`;
+    }
+    return `The helper for how things move, such as a run, a jump or a sword swing.`;
+  }
+  function wordArtForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الرسم`;
+      case "cs":
+        return `Borec přes grafiku|borec přes grafiku|borce přes grafiku|borci přes grafiku|borcem přes grafiku`;
+      case "de":
+        return `Grafik-Typ|Grafik-Typen`;
+      case "es":
+        return `Crack del arte|crack del arte|cracks del arte`;
+      case "fr":
+        return `Gars des graphismes|gars des graphismes`;
+      case "ja":
+        return `アートくん`;
+      case "ko":
+        return `아트 장인`;
+      case "pl":
+        return `Spec od grafiki|spec od grafiki|speca od grafiki|specowi od grafiki|specem od grafiki`;
+      case "pt-BR":
+        return `Cara da arte|cara da arte|caras da arte`;
+      case "ru":
+        return `Спец по графике|спец по графике|спеца по графике|спецу по графике|спецом по графике`;
+      case "vi":
+        return `Anh mỹ thuật|anh mỹ thuật`;
+      case "zh-Hans":
+        return `美术哥`;
+      case "zh-Hant":
+        return `美術哥`;
+      case "en-XA":
+        return `[Åŕţ ĝûý|áŕţ ĝûý|áŕţ ĝûýš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Art guy|art guy|art guys‬`;
+    }
+    return `Art guy|art guy|art guys`;
+  }
+  function wordArtText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد مظهر لعبتك: الشخصيات والأماكن والإضاءة والمؤثرات.`;
+      case "cs":
+        return `Pomocník pro to, jak vaše hra vypadá: postavy, místa, světlo a efekty.`;
+      case "de":
+        return `Der Helfer dafür, wie dein Spiel aussieht: Figuren, Orte, Licht und Effekte.`;
+      case "es":
+        return `El ayudante del aspecto de tu juego: personajes, lugares, luz y efectos.`;
+      case "fr":
+        return `L’assistant de l’apparence de votre jeu : personnages, lieux, lumière et effets.`;
+      case "ja":
+        return `ゲームの見た目担当のヘルパーです。キャラクター、場所、光、エフェクトを作ります。`;
+      case "ko":
+        return `게임의 모습을 맡은 도우미예요. 캐릭터, 장소, 조명, 이펙트를 만들어요.`;
+      case "pl":
+        return `Pomocnik od wyglądu twojej gry: postaci, miejsc, światła i efektów.`;
+      case "pt-BR":
+        return `O ajudante do visual do seu jogo: personagens, lugares, luz e efeitos.`;
+      case "ru":
+        return `Помощник по тому, как выглядит ваша игра: персонажи, места, свет и эффекты.`;
+      case "vi":
+        return `Trợ thủ lo vẻ ngoài của trò chơi: nhân vật, bối cảnh, ánh sáng và hiệu ứng.`;
+      case "zh-Hans":
+        return `负责游戏画面的助手：角色、场景、灯光和特效。`;
+      case "zh-Hant":
+        return `負責遊戲畫面的助手：角色、場景、燈光和特效。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ĥöŵ ýöûŕ ĝáɱé ļööķš: çĥáŕáçţéŕš, þļáçéš, ļîĝĥţîñĝ áñð éƒƒéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for how your game looks: characters, places, lighting and effects.‬`;
+    }
+    return `The helper for how your game looks: characters, places, lighting and effects.`;
+  }
+  function wordAutomationForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهمة تلقائية|المهام التلقائية|مهام تلقائية|الأتمتة|أتمتة`;
+      case "cs":
+        return `Automatický úkol|automatický úkol|automatické úkoly|automatických úkolů|automatizace|automatizaci|automatizací`;
+      case "de":
+        return `Automatische Aufgabe|automatische Aufgaben|automatischen Aufgaben|Automatisierung|Automatisierungen`;
+      case "es":
+        return `Tarea automática|tarea automática|tareas automáticas|automatización|automatizaciones`;
+      case "fr":
+        return `Tâche automatique|tâche automatique|tâches automatiques|automatisation|automatisations`;
+      case "ja":
+        return `自動ジョブ|自動化`;
+      case "ko":
+        return `자동 작업|자동화`;
+      case "pl":
+        return `Automatyczne zadanie|automatyczne zadanie|automatyczne zadania|automatycznych zadań|automatyzacja|automatyzacji|automatyzację|automatyzacje`;
+      case "pt-BR":
+        return `Tarefa automática|tarefa automática|tarefas automáticas|automação|automações`;
+      case "ru":
+        return `Автоматическое задание|автоматическое задание|автоматические задания|автоматических заданий|автоматизация|автоматизации|автоматизацию|автоматизаций`;
+      case "vi":
+        return `Việc tự động|việc tự động|tự động hóa`;
+      case "zh-Hans":
+        return `自动任务|自动化`;
+      case "zh-Hant":
+        return `自動任務|自動化`;
+      case "en-XA":
+        return `[Åûţöɱáţîç ĵöƀ|áûţöɱáţîç ĵöƀ|áûţöɱáţîç ĵöƀš|áûţöɱáţîöñ|áûţöɱáţîöñš ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic job|automatic job|automatic jobs|automation|automations‬`;
+    }
+    return `Automatic job|automatic job|automatic jobs|automation|automations`;
+  }
+  function wordAutomationText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل يبدؤه GM من تلقاء نفسه، مثل كل صباح أو عندما يحدث شيء.`;
+      case "cs":
+        return `Práce, kterou váš GM začne sám, třeba každé ráno nebo když se něco stane.`;
+      case "de":
+        return `Arbeit, die dein GM von selbst startet, zum Beispiel jeden Morgen oder wenn etwas passiert.`;
+      case "es":
+        return `Trabajo que tu GM empieza por su cuenta, como cada mañana o cuando pasa algo.`;
+      case "fr":
+        return `Du travail que votre GM lance tout seul, par exemple chaque matin ou quand quelque chose arrive.`;
+      case "ja":
+        return `毎朝や何かが起きたときなどに、GMが自分で始める作業です。`;
+      case "ko":
+        return `매일 아침이나 어떤 일이 생겼을 때처럼 GM이 스스로 시작하는 일이에요.`;
+      case "pl":
+        return `Praca, którą twój GM zaczyna sam, na przykład co rano albo gdy coś się wydarzy.`;
+      case "pt-BR":
+        return `Trabalho que o seu GM começa sozinho, como toda manhã ou quando algo acontece.`;
+      case "ru":
+        return `Работа, которую ваш GM начинает сам, например каждое утро или когда что-то происходит.`;
+      case "vi":
+        return `Việc GM tự bắt đầu, như mỗi sáng hoặc khi có chuyện gì đó xảy ra.`;
+      case "zh-Hans":
+        return `GM 自己开始的工作，比如每天早上，或者有事发生的时候。`;
+      case "zh-Hant":
+        return `GM 自己開始的工作，例如每天早上，或者有事發生的時候。`;
+      case "en-XA":
+        return `[Ŵöŕķ ýöûŕ ĜṀ šţáŕţš ƀý îţšéļƒ, šûçĥ áš éṽéŕý ɱöŕñîñĝ öŕ ŵĥéñ šöɱéţĥîñĝ ĥáþþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work your GM starts by itself, such as every morning or when something happens.‬`;
+    }
+    return `Work your GM starts by itself, such as every morning or when something happens.`;
+  }
+  function wordBacklogForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة المهام المؤجلة|المهام المؤجلة`;
+      case "cs":
+        return `Backlog|backlog|backlogu|backlogem`;
+      case "de":
+        return `Backlog|Backlogs`;
+      case "es":
+        return `Pendientes|tus pendientes|los pendientes|mis pendientes`;
+      case "fr":
+        return `Réserve|votre réserve|la réserve|ma réserve`;
+      case "ja":
+        return `バックログ`;
+      case "ko":
+        return `백로그`;
+      case "pl":
+        return `Backlog|backlog|backlogu|backlogiem`;
+      case "pt-BR":
+        return `Backlog|backlog`;
+      case "ru":
+        return `Бэклог|бэклог|бэклога|бэклоге|бэклогом`;
+      case "vi":
+        return `Kho chờ|kho chờ`;
+      case "zh-Hans":
+        return `待办列表`;
+      case "zh-Hant":
+        return `待辦清單`;
+      case "en-XA":
+        return `[Ɓáçķļöĝ|ƀáçķļöĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Backlog|backlog‬`;
+    }
+    return `Backlog|backlog`;
+  }
+  function wordBacklogText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل محفوظ لوقت لاحق. لا يبدأ شيء منه حتى تطلب ذلك.`;
+      case "cs":
+        return `Práce odložená na později. Nic z ní nezačne, dokud neřeknete.`;
+      case "de":
+        return `Arbeit, die für später aufgehoben ist. Nichts davon startet, bevor du es sagst.`;
+      case "es":
+        return `Trabajo guardado para más tarde. Nada empieza hasta que tú lo digas.`;
+      case "fr":
+        return `Du travail gardé pour plus tard. Rien ne commence avant que vous le disiez.`;
+      case "ja":
+        return `後のために取っておいた作業です。あなたが言うまで何も始まりません。`;
+      case "ko":
+        return `나중을 위해 남겨 둔 일이에요. 말하기 전에는 아무것도 시작되지 않아요.`;
+      case "pl":
+        return `Praca odłożona na później. Nic z niej nie ruszy, dopóki nie powiesz.`;
+      case "pt-BR":
+        return `Trabalho guardado para depois. Nada ali começa até você mandar.`;
+      case "ru":
+        return `Работа, отложенная на потом. Ничего из неё не начнётся, пока вы не скажете.`;
+      case "vi":
+        return `Việc để dành cho sau. Không việc nào bắt đầu cho đến khi bạn bảo.`;
+      case "zh-Hans":
+        return `留到以后做的工作。你不开口，什么都不会开始。`;
+      case "zh-Hant":
+        return `留到以後做的工作。你沒開口，什麼都不會開始。`;
+      case "en-XA":
+        return `[Ŵöŕķ šáṽéð ƒöŕ ļáţéŕ. Ñöţĥîñĝ îñ îţ šţáŕţš ûñţîļ ýöû šáý šö. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work saved for later. Nothing in it starts until you say so.‬`;
+    }
+    return `Work saved for later. Nothing in it starts until you say so.`;
+  }
+  function wordBranchForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرع|الفرع|فروع|الفروع`;
+      case "cs":
+        return `Větev|větev|větve|větvi|větví`;
+      case "de":
+        return `Branch|Branches|Branchs`;
+      case "es":
+        return `Rama|rama|ramas`;
+      case "fr":
+        return `Branche|branche|branches`;
+      case "ja":
+        return `ブランチ`;
+      case "ko":
+        return `분기`;
+      case "pl":
+        return `Gałąź|gałąź|gałęzi|gałęzią|gałęzie`;
+      case "pt-BR":
+        return `Branch|branch|branches`;
+      case "ru":
+        return `Ветка|ветка|ветки|ветке|ветку|веткой|веток`;
+      case "vi":
+        return `Nhánh|nhánh`;
+      case "zh-Hans":
+        return `分支`;
+      case "zh-Hant":
+        return `分支`;
+      case "en-XA":
+        return `[Ɓŕáñçĥ|ƀŕáñçĥ|ƀŕáñçĥéš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Branch|branch|branches‬`;
+    }
+    return `Branch|branch|branches`;
+  }
+  function wordBranchText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة جانبية من لعبتك. التغييرات فيها لا تمس النسخة الرئيسية.`;
+      case "cs":
+        return `Vedlejší verze vaší hry. Změny v ní se nedotknou té hlavní.`;
+      case "de":
+        return `Eine Nebenversion deines Spiels. Änderungen dort berühren die Hauptversion nicht.`;
+      case "es":
+        return `Una versión paralela de tu juego. Los cambios que se hacen ahí no tocan la principal.`;
+      case "fr":
+        return `Une version à côté de votre jeu. Les modifications faites là ne touchent pas la version principale.`;
+      case "ja":
+        return `ゲームの別バージョンです。そこでの変更はメインのゲームに影響しません。`;
+      case "ko":
+        return `게임의 곁가지 버전이에요. 거기서 바꾼 것은 기본 버전을 건드리지 않아요.`;
+      case "pl":
+        return `Poboczna wersja twojej gry. Zmiany w niej nie ruszają głównej.`;
+      case "pt-BR":
+        return `Uma versão paralela do seu jogo. Mudanças feitas ali não mexem na principal.`;
+      case "ru":
+        return `Побочная версия вашей игры. Изменения в ней не трогают основную.`;
+      case "vi":
+        return `Một phiên bản phụ của trò chơi. Thay đổi ở đó không đụng đến bản chính.`;
+      case "zh-Hans":
+        return `游戏的一个旁支版本。在那里的改动不会影响主版本。`;
+      case "zh-Hant":
+        return `遊戲的一個旁支版本。在那裡的變更不會影響主版本。`;
+      case "en-XA":
+        return `[Å šîðé ṽéŕšîöñ öƒ ýöûŕ ĝáɱé. Çĥáñĝéš ţĥéŕé ðö ñöţ ţöûçĥ ţĥé ɱáîñ öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A side version of your game. Changes there do not touch the main one.‬`;
+    }
+    return `A side version of your game. Changes there do not touch the main one.`;
+  }
+  function wordCodeForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل البرمجة`;
+      case "cs":
+        return `Borec přes kód|borec přes kód|borce přes kód|borci přes kód|borcem přes kód`;
+      case "de":
+        return `Code-Typ|Code-Typen`;
+      case "es":
+        return `Crack del código|crack del código|cracks del código`;
+      case "fr":
+        return `Gars du code|gars du code`;
+      case "ja":
+        return `コードくん`;
+      case "ko":
+        return `코딩 장인`;
+      case "pl":
+        return `Spec od kodu|spec od kodu|speca od kodu|specowi od kodu|specem od kodu`;
+      case "pt-BR":
+        return `Cara do código|cara do código|caras do código`;
+      case "ru":
+        return `Спец по коду|спец по коду|спеца по коду|спецу по коду|спецом по коду`;
+      case "vi":
+        return `Anh lập trình|anh lập trình`;
+      case "zh-Hans":
+        return `代码哥`;
+      case "zh-Hant":
+        return `程式哥`;
+      case "en-XA":
+        return `[Çöðîñĝ ĝûý|çöðîñĝ ĝûý|çöðîñĝ ĝûýš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Coding guy|coding guy|coding guys‬`;
+    }
+    return `Coding guy|coding guy|coding guys`;
+  }
+  function wordCodeText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد الذي يكتب الكود: التحكم والحفظ واللعب عبر الإنترنت وكل ما يجعل لعبتك تعمل.`;
+      case "cs":
+        return `Pomocník, který píše kód: ovládání, ukládání, online hraní a vše ostatní, díky čemu hra běží.`;
+      case "de":
+        return `Der Helfer, der den Code schreibt: Steuerung, Speichern, Online-Spiel und alles andere, was dein Spiel zum Laufen bringt.`;
+      case "es":
+        return `El ayudante que escribe el código: controles, guardado, juego en línea y todo lo que hace funcionar tu juego.`;
+      case "fr":
+        return `L’assistant qui écrit le code : commandes, sauvegarde, jeu en ligne et tout ce qui fait tourner votre jeu.`;
+      case "ja":
+        return `コードを書くヘルパーです。操作、セーブ、オンラインプレイなど、ゲームを動かす部分を作ります。`;
+      case "ko":
+        return `코드를 쓰는 도우미예요. 조작, 저장, 온라인 플레이처럼 게임이 돌아가게 하는 부분을 만들어요.`;
+      case "pl":
+        return `Pomocnik, który pisze kod: sterowanie, zapisywanie, grę online i wszystko, dzięki czemu twoja gra działa.`;
+      case "pt-BR":
+        return `O ajudante que escreve o código: controles, salvamento, jogo online e tudo o que faz o seu jogo rodar.`;
+      case "ru":
+        return `Помощник, который пишет код: управление, сохранения, игру по сети и всё, благодаря чему игра работает.`;
+      case "vi":
+        return `Trợ thủ viết mã: điều khiển, lưu game, chơi mạng và mọi thứ giúp trò chơi chạy.`;
+      case "zh-Hans":
+        return `写代码的助手：操作、存档、联机，以及让游戏运行的其他部分。`;
+      case "zh-Hant":
+        return `寫程式的助手：操作、存檔、連線遊玩，以及讓遊戲執行的其他部分。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ţĥáţ ŵŕîţéš ţĥé çöðé: çöñţŕöļš, šáṽîñĝ, öñļîñé þļáý áñð ţĥé ŕéšţ öƒ ŵĥáţ ɱáķéš ýöûŕ ĝáɱé ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper that writes the code: controls, saving, online play and the rest of what makes your game run.‬`;
+    }
+    return `The helper that writes the code: controls, saving, online play and the rest of what makes your game run.`;
+  }
+  function wordCommitForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيداع|الإيداع|إيداعات|الإيداعات`;
+      case "cs":
+        return `Commit|commit|commitu|commitem|commity|commitů`;
+      case "de":
+        return `Commit|Commits`;
+      case "es":
+        return `Confirmación|confirmación|confirmaciones`;
+      case "fr":
+        return `Commit|commit|commits`;
+      case "ja":
+        return `コミット`;
+      case "ko":
+        return `커밋`;
+      case "pl":
+        return `Commit|commit|commita|commitem|commicie|commity|commitów`;
+      case "pt-BR":
+        return `Commit|commit|commits`;
+      case "ru":
+        return `Коммит|коммит|коммита|коммитом|коммите|коммиты|коммитов`;
+      case "vi":
+        return `Commit|commit`;
+      case "zh-Hans":
+        return `提交`;
+      case "zh-Hant":
+        return `提交`;
+      case "en-XA":
+        return `[Çöɱɱîţ|çöɱɱîţ|çöɱɱîţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Commit|commit|commits‬`;
+    }
+    return `Commit|commit|commits`;
+  }
+  function wordCommitText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطوة محفوظة في تاريخ لعبتك. يمكنك الرجوع إليها.`;
+      case "cs":
+        return `Uložený krok v historii vaší hry. Můžete se k němu vrátit.`;
+      case "de":
+        return `Ein gespeicherter Schritt in der Geschichte deines Spiels. Du kannst zu ihm zurück.`;
+      case "es":
+        return `Un paso guardado en la historia de tu juego. Puedes volver a él.`;
+      case "fr":
+        return `Une étape enregistrée dans l’histoire de votre jeu. Vous pouvez y revenir.`;
+      case "ja":
+        return `ゲームの歴史に保存された一歩です。その時点に戻れます。`;
+      case "ko":
+        return `게임 역사에 저장된 한 단계예요. 그때로 돌아갈 수 있어요.`;
+      case "pl":
+        return `Zapisany krok w historii twojej gry. Możesz do niego wrócić.`;
+      case "pt-BR":
+        return `Um passo salvo na história do seu jogo. Você pode voltar a ele.`;
+      case "ru":
+        return `Сохранённый шаг в истории вашей игры. К нему можно вернуться.`;
+      case "vi":
+        return `Một bước đã lưu trong lịch sử trò chơi. Bạn có thể quay lại bước đó.`;
+      case "zh-Hans":
+        return `游戏历史中保存的一步。你可以回到那一步。`;
+      case "zh-Hant":
+        return `遊戲歷史中儲存的一步。你可以回到那一步。`;
+      case "en-XA":
+        return `[Å šáṽéð šţéþ îñ ţĥé ĥîšţöŕý öƒ ýöûŕ ĝáɱé. Ýöû çáñ ĝö ƀáçķ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A saved step in the history of your game. You can go back to it.‬`;
+    }
+    return `A saved step in the history of your game. You can go back to it.`;
+  }
+  function wordCostLimitForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حد التكلفة|حدود التكلفة`;
+      case "cs":
+        return `Limit nákladů|limit nákladů|limitu nákladů|limitem nákladů`;
+      case "de":
+        return `Kostengrenze|Kostengrenzen`;
+      case "es":
+        return `Límite de costo|límite de costo|límites de costo`;
+      case "fr":
+        return `Plafond de coût|plafond de coût|plafonds de coût`;
+      case "ja":
+        return `コスト上限`;
+      case "ko":
+        return `비용 한도`;
+      case "pl":
+        return `Limit kosztów|limit kosztów|limitu kosztów|limicie kosztów`;
+      case "pt-BR":
+        return `Limite de custo|limite de custo|limites de custo`;
+      case "ru":
+        return `Лимит затрат|лимит затрат|лимита затрат|лимиту затрат|лимитом затрат`;
+      case "vi":
+        return `Giới hạn chi phí|giới hạn chi phí`;
+      case "zh-Hans":
+        return `费用上限`;
+      case "zh-Hant":
+        return `費用上限`;
+      case "en-XA":
+        return `[Çöšţ ļîɱîţ|çöšţ ļîɱîţ|çöšţ ļîɱîţš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cost limit|cost limit|cost limits‬`;
+    }
+    return `Cost limit|cost limit|cost limits`;
+  }
+  function wordCostLimitText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أقصى ما يمكن أن تكلفه مهمة واحدة. يتوقف HeyGM عنده ويسألك.`;
+      case "cs":
+        return `Nejvíc, co smí jeden úkol stát. HeyGM se tam zastaví a zeptá se vás.`;
+      case "de":
+        return `So viel darf eine Aufgabe höchstens kosten. HeyGM hält dort an und fragt dich.`;
+      case "es":
+        return `Lo máximo que puede costar una tarea. HeyGM se detiene ahí y te pregunta.`;
+      case "fr":
+        return `Le plus qu’une tâche peut coûter. HeyGM s’arrête là et vous demande.`;
+      case "ja":
+        return `一つの作業にかけてよい最大の費用です。HeyGM はそこで止まり、あなたに確認します。`;
+      case "ko":
+        return `일 하나에 쓸 수 있는 최대 비용이에요. HeyGM은 거기서 멈추고 물어봐요.`;
+      case "pl":
+        return `Najwięcej, ile może kosztować jedno zadanie. HeyGM zatrzymuje się tam i pyta ciebie.`;
+      case "pt-BR":
+        return `O máximo que uma tarefa pode custar. O HeyGM para ali e pergunta a você.`;
+      case "ru":
+        return `Самое большее, сколько может стоить одна задача. HeyGM остановится на этом и спросит вас.`;
+      case "vi":
+        return `Mức tối đa một việc được phép tốn. HeyGM dừng ở đó và hỏi bạn.`;
+      case "zh-Hans":
+        return `一个任务最多可以花多少钱。HeyGM 会停在那里问你。`;
+      case "zh-Hant":
+        return `一個任務最多可以花多少錢。HeyGM 會停在那裡問你。`;
+      case "en-XA":
+        return `[Ţĥé ɱöšţ öñé ĵöƀ ɱáý çöšţ. ĤéýĜṀ šţöþš ţĥéŕé áñð ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The most one job may cost. HeyGM stops there and asks you.‬`;
+    }
+    return `The most one job may cost. HeyGM stops there and asks you.`;
+  }
+  function wordDemoForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العرض التجريبي|عرض تجريبي`;
+      case "cs":
+        return `Demo|demo|dema|demu|demem`;
+      case "de":
+        return `Demo|Demos`;
+      case "es":
+        return `Demo|demo|demos`;
+      case "fr":
+        return `Démo|démo|démos`;
+      case "ja":
+        return `デモ`;
+      case "ko":
+        return `데모`;
+      case "pl":
+        return `Demo|demo`;
+      case "pt-BR":
+        return `Demo|demo|demos|demonstração|demonstrações`;
+      case "ru":
+        return `Демо|демо`;
+      case "vi":
+        return `Demo|demo|bản demo`;
+      case "zh-Hans":
+        return `演示版|试玩版`;
+      case "zh-Hant":
+        return `試玩版`;
+      case "en-XA":
+        return `[Ðéɱö|ðéɱö|ðéɱöš ~~~~~]`;
+      case "ar-XB":
+        return `‮Demo|demo|demos‬`;
+    }
+    return `Demo|demo|demos`;
+  }
+  function wordDemoText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جزء قصير ومكتمل من لعبتك يمكن للآخرين تجربته.`;
+      case "cs":
+        return `Krátký, hotový kousek vaší hry, který si můžou vyzkoušet ostatní.`;
+      case "de":
+        return `Ein kurzes, fertiges Stück deines Spiels, das andere ausprobieren können.`;
+      case "es":
+        return `Una parte corta y terminada de tu juego que otras personas pueden probar.`;
+      case "fr":
+        return `Un petit morceau terminé de votre jeu que d’autres personnes peuvent essayer.`;
+      case "ja":
+        return `ほかの人が試せる、短くて完成したゲームの一部です。`;
+      case "ko":
+        return `다른 사람이 해 볼 수 있는 짧고 완성된 게임의 일부예요.`;
+      case "pl":
+        return `Krótki, gotowy kawałek twojej gry, który inni mogą wypróbować.`;
+      case "pt-BR":
+        return `Um pedaço curto e pronto do seu jogo que outras pessoas podem testar.`;
+      case "ru":
+        return `Короткий готовый кусочек вашей игры, который могут попробовать другие.`;
+      case "vi":
+        return `Một phần ngắn, hoàn chỉnh của trò chơi để người khác chơi thử.`;
+      case "zh-Hans":
+        return `游戏中一小段完成的内容，别人可以试玩。`;
+      case "zh-Hant":
+        return `遊戲中一小段完成的內容，別人可以試玩。`;
+      case "en-XA":
+        return `[Å šĥöŕţ, ƒîñîšĥéð þîéçé öƒ ýöûŕ ĝáɱé ţĥáţ öţĥéŕ þéöþļé çáñ ţŕý. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A short, finished piece of your game that other people can try.‬`;
+    }
+    return `A short, finished piece of your game that other people can try.`;
+  }
+  function wordDesignForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل تصميم اللعبة`;
+      case "cs":
+        return `Borec přes herní design|borec přes herní design|borce přes herní design|borci přes herní design|borcem přes herní design`;
+      case "de":
+        return `Gamedesign-Typ|Gamedesign-Typen`;
+      case "es":
+        return `Crack del diseño|crack del diseño|cracks del diseño`;
+      case "fr":
+        return `Gars du game design|gars du game design`;
+      case "ja":
+        return `デザインくん`;
+      case "ko":
+        return `게임 디자인 장인`;
+      case "pl":
+        return `Spec od game designu|spec od game designu|speca od game designu|specowi od game designu|specem od game designu`;
+      case "pt-BR":
+        return `Cara do game design|cara do game design|caras do game design`;
+      case "ru":
+        return `Спец по геймдизайну|спец по геймдизайну|спеца по геймдизайну|спецу по геймдизайну|спецом по геймдизайну`;
+      case "vi":
+        return `Anh thiết kế game|anh thiết kế game`;
+      case "zh-Hans":
+        return `策划哥`;
+      case "zh-Hant":
+        return `企劃哥`;
+      case "en-XA":
+        return `[Ĝáɱé ðéšîĝñ ĝûý|ĝáɱé ðéšîĝñ ĝûý|ĝáɱé ðéšîĝñ ĝûýš ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Game design guy|game design guy|game design guys‬`;
+    }
+    return `Game design guy|game design guy|game design guys`;
+  }
+  function wordDesignText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد قواعد لعبتك: الأهداف والتوازن والمكافآت.`;
+      case "cs":
+        return `Pomocník pro pravidla vaší hry: cíle, vyvážení a odměny.`;
+      case "de":
+        return `Der Helfer für die Regeln deines Spiels: Ziele, Balance und Belohnungen.`;
+      case "es":
+        return `El ayudante de las reglas de tu juego: objetivos, equilibrio y recompensas.`;
+      case "fr":
+        return `L’assistant des règles de votre jeu : objectifs, équilibre et récompenses.`;
+      case "ja":
+        return `ゲームのルール担当のヘルパーです。目標、バランス、報酬を考えます。`;
+      case "ko":
+        return `게임 규칙을 맡은 도우미예요. 목표, 밸런스, 보상을 만들어요.`;
+      case "pl":
+        return `Pomocnik od zasad twojej gry: celów, balansu i nagród.`;
+      case "pt-BR":
+        return `O ajudante das regras do seu jogo: objetivos, equilíbrio e recompensas.`;
+      case "ru":
+        return `Помощник по правилам вашей игры: цели, баланс и награды.`;
+      case "vi":
+        return `Trợ thủ lo luật chơi: mục tiêu, cân bằng và phần thưởng.`;
+      case "zh-Hans":
+        return `负责游戏规则的助手：目标、平衡和奖励。`;
+      case "zh-Hant":
+        return `負責遊戲規則的助手：目標、平衡和獎勵。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ţĥé ŕûļéš öƒ ýöûŕ ĝáɱé: ĝöáļš, ƀáļáñçé áñð ŕéŵáŕðš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for the rules of your game: goals, balance and rewards.‬`;
+    }
+    return `The helper for the rules of your game: goals, balance and rewards.`;
+  }
+  function wordEngineForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محرك الألعاب|محرك|المحرك|محركات|المحركات`;
+      case "cs":
+        return `Herní engine|herní engine|herního enginu|engine|enginu|enginem|enginy|enginů`;
+      case "de":
+        return `Game-Engine|Game-Engines|Engine|Engines`;
+      case "es":
+        return `Motor de juego|motor de juego|motores de juego|motor|motores`;
+      case "fr":
+        return `Moteur de jeu|moteur de jeu|moteurs de jeu|moteur|moteurs`;
+      case "ja":
+        return `ゲームエンジン|エンジン`;
+      case "ko":
+        return `게임 엔진|엔진`;
+      case "pl":
+        return `Silnik gry|silnik gry|silnika gry|silniki gier|silnik|silnika|silnikiem|silniku|silniki|silników`;
+      case "pt-BR":
+        return `Motor de jogo|motor de jogo|motores de jogo|motor|motores`;
+      case "ru":
+        return `Игровой движок|игровой движок|игрового движка|игровые движки|движок|движка|движку|движком|движке|движки|движков`;
+      case "vi":
+        return `Engine game|engine game|engine`;
+      case "zh-Hans":
+        return `游戏引擎|引擎`;
+      case "zh-Hant":
+        return `遊戲引擎|引擎`;
+      case "en-XA":
+        return `[Ĝáɱé éñĝîñé|ĝáɱé éñĝîñé|ĝáɱé éñĝîñéš|éñĝîñé|éñĝîñéš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Game engine|game engine|game engines|engine|engines‬`;
+    }
+    return `Game engine|game engine|game engines|engine|engines`;
+  }
+  function wordEngineText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البرنامج الذي تُصنع فيه اللعبة، مثل Unity أو Godot. يتولى الرسم والفيزياء والإدخال.`;
+      case "cs":
+        return `Program, ve kterém hra vzniká, třeba Unity nebo Godot. Stará se o kreslení, fyziku a ovládání.`;
+      case "de":
+        return `Das Programm, in dem ein Spiel gebaut wird, zum Beispiel Unity oder Godot. Es kümmert sich um Bild, Physik und Eingaben.`;
+      case "es":
+        return `El programa con el que se crea un juego, como Unity o Godot. Se encarga de dibujar, de la física y de los controles.`;
+      case "fr":
+        return `Le programme dans lequel on crée un jeu, comme Unity ou Godot. Il s’occupe de l’affichage, de la physique et des commandes.`;
+      case "ja":
+        return `Unity や Godot など、ゲームを作るためのプログラムです。描画、物理、入力を受け持ちます。`;
+      case "ko":
+        return `Unity나 Godot처럼 게임을 만드는 프로그램이에요. 그리기, 물리, 입력을 맡아요.`;
+      case "pl":
+        return `Program, w którym powstaje gra, na przykład Unity lub Godot. Zajmuje się rysowaniem, fizyką i sterowaniem.`;
+      case "pt-BR":
+        return `O programa em que um jogo é feito, como Unity ou Godot. Ele cuida do desenho, da física e dos controles.`;
+      case "ru":
+        return `Программа, в которой создают игру, например Unity или Godot. Она отвечает за картинку, физику и управление.`;
+      case "vi":
+        return `Chương trình dùng để làm trò chơi, như Unity hay Godot. Nó lo phần hình ảnh, vật lý và điều khiển.`;
+      case "zh-Hans":
+        return `用来制作游戏的程序，比如 Unity 或 Godot。它负责画面、物理和输入。`;
+      case "zh-Hant":
+        return `用來製作遊戲的程式，例如 Unity 或 Godot。它負責畫面、物理和輸入。`;
+      case "en-XA":
+        return `[Ţĥé þŕöĝŕáɱ á ĝáɱé îš ƀûîļţ îñ, šûçĥ áš Ûñîţý öŕ Ĝöðöţ. Îţ ţáķéš çáŕé öƒ ðŕáŵîñĝ, þĥýšîçš áñð îñþûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The program a game is built in, such as Unity or Godot. It takes care of drawing, physics and input.‬`;
+    }
+    return `The program a game is built in, such as Unity or Godot. It takes care of drawing, physics and input.`;
+  }
+  function wordGmForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `GM`;
+      case "cs":
+        return `GM`;
+      case "de":
+        return `GM`;
+      case "es":
+        return `GM`;
+      case "fr":
+        return `GM`;
+      case "ja":
+        return `GM`;
+      case "ko":
+        return `GM`;
+      case "pl":
+        return `GM`;
+      case "pt-BR":
+        return `GM`;
+      case "ru":
+        return `GM`;
+      case "vi":
+        return `GM`;
+      case "zh-Hans":
+        return `GM`;
+      case "zh-Hant":
+        return `GM`;
+      case "en-XA":
+        return `[ĜṀ ~]`;
+      case "ar-XB":
+        return `‮GM‬`;
+    }
+    return `GM`;
+  }
+  function wordGmText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختصار game master. الذكاء الاصطناعي الوحيد الذي تتحدث إليه: يخطط لعبتك ويوزّع العمل على المساعدين.`;
+      case "cs":
+        return `Zkratka pro game master. Jediná AI, se kterou mluvíte: plánuje vaši hru a rozdává práci pomocníkům.`;
+      case "de":
+        return `Kurz für Game Master. Die eine KI, mit der du redest: Sie plant dein Spiel und gibt die Arbeit an Helfer weiter.`;
+      case "es":
+        return `Es la abreviatura de game master. Es la única IA con la que hablas: planea tu juego y reparte el trabajo entre los ayudantes.`;
+      case "fr":
+        return `Abréviation de game master. La seule IA à qui vous parlez : elle prépare votre jeu et confie le travail aux assistants.`;
+      case "ja":
+        return `ゲームマスターの略です。話し相手になるただ一つの AI で、ゲームの計画を立て、作業をヘルパーに渡します。`;
+      case "ko":
+        return `게임 마스터의 줄임말이에요. 대화하는 단 하나의 AI로, 게임을 계획하고 도우미에게 일을 맡겨요.`;
+      case "pl":
+        return `Skrót od game master. Jedyna AI, z którą rozmawiasz: planuje twoją grę i rozdaje pracę pomocnikom.`;
+      case "pt-BR":
+        return `Abreviação de game master. É a única IA com quem você fala: ela planeja o seu jogo e passa o trabalho aos ajudantes.`;
+      case "ru":
+        return `Сокращение от game master. Единственный ИИ, с которым вы говорите: он планирует вашу игру и раздаёт работу помощникам.`;
+      case "vi":
+        return `Viết tắt của game master. Đây là AI duy nhất bạn trò chuyện: nó lên kế hoạch cho trò chơi và giao việc cho trợ thủ.`;
+      case "zh-Hans":
+        return `game master（游戏主持人）的缩写。你只和这一个 AI 对话：它规划你的游戏，并把工作交给助手。`;
+      case "zh-Hant":
+        return `game master（遊戲主持人）的縮寫。你只和這一個 AI 對話：它規劃你的遊戲，並把工作交給助手。`;
+      case "en-XA":
+        return `[Šĥöŕţ ƒöŕ ĝáɱé ɱášţéŕ. Ţĥé öñé ÅÎ ýöû ţáļķ ţö: îţ þļáñš ýöûŕ ĝáɱé áñð ĥáñðš ţĥé ŵöŕķ ţö ĥéļþéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Short for game master. The one AI you talk to: it plans your game and hands the work to helpers.‬`;
+    }
+    return `Short for game master. The one AI you talk to: it plans your game and hands the work to helpers.`;
+  }
+  function wordHelperForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد|المساعد|مساعدون|المساعدون|مساعدين|المساعدين|مساعدوك|مساعديك`;
+      case "cs":
+        return `Pomocník|pomocník|pomocníka|pomocníkovi|pomocníkem|pomocníci|pomocníků|pomocníkům|pomocníky`;
+      case "de":
+        return `Helfer|Helfern|Helfers`;
+      case "es":
+        return `Ayudante|ayudante|ayudantes`;
+      case "fr":
+        return `Assistant|assistant|assistants`;
+      case "ja":
+        return `ヘルパー`;
+      case "ko":
+        return `도우미`;
+      case "pl":
+        return `Pomocnik|pomocnik|pomocnika|pomocnikowi|pomocnikiem|pomocnicy|pomocników|pomocnikom|pomocnikami`;
+      case "pt-BR":
+        return `Ajudante|ajudante|ajudantes`;
+      case "ru":
+        return `Помощник|помощник|помощника|помощнику|помощником|помощнике|помощники|помощников|помощникам|помощниками`;
+      case "vi":
+        return `Trợ thủ|trợ thủ`;
+      case "zh-Hans":
+        return `助手`;
+      case "zh-Hant":
+        return `助手`;
+      case "en-XA":
+        return `[Ĥéļþéŕ|ĥéļþéŕ|ĥéļþéŕš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Helper|helper|helpers‬`;
+    }
+    return `Helper|helper|helpers`;
+  }
+  function wordHelperText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ذكاء اصطناعي ينجز مهمة واحدة لـ GM، مثل رسم شخصية. لا تحتاج أبدًا إلى إدارته.`;
+      case "cs":
+        return `AI, která udělá jeden úkol pro vašeho GM, třeba nakreslí postavu. Nikdy se o ni nemusíte starat.`;
+      case "de":
+        return `Eine KI, die eine Aufgabe für deinen GM erledigt, zum Beispiel eine Figur zeichnen. Du musst dich nie um sie kümmern.`;
+      case "es":
+        return `Una IA que hace una tarea para tu GM, como dibujar un personaje. Nunca tienes que ocuparte de ella.`;
+      case "fr":
+        return `Une IA qui fait une tâche pour votre GM, comme dessiner un personnage. Vous n’avez jamais à vous en occuper.`;
+      case "ja":
+        return `キャラクターを描くなど、GMのために一つの作業をする AI です。あなたが管理する必要はありません。`;
+      case "ko":
+        return `캐릭터 그리기처럼 GM을 위해 한 가지 일을 하는 AI예요. 직접 관리할 필요가 없어요.`;
+      case "pl":
+        return `AI, która robi jedno zadanie dla twojego GM, na przykład rysuje postać. Nigdy nie musisz nią kierować.`;
+      case "pt-BR":
+        return `Uma IA que faz uma tarefa para o seu GM, como desenhar um personagem. Você nunca precisa cuidar dela.`;
+      case "ru":
+        return `ИИ, который делает одну задачу для вашего GM, например рисует персонажа. Вам никогда не нужно им управлять.`;
+      case "vi":
+        return `Một AI làm một việc cho GM của bạn, như vẽ một nhân vật. Bạn không bao giờ phải quản lý nó.`;
+      case "zh-Hans":
+        return `替 GM 做一件事的 AI，比如画一个角色。你完全不用管理它。`;
+      case "zh-Hant":
+        return `替 GM 做一件事的 AI，例如畫一個角色。你完全不用管理它。`;
+      case "en-XA":
+        return `[Åñ ÅÎ ţĥáţ ðöéš öñé ĵöƀ ƒöŕ ýöûŕ ĜṀ, šûçĥ áš ðŕáŵîñĝ á çĥáŕáçţéŕ. Ýöû ñéṽéŕ ĥáṽé ţö ɱáñáĝé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮An AI that does one job for your GM, such as drawing a character. You never have to manage it.‬`;
+    }
+    return `An AI that does one job for your GM, such as drawing a character. You never have to manage it.`;
+  }
+  function wordHookForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطاف|الخطاف|خطافات|الخطافات`;
+      case "cs":
+        return `Hook|hook|hooku|hooky|hooků`;
+      case "de":
+        return `Hook|Hooks`;
+      case "es":
+        return `Hook|hook|hooks`;
+      case "fr":
+        return `Hook|hook|hooks`;
+      case "ja":
+        return `フック`;
+      case "ko":
+        return `훅`;
+      case "pl":
+        return `Hook|hook|hooka|hooki|hooków`;
+      case "pt-BR":
+        return `Hook|hook|hooks`;
+      case "ru":
+        return `Хук|хук|хука|хуки|хуков`;
+      case "vi":
+        return `Hook|hook`;
+      case "zh-Hans":
+        return `钩子`;
+      case "zh-Hant":
+        return `Hook|hook`;
+      case "en-XA":
+        return `[Ĥööķ|ĥööķ|ĥööķš ~~~~~]`;
+      case "ar-XB":
+        return `‮Hook|hook|hooks‬`;
+    }
+    return `Hook|hook|hooks`;
+  }
+  function wordHookText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أمر خاص بك يعمل تلقائيًا قبل كل خطوة يتخذها المساعد أو بعدها.`;
+      case "cs":
+        return `Váš příkaz, který se sám spustí před každým krokem pomocníka nebo po něm.`;
+      case "de":
+        return `Ein Befehl von dir, der vor oder nach jedem Schritt eines Helfers von selbst läuft.`;
+      case "es":
+        return `Un comando tuyo que se ejecuta solo antes o después de cada paso de un ayudante.`;
+      case "fr":
+        return `Une commande à vous qui se lance toute seule avant ou après chaque étape d’un assistant.`;
+      case "ja":
+        return `ヘルパーの各ステップの前後に自動で動く、あなたのコマンドです。`;
+      case "ko":
+        return `도우미의 각 단계 전후에 저절로 실행되는 나만의 명령이에요.`;
+      case "pl":
+        return `Twoje polecenie, które uruchamia się samo przed każdym krokiem pomocnika lub po nim.`;
+      case "pt-BR":
+        return `Um comando seu que roda sozinho antes ou depois de cada passo de um ajudante.`;
+      case "ru":
+        return `Ваша команда, которая сама запускается до или после каждого шага помощника.`;
+      case "vi":
+        return `Một lệnh của bạn tự chạy trước hoặc sau mỗi bước của trợ thủ.`;
+      case "zh-Hans":
+        return `你自己的命令，在助手每一步之前或之后自动运行。`;
+      case "zh-Hant":
+        return `你自己的指令，在助手每一步之前或之後自動執行。`;
+      case "en-XA":
+        return `[Å çöɱɱáñð öƒ ýöûŕš ţĥáţ ŕûñš ƀý îţšéļƒ ƀéƒöŕé öŕ áƒţéŕ éáçĥ šţéþ á ĥéļþéŕ ţáķéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A command of yours that runs by itself before or after each step a helper takes.‬`;
+    }
+    return `A command of yours that runs by itself before or after each step a helper takes.`;
+  }
+  function wordLevelsForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل المراحل`;
+      case "cs":
+        return `Borec přes levely|borec přes levely|borce přes levely|borci přes levely|borcem přes levely`;
+      case "de":
+        return `Level-Typ|Level-Typen`;
+      case "es":
+        return `Crack de los niveles|crack de los niveles|cracks de los niveles`;
+      case "fr":
+        return `Gars des niveaux|gars des niveaux`;
+      case "ja":
+        return `ステージくん`;
+      case "ko":
+        return `레벨 장인`;
+      case "pl":
+        return `Spec od poziomów|spec od poziomów|speca od poziomów|specowi od poziomów|specem od poziomów`;
+      case "pt-BR":
+        return `Cara das fases|cara das fases|caras das fases`;
+      case "ru":
+        return `Спец по уровням|спец по уровням|спеца по уровням|спецу по уровням|спецом по уровням`;
+      case "vi":
+        return `Anh màn chơi|anh màn chơi`;
+      case "zh-Hans":
+        return `关卡哥`;
+      case "zh-Hant":
+        return `關卡哥`;
+      case "en-XA":
+        return `[Ļéṽéļš ĝûý|ļéṽéļš ĝûý|ļéṽéļš ĝûýš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Levels guy|levels guy|levels guys‬`;
+    }
+    return `Levels guy|levels guy|levels guys`;
+  }
+  function wordLevelsText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد أماكن اللعب: المراحل والعوالم والمهمات.`;
+      case "cs":
+        return `Pomocník pro místa, kde se hraje: levely, světy a mise.`;
+      case "de":
+        return `Der Helfer für die Orte, an denen du spielst: Level, Welten und Missionen.`;
+      case "es":
+        return `El ayudante de los lugares donde juegas: niveles, mundos y misiones.`;
+      case "fr":
+        return `L’assistant des lieux où l’on joue : niveaux, mondes et missions.`;
+      case "ja":
+        return `遊ぶ場所担当のヘルパーです。ステージ、ワールド、ミッションを作ります。`;
+      case "ko":
+        return `플레이하는 장소를 맡은 도우미예요. 레벨, 월드, 미션을 만들어요.`;
+      case "pl":
+        return `Pomocnik od miejsc, w których się gra: poziomów, światów i misji.`;
+      case "pt-BR":
+        return `O ajudante dos lugares onde se joga: fases, mundos e missões.`;
+      case "ru":
+        return `Помощник по местам, где играют: уровни, миры и миссии.`;
+      case "vi":
+        return `Trợ thủ lo những nơi để chơi: màn chơi, thế giới và nhiệm vụ.`;
+      case "zh-Hans":
+        return `负责游玩场所的助手：关卡、世界和任务。`;
+      case "zh-Hant":
+        return `負責遊玩場所的助手：關卡、世界和任務。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ţĥé þļáçéš ýöû þļáý îñ: ļéṽéļš, ŵöŕļðš áñð ɱîššîöñš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for the places you play in: levels, worlds and missions.‬`;
+    }
+    return `The helper for the places you play in: levels, worlds and missions.`;
+  }
+  function wordMcpForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `MCP`;
+      case "cs":
+        return `MCP`;
+      case "de":
+        return `MCP`;
+      case "es":
+        return `MCP`;
+      case "fr":
+        return `MCP`;
+      case "ja":
+        return `MCP`;
+      case "ko":
+        return `MCP`;
+      case "pl":
+        return `MCP`;
+      case "pt-BR":
+        return `MCP`;
+      case "ru":
+        return `MCP`;
+      case "vi":
+        return `MCP`;
+      case "zh-Hans":
+        return `MCP`;
+      case "zh-Hant":
+        return `MCP`;
+      case "en-XA":
+        return `[ṀÇÞ ~]`;
+      case "ar-XB":
+        return `‮MCP‬`;
+    }
+    return `MCP`;
+  }
+  function wordMcpText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طريقة شائعة لربط الذكاء الاصطناعي ببرامج أخرى، مثل Blender أو Unity.`;
+      case "cs":
+        return `Běžný způsob, jak propojit AI s jinými programy, třeba s Blenderem nebo Unity.`;
+      case "de":
+        return `Ein üblicher Weg, KI mit anderen Programmen zu verbinden, zum Beispiel Blender oder Unity.`;
+      case "es":
+        return `Una forma común de conectar la IA con otros programas, como Blender o Unity.`;
+      case "fr":
+        return `Une façon courante de relier l’IA à d’autres programmes, comme Blender ou Unity.`;
+      case "ja":
+        return `Blender や Unity など、ほかのプログラムと AI をつなぐ共通の方法です。`;
+      case "ko":
+        return `Blender나 Unity 같은 다른 프로그램과 AI를 잇는 공통 방식이에요.`;
+      case "pl":
+        return `Popularny sposób łączenia AI z innymi programami, na przykład z Blenderem lub Unity.`;
+      case "pt-BR":
+        return `Um jeito comum de ligar a IA a outros programas, como Blender ou Unity.`;
+      case "ru":
+        return `Распространённый способ связать ИИ с другими программами, например с Blender или Unity.`;
+      case "vi":
+        return `Một cách phổ biến để nối AI với chương trình khác, như Blender hay Unity.`;
+      case "zh-Hans":
+        return `把 AI 和其他程序（比如 Blender 或 Unity）连接起来的通用方式。`;
+      case "zh-Hant":
+        return `把 AI 和其他程式（例如 Blender 或 Unity）連接起來的通用方式。`;
+      case "en-XA":
+        return `[Å çöɱɱöñ ŵáý ţö çöññéçţ ÅÎ ţö öţĥéŕ þŕöĝŕáɱš, šûçĥ áš Ɓļéñðéŕ öŕ Ûñîţý. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A common way to connect AI to other programs, such as Blender or Unity.‬`;
+    }
+    return `A common way to connect AI to other programs, such as Blender or Unity.`;
+  }
+  function wordMergeForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دمج|الدمج|دُمج|دُمجت`;
+      case "cs":
+        return `Sloučení|sloučení|sloučit|sloučeno|sloučen|sloučena`;
+      case "de":
+        return `Zusammenführen|zusammengeführt|zusammenzuführen`;
+      case "es":
+        return `Fusionar|fusionar|fusión|fusiones|fusionado|fusionada`;
+      case "fr":
+        return `Fusionner|fusionner|fusion|fusions|fusionné|fusionnée|fusionnées`;
+      case "ja":
+        return `マージ`;
+      case "ko":
+        return `병합`;
+      case "pl":
+        return `Scalenie|scalenie|scalić|scalenia|scalony|scalona|scalone|scalono`;
+      case "pt-BR":
+        return `Mesclar|mesclar|mesclagem|mesclagens|mesclado|mesclada`;
+      case "ru":
+        return `Слияние|слияние|слить|слияния|слито|слита|слит`;
+      case "vi":
+        return `Gộp|gộp`;
+      case "zh-Hans":
+        return `合并`;
+      case "zh-Hant":
+        return `合併`;
+      case "en-XA":
+        return `[Ṁéŕĝé|ɱéŕĝé|ɱéŕĝéš|ɱéŕĝéð|ɱéŕĝîñĝ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merge|merge|merges|merged|merging‬`;
+    }
+    return `Merge|merge|merges|merged|merging`;
+  }
+  function wordMergeText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة تغيير جاهز إلى لعبتك.`;
+      case "cs":
+        return `Přidání hotové změny do vaší hry.`;
+      case "de":
+        return `Eine fertige Änderung in dein Spiel aufnehmen.`;
+      case "es":
+        return `Añadir un cambio terminado a tu juego.`;
+      case "fr":
+        return `Ajouter une modification terminée à votre jeu.`;
+      case "ja":
+        return `できあがった変更をゲームに加えることです。`;
+      case "ko":
+        return `완성된 변경을 게임에 더하는 일이에요.`;
+      case "pl":
+        return `Dodanie gotowej zmiany do twojej gry.`;
+      case "pt-BR":
+        return `Colocar uma mudança pronta no seu jogo.`;
+      case "ru":
+        return `Добавление готового изменения в вашу игру.`;
+      case "vi":
+        return `Thêm một thay đổi đã xong vào trò chơi của bạn.`;
+      case "zh-Hans":
+        return `把完成的改动加入你的游戏。`;
+      case "zh-Hant":
+        return `把完成的變更加入你的遊戲。`;
+      case "en-XA":
+        return `[Åððîñĝ á ƒîñîšĥéð çĥáñĝé ţö ýöûŕ ĝáɱé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adding a finished change to your game.‬`;
+    }
+    return `Adding a finished change to your game.`;
+  }
+  function wordModelForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج|النموذج|نماذج|النماذج`;
+      case "cs":
+        return `Model|model|modelu|modelem|modely|modelů`;
+      case "de":
+        return `Modell|Modelle|Modellen|Modells`;
+      case "es":
+        return `Modelo|modelo|modelos`;
+      case "fr":
+        return `Modèle|modèle|modèles`;
+      case "ja":
+        return `モデル`;
+      case "ko":
+        return `모델`;
+      case "pl":
+        return `Model|model|modelu|modelem|modele|modeli`;
+      case "pt-BR":
+        return `Modelo|modelo|modelos`;
+      case "ru":
+        return `Модель|модель|модели|моделью|моделей|моделям|моделями`;
+      case "vi":
+        return `Mô hình|mô hình`;
+      case "zh-Hans":
+        return `模型`;
+      case "zh-Hant":
+        return `模型`;
+      case "en-XA":
+        return `[Ṁöðéļ|ɱöðéļ|ɱöðéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Model|model|models‬`;
+    }
+    return `Model|model|models`;
+  }
+  function wordModelText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عقل الذكاء الاصطناعي الذي يفكر. النماذج الأقوى تنجز عملًا أصعب لكنها تستهلك أكثر من باقتك.`;
+      case "cs":
+        return `Mozek AI, který přemýšlí. Silnější modely zvládnou těžší práci, ale spotřebují víc z vašeho tarifu.`;
+      case "de":
+        return `Das KI-Gehirn, das denkt. Stärkere Modelle schaffen schwerere Arbeit, verbrauchen aber mehr von deinem Tarif.`;
+      case "es":
+        return `El cerebro de IA que piensa. Los más potentes hacen trabajos más difíciles, pero gastan más de tu plan.`;
+      case "fr":
+        return `Le cerveau d’IA qui réfléchit. Les plus puissants font un travail plus difficile, mais consomment plus de votre forfait.`;
+      case "ja":
+        return `考える役目の AI の頭脳です。強いモデルほど難しい作業ができますが、プランの利用枠を多く使います。`;
+      case "ko":
+        return `생각을 맡은 AI의 두뇌예요. 강한 모델은 더 어려운 일을 하지만 요금제 사용 한도를 더 많이 써요.`;
+      case "pl":
+        return `Mózg AI, który myśli. Mocniejsze modele robią trudniejsze rzeczy, ale zużywają więcej twojego planu.`;
+      case "pt-BR":
+        return `O cérebro de IA que pensa. Os mais fortes fazem trabalhos mais difíceis, mas gastam mais do seu plano.`;
+      case "ru":
+        return `Мозг ИИ, который думает. Модели посильнее справляются с более трудной работой, но тратят больше вашего тарифа.`;
+      case "vi":
+        return `Bộ não AI lo việc suy nghĩ. Mô hình mạnh hơn làm được việc khó hơn, nhưng tốn nhiều hạn mức gói của bạn hơn.`;
+      case "zh-Hans":
+        return `负责思考的 AI 大脑。更强的模型能做更难的事，但会用掉更多套餐额度。`;
+      case "zh-Hant":
+        return `負責思考的 AI 大腦。更強的模型能做更難的事，但會用掉更多方案額度。`;
+      case "en-XA":
+        return `[Ţĥé ÅÎ ƀŕáîñ ţĥáţ ðöéš ţĥé ţĥîñķîñĝ. Šţŕöñĝéŕ ɱöðéļš çáñ ðö ĥáŕðéŕ ŵöŕķ, ƀûţ ûšé ûþ ɱöŕé öƒ ýöûŕ þļáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The AI brain that does the thinking. Stronger models can do harder work, but use up more of your plan.‬`;
+    }
+    return `The AI brain that does the thinking. Stronger models can do harder work, but use up more of your plan.`;
+  }
+  function wordPanelForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحة|اللوحات|لوحات`;
+      case "cs":
+        return `Panel|panel|panelu|panely|panelů`;
+      case "de":
+        return `Panel|Panels`;
+      case "es":
+        return `Panel|panel|paneles`;
+      case "fr":
+        return `Panneau|panneau|panneaux`;
+      case "ja":
+        return `パネル`;
+      case "ko":
+        return `패널`;
+      case "pl":
+        return `Panel|panel|panelu|panele|paneli`;
+      case "pt-BR":
+        return `Painel|painel|painéis`;
+      case "ru":
+        return `Панель|панель|панели|панелью|панелей`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `面板`;
+      case "zh-Hant":
+        return `面板`;
+      case "en-XA":
+        return `[Þáñéļ|þáñéļ|þáñéļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Panel|panel|panels‬`;
+    }
+    return `Panel|panel|panels`;
+  }
+  function wordPanelText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مربع صغير على جانب النافذة، مثل المهام أو النشاط.`;
+      case "cs":
+        return `Malé pole na straně okna, třeba Úkoly nebo Aktivita.`;
+      case "de":
+        return `Ein kleiner Bereich am Rand des Fensters, zum Beispiel Aufgaben oder Aktivität.`;
+      case "es":
+        return `Un recuadro pequeño a un lado de la ventana, como Tareas o Actividad.`;
+      case "fr":
+        return `Un petit cadre sur le côté de la fenêtre, comme Tâches ou Activité.`;
+      case "ja":
+        return `「タスク」や「アクティビティ」など、ウインドウの横にある小さな枠です。`;
+      case "ko":
+        return `작업이나 활동처럼 창 옆에 있는 작은 상자예요.`;
+      case "pl":
+        return `Małe pole z boku okna, na przykład Zadania lub Aktywność.`;
+      case "pt-BR":
+        return `Uma caixinha no lado da janela, como Tarefas ou Atividade.`;
+      case "ru":
+        return `Небольшой блок сбоку окна, например «Задачи» или «Активность».`;
+      case "vi":
+        return `Một ô nhỏ ở cạnh cửa sổ, như Tác vụ hay Hoạt động.`;
+      case "zh-Hans":
+        return `窗口旁边的小方框，比如“任务”或“动态”。`;
+      case "zh-Hant":
+        return `視窗旁邊的小方框，例如「任務」或「動態」。`;
+      case "en-XA":
+        return `[Å šɱáļļ ƀöẋ áţ ţĥé šîðé öƒ ţĥé ŵîñðöŵ, šûçĥ áš Ţášķš öŕ Åçţîṽîţý. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A small box at the side of the window, such as Tasks or Activity.‬`;
+    }
+    return `A small box at the side of the window, such as Tasks or Activity.`;
+  }
+  function wordPlaytestForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختبار اللعب|اختبارات اللعب`;
+      case "cs":
+        return `Playtest|playtest|playtestu|playtesty|playtestů`;
+      case "de":
+        return `Playtest|Playtests`;
+      case "es":
+        return `Playtest|playtest|playtests|prueba de juego|pruebas de juego`;
+      case "fr":
+        return `Playtest|playtest|playtests|test de jeu|tests de jeu`;
+      case "ja":
+        return `プレイテスト`;
+      case "ko":
+        return `플레이테스트`;
+      case "pl":
+        return `Playtest|playtest|playtestu|playtesty|playtestów`;
+      case "pt-BR":
+        return `Playtest|playtest|playtests|teste de jogo|testes de jogo`;
+      case "ru":
+        return `Плейтест|плейтест|плейтеста|плейтесты|плейтестов`;
+      case "vi":
+        return `Playtest|playtest|chơi thử`;
+      case "zh-Hans":
+        return `试玩测试`;
+      case "zh-Hant":
+        return `試玩測試`;
+      case "en-XA":
+        return `[Þļáýţéšţ|þļáýţéšţ|þļáýţéšţš|þļáýţéšţîñĝ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Playtest|playtest|playtests|playtesting‬`;
+    }
+    return `Playtest|playtest|playtests|playtesting`;
+  }
+  function wordPlaytestText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعب اللعبة لمعرفة ما هو ممتع وما هو مربك وما يتعطل.`;
+      case "cs":
+        return `Hraní hry, které ukáže, co je zábavné, co mate a co se rozbije.`;
+      case "de":
+        return `Ein Spiel spielen, um herauszufinden, was Spaß macht, was verwirrt und was kaputtgeht.`;
+      case "es":
+        return `Jugar a un juego para descubrir qué divierte, qué confunde y qué falla.`;
+      case "fr":
+        return `Jouer à un jeu pour découvrir ce qui amuse, ce qui déroute et ce qui casse.`;
+      case "ja":
+        return `ゲームを遊んで、楽しい所、わかりにくい所、壊れる所を見つけることです。`;
+      case "ko":
+        return `게임을 해 보며 무엇이 재미있고, 헷갈리고, 고장 나는지 알아내는 일이에요.`;
+      case "pl":
+        return `Granie w grę, żeby sprawdzić, co bawi, co myli i co się psuje.`;
+      case "pt-BR":
+        return `Jogar um jogo para descobrir o que diverte, o que confunde e o que quebra.`;
+      case "ru":
+        return `Игра ради проверки: что весело, что непонятно и что ломается.`;
+      case "vi":
+        return `Chơi một trò chơi để biết chỗ nào vui, chỗ nào khó hiểu và chỗ nào hỏng.`;
+      case "zh-Hans":
+        return `通过玩游戏找出哪里好玩、哪里让人困惑、哪里会出错。`;
+      case "zh-Hant":
+        return `透過玩遊戲找出哪裡好玩、哪裡讓人困惑、哪裡會出錯。`;
+      case "en-XA":
+        return `[Þļáýîñĝ á ĝáɱé ţö ƒîñð öûţ ŵĥáţ îš ƒûñ, ŵĥáţ îš çöñƒûšîñĝ áñð ŵĥáţ ƀŕéáķš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Playing a game to find out what is fun, what is confusing and what breaks.‬`;
+    }
+    return `Playing a game to find out what is fun, what is confusing and what breaks.`;
+  }
+  function wordPrototypeForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج الأولي|نموذج أولي|تجربة أولية`;
+      case "cs":
+        return `Prototyp|prototyp|prototypu|prototypem|prototypy|prototypů`;
+      case "de":
+        return `Prototyp|Prototypen|Prototyps`;
+      case "es":
+        return `Prototipo|prototipo|prototipos`;
+      case "fr":
+        return `Prototype|prototype|prototypes`;
+      case "ja":
+        return `プロトタイプ`;
+      case "ko":
+        return `프로토타입`;
+      case "pl":
+        return `Prototyp|prototyp|prototypu|prototypem|prototypie|prototypy|prototypów`;
+      case "pt-BR":
+        return `Protótipo|protótipo|protótipos`;
+      case "ru":
+        return `Прототип|прототип|прототипа|прототипу|прототипом|прототипе|прототипы|прототипов`;
+      case "vi":
+        return `Bản thử|bản thử`;
+      case "zh-Hans":
+        return `原型`;
+      case "zh-Hant":
+        return `原型`;
+      case "en-XA":
+        return `[Þŕöţöţýþé|þŕöţöţýþé|þŕöţöţýþéš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Prototype|prototype|prototypes‬`;
+    }
+    return `Prototype|prototype|prototypes`;
+  }
+  function wordPrototypeText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة سريعة وبسيطة من اللعبة لمعرفة ما إذا كانت الفكرة ممتعة.`;
+      case "cs":
+        return `Rychlá, hrubá verze hry, která ukáže, jestli je nápad zábavný.`;
+      case "de":
+        return `Eine schnelle, grobe Version eines Spiels, um zu sehen, ob die Idee Spaß macht.`;
+      case "es":
+        return `Una versión rápida y sencilla de un juego, hecha para ver si la idea es divertida.`;
+      case "fr":
+        return `Une version rapide et simple d’un jeu, faite pour voir si l’idée est amusante.`;
+      case "ja":
+        return `アイデアが面白いかを確かめるために、すばやく作る簡単なゲームです。`;
+      case "ko":
+        return `아이디어가 재미있는지 보려고 빠르게 대충 만든 게임이에요.`;
+      case "pl":
+        return `Szybka, prosta wersja gry, zrobiona po to, żeby sprawdzić, czy pomysł bawi.`;
+      case "pt-BR":
+        return `Uma versão rápida e simples de um jogo, feita para ver se a ideia é divertida.`;
+      case "ru":
+        return `Быстрая, черновая версия игры, чтобы проверить, весело ли играть.`;
+      case "vi":
+        return `Một bản nhanh, thô của trò chơi, làm để xem ý tưởng có vui không.`;
+      case "zh-Hans":
+        return `快速做出的粗糙版本，用来看看点子好不好玩。`;
+      case "zh-Hant":
+        return `快速做出的粗略版本，用來看看點子好不好玩。`;
+      case "en-XA":
+        return `[Å ǫûîçķ, ŕöûĝĥ ṽéŕšîöñ öƒ á ĝáɱé, ɱáðé ţö šéé îƒ ţĥé îðéá îš ƒûñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A quick, rough version of a game, made to see if the idea is fun.‬`;
+    }
+    return `A quick, rough version of a game, made to see if the idea is fun.`;
+  }
+  function wordProviderForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مزوّد|المزوّد|مزوّدون|المزوّدون|المزوّدين`;
+      case "cs":
+        return `Poskytovatel|poskytovatel|poskytovatele|poskytovateli|poskytovatelem|poskytovatelů`;
+      case "de":
+        return `Anbieter|Anbietern|Anbieters`;
+      case "es":
+        return `Proveedor|proveedor|proveedores`;
+      case "fr":
+        return `Fournisseur|fournisseur|fournisseurs`;
+      case "ja":
+        return `プロバイダー`;
+      case "ko":
+        return `제공자`;
+      case "pl":
+        return `Dostawca|dostawca|dostawcy|dostawcę|dostawcą|dostawców`;
+      case "pt-BR":
+        return `Provedor|provedor|provedores`;
+      case "ru":
+        return `Провайдер|провайдер|провайдера|провайдеру|провайдером|провайдеры|провайдеров`;
+      case "vi":
+        return `Nhà cung cấp|nhà cung cấp`;
+      case "zh-Hans":
+        return `提供商|服务商`;
+      case "zh-Hant":
+        return `供應商|提供者`;
+      case "en-XA":
+        return `[Þŕöṽîðéŕ|þŕöṽîðéŕ|þŕöṽîðéŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Provider|provider|providers‬`;
+    }
+    return `Provider|provider|providers`;
+  }
+  function wordProviderText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشركة التي يأتي منها الذكاء الاصطناعي، مثل Anthropic أو OpenAI أو Google.`;
+      case "cs":
+        return `Firma, od které AI pochází, třeba Anthropic, OpenAI nebo Google.`;
+      case "de":
+        return `Die Firma, von der eine KI kommt, zum Beispiel Anthropic, OpenAI oder Google.`;
+      case "es":
+        return `La empresa de la que viene una IA, como Anthropic, OpenAI o Google.`;
+      case "fr":
+        return `L’entreprise d’où vient une IA, comme Anthropic, OpenAI ou Google.`;
+      case "ja":
+        return `Anthropic、OpenAI、Google など、AI を提供する会社です。`;
+      case "ko":
+        return `Anthropic, OpenAI, Google처럼 AI를 만드는 회사예요.`;
+      case "pl":
+        return `Firma, od której pochodzi AI, na przykład Anthropic, OpenAI lub Google.`;
+      case "pt-BR":
+        return `A empresa de onde vem uma IA, como Anthropic, OpenAI ou Google.`;
+      case "ru":
+        return `Компания, которая делает ИИ, например Anthropic, OpenAI или Google.`;
+      case "vi":
+        return `Công ty làm ra AI, như Anthropic, OpenAI hay Google.`;
+      case "zh-Hans":
+        return `提供 AI 的公司，比如 Anthropic、OpenAI 或 Google。`;
+      case "zh-Hant":
+        return `提供 AI 的公司，例如 Anthropic、OpenAI 或 Google。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþáñý áñ ÅÎ çöɱéš ƒŕöɱ, šûçĥ áš Åñţĥŕöþîç, ÖþéñÅÎ öŕ Ĝööĝļé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The company an AI comes from, such as Anthropic, OpenAI or Google.‬`;
+    }
+    return `The company an AI comes from, such as Anthropic, OpenAI or Google.`;
+  }
+  function wordPullRequestForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب سحب|طلب السحب|طلبات السحب|طلبات سحب`;
+      case "cs":
+        return `Pull request|pull request|pull requestu|pull requestem|pull requesty|pull requestů`;
+      case "de":
+        return `Pull Request|Pull Requests`;
+      case "es":
+        return `Solicitud de incorporación de cambios|solicitud de incorporación de cambios|solicitudes de incorporación de cambios`;
+      case "fr":
+        return `Demande de tirage|demande de tirage|demandes de tirage`;
+      case "ja":
+        return `プルリクエスト`;
+      case "ko":
+        return `끌어오기 요청`;
+      case "pl":
+        return `Pull request|pull request|pull requesta|pull requestem|pull requeście|pull requesty|pull requestów`;
+      case "pt-BR":
+        return `Solicitação de pull|solicitação de pull|solicitações de pull`;
+      case "ru":
+        return `Пул-реквест|пул-реквест|пул-реквеста|пул-реквесту|пул-реквестом|пул-реквесте|пул-реквесты|пул-реквестов`;
+      case "vi":
+        return `Pull request|pull request`;
+      case "zh-Hans":
+        return `拉取请求`;
+      case "zh-Hant":
+        return `Pull request|pull request|提取要求`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţ|þûļļ ŕéǫûéšţ|þûļļ ŕéǫûéšţš|ÞŔ|ÞŔš ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pull request|pull request|pull requests|PR|PRs‬`;
+    }
+    return `Pull request|pull request|pull requests|PR|PRs`;
+  }
+  function wordPullRequestText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير جاهز ينتظر أن يُضاف إلى لعبتك. يمكنك أن تراه أولًا.`;
+      case "cs":
+        return `Hotová změna, která čeká na přidání do vaší hry. Můžete si ji nejdřív prohlédnout.`;
+      case "de":
+        return `Eine fertige Änderung, die darauf wartet, in dein Spiel zu kommen. Du kannst sie vorher ansehen.`;
+      case "es":
+        return `Un cambio terminado que espera para entrar en tu juego. Puedes verlo antes.`;
+      case "fr":
+        return `Une modification terminée qui attend d’entrer dans votre jeu. Vous pouvez la regarder avant.`;
+      case "ja":
+        return `ゲームに加わるのを待っている、できあがった変更です。先に見ることができます。`;
+      case "ko":
+        return `게임에 더해지기를 기다리는 완성된 변경이에요. 먼저 살펴볼 수 있어요.`;
+      case "pl":
+        return `Gotowa zmiana, która czeka na dodanie do twojej gry. Możesz ją najpierw obejrzeć.`;
+      case "pt-BR":
+        return `Uma mudança pronta que espera para entrar no seu jogo. Você pode olhar antes.`;
+      case "ru":
+        return `Готовое изменение, которое ждёт добавления в вашу игру. Сначала его можно посмотреть.`;
+      case "vi":
+        return `Một thay đổi đã xong, đang chờ được thêm vào trò chơi. Bạn có thể xem trước.`;
+      case "zh-Hans":
+        return `一项已完成、等着加入游戏的改动。你可以先看看。`;
+      case "zh-Hant":
+        return `一項已完成、等著加入遊戲的變更。你可以先看看。`;
+      case "en-XA":
+        return `[Å ƒîñîšĥéð çĥáñĝé ţĥáţ ŵáîţš ţö ƀé áððéð ţö ýöûŕ ĝáɱé. Ýöû çáñ ļööķ áţ îţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A finished change that waits to be added to your game. You can look at it first.‬`;
+    }
+    return `A finished change that waits to be added to your game. You can look at it first.`;
+  }
+  function wordReasoningForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستدلال|استدلال`;
+      case "cs":
+        return `Uvažování|uvažování`;
+      case "de":
+        return `Denkaufwand`;
+      case "es":
+        return `Razonamiento|razonamiento`;
+      case "fr":
+        return `Raisonnement|raisonnement`;
+      case "ja":
+        return `推論`;
+      case "ko":
+        return `추론`;
+      case "pl":
+        return `Rozumowanie|rozumowanie|rozumowania`;
+      case "pt-BR":
+        return `Raciocínio|raciocínio`;
+      case "ru":
+        return `Рассуждения|рассуждения|рассуждений`;
+      case "vi":
+        return `Suy luận|suy luận`;
+      case "zh-Hans":
+        return `推理`;
+      case "zh-Hant":
+        return `推理`;
+      case "en-XA":
+        return `[Ŕéášöñîñĝ|ŕéášöñîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reasoning|reasoning‬`;
+    }
+    return `Reasoning|reasoning`;
+  }
+  function wordReasoningText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدة تفكير الذكاء الاصطناعي قبل أن يجيب. التفكير الأطول يفيد في العمل الصعب ويكلف أكثر.`;
+      case "cs":
+        return `Jak dlouho AI přemýšlí, než odpoví. Víc přemýšlení pomůže u těžké práce a stojí víc.`;
+      case "de":
+        return `Wie lange die KI nachdenkt, bevor sie antwortet. Mehr hilft bei schwerer Arbeit und kostet mehr.`;
+      case "es":
+        return `Cuánto piensa la IA antes de responder. Pensar más ayuda en lo difícil y cuesta más.`;
+      case "fr":
+        return `Le temps que l’IA passe à réfléchir avant de répondre. Plus de réflexion aide pour le travail difficile et coûte plus.`;
+      case "ja":
+        return `AI が答える前にどれだけ考えるかです。多いほど難しい作業に強く、費用も増えます。`;
+      case "ko":
+        return `AI가 답하기 전에 얼마나 오래 생각하는지예요. 많을수록 어려운 일에 좋고 비용도 더 들어요.`;
+      case "pl":
+        return `Jak długo AI myśli, zanim odpowie. Więcej myślenia pomaga w trudnej pracy i kosztuje więcej.`;
+      case "pt-BR":
+        return `Quanto a IA pensa antes de responder. Pensar mais ajuda no que é difícil e custa mais.`;
+      case "ru":
+        return `Как долго ИИ думает перед ответом. Чем больше, тем лучше для трудной работы и тем дороже.`;
+      case "vi":
+        return `AI nghĩ bao lâu trước khi trả lời. Nghĩ nhiều giúp việc khó và tốn hơn.`;
+      case "zh-Hans":
+        return `AI 回答前思考多久。想得越多，越能应付难题，花费也越高。`;
+      case "zh-Hant":
+        return `AI 回答前思考多久。想得越多，越能應付難題，花費也越高。`;
+      case "en-XA":
+        return `[Ĥöŵ ļöñĝ ţĥé ÅÎ ţĥîñķš ƀéƒöŕé îţ áñšŵéŕš. Ṁöŕé ţĥîñķîñĝ ĥéļþš ŵîţĥ ĥáŕð ŵöŕķ áñð çöšţš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How long the AI thinks before it answers. More thinking helps with hard work and costs more.‬`;
+    }
+    return `How long the AI thinks before it answers. More thinking helps with hard work and costs more.`;
+  }
+  function wordReleaseForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الإصدار`;
+      case "cs":
+        return `Borec přes vydání|borec přes vydání|borce přes vydání|borci přes vydání|borcem přes vydání`;
+      case "de":
+        return `Release-Typ|Release-Typen`;
+      case "es":
+        return `Crack del lanzamiento|crack del lanzamiento|cracks del lanzamiento`;
+      case "fr":
+        return `Gars de la sortie|gars de la sortie`;
+      case "ja":
+        return `リリースくん`;
+      case "ko":
+        return `출시 장인`;
+      case "pl":
+        return `Spec od premiery|spec od premiery|speca od premiery|specowi od premiery|specem od premiery`;
+      case "pt-BR":
+        return `Cara do lançamento|cara do lançamento|caras do lançamento`;
+      case "ru":
+        return `Спец по релизу|спец по релизу|спеца по релизу|спецу по релизу|спецом по релизу`;
+      case "vi":
+        return `Anh phát hành|anh phát hành`;
+      case "zh-Hans":
+        return `发布哥`;
+      case "zh-Hant":
+        return `發行哥`;
+      case "en-XA":
+        return `[Ŕéļéášé ĝûý|ŕéļéášé ĝûý|ŕéļéášé ĝûýš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Release guy|release guy|release guys‬`;
+    }
+    return `Release guy|release guy|release guys`;
+  }
+  function wordReleaseText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد الذي يجهّز لعبتك للاعبين: النسخ وصفحة المتجر والترجمات.`;
+      case "cs":
+        return `Pomocník, který připraví hru pro hráče: buildy, stránku v obchodě a překlady.`;
+      case "de":
+        return `Der Helfer, der dein Spiel für Spieler fertig macht: Builds, Store-Seite und Übersetzungen.`;
+      case "es":
+        return `El ayudante que prepara tu juego para los jugadores: versiones, página de la tienda y traducciones.`;
+      case "fr":
+        return `L’assistant qui prépare votre jeu pour les joueurs : versions, page de la boutique et traductions.`;
+      case "ja":
+        return `ゲームをプレイヤーに届ける準備をするヘルパーです。ビルド、ストアページ、翻訳を用意します。`;
+      case "ko":
+        return `플레이어에게 게임을 내놓을 준비를 하는 도우미예요. 빌드, 스토어 페이지, 번역을 준비해요.`;
+      case "pl":
+        return `Pomocnik, który przygotowuje twoją grę dla graczy: wersje, stronę w sklepie i tłumaczenia.`;
+      case "pt-BR":
+        return `O ajudante que prepara o seu jogo para os jogadores: versões, página da loja e traduções.`;
+      case "ru":
+        return `Помощник, который готовит игру для игроков: сборки, страницу в магазине и переводы.`;
+      case "vi":
+        return `Trợ thủ chuẩn bị trò chơi cho người chơi: bản dựng, trang cửa hàng và bản dịch.`;
+      case "zh-Hans":
+        return `帮你把游戏准备好交给玩家的助手：构建、商店页面和翻译。`;
+      case "zh-Hant":
+        return `幫你把遊戲準備好交給玩家的助手：建置版本、商店頁面和翻譯。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ţĥáţ ĝéţš ýöûŕ ĝáɱé ŕéáðý ƒöŕ þļáýéŕš: ƀûîļðš, šţöŕé þáĝé áñð ţŕáñšļáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper that gets your game ready for players: builds, store page and translations.‬`;
+    }
+    return `The helper that gets your game ready for players: builds, store page and translations.`;
+  }
+  function wordRepositoryForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مستودع|المستودع|مستودعات|المستودعات`;
+      case "cs":
+        return `Repozitář|repozitář|repozitáře|repozitáři|repozitářem|repozitářů`;
+      case "de":
+        return `Repository|Repositorys|Repositories`;
+      case "es":
+        return `Repositorio|repositorio|repositorios`;
+      case "fr":
+        return `Dépôt|dépôt|dépôts`;
+      case "ja":
+        return `リポジトリ`;
+      case "ko":
+        return `저장소`;
+      case "pl":
+        return `Repozytorium|repozytorium|repozytoria|repozytoriów`;
+      case "pt-BR":
+        return `Repositório|repositório|repositórios`;
+      case "ru":
+        return `Репозиторий|репозиторий|репозитория|репозиторию|репозиторием|репозитории|репозиториев`;
+      case "vi":
+        return `Kho lưu trữ|kho lưu trữ`;
+      case "zh-Hans":
+        return `仓库`;
+      case "zh-Hant":
+        return `存放庫`;
+      case "en-XA":
+        return `[Ŕéþöšîţöŕý|ŕéþöšîţöŕý|ŕéþöšîţöŕîéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Repository|repository|repositories‬`;
+    }
+    return `Repository|repository|repositories`;
+  }
+  function wordRepositoryText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد الذي يضم كل ملفات لعبتك وكل نسخة سابقة منها.`;
+      case "cs":
+        return `Složka se všemi soubory vaší hry a každou jejich dřívější verzí.`;
+      case "de":
+        return `Der Ordner mit allen Dateien deines Spiels und jeder früheren Version davon.`;
+      case "es":
+        return `La carpeta con todos los archivos de tu juego y todas sus versiones anteriores.`;
+      case "fr":
+        return `Le dossier qui contient tous les fichiers de votre jeu et toutes leurs anciennes versions.`;
+      case "ja":
+        return `ゲームのすべてのファイルと、その前のバージョンが入ったフォルダです。`;
+      case "ko":
+        return `게임의 모든 파일과 이전 버전이 모두 들어 있는 폴더예요.`;
+      case "pl":
+        return `Folder ze wszystkimi plikami twojej gry i każdą ich wcześniejszą wersją.`;
+      case "pt-BR":
+        return `A pasta com todos os arquivos do seu jogo e todas as versões anteriores deles.`;
+      case "ru":
+        return `Папка со всеми файлами вашей игры и каждой их прежней версией.`;
+      case "vi":
+        return `Thư mục chứa mọi tệp của trò chơi và mọi phiên bản cũ của chúng.`;
+      case "zh-Hans":
+        return `存放游戏所有文件及其每个旧版本的文件夹。`;
+      case "zh-Hant":
+        return `存放遊戲所有檔案及其每個舊版本的資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ ţĥáţ ĥöļðš áļļ ţĥé ƒîļéš öƒ ýöûŕ ĝáɱé áñð éṽéŕý éáŕļîéŕ ṽéŕšîöñ öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder that holds all the files of your game and every earlier version of them.‬`;
+    }
+    return `The folder that holds all the files of your game and every earlier version of them.`;
+  }
+  function wordRigorForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العناية`;
+      case "cs":
+        return `Důkladnost|důkladnost|důkladnosti`;
+      case "de":
+        return `Sorgfalt`;
+      case "es":
+        return `Cuidado`;
+      case "fr":
+        return `Soin`;
+      case "ja":
+        return `慎重さ`;
+      case "ko":
+        return `주의 수준`;
+      case "pl":
+        return `Staranność|staranność|staranności`;
+      case "pt-BR":
+        return `Cuidado`;
+      case "ru":
+        return `Тщательность|тщательность|тщательности`;
+      case "vi":
+        return `Độ kỹ lưỡng|độ kỹ lưỡng`;
+      case "zh-Hans":
+        return `把关`;
+      case "zh-Hant":
+        return `謹慎度`;
+      case "en-XA":
+        return `[Ŕîĝöŕ|ŕîĝöŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Rigor|rigor‬`;
+    }
+    return `Rigor|rigor`;
+  }
+  function wordRigorText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدى الدقة في إنجاز المهمة. أعلى مستوى يضيف مراجعة تستغرق وقتًا أطول وتستهلك ذكاءً اصطناعيًا أكثر.`;
+      case "cs":
+        return `Jak pečlivě se úkol udělá. Nejvyšší stupeň přidá kontrolu, která trvá déle a spotřebuje víc AI.`;
+      case "de":
+        return `Wie gründlich eine Aufgabe erledigt wird. Die höchste Stufe fügt eine Prüfung hinzu. Das dauert länger und braucht mehr KI.`;
+      case "es":
+        return `El esmero con que se hace una tarea. El nivel más alto añade una revisión, que tarda más y usa más IA.`;
+      case "fr":
+        return `Le soin apporté à une tâche. Le niveau le plus élevé ajoute une relecture, qui prend plus de temps et utilise plus d’IA.`;
+      case "ja":
+        return `作業をどれだけていねいに行うかです。一番高いレベルではレビューが加わり、時間も AI の使用量も増えます。`;
+      case "ko":
+        return `일을 얼마나 꼼꼼하게 하는지예요. 가장 높은 수준은 검토를 더해서 더 오래 걸리고 AI를 더 많이 써요.`;
+      case "pl":
+        return `Jak dokładnie robione jest zadanie. Najwyższy poziom dodaje sprawdzenie, które trwa dłużej i zużywa więcej AI.`;
+      case "pt-BR":
+        return `O capricho com que uma tarefa é feita. O nível mais alto inclui uma revisão, que demora mais e usa mais IA.`;
+      case "ru":
+        return `Насколько внимательно делают задачу. Высший уровень добавляет проверку: это дольше и расходует больше ИИ.`;
+      case "vi":
+        return `Mức cẩn thận khi làm một việc. Mức cao nhất thêm một lượt xem lại, lâu hơn và tốn nhiều AI hơn.`;
+      case "zh-Hans":
+        return `一件事做得有多仔细。最高一级会加一次审查，花的时间更长，也用更多 AI。`;
+      case "zh-Hant":
+        return `一件事做得有多仔細。最高一級會加一次審查，花的時間更長，也用更多 AI。`;
+      case "en-XA":
+        return `[Ĥöŵ çáŕéƒûļļý á ĵöƀ îš ðöñé. Çáŕéƒûļ áððš á ŕéṽîéŵ, ŵĥîçĥ ţáķéš ļöñĝéŕ áñð ûšéš ɱöŕé ÅÎ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How carefully a job is done. Careful adds a review, which takes longer and uses more AI.‬`;
+    }
+    return `How carefully a job is done. Careful adds a review, which takes longer and uses more AI.`;
+  }
+  function wordRunbookForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دليل التشغيل|أدلة التشغيل|الأدلة`;
+      case "cs":
+        return `Postup|Postupy|Postupů`;
+      case "de":
+        return `Leitfaden|Leitfäden`;
+      case "es":
+        return `Manual|manuales`;
+      case "fr":
+        return `Procédure|procédures`;
+      case "ja":
+        return `ランブック|手順書`;
+      case "ko":
+        return `런북|실행 지침`;
+      case "pl":
+        return `Procedura|Procedury|Procedur`;
+      case "pt-BR":
+        return `Manual|manuais`;
+      case "ru":
+        return `Руководство|Руководства|Руководств`;
+      case "vi":
+        return `Quy trình|Sổ tay`;
+      case "zh-Hans":
+        return `操作手册`;
+      case "zh-Hant":
+        return `作業手冊|操作手冊`;
+      case "en-XA":
+        return `[Ŕûñƀööķ|ŕûñƀööķ|ŕûñƀööķš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runbook|runbook|runbooks‬`;
+    }
+    return `Runbook|runbook|runbooks`;
+  }
+  function wordRunbookText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دليل يتبعه GM والمساعدون في نوع واحد من العمل. يمكنك تشغيله أو إيقافه.`;
+      case "cs":
+        return `Návod, kterého se GM a pomocníci drží u jednoho druhu práce. Můžete ho zapnout nebo vypnout.`;
+      case "de":
+        return `Eine Anleitung, der dein GM und die Helfer bei einer Art von Arbeit folgen. Du kannst sie ein- oder ausschalten.`;
+      case "es":
+        return `Una guía que tu GM y los ayudantes siguen para un tipo de trabajo. Puedes activarla o desactivarla.`;
+      case "fr":
+        return `Un guide que votre GM et les assistants suivent pour un type de travail. Vous pouvez l’activer ou le désactiver.`;
+      case "ja":
+        return `GMとヘルパーが、ある種類の作業で従うガイドです。オンとオフを切り替えられます。`;
+      case "ko":
+        return `GM과 도우미가 한 종류의 일을 할 때 따르는 안내서예요. 켜거나 끌 수 있어요.`;
+      case "pl":
+        return `Przewodnik, którego twój GM i pomocnicy trzymają się przy jednym rodzaju pracy. Możesz go włączyć lub wyłączyć.`;
+      case "pt-BR":
+        return `Um guia que o seu GM e os ajudantes seguem para um tipo de trabalho. Você pode ligar ou desligar.`;
+      case "ru":
+        return `Инструкция, которой GM и помощники следуют в одном виде работы. Её можно включить или выключить.`;
+      case "vi":
+        return `Hướng dẫn mà GM và trợ thủ làm theo cho một loại việc. Bạn có thể bật hoặc tắt.`;
+      case "zh-Hans":
+        return `GM 和助手做某类工作时遵循的指南。你可以开启或关闭它。`;
+      case "zh-Hant":
+        return `GM 和助手做某類工作時遵循的指南。你可以開啟或關閉它。`;
+      case "en-XA":
+        return `[Å ĝûîðé ýöûŕ ĜṀ áñð ĥéļþéŕš ƒöļļöŵ ƒöŕ öñé ķîñð öƒ ŵöŕķ. Ýöû çáñ ţûŕñ îţ öñ öŕ öƒƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A guide your GM and helpers follow for one kind of work. You can turn it on or off.‬`;
+    }
+    return `A guide your GM and helpers follow for one kind of work. You can turn it on or off.`;
+  }
+  function wordSecretForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأسرار|أسرار`;
+      case "cs":
+        return `Tajný údaj|tajný údaj|tajného údaje|tajné údaje|tajných údajů`;
+      case "de":
+        return `Geheimnis|Geheimnisse|Geheimnissen`;
+      case "es":
+        return `Secreto|Secretos|tus secretos|los secretos`;
+      case "fr":
+        return `Secret|secret|secrets`;
+      case "ja":
+        return `シークレット`;
+      case "ko":
+        return `비밀 정보`;
+      case "pl":
+        return `Sekret|sekret|sekretu|sekrety|sekretów`;
+      case "pt-BR":
+        return `Segredo|Segredos|seus segredos|os segredos`;
+      case "ru":
+        return `Секрет|секрет|секрета|секреты|секретов`;
+      case "vi":
+        return `Bí mật`;
+      case "zh-Hans":
+        return `机密`;
+      case "zh-Hant":
+        return `機密`;
+      case "en-XA":
+        return `[Šéçŕéţ|šéçŕéţ|šéçŕéţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secret|secret|secrets‬`;
+    }
+    return `Secret|secret|secrets`;
+  }
+  function wordSecretText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة مرور أو مفتاح محفوظ على حاسوبك. يمكن للمساعدين استخدامه لكنهم لا يرونه أبدًا.`;
+      case "cs":
+        return `Heslo nebo klíč uložený ve vašem počítači. Pomocníci ho můžou použít, ale nikdy ho neuvidí.`;
+      case "de":
+        return `Ein Passwort oder Schlüssel auf deinem Computer. Deine Helfer können es benutzen, sehen es aber nie.`;
+      case "es":
+        return `Una contraseña o clave guardada en tu ordenador. Tus ayudantes pueden usarla, pero nunca la ven.`;
+      case "fr":
+        return `Un mot de passe ou une clé gardé sur votre ordinateur. Vos assistants peuvent l’utiliser, mais ne le voient jamais.`;
+      case "ja":
+        return `コンピューターに保管したパスワードやキーです。ヘルパーは使えますが、中身は見えません。`;
+      case "ko":
+        return `컴퓨터에 보관하는 비밀번호나 키예요. 도우미가 쓸 수는 있지만 볼 수는 없어요.`;
+      case "pl":
+        return `Hasło lub klucz trzymany na twoim komputerze. Pomocnicy mogą go użyć, ale nigdy go nie widzą.`;
+      case "pt-BR":
+        return `Uma senha ou chave guardada no seu computador. Seus ajudantes podem usar, mas nunca veem.`;
+      case "ru":
+        return `Пароль или ключ, который хранится на вашем компьютере. Помощники могут его использовать, но никогда не видят.`;
+      case "vi":
+        return `Mật khẩu hoặc khóa được giữ trên máy tính của bạn. Trợ thủ dùng được nhưng không bao giờ nhìn thấy.`;
+      case "zh-Hans":
+        return `保存在你电脑上的密码或密钥。助手可以使用，但永远看不到。`;
+      case "zh-Hant":
+        return `保存在你電腦上的密碼或金鑰。助手可以使用，但永遠看不到。`;
+      case "en-XA":
+        return `[Å þáššŵöŕð öŕ ķéý ķéþţ öñ ýöûŕ çöɱþûţéŕ. Ýöûŕ ĥéļþéŕš çáñ ûšé îţ, ƀûţ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A password or key kept on your computer. Your helpers can use it, but never see it.‬`;
+    }
+    return `A password or key kept on your computer. Your helpers can use it, but never see it.`;
+  }
+  function wordSkillForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مهارة|المهارة|مهارات|المهارات`;
+      case "cs":
+        return `Dovednost|dovednost|dovednosti|dovedností`;
+      case "de":
+        return `Skill|Skills`;
+      case "es":
+        return `Habilidad|habilidad|habilidades`;
+      case "fr":
+        return `Compétence|compétence|compétences`;
+      case "ja":
+        return `スキル`;
+      case "ko":
+        return `스킬`;
+      case "pl":
+        return `Umiejętność|umiejętność|umiejętności`;
+      case "pt-BR":
+        return `Habilidade|habilidade|habilidades`;
+      case "ru":
+        return `Навык|навык|навыка|навыки|навыков|навыками`;
+      case "vi":
+        return `Kỹ năng|kỹ năng`;
+      case "zh-Hans":
+        return `技能`;
+      case "zh-Hant":
+        return `技能`;
+      case "en-XA":
+        return `[Šķîļļ|šķîļļ|šķîļļš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Skill|skill|skills‬`;
+    }
+    return `Skill|skill|skills`;
+  }
+  function wordSkillText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دليل صغير يعلّم الذكاء الاصطناعي شيئًا واحدًا، مثل كتابة ملاحظات الإصدار.`;
+      case "cs":
+        return `Malý návod, který AI naučí jednu věc, třeba jak psát poznámky k vydání.`;
+      case "de":
+        return `Eine kleine Anleitung, die der KI eine Sache beibringt, zum Beispiel wie man Release Notes schreibt.`;
+      case "es":
+        return `Una guía pequeña que enseña a la IA una cosa, como escribir notas de versión.`;
+      case "fr":
+        return `Un petit guide qui apprend une chose à l’IA, comme écrire des notes de version.`;
+      case "ja":
+        return `リリースノートの書き方など、AI に一つのことを教える小さなガイドです。`;
+      case "ko":
+        return `출시 노트 쓰는 법처럼 AI에게 한 가지를 가르치는 작은 안내서예요.`;
+      case "pl":
+        return `Mały przewodnik, który uczy AI jednej rzeczy, na przykład pisania informacji o wydaniu.`;
+      case "pt-BR":
+        return `Um pequeno guia que ensina uma coisa à IA, como escrever notas de versão.`;
+      case "ru":
+        return `Маленькая инструкция, которая учит ИИ одному делу, например писать заметки о выпуске.`;
+      case "vi":
+        return `Một hướng dẫn nhỏ dạy AI một điều, như cách viết ghi chú phát hành.`;
+      case "zh-Hans":
+        return `教 AI 做一件事的小指南，比如怎样写发布说明。`;
+      case "zh-Hant":
+        return `教 AI 做一件事的小指南，例如怎樣寫版本說明。`;
+      case "en-XA":
+        return `[Å šɱáļļ ĝûîðé ţĥáţ ţéáçĥéš ţĥé ÅÎ öñé ţĥîñĝ, šûçĥ áš ĥöŵ ţö ŵŕîţé ŕéļéášé ñöţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A small guide that teaches the AI one thing, such as how to write release notes.‬`;
+    }
+    return `A small guide that teaches the AI one thing, such as how to write release notes.`;
+  }
+  function wordSoundForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الصوت`;
+      case "cs":
+        return `Borec přes zvuk|borec přes zvuk|borce přes zvuk|borci přes zvuk|borcem přes zvuk`;
+      case "de":
+        return `Sound-Typ|Sound-Typen`;
+      case "es":
+        return `Crack del sonido|crack del sonido|cracks del sonido`;
+      case "fr":
+        return `Gars du son|gars du son`;
+      case "ja":
+        return `サウンドくん`;
+      case "ko":
+        return `사운드 장인`;
+      case "pl":
+        return `Spec od dźwięku|spec od dźwięku|speca od dźwięku|specowi od dźwięku|specem od dźwięku`;
+      case "pt-BR":
+        return `Cara do som|cara do som|caras do som`;
+      case "ru":
+        return `Спец по звуку|спец по звуку|спеца по звуку|спецу по звуку|спецом по звуку`;
+      case "vi":
+        return `Anh âm thanh|anh âm thanh`;
+      case "zh-Hans":
+        return `音效哥`;
+      case "zh-Hant":
+        return `音效哥`;
+      case "en-XA":
+        return `[Šöûñð ĝûý|šöûñð ĝûý|šöûñð ĝûýš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sound guy|sound guy|sound guys‬`;
+    }
+    return `Sound guy|sound guy|sound guys`;
+  }
+  function wordSoundText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد ما يسمعه اللاعبون: الموسيقى والمؤثرات الصوتية والأصوات.`;
+      case "cs":
+        return `Pomocník pro to, co hráči slyší: hudbu, zvukové efekty a hlasy.`;
+      case "de":
+        return `Der Helfer für alles, was Spieler hören: Musik, Soundeffekte und Stimmen.`;
+      case "es":
+        return `El ayudante de lo que los jugadores oyen: música, efectos de sonido y voces.`;
+      case "fr":
+        return `L’assistant de ce que les joueurs entendent : musique, effets sonores et voix.`;
+      case "ja":
+        return `プレイヤーが聞くもの担当のヘルパーです。音楽、効果音、声を作ります。`;
+      case "ko":
+        return `플레이어가 듣는 것을 맡은 도우미예요. 음악, 효과음, 목소리를 만들어요.`;
+      case "pl":
+        return `Pomocnik od tego, co gracze słyszą: muzyki, efektów dźwiękowych i głosów.`;
+      case "pt-BR":
+        return `O ajudante do que os jogadores ouvem: música, efeitos sonoros e vozes.`;
+      case "ru":
+        return `Помощник по тому, что игроки слышат: музыка, звуковые эффекты и голоса.`;
+      case "vi":
+        return `Trợ thủ lo những gì người chơi nghe: nhạc, hiệu ứng âm thanh và giọng nói.`;
+      case "zh-Hans":
+        return `负责玩家听到的声音的助手：音乐、音效和配音。`;
+      case "zh-Hant":
+        return `負責玩家聽到的聲音的助手：音樂、音效和配音。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ŵĥáţ þļáýéŕš ĥéáŕ: ɱûšîç, šöûñð éƒƒéçţš áñð ṽöîçéš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for what players hear: music, sound effects and voices.‬`;
+    }
+    return `The helper for what players hear: music, sound effects and voices.`;
+  }
+  function wordStoryForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل القصة`;
+      case "cs":
+        return `Borec přes příběh|borec přes příběh|borce přes příběh|borci přes příběh|borcem přes příběh`;
+      case "de":
+        return `Story-Typ|Story-Typen`;
+      case "es":
+        return `Crack de la historia|crack de la historia|cracks de la historia`;
+      case "fr":
+        return `Gars de l’histoire|gars de l’histoire|gars de l'histoire`;
+      case "ja":
+        return `シナリオくん`;
+      case "ko":
+        return `스토리 장인`;
+      case "pl":
+        return `Spec od fabuły|spec od fabuły|speca od fabuły|specowi od fabuły|specem od fabuły`;
+      case "pt-BR":
+        return `Cara da história|cara da história|caras da história`;
+      case "ru":
+        return `Спец по сюжету|спец по сюжету|спеца по сюжету|спецу по сюжету|спецом по сюжету`;
+      case "vi":
+        return `Anh cốt truyện|anh cốt truyện`;
+      case "zh-Hans":
+        return `剧情哥`;
+      case "zh-Hant":
+        return `劇情哥`;
+      case "en-XA":
+        return `[Šţöŕý ĝûý|šţöŕý ĝûý|šţöŕý ĝûýš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Story guy|story guy|story guys‬`;
+    }
+    return `Story guy|story guy|story guys`;
+  }
+  function wordStoryText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد قصتك: الحبكة والشخصيات والحوار.`;
+      case "cs":
+        return `Pomocník pro váš příběh: děj, postavy a dialogy.`;
+      case "de":
+        return `Der Helfer für deine Geschichte: Handlung, Figuren und Dialoge.`;
+      case "es":
+        return `El ayudante de tu historia: trama, personajes y diálogos.`;
+      case "fr":
+        return `L’assistant de votre histoire : intrigue, personnages et dialogues.`;
+      case "ja":
+        return `物語担当のヘルパーです。筋書き、キャラクター、セリフを作ります。`;
+      case "ko":
+        return `이야기를 맡은 도우미예요. 줄거리, 캐릭터, 대사를 만들어요.`;
+      case "pl":
+        return `Pomocnik od twojej historii: fabuły, postaci i dialogów.`;
+      case "pt-BR":
+        return `O ajudante da sua história: enredo, personagens e diálogos.`;
+      case "ru":
+        return `Помощник по вашей истории: сюжет, персонажи и диалоги.`;
+      case "vi":
+        return `Trợ thủ lo câu chuyện: cốt truyện, nhân vật và lời thoại.`;
+      case "zh-Hans":
+        return `负责故事的助手：情节、角色和对话。`;
+      case "zh-Hant":
+        return `負責故事的助手：情節、角色和對話。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ýöûŕ šţöŕý: þļöţ, çĥáŕáçţéŕš áñð ðîáļöĝûé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for your story: plot, characters and dialogue.‬`;
+    }
+    return `The helper for your story: plot, characters and dialogue.`;
+  }
+  function wordTestsForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الاختبار`;
+      case "cs":
+        return `Borec přes testy|borec přes testy|borce přes testy|borci přes testy|borcem přes testy`;
+      case "de":
+        return `Test-Typ|Test-Typen`;
+      case "es":
+        return `Crack de las pruebas|crack de las pruebas|cracks de las pruebas`;
+      case "fr":
+        return `Gars des tests|gars des tests`;
+      case "ja":
+        return `テストくん`;
+      case "ko":
+        return `테스트 장인`;
+      case "pl":
+        return `Spec od testów|spec od testów|speca od testów|specowi od testów|specem od testów`;
+      case "pt-BR":
+        return `Cara dos testes|cara dos testes|caras dos testes`;
+      case "ru":
+        return `Спец по тестам|спец по тестам|спеца по тестам|спецу по тестам|спецом по тестам`;
+      case "vi":
+        return `Anh kiểm thử|anh kiểm thử`;
+      case "zh-Hans":
+        return `测试哥`;
+      case "zh-Hant":
+        return `測試哥`;
+      case "en-XA":
+        return `[Ţéšţ ĝûý|ţéšţ ĝûý|ţéšţ ĝûýš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Test guy|test guy|test guys‬`;
+    }
+    return `Test guy|test guy|test guys`;
+  }
+  function wordTestsText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المساعد الذي يلعب لعبتك ليجد الأخطاء.`;
+      case "cs":
+        return `Pomocník, který hraje vaši hru, aby našel bugy.`;
+      case "de":
+        return `Der Helfer, der dein Spiel spielt, um Bugs zu finden.`;
+      case "es":
+        return `El ayudante que juega a tu juego para encontrar bugs.`;
+      case "fr":
+        return `L’assistant qui joue à votre jeu pour trouver des bugs.`;
+      case "ja":
+        return `ゲームを遊んでバグを見つけるヘルパーです。`;
+      case "ko":
+        return `게임을 플레이하며 버그를 찾는 도우미예요.`;
+      case "pl":
+        return `Pomocnik, który gra w twoją grę, żeby znaleźć bugi.`;
+      case "pt-BR":
+        return `O ajudante que joga o seu jogo para achar bugs.`;
+      case "ru":
+        return `Помощник, который играет в вашу игру, чтобы найти баги.`;
+      case "vi":
+        return `Trợ thủ chơi trò chơi của bạn để tìm lỗi.`;
+      case "zh-Hans":
+        return `试玩你的游戏来找 bug 的助手。`;
+      case "zh-Hant":
+        return `試玩你的遊戲來找 bug 的助手。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ţĥáţ þļáýš ýöûŕ ĝáɱé ţö ƒîñð ƀûĝš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper that plays your game to find bugs.‬`;
+    }
+    return `The helper that plays your game to find bugs.`;
+  }
+  function wordTokenForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز|رموز|الرموز`;
+      case "cs":
+        return `Token|token|tokenu|tokeny|tokenů`;
+      case "de":
+        return `Token|Tokens`;
+      case "es":
+        return `Token|token|tokens`;
+      case "fr":
+        return `Jeton|jeton|jetons`;
+      case "ja":
+        return `トークン`;
+      case "ko":
+        return `토큰`;
+      case "pl":
+        return `Token|token|tokena|tokeny|tokenów`;
+      case "pt-BR":
+        return `Token|token|tokens`;
+      case "ru":
+        return `Токен|токен|токена|токены|токенов`;
+      case "vi":
+        return `Token|token`;
+      case "zh-Hans":
+        return `token`;
+      case "zh-Hant":
+        return `token`;
+      case "en-XA":
+        return `[Ţöķéñ|ţöķéñ|ţöķéñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Token|token|tokens‬`;
+    }
+    return `Token|token|tokens`;
+  }
+  function wordTokenText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وحدة يعدّ بها الذكاء الاصطناعي النص. الرمز الواحد نحو أربعة أحرف إنجليزية. الرموز الأكثر تكلف أكثر.`;
+      case "cs":
+        return `Tak AI počítá text. Jeden token jsou asi čtyři písmena angličtiny. Víc tokenů stojí víc.`;
+      case "de":
+        return `So zählt KI Text. Ein Token sind etwa vier Buchstaben Englisch. Mehr Tokens kosten mehr.`;
+      case "es":
+        return `Así cuenta el texto la IA. Un token son unas cuatro letras en inglés. Más tokens cuestan más.`;
+      case "fr":
+        return `La façon dont l’IA compte le texte. Un jeton fait environ quatre lettres en anglais. Plus de jetons coûtent plus.`;
+      case "ja":
+        return `AI が文章を数える単位です。1トークンは英語で約4文字です。多いほど費用がかかります。`;
+      case "ko":
+        return `AI가 글을 세는 단위예요. 토큰 하나는 영어로 약 네 글자예요. 토큰이 많을수록 비용이 더 들어요.`;
+      case "pl":
+        return `Tak AI liczy tekst. Jeden token to około czterech liter po angielsku. Więcej tokenów kosztuje więcej.`;
+      case "pt-BR":
+        return `É assim que a IA conta texto. Um token tem cerca de quatro letras em inglês. Mais tokens custam mais.`;
+      case "ru":
+        return `Так ИИ считает текст. Один токен — это примерно четыре буквы на английском. Больше токенов — дороже.`;
+      case "vi":
+        return `Cách AI đếm chữ. Một token khoảng bốn chữ cái tiếng Anh. Càng nhiều token càng tốn.`;
+      case "zh-Hans":
+        return `AI 计算文字的单位。一个 token 大约是四个英文字母。token 越多，花费越高。`;
+      case "zh-Hant":
+        return `AI 計算文字的單位。一個 token 大約是四個英文字母。token 越多，花費越高。`;
+      case "en-XA":
+        return `[Ĥöŵ ÅÎ çöûñţš ţéẋţ. Öñé ţöķéñ îš áƀöûţ ƒöûŕ ļéţţéŕš öƒ Éñĝļîšĥ. Ṁöŕé ţöķéñš çöšţ ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How AI counts text. One token is about four letters of English. More tokens cost more.‬`;
+    }
+    return `How AI counts text. One token is about four letters of English. More tokens cost more.`;
+  }
+  function wordUiForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجل الواجهة`;
+      case "cs":
+        return `Borec přes UI|borec přes UI|borce přes UI|borci přes UI|borcem přes UI`;
+      case "de":
+        return `UI-Typ|UI-Typen`;
+      case "es":
+        return `Crack de la UI|crack de la UI|cracks de la UI`;
+      case "fr":
+        return `Gars de l’UI|gars de l’UI|gars de l'UI`;
+      case "ja":
+        return `UIくん`;
+      case "ko":
+        return `UI 장인`;
+      case "pl":
+        return `Spec od UI|spec od UI|speca od UI|specowi od UI|specem od UI`;
+      case "pt-BR":
+        return `Cara da UI|cara da UI|caras da UI`;
+      case "ru":
+        return `Спец по UI|спец по UI|спеца по UI|спецу по UI|спецом по UI`;
+      case "vi":
+        return `Anh UI|anh UI`;
+      case "zh-Hans":
+        return `UI 哥`;
+      case "zh-Hant":
+        return `UI 哥`;
+      case "en-XA":
+        return `[ÛÎ ĝûý|ÛÎ ĝûýš ~~~~~]`;
+      case "ar-XB":
+        return `‮UI guy|UI guys‬`;
+    }
+    return `UI guy|UI guys`;
+  }
+  function wordUiText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مساعد ما يقرؤه اللاعبون ويضغطونه: القوائم وأشرطة الصحة والتلميحات.`;
+      case "cs":
+        return `Pomocník pro to, co hráči čtou a mačkají: menu, ukazatele zdraví a nápovědy.`;
+      case "de":
+        return `Der Helfer für alles, was Spieler lesen und drücken: Menüs, Lebensbalken und Hinweise.`;
+      case "es":
+        return `El ayudante de lo que los jugadores leen y pulsan: menús, barras de vida y pistas.`;
+      case "fr":
+        return `L’assistant de ce que les joueurs lisent et pressent : menus, barres de vie et indices.`;
+      case "ja":
+        return `プレイヤーが読んだり押したりするもの担当のヘルパーです。メニュー、HP バー、ヒントを作ります。`;
+      case "ko":
+        return `플레이어가 읽고 누르는 것을 맡은 도우미예요. 메뉴, 체력 바, 힌트를 만들어요.`;
+      case "pl":
+        return `Pomocnik od tego, co gracze czytają i naciskają: menu, pasków życia i podpowiedzi.`;
+      case "pt-BR":
+        return `O ajudante do que os jogadores leem e apertam: menus, barras de vida e dicas.`;
+      case "ru":
+        return `Помощник по тому, что игроки читают и нажимают: меню, полоски здоровья и подсказки.`;
+      case "vi":
+        return `Trợ thủ lo những gì người chơi đọc và bấm: menu, thanh máu và gợi ý.`;
+      case "zh-Hans":
+        return `负责玩家看到和按下的东西的助手：菜单、血条和提示。`;
+      case "zh-Hant":
+        return `負責玩家看到和按下的東西的助手：選單、血條和提示。`;
+      case "en-XA":
+        return `[Ţĥé ĥéļþéŕ ƒöŕ ŵĥáţ þļáýéŕš ŕéáð áñð þŕéšš: ɱéñûš, ĥéáļţĥ ƀáŕš áñð ĥîñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The helper for what players read and press: menus, health bars and hints.‬`;
+    }
+    return `The helper for what players read and press: menus, health bars and hints.`;
+  }
+  function wordWorkingCopyForms() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة العمل|نسخة عمل|نسخ العمل`;
+      case "cs":
+        return `Pracovní kopie|pracovní kopie|pracovní kopii|pracovních kopií`;
+      case "de":
+        return `Arbeitskopie|Arbeitskopien`;
+      case "es":
+        return `Copia de trabajo|copia de trabajo|copias de trabajo`;
+      case "fr":
+        return `Copie de travail|copie de travail|copies de travail`;
+      case "ja":
+        return `作業コピー`;
+      case "ko":
+        return `작업 사본`;
+      case "pl":
+        return `Kopia robocza|kopia robocza|kopii roboczej|kopię roboczą|kopią roboczą|kopie robocze`;
+      case "pt-BR":
+        return `Cópia de trabalho|cópia de trabalho|cópias de trabalho`;
+      case "ru":
+        return `Рабочая копия|рабочая копия|рабочей копии|рабочую копию|рабочей копией|рабочие копии`;
+      case "vi":
+        return `Bản sao làm việc|bản sao làm việc`;
+      case "zh-Hans":
+        return `工作副本`;
+      case "zh-Hant":
+        return `工作副本`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþý|ŵöŕķîñĝ çöþý|ŵöŕķîñĝ çöþîéš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working copy|working copy|working copies‬`;
+    }
+    return `Working copy|working copy|working copies`;
+  }
+  function wordWorkingCopyText() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة منفصلة من لعبتك يعمل فيها المساعد. تبقى لعبتك الحقيقية كما هي حتى يُضاف التغيير.`;
+      case "cs":
+        return `Oddělená kopie vaší hry, ve které pracuje pomocník. Skutečná hra zůstane, jak je, dokud se změna nepřidá.`;
+      case "de":
+        return `Eine eigene Kopie deines Spiels, in der ein Helfer arbeitet. Dein echtes Spiel bleibt, wie es ist, bis die Änderung dazukommt.`;
+      case "es":
+        return `Una copia aparte de tu juego donde trabaja un ayudante. Tu juego real no cambia hasta que se añade el cambio.`;
+      case "fr":
+        return `Une copie à part de votre jeu où un assistant travaille. Votre vrai jeu ne change pas tant que la modification n’est pas ajoutée.`;
+      case "ja":
+        return `ヘルパーが作業する、ゲームの別のコピーです。変更が加わるまで、本物のゲームはそのままです。`;
+      case "ko":
+        return `도우미가 일하는 게임의 별도 사본이에요. 변경이 더해질 때까지 진짜 게임은 그대로예요.`;
+      case "pl":
+        return `Osobna kopia twojej gry, w której pracuje pomocnik. Prawdziwa gra zostaje bez zmian, dopóki zmiana nie zostanie dodana.`;
+      case "pt-BR":
+        return `Uma cópia separada do seu jogo onde um ajudante trabalha. O jogo de verdade fica como está até a mudança entrar.`;
+      case "ru":
+        return `Отдельная копия вашей игры, где работает помощник. Настоящая игра не меняется, пока изменение не добавят.`;
+      case "vi":
+        return `Một bản sao riêng của trò chơi để trợ thủ làm việc. Trò chơi thật giữ nguyên cho đến khi thay đổi được thêm vào.`;
+      case "zh-Hans":
+        return `助手干活用的一份游戏副本。改动加入之前，真正的游戏保持不变。`;
+      case "zh-Hant":
+        return `助手工作用的一份遊戲副本。變更加入之前，真正的遊戲保持不變。`;
+      case "en-XA":
+        return `[Å šéþáŕáţé çöþý öƒ ýöûŕ ĝáɱé ŵĥéŕé á ĥéļþéŕ ŵöŕķš. Ýöûŕ ŕéáļ ĝáɱé šţáýš áš îţ îš ûñţîļ ţĥé çĥáñĝé îš áððéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A separate copy of your game where a helper works. Your real game stays as it is until the change is added.‬`;
+    }
+    return `A separate copy of your game where a helper works. Your real game stays as it is until the change is added.`;
+  }
+  function wordsClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "cs":
+        return `Zavřít`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function wordsCommandWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسرد, معنى, مصطلحات, شرح, قاموس, مساعدة`;
+      case "cs":
+        return `slovníček, význam, pojmy, vysvětlit, slovník, nápověda`;
+      case "de":
+        return `Glossar, Bedeutung, Begriffe, erklären, Wörterbuch, Hilfe`;
+      case "es":
+        return `glosario, significado, términos, explicar, diccionario, ayuda`;
+      case "fr":
+        return `glossaire, sens, termes, expliquer, dictionnaire, aide`;
+      case "ja":
+        return `用語集, 意味, 説明, 辞書, ヘルプ`;
+      case "ko":
+        return `용어집, 뜻, 설명, 사전, 도움말`;
+      case "pl":
+        return `słowniczek, znaczenie, pojęcia, wyjaśnij, słownik, pomoc`;
+      case "pt-BR":
+        return `glossário, significado, termos, explicar, dicionário, ajuda`;
+      case "ru":
+        return `глоссарий, значение, термины, объяснить, словарь, помощь`;
+      case "vi":
+        return `bảng thuật ngữ, ý nghĩa, giải thích, từ điển, trợ giúp`;
+      case "zh-Hans":
+        return `词汇表, 含义, 术语, 解释, 词典, 帮助`;
+      case "zh-Hant":
+        return `詞彙表, 含義, 術語, 解釋, 詞典, 說明`;
+      case "en-XA":
+        return `[ĝļöššáŕý, ɱéáñîñĝ, ţéŕɱš, éẋþļáîñ, ðîçţîöñáŕý, ĥéļþ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮glossary, meaning, terms, explain, dictionary, help‬`;
+    }
+    return `glossary, meaning, terms, explain, dictionary, help`;
+  }
+  function wordsGroupAi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الذكاء الاصطناعي والأدوات`;
+      case "cs":
+        return `AI a nástroje`;
+      case "de":
+        return `KI und Werkzeuge`;
+      case "es":
+        return `IA y herramientas`;
+      case "fr":
+        return `IA et outils`;
+      case "ja":
+        return `AI とツール`;
+      case "ko":
+        return `AI와 도구`;
+      case "pl":
+        return `AI i narzędzia`;
+      case "pt-BR":
+        return `IA e ferramentas`;
+      case "ru":
+        return `ИИ и инструменты`;
+      case "vi":
+        return `AI và công cụ`;
+      case "zh-Hans":
+        return `AI 和工具`;
+      case "zh-Hant":
+        return `AI 和工具`;
+      case "en-XA":
+        return `[ÅÎ áñð ţööļš ~~~~]`;
+      case "ar-XB":
+        return `‮AI and tools‬`;
+    }
+    return `AI and tools`;
+  }
+  function wordsGroupGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صنع لعبة`;
+      case "cs":
+        return `Tvorba hry`;
+      case "de":
+        return `Ein Spiel machen`;
+      case "es":
+        return `Crear un juego`;
+      case "fr":
+        return `Créer un jeu`;
+      case "ja":
+        return `ゲームを作る`;
+      case "ko":
+        return `게임 만들기`;
+      case "pl":
+        return `Tworzenie gry`;
+      case "pt-BR":
+        return `Criar um jogo`;
+      case "ru":
+        return `Создание игры`;
+      case "vi":
+        return `Làm trò chơi`;
+      case "zh-Hans":
+        return `制作游戏`;
+      case "zh-Hant":
+        return `製作遊戲`;
+      case "en-XA":
+        return `[Ṁáķîñĝ á ĝáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Making a game‬`;
+    }
+    return `Making a game`;
+  }
+  function wordsGroupPeople() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من يقوم بالعمل`;
+      case "cs":
+        return `Kdo dělá práci`;
+      case "de":
+        return `Wer die Arbeit macht`;
+      case "es":
+        return `Quién hace el trabajo`;
+      case "fr":
+        return `Qui fait le travail`;
+      case "ja":
+        return `作業をする人`;
+      case "ko":
+        return `누가 일하나요`;
+      case "pl":
+        return `Kto wykonuje pracę`;
+      case "pt-BR":
+        return `Quem faz o trabalho`;
+      case "ru":
+        return `Кто делает работу`;
+      case "vi":
+        return `Ai làm việc`;
+      case "zh-Hans":
+        return `谁来做工作`;
+      case "zh-Hant":
+        return `誰來做工作`;
+      case "en-XA":
+        return `[Ŵĥö ðöéš ţĥé ŵöŕķ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Who does the work‬`;
+    }
+    return `Who does the work`;
+  }
+  function wordsGroupWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عملك وتغييراته`;
+      case "cs":
+        return `Vaše práce a její změny`;
+      case "de":
+        return `Deine Arbeit und ihre Änderungen`;
+      case "es":
+        return `Tu trabajo y sus cambios`;
+      case "fr":
+        return `Votre travail et ses modifications`;
+      case "ja":
+        return `作業とその変更`;
+      case "ko":
+        return `작업과 변경`;
+      case "pl":
+        return `Twoja praca i jej zmiany`;
+      case "pt-BR":
+        return `Seu trabalho e as mudanças`;
+      case "ru":
+        return `Ваша работа и её изменения`;
+      case "vi":
+        return `Công việc và các thay đổi`;
+      case "zh-Hans":
+        return `你的工作和改动`;
+      case "zh-Hant":
+        return `你的工作和變更`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ áñð îţš çĥáñĝéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your work and its changes‬`;
+    }
+    return `Your work and its changes`;
+  }
+  function wordsNone(input2) {
+    const search = input2.search;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد كلمة تطابق «${search}».`;
+      case "cs":
+        return `Žádné slovo neodpovídá „${search}“.`;
+      case "de":
+        return `Kein Wort passt zu „${search}“.`;
+      case "es":
+        return `Ninguna palabra coincide con «${search}».`;
+      case "fr":
+        return `Aucun mot ne correspond à « ${search} ».`;
+      case "ja":
+        return `「${search}」に合う用語はありません。`;
+      case "ko":
+        return `“${search}”와 맞는 용어가 없어요.`;
+      case "pl":
+        return `Żadne słowo nie pasuje do „${search}”.`;
+      case "pt-BR":
+        return `Nenhuma palavra corresponde a “${search}”.`;
+      case "ru":
+        return `Ни одно слово не подходит к «${search}».`;
+      case "vi":
+        return `Không có từ nào khớp với “${search}”.`;
+      case "zh-Hans":
+        return `没有与“${search}”相符的用语。`;
+      case "zh-Hant":
+        return `沒有與「${search}」相符的用語。`;
+      case "en-XA":
+        return `[Ñö ŵöŕð ɱáţçĥéš “${search}”. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No word matches “‬${search}‮”.‬`;
+    }
+    return `No word matches “${search}”.`;
+  }
+  function wordsSearch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في الكلمات`;
+      case "cs":
+        return `Hledat slova`;
+      case "de":
+        return `Wörter suchen`;
+      case "es":
+        return `Buscar palabras`;
+      case "fr":
+        return `Chercher un mot`;
+      case "ja":
+        return `用語を検索`;
+      case "ko":
+        return `용어 검색`;
+      case "pl":
+        return `Szukaj słów`;
+      case "pt-BR":
+        return `Buscar palavras`;
+      case "ru":
+        return `Искать слова`;
+      case "vi":
+        return `Tìm từ`;
+      case "zh-Hans":
+        return `搜索用语`;
+      case "zh-Hant":
+        return `搜尋用語`;
+      case "en-XA":
+        return `[Šéáŕçĥ ŵöŕðš ~~~~]`;
+      case "ar-XB":
+        return `‮Search words‬`;
+    }
+    return `Search words`;
+  }
+  function wordsSeeAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض كل الكلمات`;
+      case "cs":
+        return `Zobrazit všechna slova`;
+      case "de":
+        return `Alle Wörter ansehen`;
+      case "es":
+        return `Ver todas las palabras`;
+      case "fr":
+        return `Voir tous les mots`;
+      case "ja":
+        return `すべての用語を見る`;
+      case "ko":
+        return `모든 용어 보기`;
+      case "pl":
+        return `Zobacz wszystkie słowa`;
+      case "pt-BR":
+        return `Ver todas as palavras`;
+      case "ru":
+        return `Посмотреть все слова`;
+      case "vi":
+        return `Xem tất cả các từ`;
+      case "zh-Hans":
+        return `查看所有用语`;
+      case "zh-Hant":
+        return `查看所有用語`;
+      case "en-XA":
+        return `[Šéé áļļ ŵöŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮See all words‬`;
+    }
+    return `See all words`;
+  }
+  function wordsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمات HeyGM`;
+      case "cs":
+        return `Slova HeyGM`;
+      case "de":
+        return `HeyGM-Wörter`;
+      case "es":
+        return `Palabras de HeyGM`;
+      case "fr":
+        return `Les mots de HeyGM`;
+      case "ja":
+        return `HeyGM の用語`;
+      case "ko":
+        return `HeyGM 용어`;
+      case "pl":
+        return `Słowa HeyGM`;
+      case "pt-BR":
+        return `Palavras do HeyGM`;
+      case "ru":
+        return `Слова HeyGM`;
+      case "vi":
+        return `Từ ngữ của HeyGM`;
+      case "zh-Hans":
+        return `HeyGM 用语`;
+      case "zh-Hant":
+        return `HeyGM 用語`;
+      case "en-XA":
+        return `[ĤéýĜṀ ŵöŕðš ~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM words‬`;
+    }
+    return `HeyGM words`;
+  }
+  function wordsUnderline() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسطير هذه الكلمات`;
+      case "cs":
+        return `Podtrhávat tato slova`;
+      case "de":
+        return `Diese Wörter unterstreichen`;
+      case "es":
+        return `Subrayar estas palabras`;
+      case "fr":
+        return `Souligner ces mots`;
+      case "ja":
+        return `用語に下線を付ける`;
+      case "ko":
+        return `용어에 밑줄 긋기`;
+      case "pl":
+        return `Podkreślaj te słowa`;
+      case "pt-BR":
+        return `Sublinhar estas palavras`;
+      case "ru":
+        return `Подчёркивать эти слова`;
+      case "vi":
+        return `Gạch chân các từ này`;
+      case "zh-Hans":
+        return `给这些用语加下划线`;
+      case "zh-Hant":
+        return `為這些用語加底線`;
+      case "en-XA":
+        return `[Ûñðéŕļîñé ţĥéšé ŵöŕðš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Underline these words‬`;
+    }
+    return `Underline these words`;
+  }
   function wrappedBrand() {
     switch (currentLanguage()) {
       case "ar":
@@ -399165,6 +402600,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDraftPolish,
     gameDraftRelease,
     gameDraftSafe,
+    gameDraftTalk,
     gameDraftUpdate,
     gameEngineAlso,
     gameEngineChoose,
@@ -399216,6 +402652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFilesTitle,
     gameFilesTooBig,
     gameFilesWhere,
+    gameFirstTitle,
     gameFirstVersionTask,
     gameFirstWait,
     gameFolderRefused,
@@ -399256,6 +402693,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreWhy,
     gameGoOn,
     gameGoOnWith,
+    gameHelpersBusy,
+    gameHelpersBusyWhy,
     gameHoursFew,
     gameHoursMany,
     gameHoursSome,
@@ -399271,6 +402710,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdea8,
     gameIdea9,
     gameIdeaChange,
+    gameIdeaKept,
     gameIdeaName1,
     gameIdeaName2,
     gameIdeaName3,
@@ -399280,6 +402720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameIdeaName7,
     gameIdeaName8,
     gameIdeaName9,
+    gameIdeaTold,
     gameIdeasMore,
     gameIdeasTitle,
     gameKeepGoing,
@@ -399304,6 +402745,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameLiveCrash,
     gameLiveListen,
     gameLiveNewPart,
+    gameLiveTitle,
     gameLiveUpdate,
     gameLiveWhy,
     gameLoadFailed,
@@ -399401,6 +402843,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlainUnchecked,
     gamePlanDemo,
     gamePlanGo,
+    gamePlanMake,
     gamePlanTitle,
     gamePlanWhole,
     gamePlanWhy,
@@ -399514,6 +402957,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameStateHere,
     gameStateLater,
     gameStateLook,
+    gameStateNext,
+    gameStateNotYet,
     gameStateOpen,
     gameStateSaid,
     gameStateSkipped,
@@ -400064,6 +403509,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRecheckUnsure,
     mergeRecheckWords,
     mergeRefusedCommitted,
+    mergeRefusedCostLimit,
     mergeRefusedEarlier,
     mergeRefusedUnpushed,
     mergeRepairValidationEarlier,
@@ -401063,6 +404509,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteCrewWhyTaskCancelled,
     recordNoteCrewWhyTaskFailed,
     recordNoteCrewWhyTaskGone,
+    recordNoteHighRiskReviewStarted,
+    recordNoteHighRiskReviewUndone,
     recordNoteHostBrowserControlReturned,
     recordNoteHostBrowserControlTaken,
     recordNoteHostBrowserDownloaded,
@@ -406543,6 +409991,91 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     welcomeStartersLead,
     welcomeTasks,
     welcomeTitle,
+    wordAllowanceForms,
+    wordAllowanceText,
+    wordAnimationForms,
+    wordAnimationText,
+    wordArtForms,
+    wordArtText,
+    wordAutomationForms,
+    wordAutomationText,
+    wordBacklogForms,
+    wordBacklogText,
+    wordBranchForms,
+    wordBranchText,
+    wordCodeForms,
+    wordCodeText,
+    wordCommitForms,
+    wordCommitText,
+    wordCostLimitForms,
+    wordCostLimitText,
+    wordDemoForms,
+    wordDemoText,
+    wordDesignForms,
+    wordDesignText,
+    wordEngineForms,
+    wordEngineText,
+    wordGmForms,
+    wordGmText,
+    wordHelperForms,
+    wordHelperText,
+    wordHookForms,
+    wordHookText,
+    wordLevelsForms,
+    wordLevelsText,
+    wordMcpForms,
+    wordMcpText,
+    wordMergeForms,
+    wordMergeText,
+    wordModelForms,
+    wordModelText,
+    wordPanelForms,
+    wordPanelText,
+    wordPlaytestForms,
+    wordPlaytestText,
+    wordPrototypeForms,
+    wordPrototypeText,
+    wordProviderForms,
+    wordProviderText,
+    wordPullRequestForms,
+    wordPullRequestText,
+    wordReasoningForms,
+    wordReasoningText,
+    wordReleaseForms,
+    wordReleaseText,
+    wordRepositoryForms,
+    wordRepositoryText,
+    wordRigorForms,
+    wordRigorText,
+    wordRunbookForms,
+    wordRunbookText,
+    wordSecretForms,
+    wordSecretText,
+    wordSkillForms,
+    wordSkillText,
+    wordSoundForms,
+    wordSoundText,
+    wordStoryForms,
+    wordStoryText,
+    wordTestsForms,
+    wordTestsText,
+    wordTokenForms,
+    wordTokenText,
+    wordUiForms,
+    wordUiText,
+    wordWorkingCopyForms,
+    wordWorkingCopyText,
+    wordsClose,
+    wordsCommandWords,
+    wordsGroupAi,
+    wordsGroupGame,
+    wordsGroupPeople,
+    wordsGroupWork,
+    wordsNone,
+    wordsSearch,
+    wordsSeeAll,
+    wordsTitle,
+    wordsUnderline,
     wrappedBrand,
     wrappedFigurePhrase,
     wrappedFile,
@@ -409371,6 +412904,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDraftPolish": ["folder", "name"],
     "gameDraftRelease": ["folder", "name"],
     "gameDraftSafe": ["folder", "name"],
+    "gameDraftTalk": ["words"],
     "gameDraftUpdate": ["folder", "name"],
     "gameEngineAlso": [],
     "gameEngineChoose": [],
@@ -409422,6 +412956,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFilesTitle": [],
     "gameFilesTooBig": ["names"],
     "gameFilesWhere": [],
+    "gameFirstTitle": [],
     "gameFirstVersionTask": ["name"],
     "gameFirstWait": [],
     "gameFolderRefused": ["path"],
@@ -409462,6 +412997,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreWhy": [],
     "gameGoOn": ["step"],
     "gameGoOnWith": ["name", "step"],
+    "gameHelpersBusy": [],
+    "gameHelpersBusyWhy": [],
     "gameHoursFew": [],
     "gameHoursMany": [],
     "gameHoursSome": [],
@@ -409477,6 +413014,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdea8": [],
     "gameIdea9": [],
     "gameIdeaChange": [],
+    "gameIdeaKept": [],
     "gameIdeaName1": [],
     "gameIdeaName2": [],
     "gameIdeaName3": [],
@@ -409486,6 +413024,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameIdeaName7": [],
     "gameIdeaName8": [],
     "gameIdeaName9": [],
+    "gameIdeaTold": [],
     "gameIdeasMore": [],
     "gameIdeasTitle": [],
     "gameKeepGoing": [],
@@ -409510,6 +413049,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameLiveCrash": [],
     "gameLiveListen": [],
     "gameLiveNewPart": [],
+    "gameLiveTitle": [],
     "gameLiveUpdate": [],
     "gameLiveWhy": [],
     "gameLoadFailed": [],
@@ -409607,6 +413147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlainUnchecked": [],
     "gamePlanDemo": [],
     "gamePlanGo": [],
+    "gamePlanMake": [],
     "gamePlanTitle": [],
     "gamePlanWhole": [],
     "gamePlanWhy": [],
@@ -409720,6 +413261,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameStateHere": [],
     "gameStateLater": [],
     "gameStateLook": [],
+    "gameStateNext": [],
+    "gameStateNotYet": [],
     "gameStateOpen": [],
     "gameStateSaid": [],
     "gameStateSkipped": [],
@@ -410270,6 +413813,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRecheckUnsure": ["changes"],
     "mergeRecheckWords": [],
     "mergeRefusedCommitted": [],
+    "mergeRefusedCostLimit": [],
     "mergeRefusedEarlier": [],
     "mergeRefusedUnpushed": [],
     "mergeRepairValidationEarlier": ["result"],
@@ -411269,6 +414813,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteCrewWhyTaskCancelled": [],
     "recordNoteCrewWhyTaskFailed": [],
     "recordNoteCrewWhyTaskGone": [],
+    "recordNoteHighRiskReviewStarted": ["at", "key"],
+    "recordNoteHighRiskReviewUndone": ["reason"],
     "recordNoteHostBrowserControlReturned": [],
     "recordNoteHostBrowserControlTaken": [],
     "recordNoteHostBrowserDownloaded": ["file", "site"],
@@ -416749,6 +420295,91 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "welcomeStartersLead": [],
     "welcomeTasks": [],
     "welcomeTitle": [],
+    "wordAllowanceForms": [],
+    "wordAllowanceText": [],
+    "wordAnimationForms": [],
+    "wordAnimationText": [],
+    "wordArtForms": [],
+    "wordArtText": [],
+    "wordAutomationForms": [],
+    "wordAutomationText": [],
+    "wordBacklogForms": [],
+    "wordBacklogText": [],
+    "wordBranchForms": [],
+    "wordBranchText": [],
+    "wordCodeForms": [],
+    "wordCodeText": [],
+    "wordCommitForms": [],
+    "wordCommitText": [],
+    "wordCostLimitForms": [],
+    "wordCostLimitText": [],
+    "wordDemoForms": [],
+    "wordDemoText": [],
+    "wordDesignForms": [],
+    "wordDesignText": [],
+    "wordEngineForms": [],
+    "wordEngineText": [],
+    "wordGmForms": [],
+    "wordGmText": [],
+    "wordHelperForms": [],
+    "wordHelperText": [],
+    "wordHookForms": [],
+    "wordHookText": [],
+    "wordLevelsForms": [],
+    "wordLevelsText": [],
+    "wordMcpForms": [],
+    "wordMcpText": [],
+    "wordMergeForms": [],
+    "wordMergeText": [],
+    "wordModelForms": [],
+    "wordModelText": [],
+    "wordPanelForms": [],
+    "wordPanelText": [],
+    "wordPlaytestForms": [],
+    "wordPlaytestText": [],
+    "wordPrototypeForms": [],
+    "wordPrototypeText": [],
+    "wordProviderForms": [],
+    "wordProviderText": [],
+    "wordPullRequestForms": [],
+    "wordPullRequestText": [],
+    "wordReasoningForms": [],
+    "wordReasoningText": [],
+    "wordReleaseForms": [],
+    "wordReleaseText": [],
+    "wordRepositoryForms": [],
+    "wordRepositoryText": [],
+    "wordRigorForms": [],
+    "wordRigorText": [],
+    "wordRunbookForms": [],
+    "wordRunbookText": [],
+    "wordSecretForms": [],
+    "wordSecretText": [],
+    "wordSkillForms": [],
+    "wordSkillText": [],
+    "wordSoundForms": [],
+    "wordSoundText": [],
+    "wordStoryForms": [],
+    "wordStoryText": [],
+    "wordTestsForms": [],
+    "wordTestsText": [],
+    "wordTokenForms": [],
+    "wordTokenText": [],
+    "wordUiForms": [],
+    "wordUiText": [],
+    "wordWorkingCopyForms": [],
+    "wordWorkingCopyText": [],
+    "wordsClose": [],
+    "wordsCommandWords": [],
+    "wordsGroupAi": [],
+    "wordsGroupGame": [],
+    "wordsGroupPeople": [],
+    "wordsGroupWork": [],
+    "wordsNone": ["search"],
+    "wordsSearch": [],
+    "wordsSeeAll": [],
+    "wordsTitle": [],
+    "wordsUnderline": [],
     "wrappedBrand": [],
     "wrappedFigurePhrase": ["label", "value"],
     "wrappedFile": [],
@@ -418435,7 +422066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * on and whether the host calls it a merge request (GitLab), which the
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's HeyGM Careful record covers the version on offer,
-     * so the chrome asks the captain to confirm a press of Review carefully
+     * so the chrome asks the captain to confirm a press of Review first
      * before it runs (the button's `care`). Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
@@ -419826,6 +423457,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     /** The page's Esc hid the details a press showed there; the window hides every other shown one too. */
     object({ fm: fmMarker, type: literal("private-hide"), document: string() }),
+    /** The word of HeyGM the pointer is on, in the page's own coordinates, or null as it leaves (`FRAME_WORDS_SCRIPT`). */
+    object({
+      fm: fmMarker,
+      type: literal("word"),
+      document: string(),
+      id: string().nullable(),
+      press: boolean().optional(),
+      box: object({ left: number(), top: number(), bottom: number() }).optional()
+    }),
     object({ fm: fmMarker, type: literal("key"), document: string(), press: offeredKeySchema }),
     object({ fm: fmMarker, type: literal("typing"), document: string(), typing: boolean() }),
     /**
@@ -423898,6 +427538,91 @@ ${FRAME_PRIVATE_FINDER}
     return text.slice(0, at) + guard + text.slice(at);
   }
   const USE_STRICT = /^(?:\s|\/\/[^\n\r\u2028\u2029]*|\/\*[\s\S]*?\*\/)*(["'])use strict\1(?:[ \t]*;|(?=[ \t]*(?:\r|\n|\u2028|\u2029)))/;
+  const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
+  const FRAME_WORDS_SCRIPT = `
+  var wordLines = { pattern: null, ids: [], found: new Map(), pointing: null, queued: false, timer: 0, watching: false, x: 0, y: 0 };
+  var WORDS_SKIPPED = ${JSON.stringify(WORDS_SKIPPED)};
+  function wordsRead() {
+    wordLines.timer = 0;
+    wordLines.found.clear();
+    if (!globalThis.CSS || !CSS.highlights) return;
+    if (!wordLines.pattern || !document.body) { CSS.highlights.delete("inf-word"); return; }
+    var seen = new Set();
+    var lines = new Highlight();
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        return node.nodeType === 1 ? (node.matches(WORDS_SKIPPED) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP) : NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var node;
+    while ((node = walk.nextNode())) {
+      wordLines.pattern.lastIndex = 0;
+      var match;
+      while ((match = wordLines.pattern.exec(node.data))) {
+        var at = match.indexOf(match[0], 1);
+        var id = wordLines.ids[at - 1];
+        if (!id || seen.has(id) || !node.parentElement.checkVisibility({ visibilityProperty: true })) continue;
+        seen.add(id);
+        var range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        lines.add(range);
+        var held = wordLines.found.get(node) || [];
+        held.push({ id: id, range: range });
+        wordLines.found.set(node, held);
+      }
+    }
+    CSS.highlights.set("inf-word", lines);
+  }
+  function wordsSoon() { if (wordLines.pattern && !wordLines.timer) wordLines.timer = setTimeout(wordsRead, 200); }
+  function wordsSet(sent) {
+    if (sent === undefined) return;
+    var source = sent && typeof sent.source === "string" ? sent.source : null;
+    if (source === (wordLines.pattern && wordLines.pattern.source)) return;
+    wordLines.pattern = source === null ? null : new RegExp(source, "gu");
+    wordLines.ids = sent && Array.isArray(sent.ids) ? sent.ids : [];
+    if (wordLines.pattern && !wordLines.watching) {
+      wordLines.watching = true;
+      new MutationObserver(wordsSoon).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    }
+    wordsPoint(null, false);
+    wordsRead();
+  }
+  function wordsAt(x, y) {
+    var position = wordLines.found.size && document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y) : null;
+    var held = (position && wordLines.found.get(position.offsetNode)) || [];
+    for (var i = 0; i < held.length; i++) {
+      var boxes = held[i].range.getClientRects();
+      for (var j = 0; j < boxes.length; j++) {
+        var box = boxes[j];
+        if (x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return { id: held[i].id, box: box };
+      }
+    }
+    return null;
+  }
+  function wordsPoint(hit, press) {
+    var id = hit ? hit.id : null;
+    if (id === wordLines.pointing && !press) return;
+    wordLines.pointing = id;
+    post(hit ? { type: "word", id: id, press: press, box: { left: hit.box.left, top: hit.box.top, bottom: hit.box.bottom } } : { type: "word", id: null });
+  }
+  document.addEventListener("pointermove", function (event) {
+    wordLines.x = event.clientX; wordLines.y = event.clientY;
+    if (wordLines.queued || event.pointerType !== "mouse" || (!wordLines.found.size && !wordLines.pointing)) return;
+    wordLines.queued = true;
+    requestAnimationFrame(function () { wordLines.queued = false; wordsPoint(wordsAt(wordLines.x, wordLines.y), false); });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", function () { wordsPoint(null, false); });
+  document.addEventListener("scroll", function () { wordsPoint(null, false); }, { capture: true, passive: true });
+  document.addEventListener("click", function (event) {
+    var hit = wordsAt(event.clientX, event.clientY);
+    var chosen = document.getSelection();
+    if (hit && (!chosen || chosen.isCollapsed)) wordsPoint(hit, true);
+  });
+  var wordsStyle = document.createElement("style");
+  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
+  document.head.appendChild(wordsStyle);
+`;
   function transferReadValue(previous, next2) {
     const reuse = [];
     const compact = (before, after, key2) => {
@@ -423953,6 +427678,7 @@ ${FRAME_PRIVATE_FINDER}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
+  ${FRAME_WORDS_SCRIPT}
   var nextId = 1;
   var pending = {};
   var subscriptions = {};
@@ -424412,6 +428138,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       if (changed) themeListeners.slice().forEach(function (listener) { listener(theme); });
       // The window's choice on personal details rides with its look (FRAME_PRIVATE_SCRIPT).
       privateSet(data.private);
+      wordsSet(data.words);
     }
   });
   var fm = {
@@ -424803,7 +428530,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-NePSctO7fnNaRdnhKqQosDI/E5ai8KAwJwc4cgxfAH8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-uoKi1RkTgI+CRLJPfabyf95YFl71x8b1GLZyQYzl3v4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -425325,6 +429052,77 @@ ${FRAME_KEYBOARD_SCRIPT}
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const MESSAGE_KEYBOARD_COMMANDS = {
+    "message.delete-to-line-start": {
+      get label() {
+        return commandMessageDeleteToLineStart();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "u", ctrl: true }]
+    },
+    "message.delete-to-line-end": {
+      get label() {
+        return commandMessageDeleteToLineEnd();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "k", ctrl: true }]
+    },
+    "message.delete-word-before": {
+      get label() {
+        return commandMessageDeleteWordBefore();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "w", ctrl: true }]
+    },
+    "message.put-back-deleted": {
+      get label() {
+        return commandMessagePutBackDeleted();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "y", ctrl: true }]
+    },
+    "message.scroll-card-down": {
+      get label() {
+        return commandMessageScrollCardDown();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardDownWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageDown" }]
+    },
+    "message.scroll-card-up": {
+      get label() {
+        return commandMessageScrollCardUp();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardUpWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageUp" }]
+    },
+    "message.recall": {
+      get label() {
+        return commandMessageRecall();
+      },
+      scope: "main-message",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
+    }
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -426388,6 +430186,20 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandStoryOpenWords());
       }
     },
+    // What HeyGM's own words mean (docs/words.md): chosen by name, or from any word's card.
+    "words.open": {
+      get label() {
+        return wordsTitle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(wordsCommandWords());
+      }
+    },
     "editors.open": {
       get label() {
         return commandEditorsOpen();
@@ -427013,75 +430825,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       risk: "navigate",
       keys: []
     },
-    "message.delete-to-line-start": {
-      get label() {
-        return commandMessageDeleteToLineStart();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "u", ctrl: true }]
-    },
-    "message.delete-to-line-end": {
-      get label() {
-        return commandMessageDeleteToLineEnd();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "k", ctrl: true }]
-    },
-    "message.delete-word-before": {
-      get label() {
-        return commandMessageDeleteWordBefore();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "w", ctrl: true }]
-    },
-    "message.put-back-deleted": {
-      get label() {
-        return commandMessagePutBackDeleted();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "y", ctrl: true }]
-    },
-    "message.scroll-card-down": {
-      get label() {
-        return commandMessageScrollCardDown();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardDownWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageDown" }]
-    },
-    "message.scroll-card-up": {
-      get label() {
-        return commandMessageScrollCardUp();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardUpWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageUp" }]
-    },
-    "message.recall": {
-      get label() {
-        return commandMessageRecall();
-      },
-      scope: "main-message",
-      repeat: false,
-      risk: "edit",
-      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
-    }
+    ...MESSAGE_KEYBOARD_COMMANDS
   };
   function isWindowCommand(id2) {
     return KEYBOARD_COMMANDS[id2].scope === "window";
@@ -430705,7 +434449,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     return { html: pieces2.join(""), scripts, webAssembly };
   }
   const map = /* @__PURE__ */ JSON.parse('{"style":".mz{border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);overflow:hidden;margin:var(--space-3) 0;position:relative;font-size:var(--text-sm);[hidden]{display:none!important}>svg{display:block;width:100%;height:440px;outline:none;touch-action:none;cursor:grab;font-family:var(--font-mono);user-select:none}>svg:focus-visible{box-shadow:var(--focus-ring-inset)}.n>rect{pointer-events:all}.n rect{fill:var(--bg-2);stroke:var(--line-2);stroke-width:1.2}.n .lbl{fill:var(--fg-1);font-size:12px}.sub,.flabel{fill:var(--fg-3);font-size:10.5px}.n.open rect{stroke:var(--fg-3)}.n.k-ext rect{fill:none;stroke-dasharray:4 3}.n.k-ext .lbl{fill:var(--fg-2)}.n.k-mach rect{stroke:var(--fg-2);stroke-dasharray:1 3;stroke-width:1.6;stroke-linecap:round}.n.first rect{stroke:var(--fg-1)}.n.end rect{fill:none}.n.end rect.in{fill:var(--bg-2)}.chev{fill:none;stroke:var(--fg-3);stroke-width:1.4}.frame{fill:none;stroke:var(--line-2);stroke-dasharray:6 4}.e{fill:none;stroke:var(--fg-3);stroke-opacity:.45}.e.back{stroke-dasharray:4 4}.e.thin{display:none}.e.thin.lit{display:inline}.n rect.stack{fill:var(--bg-1);stroke:var(--line-1)}.el rect{fill:var(--bg-1);stroke:var(--line-1)}.el text{fill:var(--fg-2);font-size:10px}.el{display:none}.el.show{display:inline}.dim{opacity:.22}.e.lit{stroke:var(--accent);stroke-opacity:1}.n.sel rect{stroke:var(--accent);stroke-width:2}.s0{color:var(--ok)}.s1{color:var(--danger)}.s2{color:var(--warn)}.n.s0>rect:not(.stack){stroke:var(--ok);fill:var(--ok-dim)}.n.s1>rect{stroke:var(--danger);stroke-dasharray:4 3;fill:none}.n.s1 .lbl{text-decoration:line-through}.n.s2>rect:not(.stack){stroke:var(--warn)}.same{opacity:.35}.e.add{stroke:var(--ok);stroke-opacity:1}.e.rem{stroke:var(--danger);stroke-opacity:1;stroke-dasharray:4 3}.e.chg{stroke:var(--warn);stroke-opacity:1}.el.s2 text{fill:var(--warn)}.el.s0 text{fill:var(--ok)}.el.s1 text{fill:var(--danger)}.mp.s0 rect{stroke:var(--ok)}.mp.s0 circle{fill:var(--ok)}.mp.s1 rect{stroke:var(--danger);stroke-dasharray:4 3}.mp.s1 circle{fill:var(--danger)}.mp.s1 text{text-decoration:line-through}.mp.s2 rect{stroke:var(--warn)}.mp.s2 circle{fill:var(--warn)}.tag rect{fill:var(--bg-1);stroke:currentColor}.tag text{fill:currentColor;font-size:10px}.mp rect{fill:var(--bg-1);stroke:var(--line-2)}.mp circle{fill:var(--fg-3)}.mp text{fill:var(--fg-2);font-size:10px}.mp.go{cursor:pointer}.mp.go:hover rect{stroke:var(--fg-2)}.bar,.st,.step{display:flex;align-items:center}.bar{gap:6px;padding:6px 10px 0;border-block-start:1px solid var(--line-1)}button{font:inherit;line-height:1.5;color:var(--fg-2);background:none;border:1px solid var(--line-2);border-radius:var(--radius-s);padding:1px 8px;cursor:pointer;min-height:0}button:hover{background:var(--bg-3)}button:focus-visible{box-shadow:var(--focus-ring);outline:none}[aria-pressed=true],[aria-expanded=true]{color:var(--fg-1);background:var(--accent-dim);border-color:var(--accent)}button[aria-label]{inline-size:26px;padding:0;flex:none;font-size:15px;line-height:1.3}.crumbs{flex:1;min-width:0;direction:rtl;text-align:end;font:11px var(--font-mono);color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumbs>span{direction:ltr;unicode-bidi:isolate}.crumbs button{border:0;padding:0 2px}.crumbs [aria-current]{color:var(--fg-1)}.cmp{display:flex;gap:4px;min-width:0}.cmp button,.chg button,.live{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmp button{max-width:16em}.zoom{display:flex;gap:2px;flex:none}.st{gap:8px;padding:4px 10px 6px;min-height:30px}.live{flex:1}.step{gap:4px;flex:none}[data-pos]{font:11px var(--font-mono);b{font-weight:500}}.more,.bad{padding:0 10px 8px}.mcmp,.chg p,.chg>div{margin:0 0 6px}.chg p{color:var(--fg-1)}.chg>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.chg h4{margin:0 0 4px;font-size:1em;font-weight:500}.chg button{display:block;margin:0 0 3px;font:11px var(--font-mono);border-color:currentColor;max-width:100%}.keys{color:var(--fg-3);margin:0}.bad{color:var(--warn)}.bad ul{margin:2px 0 0;padding-inline-start:18px}&.touch:after{content:\\"Tap to open\\";position:absolute;inset-inline-end:8px;inset-block-start:8px;padding:2px 7px;border-radius:var(--radius-s);background:var(--bg-3);color:var(--fg-2);font:var(--text-xs) / 1.4 var(--font-mono);pointer-events:none}}.mz.narrow{.live{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.chg>div{grid-template-columns:1fr}}.mz.touch{>svg{touch-action:auto;cursor:zoom-in}.zoom{display:none}}.mz.full{display:flex;flex-direction:column;>svg{flex:1;min-height:0;height:auto}[data-fs]{display:none}.more{max-height:40vh;overflow:auto}}.mz.full.touch{.zoom{display:flex}&:after{content:none}}","script":"(async()=>{const K=document.getElementById(\\"map\\"),j=t=>K.querySelector(t),O=j(\\"svg\\");O.tabIndex=0;const Gt=j(\\"[data-live]\\"),Jt=j(\\"[data-crumbs]\\"),gt=j(\\"[data-chg]\\"),Bt=j(\\"[data-bad]\\"),It=j(\\"[data-morebox]\\"),xe=j(\\"[data-more]\\"),ve=j(\\"[data-step]\\"),at=j(\\"[data-pos]\\"),Me=j(\\"[data-open]\\"),Oe=j(\\"[data-fs]\\"),tt=matchMedia(\\"(hover: none) and (pointer: coarse)\\").matches;K.classList.toggle(\\"touch\\",tt);const Tt=window.inf?.expanded?.(K)||null,z=!!Tt&&typeof Tt==\\"object\\";K.classList.toggle(\\"full\\",z);const Ee=matchMedia(\\"(prefers-reduced-motion: reduce)\\").matches,Ce=\\"http://www.w3.org/2000/svg\\",C=t=>t.toLocaleString(\\"en-US\\"),lt=[\\"added\\",\\"removed\\",\\"changed\\"],Zt=[],W=t=>Zt.push(t);let it={};try{const t=j(\\"script[data-map]\\"),n=t.getAttribute(\\"src\\");let o=t.textContent;if(n){if(!window.inf?.data)throw new Error(\\"only a card can read its data file\\");o=await window.inf.data(n)}else if(t.hasAttribute(\\"data-packed\\")){const l=Uint8Array.from(atob(o.trim()),i=>i.charCodeAt(0));o=await new Response(new Blob([l]).stream().pipeThrough(new DecompressionStream(\\"deflate-raw\\"))).text()}it=JSON.parse(o)}catch(t){W(`The map data could not be read: ${t.message}`)}const et=it.maps||{},Ae=it.counts||{},X=it.compare||[],ct=[],rt=[],J={},ft={},Se=(t,n)=>!n||t===n||t.startsWith(`${n}/`);function Nt(t,n,o){const l={},i={};for(const r of t.groups)i[r.name]=r;const u=(r,a)=>!r||typeof r.name!=\\"string\\"||!r.name?W(`A ${a} in ${t.where} has no name.`):(l[r.name]&&!o&&W(`${t.where} names ${r.name} twice.`),r.name),e=[];for(const r of n.parts||[]){if(!u(r,\\"part\\"))continue;(typeof r.path!=\\"string\\"||!Se(r.path,t.folder)||r.path===t.folder)&&W(`${r.name} in ${t.where} needs a folder inside ${t.folder||\\"the project\\"}.`);const a={kind:\\"part\\",name:r.name,about:r.about||\\"\\",path:r.path||\\"\\",lvl:t,g:null,sub:null,mach:[],gone:o};r.group&&(a.g=i[r.group]||null,!a.g&&!o&&W(`${r.name} in ${t.where} names a group, ${r.group}, the file does not list.`)),l[a.name]=a,e.push(a)}const m=[];for(const r of n.outside||[]){if(!u(r,\\"outside box\\"))continue;const a={kind:\\"out\\",name:r.name,about:r.about||\\"\\",path:r.path||\\"\\",lvl:t};l[a.name]=a,m.push(a)}const s=[];for(const r of n.links||[]){const a=l[r.from],c=l[r.to];if(!a||!c){o||W(`A link in ${t.where} names ${a?r.to:r.from}, which is not a part or outside box there.`);continue}s.push({a,b:c,why:r.why||\\"\\"})}return{names:l,ps:e,os:m,ls:s}}function zt(t,n,o,l){const i=Array.isArray(t.states)?t.states:[],u={kind:\\"mach\\",name:t.name,about:t.about||\\"\\",states:i,opens:t.opens||{},lvl:n,holder:o[t.in],tr:[]};!l&&(!u.holder||u.holder.kind!==\\"part\\")&&W(`The machine ${t.name} in ${n.where} needs \\"in\\" to name one of its parts.`);for(const e of t.moves||[]){if(!i.includes(e.from)||!i.includes(e.to)){l||W(`A move of ${t.name} goes from ${e.from} to ${e.to}, and both must be its states.`);continue}e.by&&!o[e.by]&&!l&&W(`A move of ${t.name} names ${e.by} as its maker, which is not a part or outside box in ${n.where}.`),u.tr.push([e.from,e.to,e.why||\\"\\",e.by||\\"\\"])}return u}function Pt(t,n,o,l){const i={kind:\\"lvl\\",folder:t,file:n,part:o,name:o?o.name:n.name||\\"Map\\",about:n.about||o?.about||\\"\\",place:n.place||null,where:t?`${t}/.architecture.json`:\\".architecture.json\\"};i.groups=(n.groups||[]).filter(a=>a&&a.name).map(a=>({kind:\\"grp\\",name:a.name,why:a.why||\\"\\",lvl:i}));const{names:u,ps:e,os:m,ls:s}=Nt(i,n,!1),r={};for(const[a,c]of Object.entries(i.place||{}))r[c]&&W(`${i.where} places ${a} and ${r[c]} in one spot.`),r[c]=a;Object.assign(i,{names:u,parts:e,outs:m,links:s,machs:[]});for(const a of n.machines||[]){if(!a||!a.name)continue;const c=zt(a,i,u,!1);ft[c.name]&&W(`Two machines are named ${c.name}.`),ft[c.name]=c,i.machs.push(c),rt.push(c),c.holder&&c.holder.kind===\\"part\\"&&c.holder.mach.push(c)}for(const a of e)ct.push(a),J[a.path]=a,et[a.path]&&!l.has(a.path)&&(a.sub=Pt(a.path,et[a.path],a,new Set([...l,a.path])));return i}const ht=\\"\\"in et?\\"\\":Object.keys(et).sort((t,n)=>t.length-n.length)[0];ht===void 0&&W(\\"No map files were given.\\");const Q=Pt(ht||\\"\\",et[ht]||{name:\\"Map\\",parts:[]},null,new Set([ht]));for(const t of Object.keys(et))t!==ht&&!J[t]&&W(`The map file in ${t} is not a part\'s folder on the map above it.`);for(const t of rt)for(const n of Object.values(t.opens))ft[n]||W(`${t.name} opens ${n}, which is not a machine on the map.`);const Vt=t=>t.sub?t.sub.parts:[];function te(t){const n=Ae[t.path],o=Vt(t).map(te).filter(Boolean);return t.files=n?n.files:o.length?o.reduce((l,i)=>l+i.files,0):void 0,t.lines=n?n.lines:o.length?o.reduce((l,i)=>l+i.lines,0):void 0,t.files===void 0?null:t}for(const t of Q.parts)te(t);const ee=t=>{const n=t.filter(o=>o.files!==void 0);return n.length?{files:n.reduce((o,l)=>o+l.files,0),lines:n.reduce((o,l)=>o+(l.lines||0),0)}:null},bt=t=>y<0||!t.gm?t.mach:[...t.mach,...t.gm],Wt=t=>[...bt(t),...Vt(t).flatMap(Wt)],nt=t=>yt(t.lvl).filter(n=>n.g===t);let y=-1;const je=t=>{let n=null;for(const o of ct)t.startsWith(`${o.path}/`)&&(!n||o.path.length>n.path.length)&&(n=o);return n},Kt=t=>t.lvl.part?[t,...Kt(t.lvl.part)]:[t],ne=(t,n)=>t.names[n]||(t.gp||[]).find(o=>o.name===n)||(t.go||[]).find(o=>o.name===n);function $t(t){y=t;const n=X[t]||{},o=[],l=e=>{o.push(e);for(const m of e.parts)m.sub&&l(m.sub)};l(Q);for(const e of ct)Object.assign(e,{st:\\"\\",ch:[0,0,0],fl:[],gm:[]});for(const e of o){Object.assign(e,{gp:[],go:[],gl:[],gm:[],wk:void 0});for(const m of e.outs)m.st=\\"\\";for(const m of e.links)delete m.st,delete m.old}if(t<0){for(const e of rt)Object.assign(e,{st:\\"\\",known:!1,sst:{},tst:[],goneSt:[],goneTr:[],o:m=>m});return}const i=n.was||{},u=new Set(n.untraced||[]);for(const e of o){const m=e.folder in i?i[e.folder]:e.file;if(e.wk=m,!m)continue;const s=Nt(e,m,!0);for(const a of s.ps)(!e.names[a.name]||e.names[a.name].kind!==\\"part\\")&&(Object.assign(a,{st:\\"-\\",ch:[0,0,0],fl:[],gm:[]}),a.g&&(a.g=e.groups.find(c=>c.name===a.g.name)||null),e.gp.push(a));for(const a of e.parts)s.names[a.name]||(a.st=\\"+\\");for(const a of s.os)(!e.names[a.name]||e.names[a.name].kind!==\\"out\\")&&e.go.push(Object.assign(a,{st:\\"-\\",gone:!0}));for(const a of e.outs)s.names[a.name]||(a.st=\\"+\\");const r=a=>ne(e,a.name);for(const a of e.links){const c=s.ls.find(d=>d.a.name===a.a.name&&d.b.name===a.b.name);a.st=c?c.why!==a.why?\\"~\\":\\"=\\":\\"+\\",a.old=c&&c.why}for(const a of s.ls){if(e.links.some(p=>p.a.name===a.a.name&&p.b.name===a.b.name))continue;const c=r(a.a),d=r(a.b);c&&d&&e.gl.push({a:c,b:d,why:a.why,st:\\"-\\"})}for(const a of m.machines||[]){if(!a||!a.name||u.has(a.name)||e.machs.some(p=>p.name===a.name))continue;const c=zt(a,e,s.names,!0),d=c.holder&&r(c.holder);!d||d.kind!==\\"part\\"||(Object.assign(c,{holder:d,gone:!0,st:\\"-\\",known:!0,opens:{},sst:Object.fromEntries(c.states.map(p=>[p,\\"-\\"])),tst:c.tr.map(()=>[\\"-\\"]),goneSt:[],goneTr:[],o:p=>p,cs:[[0,c.states.length,0],[0,c.tr.length,0]]}),c.ch=[0,c.states.length+c.tr.length,0],d.gm.push(c),e.gm.push(c))}}for(const[e,m,s,r]of n.files||[]){let a=je(e);for(const c of o.flatMap(d=>d.gp))e.startsWith(`${c.path}/`)&&(!a||c.path.length>a.path.length)&&(a=c);if(!(!a||!\\"+-~\\".includes(m))){a.fl.push({kind:\\"file\\",name:e.slice(a.path.length+1),st:m,add:s||0,del:r||0});for(const c of a.gone?[a,...a.lvl.part?Kt(a.lvl.part):[]]:Kt(a))c.ch[\\"+-~\\".indexOf(m)]++}}for(const e of ct)!e.st&&e.ch.some(Boolean)&&(e.st=e.files&&e.ch[0]===e.files?\\"+\\":\\"~\\");for(const e of rt){const m=e.lvl.wk,s=!!m&&!u.has(e.name);if(Object.assign(e,{st:\\"\\",known:s,sst:{},tst:e.tr.map(()=>[\\"\\"]),goneSt:[],goneTr:[],o:f=>f}),!s)continue;const r=(m.machines||[]).find(f=>f&&f.name===e.name),a=r?zt(r,e.lvl,Nt(e.lvl,m,!0).names,!0):{states:[],tr:[]},c=(n.names||{})[e.name]||{};e.o=f=>c[f]||f;const d=e.o;for(const f of e.states)e.sst[f]=a.states.includes(d(f))?d(f)!==f?\\"~\\":\\"\\":\\"+\\";e.goneSt=a.states.filter(f=>!e.states.some(k=>d(k)===f)),e.tst=e.tr.map(([f,k,M])=>{const h=a.tr.find(g=>g[0]===d(f)&&g[1]===d(k));return h?h[2]!==M?[\\"~\\",h[2]]:[\\"\\"]:[\\"+\\"]}),e.goneTr=a.tr.filter(f=>!e.tr.some(([k,M])=>d(k)===f[0]&&d(M)===f[1]));const p=(f,k)=>[0,k,0].map((M,h)=>M+f.filter(g=>g===\\"+-~\\"[h]).length);e.cs=[p(Object.values(e.sst),e.goneSt.length),p(e.tst.map(f=>f[0]),e.goneTr.length)],e.ch=[0,1,2].map(f=>e.cs[0][f]+e.cs[1][f]),r?e.ch.some(Boolean)&&(e.st=\\"~\\"):e.st=\\"+\\"}}$t(-1);const yt=t=>[...t.parts,...y<0?[]:t.gp],se=t=>[...t.links,...y<0?[]:t.gl],oe=t=>{const n=nt(t);return y<0||!n.length?\\"\\":n.every(o=>o.st===\\"+\\")?\\"+\\":n.every(o=>o.st===\\"-\\")?\\"-\\":n.some(o=>o.st)?\\"~\\":\\"\\"},ae=t=>nt(t).reduce((n,o)=>n.map((l,i)=>l+o.ch[i]),[0,0,0]),dt=(t,n)=>y<0||!t.st?n:t.kind===\\"file\\"?t.st===\\"~\\"?`+${C(t.add)} −${C(t.del)} lines`:`${C(t.st===\\"+\\"?t.add:t.del)} lines`:t.kind===\\"mach\\"?t.st===\\"~\\"?le(t.ch):n:le(t.ch)||n,le=t=>(t||[]).map((n,o)=>n&&`${C(n)} ${lt[o]}`).filter(Boolean).join(\\" · \\"),_=(t,n,o,l,i,u)=>Object.assign({ref:t,key:n,label:o,sub:l,kind:i,pull:0},u),Be=t=>t&&t.files!==void 0?`${C(t.files)} files`:\\"\\",ie=(t,n,o,l,i,u)=>{wt(t,n,o,0,u?`moves ${l.name}`:null);const e=t.get(`${n.key}>${o.key}`);u&&(e.label=`moves ${l.name}`),e.mv=e.mv||[],e.mv.push([l,i])},wt=(t,n,o,l,i,u,e)=>{const m=`${n.key}>${o.key}`;let s=t.get(m);s||(s={a:n,b:o,n:0,w:0,why:i,old:e,c:[0,0,0,0],unk:!1},t.set(m,s)),s.n+=l,s.w+=u===\\"-\\"?0:l,u?s.c[\\"+-~=\\".indexOf(u)]++:l&&y>=0&&(s.unk=!0)},Ie=t=>{if(y<0||t.unk||!t.n)return\\"\\";const[n,o,l]=t.c;return n&&!o&&!l&&!t.c[3]?\\"+\\":o&&!n&&!l&&!t.c[3]?\\"-\\":n||o||l?\\"~\\":\\"=\\"},ce=t=>_(t,t.name,t.name,dt(t,Be(t)),\\"part\\",{mach:Wt(t)}),Te=t=>{const n=nt(t);return _(t,`g:${t.name}`,t.name,dt({st:oe(t),ch:ae(t)},n.length===1?\\"1 part\\":`${n.length} parts`),\\"grp\\",{mach:n.flatMap(Wt)})};function Ne(t){const n=new Map,o=new Map,l=e=>n.has(e.key)?n.get(e.key):(n.set(e.key,e),e);let i=null;if(t.kind===\\"lvl\\"||t.kind===\\"grp\\"){const e=t.kind===\\"lvl\\"?t:t.lvl,m=t.kind===\\"lvl\\"&&e.groups.length>0,s=a=>a.kind===\\"part\\"&&(t.kind===\\"lvl\\"||a.g===t);if(t.kind===\\"lvl\\"&&e.part)for(const a of bt(e.part))l(_(a,`#${a.name}`,a.name,dt(a,`${a.states.length} states`),\\"mach\\"));if(m){for(const a of e.groups)nt(a).length&&l(Te(a));for(const a of yt(e))a.g||l(ce(a))}else for(const a of yt(e))s(a)&&l(ce(a));const r=a=>a.kind===\\"out\\"?l(_(a,`o:${a.name}`,a.name,a.about||\\"outside\\",\\"ext\\")):s(a)?n.get(m&&a.g?`g:${a.g.name}`:a.name):a.g?l(_(a.g,`@g:${a.g.name}`,a.g.name,\\"another group\\",\\"ext\\")):l(_(a,`@${a.name}`,a.name,\\"outside this group\\",\\"ext\\"));for(const a of se(e)){if(!s(a.a)&&!s(a.b))continue;const c=r(a.a),d=r(a.b);c&&d&&c!==d&&wt(o,c,d,1,a.why,a.st,a.old)}for(const a of e.machs){if(!a.holder||!s(a.holder))continue;const c={};for(const[d,p]of a.tr.entries())p[3]&&(c[p[3]]=c[p[3]]||[],c[p[3]].push(d));for(const[d,p]of Object.entries(c)){const f=e.names[d];if(!f)continue;const k=r(f),M=r(a.holder);k&&M&&k!==M&&ie(o,k,M,a,p,!0)}}}else if(t.kind===\\"part\\"){i={label:t.path};for(const s of bt(t))l(_(s,`#${s.name}`,s.name,dt(s,`${s.states.length} states`),\\"mach\\"));if(y>=0){const s={\\"+\\":0,\\"~\\":1,\\"-\\":2};for(const a of[...t.fl].sort((c,d)=>s[c.st]-s[d.st]||d.add+d.del-c.add-c.del))l(_(a,`f:${a.name}`,a.name,dt(a,\\"\\"),\\"file\\",{inFrame:!0}));const r=t.files===void 0?0:t.files-t.fl.filter(a=>a.st!==\\"-\\").length;r>0&&l(_(null,\\"=\\",r===1?\\"1 unchanged file\\":`${C(r)} unchanged files`,\\"\\",\\"file\\",{inFrame:!0,same:!0}))}const e=new Map,m=new Map;for(const s of se(t.lvl)){const r=y<0||s.st===void 0||s.st===\\"=\\"?\\"\\":s.st,a=(c,d,p)=>p.has(c.name)||p.set(c.name,[l(_(c,`${d}${c.name}`,c.name,d===\\"<\\"?\\"uses this part\\":\\"used by this part\\",\\"ext\\",{side:d})),r,y>=0&&s.st===\\"=\\"]);s.b===t&&s.a!==t&&a(s.a,\\"<\\",e),s.a===t&&s.b!==t&&a(s.b,\\">\\",m)}Object.assign(i,{ins:[...e.values()],outs:[...m.values()],more:[0,0]})}else if(t.kind===\\"mach\\"){const e=new Set(t.states.filter(r=>!t.tr.some(a=>a[0]===r)));t.states.forEach((r,a)=>{const c=ft[t.opens[r]],d=t.sst[r];l(_(c||null,r,r,d===\\"~\\"?`was ${t.o(r)}`:c?`opens ${c.name}`:a===0?\\"first state\\":e.has(r)?\\"final state\\":\\"\\",\\"state\\",{first:a===0,end:e.has(r),openable:!!c,st:d}))});for(const r of t.goneSt)l(_(null,`-${r}`,r,\\"\\",\\"state\\",{st:\\"-\\"}));t.tr.forEach(([r,a,c],d)=>{const[p,f]=t.tst[d]||[];n.has(r)&&n.has(a)&&wt(o,n.get(r),n.get(a),0,p===\\"~\\"?`${c} · was ${f}`:c,y<0||!t.known?null:p||\\"=\\")});const m=r=>n.get(t.states.find(a=>t.o(a)===r))||n.get(`-${r}`);for(const[r,a,c]of t.goneTr)m(r)&&m(a)&&wt(o,m(r),m(a),0,c,\\"-\\");const s={};for(const[r,a]of t.tr.entries())a[3]&&(s[a[3]]=s[a[3]]||[],s[a[3]].push(r));for(const[r,a]of Object.entries(s)){const c=ne(t.lvl,r);if(!c)continue;const d=l(_(c,`@by:${r}`,r,\\"makes moves\\",\\"ext\\"));for(const p of a)ie(o,d,n.get(t.tr[p][1]),t,[p])}}const u=[...o.values()];for(const e of u)e.st=t.kind===\\"mach\\"?y<0||!t.known||e.mv?\\"\\":e.c[1]?\\"-\\":e.c[0]?\\"+\\":e.c[2]?\\"~\\":\\"\\":e.mv?\\"\\":Ie(e),e.st===\\"=\\"&&(e.st=\\"\\"),e.same=y>=0&&!e.st&&!e.unk&&!e.mv&&(t.kind!==\\"mach\\"||t.known),e.label||(e.label=e.n>1?e.st===\\"~\\"?`${e.c[0]?`+${C(e.c[0])} `:\\"\\"}${e.c[1]?`−${C(e.c[1])} `:\\"\\"}${e.c[2]?`~${C(e.c[2])} `:\\"\\"}links`:`${C(e.n)} links`:e.st===\\"~\\"&&e.old!==void 0&&e.old!==e.why?`${e.why} · was ${e.old}`:e.why||\\"\\");for(const e of u)e.a!==e.b&&(e.b.pull+=e.w||1);return{ref:t,nodes:[...n.values()],edges:u,frame:i}}const ze=7.2,re=t=>t.length*6.2+26;function We(t){const n=Math.max(1,...t.nodes.map(o=>o.pull));for(const o of t.nodes){const l=Math.sqrt(o.pull/n),i=Math.max(o.label.length*1.08,(o.sub||\\"\\").length*.86),u=o.mach||[],e=y<0?0:u.filter(s=>s.st).length;o.mp=u.length>3?[`${u.length} state machines${e?`, ${e} changed`:\\"\\"}`]:u.map(s=>s.name),o.mc=o.mp.length===u.length?u.map(s=>y>=0&&s.st||\\"\\"):[e>0?\\"~\\":\\"\\"],o.mm=o.mp.length===u.length?u:null;const m=Math.max(0,...o.mp.map(re));o.w=Math.round(Math.max(84+56*l,i*ze+26,m+16)),o.hb=Math.round(40+16*l+(o.sub?8:0)),o.h=o.hb+(o.mp.length?o.mp.length*19+4:0)}}function Ke(t,n,o=0){const l=new Map(t.map((h,g)=>[h,g])),i=t.map(()=>[]),u=t.map(()=>[]);for(const h of n)h.a!==h.b&&(i[l.get(h.a)].push(h),u[l.get(h.b)].push(h));const e=new Set(t.keys()),m=[],s=[];t.forEach((h,g)=>{h.first&&(m.push(g),e.delete(g))});const r=(h,g)=>g[h].reduce((x,w)=>x+(e.has(l.get(g===i?w.b:w.a))?1+Math.log1p(w.w):0),0);for(;e.size;){let h=!0;for(;h;){h=!1;for(const w of[...e])r(w,i)?r(w,u)||(m.push(w),e.delete(w),h=!0):(s.unshift(w),e.delete(w),h=!0)}if(!e.size)break;let g=-1,x=-1/0;for(const w of e){const E=r(w,i)-r(w,u)-t[w].pull*1e-6;E>x&&(x=E,g=w)}m.push(g),e.delete(g)}const a=new Map([...m,...s].map((h,g)=>[h,g])),c=t.map(()=>0);for(const h of[...m,...s])for(const g of i[h]){const x=l.get(g.b);g.back=a.get(x)<a.get(h),g.back||(c[x]=Math.max(c[x],c[h]+1))}for(let h=0;h<t.length;h++){const g=i[h].filter(x=>!x.back).map(x=>c[l.get(x.b)]-1);g.length&&!u[h].some(x=>!x.back)&&(c[h]=Math.min(...g))}const d=Math.max(2,Math.min(6,Math.round(Math.sqrt(t.length*1.6)))-o);Math.max(...c)+1>d&&t.map((g,x)=>x).sort((g,x)=>c[g]-c[x]||a.get(g)-a.get(x)).forEach((g,x)=>{c[g]=Math.floor(x*d/t.length)});const p=[];for(const[h,g]of t.entries())p[c[h]]=p[c[h]]||[],p[c[h]].push(g);const f=[];for(const h of p.filter(Boolean))if(h.length>9){const g=Math.ceil(h.length/2);f.push(h.slice(0,g),h.slice(g))}else f.push(h);f.forEach((h,g)=>{for(const x of h)x.c=g});const k=h=>n.filter(g=>(g.a===h||g.b===h)&&g.a!==g.b).map(g=>g.a===h?g.b:g.a);for(let h=0;h<8;h++)for(const g of h%2?[...f].reverse():f){for(const w of g){const E=k(w).filter(T=>T.c!==w.c&&T.y!==void 0);w.bary=E.length?E.reduce((T,R)=>T+R.y,0)/E.length:w.y??0}g.sort((w,E)=>w.bary-E.bary||E.pull-w.pull);let x=0;for(const w of g)w.y=x+w.h/2,x+=w.h+22;for(const w of g)w.y-=x/2}let M=0;f.forEach((h,g)=>{const x=Math.max(...h.map(E=>E.w));for(const E of h)E.x=M+x/2;const w=n.filter(E=>!E.back&&E.a.c===g&&E.b.c===g+1&&E.label).map(E=>E.label.length*6+10);M+=x+Math.max(64,36+Math.max(0,...w))})}function _e(t){const n=t.nodes.filter(h=>h.kind!==\\"ext\\"),o=t.nodes.filter(h=>h.kind===\\"ext\\"),l=new Set(n),i=t.ref,u=i===Q||i.kind===\\"mach\\"?0:new Set(o.map(h=>t.edges.some(g=>g.a===h)?\\"L\\":\\"R\\")).size,e=i.kind===\\"lvl\\"&&i.place;e?Fe(n,t.edges,e):Ke(n,t.edges.filter(h=>l.has(h.a)&&l.has(h.b)),u);let m=1/0,s=1/0,r=-1/0,a=-1/0;for(const h of n)m=Math.min(m,h.x-h.w/2),s=Math.min(s,h.y-h.h/2),r=Math.max(r,h.x+h.w/2),a=Math.max(a,h.y+h.h/2);n.length||([m,s,r,a]=[0,0,160,40]);const c=i.kind===\\"grp\\"?`${Et(i.lvl)} › ${i.name}`:i.kind===\\"mach\\"?`${i.holder?i.holder.path:\\"\\"} › ${i.name}`:Et(i);t.frame={label:c,x:m-22,y:s-44,w:r-m+44,h:a-s+66,ins:[],outs:[],more:[0,0]};const d=t.frame,p=[],f=[];for(const h of o){let g=0,x=0,w=0,E=0;for(const T of t.edges)T.a===h&&l.has(T.b)&&(g+=T.w||1,w+=T.b.y,E++),T.b===h&&l.has(T.a)&&(x+=T.w||1,w+=T.a.y,E++);h.bary=E?w/E:0,(g>=x?p:f).push(h)}const k=(h,g,x)=>{h.sort((R,jt)=>R.bary-jt.bary||jt.pull-R.pull);const w=y<0?16:24,E=h.reduce((R,jt)=>R+jt.h+w,-w);let T=d.y+d.h/2-E/2;for(const R of h)R.x=x?g+R.w/2:g-R.w/2,R.y=T+R.h/2,T+=R.h+w},M=h=>Math.max(48,...t.edges.filter(g=>g.label&&h.includes(g.a)!==h.includes(g.b)&&!(l.has(g.a)&&l.has(g.b))).map(g=>g.label.length*6-8));k(p,d.x-M(p),!1),k(f,d.x+d.w+M(f),!0);for(const h of t.edges)(!l.has(h.a)||!l.has(h.b))&&(h.back=h.a.x>h.b.x)}function Fe(t,n,o){const l=[],i=[];let u=0;const e=f=>Array.isArray(f)&&Number.isInteger(f[0])&&Number.isInteger(f[1])&&f[0]>=0&&f[1]>=0,m=Math.max(0,...Object.values(o).filter(e).map(f=>f[1]+1)),s=new Set;for(const f of t){const k=o[f.label],M=e(k)&&!s.has(`${k}`),[h,g]=M?k:[0,m+u++];s.add(`${[h,g]}`),f.c=h,f.r=g,l[h]=Math.max(l[h]||0,f.w),i[g]=Math.max(i[g]||0,f.h)}const r=[],a=[];let c=0;for(let f=0;f<l.length;f++){r[f]=c+(l[f]||0)/2;const k=n.filter(M=>M.label&&M.a.c===f&&M.b.c===f+1&&M.a.r===M.b.r).map(M=>M.label.length*6+10);c+=(l[f]||0)+Math.max(64,36+Math.max(0,...k))}let d=0;for(let f=0;f<i.length;f++)a[f]=d+(i[f]||0)/2,d+=(i[f]||0)+(i[f]?44:0);for(const f of t)f.x=r[f.c],f.y=a[f.r];const p=new Set(t);for(const f of n){if(!p.has(f.a)||!p.has(f.b))continue;f.back=!1;const k=f.a.c===f.b.c&&t.some(M=>M.c===f.a.c&&(M.r-f.a.r)*(M.r-f.b.r)<0);f.down=!k&&f.a.r!==f.b.r&&(f.a.c===f.b.c||f.b.x<f.a.x)}}function De(t){const n=t.nodes.filter(c=>c.inFrame||c.kind===\\"mach\\"),o=Math.max(120,...n.map(c=>c.w))+14,l=Math.max(40,...n.map(c=>c.h))+20,i=2*(Math.max(0,...[...t.frame.ins,...t.frame.outs].map(([c])=>c.w))+56);let u=1,e=0;for(let c=1;c<=Math.max(1,n.length);c++){const d=Math.min(U()/(c*o+32+i),Z()/(Math.ceil(n.length/c)*l+70));d>e&&(e=d,u=c)}let m=0;for(let c=0;c*u<n.length;c++){const d=n.slice(c*u,c*u+u),p=Math.max(...d.map(f=>f.h));d.forEach((f,k)=>{f.x=k*o+o/2,f.y=m+p/2}),m+=p+20}const s=t.frame;Object.assign(s,{x:-16,y:-44,w:Math.max(1,Math.min(n.length,u))*o+32,h:Math.max(m,40)+46});const r=y<0?10:24,a=(c,d)=>{let p=s.y+s.h/2-c.reduce((f,[k])=>f+k.h+r,-r)/2;for(const[f]of c)f.x=d,f.y=p+f.h/2,p+=f.h+r};a(s.ins,s.x-56-Math.max(0,...s.ins.map(([c])=>c.w/2))),a(s.outs,s.x+s.w+56+Math.max(0,...s.outs.map(([c])=>c.w/2)))}const A=(t,n,o)=>{const l=document.createElementNS(Ce,t);for(const i in n)l.setAttribute(i,n[i]);return o&&o.appendChild(l),l},L=A(\\"g\\",{class:\\"scene\\"},O);let b=null,F=[],$=null;const v={x:0,y:0,k:1},U=()=>O.clientWidth||700,Z=()=>O.clientHeight||440,ut=()=>O.setAttribute(\\"viewBox\\",`${v.x} ${v.y} ${U()/v.k} ${Z()/v.k}`),_t=t=>t.kind===\\"state\\"?t.st:t.ref&&t.ref.kind===\\"grp\\"?oe(t.ref):t.ref&&t.ref.st,He=t=>t.kind===\\"mach\\"?t.ref.known:b.ref.kind===\\"mach\\"?b.ref.known:!(t.ref&&t.ref.kind===\\"out\\"&&!t.ref.lvl.wk),kt=t=>{if(y<0||!He(t))return\\"\\";const n=_t(t);return n?` s${\\"+-~\\".indexOf(n)}`:\\" same\\"},xt=t=>t.kind===\\"part\\"?t.sub||t:t.kind===\\"out\\"?J[t.path]&&xt(J[t.path]):t,Ft=t=>!t.gone&&(t.sub||bt(t).length||y>=0&&t.fl.length);function st(t){if(t.kind===\\"state\\")return!!t.openable;if(t.kind===\\"file\\"||!t.ref)return!1;if(t.kind===\\"grp\\"||t.kind===\\"mach\\")return!0;const n=t.ref;return n.kind===\\"grp\\"?!0:n.kind===\\"out\\"?!!(J[n.path]&&Ft(J[n.path])):n.kind===\\"part\\"&&!!Ft(n)}const mt=t=>Math.abs(t.a.x-t.b.x)<1,vt=(t,n)=>b.nodes.some(o=>o!==t&&Math.abs(o.x-t.x)<(o.w+t.w)/2&&(o.y-t.y)*n>0),Mt=t=>{const{a:n,b:o}=t,l=26+Math.abs(n.x-o.x)/12;return t.up?Math.min(n.y-n.h/2,o.y-o.h/2)-l:Math.max(n.y+n.h/2,o.y+o.h/2)+l};function Re(t){const n=t.a,o=t.b;if(t.down){const e=o.y>n.y?1:-1,m=n.y+e*n.h/2,s=o.y-e*o.h/2;return`M${n.x} ${m}C${n.x} ${(m+s)/2} ${o.x} ${(m+s)/2} ${o.x} ${s}`}if(mt(t)){const e=Math.max(n.x+n.w/2,o.x+o.w/2);return`M${n.x+n.w/2} ${n.y}C${e+46} ${n.y} ${e+46} ${o.y} ${o.x+o.w/2} ${o.y}`}if(t.back){const e=t.up?-1:1,m=Mt(t);return`M${n.x} ${n.y+e*n.h/2}C${n.x} ${m} ${o.x} ${m} ${o.x} ${o.y+e*o.h/2}`}const l=n.x+n.w/2,i=o.x-o.w/2;if(t.lane!==void 0){const e=Math.min(40,(i-l)/4);return`M${l} ${n.y}C${l+e} ${n.y} ${l+e} ${t.lane} ${l+2*e} ${t.lane}L${i-2*e} ${t.lane}C${i-e} ${t.lane} ${i-e} ${o.y} ${i} ${o.y}`}const u=Math.max(30,(i-l)/2);return`M${l} ${n.y}C${l+u} ${n.y} ${i-u} ${o.y} ${i} ${o.y}`}function Le(){for(const t of b.edges){if(delete t.lane,t.back||t.down||t.a===t.b||mt(t))continue;const n=t.a,o=t.b,l=n.x+n.w/2,i=o.x-o.w/2;if(i<=l)continue;const u=Math.max(30,(i-l)/2),e=[];for(let d=1;d<12;d++){const p=d/12,f=1-p;e.push([f*f*f*l+3*f*f*p*(l+u)+3*f*p*p*(i-u)+p*p*p*i,f*f*f*n.y+3*f*f*p*n.y+3*f*p*p*o.y+p*p*p*o.y])}const m=b.nodes.filter(d=>d!==n&&d!==o&&d.x+d.w/2>l&&d.x-d.w/2<i);if(!m.some(d=>e.some(([p,f])=>Math.abs(p-d.x)<d.w/2+4&&Math.abs(f-d.y)<d.h/2+4)))continue;const r=Math.min(...m.map(d=>d.y-d.h/2))-14,a=Math.max(...m.map(d=>d.y+d.h/2))+14,c=(n.y+o.y)/2;t.lane=Math.abs(r-c)<=Math.abs(a-c)?r:a}}const fe=(t,n)=>t?` ${{\\"+\\":\\"add\\",\\"-\\":\\"rem\\",\\"~\\":\\"chg\\"}[t]}`:n?\\" same\\":\\"\\";function Ye(){L.textContent=\\"\\";const t=b.frame;if(t){A(\\"rect\\",{class:\\"frame\\",x:t.x,y:t.y,width:t.w,height:t.h,rx:10},L),A(\\"text\\",{class:\\"flabel\\",x:t.x+12,y:t.y+20},L).textContent=t.label;const s=A(\\"g\\",{class:\\"edges\\"},L),r=(a,c,d,p)=>{const f=p?t.x+t.w:a.x+a.w/2,k=p?a.x-a.w/2:t.x,M=p?t.y+t.h/2:a.y,h=p?a.y:t.y+t.h/2,g=A(\\"path\\",{class:`e${fe(c,d)}`,d:`M${f} ${M}C${(f+k)/2} ${M} ${(f+k)/2} ${h} ${k} ${h}`,\\"stroke-width\\":1.2,\\"marker-end\\":\\"url(#mza)\\"},s);g._n=a};for(const[a,c,d]of t.ins||[])r(a,c,d,!1);for(const[a,c,d]of t.outs||[])r(a,c,d,!0)}const n=b.edges.length>2.5*b.nodes.length,o=new Set;if(n)for(const s of b.nodes){const r=c=>{let d=null;for(const p of b.edges)p[c]===s&&p.a!==p.b&&!p.back&&(!d||p.w>d.w)&&(d=p);return d},a=r(\\"a\\")||r(\\"b\\");a&&o.add(a)}for(const s of b.edges)(s.mv||s.st===\\"+\\"||s.st===\\"-\\")&&o.add(s);for(const s of b.edges)s.thin=n&&!o.has(s);b.busy=n,Le();for(const s of b.edges)s.up=!!s.back&&(vt(s.a,1)||vt(s.b,1))&&!vt(s.a,-1)&&!vt(s.b,-1);const l=A(\\"g\\",{class:\\"edges\\"},L);for(const s of b.edges)s.a!==s.b&&(s.el=A(\\"path\\",{class:`e${s.back?\\" back\\":\\"\\"}${s.thin?\\" thin\\":\\"\\"}${fe(s.st,s.same)}`,d:Re(s),\\"stroke-width\\":1+Math.log10(1+(s.w||1)),\\"marker-end\\":\\"url(#mza)\\",\\"data-from\\":s.a.label,\\"data-to\\":s.b.label},l));const i=A(\\"g\\",{class:\\"elabels\\"},L),u=b.nodes.map(s=>[s.x-s.w/2,s.y-s.h/2-(/ s\\\\d/.test(kt(s))?18:0),s.x+s.w/2,s.y+s.h/2]);t&&u.push([t.x,t.y,t.x+t.label.length*6.4+24,t.y+28]);const e=s=>u.some(r=>s[0]<r[2]+2&&s[2]>r[0]-2&&s[1]<r[3]+2&&s[3]>r[1]-2);for(const s of[...b.edges].sort((r,a)=>!!a.label-!!r.label)){if(s.a===s.b||!s.label)continue;const r=s.label,a=r.length*6+10;let c=s.back?(s.a.x+s.b.x)/2:(s.a.x+s.a.w/2+s.b.x-s.b.w/2)/2,d=s.back?Mt(s)+(s.up?6:-6):(s.a.y+s.b.y)/2;mt(s)&&(c=Math.max(s.a.x+s.a.w/2,s.b.x+s.b.w/2)+36+a/2,d=(s.a.y+s.b.y)/2),s.lane!==void 0&&(d=s.lane),s.down&&(c=(s.a.x+s.b.x)/2,d=(s.a.y+s.b.y)/2);let p=!1;if(!s.thin){for(const k of[0,14,-14,26,-26])if(!e([c-a/2,d+k-8,c+a/2,d+k+8])){d+=k,p=!0;break}p&&u.push([c-a/2,d-8,c+a/2,d+8])}s.lx=[c-a/2,d-8,c+a/2,d+8];const f=A(\\"g\\",{class:`el${p?\\" named\\":\\"\\"}${s.st?` s${\\"+-~\\".indexOf(s.st)}`:\\"\\"}`},i);A(\\"rect\\",{x:c-a/2,y:d-8,width:a,height:16,rx:4},f),A(\\"text\\",{x:c,y:d+4,\\"text-anchor\\":\\"middle\\"},f).textContent=r,s.lab=f}const m=A(\\"g\\",{class:\\"nodes\\"},L);for(const s of b.nodes){const r=A(\\"g\\",{class:`n k-${s.kind}${st(s)?\\" open\\":\\"\\"}${s.end?\\" end\\":\\"\\"}${s.first?\\" first\\":\\"\\"}${kt(s)}`,transform:`translate(${s.x-s.w/2} ${s.y-s.h/2})`,\\"data-box\\":s.label},m);(s.kind===\\"grp\\"||s.kind===\\"part\\"&&s.ref.sub)&&A(\\"rect\\",{class:\\"stack\\",x:4,y:4,width:s.w,height:s.h,rx:7},r),A(\\"rect\\",{width:s.w,height:s.h,rx:s.kind===\\"state\\"?s.h/2:7},r),s.end&&A(\\"rect\\",{class:\\"in\\",x:3,y:3,width:s.w-6,height:s.h-6,rx:(s.h-6)/2},r),A(\\"text\\",{class:\\"lbl\\",x:s.w/2,y:s.sub?s.hb/2-2:s.hb/2+4,\\"text-anchor\\":\\"middle\\"},r).textContent=s.label,s.sub&&(A(\\"text\\",{class:\\"sub\\",x:s.w/2,y:s.hb/2+13,\\"text-anchor\\":\\"middle\\"},r).textContent=s.sub),st(s)&&A(\\"path\\",{class:\\"chev\\",d:`M${s.w-13} ${s.hb/2-4}l4 4l-4 4`},r),s.mp.forEach((c,d)=>{const p=re(c),f=A(\\"g\\",{class:`mp${s.mm?\\" go\\":\\"\\"}${s.mc[d]?` s${\\"+-~\\".indexOf(s.mc[d])}`:\\"\\"}`,transform:`translate(${(s.w-p)/2} ${s.hb-4+d*19})`,\\"data-pill\\":c},r);A(\\"rect\\",{width:p,height:15,rx:7.5},f),A(\\"circle\\",{cx:9,cy:7.5,r:2.5},f),A(\\"text\\",{x:p/2+4,y:11,\\"text-anchor\\":\\"middle\\"},f).textContent=c,s.mm&&(f._m=s.mm[d])});const a=y>=0&&/ s\\\\d/.test(kt(s))&&_t(s);if(a){const c=lt[\\"+-~\\".indexOf(a)],d=A(\\"g\\",{class:\\"tag\\",transform:\\"translate(0 -16)\\"},r);A(\\"rect\\",{width:c.length*6.2+12,height:13,rx:3},d),A(\\"text\\",{x:6,y:10},d).textContent=c}s.el=r,r._n=s}P()}function P(){$&&(S=null);const t=new Set,n=!!$||!!S;if($){t.add($);for(const l of b.edges)(l.a===$||l.b===$)&&t.add(l.a).add(l.b)}S&&t.add(S.a).add(S.b);for(const l of b.nodes)l.el.classList.toggle(\\"dim\\",n&&!t.has(l)&&!($&&b.frame&&l.inFrame&&$.kind===\\"ext\\"));for(const l of b.nodes)l.el.classList.toggle(\\"sel\\",l===$);for(const l of b.edges){if(!l.el)continue;const i=S?l===S:$&&(l.a===$||l.b===$);l.el.classList.toggle(\\"lit\\",!!i),l.el.classList.toggle(\\"dim\\",n&&!i),l.lab&&l.lab.classList.toggle(\\"show\\",!!i||!n&&l.lab.classList.contains(\\"named\\"))}for(const l of L.querySelectorAll(\\".edges path\\"))l._n&&l.classList.toggle(\\"lit\\",l._n===$);const o=S?`${S.a.label} → ${S.b.label}${S.label?`: ${S.label}`:\\"\\"} · ${lt[\\"+-~\\".indexOf(S.st)]}`:Xe($);Gt.textContent=o,Me.hidden=!($&&st($)),$&&(B<0||H[B].n!==$)&&(B=H.findIndex(l=>l.n===$&&!l.e)),n||(B=-1),de(),z&&window.inf?.expand?.(K,we())}const Dt=t=>`${C(t)} file${t===1?\\"\\":\\"s\\"}`,Ot=t=>t&&t.files!==void 0?` · ${Dt(t.files)}${t.lines!==void 0?` · ${C(t.lines)} lines`:\\"\\"}`:\\"\\",he=t=>y>=0&&t&&t[0]+t[1]+t[2]?` · ${Dt(t[0])} added, ${C(t[1])} removed, ${C(t[2])} changed`:\\"\\",Qe=t=>{if(y<0||!t.known||!t.cs)return\\"\\";const n=(l,i,u)=>lt.map((e,m)=>l[m]&&`${C(l[m])} ${l[m]===1?i:u} ${e}`).filter(Boolean),o=[...n(t.cs[0],\\"state\\",\\"states\\"),...n(t.cs[1],\\"move\\",\\"moves\\")];return` · ${o.length?o.join(\\", \\"):\\"unchanged\\"}`};function Xe(t){const n=b.busy?\\" · strongest links shown, click a box for all of them\\":\\"\\";if(!t){const e=b.ref;if(e.kind===\\"mach\\"){const s=[...new Set(e.tr.map(r=>r[3]).filter(Boolean))];return`${e.states.length} states, ${e.tr.length} moves${e.about?` · ${e.about}`:\\"\\"}${s.length?` · moved by ${s.join(\\", \\")}`:\\"\\"}`}if(e.kind===\\"grp\\"){const s=nt(e);return`${e.why?`${e.why} · `:\\"\\"}${s.length===1?\\"1 part\\":`${s.length} parts`}${Ot(ee(s))}${n}`}if(e.kind===\\"part\\")return`${e.path}${e.about?`: ${e.about}`:\\"\\"}${Ot(e)}`;const m=e.parts;return`${m.length===1?\\"1 part\\":`${m.length} parts`}${e.groups.length?` in ${e.groups.length} groups`:\\"\\"}${Ot(e.part||ee(m))}${n}`}const o=b.edges.filter(e=>e.a===t&&e.b!==t),l=b.edges.filter(e=>e.b===t&&e.a!==t),i=t.ref;let u=t.label;t.kind===\\"file\\"&&i?u+=`: ${i.st===\\"~\\"?`${C(i.add)} lines added and ${C(i.del)} removed`:i.st===\\"+\\"?`added, ${C(i.add)} lines`:`removed, ${C(i.del)} lines`}`:t.kind===\\"file\\"?u+=\\": not changed\\":t.kind===\\"state\\"?u+=`: ${o.length===1?\\"1 way out\\":`${o.length} ways out`}, ${l.length===1?\\"1 way in\\":`${l.length} ways in`}`:t.kind===\\"mach\\"?u+=`: ${i.states.join(\\", \\")}${Qe(i)}`:i&&i.kind===\\"grp\\"?u+=`: ${i.why?`${i.why} · `:\\"\\"}${nt(i).map(e=>e.name).join(\\", \\")}${he(ae(i))}`:i&&(i.kind===\\"part\\"||i.kind===\\"out\\")&&(u+=`${i.about?`: ${i.about}`:\\"\\"}${i.kind===\\"part\\"?`${Ot(i)}${i.gone?\\" · removed\\":he(i.ch)}`:i.st===\\"+\\"?\\" · added\\":i.st===\\"-\\"?\\" · removed\\":\\"\\"}`),t.mach&&t.mach.length&&(u+=` · holds ${t.mach.map(e=>e.name).join(\\", \\")}`);for(const e of b.edges)if(e.mv&&(e.a===t||e.b===t))for(const[m,s]of e.mv)u+=` · ${e.a.label} moves ${m.name}: ${s.map(r=>m.tr[r][2]).join(\\", \\")}`;if(t.kind!==\\"state\\"&&t.kind!==\\"file\\"){const e=[...o.map(m=>m.n===1&&m.why&&`uses ${m.b.label} for ${m.why}`),...l.map(m=>m.n===1&&m.why&&`${m.a.label} uses it for ${m.why}`)].filter(Boolean);(o.length||l.length)&&(u+=` · uses ${o.length}, used by ${l.length} here${e.length?` (${e.slice(0,4).join(\\"; \\")})`:\\"\\"}`)}return st(t)&&(u+=\\" · Enter to go in\\"),u}const Et=t=>t.kind===\\"lvl\\"&&t.part?t.part.name:t.name;function Ue(){Jt.textContent=\\"\\";const t=D(\\"span\\",\\"\\",Jt);F.forEach((n,o)=>{o&&t.append(\\" › \\");const l=D(\\"button\\",Et(n),t);o===F.length-1&&l.setAttribute(\\"aria-current\\",\\"true\\"),l.onclick=()=>q(F.slice(0,o+1))})}const D=(t,n,o)=>{const l=document.createElement(t);return n&&(l.textContent=n),o.append(l),l};let H=[],B=-1,S=null;function qe(){if(gt.textContent=\\"\\",gt.hidden=y<0,H=[],B=-1,S=null,y<0)return;const t=[0,0,0];let n=0,o=0;for(const[,s,r,a]of X[y].files||[])\\"+-~\\".includes(s)&&(t[\\"+-~\\".indexOf(s)]++,n+=r||0,o+=a||0);D(\\"p\\",`${X[y].label}: ${Dt(t[0])} added, ${C(t[1])} removed, ${C(t[2])} changed · ${C(n)} lines added, ${C(o)} removed`,gt);const l=D(\\"div\\",\\"\\",gt),i=b.frame,u=i&&b.ref.kind===\\"part\\"?b.ref.name:\\"\\",e=[...b.edges.filter(s=>s.st&&!s.mv),...u?[...i.ins.map(([s,r])=>({a:s,b:{label:u},st:r})),...i.outs.map(([s,r])=>({a:{label:u},b:s,st:r}))]:[]],m=s=>b.ref.kind!==\\"mach\\"||s.kind===\\"state\\";[\\"Added\\",\\"Removed\\",\\"Changed\\"].forEach((s,r)=>{const a=b.nodes.filter(h=>m(h)&&/ s\\\\d/.test(kt(h))&&_t(h)===\\"+-~\\"[r]).map(h=>({label:h.label,n:h,s:r})),c=e.filter(h=>h.st===\\"+-~\\"[r]).map(h=>({label:`${h.a.label} → ${h.b.label}`,n:h.a.x===void 0?h.b:h.a,e:h.el?h:null,s:r})),d=D(\\"div\\",\\"\\",l);d.className=`s${r}`;const[p,f,k,M]=b.ref.kind===\\"mach\\"?[\\"state\\",\\"states\\",\\"move\\",\\"moves\\"]:[\\"box\\",\\"boxes\\",\\"link\\",\\"links\\"];D(\\"h4\\",`${s} here: ${a.length||c.length?[a.length&&`${C(a.length)} ${a.length===1?p:f}`,c.length&&`${C(c.length)} ${c.length===1?k:M}`].filter(Boolean).join(\\", \\"):\\"none\\"}`,d);for(const h of[...a,...c]){const g=H.push(h)-1,x=D(\\"button\\",h.label,d);x.onclick=()=>ot(g)}})}function de(){if(ve.hidden=y<0,y<0)return;if(at.textContent=\\"\\",B>=0||!H.length){at.textContent=H.length?`${B+1} of ${H.length}`:\\"no changes here\\";return}const t=[0,0,0];for(const n of H)t[n.s]++;t.forEach((n,o)=>{n&&(at.childNodes.length&&at.append(\\" · \\"),D(\\"b\\",`${C(n)} ${lt[o]}`,at).className=`s${o}`)})}function ot(t){if(!H.length)return;B=(t+H.length)%H.length;const n=H[B];S=n.e,$=S?null:n.n,P(),Rt(S?S.el:$&&$.el)}function ue(){let t=1/0,n=1/0,o=-1/0,l=-1/0;const i=(e,m,s,r)=>{t=Math.min(t,e),n=Math.min(n,m),o=Math.max(o,s),l=Math.max(l,r)};for(const e of b.nodes)i(e.x-e.w/2,e.y-e.h/2-18,e.x+e.w/2,e.y+e.h/2);b.frame&&i(b.frame.x,b.frame.y,b.frame.x+b.frame.w,b.frame.y+b.frame.h);const u=e=>!(b.busy&&e.el&&e.el.classList.contains(\\"thin\\"));for(const e of b.edges)e.lx&&e.lab&&e.lab.classList.contains(\\"named\\")&&i(...e.lx);for(const e of b.edges)e.lane!==void 0&&u(e)&&i(e.a.x,e.lane-4,e.b.x,e.lane+4);for(const e of b.edges)mt(e)&&!e.down&&u(e)&&i(e.a.x,Math.min(e.a.y,e.b.y),Math.max(e.a.x+e.a.w/2,e.b.x+e.b.w/2)+40,Math.max(e.a.y,e.b.y));for(const e of b.edges)e.back&&!mt(e)&&u(e)&&i(Math.min(e.a.x,e.b.x),Mt(e)-8,Math.max(e.a.x,e.b.x),Mt(e)+8);return[t,n,o,l]}function Ct(){const[t,n,o,l]=ue();if(tt&&!z){const u=Math.min(1.25,(U()-32)/(o-t));O.style.height=`${Math.max(150,Math.min(290,(l-n)*u+64))}px`}const i=Math.min(1.25,(U()-40)/(o-t),(Z()-40)/(l-n));v.k=i,v.x=(t+o)/2-U()/i/2,v.y=(n+l)/2-Z()/i/2,ut()}function pt(t,n,o){const l=Math.max(.15,Math.min(4,v.k*t)),i=v.x+(n??U()/2)/v.k,u=v.y+(o??Z()/2)/v.k;v.k=l,v.x=i-(n??U()/2)/l,v.y=u-(o??Z()/2)/l,ut()}function Ge(t){b=Ne(t),We(b),b.frame?De(b):_e(b),$=null,Ye(),Ct(),Ue(),qe(),de()}function q(t,n){if(F=t,L.style.transition=\\"\\",Ge(t[t.length-1]),n){const o=b.nodes.find(l=>l.ref===n||l.ref&&l.ref.sub===n);o&&($=o,P())}Ee||(L.style.opacity=0,requestAnimationFrame(()=>{L.style.transition=\\"opacity var(--dur-med, 180ms)\\",L.style.opacity=1}))}const me=t=>t.g&&t.lvl.groups.length?[...I(t.lvl),t.g]:I(t.lvl);function I(t){return t.kind===\\"lvl\\"?t.part?[...me(t.part),t]:[t]:t.kind===\\"grp\\"?[...I(t.lvl),t]:t.kind===\\"part\\"?[...me(t),t]:t.kind===\\"mach\\"?t.holder?[...I(t.holder.sub||t.holder),t]:[...I(t.lvl),t]:[Q]}function At(t){if(!t||!st(t))return;const n=t.ref;if(t.kind===\\"ext\\"||t.kind===\\"state\\"){q(I(n.kind===\\"grp\\"?n:xt(n)));return}q([...F,xt(n)])}function pe(){F.length>1&&q(F.slice(0,-1),F[F.length-1])}const ge=t=>{for(let n=t.target;n&&n!==O;n=n.parentNode)if(n._n)return n._n;return null},Je=t=>{for(let n=t.target;n&&n!==O;n=n.parentNode)if(n._m)return n._m;return null};let N=null,Ht=null,St=!1;O.addEventListener(\\"pointerdown\\",t=>{if(t.button)return;if(N?.finger&&t.pointerType===\\"touch\\"){N=null;return}Ht=ge(t);const n=t.pointerType===\\"touch\\";n||O.focus({preventScroll:!0}),N={x:t.clientX,y:t.clientY,cx:v.x,cy:v.y,moved:!1,finger:n,n:Ht,m:Je(t)},n||O.setPointerCapture(t.pointerId)}),O.addEventListener(\\"pointermove\\",t=>{if(!N)return;const n=t.clientX-N.x,o=t.clientY-N.y;Math.abs(n)+Math.abs(o)>(N.finger?8:3)&&(N.moved=!0),!(!N.moved||N.finger&&!z)&&(v.x=N.cx-n/v.k,v.y=N.cy-o/v.k,ut())}),O.addEventListener(\\"pointercancel\\",()=>{N=null}),O.addEventListener(\\"pointerup\\",()=>{const t=N;N=null,!(!t||t.moved)&&(St=t.finger&&!z,!St&&(t.m?q(I(t.m)):t.finger&&t.n&&t.n===$&&st(t.n)?At(t.n):($=t.n,P())))}),O.addEventListener(\\"click\\",t=>{t.preventDefault(),St&&!z&&Lt(),St=!1}),O.addEventListener(\\"dblclick\\",t=>{tt||At(ge(t)||Ht)}),O.addEventListener(\\"wheel\\",t=>{if(!t.ctrlKey&&!t.metaKey&&!z)return;if(t.preventDefault(),!t.ctrlKey&&!t.metaKey)return v.x+=t.deltaX/v.k,v.y+=t.deltaY/v.k,ut();const n=O.getBoundingClientRect();pt(Math.exp(-t.deltaY*(t.ctrlKey?.01:.002)),t.clientX-n.left,t.clientY-n.top)},{passive:!1});function Rt(t){if(!t||tt&&!z)return;const n=t._n,o=n?{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h}:t.getBBox(),l=()=>U()/v.k,i=()=>Z()/v.k,u=o.x+o.width,e=o.y+o.height;v.k>=.6&&o.x>=v.x&&u<=v.x+l()&&o.y>=v.y&&e<=v.y+i()||(v.k<.6&&(v.k=Math.min(1,(U()-40)/o.width,(Z()-40)/o.height)),v.x=o.x+o.width/2-l()/2,v.y=o.y+o.height/2-i()/2,ut())}const Ze=(t,n)=>{const o=b.nodes;if(!$){$=[...o].sort((u,e)=>u.x-e.x||u.y-e.y)[0]||null;return}let l=null,i=1/0;for(const u of o){if(u===$)continue;const e=u.x-$.x,m=u.y-$.y,s=e*t+m*n;if(s<=1)continue;const r=s+2.5*Math.abs(e*n-m*t);r<i&&(i=r,l=u)}l&&($=l)};function Pe(){const[t,n,o,l]=ue(),i=[O.getAttribute(\\"viewBox\\"),O.getAttribute(\\"aria-label\\")];O.setAttribute(\\"viewBox\\",`${t-24} ${n-24} ${o-t+48} ${l-n+48}`),O.setAttribute(\\"aria-label\\",`${F.map(Et).join(\\" › \\")}${y>=0?`, with ${X[y].label}`:\\"\\"}: ${Gt.textContent}`),window.inf?.picture?.(O),O.setAttribute(\\"viewBox\\",i[0]),O.setAttribute(\\"aria-label\\",i[1])}function Lt(){z||(tt||Oe.focus({preventScroll:!0}),window.inf?.expand?.(K,we())||Pe())}O.addEventListener(\\"keydown\\",t=>{const n=t.key;if(t.metaKey||t.ctrlKey||t.altKey||z&&n===\\"Escape\\")return;const o={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(o[n])Ze(...o[n]),P(),$&&Rt($.el);else if(n===\\"Enter\\")At($);else if(n===\\"Escape\\"||n===\\"Backspace\\"){if(!$&&!S&&F.length<2)return;$||S?($=null,S=null,P()):pe()}else if(n===\\"+\\"||n===\\"=\\")pt(1.25);else if(n===\\"-\\")pt(.8);else if(n===\\"0\\")Ct();else if((n===\\"f\\"||n===\\"F\\")&&!z)Lt();else if(n===\\"]\\"&&y>=0)ot(B+1);else if(n===\\"[\\"&&y>=0)ot(B<0?-1:B-1);else return;t.preventDefault()});const G=(t,n)=>{j(t).onclick=n};G(\\"[data-up]\\",pe),G(\\"[data-fit]\\",Ct),G(\\"[data-zo]\\",()=>pt(.8)),G(\\"[data-zi]\\",()=>pt(1.25)),G(\\"[data-fs]\\",Lt),G(\\"[data-open]\\",()=>At($)),G(\\"[data-next]\\",()=>ot(B+1)),G(\\"[data-prev]\\",()=>ot(B<0?-1:B-1)),G(\\"[data-more]\\",()=>{It.hidden=!It.hidden,xe.setAttribute(\\"aria-expanded\\",String(!It.hidden))}),j(\\"[data-keys]\\").textContent=tt?\\"\\":`Click or arrows choose · Enter goes in · ${z?\\"Backspace up · [ ] step through changes · scroll moves · ⌘-scroll zooms · Esc closes\\":\\"Esc back · [ ] step through changes · ⌘-scroll zooms · F full screen\\"}`;const Yt=()=>{let t=null;const n=i=>{if(!t)t=i;else{let u=0;for(;u<t.length&&t[u]===i[u];)u++;t=t.slice(0,u)}},o=[],l=i=>{o.push(i);for(const u of i.parts)u.sub&&l(u.sub)};l(Q);for(const i of ct)i.fl.length&&n(I(i.sub||i));for(const i of o){for(const u of i.gp)n(u.g?I(u.g):I(i));for(const u of[...i.links.filter(e=>e.st&&e.st!==\\"=\\"),...i.gl])n(u.a.g&&u.a.g===u.b.g?I(u.a.g):I(i));for(const u of i.gm)n(I(u))}for(const i of rt)i.st&&n(I(i));return t&&t.length?t:[Q]},Qt=j(\\"[data-cmps]\\"),Ve=[...X.keys()].map(t=>{const n=X[t].label||`Comparison ${t+1}`,o=D(\\"button\\",n,Qt);return o.setAttribute(\\"aria-pressed\\",\\"false\\"),o.onclick=()=>tn(y===t?-1:t),o}),Xt=()=>{for(const[t,n]of Ve.entries())n.setAttribute(\\"aria-pressed\\",String(t===y))};Qt.hidden=!X.length;function tn(t){if($t(t),Xt(),y>=0)return q(Yt());const n=l=>l.gone||l.kind===\\"part\\"&&!Ft(l);let o=F;for(;o.length>1&&n(o[o.length-1]);)o=o.slice(0,-1);q(o)}let Ut=0,be=0;new ResizeObserver(()=>{if(K.clientWidth===Ut&&(!z||K.clientHeight===be))return;Ut=K.clientWidth,be=K.clientHeight;const t=Ut<560;K.classList.toggle(\\"narrow\\",t),j(t?\\"[data-mcmp]\\":\\".bar\\").insertBefore(Qt,t?null:j(\\".zoom\\")),b&&Ct()}).observe(K);const Y=it.open||{},V=[...Zt];Number.isInteger(Y.changes)&&X[Y.changes]&&($t(Y.changes),Xt());function $e(t){const n=t.gm.find(l=>l.name===Y.at);if(n)return n;const o=t.gp.find(l=>l.path===Y.at);if(o)return o.g||t;for(const l of t.parts){const i=l.sub&&$e(l.sub);if(i)return i}return null}const qt=Y.at===void 0?null:Y.at===\\"\\"?Q:J[Y.at]?xt(J[Y.at]):ft[Y.at]||y>=0&&$e(Q)||null;if(Y.at!==void 0&&!qt&&V.push(`\\"open\\" names ${Y.at}, which is not a part\'s folder or a machine on the map.`),V.length){Bt.hidden=!1,D(\\"p\\",V.length===1?\\"This map has a problem to fix in its map files:\\":`This map has ${V.length} problems to fix in its map files:`,Bt);const t=D(\\"ul\\",\\"\\",Bt);for(const n of V.slice(0,8))D(\\"li\\",n,t);V.length>8&&D(\\"li\\",`and ${V.length-8} more`,t)}function ye(t){return t.kind===\\"lvl\\"?`L:${t.folder}`:t.kind===\\"grp\\"?`G:${t.lvl.folder}/${t.name}`:t.kind===\\"part\\"?`P:${t.path}`:`M:${t.name}`}function en(t){const n=o=>[o,...o.groups,...yt(o),...o.machs,...y<0?[]:o.gm].find(l=>ye(l)===t)||o.parts.reduce((l,i)=>l||i.sub&&n(i.sub),null);return typeof t==\\"string\\"?n(Q):null}function we(){return{place:F.map(ye),changes:y,chosen:$?$.key:null,step:B}}function ke(t){if(!t||typeof t!=\\"object\\")return;const n=Number.isInteger(t.changes)&&X[t.changes]?t.changes:-1;n!==y&&($t(n),Xt());const o=Array.isArray(t.place)?t.place.map(en):[],l=o.filter(Boolean).pop();q(o.length&&o.every(Boolean)?o:l?I(l):y>=0?Yt():[Q]),Number.isInteger(t.step)&&t.step>=0&&H[t.step]?ot(t.step):($=b.nodes.find(i=>i.key===t.chosen)||null,P(),$&&Rt($.el))}if(K.addEventListener(\\"inf-expanded\\",t=>ke(t.detail)),z){ke(Tt);const t=()=>document.activeElement===document.body&&O.focus({preventScroll:!0});t(),window.addEventListener(\\"focus\\",t)}else q(qt?I(qt):y>=0?Yt():[Q])})();"}');
-  const stage = /* @__PURE__ */ JSON.parse('{"style":"[data-inf-stage]{position:relative;pointer-events:none}[data-inf-stage] canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}","script":"(function(){\\"use strict\\";const W={yellow:\\"#ffc83d\\",red:\\"#ff7a6a\\",blue:\\"#7fb0ff\\",green:\\"#5fd6b0\\",pink:\\"#ff9dab\\",cream:\\"#fff1d6\\",brown:\\"#e08a4a\\",dark:\\"#241019\\",dim:\\"#6d5a78\\"},j=4.8/3,v={x:.2733,y:.2397,width:.4534,height:.5039},P=e=>e===\\"work\\"?\\"#3a1420\\":\\"#241019\\",S={columns:32,rows:22},w=(e,t,A,n=5)=>{for(const l of[7,19])e(l+t,n+(6-A)/2,5,A,\\"cream\\")},g=e=>{e(12,14,1,1,\\"yellow\\"),e(19,14,1,1,\\"yellow\\"),e(13,15,6,1,\\"yellow\\")};function T(e,t,A,n,l){const c=!l&&A%4.6>4.45;switch(t){case\\"ask\\":e(13,3,6,2,\\"yellow\\"),e(18,5,2,4,\\"yellow\\"),e(12,4,2,2,\\"yellow\\"),e(15,9,3,2,\\"yellow\\"),e(15,11,2,3,\\"yellow\\"),e(15,16,2,2,\\"yellow\\");return;case\\"yes\\":for(let r=0;r<14;r++)e(8+r,r<5?10+r:18-r,2,3,\\"green\\");return;case\\"star\\":for(const r of[7,20])e(r+2,4,1,7,\\"yellow\\"),e(r-1,7,7,1,\\"yellow\\"),e(r+1,6,3,3,\\"yellow\\");e(12,14,8,1,\\"cream\\"),e(12,15,8,2,\\"pink\\");return;case\\"work\\":w(e,n,c?1:6),e(6,16,20,2,\\"dim\\"),e(6,16,l?12:Math.floor(A*7)%20+1,2,\\"yellow\\");return;case\\"listen\\":w(e,n,8),e(14,15,4,2,\\"yellow\\");return;case\\"think\\":w(e,2,c?1:5,3);for(let r=0;r<3;r++)e(11+r*4,15,2,2,l||Math.floor(A*3)%3===r?\\"yellow\\":\\"dim\\");return;case\\"oops\\":for(const r of[7,19])for(let f=0;f<5;f++)e(r+f,5+f,1,1,\\"cream\\"),e(r+4-f,5+f,1,1,\\"cream\\");e(12,15,8,1,\\"yellow\\");return;case\\"wink\\":e(7,5,5,6,\\"cream\\"),e(19,8,5,1,\\"cream\\"),g(e);return;case\\"hello\\":for(const r of[7,19])e(r,8,1,2,\\"cream\\"),e(r+1,7,3,1,\\"cream\\"),e(r+4,8,1,2,\\"cream\\");e(12,13,8,1,\\"yellow\\"),e(13,14,6,2,\\"yellow\\");return;case\\"rest\\":w(e,n,c?1:6),g(e)}}const I=\\"data:image/webp;base64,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\\",M=\\"data:image/webp;base64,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\\";function k(e,t,A,n,l){return(c,r,f,o,a)=>{e.fillStyle=W[a],e.fillRect(t+c*n,A+r*l,f*n+.4,o*l+.4)}}const N={columns:14,rows:11},C={art(e,t){const A=Math.floor(t*5)%4;e(0,9,14,2,\\"green\\"),e(5,1,4,3,\\"yellow\\"),e(6,2,1,1,\\"dark\\"),e(8,2,1,1,\\"dark\\"),e(5,4,4,3,\\"red\\"),e(A%2?4:5,7,2,2,\\"blue\\"),e(A%2?8:7,7,2,2,\\"blue\\"),e(13-Math.floor(t*5)%14,8,1,1,\\"cream\\")},story(e,t){const A=Math.floor(t*6)%30;for(let n=0;n<4;n++){const l=Math.max(0,Math.min(n%2?7:10,A-n*8));l>0&&e(2,1+n*2.5,l,1,\\"cream\\")}},levels(e,t){const A=Math.floor(t*2)%6;e(0,9,14,2,\\"green\\"),[7,5,3,5].forEach((n,l)=>{l<A&&e(1+l*3,n,3,9-n,\\"brown\\")}),A>4&&(e(11,1,1,4,\\"cream\\"),e(12,1,2,2,\\"red\\"))},sound(e,t){for(let A=0;A<7;A++){const n=2+Math.round((Math.sin(t*6+A*1.3)*.5+.5)*7);e(A*2,10-n,1.4,n,A%2?\\"blue\\":\\"yellow\\")}},code(e,t){const A=Math.floor(t*4);for(let n=0;n<5;n++){const l=(n*7+A)%5;e(1+n%3,1+n*2,3+n*5%4,1,\\"pink\\"),l&&e(6+n%3,1+n*2,2+n*3%4,1,\\"green\\")}},design(e,t){for(let A=0;A<3;A++){const n=2+A*4,l=2+Math.round((Math.sin(t*1.5+A*1.6)*.5+.5)*6);e(n+.6,1,.8,9,\\"dim\\"),e(n,l,2,1.6,A===1?\\"red\\":\\"yellow\\")}},animation(e,t){e(0,10,14,1,\\"green\\");for(let A=0;A<4;A++){const n=(t*.7+A*.13)%1,l=1+n*10,c=8-Math.abs(Math.sin(n*Math.PI*2))*7;e(l,c,A===3?2.4:1.4,A===3?2.4:1.4,A===3?\\"yellow\\":\\"dim\\")}},ui(e,t){e(1,1,8,1.6,\\"dim\\"),e(1,1,3+Math.floor(t*3)%6,1.6,\\"red\\"),e(11,1,2,1.6,\\"yellow\\"),e(3,4.4,8,2,\\"blue\\"),e(3,7.6,8,2,\\"dim\\")},release(e){e(2,4,10,6,\\"brown\\"),e(6,4,2,6,\\"yellow\\"),e(5,1.6,1.6,2.4,\\"red\\"),e(7.4,1.6,1.6,2.4,\\"red\\")},tests(e,t){const A=Math.floor(t*2)%5;for(let n=0;n<4;n++)e(2,1+n*2.5,1.6,1.6,n<A?\\"green\\":\\"dim\\"),e(5,1.3+n*2.5,7-n%2*2,1,n<A?\\"cream\\":\\"dim\\")}},L=[[3,5],[4,6],[5,7],[6,6],[7,5],[8,4],[9,3],[10,2]],H=2.4;function U(e,t,A,n){switch(t){case\\"asking\\":e(5,1,4,1.5,\\"yellow\\"),e(8,2,1.6,3,\\"yellow\\"),e(6.4,4.5,2,1.5,\\"yellow\\"),e(6.4,6,1.6,1.5,\\"yellow\\"),e(6.4,8.4,1.6,1.6,\\"yellow\\");return;case\\"finished\\":for(const[l,c]of L)e(l,c,1.4,2.4,\\"green\\");return;case\\"checking\\":e(4,1,5,1,\\"green\\"),e(4,6,5,1,\\"green\\"),e(3,2,1,4,\\"green\\"),e(9,2,1,4,\\"green\\"),e(9,7,1.5,1.5,\\"green\\"),e(10.4,8.4,1.6,1.6,\\"green\\");return;case\\"waiting\\":for(let l=0;l<3;l++)e(2+l*4,4.5,2,2,Math.floor(n*2)%3===l?\\"blue\\":\\"dim\\");return;case\\"resting\\":C[A](e,H);return;case\\"working\\":C[A](e,n)}}function X(e,t,A,n){const l=A/j;e.drawImage(t,0,0,A,l);const c=v.x*A,r=v.y*l,f=v.width*A/S.columns,o=v.height*l/S.rows;e.fillStyle=P(n.face),e.fillRect(c,r,v.width*A,v.height*l);const a=k(e,c,r,f,o);T(a,n.face,n.t,n.look,n.still);for(let i=0;i<n.stars;i++)a(2.6+i*3.4,19,1,3,\\"yellow\\"),a(1.6+i*3.4,20,3,1,\\"yellow\\")}const x=4,y={x:.2444,y:.412,width:.5056,height:.3056};function F(e,t,A,n){const{x:l,y:c,width:r,height:f}=A;if(t){const u=t.naturalWidth/x;e.drawImage(t,n.shell*u,0,u,t.naturalHeight,l-r/2,c-f/2,r,f)}const o=l+(y.x-.5)*r,a=c+(y.y-.5)*f,i=y.width*r,s=y.height*f;e.fillStyle=\\"#241019\\",e.fillRect(o,a,i,s);const m=i/(N.columns+2),d=s/(N.rows+3);U(k(e,o+m,a+d,m,d),n.look,n.place,n.t)}function O(){return typeof window>\\"u\\"||typeof window.matchMedia!=\\"function\\"?null:window.matchMedia(\\"(prefers-reduced-motion: reduce)\\")}function q(){return O()?.matches??!1}const h={firstmate:.86,crewmate:.95,console:{width:.54,x:-.21,y:-.06},cartridge:{width:.26,x:.31,y:.12},slot:{width:.32,height:.09,y:.15},lift:.16,sendoffDelayMs:500,travelMs:1100},K=1.8/1.5,J=0;function D(e,t){const A=new Image;return A.addEventListener(\\"load\\",t),A.src=e,A}const p=e=>e.complete&&e.naturalWidth>0;function z(e){const t=document.createElement(\\"canvas\\");return t.setAttribute(\\"aria-hidden\\",\\"true\\"),t.style.width=\\"0px\\",t.style.height=\\"0px\\",e.append(t),(A,n)=>{const l=window.devicePixelRatio||1,c=Math.round(A*l),r=Math.round(n*l);(t.width!==c||t.height!==r)&&(t.width=c,t.height=r),t.style.width!==`${A}px`&&(t.style.width=`${A}px`),t.style.height!==`${n}px`&&(t.style.height=`${n}px`);const f=t.getContext(\\"2d\\");return f?.setTransform(l,0,0,l,0,0),f?.clearRect(0,0,A,n),f?.translate(A/2,n/2),f}}function Z(e,t,A,n){p(t.console)&&(e.save(),e.translate(A.x-A.width/2,A.y-A.width/j/2),X(e,t.console,A.width,{face:n.face,t:n.now/1e3,look:n.look,stars:0,still:n.still}),e.restore())}function V(e,t,A,n){p(t.shells)&&F(e,t.shells,{...A,height:A.width*K},{shell:J,look:\\"working\\",place:\\"art\\",t:n/1e3})}function Q(e,t){const A=z(e);return{host:e,draw(n,l){const c=e.clientWidth,r=A(c,c);if(!r)return;const f={x:0,y:0,width:c*h.firstmate};Z(r,t,f,{face:\\"rest\\",now:n,look:0,still:l})}}}function Y(e,t){const A=z(e);return{host:e,draw(n,l){const c=e.clientWidth,r=A(c,Math.ceil(c*K));r&&V(r,t,{x:0,y:0,width:c*h.crewmate},l?0:n)}}}function E(e){const{console:t,cartridge:A,lift:n}=h,l=e*e*(3-2*e);return{x:t.x+(A.x-t.x)*l,y:t.y+(A.y-t.y)*l-n*Math.sin(Math.PI*l)}}function B(e,t){const A=z(e);let n=Number.NaN;return{host:e,draw(l,c){const r=e.clientWidth,f=A(r,e.clientHeight);if(!f)return;Number.isNaN(n)&&(n=l+h.sendoffDelayMs);const o=c?1:Math.max(0,Math.min(1,(l-n)/h.travelMs)),{slot:a,cartridge:i}=h,s=E(o),m=o<1||c?0:l,d={x:s.x*r,y:s.y*r,width:i.width*r},u=(R,$,ee,Ae)=>{f.fillStyle=Ae,f.fillRect((i.x-a.width/2+R)*r,$*r,(a.width-2*R)*r,ee*r)};u(0,a.y-.025,.05,\\"#2b2530\\"),o>0&&o<.35&&V(f,t,d,m);const b=h.console;Z(f,t,{x:b.x*r,y:b.y*r,width:b.width*r},{face:\\"rest\\",now:l,look:o>0?2:0,still:c}),o>=.35&&V(f,t,d,m),u(0,a.y,a.height,\\"#4b4152\\"),u(0,a.y,.012,\\"#6d5f76\\")}}}function G(e){return e.offsetParent!==null&&getComputedStyle(e).visibility!==\\"hidden\\"}function _(e=document){const t=[...e.querySelectorAll(\\"[data-inf-stage]\\")];if(!t.length)return;for(const o of e.querySelectorAll(\\"[data-inf-stage-still]\\"))o.style.display=\\"none\\";const A=[],n={console:D(I,()=>f()),shells:D(M,()=>f())};for(const o of t){o.hidden=!1;const a=o.dataset.infStage;a===\\"firstmate\\"?A.push(Q(o,n)):a===\\"crewmate\\"?A.push(Y(o,n)):a===\\"sendoff\\"&&A.push(B(o,n))}const l=new Set(A.map(o=>o.host));let c=0;const r=()=>{if(c=0,q())return;const o=performance.now();for(const a of A)l.has(a.host)&&G(a.host)&&a.draw(o,!1);l.size&&(c=requestAnimationFrame(r))},f=()=>{if(q()){cancelAnimationFrame(c),c=0;const o=performance.now();for(const a of A)a.draw(o,!0)}else!c&&l.size&&(c=requestAnimationFrame(r))};if(typeof IntersectionObserver==\\"function\\"){const o=new IntersectionObserver(a=>{for(const i of a){const s=i.target;i.isIntersecting?l.add(s):l.delete(s)}f()});for(const a of A)o.observe(a.host)}typeof ResizeObserver==\\"function\\"&&new ResizeObserver(()=>{q()&&f()}).observe(e.body),window.matchMedia?.(\\"(prefers-reduced-motion: reduce)\\").addEventListener?.(\\"change\\",f),f()}_()})();"}');
+  const stage = /* @__PURE__ */ JSON.parse('{"style":"[data-inf-stage]{position:relative;pointer-events:none}[data-inf-stage] canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}","script":"(function(){\\"use strict\\";const g={yellow:\\"#ffc83d\\",red:\\"#ff7a6a\\",blue:\\"#7fb0ff\\",green:\\"#5fd6b0\\",pink:\\"#ff9dab\\",cream:\\"#fff1d6\\",brown:\\"#e08a4a\\",dark:\\"#241019\\",dim:\\"#6d5a78\\"},K=4.8/3,m={x:.2733,y:.2397,width:.4534,height:.5039},x=e=>e===\\"work\\"?\\"#3a1420\\":\\"#241019\\",T={columns:32,rows:22},O=(e,f,n,A=5)=>{for(const l of[7,19])e(l+f,A+(6-n)/2,5,n,\\"cream\\")},p=e=>{e(12,14,1,1,\\"yellow\\"),e(19,14,1,1,\\"yellow\\"),e(13,15,6,1,\\"yellow\\")};function R(e,f,n,A,l){const c=!l&&n%4.6>4.45;switch(f){case\\"ask\\":e(13,3,6,2,\\"yellow\\"),e(18,5,2,4,\\"yellow\\"),e(12,4,2,2,\\"yellow\\"),e(15,9,3,2,\\"yellow\\"),e(15,11,2,3,\\"yellow\\"),e(15,16,2,2,\\"yellow\\");return;case\\"yes\\":for(let t=0;t<14;t++)e(8+t,t<5?10+t:18-t,2,3,\\"green\\");return;case\\"star\\":for(const t of[7,20])e(t+2,4,1,7,\\"yellow\\"),e(t-1,7,7,1,\\"yellow\\"),e(t+1,6,3,3,\\"yellow\\");e(12,14,8,1,\\"cream\\"),e(12,15,8,2,\\"pink\\");return;case\\"work\\":O(e,A,c?1:6),e(6,16,20,2,\\"dim\\"),e(6,16,l?12:Math.floor(n*7)%20+1,2,\\"yellow\\");return;case\\"listen\\":O(e,A,8),e(14,15,4,2,\\"yellow\\");return;case\\"think\\":O(e,2,c?1:5,3);for(let t=0;t<3;t++)e(11+t*4,15,2,2,l||Math.floor(n*3)%3===t?\\"yellow\\":\\"dim\\");return;case\\"oops\\":for(const t of[7,19])for(let s=0;s<5;s++)e(t+s,5+s,1,1,\\"cream\\"),e(t+4-s,5+s,1,1,\\"cream\\");e(12,15,8,1,\\"yellow\\");return;case\\"wink\\":e(7,5,5,6,\\"cream\\"),e(19,8,5,1,\\"cream\\"),p(e);return;case\\"hello\\":for(const t of[7,19])e(t,8,1,2,\\"cream\\"),e(t+1,7,3,1,\\"cream\\"),e(t+4,8,1,2,\\"cream\\");e(12,13,8,1,\\"yellow\\"),e(13,14,6,2,\\"yellow\\");return;case\\"rest\\":O(e,A,c?1:6),p(e)}}const Q=\\"data:image/webp;base64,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\\",W=\\"data:image/webp;base64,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\\";function C(e,f,n,A,l,c=g){return(t,s,o,i,r)=>{e.fillStyle=c[r],e.fillRect(f+t*A,n+s*l,o*A+.4,i*l+.4)}}const U=e=>({...g,yellow:g.cream,red:e,blue:e,green:e,pink:e,brown:e});({...g});const L={columns:14,rows:11},V={art(e,f){const n=Math.floor(f*5)%4;e(0,9,14,2,\\"green\\"),e(5,1,4,3,\\"yellow\\"),e(6,2,1,1,\\"dark\\"),e(8,2,1,1,\\"dark\\"),e(5,4,4,3,\\"red\\"),e(n%2?4:5,7,2,2,\\"blue\\"),e(n%2?8:7,7,2,2,\\"blue\\"),e(13-Math.floor(f*5)%14,8,1,1,\\"cream\\")},story(e,f){const n=Math.floor(f*6)%30;for(let A=0;A<4;A++){const l=Math.max(0,Math.min(A%2?7:10,n-A*8));l>0&&e(2,1+A*2.5,l,1,\\"cream\\")}},levels(e,f){const n=Math.floor(f*2)%6;e(0,9,14,2,\\"green\\"),[7,5,3,5].forEach((A,l)=>{l<n&&e(1+l*3,A,3,9-A,\\"brown\\")}),n>4&&(e(11,1,1,4,\\"cream\\"),e(12,1,2,2,\\"red\\"))},sound(e,f){for(let n=0;n<7;n++){const A=2+Math.round((Math.sin(f*6+n*1.3)*.5+.5)*7);e(n*2,10-A,1.4,A,n%2?\\"blue\\":\\"yellow\\")}},code(e,f){const n=Math.floor(f*4);for(let A=0;A<5;A++){const l=(A*7+n)%5;e(1+A%3,1+A*2,3+A*5%4,1,\\"pink\\"),l&&e(6+A%3,1+A*2,2+A*3%4,1,\\"green\\")}},design(e,f){for(let n=0;n<3;n++){const A=2+n*4,l=2+Math.round((Math.sin(f*1.5+n*1.6)*.5+.5)*6);e(A+.6,1,.8,9,\\"dim\\"),e(A,l,2,1.6,n===1?\\"red\\":\\"yellow\\")}},animation(e,f){e(0,10,14,1,\\"green\\");for(let n=0;n<4;n++){const A=(f*.7+n*.13)%1,l=1+A*10,c=8-Math.abs(Math.sin(A*Math.PI*2))*7;e(l,c,n===3?2.4:1.4,n===3?2.4:1.4,n===3?\\"yellow\\":\\"dim\\")}},ui(e,f){e(1,1,8,1.6,\\"dim\\"),e(1,1,3+Math.floor(f*3)%6,1.6,\\"red\\"),e(11,1,2,1.6,\\"yellow\\"),e(3,4.4,8,2,\\"blue\\"),e(3,7.6,8,2,\\"dim\\")},release(e){e(2,4,10,6,\\"brown\\"),e(6,4,2,6,\\"yellow\\"),e(5,1.6,1.6,2.4,\\"red\\"),e(7.4,1.6,1.6,2.4,\\"red\\")},tests(e,f){const n=Math.floor(f*2)%5;for(let A=0;A<4;A++)e(2,1+A*2.5,1.6,1.6,A<n?\\"green\\":\\"dim\\"),e(5,1.3+A*2.5,7-A%2*2,1,A<n?\\"cream\\":\\"dim\\")}},E=[[3,5],[4,6],[5,7],[6,6],[7,5],[8,4],[9,3],[10,2]],B=2.4;function M(e,f,n,A){switch(f){case\\"asking\\":e(5,1,4,1.5,\\"yellow\\"),e(8,2,1.6,3,\\"yellow\\"),e(6.4,4.5,2,1.5,\\"yellow\\"),e(6.4,6,1.6,1.5,\\"yellow\\"),e(6.4,8.4,1.6,1.6,\\"yellow\\");return;case\\"finished\\":for(const[l,c]of E)e(l,c,1.4,2.4,\\"green\\");return;case\\"checking\\":e(4,1,5,1,\\"green\\"),e(4,6,5,1,\\"green\\"),e(3,2,1,4,\\"green\\"),e(9,2,1,4,\\"green\\"),e(9,7,1.5,1.5,\\"green\\"),e(10.4,8.4,1.6,1.6,\\"green\\");return;case\\"waiting\\":for(let l=0;l<3;l++)e(2+l*4,4.5,2,2,Math.floor(A*2)%3===l?\\"blue\\":\\"dim\\");return;case\\"resting\\":V[n](e,B);return;case\\"working\\":V[n](e,A)}}const _=[\\"design\\",\\"sound\\",\\"art\\",\\"build\\"],k={design:{family:\\"design\\",holds:\\"rules, goals, balance, rewards\\"},story:{family:\\"design\\",holds:\\"plot, characters, dialogue\\"},levels:{family:\\"design\\",holds:\\"level layouts, world design, missions\\"},ui:{family:\\"design\\",holds:\\"menus, health bars, controls help\\"},sound:{family:\\"sound\\",holds:\\"music, sound effects, voices\\"},art:{family:\\"art\\",holds:\\"characters, places, lighting, visual effects\\"},animation:{family:\\"art\\",holds:\\"how things move\\"},code:{family:\\"build\\",holds:\\"game systems, saving, online play, anything else\\"},tests:{family:\\"build\\",holds:\\"playtests, bug checks\\"},release:{family:\\"build\\",holds:\\"builds to ship, store page, translations\\"}};`${Object.keys(k).map(e=>`${e} (${k[e].holds})`).join(\\", \\")}`;const $=e=>_.indexOf(k[e].family),X=5;function ee(e,f,n,A){const l=n/K;e.drawImage(f,0,0,n,l);const c=m.x*n,t=m.y*l,s=m.width*n/T.columns,o=m.height*l/T.rows;e.fillStyle=x(A.face),e.fillRect(c,t,m.width*n,m.height*l);const i=C(e,c,t,s,o);R(i,A.face,A.t,A.look,A.still)}const ne=5,Ae=[\\"#f0a860\\",\\"#86a9ec\\",\\"#ee9aa8\\",\\"#6fcfa8\\",\\"#b9b1bf\\"],J={width:1.7/1.5,height:2.55/1.5},w={x:-.59/1.5,y:-.87/1.5,width:1.18/1.5,height:.64/1.5},fe=\\"#241019\\",le=\\"#fff1d6\\",te=\\"#2a1a22\\",q=\\"700 100px Onest\\";function ce(e){const f=/\\\\s/.test(e.trim())?\\" \\":\\"\\",n=e.trim().split(f?/\\\\s+/:/(?<=-)(?=.)/).filter(Boolean);if(n.length<2)return n;const A=n.slice(1).map((c,t)=>[n.slice(0,t+1),n.slice(t+1)].map(s=>s.join(f))),l=c=>Math.max(...c.map(t=>t.length));return A.reduce((c,t)=>l(t)<l(c)?t:c)}function G(e,f,n,A){const l=A*.36;e.fillRect(f-A,n-l,A*2,l*2),e.fillRect(f-l,n-A,l*2,A*2)}function se(e,f,n,A,l){const c=ce(f);if(c.length===0)return;e.font=q,e.textAlign=\\"center\\",e.textBaseline=\\"alphabetic\\",e.fillStyle=te;const t=Math.max(...c.map(r=>e.measureText(r).width))/100,s=1.2*l,o=Math.max(.2*l,Math.min((c.length>1?.43:.5)*l,s/t));e.font=q.replace(\\"100px\\",`${o}px`);const i=Math.min(.43*l,o*1.08);c.forEach((r,a)=>{let v=r;for(;v.length>2&&e.measureText(v).width>s+1;)v=`${v.replace(/\\\\u2026$/,\\"\\").slice(0,-1)}…`;e.fillText(v,n,A+(a-(c.length-1)/2)*i+o*.35)})}function oe(e,f,{x:n,y:A,width:l},c){const t=l/1.5,s=$(c.place);if(f){const u=f.naturalWidth/ne,j=J.width*l,S=J.height*l;e.drawImage(f,s*u,0,u,f.naturalHeight,n-j/2,A-S/2,j,S)}const o=c.look,i=Ae[s]??le,[r,a]=[n+w.x*l,A+w.y*l],[v,b]=[w.width*l,w.height*l];e.fillStyle=fe,e.beginPath(),e.roundRect(r,a,v,b,.03*t),e.fill();const z=.6*t/L.rows,y=U(i),Z=C(e,n-L.columns/2*z,a+.03*t,z,z,y);M(Z,o,c.place,c.t),se(e,c.model,n,A+.25*t,t);const P=A+.915*t,h=.105*t;for(let u=0;u<X;u++){const j=n+(u-(X-1)/2)*.255*t;u<c.think?(e.fillStyle=\\"rgba(42, 16, 24, 0.45)\\",G(e,j,P+.02*t,h*1.12),e.fillStyle=\\"#fffaf0\\",G(e,j,P,h)):(e.fillStyle=\\"rgba(42, 16, 24, 0.3)\\",e.fillRect(j-h*.36,P-h*.36,h*.72,h*.72))}}function ie(){return typeof window>\\"u\\"||typeof window.matchMedia!=\\"function\\"?null:window.matchMedia(\\"(prefers-reduced-motion: reduce)\\")}function N(){return ie()?.matches??!1}const d={firstmate:.86,crewmate:.95,console:{width:.54,x:-.21,y:-.06},cartridge:{width:.26,x:.31,y:.12},slot:{width:.32,height:.09,y:.15},lift:.16,sendoffDelayMs:500,travelMs:1100},re=.62,ae=1.2;function I(e,f){const n=new Image;return n.addEventListener(\\"load\\",f),n.src=e,n}const F=e=>e.complete&&e.naturalWidth>0;function Y(e){const f=document.createElement(\\"canvas\\");return f.setAttribute(\\"aria-hidden\\",\\"true\\"),f.style.width=\\"0px\\",f.style.height=\\"0px\\",e.append(f),(n,A)=>{const l=window.devicePixelRatio||1,c=Math.round(n*l),t=Math.round(A*l);(f.width!==c||f.height!==t)&&(f.width=c,f.height=t),f.style.width!==`${n}px`&&(f.style.width=`${n}px`),f.style.height!==`${A}px`&&(f.style.height=`${A}px`);const s=f.getContext(\\"2d\\");return s?.setTransform(l,0,0,l,0,0),s?.clearRect(0,0,n,A),s?.translate(n/2,A/2),s}}function D(e,f,n,A){F(f.console)&&(e.save(),e.translate(n.x-n.width/2,n.y-n.width/K/2),ee(e,f.console,n.width,{face:A.face,t:A.now/1e3,look:A.look,still:A.still}),e.restore())}function H(e,f,n,A){F(f.shells)&&oe(e,f.shells,{...n,width:n.width*re},{look:\\"working\\",place:\\"art\\",model:\\"\\",think:3,t:A/1e3})}function ve(e,f){const n=Y(e);return{host:e,draw(A,l){const c=e.clientWidth,t=n(c,c);if(!t)return;const s={x:0,y:0,width:c*d.firstmate};D(t,f,s,{face:\\"rest\\",now:A,look:0,still:l})}}}function ue(e,f){const n=Y(e);return{host:e,draw(A,l){const c=e.clientWidth,t=n(c,Math.ceil(c*ae));t&&H(t,f,{x:0,y:0,width:c*d.crewmate},l?0:A)}}}function he(e){const{console:f,cartridge:n,lift:A}=d,l=e*e*(3-2*e);return{x:f.x+(n.x-f.x)*l,y:f.y+(n.y-f.y)*l-A*Math.sin(Math.PI*l)}}function de(e,f){const n=Y(e);let A=Number.NaN;return{host:e,draw(l,c){const t=e.clientWidth,s=n(t,e.clientHeight);if(!s)return;Number.isNaN(A)&&(A=l+d.sendoffDelayMs);const o=c?1:Math.max(0,Math.min(1,(l-A)/d.travelMs)),{slot:i,cartridge:r}=d,a=he(o),v=o<1||c?0:l,b={x:a.x*t,y:a.y*t,width:r.width*t},z=(Z,P,h,u)=>{s.fillStyle=u,s.fillRect((r.x-i.width/2+Z)*t,P*t,(i.width-2*Z)*t,h*t)};z(0,i.y-.025,.05,\\"#2b2530\\"),o>0&&o<.35&&H(s,f,b,v);const y=d.console;D(s,f,{x:y.x*t,y:y.y*t,width:y.width*t},{face:\\"rest\\",now:l,look:o>0?2:0,still:c}),o>=.35&&H(s,f,b,v),z(0,i.y,i.height,\\"#4b4152\\"),z(0,i.y,.012,\\"#6d5f76\\")}}}function ze(e){return e.offsetParent!==null&&getComputedStyle(e).visibility!==\\"hidden\\"}function me(e=document){const f=[...e.querySelectorAll(\\"[data-inf-stage]\\")];if(!f.length)return;for(const o of e.querySelectorAll(\\"[data-inf-stage-still]\\"))o.style.display=\\"none\\";const n=[],A={console:I(Q,()=>s()),shells:I(W,()=>s())};for(const o of f){o.hidden=!1;const i=o.dataset.infStage;i===\\"firstmate\\"?n.push(ve(o,A)):i===\\"crewmate\\"?n.push(ue(o,A)):i===\\"sendoff\\"&&n.push(de(o,A))}const l=new Set(n.map(o=>o.host));let c=0;const t=()=>{if(c=0,N())return;const o=performance.now();for(const i of n)l.has(i.host)&&ze(i.host)&&i.draw(o,!1);l.size&&(c=requestAnimationFrame(t))},s=()=>{if(N()){cancelAnimationFrame(c),c=0;const o=performance.now();for(const i of n)i.draw(o,!0)}else!c&&l.size&&(c=requestAnimationFrame(t))};if(typeof IntersectionObserver==\\"function\\"){const o=new IntersectionObserver(i=>{for(const r of i){const a=r.target;r.isIntersecting?l.add(a):l.delete(a)}s()});for(const i of n)o.observe(i.host)}typeof ResizeObserver==\\"function\\"&&new ResizeObserver(()=>{N()&&s()}).observe(e.body),window.matchMedia?.(\\"(prefers-reduced-motion: reduce)\\").addEventListener?.(\\"change\\",s),s()}me()})();"}');
   const sources = {
     map,
     stage
@@ -440790,7 +444534,7 @@ ${startersHtml()}`;
       workPosture: workPostureSchema.optional(),
       /**
        * A work task's served slot as the board reads it (`TaskView.tier`),
-       * so the stage can pick its cartridge's shell; null when it never
+       * for the crew's own model of who is out; null when it never
        * routed. Absent on a non-work row.
        */
       tier: slotSchema.nullable().optional(),
@@ -444306,6 +448050,13 @@ ${startersHtml()}`;
      * as the crewmate's solid.
      */
     tier: slotSchema.nullable(),
+    /**
+     * The reasoning the crewmate's session opened at on that model, as its
+     * newest dispatch recorded it (FI3-439); absent when the record cannot say
+     * or the crewmate has since moved to another model.
+     * The crew stage paints it as the plus signs on the cartridge.
+     */
+    reasoning: reasoningSchema.optional(),
     repo: object({
       name: string(),
       branch: string(),
@@ -444681,12 +448432,6 @@ ${startersHtml()}`;
      * crewmate runs on another model than the decision chose.
      */
     modelChoice: modelChoiceSchema.optional(),
-    /**
-     * The reasoning the crewmate's session opened at on that model, as its
-     * newest dispatch recorded it (FI3-439); absent when the record cannot say
-     * or the crewmate has since moved to another model.
-     */
-    reasoning: reasoningSchema.optional(),
     /** Every card the task showed, open and past, newest first. */
     cards: array(taskCardRowSchema),
     /** The whole timeline, as recorded. */

@@ -2965,6 +2965,7 @@ gameDraftPlan	folder,name
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
 gameDraftSafe	folder,name	
+gameDraftTalk	words	
 gameDraftUpdate	folder,name	
 gameEngineAlso		
 gameEngineChoose		
@@ -3016,6 +3017,7 @@ gameFilesAt	folder
 gameFilesTitle		
 gameFilesTooBig	names	
 gameFilesWhere		
+gameFirstTitle		
 gameFirstVersionTask	name	
 gameFirstWait		
 gameFolderRefused	path	
@@ -3056,6 +3058,8 @@ gameGenreTitle
 gameGenreWhy		
 gameGoOn	step	
 gameGoOnWith	name,step	
+gameHelpersBusy		
+gameHelpersBusyWhy		
 gameHoursFew		
 gameHoursMany		
 gameHoursSome		
@@ -3071,6 +3075,7 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeaChange		
+gameIdeaKept		
 gameIdeaName1		
 gameIdeaName2		
 gameIdeaName3		
@@ -3080,6 +3085,7 @@ gameIdeaName6
 gameIdeaName7		
 gameIdeaName8		
 gameIdeaName9		
+gameIdeaTold		
 gameIdeasMore		
 gameIdeasTitle		
 gameKeepGoing		
@@ -3104,6 +3110,7 @@ gameLineRelease
 gameLiveCrash		
 gameLiveListen		
 gameLiveNewPart		
+gameLiveTitle		
 gameLiveUpdate		
 gameLiveWhy		
 gameLoadFailed		
@@ -3201,6 +3208,7 @@ gamePlainSafeWhy
 gamePlainUnchecked		
 gamePlanDemo		
 gamePlanGo		
+gamePlanMake		
 gamePlanTitle		
 gamePlanWhole		
 gamePlanWhy		
@@ -3314,6 +3322,8 @@ gameStateDone
 gameStateHere		
 gameStateLater		
 gameStateLook		
+gameStateNext		
+gameStateNotYet		
 gameStateOpen		
 gameStateSaid		
 gameStateSkipped		
@@ -4098,6 +4108,7 @@ mergeRecheckUnasked	changes
 mergeRecheckUnsure	changes	
 mergeRecheckWords		
 mergeRefusedCommitted		
+mergeRefusedCostLimit		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	
@@ -6095,6 +6106,8 @@ recordNoteCrewWhySubscriptionGone
 recordNoteCrewWhyTaskCancelled		
 recordNoteCrewWhyTaskFailed		
 recordNoteCrewWhyTaskGone		
+recordNoteHighRiskReviewStarted	at,key	
+recordNoteHighRiskReviewUndone	reason	
 recordNoteHostBrowserControlReturned		
 recordNoteHostBrowserControlTaken		
 recordNoteHostBrowserDownloaded	file,site	
@@ -11575,6 +11588,91 @@ welcomeStarterNewWords
 welcomeStartersLead		
 welcomeTasks		
 welcomeTitle		
+wordAllowanceForms		
+wordAllowanceText		
+wordAnimationForms		
+wordAnimationText		
+wordArtForms		
+wordArtText		
+wordAutomationForms		
+wordAutomationText		
+wordBacklogForms		
+wordBacklogText		
+wordBranchForms		
+wordBranchText		
+wordCodeForms		
+wordCodeText		
+wordCommitForms		
+wordCommitText		
+wordCostLimitForms		
+wordCostLimitText		
+wordDemoForms		
+wordDemoText		
+wordDesignForms		
+wordDesignText		
+wordEngineForms		
+wordEngineText		
+wordGmForms		
+wordGmText		
+wordHelperForms		
+wordHelperText		
+wordHookForms		
+wordHookText		
+wordLevelsForms		
+wordLevelsText		
+wordMcpForms		
+wordMcpText		
+wordMergeForms		
+wordMergeText		
+wordModelForms		
+wordModelText		
+wordPanelForms		
+wordPanelText		
+wordPlaytestForms		
+wordPlaytestText		
+wordPrototypeForms		
+wordPrototypeText		
+wordProviderForms		
+wordProviderText		
+wordPullRequestForms		
+wordPullRequestText		
+wordReasoningForms		
+wordReasoningText		
+wordReleaseForms		
+wordReleaseText		
+wordRepositoryForms		
+wordRepositoryText		
+wordRigorForms		
+wordRigorText		
+wordRunbookForms		
+wordRunbookText		
+wordSecretForms		
+wordSecretText		
+wordSkillForms		
+wordSkillText		
+wordSoundForms		
+wordSoundText		
+wordStoryForms		
+wordStoryText		
+wordTestsForms		
+wordTestsText		
+wordTokenForms		
+wordTokenText		
+wordUiForms		
+wordUiText		
+wordWorkingCopyForms		
+wordWorkingCopyText		
+wordsClose		
+wordsCommandWords		
+wordsGroupAi		
+wordsGroupGame		
+wordsGroupPeople		
+wordsGroupWork		
+wordsNone	search	
+wordsSearch		
+wordsSeeAll		
+wordsTitle		
+wordsUnderline		
 wrappedBrand		
 wrappedFigurePhrase	label,value	
 wrappedFile		

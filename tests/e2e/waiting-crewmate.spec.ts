@@ -103,7 +103,7 @@ test("a started crewmate idle on one blocker rests in the case, and its tile, ro
     const near = page.locator('canvas[data-crew-layer="near"]');
     await expect(near).toHaveAttribute(
       "data-cartridges",
-      "blocker:case:resting waiter:case:resting",
+      "blocker:tray:resting waiter:tray:resting",
     );
     // No words for the wait are drawn beneath the crewmate.
     await expect(page.locator("[data-crew-formation]")).not.toContainText(blocker.key);
@@ -170,7 +170,7 @@ test("a started crewmate idle on one blocker rests in the case, and its tile, ro
       .toBe("dropped");
     if ((await recordCard(page).count()) > 0) await hideRecord(page).click();
     await expect(waiterRow.locator("[data-now-word]")).toHaveCount(0);
-    await expect(near).toHaveAttribute("data-cartridges", "waiter:case:resting");
+    await expect(near).toHaveAttribute("data-cartridges", "waiter:tray:resting");
   } finally {
     await app.close();
   }

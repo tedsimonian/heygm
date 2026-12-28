@@ -414,7 +414,7 @@ export const MERGE_NOT_NOW_ID = "not-now";
 
 /**
  * A crewmate's merge card with only the host's buttons - the merge, Discard
- * or Not now, Review carefully - never an unrelated decision.
+ * or Not now, Review first - never an unrelated decision.
  */
 export function isRoutineMergeCard(card: Pick<Card, "author" | "actions">): boolean {
   return (
@@ -872,7 +872,7 @@ export const cardSchema = z.strictObject({
    * on and whether the host calls it a merge request (GitLab), which the
    * chrome draws as one quiet chip after the Quick mark's place. `careful`
    * says the author's HeyGM Careful record covers the version on offer,
-   * so the chrome asks the captain to confirm a press of Review carefully
+   * so the chrome asks the captain to confirm a press of Review first
    * before it runs (the button's `care`). Host-computed
    * on the stage's snapshot from the task's merge review and the app's
    * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.
