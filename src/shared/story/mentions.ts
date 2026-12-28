@@ -30,6 +30,8 @@ export interface NameIndex {
   entries: Entry[];
   /** Words too common to be a misspelled name. */
   common: Set<string>;
+  /** The words among them this story also writes small, so a name it uses often is not one of them. */
+  plain: Set<string>;
   /** Words the person said are no name, in lower case. */
   notNames: ReadonlySet<string>;
 }
@@ -260,14 +262,20 @@ export function nameIndex(
       if (entry) entries.push(entry);
     }
   }
-  return { entries, common: commonWords(pages), notNames: new Set(notNames) };
+  return {
+    entries,
+    common: commonWords(pages),
+    plain: commonWords(pages, true),
+    notNames: new Set(notNames),
+  };
 }
 
 /** The fixed function words plus the story's own most frequent, so a name like "Will" stays quiet. */
-function commonWords(pages: readonly NamedPage[]): Set<string> {
+function commonWords(pages: readonly NamedPage[], onlySmall = false): Set<string> {
   const counts = new Map<string, number>();
   for (const { content } of pages) {
     for (const token of tokenize(pageText(content))) {
+      if (onlySmall && isUpper(token.text.charAt(0))) continue;
       const word = norm(token.text);
       counts.set(word, (counts.get(word) ?? 0) + 1);
     }
@@ -373,7 +381,7 @@ export function unknownNames(text: string, index: NameIndex): UnknownName[] {
   const known = findMentions(text, index);
   const free = (token: Token) =>
     !known.some(({ from, to }) => token.start < to && token.end > from);
-  const open = (token: Token) => free(token) && !index.common.has(norm(token.text));
+  const open = (token: Token) => free(token) && !index.plain.has(norm(token.text));
   // A common word begins no name, and can end one, as in "Bread Day".
   const goesOn = (token: Token, run: readonly Token[]) =>
     isName(token) && (run.length > 0 ? free(token) : open(token));

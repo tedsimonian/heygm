@@ -70,6 +70,14 @@ describe("names with no page yet", () => {
   it("does not take the first word of a sentence, or a shout, for a name", () => {
     expect(unknown("Rain falls. Nobody comes. The door is OPEN.")).toEqual([]);
   });
+  // Intent: on Windows the hero lost the underline first, because the hero is named most.
+  it("keeps one the story uses often, and still knows a word the story also writes small", () => {
+    const body =
+      "Then Pip ran. Here Pip fell. Now Pip sleeps. The harbor froze. A harbor, my harbor.";
+    const book = [{ id: "main", content: { ...content("lore", "Tale"), body } }];
+    const names = unknownNames(`${body} We saw Harbor lights.`, nameIndex(book));
+    expect(names.map(({ quote }) => quote)).toEqual(["Pip", "Pip", "Pip"]);
+  });
   it("lets go of one the person said is no name", () => {
     expect(unknown("Every Sunday the shop is shut.", ["sunday"])).toEqual([]);
   });

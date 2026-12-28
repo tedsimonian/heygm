@@ -18,7 +18,13 @@ import {
  * person.
  */
 
-export type ApprovedPage = { id: string; version: number; content: StoryContent };
+export type ApprovedPage = {
+  id: string;
+  version: number;
+  content: StoryContent;
+  /** The person has not approved it: only their own writing model ever reads such a page. */
+  draft?: true;
+};
 
 export type ApprovedStory = { outline: StoryOutline; pages: ApprovedPage[] };
 
@@ -38,6 +44,15 @@ export function approvedStory(book: Pick<StoryBook, "outline" | "pages">): Appro
         : [],
     ),
   };
+}
+
+/** The story as the person's own writing model reads it: what is not approved yet is there too, and says so. */
+export function writersStory(book: Pick<StoryBook, "outline" | "pages">): ApprovedStory {
+  const approved = approvedStory(book);
+  const drafts = book.pages.flatMap(({ id, draft, approved: settled }): ApprovedPage[] =>
+    settled || draft.kind === "note" ? [] : [{ id, version: 0, content: draft, draft: true }],
+  );
+  return { ...approved, pages: [...approved.pages, ...drafts] };
 }
 
 /** The page a model names: by id, title or alias. */
@@ -66,11 +81,20 @@ export function secretIsOut(
   return sceneId !== undefined && revealed >= 0 && order.indexOf(sceneId) >= revealed;
 }
 
-function clip(text: string, limit: number): string {
-  const trimmed = text.trim();
-  if (trimmed.length <= limit) return trimmed;
-  // i18n-exempt: served to a model
-  return `${trimmed.slice(0, limit)}\n[cut here: ${trimmed.length - limit} more characters]`;
+/** At most `limit` of the text: its start, or, when what is asked about comes later, the part around that. */
+function clip(text: string, limit: number, about = 0): string {
+  if (text.trim().length <= limit) return text.trim();
+  const from = about < limit ? 0 : text.lastIndexOf("\n", about - limit / 4) + 1;
+  const to = from + limit;
+  return [
+    // i18n-exempt: served to a model
+    from > 0 ? `[cut here: ${from} characters before]` : "",
+    text.slice(from, to).trim(),
+    // i18n-exempt: served to a model
+    to < text.length ? `[cut here: ${text.length - to} more characters]` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 /** The secret's warning, or nothing for any other page. i18n-exempt: served to a model */
@@ -173,9 +197,12 @@ function fullPage(
   page: ApprovedPage,
   sceneId?: string,
   limit = PAGE_LIMIT,
+  /** Where in a long page's words to start reading. */
+  about: (page: ApprovedPage) => number = () => 0,
 ): string {
   const { content } = page;
   const { scene } = content;
+  const { body } = content;
   const title = (id: string) => story.pages.find((other) => other.id === id)?.content.title;
   const links = content.links.flatMap((link) => {
     const to = title(link.to);
@@ -184,7 +211,7 @@ function fullPage(
   });
   const lines = [
     // i18n-exempt: served to a model
-    `## ${content.kind}: ${content.title} (id ${page.id}, version ${page.version})`,
+    `## ${content.kind}: ${content.title} (id ${page.id}, ${page.draft ? "draft, not final" : `version ${page.version}`})`,
     // i18n-exempt: served to a model
     content.aliases.length ? `Also called: ${content.aliases.join(", ")}` : "",
     secrecy(story, page, sceneId),
@@ -233,9 +260,9 @@ function fullPage(
       }),
     );
   }
-  if (content.body.trim()) {
+  if (body.trim()) {
     // i18n-exempt: served to a model
-    lines.push(scene ? "Script:" : "", clip(content.body, limit));
+    lines.push(scene ? "Script:" : "", clip(body, limit, about(page)));
   }
   return lines.filter((line) => line !== "").join("\n");
 }
@@ -254,7 +281,16 @@ function shortPage(story: ApprovedStory, page: ApprovedPage, sceneId?: string): 
   return lines.filter((line) => line !== "").join("\n  ");
 }
 
-/** The pages a page touches: the ones it links to or names, and the ones that link to it. */
+/** Where a text first names one of the pages for sure. */
+const firstNaming = (
+  text: string,
+  index: ReturnType<typeof nameIndex>,
+  ids: ReadonlySet<string>,
+): number | undefined =>
+  findMentions(text, index).find(({ sure, pageIds }) => sure && pageIds.some((id) => ids.has(id)))
+    ?.from;
+
+/** The pages a page touches: the ones it links to or names, and the ones that link to it or name it. */
 export function neighbors(pages: readonly ApprovedPage[], ids: ReadonlySet<string>): string[] {
   const index = nameIndex(pages);
   const near = new Set<string>();
@@ -267,7 +303,8 @@ export function neighbors(pages: readonly ApprovedPage[], ids: ReadonlySet<strin
       for (const choice of page.content.scene?.choices ?? []) near.add(choice.to);
     } else if (
       page.content.links.some((link) => ids.has(link.to)) ||
-      page.content.clues.some(({ tells }) => ids.has(tells))
+      page.content.clues.some(({ tells }) => ids.has(tells)) ||
+      firstNaming(pageText(page.content), index, ids) !== undefined
     )
       near.add(page.id);
   }
@@ -302,6 +339,10 @@ function stateAt(story: ApprovedStory, sceneId: string): string {
   ].join("\n");
 }
 
+const titled = ({ content, draft }: ApprovedPage): string =>
+  // i18n-exempt: served to a model
+  draft ? `${content.title} (draft)` : content.title;
+
 const KIND_ORDER: StoryPageKind[] = [
   "character",
   "place",
@@ -313,23 +354,24 @@ const KIND_ORDER: StoryPageKind[] = [
   "cast",
 ];
 
-/** Every approved page's name, so a model knows what it can ask for. */
+/** Every page's name, so a model knows what it can ask for. */
 function contents(story: ApprovedStory): string {
   const lines = KIND_ORDER.flatMap((kind) => {
-    const titles = story.pages.filter((p) => p.content.kind === kind).map((p) => p.content.title);
+    const titles = story.pages.filter((p) => p.content.kind === kind).map(titled);
     return titles.length ? [`${kind}: ${titles.join(", ")}`] : [];
   });
   const byId = new Map(story.pages.map((page) => [page.id, page]));
   story.outline.chapters.forEach((chapter, index) => {
-    const scenes = chapter.scenes.flatMap((id) => byId.get(id)?.content.title ?? []);
+    const scenes = chapter.scenes.flatMap((id) =>
+      [byId.get(id)].flatMap((page) => (page ? [titled(page)] : [])),
+    );
     // i18n-exempt: served to a model
     if (scenes.length) lines.push(`chapter ${index + 1}, ${chapter.title}: ${scenes.join(" > ")}`);
   });
   const placed = new Set(sceneOrder(story.outline));
   const loose = story.pages.filter((p) => p.content.scene && !placed.has(p.id));
   // i18n-exempt: served to a model
-  if (loose.length)
-    lines.push(`scenes in no chapter: ${loose.map((p) => p.content.title).join(", ")}`);
+  if (loose.length) lines.push(`scenes in no chapter: ${loose.map(titled).join(", ")}`);
   return lines.join("\n");
 }
 
@@ -359,12 +401,14 @@ export function storyPack(
 export function storyAround(
   approved: ApprovedStory,
   page: { id: string; content: StoryContent },
+  /** Pages it is read with whether or not they touch it, such as the one the story is told on. */
+  also: readonly string[] = [],
 ): StoryPack {
   const others = approved.pages.filter((other) => other.id !== page.id);
   return pack(
     { ...approved, pages: others },
     { ...approved, pages: [...others, { ...page, version: 0 }] },
-    { pageIds: [page.id], ...(page.content.scene ? { sceneId: page.id } : {}), whole: true },
+    { pageIds: [page.id], ...(page.content.scene ? { sceneId: page.id } : {}), whole: true, also },
   );
 }
 
@@ -372,7 +416,12 @@ export function storyAround(
 function pack(
   story: ApprovedStory,
   known: ApprovedStory,
-  ask: { pageIds: readonly string[]; sceneId?: string | undefined; whole?: boolean },
+  ask: {
+    pageIds: readonly string[];
+    sceneId?: string | undefined;
+    whole?: boolean;
+    also?: readonly string[];
+  },
 ): StoryPack {
   const { pages } = story;
   const { sceneId } = ask;
@@ -402,9 +451,11 @@ function pack(
 
   const rules = pages.filter((page) => page.content.kind === "rules" && !wanted.has(page.id));
   const full = [...wanted].flatMap((id) => pages.find((page) => page.id === id) ?? []);
-  const near = neighbors(known.pages, wanted).flatMap(
+  const near = [...new Set([...(ask.also ?? []), ...neighbors(known.pages, wanted)])].flatMap(
     (id) => pages.find((page) => page.id === id) ?? [],
   );
+  const index = nameIndex(known.pages);
+  const about = (page: ApprovedPage) => firstNaming(page.content.body, index, wanted) ?? 0;
   // i18n-exempt: served to a model
   section("# Rules that nothing may break", rules, (page) => fullPage(story, page, sceneId));
   // i18n-exempt: served to a model
@@ -416,7 +467,10 @@ function pack(
     // i18n-exempt: served to a model
     ask.whole ? "# Connected pages" : "# Connected pages, in short",
     near.filter((page) => page.content.kind !== "rules"),
-    (page) => (ask.whole ? fullPage(story, page, sceneId) : shortPage(story, page, sceneId)),
+    (page) =>
+      ask.whole
+        ? fullPage(story, page, sceneId, PAGE_LIMIT, about)
+        : shortPage(story, page, sceneId),
   );
   if (left.length) {
     // i18n-exempt: served to a model
@@ -425,7 +479,9 @@ function pack(
     );
   }
   // i18n-exempt: served to a model
-  parts.push(`# Every approved page\n${contents(story) || "None yet."}`);
+  parts.push(
+    `# Every ${pages.some(({ draft }) => draft) ? "" : "approved "}page\n${contents(story) || "None yet."}`,
+  );
   return {
     text: parts.filter((part) => part !== "").join("\n\n"),
     used: [...used].map(([pageId, version]) => ({ pageId, version })),

@@ -14,6 +14,7 @@ import type {
 import { useContext, useState } from "react";
 import { Button, Input } from "../design";
 import { GlyphButton, PickSelect } from "./fields";
+import { landInNew } from "./landInNew";
 import { PageProblems } from "./PageHelp";
 import { changePicked, PagePick, type PickedPage, picked } from "./PagePick";
 import { NamedTextArea, PageButton } from "./StoryNames";
@@ -119,7 +120,7 @@ export function Lines({
                 size="sm"
                 variant="primary"
                 disabled={!picked(page)}
-                onClick={() => void add()}
+                onClick={() => landInNew(add, "[data-story-speaker] textarea")}
               >
                 {m.storyAddIt()}
               </Button>
@@ -202,7 +203,7 @@ function Speaker({
           size="sm"
           variant="ghost"
           aria-label={m.storyLineAddFor({ name: value.title })}
-          onClick={() => set({ lines: [...lines, { text: "", when: [] }] })}
+          onClick={() => landInNew(() => set({ lines: [...lines, { text: "", when: [] }] }))}
         >
           {m.storyLineAdd()}
         </Button>
