@@ -3373,6 +3373,7 @@
     <string name="gameNoteExperimental">Hãy thử sớm phiên bản này, hỗ trợ còn mới: %1$s</string>
     <string name="gameNoteFix">Sửa</string>
     <string name="gameNoteFixed">Đã có trong trò chơi</string>
+    <string name="gameNoteForNext">Cho vòng sau</string>
     <string name="gameNoteGenre">Nó không dành cho loại trò chơi này.</string>
     <string name="gameNoteGodotWeb">Với web, hãy dùng ngôn ngữ riêng của nó là GDScript, không phải C#.</string>
     <string name="gameNoteGone">Ghi chú đó không còn nữa.</string>
@@ -3380,14 +3381,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Vòng sau</string>
     <string name="gameNoteLeave">Để nguyên</string>
+    <string name="gameNoteLeft">Đã để nguyên</string>
     <string name="gameNoteLook">Nó không dành cho kiểu hình ảnh này.</string>
     <string name="gameNoteNoEditor">Trình chỉnh sửa của nó không chạy trên máy tính này.</string>
     <string name="gameNoteNoTarget">Nó không tạo được phiên bản này: %1$s</string>
+    <string name="gameNoteNothing">Không có gì được thêm vào trò chơi của bạn.</string>
     <string name="gameNoteStopped">Việc này đã dừng.</string>
+    <string name="gameNoteTask">Sửa: %1$s</string>
     <string name="gameNoteUsed">Bạn đã dùng nó trong trò chơi khác.</string>
     <string name="gameNoteWrapper">Phiên bản này cần thêm một công cụ: %1$s</string>
     <string name="gameNotesAdd">Thêm</string>
-    <string name="gameNotesAway">Đã xong (%1$s)</string>
+    <string name="gameNotesAway">Đã cất đi (%1$s)</string>
     <string name="gameNotesFull">Hơn 300 ghi chú nên tôi chưa thêm gì. Hãy thêm ít hơn.</string>
     <string name="gameNotesHint">Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.</string>
     <string name="gameNotesMore">Thêm lời người chơi</string>

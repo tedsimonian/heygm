@@ -3040,6 +3040,7 @@
 "gameNoteExperimental" = "Vyzkoušejte tuto verzi brzy, její podpora je nová: %1$@";
 "gameNoteFix" = "Opravit";
 "gameNoteFixed" = "Ve tvé hře";
+"gameNoteForNext" = "Na příští kolo";
 "gameNoteGenre" = "Není určený pro takové hry.";
 "gameNoteGodotWeb" = "Pro web použijte jeho vlastní jazyk GDScript, ne C#.";
 "gameNoteGone" = "Tahle poznámka už tu není.";
@@ -3047,14 +3048,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "Příští kolo";
 "gameNoteLeave" = "Nechat být";
+"gameNoteLeft" = "Ponecháno";
 "gameNoteLook" = "Není určený pro takový vzhled.";
 "gameNoteNoEditor" = "Jeho editor na tomto počítači nefunguje.";
 "gameNoteNoTarget" = "Tuto verzi neumí vytvořit: %1$@";
+"gameNoteNothing" = "Do tvé hry se nic nepřidalo.";
 "gameNoteStopped" = "Tato práce byla zastavena.";
+"gameNoteTask" = "Opravit: %1$@";
 "gameNoteUsed" = "Už ho používáte v jiné hře.";
 "gameNoteWrapper" = "Tato verze potřebuje další nástroj: %1$@";
 "gameNotesAdd" = "Přidat";
-"gameNotesAway" = "Vyřešeno (%1$@)";
+"gameNotesAway" = "Odloženo (%1$@)";
 "gameNotesFull" = "To je víc než 300 poznámek, takže se nepřidala žádná. Přidej jich méně.";
 "gameNotesHint" = "Napiš každou věc na vlastní řádek a bez jmen lidí. Ty vybereš, co opravit.";
 "gameNotesMore" = "Přidat další slova hráčů";

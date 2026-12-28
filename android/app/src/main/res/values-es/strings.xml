@@ -3593,6 +3593,7 @@
     <string name="gameNoteExperimental">Prueba pronto esta versión, su compatibilidad es nueva: %1$s</string>
     <string name="gameNoteFix">Arreglar</string>
     <string name="gameNoteFixed">En tu juego</string>
+    <string name="gameNoteForNext">Para la próxima ronda</string>
     <string name="gameNoteGenre">No está pensado para este tipo de juego.</string>
     <string name="gameNoteGodotWeb">Para la web, usa su propio lenguaje GDScript, no C#.</string>
     <string name="gameNoteGone">Esa nota ya no está.</string>
@@ -3600,14 +3601,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Próxima ronda</string>
     <string name="gameNoteLeave">Dejarlo así</string>
+    <string name="gameNoteLeft">Se quedó así</string>
     <string name="gameNoteLook">No está pensado para este aspecto.</string>
     <string name="gameNoteNoEditor">Su editor no funciona en este ordenador.</string>
     <string name="gameNoteNoTarget">No puede crear esta versión: %1$s</string>
+    <string name="gameNoteNothing">No se añadió nada a tu juego.</string>
     <string name="gameNoteStopped">Este trabajo se detuvo.</string>
+    <string name="gameNoteTask">Arreglar: %1$s</string>
     <string name="gameNoteUsed">Lo usaste en otro juego.</string>
     <string name="gameNoteWrapper">Esta versión necesita otra herramienta: %1$s</string>
     <string name="gameNotesAdd">Añadir</string>
-    <string name="gameNotesAway">Resuelto (%1$s)</string>
+    <string name="gameNotesAway">Apartado (%1$s)</string>
     <string name="gameNotesFull">Son más de 300 notas, así que no añadí ninguna. Añade menos.</string>
     <string name="gameNotesHint">Pon cada cosa en su propia línea, sin nombres de personas. Tú eliges qué arreglar.</string>
     <string name="gameNotesMore">Añadir más de lo que dijeron los jugadores</string>

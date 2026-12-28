@@ -3593,6 +3593,7 @@
     <string name="gameNoteExperimental">Testez cette version tôt, sa prise en charge est récente : %1$s</string>
     <string name="gameNoteFix">Corriger</string>
     <string name="gameNoteFixed">Dans ton jeu</string>
+    <string name="gameNoteForNext">Pour le prochain tour</string>
     <string name="gameNoteGenre">Il n’est pas conçu pour ce genre de jeu.</string>
     <string name="gameNoteGodotWeb">Pour le web, utilisez son propre langage GDScript, pas C#.</string>
     <string name="gameNoteGone">Cette note n’existe plus.</string>
@@ -3600,14 +3601,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Prochain tour</string>
     <string name="gameNoteLeave">Laisser</string>
+    <string name="gameNoteLeft">Laissé tel quel</string>
     <string name="gameNoteLook">Il n’est pas conçu pour ce rendu.</string>
     <string name="gameNoteNoEditor">Son éditeur ne fonctionne pas sur cet ordinateur.</string>
     <string name="gameNoteNoTarget">Il ne peut pas créer cette version : %1$s</string>
+    <string name="gameNoteNothing">Rien n\'a été ajouté à ton jeu.</string>
     <string name="gameNoteStopped">Ce travail a été arrêté.</string>
+    <string name="gameNoteTask">Corriger : %1$s</string>
     <string name="gameNoteUsed">Vous l’avez utilisé dans un autre jeu.</string>
     <string name="gameNoteWrapper">Cette version demande un outil de plus : %1$s</string>
     <string name="gameNotesAdd">Ajouter</string>
-    <string name="gameNotesAway">Réglé (%1$s)</string>
+    <string name="gameNotesAway">Mis de côté (%1$s)</string>
     <string name="gameNotesFull">Cela fait plus de 300 notes, je n’en ai donc ajouté aucune. Ajoutes-en moins.</string>
     <string name="gameNotesHint">Mets chaque remarque sur sa propre ligne, sans le nom des gens. Tu choisis quoi corriger.</string>
     <string name="gameNotesMore">Ajouter d’autres avis de joueurs</string>

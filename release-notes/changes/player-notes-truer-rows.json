@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "player-notes-truer-rows",
+      "reason": "Repairs what players said before its first release; its own note, what-players-said, now says this too."
+    }
+  ]
+}

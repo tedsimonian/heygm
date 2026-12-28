@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { notJoined, type TaskView } from "../tasks";
 import { GAME_PITCH_MAX } from "./answers";
 
 /**
@@ -25,9 +26,29 @@ export type PlayerNote = z.infer<typeof playerNoteSchema>;
 
 /** A note as a page gets it. How its work ended is read from the task's own record, since the board lets go of closed work after a week. */
 export const playerNoteViewSchema = playerNoteSchema.extend({
-  ended: z.enum(["fixed", "stopped"]).optional(),
+  ended: z.enum(["fixed", "nothing", "stopped"]).optional(),
 });
 export type PlayerNoteView = z.infer<typeof playerNoteViewSchema>;
+
+/**
+ * How the work on a note ended, however long ago, and nothing while it goes on.
+ * It is `fixed` only when a change was joined to the game: a helper that only
+ * answered is done too, and added nothing.
+ */
+export function noteEnd(
+  task: (Parameters<typeof notJoined>[0] & Pick<TaskView, "closedReason">) | undefined,
+): PlayerNoteView["ended"] {
+  if (!task) return undefined;
+  if (task.status === "dropped" || notJoined(task, "left")) return "stopped";
+  if (task.status !== "done" || notJoined(task)) return undefined;
+  const { closedReason, delivery } = task;
+  const joined =
+    closedReason === "landed" ||
+    closedReason === "merged" ||
+    delivery?.landedMode !== undefined ||
+    delivery?.ci === "merged";
+  return joined ? "fixed" : "nothing";
+}
 
 /** `game/players.json`. */
 export const playersFileSchema = z.strictObject({

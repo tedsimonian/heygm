@@ -3923,6 +3923,7 @@
     <string name="gameNoteExperimental">اختبر هذه النسخة مبكرًا، فدعمها جديد: %1$s</string>
     <string name="gameNoteFix">أصلِحه</string>
     <string name="gameNoteFixed">في لعبتك</string>
+    <string name="gameNoteForNext">للجولة التالية</string>
     <string name="gameNoteGenre">ليس مصممًا لهذا النوع من الألعاب.</string>
     <string name="gameNoteGodotWeb">للويب، استخدم لغته الخاصة GDScript وليس C#.</string>
     <string name="gameNoteGone">لم تعد هذه الملاحظة موجودة.</string>
@@ -3930,14 +3931,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">الجولة التالية</string>
     <string name="gameNoteLeave">اتركه كما هو</string>
+    <string name="gameNoteLeft">تُرك كما هو</string>
     <string name="gameNoteLook">ليس مصممًا لهذا المظهر.</string>
     <string name="gameNoteNoEditor">محرره لا يعمل على هذا الحاسوب.</string>
     <string name="gameNoteNoTarget">لا يمكنه صنع هذه النسخة: %1$s</string>
+    <string name="gameNoteNothing">لم يُضَف شيء إلى لعبتك.</string>
     <string name="gameNoteStopped">توقف هذا العمل.</string>
+    <string name="gameNoteTask">إصلاح: %1$s</string>
     <string name="gameNoteUsed">سبق أن استخدمته في لعبة أخرى.</string>
     <string name="gameNoteWrapper">تحتاج هذه النسخة إلى أداة إضافية: %1$s</string>
     <string name="gameNotesAdd">أضف هذه</string>
-    <string name="gameNotesAway">محسوم (%1$s)</string>
+    <string name="gameNotesAway">وُضع جانبًا (%1$s)</string>
     <string name="gameNotesFull">هذه أكثر من 300 ملاحظة، لذلك لم أُضِف أيًّا منها. أضف عددًا أقل.</string>
     <string name="gameNotesHint">اكتب كل أمر في سطر وحده، دون أسماء الأشخاص. أنت تختار ما يُصلَح.</string>
     <string name="gameNotesMore">أضف المزيد مما قاله اللاعبون</string>

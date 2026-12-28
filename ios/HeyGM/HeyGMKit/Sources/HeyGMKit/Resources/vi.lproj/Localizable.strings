@@ -3040,6 +3040,7 @@
 "gameNoteExperimental" = "Hãy thử sớm phiên bản này, hỗ trợ còn mới: %1$@";
 "gameNoteFix" = "Sửa";
 "gameNoteFixed" = "Đã có trong trò chơi";
+"gameNoteForNext" = "Cho vòng sau";
 "gameNoteGenre" = "Nó không dành cho loại trò chơi này.";
 "gameNoteGodotWeb" = "Với web, hãy dùng ngôn ngữ riêng của nó là GDScript, không phải C#.";
 "gameNoteGone" = "Ghi chú đó không còn nữa.";
@@ -3047,14 +3048,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "Vòng sau";
 "gameNoteLeave" = "Để nguyên";
+"gameNoteLeft" = "Đã để nguyên";
 "gameNoteLook" = "Nó không dành cho kiểu hình ảnh này.";
 "gameNoteNoEditor" = "Trình chỉnh sửa của nó không chạy trên máy tính này.";
 "gameNoteNoTarget" = "Nó không tạo được phiên bản này: %1$@";
+"gameNoteNothing" = "Không có gì được thêm vào trò chơi của bạn.";
 "gameNoteStopped" = "Việc này đã dừng.";
+"gameNoteTask" = "Sửa: %1$@";
 "gameNoteUsed" = "Bạn đã dùng nó trong trò chơi khác.";
 "gameNoteWrapper" = "Phiên bản này cần thêm một công cụ: %1$@";
 "gameNotesAdd" = "Thêm";
-"gameNotesAway" = "Đã xong (%1$@)";
+"gameNotesAway" = "Đã cất đi (%1$@)";
 "gameNotesFull" = "Hơn 300 ghi chú nên tôi chưa thêm gì. Hãy thêm ít hơn.";
 "gameNotesHint" = "Viết mỗi điều trên một dòng và bỏ tên người. Bạn chọn điều cần sửa.";
 "gameNotesMore" = "Thêm lời người chơi";

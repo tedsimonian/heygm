@@ -3040,6 +3040,7 @@
 "gameNoteExperimental" = "対応が新しいので、早めに試してください：%1$@";
 "gameNoteFix" = "直す";
 "gameNoteFixed" = "ゲームに入りました";
+"gameNoteForNext" = "次のラウンドで";
 "gameNoteGenre" = "この種類のゲーム向けではありません。";
 "gameNoteGodotWeb" = "ウェブ向けには C# ではなく、独自の言語 GDScript を使ってください。";
 "gameNoteGone" = "そのメモはもうありません。";
@@ -3047,14 +3048,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "次のラウンド";
 "gameNoteLeave" = "そのままにする";
+"gameNoteLeft" = "そのまま";
 "gameNoteLook" = "この見た目には向いていません。";
 "gameNoteNoEditor" = "エディターはこのコンピューターでは動きません。";
 "gameNoteNoTarget" = "この版は作れません：%1$@";
+"gameNoteNothing" = "ゲームには何も追加されていません。";
 "gameNoteStopped" = "この作業は止まりました。";
+"gameNoteTask" = "修正：%1$@";
 "gameNoteUsed" = "別のゲームで使いました。";
 "gameNoteWrapper" = "この版には追加のツールが必要です：%1$@";
 "gameNotesAdd" = "追加する";
-"gameNotesAway" = "決めたもの（%1$@）";
+"gameNotesAway" = "しまったもの（%1$@）";
 "gameNotesFull" = "300件を超えるため、1件も追加しませんでした。減らしてください。";
 "gameNotesHint" = "1行に1つずつ、人の名前は入れずに書いてください。何を直すかはあなたが選びます。";
 "gameNotesMore" = "プレイヤーの声をさらに追加";

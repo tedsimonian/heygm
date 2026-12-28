@@ -12,9 +12,17 @@ const note = (more: Partial<PlayerNoteView> = {}): PlayerNoteView => ({
   to: "open",
   ...more,
 });
-const work = (state: GameWork["state"], apart?: GameWork["apart"]): GameWork[] => [
-  { task: { id: "T-1" } as GameWork["task"], state, ...(apart ? { apart } : {}) },
+const work = (state: GameWork["state"], more: object = {}): GameWork[] => [
+  {
+    task: {
+      id: "T-1",
+      status: state === "finished" ? "done" : "active",
+      ...more,
+    } as GameWork["task"],
+    state,
+  },
 ];
+const kept = (unjoined: "waiting" | "left") => ({ delivery: { unjoined } });
 const fixing = note({ taskId: "T-1" });
 
 describe("how a player's note stands", () => {
@@ -26,13 +34,18 @@ describe("how a player's note stands", () => {
   it("is fixed only once its work is in the game", () => {
     expect(standingOf(fixing, work("working"))).toMatchObject({ is: "work" });
     expect(standingOf(fixing, work("you"))).toMatchObject({ is: "work" });
-    expect(standingOf(fixing, work("finished", "yet"))).toMatchObject({ is: "work" });
-    expect(standingOf(fixing, work("finished"))).toEqual({ is: "fixed" });
+    expect(standingOf(fixing, work("finished", kept("waiting")))).toMatchObject({ is: "work" });
+    expect(standingOf(fixing, work("finished", { closedReason: "landed" }))).toEqual({
+      is: "fixed",
+    });
+    expect(standingOf(fixing, work("finished", { closedReason: "answered" }))).toEqual({
+      is: "nothing",
+    });
   });
 
   it("says when its work was stopped or left out", () => {
     expect(standingOf({ ...fixing, ended: "stopped" }, [])).toEqual({ is: "stopped" });
-    expect(standingOf(fixing, work("finished", "left"))).toEqual({ is: "stopped" });
+    expect(standingOf(fixing, work("finished", kept("left")))).toEqual({ is: "stopped" });
   });
 
   it("stays fixed when the board let go of its work, a week after", () => {

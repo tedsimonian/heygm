@@ -120411,6 +120411,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `In your game`;
   }
+  function gameNoteForNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للجولة التالية`;
+      case "cs":
+        return `Na příští kolo`;
+      case "de":
+        return `Für die nächste Runde`;
+      case "es":
+        return `Para la próxima ronda`;
+      case "fr":
+        return `Pour le prochain tour`;
+      case "ja":
+        return `次のラウンドで`;
+      case "ko":
+        return `다음 라운드에서`;
+      case "pl":
+        return `Na następną rundę`;
+      case "pt-BR":
+        return `Para a próxima rodada`;
+      case "ru":
+        return `На следующий раунд`;
+      case "vi":
+        return `Cho vòng sau`;
+      case "zh-Hans":
+        return `留到下一轮`;
+      case "zh-Hant":
+        return `留到下一輪`;
+      case "en-XA":
+        return `[Ƒöŕ ñéẋţ ŕöûñð ~~~~~]`;
+      case "ar-XB":
+        return `‮For next round‬`;
+    }
+    return `For next round`;
+  }
   function gameNoteGenre() {
     switch (currentLanguage()) {
       case "ar":
@@ -120658,6 +120693,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Leave it`;
   }
+  function gameNoteLeft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُرك كما هو`;
+      case "cs":
+        return `Ponecháno`;
+      case "de":
+        return `So gelassen`;
+      case "es":
+        return `Se quedó así`;
+      case "fr":
+        return `Laissé tel quel`;
+      case "ja":
+        return `そのまま`;
+      case "ko":
+        return `그대로 둠`;
+      case "pl":
+        return `Bez zmian`;
+      case "pt-BR":
+        return `Ficou assim`;
+      case "ru":
+        return `Оставлено как есть`;
+      case "vi":
+        return `Đã để nguyên`;
+      case "zh-Hans":
+        return `已保持原样`;
+      case "zh-Hant":
+        return `已保持原樣`;
+      case "en-XA":
+        return `[Ļéƒţ áš îţ îš ~~~~~]`;
+      case "ar-XB":
+        return `‮Left as it is‬`;
+    }
+    return `Left as it is`;
+  }
   function gameNoteLook() {
     switch (currentLanguage()) {
       case "ar":
@@ -120764,6 +120834,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It cannot make this version: ${place2}`;
   }
+  function gameNoteNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُضَف شيء إلى لعبتك.`;
+      case "cs":
+        return `Do tvé hry se nic nepřidalo.`;
+      case "de":
+        return `Deinem Spiel wurde nichts hinzugefügt.`;
+      case "es":
+        return `No se añadió nada a tu juego.`;
+      case "fr":
+        return `Rien n'a été ajouté à ton jeu.`;
+      case "ja":
+        return `ゲームには何も追加されていません。`;
+      case "ko":
+        return `게임에 추가된 것이 없습니다.`;
+      case "pl":
+        return `Nic nie dodano do twojej gry.`;
+      case "pt-BR":
+        return `Nada foi adicionado ao seu jogo.`;
+      case "ru":
+        return `В твою игру ничего не добавлено.`;
+      case "vi":
+        return `Không có gì được thêm vào trò chơi của bạn.`;
+      case "zh-Hans":
+        return `没有给你的游戏添加任何东西。`;
+      case "zh-Hant":
+        return `沒有為你的遊戲加入任何東西。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáš áððéð ţö ýöûŕ ĝáɱé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing was added to your game.‬`;
+    }
+    return `Nothing was added to your game.`;
+  }
   function gameNoteStopped() {
     switch (currentLanguage()) {
       case "ar":
@@ -120798,6 +120903,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This work was stopped.‬`;
     }
     return `This work was stopped.`;
+  }
+  function gameNoteTask(input2) {
+    const note = input2.note;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصلاح: ${note}`;
+      case "cs":
+        return `Opravit: ${note}`;
+      case "de":
+        return `Beheben: ${note}`;
+      case "es":
+        return `Arreglar: ${note}`;
+      case "fr":
+        return `Corriger : ${note}`;
+      case "ja":
+        return `修正：${note}`;
+      case "ko":
+        return `고치기: ${note}`;
+      case "pl":
+        return `Naprawić: ${note}`;
+      case "pt-BR":
+        return `Corrigir: ${note}`;
+      case "ru":
+        return `Исправить: ${note}`;
+      case "vi":
+        return `Sửa: ${note}`;
+      case "zh-Hans":
+        return `修复：${note}`;
+      case "zh-Hant":
+        return `修復：${note}`;
+      case "en-XA":
+        return `[Ƒîẋ: ${note} ~~]`;
+      case "ar-XB":
+        return `‮Fix: ‬${note}`;
+    }
+    return `Fix: ${note}`;
   }
   function gameNoteUsed() {
     switch (currentLanguage()) {
@@ -120909,37 +121050,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const count = input2.count;
     switch (currentLanguage()) {
       case "ar":
-        return `محسوم (${count})`;
+        return `وُضع جانبًا (${count})`;
       case "cs":
-        return `Vyřešeno (${count})`;
+        return `Odloženo (${count})`;
       case "de":
-        return `Erledigt (${count})`;
+        return `Beiseitegelegt (${count})`;
       case "es":
-        return `Resuelto (${count})`;
+        return `Apartado (${count})`;
       case "fr":
-        return `Réglé (${count})`;
+        return `Mis de côté (${count})`;
       case "ja":
-        return `決めたもの（${count}）`;
+        return `しまったもの（${count}）`;
       case "ko":
-        return `정리됨(${count})`;
+        return `치워 둠(${count})`;
       case "pl":
-        return `Załatwione (${count})`;
+        return `Odłożone (${count})`;
       case "pt-BR":
-        return `Resolvido (${count})`;
+        return `Guardado (${count})`;
       case "ru":
-        return `Решено (${count})`;
+        return `Убрано (${count})`;
       case "vi":
-        return `Đã xong (${count})`;
+        return `Đã cất đi (${count})`;
       case "zh-Hans":
-        return `已处理（${count}）`;
+        return `已收起（${count}）`;
       case "zh-Hant":
-        return `已處理（${count}）`;
+        return `已收起（${count}）`;
       case "en-XA":
-        return `[Šéţţļéð (${count}) ~~~~]`;
+        return `[Þûţ áŵáý (${count}) ~~~~]`;
       case "ar-XB":
-        return `‮Settled (‬${count}‮)‬`;
+        return `‮Put away (‬${count}‮)‬`;
     }
-    return `Settled (${count})`;
+    return `Put away (${count})`;
   }
   function gameNotesFull() {
     switch (currentLanguage()) {
@@ -403622,6 +403763,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteExperimental,
     gameNoteFix,
     gameNoteFixed,
+    gameNoteForNext,
     gameNoteGenre,
     gameNoteGodotWeb,
     gameNoteGone,
@@ -403629,10 +403771,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteLabel,
     gameNoteLater,
     gameNoteLeave,
+    gameNoteLeft,
     gameNoteLook,
     gameNoteNoEditor,
     gameNoteNoTarget,
+    gameNoteNothing,
     gameNoteStopped,
+    gameNoteTask,
     gameNoteUsed,
     gameNoteWrapper,
     gameNotesAdd,
@@ -413950,6 +414095,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteExperimental": ["place"],
     "gameNoteFix": [],
     "gameNoteFixed": [],
+    "gameNoteForNext": [],
     "gameNoteGenre": [],
     "gameNoteGodotWeb": [],
     "gameNoteGone": [],
@@ -413957,10 +414103,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteLabel": ["action", "note"],
     "gameNoteLater": [],
     "gameNoteLeave": [],
+    "gameNoteLeft": [],
     "gameNoteLook": [],
     "gameNoteNoEditor": [],
     "gameNoteNoTarget": ["place"],
+    "gameNoteNothing": [],
     "gameNoteStopped": [],
+    "gameNoteTask": ["note"],
     "gameNoteUsed": [],
     "gameNoteWrapper": ["place"],
     "gameNotesAdd": [],

@@ -179086,6 +179086,7 @@
                       "type": "string",
                       "enum": [
                         "fixed",
+                        "nothing",
                         "stopped"
                       ]
                     }
@@ -179889,6 +179890,7 @@
                       "type": "string",
                       "enum": [
                         "fixed",
+                        "nothing",
                         "stopped"
                       ]
                     }
@@ -181153,6 +181155,7 @@
                       "type": "string",
                       "enum": [
                         "fixed",
+                        "nothing",
                         "stopped"
                       ]
                     }
@@ -182769,6 +182772,7 @@
                       "type": "string",
                       "enum": [
                         "fixed",
+                        "nothing",
                         "stopped"
                       ]
                     }
@@ -183480,6 +183484,7 @@
                           "type": "string",
                           "enum": [
                             "fixed",
+                            "nothing",
                             "stopped"
                           ]
                         }
@@ -184407,6 +184412,7 @@
                       "type": "string",
                       "enum": [
                         "fixed",
+                        "nothing",
                         "stopped"
                       ]
                     }

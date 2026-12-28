@@ -3040,6 +3040,7 @@
 "gameNoteExperimental" = "请尽早测试这个版本，对它的支持还很新：%1$@";
 "gameNoteFix" = "修好它";
 "gameNoteFixed" = "已在你的游戏里";
+"gameNoteForNext" = "留到下一轮";
 "gameNoteGenre" = "它不是为这类游戏设计的。";
 "gameNoteGodotWeb" = "做网页版时，请用它自己的语言 GDScript，不要用 C#。";
 "gameNoteGone" = "那条记录已经不在了。";
@@ -3047,14 +3048,17 @@
 "gameNoteLabel" = "%1$@: %2$@";
 "gameNoteLater" = "下一轮";
 "gameNoteLeave" = "保持原样";
+"gameNoteLeft" = "已保持原样";
 "gameNoteLook" = "它不适合这种外观。";
 "gameNoteNoEditor" = "它的编辑器无法在这台电脑上运行。";
 "gameNoteNoTarget" = "它做不出这个版本：%1$@";
+"gameNoteNothing" = "没有给你的游戏添加任何东西。";
 "gameNoteStopped" = "这项工作已停止。";
+"gameNoteTask" = "修复：%1$@";
 "gameNoteUsed" = "你在另一个游戏里用过它。";
 "gameNoteWrapper" = "这个版本需要一个额外的工具：%1$@";
 "gameNotesAdd" = "添加";
-"gameNotesAway" = "已处理（%1$@）";
+"gameNotesAway" = "已收起（%1$@）";
 "gameNotesFull" = "超过 300 条，所以一条也没有添加。请少加一些。";
 "gameNotesHint" = "每件事写一行，不要写人名。由你决定修什么。";
 "gameNotesMore" = "添加更多玩家的话";

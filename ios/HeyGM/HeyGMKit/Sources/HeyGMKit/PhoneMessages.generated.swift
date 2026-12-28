@@ -3155,6 +3155,7 @@ public enum PhoneMessages {
     public static func `gameNoteExperimental`(`place`: String) -> String { PhoneWords.format("gameNoteExperimental", [`place`]) }
     public static func `gameNoteFix`() -> String { PhoneWords.format("gameNoteFix", []) }
     public static func `gameNoteFixed`() -> String { PhoneWords.format("gameNoteFixed", []) }
+    public static func `gameNoteForNext`() -> String { PhoneWords.format("gameNoteForNext", []) }
     public static func `gameNoteGenre`() -> String { PhoneWords.format("gameNoteGenre", []) }
     public static func `gameNoteGodotWeb`() -> String { PhoneWords.format("gameNoteGodotWeb", []) }
     public static func `gameNoteGone`() -> String { PhoneWords.format("gameNoteGone", []) }
@@ -3162,10 +3163,13 @@ public enum PhoneMessages {
     public static func `gameNoteLabel`(`action`: String, `note`: String) -> String { PhoneWords.format("gameNoteLabel", [`action`, `note`]) }
     public static func `gameNoteLater`() -> String { PhoneWords.format("gameNoteLater", []) }
     public static func `gameNoteLeave`() -> String { PhoneWords.format("gameNoteLeave", []) }
+    public static func `gameNoteLeft`() -> String { PhoneWords.format("gameNoteLeft", []) }
     public static func `gameNoteLook`() -> String { PhoneWords.format("gameNoteLook", []) }
     public static func `gameNoteNoEditor`() -> String { PhoneWords.format("gameNoteNoEditor", []) }
     public static func `gameNoteNoTarget`(`place`: String) -> String { PhoneWords.format("gameNoteNoTarget", [`place`]) }
+    public static func `gameNoteNothing`() -> String { PhoneWords.format("gameNoteNothing", []) }
     public static func `gameNoteStopped`() -> String { PhoneWords.format("gameNoteStopped", []) }
+    public static func `gameNoteTask`(`note`: String) -> String { PhoneWords.format("gameNoteTask", [`note`]) }
     public static func `gameNoteUsed`() -> String { PhoneWords.format("gameNoteUsed", []) }
     public static func `gameNoteWrapper`(`place`: String) -> String { PhoneWords.format("gameNoteWrapper", [`place`]) }
     public static func `gameNotesAdd`() -> String { PhoneWords.format("gameNotesAdd", []) }
@@ -14899,6 +14903,7 @@ extension PhoneWords {
         "gameNoteExperimental": ["place"],
         "gameNoteFix": [],
         "gameNoteFixed": [],
+        "gameNoteForNext": [],
         "gameNoteGenre": [],
         "gameNoteGodotWeb": [],
         "gameNoteGone": [],
@@ -14906,10 +14911,13 @@ extension PhoneWords {
         "gameNoteLabel": ["action", "note"],
         "gameNoteLater": [],
         "gameNoteLeave": [],
+        "gameNoteLeft": [],
         "gameNoteLook": [],
         "gameNoteNoEditor": [],
         "gameNoteNoTarget": ["place"],
+        "gameNoteNothing": [],
         "gameNoteStopped": [],
+        "gameNoteTask": ["note"],
         "gameNoteUsed": [],
         "gameNoteWrapper": ["place"],
         "gameNotesAdd": [],

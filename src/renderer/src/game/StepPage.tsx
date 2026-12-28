@@ -875,7 +875,7 @@ function PlanPage({ game, work }: PageProps) {
   );
 }
 
-function BuildPage({ game, work }: PageProps) {
+function BuildPage({ game, work, all }: PageProps) {
   const busy = useGamePath((s) => s.busy);
   const play = usePlay("build", game, work);
   const waiting = waitingOne(work);
@@ -950,9 +950,11 @@ function BuildPage({ game, work }: PageProps) {
           }
         />
       )}
+      {/* What was put off for this round is asked where the round is built. */}
+      <PlayerNotes game={game} work={all} adding="none" onOpen={open} />
       <ul className="fm-game-list">
         <WorkRows
-          work={work.filter((one) =>
+          work={besideNotes(work, game).filter((one) =>
             at === "helpers" ? !isWorking(one) : at !== "waiting" || one !== waiting,
           )}
         />

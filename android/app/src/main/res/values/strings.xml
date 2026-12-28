@@ -3483,6 +3483,7 @@
     <string name="gameNoteExperimental">Test this version early, support is new: %1$s</string>
     <string name="gameNoteFix">Fix it</string>
     <string name="gameNoteFixed">In your game</string>
+    <string name="gameNoteForNext">For next round</string>
     <string name="gameNoteGenre">It is not made for this kind of game.</string>
     <string name="gameNoteGodotWeb">For the web, use its own language GDScript, not C#.</string>
     <string name="gameNoteGone">That note is not there any more.</string>
@@ -3490,14 +3491,17 @@
     <string name="gameNoteLabel">%1$s: %2$s</string>
     <string name="gameNoteLater">Next round</string>
     <string name="gameNoteLeave">Leave it</string>
+    <string name="gameNoteLeft">Left as it is</string>
     <string name="gameNoteLook">It is not made for this look.</string>
     <string name="gameNoteNoEditor">Its editor does not run on this computer.</string>
     <string name="gameNoteNoTarget">It cannot make this version: %1$s</string>
+    <string name="gameNoteNothing">Nothing was added to your game.</string>
     <string name="gameNoteStopped">This work was stopped.</string>
+    <string name="gameNoteTask">Fix: %1$s</string>
     <string name="gameNoteUsed">You used it in another game.</string>
     <string name="gameNoteWrapper">This version needs an extra tool: %1$s</string>
     <string name="gameNotesAdd">Add these</string>
-    <string name="gameNotesAway">Settled (%1$s)</string>
+    <string name="gameNotesAway">Put away (%1$s)</string>
     <string name="gameNotesFull">That is more than 300 notes, so I added none of them. Add fewer.</string>
     <string name="gameNotesHint">Put each thing on its own line, and leave out people\'s names. You pick what to fix.</string>
     <string name="gameNotesMore">Add more of what players said</string>
