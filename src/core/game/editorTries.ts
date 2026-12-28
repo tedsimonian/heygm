@@ -91,8 +91,8 @@ export async function tryCode(
       if (text === null) return { problem: `${path} is not there` };
       size += Buffer.byteLength(text);
       if (seen.size > FILES_MAX || size > CODE_MAX_BYTES)
-        // i18n-exempt: what is wrong with a test, for the crewmate that mends it
         return {
+          // i18n-exempt: what is wrong with a test, for the crewmate that mends it
           problem: `${run} reaches too much of the game; import only the file with the rule`,
         };
       const code = path.endsWith(".json") ? `module.exports = ${text.trim()};` : plain(path, text);

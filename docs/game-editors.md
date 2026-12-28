@@ -113,7 +113,8 @@ A tree whose file names no `picture` and no `size` is drawn as cards with a name
 ## Trying a change
 
 A `Try` shows what the numbers do before they are saved: a button does one thing once, such as defeating an enemy, and bars compare one number, **Before** and **With your change**.
-HeyGM knows no kind of test. What the button does and what the bars measure come from that game, in a small file beside the editor, `.heygm/editors/<name>.js` or `.ts`, that exports `once` and `many`.
+HeyGM knows no kind of test.
+What the button does and what the bars measure come from that game, in a small file beside the editor, `.heygm/editors/<name>.js` or `.ts`, that exports `once` and `many`.
 It imports the game's own rule, so there is no second copy that could go wrong.
 A game in another engine has its rule copied; the part sees that its file imports nothing and says so under the bars.
 A file that imports the game's data gets the numbers on the screen in its place.
