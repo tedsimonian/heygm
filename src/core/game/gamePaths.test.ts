@@ -96,6 +96,13 @@ describe("GamePaths", () => {
     expect(read("release.md")).toContain("text on screen for every sound that matters");
     expect(read("release.md")).toContain("itch.io, their own website");
     expect(read("release.md")).toContain("never publish, post or send anything for them");
+    // Only an engine the app does not list has the line that keeps the engine page's promise.
+    const promise = "read the official manual of the installed version";
+    await paths.change("r1", { set: { engine: { kind: "listed", id: "godot" } } });
+    expect(read("engine.md")).not.toContain(promise);
+    await paths.change("r1", { set: { engine: { kind: "other", name: "School Engine" } } });
+    expect(read("engine.md")).toContain("- **Engine:** School Engine");
+    expect(read("engine.md")).toContain(promise);
     await paths.change("r1", { clear: ["engine"] });
     expect(read("engine.md")).toContain("- **Engine:** _Not answered yet._");
   });
