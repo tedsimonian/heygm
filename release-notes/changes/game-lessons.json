@@ -1,17 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "game-lessons",
-      "kind": "improvement",
-      "title": "Fewer nasty surprises in the middle of your game",
-      "body": "HeyGM now knows lessons from a real 18-week game: play the whole game often, set speed and memory limits before the art, make alike things differ in shape, and never lock your mouse during a test.",
-      "area": "crewmates",
-      "noPicture": "The help is in how the crew builds a game, so no screen of the app changes.",
-      "noDocsSite": "The docs site here is the original app's and is not published.",
-      "provenance": {
-        "origin": "change"
-      }
+      "reason": "Guidance added to copied game skills that were taken out again before any release, so nobody ever had it."
     }
-  ],
-  "exclusions": []
+  ]
 }
