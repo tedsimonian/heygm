@@ -51,7 +51,8 @@ describe("a Playwright run's evidence directory", () => {
   });
 
   it("is never one a runner inherited from another process, which Playwright would clear", () => {
-    const env: NodeJS.ProcessEnv = { HEYGM_E2E_RUN: "20260930T194900Z-4242" };
+    // GONE, not a real pid: the test's own process is sometimes given one such as 4242.
+    const env: NodeJS.ProcessEnv = { HEYGM_E2E_RUN: `20260930T194900Z-${GONE}` };
     const at = new Date("2026-10-01T08:00:00Z");
 
     expect(runDir(env, at)).toBe(join(RUNS_DIR, runName(at, process.pid)));
