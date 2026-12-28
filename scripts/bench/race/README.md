@@ -249,3 +249,14 @@ The guides: will this game work (pillars and what to leave out), "this is not fu
 The "not fun" guide came closest: it had more points in both rounds, because it kept helpers from changing more than the cause. In round one the judges still preferred plain AI's bolder sledging game over the guide's.
 
 What this does not show: two jobs a round and one run each, so a small gap is luck; other models; a person who wants to learn design and not only get the game; and the guides opened by HeyGM itself, not handed over. Tokens are thousands above two empty helpers'. For "this is not fun" they cover the first of its two messages only; the second was not reported.
+
+### 2026-12-28, a guide for games that stutter, freeze or run out of memory, with and without
+
+Same method as the five guides above. Two small browser games: one kept a picture of every place ever walked past until the phone closed it, one started another drawing loop each round. One run a side for each game.
+
+| Round one, two jobs | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Stutter and memory | 80 | 80 | 0 to 2, 2 ties | 44 | 55 |
+
+**It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
+What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).
