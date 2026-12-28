@@ -62,6 +62,7 @@ import { INTO_PERSONAL_REFUSAL } from "./taskInto";
 import type { TaskPlacement } from "./taskPlacement";
 import { unknownRepoRefusal } from "./unknownRepoRefusal";
 import {
+  areaOf,
   deliverableOf,
   type EscalationPlan,
   handOffShape,
@@ -475,6 +476,7 @@ export class TaskIntake {
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const shape = withDeliverable(
       {
+        ...areaOf(this.options.tasks, input.shape, placement.parentId),
         ...workShape(this.options.tasks, input.shape, escalation),
         ...crewStarted,
         ...handOff,
@@ -688,6 +690,7 @@ export class TaskIntake {
       throw new TaskGraphRefusal(`Nothing was filed. ${UNSAFE_DATA_READER_PROJECT}`);
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const planned = {
+      ...areaOf(this.options.tasks, input.shape, placement.parentId),
       ...workShape(this.options.tasks, input.shape),
       ...crewStarted,
       ...handOff,

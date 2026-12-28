@@ -2043,6 +2043,19 @@
     <string name="correctionOfferUntilMerges">It applies now and is kept until %1$s merges, when the app retires it.</string>
     <string name="correctionOfferYourCorrection">Your correction</string>
     <string name="crewAPart">A part</string>
+    <string name="crewAreaAsk">Ask your GM for %1$s</string>
+    <string name="crewAreaAskDraft">Start with %1$s:</string>
+    <string name="crewAreaEmpty">Nobody works here yet. I send a helper when your game needs it.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s helper</item>
+        <item quantity="other">%2$s, %1$s helpers</item>
+    </plurals>
+    <string name="crewAreaResting">Nobody is busy here right now. The helpers are resting.</string>
+    <string name="crewComputerAway">I can\'t reach it right now. Its helpers wait until it is back.</string>
+    <string name="crewComputerAwayEmpty">I can\'t reach it right now. Nothing was running there.</string>
+    <string name="crewComputerReady">It is on and ready. I send it a job when there is one.</string>
+    <string name="crewFamilyBuild">Build</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">Review: %1$s</string>
     <string name="crewLabels">Helper labels</string>
@@ -2051,16 +2064,25 @@
     <string name="crewOrbitLabel">Helpers - %2$s working, %1$s idle</string>
     <string name="crewOutOfReach">Out of reach</string>
     <string name="crewPartsCount">%1$s finished, %2$s running, %3$s waiting</string>
+    <string name="crewPlaceAnimation">Animation</string>
     <string name="crewPlaceArt">Art</string>
     <string name="crewPlaceCode">Code</string>
+    <string name="crewPlaceDesign">Game design</string>
     <string name="crewPlaceLevels">Levels</string>
+    <string name="crewPlaceRelease">Release</string>
     <string name="crewPlaceSound">Sound</string>
     <string name="crewPlaceStory">Story</string>
     <string name="crewPlaceTests">Tests</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">Previous computers</string>
     <string name="crewPreviousProjects">Previous projects</string>
     <string name="crewProgramsAndParts">Programs and their parts</string>
     <string name="crewProjectGroups">Project groups</string>
+    <string name="crewResting">Resting</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Show all %1$s</item>
+        <item quantity="other">Show all %1$s</item>
+    </plurals>
     <string name="crewStateIdle">Idle</string>
     <string name="crewStateWorking">Working</string>
     <string name="crewSummaryAnotherTask">another task</string>
@@ -3428,6 +3450,7 @@
     <string name="gameNameDefault">My game</string>
     <string name="gameNameLabel">Name of your game</string>
     <string name="gameNameSave">Save the name</string>
+    <string name="gameNew">New game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>
     <string name="gameNotFunAsk">Ask my GM what to fix</string>

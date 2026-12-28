@@ -112,10 +112,15 @@ export function currentGame(games: readonly GameListing[], open: GameView | null
   );
 }
 
+/** Counts the person's own moves to a game or to the start; a game that opens late never undoes one. */
+let moves = 0;
+
 /** Opens the path: at the game to go on with, or at the start when there is none. */
 export function openGamePath(): void {
+  const move = ++moves;
   useShellStore.getState().setView("game");
   void readGames().then(() => {
+    if (move !== moves) return;
     const { games, game } = read();
     const last = currentGame(games ?? [], game);
     if (last) void openGame(last.repoId);
@@ -124,6 +129,7 @@ export function openGamePath(): void {
 
 /** The start screen for one more game; the one that is open stays as it is. */
 export function startAnother(): void {
+  moves++;
   leavePath();
   set({ game: null, over: null, error: null });
   useShellStore.getState().setView("game");
@@ -202,8 +208,10 @@ export function askQuestions(step: OpenStepId, asked: readonly QuestionId[]): vo
 }
 
 export async function openGame(repoId: string): Promise<void> {
+  const move = moves;
   const game = await run(m.gameLoadFailed(), () => window.heygm.game.open(repoId));
-  if (game) set({ game, over: null, place: { step: game.journey.step, question: null } });
+  if (game && move === moves)
+    set({ game, over: null, place: { step: game.journey.step, question: null } });
 }
 
 /** Reads the open game again, since work on it changes what there is to play. */

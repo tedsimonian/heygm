@@ -1,10 +1,10 @@
 import type { StoryBook } from "@shared/story/types";
 import type { TaskView } from "@shared/tasks";
 import { useEffect, useState } from "react";
+import { jobPlaceName } from "../character/cartridge/paint";
 import { jobPlaceOf } from "../character/cartridge/places";
 import { kindWord } from "../story/storyWords";
 import { closestFirst, commandMatches } from "./commandRows";
-import { areaWord } from "./work/areaWords";
 import { sinceOf } from "./work/studioCount";
 
 /** A page of a game's story in Find: a person, a place, a scene. */
@@ -50,7 +50,7 @@ export function workSearchRows(tasks: readonly TaskView[], query: string): WorkS
       (task): WorkSearchRow => ({
         taskId: task.id,
         label: task.title,
-        context: areaWord(jobPlaceOf(task)),
+        context: jobPlaceName(jobPlaceOf(task)),
         refusal: null,
       }),
     )

@@ -1,5 +1,6 @@
 import { HERE } from "@shared/deviceNames";
 import { showsStageGreeting } from "@shared/firstRun";
+import * as m from "@shared/i18n/messages.generated";
 import { nowGroupOf } from "@shared/nowPanel";
 import {
   memo,
@@ -43,12 +44,20 @@ function crewSummaryRoom(): SummaryRoom {
       top: box("[data-topbar]")?.bottom ?? 0,
       bottom: box("[data-prompt-dock]")?.top ?? window.innerHeight,
     },
+    foot: Math.min(
+      ...["[data-studio-facts]", "[data-last-turn]"].map(
+        (selector) => box(selector)?.top ?? window.innerHeight,
+      ),
+    ),
     avoid: [...document.querySelectorAll(RAIL_CONTENTS_SELECTOR)].map((panel) => {
       const { left, top, right, bottom } = panel.getBoundingClientRect();
       return { left, top, right, bottom };
     }),
   };
 }
+
+/** Which side each computer plugs in at, kept while the app runs, so nobody finds them moved after Settings. */
+const PORTS_HELD = new Map<string, number>();
 
 /** Reduced motion supplies no later frame after rail folds or an intrinsic
  * panel resize, so the room follows its layout independently of stage time. */
@@ -62,7 +71,7 @@ function observeCrewSummaryRoom(changed: () => void): () => void {
   const watch = () => {
     const next = new Set(
       document.querySelectorAll(
-        `${RAIL_CONTENTS_SELECTOR}, [data-rail], [data-topbar], [data-prompt-dock]`,
+        `${RAIL_CONTENTS_SELECTOR}, [data-rail], [data-topbar], [data-prompt-dock], [data-studio-facts], [data-last-turn]`,
       ),
     );
     for (const element of watched) if (!next.has(element)) sizes.unobserve(element);
@@ -104,6 +113,20 @@ export const useListening = () => {
   const onCall = useAnyCallOn();
   return useShellStore((s) => s.recording || s.inputText.length > 0) || onCall;
 };
+
+/** The row over the message box that goes on with the game (../game/GoOn.tsx), px: the stage stands half of it higher. */
+const GO_ON_ROW = 52;
+
+/** Starts a message about a work area, after anything already typed, for the person to finish. */
+function askGmFor(place: string): void {
+  const state = useShellStore.getState();
+  const typed = state.inputText.trimEnd();
+  const start = `${m.crewAreaAskDraft({ place })} `;
+  state.setInputText(typed ? `${typed}\n\n${start}` : start);
+  state.focusMainMessage();
+}
+
+const openDevices = () => useShellStore.setState({ view: "settings", settingsSection: "devices" });
 
 /**
  * Character, window-centred, painted behind the rails and cards, with its
@@ -183,6 +206,14 @@ export const HomeMate = memo(function HomeMate() {
   );
   useEffect(() => roster.setGrouping(grouping), [roster, grouping]);
   const openRecord = useShellStore((s) => s.openRecord);
+  const focusCard = useShellStore((s) => s.focusCard);
+  // One that needs the person opens what it asks; any other opens its task.
+  const openHelper = (id: string) => {
+    const task = facts[id]?.task;
+    const card = task && (task.waitingCardId ?? task.minimizedCardId);
+    if (task && card && nowGroupOf(task) === "waiting" && focusCard(card)) return;
+    openRecord(id);
+  };
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the
   // core has read the record, and only for the words not yet taught.
@@ -209,7 +240,11 @@ export const HomeMate = memo(function HomeMate() {
     (firstRun?.gateOpen === true || showsStageGreeting(firstRun, showCards));
   const asked = Object.values(facts).some((fact) => nowGroupOf(fact.task) === "waiting");
   const [table] = useState(
-    () => new CartridgeTable({ placeOf: () => "code", stepsOf: () => 0, checks: () => false }),
+    () =>
+      new CartridgeTable(
+        { placeOf: () => "code", stepsOf: () => 0, checks: () => false },
+        PORTS_HELD,
+      ),
   );
   useMemo(() => {
     table.facts = {
@@ -241,8 +276,11 @@ export const HomeMate = memo(function HomeMate() {
     const timer = window.setTimeout(() => setCharacterBehindCards(true), duration);
     return () => window.clearTimeout(timer);
   }, [showCards]);
+  const [near, setNear] = useState(false);
+  const [viewHost, setViewHost] = useState<HTMLDivElement | null>(null);
   return (
-    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    // Clipped, not hidden: a Tab to a helper out of view must not scroll the window (crewPointer.ts brings it in).
+    <div style={{ position: "absolute", inset: 0, overflow: "clip", pointerEvents: "none" }}>
       <div
         ref={frameRef}
         data-character-frame=""
@@ -250,7 +288,8 @@ export const HomeMate = memo(function HomeMate() {
         style={{
           position: "absolute",
           left: "50%",
-          top: `var(--crew-camera-top, ${STAGE_TOP})`,
+          // A growing message lifts it, but never the board out under the top bar.
+          top: `var(--crew-camera-top, max(${STAGE_TOP} - ${GO_ON_ROW / 2}px, var(--crew-top-least, 0px)))`,
           transform: "translate(-50%,-50%)",
           opacity: showCards ? 0 : 1,
           visibility: showCards ? "hidden" : "visible",
@@ -262,7 +301,11 @@ export const HomeMate = memo(function HomeMate() {
           names={names}
           labelsInMono={crewLabels === "key"}
           facts={facts}
-          onOpen={openRecord}
+          onOpen={openHelper}
+          onAskGm={askGmFor}
+          onDevices={openDevices}
+          viewHost={viewHost}
+          onNear={setNear}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
           interactive={!showCards}
@@ -280,9 +323,11 @@ export const HomeMate = memo(function HomeMate() {
             folding={firstmateFolding}
             hidden={showCards}
             submitSignal={submitted}
+            near={near}
           />
         </CrewStage>
       </div>
+      <div ref={setViewHost} style={{ display: "contents" }} />
     </div>
   );
 });

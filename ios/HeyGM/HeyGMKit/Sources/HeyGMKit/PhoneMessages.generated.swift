@@ -1793,6 +1793,16 @@ public enum PhoneMessages {
     public static func `correctionOfferUntilMerges`(`task`: String) -> String { PhoneWords.format("correctionOfferUntilMerges", [`task`]) }
     public static func `correctionOfferYourCorrection`() -> String { PhoneWords.format("correctionOfferYourCorrection", []) }
     public static func `crewAPart`() -> String { PhoneWords.format("crewAPart", []) }
+    public static func `crewAreaAsk`(`place`: String) -> String { PhoneWords.format("crewAreaAsk", [`place`]) }
+    public static func `crewAreaAskDraft`(`place`: String) -> String { PhoneWords.format("crewAreaAskDraft", [`place`]) }
+    public static func `crewAreaEmpty`() -> String { PhoneWords.format("crewAreaEmpty", []) }
+    public static func `crewAreaHelpers`(`count`: Int, `place`: String) -> String { PhoneWords.format("crewAreaHelpers", [`count`, `place`]) }
+    public static func `crewAreaResting`() -> String { PhoneWords.format("crewAreaResting", []) }
+    public static func `crewComputerAway`() -> String { PhoneWords.format("crewComputerAway", []) }
+    public static func `crewComputerAwayEmpty`() -> String { PhoneWords.format("crewComputerAwayEmpty", []) }
+    public static func `crewComputerReady`() -> String { PhoneWords.format("crewComputerReady", []) }
+    public static func `crewFamilyBuild`() -> String { PhoneWords.format("crewFamilyBuild", []) }
+    public static func `crewFamilyDesign`() -> String { PhoneWords.format("crewFamilyDesign", []) }
     public static func `crewFirstmateLabel`(`state`: String) -> String { PhoneWords.format("crewFirstmateLabel", [`state`]) }
     public static func `crewLabelReview`(`name`: String) -> String { PhoneWords.format("crewLabelReview", [`name`]) }
     public static func `crewLabels`() -> String { PhoneWords.format("crewLabels", []) }
@@ -1801,16 +1811,22 @@ public enum PhoneMessages {
     public static func `crewOrbitLabel`(`idle`: String, `working`: String) -> String { PhoneWords.format("crewOrbitLabel", [`idle`, `working`]) }
     public static func `crewOutOfReach`() -> String { PhoneWords.format("crewOutOfReach", []) }
     public static func `crewPartsCount`(`finished`: String, `running`: String, `waiting`: String) -> String { PhoneWords.format("crewPartsCount", [`finished`, `running`, `waiting`]) }
+    public static func `crewPlaceAnimation`() -> String { PhoneWords.format("crewPlaceAnimation", []) }
     public static func `crewPlaceArt`() -> String { PhoneWords.format("crewPlaceArt", []) }
     public static func `crewPlaceCode`() -> String { PhoneWords.format("crewPlaceCode", []) }
+    public static func `crewPlaceDesign`() -> String { PhoneWords.format("crewPlaceDesign", []) }
     public static func `crewPlaceLevels`() -> String { PhoneWords.format("crewPlaceLevels", []) }
+    public static func `crewPlaceRelease`() -> String { PhoneWords.format("crewPlaceRelease", []) }
     public static func `crewPlaceSound`() -> String { PhoneWords.format("crewPlaceSound", []) }
     public static func `crewPlaceStory`() -> String { PhoneWords.format("crewPlaceStory", []) }
     public static func `crewPlaceTests`() -> String { PhoneWords.format("crewPlaceTests", []) }
+    public static func `crewPlaceUi`() -> String { PhoneWords.format("crewPlaceUi", []) }
     public static func `crewPreviousComputers`() -> String { PhoneWords.format("crewPreviousComputers", []) }
     public static func `crewPreviousProjects`() -> String { PhoneWords.format("crewPreviousProjects", []) }
     public static func `crewProgramsAndParts`() -> String { PhoneWords.format("crewProgramsAndParts", []) }
     public static func `crewProjectGroups`() -> String { PhoneWords.format("crewProjectGroups", []) }
+    public static func `crewResting`() -> String { PhoneWords.format("crewResting", []) }
+    public static func `crewShowAll`(`count`: Int) -> String { PhoneWords.format("crewShowAll", [`count`]) }
     public static func `crewStateIdle`() -> String { PhoneWords.format("crewStateIdle", []) }
     public static func `crewStateWorking`() -> String { PhoneWords.format("crewStateWorking", []) }
     public static func `crewSummaryAnotherTask`() -> String { PhoneWords.format("crewSummaryAnotherTask", []) }
@@ -3106,6 +3122,7 @@ public enum PhoneMessages {
     public static func `gameNameDefault`() -> String { PhoneWords.format("gameNameDefault", []) }
     public static func `gameNameLabel`() -> String { PhoneWords.format("gameNameLabel", []) }
     public static func `gameNameSave`() -> String { PhoneWords.format("gameNameSave", []) }
+    public static func `gameNew`() -> String { PhoneWords.format("gameNew", []) }
     public static func `gameNewTitle`() -> String { PhoneWords.format("gameNewTitle", []) }
     public static func `gameNextPart`() -> String { PhoneWords.format("gameNextPart", []) }
     public static func `gameNotFunAsk`() -> String { PhoneWords.format("gameNotFunAsk", []) }
@@ -13177,6 +13194,16 @@ extension PhoneWords {
         "correctionOfferUntilMerges": ["task"],
         "correctionOfferYourCorrection": [],
         "crewAPart": [],
+        "crewAreaAsk": ["place"],
+        "crewAreaAskDraft": ["place"],
+        "crewAreaEmpty": [],
+        "crewAreaHelpers": ["count", "place"],
+        "crewAreaResting": [],
+        "crewComputerAway": [],
+        "crewComputerAwayEmpty": [],
+        "crewComputerReady": [],
+        "crewFamilyBuild": [],
+        "crewFamilyDesign": [],
         "crewFirstmateLabel": ["state"],
         "crewLabelReview": ["name"],
         "crewLabels": [],
@@ -13185,16 +13212,22 @@ extension PhoneWords {
         "crewOrbitLabel": ["idle", "working"],
         "crewOutOfReach": [],
         "crewPartsCount": ["finished", "running", "waiting"],
+        "crewPlaceAnimation": [],
         "crewPlaceArt": [],
         "crewPlaceCode": [],
+        "crewPlaceDesign": [],
         "crewPlaceLevels": [],
+        "crewPlaceRelease": [],
         "crewPlaceSound": [],
         "crewPlaceStory": [],
         "crewPlaceTests": [],
+        "crewPlaceUi": [],
         "crewPreviousComputers": [],
         "crewPreviousProjects": [],
         "crewProgramsAndParts": [],
         "crewProjectGroups": [],
+        "crewResting": [],
+        "crewShowAll": ["count"],
         "crewStateIdle": [],
         "crewStateWorking": [],
         "crewSummaryAnotherTask": [],
@@ -14490,6 +14523,7 @@ extension PhoneWords {
         "gameNameDefault": [],
         "gameNameLabel": [],
         "gameNameSave": [],
+        "gameNew": [],
         "gameNewTitle": [],
         "gameNextPart": [],
         "gameNotFunAsk": [],
@@ -22855,6 +22889,8 @@ extension PhoneWords {
         "cardThreadMessageCount": "count",
         "cardThreadSettingsCount": "count",
         "composerLines": "count",
+        "crewAreaHelpers": "count",
+        "crewShowAll": "count",
         "crewmateCut": "count",
         "crewmateEarlier": "count",
         "crewmateMoreLines": "count",

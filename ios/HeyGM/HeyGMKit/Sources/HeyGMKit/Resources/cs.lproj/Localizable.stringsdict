@@ -1683,6 +1683,46 @@
       <string>%1$ld řádků</string>
     </dict>
   </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocník</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocníci</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocníka</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocníků</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Zobrazit %1$ld</string>
+      <key>few</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>many</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+      <key>other</key>
+      <string>Zobrazit všechny (%1$ld)</string>
+    </dict>
+  </dict>
   <key>crewmateCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
