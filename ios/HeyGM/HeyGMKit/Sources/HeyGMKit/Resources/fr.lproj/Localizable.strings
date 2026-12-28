@@ -2890,6 +2890,15 @@
 "gameDemoSaved" = "Enregistré";
 "gameDemoTitle" = "Les nouveaux joueurs aiment-ils votre démo ?";
 "gameDemoWhy" = "Montrez ce que vous avez construit à des gens qui ne l’ont jamais vu, et regardez-les jouer.";
+"gameDiaryBack" = "Retour au studio";
+"gameDiaryBuilding" = "Votre jeu se construit";
+"gameDiaryMinute" = "Minute %1$@";
+"gameDiaryMore" = "D’autres images arrivent à mesure que votre jeu s’améliore.";
+"gameDiaryNow" = "Y jouer maintenant";
+"gameDiaryOlder" = "C’est une image plus ancienne. Vous jouerez à la version la plus récente.";
+"gameDiaryPlayNote" = "Il s’ouvre dans votre navigateur. Certaines choses peuvent être inachevées.";
+"gameDiaryRuns" = "Votre jeu tourne";
+"gameDiaryWait" = "La première image arrive dès que votre jeu tourne. Vous pouvez continuer à parler à votre GM.";
 "gameDoneMissing" = "Pas encore";
 "gameDraftBuild" = "Construis la prochaine petite partie de mon jeu %2$@, jusqu’à ce qu’elle ait l’air finie et se joue comme telle. Lis d’abord les pages dans %1$@, puis dis-moi quelle partie tu construirais et pourquoi.";
 "gameDraftCrash" = "Mon jeu %2$@ plante chez certains joueurs. Aide-moi à trouver la cause, montre-moi la preuve et corrige d’abord le pire. Lis d’abord les pages dans %1$@, puis demande-moi les rapports.";
@@ -3212,7 +3221,7 @@
 "gameReadyLooking" = "Je le cherche…";
 "gameReadyMissing" = "Je ne l’ai pas trouvé aux endroits habituels. Il est peut-être ailleurs.";
 "gameReadyNeeds" = "%1$@ a besoin de %2$@, donc je cherche %2$@.";
-"gameReadyOther" = "Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.";
+"gameReadyOther" = "Je n’ai pas encore de guide pour ce moteur, alors je vérifierai davantage en cours de route. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.";
 "gameReadyStuck" = "Je suis bloqué, aide-moi";
 "gameReadyTeach" = "Me montrer comment l’installer";
 "gameReadyTitle" = "%1$@ est-il sur votre ordinateur ?";

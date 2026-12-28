@@ -3443,6 +3443,15 @@
     <string name="gameDemoSaved">Salvo</string>
     <string name="gameDemoTitle">Pessoas novas gostam da sua demo?</string>
     <string name="gameDemoWhy">Mostre o que você construiu a pessoas que nunca viram o jogo e observe como elas jogam.</string>
+    <string name="gameDiaryBack">Voltar ao estúdio</string>
+    <string name="gameDiaryBuilding">Criando seu jogo</string>
+    <string name="gameDiaryMinute">Minuto %1$s</string>
+    <string name="gameDiaryMore">Mais imagens chegam conforme seu jogo melhora.</string>
+    <string name="gameDiaryNow">Jogar agora</string>
+    <string name="gameDiaryOlder">Esta é uma imagem mais antiga. Você joga a versão mais nova.</string>
+    <string name="gameDiaryPlayNote">Abre no seu navegador. Algumas coisas podem estar inacabadas.</string>
+    <string name="gameDiaryRuns">Seu jogo funciona</string>
+    <string name="gameDiaryWait">A primeira imagem chega assim que seu jogo funcionar. Você pode continuar falando com o GM.</string>
     <string name="gameDoneMissing">Ainda não</string>
     <string name="gameDraftBuild">Construa a próxima parte pequena do meu jogo %2$s, até que ela pareça pronta. Leia primeiro as páginas em %1$s e me diga qual parte você construiria e por quê.</string>
     <string name="gameDraftCrash">Meu jogo %2$s fecha sozinho para alguns jogadores. Me ajude a achar a causa, me mostre a prova e conserte primeiro o pior problema. Leia primeiro as páginas em %1$s e depois me peça os relatórios.</string>
@@ -3765,7 +3774,7 @@
     <string name="gameReadyLooking">Procurando...</string>
     <string name="gameReadyMissing">Não encontrei nos lugares de sempre. Pode estar em outro lugar.</string>
     <string name="gameReadyNeeds">%1$s precisa de %2$s, então procuro %2$s.</string>
-    <string name="gameReadyOther">Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.</string>
+    <string name="gameReadyOther">Ainda não tenho um guia para este motor, então vou conferir mais coisas pelo caminho. Seus planos de história, arte e som funcionam com qualquer motor.</string>
     <string name="gameReadyStuck">Travei, me ajude</string>
     <string name="gameReadyTeach">Mostrar como instalar</string>
     <string name="gameReadyTitle">%1$s está no seu computador?</string>

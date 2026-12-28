@@ -2890,6 +2890,15 @@
 "gameDemoSaved" = "Guardado";
 "gameDemoTitle" = "¿Disfruta la gente nueva de tu demo?";
 "gameDemoWhy" = "Enseña lo que has construido a gente que nunca lo ha visto y mira cómo juega.";
+"gameDiaryBack" = "Volver al estudio";
+"gameDiaryBuilding" = "Creando tu juego";
+"gameDiaryMinute" = "Minuto %1$@";
+"gameDiaryMore" = "Llegarán más imágenes a medida que tu juego mejore.";
+"gameDiaryNow" = "Jugar ahora";
+"gameDiaryOlder" = "Es una imagen anterior. Jugarás a la versión más nueva.";
+"gameDiaryPlayNote" = "Se abre en tu navegador. Puede haber cosas sin terminar.";
+"gameDiaryRuns" = "Tu juego funciona";
+"gameDiaryWait" = "La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.";
 "gameDoneMissing" = "Todavía no";
 "gameDraftBuild" = "Construye la siguiente parte pequeña de mi juego %2$@, hasta que se vea y se sienta terminada. Lee primero las páginas de %1$@ y dime qué parte construirías y por qué.";
 "gameDraftCrash" = "Mi juego %2$@ se cierra a algunos jugadores. Ayúdame a encontrar la causa, enséñame la prueba y arregla primero el peor problema. Lee primero las páginas de %1$@ y pídeme los informes.";
@@ -3212,7 +3221,7 @@
 "gameReadyLooking" = "Buscándolo...";
 "gameReadyMissing" = "No lo he encontrado en los lugares habituales. Puede que esté en otro sitio.";
 "gameReadyNeeds" = "%1$@ necesita %2$@, así que busco %2$@.";
-"gameReadyOther" = "Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.";
+"gameReadyOther" = "Aún no tengo una guía para este motor, así que comprobaré más cosas sobre la marcha. Tus planes de historia, arte y sonido sirven con cualquier motor.";
 "gameReadyStuck" = "Estoy atascado, ayúdame";
 "gameReadyTeach" = "Enséñame a instalarlo";
 "gameReadyTitle" = "¿Está %1$@ en tu ordenador?";

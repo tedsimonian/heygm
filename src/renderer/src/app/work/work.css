@@ -70,6 +70,10 @@
 body:has([data-game-go-on]) .fm-tray-room {
   padding-bottom: calc(var(--prompt-floor) + 172px);
 }
+/* The game's sheet has the one main button of the screen while it is open. */
+:has(> .fm-tray-room [data-studio-tray="game"]) .fm-go-on {
+  visibility: hidden;
+}
 .fm-tray {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;

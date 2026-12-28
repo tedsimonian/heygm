@@ -2890,6 +2890,15 @@
 "gameDemoSaved" = "已保存";
 "gameDemoTitle" = "新玩家喜欢你的演示版吗？";
 "gameDemoWhy" = "把做好的部分给从没见过的人看，并观察他们怎么玩。";
+"gameDiaryBack" = "回到工作室";
+"gameDiaryBuilding" = "正在制作你的游戏";
+"gameDiaryMinute" = "第 %1$@ 分钟";
+"gameDiaryMore" = "游戏变得更好时，会有更多图片。";
+"gameDiaryNow" = "现在就玩";
+"gameDiaryOlder" = "这是较早的图片。你玩到的是最新版本。";
+"gameDiaryPlayNote" = "它会在浏览器中打开。有些地方可能还没做完。";
+"gameDiaryRuns" = "你的游戏能运行了";
+"gameDiaryWait" = "游戏一能运行，就会出现第一张图片。你可以继续和 GM 聊。";
 "gameDoneMissing" = "还没有";
 "gameDraftBuild" = "请做我的游戏“%2$@”的下一小部分，直到它看起来和玩起来都像成品。先读 %1$@ 里的页面，再告诉我你会做哪一部分，以及为什么。";
 "gameDraftCrash" = "我的游戏“%2$@”在一些玩家那里会崩溃。请帮我找出原因，给我看证据，先修最严重的问题。先读 %1$@ 里的页面，再向我要报告。";
@@ -3212,7 +3221,7 @@
 "gameReadyLooking" = "正在查找...";
 "gameReadyMissing" = "我在常见的位置没有找到它。它可能在别的地方。";
 "gameReadyNeeds" = "%1$@ 需要 %2$@，所以我会找 %2$@。";
-"gameReadyOther" = "我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。";
+"gameReadyOther" = "我还没有这个引擎的指南，所以过程中我会多做检查。你的剧情、美术和声音计划适用于任何引擎。";
 "gameReadyStuck" = "我卡住了，帮帮我";
 "gameReadyTeach" = "教我怎么安装";
 "gameReadyTitle" = "你的电脑上有 %1$@ 吗？";
