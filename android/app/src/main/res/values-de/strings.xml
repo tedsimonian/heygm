@@ -1090,6 +1090,7 @@
         <item quantity="one">%1$s Commit wird niemandem gutgeschrieben: Seine Autor- oder Committer-Adresse gehört keiner Person</item>
         <item quantity="other">%1$s Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person</item>
     </plurals>
+    <string name="cardCostClosedTask">Die abgeschlossene Aufgabe „%3$s“ und die daraus entstandene Arbeit haben etwa %2$s ausgegeben und damit ihr Limit von %1$s überschritten.</string>
     <string name="cardCreditsKeepWaiting">Weiter warten</string>
     <string name="cardCrewRefusedHeld">Auf diesem Konto startet keine neue Helfer-Arbeit, und Helfer-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.</string>
     <string name="cardCrewRefusedKeep">Zurückgehalten lassen</string>
