@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "game-editors-save-gap",
+      "kind": "fix",
+      "area": "other",
+      "title": "Saving an editor never overwrites a helper by accident",
+      "body": "If a helper changed the same number while your save was still finishing, your next save could replace it without asking. Now HeyGM shows both numbers and you pick. A change also stays with the right power or item when a helper adds a new one above it.",
+      "noPicture": "No picture is kept in the repository yet.",
+      "noDocsSite": "The docs site here is the original app's and is not published.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

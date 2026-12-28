@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Input } from "./Input";
 
 export type NumberStepperProps = {
@@ -31,7 +31,8 @@ export function NumberInput({
 }: Omit<NumberStepperProps, "less" | "more"> & { style?: React.CSSProperties }) {
   const held = String(value);
   const [typed, setTyped] = useState(held);
-  useEffect(() => {
+  // Before it is drawn: a number typed right after a discard must not land behind the old one.
+  useLayoutEffect(() => {
     setTyped((now) => (now !== "" && Number(now) === value ? now : held));
   }, [value, held]);
   return (

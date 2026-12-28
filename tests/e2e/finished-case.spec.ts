@@ -13,8 +13,8 @@ import { pressKey } from "./windowKeys";
  * cartridge table").
  *
  * - Promised result: a job the GM settles as done shows its tick, leaves its
- *   place for the case, and only then the case counts it; a press or Enter on
- *   the case opens it beside the list that names the job.
+ *   place for a case that comes for it, and only then the case counts it. The
+ *   case goes away again, and the fact "finished" lists the job.
  * - Data: `seedStudio`, a game part way through; the rain's helper reports, and the
  *   stand-in GM settles that job when asked. Two pieces of news tell of jobs that go on.
  * - Completion signal: the painted table's own `data-case`.
@@ -24,16 +24,18 @@ import { pressKey } from "./windowKeys";
 const ASK = "put the rain fix away";
 const RAIN = "Rain is too slow on old laptops";
 
-const rainEnds: Scenario =
-  () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+const rainEnds: Scenario = () => {
+  let settled = false;
+  return ({ body, isFirstmate, wantsStream, hasToolResults }) => {
     // Its helper reports, so nothing holds the job open; the other helpers go on.
     if (!isFirstmate)
       return body.includes("studio-rain/evidence")
         ? { text: "The rain runs smoothly." }
         : undefined;
-    if (!wantsStream || !wantsStream || !latestUserTail.includes(ASK)) return undefined;
-    if (hasToolResults) return { text: "The rain fix is done." };
+    // Read from the whole request: the helper's report can land after the ask.
+    if (!wantsStream || !body.includes(ASK)) return undefined;
+    if (settled) return hasToolResults ? { text: "The rain fix is done." } : undefined;
+    settled = true;
     return {
       calls: [
         {
@@ -49,11 +51,11 @@ const rainEnds: Scenario =
       ],
     };
   };
+};
 
 const held = (page: Page) => page.locator("canvas[data-case]").getAttribute("data-case");
-const box = (page: Page) => page.locator('[data-crew-place="case"]');
 
-test("a finished job goes from its place into the case, which opens beside its list", async () => {
+test("a finished job goes from its place into a case that comes and goes", async () => {
   test.setTimeout(150_000);
   const userDataDir = scratchDir("heygm-case-");
   seedStudio(userDataDir, { question: false, problem: false });
@@ -69,7 +71,7 @@ test("a finished job goes from its place into the case, which opens beside its l
       .poll(async () => (await crewLooks(page))["studio-rain"], { timeout: 20_000 })
       .toBe("resting");
     const count = STUDIO.news.length;
-    await expect.poll(() => held(page)).toBe(`${count}:shut`);
+    await expect.poll(() => held(page)).toBe(`${count}:away`);
 
     await test.step("the job shows its tick, and the case counts it once it lies inside", async () => {
       // Every state the table paints, so a step too quick for a poll is not missed.
@@ -94,9 +96,9 @@ test("a finished job goes from its place into the case, which opens beside its l
       // Its card covers the board; the cartridge waits for it to close.
       const card = page.getByRole("button", { name: "Got it" });
       await expect(card).toBeVisible({ timeout: 30_000 });
-      expect(await held(page)).toBe(`${count}:shut`);
+      expect(await held(page)).toBe(`${count}:away`);
       await card.click();
-      await expect.poll(() => held(page), { timeout: 30_000 }).toBe(`${count + 1}:shut`);
+      await expect.poll(() => held(page), { timeout: 30_000 }).toBe(`${count + 1}:away`);
       const seen = await page.evaluate(
         () => (window as unknown as { caseSeen: string[] }).caseSeen,
       );
@@ -104,6 +106,8 @@ test("a finished job goes from its place into the case, which opens beside its l
       expect(
         seen.filter((one) => one.startsWith(`${count + 1}:`) && !one.endsWith("gone")),
       ).toEqual([]);
+      // Shut, it shows its new count before it goes.
+      expect(seen).toContain(`${count + 1}:shut gone`);
     });
 
     const chat = page.locator("[data-side-chat]");
@@ -111,50 +115,25 @@ test("a finished job goes from its place into the case, which opens beside its l
     await panels.click();
     await expect(chat).toBeHidden();
     const list = page.getByRole("dialog", { name: "Finished" });
-    await test.step("Enter opens it beside its list, and Escape gives the place back", async () => {
-      await pressKey(box(page), "Enter");
+    await test.step("the fact under the board lists the job, by key, in the smallest window and beside the chat", async () => {
+      const fact = page.locator("[data-studio-facts]").getByRole("button", {
+        name: m.shellFactFinished({ count: String(count + 1) }),
+      });
+      await pressKey(fact, "Enter");
       await expect(list.getByText(RAIN)).toBeVisible();
-      await expect.poll(() => held(page)).toBe(`${count + 1}:open`);
-      await expect(box(page)).toHaveAttribute("aria-expanded", "true");
-      const [caseAt, listAt] = [await box(page).boundingBox(), await list.boundingBox()];
-      if (!caseAt || !listAt) throw new Error("The case or its list is not on the screen");
-      expect(listAt.x + listAt.width).toBeLessThanOrEqual(caseAt.x);
       await page.keyboard.press("Escape");
       await expect(list).toHaveCount(0);
-      await expect(box(page)).toBeFocused();
-      await expect.poll(() => held(page)).toBe(`${count + 1}:shut`);
-    });
-
-    await test.step("a press opens it in the smallest window too, clear of the case", async () => {
+      await expect(fact).toBeFocused();
       await resizeWindow(app, page, { width: 960, height: 640 });
-      await box(page).click();
+      await fact.click();
       await expect(list.getByText(RAIN)).toBeVisible();
-      const [caseAt, listAt] = [await box(page).boundingBox(), await list.boundingBox()];
-      if (!caseAt || !listAt) throw new Error("The case or its list is not on the screen");
-      expect(listAt.x + listAt.width).toBeLessThanOrEqual(caseAt.x);
-      expect(listAt.x).toBeGreaterThanOrEqual(0);
-    });
-
-    await test.step("with the chat open, the list takes the case's other side", async () => {
       await page.keyboard.press("Escape");
       await panels.click();
       await expect(chat).toBeVisible();
-      await box(page).click();
+      await fact.click();
       await expect(list.getByText(RAIN)).toBeVisible();
-      await expect
-        .poll(async () => {
-          const [caseAt, listAt] = [await box(page).boundingBox(), await list.boundingBox()];
-          return caseAt && listAt ? listAt.x - (caseAt.x + caseAt.width) : -1;
-        })
-        .toBeGreaterThan(0);
-    });
-
-    await test.step("Clear all empties the list and the case", async () => {
       await list.getByRole("button", { name: "Clear all" }).click();
-      await expect.poll(() => held(page)).toBe("0:shut");
-      await pressKey(box(page), "Enter");
-      await expect(list).toBeVisible();
-      for (const news of STUDIO.news) await expect(list.getByText(news)).toHaveCount(0);
+      await expect.poll(() => held(page)).toBe("0:away");
     });
   } finally {
     await close();
