@@ -29,7 +29,7 @@
   "mac.first.title": "First start on a Mac.",
   "mac.first.text": "Open HeyGM once. Your Mac will stop it, because HeyGM is free and has no paid Apple account. Open System Settings, then Privacy & Security, scroll down and press Open Anyway. Do this within an hour, and type your Mac password when it asks.",
   "mac.update.title": "New version.",
-  "mac.update.text": "On a Mac, HeyGM can’t update itself yet. Download the newest version here and replace the old one.",
+  "mac.update.text": "On a Mac, HeyGM can’t update itself yet. Download the newest version here and replace the old one. Your Mac may ask you to press Open Anyway again.",
   "home.notReady": "Download coming soon",
   "home.fact1": "Free and open source",
   "home.fact2": "Supports Windows and Linux, macOS coming soon",
