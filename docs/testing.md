@@ -206,7 +206,6 @@ The job log keeps the phase, boot id and outcomes, not the password or native by
 
 ## Windows feasibility observations
 
-The opt-in hosted Windows investigation is `docs/windows-feasibility.md`.
 It collects results with disposable data and synthetic sign-ins; it is not a Windows support promise, a recurring suite or a release gate.
 A check that needs the Ubuntu package under WSL 2 requests `wsl.yml` (`docs/linux-packages.md`, "A WSL computer"), or makes the same computer on a PC of its own with `scripts/wsl-over-ssh.sh` ("A WSL computer on a PC of your own").
 
@@ -1387,28 +1386,6 @@ Its job summary names each job GitHub never placed and why it reran or did not.
 Started by hand with a batch run's id, and an attempt when wanted, it is a dry run: its summary says what it would do, and it reruns nothing.
 `tests/unplaced-jobs.test.ts` runs the workflow's own step on recorded batch runs: one whose only failure was a job GitHub never placed, one with such a job beside a failed journey group, and one whose release notes check failed while a newer version of the batch cancelled the jobs still running or waiting.
 
-### A probe of a job GitHub never placed
-
-`mac-placement-probe.yml` is a disposable run that asks GitHub for a hosted Mac outside any batch and records what the run's later jobs see when GitHub never places one (`scripts/mac-placement-probe.mjs`).
-It starts by hand, or by a push of a branch named `tmp/mac-placement-probe`, which runs the probe at the pushed version and starts no branch check; the branch is deleted once its run ends.
-Its `label` and `retry_label` name the Mac each job asks for, and unset they ask where `MAC_QUEUES` sends the `native` kind ("Each Mac job's kind and size").
-Two legs ask for that Mac, one a job of the probe and one in `mac-placement-probe-leg.yml`, a called workflow, as a batch's Mac lanes run in called workflows.
-Once both end, `read` judges each with `neverPlaced` from `scripts/unplaced-jobs.mjs`, and when GitHub never placed one, `retry` asks for the same Mac again in the same attempt.
-Three jobs gated on `!cancelled()`, `cancelled()` and `failure()` show which status a later job reads after the legs.
-The last job writes the job summary: how each leg ended, its runner, steps and `needs` result, which gated jobs ran, how the retry ended, GitHub's annotation, and the verdict a batch's follow-on job would give.
-That verdict passes when each leg passed, or when each leg that did not was never placed and the retry passed; the last job fails when it does not.
-The summary also lists the checks at the run's version that the app reads as red (`src/shared/checkSnapshot.ts`).
-A leg GitHub never placed in a called workflow gives later jobs `needs.<job>.result` `abandoned`, neither `failure` nor `cancelled`, so `cancelled()` and `failure()` read false, `!cancelled()` and `always()` hold, and a job that waits for a `failure` result skips.
-GitHub then ends the run `failure`, with its own `Internal server error` annotation on the workflow, even when the retry and every later job passed.
-GitHub's newest-checks list keeps a cancelled check of an attempt even beside a later check of the same name in that attempt, so the app's reading holds on the cancelled leg whatever the verdict.
-A later job can therefore retry in the same attempt and decide a verdict, yet neither the run's conclusion nor its checks carry it: a batch ends its hold on that verdict only once the app reads it in place of the cancelled check.
-GitHub lists a job that skipped under its name's unrendered expression, so the probe reads a skipped job's purpose after the trigger.
-No label makes GitHub refuse a job: a larger Mac or a retired image waits or is placed, and a larger Mac is billed by the minute, so a larger label is asked for only with the captain's yes.
-The probe meets a refusal only when GitHub is short of Macs, most likely soon after a batch's Mac job was never placed, and a run that meets none says so and shows nothing about one.
-Its Macs share the five hosted slots with a batch's four parallel jobs, and only one probe runs at a time.
-It holds only Actions and check reads, uses no secret beyond its own token, and runs on GitHub's own machines.
-`tests/mac-placement-probe.test.ts` runs the workflow's own steps on a recorded probe run whose called leg GitHub never placed, and on batch #91's recorded refusal for the paths that run did not take.
-
 ## A batch pull request
 
 A batch is one pull request (INF-3759's plan, pieces 2 and 3): a branch of this repository whose name starts with `heygm-batch/` holds the approved changes, one commit each, and its pull request against `main` runs the swept batch on its own version.
@@ -1452,7 +1429,6 @@ is never a main push),
 `Requested alpha` or `Requested stable` with ` rehearsal` for a dry run,
 `Requested TestFlight` or `Requested TestFlight status`,
 `Requested App Store` (the phone's App Store step,
-`docs/ios.md` "App Store releases"),
 `Requested Play upload` or `Requested Play move` (the Android app's Play release,
 `docs/android.md` "Releases on Google Play"),
 `Every four hours` (the App Store watch),
@@ -2017,7 +1993,6 @@ In the three workflows with a `base` input, a base of `main` reads as `origin/ma
 A request on `main`, a rerun and every call from another workflow are never replaced: `verify.yml` gives each a group of its own run and attempt, and the other three skip their replacing job, so nothing else cancels them.
 Cancel any other run no longer needed by its id (`POST /repos/{owner}/{repo}/actions/runs/{id}/cancel`);
 register a stop with each request of these four,
-and one whose change merged or whose task closed ends by itself (`docs/testing/ended-requests.md`).
 `phone.yml`'s `request` job refuses a branch request for every part, one with no `affected` or `parts`, without `task` and `reason`, on a light Linux machine before the run waits for a phone guest; `main`, a narrower request and the phone release's call pass.
 On a `tmp/` branch it also refuses, without `task` and `reason`, a request of product parts that leaves out its `parts` or its `device`, an affected request among them: a diagnostic names the parts it reproduces and the one device, and a sweep of more says which task needs it and why (fix 1 of INF-16742's phone queue review, the captain's pick "a tmp/ diagnostic phone run names its parts and device; a full diagnostic sweep must give its task and reason": `tmp/` diagnostic runs took 83 of one week's 376 phone Mac-hours).
 A wait-clock or tool request, which runs one job, and a scene evidence export pass; a task's own branch keeps its affected request.

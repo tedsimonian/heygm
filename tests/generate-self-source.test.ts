@@ -32,7 +32,7 @@ describe("generate-self-source", () => {
     if (outDir) rmSync(outDir, { recursive: true, force: true });
   });
 
-  it("archives source without test data, draft terms, the App Store listing or old pictures and indexes live behavior", async () => {
+  it("archives source without test data, draft terms or old pictures and indexes live behavior", async () => {
     outDir = scratchDir("heygm-self-source-");
     const result = spawnSync(process.execPath, [scriptPath, "--out", "."], {
       cwd: outDir,
@@ -49,7 +49,6 @@ describe("generate-self-source", () => {
       /^DATA-TERMS\.md$/,
       /^\.github\/readme\//,
       /^release-notes\/pictures\//,
-      /^packaging\/app-store\//,
       /^docs-site\/public\/.*\.(jpg|png|webp)$/,
     ];
     const tracked = spawnSync("git", ["ls-tree", "-rz", "--name-only", "HEAD"], {
