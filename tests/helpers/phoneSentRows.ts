@@ -22,9 +22,9 @@ const root = join(import.meta.dirname, "..", "..");
 const png = (path: string) => readFileSync(join(root, path)).toString("base64");
 /** Two pictures a person sends, the first wide and busy, the second small; and a third for a picture alone. */
 const PICTURES = {
-  wide: png("release-notes/pictures/home-scene-never-cut-light.png"),
+  wide: png("tests/fixtures/pictures/home-scene-never-cut-light.png"),
   small: png("packaging/build/dmg-background.png"),
-  alone: png("release-notes/pictures/activity-settles-setting-runs-light.png"),
+  alone: png("tests/fixtures/pictures/activity-settles-setting-runs-light.png"),
 };
 
 /** A PNG's own width and height, read from its header, which the phone tells each drawn picture apart by. */

@@ -11,10 +11,6 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
-  # The agreement a listing waited on may just have passed.
-  workflow_run:
-    workflows: [contributor-agreement]
-    types: [completed]
   schedule:
     - cron: "41 * * * *"
     - cron: "17 10 * * *"
