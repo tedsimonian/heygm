@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "slower-tests-on-github",
+      "reason": "Repo rule: GitHub now also runs the slower tests a pull request touches, which no job ran before. No app behavior changes."
+    }
+  ]
+}
