@@ -432,6 +432,25 @@ describe("the pull request's notes step", () => {
     expect(f.git("merge-base", base, source)).toBe(base);
     expect(f.cli("check", "--source", source, "--reviewed", source)).toContain("all covered");
   });
+
+  it("asks nothing of a change for files that reached main after its pull request's own base", () => {
+    const { f, base } = released();
+    f.git("checkout", "-q", "-b", "change");
+    f.commit("feat: this change", { "release-notes/changes/mine.json": note("mine") });
+    f.git("checkout", "-q", "main");
+    const { bump: _bump, ...unsized } = note("other");
+    f.commit("feat: another change, from before sizes", {
+      "release-notes/changes/other.json": unsized,
+    });
+    // GitHub checks a pull request out as main with the change merged into it.
+    f.git("merge", "-q", "--no-ff", "--no-edit", "change");
+    expect(() => f.cli("change", "--base", base)).toThrow(/other\.json: say how big/);
+    const step =
+      /name: The change file is here\n.*\n\s+run: node scripts\/release-notes\.ts (.+)/.exec(
+        readFileSync(".github/workflows/checks.yml", "utf8"),
+      )?.[1];
+    expect(f.cli(...(step ?? "").split(" "))).toContain("adds release-notes/changes/mine.json,");
+  });
 });
 
 /**
