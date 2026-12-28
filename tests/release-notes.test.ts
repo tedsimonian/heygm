@@ -76,6 +76,7 @@ class Fixture {
 }
 
 const note = (id: string, title = `Title of ${id}`, extra: Record<string, unknown> = {}) => ({
+  bump: "patch",
   entries: [
     {
       id,
@@ -413,6 +414,16 @@ describe("the pull request's notes step", () => {
         exclusions: [{ id: "internal-test", reason: "Tests only." }],
       },
     });
+    // The next version needs to know how big the change is (docs/releases.md).
+    expect(() => f.cli("change", "--base", "main")).toThrow(
+      'release-notes/changes/internal-test.json: say how big the change is with "bump"',
+    );
+    f.commit("test: say how big it is", {
+      "release-notes/changes/internal-test.json": {
+        bump: "patch",
+        exclusions: [{ id: "internal-test", reason: "Tests only." }],
+      },
+    });
     expect(f.cli("change", "--base", "main")).toContain("release-notes/changes/internal-test.json");
     f.git("checkout", "-q", "main");
     f.git("merge", "-q", "--squash", "change");
@@ -442,7 +453,7 @@ describe("the docs site declaration", () => {
   }
   const declaring = (id: string, extra: Record<string, unknown>) => {
     const { noDocsSite: _reason, ...entry } = note(id).entries[0] as Record<string, unknown>;
-    return { entries: [{ ...entry, ...extra }] };
+    return { bump: "patch", entries: [{ ...entry, ...extra }] };
   };
 
   it("refuses a change whose feature note declares nothing or names a page it did not edit, and passes an edited page or a reason", () => {
@@ -481,7 +492,10 @@ describe("the docs site declaration", () => {
     f.commit("fix: a fix", {
       "src.txt": "1",
       "release-notes/changes/new.json": declaring("new-fix", { kind: "fix" }),
-      "release-notes/changes/tool.json": { exclusions: [{ id: "tool", reason: "Tooling." }] },
+      "release-notes/changes/tool.json": {
+        bump: "patch",
+        exclusions: [{ id: "tool", reason: "Tooling." }],
+      },
     });
     expect(f.cli("change", "--base", "main")).toContain("ledger is consistent");
   });
