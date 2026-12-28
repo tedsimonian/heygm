@@ -53,11 +53,8 @@ for (const theme of ["dark"] as const) {
       await setThemeViaSettings(page, theme, { close: false });
       const notify = settingRow(page, "notifications");
       const login = settingRow(page, "start-at-login");
-      const dock = settingRow(page, "show-in-dock");
       await expect(notify.getByRole("switch")).toBeChecked();
       await expect(login.getByRole("switch")).not.toBeChecked();
-      // Show in dock is the Mac's: Settings offers it only beside a Dock.
-      if (THIS_DESKTOP.dock) await expect(dock.getByRole("switch")).toBeChecked();
       const before = await page.evaluate(async () => ({
         notifications: await window.heygm.settings.getNotifications(),
         presence: await window.heygm.presence.get(),
@@ -97,29 +94,11 @@ for (const theme of ["dark"] as const) {
       await expect(login.getByRole("switch")).toBeChecked();
       await expect(login.getByRole("alert")).toHaveCount(0);
 
-      // The dock setting persists before its native operation returns. A
-      // refusal must re-read that partial success, not blindly undo the click.
-      if (THIS_DESKTOP.dock) {
-        await refuseNext(app, "inf:presence:set", true);
-        await dock.getByRole("switch").click();
-        await assertRefusal(dock.getByRole("alert"), REFUSAL);
-        await expect(dock.getByRole("switch")).not.toBeChecked();
-        expect(await page.evaluate(() => window.heygm.presence.get())).toEqual({
-          startAtLogin: true,
-          showInDock: false,
-        });
-        await page.screenshot({ path: test.info().outputPath(`dock-partial-${theme}.png`) });
-        await dock.getByRole("switch").click();
-        await expect(dock.getByRole("switch")).toBeChecked();
-        await expect(dock.getByRole("alert")).toHaveCount(0);
-      }
-
       // Reopening reads the saved values, rather than the previous component's state.
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await expect(notify.getByRole("switch")).not.toBeChecked();
       await expect(login.getByRole("switch")).toBeChecked();
-      if (THIS_DESKTOP.dock) await expect(dock.getByRole("switch")).toBeChecked();
       saveEvidence(`general-${theme}`, {
         before,
         notificationsFailure,
@@ -426,21 +405,6 @@ test("appearance refusals show the saved look again and say why beside the choic
     await expect(theme.getByRole("alert")).toHaveCount(0);
     await expect.poll(async () => (await savedLook(page)).theme).toBe("light");
 
-    // The window wash is the Mac's: Settings offers it only beside the
-    // Mac's window material.
-    const wash = settingRow(page, "window-wash");
-    const slider = wash.getByRole("slider", { name: "Window wash" });
-    const savedWash = (await savedLook(page)).washStrength ?? 0;
-    if (THIS_DESKTOP.material) {
-      await refuseNext(app, "inf:settings:appearance:set");
-      await slider.fill(String(savedWash + 30));
-      await assertRefusal(wash.getByRole("alert"), REFUSAL);
-      await expect(slider).toHaveValue(String(savedWash));
-      // The refused wash says nothing about the theme, which stays as saved.
-      await expect(theme.getByRole("alert")).toHaveCount(0);
-      expect(await savedLook(page)).toMatchObject({ theme: "light", washStrength: savedWash });
-    }
-
     const size = settingRow(page, "size");
     const savedSize = (await savedLook(page)).size;
     const shown = await app.browserWindow(page);
@@ -458,7 +422,6 @@ test("appearance refusals show the saved look again and say why beside the choic
     await assertRefusal(size.getByRole("alert"), REFUSAL);
     await expect(size.getByRole("radio", { name: "100%", exact: true })).toBeChecked();
     expect(await zoom()).toBe(1);
-    await expect(wash.getByRole("alert")).toHaveCount(0);
     expect((await savedLook(page)).size).toBe(savedSize);
 
     // The unit is a look choice too, told where it is chosen.
@@ -476,7 +439,6 @@ test("appearance refusals show the saved look again and say why beside the choic
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Appearance", exact: true }).click();
     await expect(light).toBeChecked();
-    if (THIS_DESKTOP.material) await expect(slider).toHaveValue(String(savedWash));
     await expect(page.locator('[data-setting] [role="alert"]')).toHaveCount(0);
     expect(unhandled).toEqual([]);
   } finally {

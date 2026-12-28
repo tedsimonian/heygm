@@ -93,21 +93,5 @@ test("Cost per task's filter menus close on a press or focus outside, one at a t
   expect(document.activeElement).toBe(part(kinds, "summary"));
   await expect.poll(opened).toEqual({ projects: false, kinds: false });
 
-  // On the see-through window Settings' boxes take 55% fills, the filter's
-  // own row among them; the open menu over the readouts stays solid. Those
-  // fills hold only while Reduce transparency is off, which a Mac running the
-  // test may have on.
-  onTestFinished(() => commands.emulateReducedTransparency(null));
-  await commands.emulateReducedTransparency("no-preference");
-  document.documentElement.setAttribute("data-window-material", "translucent");
-  try {
-    await userEvent.click(part(projects, "summary"));
-    const row = getComputedStyle(projects).backgroundColor;
-    const menu = getComputedStyle(part(projects, "fieldset")).backgroundColor;
-    expect(alpha(row), `the filter's row (${row}) takes the see-through fill`).toBeLessThan(1);
-    expect(alpha(menu), `the open menu (${menu}) is solid`).toBe(1);
-  } finally {
-    document.documentElement.removeAttribute("data-window-material");
-  }
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

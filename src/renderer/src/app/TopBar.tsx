@@ -1,11 +1,11 @@
 import type { WindowControl, WindowState } from "@shared/channels/shell";
 import * as m from "@shared/i18n/messages.generated";
-import { MAC_WINDOW_BUTTONS_CLEARANCE, TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
+import { TOP_BAR_HEIGHT } from "@shared/topBar";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
-import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+import { WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { openGamePath } from "../game/gamePathStore";
 import { CoveredCall } from "./CoveredCall";
@@ -59,10 +59,9 @@ const Ico = {
 };
 
 /**
- * The window's own buttons where the app draws them (design skill readme,
- * "Linux desktop conventions"): Minimize, Maximize or Restore and Close
- * window at the top bar's right, over everything the window shows, as a
- * Mac's own buttons are at its left.
+ * The window's own buttons, the same on every desktop (design skill readme,
+ * "One window on every desktop"): Minimize, Maximize or Restore and Close
+ * window at the top bar's right, over everything the window shows.
  */
 function WindowControls() {
   const [state, setState] = useState<WindowState>({ maximized: false });
@@ -163,9 +162,6 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   const { keys: _settings, ...settingsKeys } = useCommandKeys("settings.open");
   const { keys: _find, ...findKeys } = useCommandKeys("commands.search");
   const { keys: _story, ...storyKeys } = useCommandKeys("story.open");
-  // A Mac's own buttons sit inset at the left; where the app draws them,
-  // they take the right (design skill readme, "Linux desktop conventions").
-  const appControls = thisDesktop().windowControls === "app";
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -189,11 +185,8 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
       data-topbar=""
       style={{
         height: TOP_BAR_HEIGHT,
-        // Leave room for a Mac's window buttons, which sit on the bar's line,
-        // or for the window's own buttons where the app draws them.
-        padding: appControls
-          ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
-          : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
+        // Leave room for the window's own buttons.
+        padding: `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`,
       }}
     >
       <div ref={startRef} data-topbar-start="">
@@ -244,7 +237,7 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
           {m.shellTopBarSettings()}
         </Word>
       </div>
-      {appControls && <WindowControls />}
+      <WindowControls />
     </div>
   );
 }

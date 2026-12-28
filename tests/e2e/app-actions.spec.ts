@@ -75,10 +75,6 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(notifications).toHaveAttribute("aria-checked", "true");
     await page.getByRole("tab", { name: "Appearance", exact: true }).click();
-    // Settings offers the wash only on a window with the Mac's material.
-    if (THIS_DESKTOP.material) {
-      await expect(page.getByRole("slider", { name: "Window wash" })).toHaveValue("42");
-    }
     await expect(
       settingRow(page, "crew-labels").getByRole("radio", { name: "Task key", exact: true }),
     ).toBeChecked();
@@ -285,13 +281,6 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
       "aria-checked",
       "true",
     );
-    // Settings offers Show in dock only on a desktop with the Mac's Dock.
-    if (THIS_DESKTOP.dock) {
-      await expect(settingRow(page, "show-in-dock").getByRole("switch")).toHaveAttribute(
-        "aria-checked",
-        "false",
-      );
-    }
     await page.screenshot({
       path: test.info().outputPath("presence-settings.png"),
       animations: "disabled",

@@ -465,7 +465,7 @@ describe("ipc contract", () => {
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "inf:window:browser-menu",
       // The window's own buttons where the app draws them (design skill
-      // readme, "Linux desktop conventions").
+      // readme, "One window on every desktop").
       "inf:window:control",
       // The card's Copy beside Annotate (docs/card-threads.md, "Pointing at a card").
       "inf:window:copy",

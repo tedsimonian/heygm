@@ -225,9 +225,9 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   A count read in order - a page count 2 / 6, a clock 0:01 / 0:03, a length 16,240 / 20,000, a picture's size 480 × 270 - sits in an element marked `dir="ltr"`, so it reads the same both ways.
 - **Languages:** each translated language has a glossary in `copy/glossary/<tag>.md`: its register, its typography and one word for each term of the Vocabulary, so every translation of the app says a thing the same way (`copy/glossary/README.md`).
   Chinese, Japanese, Korean and Arabic take this computer's own typeface for their script after Onest and JetBrains Mono, with tracking at zero, and Russian takes it for Cyrillic with the brand's own tracking (`tokens/typography.css`).
-- **Backgrounds:** the window is translucent on macOS (the app's `docs/translucent-window.md`): native under-window material on shown Macs, tinted once by the body with `--material-tint` at the chosen wash opacity (40% by default); the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
+- **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
   No textures, no patterns.
-  Panels stay chromeless on the tint and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
+  Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
   Hairlines (`--line-1`) and tertiary text (`--fg-3`) are set for the material, not the opaque void.
   Reduce transparency in macOS accessibility brings the opaque `--bg-0` back.
   While Settings shows, the same one tint rises to at least 65%, and a stronger wash is kept (`components/core/SettingsTabs.prompt.md`, "On the see-through window").
@@ -291,13 +291,14 @@ Main, Crew, Review, and Panels keep their worded group headings.
 The retired supervision session is not a group.
 Windowing adds no animation or new chrome, and keyboard selection must still reach offscreen sessions.
 
-## LINUX DESKTOP CONVENTIONS
+## ONE WINDOW ON EVERY DESKTOP
 
-The app on Linux is the same app in the same design system: one window, the same tokens, type, cards and character.
-Where a Mac and a Linux desktop differ, the app follows the computer it runs on, and a Mac keeps everything above unchanged (the captain's picks on FI3-1432; the app's `docs/architecture.md`, "Desktop platform facts", owns which system gets which).
+The app is the same app on a Mac, on Windows and on Linux: one window, with the same tokens, type, cards, figures, motion, buttons and Settings rows.
+Never draw a screen, a control or a surface that only one system has.
+Only what the system or its keyboard decides differs, as listed here (the app's `docs/architecture.md`, "Desktop platform facts", owns which system gets which).
 What differs is decided by the system, never by the person's choice of desktop: Ubuntu, Fedora, Arch, Omarchy and NixOS read the same.
 
-- **Keys:** Ctrl takes ⌘'s place in every key the app gives.
+- **Keys:** a Mac takes ⌘, and Ctrl takes its place on Windows and Linux in every key the app gives.
   Ctrl+K searches commands, Ctrl+L goes to the main message, Ctrl+, opens Settings, Ctrl+Shift+[ and Ctrl+Shift+] page the cards, and Ctrl+Plus, Ctrl+Minus and Ctrl+0 change the size.
   The message box's Mac-style Control keys (Ctrl+U, Ctrl+K, Ctrl+W, Ctrl+Y and Ctrl+P) are off, so Ctrl+K is search everywhere; ↑ still brings back the last message, and Ctrl+Z and Ctrl+Shift+Z or Ctrl+Y step through the field's own undo.
   Ctrl+Q quits HeyGM and Ctrl+W closes the window.
@@ -309,18 +310,17 @@ What differs is decided by the system, never by the person's choice of desktop: 
 - **The dictation key:** right Ctrl by default, because right Alt types accented letters on many Linux keyboards; the choices read right Alt, right Super and right Ctrl, and the key cap shows `Ctrl`, `Alt` or `Super`.
   The input's placeholder names it: "type, or press/hold right Ctrl to talk", and an input too narrow even for "press/hold right Ctrl to talk" reads "hold right Ctrl to talk".
 - **Dictation without a graphics card:** a Linux computer with no graphics card speech can run on has no dictation, as on a Mac without one: the placeholder reads "message your first mate", the key does nothing, and nothing says why.
-- **Window controls:** the window has no system title bar and no menu bar.
-  The top bar keeps its 52 px, its drag and its 16 px left edge, with no 96 px room for the Mac's buttons, which a Mac's window centres on the bar's line, 20 px in from its left edge.
-  Its right end holds the window controls, as Linux desktops put them: three neutral 32 px `IconButton`s, 6 px apart like the top bar's other buttons, Minimize (Lucide `minus`), Maximize or Restore (Lucide `square`, or `copy` while the window is maximized) and Close window (Lucide `x`), 16 px from the window's right edge and `--space-3` past the app's own buttons.
+- **Window controls:** the same on every desktop: the window has no system title bar, and a Mac's colored buttons are not drawn.
+  The top bar keeps its 52 px, its drag and its 16 px left edge.
+  Its right end holds the window controls: three neutral 32 px `IconButton`s, 6 px apart like the top bar's other buttons, Minimize (Lucide `minus`), Maximize or Restore (Lucide `square`, or `copy` while the window is maximized) and Close window (Lucide `x`), 16 px from the window's right edge and `--space-3` past the app's own buttons.
   Each draws its label under it like every icon button, takes Tab in the top bar's order after the Settings gear, and draws the focus ring.
-  They float over everything the window shows, the picture viewer and command search included, as the Mac's buttons do, and every surface that covers the top bar clears them at its right edge as it clears the Mac's at its left.
-- **Menus:** there is no menu bar.
+  They float over everything the window shows, the picture viewer and command search included, and every surface that covers the top bar clears them at its right edge.
+- **Menus:** the window has no menu bar; a Mac also shows the app's menu at the top of the screen, as it does for every app.
   Settings is the gear and Ctrl+,; Keyboard settings, Reset all keys and What's new are in Settings and command search.
 - **Closing the window:** the first mate and its crew keep working.
   The app's icon stays in the desktop's top bar while HeyGM runs: the logo, without a tile behind it, and pressing it opens the window again.
   Its menu holds Open HeyGM and Quit HeyGM, in that order; opening HeyGM again from the desktop's app list also opens the window.
 - **Settings:** Start at login stays, with the same words, and writes the desktop's autostart entry.
-  Show in dock and Window wash are absent: Linux has no Dock, and the window is the opaque void (`--bg-0`), so nothing washes over a desktop behind it.
 - **The system's settings:** a line that sends the person to their settings names the desktop's, never macOS's.
   The Reduced motion panel ends "To change it, turn animations back on in your desktop's accessibility settings."
   The microphone line ends "Turn it on in your desktop's privacy settings."

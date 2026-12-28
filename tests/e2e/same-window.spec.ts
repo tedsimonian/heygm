@@ -1,0 +1,166 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { setThemeViaSettings } from "./theme";
+import { runFromSearch } from "./windowKeys";
+
+/**
+ * The window looks the same on a Mac, on Windows and on Linux
+ * (docs/testing/same-window.md).
+ *
+ * - Promised result: every main screen draws its words in HeyGM's own fonts,
+ *   never the computer's. With HEYGM_SAME_WINDOW naming a folder, each screen
+ *   also leaves its picture and a record of everything it draws, which
+ *   scripts/same-window.ts compares between the three systems.
+ * - Data: none; a new person's app with a model connected.
+ * - Completion signal: each screen's own heading or selected tab.
+ * - Platform prerequisites: none beyond the hermetic launcher.
+ * - Shared resources: none; its own userData and HOME.
+ */
+const kept = process.env.HEYGM_SAME_WINDOW;
+
+/** Everything the page draws, with its motion stopped at its start: boxes, looks and animations. */
+function drawn() {
+  const moving = document.getAnimations().map((animation) => {
+    const effect = animation.effect as KeyframeEffect | null;
+    // One a scroll drives stands where its scroll does.
+    if (animation.timeline === document.timeline) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    return JSON.stringify([
+      (animation as CSSAnimation).animationName ??
+        (animation as CSSTransition).transitionProperty ??
+        "",
+      effect?.getTiming() ?? null,
+      effect?.getKeyframes() ?? null,
+    ]);
+  });
+  const looks = [
+    "color",
+    "background",
+    "border",
+    "borderRadius",
+    "boxShadow",
+    "opacity",
+    "padding",
+    "fontFamily",
+    "fontSize",
+    "fontWeight",
+    "lineHeight",
+    "letterSpacing",
+    "textTransform",
+    "transition",
+    "animation",
+  ] as const;
+  const elements = [...document.body.querySelectorAll<HTMLElement | SVGElement>("*")].flatMap(
+    (el) => {
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
+      const { x, y, width, height } = el.getBoundingClientRect();
+      if (width === 0 || height === 0) return [];
+      const style = getComputedStyle(el);
+      return [
+        {
+          tag: el.tagName.toLowerCase(),
+          words: [...el.childNodes]
+            .filter((node) => node.nodeType === Node.TEXT_NODE)
+            .map((node) => node.textContent?.trim())
+            .join(" ")
+            .trim(),
+          box: [x, y, width, height].map((side) => Math.round(side * 10) / 10),
+          look: looks.map((name) => style[name]),
+        },
+      ];
+    },
+  );
+  return { looks, elements, moving: moving.toSorted() };
+}
+
+/** The words a screen draws in a font that is the computer's own, with that font's name. */
+async function computerFonts(page: Page): Promise<string[]> {
+  const devtools = await page.context().newCDPSession(page);
+  try {
+    await devtools.send("DOM.enable");
+    await devtools.send("CSS.enable");
+    const { root } = await devtools.send("DOM.getDocument", { depth: -1 });
+    type Node = typeof root;
+    const found: string[] = [];
+    const visit = async (node: Node): Promise<void> => {
+      const words = (node.children ?? [])
+        .filter((child) => child.nodeType === 3 && child.nodeValue.trim())
+        .map((child) => child.nodeValue.trim())
+        .join(" ");
+      if (words && !["STYLE", "SCRIPT", "TITLE"].includes(node.nodeName)) {
+        // Words the page took down meanwhile, such as a passing line, are on no screen.
+        const { fonts } = await devtools
+          .send("CSS.getPlatformFontsForNode", { nodeId: node.nodeId })
+          .catch(() => ({ fonts: [] }));
+        for (const font of fonts)
+          if (!font.isCustomFont) found.push(`${font.familyName}: ${words.slice(0, 80)}`);
+      }
+      for (const child of node.children ?? []) await visit(child);
+    };
+    await visit(root);
+    return [...new Set(found)];
+  } finally {
+    await devtools.detach();
+  }
+}
+
+for (const theme of ["dark", "light"] as const) {
+  test(`the window is drawn the same on every system, ${theme}`, async () => {
+    test.setTimeout(240_000);
+    const { app, page, close } = await launchApp({
+      withMockProvider: true,
+      lists: "new-profile",
+      deviceScaleFactor: 1,
+    });
+    const foreign: string[] = [];
+    const read = async (screen: string) => {
+      const name = `${theme}-${screen.replace(/\W+/g, "-")}`;
+      await page.evaluate(() => document.fonts.ready);
+      foreign.push(...(await computerFonts(page)).map((line) => `${name}: ${line}`));
+      if (!kept) return;
+      const record = await page.evaluate(drawn);
+      writeFileSync(join(kept, `${name}.json`), JSON.stringify(record));
+      await page.screenshot({ path: join(kept, `${name}.png`) });
+    };
+    const topBar = (name: string) => page.getByRole("button", { name, exact: true });
+    try {
+      if (kept) mkdirSync(kept, { recursive: true });
+      await resizeWindow(app, page, { width: 1280, height: 820 });
+      await setThemeViaSettings(page, theme);
+      await expect(page.getByLabel("Task prompt")).toBeVisible();
+      await read("Home");
+      await runFromSearch(app, page, "work.open");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await read("All work");
+      await page.keyboard.press("Escape");
+      await topBar("Path").click();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await read("Path");
+      await page.keyboard.press("Escape");
+      await topBar("Story").click();
+      await expect(page.locator("[data-story-screen]").getByRole("heading")).toBeVisible();
+      await read("Story");
+      await page.keyboard.press("Escape");
+      await topBar("Find").click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await read("Find");
+      await page.keyboard.press("Escape");
+      await topBar("Settings").click();
+      for (const name of await page.getByRole("tab").allTextContents()) {
+        const tab = page.getByRole("tab", { name, exact: true });
+        await tab.click();
+        await expect(tab).toHaveAttribute("aria-selected", "true");
+        await read(`Settings ${name}`);
+      }
+      if (kept) writeFileSync(join(kept, `${theme}-fonts.json`), JSON.stringify(foreign, null, 1));
+      else expect(foreign).toEqual([]);
+    } finally {
+      await close();
+    }
+  });
+}

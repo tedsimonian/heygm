@@ -878,7 +878,6 @@ test("the Windows installer installs for this person, offers Git, starts the com
       const { page, mockProvider } = launched;
       const health = await page.evaluate(() => window.heygm.app.healthcheck());
       expect(health.platform).toBe("win32");
-      // The 40% default wash leaves a shown Windows window opaque.
       await expectOpaqueVoid(page);
       const repo = nodeProject(join(gitRoot, "cmd", "git.exe"));
       const { repo: project } = await page.evaluate(

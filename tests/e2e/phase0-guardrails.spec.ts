@@ -63,9 +63,8 @@ test("loads every typeface the window names under its own font policy", async ()
   expect(faces.filter((face) => face.status !== "loaded")).toEqual([]);
 });
 
-// Intent: the 40% default wash tints only a shown Mac window's material; a
-// hidden window and every other platform keep painting the opaque void.
-test("paints the opaque void under the 40% default wash in a window not marked translucent", async () => {
+// Intent: the window is opaque on every desktop, so it looks the same on all of them.
+test("paints the opaque void", async () => {
   await expectOpaqueVoid(launched.page);
 });
 

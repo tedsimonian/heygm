@@ -96,7 +96,7 @@
   padding: var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--settings-solid-bg-2, var(--bg-2));
+  background: var(--bg-2);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-2);
