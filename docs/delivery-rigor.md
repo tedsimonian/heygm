@@ -164,7 +164,13 @@ The order is fixed and short (captain rulings, 2026-09-19); the first rule that 
 3. **Standard.**
    Every repository's default, whatever its posture.
 
-No agent picks a care on its own: a high reading starts a review by the app's own rule ("A high-risk change is reviewed first"), and any other reading only decides when a direction's words apply.
+The first mate picks a care on its own in one case:
+work whose ask already deletes or rewrites saved data,
+changes sign-ins,
+keys or payments,
+or releases something is filed Careful,
+however small (`rigor_ask`).
+Otherwise no agent does: a high reading starts a review by the app's own rule ("A high-risk change is reviewed first"), and any other reading only decides when a direction's words apply.
 Nothing else moves the rigor: not the intelligence tier - the tier routes models, never ceremony - and not an escalation, because rejecting a result is a signal to try a stronger model, not to add review rounds.
 
 ### A high-risk change is reviewed first
@@ -189,6 +195,14 @@ a pass already recorded on the change,
 whose later versions follow Careful,
 and a care below Careful set on the task while it runs, which is the person's answer to that review.
 A project's care and the care a task was filed with do not, since nobody knew the risk then.
+The crewmate rates its own work, and one with a real model rated a job that deleted old saves low on all seven.
+Two things answer that:
+a small job's short instructions fill in no level and say what each one means (`RISK_WORDS`),
+and the first mate, which did not build the change, files such an ask as Careful from the start.
+That second rule is the only one that reaches a plain job,
+whose helper is told of no risks and whose card rates every one medium ("A small job goes to a plain model",
+`docs/orchestrator-contract.md`) with no Review first.
+
 A medium reading starts nothing; the card offers Review first ("Raising care from a merge card").
 The reviewer reads the builder's own rating, so a change rated too low is not caught by this rule.
 

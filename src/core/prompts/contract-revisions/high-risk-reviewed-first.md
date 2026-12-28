@@ -5,5 +5,10 @@ The app refuses the merge card of a change its crewmate rated high on any risk d
 The Rigor levels guide now tells the Firstmate that this happens without a direction, and that it starts the review only when the builder reports that the app could not.
 The crewmate's radar section says the same of its own card, and the button it names is Review first, once Review carefully.
 
-Home: the Rigor levels guide for the Firstmate, `radar.md` for the crewmate.
+A small job asked in the person's own words goes to a plain model that knows no risks, and a real builder rated a job that deleted old saves low on all seven.
+So the Firstmate files such work as Careful from the start: work that deletes or rewrites saved data, changes sign-ins, keys or payments, or releases something.
+It is a judgment on the ask, made by an agent other than the builder.
+
+Home of that rule: `rigor_ask` in the spawn tool, about 35 tokens.
+Home of the rest: the Rigor levels guide for the Firstmate, `radar.md` for the crewmate.
 The guide grows by about 60 tokens and the radar section by about 40.

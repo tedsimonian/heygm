@@ -456,7 +456,8 @@ const SHAPE_FIELD_RULES = {
     "The user-named model. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask: "Only when the user said in words how careful to be.",
+  rigor_ask:
+    "Only when the user said in words how careful to be. One exception, however small the job: reviewed when it would delete or rewrite saved data, change sign-ins, keys or payments, or release something.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
