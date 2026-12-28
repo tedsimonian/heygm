@@ -1034,7 +1034,7 @@
 "cardPagesAdd" = "补充一点";
 "cardPagesAll" = "你的回答";
 "cardPagesAllWhy" = "按一个就能修改。";
-"cardPagesHelpAsk" = "帮我选“%1$@”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。";
+"cardPagesHelpAsk" = "帮我选“%1$@”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。";
 "cardPagesHelpSent" = "我问了。回答会出现在这张卡片里。在那之前你可以继续。";
 "cardPagesHideHelp" = "收起帮助";
 "cardPagesNewAsk" = "“%1$@”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。";
@@ -2720,6 +2720,7 @@
 "gameFilesTooBig" = "超过 50 MB，所以没有添加：%1$@。其他文件都还在。";
 "gameFilesWhere" = "游戏笔记放在哪里";
 "gameFirstVersionTask" = "%1$@ 的第一个版本";
+"gameFirstWait" = "我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。";
 "gameFolderRefused" = "我无法写入 %1$@，因为它是链接或文件。请给它改名，然后重试。";
 "gameFoundAdds" = "我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。";
 "gameFoundEngine" = "它使用 %1$@。";
@@ -2821,8 +2822,10 @@
 "gameMemorySuggest" = "建议你以前选过的答案";
 "gameMemoryTitle" = "我为你以后的游戏记住的内容";
 "gameMemoryUnreadable" = "我无法读取为你的游戏记住的内容，所以没有做任何更改。";
+"gameMine" = "我的游戏";
 "gameMultiplayerNote" = "和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。";
 "gameMyPick" = "我的推荐";
+"gameNameChange" = "修改名称";
 "gameNameDefault" = "我的游戏";
 "gameNameLabel" = "游戏名称";
 "gameNameSave" = "保存名称";
@@ -2910,6 +2913,7 @@
 "gamePlatformsWhy" = "还不确定就什么都不选。网页链接最容易分享。";
 "gamePlay" = "玩你的游戏";
 "gamePlayAgain" = "再玩一次";
+"gamePlayBefore" = "助手还在修改。这是修改之前的游戏。";
 "gamePlayFailed" = "你的游戏没能打开。请让 GM 修好启动方式。";
 "gamePlayNamed" = "玩 %1$@";
 "gamePlayNothing" = "还没有可以玩的东西";

@@ -1403,7 +1403,7 @@
     <string name="cardPagesAdd">Добавить что-то</string>
     <string name="cardPagesAll">Ваши ответы</string>
     <string name="cardPagesAllWhy">Нажмите на ответ, чтобы изменить его.</string>
-    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.</string>
+    <string name="cardPagesHelpAsk">Помогите мне выбрать для «%1$s». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы. Сначала ответьте словами, а рисунки меняйте только после этого.</string>
     <string name="cardPagesHelpSent">Вопрос отправлен. Ответ придёт в эту карточку. А пока можно идти дальше.</string>
     <string name="cardPagesHideHelp">Скрыть помощь</string>
     <string name="cardPagesNewAsk">Ни один вариант для «%1$s» не подходит. Покажите новые для этого вопроса и сохраните остальные мои ответы.</string>
@@ -3347,6 +3347,7 @@
     <string name="gameFilesTooBig">Больше 50 МБ, поэтому не добавлено: %1$s. Остальные файлы на месте.</string>
     <string name="gameFilesWhere">Где лежат заметки об игре</string>
     <string name="gameFirstVersionTask">Первая версия игры %1$s</string>
+    <string name="gameFirstWait">Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.</string>
     <string name="gameFolderRefused">Не могу записать в %1$s: это ссылка или файл. Переименуйте и попробуйте ещё раз.</string>
     <string name="gameFoundAdds">Я добавлю одну папку «game» для наших заметок и начну историю, если её нет. Ваши файлы останутся как есть.</string>
     <string name="gameFoundEngine">Она сделана на %1$s.</string>
@@ -3448,8 +3449,10 @@
     <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
     <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
     <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
+    <string name="gameMine">Мои игры</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
+    <string name="gameNameChange">Изменить название</string>
     <string name="gameNameDefault">Моя игра</string>
     <string name="gameNameLabel">Название вашей игры</string>
     <string name="gameNameSave">Сохранить название</string>
@@ -3537,6 +3540,7 @@
     <string name="gamePlatformsWhy">Не выбирайте ничего, если пока не знаете. Веб-ссылкой делиться проще всего.</string>
     <string name="gamePlay">Играть в свою игру</string>
     <string name="gamePlayAgain">Сыграть ещё раз</string>
+    <string name="gamePlayBefore">Помощник ещё меняет её. Это игра до изменения.</string>
     <string name="gamePlayFailed">Игра не открылась. Попросите GM исправить её запуск.</string>
     <string name="gamePlayNamed">Играть: %1$s</string>
     <string name="gamePlayNothing">Играть пока не во что</string>

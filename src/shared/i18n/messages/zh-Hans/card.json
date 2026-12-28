@@ -494,7 +494,7 @@
   "cardPagesAdd": "补充一点",
   "cardPagesAll": "你的回答",
   "cardPagesAllWhy": "按一个就能修改。",
-  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。",
+  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。",
   "cardPagesHelpSent": "我问了。回答会出现在这张卡片里。在那之前你可以继续。",
   "cardPagesHideHelp": "收起帮助",
   "cardPagesNewAsk": "“{question}”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。",

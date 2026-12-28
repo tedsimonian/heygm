@@ -20,6 +20,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
+import { keepWholeGame } from "./gameHistory";
 import { gamePages } from "./gamePages";
 
 const GAME_FOLDER = "game";
@@ -109,7 +110,10 @@ export class GamePaths {
       // Only the copy in the game goes; the person's own file stays where it is.
       if (gone)
         await fs.rm(join(await this.folder(repo, "art"), basename(gone.file)), { force: true });
-      return this.write(repo, after, change.step !== undefined || change.leave === true);
+      // A change of the game starts with nothing played, and its helper needs what is there now.
+      const changing = change.played?.how === null;
+      const keep = change.step !== undefined || change.leave === true || changing;
+      return this.write(repo, after, keep);
     });
   }
 
@@ -287,12 +291,14 @@ export class GamePaths {
   /**
    * Keeps the `game/` folder in the history of a project the app made, so a
    * crewmate's working copy has it. In a folder the person brought, their
-   * own history is theirs, and the files are only written. A project in the
-   * middle of a merge keeps it at the next step.
+   * own history is theirs, and the files are only written; one that came
+   * without a history gets the whole game kept (`gameHistory.ts`). A project
+   * in the middle of a merge keeps it at the next step.
    */
   private async keep(repo: RepoView): Promise<void> {
-    if (repo.setupKind !== "init") return;
+    if (repo.setupKind !== "init" && repo.setupKind !== "adopt") return;
     try {
+      if (repo.setupKind === "adopt") return await keepWholeGame(repo.path);
       await git(repo.path, ["add", "--", GAME_FOLDER]);
       if (!(await git(repo.path, ["status", "--porcelain", "--", GAME_FOLDER]))) return;
       // i18n-exempt: a commit's subject, in English like the project's others

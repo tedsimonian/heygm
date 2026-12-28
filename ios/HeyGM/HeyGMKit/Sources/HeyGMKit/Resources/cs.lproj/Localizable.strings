@@ -1034,7 +1034,7 @@
 "cardPagesAdd" = "Něco přidat";
 "cardPagesAll" = "Vaše odpovědi";
 "cardPagesAllWhy" = "Stisknutím odpověď změníte.";
-"cardPagesHelpAsk" = "Pomozte mi vybrat u „%1$@“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.";
+"cardPagesHelpAsk" = "Pomozte mi vybrat u „%1$@“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.";
 "cardPagesHelpSent" = "Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.";
 "cardPagesHideHelp" = "Skrýt nápovědu";
 "cardPagesNewAsk" = "Žádná z možností u „%1$@“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.";
@@ -2720,6 +2720,7 @@
 "gameFilesTooBig" = "Větší než 50 MB, proto vynecháno: %1$@. Ostatní soubory zůstaly.";
 "gameFilesWhere" = "Kde jsou poznámky ke hře";
 "gameFirstVersionTask" = "První verze hry %1$@";
+"gameFirstWait" = "Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.";
 "gameFolderRefused" = "Do %1$@ nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.";
 "gameFoundAdds" = "Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.";
 "gameFoundEngine" = "Používá %1$@.";
@@ -2821,8 +2822,10 @@
 "gameMemorySuggest" = "Navrhovat, co jste zvolili dříve";
 "gameMemoryTitle" = "Co si pamatuji pro vaše další hry";
 "gameMemoryUnreadable" = "Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.";
+"gameMine" = "Moje hry";
 "gameMultiplayerNote" = "Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.";
 "gameMyPick" = "Můj tip";
+"gameNameChange" = "Změnit název";
 "gameNameDefault" = "Moje hra";
 "gameNameLabel" = "Název vaší hry";
 "gameNameSave" = "Uložit název";
@@ -2910,6 +2913,7 @@
 "gamePlatformsWhy" = "Pokud ještě nevíte, nevybírejte nic. Webový odkaz se sdílí nejsnáz.";
 "gamePlay" = "Zahrát si svou hru";
 "gamePlayAgain" = "Zahrát si znovu";
+"gamePlayBefore" = "Pomocník ji ještě mění. Toto je hra z doby před změnou.";
 "gamePlayFailed" = "Hra se neotevřela. Požádejte svého GM, ať opraví její spouštění.";
 "gamePlayNamed" = "Zahrát si %1$@";
 "gamePlayNothing" = "Zatím není co hrát";

@@ -1220,7 +1220,7 @@
     <string name="cardPagesAdd">Thêm điều gì đó</string>
     <string name="cardPagesAll">Câu trả lời của bạn</string>
     <string name="cardPagesAllWhy">Nhấn vào một câu để đổi.</string>
-    <string name="cardPagesHelpAsk">Giúp tôi chọn cho “%1$s”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.</string>
+    <string name="cardPagesHelpAsk">Giúp tôi chọn cho “%1$s”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.</string>
     <string name="cardPagesHelpSent">Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.</string>
     <string name="cardPagesHideHelp">Ẩn trợ giúp</string>
     <string name="cardPagesNewAsk">Không lựa chọn nào cho “%1$s” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.</string>
@@ -3035,6 +3035,7 @@
     <string name="gameFilesTooBig">Lớn hơn 50 MB nên tôi bỏ qua: %1$s. Các tệp khác vẫn còn.</string>
     <string name="gameFilesWhere">Nơi lưu ghi chú của trò chơi</string>
     <string name="gameFirstVersionTask">Phiên bản đầu tiên của %1$s</string>
+    <string name="gameFirstWait">Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.</string>
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
     <string name="gameFoundAdds">Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.</string>
     <string name="gameFoundEngine">Trò chơi dùng %1$s.</string>
@@ -3136,8 +3137,10 @@
     <string name="gameMemorySuggest">Gợi ý những gì bạn từng chọn</string>
     <string name="gameMemoryTitle">Những gì tôi nhớ cho các trò chơi sau của bạn</string>
     <string name="gameMemoryUnreadable">Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.</string>
+    <string name="gameMine">Trò chơi của tôi</string>
     <string name="gameMultiplayerNote">Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.</string>
     <string name="gameMyPick">Gợi ý của tôi</string>
+    <string name="gameNameChange">Đổi tên</string>
     <string name="gameNameDefault">Trò chơi của tôi</string>
     <string name="gameNameLabel">Tên trò chơi của bạn</string>
     <string name="gameNameSave">Lưu tên</string>
@@ -3225,6 +3228,7 @@
     <string name="gamePlatformsWhy">Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.</string>
     <string name="gamePlay">Chơi trò chơi của bạn</string>
     <string name="gamePlayAgain">Chơi lại</string>
+    <string name="gamePlayBefore">Một trợ lý vẫn đang sửa. Đây là trò chơi trước khi sửa.</string>
     <string name="gamePlayFailed">Trò chơi không mở được. Hãy nhờ GM sửa cách khởi động.</string>
     <string name="gamePlayNamed">Chơi %1$s</string>
     <string name="gamePlayNothing">Chưa có gì để chơi</string>

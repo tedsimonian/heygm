@@ -634,6 +634,7 @@ export const FRAME_BASE_STYLE = `
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);
     line-height: var(--leading-tight); color: var(--fg-1); padding: 0;
   }
+  [data-inf-paged="one"] [data-inf-page] { margin-bottom: var(--space-4); }
   [data-inf-paged="one"] [data-inf-page] legend { margin-bottom: var(--space-3); }
   [data-inf-paged="one"] [data-inf-page]:not(fieldset) label::first-line { color: var(--fg-1); }
   [data-inf-paged] .inf-picture-options > label:has(> svg) > input:is([type="radio"], [type="checkbox"]) {
