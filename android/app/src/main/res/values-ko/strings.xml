@@ -11185,9 +11185,9 @@
     <string name="storyKeepWhyExample">“왕은 죽었다.”를 유지해요. 나중에 도우미가 “왕이 문 앞에서 맞이한다.”라고 써요.</string>
     <string name="storyKeepWhyThen">“모순 찾기”가 둘 다 보여 주고, 직접 고르면 돼요. 도우미도 시작하기 전에 이 문장들을 읽어요.</string>
     <string name="storyKeepWords">꼭 지켜야 할 사실</string>
-    <string name="storyKeyHasPage">실선: 페이지 있음</string>
+    <string name="storyKeyHasPage">점: 페이지 있음</string>
     <string name="storyKeyNoPage">긴 점선: 아직 페이지 없음</string>
-    <string name="storyKeyTypo">점: 오타일 수 있음</string>
+    <string name="storyKeyTypo">두 줄: 오타일 수 있음</string>
     <string name="storyKindCast">만들어지는 사람들</string>
     <string name="storyKindCharacter">등장인물</string>
     <string name="storyKindGroup">집단</string>

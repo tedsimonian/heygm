@@ -10186,9 +10186,9 @@
 "storyKeepWhyExample" = "Vous gardez « Le roi est mort. » Plus tard, un assistant écrit « Le roi vous salue à la porte. »";
 "storyKeepWhyThen" = "« Chercher les contradictions » vous montre les deux, et vous choisissez. Les assistants lisent aussi ces phrases avant de commencer.";
 "storyKeepWords" = "Quelque chose qui doit rester vrai";
-"storyKeyHasPage" = "Ligne : a une page";
+"storyKeyHasPage" = "Points : a une page";
 "storyKeyNoPage" = "Tirets : pas encore de page";
-"storyKeyTypo" = "Points : peut-être une faute";
+"storyKeyTypo" = "Double ligne : peut-être une faute";
 "storyKindCast" = "Personnes inventées";
 "storyKindCharacter" = "Personnage";
 "storyKindGroup" = "Groupe";
