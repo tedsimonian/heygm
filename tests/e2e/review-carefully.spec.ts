@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { POLICY_GUIDANCE_HEADING } from "../../src/core/orchestrator/noticeWakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { reportSummary } from "../../src/shared/feed";
+import { CARD_CHOICE_COMMANDS } from "../../src/shared/keyboard";
 import type { TaskView } from "../../src/shared/tasks";
 import {
   CHECK_WORDS,
@@ -134,7 +135,10 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // The choice by its whole name: the captain's question above it quotes
   // "review carefully", and a short question's bubble is a button too.
   const reviewChoice = { name: REVIEW_CAREFULLY_WORDS, exact: true };
-  await expect(card.getByRole("button", reviewChoice)).toContainText("2");
+  await expect(card.getByRole("button", reviewChoice)).toHaveAttribute(
+    "data-key-command",
+    CARD_CHOICE_COMMANDS[1],
+  );
   const builderBranch = (await page.evaluate((id) => window.heygm.tasks.detail(id), builder.id))
     .repo?.branch;
   if (!builderBranch) throw new Error("The started builder has no branch.");
@@ -158,6 +162,8 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   // 2. ⌘2 closes the card, grants no merge and makes this task Careful,
   //    from the captain and the merge card.
   await untilWindowCommands(page);
+  // A card drawn again by the trip to Settings takes no key for its first moment.
+  await expect(page.locator("[data-card-settling]")).toHaveCount(0);
   await pressWindowKey(app, "2", ["meta"]);
   await expectNoCard(page, MOCK_CAREFUL_CARD_TITLE);
   const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), builder.id);
