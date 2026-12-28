@@ -1,1 +1,1 @@
-{"entries":[],"exclusions":[{"id":"docs-website-epic-check","reason":"Docs website only: corrects how long Epic's last check takes; app behavior is unchanged."}]}
+{ "bump": "patch","entries":[],"exclusions":[{"id":"docs-website-epic-check","reason":"Docs website only: corrects how long Epic's last check takes; app behavior is unchanged."}]}
