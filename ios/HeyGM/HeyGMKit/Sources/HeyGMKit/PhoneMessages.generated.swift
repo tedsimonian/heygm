@@ -948,6 +948,7 @@ public enum PhoneMessages {
     public static func `cardConsentUsesLine`(`integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesLine", [`integration`, `names`]) }
     public static func `cardConsentUsesWhy`(`why`: String) -> String { PhoneWords.format("cardConsentUsesWhy", [`why`]) }
     public static func `cardContributionUncredited`(`count`: Int) -> String { PhoneWords.format("cardContributionUncredited", [`count`]) }
+    public static func `cardCostClosedTask`(`limit`: String, `spent`: String, `task`: String) -> String { PhoneWords.format("cardCostClosedTask", [`limit`, `spent`, `task`]) }
     public static func `cardCreditsKeepWaiting`() -> String { PhoneWords.format("cardCreditsKeepWaiting", []) }
     public static func `cardCrewRefusedHeld`() -> String { PhoneWords.format("cardCrewRefusedHeld", []) }
     public static func `cardCrewRefusedKeep`() -> String { PhoneWords.format("cardCrewRefusedKeep", []) }
@@ -1069,6 +1070,8 @@ public enum PhoneMessages {
     public static func `cardMoveBackTitle`(`provider`: String) -> String { PhoneWords.format("cardMoveBackTitle", [`provider`]) }
     public static func `cardNewChoices`() -> String { PhoneWords.format("cardNewChoices", []) }
     public static func `cardNewChoicesConfirm`() -> String { PhoneWords.format("cardNewChoicesConfirm", []) }
+    public static func `cardNoLimitConfirm`() -> String { PhoneWords.format("cardNoLimitConfirm", []) }
+    public static func `cardNoLimitConfirmYes`() -> String { PhoneWords.format("cardNoLimitConfirmYes", []) }
     public static func `cardNoteAnnotate`() -> String { PhoneWords.format("cardNoteAnnotate", []) }
     public static func `cardNoteCancel`() -> String { PhoneWords.format("cardNoteCancel", []) }
     public static func `cardNoteCommentLabel`() -> String { PhoneWords.format("cardNoteCommentLabel", []) }
@@ -2838,6 +2841,7 @@ public enum PhoneMessages {
     public static func `gameFilesTooBig`(`names`: String) -> String { PhoneWords.format("gameFilesTooBig", [`names`]) }
     public static func `gameFilesWhere`() -> String { PhoneWords.format("gameFilesWhere", []) }
     public static func `gameFirstVersionTask`(`name`: String) -> String { PhoneWords.format("gameFirstVersionTask", [`name`]) }
+    public static func `gameFirstWait`() -> String { PhoneWords.format("gameFirstWait", []) }
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
     public static func `gameFoundAdds`() -> String { PhoneWords.format("gameFoundAdds", []) }
     public static func `gameFoundEngine`(`engine`: String) -> String { PhoneWords.format("gameFoundEngine", [`engine`]) }
@@ -2939,8 +2943,10 @@ public enum PhoneMessages {
     public static func `gameMemorySuggest`() -> String { PhoneWords.format("gameMemorySuggest", []) }
     public static func `gameMemoryTitle`() -> String { PhoneWords.format("gameMemoryTitle", []) }
     public static func `gameMemoryUnreadable`() -> String { PhoneWords.format("gameMemoryUnreadable", []) }
+    public static func `gameMine`() -> String { PhoneWords.format("gameMine", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
+    public static func `gameNameChange`() -> String { PhoneWords.format("gameNameChange", []) }
     public static func `gameNameDefault`() -> String { PhoneWords.format("gameNameDefault", []) }
     public static func `gameNameLabel`() -> String { PhoneWords.format("gameNameLabel", []) }
     public static func `gameNameSave`() -> String { PhoneWords.format("gameNameSave", []) }
@@ -3028,6 +3034,7 @@ public enum PhoneMessages {
     public static func `gamePlatformsWhy`() -> String { PhoneWords.format("gamePlatformsWhy", []) }
     public static func `gamePlay`() -> String { PhoneWords.format("gamePlay", []) }
     public static func `gamePlayAgain`() -> String { PhoneWords.format("gamePlayAgain", []) }
+    public static func `gamePlayBefore`() -> String { PhoneWords.format("gamePlayBefore", []) }
     public static func `gamePlayFailed`() -> String { PhoneWords.format("gamePlayFailed", []) }
     public static func `gamePlayNamed`(`name`: String) -> String { PhoneWords.format("gamePlayNamed", [`name`]) }
     public static func `gamePlayNothing`() -> String { PhoneWords.format("gamePlayNothing", []) }
@@ -5766,6 +5773,7 @@ public enum PhoneMessages {
     public static func `recordHelperLocalCare`() -> String { PhoneWords.format("recordHelperLocalCare", []) }
     public static func `recordHitProblem`(`error`: String) -> String { PhoneWords.format("recordHitProblem", [`error`]) }
     public static func `recordInterruptRequested`() -> String { PhoneWords.format("recordInterruptRequested", []) }
+    public static func `recordJoinedBy`(`title`: String) -> String { PhoneWords.format("recordJoinedBy", [`title`]) }
     public static func `recordKnowledgeUsedNote`() -> String { PhoneWords.format("recordKnowledgeUsedNote", []) }
     public static func `recordLabelKnowledgeUsed`() -> String { PhoneWords.format("recordLabelKnowledgeUsed", []) }
     public static func `recordLabelLiveValidation`() -> String { PhoneWords.format("recordLabelLiveValidation", []) }
@@ -12202,6 +12210,7 @@ extension PhoneWords {
         "cardConsentUsesLine": ["integration", "names"],
         "cardConsentUsesWhy": ["why"],
         "cardContributionUncredited": ["count"],
+        "cardCostClosedTask": ["limit", "spent", "task"],
         "cardCreditsKeepWaiting": [],
         "cardCrewRefusedHeld": [],
         "cardCrewRefusedKeep": [],
@@ -12323,6 +12332,8 @@ extension PhoneWords {
         "cardMoveBackTitle": ["provider"],
         "cardNewChoices": [],
         "cardNewChoicesConfirm": [],
+        "cardNoLimitConfirm": [],
+        "cardNoLimitConfirmYes": [],
         "cardNoteAnnotate": [],
         "cardNoteCancel": [],
         "cardNoteCommentLabel": [],
@@ -14092,6 +14103,7 @@ extension PhoneWords {
         "gameFilesTooBig": ["names"],
         "gameFilesWhere": [],
         "gameFirstVersionTask": ["name"],
+        "gameFirstWait": [],
         "gameFolderRefused": ["path"],
         "gameFoundAdds": [],
         "gameFoundEngine": ["engine"],
@@ -14193,8 +14205,10 @@ extension PhoneWords {
         "gameMemorySuggest": [],
         "gameMemoryTitle": [],
         "gameMemoryUnreadable": [],
+        "gameMine": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],
+        "gameNameChange": [],
         "gameNameDefault": [],
         "gameNameLabel": [],
         "gameNameSave": [],
@@ -14282,6 +14296,7 @@ extension PhoneWords {
         "gamePlatformsWhy": [],
         "gamePlay": [],
         "gamePlayAgain": [],
+        "gamePlayBefore": [],
         "gamePlayFailed": [],
         "gamePlayNamed": ["name"],
         "gamePlayNothing": [],
@@ -17020,6 +17035,7 @@ extension PhoneWords {
         "recordHelperLocalCare": [],
         "recordHitProblem": ["error"],
         "recordInterruptRequested": [],
+        "recordJoinedBy": ["title"],
         "recordKnowledgeUsedNote": [],
         "recordLabelKnowledgeUsed": [],
         "recordLabelLiveValidation": [],

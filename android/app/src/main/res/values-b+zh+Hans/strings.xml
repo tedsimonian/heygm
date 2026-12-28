@@ -1048,6 +1048,7 @@
     <plurals name="cardContributionUncredited">
         <item quantity="other">%1$s 个提交未计入任何人名下：其作者或提交者地址不属于任何人</item>
     </plurals>
+    <string name="cardCostClosedTask">已关闭的任务“%3$s”和由它产生的工作共花费约 %2$s，超过了 %1$s 的上限。</string>
     <string name="cardCreditsKeepWaiting">继续等待</string>
     <string name="cardCrewRefusedHeld">在你恢复之前，这个账户不会开始新的助手工作，已在其上的助手工作也会等待。暂停或移除账户仍在设置中进行。</string>
     <string name="cardCrewRefusedKeep">继续保留</string>
@@ -1185,6 +1186,8 @@
     <string name="cardMoveBackTitle">把你的 GM 移回 %1$s？</string>
     <string name="cardNewChoices">其他选择</string>
     <string name="cardNewChoicesConfirm">这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。</string>
+    <string name="cardNoLimitConfirm">之后它会继续花费，不再停下来询问你。</string>
+    <string name="cardNoLimitConfirmYes">取消上限</string>
     <string name="cardNoteAnnotate">批注</string>
     <string name="cardNoteCancel">取消</string>
     <string name="cardNoteCommentLabel">对这个部分的评论</string>
@@ -1229,7 +1232,7 @@
     <string name="cardPagesAdd">补充一点</string>
     <string name="cardPagesAll">你的回答</string>
     <string name="cardPagesAllWhy">按一个就能修改。</string>
-    <string name="cardPagesHelpAsk">帮我选“%1$s”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。</string>
+    <string name="cardPagesHelpAsk">帮我选“%1$s”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。</string>
     <string name="cardPagesHelpSent">我问了。回答会出现在这张卡片里。在那之前你可以继续。</string>
     <string name="cardPagesHideHelp">收起帮助</string>
     <string name="cardPagesNewAsk">“%1$s”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。</string>
@@ -1589,7 +1592,7 @@
     <string name="cardThreadSettingAsProposed">按提议</string>
     <string name="cardThreadSettingChanged">已更改</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">设置 · %1$s 个值</item>
+        <item quantity="other">你目前的选择 · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">已作为背景信息发给作者。回复永远不等于批准开始构建。</string>
     <string name="cardThreadSettingsSent">设置已于 %1$s 随你的回复发送</string>
@@ -3044,6 +3047,7 @@
     <string name="gameFilesTooBig">超过 50 MB，所以没有添加：%1$s。其他文件都还在。</string>
     <string name="gameFilesWhere">游戏笔记放在哪里</string>
     <string name="gameFirstVersionTask">%1$s 的第一个版本</string>
+    <string name="gameFirstWait">我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。</string>
     <string name="gameFolderRefused">我无法写入 %1$s，因为它是链接或文件。请给它改名，然后重试。</string>
     <string name="gameFoundAdds">我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。</string>
     <string name="gameFoundEngine">它使用 %1$s。</string>
@@ -3145,8 +3149,10 @@
     <string name="gameMemorySuggest">建议你以前选过的答案</string>
     <string name="gameMemoryTitle">我为你以后的游戏记住的内容</string>
     <string name="gameMemoryUnreadable">我无法读取为你的游戏记住的内容，所以没有做任何更改。</string>
+    <string name="gameMine">我的游戏</string>
     <string name="gameMultiplayerNote">和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。</string>
     <string name="gameMyPick">我的推荐</string>
+    <string name="gameNameChange">修改名称</string>
     <string name="gameNameDefault">我的游戏</string>
     <string name="gameNameLabel">游戏名称</string>
     <string name="gameNameSave">保存名称</string>
@@ -3234,6 +3240,7 @@
     <string name="gamePlatformsWhy">还不确定就什么都不选。网页链接最容易分享。</string>
     <string name="gamePlay">玩你的游戏</string>
     <string name="gamePlayAgain">再玩一次</string>
+    <string name="gamePlayBefore">助手还在修改。这是修改之前的游戏。</string>
     <string name="gamePlayFailed">你的游戏没能打开。请让 GM 修好启动方式。</string>
     <string name="gamePlayNamed">玩 %1$s</string>
     <string name="gamePlayNothing">还没有可以玩的东西</string>
@@ -6168,6 +6175,7 @@
     <string name="recordHelperLocalCare">本地合并使用默认把关；拉取请求仍要求谨慎把关。</string>
     <string name="recordHitProblem">遇到问题：%1$s</string>
     <string name="recordInterruptRequested">已请求中断</string>
+    <string name="recordJoinedBy">这些改动现在已在游戏中，由“%1$s”加入。</string>
     <string name="recordKnowledgeUsedNote">这项工作声明所依据的知识，按它使用的修订列出。打开其中一项不会记录为使用。</string>
     <string name="recordLabelKnowledgeUsed">用到的知识</string>
     <string name="recordLabelLiveValidation">实测验证</string>

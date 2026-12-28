@@ -303,6 +303,7 @@
     "plural": "count",
     "other": "{count} 個提交未計入任何人名下：其作者或提交者地址不屬於任何人"
   },
+  "cardCostClosedTask": "已關閉的任務「{task}」和由它產生的工作共花費約 {spent}，超過了 {limit} 的上限。",
   "cardCreditsKeepWaiting": "繼續等待",
   "cardCrewRefusedHeld": "在你恢復之前，這個帳戶不會開始新的助手工作，已在其上的助手工作也會等待。暫停或移除帳戶仍在設定中進行。",
   "cardCrewRefusedKeep": "繼續保留",
@@ -448,6 +449,8 @@
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他選擇",
   "cardNewChoicesConfirm": "這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。",
+  "cardNoLimitConfirm": "之後它會繼續花費，不再停下來詢問你。",
+  "cardNoLimitConfirmYes": "取消上限",
   "cardNoteAnnotate": "加註",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "對這個部分留言",
@@ -494,7 +497,7 @@
   "cardPagesAdd": "補充一點",
   "cardPagesAll": "你的回答",
   "cardPagesAllWhy": "按一個就能修改。",
-  "cardPagesHelpAsk": "幫我選「{question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。",
+  "cardPagesHelpAsk": "幫我選「{question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。",
   "cardPagesHelpSent": "我問了。回答會出現在這張卡片裡。在那之前你可以繼續。",
   "cardPagesHideHelp": "收起說明",
   "cardPagesNewAsk": "「{question}」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。",
@@ -876,7 +879,7 @@
   "cardThreadSettingChanged": "已變更",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "設定 · {count} 個值"
+    "other": "你目前的選擇 · {count}"
   },
   "cardThreadSettingsNote": "已作為背景資訊送給作者。回覆絕不代表核准建置。",
   "cardThreadSettingsSent": "設定已在 {time} 隨你的回覆送出",

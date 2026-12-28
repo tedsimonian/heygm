@@ -271,6 +271,7 @@
   "recordHelperLocalCare": "Local merge uses Default rigor; Careful remains requested for pull requests.",
   "recordHitProblem": "hit a problem: {error}",
   "recordInterruptRequested": "interrupt requested",
+  "recordJoinedBy": "These changes are in the game now. “{title}” added them.",
   "recordKnowledgeUsedNote": "What this work declared it relied on, by the revision it used. Opening one records no use.",
   "recordLabelKnowledgeUsed": "Knowledge used",
   "recordLabelLiveValidation": "Live validation",

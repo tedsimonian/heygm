@@ -1326,9 +1326,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Einstellungen · %1$ld Wert</string>
+      <string>deine Auswahl bisher · %1$ld</string>
       <key>other</key>
-      <string>Einstellungen · %1$ld Werte</string>
+      <string>deine Auswahl bisher · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

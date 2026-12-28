@@ -291,6 +291,7 @@
   "recordHelperLocalCare": "Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.",
   "recordHitProblem": "nastal problém: {error}",
   "recordInterruptRequested": "požádáno o přerušení",
+  "recordJoinedBy": "Tyto změny jsou teď ve hře. Přidala je práce „{title}“.",
   "recordKnowledgeUsedNote": "Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.",
   "recordLabelKnowledgeUsed": "Použité znalosti",
   "recordLabelLiveValidation": "Ověření naživo",

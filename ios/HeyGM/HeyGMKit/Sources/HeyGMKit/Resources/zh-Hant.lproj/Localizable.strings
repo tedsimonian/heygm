@@ -892,6 +892,7 @@
 "cardConsentUses" = "使用";
 "cardConsentUsesLine" = "使用 %1$@：%2$@";
 "cardConsentUsesWhy" = "原因，用它自己的話說：「%1$@」";
+"cardCostClosedTask" = "已關閉的任務「%3$@」和由它產生的工作共花費約 %2$@，超過了 %1$@ 的上限。";
 "cardCreditsKeepWaiting" = "繼續等待";
 "cardCrewRefusedHeld" = "在你恢復之前，這個帳戶不會開始新的助手工作，已在其上的助手工作也會等待。暫停或移除帳戶仍在設定中進行。";
 "cardCrewRefusedKeep" = "繼續保留";
@@ -1005,6 +1006,8 @@
 "cardMoveBackTitle" = "把你的 GM 移回 %1$@？";
 "cardNewChoices" = "其他選擇";
 "cardNewChoicesConfirm" = "這張卡片會關閉。你的 GM 會想出其他選擇，再問你一次。";
+"cardNoLimitConfirm" = "之後它會繼續花費，不再停下來詢問你。";
+"cardNoLimitConfirmYes" = "取消上限";
 "cardNoteAnnotate" = "加註";
 "cardNoteCancel" = "取消";
 "cardNoteCommentLabel" = "對這個部分留言";
@@ -1043,7 +1046,7 @@
 "cardPagesAdd" = "補充一點";
 "cardPagesAll" = "你的回答";
 "cardPagesAllWhy" = "按一個就能修改。";
-"cardPagesHelpAsk" = "幫我選「%1$@」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。";
+"cardPagesHelpAsk" = "幫我選「%1$@」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。";
 "cardPagesHelpSent" = "我問了。回答會出現在這張卡片裡。在那之前你可以繼續。";
 "cardPagesHideHelp" = "收起說明";
 "cardPagesNewAsk" = "「%1$@」的選項都不合適。請為這個問題給我新的選項，並保留我的其他回答。";
@@ -2729,6 +2732,7 @@
 "gameFilesTooBig" = "超過 50 MB，所以沒有加入：%1$@。其他檔案都還在。";
 "gameFilesWhere" = "遊戲筆記放在哪裡";
 "gameFirstVersionTask" = "%1$@ 的第一個版本";
+"gameFirstWait" = "我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。";
 "gameFolderRefused" = "我無法寫入 %1$@，因為它是連結或檔案。請重新命名，然後再試一次。";
 "gameFoundAdds" = "我會加一個名為「game」的資料夾來放筆記，如果專案沒有歷史記錄就建一個。你自己的檔案保持不變。";
 "gameFoundEngine" = "它使用 %1$@。";
@@ -2830,8 +2834,10 @@
 "gameMemorySuggest" = "建議你以前選過的答案";
 "gameMemoryTitle" = "我為你以後的遊戲記住的內容";
 "gameMemoryUnreadable" = "我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。";
+"gameMine" = "我的遊戲";
 "gameMultiplayerNote" = "和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。";
 "gameMyPick" = "我的推薦";
+"gameNameChange" = "修改名稱";
 "gameNameDefault" = "我的遊戲";
 "gameNameLabel" = "遊戲名稱";
 "gameNameSave" = "儲存名稱";
@@ -2919,6 +2925,7 @@
 "gamePlatformsWhy" = "還不確定就什麼都不選。網頁連結最容易分享。";
 "gamePlay" = "玩你的遊戲";
 "gamePlayAgain" = "再玩一次";
+"gamePlayBefore" = "助手還在修改。這是修改之前的遊戲。";
 "gamePlayFailed" = "你的遊戲沒能開啟。請讓 GM 修好啟動方式。";
 "gamePlayNamed" = "玩 %1$@";
 "gamePlayNothing" = "還沒有可以玩的東西";
@@ -5559,6 +5566,7 @@
 "recordHelperLocalCare" = "本機合併使用預設謹慎度；pull request 仍要求謹慎。";
 "recordHitProblem" = "遇到問題：%1$@";
 "recordInterruptRequested" = "已要求中斷";
+"recordJoinedBy" = "這些改動現在已在遊戲中，由「%1$@」加入。";
 "recordKnowledgeUsedNote" = "這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。";
 "recordLabelKnowledgeUsed" = "用到的知識";
 "recordLabelLiveValidation" = "實際驗證";

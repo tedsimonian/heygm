@@ -892,6 +892,7 @@
 "cardConsentUses" = "Utilise";
 "cardConsentUsesLine" = "Utilise %1$@ : %2$@";
 "cardConsentUsesWhy" = "Pourquoi, selon lui : « %1$@ »";
+"cardCostClosedTask" = "La tâche fermée « %3$@ » et le travail qui en découle ont dépensé environ %2$@, au-delà de leur limite de %1$@.";
 "cardCreditsKeepWaiting" = "Continuer d'attendre";
 "cardCrewRefusedHeld" = "Aucun nouveau travail des assistants ne démarre sur ce compte, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas. Mettre en pause ou retirer le compte reste dans les Réglages.";
 "cardCrewRefusedKeep" = "Le garder en attente";
@@ -1005,6 +1006,8 @@
 "cardMoveBackTitle" = "Ramener votre GM sur %1$@ ?";
 "cardNewChoices" = "D’autres choix";
 "cardNewChoicesConfirm" = "Cette carte se ferme. Votre GM cherche d’autres choix et vous repose la question.";
+"cardNoLimitConfirm" = "La tâche dépensera alors sans s’arrêter pour vous demander.";
+"cardNoLimitConfirmYes" = "Retirer la limite";
 "cardNoteAnnotate" = "Annoter";
 "cardNoteCancel" = "Annuler";
 "cardNoteCommentLabel" = "Commentaire sur cette partie";
@@ -1043,7 +1046,7 @@
 "cardPagesAdd" = "Ajouter quelque chose";
 "cardPagesAll" = "Vos réponses";
 "cardPagesAllWhy" = "Appuyez sur l’une d’elles pour la changer.";
-"cardPagesHelpAsk" = "Aidez-moi à choisir pour « %1$@ ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.";
+"cardPagesHelpAsk" = "Aidez-moi à choisir pour « %1$@ ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez. Répondez d’abord avec des mots, et ne changez un dessin qu’ensuite.";
 "cardPagesHelpSent" = "J’ai posé la question. La réponse arrivera dans cette carte. Vous pouvez continuer en attendant.";
 "cardPagesHideHelp" = "Masquer l’aide";
 "cardPagesNewAsk" = "Aucun des choix pour « %1$@ » ne convient. Montrez-m’en d’autres pour cette question et gardez mes autres réponses.";
@@ -2729,6 +2732,7 @@
 "gameFilesTooBig" = "Plus de 50 Mo, donc non ajouté : %1$@. Vos autres fichiers sont gardés.";
 "gameFilesWhere" = "Où sont les notes de votre jeu";
 "gameFirstVersionTask" = "Première version de %1$@";
+"gameFirstWait" = "D’abord, je dessine quelques questions pour vous, ce qui peut prendre 10 minutes. Après vos réponses, je construis le jeu.";
 "gameFolderRefused" = "Je ne peux pas écrire dans %1$@, car c’est un lien ou un fichier. Renommez-le, puis réessayez.";
 "gameFoundAdds" = "J’ajoute un dossier « game » pour nos notes, et je garde un historique si votre projet n’en a pas. Vos fichiers restent tels quels.";
 "gameFoundEngine" = "Il utilise %1$@.";
@@ -2830,8 +2834,10 @@
 "gameMemorySuggest" = "Suggérer ce que vous avez déjà choisi";
 "gameMemoryTitle" = "Ce dont je me souviens pour vos prochains jeux";
 "gameMemoryUnreadable" = "Je n’ai pas pu lire ce dont je me souviens de vos jeux, je n’ai donc rien changé.";
+"gameMine" = "Mes jeux";
 "gameMultiplayerNote" = "Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.";
 "gameMyPick" = "Mon choix";
+"gameNameChange" = "Changer le nom";
 "gameNameDefault" = "Mon jeu";
 "gameNameLabel" = "Nom de votre jeu";
 "gameNameSave" = "Enregistrer le nom";
@@ -2919,6 +2925,7 @@
 "gamePlatformsWhy" = "Ne choisissez rien si vous ne savez pas encore. Un lien web est le plus facile à partager.";
 "gamePlay" = "Jouer à votre jeu";
 "gamePlayAgain" = "Y rejouer";
+"gamePlayBefore" = "Un assistant est encore en train de le modifier. Ceci est le jeu d’avant.";
 "gamePlayFailed" = "Votre jeu ne s’est pas ouvert. Demandez à votre GM de réparer son démarrage.";
 "gamePlayNamed" = "Jouer à %1$@";
 "gamePlayNothing" = "Il n’y a encore rien à jouer";
@@ -5559,6 +5566,7 @@
 "recordHelperLocalCare" = "La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.";
 "recordHitProblem" = "a rencontré un problème : %1$@";
 "recordInterruptRequested" = "interruption demandée";
+"recordJoinedBy" = "Ces changements sont maintenant dans le jeu. « %1$@ » les a ajoutés.";
 "recordKnowledgeUsedNote" = "Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.";
 "recordLabelKnowledgeUsed" = "Connaissances utilisées";
 "recordLabelLiveValidation" = "Validation en direct";

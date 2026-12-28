@@ -11,6 +11,7 @@ export const STUDIO = {
   problem: "The rain helper has stopped",
   news: ["Wing sound is in", "Letters can get wet in rain"],
   working: ["Drawing the lamp shop", "Writing the ferry talk"],
+  done: "Record three wing flaps",
   waiting: "Rain on wood",
   later: "A photo mode for the pier",
 } as const;
@@ -50,7 +51,7 @@ export function seedStudio(
       status: "queued",
       startPolicy: "on-request",
     });
-    const done = work({ id: "studio-done", title: "Record three wing flaps", status: "completed" });
+    const done = work({ id: "studio-done", title: STUDIO.done, status: "completed" });
     tasks.close(done.id, { status: "done", reason: "finished", actor: "host" });
     const store = new CardStore(db);
     const card = (

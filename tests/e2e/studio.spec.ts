@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { hideRecord } from "./rails";
 import { STUDIO, seedStudio, studioAtWork } from "./studioHome";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -85,6 +86,25 @@ test("the studio shows one question, then the facts, and each opens what it says
       await button(page, /finished$/).click();
       await button(page, "Clear all").click();
       await expect(button(page, /finished$/)).toHaveCount(0);
+    });
+
+    await test.step("work that ended with no card is listed until it is opened", async () => {
+      await page.evaluate(() =>
+        localStorage.setItem("heygm.finishedSeen", JSON.stringify({ before: 0, opened: [] })),
+      );
+      await page.reload();
+      const chip = button(page, /^\d+ finished$/);
+      await expect(chip).toBeVisible({ timeout: 20_000 });
+      const count = Number.parseInt(await chip.innerText(), 10);
+      await chip.click();
+      const rows = page.getByRole("dialog", { name: "Finished" }).locator("[data-open-row]");
+      await expect(rows).toHaveCount(count);
+      await expect(rows.first()).toContainText(STUDIO.done);
+      await rows.first().click();
+      await expect(page.locator('[data-record-card="studio-done"]')).toBeVisible();
+      await hideRecord(page).click();
+      if (count > 1) await expect(chip).toHaveText(`${count - 1} finished`);
+      else await expect(chip).toHaveCount(0);
     });
 
     await test.step("working leads to all work", async () => {

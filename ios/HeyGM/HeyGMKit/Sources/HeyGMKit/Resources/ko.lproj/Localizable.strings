@@ -892,6 +892,7 @@
 "cardConsentUses" = "사용";
 "cardConsentUsesLine" = "%1$@ 사용: %2$@";
 "cardConsentUsesWhy" = "이유(패널의 말): “%1$@”";
+"cardCostClosedTask" = "닫힌 작업 ‘%3$@’과 거기서 나온 작업이 약 %2$@를 써서 한도 %1$@를 넘었어요.";
 "cardCreditsKeepWaiting" = "계속 기다리기";
 "cardCrewRefusedHeld" = "다시 시작할 때까지 이 계정에서는 새 도우미 작업이 시작되지 않고, 이미 이 계정에서 진행 중인 도우미 작업도 기다립니다. 계정 일시 중지나 제거는 계속 설정에서 합니다.";
 "cardCrewRefusedKeep" = "보류 유지";
@@ -1005,6 +1006,8 @@
 "cardMoveBackTitle" = "GM을 %1$@(으)로 되돌릴까요?";
 "cardNewChoices" = "다른 선택지";
 "cardNewChoicesConfirm" = "이 카드는 닫혀요. GM이 다른 선택지를 생각해서 다시 물어봐요.";
+"cardNoLimitConfirm" = "이후에는 멈춰서 묻지 않고 비용을 계속 씁니다.";
+"cardNoLimitConfirmYes" = "한도 해제";
 "cardNoteAnnotate" = "주석 달기";
 "cardNoteCancel" = "취소";
 "cardNoteCommentLabel" = "이 부분에 댓글 달기";
@@ -1043,7 +1046,7 @@
 "cardPagesAdd" = "덧붙이기";
 "cardPagesAll" = "내 답";
 "cardPagesAllWhy" = "누르면 바꿀 수 있어요.";
-"cardPagesHelpAsk" = "“%1$@”에서 고르는 걸 도와주세요. 선택지마다 제 게임이 어떻게 달라지는지, 어떤 걸 고를지 알려 주세요.";
+"cardPagesHelpAsk" = "“%1$@”에서 고르는 걸 도와주세요. 선택지마다 제 게임이 어떻게 달라지는지, 어떤 걸 고를지 알려 주세요. 먼저 말로 답하고, 그림은 그다음에 바꿔 주세요.";
 "cardPagesHelpSent" = "물어봤어요. 답은 이 카드에 와요. 그동안 계속해도 돼요.";
 "cardPagesHideHelp" = "도움말 숨기기";
 "cardPagesNewAsk" = "“%1$@”의 선택지가 모두 맞지 않아요. 이 질문의 새 선택지를 보여 주고, 다른 답은 그대로 두세요.";
@@ -2729,6 +2732,7 @@
 "gameFilesTooBig" = "50MB가 넘어서 뺐어요: %1$@. 다른 파일은 그대로 있어요.";
 "gameFilesWhere" = "게임 메모가 있는 곳";
 "gameFirstVersionTask" = "%1$@의 첫 버전";
+"gameFirstWait" = "먼저 그림이 있는 질문 몇 개를 준비해요. 10분쯤 걸릴 수 있어요. 답해 주시면 게임을 만들어요.";
 "gameFolderRefused" = "%1$@은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.";
 "gameFoundAdds" = "메모를 위해 ‘game’ 폴더 하나를 추가하고, 프로젝트에 기록이 없으면 만들어요. 원래 파일은 그대로 둬요.";
 "gameFoundEngine" = "%1$@을(를) 사용해요.";
@@ -2830,8 +2834,10 @@
 "gameMemorySuggest" = "전에 고른 답 제안하기";
 "gameMemoryTitle" = "다음 게임을 위해 기억하는 것";
 "gameMemoryUnreadable" = "게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.";
+"gameMine" = "내 게임";
 "gameMultiplayerNote" = "온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.";
 "gameMyPick" = "추천";
+"gameNameChange" = "이름 바꾸기";
 "gameNameDefault" = "제 게임";
 "gameNameLabel" = "게임 이름";
 "gameNameSave" = "이름 저장";
@@ -2919,6 +2925,7 @@
 "gamePlatformsWhy" = "아직 모르겠으면 아무것도 고르지 마세요. 웹 링크가 가장 공유하기 쉬워요.";
 "gamePlay" = "내 게임 플레이";
 "gamePlayAgain" = "다시 플레이";
+"gamePlayBefore" = "도우미가 아직 바꾸는 중이에요. 이건 바꾸기 전 게임이에요.";
 "gamePlayFailed" = "게임이 열리지 않았어요. GM에게 시작 방식을 고쳐 달라고 하세요.";
 "gamePlayNamed" = "%1$@ 플레이";
 "gamePlayNothing" = "아직 플레이할 것이 없어요";
@@ -5559,6 +5566,7 @@
 "recordHelperLocalCare" = "로컬 병합에는 기본 주의 수준이 적용되고, 끌어오기 요청에는 여전히 신중하게가 요청돼요.";
 "recordHitProblem" = "문제 발생: %1$@";
 "recordInterruptRequested" = "중단 요청됨";
+"recordJoinedBy" = "이 변경은 이제 게임에 들어 있습니다. “%1$@” 작업이 넣었습니다.";
 "recordKnowledgeUsedNote" = "이 작업이 근거로 삼았다고 밝힌 지식을 사용한 수정본 기준으로 보여 줘요. 열어 봐도 사용으로 기록되지 않아요.";
 "recordLabelKnowledgeUsed" = "사용한 지식";
 "recordLabelLiveValidation" = "실제 검증";

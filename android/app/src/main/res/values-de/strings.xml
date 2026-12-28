@@ -1099,6 +1099,7 @@
         <item quantity="one">%1$s Commit wird niemandem gutgeschrieben: Seine Autor- oder Committer-Adresse gehört keiner Person</item>
         <item quantity="other">%1$s Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person</item>
     </plurals>
+    <string name="cardCostClosedTask">Die abgeschlossene Aufgabe „%3$s“ und die daraus entstandene Arbeit haben etwa %2$s ausgegeben und damit ihr Limit von %1$s überschritten.</string>
     <string name="cardCreditsKeepWaiting">Weiter warten</string>
     <string name="cardCrewRefusedHeld">Auf diesem Konto startet keine neue Helfer-Arbeit, und Helfer-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.</string>
     <string name="cardCrewRefusedKeep">Zurückgehalten lassen</string>
@@ -1244,6 +1245,8 @@
     <string name="cardMoveBackTitle">Deinen GM zurück zu %1$s verschieben?</string>
     <string name="cardNewChoices">Andere Vorschläge</string>
     <string name="cardNewChoicesConfirm">Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.</string>
+    <string name="cardNoLimitConfirm">Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.</string>
+    <string name="cardNoLimitConfirmYes">Limit entfernen</string>
     <string name="cardNoteAnnotate">Anmerken</string>
     <string name="cardNoteCancel">Abbrechen</string>
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
@@ -1290,7 +1293,7 @@
     <string name="cardPagesAdd">Etwas hinzufügen</string>
     <string name="cardPagesAll">Deine Antworten</string>
     <string name="cardPagesAllWhy">Drück auf eine, um sie zu ändern.</string>
-    <string name="cardPagesHelpAsk">Hilf mir bei „%1$s“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.</string>
+    <string name="cardPagesHelpAsk">Hilf mir bei „%1$s“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.</string>
     <string name="cardPagesHelpSent">Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.</string>
     <string name="cardPagesHideHelp">Hilfe ausblenden</string>
     <string name="cardPagesNewAsk">Keine der Möglichkeiten bei „%1$s“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.</string>
@@ -1671,8 +1674,8 @@
     <string name="cardThreadSettingAsProposed">wie vorgeschlagen</string>
     <string name="cardThreadSettingChanged">geändert</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">Einstellungen · %1$s Wert</item>
-        <item quantity="other">Einstellungen · %1$s Werte</item>
+        <item quantity="one">deine Auswahl bisher · %1$s</item>
+        <item quantity="other">deine Auswahl bisher · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.</string>
     <string name="cardThreadSettingsSent">Einstellungen um %1$s mit deiner Antwort gesendet</string>
@@ -3148,6 +3151,7 @@
     <string name="gameFilesTooBig">Größer als 50 MB, deshalb weggelassen: %1$s. Deine anderen Dateien sind da.</string>
     <string name="gameFilesWhere">Wo die Notizen zu deinem Spiel liegen</string>
     <string name="gameFirstVersionTask">Erste Version von %1$s</string>
+    <string name="gameFirstWait">Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.</string>
     <string name="gameFolderRefused">Ich kann nicht in %1$s schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.</string>
     <string name="gameFoundAdds">Ich lege einen Ordner „game“ für unsere Notizen an und führe einen Verlauf, falls dein Projekt keinen hat. Deine eigenen Dateien bleiben, wie sie sind.</string>
     <string name="gameFoundEngine">Es nutzt %1$s.</string>
@@ -3249,8 +3253,10 @@
     <string name="gameMemorySuggest">Vorschlagen, was du früher gewählt hast</string>
     <string name="gameMemoryTitle">Was ich mir für deine nächsten Spiele merke</string>
     <string name="gameMemoryUnreadable">Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.</string>
+    <string name="gameMine">Meine Spiele</string>
     <string name="gameMultiplayerNote">Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.</string>
     <string name="gameMyPick">Mein Tipp</string>
+    <string name="gameNameChange">Namen ändern</string>
     <string name="gameNameDefault">Mein Spiel</string>
     <string name="gameNameLabel">Name deines Spiels</string>
     <string name="gameNameSave">Namen speichern</string>
@@ -3338,6 +3344,7 @@
     <string name="gamePlatformsWhy">Wähl nichts, wenn du noch nicht sicher bist. Ein Weblink lässt sich am leichtesten teilen.</string>
     <string name="gamePlay">Dein Spiel spielen</string>
     <string name="gamePlayAgain">Noch einmal spielen</string>
+    <string name="gamePlayBefore">Ein Helfer ändert es noch. Das ist das Spiel von vorher.</string>
     <string name="gamePlayFailed">Dein Spiel hat sich nicht geöffnet. Bitte deinen GM, den Start zu reparieren.</string>
     <string name="gamePlayNamed">%1$s spielen</string>
     <string name="gamePlayNothing">Es gibt noch nichts zu spielen</string>
@@ -6370,6 +6377,7 @@
     <string name="recordHelperLocalCare">Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.</string>
     <string name="recordHitProblem">auf ein Problem gestoßen: %1$s</string>
     <string name="recordInterruptRequested">Unterbrechung angefordert</string>
+    <string name="recordJoinedBy">Diese Änderungen sind jetzt im Spiel. „%1$s“ hat sie hinzugefügt.</string>
     <string name="recordKnowledgeUsedNote">Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.</string>
     <string name="recordLabelKnowledgeUsed">Genutztes Wissen</string>
     <string name="recordLabelLiveValidation">Live-Prüfung</string>

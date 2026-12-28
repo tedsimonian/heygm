@@ -4,7 +4,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef } from "react";
 import { Button } from "../design";
 import { Decisions } from "./Decisions";
-import { closeOver, leavePath, type PathPlace, useGamePath } from "./gamePathStore";
+import {
+  closeOver,
+  leavePath,
+  openGameStep,
+  type PathPlace,
+  startAnother,
+  useGamePath,
+} from "./gamePathStore";
 import { PART_WORDS } from "./gameWords";
 import { PathRow } from "./PathRow";
 import { Question } from "./Question";
@@ -42,6 +49,7 @@ export function GamePath() {
     <div className="fm-game" data-game-path={where}>
       <div className="fm-game-scroll">
         <section className="fm-game-page" aria-live="off">
+          <WhichGame game={game} />
           <PathRow game={game} />
           {over === "decisions" ? (
             <>
@@ -67,6 +75,32 @@ export function GamePath() {
           )}
         </section>
       </div>
+    </div>
+  );
+}
+
+/** The game that is open by its name, with the ways to rename it and to go to another. */
+function WhichGame({ game }: { game: GameView }) {
+  const games = useGamePath((s) => s.games) ?? [];
+  const onIdea = useGamePath((s) => s.place.step === "idea" && s.place.question === null);
+  return (
+    <div className="fm-game-row" data-game-which="">
+      <b>{game.journey.name}</b>
+      {!onIdea && (
+        <Button
+          variant="ghost"
+          size="sm"
+          data-game-name-change=""
+          onClick={() => openGameStep("idea")}
+        >
+          {m.gameNameChange()}
+        </Button>
+      )}
+      {games.length > 1 && (
+        <Button variant="ghost" size="sm" data-game-mine="" onClick={startAnother}>
+          {m.gameMine()}
+        </Button>
+      )}
     </div>
   );
 }
