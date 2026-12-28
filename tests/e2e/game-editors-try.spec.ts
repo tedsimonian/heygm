@@ -134,6 +134,28 @@ export const many = ({ car }) => lap(car);`,
   },
 };
 
+/** A game that opens by a double-click: a page may load a script from the disk, but read no JSON. */
+const FROG = `// How fast each row of logs moves.
+globalThis.LOGS = [
+  { "id": "near", "name": "Near row", "speed": 60 },
+  { "id": "far", "name": "Far row", "speed": 0 }
+];
+`;
+GAMES.frog = {
+  "logs.data.js": FROG,
+  "rules.js": `const crossing = () => LOGS.reduce((sum, one) => sum + 480 / one.speed, 0);
+globalThis.crossing = crossing;`,
+  ".heygm/editors/logs.json": editor("Logs", { logs: "logs.data.js" }, [
+    ...beside(
+      { component: "Table", items: at("/logs"), name: "name", fields: [num("speed", "Speed")] },
+      { run: "logs.js", button: "Ride the logs", label: "Time for one ride", unit: "s" },
+    ),
+  ]),
+  ".heygm/editors/logs.js": `import "../../rules.js";
+export const once = () => globalThis.crossing() + " seconds.";
+export const many = () => globalThis.crossing();`,
+};
+
 const shots = process.env.HEYGM_GAME_EDITORS_SHOTS;
 const theme = process.env.HEYGM_GAME_EDITORS_THEME === "light" ? "light" : "dark";
 const shot = async (page: Page, name: string) => {
@@ -257,6 +279,17 @@ test("a change is tried with the game's own rule before it is saved", async () =
     await page.setViewportSize({ width: 900, height: 620 }).catch(() => {});
     await shot(page, "race-small");
     expect(await page.evaluate(() => "reached" in document.documentElement.dataset)).toBe(false);
+
+    // A game opened from the disk: its numbers are in a script, and stay one.
+    await go("logs");
+    await expect(before.locator("b")).toHaveText(m.editorTryNever());
+    await field(/Far row/).fill("120");
+    await expect(now.locator("b")).toHaveText("12 s");
+    await shot(page, "frog");
+    await page.locator("[data-editors-save]").click();
+    await expect(before.locator("b")).toHaveText("12 s");
+    const script = readFileSync(join(folders.frog ?? "", "logs.data.js"), "utf8");
+    expect(script).toBe(FROG.replace('"speed": 0', '"speed": 120'));
 
     // A test whose file is broken for the game's own numbers is the helper's to mend.
     // e2e-fixture: input -- the helper's own mistake

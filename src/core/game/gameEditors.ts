@@ -21,7 +21,7 @@ import {
   readEditor,
   sourceOf,
 } from "@shared/editors/editor";
-import { rewriteJson } from "@shared/editors/jsonText";
+import { dataIn, withDataIn } from "@shared/editors/jsonText";
 import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { missingNameArgs } from "../workspace/commitName";
@@ -103,9 +103,9 @@ export class GameEditors {
         const text =
           at && (await readPlainFile(at, own ? EDITOR_FILE_MAX_BYTES : EDITOR_DATA_MAX_BYTES));
         // Another program wrote the file between the read above and now.
-        if (!at || !text || !sameValue(parsed(text), before[name]))
+        if (!at || !text || !sameValue(dataIn(path, text), before[name]))
           return { saved: false, view: await this.view(repo, id, await this.load(repo, id)) };
-        await replaceFile(at, rewriteJson(text, now));
+        await replaceFile(at, withDataIn(path, text, now));
         files.push(path);
       }
       await this.tell(repo, was.editor, read.editor, was.data, data, files);
@@ -223,7 +223,7 @@ export class GameEditors {
     const at = await this.inside(repo, `${EDITORS_FOLDER}/${id}.json`, true);
     const text = at && (await readPlainFile(at, EDITOR_FILE_MAX_BYTES).catch(() => null));
     if (!text) return none(m.editorGone());
-    const file = parsed(text);
+    const file = dataIn(at, text);
     if (file === undefined) return none(m.editorUnreadable());
     const read = readEditor(file);
     if ("problems" in read) return { file, editor: null, data: {}, problems: read.problems };
@@ -232,7 +232,7 @@ export class GameEditors {
     for (const [name, path] of Object.entries(read.editor.data)) {
       const from = await this.inside(repo, path);
       const held = from && (await readPlainFile(from, EDITOR_DATA_MAX_BYTES).catch(() => null));
-      const value = held ? parsed(held) : undefined;
+      const value = held ? dataIn(path, held) : undefined;
       if (value === undefined) problems.push(m.editorDataUnreadable({ path }));
       else data[name] = value;
     }
@@ -253,7 +253,7 @@ export class GameEditors {
     for (const run of new Set(runs)) {
       const made = await tryCode(run, editor?.data ?? {}, async (path) => {
         const at = await this.inside(repo, path, path.startsWith(`${EDITORS_FOLDER}/`));
-        return at && readPlainFile(at, EDITOR_FILE_MAX_BYTES).catch(() => null);
+        return at && readPlainFile(at, EDITOR_DATA_MAX_BYTES).catch(() => null);
       });
       if ("code" in made) tries[run] = made;
       else wrong.push(made.problem);
@@ -282,13 +282,5 @@ export class GameEditors {
       console.warn(`[editors] could not commit in ${repo.path}`, error);
       return null;
     }
-  }
-}
-
-function parsed(text: string): Json | undefined {
-  try {
-    return JSON.parse(text.replace(/^\uFEFF/, "")) as Json;
-  } catch {
-    return undefined;
   }
 }

@@ -5,19 +5,7 @@
       "kind": "feature",
       "area": "other",
       "title": "Try a change before you save it",
-      "body": "An editor can now show what a change does before it goes into your game. Press one button, such as “Defeat Ash Knight”, and see what drops. Bars beside it compare your game now with your change: how often the best weapon drops, how many cards a fight takes, how long a lap is. It uses your game’s own rule, made for your game by your GM, and changes nothing until you press Save.",
-      "noPicture": "No picture is kept in the repository yet.",
-      "noDocsSite": "The docs site here is the original app's and is not published.",
-      "provenance": {
-        "origin": "change"
-      }
-    },
-    {
-      "id": "game-editors-save-gap",
-      "kind": "fix",
-      "area": "other",
-      "title": "Saving an editor never overwrites a helper by accident",
-      "body": "If a helper changed the same number while your save was still finishing, your next save could replace it without asking. Now HeyGM shows both numbers and you pick. A change also stays with the right power or item when a helper adds a new one above it.",
+      "body": "An editor can now show what a change does before it goes into your game. Press one button, such as “Defeat Ash Knight”, and see what drops. Bars beside it compare your game now with your change: how often the best weapon drops, how many cards a fight takes, how long a lap is. It uses your game’s own rule, made for your game by your GM, and changes nothing until you press Save. Editors now also work for a small web game you open by double-clicking.",
       "noPicture": "No picture is kept in the repository yet.",
       "noDocsSite": "The docs site here is the original app's and is not published.",
       "provenance": {

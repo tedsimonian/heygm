@@ -21,9 +21,12 @@ Our own parts live once, in `src/renderer/src/design/game/`, and both ways draw 
 ## The file
 
 `src/shared/editors/editor.ts` reads it and names everything wrong with it.
-`data` gives each of the game's JSON files a name.
+`data` gives each of the game's data files a name.
+A data file is JSON, or a script named `.data.js` that sets one global to plain JSON, `globalThis.powers = { ... };` (`dataIn` in `jsonText.ts`).
+A browser lets a page opened from the disk load a script but read no JSON, and a small web game opens that way, by **Play** and by a double-click.
+A test gets the numbers on the screen in that global too.
 `components` is a flat list; the one with the id `root` is the whole editor, and `{"@path": "/powers/0/damage"}` is a value of the game.
-An editor shows JSON alone: a CSV, a database or an engine's own resource file does not work yet.
+Nothing else works yet: a CSV, a database or an engine's own resource file.
 
 A dash in an id is read as `_`, because Google's library takes no dash and helpers write them.
 

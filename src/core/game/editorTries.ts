@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { posix } from "node:path";
 import { EDITORS_FOLDER, type TryScript } from "@shared/editors/editor";
+import { globalOf } from "@shared/editors/jsonText";
 import { FRAME_TEMPLATE_MAX_BYTES } from "@shared/plugins/frameDocument";
 import type TypeScript from "typescript";
 import { errorText } from "../personal/errorText";
@@ -34,6 +35,7 @@ const seeded = (seed) => () => {
 };
 const run = (ask, numbers) => {
   const data = structuredClone(numbers);
+  for (const name in GLOBALS) globalThis[GLOBALS[name]] = data[name];
   const loaded = {};
   const load = (path) => {
     if (loaded[path]) return loaded[path].exports;
@@ -80,6 +82,13 @@ export async function tryCode(
   ts ??= createRequire(import.meta.url)("typescript") as typeof TypeScript;
   const entry = `${EDITORS_FOLDER}/${run}`;
   const names = Object.fromEntries(Object.entries(data).map(([name, path]) => [path, name]));
+  // A data script's numbers are where the game's code looks for them, imported or not.
+  const globals: Record<string, string> = {};
+  for (const [name, path] of Object.entries(data)) {
+    const text = /\.data\.js$/i.test(path) ? await read(path) : null;
+    const global = text === null ? undefined : globalOf(path, text);
+    if (global) globals[name] = global;
+  }
   const files: string[] = [];
   const seen = new Set([entry]);
   let size = 0;
@@ -115,7 +124,7 @@ export async function tryCode(
     return { problem: errorText(error) };
   }
   // i18n-exempt: code, not words
-  const code = `(() => {\nconst ENTRY = ${JSON.stringify(entry)};\nconst DATA = ${JSON.stringify(names)};\nconst FILES = {\n${files.join(",\n")}\n};\n${RUNNER}})();`;
+  const code = `(() => {\nconst ENTRY = ${JSON.stringify(entry)};\nconst DATA = ${JSON.stringify(names)};\nconst GLOBALS = ${JSON.stringify(globals)};\nconst FILES = {\n${files.join(",\n")}\n};\n${RUNNER}})();`;
   // The page reads every line end as one kind, so its check of the code must too; and it would end
   // at these, wherever they are in the code.
   const safe = code.replace(/\r\n?/g, "\n").replace(/<(\/script|!--)/gi, "\\x3c$1");

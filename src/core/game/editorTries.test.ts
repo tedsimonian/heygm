@@ -72,6 +72,22 @@ describe("a test of an editor", () => {
     expect(ask(false, [table(1e9)])[0]?.value).toEqual({ says: "fang!", more: "1" });
   });
 
+  it("puts the numbers where a game opened from the disk looks for them", async () => {
+    const made = await make(
+      {
+        ".heygm/editors/drops.js":
+          'import "../../loot.js";\nexport const many = () => globalThis.total();\nexport const once = many;',
+        "loot.js":
+          "const total = () => LOOT.reduce((sum, one) => sum + one.weight, 0);\nglobalThis.total = total;",
+        "data/loot.data.js": "globalThis.LOOT = [];\n",
+      },
+      "drops.js",
+      { loot: "data/loot.data.js" },
+    );
+    if (!("code" in made)) throw new Error(made.problem);
+    expect(framed(made.code)(true, [table(1), table(7)])).toEqual([{ value: 51 }, { value: 57 }]);
+  });
+
   it("answers for each set of numbers by itself, and says what went wrong", async () => {
     const { ask } = await runner();
     const [gone, fine] = ask(true, [{ loot: null }, table(0)]);

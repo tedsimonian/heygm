@@ -38,14 +38,14 @@ export const editorIdSchema = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   .max(60);
 
-/** A JSON file inside the game, by a plain path that cannot climb out of it or reach hidden folders. */
+/** A data file inside the game (`dataIn`), by a plain path that cannot climb out of it or reach hidden folders. */
 // i18n-exempt: what is wrong with an editor file, for the crewmate that mends it; the person reads editorProblem above it
 const dataFile = z
   .string()
   .max(300)
   .regex(
-    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+\.json$/i,
-    "a .json file inside the game, such as data/powers.json",
+    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+(\.json|\.data\.js)$/i,
+    "a .json or .data.js file inside the game, such as data/powers.json",
   )
   .refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
 
