@@ -3664,12 +3664,14 @@
 "integrationsXSetupTitle" = "X über eine eigene App verbinden";
 "integrationsXSetupTraining" = "X verbietet, ein Basismodell mit seinen Posts zu trainieren. Womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.";
 "integrationsXSetupWhichApp" = "X-App";
+"jobAdded" = "Zum Spiel hinzugefügt";
 "jobSeePage" = "Webseite ansehen";
 "jobStepEmpty" = "Hier ist noch nichts passiert.";
 "jobStepLook" = "Du schaust es dir an";
 "jobStepNow" = "jetzt";
 "jobStepStart" = "Losgelegt";
 "jobStepWork" = "Bauen";
+"jobStepWorking" = "Daran wird gearbeitet. Neues erscheint hier.";
 "jobTell" = "Dem Helfer etwas sagen";
 "jobTellNamed" = "Etwas sagen: %1$@";
 "keptChecks" = "Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Helfer erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.";

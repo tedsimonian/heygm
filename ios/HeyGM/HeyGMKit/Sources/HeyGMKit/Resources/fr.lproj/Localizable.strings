@@ -3664,12 +3664,14 @@
 "integrationsXSetupTitle" = "Connecter X par votre propre app";
 "integrationsXSetupTraining" = "X interdit d'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d'IA s'entraîne dépend de ses propres conditions.";
 "integrationsXSetupWhichApp" = "App X";
+"jobAdded" = "Ajouté au jeu";
 "jobSeePage" = "Voir la page web";
 "jobStepEmpty" = "Rien ici pour l’instant.";
 "jobStepLook" = "Tu regardes";
 "jobStepNow" = "maintenant";
 "jobStepStart" = "On démarre";
 "jobStepWork" = "On le fait";
+"jobStepWorking" = "C’est en cours. Les nouvelles s’affichent ici.";
 "jobTell" = "Dire quelque chose à l’assistant";
 "jobTellNamed" = "Dire quelque chose : %1$@";
 "keptChecks" = "Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son assistant vous redemande, sauf si la tâche fusionne seule ou si l’une de vos directives permanentes la couvre ; sinon la fusion s’exécute quand ses vérifications réussissent.";

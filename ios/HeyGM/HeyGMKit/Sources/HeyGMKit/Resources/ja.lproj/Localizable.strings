@@ -3664,12 +3664,14 @@
 "integrationsXSetupTitle" = "自分のアプリで X を接続";
 "integrationsXSetupTraining" = "X は自社の投稿で基盤モデルを学習させることを禁じています。AI プロバイダーが何を学習に使うかは、そのプロバイダー自身の規約で決まります。";
 "integrationsXSetupWhichApp" = "X アプリ";
+"jobAdded" = "ゲームに追加しました";
 "jobSeePage" = "Webページを見る";
 "jobStepEmpty" = "まだ何もありません。";
 "jobStepLook" = "あなたが見る";
 "jobStepNow" = "いま";
 "jobStepStart" = "はじめる";
 "jobStepWork" = "つくる";
+"jobStepWorking" = "作業中です。進み具合はここに出ます。";
 "jobTell" = "ヘルパーに伝える";
 "jobTellNamed" = "%1$@に伝える";
 "keptChecks" = "マージは待機中です：チェックがまだすべて合格していません。承認はそのまま残ります。修正で作業が変わる場合は、タスクが自動でマージするか常設の指示のいずれかが該当するのでなければ担当のヘルパーが改めて確認し、そうでなければチェックに合格した時点でマージが実行されます。";

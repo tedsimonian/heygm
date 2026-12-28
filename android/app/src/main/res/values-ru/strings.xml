@@ -4351,12 +4351,14 @@
     <string name="integrationsXSetupTitle">Подключить X через своё приложение</string>
     <string name="integrationsXSetupTraining">X запрещает обучать базовую модель на своих постах. На чём обучается ваш поставщик ИИ, решают его собственные условия.</string>
     <string name="integrationsXSetupWhichApp">Приложение X</string>
+    <string name="jobAdded">Добавлено в игру</string>
     <string name="jobSeePage">Показать веб-страницу</string>
     <string name="jobStepEmpty">Здесь пока пусто.</string>
     <string name="jobStepLook">Ты смотришь</string>
     <string name="jobStepNow">сейчас</string>
     <string name="jobStepStart">Начало</string>
     <string name="jobStepWork">Работа</string>
+    <string name="jobStepWorking">Работа идёт. Новости появятся здесь.</string>
     <string name="jobTell">Сказать помощнику</string>
     <string name="jobTellNamed">Сказать: %1$s</string>
     <string name="keptChecks">Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, помощник спросит вас снова, если только задача не сливается сама и её не охватывает одно из ваших постоянных указаний; иначе слияние выполнится, когда проверки будут пройдены.</string>

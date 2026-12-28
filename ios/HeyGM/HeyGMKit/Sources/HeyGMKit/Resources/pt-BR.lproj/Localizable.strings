@@ -3664,12 +3664,14 @@
 "integrationsXSetupTitle" = "Conectar o X por um app seu";
 "integrationsXSetupTraining" = "O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.";
 "integrationsXSetupWhichApp" = "App do X";
+"jobAdded" = "Adicionado ao jogo";
 "jobSeePage" = "Ver a página";
 "jobStepEmpty" = "Nada aqui ainda.";
 "jobStepLook" = "Você dá uma olhada";
 "jobStepNow" = "agora";
 "jobStepStart" = "Começar";
 "jobStepWork" = "Fazer";
+"jobStepWorking" = "Trabalhando nisso. As novidades aparecem aqui.";
 "jobTell" = "Diga algo ao ajudante";
 "jobTellNamed" = "Dizer algo: %1$@";
 "keptChecks" = "Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o ajudante pergunta de novo, a menos que a tarefa mescle por conta própria ou uma das suas diretrizes permanentes a abranja; caso contrário, a mesclagem acontece quando as verificações passarem.";

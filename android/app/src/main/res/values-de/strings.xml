@@ -4123,12 +4123,14 @@
     <string name="integrationsXSetupTitle">X über eine eigene App verbinden</string>
     <string name="integrationsXSetupTraining">X verbietet, ein Basismodell mit seinen Posts zu trainieren. Womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.</string>
     <string name="integrationsXSetupWhichApp">X-App</string>
+    <string name="jobAdded">Zum Spiel hinzugefügt</string>
     <string name="jobSeePage">Webseite ansehen</string>
     <string name="jobStepEmpty">Hier ist noch nichts passiert.</string>
     <string name="jobStepLook">Du schaust es dir an</string>
     <string name="jobStepNow">jetzt</string>
     <string name="jobStepStart">Losgelegt</string>
     <string name="jobStepWork">Bauen</string>
+    <string name="jobStepWorking">Daran wird gearbeitet. Neues erscheint hier.</string>
     <string name="jobTell">Dem Helfer etwas sagen</string>
     <string name="jobTellNamed">Etwas sagen: %1$s</string>
     <string name="keptChecks">Dein Zusammenführen wartet: Noch sind nicht alle Überprüfungen erfolgreich. Deine Bestätigung bleibt bestehen. Verändert eine Korrektur die Arbeit, fragt dich sein Helfer erneut, außer die Aufgabe führt selbst zusammen oder eine deiner dauerhaften Anweisungen gilt dafür; sonst läuft das Zusammenführen, sobald die Überprüfungen erfolgreich sind.</string>

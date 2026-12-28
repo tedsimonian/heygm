@@ -4009,12 +4009,14 @@
     <string name="integrationsXSetupTitle">通过你自己的应用连接 X</string>
     <string name="integrationsXSetupTraining">X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。</string>
     <string name="integrationsXSetupWhichApp">X 应用</string>
+    <string name="jobAdded">已加入游戏</string>
     <string name="jobSeePage">查看网页</string>
     <string name="jobStepEmpty">这里还没有内容。</string>
     <string name="jobStepLook">你来看看</string>
     <string name="jobStepNow">现在</string>
     <string name="jobStepStart">开始</string>
     <string name="jobStepWork">制作</string>
+    <string name="jobStepWorking">正在制作。新消息会显示在这里。</string>
     <string name="jobTell">告诉助手一些事</string>
     <string name="jobTellNamed">告诉%1$s一些事</string>
     <string name="keptChecks">你的合并在等待：检查尚未全部通过。你的批准已保留。如果修复改变了工作，除非任务会自动合并或你的某条长期指示适用，否则它的助手会再问你一次；如果没有改变，检查通过后就会合并。</string>

@@ -143202,6 +143202,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `X app`;
   }
+  function jobAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُضيف إلى اللعبة`;
+      case "cs":
+        return `Přidáno do hry`;
+      case "de":
+        return `Zum Spiel hinzugefügt`;
+      case "es":
+        return `Añadido al juego`;
+      case "fr":
+        return `Ajouté au jeu`;
+      case "ja":
+        return `ゲームに追加しました`;
+      case "ko":
+        return `게임에 추가됨`;
+      case "pl":
+        return `Dodano do gry`;
+      case "pt-BR":
+        return `Adicionado ao jogo`;
+      case "ru":
+        return `Добавлено в игру`;
+      case "vi":
+        return `Đã thêm vào trò chơi`;
+      case "zh-Hans":
+        return `已加入游戏`;
+      case "zh-Hant":
+        return `已加入遊戲`;
+      case "en-XA":
+        return `[Åððéð ţö ţĥé ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Added to the game‬`;
+    }
+    return `Added to the game`;
+  }
   function jobSeePage() {
     switch (currentLanguage()) {
       case "ar":
@@ -143411,6 +143446,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Make it‬`;
     }
     return `Make it`;
+  }
+  function jobStepWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل جارٍ. ستظهر الأخبار هنا.`;
+      case "cs":
+        return `Pracuje se na tom. Novinky uvidíte tady.`;
+      case "de":
+        return `Daran wird gearbeitet. Neues erscheint hier.`;
+      case "es":
+        return `Se está trabajando en ello. Las novedades aparecen aquí.`;
+      case "fr":
+        return `C’est en cours. Les nouvelles s’affichent ici.`;
+      case "ja":
+        return `作業中です。進み具合はここに出ます。`;
+      case "ko":
+        return `작업 중입니다. 소식은 여기에 나타납니다.`;
+      case "pl":
+        return `Praca trwa. Nowości pojawią się tutaj.`;
+      case "pt-BR":
+        return `Trabalhando nisso. As novidades aparecem aqui.`;
+      case "ru":
+        return `Работа идёт. Новости появятся здесь.`;
+      case "vi":
+        return `Đang làm. Tin mới sẽ hiện ở đây.`;
+      case "zh-Hans":
+        return `正在制作。新消息会显示在这里。`;
+      case "zh-Hant":
+        return `正在製作。新消息會顯示在這裡。`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ öñ îţ. Ñéŵš šĥöŵš ûþ ĥéŕé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working on it. News shows up here.‬`;
+    }
+    return `Working on it. News shows up here.`;
   }
   function jobTell() {
     switch (currentLanguage()) {
@@ -405822,12 +405892,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsXSetupTitle,
     integrationsXSetupTraining,
     integrationsXSetupWhichApp,
+    jobAdded,
     jobSeePage,
     jobStepEmpty,
     jobStepLook,
     jobStepNow,
     jobStepStart,
     jobStepWork,
+    jobStepWorking,
     jobTell,
     jobTellNamed,
     keptChecks,
@@ -416187,12 +416259,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsXSetupTitle": [],
     "integrationsXSetupTraining": [],
     "integrationsXSetupWhichApp": [],
+    "jobAdded": [],
     "jobSeePage": [],
     "jobStepEmpty": [],
     "jobStepLook": [],
     "jobStepNow": [],
     "jobStepStart": [],
     "jobStepWork": [],
+    "jobStepWorking": [],
     "jobTell": [],
     "jobTellNamed": ["helper"],
     "keptChecks": [],
@@ -443824,6 +443898,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     height: number().int().positive(),
     /** Verified content identity; absent on a picture kept before pictures carried one. */
     sha256: sha256.optional(),
+    /** The first of a pair that shows a change (docs/card-authoring.md): how it looked before. */
+    before: literal(true).optional(),
     /** The recording this picture is the poster of. */
     demo: taskCardDemoSchema.optional()
   });
@@ -443925,7 +444001,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (task.waitingCardId) {
       return reading(
         "waiting",
-        task.waitingCardMerges ? "Waiting for your merge" : "A decision card is ready"
+        task.waitingCardMerges ? "Ready to add to the game" : "A decision card is ready"
       );
     }
     if (task.requiredAction) return reading("queued", stepStatusWords(task.requiredAction));

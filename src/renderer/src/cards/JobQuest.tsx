@@ -18,7 +18,14 @@ import "./jobQuest.css";
 
 /** A line of a job's record in the window's language, where the app wrote it. */
 export const lineWords = (line: TaskActivityLine): string =>
-  (line.said && wordSaid(line.said)) ?? line.text;
+  (line.said && wordSaid(line.said)) ?? line.text.replace(STARS, "$2");
+
+/** The marks a helper writes around bold words and code, which this page does not draw. */
+const STARS = /(\*\*|`)(?=\S)(.+?)(?<=\S)\1/g;
+
+/** A line of a step: that the work joined the game, without how git put it there. */
+const storyWords = (line: TaskActivityLine): string =>
+  line.kind === "landed" || line.kind === "merged" ? m.jobAdded() : lineWords(line);
 
 const PLAIN: Record<string, () => string> = {
   start: m.jobStepStart,
@@ -45,7 +52,8 @@ export function JobQuest({
   const now = useMinute();
   const steps = useMemo(() => questOf(detail), [detail]);
   const pictures = useMemo(() => taskFilesOf(detail.cards).pictures, [detail.cards]);
-  const newest = pictures[0];
+  // The newest card's own picture of the work, not how it looked before.
+  const newest = pictures.find(({ picture }) => !picture.before) ?? pictures[0];
   const word = useMemo(() => newestWord(detail), [detail]);
   const current = steps.findIndex((step) => step.state === "current");
   const [asked, setAsked] = useState<number | null>();
@@ -106,7 +114,7 @@ export function JobQuest({
             onClick={(event) =>
               onPicture?.(
                 {
-                  index: 0,
+                  index: pictures.indexOf(newest),
                   pictures: pictures.map(
                     ({ picture: { src, alt, width, height } }): FramePicture => ({
                       src,
@@ -134,27 +142,25 @@ export function JobQuest({
               {shown.story.map((row) => (
                 <li key={row.id}>
                   <span dir="auto">
-                    <KeyedText text={lineWords(row)} own={detail.id} />
+                    <KeyedText text={storyWords(row)} own={detail.id} />
                   </span>
                   <Age at={row.at} now={now} focusable />
                 </li>
               ))}
             </ul>
           ) : (
-            <p>{m.jobStepEmpty()}</p>
+            <p>{shown.state === "current" ? m.jobStepWorking() : m.jobStepEmpty()}</p>
           )}
         </section>
       )}
-      {detail.browser && page && (
+      {page?.driver && (
         <div
           className="page"
           data-task-fact="browser"
-          data-browser-driver={page.driver ?? "stopped"}
+          data-browser-driver={page.driver}
           title={page.site}
         >
-          <span>
-            {page.driver ? viewDriverWords(page.driver, helper ?? m.helperNamePlain()) : page.words}
-          </span>
+          <span>{viewDriverWords(page.driver, helper ?? m.helperNamePlain())}</span>
           <Button
             variant="secondary"
             data-browser-open=""

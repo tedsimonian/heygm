@@ -1,10 +1,12 @@
 {
+  "jobAdded": "Добавлено в игру",
   "jobSeePage": "Показать веб-страницу",
   "jobStepEmpty": "Здесь пока пусто.",
   "jobStepLook": "Ты смотришь",
   "jobStepNow": "сейчас",
   "jobStepStart": "Начало",
   "jobStepWork": "Работа",
+  "jobStepWorking": "Работа идёт. Новости появятся здесь.",
   "jobTell": "Сказать помощнику",
   "jobTellNamed": "Сказать: {helper}"
 }
