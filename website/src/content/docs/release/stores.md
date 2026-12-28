@@ -37,7 +37,7 @@ You can't just upload a game to a console store. You ask the maker first, promis
 
 | | Xbox | PlayStation | Nintendo Switch |
 | --- | --- | --- | --- |
-| **Who can join** | [Adults](https://developer.microsoft.com/en-us/games/publish/program-selection). [The forms ask for a registered business name and number](https://docs.xbox.com/home/onboarding), so ask Microsoft first if you work alone | [Not public](https://partners.playstation.net/) | [Any adult, no company needed](https://developer.nintendo.com/register) |
+| **Who can join** | [Adults, or younger with a parent](https://developer.microsoft.com/en-us/games/publish/program-selection). [The forms ask for a registered business name and number](https://docs.xbox.com/home/onboarding), so ask Microsoft first if you work alone | [Not public](https://partners.playstation.net/) | [Any adult, no company needed](https://developer.nintendo.com/register) |
 | **Cost to join** | We found no fee | Not public | [Free](https://developer.nintendo.com/faq) |
 | **Test console** | [A normal Xbox from a shop can become one](https://docs.xbox.com/home/setup-install/retail-console-dev-kits) | Comes from Sony. Ask what it costs | Costs money. You see the price after Nintendo says yes |
 | **How long until a yes** | [Up to 10 business days for the agreements](https://docs.xbox.com/home/onboarding) | Not public | [Not public](https://developer.nintendo.com/the-process) |
