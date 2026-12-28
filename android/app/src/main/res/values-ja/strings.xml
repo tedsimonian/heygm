@@ -10530,6 +10530,7 @@
     <string name="settingsUsageWeek">過去7日間</string>
     <string name="settingsUsageWeekAbout">過去7日間のおよその量です。</string>
     <string name="settingsUsageWeekBefore">過去7日間のおよその量です。その前の7日間は%1$sでした。</string>
+    <string name="settingsUsageWeekNone">過去7日間は何もありません。GMとヘルパーが使った量がここに表示されます。</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">あなたとの会話</string>
     <string name="settingsUsageWhereHeading">使われた先</string>

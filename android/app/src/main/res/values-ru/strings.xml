@@ -11475,6 +11475,7 @@
     <string name="settingsUsageWeek">Последние 7 дней</string>
     <string name="settingsUsageWeekAbout">за последние 7 дней, примерно.</string>
     <string name="settingsUsageWeekBefore">за последние 7 дней, примерно. 7 дней до этого: %1$s.</string>
+    <string name="settingsUsageWeekNone">За последние 7 дней ничего. Здесь появится то, что израсходуют GM и помощники.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Ваш разговор</string>
     <string name="settingsUsageWhereHeading">Куда ушло</string>

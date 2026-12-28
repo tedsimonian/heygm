@@ -10845,6 +10845,7 @@
     <string name="settingsUsageWeek">The last 7 days</string>
     <string name="settingsUsageWeekAbout">in the last 7 days, about.</string>
     <string name="settingsUsageWeekBefore">in the last 7 days, about. The 7 days before: %1$s.</string>
+    <string name="settingsUsageWeekNone">Nothing in the last 7 days. What your GM and helpers use shows up here.</string>
     <string name="settingsUsageWhereFirstmate">GM</string>
     <string name="settingsUsageWhereFirstmateNote">Your conversation</string>
     <string name="settingsUsageWhereHeading">Where it went</string>

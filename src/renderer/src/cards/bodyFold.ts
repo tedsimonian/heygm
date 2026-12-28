@@ -3,8 +3,8 @@ import { ElementType, parseDocument } from "htmlparser2";
 
 /**
  * A card says one thing at a time (docs/card-authoring.md, "Read more"): its
- * first words and its first picture stand, and a long rest waits behind one
- * line the person opens. Only whole parts at the top of the body move, in the
+ * first words, its first picture and what the person must do after a yes
+ * stand, and a long rest waits behind one line the person opens. Only whole parts at the top of the body move, in the
  * order they were written, so nothing is lost or said twice.
  */
 
@@ -41,6 +41,9 @@ const isControl = (node: Node) =>
   CONTROL_HOOKS.some((hook) => node.attribs?.[hook] !== undefined) ||
   /^(?:group|radiogroup|button)$/.test(node.attribs?.role ?? "");
 const isPicture = (node: Node) => PICTURES.has(node.name ?? "");
+
+/** What the person must do once the work is added: they read it before they say yes. */
+const isTheirStep = (node: Node) => node.attribs?.["data-inf-after-merge-lead"] === "captain";
 
 /** The words a reader sees without opening anything. */
 function wordsIn(node: Node): number {
@@ -91,7 +94,8 @@ export function foldLongBody(html: string, readMore: string): string {
   if (some({ type: "root", children: written }, (node) => node.name === "style") && !bars)
     return html;
   const parts = topParts(written.filter((node) => node.name !== "style"));
-  const rest = parts.slice(leadParts(parts));
+  const theirStep = parts.findLastIndex((part) => some(part, isTheirStep));
+  const rest = parts.slice(leadParts(parts), theirStep < 0 ? undefined : theirStep);
   const start = rest[0]?.startIndex;
   const end = rest.at(-1)?.endIndex;
   if (typeof start !== "number" || typeof end !== "number") return html;

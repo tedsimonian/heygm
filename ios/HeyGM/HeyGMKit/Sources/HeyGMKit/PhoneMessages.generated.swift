@@ -9902,6 +9902,7 @@ public enum PhoneMessages {
     public static func `settingsUsageWeek`() -> String { PhoneWords.format("settingsUsageWeek", []) }
     public static func `settingsUsageWeekAbout`() -> String { PhoneWords.format("settingsUsageWeekAbout", []) }
     public static func `settingsUsageWeekBefore`(`before`: String) -> String { PhoneWords.format("settingsUsageWeekBefore", [`before`]) }
+    public static func `settingsUsageWeekNone`() -> String { PhoneWords.format("settingsUsageWeekNone", []) }
     public static func `settingsUsageWhereFirstmate`() -> String { PhoneWords.format("settingsUsageWhereFirstmate", []) }
     public static func `settingsUsageWhereFirstmateNote`() -> String { PhoneWords.format("settingsUsageWhereFirstmateNote", []) }
     public static func `settingsUsageWhereHeading`() -> String { PhoneWords.format("settingsUsageWhereHeading", []) }
@@ -21274,6 +21275,7 @@ extension PhoneWords {
         "settingsUsageWeek": [],
         "settingsUsageWeekAbout": [],
         "settingsUsageWeekBefore": ["before"],
+        "settingsUsageWeekNone": [],
         "settingsUsageWhereFirstmate": [],
         "settingsUsageWhereFirstmateNote": [],
         "settingsUsageWhereHeading": [],
