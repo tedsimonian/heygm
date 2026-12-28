@@ -43,6 +43,7 @@ const tiles: Record<string, number> = {
 	'learn/balance': 4,
 	'learn/parts-together': 8,
 	'learn/art-direction': 3,
+	'learn/stutter': 7,
 	'release/stores': 11,
 	'release/itch': 2,
 	'release/steam': 10,

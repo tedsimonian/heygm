@@ -308,3 +308,14 @@ The skills were copied from gamedev-craft (MIT, by Nemanja Dragun), and ten of t
 **None of the nineteen passed, so they are out.** Over round one plain AI had 683 points of 760 and the skills 691, for 12% more tokens; in round two the skills cost 18% more. Loot won all four votes, but for 3% more points and 32% more tokens. Character animation came closest with 16% more points: the gain was all in one of its two jobs, a cafe game where its helper really stopped the feet from sliding, and it lost the other. Encounters used 14% fewer tokens for about the same points, and split its votes. Controls and visual readability could no longer reach three votes after the first judge, so they had no second one.
 
 What this does not show: two jobs a round and one run a side, so a small gap is luck. Many jobs were easy for plain AI, which hides small gains. All games were small browser games. A helper that has worked for hours on a big game may need a reminder that a fresh one does not. Tokens are thousands above an empty helper's.
+
+### 2026-12-28, a guide for games that stutter, freeze or run out of memory, with and without
+
+Same method as the five guides above. Two small browser games: one kept a picture of every place ever walked past until the phone closed it, one started another drawing loop each round. One run a side for each game.
+
+| Round one, two jobs | Plain AI, of 80 | With the guide | Votes, plain to guide | Tokens, plain | Tokens, guide |
+|---|---|---|---|---|---|
+| Stutter and memory | 80 | 80 | 0 to 2, 2 ties | 44 | 55 |
+
+**It did not pass, so it does not go in.** Plain AI found both causes by measuring. By the marks written first, round two was not run. Tokens are thousands above two empty helpers'.
+What this does not show: Unity, Godot, Unreal, a graphics card, a real phone, other models, or bigger games. Full marks on both sides mean these two games were too easy to tell a difference. The guide became a lesson for people (`website/src/content/docs/learn/stutter.mdx`).
