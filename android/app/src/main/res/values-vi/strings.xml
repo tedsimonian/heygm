@@ -3454,6 +3454,7 @@
     <string name="helperNameCode">anh lập trình</string>
     <string name="helperNameDesign">anh thiết kế game</string>
     <string name="helperNameLevels">anh màn chơi</string>
+    <string name="helperNameRandom">anh việc vặt</string>
     <string name="helperNameRelease">anh phát hành</string>
     <string name="helperNameSound">anh âm thanh</string>
     <string name="helperNameStory">anh cốt truyện</string>
@@ -6093,9 +6094,7 @@
     <string name="recordContinue">Tiếp tục</string>
     <string name="recordCreated">Đã tạo tác vụ “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s trên %2$s</string>
-    <string name="recordCrewmateReplied">Trợ thủ đã trả lời trên “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedNamed">Trên “%2$s”, %1$s đã trả lời: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">Trợ thủ đã trả lời trên một thẻ: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">Trên một thẻ, %1$s đã trả lời: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Câu trả lời của nó được tiếp nối trong %1$s “%2$s”</string>
     <string name="recordDeliveredAnswerNone">Trợ thủ của nó không báo cáo câu trả lời nào</string>
@@ -6697,9 +6696,7 @@
     <string name="recordStart">Bắt đầu</string>
     <string name="recordStartAgain">Bắt đầu lại</string>
     <string name="recordStarted">%1$s đã bắt đầu.</string>
-    <string name="recordStartedCrewmate">Một trợ thủ đã bắt đầu.</string>
     <string name="recordStartedCrewmateNamed">Đã bắt đầu: %1$s.</string>
-    <string name="recordStartedCrewmateOn">Một trợ thủ đã bắt đầu trên %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">Đã bắt đầu trên %2$s: %1$s.</string>
     <string name="recordStartedOn">%2$s đã bắt đầu trên %1$s.</string>
     <string name="recordStarting">Đang khởi chạy</string>
@@ -12237,6 +12234,8 @@
     <string name="wordProviderText">Công ty làm ra AI, như Anthropic, OpenAI hay Google.</string>
     <string name="wordPullRequestForms">Pull request|pull request</string>
     <string name="wordPullRequestText">Một thay đổi đã xong, đang chờ được thêm vào trò chơi. Bạn có thể xem trước.</string>
+    <string name="wordRandomForms">Anh việc vặt|anh việc vặt</string>
+    <string name="wordRandomText">Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.</string>
     <string name="wordReasoningForms">Suy luận|suy luận</string>
     <string name="wordReasoningText">AI nghĩ bao lâu trước khi trả lời. Nghĩ nhiều giúp việc khó và tốn hơn.</string>
     <string name="wordReleaseForms">Anh phát hành|anh phát hành</string>

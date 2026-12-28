@@ -3133,6 +3133,7 @@
 "helperNameCode" = "crack del código";
 "helperNameDesign" = "crack del diseño";
 "helperNameLevels" = "crack de los niveles";
+"helperNameRandom" = "crack de todo un poco";
 "helperNameRelease" = "crack del lanzamiento";
 "helperNameSound" = "crack del sonido";
 "helperNameStory" = "crack de la historia";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Continuar";
 "recordCreated" = "Tarea creada: «%1$@»";
 "recordCrewmateOnModel" = "%1$@ con %2$@";
-"recordCrewmateReplied" = "El ayudante respondió en «%1$@»: %2$@";
 "recordCrewmateRepliedNamed" = "El %1$@ respondió en «%2$@»: %3$@";
-"recordCrewmateRepliedUntitled" = "El ayudante respondió en una tarjeta: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "El %1$@ respondió en una tarjeta: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Su respuesta continúa en %1$@ «%2$@»";
 "recordDeliveredAnswerNone" = "Su ayudante no informó ninguna respuesta";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Iniciar";
 "recordStartAgain" = "Volver a iniciar";
 "recordStarted" = "%1$@ empezó.";
-"recordStartedCrewmate" = "Un ayudante empezó.";
 "recordStartedCrewmateNamed" = "El %1$@ empezó.";
-"recordStartedCrewmateOn" = "Un ayudante empezó con %1$@.";
 "recordStartedCrewmateOnNamed" = "El %1$@ empezó con %2$@.";
 "recordStartedOn" = "%2$@ empezó con %1$@.";
 "recordStarting" = "Iniciando";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "La empresa de la que viene una IA, como Anthropic, OpenAI o Google.";
 "wordPullRequestForms" = "Solicitud de incorporación de cambios|solicitud de incorporación de cambios|solicitudes de incorporación de cambios";
 "wordPullRequestText" = "Un cambio terminado que espera para entrar en tu juego. Puedes verlo antes.";
+"wordRandomForms" = "Crack de todo un poco|crack de todo un poco|cracks de todo un poco";
+"wordRandomText" = "El ayudante para tareas sueltas que no encajan en ningún otro tipo de trabajo.";
 "wordReasoningForms" = "Razonamiento|razonamiento";
 "wordReasoningText" = "Cuánto piensa la IA antes de responder. Pensar más ayuda en lo difícil y cuesta más.";
 "wordReleaseForms" = "Crack del lanzamiento|crack del lanzamiento|cracks del lanzamiento";

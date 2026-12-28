@@ -3133,6 +3133,7 @@
 "helperNameCode" = "cara do código";
 "helperNameDesign" = "cara do game design";
 "helperNameLevels" = "cara das fases";
+"helperNameRandom" = "cara aleatório";
 "helperNameRelease" = "cara do lançamento";
 "helperNameSound" = "cara do som";
 "helperNameStory" = "cara da história";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Continuar";
 "recordCreated" = "Tarefa criada: “%1$@”";
 "recordCrewmateOnModel" = "%1$@ com %2$@";
-"recordCrewmateReplied" = "O ajudante respondeu em “%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "O %1$@ respondeu em “%2$@”: %3$@";
-"recordCrewmateRepliedUntitled" = "O ajudante respondeu em um cartão: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "O %1$@ respondeu em um cartão: %2$@";
 "recordDeliveredAnswerCarriesOn" = "A resposta dela continua em %1$@ “%2$@”";
 "recordDeliveredAnswerNone" = "O ajudante dela não relatou nenhuma resposta";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Iniciar";
 "recordStartAgain" = "Iniciar de novo";
 "recordStarted" = "%1$@ começou.";
-"recordStartedCrewmate" = "Um ajudante começou.";
 "recordStartedCrewmateNamed" = "O %1$@ começou.";
-"recordStartedCrewmateOn" = "Um ajudante começou com %1$@.";
 "recordStartedCrewmateOnNamed" = "O %1$@ começou com %2$@.";
 "recordStartedOn" = "%2$@ começou com %1$@.";
 "recordStarting" = "Iniciando";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "A empresa de onde vem uma IA, como Anthropic, OpenAI ou Google.";
 "wordPullRequestForms" = "Solicitação de pull|solicitação de pull|solicitações de pull";
 "wordPullRequestText" = "Uma mudança pronta que espera para entrar no seu jogo. Você pode olhar antes.";
+"wordRandomForms" = "Cara aleatório|cara aleatório|caras aleatórios";
+"wordRandomText" = "O ajudante para tarefas avulsas que não se encaixam em nenhum outro tipo de trabalho.";
 "wordReasoningForms" = "Raciocínio|raciocínio";
 "wordReasoningText" = "Quanto a IA pensa antes de responder. Pensar mais ajuda no que é difícil e custa mais.";
 "wordReleaseForms" = "Cara do lançamento|cara do lançamento|caras do lançamento";

@@ -851,7 +851,7 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const record = inLanguage("fr", () => servedRecord(world, "events"));
   const english = [
     'created "Check the practice release on both computers"',
-    "A helper started on claude-opus-5-5.",
+    "The random guy started on claude-opus-5-5.",
     "You replied under a card: Which one is faster?",
     "Opened pull request #612.",
     "Merged pull request #612.",
@@ -870,7 +870,7 @@ it("words a record's own event lines and an offer's recommended mark in the wind
   const french = inLanguage("fr", () => wordedActivity(record));
   expect(own(french)).toEqual([
     `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
-    "Un assistant a démarré avec claude-opus-5-5.",
+    "Le gars à tout faire a démarré avec claude-opus-5-5.",
     `Vous avez répondu sous une carte${NBSP}: Which one is faster?`,
     "Demande de tirage #612 ouverte.",
     "Demande de tirage #612 fusionnée.",

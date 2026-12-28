@@ -3133,6 +3133,7 @@
 "helperNameCode" = "anh lập trình";
 "helperNameDesign" = "anh thiết kế game";
 "helperNameLevels" = "anh màn chơi";
+"helperNameRandom" = "anh việc vặt";
 "helperNameRelease" = "anh phát hành";
 "helperNameSound" = "anh âm thanh";
 "helperNameStory" = "anh cốt truyện";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Tiếp tục";
 "recordCreated" = "Đã tạo tác vụ “%1$@”";
 "recordCrewmateOnModel" = "%1$@ trên %2$@";
-"recordCrewmateReplied" = "Trợ thủ đã trả lời trên “%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "Trên “%2$@”, %1$@ đã trả lời: %3$@";
-"recordCrewmateRepliedUntitled" = "Trợ thủ đã trả lời trên một thẻ: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Trên một thẻ, %1$@ đã trả lời: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Câu trả lời của nó được tiếp nối trong %1$@ “%2$@”";
 "recordDeliveredAnswerNone" = "Trợ thủ của nó không báo cáo câu trả lời nào";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Bắt đầu";
 "recordStartAgain" = "Bắt đầu lại";
 "recordStarted" = "%1$@ đã bắt đầu.";
-"recordStartedCrewmate" = "Một trợ thủ đã bắt đầu.";
 "recordStartedCrewmateNamed" = "Đã bắt đầu: %1$@.";
-"recordStartedCrewmateOn" = "Một trợ thủ đã bắt đầu trên %1$@.";
 "recordStartedCrewmateOnNamed" = "Đã bắt đầu trên %2$@: %1$@.";
 "recordStartedOn" = "%2$@ đã bắt đầu trên %1$@.";
 "recordStarting" = "Đang khởi chạy";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Công ty làm ra AI, như Anthropic, OpenAI hay Google.";
 "wordPullRequestForms" = "Pull request|pull request";
 "wordPullRequestText" = "Một thay đổi đã xong, đang chờ được thêm vào trò chơi. Bạn có thể xem trước.";
+"wordRandomForms" = "Anh việc vặt|anh việc vặt";
+"wordRandomText" = "Trợ thủ cho những việc lẻ không thuộc loại công việc nào khác.";
 "wordReasoningForms" = "Suy luận|suy luận";
 "wordReasoningText" = "AI nghĩ bao lâu trước khi trả lời. Nghĩ nhiều giúp việc khó và tốn hơn.";
 "wordReleaseForms" = "Anh phát hành|anh phát hành";

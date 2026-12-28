@@ -3454,6 +3454,7 @@
     <string name="helperNameCode">代码哥</string>
     <string name="helperNameDesign">策划哥</string>
     <string name="helperNameLevels">关卡哥</string>
+    <string name="helperNameRandom">随机哥</string>
     <string name="helperNameRelease">发布哥</string>
     <string name="helperNameSound">音效哥</string>
     <string name="helperNameStory">剧情哥</string>
@@ -6093,9 +6094,7 @@
     <string name="recordContinue">继续</string>
     <string name="recordCreated">创建了任务“%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
-    <string name="recordCrewmateReplied">助手在“%1$s”下回复：%2$s</string>
     <string name="recordCrewmateRepliedNamed">%1$s在“%2$s”下回复：%3$s</string>
-    <string name="recordCrewmateRepliedUntitled">助手在一张卡片下回复：%1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">%1$s在一张卡片下回复：%2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">它的回答由 %1$s“%2$s”接续</string>
     <string name="recordDeliveredAnswerNone">它的助手没有汇报回答</string>
@@ -6697,9 +6696,7 @@
     <string name="recordStart">开始</string>
     <string name="recordStartAgain">重新开始</string>
     <string name="recordStarted">%1$s 已开始。</string>
-    <string name="recordStartedCrewmate">一位助手已开始。</string>
     <string name="recordStartedCrewmateNamed">%1$s已开始。</string>
-    <string name="recordStartedCrewmateOn">一位助手已使用 %1$s 开始。</string>
     <string name="recordStartedCrewmateOnNamed">%1$s已使用 %2$s 开始。</string>
     <string name="recordStartedOn">%2$s 已使用 %1$s 开始。</string>
     <string name="recordStarting">正在开始</string>
@@ -12237,6 +12234,8 @@
     <string name="wordProviderText">提供 AI 的公司，比如 Anthropic、OpenAI 或 Google。</string>
     <string name="wordPullRequestForms">拉取请求</string>
     <string name="wordPullRequestText">一项已完成、等着加入游戏的改动。你可以先看看。</string>
+    <string name="wordRandomForms">随机哥</string>
+    <string name="wordRandomText">负责不属于其他任何类型的零散工作的助手。</string>
     <string name="wordReasoningForms">推理</string>
     <string name="wordReasoningText">AI 回答前思考多久。想得越多，越能应付难题，花费也越高。</string>
     <string name="wordReleaseForms">发布哥</string>

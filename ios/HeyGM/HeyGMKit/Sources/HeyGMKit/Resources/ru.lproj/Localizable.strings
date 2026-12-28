@@ -3133,6 +3133,7 @@
 "helperNameCode" = "спец по коду";
 "helperNameDesign" = "спец по геймдизайну";
 "helperNameLevels" = "спец по уровням";
+"helperNameRandom" = "спец по всему";
 "helperNameRelease" = "спец по релизу";
 "helperNameSound" = "спец по звуку";
 "helperNameStory" = "спец по сюжету";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Продолжить";
 "recordCreated" = "Создана задача «%1$@»";
 "recordCrewmateOnModel" = "%1$@ на модели %2$@";
-"recordCrewmateReplied" = "Помощник ответил в карточке «%1$@»: %2$@";
 "recordCrewmateRepliedNamed" = "В карточке «%2$@» ответил %1$@: %3$@";
-"recordCrewmateRepliedUntitled" = "Помощник ответил в карточке: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "В карточке ответил %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Её ответ продолжается в задаче %1$@ «%2$@»";
 "recordDeliveredAnswerNone" = "Её помощник не сообщил ответа";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Запустить";
 "recordStartAgain" = "Запустить снова";
 "recordStarted" = "%1$@ начал работу.";
-"recordStartedCrewmate" = "Помощник начал работу.";
 "recordStartedCrewmateNamed" = "Начал работу %1$@.";
-"recordStartedCrewmateOn" = "Помощник начал работу на модели %1$@.";
 "recordStartedCrewmateOnNamed" = "Начал работу %1$@ на модели %2$@.";
 "recordStartedOn" = "%2$@ начал работу на модели %1$@.";
 "recordStarting" = "Запускается";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Компания, которая делает ИИ, например Anthropic, OpenAI или Google.";
 "wordPullRequestForms" = "Пул-реквест|пул-реквест|пул-реквеста|пул-реквесту|пул-реквестом|пул-реквесте|пул-реквесты|пул-реквестов";
 "wordPullRequestText" = "Готовое изменение, которое ждёт добавления в вашу игру. Сначала его можно посмотреть.";
+"wordRandomForms" = "Спец по всему|спец по всему|спеца по всему|спецу по всему|спецом по всему";
+"wordRandomText" = "Помощник для разных мелких задач, которые не подходят ни к какой другой работе.";
 "wordReasoningForms" = "Рассуждения|рассуждения|рассуждений";
 "wordReasoningText" = "Как долго ИИ думает перед ответом. Чем больше, тем лучше для трудной работы и тем дороже.";
 "wordReleaseForms" = "Спец по релизу|спец по релизу|спеца по релизу|спецу по релизу|спецом по релизу";

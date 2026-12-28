@@ -47,6 +47,8 @@
   "wordProviderText": "Firma, od které AI pochází, třeba Anthropic, OpenAI nebo Google.",
   "wordPullRequestForms": "Pull request|pull request|pull requestu|pull requestem|pull requesty|pull requestů",
   "wordPullRequestText": "Hotová změna, která čeká na přidání do vaší hry. Můžete si ji nejdřív prohlédnout.",
+  "wordRandomForms": "Borec přes všechno|borec přes všechno|borce přes všechno|borci přes všechno|borcem přes všechno",
+  "wordRandomText": "Pomocník na drobné úkoly, které nepatří k žádnému jinému druhu práce.",
   "wordReasoningForms": "Uvažování|uvažování",
   "wordReasoningText": "Jak dlouho AI přemýšlí, než odpoví. Víc přemýšlení pomůže u těžké práce a stojí víc.",
   "wordReleaseForms": "Borec přes vydání|borec přes vydání|borce přes vydání|borci přes vydání|borcem přes vydání",

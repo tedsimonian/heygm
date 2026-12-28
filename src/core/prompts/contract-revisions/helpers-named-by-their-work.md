@@ -13,3 +13,6 @@ The rest of what the agents are told changed with it: prompts, tool descriptions
 A model repeats the words it reads, so one rule against them in the middle of thousands of uses did not hold.
 Names a program reads stayed as they were: tool parameters such as `captain_words`, values such as scope `captain` and owner `firstmate`, saved record columns and the `crewmates/` folder.
 Sessions saved with the old words are still read (`src/core/orchestrator/oldWords.test.ts`).
+
+Ted added on 2026-12-28 that work of no named kind goes to the "random guy", where the rule and the app had said helper.
+The card rules, the refusal of old names and the window all read that name from the same list.

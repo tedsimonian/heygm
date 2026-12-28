@@ -3666,6 +3666,7 @@
     <string name="helperNameCode">gars du code</string>
     <string name="helperNameDesign">gars du game design</string>
     <string name="helperNameLevels">gars des niveaux</string>
+    <string name="helperNameRandom">gars à tout faire</string>
     <string name="helperNameRelease">gars de la sortie</string>
     <string name="helperNameSound">gars du son</string>
     <string name="helperNameStory">gars de l’histoire</string>
@@ -6489,10 +6490,8 @@
     <string name="recordContinue">Poursuivre</string>
     <string name="recordCreated">Tâche créée : « %1$s »</string>
     <string name="recordCrewmateOnModel">%1$s avec %2$s</string>
-    <string name="recordCrewmateReplied">L’assistant a répondu sous « %1$s » : %2$s</string>
-    <string name="recordCrewmateRepliedNamed">Le %1$s a répondu sous « %2$s » : %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">L’assistant a répondu sous une carte : %1$s</string>
-    <string name="recordCrewmateRepliedUntitledNamed">Le %1$s a répondu sous une carte : %2$s</string>
+    <string name="recordCrewmateRepliedNamed">Le %1$s a répondu sous « %2$s » : %3$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">Le %1$s a répondu sous une carte : %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Sa réponse se poursuit dans %1$s « %2$s »</string>
     <string name="recordDeliveredAnswerNone">Son assistant n’a rapporté aucune réponse</string>
     <string name="recordDeliveredAnswerReported">Son assistant a rapporté la réponse</string>
@@ -7153,9 +7152,7 @@
     <string name="recordStart">Démarrer</string>
     <string name="recordStartAgain">Redémarrer</string>
     <string name="recordStarted">%1$s a démarré.</string>
-    <string name="recordStartedCrewmate">Un assistant a démarré.</string>
     <string name="recordStartedCrewmateNamed">Le %1$s a démarré.</string>
-    <string name="recordStartedCrewmateOn">Un assistant a démarré avec %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">Le %1$s a démarré avec %2$s.</string>
     <string name="recordStartedOn">%2$s a démarré avec %1$s.</string>
     <string name="recordStarting">Démarrage</string>
@@ -7177,7 +7174,7 @@
     <string name="recordTagsFailed">Votre modification des étiquettes n’a pas pu être enregistrée.</string>
     <string name="recordTagsNone">Aucune étiquette</string>
     <string name="recordToldCrewmate">Vous avez dit à l’assistant : %1$s</string>
-    <string name="recordToldCrewmateNamed">Vous avez dit au %1$s : %2$s</string>
+    <string name="recordToldCrewmateNamed">Vous avez dit au %1$s : %2$s</string>
     <string name="recordToldCrewmateSomething">Vous avez dit quelque chose à l’assistant.</string>
     <string name="recordToldCrewmateSomethingNamed">Vous avez dit quelque chose au %1$s.</string>
     <string name="recordTryAgain">Réessayer</string>
@@ -12973,6 +12970,8 @@
     <string name="wordProviderText">L’entreprise d’où vient une IA, comme Anthropic, OpenAI ou Google.</string>
     <string name="wordPullRequestForms">Demande de tirage|demande de tirage|demandes de tirage</string>
     <string name="wordPullRequestText">Une modification terminée qui attend d’entrer dans votre jeu. Vous pouvez la regarder avant.</string>
+    <string name="wordRandomForms">Gars à tout faire|gars à tout faire</string>
+    <string name="wordRandomText">L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.</string>
     <string name="wordReasoningForms">Raisonnement|raisonnement</string>
     <string name="wordReasoningText">Le temps que l’IA passe à réfléchir avant de répondre. Plus de réflexion aide pour le travail difficile et coûte plus.</string>
     <string name="wordReleaseForms">Gars de la sortie|gars de la sortie</string>

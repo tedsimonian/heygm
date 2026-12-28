@@ -3133,6 +3133,7 @@
 "helperNameCode" = "代码哥";
 "helperNameDesign" = "策划哥";
 "helperNameLevels" = "关卡哥";
+"helperNameRandom" = "随机哥";
 "helperNameRelease" = "发布哥";
 "helperNameSound" = "音效哥";
 "helperNameStory" = "剧情哥";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "继续";
 "recordCreated" = "创建了任务“%1$@”";
 "recordCrewmateOnModel" = "%1$@，使用 %2$@";
-"recordCrewmateReplied" = "助手在“%1$@”下回复：%2$@";
 "recordCrewmateRepliedNamed" = "%1$@在“%2$@”下回复：%3$@";
-"recordCrewmateRepliedUntitled" = "助手在一张卡片下回复：%1$@";
 "recordCrewmateRepliedUntitledNamed" = "%1$@在一张卡片下回复：%2$@";
 "recordDeliveredAnswerCarriesOn" = "它的回答由 %1$@“%2$@”接续";
 "recordDeliveredAnswerNone" = "它的助手没有汇报回答";
@@ -6010,9 +6009,7 @@
 "recordStart" = "开始";
 "recordStartAgain" = "重新开始";
 "recordStarted" = "%1$@ 已开始。";
-"recordStartedCrewmate" = "一位助手已开始。";
 "recordStartedCrewmateNamed" = "%1$@已开始。";
-"recordStartedCrewmateOn" = "一位助手已使用 %1$@ 开始。";
 "recordStartedCrewmateOnNamed" = "%1$@已使用 %2$@ 开始。";
 "recordStartedOn" = "%2$@ 已使用 %1$@ 开始。";
 "recordStarting" = "正在开始";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "提供 AI 的公司，比如 Anthropic、OpenAI 或 Google。";
 "wordPullRequestForms" = "拉取请求";
 "wordPullRequestText" = "一项已完成、等着加入游戏的改动。你可以先看看。";
+"wordRandomForms" = "随机哥";
+"wordRandomText" = "负责不属于其他任何类型的零散工作的助手。";
 "wordReasoningForms" = "推理";
 "wordReasoningText" = "AI 回答前思考多久。想得越多，越能应付难题，花费也越高。";
 "wordReleaseForms" = "发布哥";

@@ -13,6 +13,7 @@ import {
 } from "../../src/core/orchestrator/captainWakes";
 import { CARD_SIZES } from "../../src/renderer/src/cards/cardGeometry";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
+import { helperName } from "../../src/shared/helperNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   BROWSER_DOOR_LABEL,
@@ -354,7 +355,9 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
       const sharing = view(page, task.id).locator("[data-browser-sharing]");
       await expect(sharing).toContainText(RETURN_CONTROL_NOTICE);
-      await expect(sharing).toContainText(m.cardBrowserCrewmateCannotSee());
+      await expect(sharing).toContainText(
+        m.cardBrowserCannotSeeNamed({ helper: helperName("random") }),
+      );
       await expect(view(page, task.id).locator("[data-browser-request]")).toContainText(
         MOCK_HANDOFF_CARD_TITLE,
       );
@@ -477,7 +480,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       const status = view(page, task.id).locator("[data-browser-status]");
       await expect(status).toHaveAttribute("data-browser-driver", "crewmate", { timeout: 30_000 });
       await expect(status.getByRole("button", { name: TAKE_CONTROL_LABEL })).toHaveAccessibleName(
-        new RegExp(`^${VIEW_DRIVER_WORDS.crewmate}\\. `, "i"),
+        new RegExp(`^${m.taskBrowserDriverNamed({ helper: helperName("random") })}\\. `, "i"),
       );
       await expect(view(page, task.id).locator("[data-browser-did]")).toHaveText(
         `· ${FRESH_LOOK_WORDS}`,
@@ -819,7 +822,9 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       await chrome.getByRole("button", { name: TAKE_CONTROL_LABEL }).click();
       const giveBack = chrome.getByRole("button", { name: RETURN_CONTROL_LABEL });
       await expect(giveBack).toBeVisible({ timeout: 30_000 });
-      const tick = view(page, task.id).getByRole("checkbox", { name: m.cardBrowserHidePage() });
+      const tick = view(page, task.id).getByRole("checkbox", {
+        name: m.cardBrowserHidePageNamed({ helper: helperName("random") }),
+      });
       await expect(tick).not.toBeChecked();
       await focusOn(giveBack);
       for (

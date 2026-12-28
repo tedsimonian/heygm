@@ -3560,6 +3560,7 @@
     <string name="helperNameCode">coding guy</string>
     <string name="helperNameDesign">game design guy</string>
     <string name="helperNameLevels">levels guy</string>
+    <string name="helperNameRandom">random guy</string>
     <string name="helperNameRelease">release guy</string>
     <string name="helperNameSound">sound guy</string>
     <string name="helperNameStory">story guy</string>
@@ -6291,9 +6292,7 @@
     <string name="recordContinue">Continue</string>
     <string name="recordCreated">created \"%1$s\"</string>
     <string name="recordCrewmateOnModel">%1$s on %2$s</string>
-    <string name="recordCrewmateReplied">The helper replied under \"%1$s\": %2$s</string>
     <string name="recordCrewmateRepliedNamed">The %1$s replied under \"%2$s\": %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">The helper replied under a card: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">The %1$s replied under a card: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Its answer carries on in %1$s \"%2$s\"</string>
     <string name="recordDeliveredAnswerNone">Its helper reported no answer</string>
@@ -6925,9 +6924,7 @@
     <string name="recordStart">Start</string>
     <string name="recordStartAgain">Start again</string>
     <string name="recordStarted">%1$s started.</string>
-    <string name="recordStartedCrewmate">A helper started.</string>
     <string name="recordStartedCrewmateNamed">The %1$s started.</string>
-    <string name="recordStartedCrewmateOn">A helper started on %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">The %1$s started on %2$s.</string>
     <string name="recordStartedOn">%2$s started on %1$s.</string>
     <string name="recordStarting">Starting</string>
@@ -12605,6 +12602,8 @@
     <string name="wordProviderText">The company an AI comes from, such as Anthropic, OpenAI or Google.</string>
     <string name="wordPullRequestForms">Pull request|pull request|pull requests|PR|PRs</string>
     <string name="wordPullRequestText">A finished change that waits to be added to your game. You can look at it first.</string>
+    <string name="wordRandomForms">Random guy|random guy|random guys</string>
+    <string name="wordRandomText">The helper for odd jobs that fit no other kind of work.</string>
     <string name="wordReasoningForms">Reasoning|reasoning</string>
     <string name="wordReasoningText">How long the AI thinks before it answers. More thinking helps with hard work and costs more.</string>
     <string name="wordReleaseForms">Release guy|release guy|release guys</string>

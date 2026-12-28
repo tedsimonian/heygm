@@ -3772,6 +3772,7 @@
     <string name="helperNameCode">spec od kodu</string>
     <string name="helperNameDesign">spec od game designu</string>
     <string name="helperNameLevels">spec od poziomów</string>
+    <string name="helperNameRandom">spec od wszystkiego</string>
     <string name="helperNameRelease">spec od premiery</string>
     <string name="helperNameSound">spec od dźwięku</string>
     <string name="helperNameStory">spec od fabuły</string>
@@ -6687,9 +6688,7 @@
     <string name="recordContinue">Kontynuuj</string>
     <string name="recordCreated">Utworzono zadanie „%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
-    <string name="recordCrewmateReplied">Odpowiedź pomocnika na karcie „%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedNamed">Na karcie „%2$s” odpowiada %1$s: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">Odpowiedź pomocnika na karcie: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">Na karcie odpowiada %1$s: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Jego odpowiedź jest kontynuowana w zadaniu %1$s „%2$s”</string>
     <string name="recordDeliveredAnswerNone">Jego pomocnik nie zgłosił odpowiedzi</string>
@@ -7381,9 +7380,7 @@
     <string name="recordStart">Uruchom</string>
     <string name="recordStartAgain">Uruchom ponownie</string>
     <string name="recordStarted">%1$s rozpoczął pracę.</string>
-    <string name="recordStartedCrewmate">Pomocnik rozpoczął pracę.</string>
     <string name="recordStartedCrewmateNamed">Pracę zaczyna %1$s.</string>
-    <string name="recordStartedCrewmateOn">Pomocnik rozpoczął pracę na modelu %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">Pracę zaczyna %1$s na modelu %2$s.</string>
     <string name="recordStartedOn">%2$s rozpoczął pracę na modelu %1$s.</string>
     <string name="recordStarting">Uruchamianie</string>
@@ -13341,6 +13338,8 @@
     <string name="wordProviderText">Firma, od której pochodzi AI, na przykład Anthropic, OpenAI lub Google.</string>
     <string name="wordPullRequestForms">Pull request|pull request|pull requesta|pull requestem|pull requeście|pull requesty|pull requestów</string>
     <string name="wordPullRequestText">Gotowa zmiana, która czeka na dodanie do twojej gry. Możesz ją najpierw obejrzeć.</string>
+    <string name="wordRandomForms">Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego</string>
+    <string name="wordRandomText">Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.</string>
     <string name="wordReasoningForms">Rozumowanie|rozumowanie|rozumowania</string>
     <string name="wordReasoningText">Jak długo AI myśli, zanim odpowie. Więcej myślenia pomaga w trudnej pracy i kosztuje więcej.</string>
     <string name="wordReleaseForms">Spec od premiery|spec od premiery|speca od premiery|specowi od premiery|specem od premiery</string>

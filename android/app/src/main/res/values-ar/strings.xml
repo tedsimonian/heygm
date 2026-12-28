@@ -3984,6 +3984,7 @@
     <string name="helperNameCode">رجل البرمجة</string>
     <string name="helperNameDesign">رجل تصميم اللعبة</string>
     <string name="helperNameLevels">رجل المراحل</string>
+    <string name="helperNameRandom">رجل المهام العشوائية</string>
     <string name="helperNameRelease">رجل الإصدار</string>
     <string name="helperNameSound">رجل الصوت</string>
     <string name="helperNameStory">رجل القصة</string>
@@ -7083,9 +7084,7 @@
     <string name="recordContinue">متابعة</string>
     <string name="recordCreated">أُنشئت المهمة «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s باستخدام %2$s</string>
-    <string name="recordCrewmateReplied">ردّ المساعد في «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedNamed">ردّ %1$s في «%2$s»: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">ردّ المساعد في بطاقة: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">ردّ %1$s في بطاقة: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">تستمر إجابتها في %1$s «%2$s»</string>
     <string name="recordDeliveredAnswerNone">لم يقدّم المساعد إجابة في تقريره</string>
@@ -7837,9 +7836,7 @@
     <string name="recordStart">بدء</string>
     <string name="recordStartAgain">بدء من جديد</string>
     <string name="recordStarted">بدأ %1$s.</string>
-    <string name="recordStartedCrewmate">بدأ مساعد.</string>
     <string name="recordStartedCrewmateNamed">بدأ %1$s.</string>
-    <string name="recordStartedCrewmateOn">بدأ مساعد باستخدام %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">بدأ %1$s باستخدام %2$s.</string>
     <string name="recordStartedOn">بدأ %2$s باستخدام %1$s.</string>
     <string name="recordStarting">جارٍ البدء</string>
@@ -14077,6 +14074,8 @@
     <string name="wordProviderText">الشركة التي يأتي منها الذكاء الاصطناعي، مثل Anthropic أو OpenAI أو Google.</string>
     <string name="wordPullRequestForms">طلب سحب|طلب السحب|طلبات السحب|طلبات سحب</string>
     <string name="wordPullRequestText">تغيير جاهز ينتظر أن يُضاف إلى لعبتك. يمكنك أن تراه أولًا.</string>
+    <string name="wordRandomForms">رجل المهام العشوائية</string>
+    <string name="wordRandomText">المساعد للمهام المتفرقة التي لا تناسب أي نوع آخر من العمل.</string>
     <string name="wordReasoningForms">الاستدلال|استدلال</string>
     <string name="wordReasoningText">مدة تفكير الذكاء الاصطناعي قبل أن يجيب. التفكير الأطول يفيد في العمل الصعب ويكلف أكثر.</string>
     <string name="wordReleaseForms">رجل الإصدار</string>

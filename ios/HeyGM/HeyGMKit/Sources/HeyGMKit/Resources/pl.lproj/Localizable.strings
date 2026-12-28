@@ -3133,6 +3133,7 @@
 "helperNameCode" = "spec od kodu";
 "helperNameDesign" = "spec od game designu";
 "helperNameLevels" = "spec od poziomów";
+"helperNameRandom" = "spec od wszystkiego";
 "helperNameRelease" = "spec od premiery";
 "helperNameSound" = "spec od dźwięku";
 "helperNameStory" = "spec od fabuły";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Kontynuuj";
 "recordCreated" = "Utworzono zadanie „%1$@”";
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
-"recordCrewmateReplied" = "Odpowiedź pomocnika na karcie „%1$@”: %2$@";
 "recordCrewmateRepliedNamed" = "Na karcie „%2$@” odpowiada %1$@: %3$@";
-"recordCrewmateRepliedUntitled" = "Odpowiedź pomocnika na karcie: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Na karcie odpowiada %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Jego odpowiedź jest kontynuowana w zadaniu %1$@ „%2$@”";
 "recordDeliveredAnswerNone" = "Jego pomocnik nie zgłosił odpowiedzi";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Uruchom";
 "recordStartAgain" = "Uruchom ponownie";
 "recordStarted" = "%1$@ rozpoczął pracę.";
-"recordStartedCrewmate" = "Pomocnik rozpoczął pracę.";
 "recordStartedCrewmateNamed" = "Pracę zaczyna %1$@.";
-"recordStartedCrewmateOn" = "Pomocnik rozpoczął pracę na modelu %1$@.";
 "recordStartedCrewmateOnNamed" = "Pracę zaczyna %1$@ na modelu %2$@.";
 "recordStartedOn" = "%2$@ rozpoczął pracę na modelu %1$@.";
 "recordStarting" = "Uruchamianie";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Firma, od której pochodzi AI, na przykład Anthropic, OpenAI lub Google.";
 "wordPullRequestForms" = "Pull request|pull request|pull requesta|pull requestem|pull requeście|pull requesty|pull requestów";
 "wordPullRequestText" = "Gotowa zmiana, która czeka na dodanie do twojej gry. Możesz ją najpierw obejrzeć.";
+"wordRandomForms" = "Spec od wszystkiego|spec od wszystkiego|speca od wszystkiego|specowi od wszystkiego|specem od wszystkiego";
+"wordRandomText" = "Pomocnik od drobnych zadań, które nie pasują do żadnej innej pracy.";
 "wordReasoningForms" = "Rozumowanie|rozumowanie|rozumowania";
 "wordReasoningText" = "Jak długo AI myśli, zanim odpowie. Więcej myślenia pomaga w trudnej pracy i kosztuje więcej.";
 "wordReleaseForms" = "Spec od premiery|spec od premiery|speca od premiery|specowi od premiery|specem od premiery";

@@ -3133,6 +3133,7 @@
 "helperNameCode" = "gars du code";
 "helperNameDesign" = "gars du game design";
 "helperNameLevels" = "gars des niveaux";
+"helperNameRandom" = "gars à tout faire";
 "helperNameRelease" = "gars de la sortie";
 "helperNameSound" = "gars du son";
 "helperNameStory" = "gars de l’histoire";
@@ -5496,10 +5497,8 @@
 "recordContinue" = "Poursuivre";
 "recordCreated" = "Tâche créée : « %1$@ »";
 "recordCrewmateOnModel" = "%1$@ avec %2$@";
-"recordCrewmateReplied" = "L’assistant a répondu sous « %1$@ » : %2$@";
-"recordCrewmateRepliedNamed" = "Le %1$@ a répondu sous « %2$@ » : %3$@";
-"recordCrewmateRepliedUntitled" = "L’assistant a répondu sous une carte : %1$@";
-"recordCrewmateRepliedUntitledNamed" = "Le %1$@ a répondu sous une carte : %2$@";
+"recordCrewmateRepliedNamed" = "Le %1$@ a répondu sous « %2$@ » : %3$@";
+"recordCrewmateRepliedUntitledNamed" = "Le %1$@ a répondu sous une carte : %2$@";
 "recordDeliveredAnswerCarriesOn" = "Sa réponse se poursuit dans %1$@ « %2$@ »";
 "recordDeliveredAnswerNone" = "Son assistant n’a rapporté aucune réponse";
 "recordDeliveredAnswerReported" = "Son assistant a rapporté la réponse";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Démarrer";
 "recordStartAgain" = "Redémarrer";
 "recordStarted" = "%1$@ a démarré.";
-"recordStartedCrewmate" = "Un assistant a démarré.";
 "recordStartedCrewmateNamed" = "Le %1$@ a démarré.";
-"recordStartedCrewmateOn" = "Un assistant a démarré avec %1$@.";
 "recordStartedCrewmateOnNamed" = "Le %1$@ a démarré avec %2$@.";
 "recordStartedOn" = "%2$@ a démarré avec %1$@.";
 "recordStarting" = "Démarrage";
@@ -6034,7 +6031,7 @@
 "recordTagsFailed" = "Votre modification des étiquettes n’a pas pu être enregistrée.";
 "recordTagsNone" = "Aucune étiquette";
 "recordToldCrewmate" = "Vous avez dit à l’assistant : %1$@";
-"recordToldCrewmateNamed" = "Vous avez dit au %1$@ : %2$@";
+"recordToldCrewmateNamed" = "Vous avez dit au %1$@ : %2$@";
 "recordToldCrewmateSomething" = "Vous avez dit quelque chose à l’assistant.";
 "recordToldCrewmateSomethingNamed" = "Vous avez dit quelque chose au %1$@.";
 "recordTryAgain" = "Réessayer";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "L’entreprise d’où vient une IA, comme Anthropic, OpenAI ou Google.";
 "wordPullRequestForms" = "Demande de tirage|demande de tirage|demandes de tirage";
 "wordPullRequestText" = "Une modification terminée qui attend d’entrer dans votre jeu. Vous pouvez la regarder avant.";
+"wordRandomForms" = "Gars à tout faire|gars à tout faire";
+"wordRandomText" = "L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.";
 "wordReasoningForms" = "Raisonnement|raisonnement";
 "wordReasoningText" = "Le temps que l’IA passe à réfléchir avant de répondre. Plus de réflexion aide pour le travail difficile et coûte plus.";
 "wordReleaseForms" = "Gars de la sortie|gars de la sortie";

@@ -3772,6 +3772,7 @@
     <string name="helperNameCode">спец по коду</string>
     <string name="helperNameDesign">спец по геймдизайну</string>
     <string name="helperNameLevels">спец по уровням</string>
+    <string name="helperNameRandom">спец по всему</string>
     <string name="helperNameRelease">спец по релизу</string>
     <string name="helperNameSound">спец по звуку</string>
     <string name="helperNameStory">спец по сюжету</string>
@@ -6687,9 +6688,7 @@
     <string name="recordContinue">Продолжить</string>
     <string name="recordCreated">Создана задача «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s на модели %2$s</string>
-    <string name="recordCrewmateReplied">Помощник ответил в карточке «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedNamed">В карточке «%2$s» ответил %1$s: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">Помощник ответил в карточке: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">В карточке ответил %1$s: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Её ответ продолжается в задаче %1$s «%2$s»</string>
     <string name="recordDeliveredAnswerNone">Её помощник не сообщил ответа</string>
@@ -7381,9 +7380,7 @@
     <string name="recordStart">Запустить</string>
     <string name="recordStartAgain">Запустить снова</string>
     <string name="recordStarted">%1$s начал работу.</string>
-    <string name="recordStartedCrewmate">Помощник начал работу.</string>
     <string name="recordStartedCrewmateNamed">Начал работу %1$s.</string>
-    <string name="recordStartedCrewmateOn">Помощник начал работу на модели %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">Начал работу %1$s на модели %2$s.</string>
     <string name="recordStartedOn">%2$s начал работу на модели %1$s.</string>
     <string name="recordStarting">Запускается</string>
@@ -13341,6 +13338,8 @@
     <string name="wordProviderText">Компания, которая делает ИИ, например Anthropic, OpenAI или Google.</string>
     <string name="wordPullRequestForms">Пул-реквест|пул-реквест|пул-реквеста|пул-реквесту|пул-реквестом|пул-реквесте|пул-реквесты|пул-реквестов</string>
     <string name="wordPullRequestText">Готовое изменение, которое ждёт добавления в вашу игру. Сначала его можно посмотреть.</string>
+    <string name="wordRandomForms">Спец по всему|спец по всему|спеца по всему|спецу по всему|спецом по всему</string>
+    <string name="wordRandomText">Помощник для разных мелких задач, которые не подходят ни к какой другой работе.</string>
     <string name="wordReasoningForms">Рассуждения|рассуждения|рассуждений</string>
     <string name="wordReasoningText">Как долго ИИ думает перед ответом. Чем больше, тем лучше для трудной работы и тем дороже.</string>
     <string name="wordReleaseForms">Спец по релизу|спец по релизу|спеца по релизу|спецу по релизу|спецом по релизу</string>

@@ -3133,6 +3133,7 @@
 "helperNameCode" = "borec přes kód";
 "helperNameDesign" = "borec přes herní design";
 "helperNameLevels" = "borec přes levely";
+"helperNameRandom" = "borec přes všechno";
 "helperNameRelease" = "borec přes vydání";
 "helperNameSound" = "borec přes zvuk";
 "helperNameStory" = "borec přes příběh";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Pokračovat";
 "recordCreated" = "vytvořen úkol „%1$@“";
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
-"recordCrewmateReplied" = "Pomocník odpověděl pod kartou „%1$@“: %2$@";
 "recordCrewmateRepliedNamed" = "Pod kartou „%2$@“ odpověděl %1$@: %3$@";
-"recordCrewmateRepliedUntitled" = "Pomocník odpověděl pod kartou: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Pod kartou odpověděl %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Jeho odpověď pokračuje v úkolu %1$@ „%2$@“";
 "recordDeliveredAnswerNone" = "Jeho pomocník neohlásil žádnou odpověď";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Spustit";
 "recordStartAgain" = "Spustit znovu";
 "recordStarted" = "Pomocník %1$@ začal pracovat.";
-"recordStartedCrewmate" = "Pomocník začal pracovat.";
 "recordStartedCrewmateNamed" = "Začal pracovat %1$@.";
-"recordStartedCrewmateOn" = "Pomocník začal pracovat na modelu %1$@.";
 "recordStartedCrewmateOnNamed" = "Začal pracovat %1$@ na modelu %2$@.";
 "recordStartedOn" = "Pomocník %2$@ začal pracovat na modelu %1$@.";
 "recordStarting" = "Spouští se";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Firma, od které AI pochází, třeba Anthropic, OpenAI nebo Google.";
 "wordPullRequestForms" = "Pull request|pull request|pull requestu|pull requestem|pull requesty|pull requestů";
 "wordPullRequestText" = "Hotová změna, která čeká na přidání do vaší hry. Můžete si ji nejdřív prohlédnout.";
+"wordRandomForms" = "Borec přes všechno|borec přes všechno|borce přes všechno|borci přes všechno|borcem přes všechno";
+"wordRandomText" = "Pomocník na drobné úkoly, které nepatří k žádnému jinému druhu práce.";
 "wordReasoningForms" = "Uvažování|uvažování";
 "wordReasoningText" = "Jak dlouho AI přemýšlí, než odpoví. Víc přemýšlení pomůže u těžké práce a stojí víc.";
 "wordReleaseForms" = "Borec přes vydání|borec přes vydání|borce přes vydání|borci přes vydání|borcem přes vydání";

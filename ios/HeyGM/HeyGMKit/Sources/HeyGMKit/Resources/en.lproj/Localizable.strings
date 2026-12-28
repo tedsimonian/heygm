@@ -3133,6 +3133,7 @@
 "helperNameCode" = "coding guy";
 "helperNameDesign" = "game design guy";
 "helperNameLevels" = "levels guy";
+"helperNameRandom" = "random guy";
 "helperNameRelease" = "release guy";
 "helperNameSound" = "sound guy";
 "helperNameStory" = "story guy";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Continue";
 "recordCreated" = "created \"%1$@\"";
 "recordCrewmateOnModel" = "%1$@ on %2$@";
-"recordCrewmateReplied" = "The helper replied under \"%1$@\": %2$@";
 "recordCrewmateRepliedNamed" = "The %1$@ replied under \"%2$@\": %3$@";
-"recordCrewmateRepliedUntitled" = "The helper replied under a card: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "The %1$@ replied under a card: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Its answer carries on in %1$@ \"%2$@\"";
 "recordDeliveredAnswerNone" = "Its helper reported no answer";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Start";
 "recordStartAgain" = "Start again";
 "recordStarted" = "%1$@ started.";
-"recordStartedCrewmate" = "A helper started.";
 "recordStartedCrewmateNamed" = "The %1$@ started.";
-"recordStartedCrewmateOn" = "A helper started on %1$@.";
 "recordStartedCrewmateOnNamed" = "The %1$@ started on %2$@.";
 "recordStartedOn" = "%2$@ started on %1$@.";
 "recordStarting" = "Starting";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "The company an AI comes from, such as Anthropic, OpenAI or Google.";
 "wordPullRequestForms" = "Pull request|pull request|pull requests|PR|PRs";
 "wordPullRequestText" = "A finished change that waits to be added to your game. You can look at it first.";
+"wordRandomForms" = "Random guy|random guy|random guys";
+"wordRandomText" = "The helper for odd jobs that fit no other kind of work.";
 "wordReasoningForms" = "Reasoning|reasoning";
 "wordReasoningText" = "How long the AI thinks before it answers. More thinking helps with hard work and costs more.";
 "wordReleaseForms" = "Release guy|release guy|release guys";

@@ -3454,6 +3454,7 @@
     <string name="helperNameCode">コードくん</string>
     <string name="helperNameDesign">デザインくん</string>
     <string name="helperNameLevels">ステージくん</string>
+    <string name="helperNameRandom">なんでもくん</string>
     <string name="helperNameRelease">リリースくん</string>
     <string name="helperNameSound">サウンドくん</string>
     <string name="helperNameStory">シナリオくん</string>
@@ -6093,9 +6094,7 @@
     <string name="recordContinue">続行</string>
     <string name="recordCreated">タスク「%1$s」を作成しました</string>
     <string name="recordCrewmateOnModel">%1$s（%2$s）</string>
-    <string name="recordCrewmateReplied">ヘルパーが「%1$s」で返信しました：%2$s</string>
     <string name="recordCrewmateRepliedNamed">%1$sが「%2$s」で返信しました：%3$s</string>
-    <string name="recordCrewmateRepliedUntitled">ヘルパーがカードで返信しました：%1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">%1$sがカードで返信しました：%2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">回答は %1$s「%2$s」が引き継ぎます</string>
     <string name="recordDeliveredAnswerNone">担当のヘルパーは回答を報告しませんでした</string>
@@ -6697,9 +6696,7 @@
     <string name="recordStart">開始</string>
     <string name="recordStartAgain">もう一度開始</string>
     <string name="recordStarted">%1$s が開始しました。</string>
-    <string name="recordStartedCrewmate">ヘルパーが開始しました。</string>
     <string name="recordStartedCrewmateNamed">%1$sが開始しました。</string>
-    <string name="recordStartedCrewmateOn">ヘルパーが %1$s で開始しました。</string>
     <string name="recordStartedCrewmateOnNamed">%1$sが %2$s で開始しました。</string>
     <string name="recordStartedOn">%2$s が %1$s で開始しました。</string>
     <string name="recordStarting">開始中</string>
@@ -12237,6 +12234,8 @@
     <string name="wordProviderText">Anthropic、OpenAI、Google など、AI を提供する会社です。</string>
     <string name="wordPullRequestForms">プルリクエスト</string>
     <string name="wordPullRequestText">ゲームに加わるのを待っている、できあがった変更です。先に見ることができます。</string>
+    <string name="wordRandomForms">なんでもくん</string>
+    <string name="wordRandomText">ほかのどの種類にも入らない作業をするヘルパーです。</string>
     <string name="wordReasoningForms">推論</string>
     <string name="wordReasoningText">AI が答える前にどれだけ考えるかです。多いほど難しい作業に強く、費用も増えます。</string>
     <string name="wordReleaseForms">リリースくん</string>

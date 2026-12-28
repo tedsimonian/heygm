@@ -124,7 +124,7 @@ export type ActivityContext = {
   concerned?: readonly ConcernedEventView[];
   /** Another task's key by its id, for the replacement a drop names. */
   keyOf?: (taskId: string) => string | undefined;
-  /** The area its work is in, for its helper's name; absent while it names none (`workAreaOfTask`). */
+  /** The area its work is in, for its helper's name; absent while it names none (`workAreaOfTask`), when it is the random guy. */
   area?: WorkArea | undefined;
   /** What the task's crewmate did, oldest first (`CrewActions`). */
   actions?: readonly TaskActionLine[];
@@ -193,7 +193,7 @@ export function condenseActivity(
     actions = [],
     area,
   } = context;
-  const helper = area && helperNamePart(area);
+  const helper = helperNamePart(area ?? "random");
   const rows: ProducedRow[] = [];
   /** Folded lines waiting for the row they led to. */
   let pending: ProducedLine[] = [];
@@ -331,7 +331,7 @@ export function condenseActivity(
         break;
       }
       case "dispatched": {
-        // A name the person gave is shown as given; the app's own numbered one is just a helper.
+        // A name the person gave is shown as given; the app's own numbered one goes by its work.
         const who =
           typeof data.assignee === "string" && !/^(?:crewmate|helper)( \d+)?$/.test(data.assignee)
             ? data.assignee
@@ -341,12 +341,8 @@ export function condenseActivity(
         showSaid(
           who === undefined
             ? model
-              ? helper
-                ? said("recordStartedCrewmateOnNamed", { helper, model })
-                : said("recordStartedCrewmateOn", { model })
-              : helper
-                ? said("recordStartedCrewmateNamed", { helper })
-                : said("recordStartedCrewmate")
+              ? said("recordStartedCrewmateOnNamed", { helper, model })
+              : said("recordStartedCrewmateNamed", { helper })
             : model
               ? said("recordStartedOn", { who, model })
               : said("recordStarted", { who }),
@@ -378,18 +374,12 @@ export function condenseActivity(
         const firstmate = event.actor === "firstmate";
         showSaid(
           named
-            ? helper && !firstmate
-              ? said("recordCrewmateRepliedNamed", { helper, title: named, words })
-              : said(firstmate ? "recordFirstmateReplied" : "recordCrewmateReplied", {
-                  title: named,
-                  words,
-                })
-            : helper && !firstmate
-              ? said("recordCrewmateRepliedUntitledNamed", { helper, words })
-              : said(
-                  firstmate ? "recordFirstmateRepliedUntitled" : "recordCrewmateRepliedUntitled",
-                  { words },
-                ),
+            ? firstmate
+              ? said("recordFirstmateReplied", { title: named, words })
+              : said("recordCrewmateRepliedNamed", { helper, title: named, words })
+            : firstmate
+              ? said("recordFirstmateRepliedUntitled", { words })
+              : said("recordCrewmateRepliedUntitledNamed", { helper, words }),
         );
         break;
       }

@@ -108,7 +108,12 @@ function renderInstructions(parts: readonly InstructionPart[], reader?: Instruct
 }
 
 /** The names a person reads helpers under, which the GM and its helpers write in English as the source. */
-const HELPER_WORDS = inLanguage(SOURCE_LANGUAGE, () => HELPER_KINDS.map(helperName).join(", "));
+const RANDOM_HELPER = inLanguage(SOURCE_LANGUAGE, () => helperName("random"));
+const HELPER_WORDS = inLanguage(SOURCE_LANGUAGE, () =>
+  HELPER_KINDS.filter((kind) => kind !== "random")
+    .map(helperName)
+    .join(", "),
+);
 
 const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   "CARD AUTHORING",
@@ -230,7 +235,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // INF-14374's plan, part served-names: the captain may read one card on the
   // first mate's computer, another computer's window and a phone at once.
   'On cards, replies and reports, name a computer by its own name, never this computer or here, since every window and the phone show the same words; before a name is known, write "the computer where your GM lives". The user\'s own device is the computer or phone whose window they used.',
-  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper by its kind of work: ${HELPER_WORDS}, or helper when none fits. Never write first mate, captain, crew or crewmate there, unless the game itself has one.`,
+  `In everything the user can read - cards, step names, task titles, reports and replies - call the GM by that name (short for game master), the user you, and a helper by its kind of work: ${HELPER_WORDS}, or ${RANDOM_HELPER} when none fits. Never write first mate, captain, crew or crewmate there, unless the game itself has one.`,
   crewOnly(
     "A change story is the exception: it is read where the project lives, so it carries no clock time or time zone.",
   ),

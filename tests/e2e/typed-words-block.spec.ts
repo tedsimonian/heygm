@@ -1,11 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, type Page, type TestInfo, test } from "@playwright/test";
-import { CREWMATE_TAB_LABEL } from "../../src/shared/crewTranscript";
 import { INFO_TAB_LABEL } from "../../src/shared/taskBrowser";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
-import { crewComposer, crewmateView } from "./crewmateTab";
+import { crewComposer, crewmateView, RANDOM_HELPER } from "./crewmateTab";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_MODEL_LABEL, MOCK_PROVIDER_ID } from "./mockModels";
@@ -93,7 +92,7 @@ async function crewmateTab(page: Page, key: string, id: string) {
   await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
   const { strip, selected } = taskTabs(page);
   await expect(selected).toHaveText(INFO_TAB_LABEL);
-  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(CREWMATE_TAB_LABEL);
+  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(RANDOM_HELPER);
   await showTabByKeys(page, "crewmate");
   return crewmateView(page, id);
 }

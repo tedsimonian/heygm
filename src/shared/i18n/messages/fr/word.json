@@ -47,6 +47,8 @@
   "wordProviderText": "L’entreprise d’où vient une IA, comme Anthropic, OpenAI ou Google.",
   "wordPullRequestForms": "Demande de tirage|demande de tirage|demandes de tirage",
   "wordPullRequestText": "Une modification terminée qui attend d’entrer dans votre jeu. Vous pouvez la regarder avant.",
+  "wordRandomForms": "Gars à tout faire|gars à tout faire",
+  "wordRandomText": "L’assistant des petites tâches qui n’entrent dans aucun autre type de travail.",
   "wordReasoningForms": "Raisonnement|raisonnement",
   "wordReasoningText": "Le temps que l’IA passe à réfléchir avant de répondre. Plus de réflexion aide pour le travail difficile et coûte plus.",
   "wordReleaseForms": "Gars de la sortie|gars de la sortie",

@@ -1,3 +1,4 @@
+import { helperName } from "@shared/helperNames";
 import * as m from "@shared/i18n/messages.generated";
 import { CAPTAIN_CAPTION, RETURN_CONTROL_LABEL, type TaskBrowserFact } from "@shared/taskBrowser";
 import { expect, test } from "vitest";
@@ -44,7 +45,9 @@ test("the tick starts empty, is ticked and sent by keys, and clears on another p
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openBrowserView(TASK_ID);
-  const tick = page.getByRole("checkbox", { name: m.cardBrowserHidePage() });
+  const tick = page.getByRole("checkbox", {
+    name: m.cardBrowserHidePageNamed({ helper: helperName("random") }),
+  });
   const giveBack = page.getByRole("button", { name: RETURN_CONTROL_LABEL });
   await expect.element(giveBack).toBeVisible();
   await stageAtRest();

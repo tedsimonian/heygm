@@ -3133,6 +3133,7 @@
 "helperNameCode" = "コードくん";
 "helperNameDesign" = "デザインくん";
 "helperNameLevels" = "ステージくん";
+"helperNameRandom" = "なんでもくん";
 "helperNameRelease" = "リリースくん";
 "helperNameSound" = "サウンドくん";
 "helperNameStory" = "シナリオくん";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "続行";
 "recordCreated" = "タスク「%1$@」を作成しました";
 "recordCrewmateOnModel" = "%1$@（%2$@）";
-"recordCrewmateReplied" = "ヘルパーが「%1$@」で返信しました：%2$@";
 "recordCrewmateRepliedNamed" = "%1$@が「%2$@」で返信しました：%3$@";
-"recordCrewmateRepliedUntitled" = "ヘルパーがカードで返信しました：%1$@";
 "recordCrewmateRepliedUntitledNamed" = "%1$@がカードで返信しました：%2$@";
 "recordDeliveredAnswerCarriesOn" = "回答は %1$@「%2$@」が引き継ぎます";
 "recordDeliveredAnswerNone" = "担当のヘルパーは回答を報告しませんでした";
@@ -6010,9 +6009,7 @@
 "recordStart" = "開始";
 "recordStartAgain" = "もう一度開始";
 "recordStarted" = "%1$@ が開始しました。";
-"recordStartedCrewmate" = "ヘルパーが開始しました。";
 "recordStartedCrewmateNamed" = "%1$@が開始しました。";
-"recordStartedCrewmateOn" = "ヘルパーが %1$@ で開始しました。";
 "recordStartedCrewmateOnNamed" = "%1$@が %2$@ で開始しました。";
 "recordStartedOn" = "%2$@ が %1$@ で開始しました。";
 "recordStarting" = "開始中";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Anthropic、OpenAI、Google など、AI を提供する会社です。";
 "wordPullRequestForms" = "プルリクエスト";
 "wordPullRequestText" = "ゲームに加わるのを待っている、できあがった変更です。先に見ることができます。";
+"wordRandomForms" = "なんでもくん";
+"wordRandomText" = "ほかのどの種類にも入らない作業をするヘルパーです。";
 "wordReasoningForms" = "推論";
 "wordReasoningText" = "AI が答える前にどれだけ考えるかです。多いほど難しい作業に強く、費用も増えます。";
 "wordReleaseForms" = "リリースくん";

@@ -3666,6 +3666,7 @@
     <string name="helperNameCode">crack del código</string>
     <string name="helperNameDesign">crack del diseño</string>
     <string name="helperNameLevels">crack de los niveles</string>
+    <string name="helperNameRandom">crack de todo un poco</string>
     <string name="helperNameRelease">crack del lanzamiento</string>
     <string name="helperNameSound">crack del sonido</string>
     <string name="helperNameStory">crack de la historia</string>
@@ -6489,9 +6490,7 @@
     <string name="recordContinue">Continuar</string>
     <string name="recordCreated">Tarea creada: «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s con %2$s</string>
-    <string name="recordCrewmateReplied">El ayudante respondió en «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedNamed">El %1$s respondió en «%2$s»: %3$s</string>
-    <string name="recordCrewmateRepliedUntitled">El ayudante respondió en una tarjeta: %1$s</string>
     <string name="recordCrewmateRepliedUntitledNamed">El %1$s respondió en una tarjeta: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Su respuesta continúa en %1$s «%2$s»</string>
     <string name="recordDeliveredAnswerNone">Su ayudante no informó ninguna respuesta</string>
@@ -7153,9 +7152,7 @@
     <string name="recordStart">Iniciar</string>
     <string name="recordStartAgain">Volver a iniciar</string>
     <string name="recordStarted">%1$s empezó.</string>
-    <string name="recordStartedCrewmate">Un ayudante empezó.</string>
     <string name="recordStartedCrewmateNamed">El %1$s empezó.</string>
-    <string name="recordStartedCrewmateOn">Un ayudante empezó con %1$s.</string>
     <string name="recordStartedCrewmateOnNamed">El %1$s empezó con %2$s.</string>
     <string name="recordStartedOn">%2$s empezó con %1$s.</string>
     <string name="recordStarting">Iniciando</string>
@@ -12973,6 +12970,8 @@
     <string name="wordProviderText">La empresa de la que viene una IA, como Anthropic, OpenAI o Google.</string>
     <string name="wordPullRequestForms">Solicitud de incorporación de cambios|solicitud de incorporación de cambios|solicitudes de incorporación de cambios</string>
     <string name="wordPullRequestText">Un cambio terminado que espera para entrar en tu juego. Puedes verlo antes.</string>
+    <string name="wordRandomForms">Crack de todo un poco|crack de todo un poco|cracks de todo un poco</string>
+    <string name="wordRandomText">El ayudante para tareas sueltas que no encajan en ningún otro tipo de trabajo.</string>
     <string name="wordReasoningForms">Razonamiento|razonamiento</string>
     <string name="wordReasoningText">Cuánto piensa la IA antes de responder. Pensar más ayuda en lo difícil y cuesta más.</string>
     <string name="wordReleaseForms">Crack del lanzamiento|crack del lanzamiento|cracks del lanzamiento</string>

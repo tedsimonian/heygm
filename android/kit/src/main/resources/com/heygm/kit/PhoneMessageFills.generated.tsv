@@ -3238,6 +3238,7 @@ helperNameArt
 helperNameCode		
 helperNameDesign		
 helperNameLevels		
+helperNameRandom		
 helperNameRelease		
 helperNameSound		
 helperNameStory		
@@ -5693,9 +5694,7 @@ recordComparedComputers
 recordContinue		
 recordCreated	title	
 recordCrewmateOnModel	crewmate,model	
-recordCrewmateReplied	title,words	
 recordCrewmateRepliedNamed	helper,title,words	
-recordCrewmateRepliedUntitled	words	
 recordCrewmateRepliedUntitledNamed	helper,words	
 recordDeliveredAnswerCarriesOn	key,title	
 recordDeliveredAnswerNone		
@@ -6237,9 +6236,7 @@ recordSourceGone
 recordStart		
 recordStartAgain		
 recordStarted	who	
-recordStartedCrewmate		
 recordStartedCrewmateNamed	helper	
-recordStartedCrewmateOn	model	
 recordStartedCrewmateOnNamed	helper,model	
 recordStartedOn	model,who	
 recordStarting		
@@ -11497,6 +11494,8 @@ wordProviderForms
 wordProviderText		
 wordPullRequestForms		
 wordPullRequestText		
+wordRandomForms		
+wordRandomText		
 wordReasoningForms		
 wordReasoningText		
 wordReleaseForms		

@@ -3133,6 +3133,7 @@
 "helperNameCode" = "Code-Typ";
 "helperNameDesign" = "Gamedesign-Typ";
 "helperNameLevels" = "Level-Typ";
+"helperNameRandom" = "Zufalls-Typ";
 "helperNameRelease" = "Release-Typ";
 "helperNameSound" = "Sound-Typ";
 "helperNameStory" = "Story-Typ";
@@ -5496,9 +5497,7 @@
 "recordContinue" = "Fortsetzen";
 "recordCreated" = "Aufgabe „%1$@“ angelegt";
 "recordCrewmateOnModel" = "%1$@ mit %2$@";
-"recordCrewmateReplied" = "Der Helfer hat unter „%1$@“ geantwortet: %2$@";
 "recordCrewmateRepliedNamed" = "Der %1$@ hat unter „%2$@“ geantwortet: %3$@";
-"recordCrewmateRepliedUntitled" = "Der Helfer hat unter einer Karte geantwortet: %1$@";
 "recordCrewmateRepliedUntitledNamed" = "Der %1$@ hat unter einer Karte geantwortet: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Ihre Antwort geht weiter in %1$@ „%2$@“";
 "recordDeliveredAnswerNone" = "Ihr Helfer hat keine Antwort berichtet";
@@ -6010,9 +6009,7 @@
 "recordStart" = "Starten";
 "recordStartAgain" = "Erneut starten";
 "recordStarted" = "%1$@ hat gestartet.";
-"recordStartedCrewmate" = "Ein Helfer hat gestartet.";
 "recordStartedCrewmateNamed" = "Der %1$@ hat gestartet.";
-"recordStartedCrewmateOn" = "Ein Helfer hat mit %1$@ gestartet.";
 "recordStartedCrewmateOnNamed" = "Der %1$@ hat mit %2$@ gestartet.";
 "recordStartedOn" = "%2$@ hat mit %1$@ gestartet.";
 "recordStarting" = "Startet";
@@ -11130,6 +11127,8 @@
 "wordProviderText" = "Die Firma, von der eine KI kommt, zum Beispiel Anthropic, OpenAI oder Google.";
 "wordPullRequestForms" = "Pull Request|Pull Requests";
 "wordPullRequestText" = "Eine fertige Änderung, die darauf wartet, in dein Spiel zu kommen. Du kannst sie vorher ansehen.";
+"wordRandomForms" = "Zufalls-Typ|Zufalls-Typen";
+"wordRandomText" = "Der Helfer für kleine Aufgaben, die zu keiner anderen Arbeit passen.";
 "wordReasoningForms" = "Denkaufwand";
 "wordReasoningText" = "Wie lange die KI nachdenkt, bevor sie antwortet. Mehr hilft bei schwerer Arbeit und kostet mehr.";
 "wordReleaseForms" = "Release-Typ|Release-Typen";
