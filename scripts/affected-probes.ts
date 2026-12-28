@@ -38,6 +38,7 @@ export const LANE = [
   "package.json",
   "pnpm-lock.yaml",
   ".github/upstream-workflows/ci.yml",
+  ".github/workflows/checks.yml",
   "tests/helpers/vitestGlobalSetup.ts",
   "tests/helpers/scratchDirs.ts",
   "tests/helpers/scratchDirCleanup.ts",
