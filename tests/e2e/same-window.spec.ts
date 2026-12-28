@@ -126,6 +126,17 @@ function drawn({ computer, macKeys }: { computer: string; macKeys: string[] }) {
   return { looks, elements, moving: moving.toSorted() };
 }
 
+/** Waits for the page's next frame, so what draws itself frame by frame is read as it stands now. */
+function nextFrame(): Promise<void> {
+  return new Promise((done, fail) => {
+    const late = setTimeout(() => fail(new Error("the page drew no frame in 15 s")), 15_000);
+    requestAnimationFrame(() => {
+      clearTimeout(late);
+      done();
+    });
+  });
+}
+
 /** The words a screen draws in a font that is the computer's own, with that font's name. */
 async function computerFonts(page: Page): Promise<string[]> {
   const devtools = await page.context().newCDPSession(page);
@@ -159,7 +170,7 @@ async function computerFonts(page: Page): Promise<string[]> {
 
 for (const theme of ["dark", "light"] as const) {
   test(`the window is drawn the same on every system, ${theme}`, async () => {
-    test.setTimeout(420_000);
+    test.setTimeout(600_000);
     const { app, page, close } = await launchApp({
       withMockProvider: true,
       lists: "new-profile",
@@ -178,11 +189,13 @@ for (const theme of ["dark", "light"] as const) {
         .poll(
           async () => {
             const before = record;
+            // A test's window is never shown, and Windows gives such a window one frame a second.
+            await page.evaluate(nextFrame);
             record = JSON.stringify(await page.evaluate(drawn, even));
             agreed = record === before ? agreed + 1 : 0;
             return agreed;
           },
-          { message: `${name} comes to rest`, intervals: [300], timeout: 20_000 },
+          { message: `${name} comes to rest`, intervals: [300], timeout: 60_000 },
         )
         .toBeGreaterThanOrEqual(3);
       foreign.push(...(await computerFonts(page)).map((line) => `${name}: ${line}`));
