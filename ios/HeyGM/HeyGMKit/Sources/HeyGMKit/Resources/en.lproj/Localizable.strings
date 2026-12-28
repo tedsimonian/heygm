@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "Pictures and files";
 "gameFilesTooBig" = "Larger than 50 MB, so I left it out: %1$@. Your other files are kept.";
 "gameFilesWhere" = "Where your game's notes are";
+"gameFirstTitle" = "Your first version";
 "gameFirstVersionTask" = "First version of %1$@";
 "gameFirstWait" = "First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.";
 "gameFolderRefused" = "I cannot write to %1$@, because it is a link or a file. Rename it, then try again.";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "The closest one is fine.";
 "gameGoOn" = "Go on to: %1$@";
 "gameGoOnWith" = "Go on with %1$@: %2$@";
+"gameHelpersBusy" = "Your helpers are working";
+"gameHelpersBusyWhy" = "You can leave. I call you when it is your turn.";
 "gameHoursFew" = "1 to 3 hours";
 "gameHoursMany" = "More than 10 hours";
 "gameHoursSome" = "4 to 10 hours";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "Night Market";
 "gameIdeaName8" = "Quiet Ghost";
 "gameIdeaName9" = "Walking House";
+"gameIdeaTold" = "Your idea";
 "gameIdeasMore" = "Three more ideas";
 "gameIdeasTitle" = "Which one makes you curious?";
 "gameKeepGoing" = "Keep going with a game";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "Fix a crash";
 "gameLiveListen" = "Sort what players say";
 "gameLiveNewPart" = "Build a new part";
+"gameLiveTitle" = "What do you want to do now?";
 "gameLiveUpdate" = "Make an update";
 "gameLiveWhy" = "After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.";
 "gameLoadFailed" = "I could not open this game. Please try again.";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "Only your game's own checks were run, if it has any. What changed is told in the helper's own words.";
 "gamePlanDemo" = "Prepare the demo with the GM";
 "gamePlanGo" = "The plan is good. Build it";
+"gamePlanMake" = "Make a plan for your game";
 "gamePlanTitle" = "Is the plan for your game ready?";
 "gamePlanWhole" = "Plan the whole game with the GM";
 "gamePlanWhy" = "A short list is enough: the levels, the characters, and what to leave out if time runs out.";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "What is ready before players come?";
 "gameSafeVersion" = "Players can see the version number, and I keep the files of each version";
 "gameSafeWhy" = "After release you need to know what breaks and what players think. This is much harder to add later.";
-"gameSaidWhy" = "You had this before you came to HeyGM, or tried it away from here. I did not check it.";
+"gameSaidWhy" = "You finished this before you came to HeyGM, or tried it away from here. I did not check it.";
 "gameSaveFailed" = "I could not save this answer. Please try again.";
 "gameSend" = "Send";
 "gameSizeLarge" = "Many hours";
@@ -3030,13 +3036,15 @@
 "gameStartHint" = "A moth who carries letters at night…";
 "gameStartOne" = "Start a game";
 "gameStartWhy" = "Tell me your idea in your own words. One line is enough, and a long text is fine too.";
-"gameStateDone" = "done";
-"gameStateHere" = "Here now";
-"gameStateLater" = "Later";
-"gameStateLook" = "needs a look";
+"gameStateDone" = "Done";
+"gameStateHere" = "You are here";
+"gameStateLater" = "Waiting";
+"gameStateLook" = "Needs a look";
+"gameStateNext" = "Up next";
+"gameStateNotYet" = "Not started";
 "gameStateOpen" = "Open";
-"gameStateSaid" = "You had this";
-"gameStateSkipped" = "skipped";
+"gameStateSaid" = "Done";
+"gameStateSkipped" = "Skipped";
 "gameStepBuild" = "Build";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Idea";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "How do you want to build it?";
 "gameWorkVisual" = "I use a visual editor";
 "gameWorkWhy" = "You can still switch between these later.";
-"gameWorkYou" = "Ready for you";
+"gameWorkYou" = "Your turn";
 "gameYouPublish" = "You press the publish button. I never do.";
 "handoverQuit" = "Quit";
 "handoverRunBothFolders" = "%2$@ found saved work in two places, in its own folder and in %1$@'s. Open %2$@ with its window once to choose the work it opens, then run this again.";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "A recording is running";
 "shellNav" = "Your studio";
 "shellNavFind" = "Find";
-"shellNavPath" = "Path";
+"shellNavPath" = "Roadmap";
 "shellNavStudio" = "Studio";
 "shellNextKeysHint" = "Esc cancels · another key acts as usual";
 "shellNextKeysLabel" = "Next keys";

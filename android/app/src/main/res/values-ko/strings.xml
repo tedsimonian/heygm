@@ -3057,6 +3057,7 @@
     <string name="gameFilesTitle">그림과 파일</string>
     <string name="gameFilesTooBig">50MB가 넘어서 뺐어요: %1$s. 다른 파일은 그대로 있어요.</string>
     <string name="gameFilesWhere">게임 메모가 있는 곳</string>
+    <string name="gameFirstTitle">첫 번째 버전</string>
     <string name="gameFirstVersionTask">%1$s의 첫 버전</string>
     <string name="gameFirstWait">먼저 그림이 있는 질문 몇 개를 준비해요. 10분쯤 걸릴 수 있어요. 답해 주시면 게임을 만들어요.</string>
     <string name="gameFolderRefused">%1$s은(는) 링크나 파일이라 쓸 수 없어요. 이름을 바꾼 뒤 다시 시도하세요.</string>
@@ -3097,6 +3098,8 @@
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
     <string name="gameGoOn">다음으로: %1$s</string>
     <string name="gameGoOnWith">%1$s 계속하기: %2$s</string>
+    <string name="gameHelpersBusy">도우미들이 작업 중이에요</string>
+    <string name="gameHelpersBusyWhy">자리를 비워도 괜찮아요. 차례가 되면 부를게요.</string>
     <string name="gameHoursFew">1~3시간</string>
     <string name="gameHoursMany">10시간 넘게</string>
     <string name="gameHoursSome">4~10시간</string>
@@ -3121,6 +3124,7 @@
     <string name="gameIdeaName7">야시장</string>
     <string name="gameIdeaName8">조용한 유령</string>
     <string name="gameIdeaName9">걷는 집</string>
+    <string name="gameIdeaTold">내 아이디어</string>
     <string name="gameIdeasMore">아이디어 세 개 더</string>
     <string name="gameIdeasTitle">어떤 것이 궁금한가요?</string>
     <string name="gameKeepGoing">만들던 게임 계속하기</string>
@@ -3145,6 +3149,7 @@
     <string name="gameLiveCrash">오류 고치기</string>
     <string name="gameLiveListen">플레이어 의견 정리하기</string>
     <string name="gameLiveNewPart">새로운 부분 만들기</string>
+    <string name="gameLiveTitle">지금 무엇을 하고 싶나요?</string>
     <string name="gameLiveUpdate">업데이트 만들기</string>
     <string name="gameLiveWhy">출시한 뒤에는 플레이어의 말을 듣고, 고치고, 새로운 것을 더해요. 많은 게임에서 New Game+는 한 번 끝낸 뒤 얻은 것을 그대로 가지고 이어서 하는 거예요.</string>
     <string name="gameLoadFailed">이 게임을 열지 못했어요. 다시 시도하세요.</string>
@@ -3242,6 +3247,7 @@
     <string name="gamePlainUnchecked">게임 자체의 검사가 있으면 그것만 실행했습니다. 바뀐 내용은 도우미가 직접 쓴 말입니다.</string>
     <string name="gamePlanDemo">GM과 데모 준비하기</string>
     <string name="gamePlanGo">계획이 좋아요. 만들기</string>
+    <string name="gamePlanMake">게임 계획 세우기</string>
     <string name="gamePlanTitle">게임 계획이 준비됐나요?</string>
     <string name="gamePlanWhole">GM과 게임 전체 계획하기</string>
     <string name="gamePlanWhy">짧은 목록이면 충분해요. 레벨, 캐릭터, 시간이 모자랄 때 뺄 것을 적어요.</string>
@@ -3321,7 +3327,7 @@
     <string name="gameSafeTitle">플레이어가 오기 전에 무엇이 준비됐나요?</string>
     <string name="gameSafeVersion">플레이어가 버전 번호를 볼 수 있고, 버전마다 파일을 보관함</string>
     <string name="gameSafeWhy">출시한 뒤에는 무엇이 고장 나고 플레이어가 어떻게 생각하는지 알아야 해요. 나중에 넣기는 훨씬 어려워요.</string>
-    <string name="gameSaidWhy">HeyGM에 오기 전에 이미 있었거나 다른 곳에서 해 본 단계예요. 제가 확인하지는 않았어요.</string>
+    <string name="gameSaidWhy">HeyGM에 오기 전에 끝냈거나 다른 곳에서 해 본 것이에요. 저는 확인하지 않았어요.</string>
     <string name="gameSaveFailed">이 답을 저장하지 못했어요. 다시 시도하세요.</string>
     <string name="gameSend">보내기</string>
     <string name="gameSizeLarge">아주 여러 시간</string>
@@ -3352,11 +3358,13 @@
     <string name="gameStartOne">게임 시작하기</string>
     <string name="gameStartWhy">아이디어를 편하게 말해 주세요. 한 줄이면 충분하고 길어도 괜찮아요.</string>
     <string name="gameStateDone">완료</string>
-    <string name="gameStateHere">지금 여기</string>
-    <string name="gameStateLater">나중에</string>
-    <string name="gameStateLook">다시 봐야 함</string>
+    <string name="gameStateHere">현재 위치</string>
+    <string name="gameStateLater">대기 중</string>
+    <string name="gameStateLook">확인 필요</string>
+    <string name="gameStateNext">다음</string>
+    <string name="gameStateNotYet">시작 전</string>
     <string name="gameStateOpen">열려 있음</string>
-    <string name="gameStateSaid">이미 있었어요</string>
+    <string name="gameStateSaid">완료</string>
     <string name="gameStateSkipped">건너뜀</string>
     <string name="gameStepBuild">제작</string>
     <string name="gameStepDemo">데모</string>
@@ -3409,7 +3417,7 @@
     <string name="gameWorkTitle">어떻게 만들고 싶나요?</string>
     <string name="gameWorkVisual">비주얼 편집기를 써요</string>
     <string name="gameWorkWhy">나중에 바꿀 수 있어요.</string>
-    <string name="gameWorkYou">확인할 차례예요</string>
+    <string name="gameWorkYou">내 차례</string>
     <string name="gameYouPublish">출시 버튼은 직접 누르세요. 저는 절대 누르지 않아요.</string>
     <string name="handoverQuit">종료</string>
     <string name="handoverRunBothFolders">%2$s이(가) 두 곳에서 저장된 작업을 찾았어요. 자체 폴더와 %1$s의 폴더예요. %2$s을(를) 창으로 한 번 열어 열 작업을 선택한 다음, 이 명령을 다시 실행하세요.</string>
@@ -10910,7 +10918,7 @@
     <string name="shellMainMessageRecording">녹음 중이에요</string>
     <string name="shellNav">내 스튜디오</string>
     <string name="shellNavFind">찾기</string>
-    <string name="shellNavPath">여정</string>
+    <string name="shellNavPath">로드맵</string>
     <string name="shellNavStudio">스튜디오</string>
     <string name="shellNextKeysHint">Esc로 취소 · 다른 키는 평소대로 동작</string>
     <string name="shellNextKeysLabel">다음 키</string>

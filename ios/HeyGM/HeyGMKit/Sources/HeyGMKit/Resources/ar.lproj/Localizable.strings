@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "صور وملفات";
 "gameFilesTooBig" = "أكبر من 50 ميغابايت، لذلك تركتها: %1$@. ملفاتك الأخرى باقية.";
 "gameFilesWhere" = "مكان ملاحظات لعبتك";
+"gameFirstTitle" = "نسختك الأولى";
 "gameFirstVersionTask" = "النسخة الأولى من %1$@";
 "gameFirstWait" = "أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.";
 "gameFolderRefused" = "لا يمكنني الكتابة في %1$@ لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "يكفي اختيار الأقرب.";
 "gameGoOn" = "الانتقال إلى: %1$@";
 "gameGoOnWith" = "تابع %1$@: %2$@";
+"gameHelpersBusy" = "مساعدوك يعملون";
+"gameHelpersBusyWhy" = "يمكنك المغادرة. سأناديك عندما يحين دورك.";
 "gameHoursFew" = "من ساعة إلى 3 ساعات";
 "gameHoursMany" = "أكثر من 10 ساعات";
 "gameHoursSome" = "من 4 إلى 10 ساعات";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "سوق الليل";
 "gameIdeaName8" = "شبح هادئ";
 "gameIdeaName9" = "البيت الماشي";
+"gameIdeaTold" = "فكرتك";
 "gameIdeasMore" = "ثلاث أفكار أخرى";
 "gameIdeasTitle" = "أيها يثير فضولك؟";
 "gameKeepGoing" = "متابعة لعبة";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "إصلاح عطل";
 "gameLiveListen" = "ترتيب ما يقوله اللاعبون";
 "gameLiveNewPart" = "بناء جزء جديد";
+"gameLiveTitle" = "ماذا تريد أن تفعل الآن؟";
 "gameLiveUpdate" = "إعداد تحديث";
 "gameLiveWhy" = "بعد الإصدار تستمع إلى اللاعبين وتصلح وتضيف المزيد. في ألعاب كثيرة تعني New Game+ أنك أنهيت اللعبة مرة وتواصل اللعب بكل ما كسبته.";
 "gameLoadFailed" = "تعذّر فتح هذه اللعبة. حاول مرة أخرى.";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "لم تُشغَّل إلا فحوص لعبتك نفسها، إن وُجدت. ما تغيّر مكتوب بكلمات المساعد.";
 "gamePlanDemo" = "تجهيز العرض التجريبي مع GM";
 "gamePlanGo" = "الخطة جيدة. ابنها";
+"gamePlanMake" = "ضع خطة للعبتك";
 "gamePlanTitle" = "هل خطة لعبتك جاهزة؟";
 "gamePlanWhole" = "التخطيط للعبة كاملة مع GM";
 "gamePlanWhy" = "تكفي قائمة قصيرة: المراحل والشخصيات وما نحذفه إن ضاق الوقت.";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "ما الجاهز قبل أن يأتي اللاعبون؟";
 "gameSafeVersion" = "يرى اللاعبون رقم الإصدار، وأحتفظ بملفات كل إصدار";
 "gameSafeWhy" = "بعد الإصدار تحتاج إلى معرفة ما يتعطل وما يراه اللاعبون. إضافة ذلك لاحقًا أصعب بكثير.";
-"gameSaidWhy" = "كان هذا لديك قبل HeyGM، أو جرّبته في مكان آخر. لم أتحقق منه.";
+"gameSaidWhy" = "انتهى هذا قبل قدومك إلى HeyGM، أو جُرّب في مكان آخر. لم أتحقق منه.";
 "gameSaveFailed" = "تعذّر حفظ هذه الإجابة. حاول مرة أخرى.";
 "gameSend" = "أرسل";
 "gameSizeLarge" = "ساعات كثيرة";
@@ -3031,12 +3037,14 @@
 "gameStartOne" = "ابدأ لعبة";
 "gameStartWhy" = "أخبرني بفكرتك بكلماتك. يكفي سطر واحد، والنص الطويل مناسب أيضًا.";
 "gameStateDone" = "تم";
-"gameStateHere" = "هنا الآن";
-"gameStateLater" = "لاحقًا";
-"gameStateLook" = "تحتاج إلى مراجعة";
+"gameStateHere" = "أنت هنا";
+"gameStateLater" = "في الانتظار";
+"gameStateLook" = "يحتاج إلى نظرة";
+"gameStateNext" = "التالي";
+"gameStateNotYet" = "لم يبدأ";
 "gameStateOpen" = "مفتوحة";
-"gameStateSaid" = "كان لديك";
-"gameStateSkipped" = "تم تخطيها";
+"gameStateSaid" = "تم";
+"gameStateSkipped" = "تم تخطيه";
 "gameStepBuild" = "البناء";
 "gameStepDemo" = "العرض التجريبي";
 "gameStepIdea" = "الفكرة";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "كيف تريد بناءها؟";
 "gameWorkVisual" = "أستخدم محررًا مرئيًا";
 "gameWorkWhy" = "يمكنك التبديل بينها لاحقًا.";
-"gameWorkYou" = "جاهز لك";
+"gameWorkYou" = "دورك";
 "gameYouPublish" = "أنت من يضغط زر النشر. أنا لا أفعل ذلك أبدًا.";
 "handoverQuit" = "إنهاء";
 "handoverRunBothFolders" = "وجد %2$@ عملًا محفوظًا في مكانين: في مجلده الخاص وفي مجلد %1$@. افتح %2$@ بنافذته مرة واحدة لتختار العمل الذي يفتحه، ثم شغّل هذا الأمر مرة أخرى.";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "يجري تسجيل الآن";
 "shellNav" = "الاستوديو الخاص بك";
 "shellNavFind" = "بحث";
-"shellNavPath" = "المسار";
+"shellNavPath" = "خارطة الطريق";
 "shellNavStudio" = "الاستوديو";
 "shellNextKeysHint" = "Esc للإلغاء · أي مفتاح آخر يعمل كالمعتاد";
 "shellNextKeysLabel" = "المفاتيح التالية";

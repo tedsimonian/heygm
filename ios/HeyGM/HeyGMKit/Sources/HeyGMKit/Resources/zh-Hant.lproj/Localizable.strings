@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "圖片和檔案";
 "gameFilesTooBig" = "超過 50 MB，所以沒有加入：%1$@。其他檔案都還在。";
 "gameFilesWhere" = "遊戲筆記放在哪裡";
+"gameFirstTitle" = "你的第一個版本";
 "gameFirstVersionTask" = "%1$@ 的第一個版本";
 "gameFirstWait" = "我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。";
 "gameFolderRefused" = "我無法寫入 %1$@，因為它是連結或檔案。請重新命名，然後再試一次。";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "選最接近的就行。";
 "gameGoOn" = "前往：%1$@";
 "gameGoOnWith" = "繼續 %1$@：%2$@";
+"gameHelpersBusy" = "你的幫手正在工作";
+"gameHelpersBusyWhy" = "你可以離開。輪到你時我會叫你。";
 "gameHoursFew" = "1 到 3 小時";
 "gameHoursMany" = "超過 10 小時";
 "gameHoursSome" = "4 到 10 小時";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "夜市";
 "gameIdeaName8" = "安靜的幽靈";
 "gameIdeaName9" = "行走的房子";
+"gameIdeaTold" = "你的想法";
 "gameIdeasMore" = "再來三個點子";
 "gameIdeasTitle" = "哪個讓你好奇？";
 "gameKeepGoing" = "繼續做一個遊戲";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "修正當機";
 "gameLiveListen" = "整理玩家的意見";
 "gameLiveNewPart" = "做一個新部分";
+"gameLiveTitle" = "你現在想做什麼？";
 "gameLiveUpdate" = "製作更新";
 "gameLiveWhy" = "發行之後，你傾聽玩家的意見，修正問題，並加入新內容。在很多遊戲裡，New Game+ 指破關一次後，帶著已獲得的一切繼續玩。";
 "gameLoadFailed" = "我無法開啟這個遊戲。請再試一次。";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "只執行了你的遊戲自帶的檢查（如果有）。改動內容是助手自己的說明。";
 "gamePlanDemo" = "和 GM 一起準備試玩版";
 "gamePlanGo" = "計畫不錯。開始做";
+"gamePlanMake" = "為你的遊戲做個計畫";
 "gamePlanTitle" = "遊戲的計畫準備好了嗎？";
 "gamePlanWhole" = "和 GM 一起計畫整個遊戲";
 "gamePlanWhy" = "一份簡短的清單就夠了：關卡、角色，以及時間不夠時先拿掉什麼。";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "玩家來之前，哪些已經準備好了？";
 "gameSafeVersion" = "玩家看得到版本號碼，而且我保留每個版本的檔案";
 "gameSafeWhy" = "發行之後，你需要知道哪裡會出錯、玩家怎麼想。以後再加會難得多。";
-"gameSaidWhy" = "你來 HeyGM 之前就有了，或者在別處試過。我沒有檢查過。";
+"gameSaidWhy" = "這是你來 HeyGM 之前就完成的，或者在別處試過的。我沒有檢查過。";
 "gameSaveFailed" = "我無法儲存這個答案。請再試一次。";
 "gameSend" = "傳送";
 "gameSizeLarge" = "很多小時";
@@ -3031,12 +3037,14 @@
 "gameStartOne" = "開始一個遊戲";
 "gameStartWhy" = "用你自己的話告訴我你的點子。一句話就夠，寫長一點也可以。";
 "gameStateDone" = "已完成";
-"gameStateHere" = "現在在這裡";
-"gameStateLater" = "以後";
-"gameStateLook" = "需要再看看";
+"gameStateHere" = "你在這裡";
+"gameStateLater" = "等待中";
+"gameStateLook" = "需要看看";
+"gameStateNext" = "下一步";
+"gameStateNotYet" = "未開始";
 "gameStateOpen" = "已開啟";
-"gameStateSaid" = "你已經有了";
-"gameStateSkipped" = "已略過";
+"gameStateSaid" = "已完成";
+"gameStateSkipped" = "已跳過";
 "gameStepBuild" = "製作";
 "gameStepDemo" = "試玩版";
 "gameStepIdea" = "點子";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "你想怎麼做它？";
 "gameWorkVisual" = "我用視覺化編輯器";
 "gameWorkWhy" = "以後還可以換。";
-"gameWorkYou" = "等你來看";
+"gameWorkYou" = "輪到你了";
 "gameYouPublish" = "發行按鈕由你來按。我絕不會按。";
 "handoverQuit" = "結束";
 "handoverRunBothFolders" = "%2$@ 在兩個地方找到儲存的工作：它自己的資料夾和 %1$@ 的資料夾。請用視窗開啟一次 %2$@，選擇它要開啟的工作，然後再次執行此指令。";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "正在錄音";
 "shellNav" = "你的工作室";
 "shellNavFind" = "尋找";
-"shellNavPath" = "路線";
+"shellNavPath" = "路線圖";
 "shellNavStudio" = "工作室";
 "shellNextKeysHint" = "Esc 取消 · 按其他鍵則照常運作";
 "shellNextKeysLabel" = "接續按鍵";

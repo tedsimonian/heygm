@@ -2847,6 +2847,7 @@ public enum PhoneMessages {
     public static func `gameFilesTitle`() -> String { PhoneWords.format("gameFilesTitle", []) }
     public static func `gameFilesTooBig`(`names`: String) -> String { PhoneWords.format("gameFilesTooBig", [`names`]) }
     public static func `gameFilesWhere`() -> String { PhoneWords.format("gameFilesWhere", []) }
+    public static func `gameFirstTitle`() -> String { PhoneWords.format("gameFirstTitle", []) }
     public static func `gameFirstVersionTask`(`name`: String) -> String { PhoneWords.format("gameFirstVersionTask", [`name`]) }
     public static func `gameFirstWait`() -> String { PhoneWords.format("gameFirstWait", []) }
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
@@ -2887,6 +2888,8 @@ public enum PhoneMessages {
     public static func `gameGenreWhy`() -> String { PhoneWords.format("gameGenreWhy", []) }
     public static func `gameGoOn`(`step`: String) -> String { PhoneWords.format("gameGoOn", [`step`]) }
     public static func `gameGoOnWith`(`name`: String, `step`: String) -> String { PhoneWords.format("gameGoOnWith", [`name`, `step`]) }
+    public static func `gameHelpersBusy`() -> String { PhoneWords.format("gameHelpersBusy", []) }
+    public static func `gameHelpersBusyWhy`() -> String { PhoneWords.format("gameHelpersBusyWhy", []) }
     public static func `gameHoursFew`() -> String { PhoneWords.format("gameHoursFew", []) }
     public static func `gameHoursMany`() -> String { PhoneWords.format("gameHoursMany", []) }
     public static func `gameHoursSome`() -> String { PhoneWords.format("gameHoursSome", []) }
@@ -2911,6 +2914,7 @@ public enum PhoneMessages {
     public static func `gameIdeaName7`() -> String { PhoneWords.format("gameIdeaName7", []) }
     public static func `gameIdeaName8`() -> String { PhoneWords.format("gameIdeaName8", []) }
     public static func `gameIdeaName9`() -> String { PhoneWords.format("gameIdeaName9", []) }
+    public static func `gameIdeaTold`() -> String { PhoneWords.format("gameIdeaTold", []) }
     public static func `gameIdeasMore`() -> String { PhoneWords.format("gameIdeasMore", []) }
     public static func `gameIdeasTitle`() -> String { PhoneWords.format("gameIdeasTitle", []) }
     public static func `gameKeepGoing`() -> String { PhoneWords.format("gameKeepGoing", []) }
@@ -2935,6 +2939,7 @@ public enum PhoneMessages {
     public static func `gameLiveCrash`() -> String { PhoneWords.format("gameLiveCrash", []) }
     public static func `gameLiveListen`() -> String { PhoneWords.format("gameLiveListen", []) }
     public static func `gameLiveNewPart`() -> String { PhoneWords.format("gameLiveNewPart", []) }
+    public static func `gameLiveTitle`() -> String { PhoneWords.format("gameLiveTitle", []) }
     public static func `gameLiveUpdate`() -> String { PhoneWords.format("gameLiveUpdate", []) }
     public static func `gameLiveWhy`() -> String { PhoneWords.format("gameLiveWhy", []) }
     public static func `gameLoadFailed`() -> String { PhoneWords.format("gameLoadFailed", []) }
@@ -3032,6 +3037,7 @@ public enum PhoneMessages {
     public static func `gamePlainUnchecked`() -> String { PhoneWords.format("gamePlainUnchecked", []) }
     public static func `gamePlanDemo`() -> String { PhoneWords.format("gamePlanDemo", []) }
     public static func `gamePlanGo`() -> String { PhoneWords.format("gamePlanGo", []) }
+    public static func `gamePlanMake`() -> String { PhoneWords.format("gamePlanMake", []) }
     public static func `gamePlanTitle`() -> String { PhoneWords.format("gamePlanTitle", []) }
     public static func `gamePlanWhole`() -> String { PhoneWords.format("gamePlanWhole", []) }
     public static func `gamePlanWhy`() -> String { PhoneWords.format("gamePlanWhy", []) }
@@ -3145,6 +3151,8 @@ public enum PhoneMessages {
     public static func `gameStateHere`() -> String { PhoneWords.format("gameStateHere", []) }
     public static func `gameStateLater`() -> String { PhoneWords.format("gameStateLater", []) }
     public static func `gameStateLook`() -> String { PhoneWords.format("gameStateLook", []) }
+    public static func `gameStateNext`() -> String { PhoneWords.format("gameStateNext", []) }
+    public static func `gameStateNotYet`() -> String { PhoneWords.format("gameStateNotYet", []) }
     public static func `gameStateOpen`() -> String { PhoneWords.format("gameStateOpen", []) }
     public static func `gameStateSaid`() -> String { PhoneWords.format("gameStateSaid", []) }
     public static func `gameStateSkipped`() -> String { PhoneWords.format("gameStateSkipped", []) }
@@ -14083,6 +14091,7 @@ extension PhoneWords {
         "gameFilesTitle": [],
         "gameFilesTooBig": ["names"],
         "gameFilesWhere": [],
+        "gameFirstTitle": [],
         "gameFirstVersionTask": ["name"],
         "gameFirstWait": [],
         "gameFolderRefused": ["path"],
@@ -14123,6 +14132,8 @@ extension PhoneWords {
         "gameGenreWhy": [],
         "gameGoOn": ["step"],
         "gameGoOnWith": ["name", "step"],
+        "gameHelpersBusy": [],
+        "gameHelpersBusyWhy": [],
         "gameHoursFew": [],
         "gameHoursMany": [],
         "gameHoursSome": [],
@@ -14147,6 +14158,7 @@ extension PhoneWords {
         "gameIdeaName7": [],
         "gameIdeaName8": [],
         "gameIdeaName9": [],
+        "gameIdeaTold": [],
         "gameIdeasMore": [],
         "gameIdeasTitle": [],
         "gameKeepGoing": [],
@@ -14171,6 +14183,7 @@ extension PhoneWords {
         "gameLiveCrash": [],
         "gameLiveListen": [],
         "gameLiveNewPart": [],
+        "gameLiveTitle": [],
         "gameLiveUpdate": [],
         "gameLiveWhy": [],
         "gameLoadFailed": [],
@@ -14268,6 +14281,7 @@ extension PhoneWords {
         "gamePlainUnchecked": [],
         "gamePlanDemo": [],
         "gamePlanGo": [],
+        "gamePlanMake": [],
         "gamePlanTitle": [],
         "gamePlanWhole": [],
         "gamePlanWhy": [],
@@ -14381,6 +14395,8 @@ extension PhoneWords {
         "gameStateHere": [],
         "gameStateLater": [],
         "gameStateLook": [],
+        "gameStateNext": [],
+        "gameStateNotYet": [],
         "gameStateOpen": [],
         "gameStateSaid": [],
         "gameStateSkipped": [],

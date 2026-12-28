@@ -1,7 +1,8 @@
 # The path from an idea to a released game
 
 The path leads a person from a first idea to a released game, one question at a time.
-Home is where a first game starts and where a person goes on with one; Path in the top bar opens the path itself, a view of its own over the stage.
+Home is where a first game starts and where a person goes on with one; **Roadmap** in the top bar opens the path itself, a view of its own over the stage.
+People read the word Roadmap; the code and this page say path.
 Escape leaves it, and everything answered so far stays.
 
 The path guides and never gates:
@@ -38,9 +39,24 @@ On Home, one row above the message box names the open game and its step, with **
 ## A step's page
 
 The open game's name stands above everything, with **Change the name**, and **My games** when there is more than one (`GamePath.tsx`).
-The eight steps stand in one row under it (`PathRow.tsx`), and Build and Demo share a frame with the number of the round.
-Below is the page of the step that is open (`StepPage.tsx`): what the step is for, the real work in it, and one yellow button for the next thing.
+Beside each other stand the map of the eight steps and the page of the step that is open.
 
+### The map
+
+The map (`RoadMap.tsx`) draws the steps as cartridges on a circuit board, with a wire that is lit as far as the person has come.
+A dotted way back from Demo to Build carries the number of the round.
+A step says **Done**, **You are here** or **Up next**; the steps after that are only dimmed, and say "Not started" to a screen reader.
+In a window that is narrow or low, and over a question or the decisions, the same steps stand in one strip on top, so the page's choice stays in view.
+When a step ends, the wire and the GM's console move once to the next step; with reduced motion they are there at once.
+
+### The page
+
+The page (`StepPage.tsx`) says what the step is for, and puts what matters now in one box (`Now`): the question, its choices and the one yellow button.
+The box's button stays at the window's lower edge when the box is taller than the window.
+Everything else is in small rows below it.
+What can be pressed is a button with an edge and a word; what only tells something is a flat mark with a picture and a word (`Mark.tsx`).
+
+- While helpers work and nothing waits for the person, the box says that they can leave.
 - The work rows are the game's own tasks from the board (`useGameTasks.ts`), each opened by its button.
   Starting the first version or a small change stays on the page, where its row says how it goes.
   While the first version is made, the row also says that questions with drawings come first and can take 10 minutes.

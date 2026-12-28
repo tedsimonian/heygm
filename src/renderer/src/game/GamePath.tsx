@@ -13,16 +13,16 @@ import {
   useGamePath,
 } from "./gamePathStore";
 import { PART_WORDS } from "./gameWords";
-import { PathRow } from "./PathRow";
 import { Question } from "./Question";
+import { RoadMap } from "./RoadMap";
 import { StartHome } from "./StartHome";
 import { StepPage } from "./StepPage";
 import "./gamePath.css";
 
 /**
  * The path from an idea to a released game (docs/game-path.md): a screen of
- * its own over the stage, with the eight steps in one row and the page of the
- * one that is open. Nothing here is a gate: every step can be skipped, and
+ * its own over the stage, with the eight steps on a map and the page of the
+ * one that is open beside it. Nothing here is a gate: every step can be skipped, and
  * every step opened again. With no game open it is the start of a new one.
  */
 export function GamePath() {
@@ -45,29 +45,36 @@ export function GamePath() {
     heading.current?.focus();
   }, [where]);
   if (!game) return <StartHome />;
+  const onStep = !over && (place.question === null || !isOpenStep(place.step));
   return (
     <div className="fm-game" data-game-path={where}>
       <div className="fm-game-scroll">
         <section className="fm-game-page" aria-live="off">
           <WhichGame game={game} />
-          <PathRow game={game} />
-          {over === "decisions" ? (
-            <>
-              <Decisions heading={heading} />
-              <div className="fm-game-foot">
-                <Button variant="secondary" data-game-decisions="" onClick={closeOver}>
-                  {m.gameBack()}
-                </Button>
-              </div>
-            </>
-          ) : place.question === null || !isOpenStep(place.step) ? (
-            <StepPage key={place.step} step={place.step} game={game} heading={heading} />
-          ) : (
-            <>
-              <PartLine place={place} question={place.question} game={game} />
-              <Question key={where} question={place.question} game={game} heading={heading} />
-            </>
-          )}
+          {/* A question or the decisions need the whole width, so the map is a strip there. */}
+          <div className="fm-road" data-strip={!onStep || undefined}>
+            {/* A new map for each shape, so that it only moves when a step ends. */}
+            <RoadMap key={onStep ? "board" : "strip"} game={game} />
+            <div className="fm-road-desk">
+              {over === "decisions" ? (
+                <>
+                  <Decisions heading={heading} />
+                  <div className="fm-game-foot">
+                    <Button variant="secondary" data-game-decisions="" onClick={closeOver}>
+                      {m.gameBack()}
+                    </Button>
+                  </div>
+                </>
+              ) : place.question === null || !isOpenStep(place.step) ? (
+                <StepPage key={place.step} step={place.step} game={game} heading={heading} />
+              ) : (
+                <>
+                  <PartLine place={place} question={place.question} game={game} />
+                  <Question key={where} question={place.question} game={game} heading={heading} />
+                </>
+              )}
+            </div>
+          </div>
           {error && (
             <p role="alert" className="fm-game-error" data-game-error="">
               {error}
@@ -88,7 +95,7 @@ function WhichGame({ game }: { game: GameView }) {
       <b>{game.journey.name}</b>
       {!onIdea && (
         <Button
-          variant="ghost"
+          variant="secondary"
           size="sm"
           data-game-name-change=""
           onClick={() => openGameStep("idea")}
@@ -97,7 +104,7 @@ function WhichGame({ game }: { game: GameView }) {
         </Button>
       )}
       {games.length > 1 && (
-        <Button variant="ghost" size="sm" data-game-mine="" onClick={startAnother}>
+        <Button variant="secondary" size="sm" data-game-mine="" onClick={startAnother}>
           {m.gameMine()}
         </Button>
       )}

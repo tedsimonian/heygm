@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "Obrazy i pliki";
 "gameFilesTooBig" = "Ponad 50 MB, więc pominięto: %1$@. Pozostałe pliki zostały.";
 "gameFilesWhere" = "Gdzie są notatki o grze";
+"gameFirstTitle" = "Twoja pierwsza wersja";
 "gameFirstVersionTask" = "Pierwsza wersja gry %1$@";
 "gameFirstWait" = "Najpierw rysuję dla ciebie kilka pytań, co może potrwać 10 minut. Po twoich odpowiedziach buduję grę.";
 "gameFolderRefused" = "Nie mogę zapisać w %1$@, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "Wystarczy najbliższa odpowiedź.";
 "gameGoOn" = "Przejdź do: %1$@";
 "gameGoOnWith" = "Wróć do gry %1$@: %2$@";
+"gameHelpersBusy" = "Twoi pomocnicy pracują";
+"gameHelpersBusyWhy" = "Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.";
 "gameHoursFew" = "1 do 3 godzin";
 "gameHoursMany" = "Ponad 10 godzin";
 "gameHoursSome" = "4 do 10 godzin";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "Nocny targ";
 "gameIdeaName8" = "Cichy duch";
 "gameIdeaName9" = "Kroczący dom";
+"gameIdeaTold" = "Twój pomysł";
 "gameIdeasMore" = "Trzy kolejne pomysły";
 "gameIdeasTitle" = "Co cię ciekawi?";
 "gameKeepGoing" = "Wróć do gry";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "Napraw awarię";
 "gameLiveListen" = "Uporządkuj, co mówią gracze";
 "gameLiveNewPart" = "Zbuduj nową część";
+"gameLiveTitle" = "Co chcesz teraz zrobić?";
 "gameLiveUpdate" = "Zrób aktualizację";
 "gameLiveWhy" = "Po wydaniu słuchasz graczy, naprawiasz i dodajesz nowe rzeczy. W wielu grach New Game+ oznacza, że gra jest już raz ukończona i grasz dalej ze wszystkim, co udało ci się zdobyć.";
 "gameLoadFailed" = "Nie udało się otworzyć tej gry. Spróbuj ponownie.";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "Uruchomiono tylko własne testy twojej gry, jeśli je ma. To, co się zmieniło, opisał pomocnik własnymi słowami.";
 "gamePlanDemo" = "Przygotuj demo z GM";
 "gamePlanGo" = "Plan jest dobry. Buduj";
+"gamePlanMake" = "Zrób plan swojej gry";
 "gamePlanTitle" = "Czy plan twojej gry jest gotowy?";
 "gamePlanWhole" = "Zaplanuj całą grę z GM";
 "gamePlanWhy" = "Wystarczy krótka lista: poziomy, postacie i to, co odpadnie, gdy zabraknie czasu.";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "Co jest gotowe, zanim przyjdą gracze?";
 "gameSafeVersion" = "Gracze widzą numer wersji, a ja zachowuję pliki każdej wersji";
 "gameSafeWhy" = "Po wydaniu trzeba wiedzieć, co się psuje i co myślą gracze. Później dużo trudniej to dodać.";
-"gameSaidWhy" = "Było to przed HeyGM albo sprawdzono to gdzie indziej. Nie mam tego potwierdzonego.";
+"gameSaidWhy" = "To było gotowe, zanim zaczęto pracę w HeyGM, albo wypróbowane gdzie indziej. Nie sprawdzałem tego.";
 "gameSaveFailed" = "Nie udało się zapisać tej odpowiedzi. Spróbuj ponownie.";
 "gameSend" = "Wyślij";
 "gameSizeLarge" = "Wiele godzin";
@@ -3030,13 +3036,15 @@
 "gameStartHint" = "Ćma, która nocą nosi listy…";
 "gameStartOne" = "Zacznij grę";
 "gameStartWhy" = "Opowiedz swój pomysł własnymi słowami. Wystarczy jedna linijka, a długi tekst też jest dobry.";
-"gameStateDone" = "gotowe";
-"gameStateHere" = "Tutaj teraz";
-"gameStateLater" = "Później";
-"gameStateLook" = "do przejrzenia";
+"gameStateDone" = "Gotowe";
+"gameStateHere" = "Jesteś tutaj";
+"gameStateLater" = "Czeka";
+"gameStateLook" = "Wymaga uwagi";
+"gameStateNext" = "Następne";
+"gameStateNotYet" = "Nierozpoczęte";
 "gameStateOpen" = "Otwarte";
-"gameStateSaid" = "Już było";
-"gameStateSkipped" = "pominięte";
+"gameStateSaid" = "Gotowe";
+"gameStateSkipped" = "Pominięte";
 "gameStepBuild" = "Budowa";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Pomysł";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "Jak chcesz ją budować?";
 "gameWorkVisual" = "Używam edytora wizualnego";
 "gameWorkWhy" = "Później możesz to jeszcze zmienić.";
-"gameWorkYou" = "Gotowe dla ciebie";
+"gameWorkYou" = "Twoja kolej";
 "gameYouPublish" = "To ty naciskasz przycisk publikacji. Ja nigdy.";
 "handoverQuit" = "Zakończ";
 "handoverRunBothFolders" = "Aplikacja %2$@ znalazła zapisaną pracę w dwóch miejscach: we własnym folderze i w folderze aplikacji %1$@. Otwórz raz aplikację %2$@ z oknem, aby wybrać pracę, którą ma otwierać, a potem uruchom to ponownie.";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "Trwa nagrywanie";
 "shellNav" = "Twoje studio";
 "shellNavFind" = "Znajdź";
-"shellNavPath" = "Droga";
+"shellNavPath" = "Mapa drogi";
 "shellNavStudio" = "Studio";
 "shellNextKeysHint" = "Esc anuluje · inny klawisz działa jak zwykle";
 "shellNextKeysLabel" = "Następne klawisze";

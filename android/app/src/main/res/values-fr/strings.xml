@@ -3269,6 +3269,7 @@
     <string name="gameFilesTitle">Images et fichiers</string>
     <string name="gameFilesTooBig">Plus de 50 Mo, donc non ajouté : %1$s. Vos autres fichiers sont gardés.</string>
     <string name="gameFilesWhere">Où sont les notes de votre jeu</string>
+    <string name="gameFirstTitle">Votre première version</string>
     <string name="gameFirstVersionTask">Première version de %1$s</string>
     <string name="gameFirstWait">D’abord, je dessine quelques questions pour vous, ce qui peut prendre 10 minutes. Après vos réponses, je construis le jeu.</string>
     <string name="gameFolderRefused">Je ne peux pas écrire dans %1$s, car c’est un lien ou un fichier. Renommez-le, puis réessayez.</string>
@@ -3309,6 +3310,8 @@
     <string name="gameGenreWhy">Le plus proche suffit.</string>
     <string name="gameGoOn">Passer à : %1$s</string>
     <string name="gameGoOnWith">Continuer %1$s : %2$s</string>
+    <string name="gameHelpersBusy">Vos assistants travaillent</string>
+    <string name="gameHelpersBusyWhy">Vous pouvez partir. Je vous appelle quand c’est à vous.</string>
     <string name="gameHoursFew">1 à 3 heures</string>
     <string name="gameHoursMany">Plus de 10 heures</string>
     <string name="gameHoursSome">4 à 10 heures</string>
@@ -3333,6 +3336,7 @@
     <string name="gameIdeaName7">Marché de nuit</string>
     <string name="gameIdeaName8">Fantôme discret</string>
     <string name="gameIdeaName9">La maison qui marche</string>
+    <string name="gameIdeaTold">Votre idée</string>
     <string name="gameIdeasMore">Trois autres idées</string>
     <string name="gameIdeasTitle">Lequel vous rend curieux ?</string>
     <string name="gameKeepGoing">Continuer un jeu</string>
@@ -3357,6 +3361,7 @@
     <string name="gameLiveCrash">Corriger un plantage</string>
     <string name="gameLiveListen">Trier ce que disent les joueurs</string>
     <string name="gameLiveNewPart">Construire une nouvelle partie</string>
+    <string name="gameLiveTitle">Que voulez-vous faire maintenant ?</string>
     <string name="gameLiveUpdate">Faire une mise à jour</string>
     <string name="gameLiveWhy">Après la sortie, vous écoutez les joueurs, vous corrigez et vous ajoutez. Dans beaucoup de jeux, New Game+ veut dire qu’on a déjà fini une fois et qu’on repart avec tout ce qu’on a gagné.</string>
     <string name="gameLoadFailed">Je n’ai pas pu ouvrir ce jeu. Veuillez réessayer.</string>
@@ -3454,6 +3459,7 @@
     <string name="gamePlainUnchecked">Seules les vérifications propres à ton jeu ont été faites, s\'il en a. Ce qui a changé est raconté avec les mots de l\'assistant.</string>
     <string name="gamePlanDemo">Préparer la démo avec le GM</string>
     <string name="gamePlanGo">Le plan est bon. Construire</string>
+    <string name="gamePlanMake">Faire un plan pour votre jeu</string>
     <string name="gamePlanTitle">Le plan de votre jeu est-il prêt ?</string>
     <string name="gamePlanWhole">Planifier le jeu entier avec le GM</string>
     <string name="gamePlanWhy">Une courte liste suffit : les niveaux, les personnages et ce qu’on enlève si le temps manque.</string>
@@ -3533,7 +3539,7 @@
     <string name="gameSafeTitle">Qu’est-ce qui est prêt avant l’arrivée des joueurs ?</string>
     <string name="gameSafeVersion">Les joueurs voient le numéro de version, et je garde les fichiers de chaque version</string>
     <string name="gameSafeWhy">Après la sortie, il faut savoir ce qui casse et ce que pensent les joueurs. C’est bien plus difficile à ajouter plus tard.</string>
-    <string name="gameSaidWhy">Vous l’aviez avant HeyGM, ou vous l’avez essayé ailleurs. Je ne l’ai pas vérifié.</string>
+    <string name="gameSaidWhy">Vous l’aviez fini avant de venir sur HeyGM, ou essayé ailleurs. Je ne l’ai pas vérifié.</string>
     <string name="gameSaveFailed">Je n’ai pas pu enregistrer cette réponse. Veuillez réessayer.</string>
     <string name="gameSend">Envoyer</string>
     <string name="gameSizeLarge">De nombreuses heures</string>
@@ -3563,13 +3569,15 @@
     <string name="gameStartHint">Un papillon de nuit qui porte des lettres…</string>
     <string name="gameStartOne">Commencer un jeu</string>
     <string name="gameStartWhy">Racontez-moi votre idée avec vos mots. Une ligne suffit, et un long texte va très bien aussi.</string>
-    <string name="gameStateDone">fait</string>
+    <string name="gameStateDone">Terminé</string>
     <string name="gameStateHere">Vous êtes ici</string>
-    <string name="gameStateLater">Plus tard</string>
-    <string name="gameStateLook">à revoir</string>
+    <string name="gameStateLater">En attente</string>
+    <string name="gameStateLook">À revoir</string>
+    <string name="gameStateNext">À suivre</string>
+    <string name="gameStateNotYet">Pas commencé</string>
     <string name="gameStateOpen">Ouvert</string>
-    <string name="gameStateSaid">Vous l’aviez déjà</string>
-    <string name="gameStateSkipped">passé</string>
+    <string name="gameStateSaid">Terminé</string>
+    <string name="gameStateSkipped">Passé</string>
     <string name="gameStepBuild">Construction</string>
     <string name="gameStepDemo">Démo</string>
     <string name="gameStepIdea">Idée</string>
@@ -3621,7 +3629,7 @@
     <string name="gameWorkTitle">Comment voulez-vous le construire ?</string>
     <string name="gameWorkVisual">J’utilise un éditeur visuel</string>
     <string name="gameWorkWhy">Vous pourrez encore changer plus tard.</string>
-    <string name="gameWorkYou">Prêt pour vous</string>
+    <string name="gameWorkYou">À vous</string>
     <string name="gameYouPublish">C’est vous qui appuyez sur Publier. Moi, jamais.</string>
     <string name="handoverQuit">Quitter</string>
     <string name="handoverRunBothFolders">%2$s a trouvé du travail enregistré à deux endroits : dans son propre dossier et dans celui de %1$s. Ouvrez %2$s une fois avec sa fenêtre pour choisir le travail qu’il ouvre, puis relancez cette commande.</string>
@@ -11568,7 +11576,7 @@
     <string name="shellMainMessageRecording">Un enregistrement est en cours</string>
     <string name="shellNav">Votre studio</string>
     <string name="shellNavFind">Chercher</string>
-    <string name="shellNavPath">Parcours</string>
+    <string name="shellNavPath">Feuille de route</string>
     <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc annule · une autre touche agit comme d’habitude</string>
     <string name="shellNextKeysLabel">Touches suivantes</string>
