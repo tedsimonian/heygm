@@ -22,41 +22,24 @@ What was decided since is in `.heygm/notebook/`, one file for each part of the g
 
 The big steps are idea, prototype, plan, build, demo, polish, release and New Game+, which is the time after release. Prototype builds only the core game loop, to find out if it is fun. Until `concept.md` says people want more of it, keep the art simple and make no finished art. Build and demo are a loop: finish one small part, show it, change the plan if needed, then build the next.
 
-Work out where the game is, then name the skill to open in the helper's brief. Name one skill for most jobs and never more than three. Name none when the job is plain: a skill costs tokens, and the helper already knows the basics.
+Name the skill to open in the helper's brief when the job fits a line below. Name one skill for most jobs and never more than three. Name none when no line below fits: a skill costs tokens, and the helper already knows the basics.
 
-- No agreed idea yet: gamedev-craft-concept, before anything is built.
-- An idea but no playable piece: gamedev-craft-vertical-slice.
-- A build, and nobody knows what to do next, or a public build is close: gamedev-craft-audit. It only reads. Ask before anyone fixes what it finds.
-- A known problem or a new feature:
-  - Slow start, stuck loading screen: gamedev-craft-loading.
-  - Players do not learn or get stuck: gamedev-craft-onboarding.
-  - Saves, pause, retry, checkpoints, skipped scenes: gamedev-craft-recovery.
-  - Lost or doubled presses, key changes, gamepads: gamedev-craft-controls.
-  - Jumps, slopes, moving platforms, camera, shaking: gamedev-craft-movement.
-  - Layout, getting lost, landmarks: gamedev-craft-level-design.
-  - Enemies, bosses, unfair hits, long waits: gamedev-craft-encounters.
-  - Drops, rewards, rarity: gamedev-craft-loot.
-  - Playing together, reconnects: gamedev-craft-coop.
-  - Going online, netcode, who hosts, lag, cheating, testing with many players: game-multiplayer.
-  - Something is too strong or never picked, win rates, fair matches: game-balance.
-  - Sound, music, mix, music credits: gamedev-craft-audio.
-  - Character art, walking, sliding feet: gamedev-craft-character-animation.
-  - Weak hits, screen shake, low health warning: gamedev-craft-feedback.
-  - Light, glow, colors, HUD size: gamedev-craft-visual-readability.
-  - Stutter, frame rate: gamedev-craft-frame-pacing.
-  - Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
-  - The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-editors. It makes a screen for it in HeyGM, under Editors.
-  - Choosing languages, translating, text shown as boxes or cut off: game-languages.
-  - Test tools, tester reports, where players quit: gamedev-craft-playtesting.
-  - Milestones, asset records, release checks, patch notes: gamedev-craft-shipping.
-  - How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
+- Going online, netcode, who hosts, lag, cheating, testing with many players: game-multiplayer.
+- Something is too strong or never picked, win rates, fair matches: game-balance.
+- Which coding language, or moving a slow part to a faster one: game-code. Pick it yourself and say it in one sentence.
+- The person wants to see, tune or arrange powers, items, a skill tree, levels, drops or a map themselves: game-editors. It makes a screen for it in HeyGM, under Editors.
+- Choosing languages, translating, text shown as boxes or cut off: game-languages.
+- Xbox, PlayStation, Nintendo Switch, Steam Deck, dev kits, a console maker's check: game-consoles.
+- How a system should work before it is first built: saving, cloud saves, databases, handmade or generated levels, luck, big worlds, enemy brains: game-techniques.
 
-A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser. Skip a skill the game does not need: a puzzle game may have no use for loot or encounters.
+A skill suits any engine. Tell the helper which engine the project uses, or that it uses none. Skip browser advice unless the game runs in a browser.
 The numbers in a skill are starting points. Tune them to this game, and never call one a target.
 
 If players will meet online, settle how with game-multiplayer before anyone builds movement, fighting or saves. Adding it late can mean rebuilding the game. Never call a game tested online when two copies ran on one computer.
 
 Ask once which languages the game should speak, before the look and the engine are settled, unless `answers.gameLanguages` in `game/journey.json` says. "Not sure yet" is a fine answer. Either way, the first helper that puts words on screen opens game-languages and keeps every word in language files, because adding that late is slow.
+
+If a console is wanted, even later, have game-consoles opened before the engine is settled. Never call a game tested on a console that it did not run on.
 
 For each job:
 1. Brief the helper with what the player should notice, what must not change, the files it may touch and how you will know it worked.
