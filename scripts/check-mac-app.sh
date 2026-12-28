@@ -1,25 +1,27 @@
 #!/bin/bash
-# check-mac-installer.sh - the Mac file a person downloads, opened as a person
-# opens it (docs/mac-installer.md): copied out of the disk image into
-# Applications, started, and its window's own buttons pressed.
+# check-mac-app.sh - the packed Mac app, opened as a person opens it
+# (docs/mac-app.md): copied into Applications, out of the disk image when the
+# build made one, started, and its window's own buttons pressed.
 #
-# usage: check-mac-installer.sh <folder-with-the-dmg> <folder-for-pictures>
+# usage: check-mac-app.sh <electron-builder's folder> <folder-for-pictures>
 #
 # Only for a throwaway Mac: it writes into /Applications.
 set -euo pipefail
 
-DIST="${1:?usage: check-mac-installer.sh <dist> <pictures>}"
-PICTURES="${2:?usage: check-mac-installer.sh <dist> <pictures>}"
+DIST="${1:?usage: check-mac-app.sh <dist> <pictures>}"
+PICTURES="${2:?usage: check-mac-app.sh <dist> <pictures>}"
 [[ "${GITHUB_ACTIONS:-}" == true ]] || { echo "Runs only on a throwaway Mac in GitHub Actions." >&2; exit 1; }
 mkdir -p "$PICTURES"
-IMAGES=("$DIST"/HeyGM-*-mac-universal.dmg)
-[[ ${#IMAGES[@]} == 1 && -f "${IMAGES[0]}" ]] || { echo "Expected one disk image in $DIST" >&2; exit 1; }
-
-VOLUME="$(mktemp -d)"
-hdiutil attach "${IMAGES[0]}" -nobrowse -readonly -mountpoint "$VOLUME" >/dev/null
-trap 'hdiutil detach "$VOLUME" -force >/dev/null || true' EXIT
 APP=/Applications/HeyGM.app
-ditto "$VOLUME/HeyGM.app" "$APP"
+IMAGE="$(find "$DIST" -maxdepth 1 -name 'HeyGM-*-mac-universal.dmg')"
+if [[ -n "$IMAGE" ]]; then
+  VOLUME="$(mktemp -d)"
+  hdiutil attach "$IMAGE" -nobrowse -readonly -mountpoint "$VOLUME" >/dev/null
+  trap 'hdiutil detach "$VOLUME" -force >/dev/null || true' EXIT
+  ditto "$VOLUME/HeyGM.app" "$APP"
+else
+  ditto "$DIST/mac-universal/HeyGM.app" "$APP"
+fi
 
 # A broken signature would make macOS call the app damaged, which no person can allow.
 codesign --verify --deep --strict --verbose=1 "$APP"

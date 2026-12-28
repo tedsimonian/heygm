@@ -1,8 +1,8 @@
-# The Mac app without an Apple developer account (docs/mac-installer.md):
+# The Mac app without an Apple developer account (docs/mac-app.md):
 # electron-builder.yml signs with a paid certificate, and this file signs
 # "ad hoc" instead, with no certificate at all. Apple silicon refuses to run
 # a program with no signature, so the ad hoc one stays; macOS still asks the
-# person to allow the app the first time (docs/mac-installer.md, "Opening it
+# person to allow the app the first time (docs/mac-app.md, "Opening it
 # the first time").
 extends: ./electron-builder.yml
 artifactName: HeyGM-${version}-mac-${arch}.${ext}

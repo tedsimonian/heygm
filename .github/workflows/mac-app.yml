@@ -1,7 +1,8 @@
-name: Mac installer
+name: Mac app
 
-# Builds HeyGM for the Mac on GitHub's own Macs, with no Apple account and no
-# secret (docs/mac-installer.md). It runs a stranger's code on a pull request,
+# Builds and opens HeyGM on GitHub's own Macs, with no Apple account and no
+# secret (docs/mac-app.md). It makes the installer a person downloads only when
+# the owner has set the repository variable MAKE_INSTALLERS to "on". It runs a stranger's code on a pull request,
 # so the rules at the top of checks.yml hold here too.
 on:
   workflow_call:
@@ -12,13 +13,13 @@ on:
         default: ''
   pull_request:
     paths:
-      - .github/workflows/mac-installer.yml
+      - .github/workflows/mac-app.yml
       - electron-builder.yml
       - electron-builder.mac.yml
       - packaging/**
       - scripts/after-pack.mjs
       - scripts/build-tailscale.ts
-      - scripts/check-mac-installer.sh
+      - scripts/check-mac-app.sh
       - scripts/place-mac-app-launcher.mjs
   workflow_dispatch:
     inputs:
@@ -56,13 +57,15 @@ jobs:
       - name: Pack the app
         env:
           VERSION: ${{ inputs.version }}
+          # An app folder to test, or the disk image and its zip.
+          KINDS: ${{ vars.MAKE_INSTALLERS == 'on' && 'dmg zip' || 'dir' }}
         run: |
-          pnpm exec electron-builder --mac --universal --publish never \
+          pnpm exec electron-builder --mac $KINDS --universal --publish never \
             --config electron-builder.mac.yml ${VERSION:+"-c.extraMetadata.version=$VERSION"}
           ls -lh dist
-      # The file a person downloads, opened the way a person opens it.
-      - name: Install from the disk image and open it
-        run: scripts/check-mac-installer.sh dist "$RUNNER_TEMP/mac-check"
+      # Opened the way a person opens it: from the disk image when there is one.
+      - name: Install the app and open it
+        run: scripts/check-mac-app.sh dist "$RUNNER_TEMP/mac-check"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
@@ -70,6 +73,7 @@ jobs:
           path: ${{ runner.temp }}/mac-check
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ vars.MAKE_INSTALLERS == 'on' }}
         with:
           name: mac-installer
           path: |
