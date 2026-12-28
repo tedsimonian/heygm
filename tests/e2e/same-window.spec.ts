@@ -3,6 +3,7 @@ import { hostname } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { COMMAND_IDS, catalogKeys } from "../../src/shared/keyboard";
+import { observeElement } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { setThemeViaSettings } from "./theme";
@@ -230,7 +231,7 @@ for (const theme of ["dark", "light"] as const) {
           await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
         // This tab is a page of its own in a frame, which shows once it has drawn.
         if (name === "Observe")
-          await expect(page.locator("iframe[data-frame-mount][data-frame-drawn]")).toBeVisible();
+          await expect(observeElement(page)).toBeVisible();
         await read(`Settings ${name}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
