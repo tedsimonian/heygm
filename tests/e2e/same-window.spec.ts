@@ -228,6 +228,9 @@ for (const theme of ["dark", "light"] as const) {
         // The ways to reach this computer arrive only once the app has asked the system.
         if (name === "Devices")
           await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
+        // This tab is a page of its own in a frame, which shows once it has drawn.
+        if (name === "Observe")
+          await expect(page.locator("iframe[data-frame-mount][data-frame-drawn]")).toBeVisible();
         await read(`Settings ${name}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
