@@ -556,7 +556,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         },
       },
       words:
-        "The captain pressed Review first on your merge card, and the app started review INF-2701 of your committed version 0123456, newer than fedcba9 on that card; edits you have not committed are not in it. Do not ask the first mate to start a review of this version: its findings and verdict reach you as any review's do. That review is all they asked for: plan and run no live validation for it unless they or a finding ask, and show the merge card again after the pass.",
+        "The captain pressed Review first on your merge card, and the app started review INF-2701 of your committed version 0123456, newer than fedcba9 on that card; edits you have not committed are not in it. Do not ask the first mate to start a review of this version: its findings and verdict reach you as any review's do. That review is all they asked for: plan and run no live validation for it unless they or a finding ask, and after the pass show the merge card again, without story when no commit changed since.",
     },
     {
       name: "the press started no review",

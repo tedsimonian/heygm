@@ -480,6 +480,7 @@ export class MergeCardActions {
   ): Promise<void> {
     const builder = this.core.options.tasks.get(taskId);
     if (!builder || TaskService.isClosed(builder)) return;
+    this.core.options.tasks.delivery.recordChangeEvidence(taskId, { reviewOnly: true });
     try {
       const target = await picked;
       // A picked model that cannot review now starts nothing, and the press is undone saying why.
@@ -576,6 +577,8 @@ export class MergeCardActions {
     const { tasks } = this.core.options;
     const builder = tasks.get(taskId);
     if (!builder) throw new Error("The task no longer exists.");
+    if (builder.delivery?.reviewOnly)
+      tasks.delivery.recordChangeEvidence(taskId, { reviewOnly: false });
     const before = tasks.policiesOf(builder);
     if (before?.rigor.value !== "reviewed") {
       tasks.updateFields(

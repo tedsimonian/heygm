@@ -175,6 +175,15 @@ it("reviews a high-risk change by itself, once, before the captain is asked", as
   await at.done();
 });
 
+it("asks for live proof again once a change sent to one review is rated high", async () => {
+  const at = await finished(HIGH);
+  at.h.tasks.delivery.recordChangeEvidence(at.taskId, { reviewOnly: true });
+  await at.show();
+  expect(at.reviews()).toHaveLength(1);
+  expect(at.h.tasks.get(at.taskId)?.delivery?.reviewOnly).toBe(false);
+  await at.done();
+});
+
 it("keeps a high-risk change that merges on its own from merging before its review", async () => {
   const at = await finished(HIGH, true);
   await at.show();
@@ -225,6 +234,7 @@ it("offers Review first on a medium-risk local change, and none on a low one", a
   await medium.h.supervisor.cardActions.act(card.id, "review-carefully");
   await vi.waitFor(() => expect(medium.reviews()).toHaveLength(1));
   expect(medium.care()).toBe("reviewed");
+  expect(medium.h.tasks.get(medium.taskId)?.delivery?.reviewOnly).toBe(true);
   await medium.done();
 
   const low = await finished(LOW);

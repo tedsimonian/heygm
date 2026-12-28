@@ -14,7 +14,7 @@ import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/tasks";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
-import { sameFilesOf } from "../orchestrator/reviewCarry";
+import { askedValidation, sameFilesOf } from "../orchestrator/reviewCarry";
 import { askReceipt } from "../storage/askStore";
 import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
 import type { TaskEvent } from "../storage/taskEventStore";
@@ -193,7 +193,7 @@ export function taskDetailOf(
     ];
   });
   const proof = liveValidationSummary(
-    record.delivery?.liveValidation,
+    askedValidation(record.delivery),
     record.delivery?.headSha ?? record.delivery?.validationHead,
     Boolean(record.delivery?.prUrl || record.delivery?.changeLabel),
     sameFilesOf(record.delivery),

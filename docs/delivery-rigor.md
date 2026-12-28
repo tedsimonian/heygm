@@ -360,6 +360,8 @@ When the review does not start, the builder's `review-from-card` notice says why
 The care notice carries the Careful section, which has the crewmate commit, report without pushing and wait for that review.
 The press asks for one review and no more, so the notice and the careful-change skill have the crewmate plan and run no live proof after it, unless the captain or a finding asks for one:
 with no scenarios recorded, a pass hands the change straight back to its merge card ("The review").
+The press marks the change (`TaskDelivery.reviewOnly`), so the record every review writes does not read as proof still owed there (`reviewOnlyAsked`, `src/core/orchestrator/reviewCarry.ts`);
+a planned scenario, a run or an asked permission does, and a review the app starts for a high risk clears the mark.
 A high-risk change the app holds by itself still proves itself live after its pass.
 The reviewer's brief adds the merge card the captain read, saved whole beside the builder's source cards (quoted in the brief when the work runs on another computer), with its risk chart as lines.
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
