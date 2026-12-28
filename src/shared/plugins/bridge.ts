@@ -372,6 +372,10 @@ export const frameAnswerSchema = cardAnswerSchema.extend({
 });
 export type FrameAnswer = z.infer<typeof frameAnswerSchema>;
 
+/** What a tab of a long body holds: what to look at, the questions, or the long words. */
+export const framePartSchema = z.enum(["try", "ask", "more"]);
+export type FramePart = z.infer<typeof framePartSchema>;
+
 export const frameAnswersSchema = z.object({
   answered: answerCount,
   of: answerCount,
@@ -384,6 +388,8 @@ export const frameAnswersSchema = z.object({
   answers: z.array(frameAnswerSchema).max(CARD_MAX_ANSWERS),
   /** The pages of a body its host shows one question at a time; absent on every other. */
   pages: z.array(framePageSchema).max(CARD_MAX_ANSWERS).optional(),
+  /** The tabs of a long body and the one that shows (./framePartsScript.ts); absent on every other. */
+  parts: z.object({ all: z.array(framePartSchema).max(3), at: framePartSchema }).optional(),
 });
 /**
  * A reading of the form. The one a footer click asked for (`collect`) also
@@ -941,6 +947,8 @@ export type HostMessage =
     }
   /** Shows one page of the questions, or "all" as a list of answers; `focus` moves the keyboard into it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "page"; page: number | "all"; focus: boolean }
+  /** Shows one tab of a long body (./framePartsScript.ts). */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "part"; part: FramePart }
   /**
    * Another window changed these answers of the card's draft (docs/card-authoring.md,
    * "Unsent picks follow you"): the bridge applies them by name to the body on screen,

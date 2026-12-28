@@ -400,7 +400,7 @@
   "gameReadyLooking": "正在查找...",
   "gameReadyMissing": "我在常见的位置没有找到它。它可能在别的地方。",
   "gameReadyNeeds": "{engine} 需要 {tool}，所以我会找 {tool}。",
-  "gameReadyOther": "我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。",
+  "gameReadyOther": "我还没有这个引擎的指南，所以过程中我会多做检查。你的剧情、美术和声音计划适用于任何引擎。",
   "gameReadyStuck": "我卡住了，帮帮我",
   "gameReadyTeach": "教我怎么安装",
   "gameReadyTitle": "你的电脑上有 {engine} 吗？",

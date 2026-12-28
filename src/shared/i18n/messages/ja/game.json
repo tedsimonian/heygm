@@ -400,7 +400,7 @@
   "gameReadyLooking": "探しています...",
   "gameReadyMissing": "いつもの場所には見つかりませんでした。別の場所にあるかもしれません。",
   "gameReadyNeeds": "{engine} には {tool} が必要なので、{tool} を探します。",
-  "gameReadyOther": "このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。",
+  "gameReadyOther": "このエンジンのガイドはまだないので、進めながらより多く確認します。物語、アート、音の計画はどのエンジンでも使えます。",
   "gameReadyStuck": "うまくいかないので助けて",
   "gameReadyTeach": "インストール方法を見る",
   "gameReadyTitle": "{engine} はコンピューターにありますか？",

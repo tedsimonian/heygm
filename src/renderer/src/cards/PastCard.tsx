@@ -214,9 +214,17 @@ export function PastCardColumn({
             <CardCorner style={{ marginInlineStart: "auto" }} />
           </div>
           {writer && (
-            <div style={{ padding: "var(--space-2) var(--space-4) 0" }}>
+            <details
+              data-past-advanced=""
+              style={{ padding: "var(--space-2) var(--space-4) 0", color: "var(--fg-3)" }}
+            >
+              <summary
+                style={{ fontSize: "var(--text-sm)", cursor: "pointer", width: "fit-content" }}
+              >
+                {m.cardAdvanced()}
+              </summary>
               <ModelChip label={writer} />
-            </div>
+            </details>
           )}
           <div
             data-past-title=""

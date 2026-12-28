@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
@@ -7,8 +8,8 @@ import { intersects, type Rect, within } from "./layout";
 import {
   bodyDrawn,
   cardFactsFrame,
-  inCardBody,
   inFrameTitled,
+  openAdvanced,
   SHOWN_ENTRY,
   stageAtRest,
 } from "./stack";
@@ -19,7 +20,7 @@ import { openWindow } from "./window";
  * it is under After, as many pictures as the change needs (contract v4.69).
  * Each picture is a file the crewmate wrote, verified and kept by the core;
  * this test reads where the person finds each picture, never how the card
- * looks, and that the settle facts stay beside the merge button while the
+ * looks, and that the facts in Advanced information stay whole while the
  * long body scrolls.
  */
 
@@ -34,6 +35,7 @@ const view = (
   caption: string,
   fresh = false,
 ) => ({ picture: { path, alt, width, height }, caption, fresh });
+type View = ReturnType<typeof view>;
 const BEFORE = [
   view("shots/meters-before.png", "The meter row, before", 1200, 420, "The meter row"),
   view("shots/transcript-before.png", "The transcript, before", 1200, 700, "The transcript"),
@@ -51,79 +53,90 @@ const inWindow = (box: Rect, frame: Element): Rect => {
 
 const scroller = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-card-body]`);
 
-test("a completion card's pictures are reachable in order and its facts stay beside the merge button", async () => {
+test("a completion card's pictures are reachable in order and its facts stand beside its merge button", async () => {
   const bridge = fakeBridge(
     await seededHome({ title: TITLE, merge: MERGE, before: BEFORE, after: AFTER }),
   );
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
-  const frame = await bodyDrawn(TITLE);
+  await bodyDrawn(TITLE);
   await stageAtRest();
 
   // Section: two before pictures and three after pictures, one new, are all
   // reachable in order at the smallest window. In document order, each
   // picture sits under the heading it belongs to.
-  const found = await inCardBody(TITLE, () =>
-    [...document.images].map((image) => {
-      let heading = "";
-      for (let node: Element | null = image; node && !heading; node = node.parentElement) {
-        for (let sib = node.previousElementSibling; sib; sib = sib.previousElementSibling) {
-          if (sib.tagName === "H3") {
-            heading = sib.textContent ?? "";
-            break;
+  // The card shows the first picture of how it looks now, and Advanced information the rest.
+  const [first, ...after] = AFTER as [View, ...View[]];
+  const REST = `${m.cardAdvancedMore()} body`;
+  await openAdvanced(bridge, "more");
+  await expect
+    .poll(() => inFrameTitled(REST, () => document.images.length))
+    .toBe(BEFORE.length + after.length);
+  const listed = (frameTitle: string) =>
+    inFrameTitled(frameTitle, () =>
+      [...document.images].map((image) => {
+        let heading = "";
+        for (let node: Element | null = image; node && !heading; node = node.parentElement) {
+          for (let sib = node.previousElementSibling; sib; sib = sib.previousElementSibling) {
+            if (sib.tagName === "H3") {
+              heading = sib.textContent ?? "";
+              break;
+            }
           }
         }
-      }
-      return {
-        alt: image.alt,
-        section: heading,
-        fresh: image.closest("[data-inf-new]") !== null,
-      };
-    }),
-  );
-  expect(found).toEqual([
+        return {
+          alt: image.alt,
+          section: heading,
+          fresh: image.closest("[data-inf-new]") !== null,
+        };
+      }),
+    );
+  expect((await listed(`${TITLE} body`)).map((each) => each.alt)).toEqual([first.picture.alt]);
+  expect(await listed(REST)).toEqual([
     ...BEFORE.map((each) => ({ alt: each.picture.alt, section: "Before", fresh: false })),
-    ...AFTER.map((each) => ({
-      alt: each.picture.alt,
-      section: "After",
-      fresh: each.fresh,
-    })),
+    ...after.map((each) => ({ alt: each.picture.alt, section: "After", fresh: each.fresh })),
   ]);
 
-  // Each one is reachable: scrolled to, it shows inside the card's body,
+  // Each one is reachable: scrolled to, it shows inside what holds it,
   // decoded to the size the crewmate wrote, each below the one before.
-  let previousTop = Number.NEGATIVE_INFINITY;
-  for (const { picture } of [...BEFORE, ...AFTER]) {
-    const read = await inCardBody(
-      TITLE,
-      async (alt) => {
-        const image = [...document.images].find((each) => each.alt === alt);
-        if (!image) throw new Error(`The body drew no picture called ${alt}`);
-        await image.decode();
-        const box = image.getBoundingClientRect();
-        return {
-          size: [image.naturalWidth, image.naturalHeight],
-          box: { x: box.x, y: box.y, width: box.width, height: box.height },
-        };
-      },
-      picture.alt,
-    );
-    expect(read.size, picture.alt).toEqual([picture.width, picture.height]);
-    expect(read.box.width * read.box.height, `${picture.alt} draws`).toBeGreaterThan(0);
-    const outer = scroller();
-    if (!outer) throw new Error("The card drew no body scroller");
-    // Scrolled to: the card's one scroll surface brings the picture into its view.
-    outer.scrollTop += inWindow(read.box, frame).y - outer.getBoundingClientRect().y;
-    await stageAtRest();
-    const box = inWindow(read.box, frame);
-    expect(within(box, frame.getBoundingClientRect()), picture.alt).toEqual([]);
-    expect(intersects(box, outer.getBoundingClientRect()), `${picture.alt} in view`).toBe(true);
-    expect(read.box.y).toBeGreaterThan(previousTop);
-    previousTop = read.box.y;
+  for (const [frameTitle, views, holder] of [
+    [`${TITLE} body`, [first], "[data-card-body]"],
+    [REST, [...BEFORE, ...after], '[data-advanced-shown="more"]'],
+  ] as const) {
+    const outer = document.querySelector<HTMLElement>(`${SHOWN_ENTRY} ${holder}`);
+    const frame = outer?.querySelector("iframe");
+    if (!outer || !frame) throw new Error(`Nothing holds ${frameTitle}`);
+    let previousTop = Number.NEGATIVE_INFINITY;
+    for (const { picture } of views) {
+      const read = await inFrameTitled(
+        frameTitle,
+        async (alt) => {
+          const image = [...document.images].find((each) => each.alt === alt);
+          if (!image) throw new Error(`The body drew no picture called ${alt}`);
+          await image.decode();
+          const box = image.getBoundingClientRect();
+          return {
+            size: [image.naturalWidth, image.naturalHeight],
+            box: { x: box.x, y: box.y, width: box.width, height: box.height },
+          };
+        },
+        picture.alt,
+      );
+      expect(read.size, picture.alt).toEqual([picture.width, picture.height]);
+      expect(read.box.width * read.box.height, `${picture.alt} draws`).toBeGreaterThan(0);
+      // Scrolled to: the one scroll surface around it brings the picture into its view.
+      outer.scrollTop += inWindow(read.box, frame).y - outer.getBoundingClientRect().y;
+      await stageAtRest();
+      const box = inWindow(read.box, frame);
+      expect(within(box, frame.getBoundingClientRect()), picture.alt).toEqual([]);
+      expect(intersects(box, outer.getBoundingClientRect()), `${picture.alt} in view`).toBe(true);
+      expect(read.box.y).toBeGreaterThan(previousTop);
+      previousTop = read.box.y;
+    }
   }
 
-  const marked = await inCardBody(TITLE, () => {
+  const marked = await inFrameTitled(REST, () => {
     const figures = [...document.querySelectorAll("[data-inf-new]")];
     const tag = (el: Element) => {
       const generated = getComputedStyle(el, "::before");
@@ -158,17 +171,20 @@ test("a completion card's pictures are reachable in order and its facts stay bes
   expect(tag?.width ?? 0).toBeGreaterThan(0);
   expect(tag?.height ?? 0).toBeGreaterThan(0);
 
-  // Section: the facts stay in view beside the merge button while the long
-  // body scrolls, in a short window and a tall one.
+  // Section: the facts in Advanced information stay in view while the long
+  // body scrolls, in a short window and a tall one, and so does Merge.
+  await openAdvanced(bridge, "ai");
   for (const size of [SMALLEST_WINDOW, { width: 1280, height: 1100 }]) {
     await page.viewport(size.width, size.height);
     await stageAtRest();
     const outer = scroller();
     if (!outer) throw new Error("The card drew no body scroller");
-    // The body is longer than the card and still scrolls...
-    expect(outer.scrollHeight, `the body scrolls at ${size.width}x${size.height}`).toBeGreaterThan(
-      outer.clientHeight,
-    );
+    // In the short window the body is longer than the card and still scrolls...
+    if (size === SMALLEST_WINDOW)
+      expect(
+        outer.scrollHeight,
+        `the body scrolls at ${size.width}x${size.height}`,
+      ).toBeGreaterThan(outer.clientHeight);
     for (const end of ["top", "bottom"] as const) {
       outer.scrollTop = end === "top" ? 0 : outer.scrollHeight;
       await stageAtRest();

@@ -1,0 +1,10 @@
+{
+  "jobSeePage": "Voir la page web",
+  "jobStepEmpty": "Rien ici pour l’instant.",
+  "jobStepLook": "Tu regardes",
+  "jobStepNow": "maintenant",
+  "jobStepStart": "On démarre",
+  "jobStepWork": "On le fait",
+  "jobTell": "Dire quelque chose à l’assistant",
+  "jobTellNamed": "Dire quelque chose : {helper}"
+}

@@ -1,0 +1,10 @@
+{
+  "jobSeePage": "Показать веб-страницу",
+  "jobStepEmpty": "Здесь пока пусто.",
+  "jobStepLook": "Ты смотришь",
+  "jobStepNow": "сейчас",
+  "jobStepStart": "Начало",
+  "jobStepWork": "Работа",
+  "jobTell": "Сказать помощнику",
+  "jobTellNamed": "Сказать: {helper}"
+}

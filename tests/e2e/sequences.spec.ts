@@ -6,6 +6,7 @@ import { droppedLine, settlingText } from "../../src/core/orchestrator/settleWor
 import { openDatabase } from "../../src/core/storage/db";
 import { DISCARDED_LINE } from "../../src/core/tasks/taskFeed";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { planSkippedText } from "../../src/shared/routingPolicy";
 import type { TaskDetail, TaskView } from "../../src/shared/tasks";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
@@ -22,6 +23,7 @@ import {
   hideRecord,
   nowFrame,
   nowRowGroup,
+  openAdvancedTab,
   openGroup,
   pressRow,
   recordBarButton,
@@ -344,8 +346,9 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
   for (const words of START_FROM_WORDS) expect(brief).not.toContain(words);
 
   await cardShown(page, SEQ_IMPLEMENT_CARD_TITLE);
+  await openAdvancedTab(page, "more");
   await expect(
-    cardBody(page, SEQ_IMPLEMENT_CARD_TITLE).getByRole("heading", { name: "After", exact: true }),
+    cardBody(page, m.cardAdvancedMore()).getByRole("heading", { name: "After", exact: true }),
   ).toBeVisible();
   await page.screenshot({ path: `${evidenceDir}/implementation-started.png` });
 
@@ -516,7 +519,7 @@ test("a single-place change declares its plan skip: one running task, no parent"
   await pressRow(page, implement.key);
   await expect(recordCard(page)).toHaveAttribute("data-task-record", implement.id);
   await expectRecordBody(page);
-  const record = recordCard(page);
+  const record = await openAdvancedTab(page, "asked");
   await record
     .locator('[data-record-section="words"] > summary')
     .evaluate((el) => (el as HTMLElement).click());

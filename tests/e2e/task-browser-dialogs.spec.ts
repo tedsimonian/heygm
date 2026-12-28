@@ -3,7 +3,6 @@ import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { RETURN_CONTROL_LABEL, TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -119,7 +118,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
       await view(page, opened.id)
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: TAKE_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageTake() })
         .click();
       await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
         timeout: 30_000,
@@ -192,7 +191,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await expect(dialog).toHaveAttribute("data-browser-dialog", "confirm");
       await shown
         .locator("[data-browser-chrome]")
-        .getByRole("button", { name: RETURN_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageGive() })
         .click();
       await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
       await expect(dialog).toHaveCount(0);

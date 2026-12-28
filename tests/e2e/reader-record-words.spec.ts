@@ -11,6 +11,7 @@ import {
   expandDock,
   expectRecordSized,
   nowFrame,
+  openAdvancedTab,
   openRecord,
   recordCard,
   recordFrame,
@@ -61,9 +62,12 @@ test("a reader's saved words show on its record without their reader-data marks"
     await expect(pane.locator("[data-record-why]")).toBeVisible();
     await regionShot(pane, picture("reader-followup-info.png"));
     await expect.soft(pane.locator("[data-record-why]")).toHaveText(READER_WORDS.followup.why);
-    await expect.soft(pane.locator("[data-record-goal]")).toHaveText(READER_WORDS.followup.goal);
+    const asked = await openAdvancedTab(page, "asked");
+    await expect.soft(asked.locator("[data-record-goal]")).toHaveText(READER_WORDS.followup.goal);
+    // Why it was filed is the story of its first step.
+    await pane.locator("[data-quest-step] button").first().click();
     await expect
-      .soft(pane.locator('[data-task-fact="now"]'))
+      .soft(pane.locator("[data-quest-story]"))
       .toContainText(`(${reader.key}): ${READER_WORDS.followup.why}`);
     await expect.soft(pane).not.toContainText(READER_MARKS);
     if (evidence)
