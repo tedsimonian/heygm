@@ -1534,3 +1534,11 @@ describe("recommendedAnswers", () => {
     expect(recommendedAnswers(emptyText)).toBeUndefined();
   });
 });
+
+describe("the app's old names", () => {
+  it("sends back a card from either seat that calls the user the captain", () => {
+    const said = note({ body: "<p>The captain asked for it a little quieter.</p>" });
+    expect(lintCrewmateCard(said)).toContain('write "you"');
+    expect(lintFirstmateCard(said, context())).toContain('write "you"');
+  });
+});

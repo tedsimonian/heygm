@@ -29,6 +29,7 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { languageCompletionHeadings } from "../prompts/captainLanguage";
 import type { EmittedCard } from "./cardTool";
+import { oldNameRefusal } from "./personWords";
 
 /**
  * The emit_card boundary lint (contract v1.1; interaction P1 WI-11; one
@@ -1042,7 +1043,7 @@ export function lintFirstmateCard(card: EmittedCard, context: CardLintContext): 
     return crewmateOwesCompletionRefusal(card.taskId);
   }
 
-  return lintCardShape(card);
+  return lintCardShape(card) ?? oldNameRefusal(`${card.title} ${card.body}`);
 }
 
 type PictureDeclaration = {
@@ -1140,7 +1141,7 @@ export function lintCrewmateCard(
   card: ShapedCard,
   options: { rigor?: Rigor; tieredStory?: boolean } = {},
 ): string | undefined {
-  const shapeRefusal = lintCardShape(card);
+  const shapeRefusal = lintCardShape(card) ?? oldNameRefusal(`${card.title} ${card.body}`);
   if (shapeRefusal) return shapeRefusal;
   const untagged = untaggedNewMark(card.body);
   if (untagged) return untaggedNewMarkRefusal(untagged);

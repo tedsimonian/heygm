@@ -1032,6 +1032,7 @@
     <string name="cardBrowserBlockedLocalHeld">حظر HeyGM ‏%1$s، وهو برنامج على حاسوب المتصفح. أعد التحكم، وسيتمكن المساعد من السماح للصفحة بالوصول إليه.</string>
     <string name="cardBrowserBlockedPolicy">حظرت مؤسستك %1$s في متصفحات المهام.</string>
     <string name="cardBrowserBlockedPrivate">حظر HeyGM ‏%1$s، وهو عنوان على شبكة خاصة. لا يصل متصفح المهمة إلى موقع خاص إلا باسمه، بعد أن تسمح بهذا الاسم في الإعدادات.</string>
+    <string name="cardBrowserCannotSeeNamed">لا يرى %1$s هذه الصفحة.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">نسخ عنوان الصفحة</string>
     <string name="cardBrowserCrewmateCannotSee">لا يرى المساعد هذه الصفحة.</string>
@@ -1069,6 +1070,7 @@
     <string name="cardBrowserGoogleRefusedHeld">ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.</string>
     <string name="cardBrowserHandFailed">تعذّر على %1$s تسليم المتصفح الآن.</string>
     <string name="cardBrowserHidePage">إخفاء هذه الصفحة عن المساعد · لصفحة تعرض مفتاحًا أو رمزًا جديدًا</string>
+    <string name="cardBrowserHidePageNamed">إخفاء هذه الصفحة عن %1$s · لصفحة تعرض مفتاحًا أو رمزًا جديدًا</string>
     <string name="cardBrowserHttpUpdate">يحتاج HeyGM على الكمبيوتر الذي يعمل عليه هذا المتصفح إلى تحديث قبل أن يتمكن من فتح موقع عبر http.</string>
     <string name="cardBrowserManage">إدارة</string>
     <string name="cardBrowserMore">المزيد</string>
@@ -2479,6 +2481,7 @@
     <string name="crewmateEmpty">لا توجد أسطر من المحادثة لعرضها بعد.</string>
     <string name="crewmateFailed">تعذّر إكمال دوره:</string>
     <string name="crewmateField">رسالة إلى المساعد</string>
+    <string name="crewmateFieldNamed">رسالة إلى %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">طي</string>
     <string name="crewmateIdle">خامل</string>
@@ -2550,7 +2553,9 @@
         <item quantity="other">الرسالة إلى %2$s محفوظة، لكن %1$s صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">قل للمساعد ما يفعله بعد ذلك</string>
+    <string name="crewmatePlaceholderIdleNamed">قل ما يفعله %1$s بعد ذلك</string>
     <string name="crewmatePlaceholderWorking">قل شيئًا للمساعد؛ يسمعه في خطوته التالية</string>
+    <string name="crewmatePlaceholderWorkingNamed">اكتب شيئًا يسمعه %1$s في الخطوة التالية</string>
     <string name="crewmatePlan">الخطة</string>
     <string name="crewmateProgress">التقدّم</string>
     <string name="crewmateQueued">في قائمة الانتظار</string>
@@ -2558,6 +2563,7 @@
     <string name="crewmateRoutedAgain">لم يعد %1$s في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$s</string>
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى المساعد</string>
+    <string name="crewmateSendsToNamed">إلى %1$s</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
     <string name="crewmateSpentCredits">نفد الاستخدام الإضافي لدى %1$s حتى %2$s</string>
     <string name="crewmateSpentLimit">نفد حد %2$s الخاص بـ %1$s حتى %3$s</string>
@@ -12981,6 +12987,7 @@
     <string name="taskBacklogStartedOnWordsHeld">بدأ GM هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$s». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه GM أو يعيد تشغيله أو ينقله.</string>
     <string name="taskBrowserDriverCaptain">التحكم بيدك</string>
     <string name="taskBrowserDriverCrewmate">المساعد يتحكم فيه</string>
+    <string name="taskBrowserDriverNamed">%1$s يتحكم فيه</string>
     <string name="taskBrowserDriverNobody">لا أحد يتحكم فيه</string>
     <string name="taskBrowserDriverTaking">أنت تتولى التحكم</string>
     <string name="taskBrowserDriverWaiting">متوقف مؤقتًا بانتظار مساعدتك</string>

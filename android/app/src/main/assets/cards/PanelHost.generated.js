@@ -29021,6 +29021,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `HeyGM blocked ${site}, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.`;
   }
+  function cardBrowserCannotSeeNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يرى ${helper} هذه الصفحة.`;
+      case "cs":
+        return `Tuto stránku nevidí ${helper}.`;
+      case "de":
+        return `Der ${helper} sieht diese Seite nicht.`;
+      case "es":
+        return `El ${helper} no ve esta página.`;
+      case "fr":
+        return `Le ${helper} ne voit pas cette page.`;
+      case "ja":
+        return `${helper}にはこのページが見えません。`;
+      case "ko":
+        return `이 페이지는 ${helper}에게 보이지 않아요.`;
+      case "pl":
+        return `Tej strony nie widzi ${helper}.`;
+      case "pt-BR":
+        return `O ${helper} não vê esta página.`;
+      case "ru":
+        return `Эту страницу не видит ${helper}.`;
+      case "vi":
+        return `${helper} không thể thấy trang này.`;
+      case "zh-Hans":
+        return `${helper}看不到此网页。`;
+      case "zh-Hant":
+        return `${helper}看不到這個網頁。`;
+      case "en-XA":
+        return `[Ţĥé ${helper} çáññöţ šéé ţĥîš þáĝé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ cannot see this page.‬`;
+    }
+    return `The ${helper} cannot see this page.`;
+  }
   function cardBrowserControlName(input2) {
     const action = input2.action;
     const holder = input2.holder;
@@ -30030,6 +30066,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Hide this page from the helper · for a page that shows a new key or code‬`;
     }
     return `Hide this page from the helper · for a page that shows a new key or code`;
+  }
+  function cardBrowserHidePageNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء هذه الصفحة عن ${helper} · لصفحة تعرض مفتاحًا أو رمزًا جديدًا`;
+      case "cs":
+        return `Skrýt tuto stránku, ať ji nevidí ${helper} · pro stránku, která ukazuje nový klíč nebo kód`;
+      case "de":
+        return `Diese Seite vor dem ${helper} verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt`;
+      case "es":
+        return `Ocultar esta página al ${helper} · para una página que muestra una clave o un código nuevos`;
+      case "fr":
+        return `Masquer cette page au ${helper} · pour une page qui affiche une nouvelle clé ou un nouveau code`;
+      case "ja":
+        return `このページを${helper}に見せない · 新しいキーやコードが表示されているページ向け`;
+      case "ko":
+        return `${helper}에게 이 페이지 숨기기 · 새 키나 코드가 표시된 페이지용`;
+      case "pl":
+        return `Ukryj tę stronę, żeby nie widział jej ${helper} · dla strony, która pokazuje nowy klucz lub kod`;
+      case "pt-BR":
+        return `Ocultar esta página do ${helper} · para uma página que mostra uma chave ou um código novo`;
+      case "ru":
+        return `Скрыть эту страницу, чтобы её не видел ${helper} · для страницы, где показан новый ключ или код`;
+      case "vi":
+        return `Ẩn trang này với ${helper} · dành cho trang hiển thị khóa hoặc mã mới`;
+      case "zh-Hans":
+        return `对${helper}隐藏此网页 · 适用于显示新密钥或新代码的网页`;
+      case "zh-Hant":
+        return `對${helper}隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁`;
+      case "en-XA":
+        return `[Ĥîðé ţĥîš þáĝé ƒŕöɱ ţĥé ${helper} · ƒöŕ á þáĝé ţĥáţ šĥöŵš á ñéŵ ķéý öŕ çöðé ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hide this page from the ‬${helper}‮ · for a page that shows a new key or code‬`;
+    }
+    return `Hide this page from the ${helper} · for a page that shows a new key or code`;
   }
   function cardBrowserHttpUpdate() {
     switch (currentLanguage()) {
@@ -72632,6 +72704,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Message to the helper`;
   }
+  function crewmateFieldNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسالة إلى ${helper}`;
+      case "cs":
+        return `Zpráva, komu: ${helper}`;
+      case "de":
+        return `Nachricht an den ${helper}`;
+      case "es":
+        return `Mensaje para el ${helper}`;
+      case "fr":
+        return `Message au ${helper}`;
+      case "ja":
+        return `${helper}へのメッセージ`;
+      case "ko":
+        return `${helper}에게 보낼 메시지`;
+      case "pl":
+        return `Wiadomość, do kogo: ${helper}`;
+      case "pt-BR":
+        return `Mensagem ao ${helper}`;
+      case "ru":
+        return `Сообщение, кому: ${helper}`;
+      case "vi":
+        return `Tin nhắn cho ${helper}`;
+      case "zh-Hans":
+        return `发给${helper}的消息`;
+      case "zh-Hant":
+        return `給${helper}的訊息`;
+      case "en-XA":
+        return `[Ṁéššáĝé ţö ţĥé ${helper} ~~~~~]`;
+      case "ar-XB":
+        return `‮Message to the ‬${helper}`;
+    }
+    return `Message to the ${helper}`;
+  }
   function crewmateFirstmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -74875,6 +74983,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tell the helper what to do next`;
   }
+  function crewmatePlaceholderIdleNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قل ما يفعله ${helper} بعد ذلك`;
+      case "cs":
+        return `Napište, co má dělat dál ${helper}`;
+      case "de":
+        return `Sag dem ${helper}, was er als Nächstes tun soll`;
+      case "es":
+        return `Dile al ${helper} qué hacer a continuación`;
+      case "fr":
+        return `Dites au ${helper} quoi faire ensuite`;
+      case "ja":
+        return `${helper}に次の作業を伝える`;
+      case "ko":
+        return `${helper}에게 다음에 할 일을 알려 주세요`;
+      case "pl":
+        return `Napisz, co ma dalej robić ${helper}`;
+      case "pt-BR":
+        return `Diga ao ${helper} o que fazer em seguida`;
+      case "ru":
+        return `Напишите, что дальше делает ${helper}`;
+      case "vi":
+        return `Cho ${helper} biết cần làm gì tiếp theo`;
+      case "zh-Hans":
+        return `告诉${helper}接下来做什么`;
+      case "zh-Hant":
+        return `告訴${helper}接下來要做什麼`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ${helper} ŵĥáţ ţö ðö ñéẋţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the ‬${helper}‮ what to do next‬`;
+    }
+    return `Tell the ${helper} what to do next`;
+  }
   function crewmatePlaceholderWorking() {
     switch (currentLanguage()) {
       case "ar":
@@ -74909,6 +75053,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tell the helper something; it hears it at its next step‬`;
     }
     return `Tell the helper something; it hears it at its next step`;
+  }
+  function crewmatePlaceholderWorkingNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب شيئًا يسمعه ${helper} في الخطوة التالية`;
+      case "cs":
+        return `Napište, co má při dalším kroku slyšet ${helper}`;
+      case "de":
+        return `Sag dem ${helper} etwas für den nächsten Schritt`;
+      case "es":
+        return `Dile algo al ${helper} para el siguiente paso`;
+      case "fr":
+        return `Dites quelque chose au ${helper} pour la prochaine étape`;
+      case "ja":
+        return `${helper}に伝えます。次のステップで届きます`;
+      case "ko":
+        return `${helper}에게 말을 전하세요. 다음 단계에서 들어요`;
+      case "pl":
+        return `Napisz, co w następnym kroku ma usłyszeć ${helper}`;
+      case "pt-BR":
+        return `Diga algo ao ${helper} para o próximo passo`;
+      case "ru":
+        return `Напишите, что на следующем шаге учтёт ${helper}`;
+      case "vi":
+        return `Nhắn gì đó cho ${helper} ở bước tiếp theo`;
+      case "zh-Hans":
+        return `告诉${helper}一些事，下一步时会听到`;
+      case "zh-Hant":
+        return `對${helper}說些話，下一步會聽到`;
+      case "en-XA":
+        return `[Ţéļļ ţĥé ${helper} šöɱéţĥîñĝ ƒöŕ ţĥé ñéẋţ šţéþ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tell the ‬${helper}‮ something for the next step‬`;
+    }
+    return `Tell the ${helper} something for the next step`;
   }
   function crewmatePlan() {
     switch (currentLanguage()) {
@@ -75156,6 +75336,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮to the helper‬`;
     }
     return `to the helper`;
+  }
+  function crewmateSendsToNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلى ${helper}`;
+      case "cs":
+        return `komu: ${helper}`;
+      case "de":
+        return `an den ${helper}`;
+      case "es":
+        return `para el ${helper}`;
+      case "fr":
+        return `au ${helper}`;
+      case "ja":
+        return `${helper}へ`;
+      case "ko":
+        return `${helper}에게`;
+      case "pl":
+        return `do kogo: ${helper}`;
+      case "pt-BR":
+        return `ao ${helper}`;
+      case "ru":
+        return `кому: ${helper}`;
+      case "vi":
+        return `tới ${helper}`;
+      case "zh-Hans":
+        return `发给${helper}`;
+      case "zh-Hant":
+        return `給${helper}`;
+      case "en-XA":
+        return `[ţö ţĥé ${helper} ~~~]`;
+      case "ar-XB":
+        return `‮to the ‬${helper}`;
+    }
+    return `to the ${helper}`;
   }
   function crewmateShowCard() {
     switch (currentLanguage()) {
@@ -358540,6 +358756,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the helper is driving`;
   }
+  function taskBrowserDriverNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${helper} يتحكم فيه`;
+      case "cs":
+        return `ovládá ho ${helper}`;
+      case "de":
+        return `der ${helper} steuert`;
+      case "es":
+        return `el ${helper} lo está manejando`;
+      case "fr":
+        return `le ${helper} pilote`;
+      case "ja":
+        return `${helper}が操作中`;
+      case "ko":
+        return `${helper}님이 조작 중이에요`;
+      case "pl":
+        return `steruje ${helper}`;
+      case "pt-BR":
+        return `o ${helper} está conduzindo`;
+      case "ru":
+        return `управляет ${helper}`;
+      case "vi":
+        return `${helper} đang điều khiển`;
+      case "zh-Hans":
+        return `${helper}正在操作`;
+      case "zh-Hant":
+        return `${helper}正在操作`;
+      case "en-XA":
+        return `[ţĥé ${helper} îš ðŕîṽîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮the ‬${helper}‮ is driving‬`;
+    }
+    return `the ${helper} is driving`;
+  }
   function taskBrowserDriverNobody() {
     switch (currentLanguage()) {
       case "ar":
@@ -385683,6 +385935,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserBlockedLocalHeld,
     cardBrowserBlockedPolicy,
     cardBrowserBlockedPrivate,
+    cardBrowserCannotSeeNamed,
     cardBrowserControlName,
     cardBrowserCopyAddress,
     cardBrowserCrewmateCannotSee,
@@ -385706,6 +385959,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserGoogleRefusedHeld,
     cardBrowserHandFailed,
     cardBrowserHidePage,
+    cardBrowserHidePageNamed,
     cardBrowserHttpUpdate,
     cardBrowserManage,
     cardBrowserMore,
@@ -386780,6 +387034,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateEmpty,
     crewmateFailed,
     crewmateField,
+    crewmateFieldNamed,
     crewmateFirstmate,
     crewmateFold,
     crewmateIdle,
@@ -386837,7 +387092,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmatePictureSmaller,
     crewmatePicturesMissing,
     crewmatePlaceholderIdle,
+    crewmatePlaceholderIdleNamed,
     crewmatePlaceholderWorking,
+    crewmatePlaceholderWorkingNamed,
     crewmatePlan,
     crewmateProgress,
     crewmateQueued,
@@ -386845,6 +387102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateRoutedAgain,
     crewmateRunning,
     crewmateSendsTo,
+    crewmateSendsToNamed,
     crewmateShowCard,
     crewmateSpentCredits,
     crewmateSpentLimit,
@@ -394335,6 +394593,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBacklogStartedOnWordsHeld,
     taskBrowserDriverCaptain,
     taskBrowserDriverCrewmate,
+    taskBrowserDriverNamed,
     taskBrowserDriverNobody,
     taskBrowserDriverTaking,
     taskBrowserDriverWaiting,
@@ -395578,6 +395837,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserBlockedLocalHeld": ["site"],
     "cardBrowserBlockedPolicy": ["site"],
     "cardBrowserBlockedPrivate": ["site"],
+    "cardBrowserCannotSeeNamed": ["helper"],
     "cardBrowserControlName": ["action", "holder"],
     "cardBrowserCopyAddress": [],
     "cardBrowserCrewmateCannotSee": [],
@@ -395601,6 +395861,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserGoogleRefusedHeld": [],
     "cardBrowserHandFailed": ["place"],
     "cardBrowserHidePage": [],
+    "cardBrowserHidePageNamed": ["helper"],
     "cardBrowserHttpUpdate": [],
     "cardBrowserManage": [],
     "cardBrowserMore": [],
@@ -396675,6 +396936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateEmpty": [],
     "crewmateFailed": [],
     "crewmateField": [],
+    "crewmateFieldNamed": ["helper"],
     "crewmateFirstmate": [],
     "crewmateFold": [],
     "crewmateIdle": [],
@@ -396732,7 +396994,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmatePictureSmaller": [],
     "crewmatePicturesMissing": ["count", "crewmate"],
     "crewmatePlaceholderIdle": [],
+    "crewmatePlaceholderIdleNamed": ["helper"],
     "crewmatePlaceholderWorking": [],
+    "crewmatePlaceholderWorkingNamed": ["helper"],
     "crewmatePlan": [],
     "crewmateProgress": [],
     "crewmateQueued": [],
@@ -396740,6 +397004,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateRoutedAgain": ["left", "model"],
     "crewmateRunning": [],
     "crewmateSendsTo": [],
+    "crewmateSendsToNamed": ["helper"],
     "crewmateShowCard": [],
     "crewmateSpentCredits": ["provider", "time"],
     "crewmateSpentLimit": ["limit", "provider", "time"],
@@ -404230,6 +404495,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBacklogStartedOnWordsHeld": ["words"],
     "taskBrowserDriverCaptain": [],
     "taskBrowserDriverCrewmate": [],
+    "taskBrowserDriverNamed": ["helper"],
     "taskBrowserDriverNobody": [],
     "taskBrowserDriverTaking": [],
     "taskBrowserDriverWaiting": [],

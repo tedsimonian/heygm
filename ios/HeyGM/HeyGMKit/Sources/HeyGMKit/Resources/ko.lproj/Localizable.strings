@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM가 브라우저 컴퓨터의 프로그램인 %1$@을(를) 차단했어요. 제어를 돌려주면 도우미가 페이지가 거기에 닿게 할 수 있어요.";
 "cardBrowserBlockedPolicy" = "조직에서 작업 브라우저의 %1$@을(를) 차단했어요.";
 "cardBrowserBlockedPrivate" = "HeyGM가 사설 네트워크의 주소 %1$@을(를) 차단했어요. 작업 브라우저는 사설 사이트에 이름으로만 닿아요. 설정에서 그 이름을 허용하면 돼요.";
+"cardBrowserCannotSeeNamed" = "이 페이지는 %1$@에게 보이지 않아요.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "페이지 주소 복사";
 "cardBrowserCrewmateCannotSee" = "도우미는 이 페이지를 볼 수 없어요.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome을 설치한 뒤 제어를 돌려주세요.";
 "cardBrowserHandFailed" = "%1$@에서 지금 브라우저를 넘겨줄 수 없었어요.";
 "cardBrowserHidePage" = "도우미에게 이 페이지 숨기기 · 새 키나 코드가 표시된 페이지용";
+"cardBrowserHidePageNamed" = "%1$@에게 이 페이지 숨기기 · 새 키나 코드가 표시된 페이지용";
 "cardBrowserHttpUpdate" = "http로 사이트를 열려면 이 브라우저가 실행 중인 컴퓨터의 HeyGM를 업데이트해야 해요.";
 "cardBrowserManage" = "관리";
 "cardBrowserMore" = "더 보기";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "아직 보여 줄 대화 내용이 없어요.";
 "crewmateFailed" = "이번 차례가 실패했어요:";
 "crewmateField" = "도우미에게 보낼 메시지";
+"crewmateFieldNamed" = "%1$@에게 보낼 메시지";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "접기";
 "crewmateIdle" = "쉬는 중";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "크게 보기";
 "crewmatePictureSmaller" = "작게 보기";
 "crewmatePlaceholderIdle" = "도우미에게 다음에 할 일을 알려 주세요";
+"crewmatePlaceholderIdleNamed" = "%1$@에게 다음에 할 일을 알려 주세요";
 "crewmatePlaceholderWorking" = "도우미에게 말을 전하세요. 다음 단계에서 들어요";
+"crewmatePlaceholderWorkingNamed" = "%1$@에게 말을 전하세요. 다음 단계에서 들어요";
 "crewmatePlan" = "계획";
 "crewmateProgress" = "진행 상황";
 "crewmateQueued" = "대기 중";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "%1$@이(가) 설정의 어떤 수준에도 없어서 이 작업은 이제 %2$@을(를) 사용합니다";
 "crewmateRunning" = "실행 중…";
 "crewmateSendsTo" = "도우미에게";
+"crewmateSendsToNamed" = "%1$@에게";
 "crewmateShowCard" = "카드 보기";
 "crewmateSpentCredits" = "%1$@의 추가 사용량을 다 썼고 %2$@에 재설정돼요";
 "crewmateSpentLimit" = "%2$@의 %1$@ 전용 한도를 다 썼고 %3$@에 재설정돼요";
@@ -10316,6 +10322,7 @@
 "taskBacklogStartedOnWordsHeld" = "GM이 사용자님의 말에 따라 이 작업을 백로그에서 다시 시작했어요: “%1$@”. 이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서, GM이 방향을 알려 주거나 다시 시작하거나 옮길 때까지 턴은 멈춰 둔 상태로 있어요.";
 "taskBrowserDriverCaptain" = "사용자님이 조작 중이에요";
 "taskBrowserDriverCrewmate" = "도우미가 조작 중이에요";
+"taskBrowserDriverNamed" = "%1$@님이 조작 중이에요";
 "taskBrowserDriverNobody" = "조작하는 사람이 없어요";
 "taskBrowserDriverTaking" = "사용자님이 넘겨받는 중이에요";
 "taskBrowserDriverWaiting" = "도움을 기다리며 멈춤";

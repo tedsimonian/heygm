@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM 已封鎖 %1$@，它是瀏覽器所在電腦上的程式。交還控制後，助手可以讓頁面連到它。";
 "cardBrowserBlockedPolicy" = "你的組織在任務瀏覽器中封鎖了 %1$@。";
 "cardBrowserBlockedPrivate" = "HeyGM 已封鎖私人網路上的位址 %1$@。任務瀏覽器只能透過名稱連到私人網站，需在設定中允許該名稱。";
+"cardBrowserCannotSeeNamed" = "%1$@看不到這個網頁。";
 "cardBrowserControlName" = "%2$@。%1$@";
 "cardBrowserCopyAddress" = "複製網頁網址";
 "cardBrowserCrewmateCannotSee" = "助手看不到這個網頁。";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。";
 "cardBrowserHandFailed" = "%1$@ 現在無法交出瀏覽器。";
 "cardBrowserHidePage" = "對助手隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁";
+"cardBrowserHidePageNamed" = "對%1$@隱藏這個網頁 · 適用於顯示新金鑰或新代碼的網頁";
 "cardBrowserHttpUpdate" = "執行這個瀏覽器的電腦上的 HeyGM 需要更新，才能透過 http 開啟網站。";
 "cardBrowserManage" = "管理";
 "cardBrowserMore" = "更多";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "還沒有可顯示的對話內容。";
 "crewmateFailed" = "它這一輪失敗了：";
 "crewmateField" = "給助手的訊息";
+"crewmateFieldNamed" = "給%1$@的訊息";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "收合";
 "crewmateIdle" = "閒置";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "放大顯示";
 "crewmatePictureSmaller" = "縮小顯示";
 "crewmatePlaceholderIdle" = "告訴助手接下來要做什麼";
+"crewmatePlaceholderIdleNamed" = "告訴%1$@接下來要做什麼";
 "crewmatePlaceholderWorking" = "對助手說些話；它會在下一步聽到";
+"crewmatePlaceholderWorkingNamed" = "對%1$@說些話，下一步會聽到";
 "crewmatePlan" = "計畫";
 "crewmateProgress" = "進度";
 "crewmateQueued" = "已排入佇列";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "%1$@ 已不在設定中的任何等級裡，所以這個任務現在改用 %2$@";
 "crewmateRunning" = "執行中…";
 "crewmateSendsTo" = "給助手";
+"crewmateSendsToNamed" = "給%1$@";
 "crewmateShowCard" = "顯示卡片";
 "crewmateSpentCredits" = "%1$@ 的額外用量已用完，%2$@ 重設";
 "crewmateSpentLimit" = "%2$@ 為 %1$@ 單設的限額已用完，%3$@ 重設";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "你的 GM 依照你的話從待辦清單重新開始了這個任務：「%1$@」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的 GM 給它指引、重新開始它或移走它。";
 "taskBrowserDriverCaptain" = "你正在操作";
 "taskBrowserDriverCrewmate" = "助手正在操作";
+"taskBrowserDriverNamed" = "%1$@正在操作";
 "taskBrowserDriverNobody" = "沒有人在操作";
 "taskBrowserDriverTaking" = "你正在接手";
 "taskBrowserDriverWaiting" = "已暫停，等你協助";

@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "حظر HeyGM ‏%1$@، وهو برنامج على حاسوب المتصفح. أعد التحكم، وسيتمكن المساعد من السماح للصفحة بالوصول إليه.";
 "cardBrowserBlockedPolicy" = "حظرت مؤسستك %1$@ في متصفحات المهام.";
 "cardBrowserBlockedPrivate" = "حظر HeyGM ‏%1$@، وهو عنوان على شبكة خاصة. لا يصل متصفح المهمة إلى موقع خاص إلا باسمه، بعد أن تسمح بهذا الاسم في الإعدادات.";
+"cardBrowserCannotSeeNamed" = "لا يرى %1$@ هذه الصفحة.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "نسخ عنوان الصفحة";
 "cardBrowserCrewmateCannotSee" = "لا يرى المساعد هذه الصفحة.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.";
 "cardBrowserHandFailed" = "تعذّر على %1$@ تسليم المتصفح الآن.";
 "cardBrowserHidePage" = "إخفاء هذه الصفحة عن المساعد · لصفحة تعرض مفتاحًا أو رمزًا جديدًا";
+"cardBrowserHidePageNamed" = "إخفاء هذه الصفحة عن %1$@ · لصفحة تعرض مفتاحًا أو رمزًا جديدًا";
 "cardBrowserHttpUpdate" = "يحتاج HeyGM على الكمبيوتر الذي يعمل عليه هذا المتصفح إلى تحديث قبل أن يتمكن من فتح موقع عبر http.";
 "cardBrowserManage" = "إدارة";
 "cardBrowserMore" = "المزيد";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "لا توجد أسطر من المحادثة لعرضها بعد.";
 "crewmateFailed" = "تعذّر إكمال دوره:";
 "crewmateField" = "رسالة إلى المساعد";
+"crewmateFieldNamed" = "رسالة إلى %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "طي";
 "crewmateIdle" = "خامل";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "عرض أكبر";
 "crewmatePictureSmaller" = "عرض أصغر";
 "crewmatePlaceholderIdle" = "قل للمساعد ما يفعله بعد ذلك";
+"crewmatePlaceholderIdleNamed" = "قل ما يفعله %1$@ بعد ذلك";
 "crewmatePlaceholderWorking" = "قل شيئًا للمساعد؛ يسمعه في خطوته التالية";
+"crewmatePlaceholderWorkingNamed" = "اكتب شيئًا يسمعه %1$@ في الخطوة التالية";
 "crewmatePlan" = "الخطة";
 "crewmateProgress" = "التقدّم";
 "crewmateQueued" = "في قائمة الانتظار";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "لم يعد %1$@ في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$@";
 "crewmateRunning" = "قيد التشغيل…";
 "crewmateSendsTo" = "إلى المساعد";
+"crewmateSendsToNamed" = "إلى %1$@";
 "crewmateShowCard" = "عرض البطاقة";
 "crewmateSpentCredits" = "نفد الاستخدام الإضافي لدى %1$@ حتى %2$@";
 "crewmateSpentLimit" = "نفد حد %2$@ الخاص بـ %1$@ حتى %3$@";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "بدأ GM هذه المهمة من جديد من المهام المؤجلة بناءً على كلماتك: «%1$@». توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه GM أو يعيد تشغيله أو ينقله.";
 "taskBrowserDriverCaptain" = "التحكم بيدك";
 "taskBrowserDriverCrewmate" = "المساعد يتحكم فيه";
+"taskBrowserDriverNamed" = "%1$@ يتحكم فيه";
 "taskBrowserDriverNobody" = "لا أحد يتحكم فيه";
 "taskBrowserDriverTaking" = "أنت تتولى التحكم";
 "taskBrowserDriverWaiting" = "متوقف مؤقتًا بانتظار مساعدتك";

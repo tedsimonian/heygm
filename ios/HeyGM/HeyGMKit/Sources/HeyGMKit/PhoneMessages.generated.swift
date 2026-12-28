@@ -768,6 +768,7 @@ public enum PhoneMessages {
     public static func `cardBrowserBlockedLocalHeld`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedLocalHeld", [`site`]) }
     public static func `cardBrowserBlockedPolicy`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedPolicy", [`site`]) }
     public static func `cardBrowserBlockedPrivate`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedPrivate", [`site`]) }
+    public static func `cardBrowserCannotSeeNamed`(`helper`: String) -> String { PhoneWords.format("cardBrowserCannotSeeNamed", [`helper`]) }
     public static func `cardBrowserControlName`(`action`: String, `holder`: String) -> String { PhoneWords.format("cardBrowserControlName", [`action`, `holder`]) }
     public static func `cardBrowserCopyAddress`() -> String { PhoneWords.format("cardBrowserCopyAddress", []) }
     public static func `cardBrowserCrewmateCannotSee`() -> String { PhoneWords.format("cardBrowserCrewmateCannotSee", []) }
@@ -791,6 +792,7 @@ public enum PhoneMessages {
     public static func `cardBrowserGoogleRefusedHeld`() -> String { PhoneWords.format("cardBrowserGoogleRefusedHeld", []) }
     public static func `cardBrowserHandFailed`(`place`: String) -> String { PhoneWords.format("cardBrowserHandFailed", [`place`]) }
     public static func `cardBrowserHidePage`() -> String { PhoneWords.format("cardBrowserHidePage", []) }
+    public static func `cardBrowserHidePageNamed`(`helper`: String) -> String { PhoneWords.format("cardBrowserHidePageNamed", [`helper`]) }
     public static func `cardBrowserHttpUpdate`() -> String { PhoneWords.format("cardBrowserHttpUpdate", []) }
     public static func `cardBrowserManage`() -> String { PhoneWords.format("cardBrowserManage", []) }
     public static func `cardBrowserMore`() -> String { PhoneWords.format("cardBrowserMore", []) }
@@ -1865,6 +1867,7 @@ public enum PhoneMessages {
     public static func `crewmateEmpty`() -> String { PhoneWords.format("crewmateEmpty", []) }
     public static func `crewmateFailed`() -> String { PhoneWords.format("crewmateFailed", []) }
     public static func `crewmateField`() -> String { PhoneWords.format("crewmateField", []) }
+    public static func `crewmateFieldNamed`(`helper`: String) -> String { PhoneWords.format("crewmateFieldNamed", [`helper`]) }
     public static func `crewmateFirstmate`() -> String { PhoneWords.format("crewmateFirstmate", []) }
     public static func `crewmateFold`() -> String { PhoneWords.format("crewmateFold", []) }
     public static func `crewmateIdle`() -> String { PhoneWords.format("crewmateIdle", []) }
@@ -1922,7 +1925,9 @@ public enum PhoneMessages {
     public static func `crewmatePictureSmaller`() -> String { PhoneWords.format("crewmatePictureSmaller", []) }
     public static func `crewmatePicturesMissing`(`count`: Int, `crewmate`: String) -> String { PhoneWords.format("crewmatePicturesMissing", [`count`, `crewmate`]) }
     public static func `crewmatePlaceholderIdle`() -> String { PhoneWords.format("crewmatePlaceholderIdle", []) }
+    public static func `crewmatePlaceholderIdleNamed`(`helper`: String) -> String { PhoneWords.format("crewmatePlaceholderIdleNamed", [`helper`]) }
     public static func `crewmatePlaceholderWorking`() -> String { PhoneWords.format("crewmatePlaceholderWorking", []) }
+    public static func `crewmatePlaceholderWorkingNamed`(`helper`: String) -> String { PhoneWords.format("crewmatePlaceholderWorkingNamed", [`helper`]) }
     public static func `crewmatePlan`() -> String { PhoneWords.format("crewmatePlan", []) }
     public static func `crewmateProgress`() -> String { PhoneWords.format("crewmateProgress", []) }
     public static func `crewmateQueued`() -> String { PhoneWords.format("crewmateQueued", []) }
@@ -1930,6 +1935,7 @@ public enum PhoneMessages {
     public static func `crewmateRoutedAgain`(`left`: String, `model`: String) -> String { PhoneWords.format("crewmateRoutedAgain", [`left`, `model`]) }
     public static func `crewmateRunning`() -> String { PhoneWords.format("crewmateRunning", []) }
     public static func `crewmateSendsTo`() -> String { PhoneWords.format("crewmateSendsTo", []) }
+    public static func `crewmateSendsToNamed`(`helper`: String) -> String { PhoneWords.format("crewmateSendsToNamed", [`helper`]) }
     public static func `crewmateShowCard`() -> String { PhoneWords.format("crewmateShowCard", []) }
     public static func `crewmateSpentCredits`(`provider`: String, `time`: String) -> String { PhoneWords.format("crewmateSpentCredits", [`provider`, `time`]) }
     public static func `crewmateSpentLimit`(`limit`: String, `provider`: String, `time`: String) -> String { PhoneWords.format("crewmateSpentLimit", [`limit`, `provider`, `time`]) }
@@ -10652,6 +10658,7 @@ public enum PhoneMessages {
     public static func `taskBacklogStartedOnWordsHeld`(`words`: String) -> String { PhoneWords.format("taskBacklogStartedOnWordsHeld", [`words`]) }
     public static func `taskBrowserDriverCaptain`() -> String { PhoneWords.format("taskBrowserDriverCaptain", []) }
     public static func `taskBrowserDriverCrewmate`() -> String { PhoneWords.format("taskBrowserDriverCrewmate", []) }
+    public static func `taskBrowserDriverNamed`(`helper`: String) -> String { PhoneWords.format("taskBrowserDriverNamed", [`helper`]) }
     public static func `taskBrowserDriverNobody`() -> String { PhoneWords.format("taskBrowserDriverNobody", []) }
     public static func `taskBrowserDriverTaking`() -> String { PhoneWords.format("taskBrowserDriverTaking", []) }
     public static func `taskBrowserDriverWaiting`() -> String { PhoneWords.format("taskBrowserDriverWaiting", []) }
@@ -12078,6 +12085,7 @@ extension PhoneWords {
         "cardBrowserBlockedLocalHeld": ["site"],
         "cardBrowserBlockedPolicy": ["site"],
         "cardBrowserBlockedPrivate": ["site"],
+        "cardBrowserCannotSeeNamed": ["helper"],
         "cardBrowserControlName": ["action", "holder"],
         "cardBrowserCopyAddress": [],
         "cardBrowserCrewmateCannotSee": [],
@@ -12101,6 +12109,7 @@ extension PhoneWords {
         "cardBrowserGoogleRefusedHeld": [],
         "cardBrowserHandFailed": ["place"],
         "cardBrowserHidePage": [],
+        "cardBrowserHidePageNamed": ["helper"],
         "cardBrowserHttpUpdate": [],
         "cardBrowserManage": [],
         "cardBrowserMore": [],
@@ -13175,6 +13184,7 @@ extension PhoneWords {
         "crewmateEmpty": [],
         "crewmateFailed": [],
         "crewmateField": [],
+        "crewmateFieldNamed": ["helper"],
         "crewmateFirstmate": [],
         "crewmateFold": [],
         "crewmateIdle": [],
@@ -13232,7 +13242,9 @@ extension PhoneWords {
         "crewmatePictureSmaller": [],
         "crewmatePicturesMissing": ["count", "crewmate"],
         "crewmatePlaceholderIdle": [],
+        "crewmatePlaceholderIdleNamed": ["helper"],
         "crewmatePlaceholderWorking": [],
+        "crewmatePlaceholderWorkingNamed": ["helper"],
         "crewmatePlan": [],
         "crewmateProgress": [],
         "crewmateQueued": [],
@@ -13240,6 +13252,7 @@ extension PhoneWords {
         "crewmateRoutedAgain": ["left", "model"],
         "crewmateRunning": [],
         "crewmateSendsTo": [],
+        "crewmateSendsToNamed": ["helper"],
         "crewmateShowCard": [],
         "crewmateSpentCredits": ["provider", "time"],
         "crewmateSpentLimit": ["limit", "provider", "time"],
@@ -21962,6 +21975,7 @@ extension PhoneWords {
         "taskBacklogStartedOnWordsHeld": ["words"],
         "taskBrowserDriverCaptain": [],
         "taskBrowserDriverCrewmate": [],
+        "taskBrowserDriverNamed": ["helper"],
         "taskBrowserDriverNobody": [],
         "taskBrowserDriverTaking": [],
         "taskBrowserDriverWaiting": [],

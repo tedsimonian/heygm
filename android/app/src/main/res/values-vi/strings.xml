@@ -842,6 +842,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM đã chặn %1$s, một chương trình trên máy tính chạy trình duyệt. Hãy trả lại quyền điều khiển để trợ thủ cho phép trang truy cập vào đó.</string>
     <string name="cardBrowserBlockedPolicy">Tổ chức của bạn đã chặn %1$s trong trình duyệt tác vụ.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM đã chặn %1$s, một địa chỉ trong mạng riêng tư. Trình duyệt tác vụ chỉ mở trang riêng tư theo tên, sau khi bạn cho phép tên đó trong Cài đặt.</string>
+    <string name="cardBrowserCannotSeeNamed">%1$s không thể thấy trang này.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Sao chép địa chỉ trang</string>
     <string name="cardBrowserCrewmateCannotSee">Trợ thủ không thể thấy trang này.</string>
@@ -869,6 +870,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.</string>
     <string name="cardBrowserHandFailed">%1$s không thể bàn giao trình duyệt ngay lúc này.</string>
     <string name="cardBrowserHidePage">Ẩn trang này với trợ thủ · dành cho trang hiển thị khóa hoặc mã mới</string>
+    <string name="cardBrowserHidePageNamed">Ẩn trang này với %1$s · dành cho trang hiển thị khóa hoặc mã mới</string>
     <string name="cardBrowserHttpUpdate">HeyGM trên máy tính chạy trình duyệt này cần được cập nhật trước khi có thể mở trang qua http.</string>
     <string name="cardBrowserManage">Quản lý</string>
     <string name="cardBrowserMore">Thêm</string>
@@ -2039,6 +2041,7 @@
     <string name="crewmateEmpty">Chưa có dòng cuộc trò chuyện nào để hiển thị.</string>
     <string name="crewmateFailed">Lượt của nó không thành công:</string>
     <string name="crewmateField">Tin nhắn cho trợ thủ</string>
+    <string name="crewmateFieldNamed">Tin nhắn cho %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">thu gọn</string>
     <string name="crewmateIdle">Đang nghỉ</string>
@@ -2100,7 +2103,9 @@
         <item quantity="other">Tin nhắn gửi %2$s đã được giữ lại, nhưng %1$s ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Cho trợ thủ biết cần làm gì tiếp theo</string>
+    <string name="crewmatePlaceholderIdleNamed">Cho %1$s biết cần làm gì tiếp theo</string>
     <string name="crewmatePlaceholderWorking">Nhắn gì đó cho trợ thủ; nó sẽ đọc ở bước tiếp theo</string>
+    <string name="crewmatePlaceholderWorkingNamed">Nhắn gì đó cho %1$s ở bước tiếp theo</string>
     <string name="crewmatePlan">Kế hoạch</string>
     <string name="crewmateProgress">Tiến độ</string>
     <string name="crewmateQueued">đang xếp hàng</string>
@@ -2108,6 +2113,7 @@
     <string name="crewmateRoutedAgain">%1$s không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$s</string>
     <string name="crewmateRunning">đang chạy…</string>
     <string name="crewmateSendsTo">tới trợ thủ</string>
+    <string name="crewmateSendsToNamed">tới %1$s</string>
     <string name="crewmateShowCard">Hiện thẻ</string>
     <string name="crewmateSpentCredits">mức dùng thêm của %1$s đã hết cho đến %2$s</string>
     <string name="crewmateSpentLimit">giới hạn riêng của %2$s cho %1$s đã hết cho đến %3$s</string>
@@ -11316,6 +11322,7 @@
     <string name="taskBacklogStartedOnWordsHeld">GM của bạn đã bắt đầu lại tác vụ này từ Kho chờ theo lời bạn: “%1$s”. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi GM của bạn định hướng, khởi động lại hoặc chuyển nó.</string>
     <string name="taskBrowserDriverCaptain">bạn đang điều khiển</string>
     <string name="taskBrowserDriverCrewmate">trợ thủ đang điều khiển</string>
+    <string name="taskBrowserDriverNamed">%1$s đang điều khiển</string>
     <string name="taskBrowserDriverNobody">không ai đang điều khiển</string>
     <string name="taskBrowserDriverTaking">bạn đang tiếp quản</string>
     <string name="taskBrowserDriverWaiting">đang tạm dừng chờ bạn giúp</string>

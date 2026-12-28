@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM が %1$@ をブロックしました。ブラウザーのコンピューター上のプログラムです。操作を返すと、ヘルパーがページからそこへ届くようにできます。";
 "cardBrowserBlockedPolicy" = "組織がタスクのブラウザーで %1$@ をブロックしました。";
 "cardBrowserBlockedPrivate" = "HeyGM がプライベートネットワーク上のアドレス %1$@ をブロックしました。タスクのブラウザーは、プライベートなサイトに名前でだけ届きます。その名前を設定で許可してください。";
+"cardBrowserCannotSeeNamed" = "%1$@にはこのページが見えません。";
 "cardBrowserControlName" = "%2$@。%1$@";
 "cardBrowserCopyAddress" = "ページのアドレスをコピー";
 "cardBrowserCrewmateCannotSee" = "ヘルパーにはこのページが見えません。";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。";
 "cardBrowserHandFailed" = "%1$@ は今、ブラウザを引き渡せませんでした。";
 "cardBrowserHidePage" = "このページをヘルパーに見せない · 新しいキーやコードが表示されているページ向け";
+"cardBrowserHidePageNamed" = "このページを%1$@に見せない · 新しいキーやコードが表示されているページ向け";
 "cardBrowserHttpUpdate" = "http でサイトを開くには、このブラウザが動いているコンピュータの HeyGM をアップデートする必要があります。";
 "cardBrowserManage" = "管理";
 "cardBrowserMore" = "その他";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "表示できる会話の行はまだありません。";
 "crewmateFailed" = "ターンが失敗しました：";
 "crewmateField" = "ヘルパーへのメッセージ";
+"crewmateFieldNamed" = "%1$@へのメッセージ";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "たたむ";
 "crewmateIdle" = "待機中";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "拡大";
 "crewmatePictureSmaller" = "縮小";
 "crewmatePlaceholderIdle" = "ヘルパーに次の作業を伝える";
+"crewmatePlaceholderIdleNamed" = "%1$@に次の作業を伝える";
 "crewmatePlaceholderWorking" = "ヘルパーに伝えます。次のステップで届きます";
+"crewmatePlaceholderWorkingNamed" = "%1$@に伝えます。次のステップで届きます";
 "crewmatePlan" = "プラン";
 "crewmateProgress" = "進捗";
 "crewmateQueued" = "待機中";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "%1$@ は設定のどのレベルにもなくなったため、このタスクは今後 %2$@ を使います";
 "crewmateRunning" = "実行中…";
 "crewmateSendsTo" = "ヘルパーへ";
+"crewmateSendsToNamed" = "%1$@へ";
 "crewmateShowCard" = "カードを表示";
 "crewmateSpentCredits" = "%1$@ の追加使用量は %2$@ まで使い切られています";
 "crewmateSpentLimit" = "%2$@ の %1$@ 専用の上限は %3$@ まで使い切られています";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "GMがあなたの言葉を受けてこのタスクをバックログから再開しました:「%1$@」。このタスクのターン中にアプリが予期せず2回停止したため、GMが指示を送るか、再開するか、移すまでターンは保留のままです。";
 "taskBrowserDriverCaptain" = "あなたが操作中";
 "taskBrowserDriverCrewmate" = "ヘルパーが操作中";
+"taskBrowserDriverNamed" = "%1$@が操作中";
 "taskBrowserDriverNobody" = "誰も操作していません";
 "taskBrowserDriverTaking" = "操作を引き継いでいます";
 "taskBrowserDriverWaiting" = "あなたの手助け待ちで一時停止中";

@@ -956,6 +956,7 @@
     <string name="cardBrowserBlockedLocalHeld">Aplikace HeyGM zablokovala adresu %1$s: je to program na počítači s prohlížečem. Vraťte ovládání a pomocník pak stránce může povolit přístup k němu.</string>
     <string name="cardBrowserBlockedPolicy">Vaše organizace zablokovala web %1$s v prohlížečích úkolů.</string>
     <string name="cardBrowserBlockedPrivate">Aplikace HeyGM zablokovala adresu %1$s, protože je v soukromé síti. Prohlížeč úkolu se na soukromý web dostane jen přes jeho název, a to až když tento název povolíte v Nastavení.</string>
+    <string name="cardBrowserCannotSeeNamed">Tuto stránku nevidí %1$s.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Kopírovat adresu stránky</string>
     <string name="cardBrowserCrewmateCannotSee">Pomocník tuto stránku nevidí.</string>
@@ -989,6 +990,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google nepovoluje přihlášení v prohlížečích zabudovaných do aplikací. Nainstalujte Google Chrome na počítač s prohlížečem a pak vraťte ovládání.</string>
     <string name="cardBrowserHandFailed">%1$s teď nemohl předat prohlížeč.</string>
     <string name="cardBrowserHidePage">Skrýt tuto stránku před pomocníkem · pro stránku, která ukazuje nový klíč nebo kód</string>
+    <string name="cardBrowserHidePageNamed">Skrýt tuto stránku, ať ji nevidí %1$s · pro stránku, která ukazuje nový klíč nebo kód</string>
     <string name="cardBrowserHttpUpdate">Aplikaci HeyGM na počítači, na kterém tento prohlížeč běží, je potřeba aktualizovat, než bude moct otevřít web přes http.</string>
     <string name="cardBrowserManage">Spravovat</string>
     <string name="cardBrowserMore">Další</string>
@@ -2303,6 +2305,7 @@
     <string name="crewmateEmpty">Zatím tu nejsou žádné řádky konverzace.</string>
     <string name="crewmateFailed">Jeho kolo selhalo:</string>
     <string name="crewmateField">Zpráva pro pomocníka</string>
+    <string name="crewmateFieldNamed">Zpráva, komu: %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">sbalit</string>
     <string name="crewmateIdle">Nečinný</string>
@@ -2370,7 +2373,9 @@
         <item quantity="other">Zpráva pro pomocníka %2$s je uložená, ale %1$s obrázků nad rámec prvních čtyř se nedostalo do jeho složky. Pokud jsou potřeba, pošlete je znovu.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Napište pomocníkovi, co má udělat dál</string>
+    <string name="crewmatePlaceholderIdleNamed">Napište, co má dělat dál %1$s</string>
     <string name="crewmatePlaceholderWorking">Napište pomocníkovi cokoli; uslyší to při svém dalším kroku</string>
+    <string name="crewmatePlaceholderWorkingNamed">Napište, co má při dalším kroku slyšet %1$s</string>
     <string name="crewmatePlan">Plán</string>
     <string name="crewmateProgress">Průběh</string>
     <string name="crewmateQueued">ve frontě</string>
@@ -2378,6 +2383,7 @@
     <string name="crewmateRoutedAgain">Model %1$s už v Nastavení není na žádné úrovni, takže tento úkol teď používá model %2$s</string>
     <string name="crewmateRunning">běží…</string>
     <string name="crewmateSendsTo">pomocníkovi</string>
+    <string name="crewmateSendsToNamed">komu: %1$s</string>
     <string name="crewmateShowCard">Zobrazit kartu</string>
     <string name="crewmateSpentCredits">využití navíc u poskytovatele %1$s je vyčerpané do %2$s</string>
     <string name="crewmateSpentLimit">vlastní limit poskytovatele %2$s pro %1$s je vyčerpaný do %3$s</string>
@@ -12315,6 +12321,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Váš GM tento úkol na základě vašich slov znovu spustil z backlogu: „%1$s“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš GM nenasměruje, nespustí znovu nebo nepřesune.</string>
     <string name="taskBrowserDriverCaptain">ovládáte ho vy</string>
     <string name="taskBrowserDriverCrewmate">ovládá ho pomocník</string>
+    <string name="taskBrowserDriverNamed">ovládá ho %1$s</string>
     <string name="taskBrowserDriverNobody">nikdo ho neovládá</string>
     <string name="taskBrowserDriverTaking">přebíráte ovládání</string>
     <string name="taskBrowserDriverWaiting">pozastaven, čeká na vaši pomoc</string>

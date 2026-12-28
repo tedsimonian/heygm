@@ -842,6 +842,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM が %1$s をブロックしました。ブラウザーのコンピューター上のプログラムです。操作を返すと、ヘルパーがページからそこへ届くようにできます。</string>
     <string name="cardBrowserBlockedPolicy">組織がタスクのブラウザーで %1$s をブロックしました。</string>
     <string name="cardBrowserBlockedPrivate">HeyGM がプライベートネットワーク上のアドレス %1$s をブロックしました。タスクのブラウザーは、プライベートなサイトに名前でだけ届きます。その名前を設定で許可してください。</string>
+    <string name="cardBrowserCannotSeeNamed">%1$sにはこのページが見えません。</string>
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">ページのアドレスをコピー</string>
     <string name="cardBrowserCrewmateCannotSee">ヘルパーにはこのページが見えません。</string>
@@ -869,6 +870,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。</string>
     <string name="cardBrowserHandFailed">%1$s は今、ブラウザを引き渡せませんでした。</string>
     <string name="cardBrowserHidePage">このページをヘルパーに見せない · 新しいキーやコードが表示されているページ向け</string>
+    <string name="cardBrowserHidePageNamed">このページを%1$sに見せない · 新しいキーやコードが表示されているページ向け</string>
     <string name="cardBrowserHttpUpdate">http でサイトを開くには、このブラウザが動いているコンピュータの HeyGM をアップデートする必要があります。</string>
     <string name="cardBrowserManage">管理</string>
     <string name="cardBrowserMore">その他</string>
@@ -2039,6 +2041,7 @@
     <string name="crewmateEmpty">表示できる会話の行はまだありません。</string>
     <string name="crewmateFailed">ターンが失敗しました：</string>
     <string name="crewmateField">ヘルパーへのメッセージ</string>
+    <string name="crewmateFieldNamed">%1$sへのメッセージ</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">たたむ</string>
     <string name="crewmateIdle">待機中</string>
@@ -2100,7 +2103,9 @@
         <item quantity="other">%2$s へのメッセージは保存されましたが、最初の4枚より後の画像のうち %1$s 枚がフォルダに届きませんでした。必要なら送り直してください。</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">ヘルパーに次の作業を伝える</string>
+    <string name="crewmatePlaceholderIdleNamed">%1$sに次の作業を伝える</string>
     <string name="crewmatePlaceholderWorking">ヘルパーに伝えます。次のステップで届きます</string>
+    <string name="crewmatePlaceholderWorkingNamed">%1$sに伝えます。次のステップで届きます</string>
     <string name="crewmatePlan">プラン</string>
     <string name="crewmateProgress">進捗</string>
     <string name="crewmateQueued">待機中</string>
@@ -2108,6 +2113,7 @@
     <string name="crewmateRoutedAgain">%1$s は設定のどのレベルにもなくなったため、このタスクは今後 %2$s を使います</string>
     <string name="crewmateRunning">実行中…</string>
     <string name="crewmateSendsTo">ヘルパーへ</string>
+    <string name="crewmateSendsToNamed">%1$sへ</string>
     <string name="crewmateShowCard">カードを表示</string>
     <string name="crewmateSpentCredits">%1$s の追加使用量は %2$s まで使い切られています</string>
     <string name="crewmateSpentLimit">%2$s の %1$s 専用の上限は %3$s まで使い切られています</string>
@@ -11316,6 +11322,7 @@
     <string name="taskBacklogStartedOnWordsHeld">GMがあなたの言葉を受けてこのタスクをバックログから再開しました:「%1$s」。このタスクのターン中にアプリが予期せず2回停止したため、GMが指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskBrowserDriverCaptain">あなたが操作中</string>
     <string name="taskBrowserDriverCrewmate">ヘルパーが操作中</string>
+    <string name="taskBrowserDriverNamed">%1$sが操作中</string>
     <string name="taskBrowserDriverNobody">誰も操作していません</string>
     <string name="taskBrowserDriverTaking">操作を引き継いでいます</string>
     <string name="taskBrowserDriverWaiting">あなたの手助け待ちで一時停止中</string>

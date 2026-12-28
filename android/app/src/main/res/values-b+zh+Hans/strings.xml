@@ -842,6 +842,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM 已阻止 %1$s，它是浏览器所在电脑上的一个程序。交还控制后，助手可以让页面访问它。</string>
     <string name="cardBrowserBlockedPolicy">你的组织在任务浏览器中阻止了 %1$s。</string>
     <string name="cardBrowserBlockedPrivate">HeyGM 已阻止私有网络上的地址 %1$s。任务浏览器只能通过名称访问私有站点，需在设置中允许该名称。</string>
+    <string name="cardBrowserCannotSeeNamed">%1$s看不到此网页。</string>
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">复制网页地址</string>
     <string name="cardBrowserCrewmateCannotSee">助手看不到此网页。</string>
@@ -869,6 +870,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google 拒绝在内置于应用的浏览器中登录。请在浏览器所在电脑上安装 Google Chrome，然后交还控制。</string>
     <string name="cardBrowserHandFailed">%1$s 暂时无法交出浏览器。</string>
     <string name="cardBrowserHidePage">对助手隐藏此网页 · 适用于显示新密钥或新代码的网页</string>
+    <string name="cardBrowserHidePageNamed">对%1$s隐藏此网页 · 适用于显示新密钥或新代码的网页</string>
     <string name="cardBrowserHttpUpdate">运行这个浏览器的电脑上的 HeyGM 需要更新，才能通过 http 打开网站。</string>
     <string name="cardBrowserManage">管理</string>
     <string name="cardBrowserMore">更多</string>
@@ -2039,6 +2041,7 @@
     <string name="crewmateEmpty">暂无可显示的对话内容。</string>
     <string name="crewmateFailed">它的这一轮失败了：</string>
     <string name="crewmateField">发给助手的消息</string>
+    <string name="crewmateFieldNamed">发给%1$s的消息</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">收起</string>
     <string name="crewmateIdle">空闲</string>
@@ -2100,7 +2103,9 @@
         <item quantity="other">发给 %2$s 的消息已保存，但前四张之后有 %1$s 张图片没有到达它的文件夹。如有需要，请重新发送。</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">告诉助手接下来做什么</string>
+    <string name="crewmatePlaceholderIdleNamed">告诉%1$s接下来做什么</string>
     <string name="crewmatePlaceholderWorking">告诉助手一些事；它会在下一步时听到</string>
+    <string name="crewmatePlaceholderWorkingNamed">告诉%1$s一些事，下一步时会听到</string>
     <string name="crewmatePlan">计划</string>
     <string name="crewmateProgress">进度</string>
     <string name="crewmateQueued">排队中</string>
@@ -2108,6 +2113,7 @@
     <string name="crewmateRoutedAgain">%1$s 已不在设置中的任何级别里，所以这个任务现在改用 %2$s</string>
     <string name="crewmateRunning">运行中…</string>
     <string name="crewmateSendsTo">发给助手</string>
+    <string name="crewmateSendsToNamed">发给%1$s</string>
     <string name="crewmateShowCard">显示卡片</string>
     <string name="crewmateSpentCredits">%1$s 的额外用量已用完，%2$s 重置</string>
     <string name="crewmateSpentLimit">%2$s 为 %1$s 单设的限额已用完，%3$s 重置</string>
@@ -11316,6 +11322,7 @@
     <string name="taskBacklogStartedOnWordsHeld">你的 GM 根据你的话从待办列表重新开始了这个任务：“%1$s”。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的 GM 给它指引、重新开始它或移走它。</string>
     <string name="taskBrowserDriverCaptain">由你操作</string>
     <string name="taskBrowserDriverCrewmate">助手正在操作</string>
+    <string name="taskBrowserDriverNamed">%1$s正在操作</string>
     <string name="taskBrowserDriverNobody">没有人在操作</string>
     <string name="taskBrowserDriverTaking">你正在接管</string>
     <string name="taskBrowserDriverWaiting">已暂停，等你帮忙</string>

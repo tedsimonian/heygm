@@ -100,6 +100,7 @@ function seededReplay(): string {
       intent: { goal: "Light and Dark from Settings.", userWords: "add a theme toggle" },
       status: "idle",
       worktreeDir: WORKTREE,
+      ...(id === UNDERWAY ? { shape: { area: "ui" as const } } : {}),
     });
     const typed = typedLine(TYPED);
     at = base + 6 * 60_000;
@@ -218,10 +219,10 @@ async function boardTask(page: Page, title: string): Promise<{ id: string; key: 
 const detailOf = (page: Page, id: string): Promise<TaskDetail> =>
   page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
 
-async function crewmateByKeys(page: Page): Promise<void> {
+async function crewmateByKeys(page: Page, helper: string = CREWMATE_TAB_LABEL): Promise<void> {
   const { strip, selected } = taskTabs(page);
   await expect(selected).toHaveText(INFO_TAB_LABEL);
-  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(CREWMATE_TAB_LABEL);
+  await expect(strip.locator('[data-task-tab="crewmate"]')).toHaveText(helper);
   await showTabByKeys(page, "crewmate");
 }
 
@@ -361,10 +362,15 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
     await test.step("a task still underway keeps the prompt under its transcript", async () => {
       const underway = await detailOf(page, UNDERWAY);
       await pressRow(page, underway.key);
-      await crewmateByKeys(page);
+      // Its work is on the game's UI, so the tab and the prompt say who does it.
+      await crewmateByKeys(page, "UI guy");
       const open = crewmateView(page, UNDERWAY);
       await expect(open).toHaveAttribute("data-crew-state", "idle");
-      await expect(crewComposer(open)).toBeVisible();
+      await expect(open.locator("[data-crew-sends]")).toContainText("to the UI guy");
+      await expect(open.getByRole("textbox", { name: "Message to the UI guy" })).toHaveAttribute(
+        "placeholder",
+        "Tell the UI guy what to do next",
+      );
       await expect(open.locator("[data-crew-closed]")).toHaveCount(0);
       const edit = callTo(open, "Edit");
       await pressKey(edit.result.locator("[data-crew-fold]"), "Enter");

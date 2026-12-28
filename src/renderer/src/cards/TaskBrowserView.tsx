@@ -58,6 +58,7 @@ import { pressesSoFar } from "../app/presses";
 import { openSavedSignIns } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { useModelNames } from "../app/useModelNames";
+import { useHelperOf } from "../character/cartridge/useHelperOf";
 import { Button, IconButton, RowMenu, StatusDot } from "../design";
 import { CardSizeContext } from "../design/cards/CardSize";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
@@ -835,7 +836,11 @@ export function TaskBrowserView({
   const fact = detail?.browser;
   const room = usePageRoom(taskId, maximized, fact?.state === "open");
   const driver: TaskBrowserDriver = detail ? browserDriverOf(detail, fact) : "nobody";
-  const who = VIEW_DRIVER_WORDS[driver];
+  const helper = useHelperOf(taskId);
+  const who =
+    driver === "crewmate" && helper
+      ? m.taskBrowserDriverNamed({ helper })
+      : VIEW_DRIVER_WORDS[driver];
   const captain = fact?.state === "open" && driver === "captain";
   // With Point at on the pointer and the keys mark, and none reaches the page.
   const takesKeys = captain && offWords === null && !point.on;
@@ -1491,7 +1496,10 @@ export function TaskBrowserView({
               }}
             >
               <p style={{ margin: 0, lineHeight: "var(--leading-normal)" }}>
-                {m.cardBrowserCrewmateCannotSee()} {RETURN_CONTROL_NOTICE}
+                {helper
+                  ? m.cardBrowserCannotSeeNamed({ helper })
+                  : m.cardBrowserCrewmateCannotSee()}{" "}
+                {RETURN_CONTROL_NOTICE}
               </p>
               {kept && (
                 <fieldset
@@ -1566,7 +1574,7 @@ export function TaskBrowserView({
                     onChange={(event) => setHidePage(event.target.checked)}
                     style={{ margin: 0, flex: "none", accentColor: "var(--accent)" }}
                   />
-                  {m.cardBrowserHidePage()}
+                  {helper ? m.cardBrowserHidePageNamed({ helper }) : m.cardBrowserHidePage()}
                 </label>
               )}
             </div>

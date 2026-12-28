@@ -9,6 +9,7 @@
 const OLD_NAME =
   /\bthe (captain|first mate|crewmate)(?:['’]s (?:ask|request|words|approval|answer|choice|direction|yes)\b| (?:has |had )?(?:asked|asks|wanted|wants|requested|requests|approved|approves|chose|picked|decided)\b)/i;
 
+// i18n-exempt: refusals served to the GM and helpers, which stay English
 const SAY: Record<string, string> = {
   captain: '"you" ("you asked")',
   "first mate": '"the GM"',
@@ -20,5 +21,6 @@ export function oldNameRefusal(text: string): string | undefined {
   const found = OLD_NAME.exec(text.replace(/<[^>]*>/g, "").replace(/\s+/g, " "));
   if (!found) return undefined;
   const name = (found[1] ?? "").toLowerCase();
+  // i18n-exempt: a refusal served to the GM and helpers, which stays English
   return `it says "${found[0]}", an inside name the user never sees: write ${SAY[name]}. If this is a character in the game, use the character's own name.`;
 }

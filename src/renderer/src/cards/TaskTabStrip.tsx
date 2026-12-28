@@ -3,6 +3,8 @@ import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { useEffect, useMemo, useRef } from "react";
 import { available } from "../app/focusRecovery";
 import { useCommandKeys } from "../app/keyHints";
+import { titled } from "../character/cartridge/helperOf";
+import { useHelperOf } from "../character/cartridge/useHelperOf";
 import { useRestLabel } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useStageRole } from "./SurfaceReveal";
@@ -57,6 +59,7 @@ export function TaskTabStrip({
   pagesOff?: string | null;
 }) {
   const role = useStageRole();
+  const helper = titled(useHelperOf(taskId));
   const { crewmate, cards, files, activity, timeline } = facts;
   const tabs = useMemo(
     () => taskTabsOf(browser, { crewmate, cards, files, activity, timeline }),
@@ -166,6 +169,7 @@ export function TaskTabStrip({
           <StripTab
             key={tab.kind === "browser" ? `browser-${tab.page}` : tab.kind}
             tab={tab}
+            label={tab.kind === "crewmate" ? helper : tab.label}
             command={
               tab.kind === "browser" && tabs.findIndex((t) => t.kind === "browser") !== index
                 ? null
@@ -202,6 +206,7 @@ const TAB_SHOW_COMMANDS: Record<TaskTab["kind"], TabCommand> = {
  */
 function StripTab({
   tab,
+  label,
   command,
   isSelected,
   tabStop,
@@ -210,6 +215,8 @@ function StripTab({
   onGo,
 }: {
   tab: TaskTab;
+  /** Its words: the helper's tab carries the helper's own name, "Art guy". */
+  label: string;
   command: TabCommand | null;
   isSelected: boolean;
   tabStop: boolean;
@@ -223,8 +230,7 @@ function StripTab({
     "aria-keyshortcuts": ariaKeys,
     "data-key-command": keyCommand,
   } = useCommandKeys(command);
-  const named =
-    tab.kind === "cards" || tab.kind === "files" ? `${tab.label} ${tab.count}` : tab.label;
+  const named = tab.kind === "cards" || tab.kind === "files" ? `${label} ${tab.count}` : label;
   const rest = useRestLabel(off ? `${named} · ${off}` : named, { keys });
   return (
     <button
@@ -261,7 +267,7 @@ function StripTab({
         opacity: off ? 0.4 : undefined,
       }}
     >
-      {tab.label}
+      {label}
       {(tab.kind === "cards" || tab.kind === "files") && (
         <span
           data-task-tab-count=""

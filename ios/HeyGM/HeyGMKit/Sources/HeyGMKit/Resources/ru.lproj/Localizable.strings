@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM заблокировал %1$@ — программу на компьютере браузера. Верните управление, и помощник сможет открыть странице доступ к ней.";
 "cardBrowserBlockedPolicy" = "Ваша организация заблокировала %1$@ в браузерах задач.";
 "cardBrowserBlockedPrivate" = "HeyGM заблокировал %1$@ — адрес в частной сети. Браузер задачи открывает частный сайт только по имени и только после того, как вы разрешите это имя в Настройках.";
+"cardBrowserCannotSeeNamed" = "Эту страницу не видит %1$@.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Скопировать адрес страницы";
 "cardBrowserCrewmateCannotSee" = "Помощник не видит эту страницу.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.";
 "cardBrowserHandFailed" = "%1$@ сейчас не может передать браузер.";
 "cardBrowserHidePage" = "Скрыть эту страницу от помощника · для страницы, где показан новый ключ или код";
+"cardBrowserHidePageNamed" = "Скрыть эту страницу, чтобы её не видел %1$@ · для страницы, где показан новый ключ или код";
 "cardBrowserHttpUpdate" = "Чтобы открывать сайты по http, нужно обновить HeyGM на компьютере, где работает этот браузер.";
 "cardBrowserManage" = "Управлять";
 "cardBrowserMore" = "Ещё";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "Строк разговора пока нет.";
 "crewmateFailed" = "Его ход завершился ошибкой:";
 "crewmateField" = "Сообщение помощнику";
+"crewmateFieldNamed" = "Сообщение, кому: %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "свернуть";
 "crewmateIdle" = "Свободен";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "Показать крупнее";
 "crewmatePictureSmaller" = "Показать мельче";
 "crewmatePlaceholderIdle" = "Скажите помощнику, что делать дальше";
+"crewmatePlaceholderIdleNamed" = "Напишите, что дальше делает %1$@";
 "crewmatePlaceholderWorking" = "Напишите помощнику; он услышит это на следующем шаге";
+"crewmatePlaceholderWorkingNamed" = "Напишите, что на следующем шаге учтёт %1$@";
 "crewmatePlan" = "План";
 "crewmateProgress" = "Прогресс";
 "crewmateQueued" = "в очереди";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "Модели %1$@ больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$@";
 "crewmateRunning" = "выполняется…";
 "crewmateSendsTo" = "помощнику";
+"crewmateSendsToNamed" = "кому: %1$@";
 "crewmateShowCard" = "Показать карточку";
 "crewmateSpentCredits" = "дополнительное использование у провайдера %1$@ исчерпано до %2$@";
 "crewmateSpentLimit" = "отдельный лимит провайдера %2$@ для %1$@ исчерпан до %3$@";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "Ваш GM снова запустил эту задачу из бэклога по вашим словам: «%1$@». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш GM не направит её, не перезапустит или не перенесёт.";
 "taskBrowserDriverCaptain" = "управляете вы";
 "taskBrowserDriverCrewmate" = "управляет помощник";
+"taskBrowserDriverNamed" = "управляет %1$@";
 "taskBrowserDriverNobody" = "никто не управляет";
 "taskBrowserDriverTaking" = "вы берёте управление";
 "taskBrowserDriverWaiting" = "на паузе: нужна ваша помощь";

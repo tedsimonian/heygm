@@ -880,6 +880,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM blocked %1$s, a program on the browser\'s computer. Return control, and the helper can let the page reach it.</string>
     <string name="cardBrowserBlockedPolicy">Your organization blocked %1$s in task browsers.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM blocked %1$s, an address on a private network. A task browser reaches a private site only by its name, once you allow that name in Settings.</string>
+    <string name="cardBrowserCannotSeeNamed">The %1$s cannot see this page.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Copy page address</string>
     <string name="cardBrowserCrewmateCannotSee">The helper cannot see this page.</string>
@@ -909,6 +910,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser\'s computer, then return control.</string>
     <string name="cardBrowserHandFailed">%1$s could not hand the browser over right now.</string>
     <string name="cardBrowserHidePage">Hide this page from the helper · for a page that shows a new key or code</string>
+    <string name="cardBrowserHidePageNamed">Hide this page from the %1$s · for a page that shows a new key or code</string>
     <string name="cardBrowserHttpUpdate">HeyGM on the computer this browser runs on needs an update before it can open a site over http.</string>
     <string name="cardBrowserManage">Manage</string>
     <string name="cardBrowserMore">More</string>
@@ -2127,6 +2129,7 @@
     <string name="crewmateEmpty">No session lines to show yet.</string>
     <string name="crewmateFailed">Its turn failed:</string>
     <string name="crewmateField">Message to the helper</string>
+    <string name="crewmateFieldNamed">Message to the %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">fold</string>
     <string name="crewmateIdle">Idle</string>
@@ -2190,7 +2193,9 @@
         <item quantity="other">The message to %2$s is kept, but %1$s pictures past the first four did not reach its folder. Send them again if they are needed.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Tell the helper what to do next</string>
+    <string name="crewmatePlaceholderIdleNamed">Tell the %1$s what to do next</string>
     <string name="crewmatePlaceholderWorking">Tell the helper something; it hears it at its next step</string>
+    <string name="crewmatePlaceholderWorkingNamed">Tell the %1$s something for the next step</string>
     <string name="crewmatePlan">Plan</string>
     <string name="crewmateProgress">Progress</string>
     <string name="crewmateQueued">queued</string>
@@ -2198,6 +2203,7 @@
     <string name="crewmateRoutedAgain">%1$s is on no level in Settings any more, so this task now uses %2$s</string>
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the helper</string>
+    <string name="crewmateSendsToNamed">to the %1$s</string>
     <string name="crewmateShowCard">Show the card</string>
     <string name="crewmateSpentCredits">%1$s\'s extra usage is used up until %2$s</string>
     <string name="crewmateSpentLimit">%2$s\'s own limit for %1$s is used up until %3$s</string>
@@ -11649,6 +11655,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Your GM started this task again from the backlog on your words: “%1$s”. The app stopped unexpectedly twice during its turn, so the turn stays held until your GM steers it, restarts it or moves it.</string>
     <string name="taskBrowserDriverCaptain">you have control</string>
     <string name="taskBrowserDriverCrewmate">the helper is driving</string>
+    <string name="taskBrowserDriverNamed">the %1$s is driving</string>
     <string name="taskBrowserDriverNobody">nobody is driving</string>
     <string name="taskBrowserDriverTaking">you are taking control</string>
     <string name="taskBrowserDriverWaiting">paused for your help</string>

@@ -956,6 +956,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM заблокировал %1$s — программу на компьютере браузера. Верните управление, и помощник сможет открыть странице доступ к ней.</string>
     <string name="cardBrowserBlockedPolicy">Ваша организация заблокировала %1$s в браузерах задач.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM заблокировал %1$s — адрес в частной сети. Браузер задачи открывает частный сайт только по имени и только после того, как вы разрешите это имя в Настройках.</string>
+    <string name="cardBrowserCannotSeeNamed">Эту страницу не видит %1$s.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Скопировать адрес страницы</string>
     <string name="cardBrowserCrewmateCannotSee">Помощник не видит эту страницу.</string>
@@ -989,6 +990,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.</string>
     <string name="cardBrowserHandFailed">%1$s сейчас не может передать браузер.</string>
     <string name="cardBrowserHidePage">Скрыть эту страницу от помощника · для страницы, где показан новый ключ или код</string>
+    <string name="cardBrowserHidePageNamed">Скрыть эту страницу, чтобы её не видел %1$s · для страницы, где показан новый ключ или код</string>
     <string name="cardBrowserHttpUpdate">Чтобы открывать сайты по http, нужно обновить HeyGM на компьютере, где работает этот браузер.</string>
     <string name="cardBrowserManage">Управлять</string>
     <string name="cardBrowserMore">Ещё</string>
@@ -2303,6 +2305,7 @@
     <string name="crewmateEmpty">Строк разговора пока нет.</string>
     <string name="crewmateFailed">Его ход завершился ошибкой:</string>
     <string name="crewmateField">Сообщение помощнику</string>
+    <string name="crewmateFieldNamed">Сообщение, кому: %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">свернуть</string>
     <string name="crewmateIdle">Свободен</string>
@@ -2370,7 +2373,9 @@
         <item quantity="other">Сообщение помощнику %2$s сохранено, но %1$s изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Скажите помощнику, что делать дальше</string>
+    <string name="crewmatePlaceholderIdleNamed">Напишите, что дальше делает %1$s</string>
     <string name="crewmatePlaceholderWorking">Напишите помощнику; он услышит это на следующем шаге</string>
+    <string name="crewmatePlaceholderWorkingNamed">Напишите, что на следующем шаге учтёт %1$s</string>
     <string name="crewmatePlan">План</string>
     <string name="crewmateProgress">Прогресс</string>
     <string name="crewmateQueued">в очереди</string>
@@ -2378,6 +2383,7 @@
     <string name="crewmateRoutedAgain">Модели %1$s больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$s</string>
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">помощнику</string>
+    <string name="crewmateSendsToNamed">кому: %1$s</string>
     <string name="crewmateShowCard">Показать карточку</string>
     <string name="crewmateSpentCredits">дополнительное использование у провайдера %1$s исчерпано до %2$s</string>
     <string name="crewmateSpentLimit">отдельный лимит провайдера %2$s для %1$s исчерпан до %3$s</string>
@@ -12315,6 +12321,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Ваш GM снова запустил эту задачу из бэклога по вашим словам: «%1$s». Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш GM не направит её, не перезапустит или не перенесёт.</string>
     <string name="taskBrowserDriverCaptain">управляете вы</string>
     <string name="taskBrowserDriverCrewmate">управляет помощник</string>
+    <string name="taskBrowserDriverNamed">управляет %1$s</string>
     <string name="taskBrowserDriverNobody">никто не управляет</string>
     <string name="taskBrowserDriverTaking">вы берёте управление</string>
     <string name="taskBrowserDriverWaiting">на паузе: нужна ваша помощь</string>

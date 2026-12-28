@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "Váš GM tento úkol na základě vašich slov znovu spustil z backlogu: „{words}“. Aplikace se během jeho kola dvakrát nečekaně ukončila, takže kolo zůstává zadržené, dokud ho váš GM nenasměruje, nespustí znovu nebo nepřesune.",
   "taskBrowserDriverCaptain": "ovládáte ho vy",
   "taskBrowserDriverCrewmate": "ovládá ho pomocník",
+  "taskBrowserDriverNamed": "ovládá ho {helper}",
   "taskBrowserDriverNobody": "nikdo ho neovládá",
   "taskBrowserDriverTaking": "přebíráte ovládání",
   "taskBrowserDriverWaiting": "pozastaven, čeká na vaši pomoc",

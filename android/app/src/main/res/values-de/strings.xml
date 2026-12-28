@@ -880,6 +880,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM hat %1$s blockiert, ein Programm auf dem Computer des Browsers. Gib die Kontrolle zurück, dann kann der Helfer die Seite dorthin lassen.</string>
     <string name="cardBrowserBlockedPolicy">Deine Organisation hat %1$s in Aufgabenbrowsern blockiert.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM hat %1$s blockiert, eine Adresse in einem privaten Netzwerk. Ein Aufgabenbrowser erreicht eine private Seite nur über ihren Namen, wenn du diesen Namen in den Einstellungen erlaubst.</string>
+    <string name="cardBrowserCannotSeeNamed">Der %1$s sieht diese Seite nicht.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Seitenadresse kopieren</string>
     <string name="cardBrowserCrewmateCannotSee">Der Helfer sieht diese Seite nicht.</string>
@@ -909,6 +910,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Installiere Google Chrome auf dem Computer des Browsers und gib die Kontrolle zurück.</string>
     <string name="cardBrowserHandFailed">%1$s konnte den Browser gerade nicht übergeben.</string>
     <string name="cardBrowserHidePage">Diese Seite vor dem Helfer verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt</string>
+    <string name="cardBrowserHidePageNamed">Diese Seite vor dem %1$s verbergen · für eine Seite, die einen neuen Schlüssel oder Code zeigt</string>
     <string name="cardBrowserHttpUpdate">HeyGM auf dem Computer, auf dem dieser Browser läuft, braucht ein Update, bevor es eine Seite über http öffnen kann.</string>
     <string name="cardBrowserManage">Verwalten</string>
     <string name="cardBrowserMore">Mehr</string>
@@ -2127,6 +2129,7 @@
     <string name="crewmateEmpty">Noch keine Zeilen der Unterhaltung zu zeigen.</string>
     <string name="crewmateFailed">Sein Durchgang ist fehlgeschlagen:</string>
     <string name="crewmateField">Nachricht an den Helfer</string>
+    <string name="crewmateFieldNamed">Nachricht an den %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">einklappen</string>
     <string name="crewmateIdle">Frei</string>
@@ -2190,7 +2193,9 @@
         <item quantity="other">Die Nachricht an %2$s ist gespeichert, aber %1$s Bilder nach den ersten vier haben seinen Ordner nicht erreicht. Sende sie erneut, falls sie gebraucht werden.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Sag dem Helfer, was er als Nächstes tun soll</string>
+    <string name="crewmatePlaceholderIdleNamed">Sag dem %1$s, was er als Nächstes tun soll</string>
     <string name="crewmatePlaceholderWorking">Sag dem Helfer etwas; er hört es bei seinem nächsten Schritt</string>
+    <string name="crewmatePlaceholderWorkingNamed">Sag dem %1$s etwas für den nächsten Schritt</string>
     <string name="crewmatePlan">Plan</string>
     <string name="crewmateProgress">Fortschritt</string>
     <string name="crewmateQueued">eingereiht</string>
@@ -2198,6 +2203,7 @@
     <string name="crewmateRoutedAgain">%1$s ist in den Einstellungen auf keiner Stufe mehr, deshalb nutzt diese Aufgabe jetzt %2$s</string>
     <string name="crewmateRunning">läuft …</string>
     <string name="crewmateSendsTo">an den Helfer</string>
+    <string name="crewmateSendsToNamed">an den %1$s</string>
     <string name="crewmateShowCard">Karte anzeigen</string>
     <string name="crewmateSpentCredits">die zusätzliche Nutzung bei %1$s ist bis %2$s aufgebraucht</string>
     <string name="crewmateSpentLimit">das eigene Limit von %2$s für %1$s ist bis %3$s aufgebraucht</string>
@@ -11649,6 +11655,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Dein GM hat diese Aufgabe auf deine Worte hin wieder aus dem Backlog gestartet: „%1$s“. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein GM ihn lenkt, neu startet oder verschiebt.</string>
     <string name="taskBrowserDriverCaptain">du hast die Steuerung</string>
     <string name="taskBrowserDriverCrewmate">der Helfer steuert</string>
+    <string name="taskBrowserDriverNamed">der %1$s steuert</string>
     <string name="taskBrowserDriverNobody">niemand steuert</string>
     <string name="taskBrowserDriverTaking">du übernimmst die Steuerung</string>
     <string name="taskBrowserDriverWaiting">pausiert, wartet auf deine Hilfe</string>

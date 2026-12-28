@@ -13,7 +13,11 @@ export function helperOf(task: PlacedTask | undefined): string | undefined {
 
 /** The same name where it starts a line of its own, "Art guy", or "Helper" with no area. */
 export function helperTitle(task: PlacedTask | undefined): string {
-  const name = helperOf(task) ?? m.taskTabCrewmate();
-  const [first = "", ...rest] = name;
+  return titled(helperOf(task));
+}
+
+/** A helper's name as a line of its own, whether or not its work names an area. */
+export function titled(helper: string | undefined): string {
+  const [first = "", ...rest] = helper ?? m.taskTabCrewmate();
   return first.toLocaleUpperCase() + rest.join("");
 }

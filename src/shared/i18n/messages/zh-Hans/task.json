@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "你的 GM 根据你的话从待办列表重新开始了这个任务：“{words}”。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的 GM 给它指引、重新开始它或移走它。",
   "taskBrowserDriverCaptain": "由你操作",
   "taskBrowserDriverCrewmate": "助手正在操作",
+  "taskBrowserDriverNamed": "{helper}正在操作",
   "taskBrowserDriverNobody": "没有人在操作",
   "taskBrowserDriverTaking": "你正在接管",
   "taskBrowserDriverWaiting": "已暂停，等你帮忙",

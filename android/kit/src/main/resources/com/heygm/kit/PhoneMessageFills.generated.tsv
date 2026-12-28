@@ -762,6 +762,7 @@ cardBrowserBlockedLocal	site
 cardBrowserBlockedLocalHeld	site	
 cardBrowserBlockedPolicy	site	
 cardBrowserBlockedPrivate	site	
+cardBrowserCannotSeeNamed	helper	
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
 cardBrowserCrewmateCannotSee		
@@ -785,6 +786,7 @@ cardBrowserGoogleRefused
 cardBrowserGoogleRefusedHeld		
 cardBrowserHandFailed	place	
 cardBrowserHidePage		
+cardBrowserHidePageNamed	helper	
 cardBrowserHttpUpdate		
 cardBrowserManage		
 cardBrowserMore		
@@ -1859,6 +1861,7 @@ crewmateEffortReopenFailed	message
 crewmateEmpty		
 crewmateFailed		
 crewmateField		
+crewmateFieldNamed	helper	
 crewmateFirstmate		
 crewmateFold		
 crewmateIdle		
@@ -1916,7 +1919,9 @@ crewmatePictureLarger
 crewmatePictureSmaller		
 crewmatePicturesMissing	count,crewmate	count
 crewmatePlaceholderIdle		
+crewmatePlaceholderIdleNamed	helper	
 crewmatePlaceholderWorking		
+crewmatePlaceholderWorkingNamed	helper	
 crewmatePlan		
 crewmateProgress		
 crewmateQueued		
@@ -1924,6 +1929,7 @@ crewmateReport
 crewmateRoutedAgain	left,model	
 crewmateRunning		
 crewmateSendsTo		
+crewmateSendsToNamed	helper	
 crewmateShowCard		
 crewmateSpentCredits	provider,time	
 crewmateSpentLimit	limit,provider,time	
@@ -10646,6 +10652,7 @@ taskBacklogStartedOnWords	words
 taskBacklogStartedOnWordsHeld	words	
 taskBrowserDriverCaptain		
 taskBrowserDriverCrewmate		
+taskBrowserDriverNamed	helper	
 taskBrowserDriverNobody		
 taskBrowserDriverTaking		
 taskBrowserDriverWaiting		

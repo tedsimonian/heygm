@@ -918,6 +918,7 @@
     <string name="cardBrowserBlockedLocalHeld">HeyGM bloqueó %1$s, un programa en la computadora del navegador. Devuelve el control y el ayudante podrá dejar que la página llegue a él.</string>
     <string name="cardBrowserBlockedPolicy">Tu organización bloqueó %1$s en los navegadores de tareas.</string>
     <string name="cardBrowserBlockedPrivate">HeyGM bloqueó %1$s, una dirección de una red privada. Un navegador de tarea llega a un sitio privado solo por su nombre, cuando permites ese nombre en Ajustes.</string>
+    <string name="cardBrowserCannotSeeNamed">El %1$s no ve esta página.</string>
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Copiar la dirección de la página</string>
     <string name="cardBrowserCrewmateCannotSee">El ayudante no ve esta página.</string>
@@ -949,6 +950,7 @@
     <string name="cardBrowserGoogleRefusedHeld">Google rechaza el inicio de sesión en navegadores integrados en apps. Instala Google Chrome en la computadora del navegador y devuelve el control.</string>
     <string name="cardBrowserHandFailed">%1$s no pudo ceder el navegador en este momento.</string>
     <string name="cardBrowserHidePage">Ocultar esta página al ayudante · para una página que muestra una clave o un código nuevos</string>
+    <string name="cardBrowserHidePageNamed">Ocultar esta página al %1$s · para una página que muestra una clave o un código nuevos</string>
     <string name="cardBrowserHttpUpdate">HeyGM en la computadora donde se ejecuta este navegador necesita una actualización antes de poder abrir un sitio por http.</string>
     <string name="cardBrowserManage">Administrar</string>
     <string name="cardBrowserMore">Más</string>
@@ -2215,6 +2217,7 @@
     <string name="crewmateEmpty">Aún no hay líneas de notas que mostrar.</string>
     <string name="crewmateFailed">Su turno falló:</string>
     <string name="crewmateField">Mensaje para el ayudante</string>
+    <string name="crewmateFieldNamed">Mensaje para el %1$s</string>
     <string name="crewmateFirstmate">GM</string>
     <string name="crewmateFold">plegar</string>
     <string name="crewmateIdle">En reposo</string>
@@ -2280,7 +2283,9 @@
         <item quantity="other">El mensaje para %2$s está guardado, pero %1$s imágenes después de las cuatro primeras no llegaron a su carpeta. Vuelve a enviarlas si hacen falta.</item>
     </plurals>
     <string name="crewmatePlaceholderIdle">Dile al ayudante qué hacer a continuación</string>
+    <string name="crewmatePlaceholderIdleNamed">Dile al %1$s qué hacer a continuación</string>
     <string name="crewmatePlaceholderWorking">Dile algo al ayudante; lo oirá en su siguiente paso</string>
+    <string name="crewmatePlaceholderWorkingNamed">Dile algo al %1$s para el siguiente paso</string>
     <string name="crewmatePlan">Plan</string>
     <string name="crewmateProgress">Progreso</string>
     <string name="crewmateQueued">en cola</string>
@@ -2288,6 +2293,7 @@
     <string name="crewmateRoutedAgain">%1$s ya no está en ningún nivel de Configuración, así que esta tarea ahora usa %2$s</string>
     <string name="crewmateRunning">en curso…</string>
     <string name="crewmateSendsTo">para el ayudante</string>
+    <string name="crewmateSendsToNamed">para el %1$s</string>
     <string name="crewmateShowCard">Mostrar la tarjeta</string>
     <string name="crewmateSpentCredits">el uso adicional de %1$s está agotado hasta %2$s</string>
     <string name="crewmateSpentLimit">el límite propio de %2$s para %1$s está agotado hasta %3$s</string>
@@ -11982,6 +11988,7 @@
     <string name="taskBacklogStartedOnWordsHeld">Tu GM volvió a iniciar esta tarea desde Pendientes por tus palabras: «%1$s». La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu GM lo guíe, lo reinicie o lo mueva.</string>
     <string name="taskBrowserDriverCaptain">tienes el control</string>
     <string name="taskBrowserDriverCrewmate">el ayudante lo está manejando</string>
+    <string name="taskBrowserDriverNamed">el %1$s lo está manejando</string>
     <string name="taskBrowserDriverNobody">nadie lo está manejando</string>
     <string name="taskBrowserDriverTaking">estás tomando el control</string>
     <string name="taskBrowserDriverWaiting">en pausa, esperando tu ayuda</string>

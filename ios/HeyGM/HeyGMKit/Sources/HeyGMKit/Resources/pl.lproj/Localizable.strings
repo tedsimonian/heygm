@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM zablokowało adres %1$@ – program na komputerze przeglądarki. Oddaj sterowanie, a pomocnik będzie mógł pozwolić stronie się z nim połączyć.";
 "cardBrowserBlockedPolicy" = "Twoja organizacja zablokowała adres %1$@ w przeglądarkach zadań.";
 "cardBrowserBlockedPrivate" = "HeyGM zablokowało adres %1$@, bo należy on do sieci prywatnej. Przeglądarka zadania łączy się z prywatną stroną tylko po jej nazwie, gdy zezwolisz na tę nazwę w Ustawieniach.";
+"cardBrowserCannotSeeNamed" = "Tej strony nie widzi %1$@.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Skopiuj adres strony";
 "cardBrowserCrewmateCannotSee" = "Pomocnik nie widzi tej strony.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Zainstaluj Google Chrome na komputerze przeglądarki, a potem oddaj sterowanie.";
 "cardBrowserHandFailed" = "%1$@ nie może teraz przekazać przeglądarki.";
 "cardBrowserHidePage" = "Ukryj tę stronę przed pomocnikiem · dla strony, która pokazuje nowy klucz lub kod";
+"cardBrowserHidePageNamed" = "Ukryj tę stronę, żeby nie widział jej %1$@ · dla strony, która pokazuje nowy klucz lub kod";
 "cardBrowserHttpUpdate" = "HeyGM na komputerze, na którym działa ta przeglądarka, wymaga aktualizacji, zanim będzie mogło otworzyć stronę przez http.";
 "cardBrowserManage" = "Zarządzaj";
 "cardBrowserMore" = "Więcej";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "Nie ma jeszcze wierszy rozmowy do pokazania.";
 "crewmateFailed" = "Jego tura się nie powiodła:";
 "crewmateField" = "Wiadomość do pomocnika";
+"crewmateFieldNamed" = "Wiadomość, do kogo: %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "zwiń";
 "crewmateIdle" = "Bezczynny";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "Pokaż większy";
 "crewmatePictureSmaller" = "Pokaż mniejszy";
 "crewmatePlaceholderIdle" = "Powiedz pomocnikowi, co ma zrobić dalej";
+"crewmatePlaceholderIdleNamed" = "Napisz, co ma dalej robić %1$@";
 "crewmatePlaceholderWorking" = "Powiedz coś pomocnikowi; odbierze to przy następnym kroku";
+"crewmatePlaceholderWorkingNamed" = "Napisz, co w następnym kroku ma usłyszeć %1$@";
 "crewmatePlan" = "Plan";
 "crewmateProgress" = "Postęp";
 "crewmateQueued" = "w kolejce";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "Modelu %1$@ nie ma już na żadnym poziomie w Ustawieniach, więc to zadanie używa teraz modelu %2$@";
 "crewmateRunning" = "działa…";
 "crewmateSendsTo" = "do pomocnika";
+"crewmateSendsToNamed" = "do kogo: %1$@";
 "crewmateShowCard" = "Pokaż kartę";
 "crewmateSpentCredits" = "dodatkowe użycie u dostawcy %1$@ jest wyczerpane do %2$@";
 "crewmateSpentLimit" = "osobny limit dostawcy %2$@ dla %1$@ jest wyczerpany do %3$@";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "Twój GM ponownie uruchomił to zadanie z backlogu na twoje słowa: „%1$@”. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój GM nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.";
 "taskBrowserDriverCaptain" = "masz kontrolę";
 "taskBrowserDriverCrewmate" = "steruje pomocnik";
+"taskBrowserDriverNamed" = "steruje %1$@";
 "taskBrowserDriverNobody" = "nikt nie steruje";
 "taskBrowserDriverTaking" = "przejmujesz kontrolę";
 "taskBrowserDriverWaiting" = "na pauzie – czeka na twoją pomoc";

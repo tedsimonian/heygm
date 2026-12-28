@@ -7,6 +7,7 @@
   "taskBacklogStartedOnWordsHeld": "Twój GM ponownie uruchomił to zadanie z backlogu na twoje słowa: „{words}”. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój GM nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.",
   "taskBrowserDriverCaptain": "masz kontrolę",
   "taskBrowserDriverCrewmate": "steruje pomocnik",
+  "taskBrowserDriverNamed": "steruje {helper}",
   "taskBrowserDriverNobody": "nikt nie steruje",
   "taskBrowserDriverTaking": "przejmujesz kontrolę",
   "taskBrowserDriverWaiting": "na pauzie – czeka na twoją pomoc",

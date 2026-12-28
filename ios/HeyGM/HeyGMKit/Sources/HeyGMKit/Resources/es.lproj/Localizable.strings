@@ -725,6 +725,7 @@
 "cardBrowserBlockedLocalHeld" = "HeyGM bloqueó %1$@, un programa en la computadora del navegador. Devuelve el control y el ayudante podrá dejar que la página llegue a él.";
 "cardBrowserBlockedPolicy" = "Tu organización bloqueó %1$@ en los navegadores de tareas.";
 "cardBrowserBlockedPrivate" = "HeyGM bloqueó %1$@, una dirección de una red privada. Un navegador de tarea llega a un sitio privado solo por su nombre, cuando permites ese nombre en Ajustes.";
+"cardBrowserCannotSeeNamed" = "El %1$@ no ve esta página.";
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Copiar la dirección de la página";
 "cardBrowserCrewmateCannotSee" = "El ayudante no ve esta página.";
@@ -746,6 +747,7 @@
 "cardBrowserGoogleRefusedHeld" = "Google rechaza el inicio de sesión en navegadores integrados en apps. Instala Google Chrome en la computadora del navegador y devuelve el control.";
 "cardBrowserHandFailed" = "%1$@ no pudo ceder el navegador en este momento.";
 "cardBrowserHidePage" = "Ocultar esta página al ayudante · para una página que muestra una clave o un código nuevos";
+"cardBrowserHidePageNamed" = "Ocultar esta página al %1$@ · para una página que muestra una clave o un código nuevos";
 "cardBrowserHttpUpdate" = "HeyGM en la computadora donde se ejecuta este navegador necesita una actualización antes de poder abrir un sitio por http.";
 "cardBrowserManage" = "Administrar";
 "cardBrowserMore" = "Más";
@@ -1772,6 +1774,7 @@
 "crewmateEmpty" = "Aún no hay líneas de notas que mostrar.";
 "crewmateFailed" = "Su turno falló:";
 "crewmateField" = "Mensaje para el ayudante";
+"crewmateFieldNamed" = "Mensaje para el %1$@";
 "crewmateFirstmate" = "GM";
 "crewmateFold" = "plegar";
 "crewmateIdle" = "En reposo";
@@ -1827,7 +1830,9 @@
 "crewmatePictureLarger" = "Ver más grande";
 "crewmatePictureSmaller" = "Ver más pequeña";
 "crewmatePlaceholderIdle" = "Dile al ayudante qué hacer a continuación";
+"crewmatePlaceholderIdleNamed" = "Dile al %1$@ qué hacer a continuación";
 "crewmatePlaceholderWorking" = "Dile algo al ayudante; lo oirá en su siguiente paso";
+"crewmatePlaceholderWorkingNamed" = "Dile algo al %1$@ para el siguiente paso";
 "crewmatePlan" = "Plan";
 "crewmateProgress" = "Progreso";
 "crewmateQueued" = "en cola";
@@ -1835,6 +1840,7 @@
 "crewmateRoutedAgain" = "%1$@ ya no está en ningún nivel de Configuración, así que esta tarea ahora usa %2$@";
 "crewmateRunning" = "en curso…";
 "crewmateSendsTo" = "para el ayudante";
+"crewmateSendsToNamed" = "para el %1$@";
 "crewmateShowCard" = "Mostrar la tarjeta";
 "crewmateSpentCredits" = "el uso adicional de %1$@ está agotado hasta %2$@";
 "crewmateSpentLimit" = "el límite propio de %2$@ para %1$@ está agotado hasta %3$@";
@@ -10314,6 +10320,7 @@
 "taskBacklogStartedOnWordsHeld" = "Tu GM volvió a iniciar esta tarea desde Pendientes por tus palabras: «%1$@». La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu GM lo guíe, lo reinicie o lo mueva.";
 "taskBrowserDriverCaptain" = "tienes el control";
 "taskBrowserDriverCrewmate" = "el ayudante lo está manejando";
+"taskBrowserDriverNamed" = "el %1$@ lo está manejando";
 "taskBrowserDriverNobody" = "nadie lo está manejando";
 "taskBrowserDriverTaking" = "estás tomando el control";
 "taskBrowserDriverWaiting" = "en pausa, esperando tu ayuda";
