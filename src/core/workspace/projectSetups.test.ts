@@ -104,7 +104,7 @@ describe("a proposed folder", () => {
 
 describe("the setup card for a folder that brings runbooks", () => {
   const LINE =
-    "Its files bring 2 runbooks, which arrive off; Settings, GM and helpers turns each on.";
+    "Its files bring 2 runbooks, which arrive off; Settings → GM and helpers turns each on.";
 
   const bodyWith = async (
     runbooksIn: (path: string) => Promise<number>,
@@ -149,7 +149,7 @@ describe("the setup card for a folder that brings runbooks", () => {
     );
     expect(body).toContain(LINE);
     expect(body).toContain(
-      "Its files bring 1 panel, which arrives off; Settings, Look and sound turns it on.",
+      "Its files bring 1 panel, which arrives off; Settings → Look and sound turns it on.",
     );
     expect(
       await bodyWith(
