@@ -883,6 +883,7 @@
 "cardConsentUses" = "Nutzt";
 "cardConsentUsesLine" = "Nutzt %1$@: %2$@";
 "cardConsentUsesWhy" = "Warum, in seinen Worten: „%1$@“";
+"cardCostClosedTask" = "Die abgeschlossene Aufgabe „%3$@“ und die daraus entstandene Arbeit haben etwa %2$@ ausgegeben und damit ihr Limit von %1$@ überschritten.";
 "cardCreditsKeepWaiting" = "Weiter warten";
 "cardCrewRefusedHeld" = "Auf diesem Konto startet keine neue Helfer-Arbeit, und Helfer-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.";
 "cardCrewRefusedKeep" = "Zurückgehalten lassen";

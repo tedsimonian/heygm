@@ -1090,6 +1090,7 @@
         <item quantity="one">%1$s commit credits nobody: its author or committer address belongs to no person</item>
         <item quantity="other">%1$s commits credit nobody: their author or committer address belongs to no person</item>
     </plurals>
+    <string name="cardCostClosedTask">“%3$s”, which is closed, and the work that came from it have spent about %2$s, past their limit of %1$s.</string>
     <string name="cardCreditsKeepWaiting">Keep waiting</string>
     <string name="cardCrewRefusedHeld">No new helper work starts on this account, and helper work already on it waits, until you resume it. Pausing or removing the account stays in Settings.</string>
     <string name="cardCrewRefusedKeep">Keep it held</string>

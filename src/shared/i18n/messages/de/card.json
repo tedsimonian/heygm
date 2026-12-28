@@ -321,6 +321,7 @@
     "one": "{count} Commit wird niemandem gutgeschrieben: Seine Autor- oder Committer-Adresse gehört keiner Person",
     "other": "{count} Commits werden niemandem gutgeschrieben: Ihre Autor- oder Committer-Adresse gehört keiner Person"
   },
+  "cardCostClosedTask": "Die abgeschlossene Aufgabe „{task}“ und die daraus entstandene Arbeit haben etwa {spent} ausgegeben und damit ihr Limit von {limit} überschritten.",
   "cardCreditsKeepWaiting": "Weiter warten",
   "cardCrewRefusedHeld": "Auf diesem Konto startet keine neue Helfer-Arbeit, und Helfer-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt. Pausieren oder Entfernen des Kontos bleibt in den Einstellungen.",
   "cardCrewRefusedKeep": "Zurückgehalten lassen",
