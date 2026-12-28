@@ -8807,6 +8807,7 @@
     <string name="settingsKeyboardClashSame">%2$s đã chạy “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s chạy “%1$s” %3$s, và bắt đầu bằng phím này</string>
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
+    <string name="settingsKeyboardGiveBack">Trả lại phím</string>
     <string name="settingsKeyboardGroupCards">Câu hỏi và thẻ</string>
     <string name="settingsKeyboardGroupLook">Kích thước, âm thanh và riêng tư</string>
     <string name="settingsKeyboardGroupMove">Di chuyển</string>
@@ -8929,6 +8930,7 @@
     <string name="settingsKeyboardWarningClose">Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu HeyGM không nhận ra ô nhập văn bản của thẻ.</string>
     <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s” đã nhường phím cho lệnh này và vẫn chưa có phím.</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>
     <string name="settingsLanguageDescription">Ngôn ngữ hiển thị trên HeyGM, và ngôn ngữ GM cùng các trợ thủ dùng để viết cho bạn.</string>

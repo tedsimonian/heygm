@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ đã chạy “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ chạy “%1$@” %3$@, và bắt đầu bằng phím này";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
+"settingsKeyboardGiveBack" = "Trả lại phím";
 "settingsKeyboardGroupCards" = "Câu hỏi và thẻ";
 "settingsKeyboardGroupLook" = "Kích thước, âm thanh và riêng tư";
 "settingsKeyboardGroupMove" = "Di chuyển";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu HeyGM không nhận ra ô nhập văn bản của thẻ.";
 "settingsKeyboardWarningOption" = "Khi đã thành phím tắt, %1$@ sẽ không còn gõ được vào ô nhập văn bản nào nữa.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ gõ ra “%1$@”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.";
+"settingsKeyboardWithoutKey" = "“%1$@” đã nhường phím cho lệnh này và vẫn chưa có phím.";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên HeyGM, và ngôn ngữ GM cùng các trợ thủ dùng để viết cho bạn.";

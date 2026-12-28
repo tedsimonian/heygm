@@ -9371,6 +9371,7 @@
     <string name="settingsKeyboardClashSame">%2$s já executa “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s executa “%1$s” %3$s, e começa com esta tecla</string>
     <string name="settingsKeyboardFree">Nenhum outro comando a usa.</string>
+    <string name="settingsKeyboardGiveBack">Devolver</string>
     <string name="settingsKeyboardGroupCards">Perguntas e cartões</string>
     <string name="settingsKeyboardGroupLook">Tamanho, som e privacidade</string>
     <string name="settingsKeyboardGroupMove">Mover-se</string>
@@ -9495,6 +9496,7 @@
     <string name="settingsKeyboardWarningClose">Pressionar esta tecla uma vez pode responder ou fechar um cartão. Isso também pode acontecer enquanto você digita dentro de um cartão se o HeyGM não reconhecer o campo de texto dele.</string>
     <string name="settingsKeyboardWarningOption">%1$s não vai mais digitar em nenhum campo de texto quando for um atalho.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s digita “%1$s”, que nenhum campo de texto vai aceitar desta tecla quando ela for um atalho.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s” cedeu sua tecla a este e continua sem tecla.</string>
     <string name="settingsLanguage">Idioma</string>
     <string name="settingsLanguageDefault">%1$s (padrão)</string>
     <string name="settingsLanguageDescription">As palavras que o HeyGM mostra e o idioma em que seu GM e os ajudantes escrevem para você.</string>
@@ -11700,7 +11702,7 @@
     <string name="shellPromptOnCall">fale, ou digite</string>
     <string name="shellPromptReturnToMessage">pressione %1$s para escrever uma mensagem</string>
     <string name="shellPromptReturnToMessageShort">pressione %1$s para escrever</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s para escrever</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: escrever</string>
     <string name="shellPromptTranscribing">transcrevendo o que você disse</string>
     <string name="shellPromptTranscribingShort">transcrevendo</string>
     <string name="shellPromptVoice">digite, ou pressione/segure o %1$s direito para falar</string>

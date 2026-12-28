@@ -268632,6 +268632,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No other command uses it.`;
   }
+  function settingsKeyboardGiveBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المفتاح`;
+      case "cs":
+        return `Vrátit`;
+      case "de":
+        return `Zurückgeben`;
+      case "es":
+        return `Devolvérsela`;
+      case "fr":
+        return `Le lui rendre`;
+      case "ja":
+        return `キーを戻す`;
+      case "ko":
+        return `키 돌려주기`;
+      case "pl":
+        return `Oddaj skrót`;
+      case "pt-BR":
+        return `Devolver`;
+      case "ru":
+        return `Вернуть`;
+      case "vi":
+        return `Trả lại phím`;
+      case "zh-Hans":
+        return `还给它`;
+      case "zh-Hant":
+        return `還給它`;
+      case "en-XA":
+        return `[Ĝîṽé îţ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Give it back‬`;
+    }
+    return `Give it back`;
+  }
   function settingsKeyboardGroupCards() {
     switch (currentLanguage()) {
       case "ar":
@@ -272990,6 +273025,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${key}‮ types “‬${character}‮”, which no text field will take from this key once it is a shortcut.‬`;
     }
     return `${key} types “${character}”, which no text field will take from this key once it is a shortcut.`;
+  }
+  function settingsKeyboardWithoutKey(input2) {
+    const command2 = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تخلّى «${command2}» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.`;
+      case "cs":
+        return `Příkaz „${command2}“ přenechal svou klávesu tomuto příkazu a stále žádnou nemá.`;
+      case "de":
+        return `„${command2}“ hat seine Taste hierfür abgegeben und hat noch immer keine.`;
+      case "es":
+        return `«${command2}» cedió su tecla a este y sigue sin tecla.`;
+      case "fr":
+        return `« ${command2} » a cédé son raccourci à cette commande et n’en a toujours pas.`;
+      case "ja":
+        return `「${command2}」はこのコマンドにキーを譲ったため、まだキーがありません。`;
+      case "ko":
+        return `“${command2}”의 키가 이 명령으로 옮겨져 아직 키가 없어요.`;
+      case "pl":
+        return `Polecenie „${command2}” oddało swój skrót temu poleceniu i nadal go nie ma.`;
+      case "pt-BR":
+        return `“${command2}” cedeu sua tecla a este e continua sem tecla.`;
+      case "ru":
+        return `Команда «${command2}» отдала свою клавишу этой команде и пока осталась без неё.`;
+      case "vi":
+        return `“${command2}” đã nhường phím cho lệnh này và vẫn chưa có phím.`;
+      case "zh-Hans":
+        return `“${command2}”已把按键让给此命令，目前仍没有按键。`;
+      case "zh-Hant":
+        return `「${command2}」已把按鍵讓給此指令，目前仍沒有按鍵。`;
+      case "en-XA":
+        return `[“${command2}” ĝáṽé ûþ îţš ķéý ƒöŕ ţĥîš öñé, áñð šţîļļ ĥáš ñö ķéý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮“‬${command2}‮” gave up its key for this one, and still has no key.‬`;
+    }
+    return `“${command2}” gave up its key for this one, and still has no key.`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -348734,9 +348805,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "cs":
         return `${key} pro psaní`;
       case "de":
-        return `${key} zum Schreiben`;
+        return `${key}: schreiben`;
       case "es":
-        return `${key} para escribir`;
+        return `${key}: escribir`;
       case "fr":
         return `${key} pour écrire`;
       case "ja":
@@ -348746,7 +348817,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `${key} – pisz`;
       case "pt-BR":
-        return `${key} para escrever`;
+        return `${key}: escrever`;
       case "ru":
         return `${key} — написать`;
       case "vi":
@@ -392928,6 +392999,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashSame,
     settingsKeyboardClashStarts,
     settingsKeyboardFree,
+    settingsKeyboardGiveBack,
     settingsKeyboardGroupCards,
     settingsKeyboardGroupLook,
     settingsKeyboardGroupMove,
@@ -393048,6 +393120,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningClose,
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
+    settingsKeyboardWithoutKey,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -402851,6 +402924,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashSame": ["command", "keys", "place"],
     "settingsKeyboardClashStarts": ["command", "keys", "place"],
     "settingsKeyboardFree": [],
+    "settingsKeyboardGiveBack": [],
     "settingsKeyboardGroupCards": [],
     "settingsKeyboardGroupLook": [],
     "settingsKeyboardGroupMove": [],
@@ -402971,6 +403045,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningClose": [],
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
+    "settingsKeyboardWithoutKey": ["command"],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],

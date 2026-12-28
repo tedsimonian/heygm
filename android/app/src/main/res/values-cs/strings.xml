@@ -9653,6 +9653,7 @@
     <string name="settingsKeyboardClashSame">%2$s už spouští příkaz „%1$s“ %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s spouští příkaz „%1$s“ %3$s a začíná touto klávesou</string>
     <string name="settingsKeyboardFree">Žádný jiný příkaz ji nepoužívá.</string>
+    <string name="settingsKeyboardGiveBack">Vrátit</string>
     <string name="settingsKeyboardGroupCards">Otázky a karty</string>
     <string name="settingsKeyboardGroupLook">Velikost, zvuk a soukromí</string>
     <string name="settingsKeyboardGroupMove">Pohyb po okně</string>
@@ -9778,6 +9779,7 @@
     <string name="settingsKeyboardWarningClose">Jedno stisknutí této klávesy může odpovědět na kartu nebo ji zavřít. Může se to stát i při psaní na kartě, pokud aplikace HeyGM nerozpozná její textové pole.</string>
     <string name="settingsKeyboardWarningOption">Jakmile se %1$s stane klávesovou zkratkou, nebude už psát do žádného textového pole.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s píše „%1$s“; jakmile se z ní stane klávesová zkratka, žádné textové pole tento znak z této klávesy nepřijme.</string>
+    <string name="settingsKeyboardWithoutKey">Příkaz „%1$s“ přenechal svou klávesu tomuto příkazu a stále žádnou nemá.</string>
     <string name="settingsLanguage">Jazyk</string>
     <string name="settingsLanguageDefault">%1$s (výchozí)</string>
     <string name="settingsLanguageDescription">Texty aplikace HeyGM a jazyk, kterým vám píše váš GM a pomocníci.</string>

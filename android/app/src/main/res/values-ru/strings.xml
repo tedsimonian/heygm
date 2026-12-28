@@ -9653,6 +9653,7 @@
     <string name="settingsKeyboardClashSame">Сочетание %2$s уже запускает команду «%1$s» %3$s</string>
     <string name="settingsKeyboardClashStarts">Сочетание %2$s запускает команду «%1$s» %3$s и начинается с этой клавиши</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
+    <string name="settingsKeyboardGiveBack">Вернуть</string>
     <string name="settingsKeyboardGroupCards">Вопросы и карточки</string>
     <string name="settingsKeyboardGroupLook">Размер, звук и приватность</string>
     <string name="settingsKeyboardGroupMove">Перемещение</string>
@@ -9778,6 +9779,7 @@
     <string name="settingsKeyboardWarningClose">Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если HeyGM не распознает её текстовое поле.</string>
     <string name="settingsKeyboardWarningOption">Как только %1$s станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s печатает «%1$s»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.</string>
+    <string name="settingsKeyboardWithoutKey">Команда «%1$s» отдала свою клавишу этой команде и пока осталась без неё.</string>
     <string name="settingsLanguage">Язык</string>
     <string name="settingsLanguageDefault">%1$s (по умолчанию)</string>
     <string name="settingsLanguageDescription">Язык надписей HeyGM и язык, на котором вам пишут GM и помощники.</string>

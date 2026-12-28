@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ lance déjà « %1$@ » %3$@";
 "settingsKeyboardClashStarts" = "%2$@ lance « %1$@ » %3$@, et commence par cette touche";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
+"settingsKeyboardGiveBack" = "Le lui rendre";
 "settingsKeyboardGroupCards" = "Questions et cartes";
 "settingsKeyboardGroupLook" = "Taille, son et confidentialité";
 "settingsKeyboardGroupMove" = "Se déplacer";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si HeyGM ne reconnaît pas son champ de texte.";
 "settingsKeyboardWarningOption" = "%1$@ ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ saisit « %1$@ » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.";
+"settingsKeyboardWithoutKey" = "« %1$@ » a cédé son raccourci à cette commande et n’en a toujours pas.";
 "settingsLanguage" = "Langue";
 "settingsLanguageDefault" = "%1$@ (par défaut)";
 "settingsLanguageDescription" = "Les mots affichés par HeyGM, et la langue dans laquelle votre GM et les assistants vous écrivent.";

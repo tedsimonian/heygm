@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "Skrót %2$@ już uruchamia polecenie „%1$@” %3$@";
 "settingsKeyboardClashStarts" = "Skrót %2$@ uruchamia polecenie „%1$@” %3$@ i zaczyna się od tego klawisza";
 "settingsKeyboardFree" = "Nie używa go żadne inne polecenie.";
+"settingsKeyboardGiveBack" = "Oddaj skrót";
 "settingsKeyboardGroupCards" = "Pytania i karty";
 "settingsKeyboardGroupLook" = "Rozmiar, dźwięk i prywatność";
 "settingsKeyboardGroupMove" = "Poruszanie się";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Jedno naciśnięcie tego klawisza może odpowiedzieć na kartę lub ją zamknąć. Może się to zdarzyć także podczas pisania w karcie, jeśli HeyGM nie rozpozna jej pola tekstowego.";
 "settingsKeyboardWarningOption" = "Gdy ten klawisz stanie się skrótem, %1$@ nie będzie już pisać w żadnym polu tekstowym.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ wpisuje „%1$@”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.";
+"settingsKeyboardWithoutKey" = "Polecenie „%1$@” oddało swój skrót temu poleceniu i nadal go nie ma.";
 "settingsLanguage" = "Język";
 "settingsLanguageDefault" = "%1$@ (domyślny)";
 "settingsLanguageDescription" = "Słowa, które pokazuje HeyGM, oraz język, w którym piszą do ciebie twój GM i pomocnicy.";

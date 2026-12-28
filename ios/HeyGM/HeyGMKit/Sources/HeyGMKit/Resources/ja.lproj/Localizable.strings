@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ はすでに%3$@「%1$@」を実行します";
 "settingsKeyboardClashStarts" = "%2$@ は%3$@「%1$@」を実行し、このキーで始まります";
 "settingsKeyboardFree" = "ほかのコマンドでは使われていません。";
+"settingsKeyboardGiveBack" = "キーを戻す";
 "settingsKeyboardGroupCards" = "質問とカード";
 "settingsKeyboardGroupLook" = "サイズ・音・プライバシー";
 "settingsKeyboardGroupMove" = "移動する";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。HeyGM がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。";
 "settingsKeyboardWarningOption" = "ショートカットにすると、%1$@ ではどのテキスト欄にも入力できなくなります。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ では「%1$@」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。";
+"settingsKeyboardWithoutKey" = "「%1$@」はこのコマンドにキーを譲ったため、まだキーがありません。";
 "settingsLanguage" = "言語";
 "settingsLanguageDefault" = "%1$@（既定）";
 "settingsLanguageDescription" = "HeyGM に表示される言葉と、GMとヘルパーがあなたに書く言語です。";

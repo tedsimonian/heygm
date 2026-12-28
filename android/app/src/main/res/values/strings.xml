@@ -9089,6 +9089,7 @@
     <string name="settingsKeyboardClashSame">%2$s already runs “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s runs “%1$s” %3$s, and starts with this key</string>
     <string name="settingsKeyboardFree">No other command uses it.</string>
+    <string name="settingsKeyboardGiveBack">Give it back</string>
     <string name="settingsKeyboardGroupCards">Questions and cards</string>
     <string name="settingsKeyboardGroupLook">Size, sound and privacy</string>
     <string name="settingsKeyboardGroupMove">Move around</string>
@@ -9212,6 +9213,7 @@
     <string name="settingsKeyboardWarningClose">One press of this key can answer or close a card. This can also happen while typing inside a card if HeyGM does not recognize its text field.</string>
     <string name="settingsKeyboardWarningOption">%1$s will no longer type in any text field once it is a shortcut.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s types “%1$s”, which no text field will take from this key once it is a shortcut.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s” gave up its key for this one, and still has no key.</string>
     <string name="settingsLanguage">Language</string>
     <string name="settingsLanguageDefault">%1$s (default)</string>
     <string name="settingsLanguageDescription">The words HeyGM shows, and the language your GM and helpers write to you in.</string>

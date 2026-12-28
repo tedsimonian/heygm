@@ -9371,6 +9371,7 @@
     <string name="settingsKeyboardClashSame">%2$s lance déjà « %1$s » %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s lance « %1$s » %3$s, et commence par cette touche</string>
     <string name="settingsKeyboardFree">Aucune autre commande ne l’utilise.</string>
+    <string name="settingsKeyboardGiveBack">Le lui rendre</string>
     <string name="settingsKeyboardGroupCards">Questions et cartes</string>
     <string name="settingsKeyboardGroupLook">Taille, son et confidentialité</string>
     <string name="settingsKeyboardGroupMove">Se déplacer</string>
@@ -9495,6 +9496,7 @@
     <string name="settingsKeyboardWarningClose">Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si HeyGM ne reconnaît pas son champ de texte.</string>
     <string name="settingsKeyboardWarningOption">%1$s ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s saisit « %1$s » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.</string>
+    <string name="settingsKeyboardWithoutKey">« %1$s » a cédé son raccourci à cette commande et n’en a toujours pas.</string>
     <string name="settingsLanguage">Langue</string>
     <string name="settingsLanguageDefault">%1$s (par défaut)</string>
     <string name="settingsLanguageDescription">Les mots affichés par HeyGM, et la langue dans laquelle votre GM et les assistants vous écrivent.</string>

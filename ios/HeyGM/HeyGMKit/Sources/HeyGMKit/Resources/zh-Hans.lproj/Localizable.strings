@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ 已在%3$@运行“%1$@”";
 "settingsKeyboardClashStarts" = "%2$@ 在%3$@运行“%1$@”，并以此键开头";
 "settingsKeyboardFree" = "没有其他命令使用它。";
+"settingsKeyboardGiveBack" = "还给它";
 "settingsKeyboardGroupCards" = "问题和卡片";
 "settingsKeyboardGroupLook" = "大小、声音和隐私";
 "settingsKeyboardGroupMove" = "移动";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "按一下这个键就可能回答或关闭卡片。如果 HeyGM 无法识别卡片里的文本框，在卡片中打字时也可能发生这种情况。";
 "settingsKeyboardWarningOption" = "设为快捷键后，%1$@ 将无法再在任何文本框中输入。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 会输入“%1$@”，设为快捷键后，任何文本框都无法再通过这个键输入它。";
+"settingsKeyboardWithoutKey" = "“%1$@”已把按键让给此命令，目前仍没有按键。";
 "settingsLanguage" = "语言";
 "settingsLanguageDefault" = "%1$@（默认）";
 "settingsLanguageDescription" = "HeyGM 显示的文字，以及你的 GM 和助手给你写信时使用的语言。";

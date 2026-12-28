@@ -7,10 +7,12 @@ import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
   endRecording,
+  focusOn,
   keyboardSettings,
   pressWindowKey,
   runFromSearch,
   startRecording,
+  typeInto,
 } from "./windowKeys";
 
 /**
@@ -19,10 +21,13 @@ import {
  * the talk key and for the key that goes to the message box, on a preset with single letters. Completion is the
  * screen and what each new key does. No sign-in, personal data or real
  * microphone: with no voice model on disk, a talk key that starts talking
- * offers the download instead.
+ * offers the download instead. On the Standard keys, the words typed after a
+ * press on Studio reach the box, as its hint says, and a key taken from
+ * another command can be given back.
  */
 
 const TO_MESSAGE = "focus.main-message";
+const SEARCH = "commands.search";
 const NEW_KEY: KeyBinding = { key: "F9" };
 const NEW_KEY_DRAWN = bindingLabel(NEW_KEY, THIS_DESKTOP.keys);
 
@@ -110,6 +115,66 @@ test("the message box draws its keys, and they follow a changed talk key and a c
       await expect(offer).toHaveCount(0);
       await page.keyboard.press("ShiftRight");
       await expect(offer).toBeVisible();
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+test("on the Standard keys, typing after a press on Studio writes the message, and a taken key can go back", async () => {
+  const launched = await launchApp({ withMockProvider: true, keys: "legacy" });
+  const { app, page } = launched;
+  const keyboard = keyboardSettings(page);
+  const prompt = promptInput(page);
+  const studio = page.getByRole("button", { name: m.shellNavStudio(), exact: true });
+  const without = page.locator(`[data-keyboard-without="${SEARCH}"]`);
+  try {
+    await test.step("the letters typed on Studio are the message, after the words already there", async () => {
+      await studio.click();
+      await expect(prompt).not.toBeFocused();
+      await typeInto(studio, "Hello there");
+      await expect(prompt).toHaveValue("Hello there");
+      await studio.click();
+      await typeInto(studio, "!");
+      await expect(prompt).toHaveValue("Hello there!");
+      await prompt.fill("");
+    });
+
+    await test.step("Space and a key held with Ctrl or Alt start no message", async () => {
+      await studio.click();
+      await page.keyboard.press("Space");
+      await page.keyboard.press("Alt+q");
+      await expect(studio).toBeFocused();
+      await expect(prompt).toHaveValue("");
+    });
+
+    await test.step("in Settings, a letter on a button stays there", async () => {
+      await runFromSearch(app, page, "settings.keyboard");
+      await expect(keyboard.section).toBeVisible();
+      await focusOn(keyboard.record(TO_MESSAGE));
+      await typeInto(keyboard.record(TO_MESSAGE), "x");
+      await expect(keyboard.record(TO_MESSAGE)).toBeFocused();
+    });
+
+    await test.step("a taken key is drawn in the sentence that says who has it", async () => {
+      await startRecording(page, TO_MESSAGE);
+      await pressWindowKey(app, "k", ["meta"]);
+      await expect(keyboard.verdict(TO_MESSAGE)).toHaveAttribute("data-keyboard-verdict", "moves");
+      await expect(keyboard.verdict(TO_MESSAGE).locator("kbd")).toHaveCount(1);
+      await endRecording(app, page, "Enter");
+    });
+
+    await test.step("after Reset, the command left with no key is named, and gets it back", async () => {
+      await keyboard.row(TO_MESSAGE).getByRole("button", { name: /^More/ }).click();
+      await page.getByRole("menuitem", { name: m.settingsKeyboardReset(), exact: true }).click();
+      await expect(without).toBeVisible();
+      await without.getByRole("button", { name: m.settingsKeyboardGiveBack() }).click();
+      await expect(without).toHaveCount(0);
+      await expect(keyboard.keys(SEARCH).locator("kbd")).not.toHaveCount(0);
+    });
+
+    await test.step("two characters of one key are drawn once", async () => {
+      await expect(keyboard.keys("cards.next").locator("[data-keyboard-key]")).toHaveCount(1);
     });
   } finally {
     await launched.close();

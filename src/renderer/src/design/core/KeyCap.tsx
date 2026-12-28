@@ -77,7 +77,7 @@ export function KeyWords({ children, oneLine }: { children: string; oneLine?: bo
   return keyWords(children).map((part, at) =>
     "key" in part ? (
       // biome-ignore lint/suspicious/noArrayIndexKey: one sentence's parts, never reordered
-      <span key={at} style={oneLine ? undefined : IN_WORDS}>
+      <span key={at} data-key-in-words="" style={oneLine ? undefined : IN_WORDS}>
         <KeyCap>{part.key.replace(/(?<=^| )[a-z](?= |$)/g, (k) => k.toUpperCase())}</KeyCap>
       </span>
     ) : (

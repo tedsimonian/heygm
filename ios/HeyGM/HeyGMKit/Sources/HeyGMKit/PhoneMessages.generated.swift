@@ -8245,6 +8245,7 @@ public enum PhoneMessages {
     public static func `settingsKeyboardClashSame`(`command`: String, `keys`: String, `place`: String) -> String { PhoneWords.format("settingsKeyboardClashSame", [`command`, `keys`, `place`]) }
     public static func `settingsKeyboardClashStarts`(`command`: String, `keys`: String, `place`: String) -> String { PhoneWords.format("settingsKeyboardClashStarts", [`command`, `keys`, `place`]) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
+    public static func `settingsKeyboardGiveBack`() -> String { PhoneWords.format("settingsKeyboardGiveBack", []) }
     public static func `settingsKeyboardGroupCards`() -> String { PhoneWords.format("settingsKeyboardGroupCards", []) }
     public static func `settingsKeyboardGroupLook`() -> String { PhoneWords.format("settingsKeyboardGroupLook", []) }
     public static func `settingsKeyboardGroupMove`() -> String { PhoneWords.format("settingsKeyboardGroupMove", []) }
@@ -8365,6 +8366,7 @@ public enum PhoneMessages {
     public static func `settingsKeyboardWarningClose`() -> String { PhoneWords.format("settingsKeyboardWarningClose", []) }
     public static func `settingsKeyboardWarningOption`(`key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOption", [`key`]) }
     public static func `settingsKeyboardWarningOptionTypes`(`character`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOptionTypes", [`character`, `key`]) }
+    public static func `settingsKeyboardWithoutKey`(`command`: String) -> String { PhoneWords.format("settingsKeyboardWithoutKey", [`command`]) }
     public static func `settingsLanguage`() -> String { PhoneWords.format("settingsLanguage", []) }
     public static func `settingsLanguageDefault`(`language`: String) -> String { PhoneWords.format("settingsLanguageDefault", [`language`]) }
     public static func `settingsLanguageDescription`() -> String { PhoneWords.format("settingsLanguageDescription", []) }
@@ -19583,6 +19585,7 @@ extension PhoneWords {
         "settingsKeyboardClashSame": ["command", "keys", "place"],
         "settingsKeyboardClashStarts": ["command", "keys", "place"],
         "settingsKeyboardFree": [],
+        "settingsKeyboardGiveBack": [],
         "settingsKeyboardGroupCards": [],
         "settingsKeyboardGroupLook": [],
         "settingsKeyboardGroupMove": [],
@@ -19703,6 +19706,7 @@ extension PhoneWords {
         "settingsKeyboardWarningClose": [],
         "settingsKeyboardWarningOption": ["key"],
         "settingsKeyboardWarningOptionTypes": ["character", "key"],
+        "settingsKeyboardWithoutKey": ["command"],
         "settingsLanguage": [],
         "settingsLanguageDefault": ["language"],
         "settingsLanguageDescription": [],

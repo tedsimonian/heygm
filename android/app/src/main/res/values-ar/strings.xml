@@ -10217,6 +10217,7 @@
     <string name="settingsKeyboardClashSame">%2$s يشغّل «%1$s» بالفعل %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s يشغّل «%1$s» %3$s، ويبدأ بهذا المفتاح</string>
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
+    <string name="settingsKeyboardGiveBack">إعادة المفتاح</string>
     <string name="settingsKeyboardGroupCards">الأسئلة والبطاقات</string>
     <string name="settingsKeyboardGroupLook">الحجم والصوت والخصوصية</string>
     <string name="settingsKeyboardGroupMove">التنقل</string>
@@ -10344,6 +10345,7 @@
     <string name="settingsKeyboardWarningClose">ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف HeyGM على حقل النص فيها.</string>
     <string name="settingsKeyboardWarningOption">لن يكتب %1$s في أي حقل نص بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWarningOptionTypes">يكتب %2$s «%1$s»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.</string>
+    <string name="settingsKeyboardWithoutKey">تخلّى «%1$s» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.</string>
     <string name="settingsLanguage">اللغة</string>
     <string name="settingsLanguageDefault">%1$s (الافتراضية)</string>
     <string name="settingsLanguageDescription">الكلمات التي يعرضها HeyGM، واللغة التي يكتب بها إليك GM والمساعدون.</string>

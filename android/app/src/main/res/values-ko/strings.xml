@@ -8807,6 +8807,7 @@
     <string name="settingsKeyboardClashSame">%2$s은(는) %3$s 이미 “%1$s”을(를) 실행해요</string>
     <string name="settingsKeyboardClashStarts">%2$s은(는) %3$s “%1$s”을(를) 실행하고, 이 키로 시작해요</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
+    <string name="settingsKeyboardGiveBack">키 돌려주기</string>
     <string name="settingsKeyboardGroupCards">질문과 카드</string>
     <string name="settingsKeyboardGroupLook">크기, 소리, 개인정보</string>
     <string name="settingsKeyboardGroupMove">이동하기</string>
@@ -8929,6 +8930,7 @@
     <string name="settingsKeyboardWarningClose">이 키를 한 번만 눌러도 카드에 답하거나 카드를 닫을 수 있어요. HeyGM가 카드의 입력란을 알아보지 못하면 카드 안에서 입력하는 중에도 그럴 수 있어요.</string>
     <string name="settingsKeyboardWarningOption">단축키로 정하면 어떤 입력란에서도 %1$s 키로 입력할 수 없게 돼요.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 키를 누르면 “%1$s” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.</string>
+    <string name="settingsKeyboardWithoutKey">“%1$s”의 키가 이 명령으로 옮겨져 아직 키가 없어요.</string>
     <string name="settingsLanguage">언어</string>
     <string name="settingsLanguageDefault">%1$s(기본)</string>
     <string name="settingsLanguageDescription">HeyGM가 보여 주는 말, 그리고 GM과 도우미들이 여러분에게 쓰는 언어예요.</string>

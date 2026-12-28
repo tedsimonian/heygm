@@ -9653,6 +9653,7 @@
     <string name="settingsKeyboardClashSame">Skrót %2$s już uruchamia polecenie „%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">Skrót %2$s uruchamia polecenie „%1$s” %3$s i zaczyna się od tego klawisza</string>
     <string name="settingsKeyboardFree">Nie używa go żadne inne polecenie.</string>
+    <string name="settingsKeyboardGiveBack">Oddaj skrót</string>
     <string name="settingsKeyboardGroupCards">Pytania i karty</string>
     <string name="settingsKeyboardGroupLook">Rozmiar, dźwięk i prywatność</string>
     <string name="settingsKeyboardGroupMove">Poruszanie się</string>
@@ -9778,6 +9779,7 @@
     <string name="settingsKeyboardWarningClose">Jedno naciśnięcie tego klawisza może odpowiedzieć na kartę lub ją zamknąć. Może się to zdarzyć także podczas pisania w karcie, jeśli HeyGM nie rozpozna jej pola tekstowego.</string>
     <string name="settingsKeyboardWarningOption">Gdy ten klawisz stanie się skrótem, %1$s nie będzie już pisać w żadnym polu tekstowym.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s wpisuje „%1$s”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.</string>
+    <string name="settingsKeyboardWithoutKey">Polecenie „%1$s” oddało swój skrót temu poleceniu i nadal go nie ma.</string>
     <string name="settingsLanguage">Język</string>
     <string name="settingsLanguageDefault">%1$s (domyślny)</string>
     <string name="settingsLanguageDescription">Słowa, które pokazuje HeyGM, oraz język, w którym piszą do ciebie twój GM i pomocnicy.</string>

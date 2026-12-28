@@ -241,8 +241,10 @@ const HINT_OVER_FIELD: React.CSSProperties = {
   pointerEvents: "none",
 };
 
-/** The width a drawn key adds round its words: its sides, its picture and the clear air beside it. */
-const KEY_ROOM = 24;
+/** The width a drawn key adds to its written name: its sides and the clear air beside it. */
+const KEY_ROOM = 16;
+/** What a key's picture, such as Shift's arrow, takes besides. */
+const PICTURE_ROOM = 16;
 
 /** `lineWidthIn` for a hint: its words, and the room its drawn keys take besides. */
 function hintWidthIn(style: CSSStyleDeclaration): ((hint: string) => number) | undefined {
@@ -252,8 +254,9 @@ function hintWidthIn(style: CSSStyleDeclaration): ((hint: string) => number) | u
     const caps = keyWords(hint).flatMap((part) =>
       "key" in part ? keyCapFaces(part.key).flat() : [],
     );
+    const room = caps.reduce((sum, cap) => sum + KEY_ROOM + (cap.picture ? PICTURE_ROOM : 0), 0);
     const drawn = withoutKeyMarks(hint) !== hint;
-    return widthOf(withoutKeyMarks(hint)) + (drawn ? caps.length * KEY_ROOM : 0);
+    return widthOf(withoutKeyMarks(hint)) + (drawn ? room : 0);
   };
 }
 

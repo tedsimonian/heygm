@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ يشغّل «%1$@» بالفعل %3$@";
 "settingsKeyboardClashStarts" = "%2$@ يشغّل «%1$@» %3$@، ويبدأ بهذا المفتاح";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
+"settingsKeyboardGiveBack" = "إعادة المفتاح";
 "settingsKeyboardGroupCards" = "الأسئلة والبطاقات";
 "settingsKeyboardGroupLook" = "الحجم والصوت والخصوصية";
 "settingsKeyboardGroupMove" = "التنقل";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف HeyGM على حقل النص فيها.";
 "settingsKeyboardWarningOption" = "لن يكتب %1$@ في أي حقل نص بعد أن يصبح اختصارًا.";
 "settingsKeyboardWarningOptionTypes" = "يكتب %2$@ «%1$@»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.";
+"settingsKeyboardWithoutKey" = "تخلّى «%1$@» عن مفتاحه لهذا الأمر، ولا يزال بلا مفتاح.";
 "settingsLanguage" = "اللغة";
 "settingsLanguageDefault" = "%1$@ (الافتراضية)";
 "settingsLanguageDescription" = "الكلمات التي يعرضها HeyGM، واللغة التي يكتب بها إليك GM والمساعدون.";

@@ -74,7 +74,7 @@ describe("the built-in plugin", () => {
       ["general", "Basics", "wide"],
       ["appearance", "Look and sound", "wide"],
       ["panels", "Keep a list open", "wide"],
-      ["keyboard", "Change a key", "wide"],
+      ["keyboard", "Keyboard shortcuts", "wide"],
       ["projects", "Your games", "wide"],
       ["subscriptions", "AI accounts", "wide"],
       ["runbooks", "Guides", "wide"],

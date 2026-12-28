@@ -107,6 +107,12 @@ const pendingLabelBox: React.CSSProperties = {
   paddingBlock: PENDING_LABEL_AIR,
 };
 
+/** A button's own words, also where a mark stands after them, as a link's votes do. */
+function wordsOf(children: React.ReactNode): string | undefined {
+  const first = Array.isArray(children) ? children[0] : children;
+  return typeof first === "string" ? first : undefined;
+}
+
 export function Button({
   variant = "primary",
   size = "md",
@@ -134,7 +140,7 @@ export function Button({
   const unavailable = disabled || pending;
   // The note on rest, the pointer's or the keyboard's focus (./restLabel).
   const restLabel = useRestLabelWith(
-    note ?? (keys && typeof children === "string" ? children : undefined),
+    note ?? (keys ? wordsOf(children) : undefined),
     { fact: note !== undefined, keys: note === undefined ? keys : undefined },
     { ref, onPointerEnter, onPointerLeave, onFocus, onBlur, onKeyDown },
   );

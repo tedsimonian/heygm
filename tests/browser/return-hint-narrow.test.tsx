@@ -45,6 +45,7 @@ test("at the narrowest box, every language's return hint names Emacs's Ctrl+X m 
   const dock = document.querySelector<HTMLElement>("[data-prompt-dock]");
   await expect.poll(() => dock?.getBoundingClientRect().width).toBe(PROMPT_MIN_WIDTH);
 
+  const cut: { language: string; width?: number | undefined; room?: number | undefined }[] = [];
   const shown: { language: string; hint: string; width: number; room: number }[] = [];
   for (const language of CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag))) {
     const forms = inLanguage(language, () => [
@@ -62,7 +63,12 @@ test("at the narrowest box, every language's return hint names Emacs's Ctrl+X m 
       .poll(() => document.activeElement !== messageBox() && forms.includes(hint()))
       .toBe(true);
     shown.push({ language, hint: hint(), ...measured() });
+    // The drawn hint, whose keys take more room than their names, is whole too.
+    const drawn = document.querySelector<HTMLElement>("[data-prompt-dock] [data-composer-hint]");
+    if (!drawn || drawn.scrollWidth > drawn.clientWidth)
+      cut.push({ language, width: drawn?.scrollWidth, room: drawn?.clientWidth });
   }
+  expect(cut).toEqual([]);
   expect(shown.filter(({ hint, width, room }) => !hint.includes(KEY) || width > room)).toEqual([]);
 });
 

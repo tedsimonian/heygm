@@ -8807,6 +8807,7 @@
     <string name="settingsKeyboardClashSame">%2$s はすでに%3$s「%1$s」を実行します</string>
     <string name="settingsKeyboardClashStarts">%2$s は%3$s「%1$s」を実行し、このキーで始まります</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
+    <string name="settingsKeyboardGiveBack">キーを戻す</string>
     <string name="settingsKeyboardGroupCards">質問とカード</string>
     <string name="settingsKeyboardGroupLook">サイズ・音・プライバシー</string>
     <string name="settingsKeyboardGroupMove">移動する</string>
@@ -8929,6 +8930,7 @@
     <string name="settingsKeyboardWarningClose">このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。HeyGM がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。</string>
     <string name="settingsKeyboardWarningOption">ショートカットにすると、%1$s ではどのテキスト欄にも入力できなくなります。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s では「%1$s」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。</string>
+    <string name="settingsKeyboardWithoutKey">「%1$s」はこのコマンドにキーを譲ったため、まだキーがありません。</string>
     <string name="settingsLanguage">言語</string>
     <string name="settingsLanguageDefault">%1$s（既定）</string>
     <string name="settingsLanguageDescription">HeyGM に表示される言葉と、GMとヘルパーがあなたに書く言語です。</string>

@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ už spouští příkaz „%1$@“ %3$@";
 "settingsKeyboardClashStarts" = "%2$@ spouští příkaz „%1$@“ %3$@ a začíná touto klávesou";
 "settingsKeyboardFree" = "Žádný jiný příkaz ji nepoužívá.";
+"settingsKeyboardGiveBack" = "Vrátit";
 "settingsKeyboardGroupCards" = "Otázky a karty";
 "settingsKeyboardGroupLook" = "Velikost, zvuk a soukromí";
 "settingsKeyboardGroupMove" = "Pohyb po okně";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Jedno stisknutí této klávesy může odpovědět na kartu nebo ji zavřít. Může se to stát i při psaní na kartě, pokud aplikace HeyGM nerozpozná její textové pole.";
 "settingsKeyboardWarningOption" = "Jakmile se %1$@ stane klávesovou zkratkou, nebude už psát do žádného textového pole.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ píše „%1$@“; jakmile se z ní stane klávesová zkratka, žádné textové pole tento znak z této klávesy nepřijme.";
+"settingsKeyboardWithoutKey" = "Příkaz „%1$@“ přenechal svou klávesu tomuto příkazu a stále žádnou nemá.";
 "settingsLanguage" = "Jazyk";
 "settingsLanguageDefault" = "%1$@ (výchozí)";
 "settingsLanguageDescription" = "Texty aplikace HeyGM a jazyk, kterým vám píše váš GM a pomocníci.";

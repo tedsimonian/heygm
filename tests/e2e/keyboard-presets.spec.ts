@@ -8,6 +8,7 @@ import {
   type KeyBinding,
   type KeyChord,
 } from "../../src/shared/keyboard";
+import { drawnOnce } from "../../src/shared/keymap";
 import { PRESET_IDS, type PresetId, presetKeys, TMUX_PREFIX } from "../../src/shared/keyPresets";
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
@@ -59,7 +60,9 @@ function keysHere(preset: PresetId, id: AnyCommandId, prefix?: KeyChord): readon
   return presetKeys(preset, id, THIS_DESKTOP.keys, prefix);
 }
 
-async function showsKeys(page: Page, id: AnyCommandId, bindings: readonly KeyBinding[]) {
+async function showsKeys(page: Page, id: AnyCommandId, keys: readonly KeyBinding[]) {
+  // One key named by both of its characters is drawn once.
+  const bindings = drawnOnce(keys);
   await expect(keyboardSettings(page).row(id).locator("[data-keyboard-key]")).toHaveCount(
     bindings.length,
   );

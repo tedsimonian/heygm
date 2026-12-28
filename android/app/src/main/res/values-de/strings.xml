@@ -9089,6 +9089,7 @@
     <string name="settingsKeyboardClashSame">%2$s führt %3$s bereits „%1$s“ aus</string>
     <string name="settingsKeyboardClashStarts">%2$s führt %3$s „%1$s“ aus und beginnt mit dieser Taste</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
+    <string name="settingsKeyboardGiveBack">Zurückgeben</string>
     <string name="settingsKeyboardGroupCards">Fragen und Karten</string>
     <string name="settingsKeyboardGroupLook">Größe, Ton und Privatsphäre</string>
     <string name="settingsKeyboardGroupMove">Umherbewegen</string>
@@ -9212,6 +9213,7 @@
     <string name="settingsKeyboardWarningClose">Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn HeyGM ihr Textfeld nicht erkennt.</string>
     <string name="settingsKeyboardWarningOption">%1$s tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s tippt „%1$s“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.</string>
+    <string name="settingsKeyboardWithoutKey">„%1$s“ hat seine Taste hierfür abgegeben und hat noch immer keine.</string>
     <string name="settingsLanguage">Sprache</string>
     <string name="settingsLanguageDefault">%1$s (Standard)</string>
     <string name="settingsLanguageDescription">Die Wörter, die HeyGM anzeigt, und die Sprache, in der dein GM und deine Helfer dir schreiben.</string>
@@ -11369,7 +11371,7 @@
     <string name="shellPromptOnCall">sprechen oder tippen</string>
     <string name="shellPromptReturnToMessage">drück %1$s, um eine Nachricht zu schreiben</string>
     <string name="shellPromptReturnToMessageShort">drück %1$s zum Schreiben</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s zum Schreiben</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: schreiben</string>
     <string name="shellPromptTranscribing">wandle um, was du gesagt hast</string>
     <string name="shellPromptTranscribingShort">wandle um</string>
     <string name="shellPromptVoice">tippen oder rechte %1$s drücken/halten zum Sprechen</string>

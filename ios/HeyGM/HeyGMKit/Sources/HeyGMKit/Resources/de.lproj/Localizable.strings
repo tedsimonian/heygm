@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ führt %3$@ bereits „%1$@“ aus";
 "settingsKeyboardClashStarts" = "%2$@ führt %3$@ „%1$@“ aus und beginnt mit dieser Taste";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
+"settingsKeyboardGiveBack" = "Zurückgeben";
 "settingsKeyboardGroupCards" = "Fragen und Karten";
 "settingsKeyboardGroupLook" = "Größe, Ton und Privatsphäre";
 "settingsKeyboardGroupMove" = "Umherbewegen";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn HeyGM ihr Textfeld nicht erkennt.";
 "settingsKeyboardWarningOption" = "%1$@ tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ tippt „%1$@“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.";
+"settingsKeyboardWithoutKey" = "„%1$@“ hat seine Taste hierfür abgegeben und hat noch immer keine.";
 "settingsLanguage" = "Sprache";
 "settingsLanguageDefault" = "%1$@ (Standard)";
 "settingsLanguageDescription" = "Die Wörter, die HeyGM anzeigt, und die Sprache, in der dein GM und deine Helfer dir schreiben.";
@@ -10042,7 +10044,7 @@
 "shellPromptOnCall" = "sprechen oder tippen";
 "shellPromptReturnToMessage" = "drück %1$@, um eine Nachricht zu schreiben";
 "shellPromptReturnToMessageShort" = "drück %1$@ zum Schreiben";
-"shellPromptReturnToMessageShortest" = "%1$@ zum Schreiben";
+"shellPromptReturnToMessageShortest" = "%1$@: schreiben";
 "shellPromptTranscribing" = "wandle um, was du gesagt hast";
 "shellPromptTranscribingShort" = "wandle um";
 "shellPromptVoice" = "tippen oder rechte %1$@ drücken/halten zum Sprechen";

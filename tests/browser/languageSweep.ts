@@ -60,6 +60,7 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       '[data-settings-foot] [data-settings-open="version"]',
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
+      "[data-key-cap]",
     ].join(","),
   )) {
     const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
@@ -115,8 +116,9 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
               );
       failures.push(`${key} ${kind}: ${valueKey}`);
     };
-    // One translated sentence around an element of its own: a duration's span, an offered version's link.
-    if (el.matches("[data-time-whole], [data-update-line]")) {
+    // One translated sentence around an element of its own: a duration's span, an offered version's
+    // link, a key drawn among the words.
+    if (el.matches("[data-time-whole], [data-update-line], :has(> [data-key-in-words])")) {
       inspect(el.textContent ?? "", "text");
       continue;
     }

@@ -882,6 +882,17 @@ The window opens with the caret in the main message, in every preset: `HomePromp
 It takes the keys before the first mate is ready too, since only a send waits for that (`docs/composer.md`, "At launch").
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
+While no letter is a command,
+as on the Standard keys,
+a letter typed on home where no text field,
+menu,
+list or dialog has the keyboard starts the message (`followTypedWords`,
+`src/renderer/src/app/notTypingKeys.ts`):
+the box says "type",
+and a click on Studio leaves the keyboard on that word.
+The box takes focus during the press, so the letter lands after the words already there; Space stays the button's, and a key held with Ctrl, ⌘ or Alt starts nothing.
+With keys that run only when not typing, the letter is a command's and the hint names the key that goes to the box instead.
+
 A shortcut never changes whether a person is typing while a card is left to act on.
 It may move focus to the thing it acted on; only the person moves the caret into a text field or out of one.
 This holds in every preset, so a key that pages, answers or puts a card aside can be pressed again at once, with no Escape between.
@@ -997,7 +1008,9 @@ its keys as key caps,
 and "Changed" when a person changed them;
 a search narrows it by words or keys.
 Each row has Change key,
-Remove (no key at all) and Reset (the chosen preset's keys);
+Remove (no key at all) and Reset (the chosen preset's keys),
+after which a command that once gave this one its key and still has none is named under the row,
+with a button that gives it back (`leftWithoutKey`);
 Reset all keys,
 beside the search,
 asks once ("Confirm reset") and puts every command back to the chosen preset's keys.

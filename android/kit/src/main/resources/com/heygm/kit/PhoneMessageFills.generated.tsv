@@ -8239,6 +8239,7 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardFree		
+settingsKeyboardGiveBack		
 settingsKeyboardGroupCards		
 settingsKeyboardGroupLook		
 settingsKeyboardGroupMove		
@@ -8359,6 +8360,7 @@ settingsKeyboardUnreadable
 settingsKeyboardWarningClose		
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
+settingsKeyboardWithoutKey	command	
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		

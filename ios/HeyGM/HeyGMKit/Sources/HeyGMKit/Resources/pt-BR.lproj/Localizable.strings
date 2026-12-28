@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "%2$@ já executa “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ executa “%1$@” %3$@, e começa com esta tecla";
 "settingsKeyboardFree" = "Nenhum outro comando a usa.";
+"settingsKeyboardGiveBack" = "Devolver";
 "settingsKeyboardGroupCards" = "Perguntas e cartões";
 "settingsKeyboardGroupLook" = "Tamanho, som e privacidade";
 "settingsKeyboardGroupMove" = "Mover-se";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Pressionar esta tecla uma vez pode responder ou fechar um cartão. Isso também pode acontecer enquanto você digita dentro de um cartão se o HeyGM não reconhecer o campo de texto dele.";
 "settingsKeyboardWarningOption" = "%1$@ não vai mais digitar em nenhum campo de texto quando for um atalho.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ digita “%1$@”, que nenhum campo de texto vai aceitar desta tecla quando ela for um atalho.";
+"settingsKeyboardWithoutKey" = "“%1$@” cedeu sua tecla a este e continua sem tecla.";
 "settingsLanguage" = "Idioma";
 "settingsLanguageDefault" = "%1$@ (padrão)";
 "settingsLanguageDescription" = "As palavras que o HeyGM mostra e o idioma em que seu GM e os ajudantes escrevem para você.";
@@ -10042,7 +10044,7 @@
 "shellPromptOnCall" = "fale, ou digite";
 "shellPromptReturnToMessage" = "pressione %1$@ para escrever uma mensagem";
 "shellPromptReturnToMessageShort" = "pressione %1$@ para escrever";
-"shellPromptReturnToMessageShortest" = "%1$@ para escrever";
+"shellPromptReturnToMessageShortest" = "%1$@: escrever";
 "shellPromptTranscribing" = "transcrevendo o que você disse";
 "shellPromptTranscribingShort" = "transcrevendo";
 "shellPromptVoice" = "digite, ou pressione/segure o %1$@ direito para falar";

@@ -1,12 +1,20 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
 import { bindingLabel, DEFAULT_BINDINGS } from "@shared/keyboard";
-import { DEFAULT_SAVED_KEYMAP, presetKeymap, resolveBindings } from "@shared/keymap";
+import { markKey, withoutKeyMarks } from "@shared/keyCaps";
+import {
+  DEFAULT_SAVED_KEYMAP,
+  drawnOnce,
+  presetKeymap,
+  resolveBindings,
+  withCatalogKeys,
+} from "@shared/keymap";
 import { TMUX_PREFIX } from "@shared/keyPresets";
 import { describe, expect, it } from "vitest";
 import {
   keysAfterPress,
   keysTried,
+  leftWithoutKey,
   recorderKey,
   recorderVerdict,
   savedAfterRecording,
@@ -83,7 +91,7 @@ describe("Keyboard settings' recorder", () => {
     expect(recorderVerdict("cards.next", null, DEFAULT_BINDINGS)).toEqual({ kind: "empty" });
     expect(recorderVerdict("cards.next", { key: "q", meta: true }, DEFAULT_BINDINGS)).toEqual({
       kind: "refused",
-      reason: "⌘Q quits HeyGM",
+      reason: `${markKey("⌘Q")} quits HeyGM`,
     });
     expect(
       recorderVerdict("cards.next", { key: "]", meta: true, shift: true }, DEFAULT_BINDINGS),
@@ -92,11 +100,11 @@ describe("Keyboard settings' recorder", () => {
       kind: "free",
     });
     const moves = recorderVerdict("cards.next", { key: "k", meta: true }, DEFAULT_BINDINGS);
-    expect(moves.kind === "moves" && moves.words).toBe(
+    expect(moves.kind === "moves" && withoutKeyMarks(moves.words)).toBe(
       "⌘K already runs “Search commands” anywhere in the window. Saving moves it here, and “Search commands” will have no key.",
     );
     const keeps = recorderVerdict("cards.next", { key: "=", meta: true }, DEFAULT_BINDINGS);
-    expect(keeps.kind === "moves" && keeps.words).toMatch(
+    expect(keeps.kind === "moves" && withoutKeyMarks(keeps.words)).toMatch(
       /“Make everything larger” keeps its other keys\.$/,
     );
     expect(
@@ -107,7 +115,7 @@ describe("Keyboard settings' recorder", () => {
       ),
     ).toEqual({
       kind: "refused",
-      reason: "⌘K runs “Search commands” anywhere in the window, so it can't start two keys",
+      reason: `${markKey("⌘K")} runs “Search commands” anywhere in the window, so it can't start two keys`,
     });
   });
 
@@ -189,7 +197,7 @@ describe("recording on tmux", () => {
     expect(takesSecondKey("settings.open", first, [], "mac", TMUX_PREFIX)).toBe(true);
     expect(recorderVerdict("settings.open", first, bindings, [], "mac", TMUX_PREFIX)).toEqual({
       kind: "refused",
-      reason: m.settingsKeyboardPrefixAlone({ key: "⌃B" }),
+      reason: m.settingsKeyboardPrefixAlone({ key: markKey("⌃B") }),
     });
     const both = keysAfterPress("settings.open", first, key(","), [], "mac", TMUX_PREFIX);
     expect(bindingLabel(both)).toBe("⌃B ,");
@@ -227,5 +235,36 @@ describe("trying one key after another", () => {
       );
     expect(tried("1", "y")).toEqual({ key: "y", ctrl: true });
     expect(tried("d", "e")).toEqual({ key: "d", ctrl: true, second: { key: "e", ctrl: true } });
+  });
+});
+
+describe("a row's keys and what a reset leaves", () => {
+  it("draws one key named by both of its characters once", () => {
+    const plain = { key: "]", ctrl: true, shift: true };
+    const shifted = { key: "}", ctrl: true, shift: true };
+    expect(drawnOnce([plain, shifted])).toEqual([plain]);
+    expect(drawnOnce([shifted])).toEqual([shifted]);
+    expect(drawnOnce([plain, { ...shifted, alt: true }])).toHaveLength(2);
+  });
+
+  it("names the command that gave its only key and still has none, and no other", () => {
+    const saved = presetKeymap("legacy");
+    const bindings = resolveBindings(saved);
+    const taken = savedAfterRecording(
+      saved,
+      bindings,
+      "cards.next",
+      { key: "k", meta: true },
+      "replace",
+    );
+    if (!taken) throw new Error("the key was not saved");
+    const back = withCatalogKeys(taken, "cards.next");
+    expect(leftWithoutKey(taken, back, "cards.next")).toEqual(["commands.search"]);
+    // A key removed on purpose was never taken by the command that was reset.
+    const removed = { ...taken, keys: { ...taken.keys, "settings.open": [] } };
+    expect(leftWithoutKey(removed, withCatalogKeys(removed, "cards.next"), "cards.next")).toEqual([
+      "commands.search",
+    ]);
+    expect(leftWithoutKey(saved, saved, "cards.next")).toEqual([]);
   });
 });

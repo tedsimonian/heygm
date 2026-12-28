@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+import { useRestLabel } from "../design/core/restLabel";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { openGamePath } from "../game/gamePathStore";
 import { CoveredCall } from "./CoveredCall";
@@ -127,15 +128,25 @@ function WindowControls() {
   );
 }
 
-/** One word of the bar: a quiet button, marked while its screen is the one shown. */
+/**
+ * One word of the bar: a quiet button, marked while its screen is the one
+ * shown. The command's key shows on rest, so the bar itself stays words.
+ */
 function Word({
   children,
   here = false,
+  keys,
   ...rest
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { here?: boolean }) {
+}: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+  children: string;
+  here?: boolean;
+  keys?: string | undefined;
+}) {
+  const restLabel = useRestLabel(keys ? children : undefined, { keys });
   return (
     <button
       {...rest}
+      {...restLabel}
       type="button"
       className="fm-bar-word"
       aria-current={here ? "page" : undefined}
@@ -160,9 +171,9 @@ export type TopBarProps = {
 export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const home = view === "home";
-  const { keys: _settings, ...settingsKeys } = useCommandKeys("settings.open");
-  const { keys: _find, ...findKeys } = useCommandKeys("commands.search");
-  const { keys: _story, ...storyKeys } = useCommandKeys("story.open");
+  const settingsKeys = useCommandKeys("settings.open");
+  const findKeys = useCommandKeys("commands.search");
+  const storyKeys = useCommandKeys("story.open");
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";

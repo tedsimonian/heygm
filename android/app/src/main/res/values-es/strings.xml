@@ -9371,6 +9371,7 @@
     <string name="settingsKeyboardClashSame">%2$s ya ejecuta «%1$s» %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s ejecuta «%1$s» %3$s, y empieza con esta tecla</string>
     <string name="settingsKeyboardFree">Ningún otro comando la usa.</string>
+    <string name="settingsKeyboardGiveBack">Devolvérsela</string>
     <string name="settingsKeyboardGroupCards">Preguntas y tarjetas</string>
     <string name="settingsKeyboardGroupLook">Tamaño, sonido y privacidad</string>
     <string name="settingsKeyboardGroupMove">Moverse</string>
@@ -9495,6 +9496,7 @@
     <string name="settingsKeyboardWarningClose">Una sola pulsación de esta tecla puede responder o cerrar una tarjeta. También puede pasar mientras escribes dentro de una tarjeta si HeyGM no reconoce su campo de texto.</string>
     <string name="settingsKeyboardWarningOption">%1$s dejará de escribir en cualquier campo de texto en cuanto sea un atajo.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s escribe «%1$s», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.</string>
+    <string name="settingsKeyboardWithoutKey">«%1$s» cedió su tecla a este y sigue sin tecla.</string>
     <string name="settingsLanguage">Idioma</string>
     <string name="settingsLanguageDefault">%1$s (predeterminado)</string>
     <string name="settingsLanguageDescription">Las palabras que muestra HeyGM y el idioma en que te escriben tu GM y tus ayudantes.</string>
@@ -11700,7 +11702,7 @@
     <string name="shellPromptOnCall">habla o escribe</string>
     <string name="shellPromptReturnToMessage">presiona %1$s para escribir un mensaje</string>
     <string name="shellPromptReturnToMessageShort">presiona %1$s para escribir</string>
-    <string name="shellPromptReturnToMessageShortest">%1$s para escribir</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s: escribir</string>
     <string name="shellPromptTranscribing">transcribiendo lo que dijiste</string>
     <string name="shellPromptTranscribingShort">transcribiendo</string>
     <string name="shellPromptVoice">escribe, o presiona o mantén %1$s derecha para hablar</string>

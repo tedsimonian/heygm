@@ -7958,6 +7958,7 @@
 "settingsKeyboardClashSame" = "Сочетание %2$@ уже запускает команду «%1$@» %3$@";
 "settingsKeyboardClashStarts" = "Сочетание %2$@ запускает команду «%1$@» %3$@ и начинается с этой клавиши";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
+"settingsKeyboardGiveBack" = "Вернуть";
 "settingsKeyboardGroupCards" = "Вопросы и карточки";
 "settingsKeyboardGroupLook" = "Размер, звук и приватность";
 "settingsKeyboardGroupMove" = "Перемещение";
@@ -8077,6 +8078,7 @@
 "settingsKeyboardWarningClose" = "Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если HeyGM не распознает её текстовое поле.";
 "settingsKeyboardWarningOption" = "Как только %1$@ станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ печатает «%1$@»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.";
+"settingsKeyboardWithoutKey" = "Команда «%1$@» отдала свою клавишу этой команде и пока осталась без неё.";
 "settingsLanguage" = "Язык";
 "settingsLanguageDefault" = "%1$@ (по умолчанию)";
 "settingsLanguageDescription" = "Язык надписей HeyGM и язык, на котором вам пишут GM и помощники.";
