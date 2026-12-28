@@ -25,7 +25,7 @@ export const staleOffer: Scenario =
   ({ body, isFirstmate, wantsStream, latestUserTail }) => {
     if (isFirstmate || !wantsStream) return undefined;
     if (!isFirstmate && body.includes(STALE_OFFER_PROMPT_MARKER) && wantsStream) {
-      if (latestUserTail.includes("the user chose")) {
+      if (latestUserTail.includes('the user chose \\"')) {
         return { text: "Retrying on the queue flush, as chosen." };
       }
       if (!calledTool(latestUserTail, "emit_card")) {
