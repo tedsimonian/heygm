@@ -25,6 +25,7 @@ To add a word, add its row and its two messages in every language, using the wor
 
 `src/renderer/src/words/wordsOnScreen.ts` reads the text already on screen and draws the lines with a CSS Custom Highlight, so no screen has code for it.
 The markup, copying, selecting and what assistive technology reads stay as they are.
+The line is dotted, because a solid line is a link; Story's names have the same dots.
 `FRAME_WORDS_SCRIPT` (`src/shared/plugins/frameWordsScript.ts`) does the same inside a card's page and a panel, with the words the window sends it.
 A page whose host sends none, such as a shared card's public page or a phone's, underlines nothing.
 

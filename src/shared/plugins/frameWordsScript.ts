@@ -92,6 +92,6 @@ export const FRAME_WORDS_SCRIPT = `
     if (hit && (!chosen || chosen.isCollapsed)) wordsPoint(hit, true);
   });
   var wordsStyle = document.createElement("style");
-  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline 1.5px var(--accent);text-underline-offset:3px}";
+  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
   document.head.appendChild(wordsStyle);
 `;

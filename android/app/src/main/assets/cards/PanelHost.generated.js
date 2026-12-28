@@ -420711,7 +420711,7 @@ ${FRAME_PRIVATE_FINDER}
     if (hit && (!chosen || chosen.isCollapsed)) wordsPoint(hit, true);
   });
   var wordsStyle = document.createElement("style");
-  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline 1.5px var(--accent);text-underline-offset:3px}";
+  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
   document.head.appendChild(wordsStyle);
 `;
   function transferReadValue(previous, next) {
@@ -421621,7 +421621,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-Cs6U4Ia/AhRscSLA5j5r3bQu/kTr2kN465Qiwf7Tfi8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-2KSylt9bcNj7VBznEKDmSXcwC3KXeOD+AS61g7SaXaM=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
