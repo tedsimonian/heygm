@@ -1624,7 +1624,7 @@
 "commandUpdatesLater" = "Atualizar mais tarde";
 "commandUpdatesLaterWords" = "atualização, depois, cancelar, salvando, trabalho";
 "commandUpdatesShow" = "Mostrar a atualização disponível";
-"commandUpdatesShowWords" = "atualização, atualizar, reiniciar, estável, alfa";
+"commandUpdatesShowWords" = "atualização, atualizar, reiniciar, estável, beta";
 "commandUsageUnit" = "Trocar as unidades de Uso";
 "commandUsageUnitWords" = "tokens, custo, dólares, estimativa";
 "commandUsageWrapped" = "Abrir Wrapped";
@@ -8993,7 +8993,7 @@
 "settingsTwoHomes" = "Outro computador também diz que executa seu GM, depois de assumir por conta própria.";
 "settingsTwoHomesNamed" = "%1$@ também diz que executa seu GM, depois de assumir por conta própria.";
 "settingsTwoHomesStay" = "Este computador fica com %1$@. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu GM e mantém uma cópia.";
-"settingsUpdateChannelAbout" = "“Estável” acompanha as versões publicadas. “Alfa” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.";
+"settingsUpdateChannelAbout" = "“Estável” acompanha as versões publicadas. “Beta” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.";
 "settingsUpdateChannelCask" = "Esta cópia segue o cask do Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Para atualizar esta cópia, execute";
 "settingsUpdateChannelFollowsHere" = "Todos os computadores acompanham a versão deste computador.";
@@ -9767,7 +9767,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "Não foi possível transcrever isso. Você ainda pode digitar.";
 "shellTranscribeGraphicsMemory" = "O ditado precisa de cerca de 2,5 GB de memória da placa de vídeo, mais do que este computador tem livre. Você ainda pode digitar.";
-"shellUpdateAlpha" = "Atualizações alfa";
+"shellUpdateAlpha" = "Atualizações beta";
 "shellUpdateAvailable" = "Atualização disponível: %1$@";
 "shellUpdateInstall" = "Instalar";
 "shellUpdateInstalled" = "Você tem a %1$@";
@@ -10361,8 +10361,9 @@
 "updateAppImageMissing" = "O HeyGM não encontra a AppImage de onde está rodando, então nada foi instalado.";
 "updateAppImageNotReplaced" = "O HeyGM não consegue substituir %1$@. Mova o arquivo para uma pasta sua, como sua pasta pessoal, e tente de novo.";
 "updateAvailable" = "A versão %1$@ está disponível.";
+"updateByHandMac" = "O HeyGM ainda não consegue se atualizar sozinho no Mac. Quando sair uma nova versão, baixe-a e instale-a por cima desta. Seus jogos e ajustes continuam aqui.";
 "updateCaskFailed" = "O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute %1$@ no Terminal para ver o motivo.";
-"updateChannelAlpha" = "Alfa";
+"updateChannelAlpha" = "Beta";
 "updateChannelFailed" = "Não foi possível trocar o canal de atualização. Tente de novo quando nenhuma atualização estiver em andamento.";
 "updateChannelLetGo" = "O canal mudou, então a atualização anterior foi cancelada.";
 "updateChannelNotRecorded" = "O HeyGM não conseguiu registrar o canal da atualização, então nada foi instalado.";
@@ -10382,6 +10383,7 @@
 "updateDownloading" = "Baixando a %1$@";
 "updateDownloadingButton" = "Baixando…";
 "updateFromTerminal" = "Esta instalação é atualizada pelo terminal.";
+"updateGetNewVersion" = "Baixar a nova versão";
 "updateInstallAsksPassword" = "“Instalar” pede sua senha e depois o HeyGM inicia de novo.";
 "updateInstallReplaces" = "“Instalar” substitui esta cópia e depois o HeyGM inicia de novo.";
 "updateInstallerNoStart" = "O instalador não conseguiu iniciar, então nada foi instalado.";

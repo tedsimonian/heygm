@@ -10719,6 +10719,7 @@ updateAndRestart
 updateAppImageMissing		
 updateAppImageNotReplaced	target	
 updateAvailable	version	
+updateByHandMac		
 updateCaskFailed	command	
 updateChannelAlpha		
 updateChannelFailed		
@@ -10740,6 +10741,7 @@ updateDownloadUnreachable
 updateDownloading	version	
 updateDownloadingButton		
 updateFromTerminal		
+updateGetNewVersion		
 updateInstallAsksPassword		
 updateInstallReplaces		
 updateInstallerNoStart		

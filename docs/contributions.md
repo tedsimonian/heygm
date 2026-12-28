@@ -9,7 +9,7 @@ This page holds what enforces them, the settings only the owner can turn on, and
 | --- | --- |
 | `.github/CODEOWNERS` | Names the owner as the reviewer of every file. |
 | `.github/workflows/contribution-rules.yml` | Runs main's copy of `scripts/contribution/rules.mjs`. It reads a pull request as data and never runs its code. |
-| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build, unit and integration tests, every main screen and two journeys in the real window, and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
+| `.github/workflows/checks.yml` | Runs the change's code: types, `pnpm check`, build, unit and integration tests, every main screen and two journeys in the real window, the change file (`docs/releases.md`), and `scripts/contribution/prove-tests.mjs`. A change with more than 80 test files is proven in parts: every part must pass, and at least one must fail without the change. |
 | `.github/rulesets/main.json` | The rule for the main branch, ready to import. It does nothing until the owner imports it. |
 
 ## Keeping a stranger's code harmless
@@ -59,6 +59,7 @@ This page holds what enforces them, the settings only the owner can turn on, and
 | Someone given write access later | Can merge alone | Needs the owner's approval and green checks |
 | The owner, and agents that work as the owner | Can push straight to main | Must use a pull request, and may merge it without a review |
 | Force pushes to main and deleting it | Possible | Blocked |
+| The release job | Writes the version and changelog to main | Cannot, and says so (`docs/releases.md`, "If main takes only pull requests") |
 
 GitHub never lets people approve their own pull request.
 So the owner is on the rule's bypass list, for pull requests only.

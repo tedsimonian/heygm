@@ -15,11 +15,12 @@
  *   node scripts/release-notes.ts change --base <ref>
  *     The pull request's own check, under a second, with no install and only
  *     the base commit fetched: the commits since the merge base of <ref> and
- *     HEAD add a file under release-notes/changes/ declaring a note or an
- *     exclusion - the file that credits the change's squash commit at the next
- *     alpha - and the ledger passes `ledgerProblems`. Each feature, improvement
+ *     HEAD add a file under release-notes/changes/ declaring how big the
+ *     change is (`bump`) and a note or an exclusion - the file that credits
+ *     the change's squash commit at the next alpha - and the ledger passes
+ *     `ledgerProblems`. Each feature, improvement
  *     or removal note in an added file names the docs site pages the change
- *     edited, or says why none needs to. ci.yml runs it first.
+ *     edited, or says why none needs to. checks.yml runs it.
  *
  *   node scripts/release-notes.ts batch --base <ref>
  *     A batch pull request's check (batch-checks.yml's notes job), with full
@@ -621,6 +622,12 @@ function change(repo: Repo, flags: Map<string, string | true>): string {
     throw new Refusal([
       `this change adds no file under ${NOTES_DIR}/changes/ with a note or an exclusion.`,
       "Add a plain-language note for a change a person notices, or an exclusion with a reason for internal work, in a new file (docs/release-notes.md).",
+    ]);
+  const unsized = declared.filter((item) => item.file.bump === undefined).map((item) => item.path);
+  if (unsized.length > 0)
+    throw new Refusal([
+      `${unsized.join(", ")}: say how big the change is with "bump" beside "entries".`,
+      '"patch" for a fix or something small, "minor" for something new, "major" for a change that breaks what people already have (docs/releases.md).',
     ]);
   const pages = docsSitePages(repo.root);
   const edited = new Set(

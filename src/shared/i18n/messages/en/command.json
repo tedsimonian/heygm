@@ -288,7 +288,7 @@
   "commandUpdatesLater": "Update later",
   "commandUpdatesLaterWords": "update, later, cancel, saving, work",
   "commandUpdatesShow": "Show available update",
-  "commandUpdatesShowWords": "update, restart, stable, alpha",
+  "commandUpdatesShowWords": "update, restart, stable, beta",
   "commandUsageUnit": "Switch Usage units",
   "commandUsageUnitWords": "tokens, cost, dollars, estimate",
   "commandUsageWrapped": "Open Wrapped",

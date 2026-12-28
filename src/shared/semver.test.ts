@@ -44,7 +44,8 @@ describe("channel version shapes", () => {
     expect(isStableVersion("0.1.25-alpha.3")).toBe(false);
     expect(isStableVersion("0.1.25+build")).toBe(false);
     expect(isAlphaVersion("0.1.25-alpha.3")).toBe(true);
-    for (const notAlpha of ["0.1.25", "0.1.25-alpha", "0.1.25-alpha.x", "0.1.25-beta.3"]) {
+    expect(isAlphaVersion("0.2.0-beta.3")).toBe(true);
+    for (const notAlpha of ["0.1.25", "0.1.25-alpha", "0.1.25-alpha.x", "0.1.25-rc.3"]) {
       expect(isAlphaVersion(notAlpha)).toBe(false);
     }
     expect(isAlphaVersion("0.1.25-alpha.3.1")).toBe(false);

@@ -222,6 +222,12 @@ export type CreateUpdateCheckerOptions = {
     versionDownload: (version: string) => Promise<BuildDownload | null>;
     install: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   };
+  /**
+   * A Mac copy with no Apple Developer ID signature: it reads the builds file
+   * for its chip's disk image, says when a newer one is out and opens its
+   * release page, and the person installs it by hand.
+   */
+  macByHand?: { chip: string };
   /** Runs an offered Windows installer (`createWindowsInstaller`); absent, nothing installs. */
   installWindows?: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   /**
@@ -311,14 +317,14 @@ export function pickNewestStableRelease(payload: unknown, tap: TapNames = TAP): 
 
 function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
   const parsed = parseSemver(currentVersion);
-  if (!parsed) return channel === "alpha" ? "0.0.1-alpha.1" : "0.0.1";
+  if (!parsed) return channel === "alpha" ? "0.0.1-beta.1" : "0.0.1";
   const nextPatch = `${parsed.major}.${parsed.minor}.${Number(parsed.patch) + 1}`;
   if (channel === "stable") return nextPatch;
   if (isAlphaVersion(currentVersion)) {
     const run = Number(parsed.prerelease[1]) + 1;
-    return `${parsed.major}.${parsed.minor}.${parsed.patch}-alpha.${run}`;
+    return `${parsed.major}.${parsed.minor}.${parsed.patch}-beta.${run}`;
   }
-  return `${nextPatch}-alpha.1`;
+  return `${nextPatch}-beta.1`;
 }
 
 export function createUpdateChecker(options: CreateUpdateCheckerOptions): UpdateChecker {
@@ -339,8 +345,9 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   const linux = options.linux;
   const windows = linux ? undefined : options.windows;
   const windowsFollow = windows ? options.followWindows : undefined;
-  // Both read the builds file of this build's own tap, never a cask's.
-  const readsBuilds = !!(linux || windows);
+  const macByHand = linux || windows ? undefined : options.macByHand;
+  // Each reads the builds file of this build's own tap, never a cask's.
+  const readsBuilds = !!(linux || windows || macByHand);
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
   // The download server counts a marked read by its path and query alone,
   // and Windows and Linux read the same file with the same User-Agent, so a
@@ -419,6 +426,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
           }
         : {}),
     };
+    if (macByHand) return { ...status, byHand: true };
     if (windows) {
       // One click: the installer runs with no question and starts the new copy.
       const said = handOverProblem ? { problem: handOverProblem } : {};
@@ -505,6 +513,14 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
         system: "windows",
         chip: windows.chip,
         kind: WINDOWS_INSTALLER,
+      });
+      return offer?.download ? offer : null;
+    }
+    if (macByHand) {
+      const offer = await readBuildsOffer(channel, {
+        system: "macos",
+        chip: macByHand.chip,
+        kind: "dmg",
       });
       return offer?.download ? offer : null;
     }
@@ -977,6 +993,8 @@ export type InstalledUpdateCheckerOptions = {
    * channel"); absent, nothing locks it.
    */
   policy?: ChannelPolicy;
+  /** Whether the release feed's server counts copies in use; this build's own by default. */
+  countsCopies?: boolean;
 };
 
 /**
@@ -1022,6 +1040,7 @@ export function createInstalledUpdateChecker(
       };
   const currentVersion = overrides.currentVersion ?? app.version;
   const { policy } = options;
+  const countsCopies = options.countsCopies ?? releaseSource.countsCopies;
   const policyChannel = () => lockedChannel(policy?.current() ?? null)?.channel;
   // A copy run by `pnpm dev`'s starter updates from source (./sourceUpdates.ts,
   // docs/alpha.md "Updates from source"); a test may still ask for the made-up offer.
@@ -1038,8 +1057,12 @@ export function createInstalledUpdateChecker(
       openExternal: options.openExternal,
     });
   const installation = options.macDriver?.installation;
+  const macByHand =
+    options.macDriver?.unsigned && installation?.kind !== "homebrew"
+      ? { chip: thisDeviceSystem(app.platform).chip ?? process.arch }
+      : undefined;
   const cannotUpdate =
-    installation?.kind === "unknown" ? UPDATE_PROBLEMS.unknownInstallation : null;
+    installation?.kind === "unknown" && !macByHand ? UPDATE_PROBLEMS.unknownInstallation : null;
   if (cannotUpdate) {
     const status = async (): Promise<UpdateStatus> => {
       await policy?.ready;
@@ -1067,7 +1090,7 @@ export function createInstalledUpdateChecker(
     };
   }
   const saving = createUpdateSaving(options.work);
-  if (options.macDriver && installation?.kind === "direct") {
+  if (options.macDriver && installation?.kind === "direct" && !macByHand) {
     return createMacUpdateChecker({
       currentVersion,
       dataRoot: app.userDataDir,
@@ -1077,7 +1100,7 @@ export function createInstalledUpdateChecker(
       saving,
       ...(policy ? { policy } : {}),
       // An installed copy marks its feed reads; a development or source run sends nothing new.
-      ...(app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
+      ...(app.packaged && countsCopies ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
     });
   }
   // An installed Linux app knows which package it came from; a run from
@@ -1206,15 +1229,16 @@ export function createInstalledUpdateChecker(
     ...following,
     ...(linux ? { linux } : {}),
     ...(windows ? { windows } : {}),
+    ...(macByHand ? { macByHand } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...((linux || windows) && app.packaged
+    ...((linux || windows) && app.packaged && countsCopies
       ? { activeMarks: createActiveMarks(app.userDataDir) }
       : {}),
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.
-    ...(windows || (linux?.package && INSTALLS_IN_APP[linux.package])
+    ...(windows || macByHand || (linux?.package && INSTALLS_IN_APP[linux.package])
       ? { saveChannel: (next: UpdateChannel) => chooseUpdateChannel(app.userDataDir, next) }
       : {}),
     ...(linux && options.relaunch

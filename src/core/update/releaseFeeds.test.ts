@@ -73,7 +73,7 @@ describe("public release feeds without cask publication", () => {
     expect(info.version).toBe(manifest.version);
     expect(files).toHaveLength(1);
     expect(files[0]?.url.href).toBe(
-      `${releaseSource.downloadBase}releases/v${manifest.version}/${manifest.zip.asset}`,
+      `${releaseSource.downloadBase}v${manifest.version}/${manifest.zip.asset}`,
     );
     expect(files[0]?.info).toMatchObject({ size: bytes.length, sha512 });
   });
@@ -150,11 +150,11 @@ describe("public release feeds without cask publication", () => {
     expect(builds(files)?.channels.alpha?.systems.windows).toEqual({
       x64: {
         exe: {
-          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64-setup.exe`,
+          url: `${releaseSource.downloadBase}v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64-setup.exe`,
           sha256,
         },
         zip: {
-          url: `${releaseSource.downloadBase}releases/v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64.zip`,
+          url: `${releaseSource.downloadBase}v0.5.0-alpha.9/HeyGM-0.5.0-alpha.9-windows-x64.zip`,
           sha256,
         },
       },
@@ -167,11 +167,11 @@ describe("public release feeds without cask publication", () => {
     files = { ...files, ...next("0.5.0", files, { windows: true }).files };
     const stableWindows = {
       exe: {
-        url: `${releaseSource.downloadBase}releases/v0.5.0/HeyGM-0.5.0-windows-x64-setup.exe`,
+        url: `${releaseSource.downloadBase}v0.5.0/HeyGM-0.5.0-windows-x64-setup.exe`,
         sha256,
       },
       zip: {
-        url: `${releaseSource.downloadBase}releases/v0.5.0/HeyGM-0.5.0-windows-x64.zip`,
+        url: `${releaseSource.downloadBase}v0.5.0/HeyGM-0.5.0-windows-x64.zip`,
         sha256,
       },
     };
@@ -180,17 +180,17 @@ describe("public release feeds without cask publication", () => {
     expect(builds(files)?.channels.alpha?.systems.windows).toEqual({ x64: stableWindows });
     files = { ...files, ...next("0.5.1-alpha.11", files, { windows: true }).files };
     expect(builds(files)?.channels.alpha?.systems.windows?.x64?.exe?.url).toContain(
-      "/releases/v0.5.1-alpha.11/",
+      "/releases/download/v0.5.1-alpha.11/",
     );
     expect(builds(files)?.channels.stable?.systems.windows).toEqual({ x64: stableWindows });
     // A stable older than alpha leaves alpha, and its installer, alone.
     const newer = next("0.5.2-alpha.1", {}, { windows: true }).files;
     const kept = { ...newer, ...next("0.5.1", newer, { windows: true }).files };
     expect(builds(kept)?.channels.stable?.systems.windows?.x64?.exe?.url).toContain(
-      "/releases/v0.5.1/",
+      "/releases/download/v0.5.1/",
     );
     expect(builds(kept)?.channels.alpha?.systems.windows?.x64?.exe?.url).toContain(
-      "/releases/v0.5.2-alpha.1/",
+      "/releases/download/v0.5.2-alpha.1/",
     );
   });
 
@@ -219,8 +219,8 @@ describe("public release feeds without cask publication", () => {
       deb: { asset: `heygm-${version}-linux-arm64.deb`, sha256 },
       rpm: { asset: `heygm-${version}-linux-aarch64.rpm`, sha256 },
       appimage: { asset: `heygm-${version}-linux-arm64.AppImage`, sha256 },
-      arch: { asset: `heygm-alpha-bin-${version}-arm64.PKGBUILD`, sha256 },
-      nix: { asset: `heygm-alpha-${version}-arm64.nix`, sha256 },
+      arch: { asset: `heygm-beta-bin-${version}-arm64.PKGBUILD`, sha256 },
+      nix: { asset: `heygm-beta-${version}-arm64.nix`, sha256 },
     };
     pub.publication.linux = {
       alpha: {
@@ -237,19 +237,19 @@ describe("public release feeds without cask publication", () => {
       PUBLIC_RELEASE_NAMES,
     );
     expect(parsed?.channels.alpha?.systems.linux?.arm64?.deb?.url).toBe(
-      `${releaseSource.downloadBase}releases/v${version}/${arm64.deb.asset}`,
+      `${releaseSource.downloadBase}v${version}/${arm64.deb.asset}`,
     );
     expect(parsed?.channels.alpha?.systems.linux?.arm64?.rpm?.url).toBe(
-      `${releaseSource.downloadBase}releases/v${version}/${arm64.rpm.asset}`,
+      `${releaseSource.downloadBase}v${version}/${arm64.rpm.asset}`,
     );
     expect(parsed?.channels.alpha?.systems.linux?.arm64?.appimage?.url).toBe(
-      `${releaseSource.downloadBase}releases/v${version}/${arm64.appimage.asset}`,
+      `${releaseSource.downloadBase}v${version}/${arm64.appimage.asset}`,
     );
     expect(parsed?.channels.alpha?.systems.linux?.arm64?.arch?.url).toBe(
-      `${releaseSource.downloadBase}releases/v${version}/${arm64.arch.asset}`,
+      `${releaseSource.downloadBase}v${version}/${arm64.arch.asset}`,
     );
     expect(parsed?.channels.alpha?.systems.linux?.arm64?.nix?.url).toBe(
-      `${releaseSource.downloadBase}releases/v${version}/${arm64.nix.asset}`,
+      `${releaseSource.downloadBase}v${version}/${arm64.nix.asset}`,
     );
   });
 });

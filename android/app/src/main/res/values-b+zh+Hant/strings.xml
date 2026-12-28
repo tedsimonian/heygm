@@ -9911,7 +9911,7 @@
     <string name="settingsTwoHomes">另一台電腦在自己接手後，也說它在執行你的 GM。</string>
     <string name="settingsTwoHomesNamed">%1$s 在自己接手後，也說它在執行你的 GM。</string>
     <string name="settingsTwoHomesStay">這台電腦繼續跟隨 %1$s。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的 GM 並保留一份副本。</string>
-    <string name="settingsUpdateChannelAbout">「穩定版」跟隨已發布的版本。「Alpha 版」還包括早期版本。切換管道絕不會安裝更舊的版本。</string>
+    <string name="settingsUpdateChannelAbout">「穩定版」跟隨已發布的版本。「測試版」還包括早期版本。切換管道絕不會安裝更舊的版本。</string>
     <string name="settingsUpdateChannelCask">這份副本跟隨 Homebrew cask %1$s。</string>
     <string name="settingsUpdateChannelCommand">要更新這份副本，請執行</string>
     <string name="settingsUpdateChannelFollowsHere">每台電腦都跟隨這台電腦的版本。</string>
@@ -10751,7 +10751,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">無法轉成文字。你仍然可以用打字的。</string>
     <string name="shellTranscribeGraphicsMemory">聽寫需要約 2.5 GB 顯示卡記憶體，超過這台電腦的可用記憶體。你仍然可以用打字的。</string>
-    <string name="shellUpdateAlpha">Alpha 版更新</string>
+    <string name="shellUpdateAlpha">測試版更新</string>
     <string name="shellUpdateAvailable">有可用的更新：%1$s</string>
     <string name="shellUpdateInstall">安裝</string>
     <string name="shellUpdateInstalled">你目前是 %1$s</string>
@@ -11441,8 +11441,9 @@
     <string name="updateAppImageMissing">HeyGM 找不到它執行所用的 AppImage，因此未安裝任何內容。</string>
     <string name="updateAppImageNotReplaced">HeyGM 無法取代 %1$s。請將它移到你擁有的資料夾（例如你的個人資料夾），然後再試一次。</string>
     <string name="updateAvailable">版本 %1$s 可供使用。</string>
+    <string name="updateByHandMac">Mac 上的 HeyGM 還不能自動更新。有新版本時，請下載並覆蓋安裝這個版本。你的遊戲和設定都會保留。</string>
     <string name="updateCaskFailed">Homebrew 無法升級 HeyGM，所以沒有任何變化。在終端機中執行 %1$s 查看原因。</string>
-    <string name="updateChannelAlpha">Alpha 版</string>
+    <string name="updateChannelAlpha">測試版</string>
     <string name="updateChannelFailed">無法變更更新管道。請等進行中的更新完成後再試一次。</string>
     <string name="updateChannelLetGo">管道已變更，因此取消了先前的更新。</string>
     <string name="updateChannelNotRecorded">HeyGM 無法記錄這次更新的通道，因此未安裝任何內容。</string>
@@ -11462,6 +11463,7 @@
     <string name="updateDownloading">正在下載 %1$s</string>
     <string name="updateDownloadingButton">正在下載…</string>
     <string name="updateFromTerminal">這個安裝透過終端機更新。</string>
+    <string name="updateGetNewVersion">取得新版本</string>
     <string name="updateInstallAsksPassword">「安裝」會要求輸入你的密碼，然後 HeyGM 會重新啟動。</string>
     <string name="updateInstallReplaces">「安裝」會取代這份副本，然後 HeyGM 會重新啟動。</string>
     <string name="updateInstallerNoStart">安裝程式無法啟動，因此未安裝任何內容。</string>

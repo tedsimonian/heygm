@@ -88,14 +88,18 @@ export function isStableVersion(version: string): boolean {
   return Boolean(parsed && parsed.prerelease.length === 0 && parsed.build.length === 0);
 }
 
-/** An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build metadata. */
+/**
+ * An early version, which the early channel carries: exactly `X.Y.Z-beta.N`, or
+ * `X.Y.Z-alpha.N` as the original app named them, N numeric, no build
+ * metadata. The code calls both alpha; a person reads Beta.
+ */
 export function isAlphaVersion(version: string): boolean {
   const parsed = parseSemver(version);
   return Boolean(
     parsed &&
       parsed.build.length === 0 &&
       parsed.prerelease.length === 2 &&
-      parsed.prerelease[0] === "alpha" &&
+      (parsed.prerelease[0] === "beta" || parsed.prerelease[0] === "alpha") &&
       NUMERIC.test(parsed.prerelease[1] as string),
   );
 }

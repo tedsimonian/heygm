@@ -109,12 +109,13 @@ export const starViewSchema = z.object({ starred: z.boolean() });
 export type StarView = z.infer<typeof starViewSchema>;
 
 /**
- * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in a sentence.
+ * "stable 0.1.27", "0.2.0-beta.3": one name for each, in a sentence. An early
+ * version already says which kind it is.
  * The core names each note by it, and Settings names the version running
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
-  return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
+  return isAlphaVersion(version) ? version : `stable ${version}`;
 }
 
 /**
@@ -124,7 +125,7 @@ export function versionName(version: string): string {
  */
 export const shownReleaseNoteSchema = z.object({
   version: z.string(),
-  /** The version as a sentence names it, with its channel: "stable 0.1.27", "alpha 0.1.28-alpha.3". */
+  /** The version as a sentence names it, such as "stable 0.1.27" or "0.2.0-beta.3". */
   name: z.string(),
   cardId: z.string(),
   /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */

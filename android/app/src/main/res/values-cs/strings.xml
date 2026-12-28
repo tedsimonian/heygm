@@ -2125,7 +2125,7 @@
     <string name="commandUpdatesLater">Aktualizovat později</string>
     <string name="commandUpdatesLaterWords">aktualizace, později, zrušit, ukládání, práce</string>
     <string name="commandUpdatesShow">Zobrazit dostupnou aktualizaci</string>
-    <string name="commandUpdatesShowWords">aktualizace, restart, stabilní, alfa</string>
+    <string name="commandUpdatesShowWords">aktualizace, restart, stabilní, beta</string>
     <string name="commandUsageUnit">Přepnout jednotky Využití</string>
     <string name="commandUsageUnitWords">tokeny, náklady, dolary, odhad</string>
     <string name="commandUsageWrapped">Otevřít Wrapped</string>
@@ -10826,7 +10826,7 @@
     <string name="settingsTwoHomes">Jiný počítač po vlastním převzetí také tvrdí, že spouští vašeho GM.</string>
     <string name="settingsTwoHomesNamed">Počítač %1$s po vlastním převzetí také tvrdí, že spouští vašeho GM.</string>
     <string name="settingsTwoHomesStay">Tento počítač se drží počítače %1$s. Na kterémkoli z nich ponechte jeden v Nastavení → Zařízení; druhý pak přestane spouštět vašeho GM a ponechá si kopii.</string>
-    <string name="settingsUpdateChannelAbout">„Stabilní“ sleduje zveřejněná vydání. „Alfa“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.</string>
+    <string name="settingsUpdateChannelAbout">„Stabilní“ sleduje zveřejněná vydání. „Beta“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.</string>
     <string name="settingsUpdateChannelCask">Tato kopie sleduje Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Chcete-li tuto kopii aktualizovat, spusťte</string>
     <string name="settingsUpdateChannelFollowsHere">Všechny počítače se řídí verzí tohoto počítače.</string>
@@ -11732,7 +11732,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">Přepis se nepodařil. Psát můžete i tak.</string>
     <string name="shellTranscribeGraphicsMemory">Diktování potřebuje asi 2,5 GB paměti grafické karty, víc, než má tento počítač volné. Psát můžete i tak.</string>
-    <string name="shellUpdateAlpha">Alfa aktualizace</string>
+    <string name="shellUpdateAlpha">Beta aktualizace</string>
     <string name="shellUpdateAvailable">Je k dispozici aktualizace: %1$s</string>
     <string name="shellUpdateInstall">Nainstalovat</string>
     <string name="shellUpdateInstalled">Máte verzi %1$s</string>
@@ -12518,8 +12518,9 @@
     <string name="updateAppImageMissing">Aplikace HeyGM nemůže najít soubor AppImage, ze kterého běží, takže se nic nenainstalovalo.</string>
     <string name="updateAppImageNotReplaced">Aplikace HeyGM nemůže nahradit soubor %1$s. Přesuňte ho do složky, která patří vám, například do své domovské složky, a zkuste to znovu.</string>
     <string name="updateAvailable">Je k dispozici verze %1$s.</string>
+    <string name="updateByHandMac">HeyGM se na Macu zatím neumí aktualizovat sám. Až vyjde nová verze, stáhněte ji a nainstalujte přes tuto. Vaše hry a nastavení zůstanou.</string>
     <string name="updateCaskFailed">Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu %1$s v Terminálu.</string>
-    <string name="updateChannelAlpha">Alfa</string>
+    <string name="updateChannelAlpha">Beta</string>
     <string name="updateChannelFailed">Kanál aktualizací se nepodařilo změnit. Zkuste to znovu, až žádná aktualizace nepoběží.</string>
     <string name="updateChannelLetGo">Kanál se změnil, takže předchozí aktualizace byla zrušena.</string>
     <string name="updateChannelNotRecorded">Aplikace HeyGM nemohla zaznamenat kanál aktualizace, takže se nic nenainstalovalo.</string>
@@ -12539,6 +12540,7 @@
     <string name="updateDownloading">Stahuje se verze %1$s</string>
     <string name="updateDownloadingButton">Stahuje se…</string>
     <string name="updateFromTerminal">Tato instalace se aktualizuje z terminálu.</string>
+    <string name="updateGetNewVersion">Získat novou verzi</string>
     <string name="updateInstallAsksPassword">„Nainstalovat“ si vyžádá vaše heslo a potom se aplikace HeyGM znovu spustí.</string>
     <string name="updateInstallReplaces">„Nainstalovat“ nahradí tuto kopii a potom se aplikace HeyGM znovu spustí.</string>
     <string name="updateInstallerNoStart">Instalační program se nepodařilo spustit, takže se nic nenainstalovalo.</string>

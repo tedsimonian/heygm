@@ -1,4 +1,5 @@
 {
+  "signed": false,
   "teamId": "TEAMID0000",
   "signer": "HeyGM contributors",
   "acceptedTeamIds": ["TEAMID0001", "TEAMID0000"],

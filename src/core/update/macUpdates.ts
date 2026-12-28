@@ -35,6 +35,8 @@ export class MacUpdateProblem extends Error {}
 export class MacUpdateReadyProblem extends MacUpdateProblem {}
 export type MacUpdateDriver = {
   installation: MacInstallation;
+  /** This build carries no Apple Developer ID signature, so macOS refuses to let it replace itself. */
+  unsigned?: true;
   /**
    * Reads the channel's feed. A `mark` rides that read alone, never a
    * download, and the driver calls its `answered` once the feed was read

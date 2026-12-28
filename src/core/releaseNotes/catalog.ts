@@ -125,7 +125,16 @@ export type NoteExclusion = {
   covers?: string[];
 };
 
-export type NoteFile = { entries: NoteEntry[]; exclusions: NoteExclusion[] };
+/** How far a change moves the version (docs/releases.md, "How big is the change"). */
+export const BUMPS = ["patch", "minor", "major"] as const;
+export type Bump = (typeof BUMPS)[number];
+
+export type NoteFile = {
+  /** Absent only on a file from before change files said it. */
+  bump?: Bump;
+  entries: NoteEntry[];
+  exclusions: NoteExclusion[];
+};
 
 export type ReleaseManifest = {
   /** The exact logical version, as `host.app.version` reports it. */
@@ -374,7 +383,7 @@ function parseExclusion(value: unknown, where: string, problems: string[]): Note
   return { id, reason, ...(covers ? { covers } : {}) };
 }
 
-/** A note file: `{ entries?, exclusions? }`, closed to unknown fields. */
+/** A note file: `{ bump?, entries?, exclusions? }`, closed to unknown fields. */
 export function parseNoteFile(
   value: unknown,
   where: string,
@@ -382,7 +391,11 @@ export function parseNoteFile(
   const problems: string[] = [];
   const file: NoteFile = { entries: [], exclusions: [] };
   if (!isRecord(value)) return { file, problems: [`${where}: expected an object`] };
-  closed(value, ["entries", "exclusions"], where, problems);
+  closed(value, ["bump", "entries", "exclusions"], where, problems);
+  const bump = BUMPS.find((size) => size === value.bump);
+  if (bump) file.bump = bump;
+  else if (value.bump !== undefined)
+    problems.push(`${where}.bump: expected ${BUMPS.map((size) => `"${size}"`).join(", ")}`);
   for (const key of ["entries", "exclusions"] as const) {
     const list = value[key] ?? [];
     if (!Array.isArray(list)) {
@@ -426,7 +439,7 @@ export function parseManifest(
   );
   const version = typeof value.version === "string" ? value.version : "";
   if (!parseSemver(version) || (!isStableVersion(version) && !isAlphaVersion(version)))
-    problems.push(`${where}.version: expected a stable X.Y.Z or alpha X.Y.Z-alpha.N version`);
+    problems.push(`${where}.version: expected a stable X.Y.Z or an early X.Y.Z-beta.N version`);
   else if (
     (value.channel === "alpha") !== isAlphaVersion(version) ||
     !["stable", "alpha"].includes(value.channel as string)

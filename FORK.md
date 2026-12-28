@@ -13,6 +13,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Old release history.** The original's release notes, their pictures, its changelog and its readme pictures are removed. `release-notes/` holds only HeyGM's own. The first commit still has them.
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
 - **Automatic GitHub jobs.** The original jobs moved from `.github/workflows/` to `.github/upstream-workflows/`, where GitHub does not run them. They need the original project's own machines and keys. Move one back when we want it. Our own checks for pull requests are new: `docs/contributions.md`.
+- **Releases.** Our own (`docs/releases.md`): a change file in each pull request, beta versions, and installers and updates from this project's GitHub. It is off until the maintainer turns it on. The original published to its own servers.
 - **Docs website.** `website/` is new and belongs to HeyGM. `docs-site/` is the original one and is not published.
 - **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`rebrand/looks/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes.
 - **Game craft.** Added a runbook with 19 game skills from gamedev-craft. Ten of them also hold rules from our own record of an 18-week game.

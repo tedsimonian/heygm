@@ -239,7 +239,7 @@ function deck(input: NoteInput): string {
     return "Your earlier version kept no record of what you had seen, so here is every recorded change.";
   if (selection.boundaryUnknown) return "What this release itself brings.";
   if (from && isAlphaVersion(from) && isAlphaVersion(to))
-    return "Only changes added after your previous alpha.";
+    return "Only what is new since the beta you had before.";
   const releases = selection.releases.length;
   const complete = selection.coverage === "complete";
   if (releases <= 1)
@@ -288,11 +288,11 @@ export function renderNote(input: NoteInput): NoteText {
     const promoted = promotion(from, to);
     parts.push(
       promoted
-        ? "<p>The same changes you had in alpha, now released as stable.</p>"
+        ? "<p>The same changes you had in beta, now in the official release.</p>"
         : "<p>Nothing in this version is new to you.</p>",
       `<div class="inf-panel"><h3>No new changes</h3><p>${
         promoted
-          ? "This promotion does not repeat your alpha’s notes."
+          ? "You already read these notes in the beta."
           : "Every change it carries was in the version you last opened or in an earlier note."
       }</p></div>`,
       `<p class="inf-muted">${
@@ -302,7 +302,7 @@ export function renderNote(input: NoteInput): NoteText {
       }</p>`,
     );
     return {
-      title: promoted ? "Your alpha is now stable" : "Your app is updated",
+      title: promoted ? "HeyGM is out of beta" : "Your app is updated",
       body: parts.join(""),
     };
   }
