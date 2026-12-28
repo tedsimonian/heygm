@@ -437849,7 +437849,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       workPosture: workPostureSchema.optional(),
       /**
        * A work task's served slot as the board reads it (`TaskView.tier`),
-       * so the stage can pick its cartridge's shell; null when it never
+       * for the crew's own model of who is out; null when it never
        * routed. Absent on a non-work row.
        */
       tier: slotSchema.nullable().optional(),
@@ -441365,6 +441365,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * as the crewmate's solid.
      */
     tier: slotSchema.nullable(),
+    /**
+     * The reasoning the crewmate's session opened at on that model, as its
+     * newest dispatch recorded it (FI3-439); absent when the record cannot say
+     * or the crewmate has since moved to another model.
+     * The crew stage paints it as the plus signs on the cartridge.
+     */
+    reasoning: reasoningSchema.optional(),
     repo: object({
       name: string(),
       branch: string(),
@@ -441740,12 +441747,6 @@ ${FRAME_KEYBOARD_SCRIPT}
      * crewmate runs on another model than the decision chose.
      */
     modelChoice: modelChoiceSchema.optional(),
-    /**
-     * The reasoning the crewmate's session opened at on that model, as its
-     * newest dispatch recorded it (FI3-439); absent when the record cannot say
-     * or the crewmate has since moved to another model.
-     */
-    reasoning: reasoningSchema.optional(),
     /** Every card the task showed, open and past, newest first. */
     cards: array(taskCardRowSchema),
     /** The whole timeline, as recorded. */

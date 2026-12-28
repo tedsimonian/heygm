@@ -79,11 +79,6 @@
   transform-origin: 0 50%;
   transform: translateY(-50%) scale(calc(1 / var(--crew-fit-scale)));
 }
-.fm-crew-tag[data-crew-family] > span {
-  background: #4a3a36;
-  color: var(--crew-family);
-  line-height: 18px;
-}
 .fm-crew-tag[data-crew-pile] > button {
   /* Past the last cartridge's edge, so each one shown can still be pointed at. */
   transform-origin: 0 100%;
@@ -257,8 +252,8 @@
   box-shadow: var(--focus-ring);
 }
 .fm-crew-closer li canvas {
-  width: 30px;
-  height: 36px;
+  width: 28px;
+  height: 42px;
 }
 .fm-crew-closer li b {
   display: block;
