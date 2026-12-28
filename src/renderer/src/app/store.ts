@@ -59,9 +59,10 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  */
 /**
  * `game` is the path from an idea to a finished game (docs/game-path.md); `story`
- * its story (docs/story.md); `work` every helper's work in one list (docs/renderer.md).
+ * its story (docs/story.md); `editors` the editors of its systems
+ * (docs/game-editors.md); `work` every helper's work in one list (docs/renderer.md).
  */
-export type ShellView = "home" | "settings" | "game" | "story" | "work";
+export type ShellView = "home" | "settings" | "game" | "story" | "editors" | "work";
 
 /** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
 export type CommandSearchOnly = "cards" | "settings" | null;

@@ -1,0 +1,1 @@
+I want to see all the powers and the talent tree of my game Ember Trail in one place, and change them myself: click a power and change its numbers, move the talents around and join them, add new ones. I don't read code. What I change there has to be what the game uses, and I want to open it again any time.

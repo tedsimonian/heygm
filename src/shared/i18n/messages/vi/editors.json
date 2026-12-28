@@ -1,0 +1,15 @@
+{
+  "editorsAll": "Tất cả trình chỉnh sửa",
+  "editorsAllBody": "Bấm vào một mục để thay đổi trò chơi.",
+  "editorsAskHint": "Các cửa hàng và giá của chúng",
+  "editorsAskOne": "Nhờ GM làm một trình chỉnh sửa",
+  "editorsAskTitle": "Bạn muốn tự tay thay đổi điều gì?",
+  "editorsAskWords": "Hãy làm một trình chỉnh sửa cho việc này: {words}",
+  "editorsAsked": "GM đã nhận được. Trình chỉnh sửa mới sẽ hiện ở đây khi xong.",
+  "editorsEmptyBody": "Trình chỉnh sửa là màn hình làm cho một phần của trò chơi, như phép thuật, cây tài năng hay bản đồ. Bạn bấm và kéo, và trò chơi thay đổi khi bạn lưu.",
+  "editorsEmptyHow": "GM làm một cái khi trò chơi có thứ đáng để tự tay thay đổi. Bạn cũng có thể yêu cầu.",
+  "editorsEmptyTitle": "Chưa có trình chỉnh sửa nào",
+  "editorsHere": "Các trình chỉnh sửa đang mở",
+  "editorsMakingTitle": "Trình chỉnh sửa của bạn sắp có",
+  "editorsTitle": "Trình chỉnh sửa"
+}

@@ -3,7 +3,7 @@ import { type AuthNotice, CLAUDE_PROVIDER_ID, type ProviderView } from "@shared/
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { button, chooseAtWelcome, gone, shown } from "./devicesTab";
+import { button, gone, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * offers Cancel too, by click and by keyboard (docs/keyboard.md).
  */
 
-/** Claude's chip as a computer with Claude Code offers it: its one way in starts at once. */
+/** Claude as a computer with Claude Code offers it: its one way in starts at once. */
 const CLAUDE: ProviderView = {
   id: CLAUDE_PROVIDER_ID,
   name: "Claude",
@@ -42,22 +42,21 @@ test("Connecting a subscription that sends no step offers Cancel, and the openin
   });
   await openSize();
   await openWindow(bridge);
-  await chooseAtWelcome("here");
   const gate = await shown('[data-first-run-gate="open"]');
 
   // Section: the press goes out, nothing comes back, and Cancel is there at once.
-  await userEvent.click(await shown(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`));
+  await userEvent.click(await shown('[data-gate-main="sign-in"]'));
   const connecting = await shown(`[data-connecting="Claude"]`);
   expect(connecting.textContent).toBe(m.shellGateConnecting({ name: "Claude" }));
   await userEvent.click(button(gate, m.accountsConnectCancel()));
   await gone("[data-connecting]");
-  await shown(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`);
+  await shown('[data-gate-main="sign-in"]');
   expect(bridge.requests("inf:auth:cancel")).toHaveLength(1);
   expect(gate.querySelector('[role="alert"]')).toBeNull();
 
   // Section: pressed again, the home says Claude is opening; that step offers
   // Cancel, and Enter on it ends the sign-in.
-  await userEvent.click(await shown(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`));
+  await userEvent.click(await shown('[data-gate-main="sign-in"]'));
   await shown("[data-connecting]");
   bridge.push("inf:auth:notice", OPENING);
   const step = await shown('[data-sign-in-notice="progress"]');

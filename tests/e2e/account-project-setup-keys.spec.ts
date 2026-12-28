@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
+import { showEveryAi } from "./connectList";
 import { launchApp } from "./launch";
 import { claudeOwnFolderLogins, writeMockClaudeClient } from "./mockClaudeClient";
 import { openAddProject } from "./projects";
@@ -48,10 +49,12 @@ test("INF-8793: the next account asks once, with All projects selected and a key
     const list = page.locator("[data-subscriptions-list]");
     const chip = list.locator(`[data-connect-provider="${CLAUDE_PROVIDER_ID}"]`);
     const asked = list.locator("[data-use-on]");
+    await showEveryAi(list);
     await pressKey(chip, "Enter");
     await expect(list.locator("[data-account-row]")).toHaveCount(1);
     await expect(asked).toHaveCount(0);
 
+    await showEveryAi(list);
     await pressKey(chip, "Enter");
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
     const added = list.locator("[data-account-row]").nth(1);

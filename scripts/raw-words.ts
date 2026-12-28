@@ -1053,7 +1053,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/main/view/homePages.ts": 2,
   "src/main/view/viewTakeOver.ts": 10,
   "src/main/voice/voiceHelper.ts": 1,
-  "src/main/windowsGitSetup.ts": 15,
+  "src/main/windowsGitSetup.ts": 5,
   "src/panels/now/words.ts": 6,
   "src/preload/readableRequest.ts": 121,
   "src/renderer/src/devices/viewWords.ts": 28,
