@@ -1,3 +1,4 @@
+import { RISK_DIMENSIONS, RISK_LEVELS, RISK_WORDS } from "@shared/risk";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { CrewmateProcedureFacts } from "./piResources";
@@ -62,6 +63,17 @@ describe("smallJobPrompt", () => {
   it("shows a story that is valid JSON, so a crewmate can copy it", () => {
     const story = text.split("\n").find((line) => line.startsWith('{"title"'));
     expect(() => JSON.parse(story ?? "")).not.toThrow();
+  });
+
+  // Found on Windows with a real AI: the example had every level filled in as
+  // low, and a job that deleted old saves came back rated low on all seven.
+  it("fills in no risk level and says what each one means", () => {
+    const story = JSON.parse(text.split("\n").find((line) => line.startsWith('{"title"')) ?? "");
+    for (const dimension of RISK_DIMENSIONS) {
+      expect(RISK_LEVELS).not.toContain(story.risk[dimension].level);
+      for (const level of RISK_LEVELS)
+        expect(text).toContain(`${level} = ${RISK_WORDS[dimension].levels[level]}`);
+    }
   });
 
   it("stays far under the whole instructions' size", () => {

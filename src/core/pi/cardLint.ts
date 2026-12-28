@@ -134,7 +134,7 @@ const DECISION_ACTIONS_MIN = 2;
 const DECISION_ACTIONS_MAX = 3;
 
 function decisionActionsRefusal(all: EmittedCard["actions"]): string | undefined {
-  // The host's Review carefully rides beside its merge and discard
+  // The host's Review first rides beside its merge and discard
   // (INF-562), and its Critique beside a ready plan's choices (#426): each
   // is the app's offer, never a choice the author counts.
   const actions = all.filter((action) => !action.care && !action.critique);

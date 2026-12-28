@@ -178,3 +178,10 @@ from Story Boarder (https://github.com/patricksimonian/story-boarder, commit
 5a70620) by Patrick Simonian, licensed under the Apache License, Version 2.0.
 The adapted files say so at their top and were changed for HeyGM. The license
 text is kept in src/shared/story/LICENSE-story-boarder.txt.
+
+-------------------------------------------------------------------------------
+
+The app bundles Google's A2UI library (@a2ui/react, @a2ui/web_core and
+@a2ui/markdown-it, https://github.com/google/A2UI), Copyright Google LLC,
+licensed under the Apache License, Version 2.0. Its license text ships beside
+the app as licenses/a2ui-LICENSE.txt.

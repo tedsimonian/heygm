@@ -440,6 +440,8 @@
   "recordNoteCrewWhyTaskCancelled": "the task cancelled first",
   "recordNoteCrewWhyTaskFailed": "the task failed first",
   "recordNoteCrewWhyTaskGone": "the task is gone",
+  "recordNoteHighRiskReviewStarted": "rated high risk, so the app started review {key} of version {at} before asking you to merge",
+  "recordNoteHighRiskReviewUndone": "rated high risk, but the app could not start its review: {reason}",
   "recordNoteHostBrowserControlReturned": "you returned control of its browser",
   "recordNoteHostBrowserControlTaken": "you took control of its browser",
   "recordNoteHostBrowserDownloaded": "its browser downloaded {file} from {site}",

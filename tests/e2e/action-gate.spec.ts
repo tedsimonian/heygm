@@ -8,6 +8,7 @@ import { blockedText } from "../../src/core/policy/actionOrder";
 import { ANTIGRAVITY_PROVIDER_ID, ANTIGRAVITY_SIGN_IN_WORDS } from "../../src/shared/antigravity";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ANTIGRAVITY_ON, agyHome, standInAgy } from "./agyStandIn";
+import { showEveryAi } from "./connectList";
 import { answerDecisionsWithJev, type JevStandIn, startJevStandIn } from "./jevStandIn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
@@ -321,6 +322,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
   await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
   const list = page.locator("[data-subscriptions-list]");
   const chip = list.locator(`[data-connect-provider="${ANTIGRAVITY_PROVIDER_ID}"]`);
+  await showEveryAi(list);
   await expect(chip).toBeVisible({ timeout: 20_000 });
   await pressKey(chip, "Enter");
   const go = list

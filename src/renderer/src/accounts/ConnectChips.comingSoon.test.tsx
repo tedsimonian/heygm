@@ -91,7 +91,7 @@ describe("the Antigravity chip while Antigravity is off", () => {
   });
 
   // Its catalog roles are crewmates only now, so the greyed chip keeps that group.
-  it("stays in its catalog group, under crew only, while greyed out", () => {
+  it("stays in its catalog group, under helpers only, while greyed out", () => {
     const html = renderToStaticMarkup(
       <ProviderChips
         providers={[CLAUDE, ANTIGRAVITY]}

@@ -570,7 +570,7 @@ describe("the task graph (task-system P2)", () => {
         // window's language (INF-16965).
         `<template data-inf-card-words="${attribute([
           { text: "Not now", said: { m: "mergeButtonNotNow" } },
-          { text: "Review carefully", said: { m: "mergeButtonReviewCarefully" } },
+          { text: "Review first", said: { m: "mergeButtonReviewCarefully" } },
           { text: "Merge anyway", said: { m: "mergeButtonAnyway" } },
         ])}"></template>` +
         // The status line (INF-3709's plan): a task with no checks has no

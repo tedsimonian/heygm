@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "Vous pouvez faire autre chose. HeyGM s’ouvre quand c’est terminé.",
+  "gitSetupClose": "Fermer HeyGM",
+  "gitSetupFailed": "Git n’est pas installé. Réessayez.",
+  "gitSetupFailedDownload": "Git n’est pas installé. Vérifiez votre connexion Internet, puis réessayez.",
+  "gitSetupInstall": "Installer Git",
+  "gitSetupNeedsPc": "HeyGM a besoin de Git pour Windows. Installez-le sur ce PC, puis relancez HeyGM.",
+  "gitSetupOpens": "HeyGM s’ouvre maintenant.",
+  "gitSetupReady": "Git est prêt",
+  "gitSetupRunning": "Installation de Git",
+  "gitSetupTitle": "HeyGM a besoin de Git",
+  "gitSetupUnsafe": "Le téléchargement n’était pas le bon",
+  "gitSetupUnsafeWhy": "Ce n’était pas le fichier signé par les créateurs de Git, donc HeyGM ne l’a pas ouvert. Réessayez.",
+  "gitSetupWhy": "Git garde chaque version de votre jeu : vous pouvez toujours revenir en arrière."
+}

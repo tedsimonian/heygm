@@ -36,7 +36,7 @@ export function buildAuthInteraction(
       }
       const known = options.answer?.(prompt);
       if (known !== undefined) return known;
-      const reply = bridge.prompt({
+      const asked = bridge.prompt({
         promptId: randomUUID(),
         providerId,
         accountId,
@@ -51,6 +51,14 @@ export function buildAuthInteraction(
           : {}),
         ...(prompt.type === "select" ? { options: [...prompt.options] } : {}),
       });
+      // Pi keeps whatever key it is given, so a blank one would be saved as an account.
+      const reply =
+        prompt.type === "secret"
+          ? asked.then((key) => {
+              if (key.trim() === "") throw new Error("No key was entered.");
+              return key;
+            })
+          : asked;
       if (!prompt.signal) return reply;
       if (prompt.signal.aborted) throw new Error("Sign in cancelled");
       return new Promise<string>((resolve, reject) => {

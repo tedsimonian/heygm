@@ -216,6 +216,9 @@ describe("Secrets cards across a restart", () => {
 
     h.custody.state = "locked";
     const locked = h.start();
+    // A real restart ends the earlier run. Here it stays alive, so the opening its start
+    // began has to end while Secrets are locked, or it would write beside the next run's.
+    await locked.secrets.resumeUses();
     await locked.secrets.resumeAsks();
     locked.tasks.close("stream", {
       status: "done",

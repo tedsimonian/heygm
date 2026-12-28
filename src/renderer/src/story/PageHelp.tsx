@@ -8,7 +8,7 @@ import {
   type StoryWriterView,
   smallSuggestion,
 } from "@shared/story/types";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, TextArea } from "../design";
 import { settingsPlaceState } from "../plugins/point/settingsPlace";
@@ -89,9 +89,14 @@ export function WriteHelp({ book, page, writer, saveFirst }: Asking) {
       [...document.querySelectorAll<HTMLElement>("[data-story-suggestion]")].at(-1)?.focus(),
     );
   };
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   return (
-    <section data-story-panel="" aria-label={m.storyWriteHelp()}>
+    <section ref={panel} data-story-panel="" aria-label={m.storyWriteHelp()}>
       <TextArea
+        autoFocus
         aria-label={m.storyWhatChange()}
         data-story-ask=""
         rows={3}
@@ -210,6 +215,8 @@ function Clashes({
 }: Asking & { titles: ReadonlyMap<string, string> }) {
   const { story } = window.heygm;
   const { busy, failed, run } = useAsk(saveFirst);
+  // "No clash found" would be untrue right after the person kept one on purpose.
+  const [settled, setSettled] = useState(false);
   const [checked, setChecked] = useState<Extract<StoryChecked, { clashes: unknown }> | null>(null);
   return (
     <div data-story-field="">
@@ -220,7 +227,9 @@ function Clashes({
           disabled={busy || !writer?.using}
           onClick={() =>
             void run(() => story.check(page.id)).then((answer) => {
-              if (answer && "clashes" in answer) setChecked(answer);
+              if (!answer || !("clashes" in answer)) return;
+              setSettled(false);
+              setChecked(answer);
             })
           }
         >
@@ -229,7 +238,7 @@ function Clashes({
       </div>
       <div data-story-hint="">{m.storyCheckAbout()}</div>
       <div role="status">
-        {checked && checked.clashes.length === 0 ? (
+        {checked && checked.clashes.length === 0 && !settled ? (
           <p>
             {checked.compared === 0
               ? m.storyCheckNothing()
@@ -255,6 +264,7 @@ function Clashes({
                   projectId: book.projectId,
                   said: { pageId: page.id, key: clash.key },
                 });
+                setSettled(true);
                 setChecked({
                   ...checked,
                   clashes: checked.clashes.filter(({ key }) => key !== clash.key),

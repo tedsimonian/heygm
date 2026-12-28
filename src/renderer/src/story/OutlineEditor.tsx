@@ -10,6 +10,7 @@ import {
 } from "@shared/story/types";
 import { Button, Input } from "../design";
 import { Field, GlyphButton, PickSelect } from "./fields";
+import { landInNew } from "./landInNew";
 import { SaveTrouble } from "./saves";
 import { problemWords } from "./storyWords";
 import { useAutosave } from "./useAutosave";
@@ -125,13 +126,15 @@ export function OutlineEditor({
                   size="sm"
                   variant="secondary"
                   onClick={() =>
-                    change({
-                      ...value,
-                      chapters: [
-                        ...chapters,
-                        { id: `chapter-${crypto.randomUUID()}`, title: "", scenes: [] },
-                      ],
-                    })
+                    landInNew(() =>
+                      change({
+                        ...value,
+                        chapters: [
+                          ...chapters,
+                          { id: `chapter-${crypto.randomUUID()}`, title: "", scenes: [] },
+                        ],
+                      }),
+                    )
                   }
                 >
                   {m.storyAddChapter()}
@@ -160,13 +163,15 @@ export function OutlineEditor({
                   size="sm"
                   variant="secondary"
                   onClick={() =>
-                    change({
-                      ...value,
-                      variables: [
-                        ...variables,
-                        { type: "number", id: "", description: "", initial: 0 },
-                      ],
-                    })
+                    landInNew(() =>
+                      change({
+                        ...value,
+                        variables: [
+                          ...variables,
+                          { type: "number", id: "", description: "", initial: 0 },
+                        ],
+                      }),
+                    )
                   }
                 >
                   {m.storyAddVariable()}
