@@ -243,8 +243,20 @@ export function nameFromIdea(idea: string): string {
 // A project made for a game whose path could not start is used by the next try.
 let madeFor: { name: string; repoId: string } | null = null;
 
+/**
+ * With no AI that can answer, Home asks for one. What the person was about to
+ * start would only fail there, so they go to that page and their words are kept.
+ */
+function connectsFirst(): boolean {
+  const shell = useShellStore.getState();
+  if (!mainInputHeld(shell)) return false;
+  shell.setView("home");
+  return true;
+}
+
 /** Starts a game from the words and files of the start screen, and its first helper with it. */
 export async function startFromIdea(): Promise<void> {
+  if (connectsFirst()) return;
   const { idea, files } = read().newGame;
   const pitch = idea.text.trim();
   const name = nameFromIdea(pitch).slice(0, GAME_NAME_MAX);
@@ -326,13 +338,18 @@ export async function openExisting(
   void readGames();
 }
 
-/** Sends the start screen's words and files to the GM as a message, and starts no game. */
+/**
+ * Sends the start screen's words and files to the GM, and starts no game. The
+ * message says that the person only wants to talk, because an idea alone reads
+ * as an ask to build it.
+ */
 export async function justTalk(): Promise<void> {
+  if (connectsFirst()) return;
   const { idea, files } = read().newGame;
   const shell = useShellStore.getState();
   shell.setView("home");
   const before = shell.inputText;
-  shell.beginDraft(idea.text.trim());
+  shell.beginDraft(m.gameDraftTalk({ words: idea.text.trim() }).trim());
   if (files.length)
     await giveFiles(
       mainDestination(
@@ -467,7 +484,7 @@ export async function buildFirstVersion(): Promise<void> {
 
 async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): Promise<void> {
   const { game, busy } = read();
-  if (!game || busy) return;
+  if (!game || busy || connectsFirst()) return;
   const started = await run(m.gameStartFailed(), () => ask(game.repoId));
   if (!started) return;
   // Its row on the step says how it goes, and the step's button opens it once it waits for the person.
@@ -476,7 +493,7 @@ async function startWork(ask: (repoId: string) => Promise<{ taskId: string }>): 
 
 /** Starts the approved plan's next part, on the person's own press; its row says how it goes. */
 export async function startRound(taskId: string): Promise<void> {
-  if (read().busy) return;
+  if (read().busy || connectsFirst()) return;
   await run(m.gameStartFailed(), async () => {
     const started = await window.heygm.task.run(taskId, "start-task");
     if (!started.ok) throw new Error(started.text);
