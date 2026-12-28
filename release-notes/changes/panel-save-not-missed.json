@@ -3,7 +3,7 @@
     {
       "id": "panel-save-not-missed",
       "kind": "fix",
-      "area": "plugins",
+      "area": "other",
       "title": "Your own panels show your last save",
       "body": "If you saved a panel you made while HeyGM was still loading an earlier save, the panel could keep showing the older one. Now HeyGM picks up the last save.",
       "noPicture": "The panel looks the same; it only shows the newest save.",
