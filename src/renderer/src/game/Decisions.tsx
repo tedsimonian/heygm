@@ -95,7 +95,7 @@ function Decision({
             </p>
           </div>
           <Button
-            variant="ghost"
+            variant="secondary"
             size="sm"
             disabled={busy}
             aria-label={m.gameDecisionChangeLabel({ decision: fact.says })}
@@ -175,7 +175,7 @@ function DecisionForm({
         <span className="fm-game-grow" />
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="sm"
           disabled={busy}
           data-game-decision-remove=""

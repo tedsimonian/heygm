@@ -19,7 +19,7 @@ import { carefulRepairValidation, routineRepairReviewDeferred } from "./carefulR
 import { type ChangeContext, changeWords, crewSignInText, numberLabel } from "./changeContext";
 import { type ChangePublication, LOCAL_BRANCH_WORDS } from "./changePublication";
 import { type MergedStory, mergedAheadWords, mergedStory } from "./mergedStory";
-import { sameFilesOf } from "./reviewCarry";
+import { askedValidation, sameFilesOf } from "./reviewCarry";
 import { carryTakenOverReview } from "./takeoverCarry";
 
 /**
@@ -403,7 +403,7 @@ export class MergeCardSteps {
     // their words, so the card no longer waits for proof they let go.
     const currentRecord = options.tasks.get(taskId);
     const delivery = currentRecord?.delivery;
-    const validation = delivery?.liveValidation;
+    const validation = askedValidation(delivery);
     let shown = newest.revision;
     if (validation) {
       const acceptance = acceptedValidation(validation, head, sameFilesOf(delivery));

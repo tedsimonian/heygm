@@ -391,8 +391,8 @@ describe("a start a spent allowance stops", () => {
     expect(card()).toBeDefined();
   });
 
-  // INF-9185 F1, the captain's pick c: a Review carefully press that finds no model asks on the card too.
-  it("asks on the card when a Review carefully press finds no model, and the next press runs on the captain's model", async () => {
+  // INF-9185 F1, the captain's pick c: a Review first press that finds no model asks on the card too.
+  it("asks on the card when a Review first press finds no model, and the next press runs on the captain's model", async () => {
     const { supervisor, sessionSpecs, card, workspace, tasks } = world();
     const builder = await supervisor.intake.commission({
       title: "Fix the meter test",
@@ -431,7 +431,7 @@ describe("a start a spent allowance stops", () => {
   });
 
   // INF-9185 F19: with no reset to hold a choice until, a press that lists nothing gets a note.
-  it("shows a note with no choice when a Review carefully press finds no model and no reading names a reset", async () => {
+  it("shows a note with no choice when a Review first press finds no model and no reading names a reset", async () => {
     const { supervisor, card, workspace, reading } = world();
     reading.resetsAtMs = undefined;
     const builder = await supervisor.intake.commission({

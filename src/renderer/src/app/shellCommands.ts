@@ -54,6 +54,7 @@ import {
 import { checkModels, computerModelCheck, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { useWords } from "../words/wordStore";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -607,6 +608,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "words.open": () => useWords.getState().openList(),
   "story.open": () => useShellStore.getState().setView("story"),
   "editors.open": () => useShellStore.getState().setView("editors"),
   "work.open": () => openWork(),

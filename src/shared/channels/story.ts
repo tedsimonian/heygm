@@ -10,6 +10,8 @@ import {
   storySavedSchema,
   storyShelfSchema,
   storySortedSchema,
+  storyTasteAskSchema,
+  storyTastedSchema,
   storyWriteAskSchema,
   storyWriterViewSchema,
   storyWrittenSchema,
@@ -94,6 +96,14 @@ export const storyChannels = {
     reach: "views",
     request: z.tuple([id]),
     response: storySortedSchema,
+  },
+  /** Asks several models for the same short moment, so the person can pick a voice without the names. */
+  "inf:story:taste": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([storyTasteAskSchema]),
+    response: storyTastedSchema,
   },
   "inf:story:on-purpose": {
     effect: "change",

@@ -282,12 +282,14 @@ Un fichier de la modification vient de la version proposée, et la ligne indique
 Une carte de fusion sur une demande de tirage ouverte par quelqu’un d’autre dit à qui elle est dans sa ligne du haut, par exemple **Demande de tirage de @octo-crew**.
 Tout le reste s’affiche comme pour les vôtres.
 Si son auteur l’a proposée avec la revue minutieuse d’HeyGM, la ligne Revue montre son relevé, que l’app lit dans la description de la demande et ne peut pas confirmer ; la revue de votre propre équipage passe toujours en premier.
-Si son relevé couvre déjà la version proposée, **Revoir minutieusement** redemande avant de lancer une autre revue.
+Si son relevé couvre déjà la version proposée, **Revoir d’abord** redemande avant de lancer une autre revue.
 
 **Les boutons.**
-**Fusionner la demande de tirage** la fusionne, **Revoir minutieusement** demande d’abord une revue indépendante, et **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
+**Fusionner la demande de tirage** la fusionne, **Revoir d’abord** demande d’abord une revue indépendante, et **Abandonner** demande confirmation avant de terminer la tâche sans fusion.
 Votre travail reste enregistré.
-**Revoir minutieusement** apparaît aussi sur un projet qui fusionne de lui-même quand l’équipier, suivant l’une de vos consignes, vous laisse cette fusion.
+Sur un projet qui reste sur votre ordinateur, **Revoir d’abord** apparaît quand un risque est noté moyen ou plus.
+
+**Revoir d’abord** apparaît aussi sur un projet qui fusionne de lui-même quand l’équipier, suivant l’une de vos consignes, vous laisse cette fusion.
 Quand l’hébergeur du projet attend encore la revue d’une personne, le bouton indique **Fusionner une fois approuvée** : votre clic est conservé, la tâche attend les relecteurs qu’il nomme, et la modification est fusionnée dès qu’ils l’approuvent. Si GitHub laisse votre connexion fusionner sans la revue, le bouton reste **Fusionner la demande de tirage**, la ligne **Approbation** indique que votre connexion peut fusionner sans elle, et votre clic fusionne aussitôt.
 Quand les fusions d’un projet demandent une revue, sa demande de tirage s’ouvre en brouillon, et le bouton indique **Envoyer en revue** : votre clic la marque comme prête pour les personnes que la carte nomme, ou la carte indique qui peut l’approuver quand l’hébergeur ne sollicite personne, et la modification est fusionnée une fois approuvée.
 Voir [Votre première tâche](/fr/your-first-task/) pour ce que fait chaque bouton pendant que les vérifications tournent ou après leur échec.
@@ -307,7 +309,7 @@ Une ligne Critique en bas de la carte, juste au-dessus de ses boutons, dit où e
 Une fois le plan changé, le bouton devient **Critiquer à nouveau**.
 Décider automatiquement et le balayage ne l’appuient jamais.
 
-**Critiquer** et **Revoir minutieusement** ont chacun une petite flèche à côté de leurs mots qui choisit le modèle qui fait la revue.
+**Critiquer** et **Revoir d’abord** ont chacun une petite flèche à côté de leurs mots qui choisit le modèle qui fait la revue.
 **Auto**, le réglage par défaut, laisse l’app choisir comme avant ; un niveau ou un modèle que tu choisis s’affiche dans le bouton, comme **Critiquer avec Grok 5 Heavy**, et ne lance rien tant que tu n’appuies pas sur le bouton.
 Choisis de nouveau **Auto**, ou appuie sur Suppr sur la flèche, pour l’effacer.
 

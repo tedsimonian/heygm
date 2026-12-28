@@ -409,6 +409,7 @@ describe("why a window command cannot run now", () => {
       "story.open",
       "editors.open",
       "work.open",
+      "words.open",
       "size.larger",
     ] as const)
       expect(commandRefusal(id, HOME, CLEAR)).toBeNull();

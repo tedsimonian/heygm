@@ -8,9 +8,11 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { PATH_STEPS, type PathChange } from "../../src/shared/game/path";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { SMALLEST_WINDOW } from "../../src/shared/smallestWindow";
 import { voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
 import { PASTE_PICTURE_PNG_BASE64, pastePictures } from "./prompt";
 import { FRESH, freshAsked, freshChoices, LATER } from "./scenarios/freshChoices";
 import {
@@ -40,6 +42,15 @@ const at = (page: Page, place: string) =>
   expect(page.locator(`[data-game-path$="/${place}"]`)).toBeVisible();
 const stepIs = (page: Page, step: string, state: string) =>
   expect(page.locator(`[data-game-step="${step}"]`)).toHaveAttribute("data-state", state);
+
+/** The step's choice and its yellow button are in sight without a scroll, in the smallest window too. */
+async function choiceInSight(app: ElectronApplication, page: Page): Promise<void> {
+  const before = await resizeWindow(app, page, SMALLEST_WINDOW);
+  const box = page.locator("[data-game-now]").first();
+  await expect(box.getByRole("heading").first()).toBeInViewport({ ratio: 1 });
+  await expect(box.locator('[data-button="primary"]')).toBeInViewport({ ratio: 1 });
+  await resizeWindow(app, page, before);
+}
 
 /** The start screen, from the button over the message box. */
 async function openStart(page: Page): Promise<Locator> {
@@ -160,6 +171,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayedHere());
       await expect(page.locator("[data-game-fun-go]")).toBeDisabled();
       await picture(page, "07-was-it-fun");
+      await choiceInSight(launched.app, page);
       await answer(page, "no").check();
       await expect(page.locator('[data-game-text="not-fun"]')).toBeVisible();
       await picture(page, "08-not-fun");
@@ -173,6 +185,7 @@ test("a first game goes from one box to a release, with a second round", async (
     });
     await test.step("plan, build a part, show it, and go round again", async () => {
       await picture(page, "10-plan");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-settle="gamePlan"]').click();
       await at(page, "build");
       await expect(page.locator('[data-game-round="1"]')).toBeVisible();
@@ -180,6 +193,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await page.locator("[data-game-played-elsewhere]").click();
       await expect(page.locator('[data-game-row="play"]')).toContainText(m.gamePlayedElsewhere());
       await picture(page, "12-build-played");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-settle="gamePart"]').click();
       await at(page, "demo");
       // The person's word is kept as their word, never as something the app saw.
@@ -190,6 +204,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await page.locator("[data-game-save-demo]").click();
       await expect(answer(page, "part")).toBeChecked();
       await picture(page, "14-after-a-demo");
+      await choiceInSight(launched.app, page);
       await page.locator('[data-game-next-part="part"]').click();
       await at(page, "build");
       await expect(page.locator('[data-game-round="2"]')).toBeVisible();
@@ -214,9 +229,11 @@ test("a first game goes from one box to a release, with a second round", async (
       expect(pages("release.md")).toContain("text on screen");
       expect(pages("release.md")).toContain("in their words: A mode for one hand");
       await picture(page, "15-polish");
+      await choiceInSight(launched.app, page);
       await page.locator("[data-game-play]").click();
       await page.locator('[data-game-settle="wholeGame"]').click();
       await at(page, "release");
+      await choiceInSight(launched.app, page);
       await answer(page, "itch").click();
       await expect(answer(page, "itch")).toBeChecked();
       for (const words of [m.gameSafeCrash(), m.gameSafeFeedback(), m.gameSafeVersion()]) {
@@ -230,6 +247,7 @@ test("a first game goes from one box to a release, with a second round", async (
       await stepIs(page, "live", "here");
       await expect(page.locator('[data-game-ask="listen"]')).toBeVisible();
       await picture(page, "17-new-game-plus");
+      await choiceInSight(launched.app, page);
     });
     await test.step("the plan is in the game's own project and its history", async () => {
       expect(existsSync(folder)).toBe(true);

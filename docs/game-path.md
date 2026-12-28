@@ -1,7 +1,8 @@
 # The path from an idea to a released game
 
 The path leads a person from a first idea to a released game, one question at a time.
-Home is where a first game starts and where a person goes on with one; Path in the top bar opens the path itself, a view of its own over the stage.
+Home is where a first game starts and where a person goes on with one; **Roadmap** in the top bar opens the path itself, a view of its own over the stage.
+People read the word Roadmap; the code and this page say path.
 Escape leaves it, and everything answered so far stays.
 
 The path guides and never gates:
@@ -21,7 +22,8 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
-- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM.
+- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
+- While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
   A game on the web asks for its address on the same sheet, copies it to this computer (`fetchExisting`), and then says what it found in the same way.
@@ -38,9 +40,24 @@ On Home, one row above the message box names the open game and its step, with **
 ## A step's page
 
 The open game's name stands above everything, with **Change the name**, and **My games** when there is more than one (`GamePath.tsx`).
-The eight steps stand in one row under it (`PathRow.tsx`), and Build and Demo share a frame with the number of the round.
-Below is the page of the step that is open (`StepPage.tsx`): what the step is for, the real work in it, and one yellow button for the next thing.
+Beside each other stand the map of the eight steps and the page of the step that is open.
 
+### The map
+
+The map (`RoadMap.tsx`) draws the steps as cartridges on a circuit board, with a wire that is lit as far as the person has come.
+A dotted way back from Demo to Build carries the number of the round.
+A step says **Done**, **You are here** or **Up next**; the steps after that are only dimmed, and say "Not started" to a screen reader.
+In a window that is narrow or low, and over a question or the decisions, the same steps stand in one strip on top, so the page's choice stays in view.
+When a step ends, the wire and the GM's console move once to the next step; with reduced motion they are there at once.
+
+### The page
+
+The page (`StepPage.tsx`) says what the step is for, and puts what matters now in one box (`Now`): the question, its choices and the one yellow button.
+The box's button stays at the window's lower edge when the box is taller than the window.
+Everything else is in small rows below it.
+What can be pressed is a button with an edge and a word; what only tells something is a flat mark with a picture and a word (`Mark.tsx`).
+
+- While helpers work and nothing waits for the person, the box says that they can leave.
 - The work rows are the game's own tasks from the board (`useGameTasks.ts`), each opened by its button.
   Starting the first version or a small change stays on the page, where its row says how it goes.
   While the first version is made, the row also says that questions with drawings come first and can take 10 minutes.

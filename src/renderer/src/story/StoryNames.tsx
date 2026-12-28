@@ -13,25 +13,16 @@ import {
   useRef,
   useState,
 } from "react";
-import { createPortal } from "react-dom";
 import { Badge, Button, TextArea, type TextAreaProps } from "../design";
-import { focusWithRing } from "../design/focus";
+import { useShownWord, type WordBox, WordCard } from "../design/core/WordCard";
 import { kindWord, stateWord } from "./storyWords";
 
-/** How long the pointer rests on a word before its card opens, and how long the card waits for it to come back. */
-const OPEN_AFTER = 250;
-const CLOSE_AFTER = 300;
-/** The least room a card keeps from the window's edge, and from the word it is about. */
-const EDGE = 8;
-const GAP = 6;
-
-type Box = Pick<DOMRect, "left" | "top" | "bottom">;
 type Shown = {
   /** More than one only when one name belongs to two pages; none for a name with no page yet. */
   pageIds: readonly string[];
   /** The word as it is written. */
   quote?: string;
-  box: Box;
+  box: WordBox;
   /** A word one or two letters off: what putting it right does. */
   fix?: (title: string) => void;
   /** What had focus when a key opened it. A card the pointer opened takes no focus. */
@@ -106,148 +97,75 @@ export function StoryNames({
   onNotName: (word: string) => void;
   children: ReactNode;
 }) {
-  const [shown, setShown] = useState<Shown | null>(null);
-  const timer = useRef(0);
+  const { shown, point, leave, stay, show, close } = useShownWord<Shown>();
   const open = useRef({ onOpen, onMake, onNotName });
   open.current = { onOpen, onMake, onNotName };
-  const later = useCallback((next: Shown | null, wait: number) => {
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setShown(next), wait);
-  }, []);
-  const now = useCallback((next: Shown | null) => {
-    window.clearTimeout(timer.current);
-    setShown(next);
-  }, []);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: another page on the screen closes the card of the last one
-  useEffect(() => now(null), [pageId, now]);
+  useEffect(() => close(), [pageId, close]);
 
   const names = useMemo<Names>(
     () => ({
       cards,
       pageId,
-      point: (next) => later(next, OPEN_AFTER),
-      leave: () => later(null, CLOSE_AFTER),
-      show: now,
-      close: () => now(null),
+      point,
+      leave,
+      show,
+      close,
       open: (id) => {
-        now(null);
+        close();
         open.current.onOpen(id);
       },
       make: (name, kind) => {
-        now(null);
+        close();
         open.current.onMake(name, kind);
       },
       notName: (word) => {
-        now(null);
+        close();
         open.current.onNotName(word);
       },
     }),
-    [cards, pageId, later, now],
+    [cards, pageId, point, leave, show, close],
   );
   return (
     <NamesContext.Provider value={names}>
       {children}
       {shown ? (
-        <Card
-          key={shown.pageIds.join() || shown.quote}
-          shown={shown}
-          onEnter={() => window.clearTimeout(timer.current)}
-        />
+        <Card key={shown.pageIds.join() || shown.quote} shown={shown} onStay={stay} />
       ) : null}
     </NamesContext.Provider>
   );
 }
 
-function Card({ shown, onEnter }: { shown: Shown; onEnter: () => void }) {
+function Card({ shown, onStay }: { shown: Shown; onStay: () => void }) {
   const { cards, close, leave } = useNames();
-  const { box, opener } = shown;
-  const root = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
-  const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
-
-  // Below the word, or above it where there is no room; again when the card grows.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: "Show more" changes the card's size
-  useLayoutEffect(() => {
-    const card = root.current;
-    if (!card) return;
-    const { offsetWidth: width, offsetHeight: height } = card;
-    const below = box.bottom + GAP;
-    const top =
-      below + height <= window.innerHeight - EDGE
-        ? below
-        : Math.min(box.top - GAP - height, window.innerHeight - EDGE - height);
-    setPlace({
-      left: Math.max(EDGE, Math.min(box.left, window.innerWidth - EDGE - width)),
-      top: Math.max(EDGE, top),
-    });
-  }, [box, more]);
-
-  const placed = place !== null;
-  useEffect(() => {
-    const first = root.current?.querySelector<HTMLElement>("button");
-    if (opener && placed && first) focusWithRing(first);
-  }, [opener, placed]);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      close();
-      if (opener?.isConnected) focusWithRing(opener);
-    };
-    const onDown = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) close();
-    };
-    // The word moves away from under its card when the page scrolls; the card's own scroll does not count.
-    const onScroll = (event: Event) => {
-      if (!root.current?.contains(event.target as Node)) close();
-    };
-    window.addEventListener("keydown", onKey, true);
-    window.addEventListener("pointerdown", onDown, true);
-    window.addEventListener("scroll", onScroll, true);
-    window.addEventListener("resize", close);
-    return () => {
-      window.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("pointerdown", onDown, true);
-      window.removeEventListener("scroll", onScroll, true);
-      window.removeEventListener("resize", close);
-    };
-  }, [close, opener]);
-
   const held = shown.pageIds.flatMap((id) => cards.card(id) ?? []);
   if (held.length === 0 && !shown.quote) return null;
   const word = shown.quote?.replace(/['’]s$/, "");
-  return createPortal(
-    <div
-      ref={root}
-      role="dialog"
-      aria-label={held.map(({ page }) => page.draft.title).join(", ") || word}
-      data-story-card=""
-      style={place ?? { left: 0, top: 0, visibility: "hidden" }}
-      onMouseEnter={onEnter}
-      onMouseLeave={() => {
-        if (!opener) leave();
-      }}
-      onBlur={(event) => {
-        const to = event.relatedTarget as Node | null;
-        if (opener && to && !event.currentTarget.contains(to)) close();
-      }}
+  return (
+    <WordCard
+      label={held.map(({ page }) => page.draft.title).join(", ") || word}
+      box={shown.box}
+      opener={shown.opener}
+      grown={more}
+      onStay={onStay}
+      onLeave={leave}
+      onClose={close}
     >
-      {held.map((card) => (
-        <CardPage
-          key={card.page.id}
-          card={card}
-          more={more}
-          onMore={() => setMore(!more)}
-          fix={shown.fix}
-        />
-      ))}
-      {word && held.length === 0 ? <NewName word={word} /> : null}
-      {word && shown.fix ? <NotName word={word} /> : null}
-    </div>,
-    document.body,
+      <div data-story-card="">
+        {held.map((card) => (
+          <CardPage
+            key={card.page.id}
+            card={card}
+            more={more}
+            onMore={() => setMore(!more)}
+            fix={shown.fix}
+          />
+        ))}
+        {word && held.length === 0 ? <NewName word={word} /> : null}
+        {word && shown.fix ? <NotName word={word} /> : null}
+      </div>
+    </WordCard>
   );
 }
 
@@ -623,7 +541,7 @@ export function NamedTextArea({
     follow();
   }, [value, follow]);
 
-  const wordAt = (x: number, y: number): { mention: Word; box: Box } | null => {
+  const wordAt = (x: number, y: number): { mention: Word; box: WordBox } | null => {
     const marks = layer.current?.querySelectorAll("mark") ?? [];
     for (const [at, mark] of [...marks].entries()) {
       for (const box of mark.getClientRects()) {

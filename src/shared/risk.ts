@@ -48,8 +48,8 @@ export const RISK_WORDS: Readonly<
     label: "Behavior",
     levels: {
       low: "nothing, or a defect corrected",
-      medium: "adds something a person opts into",
-      high: "changes what happens by default",
+      medium: "adds or changes something, as asked",
+      high: "takes something away, or changes what nobody asked to change",
     },
   },
   undo: {
@@ -58,7 +58,7 @@ export const RISK_WORDS: Readonly<
     levels: {
       low: "revert and done",
       medium: "needs a step: saved data or settings moved",
-      high: "hard: data rewritten, released or sent outside",
+      high: "hard: data deleted or rewritten, released or sent outside",
     },
   },
   evidence: {

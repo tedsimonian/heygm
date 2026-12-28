@@ -64,7 +64,7 @@ Read the card, then choose:
 
 - **Merge the pull request** merges the change where your project lives.
   For a project kept only on the computer where your first mate lives, the button reads **Merge the branch**.
-- **Review carefully**, on a pull request, asks for an independent review first.
+- **Review first** asks for an independent review first.
   A new merge card comes back once the review passes.
 - **Discard** asks for confirmation before ending the task without merging.
   Your work stays saved.

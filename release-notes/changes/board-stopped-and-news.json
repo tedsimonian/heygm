@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "stopped-task-rests",
+      "kind": "fix",
+      "title": "A task you stop at its cost limit rests on the board",
+      "body": "When you pressed Stop here on a task that reached its cost limit, its helper still stood at its work area as if it was working. Now it goes to the resting tray until you press Start. The card now says that the task moves to Backlog.",
+      "area": "other",
+      "noPicture": "The helper stands in the resting tray the board already has.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about this board."
+    },
+    {
+      "id": "news-box-fits",
+      "kind": "fix",
+      "title": "The newest message no longer hides parts of the board",
+      "body": "In a low window, or with bigger letters, a mostly empty gray box above the message field could cover names on the board, such as Art and Build. The box is now only as tall as the newest message.",
+      "area": "other",
+      "noPicture": "The box only got smaller.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The docs site in this folder is the original app's and has no page about this board."
+    }
+  ]
+}
