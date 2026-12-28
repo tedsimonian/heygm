@@ -432,7 +432,7 @@ export const DECLINE_WORDS =
 /** The same press on a card with several choices, whose button asks for others. */
 // i18n-exempt: a wake served to the first mate or a crewmate, never shown to a person
 export const NEW_CHOICES_WORDS =
-  "The captain wants none of the choices on the card and asks for new ones; their words, if any, say what is missing. Ask the same question again with different choices, unless it was settled elsewhere or no longer applies.";
+  "The user wants none of the choices on the card and asks for new ones; their words, if any, say what is missing. Ask the same question again with different choices, unless it was settled elsewhere or no longer applies.";
 
 /** What the first mate hears beside `DECLINE_WORDS` when that Decline dropped a step (INF-7234). */
 // i18n-exempt: a wake served to the first mate, never shown to a person

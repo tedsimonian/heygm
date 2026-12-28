@@ -435,7 +435,7 @@ IS - never for decoration or emphasis.
 - **No captain-facing machinery.** The words "extension" and "plugin" never
   appear in what a panel renders.
 - **Nothing that writes the app.** No merge button, no "start this task", not
-  even a control that "just asks the first mate". Talking to the GM is how the
+  even a control that "just asks the GM". Talking to the GM is how the
   user writes.
 
 ## Where a panel's data comes from

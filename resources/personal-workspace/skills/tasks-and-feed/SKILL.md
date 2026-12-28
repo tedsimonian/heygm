@@ -99,7 +99,7 @@ never re-word it, never add a prefix of your own.
 ## Rules
 
 - A panel never writes a task. No start, drop, land, merge or steer control,
-  not even one that "just asks the first mate". Every write happens in
+  not even one that "just asks the GM". Every write happens in
   conversation.
 - A slice filters on what a row already carries. Do not keep a second copy of
   the app's state in the store to filter it differently later; when the real
