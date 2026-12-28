@@ -221,12 +221,14 @@ export function useEditor(repoId: string, id: string) {
       const place = at.join("/");
       // Rows added or moved in a hurry are still a step each; nobody types those.
       const rows = Array.isArray(value) && value.some(isObject);
-      const typing = !rows && last?.at === place && Date.now() - last.when < ONE_STEP_MS;
+      // A number typed again is still the one change, though a pause makes it a step of its own.
+      const again = !rows && last?.at === place;
+      const typing = again && Date.now() - last.when < ONE_STEP_MS;
       // Edits a part makes in one go, such as a point's x and y, are one step.
       const same = undo.length > 0 && (together.current || typing);
       now({
         data: next as EditorData,
-        count: same ? Math.max(1, count) : count + 1,
+        count: same || again ? Math.max(1, count) : count + 1,
         undo: same ? undo : [...undo, { data, count }].slice(-STEPS_MAX),
         redo: [],
         last: { at: place, when: Date.now() },

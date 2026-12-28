@@ -57,7 +57,7 @@ When the numbers decide something a player feels, such as a drop, a fight or a l
 import { rollLoot } from "../../src/loot.js";
 // One press, with new luck each time: a short result, and a small line if it helps, never an average.
 export const once = ({ loot }) => ({ says: `${rollLoot(loot).name} dropped!`, more: "Your best weapon." });
-// The bars: one number, the average over many tries; Infinity is shown as Never.
+// The bars: one number, the average over many tries, whole when it counts things; Infinity is shown as Never.
 export const many = ({ loot }) => {
   let hits = 0;
   for (let n = 0; n < 10000; n++) if (rollLoot(loot).id === "fang") hits++;
@@ -65,7 +65,7 @@ export const many = ({ loot }) => {
 };
 ```
 
-Both get the editor's `data` by name with the person's changes in it, then the picked id when there is a `pick`. Import the game's own rule, never write it a second time; if it is mixed with drawing or input, move it into a file of its own first. A game of plain script tags exports nothing: let that file end with `globalThis.rollLoot = rollLoot;`, give it its own script tag, and here `import "../../loot.js";` and call `globalThis.rollLoot`. It runs alone, without the page, the network or packages, in under 3 seconds, and `Math.random` works. In an engine that is not JavaScript or TypeScript, copy the rule exactly, say in a comment which file it copies, and change both together. Show one thing: no small game.
+Both get the editor's `data` by name with the person's changes in it, then the picked id when there is a `pick`. Import the game's own rule, never write it a second time; if it is mixed with drawing or input, move it into a file of its own first. A game of plain script tags exports nothing: let that file end with `globalThis.rollLoot = rollLoot;`, give it its own script tag, and here `import "../../loot.js";` and call `globalThis.rollLoot`. It runs alone, without the page, the network or packages, in under 3 seconds, and `Math.random` works. In an engine that is not JavaScript or TypeScript, copy the rule exactly, say in a comment which file it copies, and change both together. Show one thing: no small game. Measure what can still move both ways: "100 of 100 caught" cannot show that a change helps.
 
 ## The parts
 

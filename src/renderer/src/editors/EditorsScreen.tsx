@@ -55,6 +55,8 @@ const Waiting = ({ count }: { count: number }) => (
 export function EditorsScreen() {
   const [editors, setEditors] = useState<EditorListing[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  /** With more than one game, each editor stands under the name of its own. */
+  const [named, setNamed] = useState(false);
   const [openKey, setOpenKey] = useState(lastOpen);
   const [goTo, setGoTo] = useState<LinkTo | undefined>(undefined);
   /** The editor a link was pressed in, and the record that was open there. */
@@ -84,6 +86,10 @@ export function EditorsScreen() {
   );
   useEffect(() => {
     void read();
+    void window.heygm.repos
+      .list()
+      .then((all) => setNamed(all.filter(({ kind }) => kind === "project").length > 1))
+      .catch(() => {});
     const again = () => void read();
     window.addEventListener("focus", again);
     const every = setInterval(again, LOOK_MS);
@@ -149,7 +155,7 @@ export function EditorsScreen() {
             </button>
             {games.map(([repoId, game]) => (
               <section key={repoId}>
-                {games.length > 1 && <h3>{game}</h3>}
+                {named && <h3>{game}</h3>}
                 {editors
                   .filter((editor) => editor.repoId === repoId)
                   .map((editor) => (
@@ -202,7 +208,7 @@ export function EditorsScreen() {
               {askedAt !== null && <p role="status">{m.editorsAsked()}</p>}
               {games.map(([repoId, game]) => (
                 <section key={repoId} data-editors-game="">
-                  {games.length > 1 && <h3>{game}</h3>}
+                  {named && <h3>{game}</h3>}
                   <div data-editors-cards="">
                     {editors
                       .filter((editor) => editor.repoId === repoId)

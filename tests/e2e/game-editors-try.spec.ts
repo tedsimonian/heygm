@@ -283,7 +283,11 @@ test("a change is tried with the game's own rule before it is saved", async () =
     // A game opened from the disk: its numbers are in a script, and stay one.
     await go("logs");
     await expect(before.locator("b")).toHaveText(m.editorTryNever());
+    await field(/Far row/).fill("90");
+    // Long enough for a step of its own, and still the one change.
+    await page.waitForTimeout(1100);
     await field(/Far row/).fill("120");
+    await expect(page.locator("[data-editors-save]")).toHaveText(m.editorSaveCount({ count: 1 }));
     await expect(now.locator("b")).toHaveText("12 s");
     await shot(page, "frog");
     await page.locator("[data-editors-save]").click();
