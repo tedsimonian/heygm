@@ -4731,7 +4731,7 @@
     <string name="mergeButtonNotNow">Не сейчас</string>
     <string name="mergeButtonOnceApproved">Слить после одобрения</string>
     <string name="mergeButtonPullRequest">Слить пул-реквест</string>
-    <string name="mergeButtonReviewCarefully">Провести тщательное ревью</string>
+    <string name="mergeButtonReviewCarefully">Сначала ревью</string>
     <string name="mergeButtonSendForReview">Отправить на ревью</string>
     <string name="mergeButtonSkippingRules">Слить в обход правил</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
@@ -4775,6 +4775,7 @@
     <string name="mergeRecheckUnsure">%1$s, и при повторном прочтении для этой версии модель принятия решений не смогла определить, применимо ли какое-либо указание к этому слиянию</string>
     <string name="mergeRecheckWords">изменились ваши слова о задаче</string>
     <string name="mergeRefusedCommitted">После появления этой карточки в ветке этой задачи появился более новый коммит, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточка покажет его.</string>
+    <string name="mergeRefusedCostLimit">Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.</string>
     <string name="mergeRefusedEarlier">Эту карточку показала более ранняя версия HeyGM, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточку покажут ещё раз.</string>
     <string name="mergeRefusedUnpushed">В ветке этой задачи есть более новые коммиты, которые не были отправлены, поэтому я не выполнил слияние. Помощник должен отправить их и снова показать карточку.</string>
     <string name="mergeRepairValidationEarlier">Предыдущая проверка: %1$s</string>
@@ -7182,6 +7183,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">задача была отменена раньше</string>
     <string name="recordNoteCrewWhyTaskFailed">задача раньше завершилась сбоем</string>
     <string name="recordNoteCrewWhyTaskGone">задачи больше нет</string>
+    <string name="recordNoteHighRiskReviewStarted">высокий риск, поэтому приложение начало ревью %2$s версии %1$s, прежде чем просить вас о слиянии</string>
+    <string name="recordNoteHighRiskReviewUndone">высокий риск, но приложение не смогло начать ревью: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">вы вернули управление его браузером</string>
     <string name="recordNoteHostBrowserControlTaken">вы взяли на себя управление его браузером</string>
     <string name="recordNoteHostBrowserDownloaded">его браузер скачал %1$s с сайта %2$s</string>
@@ -7676,7 +7679,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Сначала покажите страницу браузера, которой вы управляете</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Сначала покажите браузер, которым можно управлять</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Сначала покажите карточку рядом со страницей браузера</string>
-    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния</string>
+    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния</string>
     <string name="refuseShowAStartedTaskThatCanMove">Сначала покажите запущенную задачу, которую можно перенести на другой компьютер</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>
@@ -7887,9 +7890,9 @@
     <string name="resetScreenKept">Ничего не сброшено.</string>
     <string name="restartNotCarriedOn">Работа не продолжилась после повторного открытия приложения. %1$s</string>
     <string name="riskBehavior">Поведение</string>
-    <string name="riskBehaviorHigh">меняет то, что происходит по умолчанию</string>
+    <string name="riskBehaviorHigh">убирает что-то или меняет то, что никто не просил менять</string>
     <string name="riskBehaviorLow">ничего, или исправлен дефект</string>
-    <string name="riskBehaviorMedium">добавляет то, что человек включает сам</string>
+    <string name="riskBehaviorMedium">добавляет или меняет что-то, как просили</string>
     <string name="riskBlast">Охват</string>
     <string name="riskBlastHigh">широкий: общий код или много областей</string>
     <string name="riskBlastLow">узкий: одна область</string>
@@ -7914,7 +7917,7 @@
     <string name="riskSensitivityLow">нет</string>
     <string name="riskSensitivityMedium">сохранённые данные или настройки</string>
     <string name="riskUndo">Отмена</string>
-    <string name="riskUndoHigh">сложно: данные перезаписаны, выпущены в релизе или отправлены наружу</string>
+    <string name="riskUndoHigh">сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу</string>
     <string name="riskUndoLow">откатить, и готово</string>
     <string name="riskUndoMedium">нужен шаг: перенос сохранённых данных или настроек</string>
     <string name="secretsAllowAlways">Разрешать всегда</string>

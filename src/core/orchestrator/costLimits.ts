@@ -68,10 +68,11 @@ export type CostLimitsHost = {
 /**
  * The per-task cost limit (docs/usage.md, "The cost limit"; INF-3112's
  * plan). Each recorded response checks the task and every task above it:
- * the outermost one whose family - it and everything under it - has spent
- * its limit is held (the `cost-limit` soft hold). A closed task above still
- * counts, such as a plan closed once it was approved, whose rounds run under
- * it: its open work is held in its place, since a closed task takes no answer. Its crewmates stop at a
+ * the outermost one whose family - it, everything under it, and the work
+ * built on an answer of theirs the captain accepted - has spent its limit is
+ * held (the `cost-limit` soft hold). A closed task above still counts, such
+ * as an approved plan, whose rounds are built on it: its open work is held
+ * in its place, since a closed task takes no answer. Its crewmates stop at a
  * safe point, nothing new starts on its family's lanes, and one host card
  * asks the captain: Allow more, No limit for this task, or Stop here. The
  * captain's words, declared as an override, pass it too.
@@ -111,6 +112,20 @@ export class CostLimits {
   }
 
   /**
+   * Whether the limit stopped this task's turn part way, and its answer is
+   * still owed: a row waits to carry that turn on. Its change is not
+   * finished, so a merge card that went up before waits too.
+   */
+  stoppedPartWay(taskId: string): boolean {
+    return (
+      this.heldBy(taskId) !== undefined &&
+      this.options.inbox
+        .allFor(taskId)
+        .some((row) => row.facts?.kind === "turn-resumed" && row.facts.stopped === "cost-limit")
+    );
+  }
+
+  /**
    * A response was recorded for this task: the outermost task above it, or
    * itself, whose family reached its limit is held, unless a hold already
    * stands over it. A turn running in a held family stops at a safe point.
@@ -133,8 +148,10 @@ export class CostLimits {
     if (!facts) return undefined;
     const chain = this.chain(taskId).reverse();
     for (const [at, budget] of chain.entries()) {
-      const held = chain.slice(at).find((record) => !TaskService.isClosed(record));
-      if (!held) return undefined;
+      const held = chain
+        .slice(at)
+        .find((record) => !TaskService.isClosed(record) && this.counts(budget, record));
+      if (!held) continue;
       const limit = limitUsd(this.limitFor(budget)?.limit ?? { none: true });
       if (limit === null) continue;
       if ([budget, held].some(overrides)) continue;
@@ -176,16 +193,20 @@ export class CostLimits {
     });
   }
 
-  /** The step Allow more raises a limit by: the limit the task would follow without its own. */
+  /**
+   * The step Allow more raises a limit by: the limit the task would follow
+   * without its own, and never more than the limit it passed, so one press
+   * at most doubles a small limit someone set on purpose.
+   */
   private step(record: TaskRecord, limit: number): number {
     const facts = this.options.costLimits;
     if (!facts) return limit;
     const inherited = effectiveCostLimit({
-      task: record.parentId ? facts.store.taskLimit(record.parentId)?.limit : null,
+      task: facts.store.limitAbove(record.id),
       project: record.repoId ? facts.store.limitOf("project", record.repoId) : null,
       app: facts.appLimit(),
     }).limit;
-    return limitUsd(inherited) ?? limit;
+    return Math.min(limitUsd(inherited) ?? limit, limit);
   }
 
   private card({ held: record, budget, limit, spent, unpriced }: PassedLimit, now: number): Card {
@@ -409,30 +430,21 @@ export class CostLimits {
     });
   }
 
+  /** Whether a task's limit counts this one: itself, or one its family holds. */
+  private counts(budget: TaskRecord, record: TaskRecord): boolean {
+    return this.chain(record.id).some((each) => each.id === budget.id);
+  }
+
+  /** The task and every task whose limit counts it, nearest first (`CostLimitStore.line`). */
   private chain(taskId: string): TaskRecord[] {
-    const chain: TaskRecord[] = [];
-    const seen = new Set<string>();
-    let record = this.options.tasks.get(taskId);
-    while (record && !seen.has(record.id)) {
-      chain.push(record);
-      seen.add(record.id);
-      record = record.parentId ? this.options.tasks.get(record.parentId) : undefined;
-    }
-    return chain;
+    return this.records(this.options.costLimits?.store.line(taskId));
   }
 
   private family(taskId: string): TaskRecord[] {
-    const out: TaskRecord[] = [];
-    const seen = new Set<string>();
-    const visit = (id: string) => {
-      if (seen.has(id)) return;
-      seen.add(id);
-      const record = this.options.tasks.get(id);
-      if (!record) return;
-      out.push(record);
-      for (const child of this.options.tasks.graph.children(id)) visit(child.id);
-    };
-    visit(taskId);
-    return out;
+    return this.records(this.options.costLimits?.store.family(taskId));
+  }
+
+  private records(ids: readonly string[] = []): TaskRecord[] {
+    return ids.flatMap((id) => this.options.tasks.get(id) ?? []);
   }
 }

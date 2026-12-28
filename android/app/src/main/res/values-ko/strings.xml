@@ -4335,7 +4335,7 @@
     <string name="mergeButtonNotNow">나중에</string>
     <string name="mergeButtonOnceApproved">승인되면 병합</string>
     <string name="mergeButtonPullRequest">끌어오기 요청 병합</string>
-    <string name="mergeButtonReviewCarefully">신중하게 검토</string>
+    <string name="mergeButtonReviewCarefully">먼저 검토</string>
     <string name="mergeButtonSendForReview">검토 요청 보내기</string>
     <string name="mergeButtonSkippingRules">규칙을 건너뛰고 병합</string>
     <string name="mergeButtonWhenChecksPass">검사를 통과하면 병합</string>
@@ -4379,6 +4379,7 @@
     <string name="mergeRecheckUnsure">%1$s. 이 버전에서 다시 읽은 결과, 결정 모델이 이 병합에 적용할 지침이 있는지 판단하지 못했습니다</string>
     <string name="mergeRecheckWords">작업에 남긴 말이 바뀌었습니다</string>
     <string name="mergeRefusedCommitted">이 카드가 올라온 뒤 이 작업의 브랜치에 더 새로운 커밋이 생겨서 병합하지 않았어요. 카드가 그 커밋을 보여 주면 병합이 다시 생겨요.</string>
+    <string name="mergeRefusedCostLimit">이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.</string>
     <string name="mergeRefusedEarlier">이전 버전의 HeyGM가 이 카드를 보여 줘서 병합하지 않았어요. 카드가 다시 표시되면 병합이 다시 생겨요.</string>
     <string name="mergeRefusedUnpushed">이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어서 병합하지 않았어요. 도우미가 그 커밋을 푸시하고 카드를 다시 보여 줘야 해요.</string>
     <string name="mergeRepairValidationEarlier">이전 검증: %1$s</string>
@@ -6540,6 +6541,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">작업이 먼저 취소됨</string>
     <string name="recordNoteCrewWhyTaskFailed">작업이 먼저 실패함</string>
     <string name="recordNoteCrewWhyTaskGone">작업이 없어짐</string>
+    <string name="recordNoteHighRiskReviewStarted">위험도가 높아 병합을 요청하기 전에 앱이 버전 %1$s의 검토 %2$s을(를) 시작했습니다</string>
+    <string name="recordNoteHighRiskReviewUndone">위험도가 높지만 앱이 검토를 시작하지 못했습니다: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">사용자님이 브라우저 제어를 돌려줬어요</string>
     <string name="recordNoteHostBrowserControlTaken">사용자님이 브라우저 제어를 넘겨받았어요</string>
     <string name="recordNoteHostBrowserDownloaded">브라우저가 %2$s에서 %1$s을(를) 내려받았어요</string>
@@ -6974,7 +6977,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">먼저 제어 중인 브라우저 페이지를 표시하세요</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">제어할 수 있는 브라우저를 먼저 표시하세요</string>
     <string name="refuseShowACardBesideABrowserPageFirst">먼저 브라우저 페이지 옆에 카드를 표시하세요</string>
-    <string name="refuseShowACardWithAModelMenu">먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요</string>
+    <string name="refuseShowACardWithAModelMenu">먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanMove">다른 컴퓨터로 옮길 수 있는 시작된 작업을 먼저 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요</string>
     <string name="refuseShowAStartedTasksRecordFirst">시작된 작업의 기록을 먼저 표시하세요</string>
@@ -7176,9 +7179,9 @@
     <string name="resetScreenKept">아무것도 재설정하지 않았어요.</string>
     <string name="restartNotCarriedOn">앱을 다시 연 뒤 이어서 진행하지 않았습니다. %1$s</string>
     <string name="riskBehavior">동작</string>
-    <string name="riskBehaviorHigh">기본으로 일어나는 일이 바뀜</string>
+    <string name="riskBehaviorHigh">무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈</string>
     <string name="riskBehaviorLow">없음, 또는 결함 수정</string>
-    <string name="riskBehaviorMedium">사용자가 선택해서 쓰는 기능 추가</string>
+    <string name="riskBehaviorMedium">요청한 대로 무언가를 추가하거나 바꿈</string>
     <string name="riskBlast">영향 범위</string>
     <string name="riskBlastHigh">넓음: 공용 코드 또는 많은 영역</string>
     <string name="riskBlastLow">좁음: 한 영역</string>
@@ -7203,7 +7206,7 @@
     <string name="riskSensitivityLow">없음</string>
     <string name="riskSensitivityMedium">저장된 데이터나 설정</string>
     <string name="riskUndo">되돌리기</string>
-    <string name="riskUndoHigh">어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
+    <string name="riskUndoHigh">어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
     <string name="riskUndoLow">되돌리면 끝</string>
     <string name="riskUndoMedium">단계가 필요: 저장된 데이터나 설정이 옮겨짐</string>
     <string name="secretsAllowAlways">항상 허용</string>

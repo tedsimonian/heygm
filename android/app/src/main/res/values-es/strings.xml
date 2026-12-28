@@ -4599,7 +4599,7 @@
     <string name="mergeButtonNotNow">Ahora no</string>
     <string name="mergeButtonOnceApproved">Fusionar cuando se apruebe</string>
     <string name="mergeButtonPullRequest">Fusionar la solicitud de incorporación de cambios</string>
-    <string name="mergeButtonReviewCarefully">Revisar con cuidado</string>
+    <string name="mergeButtonReviewCarefully">Revisar primero</string>
     <string name="mergeButtonSendForReview">Enviar a revisión</string>
     <string name="mergeButtonSkippingRules">Fusionar omitiendo las reglas</string>
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
@@ -4643,6 +4643,7 @@
     <string name="mergeRecheckUnsure">%1$s, y al volver a leerlas en esta versión, el modelo de decisión no pudo determinar si alguna directriz cubre esta fusión</string>
     <string name="mergeRecheckWords">cambiaron tus palabras sobre la tarea</string>
     <string name="mergeRefusedCommitted">Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta lo muestre.</string>
+    <string name="mergeRefusedCostLimit">El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.</string>
     <string name="mergeRefusedEarlier">Una versión anterior de HeyGM mostró esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta se muestre de nuevo.</string>
     <string name="mergeRefusedUnpushed">La rama de esta tarea tiene commits más recientes que no se insertaron, así que no fusioné. El ayudante debe insertarlos y mostrar la tarjeta de nuevo.</string>
     <string name="mergeRepairValidationEarlier">Prueba anterior: %1$s</string>
@@ -6968,6 +6969,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">la tarea se canceló antes</string>
     <string name="recordNoteCrewWhyTaskFailed">la tarea falló antes</string>
     <string name="recordNoteCrewWhyTaskGone">la tarea ya no existe</string>
+    <string name="recordNoteHighRiskReviewStarted">riesgo alto, así que la app inició la revisión %2$s de la versión %1$s antes de pedirte que fusiones</string>
+    <string name="recordNoteHighRiskReviewUndone">riesgo alto, pero la app no pudo iniciar su revisión: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">devolviste el control de su navegador</string>
     <string name="recordNoteHostBrowserControlTaken">tomaste el control de su navegador</string>
     <string name="recordNoteHostBrowserDownloaded">su navegador descargó %1$s de %2$s</string>
@@ -7442,7 +7445,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Primero muestra una página del navegador que controles</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Primero muestra un navegador con el control disponible</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Primero muestra una tarjeta junto a una página del navegador</string>
-    <string name="refuseShowACardWithAModelMenu">Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión</string>
+    <string name="refuseShowACardWithAModelMenu">Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión</string>
     <string name="refuseShowAStartedTaskThatCanMove">Primero muestra una tarea iniciada que pueda pasar a otra computadora</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Primero muestra el registro de una tarea iniciada</string>
@@ -7650,9 +7653,9 @@
     <string name="resetScreenKept">No se restableció nada.</string>
     <string name="restartNotCarriedOn">No ha continuado tras reabrir la app. %1$s</string>
     <string name="riskBehavior">Comportamiento</string>
-    <string name="riskBehaviorHigh">cambia lo que ocurre de forma predeterminada</string>
+    <string name="riskBehaviorHigh">quita algo o cambia lo que nadie pidió cambiar</string>
     <string name="riskBehaviorLow">ninguno, o se corrige un defecto</string>
-    <string name="riskBehaviorMedium">agrega algo que una persona decide usar</string>
+    <string name="riskBehaviorMedium">agrega o cambia algo, como se pidió</string>
     <string name="riskBlast">Alcance del cambio</string>
     <string name="riskBlastHigh">amplio: código compartido o muchas áreas</string>
     <string name="riskBlastLow">reducido: una sola área</string>
@@ -7677,7 +7680,7 @@
     <string name="riskSensitivityLow">ninguna</string>
     <string name="riskSensitivityMedium">datos o ajustes guardados</string>
     <string name="riskUndo">Deshacer</string>
-    <string name="riskUndoHigh">difícil: datos reescritos, publicados o enviados fuera</string>
+    <string name="riskUndoHigh">difícil: datos borrados o reescritos, publicados o enviados fuera</string>
     <string name="riskUndoLow">se revierte y listo</string>
     <string name="riskUndoMedium">requiere un paso: datos o ajustes guardados movidos</string>
     <string name="secretsAllowAlways">Permitir siempre</string>

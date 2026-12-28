@@ -145388,37 +145388,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeButtonReviewCarefully() {
     switch (currentLanguage()) {
       case "ar":
-        return `مراجعة متأنية`;
+        return `المراجعة أولًا`;
       case "cs":
-        return `Pečlivě posoudit`;
+        return `Nejdřív zkontrolovat`;
       case "de":
-        return `Sorgfältig prüfen`;
+        return `Zuerst prüfen`;
       case "es":
-        return `Revisar con cuidado`;
+        return `Revisar primero`;
       case "fr":
-        return `Revoir minutieusement`;
+        return `Revoir d’abord`;
       case "ja":
-        return `慎重にレビュー`;
+        return `先にレビュー`;
       case "ko":
-        return `신중하게 검토`;
+        return `먼저 검토`;
       case "pl":
-        return `Zrecenzuj starannie`;
+        return `Najpierw zrecenzuj`;
       case "pt-BR":
-        return `Revisar com cuidado`;
+        return `Revisar primeiro`;
       case "ru":
-        return `Провести тщательное ревью`;
+        return `Сначала ревью`;
       case "vi":
-        return `Rà soát kỹ`;
+        return `Rà soát trước`;
       case "zh-Hans":
-        return `仔细审查`;
+        return `先审查`;
       case "zh-Hant":
-        return `仔細審查`;
+        return `先審查`;
       case "en-XA":
-        return `[Ŕéṽîéŵ çáŕéƒûļļý ~~~~~~]`;
+        return `[Ŕéṽîéŵ ƒîŕšţ ~~~~]`;
       case "ar-XB":
-        return `‮Review carefully‬`;
+        return `‮Review first‬`;
     }
-    return `Review carefully`;
+    return `Review first`;
   }
   function mergeButtonSendForReview() {
     switch (currentLanguage()) {
@@ -146945,6 +146945,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.‬`;
     }
     return `A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.`;
+  }
+  function mergeRefusedCostLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.`;
+      case "cs":
+        return `Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.`;
+      case "de":
+        return `Die Arbeit an dieser Aufgabe wurde am Kostenlimit mittendrin angehalten, deshalb habe ich nicht zusammengeführt. Beantworte die Karte zum Limit, lass die Arbeit fertig werden und führe dann zusammen.`;
+      case "es":
+        return `El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.`;
+      case "fr":
+        return `Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.`;
+      case "ja":
+        return `このタスクの作業は費用の上限で途中で止まったため、マージしませんでした。上限についてのカードに答え、作業を終わらせてからマージしてください。`;
+      case "ko":
+        return `이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.`;
+      case "pl":
+        return `Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.`;
+      case "pt-BR":
+        return `O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.`;
+      case "ru":
+        return `Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.`;
+      case "vi":
+        return `Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.`;
+      case "zh-Hans":
+        return `这个任务的工作在达到费用上限时中途停下了，所以我没有合并。请先回答关于上限的卡片，让工作完成，然后再合并。`;
+      case "zh-Hant":
+        return `這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。`;
+      case "en-XA":
+        return `[Ŵöŕķ öñ ţĥîš ţášķ šţöþþéð þáŕţ ŵáý áţ îţš çöšţ ļîɱîţ, šö Î ðîð ñöţ ɱéŕĝé. Åñšŵéŕ ţĥé çáŕð áƀöûţ ţĥé ļîɱîţ, ļéţ ţĥé ŵöŕķ ƒîñîšĥ, ţĥéñ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.‬`;
+    }
+    return `Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.`;
   }
   function mergeRefusedEarlier() {
     switch (currentLanguage()) {
@@ -186320,6 +186355,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task is gone`;
   }
+  function recordNoteHighRiskReviewStarted(input2) {
+    const at = input2.at;
+    const key2 = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key2} للإصدار ${at} قبل أن يطلب منك الدمج`;
+      case "cs":
+        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key2} verze ${at}, než vás požádá o sloučení`;
+      case "de":
+        return `hohes Risiko, daher hat die App Review ${key2} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
+      case "es":
+        return `riesgo alto, así que la app inició la revisión ${key2} de la versión ${at} antes de pedirte que fusiones`;
+      case "fr":
+        return `risque élevé : l’application a lancé la revue ${key2} de la version ${at} avant de vous demander de fusionner`;
+      case "ja":
+        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key2} を開始しました`;
+      case "ko":
+        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key2}을(를) 시작했습니다`;
+      case "pl":
+        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key2} wersji ${at}, zanim poprosi Cię o scalenie`;
+      case "pt-BR":
+        return `risco alto, então o app iniciou a revisão ${key2} da versão ${at} antes de pedir que você faça o merge`;
+      case "ru":
+        return `высокий риск, поэтому приложение начало ревью ${key2} версии ${at}, прежде чем просить вас о слиянии`;
+      case "vi":
+        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key2} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
+      case "zh-Hans":
+        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key2}`;
+      case "zh-Hant":
+        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key2}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key2} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, so the app started review ‬${key2}‮ of version ‬${at}‮ before asking you to merge‬`;
+    }
+    return `rated high risk, so the app started review ${key2} of version ${at} before asking you to merge`;
+  }
+  function recordNoteHighRiskReviewUndone(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: ${reason}`;
+      case "cs":
+        return `změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: ${reason}`;
+      case "de":
+        return `hohes Risiko, aber die App konnte das Review nicht starten: ${reason}`;
+      case "es":
+        return `riesgo alto, pero la app no pudo iniciar su revisión: ${reason}`;
+      case "fr":
+        return `risque élevé, mais l’application n’a pas pu lancer sa revue : ${reason}`;
+      case "ja":
+        return `リスクが高い変更ですが、アプリはレビューを開始できませんでした: ${reason}`;
+      case "ko":
+        return `위험도가 높지만 앱이 검토를 시작하지 못했습니다: ${reason}`;
+      case "pl":
+        return `wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: ${reason}`;
+      case "pt-BR":
+        return `risco alto, mas o app não conseguiu iniciar a revisão: ${reason}`;
+      case "ru":
+        return `высокий риск, но приложение не смогло начать ревью: ${reason}`;
+      case "vi":
+        return `rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: ${reason}`;
+      case "zh-Hans":
+        return `风险较高，但应用无法启动审查：${reason}`;
+      case "zh-Hant":
+        return `風險較高，但應用程式無法啟動審查：${reason}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, ƀûţ ţĥé áþþ çöûļð ñöţ šţáŕţ îţš ŕéṽîéŵ: ${reason} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, but the app could not start its review: ‬${reason}`;
+    }
+    return `rated high risk, but the app could not start its review: ${reason}`;
+  }
   function recordNoteHostBrowserControlReturned() {
     switch (currentLanguage()) {
       case "ar":
@@ -202402,37 +202510,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function refuseShowACardWithAModelMenu() {
     switch (currentLanguage()) {
       case "ar":
-        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج`;
       case "cs":
-        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení`;
       case "de":
-        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte`;
       case "es":
-        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+        return `Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión`;
       case "fr":
-        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+        return `Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion`;
       case "ja":
-        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+        return `先に計画カードの批評か、マージカードの先にレビューを表示してください`;
       case "ko":
-        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+        return `먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요`;
       case "pl":
-        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+        return `Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia`;
       case "pt-BR":
-        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+        return `Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge`;
       case "ru":
-        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+        return `Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния`;
       case "vi":
-        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước`;
       case "zh-Hans":
-        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+        return `请先显示计划卡片的评审或合并卡片的先审查`;
       case "zh-Hant":
-        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+        return `請先顯示計畫卡片的評審或合併卡片的先審查`;
       case "en-XA":
-        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ ƒîŕšţ ƀûţţöñ ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+        return `‮Show a plan card's Critique or a merge card's Review first button first‬`;
     }
-    return `Show a plan card's Critique or a merge card's Review carefully first`;
+    return `Show a plan card's Critique or a merge card's Review first button first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -209687,37 +209795,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `يغيّر ما يحدث افتراضيًا`;
+        return `يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره`;
       case "cs":
-        return `mění výchozí chování`;
+        return `něco odebírá nebo mění to, co nikdo měnit nechtěl`;
       case "de":
-        return `ändert, was standardmäßig geschieht`;
+        return `nimmt etwas weg oder ändert, was niemand ändern wollte`;
       case "es":
-        return `cambia lo que ocurre de forma predeterminada`;
+        return `quita algo o cambia lo que nadie pidió cambiar`;
       case "fr":
-        return `change ce qui se passe par défaut`;
+        return `retire quelque chose, ou modifie ce que personne n’a demandé de modifier`;
       case "ja":
-        return `既定の動作が変わる`;
+        return `何かがなくなる、または頼まれていない変更`;
       case "ko":
-        return `기본으로 일어나는 일이 바뀜`;
+        return `무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈`;
       case "pl":
-        return `zmienia to, co dzieje się domyślnie`;
+        return `zabiera coś lub zmienia to, o czego zmianę nikt nie prosił`;
       case "pt-BR":
-        return `muda o que acontece por padrão`;
+        return `tira algo ou muda o que ninguém pediu para mudar`;
       case "ru":
-        return `меняет то, что происходит по умолчанию`;
+        return `убирает что-то или меняет то, что никто не просил менять`;
       case "vi":
-        return `thay đổi hành vi mặc định`;
+        return `bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu`;
       case "zh-Hans":
-        return `改变了默认情况下发生的事`;
+        return `去掉了某些内容，或改变了没人要求改变的内容`;
       case "zh-Hant":
-        return `改變預設會發生的事`;
+        return `移除了某些內容，或改變了沒人要求改變的內容`;
       case "en-XA":
-        return `[çĥáñĝéš ŵĥáţ ĥáþþéñš ƀý ðéƒáûļţ ~~~~~~~~~~~]`;
+        return `[ţáķéš šöɱéţĥîñĝ áŵáý, öŕ çĥáñĝéš ŵĥáţ ñöƀöðý ášķéð ţö çĥáñĝé ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮changes what happens by default‬`;
+        return `‮takes something away, or changes what nobody asked to change‬`;
     }
-    return `changes what happens by default`;
+    return `takes something away, or changes what nobody asked to change`;
   }
   function riskBehaviorLow() {
     switch (currentLanguage()) {
@@ -209757,37 +209865,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorMedium() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف شيئًا يختار الشخص تفعيله`;
+        return `يضيف شيئًا أو يغيّره كما طُلب`;
       case "cs":
-        return `přidává něco, co si člověk sám zapne`;
+        return `přidává nebo mění něco podle zadání`;
       case "de":
-        return `fügt etwas hinzu, das man selbst wählt`;
+        return `fügt etwas hinzu oder ändert es, wie gewünscht`;
       case "es":
-        return `agrega algo que una persona decide usar`;
+        return `agrega o cambia algo, como se pidió`;
       case "fr":
-        return `ajoute quelque chose qu’on choisit d’activer`;
+        return `ajoute ou modifie quelque chose, comme demandé`;
       case "ja":
-        return `利用者が選んで使える機能の追加`;
+        return `頼まれたとおりの追加や変更`;
       case "ko":
-        return `사용자가 선택해서 쓰는 기능 추가`;
+        return `요청한 대로 무언가를 추가하거나 바꿈`;
       case "pl":
-        return `dodaje coś, co trzeba samemu włączyć`;
+        return `dodaje lub zmienia coś zgodnie z prośbą`;
       case "pt-BR":
-        return `acrescenta algo que a pessoa escolhe usar`;
+        return `acrescenta ou muda algo, como pedido`;
       case "ru":
-        return `добавляет то, что человек включает сам`;
+        return `добавляет или меняет что-то, как просили`;
       case "vi":
-        return `thêm một tùy chọn người dùng chủ động bật`;
+        return `thêm hoặc thay đổi điều gì đó, đúng như yêu cầu`;
       case "zh-Hans":
-        return `新增了人们可自行选择启用的内容`;
+        return `按要求新增或改变了内容`;
       case "zh-Hant":
-        return `新增使用者可自行選擇的功能`;
+        return `依要求新增或改變了內容`;
       case "en-XA":
-        return `[áððš šöɱéţĥîñĝ á þéŕšöñ öþţš îñţö ~~~~~~~~~~~]`;
+        return `[áððš öŕ çĥáñĝéš šöɱéţĥîñĝ, áš ášķéð ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮adds something a person opts into‬`;
+        return `‮adds or changes something, as asked‬`;
     }
-    return `adds something a person opts into`;
+    return `adds or changes something, as asked`;
   }
   function riskBlast() {
     switch (currentLanguage()) {
@@ -210632,37 +210740,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskUndoHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج`;
+        return `صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج`;
       case "cs":
-        return `obtížné: data přepsána, vydána nebo odeslána ven`;
+        return `obtížné: data smazána nebo přepsána, vydána nebo odeslána ven`;
       case "de":
-        return `schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet`;
+        return `schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet`;
       case "es":
-        return `difícil: datos reescritos, publicados o enviados fuera`;
+        return `difícil: datos borrados o reescritos, publicados o enviados fuera`;
       case "fr":
-        return `difficile : données réécrites, publiées ou envoyées à l’extérieur`;
+        return `difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur`;
       case "ja":
-        return `難しい：データの書き換え、リリース、外部への送信`;
+        return `難しい：データの削除や書き換え、リリース、外部への送信`;
       case "ko":
-        return `어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
+        return `어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
       case "pl":
-        return `trudne: dane nadpisane, wydane lub wysłane na zewnątrz`;
+        return `trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz`;
       case "pt-BR":
-        return `difícil: dados reescritos, publicados ou enviados para fora`;
+        return `difícil: dados apagados ou reescritos, publicados ou enviados para fora`;
       case "ru":
-        return `сложно: данные перезаписаны, выпущены в релизе или отправлены наружу`;
+        return `сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу`;
       case "vi":
-        return `khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài`;
+        return `khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài`;
       case "zh-Hans":
-        return `困难：数据被改写、已发布或已发送到外部`;
+        return `困难：数据被删除或改写、已发布或已发送到外部`;
       case "zh-Hant":
-        return `困難：資料被改寫、已發布或已送出`;
+        return `困難：資料被刪除或改寫、已發布或已送出`;
       case "en-XA":
-        return `[ĥáŕð: ðáţá ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~]`;
+        return `[ĥáŕð: ðáţá ðéļéţéð öŕ ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮hard: data rewritten, released or sent outside‬`;
+        return `‮hard: data deleted or rewritten, released or sent outside‬`;
     }
-    return `hard: data rewritten, released or sent outside`;
+    return `hard: data deleted or rewritten, released or sent outside`;
   }
   function riskUndoLow() {
     switch (currentLanguage()) {
@@ -403878,6 +403986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRecheckUnsure,
     mergeRecheckWords,
     mergeRefusedCommitted,
+    mergeRefusedCostLimit,
     mergeRefusedEarlier,
     mergeRefusedUnpushed,
     mergeRepairValidationEarlier,
@@ -404877,6 +404986,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteCrewWhyTaskCancelled,
     recordNoteCrewWhyTaskFailed,
     recordNoteCrewWhyTaskGone,
+    recordNoteHighRiskReviewStarted,
+    recordNoteHighRiskReviewUndone,
     recordNoteHostBrowserControlReturned,
     recordNoteHostBrowserControlTaken,
     recordNoteHostBrowserDownloaded,
@@ -414185,6 +414296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRecheckUnsure": ["changes"],
     "mergeRecheckWords": [],
     "mergeRefusedCommitted": [],
+    "mergeRefusedCostLimit": [],
     "mergeRefusedEarlier": [],
     "mergeRefusedUnpushed": [],
     "mergeRepairValidationEarlier": ["result"],
@@ -415184,6 +415296,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteCrewWhyTaskCancelled": [],
     "recordNoteCrewWhyTaskFailed": [],
     "recordNoteCrewWhyTaskGone": [],
+    "recordNoteHighRiskReviewStarted": ["at", "key"],
+    "recordNoteHighRiskReviewUndone": ["reason"],
     "recordNoteHostBrowserControlReturned": [],
     "recordNoteHostBrowserControlTaken": [],
     "recordNoteHostBrowserDownloaded": ["file", "site"],
@@ -420877,6 +420991,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const MESSAGE_KEYBOARD_COMMANDS = {
+    "message.delete-to-line-start": {
+      get label() {
+        return commandMessageDeleteToLineStart();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "u", ctrl: true }]
+    },
+    "message.delete-to-line-end": {
+      get label() {
+        return commandMessageDeleteToLineEnd();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "k", ctrl: true }]
+    },
+    "message.delete-word-before": {
+      get label() {
+        return commandMessageDeleteWordBefore();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "w", ctrl: true }]
+    },
+    "message.put-back-deleted": {
+      get label() {
+        return commandMessagePutBackDeleted();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "y", ctrl: true }]
+    },
+    "message.scroll-card-down": {
+      get label() {
+        return commandMessageScrollCardDown();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardDownWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageDown" }]
+    },
+    "message.scroll-card-up": {
+      get label() {
+        return commandMessageScrollCardUp();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardUpWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageUp" }]
+    },
+    "message.recall": {
+      get label() {
+        return commandMessageRecall();
+      },
+      scope: "main-message",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
+    }
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -422579,75 +422764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: []
     },
-    "message.delete-to-line-start": {
-      get label() {
-        return commandMessageDeleteToLineStart();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "u", ctrl: true }]
-    },
-    "message.delete-to-line-end": {
-      get label() {
-        return commandMessageDeleteToLineEnd();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "k", ctrl: true }]
-    },
-    "message.delete-word-before": {
-      get label() {
-        return commandMessageDeleteWordBefore();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "w", ctrl: true }]
-    },
-    "message.put-back-deleted": {
-      get label() {
-        return commandMessagePutBackDeleted();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "y", ctrl: true }]
-    },
-    "message.scroll-card-down": {
-      get label() {
-        return commandMessageScrollCardDown();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardDownWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageDown" }]
-    },
-    "message.scroll-card-up": {
-      get label() {
-        return commandMessageScrollCardUp();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardUpWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageUp" }]
-    },
-    "message.recall": {
-      get label() {
-        return commandMessageRecall();
-      },
-      scope: "main-message",
-      repeat: false,
-      risk: "edit",
-      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
-    }
+    ...MESSAGE_KEYBOARD_COMMANDS
   };
   function isWindowCommand(id2) {
     return KEYBOARD_COMMANDS[id2].scope === "window";
@@ -424755,7 +424872,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * on and whether the host calls it a merge request (GitLab), which the
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's HeyGM Careful record covers the version on offer,
-     * so the chrome asks the captain to confirm a press of Review carefully
+     * so the chrome asks the captain to confirm a press of Review first
      * before it runs (the button's `care`). Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.

@@ -4731,7 +4731,7 @@
     <string name="mergeButtonNotNow">Teď ne</string>
     <string name="mergeButtonOnceApproved">Sloučit po schválení</string>
     <string name="mergeButtonPullRequest">Sloučit pull request</string>
-    <string name="mergeButtonReviewCarefully">Pečlivě posoudit</string>
+    <string name="mergeButtonReviewCarefully">Nejdřív zkontrolovat</string>
     <string name="mergeButtonSendForReview">Odeslat k posouzení</string>
     <string name="mergeButtonSkippingRules">Sloučit s obejitím pravidel</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
@@ -4775,6 +4775,7 @@
     <string name="mergeRecheckUnsure">%1$s a po novém přečtení v této verzi model pro rozhodování nedokázal určit, zda se na toto sloučení vztahuje některá zásada</string>
     <string name="mergeRecheckWords">změnila se vaše slova k úkolu</string>
     <string name="mergeRefusedCommitted">Po zobrazení této karty vznikl ve větvi tohoto úkolu novější commit, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až ho karta zobrazí.</string>
+    <string name="mergeRefusedCostLimit">Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.</string>
     <string name="mergeRefusedEarlier">Tuto kartu zobrazila starší verze aplikace HeyGM, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až se karta zobrazí znovu.</string>
     <string name="mergeRefusedUnpushed">Větev tohoto úkolu má novější commity, které nebyly pushnuty, takže jsem sloučení neprovedl. Pomocník je musí pushnout a kartu zobrazit znovu.</string>
     <string name="mergeRepairValidationEarlier">Dřívější důkaz: %1$s</string>
@@ -7182,6 +7183,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">úkol byl nejdřív zrušen</string>
     <string name="recordNoteCrewWhyTaskFailed">úkol nejdřív selhal</string>
     <string name="recordNoteCrewWhyTaskGone">úkol už neexistuje</string>
+    <string name="recordNoteHighRiskReviewStarted">změna má vysoké riziko, proto aplikace spustila kontrolu %2$s verze %1$s, než vás požádá o sloučení</string>
+    <string name="recordNoteHighRiskReviewUndone">změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">ovládání jeho prohlížeče bylo vámi vráceno</string>
     <string name="recordNoteHostBrowserControlTaken">ovládání jeho prohlížeče bylo vámi převzato</string>
     <string name="recordNoteHostBrowserDownloaded">jeho prohlížeč stáhl %1$s z webu %2$s</string>
@@ -7676,7 +7679,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Nejdřív zobrazte stránku prohlížeče, kterou ovládáte</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Nejdřív zobrazte kartu vedle stránky prohlížeče</string>
-    <string name="refuseShowACardWithAModelMenu">Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení</string>
+    <string name="refuseShowACardWithAModelMenu">Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení</string>
     <string name="refuseShowAStartedTaskThatCanMove">Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Nejdřív zobrazte záznam spuštěného úkolu</string>
@@ -7887,9 +7890,9 @@
     <string name="resetScreenKept">Nic se neresetovalo.</string>
     <string name="restartNotCarriedOn">Po opětovném otevření aplikace práce nepokračuje. %1$s</string>
     <string name="riskBehavior">Chování</string>
-    <string name="riskBehaviorHigh">mění výchozí chování</string>
+    <string name="riskBehaviorHigh">něco odebírá nebo mění to, co nikdo měnit nechtěl</string>
     <string name="riskBehaviorLow">nic, nebo oprava chyby</string>
-    <string name="riskBehaviorMedium">přidává něco, co si člověk sám zapne</string>
+    <string name="riskBehaviorMedium">přidává nebo mění něco podle zadání</string>
     <string name="riskBlast">Dosah</string>
     <string name="riskBlastHigh">široký: sdílený kód nebo mnoho oblastí</string>
     <string name="riskBlastLow">úzký: jedna oblast</string>
@@ -7914,7 +7917,7 @@
     <string name="riskSensitivityLow">žádná</string>
     <string name="riskSensitivityMedium">uložená data nebo nastavení</string>
     <string name="riskUndo">Vrácení</string>
-    <string name="riskUndoHigh">obtížné: data přepsána, vydána nebo odeslána ven</string>
+    <string name="riskUndoHigh">obtížné: data smazána nebo přepsána, vydána nebo odeslána ven</string>
     <string name="riskUndoLow">stačí vrátit a hotovo</string>
     <string name="riskUndoMedium">vyžaduje krok: přesunutá uložená data nebo nastavení</string>
     <string name="secretsAllowAlways">Vždy povolit</string>

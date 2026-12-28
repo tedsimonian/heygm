@@ -12,6 +12,7 @@ import {
 import {
   acceptedValidationOf,
   reviewCoversHead,
+  reviewOnlyAsked,
   storyValidationOf,
   validationSummaryOf,
 } from "./reviewCarry";
@@ -117,6 +118,8 @@ export class StoryValidation {
         "The project requires a current-version Careful attestation. Only independent review and accepted proof of this version can supply it.",
       );
     if (!current?.verdict && !this.repairValidationRequired(taskId, story.head)) {
+      // A story saved while the check's own record still read as awaited proof.
+      if (reviewOnlyAsked(delivery)) return undefined;
       // INF-3883: the captain's recorded override passes the proof hold at
       // this version, so the card shows the story's table as it reads now.
       if (overridePasses(this.get(taskId)?.delivery, "proof", story.head)) return current;

@@ -182,12 +182,16 @@ It has three levels:
 
 Each project has its own Rigor, in Settings → Projects.
 For one task, say how careful to be when you ask, such as "be careful with this one".
-On a merge card, **Review carefully** raises that task to Careful.
+On a merge card, **Review first** raises that task to Careful.
+
+When the crewmate rates any part of its change high on the risk drawing, the app raises the task to Careful itself.
+An independent review reads the change, and the merge card reaches you after it passes.
+To skip that review, set that task's Rigor to Default or Quick.
 
 A [standing direction](/knowledge/) can set Rigor from the risk drawing on a merge card, such as "a change rated high on Sensitivity gets a careful review" or "a change rated low on everything can run at Default".
 The crewmate checks its own ratings against your directions before it publishes, and your first mate changes that task's Rigor, naming the direction.
 A direction that lowers Rigor never lowers it on a task where you asked for that Rigor yourself or another direction set it.
-A rating the crewmate left out never counts as low, and with no such direction the drawing changes nothing.
+A rating the crewmate left out never counts as low, and with no such direction only a high rating changes anything: it starts the review above.
 
 ### When a new review runs
 

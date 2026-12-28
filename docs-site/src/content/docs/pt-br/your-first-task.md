@@ -64,7 +64,7 @@ Leia o cartão e escolha:
 
 - **Mesclar a solicitação de pull** mescla a mudança onde o seu projeto fica.
   Em um projeto guardado só no computador onde seu imediato mora, o botão diz **Mesclar o branch**.
-- **Revisar com cuidado**, em uma solicitação de pull, pede antes uma revisão independente.
+- **Revisar primeiro** pede antes uma revisão independente.
   Um novo cartão de mesclagem volta quando a revisão é aprovada.
 - **Descartar** pede confirmação antes de encerrar a tarefa sem mesclar as alterações.
   Seu trabalho fica salvo.
