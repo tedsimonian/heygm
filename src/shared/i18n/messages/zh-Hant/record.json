@@ -261,6 +261,7 @@
   "recordHelperLocalCare": "本機合併使用預設謹慎度；pull request 仍要求謹慎。",
   "recordHitProblem": "遇到問題：{error}",
   "recordInterruptRequested": "已要求中斷",
+  "recordJoinedBy": "這些改動現在已在遊戲中，由「{title}」加入。",
   "recordKnowledgeUsedNote": "這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。",
   "recordLabelKnowledgeUsed": "用到的知識",
   "recordLabelLiveValidation": "實際驗證",

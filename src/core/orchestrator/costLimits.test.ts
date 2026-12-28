@@ -96,7 +96,7 @@ describe("CostLimits", () => {
     const card = h.cards().find((each) => each.id === costCardId(h.taskId));
     expect(card?.title).toBe("Rewrite the importer passed its $50 limit");
     expect(card?.body).toContain("spent about $51.50");
-    expect(card?.body).toContain("Its crewmate stopped at a safe point");
+    expect(card?.body).toContain("Your helper stopped at a safe point");
     expect(card?.actions?.map((action) => [action.label, action.default ?? false])).toEqual([
       ["Allow $50 more", true],
       ["No limit for this task", false],
@@ -255,6 +255,100 @@ describe("CostLimits", () => {
     await h.supervisor.disposeAll();
   });
 
+  // A plan closes once it is approved, and its rounds are created under it
+  // afterwards: together they passed a limit neither passed alone.
+  describe("a closed plan and its rounds", () => {
+    /** An approved plan that spent `planCost` and closed, then its first round, at work. */
+    async function closedPlan(planCost: number) {
+      const h = costSetup();
+      const add = (id: string, title: string, parentId?: string) =>
+        h.tasks.create({
+          id,
+          kind: "work",
+          title,
+          prompt: "",
+          repoId: null,
+          ...(parentId ? { parentId } : {}),
+          status: "open",
+          actor: "host",
+        });
+      const spend = async (taskId: string, cost: number) => {
+        h.usage().record({ taskId, usage: { input: 90_000, output: 3_000, cost }, at: Date.now() });
+        h.supervisor.costLimits.recorded(taskId);
+        await tick();
+      };
+      add("plan", "Plan <the> game");
+      await spend("plan", planCost);
+      h.tasks.close("plan", {
+        status: "done",
+        reason: "finished",
+        actor: "host",
+        text: "approved",
+      });
+      add("round-1", "Round 1", "plan");
+      return { ...h, add, spend };
+    }
+
+    it("counts the plan with its round, and holds the round on a card that says so", async () => {
+      const h = await closedPlan(42);
+      await h.spend("round-1", 7);
+      expect(h.store().hold("round-1")).toBeUndefined();
+      await h.spend("round-1", 2);
+      expect(h.store().hold("round-1")).toMatchObject({ limitUsd: 50, spentUsd: 51 });
+      expect(h.store().hold("plan")).toBeUndefined();
+      expect(h.supervisor.costLimits.heldBy("round-1")?.taskId).toBe("round-1");
+      const card = h.cards().find((each) => each.id === costCardId("round-1"));
+      expect(card?.taskId).toBe("round-1");
+      expect(card?.body).toContain(
+        "“Plan &lt;the&gt; game”, which is closed, and the work that came from it have spent about $51, past their limit of $50.",
+      );
+      await h.supervisor.disposeAll();
+    });
+
+    it("raises the plan's limit on Allow more, so the next round asks only past the new one", async () => {
+      const h = await closedPlan(42);
+      await h.spend("round-1", 9);
+      h.supervisor.cardActions.act(costCardId("round-1"), "allow-more");
+      await tick();
+      expect(h.store().hold("round-1")).toBeUndefined();
+      expect(h.store().limitOf("task", "plan")).toEqual({ usd: 100 });
+      h.add("round-2", "Round 2", "plan");
+      await h.spend("round-2", 40);
+      expect(h.store().hold("round-2")).toBeUndefined();
+      await h.spend("round-2", 10);
+      expect(h.store().hold("round-2")).toMatchObject({ limitUsd: 100, spentUsd: 101 });
+      await h.supervisor.disposeAll();
+    });
+
+    it("lets only this round finish on No limit, and asks again for the next one", async () => {
+      const h = await closedPlan(42);
+      await h.spend("round-1", 9);
+      h.supervisor.cardActions.act(costCardId("round-1"), "no-limit");
+      await tick();
+      await h.spend("round-1", 30);
+      expect(h.store().hold("round-1")).toBeUndefined();
+      h.add("round-2", "Round 2", "plan");
+      await h.spend("round-2", 1);
+      expect(h.store().hold("round-2")).toMatchObject({ limitUsd: 50, spentUsd: 82 });
+      await h.supervisor.disposeAll();
+    });
+
+    it("takes another amount in the captain's words as the limit the card named", async () => {
+      const h = await closedPlan(42);
+      await h.spend("round-1", 9);
+      // Still under what was spent: the hold stands.
+      h.supervisor.costLimits.setTaskLimit("round-1", { usd: 45 });
+      expect(h.store().hold("round-1")).toBeDefined();
+      h.supervisor.costLimits.setTaskLimit("round-1", { usd: 60 });
+      expect(h.store().hold("round-1")).toBeUndefined();
+      await h.spend("round-1", 5);
+      expect(h.store().hold("round-1")).toBeUndefined();
+      await h.spend("round-1", 5);
+      expect(h.store().hold("round-1")).toMatchObject({ limitUsd: 60, spentUsd: 61 });
+      await h.supervisor.disposeAll();
+    });
+  });
+
   // Accepted session-audit finding 1: one spending answer covers the task's parts.
   it.each(["allow-more", "no-limit"] as const)(
     "applies the parent's %s answer to a part instead of asking twice",
@@ -288,7 +382,7 @@ describe("CostLimits", () => {
       await tick();
       const card = h.cards().find((each) => each.id === costCardId("plan"));
       expect(card?.body).toContain("Work under this task stops at a safe point");
-      expect(card?.body).not.toContain("Its crewmate stopped");
+      expect(card?.body).not.toContain("Your helper stopped");
       expect(h.store().hold("plan")).toBeDefined();
       h.supervisor.cardActions.act(costCardId("plan"), answer);
       await tick();

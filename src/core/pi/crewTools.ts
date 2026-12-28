@@ -446,7 +446,6 @@ const SHAPE_FIELD_RULES = {
   intelligence:
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
-  area: WORK_AREA_RULE,
   delivery_ask:
     "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
@@ -470,7 +469,7 @@ const SHAPE_FIELD_RULES = {
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of: "Task whose committed work an independent reviewer checks read-only.",
   repairs_batch: "True only on the one task you start to repair a project's held batch.",
-} as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
+} as const satisfies Record<Exclude<keyof typeof SHAPE_FIELDS, "area">, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
 const START_AFTER_FIELD_RULES = {
@@ -726,6 +725,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       repo_id: Type.Optional(
         Type.String({ description: "A registered repo id from the context block" }),
       ),
+      // Beside the goal, where a model fills it in; inside shape a real one left it out.
+      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: WORK_AREA_RULE })),
       personal_ui: Type.Optional(
         Type.Boolean({ description: "As above; never for a new game or app" }),
       ),
@@ -751,7 +752,6 @@ export function createCrewTools(delegate: CrewDelegate) {
             ongoing: Type.Optional(Type.Boolean()),
             intelligence: Type.Optional(stringEnum(["low", "medium", "high", "premium"])),
             kind: Type.Optional(stringEnum([...CLASSIFIABLE_KINDS, "unclear"])),
-            area: Type.Optional(stringEnum(WORK_AREA_IDS)),
             delivery_ask: Type.Optional(stringEnum(["direct-pr", "local-only"])),
             basis: Type.Optional(Type.String()),
             premium_ask: Type.Optional(Type.Boolean()),

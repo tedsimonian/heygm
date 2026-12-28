@@ -1,11 +1,14 @@
 import { escapeHtml } from "@shared/cardBodyMarkup";
+import { TIERED_STORY_HEADINGS, textOf } from "@shared/cardHeadings";
 import { ElementType, parseDocument } from "htmlparser2";
 
 /**
  * A card says one thing at a time (docs/card-authoring.md, "Read more"): its
  * first words, its first picture and what the person must do after a yes
- * stand, and a long rest waits behind one line the person opens. Only whole parts at the top of the body move, in the
- * order they were written, so nothing is lost or said twice.
+ * stand, and a long rest waits behind one line the person opens. Only whole
+ * parts at the top of the body move, so nothing is lost or said twice, and
+ * they keep the order they were written in, but for one: finished work shows
+ * its first picture before it tells of it.
  */
 
 /** A rest shorter than this many words is quicker to read than to open. */
@@ -81,11 +84,53 @@ function leadParts(parts: readonly Node[]): number {
 }
 
 /**
+ * A finished piece of work with the first picture of what it made on top. Only
+ * the app's own story moves, whose words never point at where a picture stands.
+ */
+function pictureFirst(html: string): string {
+  const { children } = parseDocument(html, { withStartIndices: true, withEndIndices: true });
+  const parts = topParts(children as Node[]);
+  const heading = parts.findIndex(
+    (part) => HEADINGS.has(part.name ?? "") && textOf(part).trim() === TIERED_STORY_HEADINGS[2],
+  );
+  if (heading <= 0) return html;
+  const next = parts.findIndex((part, at) => at > heading && HEADINGS.has(part.name ?? ""));
+  const shown = parts
+    .slice(heading, next < 0 ? undefined : next)
+    .find((part) => part.name === "section" && some(part, isPicture));
+  const top = parts[0]?.startIndex;
+  const from = shown?.startIndex;
+  const to = shown?.endIndex;
+  if (!shown || typeof top !== "number" || typeof from !== "number" || typeof to !== "number")
+    return html;
+  const look = alone(html, shown);
+  return `${html.slice(0, top)}${look ?? html.slice(from, to + 1)}${html.slice(top, from)}${html.slice(to + 1)}`;
+}
+
+/** Every element under `node` that `test` takes, in document order. */
+const all = (node: Node, test: (node: Node) => boolean): Node[] => [
+  ...(test(node) ? [node] : []),
+  ...(node.children ?? []).flatMap((child) => all(child, test)),
+];
+
+/** One new picture needs no table around it: the picture, then its caption. Null for any other view. */
+function alone(html: string, view: Node): string | null {
+  const named = (name: string) => all(view, (node) => node.name === name);
+  const [figure] = named("figure");
+  const [caption] = named("p");
+  if (named("img").length !== 1 || named("th").length !== 1 || !figure || !caption) return null;
+  const written = ({ startIndex, endIndex }: Node) =>
+    html.slice(startIndex ?? 0, (endIndex ?? 0) + 1);
+  return `<section class="inf-first-look">${written(figure)}${written(caption)}</section>`;
+}
+
+/**
  * `html` with its long rest folded behind `readMore`, or as it was. A body
  * with a style sheet of its own lays itself out, so it is left alone. A rest
  * that holds something new since the person last looked opens by itself.
  */
-export function foldLongBody(html: string, readMore: string): string {
+export function foldLongBody(body: string, readMore: string): string {
+  const html = pictureFirst(body);
   const { children } = parseDocument(html, { withStartIndices: true, withEndIndices: true });
   const written = (children as Node[]).filter(
     (node) => node.attribs?.["data-inf-bars"] === undefined,

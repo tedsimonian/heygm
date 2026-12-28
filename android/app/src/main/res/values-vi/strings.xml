@@ -1039,6 +1039,7 @@
     <plurals name="cardContributionUncredited">
         <item quantity="other">%1$s commit không ghi công cho ai: địa chỉ tác giả hoặc người commit không thuộc về người nào</item>
     </plurals>
+    <string name="cardCostClosedTask">Tác vụ đã đóng “%3$s” và phần việc sinh ra từ nó đã tiêu khoảng %2$s, vượt giới hạn %1$s.</string>
     <string name="cardCreditsKeepWaiting">Tiếp tục chờ</string>
     <string name="cardCrewRefusedHeld">Không có công việc mới nào của các trợ thủ bắt đầu trên tài khoản này, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó. Tạm dừng hoặc gỡ tài khoản vẫn ở trong Cài đặt.</string>
     <string name="cardCrewRefusedKeep">Tiếp tục giữ lại</string>
@@ -1176,6 +1177,8 @@
     <string name="cardMoveBackTitle">Chuyển GM của bạn trở lại %1$s?</string>
     <string name="cardNewChoices">Lựa chọn khác</string>
     <string name="cardNewChoicesConfirm">Thẻ này sẽ đóng lại. GM của bạn nghĩ ra lựa chọn khác rồi hỏi lại bạn.</string>
+    <string name="cardNoLimitConfirm">Sau đó tác vụ sẽ chi tiêu mà không dừng lại để hỏi bạn.</string>
+    <string name="cardNoLimitConfirmYes">Bỏ giới hạn</string>
     <string name="cardNoteAnnotate">Ghi chú</string>
     <string name="cardNoteCancel">Hủy</string>
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
@@ -1220,7 +1223,7 @@
     <string name="cardPagesAdd">Thêm điều gì đó</string>
     <string name="cardPagesAll">Câu trả lời của bạn</string>
     <string name="cardPagesAllWhy">Nhấn vào một câu để đổi.</string>
-    <string name="cardPagesHelpAsk">Giúp tôi chọn cho “%1$s”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.</string>
+    <string name="cardPagesHelpAsk">Giúp tôi chọn cho “%1$s”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.</string>
     <string name="cardPagesHelpSent">Đã hỏi. Câu trả lời sẽ đến trong thẻ này. Trong lúc chờ, bạn có thể đi tiếp.</string>
     <string name="cardPagesHideHelp">Ẩn trợ giúp</string>
     <string name="cardPagesNewAsk">Không lựa chọn nào cho “%1$s” phù hợp. Hãy cho tôi xem lựa chọn mới cho câu hỏi này và giữ các câu trả lời khác của tôi.</string>
@@ -1580,7 +1583,7 @@
     <string name="cardThreadSettingAsProposed">như đề xuất</string>
     <string name="cardThreadSettingChanged">đã thay đổi</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="other">cài đặt · %1$s giá trị</item>
+        <item quantity="other">lựa chọn của bạn đến giờ · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Được gửi cho tác giả làm ngữ cảnh. Một phản hồi không bao giờ tự động duyệt việc xây dựng.</string>
     <string name="cardThreadSettingsSent">Cài đặt đã gửi kèm phản hồi của bạn lúc %1$s</string>
@@ -3055,6 +3058,7 @@
     <string name="gameFilesTooBig">Lớn hơn 50 MB nên tôi bỏ qua: %1$s. Các tệp khác vẫn còn.</string>
     <string name="gameFilesWhere">Nơi lưu ghi chú của trò chơi</string>
     <string name="gameFirstVersionTask">Phiên bản đầu tiên của %1$s</string>
+    <string name="gameFirstWait">Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.</string>
     <string name="gameFolderRefused">Tôi không thể ghi vào %1$s vì đó là liên kết hoặc tệp. Hãy đổi tên rồi thử lại.</string>
     <string name="gameFoundAdds">Tôi thêm một thư mục tên “game” cho ghi chú, và lưu lịch sử nếu dự án chưa có. Tệp của bạn vẫn giữ nguyên.</string>
     <string name="gameFoundEngine">Trò chơi dùng %1$s.</string>
@@ -3156,11 +3160,14 @@
     <string name="gameMemorySuggest">Gợi ý những gì bạn từng chọn</string>
     <string name="gameMemoryTitle">Những gì tôi nhớ cho các trò chơi sau của bạn</string>
     <string name="gameMemoryUnreadable">Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.</string>
+    <string name="gameMine">Trò chơi của tôi</string>
     <string name="gameMultiplayerNote">Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.</string>
     <string name="gameMyPick">Gợi ý của tôi</string>
+    <string name="gameNameChange">Đổi tên</string>
     <string name="gameNameDefault">Trò chơi của tôi</string>
     <string name="gameNameLabel">Tên trò chơi của bạn</string>
     <string name="gameNameSave">Lưu tên</string>
+    <string name="gameNew">Trò chơi mới</string>
     <string name="gameNewTitle">Chúng ta sẽ làm trò chơi gì?</string>
     <string name="gameNextPart">Làm phần tiếp theo</string>
     <string name="gameNotFunAsk">Hỏi GM của tôi cần sửa gì</string>
@@ -3245,6 +3252,7 @@
     <string name="gamePlatformsWhy">Đừng chọn gì nếu bạn chưa chắc. Liên kết web dễ chia sẻ nhất.</string>
     <string name="gamePlay">Chơi trò chơi của bạn</string>
     <string name="gamePlayAgain">Chơi lại</string>
+    <string name="gamePlayBefore">Một trợ lý vẫn đang sửa. Đây là trò chơi trước khi sửa.</string>
     <string name="gamePlayFailed">Trò chơi không mở được. Hãy nhờ GM sửa cách khởi động.</string>
     <string name="gamePlayNamed">Chơi %1$s</string>
     <string name="gamePlayNothing">Chưa có gì để chơi</string>
@@ -6166,6 +6174,7 @@
     <string name="recordHelperLocalCare">Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.</string>
     <string name="recordHitProblem">gặp sự cố: %1$s</string>
     <string name="recordInterruptRequested">đã yêu cầu ngắt</string>
+    <string name="recordJoinedBy">Các thay đổi này giờ đã có trong game. “%1$s” đã thêm chúng.</string>
     <string name="recordKnowledgeUsedNote">Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.</string>
     <string name="recordLabelKnowledgeUsed">Kiến thức đã dùng</string>
     <string name="recordLabelLiveValidation">Kiểm chứng trực tiếp</string>

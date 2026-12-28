@@ -14,7 +14,14 @@ import type { AddressInfo } from "node:net";
  * it to a Claude client or to Pi (`startStubApi`).
  */
 
+/** What each open reply's `message_start` reported, which its own iteration repeats. */
+const startUsage = new WeakMap<ServerResponse, object>();
+
 export function writeAnthropicEvent(res: ServerResponse, event: string, data: unknown): void {
+  if (event === "message_start") {
+    const { message } = data as { message?: { usage?: object } };
+    if (message?.usage) startUsage.set(res, message.usage);
+  }
   res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
 }
 
@@ -58,7 +65,11 @@ export function finishAnthropicStream(
   writeAnthropicEvent(res, "message_delta", {
     type: "message_delta",
     delta: { stop_reason: stopReason, stop_sequence: null },
-    usage: { output_tokens: outputTokens },
+    // Every real reply lists its own sampling once, with all its counts; a reader must not take it for another model's.
+    usage: {
+      output_tokens: outputTokens,
+      iterations: [{ ...startUsage.get(res), type: "message", output_tokens: outputTokens }],
+    },
   });
   writeAnthropicEvent(res, "message_stop", { type: "message_stop" });
   res.end();

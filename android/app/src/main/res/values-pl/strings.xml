@@ -1192,6 +1192,7 @@
         <item quantity="many">%1$s commitów nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
         <item quantity="other">%1$s commita nie przypisuje zasługi nikomu: ich adres autora lub zatwierdzającego nie należy do żadnej osoby</item>
     </plurals>
+    <string name="cardCostClosedTask">Zamknięte zadanie „%3$s” i praca, która z niego wynikła, kosztowały około %2$s, czyli więcej niż ich limit %1$s.</string>
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca pomocników, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>
@@ -1353,6 +1354,8 @@
     <string name="cardMoveBackTitle">Przenieść twojego GM z powrotem do dostawcy %1$s?</string>
     <string name="cardNewChoices">Inne propozycje</string>
     <string name="cardNewChoicesConfirm">Ta karta się zamknie. Twój GM wymyśli inne propozycje i zapyta cię jeszcze raz.</string>
+    <string name="cardNoLimitConfirm">Zadanie będzie wtedy wydawać pieniądze bez zatrzymywania się i pytania.</string>
+    <string name="cardNoLimitConfirmYes">Usuń limit</string>
     <string name="cardNoteAnnotate">Dodaj uwagi</string>
     <string name="cardNoteCancel">Anuluj</string>
     <string name="cardNoteCommentLabel">Skomentuj tę część</string>
@@ -1403,7 +1406,7 @@
     <string name="cardPagesAdd">Dodaj coś</string>
     <string name="cardPagesAll">Twoje odpowiedzi</string>
     <string name="cardPagesAllWhy">Naciśnij jedną, aby ją zmienić.</string>
-    <string name="cardPagesHelpAsk">Pomóż mi wybrać w „%1$s”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza.</string>
+    <string name="cardPagesHelpAsk">Pomóż mi wybrać w „%1$s”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza. Najpierw odpowiedz słowami, a rysunki zmieniaj dopiero potem.</string>
     <string name="cardPagesHelpSent">Pytanie wysłane. Odpowiedź przyjdzie na tej karcie. Do tego czasu możesz iść dalej.</string>
     <string name="cardPagesHideHelp">Ukryj pomoc</string>
     <string name="cardPagesNewAsk">Żadna z opcji dla „%1$s” nie pasuje. Pokaż mi nowe do tego pytania i zachowaj moje pozostałe odpowiedzi.</string>
@@ -1826,10 +1829,10 @@
     <string name="cardThreadSettingAsProposed">zgodnie z propozycją</string>
     <string name="cardThreadSettingChanged">zmieniono</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">ustawienia · %1$s wartość</item>
-        <item quantity="few">ustawienia · %1$s wartości</item>
-        <item quantity="many">ustawienia · %1$s wartości</item>
-        <item quantity="other">ustawienia · %1$s wartości</item>
+        <item quantity="one">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="few">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="many">twoje dotychczasowe wybory · %1$s</item>
+        <item quantity="other">twoje dotychczasowe wybory · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Wysłane autorowi jako kontekst. Odpowiedź nigdy nie zatwierdza budowania.</string>
     <string name="cardThreadSettingsSent">Ustawienia wysłane z twoją odpowiedzią o %1$s</string>
@@ -3373,6 +3376,7 @@
     <string name="gameFilesTooBig">Ponad 50 MB, więc pominięto: %1$s. Pozostałe pliki zostały.</string>
     <string name="gameFilesWhere">Gdzie są notatki o grze</string>
     <string name="gameFirstVersionTask">Pierwsza wersja gry %1$s</string>
+    <string name="gameFirstWait">Najpierw rysuję dla ciebie kilka pytań, co może potrwać 10 minut. Po twoich odpowiedziach buduję grę.</string>
     <string name="gameFolderRefused">Nie mogę zapisać w %1$s, bo to dowiązanie albo plik. Zmień nazwę i spróbuj ponownie.</string>
     <string name="gameFoundAdds">Dodam jeden folder „game” na nasze notatki i zacznę historię, jeśli projekt jej nie ma. Twoje pliki zostają bez zmian.</string>
     <string name="gameFoundEngine">Używa %1$s.</string>
@@ -3474,11 +3478,14 @@
     <string name="gameMemorySuggest">Podpowiadaj Twoje wcześniejsze wybory</string>
     <string name="gameMemoryTitle">Co pamiętam dla Twoich następnych gier</string>
     <string name="gameMemoryUnreadable">Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.</string>
+    <string name="gameMine">Moje gry</string>
     <string name="gameMultiplayerNote">Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.</string>
     <string name="gameMyPick">Moja propozycja</string>
+    <string name="gameNameChange">Zmień nazwę</string>
     <string name="gameNameDefault">Moja gra</string>
     <string name="gameNameLabel">Nazwa twojej gry</string>
     <string name="gameNameSave">Zapisz nazwę</string>
+    <string name="gameNew">Nowa gra</string>
     <string name="gameNewTitle">Jaką grę zrobimy?</string>
     <string name="gameNextPart">Zbuduj następną część</string>
     <string name="gameNotFunAsk">Zapytaj mojego GM, co naprawić</string>
@@ -3563,6 +3570,7 @@
     <string name="gamePlatformsWhy">Nie wybieraj nic, jeśli jeszcze nie wiesz. Link internetowy najłatwiej udostępnić.</string>
     <string name="gamePlay">Zagraj w swoją grę</string>
     <string name="gamePlayAgain">Zagraj jeszcze raz</string>
+    <string name="gamePlayBefore">Pomocnik jeszcze ją zmienia. To jest gra sprzed zmiany.</string>
     <string name="gamePlayFailed">Gra się nie otworzyła. Poproś GM o naprawę jej uruchamiania.</string>
     <string name="gamePlayNamed">Zagraj: %1$s</string>
     <string name="gamePlayNothing">Nie ma jeszcze w co grać</string>
@@ -6778,6 +6786,7 @@
     <string name="recordHelperLocalCare">Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.</string>
     <string name="recordHitProblem">napotkano problem: %1$s</string>
     <string name="recordInterruptRequested">poproszono o przerwanie</string>
+    <string name="recordJoinedBy">Te zmiany są już w grze. Dodała je praca „%1$s”.</string>
     <string name="recordKnowledgeUsedNote">Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.</string>
     <string name="recordLabelKnowledgeUsed">Użyta wiedza</string>
     <string name="recordLabelLiveValidation">Sprawdzenie na żywo</string>
