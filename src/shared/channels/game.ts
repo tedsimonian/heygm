@@ -1,7 +1,16 @@
 import { z } from "zod";
 import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
+import { freshAskSchema, freshChoiceSchema } from "../game/ownAnswers";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
-import { gameListingSchema, gameStartSchema, gameViewSchema, pathChangeSchema } from "../game/path";
+import {
+  foundGameSchema,
+  gameListingSchema,
+  gameStartSchema,
+  gameViewSchema,
+  PATH_STEPS,
+  pastedFileSchema,
+  pathChangeSchema,
+} from "../game/path";
 import type { ChannelDeclaration } from "./common";
 
 const repoId = z.string().min(1).max(64);
@@ -79,12 +88,62 @@ export const gameChannels = {
     request: z.tuple([repoId, z.string().trim().min(1).max(4_000)]),
     response: z.strictObject({ taskId: z.string() }),
   },
-  // The path is on the first mate's own computer, so only its own window asks.
+  // The game opens on the first mate's own computer, so only its own window asks.
+  // A game is named by its folder's id, or by the project id a task carries.
+  "inf:game:play": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([
+      repoId,
+      z.strictObject({
+        step: z.enum(PATH_STEPS).optional(),
+        taskId: z.string().max(64).optional(),
+      }),
+    ]),
+    response: gameViewSchema.nullable(),
+  },
+  "inf:game:playable": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([repoId, z.string().max(64).nullable()]),
+    response: z.boolean(),
+  },
+  // Costs a little of the person's subscription, so only their press asks.
+  "inf:game:fresh-choices": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, freshAskSchema]),
+    response: z.array(freshChoiceSchema),
+  },
+  "inf:game:look": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.string().min(1).max(4096)]),
+    response: foundGameSchema,
+  },
+  "inf:game:picture": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([repoId, z.string().min(1).max(200)]),
+    /** The file, base64. */
+    response: z.strictObject({ type: z.string(), data: z.base64() }).nullable(),
+  },
+  // A path is on the first mate's own computer, so only its own window asks. A
+  // pasted screenshot has no path, so it comes whole.
   "inf:game:add-picture": {
     effect: "change",
     surface: "core",
     reach: "home",
-    request: z.tuple([repoId, z.string().min(1).max(4096), z.boolean()]),
+    request: z.tuple([
+      repoId,
+      z.union([z.string().min(1).max(4096), pastedFileSchema]),
+      z.boolean(),
+    ]),
     response: gameViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

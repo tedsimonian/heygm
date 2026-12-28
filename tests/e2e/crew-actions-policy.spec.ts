@@ -59,7 +59,7 @@ test("Administrator policy: Crew actions limited to what the organization allows
     const row = settingRow(page, "crew-actions");
     const select = row.getByRole("combobox", { name: m.settingsCrewActions() });
 
-    await test.step("unmanaged, Crew actions is Full access, and a pick of Ask first is kept", async () => {
+    await test.step("unmanaged, Helper actions is Full access, and a pick of Ask first is kept", async () => {
       await pressWindowKey(app.app, ",", ["meta"]);
       await expect(settingsSection(page, "general")).toBeVisible();
       await expect(select).toHaveValue("full");

@@ -37,7 +37,7 @@ describe("the first mate's own cards on a phone", () => {
     }[];
     expect(onPhone?.title).toBe("Sign in to Codex on Mac mini");
     expect(onPhone?.body).toContain(
-      "Your GM moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your GM and crew can use it.",
+      "Your GM moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your GM and helpers can use it.",
     );
     expect(onLaptop?.title).toBe("Sign in to Codex on this computer");
     expect(onLaptop?.body).toBe(card.body);

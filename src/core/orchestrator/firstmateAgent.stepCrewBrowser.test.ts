@@ -53,7 +53,7 @@ describe("a step on a website", () => {
     expect(card.actions.map((action) => action.label)).toEqual([
       "Not now",
       "It failed",
-      "Do it in the crew's browser",
+      "Do it in your helpers' browser",
       "I upgraded it",
       "Decline",
     ]);
@@ -61,13 +61,13 @@ describe("a step on a website", () => {
     // names a site the crew's browser is the default, and the step's own done
     // button stays beside it for a step the captain already did.
     expect(card.actions.filter((action) => action.default).map((action) => action.label)).toEqual([
-      "Do it in the crew's browser",
+      "Do it in your helpers' browser",
     ]);
     f.supervisor.cardActions.act(card.id, "crew-browser", "chrome");
     await drained(f.session, 1);
     expect(f.supervisor.cards.thread(card.id).messages.at(-1)).toMatchObject({
       who: "captain",
-      text: "Do it in the crew's browser",
+      text: "Do it in your helpers' browser",
     });
     // The click completes nothing: the step waits until the task doing it replaces it.
     expect(f.tasks.get(step.id)?.status).toBe("open");
@@ -75,7 +75,7 @@ describe("a step on a website", () => {
     const about = decodeContext(f.session.prompts[0] as string).about;
     expect(about).toContain(`required captain action task_id ${step.id}`);
     expect(about).toContain(
-      `Its "Do it in the crew's browser" choice asks the crew to do this step on dash.cloudflare.com in a task's browser`,
+      `Its "Do it in your helpers' browser" choice asks the crew to do this step on dash.cloudflare.com in a task's browser`,
     );
     expect(about).toContain("then drop this step with replaced_by naming it");
     await closeFixture(f);

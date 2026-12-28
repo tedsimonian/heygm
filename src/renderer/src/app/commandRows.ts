@@ -57,6 +57,26 @@ export function commandMatches(
 }
 
 /**
+ * Rows with the closest names first, and what can't run now after what can:
+ * the name typed whole, then a name that starts with it, then one with a
+ * word that does. Rows that fit as well keep their order.
+ */
+export function closestFirst<Row extends { label: string; refusal: string | null }>(
+  rows: readonly Row[],
+  query: string,
+): Row[] {
+  const typed = query.trim().toLowerCase();
+  if (typed === "") return [...rows];
+  const distance = ({ label, refusal }: Row): number => {
+    const name = label.toLowerCase();
+    const far =
+      name === typed ? 0 : name.startsWith(typed) ? 1 : ` ${name}`.includes(` ${typed}`) ? 2 : 3;
+    return refusal === null ? far : far + 4;
+  };
+  return [...rows].sort((a, b) => distance(a) - distance(b));
+}
+
+/**
  * The words a catalog command is found by beyond its label: its own search
  * words, and in another language its English label and search words too, so
  * a person who knows a command's English name still finds it (docs/keyboard.md).

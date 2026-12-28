@@ -24,7 +24,7 @@ import { reportLine, taskKey } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { shownCard } from "./stack";
-import { usageTab } from "./usage";
+import { openUsageNumbers, usageTab } from "./usage";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 type Arrived = { path: string; headers: IncomingHttpHeaders; body: any };
@@ -139,7 +139,7 @@ test("the person adds a reporting connection by keys and the crew's usage reache
     });
 
     await test.step("Settings → Usage names where it goes", async () => {
-      await runFromSearch(app, page, "settings.usage");
+      await openUsageNumbers(app, page);
       await expect(usageTab(page).section.locator("[data-usage-reporting-connection]")).toHaveText(
         m.settingsUsageReportsConnectionTo({ host }),
       );

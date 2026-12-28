@@ -511,12 +511,12 @@ export function creditsOfferCard(input: {
     title: computer
       ? `${input.name} ${computer.where} has used up its allowance${until}`
       : `${input.name} has used up its allowance${until}`,
-    meta: "Crew work",
+    meta: "Helper work",
     body: !credits
       ? `${waits}${resets}`
       : computer
-        ? `${creditsOfferSentence(credits)} Crew work ${computer.where} drops to a weaker model or waits until then unless you keep going on credits. Crew work there would then spend them only after every included allowance.${resets}`
-        : `${creditsOfferSentence(credits)} Crew work drops to a weaker model or waits until then unless you keep going on credits. Your GM and crew would then spend them only after every included allowance.${resets}`,
+        ? `${creditsOfferSentence(credits)} Helper work ${computer.where} drops to a weaker model or waits until then unless you keep going on credits. Helper work there would then spend them only after every included allowance.${resets}`
+        : `${creditsOfferSentence(credits)} Helper work drops to a weaker model or waits until then unless you keep going on credits. Your GM and helpers would then spend them only after every included allowance.${resets}`,
     actions: [
       ...(credits ? [keepGoingAction(key, true)] : []),
       ...(resetsPage ? [redeemSavedResetAction(key, !credits)] : []),
@@ -853,7 +853,7 @@ export function signInAgainCard(
     title: `Sign in to ${signIn.name} on ${HERE.this}`,
     meta: signIn.name,
     body: [
-      `<p>Your GM moved to ${HERE.this} from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} on ${HERE.this} so your GM and crew can use it.</p>`,
+      `<p>Your GM moved to ${HERE.this} from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} on ${HERE.this} so your GM and helpers can use it.</p>`,
       cardWordsMark([SIGN_IN_AGAIN_NOT_NOW]),
     ].join(""),
     actions: [

@@ -16,8 +16,8 @@
 }
 
 [data-project-focus="closed"] {
-  left: 50%; /* physical: centred with translateX(-50%), which mirrors to itself */
-  transform: translateX(-50%);
+  /* In the bar's start, beside its words; only the open row lies over them. */
+  position: static;
 }
 
 .fm-pf-pill {

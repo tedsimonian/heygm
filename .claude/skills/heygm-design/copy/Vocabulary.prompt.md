@@ -46,8 +46,8 @@ The right column is the whole list of allowed forms; pick the one the sentence n
 | install, uninstall, provision, deploy, for HeyGM on another computer | "set it up", "Preparing HeyGM for Mac mini"; Remove "removes what it set up there" |
 | macOS account, user account, login session, launch agent, background service | running as another user on this computer; "while Builder is logged in"; "Log in as Builder once, then switch back" |
 | credential, secret, token, for what the person types to sign in on another computer | the code, your key: "It goes to Mac mini once. This computer keeps no copy." |
-| secret, token, API key, credential, for what an integration signs in with | a key, named by its place: "Linear key", "Kept on this computer". "Your GM and your crew use it but never see it." |
-| hook script, guard, PreToolUse, PostToolUse, matcher, exit code, on screen | hook, the app's word for a command the person turned on to run before or after each crew call (`docs/hooks.md`): "Hooks", "Turn on", "Turn on again", "Changed", "Not run", "before a call", "after a call". The command itself and a file's fingerprint stay in mono where they are the thing itself; Claude Code's event names only one click deeper |
+| secret, token, API key, credential, for what an integration signs in with | a key, named by its place: "Linear key", "Kept on this computer". "Your GM and your helpers use it but never see it." |
+| hook script, guard, PreToolUse, PostToolUse, matcher, exit code, on screen | hook, the app's word for a command the person turned on to run before or after each helper call (`docs/hooks.md`): "Hooks", "Turn on", "Turn on again", "Changed", "Not run", "before a call", "after a call". The command itself and a file's fingerprint stay in mono where they are the thing itself; Claude Code's event names only one click deeper |
 | keep, store, for the button that puts a value an agent asked for into Secrets | save: "Save secret", "Save secrets", "Don't save"; the card's title names the secret short, "Add Bitbucket API token to Secrets?", and how to make or find it sits under "How to get it" (`docs/secrets.md`, "Asking to keep a secret") |
 | token, personal access token, PAT, for what the person makes on their own GitHub Enterprise to sign in there | a key: "Make a key on github.example.com, then paste it here. It stays on this computer." The host is named by its own address in mono where it is the thing itself |
 | version skew, incompatible, out of date, for HeyGM on another computer | "has an older HeyGM, so it takes no new work", "Has HeyGM 0.1.20, older than this computer's.", "It takes no new work until it is updated.", "Updating it from this computer", "Updated HeyGM on Mac mini", "too old to update from here" |
@@ -57,7 +57,7 @@ The right column is the whole list of allowed forms; pick the one the sentence n
 | pairing link, join URL, invite code, deep link, join command, install script | the link, the command; "works once", "ten minutes", "Copy link", "Copy command", "Stop it" |
 | QR code | a code to scan; the A phone panel shows one beside its link |
 | protocol version, contract, major version, read access | "MacBook Pro has a newer HeyGM", "Update HeyGM on this computer to make changes", "read only" |
-| session, session file, transcript, JSONL | the conversation; a crewmate's "notes" |
+| session, session file, transcript, JSONL | the conversation; a helper's "notes" |
 | SHA, hash, head, in the sentence | the version; "at the latest version", "the checks failed on 3 versions" (the SHA itself stays in mono where it is the thing) |
 | supervisor, orchestrator, harness, backend, transport, runtime, placement | never named; the app "sends", "checks", "runs" |
 | memory, preference, sequence, step, telemetry, analytics, Umami, for the app's own machinery | never named; say what the app keeps or does in the person's words |
@@ -65,7 +65,7 @@ The right column is the whole list of allowed forms; pick the one the sentence n
 | rigor, tier, quick / standard / reviewed (internal values) | the setting is "Rigor" ("Careful rigor" after a level, never "care"), with the labels "Quick", "Default", "Careful"; the reviewer's pass is "review" |
 | P0, P1, P2, P3, priority 0 to 3, critical, blocker, for a task's priority | urgent, high, normal, low: the record's "Priority" cell names urgent, high or low, and the priority mark's spoken label and rest say the same word (`components/core/TaskPriorityMark.prompt.md`). Normal shows only as a Tasks group's header under By priority. P0 to P3 only in text the models read |
 | autonomy | "Merges on its own" / "Asks first"; the switch is "Ask before merging" |
-| automatic choice, auto-answer, auto-approve, for a crewmate's card the app answers | the project's setting is "Decision cards", with the values "Ask me", "Recommend defaults" and "Decide automatically"; a card it answered reads "Decided automatically", never "you chose" |
+| automatic choice, auto-answer, auto-approve, for a helper's card the app answers | the project's setting is "Decision cards", with the values "Ask me", "Recommend defaults" and "Decide automatically"; a card it answered reads "Decided automatically", never "you chose" |
 | retrieval, lookup, quick explanation, for an answer sorted to read only what the app reads now | a quick answer: the card's chip "Quick answer", and "Look deeper" for the research built on it (`components/cards/ResponseCard.prompt.md`, "The Quick answer mark") |
 | settle (as a verb about a task) | merge it, discard it, stop it - discard and drop are plain words and stay |
 | escalation, escalate, stronger model | "a stronger model", "try a stronger model" |
@@ -80,7 +80,7 @@ The right column is the whole list of allowed forms; pick the one the sentence n
 | Firstmate 3000, FM3000, Firstmate, for the app | HeyGM, the app's name: the app, the program, its window, its version, what is installed, updated, opened and quit, and what sends notifications. "Launch HeyGM when you sign in", "Update HeyGM on Mac mini". No other name for the app is said |
 | first mate, First Mate, Firstmate, Director, the Director, for the agent the person talks to | GM, always in capitals: "your GM" in words a person reads ("Tell your GM about yourself"), "Your GM" at the start of a sentence, "my GM" in the person's own voice ("Notify me when my GM needs me"), "the GM" where "your" reads wrong (a role, a list of who did what), and "GM" as a short label (a column, a row, a tag, a menu item, a card's author). Every language writes GM in Latin capitals. Code names, saved ids, docs and text served to a model may still say first mate. |
 | captain, Captain, for the person using the app | you; "the user" only in a saved record line that agents read too |
-| crew, crewmate | allowed: the app's own words for the GM's helpers, the metaphor the character carries |
+| crew, crewmate, for the agents that work for the GM | helper: "a helper", "your helpers", "Helper actions". HeyGM has no crew |
 | project key (FM3K-9) | allowed, in mono: it is how the person refers to the row |
 | clone | allowed: the word for bringing a project to this computer from where it lives; "cloned", never "copied" |
 | pull request, PR | allowed: "pull request"; "PR #N" in mono, a link to its page wherever the surface takes a click (`components/cards/TaskRecord`, "Pull request links"). On a plain Git host the change is the pushed branch; a project kept on this computer has a local branch |

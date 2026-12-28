@@ -6,10 +6,10 @@ import { memo, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useS
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { useAnyCallOn, useCallTurns } from "../call/callController";
-import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { GoOn } from "../game/GoOn";
 import { CallNotice } from "./CallNotice";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
@@ -20,7 +20,13 @@ import { focusTakenElsewhere } from "./focusRecovery";
 import { useCommandKeys } from "./keyHints";
 import { LastTurn, useCardUp } from "./LastTurn";
 import { usePromptFoot } from "./promptFoot";
-import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./promptGeometry";
+import {
+  lastTurnLane,
+  lastTurnRise,
+  PROMPT_WIDTH,
+  promptFoldsRails,
+  promptShellMax,
+} from "./promptGeometry";
 import { foldRails, useShellLayout } from "./shellLayout";
 import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
@@ -29,10 +35,7 @@ import { useTypingMark } from "./typingMarkState";
 import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
-
-/** Prompt lives on the window overlay, so its cap is the window minus
- *  occupied rails, not the stage's `cqw`. */
-const PROMPT_WIDTH = `min(${CARD_SIZES.regular}px, calc(100vw - var(--occupied-rail-left, 0px) - var(--occupied-rail-right, 0px) - 2 * var(--space-4)))`;
+import { FACTS_ROW, StudioFacts, StudioTrays, useStudioFacts } from "./work/StudioFacts";
 
 /**
  * A key hint as a sentence writes it: a letter pressed with no modifier, the
@@ -186,7 +189,13 @@ export const HomePrompt = memo(function HomePrompt({
   const lastTurnHeights = useShellStore((s) =>
     shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
   );
-  const heights = lastTurnHeights ? lastTurnHeights.split(",").map(Number) : [];
+  // The three facts stand between the last turn and the input, never over a card.
+  const facts = useStudioFacts();
+  const factsShown = facts.any && !cardUp;
+  const heights = [
+    ...(lastTurnHeights ? lastTurnHeights.split(",").map(Number) : []),
+    ...(factsShown ? [FACTS_ROW] : []),
+  ];
   const laneRise = lastTurnRise(heights);
   const lane = lastTurnLane(heights);
   // The whole lane, for what sits above the input and must clear it (the gate).
@@ -296,6 +305,7 @@ export const HomePrompt = memo(function HomePrompt({
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       <PromptRoom />
+      {!cardUp && <StudioTrays facts={facts} />}
       <div
         ref={dockRef}
         data-prompt-dock=""
@@ -340,7 +350,9 @@ export const HomePrompt = memo(function HomePrompt({
           }}
         >
           <LastTurn />
+          {factsShown && <StudioFacts facts={facts} />}
         </div>
+        <GoOn />
         <VoiceInput
           mode={recordingHere ? "recording" : "idle"}
           width="100%"

@@ -48,7 +48,7 @@ import {
 } from "./scenarios/automationEvents";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
-import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
+import { focusOn, pickByTyping, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * INF-784, piece 5 of the accepted integrations plan: "a journey on
@@ -868,11 +868,12 @@ test("Calendar shares the Google row and a calendar selected by keys fires Autom
   const tab = settingsSection(page, "automation");
   await pressKey(tab.locator("[data-automation-new]"), "Enter");
   const sheet = tab.locator('[data-automation-sheet="new"]');
+  await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   await focusOn(sheet.locator("#automation-name"));
   await typeInto(sheet.locator("#automation-name"), "Studio calendar changes");
   await pressKey(sheet.locator("#automation-when"), "w");
   const what = sheet.locator("[data-automation-event]");
-  await pressKey(what, "a");
+  await pickByTyping(what, "a");
   await expect(what).toHaveValue(`google/${CALENDAR_CHANGED_EVENT.name}`);
   const calendar = sheet.getByRole("textbox", { name: "Calendar", exact: true });
   await focusOn(calendar);

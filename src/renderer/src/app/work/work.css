@@ -1,0 +1,306 @@
+/* The three facts, the lists they open, and All work (docs/renderer.md, "The three facts"). */
+.fm-lamp {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--idle);
+}
+.fm-lamp[data-tone="need"] {
+  background: var(--warn);
+}
+.fm-lamp[data-tone="bad"] {
+  background: var(--danger);
+}
+.fm-lamp[data-tone="done"] {
+  background: var(--ok);
+}
+.fm-lamp[data-tone="work"] {
+  background: var(--hot);
+}
+
+.studio-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: 10px;
+  pointer-events: none;
+}
+.studio-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: var(--control-line) solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: 550 var(--text-sm) / 1 var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background var(--dur-fast);
+}
+.studio-fact:hover,
+.studio-fact[aria-expanded="true"] {
+  background: var(--bg-3);
+}
+.studio-fact[data-fact="need"] {
+  border-color: var(--warn);
+}
+.studio-fact[data-fact="bad"] {
+  border-color: var(--danger);
+}
+
+/* A list over the studio, which goes dim; the message box stays in front. */
+.fm-tray-room {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: 64px var(--space-4) calc(var(--prompt-floor) + 120px);
+  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
+  pointer-events: auto;
+  animation: fm-tray-dim var(--dur-fade) linear;
+}
+/* The row that goes on with a game stands between the facts and the message box. */
+body:has([data-game-go-on]) .fm-tray-room {
+  padding-bottom: calc(var(--prompt-floor) + 172px);
+}
+.fm-tray {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  width: min(560px, 100%);
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-5);
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-l);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-card);
+  color: var(--fg-1);
+  animation: fm-tray-rise var(--dur-arrive) var(--ease-out);
+}
+.fm-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fm-tray-head h2 {
+  margin: 0;
+  font: 400 var(--text-lg) / 1.2 var(--font-title);
+  font-variant-ligatures: none;
+}
+.fm-tray-rows {
+  min-height: 0;
+  overflow-y: auto;
+  /* The room a focus ring takes round the first and the last row. */
+  margin: 0 -13px;
+  padding: 3px;
+}
+@keyframes fm-tray-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes fm-tray-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+.fm-work-row {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--fg-1);
+  font: 400 var(--text-base) / 1.35 var(--font-ui);
+  text-align: start;
+  cursor: pointer;
+}
+.fm-work-row:hover,
+.fm-work-row[aria-expanded="true"] {
+  background: var(--bg-3);
+}
+.fm-work-row b {
+  display: block;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.fm-work-row small,
+.fm-work-row time {
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+.fm-work-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.fm-play-problem {
+  align-self: center;
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+.fm-work-soft {
+  margin: 0 10px;
+  color: var(--fg-2);
+}
+
+.fm-work {
+  position: absolute;
+  inset: 52px 0 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  color: var(--fg-1);
+  font: 400 var(--text-base) / 1.5 var(--font-ui);
+}
+.fm-work-page {
+  display: grid;
+  gap: var(--space-5);
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+.fm-work header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.fm-work h1,
+.fm-work h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-variant-ligatures: none;
+}
+.fm-work h1 {
+  font-size: var(--text-xl);
+}
+.fm-work h2 {
+  margin-bottom: 4px;
+  font-size: var(--text-lg);
+}
+.fm-work header select {
+  width: 200px;
+}
+.fm-work-detail {
+  display: grid;
+  gap: var(--space-3);
+  padding: 4px 10px 14px 32px;
+  color: var(--fg-2);
+}
+.fm-work-detail p {
+  margin: 0;
+  max-width: 68ch;
+  max-height: 9em;
+  overflow-y: auto;
+  white-space: pre-line;
+}
+.fm-work-detail ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fm-work-detail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fm-work-detail li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ok);
+}
+/* Finished work the game does not have yet, and the two ways on (NotJoined.tsx). */
+.fm-not-joined {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--accent-dim);
+  border: 2px solid var(--control-line);
+  border-radius: var(--radius-m);
+}
+.fm-not-joined p {
+  margin: 0;
+  color: var(--fg-1);
+}
+.fm-not-joined p:empty {
+  display: none;
+}
+.fm-work-none {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+.fm-work-none p {
+  margin: 0;
+  color: var(--fg-2);
+}
+.fm-work footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--line-1);
+}
+.fm-work details {
+  flex: 1;
+  min-width: min(320px, 100%);
+}
+.fm-work summary {
+  padding: 8px 10px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  font-weight: 550;
+}
+.fm-work summary:hover {
+  background: var(--bg-3);
+}
+.fm-work-log {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px 10px;
+}
+.fm-work-log p {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  margin: 0;
+  padding: 3px 0;
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+.fm-work-log time {
+  white-space: nowrap;
+}
+.fm-work-log b {
+  color: var(--fg-1);
+  font-weight: 550;
+}
+.fm-work-log p[data-day]:not(:first-child) {
+  margin-top: 6px;
+  padding-top: 9px;
+  border-top: 2px solid var(--line-1);
+}

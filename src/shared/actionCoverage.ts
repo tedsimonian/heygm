@@ -166,6 +166,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person asks for a small change to their game, which starts a task (docs/game-path.md), not an app setting",
   ],
+  "inf:game:play": [
+    "not-a-setting",
+    "The person opens their own game to play it (docs/game-path.md), not an app setting",
+  ],
+  "inf:game:fresh-choices": [
+    "not-a-setting",
+    "The person asks for new answers to one question about their game (docs/game-path.md), not an app setting",
+  ],
   "inf:game:add-picture": [
     "not-a-setting",
     "A picture the person picks for their game, a file in that project (docs/game-path.md), not an app setting",
@@ -758,6 +766,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:layout:set": {
+    newsAsCards: [
+      "window",
+      "Whether finished news stands as cards on the stage or waits in Finished; it changes only what the window draws first",
+    ],
     moved: [
       "not-a-setting",
       "The panel a drag in the window moved, which names the captain's own Activity line",

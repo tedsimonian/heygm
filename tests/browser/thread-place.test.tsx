@@ -1,4 +1,5 @@
 import type { CardMessage, CardThread } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { threadJumpWords } from "../../src/renderer/src/cards/threadWords";
@@ -59,7 +60,7 @@ async function filledThread(): Promise<{
     const field = inShown("[data-card-reply] textarea");
     await userEvent.click(field);
     await userEvent.fill(field, `fill the thread ${count}`);
-    await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
+    await userEvent.click(page.getByRole("button", { name: m.gameSend(), exact: true }));
     await expect
       .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
       .toBe(count);
@@ -192,7 +193,7 @@ test("a thread holds the place read above, counts what arrives below, and follow
   const field = inShown("[data-card-reply] textarea");
   await userEvent.click(field);
   await userEvent.fill(field, "and the caption?");
-  await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
+  await userEvent.click(page.getByRole("button", { name: m.gameSend(), exact: true }));
   await expect.poll(atFoot).toBe(true);
   await expect.poll(jump).toBeNull();
 

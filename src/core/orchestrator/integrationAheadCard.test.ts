@@ -93,7 +93,7 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
     ]);
     const second = { ...(asks[1] as IntegrationAsk), reason: "File the box's readings too." };
     const body = integrationAheadCard([asks[0] as IntegrationAsk, second], TASK).body ?? "";
-    expect(body).not.toContain(`<dt>${"Crewmate’s reason"}</dt>`);
+    expect(body).not.toContain(`<dt>${"Helper’s reason"}</dt>`);
     expect(body).toContain(`<p class="inf-ask-why">File the box's readings too.</p>`);
   });
 });

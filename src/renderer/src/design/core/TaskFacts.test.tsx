@@ -396,7 +396,7 @@ describe("one task's facts on the crew summary and the task record", () => {
       <TaskFactRows facts={facts} planView="list" omitStrip onOpenBrowser={() => {}} />,
     );
     const shown = factsOf(record);
-    expect(shown.at(-1)).toEqual(["browser", "localhost:5173the crewmate is drivingOpen"]);
+    expect(shown.at(-1)).toEqual(["browser", "localhost:5173the helper is drivingOpen"]);
     expect(record).toContain('data-browser-driver="crewmate"');
     expect(record).toContain("data-browser-open");
     const summary = renderToStaticMarkup(

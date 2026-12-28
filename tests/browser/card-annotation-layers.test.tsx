@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { NOTE_COMMENT_LABEL } from "../../src/shared/cardNotes";
+import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ANNOTATION_COMMENT,
   ANNOTATION_RANGE,
@@ -60,7 +61,7 @@ test("picture viewer and command search cover the annotation popover without cle
   await userEvent.keyboard("{Escape}");
   await expect.element(viewer).not.toBeInTheDocument();
   expect(runWindowCommand("commands.search", "key")).toBe(true);
-  const search = page.getByRole("dialog", { name: "Search commands" });
+  const search = page.getByRole("dialog", { name: m.shellCommandSearchLabel() });
   await expect.element(search).toBeVisible();
   const backdrop = search.element().closest("[data-command-search-backdrop]");
   if (!backdrop) throw new Error("missing actual search modal backdrop");

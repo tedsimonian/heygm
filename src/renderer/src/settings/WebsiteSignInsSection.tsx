@@ -9,7 +9,7 @@ import {
   SIGN_IN_RULE_LABEL,
   USE_WITHOUT_ASKING_LABEL,
 } from "@shared/taskBrowser";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { useFirstMateName, useFirstMatePlace, useHereAs } from "../devices/useFirstMatePlace";
@@ -108,14 +108,6 @@ function SignInList({
                     value={signIn.automatic ? "automatic" : "ask"}
                     disabled={!signIn.id || busy(signIn.site)}
                     onChange={(event) => onAutomatic(signIn, event.target.value === "automatic")}
-                    style={{
-                      font: "inherit",
-                      color: "var(--fg-1)",
-                      background: "var(--bg-2)",
-                      border: "1px solid var(--line-2)",
-                      borderRadius: "var(--radius-s)",
-                      padding: "var(--space-1) var(--space-2)",
-                    }}
                   >
                     <option value="ask">{ASK_EACH_TIME_LABEL}</option>
                     <option value="automatic">{USE_WITHOUT_ASKING_LABEL}</option>
@@ -157,7 +149,8 @@ const EVERY_SITE = "*";
 
 /**
  * A computer's Remove all, under its list: it signs that computer out of
- * every site, listed or not, so it shows with an empty list too.
+ * every site, listed or not, so it shows with an empty list too. It asks on
+ * itself first, as Reset does, with Keep everything focused so Enter never removes.
  */
 function RemoveAll({
   computer,
@@ -168,6 +161,21 @@ function RemoveAll({
   busy: boolean;
   onRemoveAll: () => void;
 }) {
+  const [asking, setAsking] = useState(false);
+  const keep = useRef<HTMLButtonElement>(null);
+  const start = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (asking) keep.current?.focus();
+    else if (returnFocus.current) {
+      returnFocus.current = false;
+      start.current?.focus();
+    }
+  }, [asking]);
+  const close = () => {
+    returnFocus.current = true;
+    setAsking(false);
+  };
   return (
     <div
       data-website-sign-ins-remove-all=""
@@ -181,9 +189,33 @@ function RemoveAll({
       <span style={{ flex: 1, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
         {m.settingsWebsiteSignInsRemoveAllHint({ computer })}
       </span>
-      <Button variant="secondary" size="sm" pending={busy} onClick={onRemoveAll}>
-        {m.settingsWebsiteSignInsRemoveAll()}
-      </Button>
+      {asking ? (
+        <span data-website-sign-ins-question="" style={{ display: "flex", gap: "var(--space-2)" }}>
+          <Button variant="secondary" size="sm" ref={keep} onClick={close}>
+            {m.settingsGeneralResetKeep()}
+          </Button>
+          <Button
+            variant="danger"
+            size="sm"
+            onClick={() => {
+              close();
+              onRemoveAll();
+            }}
+          >
+            {m.settingsWebsiteSignInsRemoveAll()}
+          </Button>
+        </span>
+      ) : (
+        <Button
+          variant="secondary"
+          size="sm"
+          ref={start}
+          pending={busy}
+          onClick={() => setAsking(true)}
+        >
+          {m.settingsWebsiteSignInsRemoveAll()}
+        </Button>
+      )}
     </div>
   );
 }

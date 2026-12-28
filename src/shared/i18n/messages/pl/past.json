@@ -2,7 +2,7 @@
   "pastEndingAnOption": "opcja",
   "pastEndingAuthorWithdrawal": "Wycofana przez autora",
   "pastEndingChosenAutomatically": "Rozstrzygnięto automatycznie: {label}",
-  "pastEndingCrewmateChose": "Wybór członka załogi: {label}",
+  "pastEndingCrewmateChose": "Wybór pomocnika: {label}",
   "pastEndingDismissed": "Zamknięta bez wyboru",
   "pastEndingDuplicate": "Zamknięta jako duplikat",
   "pastEndingFirstmateChose": "Wybór twojego GM: {label}",

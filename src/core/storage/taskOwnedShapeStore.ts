@@ -6,6 +6,7 @@ import { READER_TASKS_SQL } from "./views";
 /** Each remaining shape field's typed owner; the composed WorkShape remains a compatible read. */
 export const CONTRACT_FIELDS = [
   "ongoing",
+  "area",
   "internal_step",
   "doer",
   "unsafe_data_reader",

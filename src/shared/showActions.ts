@@ -17,7 +17,7 @@ export const SETTINGS_SECTION_NAMES = {
   subscriptions: "Intelligence",
   runbooks: "Runbooks",
   usage: "Usage",
-  automation: "Automation",
+  automation: "Automatic jobs",
   integrations: "Integrations",
   secrets: "Secrets",
   devices: "Devices",

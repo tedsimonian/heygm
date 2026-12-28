@@ -1,4 +1,4 @@
-import type { Layout } from "./preferences";
+import { isPanelHidden, type Layout } from "./preferences";
 
 /**
  * The projects each panel shows in (docs/project-focus.md, "Panels and the
@@ -34,7 +34,7 @@ export function panelShowsIn(facts: {
  * Hide already keeps off is hidden, not off for the focus.
  */
 export function offForFocus(layout: Layout, panelId: string, focus: string | null): boolean {
-  const hidden = layout.hiddenPanels[panelId] === true;
+  const hidden = isPanelHidden(layout, panelId);
   return !hidden && !panelShowsIn({ hidden, projects: panelProjectsOf(layout, panelId), focus });
 }
 

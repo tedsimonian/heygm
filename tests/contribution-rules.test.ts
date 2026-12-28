@@ -272,7 +272,7 @@ describe("the proof that a test tests the change", () => {
         { if?: string; needs?: unknown; steps: { run?: string; env?: object }[] }
       >;
     };
-    expect(jobs.all?.needs).toEqual(["code", "tests", "probes", "window", "proof"]);
+    expect(jobs.all?.needs).toEqual(["code", "windows", "tests", "probes", "window", "proof"]);
     expect(jobs.proof?.needs).toBe("proof-part");
     // It still runs, and refuses, when a part failed or never started.
     expect(jobs.proof?.if).toContain("always()");

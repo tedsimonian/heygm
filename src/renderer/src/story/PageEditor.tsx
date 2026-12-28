@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import {
+  pageText,
   type StoryBook,
   type StoryContent,
   type StoryPage,
@@ -7,29 +8,42 @@ import {
   storyPageState,
 } from "@shared/story/types";
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
-import { Badge, Button, Input } from "../design";
+import { Button, Input } from "../design";
 import { Field, GlyphButton, LinesField, PickSelect } from "./fields";
+import { focusPageActs } from "./PageHelp";
+import { PageWords } from "./PageWords";
 import { SceneFields } from "./SceneFields";
 import { NamedTextArea, PageButton } from "./StoryNames";
-import { kindWord, stateWord } from "./storyWords";
+import { PageState } from "./storyParts";
+import { kindWord } from "./storyWords";
 import { useAutosave } from "./useAutosave";
 
 /** What the parts beside the editor ask of it: what is typed, saved first. */
 export type PageEditorHandle = { flush: () => Promise<number | null> };
 
-/** One page: what it says, saved as it is typed, and the click that approves it. */
+/** One page: its words to read, its fields to write, and the click that approves it. */
 export function PageEditor({
   book,
   page,
-  onRemove,
+  asked,
   handle,
-  children,
+  onOpen,
+  suggestions,
+  problems,
+  help,
+  more,
 }: {
   book: StoryBook;
   page: StoryPage;
-  onRemove: () => void;
+  /** A suggestion waits for an answer. */
+  asked: boolean;
   handle: Ref<PageEditorHandle>;
-  children: ReactNode;
+  onOpen: (pageId: string) => void;
+  suggestions: ReactNode;
+  problems: ReactNode;
+  /** Shown on request, one at a time. */
+  help: ReactNode;
+  more: ReactNode;
 }) {
   const { projectId } = book;
   const { value, epoch, trouble, change, flush, adopt, keepMine } = useAutosave(
@@ -47,52 +61,46 @@ export function PageEditor({
   );
   useImperativeHandle(handle, () => ({ flush }), [flush]);
   const [approving, setApproving] = useState(false);
+  const bare = pageText(value) === "";
+  // A page with nothing to read opens ready to be written.
+  const [editing, setEditing] = useState(bare);
+  const [dug, setDug] = useState<"help" | "more" | null>(null);
   const set = (part: Partial<StoryContent>) => change({ ...value, ...part });
-  const state = storyPageState({ ...page, draft: value });
+  const now = { ...page, draft: value };
+  const state = storyPageState(now);
   const isNote = value.kind === "note";
+  // A name alone gives helpers nothing to follow, so there is nothing to approve yet.
+  const empty = !isNote && state !== "approved" && bare;
 
   const approve = async () => {
     setApproving(true);
     try {
       const revision = await flush();
-      if (revision !== null) await window.heygm.story.approve({ pageId: page.id, revision });
+      if (revision === null) return;
+      await window.heygm.story.approve({ pageId: page.id, revision });
+      focusPageActs();
     } finally {
       setApproving(false);
     }
   };
+  const dig = (what: "help" | "more") => setDug(dug === what ? null : what);
 
   return (
     <article data-story-page={page.id}>
       <header data-story-page-head="">
-        <Badge tone={isNote ? "outline" : state === "approved" ? "ok" : "warn"}>
-          {isNote ? kindWord("note") : `${kindWord(value.kind)} · ${stateWord(state)}`}
-        </Badge>
-        <span data-story-spacer="" />
-        <Button variant="ghost" size="sm" onClick={() => void flush().then(onRemove)}>
-          {m.storyRemove()}
-        </Button>
-        {isNote ? null : (
-          <Button
-            variant="primary"
-            size="sm"
-            data-story-approve=""
-            disabled={state === "approved"}
-            pending={approving}
-            onClick={() => void approve()}
-          >
-            {m.storyApprove()}
-          </Button>
+        {editing ? (
+          <Input
+            size="lg"
+            aria-label={m.storyPageTitle()}
+            data-story-title=""
+            value={value.title}
+            onChange={(event) => set({ title: event.target.value })}
+          />
+        ) : (
+          <h2 data-story-name-shown="">{value.title}</h2>
         )}
+        <PageState page={now} asked={asked} />
       </header>
-      <p data-story-state-line="">
-        {isNote
-          ? m.storyNote()
-          : state === "approved"
-            ? m.storyApproved()
-            : state === "changed"
-              ? m.storyChanged()
-              : m.storyDraft()}
-      </p>
       {trouble === "failed" ? <p role="alert">{m.storySaveFailed()}</p> : null}
       {trouble === "moved" ? (
         <div role="alert" data-story-row="">
@@ -105,86 +113,128 @@ export function PageEditor({
           </Button>
         </div>
       ) : null}
-      <div key={epoch} data-story-fields="">
-        <Input
-          size="lg"
-          aria-label={m.storyPageTitle()}
-          data-story-title=""
-          value={value.title}
-          onChange={(event) => set({ title: event.target.value })}
-        />
-        {isNote || value.kind === "scene" || value.kind === "rules" ? null : (
-          <Field title={m.storyAliases()} hint={m.storyAliasesHint()}>
+      {editing ? (
+        <div key={epoch} data-story-fields="">
+          {isNote || value.kind === "scene" || value.kind === "rules" ? null : (
+            <Field title={m.storyAliases()} hint={m.storyAliasesHint()}>
+              {(ids) => (
+                <Input
+                  {...ids}
+                  defaultValue={value.aliases.join(", ")}
+                  onChange={(event) =>
+                    set({
+                      aliases: event.target.value
+                        .split(",")
+                        .map((name) => name.trim())
+                        .filter((name) => name !== ""),
+                    })
+                  }
+                />
+              )}
+            </Field>
+          )}
+          {value.kind === "secret" ? (
+            <Field title={m.storyRevealedIn()}>
+              {(ids) => (
+                <select
+                  {...ids}
+                  data-story-select=""
+                  value={value.revealedIn}
+                  onChange={(event) => set({ revealedIn: event.target.value })}
+                >
+                  <option value="">{m.storyRevealedNever()}</option>
+                  {book.pages
+                    .filter((other) => other.draft.kind === "scene")
+                    .map((scene) => (
+                      <option key={scene.id} value={scene.id}>
+                        {scene.draft.title}
+                      </option>
+                    ))}
+                </select>
+              )}
+            </Field>
+          ) : null}
+          {value.scene ? (
+            <SceneFields
+              book={book}
+              pageId={page.id}
+              scene={value.scene}
+              onScene={(scene: StoryScene) => set({ scene })}
+            />
+          ) : null}
+          <Field
+            title={value.kind === "scene" ? m.storyScript() : m.storyBody()}
+            {...(value.kind === "scene" ? { hint: m.storyScriptHint() } : {})}
+          >
             {(ids) => (
-              <Input
+              <NamedTextArea
                 {...ids}
-                defaultValue={value.aliases.join(", ")}
-                onChange={(event) =>
-                  set({
-                    aliases: event.target.value
-                      .split(",")
-                      .map((name) => name.trim())
-                      .filter((name) => name !== ""),
-                  })
-                }
+                data-story-body=""
+                rows={value.kind === "scene" ? 14 : 7}
+                value={value.body}
+                onWords={(body) => set({ body })}
               />
             )}
           </Field>
-        )}
-        {value.kind === "secret" ? (
-          <Field title={m.storyRevealedIn()}>
-            {(ids) => (
-              <select
-                {...ids}
-                data-story-select=""
-                value={value.revealedIn}
-                onChange={(event) => set({ revealedIn: event.target.value })}
-              >
-                <option value="">{m.storyRevealedNever()}</option>
-                {book.pages
-                  .filter((other) => other.draft.kind === "scene")
-                  .map((scene) => (
-                    <option key={scene.id} value={scene.id}>
-                      {scene.draft.title}
-                    </option>
-                  ))}
-              </select>
-            )}
-          </Field>
-        ) : null}
-        {value.scene ? (
-          <SceneFields
-            book={book}
-            pageId={page.id}
-            scene={value.scene}
-            onScene={(scene: StoryScene) => set({ scene })}
-          />
-        ) : null}
-        <Field
-          title={value.kind === "scene" ? m.storyScript() : m.storyBody()}
-          {...(value.kind === "scene" ? { hint: m.storyScriptHint() } : {})}
-        >
-          {(ids) => (
-            <NamedTextArea
-              {...ids}
-              data-story-body=""
-              rows={value.kind === "scene" ? 14 : 7}
-              value={value.body}
-              onWords={(body) => set({ body })}
-            />
+          {isNote ? null : <Facts value={value} set={set} />}
+          {value.kind === "place" ? (
+            <Field title={m.storyClues()} hint={m.storyCluesHint()}>
+              {(ids) => (
+                <LinesField {...ids} lines={value.clues} onLines={(clues) => set({ clues })} />
+              )}
+            </Field>
+          ) : null}
+          {isNote ? null : <Links book={book} pageId={page.id} value={value} set={set} />}
+        </div>
+      ) : (
+        <PageWords book={book} page={now} onOpen={onOpen} />
+      )}
+      {suggestions}
+      {problems}
+      <footer data-story-acts="">
+        <div data-story-row="wrap">
+          {isNote || state === "approved" ? null : (
+            <Button
+              variant="primary"
+              data-story-approve=""
+              disabled={empty}
+              pending={approving}
+              onClick={() => void approve()}
+            >
+              {value.kind === "scene" ? m.storyApproveScene() : m.storyApprovePage()}
+            </Button>
           )}
-        </Field>
-        {isNote ? null : <Facts value={value} set={set} />}
-        {value.kind === "place" ? (
-          <Field title={m.storyClues()} hint={m.storyCluesHint()}>
-            {(ids) => (
-              <LinesField {...ids} lines={value.clues} onLines={(clues) => set({ clues })} />
-            )}
-          </Field>
-        ) : null}
-        {isNote ? null : <Links book={book} pageId={page.id} value={value} set={set} />}
-      </div>
-      {children}
+          <Button
+            variant="secondary"
+            data-story-edit=""
+            onClick={() => {
+              if (editing) void flush();
+              setEditing(!editing);
+            }}
+          >
+            {editing ? m.storyEditDone() : m.storyEditWords()}
+          </Button>
+          {isNote ? null : (
+            <Button variant="ghost" aria-expanded={dug === "help"} onClick={() => dig("help")}>
+              {m.storyWriteHelp()}
+            </Button>
+          )}
+          <Button variant="ghost" aria-expanded={dug === "more"} onClick={() => dig("more")}>
+            {m.storyMore()}
+          </Button>
+        </div>
+        <p role="status" data-story-state-line="">
+          {isNote
+            ? m.storyNote()
+            : state === "approved"
+              ? m.storyApproved()
+              : state === "changed"
+                ? m.storyChanged()
+                : m.storyDraft()}
+          {empty ? ` ${m.storyCardEmpty()}` : ""}
+        </p>
+      </footer>
+      {dug === "help" ? help : dug === "more" ? more : null}
     </article>
   );
 }

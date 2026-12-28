@@ -53,7 +53,7 @@ it("opens a crewmate at Standard where its provider sells no faster speed, and s
   expect(h.sessionSpecs[0]?.model).toEqual(KIMI);
   expect(h.sessionSpecs[0]?.speed).toBeUndefined();
   expect(speedLines(h.tasks, taskId)).toEqual([
-    "Crew speed: Fast requested. Using Standard on the same model and account because this model's provider does not offer that speed.",
+    "Helper speed: Fast requested. Using Standard on the same model and account because this model's provider does not offer that speed.",
   ]);
 });
 

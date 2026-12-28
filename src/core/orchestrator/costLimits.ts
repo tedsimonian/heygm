@@ -203,7 +203,7 @@ export class CostLimits {
     const hasParts = this.options.tasks.graph.children(record.id).length > 0;
     const counted = hasParts ? "This task and the work under it have" : "This task has";
     const stopped = record.assignee
-      ? "Its crewmate stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
+      ? "Your helper stopped at a safe point: the step it was running finished, and nothing new starts until you answer."
       : "Work under this task stops at a safe point, and nothing new starts until you answer.";
     const passed =
       budget === record
@@ -230,7 +230,7 @@ export class CostLimits {
       meta: "",
       body: [
         ...passed,
-        `<p>Allow ${formatUsd(step)} more lets it go on until ${formatUsd(next)}. No limit for this task lets it finish without asking again. Stop here moves it to the backlog with its work kept. To set another amount, reply here.</p>`,
+        `<p>Allow ${formatUsd(step)} more lets it go on until ${formatUsd(next)}. No limit for this task lets it finish without asking again. Stop here sets it aside for later with its work kept. To set another amount, reply here.</p>`,
         `<p class="inf-muted">The amount is the estimate Settings → Usage shows, at the models' listed prices, not your bill. Some models report their cost only when a turn ends, so a task can pass its limit by up to one turn.${unpriced > 0 ? ` ${unpriced === 1 ? "One response" : `${unpriced} responses`} could not be priced and ${unpriced === 1 ? "adds" : "add"} nothing here.` : ""}</p>`,
       ].join(""),
       // A reply goes to the first mate, which can set another amount or

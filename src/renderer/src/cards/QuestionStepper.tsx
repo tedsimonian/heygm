@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useCommandKeys } from "../app/keyHints";
 import { IconButton } from "../design/core/IconButton";
 import { useRestLabelWith } from "../design/core/restLabel";
+import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
 
 /** The arrows' stroke, as the card pager draws its own (design skill CardStack). */
 const ARROW = {
@@ -26,11 +27,14 @@ const keepFocus = (event: React.MouseEvent) => event.preventDefault();
  */
 export function QuestionStepper({
   words,
+  answered,
   questions,
   onStep,
 }: {
   /** The count, as `answersLine` words it. */
   words: string;
+  /** Every question has its answer: the count is only heard, and the buttons say what is next. */
+  answered: boolean;
   /** How many questions the frame can step to, not how many answers it collects. */
   questions: number;
   onStep: (step: 1 | -1, unpicked: boolean) => void;
@@ -58,29 +62,35 @@ export function QuestionStepper({
         </IconButton>
       )}
       <span aria-live="polite" style={{ display: "inline-flex" }}>
-        <button
-          {...rest}
-          type="button"
-          data-card-answers=""
-          aria-description={unanswered}
-          aria-keyshortcuts={unansweredKeys["aria-keyshortcuts"]}
-          data-key-command={unansweredKeys["data-key-command"]}
-          onMouseDown={keepFocus}
-          onClick={() => onStep(1, true)}
-          style={{
-            border: "none",
-            background: "transparent",
-            borderRadius: "var(--radius-sm)",
-            padding: "2px 4px",
-            cursor: "pointer",
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
-            color: "var(--fg-3)",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {words}
-        </button>
+        {answered ? (
+          <span data-card-answers="" style={VISUALLY_HIDDEN}>
+            {words}
+          </span>
+        ) : (
+          <button
+            {...rest}
+            type="button"
+            data-card-answers=""
+            aria-description={unanswered}
+            aria-keyshortcuts={unansweredKeys["aria-keyshortcuts"]}
+            data-key-command={unansweredKeys["data-key-command"]}
+            onMouseDown={keepFocus}
+            onClick={() => onStep(1, true)}
+            style={{
+              border: "none",
+              background: "transparent",
+              borderRadius: "var(--radius-sm)",
+              padding: "2px 4px",
+              cursor: "pointer",
+              fontFamily: "var(--font-mono)",
+              fontSize: "var(--text-xs)",
+              color: "var(--fg-3)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {words}
+          </button>
+        )}
       </span>
       {arrows && (
         <IconButton

@@ -909,7 +909,7 @@ describe("an Antigravity crewmate", () => {
     const refused = run.factory.open({ ...run.spec, noRepositorySkills: true });
     await expect(refused).rejects.toBeInstanceOf(PolicyLocked);
     await expect(refused).rejects.toThrow(
-      "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on this computer. Claude models and the other providers' models still run.",
+      "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no helper on this computer. Claude models and the other providers' models still run.",
     );
     expect(run.launches).toEqual([]);
   });

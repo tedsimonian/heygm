@@ -37,7 +37,7 @@ export type ToolTask = { key: string; title: string };
 type ToolsRead = { value: UsageTools | null; failed: boolean; retry: () => void };
 
 /** `usage.tools` for one selection, kept fresh while it is on screen; null until it answers for it. */
-function useUsageTools({ period, scope, project, task }: UsageToolsQuery): ToolsRead {
+export function useUsageTools({ period, scope, project, task }: UsageToolsQuery): ToolsRead {
   const [value, setValue] = useState<UsageTools | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -235,6 +235,14 @@ export function SpendLess({
 }) {
   const { value: tools } = useUsageTools(summary.query);
   const dearest = useDearestTask(summary.query, sortsTasks);
+  const { canAsk, act } = useAdvice(onTaskTools);
+  return (
+    <AdviceList advice={usageAdvice(summary, tools, dearest)} canAsk={canAsk} onAction={act} />
+  );
+}
+
+/** What a button beside a way to spend less does, and whether the message box can take words now. */
+export function useAdvice(onTaskTools: (task: ToolTask) => void) {
   const canAsk = useShellStore((s) => mainMessageRefusal(s) === null);
   const act = (advice: UsageAdvice, action: AdviceAction, draft?: string) => {
     if (action === "models") openCrewModels();
@@ -246,8 +254,41 @@ export function SpendLess({
       shell.beginDraft(draft);
     }
   };
+  return { canAsk, act };
+}
+
+/** One way to spend less: what stands out, what to do about it, and its buttons. */
+export function Way({
+  advice,
+  canAsk,
+  onAction,
+}: {
+  advice: UsageAdvice;
+  canAsk: boolean;
+  onAction: (advice: UsageAdvice, action: AdviceAction, draft?: string) => void;
+}) {
+  const words = adviceWords(advice);
   return (
-    <AdviceList advice={usageAdvice(summary, tools, dearest)} canAsk={canAsk} onAction={act} />
+    <>
+      <div style={{ minWidth: 0 }}>
+        <span className="fm-usage-row-name">{words.title}</span>
+        <span className="fm-usage-muted">{words.note}</span>
+      </div>
+      <span className="fm-usage-advice-actions">
+        {words.actions.map(({ action, label }) => (
+          <Button
+            key={action}
+            variant="secondary"
+            size="sm"
+            data-usage-advice-action={action}
+            disabled={action === "ask" && !canAsk}
+            onClick={() => onAction(advice, action, words.draft)}
+          >
+            {label}
+          </Button>
+        ))}
+      </span>
+    </>
   );
 }
 
@@ -273,34 +314,14 @@ export function AdviceList({
       ) : (
         <>
           <ul className="fm-usage-advice">
-            {advice.map((each) => {
-              const words = adviceWords(each);
-              return (
-                <li key={each.kind} data-usage-advice-kind={each.kind}>
-                  <span className="fm-usage-advice-share fm-usage-mono">
-                    {m.settingsUsageAdviceShare({ percent: percent(each.share) })}
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <span className="fm-usage-row-name">{words.title}</span>
-                    <span className="fm-usage-muted">{words.note}</span>
-                  </div>
-                  <span className="fm-usage-advice-actions">
-                    {words.actions.map(({ action, label }) => (
-                      <Button
-                        key={action}
-                        variant="secondary"
-                        size="sm"
-                        data-usage-advice-action={action}
-                        disabled={action === "ask" && !canAsk}
-                        onClick={() => onAction(each, action, words.draft)}
-                      >
-                        {label}
-                      </Button>
-                    ))}
-                  </span>
-                </li>
-              );
-            })}
+            {advice.map((each) => (
+              <li key={each.kind} data-usage-advice-kind={each.kind}>
+                <span className="fm-usage-advice-share fm-usage-mono">
+                  {m.settingsUsageAdviceShare({ percent: percent(each.share) })}
+                </span>
+                <Way advice={each} canAsk={canAsk} onAction={onAction} />
+              </li>
+            ))}
           </ul>
           <p className="fm-usage-legend">{m.settingsUsageAdviceLegend()}</p>
         </>

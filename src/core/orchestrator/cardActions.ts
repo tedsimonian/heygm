@@ -879,7 +879,7 @@ export class CardActions {
         ...card,
         actions: [],
         title: "This validation question needs a new answer",
-        body: `<p>This question changed, so I accepted no answer.</p><p>The crewmate must ask about the current validation facts.</p>${card.body}`,
+        body: `<p>This question changed, so I accepted no answer.</p><p>The helper must ask about the current validation facts.</p>${card.body}`,
       });
       this.core.cards.showOpenCard(card.id);
       // The app's own notice (INF-765): the captain's click was refused, so
