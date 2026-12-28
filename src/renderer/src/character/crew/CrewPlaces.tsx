@@ -22,10 +22,8 @@ export type TableSaid = {
   places: PlaceSaid[];
   boards: (Pick<BoardFrame, "id" | "side" | "closed" | "working" | "asks"> & { dark: boolean })[];
   piles: [string, number][];
-  /** How many pieces of finished work the case holds. */
-  finished: number;
 };
-export const NOTHING_SAID: TableSaid = { places: [], boards: [], piles: [], finished: 0 };
+export const NOTHING_SAID: TableSaid = { places: [], boards: [], piles: [] };
 
 /** The one color that says a helper needs the person, on the always-dark mat in every theme. */
 const NEEDS = { background: "#ffc83d" };
@@ -35,7 +33,6 @@ export function CrewPlaces({
   clusters,
   homeNamed,
   open,
-  caseOpen,
   interactive,
   onPress,
   hold,
@@ -46,8 +43,6 @@ export function CrewPlaces({
   homeNamed: boolean;
   /** The place whose list is open. */
   open: string | null;
-  /** The person looks into the case. */
-  caseOpen: boolean;
   interactive: boolean;
   onPress: (key: string) => void;
   /** Hands over each part's element, for the stage to put where the table has it. */
@@ -102,20 +97,6 @@ export function CrewPlaces({
             </span>
           </button>
         )}
-        <button
-          {...press("case")}
-          className="fm-crew-place"
-          aria-expanded={caseOpen}
-          aria-description={
-            said.finished > 0
-              ? m.shellFactFinished({ count: formatNumber(said.finished) })
-              : undefined
-          }
-        >
-          <span className="fm-crew-place-name" data-quiet="">
-            <span>{m.shellFinishedTitle()}</span>
-          </span>
-        </button>
         {clusters.map((cluster) => {
           const board = said.boards.find(({ id }) => id === cluster.id);
           if (cluster.id === HOME_COMPUTER || !board) return null;
