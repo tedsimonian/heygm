@@ -135,6 +135,7 @@ for (const size of UI_SIZES) {
           collapsedPanels: { activity: false, now: false },
           hiddenPanels: { activity: false, now: false, automation: false },
           newsAsCards: true,
+          keepStudioOpen: true,
           placements: {},
         }),
       );
@@ -619,6 +620,7 @@ for (const size of ROOM_SIZES) {
           collapsedPanels: { activity: false, now: false },
           hiddenPanels: { activity: false, now: false, automation: false },
           newsAsCards: true,
+          keepStudioOpen: true,
           placements: {},
         }),
       );
@@ -735,6 +737,7 @@ for (const size of ROOM_SIZES) {
               collapsedPanels: { activity: open !== "activity", now: open !== "now" },
               hiddenPanels: { activity: false, now: false, automation: false },
               newsAsCards: true,
+              keepStudioOpen: true,
               placements: {},
             }),
           dock,
@@ -874,6 +877,7 @@ test("a short window's full right rail settles with Tasks folded beside the main
             },
             hiddenPanels: { activity: false, now: false, automation: false },
             newsAsCards: true,
+            keepStudioOpen: true,
             placements: {},
           }),
         now,
@@ -971,6 +975,7 @@ test("the Activity panel stays still while the main message grows in a 1200 × 8
         collapsedPanels: { activity: false, usage: true },
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );
@@ -1025,6 +1030,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
     collapsedPanels: {},
     hiddenPanels: { activity: false, now: false, automation: false },
     newsAsCards: true,
+    keepStudioOpen: true,
     placements: {},
   });
   db.close();
@@ -1044,6 +1050,7 @@ test("two tall header stacks leave the right rail's headers on the rail", async 
         collapsedPanels: collapsed,
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1094,6 +1101,7 @@ test("a rail with no room for headers above the main message keeps them, without
         collapsedPanels: collapsed,
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1193,6 +1201,7 @@ test("a rail keeps its body open when the other rail's headers partly gather int
         collapsedPanels: collapsed,
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1264,6 +1273,7 @@ test("headers only beside the main message leave the other rail's body open", as
         collapsedPanels: collapsed,
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       });
     });
@@ -1313,6 +1323,7 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
         collapsedPanels: { activity: false, now: true, automation: true },
         hiddenPanels: { activity: false, now: false, automation: false },
         newsAsCards: true,
+        keepStudioOpen: true,
         placements: {},
       }),
     );

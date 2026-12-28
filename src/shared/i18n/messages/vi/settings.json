@@ -85,6 +85,8 @@
   "settingsAppearanceSizeDescription": "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn.",
   "settingsAppearanceSizeDescriptionKey": "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. {key} cũng chỉnh cùng kích thước này.",
   "settingsAppearanceSizeDescriptionKeys": "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. {larger} và {smaller} cũng chỉnh cùng kích thước này.",
+  "settingsAppearanceStudioOpen": "Giữ mọi thứ mở trong studio",
+  "settingsAppearanceStudioOpenDescription": "Ô tin nhắn và các tin nhắn gần nhất luôn nằm dưới bảng chơi, còn các bảng nằm hai bên. Khi tắt, chúng mở ở bên phải khi bạn cần.",
   "settingsAppearanceTheme": "Chủ đề",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1937,6 +1939,7 @@
   "settingsPanelsCollapsed": "Thu gọn",
   "settingsPanelsHidden": "Đang ẩn",
   "settingsPanelsIntro": "Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.",
+  "settingsPanelsIntroSide": "Các bảng này mở ở bên phải studio của bạn. Tắt những bảng bạn không muốn.",
   "settingsPanelsKeysMove": "di chuyển ·",
   "settingsPanelsKeysOpenOrCollapse": "mở hoặc thu gọn ·",
   "settingsPanelsKeysOtherRail": "thanh bên kia ·",

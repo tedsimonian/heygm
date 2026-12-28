@@ -89,6 +89,8 @@
   "settingsAppearanceSizeDescription": "Aumente ou diminua o texto e tudo ao redor dele.",
   "settingsAppearanceSizeDescriptionKey": "Aumente ou diminua o texto e tudo ao redor dele. {key} muda o mesmo tamanho.",
   "settingsAppearanceSizeDescriptionKeys": "Aumente ou diminua o texto e tudo ao redor dele. {larger} e {smaller} mudam o mesmo tamanho.",
+  "settingsAppearanceStudioOpen": "Manter tudo aberto no estúdio",
+  "settingsAppearanceStudioOpenDescription": "A caixa de mensagem e suas últimas mensagens ficam sempre abaixo do tabuleiro, e os painéis dos dois lados. Desativado, eles abrem à direita quando você pede.",
   "settingsAppearanceTheme": "Tema",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -2013,6 +2015,7 @@
   "settingsPanelsCollapsed": "Recolhido",
   "settingsPanelsHidden": "Oculto",
   "settingsPanelsIntro": "Onde cada painel fica nas suas barras laterais, em ordem.",
+  "settingsPanelsIntroSide": "Estes painéis abrem à direita do seu estúdio. Desative os que você não quer ali.",
   "settingsPanelsKeysMove": "mover ·",
   "settingsPanelsKeysOpenOrCollapse": "abrir ou recolher ·",
   "settingsPanelsKeysOtherRail": "outra barra ·",

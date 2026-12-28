@@ -15,7 +15,7 @@ import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
 import { giveHandedFocusBack, guardFrameFocus } from "../plugins/frames/frameFocus";
-import { placeSidePanels, pluginHost, useContributions } from "../plugins/host";
+import { everyPanel, placeSidePanels, pluginHost, useContributions } from "../plugins/host";
 import { PanelRemoveBar } from "../plugins/PanelRemoveBar";
 import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
@@ -47,6 +47,8 @@ import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
 import { followShellCommands } from "./shellCommands";
 import { foldRails } from "./shellLayout";
+import { SidePlace } from "./side/SidePlace";
+import { closeSide, useQuietStudio } from "./side/sideStore";
 import {
   conversationShown,
   isHeldEntry,
@@ -87,7 +89,10 @@ export function App() {
   // The captain's layout (hidden panels, moved panels) is applied here,
   // over every registered panel, so a change the Firstmate writes lands on
   // the rails the moment the core pushes it (talk-to-personalize Step 1).
-  const rails = placeSidePanels(useContributions(pluginHost.sidePanels), useRailLayout());
+  const contributed = useContributions(pluginHost.sidePanels);
+  const layout = useRailLayout();
+  const quiet = useQuietStudio();
+  const rails = placeSidePanels(contributed, layout);
 
   useEffect(() => {
     markShellPainted();
@@ -157,6 +162,18 @@ export function App() {
           !event.isComposing &&
           !store.recording &&
           !event.composedPath().some(typingTarget);
+        // From inside the side place Escape closes it, words in its message box kept.
+        if (
+          store.view === "home" &&
+          !event.defaultPrevented &&
+          !event.isComposing &&
+          !store.recording &&
+          event.target instanceof Element &&
+          event.target.closest("[data-side-place]")
+        ) {
+          closeSide();
+          return;
+        }
         // Side by side Escape goes back across the columns (docs/keyboard.md,
         // "Side-by-side views"): to the column focus came from, closing the
         // conversation where it stands in place of the list. On the card a
@@ -332,7 +349,9 @@ export function App() {
           pointerEvents: "none",
         }}
       >
-        {!controlOff && <Rail side="left" panels={rails.left} theme={theme} away={away} />}
+        {!controlOff && !quiet && (
+          <Rail side="left" panels={rails.left} theme={theme} away={away} />
+        )}
         <div
           data-stage=""
           tabIndex={-1}
@@ -354,7 +373,12 @@ export function App() {
           {view === "editors" && !controlOff && <EditorsScreen />}
           {view === "work" && !controlOff && <WorkScreen />}
         </div>
-        {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
+        {!controlOff && !quiet && (
+          <Rail side="right" panels={rails.right} theme={theme} away={away} />
+        )}
+        {!controlOff && quiet && start === "no" && (
+          <SidePlace panels={everyPanel(contributed, layout)} theme={theme} away={away} />
+        )}
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}

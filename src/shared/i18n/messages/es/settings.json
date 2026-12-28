@@ -89,6 +89,8 @@
   "settingsAppearanceSizeDescription": "Agranda o reduce el texto y todo lo que lo rodea.",
   "settingsAppearanceSizeDescriptionKey": "Agranda o reduce el texto y todo lo que lo rodea. {key} cambia el mismo tamaño.",
   "settingsAppearanceSizeDescriptionKeys": "Agranda o reduce el texto y todo lo que lo rodea. {larger} y {smaller} cambian el mismo tamaño.",
+  "settingsAppearanceStudioOpen": "Mantener todo abierto en el estudio",
+  "settingsAppearanceStudioOpenDescription": "El cuadro de mensaje y tus últimos mensajes están siempre bajo el tablero, y los paneles a ambos lados. Si está desactivado, se abren a la derecha cuando los pides.",
   "settingsAppearanceTheme": "Tema",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -2013,6 +2015,7 @@
   "settingsPanelsCollapsed": "Contraído",
   "settingsPanelsHidden": "Oculto",
   "settingsPanelsIntro": "Dónde está cada panel en tus barras, en orden.",
+  "settingsPanelsIntroSide": "Estos paneles se abren a la derecha de tu estudio. Desactiva los que no quieras ahí.",
   "settingsPanelsKeysMove": "mover ·",
   "settingsPanelsKeysOpenOrCollapse": "abrir o contraer ·",
   "settingsPanelsKeysOtherRail": "otra barra ·",

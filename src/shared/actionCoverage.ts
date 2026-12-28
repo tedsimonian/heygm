@@ -774,6 +774,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:layout:set": {
+    keepStudioOpen: [
+      "window",
+      "Whether the message box and the panels always stand on the studio or open in its side place; it changes only what the window draws",
+    ],
     newsAsCards: [
       "window",
       "Whether finished news stands as cards on the stage or waits in Finished; it changes only what the window draws first",

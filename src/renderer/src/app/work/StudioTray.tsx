@@ -12,7 +12,6 @@ import { useShellStore } from "../store";
 import { clearFinished, sawFinished } from "./finishedSeen";
 import { openTray, openWork, type TrayKind } from "./studio";
 import { areasOf, type FinishedFacts, sinceOf } from "./studioCount";
-import { useBesideCase } from "./useBesideCase";
 
 /** The most helpers the Working list names one by one; more are counted by area. */
 const NAMED = 6;
@@ -60,8 +59,6 @@ export function StudioTray({
 }) {
   const now = useMinute();
   const box = useRef<HTMLDivElement>(null);
-  const light = useRef<HTMLDivElement>(null);
-  useBesideCase(box, light, tray === "finished");
   const focusCard = useShellStore((s) => s.focusCard);
   const minimizeCard = useShellStore((s) => s.minimizeCard);
   const openRecord = useShellStore((s) => s.openRecord);
@@ -134,7 +131,6 @@ export function StudioTray({
       className="fm-tray-room"
       onPointerDown={(event) => event.target === event.currentTarget && openTray(null)}
     >
-      <div ref={light} className="fm-tray-light" aria-hidden="true" />
       <div ref={box} role="dialog" aria-label={title} className="fm-tray" data-studio-tray={tray}>
         <div className="fm-tray-head">
           <h2>{title}</h2>

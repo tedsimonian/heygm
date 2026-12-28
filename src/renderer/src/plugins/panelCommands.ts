@@ -8,7 +8,9 @@ import {
 } from "@shared/keyboard";
 import { offForFocus } from "@shared/panelProjects";
 import { parseSuggestedKey } from "@shared/plugins/panelCards";
+import { isPanelOff } from "@shared/preferences";
 import { heldProjectFocus, projectFocus } from "../app/projectFocus";
+import { quietStudio } from "../app/side/sideStore";
 import { panelCardEntryId } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { setInstalledKeymap } from "../design/core/installedKeys";
@@ -95,7 +97,11 @@ export function panelCommandRefusal(
   const refused = panelRail.get(found.panel.id).refused[found.command.id];
   if (refused !== undefined) return refused;
   if (found.command.emits !== undefined) return null;
-  if (railStore.isHidden(found.panel.id)) return m.panelCommandHidden({ title: found.panel.title });
+  // In the quiet studio the command opens the panel, unless it is switched off by name.
+  const hidden = quietStudio()
+    ? isPanelOff(railStore.layout(), found.panel.id)
+    : railStore.isHidden(found.panel.id);
+  if (hidden) return m.panelCommandHidden({ title: found.panel.title });
   // Off its rail for the window's project focus (docs/project-focus.md).
   const focus = heldProjectFocus();
   if (focus !== null && offForFocus(railStore.layout(), found.panel.id, focus)) {
