@@ -148,7 +148,7 @@ Already have HeyGM on Windows or Linux? You don't need this page. HeyGM shows an
 
 **Windows** may say "Windows protected your PC". Press **More info**, then **Run anyway**.
 
-**Mac** stops HeyGM the first time. Open HeyGM once, then open **System Settings**, **Privacy & Security**, scroll down and press **Open Anyway**. HeyGM can't update itself on a Mac yet: for each new version, download it here again and replace the old one.
+**Mac** stops HeyGM the first time you open it, and may do so again after each new download. Open HeyGM once, then open **System Settings**, **Privacy & Security**, scroll down and press **Open Anyway**. HeyGM can't update itself on a Mac yet: for each new version, download it here again and replace the old one.
 
 They say this because HeyGM is free and has no paid certificate from Microsoft or Apple yet.
 

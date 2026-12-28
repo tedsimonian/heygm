@@ -81,6 +81,7 @@ macOS lets an app replace itself only when a paid Apple certificate signed it ([
 HeyGM has none, so `packaging/release-identity.json` says `"signed": false`.
 Such a copy still finds new versions, says that a Mac needs a new download, and opens that version's page.
 Games and settings live outside the app, in the person's own data folder.
+Expect macOS to ask for Open Anyway again after each download, because the free signature changes with every build.
 Once there is a certificate, `"signed": true` and a signing step bring the Update button back.
 
 ## If main takes only pull requests
