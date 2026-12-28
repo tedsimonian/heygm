@@ -51,10 +51,14 @@ export function GamePath() {
       <div className="fm-game-scroll">
         <section className="fm-game-page" aria-live="off">
           <WhichGame game={game} />
-          {/* A question or the decisions need the whole width, so the map is a strip there. */}
-          <div className="fm-road" data-strip={!onStep || undefined}>
-            {/* A new map for each shape, so that it only moves when a step ends. */}
-            <RoadMap key={onStep ? "board" : "strip"} game={game} />
+          {/* A question or the decisions need the whole width, so the map is a strip there.
+              Each shape is an element of its own, so that the map only moves when a step ends. */}
+          <div
+            key={onStep ? "board" : "strip"}
+            className="fm-road"
+            data-strip={!onStep || undefined}
+          >
+            <RoadMap game={game} />
             <div className="fm-road-desk">
               {over === "decisions" ? (
                 <>
