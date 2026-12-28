@@ -35,6 +35,30 @@
       "provenance": {
         "origin": "change"
       }
+    },
+    {
+      "id": "refusal-leaves-rewritten-card",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A card's red refusal goes once the card is rewritten",
+      "body": "When a card would not take your press, the red words saying why now go as soon as the card shows something new. Before, they stayed under a finished job that was ready to merge.",
+      "noPicture": "Words that no longer apply stop showing; nothing new is drawn.",
+      "noDocsSite": "The docs site does not describe refusals on a card.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "discard-never-on-merge-key",
+      "kind": "fix",
+      "area": "cards",
+      "title": "The merge key never presses Discard",
+      "body": "While a finished job's merge is held back, its card leaves the merge key unused. Before, Discard moved onto that key.",
+      "noPicture": "Only the key drawn on the button changes.",
+      "noDocsSite": "The keyboard page already says this key presses the recommended choice.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

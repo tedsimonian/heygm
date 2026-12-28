@@ -351,7 +351,15 @@ The main process's own commands, the size keys, are never refused by the page.
 - `focus.card-actions`, Go to the card's buttons, focuses the shown card's default button, or its first that can be pressed; it never presses one.
   It refuses when the shown entry has no buttons (a note, a task's record, a past card), while the card is still being written and while a recording runs.
   Like the reply, both act on the entry shown when they ran, never another one shown since.
-- `cards.choice-1` through `cards.choice-4` press the shown card's footer buttons (`choiceOrder` in `src/renderer/src/cards/footerGroups.ts`). ⌘1 is always the card's default, wherever it is drawn, so a person can learn one key for the recommended step (the captain's ask: "the default should always be cmd+1, and the number should grow from the right to the left"). ⌘2, ⌘3 and ⌘4 take the other buttons from the right edge leftward, quiet actions included; a card with no default starts ⌘1 at its rightmost button.
+- `cards.choice-1` through `cards.choice-4` press the shown card's footer buttons (`choiceOrder` in `src/renderer/src/cards/footerGroups.ts`). ⌘1 is always the card's default,
+  wherever it is drawn,
+  so a person can learn one key for the recommended step (the captain's ask:
+  "the default should always be cmd+1,
+  and the number should grow from the right to the left"). ⌘2,
+  ⌘3 and ⌘4 take the other buttons from the right edge leftward,
+  quiet actions included;
+  a card with no default starts ⌘1 at its rightmost button.
+  A finished job's card whose merge is held back offers Discard and no default, so it leaves ⌘1 free and its buttons start at ⌘2 (`choicePlaces`): the key that merges never lands on Discard.
   On Linux Ctrl takes ⌘'s place.
   A fifth button has no key.
   On a merge card, the key for Discard opens the same inline question as a click, with focus on Cancel.
