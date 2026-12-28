@@ -89,6 +89,7 @@ test("a finished job goes from its place into a case that comes and goes", async
         });
         Object.assign(window, { caseSeen: seen });
       });
+      await page.getByRole("button", { name: m.shellSideTalk(), exact: true }).click();
       const prompt = page.getByLabel("Task prompt");
       await prompt.fill(ASK);
       await prompt.press("Enter");
@@ -109,8 +110,12 @@ test("a finished job goes from its place into a case that comes and goes", async
       expect(seen).toContain(`${count + 1}:shut gone`);
     });
 
+    const chat = page.locator("[data-side-chat]");
+    const panels = page.getByRole("button", { name: m.shellSidePanels(), exact: true });
+    await panels.click();
+    await expect(chat).toBeHidden();
     const list = page.getByRole("dialog", { name: "Finished" });
-    await test.step("the fact under the board lists the job, by key and in the smallest window", async () => {
+    await test.step("the fact under the board lists the job, by key, in the smallest window and beside the chat", async () => {
       const fact = page.locator("[data-studio-facts]").getByRole("button", {
         name: m.shellFactFinished({ count: String(count + 1) }),
       });
@@ -120,6 +125,11 @@ test("a finished job goes from its place into a case that comes and goes", async
       await expect(list).toHaveCount(0);
       await expect(fact).toBeFocused();
       await resizeWindow(app, page, { width: 960, height: 640 });
+      await fact.click();
+      await expect(list.getByText(RAIN)).toBeVisible();
+      await page.keyboard.press("Escape");
+      await panels.click();
+      await expect(chat).toBeVisible();
       await fact.click();
       await expect(list.getByText(RAIN)).toBeVisible();
       await list.getByRole("button", { name: "Clear all" }).click();

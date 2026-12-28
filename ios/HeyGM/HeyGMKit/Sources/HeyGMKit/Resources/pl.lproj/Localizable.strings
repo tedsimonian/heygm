@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Utworzono obraz";
 "activityMadePicture" = "Utworzono obraz: %1$@";
 "activityPanelLinesLabel" = "Wiersze aktywności";
+"activityPanelNothing" = "Jeszcze nic tu nie ma.";
 "activitySearchedWebWith" = "Wyszukano w sieci przez %2$@: „%1$@”";
 "attachCancelled" = "Anulowano: %1$@";
 "automationDaysEveryDay" = "Codziennie";
@@ -2948,7 +2949,6 @@
 "gameGenreTitle" = "Jaka to gra?";
 "gameGenreWhy" = "Wystarczy najbliższa odpowiedź.";
 "gameGoOn" = "Przejdź do: %1$@";
-"gameGoOnWith" = "Wróć do gry %1$@: %2$@";
 "gameHelpersBusy" = "Twoi pomocnicy pracują";
 "gameHelpersBusyWhy" = "Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.";
 "gameHoursFew" = "1 do 3 godzin";
@@ -3017,6 +3017,7 @@
 "gameMemorySuggest" = "Podpowiadaj Twoje wcześniejsze wybory";
 "gameMemoryTitle" = "Co pamiętam dla Twoich następnych gier";
 "gameMemoryUnreadable" = "Nie udało się odczytać tego, co pamiętam o Twoich grach, więc nic nie zostało zmienione.";
+"gameMenu" = "%1$@: więcej";
 "gameMine" = "Moje gry";
 "gameMultiplayerNote" = "Granie z innymi przez internet jest dużo trudniejsze do zbudowania. Na pierwszą grę wybierz jednego gracza albo jeden ekran.";
 "gameMyPick" = "Moja propozycja";
@@ -3162,6 +3163,7 @@
 "gameReleasedSay" = "Moja gra już wyszła";
 "gameReleasedTitle" = "Czy twoja gra już wyszła?";
 "gameReleasedWhy" = "Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.";
+"gameResume" = "Wznów %1$@";
 "gameRetryHint" = "List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.";
 "gameRetryTitle" = "Co się dzieje, gdy graczowi się nie uda?";
 "gameRetryWhy" = "I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.";
@@ -3204,6 +3206,7 @@
 "gameSpeaksPick" = "Wybierz";
 "gameSpeaksTitle" = "W jakich językach ma być twoja gra?";
 "gameSpeaksWhy" = "Możesz zacząć od jednego. Trzymam wszystkie teksty w jednym miejscu, więc kolejne języki łatwo dodać później.";
+"gameStartAnother" = "Zacznij kolejną grę";
 "gameStartEmpty" = "Wpisz tu swój pomysł albo naciśnij mikrofon.";
 "gameStartFailed" = "Nie udało się zacząć tej gry. Spróbuj ponownie.";
 "gameStartHint" = "Ćma, która nocą nosi listy…";
@@ -6787,6 +6790,8 @@
 "settingsAppearanceSizeDescription" = "Powiększ lub pomniejsz tekst i wszystko wokół niego.";
 "settingsAppearanceSizeDescriptionKey" = "Powiększ lub pomniejsz tekst i wszystko wokół niego. Skrót %1$@ zmienia ten sam rozmiar.";
 "settingsAppearanceSizeDescriptionKeys" = "Powiększ lub pomniejsz tekst i wszystko wokół niego. Skróty %1$@ i %2$@ zmieniają ten sam rozmiar.";
+"settingsAppearanceStudioOpen" = "Zostaw w studiu wszystko otwarte";
+"settingsAppearanceStudioOpenDescription" = "Pole wiadomości i ostatnie wiadomości są zawsze pod planszą, a panele po obu stronach. Po wyłączeniu otwierają się po prawej, gdy o nie poprosisz.";
 "settingsAppearanceTheme" = "Motyw";
 "settingsAppearanceThemeDark" = "Ciemny";
 "settingsAppearanceThemeFewer" = "Pokaż mniej motywów";
@@ -8415,6 +8420,7 @@
 "settingsPanelsCollapsed" = "Zwinięty";
 "settingsPanelsHidden" = "Ukryty";
 "settingsPanelsIntro" = "Miejsce każdego panelu na twoich paskach bocznych, po kolei.";
+"settingsPanelsIntroSide" = "Te panele otwierają się po prawej stronie studia. Wyłącz te, których tam nie chcesz.";
 "settingsPanelsKeysMove" = "przenieś ·";
 "settingsPanelsKeysOpenOrCollapse" = "otwórz lub zwiń ·";
 "settingsPanelsKeysOtherRail" = "drugi pasek boczny ·";
@@ -10168,6 +10174,27 @@
 "shellSettingSearchGroup" = "Ustawienia";
 "shellSettingSearchHint" = "Strzałki wybierają · Enter otwiera · Escape cofa";
 "shellSettingSearchLabel" = "Szukaj w ustawieniach";
+"shellSideChat" = "Czat";
+"shellSideClose" = "Zamknij panele";
+"shellSideEmpty" = "%1$@: jeszcze nic tu nie ma.";
+"shellSideGmAnswered" = "Odpowiedź czeka";
+"shellSideGmReading" = "Czyta twoją wiadomość";
+"shellSideGmWorking" = "Pracuje";
+"shellSideGmWriting" = "Odpisuje";
+"shellSideMore" = "Więcej";
+"shellSideMoreLabel" = "Więcej paneli";
+"shellSidePanels" = "Panele";
+"shellSideShowOne" = "Pokaż jeden";
+"shellSideShowTwo" = "Pokaż dwa";
+"shellSideStartAsk" = "Zadaj pytanie";
+"shellSideStartAskDraft" = "Jak mogę";
+"shellSideStartBroken" = "Coś nie działa";
+"shellSideStartBrokenDraft" = "To nie działa:";
+"shellSideStartChange" = "Zmień coś";
+"shellSideStartChangeDraft" = "Zmień, proszę,";
+"shellSideStartIdea" = "Mam nowy pomysł";
+"shellSideStartIdeaDraft" = "Mój pomysł:";
+"shellSideTalk" = "Porozmawiaj z GM";
 "shellTopBarBack" = "Wstecz";
 "shellTopBarCloseWindow" = "Zamknij okno";
 "shellTopBarMaximize" = "Maksymalizuj";

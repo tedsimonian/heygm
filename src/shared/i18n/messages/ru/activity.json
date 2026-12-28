@@ -2,5 +2,6 @@
   "activityMadeAPicture": "Создал изображение",
   "activityMadePicture": "Создал изображение: {path}",
   "activityPanelLinesLabel": "Строки активности",
+  "activityPanelNothing": "Здесь пока пусто.",
   "activitySearchedWebWith": "Искал в интернете с помощью {source}: «{query}»"
 }

@@ -26,6 +26,7 @@ import { motionToken } from "../design/motion";
 import { RAIL_CONTENTS_SELECTOR } from "../plugins/railRoom";
 import { useCardUp } from "./LastTurn";
 import { useProjectFocus } from "./projectFocus";
+import { GmSays } from "./side/GmSays";
 import { STAGE_LIFT_EASE, STAGE_TOP } from "./stage/entryView";
 import { cardPresses, clearedByPress } from "./stageCleared";
 import { useShellStore } from "./store";
@@ -50,7 +51,9 @@ function crewSummaryRoom(): SummaryRoom {
         (selector) => box(selector)?.top ?? window.innerHeight,
       ),
     ),
-    avoid: [...document.querySelectorAll(RAIL_CONTENTS_SELECTOR)].map((panel) => {
+    avoid: [
+      ...document.querySelectorAll(`${RAIL_CONTENTS_SELECTOR}, [data-side-place="open"]`),
+    ].map((panel) => {
       const { left, top, right, bottom } = panel.getBoundingClientRect();
       return { left, top, right, bottom };
     }),
@@ -334,6 +337,7 @@ export const HomeMate = memo(function HomeMate() {
             submitSignal={submitted}
             near={near}
           />
+          <GmSays />
         </CrewStage>
       </div>
       <div ref={setViewHost} style={{ display: "contents" }} />

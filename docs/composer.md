@@ -131,6 +131,11 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 
 ## The last turn
 
+This section describes the studio that keeps everything open (`docs/renderer.md`,
+"The side place");
+in the quiet studio the chat holds these rounds whole,
+and the GM's few words stand in for the strip.
+
 The captain's last two rounds, a message with the first mate's reply kept beside it or an answer to a card, sit just above the input, and nothing else does (FI3-1089's plan, the captain's Approve and build: "Working…"; INF-2483's plan, the captain's Approve and build: "turn the mark to orange and spin it"; drawn as INF-1770's Chat layout, the captain's Approve and build: "allow last two rounds of messages instead of one round, with the older one fading a bit", "'working' should not block the user from seeing the last message if there is one" and "looks a bit more like chat for familarity").
 They replace the activity line that used to pass there; the Activity panel keeps every line.
 A round is one thing the captain did and what came back: a message and the reply line kept beside it, or a card round (below).
