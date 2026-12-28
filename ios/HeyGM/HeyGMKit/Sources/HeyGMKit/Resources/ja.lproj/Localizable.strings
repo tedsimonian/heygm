@@ -10286,9 +10286,9 @@
 "storyKeepWhyExample" = "「王は死んだ。」を残します。あとでヘルパーが「王が門であなたを迎える。」と書きます。";
 "storyKeepWhyThen" = "「矛盾を探す」が両方を見せ、あなたが選びます。ヘルパーも始める前にこれを読みます。";
 "storyKeepWords" = "変えてはいけないこと";
-"storyKeyHasPage" = "線: ページあり";
+"storyKeyHasPage" = "点線: ページあり";
 "storyKeyNoPage" = "破線: ページなし";
-"storyKeyTypo" = "点線: 打ち間違いかも";
+"storyKeyTypo" = "二重線: 打ち間違いかも";
 "storyKindCast" = "作られる人々";
 "storyKindCharacter" = "キャラクター";
 "storyKindGroup" = "グループ";

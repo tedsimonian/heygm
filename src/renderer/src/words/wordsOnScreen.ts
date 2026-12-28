@@ -111,8 +111,11 @@ export function underlineWords(): () => void {
     });
   };
   const onClick = (event: MouseEvent) => {
-    // A press on the GM's line opens the conversation, which says the word too.
-    if (event.target instanceof Element && event.target.closest(READ_ANYWAY)) return;
+    // A press on the GM's line opens the conversation, which says the word too: no card, not even one on its way.
+    if (event.target instanceof Element && event.target.closest(READ_ANYWAY)) {
+      point(null, false);
+      return;
+    }
     const hit = wordAt(event.clientX, event.clientY);
     if (hit && document.getSelection()?.isCollapsed !== false) point(hit, true);
   };

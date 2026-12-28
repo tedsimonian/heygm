@@ -10286,9 +10286,9 @@
 "storyKeepWhyExample" = "You keep “The king is dead.” Later a helper writes “The king greets you at the gate.”";
 "storyKeepWhyThen" = "“Look for clashes” shows you both, and you choose. Helpers also read these lines before they start.";
 "storyKeepWords" = "Something that must stay true";
-"storyKeyHasPage" = "Line: has a page";
+"storyKeyHasPage" = "Dots: has a page";
 "storyKeyNoPage" = "Dashes: no page yet";
-"storyKeyTypo" = "Dots: maybe a typo";
+"storyKeyTypo" = "Two lines: maybe a typo";
 "storyKindCast" = "Made-up people";
 "storyKindCharacter" = "Character";
 "storyKindGroup" = "Group";

@@ -151,6 +151,7 @@ describe("the counts split by each row's mark (INF-9261)", () => {
         placeOf: () => "code",
         stepsOf: () => 0,
         checks: () => false,
+        runsOn: () => ({ model: "Opus 5.6", think: 3 }),
       });
       table.arrange(model.update(0, true), [], 0, true);
       for (const task of board) {

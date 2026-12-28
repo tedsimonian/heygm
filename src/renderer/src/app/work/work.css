@@ -85,6 +85,25 @@ body:has([data-game-go-on]) .fm-tray-room {
   color: var(--fg-1);
   animation: fm-tray-rise var(--dur-arrive) var(--ease-out);
 }
+/* Finished lies beside the board's open case, which stays lit (useBesideCase.ts). */
+.fm-tray-light {
+  display: none;
+}
+.fm-tray-room[data-beside] {
+  overflow: hidden;
+  background: none;
+}
+.fm-tray-room[data-beside] .fm-tray-light {
+  display: block;
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--bg-0) 72%, transparent);
+  pointer-events: none;
+}
+.fm-tray-room[data-beside] .fm-tray {
+  position: absolute;
+  width: min(420px, 100% - 24px);
+}
 .fm-tray-head {
   display: flex;
   align-items: center;

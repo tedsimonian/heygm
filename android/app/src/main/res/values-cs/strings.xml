@@ -12281,9 +12281,9 @@
     <string name="storyKeepWhyExample">Ponecháte „Král je mrtvý.“ Později pomocník napíše: „Král vás vítá u brány.“</string>
     <string name="storyKeepWhyThen">„Hledat rozpory“ vám ukáže obojí a vy si vyberete. Pomocníci si tyto věty také čtou, než začnou.</string>
     <string name="storyKeepWords">Něco, co musí zůstat pravda</string>
-    <string name="storyKeyHasPage">Čára: má stránku</string>
+    <string name="storyKeyHasPage">Tečky: má stránku</string>
     <string name="storyKeyNoPage">Čárky: zatím bez stránky</string>
-    <string name="storyKeyTypo">Tečky: možná překlep</string>
+    <string name="storyKeyTypo">Dvě čáry: možná překlep</string>
     <string name="storyKindCast">Vymyšlení lidé</string>
     <string name="storyKindCharacter">Postava</string>
     <string name="storyKindGroup">Skupina</string>

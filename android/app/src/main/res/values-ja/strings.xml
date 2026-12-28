@@ -11285,9 +11285,9 @@
     <string name="storyKeepWhyExample">「王は死んだ。」を残します。あとでヘルパーが「王が門であなたを迎える。」と書きます。</string>
     <string name="storyKeepWhyThen">「矛盾を探す」が両方を見せ、あなたが選びます。ヘルパーも始める前にこれを読みます。</string>
     <string name="storyKeepWords">変えてはいけないこと</string>
-    <string name="storyKeyHasPage">線: ページあり</string>
+    <string name="storyKeyHasPage">点線: ページあり</string>
     <string name="storyKeyNoPage">破線: ページなし</string>
-    <string name="storyKeyTypo">点線: 打ち間違いかも</string>
+    <string name="storyKeyTypo">二重線: 打ち間違いかも</string>
     <string name="storyKindCast">作られる人々</string>
     <string name="storyKindCharacter">キャラクター</string>
     <string name="storyKindGroup">グループ</string>
