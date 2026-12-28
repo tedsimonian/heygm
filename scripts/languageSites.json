@@ -1499,30 +1499,14 @@
           "en-XA settings/accounts"
         ],
         "issues": [
-          "fm-connect-chip-note text: API key",
+          "b text: Claude",
+          "b text: Codex",
+          "b text: Copilot",
+          "b text: Grok",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
           "fm-tab-strip vertical overflow",
-          "fm-tab-strip-words text: This computer",
-          "span text: Amazon Bedrock",
-          "span text: Antigravity",
-          "span text: Claude",
-          "span text: Codex",
-          "span text: Copilot",
-          "span text: Grok",
-          "span text: Kimi Code",
-          "span text: OpenCode Go",
-          "span text: OpenRouter"
-        ]
-      },
-      {
-        "on": [
-          "en-XA settings/accounts"
-        ],
-        "platform": "linux",
-        "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "fm-connect-chip-note text: install Antigravity CLI first"
+          "fm-tab-strip-words text: This computer"
         ]
       }
     ]

@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Behavior",
-  "riskBehaviorHigh": "changes what happens by default",
+  "riskBehaviorHigh": "takes something away, or changes what nobody asked to change",
   "riskBehaviorLow": "nothing, or a defect corrected",
-  "riskBehaviorMedium": "adds something a person opts into",
+  "riskBehaviorMedium": "adds or changes something, as asked",
   "riskBlast": "Blast radius",
   "riskBlastHigh": "wide: shared code or many areas",
   "riskBlastLow": "narrow: one area",
@@ -27,7 +27,7 @@
   "riskSensitivityLow": "none",
   "riskSensitivityMedium": "saved data or settings",
   "riskUndo": "Undo",
-  "riskUndoHigh": "hard: data rewritten, released or sent outside",
+  "riskUndoHigh": "hard: data deleted or rewritten, released or sent outside",
   "riskUndoLow": "revert and done",
   "riskUndoMedium": "needs a step: saved data or settings moved"
 }

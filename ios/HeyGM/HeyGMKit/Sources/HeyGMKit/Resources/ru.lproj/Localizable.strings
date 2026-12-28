@@ -3940,7 +3940,7 @@
 "mergeButtonNotNow" = "Не сейчас";
 "mergeButtonOnceApproved" = "Слить после одобрения";
 "mergeButtonPullRequest" = "Слить пул-реквест";
-"mergeButtonReviewCarefully" = "Провести тщательное ревью";
+"mergeButtonReviewCarefully" = "Сначала ревью";
 "mergeButtonSendForReview" = "Отправить на ревью";
 "mergeButtonSkippingRules" = "Слить в обход правил";
 "mergeButtonWhenChecksPass" = "Слить, когда проверки пройдут";
@@ -3984,6 +3984,7 @@
 "mergeRecheckUnsure" = "%1$@, и при повторном прочтении для этой версии модель принятия решений не смогла определить, применимо ли какое-либо указание к этому слиянию";
 "mergeRecheckWords" = "изменились ваши слова о задаче";
 "mergeRefusedCommitted" = "После появления этой карточки в ветке этой задачи появился более новый коммит, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточка покажет его.";
+"mergeRefusedCostLimit" = "Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.";
 "mergeRefusedEarlier" = "Эту карточку показала более ранняя версия HeyGM, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточку покажут ещё раз.";
 "mergeRefusedUnpushed" = "В ветке этой задачи есть более новые коммиты, которые не были отправлены, поэтому я не выполнил слияние. Помощник должен отправить их и снова показать карточку.";
 "mergeRepairValidationEarlier" = "Предыдущая проверка: %1$@";
@@ -5899,6 +5900,8 @@
 "recordNoteCrewWhyTaskCancelled" = "задача была отменена раньше";
 "recordNoteCrewWhyTaskFailed" = "задача раньше завершилась сбоем";
 "recordNoteCrewWhyTaskGone" = "задачи больше нет";
+"recordNoteHighRiskReviewStarted" = "высокий риск, поэтому приложение начало ревью %2$@ версии %1$@, прежде чем просить вас о слиянии";
+"recordNoteHighRiskReviewUndone" = "высокий риск, но приложение не смогло начать ревью: %1$@";
 "recordNoteHostBrowserControlReturned" = "вы вернули управление его браузером";
 "recordNoteHostBrowserControlTaken" = "вы взяли на себя управление его браузером";
 "recordNoteHostBrowserDownloaded" = "его браузер скачал %1$@ с сайта %2$@";
@@ -6275,7 +6278,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Сначала покажите страницу браузера, которой вы управляете";
 "refuseShowABrowserWithControlAvailableFirst" = "Сначала покажите браузер, которым можно управлять";
 "refuseShowACardBesideABrowserPageFirst" = "Сначала покажите карточку рядом со страницей браузера";
-"refuseShowACardWithAModelMenu" = "Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния";
+"refuseShowACardWithAModelMenu" = "Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния";
 "refuseShowAStartedTaskThatCanMove" = "Сначала покажите запущенную задачу, которую можно перенести на другой компьютер";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Сначала покажите сведения запущенной задачи, которая может сменить модель";
 "refuseShowAStartedTasksRecordFirst" = "Сначала покажите журнал запущенной задачи";
@@ -6468,9 +6471,9 @@
 "resetScreenKept" = "Ничего не сброшено.";
 "restartNotCarriedOn" = "Работа не продолжилась после повторного открытия приложения. %1$@";
 "riskBehavior" = "Поведение";
-"riskBehaviorHigh" = "меняет то, что происходит по умолчанию";
+"riskBehaviorHigh" = "убирает что-то или меняет то, что никто не просил менять";
 "riskBehaviorLow" = "ничего, или исправлен дефект";
-"riskBehaviorMedium" = "добавляет то, что человек включает сам";
+"riskBehaviorMedium" = "добавляет или меняет что-то, как просили";
 "riskBlast" = "Охват";
 "riskBlastHigh" = "широкий: общий код или много областей";
 "riskBlastLow" = "узкий: одна область";
@@ -6495,7 +6498,7 @@
 "riskSensitivityLow" = "нет";
 "riskSensitivityMedium" = "сохранённые данные или настройки";
 "riskUndo" = "Отмена";
-"riskUndoHigh" = "сложно: данные перезаписаны, выпущены в релизе или отправлены наружу";
+"riskUndoHigh" = "сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу";
 "riskUndoLow" = "откатить, и готово";
 "riskUndoMedium" = "нужен шаг: перенос сохранённых данных или настроек";
 "secretsAllowAlways" = "Разрешать всегда";

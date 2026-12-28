@@ -8,7 +8,7 @@ description: What a Careful change takes before its push, pull request and merge
 A Careful change is reviewed before it is published, and its live proof runs once, after the code review passes.
 Record the scenarios before your first edit (Live validation below), then build with quick checks: each fix runs one focused check of what it changed, and nothing is proved live yet.
 When your work is done, commit it on your branch, report under the five headings, and do not push, open a pull request or show a merge card yet.
-The app starts a review by itself only when the user presses Review carefully on your merge card, and then tells you that review's key and version, or why it could not start one, which the GM also hears. Otherwise, while no review is open, that report, naming no check-back, asks the GM with needs_firstmate to start the review of your committed version, naming it.
+The app starts a review by itself only when the user presses Review first on your merge card, and then tells you that review's key and version, or why it could not start one, which the GM also hears. Otherwise, while no review is open, that report, naming no check-back, asks the GM with needs_firstmate to start the review of your committed version, naming it.
 An independent reviewer judges the code and the scenario list; the host delivers auto-fix findings directly and the GM handles decisions, and each fix lands as a local commit with one focused check and no new proof record.
 A check the project requires before a push, such as its gate and your edited tests' repeated rounds, is a push condition, not part of the code review: start it beside the review at each version you commit, stopping the run of the version a new commit replaces first, never wait for its result before asking for a review or reporting a fix, and say in each report whether it is still running, passed or failed at that version. The reviewer clears the code without it and names it owed; the round whose pass hands the change to its delivery - the read that accepts its live proof, or a review with no scenarios recorded - confirms it passed at that exact version and holds the change with a finding when it did not.
 The project's instructions, a check that asks for a person and the user's words come before every review handoff, fix, reread and proof run: when one says to pause or ask, go no further and report with {{tool:report}}'s stop naming it and what starts it again; your change then waits in the backlog, and nothing returns to review until a recorded start.
@@ -33,9 +33,12 @@ A new scope, a different target, a requested review or a required current-versio
 
 Careful means an independent review before the merge.
 Commit any remaining work on your branch and report under the five headings without pushing.
-When the user pressed Review carefully on your merge card, the app starts the review and tells you its key and version, or why none started, which the GM also hears: ask the GM for no review after that press. Otherwise ask the GM with needs_firstmate, in a report naming no check-back, to start the review of your committed version.
+When the user pressed Review first on your merge card, the app starts the review and tells you its key and version, or why none started, which the GM also hears: ask the GM for no review after that press. Otherwise ask the GM with needs_firstmate, in a report naming no check-back, to start the review of your committed version.
+After that press, the review is all the user asked for: record no validation plan and run no live proof, unless the user or a finding asks for one or this task's record already holds scenarios. Its pass is enough for the merge card.
+A change the app holds for its high risk, or one the GM or the user raised to Careful in words, still proves itself live once after the pass.
 A pull request already open stays as it is until the review passes: no push and no new story.
-When the host delivers a pass on the version already pushed, call {{tool:show_merge_card}} again as soon as its checks read passed.
+When the host delivers a pass and the change lands on this computer, call {{tool:show_merge_card}} again at once.
+When it delivers a pass on the version already pushed, call {{tool:show_merge_card}} again as soon as its checks read passed.
 After fixes, push once to the same pull request after the pass, and call {{tool:show_merge_card}} when the fresh checks pass.
 
 ## Live validation

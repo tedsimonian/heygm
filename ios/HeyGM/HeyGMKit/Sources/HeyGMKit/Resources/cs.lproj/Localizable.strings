@@ -3940,7 +3940,7 @@
 "mergeButtonNotNow" = "Teď ne";
 "mergeButtonOnceApproved" = "Sloučit po schválení";
 "mergeButtonPullRequest" = "Sloučit pull request";
-"mergeButtonReviewCarefully" = "Pečlivě posoudit";
+"mergeButtonReviewCarefully" = "Nejdřív zkontrolovat";
 "mergeButtonSendForReview" = "Odeslat k posouzení";
 "mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
@@ -3984,6 +3984,7 @@
 "mergeRecheckUnsure" = "%1$@ a po novém přečtení v této verzi model pro rozhodování nedokázal určit, zda se na toto sloučení vztahuje některá zásada";
 "mergeRecheckWords" = "změnila se vaše slova k úkolu";
 "mergeRefusedCommitted" = "Po zobrazení této karty vznikl ve větvi tohoto úkolu novější commit, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až ho karta zobrazí.";
+"mergeRefusedCostLimit" = "Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.";
 "mergeRefusedEarlier" = "Tuto kartu zobrazila starší verze aplikace HeyGM, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až se karta zobrazí znovu.";
 "mergeRefusedUnpushed" = "Větev tohoto úkolu má novější commity, které nebyly pushnuty, takže jsem sloučení neprovedl. Pomocník je musí pushnout a kartu zobrazit znovu.";
 "mergeRepairValidationEarlier" = "Dřívější důkaz: %1$@";
@@ -5899,6 +5900,8 @@
 "recordNoteCrewWhyTaskCancelled" = "úkol byl nejdřív zrušen";
 "recordNoteCrewWhyTaskFailed" = "úkol nejdřív selhal";
 "recordNoteCrewWhyTaskGone" = "úkol už neexistuje";
+"recordNoteHighRiskReviewStarted" = "změna má vysoké riziko, proto aplikace spustila kontrolu %2$@ verze %1$@, než vás požádá o sloučení";
+"recordNoteHighRiskReviewUndone" = "změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: %1$@";
 "recordNoteHostBrowserControlReturned" = "ovládání jeho prohlížeče bylo vámi vráceno";
 "recordNoteHostBrowserControlTaken" = "ovládání jeho prohlížeče bylo vámi převzato";
 "recordNoteHostBrowserDownloaded" = "jeho prohlížeč stáhl %1$@ z webu %2$@";
@@ -6275,7 +6278,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Nejdřív zobrazte stránku prohlížeče, kterou ovládáte";
 "refuseShowABrowserWithControlAvailableFirst" = "Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít";
 "refuseShowACardBesideABrowserPageFirst" = "Nejdřív zobrazte kartu vedle stránky prohlížeče";
-"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení";
+"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení";
 "refuseShowAStartedTaskThatCanMove" = "Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model";
 "refuseShowAStartedTasksRecordFirst" = "Nejdřív zobrazte záznam spuštěného úkolu";
@@ -6468,9 +6471,9 @@
 "resetScreenKept" = "Nic se neresetovalo.";
 "restartNotCarriedOn" = "Po opětovném otevření aplikace práce nepokračuje. %1$@";
 "riskBehavior" = "Chování";
-"riskBehaviorHigh" = "mění výchozí chování";
+"riskBehaviorHigh" = "něco odebírá nebo mění to, co nikdo měnit nechtěl";
 "riskBehaviorLow" = "nic, nebo oprava chyby";
-"riskBehaviorMedium" = "přidává něco, co si člověk sám zapne";
+"riskBehaviorMedium" = "přidává nebo mění něco podle zadání";
 "riskBlast" = "Dosah";
 "riskBlastHigh" = "široký: sdílený kód nebo mnoho oblastí";
 "riskBlastLow" = "úzký: jedna oblast";
@@ -6495,7 +6498,7 @@
 "riskSensitivityLow" = "žádná";
 "riskSensitivityMedium" = "uložená data nebo nastavení";
 "riskUndo" = "Vrácení";
-"riskUndoHigh" = "obtížné: data přepsána, vydána nebo odeslána ven";
+"riskUndoHigh" = "obtížné: data smazána nebo přepsána, vydána nebo odeslána ven";
 "riskUndoLow" = "stačí vrátit a hotovo";
 "riskUndoMedium" = "vyžaduje krok: přesunutá uložená data nebo nastavení";
 "secretsAllowAlways" = "Vždy povolit";

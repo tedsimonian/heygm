@@ -4603,7 +4603,7 @@
     <string name="mergeButtonNotNow">Pas maintenant</string>
     <string name="mergeButtonOnceApproved">Fusionner une fois approuvée</string>
     <string name="mergeButtonPullRequest">Fusionner la demande de tirage</string>
-    <string name="mergeButtonReviewCarefully">Revoir minutieusement</string>
+    <string name="mergeButtonReviewCarefully">Revoir d’abord</string>
     <string name="mergeButtonSendForReview">Envoyer en revue</string>
     <string name="mergeButtonSkippingRules">Fusionner en ignorant les règles</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
@@ -4647,6 +4647,7 @@
     <string name="mergeRecheckUnsure">%1$s, et à la relecture de cette version, le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion</string>
     <string name="mergeRecheckWords">vos mots sur la tâche ont changé</string>
     <string name="mergeRefusedCommitted">Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte l’affiche.</string>
+    <string name="mergeRefusedCostLimit">Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.</string>
     <string name="mergeRefusedEarlier">Une version antérieure d’HeyGM a affiché cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte est affichée à nouveau.</string>
     <string name="mergeRefusedUnpushed">La branche de cette tâche a des commits plus récents qui n’ont pas été poussés, donc je n’ai pas fusionné. L’assistant doit les pousser et afficher à nouveau la carte.</string>
     <string name="mergeRepairValidationEarlier">Preuve antérieure : %1$s</string>
@@ -6972,6 +6973,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">la tâche a été annulée entre-temps</string>
     <string name="recordNoteCrewWhyTaskFailed">la tâche a échoué entre-temps</string>
     <string name="recordNoteCrewWhyTaskGone">la tâche n’existe plus</string>
+    <string name="recordNoteHighRiskReviewStarted">risque élevé : l’application a lancé la revue %2$s de la version %1$s avant de vous demander de fusionner</string>
+    <string name="recordNoteHighRiskReviewUndone">risque élevé, mais l’application n’a pas pu lancer sa revue : %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">vous avez rendu le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserControlTaken">vous avez pris le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserDownloaded">son navigateur a téléchargé %1$s depuis %2$s</string>
@@ -7448,7 +7451,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Affichez d’abord une page de navigateur dont vous avez le contrôle</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Affichez d’abord un navigateur dont le contrôle est disponible</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Affichez d’abord une carte à côté d’une page de navigateur</string>
-    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion</string>
+    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion</string>
     <string name="refuseShowAStartedTaskThatCanMove">Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle</string>
     <string name="refuseShowAStartedTasksRecordFirst">Affichez d’abord la fiche d’une tâche démarrée</string>
@@ -7656,9 +7659,9 @@
     <string name="resetScreenKept">Rien n’a été réinitialisé.</string>
     <string name="restartNotCarriedOn">N’a pas repris après la réouverture de l’app. %1$s</string>
     <string name="riskBehavior">Comportement</string>
-    <string name="riskBehaviorHigh">change ce qui se passe par défaut</string>
+    <string name="riskBehaviorHigh">retire quelque chose, ou modifie ce que personne n’a demandé de modifier</string>
     <string name="riskBehaviorLow">aucun, ou un défaut corrigé</string>
-    <string name="riskBehaviorMedium">ajoute quelque chose qu’on choisit d’activer</string>
+    <string name="riskBehaviorMedium">ajoute ou modifie quelque chose, comme demandé</string>
     <string name="riskBlast">Étendue des effets</string>
     <string name="riskBlastHigh">large : code partagé ou nombreuses zones</string>
     <string name="riskBlastLow">restreinte : une seule zone</string>
@@ -7683,7 +7686,7 @@
     <string name="riskSensitivityLow">aucune</string>
     <string name="riskSensitivityMedium">données ou réglages enregistrés</string>
     <string name="riskUndo">Annulation</string>
-    <string name="riskUndoHigh">difficile : données réécrites, publiées ou envoyées à l’extérieur</string>
+    <string name="riskUndoHigh">difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur</string>
     <string name="riskUndoLow">un retour en arrière suffit</string>
     <string name="riskUndoMedium">demande une étape : données ou réglages enregistrés déplacés</string>
     <string name="secretsAllowAlways">Toujours autoriser</string>

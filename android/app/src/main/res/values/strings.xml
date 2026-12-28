@@ -4471,7 +4471,7 @@
     <string name="mergeButtonNotNow">Not now</string>
     <string name="mergeButtonOnceApproved">Merge once approved</string>
     <string name="mergeButtonPullRequest">Merge the pull request</string>
-    <string name="mergeButtonReviewCarefully">Review carefully</string>
+    <string name="mergeButtonReviewCarefully">Review first</string>
     <string name="mergeButtonSendForReview">Send for review</string>
     <string name="mergeButtonSkippingRules">Merge, skipping the rules</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
@@ -4515,6 +4515,7 @@
     <string name="mergeRecheckUnsure">%1$s, and read again at this version, the decision model could not tell whether a direction covers this merge</string>
     <string name="mergeRecheckWords">your words on the task changed</string>
     <string name="mergeRefusedCommitted">A newer commit was made on this task\'s branch after this card went up, so I did not merge. Merge returns when the card shows it.</string>
+    <string name="mergeRefusedCostLimit">Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.</string>
     <string name="mergeRefusedEarlier">An earlier version of HeyGM showed this card, so I did not merge. Merge returns when the card is shown again.</string>
     <string name="mergeRefusedUnpushed">This task\'s branch has newer commits that were not pushed, so I did not merge. The helper must push them and show the card again.</string>
     <string name="mergeRepairValidationEarlier">Earlier proof: %1$s</string>
@@ -6758,6 +6759,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">the task cancelled first</string>
     <string name="recordNoteCrewWhyTaskFailed">the task failed first</string>
     <string name="recordNoteCrewWhyTaskGone">the task is gone</string>
+    <string name="recordNoteHighRiskReviewStarted">rated high risk, so the app started review %2$s of version %1$s before asking you to merge</string>
+    <string name="recordNoteHighRiskReviewUndone">rated high risk, but the app could not start its review: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">you returned control of its browser</string>
     <string name="recordNoteHostBrowserControlTaken">you took control of its browser</string>
     <string name="recordNoteHostBrowserDownloaded">its browser downloaded %1$s from %2$s</string>
@@ -7214,7 +7217,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Show a browser page you have control of first</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Show a browser with control available first</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Show a card beside a browser page first</string>
-    <string name="refuseShowACardWithAModelMenu">Show a plan card\'s Critique or a merge card\'s Review carefully first</string>
+    <string name="refuseShowACardWithAModelMenu">Show a plan card\'s Critique or a merge card\'s Review first button first</string>
     <string name="refuseShowAStartedTaskThatCanMove">Show a started task that can move to another computer first</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Show the Info of a started task that can switch its model first</string>
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>
@@ -7419,9 +7422,9 @@
     <string name="resetScreenKept">Nothing was reset.</string>
     <string name="restartNotCarriedOn">Has not carried on after the app reopened. %1$s</string>
     <string name="riskBehavior">Behavior</string>
-    <string name="riskBehaviorHigh">changes what happens by default</string>
+    <string name="riskBehaviorHigh">takes something away, or changes what nobody asked to change</string>
     <string name="riskBehaviorLow">nothing, or a defect corrected</string>
-    <string name="riskBehaviorMedium">adds something a person opts into</string>
+    <string name="riskBehaviorMedium">adds or changes something, as asked</string>
     <string name="riskBlast">Blast radius</string>
     <string name="riskBlastHigh">wide: shared code or many areas</string>
     <string name="riskBlastLow">narrow: one area</string>
@@ -7446,7 +7449,7 @@
     <string name="riskSensitivityLow">none</string>
     <string name="riskSensitivityMedium">saved data or settings</string>
     <string name="riskUndo">Undo</string>
-    <string name="riskUndoHigh">hard: data rewritten, released or sent outside</string>
+    <string name="riskUndoHigh">hard: data deleted or rewritten, released or sent outside</string>
     <string name="riskUndoLow">revert and done</string>
     <string name="riskUndoMedium">needs a step: saved data or settings moved</string>
     <string name="secretsAllowAlways">Always allow</string>

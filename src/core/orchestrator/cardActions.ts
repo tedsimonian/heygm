@@ -87,6 +87,7 @@ export class CardChoiceUnavailableError extends Error {
       | "action-changed"
       | "merge-behind"
       | "merge-redrawn"
+      | "cost-limit"
       | "nothing-ticked"
       | "click-only" = "not-ready",
     behind?: MergeBehind,
@@ -94,20 +95,22 @@ export class CardChoiceUnavailableError extends Error {
     super(
       reason === "merge-behind"
         ? mergeBehindRefusal(behind)
-        : reason === "merge-redrawn"
-          ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
-          : reason === "click-only"
-            ? // i18n-exempt: served only to a call's voice, which says it in its own words
-              "This choice stays the user's own click on the screen, even after a spoken yes."
-            : reason === "nothing-ticked"
-              ? "Tick at least one check to accept it, or choose another option."
-              : reason === "action-changed"
-                ? "This action changed or still waits for other work. Read its current card before confirming."
-                : reason === "undeclared"
-                  ? "This choice is not offered on this card. Choose one of its available options."
-                  : reason === "task-closed"
-                    ? "This choice is not available. Its task is no longer open."
-                    : "This choice is not ready. Wait for the card to return.",
+        : reason === "cost-limit"
+          ? m.mergeRefusedCostLimit()
+          : reason === "merge-redrawn"
+            ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
+            : reason === "click-only"
+              ? // i18n-exempt: served only to a call's voice, which says it in its own words
+                "This choice stays the user's own click on the screen, even after a spoken yes."
+              : reason === "nothing-ticked"
+                ? "Tick at least one check to accept it, or choose another option."
+                : reason === "action-changed"
+                  ? "This action changed or still waits for other work. Read its current card before confirming."
+                  : reason === "undeclared"
+                    ? "This choice is not offered on this card. Choose one of its available options."
+                    : reason === "task-closed"
+                      ? "This choice is not available. Its task is no longer open."
+                      : "This choice is not ready. Wait for the card to return.",
     );
   }
 }
@@ -147,7 +150,7 @@ export { forgeHostOfSignIn } from "./cardForgeSignIns";
 
 export class CardActions {
   readonly merges: MergeCardActions;
-  /** The model menu on Critique and Review carefully (docs/delivery-rigor.md, "Choosing the model that reviews"). */
+  /** The model menu on Critique and Review first (docs/delivery-rigor.md, "Choosing the model that reviews"). */
   readonly reviewModels: ReviewModelMenu;
   private readonly decisions: CardDecisionActions;
   private readonly browsers: CardBrowserClicks;
@@ -519,6 +522,8 @@ export class CardActions {
     // it showed: a card behind its change is refused (`mergeBehind`), and
     // the card is held or redrawn at once, so the next look shows why.
     if (merge && !merge.review && associated) {
+      if (this.core.costLimits.stoppedPartWay(associated.id))
+        throw new CardChoiceUnavailableError("cost-limit");
       if (this.merges.unboundStoryClick(card, associated)) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
@@ -957,7 +962,7 @@ export class CardActions {
         this.carriedOut(card, carried, decisionTaskId);
       } else if (kept || written) this.carriedOut(card, choice, decisionTaskId);
     };
-    // Review carefully (INF-562): the captain's care lands on the record
+    // Review first (INF-562): the captain's care lands on the record
     // first, so its notice waits on the crewmate's lane ahead of the choice
     // that starts it below, the way any choice on its card does.
     if (

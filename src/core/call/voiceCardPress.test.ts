@@ -174,7 +174,7 @@ describe("a call's voice answering the card in front", () => {
       body: "<p>The footer no longer overlaps the last card.</p>",
       actions: [
         { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
-        { id: "careful", label: "Review carefully", care: "reviewed" },
+        { id: "careful", label: "Review first", care: "reviewed" },
         { id: "allow", label: "Allow for this task" },
         {
           id: "later",
@@ -243,7 +243,7 @@ describe("a call's voice answering the card in front", () => {
     });
     const held: [string, string, string][] = [
       [footer, "merge", "Merge"],
-      [footer, "careful", "Review carefully"],
+      [footer, "careful", "Review first"],
       [footer, "allow", "Allow for this task"],
       [footer, "later", "Ask me tomorrow"],
       [step, DECLINE_ACTION_ID, "Decline"],

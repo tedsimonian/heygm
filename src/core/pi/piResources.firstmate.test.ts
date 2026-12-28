@@ -464,7 +464,10 @@ describe("FIRSTMATE_PROMPT_CORE (contract v3.3, delivery rigor phase 2: the revi
       "autonomy_ask: Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
     );
     expect(SHAPE_GROUP_DESCRIPTION).toContain(
-      "rigor_ask: Only when the user said in words how careful to be.",
+      "rigor_ask: reviewed, without being asked and however small the job, when it would delete or rewrite saved data",
+    );
+    expect(SHAPE_GROUP_DESCRIPTION).toContain(
+      "Otherwise only when the user said in words how careful to be.",
     );
     // Autonomy is the third of the same shape (contract v3.9, captain
     // ruling of 2026-09-20): a repository default with a per-task ask on
