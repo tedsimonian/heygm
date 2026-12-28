@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "生成了图片";
 "activityMadePicture" = "生成了图片：%1$@";
 "activityPanelLinesLabel" = "动态条目";
+"activityPanelNothing" = "这里还没有内容。";
 "activitySearchedWebWith" = "用 %2$@ 在网上搜索了“%1$@”";
 "attachCancelled" = "已取消 %1$@";
 "automationDaysEveryDay" = "每天";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "这是哪一类游戏？";
 "gameGenreWhy" = "选最接近的就行。";
 "gameGoOn" = "前往：%1$@";
-"gameGoOnWith" = "继续 %1$@：%2$@";
 "gameGuideChecked" = "%1$@ 在商店自己的页面上读到。商店会改规则，付款前请再看一次。";
 "gameGuideConsole" = "每家主机厂商只在接受你之后才给你看步骤。问问 GM 怎么申请。";
 "gameGuideCut" = "商店留下多少";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "建议你以前选过的答案";
 "gameMemoryTitle" = "我为你以后的游戏记住的内容";
 "gameMemoryUnreadable" = "我无法读取为你的游戏记住的内容，所以没有做任何更改。";
+"gameMenu" = "%1$@：更多";
 "gameMine" = "我的游戏";
 "gameMultiplayerNote" = "和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。";
 "gameMyPick" = "我的推荐";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "我的游戏发布了";
 "gameReleasedTitle" = "你的游戏发布了吗？";
 "gameReleasedWhy" = "商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。";
+"gameResume" = "继续 %1$@";
 "gameRetryHint" = "信被吹走了，但花园里的灯也少了一盏。";
 "gameRetryTitle" = "玩家失败时会发生什么？";
 "gameRetryWhy" = "他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "选择一种";
 "gameSpeaksTitle" = "你的游戏要支持哪些语言？";
 "gameSpeaksWhy" = "可以先从一种开始。我会把所有文字放在同一个地方，以后很容易增加语言。";
+"gameStartAnother" = "再开始一个游戏";
 "gameStartEmpty" = "在这里输入点子，或者按麦克风。";
 "gameStartFailed" = "我无法开始这个游戏。请重试。";
 "gameStartHint" = "一只在夜里送信的飞蛾……";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "暂不";
 "mergeButtonOnceApproved" = "批准后合并";
 "mergeButtonPullRequest" = "合并拉取请求";
-"mergeButtonReviewCarefully" = "仔细审查";
+"mergeButtonReviewCarefully" = "先审查";
 "mergeButtonSendForReview" = "送去审查";
 "mergeButtonSkippingRules" = "跳过规则合并";
 "mergeButtonWhenChecksPass" = "检查通过后合并";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@，在此版本重新读取后，决策模型无法确定是否有适用于此次合并的指示";
 "mergeRecheckWords" = "你在任务上的说明已更改";
 "mergeRefusedCommitted" = "这张卡片出现后，这个任务的分支上又有了一个更新的提交，所以我没有合并。卡片显示该提交后，合并按钮会回来。";
+"mergeRefusedCostLimit" = "这个任务的工作在达到费用上限时中途停下了，所以我没有合并。请先回答关于上限的卡片，让工作完成，然后再合并。";
 "mergeRefusedEarlier" = "这张卡片是由较早版本的 HeyGM 显示的，所以我没有合并。卡片重新显示后，合并按钮会回来。";
 "mergeRefusedUnpushed" = "这个任务的分支有尚未推送的更新提交，所以我没有合并。助手需要推送它们并重新显示卡片。";
 "mergeRepairValidationEarlier" = "先前的验证：%1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "任务先被取消了";
 "recordNoteCrewWhyTaskFailed" = "任务先失败了";
 "recordNoteCrewWhyTaskGone" = "任务已不存在";
+"recordNoteHighRiskReviewStarted" = "风险较高，因此应用在请你合并前先启动了对版本 %1$@ 的审查 %2$@";
+"recordNoteHighRiskReviewUndone" = "风险较高，但应用无法启动审查：%1$@";
 "recordNoteHostBrowserControlReturned" = "你交还了它浏览器的控制";
 "recordNoteHostBrowserControlTaken" = "你接管了它浏览器的控制";
 "recordNoteHostBrowserDownloaded" = "它的浏览器从 %2$@ 下载了 %1$@";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "请先显示你正在控制的浏览器页面";
 "refuseShowABrowserWithControlAvailableFirst" = "请先显示一个可以接管控制的浏览器";
 "refuseShowACardBesideABrowserPageFirst" = "请先在浏览器页面旁显示一张卡片";
-"refuseShowACardWithAModelMenu" = "请先显示计划卡片的评审或合并卡片的仔细审查";
+"refuseShowACardWithAModelMenu" = "请先显示计划卡片的评审或合并卡片的先审查";
 "refuseShowAStartedTaskThatCanMove" = "请先显示一个已开始且可以移到另一台电脑的任务";
 "refuseShowAStartedTaskThatCanSwitchModel" = "请先显示一个已开始且可以切换模型的任务的信息";
 "refuseShowAStartedTasksRecordFirst" = "请先显示一个已开始任务的记录";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "没有重置任何内容。";
 "restartNotCarriedOn" = "应用重新打开后未继续。%1$@";
 "riskBehavior" = "行为";
-"riskBehaviorHigh" = "改变了默认情况下发生的事";
+"riskBehaviorHigh" = "去掉了某些内容，或改变了没人要求改变的内容";
 "riskBehaviorLow" = "没有变化，或只是修正了缺陷";
-"riskBehaviorMedium" = "新增了人们可自行选择启用的内容";
+"riskBehaviorMedium" = "按要求新增或改变了内容";
 "riskBlast" = "影响范围";
 "riskBlastHigh" = "广：涉及共用代码或许多处";
 "riskBlastLow" = "窄：只涉及一处";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "无";
 "riskSensitivityMedium" = "已保存的数据或设置";
 "riskUndo" = "撤销";
-"riskUndoHigh" = "困难：数据被改写、已发布或已发送到外部";
+"riskUndoHigh" = "困难：数据被删除或改写、已发布或已发送到外部";
 "riskUndoLow" = "还原即可";
 "riskUndoMedium" = "需要一步操作：已保存的数据或设置被移动";
 "secretsAllowAlways" = "始终允许";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "放大或缩小文字及其周围的一切。";
 "settingsAppearanceSizeDescriptionKey" = "放大或缩小文字及其周围的一切。%1$@ 调整的是同一个大小。";
 "settingsAppearanceSizeDescriptionKeys" = "放大或缩小文字及其周围的一切。%1$@ 和 %2$@ 调整的是同一个大小。";
+"settingsAppearanceStudioOpen" = "让工作室里的一切保持打开";
+"settingsAppearanceStudioOpenDescription" = "消息框和最近的消息一直在棋盘下方，面板在两侧。关闭后，需要时它们会在右侧打开。";
 "settingsAppearanceTheme" = "主题";
 "settingsAppearanceThemeDark" = "深色";
 "settingsAppearanceThemeFewer" = "显示较少主题";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "已折叠";
 "settingsPanelsHidden" = "已隐藏";
 "settingsPanelsIntro" = "每个面板在侧栏上的位置，按顺序排列。";
+"settingsPanelsIntroSide" = "这些面板会在工作室右侧打开。不想要的可以关掉。";
 "settingsPanelsKeysMove" = "移动 ·";
 "settingsPanelsKeysOpenOrCollapse" = "展开或折叠 ·";
 "settingsPanelsKeysOtherRail" = "另一侧栏 ·";
@@ -10235,6 +10244,27 @@
 "shellSettingSearchGroup" = "设置";
 "shellSettingSearchHint" = "方向键选择 · Enter 打开 · Escape 返回";
 "shellSettingSearchLabel" = "搜索设置";
+"shellSideChat" = "聊天";
+"shellSideClose" = "关闭面板";
+"shellSideEmpty" = "%1$@里还没有内容。";
+"shellSideGmAnswered" = "已回复你";
+"shellSideGmReading" = "正在读你的消息";
+"shellSideGmWorking" = "正在工作";
+"shellSideGmWriting" = "正在回复";
+"shellSideMore" = "更多";
+"shellSideMoreLabel" = "更多面板";
+"shellSidePanels" = "面板";
+"shellSideShowOne" = "显示一个";
+"shellSideShowTwo" = "显示两个";
+"shellSideStartAsk" = "问个问题";
+"shellSideStartAskDraft" = "我怎样才能";
+"shellSideStartBroken" = "有东西坏了";
+"shellSideStartBrokenDraft" = "这里坏了：";
+"shellSideStartChange" = "改一改";
+"shellSideStartChangeDraft" = "请改一下";
+"shellSideStartIdea" = "我有个新点子";
+"shellSideStartIdeaDraft" = "我的点子：";
+"shellSideTalk" = "和你的 GM 聊聊";
 "shellTopBarBack" = "返回";
 "shellTopBarCloseWindow" = "关闭窗口";
 "shellTopBarMaximize" = "最大化";

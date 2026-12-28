@@ -2,5 +2,6 @@
   "activityMadeAPicture": "그림을 만듦",
   "activityMadePicture": "그림을 만듦: {path}",
   "activityPanelLinesLabel": "활동 줄",
+  "activityPanelNothing": "아직 아무것도 없습니다.",
   "activitySearchedWebWith": "{source}(으)로 웹에서 \"{query}\" 검색"
 }

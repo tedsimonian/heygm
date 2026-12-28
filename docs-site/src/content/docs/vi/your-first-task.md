@@ -64,7 +64,7 @@ Xem [Thẻ và quyết định](/vi/cards-and-decisions/) để biết thêm v�
 
 - **Gộp pull request** gộp thay đổi tại nơi lưu trữ dự án của bạn.
   Với dự án chỉ được giữ trên máy tính nơi thuyền phó của bạn sống, nút ghi **Gộp nhánh**.
-- **Rà soát kỹ**, trên một pull request, yêu cầu một lần rà soát độc lập trước.
+- **Rà soát trước** yêu cầu một lần rà soát độc lập trước.
   Một thẻ gộp mới sẽ quay lại khi lần rà soát đạt.
 - **Hủy bỏ** yêu cầu bạn xác nhận trước khi kết thúc tác vụ mà không gộp.
   Công việc của bạn vẫn được lưu.

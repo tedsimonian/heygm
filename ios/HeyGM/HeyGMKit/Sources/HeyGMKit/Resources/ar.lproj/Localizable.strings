@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "صنع صورة";
 "activityMadePicture" = "صنع صورة: %1$@";
 "activityPanelLinesLabel" = "أسطر النشاط";
+"activityPanelNothing" = "لا شيء هنا بعد.";
 "activitySearchedWebWith" = "بحث في الويب باستخدام %2$@ عن \"%1$@\"";
 "attachCancelled" = "أُلغي %1$@";
 "automationDaysEveryDay" = "كل يوم";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "ما نوع اللعبة؟";
 "gameGenreWhy" = "يكفي اختيار الأقرب.";
 "gameGoOn" = "الانتقال إلى: %1$@";
-"gameGoOnWith" = "تابع %1$@: %2$@";
 "gameGuideChecked" = "قُرئت من صفحات المتاجر نفسها في %1$@. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن تدفع.";
 "gameGuideConsole" = "لا يعرض كل صانع أجهزة ألعاب خطواته إلا بعد أن يقبلك. اسأل GM كيف تقدّم الطلب.";
 "gameGuideCut" = "ما يحتفظ به المتجر";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "اقتراح ما اخترته سابقًا";
 "gameMemoryTitle" = "ما أتذكّره لألعابك القادمة";
 "gameMemoryUnreadable" = "تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.";
+"gameMenu" = "%1$@: المزيد";
 "gameMine" = "ألعابي";
 "gameMultiplayerNote" = "اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.";
 "gameMyPick" = "اقتراحي";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "لعبتي صدرت";
 "gameReleasedTitle" = "هل صدرت لعبتك؟";
 "gameReleasedWhy" = "أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.";
+"gameResume" = "استأنف %1$@";
 "gameRetryHint" = "تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.";
 "gameRetryTitle" = "ماذا يحدث عندما يفشل اللاعب؟";
 "gameRetryWhy" = "ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "اختيار لغة";
 "gameSpeaksTitle" = "بأي لغات ستكون لعبتك؟";
 "gameSpeaksWhy" = "يمكنك البدء بلغة واحدة. أحفظ كل النصوص في مكان واحد، فتسهل إضافة لغات أخرى لاحقًا.";
+"gameStartAnother" = "ابدأ لعبة أخرى";
 "gameStartEmpty" = "اكتب فكرتك هنا، أو اضغط على الميكروفون.";
 "gameStartFailed" = "تعذّر بدء هذه اللعبة. حاول مرة أخرى.";
 "gameStartHint" = "عثة تحمل الرسائل ليلًا…";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "ليس الآن";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
 "mergeButtonPullRequest" = "دمج طلب السحب";
-"mergeButtonReviewCarefully" = "مراجعة متأنية";
+"mergeButtonReviewCarefully" = "المراجعة أولًا";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
 "mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج";
 "mergeRecheckWords" = "تغيّرت كلماتك بشأن المهمة";
 "mergeRefusedCommitted" = "أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تعرضه البطاقة.";
+"mergeRefusedCostLimit" = "توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.";
 "mergeRefusedEarlier" = "عرضت نسخة سابقة من HeyGM هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تُعرض البطاقة من جديد.";
 "mergeRefusedUnpushed" = "يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع، لذلك لم أدمج. على المساعد أن يدفعها ويعرض البطاقة من جديد.";
 "mergeRepairValidationEarlier" = "الدليل السابق: %1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "أُلغيت المهمة أولًا";
 "recordNoteCrewWhyTaskFailed" = "فشلت المهمة أولًا";
 "recordNoteCrewWhyTaskGone" = "لم تعد المهمة موجودة";
+"recordNoteHighRiskReviewStarted" = "صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$@ للإصدار %1$@ قبل أن يطلب منك الدمج";
+"recordNoteHighRiskReviewUndone" = "صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$@";
 "recordNoteHostBrowserControlReturned" = "أعدتَ التحكم في متصفحها";
 "recordNoteHostBrowserControlTaken" = "تولّيتَ التحكم في متصفحها";
 "recordNoteHostBrowserDownloaded" = "نزّل متصفحها %1$@ من %2$@";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "اعرض أولًا صفحة متصفح تتحكم فيها";
 "refuseShowABrowserWithControlAvailableFirst" = "اعرض أولًا متصفحًا يمكن تولّي التحكم فيه";
 "refuseShowACardBesideABrowserPageFirst" = "اعرض أولًا بطاقة بجانب صفحة متصفح";
-"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج";
+"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج";
 "refuseShowAStartedTaskThatCanMove" = "اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر";
 "refuseShowAStartedTaskThatCanSwitchModel" = "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها";
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "لم يُعَد تعيين أي شيء.";
 "restartNotCarriedOn" = "لم يتابع بعد إعادة فتح التطبيق. %1$@";
 "riskBehavior" = "السلوك";
-"riskBehaviorHigh" = "يغيّر ما يحدث افتراضيًا";
+"riskBehaviorHigh" = "يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره";
 "riskBehaviorLow" = "لا شيء، أو إصلاح خلل";
-"riskBehaviorMedium" = "يضيف شيئًا يختار الشخص تفعيله";
+"riskBehaviorMedium" = "يضيف شيئًا أو يغيّره كما طُلب";
 "riskBlast" = "نطاق الأثر";
 "riskBlastHigh" = "واسع: شيفرة مشتركة أو مناطق كثيرة";
 "riskBlastLow" = "ضيق: منطقة واحدة";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "لا شيء";
 "riskSensitivityMedium" = "بيانات أو إعدادات محفوظة";
 "riskUndo" = "التراجع";
-"riskUndoHigh" = "صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج";
+"riskUndoHigh" = "صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج";
 "riskUndoLow" = "يُلغى التغيير وينتهي الأمر";
 "riskUndoMedium" = "يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة";
 "secretsAllowAlways" = "السماح دائمًا";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "تكبير النص وكل ما حوله أو تصغيرهما.";
 "settingsAppearanceSizeDescriptionKey" = "تكبير النص وكل ما حوله أو تصغيرهما. %1$@ يغيّر الحجم نفسه.";
 "settingsAppearanceSizeDescriptionKeys" = "تكبير النص وكل ما حوله أو تصغيرهما. %1$@ و%2$@ يغيّران الحجم نفسه.";
+"settingsAppearanceStudioOpen" = "إبقاء كل شيء مفتوحًا في الاستوديو";
+"settingsAppearanceStudioOpenDescription" = "يبقى مربع الرسالة وآخر رسائلك أسفل اللوحة دائمًا، وتقف اللوحات على الجانبين. عند الإيقاف، تُفتح على اليمين عندما تطلبها.";
 "settingsAppearanceTheme" = "السمة";
 "settingsAppearanceThemeDark" = "داكنة";
 "settingsAppearanceThemeFewer" = "عرض سمات أقل";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "مطوية";
 "settingsPanelsHidden" = "مخفية";
 "settingsPanelsIntro" = "موضع كل لوحة على أشرطتك، بالترتيب.";
+"settingsPanelsIntroSide" = "تُفتح هذه اللوحات على يمين الاستوديو. أوقف ما لا تريده هناك.";
 "settingsPanelsKeysMove" = "نقل ·";
 "settingsPanelsKeysOpenOrCollapse" = "فتح أو طي ·";
 "settingsPanelsKeysOtherRail" = "الشريط الآخر ·";
@@ -10235,6 +10244,27 @@
 "shellSettingSearchGroup" = "الإعدادات";
 "shellSettingSearchHint" = "مفاتيح الأسهم للاختيار · Enter للفتح · Escape للرجوع";
 "shellSettingSearchLabel" = "البحث في الإعدادات";
+"shellSideChat" = "الدردشة";
+"shellSideClose" = "إغلاق اللوحات";
+"shellSideEmpty" = "لا شيء في %1$@ بعد.";
+"shellSideGmAnswered" = "أجابك";
+"shellSideGmReading" = "يقرأ رسالتك";
+"shellSideGmWorking" = "يعمل";
+"shellSideGmWriting" = "يكتب الرد";
+"shellSideMore" = "المزيد";
+"shellSideMoreLabel" = "المزيد من اللوحات";
+"shellSidePanels" = "اللوحات";
+"shellSideShowOne" = "عرض واحدة";
+"shellSideShowTwo" = "عرض اثنتين";
+"shellSideStartAsk" = "طرح سؤال";
+"shellSideStartAskDraft" = "كيف يمكنني";
+"shellSideStartBroken" = "هناك شيء معطّل";
+"shellSideStartBrokenDraft" = "هذا معطّل:";
+"shellSideStartChange" = "تغيير شيء ما";
+"shellSideStartChangeDraft" = "من فضلك غيّر";
+"shellSideStartIdea" = "لديّ فكرة جديدة";
+"shellSideStartIdeaDraft" = "فكرتي:";
+"shellSideTalk" = "تحدّث إلى GM";
 "shellTopBarBack" = "رجوع";
 "shellTopBarCloseWindow" = "إغلاق النافذة";
 "shellTopBarMaximize" = "تكبير";

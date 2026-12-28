@@ -91,6 +91,8 @@
   "settingsAppearanceSizeDescription": "Zvětšit nebo zmenšit text a vše kolem něj.",
   "settingsAppearanceSizeDescriptionKey": "Zvětšit nebo zmenšit text a vše kolem něj. Zkratka {key} mění tutéž velikost.",
   "settingsAppearanceSizeDescriptionKeys": "Zvětšit nebo zmenšit text a vše kolem něj. Zkratky {larger} a {smaller} mění tutéž velikost.",
+  "settingsAppearanceStudioOpen": "Nechat ve studiu vše otevřené",
+  "settingsAppearanceStudioOpenDescription": "Pole pro zprávu a poslední zprávy jsou vždy pod deskou a panely po obou stranách. Když je vypnuto, otevřou se vpravo, až o ně požádáte.",
   "settingsAppearanceTheme": "Motiv",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1971,6 +1973,7 @@
   "settingsPanelsCollapsed": "Sbalený",
   "settingsPanelsHidden": "Skrytý",
   "settingsPanelsIntro": "Umístění jednotlivých panelů na vašich lištách, popořadě.",
+  "settingsPanelsIntroSide": "Tyto panely se otevírají vpravo ve studiu. Vypněte ty, které tam nechcete.",
   "settingsPanelsKeysMove": "přesunout ·",
   "settingsPanelsKeysOpenOrCollapse": "rozbalit nebo sbalit ·",
   "settingsPanelsKeysOtherRail": "druhá lišta ·",

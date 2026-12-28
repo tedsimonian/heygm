@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Vytvořil obrázek";
 "activityMadePicture" = "Vytvořil obrázek: %1$@";
 "activityPanelLinesLabel" = "Řádky aktivity";
+"activityPanelNothing" = "Zatím tu nic není.";
 "activitySearchedWebWith" = "Hledal na webu „%1$@“ pomocí služby %2$@";
 "attachCancelled" = "Zrušeno: %1$@";
 "automationDaysEveryDay" = "Každý den";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "Jaká hra to je?";
 "gameGenreWhy" = "Stačí ta nejbližší možnost.";
 "gameGoOn" = "Přejít na: %1$@";
-"gameGoOnWith" = "Pokračovat, %1$@: %2$@";
 "gameGuideChecked" = "Přečteno na stránkách obchodů %1$@. Obchody svá pravidla mění, proto se před placením podívejte znovu.";
 "gameGuideConsole" = "Každý výrobce konzolí ukáže své kroky, až když vás přijme. Zeptejte se GM, jak se přihlásit.";
 "gameGuideCut" = "Co si nechá obchod";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "Navrhovat, co jste zvolili dříve";
 "gameMemoryTitle" = "Co si pamatuji pro vaše další hry";
 "gameMemoryUnreadable" = "Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.";
+"gameMenu" = "%1$@: více";
 "gameMine" = "Moje hry";
 "gameMultiplayerNote" = "Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.";
 "gameMyPick" = "Můj tip";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "Moje hra je venku";
 "gameReleasedTitle" = "Je vaše hra venku?";
 "gameReleasedWhy" = "Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.";
+"gameResume" = "Pokračovat ve hře %1$@";
 "gameRetryHint" = "Dopis odletí, ale v zahradě je teď o jedno světlo méně.";
 "gameRetryTitle" = "Co se stane, když hráč neuspěje?";
 "gameRetryWhy" = "A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "Vybrat";
 "gameSpeaksTitle" = "Jakými jazyky má vaše hra mluvit?";
 "gameSpeaksWhy" = "Můžete začít jedním. Všechny texty držím na jednom místě, takže další jazyky se později přidají snadno.";
+"gameStartAnother" = "Začít další hru";
 "gameStartEmpty" = "Napište sem svůj nápad, nebo stiskněte mikrofon.";
 "gameStartFailed" = "Tuto hru se nepodařilo začít. Zkuste to znovu.";
 "gameStartHint" = "Můra, která v noci nosí dopisy…";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "Teď ne";
 "mergeButtonOnceApproved" = "Sloučit po schválení";
 "mergeButtonPullRequest" = "Sloučit pull request";
-"mergeButtonReviewCarefully" = "Pečlivě posoudit";
+"mergeButtonReviewCarefully" = "Nejdřív zkontrolovat";
 "mergeButtonSendForReview" = "Odeslat k posouzení";
 "mergeButtonSkippingRules" = "Sloučit s obejitím pravidel";
 "mergeButtonWhenChecksPass" = "Sloučit, až kontroly projdou";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@ a po novém přečtení v této verzi model pro rozhodování nedokázal určit, zda se na toto sloučení vztahuje některá zásada";
 "mergeRecheckWords" = "změnila se vaše slova k úkolu";
 "mergeRefusedCommitted" = "Po zobrazení této karty vznikl ve větvi tohoto úkolu novější commit, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až ho karta zobrazí.";
+"mergeRefusedCostLimit" = "Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.";
 "mergeRefusedEarlier" = "Tuto kartu zobrazila starší verze aplikace HeyGM, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až se karta zobrazí znovu.";
 "mergeRefusedUnpushed" = "Větev tohoto úkolu má novější commity, které nebyly pushnuty, takže jsem sloučení neprovedl. Pomocník je musí pushnout a kartu zobrazit znovu.";
 "mergeRepairValidationEarlier" = "Dřívější důkaz: %1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "úkol byl nejdřív zrušen";
 "recordNoteCrewWhyTaskFailed" = "úkol nejdřív selhal";
 "recordNoteCrewWhyTaskGone" = "úkol už neexistuje";
+"recordNoteHighRiskReviewStarted" = "změna má vysoké riziko, proto aplikace spustila kontrolu %2$@ verze %1$@, než vás požádá o sloučení";
+"recordNoteHighRiskReviewUndone" = "změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: %1$@";
 "recordNoteHostBrowserControlReturned" = "ovládání jeho prohlížeče bylo vámi vráceno";
 "recordNoteHostBrowserControlTaken" = "ovládání jeho prohlížeče bylo vámi převzato";
 "recordNoteHostBrowserDownloaded" = "jeho prohlížeč stáhl %1$@ z webu %2$@";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Nejdřív zobrazte stránku prohlížeče, kterou ovládáte";
 "refuseShowABrowserWithControlAvailableFirst" = "Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít";
 "refuseShowACardBesideABrowserPageFirst" = "Nejdřív zobrazte kartu vedle stránky prohlížeče";
-"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení";
+"refuseShowACardWithAModelMenu" = "Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení";
 "refuseShowAStartedTaskThatCanMove" = "Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model";
 "refuseShowAStartedTasksRecordFirst" = "Nejdřív zobrazte záznam spuštěného úkolu";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "Nic se neresetovalo.";
 "restartNotCarriedOn" = "Po opětovném otevření aplikace práce nepokračuje. %1$@";
 "riskBehavior" = "Chování";
-"riskBehaviorHigh" = "mění výchozí chování";
+"riskBehaviorHigh" = "něco odebírá nebo mění to, co nikdo měnit nechtěl";
 "riskBehaviorLow" = "nic, nebo oprava chyby";
-"riskBehaviorMedium" = "přidává něco, co si člověk sám zapne";
+"riskBehaviorMedium" = "přidává nebo mění něco podle zadání";
 "riskBlast" = "Dosah";
 "riskBlastHigh" = "široký: sdílený kód nebo mnoho oblastí";
 "riskBlastLow" = "úzký: jedna oblast";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "žádná";
 "riskSensitivityMedium" = "uložená data nebo nastavení";
 "riskUndo" = "Vrácení";
-"riskUndoHigh" = "obtížné: data přepsána, vydána nebo odeslána ven";
+"riskUndoHigh" = "obtížné: data smazána nebo přepsána, vydána nebo odeslána ven";
 "riskUndoLow" = "stačí vrátit a hotovo";
 "riskUndoMedium" = "vyžaduje krok: přesunutá uložená data nebo nastavení";
 "secretsAllowAlways" = "Vždy povolit";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "Zvětšit nebo zmenšit text a vše kolem něj.";
 "settingsAppearanceSizeDescriptionKey" = "Zvětšit nebo zmenšit text a vše kolem něj. Zkratka %1$@ mění tutéž velikost.";
 "settingsAppearanceSizeDescriptionKeys" = "Zvětšit nebo zmenšit text a vše kolem něj. Zkratky %1$@ a %2$@ mění tutéž velikost.";
+"settingsAppearanceStudioOpen" = "Nechat ve studiu vše otevřené";
+"settingsAppearanceStudioOpenDescription" = "Pole pro zprávu a poslední zprávy jsou vždy pod deskou a panely po obou stranách. Když je vypnuto, otevřou se vpravo, až o ně požádáte.";
 "settingsAppearanceTheme" = "Motiv";
 "settingsAppearanceThemeDark" = "Tmavý";
 "settingsAppearanceThemeFewer" = "Zobrazit méně motivů";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "Sbalený";
 "settingsPanelsHidden" = "Skrytý";
 "settingsPanelsIntro" = "Umístění jednotlivých panelů na vašich lištách, popořadě.";
+"settingsPanelsIntroSide" = "Tyto panely se otevírají vpravo ve studiu. Vypněte ty, které tam nechcete.";
 "settingsPanelsKeysMove" = "přesunout ·";
 "settingsPanelsKeysOpenOrCollapse" = "rozbalit nebo sbalit ·";
 "settingsPanelsKeysOtherRail" = "druhá lišta ·";
@@ -10235,6 +10244,27 @@
 "shellSettingSearchGroup" = "Nastavení";
 "shellSettingSearchHint" = "Šipky vybírají · Enter otevře · Escape vrátí zpět";
 "shellSettingSearchLabel" = "Hledat v Nastavení";
+"shellSideChat" = "Chat";
+"shellSideClose" = "Zavřít panely";
+"shellSideEmpty" = "%1$@: zatím nic.";
+"shellSideGmAnswered" = "Odpověděl vám";
+"shellSideGmReading" = "Čte vaši zprávu";
+"shellSideGmWorking" = "Pracuje";
+"shellSideGmWriting" = "Odepisuje";
+"shellSideMore" = "Více";
+"shellSideMoreLabel" = "Další panely";
+"shellSidePanels" = "Panely";
+"shellSideShowOne" = "Zobrazit jeden";
+"shellSideShowTwo" = "Zobrazit dva";
+"shellSideStartAsk" = "Zeptat se";
+"shellSideStartAskDraft" = "Jak mohu";
+"shellSideStartBroken" = "Něco nefunguje";
+"shellSideStartBrokenDraft" = "Tohle nefunguje:";
+"shellSideStartChange" = "Něco změnit";
+"shellSideStartChangeDraft" = "Změňte prosím";
+"shellSideStartIdea" = "Mám nový nápad";
+"shellSideStartIdeaDraft" = "Můj nápad:";
+"shellSideTalk" = "Promluvit si s GM";
 "shellTopBarBack" = "Zpět";
 "shellTopBarCloseWindow" = "Zavřít okno";
 "shellTopBarMaximize" = "Maximalizovat";

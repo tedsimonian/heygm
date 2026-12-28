@@ -64,7 +64,7 @@ Lee la tarjeta y luego elige:
 
 - **Fusionar la solicitud de incorporación de cambios** fusiona el cambio donde se aloja tu proyecto.
   Para un proyecto que se guarda solo en la computadora donde vive tu primer oficial, el botón dice **Fusionar la rama**.
-- **Revisar con cuidado**, en una solicitud de incorporación de cambios, pide primero una revisión independiente.
+- **Revisar primero** pide primero una revisión independiente.
   Cuando la revisión se supera, vuelve una nueva tarjeta de fusión.
 - **Descartar** pide confirmación antes de terminar la tarea sin fusionar los cambios.
   Tu trabajo queda guardado.

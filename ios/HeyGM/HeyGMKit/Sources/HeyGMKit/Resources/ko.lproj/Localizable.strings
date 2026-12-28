@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "그림을 만듦";
 "activityMadePicture" = "그림을 만듦: %1$@";
 "activityPanelLinesLabel" = "활동 줄";
+"activityPanelNothing" = "아직 아무것도 없습니다.";
 "activitySearchedWebWith" = "%2$@(으)로 웹에서 \"%1$@\" 검색";
 "attachCancelled" = "%1$@ 취소됨";
 "automationDaysEveryDay" = "매일";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "어떤 종류의 게임인가요?";
 "gameGenreWhy" = "가장 가까운 것이면 돼요.";
 "gameGoOn" = "다음으로: %1$@";
-"gameGoOnWith" = "%1$@ 계속하기: %2$@";
 "gameGuideChecked" = "%1$@에 스토어의 자체 페이지에서 확인했어요. 스토어는 규칙을 바꾸니, 돈을 내기 전에 다시 확인하세요.";
 "gameGuideConsole" = "콘솔 제조사는 당신을 받아들인 뒤에만 단계를 보여 줘요. 신청 방법은 GM에게 물어보세요.";
 "gameGuideCut" = "스토어가 가져가는 몫";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "전에 고른 답 제안하기";
 "gameMemoryTitle" = "다음 게임을 위해 기억하는 것";
 "gameMemoryUnreadable" = "게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.";
+"gameMenu" = "%1$@: 더 보기";
 "gameMine" = "내 게임";
 "gameMultiplayerNote" = "온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.";
 "gameMyPick" = "추천";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "내 게임이 나왔어요";
 "gameReleasedTitle" = "게임이 출시됐나요?";
 "gameReleasedWhy" = "스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.";
+"gameResume" = "%1$@ 이어서 하기";
 "gameRetryHint" = "편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.";
 "gameRetryTitle" = "실패하면 어떤 일이 생기나요?";
 "gameRetryWhy" = "그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "고르기";
 "gameSpeaksTitle" = "게임에서 어떤 언어를 지원할까요?";
 "gameSpeaksWhy" = "하나로 시작해도 돼요. 모든 글을 한곳에 모아 두니 나중에 언어를 쉽게 더할 수 있어요.";
+"gameStartAnother" = "다른 게임 시작하기";
 "gameStartEmpty" = "여기에 아이디어를 쓰거나 마이크를 누르세요.";
 "gameStartFailed" = "이 게임을 시작하지 못했어요. 다시 시도하세요.";
 "gameStartHint" = "밤에 편지를 나르는 나방…";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "나중에";
 "mergeButtonOnceApproved" = "승인되면 병합";
 "mergeButtonPullRequest" = "끌어오기 요청 병합";
-"mergeButtonReviewCarefully" = "신중하게 검토";
+"mergeButtonReviewCarefully" = "먼저 검토";
 "mergeButtonSendForReview" = "검토 요청 보내기";
 "mergeButtonSkippingRules" = "규칙을 건너뛰고 병합";
 "mergeButtonWhenChecksPass" = "검사를 통과하면 병합";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@. 이 버전에서 다시 읽은 결과, 결정 모델이 이 병합에 적용할 지침이 있는지 판단하지 못했습니다";
 "mergeRecheckWords" = "작업에 남긴 말이 바뀌었습니다";
 "mergeRefusedCommitted" = "이 카드가 올라온 뒤 이 작업의 브랜치에 더 새로운 커밋이 생겨서 병합하지 않았어요. 카드가 그 커밋을 보여 주면 병합이 다시 생겨요.";
+"mergeRefusedCostLimit" = "이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.";
 "mergeRefusedEarlier" = "이전 버전의 HeyGM가 이 카드를 보여 줘서 병합하지 않았어요. 카드가 다시 표시되면 병합이 다시 생겨요.";
 "mergeRefusedUnpushed" = "이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어서 병합하지 않았어요. 도우미가 그 커밋을 푸시하고 카드를 다시 보여 줘야 해요.";
 "mergeRepairValidationEarlier" = "이전 검증: %1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "작업이 먼저 취소됨";
 "recordNoteCrewWhyTaskFailed" = "작업이 먼저 실패함";
 "recordNoteCrewWhyTaskGone" = "작업이 없어짐";
+"recordNoteHighRiskReviewStarted" = "위험도가 높아 병합을 요청하기 전에 앱이 버전 %1$@의 검토 %2$@을(를) 시작했습니다";
+"recordNoteHighRiskReviewUndone" = "위험도가 높지만 앱이 검토를 시작하지 못했습니다: %1$@";
 "recordNoteHostBrowserControlReturned" = "사용자님이 브라우저 제어를 돌려줬어요";
 "recordNoteHostBrowserControlTaken" = "사용자님이 브라우저 제어를 넘겨받았어요";
 "recordNoteHostBrowserDownloaded" = "브라우저가 %2$@에서 %1$@을(를) 내려받았어요";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "먼저 제어 중인 브라우저 페이지를 표시하세요";
 "refuseShowABrowserWithControlAvailableFirst" = "제어할 수 있는 브라우저를 먼저 표시하세요";
 "refuseShowACardBesideABrowserPageFirst" = "먼저 브라우저 페이지 옆에 카드를 표시하세요";
-"refuseShowACardWithAModelMenu" = "먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요";
+"refuseShowACardWithAModelMenu" = "먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요";
 "refuseShowAStartedTaskThatCanMove" = "다른 컴퓨터로 옮길 수 있는 시작된 작업을 먼저 표시하세요";
 "refuseShowAStartedTaskThatCanSwitchModel" = "모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요";
 "refuseShowAStartedTasksRecordFirst" = "시작된 작업의 기록을 먼저 표시하세요";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "아무것도 재설정하지 않았어요.";
 "restartNotCarriedOn" = "앱을 다시 연 뒤 이어서 진행하지 않았습니다. %1$@";
 "riskBehavior" = "동작";
-"riskBehaviorHigh" = "기본으로 일어나는 일이 바뀜";
+"riskBehaviorHigh" = "무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈";
 "riskBehaviorLow" = "없음, 또는 결함 수정";
-"riskBehaviorMedium" = "사용자가 선택해서 쓰는 기능 추가";
+"riskBehaviorMedium" = "요청한 대로 무언가를 추가하거나 바꿈";
 "riskBlast" = "영향 범위";
 "riskBlastHigh" = "넓음: 공용 코드 또는 많은 영역";
 "riskBlastLow" = "좁음: 한 영역";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "없음";
 "riskSensitivityMedium" = "저장된 데이터나 설정";
 "riskUndo" = "되돌리기";
-"riskUndoHigh" = "어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐";
+"riskUndoHigh" = "어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐";
 "riskUndoLow" = "되돌리면 끝";
 "riskUndoMedium" = "단계가 필요: 저장된 데이터나 설정이 옮겨짐";
 "secretsAllowAlways" = "항상 허용";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "글자와 그 주변의 모든 것을 크게 하거나 작게 해요.";
 "settingsAppearanceSizeDescriptionKey" = "글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$@ 키로도 같은 크기를 바꿀 수 있어요.";
 "settingsAppearanceSizeDescriptionKeys" = "글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$@, %2$@ 키로도 같은 크기를 바꿀 수 있어요.";
+"settingsAppearanceStudioOpen" = "스튜디오에 모두 열어 두기";
+"settingsAppearanceStudioOpenDescription" = "메시지 상자와 최근 메시지가 항상 보드 아래에, 패널이 양쪽에 표시됩니다. 끄면 필요할 때 오른쪽에 열립니다.";
 "settingsAppearanceTheme" = "테마";
 "settingsAppearanceThemeDark" = "다크";
 "settingsAppearanceThemeFewer" = "테마 적게 보기";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "접힘";
 "settingsPanelsHidden" = "숨겨짐";
 "settingsPanelsIntro" = "각 패널이 레일의 어디에 어떤 순서로 놓이는지예요.";
+"settingsPanelsIntroSide" = "이 패널들은 스튜디오 오른쪽에 열립니다. 필요 없는 것은 끄세요.";
 "settingsPanelsKeysMove" = "이동 ·";
 "settingsPanelsKeysOpenOrCollapse" = "펼치기 또는 접기 ·";
 "settingsPanelsKeysOtherRail" = "다른 레일 ·";
@@ -10237,6 +10246,27 @@
 "shellSettingSearchGroup" = "설정";
 "shellSettingSearchHint" = "화살표 키로 고르기 · Enter로 열기 · Escape로 돌아가기";
 "shellSettingSearchLabel" = "설정 검색";
+"shellSideChat" = "채팅";
+"shellSideClose" = "패널 닫기";
+"shellSideEmpty" = "%1$@에 아직 아무것도 없습니다.";
+"shellSideGmAnswered" = "답장했습니다";
+"shellSideGmReading" = "메시지를 읽는 중";
+"shellSideGmWorking" = "작업 중";
+"shellSideGmWriting" = "답장을 쓰는 중";
+"shellSideMore" = "더 보기";
+"shellSideMoreLabel" = "패널 더 보기";
+"shellSidePanels" = "패널";
+"shellSideShowOne" = "하나만 보기";
+"shellSideShowTwo" = "두 개 보기";
+"shellSideStartAsk" = "질문하기";
+"shellSideStartAskDraft" = "질문:";
+"shellSideStartBroken" = "무언가 고장났어요";
+"shellSideStartBrokenDraft" = "고장난 부분:";
+"shellSideStartChange" = "무언가 바꾸기";
+"shellSideStartChangeDraft" = "바꿔 주세요:";
+"shellSideStartIdea" = "새 아이디어가 있어요";
+"shellSideStartIdeaDraft" = "제 아이디어:";
+"shellSideTalk" = "GM과 이야기하기";
 "shellTopBarBack" = "뒤로";
 "shellTopBarCloseWindow" = "창 닫기";
 "shellTopBarMaximize" = "최대화";

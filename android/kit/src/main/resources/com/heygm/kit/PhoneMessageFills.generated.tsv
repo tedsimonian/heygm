@@ -436,6 +436,7 @@ accountsUseSavedResetsSignInFirst	account
 activityMadeAPicture		
 activityMadePicture	path	
 activityPanelLinesLabel		
+activityPanelNothing		
 activitySearchedWebWith	query,source	
 attachCancelled	name	
 automationDaysEveryDay		
@@ -3078,7 +3079,6 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
-gameGoOnWith	name,step	
 gameGuideChecked	date	
 gameGuideConsole		
 gameGuideCut		
@@ -3155,6 +3155,7 @@ gameMemoryForgetLabel	question
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
+gameMenu	name	
 gameMine		
 gameMultiplayerNote		
 gameMyPick		
@@ -3304,6 +3305,7 @@ gameReleasedAsk
 gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
+gameResume	name	
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		
@@ -3347,6 +3349,7 @@ gameSpeaksMore
 gameSpeaksPick		
 gameSpeaksTitle		
 gameSpeaksWhy		
+gameStartAnother		
 gameStartEmpty		
 gameStartFailed		
 gameStartHint		
@@ -4178,6 +4181,7 @@ mergeRecheckUnasked	changes
 mergeRecheckUnsure	changes	
 mergeRecheckWords		
 mergeRefusedCommitted		
+mergeRefusedCostLimit		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	
@@ -6175,6 +6179,8 @@ recordNoteCrewWhySubscriptionGone
 recordNoteCrewWhyTaskCancelled		
 recordNoteCrewWhyTaskFailed		
 recordNoteCrewWhyTaskGone		
+recordNoteHighRiskReviewStarted	at,key	
+recordNoteHighRiskReviewUndone	reason	
 recordNoteHostBrowserControlReturned		
 recordNoteHostBrowserControlTaken		
 recordNoteHostBrowserDownloaded	file,site	
@@ -7104,6 +7110,8 @@ settingsAppearanceSize
 settingsAppearanceSizeDescription		
 settingsAppearanceSizeDescriptionKey	key	
 settingsAppearanceSizeDescriptionKeys	larger,smaller	
+settingsAppearanceStudioOpen		
+settingsAppearanceStudioOpenDescription		
 settingsAppearanceTheme		
 settingsAppearanceThemeAll	count	count
 settingsAppearanceThemeDark		
@@ -8768,6 +8776,7 @@ settingsPanelsBottom
 settingsPanelsCollapsed		
 settingsPanelsHidden		
 settingsPanelsIntro		
+settingsPanelsIntroSide		
 settingsPanelsKeysMove		
 settingsPanelsKeysOpenOrCollapse		
 settingsPanelsKeysOtherRail		
@@ -10569,6 +10578,27 @@ shellReducedMotionWaveformText
 shellSettingSearchGroup		
 shellSettingSearchHint		
 shellSettingSearchLabel		
+shellSideChat		
+shellSideClose		
+shellSideEmpty	title	
+shellSideGmAnswered		
+shellSideGmReading		
+shellSideGmWorking		
+shellSideGmWriting		
+shellSideMore		
+shellSideMoreLabel		
+shellSidePanels		
+shellSideShowOne		
+shellSideShowTwo		
+shellSideStartAsk		
+shellSideStartAskDraft		
+shellSideStartBroken		
+shellSideStartBrokenDraft		
+shellSideStartChange		
+shellSideStartChangeDraft		
+shellSideStartIdea		
+shellSideStartIdeaDraft		
+shellSideTalk		
 shellTopBarBack		
 shellTopBarCloseWindow		
 shellTopBarMaximize		

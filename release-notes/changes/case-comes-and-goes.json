@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "case-comes-and-goes",
+      "reason": "It changes the case before any release had it; the note finished-work-case now tells how it works."
+    }
+  ]
+}

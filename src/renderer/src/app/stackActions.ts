@@ -23,6 +23,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
 import { pressesSoFar } from "./presses";
 import { focusHoldsBack, heldProjectFocus } from "./projectFocus";
+import { openChat, quietStudio } from "./side/sideStore";
 import {
   type BrowserViewFrom,
   type CenterView,
@@ -477,6 +478,17 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   };
 }
 
+/**
+ * Whether the card shows another offer than it did: its words, picks or
+ * buttons were rewritten, so what a press on the earlier one was refused for
+ * no longer speaks of this one.
+ */
+function offerChanged(before: readonly Card[], after: readonly Card[], cardId: string): boolean {
+  const old = before.find((card) => card.id === cardId);
+  const now = after.find((card) => card.id === cardId);
+  return old?.lifecycleId !== now?.lifecycleId || old?.offerId !== now?.offerId;
+}
+
 /** A fresh id for a panel's card that names none: the first `card-<n>` none of its open ones has. */
 function freshPanelCardId(open: readonly { panelCard: PanelCardEntry }[]): string {
   const taken = new Set(open.map((held) => held.panelCard.id));
@@ -631,6 +643,12 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     },
     showView: (view) => {
       const s = get();
+      // The quiet studio's chat stands in the side place, beside whatever is on the stage.
+      if (view === "conversation" && quietStudio()) {
+        openChat();
+        s.focusMainMessage();
+        return;
+      }
       // Side by side a segment puts the keyboard in its view's column.
       if (sideBySide(s) && get().focusColumn(view)) return;
       const from = centerView(s);
@@ -747,6 +765,10 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     // One conversation: opening it again shows it at the round asked.
     openConversation: (entry = {}) => {
       forgetConversationVisit();
+      if (quietStudio()) {
+        openChat(entry);
+        return;
+      }
       set((s) => ({ conversation: entry, viewMove: moveTo(s, "conversation", "slide") }));
       // Side by side its column takes the keyboard, at the round asked.
       if (sideBySide(get())) get().focusColumn("conversation");
@@ -760,6 +782,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),
     openCardFromConversation: (cardId) => {
       const s = get();
+      if (quietStudio()) {
+        if (!s.cards.some((card) => card.id === cardId) || !s.focusCard(cardId))
+          s.openPastCard(cardId);
+        return;
+      }
       // Side by side the conversation stands in its own column, opened or
       // not, and a tile shows its card in the card's column.
       const beside = sideBySide(s) && conversationOnScreen(s);
@@ -971,7 +998,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
             Object.entries(s.pendingCardActions).filter(([id]) => present.has(id)),
           ),
           cardActionErrors: Object.fromEntries(
-            Object.entries(s.cardActionErrors).filter(([id]) => present.has(id)),
+            Object.entries(s.cardActionErrors).filter(
+              ([id]) => present.has(id) && !offerChanged(s.cards, cards, id),
+            ),
           ),
           cardAnswers: Object.fromEntries(
             Object.entries(s.cardAnswers).filter(([id]) => present.has(id)),

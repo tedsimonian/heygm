@@ -235,20 +235,12 @@
 .fm-map-cartridge {
   position: relative;
   display: block;
-  width: var(--map-size);
-  height: calc(var(--map-size) * 1.2);
-  margin: calc(var(--map-size) * -0.06) 0 calc(var(--map-size) * -0.08);
-  background:
-    url("../character/cartridge/art/shells.webp") calc(var(--map-shell) * var(--map-size) * -1) 0 /
-    calc(var(--map-size) * 4) auto no-repeat;
+  width: calc(var(--map-size) * 0.7);
+  margin-bottom: calc(var(--map-size) * 0.02);
+  background: url("../character/cartridge/art/shells.webp") no-repeat;
 }
 .fm-map-cartridge svg {
   position: absolute;
-  /* physical: the label's place on the drawn shell, which is never mirrored */
-  left: 24.4%;
-  top: 41.2%;
-  width: 50.6%;
-  height: 30.6%;
   background: var(--map-label);
 }
 .fm-map-cartridge path {
@@ -896,11 +888,56 @@
 
 /* On Home, over the message box: one line, since the board keeps clear of one. A long name is cut. */
 .fm-go-on {
+  padding-bottom: var(--space-3);
+}
+.fm-go-on-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding-bottom: var(--space-3);
+}
+/* The quiet studio's row holds one button more, so it is wider than the
+   message box, as far as the room beside the side place lets it. */
+.fm-go-on[data-wide] {
+  --row: min(680px, 100vw - var(--stage-rails, 0px) - 32px);
+  width: var(--row);
+  margin-inline: calc((100% - var(--row)) / 2);
+}
+.fm-go-on-apart {
+  flex: 1 0 var(--space-3);
+}
+.fm-go-on-step {
+  flex: none;
+  margin-block: -6px;
+  margin-inline-end: -9px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-s);
+  background: var(--on-button-main);
+  color: var(--button-main);
+  font-size: var(--text-sm);
+  line-height: 24px;
+}
+/* Green in Dark and Light. The other themes' main button already has that
+   color, so there Play is only tinted and Resume stays the one main button. */
+.fm-play {
+  --play-bg: var(--accent);
+  --play-fg: var(--on-accent);
+  --play-line: transparent;
+}
+.fm-play:hover:enabled {
+  --play-bg: var(--accent-hover);
+}
+[data-color-theme] .fm-play {
+  --play-bg: var(--button-second-bg);
+  --play-fg: var(--accent);
+  --play-line: var(--accent);
+}
+[data-color-theme] .fm-play:hover:enabled {
+  --play-bg: var(--accent-dim);
+}
+.fm-go-on > .fm-game-error {
+  margin: var(--space-2) 0 0;
+  text-align: center;
 }
 .fm-go-on-words {
   /* Room for the letters that hang under a line as tall as the button's. */

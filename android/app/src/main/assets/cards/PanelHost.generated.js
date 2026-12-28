@@ -118232,43 +118232,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go on to: ${step}`;
   }
-  function gameGoOnWith(input2) {
-    const name = input2.name;
-    const step = input2.step;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تابع ${name}: ${step}`;
-      case "cs":
-        return `Pokračovat, ${name}: ${step}`;
-      case "de":
-        return `Weiter mit ${name}: ${step}`;
-      case "es":
-        return `Seguir con ${name}: ${step}`;
-      case "fr":
-        return `Continuer ${name} : ${step}`;
-      case "ja":
-        return `${name} を続ける：${step}`;
-      case "ko":
-        return `${name} 계속하기: ${step}`;
-      case "pl":
-        return `Wróć do gry ${name}: ${step}`;
-      case "pt-BR":
-        return `Continuar ${name}: ${step}`;
-      case "ru":
-        return `Продолжить ${name}: ${step}`;
-      case "vi":
-        return `Tiếp tục ${name}: ${step}`;
-      case "zh-Hans":
-        return `继续 ${name}：${step}`;
-      case "zh-Hant":
-        return `繼續 ${name}：${step}`;
-      case "en-XA":
-        return `[Ĝö öñ ŵîţĥ ${name}: ${step} ~~~~~]`;
-      case "ar-XB":
-        return `‮Go on with ‬${name}‮: ‬${step}`;
-    }
-    return `Go on with ${name}: ${step}`;
-  }
   function gameGuideChecked(input2) {
     const date2 = input2.date;
     switch (currentLanguage()) {
@@ -120934,6 +120897,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I could not read what I remember about your games, so I changed nothing.`;
   }
+  function gameMenu(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: المزيد`;
+      case "cs":
+        return `${name}: více`;
+      case "de":
+        return `${name}: mehr`;
+      case "es":
+        return `${name}: más`;
+      case "fr":
+        return `${name} : plus`;
+      case "ja":
+        return `${name}: その他`;
+      case "ko":
+        return `${name}: 더 보기`;
+      case "pl":
+        return `${name}: więcej`;
+      case "pt-BR":
+        return `${name}: mais`;
+      case "ru":
+        return `${name}: ещё`;
+      case "vi":
+        return `${name}: thêm`;
+      case "zh-Hans":
+        return `${name}：更多`;
+      case "zh-Hant":
+        return `${name}：更多`;
+      case "en-XA":
+        return `[${name}: ɱöŕé ~~]`;
+      case "ar-XB":
+        return `${name}‮: more‬`;
+    }
+    return `${name}: more`;
+  }
   function gameMine() {
     switch (currentLanguage()) {
       case "ar":
@@ -121208,11 +121207,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新遊戲`;
       case "en-XA":
-        return `[Ñéŵ ĝáɱé ~~~]`;
+        return `[Ñéŵ Ĝáɱé ~~~]`;
       case "ar-XB":
-        return `‮New game‬`;
+        return `‮New Game‬`;
     }
-    return `New game`;
+    return `New Game`;
   }
   function gameNewTitle() {
     switch (currentLanguage()) {
@@ -126165,6 +126164,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Do the last steps in the store yourself. The GM guides you, and never publishes for you.`;
   }
+  function gameResume(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استأنف ${name}`;
+      case "cs":
+        return `Pokračovat ve hře ${name}`;
+      case "de":
+        return `${name} fortsetzen`;
+      case "es":
+        return `Reanudar ${name}`;
+      case "fr":
+        return `Reprendre ${name}`;
+      case "ja":
+        return `${name} を再開`;
+      case "ko":
+        return `${name} 이어서 하기`;
+      case "pl":
+        return `Wznów ${name}`;
+      case "pt-BR":
+        return `Retomar ${name}`;
+      case "ru":
+        return `Продолжить ${name}`;
+      case "vi":
+        return `Tiếp tục ${name}`;
+      case "zh-Hans":
+        return `继续 ${name}`;
+      case "zh-Hant":
+        return `繼續 ${name}`;
+      case "en-XA":
+        return `[Ŕéšûɱé ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Resume ‬${name}`;
+    }
+    return `Resume ${name}`;
+  }
   function gameRetryHint() {
     switch (currentLanguage()) {
       case "ar":
@@ -127673,6 +127708,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You can start with one. I keep all words in one place, so more languages are easy to add later.‬`;
     }
     return `You can start with one. I keep all words in one place, so more languages are easy to add later.`;
+  }
+  function gameStartAnother() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ لعبة أخرى`;
+      case "cs":
+        return `Začít další hru`;
+      case "de":
+        return `Ein weiteres Spiel starten`;
+      case "es":
+        return `Empezar otro juego`;
+      case "fr":
+        return `Commencer un autre jeu`;
+      case "ja":
+        return `別のゲームを始める`;
+      case "ko":
+        return `다른 게임 시작하기`;
+      case "pl":
+        return `Zacznij kolejną grę`;
+      case "pt-BR":
+        return `Começar outro jogo`;
+      case "ru":
+        return `Начать другую игру`;
+      case "vi":
+        return `Bắt đầu trò chơi khác`;
+      case "zh-Hans":
+        return `再开始一个游戏`;
+      case "zh-Hant":
+        return `再開始一個遊戲`;
+      case "en-XA":
+        return `[Šţáŕţ áñöţĥéŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Start another game‬`;
+    }
+    return `Start another game`;
   }
   function gameStartEmpty() {
     switch (currentLanguage()) {
@@ -147776,37 +147846,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function mergeButtonReviewCarefully() {
     switch (currentLanguage()) {
       case "ar":
-        return `مراجعة متأنية`;
+        return `المراجعة أولًا`;
       case "cs":
-        return `Pečlivě posoudit`;
+        return `Nejdřív zkontrolovat`;
       case "de":
-        return `Sorgfältig prüfen`;
+        return `Zuerst prüfen`;
       case "es":
-        return `Revisar con cuidado`;
+        return `Revisar primero`;
       case "fr":
-        return `Revoir minutieusement`;
+        return `Revoir d’abord`;
       case "ja":
-        return `慎重にレビュー`;
+        return `先にレビュー`;
       case "ko":
-        return `신중하게 검토`;
+        return `먼저 검토`;
       case "pl":
-        return `Zrecenzuj starannie`;
+        return `Najpierw zrecenzuj`;
       case "pt-BR":
-        return `Revisar com cuidado`;
+        return `Revisar primeiro`;
       case "ru":
-        return `Провести тщательное ревью`;
+        return `Сначала ревью`;
       case "vi":
-        return `Rà soát kỹ`;
+        return `Rà soát trước`;
       case "zh-Hans":
-        return `仔细审查`;
+        return `先审查`;
       case "zh-Hant":
-        return `仔細審查`;
+        return `先審查`;
       case "en-XA":
-        return `[Ŕéṽîéŵ çáŕéƒûļļý ~~~~~~]`;
+        return `[Ŕéṽîéŵ ƒîŕšţ ~~~~]`;
       case "ar-XB":
-        return `‮Review carefully‬`;
+        return `‮Review first‬`;
     }
-    return `Review carefully`;
+    return `Review first`;
   }
   function mergeButtonSendForReview() {
     switch (currentLanguage()) {
@@ -149333,6 +149403,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.‬`;
     }
     return `A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.`;
+  }
+  function mergeRefusedCostLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.`;
+      case "cs":
+        return `Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.`;
+      case "de":
+        return `Die Arbeit an dieser Aufgabe wurde am Kostenlimit mittendrin angehalten, deshalb habe ich nicht zusammengeführt. Beantworte die Karte zum Limit, lass die Arbeit fertig werden und führe dann zusammen.`;
+      case "es":
+        return `El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.`;
+      case "fr":
+        return `Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.`;
+      case "ja":
+        return `このタスクの作業は費用の上限で途中で止まったため、マージしませんでした。上限についてのカードに答え、作業を終わらせてからマージしてください。`;
+      case "ko":
+        return `이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.`;
+      case "pl":
+        return `Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.`;
+      case "pt-BR":
+        return `O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.`;
+      case "ru":
+        return `Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.`;
+      case "vi":
+        return `Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.`;
+      case "zh-Hans":
+        return `这个任务的工作在达到费用上限时中途停下了，所以我没有合并。请先回答关于上限的卡片，让工作完成，然后再合并。`;
+      case "zh-Hant":
+        return `這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。`;
+      case "en-XA":
+        return `[Ŵöŕķ öñ ţĥîš ţášķ šţöþþéð þáŕţ ŵáý áţ îţš çöšţ ļîɱîţ, šö Î ðîð ñöţ ɱéŕĝé. Åñšŵéŕ ţĥé çáŕð áƀöûţ ţĥé ļîɱîţ, ļéţ ţĥé ŵöŕķ ƒîñîšĥ, ţĥéñ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.‬`;
+    }
+    return `Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.`;
   }
   function mergeRefusedEarlier() {
     switch (currentLanguage()) {
@@ -188708,6 +188813,79 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `the task is gone`;
   }
+  function recordNoteHighRiskReviewStarted(input2) {
+    const at = input2.at;
+    const key2 = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة ${key2} للإصدار ${at} قبل أن يطلب منك الدمج`;
+      case "cs":
+        return `změna má vysoké riziko, proto aplikace spustila kontrolu ${key2} verze ${at}, než vás požádá o sloučení`;
+      case "de":
+        return `hohes Risiko, daher hat die App Review ${key2} von Version ${at} gestartet, bevor sie Sie um das Zusammenführen bittet`;
+      case "es":
+        return `riesgo alto, así que la app inició la revisión ${key2} de la versión ${at} antes de pedirte que fusiones`;
+      case "fr":
+        return `risque élevé : l’application a lancé la revue ${key2} de la version ${at} avant de vous demander de fusionner`;
+      case "ja":
+        return `リスクが高いため、マージをお願いする前にアプリがバージョン ${at} のレビュー ${key2} を開始しました`;
+      case "ko":
+        return `위험도가 높아 병합을 요청하기 전에 앱이 버전 ${at}의 검토 ${key2}을(를) 시작했습니다`;
+      case "pl":
+        return `wysokie ryzyko, więc aplikacja rozpoczęła recenzję ${key2} wersji ${at}, zanim poprosi Cię o scalenie`;
+      case "pt-BR":
+        return `risco alto, então o app iniciou a revisão ${key2} da versão ${at} antes de pedir que você faça o merge`;
+      case "ru":
+        return `высокий риск, поэтому приложение начало ревью ${key2} версии ${at}, прежде чем просить вас о слиянии`;
+      case "vi":
+        return `rủi ro cao nên ứng dụng đã bắt đầu rà soát ${key2} của phiên bản ${at} trước khi nhờ bạn hợp nhất`;
+      case "zh-Hans":
+        return `风险较高，因此应用在请你合并前先启动了对版本 ${at} 的审查 ${key2}`;
+      case "zh-Hant":
+        return `風險較高，因此應用程式在請你合併前先啟動了對版本 ${at} 的審查 ${key2}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, šö ţĥé áþþ šţáŕţéð ŕéṽîéŵ ${key2} öƒ ṽéŕšîöñ ${at} ƀéƒöŕé ášķîñĝ ýöû ţö ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, so the app started review ‬${key2}‮ of version ‬${at}‮ before asking you to merge‬`;
+    }
+    return `rated high risk, so the app started review ${key2} of version ${at} before asking you to merge`;
+  }
+  function recordNoteHighRiskReviewUndone(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: ${reason}`;
+      case "cs":
+        return `změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: ${reason}`;
+      case "de":
+        return `hohes Risiko, aber die App konnte das Review nicht starten: ${reason}`;
+      case "es":
+        return `riesgo alto, pero la app no pudo iniciar su revisión: ${reason}`;
+      case "fr":
+        return `risque élevé, mais l’application n’a pas pu lancer sa revue : ${reason}`;
+      case "ja":
+        return `リスクが高い変更ですが、アプリはレビューを開始できませんでした: ${reason}`;
+      case "ko":
+        return `위험도가 높지만 앱이 검토를 시작하지 못했습니다: ${reason}`;
+      case "pl":
+        return `wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: ${reason}`;
+      case "pt-BR":
+        return `risco alto, mas o app não conseguiu iniciar a revisão: ${reason}`;
+      case "ru":
+        return `высокий риск, но приложение не смогло начать ревью: ${reason}`;
+      case "vi":
+        return `rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: ${reason}`;
+      case "zh-Hans":
+        return `风险较高，但应用无法启动审查：${reason}`;
+      case "zh-Hant":
+        return `風險較高，但應用程式無法啟動審查：${reason}`;
+      case "en-XA":
+        return `[ŕáţéð ĥîĝĥ ŕîšķ, ƀûţ ţĥé áþþ çöûļð ñöţ šţáŕţ îţš ŕéṽîéŵ: ${reason} ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮rated high risk, but the app could not start its review: ‬${reason}`;
+    }
+    return `rated high risk, but the app could not start its review: ${reason}`;
+  }
   function recordNoteHostBrowserControlReturned() {
     switch (currentLanguage()) {
       case "ar":
@@ -204790,37 +204968,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function refuseShowACardWithAModelMenu() {
     switch (currentLanguage()) {
       case "ar":
-        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج`;
       case "cs":
-        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení`;
       case "de":
-        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte`;
       case "es":
-        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+        return `Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión`;
       case "fr":
-        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+        return `Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion`;
       case "ja":
-        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+        return `先に計画カードの批評か、マージカードの先にレビューを表示してください`;
       case "ko":
-        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+        return `먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요`;
       case "pl":
-        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+        return `Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia`;
       case "pt-BR":
-        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+        return `Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge`;
       case "ru":
-        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+        return `Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния`;
       case "vi":
-        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước`;
       case "zh-Hans":
-        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+        return `请先显示计划卡片的评审或合并卡片的先审查`;
       case "zh-Hant":
-        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+        return `請先顯示計畫卡片的評審或合併卡片的先審查`;
       case "en-XA":
-        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ ƒîŕšţ ƀûţţöñ ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+        return `‮Show a plan card's Critique or a merge card's Review first button first‬`;
     }
-    return `Show a plan card's Critique or a merge card's Review carefully first`;
+    return `Show a plan card's Critique or a merge card's Review first button first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -212075,37 +212253,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `يغيّر ما يحدث افتراضيًا`;
+        return `يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره`;
       case "cs":
-        return `mění výchozí chování`;
+        return `něco odebírá nebo mění to, co nikdo měnit nechtěl`;
       case "de":
-        return `ändert, was standardmäßig geschieht`;
+        return `nimmt etwas weg oder ändert, was niemand ändern wollte`;
       case "es":
-        return `cambia lo que ocurre de forma predeterminada`;
+        return `quita algo o cambia lo que nadie pidió cambiar`;
       case "fr":
-        return `change ce qui se passe par défaut`;
+        return `retire quelque chose, ou modifie ce que personne n’a demandé de modifier`;
       case "ja":
-        return `既定の動作が変わる`;
+        return `何かがなくなる、または頼まれていない変更`;
       case "ko":
-        return `기본으로 일어나는 일이 바뀜`;
+        return `무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈`;
       case "pl":
-        return `zmienia to, co dzieje się domyślnie`;
+        return `zabiera coś lub zmienia to, o czego zmianę nikt nie prosił`;
       case "pt-BR":
-        return `muda o que acontece por padrão`;
+        return `tira algo ou muda o que ninguém pediu para mudar`;
       case "ru":
-        return `меняет то, что происходит по умолчанию`;
+        return `убирает что-то или меняет то, что никто не просил менять`;
       case "vi":
-        return `thay đổi hành vi mặc định`;
+        return `bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu`;
       case "zh-Hans":
-        return `改变了默认情况下发生的事`;
+        return `去掉了某些内容，或改变了没人要求改变的内容`;
       case "zh-Hant":
-        return `改變預設會發生的事`;
+        return `移除了某些內容，或改變了沒人要求改變的內容`;
       case "en-XA":
-        return `[çĥáñĝéš ŵĥáţ ĥáþþéñš ƀý ðéƒáûļţ ~~~~~~~~~~~]`;
+        return `[ţáķéš šöɱéţĥîñĝ áŵáý, öŕ çĥáñĝéš ŵĥáţ ñöƀöðý ášķéð ţö çĥáñĝé ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮changes what happens by default‬`;
+        return `‮takes something away, or changes what nobody asked to change‬`;
     }
-    return `changes what happens by default`;
+    return `takes something away, or changes what nobody asked to change`;
   }
   function riskBehaviorLow() {
     switch (currentLanguage()) {
@@ -212145,37 +212323,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskBehaviorMedium() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضيف شيئًا يختار الشخص تفعيله`;
+        return `يضيف شيئًا أو يغيّره كما طُلب`;
       case "cs":
-        return `přidává něco, co si člověk sám zapne`;
+        return `přidává nebo mění něco podle zadání`;
       case "de":
-        return `fügt etwas hinzu, das man selbst wählt`;
+        return `fügt etwas hinzu oder ändert es, wie gewünscht`;
       case "es":
-        return `agrega algo que una persona decide usar`;
+        return `agrega o cambia algo, como se pidió`;
       case "fr":
-        return `ajoute quelque chose qu’on choisit d’activer`;
+        return `ajoute ou modifie quelque chose, comme demandé`;
       case "ja":
-        return `利用者が選んで使える機能の追加`;
+        return `頼まれたとおりの追加や変更`;
       case "ko":
-        return `사용자가 선택해서 쓰는 기능 추가`;
+        return `요청한 대로 무언가를 추가하거나 바꿈`;
       case "pl":
-        return `dodaje coś, co trzeba samemu włączyć`;
+        return `dodaje lub zmienia coś zgodnie z prośbą`;
       case "pt-BR":
-        return `acrescenta algo que a pessoa escolhe usar`;
+        return `acrescenta ou muda algo, como pedido`;
       case "ru":
-        return `добавляет то, что человек включает сам`;
+        return `добавляет или меняет что-то, как просили`;
       case "vi":
-        return `thêm một tùy chọn người dùng chủ động bật`;
+        return `thêm hoặc thay đổi điều gì đó, đúng như yêu cầu`;
       case "zh-Hans":
-        return `新增了人们可自行选择启用的内容`;
+        return `按要求新增或改变了内容`;
       case "zh-Hant":
-        return `新增使用者可自行選擇的功能`;
+        return `依要求新增或改變了內容`;
       case "en-XA":
-        return `[áððš šöɱéţĥîñĝ á þéŕšöñ öþţš îñţö ~~~~~~~~~~~]`;
+        return `[áððš öŕ çĥáñĝéš šöɱéţĥîñĝ, áš ášķéð ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮adds something a person opts into‬`;
+        return `‮adds or changes something, as asked‬`;
     }
-    return `adds something a person opts into`;
+    return `adds or changes something, as asked`;
   }
   function riskBlast() {
     switch (currentLanguage()) {
@@ -213020,37 +213198,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskUndoHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج`;
+        return `صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج`;
       case "cs":
-        return `obtížné: data přepsána, vydána nebo odeslána ven`;
+        return `obtížné: data smazána nebo přepsána, vydána nebo odeslána ven`;
       case "de":
-        return `schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet`;
+        return `schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet`;
       case "es":
-        return `difícil: datos reescritos, publicados o enviados fuera`;
+        return `difícil: datos borrados o reescritos, publicados o enviados fuera`;
       case "fr":
-        return `difficile : données réécrites, publiées ou envoyées à l’extérieur`;
+        return `difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur`;
       case "ja":
-        return `難しい：データの書き換え、リリース、外部への送信`;
+        return `難しい：データの削除や書き換え、リリース、外部への送信`;
       case "ko":
-        return `어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
+        return `어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
       case "pl":
-        return `trudne: dane nadpisane, wydane lub wysłane na zewnątrz`;
+        return `trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz`;
       case "pt-BR":
-        return `difícil: dados reescritos, publicados ou enviados para fora`;
+        return `difícil: dados apagados ou reescritos, publicados ou enviados para fora`;
       case "ru":
-        return `сложно: данные перезаписаны, выпущены в релизе или отправлены наружу`;
+        return `сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу`;
       case "vi":
-        return `khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài`;
+        return `khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài`;
       case "zh-Hans":
-        return `困难：数据被改写、已发布或已发送到外部`;
+        return `困难：数据被删除或改写、已发布或已发送到外部`;
       case "zh-Hant":
-        return `困難：資料被改寫、已發布或已送出`;
+        return `困難：資料被刪除或改寫、已發布或已送出`;
       case "en-XA":
-        return `[ĥáŕð: ðáţá ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~]`;
+        return `[ĥáŕð: ðáţá ðéļéţéð öŕ ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮hard: data rewritten, released or sent outside‬`;
+        return `‮hard: data deleted or rewritten, released or sent outside‬`;
     }
-    return `hard: data rewritten, released or sent outside`;
+    return `hard: data deleted or rewritten, released or sent outside`;
   }
   function riskUndoLow() {
     switch (currentLanguage()) {
@@ -225419,6 +225597,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Make text and everything around it larger or smaller. ‬${larger}‮ and ‬${smaller}‮ change the same size.‬`;
     }
     return `Make text and everything around it larger or smaller. ${larger} and ${smaller} change the same size.`;
+  }
+  function settingsAppearanceStudioOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء كل شيء مفتوحًا في الاستوديو`;
+      case "cs":
+        return `Nechat ve studiu vše otevřené`;
+      case "de":
+        return `Im Studio alles offen lassen`;
+      case "es":
+        return `Mantener todo abierto en el estudio`;
+      case "fr":
+        return `Garder tout ouvert dans le studio`;
+      case "ja":
+        return `スタジオですべて開いたままにする`;
+      case "ko":
+        return `스튜디오에 모두 열어 두기`;
+      case "pl":
+        return `Zostaw w studiu wszystko otwarte`;
+      case "pt-BR":
+        return `Manter tudo aberto no estúdio`;
+      case "ru":
+        return `Держать в студии всё открытым`;
+      case "vi":
+        return `Giữ mọi thứ mở trong studio`;
+      case "zh-Hans":
+        return `让工作室里的一切保持打开`;
+      case "zh-Hant":
+        return `讓工作室裡的一切保持開啟`;
+      case "en-XA":
+        return `[Ķééþ éṽéŕýţĥîñĝ öþéñ öñ ţĥé šţûðîö ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep everything open on the studio‬`;
+    }
+    return `Keep everything open on the studio`;
+  }
+  function settingsAppearanceStudioOpenDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى مربع الرسالة وآخر رسائلك أسفل اللوحة دائمًا، وتقف اللوحات على الجانبين. عند الإيقاف، تُفتح على اليمين عندما تطلبها.`;
+      case "cs":
+        return `Pole pro zprávu a poslední zprávy jsou vždy pod deskou a panely po obou stranách. Když je vypnuto, otevřou se vpravo, až o ně požádáte.`;
+      case "de":
+        return `Das Nachrichtenfeld und deine letzten Nachrichten stehen immer unter dem Brett, Panels auf beiden Seiten. Ausgeschaltet öffnen sie sich rechts, wenn du sie brauchst.`;
+      case "es":
+        return `El cuadro de mensaje y tus últimos mensajes están siempre bajo el tablero, y los paneles a ambos lados. Si está desactivado, se abren a la derecha cuando los pides.`;
+      case "fr":
+        return `La zone de message et vos derniers messages restent sous le plateau, et les panneaux des deux côtés. Désactivé, ils s’ouvrent à droite quand vous les demandez.`;
+      case "ja":
+        return `メッセージ欄と最近のメッセージがいつもボードの下に、パネルが両側に表示されます。オフにすると、必要なときに右側に開きます。`;
+      case "ko":
+        return `메시지 상자와 최근 메시지가 항상 보드 아래에, 패널이 양쪽에 표시됩니다. 끄면 필요할 때 오른쪽에 열립니다.`;
+      case "pl":
+        return `Pole wiadomości i ostatnie wiadomości są zawsze pod planszą, a panele po obu stronach. Po wyłączeniu otwierają się po prawej, gdy o nie poprosisz.`;
+      case "pt-BR":
+        return `A caixa de mensagem e suas últimas mensagens ficam sempre abaixo do tabuleiro, e os painéis dos dois lados. Desativado, eles abrem à direita quando você pede.`;
+      case "ru":
+        return `Поле сообщения и последние сообщения всегда под доской, а панели по обе стороны. Если выключено, они открываются справа, когда нужны.`;
+      case "vi":
+        return `Ô tin nhắn và các tin nhắn gần nhất luôn nằm dưới bảng chơi, còn các bảng nằm hai bên. Khi tắt, chúng mở ở bên phải khi bạn cần.`;
+      case "zh-Hans":
+        return `消息框和最近的消息一直在棋盘下方，面板在两侧。关闭后，需要时它们会在右侧打开。`;
+      case "zh-Hant":
+        return `訊息框和最近的訊息一直在棋盤下方，面板在兩側。關閉後，需要時它們會在右側開啟。`;
+      case "en-XA":
+        return `[Ţĥé ɱéššáĝé ƀöẋ áñð ýöûŕ ļášţ ɱéššáĝéš áļŵáýš šţáñð ûñðéŕ ţĥé ƀöáŕð, áñð þáñéļš šţáñð öñ ƀöţĥ šîðéš. Öƒƒ, ţĥéý öþéñ öñ ţĥé ŕîĝĥţ ŵĥéñ ýöû ášķ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The message box and your last messages always stand under the board, and panels stand on both sides. Off, they open on the right when you ask for them.‬`;
+    }
+    return `The message box and your last messages always stand under the board, and panels stand on both sides. Off, they open on the right when you ask for them.`;
   }
   function settingsAppearanceTheme() {
     switch (currentLanguage()) {
@@ -287812,6 +288060,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Where each panel sits on your rails, in order.‬`;
     }
     return `Where each panel sits on your rails, in order.`;
+  }
+  function settingsPanelsIntroSide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُفتح هذه اللوحات على يمين الاستوديو. أوقف ما لا تريده هناك.`;
+      case "cs":
+        return `Tyto panely se otevírají vpravo ve studiu. Vypněte ty, které tam nechcete.`;
+      case "de":
+        return `Diese Panels öffnen sich rechts in deinem Studio. Schalte aus, was du dort nicht willst.`;
+      case "es":
+        return `Estos paneles se abren a la derecha de tu estudio. Desactiva los que no quieras ahí.`;
+      case "fr":
+        return `Ces panneaux s’ouvrent à droite de votre studio. Désactivez ceux dont vous ne voulez pas.`;
+      case "ja":
+        return `これらのパネルはスタジオの右側に開きます。不要なものはオフにしてください。`;
+      case "ko":
+        return `이 패널들은 스튜디오 오른쪽에 열립니다. 필요 없는 것은 끄세요.`;
+      case "pl":
+        return `Te panele otwierają się po prawej stronie studia. Wyłącz te, których tam nie chcesz.`;
+      case "pt-BR":
+        return `Estes painéis abrem à direita do seu estúdio. Desative os que você não quer ali.`;
+      case "ru":
+        return `Эти панели открываются справа в студии. Выключите те, что вам там не нужны.`;
+      case "vi":
+        return `Các bảng này mở ở bên phải studio của bạn. Tắt những bảng bạn không muốn.`;
+      case "zh-Hans":
+        return `这些面板会在工作室右侧打开。不想要的可以关掉。`;
+      case "zh-Hant":
+        return `這些面板會在工作室右側開啟。不想要的可以關掉。`;
+      case "en-XA":
+        return `[Ţĥéšé þáñéļš öþéñ öñ ţĥé ŕîĝĥţ öƒ ýöûŕ šţûðîö. Šŵîţçĥ öƒƒ ţĥé öñéš ýöû ðö ñöţ ŵáñţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These panels open on the right of your studio. Switch off the ones you do not want there.‬`;
+    }
+    return `These panels open on the right of your studio. Switch off the ones you do not want there.`;
   }
   function settingsPanelsKeysMove() {
     switch (currentLanguage()) {
@@ -356052,6 +356335,742 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Search settings`;
   }
+  function shellSideChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدردشة`;
+      case "cs":
+        return `Chat`;
+      case "de":
+        return `Chat`;
+      case "es":
+        return `Chat`;
+      case "fr":
+        return `Discussion`;
+      case "ja":
+        return `チャット`;
+      case "ko":
+        return `채팅`;
+      case "pl":
+        return `Czat`;
+      case "pt-BR":
+        return `Conversa`;
+      case "ru":
+        return `Чат`;
+      case "vi":
+        return `Trò chuyện`;
+      case "zh-Hans":
+        return `聊天`;
+      case "zh-Hant":
+        return `聊天`;
+      case "en-XA":
+        return `[Çĥáţ ~~]`;
+      case "ar-XB":
+        return `‮Chat‬`;
+    }
+    return `Chat`;
+  }
+  function shellSideClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق اللوحات`;
+      case "cs":
+        return `Zavřít panely`;
+      case "de":
+        return `Panels schließen`;
+      case "es":
+        return `Cerrar paneles`;
+      case "fr":
+        return `Fermer les panneaux`;
+      case "ja":
+        return `パネルを閉じる`;
+      case "ko":
+        return `패널 닫기`;
+      case "pl":
+        return `Zamknij panele`;
+      case "pt-BR":
+        return `Fechar painéis`;
+      case "ru":
+        return `Закрыть панели`;
+      case "vi":
+        return `Đóng bảng`;
+      case "zh-Hans":
+        return `关闭面板`;
+      case "zh-Hant":
+        return `關閉面板`;
+      case "en-XA":
+        return `[Çļöšé þáñéļš ~~~~]`;
+      case "ar-XB":
+        return `‮Close panels‬`;
+    }
+    return `Close panels`;
+  }
+  function shellSideEmpty(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء في ${title} بعد.`;
+      case "cs":
+        return `${title}: zatím nic.`;
+      case "de":
+        return `Noch nichts in ${title}.`;
+      case "es":
+        return `Todavía no hay nada en ${title}.`;
+      case "fr":
+        return `Rien dans ${title} pour l’instant.`;
+      case "ja":
+        return `${title}にはまだ何もありません。`;
+      case "ko":
+        return `${title}에 아직 아무것도 없습니다.`;
+      case "pl":
+        return `${title}: jeszcze nic tu nie ma.`;
+      case "pt-BR":
+        return `Ainda não há nada em ${title}.`;
+      case "ru":
+        return `${title}: пока пусто.`;
+      case "vi":
+        return `Chưa có gì trong ${title}.`;
+      case "zh-Hans":
+        return `${title}里还没有内容。`;
+      case "zh-Hant":
+        return `${title}裡還沒有內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îñ ${title} ýéţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing in ‬${title}‮ yet.‬`;
+    }
+    return `Nothing in ${title} yet.`;
+  }
+  function shellSideGmAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجابك`;
+      case "cs":
+        return `Odpověděl vám`;
+      case "de":
+        return `Hat dir geantwortet`;
+      case "es":
+        return `Te respondió`;
+      case "fr":
+        return `Vous a répondu`;
+      case "ja":
+        return `返事が届きました`;
+      case "ko":
+        return `답장했습니다`;
+      case "pl":
+        return `Odpowiedź czeka`;
+      case "pt-BR":
+        return `Respondeu a você`;
+      case "ru":
+        return `Ответ готов`;
+      case "vi":
+        return `Đã trả lời bạn`;
+      case "zh-Hans":
+        return `已回复你`;
+      case "zh-Hant":
+        return `已回覆你`;
+      case "en-XA":
+        return `[Åñšŵéŕéð ýöû ~~~~]`;
+      case "ar-XB":
+        return `‮Answered you‬`;
+    }
+    return `Answered you`;
+  }
+  function shellSideGmReading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرأ رسالتك`;
+      case "cs":
+        return `Čte vaši zprávu`;
+      case "de":
+        return `Liest deine Nachricht`;
+      case "es":
+        return `Lee tu mensaje`;
+      case "fr":
+        return `Lit votre message`;
+      case "ja":
+        return `メッセージを読んでいます`;
+      case "ko":
+        return `메시지를 읽는 중`;
+      case "pl":
+        return `Czyta twoją wiadomość`;
+      case "pt-BR":
+        return `Lendo sua mensagem`;
+      case "ru":
+        return `Читает ваше сообщение`;
+      case "vi":
+        return `Đang đọc tin nhắn của bạn`;
+      case "zh-Hans":
+        return `正在读你的消息`;
+      case "zh-Hant":
+        return `正在讀你的訊息`;
+      case "en-XA":
+        return `[Ŕéáðîñĝ ýöûŕ ɱéššáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reading your message‬`;
+    }
+    return `Reading your message`;
+  }
+  function shellSideGmWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل`;
+      case "cs":
+        return `Pracuje`;
+      case "de":
+        return `Arbeitet`;
+      case "es":
+        return `Trabajando`;
+      case "fr":
+        return `Au travail`;
+      case "ja":
+        return `作業中`;
+      case "ko":
+        return `작업 중`;
+      case "pl":
+        return `Pracuje`;
+      case "pt-BR":
+        return `Trabalhando`;
+      case "ru":
+        return `Работает`;
+      case "vi":
+        return `Đang làm việc`;
+      case "zh-Hans":
+        return `正在工作`;
+      case "zh-Hant":
+        return `正在工作`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Working‬`;
+    }
+    return `Working`;
+  }
+  function shellSideGmWriting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتب الرد`;
+      case "cs":
+        return `Odepisuje`;
+      case "de":
+        return `Schreibt zurück`;
+      case "es":
+        return `Te responde`;
+      case "fr":
+        return `Vous répond`;
+      case "ja":
+        return `返事を書いています`;
+      case "ko":
+        return `답장을 쓰는 중`;
+      case "pl":
+        return `Odpisuje`;
+      case "pt-BR":
+        return `Respondendo`;
+      case "ru":
+        return `Пишет ответ`;
+      case "vi":
+        return `Đang trả lời`;
+      case "zh-Hans":
+        return `正在回复`;
+      case "zh-Hant":
+        return `正在回覆`;
+      case "en-XA":
+        return `[Ŵŕîţîñĝ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Writing back‬`;
+    }
+    return `Writing back`;
+  }
+  function shellSideMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المزيد`;
+      case "cs":
+        return `Více`;
+      case "de":
+        return `Mehr`;
+      case "es":
+        return `Más`;
+      case "fr":
+        return `Plus`;
+      case "ja":
+        return `その他`;
+      case "ko":
+        return `더 보기`;
+      case "pl":
+        return `Więcej`;
+      case "pt-BR":
+        return `Mais`;
+      case "ru":
+        return `Ещё`;
+      case "vi":
+        return `Thêm`;
+      case "zh-Hans":
+        return `更多`;
+      case "zh-Hant":
+        return `更多`;
+      case "en-XA":
+        return `[Ṁöŕé ~~]`;
+      case "ar-XB":
+        return `‮More‬`;
+    }
+    return `More`;
+  }
+  function shellSideMoreLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المزيد من اللوحات`;
+      case "cs":
+        return `Další panely`;
+      case "de":
+        return `Weitere Panels`;
+      case "es":
+        return `Más paneles`;
+      case "fr":
+        return `Plus de panneaux`;
+      case "ja":
+        return `その他のパネル`;
+      case "ko":
+        return `패널 더 보기`;
+      case "pl":
+        return `Więcej paneli`;
+      case "pt-BR":
+        return `Mais painéis`;
+      case "ru":
+        return `Другие панели`;
+      case "vi":
+        return `Thêm bảng`;
+      case "zh-Hans":
+        return `更多面板`;
+      case "zh-Hant":
+        return `更多面板`;
+      case "en-XA":
+        return `[Ṁöŕé þáñéļš ~~~~]`;
+      case "ar-XB":
+        return `‮More panels‬`;
+    }
+    return `More panels`;
+  }
+  function shellSidePanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات`;
+      case "cs":
+        return `Panely`;
+      case "de":
+        return `Panels`;
+      case "es":
+        return `Paneles`;
+      case "fr":
+        return `Panneaux`;
+      case "ja":
+        return `パネル`;
+      case "ko":
+        return `패널`;
+      case "pl":
+        return `Panele`;
+      case "pt-BR":
+        return `Painéis`;
+      case "ru":
+        return `Панели`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `面板`;
+      case "zh-Hant":
+        return `面板`;
+      case "en-XA":
+        return `[Þáñéļš ~~]`;
+      case "ar-XB":
+        return `‮Panels‬`;
+    }
+    return `Panels`;
+  }
+  function shellSideShowOne() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض واحدة`;
+      case "cs":
+        return `Zobrazit jeden`;
+      case "de":
+        return `Eins zeigen`;
+      case "es":
+        return `Mostrar uno`;
+      case "fr":
+        return `En afficher un`;
+      case "ja":
+        return `1つ表示`;
+      case "ko":
+        return `하나만 보기`;
+      case "pl":
+        return `Pokaż jeden`;
+      case "pt-BR":
+        return `Mostrar um`;
+      case "ru":
+        return `Показать одну`;
+      case "vi":
+        return `Hiện một bảng`;
+      case "zh-Hans":
+        return `显示一个`;
+      case "zh-Hant":
+        return `顯示一個`;
+      case "en-XA":
+        return `[Šĥöŵ öñé ~~~]`;
+      case "ar-XB":
+        return `‮Show one‬`;
+    }
+    return `Show one`;
+  }
+  function shellSideShowTwo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض اثنتين`;
+      case "cs":
+        return `Zobrazit dva`;
+      case "de":
+        return `Zwei zeigen`;
+      case "es":
+        return `Mostrar dos`;
+      case "fr":
+        return `En afficher deux`;
+      case "ja":
+        return `2つ表示`;
+      case "ko":
+        return `두 개 보기`;
+      case "pl":
+        return `Pokaż dwa`;
+      case "pt-BR":
+        return `Mostrar dois`;
+      case "ru":
+        return `Показать две`;
+      case "vi":
+        return `Hiện hai bảng`;
+      case "zh-Hans":
+        return `显示两个`;
+      case "zh-Hant":
+        return `顯示兩個`;
+      case "en-XA":
+        return `[Šĥöŵ ţŵö ~~~]`;
+      case "ar-XB":
+        return `‮Show two‬`;
+    }
+    return `Show two`;
+  }
+  function shellSideStartAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طرح سؤال`;
+      case "cs":
+        return `Zeptat se`;
+      case "de":
+        return `Eine Frage stellen`;
+      case "es":
+        return `Hacer una pregunta`;
+      case "fr":
+        return `Poser une question`;
+      case "ja":
+        return `質問する`;
+      case "ko":
+        return `질문하기`;
+      case "pl":
+        return `Zadaj pytanie`;
+      case "pt-BR":
+        return `Fazer uma pergunta`;
+      case "ru":
+        return `Задать вопрос`;
+      case "vi":
+        return `Đặt câu hỏi`;
+      case "zh-Hans":
+        return `问个问题`;
+      case "zh-Hant":
+        return `問個問題`;
+      case "en-XA":
+        return `[Åšķ á ǫûéšţîöñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Ask a question‬`;
+    }
+    return `Ask a question`;
+  }
+  function shellSideStartAskDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كيف يمكنني`;
+      case "cs":
+        return `Jak mohu`;
+      case "de":
+        return `Wie kann ich`;
+      case "es":
+        return `¿Cómo puedo`;
+      case "fr":
+        return `Comment puis-je`;
+      case "ja":
+        return `質問:`;
+      case "ko":
+        return `질문:`;
+      case "pl":
+        return `Jak mogę`;
+      case "pt-BR":
+        return `Como eu faço para`;
+      case "ru":
+        return `Как мне`;
+      case "vi":
+        return `Làm sao để tôi`;
+      case "zh-Hans":
+        return `我怎样才能`;
+      case "zh-Hant":
+        return `我怎樣才能`;
+      case "en-XA":
+        return `[Ĥöŵ ðö Î ~~~]`;
+      case "ar-XB":
+        return `‮How do I‬`;
+    }
+    return `How do I`;
+  }
+  function shellSideStartBroken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك شيء معطّل`;
+      case "cs":
+        return `Něco nefunguje`;
+      case "de":
+        return `Etwas ist kaputt`;
+      case "es":
+        return `Algo no funciona`;
+      case "fr":
+        return `Quelque chose ne marche pas`;
+      case "ja":
+        return `何かがおかしい`;
+      case "ko":
+        return `무언가 고장났어요`;
+      case "pl":
+        return `Coś nie działa`;
+      case "pt-BR":
+        return `Algo quebrou`;
+      case "ru":
+        return `Что-то сломалось`;
+      case "vi":
+        return `Có gì đó bị hỏng`;
+      case "zh-Hans":
+        return `有东西坏了`;
+      case "zh-Hant":
+        return `有東西壞了`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ îš ƀŕöķéñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Something is broken‬`;
+    }
+    return `Something is broken`;
+  }
+  function shellSideStartBrokenDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا معطّل:`;
+      case "cs":
+        return `Tohle nefunguje:`;
+      case "de":
+        return `Das ist kaputt:`;
+      case "es":
+        return `Esto no funciona:`;
+      case "fr":
+        return `Ceci ne marche pas :`;
+      case "ja":
+        return `おかしいところ:`;
+      case "ko":
+        return `고장난 부분:`;
+      case "pl":
+        return `To nie działa:`;
+      case "pt-BR":
+        return `Isto quebrou:`;
+      case "ru":
+        return `Вот что сломалось:`;
+      case "vi":
+        return `Phần này bị hỏng:`;
+      case "zh-Hans":
+        return `这里坏了：`;
+      case "zh-Hant":
+        return `這裡壞了：`;
+      case "en-XA":
+        return `[Ţĥîš îš ƀŕöķéñ: ~~~~~]`;
+      case "ar-XB":
+        return `‮This is broken:‬`;
+    }
+    return `This is broken:`;
+  }
+  function shellSideStartChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير شيء ما`;
+      case "cs":
+        return `Něco změnit`;
+      case "de":
+        return `Etwas ändern`;
+      case "es":
+        return `Cambiar algo`;
+      case "fr":
+        return `Changer quelque chose`;
+      case "ja":
+        return `何かを変える`;
+      case "ko":
+        return `무언가 바꾸기`;
+      case "pl":
+        return `Zmień coś`;
+      case "pt-BR":
+        return `Mudar algo`;
+      case "ru":
+        return `Что-то изменить`;
+      case "vi":
+        return `Thay đổi gì đó`;
+      case "zh-Hans":
+        return `改一改`;
+      case "zh-Hant":
+        return `改一改`;
+      case "en-XA":
+        return `[Çĥáñĝé šöɱéţĥîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Change something‬`;
+    }
+    return `Change something`;
+  }
+  function shellSideStartChangeDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من فضلك غيّر`;
+      case "cs":
+        return `Změňte prosím`;
+      case "de":
+        return `Bitte ändere`;
+      case "es":
+        return `Por favor, cambia`;
+      case "fr":
+        return `Changez, s’il vous plaît,`;
+      case "ja":
+        return `変えてほしいところ:`;
+      case "ko":
+        return `바꿔 주세요:`;
+      case "pl":
+        return `Zmień, proszę,`;
+      case "pt-BR":
+        return `Por favor, mude`;
+      case "ru":
+        return `Измените, пожалуйста,`;
+      case "vi":
+        return `Hãy thay đổi`;
+      case "zh-Hans":
+        return `请改一下`;
+      case "zh-Hant":
+        return `請改一下`;
+      case "en-XA":
+        return `[Þļéášé çĥáñĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Please change‬`;
+    }
+    return `Please change`;
+  }
+  function shellSideStartIdea() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديّ فكرة جديدة`;
+      case "cs":
+        return `Mám nový nápad`;
+      case "de":
+        return `Ich habe eine neue Idee`;
+      case "es":
+        return `Tengo una idea nueva`;
+      case "fr":
+        return `J’ai une nouvelle idée`;
+      case "ja":
+        return `新しいアイデアがある`;
+      case "ko":
+        return `새 아이디어가 있어요`;
+      case "pl":
+        return `Mam nowy pomysł`;
+      case "pt-BR":
+        return `Tenho uma ideia nova`;
+      case "ru":
+        return `У меня новая идея`;
+      case "vi":
+        return `Tôi có ý tưởng mới`;
+      case "zh-Hans":
+        return `我有个新点子`;
+      case "zh-Hant":
+        return `我有個新點子`;
+      case "en-XA":
+        return `[Î ĥáṽé á ñéŵ îðéá ~~~~~~]`;
+      case "ar-XB":
+        return `‮I have a new idea‬`;
+    }
+    return `I have a new idea`;
+  }
+  function shellSideStartIdeaDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فكرتي:`;
+      case "cs":
+        return `Můj nápad:`;
+      case "de":
+        return `Meine Idee:`;
+      case "es":
+        return `Mi idea:`;
+      case "fr":
+        return `Mon idée :`;
+      case "ja":
+        return `アイデア:`;
+      case "ko":
+        return `제 아이디어:`;
+      case "pl":
+        return `Mój pomysł:`;
+      case "pt-BR":
+        return `Minha ideia:`;
+      case "ru":
+        return `Моя идея:`;
+      case "vi":
+        return `Ý tưởng của tôi:`;
+      case "zh-Hans":
+        return `我的点子：`;
+      case "zh-Hant":
+        return `我的點子：`;
+      case "en-XA":
+        return `[Ṁý îðéá: ~~~]`;
+      case "ar-XB":
+        return `‮My idea:‬`;
+    }
+    return `My idea:`;
+  }
+  function shellSideTalk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدّث إلى GM`;
+      case "cs":
+        return `Promluvit si s GM`;
+      case "de":
+        return `Mit deinem GM sprechen`;
+      case "es":
+        return `Habla con tu GM`;
+      case "fr":
+        return `Parler à votre GM`;
+      case "ja":
+        return `GMと話す`;
+      case "ko":
+        return `GM과 이야기하기`;
+      case "pl":
+        return `Porozmawiaj z GM`;
+      case "pt-BR":
+        return `Fale com seu GM`;
+      case "ru":
+        return `Поговорить с GM`;
+      case "vi":
+        return `Nói chuyện với GM`;
+      case "zh-Hans":
+        return `和你的 GM 聊聊`;
+      case "zh-Hant":
+        return `和你的 GM 聊聊`;
+      case "en-XA":
+        return `[Ţáļķ ţö ýöûŕ ĜṀ ~~~~~]`;
+      case "ar-XB":
+        return `‮Talk to your GM‬`;
+    }
+    return `Talk to your GM`;
+  }
   function shellTopBarBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -404627,7 +405646,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreTitle,
     gameGenreWhy,
     gameGoOn,
-    gameGoOnWith,
     gameGuideChecked,
     gameGuideConsole,
     gameGuideCut,
@@ -404704,6 +405722,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameMemorySuggest,
     gameMemoryTitle,
     gameMemoryUnreadable,
+    gameMenu,
     gameMine,
     gameMultiplayerNote,
     gameMyPick,
@@ -404853,6 +405872,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
+    gameResume,
     gameRetryHint,
     gameRetryTitle,
     gameRetryWhy,
@@ -404896,6 +405916,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSpeaksPick,
     gameSpeaksTitle,
     gameSpeaksWhy,
+    gameStartAnother,
     gameStartEmpty,
     gameStartFailed,
     gameStartHint,
@@ -405493,6 +406514,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRecheckUnsure,
     mergeRecheckWords,
     mergeRefusedCommitted,
+    mergeRefusedCostLimit,
     mergeRefusedEarlier,
     mergeRefusedUnpushed,
     mergeRepairValidationEarlier,
@@ -406492,6 +407514,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteCrewWhyTaskCancelled,
     recordNoteCrewWhyTaskFailed,
     recordNoteCrewWhyTaskGone,
+    recordNoteHighRiskReviewStarted,
+    recordNoteHighRiskReviewUndone,
     recordNoteHostBrowserControlReturned,
     recordNoteHostBrowserControlTaken,
     recordNoteHostBrowserDownloaded,
@@ -407421,6 +408445,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceSizeDescription,
     settingsAppearanceSizeDescriptionKey,
     settingsAppearanceSizeDescriptionKeys,
+    settingsAppearanceStudioOpen,
+    settingsAppearanceStudioOpenDescription,
     settingsAppearanceTheme,
     settingsAppearanceThemeAll,
     settingsAppearanceThemeDark,
@@ -409085,6 +410111,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPanelsCollapsed,
     settingsPanelsHidden,
     settingsPanelsIntro,
+    settingsPanelsIntroSide,
     settingsPanelsKeysMove,
     settingsPanelsKeysOpenOrCollapse,
     settingsPanelsKeysOtherRail,
@@ -410886,6 +411913,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellSettingSearchGroup,
     shellSettingSearchHint,
     shellSettingSearchLabel,
+    shellSideChat,
+    shellSideClose,
+    shellSideEmpty,
+    shellSideGmAnswered,
+    shellSideGmReading,
+    shellSideGmWorking,
+    shellSideGmWriting,
+    shellSideMore,
+    shellSideMoreLabel,
+    shellSidePanels,
+    shellSideShowOne,
+    shellSideShowTwo,
+    shellSideStartAsk,
+    shellSideStartAskDraft,
+    shellSideStartBroken,
+    shellSideStartBrokenDraft,
+    shellSideStartChange,
+    shellSideStartChangeDraft,
+    shellSideStartIdea,
+    shellSideStartIdeaDraft,
+    shellSideTalk,
     shellTopBarBack,
     shellTopBarCloseWindow,
     shellTopBarMaximize,
@@ -414978,7 +416026,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreTitle": [],
     "gameGenreWhy": [],
     "gameGoOn": ["step"],
-    "gameGoOnWith": ["name", "step"],
     "gameGuideChecked": ["date"],
     "gameGuideConsole": [],
     "gameGuideCut": [],
@@ -415055,6 +416102,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameMemorySuggest": [],
     "gameMemoryTitle": [],
     "gameMemoryUnreadable": [],
+    "gameMenu": ["name"],
     "gameMine": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],
@@ -415204,6 +416252,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
+    "gameResume": ["name"],
     "gameRetryHint": [],
     "gameRetryTitle": [],
     "gameRetryWhy": [],
@@ -415247,6 +416296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSpeaksPick": [],
     "gameSpeaksTitle": [],
     "gameSpeaksWhy": [],
+    "gameStartAnother": [],
     "gameStartEmpty": [],
     "gameStartFailed": [],
     "gameStartHint": [],
@@ -415844,6 +416894,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRecheckUnsure": ["changes"],
     "mergeRecheckWords": [],
     "mergeRefusedCommitted": [],
+    "mergeRefusedCostLimit": [],
     "mergeRefusedEarlier": [],
     "mergeRefusedUnpushed": [],
     "mergeRepairValidationEarlier": ["result"],
@@ -416843,6 +417894,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteCrewWhyTaskCancelled": [],
     "recordNoteCrewWhyTaskFailed": [],
     "recordNoteCrewWhyTaskGone": [],
+    "recordNoteHighRiskReviewStarted": ["at", "key"],
+    "recordNoteHighRiskReviewUndone": ["reason"],
     "recordNoteHostBrowserControlReturned": [],
     "recordNoteHostBrowserControlTaken": [],
     "recordNoteHostBrowserDownloaded": ["file", "site"],
@@ -417772,6 +418825,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceSizeDescription": [],
     "settingsAppearanceSizeDescriptionKey": ["key"],
     "settingsAppearanceSizeDescriptionKeys": ["larger", "smaller"],
+    "settingsAppearanceStudioOpen": [],
+    "settingsAppearanceStudioOpenDescription": [],
     "settingsAppearanceTheme": [],
     "settingsAppearanceThemeAll": ["count"],
     "settingsAppearanceThemeDark": [],
@@ -419436,6 +420491,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPanelsCollapsed": [],
     "settingsPanelsHidden": [],
     "settingsPanelsIntro": [],
+    "settingsPanelsIntroSide": [],
     "settingsPanelsKeysMove": [],
     "settingsPanelsKeysOpenOrCollapse": [],
     "settingsPanelsKeysOtherRail": [],
@@ -421237,6 +422293,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellSettingSearchGroup": [],
     "shellSettingSearchHint": [],
     "shellSettingSearchLabel": [],
+    "shellSideChat": [],
+    "shellSideClose": [],
+    "shellSideEmpty": ["title"],
+    "shellSideGmAnswered": [],
+    "shellSideGmReading": [],
+    "shellSideGmWorking": [],
+    "shellSideGmWriting": [],
+    "shellSideMore": [],
+    "shellSideMoreLabel": [],
+    "shellSidePanels": [],
+    "shellSideShowOne": [],
+    "shellSideShowTwo": [],
+    "shellSideStartAsk": [],
+    "shellSideStartAskDraft": [],
+    "shellSideStartBroken": [],
+    "shellSideStartBrokenDraft": [],
+    "shellSideStartChange": [],
+    "shellSideStartChangeDraft": [],
+    "shellSideStartIdea": [],
+    "shellSideStartIdeaDraft": [],
+    "shellSideTalk": [],
     "shellTopBarBack": [],
     "shellTopBarCloseWindow": [],
     "shellTopBarMaximize": [],
@@ -422512,6 +423589,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const MESSAGE_KEYBOARD_COMMANDS = {
+    "message.delete-to-line-start": {
+      get label() {
+        return commandMessageDeleteToLineStart();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "u", ctrl: true }]
+    },
+    "message.delete-to-line-end": {
+      get label() {
+        return commandMessageDeleteToLineEnd();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "k", ctrl: true }]
+    },
+    "message.delete-word-before": {
+      get label() {
+        return commandMessageDeleteWordBefore();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "w", ctrl: true }]
+    },
+    "message.put-back-deleted": {
+      get label() {
+        return commandMessagePutBackDeleted();
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "edit",
+      keys: [{ key: "y", ctrl: true }]
+    },
+    "message.scroll-card-down": {
+      get label() {
+        return commandMessageScrollCardDown();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardDownWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageDown" }]
+    },
+    "message.scroll-card-up": {
+      get label() {
+        return commandMessageScrollCardUp();
+      },
+      get searchWords() {
+        return searchWords(commandMessageScrollCardUpWords());
+      },
+      scope: "message-field",
+      repeat: true,
+      risk: "view",
+      keys: [{ key: "PageUp" }]
+    },
+    "message.recall": {
+      get label() {
+        return commandMessageRecall();
+      },
+      scope: "main-message",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
+    }
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -424214,75 +425362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: []
     },
-    "message.delete-to-line-start": {
-      get label() {
-        return commandMessageDeleteToLineStart();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "u", ctrl: true }]
-    },
-    "message.delete-to-line-end": {
-      get label() {
-        return commandMessageDeleteToLineEnd();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "k", ctrl: true }]
-    },
-    "message.delete-word-before": {
-      get label() {
-        return commandMessageDeleteWordBefore();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "w", ctrl: true }]
-    },
-    "message.put-back-deleted": {
-      get label() {
-        return commandMessagePutBackDeleted();
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "edit",
-      keys: [{ key: "y", ctrl: true }]
-    },
-    "message.scroll-card-down": {
-      get label() {
-        return commandMessageScrollCardDown();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardDownWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageDown" }]
-    },
-    "message.scroll-card-up": {
-      get label() {
-        return commandMessageScrollCardUp();
-      },
-      get searchWords() {
-        return searchWords(commandMessageScrollCardUpWords());
-      },
-      scope: "message-field",
-      repeat: true,
-      risk: "view",
-      keys: [{ key: "PageUp" }]
-    },
-    "message.recall": {
-      get label() {
-        return commandMessageRecall();
-      },
-      scope: "main-message",
-      repeat: false,
-      risk: "edit",
-      keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }]
-    }
+    ...MESSAGE_KEYBOARD_COMMANDS
   };
   function isWindowCommand(id2) {
     return KEYBOARD_COMMANDS[id2].scope === "window";
@@ -426390,7 +427470,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * on and whether the host calls it a merge request (GitLab), which the
      * chrome draws as one quiet chip after the Quick mark's place. `careful`
      * says the author's HeyGM Careful record covers the version on offer,
-     * so the chrome asks the captain to confirm a press of Review carefully
+     * so the chrome asks the captain to confirm a press of Review first
      * before it runs (the button's `care`). Host-computed
      * on the stage's snapshot from the task's merge review and the app's
      * sign-ins (`pullIsTheirs`), never stored on the row and never an author's.

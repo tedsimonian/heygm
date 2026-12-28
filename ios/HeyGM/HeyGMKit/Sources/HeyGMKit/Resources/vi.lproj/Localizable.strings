@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Đã tạo hình ảnh";
 "activityMadePicture" = "Đã tạo hình ảnh: %1$@";
 "activityPanelLinesLabel" = "Các dòng hoạt động";
+"activityPanelNothing" = "Chưa có gì ở đây.";
 "activitySearchedWebWith" = "Đã tìm trên web bằng %2$@: \"%1$@\"";
 "attachCancelled" = "Đã hủy %1$@";
 "automationDaysEveryDay" = "Hằng ngày";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "Đây là loại trò chơi nào?";
 "gameGenreWhy" = "Chọn loại gần nhất là được.";
 "gameGoOn" = "Sang bước: %1$@";
-"gameGoOnWith" = "Tiếp tục %1$@: %2$@";
 "gameGuideChecked" = "Đọc trên trang của chính các cửa hàng ngày %1$@. Cửa hàng hay đổi quy định, nên hãy xem lại trước khi trả tiền.";
 "gameGuideConsole" = "Mỗi hãng máy chơi game chỉ cho xem các bước sau khi chấp nhận bạn. Hãy hỏi GM cách đăng ký.";
 "gameGuideCut" = "Phần cửa hàng giữ lại";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "Gợi ý những gì bạn từng chọn";
 "gameMemoryTitle" = "Những gì tôi nhớ cho các trò chơi sau của bạn";
 "gameMemoryUnreadable" = "Tôi không đọc được những gì đã nhớ về các trò chơi của bạn nên không thay đổi gì.";
+"gameMenu" = "%1$@: thêm";
 "gameMine" = "Trò chơi của tôi";
 "gameMultiplayerNote" = "Chơi trực tuyến cùng người khác khó xây dựng hơn nhiều. Với trò chơi đầu tiên, hãy bắt đầu với một người chơi hoặc một màn hình.";
 "gameMyPick" = "Gợi ý của tôi";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "Trò chơi của tôi đã ra mắt";
 "gameReleasedTitle" = "Trò chơi của bạn đã ra mắt chưa?";
 "gameReleasedWhy" = "Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.";
+"gameResume" = "Tiếp tục %1$@";
 "gameRetryHint" = "Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.";
 "gameRetryTitle" = "Chuyện gì xảy ra khi người chơi thất bại?";
 "gameRetryWhy" = "Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "Chọn một";
 "gameSpeaksTitle" = "Trò chơi của bạn nên có những ngôn ngữ nào?";
 "gameSpeaksWhy" = "Bạn có thể bắt đầu với một. Tôi giữ mọi câu chữ ở cùng một chỗ nên sau này dễ thêm ngôn ngữ khác.";
+"gameStartAnother" = "Bắt đầu trò chơi khác";
 "gameStartEmpty" = "Gõ ý tưởng vào đây, hoặc bấm micrô.";
 "gameStartFailed" = "Tôi không bắt đầu được trò chơi này. Vui lòng thử lại.";
 "gameStartHint" = "Một con bướm đêm đưa thư trong bóng tối…";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "Để sau";
 "mergeButtonOnceApproved" = "Gộp ngay khi được phê duyệt";
 "mergeButtonPullRequest" = "Gộp pull request";
-"mergeButtonReviewCarefully" = "Rà soát kỹ";
+"mergeButtonReviewCarefully" = "Rà soát trước";
 "mergeButtonSendForReview" = "Gửi đi rà soát";
 "mergeButtonSkippingRules" = "Gộp, bỏ qua quy tắc";
 "mergeButtonWhenChecksPass" = "Gộp khi các kiểm tra đạt";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@, và khi đọc lại ở phiên bản này, mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không";
 "mergeRecheckWords" = "lời của bạn về tác vụ đã thay đổi";
 "mergeRefusedCommitted" = "Một commit mới hơn đã được tạo trên nhánh của tác vụ này sau khi thẻ này xuất hiện, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ hiển thị commit đó.";
+"mergeRefusedCostLimit" = "Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.";
 "mergeRefusedEarlier" = "Một phiên bản HeyGM cũ hơn đã hiển thị thẻ này, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ được hiển thị lại.";
 "mergeRefusedUnpushed" = "Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên, nên tôi chưa gộp. Trợ thủ phải đẩy chúng lên và hiển thị lại thẻ.";
 "mergeRepairValidationEarlier" = "Kiểm chứng trước đó: %1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "tác vụ đã bị hủy trước đó";
 "recordNoteCrewWhyTaskFailed" = "tác vụ đã không thành công trước đó";
 "recordNoteCrewWhyTaskGone" = "tác vụ không còn nữa";
+"recordNoteHighRiskReviewStarted" = "rủi ro cao nên ứng dụng đã bắt đầu rà soát %2$@ của phiên bản %1$@ trước khi nhờ bạn hợp nhất";
+"recordNoteHighRiskReviewUndone" = "rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: %1$@";
 "recordNoteHostBrowserControlReturned" = "bạn đã trả lại quyền điều khiển trình duyệt của nó";
 "recordNoteHostBrowserControlTaken" = "bạn đã tiếp quản trình duyệt của nó";
 "recordNoteHostBrowserDownloaded" = "trình duyệt của nó đã tải %1$@ xuống từ %2$@";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Hãy mở một trang trình duyệt mà bạn đang điều khiển trước";
 "refuseShowABrowserWithControlAvailableFirst" = "Hãy mở một trình duyệt có thể tiếp quản điều khiển trước";
 "refuseShowACardBesideABrowserPageFirst" = "Hãy mở một thẻ bên cạnh trang trình duyệt trước";
-"refuseShowACardWithAModelMenu" = "Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước";
+"refuseShowACardWithAModelMenu" = "Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước";
 "refuseShowAStartedTaskThatCanMove" = "Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước";
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "Chưa có gì bị đặt lại.";
 "restartNotCarriedOn" = "Chưa tiếp tục sau khi ứng dụng mở lại. %1$@";
 "riskBehavior" = "Hành vi";
-"riskBehaviorHigh" = "thay đổi hành vi mặc định";
+"riskBehaviorHigh" = "bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu";
 "riskBehaviorLow" = "không thay đổi, hoặc sửa một khiếm khuyết";
-"riskBehaviorMedium" = "thêm một tùy chọn người dùng chủ động bật";
+"riskBehaviorMedium" = "thêm hoặc thay đổi điều gì đó, đúng như yêu cầu";
 "riskBlast" = "Phạm vi ảnh hưởng";
 "riskBlastHigh" = "rộng: mã dùng chung hoặc nhiều khu vực";
 "riskBlastLow" = "hẹp: một khu vực";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "không có";
 "riskSensitivityMedium" = "dữ liệu đã lưu hoặc cài đặt";
 "riskUndo" = "Hoàn tác";
-"riskUndoHigh" = "khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài";
+"riskUndoHigh" = "khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài";
 "riskUndoLow" = "hoàn nguyên là xong";
 "riskUndoMedium" = "cần thêm bước: dữ liệu đã lưu hoặc cài đặt đã di chuyển";
 "secretsAllowAlways" = "Luôn cho phép";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn.";
 "settingsAppearanceSizeDescriptionKey" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$@ cũng chỉnh cùng kích thước này.";
 "settingsAppearanceSizeDescriptionKeys" = "Làm chữ và mọi thành phần xung quanh lớn hơn hoặc nhỏ hơn. %1$@ và %2$@ cũng chỉnh cùng kích thước này.";
+"settingsAppearanceStudioOpen" = "Giữ mọi thứ mở trong studio";
+"settingsAppearanceStudioOpenDescription" = "Ô tin nhắn và các tin nhắn gần nhất luôn nằm dưới bảng chơi, còn các bảng nằm hai bên. Khi tắt, chúng mở ở bên phải khi bạn cần.";
 "settingsAppearanceTheme" = "Chủ đề";
 "settingsAppearanceThemeDark" = "Tối";
 "settingsAppearanceThemeFewer" = "Hiện ít chủ đề hơn";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "Thu gọn";
 "settingsPanelsHidden" = "Đang ẩn";
 "settingsPanelsIntro" = "Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.";
+"settingsPanelsIntroSide" = "Các bảng này mở ở bên phải studio của bạn. Tắt những bảng bạn không muốn.";
 "settingsPanelsKeysMove" = "di chuyển ·";
 "settingsPanelsKeysOpenOrCollapse" = "mở hoặc thu gọn ·";
 "settingsPanelsKeysOtherRail" = "thanh bên kia ·";
@@ -10235,6 +10244,27 @@
 "shellSettingSearchGroup" = "Cài đặt";
 "shellSettingSearchHint" = "Phím mũi tên chọn · Enter mở · Escape quay lại";
 "shellSettingSearchLabel" = "Tìm trong Cài đặt";
+"shellSideChat" = "Trò chuyện";
+"shellSideClose" = "Đóng bảng";
+"shellSideEmpty" = "Chưa có gì trong %1$@.";
+"shellSideGmAnswered" = "Đã trả lời bạn";
+"shellSideGmReading" = "Đang đọc tin nhắn của bạn";
+"shellSideGmWorking" = "Đang làm việc";
+"shellSideGmWriting" = "Đang trả lời";
+"shellSideMore" = "Thêm";
+"shellSideMoreLabel" = "Thêm bảng";
+"shellSidePanels" = "Bảng";
+"shellSideShowOne" = "Hiện một bảng";
+"shellSideShowTwo" = "Hiện hai bảng";
+"shellSideStartAsk" = "Đặt câu hỏi";
+"shellSideStartAskDraft" = "Làm sao để tôi";
+"shellSideStartBroken" = "Có gì đó bị hỏng";
+"shellSideStartBrokenDraft" = "Phần này bị hỏng:";
+"shellSideStartChange" = "Thay đổi gì đó";
+"shellSideStartChangeDraft" = "Hãy thay đổi";
+"shellSideStartIdea" = "Tôi có ý tưởng mới";
+"shellSideStartIdeaDraft" = "Ý tưởng của tôi:";
+"shellSideTalk" = "Nói chuyện với GM";
 "shellTopBarBack" = "Quay lại";
 "shellTopBarCloseWindow" = "Đóng cửa sổ";
 "shellTopBarMaximize" = "Phóng to";

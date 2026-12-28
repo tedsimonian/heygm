@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Creó una imagen";
 "activityMadePicture" = "Creó una imagen: %1$@";
 "activityPanelLinesLabel" = "Líneas de actividad";
+"activityPanelNothing" = "Todavía no hay nada aquí.";
 "activitySearchedWebWith" = "Buscó en la web con %2$@: \"%1$@\"";
 "attachCancelled" = "Se canceló %1$@";
 "automationDaysEveryDay" = "Todos los días";
@@ -2969,7 +2970,6 @@
 "gameGenreTitle" = "¿Qué tipo de juego es?";
 "gameGenreWhy" = "Basta con el más parecido.";
 "gameGoOn" = "Seguir con: %1$@";
-"gameGoOnWith" = "Seguir con %1$@: %2$@";
 "gameGuideChecked" = "Leído en las páginas de las tiendas el %1$@. Las tiendas cambian sus reglas, así que vuelve a mirar antes de pagar.";
 "gameGuideConsole" = "Cada fabricante de consolas muestra sus pasos solo cuando te acepta. Pregunta al GM cómo solicitarlo.";
 "gameGuideCut" = "Lo que se queda la tienda";
@@ -3046,6 +3046,7 @@
 "gameMemorySuggest" = "Sugerir lo que elegiste antes";
 "gameMemoryTitle" = "Lo que recuerdo para tus próximos juegos";
 "gameMemoryUnreadable" = "No pude leer lo que recuerdo de tus juegos, así que no cambié nada.";
+"gameMenu" = "%1$@: más";
 "gameMine" = "Mis juegos";
 "gameMultiplayerNote" = "Jugar en línea con otras personas es mucho más difícil de construir. Para un primer juego, empieza en solitario o en una sola pantalla.";
 "gameMyPick" = "Mi elección";
@@ -3195,6 +3196,7 @@
 "gameReleasedSay" = "Mi juego ya salió";
 "gameReleasedTitle" = "¿Ha salido ya tu juego?";
 "gameReleasedWhy" = "Los últimos pasos en la tienda los haces tú. El GM te guía y nunca publica por ti.";
+"gameResume" = "Reanudar %1$@";
 "gameRetryHint" = "La carta se va volando, pero ahora el jardín tiene una luz menos.";
 "gameRetryTitle" = "¿Qué pasa cuando se falla?";
 "gameRetryWhy" = "¿Y por qué apetece volver a intentarlo? Sáltalo si en tu juego no se puede perder.";
@@ -3238,6 +3240,7 @@
 "gameSpeaksPick" = "Elige uno";
 "gameSpeaksTitle" = "¿Qué idiomas debe hablar tu juego?";
 "gameSpeaksWhy" = "Puedes empezar con uno. Guardo todos los textos en un solo lugar, así es fácil añadir más idiomas después.";
+"gameStartAnother" = "Empezar otro juego";
 "gameStartEmpty" = "Escribe tu idea aquí o pulsa el micrófono.";
 "gameStartFailed" = "No he podido empezar este juego. Inténtalo de nuevo.";
 "gameStartHint" = "Una polilla que lleva cartas de noche…";
@@ -4003,7 +4006,7 @@
 "mergeButtonNotNow" = "Ahora no";
 "mergeButtonOnceApproved" = "Fusionar cuando se apruebe";
 "mergeButtonPullRequest" = "Fusionar la solicitud de incorporación de cambios";
-"mergeButtonReviewCarefully" = "Revisar con cuidado";
+"mergeButtonReviewCarefully" = "Revisar primero";
 "mergeButtonSendForReview" = "Enviar a revisión";
 "mergeButtonSkippingRules" = "Fusionar omitiendo las reglas";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
@@ -4047,6 +4050,7 @@
 "mergeRecheckUnsure" = "%1$@, y al volver a leerlas en esta versión, el modelo de decisión no pudo determinar si alguna directriz cubre esta fusión";
 "mergeRecheckWords" = "cambiaron tus palabras sobre la tarea";
 "mergeRefusedCommitted" = "Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta lo muestre.";
+"mergeRefusedCostLimit" = "El trabajo de esta tarea se detuvo a medias en su límite de costo, así que no fusioné. Responde la tarjeta sobre el límite, deja que el trabajo termine y luego fusiona.";
 "mergeRefusedEarlier" = "Una versión anterior de HeyGM mostró esta tarjeta, así que no fusioné. Fusionar vuelve cuando la tarjeta se muestre de nuevo.";
 "mergeRefusedUnpushed" = "La rama de esta tarea tiene commits más recientes que no se insertaron, así que no fusioné. El ayudante debe insertarlos y mostrar la tarjeta de nuevo.";
 "mergeRepairValidationEarlier" = "Prueba anterior: %1$@";
@@ -5962,6 +5966,8 @@
 "recordNoteCrewWhyTaskCancelled" = "la tarea se canceló antes";
 "recordNoteCrewWhyTaskFailed" = "la tarea falló antes";
 "recordNoteCrewWhyTaskGone" = "la tarea ya no existe";
+"recordNoteHighRiskReviewStarted" = "riesgo alto, así que la app inició la revisión %2$@ de la versión %1$@ antes de pedirte que fusiones";
+"recordNoteHighRiskReviewUndone" = "riesgo alto, pero la app no pudo iniciar su revisión: %1$@";
 "recordNoteHostBrowserControlReturned" = "devolviste el control de su navegador";
 "recordNoteHostBrowserControlTaken" = "tomaste el control de su navegador";
 "recordNoteHostBrowserDownloaded" = "su navegador descargó %1$@ de %2$@";
@@ -6336,7 +6342,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Primero muestra una página del navegador que controles";
 "refuseShowABrowserWithControlAvailableFirst" = "Primero muestra un navegador con el control disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Primero muestra una tarjeta junto a una página del navegador";
-"refuseShowACardWithAModelMenu" = "Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión";
+"refuseShowACardWithAModelMenu" = "Primero muestra Criticar en una tarjeta de plan o Revisar primero en una tarjeta de fusión";
 "refuseShowAStartedTaskThatCanMove" = "Primero muestra una tarea iniciada que pueda pasar a otra computadora";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Primero muestra el registro de una tarea iniciada";
@@ -6529,9 +6535,9 @@
 "resetScreenKept" = "No se restableció nada.";
 "restartNotCarriedOn" = "No ha continuado tras reabrir la app. %1$@";
 "riskBehavior" = "Comportamiento";
-"riskBehaviorHigh" = "cambia lo que ocurre de forma predeterminada";
+"riskBehaviorHigh" = "quita algo o cambia lo que nadie pidió cambiar";
 "riskBehaviorLow" = "ninguno, o se corrige un defecto";
-"riskBehaviorMedium" = "agrega algo que una persona decide usar";
+"riskBehaviorMedium" = "agrega o cambia algo, como se pidió";
 "riskBlast" = "Alcance del cambio";
 "riskBlastHigh" = "amplio: código compartido o muchas áreas";
 "riskBlastLow" = "reducido: una sola área";
@@ -6556,7 +6562,7 @@
 "riskSensitivityLow" = "ninguna";
 "riskSensitivityMedium" = "datos o ajustes guardados";
 "riskUndo" = "Deshacer";
-"riskUndoHigh" = "difícil: datos reescritos, publicados o enviados fuera";
+"riskUndoHigh" = "difícil: datos borrados o reescritos, publicados o enviados fuera";
 "riskUndoLow" = "se revierte y listo";
 "riskUndoMedium" = "requiere un paso: datos o ajustes guardados movidos";
 "secretsAllowAlways" = "Permitir siempre";
@@ -6854,6 +6860,8 @@
 "settingsAppearanceSizeDescription" = "Agranda o reduce el texto y todo lo que lo rodea.";
 "settingsAppearanceSizeDescriptionKey" = "Agranda o reduce el texto y todo lo que lo rodea. %1$@ cambia el mismo tamaño.";
 "settingsAppearanceSizeDescriptionKeys" = "Agranda o reduce el texto y todo lo que lo rodea. %1$@ y %2$@ cambian el mismo tamaño.";
+"settingsAppearanceStudioOpen" = "Mantener todo abierto en el estudio";
+"settingsAppearanceStudioOpenDescription" = "El cuadro de mensaje y tus últimos mensajes están siempre bajo el tablero, y los paneles a ambos lados. Si está desactivado, se abren a la derecha cuando los pides.";
 "settingsAppearanceTheme" = "Tema";
 "settingsAppearanceThemeDark" = "Oscuro";
 "settingsAppearanceThemeFewer" = "Mostrar menos temas";
@@ -8482,6 +8490,7 @@
 "settingsPanelsCollapsed" = "Contraído";
 "settingsPanelsHidden" = "Oculto";
 "settingsPanelsIntro" = "Dónde está cada panel en tus barras, en orden.";
+"settingsPanelsIntroSide" = "Estos paneles se abren a la derecha de tu estudio. Desactiva los que no quieras ahí.";
 "settingsPanelsKeysMove" = "mover ·";
 "settingsPanelsKeysOpenOrCollapse" = "abrir o contraer ·";
 "settingsPanelsKeysOtherRail" = "otra barra ·";
@@ -10235,6 +10244,27 @@
 "shellSettingSearchGroup" = "Configuración";
 "shellSettingSearchHint" = "Las flechas eligen · Enter abre · Escape vuelve";
 "shellSettingSearchLabel" = "Buscar en Configuración";
+"shellSideChat" = "Chat";
+"shellSideClose" = "Cerrar paneles";
+"shellSideEmpty" = "Todavía no hay nada en %1$@.";
+"shellSideGmAnswered" = "Te respondió";
+"shellSideGmReading" = "Lee tu mensaje";
+"shellSideGmWorking" = "Trabajando";
+"shellSideGmWriting" = "Te responde";
+"shellSideMore" = "Más";
+"shellSideMoreLabel" = "Más paneles";
+"shellSidePanels" = "Paneles";
+"shellSideShowOne" = "Mostrar uno";
+"shellSideShowTwo" = "Mostrar dos";
+"shellSideStartAsk" = "Hacer una pregunta";
+"shellSideStartAskDraft" = "¿Cómo puedo";
+"shellSideStartBroken" = "Algo no funciona";
+"shellSideStartBrokenDraft" = "Esto no funciona:";
+"shellSideStartChange" = "Cambiar algo";
+"shellSideStartChangeDraft" = "Por favor, cambia";
+"shellSideStartIdea" = "Tengo una idea nueva";
+"shellSideStartIdeaDraft" = "Mi idea:";
+"shellSideTalk" = "Habla con tu GM";
 "shellTopBarBack" = "Atrás";
 "shellTopBarCloseWindow" = "Cerrar la ventana";
 "shellTopBarMaximize" = "Maximizar";

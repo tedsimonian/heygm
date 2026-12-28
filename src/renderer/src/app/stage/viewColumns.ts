@@ -43,11 +43,12 @@ export type ColumnBand = 1 | 2 | 3;
 /**
  * The band for a stage `stage` app pixels wide: the window less the docked
  * side panels' symmetric room (`ShellLayout.railsWidth`), so the display
- * setting and the app's Size change it.
+ * setting and the app's Size change it. The quiet studio stands at most two,
+ * since its conversation is the side place's chat (../side).
  */
-export function columnBand(stage: number): ColumnBand {
+export function columnBand(stage: number, most: 2 | 3 = 3): ColumnBand {
   const room = stage - THREAD_STAGE_MARGIN - CARD_COLUMN;
-  if (room >= THREE_COLUMNS_FROM) return 3;
+  if (most === 3 && room >= THREE_COLUMNS_FROM) return 3;
   if (room >= TWO_COLUMNS_FROM) return 2;
   return 1;
 }

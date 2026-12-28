@@ -326,7 +326,7 @@ export async function approved(
   if (where.referenced) forge.referencedBranch = "fm/task-earlier";
   let facts: LineageFacts = cleanFacts;
   const crewmate = fakeCrewmate();
-  // The reviewer the app starts from Review carefully (INF-1875).
+  // The reviewer the app starts from Review first (INF-1875).
   const reviewer = fakeCrewmate();
   let delivery: ChangeDelivery | undefined;
   const service = () => {

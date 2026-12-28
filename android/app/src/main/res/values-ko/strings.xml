@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">그림을 만듦</string>
     <string name="activityMadePicture">그림을 만듦: %1$s</string>
     <string name="activityPanelLinesLabel">활동 줄</string>
+    <string name="activityPanelNothing">아직 아무것도 없습니다.</string>
     <string name="activitySearchedWebWith">%2$s(으)로 웹에서 \"%1$s\" 검색</string>
     <string name="attachCancelled">%1$s 취소됨</string>
     <string name="automationDaysEveryDay">매일</string>
@@ -3302,7 +3303,6 @@
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
     <string name="gameGoOn">다음으로: %1$s</string>
-    <string name="gameGoOnWith">%1$s 계속하기: %2$s</string>
     <string name="gameGuideChecked">%1$s에 스토어의 자체 페이지에서 확인했어요. 스토어는 규칙을 바꾸니, 돈을 내기 전에 다시 확인하세요.</string>
     <string name="gameGuideConsole">콘솔 제조사는 당신을 받아들인 뒤에만 단계를 보여 줘요. 신청 방법은 GM에게 물어보세요.</string>
     <string name="gameGuideCut">스토어가 가져가는 몫</string>
@@ -3379,6 +3379,7 @@
     <string name="gameMemorySuggest">전에 고른 답 제안하기</string>
     <string name="gameMemoryTitle">다음 게임을 위해 기억하는 것</string>
     <string name="gameMemoryUnreadable">게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.</string>
+    <string name="gameMenu">%1$s: 더 보기</string>
     <string name="gameMine">내 게임</string>
     <string name="gameMultiplayerNote">온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.</string>
     <string name="gameMyPick">추천</string>
@@ -3528,6 +3529,7 @@
     <string name="gameReleasedSay">내 게임이 나왔어요</string>
     <string name="gameReleasedTitle">게임이 출시됐나요?</string>
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
+    <string name="gameResume">%1$s 이어서 하기</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
     <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>
@@ -3571,6 +3573,7 @@
     <string name="gameSpeaksPick">고르기</string>
     <string name="gameSpeaksTitle">게임에서 어떤 언어를 지원할까요?</string>
     <string name="gameSpeaksWhy">하나로 시작해도 돼요. 모든 글을 한곳에 모아 두니 나중에 언어를 쉽게 더할 수 있어요.</string>
+    <string name="gameStartAnother">다른 게임 시작하기</string>
     <string name="gameStartEmpty">여기에 아이디어를 쓰거나 마이크를 누르세요.</string>
     <string name="gameStartFailed">이 게임을 시작하지 못했어요. 다시 시도하세요.</string>
     <string name="gameStartHint">밤에 편지를 나르는 나방…</string>
@@ -4402,7 +4405,7 @@
     <string name="mergeButtonNotNow">나중에</string>
     <string name="mergeButtonOnceApproved">승인되면 병합</string>
     <string name="mergeButtonPullRequest">끌어오기 요청 병합</string>
-    <string name="mergeButtonReviewCarefully">신중하게 검토</string>
+    <string name="mergeButtonReviewCarefully">먼저 검토</string>
     <string name="mergeButtonSendForReview">검토 요청 보내기</string>
     <string name="mergeButtonSkippingRules">규칙을 건너뛰고 병합</string>
     <string name="mergeButtonWhenChecksPass">검사를 통과하면 병합</string>
@@ -4446,6 +4449,7 @@
     <string name="mergeRecheckUnsure">%1$s. 이 버전에서 다시 읽은 결과, 결정 모델이 이 병합에 적용할 지침이 있는지 판단하지 못했습니다</string>
     <string name="mergeRecheckWords">작업에 남긴 말이 바뀌었습니다</string>
     <string name="mergeRefusedCommitted">이 카드가 올라온 뒤 이 작업의 브랜치에 더 새로운 커밋이 생겨서 병합하지 않았어요. 카드가 그 커밋을 보여 주면 병합이 다시 생겨요.</string>
+    <string name="mergeRefusedCostLimit">이 작업이 비용 한도에서 중간에 멈춰서 병합하지 않았어요. 한도 카드에 답하고 작업을 끝까지 마친 뒤 병합하세요.</string>
     <string name="mergeRefusedEarlier">이전 버전의 HeyGM가 이 카드를 보여 줘서 병합하지 않았어요. 카드가 다시 표시되면 병합이 다시 생겨요.</string>
     <string name="mergeRefusedUnpushed">이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어서 병합하지 않았어요. 도우미가 그 커밋을 푸시하고 카드를 다시 보여 줘야 해요.</string>
     <string name="mergeRepairValidationEarlier">이전 검증: %1$s</string>
@@ -6607,6 +6611,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">작업이 먼저 취소됨</string>
     <string name="recordNoteCrewWhyTaskFailed">작업이 먼저 실패함</string>
     <string name="recordNoteCrewWhyTaskGone">작업이 없어짐</string>
+    <string name="recordNoteHighRiskReviewStarted">위험도가 높아 병합을 요청하기 전에 앱이 버전 %1$s의 검토 %2$s을(를) 시작했습니다</string>
+    <string name="recordNoteHighRiskReviewUndone">위험도가 높지만 앱이 검토를 시작하지 못했습니다: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">사용자님이 브라우저 제어를 돌려줬어요</string>
     <string name="recordNoteHostBrowserControlTaken">사용자님이 브라우저 제어를 넘겨받았어요</string>
     <string name="recordNoteHostBrowserDownloaded">브라우저가 %2$s에서 %1$s을(를) 내려받았어요</string>
@@ -7041,7 +7047,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">먼저 제어 중인 브라우저 페이지를 표시하세요</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">제어할 수 있는 브라우저를 먼저 표시하세요</string>
     <string name="refuseShowACardBesideABrowserPageFirst">먼저 브라우저 페이지 옆에 카드를 표시하세요</string>
-    <string name="refuseShowACardWithAModelMenu">먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요</string>
+    <string name="refuseShowACardWithAModelMenu">먼저 계획 카드의 비평이나 병합 카드의 먼저 검토를 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanMove">다른 컴퓨터로 옮길 수 있는 시작된 작업을 먼저 표시하세요</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요</string>
     <string name="refuseShowAStartedTasksRecordFirst">시작된 작업의 기록을 먼저 표시하세요</string>
@@ -7243,9 +7249,9 @@
     <string name="resetScreenKept">아무것도 재설정하지 않았어요.</string>
     <string name="restartNotCarriedOn">앱을 다시 연 뒤 이어서 진행하지 않았습니다. %1$s</string>
     <string name="riskBehavior">동작</string>
-    <string name="riskBehaviorHigh">기본으로 일어나는 일이 바뀜</string>
+    <string name="riskBehaviorHigh">무언가를 없애거나, 아무도 요청하지 않은 것을 바꿈</string>
     <string name="riskBehaviorLow">없음, 또는 결함 수정</string>
-    <string name="riskBehaviorMedium">사용자가 선택해서 쓰는 기능 추가</string>
+    <string name="riskBehaviorMedium">요청한 대로 무언가를 추가하거나 바꿈</string>
     <string name="riskBlast">영향 범위</string>
     <string name="riskBlastHigh">넓음: 공용 코드 또는 많은 영역</string>
     <string name="riskBlastLow">좁음: 한 영역</string>
@@ -7270,7 +7276,7 @@
     <string name="riskSensitivityLow">없음</string>
     <string name="riskSensitivityMedium">저장된 데이터나 설정</string>
     <string name="riskUndo">되돌리기</string>
-    <string name="riskUndoHigh">어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
+    <string name="riskUndoHigh">어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
     <string name="riskUndoLow">되돌리면 끝</string>
     <string name="riskUndoMedium">단계가 필요: 저장된 데이터나 설정이 옮겨짐</string>
     <string name="secretsAllowAlways">항상 허용</string>
@@ -7610,6 +7616,8 @@
     <string name="settingsAppearanceSizeDescription">글자와 그 주변의 모든 것을 크게 하거나 작게 해요.</string>
     <string name="settingsAppearanceSizeDescriptionKey">글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$s 키로도 같은 크기를 바꿀 수 있어요.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$s, %2$s 키로도 같은 크기를 바꿀 수 있어요.</string>
+    <string name="settingsAppearanceStudioOpen">스튜디오에 모두 열어 두기</string>
+    <string name="settingsAppearanceStudioOpenDescription">메시지 상자와 최근 메시지가 항상 보드 아래에, 패널이 양쪽에 표시됩니다. 끄면 필요할 때 오른쪽에 열립니다.</string>
     <string name="settingsAppearanceTheme">테마</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">테마 %1$s개 모두 보기</item>
@@ -9346,6 +9354,7 @@
     <string name="settingsPanelsCollapsed">접힘</string>
     <string name="settingsPanelsHidden">숨겨짐</string>
     <string name="settingsPanelsIntro">각 패널이 레일의 어디에 어떤 순서로 놓이는지예요.</string>
+    <string name="settingsPanelsIntroSide">이 패널들은 스튜디오 오른쪽에 열립니다. 필요 없는 것은 끄세요.</string>
     <string name="settingsPanelsKeysMove">이동 ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">펼치기 또는 접기 ·</string>
     <string name="settingsPanelsKeysOtherRail">다른 레일 ·</string>
@@ -11243,6 +11252,27 @@
     <string name="shellSettingSearchGroup">설정</string>
     <string name="shellSettingSearchHint">화살표 키로 고르기 · Enter로 열기 · Escape로 돌아가기</string>
     <string name="shellSettingSearchLabel">설정 검색</string>
+    <string name="shellSideChat">채팅</string>
+    <string name="shellSideClose">패널 닫기</string>
+    <string name="shellSideEmpty">%1$s에 아직 아무것도 없습니다.</string>
+    <string name="shellSideGmAnswered">답장했습니다</string>
+    <string name="shellSideGmReading">메시지를 읽는 중</string>
+    <string name="shellSideGmWorking">작업 중</string>
+    <string name="shellSideGmWriting">답장을 쓰는 중</string>
+    <string name="shellSideMore">더 보기</string>
+    <string name="shellSideMoreLabel">패널 더 보기</string>
+    <string name="shellSidePanels">패널</string>
+    <string name="shellSideShowOne">하나만 보기</string>
+    <string name="shellSideShowTwo">두 개 보기</string>
+    <string name="shellSideStartAsk">질문하기</string>
+    <string name="shellSideStartAskDraft">질문:</string>
+    <string name="shellSideStartBroken">무언가 고장났어요</string>
+    <string name="shellSideStartBrokenDraft">고장난 부분:</string>
+    <string name="shellSideStartChange">무언가 바꾸기</string>
+    <string name="shellSideStartChangeDraft">바꿔 주세요:</string>
+    <string name="shellSideStartIdea">새 아이디어가 있어요</string>
+    <string name="shellSideStartIdeaDraft">제 아이디어:</string>
+    <string name="shellSideTalk">GM과 이야기하기</string>
     <string name="shellTopBarBack">뒤로</string>
     <string name="shellTopBarCloseWindow">창 닫기</string>
     <string name="shellTopBarMaximize">최대화</string>

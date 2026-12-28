@@ -480,6 +480,7 @@
     <string name="activityMadeAPicture">Создал изображение</string>
     <string name="activityMadePicture">Создал изображение: %1$s</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
+    <string name="activityPanelNothing">Здесь пока пусто.</string>
     <string name="activitySearchedWebWith">Искал в интернете с помощью %2$s: «%1$s»</string>
     <string name="attachCancelled">Отменено: %1$s</string>
     <string name="automationDaysEveryDay">Каждый день</string>
@@ -3632,7 +3633,6 @@
     <string name="gameGenreTitle">Что это за игра?</string>
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
     <string name="gameGoOn">Дальше: %1$s</string>
-    <string name="gameGoOnWith">Продолжить %1$s: %2$s</string>
     <string name="gameGuideChecked">Прочитано на страницах магазинов %1$s. Магазины меняют правила, поэтому проверьте ещё раз перед оплатой.</string>
     <string name="gameGuideConsole">Каждый производитель консолей показывает свои шаги только после того, как примет вас. Спросите GM, как подать заявку.</string>
     <string name="gameGuideCut">Что оставляет себе магазин</string>
@@ -3709,6 +3709,7 @@
     <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
     <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
     <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
+    <string name="gameMenu">%1$s: ещё</string>
     <string name="gameMine">Мои игры</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
@@ -3858,6 +3859,7 @@
     <string name="gameReleasedSay">Моя игра вышла</string>
     <string name="gameReleasedTitle">Ваша игра вышла?</string>
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
+    <string name="gameResume">Продолжить %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
@@ -3901,6 +3903,7 @@
     <string name="gameSpeaksPick">Выбрать</string>
     <string name="gameSpeaksTitle">На каких языках должна быть игра?</string>
     <string name="gameSpeaksWhy">Можно начать с одного. Я храню все тексты в одном месте, поэтому другие языки легко добавить позже.</string>
+    <string name="gameStartAnother">Начать другую игру</string>
     <string name="gameStartEmpty">Напишите идею здесь или нажмите на микрофон.</string>
     <string name="gameStartFailed">Не удалось начать эту игру. Попробуйте ещё раз.</string>
     <string name="gameStartHint">Мотылёк, который ночью носит письма…</string>
@@ -4798,7 +4801,7 @@
     <string name="mergeButtonNotNow">Не сейчас</string>
     <string name="mergeButtonOnceApproved">Слить после одобрения</string>
     <string name="mergeButtonPullRequest">Слить пул-реквест</string>
-    <string name="mergeButtonReviewCarefully">Провести тщательное ревью</string>
+    <string name="mergeButtonReviewCarefully">Сначала ревью</string>
     <string name="mergeButtonSendForReview">Отправить на ревью</string>
     <string name="mergeButtonSkippingRules">Слить в обход правил</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
@@ -4842,6 +4845,7 @@
     <string name="mergeRecheckUnsure">%1$s, и при повторном прочтении для этой версии модель принятия решений не смогла определить, применимо ли какое-либо указание к этому слиянию</string>
     <string name="mergeRecheckWords">изменились ваши слова о задаче</string>
     <string name="mergeRefusedCommitted">После появления этой карточки в ветке этой задачи появился более новый коммит, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточка покажет его.</string>
+    <string name="mergeRefusedCostLimit">Работа над этой задачей остановилась на полпути из-за лимита расходов, поэтому я не выполнил слияние. Ответьте на карточку о лимите, дайте работе завершиться, а затем выполните слияние.</string>
     <string name="mergeRefusedEarlier">Эту карточку показала более ранняя версия HeyGM, поэтому я не выполнил слияние. Слияние снова станет доступно, когда карточку покажут ещё раз.</string>
     <string name="mergeRefusedUnpushed">В ветке этой задачи есть более новые коммиты, которые не были отправлены, поэтому я не выполнил слияние. Помощник должен отправить их и снова показать карточку.</string>
     <string name="mergeRepairValidationEarlier">Предыдущая проверка: %1$s</string>
@@ -7249,6 +7253,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">задача была отменена раньше</string>
     <string name="recordNoteCrewWhyTaskFailed">задача раньше завершилась сбоем</string>
     <string name="recordNoteCrewWhyTaskGone">задачи больше нет</string>
+    <string name="recordNoteHighRiskReviewStarted">высокий риск, поэтому приложение начало ревью %2$s версии %1$s, прежде чем просить вас о слиянии</string>
+    <string name="recordNoteHighRiskReviewUndone">высокий риск, но приложение не смогло начать ревью: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">вы вернули управление его браузером</string>
     <string name="recordNoteHostBrowserControlTaken">вы взяли на себя управление его браузером</string>
     <string name="recordNoteHostBrowserDownloaded">его браузер скачал %1$s с сайта %2$s</string>
@@ -7743,7 +7749,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Сначала покажите страницу браузера, которой вы управляете</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Сначала покажите браузер, которым можно управлять</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Сначала покажите карточку рядом со страницей браузера</string>
-    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния</string>
+    <string name="refuseShowACardWithAModelMenu">Сначала покажите «Критика» на карточке плана или «Сначала ревью» на карточке слияния</string>
     <string name="refuseShowAStartedTaskThatCanMove">Сначала покажите запущенную задачу, которую можно перенести на другой компьютер</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>
@@ -7954,9 +7960,9 @@
     <string name="resetScreenKept">Ничего не сброшено.</string>
     <string name="restartNotCarriedOn">Работа не продолжилась после повторного открытия приложения. %1$s</string>
     <string name="riskBehavior">Поведение</string>
-    <string name="riskBehaviorHigh">меняет то, что происходит по умолчанию</string>
+    <string name="riskBehaviorHigh">убирает что-то или меняет то, что никто не просил менять</string>
     <string name="riskBehaviorLow">ничего, или исправлен дефект</string>
-    <string name="riskBehaviorMedium">добавляет то, что человек включает сам</string>
+    <string name="riskBehaviorMedium">добавляет или меняет что-то, как просили</string>
     <string name="riskBlast">Охват</string>
     <string name="riskBlastHigh">широкий: общий код или много областей</string>
     <string name="riskBlastLow">узкий: одна область</string>
@@ -7981,7 +7987,7 @@
     <string name="riskSensitivityLow">нет</string>
     <string name="riskSensitivityMedium">сохранённые данные или настройки</string>
     <string name="riskUndo">Отмена</string>
-    <string name="riskUndoHigh">сложно: данные перезаписаны, выпущены в релизе или отправлены наружу</string>
+    <string name="riskUndoHigh">сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу</string>
     <string name="riskUndoLow">откатить, и готово</string>
     <string name="riskUndoMedium">нужен шаг: перенос сохранённых данных или настроек</string>
     <string name="secretsAllowAlways">Разрешать всегда</string>
@@ -8363,6 +8369,8 @@
     <string name="settingsAppearanceSizeDescription">Увеличивает или уменьшает текст и всё вокруг него.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Увеличивает или уменьшает текст и всё вокруг него. Сочетание %1$s меняет этот же размер.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Увеличивает или уменьшает текст и всё вокруг него. Сочетания %1$s и %2$s меняют этот же размер.</string>
+    <string name="settingsAppearanceStudioOpen">Держать в студии всё открытым</string>
+    <string name="settingsAppearanceStudioOpenDescription">Поле сообщения и последние сообщения всегда под доской, а панели по обе стороны. Если выключено, они открываются справа, когда нужны.</string>
     <string name="settingsAppearanceTheme">Тема</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">Показать %1$s тему</item>
@@ -10207,6 +10215,7 @@
     <string name="settingsPanelsCollapsed">Свёрнута</string>
     <string name="settingsPanelsHidden">Скрыта</string>
     <string name="settingsPanelsIntro">Где расположена каждая панель в ваших колонках, по порядку.</string>
+    <string name="settingsPanelsIntroSide">Эти панели открываются справа в студии. Выключите те, что вам там не нужны.</string>
     <string name="settingsPanelsKeysMove">переместить ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">открыть или свернуть ·</string>
     <string name="settingsPanelsKeysOtherRail">другая колонка ·</string>
@@ -12248,6 +12257,27 @@
     <string name="shellSettingSearchGroup">Настройки</string>
     <string name="shellSettingSearchHint">Стрелки — выбор · Enter — открыть · Escape — назад</string>
     <string name="shellSettingSearchLabel">Поиск настроек</string>
+    <string name="shellSideChat">Чат</string>
+    <string name="shellSideClose">Закрыть панели</string>
+    <string name="shellSideEmpty">%1$s: пока пусто.</string>
+    <string name="shellSideGmAnswered">Ответ готов</string>
+    <string name="shellSideGmReading">Читает ваше сообщение</string>
+    <string name="shellSideGmWorking">Работает</string>
+    <string name="shellSideGmWriting">Пишет ответ</string>
+    <string name="shellSideMore">Ещё</string>
+    <string name="shellSideMoreLabel">Другие панели</string>
+    <string name="shellSidePanels">Панели</string>
+    <string name="shellSideShowOne">Показать одну</string>
+    <string name="shellSideShowTwo">Показать две</string>
+    <string name="shellSideStartAsk">Задать вопрос</string>
+    <string name="shellSideStartAskDraft">Как мне</string>
+    <string name="shellSideStartBroken">Что-то сломалось</string>
+    <string name="shellSideStartBrokenDraft">Вот что сломалось:</string>
+    <string name="shellSideStartChange">Что-то изменить</string>
+    <string name="shellSideStartChangeDraft">Измените, пожалуйста,</string>
+    <string name="shellSideStartIdea">У меня новая идея</string>
+    <string name="shellSideStartIdeaDraft">Моя идея:</string>
+    <string name="shellSideTalk">Поговорить с GM</string>
     <string name="shellTopBarBack">Назад</string>
     <string name="shellTopBarCloseWindow">Закрыть окно</string>
     <string name="shellTopBarMaximize">Развернуть</string>

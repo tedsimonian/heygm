@@ -207,7 +207,7 @@ export function usePromptFoot(
     const notices = noticesRef.current;
     if (!dock || !notices) return;
     const root = document.documentElement;
-    const rails = [...document.querySelectorAll<HTMLElement>("[data-rail]")];
+    const rails = [...document.querySelectorAll<HTMLElement>("[data-rail]:not([data-side-place])")];
     const publish = () => {
       const height = notices.childElementCount > 0 ? notices.getBoundingClientRect().height : 0;
       root.style.setProperty("--prompt-notices", `${height}px`);

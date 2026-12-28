@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">生成了圖片</string>
     <string name="activityMadePicture">生成了圖片：%1$s</string>
     <string name="activityPanelLinesLabel">動態項目</string>
+    <string name="activityPanelNothing">這裡還沒有內容。</string>
     <string name="activitySearchedWebWith">用 %2$s 在網路上搜尋了「%1$s」</string>
     <string name="attachCancelled">已取消 %1$s</string>
     <string name="automationDaysEveryDay">每天</string>
@@ -3302,7 +3303,6 @@
     <string name="gameGenreTitle">這是哪一類遊戲？</string>
     <string name="gameGenreWhy">選最接近的就行。</string>
     <string name="gameGoOn">前往：%1$s</string>
-    <string name="gameGoOnWith">繼續 %1$s：%2$s</string>
     <string name="gameGuideChecked">%1$s 在商店自己的頁面上讀到。商店會改規則，付款前請再看一次。</string>
     <string name="gameGuideConsole">每家主機廠商只在接受你之後才給你看步驟。問問 GM 怎麼申請。</string>
     <string name="gameGuideCut">商店留下多少</string>
@@ -3379,6 +3379,7 @@
     <string name="gameMemorySuggest">建議你以前選過的答案</string>
     <string name="gameMemoryTitle">我為你以後的遊戲記住的內容</string>
     <string name="gameMemoryUnreadable">我無法讀取為你的遊戲記住的內容，所以沒有做任何變更。</string>
+    <string name="gameMenu">%1$s：更多</string>
     <string name="gameMine">我的遊戲</string>
     <string name="gameMultiplayerNote">和別人線上玩的遊戲要難做得多。第一個遊戲，請先從單人或同一個畫面開始。</string>
     <string name="gameMyPick">我的推薦</string>
@@ -3528,6 +3529,7 @@
     <string name="gameReleasedSay">我的遊戲發行了</string>
     <string name="gameReleasedTitle">你的遊戲發行了嗎？</string>
     <string name="gameReleasedWhy">商店裡的最後幾步由你自己完成。GM 會引導你，但絕不會替你發行。</string>
+    <string name="gameResume">繼續 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花園裡的燈也少了一盞。</string>
     <string name="gameRetryTitle">玩家失敗時會發生什麼？</string>
     <string name="gameRetryWhy">他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。</string>
@@ -3571,6 +3573,7 @@
     <string name="gameSpeaksPick">選擇一種</string>
     <string name="gameSpeaksTitle">你的遊戲要支援哪些語言？</string>
     <string name="gameSpeaksWhy">可以先從一種開始。我會把所有文字放在同一個地方，以後很容易增加語言。</string>
+    <string name="gameStartAnother">再開始一個遊戲</string>
     <string name="gameStartEmpty">在這裡輸入點子，或者按麥克風。</string>
     <string name="gameStartFailed">我無法開始這個遊戲。請再試一次。</string>
     <string name="gameStartHint">一隻在夜裡送信的飛蛾……</string>
@@ -4402,7 +4405,7 @@
     <string name="mergeButtonNotNow">暫時不要</string>
     <string name="mergeButtonOnceApproved">核准後合併</string>
     <string name="mergeButtonPullRequest">合併 pull request</string>
-    <string name="mergeButtonReviewCarefully">仔細審查</string>
+    <string name="mergeButtonReviewCarefully">先審查</string>
     <string name="mergeButtonSendForReview">送交審查</string>
     <string name="mergeButtonSkippingRules">略過規則合併</string>
     <string name="mergeButtonWhenChecksPass">檢查通過後合併</string>
@@ -4446,6 +4449,7 @@
     <string name="mergeRecheckUnsure">%1$s，在此版本重新讀取後，決策模型無法確定是否有適用於這次合併的指示</string>
     <string name="mergeRecheckWords">你對任務的說明已變更</string>
     <string name="mergeRefusedCommitted">這張卡片出現後，這個任務的分支上又有了一個較新的提交，所以我沒有合併。卡片顯示該提交後，合併按鈕會回來。</string>
+    <string name="mergeRefusedCostLimit">這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。</string>
     <string name="mergeRefusedEarlier">這張卡片是由較早版本的 HeyGM 顯示的，所以我沒有合併。卡片重新顯示後，合併按鈕會回來。</string>
     <string name="mergeRefusedUnpushed">這個任務的分支有尚未推送的較新提交，所以我沒有合併。助手需要推送它們並重新顯示卡片。</string>
     <string name="mergeRepairValidationEarlier">先前的驗證：%1$s</string>
@@ -6607,6 +6611,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">任務先被取消了</string>
     <string name="recordNoteCrewWhyTaskFailed">任務先失敗了</string>
     <string name="recordNoteCrewWhyTaskGone">任務已不存在</string>
+    <string name="recordNoteHighRiskReviewStarted">風險較高，因此應用程式在請你合併前先啟動了對版本 %1$s 的審查 %2$s</string>
+    <string name="recordNoteHighRiskReviewUndone">風險較高，但應用程式無法啟動審查：%1$s</string>
     <string name="recordNoteHostBrowserControlReturned">你交還了它瀏覽器的控制權</string>
     <string name="recordNoteHostBrowserControlTaken">你取得了它瀏覽器的控制權</string>
     <string name="recordNoteHostBrowserDownloaded">它的瀏覽器從 %2$s 下載了 %1$s</string>
@@ -7041,7 +7047,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">請先顯示你正在控制的瀏覽器頁面</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">請先顯示可以控制的瀏覽器</string>
     <string name="refuseShowACardBesideABrowserPageFirst">請先在瀏覽器頁面旁顯示一張卡片</string>
-    <string name="refuseShowACardWithAModelMenu">請先顯示計畫卡片的評審或合併卡片的仔細審查</string>
+    <string name="refuseShowACardWithAModelMenu">請先顯示計畫卡片的評審或合併卡片的先審查</string>
     <string name="refuseShowAStartedTaskThatCanMove">請先顯示一項已開始且可移到另一台電腦的任務</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">請先顯示一項已開始且可以切換模型的任務資訊</string>
     <string name="refuseShowAStartedTasksRecordFirst">請先顯示一項已開始任務的紀錄</string>
@@ -7243,9 +7249,9 @@
     <string name="resetScreenKept">沒有重設任何內容。</string>
     <string name="restartNotCarriedOn">應用程式重新開啟後未繼續。%1$s</string>
     <string name="riskBehavior">行為</string>
-    <string name="riskBehaviorHigh">改變預設會發生的事</string>
+    <string name="riskBehaviorHigh">移除了某些內容，或改變了沒人要求改變的內容</string>
     <string name="riskBehaviorLow">沒有變化，或修正了瑕疵</string>
-    <string name="riskBehaviorMedium">新增使用者可自行選擇的功能</string>
+    <string name="riskBehaviorMedium">依要求新增或改變了內容</string>
     <string name="riskBlast">影響範圍</string>
     <string name="riskBlastHigh">大：共用程式碼或多處</string>
     <string name="riskBlastLow">小：僅一處</string>
@@ -7270,7 +7276,7 @@
     <string name="riskSensitivityLow">無</string>
     <string name="riskSensitivityMedium">已儲存的資料或設定</string>
     <string name="riskUndo">復原</string>
-    <string name="riskUndoHigh">困難：資料被改寫、已發布或已送出</string>
+    <string name="riskUndoHigh">困難：資料被刪除或改寫、已發布或已送出</string>
     <string name="riskUndoLow">還原即可</string>
     <string name="riskUndoMedium">需要一個步驟：已儲存的資料或設定被移動</string>
     <string name="secretsAllowAlways">一律允許</string>
@@ -7610,6 +7616,8 @@
     <string name="settingsAppearanceSizeDescription">放大或縮小文字和它周圍的一切。</string>
     <string name="settingsAppearanceSizeDescriptionKey">放大或縮小文字和它周圍的一切。%1$s 調整的是同一個大小。</string>
     <string name="settingsAppearanceSizeDescriptionKeys">放大或縮小文字和它周圍的一切。%1$s 和 %2$s 調整的是同一個大小。</string>
+    <string name="settingsAppearanceStudioOpen">讓工作室裡的一切保持開啟</string>
+    <string name="settingsAppearanceStudioOpenDescription">訊息框和最近的訊息一直在棋盤下方，面板在兩側。關閉後，需要時它們會在右側開啟。</string>
     <string name="settingsAppearanceTheme">主題</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">顯示全部 %1$s 個主題</item>
@@ -9346,6 +9354,7 @@
     <string name="settingsPanelsCollapsed">已收合</string>
     <string name="settingsPanelsHidden">已隱藏</string>
     <string name="settingsPanelsIntro">每個面板在側欄上的位置，依順序排列。</string>
+    <string name="settingsPanelsIntroSide">這些面板會在工作室右側開啟。不想要的可以關掉。</string>
     <string name="settingsPanelsKeysMove">移動 ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">展開或收合 ·</string>
     <string name="settingsPanelsKeysOtherRail">另一側欄 ·</string>
@@ -11243,6 +11252,27 @@
     <string name="shellSettingSearchGroup">設定</string>
     <string name="shellSettingSearchHint">方向鍵選擇 · Enter 開啟 · Escape 返回</string>
     <string name="shellSettingSearchLabel">搜尋設定</string>
+    <string name="shellSideChat">聊天</string>
+    <string name="shellSideClose">關閉面板</string>
+    <string name="shellSideEmpty">%1$s裡還沒有內容。</string>
+    <string name="shellSideGmAnswered">已回覆你</string>
+    <string name="shellSideGmReading">正在讀你的訊息</string>
+    <string name="shellSideGmWorking">正在工作</string>
+    <string name="shellSideGmWriting">正在回覆</string>
+    <string name="shellSideMore">更多</string>
+    <string name="shellSideMoreLabel">更多面板</string>
+    <string name="shellSidePanels">面板</string>
+    <string name="shellSideShowOne">顯示一個</string>
+    <string name="shellSideShowTwo">顯示兩個</string>
+    <string name="shellSideStartAsk">問個問題</string>
+    <string name="shellSideStartAskDraft">我怎樣才能</string>
+    <string name="shellSideStartBroken">有東西壞了</string>
+    <string name="shellSideStartBrokenDraft">這裡壞了：</string>
+    <string name="shellSideStartChange">改一改</string>
+    <string name="shellSideStartChangeDraft">請改一下</string>
+    <string name="shellSideStartIdea">我有個新點子</string>
+    <string name="shellSideStartIdeaDraft">我的點子：</string>
+    <string name="shellSideTalk">和你的 GM 聊聊</string>
     <string name="shellTopBarBack">返回</string>
     <string name="shellTopBarCloseWindow">關閉視窗</string>
     <string name="shellTopBarMaximize">最大化</string>

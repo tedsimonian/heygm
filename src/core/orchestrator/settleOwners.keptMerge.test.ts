@@ -1152,11 +1152,11 @@ describe("CrewSupervisor", () => {
     /**
      * INF-11293's plan: a standing direction can leave a merge to the
      * captain on a project that merges on its own, through asks_first; the
-     * captain merges that card personally, so it offers Review carefully
+     * captain merges that card personally, so it offers Review first
      * as a card on an ask-first project does, and a card without asks_first
      * there merges with no buttons.
      */
-    it("offers Review carefully on a merge card declaring asks_first where autonomy is on", async () => {
+    it("offers Review first on a merge card declaring asks_first where autonomy is on", async () => {
       const h = await approved();
       const repoId = h.tasks.get(h.taskId)?.repoId;
       if (!repoId) throw new Error("Missing project");
@@ -1195,9 +1195,9 @@ describe("CrewSupervisor", () => {
      * INF-562, the captain's ask: "the most natural place to make use of the
      * careful rigor level is when a merge completion card is raised, and they
      * looked at the card and felt it's risky" - a Quick or Default pull
-     * request's merge card offers Review carefully beside Merge.
+     * request's merge card offers Review first beside Merge.
      */
-    it("Review carefully on a merge card makes the task Careful from the captain, starts its crewmate and starts the review of the version the card offered", async () => {
+    it("Review first on a merge card makes the task Careful from the captain, starts its crewmate and starts the review of the version the card offered", async () => {
       const h = await approved({ guidance: true });
       vi.mocked(h.workspace.branchHead).mockResolvedValue(APPROVED);
       const careful = h.card.actions.find((action) => action.care);
@@ -1266,7 +1266,7 @@ describe("CrewSupervisor", () => {
         );
       await vi.waitFor(() =>
         expect(heard()).toContain(
-          `The captain pressed Review carefully on your merge card, and the app started review ${review?.key} of your committed version ${APPROVED.slice(0, 7)}. Do not ask the first mate to start a review of this version: its findings and verdict reach you as any review's do.`,
+          `The captain pressed Review first on your merge card, and the app started review ${review?.key} of your committed version ${APPROVED.slice(0, 7)}. Do not ask the first mate to start a review of this version: its findings and verdict reach you as any review's do.`,
         ),
       );
       await expect(
@@ -1318,7 +1318,7 @@ describe("CrewSupervisor", () => {
         );
       await vi.waitFor(() =>
         expect(heard()).toMatch(
-          /The captain pressed Review carefully on your merge card, and the app could not start its review: [^\n]*no commits on its branch to review yet[^\n]* The first mate heard this with the reason and starts the review or tells the captain what stops it, so do not ask it again\./,
+          /The captain pressed Review first on your merge card, and the app could not start its review: [^\n]*no commits on its branch to review yet[^\n]* The first mate heard this with the reason and starts the review or tells the captain what stops it, so do not ask it again\./,
         ),
       );
     });

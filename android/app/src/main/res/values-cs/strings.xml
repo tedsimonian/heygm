@@ -480,6 +480,7 @@
     <string name="activityMadeAPicture">Vytvořil obrázek</string>
     <string name="activityMadePicture">Vytvořil obrázek: %1$s</string>
     <string name="activityPanelLinesLabel">Řádky aktivity</string>
+    <string name="activityPanelNothing">Zatím tu nic není.</string>
     <string name="activitySearchedWebWith">Hledal na webu „%1$s“ pomocí služby %2$s</string>
     <string name="attachCancelled">Zrušeno: %1$s</string>
     <string name="automationDaysEveryDay">Každý den</string>
@@ -3632,7 +3633,6 @@
     <string name="gameGenreTitle">Jaká hra to je?</string>
     <string name="gameGenreWhy">Stačí ta nejbližší možnost.</string>
     <string name="gameGoOn">Přejít na: %1$s</string>
-    <string name="gameGoOnWith">Pokračovat, %1$s: %2$s</string>
     <string name="gameGuideChecked">Přečteno na stránkách obchodů %1$s. Obchody svá pravidla mění, proto se před placením podívejte znovu.</string>
     <string name="gameGuideConsole">Každý výrobce konzolí ukáže své kroky, až když vás přijme. Zeptejte se GM, jak se přihlásit.</string>
     <string name="gameGuideCut">Co si nechá obchod</string>
@@ -3709,6 +3709,7 @@
     <string name="gameMemorySuggest">Navrhovat, co jste zvolili dříve</string>
     <string name="gameMemoryTitle">Co si pamatuji pro vaše další hry</string>
     <string name="gameMemoryUnreadable">Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.</string>
+    <string name="gameMenu">%1$s: více</string>
     <string name="gameMine">Moje hry</string>
     <string name="gameMultiplayerNote">Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.</string>
     <string name="gameMyPick">Můj tip</string>
@@ -3858,6 +3859,7 @@
     <string name="gameReleasedSay">Moje hra je venku</string>
     <string name="gameReleasedTitle">Je vaše hra venku?</string>
     <string name="gameReleasedWhy">Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.</string>
+    <string name="gameResume">Pokračovat ve hře %1$s</string>
     <string name="gameRetryHint">Dopis odletí, ale v zahradě je teď o jedno světlo méně.</string>
     <string name="gameRetryTitle">Co se stane, když hráč neuspěje?</string>
     <string name="gameRetryWhy">A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.</string>
@@ -3901,6 +3903,7 @@
     <string name="gameSpeaksPick">Vybrat</string>
     <string name="gameSpeaksTitle">Jakými jazyky má vaše hra mluvit?</string>
     <string name="gameSpeaksWhy">Můžete začít jedním. Všechny texty držím na jednom místě, takže další jazyky se později přidají snadno.</string>
+    <string name="gameStartAnother">Začít další hru</string>
     <string name="gameStartEmpty">Napište sem svůj nápad, nebo stiskněte mikrofon.</string>
     <string name="gameStartFailed">Tuto hru se nepodařilo začít. Zkuste to znovu.</string>
     <string name="gameStartHint">Můra, která v noci nosí dopisy…</string>
@@ -4798,7 +4801,7 @@
     <string name="mergeButtonNotNow">Teď ne</string>
     <string name="mergeButtonOnceApproved">Sloučit po schválení</string>
     <string name="mergeButtonPullRequest">Sloučit pull request</string>
-    <string name="mergeButtonReviewCarefully">Pečlivě posoudit</string>
+    <string name="mergeButtonReviewCarefully">Nejdřív zkontrolovat</string>
     <string name="mergeButtonSendForReview">Odeslat k posouzení</string>
     <string name="mergeButtonSkippingRules">Sloučit s obejitím pravidel</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
@@ -4842,6 +4845,7 @@
     <string name="mergeRecheckUnsure">%1$s a po novém přečtení v této verzi model pro rozhodování nedokázal určit, zda se na toto sloučení vztahuje některá zásada</string>
     <string name="mergeRecheckWords">změnila se vaše slova k úkolu</string>
     <string name="mergeRefusedCommitted">Po zobrazení této karty vznikl ve větvi tohoto úkolu novější commit, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až ho karta zobrazí.</string>
+    <string name="mergeRefusedCostLimit">Práce na tomto úkolu se zastavila v půlce na limitu nákladů, takže jsem sloučení neprovedl. Odpovězte na kartu o limitu, nechte práci dokončit a pak slučte.</string>
     <string name="mergeRefusedEarlier">Tuto kartu zobrazila starší verze aplikace HeyGM, takže jsem sloučení neprovedl. Sloučení bude znovu možné, až se karta zobrazí znovu.</string>
     <string name="mergeRefusedUnpushed">Větev tohoto úkolu má novější commity, které nebyly pushnuty, takže jsem sloučení neprovedl. Pomocník je musí pushnout a kartu zobrazit znovu.</string>
     <string name="mergeRepairValidationEarlier">Dřívější důkaz: %1$s</string>
@@ -7249,6 +7253,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">úkol byl nejdřív zrušen</string>
     <string name="recordNoteCrewWhyTaskFailed">úkol nejdřív selhal</string>
     <string name="recordNoteCrewWhyTaskGone">úkol už neexistuje</string>
+    <string name="recordNoteHighRiskReviewStarted">změna má vysoké riziko, proto aplikace spustila kontrolu %2$s verze %1$s, než vás požádá o sloučení</string>
+    <string name="recordNoteHighRiskReviewUndone">změna má vysoké riziko, ale aplikace nemohla spustit její kontrolu: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">ovládání jeho prohlížeče bylo vámi vráceno</string>
     <string name="recordNoteHostBrowserControlTaken">ovládání jeho prohlížeče bylo vámi převzato</string>
     <string name="recordNoteHostBrowserDownloaded">jeho prohlížeč stáhl %1$s z webu %2$s</string>
@@ -7743,7 +7749,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Nejdřív zobrazte stránku prohlížeče, kterou ovládáte</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Nejdřív zobrazte prohlížeč, jehož ovládání lze převzít</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Nejdřív zobrazte kartu vedle stránky prohlížeče</string>
-    <string name="refuseShowACardWithAModelMenu">Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení</string>
+    <string name="refuseShowACardWithAModelMenu">Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Nejdřív zkontrolovat na kartě sloučení</string>
     <string name="refuseShowAStartedTaskThatCanMove">Nejdřív zobrazte spuštěný úkol, který se může přesunout na jiný počítač</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Nejdřív zobrazte záložku Info spuštěného úkolu, který může přepnout model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Nejdřív zobrazte záznam spuštěného úkolu</string>
@@ -7954,9 +7960,9 @@
     <string name="resetScreenKept">Nic se neresetovalo.</string>
     <string name="restartNotCarriedOn">Po opětovném otevření aplikace práce nepokračuje. %1$s</string>
     <string name="riskBehavior">Chování</string>
-    <string name="riskBehaviorHigh">mění výchozí chování</string>
+    <string name="riskBehaviorHigh">něco odebírá nebo mění to, co nikdo měnit nechtěl</string>
     <string name="riskBehaviorLow">nic, nebo oprava chyby</string>
-    <string name="riskBehaviorMedium">přidává něco, co si člověk sám zapne</string>
+    <string name="riskBehaviorMedium">přidává nebo mění něco podle zadání</string>
     <string name="riskBlast">Dosah</string>
     <string name="riskBlastHigh">široký: sdílený kód nebo mnoho oblastí</string>
     <string name="riskBlastLow">úzký: jedna oblast</string>
@@ -7981,7 +7987,7 @@
     <string name="riskSensitivityLow">žádná</string>
     <string name="riskSensitivityMedium">uložená data nebo nastavení</string>
     <string name="riskUndo">Vrácení</string>
-    <string name="riskUndoHigh">obtížné: data přepsána, vydána nebo odeslána ven</string>
+    <string name="riskUndoHigh">obtížné: data smazána nebo přepsána, vydána nebo odeslána ven</string>
     <string name="riskUndoLow">stačí vrátit a hotovo</string>
     <string name="riskUndoMedium">vyžaduje krok: přesunutá uložená data nebo nastavení</string>
     <string name="secretsAllowAlways">Vždy povolit</string>
@@ -8363,6 +8369,8 @@
     <string name="settingsAppearanceSizeDescription">Zvětšit nebo zmenšit text a vše kolem něj.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Zvětšit nebo zmenšit text a vše kolem něj. Zkratka %1$s mění tutéž velikost.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Zvětšit nebo zmenšit text a vše kolem něj. Zkratky %1$s a %2$s mění tutéž velikost.</string>
+    <string name="settingsAppearanceStudioOpen">Nechat ve studiu vše otevřené</string>
+    <string name="settingsAppearanceStudioOpenDescription">Pole pro zprávu a poslední zprávy jsou vždy pod deskou a panely po obou stranách. Když je vypnuto, otevřou se vpravo, až o ně požádáte.</string>
     <string name="settingsAppearanceTheme">Motiv</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">Zobrazit %1$s motiv</item>
@@ -10207,6 +10215,7 @@
     <string name="settingsPanelsCollapsed">Sbalený</string>
     <string name="settingsPanelsHidden">Skrytý</string>
     <string name="settingsPanelsIntro">Umístění jednotlivých panelů na vašich lištách, popořadě.</string>
+    <string name="settingsPanelsIntroSide">Tyto panely se otevírají vpravo ve studiu. Vypněte ty, které tam nechcete.</string>
     <string name="settingsPanelsKeysMove">přesunout ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">rozbalit nebo sbalit ·</string>
     <string name="settingsPanelsKeysOtherRail">druhá lišta ·</string>
@@ -12248,6 +12257,27 @@
     <string name="shellSettingSearchGroup">Nastavení</string>
     <string name="shellSettingSearchHint">Šipky vybírají · Enter otevře · Escape vrátí zpět</string>
     <string name="shellSettingSearchLabel">Hledat v Nastavení</string>
+    <string name="shellSideChat">Chat</string>
+    <string name="shellSideClose">Zavřít panely</string>
+    <string name="shellSideEmpty">%1$s: zatím nic.</string>
+    <string name="shellSideGmAnswered">Odpověděl vám</string>
+    <string name="shellSideGmReading">Čte vaši zprávu</string>
+    <string name="shellSideGmWorking">Pracuje</string>
+    <string name="shellSideGmWriting">Odepisuje</string>
+    <string name="shellSideMore">Více</string>
+    <string name="shellSideMoreLabel">Další panely</string>
+    <string name="shellSidePanels">Panely</string>
+    <string name="shellSideShowOne">Zobrazit jeden</string>
+    <string name="shellSideShowTwo">Zobrazit dva</string>
+    <string name="shellSideStartAsk">Zeptat se</string>
+    <string name="shellSideStartAskDraft">Jak mohu</string>
+    <string name="shellSideStartBroken">Něco nefunguje</string>
+    <string name="shellSideStartBrokenDraft">Tohle nefunguje:</string>
+    <string name="shellSideStartChange">Něco změnit</string>
+    <string name="shellSideStartChangeDraft">Změňte prosím</string>
+    <string name="shellSideStartIdea">Mám nový nápad</string>
+    <string name="shellSideStartIdeaDraft">Můj nápad:</string>
+    <string name="shellSideTalk">Promluvit si s GM</string>
     <string name="shellTopBarBack">Zpět</string>
     <string name="shellTopBarCloseWindow">Zavřít okno</string>
     <string name="shellTopBarMaximize">Maximalizovat</string>

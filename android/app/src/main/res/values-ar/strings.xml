@@ -496,6 +496,7 @@
     <string name="activityMadeAPicture">صنع صورة</string>
     <string name="activityMadePicture">صنع صورة: %1$s</string>
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
+    <string name="activityPanelNothing">لا شيء هنا بعد.</string>
     <string name="activitySearchedWebWith">بحث في الويب باستخدام %2$s عن \"%1$s\"</string>
     <string name="attachCancelled">أُلغي %1$s</string>
     <string name="automationDaysEveryDay">كل يوم</string>
@@ -3852,7 +3853,6 @@
     <string name="gameGenreTitle">ما نوع اللعبة؟</string>
     <string name="gameGenreWhy">يكفي اختيار الأقرب.</string>
     <string name="gameGoOn">الانتقال إلى: %1$s</string>
-    <string name="gameGoOnWith">تابع %1$s: %2$s</string>
     <string name="gameGuideChecked">قُرئت من صفحات المتاجر نفسها في %1$s. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن تدفع.</string>
     <string name="gameGuideConsole">لا يعرض كل صانع أجهزة ألعاب خطواته إلا بعد أن يقبلك. اسأل GM كيف تقدّم الطلب.</string>
     <string name="gameGuideCut">ما يحتفظ به المتجر</string>
@@ -3929,6 +3929,7 @@
     <string name="gameMemorySuggest">اقتراح ما اخترته سابقًا</string>
     <string name="gameMemoryTitle">ما أتذكّره لألعابك القادمة</string>
     <string name="gameMemoryUnreadable">تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.</string>
+    <string name="gameMenu">%1$s: المزيد</string>
     <string name="gameMine">ألعابي</string>
     <string name="gameMultiplayerNote">اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.</string>
     <string name="gameMyPick">اقتراحي</string>
@@ -4078,6 +4079,7 @@
     <string name="gameReleasedSay">لعبتي صدرت</string>
     <string name="gameReleasedTitle">هل صدرت لعبتك؟</string>
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
+    <string name="gameResume">استأنف %1$s</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
     <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>
@@ -4121,6 +4123,7 @@
     <string name="gameSpeaksPick">اختيار لغة</string>
     <string name="gameSpeaksTitle">بأي لغات ستكون لعبتك؟</string>
     <string name="gameSpeaksWhy">يمكنك البدء بلغة واحدة. أحفظ كل النصوص في مكان واحد، فتسهل إضافة لغات أخرى لاحقًا.</string>
+    <string name="gameStartAnother">ابدأ لعبة أخرى</string>
     <string name="gameStartEmpty">اكتب فكرتك هنا، أو اضغط على الميكروفون.</string>
     <string name="gameStartFailed">تعذّر بدء هذه اللعبة. حاول مرة أخرى.</string>
     <string name="gameStartHint">عثة تحمل الرسائل ليلًا…</string>
@@ -5062,7 +5065,7 @@
     <string name="mergeButtonNotNow">ليس الآن</string>
     <string name="mergeButtonOnceApproved">الدمج بعد الموافقة</string>
     <string name="mergeButtonPullRequest">دمج طلب السحب</string>
-    <string name="mergeButtonReviewCarefully">مراجعة متأنية</string>
+    <string name="mergeButtonReviewCarefully">المراجعة أولًا</string>
     <string name="mergeButtonSendForReview">الإرسال للمراجعة</string>
     <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
@@ -5106,6 +5109,7 @@
     <string name="mergeRecheckUnsure">%1$s، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج</string>
     <string name="mergeRecheckWords">تغيّرت كلماتك بشأن المهمة</string>
     <string name="mergeRefusedCommitted">أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تعرضه البطاقة.</string>
+    <string name="mergeRefusedCostLimit">توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.</string>
     <string name="mergeRefusedEarlier">عرضت نسخة سابقة من HeyGM هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تُعرض البطاقة من جديد.</string>
     <string name="mergeRefusedUnpushed">يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع، لذلك لم أدمج. على المساعد أن يدفعها ويعرض البطاقة من جديد.</string>
     <string name="mergeRepairValidationEarlier">الدليل السابق: %1$s</string>
@@ -7677,6 +7681,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">أُلغيت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskFailed">فشلت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskGone">لم تعد المهمة موجودة</string>
+    <string name="recordNoteHighRiskReviewStarted">صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$s للإصدار %1$s قبل أن يطلب منك الدمج</string>
+    <string name="recordNoteHighRiskReviewUndone">صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">أعدتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserControlTaken">تولّيتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserDownloaded">نزّل متصفحها %1$s من %2$s</string>
@@ -8211,7 +8217,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">اعرض أولًا صفحة متصفح تتحكم فيها</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">اعرض أولًا متصفحًا يمكن تولّي التحكم فيه</string>
     <string name="refuseShowACardBesideABrowserPageFirst">اعرض أولًا بطاقة بجانب صفحة متصفح</string>
-    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج</string>
+    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج</string>
     <string name="refuseShowAStartedTaskThatCanMove">اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
@@ -8428,9 +8434,9 @@
     <string name="resetScreenKept">لم يُعَد تعيين أي شيء.</string>
     <string name="restartNotCarriedOn">لم يتابع بعد إعادة فتح التطبيق. %1$s</string>
     <string name="riskBehavior">السلوك</string>
-    <string name="riskBehaviorHigh">يغيّر ما يحدث افتراضيًا</string>
+    <string name="riskBehaviorHigh">يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره</string>
     <string name="riskBehaviorLow">لا شيء، أو إصلاح خلل</string>
-    <string name="riskBehaviorMedium">يضيف شيئًا يختار الشخص تفعيله</string>
+    <string name="riskBehaviorMedium">يضيف شيئًا أو يغيّره كما طُلب</string>
     <string name="riskBlast">نطاق الأثر</string>
     <string name="riskBlastHigh">واسع: شيفرة مشتركة أو مناطق كثيرة</string>
     <string name="riskBlastLow">ضيق: منطقة واحدة</string>
@@ -8455,7 +8461,7 @@
     <string name="riskSensitivityLow">لا شيء</string>
     <string name="riskSensitivityMedium">بيانات أو إعدادات محفوظة</string>
     <string name="riskUndo">التراجع</string>
-    <string name="riskUndoHigh">صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج</string>
+    <string name="riskUndoHigh">صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج</string>
     <string name="riskUndoLow">يُلغى التغيير وينتهي الأمر</string>
     <string name="riskUndoMedium">يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة</string>
     <string name="secretsAllowAlways">السماح دائمًا</string>
@@ -8865,6 +8871,8 @@
     <string name="settingsAppearanceSizeDescription">تكبير النص وكل ما حوله أو تصغيرهما.</string>
     <string name="settingsAppearanceSizeDescriptionKey">تكبير النص وكل ما حوله أو تصغيرهما. %1$s يغيّر الحجم نفسه.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">تكبير النص وكل ما حوله أو تصغيرهما. %1$s و%2$s يغيّران الحجم نفسه.</string>
+    <string name="settingsAppearanceStudioOpen">إبقاء كل شيء مفتوحًا في الاستوديو</string>
+    <string name="settingsAppearanceStudioOpenDescription">يبقى مربع الرسالة وآخر رسائلك أسفل اللوحة دائمًا، وتقف اللوحات على الجانبين. عند الإيقاف، تُفتح على اليمين عندما تطلبها.</string>
     <string name="settingsAppearanceTheme">السمة</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="zero">عرض %1$s سمة</item>
@@ -10781,6 +10789,7 @@
     <string name="settingsPanelsCollapsed">مطوية</string>
     <string name="settingsPanelsHidden">مخفية</string>
     <string name="settingsPanelsIntro">موضع كل لوحة على أشرطتك، بالترتيب.</string>
+    <string name="settingsPanelsIntroSide">تُفتح هذه اللوحات على يمين الاستوديو. أوقف ما لا تريده هناك.</string>
     <string name="settingsPanelsKeysMove">نقل ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">فتح أو طي ·</string>
     <string name="settingsPanelsKeysOtherRail">الشريط الآخر ·</string>
@@ -12918,6 +12927,27 @@
     <string name="shellSettingSearchGroup">الإعدادات</string>
     <string name="shellSettingSearchHint">مفاتيح الأسهم للاختيار · Enter للفتح · Escape للرجوع</string>
     <string name="shellSettingSearchLabel">البحث في الإعدادات</string>
+    <string name="shellSideChat">الدردشة</string>
+    <string name="shellSideClose">إغلاق اللوحات</string>
+    <string name="shellSideEmpty">لا شيء في %1$s بعد.</string>
+    <string name="shellSideGmAnswered">أجابك</string>
+    <string name="shellSideGmReading">يقرأ رسالتك</string>
+    <string name="shellSideGmWorking">يعمل</string>
+    <string name="shellSideGmWriting">يكتب الرد</string>
+    <string name="shellSideMore">المزيد</string>
+    <string name="shellSideMoreLabel">المزيد من اللوحات</string>
+    <string name="shellSidePanels">اللوحات</string>
+    <string name="shellSideShowOne">عرض واحدة</string>
+    <string name="shellSideShowTwo">عرض اثنتين</string>
+    <string name="shellSideStartAsk">طرح سؤال</string>
+    <string name="shellSideStartAskDraft">كيف يمكنني</string>
+    <string name="shellSideStartBroken">هناك شيء معطّل</string>
+    <string name="shellSideStartBrokenDraft">هذا معطّل:</string>
+    <string name="shellSideStartChange">تغيير شيء ما</string>
+    <string name="shellSideStartChangeDraft">من فضلك غيّر</string>
+    <string name="shellSideStartIdea">لديّ فكرة جديدة</string>
+    <string name="shellSideStartIdeaDraft">فكرتي:</string>
+    <string name="shellSideTalk">تحدّث إلى GM</string>
     <string name="shellTopBarBack">رجوع</string>
     <string name="shellTopBarCloseWindow">إغلاق النافذة</string>
     <string name="shellTopBarMaximize">تكبير</string>

@@ -472,6 +472,7 @@
     <string name="activityMadeAPicture">A créé une image</string>
     <string name="activityMadePicture">A créé une image : %1$s</string>
     <string name="activityPanelLinesLabel">Lignes d’activité</string>
+    <string name="activityPanelNothing">Rien ici pour l’instant.</string>
     <string name="activitySearchedWebWith">A cherché sur le web avec %2$s : « %1$s »</string>
     <string name="attachCancelled">%1$s annulé</string>
     <string name="automationDaysEveryDay">Tous les jours</string>
@@ -3522,7 +3523,6 @@
     <string name="gameGenreTitle">Quel genre de jeu est-ce ?</string>
     <string name="gameGenreWhy">Le plus proche suffit.</string>
     <string name="gameGoOn">Passer à : %1$s</string>
-    <string name="gameGoOnWith">Continuer %1$s : %2$s</string>
     <string name="gameGuideChecked">Lu sur les pages des boutiques le %1$s. Les boutiques changent leurs règles : vérifiez encore avant de payer.</string>
     <string name="gameGuideConsole">Chaque fabricant de consoles ne montre ses étapes qu’après vous avoir accepté. Demandez au GM comment faire la demande.</string>
     <string name="gameGuideCut">Ce que la boutique garde</string>
@@ -3599,6 +3599,7 @@
     <string name="gameMemorySuggest">Suggérer ce que vous avez déjà choisi</string>
     <string name="gameMemoryTitle">Ce dont je me souviens pour vos prochains jeux</string>
     <string name="gameMemoryUnreadable">Je n’ai pas pu lire ce dont je me souviens de vos jeux, je n’ai donc rien changé.</string>
+    <string name="gameMenu">%1$s : plus</string>
     <string name="gameMine">Mes jeux</string>
     <string name="gameMultiplayerNote">Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.</string>
     <string name="gameMyPick">Mon choix</string>
@@ -3748,6 +3749,7 @@
     <string name="gameReleasedSay">Mon jeu est sorti</string>
     <string name="gameReleasedTitle">Votre jeu est-il sorti ?</string>
     <string name="gameReleasedWhy">Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.</string>
+    <string name="gameResume">Reprendre %1$s</string>
     <string name="gameRetryHint">La lettre s’envole, mais le jardin a maintenant une lumière de moins.</string>
     <string name="gameRetryTitle">Que se passe-t-il quand on échoue ?</string>
     <string name="gameRetryWhy">Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.</string>
@@ -3791,6 +3793,7 @@
     <string name="gameSpeaksPick">En choisir une</string>
     <string name="gameSpeaksTitle">Quelles langues votre jeu doit-il parler ?</string>
     <string name="gameSpeaksWhy">Vous pouvez commencer par une seule. Je garde tous les textes au même endroit, il est donc facile d’ajouter des langues plus tard.</string>
+    <string name="gameStartAnother">Commencer un autre jeu</string>
     <string name="gameStartEmpty">Écrivez votre idée ici, ou appuyez sur le micro.</string>
     <string name="gameStartFailed">Je n’ai pas pu commencer ce jeu. Veuillez réessayer.</string>
     <string name="gameStartHint">Un papillon de nuit qui porte des lettres…</string>
@@ -4666,7 +4669,7 @@
     <string name="mergeButtonNotNow">Pas maintenant</string>
     <string name="mergeButtonOnceApproved">Fusionner une fois approuvée</string>
     <string name="mergeButtonPullRequest">Fusionner la demande de tirage</string>
-    <string name="mergeButtonReviewCarefully">Revoir minutieusement</string>
+    <string name="mergeButtonReviewCarefully">Revoir d’abord</string>
     <string name="mergeButtonSendForReview">Envoyer en revue</string>
     <string name="mergeButtonSkippingRules">Fusionner en ignorant les règles</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
@@ -4710,6 +4713,7 @@
     <string name="mergeRecheckUnsure">%1$s, et à la relecture de cette version, le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion</string>
     <string name="mergeRecheckWords">vos mots sur la tâche ont changé</string>
     <string name="mergeRefusedCommitted">Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte l’affiche.</string>
+    <string name="mergeRefusedCostLimit">Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.</string>
     <string name="mergeRefusedEarlier">Une version antérieure d’HeyGM a affiché cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte est affichée à nouveau.</string>
     <string name="mergeRefusedUnpushed">La branche de cette tâche a des commits plus récents qui n’ont pas été poussés, donc je n’ai pas fusionné. L’assistant doit les pousser et afficher à nouveau la carte.</string>
     <string name="mergeRepairValidationEarlier">Preuve antérieure : %1$s</string>
@@ -7035,6 +7039,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">la tâche a été annulée entre-temps</string>
     <string name="recordNoteCrewWhyTaskFailed">la tâche a échoué entre-temps</string>
     <string name="recordNoteCrewWhyTaskGone">la tâche n’existe plus</string>
+    <string name="recordNoteHighRiskReviewStarted">risque élevé : l’application a lancé la revue %2$s de la version %1$s avant de vous demander de fusionner</string>
+    <string name="recordNoteHighRiskReviewUndone">risque élevé, mais l’application n’a pas pu lancer sa revue : %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">vous avez rendu le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserControlTaken">vous avez pris le contrôle de son navigateur</string>
     <string name="recordNoteHostBrowserDownloaded">son navigateur a téléchargé %1$s depuis %2$s</string>
@@ -7509,7 +7515,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Affichez d’abord une page de navigateur dont vous avez le contrôle</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Affichez d’abord un navigateur dont le contrôle est disponible</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Affichez d’abord une carte à côté d’une page de navigateur</string>
-    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion</string>
+    <string name="refuseShowACardWithAModelMenu">Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion</string>
     <string name="refuseShowAStartedTaskThatCanMove">Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle</string>
     <string name="refuseShowAStartedTasksRecordFirst">Affichez d’abord la fiche d’une tâche démarrée</string>
@@ -7717,9 +7723,9 @@
     <string name="resetScreenKept">Rien n’a été réinitialisé.</string>
     <string name="restartNotCarriedOn">N’a pas repris après la réouverture de l’app. %1$s</string>
     <string name="riskBehavior">Comportement</string>
-    <string name="riskBehaviorHigh">change ce qui se passe par défaut</string>
+    <string name="riskBehaviorHigh">retire quelque chose, ou modifie ce que personne n’a demandé de modifier</string>
     <string name="riskBehaviorLow">aucun, ou un défaut corrigé</string>
-    <string name="riskBehaviorMedium">ajoute quelque chose qu’on choisit d’activer</string>
+    <string name="riskBehaviorMedium">ajoute ou modifie quelque chose, comme demandé</string>
     <string name="riskBlast">Étendue des effets</string>
     <string name="riskBlastHigh">large : code partagé ou nombreuses zones</string>
     <string name="riskBlastLow">restreinte : une seule zone</string>
@@ -7744,7 +7750,7 @@
     <string name="riskSensitivityLow">aucune</string>
     <string name="riskSensitivityMedium">données ou réglages enregistrés</string>
     <string name="riskUndo">Annulation</string>
-    <string name="riskUndoHigh">difficile : données réécrites, publiées ou envoyées à l’extérieur</string>
+    <string name="riskUndoHigh">difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur</string>
     <string name="riskUndoLow">un retour en arrière suffit</string>
     <string name="riskUndoMedium">demande une étape : données ou réglages enregistrés déplacés</string>
     <string name="secretsAllowAlways">Toujours autoriser</string>
@@ -8112,6 +8118,8 @@
     <string name="settingsAppearanceSizeDescription">Agrandir ou réduire le texte et tout ce qui l’entoure.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Agrandir ou réduire le texte et tout ce qui l’entoure. %1$s modifie la même taille.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Agrandir ou réduire le texte et tout ce qui l’entoure. %1$s et %2$s modifient la même taille.</string>
+    <string name="settingsAppearanceStudioOpen">Garder tout ouvert dans le studio</string>
+    <string name="settingsAppearanceStudioOpenDescription">La zone de message et vos derniers messages restent sous le plateau, et les panneaux des deux côtés. Désactivé, ils s’ouvrent à droite quand vous les demandez.</string>
     <string name="settingsAppearanceTheme">Thème</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">Afficher %1$s thème</item>
@@ -9920,6 +9928,7 @@
     <string name="settingsPanelsCollapsed">Replié</string>
     <string name="settingsPanelsHidden">Masqué</string>
     <string name="settingsPanelsIntro">L’emplacement de chaque panneau dans vos colonnes, dans l’ordre.</string>
+    <string name="settingsPanelsIntroSide">Ces panneaux s’ouvrent à droite de votre studio. Désactivez ceux dont vous ne voulez pas.</string>
     <string name="settingsPanelsKeysMove">déplacer ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">ouvrir ou replier ·</string>
     <string name="settingsPanelsKeysOtherRail">autre colonne ·</string>
@@ -11913,6 +11922,27 @@
     <string name="shellSettingSearchGroup">Réglages</string>
     <string name="shellSettingSearchHint">Flèches pour choisir · Enter pour ouvrir · Esc pour revenir</string>
     <string name="shellSettingSearchLabel">Rechercher dans les Réglages</string>
+    <string name="shellSideChat">Discussion</string>
+    <string name="shellSideClose">Fermer les panneaux</string>
+    <string name="shellSideEmpty">Rien dans %1$s pour l’instant.</string>
+    <string name="shellSideGmAnswered">Vous a répondu</string>
+    <string name="shellSideGmReading">Lit votre message</string>
+    <string name="shellSideGmWorking">Au travail</string>
+    <string name="shellSideGmWriting">Vous répond</string>
+    <string name="shellSideMore">Plus</string>
+    <string name="shellSideMoreLabel">Plus de panneaux</string>
+    <string name="shellSidePanels">Panneaux</string>
+    <string name="shellSideShowOne">En afficher un</string>
+    <string name="shellSideShowTwo">En afficher deux</string>
+    <string name="shellSideStartAsk">Poser une question</string>
+    <string name="shellSideStartAskDraft">Comment puis-je</string>
+    <string name="shellSideStartBroken">Quelque chose ne marche pas</string>
+    <string name="shellSideStartBrokenDraft">Ceci ne marche pas :</string>
+    <string name="shellSideStartChange">Changer quelque chose</string>
+    <string name="shellSideStartChangeDraft">Changez, s’il vous plaît,</string>
+    <string name="shellSideStartIdea">J’ai une nouvelle idée</string>
+    <string name="shellSideStartIdeaDraft">Mon idée :</string>
+    <string name="shellSideTalk">Parler à votre GM</string>
     <string name="shellTopBarBack">Retour</string>
     <string name="shellTopBarCloseWindow">Fermer la fenêtre</string>
     <string name="shellTopBarMaximize">Agrandir</string>
