@@ -20,7 +20,10 @@ test.describe.configure({ mode: "serial" });
 
 const pictures = process.env.HEYGM_INSTALLED_EVIDENCE ?? "test-results/first-setup";
 const client = join(process.env.USERPROFILE ?? "", ".local", "bin", "claude.exe");
-const perPersonGit = join(process.env.LOCALAPPDATA ?? "", "Programs", "Git", "cmd", "git.exe");
+// Git's installer picks the second folder where, as on GitHub's machine, everyone is an administrator.
+const gits = [join(process.env.LOCALAPPDATA ?? "", "Programs"), process.env.ProgramFiles ?? ""].map(
+  (folder) => join(folder, "Git", "cmd", "git.exe"),
+);
 
 type Started = { browser: Browser; close: () => Promise<void> };
 
@@ -123,7 +126,7 @@ async function watchBar(page: Page, name: string, ended: () => Promise<boolean>)
 test("a fresh PC gets Git and Claude Code from HeyGM's own buttons", async () => {
   test.setTimeout(20 * 60_000);
   expect(existsSync(client), "the PC starts with no Claude Code").toBe(false);
-  expect(existsSync(perPersonGit), "the PC starts with no Git").toBe(false);
+  expect(gits.filter(existsSync), "the PC starts with no Git").toEqual([]);
   const { browser, close } = await start("first-start");
   try {
     const git = await windowWith(browser, 'button[value="install"]');
@@ -136,7 +139,7 @@ test("a fresh PC gets Git and Claude Code from HeyGM's own buttons", async () =>
       return title === m.gitSetupReady();
     }).finally(() => picture(git, "git-end"));
     expect(gitBar.length).toBeGreaterThan(2);
-    expect(existsSync(perPersonGit), `Git ${GIT_FOR_WINDOWS.version} is installed`).toBe(true);
+    expect(gits.filter(existsSync), `Git ${GIT_FOR_WINDOWS.version} is installed`).toHaveLength(1);
 
     const app = await windowWith(browser, '[data-gate-main="set-up"]');
     await picture(app, "welcome");
