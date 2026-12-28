@@ -1472,6 +1472,8 @@
     <string name="cardMoveBackTitle">هل تعيد GM إلى %1$s؟</string>
     <string name="cardNewChoices">خيارات أخرى</string>
     <string name="cardNewChoicesConfirm">تُغلق هذه البطاقة. يفكّر الـ GM في خيارات أخرى ثم يسألك من جديد.</string>
+    <string name="cardNoLimitConfirm">ستنفق المهمة بعد ذلك من دون أن تتوقف لتسألك.</string>
+    <string name="cardNoLimitConfirmYes">إزالة الحد</string>
     <string name="cardNoteAnnotate">إضافة ملاحظة</string>
     <string name="cardNoteCancel">إلغاء</string>
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
@@ -1526,7 +1528,7 @@
     <string name="cardPagesAdd">أضف شيئًا</string>
     <string name="cardPagesAll">إجاباتك</string>
     <string name="cardPagesAllWhy">اضغط على إجابة لتغييرها.</string>
-    <string name="cardPagesHelpAsk">ساعدني في الاختيار في «%1$s». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت.</string>
+    <string name="cardPagesHelpAsk">ساعدني في الاختيار في «%1$s». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت. أجب بالكلمات أولًا، ولا تغيّر أي رسم إلا بعد ذلك.</string>
     <string name="cardPagesHelpSent">سألت. سيصل الجواب إلى هذه البطاقة. يمكنك المتابعة حتى ذلك الحين.</string>
     <string name="cardPagesHideHelp">إخفاء المساعدة</string>
     <string name="cardPagesNewAsk">لا يناسبني أي خيار في «%1$s». اعرض لي خيارات جديدة لهذا السؤال وأبقِ إجاباتي الأخرى.</string>
@@ -1991,12 +1993,12 @@
     <string name="cardThreadSettingAsProposed">كما اقتُرح</string>
     <string name="cardThreadSettingChanged">تغيّر</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="zero">الإعدادات · %1$s قيمة</item>
-        <item quantity="one">الإعدادات · %1$s قيمة</item>
-        <item quantity="two">الإعدادات · %1$s قيمتان</item>
-        <item quantity="few">الإعدادات · %1$s قيم</item>
-        <item quantity="many">الإعدادات · %1$s قيمةً</item>
-        <item quantity="other">الإعدادات · %1$s قيمة</item>
+        <item quantity="zero">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="one">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="two">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="few">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="many">اختياراتك حتى الآن · %1$s</item>
+        <item quantity="other">اختياراتك حتى الآن · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.</string>
     <string name="cardThreadSettingsSent">أُرسلت الإعدادات مع ردك في %1$s</string>
@@ -3746,6 +3748,7 @@
     <string name="gameFilesTooBig">أكبر من 50 ميغابايت، لذلك تركتها: %1$s. ملفاتك الأخرى باقية.</string>
     <string name="gameFilesWhere">مكان ملاحظات لعبتك</string>
     <string name="gameFirstVersionTask">النسخة الأولى من %1$s</string>
+    <string name="gameFirstWait">أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.</string>
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
     <string name="gameFoundAdds">أضيف مجلدًا واحدًا باسم “game” لملاحظاتنا، وأحتفظ بسجل إن لم يكن لمشروعك سجل. تبقى ملفاتك كما هي.</string>
     <string name="gameFoundEngine">تستخدم %1$s.</string>
@@ -3847,8 +3850,10 @@
     <string name="gameMemorySuggest">اقتراح ما اخترته سابقًا</string>
     <string name="gameMemoryTitle">ما أتذكّره لألعابك القادمة</string>
     <string name="gameMemoryUnreadable">تعذّرت قراءة ما أتذكّره عن ألعابك، لذلك لم أغيّر شيئًا.</string>
+    <string name="gameMine">ألعابي</string>
     <string name="gameMultiplayerNote">اللعب مع الآخرين عبر الإنترنت أصعب بكثير في البناء. في لعبتك الأولى، ابدأ بلاعب واحد أو بشاشة واحدة.</string>
     <string name="gameMyPick">اقتراحي</string>
+    <string name="gameNameChange">تغيير الاسم</string>
     <string name="gameNameDefault">لعبتي</string>
     <string name="gameNameLabel">اسم لعبتك</string>
     <string name="gameNameSave">احفظ الاسم</string>
@@ -3936,6 +3941,7 @@
     <string name="gamePlatformsWhy">لا تختر شيئًا إن لم تكن متأكدًا بعد. رابط الويب هو الأسهل في المشاركة.</string>
     <string name="gamePlay">العب لعبتك</string>
     <string name="gamePlayAgain">العبها مجددًا</string>
+    <string name="gamePlayBefore">ما زال أحد المساعدين يغيّرها. هذه هي اللعبة كما كانت من قبل.</string>
     <string name="gamePlayFailed">لم تُفتح لعبتك. اطلب من GM إصلاح طريقة تشغيلها.</string>
     <string name="gamePlayNamed">العب %1$s</string>
     <string name="gamePlayNothing">لا يوجد ما تلعبه بعد</string>
@@ -7347,6 +7353,7 @@
     <string name="recordHelperLocalCare">يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.</string>
     <string name="recordHitProblem">واجهت مشكلة: %1$s</string>
     <string name="recordInterruptRequested">طُلبت المقاطعة</string>
+    <string name="recordJoinedBy">هذه التغييرات أصبحت في اللعبة الآن. أضافتها «%1$s».</string>
     <string name="recordKnowledgeUsedNote">ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.</string>
     <string name="recordLabelKnowledgeUsed">المعرفة المستخدمة</string>
     <string name="recordLabelLiveValidation">التحقق المباشر</string>

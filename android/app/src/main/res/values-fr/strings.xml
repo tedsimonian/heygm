@@ -1295,6 +1295,8 @@
     <string name="cardMoveBackTitle">Ramener votre GM sur %1$s ?</string>
     <string name="cardNewChoices">D’autres choix</string>
     <string name="cardNewChoicesConfirm">Cette carte se ferme. Votre GM cherche d’autres choix et vous repose la question.</string>
+    <string name="cardNoLimitConfirm">La tâche dépensera alors sans s’arrêter pour vous demander.</string>
+    <string name="cardNoLimitConfirmYes">Retirer la limite</string>
     <string name="cardNoteAnnotate">Annoter</string>
     <string name="cardNoteCancel">Annuler</string>
     <string name="cardNoteCommentLabel">Commentaire sur cette partie</string>
@@ -1343,7 +1345,7 @@
     <string name="cardPagesAdd">Ajouter quelque chose</string>
     <string name="cardPagesAll">Vos réponses</string>
     <string name="cardPagesAllWhy">Appuyez sur l’une d’elles pour la changer.</string>
-    <string name="cardPagesHelpAsk">Aidez-moi à choisir pour « %1$s ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.</string>
+    <string name="cardPagesHelpAsk">Aidez-moi à choisir pour « %1$s ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez. Répondez d’abord avec des mots, et ne changez un dessin qu’ensuite.</string>
     <string name="cardPagesHelpSent">J’ai posé la question. La réponse arrivera dans cette carte. Vous pouvez continuer en attendant.</string>
     <string name="cardPagesHideHelp">Masquer l’aide</string>
     <string name="cardPagesNewAsk">Aucun des choix pour « %1$s » ne convient. Montrez-m’en d’autres pour cette question et gardez mes autres réponses.</string>
@@ -1745,9 +1747,9 @@
     <string name="cardThreadSettingAsProposed">comme proposé</string>
     <string name="cardThreadSettingChanged">modifié</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">réglages · %1$s valeur</item>
-        <item quantity="many">réglages · %1$s valeurs</item>
-        <item quantity="other">réglages · %1$s valeurs</item>
+        <item quantity="one">vos choix jusqu’ici · %1$s</item>
+        <item quantity="many">vos choix jusqu’ici · %1$s</item>
+        <item quantity="other">vos choix jusqu’ici · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.</string>
     <string name="cardThreadSettingsSent">Réglages envoyés avec votre réponse à %1$s</string>
@@ -3422,6 +3424,7 @@
     <string name="gameFilesTooBig">Plus de 50 Mo, donc non ajouté : %1$s. Vos autres fichiers sont gardés.</string>
     <string name="gameFilesWhere">Où sont les notes de votre jeu</string>
     <string name="gameFirstVersionTask">Première version de %1$s</string>
+    <string name="gameFirstWait">D’abord, je dessine quelques questions pour vous, ce qui peut prendre 10 minutes. Après vos réponses, je construis le jeu.</string>
     <string name="gameFolderRefused">Je ne peux pas écrire dans %1$s, car c’est un lien ou un fichier. Renommez-le, puis réessayez.</string>
     <string name="gameFoundAdds">J’ajoute un dossier « game » pour nos notes, et je garde un historique si votre projet n’en a pas. Vos fichiers restent tels quels.</string>
     <string name="gameFoundEngine">Il utilise %1$s.</string>
@@ -3523,8 +3526,10 @@
     <string name="gameMemorySuggest">Suggérer ce que vous avez déjà choisi</string>
     <string name="gameMemoryTitle">Ce dont je me souviens pour vos prochains jeux</string>
     <string name="gameMemoryUnreadable">Je n’ai pas pu lire ce dont je me souviens de vos jeux, je n’ai donc rien changé.</string>
+    <string name="gameMine">Mes jeux</string>
     <string name="gameMultiplayerNote">Jouer en ligne avec d’autres est bien plus difficile à construire. Pour un premier jeu, commencez en solo ou sur un seul écran.</string>
     <string name="gameMyPick">Mon choix</string>
+    <string name="gameNameChange">Changer le nom</string>
     <string name="gameNameDefault">Mon jeu</string>
     <string name="gameNameLabel">Nom de votre jeu</string>
     <string name="gameNameSave">Enregistrer le nom</string>
@@ -3612,6 +3617,7 @@
     <string name="gamePlatformsWhy">Ne choisissez rien si vous ne savez pas encore. Un lien web est le plus facile à partager.</string>
     <string name="gamePlay">Jouer à votre jeu</string>
     <string name="gamePlayAgain">Y rejouer</string>
+    <string name="gamePlayBefore">Un assistant est encore en train de le modifier. Ceci est le jeu d’avant.</string>
     <string name="gamePlayFailed">Votre jeu ne s’est pas ouvert. Demandez à votre GM de réparer son démarrage.</string>
     <string name="gamePlayNamed">Jouer à %1$s</string>
     <string name="gamePlayNothing">Il n’y a encore rien à jouer</string>
@@ -6729,6 +6735,7 @@
     <string name="recordHelperLocalCare">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>
     <string name="recordHitProblem">a rencontré un problème : %1$s</string>
     <string name="recordInterruptRequested">interruption demandée</string>
+    <string name="recordJoinedBy">Ces changements sont maintenant dans le jeu. « %1$s » les a ajoutés.</string>
     <string name="recordKnowledgeUsedNote">Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.</string>
     <string name="recordLabelKnowledgeUsed">Connaissances utilisées</string>
     <string name="recordLabelLiveValidation">Validation en direct</string>

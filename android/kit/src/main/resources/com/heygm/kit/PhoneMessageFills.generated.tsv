@@ -1055,6 +1055,8 @@ cardMoveBackStayHere
 cardMoveBackTitle	provider	
 cardNewChoices		
 cardNewChoicesConfirm		
+cardNoLimitConfirm		
+cardNoLimitConfirmYes		
 cardNoteAnnotate		
 cardNoteCancel		
 cardNoteCommentLabel		
@@ -2986,6 +2988,7 @@ gameFilesTitle
 gameFilesTooBig	names	
 gameFilesWhere		
 gameFirstVersionTask	name	
+gameFirstWait		
 gameFolderRefused	path	
 gameFoundAdds		
 gameFoundEngine	engine	
@@ -3087,8 +3090,10 @@ gameMemoryForgetLabel	question
 gameMemorySuggest		
 gameMemoryTitle		
 gameMemoryUnreadable		
+gameMine		
 gameMultiplayerNote		
 gameMyPick		
+gameNameChange		
 gameNameDefault		
 gameNameLabel		
 gameNameSave		
@@ -3176,6 +3181,7 @@ gamePlatformsTitle
 gamePlatformsWhy		
 gamePlay		
 gamePlayAgain		
+gamePlayBefore		
 gamePlayFailed		
 gamePlayNamed	name	
 gamePlayNothing		
@@ -5901,6 +5907,7 @@ recordHelperClosed
 recordHelperLocalCare		
 recordHitProblem	error	
 recordInterruptRequested		
+recordJoinedBy	title	
 recordKnowledgeUsedNote		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		

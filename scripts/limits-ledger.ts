@@ -1702,6 +1702,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
     ),
   },
+  "src/core/game/gameHistory.ts": {
+    FILE_MAX_BYTES: physical(
+      "a file over 100 MiB is left out of the history the app keeps for a brought game, since GitHub refuses a larger one; it stays in the folder, and git add --force saves it",
+    ),
+  },
   "src/core/game/gamePlay.ts": {
     MAP_MAX_BYTES: physical(
       "a game map over 256 KiB is not read for its start command; the crewmate keeps the map short, or the game's own page opens",

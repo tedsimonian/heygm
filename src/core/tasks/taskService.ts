@@ -28,6 +28,7 @@ import { recordsCopy } from "../computers/recordsCopy";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
+import { finishedTaskIds } from "../storage/finishedTasks";
 import type { GuardNoteKey } from "../storage/guardNotes";
 import { withPresentationReads } from "../storage/presentationReads";
 import type { HeldRecords } from "../storage/projectedRecords";
@@ -316,6 +317,9 @@ export type TaskServiceOptions = {
    */
   strict?: boolean;
 };
+
+/** How many of a repository's newest finished tasks a merge looks through for work it brought in. */
+const NOT_JOINED_READ = 50;
 
 /**
  * A shape as the record stores it, and the relationships it names under the
@@ -687,6 +691,13 @@ export class TaskService {
   /** The ids of the live set and of every row closed at or after `since`, oldest first. */
   liveOrClosedSinceIds(since: number): string[] {
     return this.writer.store.liveOrClosedSinceIds(since);
+  }
+
+  /** Finished work of a repository whose changes no merge of its own joined (`notJoined`), newest first. */
+  listNotJoined(repoId: string): TaskRecord[] {
+    return this.writer.store
+      .getMany(finishedTaskIds(this.options.db, repoId, NOT_JOINED_READ))
+      .filter((record) => notJoined(record) || notJoined(record, "left"));
   }
 
   /** Every pinned row, whatever its state or age, oldest first (INF-3127). */
@@ -1508,6 +1519,24 @@ export class TaskService {
     })();
   }
 
+  /** Work that waited outside the project is in it now, brought by another task's merge. */
+  joinedBy(id: string, by: TaskRecord): void {
+    this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      if (!record || !(notJoined(record) || notJoined(record, "left"))) return;
+      this.writer.writeDeliveryRecords(id, { unjoined: undefined });
+      const line = saidLine(said("recordJoinedBy", { title: by.title }));
+      this.writer.addEvent({
+        taskId: id,
+        at: this.writer.now(),
+        actor: "host",
+        kind: "note",
+        text: line.text,
+        data: { said: line.said },
+        feed: false,
+      });
+    })();
+  }
   /** The tags a task carries, alphabetical, each with who set it (docs/task-tags.md). */
   tagsOf(id: string): TaskTagView[] {
     return this.writer.store.tags.viewsOf(id);

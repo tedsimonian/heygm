@@ -504,7 +504,14 @@ An open record refreshes after model responses (including a part's), project con
 - A hold stops every running turn in the family at its next safe point, as an update does (`stopSafely`), and holds their lanes so nothing new is delivered (`CrewFacts.laneHeld`).
   This Mac cannot ask a crewmate on another computer for its safe stop, so its turn stops as Interrupt stops it: a request still waiting on this Mac ends at once, and a change it had sent reports that it may already be done (`docs/helper.md`, "Lost contact").
   A turn already past its limit when the response arrives can spend up to one more turn's cost before it stops, and the card says so.
-- The host raises one card, `card-cost-<task>`, which the first mate answers: Allow more raises the task's own limit by one step, the nearest answer above it or its project's or the app's limit, past what it has spent; No limit for this task lifts it; Stop here sends the family's started work to the backlog with its work kept.
+- The host raises one card,
+  `card-cost-<task>`,
+  which the first mate answers:
+  Allow more raises the task's own limit by one step,
+  the nearest answer above it or its project's or the app's limit,
+  past what it has spent;
+  No limit for this task lifts it once the person says yes to the question that press opens (`liftsLimit` in `StackedCard.tsx`);
+  Stop here sends the family's started work to the backlog with its work kept.
   The first two resume each stopped turn with a `turn-resumed` row.
 - The captain's words move it too: `update_task`'s `cost_limit` sets the task's own limit, `none` lifts it and `follow` returns it to the nearest answer above it, then its project's or the app's, and the `override` passes the hold for the task's current version.
 - Responses the ledger could not price add nothing to the spend, and the card counts them.

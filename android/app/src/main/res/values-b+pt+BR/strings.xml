@@ -1295,6 +1295,8 @@
     <string name="cardMoveBackTitle">Trazer seu GM de volta para %1$s?</string>
     <string name="cardNewChoices">Outras opções</string>
     <string name="cardNewChoicesConfirm">Este cartão se fecha. Seu GM pensa em outras opções e pergunta de novo.</string>
+    <string name="cardNoLimitConfirm">Ela passará a gastar sem parar para perguntar a você.</string>
+    <string name="cardNoLimitConfirmYes">Remover o limite</string>
     <string name="cardNoteAnnotate">Anotar</string>
     <string name="cardNoteCancel">Cancelar</string>
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
@@ -1343,7 +1345,7 @@
     <string name="cardPagesAdd">Acrescentar algo</string>
     <string name="cardPagesAll">Suas respostas</string>
     <string name="cardPagesAllWhy">Pressione uma para mudar.</string>
-    <string name="cardPagesHelpAsk">Ajude-me a escolher em “%1$s”. Diga o que cada opção faria com o meu jogo e qual você escolheria.</string>
+    <string name="cardPagesHelpAsk">Ajude-me a escolher em “%1$s”. Diga o que cada opção faria com o meu jogo e qual você escolheria. Responda primeiro com palavras e só depois mude um desenho.</string>
     <string name="cardPagesHelpSent">Perguntei. A resposta chega neste cartão. Enquanto isso, você pode continuar.</string>
     <string name="cardPagesHideHelp">Ocultar ajuda</string>
     <string name="cardPagesNewAsk">Nenhuma das opções de “%1$s” serve. Mostre outras para esta pergunta e mantenha minhas outras respostas.</string>
@@ -1745,9 +1747,9 @@
     <string name="cardThreadSettingAsProposed">como proposto</string>
     <string name="cardThreadSettingChanged">alterado</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">ajustes · %1$s valor</item>
-        <item quantity="many">ajustes · %1$s valores</item>
-        <item quantity="other">ajustes · %1$s valores</item>
+        <item quantity="one">suas escolhas até agora · %1$s</item>
+        <item quantity="many">suas escolhas até agora · %1$s</item>
+        <item quantity="other">suas escolhas até agora · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Enviado ao autor como contexto. Uma resposta nunca aprova a construção.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados com sua resposta às %1$s</string>
@@ -3422,6 +3424,7 @@
     <string name="gameFilesTooBig">Maior que 50 MB, então deixei de fora: %1$s. Seus outros arquivos continuam aqui.</string>
     <string name="gameFilesWhere">Onde ficam as notas do seu jogo</string>
     <string name="gameFirstVersionTask">Primeira versão de %1$s</string>
+    <string name="gameFirstWait">Primeiro desenho algumas perguntas para você, o que pode levar 10 minutos. Depois das suas respostas, construo o jogo.</string>
     <string name="gameFolderRefused">Não posso gravar em %1$s, porque é um link ou um arquivo. Renomeie e tente de novo.</string>
     <string name="gameFoundAdds">Eu adiciono uma pasta chamada “game” para nossas notas e guardo um histórico se o seu projeto não tiver. Seus arquivos ficam como estão.</string>
     <string name="gameFoundEngine">Ele usa %1$s.</string>
@@ -3523,8 +3526,10 @@
     <string name="gameMemorySuggest">Sugerir o que você já escolheu antes</string>
     <string name="gameMemoryTitle">O que eu lembro para os seus próximos jogos</string>
     <string name="gameMemoryUnreadable">Não consegui ler o que lembro sobre os seus jogos, então não mudei nada.</string>
+    <string name="gameMine">Meus jogos</string>
     <string name="gameMultiplayerNote">Jogar online com outras pessoas é muito mais difícil de construir. No primeiro jogo, comece com uma pessoa só ou em uma única tela.</string>
     <string name="gameMyPick">Minha escolha</string>
+    <string name="gameNameChange">Mudar o nome</string>
     <string name="gameNameDefault">Meu jogo</string>
     <string name="gameNameLabel">Nome do seu jogo</string>
     <string name="gameNameSave">Salvar o nome</string>
@@ -3612,6 +3617,7 @@
     <string name="gamePlatformsWhy">Não escolha nada se ainda não souber. Um link web é o mais fácil de compartilhar.</string>
     <string name="gamePlay">Jogar seu jogo</string>
     <string name="gamePlayAgain">Jogar de novo</string>
+    <string name="gamePlayBefore">Um ajudante ainda está mudando o jogo. Este é o jogo de antes.</string>
     <string name="gamePlayFailed">Seu jogo não abriu. Peça ao seu GM para corrigir como ele inicia.</string>
     <string name="gamePlayNamed">Jogar %1$s</string>
     <string name="gamePlayNothing">Ainda não há nada para jogar</string>
@@ -6729,6 +6735,7 @@
     <string name="recordHelperLocalCare">A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.</string>
     <string name="recordHitProblem">encontrou um problema: %1$s</string>
     <string name="recordInterruptRequested">interrupção solicitada</string>
+    <string name="recordJoinedBy">Estas mudanças já estão no jogo. “%1$s” as adicionou.</string>
     <string name="recordKnowledgeUsedNote">Aquilo em que este trabalho declarou se apoiar, pela versão que usou. Abrir um não registra uso.</string>
     <string name="recordLabelKnowledgeUsed">Conhecimento usado</string>
     <string name="recordLabelLiveValidation">Validação ao vivo</string>
