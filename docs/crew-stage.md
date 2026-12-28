@@ -11,12 +11,13 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
 | What happened | What the table shows |
 | --- | --- |
 | A crewmate starts | Its cartridge flies out of the console and clicks into the slot box of its kind of job. |
-| It works | It stays in its slot, a small film plays on its label, and a light runs along the copper to the console. |
+| It works | It stays in its slot, a small film plays on its little screen, and a light runs along the copper to the console. |
 | Its work saves a step | One of its four lamps comes on: a pushed version, a passed review, green checks, landed. |
 | It needs the person | It pops halfway out of its slot, its light and its area's name say so, and the GM's face asks. |
-| It rests | It lies in a tray beside the console. |
-| It finishes | It shows a tick, flies home, and the GM's screen gains a star. |
-| Its work is dropped | It fades where it stands, for no star. |
+| Its work is checked | It stays in its slot, and its little screen shows a looking glass with a light going over it. |
+| It rests | It lies in the tray to the left of the console. |
+| It finishes | It shows a tick in its slot, comes out of it, goes over to the case to the right of the console and is pushed in; the lid closes, and only then its count goes up. While a card covers the board, it waits for the card to close. From another computer it comes through the cable and the console first. |
+| Its work is dropped | It fades where it stands and goes into no case. |
 | It waits on or reviews another crewmate | An arrow runs from its cartridge to the other one, across computers too. |
 | Another computer joins | A new circuit is etched from the console to the board's edge, a connector rises there, and the computer slides in and plugs its cable in. |
 | Another computer goes away | Its screen goes dark, it turns gray, its plug comes out and its circuit loses its light. |
@@ -38,7 +39,17 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   A game's first version and a small change, which the app files itself, stand at Code.
   Work filed under a task, or found by a helper at work on one, takes that task's area when it names none, and work with no area stands at Code.
   The area only places the cartridge; it changes nothing about how the work runs.
-- **What it looks like**: the shell's color says the strength of the model it runs on; the light round it says working, waiting, checking or asking.
+- **What it looks like** (`figures.ts`), so it can be told apart at a glance:
+  - The shell's color says the kind of job: orange for design, blue for sound, pink for art, green for building.
+    It is the color of the family's outline on the board, and nothing else has a color of its own: yellow alone means it needs the person.
+  - The little screen shows the job's area as a picture.
+  - The sticker names the model in the words Settings uses, on two lines when it is long.
+  - One to five plus signs say how hard the model thinks: low, medium, high, extra high, max (`runsOf` in `places.ts`).
+    None is lit for a model that does not reason, or whose record cannot say.
+    The board's row carries the level (`TaskView.reasoning`), and a cartridge keeps what it last knew while it leaves.
+- **The case** holds what the fact "finished" counts and its list names (`app/work/finishedCase.ts`), the last eight in view and all of them in its count.
+  A press on it, or Enter, opens its lid and that list beside it (`app/work/useBesideCase.ts`).
+  News that tells of no piece of work has a plain gray shell.
 - **Alone**: with nobody out and the greeting up, the console stands in the middle with no table.
 - **Reduced motion** lands every change at once and shows the GM's steady face: resting, listening or working.
 - **Two owners**:
@@ -51,7 +62,8 @@ Nothing on it circles or orbits: a cartridge travels only when something happene
   the near canvas says each cartridge with its place and look in `data-cartridges`,
   where each stands in `data-cartridges-at`,
   the arrows in `data-crew-arrows`,
-  and what only a number counts in `data-piled`.
+  what only a number counts in `data-piled`,
+  and the case's count and lid in `data-case`.
 - **Pictures**: `cartridge/art/README.md` says how they are made.
 
 ### The board and its areas
@@ -65,14 +77,14 @@ The GM's console is always the board's exact middle, and the board is as wide to
   The scene shrinks to stay in the window, and the letters do not: a name keeps its size on the screen however small the board is drawn.
 - **A number counts the rest.**
   An area shows nine cartridges, six in a low window, and `+5` stands on it for the other five (`shownIn`).
-  The trays hold sixteen, another computer's board six.
+  The tray holds eight, another computer's board six.
   Whoever needs the person is always among the ones shown.
   A press on a number opens the list of its place.
 - **Quick to draw**: the board and its copper are drawn once and kept until a part moves (`board.ts`), and what is gray for a computer that is away is dimmed once and kept too (`dimmed.ts`).
 
 ### The list of an area or a computer
 
-A press on an area, the trays or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
+A press on an area, the tray or a computer opens its list beside it (`crew/CrewCloser.tsx`): who works there, whoever needs the person first, six rows and then Show all, fewer in a low window.
 Each row says what the helper is called, "Art guy" or only "Helper" for work with no area (`cartridge/helperOf.ts`), and what it does now unless it rests.
 A row opens that task's record, or the question itself of a helper that needs the person, as a press on its cartridge does; from the keyboard, focus comes back to the place once that card goes.
 An area with nobody says whether its helpers rest, and offers to start a message to the GM about it, and a computer that is away says so and leads to Devices.
@@ -777,7 +789,7 @@ The slow rate itself is `stageClock.test.ts`'s, and the summary's look is judged
 
 ## Checks
 
-- `cartridge/table.test.ts`: where a cartridge stands, its flight, asking, resting, stars, a failed turn's shake, arrows, sharing a place and a packed one.
+- `cartridge/table.test.ts`: where a cartridge stands, its flight, asking, resting, the way into the case, a failed turn's shake, arrows, sharing a place and a packed one.
 - `crew/sceneFrame.test.ts`: over generated rosters, computers and windows, every crewmate stays in the room the panels leave.
 - `tests/browser/crew-table*.test.ts`: the painted table from the board's own rows, a cancelled crewmate, the still frame under reduced motion, both themes, the page buttons and browsing by keyboard.
   They open a window on a fresh home and replay the pushes the core sent (`tests/browser/crewWindow.ts`).

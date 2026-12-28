@@ -17,12 +17,12 @@ export type Area = { id: string; family?: string | undefined };
 /** The parts by name. Each value is a list of numbers, so one plan can glide into the next. */
 export type Plan = ReadonlyMap<string, readonly number[]>;
 
-/** How many cartridges a slot box holds, a tray, and both trays. */
+/** How many cartridges a slot box holds, the resting tray, and the open case. */
 export const SLOTS = 3;
-const TRAY_SEATS = 8;
-export const TRAYS = 2 * TRAY_SEATS;
-/** Seats of a tray in one of its two rows. */
-const TRAY_ACROSS = 4;
+export const TRAY = 8;
+export const CASE = 8;
+/** Seats of the tray, and of the case, in one of their two rows. */
+const ACROSS = 4;
 
 /** The window's room for the scene, px. */
 export type Room = { width: number; height: number };
@@ -45,23 +45,23 @@ const namesIn = ({ width }: Room) => ({
   computer: nameWideIn(width),
 });
 /** The table widens this far for its names, and no further. */
-const WIDEST = 1.85;
+const WIDEST = 1.56;
 
 /** From one slot box to the next: beside it, and behind it. */
-const BOX = { across: 2.62, deep: 1.55 } as const;
+const BOX = { across: 3.3, deep: 2 } as const;
 const AREA_GAP = 0.32;
 const FAMILY_GAP = 0.3;
 /** Half the console's width, and the room it needs to each side of the middle row. */
 const CONSOLE_HALF = 1.8;
 const MIDDLE_ROW = 1.75;
-/** The table is never narrower than the console with a tray on each side. */
+/** The table is never narrower than the console with the tray and the case beside it. */
 const LEAST_WIDTH = 11.4;
 const EDGE = 0.55;
 /** The window's usual room: the shape the table keeps as near as it can while it grows. */
 const ROOM_SHAPE = 2.15;
 /** From a copper line to the middle of the nearest box behind it, and in front of it, where cartridges stand up into the way. */
-const BEHIND_LINE = 1.98;
-const BEFORE_LINE = 1.55;
+const BEHIND_LINE = 1.9;
+const BEFORE_LINE = 2.15;
 /** From a box's middle to its area's name. */
 const NAME_BEFORE = 0.92;
 /** From an area's name to its family's, on the near edge of the field they share. */
@@ -141,10 +141,10 @@ function shapeOf(
 
 /**
  * The whole table. `counts` says how many seats each place needs: an area by
- * its name, `case` for the trays, `@` and its name for another computer.
+ * its name, `tray` for the ones that rest, `@` and its name for another computer.
  * Parts: `mat` (half its width, its back, its front), `line` (the copper
  * lines' distance from the middle), `fit` (the scale it is drawn at in this
- * room), `names` (the px of the window a computer's name may take), `slots:<place>:<n>` and `tray:<n>` (their middles), `name:<area>`
+ * room), `names` (the px of the window a computer's name may take), `slots:<place>:<n>`, `tray` and `case` (their middles), `name:<area>`
  * (its middle, and the width it may take), `family:<name>` (left, right,
  * back, front), and those of ./peers.ts for each other computer.
  */
@@ -243,9 +243,10 @@ function planAt(
       plan.set(`family:${name}`, [left, right, ...field]);
   }
 
-  const trayX = (CONSOLE_HALF + half - 0.15) / 2;
-  const trays = Math.min(2, Math.ceil((counts.get("case") ?? 0) / TRAY_SEATS));
-  for (let n = 0; n < trays; n++) plan.set(`tray:${n}`, [n ? trayX : -trayX, -0.05]);
+  // The tray and the case lie halfway between the console and the table's edges.
+  const beside = (CONSOLE_HALF + half - 0.15) / 2;
+  if (counts.has("tray")) plan.set("tray", [-beside, -0.05]);
+  plan.set("case", [beside, -0.2]);
 
   const boxesOf = (id: string) => boxesFor(counts.get(`@${id}`) ?? 0);
   const table = { half, back, front, line, gaps: { back: gaps[0], front: gaps[1] } };
@@ -254,29 +255,45 @@ function planAt(
   return plan;
 }
 
-/** A cartridge's stand: its middle's place on the table, and its size next to the picture's own. */
+/** A cartridge's stand: its foot's place on the table, and how wide its body is, in world units. */
 export type Stand = { x: number; y: number; z: number; k: number };
+/** How high a slot's mouth is over the table: what of a cartridge is lower is inside the slot. */
+export const MOUTH = 0.33;
 
 const at = (plan: Plan, part: string): readonly [number, number] => {
   const [x = 0, y = 0] = plan.get(part) ?? [];
   return [x, y];
 };
 
-/** The seat's slot in its area's boxes, or in another computer's: the middle one of a box first. */
+/** The seat's slot in its area's boxes, or in another computer's smaller ones: the middle one of a box first. */
 export function slotStand(plan: Plan, place: string, seat: number): Stand {
   const [x, y] = at(plan, `slots:${place}:${Math.floor(seat / SLOTS)}`);
-  return { x: x + ([0, 0.733, -0.733][seat % SLOTS] ?? 0), y: y + 0.1, z: 0.3, k: 0.78 };
+  const [apart, k] = place.startsWith("@") ? [0.733, 0.67] : [0.953, 0.88];
+  return { x: x + ([0, apart, -apart][seat % SLOTS] ?? 0), y: y + 0.1, z: MOUTH, k };
 }
 
-/** The seat's place in the trays: the left one first, the back row of each before the front one. */
+/** The seat's place in the tray: the back row before the front one. */
 export function trayStand(plan: Plan, seat: number): Stand {
-  const own = seat % TRAY_SEATS;
-  const [x, y] = at(plan, `tray:${Math.floor(seat / TRAY_SEATS) % 2}`);
+  const [x, y] = at(plan, "tray");
   return {
-    x: x + ((own % TRAY_ACROSS) - (TRAY_ACROSS - 1) / 2) * 0.68,
-    y: y + 0.26 - Math.floor(own / TRAY_ACROSS) * 0.6,
+    x: x + ((seat % ACROSS) - (ACROSS - 1) / 2) * 0.68,
+    y: y + 0.1 - (Math.floor(seat / ACROSS) % 2) * 0.6,
     z: 0.12,
     k: 0.6,
+  };
+}
+
+/** How big the case is drawn next to its picture. */
+export const CASE_SIZE = 0.92;
+/** The seat's place in the open case: on its foam, where a cartridge is pushed in. */
+export function caseStand(plan: Plan, seat: number): Stand {
+  const [x, y] = at(plan, "case");
+  const row = seat < ACROSS ? 0.34 : -0.36;
+  return {
+    x: x + ((seat % ACROSS) - (ACROSS - 1) / 2) * 0.66 * CASE_SIZE,
+    y: y + (row - 0.35) * CASE_SIZE,
+    z: 0.52 * CASE_SIZE,
+    k: 0.56 * CASE_SIZE,
   };
 }
 

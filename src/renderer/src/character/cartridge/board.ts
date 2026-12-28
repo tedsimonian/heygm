@@ -13,6 +13,8 @@ import { awayOf, drawCircuit } from "./wires";
 
 /** Scene px of a part's picture, all rendered at 2.5 px for each (./art/README.md). */
 const PART_PX = 2.5;
+/** The table's own slot boxes are this many times as wide as their picture, another computer's are not. */
+const BOX_WIDE = 1.3;
 const CORNER = 0.45;
 /** How thick the board is, px under its front edge. */
 const RIM = 13;
@@ -114,7 +116,7 @@ function lay(
   name: PictureName,
   x: number,
   y: number,
-  { flip = false, dark = 0 } = {},
+  { wide = 1, dark = 0 } = {},
 ) {
   const { image } = picture(name);
   if (!ready(image)) return;
@@ -123,7 +125,7 @@ function lay(
   const width = image.naturalWidth / PART_PX;
   const height = image.naturalHeight / PART_PX;
   ctx.save();
-  ctx.transform(flip ? -size : size, 0, lean(x, y) * size, size, seen.x, seen.y);
+  ctx.transform(size * wide, 0, lean(x, y) * size, size, seen.x, seen.y);
   ctx.drawImage(dimmed(image, dark), -width / 2, -height / 2, width, height);
   ctx.restore();
 }
@@ -229,9 +231,10 @@ function drawHome(ctx: CanvasRenderingContext2D, frame: TableFrame, lamps: Lamps
   ctx.fillRect(-1, -1, 2, 2);
   ctx.restore();
 
-  for (const [part, [x = 0, y = 0]] of [...partsOf(plan, "tray:"), ...boxes]) {
+  for (const [part, [x = 0, y = 0]] of [...partsOf(plan, "tray"), ...boxes]) {
     ctx.globalAlpha = fade.get(part) ?? 1;
-    lay(ctx, `${part.startsWith("tray:") ? "tray" : "slots"}-${lamps}`, x, y);
+    if (part === "tray") lay(ctx, `tray-${lamps}`, x, y);
+    else lay(ctx, `slots-${lamps}`, x, y, { wide: BOX_WIDE });
   }
   ctx.globalAlpha = 1;
 }
