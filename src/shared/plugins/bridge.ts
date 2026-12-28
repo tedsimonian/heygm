@@ -185,7 +185,6 @@ export type FramePrivacy = {
   words: { point: Record<OnScreenKind, string>; focus: Record<OnScreenKind, string> };
 };
 
-
 /** The attribute a document born hiding personal details carries (`FrameDocumentParts.private`, `FRAME_PRIVATE_SCRIPT`). */
 export const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
 
