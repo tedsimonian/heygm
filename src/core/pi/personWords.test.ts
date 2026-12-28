@@ -20,3 +20,9 @@ it.each([
 ])("lets a game keep its own people: %s", (text) => {
   expect(oldNameRefusal(text)).toBeUndefined();
 });
+
+it("reads what a card says, never the data its picture was given", () => {
+  const data = '<script type="application/json">{"why":"the captain approves the merge"}</script>';
+  expect(oldNameRefusal(`${data}<p>The map of your game.</p>`)).toBeUndefined();
+  expect(oldNameRefusal(`${data}<p>the captain asked for a map</p>`)).toContain('"you"');
+});
