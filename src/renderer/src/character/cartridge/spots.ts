@@ -1,20 +1,20 @@
-import { WORK_AREA_IDS, WORK_FAMILIES } from "@shared/workAreas";
+import { WORK_AREA_IDS } from "@shared/workAreas";
 import { HOME_COMPUTER } from "../crew/roster";
 import { type Seen, see } from "./camera";
-import { type Plan, type Stand, slotStand, trayStand } from "./layout";
+import { type Plan, type Stand, slotStand, TRAY, trayStand } from "./layout";
 import { nameLean, sideways } from "./peers";
 import type { BoardFrame, TableFrame } from "./table";
 
 // Where the words on the table go and what of it can be pressed: each area
-// with its slots and name, each computer with its name, and the trays. The
+// with its slots and name, each computer with its name, the tray and the case. The
 // stage lays buttons and names there (../crew/CrewPlaces.tsx), so letters stay
 // crisp and keep their size however small the table is drawn.
 
 /** A box in px from the scene's middle, and its name's middle. `wide`: the px its name may take. */
 export type SpotFrame = {
-  /** The part's name: an area, `case` for the trays, `@` and a computer, `family:` and one, `+` and a place. */
+  /** The part's name: an area, `tray` for the ones that rest, `case` for what is finished, `@` and a computer, `+` and a place. */
   key: string;
-  kind: "area" | "computer" | "tray" | "family" | "pile";
+  kind: "area" | "computer" | "tray" | "case" | "home" | "pile";
   x: number;
   y: number;
   width: number;
@@ -25,14 +25,17 @@ export type SpotFrame = {
   alpha: number;
 };
 
-/** Half a slot box's width, and half a tray's, in world units. */
-const BOX_HALF = 1.28;
+/** Half a slot box's width, half the tray's and half the case's, in world units. */
+const BOX_HALF = 1.6;
 const TRAY_HALF = 1.55;
+const CASE_HALF = 1.45;
+/** How much higher the case is with its lid up. */
+const LID_UP = 1.35;
 /** Px of the window a long name may take past its own area, and at most how many
     times the area: two long ones seldom stand side by side. */
 const LONG_NAME = 150;
 const NAME_SHARE = 1.5;
-/** Px of the window a tray's name takes however small the tray is drawn. */
+/** Px of the window the tray's name and the case's take however small they are drawn. */
 const LEAST_NAME = 106;
 /** Px of the window from a computer to its name's middle, and round a name. */
 const NAME_OFF = 18;
@@ -48,7 +51,7 @@ function farCorner(plan: Plan, place: string): Stand {
 }
 
 export function spotsOf(
-  { plan, fade, boards, piles, lift }: TableFrame,
+  { plan, fade, boards, piles, lift, case: { lid } }: TableFrame,
   scale: number,
 ): SpotFrame[] {
   const px = 1 / scale;
@@ -57,16 +60,12 @@ export function spotsOf(
     return { ...seen, y: seen.y - lift };
   };
   const spots: SpotFrame[] = [];
-  const tag = (key: string, kind: "family" | "pile", { x, y }: Seen, alpha = 1) =>
+  const tag = (key: string, kind: "home" | "pile", { x, y }: Seen, alpha = 1) =>
     spots.push({ key, kind, x, y, width: 0, height: 0, name: { x, y }, wide: 0, alpha });
 
   // The GM's own table, on the near edge past the areas.
   const [half = 0, , front = 0] = plan.get("mat") ?? [];
-  tag(HOME_COMPUTER, "family", at(half * 0.7, front + 0.2));
-  for (const family of WORK_FAMILIES) {
-    const [left = 0, , , front = 0] = plan.get(`family:${family}`) ?? [];
-    tag(`family:${family}`, "family", at(left + 0.3, front));
-  }
+  tag(HOME_COMPUTER, "home", at(half * 0.7, front + 0.2));
   for (const area of WORK_AREA_IDS) {
     const [x = 0, y = 0, own = 0] = plan.get(`name:${area}`) ?? [];
     const boxes = [...plan].filter(([part]) => part.startsWith(`slots:${area}:`));
@@ -92,29 +91,34 @@ export function spotsOf(
       alpha: 1,
     });
   }
-  const trays = [0, 1].flatMap((tray) => (plan.has(`tray:${tray}`) ? [tray] : []));
-  for (const tray of trays) {
-    const [x = 0, y = 0] = plan.get(`tray:${tray}`) ?? [];
-    const top = at(x, y + 0.7, 0.6);
-    const name = at(x, y - 1.02);
-    const half = Math.max(TRAY_HALF * name.unit, (LEAST_NAME / 2) * px);
+  // The tray for the ones that rest, and the case for what is finished.
+  for (const [part, half, back, before] of [
+    ["tray", TRAY_HALF, 0.7, 1.02],
+    ["case", CASE_HALF, 0.7, 1.35],
+  ] as const) {
+    const [x = 0, y = 0] = plan.get(part) ?? [];
+    if (!plan.has(part)) continue;
+    // What lies open stands higher.
+    const top = at(x, y + back, part === "case" ? 0.6 + LID_UP * lid : 0.6);
+    const name = at(x, y - before);
+    const wide = Math.max(half * name.unit, (LEAST_NAME / 2) * px);
     spots.push({
-      key: tray === 0 ? "case" : "case:1",
-      kind: "tray",
-      x: name.x - half,
+      key: part,
+      kind: part,
+      x: name.x - wide,
       y: top.y,
-      width: half * 2,
+      width: wide * 2,
       height: name.y + NAME_HALF * px - top.y,
       name,
-      wide: half * 2 * scale,
-      alpha: fade.get(`tray:${tray}`) ?? 1,
+      wide: wide * 2 * scale,
+      alpha: fade.get(part) ?? 1,
     });
   }
   for (const [place, more] of piles) {
     const board = boards.find(({ id }) => place === `@${id}`);
     if (more <= 0 || board?.closed) continue;
     // Beside the last cartridge, never on one: each one shown can still be pointed at.
-    const { x, y, z } = place === "case" ? trayStand(plan, 15) : farCorner(plan, place);
+    const { x, y, z } = place === "tray" ? trayStand(plan, TRAY - 1) : farCorner(plan, place);
     tag(`+${place}`, "pile", at(x + 0.4, y, z + 0.1), board?.slid);
   }
   for (const board of boards) if (board.slid >= 0.5) spots.push(computerSpot(board));

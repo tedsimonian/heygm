@@ -14,7 +14,7 @@ import {
 import { useAnyCallOn } from "../call/callController";
 import { setCharacterBehindCards } from "../character/behindCards";
 import { CartridgeGm } from "../character/cartridge/CartridgeGm";
-import { jobPlaceOf, savedSteps } from "../character/cartridge/places";
+import { jobPlaceOf, runsOf, savedSteps } from "../character/cartridge/places";
 import { CartridgeTable } from "../character/cartridge/table";
 import { CrewStage } from "../character/crew/CrewStage";
 import { builtInProject } from "../character/crew/crewGroups";
@@ -30,6 +30,8 @@ import { GmSays } from "./side/GmSays";
 import { STAGE_LIFT_EASE, STAGE_TOP } from "./stage/entryView";
 import { cardPresses, clearedByPress } from "./stageCleared";
 import { useShellStore } from "./store";
+import { useCase } from "./work/finishedCase";
+import { openTray, useStudio } from "./work/studio";
 
 /**
  * Where a crewmate's summary may sit: the mate is painted behind the rails'
@@ -128,6 +130,8 @@ function askGmFor(place: string): void {
   state.setInputText(typed ? `${typed}\n\n${start}` : start);
   state.focusMainMessage();
 }
+
+const openFinished = () => openTray(useStudio.getState().tray === "finished" ? null : "finished");
 
 const openDevices = () => useShellStore.setState({ view: "settings", settingsSection: "devices" });
 
@@ -242,10 +246,12 @@ export const HomeMate = memo(function HomeMate() {
     roster.present().length === 0 &&
     (firstRun?.gateOpen === true || showsStageGreeting(firstRun, showCards));
   const asked = Object.values(facts).some((fact) => nowGroupOf(fact.task) === "waiting");
+  const finished = useCase();
+  const looksIn = useStudio((s) => s.tray === "finished");
   const [table] = useState(
     () =>
       new CartridgeTable(
-        { placeOf: () => "code", stepsOf: () => 0, checks: () => false },
+        { placeOf: () => "code", stepsOf: () => 0, checks: () => false, runsOn: () => null },
         PORTS_HELD,
       ),
   );
@@ -254,13 +260,22 @@ export const HomeMate = memo(function HomeMate() {
       placeOf: (id) => jobPlaceOf(facts[id]?.task),
       stepsOf: (id) => savedSteps(facts[id]?.task),
       checks: (id) => Boolean(facts[id]?.task.reviewOf),
+      runsOn: (id) => {
+        const fact = facts[id];
+        return fact ? runsOf(fact.task, fact.modelName) : null;
+      },
     };
+    table.finished = finished;
+    table.looksIn = looksIn;
     table.alone = alone;
     table.key = Object.entries(facts)
-      .map(([id, fact]) => `${id}=${jobPlaceOf(fact?.task)}${savedSteps(fact?.task)}`)
-      .concat(String(alone))
+      .map(
+        ([id, { task, modelName }]) =>
+          `${id}=${jobPlaceOf(task)}${savedSteps(task)}${JSON.stringify(runsOf(task, modelName))}`,
+      )
+      .concat(String(alone), String(looksIn), JSON.stringify(finished))
       .join(" ");
-  }, [table, facts, alone]);
+  }, [table, facts, alone, finished, looksIn]);
   const frameRef = useRef<HTMLDivElement>(null);
   // Before paint: the figures' first frame seen draws their pictures again
   // (character/motion.ts, releaseCanvas), so it runs ahead of the frame the
@@ -307,6 +322,7 @@ export const HomeMate = memo(function HomeMate() {
           onOpen={openHelper}
           onAskGm={askGmFor}
           onDevices={openDevices}
+          onCase={openFinished}
           viewHost={viewHost}
           onNear={setNear}
           summaryRoom={crewSummaryRoom}
@@ -318,7 +334,6 @@ export const HomeMate = memo(function HomeMate() {
           table={table}
         >
           <CartridgeGm
-            table={table}
             alone={alone}
             asked={asked}
             listening={listening}

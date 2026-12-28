@@ -11876,9 +11876,9 @@
     <string name="storyKeepWhyExample">Vous gardez « Le roi est mort. » Plus tard, un assistant écrit « Le roi vous salue à la porte. »</string>
     <string name="storyKeepWhyThen">« Chercher les contradictions » vous montre les deux, et vous choisissez. Les assistants lisent aussi ces phrases avant de commencer.</string>
     <string name="storyKeepWords">Quelque chose qui doit rester vrai</string>
-    <string name="storyKeyHasPage">Ligne : a une page</string>
+    <string name="storyKeyHasPage">Points : a une page</string>
     <string name="storyKeyNoPage">Tirets : pas encore de page</string>
-    <string name="storyKeyTypo">Points : peut-être une faute</string>
+    <string name="storyKeyTypo">Double ligne : peut-être une faute</string>
     <string name="storyKindCast">Personnes inventées</string>
     <string name="storyKindCharacter">Personnage</string>
     <string name="storyKindGroup">Groupe</string>
