@@ -149,6 +149,18 @@ test("a card and the side place stand beside each other", async () => {
         })
         .toBeLessThanOrEqual(0);
     }
+
+    await test.step("over a card that fills the smallest window, the place still opens and closes", async () => {
+      await button(page, m.shellSidePanels()).click();
+      await expect(place(page)).toHaveCount(0);
+      await card.getByRole("button", { name: m.uiCardMaximize() }).click();
+      await expect(card.getByRole("button", { name: m.uiCardRestore() })).toBeVisible();
+      await button(page, m.shellSidePanels()).click();
+      await expect(place(page)).toBeVisible();
+      await expect(tab(page, "activity")).toBeVisible();
+      await button(page, m.shellSidePanels()).click();
+      await expect(place(page)).toHaveCount(0);
+    });
   } finally {
     await close();
   }

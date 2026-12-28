@@ -284,13 +284,15 @@ html:has(
    The panels return when the thread closes. The main message folds them
    the same way, with or without a card, where they would leave it under
    its narrowest width (app/promptGeometry.ts, `promptFoldsRails`), and
-   they return when the window or a smaller Size gives the room back. */
+   they return when the window or a smaller Size gives the room back.
+   The quiet studio's side place says itself whether it shows over a card
+   (app/side/sidePlace.css). */
 html[data-rails-folded] {
   --occupied-rail-left: 0px;
   --occupied-rail-right: 0px;
 }
 html[data-rails-folded]:not([data-rails-folded-for-settings])
-  [data-rail]:has(
+  [data-rail]:not([data-side-place]):has(
     > :is([data-side-panel], [data-create-panel-slot], [data-rail-more]):not([hidden])
   ) {
   width: 0;

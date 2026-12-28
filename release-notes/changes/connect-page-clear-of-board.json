@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "other",
       "title": "The page that asks for your AI is easy to read again",
-      "body": "When no AI was connected and helpers were already on your board, the words \"Let's connect your AI\" lay over the names on the board. Now the board makes room for them, and it comes back as soon as an AI is connected. Open side panels no longer cover that page. In a small window, your game's button keeps its number and arrow, and Panels stays marked while the panels are open.",
+      "body": "When no AI was connected and helpers were already on your board, the words \"Let's connect your AI\" lay over the names on the board. Now the board makes room for them, and it comes back as soon as an AI is connected. Open side panels no longer cover that page. In a small window, your game's button keeps its number and arrow, the panels you open show over a large question, and Panels stays marked while the panels are open.",
       "noPicture": "It looks like the page a new person sees at the first start.",
       "noDocsSite": "It restores what the docs already describe; no page says otherwise.",
       "provenance": {
