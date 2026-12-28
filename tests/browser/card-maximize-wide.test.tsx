@@ -31,21 +31,22 @@ const SMALL_SRC = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 // Two unbroken names side by side make a table wider than a Full card.
 const UNBROKEN = "4c7e2a91d05b3f68e1a9c2d7b4f0e6a3c8d1b5f2".repeat(2);
+// Few enough words that the whole body stays on the card (`cutBody`).
 const READING_BODY =
-  `<p>I recommend the second plan: it keeps billing and login in one release, so people sign in once and see one set of changes.</p>` +
+  `<p>Take the second.</p>` +
   `<figure aria-label="Two plans"><svg viewBox="0 0 ${DRAWING} 120" width="100%"><rect x="0" y="20" width="340" height="80"/></svg></figure>` +
   `<table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
-  `<pre>pnpm release --plan two</pre>` +
+  `<pre>pnpm-release-plan-two</pre>` +
   `<img src="${PICTURE_SRC}" alt="The release calendar" width="${PICTURE}" height="400">` +
-  `<div class="inf-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing moves to Tuesday.</p></div>` +
+  `<div class="inf-row"><img data-in-row src="${PICTURE_SRC}" alt="The calendar beside its note" width="${PICTURE}" height="400"><p>Billing.</p></div>` +
   `<table data-fixed style="table-layout:fixed"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr>` +
   `<td><figure style="margin:0"><img data-in-cell src="${TALL_SRC}" alt="The calendar before" width="${PICTURE}" height="${PICTURE}"></figure></td>` +
   `<td><figure style="margin:0"><img src="${SMALL_SRC}" alt="The calendar after" width="800" height="200"></figure></td>` +
   `</tr></tbody></table>` +
   `<details open><summary>Evidence</summary><table data-folded><tr><th>Plan</th><th>Ships</th></tr><tr><td>Two</td><td>Tuesday</td></tr></table></details>` +
-  `<div class="inf-panel"><pre data-paneled>${"pnpm release --plan two ".repeat(12)}</pre></div>` +
-  `<details open><summary>Earlier plans</summary><section><table data-nested><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Monday</td></tr></table></section></details>` +
-  `<section class="inf-panel"><pre data-sectioned>${"pnpm release --plan one ".repeat(12)}</pre></section>` +
+  `<div class="inf-panel"><pre data-paneled>${"pnpm-release-plan-two;".repeat(12)}</pre></div>` +
+  `<details open><summary>Earlier</summary><section><table data-nested><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Monday</td></tr></table></section></details>` +
+  `<section class="inf-panel"><pre data-sectioned>${"pnpm-release-plan-one;".repeat(12)}</pre></section>` +
   `<section><table data-in-section><tr><th>Plan</th><th>Ships</th></tr><tr><td>Three</td><td>Friday</td></tr></table></section>` +
   `<table data-own-width><tr><th>Before</th><th>After</th></tr><tr><td><code>${UNBROKEN}</code></td><td><code>${UNBROKEN}</code></td></tr></table>`;
 // The first mate's revision after the captain saw the card: a new paragraph and a

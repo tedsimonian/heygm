@@ -1697,6 +1697,21 @@ test("a note's Done and Got it take the words left in the card's field with them
     // captain's reply under it.
     await showCard(page, NOTE_TITLE);
     await expect(noteDone(page)).toHaveAttribute("data-note-done", "got-it");
+    // A card the captain pages to takes presses at once (docs/keyboard.md, "Handlers").
+    await stageAtRest(page);
+    const held = await page.evaluateHandle(() => {
+      const seen: string[] = [];
+      new MutationObserver((changes) => {
+        for (const { target } of changes)
+          if ((target as Element).hasAttribute("data-card-settling")) seen.push("held");
+      }).observe(document.body, { subtree: true, attributeFilter: ["data-card-settling"] });
+      return seen;
+    });
+    await showCard(page, ANSWER_NOTE_TITLE);
+    await stageAtRest(page);
+    await showCard(page, NOTE_TITLE);
+    await stageAtRest(page);
+    expect(await held.jsonValue()).toEqual([]);
     // A picture goes with the note's button as with any choice (INF-5608): it stays
     // lit, and the picture goes as the reply under the note.
     await pastePictures(cardReply(page).field, [{ name: "chart.png" }]);

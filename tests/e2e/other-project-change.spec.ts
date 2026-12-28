@@ -12,6 +12,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openAdvancedTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   OTHER_BRANCH,
@@ -134,6 +135,7 @@ test("a crewmate opens its change in another project the app manages, and the co
       true,
     );
 
+    await openAdvancedTab(page, "ai");
     const facts = factsStrip(cardBody(page, OTHER_CARD_TITLE));
     await expect(mergeClosesOnRest(cardBody(page, OTHER_CARD_TITLE))).toBeVisible();
     await expect(facts.change).toHaveText(`${OTHER_PROJECT} #100`);

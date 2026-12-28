@@ -143,9 +143,9 @@ test("a filed task starts on the model the captain names, keeping its key and pa
     await expandDock(page, "now");
     await pressRow(page, key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
-    await openRecordDetails(page);
+    const facts = await openRecordDetails(page);
     // The record names it through the same lookup (FI3-565 piece 2).
-    await expect(taskFact(recordCard(page), "model")).toHaveText(modelLabel ?? "");
+    await expect(taskFact(facts, "model")).toHaveText(modelLabel ?? "");
     await page.screenshot({
       animations: "disabled",
       path: test.info().outputPath("filed-task-model/record.png"),

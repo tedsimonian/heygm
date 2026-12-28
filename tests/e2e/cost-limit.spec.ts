@@ -29,12 +29,12 @@ import { seedHostedOrigins } from "./projectSeed";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
-import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
+import { openRecordDetails, taskKeyLinks, taskKeyPart } from "./rails";
 import { readSavedData } from "./savedData";
 import { BASIS_PROBE, basisPlacement } from "./scenarios/basisPlacement";
 import { settingRow } from "./settings";
 import { expectNoCard, shownCard } from "./stack";
-import { SEEDED_USAGE_TASKS, seedUsageLedger } from "./usage";
+import { openUsageNumbers, SEEDED_USAGE_TASKS, seedUsageLedger } from "./usage";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
@@ -198,20 +198,14 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
     const usage = page.locator('[role="tab"][id$="-tab-usage"]');
     await focusOn(usage);
     await pressKey(usage, "Enter");
-    // Each task's cost waits behind the tab's own fold.
-    const numbers = page.getByText(m.settingsUsageAllNumbers(), { exact: true });
-    await focusOn(numbers);
-    await pressKey(numbers, "Enter");
+    await openUsageNumbers(app, page);
     const taskKey = taskKeyPart(
       taskKeyLinks(page.locator(`[data-usage-task="${parent.key}"]`)),
       "number",
     );
     await focusOn(taskKey);
     await pressKey(taskKey, "Enter");
-    const details = recordCard(page).locator("[data-record-details]");
-    await focusOn(details);
-    await pressKey(details, "Enter");
-    const cost = recordCard(page).locator("[data-record-cost]");
+    const cost = (await openRecordDetails(page)).locator("[data-record-cost]");
     await expect(cost).toContainText(
       taskCostWords({ ...spent, limit: DEFAULT_COST_LIMIT, source: "app" }).amount,
     );

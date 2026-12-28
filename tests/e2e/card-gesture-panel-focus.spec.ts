@@ -16,7 +16,7 @@ import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { panelHeaderButton } from "./panelCards";
 import { promptInput } from "./prompt";
-import { expandDock, nowFrame } from "./rails";
+import { expandDock, nowFrame, openAdvancedTab } from "./rails";
 import { DEMO_PROMPT_MARKER, demoCard } from "./scenarios/demoCard";
 import { factsStrip, showCard, shownCard } from "./stack";
 import { commandSearch, pressWindowKey } from "./windowKeys";
@@ -188,6 +188,7 @@ test("a merge card's pull request link opens on the first press after focus sat 
       app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
     await expandDock(page, "now");
     await showCard(page, MERGE_TITLE);
+    await openAdvancedTab(page, "ai");
     const link = factsStrip(cardBody(page, MERGE_TITLE)).change.locator(`a[href="${PR}"]`);
     await expect(link).toBeVisible();
     await atRest(page.locator("[data-card-facts]"));

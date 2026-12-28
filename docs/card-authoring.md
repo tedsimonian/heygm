@@ -298,10 +298,10 @@ The strip is at most two parts: the status line, and under it what needs the cap
 
 ## The risk chart
 
-A merge card shows its crewmate's assessment of the change's risk as a radar at the card's top right (FI3-1127's plan, built in FI3-1128).
+A merge card carries its crewmate's assessment of the change's risk (FI3-1127's plan, built in FI3-1128); a past card draws it as a radar at its top right.
 So does the story note of a task that merges on its own, from the same saved story (INF-1219).
 It has seven dimensions, clockwise from the top, each at three levels in words: Blast radius, Behavior, Undo, Evidence, Sensitivity, Novelty and Dependencies (`RISK_WORDS`, `src/shared/risk.ts`).
-There is no overall level anywhere - not on the chart, the strip, the task record or the feed - so nothing sums the seven up: the shape and the dots are the reading.
+The seven ratings stand in Advanced information, and the card shows one warning read from the worst of them ([Short cards and Advanced information](advanced-information.md), "A risky change").
 
 **The declaration.**
 A crewmate's merge card passes `risk`, a top-level `emit_card` parameter whose own description carries every rule, so it reaches a Claude crewmate whole (`docs/claude-client.md`).
@@ -317,7 +317,12 @@ The assessment rides the card (`Card.risk`, `cards.risk_json`) and the task's de
 A self-merging task's story note keeps them the same way; it is the one card with a risk and no actions, which is how the host and the stage know it takes the fact strip (`takesTaskFacts`, `src/shared/cards.ts`).
 
 **The chart.**
-The card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`), never the body: 128 px tall, level with the headline's top and flush with the card's content edge, as wide as its labels need (216 px for the seven names), with rings 80 px across (`riskRadarGeometry`).
+A past card's chrome draws it (`RiskChart` in `src/renderer/src/design/cards/`),
+never the body:
+128 px tall,
+level with the headline's top and flush with the card's content edge,
+as wide as its labels need (216 px for the seven names),
+with rings 80 px across (`riskRadarGeometry`).
 Three faint rings and the axes are in the line tokens, the shape of the levels is in the accent, and each dot is in its level's color from the checks: low `--ok`, medium `--warn`, high `--danger`.
 The headline and the revised line give way by the chart's width.
 The body carries the app's spacer at its start (`INSET_SPACER`), floated right and as big as the chart's box over the body, which the stage measures and sends the frame (the bridge's `inset`, as `--inf-inset-width` and `--inf-inset-height`), so Why and What changed flow around the chart.
@@ -1154,6 +1159,25 @@ The page comes from a tool's answer, never a guess: a task's is the `change` on 
 A number whose page no answer gave stays plain mono, and a title holds no link.
 The frame stylesheet draws a link in mono as every pull request link the app draws (`a.inf-mono`): `--accent`, underlined only while the pointer rests on it, with the focus ring, and a click opens the page through the safe opener above.
 How often recorded cards follow it is scored by hand (`pr_link_share`, `docs/replay-harness.md`), never linted.
+
+## Tabs in a long card
+
+A body that holds a picture or a preview,
+and also asks two or more questions or goes on for more than 60 words after it,
+is long:
+the card draws it one part at a time,
+under up to three tabs named Try it,
+Questions and The long version.
+The frame sorts the body's own top-level parts (`readParts`,
+`src/shared/plugins/framePartsScript.ts`):
+the picture or preview with the words before it is what to try,
+a part with a question and its heading is Questions,
+and the other later words are the long version.
+A body that asks one question at a time keeps its pages instead.
+Nothing in the body is moved, so its scripts and its answers stay as they were.
+The frame tells the window which parts it found and which one shows (`parts` in the bridge's answers), the window draws the tabs (`CardParts`), and a press sends the part back (`showPartInBodies`).
+Until the person opened Questions, the default button reads Go to the questions and opens them, because a suggested option counts as an answer and nobody can agree to a question they never saw.
+A person who reaches a question from the keyboard sees its tab open by itself.
 
 ## Questions in the body
 

@@ -634,6 +634,8 @@ export const FRAME_BASE_STYLE = `
      kept there may be one that the options use, so it stays. */
   [data-inf-paged="one"] [data-inf-pages]:has(> [data-inf-page] ~ [data-inf-page-on]) > :not([data-inf-page], [data-inf-page] ~ *, svg),
   [data-inf-paged="one"] [data-inf-page] ~ :not([data-inf-page], :has(~ [data-inf-page]), svg) { display: none; }
+  /* A long card in tabs (framePartsScript.ts): one part shows at a time. */
+  [data-inf-part-off] { display: none !important; }
   [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
   [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);

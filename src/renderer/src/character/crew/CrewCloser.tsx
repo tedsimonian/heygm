@@ -2,17 +2,15 @@ import * as m from "@shared/i18n/messages.generated";
 import { workingLightOf } from "@shared/nowPanel";
 import type { TaskView } from "@shared/tasks";
 import { workAreaOf } from "@shared/workAreas";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "../../design/core/Button";
 import { IconButton } from "../../design/core/IconButton";
 import { StatusDot } from "../../design/core/StatusDot";
-import { picture, ready, usePictures } from "../cartridge/art";
-import { type CartridgeFace, drawShell } from "../cartridge/figures";
 import { helperTitle } from "../cartridge/helperOf";
 import { jobPlaceName } from "../cartridge/paint";
-import { FILM_STILL } from "../cartridge/pixels";
 import { jobPlaceOf, namedPlaceOf, runsOf } from "../cartridge/places";
+import { SmallCartridge } from "../cartridge/SmallCartridge";
 import type { CartridgeLook, PlaceSaid } from "../cartridge/table";
 import { doing, type TableSaid } from "./CrewPlaces";
 import type { CrewGroup } from "./roster";
@@ -199,33 +197,5 @@ function Mate({
         </span>
       </button>
     </li>
-  );
-}
-
-/** A crewmate's cartridge as the table shows it, held still. */
-function SmallCartridge({ place, look, model, think }: CartridgeFace & { look: CartridgeLook }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const pictures = usePictures();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a picture that arrives is drawn
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const sharp = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-    canvas.width = 28 * sharp;
-    canvas.height = 42 * sharp;
-    ctx.scale(sharp, sharp);
-    const { image } = picture("shells");
-    drawShell(
-      ctx,
-      ready(image) ? image : null,
-      { x: 14, y: 21, width: 24 },
-      { place, model, think, look, t: FILM_STILL },
-    );
-  }, [place, look, model, think, pictures]);
-  return (
-    <span aria-hidden="true">
-      <canvas ref={ref} />
-    </span>
   );
 }

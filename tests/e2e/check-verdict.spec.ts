@@ -20,6 +20,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
+import { openAdvancedTab } from "./rails";
 import { factsStrip, pushCards, readAgain, showCard, shownEntry } from "./stack";
 import { pressKey, untilFocused } from "./windowKeys";
 
@@ -160,6 +161,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
   try {
     await resizeWindow(launched.app, launched.page, { width: 1280, height: 900 });
     await showCard(launched.page, "The meter fix is ready");
+    await openAdvancedTab(launched.page, "ai");
     const strip = factsStrip(cardBody(launched.page, "The meter fix is ready")).strip;
     await regionShot(strip, testInfo.outputPath("verdicts.png"));
     for (const diagnosis of diagnoses) {
@@ -178,6 +180,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     // Refresh as the host's next tick does, without reloading the frame: the
     // same strip with its checks read a minute later, in the words the host
     // writes for that reading (INF-2456).
+    await openAdvancedTab(launched.page, "ai");
     const checks = factsStrip(cardBody(launched.page, "The meter fix is ready")).cell("checks");
     const title = checksRestWords(checksSpanOf(delivery), delivery.ciAt);
     await expect(checks).toHaveAttribute("title", title);
@@ -207,6 +210,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     await expect(strip.locator("details[open]")).toHaveCount(0);
     for (const state of ["green", "stale"]) {
       await showCard(launched.page, `The ${state} reading`);
+      await openAdvancedTab(launched.page, "ai");
       const other = factsStrip(cardBody(launched.page, `The ${state} reading`)).strip;
       await expect(other.locator("[data-check-verdict]")).toHaveCount(0);
     }
@@ -235,6 +239,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     // rest": the keyboard reaches the Checks state, and what it keeps for
     // rest - the counts, how long the checks took, when they started and
     // were read - shows on a line under the states while it holds focus.
+    await openAdvancedTab(launched.page, "ai");
     const facts = factsStrip(cardBody(launched.page, "The liters fix is ready"));
     await expect(facts.rest("checks")).toBeHidden();
     await pressKey(facts.change.locator("a"), "Shift+Tab");

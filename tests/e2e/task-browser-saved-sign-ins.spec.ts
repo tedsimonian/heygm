@@ -9,7 +9,6 @@ import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
   ASK_EACH_TIME_LABEL,
-  RETURN_CONTROL_LABEL,
   SAVED_SIGN_IN_FAILED_LABEL,
   SIGN_IN_MYSELF_LABEL,
   savedCaption,
@@ -297,7 +296,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       // The control button at the address's start, whose name also says who holds the page.
       await view(page, a.id)
         .locator("[data-browser-control-button]")
-        .getByRole("button", { name: RETURN_CONTROL_LABEL })
+        .getByRole("button", { name: m.cardPageGive() })
         .click();
       await expect
         .poll(async () => (await detailTitled(first))?.outcome ?? "", { timeout: 60_000 })

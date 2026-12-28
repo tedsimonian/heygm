@@ -45,7 +45,15 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { expandDock, noteLines, nowRow, putInLine, taskKey, taskLine } from "./rails";
+import {
+  expandDock,
+  noteLines,
+  nowRow,
+  openAdvancedTab,
+  putInLine,
+  taskKey,
+  taskLine,
+} from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import {
@@ -362,6 +370,7 @@ test("a review the host requires names its reviewers, the click waits for it, an
     await expect(card).toBeVisible();
     const button = page.getByRole("button", { name: MERGE_WORDS.onceApproved, exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalWaitsOnSomeOwners({ who: REVIEWERS, owners: "@octo/web-owners" }),
     );
@@ -463,6 +472,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request on the c
     const button = page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true });
     await expect(button).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("button", { name: MERGE_WORDS.sendForReview })).toHaveCount(0);
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalDraftSignInMaySkip(),
     );
@@ -503,6 +513,7 @@ test("a changes request names its reviewer and tells the captain once about the 
     const { page } = launched;
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalChangesBy({ who: "@bob" }),
       { timeout: 30_000 },
@@ -539,6 +550,7 @@ test("a sign-in GitHub lets skip the review sees Merge the pull request, and its
     const { page } = launched;
     const card = shownCard(page, title);
     await expect(card).toBeVisible();
+    await openAdvancedTab(page, "ai");
     await expect(factsStrip(cardBody(page, title)).approval).toContainText(
       m.settleApprovalSignInMaySkip({ state: m.settleApprovalWaitsOn({ who: "@alice" }) }),
       { timeout: 30_000 },
@@ -1194,6 +1206,7 @@ test("someone else's pull request reads like the captain's own, and Review first
     await expect(card).toBeVisible();
 
     // The strip reads as for a Careful change of the captain's own.
+    await openAdvancedTab(page, "ai");
     const strip = factsStrip(cardBody(page, CONTRIBUTOR_REVIEW_TITLE));
     await expect(strip.cell("review")).toHaveAttribute("data-review-source", "author");
     await expect(strip.cell("review")).toHaveAttribute("data-level", "ok");

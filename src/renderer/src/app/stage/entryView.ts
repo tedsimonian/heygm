@@ -3,6 +3,7 @@ import {
   type Card,
   type CardMessage,
   cardTakesReplies,
+  splitMergeClosesLine,
   splitSettleFacts,
   takesTaskFacts,
 } from "@shared/cards";
@@ -20,6 +21,7 @@ import {
 import type { PastRead } from "../../cards/PastCard";
 import type { Unprepared } from "../../cards/stageMarks";
 import { THREAD_CARD_MAX, threadPlacement } from "../../cards/threadGeometry";
+import type { AdvancedPlace } from "../advancedOpen";
 import type { ShellLayout } from "../shellLayout";
 import { isHeldEntry, type StackEntry } from "../stack";
 
@@ -71,6 +73,8 @@ export type EntryView = {
    */
   request?: { cardId: string; open: boolean };
   crewColumn?: true;
+  /** Advanced information stands in the side column, and any thread is folded meanwhile. */
+  advanced?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
   maximized?: true;
 };
@@ -82,6 +86,8 @@ export type ViewFacts = {
   closedThreadIds: string[];
   /** Cards whose thread the captain opened, which a Chat-first card opens before any message. */
   openedThreadIds?: string[];
+  /** The person keeps Advanced information open (`../advancedOpen`). */
+  advancedOpen?: Record<AdvancedPlace, boolean>;
   cardDrags: Record<string, number>;
   defaultCardSize: DefaultCardSize;
   /** The stack's cards, where a browser view finds the request it docks. */
@@ -89,6 +95,12 @@ export type ViewFacts = {
   /** The captain's open or folded choice for each docked request. */
   requestColumns?: Record<string, "open" | "folded">;
 };
+
+/** Whether an entry has Advanced information to show: a job's page, or a card about a job or an AI. */
+export const hasAdvanced = (entry: StackEntry): boolean =>
+  entry.recordTaskId !== undefined ||
+  (!isHeldEntry(entry) &&
+    (entry.taskId !== undefined || entry.model !== undefined || entry.risk !== undefined));
 
 /**
  * An entry's place on the stage, the same arithmetic for the shown entry
@@ -117,8 +129,13 @@ export function entryView(
   const there = count > 0 || (chatFirst && (facts.openedThreadIds?.includes(entry.id) ?? false));
   // A past card's thread is always beside it when it has one: read-only, so
   // there is nothing to collapse and no reply row (design skill, "Past card").
+  const place = entry.recordTaskId !== undefined ? "job" : "card";
+  const advanced = facts.advancedOpen?.[place] === true && hasAdvanced(entry);
   const collapsed =
-    !pastCard && !ended && replyable && there && facts.closedThreadIds.includes(entry.id);
+    !pastCard &&
+    replyable &&
+    there &&
+    (advanced || (!ended && facts.closedThreadIds.includes(entry.id)));
   const threadOpen = pastCard ? pastCard.messages.length > 0 : replyable && there && !collapsed;
   const sized = {
     width: openingCardWidth(pastCard?.width ?? entry.width, facts.defaultCardSize),
@@ -147,12 +164,13 @@ export function entryView(
     };
   }
   if (maximized) {
-    const at = maximizedPlacement(windowWidth, panelsWidth, threadOpen);
+    const at = maximizedPlacement(windowWidth, panelsWidth, threadOpen || advanced);
     return {
       replyable,
       threadOpen,
       collapsed,
       ...(chatFirst ? { chatFirst } : {}),
+      ...(advanced ? { advanced } : {}),
       home: at.home,
       folded: at.folded,
       card: at.card,
@@ -162,9 +180,10 @@ export function entryView(
       maximized: true,
     };
   }
-  const placement = threadOpen
-    ? threadPlacement(windowWidth, railsWidth, requestedCardWidth(sized))
-    : undefined;
+  const placement =
+    threadOpen || advanced
+      ? threadPlacement(windowWidth, railsWidth, requestedCardWidth(sized))
+      : undefined;
   const beside = placement?.home === "beside" ? placement : undefined;
   const lone = placement ? undefined : cardPlacement(windowWidth, railsWidth, sized);
   const folded = placement?.folded ?? lone?.folded ?? false;
@@ -176,6 +195,7 @@ export function entryView(
     threadOpen,
     collapsed,
     ...(chatFirst ? { chatFirst } : {}),
+    ...(advanced ? { advanced } : {}),
     home: placement?.home ?? "none",
     folded,
     card,
@@ -186,7 +206,7 @@ export function entryView(
 }
 
 /** What an entry gives up so the docked panels come back: its thread, its width, or both. */
-export type PanelsBack = { thread: boolean; regular: boolean };
+export type PanelsBack = { thread: boolean; regular: boolean; advanced?: true };
 
 /**
  * What `entry`, shown as `view`, gives up so the docks it folds come back
@@ -203,6 +223,13 @@ export function panelsBack(
   view: EntryView,
 ): PanelsBack | null {
   if (!view.folded || view.maximized) return null;
+  if (view.advanced) {
+    const shut = { ...facts, advancedOpen: { card: false, job: false } };
+    const alone = entryView(entry, past, shut);
+    const back = alone.folded ? panelsBack(entry, past, shut, alone) : null;
+    if (alone.folded && !back) return null;
+    return { thread: false, regular: false, ...back, advanced: true };
+  }
   let given = facts;
   let thread = false;
   if (view.threadOpen) {
@@ -258,6 +285,20 @@ export function unpreparable(
  */
 export function factStripOf(card: Pick<Card, "body" | "actions" | "reviewTaskId" | "risk">) {
   return takesTaskFacts(card) ? splitSettleFacts(card.body) : undefined;
+}
+
+/** A fact the person must read before they say yes keeps the strip on the card's front. */
+export const stripAsksFirst = (strip: string): boolean =>
+  /data-level="(?:problem|warn|waiting)"/.test(strip);
+
+/** The strip Advanced information holds, or undefined while the card's front shows it. */
+export function movedStripOf(
+  card: Pick<Card, "body" | "actions" | "reviewTaskId" | "risk">,
+): string | undefined {
+  const facts = factStripOf(card)?.facts;
+  if (facts === undefined) return undefined;
+  const strip = card.actions.length > 0 ? splitMergeClosesLine(facts).strip : facts;
+  return strip && !stripAsksFirst(strip) ? strip : undefined;
 }
 
 /**

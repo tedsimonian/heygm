@@ -63,7 +63,11 @@ A light on Talk to your GM says the same.
 
 ### The top bar
 
-`TopBar.tsx` holds words, not pictures: the game in use, or Back away from Home; Studio, Path and Story in the middle; Panels, Find and Settings at the end.
+`TopBar.tsx` holds the game in use, or Back away from Home, and a new version's button at the start;
+Studio, Roadmap, Story and Editors in the middle of the window;
+Panels, Find and Settings at the end.
+Find and Settings are a magnifying glass and a gear, which say their name and key on rest; the rest are words.
+The parts beside the words are equally wide, the window's own buttons counted in (`topBar.css`), so the words stand in the middle and move over only when the end needs more than its half.
 The game's name opens a menu with Start another game.
 The sound button shows only while music plays or once it has, and Wrapped only in December.
 

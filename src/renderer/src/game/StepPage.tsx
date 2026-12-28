@@ -44,6 +44,7 @@ import {
   LIVE_ASKS,
   QUESTION_WORDS,
   SAFE_WORDS,
+  SORT_NOTES,
   STEP_WORDS,
   saidWords,
   stateWord,
@@ -51,6 +52,7 @@ import {
 } from "./gameWords";
 import { type IconName, Mark, PixelIcon, type Tone } from "./Mark";
 import { OwnAnswer } from "./OwnAnswer";
+import { besideNotes, PlayerNotes } from "./PlayerNotes";
 import { folderWords } from "./Question";
 import { SmallChange } from "./SmallChange";
 import { StoreGuides } from "./StoreGuides";
@@ -70,7 +72,12 @@ const LINES: Record<PathStepId, () => string> = {
   live: m.gameLiveWhy,
 };
 
-type PageProps = { game: GameView; work: readonly GameWork[] };
+/** `work` is this step's, and `all` is everything there is; null until it is read. */
+type PageProps = {
+  game: GameView;
+  work: readonly GameWork[];
+  all: readonly GameWork[] | null;
+};
 
 /**
  * One step's own page (docs/game-path.md, "A step's page"), beside the map:
@@ -117,7 +124,7 @@ export function StepPage({
         <GmPicture face={work.some(({ state }) => state === "working") ? "work" : "rest"} small />
       </header>
       {here || step === "idea" ? (
-        <Page step={step} game={game} work={work.slice(-6)} />
+        <Page step={step} game={game} work={work.slice(-6)} all={all} />
       ) : (
         <Elsewhere step={step} state={state} />
       )}
@@ -975,7 +982,7 @@ const AFTER_WORDS = {
   rethink: { title: m.gameAfterRethink, sub: m.gameAfterRethinkSub },
 };
 
-function DemoPage({ game, work }: PageProps) {
+function DemoPage({ game, work, all }: PageProps) {
   const { answers, round } = game.journey;
   const busy = useGamePath((s) => s.busy);
   const talking = useTalking();
@@ -1048,7 +1055,13 @@ function DemoPage({ game, work }: PageProps) {
               pending={busy}
               disabled={!notes.trim() || !fits(notes, GAME_PITCH_MAX) || talking}
               data-game-save-demo=""
-              onClick={() => void changeGame({ set: { demoGame: "yes", demoNotes: notes.trim() } })}
+              onClick={() =>
+                void changeGame({
+                  set: { demoGame: "yes", demoNotes: notes.trim() },
+                  // A home without the notes keeps the words as before.
+                  ...(game.players ? { players: { add: notes } } : {}),
+                })
+              }
             >
               {m.gameDemoSave()}
             </Button>
@@ -1064,8 +1077,10 @@ function DemoPage({ game, work }: PageProps) {
             onChange={setNotes}
             onAttach={(files) => void attachFiles(files)}
           />
+          {game.players && <p className="fm-game-small">{m.gameNotesHint()}</p>}
         </Now>
       )}
+      <PlayerNotes game={game} work={all} adding={shown ? "folded" : "none"} onOpen={open} />
       <ul className="fm-game-list">
         <Row
           name="copy"
@@ -1084,8 +1099,8 @@ function DemoPage({ game, work }: PageProps) {
             </Button>
           }
         />
-        <WorkRows work={work} />
-        {shown && (
+        <WorkRows work={besideNotes(work, game)} />
+        {shown && !game.players?.length && (
           <Row
             name="people"
             icon="people"
@@ -1287,7 +1302,7 @@ function ReleasePage({ game, work }: PageProps) {
   );
 }
 
-function LivePage({ game, work }: PageProps) {
+function LivePage({ game, work, all }: PageProps) {
   const { folder, journey, ownPages, kept } = game;
   const busy = useGamePath((s) => s.busy);
   return (
@@ -1313,7 +1328,7 @@ function LivePage({ game, work }: PageProps) {
           </>
         }
       >
-        <div className="fm-game-options" data-columns="3">
+        <div className="fm-game-options" data-columns="2">
           {LIVE_ASKS.map(({ id, button, draft }) => (
             <button
               key={id}
@@ -1328,8 +1343,21 @@ function LivePage({ game, work }: PageProps) {
         </div>
         <SmallChange />
       </Now>
+      <PlayerNotes game={game} work={all} adding="open" onOpen={open}>
+        <div>
+          <Button
+            variant="secondary"
+            data-game-ask={SORT_NOTES.id}
+            onClick={() =>
+              askGm(SORT_NOTES.draft({ name: journey.name, folder: folderWords(game) }))
+            }
+          >
+            {SORT_NOTES.button()}
+          </Button>
+        </div>
+      </PlayerNotes>
       <ul className="fm-game-list">
-        <WorkRows work={work} />
+        <WorkRows work={besideNotes(work, game)} />
       </ul>
       <details className="fm-game-more">
         <summary>{m.gameFilesWhere()}</summary>

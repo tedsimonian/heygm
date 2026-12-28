@@ -14,6 +14,7 @@ import {
   ownChangeSchema,
   takesPlace,
 } from "./ownAnswers";
+import { playerNoteViewSchema, playersChangeSchema } from "./players";
 import {
   changeStoreSteps,
   nextRelease,
@@ -144,6 +145,8 @@ export const gameViewSchema = z.object({
   kept: z.boolean(),
   /** There is something to play now; an older home sends none. */
   playable: z.boolean().optional(),
+  /** What players said, null when that file cannot be read; an older home sends none. */
+  players: z.array(playerNoteViewSchema).nullable().optional(),
 });
 export type GameView = z.infer<typeof gameViewSchema>;
 
@@ -189,6 +192,8 @@ export const pathChangeSchema = z.strictObject({
   storeStep: storeStepChangeSchema.optional(),
   /** Takes a file out of the game, by its name in `game/art/`. */
   removePicture: z.string().min(1).max(200).optional(),
+  /** What players said, and what the person decides about one of their notes. */
+  players: playersChangeSchema.optional(),
   /** After a demo or a release: back to Build for the next part. */
   again: z.literal(true).optional(),
   /** The window left the path: what is written so far goes into the game's history. */
