@@ -10195,9 +10195,9 @@
 "storyKeepWhyExample" = "Você mantém “O rei está morto.” Depois um ajudante escreve “O rei cumprimenta você no portão.”";
 "storyKeepWhyThen" = "“Procurar contradições” mostra as duas, e você escolhe. Os ajudantes também leem estas frases antes de começar.";
 "storyKeepWords" = "Algo que precisa continuar verdade";
-"storyKeyHasPage" = "Linha: tem página";
+"storyKeyHasPage" = "Pontos: tem página";
 "storyKeyNoPage" = "Traços: ainda sem página";
-"storyKeyTypo" = "Pontos: talvez um erro de digitação";
+"storyKeyTypo" = "Linha dupla: talvez um erro de digitação";
 "storyKindCast" = "Pessoas inventadas";
 "storyKindCharacter" = "Personagem";
 "storyKindGroup" = "Grupo";

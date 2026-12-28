@@ -12854,9 +12854,9 @@
     <string name="storyKeepWhyExample">تحتفظ بعبارة «مات الملك.» ثم يكتب مساعد لاحقًا «يرحب بك الملك عند البوابة.»</string>
     <string name="storyKeepWhyThen">يعرض لك «البحث عن تناقضات» العبارتين، وأنت تختار. ويقرأ المساعدون هذه العبارات أيضًا قبل أن يبدؤوا.</string>
     <string name="storyKeepWords">شيء يجب أن يبقى صحيحًا</string>
-    <string name="storyKeyHasPage">خط: له صفحة</string>
+    <string name="storyKeyHasPage">نقاط: له صفحة</string>
     <string name="storyKeyNoPage">شرطات: لا صفحة له بعد</string>
-    <string name="storyKeyTypo">نقاط: ربما خطأ إملائي</string>
+    <string name="storyKeyTypo">خطان: ربما خطأ إملائي</string>
     <string name="storyKindCast">أشخاص تبتكرهم اللعبة</string>
     <string name="storyKindCharacter">شخصية</string>
     <string name="storyKindGroup">جماعة</string>

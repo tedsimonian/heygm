@@ -11194,9 +11194,9 @@
     <string name="storyKeepWhyExample">你保留了「國王已經死了。」後來幫手寫道：「國王在門口迎接你。」</string>
     <string name="storyKeepWhyThen">「找出矛盾」會把兩邊都給你看，由你選擇。幫手開始之前也會讀這些內容。</string>
     <string name="storyKeepWords">必須保持不變的內容</string>
-    <string name="storyKeyHasPage">實線：有頁面</string>
+    <string name="storyKeyHasPage">點線：有頁面</string>
     <string name="storyKeyNoPage">虛線：還沒有頁面</string>
-    <string name="storyKeyTypo">點線：可能是錯字</string>
+    <string name="storyKeyTypo">雙線：可能是錯字</string>
     <string name="storyKindCast">隨機人物</string>
     <string name="storyKindCharacter">角色</string>
     <string name="storyKindGroup">團體</string>
