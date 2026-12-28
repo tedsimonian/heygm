@@ -192,9 +192,15 @@ for (const theme of ["dark", "light"] as const) {
       if (kept) mkdirSync(kept, { recursive: true });
       await resizeWindow(app, page, { width: 1280, height: 820 });
       await setThemeViaSettings(page, theme);
-      await expect(page.getByLabel("Task prompt")).toBeVisible();
+      // The studio opens quiet: its message box comes with the GM.
+      const talk = page.getByRole("button", { name: "Talk to your GM", exact: true });
+      await expect(talk).toBeVisible();
       await expect(page.locator("[data-crew-place]").first()).toBeVisible();
       await read("Home");
+      await talk.click();
+      await expect(page.getByLabel("Task prompt")).toBeVisible();
+      await read("Home with the GM");
+      await page.keyboard.press("Escape");
       await runFromSearch(app, page, "work.open");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await read("All work");
