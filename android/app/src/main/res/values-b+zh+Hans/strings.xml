@@ -6817,7 +6817,7 @@
     <string name="riskSensitivityLow">无</string>
     <string name="riskSensitivityMedium">已保存的数据或设置</string>
     <string name="riskUndo">撤销</string>
-    <string name="riskUndoHigh">困难：数据被改写、已发布或已发送到外部</string>
+    <string name="riskUndoHigh">困难：数据被删除或改写、已发布或已发送到外部</string>
     <string name="riskUndoLow">还原即可</string>
     <string name="riskUndoMedium">需要一步操作：已保存的数据或设置被移动</string>
     <string name="secretsAllowAlways">始终允许</string>

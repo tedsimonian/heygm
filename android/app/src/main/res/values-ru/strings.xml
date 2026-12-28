@@ -7510,7 +7510,7 @@
     <string name="riskSensitivityLow">нет</string>
     <string name="riskSensitivityMedium">сохранённые данные или настройки</string>
     <string name="riskUndo">Отмена</string>
-    <string name="riskUndoHigh">сложно: данные перезаписаны, выпущены в релизе или отправлены наружу</string>
+    <string name="riskUndoHigh">сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу</string>
     <string name="riskUndoLow">откатить, и готово</string>
     <string name="riskUndoMedium">нужен шаг: перенос сохранённых данных или настроек</string>
     <string name="secretsAllowAlways">Разрешать всегда</string>

@@ -27,7 +27,7 @@
   "riskSensitivityLow": "ninguna",
   "riskSensitivityMedium": "datos o ajustes guardados",
   "riskUndo": "Deshacer",
-  "riskUndoHigh": "difícil: datos reescritos, publicados o enviados fuera",
+  "riskUndoHigh": "difícil: datos borrados o reescritos, publicados o enviados fuera",
   "riskUndoLow": "se revierte y listo",
   "riskUndoMedium": "requiere un paso: datos o ajustes guardados movidos"
 }

@@ -7279,7 +7279,7 @@
     <string name="riskSensitivityLow">nenhuma</string>
     <string name="riskSensitivityMedium">dados ou ajustes salvos</string>
     <string name="riskUndo">Desfazer</string>
-    <string name="riskUndoHigh">difícil: dados reescritos, publicados ou enviados para fora</string>
+    <string name="riskUndoHigh">difícil: dados apagados ou reescritos, publicados ou enviados para fora</string>
     <string name="riskUndoLow">reverter e pronto</string>
     <string name="riskUndoMedium">exige um passo: dados ou ajustes salvos foram movidos</string>
     <string name="secretsAllowAlways">Sempre permitir</string>

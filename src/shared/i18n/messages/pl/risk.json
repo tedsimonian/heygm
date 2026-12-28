@@ -27,7 +27,7 @@
   "riskSensitivityLow": "brak",
   "riskSensitivityMedium": "zapisane dane lub ustawienia",
   "riskUndo": "Cofnięcie",
-  "riskUndoHigh": "trudne: dane nadpisane, wydane lub wysłane na zewnątrz",
+  "riskUndoHigh": "trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz",
   "riskUndoLow": "wystarczy cofnąć zmianę",
   "riskUndoMedium": "wymaga kroku: przeniesiono zapisane dane lub ustawienia"
 }

@@ -196927,37 +196927,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function riskUndoHigh() {
     switch (currentLanguage()) {
       case "ar":
-        return `صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج`;
+        return `صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج`;
       case "cs":
-        return `obtížné: data přepsána, vydána nebo odeslána ven`;
+        return `obtížné: data smazána nebo přepsána, vydána nebo odeslána ven`;
       case "de":
-        return `schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet`;
+        return `schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet`;
       case "es":
-        return `difícil: datos reescritos, publicados o enviados fuera`;
+        return `difícil: datos borrados o reescritos, publicados o enviados fuera`;
       case "fr":
-        return `difficile : données réécrites, publiées ou envoyées à l’extérieur`;
+        return `difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur`;
       case "ja":
-        return `難しい：データの書き換え、リリース、外部への送信`;
+        return `難しい：データの削除や書き換え、リリース、外部への送信`;
       case "ko":
-        return `어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
+        return `어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐`;
       case "pl":
-        return `trudne: dane nadpisane, wydane lub wysłane na zewnątrz`;
+        return `trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz`;
       case "pt-BR":
-        return `difícil: dados reescritos, publicados ou enviados para fora`;
+        return `difícil: dados apagados ou reescritos, publicados ou enviados para fora`;
       case "ru":
-        return `сложно: данные перезаписаны, выпущены в релизе или отправлены наружу`;
+        return `сложно: данные удалены или перезаписаны, выпущены в релизе или отправлены наружу`;
       case "vi":
-        return `khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài`;
+        return `khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài`;
       case "zh-Hans":
-        return `困难：数据被改写、已发布或已发送到外部`;
+        return `困难：数据被删除或改写、已发布或已发送到外部`;
       case "zh-Hant":
-        return `困難：資料被改寫、已發布或已送出`;
+        return `困難：資料被刪除或改寫、已發布或已送出`;
       case "en-XA":
-        return `[ĥáŕð: ðáţá ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~]`;
+        return `[ĥáŕð: ðáţá ðéļéţéð öŕ ŕéŵŕîţţéñ, ŕéļéášéð öŕ šéñţ öûţšîðé ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮hard: data rewritten, released or sent outside‬`;
+        return `‮hard: data deleted or rewritten, released or sent outside‬`;
     }
-    return `hard: data rewritten, released or sent outside`;
+    return `hard: data deleted or rewritten, released or sent outside`;
   }
   function riskUndoLow() {
     switch (currentLanguage()) {

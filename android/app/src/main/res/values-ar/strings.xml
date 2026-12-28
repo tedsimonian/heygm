@@ -7972,7 +7972,7 @@
     <string name="riskSensitivityLow">لا شيء</string>
     <string name="riskSensitivityMedium">بيانات أو إعدادات محفوظة</string>
     <string name="riskUndo">التراجع</string>
-    <string name="riskUndoHigh">صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج</string>
+    <string name="riskUndoHigh">صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج</string>
     <string name="riskUndoLow">يُلغى التغيير وينتهي الأمر</string>
     <string name="riskUndoMedium">يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة</string>
     <string name="secretsAllowAlways">السماح دائمًا</string>

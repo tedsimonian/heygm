@@ -27,7 +27,7 @@
   "riskSensitivityLow": "žádná",
   "riskSensitivityMedium": "uložená data nebo nastavení",
   "riskUndo": "Vrácení",
-  "riskUndoHigh": "obtížné: data přepsána, vydána nebo odeslána ven",
+  "riskUndoHigh": "obtížné: data smazána nebo přepsána, vydána nebo odeslána ven",
   "riskUndoLow": "stačí vrátit a hotovo",
   "riskUndoMedium": "vyžaduje krok: přesunutá uložená data nebo nastavení"
 }

@@ -6817,7 +6817,7 @@
     <string name="riskSensitivityLow">なし</string>
     <string name="riskSensitivityMedium">保存データや設定</string>
     <string name="riskUndo">取り消し</string>
-    <string name="riskUndoHigh">難しい：データの書き換え、リリース、外部への送信</string>
+    <string name="riskUndoHigh">難しい：データの削除や書き換え、リリース、外部への送信</string>
     <string name="riskUndoLow">元に戻すだけ</string>
     <string name="riskUndoMedium">手順が必要：保存データや設定の移行</string>
     <string name="secretsAllowAlways">常に許可</string>

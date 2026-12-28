@@ -6817,7 +6817,7 @@
     <string name="riskSensitivityLow">無</string>
     <string name="riskSensitivityMedium">已儲存的資料或設定</string>
     <string name="riskUndo">復原</string>
-    <string name="riskUndoHigh">困難：資料被改寫、已發布或已送出</string>
+    <string name="riskUndoHigh">困難：資料被刪除或改寫、已發布或已送出</string>
     <string name="riskUndoLow">還原即可</string>
     <string name="riskUndoMedium">需要一個步驟：已儲存的資料或設定被移動</string>
     <string name="secretsAllowAlways">一律允許</string>

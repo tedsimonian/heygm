@@ -6121,7 +6121,7 @@
 "riskSensitivityLow" = "無";
 "riskSensitivityMedium" = "已儲存的資料或設定";
 "riskUndo" = "復原";
-"riskUndoHigh" = "困難：資料被改寫、已發布或已送出";
+"riskUndoHigh" = "困難：資料被刪除或改寫、已發布或已送出";
 "riskUndoLow" = "還原即可";
 "riskUndoMedium" = "需要一個步驟：已儲存的資料或設定被移動";
 "secretsAllowAlways" = "一律允許";

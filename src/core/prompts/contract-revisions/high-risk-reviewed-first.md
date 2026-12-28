@@ -9,6 +9,9 @@ A small job asked in the person's own words goes to a plain model that knows no 
 So the Firstmate files such work as Careful from the start: work that deletes or rewrites saved data, changes sign-ins, keys or payments, or releases something.
 It is a judgment on the ask, made by an agent other than the builder.
 
+The rule comes first in the field: a real Firstmate, reading it after "only when the user said", left such a job at Default.
+The risk scale's high Undo names deleted data too, since a builder that deleted old saves rated Undo medium.
+
 Home of that rule: `rigor_ask` in the spawn tool, about 35 tokens.
 Home of the rest: the Rigor levels guide for the Firstmate, `radar.md` for the crewmate.
 The guide grows by about 60 tokens and the radar section by about 40.

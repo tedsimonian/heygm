@@ -7510,7 +7510,7 @@
     <string name="riskSensitivityLow">brak</string>
     <string name="riskSensitivityMedium">zapisane dane lub ustawienia</string>
     <string name="riskUndo">Cofnięcie</string>
-    <string name="riskUndoHigh">trudne: dane nadpisane, wydane lub wysłane na zewnątrz</string>
+    <string name="riskUndoHigh">trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz</string>
     <string name="riskUndoLow">wystarczy cofnąć zmianę</string>
     <string name="riskUndoMedium">wymaga kroku: przeniesiono zapisane dane lub ustawienia</string>
     <string name="secretsAllowAlways">Zawsze zezwalaj</string>

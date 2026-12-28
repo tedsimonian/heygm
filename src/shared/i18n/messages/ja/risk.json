@@ -27,7 +27,7 @@
   "riskSensitivityLow": "なし",
   "riskSensitivityMedium": "保存データや設定",
   "riskUndo": "取り消し",
-  "riskUndoHigh": "難しい：データの書き換え、リリース、外部への送信",
+  "riskUndoHigh": "難しい：データの削除や書き換え、リリース、外部への送信",
   "riskUndoLow": "元に戻すだけ",
   "riskUndoMedium": "手順が必要：保存データや設定の移行"
 }

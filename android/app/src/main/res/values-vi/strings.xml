@@ -6817,7 +6817,7 @@
     <string name="riskSensitivityLow">không có</string>
     <string name="riskSensitivityMedium">dữ liệu đã lưu hoặc cài đặt</string>
     <string name="riskUndo">Hoàn tác</string>
-    <string name="riskUndoHigh">khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài</string>
+    <string name="riskUndoHigh">khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài</string>
     <string name="riskUndoLow">hoàn nguyên là xong</string>
     <string name="riskUndoMedium">cần thêm bước: dữ liệu đã lưu hoặc cài đặt đã di chuyển</string>
     <string name="secretsAllowAlways">Luôn cho phép</string>

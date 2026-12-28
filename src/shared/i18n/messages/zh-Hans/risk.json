@@ -27,7 +27,7 @@
   "riskSensitivityLow": "无",
   "riskSensitivityMedium": "已保存的数据或设置",
   "riskUndo": "撤销",
-  "riskUndoHigh": "困难：数据被改写、已发布或已发送到外部",
+  "riskUndoHigh": "困难：数据被删除或改写、已发布或已发送到外部",
   "riskUndoLow": "还原即可",
   "riskUndoMedium": "需要一步操作：已保存的数据或设置被移动"
 }

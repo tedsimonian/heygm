@@ -6121,7 +6121,7 @@
 "riskSensitivityLow" = "aucune";
 "riskSensitivityMedium" = "données ou réglages enregistrés";
 "riskUndo" = "Annulation";
-"riskUndoHigh" = "difficile : données réécrites, publiées ou envoyées à l’extérieur";
+"riskUndoHigh" = "difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur";
 "riskUndoLow" = "un retour en arrière suffit";
 "riskUndoMedium" = "demande une étape : données ou réglages enregistrés déplacés";
 "secretsAllowAlways" = "Toujours autoriser";

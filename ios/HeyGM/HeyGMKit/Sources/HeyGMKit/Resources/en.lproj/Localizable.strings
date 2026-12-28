@@ -6121,7 +6121,7 @@
 "riskSensitivityLow" = "none";
 "riskSensitivityMedium" = "saved data or settings";
 "riskUndo" = "Undo";
-"riskUndoHigh" = "hard: data rewritten, released or sent outside";
+"riskUndoHigh" = "hard: data deleted or rewritten, released or sent outside";
 "riskUndoLow" = "revert and done";
 "riskUndoMedium" = "needs a step: saved data or settings moved";
 "secretsAllowAlways" = "Always allow";

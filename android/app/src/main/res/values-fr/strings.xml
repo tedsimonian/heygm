@@ -7279,7 +7279,7 @@
     <string name="riskSensitivityLow">aucune</string>
     <string name="riskSensitivityMedium">données ou réglages enregistrés</string>
     <string name="riskUndo">Annulation</string>
-    <string name="riskUndoHigh">difficile : données réécrites, publiées ou envoyées à l’extérieur</string>
+    <string name="riskUndoHigh">difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur</string>
     <string name="riskUndoLow">un retour en arrière suffit</string>
     <string name="riskUndoMedium">demande une étape : données ou réglages enregistrés déplacés</string>
     <string name="secretsAllowAlways">Toujours autoriser</string>

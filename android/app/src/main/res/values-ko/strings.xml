@@ -6817,7 +6817,7 @@
     <string name="riskSensitivityLow">없음</string>
     <string name="riskSensitivityMedium">저장된 데이터나 설정</string>
     <string name="riskUndo">되돌리기</string>
-    <string name="riskUndoHigh">어려움: 데이터가 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
+    <string name="riskUndoHigh">어려움: 데이터가 삭제되거나 다시 쓰이거나 릴리스되거나 밖으로 보내짐</string>
     <string name="riskUndoLow">되돌리면 끝</string>
     <string name="riskUndoMedium">단계가 필요: 저장된 데이터나 설정이 옮겨짐</string>
     <string name="secretsAllowAlways">항상 허용</string>

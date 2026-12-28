@@ -7510,7 +7510,7 @@
     <string name="riskSensitivityLow">žádná</string>
     <string name="riskSensitivityMedium">uložená data nebo nastavení</string>
     <string name="riskUndo">Vrácení</string>
-    <string name="riskUndoHigh">obtížné: data přepsána, vydána nebo odeslána ven</string>
+    <string name="riskUndoHigh">obtížné: data smazána nebo přepsána, vydána nebo odeslána ven</string>
     <string name="riskUndoLow">stačí vrátit a hotovo</string>
     <string name="riskUndoMedium">vyžaduje krok: přesunutá uložená data nebo nastavení</string>
     <string name="secretsAllowAlways">Vždy povolit</string>

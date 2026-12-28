@@ -7048,7 +7048,7 @@
     <string name="riskSensitivityLow">none</string>
     <string name="riskSensitivityMedium">saved data or settings</string>
     <string name="riskUndo">Undo</string>
-    <string name="riskUndoHigh">hard: data rewritten, released or sent outside</string>
+    <string name="riskUndoHigh">hard: data deleted or rewritten, released or sent outside</string>
     <string name="riskUndoLow">revert and done</string>
     <string name="riskUndoMedium">needs a step: saved data or settings moved</string>
     <string name="secretsAllowAlways">Always allow</string>

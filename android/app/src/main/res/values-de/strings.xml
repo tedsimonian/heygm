@@ -7048,7 +7048,7 @@
     <string name="riskSensitivityLow">keine</string>
     <string name="riskSensitivityMedium">gespeicherte Daten oder Einstellungen</string>
     <string name="riskUndo">Rückgängig</string>
-    <string name="riskUndoHigh">schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet</string>
+    <string name="riskUndoHigh">schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet</string>
     <string name="riskUndoLow">zurücksetzen, fertig</string>
     <string name="riskUndoMedium">braucht einen Schritt: gespeicherte Daten oder Einstellungen verschoben</string>
     <string name="secretsAllowAlways">Immer erlauben</string>

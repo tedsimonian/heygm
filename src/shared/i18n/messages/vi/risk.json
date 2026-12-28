@@ -27,7 +27,7 @@
   "riskSensitivityLow": "không có",
   "riskSensitivityMedium": "dữ liệu đã lưu hoặc cài đặt",
   "riskUndo": "Hoàn tác",
-  "riskUndoHigh": "khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài",
+  "riskUndoHigh": "khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài",
   "riskUndoLow": "hoàn nguyên là xong",
   "riskUndoMedium": "cần thêm bước: dữ liệu đã lưu hoặc cài đặt đã di chuyển"
 }

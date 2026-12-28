@@ -5390,7 +5390,7 @@
   {"said":{"m":"riskSensitivityLow"},"words":"none"},
   {"said":{"m":"riskSensitivityMedium"},"words":"saved data or settings"},
   {"said":{"m":"riskUndo"},"words":"Undo"},
-  {"said":{"m":"riskUndoHigh"},"words":"hard: data rewritten, released or sent outside"},
+  {"said":{"m":"riskUndoHigh"},"words":"hard: data deleted or rewritten, released or sent outside"},
   {"said":{"m":"riskUndoLow"},"words":"revert and done"},
   {"said":{"m":"riskUndoMedium"},"words":"needs a step: saved data or settings moved"},
   {"said":{"m":"secretsAllowAlways"},"words":"Always allow"},

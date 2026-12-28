@@ -6121,7 +6121,7 @@
 "riskSensitivityLow" = "keine";
 "riskSensitivityMedium" = "gespeicherte Daten oder Einstellungen";
 "riskUndo" = "Rückgängig";
-"riskUndoHigh" = "schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet";
+"riskUndoHigh" = "schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet";
 "riskUndoLow" = "zurücksetzen, fertig";
 "riskUndoMedium" = "braucht einen Schritt: gespeicherte Daten oder Einstellungen verschoben";
 "secretsAllowAlways" = "Immer erlauben";

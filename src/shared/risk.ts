@@ -58,7 +58,7 @@ export const RISK_WORDS: Readonly<
     levels: {
       low: "revert and done",
       medium: "needs a step: saved data or settings moved",
-      high: "hard: data rewritten, released or sent outside",
+      high: "hard: data deleted or rewritten, released or sent outside",
     },
   },
   evidence: {

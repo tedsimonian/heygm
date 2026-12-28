@@ -33,6 +33,7 @@ describe("a merge card's risk", () => {
     for (const dimension of RISK_DIMENSIONS) {
       for (const level of RISK_LEVELS) expect(RISK_WORDS[dimension].levels[level]).toBeTruthy();
     }
+    expect(RISK_WORDS.undo.levels.high).toContain("deleted");
     expect(riskAssessmentSchema.keyof().options).toEqual(["declared"]);
   });
 
