@@ -80,6 +80,11 @@ const pageOf = (id: string) => {
 const read = (input: Parameters<StoryService["answer"]>[1], taskId?: string) =>
   story.answer({ projectId: PROJECT, taskId }, input);
 
+const says = (text: string, model = HIGH): QuestionTurn => ({
+  text,
+  source: `${model.provider}/${model.id}`,
+});
+
 describe("approving", () => {
   it("keeps the last approved version for helpers while the draft moves on", () => {
     const id = add(mara());
@@ -196,10 +201,6 @@ describe("what a helper can do", () => {
 });
 
 describe("the writing model", () => {
-  const says = (text: string, model = HIGH): QuestionTurn => ({
-    text,
-    source: `${model.provider}/${model.id}`,
-  });
   it("writes a suggestion that keeps the parts it does not name", async () => {
     const id = add(mara());
     answer = () => says('Here:\n```json\n{"body":"She waits.","note":"Short on purpose."}\n```');
@@ -284,5 +285,68 @@ describe("the shelf", () => {
     expect(story.saveOutline(PROJECT, outline, 0)).toMatchObject({ saved: true, revision: 1 });
     expect(story.saveOutline(PROJECT, outline, 0)).toEqual({ saved: false });
     expect(story.book(PROJECT).outline).toEqual(outline);
+  });
+});
+
+describe("sorting a page", () => {
+  const written = () =>
+    add(
+      {
+        ...emptyContent("lore", "Your story"),
+        body: "Mara lost her hand. The bar is on the inside.",
+      },
+      false,
+    );
+
+  it("lets each thing it found wait for its own answer, and asks nothing twice", async () => {
+    picked = HIGH;
+    const gate = add(emptyContent("place", "The Gate"), false);
+    const secret = add(emptyContent("secret", "Mara burned the bridge"), false);
+    const page = written();
+    answer = () =>
+      says(
+        JSON.stringify({
+          keep: ["Mara lost her hand."],
+          finds: [
+            { page: gate, text: "The bar is on the inside.", secret },
+            { page: gate, text: "Nobody ever wrote this.", secret: "" },
+            { page: "no-page", text: "Mara lost her hand.", secret: "" },
+          ],
+        }),
+      );
+    expect(await story.sort(page)).toEqual({ found: 2 });
+    const waiting = story.book(PROJECT).suggestions;
+    const keep = waiting.find(({ pageId }) => pageId === page);
+    const find = waiting.find(({ pageId }) => pageId === gate);
+    expect(keep).toMatchObject({
+      pageId: page,
+      change: { addFacts: [{ text: "Mara lost her hand.", truth: "true" }] },
+    });
+    expect(find).toMatchObject({
+      pageId: gate,
+      change: { addClues: [{ text: "The bar is on the inside.", tells: secret, wrong: false }] },
+    });
+    expect(await story.sort(page)).toEqual({ found: 0 });
+    story.answerSuggestion(keep?.id ?? "", true);
+    expect(pageOf(page).draft.facts).toEqual([{ text: "Mara lost her hand.", truth: "true" }]);
+    expect(await story.sort(page)).toEqual({ found: 0 });
+  });
+
+  it("says why when no model can read it, and never sends a private note", async () => {
+    ready = [];
+    expect(await story.sort(written())).toEqual({ failed: "no-model" });
+    ready = ["strong"];
+    const note = add({ ...emptyContent("note", "Mine"), body: "Mara is based on my aunt." }, false);
+    expect(await story.sort(note)).toEqual({ found: 0 });
+    expect(asked).toEqual([]);
+  });
+});
+
+describe("the tools a game shows", () => {
+  it("lets the GM pick them only until the person has", () => {
+    expect(read({ action: "suggest", tells: ["finds", "people"] })).toContain("finds, people");
+    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
+    expect(read({ action: "suggest", tells: ["scenes"] })).toContain("Change tools");
+    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
   });
 });

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "words-explained",
+      "kind": "feature",
+      "area": "other",
+      "title": "HeyGM explains its own words",
+      "body": "Words such as art guy, working copy and allowance now have a line under them, in what your GM writes, on cards and in Settings. Rest on one to read what it means. Find “HeyGM words” to see them all in one list, or to turn the lines off.",
+      "picture": {
+        "dark": "words-explained-dark.webp",
+        "light": "words-explained-light.webp",
+        "alt": "A card from the GM with lines under art guy and working copy, and a small box that says what a working copy is"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

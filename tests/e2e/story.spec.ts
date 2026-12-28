@@ -222,7 +222,7 @@ test("an empty story leads somewhere, and only a page with words can be approved
     await page.evaluate(() => window.heygm.repos.setup({ kind: "init", name: "moth-post" }));
     await runFromSearch(app, page, "story.open");
     const pages = screen.locator('[data-story-item]:not([data-story-item="outline"])');
-    await focusOn(screen.getByRole("radio", { name: m.storyBoard() }));
+    await focusOn(screen.getByRole("radio", { name: m.storyToolWrite() }));
     await page.keyboard.press("ArrowRight");
     await test.step("the arrows look through the page kinds and make nothing", async () => {
       const add = screen.getByLabel(m.storyAddPage());
