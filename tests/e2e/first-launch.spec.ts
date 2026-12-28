@@ -381,7 +381,7 @@ test("the start works by keys: an idea to begin from, a game that exists already
   });
 });
 
-test("words sent on the Path before an AI is connected lead to the first sign-in, and are answered after it", async () => {
+test("words sent on the Path before an AI is connected lead to the first sign-in, wait there, and are answered after it", async () => {
   const { page } = launched;
   const gate = page.locator("[data-first-run-gate]");
   await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
@@ -391,15 +391,19 @@ test("words sent on the Path before an AI is connected lead to the first sign-in
   await page.locator('[data-game-sure="talk"]').click();
 
   // Section: the page that connects an AI takes the stage, with no card over it and no untrue word.
-  await expect(page.locator("[data-last-turn-words]").last()).toHaveText(
-    plainProblem("No signed-in model"),
-  );
+  await expect(gate.locator("[data-idea-kept]")).toHaveText(m.gameIdeaKept());
+  await expect(page.locator("[data-last-turn-words]")).toHaveCount(0);
   await expect(gate.locator("[data-gate-main]")).toBeVisible();
   expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("path-before-sign-in.png") });
 
-  // Section: the sign-in answers what was typed before it.
+  // Section: the sign-in brings back what was typed before it, and the same words are answered.
   await connectThroughGate(page);
+  await expect(firstGameBox(page)).toHaveValue(`${ANSWER_PROMPT_MARKER} a cat?`, {
+    timeout: 20_000,
+  });
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
   await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
 });
 
