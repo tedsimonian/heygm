@@ -5,11 +5,13 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 // This preload is supplied only to the child under test; it never reaches a real host.
 const file = process.env.RELEASE_STORAGE_FIXTURE;
 if (!file) throw new Error("Missing disposable storage file");
+// The public site the published bytes are read back from, the one this repository's builds name.
+const source = new URL("../../packaging/release-source.json", import.meta.url);
+const publicHost = new URL(JSON.parse(readFileSync(source, "utf8")).downloadBase).hostname;
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
   const signed = url.hostname === "r2.example.test";
-  if (!signed && url.hostname !== "downloads.heygm.invalid")
-    throw new Error("Fixture refuses real network");
+  if (!signed && url.hostname !== publicHost) throw new Error("Fixture refuses real network");
   const key = decodeURIComponent(
     signed ? url.pathname.replace(/^\/installers\//, "") : url.pathname.slice(1),
   );
