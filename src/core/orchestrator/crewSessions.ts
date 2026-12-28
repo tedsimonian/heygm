@@ -120,6 +120,9 @@ export const IDLE_CLIENT_MS = 60 * 1000;
  */
 export const IDLE_CLIENT_LOOK_MS = 15 * 1000;
 
+/** The skill Careful guidance names (`resources/runbooks/care/careful.json`). */
+const CAREFUL_SKILL = "careful-change";
+
 export class CrewSessions {
   /** Each task's conversation opening here now (`resumeTask`), which a plain resume joins. */
   private readonly resuming = new Map<string, Promise<TaskRuntime>>();
@@ -259,9 +262,14 @@ export class CrewSessions {
           plainJob: { tools: await this.core.toolHooks.plainJobTools(task.id) },
         });
       // A small job lists only the skills its brief names; a list of thirty is read on every request.
+      // One rated high, or sent to Review first, turns Careful while it runs, and its care notice
+      // names that skill. A plain job is rated by nobody, so it never does.
       const brief = JSON.stringify(this.core.options.tasks.get(task.id)?.intent ?? {});
       runbookSkills = smallJob
-        ? served.skills.filter(({ name }) => brief.includes(name))
+        ? served.skills.filter(
+            ({ name }) =>
+              brief.includes(name) || (name === CAREFUL_SKILL && !("plainJob" in briefed)),
+          )
         : served.skills;
       // The host's wakes follow what this conversation was told (docs/forge.md,
       // "Comments on a pull request"); a task never told of one keeps no fact.
