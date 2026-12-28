@@ -170,6 +170,15 @@ Windows refuses to rename or remove a folder that holds an open file, so the cop
 The first mate moves to a Windows PC, or away from a Windows home, as between Macs (`docs/devices.md`, "Moving the first mate"); on the PC it starts through the person's own Task Scheduler, as its work does (`docs/helper.md`, "In the background").
 A Windows PC that keeps a copy offers Take over while the home is out of reach, confirmed with Windows Hello, or with the person's Windows password where Hello is off (`docs/devices.md`, "Taking over").
 
+## The first setup
+
+`.github/workflows/windows-setup.yml` plays the first start on GitHub's own throwaway Windows PC,
+with Git moved aside and no Claude Code,
+on a pull request that touches the setup screens or what they run.
+Nothing in it is pretended: the packaged app's own buttons download and run Git for Windows' and Claude Code's real installers (`tests/windows/first-setup-windows.spec.ts`).
+It reads the bar as it fills, starts the app a second time, then starts it with no way to the network, and keeps a picture of each step in the `windows-first-setup` artifact.
+It signs in to nothing, so a real answer from an AI is tried by hand on a PC with a subscription.
+
 ## The checks
 
 `windows.yml` has three jobs, and a fourth on request ("The update check" below).

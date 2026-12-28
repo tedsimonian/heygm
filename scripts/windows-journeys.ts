@@ -24,13 +24,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
  * then a Windows PC's own copy on the version that update left installed.
  */
 const UPDATE_JOURNEYS = ["windows-update", "windows-work-copy"];
+/** The first setup's journey installs real programs, in `.github/workflows/windows-setup.yml` alone. */
+const SETUP_JOURNEY = "first-setup-windows";
 
 /** The journeys the check job runs, by name, from the files under tests/windows. */
 export function checkJourneys(root = ROOT): string[] {
   return readdirSync(join(root, "tests/windows"))
     .filter((file) => file.endsWith(".spec.ts"))
     .map((file) => file.slice(0, -".spec.ts".length))
-    .filter((name) => !UPDATE_JOURNEYS.includes(name))
+    .filter((name) => !UPDATE_JOURNEYS.includes(name) && name !== SETUP_JOURNEY)
     .sort();
 }
 
