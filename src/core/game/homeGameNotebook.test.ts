@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import type { RepoView } from "@shared/repos";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -19,8 +18,7 @@ let notebook: GameNotebook;
 beforeEach(async () => {
   db = openDatabase(scratchDir("heygm-home-notebook-db-"));
   const game = scratchDir("heygm-home-notebook-");
-  execFileSync("git", ["init", "-q", game]);
-  const repo = { id: GAME, name: "Moth", path: game, kind: "project", setupKind: "init" };
+  const repo = { id: GAME, name: "Moth", path: game, kind: "project" };
   tasks = new TaskService({ db, strict: true });
   notebook = homeGameNotebook({
     db,
