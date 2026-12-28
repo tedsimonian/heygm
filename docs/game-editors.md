@@ -81,7 +81,12 @@ Its choices are read from the game's data each time it is drawn, so a new record
 **Open** beside it goes to that record: here when this editor shows its list, else in the first editor of the game that does.
 Two editors mean the same list when they name the same place in the same file (`sourceOf` in `editor.ts`), so nobody declares which editors belong together.
 **Back to** returns to the record the person came from, and what they changed waits as a draft in each editor.
-A record may be removed while others still point at it: the save goes through, the field says the record is no longer in the game, and the editor names each such link at once, before a save too, with a way to open it (`lostLinks` in `links.ts`).
+A record may be removed while others still point at it:
+the save goes through,
+the field says the record is no longer in the game,
+and the editor names each such link at once,
+before a save too,
+with a way to open it (`lostLinks` in `links.ts`).
 
 A `list` holds rows inside a record: effects, loot, waves, a deck, a recipe.
 With `kinds` each row is one of the game's own kinds, with fields of its own; a rule of when, if and then is three such lists.
