@@ -148297,6 +148297,10 @@
           "newsAsCards": {
             "type": "boolean",
             "const": true
+          },
+          "keepStudioOpen": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -148470,6 +148474,10 @@
                 }
               },
               "newsAsCards": {
+                "type": "boolean",
+                "const": true
+              },
+              "keepStudioOpen": {
                 "type": "boolean",
                 "const": true
               }
@@ -148652,6 +148660,10 @@
             }
           },
           "newsAsCards": {
+            "type": "boolean",
+            "const": true
+          },
+          "keepStudioOpen": {
             "type": "boolean",
             "const": true
           }
@@ -150837,6 +150849,10 @@
                 }
               },
               "newsAsCards": {
+                "type": "boolean",
+                "const": true
+              },
+              "keepStudioOpen": {
                 "type": "boolean",
                 "const": true
               }
@@ -219996,6 +220012,10 @@
                 }
               },
               "newsAsCards": {
+                "type": "boolean",
+                "const": true
+              },
+              "keepStudioOpen": {
                 "type": "boolean",
                 "const": true
               }

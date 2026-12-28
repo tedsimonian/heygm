@@ -1,7 +1,11 @@
 import { showsStageGreeting } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
+import { useCommandKeys } from "../app/keyHints";
 import { useCardUp } from "../app/LastTurn";
+import { useUnreadAnswer } from "../app/side/GmSays";
+import { useChatShown } from "../app/side/SidePlace";
+import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -36,6 +40,28 @@ export function useFirstStart(): "start" | "reading" | "no" {
   return games.length === 0 ? "start" : "no";
 }
 
+/**
+ * The door to the chat in the quiet studio (docs/renderer.md, "The side
+ * place"), always in the same spot; its light says an answer waits.
+ */
+function TalkToGm() {
+  const shown = useChatShown();
+  const unread = useUnreadAnswer();
+  const { keys: _keys, ...key } = useCommandKeys("focus.main-message");
+  if (shown) return null;
+  return (
+    <Button
+      {...key}
+      variant="secondary"
+      data-talk-to-gm=""
+      onClick={() => useShellStore.getState().focusMainMessage()}
+    >
+      {unread && <i className="fm-lamp" data-tone="done" aria-hidden="true" />}
+      {m.shellSideTalk()}
+    </Button>
+  );
+}
+
 /** On Home above the message box: go on with the game by its name, or start one. */
 export function GoOn() {
   const games = useGamePath((s) => s.games);
@@ -55,7 +81,15 @@ export function GoOn() {
     last &&
     (last.step ? m.gameGoOnWith({ name: last.name, step: STEP_WORDS[last.step]() }) : last.name);
   const cut = useOverflowTitle(words);
-  if (!games || cardUp || gate) return null;
+  const quiet = useQuietStudio();
+  if (cardUp || gate) return null;
+  // The games are a read away; talking never waits for them.
+  if (!games)
+    return quiet ? (
+      <div className="fm-go-on">
+        <TalkToGm />
+      </div>
+    ) : null;
   return (
     <div className="fm-go-on" data-game-go-on="">
       {last ? (
@@ -82,14 +116,21 @@ export function GoOn() {
               {m.gamePlayShort()}
             </Button>
           )}
-          <Button variant="secondary" onClick={startAnother}>
-            {m.gameNew()}
-          </Button>
+          {quiet ? (
+            <TalkToGm />
+          ) : (
+            <Button variant="secondary" onClick={startAnother}>
+              {m.gameNew()}
+            </Button>
+          )}
         </>
       ) : (
-        <Button variant="secondary" onClick={openGamePath}>
-          {m.gameStartOne()}
-        </Button>
+        <>
+          <Button variant="secondary" onClick={openGamePath}>
+            {m.gameStartOne()}
+          </Button>
+          {quiet && <TalkToGm />}
+        </>
       )}
       {problem && (
         <p role="alert" className="fm-game-error">

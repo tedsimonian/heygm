@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { launchApp } from "./launch";
+import { promptInput } from "./prompt";
 import {
   COIN_TITLE,
   COIN_WORDS,
@@ -44,7 +45,7 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     await page.reload();
     // The row under the board stays one line, which the board keeps clear of, whatever the name.
     const row = page.locator("[data-game-go-on]").getByRole("button");
-    await expect(row.last()).toHaveText(m.gameNew());
+    await expect(row.last()).toHaveText(m.shellSideTalk());
     const [first, last] = [await row.first().boundingBox(), await row.last().boundingBox()];
     expect(first?.y).toBe(last?.y);
 
@@ -53,8 +54,9 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     await list(page)
       .getByRole("button", { name: m.crewAreaAsk({ place: art }) })
       .press("Enter");
-    await typeInto(page.locator("[data-prompt-dock] textarea"), COIN_WORDS);
+    await typeInto(promptInput(page), COIN_WORDS);
     await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
 
     await expect
       .poll(() => forgottenAreaCalls.areas, { timeout: 30_000 })
