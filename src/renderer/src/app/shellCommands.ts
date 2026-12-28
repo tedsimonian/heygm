@@ -817,10 +817,31 @@ export function openCostLimit(): void {
     '[data-setting="cost-limit"] [role="switch"]:enabled',
     (found) => {
       focusWithRing(found);
-      // The sections above it still load and grow, which would push a row at the edge out of sight.
-      found.closest("[data-setting]")?.scrollIntoView({ block: "center" });
+      keepInMiddle(found);
     },
   );
+}
+
+/** How long a settings section may still load the rows above a place it was opened at. */
+const SECTION_LOADS_MS = 3000;
+
+/** Holds a row in the middle while the rows above it load and grow, until the person does anything. */
+function keepInMiddle(found: HTMLElement): void {
+  const row = found.closest("[data-setting]") ?? found;
+  const middle = () => row.scrollIntoView({ block: "center" });
+  middle();
+  const section = found.closest("[data-settings-section]");
+  if (!section) return;
+  const grows = new ResizeObserver(middle);
+  grows.observe(section);
+  const acts = ["wheel", "pointerdown", "keydown"] as const;
+  const stop = () => {
+    grows.disconnect();
+    clearTimeout(timer);
+    for (const act of acts) window.removeEventListener(act, stop, true);
+  };
+  const timer = setTimeout(stop, SECTION_LOADS_MS);
+  for (const act of acts) window.addEventListener(act, stop, true);
 }
 
 /**

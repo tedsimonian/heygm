@@ -1100,7 +1100,16 @@ test("the start says what it costs, and nothing runs before the yes", async () =
     await start.click();
     await pressKey(page.locator("[data-game-cost-change]"), "Enter");
     const amount = page.locator('[data-setting="cost-limit"] input[type="number"]');
-    await expect(amount).toBeInViewport({ ratio: 1 });
+    // The rows above it load late and grow, and still leave it in the middle.
+    await expect(page.getByText(m.settingsLiveVoiceCallsOff())).toBeAttached();
+    await expect
+      .poll(() =>
+        amount.evaluate((field) => {
+          const { top, bottom } = field.getBoundingClientRect();
+          return Math.abs((top + bottom) / 2 - innerHeight / 2) < 120;
+        }),
+      )
+      .toBe(true);
     await amount.fill("12");
     await amount.press("Enter");
     await expect
