@@ -235,8 +235,8 @@
 .fm-map-cartridge {
   position: relative;
   display: block;
-  width: calc(var(--map-size) * 0.8);
-  margin: calc(var(--map-size) * -0.06) 0 calc(var(--map-size) * -0.08);
+  width: calc(var(--map-size) * 0.7);
+  margin-bottom: calc(var(--map-size) * 0.02);
   background: url("../character/cartridge/art/shells.webp") no-repeat;
 }
 .fm-map-cartridge svg {
