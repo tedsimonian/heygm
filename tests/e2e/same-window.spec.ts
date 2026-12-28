@@ -167,18 +167,20 @@ for (const theme of ["dark", "light"] as const) {
       await page.evaluate(() => document.fonts.ready);
       // Off every control, so no system's pointer lights one.
       await page.mouse.move(2, 400);
-      // Read until two readings agree: a list still loading or a scene still gliding is no picture.
+      // Read until four readings agree: a list still loading or a scene still gliding is no picture.
       let record = "";
+      let agreed = 0;
       await expect
         .poll(
           async () => {
             const before = record;
             record = JSON.stringify(await page.evaluate(drawn, even));
-            return record === before;
+            agreed = record === before ? agreed + 1 : 0;
+            return agreed;
           },
           { message: `${name} comes to rest`, intervals: [300], timeout: 20_000 },
         )
-        .toBe(true);
+        .toBeGreaterThanOrEqual(3);
       foreign.push(...(await computerFonts(page)).map((line) => `${name}: ${line}`));
       if (!kept) return;
       writeFileSync(join(kept, `${name}.json`), record);
@@ -219,6 +221,9 @@ for (const theme of ["dark", "light"] as const) {
         const tab = page.getByRole("tab", { name, exact: true });
         await tab.click();
         await expect(tab).toHaveAttribute("aria-selected", "true");
+        // The ways to reach this computer arrive only once the app has asked the system.
+        if (name === "Devices")
+          await expect(page.getByRole("switch", { name: "Built-in Tailscale" })).toBeVisible();
         await read(`Settings ${name}`);
       }
       // Every key picture and sign, those of the other systems' keys too, in each typeface.
