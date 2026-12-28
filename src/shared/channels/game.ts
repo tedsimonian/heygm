@@ -11,6 +11,7 @@ import { gameDecisionSchema, gameNotebookSchema } from "../game/notebook";
 import { freshAskSchema, freshChoiceSchema } from "../game/ownAnswers";
 import { gameMemoryChangeSchema, gameMemorySchema } from "../game/pastChoices";
 import {
+  artFolderSchema,
   foundGameSchema,
   gameListingSchema,
   gameStartSchema,
@@ -139,6 +140,13 @@ export const gameChannels = {
     reach: "home",
     request: z.tuple([z.string().min(1).max(4096)]),
     response: foundGameSchema,
+  },
+  "inf:game:look-art": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.string().min(1).max(4096)]),
+    response: artFolderSchema,
   },
   "inf:game:picture": {
     effect: "read",

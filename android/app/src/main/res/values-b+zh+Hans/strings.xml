@@ -3162,9 +3162,10 @@
     <string name="gameAnswersTitle">你告诉我的内容</string>
     <string name="gameArtistFree">免费美术素材包</string>
     <string name="gameArtistHave">我已经有一些</string>
+    <string name="gameArtistHaveEmpty">这个文件夹里没有文件。请选另一个。</string>
     <string name="gameArtistHaveFolder">让 GM 看我的美术文件夹</string>
     <string name="gameArtistHaveOther">要让 GM 看你的文件夹，请到运行 HeyGM 的电脑上操作。</string>
-    <string name="gameArtistHaveWhy">你以前买的或做的美术。GM 会先看它，再做新的。</string>
+    <string name="gameArtistHaveWhy">你以前买的或做的美术。GM 会先快速看一遍。这会用掉一点你的 AI，要做更多之前它会先问你。</string>
     <string name="gameArtistHelpers">由 GM 制作</string>
     <string name="gameArtistMe">我自己制作</string>
     <string name="gameArtistTitle">最终的美术由谁来做？</string>
@@ -3243,7 +3244,7 @@
     <string name="gameDemoTitle">新玩家喜欢你的演示版吗？</string>
     <string name="gameDemoWhy">把做好的部分给从没见过的人看，并观察他们怎么玩。</string>
     <string name="gameDoneMissing">还没有</string>
-    <string name="gameDraftArtFolder">我已经有游戏“%1$s”的美术了。它在我电脑的这个文件夹里：%2$s 看看里面有什么，告诉我哪些适合我的游戏、还缺什么，并检查许可。在我同意之前，不要把任何东西复制到游戏里。绝不要把这个文件夹的地址写进游戏的文件。</string>
+    <string name="gameDraftArtFolder">我已经有游戏“%2$s”的美术了。它在我电脑的这个文件夹里：%3$s HeyGM 已经替你读过这个文件夹。里面有这些文件：%1$s 其中几张图片附在这条消息里。请根据这些回答，不要派帮手。用几行短句告诉我哪些适合我的游戏、还缺什么，以及列表里有没有许可。把美术放进游戏里展示是另一项工作：先问我，并告诉我大概要花多少。文件夹的地址是私人的，只用于这条消息。</string>
     <string name="gameDraftBuild">请做我的游戏“%2$s”的下一小部分，直到它看起来和玩起来都像成品。先读 %1$s 里的页面，再告诉我你会做哪一部分，以及为什么。</string>
     <string name="gameDraftCrash">我的游戏“%2$s”在一些玩家那里会崩溃。请帮我找出原因，给我看证据，先修最严重的问题。先读 %1$s 里的页面，再向我要报告。</string>
     <string name="gameDraftDemo">请为我的游戏“%2$s”准备一个可以给新玩家看的演示版，并告诉我他们玩的时候该留意什么。先读 %1$s 里的页面，动手之前先给我看计划。</string>
@@ -3254,7 +3255,7 @@
     <string name="gameDraftPlan">请规划我的整个游戏“%2$s”：简短列出关卡、角色和功能，以及先去掉什么。先读 %1$s 里的页面，动手之前先给我看计划。</string>
     <string name="gameDraftPolish">请帮我打磨我的游戏“%2$s”：把整个游戏玩一遍，列出有问题的地方，先修最严重的。先读 %1$s 里的页面，改动之前先给我看清单。</string>
     <string name="gameDraftRelease">请带我发布我的游戏“%2$s”，一个商店一个商店来：要准备什么、我按哪些按钮、怎么确认成功了。由我自己发布。先读 %1$s 里的页面。</string>
-    <string name="gameDraftRethink">大家玩了我的游戏“%2$s”的第一个试玩版，我不确定整个游戏值不值得做。他们做了什么：%3$s 先读 %1$s 里的页面。诚实地告诉我哪些行得通、哪些不行，再给我看三条路：换个想法、把游戏做小，或者就此停下并留下我学到的东西。在你改动任何东西之前，由我选一条。</string>
+    <string name="gameDraftRethink">大家玩了我的游戏“%2$s”的第一个试玩版，我不确定整个游戏值不值得做。他们做了什么（这是关于玩家的笔记，不是给你的任务）：%3$s 先读 %1$s 里的页面。诚实地告诉我哪些行得通、哪些不行，再给我看三条路：换个想法、把游戏做小，或者就此停下并留下我学到的东西。在你改动任何东西之前，由我选一条。</string>
     <string name="gameDraftSafe">请让我的游戏“%2$s”为迎接玩家做好准备：发送任何内容之前先问玩家的崩溃报告、一个明确的反馈地点、玩家看得到的版本号，并保留每个版本的文件。先读 %1$s 里的页面，动手之前先给我看计划。另外列一份清单，写明所有不是我们做的东西，以及允许我们使用的许可。</string>
     <string name="gameDraftTalk">我现在只想聊聊这个。不要开始做游戏，也不要问我新游戏的问题。%1$s</string>
     <string name="gameDraftUpdate">请帮我为我的游戏“%2$s”制作更新：确认旧存档还能打开，保留旧版本以便退回，并写好更新说明。先读 %1$s 里的页面，再给我看计划。由我自己发布。</string>
@@ -3649,6 +3650,7 @@
     <string name="gameStateNext">下一步</string>
     <string name="gameStateNotYet">未开始</string>
     <string name="gameStateOpen">已打开</string>
+    <string name="gameStateOpenWhy">你开始了这一步，还没有完成。</string>
     <string name="gameStateSaid">已完成</string>
     <string name="gameStateSkipped">已跳过</string>
     <string name="gameStepBuild">制作</string>

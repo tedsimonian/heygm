@@ -31,6 +31,7 @@ import {
   changeGame,
   finishStep,
   openDecisions,
+  ownLines,
   playGame,
   readGameAgain,
   startAnother,
@@ -181,7 +182,7 @@ function Elsewhere({ step, state }: { step: PathStepId; state: ReturnType<typeof
   const later = state === "not-started";
   const words = {
     "not-started": m.gameLaterAfter({ step: STEP_WORDS[before]() }),
-    active: m.gameStateOpen(),
+    active: m.gameStateOpenWhy(),
     passed: m.gameStateDone(),
     skipped: m.gameStateSkipped(),
     "needs-a-look": m.gameLookAgain(),
@@ -1009,7 +1010,7 @@ function DemoPage({ game, work, all }: PageProps) {
                       m.gameDraftRethink({
                         name: game.journey.name,
                         folder: folderWords(game),
-                        words: answers.demoNotes ?? "",
+                        words: ownLines(answers.demoNotes ?? ""),
                       }),
                     )
                   : void (after === "part" ? buildNextPart() : finishStep("demo", "passed"))

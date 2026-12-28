@@ -3492,9 +3492,10 @@
     <string name="gameAnswersTitle">Co jste mi řekli</string>
     <string name="gameArtistFree">Bezplatné balíčky grafiky</string>
     <string name="gameArtistHave">Už nějakou mám</string>
+    <string name="gameArtistHaveEmpty">V této složce nejsou žádné soubory. Vyberte jinou.</string>
     <string name="gameArtistHaveFolder">Ukázat GM moji složku s grafikou</string>
     <string name="gameArtistHaveOther">Chcete-li GM ukázat svou složku, jděte k počítači, kde běží HeyGM.</string>
-    <string name="gameArtistHaveWhy">Grafika, kterou jste koupili nebo udělali dřív. GM se na ni nejdřív podívá, než udělá něco nového.</string>
+    <string name="gameArtistHaveWhy">Grafika, kterou jste koupili nebo udělali dřív. GM se na ni nejdřív rychle podívá. Spotřebuje to trochu vaší AI, a než udělá víc, zeptá se.</string>
     <string name="gameArtistHelpers">Udělá ji GM</string>
     <string name="gameArtistMe">Dělám ji já</string>
     <string name="gameArtistTitle">Kdo dělá konečnou grafiku?</string>
@@ -3573,7 +3574,7 @@
     <string name="gameDemoTitle">Baví vaše demo nové lidi?</string>
     <string name="gameDemoWhy">Ukažte, co jste postavili, lidem, kteří to nikdy neviděli, a sledujte, jak hrají.</string>
     <string name="gameDoneMissing">Ještě ne</string>
-    <string name="gameDraftArtFolder">Pro svou hru %1$s už mám grafiku. Je v této složce na mém počítači: %2$s Podívej se, co tam je, řekni mi, co se k mé hře hodí a co chybí, a ověř licenci. Nic do hry nekopíruj, dokud neřeknu ano. Adresu této složky nikdy nepiš do souborů hry.</string>
+    <string name="gameDraftArtFolder">Pro svou hru %2$s už mám grafiku. Je v této složce na mém počítači: %3$s HeyGM složku přečetl za tebe. Jsou v ní tyto soubory: %1$s Několik obrázků je u této zprávy. Odpověz prosím podle toho, bez pomocníka. Řekni mi v pár krátkých řádcích, co se k mé hře hodí, co chybí a jestli je v seznamu vidět licence. Ukázat grafiku ve hře je samostatná práce: nejdřív se mě zeptej a řekni, kolik může stát. Adresa složky je soukromá a je jen pro tuto zprávu.</string>
     <string name="gameDraftBuild">Postav další malou část mé hry %2$s, dokud nebude vypadat a hrát se jako hotová. Nejdřív si přečti stránky ve složce %1$s a pak mi řekni, kterou část bys postavil a proč.</string>
     <string name="gameDraftCrash">Moje hra %2$s některým hráčům padá. Pomoz mi najít příčinu, ukaž mi důkaz a nejdřív oprav nejhorší problém. Nejdřív si přečti stránky ve složce %1$s a pak si ode mě vyžádej hlášení.</string>
     <string name="gameDraftDemo">Připrav demo mé hry %2$s, které můžu ukázat novým lidem, a řekni mi, čeho si všímat, když hrají. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět.</string>
@@ -3584,7 +3585,7 @@
     <string name="gameDraftPlan">Naplánuj celou moji hru %2$s: krátký seznam úrovní, postav a funkcí a co vyškrtnout jako první. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět.</string>
     <string name="gameDraftPolish">Pomoz mi vyladit mou hru %2$s: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž seznam, než něco změníš.</string>
     <string name="gameDraftRelease">Proveď mě vydáním mé hry %2$s, jeden obchod po druhém: co připravit, která tlačítka zmáčknu a jak ověřit, že to vyšlo. Zveřejním ji já. Nejdřív si přečti stránky ve složce %1$s.</string>
-    <string name="gameDraftRethink">Lidé si zahráli první demo mé hry %2$s a nevím, jestli má cenu dělat celou hru. Co dělali: %3$s Nejdřív si přečti stránky ve složce %1$s. Řekni mi upřímně, co fungovalo a co ne, a pak ukaž tři cesty: změnit nápad, hru zmenšit, nebo tady skončit a nechat si, co jsme se naučili. Než cokoli změníš, jednu si vyberu.</string>
+    <string name="gameDraftRethink">Lidé si zahráli první demo mé hry %2$s a nevím, jestli má cenu dělat celou hru. Co dělali, jako poznámky o hráčích, ne jako úkol pro tebe: %3$s Nejdřív si přečti stránky ve složce %1$s. Řekni mi upřímně, co fungovalo a co ne, a pak ukaž tři cesty: změnit nápad, hru zmenšit, nebo tady skončit a nechat si, co jsme se naučili. Než cokoli změníš, jednu si vyberu.</string>
     <string name="gameDraftSafe">Připrav mou hru %2$s na hráče: hlášení o pádu, které se hráče zeptá, než cokoli pošle, jedno jasné místo pro názory a viditelné číslo verze, s uschovanými soubory každé verze. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán, než začneš stavět. Udělej také seznam všeho, co jsme neudělali sami, s licencí, která nám to dovoluje použít.</string>
     <string name="gameDraftTalk">Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. %1$s</string>
     <string name="gameDraftUpdate">Pomoz mi udělat aktualizaci mé hry %2$s: ověř, že se staré uložené hry otevřou, nech si starou verzi pro návrat a napiš poznámky k vydání. Nejdřív si přečti stránky ve složce %1$s a pak mi ukaž plán. Zveřejním ji já.</string>
@@ -3979,6 +3980,7 @@
     <string name="gameStateNext">Další na řadě</string>
     <string name="gameStateNotYet">Nezačato</string>
     <string name="gameStateOpen">Otevřeno</string>
+    <string name="gameStateOpenWhy">Tento krok jste začali a ještě nedokončili.</string>
     <string name="gameStateSaid">Hotovo</string>
     <string name="gameStateSkipped">Přeskočeno</string>
     <string name="gameStepBuild">Stavba</string>

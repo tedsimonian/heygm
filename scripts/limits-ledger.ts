@@ -1705,6 +1705,26 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
     ),
   },
+  "src/core/game/artFolder.ts": {
+    NAMES_MAX: physical(
+      "one message names 80 files spread over the folder and counts the rest; the person picks a folder inside for a closer look",
+    ),
+    PICTURES_MAX: physical(
+      "one message carries 8 pictures spread over the folder and names the others; the person adds any other to a message",
+    ),
+    OPENED_MAX: physical(
+      "past 24 pictures opened the message carries those that fit, perhaps none, and still names the files; the person adds a smaller one",
+    ),
+    PICTURE_MAX_BYTES: physical(
+      "a picture over 2 MiB is named and not carried, so 8 fit the 25 MB of one message; the person adds it to a message",
+    ),
+    SIDE_MAX: physical(
+      "a picture with a side over 4,096 pixels is named and not carried, since a provider refuses the whole message over a larger one; a crewmate splits it",
+    ),
+    SEEN_MAX: physical(
+      "past 5,000 entries the count stops, so a whole disk picked by mistake is not walked; the person picks a folder inside",
+    ),
+  },
   "src/core/game/gameHistory.ts": {
     FILE_MAX_BYTES: physical(
       "a file over 100 MiB is left out of the history the app keeps for a brought game, since GitHub refuses a larger one; it stays in the folder, and git add --force saves it",

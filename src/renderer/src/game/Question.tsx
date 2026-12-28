@@ -48,6 +48,7 @@ import {
   buildFirstVersion,
   changeGame,
   freshKey,
+  showArt,
   step as stepBy,
   useGamePath,
 } from "./gamePathStore";
@@ -990,9 +991,7 @@ function OwnArt({ game }: { game: GameView }) {
   const view = useShellStore((s) => isView(s.thisMac));
   const show = async () => {
     const path = await window.heygm.app.chooseFolder();
-    // The answer is saved first, since asking the GM leaves this question.
-    if (path && (await changeGame({ set: { artist: "have" } })))
-      askGm(m.gameDraftArtFolder({ name: game.journey.name, path }));
+    if (path) await showArt(game, path);
   };
   return (
     <>

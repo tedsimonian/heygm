@@ -4,6 +4,7 @@ import type { GameDecision, GameNotebookView } from "./notebook";
 import type { FreshAsk, FreshChoice } from "./ownAnswers";
 import type { GameMemory, GameMemoryChange } from "./pastChoices";
 import type {
+  ArtFolder,
   FoundGame,
   GameListing,
   GameStart,
@@ -43,6 +44,8 @@ export type GameApi = {
   freshChoices: (repoId: string, ask: FreshAsk) => Promise<FreshChoice[]>;
   /** What a folder on this computer says about the game in it; nothing is written. */
   look: (path: string) => Promise<FoundGame>;
+  /** What a folder of the person's own art on this computer holds; nothing is written. */
+  lookArt: (path: string) => Promise<ArtFolder>;
   /** A picture of the game to show; null for another kind of file. */
   picture: (repoId: string, file: string) => Promise<{ type: string; data: string } | null>;
   /** Copies a file on this computer, or a pasted one, into the game; `mine` when it is the person's own work. */

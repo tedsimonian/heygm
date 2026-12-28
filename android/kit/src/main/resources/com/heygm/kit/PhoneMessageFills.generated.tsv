@@ -2938,6 +2938,7 @@ gameAnswersMore	count
 gameAnswersTitle		
 gameArtistFree		
 gameArtistHave		
+gameArtistHaveEmpty		
 gameArtistHaveFolder		
 gameArtistHaveOther		
 gameArtistHaveWhy		
@@ -3019,7 +3020,7 @@ gameDemoSaved
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
-gameDraftArtFolder	name,path	
+gameDraftArtFolder	files,name,path	
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -3425,6 +3426,7 @@ gameStateLook
 gameStateNext		
 gameStateNotYet		
 gameStateOpen		
+gameStateOpenWhy		
 gameStateSaid		
 gameStateSkipped		
 gameStepBuild		

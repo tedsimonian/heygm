@@ -8,17 +8,21 @@
       "body": "In the Release step, pick where people will get your game. itch.io, Steam, the Epic Games Store, Google Play and your own website each have a short list: what to do, what it costs, how long you wait and what the store keeps. A button opens the store's own page. You press publish yourself.",
       "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
       "noDocsSite": "The public help pages for the Roadmap are not written yet, and the pages about each store already say the same facts.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     },
     {
       "id": "roadmap-small-questions",
       "kind": "improvement",
       "area": "projects",
       "title": "Say what must stay true, and use art you already have",
-      "body": "Three new questions wait under “Answer more questions”: what must always stay true in your game, the weakest computer or phone it must run on, and how many things move at once. You can also show the GM a folder of art you already have. After your first demo you can ask the GM if the game is worth making.",
+      "body": "Three new questions wait under “Answer more questions”: what must always stay true in your game, the weakest computer or phone it must run on, and how many things move at once. You can also show the GM a folder of art you already have: HeyGM reads it, so a look costs little. After your first demo you can ask the GM if the game is worth making.",
       "noPicture": "The look of these screens is still being chosen, so a picture now would soon show something else.",
       "noDocsSite": "The public help pages for the Roadmap are not written yet, and no page describes these questions.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

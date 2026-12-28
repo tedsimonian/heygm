@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IMAGE_TYPES } from "../attachments";
 import {
   type AnswerId,
   GAME_WAYS,
@@ -173,6 +174,15 @@ export const foundGameSchema = z.object({
   engine: z.string().nullable(),
 });
 export type FoundGame = z.infer<typeof foundGameSchema>;
+
+/** What a folder of the person's own art holds, as one message to the GM carries it. */
+export const artFolderSchema = z.object({
+  names: z.array(z.string()),
+  /** Files there that `names` leaves out. */
+  more: z.number().int().nonnegative(),
+  pictures: z.array(z.object({ name: z.string(), type: z.enum(IMAGE_TYPES), data: z.string() })),
+});
+export type ArtFolder = z.infer<typeof artFolderSchema>;
 
 /** Answers to set, and answers to take away. */
 export const pathChangeSchema = z.strictObject({

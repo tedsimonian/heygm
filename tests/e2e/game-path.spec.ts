@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type ElectronApplication, expect, type Locator, type Page, test } from "@playwright/test";
@@ -380,7 +380,7 @@ test("each store has its own steps, and the ones that were done stay done", asyn
 test("the extra questions are there for who wants them, and the first demo may end a game", async () => {
   const { app, page, close, mockProvider } = await launchApp({ withMockProvider: true });
   if (!mockProvider) throw new Error("the mock provider did not start");
-  const asked = () => JSON.stringify(mockProvider.requestBodies());
+  const asked = () => mockProvider.requestBodies().join("\n");
   try {
     const folder = await givenGame(page, "Moth Post", { set: { features: ["multiplayer"] } });
     const concept = () => readFileSync(join(folder, "game", "concept.md"), "utf8");
@@ -427,27 +427,50 @@ test("the extra questions are there for who wants them, and the first demo may e
     await page.locator("[data-game-more-questions]").click();
     await until("artist");
     await answer(page, "have").click();
+    // Looking costs a little and the art inside the game costs more, so the button's words say both.
+    await expect(page.getByText(m.gameArtistHaveWhy())).toBeVisible();
     await picture(page, "44-own-art");
     const art = join(folder, "..", "my art");
     mkdirSync(art);
+    // An empty folder says so and asks nothing.
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
     }, art);
     await page.locator("[data-game-art-folder]").click();
-    await expect.poll(asked).toContain(JSON.stringify(art).slice(1, -1));
+    await expect(page.getByText(m.gameArtistHaveEmpty())).toBeVisible();
+    const frog = await page.locator("[data-game-art-folder]").screenshot();
+    writeFileSync(join(art, "green frog.png"), frog);
+    writeFileSync(join(art, "croak.ogg"), "sound");
+    await page.locator("[data-game-art-folder]").click();
+    // The address stands on a line of its own, since a folder's name may hold spaces.
+    await expect.poll(asked).toContain(JSON.stringify(`\n\n> ${art}\n\n`).slice(1, -1));
+    // HeyGM read the folder: a helper once built a second game to show three pictures.
+    expect(asked()).toContain(JSON.stringify("\n\n> croak.ogg\n> green frog.png\n\n").slice(1, -1));
+    expect(asked()).toContain("Please answer from these, without a helper");
+    expect(asked()).toContain(frog.toString("base64").slice(0, 400));
+    expect(readdirSync(art)).toEqual(["croak.ogg", "green frog.png"]);
+    await picture(page, "44-own-art-asked");
     expect(readFileSync(join(folder, "game", "journey.json"), "utf8")).toContain('"have"');
     expect(readFileSync(join(folder, "game", "journey.json"), "utf8")).not.toContain("my art");
 
     await page.locator("[data-open-game-path]").click();
     await page.locator('[data-game-step="demo"]').click();
     await page.locator("[data-game-open-step]").click();
+    // A step that was started and left says so, and not "Open" twice.
+    await page.locator('[data-game-step="plan"]').click();
+    await expect(page.locator('[data-game-stands="active"]')).toHaveText(m.gameStateOpenWhy());
+    await page.locator('[data-game-step="demo"]').click();
     await page.locator('[data-game-text="demo"]').fill("Two stopped after a minute.");
     await page.locator("[data-game-save-demo]").click();
     await answer(page, "rethink").check();
     await picture(page, "45-after-first-demo");
     await choiceInSight(app, page);
     await page.locator('[data-game-next-part="rethink"]').click();
-    await expect.poll(asked).toContain("What they did: Two stopped after a minute.");
+    await expect
+      .poll(asked)
+      .toContain(
+        JSON.stringify("not as a task for you: \n\n> Two stopped after a minute.\n\n").slice(1, -1),
+      );
     await page.locator("[data-open-game-path]").click();
     // Asking ends nothing: the choice is still the person's.
     await at(page, "demo");

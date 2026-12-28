@@ -2944,6 +2944,7 @@ public enum PhoneMessages {
     public static func `gameAnswersTitle`() -> String { PhoneWords.format("gameAnswersTitle", []) }
     public static func `gameArtistFree`() -> String { PhoneWords.format("gameArtistFree", []) }
     public static func `gameArtistHave`() -> String { PhoneWords.format("gameArtistHave", []) }
+    public static func `gameArtistHaveEmpty`() -> String { PhoneWords.format("gameArtistHaveEmpty", []) }
     public static func `gameArtistHaveFolder`() -> String { PhoneWords.format("gameArtistHaveFolder", []) }
     public static func `gameArtistHaveOther`() -> String { PhoneWords.format("gameArtistHaveOther", []) }
     public static func `gameArtistHaveWhy`() -> String { PhoneWords.format("gameArtistHaveWhy", []) }
@@ -3025,7 +3026,7 @@ public enum PhoneMessages {
     public static func `gameDemoTitle`() -> String { PhoneWords.format("gameDemoTitle", []) }
     public static func `gameDemoWhy`() -> String { PhoneWords.format("gameDemoWhy", []) }
     public static func `gameDoneMissing`() -> String { PhoneWords.format("gameDoneMissing", []) }
-    public static func `gameDraftArtFolder`(`name`: String, `path`: String) -> String { PhoneWords.format("gameDraftArtFolder", [`name`, `path`]) }
+    public static func `gameDraftArtFolder`(`files`: String, `name`: String, `path`: String) -> String { PhoneWords.format("gameDraftArtFolder", [`files`, `name`, `path`]) }
     public static func `gameDraftBuild`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftBuild", [`folder`, `name`]) }
     public static func `gameDraftCrash`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftCrash", [`folder`, `name`]) }
     public static func `gameDraftDemo`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftDemo", [`folder`, `name`]) }
@@ -3431,6 +3432,7 @@ public enum PhoneMessages {
     public static func `gameStateNext`() -> String { PhoneWords.format("gameStateNext", []) }
     public static func `gameStateNotYet`() -> String { PhoneWords.format("gameStateNotYet", []) }
     public static func `gameStateOpen`() -> String { PhoneWords.format("gameStateOpen", []) }
+    public static func `gameStateOpenWhy`() -> String { PhoneWords.format("gameStateOpenWhy", []) }
     public static func `gameStateSaid`() -> String { PhoneWords.format("gameStateSaid", []) }
     public static func `gameStateSkipped`() -> String { PhoneWords.format("gameStateSkipped", []) }
     public static func `gameStepBuild`() -> String { PhoneWords.format("gameStepBuild", []) }
@@ -14813,6 +14815,7 @@ extension PhoneWords {
         "gameAnswersTitle": [],
         "gameArtistFree": [],
         "gameArtistHave": [],
+        "gameArtistHaveEmpty": [],
         "gameArtistHaveFolder": [],
         "gameArtistHaveOther": [],
         "gameArtistHaveWhy": [],
@@ -14894,7 +14897,7 @@ extension PhoneWords {
         "gameDemoTitle": [],
         "gameDemoWhy": [],
         "gameDoneMissing": [],
-        "gameDraftArtFolder": ["name", "path"],
+        "gameDraftArtFolder": ["files", "name", "path"],
         "gameDraftBuild": ["folder", "name"],
         "gameDraftCrash": ["folder", "name"],
         "gameDraftDemo": ["folder", "name"],
@@ -15300,6 +15303,7 @@ extension PhoneWords {
         "gameStateNext": [],
         "gameStateNotYet": [],
         "gameStateOpen": [],
+        "gameStateOpenWhy": [],
         "gameStateSaid": [],
         "gameStateSkipped": [],
         "gameStepBuild": [],

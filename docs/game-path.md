@@ -204,6 +204,11 @@ and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 - What must stay true, the weakest device and the busiest moment stand under **Answer more questions**, and a helper's page names them only once they are answered.
 - Art the person has already is one answer to who makes the art.
   **Show the GM my art folder** sends the folder to the GM in a message; its address never goes into the game's files, which may be shared.
+  Plain code reads the folder (`inf:game:look-art`, `src/core/game/artFolder.ts`): the message carries up to 80 file names, a license first, and up to 8 pictures spread over the folder.
+  The GM answers from those with no helper, because it cannot open that folder itself and a helper once spent $3 on three pictures.
+  It asks for a yes and names the likely cost before the art is shown inside the game.
+  The words above the button say that looking uses a little of the person's AI.
+- What the person wrote, or a folder's address, stands on lines of its own in a message to the GM (`ownLines`), so it never reads as part of the ask.
 - Console is one choice, and a note says that the console maker must accept the person first and that the computer version comes before it.
   An engine that reaches consoles only with outside help says so.
 - No question is about money, tax or law.
