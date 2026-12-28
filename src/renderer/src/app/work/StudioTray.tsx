@@ -12,6 +12,7 @@ import { useShellStore } from "../store";
 import { clearFinished, sawFinished } from "./finishedSeen";
 import { openTray, openWork, type TrayKind } from "./studio";
 import { areasOf, type FinishedFacts, sinceOf } from "./studioCount";
+import { useBesideCase } from "./useBesideCase";
 
 /** The most helpers the Working list names one by one; more are counted by area. */
 const NAMED = 6;
@@ -55,6 +56,8 @@ export function Tray({
   children: ReactNode;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  const light = useRef<HTMLDivElement>(null);
+  useBesideCase(box, light, name === "finished");
   // Focus comes in, Escape or a press beside it closes, and focus goes back.
   useEffect(() => {
     const opener = document.activeElement;
@@ -99,6 +102,7 @@ export function Tray({
       className="fm-tray-room"
       onPointerDown={(event) => event.target === event.currentTarget && openTray(null)}
     >
+      <div ref={light} className="fm-tray-light" aria-hidden="true" />
       <div ref={box} role="dialog" aria-label={title} className="fm-tray" data-studio-tray={name}>
         <div className="fm-tray-head">
           <h2>{title}</h2>

@@ -23,8 +23,8 @@ import { openWindow } from "./window";
  */
 
 const CREW = 48;
-/** The trays show this many of those who rest, and a number counts the others. */
-const SHOWN = 16;
+/** The tray shows this many of those who rest, and a number counts the others. */
+const SHOWN = 8;
 
 /** Where the crew's layer breaks the layout: past the window's edges, or over the message box. */
 function tableLosses(): string[] {
