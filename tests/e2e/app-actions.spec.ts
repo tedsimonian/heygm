@@ -4,7 +4,6 @@ import { ACTIONS } from "@shared/actions";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
-import { THIS_DESKTOP } from "./desktop";
 import { catalogProjectsHome } from "./homeFixtures";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
@@ -22,12 +21,9 @@ import {
 } from "./scenarios/relayedSetting";
 import { boxLoginItems, settingRow } from "./settings";
 import { showCard, shownEntry } from "./stack";
-import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
-test("captain clicks and Firstmate catalog changes share persisted settings and trails without cards", {
-  tag: MAC_ONLY_TAG,
-}, async () => {
+test("captain clicks and Firstmate catalog changes share persisted settings and trails without cards", async () => {
   const app = await launchApp({
     withMockProvider: true,
     prepareHome: catalogProjectsHome,
@@ -255,9 +251,7 @@ test("Intelligence requests persist and show the same account and routing contro
   }
 });
 
-test("presence requests reach Settings while sharing and purge stay yours and a decision key offers a button", {
-  tag: MAC_ONLY_TAG,
-}, async () => {
+test("presence requests reach Settings while sharing and purge stay yours and a decision key offers a button", async () => {
   const app = await launchApp({ withMockProvider: true });
   await boxLoginItems(app.app);
   try {

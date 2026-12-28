@@ -5,7 +5,6 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { offeringKey, STARTER_SLOTS } from "../../src/shared/modelSlots";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import {
@@ -25,7 +24,6 @@ import {
   settingRow,
   settingsFeedback,
 } from "./settings";
-import { MAC_ONLY_TAG } from "./tags";
 import { setThemeViaSettings } from "./theme";
 
 const KEY = "disposable-decision-key";
@@ -41,9 +39,7 @@ function saveEvidence(name: string, state: unknown) {
 }
 
 for (const theme of ["dark"] as const) {
-  test(`notification and presence refusals restore saved values and remain retryable (${theme})`, {
-    tag: MAC_ONLY_TAG,
-  }, async () => {
+  test(`notification and presence refusals restore saved values and remain retryable (${theme})`, async () => {
     const launched = await launchApp();
     try {
       const { app, page } = launched;
@@ -377,9 +373,7 @@ function savedLook(page: Page) {
   return page.evaluate(() => window.heygm.settings.getAppearance());
 }
 
-test("appearance refusals show the saved look again and say why beside the choice", {
-  tag: MAC_ONLY_TAG,
-}, async () => {
+test("appearance refusals show the saved look again and say why beside the choice", async () => {
   const launched = await launchApp();
   try {
     const { app, page } = launched;
