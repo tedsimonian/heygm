@@ -24173,13 +24173,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       about(
         "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture."
       )
+    ),
+    Try: strictObject({
+      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      run: string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
+      button: words$1,
+      label: words$1,
+      unit: string().max(20).optional(),
+      max: number().positive().optional(),
+      pick: bound.optional(),
+      name: key.default("name")
+    }).meta(
+      about(
+        "Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try."
+      )
     )
   });
   const EDITOR_VERSION = 1;
   const editorIdSchema = string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60);
   const dataFile = string().max(300).regex(
-    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+\.json$/i,
-    "a .json file inside the game, such as data/powers.json"
+    /^(?!.*(^|\/)\.)[^\\:*?"<>|\0]+(\.json|\.data\.js)$/i,
+    "a .json or .data.js file inside the game, such as data/powers.json"
   ).refine((path) => path.split("/").every((part) => part !== ""), "a path from the game's folder");
   strictObject({
     $schema: string().optional(),
@@ -24200,13 +24214,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
     shows: array(string())
   });
+  const tryScriptSchema = strictObject({ code: string(), copy: boolean() });
   const editorViewSchema = strictObject({
     repoId: string(),
     id: string(),
     /** The editor's file as it is, checked again by the window that draws it. */
     file: json(),
     data: record(string(), json()),
-    problems: array(string())
+    problems: array(string()),
+    /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
+    tries: record(string(), tryScriptSchema)
   });
   strictObject({
     repoId: string().min(1).max(64),
@@ -27694,6 +27711,12 @@ ${events}` : prompt;
      * the computer, with no screen too. Absent for every other copy.
      */
     passwordFree: object({ on: boolean(), line: string() }).optional(),
+    /**
+     * This copy cannot replace itself, so a person installs each new version
+     * over it by hand: a Mac copy with no Apple signature
+     * (`mac-by-hand-updates.md`). Absent for every other copy.
+     */
+    byHand: literal(true).optional(),
     /** The local app owns a persistent choice, independently of the installed version. */
     channelChoice: boolean().optional(),
     phase: _enum(["idle", "checking", "downloading", "installing", "ready", "error"]).optional(),

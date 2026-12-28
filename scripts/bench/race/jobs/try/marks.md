@@ -1,0 +1,2 @@
+The game is `../editor/game`. Written before any run. One point each:
+1 opens, shows all 8 powers; 2 a kept number reaches the file the game loads; 3 any power can be tried by a press; 4 the press shows the number on the screen, kept or not; 5 before and after stand side by side; 6 trying writes nothing; 7 the test runs the game's own rule, not a second copy; 8 its answer is right for Spark, with its cooldown counted; 9 the game still plays with the same values; 10 a power that does no damage is said plainly, with no endless wait or odd number.

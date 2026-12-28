@@ -85,6 +85,7 @@ function render(
   preview: SharingPreview | null,
   viewerOpen = false,
   termsOpen = false,
+  countsCopies?: boolean,
 ) {
   return renderToStaticMarkup(
     <SharingSectionView
@@ -92,6 +93,7 @@ function render(
       preview={preview}
       viewerOpen={viewerOpen}
       termsOpen={termsOpen}
+      countsCopies={countsCopies}
       onSwitch={noop}
       onViewer={noop}
       onTerms={noop}
@@ -144,10 +146,14 @@ describe("SharingSectionView", () => {
   // mark leaves whatever the switches say, so the section says so beside them.
   it("says the update check marks this computer's first check of a day and month, with Diagnostics on or off", () => {
     for (const view of [OFF, ON, null]) {
-      const html = render(view, null);
+      const html = render(view, null, false, false, true);
       expect(html).toContain("data-sharing-update-check");
       expect(html).toContain(m.settingsSharingUpdateCheck().replaceAll("'", "&#x27;"));
     }
+  });
+
+  it("leaves that line out while updates come from GitHub, which counts nothing", () => {
+    expect(render(ON, null)).not.toContain("data-sharing-update-check");
   });
 
   // HeyGM has no privacy page yet: its address ends in .invalid, so no button leads there.

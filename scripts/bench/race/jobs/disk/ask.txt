@@ -1,0 +1,1 @@
+I want to change how fast the logs move in my frog game myself, without reading code. Make me an editor for it. I open the game by double-clicking index.html, and it must keep working that way.

@@ -57,9 +57,9 @@ export async function startUpdateFeed(options: {
   pfx: Buffer;
   passphrase: string;
 }): Promise<UpdateFeed> {
-  if (releaseSource.downloadBase !== UPDATE_FEED_BASE) {
+  if (releaseSource.feedUrl !== `${UPDATE_FEED_BASE}feeds/`) {
     throw new Error(
-      `the release source names ${releaseSource.downloadBase}, not this check's feed: run scripts/windows-update-source.ts first`,
+      `the release source names ${releaseSource.feedUrl}, not this check's feed: run scripts/windows-update-source.ts first`,
     );
   }
   const [older, newer] = UPDATE_VERSIONS[options.channel];

@@ -1704,7 +1704,7 @@
 "commandUpdatesLater" = "Update later";
 "commandUpdatesLaterWords" = "update, later, cancel, saving, work";
 "commandUpdatesShow" = "Show available update";
-"commandUpdatesShowWords" = "update, restart, stable, alpha";
+"commandUpdatesShowWords" = "update, restart, stable, beta";
 "commandUsageUnit" = "Switch Usage units";
 "commandUsageUnitWords" = "tokens, cost, dollars, estimate";
 "commandUsageWrapped" = "Open Wrapped";
@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "Start";
 "editorTreeTry" = "Try a build";
 "editorTreeTryHint" = "Press one to take it, with the path to it. This changes nothing in your game.";
+"editorTry" = "Try it";
+"editorTryBefore" = "Before";
+"editorTryCopy" = "A copy of your game’s rule. Play the game to be sure.";
+"editorTryGame" = "Your game now";
+"editorTryHint" = "Uses your numbers, saved or not.";
+"editorTryNever" = "Never";
+"editorTryNow" = "With your change";
+"editorTryWhich" = "Which one";
+"editorTryWrong" = "This test does not work with these numbers.";
 "editorUndo" = "Undo";
 "editorUnreadable" = "This editor’s file could not be read.";
 "editorView" = "View";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "Another computer also says it runs your GM, after a takeover of its own.";
 "settingsTwoHomesNamed" = "%1$@ also says it runs your GM, after a takeover of its own.";
 "settingsTwoHomesStay" = "This computer stays with %1$@. Keep one in Settings → Devices on either of them; the other then stops running your GM and keeps a copy.";
-"settingsUpdateChannelAbout" = "Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.";
+"settingsUpdateChannelAbout" = "Stable follows published releases. Beta includes early releases. Changing channels never installs an older version.";
 "settingsUpdateChannelCask" = "This copy follows the Homebrew cask %1$@.";
 "settingsUpdateChannelCommand" = "To update this copy, run";
 "settingsUpdateChannelFollowsHere" = "Every computer follows this computer's version.";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "Could not transcribe that. You can still type.";
 "shellTranscribeGraphicsMemory" = "Dictation needs about 2.5 GB of graphics card memory, more than this computer has free. You can still type.";
-"shellUpdateAlpha" = "Alpha updates";
+"shellUpdateAlpha" = "Beta updates";
 "shellUpdateAvailable" = "Update available: %1$@";
 "shellUpdateBack" = "Back to my studio";
 "shellUpdateChipNew" = "New version";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "HeyGM cannot find the AppImage it runs from, so nothing was installed.";
 "updateAppImageNotReplaced" = "HeyGM cannot replace %1$@. Move it to a folder you own, such as your home folder, and try again.";
 "updateAvailable" = "Version %1$@ is available.";
+"updateByHandMac" = "HeyGM can’t update itself on a Mac yet. When a new version is out, download it and install it over this one. Your games and settings stay.";
 "updateCaskFailed" = "Homebrew could not upgrade HeyGM, so nothing changed. Run %1$@ in Terminal to see why.";
-"updateChannelAlpha" = "Alpha";
+"updateChannelAlpha" = "Beta";
 "updateChannelFailed" = "The update channel could not be changed. Try again after any update has finished.";
 "updateChannelLetGo" = "The channel changed, so the previous update was cancelled.";
 "updateChannelNotRecorded" = "HeyGM could not record the update's channel, so nothing was installed.";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "Downloading %1$@";
 "updateDownloadingButton" = "Downloading…";
 "updateFromTerminal" = "This installation updates from the terminal.";
+"updateGetNewVersion" = "Get the new version";
 "updateInstallAsksPassword" = "Install asks for your password, then HeyGM starts again.";
 "updateInstallReplaces" = "Install replaces this copy, then HeyGM starts again.";
 "updateInstallerNoStart" = "The installer could not start, so nothing was installed.";

@@ -2205,7 +2205,7 @@
     <string name="commandUpdatesLater">Обновить позже</string>
     <string name="commandUpdatesLaterWords">обновление, позже, отменить, сохранение, работа</string>
     <string name="commandUpdatesShow">Показать доступное обновление</string>
-    <string name="commandUpdatesShowWords">обновление, перезапуск, стабильная, альфа</string>
+    <string name="commandUpdatesShowWords">обновление, перезапуск, стабильная, бета</string>
     <string name="commandUsageUnit">Переключить единицы в разделе «Использование»</string>
     <string name="commandUsageUnitWords">токены, стоимость, доллары, оценка</string>
     <string name="commandUsageWrapped">Открыть Wrapped</string>
@@ -3088,6 +3088,15 @@
     <string name="editorTreeStart">Старт</string>
     <string name="editorTreeTry">Попробовать сборку</string>
     <string name="editorTreeTryHint">Нажмите, чтобы взять вместе с путём. В игре ничего не изменится.</string>
+    <string name="editorTry">Проверить</string>
+    <string name="editorTryBefore">Было</string>
+    <string name="editorTryCopy">Это копия правила игры. Чтобы убедиться, сыграйте.</string>
+    <string name="editorTryGame">Ваша игра сейчас</string>
+    <string name="editorTryHint">Берёт ваши числа, даже несохранённые.</string>
+    <string name="editorTryNever">Никогда</string>
+    <string name="editorTryNow">С вашим изменением</string>
+    <string name="editorTryWhich">Что именно</string>
+    <string name="editorTryWrong">С такими числами проверка не работает.</string>
     <string name="editorUndo">Отменить</string>
     <string name="editorUnreadable">Не удалось прочитать файл этого редактора.</string>
     <plurals name="editorUnsaved">
@@ -11405,7 +11414,7 @@
     <string name="settingsTwoHomes">Другой компьютер тоже сообщает, что запускает вашего GM: он сам принял роль.</string>
     <string name="settingsTwoHomesNamed">Компьютер %1$s тоже сообщает, что запускает вашего GM: он сам принял роль.</string>
     <string name="settingsTwoHomesStay">Этот компьютер остаётся с компьютером %1$s. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего GM и сохранит копию.</string>
-    <string name="settingsUpdateChannelAbout">Stable следует опубликованным версиям. Alpha включает и ранние версии. Смена канала никогда не устанавливает более старую версию.</string>
+    <string name="settingsUpdateChannelAbout">Stable следует опубликованным версиям. Beta включает и ранние версии. Смена канала никогда не устанавливает более старую версию.</string>
     <string name="settingsUpdateChannelCask">Эта копия следует cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Чтобы обновить эту копию, выполните</string>
     <string name="settingsUpdateChannelFollowsHere">Каждый компьютер следует версии этого компьютера.</string>
@@ -12378,7 +12387,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">Не удалось распознать речь. Вы по-прежнему можете печатать.</string>
     <string name="shellTranscribeGraphicsMemory">Для диктовки нужно около 2,5 ГБ памяти видеокарты, больше, чем свободно на этом компьютере. Вы по-прежнему можете печатать.</string>
-    <string name="shellUpdateAlpha">Альфа-обновления</string>
+    <string name="shellUpdateAlpha">Бета-обновления</string>
     <string name="shellUpdateAvailable">Доступно обновление: %1$s</string>
     <string name="shellUpdateBack">Назад в мою студию</string>
     <string name="shellUpdateChipNew">Новая версия</string>
@@ -13437,8 +13446,9 @@
     <string name="updateAppImageMissing">HeyGM не может найти файл AppImage, из которого запущено приложение, поэтому ничего не установлено.</string>
     <string name="updateAppImageNotReplaced">HeyGM не может заменить файл %1$s. Переместите его в папку, которая принадлежит вам, например в домашнюю, и попробуйте снова.</string>
     <string name="updateAvailable">Доступна версия %1$s.</string>
+    <string name="updateByHandMac">HeyGM пока не умеет обновляться сам на Mac. Когда выйдет новая версия, скачайте её и установите поверх этой. Ваши игры и настройки сохранятся.</string>
     <string name="updateCaskFailed">Homebrew не смог обновить HeyGM, поэтому ничего не изменилось. Чтобы узнать причину, выполните %1$s в Терминале.</string>
-    <string name="updateChannelAlpha">Alpha</string>
+    <string name="updateChannelAlpha">Beta</string>
     <string name="updateChannelFailed">Не удалось сменить канал обновлений. Попробуйте снова, когда ни одно обновление не будет выполняться.</string>
     <string name="updateChannelLetGo">Канал сменился, поэтому предыдущее обновление отменено.</string>
     <string name="updateChannelNotRecorded">HeyGM не удалось записать канал обновлений, поэтому ничего не установлено.</string>
@@ -13458,6 +13468,7 @@
     <string name="updateDownloading">Загрузка версии %1$s</string>
     <string name="updateDownloadingButton">Загрузка…</string>
     <string name="updateFromTerminal">Эта установка обновляется из терминала.</string>
+    <string name="updateGetNewVersion">Скачать новую версию</string>
     <string name="updateInstallAsksPassword">«Установить» запросит ваш пароль, после чего HeyGM запустится снова.</string>
     <string name="updateInstallReplaces">«Установить» заменит эту копию, после чего HeyGM запустится снова.</string>
     <string name="updateInstallerNoStart">Не удалось запустить установщик, поэтому ничего не установлено.</string>

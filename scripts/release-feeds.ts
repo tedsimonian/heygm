@@ -24,7 +24,7 @@ function required(name: string): string {
   return value;
 }
 const version = required("version");
-if (!/^\d+\.\d+\.\d+(?:-alpha\.\d+)?$/.test(version)) throw new Error("Invalid release version");
+if (!/^\d+\.\d+\.\d+(?:-(?:alpha|beta)\.\d+)?$/.test(version)) throw new Error("Invalid release version");
 const channel = required("channel");
 if (channel !== "stable" && channel !== "alpha") throw new Error("Invalid release channel");
 const zip = resolve(required("zip"));

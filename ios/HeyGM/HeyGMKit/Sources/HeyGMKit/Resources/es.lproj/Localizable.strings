@@ -1704,7 +1704,7 @@
 "commandUpdatesLater" = "Actualizar más tarde";
 "commandUpdatesLaterWords" = "actualizar, después, cancelar, guardando, trabajo";
 "commandUpdatesShow" = "Mostrar la actualización disponible";
-"commandUpdatesShowWords" = "actualizar, reiniciar, estable, alfa";
+"commandUpdatesShowWords" = "actualizar, reiniciar, estable, beta";
 "commandUsageUnit" = "Cambiar las unidades de Uso";
 "commandUsageUnitWords" = "consumo, costo, dólares, estimación";
 "commandUsageWrapped" = "Abrir Wrapped";
@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "Inicio";
 "editorTreeTry" = "Probar una build";
 "editorTreeTryHint" = "Pulsa uno para elegirlo junto con el camino. Esto no cambia nada en tu juego.";
+"editorTry" = "Pruébalo";
+"editorTryBefore" = "Antes";
+"editorTryCopy" = "Una copia de la regla de tu juego. Juega para estar seguro.";
+"editorTryGame" = "Tu juego ahora";
+"editorTryHint" = "Usa tus números, guardados o no.";
+"editorTryNever" = "Nunca";
+"editorTryNow" = "Con tu cambio";
+"editorTryWhich" = "Cuál";
+"editorTryWrong" = "Esta prueba no funciona con estos números.";
 "editorUndo" = "Deshacer";
 "editorUnreadable" = "No se pudo leer el archivo de este editor.";
 "editorView" = "Vista";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "Otra computadora también dice que ejecuta a tu GM, después de tomar el relevo por su cuenta.";
 "settingsTwoHomesNamed" = "%1$@ también dice que ejecuta a tu GM, después de tomar el relevo por su cuenta.";
 "settingsTwoHomesStay" = "Esta computadora se queda con %1$@. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu GM y guarda una copia.";
-"settingsUpdateChannelAbout" = "«Estable» sigue las versiones publicadas. «Alfa» incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.";
+"settingsUpdateChannelAbout" = "«Estable» sigue las versiones publicadas. «Beta» incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.";
 "settingsUpdateChannelCask" = "Esta copia sigue el cask de Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Para actualizar esta copia, ejecuta";
 "settingsUpdateChannelFollowsHere" = "Todas las computadoras siguen la versión de esta computadora.";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "No se pudo transcribir. Puedes seguir escribiendo.";
 "shellTranscribeGraphicsMemory" = "El dictado necesita unos 2,5 GB de memoria de la tarjeta gráfica, más de lo que esta computadora tiene libre. Puedes seguir escribiendo.";
-"shellUpdateAlpha" = "Actualizaciones alfa";
+"shellUpdateAlpha" = "Actualizaciones beta";
 "shellUpdateAvailable" = "Actualización disponible: %1$@";
 "shellUpdateBack" = "Volver a mi estudio";
 "shellUpdateChipNew" = "Nueva versión";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "HeyGM no encuentra la AppImage desde la que se ejecuta, así que no se instaló nada.";
 "updateAppImageNotReplaced" = "HeyGM no puede reemplazar %1$@. Mueve el archivo a una carpeta tuya, como tu carpeta personal, e inténtalo de nuevo.";
 "updateAvailable" = "La versión %1$@ está disponible.";
+"updateByHandMac" = "HeyGM aún no puede actualizarse solo en un Mac. Cuando haya una versión nueva, descárgala e instálala sobre esta. Tus juegos y ajustes se conservan.";
 "updateCaskFailed" = "Homebrew no pudo actualizar HeyGM, así que no cambió nada. Ejecuta %1$@ en Terminal para ver por qué.";
-"updateChannelAlpha" = "Alfa";
+"updateChannelAlpha" = "Beta";
 "updateChannelFailed" = "No se pudo cambiar el canal de actualizaciones. Inténtalo de nuevo cuando no haya ninguna actualización en curso.";
 "updateChannelLetGo" = "El canal cambió, así que se canceló la actualización anterior.";
 "updateChannelNotRecorded" = "HeyGM no pudo guardar el canal de la actualización, así que no se instaló nada.";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "Descargando %1$@";
 "updateDownloadingButton" = "Descargando…";
 "updateFromTerminal" = "Esta instalación se actualiza desde la terminal.";
+"updateGetNewVersion" = "Obtener la nueva versión";
 "updateInstallAsksPassword" = "«Instalar» pide tu contraseña y después HeyGM se inicia de nuevo.";
 "updateInstallReplaces" = "«Instalar» reemplaza esta copia y después HeyGM se inicia de nuevo.";
 "updateInstallerNoStart" = "El instalador no pudo iniciarse, así que no se instaló nada.";

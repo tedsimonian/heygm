@@ -286,7 +286,7 @@ export async function publishDownloads(storage, { version, files, downloadBase }
       const resumedAt = [];
       // Unsigned reads, with no upload headers and no authentication: the bytes anyone downloads.
       for (const [object, expected] of [[key, digest], [`${key}.sha256`, hash(sidecar)]]) {
-        const fetched = await read(new URL(object, downloadBase));
+        const fetched = await read(new URL(`/${object}`, downloadBase));
         if (fetched.sha256 !== expected) throw new Error(`Public download bytes disagree: ${object}`);
         resumedAt.push(...fetched.resumedAt);
       }

@@ -3034,7 +3034,7 @@
   "settingsTwoHomes": "Un autre ordinateur dit aussi faire tourner votre GM, après avoir pris le relais lui-même.",
   "settingsTwoHomesNamed": "{other} dit aussi faire tourner votre GM, après avoir pris le relais lui-même.",
   "settingsTwoHomesStay": "Cet ordinateur reste avec {name}. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre GM et garde une copie.",
-  "settingsUpdateChannelAbout": "Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.",
+  "settingsUpdateChannelAbout": "Stable suit les versions publiées. Bêta inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.",
   "settingsUpdateChannelCask": "Cette copie suit le cask Homebrew {cask}.",
   "settingsUpdateChannelCommand": "Pour mettre à jour cette copie, exécute",
   "settingsUpdateChannelFollowsHere": "Chaque ordinateur suit la version de cet ordinateur.",

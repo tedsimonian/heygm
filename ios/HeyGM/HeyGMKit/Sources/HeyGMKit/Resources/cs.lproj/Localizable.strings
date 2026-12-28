@@ -1704,7 +1704,7 @@
 "commandUpdatesLater" = "Aktualizovat později";
 "commandUpdatesLaterWords" = "aktualizace, později, zrušit, ukládání, práce";
 "commandUpdatesShow" = "Zobrazit dostupnou aktualizaci";
-"commandUpdatesShowWords" = "aktualizace, restart, stabilní, alfa";
+"commandUpdatesShowWords" = "aktualizace, restart, stabilní, beta";
 "commandUsageUnit" = "Přepnout jednotky Využití";
 "commandUsageUnitWords" = "tokeny, náklady, dolary, odhad";
 "commandUsageWrapped" = "Otevřít Wrapped";
@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "Start";
 "editorTreeTry" = "Vyzkoušet sestavu";
 "editorTreeTryHint" = "Kliknutím prvek vezmete i s cestou k němu. Ve hře se tím nic nezmění.";
+"editorTry" = "Vyzkoušet";
+"editorTryBefore" = "Předtím";
+"editorTryCopy" = "Kopie pravidla vaší hry. Pro jistotu si hru zahrajte.";
+"editorTryGame" = "Vaše hra teď";
+"editorTryHint" = "Použije vaše čísla, uložená i neuložená.";
+"editorTryNever" = "Nikdy";
+"editorTryNow" = "S vaší změnou";
+"editorTryWhich" = "Co vyzkoušet";
+"editorTryWrong" = "S těmito čísly test nefunguje.";
 "editorUndo" = "Zpět";
 "editorUnreadable" = "Soubor tohoto editoru se nepodařilo přečíst.";
 "editorView" = "Zobrazení";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "Jiný počítač po vlastním převzetí také tvrdí, že spouští vašeho GM.";
 "settingsTwoHomesNamed" = "Počítač %1$@ po vlastním převzetí také tvrdí, že spouští vašeho GM.";
 "settingsTwoHomesStay" = "Tento počítač se drží počítače %1$@. Na kterémkoli z nich ponechte jeden v Nastavení → Zařízení; druhý pak přestane spouštět vašeho GM a ponechá si kopii.";
-"settingsUpdateChannelAbout" = "„Stabilní“ sleduje zveřejněná vydání. „Alfa“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.";
+"settingsUpdateChannelAbout" = "„Stabilní“ sleduje zveřejněná vydání. „Beta“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.";
 "settingsUpdateChannelCask" = "Tato kopie sleduje Homebrew cask %1$@.";
 "settingsUpdateChannelCommand" = "Chcete-li tuto kopii aktualizovat, spusťte";
 "settingsUpdateChannelFollowsHere" = "Všechny počítače se řídí verzí tohoto počítače.";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "Přepis se nepodařil. Psát můžete i tak.";
 "shellTranscribeGraphicsMemory" = "Diktování potřebuje asi 2,5 GB paměti grafické karty, víc, než má tento počítač volné. Psát můžete i tak.";
-"shellUpdateAlpha" = "Alfa aktualizace";
+"shellUpdateAlpha" = "Beta aktualizace";
 "shellUpdateAvailable" = "Je k dispozici aktualizace: %1$@";
 "shellUpdateBack" = "Zpět do mého studia";
 "shellUpdateChipNew" = "Nová verze";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "Aplikace HeyGM nemůže najít soubor AppImage, ze kterého běží, takže se nic nenainstalovalo.";
 "updateAppImageNotReplaced" = "Aplikace HeyGM nemůže nahradit soubor %1$@. Přesuňte ho do složky, která patří vám, například do své domovské složky, a zkuste to znovu.";
 "updateAvailable" = "Je k dispozici verze %1$@.";
+"updateByHandMac" = "HeyGM se na Macu zatím neumí aktualizovat sám. Až vyjde nová verze, stáhněte ji a nainstalujte přes tuto. Vaše hry a nastavení zůstanou.";
 "updateCaskFailed" = "Homebrew nemohl aplikaci HeyGM aktualizovat, takže se nic nezměnilo. Příčinu zjistíte spuštěním příkazu %1$@ v Terminálu.";
-"updateChannelAlpha" = "Alfa";
+"updateChannelAlpha" = "Beta";
 "updateChannelFailed" = "Kanál aktualizací se nepodařilo změnit. Zkuste to znovu, až žádná aktualizace nepoběží.";
 "updateChannelLetGo" = "Kanál se změnil, takže předchozí aktualizace byla zrušena.";
 "updateChannelNotRecorded" = "Aplikace HeyGM nemohla zaznamenat kanál aktualizace, takže se nic nenainstalovalo.";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "Stahuje se verze %1$@";
 "updateDownloadingButton" = "Stahuje se…";
 "updateFromTerminal" = "Tato instalace se aktualizuje z terminálu.";
+"updateGetNewVersion" = "Získat novou verzi";
 "updateInstallAsksPassword" = "„Nainstalovat“ si vyžádá vaše heslo a potom se aplikace HeyGM znovu spustí.";
 "updateInstallReplaces" = "„Nainstalovat“ nahradí tuto kopii a potom se aplikace HeyGM znovu spustí.";
 "updateInstallerNoStart" = "Instalační program se nepodařilo spustit, takže se nic nenainstalovalo.";

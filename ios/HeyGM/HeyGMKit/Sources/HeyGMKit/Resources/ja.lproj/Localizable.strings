@@ -1704,7 +1704,7 @@
 "commandUpdatesLater" = "後でアップデート";
 "commandUpdatesLaterWords" = "アップデート, 後で, キャンセル, 保存中, 作業";
 "commandUpdatesShow" = "利用可能なアップデートを表示";
-"commandUpdatesShowWords" = "アップデート, 再起動, 安定版, アルファ版";
+"commandUpdatesShowWords" = "アップデート, 再起動, 安定版, ベータ版";
 "commandUsageUnit" = "使用量の単位を切り替える";
 "commandUsageUnitWords" = "トークン, 費用, ドル, 見積もり";
 "commandUsageWrapped" = "Wrappedを開く";
@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "スタート";
 "editorTreeTry" = "ビルドを試す";
 "editorTreeTryHint" = "押すと、そこまでの道ごと取得します。ゲームは変わりません。";
+"editorTry" = "ためす";
+"editorTryBefore" = "変更前";
+"editorTryCopy" = "ゲームのルールの写しです。確かめるには遊んでみてください。";
+"editorTryGame" = "今のゲーム";
+"editorTryHint" = "保存前の数値もそのまま使います。";
+"editorTryNever" = "起こらない";
+"editorTryNow" = "変更後";
+"editorTryWhich" = "どれ";
+"editorTryWrong" = "この数値ではテストできません。";
 "editorUndo" = "取り消す";
 "editorUnreadable" = "このエディターのファイルを読み込めませんでした。";
 "editorView" = "表示";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "別のコンピューターも、自分で引き継いだあとGMを実行していると言っています。";
 "settingsTwoHomesNamed" = "%1$@ も、自分で引き継いだあとGMを実行していると言っています。";
 "settingsTwoHomesStay" = "このコンピューターは %1$@ のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方はGMの実行をやめ、コピーを置きます。";
-"settingsUpdateChannelAbout" = "「安定版」は公開済みのリリースに従います。「アルファ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。";
+"settingsUpdateChannelAbout" = "「安定版」は公開済みのリリースに従います。「ベータ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。";
 "settingsUpdateChannelCask" = "このコピーは Homebrew の cask %1$@ に従います。";
 "settingsUpdateChannelCommand" = "このコピーをアップデートするには、次を実行します:";
 "settingsUpdateChannelFollowsHere" = "すべてのコンピューターがこのコンピューターのバージョンに追従します。";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "文字に起こせませんでした。入力はできます。";
 "shellTranscribeGraphicsMemory" = "音声入力にはグラフィックカードのメモリが約 2.5 GB 必要ですが、このコンピューターの空きでは足りません。入力はできます。";
-"shellUpdateAlpha" = "アルファ版のアップデート";
+"shellUpdateAlpha" = "ベータ版のアップデート";
 "shellUpdateAvailable" = "アップデートがあります：%1$@";
 "shellUpdateBack" = "スタジオに戻る";
 "shellUpdateChipNew" = "新しいバージョン";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "HeyGM は実行元の AppImage を見つけられないため、何もインストールしませんでした。";
 "updateAppImageNotReplaced" = "HeyGM は %1$@ を置き換えられません。ホームフォルダなど、自分が所有するフォルダに移動して、もう一度お試しください。";
 "updateAvailable" = "バージョン %1$@ を利用できます。";
+"updateByHandMac" = "Mac の HeyGM は、まだ自動で更新できません。新しいバージョンが出たら、ダウンロードしてこのバージョンに上書きインストールしてください。ゲームと設定はそのまま残ります。";
 "updateCaskFailed" = "Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで %1$@ を実行してください。";
-"updateChannelAlpha" = "アルファ版";
+"updateChannelAlpha" = "ベータ版";
 "updateChannelFailed" = "アップデートチャンネルを変更できませんでした。進行中のアップデートが終わってから、もう一度お試しください。";
 "updateChannelLetGo" = "チャンネルが変わったため、前のアップデートはキャンセルされました。";
 "updateChannelNotRecorded" = "HeyGM はアップデートのチャンネルを記録できなかったため、何もインストールしませんでした。";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "%1$@ をダウンロードしています";
 "updateDownloadingButton" = "ダウンロード中…";
 "updateFromTerminal" = "このインストールはターミナルからアップデートします。";
+"updateGetNewVersion" = "新しいバージョンを入手";
 "updateInstallAsksPassword" = "「インストール」を押すとパスワードを求められ、その後 HeyGM がもう一度起動します。";
 "updateInstallReplaces" = "「インストール」を押すとこのコピーが置き換えられ、その後 HeyGM がもう一度起動します。";
 "updateInstallerNoStart" = "インストーラーを起動できなかったため、何もインストールしませんでした。";

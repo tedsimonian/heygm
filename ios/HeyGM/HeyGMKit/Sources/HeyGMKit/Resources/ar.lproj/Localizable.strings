@@ -1704,7 +1704,7 @@
 "commandUpdatesLater" = "التحديث لاحقًا";
 "commandUpdatesLaterWords" = "تحديث, لاحقًا, إلغاء, حفظ, عمل";
 "commandUpdatesShow" = "عرض التحديث المتاح";
-"commandUpdatesShowWords" = "تحديث, إعادة تشغيل, مستقر, ألفا";
+"commandUpdatesShowWords" = "تحديث, إعادة تشغيل, مستقر, بيتا";
 "commandUsageUnit" = "تبديل وحدات الاستخدام";
 "commandUsageUnitWords" = "رموز, تكلفة, دولارات, تقدير";
 "commandUsageWrapped" = "فتح Wrapped";
@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "البداية";
 "editorTreeTry" = "تجربة تشكيلة";
 "editorTreeTryHint" = "اضغط على عنصر لأخذه مع الطريق إليه. لا يغيّر هذا شيئًا في لعبتك.";
+"editorTry" = "جرّب";
+"editorTryBefore" = "قبل";
+"editorTryCopy" = "نسخة من قاعدة لعبتك. العب لتتأكد.";
+"editorTryGame" = "لعبتك الآن";
+"editorTryHint" = "يستخدم أرقامك، محفوظة أو لا.";
+"editorTryNever" = "أبدًا";
+"editorTryNow" = "مع تغييرك";
+"editorTryWhich" = "أيّها";
+"editorTryWrong" = "لا يعمل هذا الاختبار بهذه الأرقام.";
 "editorUndo" = "تراجع";
 "editorUnreadable" = "تعذّرت قراءة ملف هذا المحرّر.";
 "editorView" = "العرض";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "يقول حاسوب آخر أيضًا إنه يشغّل GM، بعد أن تولى بنفسه.";
 "settingsTwoHomesNamed" = "يقول %1$@ أيضًا إنه يشغّل GM، بعد أن تولى بنفسه.";
 "settingsTwoHomesStay" = "يبقى هذا الحاسوب مع %1$@. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل GM ويحتفظ بنسخة.";
-"settingsUpdateChannelAbout" = "تتبع القناة «المستقرة» الإصدارات المنشورة. وتشمل «ألفا» الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.";
+"settingsUpdateChannelAbout" = "تتبع القناة «المستقرة» الإصدارات المنشورة. وتشمل «بيتا» الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.";
 "settingsUpdateChannelCask" = "تتبع هذه النسخة حزمة Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "لتحديث هذه النسخة، شغّل";
 "settingsUpdateChannelFollowsHere" = "يتبع كل حاسوب نسخة هذا الحاسوب.";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.";
 "shellTranscribeGraphicsMemory" = "يحتاج الإملاء إلى نحو 2.5 غ.ب من ذاكرة بطاقة الرسومات، وهذا أكثر مما يتوفر على هذا الحاسوب. لا يزال بإمكانك الكتابة.";
-"shellUpdateAlpha" = "تحديثات ألفا";
+"shellUpdateAlpha" = "تحديثات بيتا";
 "shellUpdateAvailable" = "يتوفر تحديث: %1$@";
 "shellUpdateBack" = "العودة إلى الاستوديو";
 "shellUpdateChipNew" = "إصدار جديد";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "تعذّر على HeyGM العثور على ملف AppImage الذي يعمل منه، لذا لم يُثبَّت شيء.";
 "updateAppImageNotReplaced" = "لا يستطيع HeyGM استبدال %1$@. انقل الملف إلى مجلد تملكه، مثل مجلد المنزل، ثم حاول مرة أخرى.";
 "updateAvailable" = "الإصدار %1$@ متاح.";
+"updateByHandMac" = "لا يستطيع HeyGM تحديث نفسه على Mac بعد. عند صدور نسخة جديدة، نزّلها وثبّتها فوق هذه النسخة. تبقى ألعابك وإعداداتك كما هي.";
 "updateCaskFailed" = "تعذّر على Homebrew ترقية HeyGM، لذا لم يتغير شيء. شغّل %1$@ في Terminal لمعرفة السبب.";
-"updateChannelAlpha" = "ألفا";
+"updateChannelAlpha" = "بيتا";
 "updateChannelFailed" = "تعذّر تغيير قناة التحديث. حاول مرة أخرى بعد انتهاء أي تحديث جارٍ.";
 "updateChannelLetGo" = "تغيّرت القناة، لذا أُلغي التحديث السابق.";
 "updateChannelNotRecorded" = "تعذّر على HeyGM تسجيل قناة التحديث، لذا لم يُثبَّت شيء.";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "جارٍ تنزيل %1$@";
 "updateDownloadingButton" = "جارٍ التنزيل…";
 "updateFromTerminal" = "يُحدَّث هذا التثبيت من الطرفية.";
+"updateGetNewVersion" = "احصل على النسخة الجديدة";
 "updateInstallAsksPassword" = "يطلب «تثبيت» كلمة مرورك، ثم يبدأ HeyGM من جديد.";
 "updateInstallReplaces" = "يستبدل «تثبيت» هذه النسخة، ثم يبدأ HeyGM من جديد.";
 "updateInstallerNoStart" = "تعذّر بدء المثبّت، لذا لم يُثبَّت شيء.";

@@ -2491,6 +2491,15 @@
 "editorTreeStart" = "起点";
 "editorTreeTry" = "试配一套";
 "editorTreeTryHint" = "点一个，就会连同通往它的路径一起点亮。这不会改变你的游戏。";
+"editorTry" = "试一试";
+"editorTryBefore" = "之前";
+"editorTryCopy" = "这是游戏规则的副本。想确认，请玩一下游戏。";
+"editorTryGame" = "你的游戏现在";
+"editorTryHint" = "使用你的数字，保存与否都行。";
+"editorTryNever" = "永远不会";
+"editorTryNow" = "改动后";
+"editorTryWhich" = "哪一个";
+"editorTryWrong" = "这个测试不适用于这些数字。";
 "editorUndo" = "撤销";
 "editorUnreadable" = "无法读取这个编辑器的文件。";
 "editorView" = "视图";
@@ -9536,7 +9545,7 @@
 "settingsTwoHomes" = "另一台电脑在自己接手后，也说它在运行你的 GM。";
 "settingsTwoHomesNamed" = "%1$@ 在自己接手后，也说它在运行你的 GM。";
 "settingsTwoHomesStay" = "这台电脑继续跟随 %1$@。请在任意一台的 设置 → 设备 中保留一个；另一个随后会停止运行你的 GM 并保留一份副本。";
-"settingsUpdateChannelAbout" = "“稳定版”跟随已发布的版本。“Alpha 版”还包括早期版本。切换渠道绝不会安装更旧的版本。";
+"settingsUpdateChannelAbout" = "“稳定版”跟随已发布的版本。“测试版”还包括早期版本。切换渠道绝不会安装更旧的版本。";
 "settingsUpdateChannelCask" = "这份副本跟随 Homebrew cask %1$@。";
 "settingsUpdateChannelCommand" = "要更新这份副本，请运行";
 "settingsUpdateChannelFollowsHere" = "每台电脑都跟随这台电脑的版本。";
@@ -10365,7 +10374,7 @@
 "shellTopBarWrapped" = "Wrapped %1$@";
 "shellTranscribeFailed" = "无法转写这段话。你仍然可以打字。";
 "shellTranscribeGraphicsMemory" = "听写需要约 2.5 GB 显卡内存，超过了这台电脑的可用内存。你仍然可以打字。";
-"shellUpdateAlpha" = "Alpha 版更新";
+"shellUpdateAlpha" = "测试版更新";
 "shellUpdateAvailable" = "有可用更新：%1$@";
 "shellUpdateBack" = "回到我的工作室";
 "shellUpdateChipNew" = "新版本";
@@ -11220,8 +11229,9 @@
 "updateAppImageMissing" = "HeyGM 找不到它运行所用的 AppImage，因此未安装任何内容。";
 "updateAppImageNotReplaced" = "HeyGM 无法替换 %1$@。请将它移到你拥有的文件夹（例如你的个人文件夹）中，然后重试。";
 "updateAvailable" = "版本 %1$@ 可用。";
+"updateByHandMac" = "Mac 上的 HeyGM 还不能自动更新。有新版本时，请下载并覆盖安装这个版本。你的游戏和设置都会保留。";
 "updateCaskFailed" = "Homebrew 无法升级 HeyGM，所以没有任何变化。在终端中运行 %1$@ 查看原因。";
-"updateChannelAlpha" = "Alpha 版";
+"updateChannelAlpha" = "测试版";
 "updateChannelFailed" = "无法更改更新渠道。请等正在进行的更新完成后重试。";
 "updateChannelLetGo" = "渠道已更改，因此取消了之前的更新。";
 "updateChannelNotRecorded" = "HeyGM 无法记录此次更新的渠道，因此未安装任何内容。";
@@ -11241,6 +11251,7 @@
 "updateDownloading" = "正在下载 %1$@";
 "updateDownloadingButton" = "正在下载…";
 "updateFromTerminal" = "此安装通过终端更新。";
+"updateGetNewVersion" = "获取新版本";
 "updateInstallAsksPassword" = "“安装”会要求输入你的密码，然后 HeyGM 会重新启动。";
 "updateInstallReplaces" = "“安装”会替换这份副本，然后 HeyGM 会重新启动。";
 "updateInstallerNoStart" = "安装程序无法启动，因此未安装任何内容。";
