@@ -3,6 +3,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { emoteMark } from "../../src/core/orchestrator/emoteMarks";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import type { CardAnswer } from "../../src/shared/cards";
 import { wordName, wordText } from "../../src/shared/heygmWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -233,19 +234,21 @@ test("a card with explained words still sends every answer", async () => {
       list.dispatchEvent(new Event("change", { bubbles: true }));
     });
     await page.getByRole("button", { name: "Start", exact: true }).click();
-    await expect
-      .poll(() =>
-        readSavedData(userDataDir, (db) =>
-          new CardStore(db)
-            .past("card-fm-hero")
-            ?.answers?.map(({ name, labels }) => [name, labels]),
-        ),
-      )
-      .toEqual([
-        ["look", ["Ink lines"]],
-        ["sound", ["Ask the sound guy too"]],
-        ["size", ["Big hero"]],
-      ]);
+    const answers = () =>
+      readSavedData(
+        userDataDir,
+        (db) =>
+          db.prepare("SELECT answers_json FROM cards WHERE id = 'card-fm-hero'").pluck().get() as
+            | string
+            | null,
+      );
+    await expect.poll(answers).not.toBeNull();
+    const sent = JSON.parse(answers() ?? "[]") as CardAnswer[];
+    expect(sent.map(({ name, labels }) => [name, labels])).toEqual([
+      ["look", ["Ink lines"]],
+      ["sound", ["Ask the sound guy too"]],
+      ["size", ["Big hero"]],
+    ]);
     expect(errors).toEqual([]);
   } finally {
     await close();
