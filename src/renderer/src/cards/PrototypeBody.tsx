@@ -221,7 +221,7 @@ type BodyProps = {
   questionRef?: React.MutableRefObject<StepQuestions | null>;
   /** The body's own Enter stepped past its last question: focus goes to the card's buttons. */
   onQuestionEnd?: () => void;
-  /** A press on the list of answers asks for one question's page (./questionPages.ts). */
+  /** A press on the list of answers asks for one question's page (./questionPaging.ts). */
   onPage?: (page: number) => void;
   /**
    * Initialized drawing (or a usable error surface), for replacement
