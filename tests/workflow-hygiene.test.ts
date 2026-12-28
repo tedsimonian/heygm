@@ -255,15 +255,13 @@ describe("every workflow", () => {
   // pnpm command and before any setup-node step that asks pnpm for its store
   // (docs/testing.md, "pnpm's own download").
   it("takes pnpm from the Actions cache before any step runs it", () => {
-    // Jobs a change here is proven by only when a release runs them, and the
-    // Windows trial, whose shell commands the action does not write. The list
+    // Jobs a change here is proven by only when a release runs them. The list
     // only shrinks: each still sets up pnpm the old way.
     const releasePath: Record<string, string> = {
       "release.yml": "signs and publishes a release",
       "ios-release.yml": "publishes the phone app",
       "mac-update.yml": "the release's update check",
       "republish-casks.yml": "rewrites the published casks",
-      "windows-feasibility.yml": "the Windows trial",
     };
     const covered: string[] = [];
     for (const file of workflows) {

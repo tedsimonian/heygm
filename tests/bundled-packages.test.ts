@@ -114,7 +114,7 @@ describe("the main build's bundled packages", () => {
     );
     // A real picture from the project, 462 by 260, made to fit 100 wide.
     const picture = readFileSync(
-      join(repo, "release-notes/pictures/activity-settles-setting-runs-dark.png"),
+      join(repo, "tests/fixtures/pictures/activity-settles-setting-runs-dark.png"),
     );
     const resized = await agent.resizeImage(new Uint8Array(picture), "image/png", {
       maxWidth: 100,

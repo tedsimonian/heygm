@@ -347,7 +347,7 @@ describe("the phone gate's Photos readiness wait tells a failed or stalled Photo
 // INF-1438: on Oct 26's run Photos took the library photo only once the simulator's scheduler had ended its
 // background migration, 13.7 and 18.8 minutes into the talk parts; restarting Photos freed it within a second.
 describe("the phone gate's library photo add (INF-1438)", () => {
-  const picture = "/repo/release-notes/pictures/activity-settles-setting-runs-light.png";
+  const picture = "/repo/tests/fixtures/pictures/activity-settles-setting-runs-light.png";
   const addArguments = ["simctl", "addmedia", simulator, picture];
   const restartArguments = [
     "simctl",
