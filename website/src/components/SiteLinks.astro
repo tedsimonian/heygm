@@ -1,16 +1,16 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
-import { downloads, repoUrl } from '../../site.config.mjs';
+import { repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
+import { downloads } from '../releases';
 
 const { t } = Astro.locals;
 const { locale } = Astro.locals.starlightRoute;
-const hasDownload = Object.values(downloads).some(Boolean);
 ---
 
 <a href={pageUrl(locale, 'start/what-it-is/')}>{t('nav.docs')}</a>
 <a href={repoUrl} rel="me"><Icon name="github" />{t('nav.github')}</a>
-{hasDownload && <a href={pageUrl(locale, '#download')}>{t('nav.download')}</a>}
+{downloads.length > 0 && <a href={pageUrl(locale, '#download')}>{t('nav.download')}</a>}
 
 <style>
 	a {

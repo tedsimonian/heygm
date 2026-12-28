@@ -1,0 +1,1 @@
+{"entries":[],"exclusions":[{"id":"docs-website-download-button","reason":"Docs website only: the home page links the newest installer from GitHub releases and shows the button for the visitor's system; app behavior is unchanged."}]}

@@ -1,10 +1,11 @@
 ---
 // The home page. All its words are in src/content/i18n/, one file per language.
 import { Image } from 'astro:assets';
-import { coffeeUrl, downloads, name, repoUrl } from '../../site.config.mjs';
+import { coffeeUrl, name, repoUrl } from '../../site.config.mjs';
 import { pageUrl } from '../page-url';
 import Logo from './Logo.astro';
 import { pictures, steps } from '../look';
+import { downloads } from '../releases';
 
 const { locale } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key, { name });
@@ -13,10 +14,10 @@ const to = (page: string) => pageUrl(locale, page);
 // Each sentence of the headline stays whole, on its own line when space is short.
 const sentences = t('home.title').split(/(?<=[.!?。！？؟])\s*/).filter(Boolean);
 
-const downloadButtons = [
-	{ href: downloads.windows, label: t('home.downloadWindows') },
-	{ href: downloads.linux, label: t('home.downloadLinux') },
-].filter((d) => d.href);
+// Some words change by themselves when the first download is there.
+const ready = downloads.length > 0;
+const now = (key: string) => t(ready ? `${key}.ready` : key);
+const newest = downloads.map((d) => d.version).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))[0];
 
 const promises = [
 	{ key: 'engine', page: 'make/engines/' },
@@ -25,7 +26,7 @@ const promises = [
 	{ key: 'release', page: 'release/stores/' },
 ];
 const people = ['new', 'learn', 'pro'];
-const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
+const questions = ['code', 'free', 'kind', 'where', ...(ready ? [] : ['when']), 'from'];
 ---
 
 <div class="home not-content">
@@ -43,17 +44,53 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 		<div>
 			<p>{t('home.text')}</p>
 			<div class="actions" id="download">
-				{downloadButtons.map((d) => <a class="button go" href={d.href}>{d.label}</a>)}
-				<a class:list={['button', downloadButtons.length ? 'soft' : 'go']} href={to('start/what-it-is/')}>{t('home.start')}</a>
+				{downloads.map((d) => <a class="button go" data-get={d.system} href={d.href}>{t(`download.${d.system}`)}</a>)}
+				<a class:list={['button', ready ? 'soft' : 'go']} href={to('start/what-it-is/')}>{t('home.start')}</a>
 				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
 			</div>
-			{!downloadButtons.length && <p class="not-ready">{t('home.notReady')}</p>}
+			{ready ? (
+				<>
+					<div class="under">
+						<p data-on="computer" hidden>{t('download.others')} {downloads.map((d) => <><a data-other={d.system} href={d.href}>{t(`system.${d.system}`)}</a>{' '}</>)}</p>
+						<p data-on="phone" hidden>{t('download.phone')}</p>
+						<div data-on="mac" class="mac" hidden>
+							<p><strong>{t('mac.first.title')}</strong> {t('mac.first.text')}</p>
+							<p><strong>{t('mac.update.title')}</strong> {t('mac.update.text')}</p>
+						</div>
+						<p>{t('download.version')} <a href={downloads.find((d) => d.version === newest)!.notes}>{newest}</a></p>
+					</div>
+					{/* Shows the button for this computer. Without a script, or on an unknown system, all buttons stay. */}
+					<script is:inline>
+						(() => {
+							const top = document.currentScript.parentElement;
+							const all = (what) => [...top.querySelectorAll(what)];
+							const on = (what) => all(`[data-on='${what}']`).forEach((e) => (e.hidden = false));
+							const agent = navigator.userAgent;
+							const buttons = all('[data-get]');
+							// An iPad calls itself a Mac, but no Mac has a touch screen.
+							if (/Android|iPhone|iPad|iPod|Mobile/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) {
+								buttons.forEach((e) => (e.hidden = true));
+								on('phone');
+								return;
+							}
+							const system = /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) ? 'mac' : /Linux/.test(agent) ? 'linux' : '';
+							if (!buttons.some((e) => e.dataset.get === system)) return;
+							buttons.forEach((e) => (e.hidden = e.dataset.get !== system));
+							all('[data-other]').forEach((e) => (e.hidden = e.dataset.other === system));
+							if (buttons.length > 1) on('computer');
+							if (system === 'mac') on('mac');
+						})();
+					</script>
+				</>
+			) : <p class="not-ready">{t('home.notReady')}</p>}
 		</div>
 		<div class="place" data-console="0">
 			<Image src={pictures.gm} alt="" widths={[480, 960]} sizes="(max-width: 60rem) 88vw, 42rem" loading="eager" />
 		</div>
 		<ul class="facts">
-			{[1, 2, 3].map((n) => <li>{t(`home.fact${n}`)}</li>)}
+			<li>{t('home.fact1')}</li>
+			<li>{now('home.fact2')}</li>
+			<li>{t('home.fact3')}</li>
 		</ul>
 	</header>
 
@@ -156,7 +193,7 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 			{questions.map((q) => (
 				<details>
 					<summary>{t(`ask.${q}.q`)}</summary>
-					<p>{t(`ask.${q}.a`)}</p>
+					<p>{q === 'where' ? now('ask.where.a') : t(`ask.${q}.a`)}</p>
 				</details>
 			))}
 		</div>
@@ -165,9 +202,10 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	<section class="end">
 		<div>
 			<h2>{t('end.title')}</h2>
-			<p>{t('end.text')}</p>
+			<p>{now('end.text')}</p>
 			<div class="actions">
-				<a class="button go" href={to('start/what-it-is/')}>{t('end.docs')}</a>
+				{ready && <a class="button go" href="#download">{t('nav.download')}</a>}
+				<a class:list={['button', ready ? 'soft' : 'go']} href={to('start/what-it-is/')}>{t('end.docs')}</a>
 				<a class="button soft" href={repoUrl}>{t('home.github')}</a>
 			</div>
 		</div>
@@ -394,6 +432,32 @@ const questions = ['code', 'free', 'kind', 'where', 'when', 'from'];
 	.top .not-ready {
 		margin-top: 0.75rem;
 		font-size: calc(1rem * var(--type-scale));
+	}
+	.top .under p {
+		margin-top: 0.75rem;
+		font-size: calc(1rem * var(--type-scale));
+	}
+	.under a {
+		color: var(--link);
+		text-underline-offset: 0.25em;
+	}
+	.under [data-other] {
+		margin-inline-start: 0.4em;
+	}
+	.mac {
+		width: fit-content;
+		max-width: 38rem;
+		margin: 1.25rem auto 0;
+		padding: 0.25rem 1.4rem 1rem;
+		border-radius: var(--corner);
+		background: var(--panel);
+		text-align: start;
+	}
+	.mac strong {
+		color: var(--ink);
+	}
+	.home [hidden] {
+		display: none;
 	}
 	.top .place {
 		width: min(41rem, 100%, 66svh);

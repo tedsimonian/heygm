@@ -12,7 +12,7 @@ The public docs site. It is built with [Starlight](https://starlight.astro.build
 ## Change things
 
 - **Product name:** `site.config.mjs`, one line. The pages say "the app", so they don't need edits.
-- **Download buttons:** put the addresses in `downloads` in `site.config.mjs`. While they are empty, the home page says there is no download yet.
+- **Download button:** nothing to edit. Each build reads the project's GitHub releases (`src/releases.ts`) and links the newest installer of each system. The page shows the button for the visitor's own system. While no release has an installer, the page says there is no download yet. After a release, start the "Docs website" workflow; it also runs once a day.
 - **Home page:** the words are in `src/content/i18n/en.json`, and the layout is in `src/components/Hero.astro`.
 - **Pages:** `src/content/docs/`. The menu order is in `astro.config.mjs`.
 - **Links between pages:** use relative links that end in `/`, such as `../engines/`. The site can live at its own domain or in a folder, and only relative links work in both.
