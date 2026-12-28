@@ -206,7 +206,7 @@ describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", ()
     expect(awake.start()).toBe(true);
     await expect
       .poll(systemdHolds)
-      .toEqual([expect.stringMatching(/ idle Your crew is working on this computer block$/)]);
+      .toEqual([expect.stringMatching(/ idle Your helpers are working on this computer block$/)]);
     awake.stop();
     await expect.poll(systemdHolds).toEqual([]);
     expect(awake.can()).toBe(true);
