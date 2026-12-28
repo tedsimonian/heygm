@@ -173,7 +173,7 @@ A Windows PC that keeps a copy offers Take over while the home is out of reach, 
 ## The first setup
 
 `.github/workflows/windows-setup.yml` plays the first start on GitHub's own throwaway Windows PC,
-with Git moved aside and no Claude Code,
+with its Git removed and no Claude Code,
 on a pull request that touches the setup screens or what they run.
 Nothing in it is pretended: the packaged app's own buttons download and run Git for Windows' and Claude Code's real installers (`tests/windows/first-setup-windows.spec.ts`).
 It reads the bar as it fills, starts the app a second time, then starts it with no way to the network, and keeps a picture of each step in the `windows-first-setup` artifact.

@@ -54,24 +54,28 @@ jobs:
         run: |
           node scripts/build-tailscale.ts --target=win32-x64
           pnpm exec electron-builder --win dir --x64 --config electron-builder.win.yml --publish never
-      # GitHub's machine comes with Git. Moved aside, and off the search
-      # path, the app sees a PC that never had it.
+      # GitHub's machine comes with Git. Its own remover takes it away with
+      # its registry entry, which would send the new install to the old place.
+      - name: Take Git off this PC
+        shell: pwsh
+        run: |
+          Start-Process 'C:\Program Files\Git\unins000.exe' '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+          foreach ($i in 1..60) { if (-not (Test-Path 'C:\Program Files\Git\cmd\git.exe')) { break }; Start-Sleep 1 }
+          if (Get-Command git -ErrorAction SilentlyContinue) { throw "Git is still here: $((Get-Command git).Source)" }
       - name: Play the first start
         shell: pwsh
         env:
           HEYGM_THROWAWAY_PC: "1"
           HEYGM_INSTALLED_APP: ${{ github.workspace }}\dist\win-unpacked\HeyGM.exe
           HEYGM_INSTALLED_EVIDENCE: ${{ runner.temp }}\first-setup
+        run: node node_modules/@playwright/test/cli.js test -c playwright.windows.config.ts first-setup-windows
+      # Someone who cannot reach the artifact reads the pictures from this log.
+      - name: The pictures, as text
+        if: ${{ !cancelled() }}
+        shell: pwsh
         run: |
-          Rename-Item 'C:\Program Files\Git' 'Git-aside'
-          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -and -not (Test-Path (Join-Path $_ 'git.exe')) }) -join ';'
-          try {
-            node node_modules/@playwright/test/cli.js test -c playwright.windows.config.ts first-setup-windows
-            $code = $LASTEXITCODE
-          } finally {
-            Rename-Item 'C:\Program Files\Git-aside' 'Git'
-          }
-          exit $code
+          Compress-Archive '${{ runner.temp }}\first-setup\*' "$env:RUNNER_TEMP\pictures.zip"
+          'PICTURES BEGIN'; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:RUNNER_TEMP\pictures.zip")) -split '(.{8000})' | Where-Object { $_ }; 'PICTURES END'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
