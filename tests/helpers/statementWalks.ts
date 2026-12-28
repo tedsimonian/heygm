@@ -80,6 +80,13 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       reason:
         "What came in from shared cards' links, counted for every window whenever it changes (CardLinkInput.counts): one index entry per link a person ever made, which grows only with their own Create link presses, and each count reads its card's rows by index",
     },
+  "SELECT DISTINCT task_id FROM game_notebook_waiting": {
+    walks: [
+      "SCAN game_notebook_waiting USING COVERING INDEX sqlite_autoindex_game_notebook_waiting_1",
+    ],
+    reason:
+      "Which jobs still hold words for a game's notebook, read once when the app starts (GameNotebook): one index entry per area a job wrote that never reached its game, since landing deletes them",
+  },
   "SELECT DISTINCT card_id FROM card_link_shared": {
     walks: ["SCAN card_link_shared USING COVERING INDEX card_link_shared_card"],
     reason:

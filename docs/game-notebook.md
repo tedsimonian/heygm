@@ -48,6 +48,20 @@ A page that cannot be read is never written over.
 
 The first mate holds no such tool, which keeps its fixed text short: it reads the files in the project's folder and has a helper write.
 
+## Until the work is in the game
+
+A crewmate builds in a copy of its own, and the person may still say no to that work.
+So what it writes, its own words and the person's told to it, waits with the job in the home's record (`game_notebook_waiting`, written only by `GameNotebookWaiting`), and the page stays as it is.
+Its answer says the words are kept with its work.
+
+- The job itself reads its words as its own, and another crewmate that opens the page reads them as written by a job whose work is not in the game yet and may never be.
+- The page gets them when the job closes with its work in the game, however it got there (`homeGameNotebook`), and those working on that area hear of it then.
+- A job that is discarded, or closed with its work left out, changes no page.
+  Its words stay with it, so they still arrive if the job is opened again and its work joins the game later.
+- What the person changed or removed on their page after the job saw it stays the person's.
+- Of two jobs' words for one fact, the ones that came into the game last stand.
+- A job that works in the project's own folder writes the page at once, since its work is there already.
+
 ## The person's page
 
 **Show the decisions** in a game's step bar shows the whole notebook in place of the question (`Decisions.tsx`), one group for each area, and **Hide the decisions** goes back.
@@ -74,6 +88,8 @@ The story keeps its own pages and approvals (`docs/story.md`), the game map its 
 
 ## Not covered
 
+- The person's page shows what is in the game, and never what a job still keeps with its work.
+- When one job replaces another, the first one's words do not pass to the second, which writes its own.
 - A crewmate on another computer holds no such tool yet.
 - A page changed by hand or by another program is read at once, but nobody is told.
 - The person's page rewords and removes decisions; a new one comes from asking the GM.

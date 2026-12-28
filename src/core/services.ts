@@ -42,9 +42,8 @@ import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { startFreshChoices } from "./game/freshChoices";
 import { GameEditors } from "./game/gameEditors";
 import { GameMemories } from "./game/gameMemories";
-import { GameNotebook } from "./game/gameNotebook";
-import { GameNotebookReads } from "./game/gameNotebookReads";
 import { GamePaths } from "./game/gamePaths";
+import { homeGameNotebook } from "./game/homeGameNotebook";
 import { startHomeGames } from "./game/homeGames";
 import { noteEnd } from "./game/smallChange";
 import { startHomeAccounts } from "./homeAccountStartup";
@@ -800,11 +799,10 @@ async function buildServices(
     selectAccount: (taskId, provider) => homeRouting.accounts.selectForSpawn(taskId, provider),
     recordUsage,
   });
-  const gameNotebook = new GameNotebook({
+  const gameNotebook = homeGameNotebook({
+    db,
     repos,
-    reads: new GameNotebookReads(db),
-    atWork: (repoId) =>
-      tasks.listActive().filter((task) => task.repoId === repoId && task.backlogSince == null),
+    tasks,
     tell: (taskId, facts) => supervisor.steer.programEvent(taskId, { facts }),
     now: ticker.now,
   });
