@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "生成了图片";
 "activityMadePicture" = "生成了图片：%1$@";
 "activityPanelLinesLabel" = "动态条目";
+"activityPanelNothing" = "这里还没有内容。";
 "activitySearchedWebWith" = "用 %2$@ 在网上搜索了“%1$@”";
 "attachCancelled" = "已取消 %1$@";
 "automationDaysEveryDay" = "每天";
@@ -2949,7 +2950,6 @@
 "gameGenreTitle" = "这是哪一类游戏？";
 "gameGenreWhy" = "选最接近的就行。";
 "gameGoOn" = "前往：%1$@";
-"gameGoOnWith" = "继续 %1$@：%2$@";
 "gameHelpersBusy" = "你的帮手正在工作";
 "gameHelpersBusyWhy" = "你可以离开。轮到你时我会叫你。";
 "gameHoursFew" = "1 到 3 小时";
@@ -3018,6 +3018,7 @@
 "gameMemorySuggest" = "建议你以前选过的答案";
 "gameMemoryTitle" = "我为你以后的游戏记住的内容";
 "gameMemoryUnreadable" = "我无法读取为你的游戏记住的内容，所以没有做任何更改。";
+"gameMenu" = "%1$@：更多";
 "gameMine" = "我的游戏";
 "gameMultiplayerNote" = "和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。";
 "gameMyPick" = "我的推荐";
@@ -3164,6 +3165,7 @@
 "gameReleasedSay" = "我的游戏发布了";
 "gameReleasedTitle" = "你的游戏发布了吗？";
 "gameReleasedWhy" = "商店里的最后几步由你自己完成。GM 会指导你，但绝不会替你发布。";
+"gameResume" = "继续 %1$@";
 "gameRetryHint" = "信被吹走了，但花园里的灯也少了一盏。";
 "gameRetryTitle" = "玩家失败时会发生什么？";
 "gameRetryWhy" = "他们为什么会想再试一次？如果你的游戏不会失败，可以跳过。";
@@ -3206,6 +3208,7 @@
 "gameSpeaksPick" = "选择一种";
 "gameSpeaksTitle" = "你的游戏要支持哪些语言？";
 "gameSpeaksWhy" = "可以先从一种开始。我会把所有文字放在同一个地方，以后很容易增加语言。";
+"gameStartAnother" = "再开始一个游戏";
 "gameStartEmpty" = "在这里输入点子，或者按麦克风。";
 "gameStartFailed" = "我无法开始这个游戏。请重试。";
 "gameStartHint" = "一只在夜里送信的飞蛾……";
@@ -6789,6 +6792,8 @@
 "settingsAppearanceSizeDescription" = "放大或缩小文字及其周围的一切。";
 "settingsAppearanceSizeDescriptionKey" = "放大或缩小文字及其周围的一切。%1$@ 调整的是同一个大小。";
 "settingsAppearanceSizeDescriptionKeys" = "放大或缩小文字及其周围的一切。%1$@ 和 %2$@ 调整的是同一个大小。";
+"settingsAppearanceStudioOpen" = "让工作室里的一切保持打开";
+"settingsAppearanceStudioOpenDescription" = "消息框和最近的消息一直在棋盘下方，面板在两侧。关闭后，需要时它们会在右侧打开。";
 "settingsAppearanceTheme" = "主题";
 "settingsAppearanceThemeDark" = "深色";
 "settingsAppearanceThemeFewer" = "显示较少主题";
@@ -8417,6 +8422,7 @@
 "settingsPanelsCollapsed" = "已折叠";
 "settingsPanelsHidden" = "已隐藏";
 "settingsPanelsIntro" = "每个面板在侧栏上的位置，按顺序排列。";
+"settingsPanelsIntroSide" = "这些面板会在工作室右侧打开。不想要的可以关掉。";
 "settingsPanelsKeysMove" = "移动 ·";
 "settingsPanelsKeysOpenOrCollapse" = "展开或折叠 ·";
 "settingsPanelsKeysOtherRail" = "另一侧栏 ·";
@@ -10170,6 +10176,27 @@
 "shellSettingSearchGroup" = "设置";
 "shellSettingSearchHint" = "方向键选择 · Enter 打开 · Escape 返回";
 "shellSettingSearchLabel" = "搜索设置";
+"shellSideChat" = "聊天";
+"shellSideClose" = "关闭面板";
+"shellSideEmpty" = "%1$@里还没有内容。";
+"shellSideGmAnswered" = "已回复你";
+"shellSideGmReading" = "正在读你的消息";
+"shellSideGmWorking" = "正在工作";
+"shellSideGmWriting" = "正在回复";
+"shellSideMore" = "更多";
+"shellSideMoreLabel" = "更多面板";
+"shellSidePanels" = "面板";
+"shellSideShowOne" = "显示一个";
+"shellSideShowTwo" = "显示两个";
+"shellSideStartAsk" = "问个问题";
+"shellSideStartAskDraft" = "我怎样才能";
+"shellSideStartBroken" = "有东西坏了";
+"shellSideStartBrokenDraft" = "这里坏了：";
+"shellSideStartChange" = "改一改";
+"shellSideStartChangeDraft" = "请改一下";
+"shellSideStartIdea" = "我有个新点子";
+"shellSideStartIdeaDraft" = "我的点子：";
+"shellSideTalk" = "和你的 GM 聊聊";
 "shellTopBarBack" = "返回";
 "shellTopBarCloseWindow" = "关闭窗口";
 "shellTopBarMaximize" = "最大化";

@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Criou uma imagem";
 "activityMadePicture" = "Criou uma imagem: %1$@";
 "activityPanelLinesLabel" = "Linhas de atividade";
+"activityPanelNothing" = "Ainda não há nada aqui.";
 "activitySearchedWebWith" = "Pesquisou na web com %2$@: \"%1$@\"";
 "attachCancelled" = "%1$@ cancelado";
 "automationDaysEveryDay" = "Todo dia";
@@ -2949,7 +2950,6 @@
 "gameGenreTitle" = "Que tipo de jogo é?";
 "gameGenreWhy" = "O mais parecido já serve.";
 "gameGoOn" = "Seguir para: %1$@";
-"gameGoOnWith" = "Continuar %1$@: %2$@";
 "gameHelpersBusy" = "Seus ajudantes estão trabalhando";
 "gameHelpersBusyWhy" = "Você pode sair. Eu chamo quando for a sua vez.";
 "gameHoursFew" = "1 a 3 horas";
@@ -3018,6 +3018,7 @@
 "gameMemorySuggest" = "Sugerir o que você já escolheu antes";
 "gameMemoryTitle" = "O que eu lembro para os seus próximos jogos";
 "gameMemoryUnreadable" = "Não consegui ler o que lembro sobre os seus jogos, então não mudei nada.";
+"gameMenu" = "%1$@: mais";
 "gameMine" = "Meus jogos";
 "gameMultiplayerNote" = "Jogar online com outras pessoas é muito mais difícil de construir. No primeiro jogo, comece com uma pessoa só ou em uma única tela.";
 "gameMyPick" = "Minha escolha";
@@ -3164,6 +3165,7 @@
 "gameReleasedSay" = "Meu jogo saiu";
 "gameReleasedTitle" = "Seu jogo já saiu?";
 "gameReleasedWhy" = "Faça você os últimos passos na loja. O GM orienta e nunca publica por você.";
+"gameResume" = "Retomar %1$@";
 "gameRetryHint" = "A carta sai voando, mas agora o jardim tem uma luz a menos.";
 "gameRetryTitle" = "O que acontece quando alguém falha?";
 "gameRetryWhy" = "E por que vai querer tentar de novo? Pule se não dá para perder no seu jogo.";
@@ -3206,6 +3208,7 @@
 "gameSpeaksPick" = "Escolha um";
 "gameSpeaksTitle" = "Que idiomas o seu jogo deve falar?";
 "gameSpeaksWhy" = "Você pode começar com um. Guardo todos os textos em um só lugar, então é fácil adicionar outros idiomas depois.";
+"gameStartAnother" = "Começar outro jogo";
 "gameStartEmpty" = "Digite sua ideia aqui ou aperte o microfone.";
 "gameStartFailed" = "Não consegui começar este jogo. Tente de novo.";
 "gameStartHint" = "Uma mariposa que leva cartas à noite…";
@@ -6789,6 +6792,8 @@
 "settingsAppearanceSizeDescription" = "Aumente ou diminua o texto e tudo ao redor dele.";
 "settingsAppearanceSizeDescriptionKey" = "Aumente ou diminua o texto e tudo ao redor dele. %1$@ muda o mesmo tamanho.";
 "settingsAppearanceSizeDescriptionKeys" = "Aumente ou diminua o texto e tudo ao redor dele. %1$@ e %2$@ mudam o mesmo tamanho.";
+"settingsAppearanceStudioOpen" = "Manter tudo aberto no estúdio";
+"settingsAppearanceStudioOpenDescription" = "A caixa de mensagem e suas últimas mensagens ficam sempre abaixo do tabuleiro, e os painéis dos dois lados. Desativado, eles abrem à direita quando você pede.";
 "settingsAppearanceTheme" = "Tema";
 "settingsAppearanceThemeDark" = "Escuro";
 "settingsAppearanceThemeFewer" = "Mostrar menos temas";
@@ -8417,6 +8422,7 @@
 "settingsPanelsCollapsed" = "Recolhido";
 "settingsPanelsHidden" = "Oculto";
 "settingsPanelsIntro" = "Onde cada painel fica nas suas barras laterais, em ordem.";
+"settingsPanelsIntroSide" = "Estes painéis abrem à direita do seu estúdio. Desative os que você não quer ali.";
 "settingsPanelsKeysMove" = "mover ·";
 "settingsPanelsKeysOpenOrCollapse" = "abrir ou recolher ·";
 "settingsPanelsKeysOtherRail" = "outra barra ·";
@@ -10170,6 +10176,27 @@
 "shellSettingSearchGroup" = "Ajustes";
 "shellSettingSearchHint" = "Setas escolhem · Enter abre · Esc volta";
 "shellSettingSearchLabel" = "Buscar nos Ajustes";
+"shellSideChat" = "Conversa";
+"shellSideClose" = "Fechar painéis";
+"shellSideEmpty" = "Ainda não há nada em %1$@.";
+"shellSideGmAnswered" = "Respondeu a você";
+"shellSideGmReading" = "Lendo sua mensagem";
+"shellSideGmWorking" = "Trabalhando";
+"shellSideGmWriting" = "Respondendo";
+"shellSideMore" = "Mais";
+"shellSideMoreLabel" = "Mais painéis";
+"shellSidePanels" = "Painéis";
+"shellSideShowOne" = "Mostrar um";
+"shellSideShowTwo" = "Mostrar dois";
+"shellSideStartAsk" = "Fazer uma pergunta";
+"shellSideStartAskDraft" = "Como eu faço para";
+"shellSideStartBroken" = "Algo quebrou";
+"shellSideStartBrokenDraft" = "Isto quebrou:";
+"shellSideStartChange" = "Mudar algo";
+"shellSideStartChangeDraft" = "Por favor, mude";
+"shellSideStartIdea" = "Tenho uma ideia nova";
+"shellSideStartIdeaDraft" = "Minha ideia:";
+"shellSideTalk" = "Fale com seu GM";
 "shellTopBarBack" = "Voltar";
 "shellTopBarCloseWindow" = "Fechar a janela";
 "shellTopBarMaximize" = "Maximizar";

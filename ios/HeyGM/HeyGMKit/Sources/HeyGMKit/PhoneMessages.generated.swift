@@ -442,6 +442,7 @@ public enum PhoneMessages {
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
     public static func `activityMadePicture`(`path`: String) -> String { PhoneWords.format("activityMadePicture", [`path`]) }
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
+    public static func `activityPanelNothing`() -> String { PhoneWords.format("activityPanelNothing", []) }
     public static func `activitySearchedWebWith`(`query`: String, `source`: String) -> String { PhoneWords.format("activitySearchedWebWith", [`query`, `source`]) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
     public static func `automationDaysEveryDay`() -> String { PhoneWords.format("automationDaysEveryDay", []) }
@@ -3064,7 +3065,6 @@ public enum PhoneMessages {
     public static func `gameGenreTitle`() -> String { PhoneWords.format("gameGenreTitle", []) }
     public static func `gameGenreWhy`() -> String { PhoneWords.format("gameGenreWhy", []) }
     public static func `gameGoOn`(`step`: String) -> String { PhoneWords.format("gameGoOn", [`step`]) }
-    public static func `gameGoOnWith`(`name`: String, `step`: String) -> String { PhoneWords.format("gameGoOnWith", [`name`, `step`]) }
     public static func `gameHelpersBusy`() -> String { PhoneWords.format("gameHelpersBusy", []) }
     public static func `gameHelpersBusyWhy`() -> String { PhoneWords.format("gameHelpersBusyWhy", []) }
     public static func `gameHoursFew`() -> String { PhoneWords.format("gameHoursFew", []) }
@@ -3133,6 +3133,7 @@ public enum PhoneMessages {
     public static func `gameMemorySuggest`() -> String { PhoneWords.format("gameMemorySuggest", []) }
     public static func `gameMemoryTitle`() -> String { PhoneWords.format("gameMemoryTitle", []) }
     public static func `gameMemoryUnreadable`() -> String { PhoneWords.format("gameMemoryUnreadable", []) }
+    public static func `gameMenu`(`name`: String) -> String { PhoneWords.format("gameMenu", [`name`]) }
     public static func `gameMine`() -> String { PhoneWords.format("gameMine", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
@@ -3279,6 +3280,7 @@ public enum PhoneMessages {
     public static func `gameReleasedSay`() -> String { PhoneWords.format("gameReleasedSay", []) }
     public static func `gameReleasedTitle`() -> String { PhoneWords.format("gameReleasedTitle", []) }
     public static func `gameReleasedWhy`() -> String { PhoneWords.format("gameReleasedWhy", []) }
+    public static func `gameResume`(`name`: String) -> String { PhoneWords.format("gameResume", [`name`]) }
     public static func `gameRetryHint`() -> String { PhoneWords.format("gameRetryHint", []) }
     public static func `gameRetryTitle`() -> String { PhoneWords.format("gameRetryTitle", []) }
     public static func `gameRetryWhy`() -> String { PhoneWords.format("gameRetryWhy", []) }
@@ -3321,6 +3323,7 @@ public enum PhoneMessages {
     public static func `gameSpeaksPick`() -> String { PhoneWords.format("gameSpeaksPick", []) }
     public static func `gameSpeaksTitle`() -> String { PhoneWords.format("gameSpeaksTitle", []) }
     public static func `gameSpeaksWhy`() -> String { PhoneWords.format("gameSpeaksWhy", []) }
+    public static func `gameStartAnother`() -> String { PhoneWords.format("gameStartAnother", []) }
     public static func `gameStartEmpty`() -> String { PhoneWords.format("gameStartEmpty", []) }
     public static func `gameStartFailed`() -> String { PhoneWords.format("gameStartFailed", []) }
     public static func `gameStartHint`() -> String { PhoneWords.format("gameStartHint", []) }
@@ -7045,6 +7048,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceSizeDescription`() -> String { PhoneWords.format("settingsAppearanceSizeDescription", []) }
     public static func `settingsAppearanceSizeDescriptionKey`(`key`: String) -> String { PhoneWords.format("settingsAppearanceSizeDescriptionKey", [`key`]) }
     public static func `settingsAppearanceSizeDescriptionKeys`(`larger`: String, `smaller`: String) -> String { PhoneWords.format("settingsAppearanceSizeDescriptionKeys", [`larger`, `smaller`]) }
+    public static func `settingsAppearanceStudioOpen`() -> String { PhoneWords.format("settingsAppearanceStudioOpen", []) }
+    public static func `settingsAppearanceStudioOpenDescription`() -> String { PhoneWords.format("settingsAppearanceStudioOpenDescription", []) }
     public static func `settingsAppearanceTheme`() -> String { PhoneWords.format("settingsAppearanceTheme", []) }
     public static func `settingsAppearanceThemeAll`(`count`: Int) -> String { PhoneWords.format("settingsAppearanceThemeAll", [`count`]) }
     public static func `settingsAppearanceThemeDark`() -> String { PhoneWords.format("settingsAppearanceThemeDark", []) }
@@ -8709,6 +8714,7 @@ public enum PhoneMessages {
     public static func `settingsPanelsCollapsed`() -> String { PhoneWords.format("settingsPanelsCollapsed", []) }
     public static func `settingsPanelsHidden`() -> String { PhoneWords.format("settingsPanelsHidden", []) }
     public static func `settingsPanelsIntro`() -> String { PhoneWords.format("settingsPanelsIntro", []) }
+    public static func `settingsPanelsIntroSide`() -> String { PhoneWords.format("settingsPanelsIntroSide", []) }
     public static func `settingsPanelsKeysMove`() -> String { PhoneWords.format("settingsPanelsKeysMove", []) }
     public static func `settingsPanelsKeysOpenOrCollapse`() -> String { PhoneWords.format("settingsPanelsKeysOpenOrCollapse", []) }
     public static func `settingsPanelsKeysOtherRail`() -> String { PhoneWords.format("settingsPanelsKeysOtherRail", []) }
@@ -10510,6 +10516,27 @@ public enum PhoneMessages {
     public static func `shellSettingSearchGroup`() -> String { PhoneWords.format("shellSettingSearchGroup", []) }
     public static func `shellSettingSearchHint`() -> String { PhoneWords.format("shellSettingSearchHint", []) }
     public static func `shellSettingSearchLabel`() -> String { PhoneWords.format("shellSettingSearchLabel", []) }
+    public static func `shellSideChat`() -> String { PhoneWords.format("shellSideChat", []) }
+    public static func `shellSideClose`() -> String { PhoneWords.format("shellSideClose", []) }
+    public static func `shellSideEmpty`(`title`: String) -> String { PhoneWords.format("shellSideEmpty", [`title`]) }
+    public static func `shellSideGmAnswered`() -> String { PhoneWords.format("shellSideGmAnswered", []) }
+    public static func `shellSideGmReading`() -> String { PhoneWords.format("shellSideGmReading", []) }
+    public static func `shellSideGmWorking`() -> String { PhoneWords.format("shellSideGmWorking", []) }
+    public static func `shellSideGmWriting`() -> String { PhoneWords.format("shellSideGmWriting", []) }
+    public static func `shellSideMore`() -> String { PhoneWords.format("shellSideMore", []) }
+    public static func `shellSideMoreLabel`() -> String { PhoneWords.format("shellSideMoreLabel", []) }
+    public static func `shellSidePanels`() -> String { PhoneWords.format("shellSidePanels", []) }
+    public static func `shellSideShowOne`() -> String { PhoneWords.format("shellSideShowOne", []) }
+    public static func `shellSideShowTwo`() -> String { PhoneWords.format("shellSideShowTwo", []) }
+    public static func `shellSideStartAsk`() -> String { PhoneWords.format("shellSideStartAsk", []) }
+    public static func `shellSideStartAskDraft`() -> String { PhoneWords.format("shellSideStartAskDraft", []) }
+    public static func `shellSideStartBroken`() -> String { PhoneWords.format("shellSideStartBroken", []) }
+    public static func `shellSideStartBrokenDraft`() -> String { PhoneWords.format("shellSideStartBrokenDraft", []) }
+    public static func `shellSideStartChange`() -> String { PhoneWords.format("shellSideStartChange", []) }
+    public static func `shellSideStartChangeDraft`() -> String { PhoneWords.format("shellSideStartChangeDraft", []) }
+    public static func `shellSideStartIdea`() -> String { PhoneWords.format("shellSideStartIdea", []) }
+    public static func `shellSideStartIdeaDraft`() -> String { PhoneWords.format("shellSideStartIdeaDraft", []) }
+    public static func `shellSideTalk`() -> String { PhoneWords.format("shellSideTalk", []) }
     public static func `shellTopBarBack`() -> String { PhoneWords.format("shellTopBarBack", []) }
     public static func `shellTopBarCloseWindow`() -> String { PhoneWords.format("shellTopBarCloseWindow", []) }
     public static func `shellTopBarMaximize`() -> String { PhoneWords.format("shellTopBarMaximize", []) }
@@ -12143,6 +12170,7 @@ extension PhoneWords {
         "activityMadeAPicture": [],
         "activityMadePicture": ["path"],
         "activityPanelLinesLabel": [],
+        "activityPanelNothing": [],
         "activitySearchedWebWith": ["query", "source"],
         "attachCancelled": ["name"],
         "automationDaysEveryDay": [],
@@ -14765,7 +14793,6 @@ extension PhoneWords {
         "gameGenreTitle": [],
         "gameGenreWhy": [],
         "gameGoOn": ["step"],
-        "gameGoOnWith": ["name", "step"],
         "gameHelpersBusy": [],
         "gameHelpersBusyWhy": [],
         "gameHoursFew": [],
@@ -14834,6 +14861,7 @@ extension PhoneWords {
         "gameMemorySuggest": [],
         "gameMemoryTitle": [],
         "gameMemoryUnreadable": [],
+        "gameMenu": ["name"],
         "gameMine": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],
@@ -14980,6 +15008,7 @@ extension PhoneWords {
         "gameReleasedSay": [],
         "gameReleasedTitle": [],
         "gameReleasedWhy": [],
+        "gameResume": ["name"],
         "gameRetryHint": [],
         "gameRetryTitle": [],
         "gameRetryWhy": [],
@@ -15022,6 +15051,7 @@ extension PhoneWords {
         "gameSpeaksPick": [],
         "gameSpeaksTitle": [],
         "gameSpeaksWhy": [],
+        "gameStartAnother": [],
         "gameStartEmpty": [],
         "gameStartFailed": [],
         "gameStartHint": [],
@@ -18746,6 +18776,8 @@ extension PhoneWords {
         "settingsAppearanceSizeDescription": [],
         "settingsAppearanceSizeDescriptionKey": ["key"],
         "settingsAppearanceSizeDescriptionKeys": ["larger", "smaller"],
+        "settingsAppearanceStudioOpen": [],
+        "settingsAppearanceStudioOpenDescription": [],
         "settingsAppearanceTheme": [],
         "settingsAppearanceThemeAll": ["count"],
         "settingsAppearanceThemeDark": [],
@@ -20410,6 +20442,7 @@ extension PhoneWords {
         "settingsPanelsCollapsed": [],
         "settingsPanelsHidden": [],
         "settingsPanelsIntro": [],
+        "settingsPanelsIntroSide": [],
         "settingsPanelsKeysMove": [],
         "settingsPanelsKeysOpenOrCollapse": [],
         "settingsPanelsKeysOtherRail": [],
@@ -22211,6 +22244,27 @@ extension PhoneWords {
         "shellSettingSearchGroup": [],
         "shellSettingSearchHint": [],
         "shellSettingSearchLabel": [],
+        "shellSideChat": [],
+        "shellSideClose": [],
+        "shellSideEmpty": ["title"],
+        "shellSideGmAnswered": [],
+        "shellSideGmReading": [],
+        "shellSideGmWorking": [],
+        "shellSideGmWriting": [],
+        "shellSideMore": [],
+        "shellSideMoreLabel": [],
+        "shellSidePanels": [],
+        "shellSideShowOne": [],
+        "shellSideShowTwo": [],
+        "shellSideStartAsk": [],
+        "shellSideStartAskDraft": [],
+        "shellSideStartBroken": [],
+        "shellSideStartBrokenDraft": [],
+        "shellSideStartChange": [],
+        "shellSideStartChangeDraft": [],
+        "shellSideStartIdea": [],
+        "shellSideStartIdeaDraft": [],
+        "shellSideTalk": [],
         "shellTopBarBack": [],
         "shellTopBarCloseWindow": [],
         "shellTopBarMaximize": [],

@@ -335,6 +335,7 @@ async function keepListsOpen(page: Page, userDataDir: string): Promise<void> {
     ...layout,
     hiddenPanels: { activity: false, now: false, automation: false, ...layout.hiddenPanels },
     newsAsCards: true as const,
+    keepStudioOpen: true as const,
   };
   const file = join(userDataDir, "firstmate.db");
   if (existsSync(file)) {

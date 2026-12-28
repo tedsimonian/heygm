@@ -99,8 +99,10 @@ export type BoardFrame = {
   asks: boolean;
 };
 
-/** The case finished work is put away in. */
+/** The case finished work is put away in: it comes for the work, and goes again. */
 export type CaseFrame = {
+  /** 0 not there, 1 there. */
+  on: number;
   /** 0 shut, 1 open. */
   lid: number;
   /** How many pieces lie in it, and the last ones, each at its seat. */
@@ -193,6 +195,9 @@ const SINK_MS = 550;
 /** The case's lid takes this long, and stays up this long after the last one went in. */
 const LID_MS = 450;
 const LID_RESTS_MS = 500;
+/** The case comes and goes in this long, and stands shut with its new count for this long before it goes. */
+const CASE_MS = 300;
+const CASE_RESTS_MS = 1100;
 const AWAY_MS = 450;
 /** One click into its slot, one slide to another place or home. */
 const MOVE_MS = 420;
@@ -220,7 +225,8 @@ const LOOSE_AT_MS = 450;
 const LOOSE = 0.55;
 /** How long the table takes to grow or shrink: the design's slow move (--dur-slow). */
 const GROW_MS = 700;
-/** Px round the table: its shadow, and the rim under its front edge. */
+/** Px beside the table for its shadow, and px behind and before it, where the rim under its front edge shows too. */
+const BESIDE = 32;
 const ROUND = 46;
 /** Px over the scene: air for a cartridge in flight and for names. */
 const AIR_ABOVE = 150;
@@ -281,9 +287,10 @@ export class CartridgeTable {
   alone = false;
   /** Changes with the facts a still frame has to be drawn again for. */
   key = "";
-  /** The finished work, the newest first, and whether the person looks into the case. */
+  /** The finished work, the newest first. */
   finished: readonly Finished[] = [];
-  looksIn = false;
+  /** How far the case is there. */
+  private caseOn = 0;
   private lid = 0;
   private putAwayAt = Number.NEGATIVE_INFINITY;
   private readonly held = new Map<string, Cartridge>();
@@ -306,7 +313,7 @@ export class CartridgeTable {
     fade: new Map(),
     lift: 0,
     cartridges: [],
-    case: { lid: 0, count: 0, held: [] },
+    case: { on: 0, lid: 0, count: 0, held: [] },
     boards: [],
     beads: [],
     arrows: [],
@@ -469,12 +476,12 @@ export class CartridgeTable {
     const plans = this.from ? [this.plan, this.from] : [this.plan];
     const peers = this.frame.boards.map(peerOf);
     const reaches = plans.map((plan) => reachOf(plan, peers));
-    const most = (of: (reach: ReturnType<typeof reachOf>) => number) =>
-      Math.ceil(Math.max(...reaches.map(of))) + ROUND;
+    const most = (of: (reach: ReturnType<typeof reachOf>) => number, air: number) =>
+      Math.ceil(Math.max(...reaches.map(of))) + air;
     return {
-      left: this.alone ? 0 : most(({ left }) => left),
-      right: this.alone ? 0 : most(({ right }) => right),
-      half: most(({ up, down }) => (up + down) / 2),
+      left: this.alone ? 0 : most(({ left }) => left, BESIDE),
+      right: this.alone ? 0 : most(({ right }) => right, BESIDE),
+      half: most(({ up, down }) => (up + down) / 2, ROUND),
     };
   }
 
@@ -607,7 +614,7 @@ export class CartridgeTable {
     return (at < 0 ? this.finished.length : this.finished.length - 1 - at) % CASE;
   }
 
-  /** The case: what lies in it, past what is still on its way there, and its lid. */
+  /** The case, which is there only while work is put away in it: what lies in it, past what is still on its way, and its lid. */
   private caseNow(now: number, seconds: number, still: boolean): CaseFrame {
     const coming = [...this.held.values()].some(
       ({ leaving, spot }) =>
@@ -615,14 +622,18 @@ export class CartridgeTable {
         !spot.startsWith("board:") &&
         (spot === "case" || now - leaving.at >= TICK_MS),
     );
-    const open = this.looksIn || (!still && (coming || now - this.putAwayAt < LID_RESTS_MS));
-    const step = still ? 1 : (seconds * 1000) / LID_MS;
-    this.lid = clamp01(this.lid + (open ? step : -step));
+    const since = now - this.putAwayAt;
+    const there = coming || since < LID_RESTS_MS + LID_MS + CASE_RESTS_MS;
+    const toward = (from: number, up: boolean, ms: number) =>
+      still ? 0 : clamp01(from + ((up ? 1 : -1) * seconds * 1000) / ms);
+    this.caseOn = toward(this.caseOn, there, CASE_MS);
+    this.lid = toward(this.lid, coming || since < LID_RESTS_MS, LID_MS);
     const total = this.finished.length;
     const inside = this.finished.flatMap((one, at) =>
       one.id !== null && this.held.has(one.id) ? [] : [{ face: one, at: total - 1 - at }],
     );
     return {
+      on: this.caseOn,
       lid: this.lid,
       count: inside.length,
       held: inside.slice(0, CASE).map(({ face, at }) => ({ face, seat: at % CASE })),

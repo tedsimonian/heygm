@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">画像を作成</string>
     <string name="activityMadePicture">画像を作成：%1$s</string>
     <string name="activityPanelLinesLabel">アクティビティの行</string>
+    <string name="activityPanelNothing">まだ何もありません。</string>
     <string name="activitySearchedWebWith">%2$s でウェブを検索：「%1$s」</string>
     <string name="attachCancelled">%1$s を取り消しました</string>
     <string name="automationDaysEveryDay">毎日</string>
@@ -3282,7 +3283,6 @@
     <string name="gameGenreTitle">どんな種類のゲームですか？</string>
     <string name="gameGenreWhy">いちばん近いもので大丈夫です。</string>
     <string name="gameGoOn">次へ：%1$s</string>
-    <string name="gameGoOnWith">%1$s を続ける：%2$s</string>
     <string name="gameHelpersBusy">ヘルパーが作業中です</string>
     <string name="gameHelpersBusyWhy">離れても大丈夫です。あなたの番になったら呼びます。</string>
     <string name="gameHoursFew">1～3 時間</string>
@@ -3351,6 +3351,7 @@
     <string name="gameMemorySuggest">前に選んだものを提案する</string>
     <string name="gameMemoryTitle">次のゲームのために覚えていること</string>
     <string name="gameMemoryUnreadable">ゲームについて覚えていることを読み取れなかったため、何も変更していません。</string>
+    <string name="gameMenu">%1$s: その他</string>
     <string name="gameMine">マイゲーム</string>
     <string name="gameMultiplayerNote">オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。</string>
     <string name="gameMyPick">おすすめ</string>
@@ -3497,6 +3498,7 @@
     <string name="gameReleasedSay">ゲームを公開した</string>
     <string name="gameReleasedTitle">ゲームは公開されましたか？</string>
     <string name="gameReleasedWhy">ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。</string>
+    <string name="gameResume">%1$s を再開</string>
     <string name="gameRetryHint">手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。</string>
     <string name="gameRetryTitle">失敗すると何が起きますか？</string>
     <string name="gameRetryWhy">そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。</string>
@@ -3539,6 +3541,7 @@
     <string name="gameSpeaksPick">選択</string>
     <string name="gameSpeaksTitle">ゲームをどの言語で遊べるようにしますか？</string>
     <string name="gameSpeaksWhy">1 つから始められます。文章はすべて 1 か所にまとめるので、あとから言語を簡単に増やせます。</string>
+    <string name="gameStartAnother">別のゲームを始める</string>
     <string name="gameStartEmpty">ここにアイデアを書くか、マイクを押してください。</string>
     <string name="gameStartFailed">このゲームを始められませんでした。もう一度お試しください。</string>
     <string name="gameStartHint">夜に手紙を運ぶ蛾…</string>
@@ -7545,6 +7548,8 @@
     <string name="settingsAppearanceSizeDescription">テキストとその周りのすべてを大きくしたり小さくしたりします。</string>
     <string name="settingsAppearanceSizeDescriptionKey">テキストとその周りのすべてを大きくしたり小さくしたりします。%1$s でも同じサイズを変更できます。</string>
     <string name="settingsAppearanceSizeDescriptionKeys">テキストとその周りのすべてを大きくしたり小さくしたりします。%1$s と %2$s でも同じサイズを変更できます。</string>
+    <string name="settingsAppearanceStudioOpen">スタジオですべて開いたままにする</string>
+    <string name="settingsAppearanceStudioOpenDescription">メッセージ欄と最近のメッセージがいつもボードの下に、パネルが両側に表示されます。オフにすると、必要なときに右側に開きます。</string>
     <string name="settingsAppearanceTheme">テーマ</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">%1$s個のテーマをすべて表示</item>
@@ -9281,6 +9286,7 @@
     <string name="settingsPanelsCollapsed">折りたたみ</string>
     <string name="settingsPanelsHidden">非表示</string>
     <string name="settingsPanelsIntro">各パネルがパネル列のどこにあるかを、順番に示します。</string>
+    <string name="settingsPanelsIntroSide">これらのパネルはスタジオの右側に開きます。不要なものはオフにしてください。</string>
     <string name="settingsPanelsKeysMove">移動 ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">開く/折りたたむ ·</string>
     <string name="settingsPanelsKeysOtherRail">反対のパネル列 ·</string>
@@ -11178,6 +11184,27 @@
     <string name="shellSettingSearchGroup">設定</string>
     <string name="shellSettingSearchHint">矢印キーで選択 · Enter で開く · Escape で戻る</string>
     <string name="shellSettingSearchLabel">設定を検索</string>
+    <string name="shellSideChat">チャット</string>
+    <string name="shellSideClose">パネルを閉じる</string>
+    <string name="shellSideEmpty">%1$sにはまだ何もありません。</string>
+    <string name="shellSideGmAnswered">返事が届きました</string>
+    <string name="shellSideGmReading">メッセージを読んでいます</string>
+    <string name="shellSideGmWorking">作業中</string>
+    <string name="shellSideGmWriting">返事を書いています</string>
+    <string name="shellSideMore">その他</string>
+    <string name="shellSideMoreLabel">その他のパネル</string>
+    <string name="shellSidePanels">パネル</string>
+    <string name="shellSideShowOne">1つ表示</string>
+    <string name="shellSideShowTwo">2つ表示</string>
+    <string name="shellSideStartAsk">質問する</string>
+    <string name="shellSideStartAskDraft">質問:</string>
+    <string name="shellSideStartBroken">何かがおかしい</string>
+    <string name="shellSideStartBrokenDraft">おかしいところ:</string>
+    <string name="shellSideStartChange">何かを変える</string>
+    <string name="shellSideStartChangeDraft">変えてほしいところ:</string>
+    <string name="shellSideStartIdea">新しいアイデアがある</string>
+    <string name="shellSideStartIdeaDraft">アイデア:</string>
+    <string name="shellSideTalk">GMと話す</string>
     <string name="shellTopBarBack">戻る</string>
     <string name="shellTopBarCloseWindow">ウインドウを閉じる</string>
     <string name="shellTopBarMaximize">最大化</string>

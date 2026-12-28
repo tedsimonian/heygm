@@ -464,6 +464,7 @@
     <string name="activityMadeAPicture">Bild erstellt</string>
     <string name="activityMadePicture">Bild erstellt: %1$s</string>
     <string name="activityPanelLinesLabel">Aktivitätszeilen</string>
+    <string name="activityPanelNothing">Hier ist noch nichts.</string>
     <string name="activitySearchedWebWith">Mit %2$s im Web nach „%1$s“ gesucht</string>
     <string name="attachCancelled">%1$s abgebrochen</string>
     <string name="automationDaysEveryDay">Jeden Tag</string>
@@ -3392,7 +3393,6 @@
     <string name="gameGenreTitle">Was für ein Spiel ist es?</string>
     <string name="gameGenreWhy">Was am ehesten passt, reicht.</string>
     <string name="gameGoOn">Weiter zu: %1$s</string>
-    <string name="gameGoOnWith">Weiter mit %1$s: %2$s</string>
     <string name="gameHelpersBusy">Deine Helfer arbeiten</string>
     <string name="gameHelpersBusyWhy">Du kannst weggehen. Ich rufe dich, wenn du dran bist.</string>
     <string name="gameHoursFew">1 bis 3 Stunden</string>
@@ -3461,6 +3461,7 @@
     <string name="gameMemorySuggest">Vorschlagen, was du früher gewählt hast</string>
     <string name="gameMemoryTitle">Was ich mir für deine nächsten Spiele merke</string>
     <string name="gameMemoryUnreadable">Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.</string>
+    <string name="gameMenu">%1$s: mehr</string>
     <string name="gameMine">Meine Spiele</string>
     <string name="gameMultiplayerNote">Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.</string>
     <string name="gameMyPick">Mein Tipp</string>
@@ -3607,6 +3608,7 @@
     <string name="gameReleasedSay">Mein Spiel ist draußen</string>
     <string name="gameReleasedTitle">Ist dein Spiel draußen?</string>
     <string name="gameReleasedWhy">Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.</string>
+    <string name="gameResume">%1$s fortsetzen</string>
     <string name="gameRetryHint">Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.</string>
     <string name="gameRetryTitle">Was passiert, wenn man scheitert?</string>
     <string name="gameRetryWhy">Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.</string>
@@ -3649,6 +3651,7 @@
     <string name="gameSpeaksPick">Auswählen</string>
     <string name="gameSpeaksTitle">Welche Sprachen soll dein Spiel sprechen?</string>
     <string name="gameSpeaksWhy">Du kannst mit einer anfangen. Ich halte alle Texte an einem Ort, so kommen weitere Sprachen später leicht dazu.</string>
+    <string name="gameStartAnother">Ein weiteres Spiel starten</string>
     <string name="gameStartEmpty">Schreib deine Idee hierher oder drück auf das Mikrofon.</string>
     <string name="gameStartFailed">Ich konnte dieses Spiel nicht starten. Bitte versuch es noch einmal.</string>
     <string name="gameStartHint">Eine Motte, die nachts Briefe austrägt …</string>
@@ -7796,6 +7799,8 @@
     <string name="settingsAppearanceSizeDescription">Text und alles drumherum größer oder kleiner machen.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Text und alles drumherum größer oder kleiner machen. %1$s ändert dieselbe Größe.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Text und alles drumherum größer oder kleiner machen. %1$s und %2$s ändern dieselbe Größe.</string>
+    <string name="settingsAppearanceStudioOpen">Im Studio alles offen lassen</string>
+    <string name="settingsAppearanceStudioOpenDescription">Das Nachrichtenfeld und deine letzten Nachrichten stehen immer unter dem Brett, Panels auf beiden Seiten. Ausgeschaltet öffnen sie sich rechts, wenn du sie brauchst.</string>
     <string name="settingsAppearanceTheme">Design</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">%1$s Design zeigen</item>
@@ -9568,6 +9573,7 @@
     <string name="settingsPanelsCollapsed">Eingeklappt</string>
     <string name="settingsPanelsHidden">Ausgeblendet</string>
     <string name="settingsPanelsIntro">Wo jedes Panel auf deinen Leisten sitzt, der Reihe nach.</string>
+    <string name="settingsPanelsIntroSide">Diese Panels öffnen sich rechts in deinem Studio. Schalte aus, was du dort nicht willst.</string>
     <string name="settingsPanelsKeysMove">verschieben ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">aufklappen oder einklappen ·</string>
     <string name="settingsPanelsKeysOtherRail">andere Leiste ·</string>
@@ -11513,6 +11519,27 @@
     <string name="shellSettingSearchGroup">Einstellungen</string>
     <string name="shellSettingSearchHint">Pfeiltasten wählen · Enter öffnet · Esc geht zurück</string>
     <string name="shellSettingSearchLabel">Einstellungen suchen</string>
+    <string name="shellSideChat">Chat</string>
+    <string name="shellSideClose">Panels schließen</string>
+    <string name="shellSideEmpty">Noch nichts in %1$s.</string>
+    <string name="shellSideGmAnswered">Hat dir geantwortet</string>
+    <string name="shellSideGmReading">Liest deine Nachricht</string>
+    <string name="shellSideGmWorking">Arbeitet</string>
+    <string name="shellSideGmWriting">Schreibt zurück</string>
+    <string name="shellSideMore">Mehr</string>
+    <string name="shellSideMoreLabel">Weitere Panels</string>
+    <string name="shellSidePanels">Panels</string>
+    <string name="shellSideShowOne">Eins zeigen</string>
+    <string name="shellSideShowTwo">Zwei zeigen</string>
+    <string name="shellSideStartAsk">Eine Frage stellen</string>
+    <string name="shellSideStartAskDraft">Wie kann ich</string>
+    <string name="shellSideStartBroken">Etwas ist kaputt</string>
+    <string name="shellSideStartBrokenDraft">Das ist kaputt:</string>
+    <string name="shellSideStartChange">Etwas ändern</string>
+    <string name="shellSideStartChangeDraft">Bitte ändere</string>
+    <string name="shellSideStartIdea">Ich habe eine neue Idee</string>
+    <string name="shellSideStartIdeaDraft">Meine Idee:</string>
+    <string name="shellSideTalk">Mit deinem GM sprechen</string>
     <string name="shellTopBarBack">Zurück</string>
     <string name="shellTopBarCloseWindow">Fenster schließen</string>
     <string name="shellTopBarMaximize">Maximieren</string>

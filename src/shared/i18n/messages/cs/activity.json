@@ -2,5 +2,6 @@
   "activityMadeAPicture": "Vytvořil obrázek",
   "activityMadePicture": "Vytvořil obrázek: {path}",
   "activityPanelLinesLabel": "Řádky aktivity",
+  "activityPanelNothing": "Zatím tu nic není.",
   "activitySearchedWebWith": "Hledal na webu „{query}“ pomocí služby {source}"
 }

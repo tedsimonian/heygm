@@ -266,11 +266,9 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(row.getByRole("button", { name: /Moth Post Office/ }).first()).toBeVisible();
       await expect(row.locator("[data-game-play]")).toBeVisible();
       await picture(again, "18-home-go-on");
-      await row
-        .getByRole("button", {
-          name: m.gameGoOnWith({ name: "Moth Post Office", step: "New Game+" }),
-        })
-        .click();
+      const resume = row.getByRole("button", { name: m.gameResume({ name: "Moth Post Office" }) });
+      await expect(resume.locator("[data-game-step-badge]")).toHaveText("New Game+");
+      await resume.click();
       await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
       await again.keyboard.press("Escape");
       await expect(again.locator("[data-game-path]")).toBeHidden();
