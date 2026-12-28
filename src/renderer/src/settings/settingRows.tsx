@@ -92,8 +92,7 @@ export function SettingRow({
   );
   const named = <SwitchNameContext value={title}>{control}</SwitchNameContext>;
   return (
-    // Its fill, hairline and corners live in settingsScreen.css, so the
-    // see-through window can join neighboring rows into one box.
+    // Its fill, hairline and corners live in settingsScreen.css.
     <div
       data-setting={id}
       data-setting-row=""

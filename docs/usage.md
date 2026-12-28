@@ -277,7 +277,7 @@ It shows whether tasks in a project take more work than before, as complexity or
   Median now is the window ending now, At the start the period's first window with a median, and Change the one against the other as a whole percent.
 - **Filters.**
   Projects and Kinds pick from the projects and kinds the period's tasks name, most tasks first; no box ticked is All.
-  Each opens a solid menu under its row, even on the see-through window, and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
+  Each opens a solid menu under its row and only one is open at a time: a press anywhere outside it, or focus moving past it, closes it.
   They start at All on every opening of the tab and stay through a new period, work or unit.
 - The section shows when the work is all or task work, since the first mate and other work have no finished tasks.
 - The medians are `costSeries` in `src/shared/usage.ts`, pure math over the read; Values gives each local day's window, today ending now.
@@ -609,7 +609,12 @@ Tab reaches See more under the recent tasks, past their keys; Enter or Space add
   With the window's clock in December, the top bar shows Wrapped 2027, Enter on it opens Wrapped, Escape comes back to it as an icon that stays one after a reload, Usage's header holds the Wrapped button and the milestone strip none, a card's Open Wrapped opens the view, and with the clock in November the door is gone; a home with nothing finished shows no door in December.
   `tests/e2e/usage.ts` holds its hooks and the seeded ledgers.
   Over a seeded record, Ways to spend less opens a task's tools, Tools and skills narrows to a project, a recent task shows its own, and Ask the GM starts a message, all by keys.
-- `tests/browser/usage-cost-filters.test.tsx`: over the same five seeded weeks, Cost per task's Projects and Kinds menus close on a press outside, on opening the other and on Tab past the last choice, stay open for a choice ticked inside, and paint solid where the see-through window gives the section's boxes 55% fills.
+- `tests/browser/usage-cost-filters.test.tsx`:
+  over the same five seeded weeks,
+  Cost per task's Projects and Kinds menus close on a press outside,
+  on opening the other and on Tab past the last choice,
+  stay open for a choice ticked inside,
+  and paint solid.
 
 ## Historical context-shortening records
 

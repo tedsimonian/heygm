@@ -228,12 +228,11 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
 - **Backgrounds:** the window is opaque on every desktop, the body painting `--bg-0` once; the app paints no other window-sized surface, no imagery, no gradients except a barely-there radial glow behind the first mate (`--accent-glow` at low opacity, lifted by `--halo-boost`).
   No textures, no patterns.
   Panels stay chromeless on it and the voice input's shell is its hairline alone; cards paint solid `--bg-2` without blur; only modal overlays keep their own blur.
-  While Settings shows, the same one tint rises to at least 65%, and a stronger wash is kept (`components/core/SettingsTabs.prompt.md`, "On the see-through window").
 - **Borders & cards:** 1px hairlines `--line-1`.
   Cards, stack peeks and card/thread pairs are solid `--bg-2`, with no backdrop blur, `--line-1` borders and the unchanged highlight/drop shadow.
   Legacy `--acrylic-*` names remain as material aliases.
   Frames stay transparent and the picture viewer is unchanged.
-  On the see-through window, Settings' boxes fill with `--bg-1` or `--bg-2` at 55% and each section's rows join into one box parted by hairlines; opaque windows keep solid `--bg-1` boxes, one per row (`components/core/SettingsTabs.prompt.md`).
+  Settings' boxes are solid `--bg-1`, one per row (`components/core/SettingsTabs.prompt.md`).
   No colored left-border accents.
 - **Radii:** 6 / 10 / 16 / pill.
   The voice input is a pill at one line; taller, it keeps `--prompt-radius` (half its one-line height), never a larger one.
