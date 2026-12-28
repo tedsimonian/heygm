@@ -2685,6 +2685,7 @@
 "gameDraftPolish" = "Help me polish my game %2$@: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in %1$@ first, then show me the list before you change anything.";
 "gameDraftRelease" = "Take me through releasing my game %2$@, one store at a time: what to prepare, which buttons I press, and how to check that it worked. I publish it myself. Read the pages in %1$@ first.";
 "gameDraftSafe" = "Get my game %2$@ ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in %1$@ first, then show me the plan before you build.";
+"gameDraftTalk" = "I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. %1$@";
 "gameDraftUpdate" = "Help me make an update of my game %2$@: check that old saves still open, keep the old version to go back to, and write the patch notes. Read the pages in %1$@ first, then show me the plan. I publish it myself.";
 "gameEngineAlso" = "Also a strong match:";
 "gameEngineChoose" = "Pick";
@@ -2794,6 +2795,7 @@
 "gameIdea8" = "You are a ghost who can only move things while nobody is looking.";
 "gameIdea9" = "You cross a desert in a giant walking house, and every part you fix slows another.";
 "gameIdeaChange" = "You can change every word of it.";
+"gameIdeaKept" = "First, connect your AI. Your idea is kept.";
 "gameIdeaName1" = "Moth Mail";
 "gameIdeaName2" = "Above the Flood";
 "gameIdeaName3" = "One Candle";

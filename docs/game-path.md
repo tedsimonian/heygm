@@ -22,7 +22,8 @@ It stands on Home until there is a game (`docs/first-launch.md`, "The first game
   and starts the first helper (`startFromIdea`).
   The name changes on the Idea page.
   With an empty box it says what to do and starts nothing.
-- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM.
+- Enter asks first, because the same box is where a person would talk: yes makes the game, and **No, just talk** sends the words to the GM, with a line that says no game is wanted yet.
+- While no AI can answer, everything here that would start work opens the page to connect one (`docs/first-launch.md`), which says that the idea is kept.
 - **Start from an existing game** reads the chosen folder and says what it found before anything is added (`inf:game:look`, `lookAtGame`).
   The person says how far the game is, and it opens at that step; the steps before it are kept as `said`, since the app has not seen them.
   A game on the web asks for its address on the same sheet, copies it to this computer (`fetchExisting`), and then says what it found in the same way.
