@@ -533,7 +533,12 @@ export function StackedCard({
     chatOpens !== undefined ? (
       <ChatButton key="chat" cardId={card.id} onOpen={chatOpens} />
     ) : reply !== undefined || choicesIn ? (
-      <ChatButton key="chat" cardId={card.id} collect={collect} />
+      <ChatButton
+        key="chat"
+        cardId={card.id}
+        collect={collect}
+        besideChoices={card.actions.length > 0}
+      />
     ) : null;
   // Under the thread's narrow field or in a group wider than the card's own
   // row, the default keeps Chat beside it on the last line (withFooterEnd).

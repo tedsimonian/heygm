@@ -1,5 +1,11 @@
 import { type SentFile, sentFilesOf, sentPicturesOf, shownLineText } from "@shared/attachments";
-import { cardActionSchema, cardAuthorSchema, cardPresentation } from "@shared/cards";
+import {
+  type CardAnswer,
+  cardActionSchema,
+  cardAnswersSchema,
+  cardAuthorSchema,
+  cardPresentation,
+} from "@shared/cards";
 import {
   CONVERSATION_PAGE_DEFAULT,
   type ConversationAnswer,
@@ -351,16 +357,31 @@ function pressedByVoice(payload: string): boolean {
   }
 }
 
-/** The button's words, from an action the card declared. */
+/**
+ * What the captain picked on the card's own questions, then the button's
+ * words: a button such as Send my answer names no pick. The button comes from
+ * an action the card declared.
+ */
 function labelOf(payload: string): string | undefined {
   try {
-    const parsed = JSON.parse(payload) as { recognized?: unknown; label?: unknown };
-    if (parsed.recognized !== true) return undefined;
-    return typeof parsed.label === "string" ? parsed.label : undefined;
+    const parsed = JSON.parse(payload) as {
+      recognized?: unknown;
+      label?: unknown;
+      answers?: unknown;
+    };
+    if (parsed.recognized !== true || typeof parsed.label !== "string") return undefined;
+    const answers = cardAnswersSchema.safeParse(parsed.answers);
+    return [...(answers.success ? picksOf(answers.data) : []), parsed.label].join(" · ");
   } catch {
     return undefined;
   }
 }
+
+/** The options they picked, by the words beside them, and what they wrote; a question they skipped adds nothing. */
+const picksOf = (answers: readonly CardAnswer[]): string[] =>
+  answers.flatMap(({ labels, written, skipped, json }) =>
+    skipped || json ? [] : [...(labels ?? []), written ?? ""].filter((words) => words !== ""),
+  );
 
 function answerOf(db: AppDatabase, cardId: string, line: number): ConversationAnswer | null {
   const row = prepared(db, ANSWER).get(cardId, line, line) as ConversationAnswer | undefined;
