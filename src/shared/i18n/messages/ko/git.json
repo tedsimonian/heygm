@@ -1,0 +1,15 @@
+{
+  "gitSetupAside": "다른 일을 해도 돼요. 끝나면 HeyGM이 열려요.",
+  "gitSetupClose": "HeyGM 닫기",
+  "gitSetupFailed": "Git이 설치되지 않았어요. 다시 시도하세요.",
+  "gitSetupFailedDownload": "Git이 설치되지 않았어요. 인터넷을 확인한 후 다시 시도하세요.",
+  "gitSetupInstall": "Git 설치",
+  "gitSetupNeedsPc": "HeyGM에는 Git for Windows가 필요해요. 이 PC에 설치한 후 HeyGM을 다시 시작하세요.",
+  "gitSetupOpens": "이제 HeyGM이 열려요.",
+  "gitSetupReady": "Git 준비 완료",
+  "gitSetupRunning": "Git 설치 중",
+  "gitSetupTitle": "HeyGM에는 Git이 필요해요",
+  "gitSetupUnsafe": "올바른 파일이 아니었어요",
+  "gitSetupUnsafeWhy": "Git을 만든 곳에서 서명한 파일이 아니어서 HeyGM이 열지 않았어요. 다시 시도하세요.",
+  "gitSetupWhy": "Git은 게임의 모든 버전을 보관하므로 언제든 되돌아갈 수 있어요."
+}

@@ -110,7 +110,7 @@ function mountGroup(actions: AccountActions, providers: ProviderView[] = PROVIDE
         busyProviderId={null}
         busyAccountId={busyAccountId}
         actions={actions}
-        foot={{ providers }}
+        foot={{ providers, setup: {} }}
       />,
     );
   draw([]);

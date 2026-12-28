@@ -91,7 +91,7 @@ export const nearbyMacsWords = {
   /** While nothing answered yet. */
   looking: `Looking for ${COMPUTER.many} on this network with Remote Login on…`,
   /** The same on a Linux home, which also hears a Linux computer's SSH server (Avahi). */
-  lookingSsh: `Looking for ${COMPUTER.many} on this network that announce SSH…`,
+  lookingSsh: `Looking for ${COMPUTER.many} on this network…`,
   onList: "on your list",
   notAllowed: [
     `macOS has not let HeyGM look for ${COMPUTER.many} on this network.`,

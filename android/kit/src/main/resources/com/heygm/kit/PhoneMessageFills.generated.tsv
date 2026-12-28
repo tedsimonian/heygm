@@ -1,3 +1,4 @@
+accountsAddAi		
 accountsAntigravityBusy		
 accountsAntigravityEnded		
 accountsAntigravityInstallFirst		
@@ -386,6 +387,9 @@ accountsInstallClaude
 accountsInstallCodex		
 accountsInstallFailed		
 accountsInstalling		
+accountsListAnother		
+accountsListInstalls	client	
+accountsListTitle		
 accountsLocalNetworkOn	computer	
 accountsMacPromptFailed	computer	
 accountsOpenScreenSharing		
@@ -413,15 +417,20 @@ accountsSavedResetUsed	account,count	count
 accountsSavedResetUsedAuto	account,count	count
 accountsSavedResetUsedAutoChecking	account	
 accountsSavedResetUsedChecking	account	
-accountsSetupDownloading	client	
+accountsSetupDownloading		
 accountsSetupFailed	client	
 accountsSetupFailedDownload	client	
-accountsSetupFailedTime	client	
-accountsSetupInstalling	client	
+accountsSetupInstalled		
+accountsSetupInstalling		
+accountsSetupNoticeReady	client	
 accountsSetupReady	client	
-accountsSetupReadyClaude	client	
-accountsSetupWorking	client	
+accountsSetupSignIn		
+accountsSetupStopped		
+accountsSetupStoppedDownload		
+accountsSetupStoppedTime		
+accountsSetupTitle	client	
 accountsSignInNoAnswer	name	
+accountsSignInTo	provider	
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	
 activityMadeAPicture		
@@ -2082,6 +2091,7 @@ devicesHomeUnreachable	computer,port
 devicesHomeUnreachableWay		
 devicesHomeWaitsLogin	computer	
 devicesJoinAddressChip		
+devicesJoinAddressChipSub		
 devicesJoinAddressSub	mustBeOn	
 devicesJoinCancel		
 devicesJoinConfirmStays	address	
@@ -3195,6 +3205,19 @@ gameWorkVisual
 gameWorkWhy		
 gameWorkYou		
 gameYouPublish		
+gitSetupAside		
+gitSetupClose		
+gitSetupFailed		
+gitSetupFailedDownload		
+gitSetupInstall		
+gitSetupNeedsPc		
+gitSetupOpens		
+gitSetupReady		
+gitSetupRunning		
+gitSetupTitle		
+gitSetupUnsafe		
+gitSetupUnsafeWhy		
+gitSetupWhy		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	
@@ -10208,6 +10231,8 @@ shellFindWork
 shellFinishedClear		
 shellFinishedEmpty		
 shellFinishedTitle		
+shellGateAnotherAi		
+shellGateAnotherComputer		
 shellGateBack		
 shellGateChoiceAnother		
 shellGateChoiceAnotherSub		
@@ -10215,6 +10240,7 @@ shellGateChoiceHere
 shellGateChoiceHereSub		
 shellGateChoiceRunning		
 shellGateChoiceRunningSub		
+shellGateChooseAi		
 shellGateCommandsHead		
 shellGateCommandsInstall		
 shellGateCommandsLink		
@@ -10222,15 +10248,19 @@ shellGateCommandsMac	path
 shellGateCommandsPaste		
 shellGateCommandsStart		
 shellGateConnecting	name	
+shellGateFoundClient	client	
 shellGateFreshCheckAction		
 shellGateFreshCheckLine	count,label	count
 shellGateFreshCheckPending		
 shellGateFreshCheckTitle	label	
 shellGateHomeTitle		
+shellGateInstallAside		
 shellGateIntro		
+shellGateLastStep	provider	
 shellGateMoveLater		
 shellGateRecoveryTitle		
 shellGateRunLine	computer	
+shellGateSetUp	provider	
 shellGateStaysOn		
 shellGateStillNeeds		
 shellGateTitle		
@@ -10305,10 +10335,24 @@ shellTranscribeFailed
 shellTranscribeGraphicsMemory		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
+shellUpdateBack		
+shellUpdateChipNew		
+shellUpdateChipPercent	percent	
+shellUpdateChipReady		
+shellUpdateChipRunning		
+shellUpdateChipStopped		
+shellUpdateGettingLead		
 shellUpdateInstall		
 shellUpdateInstalled	version	
+shellUpdateLead		
+shellUpdateNotNow		
 shellUpdateSource	branch	
 shellUpdateStable		
+shellUpdateTitleGetting		
+shellUpdateTitleInstalling		
+shellUpdateTitleNew		
+shellUpdateTitleReady		
+shellUpdateTitleStopped		
 shellVisualBackToCursor		
 shellVisualEnds		
 shellVisualLabel		
