@@ -824,9 +824,38 @@ export function openCrewModels(): void {
     );
 }
 
-/** Usage's Set a cost limit: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
+/** Usage's Set a cost limit and a game's Change this amount: its switch in Settings → AI and spending, which waits, disabled, for the saved limit. */
 export function openCostLimit(): void {
-  openSettingsAt("ai", '[data-setting="cost-limit"] [role="switch"]:enabled');
+  openSettingsAt(
+    "ai",
+    '[data-setting="cost-limit"] [role="switch"]:enabled',
+    (found) => {
+      focusWithRing(found);
+      keepInMiddle(found);
+    },
+  );
+}
+
+/** How long a settings section may still load the rows above a place it was opened at. */
+const SECTION_LOADS_MS = 3000;
+
+/** Holds a row in the middle while the rows above it load and grow, until the person does anything. */
+function keepInMiddle(found: HTMLElement): void {
+  const row = found.closest("[data-setting]") ?? found;
+  const middle = () => row.scrollIntoView({ block: "center" });
+  middle();
+  const section = found.closest("[data-settings-section]");
+  if (!section) return;
+  const grows = new ResizeObserver(middle);
+  grows.observe(section);
+  const acts = ["wheel", "pointerdown", "keydown"] as const;
+  const stop = () => {
+    grows.disconnect();
+    clearTimeout(timer);
+    for (const act of acts) window.removeEventListener(act, stop, true);
+  };
+  const timer = setTimeout(stop, SECTION_LOADS_MS);
+  for (const act of acts) window.addEventListener(act, stop, true);
 }
 
 /**

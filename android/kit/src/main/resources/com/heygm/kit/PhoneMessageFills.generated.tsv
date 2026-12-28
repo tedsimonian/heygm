@@ -2976,6 +2976,11 @@ gameComfortTitle
 gameComfortWhy		
 gameConsoleNote		
 gameContinue		
+gameCostChange		
+gameCostFirst	high,low	
+gameCostLimit	limit	
+gameCostNoLimit		
+gameCostUses		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -3003,6 +3008,15 @@ gameDemoSave
 gameDemoSaved		
 gameDemoTitle		
 gameDemoWhy		
+gameDiaryBack		
+gameDiaryBuilding		
+gameDiaryMinute	count	
+gameDiaryMore		
+gameDiaryNow		
+gameDiaryOlder		
+gameDiaryPlayNote		
+gameDiaryRuns		
+gameDiaryWait		
 gameDoneMissing		
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
@@ -3800,12 +3814,14 @@ integrationsXSetupStepPage
 integrationsXSetupTitle		
 integrationsXSetupTraining		
 integrationsXSetupWhichApp		
+jobAdded		
 jobSeePage		
 jobStepEmpty		
 jobStepLook		
 jobStepNow		
 jobStepStart		
 jobStepWork		
+jobStepWorking		
 jobTell		
 jobTellNamed	helper	
 keptChecks		

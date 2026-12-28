@@ -114327,6 +114327,184 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Continue`;
   }
+  function gameCostChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير هذا المبلغ`;
+      case "cs":
+        return `Změnit tuto částku`;
+      case "de":
+        return `Betrag ändern`;
+      case "es":
+        return `Cambiar esta cantidad`;
+      case "fr":
+        return `Changer ce montant`;
+      case "ja":
+        return `この金額を変える`;
+      case "ko":
+        return `이 금액 바꾸기`;
+      case "pl":
+        return `Zmień tę kwotę`;
+      case "pt-BR":
+        return `Mudar este valor`;
+      case "ru":
+        return `Изменить сумму`;
+      case "vi":
+        return `Đổi số tiền này`;
+      case "zh-Hans":
+        return `更改这个金额`;
+      case "zh-Hant":
+        return `更改這個金額`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥîš áɱöûñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Change this amount‬`;
+    }
+    return `Change this amount`;
+  }
+  function gameCostFirst(input2) {
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في اختباراتنا، استهلكت نسخة أولى صغيرة نحو ${low} إلى ${high}. واللعبة الأكبر تستهلك أكثر.`;
+      case "cs":
+        return `V našich testech malá první verze spotřebovala asi ${low} až ${high}. Větší hra spotřebuje víc.`;
+      case "de":
+        return `In unseren Tests hat eine kleine erste Version etwa ${low} bis ${high} verbraucht. Ein größeres Spiel braucht mehr.`;
+      case "es":
+        return `En nuestras pruebas, una primera versión pequeña usó entre ${low} y ${high}, más o menos. Un juego más grande usa más.`;
+      case "fr":
+        return `Dans nos tests, une petite première version a coûté environ ${low} à ${high}. Un jeu plus grand coûte plus.`;
+      case "ja":
+        return `私たちのテストでは、小さな最初のバージョンで約 ${low}～${high} かかりました。大きなゲームはもっとかかります。`;
+      case "ko":
+        return `우리 테스트에서 작은 첫 버전에는 약 ${low}~${high}가 들었어요. 큰 게임은 더 들어요.`;
+      case "pl":
+        return `W naszych testach mała pierwsza wersja zużyła około ${low} do ${high}. Większa gra zużywa więcej.`;
+      case "pt-BR":
+        return `Nos nossos testes, uma primeira versão pequena usou cerca de ${low} a ${high}. Um jogo maior usa mais.`;
+      case "ru":
+        return `В наших проверках маленькая первая версия потратила примерно от ${low} до ${high}. Большая игра тратит больше.`;
+      case "vi":
+        return `Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng ${low} đến ${high}. Trò chơi lớn hơn dùng nhiều hơn.`;
+      case "zh-Hans":
+        return `在我们的测试中，一个小的初版大约用了 ${low} 到 ${high}。更大的游戏会用得更多。`;
+      case "zh-Hant":
+        return `在我們的測試中，一個小的初版大約用了 ${low} 到 ${high}。更大的遊戲會用得更多。`;
+      case "en-XA":
+        return `[Îñ öûŕ ţéšţš, á šɱáļļ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${low} ţö ${high}. Å ƀîĝĝéŕ ĝáɱé ûšéš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮In our tests, a small first version used about ‬${low}‮ to ‬${high}‮. A bigger game uses more.‬`;
+    }
+    return `In our tests, a small first version used about ${low} to ${high}. A bigger game uses more.`;
+  }
+  function gameCostLimit(input2) {
+    const limit = input2.limit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أتوقف وأسألك عند نحو ${limit}.`;
+      case "cs":
+        return `Asi při ${limit} se zastavím a zeptám se tě.`;
+      case "de":
+        return `Bei etwa ${limit} halte ich an und frage dich.`;
+      case "es":
+        return `Me detengo y te pregunto al llegar a unos ${limit}.`;
+      case "fr":
+        return `Je m’arrête et je te demande à environ ${limit}.`;
+      case "ja":
+        return `約 ${limit} になったら止まって、あなたに聞きます。`;
+      case "ko":
+        return `약 ${limit}가 되면 멈추고 물어볼게요.`;
+      case "pl":
+        return `Przy około ${limit} zatrzymam się i zapytam cię.`;
+      case "pt-BR":
+        return `Eu paro e pergunto a você em cerca de ${limit}.`;
+      case "ru":
+        return `Примерно на ${limit} я остановлюсь и спрошу вас.`;
+      case "vi":
+        return `Đến khoảng ${limit}, tôi dừng lại và hỏi bạn.`;
+      case "zh-Hans":
+        return `花到大约 ${limit} 时，我会停下来问你。`;
+      case "zh-Hant":
+        return `花到大約 ${limit} 時，我會停下來問你。`;
+      case "en-XA":
+        return `[Î šţöþ áñð ášķ ýöû áţ áƀöûţ ${limit}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I stop and ask you at about ‬${limit}‮.‬`;
+    }
+    return `I stop and ask you at about ${limit}.`;
+  }
+  function gameCostNoLimit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حد التكلفة متوقف، لذلك لن أتوقف لأسألك.`;
+      case "cs":
+        return `Limit nákladů je vypnutý, takže se nezastavím, abych se zeptal.`;
+      case "de":
+        return `Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.`;
+      case "es":
+        return `El límite de costo está desactivado, así que no me detengo a preguntar.`;
+      case "fr":
+        return `La limite de coût est désactivée : je ne m’arrête pas pour demander.`;
+      case "ja":
+        return `費用の上限がオフなので、止まって聞くことはありません。`;
+      case "ko":
+        return `비용 한도가 꺼져 있어서 멈추고 묻지 않아요.`;
+      case "pl":
+        return `Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.`;
+      case "pt-BR":
+        return `O limite de custo está desligado, então eu não paro para perguntar.`;
+      case "ru":
+        return `Предел расходов выключен, поэтому я не остановлюсь, чтобы спросить.`;
+      case "vi":
+        return `Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.`;
+      case "zh-Hans":
+        return `花费上限已关闭，所以我不会停下来问你。`;
+      case "zh-Hant":
+        return `花費上限已關閉，所以我不會停下來問你。`;
+      case "en-XA":
+        return `[Ţĥé çöšţ ļîɱîţ îš öƒƒ, šö Î ðö ñöţ šţöþ ţö ášķ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The cost limit is off, so I do not stop to ask.‬`;
+    }
+    return `The cost limit is off, so I do not stop to ask.`;
+  }
+  function gameCostUses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم هذا حساب الذكاء الاصطناعي الذي ربطته.`;
+      case "cs":
+        return `Použije se účet AI, který máš připojený.`;
+      case "de":
+        return `Das nutzt das KI-Konto, das du verbunden hast.`;
+      case "es":
+        return `Esto usa la cuenta de IA que conectaste.`;
+      case "fr":
+        return `Cela utilise le compte d’IA que tu as connecté.`;
+      case "ja":
+        return `つないだ AI アカウントを使います。`;
+      case "ko":
+        return `연결한 AI 계정을 사용해요.`;
+      case "pl":
+        return `To korzysta z podłączonego przez ciebie konta AI.`;
+      case "pt-BR":
+        return `Isto usa a conta de IA que você conectou.`;
+      case "ru":
+        return `Для этого используется подключённый вами аккаунт ИИ.`;
+      case "vi":
+        return `Việc này dùng tài khoản AI bạn đã kết nối.`;
+      case "zh-Hans":
+        return `这会使用你连接的 AI 账号。`;
+      case "zh-Hant":
+        return `這會使用你連接的 AI 帳號。`;
+      case "en-XA":
+        return `[Ţĥîš ûšéš ţĥé ÅÎ áççöûñţ ýöû çöññéçţéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This uses the AI account you connected.‬`;
+    }
+    return `This uses the AI account you connected.`;
+  }
   function gameDecisionBecause(input2) {
     const why = input2.why;
     switch (currentLanguage()) {
@@ -115274,6 +115452,322 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show what you built to people who have never seen it, and watch them play.‬`;
     }
     return `Show what you built to people who have never seen it, and watch them play.`;
+  }
+  function gameDiaryBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى الاستوديو`;
+      case "cs":
+        return `Zpět do studia`;
+      case "de":
+        return `Zurück ins Studio`;
+      case "es":
+        return `Volver al estudio`;
+      case "fr":
+        return `Retour au studio`;
+      case "ja":
+        return `スタジオに戻る`;
+      case "ko":
+        return `스튜디오로 돌아가기`;
+      case "pl":
+        return `Wróć do studia`;
+      case "pt-BR":
+        return `Voltar ao estúdio`;
+      case "ru":
+        return `Назад в студию`;
+      case "vi":
+        return `Quay lại studio`;
+      case "zh-Hans":
+        return `回到工作室`;
+      case "zh-Hant":
+        return `回到工作室`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ţĥé šţûðîö ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to the studio‬`;
+    }
+    return `Back to the studio`;
+  }
+  function gameDiaryBuilding() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري بناء لعبتك`;
+      case "cs":
+        return `Vaše hra se staví`;
+      case "de":
+        return `Dein Spiel entsteht`;
+      case "es":
+        return `Creando tu juego`;
+      case "fr":
+        return `Votre jeu se construit`;
+      case "ja":
+        return `ゲームを作っています`;
+      case "ko":
+        return `게임을 만들고 있어요`;
+      case "pl":
+        return `Twoja gra powstaje`;
+      case "pt-BR":
+        return `Criando seu jogo`;
+      case "ru":
+        return `Ваша игра создаётся`;
+      case "vi":
+        return `Đang làm trò chơi của bạn`;
+      case "zh-Hans":
+        return `正在制作你的游戏`;
+      case "zh-Hant":
+        return `正在製作你的遊戲`;
+      case "en-XA":
+        return `[Ɓûîļðîñĝ ýöûŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Building your game‬`;
+    }
+    return `Building your game`;
+  }
+  function gameDiaryMinute(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدقيقة ${count}`;
+      case "cs":
+        return `${count}. minuta`;
+      case "de":
+        return `Minute ${count}`;
+      case "es":
+        return `Minuto ${count}`;
+      case "fr":
+        return `Minute ${count}`;
+      case "ja":
+        return `${count} 分`;
+      case "ko":
+        return `${count}분`;
+      case "pl":
+        return `Minuta ${count}`;
+      case "pt-BR":
+        return `Minuto ${count}`;
+      case "ru":
+        return `${count}-я минута`;
+      case "vi":
+        return `Phút ${count}`;
+      case "zh-Hans":
+        return `第 ${count} 分钟`;
+      case "zh-Hant":
+        return `第 ${count} 分鐘`;
+      case "en-XA":
+        return `[Ṁîñûţé ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Minute ‬${count}`;
+    }
+    return `Minute ${count}`;
+  }
+  function gameDiaryMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأتي صور أخرى كلما تحسنت لعبتك.`;
+      case "cs":
+        return `Jak se hra zlepšuje, přibývají další obrázky.`;
+      case "de":
+        return `Weitere Bilder kommen, während dein Spiel besser wird.`;
+      case "es":
+        return `Llegarán más imágenes a medida que tu juego mejore.`;
+      case "fr":
+        return `D’autres images arrivent à mesure que votre jeu s’améliore.`;
+      case "ja":
+        return `ゲームが良くなるたびに画像が増えます。`;
+      case "ko":
+        return `게임이 나아질 때마다 그림이 더 나와요.`;
+      case "pl":
+        return `Kolejne obrazy pojawiają się, gdy gra staje się lepsza.`;
+      case "pt-BR":
+        return `Mais imagens chegam conforme seu jogo melhora.`;
+      case "ru":
+        return `Новые картинки появляются, когда игра становится лучше.`;
+      case "vi":
+        return `Sẽ có thêm ảnh khi trò chơi tốt hơn.`;
+      case "zh-Hans":
+        return `游戏变得更好时，会有更多图片。`;
+      case "zh-Hant":
+        return `遊戲變得更好時，會有更多圖片。`;
+      case "en-XA":
+        return `[Ṁöŕé þîçţûŕéš çöɱé áš ýöûŕ ĝáɱé ĝéţš ƀéţţéŕ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮More pictures come as your game gets better.‬`;
+    }
+    return `More pictures come as your game gets better.`;
+  }
+  function gameDiaryNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العبها الآن`;
+      case "cs":
+        return `Zahrát hned`;
+      case "de":
+        return `Jetzt spielen`;
+      case "es":
+        return `Jugar ahora`;
+      case "fr":
+        return `Y jouer maintenant`;
+      case "ja":
+        return `今すぐ遊ぶ`;
+      case "ko":
+        return `지금 플레이`;
+      case "pl":
+        return `Zagraj teraz`;
+      case "pt-BR":
+        return `Jogar agora`;
+      case "ru":
+        return `Играть сейчас`;
+      case "vi":
+        return `Chơi ngay`;
+      case "zh-Hans":
+        return `现在就玩`;
+      case "zh-Hant":
+        return `現在就玩`;
+      case "en-XA":
+        return `[Þļáý îţ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Play it now‬`;
+    }
+    return `Play it now`;
+  }
+  function gameDiaryOlder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه صورة أقدم. ستلعب أحدث نسخة.`;
+      case "cs":
+        return `Tohle je starší obrázek. Zahrajete si nejnovější verzi.`;
+      case "de":
+        return `Das ist ein älteres Bild. Du spielst die neueste Version.`;
+      case "es":
+        return `Es una imagen anterior. Jugarás a la versión más nueva.`;
+      case "fr":
+        return `C’est une image plus ancienne. Vous jouerez à la version la plus récente.`;
+      case "ja":
+        return `これは前の画像です。遊べるのは最新のバージョンです。`;
+      case "ko":
+        return `이전 그림이에요. 플레이하면 최신 버전이 열려요.`;
+      case "pl":
+        return `To starszy obraz. Zagrasz w najnowszą wersję.`;
+      case "pt-BR":
+        return `Esta é uma imagem mais antiga. Você joga a versão mais nova.`;
+      case "ru":
+        return `Это более старая картинка. Вы сыграете в новейшую версию.`;
+      case "vi":
+        return `Đây là ảnh cũ hơn. Bạn sẽ chơi phiên bản mới nhất.`;
+      case "zh-Hans":
+        return `这是较早的图片。你玩到的是最新版本。`;
+      case "zh-Hant":
+        return `這是較早的圖片。你玩到的是最新版本。`;
+      case "en-XA":
+        return `[Ţĥîš îš áñ öļðéŕ þîçţûŕé. Ýöû þļáý ţĥé ñéŵéšţ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is an older picture. You play the newest version.‬`;
+    }
+    return `This is an older picture. You play the newest version.`;
+  }
+  function gameDiaryPlayNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تفتح في متصفحك. قد تكون بعض الأشياء غير مكتملة.`;
+      case "cs":
+        return `Otevře se v prohlížeči. Něco může být nedodělané.`;
+      case "de":
+        return `Es öffnet sich in deinem Browser. Manches ist vielleicht noch nicht fertig.`;
+      case "es":
+        return `Se abre en tu navegador. Puede haber cosas sin terminar.`;
+      case "fr":
+        return `Il s’ouvre dans votre navigateur. Certaines choses peuvent être inachevées.`;
+      case "ja":
+        return `ブラウザで開きます。未完成のところがあるかもしれません。`;
+      case "ko":
+        return `브라우저에서 열려요. 아직 덜 된 부분이 있을 수 있어요.`;
+      case "pl":
+        return `Otworzy się w przeglądarce. Coś może być jeszcze niedokończone.`;
+      case "pt-BR":
+        return `Abre no seu navegador. Algumas coisas podem estar inacabadas.`;
+      case "ru":
+        return `Игра откроется в браузере. Что-то может быть не доделано.`;
+      case "vi":
+        return `Trò chơi mở trong trình duyệt. Có thể còn vài thứ chưa xong.`;
+      case "zh-Hans":
+        return `它会在浏览器中打开。有些地方可能还没做完。`;
+      case "zh-Hant":
+        return `它會在瀏覽器中開啟。有些地方可能還沒做完。`;
+      case "en-XA":
+        return `[Îţ öþéñš îñ ýöûŕ ƀŕöŵšéŕ. Šöɱé ţĥîñĝš ɱáý ƀé ûñƒîñîšĥéð. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It opens in your browser. Some things may be unfinished.‬`;
+    }
+    return `It opens in your browser. Some things may be unfinished.`;
+  }
+  function gameDiaryRuns() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك تعمل`;
+      case "cs":
+        return `Vaše hra běží`;
+      case "de":
+        return `Dein Spiel läuft`;
+      case "es":
+        return `Tu juego funciona`;
+      case "fr":
+        return `Votre jeu tourne`;
+      case "ja":
+        return `ゲームが動きました`;
+      case "ko":
+        return `게임이 돌아가요`;
+      case "pl":
+        return `Twoja gra działa`;
+      case "pt-BR":
+        return `Seu jogo funciona`;
+      case "ru":
+        return `Ваша игра работает`;
+      case "vi":
+        return `Trò chơi của bạn đã chạy`;
+      case "zh-Hans":
+        return `你的游戏能运行了`;
+      case "zh-Hant":
+        return `你的遊戲能執行了`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ŕûñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Your game runs‬`;
+    }
+    return `Your game runs`;
+  }
+  function gameDiaryWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر الصورة الأولى حالما تعمل لعبتك. يمكنك متابعة الحديث مع الـ GM.`;
+      case "cs":
+        return `První obrázek se objeví, jakmile hra poběží. S GM můžete dál mluvit.`;
+      case "de":
+        return `Das erste Bild kommt, sobald dein Spiel läuft. Du kannst weiter mit deinem GM reden.`;
+      case "es":
+        return `La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.`;
+      case "fr":
+        return `La première image arrive dès que votre jeu tourne. Vous pouvez continuer à parler à votre GM.`;
+      case "ja":
+        return `ゲームが動くとすぐに最初の画像が届きます。そのまま GM と話を続けられます。`;
+      case "ko":
+        return `게임이 돌아가면 바로 첫 그림이 나와요. 그동안 GM과 계속 이야기할 수 있어요.`;
+      case "pl":
+        return `Pierwszy obraz pojawi się, gdy tylko gra zadziała. Możesz dalej rozmawiać z GM.`;
+      case "pt-BR":
+        return `A primeira imagem chega assim que seu jogo funcionar. Você pode continuar falando com o GM.`;
+      case "ru":
+        return `Первая картинка появится, как только игра заработает. Вы можете и дальше говорить с GM.`;
+      case "vi":
+        return `Ảnh đầu tiên sẽ có ngay khi trò chơi chạy được. Bạn vẫn có thể nói chuyện với GM.`;
+      case "zh-Hans":
+        return `游戏一能运行，就会出现第一张图片。你可以继续和 GM 聊。`;
+      case "zh-Hant":
+        return `遊戲一能執行，就會出現第一張圖片。你可以繼續和 GM 聊。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ þîçţûŕé çöɱéš áš šööñ áš ýöûŕ ĝáɱé ŕûñš. Ýöû çáñ ķééþ ţáļķîñĝ ţö ýöûŕ ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first picture comes as soon as your game runs. You can keep talking to your GM.‬`;
+    }
+    return `The first picture comes as soon as your game runs. You can keep talking to your GM.`;
   }
   function gameDoneMissing() {
     switch (currentLanguage()) {
@@ -126604,37 +127098,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function gameReadyOther() {
     switch (currentLanguage()) {
       case "ar":
-        return `ليس لدي دليل لهذا المحرك بعد. سأقرأ دليله وأجري اختبارًا صغيرًا أولًا. خطط القصة والرسوم والصوت تصلح مع أي محرك.`;
+        return `ليس لدي دليل لهذا المحرك بعد، لذلك سأتحقق أكثر أثناء العمل. خطط القصة والرسوم والصوت تصلح مع أي محرك.`;
       case "cs":
-        return `Pro tento engine zatím nemám návod. Nejdřív si přečtu jeho příručku a udělám maličký test. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.`;
+        return `Pro tento engine zatím nemám návod, takže budu průběžně víc kontrolovat. Vaše plány příběhu, grafiky a zvuku fungují s každým enginem.`;
       case "de":
-        return `Für diese Engine habe ich noch keine Anleitung. Ich lese zuerst ihr Handbuch und mache einen winzigen Test. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.`;
+        return `Für diese Engine habe ich noch keine Anleitung, deshalb prüfe ich unterwegs mehr. Deine Pläne für Geschichte, Grafik und Ton passen zu jeder Engine.`;
       case "es":
-        return `Aún no tengo una guía para este motor. Primero leeré su manual y haré una prueba pequeña. Tus planes de historia, arte y sonido sirven con cualquier motor.`;
+        return `Aún no tengo una guía para este motor, así que comprobaré más cosas sobre la marcha. Tus planes de historia, arte y sonido sirven con cualquier motor.`;
       case "fr":
-        return `Je n’ai pas encore de guide pour ce moteur. Je lirai d’abord son manuel et ferai un tout petit test. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.`;
+        return `Je n’ai pas encore de guide pour ce moteur, alors je vérifierai davantage en cours de route. Vos plans d’histoire, de graphismes et de son vont avec tous les moteurs.`;
       case "ja":
-        return `このエンジンのガイドはまだありません。まずマニュアルを読み、小さなテストをします。物語、アート、音の計画はどのエンジンでも使えます。`;
+        return `このエンジンのガイドはまだないので、進めながらより多く確認します。物語、アート、音の計画はどのエンジンでも使えます。`;
       case "ko":
-        return `이 엔진의 안내서는 아직 없어요. 먼저 설명서를 읽고 아주 작은 테스트를 해 볼게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.`;
+        return `이 엔진의 안내서는 아직 없어서, 진행하면서 더 많이 확인할게요. 이야기, 아트, 소리 계획은 어떤 엔진에서도 쓸 수 있어요.`;
       case "pl":
-        return `Nie mam jeszcze poradnika do tego silnika. Najpierw przeczytam jego instrukcję i zrobię malutki test. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.`;
+        return `Nie mam jeszcze poradnika do tego silnika, więc po drodze będę więcej sprawdzać. Twoje plany fabuły, grafiki i dźwięku pasują do każdego silnika.`;
       case "pt-BR":
-        return `Ainda não tenho um guia para este motor. Primeiro vou ler o manual dele e fazer um teste bem pequeno. Seus planos de história, arte e som funcionam com qualquer motor.`;
+        return `Ainda não tenho um guia para este motor, então vou conferir mais coisas pelo caminho. Seus planos de história, arte e som funcionam com qualquer motor.`;
       case "ru":
-        return `Для этого движка у меня пока нет руководства. Сначала я прочитаю его документацию и сделаю крошечную пробу. Ваши планы сюжета, графики и звука подходят к любому движку.`;
+        return `Для этого движка у меня пока нет руководства, поэтому по ходу дела я буду больше проверять. Ваши планы сюжета, графики и звука подходят к любому движку.`;
       case "vi":
-        return `Tôi chưa có hướng dẫn cho engine này. Tôi sẽ đọc tài liệu của nó và làm một thử nghiệm nhỏ trước. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.`;
+        return `Tôi chưa có hướng dẫn cho engine này, nên tôi sẽ kiểm tra kỹ hơn trong lúc làm. Kế hoạch câu chuyện, đồ họa và âm thanh của bạn dùng được với mọi engine.`;
       case "zh-Hans":
-        return `我还没有这个引擎的指南。我会先读它的手册，再做一个很小的测试。你的剧情、美术和声音计划适用于任何引擎。`;
+        return `我还没有这个引擎的指南，所以过程中我会多做检查。你的剧情、美术和声音计划适用于任何引擎。`;
       case "zh-Hant":
-        return `我還沒有這個引擎的指南。我會先讀它的手冊，再做一個很小的測試。你的劇情、美術和聲音計畫適用於任何引擎。`;
+        return `我還沒有這個引擎的指南，所以過程中我會多做檢查。你的劇情、美術和聲音計畫適用於任何引擎。`;
       case "en-XA":
-        return `[Î ĥáṽé ñö ĝûîðé ƒöŕ ţĥîš éñĝîñé ýéţ. Î ŵîļļ ŕéáð îţš ɱáñûáļ áñð ţŕý á ţîñý ţéšţ ƒîŕšţ. Ýöûŕ šţöŕý, áŕţ áñð šöûñð þļáñš ŵöŕķ ŵîţĥ áñý éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Î ĥáṽé ñö ĝûîðé ƒöŕ ţĥîš éñĝîñé ýéţ, šö Î ŵîļļ çĥéçķ ɱöŕé áš Î ĝö. Ýöûŕ šţöŕý, áŕţ áñð šöûñð þļáñš ŵöŕķ ŵîţĥ áñý éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.‬`;
+        return `‮I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.‬`;
     }
-    return `I have no guide for this engine yet. I will read its manual and try a tiny test first. Your story, art and sound plans work with any engine.`;
+    return `I have no guide for this engine yet, so I will check more as I go. Your story, art and sound plans work with any engine.`;
   }
   function gameReadyStuck() {
     switch (currentLanguage()) {
@@ -143745,6 +144239,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `X app`;
   }
+  function jobAdded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُضيف إلى اللعبة`;
+      case "cs":
+        return `Přidáno do hry`;
+      case "de":
+        return `Zum Spiel hinzugefügt`;
+      case "es":
+        return `Añadido al juego`;
+      case "fr":
+        return `Ajouté au jeu`;
+      case "ja":
+        return `ゲームに追加しました`;
+      case "ko":
+        return `게임에 추가됨`;
+      case "pl":
+        return `Dodano do gry`;
+      case "pt-BR":
+        return `Adicionado ao jogo`;
+      case "ru":
+        return `Добавлено в игру`;
+      case "vi":
+        return `Đã thêm vào trò chơi`;
+      case "zh-Hans":
+        return `已加入游戏`;
+      case "zh-Hant":
+        return `已加入遊戲`;
+      case "en-XA":
+        return `[Åððéð ţö ţĥé ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Added to the game‬`;
+    }
+    return `Added to the game`;
+  }
   function jobSeePage() {
     switch (currentLanguage()) {
       case "ar":
@@ -143954,6 +144483,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Make it‬`;
     }
     return `Make it`;
+  }
+  function jobStepWorking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العمل جارٍ. ستظهر الأخبار هنا.`;
+      case "cs":
+        return `Pracuje se na tom. Novinky uvidíte tady.`;
+      case "de":
+        return `Daran wird gearbeitet. Neues erscheint hier.`;
+      case "es":
+        return `Se está trabajando en ello. Las novedades aparecen aquí.`;
+      case "fr":
+        return `C’est en cours. Les nouvelles s’affichent ici.`;
+      case "ja":
+        return `作業中です。進み具合はここに出ます。`;
+      case "ko":
+        return `작업 중입니다. 소식은 여기에 나타납니다.`;
+      case "pl":
+        return `Praca trwa. Nowości pojawią się tutaj.`;
+      case "pt-BR":
+        return `Trabalhando nisso. As novidades aparecem aqui.`;
+      case "ru":
+        return `Работа идёт. Новости появятся здесь.`;
+      case "vi":
+        return `Đang làm. Tin mới sẽ hiện ở đây.`;
+      case "zh-Hans":
+        return `正在制作。新消息会显示在这里。`;
+      case "zh-Hant":
+        return `正在製作。新消息會顯示在這裡。`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ öñ îţ. Ñéŵš šĥöŵš ûþ ĥéŕé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working on it. News shows up here.‬`;
+    }
+    return `Working on it. News shows up here.`;
   }
   function jobTell() {
     switch (currentLanguage()) {
@@ -408622,6 +409186,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameComfortWhy,
     gameConsoleNote,
     gameContinue,
+    gameCostChange,
+    gameCostFirst,
+    gameCostLimit,
+    gameCostNoLimit,
+    gameCostUses,
     gameDecisionBecause,
     gameDecisionCancel,
     gameDecisionChange,
@@ -408649,6 +409218,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDemoSaved,
     gameDemoTitle,
     gameDemoWhy,
+    gameDiaryBack,
+    gameDiaryBuilding,
+    gameDiaryMinute,
+    gameDiaryMore,
+    gameDiaryNow,
+    gameDiaryOlder,
+    gameDiaryPlayNote,
+    gameDiaryRuns,
+    gameDiaryWait,
     gameDoneMissing,
     gameDraftBuild,
     gameDraftCrash,
@@ -409446,12 +410024,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsXSetupTitle,
     integrationsXSetupTraining,
     integrationsXSetupWhichApp,
+    jobAdded,
     jobSeePage,
     jobStepEmpty,
     jobStepLook,
     jobStepNow,
     jobStepStart,
     jobStepWork,
+    jobStepWorking,
     jobTell,
     jobTellNamed,
     keptChecks,
@@ -419097,6 +419677,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameComfortWhy": [],
     "gameConsoleNote": [],
     "gameContinue": [],
+    "gameCostChange": [],
+    "gameCostFirst": ["high", "low"],
+    "gameCostLimit": ["limit"],
+    "gameCostNoLimit": [],
+    "gameCostUses": [],
     "gameDecisionBecause": ["why"],
     "gameDecisionCancel": [],
     "gameDecisionChange": [],
@@ -419124,6 +419709,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDemoSaved": [],
     "gameDemoTitle": [],
     "gameDemoWhy": [],
+    "gameDiaryBack": [],
+    "gameDiaryBuilding": [],
+    "gameDiaryMinute": ["count"],
+    "gameDiaryMore": [],
+    "gameDiaryNow": [],
+    "gameDiaryOlder": [],
+    "gameDiaryPlayNote": [],
+    "gameDiaryRuns": [],
+    "gameDiaryWait": [],
     "gameDoneMissing": [],
     "gameDraftBuild": ["folder", "name"],
     "gameDraftCrash": ["folder", "name"],
@@ -419921,12 +420515,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsXSetupTitle": [],
     "integrationsXSetupTraining": [],
     "integrationsXSetupWhichApp": [],
+    "jobAdded": [],
     "jobSeePage": [],
     "jobStepEmpty": [],
     "jobStepLook": [],
     "jobStepNow": [],
     "jobStepStart": [],
     "jobStepWork": [],
+    "jobStepWorking": [],
     "jobTell": [],
     "jobTellNamed": ["helper"],
     "keptChecks": [],
@@ -442795,6 +443391,10 @@ a:hover {
   a.inf-mono:hover { text-decoration: underline; }
   .inf-muted { color: var(--fg-3); }
   .inf-row { display: flex; align-items: center; gap: var(--space-2); }
+  /* In a narrow card, or Advanced information beside it, a row's name stands above its long text. */
+  @media (max-width: 420px) {
+    .inf-row:has(> :is(b, strong):first-child) { flex-wrap: wrap; row-gap: 0; }
+  }
   .inf-grid { display: grid; gap: var(--space-2); }
   .inf-panel { padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); }
   .inf-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
@@ -453740,6 +454340,8 @@ ${startersHtml()}`;
     height: number().int().positive(),
     /** Verified content identity; absent on a picture kept before pictures carried one. */
     sha256: sha256$1.optional(),
+    /** The first of a pair that shows a change (docs/card-authoring.md): how it looked before. */
+    before: literal(true).optional(),
     /** The recording this picture is the poster of. */
     demo: taskCardDemoSchema.optional()
   });
@@ -453841,7 +454443,7 @@ ${startersHtml()}`;
     if (task.waitingCardId) {
       return reading(
         "waiting",
-        task.waitingCardMerges ? "Waiting for your merge" : "A decision card is ready"
+        task.waitingCardMerges ? "Ready to add to the game" : "A decision card is ready"
       );
     }
     if (task.requiredAction) return reading("queued", stepStatusWords(task.requiredAction));

@@ -55,6 +55,19 @@ describe("a job's quest list", () => {
     expect(newestWord(task({}))).toBeNull();
   });
 
+  it("tells that the work joined the game, not which button closed its card", () => {
+    const steps = questOf(
+      task({
+        status: "done",
+        activityLog: [
+          line(1, 20, 'card "Add the ball?": merge', "card_resolved"),
+          line(2, 21, "landed (fast-forward)", "landed"),
+        ],
+      }),
+    );
+    expect(said(steps)).toEqual([[], ["landed (fast-forward)"], []]);
+  });
+
   it("keeps a step's story short", () => {
     const [step] = questOf(
       task({

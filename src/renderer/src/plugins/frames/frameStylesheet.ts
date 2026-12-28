@@ -351,6 +351,10 @@ export const FRAME_BASE_STYLE = `
   a.inf-mono:hover { text-decoration: underline; }
   .inf-muted { color: var(--fg-3); }
   .inf-row { display: flex; align-items: center; gap: var(--space-2); }
+  /* In a narrow card, or Advanced information beside it, a row's name stands above its long text. */
+  @media (max-width: 420px) {
+    .inf-row:has(> :is(b, strong):first-child) { flex-wrap: wrap; row-gap: 0; }
+  }
   .inf-grid { display: grid; gap: var(--space-2); }
   .inf-panel { padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-m); }
   .inf-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }

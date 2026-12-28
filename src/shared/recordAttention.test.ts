@@ -516,7 +516,7 @@ describe("a closed task's line", () => {
         }),
       ),
     ).toEqual({
-      lead: "Merged ",
+      lead: "Added to the game ",
       at: now - 46 * 60_000,
       change: {
         noun: "pull request",

@@ -540,6 +540,7 @@ test("a long idea, spoken words and files all arrive whole", async () => {
     const folder = join(launched.userDataDir, "fleet", "you-steer-a-small-ferry");
     await test.step("start it, and find the files with the game", async () => {
       await page.locator('[data-game-way="idea"]').click();
+      await page.locator('[data-game-sure="yes"]').click();
       await expect(
         page.getByText(m.gameFirstVersionTask({ name: "You steer a small ferry…" })).first(),
       ).toBeVisible({ timeout: 30_000 });
@@ -695,6 +696,10 @@ test("the first version starts from its button, with nothing to send", async () 
     await givenGame(page, "Moth Post", { set: { engine: { kind: "none" } } });
     await at(page, "prototype");
     await picture(page, "20-first-version-button");
+    await expect(page.locator('[data-game-cost="first"]')).toContainText(
+      m.gameCostLimit({ limit: "$50" }),
+    );
+    await choiceInSight(launched.app, page);
     await page.locator('[data-game-ask="roughGame"]').click();
     await expect(
       page.getByText(m.gameFirstVersionTask({ name: "Moth Post" })).first(),
@@ -766,6 +771,8 @@ test("an approved plan is built one round at a time, each on the person's own ye
       .click();
     await page.locator("[data-open-game-path]").click();
     await at(page, "build");
+    await expect(page.locator('[data-game-cost="next"]')).toContainText(m.gameCostUses());
+    await choiceInSight(relaunched.app, page);
     await page.locator("[data-game-next-round]").click();
     await expect(next).toHaveText([/The storm/]);
     await expect(page.locator("[data-game-error]")).toHaveCount(0);
@@ -1206,6 +1213,79 @@ test("the next game knows what the person picked before, and asks before it reme
   }
 });
 
+test("the start says what it costs, and nothing runs before the yes", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { app, page, mockProvider } = launched;
+    if (!mockProvider) throw new Error("the mock provider did not start");
+    const before = mockProvider.requests();
+    const games = () => page.evaluate(async () => (await window.heygm.game.list()).length);
+    const cost = page.locator('[data-game-cost="first"]');
+    const yes = page.locator('[data-game-sure="yes"]');
+    const start = page.locator('[data-game-way="idea"]');
+    const pitch = await openStart(page);
+    await pitch.fill(MOTH_IDEA);
+    await start.click();
+    await expect(yes).toBeFocused();
+    await expect(cost).toContainText(m.gameCostUses());
+    await expect(cost).toContainText(m.gameCostFirst({ low: "$3", high: "$5" }));
+    await expect(cost).toContainText(m.gameCostLimit({ limit: "$50" }));
+    await picture(page, "61-cost");
+    // The longest idea leaves the cost and the yes in sight in the smallest window.
+    await page.keyboard.press("Escape");
+    await expect(pitch).toBeFocused();
+    await pitch.fill(`${MOTH_IDEA}\n`.repeat(40));
+    const size = await resizeWindow(app, page, SMALLEST_WINDOW);
+    await start.click();
+    await expect(cost).toBeInViewport({ ratio: 1 });
+    await expect(yes).toBeInViewport({ ratio: 1 });
+    await picture(page, "62-cost-small-window");
+    await resizeWindow(app, page, size);
+    await page.keyboard.press("Escape");
+    await pitch.fill(MOTH_IDEA);
+
+    // The button leads to the amount, and the idea waits for the way back.
+    await start.click();
+    await pressKey(page.locator("[data-game-cost-change]"), "Enter");
+    const amount = page.locator('[data-setting="cost-limit"] input[type="number"]');
+    // The rows above it load late and grow, and still leave it in sight.
+    await expect(page.getByText(m.settingsLiveVoiceCallsOff())).toBeAttached();
+    await expect(amount).toBeInViewport({ ratio: 1 });
+    // The next setting is in sight too, so this one does not stand at the window's edge.
+    await expect(page.locator('[data-setting="paid-job-limit"]')).toBeInViewport({ ratio: 1 });
+    await amount.fill("12");
+    await amount.press("Enter");
+    await expect
+      .poll(() => page.evaluate(async () => (await window.heygm.settings.getCostLimit()).limit))
+      .toEqual({ usd: 12 });
+    await picture(page, "63-cost-limit");
+    await page
+      .locator("[data-topbar-nav]")
+      .getByRole("button", { name: m.shellNavStudio() })
+      .click();
+    await openStart(page);
+    await expect(pitch).toHaveValue(MOTH_IDEA);
+    await start.click();
+    await expect(cost).toContainText(m.gameCostLimit({ limit: "$12" }));
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.heygm.settings.setCostLimit({ none: true }));
+    await start.click();
+    await expect(cost).toContainText(m.gameCostNoLimit());
+    await picture(page, "64-cost-no-limit");
+
+    // All of that asked no AI and made no game.
+    expect(await games()).toBe(0);
+    expect(mockProvider.requests()).toBe(before);
+    await yes.click();
+    await at(page, "prototype");
+    await expect.poll(() => mockProvider.requests(), { timeout: 30_000 }).toBeGreaterThan(before);
+    expect(await games()).toBe(1);
+  } finally {
+    await launched.close();
+  }
+});
+
 test("one of our ideas brings its own name, and its first version shows on the path", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
@@ -1215,6 +1295,7 @@ test("one of our ideas brings its own name, and its first version shows on the p
     await page.getByText(m.gameIdea1()).click();
     await expect(pitch).toHaveValue(m.gameIdea1());
     await page.locator('[data-game-way="idea"]').click();
+    await page.locator('[data-game-sure="yes"]').click();
     await at(page, "prototype");
     await expect(
       page.getByText(m.gameFirstVersionTask({ name: m.gameIdeaName1() })).first(),
