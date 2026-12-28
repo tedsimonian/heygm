@@ -2534,7 +2534,8 @@
     <string name="devicesHomeUnreachableWay">Убедитесь, что оба компьютера остаются в одной сети или частной сети, например Tailscale. Ваш GM продолжает работать там; спросите снова.</string>
     <string name="devicesHomeWaitsLogin">Один раз войдите в систему на компьютере %1$s. Тогда GM запустится, и настройка продолжится.</string>
     <string name="devicesJoinAddressChip">Подключиться по адресу</string>
-    <string name="devicesJoinAddressSub">Аккаунт и компьютер — как при входе по SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Для компьютера, на который вы уже входите по SSH.</string>
+    <string name="devicesJoinAddressSub">Введите имя пользователя на том компьютере, затем @ и имя компьютера. Не знаете порт? Оставьте поле пустым. %1$s</string>
     <string name="devicesJoinCancel">Отменить</string>
     <string name="devicesJoinConfirmStays">Ваш GM остаётся на компьютере по адресу %1$s. Управлять им отсюда?</string>
     <string name="devicesJoinConfirmStaysPrivate">Ваш GM остаётся на компьютере по адресу %1$s или в вашей частной сети. Управлять им отсюда?</string>
@@ -2694,7 +2695,7 @@
     <string name="devicesNearbyPort">Порт</string>
     <string name="devicesNearbyPortPlaceholder">Порт 22</string>
     <string name="devicesNearbyRemoteLoginOn">Там должен быть включён «Удаленный вход».</string>
-    <string name="devicesNearbySshOn">На нём должен быть включён SSH-сервер (на Mac — «Удаленный вход»).</string>
+    <string name="devicesNearbySshOn">Чтобы я мог войти, там должен быть включён SSH. На Mac он называется «Удаленный вход».</string>
     <string name="devicesPackageAdminLine">Там ничего не изменилось. Попросите того, кто может устанавливать там программы, выполнить эту строку: %1$s</string>
     <string name="devicesPackageAdminUpdate">Там ничего не изменилось. Попросите того, кто может устанавливать там программы, обновить HeyGM.</string>
     <string name="devicesPackageByAddress">В Ubuntu при установке пакета может потребоваться пароль от аккаунта на том компьютере.</string>

@@ -1985,7 +1985,8 @@
 "devicesHomeUnreachableWay" = "تحقق من أن الحاسوبين يبقيان على الشبكة نفسها أو الشبكة الخاصة نفسها، مثل Tailscale. يبقى GM يعمل هناك؛ اطلب مجددًا.";
 "devicesHomeWaitsLogin" = "سجّل الدخول على %1$@ مرة واحدة. يبدأ GM حينها، ويستمر هذا.";
 "devicesJoinAddressChip" = "الانضمام بعنوانه";
-"devicesJoinAddressSub" = "الحساب والحاسوب، كما تسجّل الدخول إليه عبر SSH. %1$@";
+"devicesJoinAddressChipSub" = "لحاسوب تسجّل الدخول إليه بالفعل عبر SSH.";
+"devicesJoinAddressSub" = "اكتب اسم المستخدم هناك، ثم @، ثم اسم الحاسوب. لست متأكدًا من المنفذ؟ اتركه فارغًا. %1$@";
 "devicesJoinCancel" = "إلغاء";
 "devicesJoinConfirmStays" = "يبقى GM على الحاسوب على %1$@. هل تريد التحكم فيه من هنا؟";
 "devicesJoinConfirmStaysPrivate" = "يبقى GM على الحاسوب على %1$@، أو على شبكتك الخاصة. هل تريد التحكم فيه من هنا؟";
@@ -2127,7 +2128,7 @@
 "devicesNearbyPort" = "المنفذ";
 "devicesNearbyPortPlaceholder" = "المنفذ 22";
 "devicesNearbyRemoteLoginOn" = "يجب أن يكون «تسجيل الدخول عن بُعد» مفعّلًا هناك.";
-"devicesNearbySshOn" = "يجب أن يكون خادم SSH فيه مفعّلًا، أو «تسجيل الدخول عن بُعد» على Mac.";
+"devicesNearbySshOn" = "يجب أن يكون SSH مفعّلًا هناك كي أتمكن من تسجيل الدخول. اسمه على Mac «تسجيل الدخول عن بُعد».";
 "devicesPackageAdminLine" = "لم يتغيّر شيء هناك. اطلب من شخص يستطيع تثبيت البرامج هناك أن يشغّل هذا السطر: %1$@";
 "devicesPackageAdminUpdate" = "لم يتغيّر شيء هناك. اطلب من شخص يستطيع تثبيت البرامج هناك أن يحدّث HeyGM.";
 "devicesPackageByAddress" = "على Ubuntu، قد يطلب تثبيت حزمته كلمة مرور حسابه هناك.";

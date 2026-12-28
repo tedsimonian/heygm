@@ -2443,7 +2443,8 @@
     <string name="devicesHomeUnreachableWay">Verifique se os dois computadores continuam na mesma rede ou rede privada, como o Tailscale. Seu GM continua rodando lá; peça de novo.</string>
     <string name="devicesHomeWaitsLogin">Entre uma vez em %1$s. Seu GM inicia então, e isto continua.</string>
     <string name="devicesJoinAddressChip">Entrar pelo endereço</string>
-    <string name="devicesJoinAddressSub">A conta e o computador, do jeito que você faz login nele com SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Para um computador em que você já faz login com SSH.</string>
+    <string name="devicesJoinAddressSub">Digite seu nome de usuário lá, depois @ e o nome do computador. Não sabe a porta? Deixe em branco. %1$s</string>
     <string name="devicesJoinCancel">Cancelar</string>
     <string name="devicesJoinConfirmStays">Seu GM fica no computador em %1$s. Controlá-lo daqui?</string>
     <string name="devicesJoinConfirmStaysPrivate">Seu GM fica no computador em %1$s, ou na sua rede privada. Controlá-lo daqui?</string>
@@ -2600,7 +2601,7 @@
     <string name="devicesNearbyPort">Porta</string>
     <string name="devicesNearbyPortPlaceholder">Porta 22</string>
     <string name="devicesNearbyRemoteLoginOn">O Login Remoto precisa estar ativado lá.</string>
-    <string name="devicesNearbySshOn">O servidor SSH dele, ou o Login Remoto em um Mac, precisa estar ativado.</string>
+    <string name="devicesNearbySshOn">O SSH precisa estar ativado lá para eu fazer login. Em um Mac, ele se chama Login Remoto.</string>
     <string name="devicesPackageAdminLine">Nada mudou lá. Peça a alguém que possa instalar programas lá para executar esta linha: %1$s</string>
     <string name="devicesPackageAdminUpdate">Nada mudou lá. Peça a alguém que possa instalar programas lá para atualizar o HeyGM.</string>
     <string name="devicesPackageByAddress">No Ubuntu, instalar o pacote dele pode pedir a senha da conta dele lá.</string>

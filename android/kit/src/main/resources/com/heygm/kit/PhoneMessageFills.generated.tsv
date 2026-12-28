@@ -2075,6 +2075,7 @@ devicesHomeUnreachable	computer,port
 devicesHomeUnreachableWay		
 devicesHomeWaitsLogin	computer	
 devicesJoinAddressChip		
+devicesJoinAddressChipSub		
 devicesJoinAddressSub	mustBeOn	
 devicesJoinCancel		
 devicesJoinConfirmStays	address	

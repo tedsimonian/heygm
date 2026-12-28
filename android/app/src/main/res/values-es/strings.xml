@@ -2443,7 +2443,8 @@
     <string name="devicesHomeUnreachableWay">Comprueba que ambas computadoras sigan en la misma red o red privada, como Tailscale. Tu GM sigue funcionando allí; vuelve a pedirlo.</string>
     <string name="devicesHomeWaitsLogin">Inicia sesión una vez en %1$s. Tu GM se inicia entonces, y esto continúa.</string>
     <string name="devicesJoinAddressChip">Unirse por su dirección</string>
-    <string name="devicesJoinAddressSub">La cuenta y la computadora, tal como inicias sesión en ella con SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Para una computadora en la que ya inicias sesión con SSH.</string>
+    <string name="devicesJoinAddressSub">Escribe tu nombre de usuario allí, luego @ y el nombre de la computadora. ¿No sabes el puerto? Déjalo vacío. %1$s</string>
     <string name="devicesJoinCancel">Cancelar</string>
     <string name="devicesJoinConfirmStays">Tu GM se queda en la computadora en %1$s. ¿Controlarlo desde aquí?</string>
     <string name="devicesJoinConfirmStaysPrivate">Tu GM se queda en la computadora en %1$s, o en tu red privada. ¿Controlarlo desde aquí?</string>
@@ -2600,7 +2601,7 @@
     <string name="devicesNearbyPort">Puerto</string>
     <string name="devicesNearbyPortPlaceholder">Puerto 22</string>
     <string name="devicesNearbyRemoteLoginOn">Allí debe estar activada la Sesión remota.</string>
-    <string name="devicesNearbySshOn">Debe estar activado su servidor SSH, o la Sesión remota en una Mac.</string>
+    <string name="devicesNearbySshOn">Allí debe estar activado SSH para que pueda iniciar sesión. En una Mac se llama Sesión remota.</string>
     <string name="devicesPackageAdminLine">No cambió nada allí. Pide a alguien que pueda instalar software allí que ejecute esta línea: %1$s</string>
     <string name="devicesPackageAdminUpdate">No cambió nada allí. Pide a alguien que pueda instalar software allí que actualice HeyGM.</string>
     <string name="devicesPackageByAddress">En Ubuntu, instalar su paquete puede pedir la contraseña de su cuenta allí.</string>

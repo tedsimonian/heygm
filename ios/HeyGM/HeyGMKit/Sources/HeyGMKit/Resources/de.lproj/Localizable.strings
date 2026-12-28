@@ -1985,7 +1985,8 @@
 "devicesHomeUnreachableWay" = "Prüfe, ob beide Computer im selben Netzwerk oder privaten Netzwerk bleiben, etwa Tailscale. Dein GM läuft dort weiter; frag erneut.";
 "devicesHomeWaitsLogin" = "Melde dich einmal auf %1$@ an. Dann startet dein GM, und es geht weiter.";
 "devicesJoinAddressChip" = "Über die Adresse beitreten";
-"devicesJoinAddressSub" = "Das Konto und der Computer, so wie du dich per SSH dort anmeldest. %1$@";
+"devicesJoinAddressChipSub" = "Für einen Computer, bei dem du dich schon per SSH anmeldest.";
+"devicesJoinAddressSub" = "Gib deinen Benutzernamen dort ein, dann @, dann den Namen des Computers. Unsicher beim Port? Lass ihn leer. %1$@";
 "devicesJoinCancel" = "Abbrechen";
 "devicesJoinConfirmStays" = "Dein GM bleibt auf dem Computer unter %1$@. Von hier aus steuern?";
 "devicesJoinConfirmStaysPrivate" = "Dein GM bleibt auf dem Computer unter %1$@ oder in deinem privaten Netzwerk. Von hier aus steuern?";
@@ -2127,7 +2128,7 @@
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";
 "devicesNearbyRemoteLoginOn" = "Dort muss „Entfernte Anmeldung“ aktiviert sein.";
-"devicesNearbySshOn" = "Sein SSH-Server muss aktiviert sein, auf einem Mac die „Entfernte Anmeldung“.";
+"devicesNearbySshOn" = "Dort muss SSH aktiviert sein, damit ich mich anmelden kann. Auf einem Mac heißt es „Entfernte Anmeldung“.";
 "devicesPackageAdminLine" = "Dort hat sich nichts geändert. Bitte jemanden, der dort Software installieren darf, diese Zeile auszuführen: %1$@";
 "devicesPackageAdminUpdate" = "Dort hat sich nichts geändert. Bitte jemanden, der dort Software installieren darf, HeyGM zu aktualisieren.";
 "devicesPackageByAddress" = "Unter Ubuntu kann das Installieren seines Pakets nach dem Passwort seines Kontos dort fragen.";

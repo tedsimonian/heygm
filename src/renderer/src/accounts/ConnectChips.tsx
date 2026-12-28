@@ -388,7 +388,8 @@ export function ProviderChips({
     return at < 0 ? FIRST_AIS.length : at;
   };
   const customRow = place === "here" || (place === "there" && custom !== undefined);
-  const codexClient = missing.includes("codex") && !signInOff;
+  // Codex signs in without its client, so the first launch leaves that install to Settings.
+  const codexClient = variant === "foot" && missing.includes("codex") && !signInOff;
   const whole = providers.length + (customRow ? 1 : 0) <= WHOLE_LIST && !codexClient;
   const hidden = !whole && !providers.every(forward);
   const wide = whole || more || !hidden;
@@ -537,7 +538,7 @@ export function AuthMethodChoice({
         <Button variant="secondary" size="sm" onClick={() => onPick("api_key")}>
           {API_KEY_LABEL}
         </Button>
-        <Button variant="ghost" size="sm" onClick={onCancel}>
+        <Button variant="ghost" size="sm" data-step-back="" onClick={onCancel}>
           {m.accountsConnectCancel()}
         </Button>
       </div>
@@ -627,6 +628,16 @@ function signInWays(prompt: AuthPromptView): Readonly<Record<string, string>> | 
     : undefined;
 }
 
+/**
+ * Presses the Back or Cancel of the step shown in `root`, for Escape: each
+ * step marks its own with `data-step-back`. False with none to press.
+ */
+export function stepBack(root: HTMLElement): boolean {
+  const back = root.querySelector<HTMLButtonElement>("[data-step-back]:not(:disabled)");
+  back?.click();
+  return back !== null;
+}
+
 export function AuthPromptPanel({
   prompt,
   promptValue,
@@ -641,6 +652,8 @@ export function AuthPromptPanel({
   const entry = catalogEntry(prompt.providerId);
   const keyWhere = prompt.kind === "secret" ? entry?.keySignIn : undefined;
   const ways = entry && signInWays(prompt);
+  // A key or a code is needed; only a text question may be left blank.
+  const empty = prompt.kind !== "text" && promptValue.trim() === "";
   return (
     <div
       className="fm-connect-aside"
@@ -666,7 +679,7 @@ export function AuthPromptPanel({
               {ways?.[option.id] ?? option.label}
             </Button>
           ))}
-          <Button variant="ghost" size="sm" onClick={() => onAnswer(null)}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={() => onAnswer(null)}>
             {m.accountsConnectCancel()}
           </Button>
         </div>
@@ -675,7 +688,7 @@ export function AuthPromptPanel({
           style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}
           onSubmit={(event: React.FormEvent) => {
             event.preventDefault();
-            onAnswer(promptValue);
+            if (!empty) onAnswer(promptValue);
           }}
         >
           <div style={{ flex: 1, minWidth: 220 }}>
@@ -688,10 +701,10 @@ export function AuthPromptPanel({
               autoFocus
             />
           </div>
-          <Button variant="primary" size="sm" type="submit">
+          <Button variant="primary" size="sm" type="submit" disabled={empty}>
             {m.accountsConnectSubmit()}
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => onAnswer(null)}>
+          <Button variant="ghost" size="sm" data-step-back="" onClick={() => onAnswer(null)}>
             {m.accountsConnectCancel()}
           </Button>
         </form>

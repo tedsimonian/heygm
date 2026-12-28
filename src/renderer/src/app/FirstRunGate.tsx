@@ -23,6 +23,7 @@ import {
   asksFirst,
   connectMethods,
   ProviderChips,
+  stepBack,
 } from "../accounts/ConnectChips";
 import { SignInStep } from "../accounts/SignInStep";
 import {
@@ -380,19 +381,33 @@ export function FirstRunGate() {
   }, [open, fresh, page, blocks]);
   // The button that was pressed left with its step: the keyboard goes on at the next one's.
   const gateRef = useRef<HTMLDivElement>(null);
-  const pageNow = useRef(page);
+  const place = joining ? `${page}-open` : page;
+  const placeNow = useRef(place);
   useEffect(() => {
-    if (pageNow.current === page) return;
-    pageNow.current = page;
+    if (placeNow.current === place) return;
+    placeNow.current = place;
     const now = document.activeElement;
     if (now && now !== document.body) return;
     const gate = gateRef.current;
     const next =
       gate?.querySelector<HTMLElement>(
-        "[data-gate-main], [data-gate-choice], .fm-ai-row:not(:disabled)",
+        "[data-gate-main], .fm-gate-choice:not(:disabled), .fm-ai-row:not(:disabled)",
       ) ?? gate?.querySelector<HTMLElement>("button:not(:disabled)");
     next?.focus({ preventScroll: true });
-  }, [page]);
+  }, [place]);
+  // Escape presses the shown step's own Back or Cancel (docs/keyboard.md).
+  useEffect(() => {
+    if (!open) return;
+    const down = (event: KeyboardEvent) => {
+      const gate = gateRef.current;
+      if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || !gate) return;
+      const at = document.activeElement;
+      if (at && at !== document.body && !gate.contains(at)) return;
+      if (stepBack(gate)) event.preventDefault();
+    };
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
+  }, [open]);
   if (!shown) return null;
   const leftNote = left && (
     <p className="fm-join-left" data-left-mac={left.reason}>
@@ -405,7 +420,12 @@ export function FirstRunGate() {
     </Button>
   );
   const back = (
-    <Button variant="ghost" data-gate-back={step} onClick={() => pick(backFrom(step))}>
+    <Button
+      variant="ghost"
+      data-gate-back={step}
+      data-step-back=""
+      onClick={() => pick(backFrom(step))}
+    >
       {gateBack()}
     </Button>
   );
@@ -583,6 +603,7 @@ export function FirstRunGate() {
             (step === "running" || (step === null && !view && policySettled && runningOpen)) && (
               <JoinAnotherMac
                 followStatus={followStatus}
+                cards={step === "running"}
                 key={joinOpens?.opens ?? "chips"}
                 {...(joinOpens ?? {})}
                 {...(step === "running"
@@ -606,7 +627,13 @@ export function FirstRunGate() {
               <p className="fm-gate-sub" data-connecting={connectingName}>
                 {m.shellGateConnecting({ name: connectingName })}
               </p>
-              <Button variant="ghost" size="sm" data-connecting-cancel="" onClick={cancel}>
+              <Button
+                variant="ghost"
+                size="sm"
+                data-connecting-cancel=""
+                data-step-back=""
+                onClick={cancel}
+              >
                 {m.accountsConnectCancel()}
               </Button>
             </>

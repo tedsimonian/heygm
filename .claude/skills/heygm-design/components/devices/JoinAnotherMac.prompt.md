@@ -49,8 +49,11 @@ Copy it again on your other computer."
 A link joins only by being pasted here: nothing on either computer opens one from a web page or a document.
 
 **By its address.**
-"+ Join by its address" opens the same aside: "Join by its address" at `--text-base --fg-1` weight 500, then the `--text-sm --fg-2` line "The account and computer, as you sign in to it with SSH.", followed by Devices' own "Remote Login must be on there."
-(on Linux, "Its SSH server, or Remote Login on a Mac, must be on.").
+"+ Join by its address" opens the same aside: "Join by its address" at `--text-base --fg-1` weight 500, then the `--text-sm --fg-2` line "Type your user name there, then @, then the computer's name.
+Not sure about the port?
+Leave it empty.", followed by Devices' own "Remote Login must be on there."
+(on Linux, "SSH must be on there, so I can sign in.
+On a Mac it is called Remote Login.").
 A mono `Input` with the placeholder "kun@studio", beside it the narrow mono "Port" field from Devices' "By its address" (`DevicesTab.prompt.md`), a small primary "Continue" that stays disabled while the address is empty, and a ghost "Cancel".
 A Mac and a Linux computer join alike.
 While it works, the aside reads "Reaching kun@studio with your SSH key…" over "This takes a moment.", with no spinner; while it lets HeyGM's own key in, "Letting HeyGM's own key in on kun@studio…".

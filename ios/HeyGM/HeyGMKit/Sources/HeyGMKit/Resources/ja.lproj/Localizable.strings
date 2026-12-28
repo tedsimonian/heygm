@@ -1985,7 +1985,8 @@
 "devicesHomeUnreachableWay" = "両方のコンピューターが同じネットワーク、または Tailscale などの同じプライベートネットワークにあり続けることを確認してください。GMはそちらで動き続けます。もう一度頼んでください。";
 "devicesHomeWaitsLogin" = "%1$@ に一度ログインしてください。そのときGMが起動し、続きが進みます。";
 "devicesJoinAddressChip" = "アドレスで参加";
-"devicesJoinAddressSub" = "SSH でサインインするときと同じ形式のアカウントとコンピューター。%1$@";
+"devicesJoinAddressChipSub" = "すでに SSH でサインインしているコンピューター向けです。";
+"devicesJoinAddressSub" = "そのコンピューターでのユーザー名、@、コンピューター名の順に入力します。ポートがわからなければ空のままにしてください。%1$@";
 "devicesJoinCancel" = "キャンセル";
 "devicesJoinConfirmStays" = "GMは %1$@ のコンピューターに残ります。ここから操作しますか？";
 "devicesJoinConfirmStaysPrivate" = "GMは %1$@ のコンピューター、またはプライベートネットワーク上に残ります。ここから操作しますか？";
@@ -2127,7 +2128,7 @@
 "devicesNearbyPort" = "ポート";
 "devicesNearbyPortPlaceholder" = "ポート 22";
 "devicesNearbyRemoteLoginOn" = "そのコンピューターで「リモートログイン」をオンにする必要があります。";
-"devicesNearbySshOn" = "SSH サーバー（Mac では「リモートログイン」）がオンになっている必要があります。";
+"devicesNearbySshOn" = "サインインできるように、そちらで SSH をオンにしておく必要があります。Mac では「リモートログイン」という名前です。";
 "devicesPackageAdminLine" = "そのコンピューターでは何も変わっていません。そこでソフトウェアをインストールできる人に、次の行を実行してもらってください: %1$@";
 "devicesPackageAdminUpdate" = "そのコンピューターでは何も変わっていません。そこでソフトウェアをインストールできる人に、HeyGM をアップデートしてもらってください。";
 "devicesPackageByAddress" = "Ubuntu では、パッケージのインストール時にそのコンピューターのアカウントのパスワードを求められることがあります。";

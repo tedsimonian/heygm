@@ -1985,7 +1985,8 @@
 "devicesHomeUnreachableWay" = "Comprueba que ambas computadoras sigan en la misma red o red privada, como Tailscale. Tu GM sigue funcionando allí; vuelve a pedirlo.";
 "devicesHomeWaitsLogin" = "Inicia sesión una vez en %1$@. Tu GM se inicia entonces, y esto continúa.";
 "devicesJoinAddressChip" = "Unirse por su dirección";
-"devicesJoinAddressSub" = "La cuenta y la computadora, tal como inicias sesión en ella con SSH. %1$@";
+"devicesJoinAddressChipSub" = "Para una computadora en la que ya inicias sesión con SSH.";
+"devicesJoinAddressSub" = "Escribe tu nombre de usuario allí, luego @ y el nombre de la computadora. ¿No sabes el puerto? Déjalo vacío. %1$@";
 "devicesJoinCancel" = "Cancelar";
 "devicesJoinConfirmStays" = "Tu GM se queda en la computadora en %1$@. ¿Controlarlo desde aquí?";
 "devicesJoinConfirmStaysPrivate" = "Tu GM se queda en la computadora en %1$@, o en tu red privada. ¿Controlarlo desde aquí?";
@@ -2127,7 +2128,7 @@
 "devicesNearbyPort" = "Puerto";
 "devicesNearbyPortPlaceholder" = "Puerto 22";
 "devicesNearbyRemoteLoginOn" = "Allí debe estar activada la Sesión remota.";
-"devicesNearbySshOn" = "Debe estar activado su servidor SSH, o la Sesión remota en una Mac.";
+"devicesNearbySshOn" = "Allí debe estar activado SSH para que pueda iniciar sesión. En una Mac se llama Sesión remota.";
 "devicesPackageAdminLine" = "No cambió nada allí. Pide a alguien que pueda instalar software allí que ejecute esta línea: %1$@";
 "devicesPackageAdminUpdate" = "No cambió nada allí. Pide a alguien que pueda instalar software allí que actualice HeyGM.";
 "devicesPackageByAddress" = "En Ubuntu, instalar su paquete puede pedir la contraseña de su cuenta allí.";

@@ -2352,7 +2352,8 @@
     <string name="devicesHomeUnreachableWay">Prüfe, ob beide Computer im selben Netzwerk oder privaten Netzwerk bleiben, etwa Tailscale. Dein GM läuft dort weiter; frag erneut.</string>
     <string name="devicesHomeWaitsLogin">Melde dich einmal auf %1$s an. Dann startet dein GM, und es geht weiter.</string>
     <string name="devicesJoinAddressChip">Über die Adresse beitreten</string>
-    <string name="devicesJoinAddressSub">Das Konto und der Computer, so wie du dich per SSH dort anmeldest. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Für einen Computer, bei dem du dich schon per SSH anmeldest.</string>
+    <string name="devicesJoinAddressSub">Gib deinen Benutzernamen dort ein, dann @, dann den Namen des Computers. Unsicher beim Port? Lass ihn leer. %1$s</string>
     <string name="devicesJoinCancel">Abbrechen</string>
     <string name="devicesJoinConfirmStays">Dein GM bleibt auf dem Computer unter %1$s. Von hier aus steuern?</string>
     <string name="devicesJoinConfirmStaysPrivate">Dein GM bleibt auf dem Computer unter %1$s oder in deinem privaten Netzwerk. Von hier aus steuern?</string>
@@ -2506,7 +2507,7 @@
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">Dort muss „Entfernte Anmeldung“ aktiviert sein.</string>
-    <string name="devicesNearbySshOn">Sein SSH-Server muss aktiviert sein, auf einem Mac die „Entfernte Anmeldung“.</string>
+    <string name="devicesNearbySshOn">Dort muss SSH aktiviert sein, damit ich mich anmelden kann. Auf einem Mac heißt es „Entfernte Anmeldung“.</string>
     <string name="devicesPackageAdminLine">Dort hat sich nichts geändert. Bitte jemanden, der dort Software installieren darf, diese Zeile auszuführen: %1$s</string>
     <string name="devicesPackageAdminUpdate">Dort hat sich nichts geändert. Bitte jemanden, der dort Software installieren darf, HeyGM zu aktualisieren.</string>
     <string name="devicesPackageByAddress">Unter Ubuntu kann das Installieren seines Pakets nach dem Passwort seines Kontos dort fragen.</string>

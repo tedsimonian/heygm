@@ -2081,6 +2081,7 @@ object PhoneMessages {
     fun `devicesHomeUnreachableWay`(): String = PhoneWords.format("devicesHomeUnreachableWay", listOf())
     fun `devicesHomeWaitsLogin`(`computer`: String): String = PhoneWords.format("devicesHomeWaitsLogin", listOf(`computer`))
     fun `devicesJoinAddressChip`(): String = PhoneWords.format("devicesJoinAddressChip", listOf())
+    fun `devicesJoinAddressChipSub`(): String = PhoneWords.format("devicesJoinAddressChipSub", listOf())
     fun `devicesJoinAddressSub`(`mustBeOn`: String): String = PhoneWords.format("devicesJoinAddressSub", listOf(`mustBeOn`))
     fun `devicesJoinCancel`(): String = PhoneWords.format("devicesJoinCancel", listOf())
     fun `devicesJoinConfirmStays`(`address`: String): String = PhoneWords.format("devicesJoinConfirmStays", listOf(`address`))

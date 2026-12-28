@@ -2261,7 +2261,8 @@
     <string name="devicesHomeUnreachableWay">両方のコンピューターが同じネットワーク、または Tailscale などの同じプライベートネットワークにあり続けることを確認してください。GMはそちらで動き続けます。もう一度頼んでください。</string>
     <string name="devicesHomeWaitsLogin">%1$s に一度ログインしてください。そのときGMが起動し、続きが進みます。</string>
     <string name="devicesJoinAddressChip">アドレスで参加</string>
-    <string name="devicesJoinAddressSub">SSH でサインインするときと同じ形式のアカウントとコンピューター。%1$s</string>
+    <string name="devicesJoinAddressChipSub">すでに SSH でサインインしているコンピューター向けです。</string>
+    <string name="devicesJoinAddressSub">そのコンピューターでのユーザー名、@、コンピューター名の順に入力します。ポートがわからなければ空のままにしてください。%1$s</string>
     <string name="devicesJoinCancel">キャンセル</string>
     <string name="devicesJoinConfirmStays">GMは %1$s のコンピューターに残ります。ここから操作しますか？</string>
     <string name="devicesJoinConfirmStaysPrivate">GMは %1$s のコンピューター、またはプライベートネットワーク上に残ります。ここから操作しますか？</string>
@@ -2412,7 +2413,7 @@
     <string name="devicesNearbyPort">ポート</string>
     <string name="devicesNearbyPortPlaceholder">ポート 22</string>
     <string name="devicesNearbyRemoteLoginOn">そのコンピューターで「リモートログイン」をオンにする必要があります。</string>
-    <string name="devicesNearbySshOn">SSH サーバー（Mac では「リモートログイン」）がオンになっている必要があります。</string>
+    <string name="devicesNearbySshOn">サインインできるように、そちらで SSH をオンにしておく必要があります。Mac では「リモートログイン」という名前です。</string>
     <string name="devicesPackageAdminLine">そのコンピューターでは何も変わっていません。そこでソフトウェアをインストールできる人に、次の行を実行してもらってください: %1$s</string>
     <string name="devicesPackageAdminUpdate">そのコンピューターでは何も変わっていません。そこでソフトウェアをインストールできる人に、HeyGM をアップデートしてもらってください。</string>
     <string name="devicesPackageByAddress">Ubuntu では、パッケージのインストール時にそのコンピューターのアカウントのパスワードを求められることがあります。</string>

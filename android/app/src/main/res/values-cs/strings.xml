@@ -2534,7 +2534,8 @@
     <string name="devicesHomeUnreachableWay">Zkontrolujte, že oba počítače zůstávají ve stejné síti nebo privátní síti, například Tailscale. Váš GM tam dál běží; zeptejte se znovu.</string>
     <string name="devicesHomeWaitsLogin">Jednou se přihlaste na počítači %1$s. Pak se váš GM spustí a nastavení bude pokračovat.</string>
     <string name="devicesJoinAddressChip">Připojit se podle adresy</string>
-    <string name="devicesJoinAddressSub">Účet a počítač tak, jak se k němu přihlašujete přes SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Pro počítač, ke kterému se už přihlašujete přes SSH.</string>
+    <string name="devicesJoinAddressSub">Napište své uživatelské jméno na tom počítači, pak @ a název počítače. Nejste si jistí portem? Nechte ho prázdný. %1$s</string>
     <string name="devicesJoinCancel">Zrušit</string>
     <string name="devicesJoinConfirmStays">Váš GM zůstane na počítači na adrese %1$s. Ovládat ho odsud?</string>
     <string name="devicesJoinConfirmStaysPrivate">Váš GM zůstane na počítači na adrese %1$s nebo ve vaší privátní síti. Ovládat ho odsud?</string>
@@ -2694,7 +2695,7 @@
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">Musí tam být zapnuté „Vzdálené přihlášení“.</string>
-    <string name="devicesNearbySshOn">Musí na něm být zapnutý server SSH, na Macu „Vzdálené přihlášení“.</string>
+    <string name="devicesNearbySshOn">Musí tam být zapnuté SSH, abych se mohl přihlásit. Na Macu se jmenuje „Vzdálené přihlášení“.</string>
     <string name="devicesPackageAdminLine">Nic se tam nezměnilo. Požádejte někoho, kdo tam smí instalovat software, aby spustil tento řádek: %1$s</string>
     <string name="devicesPackageAdminUpdate">Nic se tam nezměnilo. Požádejte někoho, kdo tam smí instalovat software, aby HeyGM aktualizoval.</string>
     <string name="devicesPackageByAddress">V Ubuntu si instalace jeho balíčku může vyžádat heslo k jeho účtu na tom počítači.</string>

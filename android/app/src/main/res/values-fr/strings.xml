@@ -2443,7 +2443,8 @@
     <string name="devicesHomeUnreachableWay">Vérifiez que les deux ordinateurs restent sur le même réseau ou réseau privé, comme Tailscale. Votre GM continue de tourner là-bas ; redemandez.</string>
     <string name="devicesHomeWaitsLogin">Ouvrez une session une fois sur %1$s. Votre GM démarre alors, et la suite continue.</string>
     <string name="devicesJoinAddressChip">Rejoindre par son adresse</string>
-    <string name="devicesJoinAddressSub">Le compte et l’ordinateur, tels que vous vous y connectez en SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Pour un ordinateur auquel vous vous connectez déjà en SSH.</string>
+    <string name="devicesJoinAddressSub">Saisissez votre nom d’utilisateur là-bas, puis @, puis le nom de l’ordinateur. Un doute sur le port ? Laissez-le vide. %1$s</string>
     <string name="devicesJoinCancel">Annuler</string>
     <string name="devicesJoinConfirmStays">Votre GM reste sur l’ordinateur à l’adresse %1$s. Le contrôler d’ici ?</string>
     <string name="devicesJoinConfirmStaysPrivate">Votre GM reste sur l’ordinateur à l’adresse %1$s, ou sur votre réseau privé. Le contrôler d’ici ?</string>
@@ -2600,7 +2601,7 @@
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">La Session à distance doit y être activée.</string>
-    <string name="devicesNearbySshOn">Son serveur SSH, ou la Session à distance sur un Mac, doit être activé.</string>
+    <string name="devicesNearbySshOn">SSH doit y être activé pour que je puisse me connecter. Sur un Mac, cela s’appelle Session à distance.</string>
     <string name="devicesPackageAdminLine">Rien n’a changé là-bas. Demandez à une personne qui peut y installer des logiciels d’exécuter cette ligne : %1$s</string>
     <string name="devicesPackageAdminUpdate">Rien n’a changé là-bas. Demandez à une personne qui peut y installer des logiciels de mettre à jour HeyGM.</string>
     <string name="devicesPackageByAddress">Sous Ubuntu, l’installation de son paquet peut demander le mot de passe de son compte là-bas.</string>

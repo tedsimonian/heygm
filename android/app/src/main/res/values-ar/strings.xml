@@ -2716,7 +2716,8 @@
     <string name="devicesHomeUnreachableWay">تحقق من أن الحاسوبين يبقيان على الشبكة نفسها أو الشبكة الخاصة نفسها، مثل Tailscale. يبقى GM يعمل هناك؛ اطلب مجددًا.</string>
     <string name="devicesHomeWaitsLogin">سجّل الدخول على %1$s مرة واحدة. يبدأ GM حينها، ويستمر هذا.</string>
     <string name="devicesJoinAddressChip">الانضمام بعنوانه</string>
-    <string name="devicesJoinAddressSub">الحساب والحاسوب، كما تسجّل الدخول إليه عبر SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">لحاسوب تسجّل الدخول إليه بالفعل عبر SSH.</string>
+    <string name="devicesJoinAddressSub">اكتب اسم المستخدم هناك، ثم @، ثم اسم الحاسوب. لست متأكدًا من المنفذ؟ اتركه فارغًا. %1$s</string>
     <string name="devicesJoinCancel">إلغاء</string>
     <string name="devicesJoinConfirmStays">يبقى GM على الحاسوب على %1$s. هل تريد التحكم فيه من هنا؟</string>
     <string name="devicesJoinConfirmStaysPrivate">يبقى GM على الحاسوب على %1$s، أو على شبكتك الخاصة. هل تريد التحكم فيه من هنا؟</string>
@@ -2882,7 +2883,7 @@
     <string name="devicesNearbyPort">المنفذ</string>
     <string name="devicesNearbyPortPlaceholder">المنفذ 22</string>
     <string name="devicesNearbyRemoteLoginOn">يجب أن يكون «تسجيل الدخول عن بُعد» مفعّلًا هناك.</string>
-    <string name="devicesNearbySshOn">يجب أن يكون خادم SSH فيه مفعّلًا، أو «تسجيل الدخول عن بُعد» على Mac.</string>
+    <string name="devicesNearbySshOn">يجب أن يكون SSH مفعّلًا هناك كي أتمكن من تسجيل الدخول. اسمه على Mac «تسجيل الدخول عن بُعد».</string>
     <string name="devicesPackageAdminLine">لم يتغيّر شيء هناك. اطلب من شخص يستطيع تثبيت البرامج هناك أن يشغّل هذا السطر: %1$s</string>
     <string name="devicesPackageAdminUpdate">لم يتغيّر شيء هناك. اطلب من شخص يستطيع تثبيت البرامج هناك أن يحدّث HeyGM.</string>
     <string name="devicesPackageByAddress">على Ubuntu، قد يطلب تثبيت حزمته كلمة مرور حسابه هناك.</string>

@@ -2352,7 +2352,8 @@
     <string name="devicesHomeUnreachableWay">Check that both computers stay on the same network or private network, such as Tailscale. Your GM keeps running there; ask again.</string>
     <string name="devicesHomeWaitsLogin">Log in on %1$s once. Your GM starts then, and this goes on.</string>
     <string name="devicesJoinAddressChip">Join by its address</string>
-    <string name="devicesJoinAddressSub">The account and computer, as you sign in to it with SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">For a computer you already sign in to with SSH.</string>
+    <string name="devicesJoinAddressSub">Type your user name there, then @, then the computer\'s name. Not sure about the port? Leave it empty. %1$s</string>
     <string name="devicesJoinCancel">Cancel</string>
     <string name="devicesJoinConfirmStays">Your GM stays on the computer at %1$s. Control it from here?</string>
     <string name="devicesJoinConfirmStaysPrivate">Your GM stays on the computer at %1$s, or on your private network. Control it from here?</string>
@@ -2506,7 +2507,7 @@
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">Remote Login must be on there.</string>
-    <string name="devicesNearbySshOn">Its SSH server, or Remote Login on a Mac, must be on.</string>
+    <string name="devicesNearbySshOn">SSH must be on there, so I can sign in. On a Mac it is called Remote Login.</string>
     <string name="devicesPackageAdminLine">Nothing changed there. Ask someone who can install software there to run this line: %1$s</string>
     <string name="devicesPackageAdminUpdate">Nothing changed there. Ask someone who can install software there to update HeyGM.</string>
     <string name="devicesPackageByAddress">On Ubuntu, installing its package may ask for the password of its account there.</string>

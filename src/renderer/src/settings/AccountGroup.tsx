@@ -19,6 +19,7 @@ import {
   connectMethods,
   ProviderChips,
   type ProviderChipsProps,
+  stepBack,
 } from "../accounts/ConnectChips";
 import { type EnterpriseChoice, SignInStep } from "../accounts/SignInStep";
 import {
@@ -519,7 +520,16 @@ export function AccountGroup({
             data-arrived={landing.at === FOOT && landing.marked ? "" : undefined}
           >
             {listOpen ? (
-              <div ref={listRef} className="fm-subs-add-list">
+              // biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the list's buttons.
+              <div
+                ref={listRef}
+                className="fm-subs-add-list"
+                onKeyDown={(event) => {
+                  // Escape closes the open list, never Settings with it.
+                  if (event.key === "Escape" && stepBack(event.currentTarget))
+                    event.stopPropagation();
+                }}
+              >
                 <span className="fm-subs-add-title">{m.accountsListTitle()}</span>
                 {installs.wsl && !installs.installing && (
                   <p className="fm-connect-wsl" data-connect-wsl="">
@@ -540,7 +550,12 @@ export function AccountGroup({
                   variant="foot"
                 >
                   {listed.length > 0 && (
-                    <Button variant="ghost" data-add-ai-cancel="" onClick={closeList}>
+                    <Button
+                      variant="ghost"
+                      data-add-ai-cancel=""
+                      data-step-back=""
+                      onClick={closeList}
+                    >
                       {m.accountsConnectCancel()}
                     </Button>
                   )}

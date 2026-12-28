@@ -3,6 +3,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { plainProblem } from "@shared/plainProblem";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
 import { WELCOME_TITLE } from "@shared/welcome";
@@ -378,6 +379,28 @@ test("the start works by keys: an idea to begin from, a game that exists already
     await expect(page.locator('[data-game-path$="/build"]')).toBeVisible();
     expect(await projects()).toHaveLength(1);
   });
+});
+
+test("words sent on the Path before an AI is connected lead to the first sign-in, and are answered after it", async () => {
+  const { page } = launched;
+  const gate = page.locator("[data-first-run-gate]");
+  await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
+  await page.locator("[data-topbar]").getByRole("button", { name: m.shellNavPath() }).click();
+  await page.locator('[data-game-text="pitch"]').fill(`${ANSWER_PROMPT_MARKER} a cat?`);
+  await page.locator('[data-game-text="pitch"]').press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
+
+  // Section: the page that connects an AI takes the stage, with no card over it and no untrue word.
+  await expect(page.locator("[data-last-turn-words]").last()).toHaveText(
+    plainProblem("No signed-in model"),
+  );
+  await expect(gate.locator("[data-gate-main]")).toBeVisible();
+  expect(await page.evaluate(() => window.heygm.cards.list())).toEqual([]);
+  await page.screenshot({ path: test.info().outputPath("path-before-sign-in.png") });
+
+  // Section: the sign-in answers what was typed before it.
+  await connectThroughGate(page);
+  await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
 });
 
 // The approved ready-to-type plan: the box takes keys from the first frame,

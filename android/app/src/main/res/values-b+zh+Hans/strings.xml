@@ -2261,7 +2261,8 @@
     <string name="devicesHomeUnreachableWay">请确认两台电脑一直在同一网络或同一私有网络上，例如 Tailscale。你的 GM 会在那里继续运行；请再请求一次。</string>
     <string name="devicesHomeWaitsLogin">请在 %1$s 上登录一次。届时你的 GM 会启动，这里也会继续。</string>
     <string name="devicesJoinAddressChip">通过地址加入</string>
-    <string name="devicesJoinAddressSub">账户和电脑，按你用 SSH 登录它时的写法填写。%1$s</string>
+    <string name="devicesJoinAddressChipSub">适合你已经用 SSH 登录的电脑。</string>
+    <string name="devicesJoinAddressSub">输入你在那台电脑上的用户名，然后是 @，再输入电脑名称。不确定端口？留空即可。%1$s</string>
     <string name="devicesJoinCancel">取消</string>
     <string name="devicesJoinConfirmStays">你的 GM 留在位于 %1$s 的电脑上。要从这里控制它吗？</string>
     <string name="devicesJoinConfirmStaysPrivate">你的 GM 留在位于 %1$s 或你私有网络上的电脑上。要从这里控制它吗？</string>
@@ -2412,7 +2413,7 @@
     <string name="devicesNearbyPort">端口</string>
     <string name="devicesNearbyPortPlaceholder">端口 22</string>
     <string name="devicesNearbyRemoteLoginOn">那台电脑必须打开“远程登录”。</string>
-    <string name="devicesNearbySshOn">它的 SSH 服务器（在 Mac 上为“远程登录”）必须打开。</string>
+    <string name="devicesNearbySshOn">那台电脑必须打开 SSH，我才能登录。在 Mac 上，它叫“远程登录”。</string>
     <string name="devicesPackageAdminLine">那边没有任何变化。请能在那边安装软件的人运行这一行： %1$s</string>
     <string name="devicesPackageAdminUpdate">那边没有任何变化。请能在那边安装软件的人更新 HeyGM。</string>
     <string name="devicesPackageByAddress">在 Ubuntu 上，安装它的软件包时可能会要求输入它那边账户的密码。</string>

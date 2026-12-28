@@ -26,13 +26,15 @@ The caption asks one thing at a time and holds one filled button on each page (`
    A Windows PC with WSL gets a line on why Windows needs its own Claude Code (`docs/claude-client.md`).
    Under it, **Use another AI** opens the list, and the corner's **Use another computer** opens the question of where the GM lives.
 2. **Which AI do you use?**
-   The list Settings has (`ConnectChips`): the first four AIs as rows, with **Show more** for the rest, Codex CLI's install and Custom API.
+   The list Settings has (`ConnectChips`): the first four AIs as rows, with **Show more** for the rest and Custom API.
+   Codex signs in without its CLI, so that install stays in Settings.
+   A key page's **Submit** waits until something is typed, and a blank key saves no account (`buildAuthInteraction`).
 3. **Where should I live?**
    Three equal choices with "Pick a computer that stays on.
    You can move me later." above them:
    **This computer** returns to the start,
    **Another computer** opens the setup over SSH with the commands route one press away ("Setting it up from here" below),
-   and **I already run somewhere** opens the ways to join a GM on another computer.
+   and **I already run somewhere** opens the ways to join a GM on another computer, each a card like these.
    Tab reaches each choice, the arrow keys move between them, and Enter or Space opens one.
 4. **Installing.**
    The client's name, one line on the step under way with its time so far, and a bar of blocks.
@@ -45,7 +47,8 @@ The caption asks one thing at a time and holds one filled button on each page (`
 5. **Ready or stopped.**
    Ready has **Sign in to Claude** alone; a stop says what happened in one line and has **Try again**.
 
-**Back** on each page goes to the page it came from.
+**Back** on each page goes to the page it came from, and Escape presses the page's Back or Cancel (`stepBack`).
+Words sent from the Path before an AI is connected wait on this page with no card over it, and are answered after the sign-in (`FirstmateSeat.gateUp`).
 A gate that closes and comes back starts at the first page, except while an install runs or its end still asks something: that page opens then, after a restart of the window too.
 An organization's remote access policy (`disableRemoteAccess`,
 or an `allowRemoteAccess` list;

@@ -223,6 +223,7 @@ Custom API and Codex CLI's install (`ConnectChips`,
 `src/renderer/src/accounts/ConnectChips.tsx`);
 a row takes the keyboard's focus when a card or a step elsewhere asks for that AI.
 Claude's row says "Installs Claude Code first" where the computer named by that group lacks it, and a press installs it; **Install Codex CLI** does the same behind Show more.
+Escape in the open list closes it, not Settings.
 A click starts a setup task, an operation that needs no model account, and runs the vendor’s own installer as that computer’s user without asking for administrator rights.
 The installer is fixed by the choice of client; the window sends no command, path or URL.
 The installer gets no input, and `CODEX_NON_INTERACTIVE=1` keeps Codex from asking to start on the terminal that launched HeyGM.

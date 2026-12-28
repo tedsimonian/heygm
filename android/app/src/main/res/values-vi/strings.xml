@@ -2261,7 +2261,8 @@
     <string name="devicesHomeUnreachableWay">Hãy kiểm tra xem cả hai máy tính có đang ở cùng một mạng hoặc mạng riêng như Tailscale không. GM của bạn vẫn tiếp tục chạy ở đó; hãy hỏi lại.</string>
     <string name="devicesHomeWaitsLogin">Hãy đăng nhập trên %1$s một lần. Khi đó GM của bạn sẽ khởi chạy và quá trình này sẽ tiếp tục.</string>
     <string name="devicesJoinAddressChip">Tham gia bằng địa chỉ</string>
-    <string name="devicesJoinAddressSub">Tài khoản và máy tính, đúng như cách bạn đăng nhập vào đó bằng SSH. %1$s</string>
+    <string name="devicesJoinAddressChipSub">Dành cho máy tính bạn đã đăng nhập bằng SSH.</string>
+    <string name="devicesJoinAddressSub">Nhập tên người dùng của bạn trên máy đó, rồi @, rồi tên máy tính. Không chắc về cổng? Hãy để trống. %1$s</string>
     <string name="devicesJoinCancel">Hủy</string>
     <string name="devicesJoinConfirmStays">GM của bạn vẫn ở trên máy tính tại %1$s. Điều khiển GM từ đây?</string>
     <string name="devicesJoinConfirmStaysPrivate">GM của bạn vẫn ở trên máy tính tại %1$s, hoặc trên mạng riêng của bạn. Điều khiển GM từ đây?</string>
@@ -2412,7 +2413,7 @@
     <string name="devicesNearbyPort">Cổng</string>
     <string name="devicesNearbyPortPlaceholder">Cổng 22</string>
     <string name="devicesNearbyRemoteLoginOn">Đăng nhập từ xa phải được bật ở đó.</string>
-    <string name="devicesNearbySshOn">Máy chủ SSH của máy, hoặc Đăng nhập từ xa trên máy Mac, phải được bật.</string>
+    <string name="devicesNearbySshOn">SSH phải được bật ở đó để tôi có thể đăng nhập. Trên máy Mac, mục này tên là Đăng nhập từ xa.</string>
     <string name="devicesPackageAdminLine">Chưa có gì thay đổi ở đó. Hãy nhờ người có quyền cài đặt phần mềm ở đó chạy dòng lệnh này: %1$s</string>
     <string name="devicesPackageAdminUpdate">Chưa có gì thay đổi ở đó. Hãy nhờ người có quyền cài đặt phần mềm ở đó cập nhật HeyGM.</string>
     <string name="devicesPackageByAddress">Trên Ubuntu, việc cài đặt gói của ứng dụng có thể yêu cầu mật khẩu của tài khoản ở đó.</string>

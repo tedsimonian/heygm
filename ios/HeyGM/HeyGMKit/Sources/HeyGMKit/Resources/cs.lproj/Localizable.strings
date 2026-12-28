@@ -1985,7 +1985,8 @@
 "devicesHomeUnreachableWay" = "Zkontrolujte, že oba počítače zůstávají ve stejné síti nebo privátní síti, například Tailscale. Váš GM tam dál běží; zeptejte se znovu.";
 "devicesHomeWaitsLogin" = "Jednou se přihlaste na počítači %1$@. Pak se váš GM spustí a nastavení bude pokračovat.";
 "devicesJoinAddressChip" = "Připojit se podle adresy";
-"devicesJoinAddressSub" = "Účet a počítač tak, jak se k němu přihlašujete přes SSH. %1$@";
+"devicesJoinAddressChipSub" = "Pro počítač, ke kterému se už přihlašujete přes SSH.";
+"devicesJoinAddressSub" = "Napište své uživatelské jméno na tom počítači, pak @ a název počítače. Nejste si jistí portem? Nechte ho prázdný. %1$@";
 "devicesJoinCancel" = "Zrušit";
 "devicesJoinConfirmStays" = "Váš GM zůstane na počítači na adrese %1$@. Ovládat ho odsud?";
 "devicesJoinConfirmStaysPrivate" = "Váš GM zůstane na počítači na adrese %1$@ nebo ve vaší privátní síti. Ovládat ho odsud?";
@@ -2127,7 +2128,7 @@
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";
 "devicesNearbyRemoteLoginOn" = "Musí tam být zapnuté „Vzdálené přihlášení“.";
-"devicesNearbySshOn" = "Musí na něm být zapnutý server SSH, na Macu „Vzdálené přihlášení“.";
+"devicesNearbySshOn" = "Musí tam být zapnuté SSH, abych se mohl přihlásit. Na Macu se jmenuje „Vzdálené přihlášení“.";
 "devicesPackageAdminLine" = "Nic se tam nezměnilo. Požádejte někoho, kdo tam smí instalovat software, aby spustil tento řádek: %1$@";
 "devicesPackageAdminUpdate" = "Nic se tam nezměnilo. Požádejte někoho, kdo tam smí instalovat software, aby HeyGM aktualizoval.";
 "devicesPackageByAddress" = "V Ubuntu si instalace jeho balíčku může vyžádat heslo k jeho účtu na tom počítači.";

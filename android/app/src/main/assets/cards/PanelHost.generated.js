@@ -80615,41 +80615,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Join by its address`;
   }
+  function devicesJoinAddressChipSub() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لحاسوب تسجّل الدخول إليه بالفعل عبر SSH.`;
+      case "cs":
+        return `Pro počítač, ke kterému se už přihlašujete přes SSH.`;
+      case "de":
+        return `Für einen Computer, bei dem du dich schon per SSH anmeldest.`;
+      case "es":
+        return `Para una computadora en la que ya inicias sesión con SSH.`;
+      case "fr":
+        return `Pour un ordinateur auquel vous vous connectez déjà en SSH.`;
+      case "ja":
+        return `すでに SSH でサインインしているコンピューター向けです。`;
+      case "ko":
+        return `이미 SSH로 로그인하는 컴퓨터에 알맞아요.`;
+      case "pl":
+        return `Dla komputera, do którego już logujesz się przez SSH.`;
+      case "pt-BR":
+        return `Para um computador em que você já faz login com SSH.`;
+      case "ru":
+        return `Для компьютера, на который вы уже входите по SSH.`;
+      case "vi":
+        return `Dành cho máy tính bạn đã đăng nhập bằng SSH.`;
+      case "zh-Hans":
+        return `适合你已经用 SSH 登录的电脑。`;
+      case "zh-Hant":
+        return `適合你已經用 SSH 登入的電腦。`;
+      case "en-XA":
+        return `[Ƒöŕ á çöɱþûţéŕ ýöû áļŕéáðý šîĝñ îñ ţö ŵîţĥ ŠŠĤ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮For a computer you already sign in to with SSH.‬`;
+    }
+    return `For a computer you already sign in to with SSH.`;
+  }
   function devicesJoinAddressSub(input2) {
     const mustBeOn = input2.mustBeOn;
     switch (currentLanguage()) {
       case "ar":
-        return `الحساب والحاسوب، كما تسجّل الدخول إليه عبر SSH. ${mustBeOn}`;
+        return `اكتب اسم المستخدم هناك، ثم @، ثم اسم الحاسوب. لست متأكدًا من المنفذ؟ اتركه فارغًا. ${mustBeOn}`;
       case "cs":
-        return `Účet a počítač tak, jak se k němu přihlašujete přes SSH. ${mustBeOn}`;
+        return `Napište své uživatelské jméno na tom počítači, pak @ a název počítače. Nejste si jistí portem? Nechte ho prázdný. ${mustBeOn}`;
       case "de":
-        return `Das Konto und der Computer, so wie du dich per SSH dort anmeldest. ${mustBeOn}`;
+        return `Gib deinen Benutzernamen dort ein, dann @, dann den Namen des Computers. Unsicher beim Port? Lass ihn leer. ${mustBeOn}`;
       case "es":
-        return `La cuenta y la computadora, tal como inicias sesión en ella con SSH. ${mustBeOn}`;
+        return `Escribe tu nombre de usuario allí, luego @ y el nombre de la computadora. ¿No sabes el puerto? Déjalo vacío. ${mustBeOn}`;
       case "fr":
-        return `Le compte et l’ordinateur, tels que vous vous y connectez en SSH. ${mustBeOn}`;
+        return `Saisissez votre nom d’utilisateur là-bas, puis @, puis le nom de l’ordinateur. Un doute sur le port ? Laissez-le vide. ${mustBeOn}`;
       case "ja":
-        return `SSH でサインインするときと同じ形式のアカウントとコンピューター。${mustBeOn}`;
+        return `そのコンピューターでのユーザー名、@、コンピューター名の順に入力します。ポートがわからなければ空のままにしてください。${mustBeOn}`;
       case "ko":
-        return `SSH로 로그인할 때 쓰는 계정과 컴퓨터예요. ${mustBeOn}`;
+        return `그 컴퓨터의 사용자 이름, @, 컴퓨터 이름을 차례로 입력하세요. 포트를 잘 모르면 비워 두세요. ${mustBeOn}`;
       case "pl":
-        return `Konto i komputer, tak jak przy logowaniu przez SSH. ${mustBeOn}`;
+        return `Wpisz swoją nazwę użytkownika na tym komputerze, potem @ i nazwę komputera. Nie znasz portu? Zostaw puste pole. ${mustBeOn}`;
       case "pt-BR":
-        return `A conta e o computador, do jeito que você faz login nele com SSH. ${mustBeOn}`;
+        return `Digite seu nome de usuário lá, depois @ e o nome do computador. Não sabe a porta? Deixe em branco. ${mustBeOn}`;
       case "ru":
-        return `Аккаунт и компьютер — как при входе по SSH. ${mustBeOn}`;
+        return `Введите имя пользователя на том компьютере, затем @ и имя компьютера. Не знаете порт? Оставьте поле пустым. ${mustBeOn}`;
       case "vi":
-        return `Tài khoản và máy tính, đúng như cách bạn đăng nhập vào đó bằng SSH. ${mustBeOn}`;
+        return `Nhập tên người dùng của bạn trên máy đó, rồi @, rồi tên máy tính. Không chắc về cổng? Hãy để trống. ${mustBeOn}`;
       case "zh-Hans":
-        return `账户和电脑，按你用 SSH 登录它时的写法填写。${mustBeOn}`;
+        return `输入你在那台电脑上的用户名，然后是 @，再输入电脑名称。不确定端口？留空即可。${mustBeOn}`;
       case "zh-Hant":
-        return `帳號和電腦，照你用 SSH 登入它時的寫法輸入。${mustBeOn}`;
+        return `輸入你在那台電腦上的使用者名稱，接著是 @，再輸入電腦名稱。不確定連接埠？留空即可。${mustBeOn}`;
       case "en-XA":
-        return `[Ţĥé áççöûñţ áñð çöɱþûţéŕ, áš ýöû šîĝñ îñ ţö îţ ŵîţĥ ŠŠĤ. ${mustBeOn} ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţýþé ýöûŕ ûšéŕ ñáɱé ţĥéŕé, ţĥéñ @, ţĥéñ ţĥé çöɱþûţéŕ'š ñáɱé. Ñöţ šûŕé áƀöûţ ţĥé þöŕţ? Ļéáṽé îţ éɱþţý. ${mustBeOn} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The account and computer, as you sign in to it with SSH. ‬${mustBeOn}`;
+        return `‮Type your user name there, then @, then the computer's name. Not sure about the port? Leave it empty. ‬${mustBeOn}`;
     }
-    return `The account and computer, as you sign in to it with SSH. ${mustBeOn}`;
+    return `Type your user name there, then @, then the computer's name. Not sure about the port? Leave it empty. ${mustBeOn}`;
   }
   function devicesJoinCancel() {
     switch (currentLanguage()) {
@@ -86090,37 +86125,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesNearbySshOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `يجب أن يكون خادم SSH فيه مفعّلًا، أو «تسجيل الدخول عن بُعد» على Mac.`;
+        return `يجب أن يكون SSH مفعّلًا هناك كي أتمكن من تسجيل الدخول. اسمه على Mac «تسجيل الدخول عن بُعد».`;
       case "cs":
-        return `Musí na něm být zapnutý server SSH, na Macu „Vzdálené přihlášení“.`;
+        return `Musí tam být zapnuté SSH, abych se mohl přihlásit. Na Macu se jmenuje „Vzdálené přihlášení“.`;
       case "de":
-        return `Sein SSH-Server muss aktiviert sein, auf einem Mac die „Entfernte Anmeldung“.`;
+        return `Dort muss SSH aktiviert sein, damit ich mich anmelden kann. Auf einem Mac heißt es „Entfernte Anmeldung“.`;
       case "es":
-        return `Debe estar activado su servidor SSH, o la Sesión remota en una Mac.`;
+        return `Allí debe estar activado SSH para que pueda iniciar sesión. En una Mac se llama Sesión remota.`;
       case "fr":
-        return `Son serveur SSH, ou la Session à distance sur un Mac, doit être activé.`;
+        return `SSH doit y être activé pour que je puisse me connecter. Sur un Mac, cela s’appelle Session à distance.`;
       case "ja":
-        return `SSH サーバー（Mac では「リモートログイン」）がオンになっている必要があります。`;
+        return `サインインできるように、そちらで SSH をオンにしておく必要があります。Mac では「リモートログイン」という名前です。`;
       case "ko":
-        return `그 컴퓨터의 SSH 서버가 켜져 있어야 해요. Mac에서는 원격 로그인을 켜면 돼요.`;
+        return `제가 로그인할 수 있도록 그 컴퓨터에서 SSH가 켜져 있어야 해요. Mac에서는 원격 로그인이라고 해요.`;
       case "pl":
-        return `Jego serwer SSH, a na Macu „Zdalne logowanie”, musi być włączony.`;
+        return `SSH musi być tam włączone, żeby dało się zalogować. Na Macu nazywa się to „Zdalne logowanie”.`;
       case "pt-BR":
-        return `O servidor SSH dele, ou o Login Remoto em um Mac, precisa estar ativado.`;
+        return `O SSH precisa estar ativado lá para eu fazer login. Em um Mac, ele se chama Login Remoto.`;
       case "ru":
-        return `На нём должен быть включён SSH-сервер (на Mac — «Удаленный вход»).`;
+        return `Чтобы я мог войти, там должен быть включён SSH. На Mac он называется «Удаленный вход».`;
       case "vi":
-        return `Máy chủ SSH của máy, hoặc Đăng nhập từ xa trên máy Mac, phải được bật.`;
+        return `SSH phải được bật ở đó để tôi có thể đăng nhập. Trên máy Mac, mục này tên là Đăng nhập từ xa.`;
       case "zh-Hans":
-        return `它的 SSH 服务器（在 Mac 上为“远程登录”）必须打开。`;
+        return `那台电脑必须打开 SSH，我才能登录。在 Mac 上，它叫“远程登录”。`;
       case "zh-Hant":
-        return `它的 SSH 伺服器（在 Mac 上是「遠端登入」）必須開啟。`;
+        return `那台電腦必須開啟 SSH，我才能登入。在 Mac 上，它叫「遠端登入」。`;
       case "en-XA":
-        return `[Îţš ŠŠĤ šéŕṽéŕ, öŕ Ŕéɱöţé Ļöĝîñ öñ á Ṁáç, ɱûšţ ƀé öñ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[ŠŠĤ ɱûšţ ƀé öñ ţĥéŕé, šö Î çáñ šîĝñ îñ. Öñ á Ṁáç îţ îš çáļļéð Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its SSH server, or Remote Login on a Mac, must be on.‬`;
+        return `‮SSH must be on there, so I can sign in. On a Mac it is called Remote Login.‬`;
     }
-    return `Its SSH server, or Remote Login on a Mac, must be on.`;
+    return `SSH must be on there, so I can sign in. On a Mac it is called Remote Login.`;
   }
   function devicesPackageAdminLine(input2) {
     const line2 = input2.line;
@@ -385118,6 +385153,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesHomeUnreachableWay,
     devicesHomeWaitsLogin,
     devicesJoinAddressChip,
+    devicesJoinAddressChipSub,
     devicesJoinAddressSub,
     devicesJoinCancel,
     devicesJoinConfirmStays,
@@ -394965,6 +395001,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesHomeUnreachableWay": [],
     "devicesHomeWaitsLogin": ["computer"],
     "devicesJoinAddressChip": [],
+    "devicesJoinAddressChipSub": [],
     "devicesJoinAddressSub": ["mustBeOn"],
     "devicesJoinCancel": [],
     "devicesJoinConfirmStays": ["address"],
@@ -421051,6 +421088,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     return /\bWebSocket closed 1009\b/i.test(error2);
   }
   const SIGN_IN_LINE = "the provider did not accept your sign-in - sign in again";
+  const NO_SIGN_IN_LINE = "no signed-in AI can answer - sign in to one first";
   const ALLOWANCE_LINE = "your plan's allowance ran out - it comes back when it resets";
   const GIT_RULES = [
     {
@@ -421235,8 +421273,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     ...MERGE_HOLD_RULES,
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,
+    { test: (error2) => error2.includes("No signed-in model"), line: NO_SIGN_IN_LINE },
     {
-      test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
+      test: (error2) => isAuthFailureMessage(error2),
       line: SIGN_IN_LINE,
       readsClass: true
     },
