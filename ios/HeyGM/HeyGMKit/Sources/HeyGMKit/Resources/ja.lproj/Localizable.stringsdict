@@ -1179,6 +1179,34 @@
       <string>%1$ld行</string>
     </dict>
   </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@、助っ人%1$ld人</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld件すべて表示</string>
+    </dict>
+  </dict>
   <key>crewmateCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

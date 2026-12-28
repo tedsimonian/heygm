@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { openDatabase } from "../../../src/core/storage/db";
+import { SettingsStore } from "../../../src/core/storage/settingsStore";
 import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
 import type { HomeRead } from "../browserFreshHome";
@@ -40,6 +41,9 @@ export const asked: HomeRead[] = CREW_ON.flatMap((crew, computer) =>
 export default function seed(userDataDir: string, { peers }: Input): void {
   const db = openDatabase(userDataDir);
   try {
+    // Activity stays off the rails until the person keeps it open.
+    const settings = new SettingsStore(db);
+    settings.setLayout({ ...settings.getLayout(), hiddenPanels: { activity: false } });
     const tasks = new TaskService({ db, strict: true });
     CREW_ON.forEach((crew, computer) => {
       const deviceId = computer === 0 ? undefined : peers[computer - 1];

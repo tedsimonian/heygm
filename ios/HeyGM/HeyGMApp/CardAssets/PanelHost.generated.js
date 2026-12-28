@@ -69929,6 +69929,456 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A part`;
   }
+  function crewAreaAsk(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب من GM: ${place}`;
+      case "cs":
+        return `Požádat GM: ${place}`;
+      case "de":
+        return `Deinen GM um ${place} bitten`;
+      case "es":
+        return `Pedir ${place} a tu GM`;
+      case "fr":
+        return `Demander ${place} à votre GM`;
+      case "ja":
+        return `GMに${place}を頼む`;
+      case "ko":
+        return `GM에게 ${place} 요청`;
+      case "pl":
+        return `Poproś swojego GM: ${place}`;
+      case "pt-BR":
+        return `Pedir ${place} ao seu GM`;
+      case "ru":
+        return `Попросить GM: ${place}`;
+      case "vi":
+        return `Nhờ GM làm ${place}`;
+      case "zh-Hans":
+        return `请 GM 做${place}`;
+      case "zh-Hant":
+        return `請 GM 做${place}`;
+      case "en-XA":
+        return `[Åšķ ýöûŕ ĜṀ ƒöŕ ${place} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask your GM for ‬${place}`;
+    }
+    return `Ask your GM for ${place}`;
+  }
+  function crewAreaAskDraft(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ بـ ${place}:`;
+      case "cs":
+        return `Začni s: ${place}:`;
+      case "de":
+        return `Fang mit ${place} an:`;
+      case "es":
+        return `Empieza con ${place}:`;
+      case "fr":
+        return `Commencer par ${place} :`;
+      case "ja":
+        return `${place}から始めて:`;
+      case "ko":
+        return `${place}부터 시작해 줘:`;
+      case "pl":
+        return `Zacznij od: ${place}:`;
+      case "pt-BR":
+        return `Comece por ${place}:`;
+      case "ru":
+        return `Начни с раздела «${place}»:`;
+      case "vi":
+        return `Bắt đầu với ${place}:`;
+      case "zh-Hans":
+        return `先做${place}：`;
+      case "zh-Hant":
+        return `先做${place}：`;
+      case "en-XA":
+        return `[Šţáŕţ ŵîţĥ ${place}: ~~~~]`;
+      case "ar-XB":
+        return `‮Start with ‬${place}‮:‬`;
+    }
+    return `Start with ${place}:`;
+  }
+  function crewAreaEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يعمل هنا بعد. سأرسل مساعدًا عندما تحتاج لعبتك إليه.`;
+      case "cs":
+        return `Zatím tu nikdo nepracuje. Pošlu pomocníka, až to vaše hra bude potřebovat.`;
+      case "de":
+        return `Hier arbeitet noch niemand. Ich schicke jemanden, wenn dein Spiel es braucht.`;
+      case "es":
+        return `Aquí aún no trabaja nadie. Enviaré un ayudante cuando tu juego lo necesite.`;
+      case "fr":
+        return `Personne ne travaille encore ici. J'enverrai un assistant quand votre jeu en aura besoin.`;
+      case "ja":
+        return `まだ誰も作業していません。ゲームに必要になったら助っ人を送ります。`;
+      case "ko":
+        return `아직 여기서 일하는 도우미가 없습니다. 게임에 필요할 때 도우미를 보냅니다.`;
+      case "pl":
+        return `Nikt tu jeszcze nie pracuje. Wyślę pomocnika, gdy gra będzie tego potrzebować.`;
+      case "pt-BR":
+        return `Ninguém trabalha aqui ainda. Envio um ajudante quando seu jogo precisar.`;
+      case "ru":
+        return `Здесь пока никто не работает. Я пришлю помощника, когда он понадобится игре.`;
+      case "vi":
+        return `Chưa có ai làm việc ở đây. Tôi sẽ cử người giúp khi trò chơi của bạn cần.`;
+      case "zh-Hans":
+        return `这里还没有人工作。游戏需要时，我会派帮手来。`;
+      case "zh-Hant":
+        return `這裡還沒有人工作。遊戲需要時，我會派幫手來。`;
+      case "en-XA":
+        return `[Ñöƀöðý ŵöŕķš ĥéŕé ýéţ. Î šéñð á ĥéļþéŕ ŵĥéñ ýöûŕ ĝáɱé ñééðš îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody works here yet. I send a helper when your game needs it.‬`;
+    }
+    return `Nobody works here yet. I send a helper when your game needs it.`;
+  }
+  function crewAreaHelpers(input2) {
+    const count = formatNumber(input2.count);
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${place}، ${count} مساعد`;
+          case "one":
+            return `${place}، مساعد واحد (${count})`;
+          case "two":
+            return `${place}، مساعدان (${count})`;
+          case "few":
+            return `${place}، ${count} مساعدين`;
+          case "many":
+            return `${place}، ${count} مساعدًا`;
+          default:
+            return `${place}، ${count} مساعد`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} pomocník`;
+          case "few":
+            return `${place}, ${count} pomocníci`;
+          case "many":
+            return `${place}, ${count} pomocníka`;
+          default:
+            return `${place}, ${count} pomocníků`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} Helfer`;
+          default:
+            return `${place}, ${count} Helfer`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} ayudante`;
+          case "many":
+            return `${place}, ${count} ayudantes`;
+          default:
+            return `${place}, ${count} ayudantes`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} assistant`;
+          case "many":
+            return `${place}, ${count} assistants`;
+          default:
+            return `${place}, ${count} assistants`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${place}、助っ人${count}人`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${place}, 도우미 ${count}명`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} pomocnik`;
+          case "few":
+            return `${place}, ${count} pomocników`;
+          case "many":
+            return `${place}, ${count} pomocników`;
+          default:
+            return `${place}, ${count} pomocnika`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} ajudante`;
+          case "many":
+            return `${place}, ${count} ajudantes`;
+          default:
+            return `${place}, ${count} ajudantes`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${place}, ${count} помощник`;
+          case "few":
+            return `${place}, ${count} помощника`;
+          case "many":
+            return `${place}, ${count} помощников`;
+          default:
+            return `${place}, ${count} помощника`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${place}, ${count} người giúp`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${place}，${count} 个帮手`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${place}，${count} 個幫手`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${place}, ${count} ĥéļþéŕ ~~~]`;
+          default:
+            return `[${place}, ${count} ĥéļþéŕš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${place}‮, ‬${count}‮ helper‬`;
+          default:
+            return `${place}‮, ‬${count}‮ helpers‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${place}, ${count} helper`;
+      default:
+        return `${place}, ${count} helpers`;
+    }
+  }
+  function crewAreaResting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أحد يعمل هنا الآن. المساعدون في استراحة.`;
+      case "cs":
+        return `Teď tu nikdo nepracuje. Pomocníci odpočívají.`;
+      case "de":
+        return `Hier arbeitet gerade niemand. Die Helfer machen Pause.`;
+      case "es":
+        return `Ahora mismo nadie trabaja aquí. Los ayudantes descansan.`;
+      case "fr":
+        return `Personne ne travaille ici en ce moment. Les assistants sont en pause.`;
+      case "ja":
+        return `今は誰も作業していません。ヘルパーは休憩中です。`;
+      case "ko":
+        return `지금은 여기서 일하는 도우미가 없습니다. 도우미들은 쉬고 있습니다.`;
+      case "pl":
+        return `Teraz nikt tu nie pracuje. Pomocnicy odpoczywają.`;
+      case "pt-BR":
+        return `Ninguém está trabalhando aqui agora. Os ajudantes estão descansando.`;
+      case "ru":
+        return `Сейчас здесь никто не работает. Помощники отдыхают.`;
+      case "vi":
+        return `Hiện không ai đang làm việc ở đây. Các trợ thủ đang nghỉ.`;
+      case "zh-Hans":
+        return `现在这里没有人在工作。助手们正在休息。`;
+      case "zh-Hant":
+        return `現在這裡沒有人在工作。助手們正在休息。`;
+      case "en-XA":
+        return `[Ñöƀöðý îš ƀûšý ĥéŕé ŕîĝĥţ ñöŵ. Ţĥé ĥéļþéŕš áŕé ŕéšţîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nobody is busy here right now. The helpers are resting.‬`;
+    }
+    return `Nobody is busy here right now. The helpers are resting.`;
+  }
+  function crewComputerAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أستطيع الوصول إليه الآن. ينتظر مساعدوه حتى يعود.`;
+      case "cs":
+        return `Teď se k němu nedostanu. Jeho pomocníci čekají, než se vrátí.`;
+      case "de":
+        return `Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.`;
+      case "es":
+        return `Ahora no puedo conectar con él. Sus ayudantes esperan hasta que vuelva.`;
+      case "fr":
+        return `Je n'arrive pas à le joindre pour l'instant. Ses assistants attendent son retour.`;
+      case "ja":
+        return `今は接続できません。戻るまで助っ人は待っています。`;
+      case "ko":
+        return `지금은 연결할 수 없습니다. 돌아올 때까지 도우미들이 기다립니다.`;
+      case "pl":
+        return `Nie mogę się teraz z nim połączyć. Jego pomocnicy czekają, aż wróci.`;
+      case "pt-BR":
+        return `Não consigo acessá-lo agora. Os ajudantes dele esperam até ele voltar.`;
+      case "ru":
+        return `Сейчас до него не достучаться. Его помощники ждут, пока он вернётся.`;
+      case "vi":
+        return `Hiện tôi không kết nối được với máy này. Những người giúp ở đó chờ đến khi máy trở lại.`;
+      case "zh-Hans":
+        return `我现在连不上它。它的帮手会等到它恢复。`;
+      case "zh-Hant":
+        return `我現在連不上它。它的幫手會等到它恢復。`;
+      case "en-XA":
+        return `[Î çáñ'ţ ŕéáçĥ îţ ŕîĝĥţ ñöŵ. Îţš ĥéļþéŕš ŵáîţ ûñţîļ îţ îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I can't reach it right now. Its helpers wait until it is back.‬`;
+    }
+    return `I can't reach it right now. Its helpers wait until it is back.`;
+  }
+  function crewComputerAwayEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أستطيع الوصول إليه الآن. لم يكن هناك شيء قيد التشغيل.`;
+      case "cs":
+        return `Teď se k němu nedostanu. Nic na něm neběželo.`;
+      case "de":
+        return `Ich erreiche ihn gerade nicht. Dort lief nichts.`;
+      case "es":
+        return `Ahora no puedo conectar con él. No había nada en marcha allí.`;
+      case "fr":
+        return `Je n'arrive pas à le joindre pour l'instant. Rien n'y tournait.`;
+      case "ja":
+        return `今は接続できません。そこでは何も動いていませんでした。`;
+      case "ko":
+        return `지금은 연결할 수 없습니다. 그곳에서 실행 중인 작업은 없었습니다.`;
+      case "pl":
+        return `Nie mogę się teraz z nim połączyć. Nic tam nie działało.`;
+      case "pt-BR":
+        return `Não consigo acessá-lo agora. Nada estava em execução lá.`;
+      case "ru":
+        return `Сейчас до него не достучаться. Там ничего не выполнялось.`;
+      case "vi":
+        return `Hiện tôi không kết nối được với máy này. Không có gì đang chạy ở đó.`;
+      case "zh-Hans":
+        return `我现在连不上它。那里没有正在运行的任务。`;
+      case "zh-Hant":
+        return `我現在連不上它。那裡沒有正在執行的任務。`;
+      case "en-XA":
+        return `[Î çáñ'ţ ŕéáçĥ îţ ŕîĝĥţ ñöŵ. Ñöţĥîñĝ ŵáš ŕûññîñĝ ţĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I can't reach it right now. Nothing was running there.‬`;
+    }
+    return `I can't reach it right now. Nothing was running there.`;
+  }
+  function crewComputerReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنه يعمل وجاهز. سأرسل إليه مهمة عند وجود واحدة.`;
+      case "cs":
+        return `Je zapnutý a připravený. Pošlu mu práci, až nějaká bude.`;
+      case "de":
+        return `Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.`;
+      case "es":
+        return `Está encendido y listo. Le daré una tarea cuando haya una.`;
+      case "fr":
+        return `Il est allumé et prêt. Je lui donnerai une tâche dès qu'il y en aura une.`;
+      case "ja":
+        return `電源が入っていて準備できています。仕事ができたら送ります。`;
+      case "ko":
+        return `켜져 있고 준비되었습니다. 할 일이 생기면 보냅니다.`;
+      case "pl":
+        return `Jest włączony i gotowy. Dostanie zadanie, gdy jakieś się pojawi.`;
+      case "pt-BR":
+        return `Está ligado e pronto. Envio uma tarefa quando houver uma.`;
+      case "ru":
+        return `Он включён и готов. Я дам ему задачу, когда она появится.`;
+      case "vi":
+        return `Máy đang bật và sẵn sàng. Tôi sẽ giao việc khi có.`;
+      case "zh-Hans":
+        return `它已开机并准备就绪。有任务时我会派给它。`;
+      case "zh-Hant":
+        return `它已開機並準備就緒。有任務時我會派給它。`;
+      case "en-XA":
+        return `[Îţ îš öñ áñð ŕéáðý. Î šéñð îţ á ĵöƀ ŵĥéñ ţĥéŕé îš öñé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is on and ready. I send it a job when there is one.‬`;
+    }
+    return `It is on and ready. I send it a job when there is one.`;
+  }
+  function crewFamilyBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البناء`;
+      case "cs":
+        return `Vývoj`;
+      case "de":
+        return `Entwicklung`;
+      case "es":
+        return `Desarrollo`;
+      case "fr":
+        return `Développement`;
+      case "ja":
+        return `開発`;
+      case "ko":
+        return `개발`;
+      case "pl":
+        return `Produkcja`;
+      case "pt-BR":
+        return `Desenvolvimento`;
+      case "ru":
+        return `Разработка`;
+      case "vi":
+        return `Phát triển`;
+      case "zh-Hans":
+        return `开发`;
+      case "zh-Hant":
+        return `開發`;
+      case "en-XA":
+        return `[Ɓûîļð ~~]`;
+      case "ar-XB":
+        return `‮Build‬`;
+    }
+    return `Build`;
+  }
+  function crewFamilyDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصميم`;
+      case "cs":
+        return `Design`;
+      case "de":
+        return `Design`;
+      case "es":
+        return `Diseño`;
+      case "fr":
+        return `Design`;
+      case "ja":
+        return `デザイン`;
+      case "ko":
+        return `디자인`;
+      case "pl":
+        return `Projektowanie`;
+      case "pt-BR":
+        return `Design`;
+      case "ru":
+        return `Дизайн`;
+      case "vi":
+        return `Thiết kế`;
+      case "zh-Hans":
+        return `设计`;
+      case "zh-Hant":
+        return `設計`;
+      case "en-XA":
+        return `[Ðéšîĝñ ~~]`;
+      case "ar-XB":
+        return `‮Design‬`;
+    }
+    return `Design`;
+  }
   function crewFirstmateLabel(input2) {
     const state2 = input2.state;
     switch (currentLanguage()) {
@@ -70216,6 +70666,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${finished} finished, ${running} running, ${waiting} waiting`;
   }
+  function crewPlaceAnimation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحركة`;
+      case "cs":
+        return `Animace`;
+      case "de":
+        return `Animation`;
+      case "es":
+        return `Animación`;
+      case "fr":
+        return `Animation`;
+      case "ja":
+        return `アニメーション`;
+      case "ko":
+        return `애니메이션`;
+      case "pl":
+        return `Animacja`;
+      case "pt-BR":
+        return `Animação`;
+      case "ru":
+        return `Анимация`;
+      case "vi":
+        return `Hoạt ảnh`;
+      case "zh-Hans":
+        return `动画`;
+      case "zh-Hant":
+        return `動畫`;
+      case "en-XA":
+        return `[Åñîɱáţîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Animation‬`;
+    }
+    return `Animation`;
+  }
   function crewPlaceArt() {
     switch (currentLanguage()) {
       case "ar":
@@ -70286,6 +70771,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Code`;
   }
+  function crewPlaceDesign() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصميم اللعبة`;
+      case "cs":
+        return `Herní design`;
+      case "de":
+        return `Game Design`;
+      case "es":
+        return `Diseño de juego`;
+      case "fr":
+        return `Game design`;
+      case "ja":
+        return `ゲームデザイン`;
+      case "ko":
+        return `게임 디자인`;
+      case "pl":
+        return `Projekt gry`;
+      case "pt-BR":
+        return `Design do jogo`;
+      case "ru":
+        return `Геймдизайн`;
+      case "vi":
+        return `Thiết kế game`;
+      case "zh-Hans":
+        return `玩法设计`;
+      case "zh-Hant":
+        return `玩法設計`;
+      case "en-XA":
+        return `[Ĝáɱé ðéšîĝñ ~~~~]`;
+      case "ar-XB":
+        return `‮Game design‬`;
+    }
+    return `Game design`;
+  }
   function crewPlaceLevels() {
     switch (currentLanguage()) {
       case "ar":
@@ -70320,6 +70840,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Levels‬`;
     }
     return `Levels`;
+  }
+  function crewPlaceRelease() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار`;
+      case "cs":
+        return `Vydání`;
+      case "de":
+        return `Release`;
+      case "es":
+        return `Lanzamiento`;
+      case "fr":
+        return `Sortie`;
+      case "ja":
+        return `リリース`;
+      case "ko":
+        return `출시`;
+      case "pl":
+        return `Wydanie`;
+      case "pt-BR":
+        return `Lançamento`;
+      case "ru":
+        return `Релиз`;
+      case "vi":
+        return `Phát hành`;
+      case "zh-Hans":
+        return `发布`;
+      case "zh-Hant":
+        return `發行`;
+      case "en-XA":
+        return `[Ŕéļéášé ~~~]`;
+      case "ar-XB":
+        return `‮Release‬`;
+    }
+    return `Release`;
   }
   function crewPlaceSound() {
     switch (currentLanguage()) {
@@ -70425,6 +70980,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Tests‬`;
     }
     return `Tests`;
+  }
+  function crewPlaceUi() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الواجهة`;
+      case "cs":
+        return `UI`;
+      case "de":
+        return `UI`;
+      case "es":
+        return `Interfaz`;
+      case "fr":
+        return `Interface`;
+      case "ja":
+        return `UI`;
+      case "ko":
+        return `UI`;
+      case "pl":
+        return `Interfejs`;
+      case "pt-BR":
+        return `Interface`;
+      case "ru":
+        return `Интерфейс`;
+      case "vi":
+        return `Giao diện`;
+      case "zh-Hans":
+        return `界面`;
+      case "zh-Hant":
+        return `介面`;
+      case "en-XA":
+        return `[ÛÎ ~]`;
+      case "ar-XB":
+        return `‮UI‬`;
+    }
+    return `UI`;
   }
   function crewPreviousComputers() {
     switch (currentLanguage()) {
@@ -70565,6 +71155,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Project groups‬`;
     }
     return `Project groups`;
+  }
+  function crewResting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في استراحة`;
+      case "cs":
+        return `Odpočívají`;
+      case "de":
+        return `In Ruhe`;
+      case "es":
+        return `En reposo`;
+      case "fr":
+        return `Au repos`;
+      case "ja":
+        return `休憩中`;
+      case "ko":
+        return `쉬는 중`;
+      case "pl":
+        return `Odpoczywają`;
+      case "pt-BR":
+        return `Em descanso`;
+      case "ru":
+        return `Отдыхают`;
+      case "vi":
+        return `Đang nghỉ`;
+      case "zh-Hans":
+        return `休息中`;
+      case "zh-Hant":
+        return `休息中`;
+      case "en-XA":
+        return `[Ŕéšţîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Resting‬`;
+    }
+    return `Resting`;
+  }
+  function crewShowAll(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `إظهار الكل (${count})`;
+          case "one":
+            return `إظهار الكل (${count})`;
+          case "two":
+            return `إظهار الكل (${count})`;
+          case "few":
+            return `إظهار الكل (${count})`;
+          case "many":
+            return `إظهار الكل (${count})`;
+          default:
+            return `إظهار الكل (${count})`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Zobrazit ${count}`;
+          case "few":
+            return `Zobrazit všechny (${count})`;
+          case "many":
+            return `Zobrazit všechny (${count})`;
+          default:
+            return `Zobrazit všechny (${count})`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Alle ${count} zeigen`;
+          default:
+            return `Alle ${count} zeigen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Mostrar ${count}`;
+          case "many":
+            return `Mostrar los ${count}`;
+          default:
+            return `Mostrar los ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Afficher ${count}`;
+          case "many":
+            return `Tout afficher (${count})`;
+          default:
+            return `Tout afficher (${count})`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件すべて表示`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개 모두 보기`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Pokaż ${count}`;
+          case "few":
+            return `Pokaż wszystkie (${count})`;
+          case "many":
+            return `Pokaż wszystkie (${count})`;
+          default:
+            return `Pokaż wszystkie (${count})`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Mostrar ${count}`;
+          case "many":
+            return `Mostrar todos os ${count}`;
+          default:
+            return `Mostrar todos os ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Показать ${count}`;
+          case "few":
+            return `Показать все ${count}`;
+          case "many":
+            return `Показать все ${count}`;
+          default:
+            return `Показать все ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Hiện tất cả ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `显示全部 ${count} 个`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `顯示全部 ${count} 個`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Šĥöŵ áļļ ${count} ~~~]`;
+          default:
+            return `[Šĥöŵ áļļ ${count} ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Show all ‬${count}`;
+          default:
+            return `‮Show all ‬${count}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Show all ${count}`;
+      default:
+        return `Show all ${count}`;
+    }
   }
   function crewStateIdle() {
     switch (currentLanguage()) {
@@ -112938,6 +113695,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Save the name‬`;
     }
     return `Save the name`;
+  }
+  function gameNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبة جديدة`;
+      case "cs":
+        return `Nová hra`;
+      case "de":
+        return `Neues Spiel`;
+      case "es":
+        return `Juego nuevo`;
+      case "fr":
+        return `Nouveau jeu`;
+      case "ja":
+        return `新しいゲーム`;
+      case "ko":
+        return `새 게임`;
+      case "pl":
+        return `Nowa gra`;
+      case "pt-BR":
+        return `Novo jogo`;
+      case "ru":
+        return `Новая игра`;
+      case "vi":
+        return `Trò chơi mới`;
+      case "zh-Hans":
+        return `新游戏`;
+      case "zh-Hant":
+        return `新遊戲`;
+      case "en-XA":
+        return `[Ñéŵ ĝáɱé ~~~]`;
+      case "ar-XB":
+        return `‮New game‬`;
+    }
+    return `New game`;
   }
   function gameNewTitle() {
     switch (currentLanguage()) {
@@ -384872,6 +385664,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferUntilMerges,
     correctionOfferYourCorrection,
     crewAPart,
+    crewAreaAsk,
+    crewAreaAskDraft,
+    crewAreaEmpty,
+    crewAreaHelpers,
+    crewAreaResting,
+    crewComputerAway,
+    crewComputerAwayEmpty,
+    crewComputerReady,
+    crewFamilyBuild,
+    crewFamilyDesign,
     crewFirstmateLabel,
     crewLabelReview,
     crewLabels,
@@ -384880,16 +385682,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewOrbitLabel,
     crewOutOfReach,
     crewPartsCount,
+    crewPlaceAnimation,
     crewPlaceArt,
     crewPlaceCode,
+    crewPlaceDesign,
     crewPlaceLevels,
+    crewPlaceRelease,
     crewPlaceSound,
     crewPlaceStory,
     crewPlaceTests,
+    crewPlaceUi,
     crewPreviousComputers,
     crewPreviousProjects,
     crewProgramsAndParts,
     crewProjectGroups,
+    crewResting,
+    crewShowAll,
     crewStateIdle,
     crewStateWorking,
     crewSummaryAnotherTask,
@@ -386023,6 +386831,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNameDefault,
     gameNameLabel,
     gameNameSave,
+    gameNew,
     gameNewTitle,
     gameNextPart,
     gameNotFunAsk,
@@ -394720,6 +395529,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferUntilMerges": ["task"],
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
+    "crewAreaAsk": ["place"],
+    "crewAreaAskDraft": ["place"],
+    "crewAreaEmpty": [],
+    "crewAreaHelpers": ["count", "place"],
+    "crewAreaResting": [],
+    "crewComputerAway": [],
+    "crewComputerAwayEmpty": [],
+    "crewComputerReady": [],
+    "crewFamilyBuild": [],
+    "crewFamilyDesign": [],
     "crewFirstmateLabel": ["state"],
     "crewLabelReview": ["name"],
     "crewLabels": [],
@@ -394728,16 +395547,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewOrbitLabel": ["idle", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
+    "crewPlaceAnimation": [],
     "crewPlaceArt": [],
     "crewPlaceCode": [],
+    "crewPlaceDesign": [],
     "crewPlaceLevels": [],
+    "crewPlaceRelease": [],
     "crewPlaceSound": [],
     "crewPlaceStory": [],
     "crewPlaceTests": [],
+    "crewPlaceUi": [],
     "crewPreviousComputers": [],
     "crewPreviousProjects": [],
     "crewProgramsAndParts": [],
     "crewProjectGroups": [],
+    "crewResting": [],
+    "crewShowAll": ["count"],
     "crewStateIdle": [],
     "crewStateWorking": [],
     "crewSummaryAnotherTask": [],
@@ -395871,6 +396696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNameDefault": [],
     "gameNameLabel": [],
     "gameNameSave": [],
+    "gameNew": [],
     "gameNewTitle": [],
     "gameNextPart": [],
     "gameNotFunAsk": [],
@@ -421897,6 +422723,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     reason: string().optional(),
     candidates: array(string()).max(65).optional()
   });
+  const WORK_AREAS = {
+    design: { family: "design", holds: "rules, goals, balance, rewards" },
+    story: { family: "design", holds: "plot, characters, dialogue" },
+    levels: { family: "design", holds: "level layouts, world design, missions" },
+    ui: { family: "design", holds: "menus, health bars, controls help" },
+    sound: { family: "sound", holds: "music, sound effects, voices" },
+    art: { family: "art", holds: "characters, places, lighting, visual effects" },
+    animation: { family: "art", holds: "how things move" },
+    code: { family: "build", holds: "game systems, saving, online play, anything else" },
+    tests: { family: "build", holds: "playtests, bug checks" },
+    release: { family: "build", holds: "builds to ship, store page, translations" }
+  };
+  const WORK_AREA_IDS = Object.keys(WORK_AREAS);
+  const savedWorkAreaSchema = string();
+  `Required on every task of a game: the area most of its work belongs to, one of ${WORK_AREA_IDS.map((area) => `${area} (${WORK_AREAS[area].holds})`).join(", ")}. It only places the work on the home screen.`;
   const workKindSchema = _enum([
     "plan",
     "research",
@@ -421923,6 +422764,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     kind: workKindSchema,
     /** Work persists across turns until explicitly finished. */
     ongoing: boolean().optional(),
+    /** The area of a game's work it belongs to, as the first mate named it (`./workAreas.ts`). */
+    area: savedWorkAreaSchema.optional(),
     /** The first mate's requested intelligence; premium still needs the captain's ask. */
     intelligence: intelligenceBucketSchema.optional(),
     /** The task whose report is the spec or the reproduction, when one exists. */
@@ -422301,6 +423144,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   workShapeSchema.pick({
     ongoing: true,
+    area: true,
     intelligence: true,
     basis: true,
     premium_ask: true,
@@ -424243,6 +425087,11 @@ ${FRAME_KEYBOARD_SCRIPT}
      * (docs/task-tags.md). Absent while it carries none, and on an older home.
      */
     tags: array(taskTagViewSchema).optional(),
+    /**
+     * The area of a game's work it was filed under (`./workAreas.ts`). Absent
+     * when none was named, and on an older home.
+     */
+    area: savedWorkAreaSchema.optional(),
     createdAt: number(),
     updatedAt: number(),
     startedAt: number().nullable(),

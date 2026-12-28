@@ -71,6 +71,40 @@ const FILM: Readonly<Record<JobPlace, (dots: Dots, t: number) => void>> = {
       if (kind) dots(6 + (line % 3), 1 + line * 2, 2 + ((line * 3) % 4), 1, "green");
     }
   },
+  // Sliders are set.
+  design(dots, t) {
+    for (let slider = 0; slider < 3; slider++) {
+      const x = 2 + slider * 4;
+      const at = 2 + Math.round((Math.sin(t * 1.5 + slider * 1.6) * 0.5 + 0.5) * 6);
+      dots(x + 0.6, 1, 0.8, 9, "dim");
+      dots(x, at, 2, 1.6, slider === 1 ? "red" : "yellow");
+    }
+  },
+  // A ball bounces along.
+  animation(dots, t) {
+    dots(0, 10, 14, 1, "green");
+    for (let i = 0; i < 4; i++) {
+      const u = (t * 0.7 + i * 0.13) % 1;
+      const x = 1 + u * 10;
+      const y = 8 - Math.abs(Math.sin(u * Math.PI * 2)) * 7;
+      dots(x, y, i === 3 ? 2.4 : 1.4, i === 3 ? 2.4 : 1.4, i === 3 ? "yellow" : "dim");
+    }
+  },
+  // A health bar, a coin and two buttons.
+  ui(dots, t) {
+    dots(1, 1, 8, 1.6, "dim");
+    dots(1, 1, 3 + (Math.floor(t * 3) % 6), 1.6, "red");
+    dots(11, 1, 2, 1.6, "yellow");
+    dots(3, 4.4, 8, 2, "blue");
+    dots(3, 7.6, 8, 2, "dim");
+  },
+  // A box with a bow.
+  release(dots) {
+    dots(2, 4, 10, 6, "brown");
+    dots(6, 4, 2, 6, "yellow");
+    dots(5, 1.6, 1.6, 2.4, "red");
+    dots(7.4, 1.6, 1.6, 2.4, "red");
+  },
   // A list is ticked off.
   tests(dots, t) {
     const ticked = Math.floor(t * 2) % 5;

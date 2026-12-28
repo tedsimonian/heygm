@@ -2218,6 +2218,21 @@
     <string name="correctionOfferUntilMerges">Указание действует сразу и сохраняется, пока %1$s не будет слита; тогда приложение его снимет.</string>
     <string name="correctionOfferYourCorrection">Ваша поправка</string>
     <string name="crewAPart">Часть</string>
+    <string name="crewAreaAsk">Попросить GM: %1$s</string>
+    <string name="crewAreaAskDraft">Начни с раздела «%1$s»:</string>
+    <string name="crewAreaEmpty">Здесь пока никто не работает. Я пришлю помощника, когда он понадобится игре.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s помощник</item>
+        <item quantity="few">%2$s, %1$s помощника</item>
+        <item quantity="many">%2$s, %1$s помощников</item>
+        <item quantity="other">%2$s, %1$s помощника</item>
+    </plurals>
+    <string name="crewAreaResting">Сейчас здесь никто не работает. Помощники отдыхают.</string>
+    <string name="crewComputerAway">Сейчас до него не достучаться. Его помощники ждут, пока он вернётся.</string>
+    <string name="crewComputerAwayEmpty">Сейчас до него не достучаться. Там ничего не выполнялось.</string>
+    <string name="crewComputerReady">Он включён и готов. Я дам ему задачу, когда она появится.</string>
+    <string name="crewFamilyBuild">Разработка</string>
+    <string name="crewFamilyDesign">Дизайн</string>
     <string name="crewFirstmateLabel">GM — %1$s</string>
     <string name="crewLabelReview">Ревью: %1$s</string>
     <string name="crewLabels">Подписи помощников</string>
@@ -2226,16 +2241,27 @@
     <string name="crewOrbitLabel">Помощники — работают: %2$s, свободны: %1$s</string>
     <string name="crewOutOfReach">Вне досягаемости</string>
     <string name="crewPartsCount">Завершено: %1$s, выполняется: %2$s, ждёт: %3$s</string>
+    <string name="crewPlaceAnimation">Анимация</string>
     <string name="crewPlaceArt">Графика</string>
     <string name="crewPlaceCode">Код</string>
+    <string name="crewPlaceDesign">Геймдизайн</string>
     <string name="crewPlaceLevels">Уровни</string>
+    <string name="crewPlaceRelease">Релиз</string>
     <string name="crewPlaceSound">Звук</string>
     <string name="crewPlaceStory">Сюжет</string>
     <string name="crewPlaceTests">Тесты</string>
+    <string name="crewPlaceUi">Интерфейс</string>
     <string name="crewPreviousComputers">Предыдущие компьютеры</string>
     <string name="crewPreviousProjects">Предыдущие проекты</string>
     <string name="crewProgramsAndParts">Программы и их части</string>
     <string name="crewProjectGroups">Группы проектов</string>
+    <string name="crewResting">Отдыхают</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Показать %1$s</item>
+        <item quantity="few">Показать все %1$s</item>
+        <item quantity="many">Показать все %1$s</item>
+        <item quantity="other">Показать все %1$s</item>
+    </plurals>
     <string name="crewStateIdle">Свободен</string>
     <string name="crewStateWorking">Работает</string>
     <string name="crewSummaryAnotherTask">другой задачи</string>
@@ -3469,6 +3495,7 @@
     <string name="gameNameDefault">Моя игра</string>
     <string name="gameNameLabel">Название вашей игры</string>
     <string name="gameNameSave">Сохранить название</string>
+    <string name="gameNew">Новая игра</string>
     <string name="gameNewTitle">Какую игру будем делать?</string>
     <string name="gameNextPart">Сделать следующую часть</string>
     <string name="gameNotFunAsk">Спросить моего GM, что исправить</string>

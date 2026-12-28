@@ -1966,6 +1966,18 @@
     <string name="correctionOfferUntilMerges">이 지시는 지금부터 적용되고 %1$s이(가) 병합될 때까지 유지돼요. 병합되면 앱이 이 지시를 종료해요.</string>
     <string name="correctionOfferYourCorrection">내가 한 수정</string>
     <string name="crewAPart">부분</string>
+    <string name="crewAreaAsk">GM에게 %1$s 요청</string>
+    <string name="crewAreaAskDraft">%1$s부터 시작해 줘:</string>
+    <string name="crewAreaEmpty">아직 여기서 일하는 도우미가 없습니다. 게임에 필요할 때 도우미를 보냅니다.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="other">%2$s, 도우미 %1$s명</item>
+    </plurals>
+    <string name="crewAreaResting">지금은 여기서 일하는 도우미가 없습니다. 도우미들은 쉬고 있습니다.</string>
+    <string name="crewComputerAway">지금은 연결할 수 없습니다. 돌아올 때까지 도우미들이 기다립니다.</string>
+    <string name="crewComputerAwayEmpty">지금은 연결할 수 없습니다. 그곳에서 실행 중인 작업은 없었습니다.</string>
+    <string name="crewComputerReady">켜져 있고 준비되었습니다. 할 일이 생기면 보냅니다.</string>
+    <string name="crewFamilyBuild">개발</string>
+    <string name="crewFamilyDesign">디자인</string>
     <string name="crewFirstmateLabel">GM - %1$s</string>
     <string name="crewLabelReview">검토: %1$s</string>
     <string name="crewLabels">도우미 라벨</string>
@@ -1974,16 +1986,24 @@
     <string name="crewOrbitLabel">도우미들 - 작업 중 %2$s, 대기 %1$s</string>
     <string name="crewOutOfReach">연락 닿지 않음</string>
     <string name="crewPartsCount">끝남 %1$s, 실행 중 %2$s, 대기 %3$s</string>
+    <string name="crewPlaceAnimation">애니메이션</string>
     <string name="crewPlaceArt">아트</string>
     <string name="crewPlaceCode">코드</string>
+    <string name="crewPlaceDesign">게임 디자인</string>
     <string name="crewPlaceLevels">레벨</string>
+    <string name="crewPlaceRelease">출시</string>
     <string name="crewPlaceSound">사운드</string>
     <string name="crewPlaceStory">스토리</string>
     <string name="crewPlaceTests">테스트</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">이전 컴퓨터</string>
     <string name="crewPreviousProjects">이전 프로젝트</string>
     <string name="crewProgramsAndParts">프로그램과 그 부분</string>
     <string name="crewProjectGroups">프로젝트 그룹</string>
+    <string name="crewResting">쉬는 중</string>
+    <plurals name="crewShowAll">
+        <item quantity="other">%1$s개 모두 보기</item>
+    </plurals>
     <string name="crewStateIdle">대기</string>
     <string name="crewStateWorking">작업 중</string>
     <string name="crewSummaryAnotherTask">다른 작업</string>
@@ -3157,6 +3177,7 @@
     <string name="gameNameDefault">제 게임</string>
     <string name="gameNameLabel">게임 이름</string>
     <string name="gameNameSave">이름 저장</string>
+    <string name="gameNew">새 게임</string>
     <string name="gameNewTitle">어떤 게임을 만들까요?</string>
     <string name="gameNextPart">다음 부분 만들기</string>
     <string name="gameNotFunAsk">무엇을 고칠지 GM에게 묻기</string>

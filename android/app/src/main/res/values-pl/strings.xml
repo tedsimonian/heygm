@@ -2218,6 +2218,21 @@
     <string name="correctionOfferUntilMerges">Obowiązuje od teraz i pozostaje zachowane do scalenia zadania %1$s – wtedy aplikacja je wycofa.</string>
     <string name="correctionOfferYourCorrection">Twoja poprawka</string>
     <string name="crewAPart">Część</string>
+    <string name="crewAreaAsk">Poproś swojego GM: %1$s</string>
+    <string name="crewAreaAskDraft">Zacznij od: %1$s:</string>
+    <string name="crewAreaEmpty">Nikt tu jeszcze nie pracuje. Wyślę pomocnika, gdy gra będzie tego potrzebować.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s pomocnik</item>
+        <item quantity="few">%2$s, %1$s pomocników</item>
+        <item quantity="many">%2$s, %1$s pomocników</item>
+        <item quantity="other">%2$s, %1$s pomocnika</item>
+    </plurals>
+    <string name="crewAreaResting">Teraz nikt tu nie pracuje. Pomocnicy odpoczywają.</string>
+    <string name="crewComputerAway">Nie mogę się teraz z nim połączyć. Jego pomocnicy czekają, aż wróci.</string>
+    <string name="crewComputerAwayEmpty">Nie mogę się teraz z nim połączyć. Nic tam nie działało.</string>
+    <string name="crewComputerReady">Jest włączony i gotowy. Dostanie zadanie, gdy jakieś się pojawi.</string>
+    <string name="crewFamilyBuild">Produkcja</string>
+    <string name="crewFamilyDesign">Projektowanie</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Recenzja: %1$s</string>
     <string name="crewLabels">Podpisy pomocników</string>
@@ -2226,16 +2241,27 @@
     <string name="crewOrbitLabel">Pomocnicy – pracujący: %2$s, bezczynni: %1$s</string>
     <string name="crewOutOfReach">Poza zasięgiem</string>
     <string name="crewPartsCount">ukończone: %1$s, działające: %2$s, oczekujące: %3$s</string>
+    <string name="crewPlaceAnimation">Animacja</string>
     <string name="crewPlaceArt">Grafika</string>
     <string name="crewPlaceCode">Kod</string>
+    <string name="crewPlaceDesign">Projekt gry</string>
     <string name="crewPlaceLevels">Poziomy</string>
+    <string name="crewPlaceRelease">Wydanie</string>
     <string name="crewPlaceSound">Dźwięk</string>
     <string name="crewPlaceStory">Fabuła</string>
     <string name="crewPlaceTests">Testy</string>
+    <string name="crewPlaceUi">Interfejs</string>
     <string name="crewPreviousComputers">Poprzednie komputery</string>
     <string name="crewPreviousProjects">Poprzednie projekty</string>
     <string name="crewProgramsAndParts">Programy i ich części</string>
     <string name="crewProjectGroups">Grupy projektów</string>
+    <string name="crewResting">Odpoczywają</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Pokaż %1$s</item>
+        <item quantity="few">Pokaż wszystkie (%1$s)</item>
+        <item quantity="many">Pokaż wszystkie (%1$s)</item>
+        <item quantity="other">Pokaż wszystkie (%1$s)</item>
+    </plurals>
     <string name="crewStateIdle">Bezczynny</string>
     <string name="crewStateWorking">Pracuje</string>
     <string name="crewSummaryAnotherTask">inne zadanie</string>
@@ -3469,6 +3495,7 @@
     <string name="gameNameDefault">Moja gra</string>
     <string name="gameNameLabel">Nazwa twojej gry</string>
     <string name="gameNameSave">Zapisz nazwę</string>
+    <string name="gameNew">Nowa gra</string>
     <string name="gameNewTitle">Jaką grę zrobimy?</string>
     <string name="gameNextPart">Zbuduj następną część</string>
     <string name="gameNotFunAsk">Zapytaj mojego GM, co naprawić</string>

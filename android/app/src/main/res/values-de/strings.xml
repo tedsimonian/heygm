@@ -2050,6 +2050,19 @@
     <string name="correctionOfferUntilMerges">Sie gilt ab sofort und bleibt, bis %1$s zusammengeführt ist; dann beendet die App sie.</string>
     <string name="correctionOfferYourCorrection">Deine Korrektur</string>
     <string name="crewAPart">Ein Teil</string>
+    <string name="crewAreaAsk">Deinen GM um %1$s bitten</string>
+    <string name="crewAreaAskDraft">Fang mit %1$s an:</string>
+    <string name="crewAreaEmpty">Hier arbeitet noch niemand. Ich schicke jemanden, wenn dein Spiel es braucht.</string>
+    <plurals name="crewAreaHelpers">
+        <item quantity="one">%2$s, %1$s Helfer</item>
+        <item quantity="other">%2$s, %1$s Helfer</item>
+    </plurals>
+    <string name="crewAreaResting">Hier arbeitet gerade niemand. Die Helfer machen Pause.</string>
+    <string name="crewComputerAway">Ich erreiche ihn gerade nicht. Seine Helfer warten, bis er zurück ist.</string>
+    <string name="crewComputerAwayEmpty">Ich erreiche ihn gerade nicht. Dort lief nichts.</string>
+    <string name="crewComputerReady">Er ist an und bereit. Ich gebe ihm eine Aufgabe, sobald es eine gibt.</string>
+    <string name="crewFamilyBuild">Entwicklung</string>
+    <string name="crewFamilyDesign">Design</string>
     <string name="crewFirstmateLabel">GM – %1$s</string>
     <string name="crewLabelReview">Review: %1$s</string>
     <string name="crewLabels">Helfer-Beschriftungen</string>
@@ -2058,16 +2071,25 @@
     <string name="crewOrbitLabel">Helfer – %2$s arbeiten, %1$s frei</string>
     <string name="crewOutOfReach">Außer Reichweite</string>
     <string name="crewPartsCount">%1$s abgeschlossen, %2$s laufen, %3$s warten</string>
+    <string name="crewPlaceAnimation">Animation</string>
     <string name="crewPlaceArt">Grafik</string>
     <string name="crewPlaceCode">Code</string>
+    <string name="crewPlaceDesign">Game Design</string>
     <string name="crewPlaceLevels">Level</string>
+    <string name="crewPlaceRelease">Release</string>
     <string name="crewPlaceSound">Sound</string>
     <string name="crewPlaceStory">Story</string>
     <string name="crewPlaceTests">Tests</string>
+    <string name="crewPlaceUi">UI</string>
     <string name="crewPreviousComputers">Vorherige Computer</string>
     <string name="crewPreviousProjects">Vorherige Projekte</string>
     <string name="crewProgramsAndParts">Programme und ihre Teile</string>
     <string name="crewProjectGroups">Projektgruppen</string>
+    <string name="crewResting">In Ruhe</string>
+    <plurals name="crewShowAll">
+        <item quantity="one">Alle %1$s zeigen</item>
+        <item quantity="other">Alle %1$s zeigen</item>
+    </plurals>
     <string name="crewStateIdle">Frei</string>
     <string name="crewStateWorking">Arbeitet</string>
     <string name="crewSummaryAnotherTask">eine andere Aufgabe</string>
@@ -3261,6 +3283,7 @@
     <string name="gameNameDefault">Mein Spiel</string>
     <string name="gameNameLabel">Name deines Spiels</string>
     <string name="gameNameSave">Namen speichern</string>
+    <string name="gameNew">Neues Spiel</string>
     <string name="gameNewTitle">Welches Spiel wollen wir machen?</string>
     <string name="gameNextPart">Den nächsten Teil bauen</string>
     <string name="gameNotFunAsk">Meinen GM fragen, was zu ändern ist</string>
