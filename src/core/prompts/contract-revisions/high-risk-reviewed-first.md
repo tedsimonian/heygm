@@ -15,6 +15,10 @@ Behavior is high only when something is taken away or changed without being aske
 Its old words, "changes what happens by default", fit nearly every new thing in a game: a real builder rated a red bat enemy high, so an ordinary feature got a full review and never the Review first button.
 Lost saves stay high through Undo.
 
+A press of Review first asks for one review only.
+With a real AI, one press on a 33-line change led to a review ($0.86), live proof ($1.40) and a second reading of that proof, about $3 where the owner was told $0.50 to $1.50 for a second look.
+The notice, the careful-change skill and the Rigor levels guide now say so; a high-risk change keeps its live proof.
+
 Home of that rule: `rigor_ask` in the spawn tool, about 35 tokens.
 Home of the rest: the Rigor levels guide for the Firstmate, `radar.md` for the crewmate.
 The guide grows by about 60 tokens and the radar section by about 40.

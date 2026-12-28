@@ -19,7 +19,7 @@
       "kind": "improvement",
       "area": "cards",
       "title": "Review first, also for games on your computer",
-      "body": "The Review carefully button is now called Review first. It also shows on changes that merge on your computer when a risk is rated medium or higher.",
+      "body": "The Review carefully button is now called Review first. It also shows on changes that merge on your computer when a risk is rated medium or higher. One press asks one other AI to check the work; then the merge card comes back.",
       "noPicture": "The same button with a new name.",
       "docsSite": [
         "cards-and-decisions"

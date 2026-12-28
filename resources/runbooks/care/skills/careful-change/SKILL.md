@@ -34,8 +34,11 @@ A new scope, a different target, a requested review or a required current-versio
 Careful means an independent review before the merge.
 Commit any remaining work on your branch and report under the five headings without pushing.
 When the captain pressed Review first on your merge card, the app starts the review and tells you its key and version, or why none started, which the first mate also hears: ask the first mate for no review after that press. Otherwise ask the first mate with needs_firstmate, in a report naming no check-back, to start the review of your committed version.
+After that press, the review is all the captain asked for: record no validation plan and run no live proof, unless the captain or a finding asks for one or this task's record already holds scenarios. Its pass is enough for the merge card.
+A change the app holds for its high risk, or one the first mate or the captain raised to Careful in words, still proves itself live once after the pass.
 A pull request already open stays as it is until the review passes: no push and no new story.
-When the host delivers a pass on the version already pushed, call {{tool:show_merge_card}} again as soon as its checks read passed.
+When the host delivers a pass and the change lands on this computer, call {{tool:show_merge_card}} again at once.
+When it delivers a pass on the version already pushed, call {{tool:show_merge_card}} again as soon as its checks read passed.
 After fixes, push once to the same pull request after the pass, and call {{tool:show_merge_card}} when the fresh checks pass.
 
 ## Live validation

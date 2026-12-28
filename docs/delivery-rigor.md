@@ -358,6 +358,9 @@ A task whose record holds no words of the captain's, such as a filed follow-up, 
 A part of the click the app cannot carry out - the care it sets, or the review it starts - it names in the feed and tells the first mate at once in a `card-action-undone` wake with the reason, and the first mate carries it out with its own tools or tells the captain what stops it.
 When the review does not start, the builder's `review-from-card` notice says why and that the first mate already heard it.
 The care notice carries the Careful section, which has the crewmate commit, report without pushing and wait for that review.
+The press asks for one review and no more, so the notice and the careful-change skill have the crewmate plan and run no live proof after it, unless the captain or a finding asks for one:
+with no scenarios recorded, a pass hands the change straight back to its merge card ("The review").
+A high-risk change the app holds by itself still proves itself live after its pass.
 The reviewer's brief adds the merge card the captain read, saved whole beside the builder's source cards (quoted in the brief when the work runs on another computer), with its risk chart as lines.
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the crewmate pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review first button.
