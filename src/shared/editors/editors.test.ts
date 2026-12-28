@@ -233,6 +233,14 @@ describe("writing an edit into the game's file", () => {
     expect(after).toBe(text.replace('"x": 90', '"x": 12'));
   });
 
+  it("keeps an entry written half on one line as it is", () => {
+    const file =
+      '{ "soup": { "name": "Night soup", "price": 5,\n    "needs": ["egg", "chili"] }, "bowl": 1 }\n';
+    const value = JSON.parse(file);
+    value.soup.price = 6;
+    expect(rewriteJson(file, value)).toBe(file.replace("5", "6"));
+  });
+
   it("adds a record as its neighbors are written, and takes one out", () => {
     const added = now((value) => value.nodes.push({ id: "c", x: 5, links: ["a"] }));
     expect(added).toContain('"links": [] },\n\t\t{ "id": "c", "x": 5, "links": ["a"] }\n\t]');

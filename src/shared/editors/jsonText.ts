@@ -92,6 +92,20 @@ export function rewriteJson(text: string, now: Json): string {
           const head = held ? body.slice(held.keyFrom, held.node.from) : `${JSON.stringify(key)}: `;
           return head + print(held?.node, one, oneLine ? indent : indent + unit, sibling);
         });
+    // The same entries in the same order: each goes back in its own place, whatever the layout.
+    const keys = Object.keys(value);
+    if (
+      old?.inside?.length === items.length &&
+      old.inside.every(({ key }, n) => key === undefined || key === keys[n])
+    ) {
+      let at = old.from;
+      const parts = old.inside.map(({ keyFrom, node: was }, n) => {
+        const part = body.slice(at, keyFrom) + items[n];
+        at = was.to;
+        return part;
+      });
+      return parts.join("") + body.slice(at, old.to);
+    }
     const [open, close] = Array.isArray(value) ? "[]" : "{}";
     if (items.length === 0) return `${open}${close}`;
     if (oneLine) {
