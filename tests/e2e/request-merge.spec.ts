@@ -1209,7 +1209,7 @@ test("someone else's pull request reads like the captain's own, and Review first
     // Review first asks first; Cancel takes focus and leaves the card as it was.
     const reviewCarefully = card.getByRole("button", { name: REVIEW_CAREFULLY_WORDS, exact: true });
     await reviewCarefully.click();
-    const question = card.locator("[data-card-careful-confirm]");
+    const question = card.locator("[data-card-confirm]");
     await expect(question).toHaveText(m.cardCarefulConfirm({ handle: author.login }));
     const cancel = card.getByRole("button", { name: m.recordDropCancel(), exact: true });
     await expect(cancel).toBeFocused();

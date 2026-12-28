@@ -108,6 +108,7 @@ import { useShellStore } from "../store";
 import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";
+import { settleCard } from "./cardSettling";
 import { COLUMN_ATTRIBUTE, lastColumn } from "./columnFocus";
 import { drawStageSlots, type Frozen, heldCorner, type Lent, leavingBox } from "./drawStageSlots";
 import {
@@ -1010,6 +1011,20 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     });
     useShellStore.setState({ cardFocusTarget: null });
   }, [cardFocusTarget, cardFocusRequest, stage.revealed, cardId]);
+
+  // A card nobody pointed at takes no press on its buttons at first
+  // (./cardSettling); the one the window starts on was there already.
+  const pointedAt = useRef<string | null>(null);
+  if (cardFocusTarget !== null) pointedAt.current = cardFocusTarget;
+  const restingId = drawnAtRest?.id;
+  useLayoutEffect(() => {
+    const surface = shellRef.current;
+    if (restingId === undefined || !surface) return;
+    const pointed = pointedAt.current === restingId;
+    pointedAt.current = null;
+    if (pointed || restingId === useShellStore.getState().bootCardId) return;
+    return settleCard(surface);
+  }, [restingId]);
 
   const viewing = viewer !== null && viewer.cardId === cardId ? viewer : null;
   useEffect(() => {

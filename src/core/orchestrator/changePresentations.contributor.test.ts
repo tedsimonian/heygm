@@ -114,7 +114,7 @@ describe("contributor review stories", () => {
       // HeyGM crewmate made it. The line opens the crew's story, above its title.
       const { start } = presentationRegionMarkers(TASK);
       expect(c.comments[0]?.body).toContain(
-        `${start}\n\n_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._\n\n` +
+        `${start}\n\n_Written by a HeyGM helper, an AI agent working for this project's maintainer._\n\n` +
           `# ${presentationMarkdownText(c.at.draft.title)}`,
       );
       expect(c.at.change).toEqual(c.original);

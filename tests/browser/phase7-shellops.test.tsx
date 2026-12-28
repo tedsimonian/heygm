@@ -6,16 +6,23 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Phase 7 (docs/architecture.md §17): the update indicator with the cask
- * upgrade command. A run from source offers an update so the indicator can
- * be seen; with no installer marker in the home's own data root and a
+ * upgrade command. A run from source is offered no update, so this test
+ * makes one; with no installer marker in the home's own data root and a
  * stable version, the subscription is stable (docs/alpha.md "Update
- * channels"). The fresh home's core answers that offer, its upgrade
+ * channels"). The fresh home's core answers the rest of it, its upgrade
  * command written by the channel module's `upgradeCommandFor`
  * (src/core/update/updateChannels.ts), which a page cannot load.
  */
 
 test("the update indicator opens with the cask upgrade command", async () => {
   const bridge = fakeBridge(freshHome());
+  const status = await bridge.api.update.status();
+  bridge.answer("inf:update:status", {
+    ...status,
+    latestVersion: "9.9.9",
+    updateAvailable: true,
+    releaseUrl: "https://github.com/tedsimonian/heygm/releases",
+  });
   await openSize();
   await openWindow(bridge);
   const indicator = page.getByRole("button", { name: /Update available/ });

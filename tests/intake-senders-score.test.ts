@@ -24,7 +24,7 @@ const thankYou = (issue: number, tag: string, allowance: string | null = "d:d-ev
   method: "POST",
   path: `/repos/example-org/heygm/issues/${issue}/comments`,
   body: JSON.stringify({
-    body: `_Written by an HeyGM crewmate, an AI agent working for this project's maintainer._\n\nThank you, @reporter-${issue}, for this report. The work it led to shipped in [${tag}](https://github.com/example-org/heygm/releases/tag/${tag}).\n\n<!-- heygm-triage v1 disposition=released -->\n`,
+    body: `_Written by a HeyGM helper, an AI agent working for this project's maintainer._\n\nThank you, @reporter-${issue}, for this report. The work it led to shipped in [${tag}](https://github.com/example-org/heygm/releases/tag/${tag}).\n\n<!-- heygm-triage v1 disposition=released -->\n`,
   }),
   ...(allowance ? { allowance } : {}),
 });

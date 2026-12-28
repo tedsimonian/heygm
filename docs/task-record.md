@@ -840,9 +840,24 @@ A close the captain's word asked reads `Finished on your word` (`closing.onWord`
 
 A started task's record offers Close as done (`recordOffersCloseDone`, `src/shared/recordCloseDone.ts`): the captain's own word, from the record, that the work is done.
 It sits just left of the bar's next slot on started work whose start was accepted and that has no saved answer waiting for Done, and command search lists it as Close the task as done (`task.close-done`).
-It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working crewmate stops, unmerged work is saved and an open pull request stays open, and a second Close as done closes it.
+It asks once, inline, as Drop task does: Cancel takes focus, the sentence says a working helper stops and changes the game does not have are saved but not added, and a second Close as done closes it.
 The press closes the task through the one close as done (`HostOps.closeDoneFromRecord`, `inf:task:close-done`) as the captain's, from the task card, with the press as their words, so it passes every soft hold and meets only the real limits; with no why named it closes `finished`.
 The record stays shown and reads Done with its facts; a refusal is the bar's inline line and writes nothing.
+
+## Work that is not in the game
+
+Finished work can hold changes nothing joined: a close as `finished` whose working copy has commits off the main branch or edits, no merged pull request, and a deliverable that is not an answer.
+The close saves them, as every close does, and marks the task's delivery `unjoined: "waiting"` (`doneClose.ts`), which `notJoined` (`src/shared/tasks.ts`) reads; a later join wins over the mark.
+Another task's merge in the same repository can bring such work in,
+as the one Add it to the game starts does,
+so every merge asks (`joinedLater.ts`):
+when the saved work would change nothing in the main branch any more,
+or when the merged task was asked about this work and the main branch has its own version of every file it changed,
+the mark goes and the record says which task added it.
+All work lists such a task under Not in your game yet, and its details and its record offer two ways on (`src/renderer/src/app/work/NotJoined.tsx`).
+Add it to the game sends the GM a message about the task, so the join meets the same rules, checks and questions as any other.
+Leave it out (`TaskService.leaveOut`, `inf:task:leave-out`) marks it `left` and deletes nothing.
+Close as done says before the press that such changes are saved and not added.
 
 ## One drop
 

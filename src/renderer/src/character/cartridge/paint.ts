@@ -1,17 +1,22 @@
 import * as m from "@shared/i18n/messages.generated";
+import type { WorkFamily } from "@shared/workAreas";
 import type { CanvasBox, Layer } from "../crew/crewCanvas";
 import { picture, ready } from "./art";
-import { clamp01, MIDDLE, see } from "./camera";
-import { drawShell } from "./figures";
+import { drawArriving, drawTable } from "./board";
+import { clamp01, see } from "./camera";
+import { dimmed } from "./dimmed";
+import { drawShell, SHELLS } from "./figures";
 import { dotsOn, drawFace, FILM_STILL } from "./pixels";
-import { boardAt, JOB_PLACES, type JobPlace, SLOT_BOX } from "./places";
+import type { JobPlace } from "./places";
 import type {
   ArrowFrame,
   BoardFrame,
   CartridgeFrame,
   CartridgeLook,
   CartridgeTable,
+  TableFrame,
 } from "./table";
+import { awayOf, drawBeads, drawCable, drawCircuitLight } from "./wires";
 
 // One frame of the table (./table.ts) on the crew's two canvases: the mats
 // and the other computers behind the GM's console, the cartridges in front.
@@ -25,19 +30,22 @@ const LIGHT: Readonly<Record<CartridgeLook, string>> = {
   resting: "#c0b8c8",
   finished: "#5fd6b0",
 };
-const WORDS = "#f6f0ea";
 const MAT_SHADE = "#241f29";
 const LAMP = "#ffd766";
 /** A cartridge's picture, in world units. */
 const SHELL_PICTURE = { width: 1.5, height: 1.8 } as const;
 /** From a cartridge's middle up to where an arrow meets it, in world units. */
 const ARROW_EDGE = 0.5;
+/** How big another computer's console stands on its mat. */
+const PEER_SIZE = 0.95;
 const PEER_CONSOLE = { width: 4.8, height: 3, screen: { x: 0.36, y: 0.3392, w: 0.28, h: 0.3113 } };
-
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export function jobPlaceName(place: JobPlace): string {
   return {
+    design: m.crewPlaceDesign,
+    ui: m.crewPlaceUi,
+    animation: m.crewPlaceAnimation,
+    release: m.crewPlaceRelease,
     art: m.crewPlaceArt,
     story: m.crewPlaceStory,
     levels: m.crewPlaceLevels,
@@ -45,6 +53,16 @@ export function jobPlaceName(place: JobPlace): string {
     code: m.crewPlaceCode,
     tests: m.crewPlaceTests,
   }[place]();
+}
+
+/** The heading over a family's areas; art and sound share their one area's word. */
+export function familyName(family: WorkFamily): string {
+  return {
+    design: m.crewFamilyDesign,
+    sound: m.crewPlaceSound,
+    art: m.crewPlaceArt,
+    build: m.crewFamilyBuild,
+  }[family]();
 }
 
 function glow(
@@ -67,30 +85,27 @@ function glow(
   ctx.globalCompositeOperation = "source-over";
 }
 
-function words(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, font: string) {
-  ctx.font = font;
-  ctx.textAlign = "center";
-  ctx.lineWidth = 4;
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = MAT_SHADE;
-  ctx.strokeText(text, x, y);
-  ctx.fillStyle = WORDS;
-  ctx.fillText(text, x, y);
-}
+/** The cartridges of a computer that is off stand still, so each kind is drawn once and kept. */
+const offShells = new Map<string, HTMLCanvasElement>();
 
-/** Draws a picture laid over the whole table, by where it was cut from. */
-function lay(
-  ctx: CanvasRenderingContext2D,
-  name: Parameters<typeof picture>[0],
-  dx: number,
-  dy: number,
-  alpha: number,
-) {
-  const art = picture(name);
-  if (!ready(art.image) || alpha <= 0) return;
-  ctx.globalAlpha = clamp01(alpha);
-  ctx.drawImage(art.image, art.x - MIDDLE.x + dx, art.y - MIDDLE.y + dy, art.width, art.height);
-  ctx.globalAlpha = 1;
+function offShell(shells: HTMLImageElement, { shell, place }: CartridgeFrame) {
+  const key = `${shell}:${place}`;
+  const known = offShells.get(key);
+  if (known) return dimmed(known, 1);
+  const made = document.createElement("canvas");
+  made.width = shells.naturalWidth / SHELLS;
+  made.height = shells.naturalHeight;
+  const ctx = made.getContext("2d");
+  const { width, height } = made;
+  if (ctx)
+    drawShell(
+      ctx,
+      shells,
+      { x: width / 2, y: height / 2, width, height },
+      { shell, look: "resting", place, t: FILM_STILL },
+    );
+  offShells.set(key, made);
+  return dimmed(made, 1);
 }
 
 function drawCartridge(
@@ -99,19 +114,16 @@ function drawCartridge(
   now: number,
   still: boolean,
 ) {
-  const resting = cart.look === "resting";
-  const t = still ? 0 : now / 1000;
+  const look = cart.dark ? "resting" : cart.look;
+  const resting = look === "resting";
+  const t = still || cart.dark ? 0 : now / 1000;
   const width = SHELL_PICTURE.width * cart.unit;
   const height = SHELL_PICTURE.height * cart.unit;
-  const color = LIGHT[cart.look];
-  const shake =
-    cart.look === "asking" && !still && !cart.flying && Math.sin(t * 2.2) > 0.4
-      ? Math.sin(t * 22) * 2
-      : 0;
+  const color = LIGHT[look];
   // It gives a little as it clicks into its place.
   const press =
     !cart.flying && cart.settledFor < 0.22 ? Math.sin((cart.settledFor / 0.22) * Math.PI) * 5 : 0;
-  const x = cart.x + shake;
+  const { x } = cart;
   const y = cart.y + press;
   if (cart.flying) {
     const under = see(cart.flying.x, cart.flying.y - 0.05, 0.12);
@@ -125,17 +137,20 @@ function drawCartridge(
     glow(ctx, x, y + cart.unit * 0.25, cart.unit * 0.95, color, 0.38 * cart.alpha);
   const shells = picture("shells").image;
   ctx.globalAlpha = cart.alpha * (resting ? 0.82 : 1);
-  drawShell(
-    ctx,
-    ready(shells) ? shells : null,
-    { x, y, width, height },
-    {
-      shell: cart.shell,
-      look: cart.look,
-      place: cart.place,
-      t: still ? FILM_STILL : t + cart.seed * 7,
-    },
-  );
+  if (cart.dark && ready(shells))
+    ctx.drawImage(offShell(shells, cart), x - width / 2, y - height / 2, width, height);
+  else
+    drawShell(
+      ctx,
+      ready(shells) ? shells : null,
+      { x, y, width, height },
+      {
+        shell: cart.shell,
+        look,
+        place: cart.place,
+        t: still || cart.dark ? FILM_STILL : t + cart.seed * 7,
+      },
+    );
   ctx.globalAlpha = 1;
   if (cart.flying) return;
   if (!resting && !cart.small && cart.look !== "finished") {
@@ -164,84 +179,40 @@ function drawCartridge(
   }
 }
 
-function drawBoard(
+/** Another computer's console on its mat, its face showing what goes on there. */
+function drawPeerConsole(
   ctx: CanvasRenderingContext2D,
   board: BoardFrame,
-  warmth: number,
+  { plan }: TableFrame,
   now: number,
   still: boolean,
 ) {
-  const at = boardAt(board.index);
-  const shape = (board.index % 2) as 0 | 1;
-  const home = boardAt(shape);
-  const slide = (1 - board.slid) * 520 + (1 - board.on) * 46;
-  const seen = see(at.x, at.y);
-  const own = see(home.x, home.y);
-  const dx = slide + seen.x - own.x;
-  const dy = seen.y - own.y;
-  lay(ctx, shape ? "mat-near" : "mat-far", dx, dy, 0.55 + 0.45 * board.on);
-  const stand = see(at.x, at.y + 1.5, 0.12 + 0.95 * 0.95);
-  const k = stand.unit * 0.95;
+  if (board.slid <= 0) return;
+  const [x = 0, y = 0] = plan.get(`foot:${board.id}`) ?? [];
+  const [awayX, awayY] = awayOf(board);
+  const stand = see(x + awayX, y + awayY, 0.95 * PEER_SIZE);
+  const k = stand.unit * PEER_SIZE;
   const width = PEER_CONSOLE.width * k;
   const height = PEER_CONSOLE.height * k;
-  const left = stand.x + slide - width / 2;
+  const left = stand.x - width / 2;
   const top = stand.y - height / 2;
   const art = picture("console-far");
   if (ready(art.image)) {
-    ctx.globalAlpha = 1 - 0.45 * (1 - board.on);
-    ctx.drawImage(art.image, left, top, width, height);
+    ctx.globalAlpha = board.slid;
+    ctx.drawImage(dimmed(art.image, 1 - board.on), left, top, width, height);
     ctx.globalAlpha = 1;
   }
-  if (board.plugged > 0.9) {
-    const { x, y, w, h } = PEER_CONSOLE.screen;
-    const face = dotsOn(
-      ctx,
-      left + x * width,
-      top + y * height,
-      (w * width) / 32,
-      (h * height) / 22,
-    );
-    drawFace(face, warmth > 0.4 ? "work" : "rest", still ? 0 : now / 1000 + 2, 0, still);
-  }
-  // Its cable, from its console to a socket at our mat's edge.
-  const socket = { x: 7.45, y: shape ? -0.35 : 0.6 };
-  const away = (1 - board.slid) * 6;
-  const from = { x: at.x - 1.05 + away, y: at.y + 1.35, z: 0.5 };
-  const to = {
-    x: mix(at.x - 1.7 + away, socket.x + 0.12, board.plugged),
-    y: mix(at.y + 0.2, socket.y, board.plugged),
-    z: 0.25,
-  };
-  ctx.lineCap = "round";
-  for (const [thick, color] of [
-    [9, "#1a1216"],
-    [5.5, "#35b8a5"],
-  ] as const) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = thick;
-    ctx.beginPath();
-    for (let i = 0; i <= 20; i++) {
-      const u = i / 20;
-      const sag = Math.sin(u * Math.PI);
-      const p = see(
-        mix(from.x, to.x, u) - sag * 0.12,
-        mix(from.y, to.y, u),
-        mix(from.z, to.z, u) * (1 - sag * 0.75) + 0.05,
-      );
-      if (i) ctx.lineTo(p.x, p.y);
-      else ctx.moveTo(p.x, p.y);
-    }
-    ctx.stroke();
-  }
-  const plug = see(to.x, to.y, to.z);
-  ctx.fillStyle = "#e8dccb";
-  ctx.beginPath();
-  ctx.roundRect(plug.x - 12, plug.y - 9, 22, 18, 4);
-  ctx.fill();
-  if (board.plugged > 0.9) {
-    const light = see(socket.x, socket.y, 0.3);
-    glow(ctx, light.x, light.y, 42, "#5fd6b0", 0.7 * board.plugged);
-  }
+  if (board.plugged <= 0.9 || board.on < 0.5) return;
+  const { screen } = PEER_CONSOLE;
+  const face = dotsOn(
+    ctx,
+    left + screen.x * width,
+    top + screen.y * height,
+    (screen.w * width) / 32,
+    (screen.h * height) / 22,
+  );
+  const shows = board.asks ? "ask" : board.working > 0 ? "work" : "rest";
+  drawFace(face, shows, still ? 0 : now / 1000 + 2 + board.port, 0, still);
 }
 
 /** Raised between two cartridges, over what lies on the table, its head at the edge of the one it points to. */
@@ -284,6 +255,8 @@ function drawArrow(ctx: CanvasRenderingContext2D, { kind, from, to }: ArrowFrame
   ctx.globalAlpha = 1;
 }
 
+const backOf = ({ plan }: TableFrame, { id }: BoardFrame) => plan.get(`board:${id}`)?.[2] ?? 0;
+
 /** Clears both layers and paints the table. Alone, there is nothing but the GM's own console. */
 export function paintTable(
   near: Layer,
@@ -298,31 +271,26 @@ export function paintTable(
   far.ctx.clearRect(0, 0, box.width, box.height);
   if (stage.alone) return;
   const middle = stage.middle();
-  const fontFamily = getComputedStyle(near.canvas).fontFamily;
   for (const { ctx } of [near, far]) {
     ctx.save();
     ctx.translate(middle.x, middle.y);
   }
-  const back = far.ctx;
-  lay(back, "table-rest", 0, 0, 1);
-  lay(back, "table-work", 0, 0, table.warmth * table.warmth * (3 - 2 * table.warmth));
-  for (const board of [...table.boards].sort((a, b) => boardAt(b.index).y - boardAt(a.index).y))
-    drawBoard(back, board, table.warmth, now, still);
+  // The table's parts are placed from the world's middle, the crew from the scene's.
+  far.ctx.translate(0, -table.lift);
+  drawTable(far, table);
+  drawArriving(far.ctx, table);
+  for (const board of table.boards) drawCircuitLight(far.ctx, table.plan, board, now, still);
+  // From the back to the front, and a cable behind the console it leaves in front of the table.
+  for (const board of [...table.boards].sort((a, b) => backOf(table, b) - backOf(table, a))) {
+    if (board.side === "front") drawCable(far.ctx, table.plan, board);
+    drawPeerConsole(far.ctx, board, table, now, still);
+    if (board.side !== "front") drawCable(far.ctx, table.plan, board);
+  }
   const front = near.ctx;
-  for (const light of table.lights) {
-    glow(front, light.x, light.y, 20, LIGHT[light.look], 0.65 * light.alpha);
-    front.fillStyle = LIGHT[light.look];
-    front.globalAlpha = light.alpha;
-    front.fillRect(light.x - 5, light.y - 4, 10, 8);
-    front.globalAlpha = 1;
-  }
-  for (const place of JOB_PLACES) {
-    const spot = SLOT_BOX[place];
-    const at = see(spot.x, spot.y - 0.72);
-    words(front, jobPlaceName(place), at.x, at.y + 15, `650 16px ${fontFamily}`);
-  }
   for (const cart of table.cartridges) drawCartridge(front, cart, now, still);
   for (const arrow of table.arrows) drawArrow(front, arrow);
+  front.translate(0, -table.lift);
+  drawBeads(front, table.plan, table.boards, table.beads);
   for (const { ctx } of [near, far]) ctx.restore();
 }
 
@@ -346,4 +314,19 @@ export function publishTable(canvas: HTMLCanvasElement, table: CartridgeTable): 
     .sort()
     .join(" ");
   if (canvas.dataset.cartridgesAt !== at) canvas.dataset.cartridgesAt = at;
+  // How many each place holds past those it shows.
+  const piled = table.alone
+    ? ""
+    : [...table.shown().piles].map(([place, more]) => `${place}:${more}`).join(" ");
+  if (canvas.dataset.piled !== piled) canvas.dataset.piled = piled;
+  // Each other computer: its side of the table, and whether it is arriving, dark, a console or a board.
+  const computers = table
+    .shown()
+    .boards.map(({ id, side, closed, slid, on }) => {
+      const shows = slid < 1 ? "arriving" : on < 0.5 ? "dark" : closed ? "console" : "board";
+      return `${id}:${side}:${shows}`;
+    })
+    .sort()
+    .join(" ");
+  if (canvas.dataset.computers !== computers) canvas.dataset.computers = computers;
 }

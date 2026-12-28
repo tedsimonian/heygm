@@ -250,7 +250,7 @@ describe("placement under the captain's layout (talk-to-personalize Step 1)", ()
     host.registerPlugin(parsePluginManifest(manifest), bindingsFor(manifest));
     const placed = placeSidePanels(host.sidePanels.list(), {
       collapsedPanels: {},
-      hiddenPanels: { now: true },
+      hiddenPanels: { now: true, activity: false },
       placements: { activity: { x: "right", y: "top" } },
     });
     expect(placed.left).toEqual([]);

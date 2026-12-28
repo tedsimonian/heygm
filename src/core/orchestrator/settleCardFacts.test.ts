@@ -1306,7 +1306,7 @@ describe("a merge card's project files line", () => {
     ).toEqual([
       "Merging adds the deploys runbook to Harbour; it arrives off.",
       "Merging removes the old runbook.",
-      "Merging changes the Release runbook's GM guide and crew sections.",
+      "Merging changes the Release runbook's GM guide and helper sections.",
     ]);
   });
 

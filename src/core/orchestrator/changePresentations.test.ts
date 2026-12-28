@@ -657,7 +657,7 @@ describe("saved change publication", () => {
     };
     writeFileSync(join(at.worktree, "map-data.json"), JSON.stringify(block, null, 2));
     copyFileSync(
-      resolve("release-notes/pictures/advanced-architecture-dark.webp"),
+      resolve("tests/fixtures/pictures/advanced-architecture-dark.webp"),
       join(at.worktree, "map.webp"),
     );
     const caption = "What this change moves on the map";

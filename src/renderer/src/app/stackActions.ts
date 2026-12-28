@@ -7,6 +7,7 @@ import {
   DEFAULT_PANEL_CARD_WIDTH,
   PANEL_OPEN_CARDS_MAX,
 } from "@shared/plugins/panelCards";
+import { waitsInFinished } from "@shared/studioCards";
 import { dockedCardOf } from "../cards/browserRequest";
 import {
   forgetReadingPlace,
@@ -16,6 +17,7 @@ import {
 } from "../cards/cardReadingPlace";
 import { requestCharacterNotice } from "../character/emoteSignal";
 import { changesOff } from "../devices/viewWords";
+import { railStore } from "../plugins/railStore";
 import { leaveCard } from "./cardActions";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
@@ -371,12 +373,17 @@ function letThroughUnder(s: Pick<ShellState, "letThroughCardIds" | "letThroughFo
     : [];
 }
 
-/** What the project focus holds back now: its other projects' cards, short of those let through. */
+/**
+ * What stays off the stage now, short of the cards let through: the project
+ * focus's other projects, and news, which waits in Finished until it is pressed.
+ */
 function holdOf(
   s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">,
 ): (card: Card) => boolean {
   const letThrough = letThroughUnder(s);
-  return (card) => !letThrough.includes(card.id) && focusHoldsBack(card);
+  const newsWaits = !railStore.newsAsCards();
+  return (card) =>
+    !letThrough.includes(card.id) && (focusHoldsBack(card) || (newsWaits && waitsInFinished(card)));
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */

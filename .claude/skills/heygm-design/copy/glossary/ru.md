@@ -3,7 +3,7 @@
 This file is read by anyone who reads Russian and uses HeyGM, most of whom have never opened a terminal.
 The register is calm, plain and polite Russian, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "вы", lowercase, with "ваш/ваша/ваше" for what belongs to them; buttons, menu items and commands use the infinitive, as macOS Russian does ("Открыть", "Показать следующую карточку"), and instructions in sentences use the polite imperative ("Выберите", "Нажмите").
-Where grammar forces a gender, the masculine default is used ("капитан", "старпом", "член экипажа", "автор"); a feed line about a task agrees with "задача" in the feminine ("Слита", "Запущена"), and a line about a change, a project or a crewmate stays masculine.
+Where grammar forces a gender, the masculine default is used ("капитан", "старпом", "помощник", "автор"); a feed line about a task agrees with "задача" in the feminine ("Слита", "Запущена"), and a line about a change, a project or a helper stays masculine.
 A filled value such as a name, a key or a count stays in its own form, so a sentence puts a noun before it that carries the case ("в проекте {project}", "к компьютеру {computer}"), never a case ending on the value itself.
 Quotation marks are guillemets « », with „ “ inside them; a dash between clauses is a spaced em dash " — "; the letter ё is written wherever it belongs ("ещё", "всё", "тёмная"), except in a name another product gives in its own spelling.
 Numbers use a decimal comma and a no-break space between thousands, and a no-break space sits between a number and its unit or the percent sign ("1,6 ГБ", "40 %", "5 мин", "2 ч"); a menu item that opens a dialog ends in an ellipsis with no space ("Настройки…").
@@ -14,7 +14,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | English | Russian | Note |
 | --- | --- | --- |
 | a count of checks (a reading's tally) | "1 пройдена", "3 пройдены", "5 пройдено" | The state agrees with "проверка" and its count's form: "1 выполняется", "3 выполняются", "5 выполняются", "5 ждут решения"; a reading of one check names its state alone ("пройдена"). |
-| a crewmate's notes | заметки члена экипажа | |
+| a helper's notes | заметки помощника | |
 | a panel by <name> | панель от <имя> | |
 | A phone (the item under Devices) | «Телефон» | Quoted mid-sentence. |
 | a stronger model | более сильная модель | |
@@ -34,14 +34,14 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Always allowed (a secret's or an integration action's setting) | «Всегда разрешено» | Quoted mid-sentence; the status line writes it bare. |
 | Always use | Всегда использовать | Quoted «Всегда использовать» mid-sentence. |
 | Appearance | Оформление | As macOS Russian names it. |
-| approval mode (`allowedApprovalModes`) | режим одобрения | One of the Crew actions modes an organization's policy allows. |
+| approval mode (`allowedApprovalModes`) | режим одобрения | One of the Helper actions modes an organization's policy allows. |
 | Approves secret uses (switch) | Одобряет использование секретов | The computer's Settings → Devices should show the same words. |
-| Ask first | Сначала спрашивать | a Crew actions mode |
+| Ask first | Сначала спрашивать | a Helper actions mode |
 | Asks first | Сначала спрашивает | |
 | Asks you (the other choice of that setting) | «Спрашивает вас» | |
 | assessment (a repair's) | оценка |  |
 | audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
-| Automatic review | Автоматическое ревью | a Crew actions mode |
+| Automatic review | Автоматическое ревью | a Helper actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
 | AWS profile (what an Amazon Bedrock sign-in uses) | профиль AWS | |
 | background job (a panel's) | фоновое задание | |
@@ -55,7 +55,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | borderless (a game's display mode) | без рамки | As games name it in their display settings. |
 | bot (a Discord bot) | бот | Masculine animate, «бота», «боту». |
 | branch | ветка | Feminine; "main branch" is "основная ветка". |
-| brief (a crewmate's) | постановка задачи | Kept apart from "задание", a job. |
+| brief (a helper's) | постановка задачи | Kept apart from "задание", a job. |
 | bring up to date | обновить, привести в актуальное состояние | Replaces rebase and conflict; "расходится с более новой работой" says what happened. |
 | built in place | собрано прямо в папке | Says where the work happened without "in place" jargon. |
 | cache mark (what Short adds to a prompt so Claude behind a gateway caches it) | отметка кеша | |
@@ -88,11 +88,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | could not start (the Tasks count) | сбой запуска | "1 сбой запуска": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Не удалось запустить". |
 | credits (a provider's, paid past the allowance) | кредиты | ChatGPT's Codex credits; Claude's are called extra usage. |
 | credits (X's pay-per-use credits, bought on its developer console) | кредиты | The same word as a provider's credits; «кредиты оплаты по факту» where the pay-per-use sense matters. |
-| crew | экипаж | A ship's crew; kept apart from "команда", which names a keyboard command. |
-| Crew actions | Действия экипажа | Settings → General's setting |
-| crew sections (a runbook's) | разделы для экипажа | What a runbook tells its crewmates; a list item in a merge card's runbook line. |
-| Crew use (a secret's label for Always allowed or Asks you) | Использование экипажем | |
-| crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
 | critique (a plan's) | критика |  |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
@@ -131,28 +126,32 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
 | forget (a computer, on the phone) | забыть | Pairs with "Покинуть" for Leave. |
-| frame (a frame inside a web page) | фрейм | In the administrator guide's section on the crew's browser. |
+| frame (a frame inside a web page) | фрейм | In the administrator guide's section on the helpers' browser. |
 | From your projects (Settings, Runbooks group) | Из ваших проектов | Runbooks a repository keeps in its own `.heygm/runbooks` folder; as the docs site's section names the group. |
-| Full access | Полный доступ | a Crew actions mode |
+| Full access | Полный доступ | a Helper actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
 | GM | GM | The agent the person talks to. Never translated, always Latin capitals; "first mate" and "captain" are no longer shown. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
-| guidance (words held for a crewmate) | сообщение |  |
+| guidance (words held for a helper) | сообщение |  |
 | hand-over folder | папка передачи |  |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "HeyGM — собственная среда выполнения". |
-| header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the helpers' browser and the administrator guide. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
-| heavy run (a build, a test suite or another heavy command a crewmate declares) | тяжёлый запуск | As in «очередь тяжёлых запусков», the heavy-run line. |
+| heavy run (a build, a test suite or another heavy command a helper declares) | тяжёлый запуск | As in «очередь тяжёлых запусков», the heavy-run line. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
 | held button (a card button held for the captain's click) | кнопка, которая ждёт вашего нажатия | A live voice confirms it by voice or leaves it to a manual press. |
+| helper (one of the GM's helpers) | помощник | "crew" and "crewmate" are no longer shown. |
+| Helper actions | Действия помощников | Settings → General's setting |
+| helper sections (a runbook's guidance for helpers) | разделы для помощников | Listed among a runbook's changed parts. |
+| Helper use (a secret's label for Always allowed or Asks you) | Использование помощниками | |
 | HeyGM | HeyGM | Never translated or declined: "в HeyGM", "приложение HeyGM". |
 | hold (on a task) | задерживать, задержка | "как только её перестанут задерживать". |
 | holds an override passes (named on a task's Activity) | asking first: сначала спросить; the open decisions: открытые решения; the waits: ожидание другой работы; the open parts: открытые части; the checks: проверки; the delivery proof: подтверждение доставки; the saved story: сохранённая история; the heavy-run line: очередь тяжёлых запусков; the cost limit: лимит затрат; a retired hold: задержка, которой больше нет | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | хук | Masculine, plural "хуки", the word Russian developers and Claude Code's Russian docs use; the setting is «Хуки». |
 | hours (a computer's, for work the app sends it on its own) | часы | «часы, когда он берёт работу, которую приложение само ему отправляет»; never named by the routing's own name. |
-| How to get it (an ask for a secret) | Как его получить | The heading over the steps a crewmate lays out for making or finding a secret. |
+| How to get it (an ask for a secret) | Как его получить | The heading over the steps a helper lays out for making or finding a secret. |
 | hub (where an allowance reader reads from) | хаб | |
 | idle (a task or crewmate count) | простаивает | |
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
@@ -255,8 +254,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Remove (a device) | Удалить | |
 | repair (the task repairing a held batch) | починка | Feminine ("починка"); "{key} чинит его" for the task at work; the change it makes stays "исправление". |
 | report | отчёт, сообщить | |
-| report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a crewmate's report (отчёт). |
-| report (of a shared page, to HeyGM) | пожаловаться, жалоба | "Пожаловаться на страницу"; kept apart from "отчёт", a crewmate's report. |
+| report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a helper's report (отчёт). |
+| report (of a shared page, to HeyGM) | пожаловаться, жалоба | "Пожаловаться на страницу"; kept apart from "отчёт", a helper's report. |
 | repository (one of a project's) | репозиторий | Masculine, plural "репозитории"; "Добавить репозиторий", "2 репозитория". Names one of a project's repositories; what work belongs to stays "проект". |
 | required action (a step only you can take) | обязательное действие |  |
 | reset (HeyGM on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
@@ -306,7 +305,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |
 | task key (a project's task numbering, "INF") | префикс задач | Kept apart from "ключ", which unlocks something. |
-| tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the crew's browser. |
+| tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |
 | the branch work goes into | ветка, в которую идёт работа | Never «основная ветка». |
@@ -325,7 +324,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | token (a sign-in token a command prints) | токен | Only in the custom API form; "токены" also for counted model tokens. |
 | top bar | верхняя панель | "на верхней панели". |
 | turn (a first mate's or crewmate's) | ход | "Шаг" stays for a step. |
-| unsafe data reader | читатель небезопасных данных | A crewmate that reads words anyone can write. |
+| unsafe data reader | читатель небезопасных данных | A helper that reads words anyone can write. |
 | Usage | Использование | |
 | Use on (an account's projects) | «Использовать в» | The account menu item; its legend is «Где использовать аккаунт {account}». |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | «Use this client for an AI-powered agent» | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
@@ -335,7 +334,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | waiting on others (sub-line under Working) | ждёт других | |
 | Waiting on you (board lane) | Ждёт вас | |
 | warm working copy | заранее подготовленная рабочая копия |  |
-| watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
+| watch (on a helper's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |

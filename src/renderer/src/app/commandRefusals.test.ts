@@ -2,11 +2,13 @@ import type { Card, CardMessage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import type { TaskView } from "@shared/tasks";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { lendTaskTabs, taskTabsOf } from "../cards/taskTabs";
+import { railStore } from "../plugins/railStore";
 import { cardReadyForCommands } from "./cardStage";
 import { commandRefusal, type RefusalState, type WindowFacts } from "./commandRefusals";
 import { newKey } from "./stack";
+import { LISTS_OPEN } from "./storeTestKit";
 
 /** The board as a card's head reads it: which task each card is about. */
 const cardTasks = new Map<string, Partial<TaskView>>();
@@ -70,6 +72,9 @@ const HOME: RefusalState = {
   lastTurn: { you: "Is it done?", reply: { text: "Not yet." } },
 };
 const CLEAR: WindowFacts = { dialogOpen: false };
+
+// These are about cards, so news comes as cards here.
+beforeEach(() => railStore.hydrate(LISTS_OPEN));
 
 describe("why a window command cannot run now", () => {
   // INF-8998's plan, the captain's answer "Search the shown card; Find a task
@@ -402,6 +407,7 @@ describe("why a window command cannot run now", () => {
       "settings.keyboard",
       "whats-new.show",
       "story.open",
+      "work.open",
       "size.larger",
     ] as const)
       expect(commandRefusal(id, HOME, CLEAR)).toBeNull();

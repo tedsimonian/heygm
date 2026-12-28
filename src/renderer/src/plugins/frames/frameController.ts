@@ -34,6 +34,7 @@ import {
   frameMessageSchema,
   frameRequestSchema,
   type HostMessage,
+  questionedPlace,
 } from "@shared/plugins/bridge";
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
@@ -43,6 +44,7 @@ import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
+import { type Maximized, widthMessage } from "./widthMessage";
 
 /**
  * The host side of bridge v2 (docs/ui-plugins.md, phase 1): one controller
@@ -280,6 +282,8 @@ export type FrameMountSpec = {
    * with the width as the document's `data-inf-maximized`.
    */
   maximized?: Maximized;
+  /** How tall a picture may stand in a card on the stage, pushed with the width. */
+  picture?: number;
   /**
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
@@ -356,6 +360,8 @@ export type FrameMountSpec = {
      * demo's Play button, which only opens the viewer.
      */
     readOnly?: true;
+    /** The page to open at, where the host draws the buttons around one question at a time. */
+    page?: () => number | "all";
   };
 };
 
@@ -437,13 +443,6 @@ export type FrameControllerDeps = {
 };
 
 const V = FRAME_BRIDGE_VERSION;
-
-/** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
-export type Maximized = "reading" | "preview";
-
-function widthMessage(width: CardWidth, maximized: Maximized | undefined): HostMessage {
-  return { fm: V, type: "width", width, ...(maximized ? { maximized } : {}) };
-}
 
 const hostUpdates = new Set<(controller: FrameController) => void>();
 
@@ -643,9 +642,9 @@ export class FrameController {
   }
 
   /** Pushes a card's shown size; a document not yet born gets it on its `ready`. */
-  setWidth(width: CardWidth | undefined, maximized?: Maximized): void {
-    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized };
-    if (this.ready && width) this.port.post(widthMessage(width, maximized));
+  setWidth(width: CardWidth | undefined, maximized?: Maximized, picture?: number): void {
+    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized, picture };
+    if (this.ready && width) this.port.post(widthMessage(width, maximized, picture));
   }
 
   /** Pushes the chrome's box over the document; a document not yet born gets it on its `ready`. */
@@ -758,9 +757,11 @@ export class FrameController {
             type: "form",
             fill: this.spec.form.fill() ?? null,
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
+            ...(this.spec.form.page ? { page: this.spec.form.page() } : {}),
           });
         }
-        if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
+        if (this.spec.width)
+          this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.picture));
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });
@@ -874,12 +875,7 @@ export class FrameController {
       }
       case "questioned": {
         if (message.document !== this.documentId) return;
-        const where: FrameQuestioned =
-          message.end === true
-            ? { end: true }
-            : message.top !== undefined && message.height !== undefined
-              ? { top: message.top, height: message.height }
-              : {};
+        const where = questionedPlace(message);
         if (message.seq === undefined) {
           this.spec.onQuestioned?.(where);
           return;
@@ -1004,7 +1000,7 @@ export class FrameController {
       }
       case "answers": {
         if (!this.spec.form) return;
-        const { answered, of, changed, picked, defaults, steps, answers, seq } = message;
+        const { answered, of, changed, picked, defaults, steps, answers, pages, seq } = message;
         if (answered > of || changed > of || picked > of || answers.length !== of) return;
         if (steps !== undefined && steps > of) return;
         if (defaults !== undefined && defaults > of) return;
@@ -1016,6 +1012,7 @@ export class FrameController {
           ...(defaults ? { defaults } : {}),
           ...(steps !== undefined ? { steps } : {}),
           answers,
+          ...(pages ? { pages } : {}),
         };
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
@@ -1229,6 +1226,10 @@ export class FrameController {
     if (this.disposed || !this.ready || !this.spec.form || this.spec.form.readOnly) return false;
     this.port.post({ fm: V, type: "fill", answers });
     return true;
+  }
+
+  page(page: number | "all", focus: boolean): void {
+    if (!this.disposed && this.ready) this.port.post({ fm: V, type: "page", page, focus });
   }
 
   /**

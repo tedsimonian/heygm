@@ -57,6 +57,7 @@ test("an automation saved by keys runs at each of its times a day", async () => 
   await untilFocused(create);
   await pressKey(create, "Enter");
   const sheet = tab.locator('[data-automation-sheet="new"]');
+  await pressKey(sheet.locator("[data-automation-more] > summary"), "Enter");
   const name = sheet.locator("#automation-name");
   await focusOn(name);
   await typeInto(name, "Outside intake");

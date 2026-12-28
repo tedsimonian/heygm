@@ -9,7 +9,8 @@ import { calledTool } from "../providerRequest";
  */
 export const SMALL_CHANGE_WORDS = "Make the moth fly higher";
 export const SMALL_CHANGE_CLOSING = "The moth flies twice as high now.";
-export const smallChangeTurns = { gm: 0 };
+/** `file` is what the model writes, set by a journey before it asks. */
+export const smallChangeTurns = { gm: 0, file: "jump.txt" };
 
 export const smallChange: Scenario = () => {
   smallChangeTurns.gm = 0;
@@ -18,6 +19,6 @@ export const smallChange: Scenario = () => {
     if (isFirstmate || !wantsStream || !body.includes(SMALL_CHANGE_WORDS)) return undefined;
     return calledTool(body, "write")
       ? { text: SMALL_CHANGE_CLOSING }
-      : { calls: [{ name: "write", args: { path: "jump.txt", content: "2\n" } }] };
+      : { calls: [{ name: "write", args: { path: smallChangeTurns.file, content: "2\n" } }] };
   };
 };

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { type PlanEvent, planEventSchema } from "./planEvent";
 import { isAnswerKind, KINDS_BY_DELIVERABLE } from "./routingPolicy";
 import { shortTitleRefusal, TASK_TITLE_MAX } from "./taskTitle";
+import { savedWorkAreaSchema } from "./workAreas";
 
 /**
  * A plan's parts and what each needs (docs/task-graph.md, "An approved
@@ -99,6 +100,8 @@ export const planPartSchema = z.object({
    * parts saved without a kind").
    */
   kind: planPartKindSchema.optional(),
+  /** The area of a game's work the part belongs to (`./workAreas.ts`). */
+  area: savedWorkAreaSchema.optional(),
   /**
    * Filed only when the captain's answer to this question holds one of these
    * values. `careful` is what cards saved before careful review moved to each

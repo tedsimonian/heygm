@@ -40,6 +40,7 @@ import {
   releaseTaskRemote,
   taskRemoteName,
 } from "./git";
+import { holdsWork } from "./holdsWork";
 import { countChangeLines, type LineTotals } from "./lineCount";
 import {
   checkLocalMergeTree,
@@ -261,6 +262,8 @@ export class WorkspaceService {
 
   /** Each project's tracked file names at the commit last read (`projectFileNames`). */
   private readonly fileNames = new Map<string, { sha: string; names: Promise<string[]> }>();
+
+  private beforeLanding: (repoDir: string) => Promise<void> = async () => {};
 
   constructor(
     private readonly paths: WorkspacePaths,
@@ -1190,6 +1193,11 @@ export class WorkspaceService {
     }
   }
 
+  /** Binds what saves the app's own files in a project's folder before a merge reads that folder. */
+  bindBeforeLanding(save: (repoDir: string) => Promise<void>): void {
+    this.beforeLanding = save;
+  }
+
   /**
    * Lands a finished task's branch into the branch work goes into, whichever
    * branch the folder has checked out. Deliberately forge-agnostic: pure
@@ -1205,6 +1213,7 @@ export class WorkspaceService {
     beforeDispatch?: (head?: string) => string | undefined,
   ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
+    await this.beforeLanding(repoDir);
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
       () => "",
@@ -1363,6 +1372,24 @@ export class WorkspaceService {
           "nowhere to keep its work";
     console.warn(`[workspace] kept ${workspace.cwd}: its work could not be saved: ${reason}`);
     return { outcome: "kept", reason };
+  }
+
+  /**
+   * Whether the work a closed task saved (`keptRefFor`) is in the project
+   * now: merging it into a main line would change nothing there. `tied`
+   * says the merge just made was asked to bring this very work, so its own
+   * version of every file the work changed counts too.
+   */
+  async savedWorkIsIn(workspace: TaskWorkspace, tied: boolean): Promise<boolean> {
+    const { repoDir, taskId } = workspace;
+    const saved = await this.branchHead(repoDir, keptRefFor(taskId));
+    if (!saved) return false;
+    const mainLine = await trackedIntegrationRefs(
+      workspace,
+      this.options.workingBranch?.(repoDir, taskId || undefined),
+    );
+    for (const ref of mainLine) if (await holdsWork(repoDir, ref, saved, tied)) return true;
+    return false;
   }
 
   /**

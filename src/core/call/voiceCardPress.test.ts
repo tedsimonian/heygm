@@ -303,7 +303,7 @@ describe("a call's voice answering the card in front", () => {
     );
   });
 
-  it("declines a decision with the app's Decline, marked as the voice's", () => {
+  it("asks for other choices with the app's own way out, marked as the voice's", () => {
     const harness = setup();
     const cardId = harness.supervisor.addFirstmateCard({
       title: "Pick the release day",
@@ -319,7 +319,7 @@ describe("a call's voice answering the card in front", () => {
         button: DECLINE_ACTION_ID,
         version: voice.version(cardId),
       }),
-    ).toEqual({ pressed: "Decline" });
+    ).toEqual({ pressed: "Other choices" });
     expect(new CardStore(harness.db).resolutionOf(cardId)).toMatchObject({
       action: DECLINE_ACTION_ID,
       through: "voice",

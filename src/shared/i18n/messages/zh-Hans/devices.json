@@ -326,7 +326,7 @@
   "devicesPressJobRemove": "只有移除没有完成的作业才能忘记。请改为移除这个作业。",
   "devicesPressNoCopies": "你的 GM 现在无法在另一台电脑上保留副本。",
   "devicesPressNothing": "没有任何更改",
-  "devicesPressSchedulerOff": "之后，船员们在那里的繁重运行会立即开始，不再依次排队。",
+  "devicesPressSchedulerOff": "之后，助手们在那里的繁重运行会立即开始，不再依次排队。",
   "devicesPressSchedulerOnTitle": "要打开 {device} 上的系统资源调度器吗？",
   "devicesReachAskAgain": "然后再请求一次。",
   "devicesReachCheck": "请检查它的地址，并确认它已开机。两台电脑需要在同一网络或同一私有网络上，例如 Tailscale。",

@@ -567,6 +567,8 @@ export type CrewSupervisorOptions = {
   story?: StoryService;
   /** Each game's notebook (docs/game-notebook.md): a crewmate on this computer reads and writes it. */
   gameNotebook?: GameNotebook;
+  /** A game's plan was approved and filed, which ends its Plan step (docs/game-path.md, "Rounds"). */
+  gamePlanApproved?: (repoId: string) => void;
   /**
    * The agents' read-only query over the record's views (`sql`,
    * docs/ui-plugins.md, "Agents' queries"). Absent, no crewmate is served it.

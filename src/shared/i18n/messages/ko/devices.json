@@ -326,7 +326,7 @@
   "devicesPressJobRemove": "잊기는 제거가 끝나지 않은 항목에만 쓸 수 있어요. 대신 제거하세요.",
   "devicesPressNoCopies": "지금은 GM의 사본을 다른 컴퓨터에 둘 수 없어요.",
   "devicesPressNothing": "아무것도 바뀌지 않았어요",
-  "devicesPressSchedulerOff": "그러면 그곳에서 선원들의 무거운 실행이 차례를 기다리지 않고 바로 시작돼요.",
+  "devicesPressSchedulerOff": "그러면 그곳에서 도우미들의 무거운 실행이 차례를 기다리지 않고 바로 시작돼요.",
   "devicesPressSchedulerOnTitle": "{device} 컴퓨터의 시스템 리소스 스케줄러를 켤까요?",
   "devicesReachAskAgain": "그런 다음 다시 요청하세요.",
   "devicesReachCheck": "주소와 전원이 켜져 있는지 확인하세요. 두 컴퓨터가 같은 네트워크나 Tailscale 같은 같은 사설 네트워크에 있어야 해요.",

@@ -145,31 +145,48 @@ export function TaskKeyLink({
 }
 
 /**
- * The key in a card's head: the card's own task's key as its door to the
- * task's record (INF-358; the design skill's core rule "Task keys", "The
- * card's own key"), in its two parts (#311), the project part at full
- * strength so the card's project reads at a glance. Resting on either part
- * opens its summary as any key's does; a click or Enter on either - only
- * the captain's own - opens the record in front of the card, never the
- * task's waiting decision, which is this card, and Hide or Esc on the
- * record returns to the card (`openRecord` with `from`). The task's priority
- * mark leads it while the task is open or active.
+ * The work a card is about, by its name and never its code: the door in the
+ * card's head to the task's record (INF-358). Resting on it opens the task's
+ * summary as a key does; a click or Enter - only the person's own - opens
+ * the record in front of the card, never the task's waiting decision, which
+ * is this card, and Hide or Esc on the record returns to the card
+ * (`openRecord` with `from`). The task's priority mark leads it while the
+ * task is open or active.
  */
 export function CardTaskKey({
   task,
   cardId,
 }: {
-  task: Pick<TaskView, "id" | "key" | "projectId" | "priority" | "status">;
+  task: Pick<TaskView, "id" | "key" | "title" | "projectId" | "priority" | "status">;
   cardId: string;
 }) {
+  const rest = useKeyRest(task.id);
+  const lit = useLitTaskId() === task.id;
   return (
-    <span data-card-task-key="" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+    <span
+      data-card-task-key=""
+      style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0 }}
+    >
       <TaskPriorityMark task={task} />
-      <SplitKeyLink
-        task={task}
-        look="quiet"
-        open={() => useShellStore.getState().openRecord(task.id, { cardId })}
-      />
+      <button
+        type="button"
+        className="fm-card-task"
+        // It stands where other cards say in words what they are about.
+        data-card-meta=""
+        data-card-task={task.key}
+        data-lit={lit ? "" : undefined}
+        onPointerEnter={(event) => rest(event.currentTarget)}
+        onPointerLeave={() => rest(null)}
+        onFocus={(event) => rest(event.currentTarget)}
+        onBlur={() => rest(null)}
+        onClick={(event) => {
+          if (!event.nativeEvent.isTrusted) return;
+          taskPeek.release(event.currentTarget);
+          useShellStore.getState().openRecord(task.id, { cardId });
+        }}
+      >
+        {task.title}
+      </button>
     </span>
   );
 }

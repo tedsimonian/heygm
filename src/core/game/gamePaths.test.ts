@@ -114,6 +114,18 @@ describe("GamePaths", () => {
     expect(() => git(brought.path, "rev-parse", "--verify", "-q", "HEAD")).toThrow();
   });
 
+  it("commits an answer or a play before a merge, and only the game's own files", async () => {
+    const { path, paths } = await start();
+    await paths.change("r1", { step: { id: "idea", to: "passed" } });
+    await paths.change("r1", { played: { step: "prototype", how: "here" } });
+    writeFileSync(join(path, "mine.txt"), "mine");
+    expect(git(path, "status", "--porcelain")).toContain("game/journey.json");
+    await paths.keepBeforeLanding(join(path, "elsewhere"));
+    expect(git(path, "status", "--porcelain")).toContain("game/journey.json");
+    await paths.keepBeforeLanding(path);
+    expect(git(path, "status", "--porcelain")).toBe("?? mine.txt");
+  });
+
   it("leaves a page the person changed alone, and says which", async () => {
     const { paths, read, game } = await start();
     await paths.change("r1", { step: { id: "idea", to: "passed" } });
@@ -163,6 +175,42 @@ describe("GamePaths", () => {
     writeFileSync(join(from, "My notes.TXT"), "a ferry");
     const { journey: noted } = await paths.addPicture("r1", join(from, "My notes.TXT"), false);
     expect(noted.pictures.at(-1)).toMatchObject({ file: "My-notes.txt", mine: false });
+    // A pasted screenshot is in no folder, so it comes whole, and its name leads nowhere.
+    const data = Buffer.from("shot").toString("base64");
+    const { journey: shot } = await paths.addPicture("r1", { name: "../../shot.png", data }, false);
+    expect(shot.pictures.at(-1)).toMatchObject({ file: "shot.png", mine: false });
+    expect(readFileSync(join(game, "art", "shot.png"), "utf8")).toBe("shot");
+  });
+
+  it("writes the person's own words where a listed answer would stand, and beside a list", async () => {
+    const { paths, read } = await start();
+    await paths.change("r1", {
+      set: { platforms: ["web"], genre: "action2d" },
+      own: { purpose: "A gift for my sister", platforms: "The screen in our car" },
+    });
+    const { journey } = await paths.change("r1", {
+      own: { genre: "Letters by moonlight" },
+      step: { id: "idea", to: "passed" },
+    });
+    expect(journey.answers.genre).toBeUndefined();
+    expect(journey.answers.platforms).toEqual(["web"]);
+    const pages = `${read("setup.md")}\n${read("concept.md")}`;
+    for (const words of ["A gift for my sister", "The screen in our car", "Letters by moonlight"])
+      expect(pages).toContain(`in their words: ${words}`);
+  });
+
+  it("shows an added picture, and takes it away again without touching the person's own file", async () => {
+    const { paths } = await start();
+    const from = join(scratchDir("game-pictures-"), "map.png");
+    writeFileSync(from, "png");
+    await paths.addPicture("r1", from, true);
+    await expect(paths.picture("r1", "map.png")).resolves.toEqual({
+      type: "image/png",
+      data: Buffer.from("png").toString("base64"),
+    });
+    const { journey } = await paths.change("r1", { removePicture: "map.png" });
+    expect(journey.pictures).toEqual([]);
+    expect(existsSync(from)).toBe(true);
   });
 
   it("starts with the whole idea the person wrote, however long", async () => {
@@ -177,5 +225,18 @@ describe("GamePaths", () => {
     expect(journey.answers).toMatchObject({ pitch, genre: "action2d", look: "2d" });
     await paths.change("r1", { step: { id: "idea", to: "skipped" } });
     expect(read("concept.md")).toContain(pitch);
+  });
+
+  it("goes on to Build when the plan is approved, and only from the Plan step", async () => {
+    const { paths } = await start();
+    await paths.planApproved("r1");
+    expect((await paths.open("r1")).journey.step).toBe("idea");
+    for (const id of ["idea", "prototype"] as const)
+      await paths.change("r1", { step: { id, to: "skipped" } });
+    await paths.planApproved("r1");
+    const { journey } = await paths.open("r1");
+    expect(journey).toMatchObject({ step: "build", answers: { gamePlan: "yes" } });
+    expect(journey.steps.plan?.state).toBe("passed");
+    await paths.planApproved("no-game-here");
   });
 });

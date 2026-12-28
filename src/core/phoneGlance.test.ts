@@ -73,7 +73,7 @@ describe("glanceOf", () => {
     const home = focus();
     const changed: Record<string, Partial<Card>> = {
       "card-1": { minimized: true },
-      "card-5": { ended: { by: "crewmate", line: "Its crewmate ended this card: done.", at: AT } },
+      "card-5": { ended: { by: "crewmate", line: "Its helper ended this card: done.", at: AT } },
       "card-fm": { awaiting: "answer" },
     };
     const cards = home.cards.map((card) => ({ ...card, ...changed[card.id] }));

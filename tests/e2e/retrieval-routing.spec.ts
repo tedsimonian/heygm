@@ -27,8 +27,7 @@ import {
 } from "./scenarios/retrievalTask";
 import { shownCard, shownEntry } from "./stack";
 import { starterFor } from "./starters";
-import { usageSummary, usageTab } from "./usage";
-import { runFromSearch } from "./windowKeys";
+import { openUsageNumbers, usageSummary, usageTab } from "./usage";
 
 /** Scripted words exercise real dispatch, file reading, storage, answer and closure; not model judgment. */
 test("a bounded explanation requests low, reads its source and stays an answer after restart", async () => {
@@ -202,7 +201,7 @@ test("a bounded explanation requests low, reads its source and stays an answer a
     await expect.poll(() => row()?.closedReason, { timeout: 30_000 }).toBe("answered");
     expect(row()?.delivery?.prUrl ?? null).toBeNull();
     expect(row()?.delivery?.landedMode ?? null).toBeNull();
-    await runFromSearch(launched.app, launched.page, "settings.usage");
+    await openUsageNumbers(launched.app, launched.page);
     const usage = await usageSummary(launched.page, { period: "all", scope: "all" });
     expect(
       usage.where.projects

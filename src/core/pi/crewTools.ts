@@ -6,6 +6,7 @@ import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import { CLASSIFIABLE_KINDS, type WorkKind, type WorkShapeAsk } from "@shared/routingPolicy";
+import { WORK_AREA_IDS, WORK_AREA_RULE } from "@shared/workAreas";
 import { Type } from "typebox";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CiReadingFact } from "../orchestrator/ciFact";
@@ -469,7 +470,7 @@ const SHAPE_FIELD_RULES = {
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of: "Task whose committed work an independent reviewer checks read-only.",
   repairs_batch: "True only on the one task you start to repair a project's held batch.",
-} as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
+} as const satisfies Record<Exclude<keyof typeof SHAPE_FIELDS, "area">, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
 const START_AFTER_FIELD_RULES = {
@@ -496,6 +497,7 @@ const SHAPE_FIELDS = {
   ongoing: "boolean",
   intelligence: "string",
   kind: "string",
+  area: "string",
   delivery_ask: "string",
   basis: "string",
   premium_ask: "boolean",
@@ -724,6 +726,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       repo_id: Type.Optional(
         Type.String({ description: "A registered repo id from the context block" }),
       ),
+      // Beside the goal, where a model fills it in; inside shape a real one left it out.
+      area: Type.Optional(stringEnum(WORK_AREA_IDS, { description: WORK_AREA_RULE })),
       personal_ui: Type.Optional(
         Type.Boolean({ description: "As above; never for a new game or app" }),
       ),
@@ -1209,6 +1213,7 @@ function shapeAskFrom(params: {
   ongoing?: boolean;
   intelligence?: WorkShapeAsk["intelligence"];
   kind?: Exclude<WorkKind, "review">;
+  area?: string;
   basis?: string;
   premium_ask?: boolean;
   override_model_id?: string;
@@ -1241,6 +1246,7 @@ function shapeAskFrom(params: {
     ...(params.ongoing !== undefined ? { ongoing: params.ongoing } : {}),
     ...(params.intelligence ? { intelligence: params.intelligence } : {}),
     ...(params.kind ? { kind: params.kind } : {}),
+    ...(params.area ? { area: params.area } : {}),
     ...(basis ? { basis } : {}),
     ...(params.premium_ask ? { premium_ask: true as const } : {}),
     ...(override ? { override_model_id: override } : {}),

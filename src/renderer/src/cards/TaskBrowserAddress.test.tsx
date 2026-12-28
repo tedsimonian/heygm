@@ -66,11 +66,11 @@ describe("the task browser's address field", () => {
   });
 
   it("is read-only with its reason while the crewmate drives", () => {
-    const { input, wrapper } = field({ typable: false, readOnlyWhy: "the crewmate is driving" });
+    const { input, wrapper } = field({ typable: false, readOnlyWhy: "the helper is driving" });
     expect(wrapper?.attribs?.["data-browser-address-state"]).toBe("read-only");
     expect(input?.attribs).toHaveProperty("readonly");
     expect(input?.attribs?.["aria-label"]).toBe("Address");
-    expect(input?.attribs?.["aria-description"]).toBe("the crewmate is driving");
+    expect(input?.attribs?.["aria-description"]).toBe("the helper is driving");
     expect(input?.attribs?.value).toBe(URL_SHOWN);
   });
 
@@ -79,9 +79,9 @@ describe("the task browser's address field", () => {
     const { input } = field({
       typable: false,
       did: "clicked Sign in",
-      readOnlyWhy: "the crewmate is driving",
+      readOnlyWhy: "the helper is driving",
     });
-    expect(input?.attribs?.["aria-description"]).toBe("clicked Sign in. the crewmate is driving");
+    expect(input?.attribs?.["aria-description"]).toBe("clicked Sign in. the helper is driving");
     expect(field({ typable: true })?.input?.attribs).not.toHaveProperty("aria-description");
   });
 

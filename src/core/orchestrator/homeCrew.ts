@@ -129,6 +129,7 @@ export function startHomeCrew({
   knowledge,
   story,
   gameNotebook,
+  gamePlanApproved,
   inbox,
   router,
   auth,
@@ -213,6 +214,7 @@ export function startHomeCrew({
   knowledge: KnowledgeService;
   story: StoryService;
   gameNotebook: GameNotebook;
+  gamePlanApproved: (repoId: string) => void;
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
@@ -432,6 +434,7 @@ export function startHomeCrew({
     knowledge,
     story,
     gameNotebook,
+    gamePlanApproved,
     agentSql,
     inbox,
     router,

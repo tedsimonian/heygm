@@ -85,6 +85,7 @@ export function WrappedDoor({ style, hidden }: { style?: React.CSSProperties; hi
       onClick={open}
       style={style}
       data-wrapped-door="label"
+      aria-label={m.shellTopBarWrapped({ year })}
     >
       <WrappedMark />
       <span>{m.shellTopBarWrapped({ year })}</span>

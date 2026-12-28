@@ -140,7 +140,7 @@ export function approvalRefusal(
   if (!required() || !change) return undefined;
   return new ComputerBehindError(
     // i18n-exempt: served to the first mate, which words it for the captain.
-    "This computer must be updated before a crewmate can work on it under your organization's approval rules or a Crew actions setting other than Full access.",
+    "This computer must be updated before a crewmate can work on it under your organization's approval rules or a Helper actions setting other than Full access.",
     deviceId,
     change,
     required,

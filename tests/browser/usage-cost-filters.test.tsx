@@ -39,6 +39,9 @@ test("Cost per task's filter menus close on a press or focus outside, one at a t
   await userEvent.click(page.getByRole("tab", { name: "Usage", exact: true }));
   const section = document.querySelector<HTMLElement>('[data-settings-section="usage"]');
   if (!section) throw new Error("Settings drew no Usage section");
+  // This week comes first; the cost per task waits with the other numbers.
+  await expect.poll(() => section.querySelector("[data-usage-all]")).not.toBeNull();
+  await userEvent.click(part(section, "[data-usage-all] > summary"));
   await expect.poll(() => section.querySelector("[data-usage-cost-filter]")).not.toBeNull();
   const projects = filter("projects");
   const kinds = filter("kinds");

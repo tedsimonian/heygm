@@ -94,7 +94,11 @@ describe("the path", () => {
 
   it("never says something nobody tried has passed", () => {
     const answers = { pitch: "A moth.", genre: "action2d", engineReady: true } as const;
-    const journey = { answers: { ...answers, engine: { kind: "none" as const } }, pictures: [] };
+    const journey: Pick<Journey, "answers" | "pictures" | "played"> = {
+      answers: { ...answers, engine: { kind: "none" } },
+      pictures: [],
+      played: {},
+    };
     const result = (id: string) =>
       [...stepChecks("idea", journey), ...stepChecks("prototype", journey)].find((c) => c.id === id)
         ?.result;
@@ -102,6 +106,29 @@ describe("the path", () => {
     expect(result("explained")).toBe("untested");
     expect(result("engineRuns")).toBe("untested");
     expect(result("roughGame")).toBe("missing");
+    journey.played = { prototype: { how: "here", at: NOW } };
+    expect(result("engineRuns")).toBe("passed");
+  });
+
+  it("keeps that a game was played, and tells what the person only said from what was seen", () => {
+    const here = applyChange(fresh(), { played: { step: "prototype", how: "here" } }, NOW);
+    expect(here.played.prototype).toEqual({ how: "here", at: NOW });
+    expect(stateOf(finish(here, "prototype"), "prototype")).toBe("passed");
+    const said = applyChange(fresh(), { played: { step: "prototype", how: "elsewhere" } }, NOW);
+    expect(stateOf(finish(said, "prototype"), "prototype")).toBe("said");
+    // The game changed, so it waits to be played again.
+    const changed = applyChange(here, { played: { step: "prototype", how: null } }, LATER);
+    expect(changed.played.prototype).toBeUndefined();
+  });
+
+  it("asks to play again in each round, and takes a picture away", () => {
+    const played = applyChange(
+      { ...fresh(), pictures: [{ file: "map.png", mine: true, at: NOW }] },
+      { played: { step: "build", how: "here" } },
+      NOW,
+    );
+    expect(applyChange(played, { again: true }, LATER).played.build).toBeUndefined();
+    expect(applyChange(played, { removePicture: "map.png" }, LATER).pictures).toEqual([]);
   });
 
   it("chooses the look after the core game, and picking it does not reopen the engine", () => {
@@ -157,7 +184,7 @@ describe("the path", () => {
       answers: { style: "paper", roughGame: "yes", demoGame: "change" },
     };
     const opened = readJourney(saved) as Journey;
-    expect(opened).toMatchObject({ version: 2, round: 1, step: "plan", answers: saved.answers });
+    expect(opened).toMatchObject({ version: 3, round: 1, step: "plan", answers: saved.answers });
     const next = finish(opened, "plan", "build");
     expect(next.step).toBe("demo");
     expect(stateOf(next, "demo")).toBe("skipped");
@@ -184,7 +211,7 @@ describe("the path", () => {
 
   it("says each thing a game needs before players come on its own line", () => {
     const answers = { stores: [], safe: ["crash" as const], released: "not_yet" as const };
-    expect(stepChecks("release", { answers, pictures: [] })).toEqual([
+    expect(stepChecks("release", { answers, pictures: [], played: {} })).toEqual([
       { id: "stores", result: "missing" },
       { id: "crash", result: "passed" },
       { id: "feedback", result: "missing" },

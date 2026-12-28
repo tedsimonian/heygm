@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import type { Layout } from "@shared/preferences";
 import { expect } from "vitest";
 import { useShellStore } from "./store";
 
@@ -33,6 +34,14 @@ export function card(overrides: Partial<Card> & Pick<Card, "id" | "status">): Ca
     ...overrides,
   };
 }
+
+/** The lists a new profile keeps closed, opened: Tasks, Activity, and finished news on the stage. */
+export const LISTS_OPEN: Layout = {
+  collapsedPanels: {},
+  hiddenPanels: { activity: false, now: false, automation: false },
+  placements: {},
+  newsAsCards: true,
+};
 
 /** A pasted or dropped picture, named by its id. */
 export const picture = (id: string) => ({

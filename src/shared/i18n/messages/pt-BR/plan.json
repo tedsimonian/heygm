@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key} “{title}” estiver concluída",
   "planNeedTaskMerged": "{key} “{title}” for mesclada",
   "planNeedTaskMergedFor": "{key} “{title}” for mesclada (para {why})",
+  "planNeedYourYes": "você jogar e disser sim",
   "planPartAnswers": "Encontra a resposta e não altera nada",
   "planPartCareful": "Construir a parte {part} com uma revisão cuidadosa",
   "planPartOnlyIf": "Só se você escolher “{choice}”",

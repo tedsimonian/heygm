@@ -1,4 +1,5 @@
-import { CARD_CHAT_LABEL, type CardMessage, type CardThread } from "@shared/cards";
+import type { CardMessage, CardThread } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
@@ -55,7 +56,7 @@ test("after a reply under a lone card, the next reply is typed straight away", a
   await userEvent.click(
     page
       .elementLocator(shownEntry() as HTMLElement)
-      .getByRole("button", { name: CARD_CHAT_LABEL, exact: true }),
+      .getByRole("button", { name: m.gameSend(), exact: true }),
   );
   await expect.poll(() => sent(bySend)).toBe(true);
   await expect.poll(() => replyField().value).toBe("");

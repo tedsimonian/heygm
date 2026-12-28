@@ -19,7 +19,6 @@ import { useCommandKeys } from "../app/keyHints";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
-import { useCutWords } from "../design/core/overflowTitle";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useFirstMateName, useHereAs, useSaidAs } from "../devices/useFirstMatePlace";
 import { retryFailedReads } from "../plugins/reads/resync";
@@ -31,18 +30,6 @@ import {
 } from "./RecordModelSwitch";
 import type { RecordPillTone } from "./recordFooter";
 import { KeyedText } from "./TaskKey";
-
-const keyText: React.CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--text-xs)",
-  fontWeight: 400,
-  letterSpacing: "normal",
-  color: "var(--fg-3)",
-  whiteSpace: "nowrap",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  minWidth: 0,
-};
 
 /**
  * The way on from a record that could not be read: every read of the window
@@ -85,7 +72,6 @@ export function RecordPaneChrome({
   pillTone,
   reading,
   taskKey,
-  keyLink,
   title,
   tabs,
   middle,
@@ -100,8 +86,6 @@ export function RecordPaneChrome({
   /** The reason is a start in flight's (`recordStartOf`), drawn plain rather than quiet. */
   startInFlight?: boolean;
   taskKey: string | null;
-  /** The key drawn as its record's own key (`RecordTaskKey`), in place of `taskKey`'s words. */
-  keyLink?: React.ReactNode;
   title: string;
   /**
    * The record's Pin or Unpin (INF-3127): a pin icon beside the card's
@@ -113,7 +97,6 @@ export function RecordPaneChrome({
   /** Title, tabs and body give way together while the top row stays pinned. */
   middle?: React.ReactNode;
 }) {
-  const keyCut = useCutWords(taskKey ?? undefined);
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const unread = reading === null && failures > 0;
@@ -186,11 +169,6 @@ export function RecordPaneChrome({
             </span>
             <ReadAgain failures={failures} />
           </>
-        )}
-        {!findField && taskKey && (
-          <span data-record-key="" {...keyCut} style={{ ...keyText, flex: 1 }}>
-            {keyLink ?? taskKey}
-          </span>
         )}
         {/* One wrapper whether or not the pin shows, so the corner's Hide is
             never remounted when the record's facts load and a press holds. */}
@@ -467,7 +445,7 @@ export function RecordPaneFooter({
   const asking = confirming === "drop" && end !== null;
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm(taskKey);
+  if (askingDone) confirmLine = closeDoneConfirm();
   else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
 
   let endButton: React.ReactNode = null;

@@ -1265,7 +1265,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3108 again? Its crewmate carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start INF-3108 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {
@@ -1432,7 +1432,7 @@
         "working": {
           "kind": "ask",
           "op": "start-task",
-          "sentence": "Start INF-3109 again? Its crewmate carries on in the same conversation and spends your plan's allowance.",
+          "sentence": "Start INF-3109 again? Its helper carries on in the same conversation and spends your plan's allowance.",
           "confirm": "Start"
         },
         "landed": {

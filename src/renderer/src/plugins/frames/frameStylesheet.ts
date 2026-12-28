@@ -1,5 +1,6 @@
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "@shared/plugins/bridge";
 import { frameFontUrl, PANEL_ROOT_ID } from "@shared/plugins/frameDocument";
+import controlsCss from "../../design/controls.css?raw";
 import revealsCss from "../../design/reveals.css?raw";
 import colorsCss from "../../design/tokens/colors.css?raw";
 import effectsCss from "../../design/tokens/effects.css?raw";
@@ -111,6 +112,11 @@ export const FRAME_BASE_STYLE = `
   details[open] > summary::before { transform: rotate(90deg); }
   details[open] > summary:dir(rtl)::before { transform: rotate(-90deg); }
   details > :last-child { margin-bottom: 0; }
+  /* The rest of a long card body (cards/bodyFold.ts): a line of its own, never a box around the words. */
+  details.inf-more { border: 0; padding: 0; margin-top: var(--space-1); }
+  details.inf-more > summary { width: fit-content; color: var(--accent); }
+  details.inf-more > summary::before { border-inline-start-color: currentColor; }
+  details.inf-more[open] > summary { color: var(--fg-3); }
   svg { max-width: 100%; height: auto; color: var(--fg-2); fill: currentColor; font-family: var(--font-ui); font-size: var(--text-sm); }
   /* Inherited fill closes an open bend into a triangle. Leave intentional
      fills on paths (including arrowheads) and labels/shapes untouched. */
@@ -120,12 +126,13 @@ export const FRAME_BASE_STYLE = `
   /* A diagram the bridge tagged opens in the picture viewer on a click, as a picture does (INF-3107). */
   svg[data-inf-picture] { cursor: zoom-in; }
   /* A picture never reaches past the body; one that would stand taller than
-     360 px shrinks to fit 360 px, whole, letterboxed on --bg-1. A click opens
+     the room it has shrinks to fit it, whole, letterboxed on --bg-1: 360 px,
+     or what the window leaves a card (--inf-picture-room, cards/prototypeSrcdoc.ts). A click opens
      it in the picture viewer (the bridge's image message), unless it sits in
      a control, which owns the click. */
   img {
     display: block; max-width: 100%; height: auto;
-    max-height: 360px; object-fit: contain; background: var(--bg-1);
+    max-height: var(--inf-picture-room, 360px); object-fit: contain; background: var(--bg-1);
     cursor: zoom-in;
   }
   :is(a, button, summary, label, [data-inf-action]) img { cursor: inherit; }
@@ -468,7 +475,7 @@ export const FRAME_BASE_STYLE = `
   .inf-plan-steps li > span { color: var(--fg-1); }
   /* A part's careful review tick, under its start and condition lines, and the planner's reason for recommending it. */
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
-  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
+  .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(20px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
   /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */
   .inf-plan-critique { max-width: none; margin: var(--space-4) 0 0; padding-block-start: var(--space-2); border-block-start: 1px solid var(--line-1); font-size: var(--text-sm); color: var(--fg-2); }
@@ -555,35 +562,33 @@ export const FRAME_BASE_STYLE = `
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: var(--space-2); border-bottom: 1px solid var(--line-1); text-align: start; }
   th { color: var(--fg-1); font-weight: 500; }
-  input, select, textarea {
+  /* A dropdown, checkbox, radio and slider take their look from design/controls.css. */
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea) {
+    min-height: var(--control-height); max-width: 100%;
     font-family: var(--font-ui); font-size: var(--text-base); color: var(--fg-1);
-    background: var(--surface-input); border: 1px solid var(--line-1);
-    border-radius: var(--radius-m); padding: var(--space-2) var(--space-3); outline: none;
+    background: var(--surface-input); border: 2px solid var(--control-line);
+    border-radius: var(--radius-m); padding: 8px 14px; outline: none;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--line-2); box-shadow: var(--focus-ring); }
+  :where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea):focus { border-color: var(--control-edge); box-shadow: var(--focus-ring); }
   /* Questions in the body (inline decisions, contract 4.22): a fieldset is
      one question, its legend the ask and each option a row of its own. The
      author may present a question however it reads best; these rules only
      keep a plain form on-brand. */
   fieldset {
     min-width: 0; margin: 0 0 var(--space-2); padding: var(--space-1) var(--space-3) var(--space-3);
-    border: 1px solid var(--line-1); border-radius: var(--radius-m);
+    border: 2px solid var(--control-line); border-radius: var(--radius-m);
   }
   legend { padding: 0 var(--space-1); color: var(--fg-1); font-weight: 500; }
-  input:is([type="radio"], [type="checkbox"], [type="range"]) {
-    padding: 0; border: none; background: none; accent-color: var(--accent);
-  }
-  input:is([type="radio"], [type="checkbox"]) { flex: none; margin: 0; }
   /* An option row is one paragraph with a hanging indent: the box sits in
      the indent, so its words, a linked task key and its tags flow as text and
      a wrapped line starts under the first word. A flex row made each of those
      pieces a column of its own. */
   label:has(> input:is([type="radio"], [type="checkbox"])) {
-    display: flow-root; padding-inline-start: calc(13px + var(--space-2)); cursor: pointer;
+    display: flow-root; padding-block: 6px; padding-inline-start: calc(20px + var(--space-2)); cursor: pointer;
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
-    float: inline-start; margin-block-start: calc((1lh - 13px) / 2);
-    margin-inline-start: calc(-13px - var(--space-2));
+    float: inline-start; font: inherit; line-height: inherit; margin-block-start: calc((1lh - 20px) / 2);
+    margin-inline-start: calc(-20px - var(--space-2));
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) + label { margin-top: var(--space-1); }
   /* A Build row's choices sit on one line, where the stacked rows' gap would lower all but the first. */
@@ -611,11 +616,62 @@ export const FRAME_BASE_STYLE = `
   .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
     float: none; position: absolute; margin: 0;
     inset-block-start: var(--space-2); inset-inline-start: var(--space-2);
-    border-radius: 50%; background: var(--bg-1); box-shadow: 0 0 0 3px var(--bg-1);
+    box-shadow: 0 0 0 3px var(--bg-1);
   }
   label > textarea, label > select, label > input:not([type="radio"], [type="checkbox"], [type="range"]) {
-    display: block; margin-top: var(--space-1);
+    margin-top: var(--space-1);
   }
+  /* A list keeps its own display: it centers its words beside its arrow. */
+  label > textarea, label > input:not([type="radio"], [type="checkbox"], [type="range"]) { display: block; }
+  label > select { display: flex; }
+  /* One question at a time (docs/card-authoring.md): framePagesScript.ts marks
+     the pages and which one shows. A page is its question in the title's face
+     and its tiles, whose edge says what is picked; the person's own words have
+     their box in the window, so the page's own field is out of sight. */
+  [data-inf-paged="one"] [data-inf-page]:not([data-inf-page-on]), [data-inf-paged] [data-inf-page-field] { display: none; }
+  /* What stands before the questions is read once, with the first; what stands
+     after them is about sending, so it waits for the list of answers. A drawing
+     kept there may be one that the options use, so it stays. */
+  [data-inf-paged="one"] [data-inf-pages]:has(> [data-inf-page] ~ [data-inf-page-on]) > :not([data-inf-page], [data-inf-page] ~ *, svg),
+  [data-inf-paged="one"] [data-inf-page] ~ :not([data-inf-page], :has(~ [data-inf-page]), svg) { display: none; }
+  [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
+  [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
+    font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);
+    line-height: var(--leading-tight); color: var(--fg-1); padding: 0;
+  }
+  [data-inf-paged="one"] [data-inf-page] { margin-bottom: var(--space-4); }
+  [data-inf-paged="one"] [data-inf-page] legend { margin-bottom: var(--space-3); }
+  [data-inf-paged="one"] [data-inf-page]:not(fieldset) label::first-line { color: var(--fg-1); }
+  [data-inf-paged] .inf-picture-options > label:has(> svg) > input:is([type="radio"], [type="checkbox"]) {
+    opacity: 0; box-shadow: none;
+  }
+  [data-inf-paged="one"] .inf-picture-options { gap: var(--space-3); }
+  [data-inf-paged="one"] .inf-picture-options > label:has(> svg):has(> input) { border-width: 2px; }
+  [data-inf-paged="one"] .inf-picture-options:not(:has(input:checked)) > label:has(> svg):has(> input[data-inf-recommended]) { border-color: var(--fg-3); }
+  /* The list of answers: one button a question, with the picked drawing and its words. */
+  [data-inf-paged="all"] [data-inf-pages] {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-2);
+  }
+  [data-inf-paged="all"] [data-inf-pages] > :not([data-inf-page]) { grid-column: 1 / -1; }
+  [data-inf-paged="all"] [data-inf-page] {
+    display: block; padding: var(--space-2) var(--space-3); cursor: pointer; text-align: start;
+    border: 2px solid var(--line-1); border-radius: var(--radius-m); background: var(--bg-2);
+    overflow: hidden;
+  }
+  [data-inf-paged="all"] [data-inf-page]:hover { border-color: var(--line-2); }
+  [data-inf-paged="all"] [data-inf-page]:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  [data-inf-paged="all"] [data-inf-page] * { pointer-events: none; }
+  [data-inf-paged="all"] [data-inf-page] legend {
+    float: inline-start; width: 100%; padding: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 400; color: var(--fg-2);
+  }
+  [data-inf-paged="all"] .inf-picture-options > label:has(> svg):has(> input) { display: none; }
+  [data-inf-paged="all"] .inf-picture-options > label:has(> svg):has(> input:is([type="radio"], [type="checkbox"])):has(> input:checked),
+  [data-inf-paged="all"] .inf-picture-options:not(:has(input:checked)) > label:has(> svg):has(> input[data-inf-recommended]) {
+    display: flex; align-items: center; gap: var(--space-2); clear: both;
+    border: none; box-shadow: none; border-radius: 0; padding: 0; color: var(--fg-1);
+  }
+  [data-inf-paged="all"] .inf-picture-options > label > svg { flex: none; width: 96px; margin: 0; border-radius: var(--radius-s); }
+  [data-inf-page-words] { display: block; clear: both; margin-top: var(--space-1); color: var(--fg-1); overflow-wrap: anywhere; }
   label[data-inf-recommended-label]::after, label[data-inf-default-label]::after, [data-inf-recommendation] {
     content: "Recommended"; display: inline-block; color: var(--accent);
     background: var(--accent-dim); border-radius: var(--radius-pill);
@@ -629,10 +685,10 @@ export const FRAME_BASE_STYLE = `
      the question takes the ring away. */
   label[data-inf-default-label]::after { content: "${DEFAULT_WORDS}"; }
   input[data-inf-default-ring]:is([type="radio"], [type="checkbox"]) {
-    appearance: none; box-sizing: border-box; width: 13px; height: 13px;
-    border: 1.5px solid var(--accent); border-radius: 50%; background: transparent;
+    appearance: none; box-sizing: border-box; width: 20px; height: 20px;
+    border: 2px solid var(--accent); border-radius: 50%; background: transparent;
   }
-  input[data-inf-default-ring][type="checkbox"] { border-radius: 3px; }
+  input[data-inf-default-ring][type="checkbox"] { border-radius: var(--radius-s); }
   /* What the code does now (data-inf-current, INF-3598): the same pill in
      outline only, leading the option's words, while Recommended follows them;
      each pill stays whole on its line. */
@@ -756,7 +812,7 @@ export const FRAME_BASE_STYLE = `
      the row's words, or full width under a select. */
   textarea[data-inf-write-in-field] {
     display: block; min-height: 0; max-height: calc(3lh + 2 * var(--space-1) + 2px);
-    margin: var(--space-1) 0 0; margin-inline-start: calc(13px + var(--space-2)); width: calc(100% - 13px - var(--space-2));
+    margin: var(--space-1) 0 0; margin-inline-start: calc(20px + var(--space-2)); width: calc(100% - 20px - var(--space-2));
     padding: var(--space-1) var(--space-3); font-size: var(--text-sm); line-height: var(--leading-body);
     resize: none; field-sizing: content;
   }
@@ -771,9 +827,9 @@ export const FRAME_BASE_STYLE = `
   [data-inf-write-in-count][data-inf-band="over"] { color: var(--warn); }
   [data-inf-write-in-count][hidden] { display: none; }
   button, [data-inf-action] {
-    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 500;
-    color: var(--fg-1); background: transparent; border: 1px solid var(--line-2);
-    border-radius: var(--radius-m); padding: var(--space-1) var(--space-3); cursor: pointer;
+    font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600;
+    color: var(--fg-1); background: transparent; border: 2px solid var(--control-edge);
+    border-radius: var(--radius-m); padding: 5px var(--space-3); cursor: pointer;
     transition: background var(--dur-fast) var(--ease-out);
   }
   /* A tab takes no corners from the button above: an author's underline under its words
@@ -782,7 +838,21 @@ export const FRAME_BASE_STYLE = `
   /* A disabled button, such as one in a past card's body, dims as the
      card's disabled footer buttons do and takes no hover. :where keeps the
      hover rule's specificity, so an author's own hover still wins. */
-  button:where(:not(:disabled)):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
+  button:where(:not(:disabled, [aria-pressed="true"])):hover, [data-inf-action]:where(:not(:disabled)):hover { background: var(--bg-3); }
+  /* One of a row of choices, or a thing switched on, fills as the app's own choices do (GroupedPills). */
+  button:where([aria-pressed="true"]) { color: var(--bg-0); background: var(--fg-1); border-color: var(--fg-1); }
+  /* Choices of one question, which show what is chosen, sit in one box and the action stands apart. */
+  :where([role="group"]:has(> button[aria-pressed])) {
+    display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; max-width: 100%; box-sizing: border-box;
+    border: 2px solid var(--control-edge); border-radius: var(--radius-m);
+  }
+  :where([role="group"]) > button[aria-pressed] { border-color: transparent; border-radius: var(--radius-s); }
+  /* The one thing to press in a demo: big, with a raised edge that goes down under the hand. */
+  button.inf-go {
+    min-height: 52px; padding: 0 var(--space-5); font-size: var(--text-md);
+    background: var(--bg-3); border-color: var(--control-edge); box-shadow: 0 4px 0 var(--control-edge); margin-bottom: 4px;
+  }
+  button.inf-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--control-edge); }
   button:disabled { color: var(--fg-3); border-color: var(--line-1); cursor: default; }
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 `;
@@ -796,6 +866,7 @@ export function frameStylesheet(): string {
     typographyCss,
     spacingCss,
     effectsCss,
+    controlsCss,
     revealsCss,
     frameFontFaces(),
     FRAME_BASE_STYLE,
@@ -854,6 +925,7 @@ export function panelStylesheet(autoHeight = false): string {
     typographyCss,
     spacingCss,
     effectsCss,
+    controlsCss,
     revealsCss,
     frameFontFaces(),
     PANEL_BASE_STYLE,

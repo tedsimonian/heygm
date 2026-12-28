@@ -1096,8 +1096,10 @@ export class CrewmateCards {
                 (decision.start ? answerAsks(decision) : !decision.choice.startsWith("merge:"))
               ? mergeAnswerWords(decision)
               : undefined;
+      // What was made comes first. Why the card asks comes first only where it stopped a merge.
+      const why = reason ? `<p>${saidMark(reason)}</p>` : "";
       const withReason = reason
-        ? { ...card, body: `<p>${saidMark(reason)}</p>${card.body}` }
+        ? { ...card, body: stopped ? `${why}${card.body}` : `${card.body}${why}` }
         : card;
       const id = this.host.cards.emitCrewmateCard(
         task.id,
