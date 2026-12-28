@@ -3163,6 +3163,7 @@
     <string name="gameFilesTitle">Pictures and files</string>
     <string name="gameFilesTooBig">Larger than 50 MB, so I left it out: %1$s. Your other files are kept.</string>
     <string name="gameFilesWhere">Where your game\'s notes are</string>
+    <string name="gameFirstTitle">Your first version</string>
     <string name="gameFirstVersionTask">First version of %1$s</string>
     <string name="gameFirstWait">First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.</string>
     <string name="gameFolderRefused">I cannot write to %1$s, because it is a link or a file. Rename it, then try again.</string>
@@ -3203,6 +3204,8 @@
     <string name="gameGenreWhy">The closest one is fine.</string>
     <string name="gameGoOn">Go on to: %1$s</string>
     <string name="gameGoOnWith">Go on with %1$s: %2$s</string>
+    <string name="gameHelpersBusy">Your helpers are working</string>
+    <string name="gameHelpersBusyWhy">You can leave. I call you when it is your turn.</string>
     <string name="gameHoursFew">1 to 3 hours</string>
     <string name="gameHoursMany">More than 10 hours</string>
     <string name="gameHoursSome">4 to 10 hours</string>
@@ -3227,6 +3230,7 @@
     <string name="gameIdeaName7">Night Market</string>
     <string name="gameIdeaName8">Quiet Ghost</string>
     <string name="gameIdeaName9">Walking House</string>
+    <string name="gameIdeaTold">Your idea</string>
     <string name="gameIdeasMore">Three more ideas</string>
     <string name="gameIdeasTitle">Which one makes you curious?</string>
     <string name="gameKeepGoing">Keep going with a game</string>
@@ -3251,6 +3255,7 @@
     <string name="gameLiveCrash">Fix a crash</string>
     <string name="gameLiveListen">Sort what players say</string>
     <string name="gameLiveNewPart">Build a new part</string>
+    <string name="gameLiveTitle">What do you want to do now?</string>
     <string name="gameLiveUpdate">Make an update</string>
     <string name="gameLiveWhy">After release, you listen to players, fix things and add more. In many games, New Game+ means you finished once and play on with all you have earned.</string>
     <string name="gameLoadFailed">I could not open this game. Please try again.</string>
@@ -3348,6 +3353,7 @@
     <string name="gamePlainUnchecked">Only your game\'s own checks were run, if it has any. What changed is told in the helper\'s own words.</string>
     <string name="gamePlanDemo">Prepare the demo with the GM</string>
     <string name="gamePlanGo">The plan is good. Build it</string>
+    <string name="gamePlanMake">Make a plan for your game</string>
     <string name="gamePlanTitle">Is the plan for your game ready?</string>
     <string name="gamePlanWhole">Plan the whole game with the GM</string>
     <string name="gamePlanWhy">A short list is enough: the levels, the characters, and what to leave out if time runs out.</string>
@@ -3427,7 +3433,7 @@
     <string name="gameSafeTitle">What is ready before players come?</string>
     <string name="gameSafeVersion">Players can see the version number, and I keep the files of each version</string>
     <string name="gameSafeWhy">After release you need to know what breaks and what players think. This is much harder to add later.</string>
-    <string name="gameSaidWhy">You had this before you came to HeyGM, or tried it away from here. I did not check it.</string>
+    <string name="gameSaidWhy">You finished this before you came to HeyGM, or tried it away from here. I did not check it.</string>
     <string name="gameSaveFailed">I could not save this answer. Please try again.</string>
     <string name="gameSend">Send</string>
     <string name="gameSizeLarge">Many hours</string>
@@ -3457,13 +3463,15 @@
     <string name="gameStartHint">A moth who carries letters at night…</string>
     <string name="gameStartOne">Start a game</string>
     <string name="gameStartWhy">Tell me your idea in your own words. One line is enough, and a long text is fine too.</string>
-    <string name="gameStateDone">done</string>
-    <string name="gameStateHere">Here now</string>
-    <string name="gameStateLater">Later</string>
-    <string name="gameStateLook">needs a look</string>
+    <string name="gameStateDone">Done</string>
+    <string name="gameStateHere">You are here</string>
+    <string name="gameStateLater">Waiting</string>
+    <string name="gameStateLook">Needs a look</string>
+    <string name="gameStateNext">Up next</string>
+    <string name="gameStateNotYet">Not started</string>
     <string name="gameStateOpen">Open</string>
-    <string name="gameStateSaid">You had this</string>
-    <string name="gameStateSkipped">skipped</string>
+    <string name="gameStateSaid">Done</string>
+    <string name="gameStateSkipped">Skipped</string>
     <string name="gameStepBuild">Build</string>
     <string name="gameStepDemo">Demo</string>
     <string name="gameStepIdea">Idea</string>
@@ -3515,7 +3523,7 @@
     <string name="gameWorkTitle">How do you want to build it?</string>
     <string name="gameWorkVisual">I use a visual editor</string>
     <string name="gameWorkWhy">You can still switch between these later.</string>
-    <string name="gameWorkYou">Ready for you</string>
+    <string name="gameWorkYou">Your turn</string>
     <string name="gameYouPublish">You press the publish button. I never do.</string>
     <string name="handoverQuit">Quit</string>
     <string name="handoverRunBothFolders">%2$s found saved work in two places, in its own folder and in %1$s\'s. Open %2$s with its window once to choose the work it opens, then run this again.</string>
@@ -11239,7 +11247,7 @@
     <string name="shellMainMessageRecording">A recording is running</string>
     <string name="shellNav">Your studio</string>
     <string name="shellNavFind">Find</string>
-    <string name="shellNavPath">Path</string>
+    <string name="shellNavPath">Roadmap</string>
     <string name="shellNavStudio">Studio</string>
     <string name="shellNextKeysHint">Esc cancels · another key acts as usual</string>
     <string name="shellNextKeysLabel">Next keys</string>

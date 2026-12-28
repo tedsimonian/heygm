@@ -3057,6 +3057,7 @@
     <string name="gameFilesTitle">图片和文件</string>
     <string name="gameFilesTooBig">超过 50 MB，所以没有添加：%1$s。其他文件都还在。</string>
     <string name="gameFilesWhere">游戏笔记放在哪里</string>
+    <string name="gameFirstTitle">你的第一个版本</string>
     <string name="gameFirstVersionTask">%1$s 的第一个版本</string>
     <string name="gameFirstWait">我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。</string>
     <string name="gameFolderRefused">我无法写入 %1$s，因为它是链接或文件。请给它改名，然后重试。</string>
@@ -3097,6 +3098,8 @@
     <string name="gameGenreWhy">选最接近的就行。</string>
     <string name="gameGoOn">前往：%1$s</string>
     <string name="gameGoOnWith">继续 %1$s：%2$s</string>
+    <string name="gameHelpersBusy">你的帮手正在工作</string>
+    <string name="gameHelpersBusyWhy">你可以离开。轮到你时我会叫你。</string>
     <string name="gameHoursFew">1 到 3 小时</string>
     <string name="gameHoursMany">超过 10 小时</string>
     <string name="gameHoursSome">4 到 10 小时</string>
@@ -3121,6 +3124,7 @@
     <string name="gameIdeaName7">夜市</string>
     <string name="gameIdeaName8">安静的幽灵</string>
     <string name="gameIdeaName9">行走的房子</string>
+    <string name="gameIdeaTold">你的想法</string>
     <string name="gameIdeasMore">再来三个想法</string>
     <string name="gameIdeasTitle">哪个让你好奇？</string>
     <string name="gameKeepGoing">继续做一个游戏</string>
@@ -3145,6 +3149,7 @@
     <string name="gameLiveCrash">修复崩溃</string>
     <string name="gameLiveListen">整理玩家的意见</string>
     <string name="gameLiveNewPart">做一个新部分</string>
+    <string name="gameLiveTitle">你现在想做什么？</string>
     <string name="gameLiveUpdate">制作更新</string>
     <string name="gameLiveWhy">发布之后，你倾听玩家的意见，修复问题，并加入新内容。在很多游戏里，New Game+ 指通关一次后，带着已获得的一切继续玩。</string>
     <string name="gameLoadFailed">我无法打开这个游戏。请重试。</string>
@@ -3242,6 +3247,7 @@
     <string name="gamePlainUnchecked">只运行了你的游戏自带的检查（如果有）。改动内容是助手自己的说明。</string>
     <string name="gamePlanDemo">和 GM 一起准备演示版</string>
     <string name="gamePlanGo">计划不错。开始做</string>
+    <string name="gamePlanMake">为你的游戏做个计划</string>
     <string name="gamePlanTitle">游戏的计划准备好了吗？</string>
     <string name="gamePlanWhole">和 GM 一起规划整个游戏</string>
     <string name="gamePlanWhy">一份简短的清单就够了：关卡、角色，以及时间不够时先去掉什么。</string>
@@ -3321,7 +3327,7 @@
     <string name="gameSafeTitle">玩家来之前，哪些已经准备好了？</string>
     <string name="gameSafeVersion">玩家能看到版本号，而且我保留每个版本的文件</string>
     <string name="gameSafeWhy">发布之后，你需要知道哪里会出错、玩家怎么想。以后再加会难得多。</string>
-    <string name="gameSaidWhy">你来 HeyGM 之前就有了，或者在别处试过。我没有检查过。</string>
+    <string name="gameSaidWhy">这是你来 HeyGM 之前就完成的，或者在别处试过的。我没有检查过。</string>
     <string name="gameSaveFailed">我无法保存这个答案。请重试。</string>
     <string name="gameSend">发送</string>
     <string name="gameSizeLarge">很多小时</string>
@@ -3352,11 +3358,13 @@
     <string name="gameStartOne">开始一个游戏</string>
     <string name="gameStartWhy">用你自己的话告诉我你的点子。一句话就够，写长一点也可以。</string>
     <string name="gameStateDone">已完成</string>
-    <string name="gameStateHere">现在在这里</string>
-    <string name="gameStateLater">以后</string>
-    <string name="gameStateLook">需要再看看</string>
+    <string name="gameStateHere">你在这里</string>
+    <string name="gameStateLater">等待中</string>
+    <string name="gameStateLook">需要看看</string>
+    <string name="gameStateNext">下一步</string>
+    <string name="gameStateNotYet">未开始</string>
     <string name="gameStateOpen">已打开</string>
-    <string name="gameStateSaid">你已经有了</string>
+    <string name="gameStateSaid">已完成</string>
     <string name="gameStateSkipped">已跳过</string>
     <string name="gameStepBuild">制作</string>
     <string name="gameStepDemo">演示版</string>
@@ -3409,7 +3417,7 @@
     <string name="gameWorkTitle">你想怎么做它？</string>
     <string name="gameWorkVisual">我用可视化编辑器</string>
     <string name="gameWorkWhy">以后还可以换。</string>
-    <string name="gameWorkYou">等你来看</string>
+    <string name="gameWorkYou">轮到你了</string>
     <string name="gameYouPublish">发布按钮由你来按。我绝不会按。</string>
     <string name="handoverQuit">退出</string>
     <string name="handoverRunBothFolders">%2$s 在两个地方找到了保存的工作：它自己的文件夹和 %1$s 的文件夹。请用窗口打开一次 %2$s，选择它要打开的工作，然后再次运行此命令。</string>
@@ -10910,7 +10918,7 @@
     <string name="shellMainMessageRecording">正在录音</string>
     <string name="shellNav">你的工作室</string>
     <string name="shellNavFind">查找</string>
-    <string name="shellNavPath">路线</string>
+    <string name="shellNavPath">路线图</string>
     <string name="shellNavStudio">工作室</string>
     <string name="shellNextKeysHint">Esc 取消 · 其他按键照常生效</string>
     <string name="shellNextKeysLabel">后续按键</string>

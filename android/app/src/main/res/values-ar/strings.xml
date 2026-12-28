@@ -3587,6 +3587,7 @@
     <string name="gameFilesTitle">صور وملفات</string>
     <string name="gameFilesTooBig">أكبر من 50 ميغابايت، لذلك تركتها: %1$s. ملفاتك الأخرى باقية.</string>
     <string name="gameFilesWhere">مكان ملاحظات لعبتك</string>
+    <string name="gameFirstTitle">نسختك الأولى</string>
     <string name="gameFirstVersionTask">النسخة الأولى من %1$s</string>
     <string name="gameFirstWait">أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.</string>
     <string name="gameFolderRefused">لا يمكنني الكتابة في %1$s لأنه رابط أو ملف. غيّر اسمه ثم حاول مرة أخرى.</string>
@@ -3627,6 +3628,8 @@
     <string name="gameGenreWhy">يكفي اختيار الأقرب.</string>
     <string name="gameGoOn">الانتقال إلى: %1$s</string>
     <string name="gameGoOnWith">تابع %1$s: %2$s</string>
+    <string name="gameHelpersBusy">مساعدوك يعملون</string>
+    <string name="gameHelpersBusyWhy">يمكنك المغادرة. سأناديك عندما يحين دورك.</string>
     <string name="gameHoursFew">من ساعة إلى 3 ساعات</string>
     <string name="gameHoursMany">أكثر من 10 ساعات</string>
     <string name="gameHoursSome">من 4 إلى 10 ساعات</string>
@@ -3651,6 +3654,7 @@
     <string name="gameIdeaName7">سوق الليل</string>
     <string name="gameIdeaName8">شبح هادئ</string>
     <string name="gameIdeaName9">البيت الماشي</string>
+    <string name="gameIdeaTold">فكرتك</string>
     <string name="gameIdeasMore">ثلاث أفكار أخرى</string>
     <string name="gameIdeasTitle">أيها يثير فضولك؟</string>
     <string name="gameKeepGoing">متابعة لعبة</string>
@@ -3675,6 +3679,7 @@
     <string name="gameLiveCrash">إصلاح عطل</string>
     <string name="gameLiveListen">ترتيب ما يقوله اللاعبون</string>
     <string name="gameLiveNewPart">بناء جزء جديد</string>
+    <string name="gameLiveTitle">ماذا تريد أن تفعل الآن؟</string>
     <string name="gameLiveUpdate">إعداد تحديث</string>
     <string name="gameLiveWhy">بعد الإصدار تستمع إلى اللاعبين وتصلح وتضيف المزيد. في ألعاب كثيرة تعني New Game+ أنك أنهيت اللعبة مرة وتواصل اللعب بكل ما كسبته.</string>
     <string name="gameLoadFailed">تعذّر فتح هذه اللعبة. حاول مرة أخرى.</string>
@@ -3772,6 +3777,7 @@
     <string name="gamePlainUnchecked">لم تُشغَّل إلا فحوص لعبتك نفسها، إن وُجدت. ما تغيّر مكتوب بكلمات المساعد.</string>
     <string name="gamePlanDemo">تجهيز العرض التجريبي مع GM</string>
     <string name="gamePlanGo">الخطة جيدة. ابنها</string>
+    <string name="gamePlanMake">ضع خطة للعبتك</string>
     <string name="gamePlanTitle">هل خطة لعبتك جاهزة؟</string>
     <string name="gamePlanWhole">التخطيط للعبة كاملة مع GM</string>
     <string name="gamePlanWhy">تكفي قائمة قصيرة: المراحل والشخصيات وما نحذفه إن ضاق الوقت.</string>
@@ -3851,7 +3857,7 @@
     <string name="gameSafeTitle">ما الجاهز قبل أن يأتي اللاعبون؟</string>
     <string name="gameSafeVersion">يرى اللاعبون رقم الإصدار، وأحتفظ بملفات كل إصدار</string>
     <string name="gameSafeWhy">بعد الإصدار تحتاج إلى معرفة ما يتعطل وما يراه اللاعبون. إضافة ذلك لاحقًا أصعب بكثير.</string>
-    <string name="gameSaidWhy">كان هذا لديك قبل HeyGM، أو جرّبته في مكان آخر. لم أتحقق منه.</string>
+    <string name="gameSaidWhy">انتهى هذا قبل قدومك إلى HeyGM، أو جُرّب في مكان آخر. لم أتحقق منه.</string>
     <string name="gameSaveFailed">تعذّر حفظ هذه الإجابة. حاول مرة أخرى.</string>
     <string name="gameSend">أرسل</string>
     <string name="gameSizeLarge">ساعات كثيرة</string>
@@ -3882,12 +3888,14 @@
     <string name="gameStartOne">ابدأ لعبة</string>
     <string name="gameStartWhy">أخبرني بفكرتك بكلماتك. يكفي سطر واحد، والنص الطويل مناسب أيضًا.</string>
     <string name="gameStateDone">تم</string>
-    <string name="gameStateHere">هنا الآن</string>
-    <string name="gameStateLater">لاحقًا</string>
-    <string name="gameStateLook">تحتاج إلى مراجعة</string>
+    <string name="gameStateHere">أنت هنا</string>
+    <string name="gameStateLater">في الانتظار</string>
+    <string name="gameStateLook">يحتاج إلى نظرة</string>
+    <string name="gameStateNext">التالي</string>
+    <string name="gameStateNotYet">لم يبدأ</string>
     <string name="gameStateOpen">مفتوحة</string>
-    <string name="gameStateSaid">كان لديك</string>
-    <string name="gameStateSkipped">تم تخطيها</string>
+    <string name="gameStateSaid">تم</string>
+    <string name="gameStateSkipped">تم تخطيه</string>
     <string name="gameStepBuild">البناء</string>
     <string name="gameStepDemo">العرض التجريبي</string>
     <string name="gameStepIdea">الفكرة</string>
@@ -3939,7 +3947,7 @@
     <string name="gameWorkTitle">كيف تريد بناءها؟</string>
     <string name="gameWorkVisual">أستخدم محررًا مرئيًا</string>
     <string name="gameWorkWhy">يمكنك التبديل بينها لاحقًا.</string>
-    <string name="gameWorkYou">جاهز لك</string>
+    <string name="gameWorkYou">دورك</string>
     <string name="gameYouPublish">أنت من يضغط زر النشر. أنا لا أفعل ذلك أبدًا.</string>
     <string name="handoverQuit">إنهاء</string>
     <string name="handoverRunBothFolders">وجد %2$s عملًا محفوظًا في مكانين: في مجلده الخاص وفي مجلد %1$s. افتح %2$s بنافذته مرة واحدة لتختار العمل الذي يفتحه، ثم شغّل هذا الأمر مرة أخرى.</string>
@@ -12555,7 +12563,7 @@
     <string name="shellMainMessageRecording">يجري تسجيل الآن</string>
     <string name="shellNav">الاستوديو الخاص بك</string>
     <string name="shellNavFind">بحث</string>
-    <string name="shellNavPath">المسار</string>
+    <string name="shellNavPath">خارطة الطريق</string>
     <string name="shellNavStudio">الاستوديو</string>
     <string name="shellNextKeysHint">Esc للإلغاء · أي مفتاح آخر يعمل كالمعتاد</string>
     <string name="shellNextKeysLabel">المفاتيح التالية</string>

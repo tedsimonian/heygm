@@ -2736,6 +2736,7 @@
 "gameFilesTitle" = "Imagens e arquivos";
 "gameFilesTooBig" = "Maior que 50 MB, então deixei de fora: %1$@. Seus outros arquivos continuam aqui.";
 "gameFilesWhere" = "Onde ficam as notas do seu jogo";
+"gameFirstTitle" = "Sua primeira versão";
 "gameFirstVersionTask" = "Primeira versão de %1$@";
 "gameFirstWait" = "Primeiro desenho algumas perguntas para você, o que pode levar 10 minutos. Depois das suas respostas, construo o jogo.";
 "gameFolderRefused" = "Não posso gravar em %1$@, porque é um link ou um arquivo. Renomeie e tente de novo.";
@@ -2776,6 +2777,8 @@
 "gameGenreWhy" = "O mais parecido já serve.";
 "gameGoOn" = "Seguir para: %1$@";
 "gameGoOnWith" = "Continuar %1$@: %2$@";
+"gameHelpersBusy" = "Seus ajudantes estão trabalhando";
+"gameHelpersBusyWhy" = "Você pode sair. Eu chamo quando for a sua vez.";
 "gameHoursFew" = "1 a 3 horas";
 "gameHoursMany" = "Mais de 10 horas";
 "gameHoursSome" = "4 a 10 horas";
@@ -2800,6 +2803,7 @@
 "gameIdeaName7" = "Mercado noturno";
 "gameIdeaName8" = "Fantasma quieto";
 "gameIdeaName9" = "Casa andante";
+"gameIdeaTold" = "Sua ideia";
 "gameIdeasMore" = "Mais três ideias";
 "gameIdeasTitle" = "Qual deixa você curioso?";
 "gameKeepGoing" = "Continuar um jogo";
@@ -2824,6 +2828,7 @@
 "gameLiveCrash" = "Consertar uma falha";
 "gameLiveListen" = "Organizar o que os jogadores dizem";
 "gameLiveNewPart" = "Construir uma parte nova";
+"gameLiveTitle" = "O que você quer fazer agora?";
 "gameLiveUpdate" = "Fazer uma atualização";
 "gameLiveWhy" = "Depois do lançamento, você ouve os jogadores, conserta e adiciona mais. Em muitos jogos, New Game+ quer dizer que você já terminou uma vez e continua com tudo o que ganhou.";
 "gameLoadFailed" = "Não consegui abrir este jogo. Tente de novo.";
@@ -2921,6 +2926,7 @@
 "gamePlainUnchecked" = "Só rodaram as verificações do próprio jogo, se ele tiver alguma. O que mudou está nas palavras do ajudante.";
 "gamePlanDemo" = "Preparar a demo com o GM";
 "gamePlanGo" = "O plano está bom. Construir";
+"gamePlanMake" = "Faça um plano para o seu jogo";
 "gamePlanTitle" = "O plano do seu jogo está pronto?";
 "gamePlanWhole" = "Planejar o jogo inteiro com o GM";
 "gamePlanWhy" = "Uma lista curta basta: as fases, os personagens e o que cortar se faltar tempo.";
@@ -3000,7 +3006,7 @@
 "gameSafeTitle" = "O que está pronto antes de os jogadores chegarem?";
 "gameSafeVersion" = "Os jogadores veem o número da versão, e eu guardo os arquivos de cada versão";
 "gameSafeWhy" = "Depois do lançamento, você precisa saber o que quebra e o que os jogadores acham. Adicionar isso mais tarde é muito mais difícil.";
-"gameSaidWhy" = "Você já tinha isto antes do HeyGM ou testou em outro lugar. Eu não verifiquei.";
+"gameSaidWhy" = "Você terminou isto antes de vir para o HeyGM, ou testou em outro lugar. Eu não verifiquei.";
 "gameSaveFailed" = "Não consegui salvar esta resposta. Tente de novo.";
 "gameSend" = "Enviar";
 "gameSizeLarge" = "Muitas horas";
@@ -3030,13 +3036,15 @@
 "gameStartHint" = "Uma mariposa que leva cartas à noite…";
 "gameStartOne" = "Começar um jogo";
 "gameStartWhy" = "Conte sua ideia com suas palavras. Uma linha basta, e um texto longo também serve.";
-"gameStateDone" = "pronto";
-"gameStateHere" = "Aqui agora";
-"gameStateLater" = "Depois";
-"gameStateLook" = "precisa de revisão";
+"gameStateDone" = "Pronto";
+"gameStateHere" = "Você está aqui";
+"gameStateLater" = "Aguardando";
+"gameStateLook" = "Precisa de revisão";
+"gameStateNext" = "A seguir";
+"gameStateNotYet" = "Não começou";
 "gameStateOpen" = "Aberto";
-"gameStateSaid" = "Você já tinha";
-"gameStateSkipped" = "pulado";
+"gameStateSaid" = "Pronto";
+"gameStateSkipped" = "Pulado";
 "gameStepBuild" = "Construção";
 "gameStepDemo" = "Demo";
 "gameStepIdea" = "Ideia";
@@ -3088,7 +3096,7 @@
 "gameWorkTitle" = "Como você quer construir?";
 "gameWorkVisual" = "Uso um editor visual";
 "gameWorkWhy" = "Você ainda pode trocar depois.";
-"gameWorkYou" = "Pronto para você";
+"gameWorkYou" = "Sua vez";
 "gameYouPublish" = "Você aperta o botão de publicar. Eu nunca aperto.";
 "handoverQuit" = "Encerrar";
 "handoverRunBothFolders" = "O %2$@ encontrou trabalho salvo em dois lugares: na própria pasta e na do %1$@. Abra o %2$@ com a janela uma vez para escolher o trabalho que ele abre e depois execute este comando de novo.";
@@ -9920,7 +9928,7 @@
 "shellMainMessageRecording" = "Há uma gravação em andamento";
 "shellNav" = "Seu estúdio";
 "shellNavFind" = "Buscar";
-"shellNavPath" = "Caminho";
+"shellNavPath" = "Roteiro";
 "shellNavStudio" = "Estúdio";
 "shellNextKeysHint" = "Esc cancela · outra tecla age como de costume";
 "shellNextKeysLabel" = "Próximas teclas";

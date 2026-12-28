@@ -169,12 +169,12 @@ function PlainQuestion({
         onOwn={ownId ? say : (text) => pick({ retry: text })}
       />
       <div className="fm-game-foot">
-        <Button type="button" variant="ghost" size="lg" onClick={() => void leave(-1)}>
+        <Button type="button" variant="secondary" size="lg" onClick={() => void leave(-1)}>
           {m.gameBack()}
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="lg"
           onClick={() => askGm(helpDraft(game, words.title()))}
         >
