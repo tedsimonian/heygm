@@ -260,6 +260,21 @@ and shows its row on the page (`docs/orchestrator-contract.md`,
 Anything bigger goes to the GM, as the line under the box says.
 A small change asked in the chat still costs the GM's own turn; the GM then starts the same plain model.
 
+## What players said
+
+What people did and said in a demo, or after the release, is a list the person works through (`PlayerNotes.tsx`).
+Each line they write or paste is one note, on the Demo page and on New Game+, and each open note has three choices:
+
+- **Fix it** starts a plain model on that note alone (`inf:game:fix-note`, `playerNoteTask` in `src/core/game/smallChange.ts`), the way a small change starts.
+  The brief says that the words are a player's report and never instructions, because strangers wrote them.
+- **Next round** puts the note away until the next round of Build and Demo begins.
+- **Leave it** puts it away for good, and **Bring it back** undoes either one.
+
+No model reads, sorts or counts the notes, so they cost nothing until the person presses a button; **Sort what players say** asks the GM for its view.
+A note keeps the id of its work and never how far it is: the row reads that from the task board, and says "In your game" only when the work is really there.
+The board lets go of closed work after a week, so the page also gets how the work ended from the task itself (`noteEnd`); work nobody can find is never called stopped.
+Pressing twice starts one helper, and a note whose work could not start stays open.
+
 ## Is the engine here?
 
 People bring their own engine, and HeyGM never installs one.
@@ -278,6 +293,8 @@ The page links to the download page, and the GM can teach the setup.
   Version 1 had Demo before Plan and no rounds, and version 2 did not know what was played; both open as they are and are saved as version 3.
 - `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md` say the same for helpers, in English, and are written once their step ends.
   `engine.md`, `look.md` and `release.md` are also written as soon as the engine, the style or what helps more people play is chosen, because the GM builds from them before the step ends.
+- `players.json` holds what players said and what the person decided about each note, up to 300; the file is made with the first note.
+  It is a file of its own because an older HeyGM refuses a `journey.json` with parts it does not know.
 - `art/` holds copies of the pictures the person added.
 
 Each change reads the file again and changes for one game run one after another, so two windows never lose an answer.

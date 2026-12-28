@@ -1296,3 +1296,20 @@
     transition: none;
   }
 }
+.fm-game-notes {
+  display: grid;
+  gap: var(--space-3);
+}
+.fm-game-notes > .fm-game-form > button {
+  justify-self: start;
+}
+@container (max-width: 760px) {
+  /* Three buttons need a line of their own under the player's words. */
+  .fm-game-notes .fm-game-todo {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .fm-game-notes .fm-game-todo-end {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
