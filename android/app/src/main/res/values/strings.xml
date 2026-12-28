@@ -2844,6 +2844,15 @@
     <string name="editorTreeStart">Start</string>
     <string name="editorTreeTry">Try a build</string>
     <string name="editorTreeTryHint">Press one to take it, with the path to it. This changes nothing in your game.</string>
+    <string name="editorTry">Try it</string>
+    <string name="editorTryBefore">Before</string>
+    <string name="editorTryCopy">A copy of your game’s rule. Play the game to be sure.</string>
+    <string name="editorTryGame">Your game now</string>
+    <string name="editorTryHint">Uses your numbers, saved or not.</string>
+    <string name="editorTryNever">Never</string>
+    <string name="editorTryNow">With your change</string>
+    <string name="editorTryWhich">Which one</string>
+    <string name="editorTryWrong">This test does not work with these numbers.</string>
     <string name="editorUndo">Undo</string>
     <string name="editorUnreadable">This editor’s file could not be read.</string>
     <plurals name="editorUnsaved">

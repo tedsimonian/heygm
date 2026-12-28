@@ -25,6 +25,8 @@ export type EditorTrouble =
   /** A helper changed the same thing in the game meanwhile; the person picks whose stands. */
   { kind: "moved" } | { kind: "failed"; why: string };
 
+const gameFiles = ({ [EDITOR_FILE]: _own, ...files }: EditorData): EditorData => files;
+
 /** The data at one moment, and how many changes it is away from the game. */
 type Step = { data: EditorData; count: number };
 type Live = {
@@ -260,15 +262,15 @@ export function useEditor(repoId: string, id: string) {
   }, [start, look, keep, key]);
 
   const { saved, data, count, newer, undo, redo, saving } = live.current;
-  const files = useMemo(() => {
-    const { [EDITOR_FILE]: _own, ...rest } = data;
-    return rest as EditorData;
-  }, [data]);
+  const files = useMemo(() => gameFiles(data), [data]);
+  const before = useMemo(() => gameFiles(saved), [saved]);
   return {
     view,
     /** The editor's own file, with the properties the person changed. */
     file: data[EDITOR_FILE],
     data: files,
+    /** The same without the person's changes: what the game holds. */
+    saved: before,
     trouble,
     saving,
     /** How many changes are not in the game yet. */

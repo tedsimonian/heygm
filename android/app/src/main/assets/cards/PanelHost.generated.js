@@ -98014,6 +98014,321 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Press one to take it, with the path to it. This changes nothing in your game.`;
   }
+  function editorTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جرّب`;
+      case "cs":
+        return `Vyzkoušet`;
+      case "de":
+        return `Ausprobieren`;
+      case "es":
+        return `Pruébalo`;
+      case "fr":
+        return `Essayer`;
+      case "ja":
+        return `ためす`;
+      case "ko":
+        return `해 보기`;
+      case "pl":
+        return `Wypróbuj`;
+      case "pt-BR":
+        return `Testar`;
+      case "ru":
+        return `Проверить`;
+      case "vi":
+        return `Thử`;
+      case "zh-Hans":
+        return `试一试`;
+      case "zh-Hant":
+        return `試一試`;
+      case "en-XA":
+        return `[Ţŕý îţ ~~]`;
+      case "ar-XB":
+        return `‮Try it‬`;
+    }
+    return `Try it`;
+  }
+  function editorTryBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل`;
+      case "cs":
+        return `Předtím`;
+      case "de":
+        return `Vorher`;
+      case "es":
+        return `Antes`;
+      case "fr":
+        return `Avant`;
+      case "ja":
+        return `変更前`;
+      case "ko":
+        return `전`;
+      case "pl":
+        return `Przedtem`;
+      case "pt-BR":
+        return `Antes`;
+      case "ru":
+        return `Было`;
+      case "vi":
+        return `Trước`;
+      case "zh-Hans":
+        return `之前`;
+      case "zh-Hant":
+        return `之前`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ~~]`;
+      case "ar-XB":
+        return `‮Before‬`;
+    }
+    return `Before`;
+  }
+  function editorTryCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة من قاعدة لعبتك. العب لتتأكد.`;
+      case "cs":
+        return `Kopie pravidla vaší hry. Pro jistotu si hru zahrajte.`;
+      case "de":
+        return `Eine Kopie der Regel deines Spiels. Spiel es, um sicher zu sein.`;
+      case "es":
+        return `Una copia de la regla de tu juego. Juega para estar seguro.`;
+      case "fr":
+        return `Une copie de la règle de votre jeu. Jouez pour en être sûr.`;
+      case "ja":
+        return `ゲームのルールの写しです。確かめるには遊んでみてください。`;
+      case "ko":
+        return `게임 규칙의 복사본이에요. 확실히 하려면 플레이해 보세요.`;
+      case "pl":
+        return `Kopia zasady twojej gry. Zagraj, żeby mieć pewność.`;
+      case "pt-BR":
+        return `Uma cópia da regra do seu jogo. Jogue para ter certeza.`;
+      case "ru":
+        return `Это копия правила игры. Чтобы убедиться, сыграйте.`;
+      case "vi":
+        return `Bản sao luật của trò chơi. Hãy chơi thử để chắc chắn.`;
+      case "zh-Hans":
+        return `这是游戏规则的副本。想确认，请玩一下游戏。`;
+      case "zh-Hant":
+        return `這是遊戲規則的副本。想確認，請玩一下遊戲。`;
+      case "en-XA":
+        return `[Å çöþý öƒ ýöûŕ ĝáɱé’š ŕûļé. Þļáý ţĥé ĝáɱé ţö ƀé šûŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A copy of your game’s rule. Play the game to be sure.‬`;
+    }
+    return `A copy of your game’s rule. Play the game to be sure.`;
+  }
+  function editorTryGame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك الآن`;
+      case "cs":
+        return `Vaše hra teď`;
+      case "de":
+        return `Dein Spiel jetzt`;
+      case "es":
+        return `Tu juego ahora`;
+      case "fr":
+        return `Votre jeu maintenant`;
+      case "ja":
+        return `今のゲーム`;
+      case "ko":
+        return `지금 게임`;
+      case "pl":
+        return `Twoja gra teraz`;
+      case "pt-BR":
+        return `Seu jogo agora`;
+      case "ru":
+        return `Ваша игра сейчас`;
+      case "vi":
+        return `Trò chơi hiện tại`;
+      case "zh-Hans":
+        return `你的游戏现在`;
+      case "zh-Hant":
+        return `你的遊戲現在`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ñöŵ ~~~~~]`;
+      case "ar-XB":
+        return `‮Your game now‬`;
+    }
+    return `Your game now`;
+  }
+  function editorTryHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم أرقامك، محفوظة أو لا.`;
+      case "cs":
+        return `Použije vaše čísla, uložená i neuložená.`;
+      case "de":
+        return `Nutzt deine Zahlen, gespeichert oder nicht.`;
+      case "es":
+        return `Usa tus números, guardados o no.`;
+      case "fr":
+        return `Utilise vos chiffres, enregistrés ou non.`;
+      case "ja":
+        return `保存前の数値もそのまま使います。`;
+      case "ko":
+        return `저장하지 않은 숫자도 그대로 써요.`;
+      case "pl":
+        return `Używa twoich liczb, zapisanych lub nie.`;
+      case "pt-BR":
+        return `Usa seus números, salvos ou não.`;
+      case "ru":
+        return `Берёт ваши числа, даже несохранённые.`;
+      case "vi":
+        return `Dùng số của bạn, đã lưu hay chưa.`;
+      case "zh-Hans":
+        return `使用你的数字，保存与否都行。`;
+      case "zh-Hant":
+        return `使用你的數字，有沒有儲存都行。`;
+      case "en-XA":
+        return `[Ûšéš ýöûŕ ñûɱƀéŕš, šáṽéð öŕ ñöţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Uses your numbers, saved or not.‬`;
+    }
+    return `Uses your numbers, saved or not.`;
+  }
+  function editorTryNever() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبدًا`;
+      case "cs":
+        return `Nikdy`;
+      case "de":
+        return `Nie`;
+      case "es":
+        return `Nunca`;
+      case "fr":
+        return `Jamais`;
+      case "ja":
+        return `起こらない`;
+      case "ko":
+        return `없음`;
+      case "pl":
+        return `Nigdy`;
+      case "pt-BR":
+        return `Nunca`;
+      case "ru":
+        return `Никогда`;
+      case "vi":
+        return `Không bao giờ`;
+      case "zh-Hans":
+        return `永远不会`;
+      case "zh-Hant":
+        return `永遠不會`;
+      case "en-XA":
+        return `[Ñéṽéŕ ~~]`;
+      case "ar-XB":
+        return `‮Never‬`;
+    }
+    return `Never`;
+  }
+  function editorTryNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مع تغييرك`;
+      case "cs":
+        return `S vaší změnou`;
+      case "de":
+        return `Mit deiner Änderung`;
+      case "es":
+        return `Con tu cambio`;
+      case "fr":
+        return `Avec votre modification`;
+      case "ja":
+        return `変更後`;
+      case "ko":
+        return `바꾼 뒤`;
+      case "pl":
+        return `Z twoją zmianą`;
+      case "pt-BR":
+        return `Com a sua mudança`;
+      case "ru":
+        return `С вашим изменением`;
+      case "vi":
+        return `Với thay đổi của bạn`;
+      case "zh-Hans":
+        return `改动后`;
+      case "zh-Hant":
+        return `改動後`;
+      case "en-XA":
+        return `[Ŵîţĥ ýöûŕ çĥáñĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮With your change‬`;
+    }
+    return `With your change`;
+  }
+  function editorTryWhich() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيّها`;
+      case "cs":
+        return `Co vyzkoušet`;
+      case "de":
+        return `Was`;
+      case "es":
+        return `Cuál`;
+      case "fr":
+        return `Lequel`;
+      case "ja":
+        return `どれ`;
+      case "ko":
+        return `어떤 것`;
+      case "pl":
+        return `Które`;
+      case "pt-BR":
+        return `Qual`;
+      case "ru":
+        return `Что именно`;
+      case "vi":
+        return `Cái nào`;
+      case "zh-Hans":
+        return `哪一个`;
+      case "zh-Hant":
+        return `哪一個`;
+      case "en-XA":
+        return `[Ŵĥîçĥ öñé ~~~]`;
+      case "ar-XB":
+        return `‮Which one‬`;
+    }
+    return `Which one`;
+  }
+  function editorTryWrong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعمل هذا الاختبار بهذه الأرقام.`;
+      case "cs":
+        return `S těmito čísly test nefunguje.`;
+      case "de":
+        return `Dieser Test geht mit diesen Zahlen nicht.`;
+      case "es":
+        return `Esta prueba no funciona con estos números.`;
+      case "fr":
+        return `Ce test ne marche pas avec ces chiffres.`;
+      case "ja":
+        return `この数値ではテストできません。`;
+      case "ko":
+        return `이 숫자로는 테스트할 수 없어요.`;
+      case "pl":
+        return `Ten test nie działa z tymi liczbami.`;
+      case "pt-BR":
+        return `Este teste não funciona com estes números.`;
+      case "ru":
+        return `С такими числами проверка не работает.`;
+      case "vi":
+        return `Phép thử này không chạy với các số này.`;
+      case "zh-Hans":
+        return `这个测试不适用于这些数字。`;
+      case "zh-Hant":
+        return `這個測試不適用於這些數字。`;
+      case "en-XA":
+        return `[Ţĥîš ţéšţ ðöéš ñöţ ŵöŕķ ŵîţĥ ţĥéšé ñûɱƀéŕš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This test does not work with these numbers.‬`;
+    }
+    return `This test does not work with these numbers.`;
+  }
   function editorUndo() {
     switch (currentLanguage()) {
       case "ar":
@@ -398307,6 +398622,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     editorTreeStart,
     editorTreeTry,
     editorTreeTryHint,
+    editorTry,
+    editorTryBefore,
+    editorTryCopy,
+    editorTryGame,
+    editorTryHint,
+    editorTryNever,
+    editorTryNow,
+    editorTryWhich,
+    editorTryWrong,
     editorUndo,
     editorUnreadable,
     editorUnsaved,
@@ -408493,6 +408817,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "editorTreeStart": [],
     "editorTreeTry": [],
     "editorTreeTryHint": [],
+    "editorTry": [],
+    "editorTryBefore": [],
+    "editorTryCopy": [],
+    "editorTryGame": [],
+    "editorTryHint": [],
+    "editorTryNever": [],
+    "editorTryNow": [],
+    "editorTryWhich": [],
+    "editorTryWrong": [],
     "editorUndo": [],
     "editorUnreadable": [],
     "editorUnsaved": ["count"],
@@ -432500,6 +432833,20 @@ ${FRAME_KEYBOARD_SCRIPT}
       about(
         "A grid to paint: a level, a room, a bag. rows is a list of texts with one character for each tile, or a list of lists. A tile's picture is the path of the game's own tile picture."
       )
+    ),
+    Try: strictObject({
+      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      run: string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
+      button: words$3,
+      label: words$3,
+      unit: string().max(20).optional(),
+      max: number().positive().optional(),
+      pick: bound.optional(),
+      name: key.default("name")
+    }).meta(
+      about(
+        "Tries the numbers as they stand, saved or not: a button that does one thing once, and bars that compare one number before and with the change. run is a file with the game's own rule, see Try it. label says what the bars measure, unit follows the number, max is a full bar. pick is a list the person picks one of to try."
+      )
     )
   });
   const EDITOR_VERSION = 1;
@@ -432527,13 +432874,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The game's lists it shows record by record (`sourceOf`), where a link to one of them can open. */
     shows: array(string())
   });
+  const tryScriptSchema = strictObject({ code: string(), copy: boolean() });
   const editorViewSchema = strictObject({
     repoId: string(),
     id: string(),
     /** The editor's file as it is, checked again by the window that draws it. */
     file: json(),
     data: record(string(), json()),
-    problems: array(string())
+    problems: array(string()),
+    /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
+    tries: record(string(), tryScriptSchema)
   });
   strictObject({
     repoId: string().min(1).max(64),

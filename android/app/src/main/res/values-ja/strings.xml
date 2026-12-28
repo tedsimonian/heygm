@@ -2745,6 +2745,15 @@
     <string name="editorTreeStart">スタート</string>
     <string name="editorTreeTry">ビルドを試す</string>
     <string name="editorTreeTryHint">押すと、そこまでの道ごと取得します。ゲームは変わりません。</string>
+    <string name="editorTry">ためす</string>
+    <string name="editorTryBefore">変更前</string>
+    <string name="editorTryCopy">ゲームのルールの写しです。確かめるには遊んでみてください。</string>
+    <string name="editorTryGame">今のゲーム</string>
+    <string name="editorTryHint">保存前の数値もそのまま使います。</string>
+    <string name="editorTryNever">起こらない</string>
+    <string name="editorTryNow">変更後</string>
+    <string name="editorTryWhich">どれ</string>
+    <string name="editorTryWrong">この数値ではテストできません。</string>
     <string name="editorUndo">取り消す</string>
     <string name="editorUnreadable">このエディターのファイルを読み込めませんでした。</string>
     <plurals name="editorUnsaved">

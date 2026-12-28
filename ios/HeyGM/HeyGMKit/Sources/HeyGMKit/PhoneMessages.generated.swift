@@ -2549,6 +2549,15 @@ public enum PhoneMessages {
     public static func `editorTreeStart`() -> String { PhoneWords.format("editorTreeStart", []) }
     public static func `editorTreeTry`() -> String { PhoneWords.format("editorTreeTry", []) }
     public static func `editorTreeTryHint`() -> String { PhoneWords.format("editorTreeTryHint", []) }
+    public static func `editorTry`() -> String { PhoneWords.format("editorTry", []) }
+    public static func `editorTryBefore`() -> String { PhoneWords.format("editorTryBefore", []) }
+    public static func `editorTryCopy`() -> String { PhoneWords.format("editorTryCopy", []) }
+    public static func `editorTryGame`() -> String { PhoneWords.format("editorTryGame", []) }
+    public static func `editorTryHint`() -> String { PhoneWords.format("editorTryHint", []) }
+    public static func `editorTryNever`() -> String { PhoneWords.format("editorTryNever", []) }
+    public static func `editorTryNow`() -> String { PhoneWords.format("editorTryNow", []) }
+    public static func `editorTryWhich`() -> String { PhoneWords.format("editorTryWhich", []) }
+    public static func `editorTryWrong`() -> String { PhoneWords.format("editorTryWrong", []) }
     public static func `editorUndo`() -> String { PhoneWords.format("editorUndo", []) }
     public static func `editorUnreadable`() -> String { PhoneWords.format("editorUnreadable", []) }
     public static func `editorUnsaved`(`count`: Int) -> String { PhoneWords.format("editorUnsaved", [`count`]) }
@@ -14150,6 +14159,15 @@ extension PhoneWords {
         "editorTreeStart": [],
         "editorTreeTry": [],
         "editorTreeTryHint": [],
+        "editorTry": [],
+        "editorTryBefore": [],
+        "editorTryCopy": [],
+        "editorTryGame": [],
+        "editorTryHint": [],
+        "editorTryNever": [],
+        "editorTryNow": [],
+        "editorTryWhich": [],
+        "editorTryWrong": [],
         "editorUndo": [],
         "editorUnreadable": [],
         "editorUnsaved": ["count"],

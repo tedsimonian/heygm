@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "Start";
 "editorTreeTry" = "Try a build";
 "editorTreeTryHint" = "Press one to take it, with the path to it. This changes nothing in your game.";
+"editorTry" = "Try it";
+"editorTryBefore" = "Before";
+"editorTryCopy" = "A copy of your game’s rule. Play the game to be sure.";
+"editorTryGame" = "Your game now";
+"editorTryHint" = "Uses your numbers, saved or not.";
+"editorTryNever" = "Never";
+"editorTryNow" = "With your change";
+"editorTryWhich" = "Which one";
+"editorTryWrong" = "This test does not work with these numbers.";
 "editorUndo" = "Undo";
 "editorUnreadable" = "This editor’s file could not be read.";
 "editorView" = "View";

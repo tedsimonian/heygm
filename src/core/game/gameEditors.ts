@@ -26,6 +26,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RepoView } from "@shared/repos";
 import { missingNameArgs } from "../workspace/commitName";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
+import { tryCode } from "./editorTries";
 import type { EditorChangedFacts } from "./editorWakes";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import type { GameNotebook } from "./gameNotebook";
@@ -82,7 +83,7 @@ export class GameEditors {
       if (!was.editor) throw new Error(m.editorUnreadable());
       const before = editedOf(was);
       const after = withEdits(before, edits);
-      if (!after) return { saved: false, view: this.view(repo, id, was) };
+      if (!after) return { saved: false, view: await this.view(repo, id, was) };
       const { [EDITOR_FILE]: file, ...data } = after;
       const read = readEditor(file);
       const known = new Set(was.problems);
@@ -103,12 +104,12 @@ export class GameEditors {
           at && (await readPlainFile(at, own ? EDITOR_FILE_MAX_BYTES : EDITOR_DATA_MAX_BYTES));
         // Another program wrote the file between the read above and now.
         if (!at || !text || !sameValue(parsed(text), before[name]))
-          return { saved: false, view: this.view(repo, id, await this.load(repo, id)) };
+          return { saved: false, view: await this.view(repo, id, await this.load(repo, id)) };
         await replaceFile(at, rewriteJson(text, now));
         files.push(path);
       }
       await this.tell(repo, was.editor, read.editor, was.data, data, files);
-      return { saved: true, view: this.view(repo, id, await this.load(repo, id)) };
+      return { saved: true, view: await this.view(repo, id, await this.load(repo, id)) };
     });
   }
 
@@ -239,8 +240,25 @@ export class GameEditors {
     return { file, editor: read.editor, data, problems };
   }
 
-  private view(repo: RepoView, id: string, { file, data, problems }: Loaded): EditorView {
-    return { repoId: repo.id, id, file, data, problems };
+  private async view(
+    repo: RepoView,
+    id: string,
+    { file, editor, data, problems }: Loaded,
+  ): Promise<EditorView> {
+    const tries: EditorView["tries"] = {};
+    const wrong: string[] = [];
+    const runs = (editor?.components ?? []).flatMap((part) =>
+      part.component === "Try" ? [part.run] : [],
+    );
+    for (const run of new Set(runs)) {
+      const made = await tryCode(run, editor?.data ?? {}, async (path) => {
+        const at = await this.inside(repo, path, path.startsWith(`${EDITORS_FOLDER}/`));
+        return at && readPlainFile(at, EDITOR_FILE_MAX_BYTES).catch(() => null);
+      });
+      if ("code" in made) tries[run] = made;
+      else wrong.push(made.problem);
+    }
+    return { repoId: repo.id, id, file, data, problems: [...problems, ...wrong], tries };
   }
 
   /**

@@ -323,6 +323,8 @@ function OpenEditor({
   }, [file]);
   /** What Google's library threw at this file, told like any other problem of the editor. */
   const [refused, setRefused] = useState<{ file: string | null; why: string } | null>(null);
+  /** What a test failed with, on the game's own numbers too; a new script or a mended rule starts over. */
+  const [broken, setBroken] = useState<{ tries: string; why: string } | null>(null);
   const readPicture = useCallback(
     (path: string) => window.heygm.game.editorPicture(repoId, path),
     [repoId],
@@ -370,9 +372,11 @@ function OpenEditor({
   }, [editor, data, repoId]);
   const lostWords = ({ name, source, to }: LostLink) =>
     m.editorLost({ name, gone: known.get(`${repoId}${nameAt(source, to)}`) ?? to });
+  const tries = JSON.stringify(view?.tries);
   const problems = [
     ...(view?.problems ?? []),
     ...(refused?.file === file ? [refused.why] : []),
+    ...(broken && broken.tries === tries ? [broken.why] : []),
     ...(trouble?.kind === "failed" && !view ? [trouble.why] : []),
   ];
   const fix = async () => {
@@ -512,6 +516,9 @@ function OpenEditor({
             editor={editor}
             file={held.file}
             data={data}
+            saved={held.saved}
+            tries={view.tries}
+            onBroken={(why) => setBroken({ tries, why })}
             onEdit={edit}
             readPicture={readPicture}
             place={keyOf(listing)}

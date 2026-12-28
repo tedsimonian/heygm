@@ -2745,6 +2745,15 @@
     <string name="editorTreeStart">시작</string>
     <string name="editorTreeTry">빌드 해 보기</string>
     <string name="editorTreeTryHint">누르면 거기까지 가는 길과 함께 찍혀요. 게임은 바뀌지 않아요.</string>
+    <string name="editorTry">해 보기</string>
+    <string name="editorTryBefore">전</string>
+    <string name="editorTryCopy">게임 규칙의 복사본이에요. 확실히 하려면 플레이해 보세요.</string>
+    <string name="editorTryGame">지금 게임</string>
+    <string name="editorTryHint">저장하지 않은 숫자도 그대로 써요.</string>
+    <string name="editorTryNever">없음</string>
+    <string name="editorTryNow">바꾼 뒤</string>
+    <string name="editorTryWhich">어떤 것</string>
+    <string name="editorTryWrong">이 숫자로는 테스트할 수 없어요.</string>
     <string name="editorUndo">실행 취소</string>
     <string name="editorUnreadable">이 에디터의 파일을 읽지 못했어요.</string>
     <plurals name="editorUnsaved">

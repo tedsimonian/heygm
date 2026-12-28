@@ -2943,6 +2943,15 @@
     <string name="editorTreeStart">Início</string>
     <string name="editorTreeTry">Testar uma build</string>
     <string name="editorTreeTryHint">Clique em um para pegá-lo junto com o caminho. Isso não muda nada no seu jogo.</string>
+    <string name="editorTry">Testar</string>
+    <string name="editorTryBefore">Antes</string>
+    <string name="editorTryCopy">Uma cópia da regra do seu jogo. Jogue para ter certeza.</string>
+    <string name="editorTryGame">Seu jogo agora</string>
+    <string name="editorTryHint">Usa seus números, salvos ou não.</string>
+    <string name="editorTryNever">Nunca</string>
+    <string name="editorTryNow">Com a sua mudança</string>
+    <string name="editorTryWhich">Qual</string>
+    <string name="editorTryWrong">Este teste não funciona com estes números.</string>
     <string name="editorUndo">Desfazer</string>
     <string name="editorUnreadable">Não foi possível ler o arquivo deste editor.</string>
     <plurals name="editorUnsaved">

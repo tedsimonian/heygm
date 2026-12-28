@@ -2445,6 +2445,15 @@
 "editorTreeStart" = "Início";
 "editorTreeTry" = "Testar uma build";
 "editorTreeTryHint" = "Clique em um para pegá-lo junto com o caminho. Isso não muda nada no seu jogo.";
+"editorTry" = "Testar";
+"editorTryBefore" = "Antes";
+"editorTryCopy" = "Uma cópia da regra do seu jogo. Jogue para ter certeza.";
+"editorTryGame" = "Seu jogo agora";
+"editorTryHint" = "Usa seus números, salvos ou não.";
+"editorTryNever" = "Nunca";
+"editorTryNow" = "Com a sua mudança";
+"editorTryWhich" = "Qual";
+"editorTryWrong" = "Este teste não funciona com estes números.";
 "editorUndo" = "Desfazer";
 "editorUnreadable" = "Não foi possível ler o arquivo deste editor.";
 "editorView" = "Visualização";

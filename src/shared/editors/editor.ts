@@ -321,6 +321,10 @@ export const editorListingSchema = z.strictObject({
 });
 export type EditorListing = z.infer<typeof editorListingSchema>;
 
+/** The script behind a Try part, and whether it imports nothing of the game's own, so holds a copy of its rule. */
+export const tryScriptSchema = z.strictObject({ code: z.string(), copy: z.boolean() });
+export type TryScript = z.infer<typeof tryScriptSchema>;
+
 export const editorViewSchema = z.strictObject({
   repoId: z.string(),
   id: z.string(),
@@ -328,6 +332,8 @@ export const editorViewSchema = z.strictObject({
   file: z.json(),
   data: z.record(z.string(), z.json()),
   problems: z.array(z.string()),
+  /** What each Try part runs, by the name of its file, in a sandboxed frame alone. */
+  tries: z.record(z.string(), tryScriptSchema),
 });
 export type EditorView = z.infer<typeof editorViewSchema>;
 
