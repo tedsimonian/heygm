@@ -16,7 +16,7 @@ Testers of Civilization Revolution expected to win every 3 to 1 fight, and Sid M
 | **Rising chance** after each miss | Surprise, without long waits | `luck-rising` | Critical hits, quest items, rare drops |
 | **Promise**: sure by try N | A known worst case | | The rarest rewards. Show the number |
 
-For one in five, a rising chance starts at 5.57% and adds 5.57% after each miss. It still averages 20%. Drop tables and reward pacing live in `gamedev-craft-loot`.
+For one in five, a rising chance starts at 5.57% and adds 5.57% after each miss. It still averages 20%.
 
 Show the real odds when the player decides on them. If real money buys the chance, tell the person that stores and countries have rules for it and that they need to check them.
 
