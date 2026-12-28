@@ -274,6 +274,7 @@
   "storyStartSceneEnd": "如何結束",
   "storyStartSceneMiddle": "變得更難",
   "storyStateApproved": "已核准",
+  "storyStateApprovedAsked": "已核准，有新建議",
   "storyStateChanged": "已變更，尚未核准",
   "storyStateDraft": "草稿",
   "storySuggestedNow": "目前",

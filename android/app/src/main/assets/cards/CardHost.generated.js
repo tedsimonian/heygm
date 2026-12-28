@@ -358208,6 +358208,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Approved`;
   }
+  function storyStateApprovedAsked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معتمدة، مع اقتراح جديد`;
+      case "cs":
+        return `Schváleno, s novým návrhem`;
+      case "de":
+        return `Freigegeben, mit neuem Vorschlag`;
+      case "es":
+        return `Aprobada, con una sugerencia nueva`;
+      case "fr":
+        return `Approuvée, avec une nouvelle suggestion`;
+      case "ja":
+        return `承認済み、新しい提案あり`;
+      case "ko":
+        return `승인됨, 새 제안 있음`;
+      case "pl":
+        return `Zatwierdzona, z nową propozycją`;
+      case "pt-BR":
+        return `Aprovada, com uma nova sugestão`;
+      case "ru":
+        return `Одобрено, есть новое предложение`;
+      case "vi":
+        return `Đã duyệt, có gợi ý mới`;
+      case "zh-Hans":
+        return `已批准，有新建议`;
+      case "zh-Hant":
+        return `已核准，有新建議`;
+      case "en-XA":
+        return `[Åþþŕöṽéð, ŵîţĥ á ñéŵ šûĝĝéšţîöñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Approved, with a new suggestion‬`;
+    }
+    return `Approved, with a new suggestion`;
+  }
   function storyStateChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -397820,6 +397855,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     storyStartSceneEnd,
     storyStartSceneMiddle,
     storyStateApproved,
+    storyStateApprovedAsked,
     storyStateChanged,
     storyStateDraft,
     storySuggestedNow,
@@ -407816,6 +407852,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "storyStartSceneEnd": [],
     "storyStartSceneMiddle": [],
     "storyStateApproved": [],
+    "storyStateApprovedAsked": [],
     "storyStateChanged": [],
     "storyStateDraft": [],
     "storySuggestedNow": [],

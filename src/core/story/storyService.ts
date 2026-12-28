@@ -332,6 +332,9 @@ export class StoryService {
     if (pageId === undefined && (!kind || !input.title?.trim()))
       // i18n-exempt: a tool answer served to a model
       return `A new page needs title and kind, one of ${SUGGESTED_PAGE_KINDS.join(", ")}.`;
+    if (pageId === undefined && this.nameWaits(reader.projectId, input.title ?? ""))
+      // i18n-exempt: a tool answer served to a model
+      return `A page called "${input.title?.trim()}" already waits for the person's approval, so no second one was added. Ask the person to look at it on the Story screen.`;
     const links = (input.links ?? []).map((name) => ({ name, to: pageNamed(story.pages, name) }));
     const unknown = links.filter(({ to }) => to === undefined).map(({ name }) => name);
     const facts = [
@@ -381,6 +384,20 @@ export class StoryService {
       : "";
     // i18n-exempt: a tool answer served to a model
     return `Suggested. It waits for the person on the Story screen, and it is not part of the story until they use and approve it, so keep building on what is approved.${lost}`;
+  }
+
+  /** Whether a page or a suggested page of this name waits for the person; a private note never counts. */
+  private nameWaits(projectId: string, title: string): boolean {
+    const { store } = this.options;
+    const wanted = title.trim().toLowerCase();
+    const pages = store
+      .pages(projectId)
+      .filter(({ approved, draft }) => !approved && draft.kind !== "note")
+      .map(({ draft }) => draft.title);
+    const asked = store
+      .suggestions(projectId)
+      .flatMap(({ pageId, change }) => (pageId === undefined ? [change.title ?? ""] : []));
+    return [...pages, ...asked].some((name) => name.trim().toLowerCase() === wanted);
   }
 
   private approved(projectId: string): ApprovedStory {

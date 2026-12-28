@@ -11314,6 +11314,7 @@
     <string name="storyStartSceneEnd">如何結束</string>
     <string name="storyStartSceneMiddle">變得更難</string>
     <string name="storyStateApproved">已核准</string>
+    <string name="storyStateApprovedAsked">已核准，有新建議</string>
     <string name="storyStateChanged">已變更，尚未核准</string>
     <string name="storyStateDraft">草稿</string>
     <string name="storySuggestedNow">目前</string>

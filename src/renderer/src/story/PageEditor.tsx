@@ -11,6 +11,7 @@ import {
 import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
 import { Button, Input } from "../design";
 import { Field } from "./fields";
+import { landInNew } from "./landInNew";
 import { PageSide } from "./PageSide";
 import { PageWords } from "./PageWords";
 import { SceneFields } from "./SceneFields";
@@ -163,8 +164,10 @@ export function PageEditor({
               variant="secondary"
               data-story-edit=""
               onClick={() => {
-                if (editing) void flush();
-                setEditing(!editing);
+                if (editing) {
+                  void flush();
+                  setEditing(false);
+                } else landInNew(() => setEditing(true), "[data-story-body]");
               }}
             >
               {editing ? m.storyEditDone() : m.storyEditWords()}

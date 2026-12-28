@@ -12979,6 +12979,7 @@
     <string name="storyStartSceneEnd">كيف تنتهي القصة</string>
     <string name="storyStartSceneMiddle">تزداد الصعوبة</string>
     <string name="storyStateApproved">معتمدة</string>
+    <string name="storyStateApprovedAsked">معتمدة، مع اقتراح جديد</string>
     <string name="storyStateChanged">تغيرت ولم تُعتمد بعد</string>
     <string name="storyStateDraft">مسودة</string>
     <string name="storySuggestedNow">الآن</string>

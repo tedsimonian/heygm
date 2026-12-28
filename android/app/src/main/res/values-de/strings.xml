@@ -11647,6 +11647,7 @@
     <string name="storyStartSceneEnd">Wie es endet</string>
     <string name="storyStartSceneMiddle">Es wird schwerer</string>
     <string name="storyStateApproved">Freigegeben</string>
+    <string name="storyStateApprovedAsked">Freigegeben, mit neuem Vorschlag</string>
     <string name="storyStateChanged">Geändert, noch nicht freigegeben</string>
     <string name="storyStateDraft">Entwurf</string>
     <string name="storySuggestedNow">Jetzt</string>

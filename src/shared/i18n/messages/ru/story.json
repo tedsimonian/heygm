@@ -280,6 +280,7 @@
   "storyStartSceneEnd": "Чем всё кончается",
   "storyStartSceneMiddle": "Становится труднее",
   "storyStateApproved": "Одобрено",
+  "storyStateApprovedAsked": "Одобрено, есть новое предложение",
   "storyStateChanged": "Изменено, ещё не одобрено",
   "storyStateDraft": "Черновик",
   "storySuggestedNow": "Сейчас",

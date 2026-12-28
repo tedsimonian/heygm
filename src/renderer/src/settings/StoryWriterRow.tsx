@@ -57,7 +57,13 @@ export function StoryWriterRow({ accountsKey }: { accountsKey: string }) {
         </select>
       }
       below={
-        <Button variant="ghost" data-story-taste-open="" onClick={openTaste}>
+        // Off until the list is here, so opening Settings at this row lands on the list and not on this.
+        <Button
+          variant="ghost"
+          data-story-taste-open=""
+          disabled={view === null}
+          onClick={openTaste}
+        >
           {m.storyTasteOpen()}
         </Button>
       }

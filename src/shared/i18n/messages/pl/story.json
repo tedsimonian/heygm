@@ -280,6 +280,7 @@
   "storyStartSceneEnd": "Jak to się kończy",
   "storyStartSceneMiddle": "Robi się trudniej",
   "storyStateApproved": "Zatwierdzona",
+  "storyStateApprovedAsked": "Zatwierdzona, z nową propozycją",
   "storyStateChanged": "Zmieniona, jeszcze niezatwierdzona",
   "storyStateDraft": "Szkic",
   "storySuggestedNow": "Teraz",

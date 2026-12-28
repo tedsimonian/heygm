@@ -10312,6 +10312,7 @@
 "storyStartSceneEnd" = "如何结束";
 "storyStartSceneMiddle" = "变得更难";
 "storyStateApproved" = "已批准";
+"storyStateApprovedAsked" = "已批准，有新建议";
 "storyStateChanged" = "已更改，尚未批准";
 "storyStateDraft" = "草稿";
 "storySuggestedNow" = "当前";

@@ -11980,6 +11980,7 @@
     <string name="storyStartSceneEnd">Comment cela finit</string>
     <string name="storyStartSceneMiddle">Cela se complique</string>
     <string name="storyStateApproved">Approuvée</string>
+    <string name="storyStateApprovedAsked">Approuvée, avec une nouvelle suggestion</string>
     <string name="storyStateChanged">Modifiée, pas encore approuvée</string>
     <string name="storyStateDraft">Brouillon</string>
     <string name="storySuggestedNow">Actuellement</string>

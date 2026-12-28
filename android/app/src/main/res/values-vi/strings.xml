@@ -11314,6 +11314,7 @@
     <string name="storyStartSceneEnd">Chuyện kết thúc thế nào</string>
     <string name="storyStartSceneMiddle">Mọi thứ khó hơn</string>
     <string name="storyStateApproved">Đã duyệt</string>
+    <string name="storyStateApprovedAsked">Đã duyệt, có gợi ý mới</string>
     <string name="storyStateChanged">Đã sửa, chưa duyệt</string>
     <string name="storyStateDraft">Bản nháp</string>
     <string name="storySuggestedNow">Hiện tại</string>

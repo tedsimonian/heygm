@@ -12313,6 +12313,7 @@
     <string name="storyStartSceneEnd">Jak to skončí</string>
     <string name="storyStartSceneMiddle">Je to těžší</string>
     <string name="storyStateApproved">Schváleno</string>
+    <string name="storyStateApprovedAsked">Schváleno, s novým návrhem</string>
     <string name="storyStateChanged">Změněno, zatím neschváleno</string>
     <string name="storyStateDraft">Koncept</string>
     <string name="storySuggestedNow">Teď</string>

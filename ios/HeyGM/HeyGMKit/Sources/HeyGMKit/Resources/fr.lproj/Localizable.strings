@@ -10312,6 +10312,7 @@
 "storyStartSceneEnd" = "Comment cela finit";
 "storyStartSceneMiddle" = "Cela se complique";
 "storyStateApproved" = "Approuvée";
+"storyStateApprovedAsked" = "Approuvée, avec une nouvelle suggestion";
 "storyStateChanged" = "Modifiée, pas encore approuvée";
 "storyStateDraft" = "Brouillon";
 "storySuggestedNow" = "Actuellement";

@@ -274,6 +274,7 @@
   "storyStartSceneEnd": "Chuyện kết thúc thế nào",
   "storyStartSceneMiddle": "Mọi thứ khó hơn",
   "storyStateApproved": "Đã duyệt",
+  "storyStateApprovedAsked": "Đã duyệt, có gợi ý mới",
   "storyStateChanged": "Đã sửa, chưa duyệt",
   "storyStateDraft": "Bản nháp",
   "storySuggestedNow": "Hiện tại",

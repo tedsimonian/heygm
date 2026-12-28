@@ -278,6 +278,7 @@
   "storyStartSceneEnd": "Cómo termina",
   "storyStartSceneMiddle": "Se complica",
   "storyStateApproved": "Aprobada",
+  "storyStateApprovedAsked": "Aprobada, con una sugerencia nueva",
   "storyStateChanged": "Cambiada, sin aprobar",
   "storyStateDraft": "Borrador",
   "storySuggestedNow": "Ahora",

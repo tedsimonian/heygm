@@ -274,6 +274,7 @@
   "storyStartSceneEnd": "어떻게 끝나는지",
   "storyStartSceneMiddle": "더 어려워짐",
   "storyStateApproved": "승인됨",
+  "storyStateApprovedAsked": "승인됨, 새 제안 있음",
   "storyStateChanged": "변경됨, 아직 승인 전",
   "storyStateDraft": "초안",
   "storySuggestedNow": "현재",

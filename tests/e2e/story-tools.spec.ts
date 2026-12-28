@@ -396,6 +396,7 @@ test("an older story opens whole, and people can be made from nothing", async ()
       await tab(m.storyBoard());
       await pressKey(screen.getByRole("button", { name: /Night/ }).first(), "Enter");
       await pressKey(screen.locator("[data-story-edit]"), "Enter");
+      await expect(screen.locator("[data-story-body]")).toBeFocused();
       await press(`Ferrymna · ${m.storyTypoShort()}`);
       await pressKey(
         page.locator("[data-story-card]").getByRole("button", { name: m.storyCardFix() }),

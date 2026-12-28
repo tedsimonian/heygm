@@ -10312,6 +10312,7 @@
 "storyStartSceneEnd" = "どう終わるか";
 "storyStartSceneMiddle" = "さらに難しくなる";
 "storyStateApproved" = "承認済み";
+"storyStateApprovedAsked" = "承認済み、新しい提案あり";
 "storyStateChanged" = "変更あり、未承認";
 "storyStateDraft" = "下書き";
 "storySuggestedNow" = "現在";

@@ -11647,6 +11647,7 @@
     <string name="storyStartSceneEnd">How it ends</string>
     <string name="storyStartSceneMiddle">It gets harder</string>
     <string name="storyStateApproved">Approved</string>
+    <string name="storyStateApprovedAsked">Approved, with a new suggestion</string>
     <string name="storyStateChanged">Changed, not approved yet</string>
     <string name="storyStateDraft">Draft</string>
     <string name="storySuggestedNow">Now</string>

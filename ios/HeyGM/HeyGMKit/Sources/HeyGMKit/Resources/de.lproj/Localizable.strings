@@ -10312,6 +10312,7 @@
 "storyStartSceneEnd" = "Wie es endet";
 "storyStartSceneMiddle" = "Es wird schwerer";
 "storyStateApproved" = "Freigegeben";
+"storyStateApprovedAsked" = "Freigegeben, mit neuem Vorschlag";
 "storyStateChanged" = "Geändert, noch nicht freigegeben";
 "storyStateDraft" = "Entwurf";
 "storySuggestedNow" = "Jetzt";

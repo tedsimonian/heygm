@@ -10650,6 +10650,7 @@ object PhoneMessages {
     fun `storyStartSceneEnd`(): String = PhoneWords.format("storyStartSceneEnd", listOf())
     fun `storyStartSceneMiddle`(): String = PhoneWords.format("storyStartSceneMiddle", listOf())
     fun `storyStateApproved`(): String = PhoneWords.format("storyStateApproved", listOf())
+    fun `storyStateApprovedAsked`(): String = PhoneWords.format("storyStateApprovedAsked", listOf())
     fun `storyStateChanged`(): String = PhoneWords.format("storyStateChanged", listOf())
     fun `storyStateDraft`(): String = PhoneWords.format("storyStateDraft", listOf())
     fun `storySuggestedNow`(): String = PhoneWords.format("storySuggestedNow", listOf())

@@ -10312,6 +10312,7 @@
 "storyStartSceneEnd" = "كيف تنتهي القصة";
 "storyStartSceneMiddle" = "تزداد الصعوبة";
 "storyStateApproved" = "معتمدة";
+"storyStateApprovedAsked" = "معتمدة، مع اقتراح جديد";
 "storyStateChanged" = "تغيرت ولم تُعتمد بعد";
 "storyStateDraft" = "مسودة";
 "storySuggestedNow" = "الآن";

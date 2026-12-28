@@ -10644,6 +10644,7 @@ storyStartSceneBegin
 storyStartSceneEnd		
 storyStartSceneMiddle		
 storyStateApproved		
+storyStateApprovedAsked		
 storyStateChanged		
 storyStateDraft		
 storySuggestedNow		

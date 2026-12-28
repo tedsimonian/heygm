@@ -10650,6 +10650,7 @@ public enum PhoneMessages {
     public static func `storyStartSceneEnd`() -> String { PhoneWords.format("storyStartSceneEnd", []) }
     public static func `storyStartSceneMiddle`() -> String { PhoneWords.format("storyStartSceneMiddle", []) }
     public static func `storyStateApproved`() -> String { PhoneWords.format("storyStateApproved", []) }
+    public static func `storyStateApprovedAsked`() -> String { PhoneWords.format("storyStateApprovedAsked", []) }
     public static func `storyStateChanged`() -> String { PhoneWords.format("storyStateChanged", []) }
     public static func `storyStateDraft`() -> String { PhoneWords.format("storyStateDraft", []) }
     public static func `storySuggestedNow`() -> String { PhoneWords.format("storySuggestedNow", []) }
@@ -22061,6 +22062,7 @@ extension PhoneWords {
         "storyStartSceneEnd": [],
         "storyStartSceneMiddle": [],
         "storyStateApproved": [],
+        "storyStateApprovedAsked": [],
         "storyStateChanged": [],
         "storyStateDraft": [],
         "storySuggestedNow": [],

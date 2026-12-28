@@ -12313,6 +12313,7 @@
     <string name="storyStartSceneEnd">Jak to się kończy</string>
     <string name="storyStartSceneMiddle">Robi się trudniej</string>
     <string name="storyStateApproved">Zatwierdzona</string>
+    <string name="storyStateApprovedAsked">Zatwierdzona, z nową propozycją</string>
     <string name="storyStateChanged">Zmieniona, jeszcze niezatwierdzona</string>
     <string name="storyStateDraft">Szkic</string>
     <string name="storySuggestedNow">Teraz</string>

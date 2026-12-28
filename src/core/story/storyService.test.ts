@@ -181,6 +181,18 @@ describe("what a helper can do", () => {
     expect(pageOf(pageId ?? "").approved).toBeUndefined();
     expect(story.answerSuggestion(suggestion?.id ?? "", true)).toEqual({ pageId: null });
   });
+  it("suggests no second page of a name that already waits, and never tells of a note", () => {
+    add(mara());
+    const tide = { action: "suggest", title: " tide ", kind: "term", text: "Water." } as const;
+    expect(read({ ...tide, title: "Tide" })).toContain("Suggested.");
+    expect(read(tide)).toContain("already waits for the person");
+    const [suggestion] = story.book(PROJECT).suggestions;
+    story.answerSuggestion(suggestion?.id ?? "", true);
+    expect(read(tide)).toContain("already waits for the person");
+    expect(story.book(PROJECT).suggestions).toHaveLength(0);
+    add(emptyContent("note", "Ending"), false);
+    expect(read({ ...tide, title: "Ending" })).toContain("Suggested.");
+  });
   it("keeps a suggestion with a page that was taken out", () => {
     const id = add(mara());
     read({ action: "suggest", page: "Mara", facts: ["Mara fears deep water."] });

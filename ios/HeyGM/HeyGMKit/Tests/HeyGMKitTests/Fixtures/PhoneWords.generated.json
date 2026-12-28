@@ -9989,6 +9989,7 @@
   {"said":{"m":"storyStartSceneEnd"},"words":"How it ends"},
   {"said":{"m":"storyStartSceneMiddle"},"words":"It gets harder"},
   {"said":{"m":"storyStateApproved"},"words":"Approved"},
+  {"said":{"m":"storyStateApprovedAsked"},"words":"Approved, with a new suggestion"},
   {"said":{"m":"storyStateChanged"},"words":"Changed, not approved yet"},
   {"said":{"m":"storyStateDraft"},"words":"Draft"},
   {"said":{"m":"storySuggestedNow"},"words":"Now"},

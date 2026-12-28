@@ -280,6 +280,7 @@
   "storyStartSceneEnd": "Jak to skončí",
   "storyStartSceneMiddle": "Je to těžší",
   "storyStateApproved": "Schváleno",
+  "storyStateApprovedAsked": "Schváleno, s novým návrhem",
   "storyStateChanged": "Změněno, zatím neschváleno",
   "storyStateDraft": "Koncept",
   "storySuggestedNow": "Teď",

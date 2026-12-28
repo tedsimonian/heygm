@@ -12313,6 +12313,7 @@
     <string name="storyStartSceneEnd">Чем всё кончается</string>
     <string name="storyStartSceneMiddle">Становится труднее</string>
     <string name="storyStateApproved">Одобрено</string>
+    <string name="storyStateApprovedAsked">Одобрено, есть новое предложение</string>
     <string name="storyStateChanged">Изменено, ещё не одобрено</string>
     <string name="storyStateDraft">Черновик</string>
     <string name="storySuggestedNow">Сейчас</string>
