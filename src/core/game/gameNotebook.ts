@@ -18,6 +18,13 @@ import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { readPlainFile, replaceFile } from "./gameFiles";
 import type { GameNotebookReads } from "./gameNotebookReads";
 import type { GameNotebookInput } from "./gameNotebookTool";
+import {
+  type GameNotebookWaiting,
+  landWaiting,
+  type WaitingPage,
+  waitingFrom,
+  withWaiting,
+} from "./gameNotebookWaiting";
 import type { GameNotebookChangedFacts } from "./gameNotebookWakes";
 
 const PAGE_MAX_BYTES = 256 * 1024;
@@ -43,6 +50,8 @@ type LiveTask = { id: string; key: string; worktreeDir?: string | null };
 export class GameNotebook {
   private readonly games = new Set<string>();
   private readonly tails = new Map<string, Promise<unknown>>();
+  /** The jobs with words waiting, so a change of any other task costs no read. */
+  private readonly waitingTasks: Set<string>;
 
   constructor(
     private readonly deps: {
@@ -50,10 +59,16 @@ export class GameNotebook {
       reads: Pick<GameNotebookReads, "note" | "readers">;
       /** The started tasks of a project, one waiting on the person included. */
       atWork: (repoId: string) => LiveTask[];
+      /** What jobs wrote whose own work is not in the game yet. */
+      waiting: GameNotebookWaiting;
+      /** Whether a job closed with its work in the game. */
+      inGame: (taskId: string) => boolean;
       tell: (taskId: string, facts: GameNotebookChangedFacts) => void;
       now: () => number;
     },
-  ) {}
+  ) {
+    this.waitingTasks = new Set(deps.waiting.tasks());
+  }
 
   /** Whether a project was a game when it was last looked at (`look`). */
   isGame(repoId: string): boolean {
@@ -121,6 +136,49 @@ export class GameNotebook {
     });
   }
 
+  /**
+   * Writes what a job kept waiting once its work is in the game: of the tasks
+   * named, or of all. A job dropped or left out writes nothing, and its words
+   * stay with it in case the person opens it again.
+   */
+  async settle(taskIds: Iterable<string> = [...this.waitingTasks]): Promise<void> {
+    for (const taskId of taskIds) {
+      if (!this.waitingTasks.has(taskId) || !this.deps.inGame(taskId)) continue;
+      this.waitingTasks.delete(taskId);
+      for (const { projectId, area } of this.deps.waiting.of(taskId))
+        await this.inTurn(projectId, () => this.land(projectId, taskId, area)).catch((error) => {
+          // Kept for the next start.
+          console.warn(`[game] could not write ${taskId}'s words on ${area}`, error);
+        });
+    }
+  }
+
+  private async land(repoId: string, taskId: string, area: string): Promise<void> {
+    const kept = this.deps.waiting.of(taskId).find((each) => each.area === area);
+    if (!kept) return;
+    const repo = this.project(repoId);
+    const there = (await this.areas(repo.id)).includes(area);
+    const [found] = there ? await this.pages(repo, [area]) : [];
+    if (found && !found.page) throw new Error("its page cannot be read");
+    const was = found?.page ?? null;
+    const { files, facts, changed } = landWaiting(was, kept.page);
+    const lines = changed.flatMap(({ id, old }) => {
+      const fact = facts.find((each) => each.id === id);
+      return fact ? [changedLine(id, fact.says, old)] : old ? [removedLine(old)] : [];
+    });
+    if (lines.length > 0 || JSON.stringify(files) !== JSON.stringify(was?.files ?? [])) {
+      const page = gameNotebookPageSchema.parse({
+        version: 1,
+        revision: (was?.revision ?? 0) + 1,
+        files,
+        facts,
+      });
+      const name = kept.page.changes.find(({ fact }) => fact)?.fact?.task || taskId;
+      await this.save(repo, area, page, lines, { taskId, name });
+    }
+    this.deps.waiting.end(taskId, area);
+  }
+
   /** One `game_notebook` call, answered in the words the model reads. */
   answer(reader: { repoId: string; taskId: string }, input: GameNotebookInput): Promise<string> {
     return input.action === "write" ? this.write(reader, input) : this.read(reader, input);
@@ -167,31 +225,56 @@ export class GameNotebook {
   ): Promise<string> {
     const repo = this.project(reader.repoId);
     const there = await this.areas(repo.id);
+    const waiting = this.waitingOn(repo.id);
     if (!input.areas?.length) {
       const pages = await this.pages(repo, there);
+      const extra = [...waiting.keys()].filter((area) => !there.includes(area)).sort();
       // i18n-exempt: a tool answer served to a model
-      if (pages.length === 0) return "No pages yet. Write the first with revision 0.";
-      return pages
-        .map(({ area, page }) =>
+      if (pages.length + extra.length === 0)
+        return "No pages yet. Write the first with revision 0.";
+      return [
+        ...pages.map(({ area, page }) =>
           // i18n-exempt: a tool answer served to a model
           page ? `${area}: ${page.facts.map((fact) => fact.id).join(", ")}` : `${area}: unreadable`,
-        )
-        .join("\n");
+        ),
+        // i18n-exempt: a tool answer served to a model
+        ...extra.map((area) => `${area}: no page yet, only words of a job under way`),
+      ].join("\n");
     }
-    const missing = input.areas.filter((area) => !there.includes(area));
+    const missing = input.areas.filter((area) => !there.includes(area) && !waiting.has(area));
     const pages = await this.pages(
       repo,
       input.areas.filter((area) => there.includes(area)),
     );
     for (const { area, page } of pages)
       if (page) this.deps.reads.note(repo.id, area, reader.taskId, page.revision, this.deps.now());
+    const underWay = input.areas.flatMap((area) => {
+      const lines = (waiting.get(area) ?? []).flatMap(({ task, page }) =>
+        page.changes.map(({ id, fact }) => waitingLine(id, fact, task.id === reader.taskId, task)),
+      );
+      return lines.length
+        ? [`${underWayWords(area, there.includes(area))}\n${lines.join("\n")}`]
+        : [];
+    });
     return [
       ...pages.map(({ area, page }) => (page ? pageWords(area, page) : unreadable(area))),
+      ...underWay,
       // i18n-exempt: a tool answer served to a model
       ...(missing.length
         ? [`No page: ${missing.join(", ")}. Pages: ${there.join(", ") || "none"}.`]
         : []),
     ].join("\n\n");
+  }
+
+  /** What jobs still under way wrote, by area. */
+  private waitingOn(repoId: string): Map<string, { task: LiveTask; page: WaitingPage }[]> {
+    const areas = new Map<string, { task: LiveTask; page: WaitingPage }[]>();
+    for (const task of this.deps.atWork(repoId)) {
+      if (!this.waitingTasks.has(task.id)) continue;
+      for (const { area, page } of this.deps.waiting.of(task.id))
+        areas.set(area, [...(areas.get(area) ?? []), { task, page }]);
+    }
+    return areas;
   }
 
   private write(
@@ -219,7 +302,13 @@ export class GameNotebook {
         return `Nothing written: a game keeps at most ${GAME_NOTEBOOK_LIMITS.areas} pages. Put it on one that is there.`;
 
       const task = this.deps.atWork(repo.id).find(({ id }) => id === writer.taskId);
-      const facts = new Map((was?.facts ?? []).map((fact) => [fact.id, fact]));
+      // Work in a copy of its own is not in the game yet, so its words wait for it.
+      const waits = Boolean(task?.worktreeDir && task.worktreeDir !== repo.path);
+      const before = waits
+        ? this.deps.waiting.of(writer.taskId).find((each) => each.area === area.data)?.page
+        : undefined;
+      const seen = withWaiting(was, before);
+      const facts = new Map(seen.facts.map((fact) => [fact.id, fact]));
       const lines: string[] = [];
       for (const id of input.drop ?? []) {
         const old = facts.get(id);
@@ -244,8 +333,8 @@ export class GameNotebook {
         facts.set(fact.data.id, fact.data);
         lines.push(changedLine(fact.data.id, fact.data.says, old));
       }
-      const files = input.files ?? was?.files ?? [];
-      if (lines.length === 0 && JSON.stringify(files) === JSON.stringify(was?.files ?? []))
+      const files = input.files ?? seen.files;
+      if (lines.length === 0 && JSON.stringify(files) === JSON.stringify(seen.files))
         // i18n-exempt: a tool answer served to a model
         return "Nothing to write: the page says that already.";
       const next = gameNotebookPageSchema.safeParse({
@@ -258,6 +347,24 @@ export class GameNotebook {
         // i18n-exempt: a tool answer served to a model
         return `Nothing written: a page holds at most ${GAME_NOTEBOOK_LIMITS.facts} facts and names at most ${GAME_NOTEBOOK_LIMITS.files} files. Merge facts that say one thing, or start another area.`;
 
+      if (waits) {
+        this.deps.waiting.save(
+          repo.id,
+          writer.taskId,
+          area.data,
+          waitingFrom(was, next.data, before),
+        );
+        this.waitingTasks.add(writer.taskId);
+        this.deps.reads.note(
+          repo.id,
+          area.data,
+          writer.taskId,
+          was?.revision ?? 0,
+          this.deps.now(),
+        );
+        // i18n-exempt: a tool answer served to a model
+        return `Kept with your work: ${area.data} gets it when your work is in the game, and nobody does if it is discarded. The page stays at revision ${was?.revision ?? 0}.`;
+      }
       const told = await this.save(repo, area.data, next.data, lines, {
         taskId: writer.taskId,
         name: task?.key ?? writer.taskId,
@@ -378,6 +485,14 @@ const removedLine = (old: GameFact) => `${old.id}: removed (was: ${old.says})`;
 const changedLine = (id: string, says: string, old: GameFact | undefined) =>
   // i18n-exempt: a wake's line, served to a model
   `${id}: ${says}${old ? ` (was: ${old.says})` : ""}`;
+
+// i18n-exempt: a tool answer served to a model
+const underWayWords = (area: string, page: boolean) =>
+  // i18n-exempt: a tool answer served to a model
+  `${area}${page ? "" : ", no page yet (write it with revision 0)"}, written by jobs whose work is not in the game yet and may never be:`;
+const waitingLine = (id: string, fact: GameFact | null, own: boolean, task: LiveTask) =>
+  // i18n-exempt: a tool answer served to a model
+  `- ${id}: ${fact ? fact.says : "removed"} (${own ? "yours" : task.key})`;
 
 function pageWords(area: string, page: GameNotebookPage): string {
   // i18n-exempt: a tool answer served to a model

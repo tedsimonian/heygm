@@ -540,7 +540,7 @@ export const LEDGER: Ledger = {
         "src/core/browser/homeTaskBrowsers.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/factory/gameChecks.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/game/gameNotebook.ts": [
-          stands("one record", "a crewmate on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed", 2),
+          stands("one record", "a crewmate on another computer holds no game notebook tool yet, so only a copy on this computer is asked which files it changed and whether it is the crewmate's own", 3),
         ],
         "src/core/homeProjects.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/integrations/savedOutsideData.ts": [stands("one record", FOLDER_RECORD, 1)],
