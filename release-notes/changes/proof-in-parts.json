@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "proof-in-parts",
+      "reason": "Repo rule: the GitHub job that proves a change's tests now runs a big change in parts, since one computer could not finish hundreds of test files in time. The rule is as strict as before and no app behavior changes."
+    }
+  ]
+}
