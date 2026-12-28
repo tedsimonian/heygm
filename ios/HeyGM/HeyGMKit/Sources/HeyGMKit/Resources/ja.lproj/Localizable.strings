@@ -2778,7 +2778,6 @@
 "gameGenreTitle" = "どんな種類のゲームですか？";
 "gameGenreWhy" = "いちばん近いもので大丈夫です。";
 "gameGoOn" = "次へ：%1$@";
-"gameGoOnWith" = "%1$@ を続ける：%2$@";
 "gameHelpersBusy" = "ヘルパーが作業中です";
 "gameHelpersBusyWhy" = "離れても大丈夫です。あなたの番になったら呼びます。";
 "gameHoursFew" = "1～3 時間";
@@ -2993,6 +2992,7 @@
 "gameReleasedSay" = "ゲームを公開した";
 "gameReleasedTitle" = "ゲームは公開されましたか？";
 "gameReleasedWhy" = "ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。";
+"gameResume" = "%1$@ を再開";
 "gameRetryHint" = "手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。";
 "gameRetryTitle" = "失敗すると何が起きますか？";
 "gameRetryWhy" = "そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。";

@@ -3629,7 +3629,6 @@
     <string name="gameGenreTitle">ما نوع اللعبة؟</string>
     <string name="gameGenreWhy">يكفي اختيار الأقرب.</string>
     <string name="gameGoOn">الانتقال إلى: %1$s</string>
-    <string name="gameGoOnWith">تابع %1$s: %2$s</string>
     <string name="gameHelpersBusy">مساعدوك يعملون</string>
     <string name="gameHelpersBusyWhy">يمكنك المغادرة. سأناديك عندما يحين دورك.</string>
     <string name="gameHoursFew">من ساعة إلى 3 ساعات</string>
@@ -3844,6 +3843,7 @@
     <string name="gameReleasedSay">لعبتي صدرت</string>
     <string name="gameReleasedTitle">هل صدرت لعبتك؟</string>
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
+    <string name="gameResume">استأنف %1$s</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
     <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>

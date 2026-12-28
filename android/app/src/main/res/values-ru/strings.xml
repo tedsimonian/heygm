@@ -3417,7 +3417,6 @@
     <string name="gameGenreTitle">Что это за игра?</string>
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
     <string name="gameGoOn">Дальше: %1$s</string>
-    <string name="gameGoOnWith">Продолжить %1$s: %2$s</string>
     <string name="gameHelpersBusy">Ваши помощники работают</string>
     <string name="gameHelpersBusyWhy">Можно отойти. Я позову, когда придёт ваш ход.</string>
     <string name="gameHoursFew">От 1 до 3 часов</string>
@@ -3632,6 +3631,7 @@
     <string name="gameReleasedSay">Моя игра вышла</string>
     <string name="gameReleasedTitle">Ваша игра вышла?</string>
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
+    <string name="gameResume">Продолжить %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>

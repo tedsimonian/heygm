@@ -2778,7 +2778,6 @@
 "gameGenreTitle" = "Jaká hra to je?";
 "gameGenreWhy" = "Stačí ta nejbližší možnost.";
 "gameGoOn" = "Přejít na: %1$@";
-"gameGoOnWith" = "Pokračovat, %1$@: %2$@";
 "gameHelpersBusy" = "Vaši pomocníci pracují";
 "gameHelpersBusyWhy" = "Můžete odejít. Zavolám vás, až budete na řadě.";
 "gameHoursFew" = "1 až 3 hodiny";
@@ -2993,6 +2992,7 @@
 "gameReleasedSay" = "Moje hra je venku";
 "gameReleasedTitle" = "Je vaše hra venku?";
 "gameReleasedWhy" = "Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.";
+"gameResume" = "Pokračovat ve hře %1$@";
 "gameRetryHint" = "Dopis odletí, ale v zahradě je teď o jedno světlo méně.";
 "gameRetryTitle" = "Co se stane, když hráč neuspěje?";
 "gameRetryWhy" = "A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.";

@@ -2778,7 +2778,6 @@
 "gameGenreTitle" = "어떤 종류의 게임인가요?";
 "gameGenreWhy" = "가장 가까운 것이면 돼요.";
 "gameGoOn" = "다음으로: %1$@";
-"gameGoOnWith" = "%1$@ 계속하기: %2$@";
 "gameHelpersBusy" = "도우미들이 작업 중이에요";
 "gameHelpersBusyWhy" = "자리를 비워도 괜찮아요. 차례가 되면 부를게요.";
 "gameHoursFew" = "1~3시간";
@@ -2993,6 +2992,7 @@
 "gameReleasedSay" = "내 게임이 나왔어요";
 "gameReleasedTitle" = "게임이 출시됐나요?";
 "gameReleasedWhy" = "스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.";
+"gameResume" = "%1$@ 이어서 하기";
 "gameRetryHint" = "편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.";
 "gameRetryTitle" = "실패하면 어떤 일이 생기나요?";
 "gameRetryWhy" = "그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.";

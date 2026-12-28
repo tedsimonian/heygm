@@ -2778,7 +2778,6 @@
 "gameGenreTitle" = "Jaka to gra?";
 "gameGenreWhy" = "Wystarczy najbliższa odpowiedź.";
 "gameGoOn" = "Przejdź do: %1$@";
-"gameGoOnWith" = "Wróć do gry %1$@: %2$@";
 "gameHelpersBusy" = "Twoi pomocnicy pracują";
 "gameHelpersBusyWhy" = "Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.";
 "gameHoursFew" = "1 do 3 godzin";
@@ -2993,6 +2992,7 @@
 "gameReleasedSay" = "Moja gra już wyszła";
 "gameReleasedTitle" = "Czy twoja gra już wyszła?";
 "gameReleasedWhy" = "Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.";
+"gameResume" = "Wznów %1$@";
 "gameRetryHint" = "List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.";
 "gameRetryTitle" = "Co się dzieje, gdy graczowi się nie uda?";
 "gameRetryWhy" = "I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.";

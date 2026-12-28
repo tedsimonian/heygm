@@ -2778,7 +2778,6 @@
 "gameGenreTitle" = "Quel genre de jeu est-ce ?";
 "gameGenreWhy" = "Le plus proche suffit.";
 "gameGoOn" = "Passer à : %1$@";
-"gameGoOnWith" = "Continuer %1$@ : %2$@";
 "gameHelpersBusy" = "Vos assistants travaillent";
 "gameHelpersBusyWhy" = "Vous pouvez partir. Je vous appelle quand c’est à vous.";
 "gameHoursFew" = "1 à 3 heures";
@@ -2993,6 +2992,7 @@
 "gameReleasedSay" = "Mon jeu est sorti";
 "gameReleasedTitle" = "Votre jeu est-il sorti ?";
 "gameReleasedWhy" = "Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.";
+"gameResume" = "Reprendre %1$@";
 "gameRetryHint" = "La lettre s’envole, mais le jardin a maintenant une lumière de moins.";
 "gameRetryTitle" = "Que se passe-t-il quand on échoue ?";
 "gameRetryWhy" = "Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.";

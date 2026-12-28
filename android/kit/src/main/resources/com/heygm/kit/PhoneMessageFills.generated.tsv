@@ -2883,7 +2883,6 @@ gameGenreStrategy3d
 gameGenreTitle		
 gameGenreWhy		
 gameGoOn	step	
-gameGoOnWith	name,step	
 gameHelpersBusy		
 gameHelpersBusyWhy		
 gameHoursFew		
@@ -3098,6 +3097,7 @@ gameReleasedAsk
 gameReleasedSay		
 gameReleasedTitle		
 gameReleasedWhy		
+gameResume	name	
 gameRetryHint		
 gameRetryTitle		
 gameRetryWhy		

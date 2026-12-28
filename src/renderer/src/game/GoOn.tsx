@@ -62,7 +62,19 @@ function TalkToGm() {
   );
 }
 
-/** On Home above the message box: go on with the game by its name, or start one. */
+const mark = (path: string) => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+    <path d={path} />
+  </svg>
+);
+const playMark = mark("M2 0h2v1h2v1h2v1h2v1h1v4h-1v1H8v1H6v1H4v1H2z");
+const newMark = mark("M4.5 0h3v4.5H12v3H7.5V12h-3V7.5H0v-3h4.5z");
+
+/**
+ * The row under the board: resume the game by its name, with its step as a
+ * badge, and play it at the start of the message box; a new game at its end.
+ * With no game, one button starts one.
+ */
 export function GoOn() {
   const games = useGamePath((s) => s.games);
   const game = useGamePath((s) => s.game);
@@ -77,61 +89,80 @@ export function GoOn() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: each change of the work reads the games again.
   useEffect(() => void readGames(), [news]);
   const last = currentGame(games ?? [], game);
-  const words =
-    last &&
-    (last.step ? m.gameGoOnWith({ name: last.name, step: STEP_WORDS[last.step]() }) : last.name);
+  const words = last && m.gameResume({ name: last.name });
   const cut = useOverflowTitle(words);
   const quiet = useQuietStudio();
+  const chat = useChatShown();
   if (cardUp || gate) return null;
   // The games are a read away; talking never waits for them.
   if (!games)
     return quiet ? (
       <div className="fm-go-on">
-        <TalkToGm />
+        <div className="fm-go-on-row">
+          <TalkToGm />
+        </div>
       </div>
     ) : null;
   return (
-    <div className="fm-go-on" data-game-go-on="">
-      {last ? (
-        <>
-          <Button onClick={openGamePath} style={{ minWidth: 0, flexShrink: 1 }}>
-            <span ref={cut.ref} title={cut.title} className="fm-go-on-words">
-              {words}
-            </span>
-          </Button>
-          {last.playable && !view && (
-            <Button
-              variant="secondary"
-              pending={opening}
-              data-game-play=""
-              aria-label={m.gamePlayNamed({ name: last.name })}
-              onClick={() => {
-                setOpening(true);
-                setProblem(null);
-                void openGameToPlay({ projectId: last.repoId })
-                  .then(setProblem)
-                  .finally(() => setOpening(false));
-              }}
-            >
-              {m.gamePlayShort()}
+    <div
+      className="fm-go-on"
+      data-game-go-on=""
+      data-wide={last && quiet && !chat ? "" : undefined}
+    >
+      <div className="fm-go-on-row">
+        {last ? (
+          <>
+            <Button onClick={openGamePath} style={{ minWidth: 0, flexShrink: 1 }}>
+              <span ref={cut.ref} title={cut.title} className="fm-go-on-words">
+                {words}
+              </span>
+              {last.step && (
+                <span className="fm-go-on-step" data-game-step-badge={last.step}>
+                  {STEP_WORDS[last.step]()}
+                </span>
+              )}
             </Button>
-          )}
-          {quiet ? (
-            <TalkToGm />
-          ) : (
-            <Button variant="secondary" onClick={startAnother}>
+            {last.playable && !view && (
+              <Button
+                variant="secondary"
+                pending={opening}
+                pendingLabel={m.gamePlayShort()}
+                icon={playMark}
+                data-game-play=""
+                className="fm-play"
+                aria-label={m.gamePlayNamed({ name: last.name })}
+                style={{
+                  background: "var(--play-bg)",
+                  color: "var(--play-fg)",
+                  borderColor: "var(--play-line)",
+                }}
+                onClick={() => {
+                  setOpening(true);
+                  setProblem(null);
+                  void openGameToPlay({ projectId: last.repoId })
+                    .then(setProblem)
+                    .finally(() => setOpening(false));
+                }}
+              >
+                {m.gamePlayShort()}
+              </Button>
+            )}
+            {quiet && <TalkToGm />}
+            {/* A whole new game is no part of this one, so it stands apart. */}
+            <i className="fm-go-on-apart" />
+            <Button variant="secondary" icon={newMark} data-game-new="" onClick={startAnother}>
               {m.gameNew()}
             </Button>
-          )}
-        </>
-      ) : (
-        <>
-          <Button variant="secondary" onClick={openGamePath}>
-            {m.gameStartOne()}
-          </Button>
-          {quiet && <TalkToGm />}
-        </>
-      )}
+          </>
+        ) : (
+          <>
+            <Button variant="secondary" onClick={openGamePath}>
+              {m.gameStartOne()}
+            </Button>
+            {quiet && <TalkToGm />}
+          </>
+        )}
+      </div>
       {problem && (
         <p role="alert" className="fm-game-error">
           {problem}

@@ -3205,7 +3205,6 @@
     <string name="gameGenreTitle">Was für ein Spiel ist es?</string>
     <string name="gameGenreWhy">Was am ehesten passt, reicht.</string>
     <string name="gameGoOn">Weiter zu: %1$s</string>
-    <string name="gameGoOnWith">Weiter mit %1$s: %2$s</string>
     <string name="gameHelpersBusy">Deine Helfer arbeiten</string>
     <string name="gameHelpersBusyWhy">Du kannst weggehen. Ich rufe dich, wenn du dran bist.</string>
     <string name="gameHoursFew">1 bis 3 Stunden</string>
@@ -3420,6 +3419,7 @@
     <string name="gameReleasedSay">Mein Spiel ist draußen</string>
     <string name="gameReleasedTitle">Ist dein Spiel draußen?</string>
     <string name="gameReleasedWhy">Die letzten Schritte im Store machst du selbst. Der GM führt dich und veröffentlicht nie für dich.</string>
+    <string name="gameResume">%1$s fortsetzen</string>
     <string name="gameRetryHint">Der Brief weht davon, aber im Garten brennt jetzt ein Licht weniger.</string>
     <string name="gameRetryTitle">Was passiert, wenn man scheitert?</string>
     <string name="gameRetryWhy">Und warum will man es noch einmal versuchen? Überspring das, wenn man in deinem Spiel nicht scheitern kann.</string>

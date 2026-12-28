@@ -110659,43 +110659,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go on to: ${step}`;
   }
-  function gameGoOnWith(input2) {
-    const name = input2.name;
-    const step = input2.step;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تابع ${name}: ${step}`;
-      case "cs":
-        return `Pokračovat, ${name}: ${step}`;
-      case "de":
-        return `Weiter mit ${name}: ${step}`;
-      case "es":
-        return `Seguir con ${name}: ${step}`;
-      case "fr":
-        return `Continuer ${name} : ${step}`;
-      case "ja":
-        return `${name} を続ける：${step}`;
-      case "ko":
-        return `${name} 계속하기: ${step}`;
-      case "pl":
-        return `Wróć do gry ${name}: ${step}`;
-      case "pt-BR":
-        return `Continuar ${name}: ${step}`;
-      case "ru":
-        return `Продолжить ${name}: ${step}`;
-      case "vi":
-        return `Tiếp tục ${name}: ${step}`;
-      case "zh-Hans":
-        return `继续 ${name}：${step}`;
-      case "zh-Hant":
-        return `繼續 ${name}：${step}`;
-      case "en-XA":
-        return `[Ĝö öñ ŵîţĥ ${name}: ${step} ~~~~~]`;
-      case "ar-XB":
-        return `‮Go on with ‬${name}‮: ‬${step}`;
-    }
-    return `Go on with ${name}: ${step}`;
-  }
   function gameHelpersBusy() {
     switch (currentLanguage()) {
       case "ar":
@@ -113388,11 +113351,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新遊戲`;
       case "en-XA":
-        return `[Ñéŵ ĝáɱé ~~~]`;
+        return `[Ñéŵ Ĝáɱé ~~~]`;
       case "ar-XB":
-        return `‮New game‬`;
+        return `‮New Game‬`;
     }
-    return `New game`;
+    return `New Game`;
   }
   function gameNewTitle() {
     switch (currentLanguage()) {
@@ -118204,6 +118167,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Do the last steps in the store yourself. The GM guides you, and never publishes for you.‬`;
     }
     return `Do the last steps in the store yourself. The GM guides you, and never publishes for you.`;
+  }
+  function gameResume(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استأنف ${name}`;
+      case "cs":
+        return `Pokračovat ve hře ${name}`;
+      case "de":
+        return `${name} fortsetzen`;
+      case "es":
+        return `Reanudar ${name}`;
+      case "fr":
+        return `Reprendre ${name}`;
+      case "ja":
+        return `${name} を再開`;
+      case "ko":
+        return `${name} 이어서 하기`;
+      case "pl":
+        return `Wznów ${name}`;
+      case "pt-BR":
+        return `Retomar ${name}`;
+      case "ru":
+        return `Продолжить ${name}`;
+      case "vi":
+        return `Tiếp tục ${name}`;
+      case "zh-Hans":
+        return `继续 ${name}`;
+      case "zh-Hant":
+        return `繼續 ${name}`;
+      case "en-XA":
+        return `[Ŕéšûɱé ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Resume ‬${name}`;
+    }
+    return `Resume ${name}`;
   }
   function gameRetryHint() {
     switch (currentLanguage()) {
@@ -394858,7 +394857,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreTitle,
     gameGenreWhy,
     gameGoOn,
-    gameGoOnWith,
     gameHelpersBusy,
     gameHelpersBusyWhy,
     gameHoursFew,
@@ -395073,6 +395071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
+    gameResume,
     gameRetryHint,
     gameRetryTitle,
     gameRetryWhy,
@@ -404956,7 +404955,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreTitle": [],
     "gameGenreWhy": [],
     "gameGoOn": ["step"],
-    "gameGoOnWith": ["name", "step"],
     "gameHelpersBusy": [],
     "gameHelpersBusyWhy": [],
     "gameHoursFew": [],
@@ -405171,6 +405169,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
+    "gameResume": ["name"],
     "gameRetryHint": [],
     "gameRetryTitle": [],
     "gameRetryWhy": [],

@@ -29,8 +29,21 @@ The chat is the conversation (`ConversationCard`,
 so a draft,
 a recording,
 a call and files live on while the chat is closed.
-Talk to your GM, always at the end of the row under the board, opens it, as does everything that asks for the message box: its key, a draft another part starts, a recording, a call, a dropped file.
+Talk to your GM,
+in the row under the board after Resume and Play,
+opens it,
+as does everything that asks for the message box:
+its key,
+a draft another part starts,
+a recording,
+a call,
+a dropped file.
 Four buttons over an empty box each start a message for the person to finish.
+
+The row under the board (`game/GoOn.tsx`) keeps this game's own buttons together at its start:
+Resume with the game's name and its step as a badge, Play once there is something to play, and Talk to your GM.
+New Game stands apart at its end.
+With the message box under it the row is as wide as the box.
 
 The board, the row under it and a card stand in the middle of what the place leaves (`--stage-rails`, `--stage-shift` in `design/styles.css`).
 A card that needs the whole window folds the place away as it folds the rails, unless the person is in the place or opens it over the card; it comes back once the card gives the room back.

@@ -3099,7 +3099,6 @@
     <string name="gameGenreTitle">Đây là loại trò chơi nào?</string>
     <string name="gameGenreWhy">Chọn loại gần nhất là được.</string>
     <string name="gameGoOn">Sang bước: %1$s</string>
-    <string name="gameGoOnWith">Tiếp tục %1$s: %2$s</string>
     <string name="gameHelpersBusy">Các trợ thủ của bạn đang làm việc</string>
     <string name="gameHelpersBusyWhy">Bạn có thể rời đi. Tôi sẽ gọi khi đến lượt bạn.</string>
     <string name="gameHoursFew">1 đến 3 giờ</string>
@@ -3314,6 +3313,7 @@
     <string name="gameReleasedSay">Trò chơi của tôi đã ra mắt</string>
     <string name="gameReleasedTitle">Trò chơi của bạn đã ra mắt chưa?</string>
     <string name="gameReleasedWhy">Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.</string>
+    <string name="gameResume">Tiếp tục %1$s</string>
     <string name="gameRetryHint">Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.</string>
     <string name="gameRetryTitle">Chuyện gì xảy ra khi người chơi thất bại?</string>
     <string name="gameRetryWhy">Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.</string>

@@ -3099,7 +3099,6 @@
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
     <string name="gameGoOn">다음으로: %1$s</string>
-    <string name="gameGoOnWith">%1$s 계속하기: %2$s</string>
     <string name="gameHelpersBusy">도우미들이 작업 중이에요</string>
     <string name="gameHelpersBusyWhy">자리를 비워도 괜찮아요. 차례가 되면 부를게요.</string>
     <string name="gameHoursFew">1~3시간</string>
@@ -3314,6 +3313,7 @@
     <string name="gameReleasedSay">내 게임이 나왔어요</string>
     <string name="gameReleasedTitle">게임이 출시됐나요?</string>
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
+    <string name="gameResume">%1$s 이어서 하기</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
     <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>

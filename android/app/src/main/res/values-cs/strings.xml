@@ -3417,7 +3417,6 @@
     <string name="gameGenreTitle">Jaká hra to je?</string>
     <string name="gameGenreWhy">Stačí ta nejbližší možnost.</string>
     <string name="gameGoOn">Přejít na: %1$s</string>
-    <string name="gameGoOnWith">Pokračovat, %1$s: %2$s</string>
     <string name="gameHelpersBusy">Vaši pomocníci pracují</string>
     <string name="gameHelpersBusyWhy">Můžete odejít. Zavolám vás, až budete na řadě.</string>
     <string name="gameHoursFew">1 až 3 hodiny</string>
@@ -3632,6 +3631,7 @@
     <string name="gameReleasedSay">Moje hra je venku</string>
     <string name="gameReleasedTitle">Je vaše hra venku?</string>
     <string name="gameReleasedWhy">Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.</string>
+    <string name="gameResume">Pokračovat ve hře %1$s</string>
     <string name="gameRetryHint">Dopis odletí, ale v zahradě je teď o jedno světlo méně.</string>
     <string name="gameRetryTitle">Co se stane, když hráč neuspěje?</string>
     <string name="gameRetryWhy">A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.</string>

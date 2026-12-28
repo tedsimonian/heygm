@@ -2889,7 +2889,6 @@ public enum PhoneMessages {
     public static func `gameGenreTitle`() -> String { PhoneWords.format("gameGenreTitle", []) }
     public static func `gameGenreWhy`() -> String { PhoneWords.format("gameGenreWhy", []) }
     public static func `gameGoOn`(`step`: String) -> String { PhoneWords.format("gameGoOn", [`step`]) }
-    public static func `gameGoOnWith`(`name`: String, `step`: String) -> String { PhoneWords.format("gameGoOnWith", [`name`, `step`]) }
     public static func `gameHelpersBusy`() -> String { PhoneWords.format("gameHelpersBusy", []) }
     public static func `gameHelpersBusyWhy`() -> String { PhoneWords.format("gameHelpersBusyWhy", []) }
     public static func `gameHoursFew`() -> String { PhoneWords.format("gameHoursFew", []) }
@@ -3104,6 +3103,7 @@ public enum PhoneMessages {
     public static func `gameReleasedSay`() -> String { PhoneWords.format("gameReleasedSay", []) }
     public static func `gameReleasedTitle`() -> String { PhoneWords.format("gameReleasedTitle", []) }
     public static func `gameReleasedWhy`() -> String { PhoneWords.format("gameReleasedWhy", []) }
+    public static func `gameResume`(`name`: String) -> String { PhoneWords.format("gameResume", [`name`]) }
     public static func `gameRetryHint`() -> String { PhoneWords.format("gameRetryHint", []) }
     public static func `gameRetryTitle`() -> String { PhoneWords.format("gameRetryTitle", []) }
     public static func `gameRetryWhy`() -> String { PhoneWords.format("gameRetryWhy", []) }
@@ -14403,7 +14403,6 @@ extension PhoneWords {
         "gameGenreTitle": [],
         "gameGenreWhy": [],
         "gameGoOn": ["step"],
-        "gameGoOnWith": ["name", "step"],
         "gameHelpersBusy": [],
         "gameHelpersBusyWhy": [],
         "gameHoursFew": [],
@@ -14618,6 +14617,7 @@ extension PhoneWords {
         "gameReleasedSay": [],
         "gameReleasedTitle": [],
         "gameReleasedWhy": [],
+        "gameResume": ["name"],
         "gameRetryHint": [],
         "gameRetryTitle": [],
         "gameRetryWhy": [],

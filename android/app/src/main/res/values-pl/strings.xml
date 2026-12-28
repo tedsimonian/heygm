@@ -3417,7 +3417,6 @@
     <string name="gameGenreTitle">Jaka to gra?</string>
     <string name="gameGenreWhy">Wystarczy najbliższa odpowiedź.</string>
     <string name="gameGoOn">Przejdź do: %1$s</string>
-    <string name="gameGoOnWith">Wróć do gry %1$s: %2$s</string>
     <string name="gameHelpersBusy">Twoi pomocnicy pracują</string>
     <string name="gameHelpersBusyWhy">Możesz odejść. Zawołam cię, gdy przyjdzie twoja kolej.</string>
     <string name="gameHoursFew">1 do 3 godzin</string>
@@ -3632,6 +3631,7 @@
     <string name="gameReleasedSay">Moja gra już wyszła</string>
     <string name="gameReleasedTitle">Czy twoja gra już wyszła?</string>
     <string name="gameReleasedWhy">Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.</string>
+    <string name="gameResume">Wznów %1$s</string>
     <string name="gameRetryHint">List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.</string>
     <string name="gameRetryTitle">Co się dzieje, gdy graczowi się nie uda?</string>
     <string name="gameRetryWhy">I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.</string>

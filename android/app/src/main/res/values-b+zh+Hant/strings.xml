@@ -3099,7 +3099,6 @@
     <string name="gameGenreTitle">這是哪一類遊戲？</string>
     <string name="gameGenreWhy">選最接近的就行。</string>
     <string name="gameGoOn">前往：%1$s</string>
-    <string name="gameGoOnWith">繼續 %1$s：%2$s</string>
     <string name="gameHelpersBusy">你的幫手正在工作</string>
     <string name="gameHelpersBusyWhy">你可以離開。輪到你時我會叫你。</string>
     <string name="gameHoursFew">1 到 3 小時</string>
@@ -3314,6 +3313,7 @@
     <string name="gameReleasedSay">我的遊戲發行了</string>
     <string name="gameReleasedTitle">你的遊戲發行了嗎？</string>
     <string name="gameReleasedWhy">商店裡的最後幾步由你自己完成。GM 會引導你，但絕不會替你發行。</string>
+    <string name="gameResume">繼續 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花園裡的燈也少了一盞。</string>
     <string name="gameRetryTitle">玩家失敗時會發生什麼？</string>
     <string name="gameRetryWhy">他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。</string>
