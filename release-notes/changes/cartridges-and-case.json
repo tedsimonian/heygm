@@ -20,7 +20,7 @@
       "id": "finished-work-case",
       "kind": "improvement",
       "title": "Finished work is put away in a case",
-      "body": "When a job is done, its cartridge shows a check, comes out of its slot and goes into a case beside your GM. The case counts what is finished. Press it to open the lid and see the list.",
+      "body": "When a job is done, its cartridge shows a check and comes out of its slot. A case comes for it, takes it in, shuts with the new number of finished jobs on its lid, and goes away again. Press \"finished\" under the board to see the list.",
       "area": "other",
       "provenance": {
         "origin": "change"
@@ -29,7 +29,7 @@
       "picture": {
         "dark": "finished-work-case-dark.webp",
         "light": "finished-work-case-light.webp",
-        "alt": "The case on the Home board stands open with five cartridges in it, beside the list of the same five finished jobs."
+        "alt": "The studio board while a finished cartridge with a check on it goes over to an open case beside the red console."
       }
     }
   ]

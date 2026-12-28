@@ -87,6 +87,8 @@
   "settingsAppearanceSizeDescription": "Make text and everything around it larger or smaller.",
   "settingsAppearanceSizeDescriptionKey": "Make text and everything around it larger or smaller. {key} changes the same size.",
   "settingsAppearanceSizeDescriptionKeys": "Make text and everything around it larger or smaller. {larger} and {smaller} change the same size.",
+  "settingsAppearanceStudioOpen": "Keep everything open on the studio",
+  "settingsAppearanceStudioOpenDescription": "The message box and your last messages always stand under the board, and panels stand on both sides. Off, they open on the right when you ask for them.",
   "settingsAppearanceTheme": "Theme",
   "settingsAppearanceThemeAll": {
     "plural": "count",
@@ -1895,6 +1897,7 @@
   "settingsPanelsCollapsed": "Collapsed",
   "settingsPanelsHidden": "Hidden",
   "settingsPanelsIntro": "Where each panel sits on your rails, in order.",
+  "settingsPanelsIntroSide": "These panels open on the right of your studio. Switch off the ones you do not want there.",
   "settingsPanelsKeysMove": "move ·",
   "settingsPanelsKeysOpenOrCollapse": "open or collapse ·",
   "settingsPanelsKeysOtherRail": "other rail ·",

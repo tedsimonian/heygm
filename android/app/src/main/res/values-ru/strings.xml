@@ -480,6 +480,7 @@
     <string name="activityMadeAPicture">Создал изображение</string>
     <string name="activityMadePicture">Создал изображение: %1$s</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
+    <string name="activityPanelNothing">Здесь пока пусто.</string>
     <string name="activitySearchedWebWith">Искал в интернете с помощью %2$s: «%1$s»</string>
     <string name="attachCancelled">Отменено: %1$s</string>
     <string name="automationDaysEveryDay">Каждый день</string>
@@ -3656,7 +3657,6 @@
     <string name="gameGenreTitle">Что это за игра?</string>
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
     <string name="gameGoOn">Дальше: %1$s</string>
-    <string name="gameGoOnWith">Продолжить %1$s: %2$s</string>
     <string name="gameHelpersBusy">Ваши помощники работают</string>
     <string name="gameHelpersBusyWhy">Можно отойти. Я позову, когда придёт ваш ход.</string>
     <string name="gameHoursFew">От 1 до 3 часов</string>
@@ -3725,6 +3725,7 @@
     <string name="gameMemorySuggest">Предлагать ваши прежние ответы</string>
     <string name="gameMemoryTitle">Что я помню для ваших следующих игр</string>
     <string name="gameMemoryUnreadable">Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.</string>
+    <string name="gameMenu">%1$s: ещё</string>
     <string name="gameMine">Мои игры</string>
     <string name="gameMultiplayerNote">Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.</string>
     <string name="gameMyPick">Мой совет</string>
@@ -3870,6 +3871,7 @@
     <string name="gameReleasedSay">Моя игра вышла</string>
     <string name="gameReleasedTitle">Ваша игра вышла?</string>
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
+    <string name="gameResume">Продолжить %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
@@ -3912,6 +3914,7 @@
     <string name="gameSpeaksPick">Выбрать</string>
     <string name="gameSpeaksTitle">На каких языках должна быть игра?</string>
     <string name="gameSpeaksWhy">Можно начать с одного. Я храню все тексты в одном месте, поэтому другие языки легко добавить позже.</string>
+    <string name="gameStartAnother">Начать другую игру</string>
     <string name="gameStartEmpty">Напишите идею здесь или нажмите на микрофон.</string>
     <string name="gameStartFailed">Не удалось начать эту игру. Попробуйте ещё раз.</string>
     <string name="gameStartHint">Мотылёк, который ночью носит письма…</string>
@@ -8351,6 +8354,8 @@
     <string name="settingsAppearanceSizeDescription">Увеличивает или уменьшает текст и всё вокруг него.</string>
     <string name="settingsAppearanceSizeDescriptionKey">Увеличивает или уменьшает текст и всё вокруг него. Сочетание %1$s меняет этот же размер.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">Увеличивает или уменьшает текст и всё вокруг него. Сочетания %1$s и %2$s меняют этот же размер.</string>
+    <string name="settingsAppearanceStudioOpen">Держать в студии всё открытым</string>
+    <string name="settingsAppearanceStudioOpenDescription">Поле сообщения и последние сообщения всегда под доской, а панели по обе стороны. Если выключено, они открываются справа, когда нужны.</string>
     <string name="settingsAppearanceTheme">Тема</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="one">Показать %1$s тему</item>
@@ -10195,6 +10200,7 @@
     <string name="settingsPanelsCollapsed">Свёрнута</string>
     <string name="settingsPanelsHidden">Скрыта</string>
     <string name="settingsPanelsIntro">Где расположена каждая панель в ваших колонках, по порядку.</string>
+    <string name="settingsPanelsIntroSide">Эти панели открываются справа в студии. Выключите те, что вам там не нужны.</string>
     <string name="settingsPanelsKeysMove">переместить ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">открыть или свернуть ·</string>
     <string name="settingsPanelsKeysOtherRail">другая колонка ·</string>
@@ -12236,6 +12242,27 @@
     <string name="shellSettingSearchGroup">Настройки</string>
     <string name="shellSettingSearchHint">Стрелки — выбор · Enter — открыть · Escape — назад</string>
     <string name="shellSettingSearchLabel">Поиск настроек</string>
+    <string name="shellSideChat">Чат</string>
+    <string name="shellSideClose">Закрыть панели</string>
+    <string name="shellSideEmpty">%1$s: пока пусто.</string>
+    <string name="shellSideGmAnswered">Ответ готов</string>
+    <string name="shellSideGmReading">Читает ваше сообщение</string>
+    <string name="shellSideGmWorking">Работает</string>
+    <string name="shellSideGmWriting">Пишет ответ</string>
+    <string name="shellSideMore">Ещё</string>
+    <string name="shellSideMoreLabel">Другие панели</string>
+    <string name="shellSidePanels">Панели</string>
+    <string name="shellSideShowOne">Показать одну</string>
+    <string name="shellSideShowTwo">Показать две</string>
+    <string name="shellSideStartAsk">Задать вопрос</string>
+    <string name="shellSideStartAskDraft">Как мне</string>
+    <string name="shellSideStartBroken">Что-то сломалось</string>
+    <string name="shellSideStartBrokenDraft">Вот что сломалось:</string>
+    <string name="shellSideStartChange">Что-то изменить</string>
+    <string name="shellSideStartChangeDraft">Измените, пожалуйста,</string>
+    <string name="shellSideStartIdea">У меня новая идея</string>
+    <string name="shellSideStartIdeaDraft">Моя идея:</string>
+    <string name="shellSideTalk">Поговорить с GM</string>
     <string name="shellTopBarBack">Назад</string>
     <string name="shellTopBarCloseWindow">Закрыть окно</string>
     <string name="shellTopBarMaximize">Развернуть</string>

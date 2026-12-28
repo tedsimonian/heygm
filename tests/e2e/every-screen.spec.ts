@@ -62,8 +62,16 @@ for (const theme of ["dark", "light"] as const) {
     const topBar = (name: string) => page.getByRole("button", { name, exact: true });
     try {
       await setThemeViaSettings(page, theme);
-      await expect(page.getByLabel("Task prompt")).toBeVisible();
+      await expect(page.locator("[data-talk-to-gm]")).toBeVisible();
       await read("Home");
+      await page.locator("[data-talk-to-gm]").click();
+      await expect(page.getByLabel("Task prompt")).toBeFocused();
+      await read("Home, the chat");
+      for (const tab of ["activity", "now"]) {
+        await page.locator(`[data-side-tab="${tab}"]`).click();
+        await read(`Home, ${tab}`);
+      }
+      await page.keyboard.press("Escape");
       await runFromSearch(app, page, "work.open");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await read("All work");

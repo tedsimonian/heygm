@@ -873,6 +873,11 @@ The phone has no cursor or visual mode.
 
 The window opens with the caret in the main message, in every preset: `HomePrompt` focuses it before its first frame is drawn, with no card in front, no recording and no control already holding focus, so the first letters typed at launch are words, never a command or the first of two keys.
 It takes the keys before the first mate is ready too, since only a send waits for that (`docs/composer.md`, "At launch").
+In the quiet studio,
+whose message box stands in the closed chat,
+focus rests on Talk to your GM instead,
+wherever this section names the main message,
+and Enter there opens the chat with the caret in it.
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
 A shortcut never changes whether a person is typing while a card is left to act on.

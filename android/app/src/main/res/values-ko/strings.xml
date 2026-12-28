@@ -456,6 +456,7 @@
     <string name="activityMadeAPicture">그림을 만듦</string>
     <string name="activityMadePicture">그림을 만듦: %1$s</string>
     <string name="activityPanelLinesLabel">활동 줄</string>
+    <string name="activityPanelNothing">아직 아무것도 없습니다.</string>
     <string name="activitySearchedWebWith">%2$s(으)로 웹에서 \"%1$s\" 검색</string>
     <string name="attachCancelled">%1$s 취소됨</string>
     <string name="automationDaysEveryDay">매일</string>
@@ -3326,7 +3327,6 @@
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
     <string name="gameGoOn">다음으로: %1$s</string>
-    <string name="gameGoOnWith">%1$s 계속하기: %2$s</string>
     <string name="gameHelpersBusy">도우미들이 작업 중이에요</string>
     <string name="gameHelpersBusyWhy">자리를 비워도 괜찮아요. 차례가 되면 부를게요.</string>
     <string name="gameHoursFew">1~3시간</string>
@@ -3395,6 +3395,7 @@
     <string name="gameMemorySuggest">전에 고른 답 제안하기</string>
     <string name="gameMemoryTitle">다음 게임을 위해 기억하는 것</string>
     <string name="gameMemoryUnreadable">게임에 대해 기억한 내용을 읽을 수 없어서 아무것도 바꾸지 않았어요.</string>
+    <string name="gameMenu">%1$s: 더 보기</string>
     <string name="gameMine">내 게임</string>
     <string name="gameMultiplayerNote">온라인으로 다른 사람과 플레이하는 게임은 만들기 훨씬 어려워요. 첫 게임은 혼자 하거나 한 화면에서 하는 것으로 시작하세요.</string>
     <string name="gameMyPick">추천</string>
@@ -3540,6 +3541,7 @@
     <string name="gameReleasedSay">내 게임이 나왔어요</string>
     <string name="gameReleasedTitle">게임이 출시됐나요?</string>
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
+    <string name="gameResume">%1$s 이어서 하기</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
     <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>
@@ -3582,6 +3584,7 @@
     <string name="gameSpeaksPick">고르기</string>
     <string name="gameSpeaksTitle">게임에서 어떤 언어를 지원할까요?</string>
     <string name="gameSpeaksWhy">하나로 시작해도 돼요. 모든 글을 한곳에 모아 두니 나중에 언어를 쉽게 더할 수 있어요.</string>
+    <string name="gameStartAnother">다른 게임 시작하기</string>
     <string name="gameStartEmpty">여기에 아이디어를 쓰거나 마이크를 누르세요.</string>
     <string name="gameStartFailed">이 게임을 시작하지 못했어요. 다시 시도하세요.</string>
     <string name="gameStartHint">밤에 편지를 나르는 나방…</string>
@@ -7598,6 +7601,8 @@
     <string name="settingsAppearanceSizeDescription">글자와 그 주변의 모든 것을 크게 하거나 작게 해요.</string>
     <string name="settingsAppearanceSizeDescriptionKey">글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$s 키로도 같은 크기를 바꿀 수 있어요.</string>
     <string name="settingsAppearanceSizeDescriptionKeys">글자와 그 주변의 모든 것을 크게 하거나 작게 해요. %1$s, %2$s 키로도 같은 크기를 바꿀 수 있어요.</string>
+    <string name="settingsAppearanceStudioOpen">스튜디오에 모두 열어 두기</string>
+    <string name="settingsAppearanceStudioOpenDescription">메시지 상자와 최근 메시지가 항상 보드 아래에, 패널이 양쪽에 표시됩니다. 끄면 필요할 때 오른쪽에 열립니다.</string>
     <string name="settingsAppearanceTheme">테마</string>
     <plurals name="settingsAppearanceThemeAll">
         <item quantity="other">테마 %1$s개 모두 보기</item>
@@ -9334,6 +9339,7 @@
     <string name="settingsPanelsCollapsed">접힘</string>
     <string name="settingsPanelsHidden">숨겨짐</string>
     <string name="settingsPanelsIntro">각 패널이 레일의 어디에 어떤 순서로 놓이는지예요.</string>
+    <string name="settingsPanelsIntroSide">이 패널들은 스튜디오 오른쪽에 열립니다. 필요 없는 것은 끄세요.</string>
     <string name="settingsPanelsKeysMove">이동 ·</string>
     <string name="settingsPanelsKeysOpenOrCollapse">펼치기 또는 접기 ·</string>
     <string name="settingsPanelsKeysOtherRail">다른 레일 ·</string>
@@ -11231,6 +11237,27 @@
     <string name="shellSettingSearchGroup">설정</string>
     <string name="shellSettingSearchHint">화살표 키로 고르기 · Enter로 열기 · Escape로 돌아가기</string>
     <string name="shellSettingSearchLabel">설정 검색</string>
+    <string name="shellSideChat">채팅</string>
+    <string name="shellSideClose">패널 닫기</string>
+    <string name="shellSideEmpty">%1$s에 아직 아무것도 없습니다.</string>
+    <string name="shellSideGmAnswered">답장했습니다</string>
+    <string name="shellSideGmReading">메시지를 읽는 중</string>
+    <string name="shellSideGmWorking">작업 중</string>
+    <string name="shellSideGmWriting">답장을 쓰는 중</string>
+    <string name="shellSideMore">더 보기</string>
+    <string name="shellSideMoreLabel">패널 더 보기</string>
+    <string name="shellSidePanels">패널</string>
+    <string name="shellSideShowOne">하나만 보기</string>
+    <string name="shellSideShowTwo">두 개 보기</string>
+    <string name="shellSideStartAsk">질문하기</string>
+    <string name="shellSideStartAskDraft">질문:</string>
+    <string name="shellSideStartBroken">무언가 고장났어요</string>
+    <string name="shellSideStartBrokenDraft">고장난 부분:</string>
+    <string name="shellSideStartChange">무언가 바꾸기</string>
+    <string name="shellSideStartChangeDraft">바꿔 주세요:</string>
+    <string name="shellSideStartIdea">새 아이디어가 있어요</string>
+    <string name="shellSideStartIdeaDraft">제 아이디어:</string>
+    <string name="shellSideTalk">GM과 이야기하기</string>
     <string name="shellTopBarBack">뒤로</string>
     <string name="shellTopBarCloseWindow">창 닫기</string>
     <string name="shellTopBarMaximize">최대화</string>

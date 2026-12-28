@@ -429,6 +429,7 @@
 "activityMadeAPicture" = "Создал изображение";
 "activityMadePicture" = "Создал изображение: %1$@";
 "activityPanelLinesLabel" = "Строки активности";
+"activityPanelNothing" = "Здесь пока пусто.";
 "activitySearchedWebWith" = "Искал в интернете с помощью %2$@: «%1$@»";
 "attachCancelled" = "Отменено: %1$@";
 "automationDaysEveryDay" = "Каждый день";
@@ -2993,7 +2994,6 @@
 "gameGenreTitle" = "Что это за игра?";
 "gameGenreWhy" = "Достаточно самого похожего варианта.";
 "gameGoOn" = "Дальше: %1$@";
-"gameGoOnWith" = "Продолжить %1$@: %2$@";
 "gameHelpersBusy" = "Ваши помощники работают";
 "gameHelpersBusyWhy" = "Можно отойти. Я позову, когда придёт ваш ход.";
 "gameHoursFew" = "От 1 до 3 часов";
@@ -3062,6 +3062,7 @@
 "gameMemorySuggest" = "Предлагать ваши прежние ответы";
 "gameMemoryTitle" = "Что я помню для ваших следующих игр";
 "gameMemoryUnreadable" = "Не удалось прочитать, что я помню о ваших играх, поэтому ничего не изменено.";
+"gameMenu" = "%1$@: ещё";
 "gameMine" = "Мои игры";
 "gameMultiplayerNote" = "Игру по сети с другими людьми сделать намного труднее. Для первой игры начните с одного игрока или одного экрана.";
 "gameMyPick" = "Мой совет";
@@ -3207,6 +3208,7 @@
 "gameReleasedSay" = "Моя игра вышла";
 "gameReleasedTitle" = "Ваша игра вышла?";
 "gameReleasedWhy" = "Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.";
+"gameResume" = "Продолжить %1$@";
 "gameRetryHint" = "Письмо уносит ветром, но в саду теперь на один огонёк меньше.";
 "gameRetryTitle" = "Что происходит, когда игрок проигрывает?";
 "gameRetryWhy" = "И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.";
@@ -3249,6 +3251,7 @@
 "gameSpeaksPick" = "Выбрать";
 "gameSpeaksTitle" = "На каких языках должна быть игра?";
 "gameSpeaksWhy" = "Можно начать с одного. Я храню все тексты в одном месте, поэтому другие языки легко добавить позже.";
+"gameStartAnother" = "Начать другую игру";
 "gameStartEmpty" = "Напишите идею здесь или нажмите на микрофон.";
 "gameStartFailed" = "Не удалось начать эту игру. Попробуйте ещё раз.";
 "gameStartHint" = "Мотылёк, который ночью носит письма…";
@@ -6842,6 +6845,8 @@
 "settingsAppearanceSizeDescription" = "Увеличивает или уменьшает текст и всё вокруг него.";
 "settingsAppearanceSizeDescriptionKey" = "Увеличивает или уменьшает текст и всё вокруг него. Сочетание %1$@ меняет этот же размер.";
 "settingsAppearanceSizeDescriptionKeys" = "Увеличивает или уменьшает текст и всё вокруг него. Сочетания %1$@ и %2$@ меняют этот же размер.";
+"settingsAppearanceStudioOpen" = "Держать в студии всё открытым";
+"settingsAppearanceStudioOpenDescription" = "Поле сообщения и последние сообщения всегда под доской, а панели по обе стороны. Если выключено, они открываются справа, когда нужны.";
 "settingsAppearanceTheme" = "Тема";
 "settingsAppearanceThemeDark" = "Тёмная";
 "settingsAppearanceThemeFewer" = "Показать меньше тем";
@@ -8470,6 +8475,7 @@
 "settingsPanelsCollapsed" = "Свёрнута";
 "settingsPanelsHidden" = "Скрыта";
 "settingsPanelsIntro" = "Где расположена каждая панель в ваших колонках, по порядку.";
+"settingsPanelsIntroSide" = "Эти панели открываются справа в студии. Выключите те, что вам там не нужны.";
 "settingsPanelsKeysMove" = "переместить ·";
 "settingsPanelsKeysOpenOrCollapse" = "открыть или свернуть ·";
 "settingsPanelsKeysOtherRail" = "другая колонка ·";
@@ -10223,6 +10229,27 @@
 "shellSettingSearchGroup" = "Настройки";
 "shellSettingSearchHint" = "Стрелки — выбор · Enter — открыть · Escape — назад";
 "shellSettingSearchLabel" = "Поиск настроек";
+"shellSideChat" = "Чат";
+"shellSideClose" = "Закрыть панели";
+"shellSideEmpty" = "%1$@: пока пусто.";
+"shellSideGmAnswered" = "Ответ готов";
+"shellSideGmReading" = "Читает ваше сообщение";
+"shellSideGmWorking" = "Работает";
+"shellSideGmWriting" = "Пишет ответ";
+"shellSideMore" = "Ещё";
+"shellSideMoreLabel" = "Другие панели";
+"shellSidePanels" = "Панели";
+"shellSideShowOne" = "Показать одну";
+"shellSideShowTwo" = "Показать две";
+"shellSideStartAsk" = "Задать вопрос";
+"shellSideStartAskDraft" = "Как мне";
+"shellSideStartBroken" = "Что-то сломалось";
+"shellSideStartBrokenDraft" = "Вот что сломалось:";
+"shellSideStartChange" = "Что-то изменить";
+"shellSideStartChangeDraft" = "Измените, пожалуйста,";
+"shellSideStartIdea" = "У меня новая идея";
+"shellSideStartIdeaDraft" = "Моя идея:";
+"shellSideTalk" = "Поговорить с GM";
 "shellTopBarBack" = "Назад";
 "shellTopBarCloseWindow" = "Закрыть окно";
 "shellTopBarMaximize" = "Развернуть";

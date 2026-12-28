@@ -2,5 +2,6 @@
   "activityMadeAPicture": "Creó una imagen",
   "activityMadePicture": "Creó una imagen: {path}",
   "activityPanelLinesLabel": "Líneas de actividad",
+  "activityPanelNothing": "Todavía no hay nada aquí.",
   "activitySearchedWebWith": "Buscó en la web con {source}: \"{query}\""
 }
