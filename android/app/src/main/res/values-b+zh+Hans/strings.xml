@@ -3223,6 +3223,15 @@
     <string name="gameDemoSaved">已保存</string>
     <string name="gameDemoTitle">新玩家喜欢你的演示版吗？</string>
     <string name="gameDemoWhy">把做好的部分给从没见过的人看，并观察他们怎么玩。</string>
+    <string name="gameDiaryBack">回到工作室</string>
+    <string name="gameDiaryBuilding">正在制作你的游戏</string>
+    <string name="gameDiaryMinute">第 %1$s 分钟</string>
+    <string name="gameDiaryMore">游戏变得更好时，会有更多图片。</string>
+    <string name="gameDiaryNow">现在就玩</string>
+    <string name="gameDiaryOlder">这是较早的图片。你玩到的是最新版本。</string>
+    <string name="gameDiaryPlayNote">它会在浏览器中打开。有些地方可能还没做完。</string>
+    <string name="gameDiaryRuns">你的游戏能运行了</string>
+    <string name="gameDiaryWait">游戏一能运行，就会出现第一张图片。你可以继续和 GM 聊。</string>
     <string name="gameDoneMissing">还没有</string>
     <string name="gameDraftBuild">请做我的游戏“%2$s”的下一小部分，直到它看起来和玩起来都像成品。先读 %1$s 里的页面，再告诉我你会做哪一部分，以及为什么。</string>
     <string name="gameDraftCrash">我的游戏“%2$s”在一些玩家那里会崩溃。请帮我找出原因，给我看证据，先修最严重的问题。先读 %1$s 里的页面，再向我要报告。</string>

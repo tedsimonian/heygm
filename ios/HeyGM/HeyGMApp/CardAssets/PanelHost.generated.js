@@ -115401,6 +115401,322 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show what you built to people who have never seen it, and watch them play.`;
   }
+  function gameDiaryBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العودة إلى الاستوديو`;
+      case "cs":
+        return `Zpět do studia`;
+      case "de":
+        return `Zurück ins Studio`;
+      case "es":
+        return `Volver al estudio`;
+      case "fr":
+        return `Retour au studio`;
+      case "ja":
+        return `スタジオに戻る`;
+      case "ko":
+        return `스튜디오로 돌아가기`;
+      case "pl":
+        return `Wróć do studia`;
+      case "pt-BR":
+        return `Voltar ao estúdio`;
+      case "ru":
+        return `Назад в студию`;
+      case "vi":
+        return `Quay lại studio`;
+      case "zh-Hans":
+        return `回到工作室`;
+      case "zh-Hant":
+        return `回到工作室`;
+      case "en-XA":
+        return `[Ɓáçķ ţö ţĥé šţûðîö ~~~~~~]`;
+      case "ar-XB":
+        return `‮Back to the studio‬`;
+    }
+    return `Back to the studio`;
+  }
+  function gameDiaryBuilding() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري بناء لعبتك`;
+      case "cs":
+        return `Vaše hra se staví`;
+      case "de":
+        return `Dein Spiel entsteht`;
+      case "es":
+        return `Creando tu juego`;
+      case "fr":
+        return `Votre jeu se construit`;
+      case "ja":
+        return `ゲームを作っています`;
+      case "ko":
+        return `게임을 만들고 있어요`;
+      case "pl":
+        return `Twoja gra powstaje`;
+      case "pt-BR":
+        return `Criando seu jogo`;
+      case "ru":
+        return `Ваша игра создаётся`;
+      case "vi":
+        return `Đang làm trò chơi của bạn`;
+      case "zh-Hans":
+        return `正在制作你的游戏`;
+      case "zh-Hant":
+        return `正在製作你的遊戲`;
+      case "en-XA":
+        return `[Ɓûîļðîñĝ ýöûŕ ĝáɱé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Building your game‬`;
+    }
+    return `Building your game`;
+  }
+  function gameDiaryMinute(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدقيقة ${count}`;
+      case "cs":
+        return `${count}. minuta`;
+      case "de":
+        return `Minute ${count}`;
+      case "es":
+        return `Minuto ${count}`;
+      case "fr":
+        return `Minute ${count}`;
+      case "ja":
+        return `${count} 分`;
+      case "ko":
+        return `${count}분`;
+      case "pl":
+        return `Minuta ${count}`;
+      case "pt-BR":
+        return `Minuto ${count}`;
+      case "ru":
+        return `${count}-я минута`;
+      case "vi":
+        return `Phút ${count}`;
+      case "zh-Hans":
+        return `第 ${count} 分钟`;
+      case "zh-Hant":
+        return `第 ${count} 分鐘`;
+      case "en-XA":
+        return `[Ṁîñûţé ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Minute ‬${count}`;
+    }
+    return `Minute ${count}`;
+  }
+  function gameDiaryMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأتي صور أخرى كلما تحسنت لعبتك.`;
+      case "cs":
+        return `Jak se hra zlepšuje, přibývají další obrázky.`;
+      case "de":
+        return `Weitere Bilder kommen, während dein Spiel besser wird.`;
+      case "es":
+        return `Llegarán más imágenes a medida que tu juego mejore.`;
+      case "fr":
+        return `D’autres images arrivent à mesure que votre jeu s’améliore.`;
+      case "ja":
+        return `ゲームが良くなるたびに画像が増えます。`;
+      case "ko":
+        return `게임이 나아질 때마다 그림이 더 나와요.`;
+      case "pl":
+        return `Kolejne obrazy pojawiają się, gdy gra staje się lepsza.`;
+      case "pt-BR":
+        return `Mais imagens chegam conforme seu jogo melhora.`;
+      case "ru":
+        return `Новые картинки появляются, когда игра становится лучше.`;
+      case "vi":
+        return `Sẽ có thêm ảnh khi trò chơi tốt hơn.`;
+      case "zh-Hans":
+        return `游戏变得更好时，会有更多图片。`;
+      case "zh-Hant":
+        return `遊戲變得更好時，會有更多圖片。`;
+      case "en-XA":
+        return `[Ṁöŕé þîçţûŕéš çöɱé áš ýöûŕ ĝáɱé ĝéţš ƀéţţéŕ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮More pictures come as your game gets better.‬`;
+    }
+    return `More pictures come as your game gets better.`;
+  }
+  function gameDiaryNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العبها الآن`;
+      case "cs":
+        return `Zahrát hned`;
+      case "de":
+        return `Jetzt spielen`;
+      case "es":
+        return `Jugar ahora`;
+      case "fr":
+        return `Y jouer maintenant`;
+      case "ja":
+        return `今すぐ遊ぶ`;
+      case "ko":
+        return `지금 플레이`;
+      case "pl":
+        return `Zagraj teraz`;
+      case "pt-BR":
+        return `Jogar agora`;
+      case "ru":
+        return `Играть сейчас`;
+      case "vi":
+        return `Chơi ngay`;
+      case "zh-Hans":
+        return `现在就玩`;
+      case "zh-Hant":
+        return `現在就玩`;
+      case "en-XA":
+        return `[Þļáý îţ ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Play it now‬`;
+    }
+    return `Play it now`;
+  }
+  function gameDiaryOlder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه صورة أقدم. ستلعب أحدث نسخة.`;
+      case "cs":
+        return `Tohle je starší obrázek. Zahrajete si nejnovější verzi.`;
+      case "de":
+        return `Das ist ein älteres Bild. Du spielst die neueste Version.`;
+      case "es":
+        return `Es una imagen anterior. Jugarás a la versión más nueva.`;
+      case "fr":
+        return `C’est une image plus ancienne. Vous jouerez à la version la plus récente.`;
+      case "ja":
+        return `これは前の画像です。遊べるのは最新のバージョンです。`;
+      case "ko":
+        return `이전 그림이에요. 플레이하면 최신 버전이 열려요.`;
+      case "pl":
+        return `To starszy obraz. Zagrasz w najnowszą wersję.`;
+      case "pt-BR":
+        return `Esta é uma imagem mais antiga. Você joga a versão mais nova.`;
+      case "ru":
+        return `Это более старая картинка. Вы сыграете в новейшую версию.`;
+      case "vi":
+        return `Đây là ảnh cũ hơn. Bạn sẽ chơi phiên bản mới nhất.`;
+      case "zh-Hans":
+        return `这是较早的图片。你玩到的是最新版本。`;
+      case "zh-Hant":
+        return `這是較早的圖片。你玩到的是最新版本。`;
+      case "en-XA":
+        return `[Ţĥîš îš áñ öļðéŕ þîçţûŕé. Ýöû þļáý ţĥé ñéŵéšţ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is an older picture. You play the newest version.‬`;
+    }
+    return `This is an older picture. You play the newest version.`;
+  }
+  function gameDiaryPlayNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تفتح في متصفحك. قد تكون بعض الأشياء غير مكتملة.`;
+      case "cs":
+        return `Otevře se v prohlížeči. Něco může být nedodělané.`;
+      case "de":
+        return `Es öffnet sich in deinem Browser. Manches ist vielleicht noch nicht fertig.`;
+      case "es":
+        return `Se abre en tu navegador. Puede haber cosas sin terminar.`;
+      case "fr":
+        return `Il s’ouvre dans votre navigateur. Certaines choses peuvent être inachevées.`;
+      case "ja":
+        return `ブラウザで開きます。未完成のところがあるかもしれません。`;
+      case "ko":
+        return `브라우저에서 열려요. 아직 덜 된 부분이 있을 수 있어요.`;
+      case "pl":
+        return `Otworzy się w przeglądarce. Coś może być jeszcze niedokończone.`;
+      case "pt-BR":
+        return `Abre no seu navegador. Algumas coisas podem estar inacabadas.`;
+      case "ru":
+        return `Игра откроется в браузере. Что-то может быть не доделано.`;
+      case "vi":
+        return `Trò chơi mở trong trình duyệt. Có thể còn vài thứ chưa xong.`;
+      case "zh-Hans":
+        return `它会在浏览器中打开。有些地方可能还没做完。`;
+      case "zh-Hant":
+        return `它會在瀏覽器中開啟。有些地方可能還沒做完。`;
+      case "en-XA":
+        return `[Îţ öþéñš îñ ýöûŕ ƀŕöŵšéŕ. Šöɱé ţĥîñĝš ɱáý ƀé ûñƒîñîšĥéð. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It opens in your browser. Some things may be unfinished.‬`;
+    }
+    return `It opens in your browser. Some things may be unfinished.`;
+  }
+  function gameDiaryRuns() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لعبتك تعمل`;
+      case "cs":
+        return `Vaše hra běží`;
+      case "de":
+        return `Dein Spiel läuft`;
+      case "es":
+        return `Tu juego funciona`;
+      case "fr":
+        return `Votre jeu tourne`;
+      case "ja":
+        return `ゲームが動きました`;
+      case "ko":
+        return `게임이 돌아가요`;
+      case "pl":
+        return `Twoja gra działa`;
+      case "pt-BR":
+        return `Seu jogo funciona`;
+      case "ru":
+        return `Ваша игра работает`;
+      case "vi":
+        return `Trò chơi của bạn đã chạy`;
+      case "zh-Hans":
+        return `你的游戏能运行了`;
+      case "zh-Hant":
+        return `你的遊戲能執行了`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé ŕûñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Your game runs‬`;
+    }
+    return `Your game runs`;
+  }
+  function gameDiaryWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر الصورة الأولى حالما تعمل لعبتك. يمكنك متابعة الحديث مع الـ GM.`;
+      case "cs":
+        return `První obrázek se objeví, jakmile hra poběží. S GM můžete dál mluvit.`;
+      case "de":
+        return `Das erste Bild kommt, sobald dein Spiel läuft. Du kannst weiter mit deinem GM reden.`;
+      case "es":
+        return `La primera imagen llega en cuanto tu juego funcione. Puedes seguir hablando con tu GM.`;
+      case "fr":
+        return `La première image arrive dès que votre jeu tourne. Vous pouvez continuer à parler à votre GM.`;
+      case "ja":
+        return `ゲームが動くとすぐに最初の画像が届きます。そのまま GM と話を続けられます。`;
+      case "ko":
+        return `게임이 돌아가면 바로 첫 그림이 나와요. 그동안 GM과 계속 이야기할 수 있어요.`;
+      case "pl":
+        return `Pierwszy obraz pojawi się, gdy tylko gra zadziała. Możesz dalej rozmawiać z GM.`;
+      case "pt-BR":
+        return `A primeira imagem chega assim que seu jogo funcionar. Você pode continuar falando com o GM.`;
+      case "ru":
+        return `Первая картинка появится, как только игра заработает. Вы можете и дальше говорить с GM.`;
+      case "vi":
+        return `Ảnh đầu tiên sẽ có ngay khi trò chơi chạy được. Bạn vẫn có thể nói chuyện với GM.`;
+      case "zh-Hans":
+        return `游戏一能运行，就会出现第一张图片。你可以继续和 GM 聊。`;
+      case "zh-Hant":
+        return `遊戲一能執行，就會出現第一張圖片。你可以繼續和 GM 聊。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ þîçţûŕé çöɱéš áš šööñ áš ýöûŕ ĝáɱé ŕûñš. Ýöû çáñ ķééþ ţáļķîñĝ ţö ýöûŕ ĜṀ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first picture comes as soon as your game runs. You can keep talking to your GM.‬`;
+    }
+    return `The first picture comes as soon as your game runs. You can keep talking to your GM.`;
+  }
   function gameDoneMissing() {
     switch (currentLanguage()) {
       case "ar":
@@ -405678,6 +405994,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameDemoSaved,
     gameDemoTitle,
     gameDemoWhy,
+    gameDiaryBack,
+    gameDiaryBuilding,
+    gameDiaryMinute,
+    gameDiaryMore,
+    gameDiaryNow,
+    gameDiaryOlder,
+    gameDiaryPlayNote,
+    gameDiaryRuns,
+    gameDiaryWait,
     gameDoneMissing,
     gameDraftBuild,
     gameDraftCrash,
@@ -416061,6 +416386,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameDemoSaved": [],
     "gameDemoTitle": [],
     "gameDemoWhy": [],
+    "gameDiaryBack": [],
+    "gameDiaryBuilding": [],
+    "gameDiaryMinute": ["count"],
+    "gameDiaryMore": [],
+    "gameDiaryNow": [],
+    "gameDiaryOlder": [],
+    "gameDiaryPlayNote": [],
+    "gameDiaryRuns": [],
+    "gameDiaryWait": [],
     "gameDoneMissing": [],
     "gameDraftBuild": ["folder", "name"],
     "gameDraftCrash": ["folder", "name"],

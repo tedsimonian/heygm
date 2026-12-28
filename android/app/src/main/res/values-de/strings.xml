@@ -3333,6 +3333,15 @@
     <string name="gameDemoSaved">Gespeichert</string>
     <string name="gameDemoTitle">Haben neue Leute Spaß an deiner Demo?</string>
     <string name="gameDemoWhy">Zeig das Gebaute Leuten, die es noch nie gesehen haben, und sieh ihnen beim Spielen zu.</string>
+    <string name="gameDiaryBack">Zurück ins Studio</string>
+    <string name="gameDiaryBuilding">Dein Spiel entsteht</string>
+    <string name="gameDiaryMinute">Minute %1$s</string>
+    <string name="gameDiaryMore">Weitere Bilder kommen, während dein Spiel besser wird.</string>
+    <string name="gameDiaryNow">Jetzt spielen</string>
+    <string name="gameDiaryOlder">Das ist ein älteres Bild. Du spielst die neueste Version.</string>
+    <string name="gameDiaryPlayNote">Es öffnet sich in deinem Browser. Manches ist vielleicht noch nicht fertig.</string>
+    <string name="gameDiaryRuns">Dein Spiel läuft</string>
+    <string name="gameDiaryWait">Das erste Bild kommt, sobald dein Spiel läuft. Du kannst weiter mit deinem GM reden.</string>
     <string name="gameDoneMissing">Noch nicht</string>
     <string name="gameDraftBuild">Baue den nächsten kleinen Teil meines Spiels %2$s, bis er fertig aussieht und sich fertig anfühlt. Lies zuerst die Seiten in %1$s und zeig mir dann, welchen Teil du bauen würdest und warum.</string>
     <string name="gameDraftCrash">Mein Spiel %2$s stürzt bei manchen Spielern ab. Hilf mir, die Ursache zu finden, zeig mir den Beweis und behebe zuerst das schlimmste Problem. Lies zuerst die Seiten in %1$s und frag mich dann nach den Berichten.</string>
