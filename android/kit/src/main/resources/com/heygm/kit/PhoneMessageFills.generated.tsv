@@ -2790,6 +2790,7 @@ gameDraftPlan	folder,name
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
 gameDraftSafe	folder,name	
+gameDraftTalk	words	
 gameDraftUpdate	folder,name	
 gameEngineAlso		
 gameEngineChoose		
@@ -2899,6 +2900,7 @@ gameIdea7
 gameIdea8		
 gameIdea9		
 gameIdeaChange		
+gameIdeaKept		
 gameIdeaName1		
 gameIdeaName2		
 gameIdeaName3		
