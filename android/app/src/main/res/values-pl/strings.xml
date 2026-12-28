@@ -4744,7 +4744,7 @@
     <string name="mergeButtonNotNow">Nie teraz</string>
     <string name="mergeButtonOnceApproved">Scal po zatwierdzeniu</string>
     <string name="mergeButtonPullRequest">Scal pull request</string>
-    <string name="mergeButtonReviewCarefully">Zrecenzuj starannie</string>
+    <string name="mergeButtonReviewCarefully">Najpierw zrecenzuj</string>
     <string name="mergeButtonSendForReview">Wyślij do recenzji</string>
     <string name="mergeButtonSkippingRules">Scal z pominięciem reguł</string>
     <string name="mergeButtonWhenChecksPass">Scal, gdy kontrole będą zaliczone</string>
@@ -4788,6 +4788,7 @@
     <string name="mergeRecheckUnsure">%1$s, a po ponownym odczytaniu tej wersji modelowi decyzji nie udało się ustalić, czy jakaś wytyczna obejmuje to scalenie</string>
     <string name="mergeRecheckWords">zmieniły się twoje słowa dotyczące zadania</string>
     <string name="mergeRefusedCommitted">Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta go pokaże.</string>
+    <string name="mergeRefusedCostLimit">Praca nad tym zadaniem zatrzymała się w połowie na limicie kosztów, więc nie doszło do scalenia. Odpowiedz na kartę o limicie, pozwól pracy się zakończyć, a potem scal.</string>
     <string name="mergeRefusedEarlier">Tę kartę pokazała wcześniejsza wersja HeyGM, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta zostanie pokazana ponownie.</string>
     <string name="mergeRefusedUnpushed">Gałąź tego zadania ma nowsze commity, których nie wypchnięto, więc nie doszło do scalenia. Pomocnik musi je wypchnąć i pokazać kartę ponownie.</string>
     <string name="mergeRepairValidationEarlier">Wcześniejsze potwierdzenie: %1$s</string>
@@ -7195,6 +7196,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">zadanie zostało wcześniej anulowane</string>
     <string name="recordNoteCrewWhyTaskFailed">zadanie wcześniej zakończyło się niepowodzeniem</string>
     <string name="recordNoteCrewWhyTaskGone">zadania już nie ma</string>
+    <string name="recordNoteHighRiskReviewStarted">wysokie ryzyko, więc aplikacja rozpoczęła recenzję %2$s wersji %1$s, zanim poprosi Cię o scalenie</string>
+    <string name="recordNoteHighRiskReviewUndone">wysokie ryzyko, ale aplikacja nie mogła rozpocząć recenzji: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">sterowanie przeglądarką zadania oddane przez ciebie</string>
     <string name="recordNoteHostBrowserControlTaken">sterowanie przeglądarką zadania przejęte przez ciebie</string>
     <string name="recordNoteHostBrowserDownloaded">przeglądarka zadania pobrała plik %1$s ze strony %2$s</string>
@@ -7689,7 +7692,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Najpierw pokaż stronę przeglądarki, nad którą masz kontrolę</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Najpierw pokaż przeglądarkę, nad którą można przejąć kontrolę</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Najpierw pokaż kartę obok strony przeglądarki</string>
-    <string name="refuseShowACardWithAModelMenu">Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia</string>
+    <string name="refuseShowACardWithAModelMenu">Najpierw pokaż Krytykę na karcie planu lub Najpierw zrecenzuj na karcie scalenia</string>
     <string name="refuseShowAStartedTaskThatCanMove">Najpierw pokaż uruchomione zadanie, które można przenieść na inny komputer</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model</string>
     <string name="refuseShowAStartedTasksRecordFirst">Najpierw pokaż dziennik uruchomionego zadania</string>
@@ -7900,9 +7903,9 @@
     <string name="resetScreenKept">Niczego nie zresetowano.</string>
     <string name="restartNotCarriedOn">Praca nie została podjęta po ponownym otwarciu aplikacji. %1$s</string>
     <string name="riskBehavior">Zachowanie</string>
-    <string name="riskBehaviorHigh">zmienia to, co dzieje się domyślnie</string>
+    <string name="riskBehaviorHigh">zabiera coś lub zmienia to, o czego zmianę nikt nie prosił</string>
     <string name="riskBehaviorLow">nic albo poprawiona usterka</string>
-    <string name="riskBehaviorMedium">dodaje coś, co trzeba samemu włączyć</string>
+    <string name="riskBehaviorMedium">dodaje lub zmienia coś zgodnie z prośbą</string>
     <string name="riskBlast">Zasięg</string>
     <string name="riskBlastHigh">szeroki: wspólny kod lub wiele obszarów</string>
     <string name="riskBlastLow">wąski: jeden obszar</string>
@@ -7927,7 +7930,7 @@
     <string name="riskSensitivityLow">brak</string>
     <string name="riskSensitivityMedium">zapisane dane lub ustawienia</string>
     <string name="riskUndo">Cofnięcie</string>
-    <string name="riskUndoHigh">trudne: dane nadpisane, wydane lub wysłane na zewnątrz</string>
+    <string name="riskUndoHigh">trudne: dane usunięte lub nadpisane, wydane lub wysłane na zewnątrz</string>
     <string name="riskUndoLow">wystarczy cofnąć zmianę</string>
     <string name="riskUndoMedium">wymaga kroku: przeniesiono zapisane dane lub ustawienia</string>
     <string name="secretsAllowAlways">Zawsze zezwalaj</string>

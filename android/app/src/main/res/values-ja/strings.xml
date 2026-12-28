@@ -4348,7 +4348,7 @@
     <string name="mergeButtonNotNow">今はしない</string>
     <string name="mergeButtonOnceApproved">承認されたらマージ</string>
     <string name="mergeButtonPullRequest">プルリクエストをマージ</string>
-    <string name="mergeButtonReviewCarefully">慎重にレビュー</string>
+    <string name="mergeButtonReviewCarefully">先にレビュー</string>
     <string name="mergeButtonSendForReview">レビューに送る</string>
     <string name="mergeButtonSkippingRules">ルールをスキップしてマージ</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
@@ -4392,6 +4392,7 @@
     <string name="mergeRecheckUnsure">%1$s。このバージョンで読み直したところ、判断モデルは、このマージに該当する指示があるか判断できませんでした</string>
     <string name="mergeRecheckWords">タスクに対するあなたの言葉が変わりました</string>
     <string name="mergeRefusedCommitted">このカードの表示後に、このタスクのブランチで新しいコミットが作られたため、マージしませんでした。カードがそのコミットを表示すると、マージが戻ります。</string>
+    <string name="mergeRefusedCostLimit">このタスクの作業は費用の上限で途中で止まったため、マージしませんでした。上限についてのカードに答え、作業を終わらせてからマージしてください。</string>
     <string name="mergeRefusedEarlier">以前のバージョンの HeyGM がこのカードを表示したため、マージしませんでした。カードがもう一度表示されると、マージが戻ります。</string>
     <string name="mergeRefusedUnpushed">このタスクのブランチに、プッシュされていない新しいコミットがあるため、マージしませんでした。ヘルパーがそれをプッシュして、カードをもう一度表示する必要があります。</string>
     <string name="mergeRepairValidationEarlier">以前の検証結果：%1$s</string>
@@ -6553,6 +6554,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">先にタスクがキャンセルされたため</string>
     <string name="recordNoteCrewWhyTaskFailed">先にタスクが失敗したため</string>
     <string name="recordNoteCrewWhyTaskGone">タスクがなくなったため</string>
+    <string name="recordNoteHighRiskReviewStarted">リスクが高いため、マージをお願いする前にアプリがバージョン %1$s のレビュー %2$s を開始しました</string>
+    <string name="recordNoteHighRiskReviewUndone">リスクが高い変更ですが、アプリはレビューを開始できませんでした: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">あなたがタスクのブラウザーの操作を返しました</string>
     <string name="recordNoteHostBrowserControlTaken">あなたがタスクのブラウザーの操作を引き継ぎました</string>
     <string name="recordNoteHostBrowserDownloaded">タスクのブラウザーが %2$s から %1$s をダウンロードしました</string>
@@ -6987,7 +6990,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">先に操作中のブラウザのページを表示してください</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">先に操作できるブラウザを表示してください</string>
     <string name="refuseShowACardBesideABrowserPageFirst">先にブラウザのページの横にカードを表示してください</string>
-    <string name="refuseShowACardWithAModelMenu">先に計画カードの批評か、マージカードの慎重にレビューを表示してください</string>
+    <string name="refuseShowACardWithAModelMenu">先に計画カードの批評か、マージカードの先にレビューを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanMove">先に、別のコンピューターへ移せる開始済みのタスクを表示してください</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">先に、モデルを切り替えられる開始済みタスクの情報を表示してください</string>
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>
@@ -7189,9 +7192,9 @@
     <string name="resetScreenKept">何もリセットしていません。</string>
     <string name="restartNotCarriedOn">アプリを再び開いた後、続行していません。%1$s</string>
     <string name="riskBehavior">動作</string>
-    <string name="riskBehaviorHigh">既定の動作が変わる</string>
+    <string name="riskBehaviorHigh">何かがなくなる、または頼まれていない変更</string>
     <string name="riskBehaviorLow">変化なし、または不具合の修正</string>
-    <string name="riskBehaviorMedium">利用者が選んで使える機能の追加</string>
+    <string name="riskBehaviorMedium">頼まれたとおりの追加や変更</string>
     <string name="riskBlast">影響範囲</string>
     <string name="riskBlastHigh">広い：共有コードまたは多くの箇所</string>
     <string name="riskBlastLow">狭い：1か所</string>
@@ -7216,7 +7219,7 @@
     <string name="riskSensitivityLow">なし</string>
     <string name="riskSensitivityMedium">保存データや設定</string>
     <string name="riskUndo">取り消し</string>
-    <string name="riskUndoHigh">難しい：データの書き換え、リリース、外部への送信</string>
+    <string name="riskUndoHigh">難しい：データの削除や書き換え、リリース、外部への送信</string>
     <string name="riskUndoLow">元に戻すだけ</string>
     <string name="riskUndoMedium">手順が必要：保存データや設定の移行</string>
     <string name="secretsAllowAlways">常に許可</string>

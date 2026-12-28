@@ -3949,7 +3949,7 @@
 "mergeButtonNotNow" = "Để sau";
 "mergeButtonOnceApproved" = "Gộp ngay khi được phê duyệt";
 "mergeButtonPullRequest" = "Gộp pull request";
-"mergeButtonReviewCarefully" = "Rà soát kỹ";
+"mergeButtonReviewCarefully" = "Rà soát trước";
 "mergeButtonSendForReview" = "Gửi đi rà soát";
 "mergeButtonSkippingRules" = "Gộp, bỏ qua quy tắc";
 "mergeButtonWhenChecksPass" = "Gộp khi các kiểm tra đạt";
@@ -3993,6 +3993,7 @@
 "mergeRecheckUnsure" = "%1$@, và khi đọc lại ở phiên bản này, mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không";
 "mergeRecheckWords" = "lời của bạn về tác vụ đã thay đổi";
 "mergeRefusedCommitted" = "Một commit mới hơn đã được tạo trên nhánh của tác vụ này sau khi thẻ này xuất hiện, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ hiển thị commit đó.";
+"mergeRefusedCostLimit" = "Công việc của tác vụ này đã dừng giữa chừng ở giới hạn chi phí, nên tôi chưa gộp. Hãy trả lời thẻ về giới hạn, để công việc hoàn tất rồi hãy gộp.";
 "mergeRefusedEarlier" = "Một phiên bản HeyGM cũ hơn đã hiển thị thẻ này, nên tôi chưa gộp. Nút Gộp sẽ trở lại khi thẻ được hiển thị lại.";
 "mergeRefusedUnpushed" = "Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên, nên tôi chưa gộp. Trợ thủ phải đẩy chúng lên và hiển thị lại thẻ.";
 "mergeRepairValidationEarlier" = "Kiểm chứng trước đó: %1$@";
@@ -5908,6 +5909,8 @@
 "recordNoteCrewWhyTaskCancelled" = "tác vụ đã bị hủy trước đó";
 "recordNoteCrewWhyTaskFailed" = "tác vụ đã không thành công trước đó";
 "recordNoteCrewWhyTaskGone" = "tác vụ không còn nữa";
+"recordNoteHighRiskReviewStarted" = "rủi ro cao nên ứng dụng đã bắt đầu rà soát %2$@ của phiên bản %1$@ trước khi nhờ bạn hợp nhất";
+"recordNoteHighRiskReviewUndone" = "rủi ro cao nhưng ứng dụng không thể bắt đầu rà soát: %1$@";
 "recordNoteHostBrowserControlReturned" = "bạn đã trả lại quyền điều khiển trình duyệt của nó";
 "recordNoteHostBrowserControlTaken" = "bạn đã tiếp quản trình duyệt của nó";
 "recordNoteHostBrowserDownloaded" = "trình duyệt của nó đã tải %1$@ xuống từ %2$@";
@@ -6282,7 +6285,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Hãy mở một trang trình duyệt mà bạn đang điều khiển trước";
 "refuseShowABrowserWithControlAvailableFirst" = "Hãy mở một trình duyệt có thể tiếp quản điều khiển trước";
 "refuseShowACardBesideABrowserPageFirst" = "Hãy mở một thẻ bên cạnh trang trình duyệt trước";
-"refuseShowACardWithAModelMenu" = "Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước";
+"refuseShowACardWithAModelMenu" = "Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Rà soát trước trên thẻ hợp nhất trước";
 "refuseShowAStartedTaskThatCanMove" = "Hãy mở một tác vụ đã khởi chạy có thể di chuyển sang máy tính khác trước";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước";
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";
@@ -6475,9 +6478,9 @@
 "resetScreenKept" = "Chưa có gì bị đặt lại.";
 "restartNotCarriedOn" = "Chưa tiếp tục sau khi ứng dụng mở lại. %1$@";
 "riskBehavior" = "Hành vi";
-"riskBehaviorHigh" = "thay đổi hành vi mặc định";
+"riskBehaviorHigh" = "bỏ đi điều gì đó, hoặc thay đổi thứ không ai yêu cầu";
 "riskBehaviorLow" = "không thay đổi, hoặc sửa một khiếm khuyết";
-"riskBehaviorMedium" = "thêm một tùy chọn người dùng chủ động bật";
+"riskBehaviorMedium" = "thêm hoặc thay đổi điều gì đó, đúng như yêu cầu";
 "riskBlast" = "Phạm vi ảnh hưởng";
 "riskBlastHigh" = "rộng: mã dùng chung hoặc nhiều khu vực";
 "riskBlastLow" = "hẹp: một khu vực";
@@ -6502,7 +6505,7 @@
 "riskSensitivityLow" = "không có";
 "riskSensitivityMedium" = "dữ liệu đã lưu hoặc cài đặt";
 "riskUndo" = "Hoàn tác";
-"riskUndoHigh" = "khó: dữ liệu đã ghi đè, phát hành hoặc gửi ra ngoài";
+"riskUndoHigh" = "khó: dữ liệu đã xóa hoặc ghi đè, phát hành hoặc gửi ra ngoài";
 "riskUndoLow" = "hoàn nguyên là xong";
 "riskUndoMedium" = "cần thêm bước: dữ liệu đã lưu hoặc cài đặt đã di chuyển";
 "secretsAllowAlways" = "Luôn cho phép";

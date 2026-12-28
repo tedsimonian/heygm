@@ -12,6 +12,7 @@ import {
   searchWords,
   type WindowCommandRunner,
 } from "./keyboardCommandShape.ts";
+import { MESSAGE_KEYBOARD_COMMANDS } from "./messageKeyboardCommands.ts";
 
 export {
   type CommandRisk,
@@ -1734,73 +1735,5 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  "message.delete-to-line-start": {
-    get label() {
-      return m.commandMessageDeleteToLineStart();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "u", ctrl: true }],
-  },
-  "message.delete-to-line-end": {
-    get label() {
-      return m.commandMessageDeleteToLineEnd();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "k", ctrl: true }],
-  },
-  "message.delete-word-before": {
-    get label() {
-      return m.commandMessageDeleteWordBefore();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "w", ctrl: true }],
-  },
-  "message.put-back-deleted": {
-    get label() {
-      return m.commandMessagePutBackDeleted();
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "edit",
-    keys: [{ key: "y", ctrl: true }],
-  },
-  "message.scroll-card-down": {
-    get label() {
-      return m.commandMessageScrollCardDown();
-    },
-    get searchWords() {
-      return searchWords(m.commandMessageScrollCardDownWords());
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "view",
-    keys: [{ key: "PageDown" }],
-  },
-  "message.scroll-card-up": {
-    get label() {
-      return m.commandMessageScrollCardUp();
-    },
-    get searchWords() {
-      return searchWords(m.commandMessageScrollCardUpWords());
-    },
-    scope: "message-field",
-    repeat: true,
-    risk: "view",
-    keys: [{ key: "PageUp" }],
-  },
-  "message.recall": {
-    get label() {
-      return m.commandMessageRecall();
-    },
-    scope: "main-message",
-    repeat: false,
-    risk: "edit",
-    keys: [{ key: "ArrowUp" }, { key: "p", ctrl: true }],
-  },
+  ...MESSAGE_KEYBOARD_COMMANDS,
 } as const satisfies Record<string, KeyboardCommand>;

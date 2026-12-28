@@ -1,8 +1,8 @@
 {
   "riskBehavior": "Comportamento",
-  "riskBehaviorHigh": "muda o que acontece por padrão",
+  "riskBehaviorHigh": "tira algo ou muda o que ninguém pediu para mudar",
   "riskBehaviorLow": "nenhum, ou um defeito corrigido",
-  "riskBehaviorMedium": "acrescenta algo que a pessoa escolhe usar",
+  "riskBehaviorMedium": "acrescenta ou muda algo, como pedido",
   "riskBlast": "Alcance",
   "riskBlastHigh": "amplo: código compartilhado ou muitas áreas",
   "riskBlastLow": "restrito: uma área",
@@ -27,7 +27,7 @@
   "riskSensitivityLow": "nenhuma",
   "riskSensitivityMedium": "dados ou ajustes salvos",
   "riskUndo": "Desfazer",
-  "riskUndoHigh": "difícil: dados reescritos, publicados ou enviados para fora",
+  "riskUndoHigh": "difícil: dados apagados ou reescritos, publicados ou enviados para fora",
   "riskUndoLow": "reverter e pronto",
   "riskUndoMedium": "exige um passo: dados ou ajustes salvos foram movidos"
 }

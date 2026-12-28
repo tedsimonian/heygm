@@ -4612,7 +4612,7 @@
     <string name="mergeButtonNotNow">Agora não</string>
     <string name="mergeButtonOnceApproved">Mesclar quando for aprovada</string>
     <string name="mergeButtonPullRequest">Mesclar a solicitação de pull</string>
-    <string name="mergeButtonReviewCarefully">Revisar com cuidado</string>
+    <string name="mergeButtonReviewCarefully">Revisar primeiro</string>
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
     <string name="mergeButtonSkippingRules">Mesclar ignorando as regras</string>
     <string name="mergeButtonWhenChecksPass">Mesclar quando as verificações passarem</string>
@@ -4656,6 +4656,7 @@
     <string name="mergeRecheckUnsure">%1$s, e ao relê-las nesta versão, o modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem</string>
     <string name="mergeRecheckWords">suas palavras sobre a tarefa mudaram</string>
     <string name="mergeRefusedCommitted">Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu, então não mesclei. Mesclar volta quando o cartão mostrar esse commit.</string>
+    <string name="mergeRefusedCostLimit">O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.</string>
     <string name="mergeRefusedEarlier">Uma versão anterior do HeyGM mostrou este cartão, então não mesclei. Mesclar volta quando o cartão for mostrado de novo.</string>
     <string name="mergeRefusedUnpushed">O branch desta tarefa tem commits mais recentes que não receberam push, então não mesclei. O ajudante precisa fazer push deles e mostrar o cartão de novo.</string>
     <string name="mergeRepairValidationEarlier">Prova anterior: %1$s</string>
@@ -6981,6 +6982,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">a tarefa foi cancelada antes</string>
     <string name="recordNoteCrewWhyTaskFailed">a tarefa falhou antes</string>
     <string name="recordNoteCrewWhyTaskGone">a tarefa não existe mais</string>
+    <string name="recordNoteHighRiskReviewStarted">risco alto, então o app iniciou a revisão %2$s da versão %1$s antes de pedir que você faça o merge</string>
+    <string name="recordNoteHighRiskReviewUndone">risco alto, mas o app não conseguiu iniciar a revisão: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">você devolveu o controle do navegador dela</string>
     <string name="recordNoteHostBrowserControlTaken">você assumiu o controle do navegador dela</string>
     <string name="recordNoteHostBrowserDownloaded">o navegador dela baixou %1$s de %2$s</string>
@@ -7455,7 +7458,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Mostre primeiro uma página do navegador que você controla</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Mostre primeiro um navegador com controle disponível</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Mostre primeiro um cartão ao lado de uma página do navegador</string>
-    <string name="refuseShowACardWithAModelMenu">Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge</string>
+    <string name="refuseShowACardWithAModelMenu">Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge</string>
     <string name="refuseShowAStartedTaskThatCanMove">Mostre primeiro uma tarefa iniciada que possa ir para outro computador</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Mostre primeiro o registro de uma tarefa iniciada</string>
@@ -7663,9 +7666,9 @@
     <string name="resetScreenKept">Nada foi redefinido.</string>
     <string name="restartNotCarriedOn">Não continuou depois que o app foi reaberto. %1$s</string>
     <string name="riskBehavior">Comportamento</string>
-    <string name="riskBehaviorHigh">muda o que acontece por padrão</string>
+    <string name="riskBehaviorHigh">tira algo ou muda o que ninguém pediu para mudar</string>
     <string name="riskBehaviorLow">nenhum, ou um defeito corrigido</string>
-    <string name="riskBehaviorMedium">acrescenta algo que a pessoa escolhe usar</string>
+    <string name="riskBehaviorMedium">acrescenta ou muda algo, como pedido</string>
     <string name="riskBlast">Alcance</string>
     <string name="riskBlastHigh">amplo: código compartilhado ou muitas áreas</string>
     <string name="riskBlastLow">restrito: uma área</string>
@@ -7690,7 +7693,7 @@
     <string name="riskSensitivityLow">nenhuma</string>
     <string name="riskSensitivityMedium">dados ou ajustes salvos</string>
     <string name="riskUndo">Desfazer</string>
-    <string name="riskUndoHigh">difícil: dados reescritos, publicados ou enviados para fora</string>
+    <string name="riskUndoHigh">difícil: dados apagados ou reescritos, publicados ou enviados para fora</string>
     <string name="riskUndoLow">reverter e pronto</string>
     <string name="riskUndoMedium">exige um passo: dados ou ajustes salvos foram movidos</string>
     <string name="secretsAllowAlways">Sempre permitir</string>

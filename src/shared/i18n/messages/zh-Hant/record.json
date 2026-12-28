@@ -424,6 +424,8 @@
   "recordNoteCrewWhyTaskCancelled": "任務先被取消了",
   "recordNoteCrewWhyTaskFailed": "任務先失敗了",
   "recordNoteCrewWhyTaskGone": "任務已不存在",
+  "recordNoteHighRiskReviewStarted": "風險較高，因此應用程式在請你合併前先啟動了對版本 {at} 的審查 {key}",
+  "recordNoteHighRiskReviewUndone": "風險較高，但應用程式無法啟動審查：{reason}",
   "recordNoteHostBrowserControlReturned": "你交還了它瀏覽器的控制權",
   "recordNoteHostBrowserControlTaken": "你取得了它瀏覽器的控制權",
   "recordNoteHostBrowserDownloaded": "它的瀏覽器從 {site} 下載了 {file}",

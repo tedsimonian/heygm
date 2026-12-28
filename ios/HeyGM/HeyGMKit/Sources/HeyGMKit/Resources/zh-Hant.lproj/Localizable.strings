@@ -3949,7 +3949,7 @@
 "mergeButtonNotNow" = "暫時不要";
 "mergeButtonOnceApproved" = "核准後合併";
 "mergeButtonPullRequest" = "合併 pull request";
-"mergeButtonReviewCarefully" = "仔細審查";
+"mergeButtonReviewCarefully" = "先審查";
 "mergeButtonSendForReview" = "送交審查";
 "mergeButtonSkippingRules" = "略過規則合併";
 "mergeButtonWhenChecksPass" = "檢查通過後合併";
@@ -3993,6 +3993,7 @@
 "mergeRecheckUnsure" = "%1$@，在此版本重新讀取後，決策模型無法確定是否有適用於這次合併的指示";
 "mergeRecheckWords" = "你對任務的說明已變更";
 "mergeRefusedCommitted" = "這張卡片出現後，這個任務的分支上又有了一個較新的提交，所以我沒有合併。卡片顯示該提交後，合併按鈕會回來。";
+"mergeRefusedCostLimit" = "這個任務的工作在達到費用上限時中途停下了，所以我沒有合併。請先回答關於上限的卡片，讓工作完成，然後再合併。";
 "mergeRefusedEarlier" = "這張卡片是由較早版本的 HeyGM 顯示的，所以我沒有合併。卡片重新顯示後，合併按鈕會回來。";
 "mergeRefusedUnpushed" = "這個任務的分支有尚未推送的較新提交，所以我沒有合併。助手需要推送它們並重新顯示卡片。";
 "mergeRepairValidationEarlier" = "先前的驗證：%1$@";
@@ -5908,6 +5909,8 @@
 "recordNoteCrewWhyTaskCancelled" = "任務先被取消了";
 "recordNoteCrewWhyTaskFailed" = "任務先失敗了";
 "recordNoteCrewWhyTaskGone" = "任務已不存在";
+"recordNoteHighRiskReviewStarted" = "風險較高，因此應用程式在請你合併前先啟動了對版本 %1$@ 的審查 %2$@";
+"recordNoteHighRiskReviewUndone" = "風險較高，但應用程式無法啟動審查：%1$@";
 "recordNoteHostBrowserControlReturned" = "你交還了它瀏覽器的控制權";
 "recordNoteHostBrowserControlTaken" = "你取得了它瀏覽器的控制權";
 "recordNoteHostBrowserDownloaded" = "它的瀏覽器從 %2$@ 下載了 %1$@";
@@ -6282,7 +6285,7 @@
 "refuseShowABrowserPageYouControlFirst" = "請先顯示你正在控制的瀏覽器頁面";
 "refuseShowABrowserWithControlAvailableFirst" = "請先顯示可以控制的瀏覽器";
 "refuseShowACardBesideABrowserPageFirst" = "請先在瀏覽器頁面旁顯示一張卡片";
-"refuseShowACardWithAModelMenu" = "請先顯示計畫卡片的評審或合併卡片的仔細審查";
+"refuseShowACardWithAModelMenu" = "請先顯示計畫卡片的評審或合併卡片的先審查";
 "refuseShowAStartedTaskThatCanMove" = "請先顯示一項已開始且可移到另一台電腦的任務";
 "refuseShowAStartedTaskThatCanSwitchModel" = "請先顯示一項已開始且可以切換模型的任務資訊";
 "refuseShowAStartedTasksRecordFirst" = "請先顯示一項已開始任務的紀錄";
@@ -6475,9 +6478,9 @@
 "resetScreenKept" = "沒有重設任何內容。";
 "restartNotCarriedOn" = "應用程式重新開啟後未繼續。%1$@";
 "riskBehavior" = "行為";
-"riskBehaviorHigh" = "改變預設會發生的事";
+"riskBehaviorHigh" = "移除了某些內容，或改變了沒人要求改變的內容";
 "riskBehaviorLow" = "沒有變化，或修正了瑕疵";
-"riskBehaviorMedium" = "新增使用者可自行選擇的功能";
+"riskBehaviorMedium" = "依要求新增或改變了內容";
 "riskBlast" = "影響範圍";
 "riskBlastHigh" = "大：共用程式碼或多處";
 "riskBlastLow" = "小：僅一處";
@@ -6502,7 +6505,7 @@
 "riskSensitivityLow" = "無";
 "riskSensitivityMedium" = "已儲存的資料或設定";
 "riskUndo" = "復原";
-"riskUndoHigh" = "困難：資料被改寫、已發布或已送出";
+"riskUndoHigh" = "困難：資料被刪除或改寫、已發布或已送出";
 "riskUndoLow" = "還原即可";
 "riskUndoMedium" = "需要一個步驟：已儲存的資料或設定被移動";
 "secretsAllowAlways" = "一律允許";

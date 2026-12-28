@@ -5008,7 +5008,7 @@
     <string name="mergeButtonNotNow">ليس الآن</string>
     <string name="mergeButtonOnceApproved">الدمج بعد الموافقة</string>
     <string name="mergeButtonPullRequest">دمج طلب السحب</string>
-    <string name="mergeButtonReviewCarefully">مراجعة متأنية</string>
+    <string name="mergeButtonReviewCarefully">المراجعة أولًا</string>
     <string name="mergeButtonSendForReview">الإرسال للمراجعة</string>
     <string name="mergeButtonSkippingRules">دمج مع تخطي القواعد</string>
     <string name="mergeButtonWhenChecksPass">الدمج عند نجاح الفحوصات</string>
@@ -5052,6 +5052,7 @@
     <string name="mergeRecheckUnsure">%1$s، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج</string>
     <string name="mergeRecheckWords">تغيّرت كلماتك بشأن المهمة</string>
     <string name="mergeRefusedCommitted">أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تعرضه البطاقة.</string>
+    <string name="mergeRefusedCostLimit">توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.</string>
     <string name="mergeRefusedEarlier">عرضت نسخة سابقة من HeyGM هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تُعرض البطاقة من جديد.</string>
     <string name="mergeRefusedUnpushed">يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع، لذلك لم أدمج. على المساعد أن يدفعها ويعرض البطاقة من جديد.</string>
     <string name="mergeRepairValidationEarlier">الدليل السابق: %1$s</string>
@@ -7623,6 +7624,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">أُلغيت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskFailed">فشلت المهمة أولًا</string>
     <string name="recordNoteCrewWhyTaskGone">لم تعد المهمة موجودة</string>
+    <string name="recordNoteHighRiskReviewStarted">صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$s للإصدار %1$s قبل أن يطلب منك الدمج</string>
+    <string name="recordNoteHighRiskReviewUndone">صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">أعدتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserControlTaken">تولّيتَ التحكم في متصفحها</string>
     <string name="recordNoteHostBrowserDownloaded">نزّل متصفحها %1$s من %2$s</string>
@@ -8157,7 +8160,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">اعرض أولًا صفحة متصفح تتحكم فيها</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">اعرض أولًا متصفحًا يمكن تولّي التحكم فيه</string>
     <string name="refuseShowACardBesideABrowserPageFirst">اعرض أولًا بطاقة بجانب صفحة متصفح</string>
-    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج</string>
+    <string name="refuseShowACardWithAModelMenu">اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج</string>
     <string name="refuseShowAStartedTaskThatCanMove">اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
@@ -8374,9 +8377,9 @@
     <string name="resetScreenKept">لم يُعَد تعيين أي شيء.</string>
     <string name="restartNotCarriedOn">لم يتابع بعد إعادة فتح التطبيق. %1$s</string>
     <string name="riskBehavior">السلوك</string>
-    <string name="riskBehaviorHigh">يغيّر ما يحدث افتراضيًا</string>
+    <string name="riskBehaviorHigh">يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره</string>
     <string name="riskBehaviorLow">لا شيء، أو إصلاح خلل</string>
-    <string name="riskBehaviorMedium">يضيف شيئًا يختار الشخص تفعيله</string>
+    <string name="riskBehaviorMedium">يضيف شيئًا أو يغيّره كما طُلب</string>
     <string name="riskBlast">نطاق الأثر</string>
     <string name="riskBlastHigh">واسع: شيفرة مشتركة أو مناطق كثيرة</string>
     <string name="riskBlastLow">ضيق: منطقة واحدة</string>
@@ -8401,7 +8404,7 @@
     <string name="riskSensitivityLow">لا شيء</string>
     <string name="riskSensitivityMedium">بيانات أو إعدادات محفوظة</string>
     <string name="riskUndo">التراجع</string>
-    <string name="riskUndoHigh">صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج</string>
+    <string name="riskUndoHigh">صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج</string>
     <string name="riskUndoLow">يُلغى التغيير وينتهي الأمر</string>
     <string name="riskUndoMedium">يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة</string>
     <string name="secretsAllowAlways">السماح دائمًا</string>
