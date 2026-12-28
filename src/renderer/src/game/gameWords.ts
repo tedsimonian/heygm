@@ -421,8 +421,8 @@ export const ASKS = {
 };
 
 /** The work after release, which the last step offers. */
+export const SORT_NOTES = { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen };
 export const LIVE_ASKS = [
-  { id: "listen", button: m.gameLiveListen, draft: m.gameDraftListen },
   { id: "crash", button: m.gameLiveCrash, draft: m.gameDraftCrash },
   { id: "update", button: m.gameLiveUpdate, draft: m.gameDraftUpdate },
 ] as const;

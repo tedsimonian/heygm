@@ -729,6 +729,7 @@ describe("ipc contract", () => {
       "inf:game:editor-save",
       "inf:game:editors",
       "inf:game:first-version",
+      "inf:game:fix-note",
       "inf:game:fresh-choices",
       "inf:game:list",
       "inf:game:memory",
