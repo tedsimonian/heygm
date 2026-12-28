@@ -24,12 +24,13 @@ const choice = (name: string, legend: string, options: string[]) =>
         `<label><input type="radio" name="${name}" value="${option}"${index === 0 ? " data-inf-recommended" : ""}> ${option}</label>`,
     )
     .join("")}</fieldset>`;
+const LOST = "lose every saved game";
 const RISK = {
   declared: Object.fromEntries(
     RISK_DIMENSIONS.map((dimension) => [
       dimension,
       dimension === "undo"
-        ? { level: "high", why: "Every player could lose every saved game." }
+        ? { level: "high", why: `Every player could ${LOST}.` }
         : { level: "low", why: "One small file." },
     ]),
   ),
@@ -63,7 +64,7 @@ function seed(userDataDir: string) {
           label: "Add it to the game",
           default: true,
           variant: "primary",
-          effect: { kind: "settle", mode: "merge" },
+          effect: { kind: "merge", after: "close" },
         },
         { id: "discard", label: "Discard", effect: { kind: "settle", mode: "discard" } },
       ],
@@ -95,7 +96,7 @@ test("a card keeps a few words, warns of a risk, and holds the rest one press aw
     const body = shownCardFrame(page);
     await test.step("the long words wait in Advanced information", async () => {
       await expect(front.locator("[data-risk-band]")).toHaveAttribute("data-risk-band", "high");
-      await expect(front.locator("[data-risk-band]")).toContainText("lose every saved game");
+      await expect(front.locator("[data-risk-band]")).toContainText(LOST);
       await expect(body.getByText("Hearts now stay")).toBeVisible();
       await expect(body.getByText("The save file has a new line").first()).toBeHidden();
       await front.locator("[data-advanced-button]").click();
