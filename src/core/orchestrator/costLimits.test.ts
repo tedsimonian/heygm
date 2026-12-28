@@ -178,6 +178,10 @@ describe("CostLimits", () => {
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
     expect(h.store().hold(h.taskId)).toBeUndefined();
     expect(h.workspace.removeTaskWorktree).not.toHaveBeenCalled();
+    // The row that carries its turn on waits for the Start, so nothing shows the task at work.
+    const stopped = h.tasks.get(h.taskId);
+    expect(h.resumeRows(h.taskId)).toHaveLength(1);
+    expect(stopped && h.supervisor.postures.workPosture(stopped).state).toBe("idle");
     await h.supervisor.disposeAll();
   });
 

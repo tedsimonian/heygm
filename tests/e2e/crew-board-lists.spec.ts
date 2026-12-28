@@ -102,6 +102,19 @@ test("the board's lists, numbers, chat and zoom work together in the smallest wi
             (await edge(page, "[data-last-turn]", "top")),
         )
         .toBeLessThanOrEqual(0);
+      // A low window shows the newest round alone, so no empty box stands above it on the board.
+      await box.fill("Hello again");
+      await box.press("Enter");
+      const newest = page.locator("[data-last-turn-pair]:visible");
+      await expect(newest).toHaveCount(1);
+      await expect(newest).toContainText("Hello again");
+      await expect
+        .poll(
+          async () =>
+            (await edge(page, "[data-last-turn-pair]:not([data-older])", "top")) -
+            (await edge(page, "[data-last-turn]", "top")),
+        )
+        .toBe(0);
     });
 
     await test.step("Tab brings what it reaches into a zoomed view, and moves nothing else", async () => {
