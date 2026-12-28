@@ -144,12 +144,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       workflowString(mac?.env?.ONLY ?? "", { inputs });
     // A pull request has no inputs; a request names its files and may ask for all.
     expect(only({})).toBe(`--grep ${MAC_ONLY_TAG}`);
-    expect(only({ files: "window-wash", mac_all: false })).toBe(`--grep ${MAC_ONLY_TAG}`);
-    expect(only({ files: "window-wash", mac_all: true })).toBe("");
+    expect(only({ files: "mic-access", mac_all: false })).toBe(`--grep ${MAC_ONLY_TAG}`);
+    expect(only({ files: "mic-access", mac_all: true })).toBe("");
     const commands = (mac?.run ?? "").split("\n").filter((line) => /journey-runs\.ts/.test(line));
     expect(commands).not.toHaveLength(0);
     for (const command of commands) expect(command).toMatch(/--files "\$FILES" .* -- \$ONLY$/);
-    const selected = ["tests/e2e/window-wash.spec.ts"];
+    const selected = ["tests/e2e/mic-access.spec.ts"];
     expect(journeyArguments(selected, only({ mac_all: false }).split(" ")).slice(-3)).toEqual([
       "--grep",
       MAC_ONLY_TAG,
@@ -299,8 +299,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(select?.run).toContain('scripts/affected-journeys.ts --named "$NAMED"');
     expect(select?.env).toMatchObject({ NAMED: "${{ inputs.files }}" });
     expect(
-      chooserInputs(journeys.jobs["choose-journeys"], { inputs: { files: "window-wash" } }).files,
-    ).toBe("window-wash");
+      chooserInputs(journeys.jobs["choose-journeys"], { inputs: { files: "mic-access" } }).files,
+    ).toBe("mic-access");
 
     const replay = loadYamlFile(".github/upstream-workflows/replay.yml") as {
       on: Record<string, unknown>;

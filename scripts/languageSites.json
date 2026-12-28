@@ -94,7 +94,6 @@
     ],
     "settings": [
       "src/renderer/src/settings/AllowanceReaderSheet.tsx: settingsReaderWindow percent: String(Math.round(window.percentRemaining))",
-      "src/renderer/src/settings/AppearanceTab.tsx: settingsAppearanceWashValue percent: String(washStrength)",
       "src/renderer/src/settings/AutomationHistory.tsx: settingsAutomationVersion version: String(run.revision)",
       "src/renderer/src/settings/HooksRow.tsx: settingsHooksTimeLimit seconds: String(row.timeout)",
       "src/renderer/src/settings/HooksRow.tsx: settingsHooksTimeLimit seconds: String(hook.timeout)",
