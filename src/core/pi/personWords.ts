@@ -16,9 +16,17 @@ const SAY: Record<string, string> = {
   crewmate: 'its kind of work ("the art guy"), or "the helper"',
 };
 
+/** What a card's body holds and does not say: a map's data is a project's own file, copied and not written. */
+const DATA_BLOCK = /<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi;
+
 /** Why these words cannot go to the person, or undefined. `text` may be HTML. */
 export function oldNameRefusal(text: string): string | undefined {
-  const found = OLD_NAME.exec(text.replace(/<[^>]*>/g, "").replace(/\s+/g, " "));
+  const found = OLD_NAME.exec(
+    text
+      .replace(DATA_BLOCK, " ")
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " "),
+  );
   if (!found) return undefined;
   const name = (found[1] ?? "").toLowerCase();
   // i18n-exempt: a refusal served to the GM and helpers, which stays English
