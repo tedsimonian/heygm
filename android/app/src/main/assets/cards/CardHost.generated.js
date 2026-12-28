@@ -271115,15 +271115,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const command2 = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `تغيير مفتاح ${command2}`;
+        return `تغيير المفتاح: ${command2}`;
       case "cs":
         return `Změnit klávesu pro příkaz ${command2}`;
       case "de":
-        return `Taste für ${command2} ändern`;
+        return `Taste ändern für ${command2}`;
       case "es":
-        return `Cambiar la tecla de ${command2}`;
+        return `Cambiar tecla de ${command2}`;
       case "fr":
-        return `Changer la touche de ${command2}`;
+        return `Changer de raccourci pour ${command2}`;
       case "ja":
         return `${command2} のキーを変更`;
       case "ko":
@@ -271131,21 +271131,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `Zmień skrót polecenia ${command2}`;
       case "pt-BR":
-        return `Mudar a tecla de ${command2}`;
+        return `Mudar tecla de ${command2}`;
       case "ru":
         return `Изменить клавишу для команды «${command2}»`;
       case "vi":
         return `Đổi phím cho ${command2}`;
       case "zh-Hans":
-        return `更改 ${command2} 的按键`;
+        return `更改按键：${command2}`;
       case "zh-Hant":
-        return `更改 ${command2} 的按鍵`;
+        return `更改按鍵：${command2}`;
       case "en-XA":
-        return `[Çĥáñĝé ţĥé ķéý ƒöŕ ${command2} ~~~~~~~]`;
+        return `[Çĥáñĝé ķéý ƒöŕ ${command2} ~~~~~]`;
       case "ar-XB":
-        return `‮Change the key for ‬${command2}`;
+        return `‮Change key for ‬${command2}`;
     }
-    return `Change the key for ${command2}`;
+    return `Change key for ${command2}`;
   }
   function settingsKeyboardRecorderKeys(input2) {
     const addKey = input2.addKey;

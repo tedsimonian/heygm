@@ -1517,9 +1517,3 @@ A revision's host line saves its English in `text` and the fact it was worded fr
 No published view reads the column; an older build refuses the profile, because its migration history names a migration it does not know ("Before services start"), and undoing the migration drops the column.
 A desktop or phone connected to this home that does not list `thread-line-said` gets the line worded in the home's language, as it was saved before (`threadLinesFor`).
 The format revision stays at 1.
-
-## Right Shift as the talk key
-
-`dictation.json` may hold `ShiftRight` as its `key` (docs/composer.md, "Voice").
-An older build cannot read that file, so it starts with dictation off and its own default key, and a choice made there saves over it.
-Nothing is migrated.
