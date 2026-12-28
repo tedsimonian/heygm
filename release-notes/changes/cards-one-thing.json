@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "cards",
       "title": "Cards that say one thing at a time",
-      "body": "A card shows who asks, the question, its first words and a whole picture that follows your window's size. The rest waits behind Read more, and codes, models and costs wait behind Details. Write your own answer in the box, or press Other choices to get new ones.",
+      "body": "A card shows who asks, the question, its first words and a whole picture that follows your window's size. Finished work shows its picture first. The rest waits behind Read more, and codes, models and costs wait behind Details. Write your own answer in the box, or press Other choices to get new ones. A card that opens by itself waits a moment before its buttons work, so a click meant for something else never answers it, and No limit asks once more.",
       "picture": {
         "dark": "cards-one-thing-dark.webp",
         "light": "cards-one-thing-light.webp",

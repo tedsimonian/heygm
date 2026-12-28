@@ -999,6 +999,8 @@
 "cardMoveBackTitle" = "Deinen GM zurück zu %1$@ verschieben?";
 "cardNewChoices" = "Andere Vorschläge";
 "cardNewChoicesConfirm" = "Diese Karte schließt sich. Dein GM überlegt sich andere Vorschläge und fragt dich noch einmal.";
+"cardNoLimitConfirm" = "Die Aufgabe gibt dann Geld aus, ohne anzuhalten und dich zu fragen.";
+"cardNoLimitConfirmYes" = "Limit entfernen";
 "cardNoteAnnotate" = "Anmerken";
 "cardNoteCancel" = "Abbrechen";
 "cardNoteCommentLabel" = "Diesen Teil kommentieren";
@@ -1037,7 +1039,7 @@
 "cardPagesAdd" = "Etwas hinzufügen";
 "cardPagesAll" = "Deine Antworten";
 "cardPagesAllWhy" = "Drück auf eine, um sie zu ändern.";
-"cardPagesHelpAsk" = "Hilf mir bei „%1$@“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.";
+"cardPagesHelpAsk" = "Hilf mir bei „%1$@“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.";
 "cardPagesHelpSent" = "Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.";
 "cardPagesHideHelp" = "Hilfe ausblenden";
 "cardPagesNewAsk" = "Keine der Möglichkeiten bei „%1$@“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.";
@@ -2741,6 +2743,7 @@
 "gameFilesTooBig" = "Größer als 50 MB, deshalb weggelassen: %1$@. Deine anderen Dateien sind da.";
 "gameFilesWhere" = "Wo die Notizen zu deinem Spiel liegen";
 "gameFirstVersionTask" = "Erste Version von %1$@";
+"gameFirstWait" = "Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.";
 "gameFolderRefused" = "Ich kann nicht in %1$@ schreiben, weil es eine Verknüpfung oder eine Datei ist. Benenn es um und versuch es noch einmal.";
 "gameFoundAdds" = "Ich lege einen Ordner „game“ für unsere Notizen an und führe einen Verlauf, falls dein Projekt keinen hat. Deine eigenen Dateien bleiben, wie sie sind.";
 "gameFoundEngine" = "Es nutzt %1$@.";
@@ -2842,11 +2845,14 @@
 "gameMemorySuggest" = "Vorschlagen, was du früher gewählt hast";
 "gameMemoryTitle" = "Was ich mir für deine nächsten Spiele merke";
 "gameMemoryUnreadable" = "Ich konnte nicht lesen, was ich mir zu deinen Spielen gemerkt habe, und habe deshalb nichts geändert.";
+"gameMine" = "Meine Spiele";
 "gameMultiplayerNote" = "Online mit anderen zu spielen ist viel schwerer zu bauen. Fang beim ersten Spiel allein oder an einem Bildschirm an.";
 "gameMyPick" = "Mein Tipp";
+"gameNameChange" = "Namen ändern";
 "gameNameDefault" = "Mein Spiel";
 "gameNameLabel" = "Name deines Spiels";
 "gameNameSave" = "Namen speichern";
+"gameNew" = "Neues Spiel";
 "gameNewTitle" = "Welches Spiel wollen wir machen?";
 "gameNextPart" = "Den nächsten Teil bauen";
 "gameNotFunAsk" = "Meinen GM fragen, was zu ändern ist";
@@ -2931,6 +2937,7 @@
 "gamePlatformsWhy" = "Wähl nichts, wenn du noch nicht sicher bist. Ein Weblink lässt sich am leichtesten teilen.";
 "gamePlay" = "Dein Spiel spielen";
 "gamePlayAgain" = "Noch einmal spielen";
+"gamePlayBefore" = "Ein Helfer ändert es noch. Das ist das Spiel von vorher.";
 "gamePlayFailed" = "Dein Spiel hat sich nicht geöffnet. Bitte deinen GM, den Start zu reparieren.";
 "gamePlayNamed" = "%1$@ spielen";
 "gamePlayNothing" = "Es gibt noch nichts zu spielen";
@@ -5558,6 +5565,7 @@
 "recordHelperLocalCare" = "Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.";
 "recordHitProblem" = "auf ein Problem gestoßen: %1$@";
 "recordInterruptRequested" = "Unterbrechung angefordert";
+"recordJoinedBy" = "Diese Änderungen sind jetzt im Spiel. „%1$@“ hat sie hinzugefügt.";
 "recordKnowledgeUsedNote" = "Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.";
 "recordLabelKnowledgeUsed" = "Genutztes Wissen";
 "recordLabelLiveValidation" = "Live-Prüfung";

@@ -999,6 +999,8 @@
 "cardMoveBackTitle" = "GMを %1$@ に戻しますか？";
 "cardNewChoices" = "別の選択肢";
 "cardNewChoicesConfirm" = "このカードは閉じます。GM が別の選択肢を考えて、もう一度聞きます。";
+"cardNoLimitConfirm" = "以後は確認のために止まらず、費用を使い続けます。";
+"cardNoLimitConfirmYes" = "上限を外す";
 "cardNoteAnnotate" = "注釈を付ける";
 "cardNoteCancel" = "キャンセル";
 "cardNoteCommentLabel" = "この部分へのコメント";
@@ -1037,7 +1039,7 @@
 "cardPagesAdd" = "何か書き足す";
 "cardPagesAll" = "あなたの答え";
 "cardPagesAllWhy" = "押すと変えられます。";
-"cardPagesHelpAsk" = "「%1$@」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。";
+"cardPagesHelpAsk" = "「%1$@」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。";
 "cardPagesHelpSent" = "質問しました。答えはこのカードに届きます。それまで先に進めます。";
 "cardPagesHideHelp" = "ヘルプを閉じる";
 "cardPagesNewAsk" = "「%1$@」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。";
@@ -2741,6 +2743,7 @@
 "gameFilesTooBig" = "50 MB を超えるため追加しませんでした：%1$@。ほかのファイルは残っています。";
 "gameFilesWhere" = "ゲームのメモの場所";
 "gameFirstVersionTask" = "%1$@ の最初のバージョン";
+"gameFirstWait" = "まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。";
 "gameFolderRefused" = "%1$@ はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。";
 "gameFoundAdds" = "メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。";
 "gameFoundEngine" = "%1$@ を使っています。";
@@ -2842,11 +2845,14 @@
 "gameMemorySuggest" = "前に選んだものを提案する";
 "gameMemoryTitle" = "次のゲームのために覚えていること";
 "gameMemoryUnreadable" = "ゲームについて覚えていることを読み取れなかったため、何も変更していません。";
+"gameMine" = "マイゲーム";
 "gameMultiplayerNote" = "オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。";
 "gameMyPick" = "おすすめ";
+"gameNameChange" = "名前を変える";
 "gameNameDefault" = "マイゲーム";
 "gameNameLabel" = "ゲームの名前";
 "gameNameSave" = "名前を保存";
+"gameNew" = "新しいゲーム";
 "gameNewTitle" = "どんなゲームを作りましょうか？";
 "gameNextPart" = "次の部分を作る";
 "gameNotFunAsk" = "直す所を GM に聞く";
@@ -2931,6 +2937,7 @@
 "gamePlatformsWhy" = "まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。";
 "gamePlay" = "ゲームを遊ぶ";
 "gamePlayAgain" = "もう一度遊ぶ";
+"gamePlayBefore" = "ヘルパーがまだ変更中です。これは変更前のゲームです。";
 "gamePlayFailed" = "ゲームが開きませんでした。起動の仕方を直すよう GM に頼んでください。";
 "gamePlayNamed" = "%1$@ を遊ぶ";
 "gamePlayNothing" = "まだ遊べるものがありません";
@@ -5558,6 +5565,7 @@
 "recordHelperLocalCare" = "ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。";
 "recordHitProblem" = "問題が発生しました：%1$@";
 "recordInterruptRequested" = "中断を要求";
+"recordJoinedBy" = "この変更はもうゲームに入っています。「%1$@」が追加しました。";
 "recordKnowledgeUsedNote" = "この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。";
 "recordLabelKnowledgeUsed" = "使用したナレッジ";
 "recordLabelLiveValidation" = "実地検証";

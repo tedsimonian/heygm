@@ -73,6 +73,7 @@ import {
   stackOf,
   viewBeside,
 } from "./stack";
+import { isSettling } from "./stage/cardSettling";
 import { focusedColumn } from "./stage/columnFocus";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
@@ -305,7 +306,7 @@ function pressCardChoice(index: number, command: ShellCommandId, via: CommandVia
   if (!entryId || !cardReadyForCommands(s, entryId)) return;
   // Decline may stand beside the field (`useFooterLift`).
   const button = shownPart(entryId, `${CARD_BUTTONS} [data-card-choice="${index}"]`);
-  if (button) pressForCommand(button, command, via);
+  if (button && !isSettling(button)) pressForCommand(button, command, via);
 }
 
 /**
@@ -520,9 +521,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else shell.bringBackEveryCard();
   },
   "cards.done": (via) =>
-    toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
+    toShownPart(answerDoneButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.done", via);
+    }),
   "cards.decline": (via) =>
-    toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
+    toShownPart(declineButton, (button) => {
+      if (!isSettling(button)) pressForCommand(button, "cards.decline", via);
+    }),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
   "cards.share": () => shareShownCard(),
   "cards.link-input": () => showShownCardLinkInput(),

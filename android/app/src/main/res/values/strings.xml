@@ -806,8 +806,8 @@
     <string name="cardAnswerDoneRest">Done · closes %1$s as answered; the answer stays on its record</string>
     <string name="cardAnswersChanged">%2$s · %1$s changed</string>
     <plurals name="cardAnswersDefaults">
-        <item quantity="one">%2$s · %1$s default</item>
-        <item quantity="other">%2$s · %1$s defaults</item>
+        <item quantity="one">%2$s · %1$s suggested</item>
+        <item quantity="other">%2$s · %1$s suggested</item>
     </plurals>
     <string name="cardAnswersPicked">%1$s of %2$s picked</string>
     <plurals name="cardAnswersToAnswer">
@@ -1238,6 +1238,8 @@
     <string name="cardMoveBackTitle">Move your GM back to %1$s?</string>
     <string name="cardNewChoices">Other choices</string>
     <string name="cardNewChoicesConfirm">This card closes. Your GM thinks of other choices and asks you again.</string>
+    <string name="cardNoLimitConfirm">It then spends without stopping to ask you.</string>
+    <string name="cardNoLimitConfirmYes">Take the limit off</string>
     <string name="cardNoteAnnotate">Annotate</string>
     <string name="cardNoteCancel">Cancel</string>
     <string name="cardNoteCommentLabel">Comment on this part</string>
@@ -1284,7 +1286,7 @@
     <string name="cardPagesAdd">Add something</string>
     <string name="cardPagesAll">Your answers</string>
     <string name="cardPagesAllWhy">Press one to change it.</string>
-    <string name="cardPagesHelpAsk">Help me choose for “%1$s”. Tell me what each choice would do to my game, and which one you would pick.</string>
+    <string name="cardPagesHelpAsk">Help me choose for “%1$s”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.</string>
     <string name="cardPagesHelpSent">I asked. The answer comes in this card. You can go on until then.</string>
     <string name="cardPagesHideHelp">Hide help</string>
     <string name="cardPagesNewAsk">None of the choices for “%1$s” fit. Show me new ones for this question, and keep my other answers.</string>
@@ -1665,8 +1667,8 @@
     <string name="cardThreadSettingAsProposed">as proposed</string>
     <string name="cardThreadSettingChanged">changed</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">settings · %1$s value</item>
-        <item quantity="other">settings · %1$s values</item>
+        <item quantity="one">your picks so far · %1$s</item>
+        <item quantity="other">your picks so far · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Sent to the author as context. A reply never approves building.</string>
     <string name="cardThreadSettingsSent">Settings sent with your reply at %1$s</string>
@@ -3168,6 +3170,7 @@
     <string name="gameFilesTooBig">Larger than 50 MB, so I left it out: %1$s. Your other files are kept.</string>
     <string name="gameFilesWhere">Where your game\'s notes are</string>
     <string name="gameFirstVersionTask">First version of %1$s</string>
+    <string name="gameFirstWait">First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.</string>
     <string name="gameFolderRefused">I cannot write to %1$s, because it is a link or a file. Rename it, then try again.</string>
     <string name="gameFoundAdds">I add one folder named “game” for our notes, and keep a history if your project has none. Your own files stay as they are.</string>
     <string name="gameFoundEngine">It uses %1$s.</string>
@@ -3269,11 +3272,14 @@
     <string name="gameMemorySuggest">Suggest what you picked before</string>
     <string name="gameMemoryTitle">What I remember for your next games</string>
     <string name="gameMemoryUnreadable">I could not read what I remember about your games, so I changed nothing.</string>
+    <string name="gameMine">My games</string>
     <string name="gameMultiplayerNote">Playing with others online is much harder to build. For a first game, start alone or on one screen.</string>
     <string name="gameMyPick">My pick</string>
+    <string name="gameNameChange">Change the name</string>
     <string name="gameNameDefault">My game</string>
     <string name="gameNameLabel">Name of your game</string>
     <string name="gameNameSave">Save the name</string>
+    <string name="gameNew">New game</string>
     <string name="gameNewTitle">What game shall we make?</string>
     <string name="gameNextPart">Build the next part</string>
     <string name="gameNotFunAsk">Ask my GM what to fix</string>
@@ -3358,6 +3364,7 @@
     <string name="gamePlatformsWhy">Pick none if you are not sure yet. A web link is the easiest to share.</string>
     <string name="gamePlay">Play your game</string>
     <string name="gamePlayAgain">Play it again</string>
+    <string name="gamePlayBefore">A helper is still changing it. This is the game from before.</string>
     <string name="gamePlayFailed">Your game did not open. Ask your GM to fix how it starts.</string>
     <string name="gamePlayNamed">Play %1$s</string>
     <string name="gamePlayNothing">There is nothing to play yet</string>
@@ -6377,6 +6384,7 @@
     <string name="recordHelperLocalCare">Local merge uses Default rigor; Careful remains requested for pull requests.</string>
     <string name="recordHitProblem">hit a problem: %1$s</string>
     <string name="recordInterruptRequested">interrupt requested</string>
+    <string name="recordJoinedBy">These changes are in the game now. “%1$s” added them.</string>
     <string name="recordKnowledgeUsedNote">What this work declared it relied on, by the revision it used. Opening one records no use.</string>
     <string name="recordLabelKnowledgeUsed">Knowledge used</string>
     <string name="recordLabelLiveValidation">Live validation</string>

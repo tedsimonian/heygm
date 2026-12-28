@@ -15,6 +15,7 @@ import type { RepoView } from "@shared/repos";
 import type { RequiredAction } from "@shared/requiredActions";
 import { KINDS_BY_DELIVERABLE } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
+import { WORK_AREA_RULE, workAreaOf } from "@shared/workAreas";
 import { zodRefusal } from "@shared/zodRefusal";
 import { waitsForRound } from "../game/gameRounds";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
@@ -123,6 +124,22 @@ export function missingKindRefusal(
   return unnamed
     ? // i18n-exempt: served only to the model that declares the chain
       `part ${unnamed.id} names no kind. Give each part the kind of what it delivers: ${KIND_WORDS}.`
+    : undefined;
+}
+
+/**
+ * Why a new card's part of a game names no area, or undefined: with none it
+ * would stand with the plan, so every part of a game would stand in one place
+ * (`../orchestrator/namedArea.ts`). Checked on a new card only, as its kind is.
+ */
+export function missingPartAreaRefusal(
+  parts: readonly Pick<PlanPart, "id" | "area" | "repo">[],
+  inGame: (part: Pick<PlanPart, "repo">) => boolean,
+): string | undefined {
+  const unnamed = parts.find((part) => !workAreaOf(part.area) && inGame(part));
+  return unnamed
+    ? // i18n-exempt: served only to the model that declares the chain
+      `part ${unnamed.id} names no area. ${WORK_AREA_RULE}`
     : undefined;
 }
 

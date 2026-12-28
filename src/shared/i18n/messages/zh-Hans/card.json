@@ -451,6 +451,8 @@
   "cardMoveBackTitle": "把你的 GM 移回 {provider}？",
   "cardNewChoices": "其他选择",
   "cardNewChoicesConfirm": "这张卡片会关闭。你的 GM 会想出其他选择，再问你一次。",
+  "cardNoLimitConfirm": "之后它会继续花费，不再停下来询问你。",
+  "cardNoLimitConfirmYes": "取消上限",
   "cardNoteAnnotate": "批注",
   "cardNoteCancel": "取消",
   "cardNoteCommentLabel": "对这个部分的评论",
@@ -497,7 +499,7 @@
   "cardPagesAdd": "补充一点",
   "cardPagesAll": "你的回答",
   "cardPagesAllWhy": "按一个就能修改。",
-  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。",
+  "cardPagesHelpAsk": "帮我选“{question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。",
   "cardPagesHelpSent": "我问了。回答会出现在这张卡片里。在那之前你可以继续。",
   "cardPagesHideHelp": "收起帮助",
   "cardPagesNewAsk": "“{question}”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。",
@@ -879,7 +881,7 @@
   "cardThreadSettingChanged": "已更改",
   "cardThreadSettingsCount": {
     "plural": "count",
-    "other": "设置 · {count} 个值"
+    "other": "你目前的选择 · {count}"
   },
   "cardThreadSettingsNote": "已作为背景信息发给作者。回复永远不等于批准开始构建。",
   "cardThreadSettingsSent": "设置已于 {time} 随你的回复发送",

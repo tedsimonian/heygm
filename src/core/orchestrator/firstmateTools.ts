@@ -271,6 +271,8 @@ export function buildFirstmateTools(
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
     commission: async ({ direction, directionItem, leaveMergingToProject, ...given }) => {
+      const unnamed = supervisor.unnamedArea(given);
+      if (unnamed) throw new Error(`Nothing spawned. ${unnamed}`);
       let input = given;
       if (
         input.shape?.autonomy_ask === true &&

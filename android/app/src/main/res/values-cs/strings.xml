@@ -1356,6 +1356,8 @@
     <string name="cardMoveBackTitle">Přesunout vašeho GM zpět k poskytovateli %1$s?</string>
     <string name="cardNewChoices">Jiné možnosti</string>
     <string name="cardNewChoicesConfirm">Tato karta se zavře. Váš GM vymyslí jiné možnosti a zeptá se vás znovu.</string>
+    <string name="cardNoLimitConfirm">Úkol pak bude utrácet, aniž by se zastavil a zeptal se vás.</string>
+    <string name="cardNoLimitConfirmYes">Zrušit limit</string>
     <string name="cardNoteAnnotate">Připomínkovat</string>
     <string name="cardNoteCancel">Zrušit</string>
     <string name="cardNoteCommentLabel">Komentovat tuto část</string>
@@ -1406,7 +1408,7 @@
     <string name="cardPagesAdd">Něco přidat</string>
     <string name="cardPagesAll">Vaše odpovědi</string>
     <string name="cardPagesAllWhy">Stisknutím odpověď změníte.</string>
-    <string name="cardPagesHelpAsk">Pomozte mi vybrat u „%1$s“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.</string>
+    <string name="cardPagesHelpAsk">Pomozte mi vybrat u „%1$s“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.</string>
     <string name="cardPagesHelpSent">Dotaz odeslán. Odpověď přijde na tuto kartu. Zatím můžete pokračovat.</string>
     <string name="cardPagesHideHelp">Skrýt nápovědu</string>
     <string name="cardPagesNewAsk">Žádná z možností u „%1$s“ nevyhovuje. Ukažte mi k této otázce nové a mé ostatní odpovědi ponechte.</string>
@@ -1829,10 +1831,10 @@
     <string name="cardThreadSettingAsProposed">jak bylo navrženo</string>
     <string name="cardThreadSettingChanged">změněno</string>
     <plurals name="cardThreadSettingsCount">
-        <item quantity="one">nastavení · %1$s hodnota</item>
-        <item quantity="few">nastavení · %1$s hodnoty</item>
-        <item quantity="many">nastavení · %1$s hodnoty</item>
-        <item quantity="other">nastavení · %1$s hodnot</item>
+        <item quantity="one">tvé dosavadní volby · %1$s</item>
+        <item quantity="few">tvé dosavadní volby · %1$s</item>
+        <item quantity="many">tvé dosavadní volby · %1$s</item>
+        <item quantity="other">tvé dosavadní volby · %1$s</item>
     </plurals>
     <string name="cardThreadSettingsNote">Odesláno autorovi jako kontext. Odpověď nikdy neschvaluje realizaci.</string>
     <string name="cardThreadSettingsSent">Nastavení odesláno s vaší odpovědí v %1$s</string>
@@ -3380,6 +3382,7 @@
     <string name="gameFilesTooBig">Větší než 50 MB, proto vynecháno: %1$s. Ostatní soubory zůstaly.</string>
     <string name="gameFilesWhere">Kde jsou poznámky ke hře</string>
     <string name="gameFirstVersionTask">První verze hry %1$s</string>
+    <string name="gameFirstWait">Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.</string>
     <string name="gameFolderRefused">Do %1$s nejde zapisovat, protože je to odkaz nebo soubor. Přejmenujte ho a zkuste to znovu.</string>
     <string name="gameFoundAdds">Přidám jednu složku „game“ na naše poznámky a začnu historii, pokud ji projekt nemá. Vaše soubory zůstanou, jak jsou.</string>
     <string name="gameFoundEngine">Používá %1$s.</string>
@@ -3481,11 +3484,14 @@
     <string name="gameMemorySuggest">Navrhovat, co jste zvolili dříve</string>
     <string name="gameMemoryTitle">Co si pamatuji pro vaše další hry</string>
     <string name="gameMemoryUnreadable">Nepodařilo se přečíst, co si pamatuji o vašich hrách, takže se nic nezměnilo.</string>
+    <string name="gameMine">Moje hry</string>
     <string name="gameMultiplayerNote">Hraní s ostatními po síti se staví mnohem hůř. U první hry začněte s jedním hráčem nebo na jedné obrazovce.</string>
     <string name="gameMyPick">Můj tip</string>
+    <string name="gameNameChange">Změnit název</string>
     <string name="gameNameDefault">Moje hra</string>
     <string name="gameNameLabel">Název vaší hry</string>
     <string name="gameNameSave">Uložit název</string>
+    <string name="gameNew">Nová hra</string>
     <string name="gameNewTitle">Jakou hru uděláme?</string>
     <string name="gameNextPart">Postavit další část</string>
     <string name="gameNotFunAsk">Zeptat se mého GM, co opravit</string>
@@ -3570,6 +3576,7 @@
     <string name="gamePlatformsWhy">Pokud ještě nevíte, nevybírejte nic. Webový odkaz se sdílí nejsnáz.</string>
     <string name="gamePlay">Zahrát si svou hru</string>
     <string name="gamePlayAgain">Zahrát si znovu</string>
+    <string name="gamePlayBefore">Pomocník ji ještě mění. Toto je hra z doby před změnou.</string>
     <string name="gamePlayFailed">Hra se neotevřela. Požádejte svého GM, ať opraví její spouštění.</string>
     <string name="gamePlayNamed">Zahrát si %1$s</string>
     <string name="gamePlayNothing">Zatím není co hrát</string>
@@ -6785,6 +6792,7 @@
     <string name="recordHelperLocalCare">Lokální sloučení používá důkladnost „Výchozí“; pro pull requesty zůstává požadovaná „Pečlivá“.</string>
     <string name="recordHitProblem">nastal problém: %1$s</string>
     <string name="recordInterruptRequested">požádáno o přerušení</string>
+    <string name="recordJoinedBy">Tyto změny jsou teď ve hře. Přidala je práce „%1$s“.</string>
     <string name="recordKnowledgeUsedNote">Na co se tato práce podle vlastního prohlášení spoléhala, v revizi, kterou použila. Otevření žádné použití nezaznamená.</string>
     <string name="recordLabelKnowledgeUsed">Použité znalosti</string>
     <string name="recordLabelLiveValidation">Ověření naživo</string>

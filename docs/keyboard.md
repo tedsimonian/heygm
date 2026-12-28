@@ -356,6 +356,10 @@ The main process's own commands, the size keys, are never refused by the page.
   On Linux Ctrl takes ⌘'s place.
   A fifth button has no key.
   On a merge card, the key for Discard opens the same inline question as a click, with focus on Cancel.
+  On the card of a job past its cost limit, No limit for this task asks the same way.
+  A card that opens by itself takes neither a click nor these keys on its buttons for its first 0.7 seconds,
+  so a press meant for what stood there before never answers it (`src/renderer/src/app/stage/cardSettling.ts`);
+  a card the person opened takes them at once.
   Critique and Review carefully carry a chevron of their own beside their words:
   a Tab stop after the button,
   where ↓ opens the model menu,

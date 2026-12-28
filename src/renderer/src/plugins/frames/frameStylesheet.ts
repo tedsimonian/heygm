@@ -629,11 +629,17 @@ export const FRAME_BASE_STYLE = `
      and its tiles, whose edge says what is picked; the person's own words have
      their box in the window, so the page's own field is out of sight. */
   [data-inf-paged="one"] [data-inf-page]:not([data-inf-page-on]), [data-inf-paged] [data-inf-page-field] { display: none; }
+  /* What stands before the questions is read once, with the first; what stands
+     after them is about sending, so it waits for the list of answers. A drawing
+     kept there may be one that the options use, so it stays. */
+  [data-inf-paged="one"] [data-inf-pages]:has(> [data-inf-page] ~ [data-inf-page-on]) > :not([data-inf-page], [data-inf-page] ~ *, svg),
+  [data-inf-paged="one"] [data-inf-page] ~ :not([data-inf-page], :has(~ [data-inf-page]), svg) { display: none; }
   [data-inf-paged] [data-inf-page] { margin: 0; border: none; padding: 0; min-width: 0; }
   [data-inf-paged="one"] [data-inf-page] legend, [data-inf-paged="one"] [data-inf-page]:not(fieldset) {
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);
     line-height: var(--leading-tight); color: var(--fg-1); padding: 0;
   }
+  [data-inf-paged="one"] [data-inf-page] { margin-bottom: var(--space-4); }
   [data-inf-paged="one"] [data-inf-page] legend { margin-bottom: var(--space-3); }
   [data-inf-paged="one"] [data-inf-page]:not(fieldset) label::first-line { color: var(--fg-1); }
   [data-inf-paged] .inf-picture-options > label:has(> svg) > input:is([type="radio"], [type="checkbox"]) {

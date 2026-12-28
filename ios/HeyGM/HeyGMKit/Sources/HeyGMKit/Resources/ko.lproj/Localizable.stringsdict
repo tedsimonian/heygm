@@ -1162,7 +1162,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>설정 · 값 %1$ld개</string>
+      <string>지금까지 고른 것 · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>

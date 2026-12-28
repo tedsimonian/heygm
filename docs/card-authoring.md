@@ -62,7 +62,13 @@ Such a card is a decision because it has actions: the same chrome, exactly the d
 What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`: the body carries a `<canvas>` or a `<script>` outside every `<figure>`): the change bars and the revision's question comparison leave it alone, the first mate's on-screen and open-card lines quote no excerpt from it, and an internal step's run card draws it on its own card, never as a row.
 A body without one of those is prose, and is held to the prose rules however it is laid out, its own `<style>` sheet included (INF-16969, the captain's pick on INF-16680's review); the first mate's excerpts leave its sheet and scripts out, and a run card's row draws it without its sheet, which would restyle every row.
 A style sheet alone changes only the card's layout (`isPreviewBody`: a sheet, or a playable preview): the card asks to be wide and, maximized, keeps the layout its author wrote ("Card width" below).
-A named control is a question on every card, whatever its shape (INF-8777's approved plan): on a preview it arrives unpicked, a skippable one marks the option a skip sends and is tagged Default, it ends with a Something else row, it is a step for the keys and the footer, and the footer counts it in a decision's words.
+A named control is a question on every card,
+whatever its shape (INF-8777's approved plan):
+on a preview it arrives unpicked,
+a skippable one marks the option a skip sends and is tagged Suggested,
+it ends with a Something else row,
+it is a step for the keys and the footer,
+and the footer counts it in a decision's words.
 A preview's own settings are unnamed controls that stage their values with `inf.stage`, or a hidden field: those are no questions, take no tag and are never stepped, and a staged setting counts as picked.
 Whether a preview's drawings open from a press follows the same test (`isPlayableBody`; "Pictures" below).
 A script inside a figure only moves that figure (FI3-796, the captain's yes), and a canvas inside a figure only draws it, so its card keeps the shape lint, the change bars, the excerpt and the width rule; it still runs on the mount path, as every scripted body does.
@@ -760,7 +766,10 @@ Every reader - the window, a view of another computer and the phone - draws the 
 Two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.
-The As built pill sits on the option marked `data-inf-current` and the Recommended pill, or Default on a question the captain may skip, on the one marked `data-inf-recommended`, whose shape takes the accent.
+The As built pill sits on the option marked `data-inf-current` and the Recommended pill,
+or Suggested on a question the captain may skip,
+on the one marked `data-inf-recommended`,
+whose shape takes the accent.
 Each mark's ring takes its control's shape: round for a radio, and a box with 3px corners for a checkbox (`data-inf-tradeoff-ring="box"`), which fills with the accent and a check when picked, so a question that lets the captain pick several still reads that way on the chart.
 A press on an option's mark picks the question's own option, and the mark shows it picked (`FRAME_TAG_SCRIPT`); the option's own control stays the keyboard's way to reach and pick it, its mark drawing the focus, so the chart adds no stop to the Tab order and is hidden from screen readers, which read the controls and the table.
 Under Vim or tmux keys, the card cursor treats a mark's words as its option: `{`, `}` and 1 to 9 land on them, and Space and Enter pick the option (`docs/keyboard.md`, "Selecting words by keys").
@@ -1004,7 +1013,8 @@ Every mark is ordinary SVG that any body - scripted or not - can carry.
 A card on the stage says one thing at a time (`foldLongBody`, `src/renderer/src/cards/bodyFold.ts`).
 Its first words, its first picture, any question and what the person must do after a yes stay in sight, and a rest of 60 words or more waits behind one line, Read more.
 A first section under 30 words brings the next one with it, so a merge card with a short Why still shows What changed.
-Only whole parts at the top of the body move, in the order they were written, so nothing is lost or said twice.
+Only whole parts at the top of the body move, so nothing is lost or said twice, and they keep the order they were written in, but for one:
+the app's own story of finished work puts its first picture on top, so a person sees what was made before they read about it.
 A body with a style sheet of its own lays itself out and is left alone, and a rest that changed since the person last looked opens by itself.
 On a card at full size a table, code, a picture or a drawing behind Read more takes the wide room as one above it does.
 
@@ -1178,7 +1188,7 @@ The form carries the two closed facts the host needs, and the bridge reads them 
 - **`required` marks a question the captain must answer.**
   An answer is there when the control is non-empty, or when the question is not `required`.
 - **A question the captain may skip sends its marked option** (INF-4425, INF-4422 direction A).
-  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Default rather than Recommended: the option a skip sends.
+  On a decision, a question that is not `required` and marks an option may be skipped, so the app tags its marked option Suggested rather than Recommended: the option a skip sends.
   While nothing in that question is picked, written in or changed, its Default radio or checkbox is drawn as a hollow `--accent` ring (a rounded square for a checkbox), and any pick in the question removes the ring.
   The captain's first tick in such a checkbox question ticks its Default rows beside it, so the tick adds to what a skip would send instead of replacing it, and the captain unticks any Default row they do not want (`keepDefaults`, `src/shared/plugins/frameTagScript.ts`; INF-7513's finding 3).
   An author leaves a question optional only when it would act on the marked option without asking; a skippable radio or select question that marks none is refused.
@@ -1259,6 +1269,7 @@ and so is each other question with what stands around it.
 A phone's app asks for no pages and shows the whole body.
 
 - The window draws what stands around a page (`QuestionPages.tsx`): "Question 3 of 8" with a row of blocks above, and under it a box for the person's own words and the buttons.
+  Words before the questions stand with the first one alone, and words after them wait for the list of answers.
   The box fills the page's own `<textarea>`, which is out of sight, so a question needs one for its own words; its label is the box's hint.
 - The yellow button takes the choice and goes on.
   With nothing picked it takes the option marked `data-inf-recommended`, and with only words typed it takes the words.

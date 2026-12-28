@@ -1982,17 +1982,17 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>zero</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>one</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>two</key>
-      <string>الإعدادات · %1$ld قيمتان</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>few</key>
-      <string>الإعدادات · %1$ld قيم</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>many</key>
-      <string>الإعدادات · %1$ld قيمةً</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
       <key>other</key>
-      <string>الإعدادات · %1$ld قيمة</string>
+      <string>اختياراتك حتى الآن · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
