@@ -6,6 +6,7 @@ import {
   sourceOf,
 } from "@shared/editors/editor";
 import { type LostLink, lostLinks, nameAt, namesIn } from "@shared/editors/links";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
@@ -495,7 +496,7 @@ function OpenEditor({
             );
           })}
           {lost.length > LOST_SHOWN && (
-            <p>{m.editorLostMore({ count: String(lost.length - LOST_SHOWN) })}</p>
+            <p>{m.editorLostMore({ count: formatNumber(lost.length - LOST_SHOWN) })}</p>
           )}
         </div>
       )}
