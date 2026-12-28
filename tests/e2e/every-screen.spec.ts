@@ -84,6 +84,10 @@ for (const theme of ["dark", "light"] as const) {
       await expect(page.locator("[data-story-screen]").getByRole("heading")).toBeVisible();
       await read("Story");
       await page.keyboard.press("Escape");
+      await topBar("Editors").click();
+      await expect(page.locator("[data-editors-empty]").getByRole("heading")).toBeVisible();
+      await read("Editors");
+      await page.keyboard.press("Escape");
       await topBar("Settings").click();
       const tabs = await page.getByRole("tab").allTextContents();
       expect(tabs.length).toBeGreaterThan(5);

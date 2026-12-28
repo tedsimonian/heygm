@@ -5,6 +5,7 @@ import {
   searchStory,
   storyPack,
   textProblems,
+  writersStory,
 } from "@shared/story/pack";
 import {
   emptyContent,
@@ -145,7 +146,7 @@ export class StoryService {
     const page = input.pageId === undefined ? undefined : store.page(input.pageId);
     const draft = page?.draft ?? emptyContent(input.kind ?? "lore", untitled);
     const written = await writer.write({
-      story: approvedStory(store.book(input.projectId)),
+      story: writersStory(store.book(input.projectId)),
       draft,
       pageId: page?.id,
       ask: input.ask,

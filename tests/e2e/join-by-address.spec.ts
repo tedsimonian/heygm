@@ -28,7 +28,9 @@ const topLine = (page: Page) => page.locator("[data-remote-control]");
 async function joinByItsAddress(page: Page, sshd: SshServer): Promise<void> {
   const paste = page.locator("[data-join-chip]");
   const byAddress = page.locator("[data-join-address-chip]");
-  // Where the first mate lives comes first: One already running, by Tab and Enter.
+  // Where the GM lives comes first: Use another computer, then One already running, by keys.
+  await focusOn(page.locator("[data-gate-where-open]"));
+  await page.keyboard.press("Enter");
   await focusOn(page.locator('[data-gate-choice="running"]'));
   await page.keyboard.press("Enter");
   await focusOn(paste);

@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /** How long typing rests before it is saved. */
 const REST_MS = 600;
+/** How long typing without a rest goes unsaved. */
+const LONGEST_MS = 2_500;
+/** Sent by the app before it quits (`src/main/lastWords.ts`), which waits for what is pushed onto it. */
+const LEAVING = "heygm:leaving";
 
 type Saved = { saved: true; revision: number } | { saved: false };
 
@@ -24,6 +28,9 @@ export function useAutosave<T>(
   live.current.save = save;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const saving = useRef<Promise<number | null>>(Promise.resolve(kept.revision));
+  const sending = useRef(false);
+  /** When the oldest words not saved yet were typed. */
+  const since = useRef(0);
 
   const adopt = useCallback(() => {
     const { kept: now } = live.current;
@@ -41,7 +48,9 @@ export function useAutosave<T>(
       if (!held.dirty) return held.revision;
       held.dirty = false;
       const sent = held.value;
+      sending.current = true;
       const answer = await held.save(sent, held.revision).catch(() => null);
+      sending.current = false;
       if (answer?.saved) {
         live.current.revision = answer.revision;
         setTrouble(null);
@@ -56,11 +65,13 @@ export function useAutosave<T>(
 
   const change = useCallback(
     (next: T) => {
+      if (!live.current.dirty) since.current = Date.now();
       live.current.value = next;
       live.current.dirty = true;
       setValue(next);
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => void flush(), REST_MS);
+      const left = since.current + LONGEST_MS - Date.now();
+      timer.current = setTimeout(() => void flush(), Math.max(0, Math.min(REST_MS, left)));
     },
     [flush],
   );
@@ -80,6 +91,24 @@ export function useAutosave<T>(
     else adopt();
   }, [kept.revision, adopt]);
   useEffect(() => () => void flush(), [flush]);
+  useEffect(() => {
+    // A window that closes waits for nothing, so its last words go out at once,
+    // named after the save still under way.
+    const closing = () => {
+      const held = live.current;
+      if (!held.dirty || !sending.current) return void flush();
+      held.dirty = false;
+      void held.save(held.value, held.revision + 1).catch(() => {});
+    };
+    const leaving = (event: Event) =>
+      (event as CustomEvent<Promise<unknown>[]>).detail.push(flush());
+    window.addEventListener("beforeunload", closing);
+    window.addEventListener(LEAVING, leaving);
+    return () => {
+      window.removeEventListener("beforeunload", closing);
+      window.removeEventListener(LEAVING, leaving);
+    };
+  }, [flush]);
 
   return { value, epoch, trouble, change, flush, adopt, keepMine };
 }

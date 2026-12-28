@@ -16,7 +16,7 @@ import "../../src/renderer/src/design/styles.css";
 /**
  * The ask: in every language, the desktop's update notice reads in that
  * language. The defect it guards: Check for updates and Update and restart
- * fit side by side in the 340px notice in English, while in French, German
+ * fit side by side in the notice in English, while in French, German
  * or Russian they ran out of it on the left.
  */
 const NOW = 1_800_000_000_000;
@@ -67,17 +67,17 @@ afterEach(() => {
   speak("en");
 });
 
-/** Draws `what` at the window's top right, where the notice opens to the left of its button. */
+/** Draws `what` in the window, where the notice opens over the studio. */
 async function draw(what: React.ReactNode, notice: string): Promise<HTMLElement> {
   const host = document.createElement("div");
-  host.style.cssText = "position: absolute; top: 0; left: 600px; width: 40px; height: 40px;";
+  host.style.cssText = "position: absolute; inset: 0;";
   document.body.append(host);
   const root = createRoot(host);
   mounted = { host, root };
   flushSync(() => root.render(what));
-  await expect.poll(() => host.querySelectorAll(`${notice} button`).length).toBeGreaterThan(1);
+  await expect.poll(() => document.querySelectorAll(`${notice} button`).length).toBeGreaterThan(1);
   await document.fonts.ready;
-  const drawn = host.querySelector(notice) as HTMLElement;
+  const drawn = document.querySelector(notice) as HTMLElement;
   // The notice opens with a scale, which shrinks its box but not the padding the reading takes off.
   await Promise.all(drawn.getAnimations().map((motion) => motion.finished));
   return drawn;
@@ -85,13 +85,14 @@ async function draw(what: React.ReactNode, notice: string): Promise<HTMLElement>
 
 /** Each labelled button of the notice's foot, and how far its words and box leave the notice's padding, in px. */
 function buttonsOf(notice: HTMLElement): { label: string | null; past: number }[] {
-  const box = notice.getBoundingClientRect();
-  const style = getComputedStyle(notice);
+  const foot = notice.querySelector<HTMLElement>("[data-update-buttons]") as HTMLElement;
+  const box = foot.getBoundingClientRect();
+  const style = getComputedStyle(foot);
   const left =
     box.left + Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.borderLeftWidth);
   const right =
     box.right - Number.parseFloat(style.paddingRight) - Number.parseFloat(style.borderRightWidth);
-  return [...(notice.lastElementChild?.querySelectorAll("button") ?? [])].map((button) => {
+  return [...notice.querySelectorAll("[data-update-buttons] button")].map((button) => {
     const ink = document.createRange();
     ink.selectNodeContents(button);
     const past = [button.getBoundingClientRect(), ink.getBoundingClientRect()].flatMap((at) => [
@@ -105,7 +106,7 @@ function buttonsOf(notice: HTMLElement): { label: string | null; past: number }[
 /** The foot's rows of buttons: one when they stand side by side. */
 const rowsOf = (notice: HTMLElement): number =>
   new Set(
-    [...(notice.lastElementChild?.querySelectorAll("button") ?? [])].map((button) =>
+    [...notice.querySelectorAll("[data-update-buttons] button")].map((button) =>
       Math.round(button.getBoundingClientRect().top),
     ),
   ).size;
@@ -113,7 +114,9 @@ const rowsOf = (notice: HTMLElement): number =>
 test.each(CATALOG_LANGUAGES)("both notices keep their buttons inside in %s", async (tag) => {
   speak(tag);
   const own = await draw(
-    <UpdatePanel status={OFFERED} now={NOW} onAction={() => {}} />,
+    <div className="fm-update-tray">
+      <UpdatePanel status={OFFERED} now={NOW} onAction={() => {}} />
+    </div>,
     "[data-update-channel]",
   );
   expect(buttonsOf(own).map(({ past }) => past)).toEqual([0, 0]);
