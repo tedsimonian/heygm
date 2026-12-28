@@ -390,6 +390,14 @@ test("a closed task's Crewmate tab replays its crewmate's session: calls, folds,
       if (process.env.HEYGM_CREWMATE_HERO) {
         await heroShot(app, page, { region: open, name: "task-card-crewmate-tab", ready: lift });
       }
+      // The job's history names the same helper.
+      await showTabByKeys(page, "activity");
+      await expect(
+        recordFrame(page)
+          .getByText(m.recordToldCrewmateNamed({ helper, words: TYPED }))
+          .first(),
+      ).toBeVisible();
+      await shoot(recordCard(page), "record-activity-helper-dark.png");
     });
   } finally {
     await launched.close();

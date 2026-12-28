@@ -6482,7 +6482,9 @@
     <string name="recordCreated">Tarefa criada: “%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
     <string name="recordCrewmateReplied">O ajudante respondeu em “%1$s”: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">O %1$s respondeu em “%2$s”: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">O ajudante respondeu em um cartão: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">O %1$s respondeu em um cartão: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">A resposta dela continua em %1$s “%2$s”</string>
     <string name="recordDeliveredAnswerNone">O ajudante dela não relatou nenhuma resposta</string>
     <string name="recordDeliveredAnswerReported">O ajudante dela relatou a resposta</string>
@@ -7144,7 +7146,9 @@
     <string name="recordStartAgain">Iniciar de novo</string>
     <string name="recordStarted">%1$s começou.</string>
     <string name="recordStartedCrewmate">Um ajudante começou.</string>
+    <string name="recordStartedCrewmateNamed">O %1$s começou.</string>
     <string name="recordStartedCrewmateOn">Um ajudante começou com %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">O %1$s começou com %2$s.</string>
     <string name="recordStartedOn">%2$s começou com %1$s.</string>
     <string name="recordStarting">Iniciando</string>
     <string name="recordStatusCardWaitLifted">O cartão dela não aguarda mais %1$s</string>
@@ -7165,7 +7169,9 @@
     <string name="recordTagsFailed">Não foi possível salvar sua mudança nas etiquetas.</string>
     <string name="recordTagsNone">Sem etiquetas</string>
     <string name="recordToldCrewmate">Você disse ao ajudante: %1$s</string>
+    <string name="recordToldCrewmateNamed">Você disse ao %1$s: %2$s</string>
     <string name="recordToldCrewmateSomething">Você disse algo ao ajudante.</string>
+    <string name="recordToldCrewmateSomethingNamed">Você disse algo ao %1$s.</string>
     <string name="recordTryAgain">Tentar de novo</string>
     <string name="recordUndated">Sem data · %1$s</string>
     <string name="recordUnlinkedBlockedBy">não está mais bloqueada por “%1$s”</string>

@@ -554,6 +554,38 @@ describe("the record's own event lines in the window's language", () => {
       return inLanguage("fr", () => wordedLine(row));
     });
 
+  it("names the helper by its kind of work, in the reader's language, and says plain helper while a line waits", () => {
+    const say = (
+      area: "art" | undefined,
+      kind: TaskEventView["kind"],
+      data = {},
+      text = "Do it.",
+    ) => {
+      const [row] = condenseActivity(
+        [{ id: 1, at: 1, kind, actor: "host", text, data } as unknown as TaskEventView],
+        (model) => model,
+        { area },
+      );
+      return row && [row.text, inLanguage("de", () => wordedLine(row))];
+    };
+    const told = { via: CREWMATE_TAB_VIA, words: { from: 0, to: 6 } };
+    expect(say("art", "dispatched", {}, "started")).toEqual([
+      "The art guy started.",
+      "Der Grafik-Typ hat gestartet.",
+    ]);
+    expect(say("art", "dispatched", { model: "Opus" }, "started")?.[0]).toBe(
+      "The art guy started on Opus.",
+    );
+    expect(say("art", "steered", told)).toEqual([
+      "You told the art guy: Do it.",
+      "Du hast dem Grafik-Typ gesagt: Do it.",
+    ]);
+    expect(say("art", "replied", { title: "Hat" }, "Red.")?.[0]).toBe(
+      'The art guy replied under "Hat": Red.',
+    );
+    expect(say(undefined, "steered", told)?.[0]).toBe("You told the helper: Do it.");
+  });
+
   // Saved-line contract: walk the published kinds, including a note from the real restart writer.
   it("keeps every event kind factual, verbatim or evidence, and words each producer in the reader's language", () => {
     const line = crewmateRenewedNote({ from: "old", changed: ["instructions"] });

@@ -5489,7 +5489,9 @@
 "recordCreated" = "أُنشئت المهمة «%1$@»";
 "recordCrewmateOnModel" = "%1$@ باستخدام %2$@";
 "recordCrewmateReplied" = "ردّ المساعد في «%1$@»: %2$@";
+"recordCrewmateRepliedNamed" = "ردّ %1$@ في «%2$@»: %3$@";
 "recordCrewmateRepliedUntitled" = "ردّ المساعد في بطاقة: %1$@";
+"recordCrewmateRepliedUntitledNamed" = "ردّ %1$@ في بطاقة: %2$@";
 "recordDeliveredAnswerCarriesOn" = "تستمر إجابتها في %1$@ «%2$@»";
 "recordDeliveredAnswerNone" = "لم يقدّم المساعد إجابة في تقريره";
 "recordDeliveredAnswerReported" = "قدّم المساعد الإجابة في تقريره";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "بدء من جديد";
 "recordStarted" = "بدأ %1$@.";
 "recordStartedCrewmate" = "بدأ مساعد.";
+"recordStartedCrewmateNamed" = "بدأ %1$@.";
 "recordStartedCrewmateOn" = "بدأ مساعد باستخدام %1$@.";
+"recordStartedCrewmateOnNamed" = "بدأ %1$@ باستخدام %2$@.";
 "recordStartedOn" = "بدأ %2$@ باستخدام %1$@.";
 "recordStarting" = "جارٍ البدء";
 "recordStatusCardWaitLifted" = "لم تعد بطاقتها تنتظر %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "تعذّر حفظ تغييرك على الوسوم.";
 "recordTagsNone" = "لا وسوم";
 "recordToldCrewmate" = "قلت للمساعد: %1$@";
+"recordToldCrewmateNamed" = "قلت إلى %1$@: %2$@";
 "recordToldCrewmateSomething" = "قلت شيئًا للمساعد.";
+"recordToldCrewmateSomethingNamed" = "قلت شيئًا إلى %1$@.";
 "recordTryAgain" = "إعادة المحاولة";
 "recordUndated" = "بلا تاريخ · %1$@";
 "recordUnlinkedBlockedBy" = "لم تعد «%1$@» تعيقها";

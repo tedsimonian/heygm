@@ -5489,7 +5489,9 @@
 "recordCreated" = "Создана задача «%1$@»";
 "recordCrewmateOnModel" = "%1$@ на модели %2$@";
 "recordCrewmateReplied" = "Помощник ответил в карточке «%1$@»: %2$@";
+"recordCrewmateRepliedNamed" = "В карточке «%2$@» ответил %1$@: %3$@";
 "recordCrewmateRepliedUntitled" = "Помощник ответил в карточке: %1$@";
+"recordCrewmateRepliedUntitledNamed" = "В карточке ответил %1$@: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Её ответ продолжается в задаче %1$@ «%2$@»";
 "recordDeliveredAnswerNone" = "Её помощник не сообщил ответа";
 "recordDeliveredAnswerReported" = "Её помощник сообщил ответ";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "Запустить снова";
 "recordStarted" = "%1$@ начал работу.";
 "recordStartedCrewmate" = "Помощник начал работу.";
+"recordStartedCrewmateNamed" = "Начал работу %1$@.";
 "recordStartedCrewmateOn" = "Помощник начал работу на модели %1$@.";
+"recordStartedCrewmateOnNamed" = "Начал работу %1$@ на модели %2$@.";
 "recordStartedOn" = "%2$@ начал работу на модели %1$@.";
 "recordStarting" = "Запускается";
 "recordStatusCardWaitLifted" = "Её карточка больше не ждёт события: %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "Не удалось сохранить изменения меток.";
 "recordTagsNone" = "Нет меток";
 "recordToldCrewmate" = "Вы сказали помощнику: %1$@";
+"recordToldCrewmateNamed" = "Ваше сообщение, кому: %1$@. %2$@";
 "recordToldCrewmateSomething" = "Вы что-то сказали помощнику.";
+"recordToldCrewmateSomethingNamed" = "Ваше сообщение, кому: %1$@.";
 "recordTryAgain" = "Попробовать снова";
 "recordUndated" = "Без даты · %1$@";
 "recordUnlinkedBlockedBy" = "больше не заблокирована задачей «%1$@»";

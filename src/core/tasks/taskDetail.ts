@@ -26,7 +26,14 @@ import { type ConcernedEventView, condenseActivity } from "./recordActivity";
 import { gateFacts, liveGate, liveGates } from "./taskHolds";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
-import { crewFilingOrigin, graphFor, type LiveFacts, tiersOf, viewOf } from "./taskView";
+import {
+  areaOfRecord,
+  crewFilingOrigin,
+  graphFor,
+  type LiveFacts,
+  tiersOf,
+  viewOf,
+} from "./taskView";
 
 /**
  * One record's detail as the task protocol reads it (`TaskProtocol.detail`,
@@ -259,6 +266,7 @@ export function taskDetailOf(
       cardTitle,
       concerned,
       keyOf,
+      area: areaOfRecord(tasks, record),
       actions: options.actions?.(record) ?? [],
     }),
     said: options.said?.(record) ?? null,

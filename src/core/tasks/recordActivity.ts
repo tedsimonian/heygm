@@ -5,6 +5,7 @@ import {
   checkSnapshotTally,
 } from "@shared/checkSnapshot";
 import { reportSummary } from "@shared/feed";
+import { helperNamePart } from "@shared/helperNames";
 import { formatNumber } from "@shared/i18n/format";
 import {
   englishOf,
@@ -35,6 +36,7 @@ import {
   type TaskEventView,
 } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf, THROUGH_THE_VOICE } from "@shared/through";
+import type { WorkArea } from "@shared/workAreas";
 import { commitSchema } from "@shared/workIdentity";
 import { HEYGM_COMMAND } from "../integrations/commandWords";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
@@ -122,6 +124,8 @@ export type ActivityContext = {
   concerned?: readonly ConcernedEventView[];
   /** Another task's key by its id, for the replacement a drop names. */
   keyOf?: (taskId: string) => string | undefined;
+  /** The area its work is in, for its helper's name; absent while it names none (`workAreaOfTask`). */
+  area?: WorkArea | undefined;
   /** What the task's crewmate did, oldest first (`CrewActions`). */
   actions?: readonly TaskActionLine[];
 };
@@ -187,7 +191,9 @@ export function condenseActivity(
     concerned = [],
     keyOf = () => undefined,
     actions = [],
+    area,
   } = context;
+  const helper = area && helperNamePart(area);
   const rows: ProducedRow[] = [];
   /** Folded lines waiting for the row they led to. */
   let pending: ProducedLine[] = [];
@@ -335,8 +341,12 @@ export function condenseActivity(
         showSaid(
           who === undefined
             ? model
-              ? said("recordStartedCrewmateOn", { model })
-              : said("recordStartedCrewmate")
+              ? helper
+                ? said("recordStartedCrewmateOnNamed", { helper, model })
+                : said("recordStartedCrewmateOn", { model })
+              : helper
+                ? said("recordStartedCrewmateNamed", { helper })
+                : said("recordStartedCrewmate")
             : model
               ? said("recordStartedOn", { who, model })
               : said("recordStarted", { who }),
@@ -345,8 +355,12 @@ export function condenseActivity(
       }
       case "steered": {
         const handoff = handoffSaid(data.handoff, data.outcome === "recorded-held");
-        const words = handoff ?? replyWords(event, cardTitle) ?? event.text;
-        if (waiting.has(event.id)) {
+        // A waiting line fills a blank with these words, and a fill holds only one
+        // level, so the helper's name, a message of its own, stays out of it.
+        const waits = waiting.has(event.id);
+        const words =
+          handoff ?? replyWords(event, cardTitle, waits ? undefined : helper) ?? event.text;
+        if (waits) {
           // A sized handoff already fills a blank with a message, and a fill holds only one level.
           const part =
             typeof words === "string" || saidPartSchema.safeParse(words).success
@@ -364,13 +378,18 @@ export function condenseActivity(
         const firstmate = event.actor === "firstmate";
         showSaid(
           named
-            ? said(firstmate ? "recordFirstmateReplied" : "recordCrewmateReplied", {
-                title: named,
-                words,
-              })
-            : said(firstmate ? "recordFirstmateRepliedUntitled" : "recordCrewmateRepliedUntitled", {
-                words,
-              }),
+            ? helper && !firstmate
+              ? said("recordCrewmateRepliedNamed", { helper, title: named, words })
+              : said(firstmate ? "recordFirstmateReplied" : "recordCrewmateReplied", {
+                  title: named,
+                  words,
+                })
+            : helper && !firstmate
+              ? said("recordCrewmateRepliedUntitledNamed", { helper, words })
+              : said(
+                  firstmate ? "recordFirstmateRepliedUntitled" : "recordCrewmateRepliedUntitled",
+                  { words },
+                ),
         );
         break;
       }
@@ -618,7 +637,8 @@ function isNews(event: TaskEventView): boolean {
 function replyWords(
   event: TaskEventView,
   cardTitle: (cardId: string) => string | undefined,
-): SaidPart | undefined {
+  helper: SaidPart | undefined,
+): Said | undefined {
   const span = event.data?.words;
   if (!span || typeof span !== "object") return undefined;
   const { from, to } = span as { from?: unknown; to?: unknown };
@@ -627,6 +647,10 @@ function replyWords(
   }
   const words = event.text.slice(from, to).trim();
   if (event.data?.via === CREWMATE_TAB_VIA) {
+    if (helper)
+      return words
+        ? said("recordToldCrewmateNamed", { helper, words })
+        : said("recordToldCrewmateSomethingNamed", { helper });
     return words
       ? saidPart("recordToldCrewmate", { words })
       : saidPart("recordToldCrewmateSomething");

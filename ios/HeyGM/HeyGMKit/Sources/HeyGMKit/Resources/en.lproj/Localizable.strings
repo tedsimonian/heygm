@@ -5489,7 +5489,9 @@
 "recordCreated" = "created \"%1$@\"";
 "recordCrewmateOnModel" = "%1$@ on %2$@";
 "recordCrewmateReplied" = "The helper replied under \"%1$@\": %2$@";
+"recordCrewmateRepliedNamed" = "The %1$@ replied under \"%2$@\": %3$@";
 "recordCrewmateRepliedUntitled" = "The helper replied under a card: %1$@";
+"recordCrewmateRepliedUntitledNamed" = "The %1$@ replied under a card: %2$@";
 "recordDeliveredAnswerCarriesOn" = "Its answer carries on in %1$@ \"%2$@\"";
 "recordDeliveredAnswerNone" = "Its helper reported no answer";
 "recordDeliveredAnswerReported" = "Its helper reported the answer";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "Start again";
 "recordStarted" = "%1$@ started.";
 "recordStartedCrewmate" = "A helper started.";
+"recordStartedCrewmateNamed" = "The %1$@ started.";
 "recordStartedCrewmateOn" = "A helper started on %1$@.";
+"recordStartedCrewmateOnNamed" = "The %1$@ started on %2$@.";
 "recordStartedOn" = "%2$@ started on %1$@.";
 "recordStarting" = "Starting";
 "recordStatusCardWaitLifted" = "Its card no longer waits for %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "Your change to the tags could not be saved.";
 "recordTagsNone" = "No tags";
 "recordToldCrewmate" = "You told the helper: %1$@";
+"recordToldCrewmateNamed" = "You told the %1$@: %2$@";
 "recordToldCrewmateSomething" = "You told the helper something.";
+"recordToldCrewmateSomethingNamed" = "You told the %1$@ something.";
 "recordTryAgain" = "Try again";
 "recordUndated" = "Undated · %1$@";
 "recordUnlinkedBlockedBy" = "no longer blocked by \"%1$@\"";

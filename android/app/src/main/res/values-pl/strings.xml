@@ -6680,7 +6680,9 @@
     <string name="recordCreated">Utworzono zadanie „%1$s”</string>
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Odpowiedź pomocnika na karcie „%1$s”: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">Na karcie „%2$s” odpowiada %1$s: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">Odpowiedź pomocnika na karcie: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">Na karcie odpowiada %1$s: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Jego odpowiedź jest kontynuowana w zadaniu %1$s „%2$s”</string>
     <string name="recordDeliveredAnswerNone">Jego pomocnik nie zgłosił odpowiedzi</string>
     <string name="recordDeliveredAnswerReported">Jego pomocnik zgłosił odpowiedź</string>
@@ -7372,7 +7374,9 @@
     <string name="recordStartAgain">Uruchom ponownie</string>
     <string name="recordStarted">%1$s rozpoczął pracę.</string>
     <string name="recordStartedCrewmate">Pomocnik rozpoczął pracę.</string>
+    <string name="recordStartedCrewmateNamed">Pracę zaczyna %1$s.</string>
     <string name="recordStartedCrewmateOn">Pomocnik rozpoczął pracę na modelu %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">Pracę zaczyna %1$s na modelu %2$s.</string>
     <string name="recordStartedOn">%2$s rozpoczął pracę na modelu %1$s.</string>
     <string name="recordStarting">Uruchamianie</string>
     <string name="recordStatusCardWaitLifted">Jego karta nie czeka już na zdarzenie: %1$s</string>
@@ -7393,7 +7397,9 @@
     <string name="recordTagsFailed">Nie udało się zapisać twojej zmiany etykiet.</string>
     <string name="recordTagsNone">Brak etykiet</string>
     <string name="recordToldCrewmate">Twoja wiadomość do pomocnika: %1$s</string>
+    <string name="recordToldCrewmateNamed">Twoja wiadomość, do kogo: %1$s. %2$s</string>
     <string name="recordToldCrewmateSomething">Twoja wiadomość do pomocnika.</string>
+    <string name="recordToldCrewmateSomethingNamed">Twoja wiadomość, do kogo: %1$s.</string>
     <string name="recordTryAgain">Spróbuj ponownie</string>
     <string name="recordUndated">Bez daty · %1$s</string>
     <string name="recordUnlinkedBlockedBy">nie jest już zablokowane przez zadanie „%1$s”</string>

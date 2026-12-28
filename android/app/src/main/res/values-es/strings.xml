@@ -6482,7 +6482,9 @@
     <string name="recordCreated">Tarea creada: «%1$s»</string>
     <string name="recordCrewmateOnModel">%1$s con %2$s</string>
     <string name="recordCrewmateReplied">El ayudante respondió en «%1$s»: %2$s</string>
+    <string name="recordCrewmateRepliedNamed">El %1$s respondió en «%2$s»: %3$s</string>
     <string name="recordCrewmateRepliedUntitled">El ayudante respondió en una tarjeta: %1$s</string>
+    <string name="recordCrewmateRepliedUntitledNamed">El %1$s respondió en una tarjeta: %2$s</string>
     <string name="recordDeliveredAnswerCarriesOn">Su respuesta continúa en %1$s «%2$s»</string>
     <string name="recordDeliveredAnswerNone">Su ayudante no informó ninguna respuesta</string>
     <string name="recordDeliveredAnswerReported">Su ayudante informó la respuesta</string>
@@ -7144,7 +7146,9 @@
     <string name="recordStartAgain">Volver a iniciar</string>
     <string name="recordStarted">%1$s empezó.</string>
     <string name="recordStartedCrewmate">Un ayudante empezó.</string>
+    <string name="recordStartedCrewmateNamed">El %1$s empezó.</string>
     <string name="recordStartedCrewmateOn">Un ayudante empezó con %1$s.</string>
+    <string name="recordStartedCrewmateOnNamed">El %1$s empezó con %2$s.</string>
     <string name="recordStartedOn">%2$s empezó con %1$s.</string>
     <string name="recordStarting">Iniciando</string>
     <string name="recordStatusCardWaitLifted">Su tarjeta ya no espera %1$s</string>
@@ -7165,7 +7169,9 @@
     <string name="recordTagsFailed">No se pudo guardar tu cambio en las etiquetas.</string>
     <string name="recordTagsNone">Sin etiquetas</string>
     <string name="recordToldCrewmate">Le dijiste al ayudante: %1$s</string>
+    <string name="recordToldCrewmateNamed">Le dijiste al %1$s: %2$s</string>
     <string name="recordToldCrewmateSomething">Le dijiste algo al ayudante.</string>
+    <string name="recordToldCrewmateSomethingNamed">Le dijiste algo al %1$s.</string>
     <string name="recordTryAgain">Volver a intentar</string>
     <string name="recordUndated">Sin fecha · %1$s</string>
     <string name="recordUnlinkedBlockedBy">ya no está bloqueada por «%1$s»</string>

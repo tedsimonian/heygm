@@ -169800,6 +169800,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The helper replied under "${title}": ${words2}`;
   }
+  function recordCrewmateRepliedNamed(input2) {
+    const helper = input2.helper;
+    const title = input2.title;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ ${helper} في «${title}»: ${words2}`;
+      case "cs":
+        return `Pod kartou „${title}“ odpověděl ${helper}: ${words2}`;
+      case "de":
+        return `Der ${helper} hat unter „${title}“ geantwortet: ${words2}`;
+      case "es":
+        return `El ${helper} respondió en «${title}»: ${words2}`;
+      case "fr":
+        return `Le ${helper} a répondu sous « ${title} » : ${words2}`;
+      case "ja":
+        return `${helper}が「${title}」で返信しました：${words2}`;
+      case "ko":
+        return `"${title}"에 달린 ${helper}의 답장: ${words2}`;
+      case "pl":
+        return `Na karcie „${title}” odpowiada ${helper}: ${words2}`;
+      case "pt-BR":
+        return `O ${helper} respondeu em “${title}”: ${words2}`;
+      case "ru":
+        return `В карточке «${title}» ответил ${helper}: ${words2}`;
+      case "vi":
+        return `Trên “${title}”, ${helper} đã trả lời: ${words2}`;
+      case "zh-Hans":
+        return `${helper}在“${title}”下回复：${words2}`;
+      case "zh-Hant":
+        return `${helper}在「${title}」下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé ${helper} ŕéþļîéð ûñðéŕ "${title}": ${words2} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ replied under "‬${title}‮": ‬${words2}`;
+    }
+    return `The ${helper} replied under "${title}": ${words2}`;
+  }
   function recordCrewmateRepliedUntitled(input2) {
     const words2 = input2.words;
     switch (currentLanguage()) {
@@ -169835,6 +169873,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The helper replied under a card: ‬${words2}`;
     }
     return `The helper replied under a card: ${words2}`;
+  }
+  function recordCrewmateRepliedUntitledNamed(input2) {
+    const helper = input2.helper;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ردّ ${helper} في بطاقة: ${words2}`;
+      case "cs":
+        return `Pod kartou odpověděl ${helper}: ${words2}`;
+      case "de":
+        return `Der ${helper} hat unter einer Karte geantwortet: ${words2}`;
+      case "es":
+        return `El ${helper} respondió en una tarjeta: ${words2}`;
+      case "fr":
+        return `Le ${helper} a répondu sous une carte : ${words2}`;
+      case "ja":
+        return `${helper}がカードで返信しました：${words2}`;
+      case "ko":
+        return `카드에 달린 ${helper}의 답장: ${words2}`;
+      case "pl":
+        return `Na karcie odpowiada ${helper}: ${words2}`;
+      case "pt-BR":
+        return `O ${helper} respondeu em um cartão: ${words2}`;
+      case "ru":
+        return `В карточке ответил ${helper}: ${words2}`;
+      case "vi":
+        return `Trên một thẻ, ${helper} đã trả lời: ${words2}`;
+      case "zh-Hans":
+        return `${helper}在一张卡片下回复：${words2}`;
+      case "zh-Hant":
+        return `${helper}在一張卡片下回覆：${words2}`;
+      case "en-XA":
+        return `[Ţĥé ${helper} ŕéþļîéð ûñðéŕ á çáŕð: ${words2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ replied under a card: ‬${words2}`;
+    }
+    return `The ${helper} replied under a card: ${words2}`;
   }
   function recordDeliveredAnswerCarriesOn(input2) {
     const key = input2.key;
@@ -192192,6 +192267,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A helper started.`;
   }
+  function recordStartedCrewmateNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ ${helper}.`;
+      case "cs":
+        return `Začal pracovat ${helper}.`;
+      case "de":
+        return `Der ${helper} hat gestartet.`;
+      case "es":
+        return `El ${helper} empezó.`;
+      case "fr":
+        return `Le ${helper} a démarré.`;
+      case "ja":
+        return `${helper}が開始しました。`;
+      case "ko":
+        return `${helper} 시작했어요.`;
+      case "pl":
+        return `Pracę zaczyna ${helper}.`;
+      case "pt-BR":
+        return `O ${helper} começou.`;
+      case "ru":
+        return `Начал работу ${helper}.`;
+      case "vi":
+        return `Đã bắt đầu: ${helper}.`;
+      case "zh-Hans":
+        return `${helper}已开始。`;
+      case "zh-Hant":
+        return `${helper}已開始。`;
+      case "en-XA":
+        return `[Ţĥé ${helper} šţáŕţéð. ~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ started.‬`;
+    }
+    return `The ${helper} started.`;
+  }
   function recordStartedCrewmateOn(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -192227,6 +192338,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A helper started on ‬${model}‮.‬`;
     }
     return `A helper started on ${model}.`;
+  }
+  function recordStartedCrewmateOnNamed(input2) {
+    const helper = input2.helper;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ ${helper} باستخدام ${model}.`;
+      case "cs":
+        return `Začal pracovat ${helper} na modelu ${model}.`;
+      case "de":
+        return `Der ${helper} hat mit ${model} gestartet.`;
+      case "es":
+        return `El ${helper} empezó con ${model}.`;
+      case "fr":
+        return `Le ${helper} a démarré avec ${model}.`;
+      case "ja":
+        return `${helper}が ${model} で開始しました。`;
+      case "ko":
+        return `${helper} 시작했어요. 모델: ${model}`;
+      case "pl":
+        return `Pracę zaczyna ${helper} na modelu ${model}.`;
+      case "pt-BR":
+        return `O ${helper} começou com ${model}.`;
+      case "ru":
+        return `Начал работу ${helper} на модели ${model}.`;
+      case "vi":
+        return `Đã bắt đầu trên ${model}: ${helper}.`;
+      case "zh-Hans":
+        return `${helper}已使用 ${model} 开始。`;
+      case "zh-Hant":
+        return `${helper}已使用 ${model} 開始。`;
+      case "en-XA":
+        return `[Ţĥé ${helper} šţáŕţéð öñ ${model}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${helper}‮ started on ‬${model}‮.‬`;
+    }
+    return `The ${helper} started on ${model}.`;
   }
   function recordStartedOn(input2) {
     const model = input2.model;
@@ -192939,6 +193087,43 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You told the helper: ${words2}`;
   }
+  function recordToldCrewmateNamed(input2) {
+    const helper = input2.helper;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت إلى ${helper}: ${words2}`;
+      case "cs":
+        return `Vaše zpráva, komu: ${helper}. ${words2}`;
+      case "de":
+        return `Du hast dem ${helper} gesagt: ${words2}`;
+      case "es":
+        return `Le dijiste al ${helper}: ${words2}`;
+      case "fr":
+        return `Vous avez dit au ${helper} : ${words2}`;
+      case "ja":
+        return `${helper}に伝えました：${words2}`;
+      case "ko":
+        return `${helper}에게 말했어요: ${words2}`;
+      case "pl":
+        return `Twoja wiadomość, do kogo: ${helper}. ${words2}`;
+      case "pt-BR":
+        return `Você disse ao ${helper}: ${words2}`;
+      case "ru":
+        return `Ваше сообщение, кому: ${helper}. ${words2}`;
+      case "vi":
+        return `Bạn đã nói với ${helper}: ${words2}`;
+      case "zh-Hans":
+        return `你告诉${helper}：${words2}`;
+      case "zh-Hant":
+        return `你告訴${helper}：${words2}`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé ${helper}: ${words2} ~~~~~]`;
+      case "ar-XB":
+        return `‮You told the ‬${helper}‮: ‬${words2}`;
+    }
+    return `You told the ${helper}: ${words2}`;
+  }
   function recordToldCrewmateSomething() {
     switch (currentLanguage()) {
       case "ar":
@@ -192973,6 +193158,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You told the helper something.‬`;
     }
     return `You told the helper something.`;
+  }
+  function recordToldCrewmateSomethingNamed(input2) {
+    const helper = input2.helper;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قلت شيئًا إلى ${helper}.`;
+      case "cs":
+        return `Vaše zpráva, komu: ${helper}.`;
+      case "de":
+        return `Du hast dem ${helper} etwas gesagt.`;
+      case "es":
+        return `Le dijiste algo al ${helper}.`;
+      case "fr":
+        return `Vous avez dit quelque chose au ${helper}.`;
+      case "ja":
+        return `${helper}に何かを伝えました。`;
+      case "ko":
+        return `${helper}에게 무언가를 말했어요.`;
+      case "pl":
+        return `Twoja wiadomość, do kogo: ${helper}.`;
+      case "pt-BR":
+        return `Você disse algo ao ${helper}.`;
+      case "ru":
+        return `Ваше сообщение, кому: ${helper}.`;
+      case "vi":
+        return `Bạn đã nói gì đó với ${helper}.`;
+      case "zh-Hans":
+        return `你对${helper}说了些什么。`;
+      case "zh-Hant":
+        return `你對${helper}說了些什麼。`;
+      case "en-XA":
+        return `[Ýöû ţöļð ţĥé ${helper} šöɱéţĥîñĝ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You told the ‬${helper}‮ something.‬`;
+    }
+    return `You told the ${helper} something.`;
   }
   function recordTryAgain() {
     switch (currentLanguage()) {
@@ -390154,7 +390375,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCreated,
     recordCrewmateOnModel,
     recordCrewmateReplied,
+    recordCrewmateRepliedNamed,
     recordCrewmateRepliedUntitled,
+    recordCrewmateRepliedUntitledNamed,
     recordDeliveredAnswerCarriesOn,
     recordDeliveredAnswerNone,
     recordDeliveredAnswerReported,
@@ -390696,7 +390919,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordStartAgain,
     recordStarted,
     recordStartedCrewmate,
+    recordStartedCrewmateNamed,
     recordStartedCrewmateOn,
+    recordStartedCrewmateOnNamed,
     recordStartedOn,
     recordStarting,
     recordStatusCardWaitLifted,
@@ -390717,7 +390942,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordTagsFailed,
     recordTagsNone,
     recordToldCrewmate,
+    recordToldCrewmateNamed,
     recordToldCrewmateSomething,
+    recordToldCrewmateSomethingNamed,
     recordTryAgain,
     recordUndated,
     recordUnlinkedBlockedBy,
@@ -400071,7 +400298,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCreated": ["title"],
     "recordCrewmateOnModel": ["crewmate", "model"],
     "recordCrewmateReplied": ["title", "words"],
+    "recordCrewmateRepliedNamed": ["helper", "title", "words"],
     "recordCrewmateRepliedUntitled": ["words"],
+    "recordCrewmateRepliedUntitledNamed": ["helper", "words"],
     "recordDeliveredAnswerCarriesOn": ["key", "title"],
     "recordDeliveredAnswerNone": [],
     "recordDeliveredAnswerReported": [],
@@ -400613,7 +400842,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordStartAgain": [],
     "recordStarted": ["who"],
     "recordStartedCrewmate": [],
+    "recordStartedCrewmateNamed": ["helper"],
     "recordStartedCrewmateOn": ["model"],
+    "recordStartedCrewmateOnNamed": ["helper", "model"],
     "recordStartedOn": ["model", "who"],
     "recordStarting": [],
     "recordStatusCardWaitLifted": ["event"],
@@ -400634,7 +400865,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordTagsFailed": [],
     "recordTagsNone": [],
     "recordToldCrewmate": ["words"],
+    "recordToldCrewmateNamed": ["helper", "words"],
     "recordToldCrewmateSomething": [],
+    "recordToldCrewmateSomethingNamed": ["helper"],
     "recordTryAgain": [],
     "recordUndated": ["summary"],
     "recordUnlinkedBlockedBy": ["title"],

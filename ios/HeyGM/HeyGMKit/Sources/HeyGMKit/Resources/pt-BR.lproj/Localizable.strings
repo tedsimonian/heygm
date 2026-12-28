@@ -5489,7 +5489,9 @@
 "recordCreated" = "Tarefa criada: “%1$@”";
 "recordCrewmateOnModel" = "%1$@ com %2$@";
 "recordCrewmateReplied" = "O ajudante respondeu em “%1$@”: %2$@";
+"recordCrewmateRepliedNamed" = "O %1$@ respondeu em “%2$@”: %3$@";
 "recordCrewmateRepliedUntitled" = "O ajudante respondeu em um cartão: %1$@";
+"recordCrewmateRepliedUntitledNamed" = "O %1$@ respondeu em um cartão: %2$@";
 "recordDeliveredAnswerCarriesOn" = "A resposta dela continua em %1$@ “%2$@”";
 "recordDeliveredAnswerNone" = "O ajudante dela não relatou nenhuma resposta";
 "recordDeliveredAnswerReported" = "O ajudante dela relatou a resposta";
@@ -6001,7 +6003,9 @@
 "recordStartAgain" = "Iniciar de novo";
 "recordStarted" = "%1$@ começou.";
 "recordStartedCrewmate" = "Um ajudante começou.";
+"recordStartedCrewmateNamed" = "O %1$@ começou.";
 "recordStartedCrewmateOn" = "Um ajudante começou com %1$@.";
+"recordStartedCrewmateOnNamed" = "O %1$@ começou com %2$@.";
 "recordStartedOn" = "%2$@ começou com %1$@.";
 "recordStarting" = "Iniciando";
 "recordStatusCardWaitLifted" = "O cartão dela não aguarda mais %1$@";
@@ -6022,7 +6026,9 @@
 "recordTagsFailed" = "Não foi possível salvar sua mudança nas etiquetas.";
 "recordTagsNone" = "Sem etiquetas";
 "recordToldCrewmate" = "Você disse ao ajudante: %1$@";
+"recordToldCrewmateNamed" = "Você disse ao %1$@: %2$@";
 "recordToldCrewmateSomething" = "Você disse algo ao ajudante.";
+"recordToldCrewmateSomethingNamed" = "Você disse algo ao %1$@.";
 "recordTryAgain" = "Tentar de novo";
 "recordUndated" = "Sem data · %1$@";
 "recordUnlinkedBlockedBy" = "não está mais bloqueada por “%1$@”";
