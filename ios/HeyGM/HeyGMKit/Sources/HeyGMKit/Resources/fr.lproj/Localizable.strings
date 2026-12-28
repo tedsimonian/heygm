@@ -3933,7 +3933,7 @@
 "mergeButtonNotNow" = "Pas maintenant";
 "mergeButtonOnceApproved" = "Fusionner une fois approuvée";
 "mergeButtonPullRequest" = "Fusionner la demande de tirage";
-"mergeButtonReviewCarefully" = "Revoir minutieusement";
+"mergeButtonReviewCarefully" = "Revoir d’abord";
 "mergeButtonSendForReview" = "Envoyer en revue";
 "mergeButtonSkippingRules" = "Fusionner en ignorant les règles";
 "mergeButtonWhenChecksPass" = "Fusionner une fois les vérifications réussies";
@@ -3977,6 +3977,7 @@
 "mergeRecheckUnsure" = "%1$@, et à la relecture de cette version, le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion";
 "mergeRecheckWords" = "vos mots sur la tâche ont changé";
 "mergeRefusedCommitted" = "Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte l’affiche.";
+"mergeRefusedCostLimit" = "Le travail sur cette tâche s’est arrêté en cours de route à sa limite de coût, donc je n’ai pas fusionné. Répondez à la carte sur la limite, laissez le travail se terminer, puis fusionnez.";
 "mergeRefusedEarlier" = "Une version antérieure d’HeyGM a affiché cette carte, donc je n’ai pas fusionné. Fusionner revient quand la carte est affichée à nouveau.";
 "mergeRefusedUnpushed" = "La branche de cette tâche a des commits plus récents qui n’ont pas été poussés, donc je n’ai pas fusionné. L’assistant doit les pousser et afficher à nouveau la carte.";
 "mergeRepairValidationEarlier" = "Preuve antérieure : %1$@";
@@ -5892,6 +5893,8 @@
 "recordNoteCrewWhyTaskCancelled" = "la tâche a été annulée entre-temps";
 "recordNoteCrewWhyTaskFailed" = "la tâche a échoué entre-temps";
 "recordNoteCrewWhyTaskGone" = "la tâche n’existe plus";
+"recordNoteHighRiskReviewStarted" = "risque élevé : l’application a lancé la revue %2$@ de la version %1$@ avant de vous demander de fusionner";
+"recordNoteHighRiskReviewUndone" = "risque élevé, mais l’application n’a pas pu lancer sa revue : %1$@";
 "recordNoteHostBrowserControlReturned" = "vous avez rendu le contrôle de son navigateur";
 "recordNoteHostBrowserControlTaken" = "vous avez pris le contrôle de son navigateur";
 "recordNoteHostBrowserDownloaded" = "son navigateur a téléchargé %1$@ depuis %2$@";
@@ -6266,7 +6269,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Affichez d’abord une page de navigateur dont vous avez le contrôle";
 "refuseShowABrowserWithControlAvailableFirst" = "Affichez d’abord un navigateur dont le contrôle est disponible";
 "refuseShowACardBesideABrowserPageFirst" = "Affichez d’abord une carte à côté d’une page de navigateur";
-"refuseShowACardWithAModelMenu" = "Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion";
+"refuseShowACardWithAModelMenu" = "Affichez d’abord Critiquer sur une carte de plan ou Revoir d’abord sur une carte de fusion";
 "refuseShowAStartedTaskThatCanMove" = "Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle";
 "refuseShowAStartedTasksRecordFirst" = "Affichez d’abord la fiche d’une tâche démarrée";
@@ -6459,9 +6462,9 @@
 "resetScreenKept" = "Rien n’a été réinitialisé.";
 "restartNotCarriedOn" = "N’a pas repris après la réouverture de l’app. %1$@";
 "riskBehavior" = "Comportement";
-"riskBehaviorHigh" = "change ce qui se passe par défaut";
+"riskBehaviorHigh" = "retire quelque chose, ou modifie ce que personne n’a demandé de modifier";
 "riskBehaviorLow" = "aucun, ou un défaut corrigé";
-"riskBehaviorMedium" = "ajoute quelque chose qu’on choisit d’activer";
+"riskBehaviorMedium" = "ajoute ou modifie quelque chose, comme demandé";
 "riskBlast" = "Étendue des effets";
 "riskBlastHigh" = "large : code partagé ou nombreuses zones";
 "riskBlastLow" = "restreinte : une seule zone";
@@ -6486,7 +6489,7 @@
 "riskSensitivityLow" = "aucune";
 "riskSensitivityMedium" = "données ou réglages enregistrés";
 "riskUndo" = "Annulation";
-"riskUndoHigh" = "difficile : données réécrites, publiées ou envoyées à l’extérieur";
+"riskUndoHigh" = "difficile : données supprimées ou réécrites, publiées ou envoyées à l’extérieur";
 "riskUndoLow" = "un retour en arrière suffit";
 "riskUndoMedium" = "demande une étape : données ou réglages enregistrés déplacés";
 "secretsAllowAlways" = "Toujours autoriser";

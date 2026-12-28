@@ -182,12 +182,16 @@ Nó có ba mức:
 
 Mỗi dự án có Độ kỹ lưỡng riêng, trong Cài đặt → Dự án.
 Với một tác vụ, hãy nói cần cẩn thận đến đâu khi bạn yêu cầu, chẳng hạn “hãy cẩn thận với việc này”.
-Trên thẻ gộp, **Rà soát kỹ** nâng tác vụ đó lên Cẩn thận.
+Trên thẻ gộp, **Rà soát trước** nâng tác vụ đó lên Cẩn thận.
+
+Khi thủy thủ chấm cao bất kỳ phần nào của thay đổi trên hình vẽ rủi ro, ứng dụng tự nâng tác vụ lên Cẩn thận.
+Một lượt rà soát độc lập đọc thay đổi, và thẻ gộp đến với bạn sau khi thay đổi đạt.
+Để bỏ qua lượt rà soát đó, hãy đặt Độ kỹ lưỡng của tác vụ đó thành Mặc định hoặc Nhanh.
 
 Một [chỉ dẫn cố định](/vi/knowledge/) có thể đặt Độ kỹ lưỡng dựa trên hình vẽ rủi ro trên thẻ gộp, chẳng hạn “thay đổi bị chấm cao ở Độ nhạy cảm thì được rà soát kỹ” hoặc “thay đổi được chấm thấp ở mọi khía cạnh có thể chạy ở mức Mặc định”.
 Thủy thủ đối chiếu điểm của chính mình với các chỉ dẫn của bạn trước khi công bố, và thuyền phó của bạn đổi Độ kỹ lưỡng của tác vụ đó, nêu tên chỉ dẫn.
 Một chỉ dẫn hạ Độ kỹ lưỡng không bao giờ hạ nó ở tác vụ mà chính bạn đã yêu cầu mức đó hoặc một chỉ dẫn khác đã đặt.
-Một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp, và khi không có chỉ dẫn như vậy thì hình vẽ không thay đổi gì.
+Một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp, và khi không có chỉ dẫn như vậy thì chỉ điểm cao mới thay đổi điều gì đó: nó bắt đầu lượt rà soát nêu trên.
 
 ### Khi nào một lượt rà soát mới chạy {#when-a-new-review-runs}
 

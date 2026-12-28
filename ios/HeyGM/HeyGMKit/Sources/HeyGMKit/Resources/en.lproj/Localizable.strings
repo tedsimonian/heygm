@@ -3933,7 +3933,7 @@
 "mergeButtonNotNow" = "Not now";
 "mergeButtonOnceApproved" = "Merge once approved";
 "mergeButtonPullRequest" = "Merge the pull request";
-"mergeButtonReviewCarefully" = "Review carefully";
+"mergeButtonReviewCarefully" = "Review first";
 "mergeButtonSendForReview" = "Send for review";
 "mergeButtonSkippingRules" = "Merge, skipping the rules";
 "mergeButtonWhenChecksPass" = "Merge when checks pass";
@@ -3977,6 +3977,7 @@
 "mergeRecheckUnsure" = "%1$@, and read again at this version, the decision model could not tell whether a direction covers this merge";
 "mergeRecheckWords" = "your words on the task changed";
 "mergeRefusedCommitted" = "A newer commit was made on this task's branch after this card went up, so I did not merge. Merge returns when the card shows it.";
+"mergeRefusedCostLimit" = "Work on this task stopped part way at its cost limit, so I did not merge. Answer the card about the limit, let the work finish, then merge.";
 "mergeRefusedEarlier" = "An earlier version of HeyGM showed this card, so I did not merge. Merge returns when the card is shown again.";
 "mergeRefusedUnpushed" = "This task's branch has newer commits that were not pushed, so I did not merge. The helper must push them and show the card again.";
 "mergeRepairValidationEarlier" = "Earlier proof: %1$@";
@@ -5892,6 +5893,8 @@
 "recordNoteCrewWhyTaskCancelled" = "the task cancelled first";
 "recordNoteCrewWhyTaskFailed" = "the task failed first";
 "recordNoteCrewWhyTaskGone" = "the task is gone";
+"recordNoteHighRiskReviewStarted" = "rated high risk, so the app started review %2$@ of version %1$@ before asking you to merge";
+"recordNoteHighRiskReviewUndone" = "rated high risk, but the app could not start its review: %1$@";
 "recordNoteHostBrowserControlReturned" = "you returned control of its browser";
 "recordNoteHostBrowserControlTaken" = "you took control of its browser";
 "recordNoteHostBrowserDownloaded" = "its browser downloaded %1$@ from %2$@";
@@ -6266,7 +6269,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Show a browser page you have control of first";
 "refuseShowABrowserWithControlAvailableFirst" = "Show a browser with control available first";
 "refuseShowACardBesideABrowserPageFirst" = "Show a card beside a browser page first";
-"refuseShowACardWithAModelMenu" = "Show a plan card's Critique or a merge card's Review carefully first";
+"refuseShowACardWithAModelMenu" = "Show a plan card's Critique or a merge card's Review first button first";
 "refuseShowAStartedTaskThatCanMove" = "Show a started task that can move to another computer first";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Show the Info of a started task that can switch its model first";
 "refuseShowAStartedTasksRecordFirst" = "Show a started task's record first";
@@ -6459,9 +6462,9 @@
 "resetScreenKept" = "Nothing was reset.";
 "restartNotCarriedOn" = "Has not carried on after the app reopened. %1$@";
 "riskBehavior" = "Behavior";
-"riskBehaviorHigh" = "changes what happens by default";
+"riskBehaviorHigh" = "takes something away, or changes what nobody asked to change";
 "riskBehaviorLow" = "nothing, or a defect corrected";
-"riskBehaviorMedium" = "adds something a person opts into";
+"riskBehaviorMedium" = "adds or changes something, as asked";
 "riskBlast" = "Blast radius";
 "riskBlastHigh" = "wide: shared code or many areas";
 "riskBlastLow" = "narrow: one area";
@@ -6486,7 +6489,7 @@
 "riskSensitivityLow" = "none";
 "riskSensitivityMedium" = "saved data or settings";
 "riskUndo" = "Undo";
-"riskUndoHigh" = "hard: data rewritten, released or sent outside";
+"riskUndoHigh" = "hard: data deleted or rewritten, released or sent outside";
 "riskUndoLow" = "revert and done";
 "riskUndoMedium" = "needs a step: saved data or settings moved";
 "secretsAllowAlways" = "Always allow";

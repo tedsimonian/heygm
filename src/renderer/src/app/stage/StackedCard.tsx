@@ -59,7 +59,7 @@ import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThr
 import { useCardReadingPlace } from "../../cards/cardReadingPlace";
 import { useCardTask } from "../../cards/cardTask";
 import {
-  choiceOrder,
+  choicePlaces,
   FOOTER_GROUP_ROW,
   footerGroups,
   footerVariant,
@@ -276,10 +276,7 @@ export function StackedCard({
   ];
   // ⌘1 is the default wherever it sits; the rest count leftward from the
   // right edge (docs/keyboard.md).
-  const choiceIndex = useMemo(
-    () => new Map(choiceOrder(card.actions).map((action, at) => [action.id, at])),
-    [card.actions],
-  );
+  const choiceIndex = useMemo(() => choicePlaces(card.actions), [card.actions]);
   const messages = useShellStore((s) => s.threads[card.id]) ?? [];
   const answers = useShellStore((s) => s.cardAnswers[card.id]);
   // A file, picture or queued note in the field goes with whichever button is pressed
@@ -464,7 +461,7 @@ export function StackedCard({
   }, [discard, discardOffer]);
   const admin = active && !bare && isView(thisMac) && thisMac.adminSteps;
   const terminal = admin && terminalSource(card);
-  // Review carefully on someone else's pull request whose author's own
+  // Review first on someone else's pull request whose author's own
   // HeyGM record already covers this version asks first (INF-16705),
   // the same way Discard does: its press shows the question in the footer.
   const [carefulOffer, askCareful] = useState<string | null>(null);
@@ -678,7 +675,7 @@ export function StackedCard({
               <LinkButtonVotes cardId={card.id} actionId={action.id} />
             </Button>
           );
-          // Critique and Review carefully carry their model menu where the
+          // Critique and Review first carry their model menu where the
           // first mate's computer offers it (docs/delivery-rigor.md,
           // "Choosing the model that reviews").
           if (hasModelMenu(action) && homeTakesReviewModels(thisMac))

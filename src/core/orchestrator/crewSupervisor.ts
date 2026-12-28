@@ -783,6 +783,7 @@ export class CrewSupervisor {
       isPersonalTask: (taskId) => this.facts.isPersonalTask(taskId),
       worksInPlace: (taskId) => this.facts.worksInPlace(taskId),
       mergeModeFor: (taskId) => this.cardActions.merges.mergeModeFor(taskId),
+      reviewFirst: (taskId, risks) => this.cardActions.merges.reviewFirst(taskId, risks),
       machineOf: (taskId) => this.facts.machineOf(taskId),
       validationHead: (record) => this.reportIntake.validationHead(record),
       keepOffer: (taskId, offers, offer) => this.keepOffer(taskId, offers, offer),

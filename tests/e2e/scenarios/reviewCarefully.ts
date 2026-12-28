@@ -7,7 +7,7 @@ import {
   MOCK_STANDARD_MERGE_ONLY_ACTIONS,
   MOCK_STANDARD_REPORT,
 } from "../crewCards";
-import { REVIEW_CAREFULLY_MARKER, type Scenario } from "../mockProvider";
+import { MOCK_RISK, REVIEW_CAREFULLY_MARKER, type Scenario } from "../mockProvider";
 import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 import { liveReviewAnswer, MOCK_REVIEWED_CHANGE, REVIEW_BRIEF_MARKER } from "./reviewedTier";
 
@@ -18,10 +18,10 @@ import { liveReviewAnswer, MOCK_REVIEWED_CHANGE, REVIEW_BRIEF_MARKER } from "./r
 export { REVIEW_CAREFULLY_WORDS };
 
 /**
- * Review carefully (INF-562, review-carefully e2e). Briefed with
+ * Review first (INF-562, review-carefully e2e). Briefed with
  * `REVIEW_CAREFULLY_MARKER` on a direct-pr repository at Default care, the
  * mock crewmate saves its change and emits its completion card. The
- * captain's Review carefully reaches it as a choice, and it reports without
+ * captain's Review first reaches it as a choice, and it reports without
  * pushing. The app starts the review of the version the card offered
  * (INF-1875); the mock reviewer passes a brief that names the card the
  * captain read; told the review passed, the crewmate emits its completion
@@ -31,7 +31,9 @@ export { REVIEW_CAREFULLY_WORDS };
 
 export const MOCK_CAREFUL_CARD_TITLE = "The meter reads on time, ready to merge";
 export const MOCK_CAREFUL_REVIEWED_CARD_TITLE = "The meter reads on time, reviewed";
-/** The careful builder's report after Review carefully: committed, nothing pushed. */
+/** In a brief beside the marker above: the builder rates its change high on Undo. */
+export const HIGH_RISK_MARKER = "risky undo";
+/** The careful builder's report after Review first: committed, nothing pushed. */
 export const MOCK_CAREFUL_BUILDER_REPORT =
   "Intent: the meter reads on the first paint. What changed: nothing since the merge card; the work is committed and nothing was pushed. Verified: pnpm test on the final commit; the pull request's checks passed at its version. Risk: low. Not done: the review.";
 
@@ -42,7 +44,7 @@ export const reviewCarefully: Scenario =
     // INF-125 / INF-562: the merge-card review uses the same assigned,
     // typed no-surface judgment as the lifecycle review.
     if (body.includes(REVIEW_BRIEF_MARKER)) {
-      return body.includes(MOCK_CAREFUL_CARD_TITLE)
+      return body.includes(MOCK_CAREFUL_CARD_TITLE) || body.includes(HIGH_RISK_MARKER)
         ? liveReviewAnswer(body, hasToolResults)
         : undefined;
     }
@@ -54,6 +56,9 @@ export const reviewCarefully: Scenario =
           title,
           body: MOCK_STANDARD_DRAWN_BODY,
           actions: MOCK_STANDARD_MERGE_ONLY_ACTIONS,
+          ...(body.includes(HIGH_RISK_MARKER)
+            ? { risk: { ...MOCK_RISK, undo: { level: "high", why: "Old readings are rewritten" } } }
+            : {}),
         },
       },
       { name: "report", args: { text: MOCK_STANDARD_REPORT } },
@@ -75,7 +80,9 @@ export const reviewCarefully: Scenario =
         calls: [
           {
             name: "bash",
-            args: { command: `git commit --allow-empty -m "${MOCK_REVIEWED_CHANGE.title}"` },
+            args: {
+              command: `git commit --allow-empty -m "${MOCK_REVIEWED_CHANGE.title}" && echo "head $(git rev-parse HEAD)"`,
+            },
           },
         ],
       };

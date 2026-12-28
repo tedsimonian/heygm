@@ -3933,7 +3933,7 @@
 "mergeButtonNotNow" = "Agora não";
 "mergeButtonOnceApproved" = "Mesclar quando for aprovada";
 "mergeButtonPullRequest" = "Mesclar a solicitação de pull";
-"mergeButtonReviewCarefully" = "Revisar com cuidado";
+"mergeButtonReviewCarefully" = "Revisar primeiro";
 "mergeButtonSendForReview" = "Enviar para revisão";
 "mergeButtonSkippingRules" = "Mesclar ignorando as regras";
 "mergeButtonWhenChecksPass" = "Mesclar quando as verificações passarem";
@@ -3977,6 +3977,7 @@
 "mergeRecheckUnsure" = "%1$@, e ao relê-las nesta versão, o modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem";
 "mergeRecheckWords" = "suas palavras sobre a tarefa mudaram";
 "mergeRefusedCommitted" = "Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu, então não mesclei. Mesclar volta quando o cartão mostrar esse commit.";
+"mergeRefusedCostLimit" = "O trabalho desta tarefa parou no meio ao atingir o limite de custo, então não mesclei. Responda ao cartão sobre o limite, deixe o trabalho terminar e depois mescle.";
 "mergeRefusedEarlier" = "Uma versão anterior do HeyGM mostrou este cartão, então não mesclei. Mesclar volta quando o cartão for mostrado de novo.";
 "mergeRefusedUnpushed" = "O branch desta tarefa tem commits mais recentes que não receberam push, então não mesclei. O ajudante precisa fazer push deles e mostrar o cartão de novo.";
 "mergeRepairValidationEarlier" = "Prova anterior: %1$@";
@@ -5892,6 +5893,8 @@
 "recordNoteCrewWhyTaskCancelled" = "a tarefa foi cancelada antes";
 "recordNoteCrewWhyTaskFailed" = "a tarefa falhou antes";
 "recordNoteCrewWhyTaskGone" = "a tarefa não existe mais";
+"recordNoteHighRiskReviewStarted" = "risco alto, então o app iniciou a revisão %2$@ da versão %1$@ antes de pedir que você faça o merge";
+"recordNoteHighRiskReviewUndone" = "risco alto, mas o app não conseguiu iniciar a revisão: %1$@";
 "recordNoteHostBrowserControlReturned" = "você devolveu o controle do navegador dela";
 "recordNoteHostBrowserControlTaken" = "você assumiu o controle do navegador dela";
 "recordNoteHostBrowserDownloaded" = "o navegador dela baixou %1$@ de %2$@";
@@ -6266,7 +6269,7 @@
 "refuseShowABrowserPageYouControlFirst" = "Mostre primeiro uma página do navegador que você controla";
 "refuseShowABrowserWithControlAvailableFirst" = "Mostre primeiro um navegador com controle disponível";
 "refuseShowACardBesideABrowserPageFirst" = "Mostre primeiro um cartão ao lado de uma página do navegador";
-"refuseShowACardWithAModelMenu" = "Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge";
+"refuseShowACardWithAModelMenu" = "Mostre primeiro Criticar em um cartão de plano ou Revisar primeiro em um cartão de merge";
 "refuseShowAStartedTaskThatCanMove" = "Mostre primeiro uma tarefa iniciada que possa ir para outro computador";
 "refuseShowAStartedTaskThatCanSwitchModel" = "Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Mostre primeiro o registro de uma tarefa iniciada";
@@ -6459,9 +6462,9 @@
 "resetScreenKept" = "Nada foi redefinido.";
 "restartNotCarriedOn" = "Não continuou depois que o app foi reaberto. %1$@";
 "riskBehavior" = "Comportamento";
-"riskBehaviorHigh" = "muda o que acontece por padrão";
+"riskBehaviorHigh" = "tira algo ou muda o que ninguém pediu para mudar";
 "riskBehaviorLow" = "nenhum, ou um defeito corrigido";
-"riskBehaviorMedium" = "acrescenta algo que a pessoa escolhe usar";
+"riskBehaviorMedium" = "acrescenta ou muda algo, como pedido";
 "riskBlast" = "Alcance";
 "riskBlastHigh" = "amplo: código compartilhado ou muitas áreas";
 "riskBlastLow" = "restrito: uma área";
@@ -6486,7 +6489,7 @@
 "riskSensitivityLow" = "nenhuma";
 "riskSensitivityMedium" = "dados ou ajustes salvos";
 "riskUndo" = "Desfazer";
-"riskUndoHigh" = "difícil: dados reescritos, publicados ou enviados para fora";
+"riskUndoHigh" = "difícil: dados apagados ou reescritos, publicados ou enviados para fora";
 "riskUndoLow" = "reverter e pronto";
 "riskUndoMedium" = "exige um passo: dados ou ajustes salvos foram movidos";
 "secretsAllowAlways" = "Sempre permitir";

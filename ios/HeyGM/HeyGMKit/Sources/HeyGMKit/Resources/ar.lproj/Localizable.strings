@@ -3933,7 +3933,7 @@
 "mergeButtonNotNow" = "ليس الآن";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
 "mergeButtonPullRequest" = "دمج طلب السحب";
-"mergeButtonReviewCarefully" = "مراجعة متأنية";
+"mergeButtonReviewCarefully" = "المراجعة أولًا";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
 "mergeButtonSkippingRules" = "دمج مع تخطي القواعد";
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
@@ -3977,6 +3977,7 @@
 "mergeRecheckUnsure" = "%1$@، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج";
 "mergeRecheckWords" = "تغيّرت كلماتك بشأن المهمة";
 "mergeRefusedCommitted" = "أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تعرضه البطاقة.";
+"mergeRefusedCostLimit" = "توقف العمل على هذه المهمة في منتصفه عند حد التكلفة، لذلك لم أدمج. أجب عن البطاقة الخاصة بالحد، ودع العمل يكتمل، ثم ادمج.";
 "mergeRefusedEarlier" = "عرضت نسخة سابقة من HeyGM هذه البطاقة، لذلك لم أدمج. يعود الدمج عندما تُعرض البطاقة من جديد.";
 "mergeRefusedUnpushed" = "يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع، لذلك لم أدمج. على المساعد أن يدفعها ويعرض البطاقة من جديد.";
 "mergeRepairValidationEarlier" = "الدليل السابق: %1$@";
@@ -5892,6 +5893,8 @@
 "recordNoteCrewWhyTaskCancelled" = "أُلغيت المهمة أولًا";
 "recordNoteCrewWhyTaskFailed" = "فشلت المهمة أولًا";
 "recordNoteCrewWhyTaskGone" = "لم تعد المهمة موجودة";
+"recordNoteHighRiskReviewStarted" = "صُنّف عالي المخاطر، لذا بدأ التطبيق المراجعة %2$@ للإصدار %1$@ قبل أن يطلب منك الدمج";
+"recordNoteHighRiskReviewUndone" = "صُنّف عالي المخاطر، لكن تعذّر على التطبيق بدء مراجعته: %1$@";
 "recordNoteHostBrowserControlReturned" = "أعدتَ التحكم في متصفحها";
 "recordNoteHostBrowserControlTaken" = "تولّيتَ التحكم في متصفحها";
 "recordNoteHostBrowserDownloaded" = "نزّل متصفحها %1$@ من %2$@";
@@ -6266,7 +6269,7 @@
 "refuseShowABrowserPageYouControlFirst" = "اعرض أولًا صفحة متصفح تتحكم فيها";
 "refuseShowABrowserWithControlAvailableFirst" = "اعرض أولًا متصفحًا يمكن تولّي التحكم فيه";
 "refuseShowACardBesideABrowserPageFirst" = "اعرض أولًا بطاقة بجانب صفحة متصفح";
-"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج";
+"refuseShowACardWithAModelMenu" = "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة أولًا في بطاقة دمج";
 "refuseShowAStartedTaskThatCanMove" = "اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر";
 "refuseShowAStartedTaskThatCanSwitchModel" = "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها";
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";
@@ -6459,9 +6462,9 @@
 "resetScreenKept" = "لم يُعَد تعيين أي شيء.";
 "restartNotCarriedOn" = "لم يتابع بعد إعادة فتح التطبيق. %1$@";
 "riskBehavior" = "السلوك";
-"riskBehaviorHigh" = "يغيّر ما يحدث افتراضيًا";
+"riskBehaviorHigh" = "يزيل شيئًا، أو يغيّر ما لم يطلب أحد تغييره";
 "riskBehaviorLow" = "لا شيء، أو إصلاح خلل";
-"riskBehaviorMedium" = "يضيف شيئًا يختار الشخص تفعيله";
+"riskBehaviorMedium" = "يضيف شيئًا أو يغيّره كما طُلب";
 "riskBlast" = "نطاق الأثر";
 "riskBlastHigh" = "واسع: شيفرة مشتركة أو مناطق كثيرة";
 "riskBlastLow" = "ضيق: منطقة واحدة";
@@ -6486,7 +6489,7 @@
 "riskSensitivityLow" = "لا شيء";
 "riskSensitivityMedium" = "بيانات أو إعدادات محفوظة";
 "riskUndo" = "التراجع";
-"riskUndoHigh" = "صعب: أُعيدت كتابة بيانات، أو أُصدرت، أو أُرسلت إلى الخارج";
+"riskUndoHigh" = "صعب: حُذفت بيانات أو أُعيدت كتابتها، أو أُصدرت، أو أُرسلت إلى الخارج";
 "riskUndoLow" = "يُلغى التغيير وينتهي الأمر";
 "riskUndoMedium" = "يحتاج خطوة: نُقلت بيانات أو إعدادات محفوظة";
 "secretsAllowAlways" = "السماح دائمًا";

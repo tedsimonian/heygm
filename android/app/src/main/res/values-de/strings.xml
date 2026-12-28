@@ -4464,7 +4464,7 @@
     <string name="mergeButtonNotNow">Nicht jetzt</string>
     <string name="mergeButtonOnceApproved">Zusammenführen, sobald genehmigt</string>
     <string name="mergeButtonPullRequest">Pull Request zusammenführen</string>
-    <string name="mergeButtonReviewCarefully">Sorgfältig prüfen</string>
+    <string name="mergeButtonReviewCarefully">Zuerst prüfen</string>
     <string name="mergeButtonSendForReview">Zum Review senden</string>
     <string name="mergeButtonSkippingRules">Zusammenführen, Regeln überspringen</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
@@ -4508,6 +4508,7 @@
     <string name="mergeRecheckUnsure">%1$s, und bei erneutem Lesen dieser Version konnte das Entscheidungsmodell nicht feststellen, ob eine Anweisung diese Zusammenführung abdeckt</string>
     <string name="mergeRecheckWords">deine Worte zur Aufgabe haben sich geändert</string>
     <string name="mergeRefusedCommitted">Nachdem diese Karte erschienen ist, wurde auf dem Branch dieser Aufgabe ein neuerer Commit erstellt, deshalb habe ich nicht zusammengeführt. Zusammenführen ist wieder verfügbar, sobald die Karte ihn zeigt.</string>
+    <string name="mergeRefusedCostLimit">Die Arbeit an dieser Aufgabe wurde am Kostenlimit mittendrin angehalten, deshalb habe ich nicht zusammengeführt. Beantworte die Karte zum Limit, lass die Arbeit fertig werden und führe dann zusammen.</string>
     <string name="mergeRefusedEarlier">Eine frühere Version von HeyGM hat diese Karte gezeigt, deshalb habe ich nicht zusammengeführt. Zusammenführen ist wieder verfügbar, sobald die Karte erneut gezeigt wird.</string>
     <string name="mergeRefusedUnpushed">Der Branch dieser Aufgabe hat neuere Commits, die nicht gepusht wurden, deshalb habe ich nicht zusammengeführt. Der Helfer muss sie pushen und die Karte erneut zeigen.</string>
     <string name="mergeRepairValidationEarlier">Früherer Nachweis: %1$s</string>
@@ -6751,6 +6752,8 @@
     <string name="recordNoteCrewWhyTaskCancelled">die Aufgabe wurde vorher abgebrochen</string>
     <string name="recordNoteCrewWhyTaskFailed">die Aufgabe ist vorher fehlgeschlagen</string>
     <string name="recordNoteCrewWhyTaskGone">die Aufgabe gibt es nicht mehr</string>
+    <string name="recordNoteHighRiskReviewStarted">hohes Risiko, daher hat die App Review %2$s von Version %1$s gestartet, bevor sie Sie um das Zusammenführen bittet</string>
+    <string name="recordNoteHighRiskReviewUndone">hohes Risiko, aber die App konnte das Review nicht starten: %1$s</string>
     <string name="recordNoteHostBrowserControlReturned">du hast die Kontrolle über ihren Browser zurückgegeben</string>
     <string name="recordNoteHostBrowserControlTaken">du hast die Kontrolle über ihren Browser übernommen</string>
     <string name="recordNoteHostBrowserDownloaded">ihr Browser hat %1$s von %2$s heruntergeladen</string>
@@ -7205,7 +7208,7 @@
     <string name="refuseShowABrowserPageYouControlFirst">Zeig zuerst eine Browserseite, die du steuerst</string>
     <string name="refuseShowABrowserWithControlAvailableFirst">Zeig zuerst einen Browser, den du übernehmen kannst</string>
     <string name="refuseShowACardBesideABrowserPageFirst">Zeig zuerst eine Karte neben einer Browserseite</string>
-    <string name="refuseShowACardWithAModelMenu">Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte</string>
+    <string name="refuseShowACardWithAModelMenu">Zeigen Sie zuerst Kritik auf einer Plankarte oder Zuerst prüfen auf einer Merge-Karte</string>
     <string name="refuseShowAStartedTaskThatCanMove">Zeig zuerst eine gestartete Aufgabe, die auf einen anderen Computer wechseln kann</string>
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann</string>
     <string name="refuseShowAStartedTasksRecordFirst">Zeig zuerst das Protokoll einer gestarteten Aufgabe</string>
@@ -7410,9 +7413,9 @@
     <string name="resetScreenKept">Es wurde nichts zurückgesetzt.</string>
     <string name="restartNotCarriedOn">Hat nach dem erneuten Öffnen der App nicht weitergemacht. %1$s</string>
     <string name="riskBehavior">Verhalten</string>
-    <string name="riskBehaviorHigh">ändert, was standardmäßig geschieht</string>
+    <string name="riskBehaviorHigh">nimmt etwas weg oder ändert, was niemand ändern wollte</string>
     <string name="riskBehaviorLow">nichts, oder ein Fehler behoben</string>
-    <string name="riskBehaviorMedium">fügt etwas hinzu, das man selbst wählt</string>
+    <string name="riskBehaviorMedium">fügt etwas hinzu oder ändert es, wie gewünscht</string>
     <string name="riskBlast">Reichweite</string>
     <string name="riskBlastHigh">breit: gemeinsamer Code oder viele Bereiche</string>
     <string name="riskBlastLow">schmal: ein Bereich</string>
@@ -7437,7 +7440,7 @@
     <string name="riskSensitivityLow">keine</string>
     <string name="riskSensitivityMedium">gespeicherte Daten oder Einstellungen</string>
     <string name="riskUndo">Rückgängig</string>
-    <string name="riskUndoHigh">schwer: Daten überschrieben, veröffentlicht oder nach außen gesendet</string>
+    <string name="riskUndoHigh">schwer: Daten gelöscht oder überschrieben, veröffentlicht oder nach außen gesendet</string>
     <string name="riskUndoLow">zurücksetzen, fertig</string>
     <string name="riskUndoMedium">braucht einen Schritt: gespeicherte Daten oder Einstellungen verschoben</string>
     <string name="secretsAllowAlways">Immer erlauben</string>
