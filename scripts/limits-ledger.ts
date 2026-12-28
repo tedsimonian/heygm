@@ -1698,6 +1698,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     JOURNEY_MAX_BYTES: physical(
       "a journey.json over 1 MiB is not read; the answers the screen saves take a few kilobytes, so the person takes out what was added by hand",
     ),
+    PLAYERS_MAX_BYTES: physical(
+      "a players.json over 16 MiB is not read or written over, and the page says so; 300 full notes are smaller, so the person takes out what was added by hand",
+    ),
     SHOWN_MAX_BYTES: physical(
       "a picture over 8 MiB is kept and named but not drawn small on the screen, since its bytes cross to the window whole",
     ),
@@ -1718,6 +1721,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     GAME_PITCH_MAX: physical(
       "the field stops taking letters; the person writes the longer idea in the game's own pages or tells the GM",
+    ),
+  },
+  "src/shared/game/players.ts": {
+    PLAYER_NOTES_MAX: physical(
+      "the 301st note is refused in words and none of that paste is added, since the notes cross to the window whole; the person adds fewer, or hands the rest to the GM",
     ),
   },
   "src/shared/game/path.ts": {
