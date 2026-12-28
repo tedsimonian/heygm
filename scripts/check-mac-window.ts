@@ -1,6 +1,6 @@
 /**
  * Starts an installed Mac app, looks at its shown window and presses the
- * window's own buttons (scripts/check-mac-installer.sh, docs/mac-installer.md).
+ * window's own buttons (scripts/check-mac-app.sh, docs/mac-app.md).
  * A journey's window stays hidden, so only this sees what macOS itself draws:
  * the frame, the corners and the menu bar.
  *
