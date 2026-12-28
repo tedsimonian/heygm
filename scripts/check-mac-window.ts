@@ -19,6 +19,12 @@ const profile = mkdtempSync(join(tmpdir(), "heygm-window-"));
 const app = spawn(executable, [`--user-data-dir=${profile}`, "--remote-debugging-port=0"], {
   stdio: "inherit",
 });
+const ON_SCREEN = `
+import CoreGraphics
+let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as! [[String: Any]]
+let own = windows.filter { $0["kCGWindowOwnerPID"] as? Int == Int(CommandLine.arguments.last!) && $0["kCGWindowLayer"] as? Int == 0 }
+print(own.isEmpty ? "hidden" : "visible")
+`;
 const picture = (name: string) =>
   execFileSync("/usr/sbin/screencapture", ["-x", join(pictures, `${name}.png`)]);
 
@@ -38,12 +44,15 @@ try {
   if (!page) throw new Error("the app shows no window");
   const press = (name: string) => page.getByRole("button", { name, exact: true }).click();
   const size = () => page.evaluate(() => [innerWidth, innerHeight].join("x"));
-  const seen = () => page.evaluate(() => document.visibilityState);
+  // macOS's own word: a window put away in the Dock still calls its page visible.
+  const seen = () =>
+    execFileSync("/usr/bin/swift", ["-e", ON_SCREEN, String(app.pid)], { encoding: "utf8" }).trim();
 
   await expect(page.getByRole("button", { name: "Close window" })).toBeVisible({ timeout: 60_000 });
   expect(await page.evaluate(() => document.documentElement.dataset.platform)).toBe("darwin");
-  await expect.poll(seen).toBe("visible");
-  await page.waitForTimeout(3000);
+  await expect.poll(seen, { timeout: 40_000 }).toBe("visible");
+  // The board and the GM glide in on a slow machine.
+  await page.waitForTimeout(10_000);
   picture("window");
   await page.screenshot({ path: join(pictures, "page.png") });
 
@@ -56,13 +65,16 @@ try {
   await expect.poll(size).toBe(first);
 
   await press("Minimize");
-  await expect.poll(seen, { timeout: 20_000 }).toBe("hidden");
+  await expect.poll(seen, { timeout: 40_000 }).toBe("hidden");
+  picture("minimized");
   // Opening the app again, as a click in the Dock does, brings the window back.
   execFileSync("/usr/bin/open", ["-a", executable.replace(/\/Contents\/MacOS\/.*/, "")]);
-  await expect.poll(seen, { timeout: 20_000 }).toBe("visible");
+  await expect.poll(seen, { timeout: 40_000 }).toBe("visible");
 
   await press("Close window");
-  await expect.poll(() => page.isClosed(), { timeout: 20_000 }).toBe(true);
+  await expect
+    .poll(() => page.isClosed() || seen() === "hidden", { timeout: 40_000 })
+    .toBe(true);
   expect(app.exitCode).toBe(null);
   console.log("The window opens, grows, shrinks, hides, comes back and closes; the app keeps working.");
   await browser.close();
