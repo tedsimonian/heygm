@@ -22,6 +22,7 @@
 # record of past releases: the next patch or minor above the newest version
 # either channel published there. Every version, either way, is newer than
 # both channels' archived newest (docs/release-notes.md "A fresh history").
+# With no record either, the first release numbers from package.json's version.
 #
 # usage: resolve-release.sh       (run in a clone with main as origin/main, the v tags and the candidate)
 #
@@ -140,7 +141,8 @@ releasable_between() {
 }
 
 # The stable after the newest one that the source's changes call for: the
-# newest stable tag's, or in a fresh history with none, the archived history's.
+# newest stable tag's, or in a fresh history with none, the archived history's,
+# or with neither, package.json's: a project's first release.
 next_core() {
   local newest base major minor patch
   newest="$(stable_tags | tail -n 1)"
@@ -148,6 +150,7 @@ next_core() {
     base="${newest#v}"
   else
     base="$(archived_core)"
+    [[ -n "$base" || ! -f package.json ]] || base="$(jq -r '.version // empty' package.json)"
   fi
   [[ -n "$base" ]] || fail "the repository has no stable release to number from"
   IFS=. read -r major minor patch <<<"$base"

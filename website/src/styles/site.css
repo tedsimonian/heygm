@@ -288,3 +288,25 @@ h4 {
 		display: none;
 	}
 }
+@media (max-width: 34rem) {
+	/* On a phone the pictures stand for the names, so every link fits. Screen readers still say the names. */
+	[data-has-hero] div.header :is(.word, .site-title span) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+@media (max-width: 22rem) {
+	[data-has-hero] div.header,
+	[data-has-hero] div.header :is(.right-group, .social-icons) {
+		gap: 0.35rem;
+	}
+	[data-has-hero] div.header .support {
+		padding-inline: 0.6rem;
+	}
+	[data-has-hero] site-search > button[data-open-modal] {
+		width: 1.75rem;
+	}
+}
