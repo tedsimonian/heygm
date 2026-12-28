@@ -2705,6 +2705,9 @@ fseventsdTurnedOffTitle	computer
 fseventsdTurningOff		
 fseventsdUnconfirmed		
 gameAfterPartSub		
+gameAfterRethink		
+gameAfterRethinkGo		
+gameAfterRethinkSub		
 gameAfterTitle		
 gameAfterWhole		
 gameAfterWholeSub		
@@ -2713,6 +2716,9 @@ gameAnother
 gameAnswersMore	count	
 gameAnswersTitle		
 gameArtistFree		
+gameArtistHave		
+gameArtistHaveFolder		
+gameArtistHaveWhy		
 gameArtistHelpers		
 gameArtistMe		
 gameArtistTitle		
@@ -2724,6 +2730,12 @@ gameBack
 gameBuildPart		
 gameBuildTitle		
 gameBuildWhy		
+gameBusiestDozens		
+gameBusiestFew		
+gameBusiestHundreds		
+gameBusiestThousands		
+gameBusiestTitle		
+gameBusiestWhy		
 gameCheckComfort		
 gameCheckDemo		
 gameCheckEngineChosen		
@@ -2749,8 +2761,14 @@ gameComfortNone
 gameComfortText		
 gameComfortTitle		
 gameComfortWhy		
+gameConnectFirst		
 gameConsoleNote		
 gameContinue		
+gameCutEpic		
+gameCutGooglePlay		
+gameCutItch		
+gameCutSteam		
+gameCutWebsite		
 gameDecisionBecause	why	
 gameDecisionCancel		
 gameDecisionChange		
@@ -2779,6 +2797,7 @@ gameDemoSaved
 gameDemoTitle		
 gameDemoWhy		
 gameDoneMissing		
+gameDraftArtFolder	name,path	
 gameDraftBuild	folder,name	
 gameDraftCrash	folder,name	
 gameDraftDemo	folder,name	
@@ -2789,6 +2808,7 @@ gameDraftNotFun	folder,name,words
 gameDraftPlan	folder,name	
 gameDraftPolish	folder,name	
 gameDraftRelease	folder,name	
+gameDraftRethink	folder,name,words	
 gameDraftSafe	folder,name	
 gameDraftTalk	words	
 gameDraftUpdate	folder,name	
@@ -2883,6 +2903,14 @@ gameGenreTitle
 gameGenreWhy		
 gameGoOn	step	
 gameGoOnWith	name,step	
+gameGuideChecked	date	
+gameGuideConsole		
+gameGuideCut		
+gameGuideDone	done,total	
+gameGuideOpen		
+gameGuideOpenLabel	step,store	
+gameGuideOwn		
+gameGuideTitle		
 gameHelpersBusy		
 gameHelpersBusyWhy		
 gameHoursFew		
@@ -3051,6 +3079,7 @@ gamePlayNothing
 gamePlayOther		
 gamePlayRow		
 gamePlayShort		
+gamePlayWhole		
 gamePlayedChange		
 gamePlayedElsewhere		
 gamePlayedHere		
@@ -3064,6 +3093,9 @@ gamePolishWhy
 gameProblemNewer		
 gameProblemUnreadable		
 gameProjectGone		
+gamePromisesHint		
+gamePromisesTitle		
+gamePromisesWhy		
 gamePurposeFun		
 gamePurposeLearn		
 gamePurposeSell		
@@ -3110,6 +3142,7 @@ gameSafeAsk
 gameSafeCrash		
 gameSafeFeedback		
 gameSafeLeft	count	
+gameSafeRights		
 gameSafeTitle		
 gameSafeVersion		
 gameSafeWhy		
@@ -3159,7 +3192,38 @@ gameStepPlan
 gameStepPolish		
 gameStepPrototype		
 gameStepRelease		
+gameStoreCheckEpic		
 gameStoreConsole		
+gameStoreFeeEpic		
+gameStoreFeeGooglePlay		
+gameStoreFeeSteam		
+gameStoreFormsEpic		
+gameStoreFormsGooglePlay		
+gameStoreFormsItch		
+gameStoreFormsSteam		
+gameStoreFormsTax		
+gameStorePageGooglePlay		
+gameStorePageItch		
+gameStorePageSteam		
+gameStoreQuestionsEpic		
+gameStoreQuestionsGooglePlay		
+gameStoreQuestionsItch		
+gameStoreQuestionsSteam		
+gameStoreSoonSteam		
+gameStoreStepAccount		
+gameStoreStepCheck		
+gameStoreStepDownload		
+gameStoreStepDownloadWhy		
+gameStoreStepFee		
+gameStoreStepForms		
+gameStoreStepPage		
+gameStoreStepPublish		
+gameStoreStepQuestions		
+gameStoreStepSoon		
+gameStoreStepTesters		
+gameStoreStepUpload		
+gameStoreTestersGooglePlay		
+gameStoreUploadItch		
 gameStoreWebsite		
 gameStoresTitle		
 gameStoresWhy		
@@ -3184,6 +3248,11 @@ gameTooLong
 gameWayExisting		
 gameWayHelp		
 gameWayIdea		
+gameWeakestOld		
+gameWeakestStrong		
+gameWeakestTitle		
+gameWeakestUsual		
+gameWeakestWhy		
 gameWebFailed		
 gameWebGet		
 gameWebTitle		

@@ -35,6 +35,10 @@ export const FEATURES = [
   "top_graphics",
 ] as const;
 export const SIZES = ["tiny", "small", "medium", "large"] as const;
+/** The weakest computer or phone the game must run well on. */
+export const DEVICES = ["old", "usual", "strong"] as const;
+/** How many things move at once in the busiest moment. */
+export const CROWDS = ["few", "dozens", "hundreds", "thousands"] as const;
 export const LOOKS = ["2d", "3d", "realistic3d"] as const;
 export const STYLES = [
   "pixel",
@@ -47,15 +51,16 @@ export const STYLES = [
   "realistic",
 ] as const;
 export const PALETTES = ["dusk", "forest", "candy", "ink"] as const;
-export const ARTISTS = ["helpers", "me", "free"] as const;
+/** `have`: art the person bought or made before; the GM looks at it before it makes any. */
+export const ARTISTS = ["helpers", "me", "free", "have"] as const;
 /** What happened when somebody played it. */
 export const PLAYED = ["yes", "change", "not_yet"] as const;
 export const READY = ["yes", "not_yet"] as const;
 /** What lets more people play the game; empty means nothing extra. */
 export const COMFORTS = ["captions", "buttons", "text", "colors"] as const;
 export const STORES = ["itch", "steam", "epic", "googlePlay", "console", "website"] as const;
-/** What a game needs before players come, because it is hard to add once they have it. */
-export const SAFE = ["crash", "feedback", "version"] as const;
+/** What a game needs before players come, because it is hard to add or repair once they have it. */
+export const SAFE = ["crash", "feedback", "version", "rights"] as const;
 export const WORK_WAYS = ["agent", "visual", "code"] as const;
 export const LANGUAGES_KNOWN = [
   "none",
@@ -176,7 +181,11 @@ export const pathAnswersSchema = z
     feelings: z.array(z.enum(FEELINGS)).max(FEELINGS.length),
     features: z.array(z.enum(FEATURES)).max(FEATURES.length),
     retry: words(GAME_PITCH_MAX),
+    /** What must stay true in the game, whatever else changes. */
+    promises: words(GAME_PITCH_MAX),
     size: z.enum(SIZES),
+    weakest: z.enum(DEVICES),
+    busiest: z.enum(CROWDS),
     look: z.enum(LOOKS),
     style: z.enum(STYLES),
     palette: z.enum(PALETTES),

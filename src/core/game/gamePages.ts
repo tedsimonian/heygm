@@ -1,6 +1,7 @@
 import { engineNameOf, isEngineId } from "@shared/engines";
 import type { EngineChoice } from "@shared/game/answers";
 import type { Journey, OpenStepId } from "@shared/game/path";
+import { GUIDED_STORES, STORE_GUIDES } from "@shared/game/storeGuides";
 
 /**
  * The pages the path writes in a game's `game/` folder, one per part
@@ -58,6 +59,19 @@ const SIZE = {
   large: "large, many hours",
 };
 // i18n-exempt: pages the crew reads, written in English
+const DEVICE = {
+  old: "an old computer or phone",
+  usual: "a usual one, a few years old",
+  strong: "a strong gaming computer",
+};
+// i18n-exempt: pages the crew reads, written in English
+const CROWD = {
+  few: "fewer than 10",
+  dozens: "dozens",
+  hundreds: "hundreds",
+  thousands: "thousands",
+};
+// i18n-exempt: pages the crew reads, written in English
 const LOOK = { "2d": "2D", "3d": "3D, stylized", realistic3d: "3D, realistic" };
 // i18n-exempt: pages the crew reads, written in English
 const STYLE = {
@@ -82,6 +96,7 @@ const ARTIST = {
   helpers: "the GM makes it; ask before a costly job",
   me: "the person makes it",
   free: "free asset packs, each with its license written down",
+  have: "the person already has some; look at it before making any, and ask where it is",
 };
 // i18n-exempt: pages the crew reads, written in English
 const WORK = {
@@ -123,6 +138,7 @@ const SAFETY = {
   crash: "crash reports that ask the player first",
   feedback: "one clear place for feedback",
   version: "a version number players see, with each version's files kept",
+  rights: "everything they did not make may be used in this game",
 };
 // i18n-exempt: pages the crew reads, written in English
 const OPEN = "_Not answered yet._";
@@ -154,6 +170,10 @@ const both = (listed: string | undefined, own: string | undefined) =>
     : listed
       ? `${listed}; and in their words: ${line(own)}`
       : `in their words: ${line(own)}`;
+
+/** A row only once it is answered: helpers never read about a question that few games need. */
+const answered = (label: string, value: string | undefined) =>
+  value === undefined ? [] : [[label, value] as const];
 
 const list = (values: readonly string[] | undefined, none: string) =>
   values === undefined ? undefined : values.length ? values.join(", ") : none;
@@ -204,7 +224,13 @@ export function gamePages(journey: Journey): Record<string, string> {
         ),
       ],
       ["When the player fails", line(a.retry)],
+      ...answered("Must always stay true", line(a.promises)),
       ["Size", both(a.size && SIZE[a.size], own.size)],
+      ...answered(
+        "Weakest device it must run on",
+        both(a.weakest && DEVICE[a.weakest], own.weakest),
+      ),
+      ...answered("Moving at once, at most", both(a.busiest && CROWD[a.busiest], own.busiest)),
       [
         "Pictures and files to look at",
         list(
@@ -277,6 +303,13 @@ export function gamePages(journey: Journey): Record<string, string> {
           "none yet",
         ),
       ],
+      ...answered(
+        "Steps the person did in each store",
+        GUIDED_STORES.flatMap((store) => {
+          const done = journey.storeSteps[store]?.length ?? 0;
+          return done ? [`${STORE[store]} ${done} of ${STORE_GUIDES[store].steps.length}`] : [];
+        }).join(", ") || undefined,
+      ),
       ["Released", a.released === "yes" ? "yes" : "not yet"],
       ["Who publishes", "the person, always; never publish, post or send anything for them"],
     ]);

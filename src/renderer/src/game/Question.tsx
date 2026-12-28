@@ -1,6 +1,8 @@
 import {
   ARTISTS,
   COMFORTS,
+  CROWDS,
+  DEVICES,
   FEATURES,
   FEELINGS,
   GAME_LANGUAGES,
@@ -53,6 +55,8 @@ import {
   ARTIST_WORDS,
   ASKS,
   COMFORT_WORDS,
+  CROWD_WORDS,
+  DEVICE_WORDS,
   FEATURE_WORDS,
   FEELING_WORDS,
   GENRE_WORDS,
@@ -507,7 +511,37 @@ function Body({ question, game, value, onReady }: BodyProps) {
         </>
       );
     case "retry":
-      return <Retry game={game} value={value.retry ?? ""} onReady={onReady} />;
+    case "promises":
+      return (
+        <Written
+          key={question}
+          game={game}
+          question={question}
+          value={value[question] ?? ""}
+          onReady={onReady}
+        />
+      );
+    case "weakest":
+      return (
+        <Choices
+          name={question}
+          columns={3}
+          options={DEVICES}
+          value={value.weakest}
+          words={(id) => DEVICE_WORDS[id]()}
+          onPick={(id) => one("weakest", id)}
+        />
+      );
+    case "busiest":
+      return (
+        <Choices
+          name={question}
+          options={CROWDS}
+          value={value.busiest}
+          words={(id) => CROWD_WORDS[id]()}
+          onPick={(id) => one("busiest", id)}
+        />
+      );
     case "size":
       return (
         <Choices
@@ -649,14 +683,16 @@ function Body({ question, game, value, onReady }: BodyProps) {
       );
     case "artist":
       return (
-        <Choices
-          name={question}
-          columns={3}
-          options={ARTISTS}
-          value={value.artist}
-          words={(id) => ARTIST_WORDS[id]()}
-          onPick={(id) => one("artist", id)}
-        />
+        <>
+          <Choices
+            name={question}
+            options={ARTISTS}
+            value={value.artist}
+            words={(id) => ARTIST_WORDS[id]()}
+            onPick={(id) => one("artist", id)}
+          />
+          {value.artist === "have" && <OwnArt game={game} />}
+        </>
       );
     case "work":
       return (
@@ -949,12 +985,49 @@ function AddedFiles({ game }: { game: GameView }) {
 const attach = (files: AddedFile[]) => void attachFiles(files);
 const written = (text: string) => text.trim() !== "" && fits(text, GAME_PITCH_MAX);
 
-function Retry({
+/** Art the person has already: the GM is shown its folder, which never goes into the game's own files. */
+function OwnArt({ game }: { game: GameView }) {
+  const view = useShellStore((s) => isView(s.thisMac));
+  const show = async () => {
+    const path = await window.heygm.app.chooseFolder();
+    // The answer is saved first, since asking the GM leaves this question.
+    if (path && (await changeGame({ set: { artist: "have" } })))
+      askGm(m.gameDraftArtFolder({ name: game.journey.name, path }));
+  };
+  return (
+    <>
+      <p className="fm-game-note">{m.gameArtistHaveWhy()}</p>
+      {/* A folder on another computer cannot be picked from this one. */}
+      {!view && (
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            data-game-art-folder=""
+            onClick={() => void show()}
+          >
+            {m.gameArtistHaveFolder()}
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+const WRITTEN = {
+  retry: { title: m.gameRetryTitle, hint: m.gameRetryHint },
+  promises: { title: m.gamePromisesTitle, hint: m.gamePromisesHint },
+};
+
+/** A question answered in the person's own words alone. */
+function Written({
   game,
+  question,
   value,
   onReady,
 }: {
   game: GameView;
+  question: keyof typeof WRITTEN;
   value: string;
   onReady: (ready: Ready) => void;
 }) {
@@ -969,18 +1042,18 @@ function Retry({
   return (
     <>
       <label htmlFor={id} className="fm-game-hidden">
-        {m.gameRetryTitle()}
+        {WRITTEN[question].title()}
       </label>
       <TextBox
         id={id}
-        marker="retry"
+        marker={question}
         rows={3}
         max={GAME_PITCH_MAX}
-        hint={m.gameRetryHint()}
+        hint={WRITTEN[question].hint()}
         value={text}
         onChange={(next) => {
           setText(next);
-          onReady(written(next) ? { retry: next } : null);
+          onReady(written(next) ? { [question]: next } : null);
         }}
         onAttach={attach}
       />

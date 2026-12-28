@@ -184,7 +184,13 @@ describe("the path", () => {
       answers: { style: "paper", roughGame: "yes", demoGame: "change" },
     };
     const opened = readJourney(saved) as Journey;
-    expect(opened).toMatchObject({ version: 3, round: 1, step: "plan", answers: saved.answers });
+    expect(opened).toMatchObject({
+      version: 4,
+      storeSteps: {},
+      round: 1,
+      step: "plan",
+      answers: saved.answers,
+    });
     const next = finish(opened, "plan", "build");
     expect(next.step).toBe("demo");
     expect(stateOf(next, "demo")).toBe("skipped");
@@ -216,6 +222,7 @@ describe("the path", () => {
       { id: "crash", result: "passed" },
       { id: "feedback", result: "missing" },
       { id: "version", result: "missing" },
+      { id: "rights", result: "missing" },
       { id: "released", result: "missing" },
     ]);
   });

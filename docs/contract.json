@@ -178132,7 +178132,8 @@
                       "enum": [
                         "helpers",
                         "me",
-                        "free"
+                        "free",
+                        "have"
                       ]
                     },
                     "work": {
@@ -178261,6 +178262,10 @@
                   {
                     "type": "number",
                     "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 4
                   }
                 ]
               },
@@ -178489,6 +178494,11 @@
                     "minLength": 1,
                     "maxLength": 10000
                   },
+                  "promises": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
                   "size": {
                     "type": "string",
                     "enum": [
@@ -178496,6 +178506,23 @@
                       "small",
                       "medium",
                       "large"
+                    ]
+                  },
+                  "weakest": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "usual",
+                      "strong"
+                    ]
+                  },
+                  "busiest": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "dozens",
+                      "hundreds",
+                      "thousands"
                     ]
                   },
                   "look": {
@@ -178533,7 +178560,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -178684,14 +178712,15 @@
                     }
                   },
                   "safe": {
-                    "maxItems": 3,
+                    "maxItems": 4,
                     "type": "array",
                     "items": {
                       "type": "string",
                       "enum": [
                         "crash",
                         "feedback",
-                        "version"
+                        "version",
+                        "rights"
                       ]
                     }
                   },
@@ -178719,6 +178748,8 @@
                     "feelings",
                     "features",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -178772,6 +178803,41 @@
                   ]
                 }
               },
+              "storeSteps": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "itch",
+                    "steam",
+                    "epic",
+                    "googlePlay",
+                    "console",
+                    "website"
+                  ]
+                },
+                "additionalProperties": {
+                  "maxItems": 11,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "fee",
+                      "forms",
+                      "page",
+                      "questions",
+                      "soon",
+                      "upload",
+                      "testers",
+                      "check",
+                      "publish",
+                      "download"
+                    ]
+                  }
+                }
+              },
               "pictures": {
                 "maxItems": 40,
                 "type": "array",
@@ -178820,6 +178886,7 @@
               "answers",
               "own",
               "played",
+              "storeSteps",
               "pictures",
               "pages"
             ]
@@ -179004,6 +179071,10 @@
                   {
                     "type": "number",
                     "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 4
                   }
                 ]
               },
@@ -179232,6 +179303,11 @@
                     "minLength": 1,
                     "maxLength": 10000
                   },
+                  "promises": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
                   "size": {
                     "type": "string",
                     "enum": [
@@ -179239,6 +179315,23 @@
                       "small",
                       "medium",
                       "large"
+                    ]
+                  },
+                  "weakest": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "usual",
+                      "strong"
+                    ]
+                  },
+                  "busiest": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "dozens",
+                      "hundreds",
+                      "thousands"
                     ]
                   },
                   "look": {
@@ -179276,7 +179369,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -179427,14 +179521,15 @@
                     }
                   },
                   "safe": {
-                    "maxItems": 3,
+                    "maxItems": 4,
                     "type": "array",
                     "items": {
                       "type": "string",
                       "enum": [
                         "crash",
                         "feedback",
-                        "version"
+                        "version",
+                        "rights"
                       ]
                     }
                   },
@@ -179462,6 +179557,8 @@
                     "feelings",
                     "features",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -179515,6 +179612,41 @@
                   ]
                 }
               },
+              "storeSteps": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "itch",
+                    "steam",
+                    "epic",
+                    "googlePlay",
+                    "console",
+                    "website"
+                  ]
+                },
+                "additionalProperties": {
+                  "maxItems": 11,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "fee",
+                      "forms",
+                      "page",
+                      "questions",
+                      "soon",
+                      "upload",
+                      "testers",
+                      "check",
+                      "publish",
+                      "download"
+                    ]
+                  }
+                }
+              },
               "pictures": {
                 "maxItems": 40,
                 "type": "array",
@@ -179563,6 +179695,7 @@
               "answers",
               "own",
               "played",
+              "storeSteps",
               "pictures",
               "pages"
             ]
@@ -179762,6 +179895,11 @@
                     "minLength": 1,
                     "maxLength": 10000
                   },
+                  "promises": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
                   "size": {
                     "type": "string",
                     "enum": [
@@ -179769,6 +179907,23 @@
                       "small",
                       "medium",
                       "large"
+                    ]
+                  },
+                  "weakest": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "usual",
+                      "strong"
+                    ]
+                  },
+                  "busiest": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "dozens",
+                      "hundreds",
+                      "thousands"
                     ]
                   },
                   "look": {
@@ -179806,7 +179961,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -179960,14 +180116,15 @@
                     }
                   },
                   "safe": {
-                    "maxItems": 3,
+                    "maxItems": 4,
                     "type": "array",
                     "items": {
                       "type": "string",
                       "enum": [
                         "crash",
                         "feedback",
-                        "version"
+                        "version",
+                        "rights"
                       ]
                     }
                   },
@@ -179997,7 +180154,10 @@
                     "feelings",
                     "features",
                     "retry",
+                    "promises",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -180033,6 +180193,8 @@
                     "feelings",
                     "features",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -180129,6 +180291,47 @@
                 ],
                 "additionalProperties": false
               },
+              "storeStep": {
+                "type": "object",
+                "properties": {
+                  "store": {
+                    "type": "string",
+                    "enum": [
+                      "itch",
+                      "steam",
+                      "epic",
+                      "googlePlay",
+                      "console",
+                      "website"
+                    ]
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "fee",
+                      "forms",
+                      "page",
+                      "questions",
+                      "soon",
+                      "upload",
+                      "testers",
+                      "check",
+                      "publish",
+                      "download"
+                    ]
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "store",
+                  "step",
+                  "done"
+                ],
+                "additionalProperties": false
+              },
               "removePicture": {
                 "type": "string",
                 "minLength": 1,
@@ -180175,6 +180378,10 @@
                   {
                     "type": "number",
                     "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 4
                   }
                 ]
               },
@@ -180403,6 +180610,11 @@
                     "minLength": 1,
                     "maxLength": 10000
                   },
+                  "promises": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
                   "size": {
                     "type": "string",
                     "enum": [
@@ -180410,6 +180622,23 @@
                       "small",
                       "medium",
                       "large"
+                    ]
+                  },
+                  "weakest": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "usual",
+                      "strong"
+                    ]
+                  },
+                  "busiest": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "dozens",
+                      "hundreds",
+                      "thousands"
                     ]
                   },
                   "look": {
@@ -180447,7 +180676,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -180598,14 +180828,15 @@
                     }
                   },
                   "safe": {
-                    "maxItems": 3,
+                    "maxItems": 4,
                     "type": "array",
                     "items": {
                       "type": "string",
                       "enum": [
                         "crash",
                         "feedback",
-                        "version"
+                        "version",
+                        "rights"
                       ]
                     }
                   },
@@ -180633,6 +180864,8 @@
                     "feelings",
                     "features",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -180686,6 +180919,41 @@
                   ]
                 }
               },
+              "storeSteps": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "itch",
+                    "steam",
+                    "epic",
+                    "googlePlay",
+                    "console",
+                    "website"
+                  ]
+                },
+                "additionalProperties": {
+                  "maxItems": 11,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "fee",
+                      "forms",
+                      "page",
+                      "questions",
+                      "soon",
+                      "upload",
+                      "testers",
+                      "check",
+                      "publish",
+                      "download"
+                    ]
+                  }
+                }
+              },
               "pictures": {
                 "maxItems": 40,
                 "type": "array",
@@ -180734,6 +181002,7 @@
               "answers",
               "own",
               "played",
+              "storeSteps",
               "pictures",
               "pages"
             ]
@@ -180894,7 +181163,8 @@
                 "enum": [
                   "helpers",
                   "me",
-                  "free"
+                  "free",
+                  "have"
                 ]
               },
               "work": {
@@ -181085,7 +181355,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -181294,7 +181565,8 @@
                 "enum": [
                   "helpers",
                   "me",
-                  "free"
+                  "free",
+                  "have"
                 ]
               },
               "work": {
@@ -181751,6 +182023,10 @@
                       {
                         "type": "number",
                         "const": 3
+                      },
+                      {
+                        "type": "number",
+                        "const": 4
                       }
                     ]
                   },
@@ -181979,6 +182255,11 @@
                         "minLength": 1,
                         "maxLength": 10000
                       },
+                      "promises": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 10000
+                      },
                       "size": {
                         "type": "string",
                         "enum": [
@@ -181986,6 +182267,23 @@
                           "small",
                           "medium",
                           "large"
+                        ]
+                      },
+                      "weakest": {
+                        "type": "string",
+                        "enum": [
+                          "old",
+                          "usual",
+                          "strong"
+                        ]
+                      },
+                      "busiest": {
+                        "type": "string",
+                        "enum": [
+                          "few",
+                          "dozens",
+                          "hundreds",
+                          "thousands"
                         ]
                       },
                       "look": {
@@ -182023,7 +182321,8 @@
                         "enum": [
                           "helpers",
                           "me",
-                          "free"
+                          "free",
+                          "have"
                         ]
                       },
                       "work": {
@@ -182174,14 +182473,15 @@
                         }
                       },
                       "safe": {
-                        "maxItems": 3,
+                        "maxItems": 4,
                         "type": "array",
                         "items": {
                           "type": "string",
                           "enum": [
                             "crash",
                             "feedback",
-                            "version"
+                            "version",
+                            "rights"
                           ]
                         }
                       },
@@ -182209,6 +182509,8 @@
                         "feelings",
                         "features",
                         "size",
+                        "weakest",
+                        "busiest",
                         "look",
                         "style",
                         "palette",
@@ -182262,6 +182564,41 @@
                       ]
                     }
                   },
+                  "storeSteps": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "enum": [
+                        "itch",
+                        "steam",
+                        "epic",
+                        "googlePlay",
+                        "console",
+                        "website"
+                      ]
+                    },
+                    "additionalProperties": {
+                      "maxItems": 11,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "account",
+                          "fee",
+                          "forms",
+                          "page",
+                          "questions",
+                          "soon",
+                          "upload",
+                          "testers",
+                          "check",
+                          "publish",
+                          "download"
+                        ]
+                      }
+                    }
+                  },
                   "pictures": {
                     "maxItems": 40,
                     "type": "array",
@@ -182310,6 +182647,7 @@
                   "answers",
                   "own",
                   "played",
+                  "storeSteps",
                   "pictures",
                   "pages"
                 ]
@@ -182618,6 +182956,10 @@
                   {
                     "type": "number",
                     "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 4
                   }
                 ]
               },
@@ -182846,6 +183188,11 @@
                     "minLength": 1,
                     "maxLength": 10000
                   },
+                  "promises": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
                   "size": {
                     "type": "string",
                     "enum": [
@@ -182853,6 +183200,23 @@
                       "small",
                       "medium",
                       "large"
+                    ]
+                  },
+                  "weakest": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "usual",
+                      "strong"
+                    ]
+                  },
+                  "busiest": {
+                    "type": "string",
+                    "enum": [
+                      "few",
+                      "dozens",
+                      "hundreds",
+                      "thousands"
                     ]
                   },
                   "look": {
@@ -182890,7 +183254,8 @@
                     "enum": [
                       "helpers",
                       "me",
-                      "free"
+                      "free",
+                      "have"
                     ]
                   },
                   "work": {
@@ -183041,14 +183406,15 @@
                     }
                   },
                   "safe": {
-                    "maxItems": 3,
+                    "maxItems": 4,
                     "type": "array",
                     "items": {
                       "type": "string",
                       "enum": [
                         "crash",
                         "feedback",
-                        "version"
+                        "version",
+                        "rights"
                       ]
                     }
                   },
@@ -183076,6 +183442,8 @@
                     "feelings",
                     "features",
                     "size",
+                    "weakest",
+                    "busiest",
                     "look",
                     "style",
                     "palette",
@@ -183129,6 +183497,41 @@
                   ]
                 }
               },
+              "storeSteps": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "itch",
+                    "steam",
+                    "epic",
+                    "googlePlay",
+                    "console",
+                    "website"
+                  ]
+                },
+                "additionalProperties": {
+                  "maxItems": 11,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "account",
+                      "fee",
+                      "forms",
+                      "page",
+                      "questions",
+                      "soon",
+                      "upload",
+                      "testers",
+                      "check",
+                      "publish",
+                      "download"
+                    ]
+                  }
+                }
+              },
               "pictures": {
                 "maxItems": 40,
                 "type": "array",
@@ -183177,6 +183580,7 @@
               "answers",
               "own",
               "played",
+              "storeSteps",
               "pictures",
               "pages"
             ]

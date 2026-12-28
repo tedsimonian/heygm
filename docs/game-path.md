@@ -129,7 +129,7 @@ The first seven have questions (`OPEN_STEPS`), in smaller steps that `partsOf` l
 
 | Step | Smaller steps |
 | --- | --- |
-| Idea | About you, the idea, a mood picture, the size |
+| Idea | About you, the idea with what must stay true in it, a mood picture, the size with the weakest device and the busiest moment |
 | Prototype | The engine, the core game |
 | Plan | The size again, the look, the plan |
 | Build | This round's part |
@@ -142,18 +142,40 @@ The first version is made for any browser with no engine, and the engine is pick
 Whether the game is flat is asked with the idea, because the engine depends on it.
 A game that an earlier version started from a picture is asked for the picture before the idea.
 
+A game for several players is told on the Plan page to connect two players before anything else is built.
+
 Build and Demo are a loop.
 Each round builds one small finished part and shows it to people, and after the demo **Build the next part** goes back to Build.
 That adds one to `round`, clears the answers about the part and the demo, and marks Plan as needing a look, because what people said may change it.
 When the whole game is built, the person goes on to Polish.
+After the first demo a third choice asks the GM whether the game is worth making, before most of the work is paid for; it changes nothing by itself.
 
 Every step from Prototype to Release ends with a question that only work can answer, such as whether the core is fun.
 The page's button asks the GM for that work at once (`ASKS`), and the step waits until the person comes back.
 A step without a yes is saved as skipped, never as done.
 
 Polish asks first what helps more people play, such as text for sounds, so the polishing builds it.
-Release asks for three things that are hard to add once players have the game: crash reports that ask the player first, one place for feedback, and a version number with each version's files kept.
+Release asks for four things that are hard to add or repair once players have the game:
+crash reports that ask the player first,
+one place for feedback,
+a version number with each version's files kept,
+and the right to use everything the person did not make.
 The person always presses the publish button: neither the path nor the GM publishes, posts or sends anything for them.
+
+### The store steps
+
+Under the stores the person picked, each store has a closed row with its own steps (`StoreGuides.tsx`).
+Open, it says what the store keeps of a sale, and lists what the person does there, from making an account to getting the game like a player and playing it.
+A step has a tick, one line where the store asks something of its own, such as a waiting time or a fee, and a button that opens the store's page in the browser.
+
+- The steps and pages are in `src/shared/game/storeGuides.ts`, read from the stores' own pages on the date in `STORE_GUIDES_AS_OF`, which the screen shows.
+  Read them all again before moving that date.
+  They are plain text, so they cost no model.
+- The ticks are in the journey as `storeSteps`.
+  A store that is put aside keeps its ticks, and a new round clears only what each release does again: upload, check, publish and play.
+- A console store has no steps here, because its maker shows them only to people it has accepted; nor has a place the person described.
+  The screen says so and points to the GM.
+- For tax the screen says only to look up the country's rules or ask an accountant.
 
 New Game+ has no questions, because it never ends and never shows as done.
 Its page starts the work that comes back again and again (`LIVE_ASKS`): sort what players say, fix a crash, make an update.
@@ -168,12 +190,19 @@ Changing an answer that a later finished step rests on marks that step as needin
 
 `questionsOf` lists a step's questions and leaves out the ones the answers already settle: a flat kind of game is not asked whether it is flat.
 Horror, farming, racing, sports, rhythm and idle can be flat or 3D, so they are asked; `engineGenre` then reads each as the scored kind it is built most like, and as no kind while the look is open.
-Every answer is optional and comes from a closed list, except the idea, what happens when the player fails, and the name of an engine the app does not list (`src/shared/game/answers.ts`).
+Every answer is optional and comes from a closed list,
+except the idea,
+what happens when the player fails,
+what must stay true,
+and the name of an engine the app does not list (`src/shared/game/answers.ts`).
 
 - A mark such as "My pick" shows the choice the app would make, and never makes it.
 - The game's languages keep the order they were picked in, and the first is the language the game is written in.
   The screen offers the common ones, and the file may name any language tag.
 - A picture the person did not make is kept as a reference for the mood only, and the look page says never to ship or copy it.
+- What must stay true, the weakest device and the busiest moment stand under **Answer more questions**, and a helper's page names them only once they are answered.
+- Art the person has already is one answer to who makes the art.
+  **Show the GM my art folder** sends the folder to the GM in a message; its address never goes into the game's files, which may be shared.
 - Console is one choice, and a note says that the console maker must accept the person first and that the computer version comes before it.
   An engine that reaches consoles only with outside help says so.
 - No question is about money, tax or law.
@@ -260,7 +289,7 @@ The page links to the download page, and the GM can teach the setup.
 `GamePaths` (`src/core/game/gamePaths.ts`) is the one writer of a game's `game/` folder, in the game's own project:
 
 - `journey.json` holds the answers, the person's own words, each step's state, what was played, the round and the pictures, with a version.
-  Version 1 had Demo before Plan and no rounds, and version 2 did not know what was played; both open as they are and are saved as version 3.
+  Version 1 had Demo before Plan and no rounds, version 2 did not know what was played, and version 3 kept no steps in the stores; all open as they are and are saved as version 4.
 - `setup.md`, `concept.md`, `look.md`, `engine.md` and `release.md` say the same for helpers, in English, and are written once their step ends.
   `engine.md`, `look.md` and `release.md` are also written as soon as the engine, the style or what helps more people play is chosen, because the GM builds from them before the step ends.
 - `art/` holds copies of the pictures the person added.
