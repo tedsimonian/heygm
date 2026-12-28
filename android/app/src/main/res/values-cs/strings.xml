@@ -3543,6 +3543,7 @@
     <string name="gameEnginePick">Vybrat engine</string>
     <string name="gameEnginePickSub">Zobrazit všechny, které znám: %1$s</string>
     <string name="gameEngineRow">V čem ji postavit</string>
+    <string name="gameEngineStartSmall">Realistické 3D dá hodně práce. Začněte jednou malou úrovní a pak ji rozšiřujte.</string>
     <string name="gameEngineTitle">Který engine má vaši hru pohánět?</string>
     <string name="gameEngineUse">Použít %1$s</string>
     <string name="gameEngineWhy">Engine je program, který hru staví a spouští. Radím podle toho, co hra potřebuje, nikdy podle ceny.</string>
@@ -3708,6 +3709,7 @@
     <string name="gameNoteGodotWeb">Pro web použijte jeho vlastní jazyk GDScript, ne C#.</string>
     <string name="gameNoteHeavy">Potřebuje výkonný počítač.</string>
     <string name="gameNoteLook">Není určený pro takový vzhled.</string>
+    <string name="gameNoteNoEditor">Jeho editor na tomto počítači nefunguje.</string>
     <string name="gameNoteNoTarget">Tuto verzi neumí vytvořit: %1$s</string>
     <string name="gameNoteUsed">Už ho používáte v jiné hře.</string>
     <string name="gameNoteWrapper">Tato verze potřebuje další nástroj: %1$s</string>

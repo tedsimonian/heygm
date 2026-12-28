@@ -3543,6 +3543,7 @@
     <string name="gameEnginePick">Wybierz silnik</string>
     <string name="gameEnginePickSub">Pokaż wszystkie, które znam: %1$s</string>
     <string name="gameEngineRow">Czym ją budujemy</string>
+    <string name="gameEngineStartSmall">Realistyczne 3D wymaga dużo pracy. Zacznij od jednego małego poziomu, a potem go rozbuduj.</string>
     <string name="gameEngineTitle">Jaki silnik ma napędzać twoją grę?</string>
     <string name="gameEngineUse">Użyj %1$s</string>
     <string name="gameEngineWhy">Silnik to program, który buduje i uruchamia grę. Podpowiadam według potrzeb gry, nigdy według ceny.</string>
@@ -3708,6 +3709,7 @@
     <string name="gameNoteGodotWeb">W wersji internetowej użyj jego własnego języka GDScript, a nie C#.</string>
     <string name="gameNoteHeavy">Potrzebuje mocnego komputera.</string>
     <string name="gameNoteLook">Nie jest stworzony do takiego wyglądu.</string>
+    <string name="gameNoteNoEditor">Jego edytor nie działa na tym komputerze.</string>
     <string name="gameNoteNoTarget">Nie zrobi tej wersji: %1$s</string>
     <string name="gameNoteUsed">Używasz go już w innej grze.</string>
     <string name="gameNoteWrapper">Ta wersja potrzebuje dodatkowego narzędzia: %1$s</string>

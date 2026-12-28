@@ -115072,6 +115072,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What to build it with`;
   }
+  function gameEngineStartSmall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتاج العالم ثلاثي الأبعاد الواقعي إلى عمل كثير. ابدأ بمرحلة صغيرة واحدة، ثم وسّعها.`;
+      case "cs":
+        return `Realistické 3D dá hodně práce. Začněte jednou malou úrovní a pak ji rozšiřujte.`;
+      case "de":
+        return `Realistisches 3D macht viel Arbeit. Fang mit einem kleinen Level an und bau es dann aus.`;
+      case "es":
+        return `El 3D realista lleva mucho trabajo. Empieza con un nivel pequeño y hazlo crecer después.`;
+      case "fr":
+        return `La 3D réaliste demande beaucoup de travail. Commencez par un petit niveau, puis agrandissez-le.`;
+      case "ja":
+        return `リアルな3Dは手間がかかります。まず小さなレベルを1つ作り、そこから広げましょう。`;
+      case "ko":
+        return `사실적인 3D는 손이 많이 가요. 작은 레벨 하나로 시작해서 점점 키워 보세요.`;
+      case "pl":
+        return `Realistyczne 3D wymaga dużo pracy. Zacznij od jednego małego poziomu, a potem go rozbuduj.`;
+      case "pt-BR":
+        return `O 3D realista dá muito trabalho. Comece com uma fase pequena e depois a aumente.`;
+      case "ru":
+        return `Реалистичное 3D требует много труда. Начните с одного небольшого уровня, а потом расширяйте его.`;
+      case "vi":
+        return `3D chân thực tốn nhiều công sức. Hãy bắt đầu với một màn nhỏ rồi mở rộng dần.`;
+      case "zh-Hans":
+        return `写实 3D 需要很多工作。先做一个小关卡，再慢慢扩大。`;
+      case "zh-Hant":
+        return `寫實 3D 需要很多工作。先做一個小關卡，再慢慢擴大。`;
+      case "en-XA":
+        return `[Ŕéáļîšţîç 3Ð ţáķéš á ļöţ öƒ ŵöŕķ. Šţáŕţ ŵîţĥ öñé šɱáļļ ļéṽéļ, ţĥéñ ĝŕöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Realistic 3D takes a lot of work. Start with one small level, then grow it.‬`;
+    }
+    return `Realistic 3D takes a lot of work. Start with one small level, then grow it.`;
+  }
   function gameEngineTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -120858,6 +120893,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It is not made for this look.‬`;
     }
     return `It is not made for this look.`;
+  }
+  function gameNoteNoEditor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محرره لا يعمل على هذا الحاسوب.`;
+      case "cs":
+        return `Jeho editor na tomto počítači nefunguje.`;
+      case "de":
+        return `Ihr Editor läuft nicht auf diesem Computer.`;
+      case "es":
+        return `Su editor no funciona en este ordenador.`;
+      case "fr":
+        return `Son éditeur ne fonctionne pas sur cet ordinateur.`;
+      case "ja":
+        return `エディターはこのコンピューターでは動きません。`;
+      case "ko":
+        return `이 엔진의 편집기는 이 컴퓨터에서 실행되지 않아요.`;
+      case "pl":
+        return `Jego edytor nie działa na tym komputerze.`;
+      case "pt-BR":
+        return `O editor dele não roda neste computador.`;
+      case "ru":
+        return `Его редактор не работает на этом компьютере.`;
+      case "vi":
+        return `Trình chỉnh sửa của nó không chạy trên máy tính này.`;
+      case "zh-Hans":
+        return `它的编辑器无法在这台电脑上运行。`;
+      case "zh-Hant":
+        return `它的編輯器無法在這台電腦上執行。`;
+      case "en-XA":
+        return `[Îţš éðîţöŕ ðöéš ñöţ ŕûñ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its editor does not run on this computer.‬`;
+    }
+    return `Its editor does not run on this computer.`;
   }
   function gameNoteNoTarget(input2) {
     const place2 = input2.place;
@@ -403276,6 +403346,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameEnginePick,
     gameEnginePickSub,
     gameEngineRow,
+    gameEngineStartSmall,
     gameEngineTitle,
     gameEngineUse,
     gameEngineWhy,
@@ -403441,6 +403512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameNoteGodotWeb,
     gameNoteHeavy,
     gameNoteLook,
+    gameNoteNoEditor,
     gameNoteNoTarget,
     gameNoteUsed,
     gameNoteWrapper,
@@ -413591,6 +413663,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameEnginePick": [],
     "gameEnginePickSub": ["count"],
     "gameEngineRow": [],
+    "gameEngineStartSmall": [],
     "gameEngineTitle": [],
     "gameEngineUse": ["engine"],
     "gameEngineWhy": [],
@@ -413756,6 +413829,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameNoteGodotWeb": [],
     "gameNoteHeavy": [],
     "gameNoteLook": [],
+    "gameNoteNoEditor": [],
     "gameNoteNoTarget": ["place"],
     "gameNoteUsed": [],
     "gameNoteWrapper": ["place"],

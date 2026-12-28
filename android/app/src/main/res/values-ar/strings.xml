@@ -3763,6 +3763,7 @@
     <string name="gameEnginePick">اختيار محرك</string>
     <string name="gameEnginePickSub">عرض كل المحركات التي أعرفها: %1$s</string>
     <string name="gameEngineRow">بماذا نبنيها</string>
+    <string name="gameEngineStartSmall">يحتاج العالم ثلاثي الأبعاد الواقعي إلى عمل كثير. ابدأ بمرحلة صغيرة واحدة، ثم وسّعها.</string>
     <string name="gameEngineTitle">أي محرك سيشغّل لعبتك؟</string>
     <string name="gameEngineUse">استخدام %1$s</string>
     <string name="gameEngineWhy">المحرك هو البرنامج الذي يبني لعبتك ويشغّلها. أقترح حسب ما تحتاجه لعبتك، وليس حسب السعر أبدًا.</string>
@@ -3928,6 +3929,7 @@
     <string name="gameNoteGodotWeb">للويب، استخدم لغته الخاصة GDScript وليس C#.</string>
     <string name="gameNoteHeavy">يحتاج إلى حاسوب قوي.</string>
     <string name="gameNoteLook">ليس مصممًا لهذا المظهر.</string>
+    <string name="gameNoteNoEditor">محرره لا يعمل على هذا الحاسوب.</string>
     <string name="gameNoteNoTarget">لا يمكنه صنع هذه النسخة: %1$s</string>
     <string name="gameNoteUsed">سبق أن استخدمته في لعبة أخرى.</string>
     <string name="gameNoteWrapper">تحتاج هذه النسخة إلى أداة إضافية: %1$s</string>

@@ -224,9 +224,10 @@ Two engines of one family are never offered side by side, and a game only for th
 Beside the suggestions the person can always pick any listed engine, use another engine by typing its name, or use none.
 A typed name is matched whole (`engineNamed`): a near match could be a different engine, so it stays what the person typed.
 A tiny flat game for the browser is told first that it needs no engine.
+An engine whose editor does not run on the computer HeyGM runs on says so, and stays as easy to pick, because the game decides and the person may have another computer.
+Someone new to code who wants realistic 3D is told to start with one small level; the suggested engines stay the same.
 
 The engines' names are in the app's one list, `src/shared/engines.ts`, and the facts are in `src/shared/game/engineFacts.ts`, read from each engine's own pages on the date in `ENGINE_FACTS_AS_OF`.
-An id there is the engine's skill folder in the Game craft runbook without `engine-`.
 The scores are judgments, not measurements.
 
 ## The first version

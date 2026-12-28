@@ -2989,6 +2989,7 @@ gameEngineOwnWay
 gameEnginePick		
 gameEnginePickSub	count	
 gameEngineRow		
+gameEngineStartSmall		
 gameEngineTitle		
 gameEngineUse	engine	
 gameEngineWhy		
@@ -3154,6 +3155,7 @@ gameNoteGenre
 gameNoteGodotWeb		
 gameNoteHeavy		
 gameNoteLook		
+gameNoteNoEditor		
 gameNoteNoTarget	place	
 gameNoteUsed		
 gameNoteWrapper	place	

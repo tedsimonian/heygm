@@ -635,6 +635,59 @@ test("an existing game opens at the step it is in, with its engine known", async
   }
 });
 
+test("the engine question warns before a pick, and never takes a choice away", async () => {
+  test.setTimeout(120_000);
+  const launched = await launchApp({ withMockProvider: true });
+  try {
+    const { page, app } = launched;
+    const never = { design: "never", code: "never", art: "never", release: "never" } as const;
+    await givenGame(page, "Moth Post", {
+      set: { genre: "action3d", look: "realistic3d", platforms: ["windows"], levels: never },
+    });
+    await page.locator("[data-game-pick-engine]").click();
+    await at(page, "prototype/engine");
+    await expect(page.getByText(m.gameEngineStartSmall())).toBeVisible();
+    // The advice takes no engine away: the two that suit the vision are still first.
+    for (const id of ["unreal", "unity"])
+      await expect(page.locator(`[data-game-suggested="${id}"]`)).toBeVisible();
+    await picture(page, "60-start-small");
+    const before = await resizeWindow(app, page, SMALLEST_WINDOW);
+    await expect(page.getByText(m.gameEngineStartSmall())).toBeInViewport({ ratio: 1 });
+    await picture(page, "61-start-small-smallest");
+    await resizeWindow(app, page, before);
+    await page
+      .locator("[data-game-path]")
+      .getByRole("button", { name: m.gameBack(), exact: true })
+      .click();
+    await at(page, "prototype");
+    await page.keyboard.press("Escape");
+    await givenGame(page, "Fog Bell", {
+      set: { genre: "rpg2d", look: "2d", platforms: ["windows"], levels: never },
+    });
+    await page.locator("[data-game-mine]").click();
+    await page.locator("[data-game-open]").filter({ hasText: "Fog Bell" }).click();
+    await expect(page.locator("[data-game-which]")).toContainText("Fog Bell");
+    await page.locator("[data-game-pick-engine]").click();
+    await at(page, "prototype/engine");
+    await expect(page.getByText(m.gameEngineStartSmall())).toHaveCount(0);
+    const system = await page.evaluate(async () => (await window.heygm.playtest.get())?.system);
+    await page.locator('[data-game-engine-way="list"]').click();
+    const maker = page.locator('[data-game-engine="rpgmaker"]');
+    // RPG Maker's editor has no Linux version.
+    await expect(maker.getByText(m.gameNoteNoEditor())).toHaveCount(system === "linux" ? 1 : 0);
+    await picture(page, "62-no-editor");
+    await resizeWindow(app, page, SMALLEST_WINDOW);
+    await maker.scrollIntoViewIfNeeded();
+    await picture(page, "63-no-editor-smallest");
+    await maker.click();
+    await at(page, "prototype/engineReady");
+    await expect(page.locator("[data-game-error]")).toHaveCount(0);
+    await picture(page, "64-rpgmaker-picked");
+  } finally {
+    await launched.close();
+  }
+});
+
 test("the first version starts from its button, with nothing to send", async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ withMockProvider: true });

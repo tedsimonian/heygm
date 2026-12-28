@@ -2880,6 +2880,7 @@
 "gameEnginePick" = "Elegir un motor";
 "gameEnginePickSub" = "Ver los %1$@ que conozco";
 "gameEngineRow" = "Con qué construirlo";
+"gameEngineStartSmall" = "El 3D realista lleva mucho trabajo. Empieza con un nivel pequeño y hazlo crecer después.";
 "gameEngineTitle" = "¿Qué motor debe mover tu juego?";
 "gameEngineUse" = "Usar %1$@";
 "gameEngineWhy" = "Un motor es el programa que construye y ejecuta tu juego. Sugiero según lo que tu juego necesita, nunca por el precio.";
@@ -3045,6 +3046,7 @@
 "gameNoteGodotWeb" = "Para la web, usa su propio lenguaje GDScript, no C#.";
 "gameNoteHeavy" = "Necesita un ordenador potente.";
 "gameNoteLook" = "No está pensado para este aspecto.";
+"gameNoteNoEditor" = "Su editor no funciona en este ordenador.";
 "gameNoteNoTarget" = "No puede crear esta versión: %1$@";
 "gameNoteUsed" = "Lo usaste en otro juego.";
 "gameNoteWrapper" = "Esta versión necesita otra herramienta: %1$@";
