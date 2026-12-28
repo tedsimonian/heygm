@@ -6,7 +6,7 @@ import { CUSTOM_TOKEN_FAILURE } from "@shared/customApi";
 import { scratchDir } from "../helpers/scratchDirs";
 import { customApiBlock, customApiForm, fillCustomApi, saveCustomApi } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereFirstMateLives, justTalkFromStart } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import {
@@ -118,8 +118,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     await pressKey(page.getByRole("tab", { name: "Intelligence" }), "Escape");
     refuseNext = true;
     const input = promptInput(page);
-    await input.fill(`${ANSWER_PROMPT_MARKER}: answer through the gateway`);
-    await pressKey(input, "Enter");
+    await justTalkFromStart(page, `${ANSWER_PROMPT_MARKER}: answer through the gateway`);
     await showCard(page, MOCK_ANSWER_TITLE);
     await expect(
       cardBody(page, MOCK_ANSWER_TITLE).getByText(MOCK_ANSWER_TEXT, { exact: true }),

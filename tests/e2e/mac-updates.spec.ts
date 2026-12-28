@@ -102,7 +102,7 @@ test("update consent exposes progress, and an installation error offers the rele
           await app.evaluate(() => globalThis.__macUpdateFixture.progress(42));
           await expect(
             panel.getByRole("progressbar", { name: UPDATE_WORDS.progress }),
-          ).toHaveAttribute("value", "42");
+          ).toHaveAttribute("aria-valuetext", "42%");
         });
         await regionShot(panel, test.info().outputPath("update-progress-dark.png"));
         await demo.step(async () => {
@@ -138,6 +138,8 @@ test("switching channels cancels a pending download without installing it", asyn
     await pressKey(page.getByRole("button", { name: /Update available/ }), "Enter");
     await pressKey(page.getByRole("button", { name: UPDATE_WORDS.restart }), "Enter");
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(1);
+    // The update's tray lies over the whole window, so it closes before Settings opens.
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "General", exact: true }).click();
     const group = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
@@ -168,10 +170,9 @@ test("a direct stable installation offers keyboard update consent", async () => 
       await setThemeViaSettings(launched.page, theme);
       await runFromSearch(launched.app, launched.page, "updates.show");
       const panel = launched.page.locator("[data-update-channel]");
-      // INF-3405, the captain's direction B: Check for updates comes first, then the next step.
-      await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeFocused();
-      await launched.page.keyboard.press("Tab");
+      // The next step comes first; another check waits under Details.
       await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeFocused();
+      await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeHidden();
       expect(await launched.app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
       await regionShot(panel, test.info().outputPath(`update-after-${theme}.png`));
       if (theme === "dark")
@@ -212,6 +213,7 @@ test("a staged update offers a keyboard restart retry and locks channel changes"
     ).toBeVisible();
     await expect(panel.getByRole("alert")).toHaveText(UPDATE_PROBLEMS.staged);
     await regionShot(panel, test.info().outputPath("update-ready-dark.png"));
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "General", exact: true }).click();
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
@@ -296,8 +298,11 @@ test("an update saves running work first, and Update later installs nothing, by 
     );
     await regionShot(panel, test.info().outputPath("update-saving-dark.png"));
 
-    await focusOn(page.getByRole("button", { name: /Update available/ }));
+    // The tray holds the keyboard while it is open: Tab away from Update later and back to it.
+    await focusOn(panel.getByRole("button", { name: UPDATE_WORDS.later }));
     await page.keyboard.press("Tab");
+    await expect(panel.getByRole("button", { name: UPDATE_WORDS.later })).not.toBeFocused();
+    await page.keyboard.press("Shift+Tab");
     await untilFocused(panel.getByRole("button", { name: UPDATE_WORDS.later }));
     await page.keyboard.press("Enter");
     await expect(panel.locator("[data-update-line]")).toContainText(UPDATE_LATER);
@@ -308,6 +313,7 @@ test("an update saves running work first, and Update later installs nothing, by 
     // Update later from command search lets the next save go too.
     await update(2);
     await expect(panel.locator("[data-update-waiting]")).toBeVisible();
+    await page.keyboard.press("Escape");
     await runFromSearch(app, page, "updates.later");
     await expect.poll(() => fixture("saves")).toBe(2);
     await runFromSearch(app, page, "updates.show");
@@ -475,16 +481,16 @@ test("Check for updates finds a release published within the same four hours, by
     const panel = page.locator("[data-update-channel]");
     await expect(panel.locator("[data-update-line]")).toHaveText(await line.innerText());
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.restart })).toBeVisible();
+    await pressKey(panel.locator("summary"), "Enter");
     await expect(panel.getByRole("button", { name: UPDATE_WORDS.check })).toBeVisible();
     expect(await app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(0);
     await page.keyboard.press("Escape");
 
     // An even newer release: the row's Check for updates finds it, and nothing downloads.
-    // The notice opened from the main window, so Settings opens again by its command.
+    // The notice opened over Settings, so the row is still there once it closes.
     await app.evaluate(() => {
       globalThis.__macUpdateFixture.targets.stable = "0.1.32";
     });
-    await runFromSearch(app, page, "settings.open");
     await expect(button).toBeVisible();
     await pressKey(button, "Enter");
     await expect(line).toHaveText(
@@ -534,8 +540,8 @@ test("a download the network ended says it stopped, keeps its error in the updat
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(1);
     await app.evaluate(() => globalThis.__macUpdateFixture.progress(42));
     await expect(panel.getByRole("progressbar", { name: UPDATE_WORDS.progress })).toHaveAttribute(
-      "value",
-      "42",
+      "aria-valuetext",
+      "42%",
     );
     await app.evaluate(() => globalThis.__macUpdateFixture.drop("net::ERR_CONNECTION_RESET"));
     await expect(panel.getByRole("alert")).toContainText(m.updateDownloadStopped());

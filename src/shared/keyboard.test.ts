@@ -110,6 +110,7 @@ describe("the command catalog", () => {
       "cards.previous-tab",
       "story.open",
       "words.open",
+      "editors.open", // The editors open from their button, or are chosen by name.
       "work.open",
       "game.open", // The game path opens from its flag, or is chosen by name.
       "settings.keyboard",
@@ -259,6 +260,7 @@ describe("the command catalog", () => {
       "cards.previous-tab",
       "story.open",
       "words.open",
+      "editors.open", // The editors open from their button, or are chosen by name.
       "work.open",
       "settings.open",
       "game.open", // The game path opens from its flag, or is chosen by name.

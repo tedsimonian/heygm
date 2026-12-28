@@ -1146,6 +1146,11 @@ export class FirstmateAgent {
     return this.seat.disconnectAccount(accountId);
   }
 
+  /** The first launch says whether its gate is up, which asks for a first sign-in itself. */
+  readsGate(gateUp: () => boolean): void {
+    this.seat.gateUp = gateUp;
+  }
+
   /** Local preflight's chosen model, or its normal initial Auto choice; never opens a session. */
   preflightModel(): { provider: string; id: string } | undefined {
     return this.seat.preflightModel();

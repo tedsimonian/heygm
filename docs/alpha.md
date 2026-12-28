@@ -73,6 +73,17 @@ The host enables native replacement only for an installed release Mac, not a dev
 - **Settings and controlling views.**
   Settings → General places keyboard-accessible Stable and Alpha choices next to Version; under a policy's lock the row shows the locked channel and its sources instead, on every kind of copy.
   The Version row and the top-right update notice draw one update part (`src/renderer/src/app/UpdateStepView.tsx`) from one ladder (`updateStep`, `src/renderer/src/app/updateStep.ts`): for every state a line that says where the update stands and, beside it, a button that takes the next step, with at most one more control.
+  In the top bar an update is one word with a lamp: New version, a percent or Installing, Restart, or Stopped (`UpdateChip`, `src/renderer/src/app/UpdateTray.tsx`).
+  Its tray holds the GM,
+  a title,
+  one line,
+  the step's button and **Later**,
+  and a bar of blocks while something downloads;
+  the channel,
+  the version's line,
+  the installed version and Check for updates wait under **Details** (`UpdatePanel`,
+  `src/renderer/src/app/UpdateIndicator.tsx`).
+  **Update and restart** is the one consent: the update downloads while the person works, saves the crew's work, closes the app and opens it again.
   Up to date, a copy ahead of its channel, or no release yet: the line says so and when the release source last answered (`checkedAt`; "Up to date on Stable.
   Checked just now."), with Check for updates.
   Check for updates reads the release source now on every copy whose installation the app knows, past the 4-hour saved answer, and joins a check already reading (`checkNow`, `inf:update:check`); command search's Check for updates and the app menu's Check for Updates… open Settings → General with focus on the row's Check for updates, or its next step where it offers none, and press Check for updates.

@@ -117,6 +117,13 @@ export function isSettingsOnly(id: WordId): boolean {
 /** Letters that stand in words split by spaces; Chinese, Japanese and Korean words touch their neighbours. */
 const LETTER = "[\\p{Script=Latin}\\p{Script=Cyrillic}\\p{Script=Arabic}\\p{M}\\p{N}_]";
 
+/** Whether a word is what `search` looks for: it, or a word in its meaning, starts so. */
+export function wordAnswers(id: WordId, search: string): boolean {
+  const typed = search.trim().toLowerCase();
+  const start = new RegExp(`(?<!${LETTER})${typed.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")}`, "u");
+  return [...wordForms(id), wordText(id)].some((words) => start.test(words.toLowerCase()));
+}
+
 /** A form as written, each word also with a capital where a sentence or a title starts with it. */
 function withCapitals(form: string): string {
   const escaped = (text: string) => text.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");

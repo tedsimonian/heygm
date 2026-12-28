@@ -4,6 +4,7 @@ import {
   isSettingsOnly,
   WORD_GROUPS,
   WORD_IDS,
+  wordAnswers,
   wordForms,
   wordName,
   wordPattern,
@@ -64,6 +65,15 @@ describe("HeyGM's own words", () => {
   it("leaves longer words, paths and addresses alone", () => {
     expect(found("GMs demoed democracy at demo.example.com, /demo/run and gm")).toEqual([]);
     expect(found("Done with the demo.")).toEqual(["demo:demo"]);
+  });
+
+  it("finds a word in the list by how it, or a word in its meaning, starts", () => {
+    const answers = (search: string) => WORD_IDS.filter((id) => wordAnswers(id, search));
+    expect(answers("art")).toEqual(["art"]);
+    expect(answers(" Unity ")).toEqual(["engine", "mcp"]);
+    expect(answers("(")).toEqual([]);
+    expect(answers("")).toEqual(WORD_IDS);
+    inLanguage("ja", () => expect(answers("効果音")).toEqual(["sound"]));
   });
 
   it("puts every word in one group, each with a name of its own", () => {

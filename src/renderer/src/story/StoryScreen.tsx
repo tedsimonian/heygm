@@ -22,6 +22,7 @@ import { openGamePath } from "../game/gamePathStore";
 import { Finds } from "./Finds";
 import { PickSelect } from "./fields";
 import { Lines } from "./Lines";
+import { landInNew } from "./landInNew";
 import { OutlineEditor } from "./OutlineEditor";
 import { lastStory, rememberStory, useStoryAsk } from "./openStory";
 import { PageEditor, type PageEditorHandle } from "./PageEditor";
@@ -520,7 +521,12 @@ function StartWriting({
       <h2>{empty ? m.storyEmptyTitle() : m.storyWriteTitle()}</h2>
       <p>{m.storyWriteBody()}</p>
       <div data-story-row="wrap">
-        <Button variant="primary" data-story-write="" disabled={busy} onClick={() => run(onWrite)}>
+        <Button
+          variant="primary"
+          data-story-write=""
+          disabled={busy}
+          onClick={() => landInNew(() => run(onWrite), "[data-story-body]")}
+        >
           {m.storyWriteStart()}
         </Button>
         {empty ? (
