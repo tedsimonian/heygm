@@ -4,7 +4,7 @@
       "id": "game-languages",
       "kind": "feature",
       "title": "Make your game speak more languages",
-      "body": "Ask for your game in another language, and the crew plans it, keeps the game's words in language files, writes a draft translation and checks that nothing is missing. It says which languages a real reader still needs to check.",
+      "body": "Ask for your game in another language, and your helpers plan it, keep the game's words in language files, write a draft translation and check that nothing is missing. It says which languages a real reader still needs to check.",
       "area": "crewmates",
       "noPicture": "The help is in how the crew builds a game, so no screen of the app changes.",
       "noDocsSite": "The docs site here is the original app's and is not published.",

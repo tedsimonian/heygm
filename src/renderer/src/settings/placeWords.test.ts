@@ -16,9 +16,9 @@ describe("a card's Settings button names its place", () => {
       ).toBe("Settings › Games and tools › HeyGM command");
       expect(
         settingsPlaceWords({
-          effect: { kind: "open", target: "settings", section: "general", item: "show-in-dock" },
+          effect: { kind: "open", target: "settings", section: "general", item: "start-at-login" },
         }),
-      ).toBe("Settings › Look and sound › Show in dock");
+      ).toBe("Settings › Basics › Start at login");
       // A section's own item, such as a project's id, names the page.
       expect(
         settingsPlaceWords({

@@ -10,13 +10,12 @@ import { type DesktopConventions, desktopConventions } from "@shared/platform";
 
 /**
  * This computer's desktop, as the app reads it (src/shared/platform.ts): a
- * journey asks it whether the window has the Mac's material and Dock, its
- * app menu and its keys, rather than naming a system.
+ * journey asks it for its app menu and its keys, rather than naming a system.
  */
 export const THIS_DESKTOP: DesktopConventions = desktopConventions(process.platform);
 
-/** Whether the app sets an app menu here: a Mac's, never a desktop whose window draws its own controls. */
-export const HAS_APP_MENU = THIS_DESKTOP.windowControls === "system";
+/** Whether the app sets an app menu here: only a Mac shows one. */
+export const HAS_APP_MENU = THIS_DESKTOP.menuBar;
 
 /** A command's key hint as this computer draws it: `⌘\` on a Mac, `Ctrl+\` on Linux (`keyHint`). */
 export function hintOf(id: CommandId): string {

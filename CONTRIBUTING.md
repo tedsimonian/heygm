@@ -89,8 +89,10 @@ pnpm dev          # run the app
 pnpm typecheck
 pnpm check        # the project's own rules
 pnpm test path/to/your.test.ts
+node scripts/release-notes.ts change --base origin/main   # your change file
 ```
 
+- Add one change file in `release-notes/changes/`. It says in plain words what a person notices, and how big the change is: `patch`, `minor` or `major`. `docs/releases.md` shows one.
 - One change in each pull request, at most 1,000 changed lines. Smaller is better.
 - Do not overengineer. Add the least that solves the problem.
 - Start the title with its kind: `feat`, `fix`, `docs`, `refactor`, `perf`, `test` or `chore`. For example, `fix(wizard): keep the picked engine`.

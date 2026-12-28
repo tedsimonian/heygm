@@ -2122,7 +2122,7 @@
     <string name="commandUpdatesLater">Atualizar mais tarde</string>
     <string name="commandUpdatesLaterWords">atualização, depois, cancelar, salvando, trabalho</string>
     <string name="commandUpdatesShow">Mostrar a atualização disponível</string>
-    <string name="commandUpdatesShowWords">atualização, atualizar, reiniciar, estável, alfa</string>
+    <string name="commandUpdatesShowWords">atualização, atualizar, reiniciar, estável, beta</string>
     <string name="commandUsageUnit">Trocar as unidades de Uso</string>
     <string name="commandUsageUnitWords">tokens, custo, dólares, estimativa</string>
     <string name="commandUsageWrapped">Abrir Wrapped</string>
@@ -2993,6 +2993,15 @@
     <string name="editorTreeStart">Início</string>
     <string name="editorTreeTry">Testar uma build</string>
     <string name="editorTreeTryHint">Clique em um para pegá-lo junto com o caminho. Isso não muda nada no seu jogo.</string>
+    <string name="editorTry">Testar</string>
+    <string name="editorTryBefore">Antes</string>
+    <string name="editorTryCopy">Uma cópia da regra do seu jogo. Jogue para ter certeza.</string>
+    <string name="editorTryGame">Seu jogo agora</string>
+    <string name="editorTryHint">Usa seus números, salvos ou não.</string>
+    <string name="editorTryNever">Nunca</string>
+    <string name="editorTryNow">Com a sua mudança</string>
+    <string name="editorTryWhich">Qual</string>
+    <string name="editorTryWrong">Este teste não funciona com estes números.</string>
     <string name="editorUndo">Desfazer</string>
     <string name="editorUnreadable">Não foi possível ler o arquivo deste editor.</string>
     <plurals name="editorUnsaved">
@@ -11184,7 +11193,7 @@
     <string name="settingsTwoHomes">Outro computador também diz que executa seu GM, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesNamed">%1$s também diz que executa seu GM, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesStay">Este computador fica com %1$s. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu GM e mantém uma cópia.</string>
-    <string name="settingsUpdateChannelAbout">“Estável” acompanha as versões publicadas. “Alfa” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.</string>
+    <string name="settingsUpdateChannelAbout">“Estável” acompanha as versões publicadas. “Beta” inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.</string>
     <string name="settingsUpdateChannelCask">Esta cópia segue o cask do Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para atualizar esta cópia, execute</string>
     <string name="settingsUpdateChannelFollowsHere">Todos os computadores acompanham a versão deste computador.</string>
@@ -12132,7 +12141,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">Não foi possível transcrever isso. Você ainda pode digitar.</string>
     <string name="shellTranscribeGraphicsMemory">O ditado precisa de cerca de 2,5 GB de memória da placa de vídeo, mais do que este computador tem livre. Você ainda pode digitar.</string>
-    <string name="shellUpdateAlpha">Atualizações alfa</string>
+    <string name="shellUpdateAlpha">Atualizações beta</string>
     <string name="shellUpdateAvailable">Atualização disponível: %1$s</string>
     <string name="shellUpdateBack">Voltar ao meu estúdio</string>
     <string name="shellUpdateChipNew">Nova versão</string>
@@ -13158,8 +13167,9 @@
     <string name="updateAppImageMissing">O HeyGM não encontra a AppImage de onde está rodando, então nada foi instalado.</string>
     <string name="updateAppImageNotReplaced">O HeyGM não consegue substituir %1$s. Mova o arquivo para uma pasta sua, como sua pasta pessoal, e tente de novo.</string>
     <string name="updateAvailable">A versão %1$s está disponível.</string>
+    <string name="updateByHandMac">O HeyGM ainda não consegue se atualizar sozinho no Mac. Quando sair uma nova versão, baixe-a e instale-a por cima desta. Seus jogos e ajustes continuam aqui.</string>
     <string name="updateCaskFailed">O Homebrew não conseguiu atualizar o HeyGM, então nada mudou. Execute %1$s no Terminal para ver o motivo.</string>
-    <string name="updateChannelAlpha">Alfa</string>
+    <string name="updateChannelAlpha">Beta</string>
     <string name="updateChannelFailed">Não foi possível trocar o canal de atualização. Tente de novo quando nenhuma atualização estiver em andamento.</string>
     <string name="updateChannelLetGo">O canal mudou, então a atualização anterior foi cancelada.</string>
     <string name="updateChannelNotRecorded">O HeyGM não conseguiu registrar o canal da atualização, então nada foi instalado.</string>
@@ -13179,6 +13189,7 @@
     <string name="updateDownloading">Baixando a %1$s</string>
     <string name="updateDownloadingButton">Baixando…</string>
     <string name="updateFromTerminal">Esta instalação é atualizada pelo terminal.</string>
+    <string name="updateGetNewVersion">Baixar a nova versão</string>
     <string name="updateInstallAsksPassword">“Instalar” pede sua senha e depois o HeyGM inicia de novo.</string>
     <string name="updateInstallReplaces">“Instalar” substitui esta cópia e depois o HeyGM inicia de novo.</string>
     <string name="updateInstallerNoStart">O instalador não conseguiu iniciar, então nada foi instalado.</string>

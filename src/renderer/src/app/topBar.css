@@ -112,7 +112,7 @@
     padding: 0 9px;
   }
 }
-/* In the smallest window (960px) the Reduced motion badge is its dot: readers still hear its name, and its panel says it. */
+/* The smallest window (960px), and one zoomed in: the longest languages need this room. The Reduced motion badge is its dot: readers still hear its name, and its panel says it. */
 @media (max-width: 1000px) {
   [data-reduced-motion-name] {
     display: none;
@@ -126,6 +126,7 @@
   }
   .fm-bar-word {
     padding: 0 6px;
+    font-size: var(--text-sm);
   }
 }
 @media (max-width: 900px) {

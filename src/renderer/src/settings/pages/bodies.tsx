@@ -17,7 +17,6 @@ import {
   StudioOpenRow,
   ThemesPage,
   useSavedLook,
-  WindowWashRow,
 } from "../AppearanceTab";
 import { CardLinksSection } from "../CardLinksSection";
 import { ClaudePolicySection } from "../ClaudePolicySection";
@@ -30,7 +29,6 @@ import {
   NotificationsRow,
   PrivateDetailsRow,
   PurgeRow,
-  ShowInDockRow,
   StartAtLoginRow,
   StopRow,
   VersionPage,
@@ -98,10 +96,6 @@ function Look() {
           <KeepMaximizedRow />
           <SideBySideRow />
           <StudioOpenRow />
-          <WindowWashRow />
-        </From>
-        <From section="general">
-          <ShowInDockRow />
         </From>
       </MoreOptions>
     </PageRows>

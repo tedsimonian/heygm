@@ -1956,7 +1956,7 @@
     <string name="commandUpdatesLater">後でアップデート</string>
     <string name="commandUpdatesLaterWords">アップデート, 後で, キャンセル, 保存中, 作業</string>
     <string name="commandUpdatesShow">利用可能なアップデートを表示</string>
-    <string name="commandUpdatesShowWords">アップデート, 再起動, 安定版, アルファ版</string>
+    <string name="commandUpdatesShowWords">アップデート, 再起動, 安定版, ベータ版</string>
     <string name="commandUsageUnit">使用量の単位を切り替える</string>
     <string name="commandUsageUnitWords">トークン, 費用, ドル, 見積もり</string>
     <string name="commandUsageWrapped">Wrappedを開く</string>
@@ -2795,6 +2795,15 @@
     <string name="editorTreeStart">スタート</string>
     <string name="editorTreeTry">ビルドを試す</string>
     <string name="editorTreeTryHint">押すと、そこまでの道ごと取得します。ゲームは変わりません。</string>
+    <string name="editorTry">ためす</string>
+    <string name="editorTryBefore">変更前</string>
+    <string name="editorTryCopy">ゲームのルールの写しです。確かめるには遊んでみてください。</string>
+    <string name="editorTryGame">今のゲーム</string>
+    <string name="editorTryHint">保存前の数値もそのまま使います。</string>
+    <string name="editorTryNever">起こらない</string>
+    <string name="editorTryNow">変更後</string>
+    <string name="editorTryWhich">どれ</string>
+    <string name="editorTryWrong">この数値ではテストできません。</string>
     <string name="editorUndo">取り消す</string>
     <string name="editorUnreadable">このエディターのファイルを読み込めませんでした。</string>
     <plurals name="editorUnsaved">
@@ -10562,7 +10571,7 @@
     <string name="settingsTwoHomes">別のコンピューターも、自分で引き継いだあとGMを実行していると言っています。</string>
     <string name="settingsTwoHomesNamed">%1$s も、自分で引き継いだあとGMを実行していると言っています。</string>
     <string name="settingsTwoHomesStay">このコンピューターは %1$s のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方はGMの実行をやめ、コピーを置きます。</string>
-    <string name="settingsUpdateChannelAbout">「安定版」は公開済みのリリースに従います。「アルファ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。</string>
+    <string name="settingsUpdateChannelAbout">「安定版」は公開済みのリリースに従います。「ベータ版」には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。</string>
     <string name="settingsUpdateChannelCask">このコピーは Homebrew の cask %1$s に従います。</string>
     <string name="settingsUpdateChannelCommand">このコピーをアップデートするには、次を実行します:</string>
     <string name="settingsUpdateChannelFollowsHere">すべてのコンピューターがこのコンピューターのバージョンに追従します。</string>
@@ -11462,7 +11471,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">文字に起こせませんでした。入力はできます。</string>
     <string name="shellTranscribeGraphicsMemory">音声入力にはグラフィックカードのメモリが約 2.5 GB 必要ですが、このコンピューターの空きでは足りません。入力はできます。</string>
-    <string name="shellUpdateAlpha">アルファ版のアップデート</string>
+    <string name="shellUpdateAlpha">ベータ版のアップデート</string>
     <string name="shellUpdateAvailable">アップデートがあります：%1$s</string>
     <string name="shellUpdateBack">スタジオに戻る</string>
     <string name="shellUpdateChipNew">新しいバージョン</string>
@@ -12420,8 +12429,9 @@
     <string name="updateAppImageMissing">HeyGM は実行元の AppImage を見つけられないため、何もインストールしませんでした。</string>
     <string name="updateAppImageNotReplaced">HeyGM は %1$s を置き換えられません。ホームフォルダなど、自分が所有するフォルダに移動して、もう一度お試しください。</string>
     <string name="updateAvailable">バージョン %1$s を利用できます。</string>
+    <string name="updateByHandMac">Mac の HeyGM は、まだ自動で更新できません。新しいバージョンが出たら、ダウンロードしてこのバージョンに上書きインストールしてください。ゲームと設定はそのまま残ります。</string>
     <string name="updateCaskFailed">Homebrew が HeyGM をアップグレードできなかったため、何も変わっていません。理由を確認するには、ターミナルで %1$s を実行してください。</string>
-    <string name="updateChannelAlpha">アルファ版</string>
+    <string name="updateChannelAlpha">ベータ版</string>
     <string name="updateChannelFailed">アップデートチャンネルを変更できませんでした。進行中のアップデートが終わってから、もう一度お試しください。</string>
     <string name="updateChannelLetGo">チャンネルが変わったため、前のアップデートはキャンセルされました。</string>
     <string name="updateChannelNotRecorded">HeyGM はアップデートのチャンネルを記録できなかったため、何もインストールしませんでした。</string>
@@ -12441,6 +12451,7 @@
     <string name="updateDownloading">%1$s をダウンロードしています</string>
     <string name="updateDownloadingButton">ダウンロード中…</string>
     <string name="updateFromTerminal">このインストールはターミナルからアップデートします。</string>
+    <string name="updateGetNewVersion">新しいバージョンを入手</string>
     <string name="updateInstallAsksPassword">「インストール」を押すとパスワードを求められ、その後 HeyGM がもう一度起動します。</string>
     <string name="updateInstallReplaces">「インストール」を押すとこのコピーが置き換えられ、その後 HeyGM がもう一度起動します。</string>
     <string name="updateInstallerNoStart">インストーラーを起動できなかったため、何もインストールしませんでした。</string>

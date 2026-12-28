@@ -27,7 +27,6 @@ Typing in it opens command search on Settings' rows alone with the words typed s
 **A tab.**
 One row, at least 40 px tall, the column's full width, `--space-1` by `--space-3` of padding, `--radius-s`, its label at `--text-base` / 500, left-aligned; a long label wraps and the row grows.
 At rest the label is `--fg-2` with no fill; under the pointer it lifts to `--fg-1` on `--bg-1`.
-On the see-through window the label rests at `--fg-2`, hover fills `--bg-1` at 35% and the chosen tab `--bg-1` at 55% (below).
 The chosen tab is `--fg-1` on `--bg-2` with a 3 px `--accent` bar on its leading edge that stops where the corners begin.
 Colour and fill change over `--dur-fast`; the bar is a cut.
 
@@ -40,11 +39,3 @@ The search field is a Tab stop of its own, just before the tabs; reaching it ope
 The tabs are one Tab stop on the chosen tab, and one of the parts F6 moves between. ↑ and ↓ move to the previous and next tab and show it, wrapping around; ← and → do the same, so the keys from the old row still work; Home and End go to the first and last.
 The keyboard draws the focus ring around the whole tab row, over its fill.
 An inner page takes focus on Back when it opens, and Back gives focus to the Open button it came from.
-
-**On the see-through window.**
-The Mac's see-through window (`html[data-window-material="translucent"]`, the app's `docs/translucent-window.md`) shows the desktop behind Settings, so Settings is retuned there and only there.
-While Settings shows, the body's one tint rises to at least 65%, fading over `--dur-med` and back on leaving; a Window wash already stronger is kept.
-Every box in the section fills with its `--bg-1` or `--bg-2` at 55%, so it takes the hue behind it instead of standing as an opaque slab.
-Neighboring Settings rows join into one box per section: the rows keep their padding, lose the 12 px gap and their inner corners, and are parted by `--line-1` hairlines.
-Quiet text - section labels and row descriptions - is `--fg-2` instead of `--fg-3`.
-Opaque windows, Reduce transparency included, keep solid `--bg-1` boxes one per row, `--fg-3` quiet text and the chosen tab on `--bg-2`.

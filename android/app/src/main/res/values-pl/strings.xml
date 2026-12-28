@@ -2205,7 +2205,7 @@
     <string name="commandUpdatesLater">Zaktualizuj później</string>
     <string name="commandUpdatesLaterWords">aktualizacja, później, anuluj, zapisywanie, praca</string>
     <string name="commandUpdatesShow">Pokaż dostępną aktualizację</string>
-    <string name="commandUpdatesShowWords">aktualizacja, uruchom ponownie, stabilna, alfa</string>
+    <string name="commandUpdatesShowWords">aktualizacja, uruchom ponownie, stabilna, beta</string>
     <string name="commandUsageUnit">Przełącz jednostki Użycia</string>
     <string name="commandUsageUnitWords">tokeny, koszt, dolary, szacunek</string>
     <string name="commandUsageWrapped">Otwórz Wrapped</string>
@@ -3092,6 +3092,15 @@
     <string name="editorTreeStart">Start</string>
     <string name="editorTreeTry">Wypróbuj build</string>
     <string name="editorTreeTryHint">Kliknij element, żeby go wziąć razem z drogą do niego. W grze nic się nie zmieni.</string>
+    <string name="editorTry">Wypróbuj</string>
+    <string name="editorTryBefore">Przedtem</string>
+    <string name="editorTryCopy">Kopia zasady twojej gry. Zagraj, żeby mieć pewność.</string>
+    <string name="editorTryGame">Twoja gra teraz</string>
+    <string name="editorTryHint">Używa twoich liczb, zapisanych lub nie.</string>
+    <string name="editorTryNever">Nigdy</string>
+    <string name="editorTryNow">Z twoją zmianą</string>
+    <string name="editorTryWhich">Które</string>
+    <string name="editorTryWrong">Ten test nie działa z tymi liczbami.</string>
     <string name="editorUndo">Cofnij</string>
     <string name="editorUnreadable">Nie udało się odczytać pliku tego edytora.</string>
     <plurals name="editorUnsaved">
@@ -11495,7 +11504,7 @@
     <string name="settingsTwoHomes">Inny komputer też twierdzi, że działa na nim twój GM, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesNamed">Komputer %1$s też twierdzi, że działa na nim twój GM, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesStay">Ten komputer pozostaje przy komputerze %1$s. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego GM i będzie przechowywać kopię.</string>
-    <string name="settingsUpdateChannelAbout">„Stabilny” podąża za opublikowanymi wydaniami. „Alfa” obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.</string>
+    <string name="settingsUpdateChannelAbout">„Stabilny” podąża za opublikowanymi wydaniami. „Beta” obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.</string>
     <string name="settingsUpdateChannelCask">Ta kopia jest aktualizowana przez Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Aby zaktualizować tę kopię, uruchom</string>
     <string name="settingsUpdateChannelFollowsHere">Każdy komputer podąża za wersją tego komputera.</string>
@@ -12467,7 +12476,7 @@
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
     <string name="shellTranscribeFailed">Nie udało się tego transkrybować. Nadal możesz pisać.</string>
     <string name="shellTranscribeGraphicsMemory">Dyktowanie potrzebuje około 2,5 GB pamięci karty graficznej, więcej, niż ten komputer ma wolnej. Nadal możesz pisać.</string>
-    <string name="shellUpdateAlpha">Aktualizacje alfa</string>
+    <string name="shellUpdateAlpha">Aktualizacje beta</string>
     <string name="shellUpdateAvailable">Dostępna aktualizacja: %1$s</string>
     <string name="shellUpdateBack">Wróć do mojego studia</string>
     <string name="shellUpdateChipNew">Nowa wersja</string>
@@ -13527,8 +13536,9 @@
     <string name="updateAppImageMissing">HeyGM nie może znaleźć pliku AppImage, z którego działa, więc niczego nie zainstalowano.</string>
     <string name="updateAppImageNotReplaced">HeyGM nie może zastąpić pliku %1$s. Przenieś go do folderu, który należy do ciebie, na przykład do folderu domowego, i spróbuj ponownie.</string>
     <string name="updateAvailable">Dostępna jest wersja %1$s.</string>
+    <string name="updateByHandMac">HeyGM nie potrafi jeszcze sam się aktualizować na Macu. Gdy pojawi się nowa wersja, pobierz ją i zainstaluj na miejscu tej. Twoje gry i ustawienia zostaną.</string>
     <string name="updateCaskFailed">Homebrew nie zdołał zaktualizować HeyGM, więc nic się nie zmieniło. Uruchom %1$s w Terminalu, żeby zobaczyć dlaczego.</string>
-    <string name="updateChannelAlpha">Alfa</string>
+    <string name="updateChannelAlpha">Beta</string>
     <string name="updateChannelFailed">Nie udało się zmienić kanału aktualizacji. Spróbuj ponownie, gdy żadna aktualizacja nie będzie już trwać.</string>
     <string name="updateChannelLetGo">Kanał się zmienił, więc poprzednia aktualizacja została anulowana.</string>
     <string name="updateChannelNotRecorded">HeyGM nie udało się zapisać kanału aktualizacji, więc niczego nie zainstalowano.</string>
@@ -13548,6 +13558,7 @@
     <string name="updateDownloading">Pobieranie wersji %1$s</string>
     <string name="updateDownloadingButton">Pobieranie…</string>
     <string name="updateFromTerminal">Ta instalacja aktualizuje się z terminala.</string>
+    <string name="updateGetNewVersion">Pobierz nową wersję</string>
     <string name="updateInstallAsksPassword">„Zainstaluj” poprosi o twoje hasło, a potem HeyGM uruchomi się ponownie.</string>
     <string name="updateInstallReplaces">„Zainstaluj” zastąpi tę kopię, a potem HeyGM uruchomi się ponownie.</string>
     <string name="updateInstallerNoStart">Nie udało się uruchomić instalatora, więc niczego nie zainstalowano.</string>

@@ -26,11 +26,9 @@ export type SettingsPlace = {
   /**
    * The kind of window that draws the row, where not every one does:
    * `home-settings` where the first mate lives and in views of a first
-   * mate that offers those settings; `dock` only where the first mate lives
-   * and the desktop has a Dock; `command` only in the window beside the
+   * mate that offers those settings; `command` only in the window beside the
    * command running the first mate (`ThisMac.byCommand`); `resets` where
    * the first mate lives or on a computer that may reset it (`homeResets`);
-   * `material` on a desktop whose window can use system translucency;
    * `tmux` only under the tmux preset; `grouping` only where Group crew
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
@@ -39,16 +37,7 @@ export type SettingsPlace = {
    * Settings draws. Command search lists a row only where its window draws
    * it, so never a `state` row.
    */
-  drawnOn?:
-    | "dock"
-    | "command"
-    | "resets"
-    | "home-settings"
-    | "material"
-    | "tmux"
-    | "grouping"
-    | "presence"
-    | "state";
+  drawnOn?: "command" | "resets" | "home-settings" | "tmux" | "grouping" | "presence" | "state";
 };
 
 const FONT_ROW_PREFIX = "font-";
@@ -116,7 +105,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     words: m.settingsPlaceWordsStartAtLogin,
     drawnOn: "home-settings",
   },
-  { section: "general", item: "show-in-dock", title: m.settingsGeneralShowInDock, drawnOn: "dock" },
   {
     section: "general",
     item: "notifications",
@@ -237,12 +225,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "crew-grouping",
     title: m.settingsAppearanceCrewGrouping,
     drawnOn: "grouping",
-  },
-  {
-    section: "appearance",
-    item: "window-wash",
-    title: m.settingsAppearanceWash,
-    drawnOn: "material",
   },
   {
     section: "appearance",

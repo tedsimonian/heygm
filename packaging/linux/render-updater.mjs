@@ -8,10 +8,10 @@
  * the same way.
  */
 export function renderUpdater(template, { version, downloadBase, installScript }) {
-  // Every address the updater reads is under this base, so it must be an
-  // HTTPS origin and nothing more.
-  if (!/^https:\/\/[A-Za-z0-9.-]+(:[0-9]+)?\/$/.test(downloadBase))
-    throw new Error(`the download base ${downloadBase} is not an https origin ending in /`);
+  // Every address the updater reads is under this base, so it must be a
+  // plain HTTPS folder: no sign-in, no query and no step back out of it.
+  if (!/^https:\/\/[A-Za-z0-9.-]+(:[0-9]+)?\/([A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$/.test(downloadBase))
+    throw new Error(`the download base ${downloadBase} is not an https folder ending in /`);
   let out = template;
   for (const [name, value] of [
     ["VERSION", version],

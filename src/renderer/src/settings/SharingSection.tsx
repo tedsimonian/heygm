@@ -1,3 +1,4 @@
+import { COUNTS_COPIES } from "@shared/countsCopies";
 import {
   DIAGNOSTIC_EVENT_NAMES,
   DIAGNOSTIC_EVENTS,
@@ -543,17 +544,22 @@ export function SentPage() {
 export function SentPageView({
   view,
   preview,
+  countsCopies = COUNTS_COPIES,
 }: {
   view: SharingView | null;
   preview: SharingPreview | null;
+  /** Whether the update check counts this copy; this build's own answer by default. */
+  countsCopies?: boolean;
 }) {
   return (
     <div data-settings-rows="">
       {/* The one thing that leaves for us whatever the switches say: the update
-          check's active mark (docs/sharing.md, "The update check's active mark"). */}
-      <p data-sharing-update-check="" style={{ margin: 0 }}>
-        {m.settingsSharingUpdateCheck()}
-      </p>
+          check's active mark (docs/sharing.md, "The update check's active mark"), when the server counts. */}
+      {countsCopies && (
+        <p data-sharing-update-check="" style={{ margin: 0 }}>
+          {m.settingsSharingUpdateCheck()}
+        </p>
+      )}
       <PayloadViewer view={view} preview={preview} />
       {view?.termsPublished && <Terms />}
       {isPublished(PRIVACY_POLICY_PAGE) && (

@@ -2593,6 +2593,15 @@ editorTreePoints	count
 editorTreeStart		
 editorTreeTry		
 editorTreeTryHint		
+editorTry		
+editorTryBefore		
+editorTryCopy		
+editorTryGame		
+editorTryHint		
+editorTryNever		
+editorTryNow		
+editorTryWhich		
+editorTryWrong		
 editorUndo		
 editorUnreadable		
 editorUnsaved	count	count
@@ -11678,6 +11687,7 @@ updateAndRestart
 updateAppImageMissing		
 updateAppImageNotReplaced	target	
 updateAvailable	version	
+updateByHandMac		
 updateCaskFailed	command	
 updateChannelAlpha		
 updateChannelFailed		
@@ -11699,6 +11709,7 @@ updateDownloadUnreachable
 updateDownloading	version	
 updateDownloadingButton		
 updateFromTerminal		
+updateGetNewVersion		
 updateInstallAsksPassword		
 updateInstallReplaces		
 updateInstallerNoStart		

@@ -15,7 +15,6 @@ import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app
 import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
 import { Button, GroupedPills, Switch } from "../design";
-import { thisDesktop } from "../design/core/desktop";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { railStore } from "../plugins/railStore";
@@ -399,49 +398,6 @@ export function CrewGroupingRow() {
           ]}
           onChange={setCrewGrouping}
         />
-      }
-    />
-  );
-}
-
-/** Only a window over the system's material has a wash (docs/translucent-window.md); it takes the theme's color. */
-export function WindowWashRow() {
-  const washStrength = useShellStore((s) => s.washStrength);
-  const setWashStrength = useShellStore((s) => s.setWashStrength);
-  const error = useAppearanceError("washStrength");
-  if (!thisDesktop().material) return null;
-  return (
-    <SettingRow
-      id="window-wash"
-      error={error}
-      title={m.settingsAppearanceWash()}
-      description={m.settingsAppearanceWashDescription()}
-      control={
-        <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-2)",
-            color: "var(--fg-2)",
-            fontFamily: "var(--font-ui)",
-            fontSize: "var(--text-sm)",
-          }}
-        >
-          <input
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={washStrength}
-            aria-label={m.settingsAppearanceWash()}
-            aria-valuetext={m.settingsAppearanceWashValue({ percent: String(washStrength) })}
-            onChange={(event) => setWashStrength(Number(event.target.value))}
-            style={{ accentColor: "var(--accent)" }}
-          />
-          <span style={{ minWidth: "3ch", textAlign: "end", fontFamily: "var(--font-mono)" }}>
-            {washStrength}%
-          </span>
-        </label>
       }
     />
   );

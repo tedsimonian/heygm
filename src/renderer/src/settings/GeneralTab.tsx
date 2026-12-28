@@ -630,7 +630,7 @@ function PresenceRow({
   }, [save.refresh]);
   return (
     <SettingRow
-      id={field === "startAtLogin" ? "start-at-login" : "show-in-dock"}
+      id={"start-at-login"}
       error={save.error}
       title={title}
       description={description}
@@ -669,20 +669,6 @@ export function StartAtLoginRow() {
         runsByCommand(thisMac) ? m.settingsCommandStartAtLogin() : m.settingsStartAtLoginAbout()
       }
       before={false}
-    />
-  );
-}
-
-/** Only a Mac has a Dock (design skill readme, "Linux desktop conventions"). */
-export function ShowInDockRow() {
-  const thisMac = useShellStore((s) => s.thisMac);
-  if (isView(thisMac) || !thisDesktop().dock) return null;
-  return (
-    <PresenceRow
-      field="showInDock"
-      title={m.settingsGeneralShowInDock()}
-      description={null}
-      before={true}
     />
   );
 }

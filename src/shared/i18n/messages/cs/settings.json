@@ -3179,7 +3179,7 @@
   "settingsTwoHomes": "Jiný počítač po vlastním převzetí také tvrdí, že spouští vašeho GM.",
   "settingsTwoHomesNamed": "Počítač {other} po vlastním převzetí také tvrdí, že spouští vašeho GM.",
   "settingsTwoHomesStay": "Tento počítač se drží počítače {name}. Na kterémkoli z nich ponechte jeden v Nastavení → Zařízení; druhý pak přestane spouštět vašeho GM a ponechá si kopii.",
-  "settingsUpdateChannelAbout": "„Stabilní“ sleduje zveřejněná vydání. „Alfa“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.",
+  "settingsUpdateChannelAbout": "„Stabilní“ sleduje zveřejněná vydání. „Beta“ zahrnuje i předběžná vydání. Změna kanálu nikdy nenainstaluje starší verzi.",
   "settingsUpdateChannelCask": "Tato kopie sleduje Homebrew cask {cask}.",
   "settingsUpdateChannelCommand": "Chcete-li tuto kopii aktualizovat, spusťte",
   "settingsUpdateChannelFollowsHere": "Všechny počítače se řídí verzí tohoto počítače.",

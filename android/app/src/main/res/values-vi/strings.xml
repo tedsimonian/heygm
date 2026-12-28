@@ -1956,7 +1956,7 @@
     <string name="commandUpdatesLater">Cập nhật sau</string>
     <string name="commandUpdatesLaterWords">cập nhật, sau, hủy, lưu, công việc</string>
     <string name="commandUpdatesShow">Hiện bản cập nhật hiện có</string>
-    <string name="commandUpdatesShowWords">cập nhật, khởi động lại, ổn định, alpha</string>
+    <string name="commandUpdatesShowWords">cập nhật, khởi động lại, ổn định, beta</string>
     <string name="commandUsageUnit">Chuyển đơn vị Sử dụng</string>
     <string name="commandUsageUnitWords">token, chi phí, đô la, ước tính</string>
     <string name="commandUsageWrapped">Mở Wrapped</string>
@@ -2795,6 +2795,15 @@
     <string name="editorTreeStart">Bắt đầu</string>
     <string name="editorTreeTry">Thử một lối xây dựng</string>
     <string name="editorTreeTryHint">Bấm vào một mục để lấy nó cùng đường đi tới đó. Việc này không đổi gì trong trò chơi.</string>
+    <string name="editorTry">Thử</string>
+    <string name="editorTryBefore">Trước</string>
+    <string name="editorTryCopy">Bản sao luật của trò chơi. Hãy chơi thử để chắc chắn.</string>
+    <string name="editorTryGame">Trò chơi hiện tại</string>
+    <string name="editorTryHint">Dùng số của bạn, đã lưu hay chưa.</string>
+    <string name="editorTryNever">Không bao giờ</string>
+    <string name="editorTryNow">Với thay đổi của bạn</string>
+    <string name="editorTryWhich">Cái nào</string>
+    <string name="editorTryWrong">Phép thử này không chạy với các số này.</string>
     <string name="editorUndo">Hoàn tác</string>
     <string name="editorUnreadable">Không đọc được tệp của trình chỉnh sửa này.</string>
     <plurals name="editorUnsaved">
@@ -10562,7 +10571,7 @@
     <string name="settingsTwoHomes">Một máy tính khác cũng nói rằng nó đang chạy GM của bạn sau một lần tiếp quản riêng.</string>
     <string name="settingsTwoHomesNamed">%1$s cũng nói rằng nó đang chạy GM của bạn sau một lần tiếp quản riêng.</string>
     <string name="settingsTwoHomesStay">Máy tính này vẫn đi theo %1$s. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy GM và giữ một bản sao.</string>
-    <string name="settingsUpdateChannelAbout">“Ổn định” theo các bản phát hành chính thức. “Alpha” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.</string>
+    <string name="settingsUpdateChannelAbout">“Ổn định” theo các bản phát hành chính thức. “Beta” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.</string>
     <string name="settingsUpdateChannelCask">Bản này theo cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Để cập nhật bản này, hãy chạy</string>
     <string name="settingsUpdateChannelFollowsHere">Mọi máy tính đều theo phiên bản của máy tính này.</string>
@@ -12420,8 +12429,9 @@
     <string name="updateAppImageMissing">HeyGM không tìm thấy tệp AppImage mà ứng dụng đang chạy, nên chưa có gì được cài đặt.</string>
     <string name="updateAppImageNotReplaced">HeyGM không thể thay thế %1$s. Hãy chuyển tệp sang một thư mục bạn sở hữu, chẳng hạn thư mục chính của bạn, rồi thử lại.</string>
     <string name="updateAvailable">Đã có phiên bản %1$s.</string>
+    <string name="updateByHandMac">HeyGM chưa thể tự cập nhật trên máy Mac. Khi có phiên bản mới, hãy tải về và cài đè lên bản này. Trò chơi và cài đặt của bạn vẫn còn nguyên.</string>
     <string name="updateCaskFailed">Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy %1$s trong Terminal để xem lý do.</string>
-    <string name="updateChannelAlpha">Alpha</string>
+    <string name="updateChannelAlpha">Beta</string>
     <string name="updateChannelFailed">Không đổi được kênh cập nhật. Hãy thử lại khi không còn bản cập nhật nào đang chạy.</string>
     <string name="updateChannelLetGo">Kênh đã đổi, nên bản cập nhật trước đó đã bị hủy.</string>
     <string name="updateChannelNotRecorded">HeyGM không thể ghi nhận kênh cập nhật, nên chưa có gì được cài đặt.</string>
@@ -12441,6 +12451,7 @@
     <string name="updateDownloading">Đang tải %1$s</string>
     <string name="updateDownloadingButton">Đang tải…</string>
     <string name="updateFromTerminal">Bản cài đặt này được cập nhật từ terminal.</string>
+    <string name="updateGetNewVersion">Tải phiên bản mới</string>
     <string name="updateInstallAsksPassword">“Cài đặt” sẽ hỏi mật khẩu của bạn, rồi HeyGM khởi động lại.</string>
     <string name="updateInstallReplaces">“Cài đặt” sẽ thay thế bản sao này, rồi HeyGM khởi động lại.</string>
     <string name="updateInstallerNoStart">Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.</string>

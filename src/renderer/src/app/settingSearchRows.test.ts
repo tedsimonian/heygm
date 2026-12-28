@@ -19,8 +19,6 @@ const VIEW: ThisMac = {
 function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
   return {
     thisMac: HOME,
-    dock: true,
-    material: true,
     tmux: true,
     grouping: true,
     presence: true,
@@ -82,12 +80,11 @@ it("finds a project's Whole project tab by the project's name, its tags or the t
   expect(items("whole project")).toEqual([]);
 });
 
-// #385's plan, part 3: a row this computer does not draw is not listed (Show in dock away from a Mac).
+// #385's plan, part 3: a row this computer does not draw is not listed.
 it("lists only the rows this kind of window draws", () => {
-  expect(items("dock")).toEqual(["show-in-dock"]);
-  expect(items("dock", facts({ dock: false }))).toEqual([]);
-  expect(items("wash")).toEqual(["window-wash"]);
-  expect(items("wash", facts({ material: false }))).toEqual([]);
+  // No desktop has a row the others lack.
+  expect(items("dock")).toEqual([]);
+  expect(items("wash")).toEqual([]);
   expect(items("prefix")).toEqual(["keyboard-prefix"]);
   expect(items("prefix", facts({ tmux: false }))).toEqual([]);
   expect(items("group helper animation")).toEqual(["crew-grouping"]);
@@ -105,8 +102,7 @@ it("lists only the rows this kind of window draws", () => {
   const onAView = items("", facts({ thisMac: VIEW }));
   // The dictation switch belongs to this computer even when it controls another (docs/view.md).
   expect(onAView).toContain("dictation");
-  for (const item of ["start-at-login", "show-in-dock", "your-panels"])
-    expect(onAView).not.toContain(item);
+  for (const item of ["start-at-login", "your-panels"]) expect(onAView).not.toContain(item);
   expect(onAView).toContain("notifications");
   expect(onAView).not.toContain("reset-heygm");
   expect(items("", facts({ thisMac: { ...VIEW, homeResets: true } }))).toContain("reset-heygm");

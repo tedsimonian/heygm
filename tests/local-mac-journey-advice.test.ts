@@ -3,24 +3,24 @@ import { localMacAdvice } from "../scripts/affected-journeys.ts";
 
 it("advises a local pre-push run only for selected files with Mac-tagged cases", async () => {
   // The branch-request rule in docs/testing.md applies to mixed and Linux-only files.
-  const appearance = "tests/e2e/appearance.spec.ts";
+  const windowSize = "tests/e2e/window-size.spec.ts";
   const linux = "tests/e2e/record-tall-open.spec.ts";
   const releaseMenu = "tests/e2e/release-menu.spec.ts";
   const base = "origin/main";
   const cases: [files: string[], macFiles: string[]][] = [
     [[], []],
     [[linux], []],
-    [[appearance], [appearance]],
+    [[windowSize], [windowSize]],
     [[releaseMenu], [releaseMenu]],
-    [[appearance, linux], [appearance]],
+    [[windowSize, linux], [windowSize]],
     [
-      [appearance, releaseMenu],
-      [appearance, releaseMenu],
+      [windowSize, releaseMenu],
+      [windowSize, releaseMenu],
     ],
     [[linux, releaseMenu], [releaseMenu]],
     [
-      [appearance, linux, releaseMenu],
-      [appearance, releaseMenu],
+      [windowSize, linux, releaseMenu],
+      [windowSize, releaseMenu],
     ],
   ];
   for (const [files, macFiles] of cases) {

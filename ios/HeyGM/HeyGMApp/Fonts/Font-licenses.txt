@@ -18,6 +18,18 @@ Handjet
 Copyright 2018 The Handjet Project Authors (https://github.com/rosettatype/Handjet/)
 Source: https://github.com/google/fonts/blob/main/ofl/handjet/OFL.txt
 
+Inter (HeyGM Signs)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Source: https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+
+Noto Sans Symbols 2 (HeyGM Signs)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
+Source: https://github.com/google/fonts/blob/main/ofl/notosanssymbols2/OFL.txt
+
+Noto Sans Math (HeyGM Signs)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/math)
+Source: https://github.com/google/fonts/blob/main/ofl/notosansmath/OFL.txt
+
 These fonts are subsetted from the upstream SIL OFL variable TTF releases to match every normal unicode-range served by the design skill, keeping original names, metrics, and weight axes.
 All are licensed under the SIL Open Font License, Version 1.1.
 
