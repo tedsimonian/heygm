@@ -93,17 +93,17 @@ A helper reads the approved parts and rules, so the game makes people the same w
 
 Text on a page is searched for the names and other names of the other pages (`findMentions`,
 `src/shared/story/mentions.ts`),
-and each one found is underlined where it stands,
+and each one found gets a dotted line where it stands,
 as a button while the page is read.
 Pointing at one opens its card: what the page is, its opening words, the first scene that names it, and the pages it is connected to, from both ends.
 Show more adds the whole text, what must stay true and every page that names it.
 Every name on the card goes to its page, and so does Ctrl+click, or ⌘click, on the word.
 The first scene is the first in the order of the chapters, never in the order pages were made; a secret names the scene that tells it instead (`storyCards`, `src/shared/story/card.ts`).
 A name of two words is found in any case and with one or two letters off.
-A word one or two letters off gets a dotted line, and its card offers to fix the spelling.
+A word one or two letters off gets a double line, never a wavy one, which is the computer's own spelling check, and its card offers to fix the spelling.
 Capitals inside a sentence with no page get a dashed line (`unknownNames`), and the card offers to make a page of a kind or to say it is not a name, which keeps that word quiet from then on.
 In German, which writes every noun with a capital, only a script's speakers are found this way.
-Under each field, the dotted and dashed words also stand as buttons, so the keyboard reaches them.
+Under each field, the double and dashed words also stand as buttons, so the keyboard reaches them.
 While the page is read, Tab reaches each name and Enter opens its card; Escape closes the card and gives focus back.
 Cards read the drafts, since only the person sees them.
 `NamedTextArea` (`src/renderer/src/story/StoryNames.tsx`) draws the underlines on a clear copy of the words over the field, so what is typed stays the field's own.

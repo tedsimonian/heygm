@@ -552,13 +552,13 @@ label[data-story-tick] {
 [data-story-layer] mark {
   background: none;
   color: transparent;
-  text-decoration: underline 1.5px var(--accent);
+  text-decoration: underline dotted 2px var(--accent);
   text-underline-offset: 3px;
 }
 [data-story-layer] mark[data-story-sure="no"],
 [data-story-key] [data-story-sure="no"],
 [data-story-typo] {
-  text-decoration: underline dotted 2px var(--warn);
+  text-decoration: underline double 1px var(--warn);
 }
 [data-story-layer] mark[data-story-sure="new"],
 [data-story-key] [data-story-sure="new"],
@@ -576,7 +576,7 @@ label[data-story-tick] {
 }
 [data-story-key] span,
 [data-story-glance] {
-  text-decoration: underline 1.5px var(--accent);
+  text-decoration: underline dotted 2px var(--accent);
   text-underline-offset: 3px;
 }
 /* A name inside a sentence reads as the sentence does; only its line says there is more. */
@@ -584,7 +584,7 @@ label[data-story-tick] {
   color: inherit;
 }
 [data-story-go][data-story-sure="yes"] {
-  text-decoration: underline 1.5px var(--accent);
+  text-decoration: underline dotted 2px var(--accent);
 }
 [data-story-card] section {
   display: flex;

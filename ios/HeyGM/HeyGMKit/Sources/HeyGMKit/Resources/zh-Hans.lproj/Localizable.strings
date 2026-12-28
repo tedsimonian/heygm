@@ -10391,9 +10391,9 @@
 "storyKeepWhyExample" = "你保留了“国王已经死了。”后来帮手写道：“国王在门口迎接你。”";
 "storyKeepWhyThen" = "“查找矛盾”会把两边都给你看，由你选择。帮手开始之前也会读这些内容。";
 "storyKeepWords" = "必须保持不变的内容";
-"storyKeyHasPage" = "实线：有页面";
+"storyKeyHasPage" = "点线：有页面";
 "storyKeyNoPage" = "虚线：还没有页面";
-"storyKeyTypo" = "点线：可能是错字";
+"storyKeyTypo" = "双线：可能是错字";
 "storyKindCast" = "随机人物";
 "storyKindCharacter" = "角色";
 "storyKindGroup" = "团体";

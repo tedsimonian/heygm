@@ -361667,37 +361667,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyHasPage() {
     switch (currentLanguage()) {
       case "ar":
-        return `خط: له صفحة`;
+        return `نقاط: له صفحة`;
       case "cs":
-        return `Čára: má stránku`;
+        return `Tečky: má stránku`;
       case "de":
-        return `Linie: hat eine Seite`;
+        return `Punkte: hat eine Seite`;
       case "es":
-        return `Línea: tiene página`;
+        return `Puntos: tiene página`;
       case "fr":
-        return `Ligne : a une page`;
+        return `Points : a une page`;
       case "ja":
-        return `線: ページあり`;
+        return `点線: ページあり`;
       case "ko":
-        return `실선: 페이지 있음`;
+        return `점: 페이지 있음`;
       case "pl":
-        return `Linia: ma stronę`;
+        return `Kropki: ma stronę`;
       case "pt-BR":
-        return `Linha: tem página`;
+        return `Pontos: tem página`;
       case "ru":
-        return `Линия: есть страница`;
+        return `Точки: есть страница`;
       case "vi":
-        return `Nét liền: đã có trang`;
+        return `Chấm: đã có trang`;
       case "zh-Hans":
-        return `实线：有页面`;
+        return `点线：有页面`;
       case "zh-Hant":
-        return `實線：有頁面`;
+        return `點線：有頁面`;
       case "en-XA":
-        return `[Ļîñé: ĥáš á þáĝé ~~~~~~]`;
+        return `[Ðöţš: ĥáš á þáĝé ~~~~~~]`;
       case "ar-XB":
-        return `‮Line: has a page‬`;
+        return `‮Dots: has a page‬`;
     }
-    return `Line: has a page`;
+    return `Dots: has a page`;
   }
   function storyKeyNoPage() {
     switch (currentLanguage()) {
@@ -361737,37 +361737,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function storyKeyTypo() {
     switch (currentLanguage()) {
       case "ar":
-        return `نقاط: ربما خطأ إملائي`;
+        return `خطان: ربما خطأ إملائي`;
       case "cs":
-        return `Tečky: možná překlep`;
+        return `Dvě čáry: možná překlep`;
       case "de":
-        return `Punkte: vielleicht ein Tippfehler`;
+        return `Doppelte Linie: vielleicht ein Tippfehler`;
       case "es":
-        return `Puntos: quizá una errata`;
+        return `Línea doble: quizá una errata`;
       case "fr":
-        return `Points : peut-être une faute`;
+        return `Double ligne : peut-être une faute`;
       case "ja":
-        return `点線: 打ち間違いかも`;
+        return `二重線: 打ち間違いかも`;
       case "ko":
-        return `점: 오타일 수 있음`;
+        return `두 줄: 오타일 수 있음`;
       case "pl":
-        return `Kropki: może literówka`;
+        return `Dwie linie: może literówka`;
       case "pt-BR":
-        return `Pontos: talvez um erro de digitação`;
+        return `Linha dupla: talvez um erro de digitação`;
       case "ru":
-        return `Точки: возможно, опечатка`;
+        return `Две линии: возможно, опечатка`;
       case "vi":
-        return `Chấm: có thể viết sai`;
+        return `Hai nét: có thể viết sai`;
       case "zh-Hans":
-        return `点线：可能是错字`;
+        return `双线：可能是错字`;
       case "zh-Hant":
-        return `點線：可能是錯字`;
+        return `雙線：可能是錯字`;
       case "en-XA":
-        return `[Ðöţš: ɱáýƀé á ţýþö ~~~~~~]`;
+        return `[Ţŵö ļîñéš: ɱáýƀé á ţýþö ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Dots: maybe a typo‬`;
+        return `‮Two lines: maybe a typo‬`;
     }
-    return `Dots: maybe a typo`;
+    return `Two lines: maybe a typo`;
   }
   function storyKindCast() {
     switch (currentLanguage()) {
@@ -429188,15 +429188,15 @@ ${FRAME_PRIVATE_FINDER}
   document.head.appendChild(visualStyle);
 `;
   const CLASSIC_WEBRTC_GUARD = "delete this.RTCPeerConnection;delete this.webkitRTCPeerConnection;";
-  const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=tooltip],[data-no-words]";
+  const WORDS_SKIPPED = "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
   const FRAME_WORDS_SCRIPT = `
-  var words = { pattern: null, ids: [], found: new Map(), pointing: null, queued: false, timer: 0, watching: false, x: 0, y: 0 };
+  var wordLines = { pattern: null, ids: [], found: new Map(), pointing: null, queued: false, timer: 0, watching: false, x: 0, y: 0 };
   var WORDS_SKIPPED = ${JSON.stringify(WORDS_SKIPPED)};
   function wordsRead() {
-    words.timer = 0;
-    words.found.clear();
+    wordLines.timer = 0;
+    wordLines.found.clear();
     if (!globalThis.CSS || !CSS.highlights) return;
-    if (!words.pattern || !document.body) { CSS.highlights.delete("inf-word"); return; }
+    if (!wordLines.pattern || !document.body) { CSS.highlights.delete("inf-word"); return; }
     var seen = new Set();
     var lines = new Highlight();
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -429206,41 +429206,41 @@ ${FRAME_PRIVATE_FINDER}
     });
     var node;
     while ((node = walk.nextNode())) {
-      words.pattern.lastIndex = 0;
+      wordLines.pattern.lastIndex = 0;
       var match;
-      while ((match = words.pattern.exec(node.data))) {
+      while ((match = wordLines.pattern.exec(node.data))) {
         var at = match.indexOf(match[0], 1);
-        var id = words.ids[at - 1];
+        var id = wordLines.ids[at - 1];
         if (!id || seen.has(id) || !node.parentElement.checkVisibility({ visibilityProperty: true })) continue;
         seen.add(id);
         var range = document.createRange();
         range.setStart(node, match.index);
         range.setEnd(node, match.index + match[0].length);
         lines.add(range);
-        var held = words.found.get(node) || [];
+        var held = wordLines.found.get(node) || [];
         held.push({ id: id, range: range });
-        words.found.set(node, held);
+        wordLines.found.set(node, held);
       }
     }
     CSS.highlights.set("inf-word", lines);
   }
-  function wordsSoon() { if (words.pattern && !words.timer) words.timer = setTimeout(wordsRead, 200); }
+  function wordsSoon() { if (wordLines.pattern && !wordLines.timer) wordLines.timer = setTimeout(wordsRead, 200); }
   function wordsSet(sent) {
     if (sent === undefined) return;
     var source = sent && typeof sent.source === "string" ? sent.source : null;
-    if (source === (words.pattern && words.pattern.source)) return;
-    words.pattern = source === null ? null : new RegExp(source, "gu");
-    words.ids = sent && Array.isArray(sent.ids) ? sent.ids : [];
-    if (words.pattern && !words.watching) {
-      words.watching = true;
+    if (source === (wordLines.pattern && wordLines.pattern.source)) return;
+    wordLines.pattern = source === null ? null : new RegExp(source, "gu");
+    wordLines.ids = sent && Array.isArray(sent.ids) ? sent.ids : [];
+    if (wordLines.pattern && !wordLines.watching) {
+      wordLines.watching = true;
       new MutationObserver(wordsSoon).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     }
     wordsPoint(null, false);
     wordsRead();
   }
   function wordsAt(x, y) {
-    var position = words.found.size && document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y) : null;
-    var held = (position && words.found.get(position.offsetNode)) || [];
+    var position = wordLines.found.size && document.caretPositionFromPoint ? document.caretPositionFromPoint(x, y) : null;
+    var held = (position && wordLines.found.get(position.offsetNode)) || [];
     for (var i = 0; i < held.length; i++) {
       var boxes = held[i].range.getClientRects();
       for (var j = 0; j < boxes.length; j++) {
@@ -429252,15 +429252,15 @@ ${FRAME_PRIVATE_FINDER}
   }
   function wordsPoint(hit, press) {
     var id = hit ? hit.id : null;
-    if (id === words.pointing && !press) return;
-    words.pointing = id;
+    if (id === wordLines.pointing && !press) return;
+    wordLines.pointing = id;
     post(hit ? { type: "word", id: id, press: press, box: { left: hit.box.left, top: hit.box.top, bottom: hit.box.bottom } } : { type: "word", id: null });
   }
   document.addEventListener("pointermove", function (event) {
-    words.x = event.clientX; words.y = event.clientY;
-    if (words.queued || event.pointerType !== "mouse" || (!words.found.size && !words.pointing)) return;
-    words.queued = true;
-    requestAnimationFrame(function () { words.queued = false; wordsPoint(wordsAt(words.x, words.y), false); });
+    wordLines.x = event.clientX; wordLines.y = event.clientY;
+    if (wordLines.queued || event.pointerType !== "mouse" || (!wordLines.found.size && !wordLines.pointing)) return;
+    wordLines.queued = true;
+    requestAnimationFrame(function () { wordLines.queued = false; wordsPoint(wordsAt(wordLines.x, wordLines.y), false); });
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", function () { wordsPoint(null, false); });
   document.addEventListener("scroll", function () { wordsPoint(null, false); }, { capture: true, passive: true });
@@ -429270,7 +429270,7 @@ ${FRAME_PRIVATE_FINDER}
     if (hit && (!chosen || chosen.isCollapsed)) wordsPoint(hit, true);
   });
   var wordsStyle = document.createElement("style");
-  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline 1.5px var(--accent);text-underline-offset:3px}";
+  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
   document.head.appendChild(wordsStyle);
 `;
   function transferReadValue(previous, next) {
@@ -430180,7 +430180,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-YnrPH1JkFLA57eDLSZD3g7WyXdsChpM086WtgDZi6pw=";
+  const FRAME_BRIDGE_SHA256 = "sha256-uoKi1RkTgI+CRLJPfabyf95YFl71x8b1GLZyQYzl3v4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

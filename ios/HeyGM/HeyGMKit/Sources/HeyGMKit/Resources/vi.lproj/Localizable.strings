@@ -10391,9 +10391,9 @@
 "storyKeepWhyExample" = "Bạn giữ “Nhà vua đã chết.” Sau đó một trợ thủ viết “Nhà vua chào bạn ở cổng.”";
 "storyKeepWhyThen" = "“Tìm mâu thuẫn” cho bạn thấy cả hai, và bạn chọn. Trợ thủ cũng đọc những dòng này trước khi bắt đầu.";
 "storyKeepWords" = "Điều phải luôn đúng";
-"storyKeyHasPage" = "Nét liền: đã có trang";
+"storyKeyHasPage" = "Chấm: đã có trang";
 "storyKeyNoPage" = "Nét đứt: chưa có trang";
-"storyKeyTypo" = "Chấm: có thể viết sai";
+"storyKeyTypo" = "Hai nét: có thể viết sai";
 "storyKindCast" = "Người do trò chơi tạo";
 "storyKindCharacter" = "Nhân vật";
 "storyKindGroup" = "Nhóm";

@@ -12410,9 +12410,9 @@
     <string name="storyKeepWhyExample">Zachowujesz „Król nie żyje”. Później pomocnik pisze: „Król wita cię przy bramie”.</string>
     <string name="storyKeepWhyThen">„Szukaj sprzeczności” pokazuje ci oba zdania, a ty wybierasz. Pomocnicy też czytają je, zanim zaczną.</string>
     <string name="storyKeepWords">Coś, co musi pozostać prawdą</string>
-    <string name="storyKeyHasPage">Linia: ma stronę</string>
+    <string name="storyKeyHasPage">Kropki: ma stronę</string>
     <string name="storyKeyNoPage">Kreski: jeszcze bez strony</string>
-    <string name="storyKeyTypo">Kropki: może literówka</string>
+    <string name="storyKeyTypo">Dwie linie: może literówka</string>
     <string name="storyKindCast">Wymyśleni ludzie</string>
     <string name="storyKindCharacter">Postać</string>
     <string name="storyKindGroup">Grupa</string>

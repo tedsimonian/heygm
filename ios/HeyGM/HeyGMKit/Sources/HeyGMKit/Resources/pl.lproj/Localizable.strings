@@ -10391,9 +10391,9 @@
 "storyKeepWhyExample" = "Zachowujesz „Król nie żyje”. Później pomocnik pisze: „Król wita cię przy bramie”.";
 "storyKeepWhyThen" = "„Szukaj sprzeczności” pokazuje ci oba zdania, a ty wybierasz. Pomocnicy też czytają je, zanim zaczną.";
 "storyKeepWords" = "Coś, co musi pozostać prawdą";
-"storyKeyHasPage" = "Linia: ma stronę";
+"storyKeyHasPage" = "Kropki: ma stronę";
 "storyKeyNoPage" = "Kreski: jeszcze bez strony";
-"storyKeyTypo" = "Kropki: może literówka";
+"storyKeyTypo" = "Dwie linie: może literówka";
 "storyKindCast" = "Wymyśleni ludzie";
 "storyKindCharacter" = "Postać";
 "storyKindGroup" = "Grupa";
