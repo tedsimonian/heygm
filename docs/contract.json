@@ -92784,6 +92784,10 @@
               "line"
             ]
           },
+          "byHand": {
+            "type": "boolean",
+            "const": true
+          },
           "channelChoice": {
             "type": "boolean"
           },
@@ -92997,6 +93001,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -93221,6 +93229,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -93518,6 +93530,10 @@
               "line"
             ]
           },
+          "byHand": {
+            "type": "boolean",
+            "const": true
+          },
           "channelChoice": {
             "type": "boolean"
           },
@@ -93731,6 +93747,10 @@
               "on",
               "line"
             ]
+          },
+          "byHand": {
+            "type": "boolean",
+            "const": true
           },
           "channelChoice": {
             "type": "boolean"
@@ -176937,6 +176957,10 @@
                           "on",
                           "line"
                         ]
+                      },
+                      "byHand": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "channelChoice": {
                         "type": "boolean"

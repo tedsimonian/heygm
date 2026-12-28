@@ -1658,7 +1658,7 @@
 "commandUpdatesLater" = "Cập nhật sau";
 "commandUpdatesLaterWords" = "cập nhật, sau, hủy, lưu, công việc";
 "commandUpdatesShow" = "Hiện bản cập nhật hiện có";
-"commandUpdatesShowWords" = "cập nhật, khởi động lại, ổn định, alpha";
+"commandUpdatesShowWords" = "cập nhật, khởi động lại, ổn định, beta";
 "commandUsageUnit" = "Chuyển đơn vị Sử dụng";
 "commandUsageUnitWords" = "token, chi phí, đô la, ước tính";
 "commandUsageWrapped" = "Mở Wrapped";
@@ -9369,7 +9369,7 @@
 "settingsTwoHomes" = "Một máy tính khác cũng nói rằng nó đang chạy GM của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesNamed" = "%1$@ cũng nói rằng nó đang chạy GM của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesStay" = "Máy tính này vẫn đi theo %1$@. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy GM và giữ một bản sao.";
-"settingsUpdateChannelAbout" = "“Ổn định” theo các bản phát hành chính thức. “Alpha” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.";
+"settingsUpdateChannelAbout" = "“Ổn định” theo các bản phát hành chính thức. “Beta” có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.";
 "settingsUpdateChannelCask" = "Bản này theo cask Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Để cập nhật bản này, hãy chạy";
 "settingsUpdateChannelFollowsHere" = "Mọi máy tính đều theo phiên bản của máy tính này.";
@@ -11032,8 +11032,9 @@
 "updateAppImageMissing" = "HeyGM không tìm thấy tệp AppImage mà ứng dụng đang chạy, nên chưa có gì được cài đặt.";
 "updateAppImageNotReplaced" = "HeyGM không thể thay thế %1$@. Hãy chuyển tệp sang một thư mục bạn sở hữu, chẳng hạn thư mục chính của bạn, rồi thử lại.";
 "updateAvailable" = "Đã có phiên bản %1$@.";
+"updateByHandMac" = "HeyGM chưa thể tự cập nhật trên máy Mac. Khi có phiên bản mới, hãy tải về và cài đè lên bản này. Trò chơi và cài đặt của bạn vẫn còn nguyên.";
 "updateCaskFailed" = "Homebrew không nâng cấp được HeyGM, nên không có gì thay đổi. Chạy %1$@ trong Terminal để xem lý do.";
-"updateChannelAlpha" = "Alpha";
+"updateChannelAlpha" = "Beta";
 "updateChannelFailed" = "Không đổi được kênh cập nhật. Hãy thử lại khi không còn bản cập nhật nào đang chạy.";
 "updateChannelLetGo" = "Kênh đã đổi, nên bản cập nhật trước đó đã bị hủy.";
 "updateChannelNotRecorded" = "HeyGM không thể ghi nhận kênh cập nhật, nên chưa có gì được cài đặt.";
@@ -11053,6 +11054,7 @@
 "updateDownloading" = "Đang tải %1$@";
 "updateDownloadingButton" = "Đang tải…";
 "updateFromTerminal" = "Bản cài đặt này được cập nhật từ terminal.";
+"updateGetNewVersion" = "Tải phiên bản mới";
 "updateInstallAsksPassword" = "“Cài đặt” sẽ hỏi mật khẩu của bạn, rồi HeyGM khởi động lại.";
 "updateInstallReplaces" = "“Cài đặt” sẽ thay thế bản sao này, rồi HeyGM khởi động lại.";
 "updateInstallerNoStart" = "Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.";

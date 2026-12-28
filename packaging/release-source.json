@@ -1,5 +1,5 @@
 {
   "repository": "tedsimonian/heygm",
-  "downloadBase": "https://downloads.heygm.invalid/",
-  "releasePage": "https://heygm.invalid/alpha-downloads/"
+  "downloadBase": "https://github.com/tedsimonian/heygm/releases/download/",
+  "feedUrl": "https://raw.githubusercontent.com/tedsimonian/heygm/update-feed/"
 }

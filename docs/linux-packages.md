@@ -13,8 +13,8 @@ For x64, the packages are:
 | --- | --- | --- |
 | Ubuntu 24.04 and 26.04 | `heygm-<version>-linux-amd64.deb` | electron-builder |
 | Fedora and openSUSE | `heygm-<version>-linux-x86_64.rpm` | electron-builder |
-| Arch and Omarchy | `heygm-bin`, or `heygm-alpha-bin` for an alpha | `packaging/linux/aur/PKGBUILD.in` |
-| NixOS | `heygm`, or `heygm-alpha` for an alpha | `packaging/linux/nix/package.nix.in` |
+| Arch and Omarchy | `heygm-bin`, or `heygm-beta-bin` for a beta | `packaging/linux/aur/PKGBUILD.in` |
+| NixOS | `heygm`, or `heygm-beta` for a beta | `packaging/linux/nix/package.nix.in` |
 | Any other Linux | `heygm-<version>-linux-x86_64.AppImage` | electron-builder |
 
 For arm64, electron-builder builds `heygm-<version>-linux-arm64.deb`, `heygm-<version>-linux-aarch64.rpm` and `heygm-<version>-linux-arm64.AppImage` (using electron-builder's static AppImage runtime `toolsets.appimage=1.0.3`, since its legacy FUSE 2 arm64 runtime links against unversioned `libz.so`), and `scripts/linux-recipes.ts` renders the Arch (`aarch64`) and Nix (`aarch64-linux`) recipes from the arm64 Ubuntu package.

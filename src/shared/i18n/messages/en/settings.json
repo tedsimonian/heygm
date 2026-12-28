@@ -2969,7 +2969,7 @@
   "settingsTwoHomes": "Another computer also says it runs your GM, after a takeover of its own.",
   "settingsTwoHomesNamed": "{other} also says it runs your GM, after a takeover of its own.",
   "settingsTwoHomesStay": "This computer stays with {name}. Keep one in Settings → Devices on either of them; the other then stops running your GM and keeps a copy.",
-  "settingsUpdateChannelAbout": "Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.",
+  "settingsUpdateChannelAbout": "Stable follows published releases. Beta includes early releases. Changing channels never installs an older version.",
   "settingsUpdateChannelCask": "This copy follows the Homebrew cask {cask}.",
   "settingsUpdateChannelCommand": "To update this copy, run",
   "settingsUpdateChannelFollowsHere": "Every computer follows this computer's version.",

@@ -17,7 +17,7 @@ import { type ChannelPolicy, channelPolicyOf } from "./channelLock";
 import { type LinuxInstallPlan, PACKAGE_TYPE_FILE } from "./linuxInstall";
 import type { MacUpdateDriver } from "./macUpdates";
 import { BUILDS_URL } from "./releaseBuilds";
-import { publicBuildsUrl } from "./releaseSource";
+import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 import type { RootUpdater } from "./rootUpdater";
 import {
   buildDownloadUrl,
@@ -270,6 +270,8 @@ describe("before the targets file exists", () => {
       pickNewestStableRelease([{ tag_name: "heygm-v1.4.0", html_url: "https://example.com/x" }]),
     ).toEqual({ version: "1.4.0", url: null });
     expect(pickNewestStableRelease([{ tag_name: "other-tool-v1.0.0" }])).toBeNull();
+    // A release with notes alone has nothing to install.
+    expect(pickNewestStableRelease([{ tag_name: "heygm-v1.5.0", assets: [] }])).toBeNull();
     expect(pickNewestStableRelease({ tag_name: "heygm-v1.0.0" })).toBeNull();
     expect(pickNewestStableRelease(null)).toBeNull();
   });
@@ -561,7 +563,7 @@ describe("the installed app's checker", () => {
     const { updates, requests } = installed(false, { HEYGM_SIMULATE_UPDATE: "1" });
     expect(await updates.getStatus()).toMatchObject({
       currentVersion: "0.1.24",
-      latestVersion: "0.1.25-alpha.1",
+      latestVersion: "0.1.25-beta.1",
       updateAvailable: true,
     });
     expect(requests).toEqual([]);
@@ -853,6 +855,7 @@ describe("the update check's active mark", () => {
         resourcesDir,
       },
       openExternal: () => {},
+      countsCopies: true,
       env: packaged ? {} : { HEYGM_SIMULATE_UPDATE: "0", HEYGM_UPDATE_LINUX_PACKAGE: "deb" },
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
         sent.push({
@@ -911,6 +914,7 @@ describe("the update check's active mark", () => {
         platform: "win32",
       },
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
         sent.push({ url: String(url), mark: new Headers(init?.headers).get(ACTIVE_MARK_HEADER) });
@@ -955,6 +959,7 @@ describe("the update check's active mark", () => {
     const updates = createInstalledUpdateChecker({
       app: { version: "0.6.2", packaged, userDataDir: scratchDir("inf-mac-data-") },
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       macDriver: driver,
       fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
@@ -1220,6 +1225,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     const updates = createInstalledUpdateChecker({
       app,
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       fetchImpl: published,
     });
@@ -1240,6 +1246,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
     const restarted = createInstalledUpdateChecker({
       app,
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       fetchImpl: published,
     });
@@ -1260,6 +1267,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
         resourcesDir: packagedAs("deb"),
       },
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       fetchImpl: published,
     });
@@ -1286,6 +1294,7 @@ describe("choosing Stable or Alpha outside a Mac", () => {
         resourcesDir: packagedAs("arch"),
       },
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       fetchImpl: published,
     });
@@ -1418,6 +1427,7 @@ describe("a copy whose organization locks the update channel", () => {
       createInstalledUpdateChecker({
         app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
         openExternal: () => {},
+        countsCopies: true,
         env: {},
         policy: lockedTo("stable"),
         macDriver: {
@@ -1491,6 +1501,7 @@ describe("a copy whose organization locks the update channel", () => {
           resourcesDir: packagedAs(kind),
         },
         openExternal: () => {},
+        countsCopies: true,
         env: {},
         policy: lockedTo("stable"),
         fetchImpl: published({ stable, alpha: "0.8.14-alpha.106" }),
@@ -1537,6 +1548,7 @@ describe("a copy whose organization locks the update channel", () => {
           resourcesDir: packagedAs("deb"),
         },
         openExternal: () => {},
+        countsCopies: true,
         env: {},
         policy: {
           current: () => policy,
@@ -1574,6 +1586,7 @@ describe("a copy whose organization locks the update channel", () => {
     const updates = createInstalledUpdateChecker({
       app: { version: "0.6.2-alpha.3", packaged: true, userDataDir: scratchDir("inf-mac-data-") },
       openExternal: () => {},
+      countsCopies: true,
       env: {},
       policy: lockedTo("stable"),
       macDriver: {
@@ -1587,6 +1600,89 @@ describe("a copy whose organization locks the update channel", () => {
       channel: "stable",
       channelLock: FROM_POLICY_FILE,
       problem: UPDATE_PROBLEMS.unknownInstallation,
+    });
+  });
+});
+
+// A Mac opens a downloaded update by itself only when a paid Apple
+// certificate signed it, which HeyGM does not have (docs/releases.md, "Mac").
+describe("a Mac copy the person updates by hand", () => {
+  function unsignedMac(latest: string | null, kind: "direct" | "unknown" = "direct") {
+    const opened: string[] = [];
+    const asked: string[] = [];
+    const install = vi.fn(async () => {});
+    const chip = process.arch;
+    const releaseUrl = `https://github.com/${releaseSource.repository}/releases/tag/v${latest}`;
+    const updates = createInstalledUpdateChecker({
+      app: { version: "0.2.0-beta.1", packaged: true, userDataDir: scratchDir("mac-by-hand-") },
+      openExternal: (url) => {
+        opened.push(url);
+      },
+      env: {},
+      macDriver: {
+        installation: kind === "direct" ? { kind, channel: "alpha" } : { kind },
+        unsigned: true,
+        check: install,
+        download: install,
+        install,
+      } as never,
+      fetchImpl: (async (url: string | URL | Request) => {
+        asked.push(String(url));
+        return Response.json({
+          schemaVersion: 1,
+          channels: latest
+            ? {
+                alpha: {
+                  version: latest,
+                  releaseUrl,
+                  sourceCommit: "a".repeat(40),
+                  systems: {
+                    macos: {
+                      [chip]: {
+                        dmg: {
+                          url: buildDownloadUrl(
+                            latest,
+                            `HeyGM-${latest}-universal.dmg`,
+                            PUBLIC_RELEASE_NAMES,
+                          ),
+                          sha256: "b".repeat(64),
+                        },
+                      },
+                    },
+                  },
+                },
+              }
+            : {},
+        });
+      }) as typeof fetch,
+    });
+    return { updates, opened, asked, install, releaseUrl };
+  }
+
+  it("says a newer version is out, opens its page and never installs", async () => {
+    const f = unsignedMac("0.2.0-beta.2");
+    const status = await f.updates.getStatus();
+    expect(status).toMatchObject({
+      channel: "alpha",
+      latestVersion: "0.2.0-beta.2",
+      updateAvailable: true,
+      byHand: true,
+    });
+    expect(status.install).toBeUndefined();
+    await f.updates.openReleasePage();
+    expect(f.opened).toEqual([f.releaseUrl]);
+    expect(f.install).not.toHaveBeenCalled();
+    expect(f.asked.every((url) => url.startsWith(releaseSource.feedUrl))).toBe(true);
+  });
+
+  it("keeps saying so when there is nothing newer, and for a copy with no known installer", async () => {
+    expect(await unsignedMac("0.2.0-beta.1").updates.getStatus()).toMatchObject({
+      updateAvailable: false,
+      byHand: true,
+    });
+    expect(await unsignedMac("0.2.0-beta.2", "unknown").updates.getStatus()).toMatchObject({
+      updateAvailable: true,
+      byHand: true,
     });
   });
 });

@@ -42,7 +42,7 @@ describe("UpdatePanel", () => {
   it("names the offered version and, beneath it, the version this Mac has", () => {
     const markup = render(ALPHA_OFFER);
     expect(markup).toContain('data-update-channel="alpha"');
-    expect(markup).toContain("Alpha updates");
+    expect(markup).toContain("Beta updates");
     expect(hookText(markup, "data-update-line")).toBe(
       `${UPDATE_NOTICES.available("0.1.27-alpha.15")} ${UPDATE_STEP_WORDS.command}`,
     );
