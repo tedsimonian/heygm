@@ -1,0 +1,57 @@
+name: Windows test builds
+
+# Builds the versions waiting for a hand test on Windows, so the tester's own
+# computer does not have to: a build needs about 6 GB of free memory there.
+# This file lives on the testing branch only and is not meant for main.
+on:
+  push:
+    branches: [claude/project-thread-cu3ruq]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-test-builds
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.version.name }}
+    runs-on: windows-2025
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - { name: "67", ref: ec9a819eee4407cd57a78d2f9b9705545907c2fa }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.version.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Collect what the build made
+        run: |
+          git rev-parse HEAD > built-commit.txt
+          git ls-files --others --ignored --exclude-standard \
+            | grep -Ev '(^|/)node_modules/|^\.release-server-downloads/|^vendor/|^\.pnpm-store/' > made.txt
+          wc -l made.txt
+          tar -czf heygm-build.tgz built-commit.txt -T made.txt
+          sha256sum heygm-build.tgz
+          ls -l heygm-build.tgz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: heygm-windows-${{ matrix.version.name }}
+          path: heygm-build.tgz
+          retention-days: 3
+          if-no-files-found: error
