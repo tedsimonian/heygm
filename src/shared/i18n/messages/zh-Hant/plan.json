@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key}「{title}」完成",
   "planNeedTaskMerged": "{key}「{title}」合併",
   "planNeedTaskMergedFor": "{key}「{title}」合併（為了{why}）",
+  "planNeedYourYes": "你玩過並同意",
   "planPartAnswers": "找出答案，不做任何變更",
   "planPartCareful": "以謹慎審查建置第 {part} 部分",
   "planPartOnlyIf": "只有在你選擇「{choice}」時",

@@ -9,6 +9,8 @@ import { motionEase, motionToken } from "../design/motion";
 import { clickedCommand } from "./keyClick";
 import { keyReminders, onPanelKeyClick, useKeyReminders } from "./keyReminderState";
 import { pressNotice } from "./presses";
+import { PROMPT_WIDTH } from "./promptGeometry";
+import "./keyReminder.css";
 
 /** How long a reminder shows when the token cannot be read (`--hold-key-reminder`). */
 const HOLD_FALLBACK_MS = 5000;
@@ -16,7 +18,7 @@ const HOLD_FALLBACK_MS = 5000;
 /**
  * The key reminder (design skill `components/core/KeyReminder.prompt.md`,
  * docs/keyboard.md "The key reminder"): after a mouse click on a control
- * whose command has a key, one quiet line at the bottom of the window names
+ * whose command has a key, one quiet box in the bottom corner names
  * the command and the key its label shows, for about five seconds, fading in
  * and out as an in-place fade does; a click in a panel's own page reaches it
  * through the page (`onPanelKeyClick`). Any key, or another click, takes it
@@ -103,10 +105,12 @@ export function KeyReminder() {
       data-in-place-reveal="fade"
       style={{
         position: "absolute",
-        left: "50%",
-        bottom: "var(--space-3)",
-        transform: "translateX(-50%)",
-        maxWidth: "calc(100% - 2 * var(--space-4))",
+        // The bottom corner: a card's head stands under the top bar in a low window, and the
+        // facts and the message box stand in the middle of the bottom.
+        insetInlineStart: "var(--space-4)",
+        bottom: "var(--space-4)",
+        boxSizing: "border-box",
+        maxWidth: `min(280px, calc((100% - ${PROMPT_WIDTH}) / 2 - 2 * var(--space-4)))`,
         display: "flex",
         alignItems: "baseline",
         flexWrap: "wrap",
@@ -119,10 +123,16 @@ export function KeyReminder() {
         boxShadow: "var(--shadow-2)",
         pointerEvents: "none",
         fontSize: "var(--text-sm)",
-        whiteSpace: "nowrap",
       }}
     >
-      <span style={{ display: "inline-flex", alignItems: "baseline", gap: "var(--space-2)" }}>
+      <span
+        style={{
+          display: "inline-flex",
+          flexWrap: "wrap",
+          alignItems: "baseline",
+          gap: "var(--space-2)",
+        }}
+      >
         <KeyCap>{key}</KeyCap>
         <span data-key-reminder-label="" style={{ color: "var(--fg-1)" }}>
           {label}
@@ -133,7 +143,7 @@ export function KeyReminder() {
           </span>
         )}
       </span>
-      <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+      <span data-key-reminder-hint="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
         {m.shellKeyReminderHint()}
       </span>
     </div>

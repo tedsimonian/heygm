@@ -55,13 +55,16 @@ function heldHeight(shown: HTMLElement): number {
  * A card's parts besides its body: the head, the title and the revised line
  * in its middle (ResponseCard's `data-card-middle`, which holds the body),
  * and the rows under it. Their heights are the card's chrome, and each is an
- * intrinsic input the natural height follows.
+ * intrinsic input the natural height follows. A foot of two rows draws no box
+ * of its own (ResponseCard's `data-card-foot`), so its rows are the parts.
  */
 function chromeParts(card: Element): Element[] {
   return Array.from(card.children).flatMap((child) =>
     child.hasAttribute("data-card-middle")
       ? Array.from(child.children).filter((part) => !part.hasAttribute("data-card-body"))
-      : [child],
+      : child.hasAttribute("data-card-foot") && getComputedStyle(child).display === "contents"
+        ? Array.from(child.children)
+        : [child],
   );
 }
 
@@ -78,6 +81,26 @@ const FOLLOWS_SHELL =
  */
 function selfSized(shown: HTMLElement | null): Element[] {
   return shown ? Array.from(shown.children).filter((part) => !part.matches(FOLLOWS_SHELL)) : [];
+}
+
+/**
+ * Every element whose own size the shown entry's natural height follows. Never
+ * the animated wrapper, the body scroller or the flex thread viewport.
+ */
+function intrinsicInputs(shown: HTMLElement | null): Element[] {
+  if (!shown) return [];
+  const inputs = selfSized(shown);
+  for (const card of shown.querySelectorAll("[data-response-card]")) {
+    inputs.push(...chromeParts(card));
+    for (const body of card.querySelectorAll(":scope > [data-card-middle] > [data-card-body]"))
+      inputs.push(...body.children);
+  }
+  inputs.push(
+    ...shown.querySelectorAll(
+      "[data-thread-message], [data-thread-working], [data-thread-status], [data-card-reply]",
+    ),
+  );
+  return inputs;
 }
 
 const sameParts = (a: readonly Element[], b: readonly Element[]) =>
@@ -136,7 +159,7 @@ export function useCardPresentation(
   const reconcile = useRef<() => void>(() => {});
   const watch = useRef<() => void>(() => {});
   const watched = useRef<HTMLElement | null>(null);
-  const watchedSurfaces = useRef<Element[]>([]);
+  const watchedInputs = useRef<Element[]>([]);
 
   reconcile.current = () => {
     const shell = ref.current;
@@ -335,13 +358,14 @@ export function useCardPresentation(
       queued.current = false;
       const shell = ref.current;
       const shown = shell ? shownEntry(shell) : null;
-      // A surface mounts after its entry when its code loads late (the
-      // Crewmate tab's), so a new surface is watched as a new entry is.
+      // A surface or a body's content mounts after its entry when its code
+      // loads late, and a card's foot changes between one row and two, so new
+      // parts are watched as a new entry is.
       // Watching again only on a change matters: observing reports at once,
       // which schedules this again.
       if (
         shell &&
-        (shown !== watched.current || !sameParts(selfSized(shown), watchedSurfaces.current))
+        (shown !== watched.current || !sameParts(intrinsicInputs(shown), watchedInputs.current))
       )
         watch.current();
       reconcile.current();
@@ -363,23 +387,12 @@ export function useCardPresentation(
       observer.disconnect();
       const envelope = shell.closest("[data-card-envelope]");
       if (envelope) observer.observe(envelope);
-      // Do not observe the animated wrapper, body scroller, or flex thread
-      // viewport: only the shown entry's intrinsic inputs may remeasure the
-      // natural target. A prepared or leaving entry never moves it.
+      // Only the shown entry's intrinsic inputs may remeasure the natural
+      // target. A prepared or leaving entry never moves it.
       const shown = shownEntry(shell);
       watched.current = shown;
-      watchedSurfaces.current = selfSized(shown);
-      if (!shown) return;
-      for (const surface of watchedSurfaces.current) observer.observe(surface);
-      for (const card of shown.querySelectorAll("[data-response-card]")) {
-        for (const part of chromeParts(card)) observer.observe(part);
-        for (const body of card.querySelectorAll(":scope > [data-card-middle] > [data-card-body]"))
-          for (const content of body.children) observer.observe(content);
-      }
-      for (const message of shown.querySelectorAll(
-        "[data-thread-message], [data-thread-working], [data-thread-status], [data-card-reply]",
-      ))
-        observer.observe(message);
+      watchedInputs.current = intrinsicInputs(shown);
+      for (const input of watchedInputs.current) observer.observe(input);
     };
     const mutations = new MutationObserver(() => {
       scheduleRef.current();
@@ -401,7 +414,7 @@ export function useCardPresentation(
       observer.disconnect();
       watch.current = () => {};
       watched.current = null;
-      watchedSurfaces.current = [];
+      watchedInputs.current = [];
       state.current.animation?.cancel();
       motion.removeEventListener("change", reduced);
       window.removeEventListener("resize", resize);

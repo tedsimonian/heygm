@@ -54,12 +54,12 @@ describe("ShellPreferencesService", () => {
     expect(pushed.appearance.theme).toBe("light");
   });
 
-  it("records only deviations: hiding writes true, showing again deletes the key", () => {
+  it("keeps the choice for a panel either way, since Tasks and Activity start hidden", () => {
     const { service, settings } = setup();
     service.setPanelHidden("now", true);
     expect(settings.getLayout().hiddenPanels).toEqual({ now: true });
     service.setPanelHidden("now", false);
-    expect(settings.getLayout().hiddenPanels).toEqual({});
+    expect(settings.getLayout().hiddenPanels).toEqual({ now: false });
   });
 
   // INF-2344: the arrangement is written once from where the rails drew each

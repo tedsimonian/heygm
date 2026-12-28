@@ -5,7 +5,7 @@ import { crewSummary, pointAtCrewmate } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { promptInput } from "./prompt";
-import { expandDock, pressRow, recordCard, taskFact } from "./rails";
+import { expandDock, openRecordDetails, pressRow, recordCard, taskFact } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   FILED_MODEL_FILE_ASK,
@@ -143,6 +143,7 @@ test("a filed task starts on the model the captain names, keeping its key and pa
     await expandDock(page, "now");
     await pressRow(page, key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
+    await openRecordDetails(page);
     // The record names it through the same lookup (FI3-565 piece 2).
     await expect(taskFact(recordCard(page), "model")).toHaveText(modelLabel ?? "");
     await page.screenshot({

@@ -56,7 +56,7 @@
   "projectFilesPendingRemoved": "The files were removed at {commit} in a change you did not merge. Apply deletes the automation.",
   "projectFilesRuleDelete": "This automation comes from {json} and {md} in the project's repository. Remove those files from its default branch to delete it.",
   "projectFilesRuleRefused": "This automation comes from {json} and {md} in the project's repository. Change those files on its default branch to change it.",
-  "projectFilesRunbookPartCrew": "crew sections",
+  "projectFilesRunbookPartCrew": "helper sections",
   "projectFilesRunbookPartGuide": "GM guide",
   "projectFilesRunbookPartManifest": "manifest",
   "projectFilesRunbookPartOther": "other files",

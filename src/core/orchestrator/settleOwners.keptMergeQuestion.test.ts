@@ -76,7 +76,7 @@ describe("a declared changed-work repair on a project the merge question decides
       await harness.emit("Ready to merge the changed fix");
     });
     expect(harness.tasks.timeline(harness.taskId).map((event) => event.text)).toContain(
-      "Your kept merge approval ended: its crewmate said its fix changed the approved work. Its new merge card asks you unless one of your standing directions covers it.",
+      "Your kept merge approval ended: its helper said its fix changed the approved work. Its new merge card asks you unless one of your standing directions covers it.",
     );
     await vi.waitFor(() => expect(harness.forge.merges).toEqual([REPAIRED]));
     expect(mergeAsks(decide)).toBe(2);

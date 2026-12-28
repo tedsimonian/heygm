@@ -11,7 +11,7 @@
   "viewHomeUpdateAtComputer": "このコピーは、離れた場所からではなく、そのコンピューター上でアップデートします。",
   "viewHomeUpdateButton": "{name} をアップデート",
   "viewHomeUpdateConfirmJobs": "再起動で停止するバックグラウンドジョブ：{jobs}。",
-  "viewHomeUpdateConfirmNoTasks": "いまそこで作業を実行している乗組員はいません。",
+  "viewHomeUpdateConfirmNoTasks": "いまそこで作業を実行しているヘルパーはいません。",
   "viewHomeUpdateConfirmNoUndo": "新しいバージョンが起動しない場合は、{name} の前で対応が必要です。ここからは元に戻せません。",
   "viewHomeUpdateConfirmTasks": "実行中の作業は先に終わり、再起動後に続きから再開します：{tasks}。",
   "viewHomeUpdateConfirmTitle": "{name} を {version} にアップデートしますか？",

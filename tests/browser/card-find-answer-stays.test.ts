@@ -113,6 +113,15 @@ test("ticking and picking with Find open leave the card's body where it is", asy
     await nextFrame();
   }
 
+  /** Runs `act`, then gives Find the time to read the card again, which it does only when the foot's words change. */
+  async function settledAfter(act: () => Promise<unknown>): Promise<void> {
+    await act();
+    for (let paint = 0; paint < 10; paint++) await nextFrame();
+    await Promise.all(marks);
+    await nextFrame();
+    await nextFrame();
+  }
+
   try {
     await pickFromCardMenu(m.uiCardFind());
     const field = page.getByRole("textbox", { name: m.uiCardFindField(), exact: true });
@@ -131,8 +140,8 @@ test("ticking and picking with Find open leave the card's body where it is", asy
     expect(rest).toBeGreaterThan(0);
     expect(await matchInSight()).toBe(false);
 
-    // A tick changes the footer's answers line: Find reads the card again.
-    await readAgainAfter(() =>
+    // A tick may change the footer, and then Find reads the card again.
+    await settledAfter(() =>
       inCardBody(TITLE, () =>
         document.querySelector<HTMLInputElement>('input[value="steam"]')?.click(),
       ),
@@ -146,7 +155,7 @@ test("ticking and picking with Find open leave the card's body where it is", asy
     expect(scroller.scrollTop).toBe(rest);
 
     // So does a pick.
-    await readAgainAfter(() =>
+    await settledAfter(() =>
       inCardBody(TITLE, () =>
         document.querySelector<HTMLInputElement>('input[value="next"]')?.click(),
       ),

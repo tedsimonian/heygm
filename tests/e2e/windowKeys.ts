@@ -632,6 +632,13 @@ export async function typeInto(
   else await keyboard.type(text, options.delay === undefined ? {} : { delay: options.delay });
 }
 
+/** Picks from a dropdown by its first letters: they open its list on the match, and Enter takes it. */
+export async function pickByTyping(select: Locator, letters: string): Promise<void> {
+  await focusOn(select);
+  await typeInto(select, letters);
+  await select.page().keyboard.press("Enter");
+}
+
 /**
  * The part of the window that holds focus (docs/keyboard.md, "Parts of the
  * window"), as the code that draws each part names it on its root

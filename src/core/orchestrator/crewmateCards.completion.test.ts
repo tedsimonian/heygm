@@ -74,7 +74,7 @@ describe("CrewSupervisor", () => {
     expect(settle.actions.map((action) => ({ id: action.id, label: action.label }))).toEqual([
       { id: "ask", label: "Ask me something" },
       { id: "discard", label: "Discard" },
-      { id: "merge", label: "Merge the branch" },
+      { id: "merge", label: "Add it to the game" },
     ]);
     expect(settle.actions.find((action) => action.id === "merge")?.default).toBe(true);
     expect(settle.actions.find((action) => action.id === "discard")?.danger).toBe(true);
@@ -113,7 +113,7 @@ describe("CrewSupervisor", () => {
 
     expect(settle.actions.map((action) => ({ id: action.id, label: action.label }))).toEqual([
       { id: "discard", label: "Discard" },
-      { id: "merge", label: "Merge the branch" },
+      { id: "merge", label: "Add it to the game" },
     ]);
     expect(settle.actions.find((action) => action.id === "merge")?.effect).toEqual(SETTLE_MERGE);
   });

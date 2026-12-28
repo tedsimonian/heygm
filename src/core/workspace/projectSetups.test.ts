@@ -1292,7 +1292,7 @@ describe("work-first single setup card", () => {
     expect(card.title).toBe("Build a habit tracker web app in a new project?");
     expect(card.actions.map((action) => action.label)).toEqual(["Start", "Not now"]);
     expect(card.body).toContain(
-      "Start adds habit-tracker to your projects, and a crewmate begins the work. Nothing changes until you click Start.",
+      "Start adds habit-tracker to your projects, and a helper begins the work. Nothing changes until you click Start.",
     );
     expect(card.body).toContain("A new project");
     expect(card.body).toContain("Started in your projects folder");
@@ -1383,7 +1383,7 @@ describe("work-first single setup card", () => {
     });
     expect(into.cards[0]?.title).toBe("Add ledger retries in Wallet App?");
     expect(into.cards[0]?.body).toContain(
-      "Start adds the repository wallet-service to Wallet App (key WAL), and a crewmate begins the work.",
+      "Start adds the repository wallet-service to Wallet App (key WAL), and a helper begins the work.",
     );
     expect(into.cards[0]?.actions[0]?.label).toBe("Start");
   });

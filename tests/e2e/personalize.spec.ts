@@ -96,7 +96,7 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   // The record is the core's, and it says exactly that.
   const layout = await page.evaluate(() => window.heygm.settings.getLayout());
-  expect(layout.hiddenPanels).toEqual({ now: true });
+  expect(layout.hiddenPanels).toEqual({ activity: false, now: true, automation: false });
   await page.screenshot({ path: test.info().outputPath("panel-hidden.png") });
 
   await say(page, PERSONALIZE_SHOW_PROMPT_MARKER);

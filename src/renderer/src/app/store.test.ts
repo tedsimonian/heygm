@@ -2,10 +2,14 @@ import type { FmEvent } from "@shared/events";
 import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeCharacterEmote } from "../character/emoteSignal";
+import { railStore } from "../plugins/railStore";
 import { keepConversationVisit, keptConversationVisit } from "./conversationVisit";
 import { CONVERSATION_ENTRY_ID, centerView, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell } from "./storeTestKit";
+import { card, DECIDE, LISTS_OPEN, resetShell } from "./storeTestKit";
+
+// These are about cards, so news comes as cards here.
+beforeEach(() => railStore.hydrate(LISTS_OPEN));
 
 describe("the first mate's turn, the card stack and a recording move apart", () => {
   beforeEach(resetShell);

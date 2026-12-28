@@ -2,5 +2,5 @@
 
 extension PhoneGlance.Colors {
     /// The app's Dark and Light, drawn when a record carries no colors, such as the gallery's sample.
-    public static let shipped = PhoneGlance.Colors(dark: .init(background: "#1a171dff", surface: "#2c2830ff", line: "#f6f0ea29", text: "#f6f0eaff", secondary: "#c8bfc9ff", muted: "#a297a6ff", accent: "#7fd8b5ff", hot: "#a3c2ffff", wire: "#7fd8b5ff", wireDim: "#5f5668ff"), light: .init(background: "#f3efeeff", surface: "#fffdf8ff", line: "#2f26302e", text: "#2a212cff", secondary: "#5e525fff", muted: "#776a78ff", accent: "#0f6b4cff", hot: "#2557a8ff", wire: "#0f6b4cff", wireDim: "#c4b9c2ff"))
+    public static let shipped = PhoneGlance.Colors(dark: .init(background: "#1a171dff", surface: "#2c2830ff", line: "#f6f0ea29", text: "#f6f0eaff", secondary: "#c8bfc9ff", muted: "#a297a6ff", accent: "#7fd8b5ff", hot: "#a3c2ffff", wire: "#7fd8b5ff", wireDim: "#5f5668ff"), light: .init(background: "#f3efeeff", surface: "#fffdf8ff", line: "#2f26302e", text: "#2a212cff", secondary: "#5e525fff", muted: "#6e6270ff", accent: "#0f6b4cff", hot: "#2557a8ff", wire: "#0f6b4cff", wireDim: "#c4b9c2ff"))
 }

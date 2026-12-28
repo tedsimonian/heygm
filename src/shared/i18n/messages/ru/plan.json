@@ -11,6 +11,7 @@
   "planNeedTaskDone": "{key} «{title}» готова",
   "planNeedTaskMerged": "{key} «{title}» слита",
   "planNeedTaskMergedFor": "{key} «{title}» слита — для: {why}",
+  "planNeedYourYes": "вы сыграете и скажете «да»",
   "planPartAnswers": "Находит ответ и ничего не меняет",
   "planPartCareful": "Сделать часть {part} с тщательным ревью",
   "planPartOnlyIf": "Только если вы выберете «{choice}»",

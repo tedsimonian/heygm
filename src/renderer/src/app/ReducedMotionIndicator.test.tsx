@@ -21,7 +21,7 @@ describe("ReducedMotionPanel", () => {
   it("covers the Firstmate, the crew, the voice waveform and the interface", () => {
     expect(REDUCED_MOTION_COPY.points.map((p) => p.subject)).toEqual([
       "Your GM",
-      "Crewmates",
+      "Helpers",
       "The voice waveform",
       "Cards, panels and Settings",
     ]);

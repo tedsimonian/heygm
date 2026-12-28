@@ -36,7 +36,7 @@ export const NOTE_AREAS = [
   { id: "message-box", label: "Message box" },
   { id: "cards", label: "Cards" },
   { id: "tasks", label: "Tasks" },
-  { id: "crewmates", label: "Crewmates" },
+  { id: "crewmates", label: "Helpers" },
   { id: "projects", label: "Projects" },
   { id: "subscriptions", label: "Subscriptions" },
   { id: "settings", label: "Settings and appearance" },

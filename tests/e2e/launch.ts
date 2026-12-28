@@ -10,6 +10,8 @@ import {
 } from "@playwright/test";
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
+import Database from "better-sqlite3";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { withoutAwsEnvironment } from "../../src/shared/awsEnvironment";
 import { markActiveToday } from "../helpers/activeMark";
 import { budgetTimer } from "../helpers/budgets";
@@ -308,11 +310,43 @@ export type LaunchOptions = {
    */
   keys?: PresetId | "new-profile";
   /**
+   * Whether Tasks, Activity and finished news stand on Home. A new profile
+   * keeps all three away (docs/renderer.md, "The three facts"); a journey
+   * reads its work and its cards there, so a launch opens them as a person
+   * who chose them would. `new-profile` leaves the home a new person sees.
+   */
+  lists?: "open" | "new-profile";
+  /**
    * The window may start over while the launch picks its keys, as a computer
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
 };
+
+/**
+ * Opens the lists a new profile keeps closed; a choice the profile already
+ * holds stays. The home's database takes them first, so the window's own save
+ * changes nothing there and leaves no line of work about a panel shown.
+ */
+async function keepListsOpen(page: Page, userDataDir: string): Promise<void> {
+  const layout = await page.evaluate(() => window.heygm.settings.getLayout());
+  if (layout.newsAsCards) return;
+  const open = {
+    ...layout,
+    hiddenPanels: { activity: false, now: false, automation: false, ...layout.hiddenPanels },
+    newsAsCards: true as const,
+  };
+  const file = join(userDataDir, "firstmate.db");
+  if (existsSync(file)) {
+    const db = new Database(file);
+    try {
+      new SettingsStore(db).setLayout(open);
+    } finally {
+      db.close();
+    }
+  }
+  await page.evaluate((next) => window.heygm.settings.setLayout(next), open);
+}
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
 export function defaultClaudeStubDir(userDataDir: string): string {
@@ -564,6 +598,8 @@ export function hermeticEnv(input: {
     // the journeys expect (docs/i18n.md, "The language choice").
     HEYGM_LANGUAGE: "en",
     HEYGM_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    // The update notice shows a made-up version, so no journey reads the real release feed.
+    HEYGM_SIMULATE_UPDATE: "1",
   };
 }
 
@@ -745,6 +781,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     const keys = options.keys ?? "legacy";
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
+    if (options.shell !== false && options.lists !== "new-profile")
+      await keepListsOpen(page, userDataDir);
   } catch (error) {
     diagnostics.threads(watch(app).child.pid, "before closing a launch that failed");
     diagnostics.snapshot();

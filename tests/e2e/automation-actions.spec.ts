@@ -76,7 +76,7 @@ test("Settings → Automation's changes and the first mate's take one path and n
       askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
     const openAutomation = async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
-      await page.getByRole("tab", { name: "Automation", exact: true }).click();
+      await page.getByRole("tab", { name: "Automatic jobs", exact: true }).click();
       return settingsSection(page, "automation");
     };
 

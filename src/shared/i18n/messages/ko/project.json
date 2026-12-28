@@ -55,7 +55,7 @@
   "projectFilesPendingRemoved": "직접 병합하지 않은 변경으로 커밋 {commit}에서 파일이 제거됐어요. 적용하면 자동화가 삭제돼요.",
   "projectFilesRuleDelete": "이 자동화는 프로젝트 저장소의 {json} 및 {md}에서 와요. 삭제하려면 기본 브랜치에서 이 파일들을 제거하세요.",
   "projectFilesRuleRefused": "이 자동화는 프로젝트 저장소의 {json} 및 {md}에서 와요. 바꾸려면 기본 브랜치에서 이 파일들을 바꾸세요.",
-  "projectFilesRunbookPartCrew": "선원용 섹션",
+  "projectFilesRunbookPartCrew": "도우미용 섹션",
   "projectFilesRunbookPartGuide": "GM 안내",
   "projectFilesRunbookPartManifest": "매니페스트",
   "projectFilesRunbookPartOther": "기타 파일",

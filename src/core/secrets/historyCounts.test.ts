@@ -26,7 +26,7 @@ const KINDS = {
   search: {
     program: "Web search",
     secrets: ["exa-search-key"],
-    reason: "HeyGM searches the web with Exa for a crewmate, as your Web search list allows.",
+    reason: "HeyGM searches the web with Exa for a helper, as your Web search list allows.",
     signIn: true,
   },
   decision: {

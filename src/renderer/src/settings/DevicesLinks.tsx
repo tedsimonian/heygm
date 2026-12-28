@@ -10,7 +10,7 @@ import {
 } from "@shared/devices";
 import { formatDate, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { phoneAppStores } from "@shared/sitePages";
+import { PHONE_APPS_LISTED, phoneAppStores } from "@shared/sitePages";
 import { TAILSCALE_CONSOLE_DNS_URL, type TailscaleStatus } from "@shared/tailscale";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { Button, focusWithRing, Switch } from "../design";
@@ -640,15 +640,20 @@ function PhonePanel({
       data-phone-step={step}
     >
       <SectionLabel>{PANEL_WORDS.phone.label}</SectionLabel>
-      <PhoneSteps
-        step={step}
-        panelId={id}
-        busy={busy === "link"}
-        onStep={(next) => {
-          if (next !== step && busy !== "link") onPhoneStep(next);
-        }}
-      />
-      <div role="tabpanel" id={id} aria-labelledby={`${id}-${step}`}>
+      {/* With no store to get the app from, joining is the only step. */}
+      {PHONE_APPS_LISTED && (
+        <PhoneSteps
+          step={step}
+          panelId={id}
+          busy={busy === "link"}
+          onStep={(next) => {
+            if (next !== step && busy !== "link") onPhoneStep(next);
+          }}
+        />
+      )}
+      <div
+        {...(PHONE_APPS_LISTED ? { role: "tabpanel", id, "aria-labelledby": `${id}-${step}` } : {})}
+      >
         {panel.state === "app" ? (
           <>
             <PhoneStores />

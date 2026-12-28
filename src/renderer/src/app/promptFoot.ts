@@ -99,7 +99,7 @@ function liftedRoomShowsHeaders(rail: HTMLElement, stacked: number): boolean {
   const stack = (count: number) => Math.max(0, count * (header + gap) - gap);
   const standsOn = stacked === 0 ? 0 : stack(stacked) + px("var(--space-4)");
   const taken = px(
-    `calc(var(--space-8) + max(var(--prompt-floor-base), ${standsOn}px) + var(--prompt-height) + 108px + var(--space-4))`,
+    `calc(var(--space-8) + max(var(--prompt-floor-base), ${standsOn}px) + var(--prompt-height) + var(--rail-lane) + var(--space-4))`,
   );
   probe.remove();
   const slot = rail.querySelector<HTMLElement>("[data-create-panel-slot]:not([hidden])");

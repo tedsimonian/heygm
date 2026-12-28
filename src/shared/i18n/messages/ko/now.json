@@ -9,7 +9,7 @@
   },
   "nowPanelBoardAskQueue": "자동으로 시작할까요? {key}은(는) 바로 시작될 수 있고 사용 한도를 써요.",
   "nowPanelBoardAskStart": "{key}을(를) 지금 시작할까요? 사용 한도를 쓰고, 기다리는 작업은 먼저 다시 확인해요.",
-  "nowPanelBoardAskStartAgain": "{key}을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.",
+  "nowPanelBoardAskStartAgain": "{key}을(를) 다시 시작할까요? 도우미가 같은 대화에서 이어서 하고 사용 한도를 써요.",
   "nowPanelBoardAskedAt": "요청함 · {when}",
   "nowPanelBoardAsksHint": "화살표로 이동 · {enter} 열기",
   "nowPanelBoardAsksLabel": {
@@ -22,7 +22,7 @@
   "nowPanelBoardCannotPin": "이 보드에서는 작업을 여기에 고정할 수 없어요.",
   "nowPanelBoardCardGone": "병합 카드가 더 이상 올라와 있지 않아요.",
   "nowPanelBoardDoneCardShown": "{key}의 카드를 표시했어요.",
-  "nowPanelBoardDoneContinued": "{key}의 선원에게 이어서 하라고 전했어요.",
+  "nowPanelBoardDoneContinued": "{key}의 도우미에게 이어서 하라고 전했어요.",
   "nowPanelBoardDoneDropped": "{key}을(를) 중단했어요. 작업 기록은 남아요.",
   "nowPanelBoardDonePinned": "{key}을(를) 작업 맨 위에 고정했어요.",
   "nowPanelBoardDoneQueued": "{key}을(를) 대기열에 넣었어요. 바로 시작될 수 있어요.",

@@ -1654,13 +1654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>ustawienia · %1$ld wartość</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>few</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>many</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
       <key>other</key>
-      <string>ustawienia · %1$ld wartości</string>
+      <string>twoje dotychczasowe wybory · %1$ld</string>
     </dict>
   </dict>
   <key>composerLines</key>
@@ -1681,6 +1681,46 @@
       <string>%1$ld wierszy</string>
       <key>other</key>
       <string>%1$ld wiersza</string>
+    </dict>
+  </dict>
+  <key>crewAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocnik</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocnika</string>
+    </dict>
+  </dict>
+  <key>crewShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Pokaż %1$ld</string>
+      <key>few</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>many</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>other</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
     </dict>
   </dict>
   <key>crewmateCut</key>
@@ -4034,13 +4074,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzecz do poprawienia; aplikacja przekazała ją członkowi załogi.</string>
+      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzecz do poprawienia; aplikacja przekazała ją pomocnikowi.</string>
       <key>few</key>
-      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je członkowi załogi.</string>
+      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je pomocnikowi.</string>
       <key>many</key>
-      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je członkowi załogi.</string>
+      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je pomocnikowi.</string>
       <key>other</key>
-      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je członkowi załogi.</string>
+      <string>W rundzie recenzji %3$@ dla wersji %2$@ znaleziono %1$ld rzeczy do poprawienia; aplikacja przekazała je pomocnikowi.</string>
     </dict>
   </dict>
   <key>recordMoreKnowledge</key>
@@ -4294,13 +4334,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>usunięto pozostałe pliki: %1$ld rzecz pozostawiona przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: %1$ld rzecz pozostawiona przez pomocnika, %2$@</string>
       <key>few</key>
-      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawione przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawione przez pomocnika, %2$@</string>
       <key>many</key>
-      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawionych przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawionych przez pomocnika, %2$@</string>
       <key>other</key>
-      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawionej przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: %1$ld rzeczy pozostawionej przez pomocnika, %2$@</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoversRemovedEvidenceAnd</key>
@@ -4314,13 +4354,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>usunięto pozostałe pliki: folder dowodów i %1$ld inna rzecz pozostawiona przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: folder dowodów i %1$ld inna rzecz pozostawiona przez pomocnika, %2$@</string>
       <key>few</key>
-      <string>usunięto pozostałe pliki: folder dowodów i %1$ld inne rzeczy pozostawione przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: folder dowodów i %1$ld inne rzeczy pozostawione przez pomocnika, %2$@</string>
       <key>many</key>
-      <string>usunięto pozostałe pliki: folder dowodów i %1$ld innych rzeczy pozostawionych przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: folder dowodów i %1$ld innych rzeczy pozostawionych przez pomocnika, %2$@</string>
       <key>other</key>
-      <string>usunięto pozostałe pliki: folder dowodów i %1$ld innej rzeczy pozostawionej przez członka załogi, %2$@</string>
+      <string>usunięto pozostałe pliki: folder dowodów i %1$ld innej rzeczy pozostawionej przez pomocnika, %2$@</string>
     </dict>
   </dict>
   <key>recordPartsClosedFold</key>
@@ -5594,13 +5634,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez to logowanie.</string>
+      <string>Komputer GM. Twój GM i twoi pomocnicy na każdym komputerze mają dostęp do %2$@ przez to logowanie.</string>
       <key>few</key>
-      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoi pomocnicy na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
       <key>many</key>
-      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoi pomocnicy na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
       <key>other</key>
-      <string>Komputer GM. Twój GM i twoja załoga na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
+      <string>Komputer GM. Twój GM i twoi pomocnicy na każdym komputerze mają dostęp do %2$@ przez te logowania.</string>
     </dict>
   </dict>
   <key>settingsKeyboardKeylessShow</key>
@@ -6254,13 +6294,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Styl %2$@ pokazuje %1$ld liczbę, a szczytowa wielkość załogi zawsze jest pierwsza. Naciśnij liczbę na obrazie, aby ją zmienić.</string>
+      <string>Styl %2$@ pokazuje %1$ld liczbę, a szczytowa liczba pomocników zawsze jest pierwsza. Naciśnij liczbę na obrazie, aby ją zmienić.</string>
       <key>few</key>
-      <string>Styl %2$@ pokazuje %1$ld liczby, a szczytowa wielkość załogi zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
+      <string>Styl %2$@ pokazuje %1$ld liczby, a szczytowa liczba pomocników zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
       <key>many</key>
-      <string>Styl %2$@ pokazuje %1$ld liczb, a szczytowa wielkość załogi zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
+      <string>Styl %2$@ pokazuje %1$ld liczb, a szczytowa liczba pomocników zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
       <key>other</key>
-      <string>Styl %2$@ pokazuje %1$ld liczby, a szczytowa wielkość załogi zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
+      <string>Styl %2$@ pokazuje %1$ld liczby, a szczytowa liczba pomocników zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>
@@ -6481,6 +6521,46 @@
       <string>Dotąd %1$ld głosów. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
       <key>other</key>
       <string>Dotąd %1$ld głosu. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
+    </dict>
+  </dict>
+  <key>shellFactNeedsYou</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>few</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>many</key>
+      <string>Czeka na ciebie: %1$ld</string>
+      <key>other</key>
+      <string>Czeka na ciebie: %1$ld</string>
+    </dict>
+  </dict>
+  <key>shellFactProblem</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Problemy: %1$ld</string>
+      <key>few</key>
+      <string>Problemy: %1$ld</string>
+      <key>many</key>
+      <string>Problemy: %1$ld</string>
+      <key>other</key>
+      <string>Problemy: %1$ld</string>
     </dict>
   </dict>
   <key>shellGateFreshCheckLine</key>
@@ -6894,13 +6974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>folder dowodów i %1$ld inna rzecz pozostawiona przez członka załogi, %2$@</string>
+      <string>folder dowodów i %1$ld inna rzecz pozostawiona przez pomocnika, %2$@</string>
       <key>few</key>
-      <string>folder dowodów i %1$ld inne rzeczy pozostawione przez członka załogi, %2$@</string>
+      <string>folder dowodów i %1$ld inne rzeczy pozostawione przez pomocnika, %2$@</string>
       <key>many</key>
-      <string>folder dowodów i %1$ld innych rzeczy pozostawionych przez członka załogi, %2$@</string>
+      <string>folder dowodów i %1$ld innych rzeczy pozostawionych przez pomocnika, %2$@</string>
       <key>other</key>
-      <string>folder dowodów i %1$ld innej rzeczy pozostawionej przez członka załogi, %2$@</string>
+      <string>folder dowodów i %1$ld innej rzeczy pozostawionej przez pomocnika, %2$@</string>
     </dict>
   </dict>
   <key>taskLeftoversOthers</key>
@@ -6914,13 +6994,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld rzecz pozostawiona przez członka załogi, %2$@</string>
+      <string>%1$ld rzecz pozostawiona przez pomocnika, %2$@</string>
       <key>few</key>
-      <string>%1$ld rzeczy pozostawione przez członka załogi, %2$@</string>
+      <string>%1$ld rzeczy pozostawione przez pomocnika, %2$@</string>
       <key>many</key>
-      <string>%1$ld rzeczy pozostawionych przez członka załogi, %2$@</string>
+      <string>%1$ld rzeczy pozostawionych przez pomocnika, %2$@</string>
       <key>other</key>
-      <string>%1$ld rzeczy pozostawionej przez członka załogi, %2$@</string>
+      <string>%1$ld rzeczy pozostawionej przez pomocnika, %2$@</string>
     </dict>
   </dict>
   <key>uiCardListAside</key>
