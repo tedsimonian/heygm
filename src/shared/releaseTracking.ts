@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isAlphaVersion } from "./semver";
+import { isEarlyVersion } from "./semver";
 
 /**
  * Which app version this profile last ran, and what it has been told about
@@ -119,7 +119,7 @@ export type StarView = z.infer<typeof starViewSchema>;
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
-  return `${isAlphaVersion(version) ? "" : "stable "}${version}`;
+  return `${isEarlyVersion(version) ? "" : "stable "}${version}`;
 }
 
 /**

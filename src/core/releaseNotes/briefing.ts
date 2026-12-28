@@ -1,6 +1,6 @@
 import { said, saidMark } from "../../shared/i18n/said";
 import { STAR_PAGE_URL, versionName, X_HANDLE, X_PAGE_URL } from "../../shared/releaseTracking";
-import { isAlphaVersion, isStableVersion, parseSemver } from "../../shared/semver";
+import { isEarlyVersion, isStableVersion, parseSemver } from "../../shared/semver";
 import {
   ENTRY_KINDS,
   type EntryKind,
@@ -87,7 +87,7 @@ export function highlights(entries: NoteEntry[]): NoteEntry[] {
 }
 
 function promotion(from: string | null, to: string): boolean {
-  if (!from || !isAlphaVersion(from) || !isStableVersion(to)) return false;
+  if (!from || !isEarlyVersion(from) || !isStableVersion(to)) return false;
   const a = parseSemver(from);
   const b = parseSemver(to);
   return !!a && !!b && a.major === b.major && a.minor === b.minor && a.patch === b.patch;
@@ -240,7 +240,7 @@ function deck(input: NoteInput): string {
   if (mode === "history")
     return "Your earlier version kept no record of what you had seen, so here is every recorded change.";
   if (selection.boundaryUnknown) return "What this release itself brings.";
-  if (from && isAlphaVersion(from) && isAlphaVersion(to))
+  if (from && isEarlyVersion(from) && isEarlyVersion(to))
     return "Only what is new since the beta you had before.";
   const releases = selection.releases.length;
   const complete = selection.coverage === "complete";

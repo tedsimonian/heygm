@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   compareSemver,
   isAlphaVersion,
+  isEarlyVersion,
   isNewerVersion,
   isStableVersion,
   parseSemver,
@@ -44,10 +45,13 @@ describe("channel version shapes", () => {
     expect(isStableVersion("0.1.25-alpha.3")).toBe(false);
     expect(isStableVersion("0.1.25+build")).toBe(false);
     expect(isAlphaVersion("0.1.25-alpha.3")).toBe(true);
-    expect(isAlphaVersion("0.2.0-beta.3")).toBe(true);
-    for (const notAlpha of ["0.1.25", "0.1.25-alpha", "0.1.25-alpha.x", "0.1.25-rc.3"]) {
+    for (const notAlpha of ["0.1.25", "0.1.25-alpha", "0.1.25-alpha.x", "0.1.25-beta.3"]) {
       expect(isAlphaVersion(notAlpha)).toBe(false);
     }
+    for (const early of ["0.1.25-alpha.3", "0.2.0-beta.3"])
+      expect(isEarlyVersion(early)).toBe(true);
+    for (const notEarly of ["0.1.25", "0.1.25-beta", "0.1.25-beta.x", "0.1.25-rc.3"])
+      expect(isEarlyVersion(notEarly)).toBe(false);
     expect(isAlphaVersion("0.1.25-alpha.3.1")).toBe(false);
     expect(isAlphaVersion("0.1.25-alpha.3+sha")).toBe(false);
   });

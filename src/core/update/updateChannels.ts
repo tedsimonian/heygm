@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isAlphaVersion, isStableVersion } from "@shared/semver";
+import { isEarlyVersion, isStableVersion } from "@shared/semver";
 import { type UpdateChannel, updateChannelSchema } from "@shared/updateChannel";
 import { z } from "zod";
 
@@ -231,7 +231,7 @@ export function resolveUpdateChannel(
   return (
     readUpdateChannelMarker(dataRoot, currentVersion) ??
     (packageRoot ? readUpdateChannelMarker(packageRoot, currentVersion) : null) ??
-    (isAlphaVersion(currentVersion) ? "alpha" : "stable")
+    (isEarlyVersion(currentVersion) ? "alpha" : "stable")
   );
 }
 
@@ -274,7 +274,7 @@ export type UpdateTargets = z.infer<typeof updateTargetsSchema>;
 /** The public tap tag of an artifact version, or null for any other version shape. */
 export function publicTagFor(version: string, tap: TapNames = TAP): string | null {
   if (isStableVersion(version)) return `${tap.stableTagPrefix}${version}`;
-  if (isAlphaVersion(version)) return `${tap.alphaTagPrefix}${version}`;
+  if (isEarlyVersion(version)) return `${tap.alphaTagPrefix}${version}`;
   return null;
 }
 

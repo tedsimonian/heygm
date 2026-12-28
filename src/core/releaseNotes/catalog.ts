@@ -1,6 +1,6 @@
 import {
   compareSemver,
-  isAlphaVersion,
+  isEarlyVersion,
   isStableVersion,
   parseSemver,
 } from "../../shared/semver.ts";
@@ -439,10 +439,10 @@ export function parseManifest(
     problems,
   );
   const version = typeof value.version === "string" ? value.version : "";
-  if (!parseSemver(version) || (!isStableVersion(version) && !isAlphaVersion(version)))
+  if (!parseSemver(version) || (!isStableVersion(version) && !isEarlyVersion(version)))
     problems.push(`${where}.version: expected a stable X.Y.Z or an early X.Y.Z-beta.N version`);
   else if (
-    (value.channel === "alpha") !== isAlphaVersion(version) ||
+    (value.channel === "alpha") !== isEarlyVersion(version) ||
     !["stable", "alpha"].includes(value.channel as string)
   )
     problems.push(`${where}.channel: does not match version ${version}`);
@@ -512,14 +512,14 @@ export function parseArchive(
     );
   if (typeof value.stable !== "string" || !isStableVersion(value.stable))
     problems.push(`${where}.stable: expected a stable X.Y.Z version`);
-  if (typeof value.alpha !== "string" || !isAlphaVersion(value.alpha))
+  if (typeof value.alpha !== "string" || !isEarlyVersion(value.alpha))
     problems.push(`${where}.alpha: expected an alpha X.Y.Z-alpha.N version`);
   const releases = value.releases;
   if (
     !isRecord(releases) ||
     Object.entries(releases).some(
       ([version, hash]) =>
-        (!isStableVersion(version) && !isAlphaVersion(version)) ||
+        (!isStableVersion(version) && !isEarlyVersion(version)) ||
         typeof hash !== "string" ||
         !SHA256.test(hash),
     )

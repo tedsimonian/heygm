@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { AppFollowResult } from "@shared/appFollow";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
-import { isAlphaVersion, isNewerVersion, isStableVersion } from "@shared/semver";
+import { isEarlyVersion, isNewerVersion, isStableVersion } from "@shared/semver";
 import {
   nothingNewerNotice,
   type UpdateChannel,
@@ -210,7 +210,7 @@ export function createMacUpdateChecker(options: {
         if (
           next &&
           !isStableVersion(next.version) &&
-          !(wanted === "alpha" && isAlphaVersion(next.version))
+          !(wanted === "alpha" && isEarlyVersion(next.version))
         ) {
           throw new Error("The release does not belong to this channel.");
         }

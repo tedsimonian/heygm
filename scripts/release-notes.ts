@@ -123,7 +123,7 @@ import {
   validateLedger,
   verifyCatalog,
 } from "../src/core/releaseNotes/catalog.ts";
-import { compareSemver, isAlphaVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
+import { compareSemver, isEarlyVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
 import { isRegenerated } from "./batch-regenerate.ts";
 import { isDesktopPath, signedInstallerChanges } from "./desktop-build.ts";
 
@@ -454,7 +454,7 @@ function promotedFromTag(repo: Repo, version: string, source: string): string | 
   const alphaAt = (commit: string) =>
     repo
       .tags()
-      .filter((tag) => tag.commit === commit && isAlphaVersion(tag.version))
+      .filter((tag) => tag.commit === commit && isEarlyVersion(tag.version))
       .map((tag) => tag.version)
       .sort((a, b) => compareSemver(a, b) ?? 0)
       .at(-1) ?? null;
@@ -480,7 +480,7 @@ function derive(
   const inherited = [...detachedReleases(repo, loaded).values()].flatMap((item) => item.entryIds);
   return {
     version: release.version,
-    channel: isAlphaVersion(release.version) ? "alpha" : "stable",
+    channel: isEarlyVersion(release.version) ? "alpha" : "stable",
     sourceCommit: release.sourceCommit,
     date: repo.date(release.sourceCommit),
     promotedFrom: release.promotedFrom,
@@ -1089,9 +1089,9 @@ function archive(repo: Repo, flags: Map<string, string | true>): string {
   const previousRepositories = chain && loaded.archive
     ? [...(loaded.archive.previousRepositories ?? []), loaded.archive.repository]
     : loaded.archive?.previousRepositories;
-  const tags = repo.tags().filter((tag) => isStableVersion(tag.version) || isAlphaVersion(tag.version));
+  const tags = repo.tags().filter((tag) => isStableVersion(tag.version) || isEarlyVersion(tag.version));
   const historyTags = tags.filter((tag) => repo.sharesHistory(tag.commit));
-  if (chain && (!historyTags.some((tag) => isStableVersion(tag.version)) || !historyTags.some((tag) => isAlphaVersion(tag.version))))
+  if (chain && (!historyTags.some((tag) => isStableVersion(tag.version)) || !historyTags.some((tag) => isEarlyVersion(tag.version))))
     throw new Refusal(["Chaining requires this history's published stable and alpha tags."]);
   const pinned = new Set(loaded.manifests.map((item) => item.manifest.version));
   const files = new Map<string, string>();

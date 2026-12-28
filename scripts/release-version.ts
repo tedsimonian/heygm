@@ -30,7 +30,7 @@ import {
   type NoteFile,
   parseNoteFile,
 } from "../src/core/releaseNotes/catalog.ts";
-import { compareSemver, isAlphaVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
+import { compareSemver, isEarlyVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
 
 const CHANGES = "release-notes/changes";
 const PRE = "release-notes/pre.json";
@@ -89,7 +89,7 @@ export function nextVersion(input: {
   return `${core}-${pre.tag}.${Math.max(0, ...numbers) + 1}`;
 }
 
-const isReleased = (version: string): boolean => isStableVersion(version) || isAlphaVersion(version);
+const isReleased = (version: string): boolean => isStableVersion(version) || isEarlyVersion(version);
 
 const coreOf = (version: string): string => version.split("-")[0] as string;
 
@@ -133,7 +133,7 @@ export function sectionOf(changelog: string, version: string): string {
 export function releaseBody(input: { version: string; downloadBase: string; section: string }): string {
   const { version } = input;
   const file = (name: string, words: string) => `[${words}](${input.downloadBase}v${version}/${name})`;
-  const early = isAlphaVersion(version)
+  const early = isEarlyVersion(version)
     ? "This is a beta: an early version. Things can still break or change.\n\n"
     : "";
   return `${early}## Download

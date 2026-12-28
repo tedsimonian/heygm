@@ -88,18 +88,32 @@ export function isStableVersion(version: string): boolean {
   return Boolean(parsed && parsed.prerelease.length === 0 && parsed.build.length === 0);
 }
 
-/**
- * An early version, which the early channel carries: exactly `X.Y.Z-beta.N`, or
- * `X.Y.Z-alpha.N` as the original app named them, N numeric, no build
- * metadata. The code calls both alpha; a person reads Beta.
- */
-export function isAlphaVersion(version: string): boolean {
+/** `X.Y.Z-<tag>.N`, N numeric, with no build metadata. */
+function isTagged(version: string, tags: readonly string[]): boolean {
   const parsed = parseSemver(version);
   return Boolean(
     parsed &&
       parsed.build.length === 0 &&
       parsed.prerelease.length === 2 &&
-      (parsed.prerelease[0] === "beta" || parsed.prerelease[0] === "alpha") &&
-      NUMERIC.test(parsed.prerelease[1] as string),
+      tags.includes(parsed.prerelease[0] as string) &&
+      /^\d+$/.test(parsed.prerelease[1] as string),
   );
+}
+
+/**
+ * An alpha logical version, exactly `X.Y.Z-alpha.N`: a build for the people who
+ * make the app, which keeps extra records and shows their own tools. HeyGM
+ * publishes none, and a beta is no alpha.
+ */
+export function isAlphaVersion(version: string): boolean {
+  return isTagged(version, ["alpha"]);
+}
+
+/**
+ * A version the early channel carries: a beta, exactly `X.Y.Z-beta.N`, or an
+ * alpha as the original app published them. The code calls the channel alpha;
+ * a person reads Beta.
+ */
+export function isEarlyVersion(version: string): boolean {
+  return isTagged(version, ["alpha", "beta"]);
 }

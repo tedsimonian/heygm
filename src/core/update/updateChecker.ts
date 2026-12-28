@@ -6,7 +6,7 @@ import { settingFrom } from "@shared/envSettings";
 import * as m from "@shared/i18n/messages.generated";
 import { PolicyLocked } from "@shared/managedPolicy";
 import { ALLOW_UPDATES_LINE } from "@shared/passwordFreeUpdates";
-import { isAlphaVersion, isNewerVersion, isStableVersion, parseSemver } from "@shared/semver";
+import { isEarlyVersion, isNewerVersion, isStableVersion, parseSemver } from "@shared/semver";
 import {
   nothingNewerNotice,
   type UpdateChannel,
@@ -320,7 +320,7 @@ function simulatedNext(currentVersion: string, channel: UpdateChannel): string {
   if (!parsed) return channel === "alpha" ? "0.0.1-beta.1" : "0.0.1";
   const nextPatch = `${parsed.major}.${parsed.minor}.${Number(parsed.patch) + 1}`;
   if (channel === "stable") return nextPatch;
-  if (isAlphaVersion(currentVersion)) {
+  if (isEarlyVersion(currentVersion)) {
     const run = Number(parsed.prerelease[1]) + 1;
     return `${parsed.major}.${parsed.minor}.${parsed.patch}-beta.${run}`;
   }
