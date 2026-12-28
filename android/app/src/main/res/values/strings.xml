@@ -3113,6 +3113,7 @@
     <string name="gameDraftPolish">Help me polish my game %2$s: play the whole game, list what is wrong, and fix the worst problems first. Read the pages in %1$s first, then show me the list before you change anything.</string>
     <string name="gameDraftRelease">Take me through releasing my game %2$s, one store at a time: what to prepare, which buttons I press, and how to check that it worked. I publish it myself. Read the pages in %1$s first.</string>
     <string name="gameDraftSafe">Get my game %2$s ready for players: a crash report that asks the player before it sends anything, one clear place for feedback, and a version number players can see, with the files of each version kept. Read the pages in %1$s first, then show me the plan before you build.</string>
+    <string name="gameDraftTalk">I only want to talk about this for now. Do not start a game, and do not ask me your questions for a new game. %1$s</string>
     <string name="gameDraftUpdate">Help me make an update of my game %2$s: check that old saves still open, keep the old version to go back to, and write the patch notes. Read the pages in %1$s first, then show me the plan. I publish it myself.</string>
     <string name="gameEngineAlso">Also a strong match:</string>
     <string name="gameEngineChoose">Pick</string>
@@ -3222,6 +3223,7 @@
     <string name="gameIdea8">You are a ghost who can only move things while nobody is looking.</string>
     <string name="gameIdea9">You cross a desert in a giant walking house, and every part you fix slows another.</string>
     <string name="gameIdeaChange">You can change every word of it.</string>
+    <string name="gameIdeaKept">First, connect your AI. Your idea is kept.</string>
     <string name="gameIdeaName1">Moth Mail</string>
     <string name="gameIdeaName2">Above the Flood</string>
     <string name="gameIdeaName3">One Candle</string>

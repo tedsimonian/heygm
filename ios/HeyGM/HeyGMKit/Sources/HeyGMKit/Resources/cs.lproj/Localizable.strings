@@ -2686,6 +2686,7 @@
 "gameDraftPolish" = "Pomoz mi vyladit mou hru %2$@: zahraj si ji celou, sepiš, co je špatně, a nejdřív oprav nejhorší problémy. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž seznam, než něco změníš.";
 "gameDraftRelease" = "Proveď mě vydáním mé hry %2$@, jeden obchod po druhém: co připravit, která tlačítka zmáčknu a jak ověřit, že to vyšlo. Zveřejním ji já. Nejdřív si přečti stránky ve složce %1$@.";
 "gameDraftSafe" = "Připrav mou hru %2$@ na hráče: hlášení o pádu, které se hráče zeptá, než cokoli pošle, jedno jasné místo pro názory a viditelné číslo verze, s uschovanými soubory každé verze. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž plán, než začneš stavět.";
+"gameDraftTalk" = "Zatím si o tom chci jen povídat. Nezačínej hru a nepokládej mi své otázky k nové hře. %1$@";
 "gameDraftUpdate" = "Pomoz mi udělat aktualizaci mé hry %2$@: ověř, že se staré uložené hry otevřou, nech si starou verzi pro návrat a napiš poznámky k vydání. Nejdřív si přečti stránky ve složce %1$@ a pak mi ukaž plán. Zveřejním ji já.";
 "gameEngineAlso" = "Také se velmi hodí:";
 "gameEngineChoose" = "Vybrat";
@@ -2795,6 +2796,7 @@
 "gameIdea8" = "Jste duch, který může hýbat věcmi, jen když se nikdo nedívá.";
 "gameIdea9" = "Jdete přes poušť v obřím kráčejícím domě a každá opravená část zpomalí jinou.";
 "gameIdeaChange" = "Můžete změnit každé slovo.";
+"gameIdeaKept" = "Nejdřív připojte svou AI. Váš nápad je uložený.";
 "gameIdeaName1" = "Můří pošta";
 "gameIdeaName2" = "Nad potopou";
 "gameIdeaName3" = "Jedna svíčka";

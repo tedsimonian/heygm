@@ -3325,6 +3325,7 @@
     <string name="gameDraftPolish">Pomóż mi doszlifować moją grę %2$s: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w %1$s, a potem pokaż mi listę, zanim coś zmienisz.</string>
     <string name="gameDraftRelease">Przeprowadź mnie przez wydanie mojej gry %2$s, sklep po sklepie: co przygotować, które przyciski nacisnąć i jak sprawdzić, że się udało. Publikuję ją ja. Najpierw przeczytaj strony w %1$s.</string>
     <string name="gameDraftSafe">Przygotuj moją grę %2$s na graczy: raport o awarii, który pyta gracza, zanim cokolwiek wyśle, jedno jasne miejsce na opinie i widoczny numer wersji, z zachowaniem plików każdej wersji. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan, zanim zaczniesz budować.</string>
+    <string name="gameDraftTalk">Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. %1$s</string>
     <string name="gameDraftUpdate">Pomóż mi zrobić aktualizację mojej gry %2$s: sprawdź, czy stare zapisy się otwierają, zachowaj starą wersję, żeby dało się wrócić, i napisz informacje o zmianach. Najpierw przeczytaj strony w %1$s, a potem pokaż mi plan. Publikuję ją ja.</string>
     <string name="gameEngineAlso">Też bardzo pasuje:</string>
     <string name="gameEngineChoose">Wybierz</string>
@@ -3434,6 +3435,7 @@
     <string name="gameIdea8">Jesteś duchem i możesz ruszać rzeczy tylko wtedy, gdy nikt nie patrzy.</string>
     <string name="gameIdea9">Przemierzasz pustynię w ogromnym chodzącym domu, a każda naprawiona część spowalnia inną.</string>
     <string name="gameIdeaChange">Możesz zmienić każde słowo.</string>
+    <string name="gameIdeaKept">Najpierw połącz swoje AI. Twój pomysł jest zachowany.</string>
     <string name="gameIdeaName1">Poczta ciem</string>
     <string name="gameIdeaName2">Ponad powodzią</string>
     <string name="gameIdeaName3">Jedna świeca</string>

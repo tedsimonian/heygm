@@ -3219,6 +3219,7 @@
     <string name="gameDraftPolish">Aide-moi à peaufiner mon jeu %2$s : joue au jeu entier, liste ce qui ne va pas et corrige d’abord le pire. Lis d’abord les pages dans %1$s, puis montre-moi la liste avant de changer quoi que ce soit.</string>
     <string name="gameDraftRelease">Guide-moi pour sortir mon jeu %2$s, une boutique à la fois : quoi préparer, sur quels boutons j’appuie et comment vérifier que ça a marché. Je le publie moi-même. Lis d’abord les pages dans %1$s.</string>
     <string name="gameDraftSafe">Prépare mon jeu %2$s pour les joueurs : un rapport de plantage qui demande au joueur avant d’envoyer quoi que ce soit, un endroit clair pour les avis et un numéro de version visible, en gardant les fichiers de chaque version. Lis d’abord les pages dans %1$s, puis montre-moi le plan avant de construire.</string>
+    <string name="gameDraftTalk">Pour le moment, je veux seulement en parler. Ne commence pas de jeu et ne me pose pas tes questions pour un nouveau jeu. %1$s</string>
     <string name="gameDraftUpdate">Aide-moi à faire une mise à jour de mon jeu %2$s : vérifie que les anciennes sauvegardes s’ouvrent, garde l’ancienne version pour pouvoir revenir en arrière et écris les notes de mise à jour. Lis d’abord les pages dans %1$s, puis montre-moi le plan. Je la publie moi-même.</string>
     <string name="gameEngineAlso">Convient aussi très bien :</string>
     <string name="gameEngineChoose">Choisir</string>
@@ -3328,6 +3329,7 @@
     <string name="gameIdea8">Vous êtes un fantôme qui ne peut déplacer les objets que lorsque personne ne regarde.</string>
     <string name="gameIdea9">Vous traversez un désert dans une maison géante qui marche, et chaque pièce réparée en ralentit une autre.</string>
     <string name="gameIdeaChange">Vous pouvez en changer chaque mot.</string>
+    <string name="gameIdeaKept">Connectez d’abord votre IA. Votre idée est gardée.</string>
     <string name="gameIdeaName1">Courrier des papillons</string>
     <string name="gameIdeaName2">Au-dessus des eaux</string>
     <string name="gameIdeaName3">Une seule bougie</string>

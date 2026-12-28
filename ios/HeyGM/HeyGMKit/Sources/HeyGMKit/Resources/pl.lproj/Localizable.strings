@@ -2686,6 +2686,7 @@
 "gameDraftPolish" = "Pomóż mi doszlifować moją grę %2$@: przejdź całą grę, wypisz, co jest nie tak, i najpierw napraw najgorsze problemy. Najpierw przeczytaj strony w %1$@, a potem pokaż mi listę, zanim coś zmienisz.";
 "gameDraftRelease" = "Przeprowadź mnie przez wydanie mojej gry %2$@, sklep po sklepie: co przygotować, które przyciski nacisnąć i jak sprawdzić, że się udało. Publikuję ją ja. Najpierw przeczytaj strony w %1$@.";
 "gameDraftSafe" = "Przygotuj moją grę %2$@ na graczy: raport o awarii, który pyta gracza, zanim cokolwiek wyśle, jedno jasne miejsce na opinie i widoczny numer wersji, z zachowaniem plików każdej wersji. Najpierw przeczytaj strony w %1$@, a potem pokaż mi plan, zanim zaczniesz budować.";
+"gameDraftTalk" = "Na razie chcę tylko o tym porozmawiać. Nie zaczynaj gry i nie zadawaj mi pytań do nowej gry. %1$@";
 "gameDraftUpdate" = "Pomóż mi zrobić aktualizację mojej gry %2$@: sprawdź, czy stare zapisy się otwierają, zachowaj starą wersję, żeby dało się wrócić, i napisz informacje o zmianach. Najpierw przeczytaj strony w %1$@, a potem pokaż mi plan. Publikuję ją ja.";
 "gameEngineAlso" = "Też bardzo pasuje:";
 "gameEngineChoose" = "Wybierz";
@@ -2795,6 +2796,7 @@
 "gameIdea8" = "Jesteś duchem i możesz ruszać rzeczy tylko wtedy, gdy nikt nie patrzy.";
 "gameIdea9" = "Przemierzasz pustynię w ogromnym chodzącym domu, a każda naprawiona część spowalnia inną.";
 "gameIdeaChange" = "Możesz zmienić każde słowo.";
+"gameIdeaKept" = "Najpierw połącz swoje AI. Twój pomysł jest zachowany.";
 "gameIdeaName1" = "Poczta ciem";
 "gameIdeaName2" = "Ponad powodzią";
 "gameIdeaName3" = "Jedna świeca";

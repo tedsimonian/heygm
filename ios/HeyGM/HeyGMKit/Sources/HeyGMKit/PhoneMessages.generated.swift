@@ -2797,6 +2797,7 @@ public enum PhoneMessages {
     public static func `gameDraftPolish`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftPolish", [`folder`, `name`]) }
     public static func `gameDraftRelease`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftRelease", [`folder`, `name`]) }
     public static func `gameDraftSafe`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftSafe", [`folder`, `name`]) }
+    public static func `gameDraftTalk`(`words`: String) -> String { PhoneWords.format("gameDraftTalk", [`words`]) }
     public static func `gameDraftUpdate`(`folder`: String, `name`: String) -> String { PhoneWords.format("gameDraftUpdate", [`folder`, `name`]) }
     public static func `gameEngineAlso`() -> String { PhoneWords.format("gameEngineAlso", []) }
     public static func `gameEngineChoose`() -> String { PhoneWords.format("gameEngineChoose", []) }
@@ -2906,6 +2907,7 @@ public enum PhoneMessages {
     public static func `gameIdea8`() -> String { PhoneWords.format("gameIdea8", []) }
     public static func `gameIdea9`() -> String { PhoneWords.format("gameIdea9", []) }
     public static func `gameIdeaChange`() -> String { PhoneWords.format("gameIdeaChange", []) }
+    public static func `gameIdeaKept`() -> String { PhoneWords.format("gameIdeaKept", []) }
     public static func `gameIdeaName1`() -> String { PhoneWords.format("gameIdeaName1", []) }
     public static func `gameIdeaName2`() -> String { PhoneWords.format("gameIdeaName2", []) }
     public static func `gameIdeaName3`() -> String { PhoneWords.format("gameIdeaName3", []) }
@@ -14309,6 +14311,7 @@ extension PhoneWords {
         "gameDraftPolish": ["folder", "name"],
         "gameDraftRelease": ["folder", "name"],
         "gameDraftSafe": ["folder", "name"],
+        "gameDraftTalk": ["words"],
         "gameDraftUpdate": ["folder", "name"],
         "gameEngineAlso": [],
         "gameEngineChoose": [],
@@ -14418,6 +14421,7 @@ extension PhoneWords {
         "gameIdea8": [],
         "gameIdea9": [],
         "gameIdeaChange": [],
+        "gameIdeaKept": [],
         "gameIdeaName1": [],
         "gameIdeaName2": [],
         "gameIdeaName3": [],

@@ -3007,6 +3007,7 @@
     <string name="gameDraftPolish">제 게임 %2$s을 다듬는 걸 도와주세요. 전체를 해 보고, 잘못된 것을 목록으로 만들고, 가장 나쁜 문제부터 고쳐 주세요. 먼저 %1$s의 페이지를 읽고, 바꾸기 전에 목록을 보여 주세요.</string>
     <string name="gameDraftRelease">제 게임 %2$s의 출시를 스토어 하나씩 안내해 주세요. 무엇을 준비하고, 어떤 버튼을 누르고, 잘됐는지 어떻게 확인하는지 알려 주세요. 출시는 제가 직접 해요. 먼저 %1$s의 페이지를 읽어 주세요.</string>
     <string name="gameDraftSafe">제 게임 %2$s을 플레이어를 맞을 수 있게 준비해 주세요. 무엇이든 보내기 전에 플레이어에게 묻는 오류 보고서, 의견을 남길 분명한 곳 하나, 플레이어가 볼 수 있는 버전 번호를 만들고 버전마다 파일을 보관해 주세요. 먼저 %1$s의 페이지를 읽고, 만들기 전에 계획을 보여 주세요.</string>
+    <string name="gameDraftTalk">지금은 이것에 대해 이야기만 하고 싶어요. 게임을 시작하지 말고, 새 게임을 위한 질문도 하지 마세요. %1$s</string>
     <string name="gameDraftUpdate">제 게임 %2$s의 업데이트를 만드는 걸 도와주세요. 예전 저장 파일이 열리는지 확인하고, 되돌아갈 수 있게 이전 버전을 보관하고, 패치 노트를 써 주세요. 먼저 %1$s의 페이지를 읽고 계획을 보여 주세요. 출시는 제가 직접 해요.</string>
     <string name="gameEngineAlso">이것도 잘 맞아요:</string>
     <string name="gameEngineChoose">고르기</string>
@@ -3116,6 +3117,7 @@
     <string name="gameIdea8">아무도 보지 않을 때만 물건을 움직일 수 있는 유령이에요.</string>
     <string name="gameIdea9">걸어 다니는 거대한 집으로 사막을 건너는데, 한 곳을 고칠 때마다 다른 곳이 느려져요.</string>
     <string name="gameIdeaChange">모든 단어를 바꿀 수 있어요.</string>
+    <string name="gameIdeaKept">먼저 AI를 연결하세요. 아이디어는 그대로 있어요.</string>
     <string name="gameIdeaName1">나방 우체부</string>
     <string name="gameIdeaName2">홍수 위로</string>
     <string name="gameIdeaName3">촛불 하나</string>

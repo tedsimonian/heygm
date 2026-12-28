@@ -409,6 +409,35 @@ test("a fresh profile keeps words typed before it has read the gate, sends none,
   await page.screenshot({ path: test.info().outputPath("early-typing-greeting.png") });
 });
 
+test("an idea typed before an AI is connected waits, and just talking says no game is wanted", async () => {
+  const { page, mockProvider } = launched;
+  if (!mockProvider) throw new Error("no mock provider");
+  const gate = page.locator("[data-first-run-gate]");
+  await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
+  const idea = "A cat that delivers letters";
+  const pitch = page.locator('[data-game-text="pitch"]');
+  for (const way of ["talk", "yes"]) {
+    await page.locator("[data-open-game-path]").click();
+    await pitch.fill(idea);
+    await pitch.press("Enter");
+    await page.locator(`[data-game-sure="${way}"]`).click();
+    await expect(gate).toHaveAttribute("data-first-run-gate", "open");
+    await expect(gate.locator("[data-idea-kept]")).toHaveText(m.gameIdeaKept());
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  }
+  await page.screenshot({ path: test.info().outputPath("idea-kept-gate.png") });
+  expect(await gameProjects(page)).toEqual([]);
+
+  await connectThroughGate(page);
+  await expect(firstGameBox(page)).toHaveValue(idea, { timeout: 20_000 });
+  await firstGameBox(page).press("Enter");
+  await page.locator('[data-game-sure="talk"]').click();
+  await expect
+    .poll(() => JSON.stringify(mockProvider.requestBodies()))
+    .toContain(m.gameDraftTalk({ words: idea }));
+  expect(await gameProjects(page)).toEqual([]);
+});
+
 test("a Mac with only Claude: connecting it on the stage closes the gate, and the Firstmate answers on Claude", async () => {
   // A person who already uses Claude Code on this Mac, and nothing else.
   // Connect never takes the Terminal's login: it signs in afresh into the
