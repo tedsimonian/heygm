@@ -3024,6 +3024,7 @@
     <string name="gameEnginePick">Chọn một engine</string>
     <string name="gameEnginePickSub">Xem tất cả %1$s engine tôi biết</string>
     <string name="gameEngineRow">Dùng gì để làm</string>
+    <string name="gameEngineStartSmall">3D chân thực tốn nhiều công sức. Hãy bắt đầu với một màn nhỏ rồi mở rộng dần.</string>
     <string name="gameEngineTitle">Engine nào nên chạy trò chơi của bạn?</string>
     <string name="gameEngineUse">Dùng %1$s</string>
     <string name="gameEngineWhy">Engine là chương trình dựng và chạy trò chơi của bạn. Tôi gợi ý theo những gì trò chơi cần, không bao giờ theo giá.</string>
@@ -3189,6 +3190,7 @@
     <string name="gameNoteGodotWeb">Với web, hãy dùng ngôn ngữ riêng của nó là GDScript, không phải C#.</string>
     <string name="gameNoteHeavy">Nó cần máy tính mạnh.</string>
     <string name="gameNoteLook">Nó không dành cho kiểu hình ảnh này.</string>
+    <string name="gameNoteNoEditor">Trình chỉnh sửa của nó không chạy trên máy tính này.</string>
     <string name="gameNoteNoTarget">Nó không tạo được phiên bản này: %1$s</string>
     <string name="gameNoteUsed">Bạn đã dùng nó trong trò chơi khác.</string>
     <string name="gameNoteWrapper">Phiên bản này cần thêm một công cụ: %1$s</string>

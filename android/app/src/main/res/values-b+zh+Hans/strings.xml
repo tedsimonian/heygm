@@ -3024,6 +3024,7 @@
     <string name="gameEnginePick">选择引擎</string>
     <string name="gameEnginePickSub">查看我知道的全部 %1$s 个</string>
     <string name="gameEngineRow">用什么来做</string>
+    <string name="gameEngineStartSmall">写实 3D 需要很多工作。先做一个小关卡，再慢慢扩大。</string>
     <string name="gameEngineTitle">用哪个引擎来运行你的游戏？</string>
     <string name="gameEngineUse">使用 %1$s</string>
     <string name="gameEngineWhy">引擎是用来制作和运行游戏的程序。我只按游戏的需要推荐，从不看价格。</string>
@@ -3189,6 +3190,7 @@
     <string name="gameNoteGodotWeb">做网页版时，请用它自己的语言 GDScript，不要用 C#。</string>
     <string name="gameNoteHeavy">它需要性能强的电脑。</string>
     <string name="gameNoteLook">它不适合这种外观。</string>
+    <string name="gameNoteNoEditor">它的编辑器无法在这台电脑上运行。</string>
     <string name="gameNoteNoTarget">它做不出这个版本：%1$s</string>
     <string name="gameNoteUsed">你在另一个游戏里用过它。</string>
     <string name="gameNoteWrapper">这个版本需要一个额外的工具：%1$s</string>

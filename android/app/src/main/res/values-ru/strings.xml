@@ -3342,6 +3342,7 @@
     <string name="gameEnginePick">Выбрать движок</string>
     <string name="gameEnginePickSub">Показать все известные мне: %1$s</string>
     <string name="gameEngineRow">На чём её делать</string>
+    <string name="gameEngineStartSmall">Реалистичное 3D требует много труда. Начните с одного небольшого уровня, а потом расширяйте его.</string>
     <string name="gameEngineTitle">На каком движке будет работать ваша игра?</string>
     <string name="gameEngineUse">Взять %1$s</string>
     <string name="gameEngineWhy">Движок — это программа, которая собирает и запускает игру. Я советую по тому, что нужно игре, и никогда по цене.</string>
@@ -3507,6 +3508,7 @@
     <string name="gameNoteGodotWeb">Для веба берите его собственный язык GDScript, а не C#.</string>
     <string name="gameNoteHeavy">Ему нужен мощный компьютер.</string>
     <string name="gameNoteLook">Он не создан для такого вида.</string>
+    <string name="gameNoteNoEditor">Его редактор не работает на этом компьютере.</string>
     <string name="gameNoteNoTarget">Он не может сделать эту версию: %1$s</string>
     <string name="gameNoteUsed">Вы брали его для другой игры.</string>
     <string name="gameNoteWrapper">Для этой версии нужен ещё один инструмент: %1$s</string>

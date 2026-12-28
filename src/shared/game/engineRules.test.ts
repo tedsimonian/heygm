@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { ENGINE_IDS, type EngineId, engineNameOf } from "../engines";
 import type { PathAnswers } from "./answers";
 import { ENGINE_FACTS } from "./engineFacts";
-import { engineNamed, engineNotes, engineStrengths, suggestEngines } from "./engineRules";
+import {
+  engineNamed,
+  engineNotes,
+  engineStrengths,
+  startsSmall,
+  suggestEngines,
+} from "./engineRules";
 
 const PC = ["windows", "linux"] as const;
 const beginner = { design: "never", code: "never", art: "never", release: "never" } as const;
@@ -141,6 +147,28 @@ describe("suggestEngines", () => {
           if (id)
             expect(engineNotes(id, { answers }).map((n) => n.kind)).not.toContain("no-target");
       }
+  });
+});
+
+describe("what a person hears before they pick", () => {
+  it("is told when an editor does not run on this computer, and the suggestion stays", () => {
+    const answers: PathAnswers = { genre: "rpg2d", look: "2d", platforms: ["windows"] };
+    const kinds = (id: EngineId, system?: "windows" | "linux" | null) =>
+      engineNotes(id, { answers, system }).map((note) => note.kind);
+    expect(kinds("rpgmaker", "linux")).toContain("no-editor");
+    for (const system of ["windows", null, undefined] as const)
+      expect(kinds("rpgmaker", system)).not.toContain("no-editor");
+    expect(kinds("godot", "linux")).not.toContain("no-editor");
+    expect(suggestEngines({ answers, system: "linux" })).toEqual(suggestEngines({ answers }));
+  });
+
+  it("is told to start small only when new to code and after realistic 3D", () => {
+    expect(startsSmall({ look: "realistic3d", levels: beginner })).toBe(true);
+    expect(startsSmall({ look: "3d", levels: beginner })).toBe(false);
+    expect(startsSmall({ look: "realistic3d" })).toBe(false);
+    expect(
+      startsSmall({ look: "realistic3d", levels: { ...beginner, code: "professional" } }),
+    ).toBe(false);
   });
 });
 

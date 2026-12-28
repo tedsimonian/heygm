@@ -29,6 +29,7 @@ export type EngineFacts = {
   genre: Record<EngineGenre, number>;
   look: Record<GameLook, number>;
   targets: Record<EngineTarget, TargetSupport>;
+  /** The systems its editor or tools run on. */
   editor: readonly ("windows" | "linux")[];
   work: Record<EngineWork, number>;
   langs: readonly string[];

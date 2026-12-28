@@ -2703,6 +2703,7 @@
 "gameEnginePick" = "Eine Engine wählen";
 "gameEnginePickSub" = "Alle %1$@ zeigen, die ich kenne";
 "gameEngineRow" = "Womit wir es bauen";
+"gameEngineStartSmall" = "Realistisches 3D macht viel Arbeit. Fang mit einem kleinen Level an und bau es dann aus.";
 "gameEngineTitle" = "Welche Engine soll dein Spiel antreiben?";
 "gameEngineUse" = "%1$@ nutzen";
 "gameEngineWhy" = "Eine Engine ist das Programm, das dein Spiel baut und laufen lässt. Ich schlage vor, was dein Spiel braucht, nie nach dem Preis.";
@@ -2868,6 +2869,7 @@
 "gameNoteGodotWeb" = "Nimm fürs Web ihre eigene Sprache GDScript, nicht C#.";
 "gameNoteHeavy" = "Sie braucht einen starken Computer.";
 "gameNoteLook" = "Sie ist nicht für diesen Look gemacht.";
+"gameNoteNoEditor" = "Ihr Editor läuft nicht auf diesem Computer.";
 "gameNoteNoTarget" = "Diese Version kann sie nicht erstellen: %1$@";
 "gameNoteUsed" = "Du hast sie in einem anderen Spiel genutzt.";
 "gameNoteWrapper" = "Diese Version braucht ein weiteres Werkzeug: %1$@";
