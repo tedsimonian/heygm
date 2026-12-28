@@ -1223,7 +1223,7 @@
     <string name="cardPagesAdd">补充一点</string>
     <string name="cardPagesAll">你的回答</string>
     <string name="cardPagesAllWhy">按一个就能修改。</string>
-    <string name="cardPagesHelpAsk">帮我选“%1$s”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。</string>
+    <string name="cardPagesHelpAsk">帮我选“%1$s”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。</string>
     <string name="cardPagesHelpSent">我问了。回答会出现在这张卡片里。在那之前你可以继续。</string>
     <string name="cardPagesHideHelp">收起帮助</string>
     <string name="cardPagesNewAsk">“%1$s”的选项都不合适。请为这个问题给我新的选项，并保留我的其他回答。</string>
@@ -3038,6 +3038,7 @@
     <string name="gameFilesTooBig">超过 50 MB，所以没有添加：%1$s。其他文件都还在。</string>
     <string name="gameFilesWhere">游戏笔记放在哪里</string>
     <string name="gameFirstVersionTask">%1$s 的第一个版本</string>
+    <string name="gameFirstWait">我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。</string>
     <string name="gameFolderRefused">我无法写入 %1$s，因为它是链接或文件。请给它改名，然后重试。</string>
     <string name="gameFoundAdds">我会加一个名为“game”的文件夹来放笔记，如果项目没有历史记录就建一个。你自己的文件保持不变。</string>
     <string name="gameFoundEngine">它使用 %1$s。</string>
@@ -3139,8 +3140,10 @@
     <string name="gameMemorySuggest">建议你以前选过的答案</string>
     <string name="gameMemoryTitle">我为你以后的游戏记住的内容</string>
     <string name="gameMemoryUnreadable">我无法读取为你的游戏记住的内容，所以没有做任何更改。</string>
+    <string name="gameMine">我的游戏</string>
     <string name="gameMultiplayerNote">和别人在线玩的游戏要难做得多。第一个游戏，请先从单人或同屏开始。</string>
     <string name="gameMyPick">我的推荐</string>
+    <string name="gameNameChange">修改名称</string>
     <string name="gameNameDefault">我的游戏</string>
     <string name="gameNameLabel">游戏名称</string>
     <string name="gameNameSave">保存名称</string>
@@ -3228,6 +3231,7 @@
     <string name="gamePlatformsWhy">还不确定就什么都不选。网页链接最容易分享。</string>
     <string name="gamePlay">玩你的游戏</string>
     <string name="gamePlayAgain">再玩一次</string>
+    <string name="gamePlayBefore">助手还在修改。这是修改之前的游戏。</string>
     <string name="gamePlayFailed">你的游戏没能打开。请让 GM 修好启动方式。</string>
     <string name="gamePlayNamed">玩 %1$s</string>
     <string name="gamePlayNothing">还没有可以玩的东西</string>

@@ -553,7 +553,7 @@
   "cardPagesAdd": "Añadir algo",
   "cardPagesAll": "Tus respuestas",
   "cardPagesAllWhy": "Pulsa una para cambiarla.",
-  "cardPagesHelpAsk": "Ayúdame a elegir en «{question}». Dime qué haría cada opción en mi juego y cuál elegirías tú.",
+  "cardPagesHelpAsk": "Ayúdame a elegir en «{question}». Dime qué haría cada opción en mi juego y cuál elegirías tú. Responde primero con palabras y cambia un dibujo solo después.",
   "cardPagesHelpSent": "He preguntado. La respuesta llegará a esta tarjeta. Mientras tanto puedes seguir.",
   "cardPagesHideHelp": "Ocultar la ayuda",
   "cardPagesNewAsk": "Ninguna de las opciones de «{question}» me sirve. Muéstrame otras para esta pregunta y conserva mis demás respuestas.",

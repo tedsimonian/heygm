@@ -525,7 +525,7 @@
   "cardPagesAdd": "Add something",
   "cardPagesAll": "Your answers",
   "cardPagesAllWhy": "Press one to change it.",
-  "cardPagesHelpAsk": "Help me choose for “{question}”. Tell me what each choice would do to my game, and which one you would pick.",
+  "cardPagesHelpAsk": "Help me choose for “{question}”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.",
   "cardPagesHelpSent": "I asked. The answer comes in this card. You can go on until then.",
   "cardPagesHideHelp": "Hide help",
   "cardPagesNewAsk": "None of the choices for “{question}” fit. Show me new ones for this question, and keep my other answers.",

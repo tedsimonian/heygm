@@ -214,15 +214,22 @@ export async function readGameAgain(): Promise<void> {
   if (next && read().game?.repoId === next.repoId && !read().busy) set({ game: next });
 }
 
+const IDEA_NAME_MAX = 30;
+
 /** A first name for a game from the first words of its idea; the person can change it. */
 export function nameFromIdea(idea: string): string {
   const offered = IDEAS.find(({ words }) => words() === idea.trim());
   if (offered) return offered.name();
   const phrase = idea.trim().split(/[.,!?;:\n。、，！？]/)[0] ?? "";
-  const words = phrase.split(/\s+/).slice(0, 4);
-  while (words.length > 1 && words.join(" ").length > 30) words.pop();
-  const name = [...words.join(" ")].slice(0, 30).join("").trim();
-  return name || m.gameNameDefault();
+  const words = phrase.split(/\s+/);
+  const whole = words.join(" ");
+  if (whole.length <= IDEA_NAME_MAX) return whole || m.gameNameDefault();
+  while (words.length > 1 && words.join(" ").length >= IDEA_NAME_MAX) words.pop();
+  // The three dots say that this is the start of the idea and not yet a name.
+  return `${[...words.join(" ")]
+    .slice(0, IDEA_NAME_MAX - 1)
+    .join("")
+    .trim()}…`;
 }
 
 // A project made for a game whose path could not start is used by the next try.

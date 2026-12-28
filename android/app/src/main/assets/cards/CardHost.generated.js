@@ -42857,37 +42857,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const question = input2.question;
     switch (currentLanguage()) {
       case "ar":
-        return `ساعدني في الاختيار في «${question}». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت.`;
+        return `ساعدني في الاختيار في «${question}». أخبرني ماذا سيفعل كل خيار بلعبتي وأيها ستختار أنت. أجب بالكلمات أولًا، ولا تغيّر أي رسم إلا بعد ذلك.`;
       case "cs":
-        return `Pomozte mi vybrat u „${question}“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili.`;
+        return `Pomozte mi vybrat u „${question}“. Řekněte mi, co by každá možnost udělala s mou hrou a kterou byste zvolili. Nejdřív odpovězte slovy a obrázky měňte až potom.`;
       case "de":
-        return `Hilf mir bei „${question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.`;
+        return `Hilf mir bei „${question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.`;
       case "es":
-        return `Ayúdame a elegir en «${question}». Dime qué haría cada opción en mi juego y cuál elegirías tú.`;
+        return `Ayúdame a elegir en «${question}». Dime qué haría cada opción en mi juego y cuál elegirías tú. Responde primero con palabras y cambia un dibujo solo después.`;
       case "fr":
-        return `Aidez-moi à choisir pour « ${question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.`;
+        return `Aidez-moi à choisir pour « ${question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez. Répondez d’abord avec des mots, et ne changez un dessin qu’ensuite.`;
       case "ja":
-        return `「${question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。`;
+        return `「${question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。`;
       case "ko":
-        return `“${question}”에서 고르는 걸 도와주세요. 선택지마다 제 게임이 어떻게 달라지는지, 어떤 걸 고를지 알려 주세요.`;
+        return `“${question}”에서 고르는 걸 도와주세요. 선택지마다 제 게임이 어떻게 달라지는지, 어떤 걸 고를지 알려 주세요. 먼저 말로 답하고, 그림은 그다음에 바꿔 주세요.`;
       case "pl":
-        return `Pomóż mi wybrać w „${question}”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza.`;
+        return `Pomóż mi wybrać w „${question}”. Powiedz, co każda opcja zrobi z moją grą i która jest według ciebie najlepsza. Najpierw odpowiedz słowami, a rysunki zmieniaj dopiero potem.`;
       case "pt-BR":
-        return `Ajude-me a escolher em “${question}”. Diga o que cada opção faria com o meu jogo e qual você escolheria.`;
+        return `Ajude-me a escolher em “${question}”. Diga o que cada opção faria com o meu jogo e qual você escolheria. Responda primeiro com palavras e só depois mude um desenho.`;
       case "ru":
-        return `Помогите мне выбрать для «${question}». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы.`;
+        return `Помогите мне выбрать для «${question}». Скажите, что каждый вариант изменит в моей игре и какой взяли бы вы. Сначала ответьте словами, а рисунки меняйте только после этого.`;
       case "vi":
-        return `Giúp tôi chọn cho “${question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào.`;
+        return `Giúp tôi chọn cho “${question}”. Hãy cho tôi biết mỗi lựa chọn sẽ làm gì với trò chơi của tôi và bạn sẽ chọn cái nào. Hãy trả lời bằng lời trước, rồi mới đổi hình vẽ.`;
       case "zh-Hans":
-        return `帮我选“${question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。`;
+        return `帮我选“${question}”。告诉我每个选项会让我的游戏变成什么样，你会选哪个。请先用文字回答，之后再改图。`;
       case "zh-Hant":
-        return `幫我選「${question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。`;
+        return `幫我選「${question}」。告訴我每個選項會讓我的遊戲變成什麼樣，你會選哪個。請先用文字回答，之後再改圖。`;
       case "en-XA":
-        return `[Ĥéļþ ɱé çĥööšé ƒöŕ “${question}”. Ţéļļ ɱé ŵĥáţ éáçĥ çĥöîçé ŵöûļð ðö ţö ɱý ĝáɱé, áñð ŵĥîçĥ öñé ýöû ŵöûļð þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥéļþ ɱé çĥööšé ƒöŕ “${question}”. Ţéļļ ɱé ŵĥáţ éáçĥ çĥöîçé ŵöûļð ðö ţö ɱý ĝáɱé, áñð ŵĥîçĥ öñé ýöû ŵöûļð þîçķ. Åñšŵéŕ îñ ŵöŕðš ƒîŕšţ, áñð çĥáñĝé á ðŕáŵîñĝ öñļý áƒţéŕ ţĥáţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Help me choose for “‬${question}‮”. Tell me what each choice would do to my game, and which one you would pick.‬`;
+        return `‮Help me choose for “‬${question}‮”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.‬`;
     }
-    return `Help me choose for “${question}”. Tell me what each choice would do to my game, and which one you would pick.`;
+    return `Help me choose for “${question}”. Tell me what each choice would do to my game, and which one you would pick. Answer in words first, and change a drawing only after that.`;
   }
   function cardPagesHelpSent() {
     switch (currentLanguage()) {
@@ -108497,6 +108497,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First version of ${name}`;
   }
+  function gameFirstWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أولًا أرسم لك بعض الأسئلة، وقد يستغرق ذلك 10 دقائق. وبعد إجاباتك أبني اللعبة.`;
+      case "cs":
+        return `Nejdřív pro vás nakreslím pár otázek, což může trvat 10 minut. Po vašich odpovědích hru postavím.`;
+      case "de":
+        return `Zuerst zeichne ich ein paar Fragen für dich, das kann 10 Minuten dauern. Nach deinen Antworten baue ich das Spiel.`;
+      case "es":
+        return `Primero dibujo unas preguntas para ti, y eso puede tardar 10 minutos. Después de tus respuestas construyo el juego.`;
+      case "fr":
+        return `D’abord, je dessine quelques questions pour vous, ce qui peut prendre 10 minutes. Après vos réponses, je construis le jeu.`;
+      case "ja":
+        return `まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。`;
+      case "ko":
+        return `먼저 그림이 있는 질문 몇 개를 준비해요. 10분쯤 걸릴 수 있어요. 답해 주시면 게임을 만들어요.`;
+      case "pl":
+        return `Najpierw rysuję dla ciebie kilka pytań, co może potrwać 10 minut. Po twoich odpowiedziach buduję grę.`;
+      case "pt-BR":
+        return `Primeiro desenho algumas perguntas para você, o que pode levar 10 minutos. Depois das suas respostas, construo o jogo.`;
+      case "ru":
+        return `Сначала я рисую для вас несколько вопросов, это может занять 10 минут. После ваших ответов я сделаю игру.`;
+      case "vi":
+        return `Đầu tiên tôi vẽ vài câu hỏi cho bạn, có thể mất 10 phút. Sau khi bạn trả lời, tôi làm trò chơi.`;
+      case "zh-Hans":
+        return `我先为你画几个问题，可能需要 10 分钟。你回答之后，我就开始做游戏。`;
+      case "zh-Hant":
+        return `我先為你畫幾個問題，可能需要 10 分鐘。你回答之後，我就開始做遊戲。`;
+      case "en-XA":
+        return `[Ƒîŕšţ Î ðŕáŵ á ƒéŵ ǫûéšţîöñš ƒöŕ ýöû, ŵĥîçĥ çáñ ţáķé 10 ɱîñûţéš. Åƒţéŕ ýöûŕ áñšŵéŕš Î ƀûîļð ţĥé ĝáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.‬`;
+    }
+    return `First I draw a few questions for you, which can take 10 minutes. After your answers I build the game.`;
+  }
   function gameFolderRefused(input2) {
     const path = input2.path;
     switch (currentLanguage()) {
@@ -112040,6 +112075,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I could not read what I remember about your games, so I changed nothing.`;
   }
+  function gameMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألعابي`;
+      case "cs":
+        return `Moje hry`;
+      case "de":
+        return `Meine Spiele`;
+      case "es":
+        return `Mis juegos`;
+      case "fr":
+        return `Mes jeux`;
+      case "ja":
+        return `マイゲーム`;
+      case "ko":
+        return `내 게임`;
+      case "pl":
+        return `Moje gry`;
+      case "pt-BR":
+        return `Meus jogos`;
+      case "ru":
+        return `Мои игры`;
+      case "vi":
+        return `Trò chơi của tôi`;
+      case "zh-Hans":
+        return `我的游戏`;
+      case "zh-Hant":
+        return `我的遊戲`;
+      case "en-XA":
+        return `[Ṁý ĝáɱéš ~~~]`;
+      case "ar-XB":
+        return `‮My games‬`;
+    }
+    return `My games`;
+  }
   function gameMultiplayerNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -112109,6 +112179,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮My pick‬`;
     }
     return `My pick`;
+  }
+  function gameNameChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير الاسم`;
+      case "cs":
+        return `Změnit název`;
+      case "de":
+        return `Namen ändern`;
+      case "es":
+        return `Cambiar el nombre`;
+      case "fr":
+        return `Changer le nom`;
+      case "ja":
+        return `名前を変える`;
+      case "ko":
+        return `이름 바꾸기`;
+      case "pl":
+        return `Zmień nazwę`;
+      case "pt-BR":
+        return `Mudar o nome`;
+      case "ru":
+        return `Изменить название`;
+      case "vi":
+        return `Đổi tên`;
+      case "zh-Hans":
+        return `修改名称`;
+      case "zh-Hant":
+        return `修改名稱`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥé ñáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Change the name‬`;
+    }
+    return `Change the name`;
   }
   function gameNameDefault() {
     switch (currentLanguage()) {
@@ -115162,6 +115267,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Play it again‬`;
     }
     return `Play it again`;
+  }
+  function gamePlayBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زال أحد المساعدين يغيّرها. هذه هي اللعبة كما كانت من قبل.`;
+      case "cs":
+        return `Pomocník ji ještě mění. Toto je hra z doby před změnou.`;
+      case "de":
+        return `Ein Helfer ändert es noch. Das ist das Spiel von vorher.`;
+      case "es":
+        return `Un ayudante todavía lo está cambiando. Este es el juego de antes.`;
+      case "fr":
+        return `Un assistant est encore en train de le modifier. Ceci est le jeu d’avant.`;
+      case "ja":
+        return `ヘルパーがまだ変更中です。これは変更前のゲームです。`;
+      case "ko":
+        return `도우미가 아직 바꾸는 중이에요. 이건 바꾸기 전 게임이에요.`;
+      case "pl":
+        return `Pomocnik jeszcze ją zmienia. To jest gra sprzed zmiany.`;
+      case "pt-BR":
+        return `Um ajudante ainda está mudando o jogo. Este é o jogo de antes.`;
+      case "ru":
+        return `Помощник ещё меняет её. Это игра до изменения.`;
+      case "vi":
+        return `Một trợ lý vẫn đang sửa. Đây là trò chơi trước khi sửa.`;
+      case "zh-Hans":
+        return `助手还在修改。这是修改之前的游戏。`;
+      case "zh-Hant":
+        return `助手還在修改。這是修改之前的遊戲。`;
+      case "en-XA":
+        return `[Å ĥéļþéŕ îš šţîļļ çĥáñĝîñĝ îţ. Ţĥîš îš ţĥé ĝáɱé ƒŕöɱ ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A helper is still changing it. This is the game from before.‬`;
+    }
+    return `A helper is still changing it. This is the game from before.`;
   }
   function gamePlayFailed() {
     switch (currentLanguage()) {
@@ -383951,6 +384091,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameFilesTooBig,
     gameFilesWhere,
     gameFirstVersionTask,
+    gameFirstWait,
     gameFolderRefused,
     gameFoundAdds,
     gameFoundEngine,
@@ -384052,8 +384193,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameMemorySuggest,
     gameMemoryTitle,
     gameMemoryUnreadable,
+    gameMine,
     gameMultiplayerNote,
     gameMyPick,
+    gameNameChange,
     gameNameDefault,
     gameNameLabel,
     gameNameSave,
@@ -384141,6 +384284,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gamePlatformsWhy,
     gamePlay,
     gamePlayAgain,
+    gamePlayBefore,
     gamePlayFailed,
     gamePlayNamed,
     gamePlayNothing,
@@ -393751,6 +393895,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameFilesTooBig": ["names"],
     "gameFilesWhere": [],
     "gameFirstVersionTask": ["name"],
+    "gameFirstWait": [],
     "gameFolderRefused": ["path"],
     "gameFoundAdds": [],
     "gameFoundEngine": ["engine"],
@@ -393852,8 +393997,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameMemorySuggest": [],
     "gameMemoryTitle": [],
     "gameMemoryUnreadable": [],
+    "gameMine": [],
     "gameMultiplayerNote": [],
     "gameMyPick": [],
+    "gameNameChange": [],
     "gameNameDefault": [],
     "gameNameLabel": [],
     "gameNameSave": [],
@@ -393941,6 +394088,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gamePlatformsWhy": [],
     "gamePlay": [],
     "gamePlayAgain": [],
+    "gamePlayBefore": [],
     "gamePlayFailed": [],
     "gamePlayNamed": ["name"],
     "gamePlayNothing": [],
@@ -416998,6 +417146,7 @@ a:hover {
     font-family: var(--font-title); font-size: var(--text-xl); font-weight: var(--weight-title);
     line-height: var(--leading-tight); color: var(--fg-1); padding: 0;
   }
+  [data-inf-paged="one"] [data-inf-page] { margin-bottom: var(--space-4); }
   [data-inf-paged="one"] [data-inf-page] legend { margin-bottom: var(--space-3); }
   [data-inf-paged="one"] [data-inf-page]:not(fieldset) label::first-line { color: var(--fg-1); }
   [data-inf-paged] .inf-picture-options > label:has(> svg) > input:is([type="radio"], [type="checkbox"]) {

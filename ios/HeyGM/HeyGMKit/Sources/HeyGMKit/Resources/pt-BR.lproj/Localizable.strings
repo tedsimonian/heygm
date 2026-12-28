@@ -1037,7 +1037,7 @@
 "cardPagesAdd" = "Acrescentar algo";
 "cardPagesAll" = "Suas respostas";
 "cardPagesAllWhy" = "Pressione uma para mudar.";
-"cardPagesHelpAsk" = "Ajude-me a escolher em “%1$@”. Diga o que cada opção faria com o meu jogo e qual você escolheria.";
+"cardPagesHelpAsk" = "Ajude-me a escolher em “%1$@”. Diga o que cada opção faria com o meu jogo e qual você escolheria. Responda primeiro com palavras e só depois mude um desenho.";
 "cardPagesHelpSent" = "Perguntei. A resposta chega neste cartão. Enquanto isso, você pode continuar.";
 "cardPagesHideHelp" = "Ocultar ajuda";
 "cardPagesNewAsk" = "Nenhuma das opções de “%1$@” serve. Mostre outras para esta pergunta e mantenha minhas outras respostas.";
@@ -2723,6 +2723,7 @@
 "gameFilesTooBig" = "Maior que 50 MB, então deixei de fora: %1$@. Seus outros arquivos continuam aqui.";
 "gameFilesWhere" = "Onde ficam as notas do seu jogo";
 "gameFirstVersionTask" = "Primeira versão de %1$@";
+"gameFirstWait" = "Primeiro desenho algumas perguntas para você, o que pode levar 10 minutos. Depois das suas respostas, construo o jogo.";
 "gameFolderRefused" = "Não posso gravar em %1$@, porque é um link ou um arquivo. Renomeie e tente de novo.";
 "gameFoundAdds" = "Eu adiciono uma pasta chamada “game” para nossas notas e guardo um histórico se o seu projeto não tiver. Seus arquivos ficam como estão.";
 "gameFoundEngine" = "Ele usa %1$@.";
@@ -2824,8 +2825,10 @@
 "gameMemorySuggest" = "Sugerir o que você já escolheu antes";
 "gameMemoryTitle" = "O que eu lembro para os seus próximos jogos";
 "gameMemoryUnreadable" = "Não consegui ler o que lembro sobre os seus jogos, então não mudei nada.";
+"gameMine" = "Meus jogos";
 "gameMultiplayerNote" = "Jogar online com outras pessoas é muito mais difícil de construir. No primeiro jogo, comece com uma pessoa só ou em uma única tela.";
 "gameMyPick" = "Minha escolha";
+"gameNameChange" = "Mudar o nome";
 "gameNameDefault" = "Meu jogo";
 "gameNameLabel" = "Nome do seu jogo";
 "gameNameSave" = "Salvar o nome";
@@ -2913,6 +2916,7 @@
 "gamePlatformsWhy" = "Não escolha nada se ainda não souber. Um link web é o mais fácil de compartilhar.";
 "gamePlay" = "Jogar seu jogo";
 "gamePlayAgain" = "Jogar de novo";
+"gamePlayBefore" = "Um ajudante ainda está mudando o jogo. Este é o jogo de antes.";
 "gamePlayFailed" = "Seu jogo não abriu. Peça ao seu GM para corrigir como ele inicia.";
 "gamePlayNamed" = "Jogar %1$@";
 "gamePlayNothing" = "Ainda não há nada para jogar";

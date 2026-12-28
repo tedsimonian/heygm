@@ -1223,7 +1223,7 @@
     <string name="cardPagesAdd">何か書き足す</string>
     <string name="cardPagesAll">あなたの答え</string>
     <string name="cardPagesAllWhy">押すと変えられます。</string>
-    <string name="cardPagesHelpAsk">「%1$s」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。</string>
+    <string name="cardPagesHelpAsk">「%1$s」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。</string>
     <string name="cardPagesHelpSent">質問しました。答えはこのカードに届きます。それまで先に進めます。</string>
     <string name="cardPagesHideHelp">ヘルプを閉じる</string>
     <string name="cardPagesNewAsk">「%1$s」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。</string>
@@ -3038,6 +3038,7 @@
     <string name="gameFilesTooBig">50 MB を超えるため追加しませんでした：%1$s。ほかのファイルは残っています。</string>
     <string name="gameFilesWhere">ゲームのメモの場所</string>
     <string name="gameFirstVersionTask">%1$s の最初のバージョン</string>
+    <string name="gameFirstWait">まず、絵つきの質問をいくつか用意します。10分ほどかかることがあります。答えてもらったら、ゲームを作ります。</string>
     <string name="gameFolderRefused">%1$s はリンクまたはファイルのため、書き込めません。名前を変えてから、もう一度お試しください。</string>
     <string name="gameFoundAdds">メモ用に「game」というフォルダーを1つ追加し、履歴がなければ作ります。あなたのファイルはそのままです。</string>
     <string name="gameFoundEngine">%1$s を使っています。</string>
@@ -3139,8 +3140,10 @@
     <string name="gameMemorySuggest">前に選んだものを提案する</string>
     <string name="gameMemoryTitle">次のゲームのために覚えていること</string>
     <string name="gameMemoryUnreadable">ゲームについて覚えていることを読み取れなかったため、何も変更していません。</string>
+    <string name="gameMine">マイゲーム</string>
     <string name="gameMultiplayerNote">オンラインでほかの人と遊べるようにするのは、ずっと難しくなります。最初のゲームは 1 人用か、1 つの画面で遊ぶ形から始めましょう。</string>
     <string name="gameMyPick">おすすめ</string>
+    <string name="gameNameChange">名前を変える</string>
     <string name="gameNameDefault">マイゲーム</string>
     <string name="gameNameLabel">ゲームの名前</string>
     <string name="gameNameSave">名前を保存</string>
@@ -3228,6 +3231,7 @@
     <string name="gamePlatformsWhy">まだ分からなければ、何も選ばなくて大丈夫です。いちばん共有しやすいのはウェブリンクです。</string>
     <string name="gamePlay">ゲームを遊ぶ</string>
     <string name="gamePlayAgain">もう一度遊ぶ</string>
+    <string name="gamePlayBefore">ヘルパーがまだ変更中です。これは変更前のゲームです。</string>
     <string name="gamePlayFailed">ゲームが開きませんでした。起動の仕方を直すよう GM に頼んでください。</string>
     <string name="gamePlayNamed">%1$s を遊ぶ</string>
     <string name="gamePlayNothing">まだ遊べるものがありません</string>

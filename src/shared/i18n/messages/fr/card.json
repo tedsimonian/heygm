@@ -553,7 +553,7 @@
   "cardPagesAdd": "Ajouter quelque chose",
   "cardPagesAll": "Vos réponses",
   "cardPagesAllWhy": "Appuyez sur l’une d’elles pour la changer.",
-  "cardPagesHelpAsk": "Aidez-moi à choisir pour « {question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez.",
+  "cardPagesHelpAsk": "Aidez-moi à choisir pour « {question} ». Dites-moi ce que chaque choix ferait à mon jeu, et lequel vous prendriez. Répondez d’abord avec des mots, et ne changez un dessin qu’ensuite.",
   "cardPagesHelpSent": "J’ai posé la question. La réponse arrivera dans cette carte. Vous pouvez continuer en attendant.",
   "cardPagesHideHelp": "Masquer l’aide",
   "cardPagesNewAsk": "Aucun des choix pour « {question} » ne convient. Montrez-m’en d’autres pour cette question et gardez mes autres réponses.",

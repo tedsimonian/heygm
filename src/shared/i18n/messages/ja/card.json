@@ -497,7 +497,7 @@
   "cardPagesAdd": "何か書き足す",
   "cardPagesAll": "あなたの答え",
   "cardPagesAllWhy": "押すと変えられます。",
-  "cardPagesHelpAsk": "「{question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。",
+  "cardPagesHelpAsk": "「{question}」を選ぶのを手伝ってください。それぞれの選択肢でゲームがどう変わるか、あなたならどれにするかを教えてください。まず言葉で答えて、絵を変えるのはそのあとにしてください。",
   "cardPagesHelpSent": "質問しました。答えはこのカードに届きます。それまで先に進めます。",
   "cardPagesHideHelp": "ヘルプを閉じる",
   "cardPagesNewAsk": "「{question}」の選択肢はどれも合いません。この質問に新しい選択肢を出してください。ほかの答えはそのままにしてください。",

@@ -2832,6 +2832,7 @@ public enum PhoneMessages {
     public static func `gameFilesTooBig`(`names`: String) -> String { PhoneWords.format("gameFilesTooBig", [`names`]) }
     public static func `gameFilesWhere`() -> String { PhoneWords.format("gameFilesWhere", []) }
     public static func `gameFirstVersionTask`(`name`: String) -> String { PhoneWords.format("gameFirstVersionTask", [`name`]) }
+    public static func `gameFirstWait`() -> String { PhoneWords.format("gameFirstWait", []) }
     public static func `gameFolderRefused`(`path`: String) -> String { PhoneWords.format("gameFolderRefused", [`path`]) }
     public static func `gameFoundAdds`() -> String { PhoneWords.format("gameFoundAdds", []) }
     public static func `gameFoundEngine`(`engine`: String) -> String { PhoneWords.format("gameFoundEngine", [`engine`]) }
@@ -2933,8 +2934,10 @@ public enum PhoneMessages {
     public static func `gameMemorySuggest`() -> String { PhoneWords.format("gameMemorySuggest", []) }
     public static func `gameMemoryTitle`() -> String { PhoneWords.format("gameMemoryTitle", []) }
     public static func `gameMemoryUnreadable`() -> String { PhoneWords.format("gameMemoryUnreadable", []) }
+    public static func `gameMine`() -> String { PhoneWords.format("gameMine", []) }
     public static func `gameMultiplayerNote`() -> String { PhoneWords.format("gameMultiplayerNote", []) }
     public static func `gameMyPick`() -> String { PhoneWords.format("gameMyPick", []) }
+    public static func `gameNameChange`() -> String { PhoneWords.format("gameNameChange", []) }
     public static func `gameNameDefault`() -> String { PhoneWords.format("gameNameDefault", []) }
     public static func `gameNameLabel`() -> String { PhoneWords.format("gameNameLabel", []) }
     public static func `gameNameSave`() -> String { PhoneWords.format("gameNameSave", []) }
@@ -3022,6 +3025,7 @@ public enum PhoneMessages {
     public static func `gamePlatformsWhy`() -> String { PhoneWords.format("gamePlatformsWhy", []) }
     public static func `gamePlay`() -> String { PhoneWords.format("gamePlay", []) }
     public static func `gamePlayAgain`() -> String { PhoneWords.format("gamePlayAgain", []) }
+    public static func `gamePlayBefore`() -> String { PhoneWords.format("gamePlayBefore", []) }
     public static func `gamePlayFailed`() -> String { PhoneWords.format("gamePlayFailed", []) }
     public static func `gamePlayNamed`(`name`: String) -> String { PhoneWords.format("gamePlayNamed", [`name`]) }
     public static func `gamePlayNothing`() -> String { PhoneWords.format("gamePlayNothing", []) }
@@ -14047,6 +14051,7 @@ extension PhoneWords {
         "gameFilesTooBig": ["names"],
         "gameFilesWhere": [],
         "gameFirstVersionTask": ["name"],
+        "gameFirstWait": [],
         "gameFolderRefused": ["path"],
         "gameFoundAdds": [],
         "gameFoundEngine": ["engine"],
@@ -14148,8 +14153,10 @@ extension PhoneWords {
         "gameMemorySuggest": [],
         "gameMemoryTitle": [],
         "gameMemoryUnreadable": [],
+        "gameMine": [],
         "gameMultiplayerNote": [],
         "gameMyPick": [],
+        "gameNameChange": [],
         "gameNameDefault": [],
         "gameNameLabel": [],
         "gameNameSave": [],
@@ -14237,6 +14244,7 @@ extension PhoneWords {
         "gamePlatformsWhy": [],
         "gamePlay": [],
         "gamePlayAgain": [],
+        "gamePlayBefore": [],
         "gamePlayFailed": [],
         "gamePlayNamed": ["name"],
         "gamePlayNothing": [],

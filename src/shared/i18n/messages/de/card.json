@@ -525,7 +525,7 @@
   "cardPagesAdd": "Etwas hinzufügen",
   "cardPagesAll": "Deine Antworten",
   "cardPagesAllWhy": "Drück auf eine, um sie zu ändern.",
-  "cardPagesHelpAsk": "Hilf mir bei „{question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest.",
+  "cardPagesHelpAsk": "Hilf mir bei „{question}“ zu wählen. Sag mir, was jede Möglichkeit mit meinem Spiel macht und welche du nehmen würdest. Antworte zuerst in Worten und ändere ein Bild erst danach.",
   "cardPagesHelpSent": "Ich habe gefragt. Die Antwort kommt in dieser Karte. Du kannst solange weitermachen.",
   "cardPagesHideHelp": "Hilfe ausblenden",
   "cardPagesNewAsk": "Keine der Möglichkeiten bei „{question}“ passt. Zeig mir neue für diese Frage und behalte meine anderen Antworten.",
